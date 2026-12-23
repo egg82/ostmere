@@ -1,7 +1,7 @@
 // A new rule (SC75): a store, which side of a level, where it lets go, and what it does. It goes in before the first "otherwise" rule.
 import type { Wire } from "../../../api/reset";
 import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
-import { itemsNeeded } from "../../shell/amounts";
+import { itemsSet } from "../../shell/amounts";
 import type { ScreenContext, View } from "../../shell/screen";
 import type { WordId } from "../../shell/words";
 import { leveled, units, type Rule, type StoreRule } from "./ruleset";
@@ -90,7 +90,7 @@ function levelPair(changed: () => void): Levels {
       for (const { which, word, says, input } of fields) {
         setText(says, ctx.word(word));
         input.setAttribute("aria-label", ctx.word(word));
-        if (document.activeElement !== input) input.value = held ? itemsNeeded(held[which]) : "";
+        if (document.activeElement !== input) input.value = held ? itemsSet(held[which]) : "";
       }
     },
   };

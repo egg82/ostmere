@@ -1,7 +1,7 @@
 // What the mix page says of stores, goals and the day, from the payloads alone: what is now beside what the server says would be.
 import type { Wire } from "../../api/reset";
 import { rateWriter } from "../head/rates";
-import { heldAt, items } from "../shell/amounts";
+import { heldAt, itemsHeld } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { idleOf, keyOf, refOf, WHOLE, type Part, type Ref } from "./shares";
@@ -56,7 +56,7 @@ export function goalLines(ctx: ScreenContext, view: View, after: Preview | null)
     const store = view.stores.find((s) => s.store === limit?.id);
     return {
       card: l.card, name: l.name, now: when(l), after: then ? when(then) : null, limit,
-      limited: store?.now ? ctx.word("goal_limited", { store: store.name, n: items(heldAt(store.now, ctx.now())) }) : limit?.name ?? "",
+      limited: store?.now ? ctx.word("goal_limited", { store: store.name, n: itemsHeld(heldAt(store.now, ctx.now())) }) : limit?.name ?? "",
     };
   });
 }

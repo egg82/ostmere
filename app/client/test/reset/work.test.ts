@@ -72,8 +72,8 @@ const priced = async (...have: (number | null)[]): Promise<string[]> => {
   head(p, "c01").click();
   return [fact("c01"), ...card(p, "c01").querySelectorAll(".price-n").map((n) => n.textContent)];
 };
-assert.deepEqual(await priced(18.1 * 3_600_000, null), ["Waiting for 18 more thing 1", "18.1 / 18", "18"]);
-assert.deepEqual(await priced(17.99 * 3_600_000), ["Waiting for 0.1 more thing 0", "17.9 / 18"]);
+assert.deepEqual(await priced(18.1 * 3_600_000, null), ["Waiting for 18 more thing 1", "18 / 18", "18"]);
+assert.deepEqual(await priced(17.99 * 3_600_000), ["Waiting for 1 more thing 0", "17 / 18"]);
 
 // one tap: what is sent, and why not, at the card
 p = await page(["thirty_cards", "refused/short"]);
@@ -138,7 +138,7 @@ for (const [more, under] of [[[], ""], [["Two."], "Two."]] as const) {
   head(p, "c10").click();
   start().click();
   await wait(80);
-  assert.deepEqual(card(p, "c10").querySelector(".card-tap")!.querySelectorAll(".tap-why").map((line) => line.textContent), ["One.", "Not enough red paint: 0.1 more needed"]);
+  assert.deepEqual(card(p, "c10").querySelector(".card-tap")!.querySelectorAll(".tap-why").map((line) => line.textContent), ["One.", "Not enough red paint: 1 more needed"]);
   assert.equal(said(), under);
 }
 p = await page(["thirty_cards"], (s) => {
@@ -147,7 +147,7 @@ p = await page(["thirty_cards"], (s) => {
 head(p, "c10").click();
 start().click();
 await wait(80);
-assert.equal(said(), "One. Not enough red paint: 0.1 more needed.");
+assert.equal(said(), "One. Not enough red paint: 1 more needed.");
 
 // a card whose tap would be refused: its button says why, can be reached, and sends nothing; then the same card with nothing in the way
 const button = (q: Page, id: string): FakeEl => card(q, id).querySelector(".card-tap > button")!;

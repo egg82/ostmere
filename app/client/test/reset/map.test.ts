@@ -84,7 +84,7 @@ const order = (got: Page): string[] =>
 p = await roadPage("map/road", "r1");
 assert.equal(one(p, ".road-page .screen-title").textContent, "The bridge road");
 assert.equal(one(p, ".raid-where").textContent, "It would go for The mill at Farthing Bottom.", "a forecast, not a promise");
-assert.deepEqual(texts(p, ".raid-takes"), ["It would take 14 biscuits.", "It would take 2.5 red paint."]);
+assert.deepEqual(texts(p, ".raid-takes"), ["It would take 14 biscuits.", "It would take 3 red paint."]);
 assert.deepEqual(order(p), ["raid-where", "raid-takes", "raid-takes", "guard-name", "guard-cost", "guard-name", "guard-cost", "guard-name", "guard-cost"]);
 assert.deepEqual(texts(p, ".guard-name"), ["Guarded by A lamp on the bridge", "Somebody sitting up with the dog", "A gate across the road"]);
 assert.equal(texts(p, ".guard-cost")[1], "Guarding costs 5 biscuits, 3 red paint");

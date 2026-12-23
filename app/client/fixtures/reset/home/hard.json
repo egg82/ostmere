@@ -301,7 +301,8 @@
         "store": "s00",
         "name": "buttons",
         "need_units": 14400000,
-        "have_units": 144000000
+        "have_units": 144000000,
+        "one": null
        }
       ],
       "cost_work": 0,
@@ -323,7 +324,8 @@
         "store": "s01",
         "name": "red paint",
         "need_units": 57600000,
-        "have_units": 32400000
+        "have_units": 32400000,
+        "one": null
        }
       ],
       "cost_work": 0,
@@ -566,7 +568,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -702,13 +705,15 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 7200000
+      "have_units": 7200000,
+      "one": null
      },
      {
       "store": "s05",
       "name": "rope",
       "need_units": 7200000,
-      "have_units": 7200000
+      "have_units": 7200000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -764,7 +769,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -820,7 +826,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -863,7 +870,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -964,7 +972,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -1020,7 +1029,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -1076,7 +1086,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -1132,7 +1143,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -1193,7 +1205,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -1249,7 +1262,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -1305,7 +1319,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -1361,7 +1376,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -1417,13 +1433,15 @@
       "store": "s03",
       "name": "sheets of hand-pressed blotting paper",
       "need_units": 43200000,
-      "have_units": 0
+      "have_units": 0,
+      "one": null
      },
      {
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -1528,7 +1546,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -1584,7 +1603,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -1640,7 +1660,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -1696,7 +1717,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -1752,7 +1774,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": [
@@ -2034,7 +2057,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -2090,7 +2114,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -2146,7 +2171,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -2202,7 +2228,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -2258,7 +2285,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -2314,7 +2342,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -2370,7 +2399,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -4044,6 +4074,14 @@
    {
     "word": "waiting_for",
     "text": "Waiting for {n} more {what}"
+   },
+   {
+    "word": "wait/store",
+    "text": "{store} {n}"
+   },
+   {
+    "word": "wait/have",
+    "text": " · have {have}"
    },
    {
     "word": "stage_of",

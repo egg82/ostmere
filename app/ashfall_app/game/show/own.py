@@ -9,7 +9,7 @@ OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling
              "have", "short_of", "answered", "change_for_now", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new_entry",
              "tab_work", "tab_town", "tab_map", "tab_book", "heading/here", "heading/stores_here", "heading/work_here",
              "heading/decided_here", "heading/way_there", "heading/past_here", "nobody_here", "heading/new", "heading/under_way", "heading/could_start", "heading/stages",
-             "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
+             "ready_in", "out_until", "waiting_for", "wait/store", "wait/have", "stage_of", "stage_done", "stage_next", "stage_later",
              "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
              "work_empty", "start", "stop", "hours", "many/hours",
              "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many",
@@ -32,7 +32,7 @@ OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling
              "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "queue_remove", "rule_up", "rule_down", "when_ready", "queued",
              "queue_plan", "stint_run", "stint_which", "stint_or_until", "mark_quarter", "mark_half", "mark_three_quarters", "close",
              )
-"""A heading is `heading/<id>`, since other words share its id, and the plural of an item is `many/<id>`."""
+"""A heading is `heading/<id>` and a wait's word `wait/<id>`, since other words share their ids, and the plural of an item is `many/<id>`."""
 
 
 def own_words(catalogue: Catalogue) -> Mapping[str, str]:
@@ -41,7 +41,7 @@ def own_words(catalogue: Catalogue) -> Mapping[str, str]:
     for s in catalogue.screens:
         if s.kind == "ui-words":
             kind, _, name = s.id.partition(":")
-            said[f"heading/{name}" if kind == "heading" else name] = str(s.fields["text"])
+            said[f"{kind}/{name}" if kind in ("heading", "wait") else name] = str(s.fields["text"])
             if plural := s.fields.get("plural"):
                 said[f"many/{name}"] = str(plural)
     return {word: said[word] for word in OWN_WORDS if word in said}

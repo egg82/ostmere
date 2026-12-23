@@ -1528,6 +1528,14 @@
     "text": "Waiting for {n} more {what}"
    },
    {
+    "word": "wait/store",
+    "text": "{store} {n}"
+   },
+   {
+    "word": "wait/have",
+    "text": " · have {have}"
+   },
+   {
     "word": "stage_of",
     "text": "Stage {n} of {all}"
    },

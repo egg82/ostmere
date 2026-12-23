@@ -53,7 +53,7 @@ def _answer(n: Names, a: AnswerView) -> work.Answer:
 
 def _price(n: Names, rows: Iterable[tuple[str, int, int | None]]) -> list[work.Price]:
     """Rows of a store, what is needed and what there is."""
-    return [work.Price(store=s, name=n(Named.STORE, s), need_units=need, have_units=have) for s, need, have in rows]
+    return [work.Price(store=s, name=n(Named.STORE, s), need_units=need, have_units=have, one=n.maybe(Named.ONE_OF, s)) for s, need, have in rows]
 
 
 def _odds(n: Names, odds: Odds | None) -> work.Odds | None:

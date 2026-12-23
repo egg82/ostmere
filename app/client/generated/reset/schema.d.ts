@@ -1263,6 +1263,8 @@ export interface components {
             need_units: components["schemas"]["Units"];
             /** @description None: nobody has counted. */
             have_units: components["schemas"]["Units"] | null;
+            /** @description The store's name for one of it, where its word has a plural. */
+            one: components["schemas"]["Words"] | null;
         };
         /**
          * Problem

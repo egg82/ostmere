@@ -62,7 +62,7 @@ const MOVED = "Something changed before that went through, so nothing was done. 
 assert.equal(one(p, ".moved").textContent, MOVED);
 assert.equal(p.main().hidden, true, "the old pick can still be confirmed");
 assert.equal(pick(p, "a1").getAttribute("aria-disabled"), "true");
-like(one(p, ".answers").textContent, /You have 2\.9Not enough buttons: 1\.1 more needed/);
+like(one(p, ".answers").textContent, /You have 2Not enough buttons: 2 more needed/);
 
 // no answer came: said, the pick stands, nothing is sent again by itself, and one press tries it again
 let down = true;
@@ -111,7 +111,7 @@ const red = shown.view.questions[0]!.answers[0]!;
 const table: [string, Answer["blocked"], ReturnType<typeof caseOf>, string][] = [
   ["Red", null, "open", ""],
   ["The quay", { reason: "Not while the ladder's at the quay.", short: [], unmet: [], waits_for: [] }, "greyed", "Not while the ladder's at the quay."],
-  ["Green", { reason: null, short: [{ store: "s01", name: "red paint", units: 1 }], unmet: [], waits_for: [] }, "greyed", "Not enough red paint: 0.1 more needed"],
+  ["Green", { reason: null, short: [{ store: "s01", name: "red paint", units: 1 }], unmet: [], waits_for: [] }, "greyed", "Not enough red paint: 1 more needed"],
   [HIDDEN, { reason: null, short: [], unmet: [], waits_for: [] }, "hidden", ""],
 ];
 const answers = table.map(([button, blocked], i) => ({ ...red, answer: `t${i}`, button, blocked }));
@@ -152,7 +152,7 @@ assert.deepEqual(p.root.querySelectorAll("tbody tr").map((r) => r.querySelectorA
 assert.deepEqual([changeableOn(shown.view, { person: "p00" }).length, changeableOn(shown.view, { place: "l1" }).length, changeableOn(shown.view, { place: "town" }).length], [1, 1, 0]);
 
 assert.deepEqual([since(0, 59), since(0, 7200), since(0, 3 * 86400)], ["1 minute ago", "2 hours ago", "3 days ago"]);
-assert.deepEqual([itemsHeld(3_599_999), itemsNeeded(3_600_001), itemsNeeded(1)], ["0.9", "1.1", "0.1"]);
+assert.deepEqual([itemsHeld(3_599_999), itemsNeeded(3_600_001), itemsNeeded(1)], ["0", "2", "1"]);
 
 // an answer that can still be changed says so, on the card and on its page, and never what ends the chance
 const forNow = "You can change this for now.";

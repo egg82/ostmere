@@ -43,6 +43,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
         out |= c.if_empty.names if c.if_empty else {}   # first, so that the view's own words stand
     out |= {(Named.CARD, c): _card(d, c) for c in of_cards}
     out |= {(Named.STORE, s): own.get(f"item:{s}", "") for s in of_stores}
+    out |= {(Named.ONE_OF, s): d.words.one_of.get(s, "") for s in of_stores}
     out |= {(Named.SEASON, r.when.season): own.get(f"season:{r.when.season}", "") for day in days for r in day.rules if isinstance(r.when, SeasonIs)}
     if any(a.hours for q in questions for a in q.answers):
         out[Named.STORE, WORK] = own.get(f"item:{WORK}", "")

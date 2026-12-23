@@ -3685,13 +3685,25 @@
               }
             ],
             "description": "None: nobody has counted."
+          },
+          "one": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The store's name for one of it, where its word has a plural."
           }
         },
         "required": [
           "store",
           "name",
           "need_units",
-          "have_units"
+          "have_units",
+          "one"
         ],
         "title": "Price",
         "type": "object"
