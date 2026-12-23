@@ -8,6 +8,7 @@ from collections.abc import Iterable, Mapping
 from fractions import Fraction
 
 from ...design.cards import Card, Standing
+from ...design.catalogue import Catalogue
 from ...design.effects import CardTarget, Do, Effect, On, Per, PlaceTarget, StoreTarget
 from ...design.ids import EffectId, PlaceId
 from ...engine.core.ids import CardId, StoreId
@@ -46,6 +47,13 @@ def by_card(effects: Iterable[Effect], cards: Iterable[Card]) -> Mapping[CardId,
     changing = [e for e in effects if on_a_card(e)]
     found = {card.id: tuple(e for e in changing if reaches(e, card)) for card in cards}
     return {card: rates for card, rates in found.items() if rates}
+
+
+def handed(catalogue: Catalogue) -> set[EffectId]:
+    """A card's pays and an answer's cost, which the story asks for."""
+    pays = {effect.id for card in catalogue.cards.values() for effect, _ in card.pays}
+    answers = [a for q in catalogue.questions.values() for a in (*q.answers, *q.changes, *((q.left,) if q.left else ()))]
+    return pays | {effect.id for a in answers for case in a.cost for effect in case.value}
 
 
 def by_pay(effects: Iterable[Effect], cards: Iterable[Card]) -> Mapping[EffectId, tuple[Effect, ...]]:

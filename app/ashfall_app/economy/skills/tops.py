@@ -4,10 +4,14 @@ from dataclasses import dataclass
 from fractions import Fraction
 from itertools import accumulate
 
+from ...design.cards import Card
+from ...design.conditions import Facts
 from ...design.effects import Effect, On, SkillTarget, Top
+from ...design.evaluate import first
 from ...design.ids import EffectId
 from ...engine.core.ids import SkillId
 from ..state import Learned
+from .pupils import LESSONS
 
 HOUR = 3_600
 FASTER = Fraction(11, 10)
@@ -57,3 +61,9 @@ def reach(learned: Learned, effects: Mapping[EffectId, Effect]) -> Reach:
 def speed(learned: Learned, effects: Mapping[EffectId, Effect]) -> Fraction:
     """The sheets' figures are for the level the player had as they began, so only what has come since counts."""
     return FASTER ** (reach(learned, effects).level - learned.old)
+
+
+def faster(card: Card, facts: Facts, skills: Mapping[SkillId, Learned], effects: Mapping[EffectId, Effect]) -> Fraction:
+    """What the level of the card's skill makes an hour on it worth (EN60). A lesson takes as long at any level."""
+    skill = None if card.id in LESSONS else first(card.skill, facts.holds)
+    return speed(skills.get(skill, NEW), effects) if skill else Fraction(1)

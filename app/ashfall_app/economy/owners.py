@@ -7,8 +7,9 @@ from ..design.catalogue import Catalogue
 from ..design.effects import CrewTarget, Do, Effect, Event, Flow, Holder, Measured, On, Per, StateTarget, Target
 from ..design.ids import EffectId
 from .hands.hours import cost_in_hours, is_less
+from .hands.gives import handed
 from .limits.later import LATER
-from .plan import AMOUNTS, CAPS, HAND_HOURS, HOURS, NO_STORE, fires, handed, plan_of, spoils, starts, town_stores
+from .plan import AMOUNTS, CAPS, HAND_HOURS, HOURS, NO_STORE, fires, plan_of, spoils, starts, town_stores
 
 RUNS = {*HOURS}
 CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None): "cart"}

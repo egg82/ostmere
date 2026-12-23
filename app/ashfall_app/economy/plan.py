@@ -9,7 +9,7 @@ from ..design.catalogue import Catalogue
 from ..design.effects import CardTarget, Do, Effect, Flow, Holder, Measured, On, Per, PlaceTarget, StoreTarget
 from ..design.ids import EffectId, PlaceId, StateId
 from ..engine.core.ids import CardId, StoreId
-from .hands.gives import by_card, by_pay
+from .hands.gives import by_card, by_pay, handed
 from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_once
 from .limits.later import LATER, NOT_THE_TOWNS
 from .skills.tops import lift_of
@@ -226,13 +226,6 @@ class Plan:
     @cached_property
     def measured(self) -> frozenset[StateId]:
         return frozenset(s.id for s in self.catalogue.states.values() if s.measured)
-
-
-def handed(catalogue: Catalogue) -> set[EffectId]:
-    """A card's pays and an answer's cost, which the story asks for."""
-    pays = {effect.id for card in catalogue.cards.values() for effect, _ in card.pays}
-    answers = [a for q in catalogue.questions.values() for a in (*q.answers, *q.changes, *((q.left,) if q.left else ()))]
-    return pays | {effect.id for a in answers for case in a.cost for effect in case.value}
 
 
 NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), StoreId("cart_days")}
