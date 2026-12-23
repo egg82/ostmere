@@ -42,15 +42,18 @@ def unnamed(table: list[dict[str, Any]], every: Mapping[str, dict[str, Any]]) ->
 
 
 FILES = {Fact.STATE: "states", Fact.SEEN: "beats", Fact.WAITS: "beats", Fact.SIGN: "beats", Fact.DONE: "play",
-         Fact.STAGE: "play", Fact.SENT: "play", Fact.PARTY: "play"}
-"""The sheet that has each kind of name a condition here may read."""
+         Fact.STAGE: "play", Fact.SENT: "play", Fact.PARTY: "play", Fact.DAYS: "days"}
+"""The sheet that has each kind of name a condition here may read. `days` is no sheet: it counts from a beat, a question
+(offers), a card or the start."""
 type Names = Mapping[str, Mapping[str, tuple[str, ...]]]
 
 
 def names(sheets: Path = SHEETS) -> Names:
     """Each sheet's ids, and the values a state is given."""
-    return {kind: {r["id"]: tuple(r.get("values", ())) for f in sheets.glob(f"*/{kind}*.jsonl")
-                   for r in map(json.loads, f.read_text().splitlines())} for kind in set(FILES.values())}
+    found: dict[str, dict[str, tuple[str, ...]]] = {
+        kind: {r["id"]: tuple(r.get("values", ())) for f in sheets.glob(f"*/{kind}*.jsonl")
+               for r in map(json.loads, f.read_text().splitlines())} for kind in {*FILES.values(), "offers"} - {"days"}}
+    return found | {"days": found["beats"] | found["offers"] | found["play"] | {"start": ()}}
 
 
 def wrong(atom: Atom, there: Names) -> str | None:
@@ -137,7 +140,7 @@ def test_a_row_names_the_piece_of_a_record_that_has_none():
 
 
 def test_planted_faults_in_the_scenes_are_caught():
-    there: Names = {"states": {"way": ("on", "off")}, "beats": {}, "play": {}}
+    there: Names = {"states": {"way": ("on", "off")}, "beats": {}, "play": {}, "days": {"b": ()}}
     record = {"piece": "a", "day": "a thing", "night": None}
     row: dict[str, Any] = {"record": "i-1/a", "day": "up", "night": None, "fit": "best", "wants": None}
     other = row | {"record": "i-1/b"}
@@ -155,8 +158,10 @@ def test_planted_faults_in_the_scenes_are_caught():
     assert found(row | {"fit": "none", "wants": "a thing"}) == ["i-1/a: none, and yet something is shown"]
     for when, said in (("no_such_state", "reads state:no_such_state, which isn't there"),
                        ("done:none", "reads done:none, which isn't there"),
+                       ("days:none>=3", "reads days:none, which isn't there"),
                        ("way=up", "reads way=up, which it never is")):
         assert found(row | {"day": [{"when": when, "state": "up"}, {"when": "always", "state": None}]}) == [f"i-1/a: {said}"]
+    assert found(row | {"day": [{"when": "days:b>=3", "state": "up"}, {"when": "always", "state": None}]}) == []
     assert found(row | {"day": [{"when": "way=on & away>=1", "state": "up"}, {"when": "always", "state": None}]}) == []
     assert found(row | {"day": [{"when": "a &", "state": "up"}, {"when": "always", "state": None}]}) == ["i-1/a: can't read a &"]
     assert found(row | {"day": [{"when": "way", "state": "up"}]}) == ["i-1/a: the last case does not always hold"]
