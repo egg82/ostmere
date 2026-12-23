@@ -13,7 +13,7 @@ from ..engine.core.ids import CardId, StoreId
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_once, owed_season
 from .hands.leaving import owed_by_card
-from .limits.later import LATER, NOT_THE_TOWNS
+from .limits.later import LATER, NOT_THE_TOWNS, POOLS
 from .skills.tops import lift_of
 from .stages import goes
 
@@ -261,7 +261,7 @@ def starts(effect: Effect) -> bool:
 def town_stores(effect: Effect) -> tuple[StoreId, ...]:
     """The town's stores an effect reaches."""
     places = [w.place for w in effect.within if isinstance(w, PlaceTarget)]
-    return tuple(t.store for t in effect.reaches if isinstance(t, StoreTarget)
+    return tuple(t.store for t in effect.reaches if isinstance(t, StoreTarget) and t.store not in POOLS
                  and not any((place, t.store) in OWN_STORES for place in places))
 
 

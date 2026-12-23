@@ -157,7 +157,7 @@
 {"field": "tag", "phrase": "ward_lay", "kind": "card", "ids": ["ii-6/lay_gate", "ii-6/lay_walk", "ii-6/lay_post"]}
 {"field": "tag", "phrase": "warm_room", "kind": "card", "ids": ["iv-4/lens_walk", "iv-5/row_walk", "iv-6/deep_haul"]}
 {"field": "tag", "phrase": "working", "kind": "card", "ids": ["i-2/hand_on_stone", "i-6/warm_beds", "iii-4/anchor", "iii-5/far_anchor", "iii-8/anchor_2"]}
-{"field": "of", "phrase": "reserve_meals", "kind": "store", "ids": ["game:reserve_meals"]}
-{"field": "of", "phrase": "reserve_oil", "kind": "store", "ids": ["game:reserve_oil"]}
+{"field": "of", "phrase": "reserve_meals", "kind": "store", "ids": ["reserve_meals"]}
+{"field": "of", "phrase": "reserve_oil", "kind": "store", "ids": ["reserve_oil"]}
 {"field": "for", "phrase": "grown_days", "kind": "state", "ids": ["grown_days"]}
 {"field": "for", "phrase": "short_party", "kind": "measured", "ids": ["game:short_party"]}

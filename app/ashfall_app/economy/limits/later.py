@@ -2,6 +2,7 @@
 from collections.abc import Mapping
 
 from ...design.ids import EffectId
+from ...engine.core.ids import StoreId
 
 OWED_RATES: Mapping[str, tuple[str, ...]] = {
     "E3": ("iv-3/r_unpick_arcana",),
@@ -20,7 +21,7 @@ OWED_RATES: Mapping[str, tuple[str, ...]] = {
            "iv-1/r_run_more", "iv-1/r_run_less", "iv-1/r_run_gut_more", "iv-1/r_run_gut_less", "iv-1/r_run_again",
            "iv-3/r_water_load", "iv-4/r_letter_space", "iv-6/r_deep_trip", "iv-6/r_water_shut", "iv-6/r_cold_shut", "ii-5/r_hair_pelt",
            "ii-5/r_hair_ward", "ii-2/r_fog_food", "iv-1/price_run/pays/0"),
-    "S5": ("iv-2/r_cold_paper", "iv-3/r_water_cold_paper", "ii-1/r_fish_back", "iv-4/r_lens_crates", "iv-4/r_lens_crate", "iv-5/r_row_jars",
+    "S5": ("iv-2/r_cold_paper", "iv-3/r_water_cold_paper", "ii-1/r_fish_back", "iv-4/r_lens_crates", "iv-4/r_lens_crate",
            "iv-6/r_cold_burn_wood"),
     "S6": ("iii-8/r_bundles_rot", "v-2/r_gully_cauk", "v-3/r_lit_cauk", "v-5/r_house_far_cauk", "v-5/r_crock_keep",
            "v-5/r_crock_gone"),
@@ -38,3 +39,5 @@ NOT_THE_TOWNS: Mapping[str, tuple[str, ...]] = {
 have no cap rule yet, so that nothing fills them. Each with the item whose it is. One whose stores all have `no_cap` acts."""
 LATER = frozenset(EffectId(name) for table in (OWED_RATES, NOT_THE_TOWNS) for names in table.values() for name in names)
 """None of these acts."""
+POOLS = frozenset({StoreId("game:near_trees"), StoreId("game:chandlery_jars")})
+"""What stands somewhere and is only ever carried off. Its rate says how many there were, and none of it is in the town's stores."""
