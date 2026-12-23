@@ -46,6 +46,8 @@ class Do(Enum):
 
 class Per(Enum):
     HOUR = "hour"
+    HAND_HOUR = "hand_hour"
+    """What each hand-hour makes on the one card that `each` names, a card that ends and is worked by the hour."""
     DAY = "day"
     NIGHT = "night"
     WEEK = "week"

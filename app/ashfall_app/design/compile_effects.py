@@ -106,6 +106,8 @@ class EffectCompiler:
         if on in (On.NEED, On.LESSER_NEED) and unit in self.targets.known.ids["store"]:
             reaches = tuple(replace(t, item=StoreId(str(unit))) if isinstance(t, CardTarget) else t for t in reaches)
         each = self._word("for", acts, at)
+        if per is Per.HAND_HOUR and not (on is On.STORE and op is Do.ADD and len(each.targets) == 1 and isinstance(each.targets[0], CardTarget)):
+            raise ValueError("what comes by the `hand_hour` goes into a store, and `for` names its one card")
         skips = self.targets.skips(at)
         held_in, meant = _in(on, acts.get("in"))
         if "every" in acts and per is not Per.DAY:

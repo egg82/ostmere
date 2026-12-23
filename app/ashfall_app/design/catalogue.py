@@ -7,7 +7,7 @@ from itertools import groupby
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
 from .cards import BillLine, ByCrew, Card, Crew
 from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value
-from .effects import Effect, On, StateTarget
+from .effects import CardTarget, Effect, On, Per, StateTarget
 from .ids import BeatId, EffectId, PersonId, StateId, SumId
 from .opening.needs import Need
 from .opening.opens import Opens
@@ -103,6 +103,16 @@ class Catalogue:
     @cached_property
     def speeds(self) -> tuple[Effect, ...]:
         return tuple(e for e in self.effects.values() if e.on is On.SPEED)
+
+    @cached_property
+    def by_hand(self) -> Mapping[CardId, tuple[Effect, ...]]:
+        """What each hand-hour on a card that ends makes, by card."""
+        out: dict[CardId, tuple[Effect, ...]] = {}
+        for effect in self.effects.values():
+            for target in effect.each if effect.per is Per.HAND_HOUR else ():
+                if isinstance(target, CardTarget):
+                    out[target.card] = (*out.get(target.card, ()), effect)
+        return out
 
     @cached_property
     def hurts(self) -> tuple[Effect, ...]:

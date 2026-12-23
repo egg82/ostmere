@@ -114,9 +114,15 @@ def camp_cap() -> int:
 
 
 def test_each_second_of_work_by_hand_fills_the_camp_by_one() -> None:
-    """A card with a lane of its own fills nothing, but for the one lane that is ruled; a mix share pays by `makes`, any other card while it is worked."""
+    """A card with a lane of its own fills nothing, but for the one lane that is ruled; a line of the mix pays by `makes`, and any other card
+    by the hands on it. The one that takes hours of the player's whole share has no hands of its own, and pays while it runs."""
     running = {r["state"]: r["of"] for r in rows("thresholds") if r["measures"] == "running"}
-    worked = {running[r["when"]]: r["acts"] for r in rows("rates") if r["id"].startswith("camp_") and r["acts"]["on"] == "store"}
+    fills = [r for r in rows("rates") if r["id"].startswith("camp_") and r["acts"]["on"] == "store"]
+    by_hand = {r["acts"]["for"]: r for r in fills if r["acts"]["per"] == "hand_hour"}
+    by_clock = {running[r["when"]]: r for r in fills if r["acts"]["per"] == "hour"}
+    assert len(by_hand) + len(by_clock) == len(fills) and {r["when"] for r in by_hand.values()} == {"always"}
+    assert set(by_clock) == {r["id"] for r in rows("play") if "own_days" in r["inputs"]}
+    worked = {**by_hand, **by_clock}
     shared = {r["id"]: {m["what"]: m["amount"] for m in r["makes"]} for r in rows("play") if r.get("kind") == "standing"}
     assert shared.pop("n1_weave_wattle")["camp"] == 3600
     ruled = {lane["id"] for lane in main()[2]["lanes"] if lane.get("ruled")}
@@ -126,7 +132,7 @@ def test_each_second_of_work_by_hand_fills_the_camp_by_one() -> None:
     pace = main()[0]["camp"]["items_per_hour"]
     amounts = {r["amount"] for r in rows("rates") if r["acts"]["of"] == "camp" and r["acts"]["on"] == "store"}
     assert amounts | {m["camp"] for m in shared.values()} == {pace}
-    assert all((a["of"], a["op"], a["per"]) == ("camp", "add", "hour") for a in worked.values())
+    assert all((r["acts"]["of"], r["acts"]["op"]) == ("camp", "add") for r in worked.values())
     assert all(next(iter(m)) != "camp" for m in shared.values()), "a full first store stops a card that takes something"
 
 
