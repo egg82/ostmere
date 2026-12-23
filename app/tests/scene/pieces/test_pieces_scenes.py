@@ -22,9 +22,7 @@ from pieces import build, figures, recipe, things   # tools/scene, on the path f
 SHEETS = build.ROOT / "content/reset/sheets"
 
 UNREAD = {"ii-4": 7, "ii-5": 17, "ii-6": 24, "ii-7": 15, "iii-1": 12, "iii-2": 14, "iii-3": 11, "iii-4": 16, "iii-5": 12,
-          "iii-6": 11, "iii-7": 6, "iii-8": 5, "iii-9": 15,
-
-         }
+          "iii-6": 11, "iii-7": 6, "iii-8": 5, "iii-9": 15}
 """Scene records whose piece has several drawings that nobody has looked at yet, counted by stretch. It only shrinks."""
 
 
