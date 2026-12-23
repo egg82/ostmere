@@ -25,8 +25,10 @@ from .plan import plan_of
 from .settling.balance import table
 from .shares import NONE, Held, Table, Use, Worker
 from .state import CardState, Claim, Economy, Finished, Trip
-from .stores import (POOLED, Backing, Town, amount_in, backings_now, cap, how_held, is_out, lasts_now, leaves_now, lesser_heat_now, open_backings, pool_left,
-                     put, uses, wanting)
+from .limits.floors import backings_now
+from .limits.pools import POOLED, pool_left
+from .stores import (Backing, Town, amount_in, cap, how_held, is_out, lasts_now, leaves_now, lesser_heat_now, open_backings, put, uses,
+                     wanting)
 
 type Asked = tuple[tuple[Use, ...], tuple[Worker, ...], Mapping[StoreId, Held], Mapping[CardId, Fraction]]
 KEPT = 12
@@ -184,7 +186,7 @@ def events(at: Instant) -> list[int]:
         out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in lines]
         out.append(reaches(rate, economy.time, -there))
     out += [reaches(rate, economy.time, at.wants[key]) for key, rate in at.table.piles.items()]
-    out += [reaches(x.gets, economy.time, left) for x in at.table.lines if (left := pool_left(at.town, x.source)) and x.gets > 0]
+    out += [reaches(x.gets, economy.time, left) for x in at.table.lines if (left := pool_left(at.town.plan, economy.tallies, x.source)) and x.gets > 0]
     for (card, store), left in at.wants.items():
         more = left - amount_in(economy, store)
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
@@ -203,7 +205,7 @@ def after(at: Instant, to: int) -> Economy:
         stores[store] = put(max(0, min(value, max(there, at.caps[store]))), to)
     tallies = dict(economy.tallies)
     for line in at.table.lines:
-        if (left := pool_left(at.town, line.source)) and line.gets > 0:
+        if (left := pool_left(at.town.plan, economy.tallies, line.source)) and line.gets > 0:
             tallies[POOLED + line.source] = tallies.get(POOLED + line.source, 0) + min(left, moved(line.gets, economy.time, to))
     cards = dict(economy.cards)
     for (card, store), rate in at.table.piles.items():

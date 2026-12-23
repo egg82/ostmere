@@ -8,7 +8,7 @@ from ashfall_app.design.effects import Effect, On, Per
 from ashfall_app.design.ids import EffectId, PersonId
 from ashfall_app.economy.plan import plan_of
 from ashfall_app.economy.state import Economy
-from ashfall_app.economy.stores import POOLED
+from ashfall_app.economy.limits.pools import POOLED
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.units import units
 from tests.economy.small import DAY, HOUR, OPEN, begun, rate, small, there, through

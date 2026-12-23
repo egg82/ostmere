@@ -12,7 +12,8 @@ from .food import is_food
 from .plan import signed, starts, town_stores
 from .shares import WHOLE
 from .state import CardState, Economy, Trip
-from .stores import Town, acts, scaled, spare
+from .limits.floors import spare
+from .stores import Town, acts, scaled
 from .went import acts_on, as_it_went, walkers
 
 

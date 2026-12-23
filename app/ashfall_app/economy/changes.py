@@ -17,7 +17,8 @@ from .owners import kind
 from .plan import AMOUNTS, town_stores
 from .shares import Source, parted
 from .state import CardState, Economy
-from .stores import Town, acts, amount_in, amounts, cap, put, spare, wanting
+from .limits.floors import spare
+from .stores import Town, acts, amount_in, amounts, cap, put, wanting
 
 type Moved = Mapping[StoreId, int]
 

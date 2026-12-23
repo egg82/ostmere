@@ -14,7 +14,8 @@ from ashfall_app.economy.live import LiveFacts
 from ashfall_app.economy.loop import NOW, Asks, Loop
 from ashfall_app.economy.shares import Worker
 from ashfall_app.economy.state import Economy, Trip
-from ashfall_app.economy.stores import Backing, Town, backings_now
+from ashfall_app.economy.limits.floors import backings_now
+from ashfall_app.economy.stores import Backing, Town
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from tests.economy.towns import facts_of

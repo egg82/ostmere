@@ -19,7 +19,8 @@ from .food import fed
 from .hands.mixes import has_share
 from .stages import between, finished, goes, needs_met, own_days, price
 from .state import CardState, Economy, Finished, Trip
-from .stores import Town, amount_in, put, shut, spare, walked_now
+from .limits.floors import spare
+from .stores import Town, amount_in, put, shut, walked_now
 from .went import as_set, before_marks
 
 HOUR = 3600
