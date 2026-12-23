@@ -16,7 +16,7 @@ CARRIED = {
     "opens": "id kind when",
     "carried": "keeps id to amount back leaves until",
     "beats": "id when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
-             "takes[].when takes[].what takes[].each takes[].amount takes[].leaves says repeats at_once waits_for "
+             "takes[].when takes[].what takes[].each takes[].amount takes[].leaves takes[].part.of takes[].part.share says repeats at_once waits_for "
              "reopens[].when reopens[].card clears[].when clears[].scene clears[].states bill_from",
     "offers": "id when who place told holds pick again answers[].* change.until change.answers[].* left.sets.* left.soon "
               "left.cost.* left.gives[].when left.gives[].what left.gives[].each left.gives[].amount",
@@ -33,7 +33,7 @@ CARRIED = {
             "who.party_of who.held who.fill at_once at_share share_to share_to[].when share_to[].card "
             "spot spot[].when spot[].spot",
     "lines": "id in seq who when text sets.* silent tap tap.name tap.spot struck fills.*",
-    "rates": "id when amount takes_over cart_days sized_hh same_pace upto days as_they_leave no_cap past_floor hurt clears head_start acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
+    "rates": "id when but cards amount takes_over cart_days sized_hh same_pace upto days as_they_leave no_cap past_floor hurt clears head_start acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
              "acts.in acts.every acts.person from pool after.rate after.days goes_out_with out_as claim_as shown_as.card shown_as.person shown_as.word",
     "crews": "crew when lead members members[].person members[].when size hold",
     "people": "person when day.pose day.spot day.spot[].when day.spot[].spot night.pose night.spot night.spot[].when "

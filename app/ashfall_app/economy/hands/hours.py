@@ -56,7 +56,10 @@ def owed_season(effect: Effect) -> bool:
 
 
 def owed_once(effect: Effect) -> bool:
-    """A rate that asks for hours once, and no answer's cost."""
+    """A rate that asks for hours once, or takes a part of the player's day once (487), and no answer's cost. One within a card is the hours
+    that the card's own trip takes already."""
+    if effect.per is Per.ONCE and _takes(effect):
+        return not any(isinstance(t, CardTarget) for t in effect.within)
     return effect.on is On.NEED and effect.per is Per.ONCE and effect.unit is None and effect.reaches == (StoreTarget(HAND_HOURS),)
 
 

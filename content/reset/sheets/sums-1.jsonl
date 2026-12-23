@@ -295,6 +295,7 @@
 {"stretch": "ii-6", "from": "larder_ward's hand-hours", "source": "work:larder_ward"}
 {"stretch": "ii-6", "from": "latches' hand-hours", "source": "work:latches"}
 {"stretch": "ii-6", "from": "load_house's stages", "source": "stages:load_house"}
+{"stretch": "ii-6", "from": "meals F3 takes", "source": "takes:F3.meals"}
 {"stretch": "ii-6", "from": "meals carried out of the fire", "source": "game:fire_meals_saved"}
 {"stretch": "ii-6", "from": "o_swarm.drop's moth dust", "source": "80"}
 {"stretch": "ii-6", "from": "pale ash in the store", "source": "store:pale_ash"}

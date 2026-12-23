@@ -52,3 +52,19 @@ def test_a_season_takes_its_part_at_the_first_dawn_it_holds_at_and_once() -> Non
         marks.append(len(economy.claims))
     assert marks == [0, 1, 1, 2]
     assert economy.claims[0].source == EffectId("bind") and economy.claims[0].whole == int(Fraction(18, 25) * DAY)
+
+
+def test_a_part_that_goes_once_is_owed_as_its_when_first_holds_and_a_percentage_is_of_a_whole_day() -> None:
+    """Ruling 487."""
+    rope = replace(takes("rope", 25, "percent", ME, Per.ONCE), when=Atom(Fact.STATE, "chosen"))
+    made, owed = small(rope, counts=("chosen",)), list[list[int]]()
+    economy = holding()
+    for chosen in (0, 1, 0, 1):
+        loop = begun(economy, made, {**OPEN, (Fact.STATE, "chosen"): chosen})
+        assert loop.run(1) is None
+        economy = loop.economy
+        owed.append([c.whole for c in economy.claims])
+    assert owed == [[], [6 * 3600], [6 * 3600], [6 * 3600]]
+    of_a_card = small(replace(rope, within=(CardTarget(JOB),)), cards=(WALK,), counts=("chosen",))
+    loop = begun(holding(), of_a_card, {**OPEN, (Fact.STATE, "chosen"): 1})
+    assert loop.run(1) is None and not loop.economy.claims, "the trip takes them already"

@@ -157,6 +157,9 @@ class ScreenView:
     new: bool
     """Not opened by the player yet."""
 
+WORK = "hours"
+"""The sheets' id for an hour of work, beside the stores in a cost."""
+
 
 class Named(Enum):
     """What an id in View.names is an id of. Two kinds can use one id."""

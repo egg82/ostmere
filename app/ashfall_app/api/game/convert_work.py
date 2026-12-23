@@ -4,14 +4,10 @@ from fractions import Fraction
 
 from ...game.actions import Refusal, Why
 from ...game.screen import AnswerView, CardView, Odds, Party, QuestionView
-from ...game.work import Named, SettingView
+from ...game.work import WORK, Named, SettingView
 from . import work
 from .convert_words import hurts, link
 from .names import Names
-
-WORK = "hours"
-"""The sheets' id for an hour of work, beside the stores in a cost."""
-
 
 def percents(chances: tuple[Fraction, ...]) -> tuple[int, ...]:
     """Whole percents adding up to 100, for chances that add up to 1. One above nothing gets at least 1 and one short of certain at

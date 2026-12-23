@@ -153,7 +153,6 @@
 {"field": "for", "phrase": "sunk_brush_stretch", "kind": "measured", "ids": ["game:brush_stretches_sunk"]}
 {"field": "for", "phrase": "sunk_stone_stretch", "kind": "measured", "ids": ["game:stone_stretches_sunk"]}
 {"field": "for", "phrase": "sunk_stretch", "kind": "state", "ids": ["sunk_n"]}
-{"field": "for", "phrase": "three_days", "kind": "event", "ids": ["game:three_days"]}
 {"field": "for", "phrase": "time hurt, on any walk with that person", "kind": "measured", "ids": ["game:times_hurt"]}
 {"field": "for", "phrase": "trip", "kind": "tag", "ids": ["road_walk", "cart"]}
 {"field": "for", "phrase": "trip of that cart", "kind": "event", "ids": ["game:cart_trip"]}

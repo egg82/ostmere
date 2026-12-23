@@ -150,16 +150,21 @@ class Source:
         return tuple(self._move(g, key == "takes") for key in ("gives", "takes") for g in record.get(key, ()))
 
     def _move(self, g: Json, takes: bool) -> Move:
-        rows = self.targets.rows.get(("gift", g["what"])) or self.targets.rows.get(("of", g["what"])) or [{"ids": [g["what"]]}]
+        inner = g.get("part")
+        what = g["what"] if inner is None else inner["of"]
+        rows = self.targets.rows.get(("gift", what)) or self.targets.rows.get(("of", what)) or [{"ids": [what]}]
         row = rows[0]
         store, amount = names(row, "ids")[0], g["amount"]
         self.targets.target("store", store)
         each = g.get("each")
         if each is not None and (self.kinds.get(each) != "count" or amount in PARTS):
             raise ValueError(f"each: {each!r} is no count, or the amount is a part of the store")
+        if inner is not None and not (takes and amount in PARTS and inner["share"]):
+            raise ValueError("`part` is only for a take of `all` or `half`, and names the rates that say how much is in it")
         return Move(self.when(g["when"]), StoreId(store), PARTS[amount] if amount in PARTS else exact(amount), takes,
                     amount in PARTS, exact(g.get("leaves", 0)), None if row.get("upto") is None else Bound(row["upto"]),
-                    None if each is None else StateId(each))
+                    None if each is None else StateId(each),
+                    () if inner is None else tuple(self.rate("", name) for name in inner["share"]))
 
     def each[T](self, kind: str, make: Callable[[str, Json], T]) -> Iterator[tuple[str, T]]:
         """Every record of a kind made, or a problem that names it."""

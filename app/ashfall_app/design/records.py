@@ -78,6 +78,9 @@ class Move:
     """What an amount stops at: the room left in the store, or what is in it."""
     each: StateId | None = None
     """A count that `amount` is multiplied by, read as the scene plays."""
+    inside: tuple[EffectId, ...] = ()
+    """It comes out of a part of the store alone: whichever of these rates holds as the scene starts says what share is in it.
+    `leaves` is still of the whole store."""
 
 
 @dataclass(frozen=True)

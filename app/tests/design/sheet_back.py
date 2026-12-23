@@ -55,7 +55,8 @@ def moves(found: tuple[Move, ...]) -> Said:
         amount = {1: "all"}.get(int(m.amount), "half") if m.part else m.amount
         out["takes" if m.takes else "gives"].append(
             {"when": when(m.when), "what": str(m.store), "amount": amount, "leaves": m.leaves or None, "each": m.each,
-             "upto": m.upto.value if isinstance(m.upto, Bound) else m.upto})
+             "upto": m.upto.value if isinstance(m.upto, Bound) else m.upto,
+             "part": {"of": str(m.store), "share": list(m.inside)} if m.inside else None})
     return out
 
 
@@ -109,6 +110,7 @@ def rate(e: Effect) -> Said:
                         "cart_days": e.cart_days, "as_they_leave": e.as_they_leave, "no_cap": e.no_cap,
                         "past_floor": e.past_floor, "hurt": e.hurt and e.hurt.value, "clears": e.clears, "head_start": e.head_start,
                         "from": e.out_of, "pool": e.pool, "goes_out_with": e.goes_out_with, "shown_as": shown_as(e), "out_as": e.out_as, "claim_as": e.claim_as,
+                        "but": list(e.but), "cards": list(e.cards),
                         "after": e.after and {"rate": e.after.rate, "days": e.after.days}, "upto": e.upto.value if isinstance(e.upto, Bound) else e.upto}
 
 

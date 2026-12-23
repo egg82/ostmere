@@ -21,14 +21,14 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "solo_cards": 1, "entries": 1, "snares": 1, "pieces": 1},
            On.NEED: {"hand_hours": 5, "people_days": 2, "days": 5, "people": 12, "percent": 4},
            # Two skills' practice, and a cost that i-2/r_mary_wall takes already.
-           On.YIELD: {"hand_hours": 2, "percent": 2}, On.HOURS: {"claim": 81, "visit": 9}},
+           On.YIELD: {"hand_hours": 2, "percent": 2}, On.HOURS: {"claim": 80, "visit": 9}},
     "E4": {On.STORE: {"every": 5}},
     "E5": {On.CAP: {"people": 23, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 8},
            On.STORE: {"counted": 14}, On.HOURS: {"to have": 33, "people": 37}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
     "E6": {On.ODDS: {"percent_points": 8, "steps": 1, "percent": 2}},
     "E10": {On.CAP: {"season": 12, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 11},
-            On.STORE: {"loads": 3, "fires season": 8}, On.YIELD: {"fires season": 2, "fraction": 1},
+            On.STORE: {"loads": 3, "fires season": 6}, On.YIELD: {"fires season": 2, "fraction": 1},
             On.HOURS: {"season": 55, "week": 2}},
     "S1": {On.CAP: {"carts": 4, "loads": 5, "fraction_of_load": 3, "percent": 4, "fraction": 5, "sacks": 1, "legs_guarded": 1,
                     "flag": 1, "teams": 1}, On.ODDS: {"bad_nights": 2},

@@ -17,7 +17,7 @@ from ashfall_app.economy.hands.hours import cost_in_hours
 from ashfall_app.economy.owners import OWED, lacking, owing
 from ashfall_app.economy.limits.later import NOT_THE_TOWNS, OWED_RATES
 from ashfall_app.economy.hands.gives import handed
-from ashfall_app.economy.plan import Plan, town_stores
+from ashfall_app.economy.plan import Plan, town_stores, plan_of
 from ashfall_app.engine.core.ids import StoreId
 from tests.economy.small import rate, small
 
@@ -82,10 +82,11 @@ def test_hours_of_somebodys_day_that_nobody_brings_are_owed_and_an_answers_are_n
     assert lacking(cost, {cost.id}) is None
 
 
-def test_every_real_rate_of_hours_is_an_answers_cost_or_owed(made: Catalogue) -> None:
+def test_every_real_rate_of_hours_is_an_answers_cost_or_charged_once_or_owed(made: Catalogue) -> None:
     hours, passed_on = [e for e in made.effects.values() if e.on is On.HOURS], handed(made)
     costs = [e for e in hours if e.id in passed_on and cost_in_hours(e)]
-    assert len(costs) > 30 and sum(n for (on, _), n in owing(made).items() if on is On.HOURS) == len(hours) - len(costs)
+    once = [e for e in hours if e in plan_of(made).owed_once]
+    assert len(costs) > 30 and sum(n for (on, _), n in owing(made).items() if on is On.HOURS) == len(hours) - len(costs) - len(once)
 
 
 def named(table: Mapping[str, tuple[str, ...]]) -> list[EffectId]:
