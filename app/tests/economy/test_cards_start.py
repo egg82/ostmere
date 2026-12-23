@@ -98,6 +98,34 @@ def test_what_is_lost_by_the_way_goes_as_they_come_home() -> None:
     assert ends(loop, 12) and loop.run(13 * HOUR) is None and there(loop.economy, "strips") == 7
 
 
+def test_what_a_party_takes_along_goes_as_it_leaves_as_far_as_there_is_any_and_stops_nobody() -> None:
+    along = replace(eats("along", -2), on=On.STORE, walkers=None, as_they_leave=True)
+    for doer, stock, after in ((PARTY, 9, 7), (PARTY, 1, 0), (PARTY, 0, 0)):
+        walk = replace(WALK, doer=doer)
+        made = small(along, cards=(walk,))
+        loop = begun(send(holding(strips=stock), JOB, (A, B)), made, way("near"), out=12)
+        assert loop.run(1) is None and there(loop.economy, "strips") == after
+        assert [ends(loop, 13).last for _ in range(2)] == [False, True] and loop.run(3 * DAY) is None
+        assert there(loop.economy, "strips") == after
+
+
+def test_what_goes_along_is_read_as_they_leave() -> None:
+    along = replace(eats("along", -2, FAR), on=On.STORE, walkers=None, as_they_leave=True)
+    made = small(along, cards=(replace(WALK, stages=1),))
+    for left, home, after in (("near", "far", 9), ("far", "near", 7)):
+        out = begun(send(holding(strips=9), JOB, (A,)), made, way(left), out=12)
+        assert out.run(1) is None
+        back = begun(out.economy, made, way(home), out=12)
+        assert ends(back, 13) and back.run(DAY) is None and there(back.economy, "strips") == after
+
+
+def test_a_crew_that_nobody_leaves_with_takes_its_things_at_the_end() -> None:
+    along = replace(eats("along", -2), on=On.STORE, walkers=None, as_they_leave=True)
+    loop = begun(holding(strips=9), small(along, cards=(job(work_hh=(Case(ALWAYS, Fraction(6)),)),)), hands={"job": 1})
+    assert loop.run(HOUR) is None and there(loop.economy, "strips") == 9
+    assert ends(loop, 6) and loop.run(DAY) is None and there(loop.economy, "strips") == 7
+
+
 def test_of_two_builds_on_one_store_the_first_in_order_pays() -> None:
     first, second = (job({"wood": 6}, name, work_hh=(Case(ALWAYS, Fraction(6)),)) for name in ("a", "b"))
     made = small(cards=(first, second))
@@ -117,6 +145,7 @@ def test_what_the_player_does_waits_for_the_tap_whatever_it_costs() -> None:
         loop = begun(holding(), catalogue)
         assert loop.run(DAY) is None and why(loop, made) == (Wait.TAP,)
         assert ends(begun(send(loop.economy, JOB, ()), catalogue), 1).stage == 1
+    assert ends(begun(holding(), small(cards=(job(outcomes=ROLLS, at_once=True),))), 1).at == 0
     assert ends(begun(holding(), small(cards=(job(),))), 1).at == 0, "what is left finishes as it opens"
 
 

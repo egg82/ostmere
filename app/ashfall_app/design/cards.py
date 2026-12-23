@@ -140,6 +140,8 @@ class Card:
     crosses: bool = False
     street: str | None = None
     full_heat: bool = False
+    at_once: bool = False
+    """Nobody is sent on it: it finishes, and rolls, as soon as its `when` holds."""
 
 
 @dataclass(frozen=True)

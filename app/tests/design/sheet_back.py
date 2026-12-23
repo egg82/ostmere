@@ -98,7 +98,7 @@ def effect(e: Effect) -> Said:
 
 def rate(e: Effect) -> Said:
     return effect(e) | {"id": e.id, "takes_over": list(e.takes_over), "days": e.days, "sized_hh": e.sized_hh,
-                        "cart_days": e.cart_days, "upto": e.upto.value if isinstance(e.upto, Bound) else e.upto}
+                        "cart_days": e.cart_days, "as_they_leave": e.as_they_leave, "upto": e.upto.value if isinstance(e.upto, Bound) else e.upto}
 
 
 def _doer(card: Card) -> Said:
@@ -135,7 +135,7 @@ def card(c: Card) -> Said:
         "pool": s and s.pool, "until": c.until and when(c.until),
         "again": again if isinstance(again, str | None) else when(again),
         "takes_over": [{"when": when(w), "card": i} for w, i in c.takes_over], "lands": "light" if c.at_dawn else None,
-        "crosses": c.crosses, "street": c.street, "heat": "full" if c.full_heat else None, **_doer(c)}
+        "crosses": c.crosses, "street": c.street, "heat": "full" if c.full_heat else None, "at_once": c.at_once, **_doer(c)}
 
 
 def crew(c: Crew) -> Said:

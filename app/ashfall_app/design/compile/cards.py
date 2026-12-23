@@ -52,7 +52,7 @@ class Cards:
             Again.NIGHT if again == "night" else EachSeason(season) if season
             else both(src.when(again), *src.shut.get(name, ())) if again else None,
             tuple((src.when(t["when"]), CardId(t["card"])) for t in r.get("takes_over", ())), r.get("lands") == "light",
-            r.get("crosses", False), r.get("street"), r.get("heat") == "full")
+            r.get("crosses", False), r.get("street"), r.get("heat") == "full", r.get("at_once", False))
 
     def stores(self, raw: Json) -> Mapping[StoreId, Fraction]:
         """A card's own days and hours stand among its inputs under their item's name, as the sheets have them."""
