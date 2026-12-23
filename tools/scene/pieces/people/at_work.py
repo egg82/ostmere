@@ -18,6 +18,9 @@ CLEARING = (282.0, 246.0)
 """cast/sited_work.py's `clearing_a_spot`."""
 
 LAYERS: dict[str, tuple[str, Feet]] = {
+    "first_lying": ("figure_lying", LIE),
+    "on_arm": ("figure_arm", LIE),
+    "on_knees": ("figure_knees", LIE),
     "stood_up": ("figure_up", (LIE[0], LIE[1] + 2)),
     "by_fire": ("figure_by_fire", BY_FIRE),
     "on_stool": ("figure_on_stool", SEAT),

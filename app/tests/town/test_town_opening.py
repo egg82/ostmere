@@ -37,10 +37,16 @@ def player(state: dict[str, Any], light: Light, monkeypatch: pytest.MonkeyPatch,
 
 
 @pytest.mark.parametrize("light", [Light.DARK, Light.DAY, Light.DUSK, Light.NIGHT])
-@pytest.mark.parametrize(("state", "stands"), [({}, ("lying", 56, 152)), (UP, ("stood_up", 56, 152))])
+@pytest.mark.parametrize(("state", "stands"), [({}, ("first_lying", 56, 152)), (UP, ("stood_up", 56, 152))])
 def test_until_the_fire_is_lit_the_player_is_where_they_lay(state: dict[str, Any], stands: tuple[str, int, int], light: Light,
                                                             monkeypatch: pytest.MonkeyPatch) -> None:
     assert player(state, light, monkeypatch) == [stands]
+
+
+@pytest.mark.parametrize("light", [Light.DARK, Light.DAY])
+@pytest.mark.parametrize(("pushes", "drawn"), [(1, "on_arm"), (2, "on_knees")])
+def test_each_push_of_getting_up_is_drawn(pushes: int, drawn: str, light: Light, monkeypatch: pytest.MonkeyPatch) -> None:
+    assert player({"stage__stand_up": pushes}, light, monkeypatch) == [(drawn, 56, 152)]
 
 
 STOOL = LIT | {"done__make_stool": True}
@@ -60,7 +66,7 @@ def test_with_nothing_in_hand_they_sit_on_the_stool_only_while_its_theirs(state:
 def test_by_night_they_sleep_under_the_ruins_roof_until_there_is_a_lean_to(state: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
     built = state | {"stage__build_lean_to": 1, "done__build_lean_to": True}
     assert [[(x, y) for _, x, y in player(s, Light.NIGHT, monkeypatch)] for s in (state, built)] == [[(56, 152)], [(38, 242)]]
-    assert [[pose for pose, _, _ in player(s, Light.NIGHT, monkeypatch)] for s in (state, built)] == [["lying"], ["asleep"]]
+    assert [[pose for pose, _, _ in player(s, Light.NIGHT, monkeypatch)] for s in (state, built)] == [["first_lying"], ["asleep"]]
 
 
 @pytest.mark.parametrize("light", [Light.DARK, Light.DUSK])

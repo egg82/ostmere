@@ -339,6 +339,9 @@ _sheet = "1 | soften 0.55"
 [player]
 _sheet = "1 | weathered"
 stood_up = { today = "pieces.people.at_work.drawn stood_up" }
+first_lying = { today = "pieces.people.at_work.drawn first_lying" }
+on_arm = { today = "pieces.people.at_work.drawn on_arm" }
+on_knees = { today = "pieces.people.at_work.drawn on_knees" }
 by_fire = { today = "pieces.people.at_work.drawn by_fire" }
 on_stool = { today = "pieces.people.at_work.drawn on_stool" }
 by_fire_stool_away = { today = "pieces.people.at_work.drawn by_fire_stool_away" }
