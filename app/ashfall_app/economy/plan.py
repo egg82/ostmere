@@ -10,8 +10,10 @@ from ..design.effects import Do, Effect, Measured, On, Per, PlaceTarget, StoreTa
 from ..design.ids import EffectId, PlaceId, StateId
 from ..engine.core.ids import StoreId
 
-HOURS = {Per.HOUR: 1, Per.DAY: 24, Per.WEEK: 168}
-"""The `per` words that run evenly, and their hours. A NIGHT's amount goes in one piece at the dawn that ends it."""
+HOURS = {Per.HOUR: 1, Per.DAY: 24, Per.WEEK: 168, Per.NIGHT: 12}
+"""The `per` words that run evenly, and their hours. A NIGHT's are the dark ones, and what it brings comes at the dawn that ends it."""
+NIGHTFALL = 12 * 3_600
+"""Seconds from a dawn to the dusk after it, and from that to the next dawn (format.md, "Rates")."""
 AMOUNTS = {On.STORE, On.NEED, On.YIELD}
 """The kinds that put something in a store or take it out."""
 OUTGOING = {On.NEED}
@@ -43,7 +45,7 @@ class Plan:
     @cached_property
     def even(self) -> tuple[Effect, ...]:
         """Amounts that run by the hour, day or week."""
-        return tuple(e for e in self._flows if e.per in HOURS and e.unit is None)
+        return tuple(e for e in self._flows if e.per in HOURS and e.per is not Per.NIGHT and e.unit is None)
 
     @cached_property
     def nightly(self) -> tuple[Effect, ...]:
@@ -51,8 +53,7 @@ class Plan:
 
     @cached_property
     def spoiling(self) -> tuple[Effect, ...]:
-        """A part of what is there, lost by the day or night."""
-        return tuple(e for e in self._flows if e.unit == "fraction" and e.per in (Per.DAY, Per.NIGHT) and e.on is not On.YIELD)
+        return tuple(e for e in self._flows if spoils(e))
 
     @cached_property
     def _flows(self) -> tuple[Effect, ...]:
@@ -92,6 +93,13 @@ def town_stores(effect: Effect) -> tuple[StoreId, ...]:
     places = [w.place for w in effect.within if isinstance(w, PlaceTarget)]
     return tuple(t.store for t in effect.reaches if isinstance(t, StoreTarget)
                  and not any((place, t.store) in OWN_STORES for place in places))
+
+
+def spoils(effect: Effect) -> bool:
+    """A part of what is there, lost by the day or night, or once a season. A season's part of anything but a place's stores, such as
+    what some beds bear, is something else."""
+    by_season = effect.per is Per.SEASON and bool(town_stores(effect)) and all(isinstance(w, PlaceTarget) for w in effect.within)
+    return effect.unit == "fraction" and effect.on in (On.STORE, On.NEED) and (effect.per in (Per.DAY, Per.NIGHT) or by_season)
 
 
 def signed(effect: Effect) -> Fraction:

@@ -899,6 +899,14 @@
             "title": "Rules",
             "type": "array"
           },
+          "passed": {
+            "description": "The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run.",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Passed",
+            "type": "array"
+          },
           "full": {
             "items": {
               "$ref": "#/components/schemas/Waste"
@@ -914,6 +922,7 @@
           "active",
           "running",
           "rules",
+          "passed",
           "full"
         ],
         "title": "Day",
@@ -951,7 +960,7 @@
       },
       "DeleteMix": {
         "additionalProperties": false,
-        "description": "Every rule that runs the mix is removed by the server in the same action.",
+        "description": "The server removes every rule that runs the mix, and takes it out of every mix that holds it, in the same action.",
         "properties": {
           "kind": {
             "const": "delete_mix",
@@ -1802,6 +1811,22 @@
           "things"
         ],
         "title": "OrderRows",
+        "type": "object"
+      },
+      "Otherwise": {
+        "additionalProperties": false,
+        "description": "Always holds.",
+        "properties": {
+          "kind": {
+            "const": "otherwise",
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "title": "Otherwise",
         "type": "object"
       },
       "Part": {
@@ -2666,17 +2691,10 @@
       },
       "Rule": {
         "additionalProperties": false,
-        "description": "While `when` holds and no `unless` does, `mix` runs. The first rule that is on wins.",
+        "description": "While `when` holds, `mix` runs. The first rule that holds and whose mix can run wins.",
         "properties": {
           "when": {
-            "$ref": "#/components/schemas/Test"
-          },
-          "unless": {
-            "items": {
-              "$ref": "#/components/schemas/Test"
-            },
-            "title": "Unless",
-            "type": "array"
+            "$ref": "#/components/schemas/When"
           },
           "mix": {
             "$ref": "#/components/schemas/Id"
@@ -2684,7 +2702,6 @@
         },
         "required": [
           "when",
-          "unless",
           "mix"
         ],
         "title": "Rule",
@@ -2897,6 +2914,25 @@
           "days_left"
         ],
         "title": "Season",
+        "type": "object"
+      },
+      "SeasonIs": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "season",
+            "title": "Kind",
+            "type": "string"
+          },
+          "season_id": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "kind",
+          "season_id"
+        ],
+        "title": "SeasonIs",
         "type": "object"
       },
       "Seconds": {
@@ -3457,6 +3493,39 @@
         "title": "StoreAfter",
         "type": "object"
       },
+      "StoreLevel": {
+        "additionalProperties": false,
+        "description": "Holds once the store is over, or under, `level_units`, and goes on holding until it is back at `until_units`.",
+        "properties": {
+          "kind": {
+            "const": "store",
+            "title": "Kind",
+            "type": "string"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "over": {
+            "title": "Over",
+            "type": "boolean"
+          },
+          "level_units": {
+            "$ref": "#/components/schemas/Units"
+          },
+          "until_units": {
+            "$ref": "#/components/schemas/Units"
+          }
+        },
+        "required": [
+          "kind",
+          "store",
+          "over",
+          "level_units",
+          "until_units"
+        ],
+        "title": "StoreLevel",
+        "type": "object"
+      },
       "TapOn": {
         "additionalProperties": false,
         "description": "What a line waits for: marked in the picture at x, y (pixels), with a button that has its name.",
@@ -3481,49 +3550,6 @@
         "title": "TapOn",
         "type": "object"
       },
-      "Test": {
-        "additionalProperties": false,
-        "description": "The player's own condition. It starts at `on_level` and stops at `off_level`.",
-        "properties": {
-          "watched": {
-            "$ref": "#/components/schemas/Watched"
-          },
-          "id": {
-            "$ref": "#/components/schemas/Id"
-          },
-          "turn": {
-            "$ref": "#/components/schemas/Turn"
-          },
-          "on_level": {
-            "description": "Engine units for a store, a level for a skill, times done for a card; basis points of the cap where `on_of_cap` or `off_of_cap` says so.",
-            "title": "On Level",
-            "type": "integer"
-          },
-          "off_level": {
-            "title": "Off Level",
-            "type": "integer"
-          },
-          "on_of_cap": {
-            "title": "On Of Cap",
-            "type": "boolean"
-          },
-          "off_of_cap": {
-            "title": "Off Of Cap",
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "watched",
-          "id",
-          "turn",
-          "on_level",
-          "off_level",
-          "on_of_cap",
-          "off_of_cap"
-        ],
-        "title": "Test",
-        "type": "object"
-      },
       "Thing": {
         "additionalProperties": false,
         "description": "Something on screen by its id and its name.",
@@ -3541,14 +3567,6 @@
         ],
         "title": "Thing",
         "type": "object"
-      },
-      "Turn": {
-        "enum": [
-          "at_least",
-          "at_most"
-        ],
-        "title": "Turn",
-        "type": "string"
       },
       "Units": {
         "description": "An amount of a store in engine units: 3600000 to one item.",
@@ -3852,14 +3870,26 @@
         "title": "Waste",
         "type": "object"
       },
-      "Watched": {
-        "enum": [
-          "store",
-          "skill",
-          "card"
-        ],
-        "title": "Watched",
-        "type": "string"
+      "When": {
+        "discriminator": {
+          "mapping": {
+            "otherwise": "#/components/schemas/Otherwise",
+            "season": "#/components/schemas/SeasonIs",
+            "store": "#/components/schemas/StoreLevel"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/StoreLevel"
+          },
+          {
+            "$ref": "#/components/schemas/SeasonIs"
+          },
+          {
+            "$ref": "#/components/schemas/Otherwise"
+          }
+        ]
       },
       "Why": {
         "enum": [

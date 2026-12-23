@@ -210,14 +210,15 @@ def largest_mix() -> r.Shown:
     big = mix(24)
     nested = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
                    parts=[d.MixPart(kind="mix", mix="m1", share=5000), d.CardPart(kind="card", card="c31", share=2500)])
-    test = d.Test(watched=d.Watched.STORE, id="s01", turn=d.Turn.AT_MOST, on_level=2000, off_level=4000, on_of_cap=True, off_of_cap=True)
+    rules = [d.Rule(when=d.StoreLevel(kind="store", store="s01", over=False, level_units=2000, until_units=4000), mix="m2"),
+             d.Rule(when=d.SeasonIs(kind="season", season_id="wet"), mix="m1"), d.Rule(when=d.Otherwise(kind="otherwise"), mix="m1")]
     waste = d.Waste(card="c04", store="s04", name="marbles", wasted=1600)
     claims = [("e2", "The first coat on the mill", 5000, False), ("e3", "What you promised the bakery", 4000, False),
               ("e4", "Carrying the ladder home", 2500, True)]
     return view(
         cards=[card(i) for i in range(24)], mixes=[big, nested],
         bar=d.DayBar(claims=[d.Claim(source=s, name=n, share=x, fails=f) for s, n, x, f in claims], hands=d.Hands(free=3, jobs=5)),
-        days=[day(0, rules=[d.Rule(when=test, unless=[], mix="m2")], running="m2", full=[waste]), day(1), day(2), day(9, crew=True)],
+        days=[day(0, rules=rules, running="m2", full=[waste]), day(1), day(2), day(9, crew=True)],
         landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 3 * DAY, short_of=STORES[1]),
                   a.Landing(card="c02", name=card(2).name, lands_at=None, short_of=STORES[5])])
 

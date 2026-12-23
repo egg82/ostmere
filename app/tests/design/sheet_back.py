@@ -72,7 +72,7 @@ def state(s: StateDef) -> Said:
 
 def beat(b: Beat) -> Said:
     lands = f"card:{b.lands.card}@{b.lands.stage}" if isinstance(b.lands, OnStage) else "light" if b.lands.light else "visit"
-    return {"id": b.id, "when": when(b.when), "lands": lands, "light": b.light, "who": list(b.who), "place": b.place,
+    return {"id": b.id, "when": when(b.when), "hush": when(b.hush), "lands": lands, "light": b.light, "who": list(b.who), "place": b.place,
             "backdrop": b.backdrop, "sets": sets(b.sets), "at_once": b.at_once, "repeats": b.repeats, "says": b.says,
             "waits_for": list(b.waits_for), "reopens": [{"when": when(w), "card": c} for w, c in b.reopens],
             "clears": [{"when": when(c.when), "scene": c.scene, "states": list(c.states)} for c in b.clears], **moves(b.moves)}
@@ -159,7 +159,7 @@ def blank(b: Blank) -> Said:
 def line(n: Line) -> Said:
     tap = n.tap and ({"name": n.tap.name, "spot": n.tap.spot} if n.tap.name else True)
     return {"id": n.id, "in": n.where.value if isinstance(n.where, Slot) else n.where, "seq": n.seq, "who": n.who,
-            "when": when(n.when), "text": n.text, "sets": sets(n.sets), "silent": n.silent, "tap": tap, "struck": n.struck,
+            "when": when(n.when), "hush": when(n.hush), "text": n.text, "sets": sets(n.sets), "silent": n.silent, "tap": tap, "struck": n.struck,
             "fills": {k: blank(b) for k, b in n.blanks.items()}}
 
 

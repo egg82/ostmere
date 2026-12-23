@@ -14,6 +14,7 @@ from ..engine.core.ids import CardId, SkillId, StoreId
 from .changes import move, pay, reopen, show, tell_raids
 from .loop import Loop
 from .night import Dawned, passed
+from .plan import NIGHTFALL
 from .state import Economy, Finished, Orders, RaidState
 
 
@@ -63,10 +64,10 @@ class Dawn(Enum):
     BILL = "bill"
 
 
-def begin(catalogue: Catalogue) -> Economy:
-    """The economy at time 0. What a store, a card or anybody's day isn't named for has never been touched."""
+def begin(catalogue: Catalogue, first_dawn: int) -> Economy:
+    """The economy at time 0, with the calendar's `first_dawn`. What a store, a card or anybody's day isn't named for has never been touched."""
     return Economy(0, {}, {}, {}, (), {}, (), (), (), (), {}, Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()),
-                   frozenset(), {}, {})
+                   frozenset(), {}, {}, first_dawn - NIGHTFALL)
 
 
 def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int) -> Step:
@@ -87,7 +88,7 @@ def _step(loop: Loop, before: Mapping[StateId, Value], facts: Facts, finished: F
 
 
 def dawn(economy: Economy, catalogue: Catalogue, facts: Facts, due: frozenset[Dawn], seed: int) -> Step:
-    """What a night took and what this dawn brings: fuel, feeds, the bill, raids, heals and rolls. `run` has come to this instant."""
+    """What spoiled in the night and what this dawn brings: fuel, feeds, the bill, raids, heals and rolls. `run` has come to this instant."""
     loop = Loop(economy, catalogue, facts)
     town = loop.now().town
     before = dict(loop.live.counts)

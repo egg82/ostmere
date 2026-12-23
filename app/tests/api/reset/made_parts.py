@@ -94,5 +94,5 @@ def answer(i: int, button: str, text: str, **over: object) -> k.Answer:
 
 def day(i: int, crew: bool = False, **over: object) -> d.Day:
     owner = Thing(id="player", name="You") if i == 0 else Thing(id="g1", name="The painters") if crew else PEOPLE[i]
-    return d.Day.model_validate({"owner": owner.id, "name": owner.name, "is_crew": crew, "active": "m1", "running": "m1", "rules": [],
+    return d.Day.model_validate({"owner": owner.id, "name": owner.name, "is_crew": crew, "active": "m1", "running": "m1", "rules": [], "passed": [],
                                  "full": [], **over})
