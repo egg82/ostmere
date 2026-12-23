@@ -33,6 +33,7 @@
 .mix-tile:hover { background-color: var(--press); }
 .mix-tile[aria-checked="true"] { color: var(--ink-hi); background-color: var(--press); box-shadow: inset 0 0 0 2px var(--ink-hi); }
 .tile-share { color: var(--ink-hi); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tile-gave { color: var(--ink-dim); font-variant-numeric: tabular-nums; }
 .mix-tile.none { color: var(--ink-dim); }
 .mix-tile.outside { background-image: none; box-shadow: inset 0 0 0 1px var(--rule); }
 .mix-tile.outside[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--ink-hi); }

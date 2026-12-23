@@ -6,7 +6,7 @@ import { hueOf } from "./bar";
 import { percent } from "./facts";
 import { keyOf, type Ref } from "./shares";
 
-export interface Tile { ref: Ref; name: string; share: number; /** Its place on the bar. Null: it isn't in the mix. */ order: number | null; full: string | null; gone: boolean }
+export interface Tile { ref: Ref; name: string; share: number; /** Its place on the bar. Null: it isn't in the mix. */ order: number | null; full: string | null; gone: boolean; /** What it gave to the card just added. */ gave: number }
 
 export interface Grid {
   readonly node: HTMLElement;
@@ -14,7 +14,8 @@ export interface Grid {
   focus(): void;
 }
 
-export function tileGrid(ctx: ScreenContext, choose: (r: Ref) => void): Grid {
+/** A press on a tile that isn't in the mix adds it; the arrows only choose. */
+export function tileGrid(ctx: ScreenContext, choose: (r: Ref) => void, add: (r: Ref) => void): Grid {
   const node = el("div", "mix-tiles");
   node.setAttribute("role", "radiogroup");
   let rows = new Map<string, { node: HTMLElement }>();
@@ -35,7 +36,10 @@ export function tileGrid(ctx: ScreenContext, choose: (r: Ref) => void): Grid {
     button.type = "button";
     button.setAttribute("role", "radio");
     button.dataset["part"] = keyOf(t.ref);
-    button.addEventListener("click", () => { choose(t.ref); });
+    button.addEventListener("click", () => {
+      const now = shown.find((s) => keyOf(s.ref) === keyOf(t.ref));
+      (now?.order === null ? add : choose)(t.ref);
+    });
     return { node: button };
   }
 
@@ -51,7 +55,8 @@ export function tileGrid(ctx: ScreenContext, choose: (r: Ref) => void): Grid {
       button.setAttribute("aria-checked", String(on));
       button.tabIndex = on || (at === null && i === 0) ? 0 : -1;
       button.replaceChildren(
-        el("b", "tile-share", t.order === null ? "+" : `${percent(t.share)}%`), " ", el("span", "tile-name", t.name),
+        el("b", "tile-share", t.order === null ? "+" : `${percent(t.share)}%`), " ",
+        ...(t.gave === 0 ? [] : [el("span", "tile-gave", `\u2212${percent(t.gave)}%`), " "]), el("span", "tile-name", t.name),
         ...(t.gone ? [" ", el("span", "tile-mark", ctx.word("retired"))] : []),
         ...(t.full === null ? [] : [" ", el("span", "tile-mark full", ctx.word("full")), el("span", "heard-only", ` ${t.full}`)]));
     });

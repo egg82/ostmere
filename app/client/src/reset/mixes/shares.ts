@@ -1,5 +1,6 @@
 // The shares of one mix as the player sets them. Nothing here touches the page or knows what a share is worth.
 import type { Wire } from "../../api/reset";
+import { apportion } from "../../game/mixes/mix";
 
 export type Part = Wire["SaveMix"]["parts"][number];
 export type Ref = { kind: Part["kind"]; id: string };
@@ -22,6 +23,15 @@ export function withShare(parts: readonly Part[], r: Ref, share: number): Part[]
   const most = shareOf(parts, r) + Math.max(0, idleOf(parts));
   const set = part(r, Math.min(most, Math.max(0, Math.round(share))));
   return parts.some((p) => same(p, r)) ? parts.map((p) => (same(p, r) ? set : p)) : [...parts, set];
+}
+
+/** A card or mix joins with today's first share, an equal slice: out of the idle time, and what that lacks from the others in proportion. */
+export function joined(parts: readonly Part[], r: Ref): Part[] {
+  const others = kept(parts).filter((p) => !same(p, r)).sort((a, b) => b.share - a.share);   // largest first: it takes the rounding
+  const mine = Math.floor(WHOLE / (others.length + 1));
+  const gives = apportion(others.map((p) => p.share), Math.max(0, mine - Math.max(0, idleOf(parts))));
+  const given = new Map(others.map((p, i) => [keyOf(refOf(p)), gives[i]!]));
+  return [...parts.filter((p) => !same(p, r)).map((p) => ({ ...p, share: p.share - (given.get(keyOf(refOf(p))) ?? 0) })), part(r, mine)];
 }
 
 /** The next whole percent up or down, so that whole percents are reached from any share by the buttons alone. */

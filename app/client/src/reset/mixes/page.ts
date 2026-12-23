@@ -15,7 +15,7 @@ import { Forecast } from "./forecast";
 import { tileGrid } from "./grid";
 import { mixHead } from "./head";
 import type { Showing } from "./offered";
-import { idleOf, kept, keyOf, shareOf, withShare, type Ref } from "./shares";
+import { idleOf, joined, kept, keyOf, refOf, shareOf, withShare, type Part, type Ref } from "./shares";
 import { mixTools } from "./tools";
 import { conflict } from "./twice";
 
@@ -41,6 +41,8 @@ export class MixPage implements Screen {
   private owner = "";
   private chosen: Ref | null = null;
   private saving = false;
+  /** What each gave to the card added last, shown while the shares are still as that left them. */
+  private gave: { parts: readonly Part[]; by: Map<string, number> } | null = null;
 
   constructor(private readonly ctx: ScreenContext, private readonly drafts: Drafts, close: () => void) {
     this.forecast = new Forecast(ctx.actions, () => { this.redraw(); });
@@ -49,7 +51,7 @@ export class MixPage implements Screen {
       undo: () => { this.edit(undone); }, save: () => { void this.save(false); },
     });
     this.bar = dayBar(ctx);
-    this.grid = tileGrid(ctx, (r) => { this.chosen = r; this.redraw(); });
+    this.grid = tileGrid(ctx, (r) => { this.chosen = r; this.redraw(); }, (r) => { this.join(r); });
     this.tools = mixTools(ctx, { back: () => { this.look({ kind: "mix" }); }, add: () => { this.look({ kind: "add" }); }, saveNew: () => { void this.save(true); } });
     this.effect = effects(ctx, (store) => {
       const on = this.now?.showing;
@@ -91,6 +93,15 @@ export class MixPage implements Screen {
     this.said.textContent = "";
     this.ask();
     this.redraw();
+  }
+
+  private join(r: Ref): void {
+    if (!this.now) return;
+    const before = this.now.draft.now, parts = joined(before, r);
+    this.gave = { parts, by: new Map(parts.map((p) => [keyOf(refOf(p)), Math.max(0, shareOf(before, refOf(p)) - p.share)])) };
+    this.chosen = r;
+    this.edit((d) => stepped(d, parts, false));
+    this.look({ kind: "mix" });
   }
 
   private restart(): void {
@@ -154,7 +165,8 @@ export class MixPage implements Screen {
     this.twice.draw(elsewhere ? { saved: mix.parts, mine: draft.now } : null);
     const label = this.label(now, tiles.length > 0);
     const full = tiles.map((t) => this.wasted(t));
-    this.grid.draw(tiles.map((t, i) => ({ ...t, full: full[i] ?? null })), key, label);
+    const gave = this.gave?.parts === draft.now ? this.gave.by : null;
+    this.grid.draw(tiles.map((t, i) => ({ ...t, full: full[i] ?? null, gave: gave?.get(keyOf(t.ref)) ?? 0 })), key, label);
     this.tools.draw(now, label);
     const limit = now.showing.kind === "store" ? now.showing.store : null;
     this.effect.draw({ view, after, waiting: this.forecast.waiting, full: full.filter((f) => f !== null), limit });

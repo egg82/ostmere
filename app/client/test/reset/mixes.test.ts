@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import { Drafts, edited, fresh, stepped, undone } from "../../src/reset/mixes/drafts";
-import { alike, holds, idleOf, kept, nudged, typed, withShare, type Part } from "../../src/reset/mixes/shares";
+import { alike, holds, idleOf, joined, kept, nudged, typed, withShare, type Part } from "../../src/reset/mixes/shares";
 import { FakeEvent, type FakeEl } from "../fake-dom";
 import { page, payload, wait, type Page } from "./page";
 
@@ -126,3 +126,22 @@ assert.deepEqual(all(p, ".mix-tile").map((t) => t.dataset["part"]), ["card:c05"]
 assert.ok(button(p, "\u2039\u00a0\u00a0Cards that make rope"));
 press(all(p, ".effect-goal")[1]!);
 assert.equal(all(p, ".mix-tile").length, 24);
+
+// adding: the first share is an equal slice, out of the idle time and then from the others in proportion
+const card = (id: string): { kind: "card"; id: string } => ({ kind: "card", id });
+assert.deepEqual(joined([c("a", 5000), c("b", 5000)], card("z")), [c("a", 3333), c("b", 3334), c("z", 3333)]);
+assert.deepEqual(joined([c("a", 6000), c("b", 3000)], card("z")), [c("a", 4444), c("b", 2223), c("z", 3333)]);
+assert.deepEqual(joined([c("a", 2000), c("b", 1000)], card("z")), [c("a", 2000), c("b", 1000), c("z", 3333)]);
+assert.deepEqual(joined([c("a", 0), c("b", 10_000)], card("z")), [c("a", 0), c("b", 5000), c("z", 5000)]);
+for (const full of [[9998, 1, 1], [3333, 3333, 3334], [1, 9999]]) assert.equal(idleOf(joined(full.map((s, i) => c(`c${i}`, s)), card("z"))), 0);
+
+// a press on a tile outside the mix adds it, each tile says what it gave, and one undo gives it all back
+p = await opened(SMALL);
+set(p, ".dock-number", "100", "change");
+const before = shares(p);
+press(button(p, "Add"));
+press(all(p, ".mix-tile")[0]!);
+assert.equal(all(p, ".mix-tile").length, before.length + 1);
+assert.ok(all(p, ".tile-gave").length > 0 && all(p, ".tile-gave")[0]!.textContent.startsWith("\u2212"));
+press(button(p, "\u21b6"));
+assert.deepEqual([shares(p), all(p, ".tile-gave").length], [before, 0]);
