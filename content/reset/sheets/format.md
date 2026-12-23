@@ -419,7 +419,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 
 ## The opening's own files and fields
 
-The first two days are the stretch `i-0`. The files and fields below, `second_day`, `dark_until` and `same_pace` are its alone: `check` refuses them in any other stretch.
+The first two days are the stretch `i-0`. The files and fields below, `second_day`, `light` in `stretch.json` and `same_pace` are its alone: `check` refuses them in any other stretch.
 
 | File | One record is | Fields |
 |---|---|---|
@@ -439,7 +439,8 @@ The first two days are the stretch `i-0`. The files and fields below, `second_da
   - `outlives`: the card, rate or scene record goes on until `until`, which may name a later sheet's records. `to` is the card that follows it, if one does.
     A scene record isn't drawn while its `until` holds, and is drawn again if it stops holding. `!always` is for one that stands for good.
 - A word that only the opening's `targets.jsonl` has can't be used by another stretch's rate.
-- `dark_until` in `stretch.json` is a condition. Until it first holds, the town's picture is darker than on any night, at whatever hour. After that it is lit as on any other day or night.
+- `light` in `stretch.json` is how the town's picture is lit while the opening lasts, whatever the player's clock says: a list of `{"when", "light"}`, first match first, the last `always`. A light is `dark` (darker than any night), `night`, `dusk` or `day`. Everybody is on the `night` side of their record in `night`, and on the `day` side in the others.
+  After the hand-over the picture keeps the last of these until the clock's next dawn or nightfall, and goes by the clock from then on. Rates that act after dark always go by the clock.
 - `"lands": "now"` on a beat: the scene comes in the instant its `when` holds. It can't be `at_once` or `repeats`, and may have no words.
 - `"again": "tap"` on a card: each tap does it again.
 - `"glows": true` on a card: it glows until it is first done. Only one does at a time, the first in file order that can be started, and it goes on glowing while something else has the hands. A tap on it cuts in on a line that the queue or a rule runs.
