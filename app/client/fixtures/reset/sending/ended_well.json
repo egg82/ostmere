@@ -867,7 +867,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c21",
@@ -904,7 +905,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c22",
@@ -941,7 +943,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c23",
@@ -979,7 +982,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c24",
@@ -1018,7 +1022,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c25",
@@ -1056,7 +1061,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c26",
@@ -1091,7 +1097,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    }
   ],
   "stores": [

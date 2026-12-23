@@ -427,6 +427,11 @@ export interface components {
              *     hands is done, as things go now. Null: it can be now, or nobody can say when.
              */
             opens_at: components["schemas"]["At"] | null;
+            /**
+             * Times
+             * @description How often the player did it, however it was asked for. Null: it doesn't repeat by their hand.
+             */
+            times: number | null;
         };
         /**
          * CardChange

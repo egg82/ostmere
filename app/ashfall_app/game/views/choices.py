@@ -114,3 +114,5 @@ class CardView:
     queue_as: Queueing | None = None
     opens_at: int | None = None
     glows: bool = False
+    times: int | None = None
+    """How often the player did it. None: it doesn't repeat by their hand."""

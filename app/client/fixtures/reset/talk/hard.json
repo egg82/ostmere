@@ -429,7 +429,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c01",
@@ -570,7 +571,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c02",
@@ -625,7 +627,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c03",
@@ -680,7 +683,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c04",
@@ -722,7 +726,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c05",
@@ -766,7 +771,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c06",
@@ -821,7 +827,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c07",
@@ -876,7 +883,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c08",
@@ -931,7 +939,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c09",
@@ -991,7 +1000,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c10",
@@ -1046,7 +1056,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c11",
@@ -1101,7 +1112,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c12",
@@ -1156,7 +1168,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c13",
@@ -1211,7 +1224,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c14",
@@ -1272,7 +1286,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c15",
@@ -1320,7 +1335,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c16",
@@ -1375,7 +1391,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c17",
@@ -1430,7 +1447,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c18",
@@ -1485,7 +1503,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c19",
@@ -1540,7 +1559,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c20",
@@ -1821,7 +1841,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c21",
@@ -1876,7 +1897,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c22",
@@ -1931,7 +1953,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c23",
@@ -1986,7 +2009,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c24",
@@ -2041,7 +2065,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c25",
@@ -2096,7 +2121,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c26",
@@ -2151,7 +2177,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c27",
@@ -2206,7 +2233,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c28",
@@ -2241,7 +2269,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c29",
@@ -2321,7 +2350,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    }
   ],
   "stores": [
