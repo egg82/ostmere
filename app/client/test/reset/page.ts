@@ -14,6 +14,10 @@ export const filesIn = (dir: string, end: string): string[] =>
   readdirSync(dir).flatMap((f) => (f.endsWith(end) ? [f] : f.includes(".") ? [] : filesIn(`${dir}/${f}`, end).map((g) => `${f}/${g}`)));
 export const wait = (ms = 0): Promise<void> => new Promise((done) => { setTimeout(done, ms); });
 
+/** A reply with the save it carries changed. */
+export const changed = <T extends object>(got: T, change: (view: Wire["View"]) => Wire["View"]): T =>
+  ("view" in got && got.view ? { ...got, view: change(got.view as Wire["View"]) } : got);
+
 export interface Page {
   root: FakeEl;
   server: FixtureServer;

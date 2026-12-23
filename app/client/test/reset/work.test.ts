@@ -5,7 +5,7 @@ import type { Wire } from "../../src/api/reset";
 import { span } from "../../src/reset/shell/clock";
 import { workersOf } from "../../src/reset/work/facts";
 import type { FakeEl } from "../fake-dom";
-import { page, payload, wait, watching, type Page } from "./page";
+import { changed, page, payload, wait, watching, type Page } from "./page";
 
 const head = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === id)!;
 const card = (p: Page, id: string): FakeEl => head(p, id).closest(".work-card")!;
@@ -122,11 +122,8 @@ const button = (q: Page, id: string): FakeEl => card(q, id).querySelector(".card
 p = await page(["first_day"], (server) => {
   const open = server.open, act = server.act;
   let free = false;
-  const freed = <T extends { kind: string }>(got: T): T => {
-    const v = (got as unknown as Wire["Shown"]).view;
-    if (!free || got.kind !== "view") return got;
-    return { ...got, view: { ...v, cards: v.cards.map((c) => (c.card === "c02" ? { ...c, blocked: null, one_tap: "start" } : c)) } };
-  };
+  const unblocked = (c: Wire["Card"]): Wire["Card"] => (c.card === "c02" ? { ...c, blocked: null, one_tap: "start" } : c);
+  const freed = <T extends object>(got: T): T => (free ? changed(got, (v) => ({ ...v, cards: v.cards.map(unblocked) })) : got);
   server.act = async (request) => { free = true; return freed(await act(request)); };
   server.open = async () => freed(await open());
 });

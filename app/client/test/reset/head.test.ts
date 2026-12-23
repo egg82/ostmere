@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import { rateWriter } from "../../src/reset/head/rates";
 import { fakeDocument, type FakeEl } from "../fake-dom";
-import { filesIn, page, payload, wait, type Page } from "./page";
+import { changed, filesIn, page, payload, wait, type Page } from "./page";
 
 const sized: (() => void)[] = [];
 Object.assign(globalThis, { ResizeObserver: class { constructor(tell: () => void) { sized.push(tell); } observe(): void { /* the test says when */ } } });
@@ -131,10 +131,7 @@ assert.equal(sent.length, 3);
 p = await page(["first_day"], (server) => {
   const open = server.open, act = server.act;
   let off = false;
-  const fewer = <T extends { kind: string }>(got: T): T => {
-    const v = (got as unknown as Wire["Shown"]).view;
-    return off && got.kind === "view" ? { ...got, view: { ...v, felt: v.felt.slice(1).reverse() } } : got;
-  };
+  const fewer = <T extends object>(got: T): T => (off ? changed(got, (v) => ({ ...v, felt: v.felt.slice(1).reverse() })) : got);
   server.act = async (request) => { off = true; return fewer(await act(request)); };
   server.open = async () => fewer(await open());
 });
@@ -150,6 +147,6 @@ assert.equal(p.root.querySelectorAll(".chip").length, 0);
 assert.ok(one(p, ".felt").hidden, "none on draws no row");
 p = await page(["scene_taps"], (server) => {
   const open = server.open;
-  server.open = async () => { const got = await open(); return got.kind === "view" ? { ...got, view: { ...got.view, felt: view("first_day").felt } } : got; };
+  server.open = async () => changed(await open(), (v) => ({ ...v, felt: view("first_day").felt }));
 });
 assert.ok(one(p, ".felt").hidden, "a scene has the goal alone");
