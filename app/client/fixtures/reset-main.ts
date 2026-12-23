@@ -1,0 +1,21 @@
+// FIXTURE entry, never shipped (node build.mjs --fixtures build-dev): the new game's page on payloads of fixtures/reset, opened as
+// reset.html#open=scene_taps&then=scene_day,close_end. `open` is a file's name; each scene that ends brings the next of `then`.
+import { start } from "../src/reset/index";
+import type { Wire } from "../src/api/reset";
+import { fixtureArt } from "./reset-art";
+import { fixtureServer, type Payload } from "./reset-server";
+
+const load = async <T extends Payload>(name: string): Promise<T> => {
+  const got = await fetch(`payloads/${name}.json`);
+  if (!got.ok) throw new Error(`no payload ${name} in fixtures/reset`);
+  return await got.json() as T;
+};
+const hash = new URLSearchParams(location.hash.slice(1));
+const names = [hash.get("open") ?? "quiet", ...(hash.get("then") ?? "").split(",").filter((n) => n !== "")];
+addEventListener("hashchange", () => location.reload());
+
+const server = fixtureServer(await Promise.all(names.map((n) => load(n))), await load<Wire["Shown"]>("quiet"));
+Object.assign(window, { asked: server.asked });   // for a script that drives the page
+const root = document.getElementById("page");
+if (!root) throw new Error("reset.html has no #page");
+await start(root, server, fixtureArt);

@@ -12,7 +12,7 @@ from test_compile_sheets import compiled, raw
 from ashfall_app.design.effects import Effect
 from ashfall_app.design.ids import EffectId
 
-pytestmark = pytest.mark.usefixtures("sheets_compiled")
+pytestmark = pytest.mark.usefixtures("made")
 
 type Said = dict[str, Any]
 type Pair = tuple[str, Said, Said]
@@ -35,14 +35,9 @@ def in_order(kind: str, latest_first: bool = False) -> list[tuple[str, Said]]:
     return sorted(raw()[kind], key=lambda r: order().index(r[0]) * (-1 if latest_first else 1) if r[0] else 0)
 
 
-@cache
-def opening() -> dict[str, Any]:
-    return {at: condition(r["opens"]) for at, r in raw()["stretch"]}
-
-
 def gate(at: str) -> Any:
     """What the compile puts before each record of a stretch."""
-    return opening()[at]
+    return "atom", f"opened:{at}"
 
 
 @cache
@@ -105,24 +100,24 @@ def counting(r: Said, at: str = "") -> Said:
 
 
 def stretches() -> Iterable[Pair]:
-    for (_, r), s in zip(in_order("stretch"), compiled()[0].stretches, strict=True):
+    for (_, r), s in zip(in_order("stretch"), compiled().stretches, strict=True):
         plain = {k: v for k, v in said("stretch", r).items() if k != "closes"}
         yield s.id, plain, full({"id": s.id, "opens": back.when(s.opens), "ends": back.when(s.ends)})
 
 
 def states() -> Iterable[Pair]:
-    for (_, r), s in zip(in_order("states"), list(compiled()[0].states.values())[:len(raw()["states"])], strict=True):
+    for (_, r), s in zip(in_order("states"), list(compiled().states.values())[:len(raw()["states"])], strict=True):
         yield s.id, said("states", ({"start": 0} if r["kind"] == "count" else {}) | r), full(back.state(s))
 
 
 def beats() -> Iterable[Pair]:
-    for (at, r), b in zip(in_order("beats"), compiled()[0].beats.values(), strict=True):
+    for (at, r), b in zip(in_order("beats"), compiled().beats.values(), strict=True):
         got = back.beat(b)
         yield b.id, with_stores(said("beats", r)), full(got | {"when": own(at, got["when"], hushes(at))})
 
 
 def offers() -> Iterable[Pair]:
-    for (at, r), q in zip(in_order("offers"), compiled()[0].questions.values(), strict=True):
+    for (at, r), q in zip(in_order("offers"), compiled().questions.values(), strict=True):
         got, want, bars = back.question(q), said("offers", r), shuts("offers", q.id)
         parts = [*want["answers"], *want.get("change", {}).get("answers", ())]
         for a in (*parts, want.get("left", {})):
@@ -139,7 +134,7 @@ def offers() -> Iterable[Pair]:
 
 
 def play() -> Iterable[Pair]:
-    for (at, r), c in zip(in_order("play"), compiled()[0].cards.values(), strict=True):
+    for (at, r), c in zip(in_order("play"), compiled().cards.values(), strict=True):
         bars, got = shuts("cards", c.id), back.card(c)
         yield c.id, _card(r, bars), full(got | {"when": own(at, got["when"], bars)})
 
@@ -183,7 +178,7 @@ def _laid_up(r: Said, who: Said) -> list[str]:
 
 
 def lines() -> Iterable[Pair]:
-    got = {n.id: n for group in compiled()[0].lines.values() for n in group}
+    got = {n.id: n for group in compiled().lines.values() for n in group}
     kinds = {r["id"]: r["kind"] for _, r in raw()["states"]}
     sums = {(r["stretch"], r["from"]): r for _, r in raw()["sums"]}
     assert len(got) == len(raw()["lines"])
@@ -199,7 +194,7 @@ def lines() -> Iterable[Pair]:
 
 
 def rates() -> Iterable[Pair]:
-    effects = compiled()[0].effects
+    effects = compiled().effects
     assert len(raw()["rates"]) == sum(1 for i in effects if i.count("/") == 1)
     for at, r in raw()["rates"]:
         name = f"{at}/{r['id']}"
@@ -211,14 +206,14 @@ def rates() -> Iterable[Pair]:
 
 
 def crews() -> Iterable[Pair]:
-    for (at, r), c in zip(in_order("crews", True), compiled()[0].crews, strict=True):
+    for (at, r), c in zip(in_order("crews", True), compiled().crews, strict=True):
         got = back.crew(c)
         yield f"{at}/{c.crew}", said("crews", r), full(got | {"when": own(at, got["when"], ())})
 
 
 def people() -> Iterable[Pair]:
-    made = [s for s in compiled()[0].screens if s.kind == "people"]
-    assert {r["person"] for _, r in raw()["people"]} == set(compiled()[0].people)
+    made = [s for s in compiled().screens if s.kind == "people"]
+    assert {r["person"] for _, r in raw()["people"]} == set(compiled().people)
     for (at, r), s in zip(in_order("people", True), made, strict=True):
         want = said("people", r)
         for part in ("day", "night"):
@@ -228,7 +223,7 @@ def people() -> Iterable[Pair]:
 
 def bill() -> Iterable[Pair]:
     named = {f"{at}/{r['id']}": r["id"] for kind in ("play", "offers") for at, r in raw()[kind]}
-    for (_, r), b in zip(raw()["bill"], compiled()[0].bill, strict=True):
+    for (_, r), b in zip(raw()["bill"], compiled().bill, strict=True):
         want = said("bill", r)
         bare: Callable[[list[str]], list[str]] = lambda ids: [named.get(i, i) for i in ids]
         want |= {"price": bare(r["price"]), "seasons": sorted(r["seasons"]), "pays": sorted(r["pays"])}
@@ -240,7 +235,7 @@ def bill() -> Iterable[Pair]:
 
 def page(kind: str) -> Iterable[Pair]:
     key = {"pages": "place", "pictures": "picture", "handover": "name", "sum-names": "name"}.get(kind, "id")
-    made = [s for s in compiled()[0].screens if s.kind == kind]
+    made = [s for s in compiled().screens if s.kind == kind]
     for (at, r), s in zip(in_order(kind), made, strict=True):
         want = said(kind, r)
         same = {x["id"]: a for a, x in raw()[kind]} if kind in ("scene", "screen") else {}
@@ -282,12 +277,12 @@ def test_every_record_says_what_its_sheet_says(kind: str) -> None:
 
 
 def test_every_kind_of_file_is_compared() -> None:
-    elsewhere = {"sums", "targets", "acts-vocabulary"}
+    elsewhere = {"sums", "targets", "acts-vocabulary", "effect-fields"}
     assert set(raw()) == set(KINDS) | elsewhere
 
 
 def test_an_effect_that_counts_something_says_what() -> None:
-    effects: Iterable[Effect] = compiled()[0].effects.values()
+    effects: Iterable[Effect] = compiled().effects.values()
     counts = {f"{at}/{r['id']}" for at, r in raw()["rates"] if r["acts"].get("for")}
     whens = {f"{at}/{r['id']}" for at, r in raw()["rates"]
              if target("for", r["acts"].get("for", ""), f"{at}/{r['id']}").get("kind") in ("when", "none")}

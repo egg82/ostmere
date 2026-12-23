@@ -6,7 +6,7 @@ from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Fact, Op
 from ..ids import PersonId, StretchId
 from ..records import Screen
 from .census import DROPPED
-from .source import Json, Source, both, is_list, is_record
+from .source import Json, Source, is_list, is_record
 
 KEYS = {"people": "person", "pages": "place", "pictures": "picture", "handover": "name", "sum-names": "name"}
 KINDS = ("scene", "people", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names")
@@ -77,15 +77,17 @@ class Pages:
         states = {r["id"] for _, r in self.src.rows["states"]}
         drawn = {r["id"]: r["picture"] in TOWN for _, r in self.src.rows["spots"]}
         out: dict[PersonId, list[Case[bool]]] = {PersonId(r["person"]): [] for _, r in self.src.rows["people"]}
+        first = {PersonId(r["person"]): at for at, r in self.latest()}
         for person, cases in out.items():
             state = WHERE.get(person, f"{person}_is")
             if state in states:
-                cases.append(Case(Atom(Fact.STATE, state, Op.IS, "town"), True))
+                cases.append(Case(self.src.opened(first[person], Atom(Fact.STATE, state, Op.IS, "town")), True))
         placed = {person for person, cases in out.items() if cases}
         for at, r in self.latest():
             if r["person"] in placed:
                 continue
-            when = self.src.opened(at, self.src.when(r["when"]))
+            when = self.src.when(r["when"])
             spots = self.src.cases(r["day"]["spot"], "spot", lambda s: drawn[s]) if r["day"] else ()
-            out[PersonId(r["person"])] += [*(Case(both(when, c.when), c.value) for c in spots), Case(when, False)]
+            out[PersonId(r["person"])] += [*(Case(self.src.opened(at, when, c.when), c.value) for c in spots),
+                                           Case(self.src.opened(at, when), False)]
         return {person: tuple(cases) for person, cases in out.items()}

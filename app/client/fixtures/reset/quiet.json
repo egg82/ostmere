@@ -773,8 +773,52 @@
   ],
   "own_words": [
    {
-    "word": "ui_go_on",
+    "word": "next",
+    "text": "Next"
+   },
+   {
+    "word": "show_rest",
+    "text": "Show the rest"
+   },
+   {
+    "word": "go_on",
     "text": "Go on"
+   },
+   {
+    "word": "struck",
+    "text": "crossed out: {text}"
+   },
+   {
+    "word": "gained",
+    "text": "Into the stores: {n} {item}"
+   },
+   {
+    "word": "spent",
+    "text": "Out of the stores: {n} {item}"
+   },
+   {
+    "word": "telling",
+    "text": "The story"
+   },
+   {
+    "word": "journal",
+    "text": "Your journal"
+   },
+   {
+    "word": "night",
+    "text": "night"
+   },
+   {
+    "word": "morning",
+    "text": "morning"
+   },
+   {
+    "word": "day",
+    "text": "day"
+   },
+   {
+    "word": "dusk",
+    "text": "dusk"
    }
   ]
  }

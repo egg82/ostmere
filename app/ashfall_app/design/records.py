@@ -63,6 +63,8 @@ class Move:
     leaves: Fraction = Fraction(0)
     upto: Bound | None = None
     """What an amount stops at: the room left in the store, or what is in it."""
+    each: StateId | None = None
+    """A count that `amount` is multiplied by, read as the scene plays."""
 
 
 @dataclass(frozen=True)
@@ -196,7 +198,9 @@ class Stretch:
     """Its place in the story. What makes one record's `stretch` earlier than another's."""
     act: int
     opens: Condition
+    """Tested until it first holds. After that the save answers `Fact.OPENED` for the stretch, whatever `opens` comes to."""
     ends: Condition
+    """As `opens`: once it has held, the stretch has ended for good."""
     closes: tuple[Close, ...] = ()
 
 

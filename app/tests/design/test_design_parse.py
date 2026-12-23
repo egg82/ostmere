@@ -57,6 +57,7 @@ BAD: dict[str, tuple[str, int]] = {
     "& a": ("brackets or signs don't match", 0),
     "a & kind:x": ("'kind' is no kind of thing", 4),
     "state:x": ("'state' is no kind of thing", 0),
+    "opened:s": ("'opened' is no kind of thing", 0),
     "a | a>=x": (">= can't be read here", 4),
     "sent:c>=1": (">= can't be read here", 0),
     "a & stage:c": ("stage needs a number", 4),

@@ -19,7 +19,7 @@ from .cards import Cards
 from .census import census
 from .given import GIVEN
 from .page import Pages
-from .source import Json, Source, both, read
+from .source import Json, Source, read
 
 
 @dataclass(frozen=True)
@@ -39,9 +39,22 @@ def digest(files: Mapping[str, str]) -> str:
 
 
 def _bare(targets: tuple[Target, ...]) -> tuple[Target, ...]:
-    """The table names a card and a scene as `<stretch>/<id>`. No two share an id, so everything else has it bare."""
-    return tuple(replace(t, card=CardId(t.card.rpartition("/")[2])) if isinstance(t, CardTarget)
-                 else SceneTarget(BeatId(t.beat.rpartition("/")[2])) if isinstance(t, SceneTarget) else t for t in targets)
+    """The table names a card or a scene as `<stretch>/<id>`. No two share an id, so everything else has it bare."""
+    return tuple(replace(t, card=_card(t.card)) if isinstance(t, CardTarget)
+                 else replace(t, beat=BeatId(t.beat.rpartition("/")[2])) if isinstance(t, SceneTarget) else t for t in targets)
+
+
+def _card(name: str) -> CardId:
+    return CardId(name.rpartition("/")[2])
+
+
+def _bared(e: Effect) -> Effect:
+    walkers, instead = e.walkers, e.instead
+    if walkers and walkers.most:
+        walkers = replace(walkers, most=replace(walkers.most, card=_card(walkers.most.card)))
+    if instead:
+        instead = replace(instead, reaches=_bare(instead.reaches))
+    return replace(e, reaches=_bare(e.reaches), within=_bare(e.within), each=_bare(e.each), walkers=walkers, instead=instead)
 
 
 def _effects(src: Source, files: Mapping[str, str]) -> dict[EffectId, Effect]:
@@ -53,8 +66,7 @@ def _effects(src: Source, files: Mapping[str, str]) -> dict[EffectId, Effect]:
     for name, e in made.effects.items():
         if name.rsplit("/", 2)[-2] in ("gives", "takes"):
             continue
-        out[name] = replace(e, reaches=_bare(e.reaches), within=_bare(e.within), each=_bare(e.each),
-                            when=both(src.stretches[rates[name]].opens, e.when) if name in rates else e.when)
+        out[name] = replace(_bared(e), when=src.opened(rates[name], e.when) if name in rates else e.when)
         assert len(cards_of(out[name])) == len(cards_of(e))
     return out
 

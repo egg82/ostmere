@@ -1,15 +1,16 @@
-"""The entry points. Everything outside the four packages calls these and design.catalogue.load_catalogue, and nothing else.
+"""The entry points. Everything outside the four packages calls these and catalogue_file.load_catalogue, and nothing else.
 
 `now` is seconds since the save began. A `now` before the save's own time is read as the save's time."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
 from ..design.ids import PersonId
-from ..economy.state import Finished, Hurt
+from ..economy.state import Finished
 from ..economy.steps import Forecast, Stop
-from ..engine.core.ids import CardId
-from ..story.state import Result, Said, Scene
+from ..engine.core.ids import CardId, LineKey
+from ..story.state import Said, Scene
 from .actions import Action, Refusal
+from .page import Ended, Look, looked
 from .save import Save
 from .screen import Party, View
 
@@ -20,15 +21,6 @@ class Advanced:
     finished: tuple[Finished, ...]
     caught_up: bool
     """False: `stop` ended it early, at save.economy.time. Ask again."""
-
-
-@dataclass(frozen=True)
-class Ended:
-    """A job that ended, told once (SC31)."""
-
-    result: Result
-    hurts: tuple[Hurt, ...]
-    """Who was hurt as it ended, and until when."""
 
 
 @dataclass(frozen=True)
@@ -66,14 +58,20 @@ def advance(save: Save, catalogue: Catalogue, now: int, stop: Stop | None = None
 
 def visit(save: Save, catalogue: Catalogue, now: int, opened: bool, stop: Stop | None = None) -> Visit:
     """Advances, then looks in. `opened` is True when the page has just been opened; a visit also begins an hour after the last
-    request, and at the first request after a dawn."""
+    request. A dawn alone begins none: the page may be open with nobody at it, so `act` begins that one."""
     raise NotImplementedError
 
 
 def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) -> Done | Refusal:
-    """Visits, then applies `action` whole or not at all. `after` is the save's `actions` as the page last saw it; any other
-    count is Refusal(STALE). A refusal keeps no change, the visit's included."""
+    """Visits, then applies `action` whole or not at all. The first action after a dawn begins a visit. `after` is the save's `actions`
+    as the page last saw it; any other count is Refusal(STALE), but for the last action sent again, which is Done and changes
+    nothing (counts.py). A refusal keeps no change, the visit's included."""
     raise NotImplementedError
+
+
+def look(save: Save, look: Look, dismissed: frozenset[LineKey]) -> Save:
+    """What the player has opened, read or dismissed. It isn't an action: it carries no count and moves none."""
+    return replace(save, page=looked(save.page, look, dismissed))
 
 
 def view(save: Save, catalogue: Catalogue) -> View:

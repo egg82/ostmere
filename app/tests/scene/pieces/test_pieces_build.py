@@ -11,7 +11,7 @@ SCENE = Path(__file__).resolve().parents[4] / "tools" / "scene"
 sys.path.insert(0, str(SCENE))
 from pieces import build   # tools/scene, on the path from the line above
 from pieces.forms import FORMS
-from pieces.ops import OPS
+from pieces.dress import OPS
 from pieces.palette import INKS
 from pieces.recipe import SHAPES, drawing, layer, states, words_for
 
@@ -98,9 +98,9 @@ def recipe_problems(piece: str, recipe: build.Recipe, n_parts: int, drawn: bool,
     return out
 
 
-def test_every_building_and_prop_has_a_recipe_or_says_why_not():
+def test_every_piece_has_a_recipe_or_says_why_not():
     rows, book, not_made = {r["id"]: r for r in build.rows()}, build.recipes(), build.not_made()
-    assert len(rows) > 150, "the check would pass on (nearly) nothing"
+    assert len(rows) > 280, "the check would pass on (nearly) nothing"
     lists = {"recipe": set(book) | set(FORMS), "missing": set(not_made["missing"]), "left": set(not_made["left"]),
              "missing in the sheets": {i for i, r in rows.items() if r["from"] == "missing"}}
     unknown = {name: ids - set(rows) for name, ids in lists.items()}

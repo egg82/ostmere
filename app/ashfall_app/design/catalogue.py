@@ -11,6 +11,7 @@ from .records import Beat, Line, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
 
 CATALOGUE_FORMAT = 1
+"""Raised when a field comes to mean something else and its type stays the same. codec.py sees any change of type itself."""
 
 
 class CatalogueError(ValueError):

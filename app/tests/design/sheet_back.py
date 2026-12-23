@@ -54,7 +54,7 @@ def moves(found: tuple[Move, ...]) -> Said:
     for m in found:
         amount = {1: "all"}.get(int(m.amount), "half") if m.part else m.amount
         out["takes" if m.takes else "gives"].append(
-            {"when": when(m.when), "what": str(m.store), "amount": amount, "leaves": m.leaves or None})
+            {"when": when(m.when), "what": str(m.store), "amount": amount, "leaves": m.leaves or None, "each": m.each})
     return out
 
 

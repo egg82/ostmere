@@ -10,13 +10,13 @@ CASES = "when"
 CARRIED = {
     "stretch": "id opens ends closes[].when closes[].offers closes[].cards closes[].talk",
     "states": "id kind values start rule[].when rule[].value fixed odd hushes nightly.when nightly.stones on_board",
-    "beats": "id when lands light who place backdrop sets.* gives[].when gives[].what gives[].amount takes[].when takes[].what "
-             "takes[].amount takes[].leaves says repeats at_once waits_for reopens[].when reopens[].card clears[].when "
-             "clears[].scene clears[].states",
+    "beats": "id when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
+             "takes[].when takes[].what takes[].each takes[].amount takes[].leaves says repeats at_once waits_for "
+             "reopens[].when reopens[].card clears[].when clears[].scene clears[].states",
     "offers": "id when who place told holds pick again answers[].* change.until change.answers[].* left.sets.* left.soon "
-              "left.cost.* left.gives[].when left.gives[].what left.gives[].amount",
+              "left.cost.* left.gives[].when left.gives[].what left.gives[].each left.gives[].amount",
     "answer": "id card when counts sets.* cost.* cost[].when cost[].cost.* grey grey[].when grey[].line gives[].when "
-              "gives[].what gives[].amount",
+              "gives[].what gives[].each gives[].amount",
     "play": "id when kind stages place inputs.* inputs[].when inputs[].inputs.* work_hh work_hh[].when work_hh[].work_hh skill "
             "skill[].when skill[].skill hours_out hours_out[].when hours_out[].hours needs[].stage needs[].until pays[].when "
             "pays[].stage pays[].amount pays[].acts.* brings.* marks[].when marks[].sets.* outcomes[].id outcomes[].when "
@@ -39,6 +39,7 @@ CARRIED = {
     "spots": "id picture at for holds footprint.w footprint.h box door row shares", "sums": "stretch from source as source[].when "
     "source[].source", "sum-names": "name", "ui-words": "id kind text plural comes_by unit",
     "targets": "field phrase kind ids rates on as unit upto", "acts-vocabulary": "field value",
+    "effect-fields": "word rates walkers_less walkers_at_most.* floor_of floor_before instead.* stages change",
 }
 DROPPED = {
     "stretch": {"title": NOTE, "hands_per_visit": "the sheet tools' walk", "hands_source": FROM, "visits": "the sheet tools' walk",
@@ -54,7 +55,7 @@ DROPPED = {
     "pieces": {"shows": NOTE, "how": "how the piece was made"}, "sum-names": {"means": NOTE},
     "spots": {"when": NOTE, "during": NOTE},
     "ui-words": {"where": NOTE, "serves": FROM, "from": FROM}, "targets": {"sure": "how sure the mapping was"},
-    "acts-vocabulary": {"what": NOTE},
+    "acts-vocabulary": {"what": NOTE}, "effect-fields": {"why": NOTE},
 }
 
 

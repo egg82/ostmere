@@ -18,7 +18,8 @@ from collections.abc import Callable, Mapping, Sequence
 
 from PIL import Image, ImageDraw
 
-from pieces.ops import OPS, corner
+from pieces.dress import OPS
+from pieces.ops import corner
 from pieces.palette import INKS, RAMPS
 
 States = dict[str, Image.Image]

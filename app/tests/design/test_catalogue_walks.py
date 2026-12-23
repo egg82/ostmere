@@ -28,11 +28,11 @@ def named_states() -> tuple[str, ...]:
 
 def walks() -> list[tuple[Card, bool]]:
     """Each walk, and whether its own `leaves_out` reads `second_off`."""
-    return [(compiled()[0].cards[r["id"]], "second_off" in str(r["who"].get("leaves_out")))
+    return [(compiled().cards[r["id"]], "second_off" in str(r["who"].get("leaves_out")))
             for _, r in raw()["play"] if is_walk(r)]
 
 
-pytestmark = pytest.mark.usefixtures("sheets_compiled")
+pytestmark = pytest.mark.usefixtures("made")
 
 
 @pytest.mark.parametrize("state", named_states())
@@ -45,7 +45,7 @@ def test_nobody_it_names_goes_on_any_walk(state: str) -> None:
 
 
 def test_the_states_name_people() -> None:
-    made = compiled()[0]
+    made = compiled()
     unnamed = [s for s in (*named_states(), "second_off") if not set(made.states[StateId(s)].values) & set(made.people)]
     assert not unnamed
 
