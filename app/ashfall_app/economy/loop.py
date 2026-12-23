@@ -156,7 +156,7 @@ def _paused(at: Instant, store: StoreId) -> list[Pause]:
     lines = [line for line in at.table.lines if line.store == store and line.want < 0]
     before = any(p.store == store for p in at.town.economy.pauses)
     again = min(at.caps[store], math.ceil(-sum((line.want for line in lines), NONE) * QUANTITY_SCALE))
-    cut = any(line.gets > line.want for line in lines)
-    if amount_in(at.town.economy, store) >= again or not (cut or before):
+    there = amount_in(at.town.economy, store)
+    if there >= again or there and not before:
         return []
     return [Pause(CardId(line.source), store, again) for line in sorted(lines, key=lambda line: line.source)]

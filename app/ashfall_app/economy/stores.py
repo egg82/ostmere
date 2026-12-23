@@ -182,7 +182,8 @@ def amount_in(economy: Economy, store: StoreId) -> int:
 
 
 def is_short(economy: Economy, store: StoreId) -> bool:
-    """Empty, or not yet holding an hour's worth again since it was (format.md, "Standing cards")."""
+    """Empty, or not yet holding an hour's worth again since it was (format.md, "Standing cards"). What a gift leaves there below
+    that is used all the same, at the full pace."""
     return amount_in(economy, store) == 0 or any(p.store == store for p in economy.pauses)
 
 
@@ -197,7 +198,7 @@ def open_backings(town: Town) -> tuple[Backing, ...]:
 
 def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapping[StoreId, int]) -> dict[StoreId, Held]:
     behind: dict[StoreId, tuple[Source, StoreId]] = {b.store: (b.source, b.reserve) for b in open_backings(town)}
-    return {store: Held(amount_in(town.economy, store) >= top, is_short(town.economy, store),
+    return {store: Held(amount_in(town.economy, store) >= top, amount_in(town.economy, store) == 0,
                         tuple(card for card, s in wants if s == store), behind.get(store),
                         town.economy.orders.splits.get(store, {}), first_out(town, store)) for store, top in caps.items()}
 
