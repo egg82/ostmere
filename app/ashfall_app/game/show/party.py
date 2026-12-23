@@ -53,11 +53,11 @@ def _asked(d: Desk, card_id: CardId, people: tuple[PersonId, ...]) -> Party | Re
     now, takes = got.now, got.takes
     on_top = {s: more for s, n in takes.items() if (more := n - asks(got.town, card, None).get(s, 0)) > 0}
     cant = {c.person: Refusal(WHY[c.why], people=((c.person, keeps(c)),)) for c in now.cant}
-    away = {c.person for c in now.missing if c.why is parties.Why.GONE and unmet(d.at.town, c.person)}
-    others = tuple((p, why or _with(d.at.town, card, now, p)) for p in could_go(card.doer) if p not in now.people and ((why := cant.get(p)) is None or why.why is not Why.GONE))
+    unknown = {c.person for c in now.missing if c.why is parties.Why.GONE and unmet(d.at.town, c.person)}
+    others = tuple((p, cant.get(p) or _with(d.at.town, card, now, p)) for p in could_go(card.doer) if p not in now.people and not parties.away(d.at.town, p))
     return Party(
-        people=tuple(p for p in now.people if p not in away), odds=_odds(d.at.town, card, now.people), others=others, refusal=got.refusal, out=_out(got.town, card, got.trip), cold=(), coats=(),
-        food=on_top.get(MEALS, 0), fuel=tuple((s, n) for s, n in on_top.items() if s != MEALS), hurts=_hurts(d.at.town, now), names=_names(d, got, card, others, away))
+        people=tuple(p for p in now.people if p not in unknown), odds=_odds(d.at.town, card, now.people), others=others, refusal=got.refusal, out=_out(got.town, card, got.trip), cold=(), coats=(),
+        food=on_top.get(MEALS, 0), fuel=tuple((s, n) for s, n in on_top.items() if s != MEALS), hurts=_hurts(d.at.town, now), names=_names(d, got, card, others, unknown))
 
 
 def _odds(town: Town, card: Card, people: tuple[PersonId, ...]) -> Odds | None:
@@ -77,7 +77,7 @@ def _with(town: Town, card: Card, now: parties.Party, person: PersonId) -> Odds 
 
 def _hurts(town: Town, now: parties.Party) -> tuple[HurtView, ...]:
     """Somebody the story put to bed has no days of their own, so nobody can say for how long."""
-    kept = {c.person for c in now.cant if c.why is parties.Why.HURT}
+    kept = {c.person for c in now.cant if c.why is parties.Why.HURT and not parties.away(town, c.person)}
     return tuple(HurtView(h.person, h.bed_until, h.work_until) for h in town.economy.hurts if h.person in kept)
 
 

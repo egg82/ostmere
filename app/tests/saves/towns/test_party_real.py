@@ -4,6 +4,7 @@ from typing import Any
 
 import pytest
 
+from ashfall_app.api.game import routes
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
@@ -44,7 +45,9 @@ def test_every_card_with_a_party_answers_for_its_usual_party_and_for_nobody(town
     town.game.app.state.services = replace(town.game.app.state.services, towns=Still(save, game))
     once = desk(save, game, Seam())
     monkeypatch.setattr(party, "desk", lambda *_: once)   # one town for all the asking, so it is worked out once
-    usual = {c.card: c.usual for c in wire_view(view(save, game)).cards}
+    shown = view(save, game)
+    monkeypatch.setattr(routes, "_view", lambda *_: shown)   # and one view for every refusal, which carries it
+    usual = {c.card: c.usual for c in wire_view(shown).cards}
     answered, odds = {c.id for c in cards.values() if goes(c) and not c.at_share}, 0   # the rest take nobody who is picked
     for card in cards.values():
         for people in {tuple(usual.get(card.id, ())), ()}:
