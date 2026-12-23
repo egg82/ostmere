@@ -93,7 +93,7 @@ Serves: `v-5/offers.jsonl`, `o_final`; its text is the longest of any card and i
 
 This section and the next answer two playtest findings. In one tester's saved plays from Act IV on, the reader printed 20 to 33 cards on most visits. About nine in ten were word for word the same as on the visit before, and they were most of the words on the page.
 
-**SC22.** The work page has three groups, in this order: what is new or changed since the player last looked, what is under way, and what could be started. A card's first showing, a new stage, a need met and a changed price all count as a change, and the changed part is marked.
+**SC22.** The work page has three groups, in this order: what is new or changed since the player last looked, what is under way, and what could be started. A card's first showing, a new stage, a need met and a changed price all count as a change, and the changed part is marked. In the opening there are two: what is new or changed, then all the rest under no heading. Its cards take seconds and are done again and again, so one that is started keeps its place.
 Serves: a playtest finding, that long cards of old jobs bury what is new. Carried by: `ui/cards/cardgroups.ts`, `ui/feedback/fresh.ts`. Checked by: the late save after one visit with one new card, which must be first and be the only one marked.
 
 **SC23.** A closed card is its name, its place, its state and the one number that matters now (time left, what is short, or its price). The rest opens on a tap.
