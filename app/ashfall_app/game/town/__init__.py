@@ -12,6 +12,7 @@ from ...economy.plan import NIGHTFALL
 from ...engine.core.ids import CardId
 from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
+from .ash import ash_over
 from .company import Placed
 from .figures import Stand, burns_of, feet_of, layers_of, seated, standing, states_of, whereabouts
 from .files import files_of
@@ -73,7 +74,7 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     """One picture by its own name, such as a scene's backdrop. None: the sheets give it no size in pixels, or don't have it."""
     record = next((p for p in _of(catalogue, "pictures") if p.id == name), None)
     size = _size(record, facts)
-    if size is None:
+    if record is None or size is None:
         return None
     side = "day" if light in (Light.MORNING, Light.DAY) else "night"
     spots = _of(catalogue, "spots")
@@ -97,11 +98,11 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     def inside(x: int, y: int) -> bool:
         return 0 <= x <= size[0] and 0 <= y <= size[1] + _HALF
 
-    pieces = tuple(files.piece(p) for p in placed.pieces() if inside(p.x, p.y))
+    pieces = tuple(files.piece(p) for p in placed.pieces(inside))
     figures = tuple(files.figure(f) for f in sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)) if inside(f.x, f.y))
     built = (first(catalogue.cards[card].spot, facts.holds) for card in now.built)
     return Picture(name, "" if page is None else _said(page.fields["name"], facts) or "", *size, light,
-                   pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at and inside(*at[spot])]))
+                   pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at and inside(*at[spot])]), ash_over(record, facts, size))
 
 
 def picture(catalogue: Catalogue, facts: Facts, page: PlaceId, light: Light, now: Now = Now()) -> Picture | None:

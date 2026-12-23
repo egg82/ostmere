@@ -41,6 +41,15 @@ class Focus(Wire):
     y: int
 
 
+class Box(Wire):
+    """A part of a picture, from its top left corner to its bottom right."""
+
+    x0: int
+    y0: int
+    x1: int
+    y1: int
+
+
 class Picture(Wire):
     drawing: Id
     shows: Words
@@ -52,6 +61,8 @@ class Picture(Wire):
     figures: list[Figure]
     focus: Focus | None
     """Where something is happening, for a screen that can't show it all. Null: nowhere in particular."""
+    ash: list[Box]
+    """The parts with ash in the air: the drawing `ash`, repeated from the picture's top left corner. Empty: none."""
 
 
 class Person(Wire):

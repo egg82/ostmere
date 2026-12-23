@@ -4,6 +4,7 @@ import type { Wire } from "../../api/reset";
 import { lightFilter } from "../../scene/light";
 import { el } from "../../ui/dom";
 import type { Art } from "../shell/art";
+import { Ash } from "./ash";
 import { cover, least } from "./cover";
 import { ordered } from "./layers";
 import { Lights } from "./lights";
@@ -29,6 +30,7 @@ export class Pictured {
   readonly node = el("div", "picture");
   private readonly drawn = el("div", "picture-drawn");
   private readonly mark = el("button", "tap-mark");
+  private readonly ash = new Ash();
   private readonly lit = el("div", "picture-drawn picture-lit");
   private readonly burning = el("div", "picture-drawn picture-burning");
   private readonly loops = new Loops();
@@ -44,8 +46,8 @@ export class Pictured {
     this.mark.tabIndex = -1;   // the button with the thing's name does the same, and is the one that is read out
     this.mark.setAttribute("aria-hidden", "true");
     this.mark.addEventListener("click", () => this.onTap());
-    for (const part of [this.burning, this.lit]) part.setAttribute("aria-hidden", "true");
-    this.node.append(this.drawn, el("div", "wash"), this.burning, this.lit, this.mark);
+    for (const part of [this.ash.node, this.burning, this.lit]) part.setAttribute("aria-hidden", "true");
+    this.node.append(this.drawn, this.ash.node, el("div", "wash"), this.burning, this.lit, this.mark);
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => this.fit()).observe(this.node);
   }
 
@@ -57,8 +59,9 @@ export class Pictured {
     if (!picture) return;
     this.node.dataset.light = picture.light;
     this.drawn.setAttribute("aria-label", light === null ? picture.shows : `${picture.shows}, ${light}`);
-    for (const part of [this.drawn, this.burning, this.lit]) Object.assign(part.style, { width: `${picture.width}px`, height: `${picture.height}px` });
-    this.drawn.style.filter = filterFor(picture.light);
+    for (const part of [this.drawn, this.ash.node, this.burning, this.lit]) Object.assign(part.style, { width: `${picture.width}px`, height: `${picture.height}px` });
+    this.ash.show(picture.ash, this.art.drawing("ash"));
+    this.drawn.style.filter = this.ash.node.style.filter = filterFor(picture.light);
     const still = this.loops.still();
     const stood = ordered([
       ...picture.pieces.map((p) => ({ x: p.x, y: p.y, layer: p.layer, srcs: filesOf(p, still).map((file) => this.art.piece(p.piece, file)), loop: p.loop, who: null })),
@@ -98,7 +101,7 @@ export class Pictured {
     this.node.style.maxHeight = this.node.clientWidth > 0 ? `${picture.height * least(this.node.clientWidth, [picture.width, picture.height])}px` : "";   // no taller than its whole width allows: nothing at the sides is cut
     const middle = spot ?? picture.focus ?? { x: picture.width / 2, y: picture.height / 2 };
     const at = cover([this.node.clientWidth, this.node.clientHeight], [picture.width, picture.height], [middle.x, middle.y]);
-    this.drawn.style.transform = this.burning.style.transform = this.lit.style.transform = `translate(${at.left}px, ${at.top}px) scale(${at.scale})`;
+    this.drawn.style.transform = this.ash.node.style.transform = this.burning.style.transform = this.lit.style.transform = `translate(${at.left}px, ${at.top}px) scale(${at.scale})`;
     if (!spot) return;
     const half = this.mark.offsetWidth / 2;   // the ring stays whole when its thing is at the edge
     const within = (value: number, room: number): number => Math.max(half, Math.min(room - half, value));

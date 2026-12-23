@@ -312,6 +312,20 @@ export interface components {
             chapters: components["schemas"]["Chapter"][];
         };
         /**
+         * Box
+         * @description A part of a picture, from its top left corner to its bottom right.
+         */
+        Box: {
+            /** X0 */
+            x0: number;
+            /** Y0 */
+            y0: number;
+            /** X1 */
+            x1: number;
+            /** Y1 */
+            y1: number;
+        };
+        /**
          * Camp
          * @description The camp's level, from the first one reached. It isn't among `stores`.
          */
@@ -1156,6 +1170,11 @@ export interface components {
             figures: components["schemas"]["Figure"][];
             /** @description Where something is happening, for a screen that can't show it all. Null: nowhere in particular. */
             focus: components["schemas"]["Focus"] | null;
+            /**
+             * Ash
+             * @description The parts with ash in the air: the drawing `ash`, repeated from the picture's top left corner. Empty: none.
+             */
+            ash: components["schemas"]["Box"][];
         };
         /**
          * Piece

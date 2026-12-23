@@ -17,7 +17,10 @@
 .picture-drawn > .toned { filter: saturate(.55); }
 /* light brightens what it falls on, as today's scene blends it; a fire's is over the wash, so the night doesn't dim it */
 .picture-drawn > .glow, .picture-lit { mix-blend-mode: screen; }
-.picture-burning, .picture-lit { pointer-events: none; }
+.picture-burning, .picture-lit, .picture-ash { pointer-events: none; }
+.ash { position: absolute; overflow: hidden; }
+.ash-falling { position: absolute; inset: -288px 0 0; image-rendering: pixelated; animation: ash-falls 48s linear infinite; }   /* 288: the drawing's height */
+@keyframes ash-falls { to { transform: translateY(288px); } }
 .picture-drawn > .unseen { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 15px; font-weight: 500; color: var(--ink-hi); background: var(--raise); box-shadow: 0 0 0 2px var(--bg); }
 .wash { position: absolute; inset: 0; pointer-events: none; }
 /* one light goes over to the next as today's does (scene/manifest.ts, GRADE_S), while it is the same picture */
@@ -80,7 +83,7 @@
   .scene-screen > .picture[hidden] ~ * { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .said, .tap-mark::before { animation: none; }
+  .said, .tap-mark::before, .ash-falling { animation: none; }
   .picture.eases > .picture-drawn, .picture.eases > .wash { transition: none; }
   .here { animation: here-still .6s linear; }
 }
