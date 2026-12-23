@@ -25,7 +25,7 @@ class Measures(Enum):
     SKILL = "skill"
     NEED = "need"
     RUNNING = "running"
-    """1 while the card has hands on it or somebody out, else 0."""
+    """1 while the card has hands on it, somebody out or a stage that passes by itself, else 0."""
 
 
 @dataclass(frozen=True)

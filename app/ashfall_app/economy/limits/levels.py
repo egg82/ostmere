@@ -26,7 +26,7 @@ def _skill(town: Town, _: Table, of: str) -> int:
 
 def _running(town: Town, table: Table, of: str) -> int:
     state = town.economy.cards.get(CardId(of))
-    return int(table.hands.get(CardId(of), NONE) > 0 or state is not None and state.trip is not None)
+    return int(table.hands.get(CardId(of), NONE) > 0 or state is not None and (state.trip is not None or state.ends is not None))
 
 
 def _need(_town: Town, _table: Table, _of: str) -> None:

@@ -7,8 +7,8 @@ from tests.design.design_sheets import SHEETS
 from tests.design.test_compile_sheets import files
 
 OPENING = SHEETS.parent / "opening"
-LISTS = ("thresholds.jsonl", "owed.jsonl")
-"""Read by no compiler: the levels that set a state, and what no sheet has a field for."""
+LISTS = ("owed.jsonl",)
+"""Read by no compiler: what no sheet has a field for."""
 type Row = dict[str, Any]
 
 

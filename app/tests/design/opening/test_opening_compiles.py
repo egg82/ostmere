@@ -6,6 +6,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.compile.checks import problems
 from ashfall_app.design.conditions import Fact
+from ashfall_app.economy.measures import check
 
 type Found = tuple[Catalogue, tuple[str, ...]]
 """What compiled, and the faults of compiling."""
@@ -42,7 +43,8 @@ def test_every_record_is_in_the_catalogue(opened: Found) -> None:
 def test_every_state_with_a_level_is_one_the_game_sets(opened: Found) -> None:
     levels = [r["state"] for r in rows("thresholds")]
     assert levels == list(dict.fromkeys(levels))
-    assert set(levels) == {r["id"] for r in rows("states") if r.get("odd")}
+    assert set(levels) == {r["id"] for r in rows("states") if r.get("odd")} == set(opened[0].levels)
+    check(opened[0])
     read = {name for b in opened[0].beats.values() if b.stretch == "i-0" for fact, name in b.when.reads if fact is Fact.STATE}
     assert read & set(levels)
 
