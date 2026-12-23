@@ -194,3 +194,6 @@ boy = ["full", "_plinth | at 18 18", "_boy | at 18 0"]
 boy_dry = ["dry", "_plinth | at 18 18", "_boy | at 18 0"]
 heron_halves = ["dry", "_plinth | at 18 18", "_heron | sub 0 13 19 13 | at 15 6", "_heron | sub 0 0 19 13 | turn | at 44 28"]
 heron_side = "_heron | turn"
+
+[wet_ground]
+warm_ring = ["ring 92 34 frost", "ring 90 32 frost | speck ice2 0.3 | at 1 1", "ring 86 29 frost | fade 0.6 | at 3 2", "patch | at 10 9"]

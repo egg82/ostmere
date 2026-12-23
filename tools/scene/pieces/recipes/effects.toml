@@ -36,3 +36,8 @@ row = ["_tall | at 0 1", "_broad | at 13 2", "_small | at 28 6", "_tall | flip |
 [thin_smoke]
 leaning = "thin_still | lean 14"
 leaning_red = ["leaning", "oval 8 6 red | fade 0.8 | at 2 47", "oval 4 3 glow | fade 0.7 | at 4 49"]
+clamp = ["charcoal_clamp.clamp | size 26 16 | at 0 40", "thin_still | size 12 44 | at 7 0"]
+clamp_night = ["clamp", "rect 16 2 red | at 5 53", "rect 6 1 flame | at 10 53"]
+
+[steam]
+over_wet = ["oval 72 16 soot | fade 0.55", "oval 58 11 mud | speck soot 0.4 | at 7 3", "column_still | sub 0 24 16 56 | each 14,-48 34,-42 52,-50"]

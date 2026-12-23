@@ -19,7 +19,7 @@ SHEETS = build.ROOT / "content/reset/sheets"
 
 UNNAMED = {"after-the-ending": 10, 
            
-           "iii-5": 16, "iii-6": 11, "iii-7": 24, "iii-8": 14, "iii-9": 10, "iv-1": 14, "iv-2": 13, "iv-3": 24, "iv-4":
+           "iii-6": 11, "iii-7": 24, "iii-8": 14, "iii-9": 10, "iv-1": 14, "iv-2": 13, "iv-3": 24, "iv-4":
            17, "iv-5": 8, "iv-6": 9, "iv-7": 13, "v-1": 11, "v-2": 17, "v-5": 6, "v-6": 8}
 """How many records of each stretch name no piece, in the sheet or in a row of their own. It only shrinks; none for a
 stretch that isn't here."""
