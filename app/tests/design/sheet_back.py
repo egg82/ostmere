@@ -9,7 +9,7 @@ from ashfall_app.design.cards import AddTo, BillLine, ByCrew, Card, Crew, Due, E
 from ashfall_app.design.conditions import ALWAYS, Atom, Cases, Condition, Fact, Join, Not
 from ashfall_app.design.effects import (Bound, CardTarget, Cause, ConsumerTarget, CrewTarget, Effect, Measured, PersonTarget, PlaceTarget,
                                         StateTarget)
-from ashfall_app.design.records import Answer, Beat, Blank, Line, Move, OnStage, PieceTarget, Question, Screen, Slot, StateDef
+from ashfall_app.design.records import Answer, Beat, Blank, Line, Move, OnInstant, OnStage, PieceTarget, Question, Screen, Slot, StateDef
 
 type Said = dict[str, Any]
 
@@ -72,7 +72,8 @@ def state(s: StateDef) -> Said:
 
 
 def beat(b: Beat) -> Said:
-    lands = f"card:{b.lands.card}@{b.lands.stage}" if isinstance(b.lands, OnStage) else "light" if b.lands.light else "visit"
+    lands = (f"card:{b.lands.card}@{b.lands.stage}" if isinstance(b.lands, OnStage) else "now" if isinstance(b.lands, OnInstant)
+             else "light" if b.lands.light else "visit")
     return {"id": b.id, "when": when(b.when), "hush": when(b.hush), "lands": lands, "light": b.light, "who": list(b.who), "place": b.place,
             "backdrop": b.backdrop, "sets": sets(b.sets), "at_once": b.at_once, "repeats": b.repeats, "says": b.says,
             "waits_for": list(b.waits_for), "reopens": [{"when": when(w), "card": c} for w, c in b.reopens],

@@ -53,6 +53,12 @@ class OnStage:
 
 
 @dataclass(frozen=True)
+class OnInstant:
+    """It plays in the second its `when` first holds, page open or closed, and all it does happens then. Only the telling waits for a
+    visit (ruling 460)."""
+
+
+@dataclass(frozen=True)
 class Move:
     """What a scene puts in a store or takes out. It takes only what is there (EN21)."""
 
@@ -81,7 +87,7 @@ class Beat:
     id: BeatId
     stretch: StretchId
     when: Condition
-    lands: OnVisit | OnStage
+    lands: OnVisit | OnStage | OnInstant
     light: str
     who: tuple[PersonId, ...]
     place: PlaceId

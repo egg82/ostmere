@@ -2,7 +2,7 @@
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name
 from ..design.ids import BeatId, StretchId
-from ..design.records import Beat, OnStage
+from ..design.records import Beat, OnInstant, OnStage
 from ..design.scenes.landing import reached, read_through
 from ..engine.core.ids import CardId
 from .state import Story
@@ -10,14 +10,15 @@ from .state import Story
 
 def waiting(catalogue: Catalogue, facts: Facts, story: Story, opening: frozenset[StretchId]) -> frozenset[BeatId]:
     """Every scene of an earlier stretch that waits as `opening` opens, a hush or not: its own `when` holds, it isn't seen or it
-    repeats, the stage it lands on is done (ruling 380), and no card still on screen has it on a stage or needs it (ruling 378)."""
+    repeats, the stage it lands on is done (ruling 380), and no card still on screen has it on a stage or needs it (ruling 378).
+    One that lands at its instant never waits."""
     before = max((s.order for s in catalogue.stretches if s.id in opening and s.drops_waiting), default=None)
     if before is None:
         return frozenset()
     order = {s.id: s.order for s in catalogue.stretches}
     needed = _needed(catalogue, facts)
     return frozenset(b.id for b in catalogue.beats.values()
-                     if order[b.stretch] < before and (b.repeats or b.id not in story.seen) and facts.holds(b.when)
+                     if not isinstance(b.lands, OnInstant) and order[b.stretch] < before and (b.repeats or b.id not in story.seen) and facts.holds(b.when)
                      and stage_done(catalogue, facts, story, b) and not _card_stays(catalogue, facts, b) and (Fact.SEEN, b.id) not in needed)
 
 
