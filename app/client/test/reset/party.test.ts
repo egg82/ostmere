@@ -7,14 +7,14 @@ const card = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".card-hea
 const open = async (p: Page, id: string): Promise<FakeEl> => { const c = card(p, id); c.querySelector(".card-head")!.click(); await wait(); return c; };
 const send = (c: FakeEl): FakeEl => c.querySelector(".party-foot")!.querySelector(".main-button")!;
 const note = (c: FakeEl): string => c.querySelector(".party-note")!.textContent;
-const person = (c: FakeEl, id: string): FakeEl => c.querySelectorAll(".person").find((b) => b.dataset["person"] === id)!;
+const person = (c: FakeEl, id: string): FakeEl => c.querySelectorAll(".candidate").find((b) => b.dataset["person"] === id)!;
 const figures = (c: FakeEl): string[] => c.querySelectorAll(".outcome-n").map((n) => n.textContent);
 const off = (b: FakeEl): boolean => b.getAttribute("aria-disabled") === "true";
 
 // everybody is listed, whoever can't go with the reason; the usual party is picked, and one tap on the open card sends it
 let p = await page(["sending/board", "sending/sent"]);
 let c = await open(p, "c20");
-assert.equal(c.querySelectorAll(".person").length, 40);
+assert.equal(c.querySelectorAll(".candidate").length, 40);
 assert.equal(c.querySelectorAll(".why-kept").length, 13);
 assert.equal(c.querySelector(".party-size")!.textContent, "At least 2, at most 4");
 assert.equal(c.querySelector(".party-empty")!.textContent, "If you send nobody, Orla Attercliffe, Sunniva Attercliffe, and Pim Attercliffe will go.");

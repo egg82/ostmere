@@ -28,7 +28,7 @@ class Choices {
   constructor(s: Setting, label: string, effects: boolean, pick: (option: string) => void) {
     this.node.setAttribute("role", "group");
     this.node.setAttribute("aria-label", label);
-    this.node.classList.toggle("told", effects);
+    this.node.classList.toggle("with-effects", effects);
     for (const o of s.options) {
       const button = el("button", "choice");
       button.type = "button";

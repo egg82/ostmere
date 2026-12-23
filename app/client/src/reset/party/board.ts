@@ -40,6 +40,7 @@ class Board implements Part {
     this.doing = new Doing(ctx, () => this.show());
     this.foot = new Foot(ctx, this.doing, () => { void this.send(); });
     this.pick = new Pick(ctx, () => this.show());
+    this.list.addEventListener("focusin", (e) => { window.setTimeout(() => this.clear(e.target as HTMLElement), 0); });
     this.node.append(this.title, this.size, this.empty, this.list, this.foot.node);
   }
 
@@ -96,6 +97,12 @@ class Board implements Part {
       name: t.name, picked, full: card.most > 1 && ids.length >= card.most, under,
       kept: other?.kept ?? this.last?.cannot_go.find((k) => k.person === t.id)?.because ?? null,
     });
+  }
+
+  /** By keyboard the browser scrolls to whoever has focus, but doesn't know that the foot is over the list. */
+  private clear(at: HTMLElement): void {
+    const under = at.getBoundingClientRect().bottom - this.foot.node.getBoundingClientRect().top;
+    if (under > 0 && at.matches(":focus-visible")) window.scrollBy(0, under + 8);
   }
 
   private tapped(id: string): void {
