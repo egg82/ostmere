@@ -7,7 +7,7 @@ from ...engine.core.ids import CardId
 from ..cards import Wait, send, state_of, waits
 from ..needs.cures import cures_shown
 from ..stages import takes_hands
-from ..state import Day, Economy, Queued, QueuedRun, QueuedTap, TapRule
+from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
 from .by_share import lent
 from .line_runs import can_begin, sent_again, tapped
@@ -26,11 +26,23 @@ def line_held(town: Town, card: Card) -> CardId | None:
 
 
 def cuts_in(town: Town, card: Card) -> bool:
-    """A tap of it takes the hands from the card that has them. A card that glows is to cut in here too, once a card can glow (F1h)."""
+    """A tap of it takes the hands from the card that has them: a cure does, and a card that glows, from what goes on by itself afterwards."""
     busy = busy_with(town)
     if busy is None or busy == card.id or not ready(town, card):
         return False
-    return cures_shown(town, card) and not cures_shown(town, town.plan.catalogue.cards[busy])
+    return (fresh_glow(town, card) and ordered(town.economy, busy)
+            or cures_shown(town, card) and not cures_shown(town, town.plan.catalogue.cards[busy]))
+
+
+def fresh_glow(town: Town, card: Card) -> bool:
+    """It is marked to glow, and was never done."""
+    return card.glows and state_of(town.economy, card.id).stage == 0
+
+
+def ordered(economy: Economy, card: CardId) -> bool:
+    """An entry of the queue has it, or a rule of the player's, one that is off too."""
+    return (any(not isinstance(entry, QueuedMix) and entry.card == card for entry in economy.orders.queue)
+            or any(isinstance(rule, TapRule) and rule.card == card for rule in economy.days.get(PLAYER, Day(None)).rules))
 
 
 def ready(town: Town, card: Card) -> bool:
