@@ -11,6 +11,7 @@ import { Opened } from "./fresh";
 import { storyNow } from "./clock";
 import { held as keyboard, toTitle } from "./focus";
 import type { Held, Sent } from "./held";
+import { keepReading } from "./parts";
 import type { Screen, ScreenContext, ScreenRow, View, Where } from "./screen";
 import { screens } from "./screens";
 import { Trail } from "./trail";
@@ -113,6 +114,7 @@ export class Shell {
   }
 
   private show(view: View): void {
+    const was = this.shown;
     if (this.shown !== view) this.shownAt = performance.now();
     this.shown = view;
     this.uncover();
@@ -124,9 +126,11 @@ export class Shell {
     const screen = this.visits.top(over) ?? up.screen;
     const key = screen === up.screen ? up.key : screen;
     const moved = this.mount(screen, key);
+    const settle = keepReading(moved ? null : was, view, screen.node, this.head.goalBottom());
     this.head.draw(view, !row.goalOnly, row.id === "home" && screen === up.screen, screen.node);
     screen.draw(view);
     this.head.drawNotes();
+    settle();
     noteScreen(screen.where?.() ?? up.key);
     if (moved) window.scrollTo(0, this.scrolls.get(screen) ?? 0);
     if (moved && !this.root.contains(document.activeElement)) {

@@ -1,6 +1,7 @@
 // The stores (SC46): the town's and each outpost's under their own names, and on a tap of a rate, everything that changes it.
 import { el, keyed, rekey, setText } from "../../ui/dom";
 import { heldAt, itemsHeld } from "../shell/amounts";
+import { storesShown } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { putNotes } from "../talk/notes";
 import type { Folded } from "./head";
@@ -15,14 +16,15 @@ export function storesCard(ctx: ScreenContext): Folded {
   return {
     panel,
     draw(view) {
+      const stores = storesShown(view);
       if (panel.hidden) for (const g of groups.values()) g.left();
-      const places = new Map(view.stores.map((s) => [s.at_place?.id ?? "", s.at_place?.name ?? view.town]));
+      const places = new Map(stores.map((s) => [s.at_place?.id ?? "", s.at_place?.name ?? view.town]));
       const next = keyed(panel, Array.from(places), ([id]) => id, groups, () => new StoreGroup(ctx));
       groups = next;
-      for (const [id, name] of places) groups.get(id)!.draw(name, places.size > 1, view.stores.filter((s) => (s.at_place?.id ?? "") === id), view);
-      if (view.stores.length === 0) return null;
+      for (const [id, name] of places) groups.get(id)!.draw(name, places.size > 1, stores.filter((s) => (s.at_place?.id ?? "") === id), view);
+      if (stores.length === 0) return null;
       const name = el("span", "tile-name", ctx.word("heading/stores"));
-      if (view.stores.some((s) => ctx.fresh.marked(s.store, s.new))) name.append(" ", el("span", "news", ctx.word("new_entry")));
+      if (stores.some((s) => ctx.fresh.marked(s.store, s.new))) name.append(" ", el("span", "news", ctx.word("new_entry")));
       return [name, under(ctx, view)];
     },
     opened: (view) => { ctx.fresh.openAll(view.stores.map((s) => [s.store, s.new])); },

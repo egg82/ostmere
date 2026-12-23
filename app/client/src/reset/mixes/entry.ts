@@ -1,5 +1,6 @@
 // The way in from the work page: the player's day with its mix drawn small.
 import { el } from "../../ui/dom";
+import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { hueOf } from "./bar";
 import { WHOLE } from "./shares";
@@ -18,7 +19,7 @@ export function dayEntry(ctx: ScreenContext, open: (owner: string) => void): { n
     node,
     draw: (view) => {
       const day = view.days[0];
-      node.hidden = !day;
+      node.hidden = !day || !partOpen(view, "mix");
       if (!day) return;
       owner = day.owner;
       const mix = view.mixes.find((m) => m.mix === day.active);
