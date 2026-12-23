@@ -15,11 +15,6 @@ SEATS = "Does the spot hold one more, or does this person stand somewhere else? 
 KNOWN: dict[Fault, tuple[tuple[str, ...], str]] = {
     ("full", "elizabeth", "beds"): (("i",), SEATS),
     ("full", "joan", "beds"): (("i",), SEATS),
-    ("full", "martin", "by_fire"): (("i",), SEATS),
-    ("full", "richard", "by_fire"): (("i",), SEATS),
-    ("full", "martin", "field"): (("i",), SEATS),
-    ("full", "richard", "field"): (("i",), SEATS),
-    ("full", "richard", "fire_far"): (("i",), SEATS),
     ("full", "mary", "fire_left_front"): (("i",), SEATS),
     ("full", "edward", "fire_right_front"): (("i", "ii", "iii", "iv", "v"), SEATS),
     ("full", "richard", "hearth_right"): (("i",), SEATS),

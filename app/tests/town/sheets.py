@@ -79,8 +79,8 @@ def facts(made: Catalogue, **state: Value) -> KeptFacts:
 
 
 def look(made: Catalogue, *, light: Light = Light.DAY, page: str = "town", scene: Collection[str] = (),
-         running: Collection[str] = (), now: Now = Now(), **state: Value) -> Picture | None:
-    now = replace(now, scene=tuple(PersonId(p) for p in scene), running=tuple(CardId(c) for c in running))
+         running: Mapping[str, Collection[str]] | None = None, now: Now = Now(), **state: Value) -> Picture | None:
+    now = replace(now, scene=tuple(PersonId(p) for p in scene), running={PersonId(p): tuple(CardId(c) for c in cards) for p, cards in (running or {}).items()})
     return picture(made, facts(made, **state), PlaceId(page), light, now)
 
 

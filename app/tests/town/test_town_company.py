@@ -96,20 +96,20 @@ WORKS = side("work", idle="fire")
 
 @pytest.mark.parametrize(("running", "at"), [(("old",), (300, 300)), (("old", "new"), (500, 500)), (("new", "old"), (500, 500)),
                                               (("old", "bare"), (300, 300)), ((), (100, 100)), (("bare",), (100, 100))])
-def test_work_is_the_spot_of_the_newest_running_card_that_has_one(running: tuple[str, ...], at: tuple[int, int]) -> None:
+def test_work_is_the_spot_of_the_newest_card_in_hand_that_has_one(running: tuple[str, ...], at: tuple[int, int]) -> None:
     made = at_home([person("ann", WORKS)], SPOTS, jobs=JOBS)
-    assert where(made, running=running) == {"ann": at}
+    assert where(made, running={"ann": running}) == {"ann": at}
 
 
 def test_with_no_card_running_and_no_idle_nobody_is_drawn() -> None:
     made = at_home([person("ann", side("work"))], SPOTS, jobs=JOBS)
-    assert where(made) == {} and where(made, running=("old",)) == {"ann": (300, 300)}
+    assert where(made) == {} and where(made, running={"ann": ("old",)}) == {"ann": (300, 300)}
 
 
 def test_a_thing_at_work_is_at_the_running_cards_spot() -> None:
     made = at_home([], SPOTS, scene=[thing("pot", "work", idle="fire")], jobs=JOBS)
     assert things_at(look(made)) == {"pot": (100, 100)}
-    assert things_at(look(made, running=("new",))) == {"pot": (500, 500)}
+    assert things_at(look(made, running={"ann": ("new",), "bob": ("old",)})) == {"pot": (500, 500)}
 
 
 BEFORE_SPOTS = [person("ann", {"at": "", "pose": "stands", "spot": "follows", "before": {"spot": "day"}}, when="seen:x", at="i-2"),
