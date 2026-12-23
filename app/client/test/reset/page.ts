@@ -13,6 +13,10 @@ export const payload = <T extends Payload>(name: string): T => JSON.parse(readFi
 export const filesIn = (dir: string, end: string): string[] =>
   readdirSync(dir).flatMap((f) => (f.endsWith(end) ? [f] : f.includes(".") ? [] : filesIn(`${dir}/${f}`, end).map((g) => `${f}/${g}`)));
 export const wait = (ms = 0): Promise<void> => new Promise((done) => { setTimeout(done, ms); });
+/** Waits for what is to appear, two seconds at most; the assertion after it says what didn't. */
+export async function until(holds: () => boolean): Promise<void> {
+  for (let n = 0; n < 400 && !holds(); n++) await wait(5);
+}
 
 /** A reply with the save it carries changed. */
 export const changed = <T extends object>(got: T, change: (view: Wire["View"]) => Wire["View"]): T =>

@@ -15,8 +15,8 @@ export class Doing {
   /** The view on screen when no answer came; the next view says how things stand. */
   private lost: View | null = null;
 
-  /** `changed` is called when what is above may have changed. */
-  constructor(private readonly ctx: ScreenContext, private readonly changed: () => void) {
+  /** `changed` is called when what is above may have changed; `told` is why, where the button above says it. */
+  constructor(private readonly ctx: ScreenContext, private readonly changed: () => void, private readonly told: () => readonly string[] = () => []) {
     this.said.setAttribute("role", "status");
   }
 
@@ -34,7 +34,7 @@ export class Doing {
     try {
       const got = await this.ctx.actions.act(action);
       this.refused = got;
-      if (got) this.said.textContent = whyNot(this.ctx, got);
+      if (got) this.said.textContent = whyNot(this.ctx, got, this.told());
       return got ?? "done";
     } catch {
       this.lost = this.view;
