@@ -7,6 +7,8 @@ type Odds = Wire["Odds"];
 const Q = 3_600_000, DAY = 86_400;
 /** Nobody knows the chances of this one. */
 const UNKNOWN = "c22";
+/** Days in bed and until a full day's work, as made_party.py has them. */
+const HURT: Record<string, [number, number][]> = { p16: [[2, 5]], p31: [[-1, 3]] };
 /** This one can end in nine ways, and one more when a certain person goes. */
 const MANY = "c23";
 const MORE = ["The paint runs out before the second coat, and the last yard of it stays grey", "The dog is red", "The kettle is red", "It rains",
@@ -43,5 +45,6 @@ export function partyOf(view: View, card: string, ids: readonly string[]): Wire[
       person: p.person, name: p.name, kept: p.kept, odds: p.kept === null && room ? oddsOf(card, along(p.person)) : null })),
     trip: (ids.includes("p05") ? 3 : 2) * DAY, cold: ids.includes("p05") ? ["p05"] : [], coats: [], food_units: 4 * ids.length * Q,
     fuel: [{ store: "s06", name: "candles", units: 3 * Q }],
+    hurts: view.people.flatMap((p) => (HURT[p.person] ?? []).map(([bed, work]) => ({ person: p.person, name: p.name, bed_until: view.at + bed * DAY, work_until: view.at + work * DAY }))),
   };
 }

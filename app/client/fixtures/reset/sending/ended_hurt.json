@@ -820,6 +820,20 @@
        "name": "candles",
        "units": 10800000
       }
+     ],
+     "hurts": [
+      {
+       "person": "p16",
+       "name": "Wen Featherstonehaugh",
+       "bed_until": 17452800,
+       "work_until": 17712000
+      },
+      {
+       "person": "p31",
+       "name": "Bertrand Vandersteen",
+       "bed_until": 17193600,
+       "work_until": 17539200
+      }
      ]
     },
     "usual": [
@@ -2539,6 +2553,10 @@
    {
     "word": "hurt",
     "text": "Hurt, up in {t}"
+   },
+   {
+    "word": "full_day",
+    "text": "Can work a full day in {t}"
    },
    {
     "word": "many/meals",

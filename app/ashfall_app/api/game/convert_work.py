@@ -6,7 +6,7 @@ from ...game.actions import Refusal, Why
 from ...game.screen import AnswerView, CardView, Odds, Party, QuestionView
 from ...game.work import Named, SettingView
 from . import work
-from .convert_words import link
+from .convert_words import hurts, link
 from .names import Names
 
 WORK = "hours"
@@ -76,7 +76,7 @@ def party(n: Names, card_id: str, p: Party) -> work.Party:
         blocked=block(n, p.refusal),
         cannot_go=[work.Kept(person=who, name=n(Named.PERSON, who), because=n.maybe(Named.KEEPS, by))
                    for who, by in (p.refusal.people if p.refusal else ())],
-        trip=p.out or 0, cold=list(p.cold), coats=list(p.coats), food_units=p.food, fuel=n.amounts(p.fuel),
+        trip=p.out or 0, cold=list(p.cold), coats=list(p.coats), food_units=p.food, fuel=n.amounts(p.fuel), hurts=hurts(n, p.hurts),
     )
 
 

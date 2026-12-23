@@ -2677,6 +2677,14 @@
             },
             "title": "Fuel",
             "type": "array"
+          },
+          "hurts": {
+            "description": "Those a hurt keeps from this card, in the party or not. These times say why better than `kept` and `because` do.",
+            "items": {
+              "$ref": "#/components/schemas/Hurt"
+            },
+            "title": "Hurts",
+            "type": "array"
           }
         },
         "required": [
@@ -2690,7 +2698,8 @@
           "cold",
           "coats",
           "food_units",
-          "fuel"
+          "fuel",
+          "hurts"
         ],
         "title": "Party",
         "type": "object"
@@ -4751,6 +4760,7 @@
           "short",
           "busy",
           "left_out",
+          "hurt",
           "party_size",
           "not_offered",
           "bad_shape",

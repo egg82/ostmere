@@ -212,6 +212,7 @@
     "name": "candles",
     "units": 10800000
    }
-  ]
+  ],
+  "hurts": []
  }
 }

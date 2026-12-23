@@ -6,9 +6,10 @@ from ashfall_app.design.cards import Member
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import Do, On, Per, PersonTarget
-from ashfall_app.design.ids import PLAYER, PersonId
+from ashfall_app.design.ids import PLAYER, EffectId, PersonId, StateId
 from ashfall_app.design.records import Screen
 from ashfall_app.economy.cards import state_of
+from ashfall_app.economy.state import Hurt
 from ashfall_app.economy.steps import Sent, apply
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
@@ -33,7 +34,7 @@ def made(*, floor: int = 0) -> Catalogue:
     got = book(first, walk("other"))
     least = rate("least", On.FLOOR, "ore", floor, Per.STANDING, Do.SET)
     names = tuple(Screen("people", p, ALWAYS, {"name": f"the {p}"}) for p in (PLAYER, A, B, C))
-    ui = tuple(Screen("ui-words", k, ALWAYS, {"kind": k.partition(":")[0], "text": k}) for k in ("item:ore", "label:cant_now", "person:player", "state:left_out", "state:gone"))
+    ui = tuple(Screen("ui-words", k, ALWAYS, {"kind": k.partition(":")[0], "text": k}) for k in ("item:ore", "label:cant_now", "person:player", "state:left_out", "state:gone", "state:hurt"))
     lines = {f"card:{c}": (line(f"name_{c}", f"card:{c}"),) for c in (WALK, OTHER)}
     return replace(got, people={**got.people, **{p: (Case[bool](ALWAYS, True),) for p in (A, B, C)}}, screens=(*got.screens, *names, *ui),
                    effects={**got.effects, **({least.id: least} if floor else {})}, lines={**got.lines, **lines})
@@ -74,6 +75,30 @@ def test_the_whole_party_waits_for_one_who_is_on_another_job_and_is_told_which()
     assert got.refusal == Refusal(Why.BUSY, people=((B, OTHER),))
     wire = party_shown(WALK, got).party
     assert [(k.person, k.because) for k in wire.cannot_go] == [(B, "name_other")]
+
+
+def laid_up(save: Save, **more: object) -> Save:
+    """`m1`, for two days, and off some work for three more."""
+    now = save.economy.time
+    hurt = Hurt(B, EffectId("fall"), now, now + 48 * HOUR, now + 120 * HOUR)
+    return replace(save, economy=replace(save.economy, hurts=(replace(hurt, **more),)))
+
+
+def test_one_who_is_hurt_is_on_the_board_with_how_long_picked_or_not() -> None:
+    game = made()
+    save = laid_up(start(game, ore=9))
+    now, days = save.economy.time, 24 * HOUR
+    beside, picked = asked(save, game, A), asked(save, game, A, B)
+    assert beside.refusal is None and picked.refusal == Refusal(Why.HURT, people=((B, StateId("hurt")),))
+    for got in (beside, picked):
+        (hurt,) = party_shown(WALK, got).party.hurts
+        assert (hurt.person, hurt.name, hurt.bed_until, hurt.work_until) == (B, "the m1", now + 2 * days, now + 5 * days)
+
+
+def test_one_who_is_up_again_and_kept_from_nothing_here_has_no_hurt_on_the_board() -> None:
+    game = made()
+    got = asked(laid_up(start(game, ore=9), up=True), game, A)
+    assert got.hurts == () and dict(got.others)[B] is None
 
 
 def test_one_too_many_is_the_partys_size() -> None:

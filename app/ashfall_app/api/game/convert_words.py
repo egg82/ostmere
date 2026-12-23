@@ -1,4 +1,5 @@
 """Scenes, talk, notes, results and the Book, from the view to the wire."""
+from collections.abc import Iterable
 from hashlib import sha256
 
 from ...game import told
@@ -31,12 +32,14 @@ def end(e: told.EndView) -> words.End:
     return words.End(lines=[line(x) for x in e.lines], button=e.button)
 
 
+def hurts(n: Names, rows: Iterable[told.HurtView]) -> list[words.Hurt]:
+    return [words.Hurt(person=h.person, name=n(Named.PERSON, h.person), bed_until=h.bed_until, work_until=h.work_until) for h in rows]
+
+
 def ended(n: Names, e: told.EndedView) -> words.Ended:
     return words.Ended(
         card=e.card, name=n(Named.CARD, e.card), result=None if e.outcome is None else n.maybe_thing(Named.OUTCOME, e.outcome),
-        lines=[line(x) for x in e.lines],
-        hurts=[words.Hurt(person=h.person, name=n(Named.PERSON, h.person), bed_until=h.bed_until, work_until=h.work_until)
-               for h in e.hurts],
+        lines=[line(x) for x in e.lines], hurts=hurts(n, e.hurts),
     )
 
 
