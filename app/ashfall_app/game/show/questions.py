@@ -25,7 +25,7 @@ def _question(d: Desk, shown: Shown) -> QuestionView:
     own = questions_lines(d, f"card:{q.id}", taken)
     first = on.first.dawn if on else d.save.story.answered[q.id].at.dawn if q.id in d.save.story.answered else 0
     return QuestionView(
-        question=q.id, lines=own, answers=tuple(_answer(d, c) for c in shown.choices), told=d.line(q.told), change=on is None,
+        question=q.id, lines=own, answers=tuple(a for a in (_answer(d, c) for c in shown.choices) if a.lines), told=d.line(q.told), change=on is None,
         asks=q.who, place=q.place, about=None, asked_at=max(0, d.save.calendar.first_dawn + (first - 1) * DAY),
         new=q.id not in d.real.page.looked.questions, again=on is not None and on.again, holds=d.line(q.holds) if q.holds else None,
         soon=q.left is not None and q.left.soon, links=())
@@ -36,6 +36,7 @@ def questions_lines(d: Desk, where: str, taken: set[LineKey]) -> tuple[str, ...]
 
 
 def _answer(d: Desk, choice: Choice) -> AnswerView:
+    """One whose lines all have a condition that fails has no button to put on screen, so `asked` leaves it out."""
     keys = [d.words.lines[k] for k in choice.answer.card if k in d.words.lines]
     lines = tuple(d.text(line) for line in keys if d.facts.holds(line.when))
     due = d.known.due(choice.cost, d.facts)

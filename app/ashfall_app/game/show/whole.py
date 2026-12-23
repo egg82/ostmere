@@ -10,7 +10,6 @@ from . import hands, head, questions, said
 from .cards import cards
 from .desk import desk
 from .names import names
-from .neutral import NO_PICTURE
 from .places import TOWN, page_name, places, screens
 
 
@@ -21,9 +20,12 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam) -> View:
     lines = (*(scene.lines if scene else ()), *home, *talk, *(x for e in ended for x in e.lines))
     moved = [s for s, _ in scene.moved] if scene else []
     words: Mapping[LineKey, str] = questions.reasons(d, asked)
+    there = places(d)
+    town = page_name(d, TOWN)
+    assert town is not None, "the town's page always holds"
     return View(
         at=save.economy.time, actions=save.actions, goal=head.goal(d), season=head.season(d), stores=stores, skills=(), cards=jobs,
         questions=asked, day=DayBar((), None), mixes=hands.mixes(d), orders=hands.orders(d), bill=None, raids=(), needs=(), words=words,
-        town=page_name(d, TOWN), names=names(d, jobs, asked, stores, ended, days, moved, lines, greyed.values()),
+        town=town, names=names(d, jobs, asked, stores, ended, days, moved, lines, greyed.values(), [p.place for p in there]),
         home=home, scene=scene, end=None, ended=ended, talk=talk, notes=said.notes(d), book=(), goal_links=(), landings=(),
-        picture=NO_PICTURE, people=(), places=places(d), map=(), sounds=(), screens=screens(d), days=days, greyed_mixes=greyed)
+        picture=None, people=(), places=there, map=(), sounds=(), screens=screens(d), days=days, greyed_mixes=greyed)

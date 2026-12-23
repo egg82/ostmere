@@ -20,7 +20,7 @@ function placeAt(view: View, id: string): Where | null {
 function cardAt(view: View, id: string): Where | null {
   const card = view.cards.find((c) => c.card === id);
   if (!card) return null;
-  return card.group === null ? placeAt(view, card.at_place.id) : { page: "card", id };
+  return card.group !== null ? { page: "card", id } : card.at_place && placeAt(view, card.at_place.id);
 }
 
 export function pageOf(view: View, link: Link): Where | null {

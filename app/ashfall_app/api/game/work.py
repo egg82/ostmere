@@ -19,7 +19,7 @@ class Section(Wire):
 
 
 class Block(Wire):
-    """Why something can't be done now. At least one of the two is given."""
+    """Why something can't be done now. At least one of the two is given, but on an answer that stands and has nothing to say why."""
 
     reason: Words | None
     """The written reason."""
@@ -88,8 +88,8 @@ class Stage(Wire):
 class Option(Wire):
     option: Id
     name: Words
-    effect: Words
-    """What choosing it changes."""
+    effect: Words | None
+    """What choosing it changes. Null: the sheets don't say."""
 
 
 class Setting(Wire):
@@ -100,7 +100,8 @@ class Setting(Wire):
     option: Id
     """The one in force."""
     options: list[Option]
-    counts_from: Words
+    counts_from: Words | None
+    """When a change takes hold. Null: the sheets don't say."""
 
 
 class Chance(Wire):
@@ -153,7 +154,8 @@ class Card(Wire):
     card: Id
     name: Words
     paragraphs: list[Words]
-    at_place: Thing
+    at_place: Thing | None
+    """Null: its place has no page yet, so no name."""
     group: CardGroup | None
     """Null: it is on its place's page alone."""
     changes: list[CardChange]

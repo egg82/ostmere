@@ -19,6 +19,6 @@ def screens(d: Desk) -> tuple[ScreenView, ...]:
     return tuple(ScreenView(s, s.value not in looked) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK))
 
 
-def page_name(d: Desk, place: str) -> str:
-    """Several records can name one place. The latest that holds is its name now."""
-    return next((str(s.fields["name"]) for s in reversed(d.words.pages) if s.id == place and d.facts.holds(s.when)), "")
+def page_name(d: Desk, place: str) -> str | None:
+    """Several records can name one place. The latest that holds is its name now. None: no page of it has opened."""
+    return next((str(s.fields["name"]) for s in reversed(d.words.pages) if s.id == place and d.facts.holds(s.when)), None)

@@ -198,7 +198,7 @@ class RaidView:
 class SeasonView:
     """SC45."""
 
-    name: str
+    name: str | None
     changes: tuple[str, ...]
     next: str | None
     """From the sign on."""
@@ -227,7 +227,7 @@ class View:
 
     at: int
     actions: int
-    goal: str
+    goal: str | None
     season: SeasonView
     stores: tuple[StoreView, ...]
     skills: tuple[SkillView, ...]
@@ -259,7 +259,7 @@ class View:
     goal_links: tuple[Link, ...]
     landings: tuple[Landing, ...]
     """For each open goal's card, if the player changes nothing (SC40)."""
-    picture: Picture
+    picture: Picture | None
     people: tuple[PersonView, ...]
     places: tuple[PlaceView, ...]
     map: tuple[SheetView, ...]

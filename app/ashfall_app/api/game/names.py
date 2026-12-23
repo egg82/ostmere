@@ -20,6 +20,14 @@ class Names:
     def thing(self, kind: Named, id: str) -> Thing:
         return Thing(id=id, name=self(kind, id))
 
+    def maybe(self, kind: Named, id: str) -> str | None:
+        """For a word the sheets may not have."""
+        return self._names.get((kind, id))
+
+    def maybe_thing(self, kind: Named, id: str) -> Thing | None:
+        name = self.maybe(kind, id)
+        return None if name is None else Thing(id=id, name=name)
+
     def things(self, kind: Named, ids: Iterable[str]) -> list[Thing]:
         return [self.thing(kind, i) for i in ids]
 

@@ -23,7 +23,9 @@ def greyed(d: Desk) -> dict[MixId, CardId]:
 
 
 def days(d: Desk) -> tuple[DayView, ...]:
-    here, crews = in_town(d.at.town), {c.crew for c in d.catalogue.crews if d.facts.holds(c.when)}
+    """A crew that the sheets have no word for has no row yet: nothing would say whose it is."""
+    here = in_town(d.at.town)
+    crews = {c.crew for c in d.catalogue.crews if d.facts.holds(c.when) and f"crew:{c.crew}" in d.words.own}
     rows = d.save.economy.days
     people = [w for w in here if w in rows]
     return tuple(_day(d, who, who in crews) for who in (*people, *(w for w in rows if w in crews and w not in here)))

@@ -16,7 +16,7 @@ export interface Play {
   readonly lines: readonly Line[];
   /** The headings, each under the id of the line it stands over. */
   readonly heads: ReadonlyMap<string, WordId>;
-  readonly picture: Wire["Picture"];
+  readonly picture: Wire["Picture"] | null;
   readonly moved: readonly Wire["Amount"][];
 }
 

@@ -95,10 +95,10 @@ def _usual(d: Desk, party: ByParty | None, state: CardState) -> tuple[PersonId, 
 def _settings(d: Desk, card: Card, values: Mapping[StateId, tuple[Value, ...]]) -> tuple[SettingView, ...]:
     out = list[SettingView]()
     for state, options in values.items():
-        rows = tuple((written(v), words, "") for v in options if (words := d.words.own.get(f"value:{state}={written(v)}")))
+        rows = tuple((written(v), words, None) for v in options if (words := d.words.own.get(f"value:{state}={written(v)}")))
         now = d.facts.value((Fact.STATE, state))
         if rows and f"setting:{state}" in d.words.own and not isinstance(now, frozenset):
-            out.append(SettingView(state, None, written(now), rows, ""))
+            out.append(SettingView(state, None, written(now), rows, None))
     return tuple(out)
 
 

@@ -59,8 +59,8 @@ t.done();
 // the place a card names, and the one the question names
 const c03 = hard.cards.find((c) => c.card === "c03")!;
 t = await from("a place a card names", 1);
-t.tap(".card-under .way", nameOf(c03.at_place.id));
-assert.equal(title(t.p, ".visit-page"), nameOf(c03.at_place.id));
+t.tap(".card-under .way", nameOf(c03.at_place!.id));
+assert.equal(title(t.p, ".visit-page"), nameOf(c03.at_place!.id));
 t.done();
 
 const asked = hard.questions.at(-1)!.links.find((l) => l.to === "place")!.id;
@@ -83,11 +83,11 @@ t.done();
 t = await from("last place, by a name", 1);
 click(t.p, '.tab[data-tab="map"]');
 click(t.p, '.tab[data-tab="work"]');
-all(t.p, ".card-under .way").find((w) => w.textContent === nameOf(c03.at_place.id))!.click();
+all(t.p, ".card-under .way").find((w) => w.textContent === nameOf(c03.at_place!.id))!.click();
 click(t.p, ".visit-page > .foot-bar > button");
 await wait(10);
 t.tap('.tab[data-tab="map"]');
-assert.equal(title(t.p, ".places-tab"), nameOf(c03.at_place.id));
+assert.equal(title(t.p, ".places-tab"), nameOf(c03.at_place!.id));
 t.done();
 
 // any other place
@@ -101,9 +101,9 @@ for (const place of hard.places) {
 
 // the season and the goal: the short form with no tap, the whole with one
 t = await from("season", 1);
-assert.ok(shown(t.p, '.head-tile[data-card="season"]').textContent.includes(hard.season!.name));
+assert.ok(shown(t.p, '.head-tile[data-card="season"]').textContent.includes(hard.season!.name!));
 t.tap('.head-tile[data-card="season"]');
 assert.ok(shown(t.p, ".season-panel").textContent.includes(hard.season!.effects[0]!));
 t.done();
 t = await from("goal", 1);
-assert.ok(shown(t.p, ".goal-line").textContent.includes(hard.goal.text));
+assert.ok(shown(t.p, ".goal-line").textContent.includes(hard.goal!.text));

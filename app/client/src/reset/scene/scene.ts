@@ -60,7 +60,7 @@ class SceneScreen implements Screen {
     this.reported = null;
     this.saying.clear();
     this.picture.point(null);
-    this.picture.draw(play.picture, this.ctx.word(play.picture.light));
+    this.picture.draw(play.picture, play.picture && this.ctx.word(play.picture.light));
     setText(this.rest, this.ctx.word("show_rest"));
     this.buttons();
     this.main.focus({ preventScroll: true });

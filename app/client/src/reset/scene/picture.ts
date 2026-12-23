@@ -31,9 +31,11 @@ export class Pictured {
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => this.fit()).observe(this.node);
   }
 
-  /** `light` is the light's own word, for a screen reader. Null: there is none to say. */
-  draw(picture: Picture, light: string | null): void {
+  /** `light` is the light's own word, for a screen reader. Null: there is none to say. No picture: nothing is shown. */
+  draw(picture: Picture | null, light: string | null): void {
     this.picture = picture;
+    this.node.hidden = picture === null;
+    if (!picture) return;
     this.node.dataset.light = picture.light;
     this.drawn.setAttribute("aria-label", light === null ? picture.shows : `${picture.shows}, ${light}`);
     this.drawn.style.width = `${picture.width}px`;

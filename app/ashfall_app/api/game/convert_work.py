@@ -31,7 +31,7 @@ def block(n: Names, r: Refusal | None) -> work.Block | None:
     if r.line is not None:
         reason = n.words[r.line]
     else:
-        reason = None if r.why is Why.SHORT else n(Named.KEEPS, r.why.value)
+        reason = None if r.why is Why.SHORT else n.maybe(Named.KEEPS, r.why.value)
     return work.Block(reason=reason, short=n.amounts(r.short))
 
 
@@ -40,8 +40,9 @@ def _kept(n: Names, r: Refusal) -> str:
 
 
 def answers(n: Names, q: QuestionView) -> list[work.Answer]:
-    """All but one that can't be picked and has no reason to show: that one isn't on screen (SC18)."""
-    return [_answer(n, a) for a in q.answers if a.refusal is None or a.refusal.why is not Why.GREYED or a.refusal.line is not None]
+    """All but one that can't be picked, doesn't stand and has no reason to show: that one isn't on screen (SC18)."""
+    out = [_answer(n, a) for a in q.answers]
+    return [a for a in out if a.blocked is None or a.stands or a.blocked.reason is not None or a.blocked.short]
 
 
 def _answer(n: Names, a: AnswerView) -> work.Answer:
@@ -88,7 +89,7 @@ def _setting(n: Names, s: SettingView) -> work.Setting:
 
 def card(n: Names, c: CardView) -> work.Card:
     return work.Card(
-        card=c.card, name=n(Named.CARD, c.card), paragraphs=list(c.lines), at_place=n.thing(Named.PLACE, c.place), group=c.group,
+        card=c.card, name=n(Named.CARD, c.card), paragraphs=list(c.lines), at_place=n.maybe_thing(Named.PLACE, c.place), group=c.group,
         changes=list(c.changes), matters=c.matters, stage=c.stage,
         stages=[work.Stage(stage=s.stage, done=s.done, takes=n.amounts(s.takes), waits=list(s.waits) if s.stage == c.stage else [])
                 for s in c.stage_rows],

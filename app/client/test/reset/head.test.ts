@@ -19,7 +19,7 @@ const view = (name: string): Wire["View"] => payload<Wire["Shown"]>(name).view;
 
 // a goal that fits and waits on a place: one tap goes there
 let p = await page(["quiet"]);
-assert.equal(one(p, ".goal-text").textContent, view("quiet").goal.text);
+assert.equal(one(p, ".goal-text").textContent, view("quiet").goal!.text);
 assert.equal(p.root.querySelectorAll(".goal-way").length, 0);
 one(p, ".goal-line").click();
 assert.equal(p.root.querySelectorAll(".visit-page").length, 1);

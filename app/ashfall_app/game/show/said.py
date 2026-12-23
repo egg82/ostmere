@@ -10,7 +10,6 @@ from ...story.reading import Working
 from ...story.state import Said
 from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TapOn, Voice
 from .desk import Desk
-from .neutral import NO_PICTURE
 
 VOICES = {"telling": Voice.TELLING, "journal": Voice.JOURNAL}
 PARTS: dict[Fraction, HomePart] = {seq: part for part, seq in HOME_SEQ.items()}
@@ -57,7 +56,7 @@ def scene(d: Desk) -> SceneView | None:
         if line is not None and line.sets:
             work.put(line.sets)
         out.append(spoken(d, said, work.facts))
-    return SceneView(playing.beat, tuple(out), NO_PICTURE, tuple(sorted(playing.moved.items())))
+    return SceneView(playing.beat, tuple(out), None, tuple(sorted(playing.moved.items())))
 
 
 def home(d: Desk) -> tuple[HomeSpoken, ...]:

@@ -14,21 +14,21 @@ from ..screen import SeasonView, StoreView
 from .desk import Desk
 
 
-def goal(d: Desk) -> str:
-    """The first that holds, from the latest stretch to have opened of those with any."""
+def goal(d: Desk) -> str | None:
+    """The first that holds, from the latest stretch to have opened of those with any. None: none does."""
     order = {s.id: s.order for s in d.catalogue.stretches if s.id in d.save.story.opened}
     wrote = [line for line in d.catalogue.lines.get(Slot.GOAL, ()) if line.stretch in order]
     if not wrote:
-        return ""
+        return None
     latest = max((line.stretch for line in wrote), key=lambda s: order[s])
-    return next((d.text(line) for line in wrote if line.stretch == latest and speaks(line, d.facts)), "")
+    return next((d.text(line) for line in wrote if line.stretch == latest and speaks(line, d.facts)), "") or None
 
 
 def season(d: Desk) -> SeasonView:
     now, clock = d.facts.value((Fact.STATE, "season")), d.save.story.season
     counting = clock.phase is Season.COUNTING and clock.ends_dawn is not None and not d.held
     left = max(0, clock.ends_dawn - d.save.calendar.days) if counting and clock.ends_dawn is not None else None
-    return SeasonView(d.words.own.get(f"season:{now}", ""), (), None, left)
+    return SeasonView(d.words.own.get(f"season:{now}"), (), None, left)
 
 
 def stores(d: Desk) -> tuple[StoreView, ...]:

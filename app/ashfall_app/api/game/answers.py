@@ -38,7 +38,8 @@ class CatchingUp(Wire):
 
     kind: Literal["catching_up"]
     town: Words
-    picture: Picture
+    picture: Picture | None
+    """Null: there is no drawing of it."""
     reached_at: At
     until_at: At
     own_words: list[Word]

@@ -4,6 +4,7 @@ from time import thread_time
 
 import pytest
 
+from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.game.api import view
 from tests.game.late_save import Ids, late_save
@@ -20,6 +21,7 @@ def test_a_view_holds_only_what_its_save_may_show(made: Catalogue, seed: int) ->
     got = view(save, made)
     assert len(got.cards) + len(got.questions) > 0 and got.ended and bool(got.scene) == (seed % 2 == 1)
     assert Counter(leaks(got, save, made)) == {}
+    assert wire_view(got).at == save.economy.time
 
 
 def test_the_late_save_is_shown(made: Catalogue) -> None:
@@ -28,4 +30,4 @@ def test_the_late_save_is_shown(made: Catalogue) -> None:
     got = view(save, made)
     took = thread_time() - began
     print(f"late view {took:.3f} s")
-    assert got.cards
+    assert got.cards and wire_view(got).cards

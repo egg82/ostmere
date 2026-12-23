@@ -82,7 +82,7 @@ export interface components {
         };
         /**
          * Block
-         * @description Why something can't be done now. At least one of the two is given.
+         * @description Why something can't be done now. At least one of the two is given, but on an answer that stands and has nothing to say why.
          */
         Block: {
             /** @description The written reason. */
@@ -134,7 +134,8 @@ export interface components {
             name: components["schemas"]["Words"];
             /** Paragraphs */
             paragraphs: components["schemas"]["Words"][];
-            at_place: components["schemas"]["Thing"];
+            /** @description Null: its place has no page yet, so no name. */
+            at_place: components["schemas"]["Thing"] | null;
             /** @description Null: it is on its place's page alone. */
             group: components["schemas"]["CardGroup"] | null;
             /**
@@ -231,7 +232,8 @@ export interface components {
              */
             kind: "catching_up";
             town: components["schemas"]["Words"];
-            picture: components["schemas"]["Picture"];
+            /** @description Null: there is no drawing of it. */
+            picture: components["schemas"]["Picture"] | null;
             reached_at: components["schemas"]["At"];
             until_at: components["schemas"]["At"];
             /**
@@ -360,7 +362,7 @@ export interface components {
         Ended: {
             card: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
-            /** @description Null for a job with one way to end. */
+            /** @description Null for a job with one way to end, or where the sheets have no words for how it did. */
             result: components["schemas"]["Thing"] | null;
             /** Lines */
             lines: components["schemas"]["Line"][];
@@ -642,8 +644,8 @@ export interface components {
         Option: {
             option: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
-            /** @description What choosing it changes. */
-            effect: components["schemas"]["Words"];
+            /** @description What choosing it changes. Null: the sheets don't say. */
+            effect: components["schemas"]["Words"] | null;
         };
         /**
          * OrderList
@@ -1002,7 +1004,8 @@ export interface components {
             scene_id: components["schemas"]["SceneId"];
             /** Lines */
             lines: components["schemas"]["Line"][];
-            picture: components["schemas"]["Picture"];
+            /** @description Null: there is no drawing of it. */
+            picture: components["schemas"]["Picture"] | null;
             /**
              * Moved
              * @description What it put in the stores or took out, shown at its end.
@@ -1039,7 +1042,8 @@ export interface components {
         ScreenKind: "work" | "town" | "map" | "book" | "mixes" | "rules" | "stores" | "skills" | "party" | "roads" | "needs" | "bill" | "orders";
         /** Season */
         Season: {
-            name: components["schemas"]["Words"];
+            /** @description Null: the sheets have no word for it. */
+            name: components["schemas"]["Words"] | null;
             /** Effects */
             effects: components["schemas"]["Words"][];
             /** @description Null before the sign. */
@@ -1119,7 +1123,8 @@ export interface components {
             option: components["schemas"]["Id"];
             /** Options */
             options: components["schemas"]["Option"][];
-            counts_from: components["schemas"]["Words"];
+            /** @description When a change takes hold. Null: the sheets don't say. */
+            counts_from: components["schemas"]["Words"] | null;
         };
         /** @description A part in basis points: 10000 is the whole. */
         Share: number;
@@ -1298,7 +1303,8 @@ export interface components {
             actions: number;
             /** @description The town's name as the story has it by now. */
             town: components["schemas"]["Words"];
-            goal: components["schemas"]["Goal"];
+            /** @description Null: none holds. */
+            goal: components["schemas"]["Goal"] | null;
             /** Landings */
             landings: components["schemas"]["Landing"][];
             season: components["schemas"]["Season"];
@@ -1349,8 +1355,8 @@ export interface components {
             roads: components["schemas"]["Road"][];
             /** Needs */
             needs: components["schemas"]["NeedBar"][];
-            /** @description The town. */
-            picture: components["schemas"]["Picture"];
+            /** @description The town. Null: there is no drawing of it. */
+            picture: components["schemas"]["Picture"] | null;
             /** People */
             people: components["schemas"]["Person"][];
             /** Places */

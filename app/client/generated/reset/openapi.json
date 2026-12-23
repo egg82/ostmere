@@ -259,7 +259,7 @@
       },
       "Block": {
         "additionalProperties": false,
-        "description": "Why something can't be done now. At least one of the two is given.",
+        "description": "Why something can't be done now. At least one of the two is given, but on an answer that stands and has nothing to say why.",
         "properties": {
           "reason": {
             "anyOf": [
@@ -421,7 +421,15 @@
             "type": "array"
           },
           "at_place": {
-            "$ref": "#/components/schemas/Thing"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Thing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: its place has no page yet, so no name."
           },
           "group": {
             "anyOf": [
@@ -670,7 +678,15 @@
             "$ref": "#/components/schemas/Words"
           },
           "picture": {
-            "$ref": "#/components/schemas/Picture"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Picture"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: there is no drawing of it."
           },
           "reached_at": {
             "$ref": "#/components/schemas/At"
@@ -1019,7 +1035,7 @@
                 "type": "null"
               }
             ],
-            "description": "Null for a job with one way to end."
+            "description": "Null for a job with one way to end, or where the sheets have no words for how it did."
           },
           "lines": {
             "items": {
@@ -1868,8 +1884,15 @@
             "$ref": "#/components/schemas/Words"
           },
           "effect": {
-            "$ref": "#/components/schemas/Words",
-            "description": "What choosing it changes."
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What choosing it changes. Null: the sheets don't say."
           }
         },
         "required": [
@@ -2894,7 +2917,15 @@
             "type": "array"
           },
           "picture": {
-            "$ref": "#/components/schemas/Picture"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Picture"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: there is no drawing of it."
           },
           "moved": {
             "description": "What it put in the stores or took out, shown at its end.",
@@ -2982,7 +3013,15 @@
         "additionalProperties": false,
         "properties": {
           "name": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: the sheets have no word for it."
           },
           "effects": {
             "items": {
@@ -3200,7 +3239,15 @@
             "type": "array"
           },
           "counts_from": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When a change takes hold. Null: the sheets don't say."
           }
         },
         "required": [
@@ -3697,7 +3744,15 @@
             "description": "The town's name as the story has it by now."
           },
           "goal": {
-            "$ref": "#/components/schemas/Goal"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Goal"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: none holds."
           },
           "landings": {
             "items": {
@@ -3852,8 +3907,15 @@
             "type": "array"
           },
           "picture": {
-            "$ref": "#/components/schemas/Picture",
-            "description": "The town."
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Picture"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The town. Null: there is no drawing of it."
           },
           "people": {
             "items": {

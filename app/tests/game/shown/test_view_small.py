@@ -2,6 +2,7 @@
 from dataclasses import replace
 from fractions import Fraction
 
+from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
@@ -39,7 +40,7 @@ def book() -> Catalogue:
     late = replace(small.card("late"), when=small.flag("met"))
     lines = (
         small.line("scene_line", "B1", who="ann"), small.line("goal_new", Slot.GOAL, when=small.flag("met")), small.line("goal_old", Slot.GOAL),
-        *(small.line(f"name_{c}", f"card:{c}") for c in ("shed", "walk", "late")), small.line("shed_text", "card:shed", 2),
+        *(small.line(f"name_{c}", f"card:{c}") for c in ("shed", "walk", "late", "hunt")), small.line("shed_text", "card:shed", 2),
         *(small.line(n, "card:o_ash", i) for i, n in enumerate(("ask", "told", "btn_yes", "btn_no", "btn_hid", "why_no"), 1)),
         small.line("home_open", Slot.RETURN, 1), small.line("home_wait", Slot.RETURN, 3), small.line("chat", Slot.CHATTER, who="bob"),
         small.line("note", Slot.SCREEN), small.line("res", "walk=won"))
@@ -125,3 +126,15 @@ def test_every_id_in_the_view_is_named_and_no_other():
     assert got.names[Named.CARD, "shed"] == "name_shed" and got.names[Named.STORE, "wood"] == "the wood"
     assert {i for k, i in got.names if k is Named.CARD} == {c.card for c in got.cards} >= {"shed", "walk"} and (Named.STORE, "oil") not in got.names
     assert (Named.PERSON, PLAYER) not in got.names, "nothing in this view names the player"
+
+
+def test_a_missing_word_is_none_and_the_wire_takes_it():
+    made = book()
+    made = replace(made, lines={k: v for k, v in made.lines.items() if k != Slot.GOAL},
+                   screens=tuple(s for s in made.screens if s.id != "season:still"))
+    got = view(begun(made, unread=True), made)
+    assert (got.goal, got.season.name, got.picture, got.scene and got.scene.picture) == (None, None, None, None)
+    wire = wire_view(got)
+    assert (wire.goal, wire.season.name, wire.picture, wire.scene and wire.scene.picture) == (None, None, None, None)
+    cards = wire_view(view(begun(made), made)).cards
+    assert cards and all(c.at_place is None for c in cards), "no page of their place has opened"
