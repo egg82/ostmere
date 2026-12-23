@@ -231,10 +231,15 @@
 {"record": "ii-4/marian_clamp", "piece": "charcoal_clamp", "day": "clamp", "night": "opened", "fit": "near", "wants": "smoke off the mound"}
 {"record": "ii-5/gate_moth", "day": null, "night": "large", "fit": "near", "wants": "the large moth opening and shutting its wings"}
 {"record": "ii-5/trunk_moths", "day": "swarm", "night": "swarm", "fit": "near", "wants": "several moths all flat on the bark"}
+{"record": "ii-5/dust_crock", "piece": "lidded_tub", "day": "tub", "night": "tub", "fit": "near", "wants": "three more crocks when dust_full"}
 {"record": "ii-5/larder_bar", "day": "barred", "night": "barred", "fit": "best", "wants": null}
+{"record": "ii-5/larder_bar_off", "piece": "larder_doors", "day": null, "night": "barred", "fit": "near", "wants": "the bar leaning upright beside the door by day"}
 {"record": "ii-5/caps_basket", "day": "basket", "night": "basket", "fit": "best", "wants": null}
 {"record": "ii-5/reed_bundles", "day": "frame", "night": "frame", "fit": "near", "wants": "the cut reed bundles beside the frame"}
 {"record": "ii-5/edith_small_house", "day": "fresh", "night": "fresh", "fit": "near", "wants": "the stone step, and the door lit at night"}
+{"record": "ii-5/robbed_cart", "piece": "carts_and_sleds", "day": "whole", "night": "whole", "fit": "near", "wants": "the cart set square along the road"}
+{"record": "ii-5/cart_lamps", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "near", "wants": "a second lamp, one at each end of a cart"}
+{"record": "ii-5/cart_people", "piece": "camp_hand", "day": "standing_front", "night": "standing_front", "fit": "near", "wants": "a person on the other side too, and two on each side in the Drift"}
 {"record": "ii-5/bend_stick", "day": "wide", "night": "wide", "fit": "near", "wants": "the stick standing alone, before the tracks"}
 {"record": "ii-5/wolves_five", "day": [{"when": "season=clear", "state": "sitting"}, {"when": "always", "state": "sitting_ash"}], "night": [{"when": "season=clear", "state": "sitting"}, {"when": "always", "state": "sitting_ash"}], "fit": "near", "wants": "five in a half ring, and frost on a sitting wolf"}
 {"record": "ii-5/wolves_seven", "day": [{"when": "season=clear", "state": "sitting"}, {"when": "always", "state": "sitting_ash"}], "night": [{"when": "season=clear", "state": "sitting"}, {"when": "always", "state": "sitting_ash"}], "fit": "near", "wants": "seven in a half ring, and frost on a sitting wolf"}
@@ -242,10 +247,14 @@
 {"record": "ii-5/wolves_eleven", "day": [{"when": "season=clear", "state": "sitting"}, {"when": "always", "state": "sitting_ash"}], "night": [{"when": "season=clear", "state": "sitting"}, {"when": "always", "state": "sitting_ash"}], "fit": "near", "wants": "eleven in a half ring, and frost on a sitting wolf"}
 {"record": "ii-5/wolf_path", "day": "path", "night": "path", "fit": "best", "wants": null}
 {"record": "ii-5/wolf_places", "day": "pressed_ash", "night": "pressed_ash", "fit": "best", "wants": null}
+{"record": "ii-5/cart_outside", "piece": "carts_and_sleds", "day": "whole", "night": null, "fit": "near", "wants": "the load on the cart, and people carrying it in"}
 {"record": "ii-5/hair_tuft", "day": "tuft", "night": "tuft", "fit": "near", "wants": "the comb beside the tuft"}
 {"record": "ii-5/burned_elk", "day": "ground", "night": "ground", "fit": "best", "wants": null}
 {"record": "ii-5/coats_singed", "day": "singed", "night": "singed", "fit": "near", "wants": "a row of singed coats"}
+{"record": "ii-5/clear_white", "piece": "frost_and_rime", "day": "edge", "night": "edge", "fit": "near", "wants": "ice on the trough, stars by night, and no white on the new buildings"}
 {"record": "ii-5/plain_hall", "day": "low_whole", "night": "low_whole", "fit": "near", "wants": "the door lit at night"}
+{"record": "ii-5/covered_food", "piece": "covered_stores", "day": "covered", "night": "covered", "fit": "best", "wants": null}
+{"record": "ii-5/book_bench", "piece": "sewn_book", "day": "book", "night": "book", "fit": "best", "wants": null}
 {"record": "ii-5/chopping_block", "day": "block", "night": "block", "fit": "best", "wants": null}
 {"record": "ii-5/ash_line", "day": "scraped", "night": "scraped", "fit": "best", "wants": null}
 {"record": "ii-5/coat_pegs", "day": "row", "night": "row", "fit": "best", "wants": null}
