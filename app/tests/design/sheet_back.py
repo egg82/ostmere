@@ -84,7 +84,7 @@ def beat(b: Beat) -> Said:
 
 def answer(a: Answer) -> Said:
     return {"id": a.id, "card": list(a.card), "when": when(a.when), "grey": cases(a.greys, "line"), "cost": costs(a.cost),
-            "sets": sets(a.sets), "counts": "no" if a.refuses else None, "claimed_by": a.claimed_by, **moves(a.gives)}
+            "sets": sets(a.sets), "counts": "no" if a.refuses else None, "claimed_by": a.claimed_by, "queues": list(a.queues) or None, **moves(a.gives)}
 
 
 def question(q: Question) -> Said:
