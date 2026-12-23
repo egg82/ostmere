@@ -195,7 +195,7 @@
 {"id": "out_until", "kind": "state", "text": "Back in {t}", "where": "cards", "serves": "SC27", "from": "new"}
 {"id": "out_on", "kind": "state", "text": "Out: {card}", "where": "cards", "serves": "SC27", "from": "new"}
 {"id": "hurt", "kind": "state", "text": "Hurt, up in {t}", "where": "cards", "serves": "SC27", "from": "new"}
-{"id": "away", "kind": "state", "text": "Away", "where": "cards", "serves": "SC27", "from": "new"}
+{"id": "away_now", "kind": "state", "text": "Away", "where": "cards", "serves": "SC27", "from": "new"}
 {"id": "odds_unknown", "kind": "state", "text": "Nobody knows the chances.", "where": "cards", "serves": "SC29", "from": "new"}
 {"id": "odds", "kind": "state", "text": "{p}%", "where": "cards", "serves": "SC28", "from": "new"}
 {"id": "odds_with", "kind": "state", "text": "With {person}: {p}%", "where": "cards", "serves": "SC28", "from": "new"}
@@ -207,7 +207,7 @@
 {"id": "retired", "kind": "state", "text": "No longer done", "where": "mix rows", "serves": "SC43", "from": "new"}
 {"id": "retired_mix", "kind": "state", "text": "{card} is no longer done, so this mix can't run.", "where": "cards", "serves": "SC43", "from": "new"}
 {"id": "nobody_here", "kind": "state", "text": "Nobody is here.", "where": "places", "serves": "SC32", "from": "new"}
-{"id": "finished", "kind": "state", "text": "Finished", "where": "places", "serves": "SC33", "from": "new"}
+{"id": "place_finished", "kind": "state", "text": "Finished", "where": "places", "serves": "SC33", "from": "new"}
 {"id": "raid_where", "kind": "state", "text": "It would go for {place}.", "where": "places", "serves": "SC35", "from": "new"}
 {"id": "raid_takes", "kind": "state", "text": "It would take {n} {item}.", "where": "places", "serves": "SC35", "from": "new"}
 {"id": "raid_guard", "kind": "state", "text": "Guarded by {who}", "where": "places", "serves": "SC35", "from": "new"}
@@ -250,7 +250,7 @@
 {"id": "level", "kind": "state", "text": "level {n}", "where": "skill page", "serves": "SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.skill.level"}
 {"id": "new_pages", "kind": "state", "text": "{n} new pages", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "new_page", "kind": "state", "text": "1 new page", "where": "Book", "serves": "SC51", "from": "new"}
-{"id": "new", "kind": "state", "text": "New", "where": "Book", "serves": "SC51", "from": "new"}
+{"id": "new_entry", "kind": "state", "text": "New", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "all_read", "kind": "state", "text": "You've read every page.", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "waiting_empty", "kind": "state", "text": "Nobody is waiting on you.", "where": "Waiting on you", "serves": "SC16", "from": "new"}
 {"id": "asked_by", "kind": "state", "text": "{person} asks", "where": "questions", "serves": "SC16", "from": "new"}
@@ -260,6 +260,8 @@
 {"id": "notes_empty", "kind": "state", "text": "No notes yet.", "where": "notes", "serves": "SC53", "from": "new"}
 {"id": "page_lost", "kind": "state", "text": "Something you knew about {person} is gone from this page.", "where": "person's page", "serves": "SC52", "from": "new"}
 {"id": "catching_up", "kind": "state", "text": "Catching up on the time away… {percent}%", "where": "coming home", "serves": "SC55 SC56", "from": "today:app/ashfall_app/rules/opening.toml#ui.catching_up"}
+{"id": "no_answer", "kind": "state", "text": "The game didn't answer. What you did may not have been saved.", "where": "everywhere, when a tap gets no answer", "serves": "SC55", "from": "new"}
+{"id": "try_again", "kind": "button", "text": "Try again", "where": "beside no_answer", "serves": "SC55", "from": "new"}
 {"id": "lost_line", "kind": "state", "text": "{n} {item}: {why}", "where": "coming home", "serves": "SC55 SC56", "from": "new"}
 {"id": "struck", "kind": "state", "text": "crossed out: {text}", "where": "screen reader", "serves": "SC9", "from": "new"}
 {"id": "gained", "kind": "state", "text": "Into the stores: {n} {item}", "where": "end of a scene", "serves": "SC14", "from": "new"}

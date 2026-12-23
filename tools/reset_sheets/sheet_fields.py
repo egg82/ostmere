@@ -26,7 +26,16 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
         out += [f"{sheet.id}: scene {s['id']} takes over {r}, which isn't an earlier one" for s in sheet["scene"] for r in s.get("takes_over", []) if r not in drawn]
         out += [f"{sheet.id}: {x}" for x in (*_places(sheet, pages, pictures, spots), *_acts(sheet, words, rates))]
     ui = shared(root, "ui-words")
+    out += twice(ui)
     return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root)
+
+
+def twice(ui: list[Record]) -> Iterator[str]:
+    """Screens get a word by its id, so only a line of the bill and the setting it is named for may share one."""
+    kinds = defaultdict[str, list[str]](list)
+    for word in ui:
+        kinds[word["id"]].append(word["kind"])
+    yield from (f"ui-words: {i} is there more than once, as {', '.join(k)}" for i, k in kinds.items() if len(k) > 1 and sorted(k) != ["bill", "setting"])
 
 
 def _places(sheet: Sheet, pages: set[str], pictures: set[str], spots: set[str]) -> Iterator[str]:
