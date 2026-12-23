@@ -116,9 +116,9 @@ def test_r439_however_the_workings_were_paid_the_pages_line_counts_by_the_three_
     line = next(x for each in made.lines.values() for x in each if x.id == "hand.price.page_before")
     ways = [[{s: to.value for s, to in a.sets.items() if isinstance(to, SetTo) and (s == o or s.startswith("lost_"))}
              for a in made.questions[OfferId(o)].answers] for o in ("o_page", "o_far", "o_cold_page")]
-    paid = set[int]()
+    paid, new = set[int](), new_save(made, 7, 20 * 3600)
     for chosen in product(*ways):
-        save = story.with_states(new_save(made, 7, 20 * 3600), **{str(s): v for way in chosen for s, v in way.items()})
+        save = story.with_states(new, **{str(s): v for way in chosen for s, v in way.items()})
         facts = facts_of(save, made, Seam())
         assert isinstance(facts, KeptFacts)
         gone = sum(facts.value((Fact.STATE, f"lost_{p}")) is True for p in ("supper", "mark", "bowl"))
