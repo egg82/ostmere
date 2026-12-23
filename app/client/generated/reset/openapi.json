@@ -1302,6 +1302,17 @@
             ],
             "description": "Why a tap would be refused now, for a card of the opening: its button is grey, and `one_tap` is null. Null: nothing is in the way,\nor the card says so in `price` and `stages`."
           },
+          "unmet_need": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The first unmet need of the next stage, for `matters` \"need\". Null: none, or none that has words."
+          },
           "queue_as": {
             "anyOf": [
               {
@@ -1379,6 +1390,7 @@
           "nobody_on",
           "one_tap",
           "blocked",
+          "unmet_need",
           "queue_as",
           "glows",
           "opens_at",
@@ -2561,6 +2573,7 @@
           "time_left",
           "short",
           "price",
+          "need",
           "count",
           "nothing"
         ],

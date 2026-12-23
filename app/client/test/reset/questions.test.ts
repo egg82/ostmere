@@ -8,7 +8,7 @@ import { itemsHeld, itemsNeeded } from "../../src/reset/shell/amounts";
 import type { ScreenContext } from "../../src/reset/shell/screen";
 import { wordIn, type WordId } from "../../src/reset/shell/words";
 import type { FakeEl } from "../fake-dom";
-import { page, payload, until, wait } from "./page";
+import { changed, page, payload, until, wait } from "./page";
 
 type Answer = Wire["Answer"];
 const shown = payload<Wire["Shown"]>("questions");
@@ -104,6 +104,25 @@ const names = payload<Wire["Shown"]>("asked/three").view.questions.at(-1)!.asks.
 assert.equal(names.length, 3);
 assert.deepEqual(p.root.querySelectorAll(".asker").map((a) => a.querySelectorAll("span").at(-1)!.textContent), [`${names[0]}, ${names[1]}, and ${names[2]} ask`]);
 assert.equal(p.root.querySelectorAll(".asker .face").length, 3);
+
+// whoever asks it isn't met until it is opened: a row without them, and their name once the server has been told, with the pick kept
+const unmet = payload<Wire["Shown"]>("asked/unmet"), opened: string[] = [];
+p = await page(["asked/unmet"], (s) => {
+  const { look } = s;
+  s.look = (sent) => { opened.push(...sent.question_ids); return look(sent); };
+  s.open = () => Promise.resolve(opened.length === 0 ? unmet : changed(shown, (v) => ({ ...v, questions: v.questions.map((q) => ({ ...q, new: false })) })));
+});
+like(one(p, ".question-row").textContent, /^New .*day ago/);
+assert.equal(p.root.querySelector(".asker"), null);
+one(p, ".question-row").click();
+assert.equal(one(p, ".question-text .asker").textContent, "", "its place is kept");
+pick(p, "a8").click();
+await until(() => p.root.querySelector(".question-text .asker .face") !== null);
+assert.deepEqual(opened, ["q3"]);
+like(one(p, ".question-text .asker").textContent, new RegExp(`${shown.view.questions[2]!.asks[0]!.name} asks`));
+like(one(p, ".question-text .since").textContent, /^New /);
+assert.equal(pick(p, "a8").getAttribute("aria-pressed"), "true");
+assert.equal(p.main().hidden, false);
 
 // an answer that can't be picked: its written reason, what is short, or not on screen
 const HIDDEN = "Ask the weathercock";

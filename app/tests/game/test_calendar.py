@@ -19,6 +19,7 @@ from ashfall_app.game.calendar import (
     first_dawn,
     look_in,
     next_dawn,
+    next_turn,
     resume,
     since,
     turns,
@@ -193,3 +194,9 @@ def test_the_counts_agree_after_any_visits(first: int, gaps: list[tuple[int, Ask
         assert days_since(calendar, since(before)) == calendar.dawns - before.dawns or (ended and turns(calendar) == turns(before) + 1)
         assert turns(calendar) - turns(before) <= 1 or not ended
         assert visited_since(calendar, since(before)) == got.after_night
+
+
+def test_the_clocks_next_turn_is_after_the_moment_it_is_asked_for() -> None:
+    dusk = FIRST + DAY // 2
+    assert [next_turn(Calendar(FIRST), at) for at in (0, FIRST - 1, FIRST, dusk - 1, dusk, FIRST + DAY)] == [
+        FIRST, FIRST, dusk, dusk, FIRST + DAY, dusk + DAY]

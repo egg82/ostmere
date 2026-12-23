@@ -43,6 +43,7 @@ def test_it_stands_at_its_spot_and_a_lower_one_is_drawn_over() -> None:
 def test_day_and_night_each_show_where_the_sheet_gives_a_drawing() -> None:
     made = town(spots=SPOTS, scene=[thing("sun", "yard", night=None), thing("glow", "hill", day=None)])
     assert (things(made), things(made, light=Light.NIGHT)) == (["sun"], ["glow"])
+    assert things(made, light=Light.DUSK) == things(made, light=Light.DARK) == ["glow"]
 
 
 def test_the_spot_of_a_thing_may_be_a_list() -> None:

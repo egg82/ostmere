@@ -50,6 +50,8 @@ covered = ["whole", "shape_under_sacking.shape | size 32 13 | at 4 2", "rect 1 6
 tailboard_down = ["whole", "rect 5 9 wooddark | at 31 11", "rect 3 7 wood | at 32 12", "rect 3 1 woodlight | each 32,14 32,17"]
 _barrow = "one_wheel"
 barrow = ["_barrow", "cut_stones.small_heap | size 11 7 | at 14 5"]
+loaded = ["long", "cut_stones.small_heap | size 22 13 | at 12 4"]
+two_tyred = "whole | each 0,0 40,0"
 
 [iron_tools]
 _plank = "4 | halve"

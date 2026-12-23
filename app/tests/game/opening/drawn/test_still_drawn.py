@@ -17,7 +17,7 @@ from ashfall_app.design.ids import BeatId, PlaceId, StateId
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import advance
-from ashfall_app.game.drawn import Layer, Light
+from ashfall_app.game.drawn import Layer, Light, PieceView
 from ashfall_app.game.joint import facts_of, settled
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
@@ -58,6 +58,12 @@ def put_so(save: Save, *seen: str, stages: Mapping[str, int] | None = None, stat
     story = replace(save.story, seen={**save.story.seen, **{BeatId(b): Since(0, 1) for b in seen}},
                     states={**save.story.states, **{StateId(s): v for s, v in (states or {}).items()}})
     return replace(save, economy=replace(save.economy, cards=cards), story=story)
+
+
+def fire_lights(save: Save, light: Light) -> list[PieceView]:
+    got = picture(compiled(), facts_of(save, compiled(), Seam()), PlaceId("town"), light)
+    assert got is not None
+    return [p for p in got.pieces if p.piece == "fire_light"]
 
 
 @pytest.mark.parametrize("light", [Light.DAY, Light.NIGHT])
@@ -111,6 +117,30 @@ def test_there_is_one_fire_and_the_hearth_has_it_once_it_is_begun(light: Light) 
     assert "opened_fire" not in drawn(put_so(now, stages={"clay_hearth": 1}), compiled(), light)
 
 
+@pytest.mark.parametrize("backed", [0, 1])
+@pytest.mark.parametrize("light", [*Light])
+def test_the_fires_light_is_the_same_over_the_hand_over(light: Light, backed: int) -> None:
+    was = put_so(before("base"), stages={"ring_it": 1, "strike_fire": 1, "build_fireback": backed})
+    lights = [fire_lights(save, light) for save in (was, over(was))]
+    assert len(lights[0]) == 1 and lights[0] == lights[1]
+
+
+@pytest.mark.parametrize("light", [*Light])
+def test_the_light_has_the_firebacks_shadow_for_as_long_as_the_fireback_stands(light: Light) -> None:
+    lit = put_so(before("base"), stages={"ring_it": 1, "strike_fire": 1})
+    bare, backed = (over(put_so(lit, stages={"build_fireback": n})) for n in (0, 1))
+    assert len(fire_lights(bare, light)) == 1 and fire_lights(bare, light) != fire_lights(backed, light)
+    for n in (1, 2, 3):
+        hearth, without = (put_so(save, stages={"clay_hearth": n}) for save in (backed, bare))
+        assert "opened_fireback" in drawn(hearth, compiled(), light) and fire_lights(hearth, light) == fire_lights(backed, light)
+        assert "opened_fireback" not in drawn(without, compiled(), light) and fire_lights(without, light) == fire_lights(bare, light)
+    late = put_so(backed, stages={"clay_hearth": 3})
+    late = replace(late, story=replace(late.story, opened=frozenset(s.id for s in compiled().stretches)))
+    assert "opened_fireback" in drawn(late, compiled(), light) and fire_lights(late, light) == fire_lights(backed, light)
+    apart = put_so(late, "clay_out")
+    assert "opened_fireback" not in drawn(apart, compiled(), light) and fire_lights(apart, light) == []
+
+
 def test_a_scene_record_that_no_row_names_ends_with_the_opening() -> None:
     was = put_so(before("base"), stages={"ring_it": 1})
     fire = [r for r in with_larder().screens if r.kind == "scene" and r.id == "i-0/camp_fire"]
@@ -150,9 +180,9 @@ def ended(save: Save, name: str) -> Save | None:
         case "smoke_rack": return put_so(save, "B5")
         case "lean_to": return put_so(save, "map_sheet")
         case "shelter": return put_so(save, "B16")
-        case "fireback": return put_so(save, stages={"clay_hearth": 1})
+        case "fireback": return put_so(save, "clay_out")
         case "stool": return put_so(save, states={"edward_is": "town"})
-        case "drying_rail": return put_so(save, "names_after")
+        case "drying_rail": return put_so(save, states={"mary_digs": "stone"})
         case "snares": return put_so(save, "WA1")
         case _: return None
 
@@ -190,7 +220,7 @@ def test_the_woodstack_never_goes() -> None:
     assert "opened_woodstack" in drawn(put_so(now, *compiled().beats), compiled())
 
 
-APART = {"clay_hearth": {"worn_ground", "fireback", "i-1/camp_fire", "i-1/ground_glow"}}
+APART = {"clay_hearth": {"worn_ground", "fireback", "i-1/camp_fire", "i-1/ground_glow", "hearth_light"}}
 """By spot, the records that are drawn at it together and are different things. Two at a spot that aren't here are one thing twice."""
 
 

@@ -104,9 +104,14 @@ def test_a_planted_fault_is_found(tree: Path, name: str) -> None:
     assert any(said in w for w in wrong(tree)), wrong(tree)[:5]
 
 
-@pytest.mark.parametrize("field", ["second_day", "dark_until"])
-@pytest.mark.parametrize(("stretch", "found"), [("i-0", "{}: no state called 'gone'"), ("i-1", "`{}` is for the opening alone")])
-def test_a_condition_of_the_opening_alone(tree: Path, stretch: str, found: str, field: str) -> None:
+LAST = {"when": "always", "light": "day"}
+
+
+@pytest.mark.parametrize(("stretch", "field", "value", "found"), [
+    ("i-0", "second_day", "gone", "second_day: no state called 'gone'"), ("i-1", "second_day", "gone", "`second_day` is for the opening alone"),
+    ("i-0", "light", [LAST | {"when": "gone"}, LAST], "light: no state called 'gone'"), ("i-1", "light", [LAST], "`light` is for the opening alone"),
+    ("i-0", "light", [LAST | {"light": "noon"}], "light: no light 'noon'"), ("i-0", "light", [LAST | {"when": "cart_news"}], "light: the last case isn't `always`")])
+def test_a_field_of_the_opening_alone(tree: Path, stretch: str, field: str, value: object, found: str) -> None:
     path = tree / stretch / "stretch.json"
-    path.write_text(json.dumps(json.loads(path.read_text(encoding="utf-8")) | {field: "gone"}), encoding="utf-8")
-    assert any(found.format(field) in w for w in wrong(tree))
+    path.write_text(json.dumps(json.loads(path.read_text(encoding="utf-8")) | {field: value}), encoding="utf-8")
+    assert any(found in w for w in wrong(tree))

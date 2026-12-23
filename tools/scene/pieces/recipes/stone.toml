@@ -50,6 +50,7 @@ sick_row = ["_cot | each 0,8 46,8 92,8", "_head | each 4,0 50,0 96,0"]
 sick_row_asleep = ["_cot | each 0,8 46,8 92,8", "_sleeper | each 0,4 46,4 92,4"]
 child_bed = "cot | size 30 11"
 child_bed_taken = ["child_bed", "_sleeper | size 24 6 | at 1 -1"]
+pushed = "cot | each 0,0 0,15"
 
 [stone_and_iron_doors]
 _rock = "2 | trim"

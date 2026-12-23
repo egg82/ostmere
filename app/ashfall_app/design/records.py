@@ -257,8 +257,8 @@ class Stretch:
     """As it opens, the scenes that wait are dropped for good."""
     second_day: Condition | None = None
     """On a stretch that is handed over: from when what is said in it is of Day 2. All before it is of Day 1 (ruling 449)."""
-    dark_until: Condition | None = None
-    """On a stretch that is handed over: until this first holds the town is drawn in the dark that the player wakes in."""
+    light: Cases[str] = ()
+    """On a stretch that is handed over: how the town is lit until it ends, whatever the hour (ruling 547a)."""
 
 
 @dataclass(frozen=True)

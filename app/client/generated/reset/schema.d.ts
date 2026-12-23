@@ -429,6 +429,8 @@ export interface components {
              *     or the card says so in `price` and `stages`.
              */
             blocked: components["schemas"]["Block"] | null;
+            /** @description The first unmet need of the next stage, for `matters` "need". Null: none, or none that has words. */
+            unmet_need: components["schemas"]["Words"] | null;
             /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
             queue_as: components["schemas"]["Queueing"] | null;
             /**
@@ -882,7 +884,7 @@ export interface components {
          * @description Which one number a closed card shows (SC23).
          * @enum {string}
          */
-        Matters: "time_left" | "short" | "price" | "count" | "nothing";
+        Matters: "time_left" | "short" | "price" | "need" | "count" | "nothing";
         /**
          * Mix
          * @description The shares add up to 10000 at most; the rest is idle.

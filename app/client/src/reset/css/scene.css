@@ -29,7 +29,7 @@
 .picture[data-light="dark"] > .wash { background: rgba(12, 16, 30, .24); }
 .picture[data-light="night"] > .wash { background: rgba(16, 22, 44, .45); }
 .picture[data-light="morning"] > .wash { background: rgba(214, 190, 150, .14); }
-.picture[data-light="dusk"] > .wash { background: rgba(96, 44, 30, .3); }
+.picture[data-light="dusk"] > .wash { background: rgba(34, 38, 84, .34); }
 
 /* the thing to tap: two rings, dark on light so one of them shows on any drawing, and a pointer over it */
 .tap-mark { position: absolute; width: 3.5rem; height: 3.5rem; margin: -1.75rem 0 0 -1.75rem; padding: 0; box-sizing: border-box; cursor: pointer; background: transparent; border: 3px dashed var(--ink-hi); border-radius: 50%; box-shadow: 0 0 0 3px var(--bg), inset 0 0 0 2px var(--bg); }
