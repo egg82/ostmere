@@ -19,7 +19,7 @@ PKG = ROOT / "ashfall_app"
 ALLOWED: dict[str, set[str]] = {
     "accounts": {"clock", "db", "logs"},
     "api": {"accounts", "db", "engine", "game", "logs", "reminders", "rules", "saves", "services"},
-    "catalogue_file": {"design"},
+    "catalogue_file": {"design", "economy"},
     "client_errors": {"logs"},
     "db": {"logs"},
     "design": {"engine"},

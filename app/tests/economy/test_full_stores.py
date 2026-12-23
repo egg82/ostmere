@@ -1,0 +1,71 @@
+"""EN35 and EN55: what a full store does with what still comes in."""
+from dataclasses import replace
+from fractions import Fraction
+
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import Fact, Name, Value
+from ashfall_app.design.effects import On
+from ashfall_app.economy.state import CardState, Economy
+from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.engine.core.segments import Segment
+from ashfall_app.engine.core.units import units
+from tests.economy.small import begun, card, line, rate, small, there, went
+from tests.economy.test_split_spans import FACTS
+from tests.economy.towns import holding
+
+FOUND: dict[Name, Value] = {**FACTS, (Fact.SEEN, "K1"): True, (Fact.SEEN, "K2"): True, (Fact.STATE, "heap"): 0}
+
+
+def pile(economy: Economy, name: str, store: str = "stone") -> Fraction:
+    return Fraction(economy.cards[CardId(name)].pile.get(StoreId(store), 0), units(1))
+
+
+def test_the_piles_of_open_builds_come_to_more_than_the_cap_and_the_store_keeps_its_own() -> None:
+    made = small(rate("fall", On.STORE, "stone", 2), cards=(card("wall", {"stone": 60}), card("gate", {"stone": 40})))
+    loop = went(begun(holding(stone=60), made), 100)
+    assert (pile(loop.economy, "wall"), pile(loop.economy, "gate"), there(loop.economy, "stone")) == (60, 40, 60)
+
+
+def test_a_pile_under_work_is_no_part_of_what_the_cap_counts() -> None:
+    made = small(rate("fall", On.STORE, "stone", 2), cards=(card("wall", {"stone": 60}),))
+    under_way = CardState(pile={StoreId("stone"): units(60)}, work=Segment(0, 0, 0))
+    loop = went(begun(replace(holding(stone=30), cards={CardId("wall"): under_way}), made), 10)
+    assert (pile(loop.economy, "wall"), there(loop.economy, "stone")) == (60, 36)
+
+
+def test_on_the_real_sheets_open_builds_share_what_a_full_store_cant_hold(made: Catalogue) -> None:
+    """100 stones come in. The largest cost asked is the cap, and the smallest pile fills first."""
+    loop = went(begun(holding(stones=36), made, FOUND, {"stream_bed": 2}), 5)
+    assert there(loop.economy, "stones") == 48
+    assert [pile(loop.economy, name, "stones") for name in ("rack_roof", "clay_hearth", "larder_floor")] == [24, 30, 34]
+
+
+def test_a_full_store_loses_only_the_spare_and_says_how_many_hands_make_it() -> None:
+    made = small(rate("used", On.NEED, "stone", 1), cards=(line("dig", {"stone": 1}),))
+    loop = went(begun(holding(stone=36), made, hands={"dig": 3}), 10)
+    assert there(loop.economy, "stone") == 36
+    assert loop.now().table.wasted == {CardId("dig"): 2}
+
+
+def test_a_card_that_takes_something_slows_to_what_is_used_and_wastes_nothing() -> None:
+    made = small(rate("used", On.NEED, "plank", 1), cards=(line("saw", {"plank": 2}, {"log": 3}),))
+    loop = went(begun(holding(plank=36, log=36), made, hands={"saw": 4}), 10)
+    assert (there(loop.economy, "plank"), there(loop.economy, "log")) == (36, 6)
+    assert loop.now().table.wasted == {}
+
+
+def test_on_the_real_sheets_a_full_pot_cooks_what_is_eaten(made: Catalogue) -> None:
+    loop = begun(holding(meals=36, roots=30, meat=30), made, FACTS, {"cook_pot": 9})
+    eaten = -sum(x.gets for x in loop.now().table.lines if x.store == "meals" and x.gets < 0)
+    pot = made.cards[CardId("cook_pot")].standing
+    assert pot is not None and eaten > 0
+    went(loop, 2)
+    assert there(loop.economy, "meals") == 36
+    assert there(loop.economy, "roots") == 30 - 2 * eaten * dict(pot.takes)[StoreId("roots")]
+    assert CardId("cook_pot") not in loop.now().table.wasted
+
+
+def test_on_the_real_sheets_hands_on_a_full_store_are_counted(made: Catalogue) -> None:
+    """Once every pile is full too."""
+    loop = went(begun(holding(stones=36), made, FOUND, {"stream_bed": 2}), 10)
+    assert loop.now().table.wasted == {CardId("stream_bed"): 2}

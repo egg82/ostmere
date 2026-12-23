@@ -1,0 +1,79 @@
+"""Made-up catalogues, a few records each, for the economy's scenarios."""
+from collections.abc import Callable, Mapping
+from fractions import Fraction
+
+from ashfall_app.design.cards import ByCrew, Card, Standing
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS, Case, Condition, Fact, Name, Value
+from ashfall_app.design.effects import Do, Effect, On, Per, StoreTarget, Target
+from ashfall_app.design.ids import EffectId, PersonId, PlaceId, StateId, StretchId
+from ashfall_app.design.records import Answer, Question, StateDef, StateKind, Stretch
+from ashfall_app.economy.loop import Asks, Loop
+from ashfall_app.economy.state import Economy
+from ashfall_app.economy.stores import Backing, Town
+from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
+from ashfall_app.engine.core.units import QUANTITY_SCALE
+from tests.economy.towns import facts_of
+
+HOUR = 3600
+DAY = 24 * HOUR
+type Number = int | str | Fraction
+
+
+def rate(name: str, on: On, store: str, amount: Number, per: Per = Per.HOUR, op: Do = Do.ADD, when: Condition = ALWAYS,
+         within: tuple[Target, ...] = (), unit: str | None = None) -> Effect:
+    return Effect(EffectId(name), on, store, op, Fraction(amount), per, None, (StoreTarget(StoreId(store)),), within, when, unit=unit)
+
+
+def card(name: str, inputs: Mapping[str, int] | None = None, standing: Standing | None = None) -> Card:
+    needs = {StoreId(s): Fraction(n) for s, n in (inputs or {}).items()}
+    return Card(CardId(name), StretchId("one"), PlaceId("town"), ALWAYS, ByCrew(None), None if standing else 1,
+                (Case(ALWAYS, needs),), (), (), None, {}, (), {}, (), (), ALWAYS, (), standing)
+
+
+def line(name: str, makes: Mapping[str, Number], takes: Mapping[str, Number] | None = None) -> Card:
+    """A line in the mix: what a hand-hour makes, and what each of the first thing takes."""
+    made, taken = ([(StoreId(s), Fraction(n)) for s, n in of.items()] for of in (makes, takes or {}))
+    return card(name, standing=Standing(tuple(made), tuple(taken), None, None, None))
+
+
+def question(name: str, stretch: str = "one") -> Question:
+    answers = [Answer(AnswerId(a), (), ALWAYS, (), (), (), {}, refuses=a == "no") for a in ("yes", "no")]
+    return Question(OfferId(name), StretchId(stretch), ALWAYS, (), PlaceId("town"), LineKey("told"), tuple(answers), None, None, (),
+                    ALWAYS, None)
+
+
+def small(*effects: Effect, cards: tuple[Card, ...] = (), counts: tuple[str, ...] = (), questions: tuple[Question, ...] = (),
+          stores: tuple[str, ...] = (), mouths: int = 0) -> Catalogue:
+    """`counts` are states the game counts, and `mouths` people who are always in town."""
+    states = {StateId(s): StateDef(StateId(s), StateKind.FLAG, (), None, None, measured=True) for s in counts}
+    stretches = tuple(Stretch(StretchId(name), act, act, ALWAYS, ALWAYS) for act, name in enumerate(("one", "two"), 1))
+    return Catalogue("small", stretches, states, {}, {q.id: q for q in questions}, {c.id: c for c in cards}, (),
+                     {PersonId(f"m{n}"): (Case(ALWAYS, True),) for n in range(mouths)},
+                     {e.id: e for e in effects}, (), {}, frozenset(), frozenset(StoreId(s) for s in stores), {}, (), frozenset())
+
+
+OPEN: dict[Name, Value] = {(Fact.OPENED, "one"): True}
+
+
+def begun(economy: Economy, made: Catalogue, facts: Mapping[Name, Value] = OPEN, hands: Mapping[str, Number] | None = None,
+          backings: Callable[[Town], tuple[Backing, ...]] = lambda _: ()) -> Loop:
+    working = {CardId(c): Fraction(n) for c, n in (hands or {}).items()}
+    return Loop(economy, made, facts_of(made, facts), Asks(lambda _: working, backings))
+
+
+def went(loop: Loop, hours: Number) -> Loop:
+    """The same town, so many hours on, with no stage finished."""
+    assert loop.run(loop.economy.time + int(Fraction(hours) * HOUR)) is None
+    loop.now()
+    return loop
+
+
+def there(economy: Economy, store: str) -> Fraction:
+    return Fraction(economy.stores[StoreId(store)].segment.start_value, QUANTITY_SCALE)
+
+
+def counted(loop: Loop, name: str) -> Value:
+    """What the game counts for a state now."""
+    loop.now()
+    return loop.live.counts[StateId(name)]
