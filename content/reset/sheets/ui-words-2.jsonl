@@ -258,6 +258,7 @@
 {"id": "makes_none", "kind": "state", "text": "No card you have makes {store}.", "where": "mix editor", "serves": "SC40", "from": "new"}
 {"id": "your_day", "kind": "state", "text": "Your day", "where": "mix editor", "serves": "SC41", "from": "new"}
 {"id": "day_of", "kind": "state", "text": "{person}'s day", "where": "mix editor", "serves": "SC41", "from": "sheet:i-1/card_row_martin"}
+{"id": "day_of_crew", "kind": "state", "text": "{crew}: a day's work", "where": "mix editor", "serves": "SC41", "from": "new"}
 {"id": "claims", "kind": "state", "text": "Already spoken for: {n}% of your day", "where": "mix editor", "serves": "SC42", "from": "new"}
 {"id": "over", "kind": "state", "text": "{n}% over. {what} won't get done.", "where": "mix editor", "serves": "SC42", "from": "new"}
 {"id": "free_people", "kind": "state", "text": "People free: {n}", "where": "mix editor", "serves": "SC42", "from": "new"}
