@@ -30,7 +30,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E9": tuple("""
         game:near_trees_left game:short_of game:wood_out_list 
         game:laid_up_days game:herd_deer game:cellar_room
-        game:beds_dead_pool game:meals_eaten_day game:meals_made_day game:days_since_post_stage
+        game:beds_dead_pool game:days_since_post_stage
         game:rest_days_edith game:rest_days_martin game:pack_size game:days_to_clear_end game:fire_meals_saved game:map_sheets
         game:rope_people people:sleeping_loft game:days_digging_ore game:iron_could_make game:shift_digging game:axe_users
         game:panes_whole game:fathoms_pin_to_bottom game:fathoms_coil game:fathoms_top_to_pin game:made_today_player

@@ -24,7 +24,7 @@ from ..loop import Instant, Loop
 from ..stages import OWN_DAYS, own_days, price
 from ..plan import HOURS
 from ..state import CardState, Economy
-from ..stores import DRY_WOOD, acts, acts_now, amount_in, amounts, cap, mouths
+from ..stores import DRY_WOOD, EATS, MEALS, acts, acts_now, amount_in, amounts, cap, mouths
 
 HOUR, DAY = 3600, 24
 
@@ -200,6 +200,8 @@ PAGES, PRICES = ("lost_supper", "lost_mark", "lost_bowl"), ("supper", "mark", "b
 NAMED: Mapping[str, Callable[[TownNumbers], Answer]] = {
     "fire_burn_night": _fire_burn_night, "bed_beds": _bed_beds, "pages_gone": _pages_gone, "great_workings": _great_workings,
     "beds_planted": lambda town: Fraction(amount_in(town.at.town.economy, StoreId(BEDS)), QUANTITY_SCALE),
+    "meals_eaten_day": lambda town: mouths(town.at.town) * EATS * DAY,
+    "meals_made_day": lambda town: town.at.day(MEALS).comes,
 }
 """One row for each `game:` name that the town works out."""
 HEADS: Mapping[str, Callable[[TownNumbers], Answer]] = {
