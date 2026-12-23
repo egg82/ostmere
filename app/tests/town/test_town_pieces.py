@@ -96,6 +96,13 @@ def test_a_page_takes_the_first_picture_that_holds_and_its_name() -> None:
     assert before.shows == "Camp"
 
 
+def test_a_record_that_names_no_piece_shows_the_one_its_row_names() -> None:
+    bare = {k: v for k, v in thing("well", "yard")[1].items() if k != "piece"}
+    row = shows("i-1/well", "up") | {"piece": "stone_well"}
+    seen = look(town(spots=SPOTS, scene=[("i-1", bare)], scenes=[row]))
+    assert seen is not None and [p.piece for p in seen.pieces] == ["stone_well"]
+
+
 def test_a_row_with_a_foot_draws_its_piece_there_and_what_is_beside_it_keeps_to_the_spot() -> None:
     scene = [thing("well", "yard"), thing("pail", "yard")]
     rows = [shows("i-1/well", "up") | {"foot": [7, 9]}, shows("i-1/pail", "up") | {"foot": None}]
