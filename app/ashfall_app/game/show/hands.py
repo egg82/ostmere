@@ -1,19 +1,23 @@
 """Everybody's day: mixes, rules, claims and what a full store wastes (SC41 to SC43)."""
 import math
+from dataclasses import replace
 
+from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
 from ...economy.hands.bar import bar_of
+from ...economy.hands.line_runs import running
 from ...economy.hands.mixes import retired_in, runs
 from ...economy.hands.people import in_town
 from ...economy.shares import NONE
-from ...economy.state import CardShare, Day, Mix, MixRule, Orders
+from ...economy.state import CardShare, Day, Mix, Orders, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
 from ...engine.core.ids import CardId, MixId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..screen import ClaimView, DayBar
-from ..work import DayView
+from ..work import DayView, QueueRow, QueueView
 from .desk import Desk
 
+HOUR = 3600
 ALL = 10_000
 """A whole day, in basis points."""
 
@@ -41,10 +45,51 @@ def days(d: Desk) -> tuple[DayView, ...]:
 
 def _day(d: Desk, who: PersonId | CrewId, crew: bool) -> DayView:
     day, now, known = d.save.economy.days.get(who, Day(None)), runs(d.at.town, who), {m.id for m in d.save.economy.mixes}
-    kept = {n: rule for n, rule in enumerate(day.rules) if isinstance(rule, MixRule) and rule.mix in known}
+    shown = {c.id for c in d.cards}
+    kept = {n: rule for n, rule in enumerate(day.rules) if (rule.card in shown if isinstance(rule, TapRule) else rule.mix in known)}
     place = {n: i for i, n in enumerate(kept)}
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
                    tuple(place[n] for n in now.passed if n in place), () if crew else _full(d, PersonId(who)))
+
+
+def queue(d: Desk) -> QueueView:
+    """An entry that names what isn't on screen is left out."""
+    entries, shown = d.save.economy.orders.queue, {c.id for c in d.cards}
+    kept = [n for n, entry in enumerate(entries) if _seen(d, entry, shown)]
+    on = _on(d)
+    return QueueView(tuple(QueueRow(e, _work(d, e.card) if isinstance(e, QueuedRun) else 0) for e in (entries[n] for n in kept)),
+                     kept.index(on) if on in kept else None)
+
+
+def _seen(d: Desk, entry: Queued, shown: set[CardId]) -> bool:
+    if not isinstance(entry, QueuedMix):
+        return entry.card in shown
+    if isinstance(entry.until, SkillAt):
+        return f"skill:{entry.until.skill}" in d.words.own
+    return entry.until.store in d.stores
+
+
+def _on(d: Desk) -> int | None:
+    """A run that has the hands, or else the head: a mix that no tap or rule is over, or a card that hands are on."""
+    if (now := running(d.at.town.economy)) is not None:
+        return now[0]
+    head = next(iter(d.at.town.economy.orders.queue), None)
+    if isinstance(head, QueuedMix):
+        return None if _ruled(d) else 0
+    return 0 if isinstance(head, QueuedTap) and d.at.table.hands.get(head.card) else None
+
+
+def _ruled(d: Desk) -> bool:
+    """A tap or a rule of the player's day is over the head of the queue: without them the head's mix is what runs."""
+    economy = d.at.town.economy
+    day = economy.days.get(PLAYER, Day(None))
+    bare = replace(economy, orders=replace(economy.orders, queue=()), days={**economy.days, PLAYER: replace(day, active=None)})
+    now = runs(replace(d.at.town, economy=bare), PLAYER)
+    return now.mix is not None or now.card is not None
+
+
+def _work(d: Desk, card: CardId) -> int:
+    return int((first(d.catalogue.cards[card].work_hh, d.facts.holds) or 0) * HOUR)
 
 
 def bar(d: Desk) -> DayBar:

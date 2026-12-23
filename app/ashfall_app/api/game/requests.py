@@ -7,7 +7,7 @@ from pydantic import Field
 from ...game.actions import OrderList
 from ...game.calendar import DAY
 from .base import Id, SceneId, Share, Wire, Words
-from .days import Part, Rule
+from .days import Part, Queued, Rule
 
 MOST_PEOPLE = 64
 MOST_ROWS = 200
@@ -67,6 +67,13 @@ class SetRules(Wire):
     rules: Annotated[list[Rule], Field(max_length=MOST_ROWS)]
 
 
+class SetQueue(Wire):
+    """The whole queue in its new order."""
+
+    kind: Literal["set_queue"]
+    queue: Annotated[list[Queued], Field(max_length=MOST_ROWS)]
+
+
 class PlacePerson(Wire):
     kind: Literal["place_person"]
     person: Id
@@ -111,7 +118,7 @@ class SceneShown(Wire):
 
 
 type Action = Annotated[
-    AnswerQuestion | Send | ChangeSetting | SaveMix | DeleteMix | RunMix | SetRules | PlacePerson | SetOrder | SplitStore | PayBill
+    AnswerQuestion | Send | ChangeSetting | SaveMix | DeleteMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder | SplitStore | PayBill
     | SceneShown,
     Field(discriminator="kind"),
 ]

@@ -56,11 +56,110 @@ class Otherwise(Wire):
 type When = Annotated[StoreLevel | SeasonIs | Otherwise, Field(discriminator="kind")]
 
 
-class Rule(Wire):
+class MixRule(Wire):
     """While `when` holds, `mix` runs. The first rule that holds and whose mix can run wins."""
 
+    kind: Literal["mix"]
     when: When
     mix: Id
+
+
+class TapRule(Wire):
+    """While `when` holds, the card is tapped each time it can start."""
+
+    kind: Literal["tap"]
+    when: StoreLevel
+    card: Id
+
+
+type Rule = Annotated[MixRule | TapRule, Field(discriminator="kind")]
+
+
+class TapEntry(Wire):
+    kind: Literal["tap"]
+    card: Id
+    until: int
+    """Stages of the card done in all."""
+
+
+class RunEntry(Wire):
+    """A line of the mix, run once. The game keeps the count of what is done."""
+
+    kind: Literal["run"]
+    card: Id
+
+
+class StoreUntil(Wire):
+    kind: Literal["store"]
+    store: Id
+    level_units: Units
+
+
+class ShareUntil(Wire):
+    """The store holds that part of what it has room for."""
+
+    kind: Literal["share"]
+    store: Id
+    share: Share
+
+
+class SkillUntil(Wire):
+    kind: Literal["skill"]
+    skill: Id
+    level: int
+
+
+class MixEntry(Wire):
+    """The mix runs until `until` holds."""
+
+    kind: Literal["mix"]
+    mix: Id
+    until: Annotated[StoreUntil | ShareUntil | SkillUntil, Field(discriminator="kind")]
+
+
+type Queued = Annotated[TapEntry | RunEntry | MixEntry, Field(discriminator="kind")]
+
+
+class StoreReached(Wire):
+    kind: Literal["store"]
+    store: Thing
+    level_units: Units
+
+
+class ShareReached(Wire):
+    kind: Literal["share"]
+    store: Thing
+    share: Share
+
+
+class SkillReached(Wire):
+    kind: Literal["skill"]
+    skill: Thing
+    level: int
+
+
+class TapRow(Wire):
+    kind: Literal["tap"]
+    card: Thing
+    until: int
+    """Stages of the card done in all."""
+
+
+class RunRow(Wire):
+    kind: Literal["run"]
+    card: Thing
+    done: HandSeconds
+    work: HandSeconds
+    """The whole of the run."""
+
+
+class MixRow(Wire):
+    kind: Literal["mix"]
+    mix: Thing
+    until: Annotated[StoreReached | ShareReached | SkillReached, Field(discriminator="kind")]
+
+
+type QueueRow = Annotated[TapRow | RunRow | MixRow, Field(discriminator="kind")]
 
 
 class Waste(Wire):

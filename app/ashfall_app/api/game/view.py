@@ -1,7 +1,7 @@
 """Everything on screen."""
 from .around import BillCard, Felt, Goal, Landing, NeedBar, Opened, Road, Screen, Season, Skill, Store
 from .base import At, Id, Wire, Words
-from .days import Day, DayBar, Mix, OrderRows, PartyChoice
+from .days import Day, DayBar, Mix, OrderRows, PartyChoice, QueueRow
 from .picture import MapSheet, Person, Picture, Place, Sound
 from .words import BookMarks, End, Ended, HomeLine, Line, Note, Scene
 from .work import Card, Changeable, Question
@@ -47,6 +47,10 @@ class View(Wire):
     days: list[Day]
     """The player's first."""
     mixes: list[Mix]
+    queue: list[QueueRow]
+    """The player's queue in its order. An entry that names what isn't on screen is left out."""
+    queue_on: int | None
+    """The place in `queue` of the entry that the hands are on. Null: on none."""
     orders: list[OrderRows]
     party_order: list[PartyChoice]
     bill: BillCard | None

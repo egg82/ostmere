@@ -1,0 +1,148 @@
+"""The rules that tap and the queue, sent and shown over the real endpoint (rulings 462 and 463)."""
+from dataclasses import replace
+from fractions import Fraction
+from typing import Any
+
+import pytest
+
+from ashfall_app.design.cards import Again, Card
+from ashfall_app.design.conditions import ALWAYS, Case
+from ashfall_app.design.ids import OPENING
+from ashfall_app.design.records import Screen
+from tests.economy.cardlife.test_odds_points import LIFT
+from tests.economy.small import line as line_of
+from tests.game.joined import job
+from tests.saves.towns.conftest import GAME, Town
+from tests.story.small import flag, line
+
+LOW = {"kind": "store", "store": "ore", "over": False, "level_units": 0, "until_units": 1}
+"""Never holds, so the rules wait and nothing is tapped."""
+
+
+def _tap_card(name: str, when: Any = ALWAYS) -> Card:
+    return replace(job(name, 1, needs={"ore": 100}, passes=True, stages=None, again=Again.TAP, when=when), stretch=OPENING)
+
+
+def _queue_game() -> Any:
+    """The served game with an opening's card, a line, and one of each that the player can't see."""
+    cards = (_tap_card("rack"), _tap_card("veil", flag("never")),
+             replace(line_of("dig", {"stone": 1}), stretch=OPENING, work_hh=(Case(ALWAYS, Fraction(2)),)))
+    words = tuple(line(f"name_{c.id}", f"card:{c.id}") for c in cards)
+    where = {str(w.where): (w,) for w in words}
+    skill = next(t.skill for t in LIFT.reaches if hasattr(t, "skill"))
+    screen = Screen("ui-words", f"skill:{skill}", ALWAYS, {"kind": "skill", "text": f"the {skill}"})
+    return replace(GAME, cards={**GAME.cards, **{c.id: c for c in cards}}, lines={**GAME.lines, **where},
+                   line_ids=GAME.line_ids | {w.id for w in words}, screens=(*GAME.screens, screen, Screen("ui-words", "item:stone", ALWAYS, {"kind": "item", "text": "the stone"})),
+                   effects={**GAME.effects, LIFT.id: LIFT}, stores=GAME.stores | {"stone"})
+
+
+QUEUE_GAME = _queue_game()
+SKILL = next(t.skill for t in LIFT.reaches if hasattr(t, "skill"))
+
+
+class Page:
+    def __init__(self, town: Town) -> None:
+        self.town = town
+        town.serve(catalogue=QUEUE_GAME)
+        town.begin()
+        self.view = town.open()["view"]
+
+    def send(self, action: dict[str, Any]) -> Any:
+        got = self.town.act(action, self.view["actions"])
+        if got["kind"] == "view":
+            self.view = got["view"]
+        return got
+
+    def done(self, *actions: dict[str, Any]) -> dict[str, Any]:
+        for action in actions:
+            got = self.send(action)
+            assert got["kind"] == "view", got
+        return self.view
+
+
+def _mix(mix: str) -> dict[str, Any]:
+    return {"kind": "save_mix", "mix": mix, "name": "Mine", "parts": []}
+
+
+def _queue(*entries: dict[str, Any]) -> dict[str, Any]:
+    return {"kind": "set_queue", "queue": list(entries)}
+
+
+def _tap(card: str, until: int) -> dict[str, Any]:
+    return {"kind": "tap", "card": card, "until": until}
+
+
+def test_a_rule_that_taps_is_sent_and_shown_beside_one_with_a_mix(town: Town) -> None:
+    page = Page(town)
+    rules = [{"kind": "tap", "when": LOW, "card": "rack"}, {"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]
+    view = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})
+    assert view["days"][0]["rules"] == rules
+    assert page.done(_queue())["days"][0]["rules"] == rules, "and it is still there when the view is read again"
+
+
+def test_a_rule_that_taps_takes_a_stores_level_only(town: Town) -> None:
+    page = Page(town)
+    rule = {"kind": "tap", "when": {"kind": "otherwise"}, "card": "rack"}
+    r = town.post("/act", {"after": page.view["actions"], "action": {"kind": "set_rules", "owner": "player", "rules": [rule]}})
+    assert r.status_code == 422, r.text
+
+
+def test_a_card_that_cant_be_seen_is_named_by_no_rule_and_no_entry_and_places_count_what_is_shown(town: Town) -> None:
+    page = Page(town)
+    rules = [{"kind": "tap", "when": LOW, "card": "veil"}, {"kind": "tap", "when": LOW, "card": "rack"}]
+    page.done({"kind": "set_rules", "owner": "player", "rules": rules})
+    view = page.done(_queue(_tap("veil", 1), _tap("rack", 1)))
+    assert view["days"][0]["rules"] == rules[1:]
+    assert [e["card"]["id"] for e in view["queue"]] == ["rack"]
+    assert "veil" not in str(view)
+
+
+def test_the_queue_is_sent_whole_and_shown_in_its_order_with_names(town: Town) -> None:
+    page = Page(town)
+    sent = [{"kind": "run", "card": "dig"}, _tap("rack", 2),
+            {"kind": "mix", "mix": "mine", "until": {"kind": "store", "store": "ore", "level_units": 90 * 10**9}},
+            {"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": "ore", "share": 5000}},
+            {"kind": "mix", "mix": "mine", "until": {"kind": "skill", "skill": SKILL, "level": 3}}]
+    view = page.done(_mix("mine"), _queue(*sent))
+    ore, mine = {"id": "ore", "name": "the ore"}, {"id": "mine", "name": "Mine"}
+    assert view["queue"] == [
+        {"kind": "run", "card": {"id": "dig", "name": "name_dig"}, "done": 0, "work": 7200},
+        {"kind": "tap", "card": {"id": "rack", "name": "name_rack"}, "until": 2},
+        {"kind": "mix", "mix": mine, "until": {"kind": "store", "store": ore, "level_units": 90 * 10**9}},
+        {"kind": "mix", "mix": mine, "until": {"kind": "share", "store": ore, "share": 5000}},
+        {"kind": "mix", "mix": mine, "until": {"kind": "skill", "skill": {"id": SKILL, "name": f"the {SKILL}"}, "level": 3}}]
+    assert page.done(_queue())["queue"] == []
+
+
+def test_the_view_says_which_entry_the_hands_are_on_and_how_much_of_a_run_is_done(town: Town) -> None:
+    page = Page(town)
+    view = page.done(_mix("mine"), _queue({"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": "ore", "share": 10000}}))
+    assert view["queue_on"] == 0, "a mix at the head runs"
+    assert page.done(_queue())["queue_on"] is None
+    assert page.done(_queue({"kind": "run", "card": "dig"}))["queue_on"] == 0
+    town.game.clock.tick(3600)
+    page.view = town.open()["view"]
+    [run] = page.view["queue"]
+    assert (run["done"], run["work"], page.view["queue_on"]) == (3600, 7200, 0)
+
+
+def test_a_mix_under_a_rule_is_not_what_the_hands_are_on(town: Town) -> None:
+    page = Page(town)
+    view = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": [{"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]},
+                     _queue({"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": "ore", "share": 10000}}))
+    assert len(view["queue"]) == 1 and view["queue_on"] is None
+
+
+@pytest.mark.parametrize(("why", "action"), [
+    ("queue_full", _queue(*(_tap("rack", n) for n in range(1, 66)))),
+    ("unknown_card", _queue(_tap("nothing", 1))),
+    ("not_opening", _queue(_tap("chore", 1))),
+    ("gone", _queue({"kind": "mix", "mix": "nothing", "until": {"kind": "store", "store": "ore", "level_units": 1}})),
+    ("bad_shape", _queue(_tap("dig", 1))),
+    ("queued", {"kind": "delete_mix", "mix": "mine"}),
+])
+def test_each_refusal_of_the_queue_comes_out_by_its_name(town: Town, why: str, action: dict[str, Any]) -> None:
+    page = Page(town)
+    page.done(_mix("mine"), _queue({"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": "ore", "share": 10000}}))
+    got = page.send(action)
+    assert (got["kind"], got["why"]) == ("refused", why), got

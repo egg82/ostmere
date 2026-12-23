@@ -6,6 +6,7 @@ from ..design.ids import PlaceId, StateId
 from ..economy.state import CardShare as CardShare
 from ..economy.state import Mix as Mix
 from ..economy.state import MixRule
+from ..economy.state import Queued, Rule
 from ..economy.state import Otherwise as Otherwise
 from ..economy.state import RuleKind as RuleKind
 from ..economy.state import SeasonIs as SeasonIs
@@ -89,11 +90,27 @@ class DayView:
     """The player's choice."""
     running: MixId | None
     """What runs now: a rule's mix over it, or the same."""
-    rules: tuple[MixRule, ...]
+    rules: tuple[Rule, ...]
     passed: tuple[int, ...]
     """The positions in `rules` of those that hold and are passed over, because their mix can't run."""
     full: tuple[tuple[CardId, StoreId, int], ...]
     """Cards whose store is full, and what each wastes, in engine units a second."""
+
+
+@dataclass(frozen=True)
+class QueueRow:
+    """One entry of the queue, all of whose names are on screen."""
+
+    entry: Queued
+    work: int = 0
+    """The whole of a run, in hand-seconds."""
+
+
+@dataclass(frozen=True)
+class QueueView:
+    rows: tuple[QueueRow, ...] = ()
+    on: int | None = None
+    """The place in `rows` of the entry that the hands are on."""
 
 
 class ScreenKind(Enum):

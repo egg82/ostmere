@@ -2,8 +2,9 @@
 from ...design.catalogue import Catalogue
 from ...design.conditions import Value
 from ...design.ids import BeatId, BillId, ConsumerId, CrewId, PersonId, PlaceId, StateId
-from ...economy.state import CardShare, MixRule, MixShare, Otherwise, PartyRule, RuleKind, SeasonIs, StoreLevel
-from ...engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, StoreId
+from ...economy.state import (CardShare, MixRule, MixShare, Otherwise, PartyRule, QueuedMix, QueuedRun, QueuedTap, Rule, RuleKind,
+                              SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShare, TapRule, Until)
+from ...engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
 from ...game import actions as a
 from ...game.page import Look
 from ...game.work import ScreenKind
@@ -36,7 +37,7 @@ def action(sent: r.Action, catalogue: Catalogue) -> a.Action:
             return _mixes(sent)
 
 
-def _mixes(sent: r.SaveMix | r.DeleteMix | r.RunMix | r.SetRules) -> a.Action:
+def _mixes(sent: r.SaveMix | r.DeleteMix | r.RunMix | r.SetRules | r.SetQueue) -> a.Action:
     match sent:
         case r.SaveMix():
             return a.SaveMix(MixId(sent.mix), tuple(_part(p) for p in sent.parts), sent.name)
@@ -45,7 +46,36 @@ def _mixes(sent: r.SaveMix | r.DeleteMix | r.RunMix | r.SetRules) -> a.Action:
         case r.RunMix():
             return a.RunMix(PersonId(sent.owner), MixId(sent.mix))
         case r.SetRules():
-            return a.SetRules(PersonId(sent.owner), tuple(MixRule(_when(x.when), MixId(x.mix)) for x in sent.rules))
+            return a.SetRules(PersonId(sent.owner), tuple(_rule(x) for x in sent.rules))
+        case r.SetQueue():
+            return a.SetQueue(tuple(_entry(x) for x in sent.queue))
+
+
+def _rule(sent: days.MixRule | days.TapRule) -> Rule:
+    if isinstance(sent, days.TapRule):
+        w = sent.when
+        return TapRule(StoreLevel(StoreId(w.store), w.over, w.level_units, w.until_units), CardId(sent.card))
+    return MixRule(_when(sent.when), MixId(sent.mix))
+
+
+def _entry(sent: days.TapEntry | days.RunEntry | days.MixEntry) -> QueuedTap | QueuedRun | QueuedMix:
+    match sent:
+        case days.TapEntry():
+            return QueuedTap(CardId(sent.card), sent.until)
+        case days.RunEntry():
+            return QueuedRun(CardId(sent.card))
+        case days.MixEntry():
+            return QueuedMix(MixId(sent.mix), _until(sent.until))
+
+
+def _until(sent: days.StoreUntil | days.ShareUntil | days.SkillUntil) -> Until:
+    match sent:
+        case days.StoreUntil():
+            return StoreAt(StoreId(sent.store), sent.level_units)
+        case days.ShareUntil():
+            return StoreShare(StoreId(sent.store), sent.share)
+        case days.SkillUntil():
+            return SkillAt(SkillId(sent.skill), sent.level)
 
 
 def _part(part: days.Part) -> CardShare | MixShare:

@@ -5,7 +5,7 @@ from ...design.effects import CardTarget
 from ...design.ids import EffectId
 from ...economy.hands.mixes import parts_in
 from ...economy.shares import WHOLE
-from ...economy.state import CardShare, Mix
+from ...economy.state import CardShare, Mix, QueuedMix, SkillAt
 from ...engine.core.ids import CardId
 from ..screen import BillView, CardView, ClaimView, QuestionView, StoreView
 from ..told import EndedView, Spoken
@@ -30,7 +30,8 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
         c for s in stores for c in s.made_by}
     of_stores = {s.store for s in stores} | set(moved) | {s for c in cards for s, _, _ in c.inputs} | {
         s for q in questions for a in q.answers for s, _, _ in a.cost} | {s for r in refusals for s, _ in r.short} | {
-        s for day in days for _, s, _ in day.full} | {s for row in rows for s, _ in row.price}
+        s for day in days for _, s, _ in day.full} | {s for row in rows for s, _ in row.price} | {
+        e.until.store for e in d.save.economy.orders.queue if isinstance(e, QueuedMix) and not isinstance(e.until, SkillAt) and e.until.store in d.stores}
     people = {p for c in cards for p in (*c.out, *c.usual)} | {p for q in questions for p in q.asks} | {
         s.person for s in lines if s.person} | {h.person for e in ended for h in e.hurts} | {d_.who for d_ in days if not d_.crew}
     places = {c.place for c in cards} | {q.place for q in questions} | set(pages)
@@ -45,6 +46,8 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= {(Named.SOURCE, c.source): _claim(d, c) for c in claims}
     out |= {(Named.MIX, m.id): m.name or _made(d, m) for m in mixes}
     out |= {(Named.CREW, x.who): own.get(f"crew:{x.who}", "") for x in days if x.crew}
+    out |= {(Named.SKILL, e.until.skill): own.get(f"skill:{e.until.skill}", "")
+            for e in d.save.economy.orders.queue if isinstance(e, QueuedMix) and isinstance(e.until, SkillAt)}
     out |= {(Named.OUTCOME, e.outcome): own.get(f"outcome:{e.card}={e.outcome}", own.get(f"outcome:{e.outcome}", ""))
             for e in ended if e.outcome}
     out |= {(Named.SETTING, s.state): own[f"setting:{s.state}"] for c in cards for s in c.setting_rows}
