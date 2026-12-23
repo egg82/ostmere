@@ -6,7 +6,7 @@ from ...design.catalogue import Catalogue
 from ...design.conditions import Facts
 from ...design.evaluate import first
 from ...design.ids import PlaceId
-from ...design.records import Screen
+from ...design.records import Screen, Stretch
 from ...design.sides import cases, point, words
 from ...economy.plan import NIGHTFALL
 from ...engine.core.ids import CardId
@@ -32,10 +32,18 @@ def light_at(calendar: Calendar, at: int) -> Light:
     return Light.DAY if (at - next_dawn(calendar)) % DAY < NIGHTFALL else Light.NIGHT
 
 
+def story_light(stretch: Stretch, facts: Facts) -> Light | None:
+    """How the story lights the town in a stretch that says so itself (ruling 547a)."""
+    told = first(stretch.light, facts.holds)
+    return None if told is None else Light(told)
+
+
 def town_light(catalogue: Catalogue, facts: Facts, calendar: Calendar, at: int) -> Light:
-    """The story's in a stretch that says its own `light` (ruling 547a), and else the clock's."""
-    told = next((first(s.light, facts.holds) for s in catalogue.stretches if s.light and not facts.holds(s.ends)), None)
-    return light_at(calendar, at) if told is None else Light(told)
+    """The story's until the hand-over, then that same light until the clock's next dawn or nightfall, and then the clock's."""
+    if calendar.kept is not None:
+        return calendar.kept.light if at < calendar.kept.until else light_at(calendar, at)
+    told = next((story_light(s, facts) for s in catalogue.stretches if s.light and not facts.holds(s.ends)), None)
+    return told or light_at(calendar, at)
 
 
 def _said(value: object, facts: Facts) -> str | None:
