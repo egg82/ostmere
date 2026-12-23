@@ -6,8 +6,8 @@ import pytest
 import sheet_model
 
 from ashfall_app.design.catalogue import Catalogue, Sum
-from ashfall_app.design.conditions import ALWAYS, Case
-from ashfall_app.design.ids import PlaceId, SumId
+from ashfall_app.design.conditions import ALWAYS, Case, Condition
+from ashfall_app.design.ids import PlaceId, StretchId, SumId
 from ashfall_app.design.records import Blank, Line, Slot, StateDef, StateKind
 from ashfall_app.design.sum_language import Count
 from ashfall_app.engine.core.ids import LineKey, StoreId
@@ -17,11 +17,11 @@ from ashfall_app.game.visits import LookedIn
 from ashfall_app.story.state import Said
 from tests.design.design_sheets import SHEETS
 from tests.story import reader_visits
-from tests.story.small import TWO_ID, World, beat, card, catalogue, flag, line, look, new, owe, sit, state, with_states
+from tests.story.small import ONE_ID, TWO_ID, World, beat, card, catalogue, flag, line, look, new, owe, sit, state, with_states
 
 
-def chat(name: str, seq: int = 1, **more: object) -> Line:
-    return line(name, Slot.CHATTER, seq, who="ann", **more)
+def chat(name: str, seq: int = 1, when: Condition = ALWAYS, at: StretchId = ONE_ID) -> Line:
+    return line(name, Slot.CHATTER, seq, when, "ann", at)
 
 
 def nag(name: str, seq: int = 1) -> Line:

@@ -1,12 +1,12 @@
 """The visit rules over every record of the real sheets that they are about, each scene free of its `when` and of any hush. By id only."""
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import replace
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Fact, Name, Value
 from ashfall_app.design.evaluate import reads
 from ashfall_app.design.ids import PLAYER, BeatId, OutcomeId, PersonId, StateId
-from ashfall_app.design.records import Beat, OnStage, OnVisit, Slot
+from ashfall_app.design.records import Beat, Line, OnStage, OnVisit, Slot
 from ashfall_app.design.scenes.landing import landing, stops
 from ashfall_app.engine.core.ids import CardId, LineKey
 from ashfall_app.game.save import Save
@@ -19,13 +19,19 @@ from tests.story.small import World, beat, look, names, new, owe
 from tests.story.test_story_real import at
 
 JOB = CardId("a_job_of_no_scenes")
+TALK = (Slot.CHATTER, Slot.NAG, Slot.JOURNAL, Slot.SCREEN)
+
+
+def untalked(made: Catalogue) -> Mapping[Slot | str, tuple[Line, ...]]:
+    """Without the daily talk, which waits on scenes a book here leaves out and is no part of what these read."""
+    return {where: found for where, found in made.lines.items() if where not in TALK}
 
 
 def only(made: Catalogue, beats: Iterable[Beat]) -> Catalogue:
     """The real catalogue with these scenes and no others, and a job to be out on that no scene is about."""
     free = {b.id: replace(b, when=ALWAYS, hush=ALWAYS) for b in beats}
     some = next(c for c in made.cards.values() if c.stages is None and not c.needs)
-    return replace(made, beats=free, cards={**made.cards, JOB: replace(some, id=JOB)})
+    return replace(made, beats=free, lines=untalked(made), cards={**made.cards, JOB: replace(some, id=JOB)})
 
 
 def opened(book: Catalogue) -> Save:
@@ -74,7 +80,7 @@ def test_en18_a_scene_that_says_a_state_has_the_lines_of_its_value_alone(made: C
         values = made.states[state].values
         assert values, b.id
         free = {v: tuple(replace(x, when=ALWAYS, hush=ALWAYS) for x in made.lines[v]) for v in values}
-        book = replace(only(made, [replace(b, lands=OnVisit(False))]), lines={**made.lines, **free})
+        book = replace(only(made, [replace(b, lands=OnVisit(False))]), lines={**untalked(made), **free})
         for value in values:
             got = look(chosen(opened(book), **{state: value}), book, 1)
             first = {x.seq: x for x in reversed(free[value])}
@@ -176,7 +182,7 @@ def test_en26_no_opener_comes_twice_running_in_any_stretch(made: Catalogue) -> N
     """With only last time's holding there is none (ruling 310). Most stretches have another. No question is asked: it has no
     part in this."""
     free = tuple(replace(x, hush=ALWAYS) for x in made.lines[Slot.RETURN])
-    book, turns = replace(made, lines={**made.lines, Slot.RETURN: free}, questions={}), 0
+    book, turns = replace(made, lines={**untalked(made), Slot.RETURN: free}, questions={}), 0
     for stretch in made.stretches:
         save, openers = at(made, stretch.order), list[LineKey | None]()
         for _ in range(3):

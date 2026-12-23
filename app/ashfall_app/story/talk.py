@@ -1,10 +1,13 @@
 """What is said besides scenes: chatter, nags and raid lines, and the journal pages and screen notes (EN12, EN68, EN72, EN80). A
 slot's lines are tried from the latest stretch back (design/compile/story.py `by_place`)."""
-from collections.abc import Set
+from collections.abc import Iterator, Set
 from dataclasses import dataclass, replace
-from itertools import groupby
+from functools import cache
+from itertools import islice
 
-from ..design.ids import PlaceId
+from ..design.conditions import Condition
+from ..design.evaluate import holds
+from ..design.ids import PlaceId, StretchId
 from ..design.records import Line, Slot
 from ..engine.core.ids import LineKey, StoreId
 from .lines import speaks, versions
@@ -25,12 +28,23 @@ class Talked:
     notes: tuple[Said, ...] = ()
 
 
+class _Pass:
+    """The facts for one pass over thousands of lines: each name is asked once, and no line's answer is kept, since filing it to
+    be forgotten costs more than reading it again."""
+
+    def __init__(self, work: Working) -> None:
+        self._value = cache(work.facts.value)
+
+    def holds(self, when: Condition) -> bool:
+        return holds(when, self._value)
+
+
 def talk(work: Working, raids: tuple[Raid, ...], began: bool) -> Talked:
     """A visit that `began` has chatter, a nag and the raids. Pages and notes are written whenever the story moves."""
-    chatter = _say(work, _of_this_act(work, _fresh(work, Slot.CHATTER))[:CHATTER]) if began else ()
-    nags = _say(work, _fresh(work, Slot.NAG)[:NAGS]) if began else ()
-    pages = _say(work, _in_story_order(work, _fresh(work, Slot.JOURNAL)))
-    notes = _say(work, _in_story_order(work, _fresh(work, Slot.SCREEN)))
+    chatter = _say(work, list(islice(_fresh(work, Slot.CHATTER, _this_act(work)), CHATTER))) if began else ()
+    nags = _say(work, list(islice(_fresh(work, Slot.NAG, work.story.opened), NAGS))) if began else ()
+    pages = _say(work, _in_story_order(work, list(_fresh(work, Slot.JOURNAL, work.story.opened))))
+    notes = _say(work, _in_story_order(work, list(_fresh(work, Slot.SCREEN, work.story.opened))))
     once = frozenset(x.line for x in (*chatter, *nags, *notes))
     if once or pages:
         work.change(replace(work.story, said=work.story.said | once, journal=(*work.story.journal, *pages)))
@@ -38,26 +52,24 @@ def talk(work: Working, raids: tuple[Raid, ...], began: bool) -> Talked:
     return Talked((*chatter, *nags, *told), notes)
 
 
-def _fresh(work: Working, slot: Slot) -> list[Line]:
-    """Each line of a slot that holds, has words and hasn't been said. Lines of one stretch with one `seq` are versions of one
-    line (EN71), so once any of them has been said, none plays."""
+def _fresh(work: Working, slot: Slot, stretches: Set[StretchId]) -> Iterator[Line]:
+    """Each line of a slot that holds, has words and hasn't been said, from `stretches` alone. Once any version of a line has
+    been said, none plays."""
     heard: Set[LineKey] = work.story.said | {page.line for page in work.story.journal}
-    found = list[Line]()
-    for _, group in groupby(work.catalogue.lines.get(slot, ()), key=lambda line: (line.stretch, line.seq)):
-        mine = tuple(group)
-        if any(line.id in heard for line in mine):
+    facts = _Pass(work)
+    for mine in work.catalogue.line_versions[slot]:
+        if mine[0].stretch not in stretches or any(line.id in heard for line in mine):
             continue
-        line = next((line for line in mine if speaks(line, work.facts)), None)
+        line = next((line for line in mine if speaks(line, facts)), None)
         if line is not None and line.text:
-            found.append(line)
-    return found
+            yield line
 
 
-def _of_this_act(work: Working, lines: list[Line]) -> list[Line]:
-    """An act's chatter stops when the next act opens."""
-    acts = {s.id: s.act for s in work.catalogue.stretches}
-    now = max((acts[s] for s in work.story.opened), default=0)
-    return [line for line in lines if acts[line.stretch] == now]
+def _this_act(work: Working) -> frozenset[StretchId]:
+    """The opened stretches of the latest act to have opened: an act's chatter stops when the next act opens."""
+    opened = [s for s in work.catalogue.stretches if s.id in work.story.opened]
+    now = max((s.act for s in opened), default=0)
+    return frozenset(s.id for s in opened if s.act == now)
 
 
 def _in_story_order(work: Working, lines: list[Line]) -> list[Line]:
