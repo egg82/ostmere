@@ -29,7 +29,8 @@ def own_words() -> list[Word]:
     rows = [json.loads(row) for f in [*sorted(SHEETS.glob("ui-words-*.jsonl")), COMING] for row in f.read_text(encoding="utf-8").splitlines()]
     said = {f"heading/{row['id']}" if row["kind"] == "heading" else row["id"]: row["text"] for row in rows}
     said |= {f"many/{row['id']}": row["plural"] for row in rows if row.get("plural")}
-    return [Word(word=i, text=said[i]) for i in OWN_WORDS]
+    coming = [json.loads(row)["id"] for row in COMING.read_text(encoding="utf-8").splitlines()]
+    return [Word(word=i, text=said[i]) for i in dict.fromkeys([*OWN_WORDS, *coming])]
 
 
 def view(**over: object) -> r.Shown:

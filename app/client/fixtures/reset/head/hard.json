@@ -2543,14 +2543,6 @@
     "text": "Use"
    },
    {
-    "word": "rule_reaches",
-    "text": "reaches"
-   },
-   {
-    "word": "rule_falls",
-    "text": "is under"
-   },
-   {
     "word": "heading/goal",
     "text": "Goal"
    },
@@ -2637,6 +2629,14 @@
    {
     "word": "queued",
     "text": "in Next"
+   },
+   {
+    "word": "rule_reaches",
+    "text": "reaches"
+   },
+   {
+    "word": "rule_falls",
+    "text": "is under"
    }
   ]
  }
