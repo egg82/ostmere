@@ -1,0 +1,42 @@
+"""The page's own words: its buttons, headings and small states. The page can ask for any of them on any screen, so every view has them all.
+client/src/reset/shell/words.ts is the same list, and test/reset/words.test.ts holds the two together through the payloads."""
+from collections.abc import Mapping
+
+from ...design.catalogue import Catalogue
+
+OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
+             "heading/waiting", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "answer_cost", "answer_free",
+             "have", "short_of", "answered", "change_for_now", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new_entry",
+             "tab_work", "tab_town", "tab_map", "tab_book", "heading/here", "heading/stores_here", "heading/work_here",
+             "heading/decided_here", "heading/way_there", "heading/past_here", "nobody_here", "heading/new", "heading/under_way", "heading/could_start", "heading/stages",
+             "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
+             "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
+             "work_empty", "start", "stop", "hours", "many/hours",
+             "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many",
+             "heading/who_can_go", "send", "send_one", "go", "least_most", "need_more_people", "party_full", "nobody_going", "if_nobody",
+             "waits_sent", "odds", "odds_unknown", "odds_none", "odds_sure", "party_cold", "result", "hurt", "many/meals",
+             "save", "save_new", "add", "undo", "less_share", "more_share", "type_share", "draft", "idle", "now", "after", "makes",
+             "makes_none", "your_day", "day_of", "day_of_crew", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills", "empties", "steady",
+             "store_empty", "full", "retired", "retired_mix", "heading/stores", "heading/people", "more", "less",
+             "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
+             "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no",
+             "heading/finished", "heading/still_waiting", "heading/lost",
+             "heading/book", "new_pages", "new_page", "all_read", "first_new", "journal_empty", "people_empty", "happened_empty",
+             "heading/next_raid", "raid_where", "raid_takes", "raid_guard", "raid_unguarded", "raid_cost",
+             "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
+             "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open",
+             "rate_none", "not_counted", "catching_up", "sound_on", "sound_off",
+             )
+"""A heading is `heading/<id>`, since other words share its id, and the plural of an item is `many/<id>`."""
+
+
+def own_words(catalogue: Catalogue) -> Mapping[str, str]:
+    """One that the sheets lack isn't there."""
+    said: dict[str, str] = {}
+    for s in catalogue.screens:
+        if s.kind == "ui-words":
+            kind, _, name = s.id.partition(":")
+            said[f"heading/{name}" if kind == "heading" else name] = str(s.fields["text"])
+            if plural := s.fields.get("plural"):
+                said[f"many/{name}"] = str(plural)
+    return {word: said[word] for word in OWN_WORDS if word in said}

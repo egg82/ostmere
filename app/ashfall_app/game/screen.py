@@ -8,7 +8,7 @@ from ..design.effects import Target
 from ..design.ids import BillId, ConsumerId, EffectId, PersonId, PlaceId, StateId
 from ..economy.state import Mix, Orders
 from ..economy.steps import Landing, Odds
-from ..engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
+from ..engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .actions import Refusal
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
@@ -241,7 +241,7 @@ class View:
     """None before the first bill and after the last."""
     raids: tuple[RaidView, ...]
     needs: tuple[NeedView, ...]
-    words: Mapping[LineKey, str]
+    words: Mapping[str, str]
     """The page's own words that this view needs."""
     town: str
     """The name the story has given the town by now (SC71)."""

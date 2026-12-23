@@ -1,6 +1,8 @@
 """Places with a page of their own, and what is new to the player (SC3, SC32)."""
 from ...design.ids import PlaceId
 from ..drawn import PlaceView
+from ...design.evaluate import first
+from ...design.sides import words
 from ..work import ScreenKind, ScreenView
 from .desk import Desk
 
@@ -21,4 +23,4 @@ def screens(d: Desk) -> tuple[ScreenView, ...]:
 
 def page_name(d: Desk, place: str) -> str | None:
     """Several records can name one place. The latest that holds is its name now. None: no page of it has opened."""
-    return next((str(s.fields["name"]) for s in reversed(d.words.pages) if s.id == place and d.facts.holds(s.when)), None)
+    return next((first(words(s.fields["name"]), d.facts.holds) for s in reversed(d.words.pages) if s.id == place and d.facts.holds(s.when)), None)

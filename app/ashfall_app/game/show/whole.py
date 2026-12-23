@@ -2,7 +2,6 @@
 from collections.abc import Mapping
 
 from ...design.catalogue import Catalogue
-from ...engine.core.ids import LineKey
 from ..actions import Refusal
 from ..known import Seam
 from ..save import Save
@@ -21,7 +20,7 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
     lines = (*(scene.lines if scene else ()), *home, *talk, *(x for e in ended for x in e.lines))
     moved = [s for s, _ in scene.moved] if scene else []
     refusals = [a.refusal for q in asked for a in q.answers if a.refusal] + ([refusal] if refusal else [])
-    words: Mapping[LineKey, str] = questions.reasons(d, refusals)
+    words: Mapping[str, str] = {**d.words.page, **questions.reasons(d, refusals)}
     there = places(d)
     town = page_name(d, TOWN)
     assert town is not None, "the town's page always holds"

@@ -10,6 +10,7 @@ from ashfall_app.api.game.base import Motion, Thing, Wire
 from ashfall_app.api.game.view import View, Word
 from ashfall_app.game.actions import OrderList, Why
 from ashfall_app.game.drawn import Light, Plays
+from ashfall_app.game.show.own import OWN_WORDS
 from ashfall_app.game.told import HomePart, LinkTo, Voice
 from ashfall_app.game.work import CardChange, CardGroup, CardTap, Matters, ScreenKind
 from tests.api.reset.made_party import PARTIES
@@ -21,29 +22,6 @@ from tests.api.reset.made_parts import (
 OUT = Path(__file__).resolve().parents[3] / "client/fixtures/reset"
 SHEETS = Path(__file__).resolve().parents[4] / "content/reset/sheets"
 COMING = Path(__file__).with_name("coming_words.jsonl")
-OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
-             "heading/waiting", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "answer_cost", "answer_free",
-             "have", "short_of", "answered", "change_for_now", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new_entry",
-             "tab_work", "tab_town", "tab_map", "tab_book", "heading/here", "heading/stores_here", "heading/work_here",
-             "heading/decided_here", "heading/way_there", "heading/past_here", "nobody_here", "heading/new", "heading/under_way", "heading/could_start", "heading/stages",
-             "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
-             "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
-             "work_empty", "start", "stop", "hours", "many/hours",
-             "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many",
-             "heading/who_can_go", "send", "send_one", "go", "least_most", "need_more_people", "party_full", "nobody_going", "if_nobody",
-             "waits_sent", "odds", "odds_unknown", "odds_none", "odds_sure", "party_cold", "result", "hurt", "many/meals",
-             "save", "save_new", "add", "undo", "less_share", "more_share", "type_share", "draft", "idle", "now", "after", "makes",
-             "makes_none", "your_day", "day_of", "day_of_crew", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills", "empties", "steady",
-             "store_empty", "full", "retired", "retired_mix", "heading/stores", "heading/people", "more", "less",
-             "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
-             "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no",
-             "heading/finished", "heading/still_waiting", "heading/lost",
-             "heading/book", "new_pages", "new_page", "all_read", "first_new", "journal_empty", "people_empty", "happened_empty",
-             "heading/next_raid", "raid_where", "raid_takes", "raid_guard", "raid_unguarded", "raid_cost",
-             "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
-             "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open",
-             "rate_none", "not_counted", "catching_up", "sound_on", "sound_off",
-             )
 ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 
 

@@ -6,6 +6,8 @@ from enum import Enum
 from typing import TypeGuard
 
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.evaluate import first as chosen
+from ashfall_app.design.sides import words
 from ashfall_app.design.cards import Sets, SetTo
 from ashfall_app.design.conditions import Condition, Fact, Facts
 from ashfall_app.design.evaluate import reads
@@ -80,7 +82,9 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
         if s.kind == "ui-words":
             yield from (str(s.fields[k]) for k in ("text", "plural") if k in s.fields)
         elif s.kind in ("people", "pages") and "name" in s.fields and (held or facts.holds(s.when)):
-            yield str(s.fields["name"])
+            cases = words(s.fields["name"])   # one name, or a list read first match first
+            now = chosen(cases, facts.holds)
+            yield from (case.value for case in cases) if held else (now,) if now else ()
     for card in cards:
         yield from _held(catalogue, facts, f"card:{card}", held)
     for q in questions:

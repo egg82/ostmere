@@ -22,6 +22,7 @@ from ...story.reading import Working
 from ..known import FromEconomy, Seam
 from ..save import Save
 from .before import before, unread
+from .own import own_words
 
 
 class Words:
@@ -32,6 +33,7 @@ class Words:
         self.seats: Mapping[LineKey, tuple[Slot | str, Fraction]] = {line.id: (where, line.seq) for where, lines in catalogue.lines.items() for line in lines}
         """Where each line plays. All the lines of one seat are versions of one another."""
         self.own: Mapping[str, str] = {s.id: str(s.fields.get("plural") or s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words"}
+        self.page = own_words(catalogue)
         self.people: dict[str, list[Screen]] = {}
         order = {s.id: s.order for s in catalogue.stretches}
         for s in sorted((s for s in catalogue.screens if s.kind == "people" and "name" in s.fields), key=lambda s: -order.get(s.stretch, 0)):
