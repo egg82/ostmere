@@ -28,6 +28,9 @@ print_ring = "effect"
 turned_beds = "building"
 ridge_shapes = "effect"
 night_eyes = "effect"
+scored_line = "effect"
+wall_gate = "building"
+road_smokes = "effect"
 
 # Who has no figure of their own and is another piece: the design says which.
 [uses]

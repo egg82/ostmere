@@ -52,3 +52,12 @@ row = { today = "day_four.dayfour_world.ridge_shapes walls" }
 
 [night_eyes]
 eyes = { today = "day_four.dayfour_world.eyes" }
+
+[scored_line]
+line = { today = "day_eight.dayeight_world.scored_line" }
+
+[wall_gate]
+shut = { today = "day_eight.dayeight_made.gate" }
+
+[road_smokes]
+smokes = { today = "day_eight.dayeight_world.road_smoke walls" }
