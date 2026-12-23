@@ -42,6 +42,12 @@
 .mix-tile.gone > .tile-name { text-decoration: line-through; }
 .cannot-run .mix-tile:not(.gone), .cannot-run .mix-seg { filter: grayscale(1); color: var(--ink-dim); }
 .mix-notice { padding: .4rem .6rem; margin-bottom: 4px; border-left: 3px solid var(--alarm); color: var(--ink-hi); background: var(--press); }
+.mix-rules { border-top: 1px solid var(--rule); padding: 4px 0; }
+.rule-title { min-height: 2.75rem; line-height: 2.75rem; cursor: pointer; }
+.rule-list { margin: 0; padding-left: 1.5rem; }
+.rule-row { padding: 6px 0; overflow-wrap: anywhere; }
+.rule-row > span { display: block; }
+.rule-passed { color: var(--ink-dim); font-size: var(--t-body); }
 .mix-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px 0; }
 .mix-tools > button { font-size: var(--t-body); text-align: left; }
 .mix-tools.first { order: -1; padding-top: 0; }

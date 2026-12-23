@@ -16,6 +16,7 @@ import { nameOf } from "./facts";
 import { Forecast } from "./forecast";
 import { tileGrid } from "./grid";
 import { mixHead } from "./head";
+import { ruleList } from "./rules";
 import type { Showing } from "./offered";
 import { idleOf, joined, kept, keyOf, refOf, shareOf, withShare, type Part, type Ref } from "./shares";
 import { mixTools } from "./tools";
@@ -39,6 +40,7 @@ export class MixPage implements Screen {
   private readonly effect;
   private readonly dock;
   private readonly twice;
+  private readonly rules;
   private now: Editing | null = null;
   private owner = "";
   private chosen: Ref | null = null;
@@ -70,8 +72,9 @@ export class MixPage implements Screen {
       take: () => { if (this.now) this.drafts.drop(this.now.mix.mix); this.restart(); },
       keep: () => { this.edit((d) => ({ ...d, from: this.now?.mix.parts ?? d.from })); },
     });
+    this.rules = ruleList(ctx);
     this.said.setAttribute("role", "status");
-    this.body.append(this.notice, this.twice.node, this.sheet.node, this.grid.node, this.tools.node);
+    this.body.append(this.notice, this.twice.node, this.sheet.node, this.grid.node, this.tools.node, this.rules.node);
     this.node.append(this.title, this.head.node, this.bar.node, this.body, this.effect.node, this.said, this.dock.node);
   }
 
@@ -220,6 +223,7 @@ export class MixPage implements Screen {
     const gave = this.gave?.parts === draft.now ? this.gave.by : null;
     this.grid.draw(tiles.map((t, i) => ({ ...t, full: full[i] ?? null, gave: gave?.get(keyOf(t.ref)) ?? 0 })), key, label);
     this.tools.draw(now, label);
+    this.rules.draw(view, day);
     const limit = now.showing.kind === "store" ? now.showing.store : null;
     this.effect.draw({ view, after, waiting: this.forecast.waiting, full: full.filter((f) => f !== null), limit });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);
