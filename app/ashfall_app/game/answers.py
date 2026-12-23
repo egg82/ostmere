@@ -1,9 +1,10 @@
 """An answer to a question, or a change to one: whether it can be given, and giving it (EN30, EN32, EN33). The page shows what this
 module would say."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts
+from ..design.effects import Effect
 from ..story import questions, steps
 from ..story.questions import Choice
 from ..story.reading import Working
@@ -14,6 +15,7 @@ from .calendar import since
 from .known import Known, Seam
 from .save import Save
 from .joint import facts_of, taken_in
+from .show.desk import desk
 
 
 @dataclass(frozen=True)
@@ -34,7 +36,16 @@ def give(save: Save, catalogue: Catalogue, action: GiveAnswer, seam: Seam) -> Gi
         return refusal
     told = steps.answer(save.story, catalogue, facts, action.question, action.answer, since(save.calendar),
                         blanks.numbers(save, catalogue, seam))
-    return Given(taken_in(save, catalogue, told, seam)[1], told.lines)
+    assert choice is not None
+    button = desk(save, catalogue, seam).line(choice.answer.card[0]) if choice.cost else ""
+    return Given(_named(taken_in(save, catalogue, told, seam)[1], choice.cost, button), told.lines)
+
+
+def _named(save: Save, cost: tuple[Effect, ...], button: str) -> Save:
+    """What this answer has just left owed goes by its button (455). An earlier answer's claim has its words already."""
+    taken = {effect.id for effect in cost}
+    claims = tuple(replace(c, words=button) if c.source in taken and not c.words else c for c in save.economy.claims)
+    return replace(save, economy=replace(save.economy, claims=claims))
 
 
 def refused(choice: Choice, known: Known, facts: Facts) -> Refusal | None:

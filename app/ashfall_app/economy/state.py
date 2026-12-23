@@ -121,6 +121,8 @@ class Claim:
     """Hand-seconds it takes."""
     done_at: int | None = None
     """When it was worked off. It is kept after that only while a pay still waits on this."""
+    words: str = ""
+    """For what an answer takes, its button as the player saw it then. A rate's claim goes by the rate."""
 
 
 @dataclass(frozen=True)
