@@ -6,7 +6,6 @@ from functools import cached_property, lru_cache
 
 from ..design.cards import Card
 from ..design.catalogue import Catalogue
-from ..design.conditions import Condition
 from ..design.effects import CardTarget, Do, Effect, Holder, Measured, On, Per, PlaceTarget, StoreTarget
 from ..design.ids import EffectId, PlaceId, StateId
 from ..engine.core.ids import CardId, StoreId
@@ -179,15 +178,6 @@ class Plan:
     @cached_property
     def takers(self) -> tuple[Card, ...]:
         return tuple(c for c in self.jobs if c.takes_over)
-
-    @cached_property
-    def taken_by(self) -> Mapping[CardId, tuple[Condition, ...]]:
-        """When each card is closed by another that takes it over."""
-        out: dict[CardId, tuple[Condition, ...]] = {}
-        for card in self.takers:
-            for when, older in card.takes_over:
-                out[older] = (*out.get(older, ()), when)
-        return out
 
     @cached_property
     def builds(self) -> tuple[Card, ...]:
