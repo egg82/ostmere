@@ -30,7 +30,7 @@ def made_view() -> View:
     card = CardView(
         card=CARD, lines=("Paint it.",), stage=2, stages=3, inputs=((STORE, 1, 5),), least=1, most=2, if_empty=party, settings={},
         back_at=None, place=SHED, group=CardGroup.CHANGED, changes=(), matters=Matters.PRICE, ready_at=None, out=(), stage_rows=stages,
-        if_tapped=None, setting_rows=(), count=None, links=())
+        if_tapped=None, setting_rows=(), count=None, links=(), work=3600, one_tap=None)
     greyed = Refusal(Why.GREYED, line=LineKey("why_1"))
     answers = tuple(AnswerView(AnswerId(a), ("Yes",), r, ((STORE, 5, 1),), 0, ((None, "It is."),), False)
                     for a, r in (("a1", None), ("a2", greyed), ("a3", Refusal(Why.SHORT, short=((STORE, 4),)))))

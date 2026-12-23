@@ -17,7 +17,7 @@ from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
 from .told import EndedView, EndView, Link, NoteView, PartView, SceneView, Spoken
 from .work import (
     CardChange,
-    CardGroup,
+    CardGroup, CardTap,
     DayView,
     GuardView,
     Matters,
@@ -134,6 +134,9 @@ class CardView:
     """`settings` as the card shows them."""
     count: str | None
     links: tuple[Link, ...]
+    work: int
+    """Seconds of one person's work in a stage, or in a round of a card with no stages."""
+    one_tap: CardTap | None
 
 
 @dataclass(frozen=True)

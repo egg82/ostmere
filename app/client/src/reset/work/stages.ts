@@ -1,0 +1,52 @@
+// An open card's stages in order, with what each takes, what is in the pile and what the next waits for (SC25, EN35, EN37), and the
+// price, now and after the next tap (SC26). A card with one stage or none has the price alone.
+import { el } from "../../ui/dom";
+import { items } from "../shell/amounts";
+import type { ScreenContext } from "../shell/screen";
+import { needed, priceText, type Card } from "./facts";
+import type { Change } from "./looked";
+import { markOf } from "./mark";
+import type { Part } from "./parts";
+
+export function stagesPart(ctx: ScreenContext): Part {
+  const node = el("section", "stages");
+  return {
+    node,
+    draw: ({ card, changes }) => {
+      const next = card.stages.find((s) => s.stage === card.stage && !s.done);
+      const waits = next ? next.waits.map((w) => el("p", "waits", w)) : [];
+      if (card.stages.length < 2) { node.replaceChildren(...price(ctx, card, changes), ...waits); return; }
+      const list = el("ol", "stage-list");
+      for (const s of card.stages) {
+        const now = s === next;
+        const row = el("li", s.done ? "stage done" : now ? "stage now" : "stage later");
+        const top = el("p", "stage-top");
+        top.append(el("span", "stage-n", String(s.stage)), el("span", "stage-state", ctx.word(s.done ? "stage_done" : now ? "stage_next" : "stage_later")));
+        if (now) { top.append(...markOf(ctx, changes, "new_stage", "need_met")); row.setAttribute("aria-current", "step"); }
+        row.append(top, ...(now ? [...waits, ...price(ctx, card, changes)] : [el("p", "takes", priceText(s.takes))]));
+        list.append(row);
+      }
+      node.replaceChildren(el("h4", "part-title", ctx.word("heading/stages")), list);
+    },
+  };
+}
+
+function price(ctx: ScreenContext, card: Card, changes: ReadonlySet<Change>): HTMLElement[] {
+  const title = el("p", "price-title", ctx.word(card.price.length === 0 && card.work === 0 ? "answer_free" : "answer_cost"));
+  title.append(...markOf(ctx, changes, "price"));
+  const rows = el("ul", "price");
+  for (const p of card.price) {
+    const row = el("li", p.have_units < p.need_units ? "price-row short" : "price-row");
+    const bar = el("span", "pile");
+    bar.style.setProperty("--full", String(Math.min(1, p.need_units === 0 ? 1 : p.have_units / p.need_units)));
+    row.append(el("span", "price-name", p.name), el("span", "price-n", ctx.word("amount", { n: items(p.have_units), cap: items(p.need_units) })), bar);
+    rows.append(row);
+  }
+  if (card.work > 0) {
+    const hours = Math.round(card.work / 360) / 10;
+    rows.append(el("li", "price-row work", `${hours} ${ctx.word(hours === 1 ? "hours" : "many/hours")}`));
+  }
+  const then = card.price_if_tapped;
+  const both = then === null ? [] : [el("p", "price-both", ctx.word("price_now", { n: priceText(needed(card)) })), el("p", "price-both then", ctx.word("price_after", { n: priceText(then) }))];
+  return [title, rows, ...both];
+}

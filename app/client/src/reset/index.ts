@@ -3,7 +3,7 @@
 // To add a screen:
 //  1. Write it in a directory of its own here: a function from the ScreenContext (shell/screen.ts) to a Screen, drawn from the View alone.
 //  2. draw(view) is called for every new view: put right what changed, and keep nothing that the next view leaves out.
-//  3. Add its row to SCREENS (shell/screens.ts). The first row whose `when` holds is on screen: a scene is above everything.
+//  3. Add its row to screens() (shell/screens.ts), where the first whose `when` holds is up, or to TABS (shell/home.ts) for a tab.
 //  4. Send what the player does through ctx.actions (shell/actions.ts), which adds the count; it answers null, or why it was refused.
 //  5. Words come from the payload, or by their id in content/reset/sheets/ui-words-*.jsonl: ctx.word("go_on") (shell/words.ts).
 //  6. Pictures are Pictured (scene/picture.ts), files are named in shell/art.ts, and a face is face() (scene/face.ts).
@@ -13,6 +13,7 @@
 // 10. Test it in test/reset/ on the same payloads (test/reset/page.ts), and look at it at 360 px, in grey and at twice the text size.
 import "./css/shell.css";
 import "./css/scene.css";
+import "./css/work.css";
 import { walkOffStale } from "../ui/back";
 import { Actions } from "./shell/actions";
 import type { Art } from "./shell/art";
