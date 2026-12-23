@@ -142,6 +142,8 @@ class CardView:
     work: int
     """Seconds of one person's work in a stage, or in a round of a card with no stages."""
     one_tap: CardTap | None
+    lacks: Refusal | None = None
+    """What a tap would be refused with now, for a card of the opening that waits for one. None: the tap is taken, or there is none."""
 
 
 @dataclass(frozen=True)

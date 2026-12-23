@@ -19,7 +19,7 @@ from ...engine.core.units import RATE_SCALE
 from ...story.lines import word
 from ..page import CardLook
 from ..screen import CardView
-from .picked import comes_off, not_built
+from .picked import comes_off, lacks, not_built
 from .seen import could_start
 from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView
 from .desk import Desk
@@ -48,6 +48,7 @@ def _card(d: Desk, card: Card, ready: int | None) -> CardView:
     running, trip = under_way(state) or state.trip is not None, state.trip
     changes = _changes(state, takes, could_start(town, card), d.real.page.looked.cards.get(card.id)) if goes(card) else ()
     party = card.doer if isinstance(card.doer, ByParty) else None
+    lacking = lacks(town, card) if Wait.TAP in why else None
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
     return CardView(
         card=card.id, lines=d.texts(f"card:{card.id}")[1:], stage=min(state.stage + 1, card.stages or state.stage + 1), stages=card.stages,
@@ -57,7 +58,7 @@ def _card(d: Desk, card: Card, ready: int | None) -> CardView:
         matters=_matters(running, why, wants), ready_at=ready if running else None, out=trip.people if trip else (),
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
-        work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=_one_tap(town, card, why))
+        work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking)
 
 
 def _towards(town: Town, state: CardState, store: StoreId) -> int | None:
