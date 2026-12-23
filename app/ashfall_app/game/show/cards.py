@@ -98,7 +98,7 @@ def _towards(town: Town, state: CardState, store: StoreId) -> int | None:
 
 def _one_tap(town: Town, card: Card, why: tuple[Wait, ...]) -> CardTap | None:
     if not isinstance(card.doer, ByParty) or card.at_share:
-        return CardTap.START if Wait.TAP in why or lent(state_of(town.economy, card.id), card) else None
+        return CardTap.START if Wait.TAP in why or lent(state_of(town.economy, card.id), card, town.facts) else None
     if comes_off(town, card):
         return CardTap.STOP
     return CardTap.START if Wait.PARTY in why and not card.doer.least and not not_built(card) else None

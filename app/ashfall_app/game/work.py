@@ -5,7 +5,7 @@ from enum import Enum
 from ..design.cards import ByCrew, Card
 from ..design.conditions import Facts
 from ..design.ids import OPENING, PlaceId, StateId
-from ..economy.cards import taps
+from ..economy.stages import taps
 from ..economy.state import CardShare as CardShare
 from ..economy.state import Mix as Mix
 from ..economy.state import Queued, Rule

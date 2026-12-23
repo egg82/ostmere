@@ -17,12 +17,11 @@ from .bill import paying
 from .cardlife.away import looked_in, night_away
 from .cardlife.hurts import up_again
 from .cardlife.odds import Odds, odds_now, roll
-from .cards import chosen, let_on, light, send, set_now, state_of
-from .changes import held as held_in
-from .changes import in_piles, move, pay, show, tell_raids
-from .changes import price as price_of
+from .cards import chosen, let_on, light, set_now, state_of
+from .changes import held as held_in, in_piles, move, pay, price as price_of, show, tell_raids
 from .fires import Firing, fired
 from .hands.bar import DayBar, bar_of
+from .hands.cut_in import sent
 from .loop import Instant, Loop
 from .night import Dawned, passed
 from .orders import Order, ordered
@@ -203,7 +202,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
             case CardsShown(cards):
                 after = show(town.economy, cards)
             case Sent(card, people):
-                after = send(town.economy, card, people)
+                after = sent(town, card, people)
             case Chosen(card, setting):
                 after = chosen(town.economy, card, setting)
             case SeasonTurned(by):
