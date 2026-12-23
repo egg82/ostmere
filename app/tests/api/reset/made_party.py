@@ -32,24 +32,27 @@ def usual_party(count: int = 40) -> k.Party:
                                      for i, t in enumerate(everybody(count)) if t.person not in {g.id for g in going}])
 
 
+def free(i: int, **over: object) -> k.Card:
+    """A card that takes nothing but people."""
+    base: Over = {"stages": [], "price": [], "work": 0, "matters": Matters.NOTHING}
+    return card(i, CardGroup.COULD_START, **{**base, **over})
+
+
 def board() -> Over:
     """Seven cards that need people, for forty to choose from. `c21` takes one, nobody knows the chances of `c22`, `c23` can end in nine
     ways, `c24` has room for fewer than went last time, `c25` for more, and `c26` has never been sent."""
-    one = {"stages": [], "price": [], "work": 0, "matters": Matters.NOTHING}
     return {"people": everybody(40), "cards": [
-        card(20, least=2, most=4, if_empty=usual_party(), usual=[ORLA.id, SUNNIVA.id, PIM.id], **one),
-        card(21, least=1, most=1, usual=[SUNNIVA.id], **one), card(22, least=1, most=3, usual=[ORLA.id], **one),
-        card(23, least=1, most=3, usual=[ORLA.id, PIM.id], **one), card(24, least=1, most=2, usual=[ORLA.id, SUNNIVA.id, PIM.id], **one),
-        card(25, least=3, most=5, usual=[ORLA.id, PIM.id], **one), card(26, least=2, most=3, **one)]}
+        free(20, least=2, most=4, if_empty=usual_party(), usual=[ORLA.id, SUNNIVA.id, PIM.id]),
+        free(21, least=1, most=1, usual=[SUNNIVA.id]), free(22, least=1, most=3, usual=[ORLA.id]),
+        free(23, least=1, most=3, usual=[ORLA.id, PIM.id]), free(24, least=1, most=2, usual=[ORLA.id, SUNNIVA.id, PIM.id]),
+        free(25, least=3, most=5, usual=[ORLA.id, PIM.id]), free(26, least=2, most=3)]}
 
 
 def sent() -> Over:
     """The save once `c20`'s usual party has gone."""
-    left = board()["cards"]
-    assert isinstance(left, list)
     out = card(20, CardGroup.UNDER_WAY, least=2, most=4, stages=[], price=[], matters=Matters.TIME_LEFT, back_at=NOW + 2 * DAY,
                out=[ORLA, SUNNIVA, PIM])
-    return {"actions": 313, "people": everybody(40), "cards": [out, *left[1:]]}
+    return {"actions": 313, "people": everybody(40), "cards": [out, free(21, least=1, most=1, usual=[SUNNIVA.id])]}
 
 
 def settings(coat: str = "slow") -> Over:
