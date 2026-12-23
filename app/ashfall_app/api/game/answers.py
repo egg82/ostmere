@@ -9,6 +9,7 @@ from .base import At, Id, Rate, Wire, Words
 from .days import DayBar, Waste
 from .picture import Picture
 from .view import View, Word
+from .words import Chapter
 from .work import Block, Kept, Party
 
 
@@ -45,6 +46,16 @@ class CatchingUp(Wire):
     """What the page says meanwhile: there may be no view yet to have them from."""
 
 
+class BookShown(Wire):
+    """The Book's words, whole. It has no request body and changes nothing."""
+
+    kind: Literal["book"]
+    revision: Id
+    """View.book.revision of the save these words are from."""
+    chapters: list[Chapter]
+    """The parts that have opened, in order."""
+
+
 class PartyShown(Wire):
     kind: Literal["party"]
     party: Party
@@ -79,4 +90,5 @@ class Preview(Wire):
 
 type Reply = Annotated[Shown | Refused | CatchingUp, Field(discriminator="kind")]
 type PartyReply = Annotated[PartyShown | Refused | CatchingUp, Field(discriminator="kind")]
+type BookReply = Annotated[BookShown | CatchingUp, Field(discriminator="kind")]
 type PreviewReply = Annotated[Preview | Refused | CatchingUp, Field(discriminator="kind")]

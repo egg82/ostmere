@@ -81,3 +81,20 @@ assert.deepEqual(loose(), ["n9"]);
 one(p, ".home-notes .cross").click();
 assert.deepEqual(loose(), []);
 assert.equal(fakeDocument.body.querySelectorAll(".note").length, 0);
+
+// a note that is dismissed is read again in the Book (SC53), whose words hold it from when it is first up
+const gone = hard.view.notes.find((n) => n.line === "n4")!;
+p = await page(["talk/hard"], (s) => {
+  s.book = () => Promise.resolve({
+    kind: "book", revision: hard.view.book.revision,
+    chapters: [{ part: "happened", title: "What happened", pages: [{ page: "h9", title: "Told once", person: null, sketch: null, gone: [], lines: [{ line: gone.line, voice: "telling", person: null, name: null, face: null, text: gone.text, links: [], struck: false, tap: null }] }] }],
+  });
+});
+one(p, '.home-notes [data-note="n4"] .cross').click();
+await wait(5);
+assert.equal(all(p, '[data-note="n4"]').length, 0);
+one(p, '.tab[data-tab="book"]').click();
+await wait(10);
+all(p, ".book-row").find((r) => r.dataset["page"] === "h9")!.click();
+await wait(5);
+assert.ok(one(p, ".book-leaf").textContent.includes(gone.text), "the dismissed note isn't in the Book");
