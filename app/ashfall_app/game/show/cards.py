@@ -8,7 +8,7 @@ from ...design.evaluate import first
 from ...design.ids import PersonId, StateId
 from ...economy.cards import Wait, asks, paces, state_of, waits
 from ...economy.hands.people import in_town
-from ...economy.loop import reaches
+from ...economy.settling.spans import reaches
 from ...economy.stages import goes, under_way
 from ...economy.state import CardState
 from ...economy.stores import Town

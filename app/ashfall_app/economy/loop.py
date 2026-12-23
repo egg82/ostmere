@@ -26,6 +26,7 @@ from .hands.mixes import latched, marks, order_now
 from .hands.people import hands_now, room_now
 from .plan import plan_of
 from .settling.balance import table
+from .settling.spans import moved, reaches
 from .shares import NONE, Held, Table, Use, Worker
 from .state import CardState, Economy, Finished, Trip
 from .bill.prices import at_once
@@ -71,22 +72,6 @@ class Instant:
     workers: tuple[Worker, ...]
     owed: Mapping[int, Fraction]
     """Hands on each of Economy.claims that is being worked off."""
-
-
-def moved(rate: Fraction, since: int, to: int) -> int:
-    """Engine units at `rate` items an hour. Spans add up exactly wherever they are cut."""
-    return math.floor(rate * RATE_SCALE * to) - math.floor(rate * RATE_SCALE * since)
-
-
-def reaches(rate: Fraction, since: int, by: int) -> int | None:
-    """The first second at which `moved` is `by` or past it, None when the rate goes the other way."""
-    a_second = rate * RATE_SCALE
-    target = by + math.floor(a_second * since)
-    if rate > 0 and by > 0:
-        return math.ceil(target / a_second)
-    if rate < 0 and by < 0:
-        return math.floor((target + 1) / a_second) + 1
-    return None
 
 
 class Loop:

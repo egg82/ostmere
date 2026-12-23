@@ -142,7 +142,7 @@ def _worked(rate: Fraction, since: int, to: int) -> int:
 
 
 def turns_at(town: Town, each: Mapping[PersonId, Hands]) -> list[tuple[Fraction, int]]:
-    """What a level or the end of a head start waits for: the pace as loop.reaches reads a rate, and the hand-seconds of work left."""
+    """What a level or the end of a head start waits for: the pace as spans.reaches reads a rate, and the hand-seconds of work left."""
     out: list[tuple[Fraction, int]] = []
     for skill, rate in rising(town, each)[1].items():
         learned = town.economy.skills.get(skill, NEW)

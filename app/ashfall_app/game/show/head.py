@@ -4,7 +4,7 @@ from fractions import Fraction
 
 from ...design.conditions import Fact
 from ...design.records import Slot
-from ...economy.loop import reaches
+from ...economy.settling.spans import reaches
 from ...engine.core.ids import StoreId
 from ...engine.core.segments import Segment
 from ...engine.core.units import RATE_SCALE
