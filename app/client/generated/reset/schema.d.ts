@@ -794,6 +794,19 @@ export interface components {
              */
             talk_ids: components["schemas"]["Id"][];
         };
+        /**
+         * Loop
+         * @description A drawing that moves: frames `<state>_1` to `<state>_<frames>`, and `<state>_still` for a page that shows no movement.
+         */
+        Loop: {
+            /** Frames */
+            frames: number;
+            /**
+             * Ms
+             * @description How long each is shown.
+             */
+            ms: number;
+        };
         /** MapMark */
         MapMark: {
             place: components["schemas"]["Id"];
@@ -1130,6 +1143,8 @@ export interface components {
              * @description Its foot. A piece further down is drawn over one further up.
              */
             y: number;
+            /** @description Null: it is one drawing. */
+            loop: components["schemas"]["Loop"] | null;
         };
         /**
          * Place

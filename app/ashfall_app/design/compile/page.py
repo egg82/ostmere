@@ -13,8 +13,8 @@ from ..sides import NOBODY, TOWN, told
 from .census import DROPPED
 from .source import Json, Source, both, is_list, is_record
 
-KEYS = {"people": "person", "pages": "place", "pictures": "picture", "handover": "name", "sum-names": "name", "poses": "person", "scenes": "record"}
-KINDS = ("scene", "people", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names", "poses", "scenes")
+KEYS = {"people": "person", "pages": "place", "pictures": "picture", "handover": "name", "sum-names": "name", "poses": "person", "scenes": "record", "files": "piece"}
+KINDS = ("scene", "people", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names", "poses", "scenes", "files")
 WHENS = ("when", "opens")
 NAMES = {"screen": ("same_as", "ends", "keeps"), "scene": ("takes_over",)}
 """Fields that name records of the same kind."""

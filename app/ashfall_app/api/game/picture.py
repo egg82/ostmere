@@ -4,6 +4,14 @@ from ...game.drawn import Light, Plays
 from .base import Id, Thing, Wire, Words
 
 
+class Loop(Wire):
+    """A drawing that moves: frames `<state>_1` to `<state>_<frames>`, and `<state>_still` for a page that shows no movement."""
+
+    frames: int
+    ms: int
+    """How long each is shown."""
+
+
 class Piece(Wire):
     """One drawing, the right one for this light and stage."""
 
@@ -13,6 +21,8 @@ class Piece(Wire):
     x: int
     y: int
     """Its foot. A piece further down is drawn over one further up."""
+    loop: Loop | None
+    """Null: it is one drawing."""
 
 
 class Figure(Wire):
