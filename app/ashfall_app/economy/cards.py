@@ -222,7 +222,7 @@ def stops_short(town: Town, card: Card) -> bool:
     """Its last stage is done, somebody could be hurt by what comes, and no visit has let it go on (EN51)."""
     state = state_of(town.economy, card.id)
     last = card.stages is None or state.stage + 1 >= card.stages
-    return last and not state.held and can_hurt(town.plan.catalogue, card, state.chances)
+    return last and not state.held and can_hurt(card, state.chances)
 
 
 def held_up(economy: Economy, card: CardId) -> Economy:

@@ -10,15 +10,12 @@ from ..catalogue import Catalogue
 from ..conditions import Atom, Condition, Fact, Name, Not, Value
 from ..effects import StateTarget
 from ..evaluate import first, holds
-from ..ids import EffectId, StateId
+from ..ids import StateId
 from ..records import StateKind
 from . import checks_names
 
 RULED = {"iv-1 gap 49": "game:mark", "iii-6 gap 24": "game:furthest_paces"}
 """EN14: what each gap ruled the game's to keep, and the state that keeps it."""
-AWAITS_429 = frozenset(EffectId(name) for name in (
-    "ii-2/r_cant_john", "ii-2/r_cant_martin", "ii-2/r_cant_elizabeth", "ii-2/r_cant_edith", "ii-4/r_oliver_weeks", "ii-4/r_ulric_weeks"))
-"""Hurts of a flag, which lay nobody up until the sheets have them of the person (ruling 429). The list goes with those records."""
 
 
 def problems(made: Catalogue, released: Mapping[str, bool]) -> tuple[str, ...]:
@@ -37,8 +34,7 @@ def ruled(made: Catalogue) -> Iterator[str]:
 def hurt(made: Catalogue) -> Iterator[str]:
     """A hurt is of a person, or of the choice that names one, and never of a flag (429)."""
     for rate in made.hurts:
-        flags = any(isinstance(t, StateTarget) and made.states[t.state].kind is StateKind.FLAG for t in rate.reaches)
-        if flags and rate.id not in AWAITS_429:
+        if any(isinstance(t, StateTarget) and made.states[t.state].kind is StateKind.FLAG for t in rate.reaches):
             yield f"{rate.id}: a hurt is of a person, not of a flag"
 
 

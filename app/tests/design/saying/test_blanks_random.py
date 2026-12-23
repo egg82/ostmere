@@ -27,11 +27,6 @@ PARTS = 2
 """One save says some 1,250 lines, and half of them at a time stay well under the ceiling on a slow runner (tests/time_gate.py)."""
 
 
-UNTIL_HOLD = ("valley_night.9", "valley_night.9.2")
-"""Their two counts of days reckon with what comes in and have no `never`: ruling 456 gives a store that holds a version of its own
-(valley_night.9.hold), which the fifth sha brings. This goes when it does."""
-
-
 def rolled(made: Catalogue, seed: int) -> Save:
     rng, save = random.Random(seed), new_save(made, seed, 20 * 3600)
     states = {s.id: rng.choice(s.values) if s.values else rng.random() < 0.5 for s in made.states.values()
@@ -39,10 +34,10 @@ def rolled(made: Catalogue, seed: int) -> Save:
     stores = {s: Segment(0, units(rng.randrange(0, 50)), 0, None) for s in sorted(made.stores)}
     cards = {c.id: CardState(stage=rng.randrange(0, c.stages + 1)) for c in made.cards.values() if c.stages}
     economy = replace(save.economy, stores=stores, cards=cards)
-    return replace(save, story=replace(save.story, states={**save.story.states, **states}), economy=economy)
+    return replace(save, story=replace(save.story, states={**save.story.states, **states}, opened=frozenset(s.id for s in made.stretches)), economy=economy)
 
 
-def excused(made: Catalogue, line: str, blank: Blank, facts: KeptFacts, save: Save) -> bool:
+def excused(made: Catalogue, blank: Blank, facts: KeptFacts, save: Save) -> bool:
     """Its number is owed by a later item, or it asks what a save with no history has no answer to."""
     for node in (n for case in blank.sum if case.value in made.sums for n in nodes(made.sums[case.value].body)):
         match node:
@@ -51,8 +46,6 @@ def excused(made: Catalogue, line: str, blank: Blank, facts: KeptFacts, save: Sa
             case Ref() if owed(node) is not None:
                 return True
             case Ref() if node.kind in READ and facts.value((READ[node.kind], node.parts[0])) is None:
-                return True
-            case Ref() if node.kind == "lasts" and line in UNTIL_HOLD:
                 return True
             case Ref() if node.text == "game:season_days_left" and season_left(save) is None:
                 return True
@@ -77,7 +70,7 @@ def faults(made: Catalogue, part: int) -> tuple[int, list[str]]:
             try:
                 worth(work, line, blank, {}, (), "")
             except NoNumber as no:
-                if not excused(made, line.id, blank, work.facts, save):
+                if not excused(made, blank, work.facts, save):
                     found.append(f"{line.id}: {no}")
     return spoken, found
 

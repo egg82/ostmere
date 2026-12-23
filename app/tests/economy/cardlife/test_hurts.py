@@ -6,12 +6,10 @@ import pytest
 
 from ashfall_app.design.cards import Sets, SetTo
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.compile.checks import AWAITS_429
 from ashfall_app.design.compile.checks import hurt as hurt_problems
 from ashfall_app.design.conditions import Atom, Case, Fact, Name, Op, Value
 from ashfall_app.design.effects import CardTarget, Do, Effect, Laid, On, PersonTarget, Per, StateTarget
-from ashfall_app.design.ids import EffectId, StateId
-from ashfall_app.design.records import StateKind
+from ashfall_app.design.ids import EffectId, PersonId, StateId
 from ashfall_app.economy.cardlife.hurts import DOWN
 from ashfall_app.economy.cardlife.parties import Cant, Why, party_now
 from ashfall_app.economy.cards import send, state_of
@@ -164,14 +162,17 @@ def test_what_a_hurt_clears_is_told_at_the_visit_that_gets_them_up_after_its_day
 def test_every_hurt_on_the_sheets_is_a_number_of_days_for_somebody(made: Catalogue) -> None:
     assert len(made.hurts) == 23
     for rate in made.hurts:
-        if rate.id not in AWAITS_429:
-            assert rate.unit == "days" and rate.per is Per.ONCE and isinstance(rate.amount, Fraction) and rate.reaches, rate.id
+        assert rate.unit in ("days", "weeks") and rate.per is Per.ONCE and isinstance(rate.amount, Fraction) and rate.reaches, rate.id
     assert all(state in made.states for state in DOWN) and OTHER not in made.cards
 
 
-def test_only_the_six_that_wait_are_of_a_flag(made: Catalogue) -> None:
-    """Ruling 429. When the sheets have them of the person, the list of them goes."""
-    flags = {e.id for e in made.hurts for t in e.reaches if isinstance(t, StateTarget) and made.states[t.state].kind is StateKind.FLAG}
-    assert flags == AWAITS_429 and not list(hurt_problems(made))
-    stray = replace(made.effects[EffectId("ii-2/r_cant_john")], id=EffectId("ii-2/r_new"))
+def test_no_hurt_on_the_sheets_is_of_a_flag(made: Catalogue) -> None:
+    """Ruling 429. The six that were lay up whom they name."""
+    six = {"ii-2/r_cant_john": "john", "ii-2/r_cant_martin": "martin", "ii-2/r_cant_elizabeth": "elizabeth", "ii-2/r_cant_edith": "edith",
+           "ii-4/r_oliver_weeks": "oliver", "ii-4/r_ulric_weeks": "ulric"}
+    for name, who in six.items():
+        rate = made.effects[EffectId(name)]
+        assert (rate.reaches, rate.clears) == ((PersonTarget(PersonId(who)),), f"{who}_cant") and rate.hurt
+    assert not list(hurt_problems(made))
+    stray = replace(made.effects[EffectId("ii-2/r_cant_john")], id=EffectId("ii-2/r_new"), reaches=(StateTarget(StateId("john_cant")),))
     assert list(hurt_problems(replace(made, effects={**made.effects, stray.id: stray}))) == ["ii-2/r_new: a hurt is of a person, not of a flag"]
