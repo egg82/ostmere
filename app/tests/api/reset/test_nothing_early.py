@@ -80,11 +80,19 @@ def test_the_check_sees_a_loose_field():
 
 
 def test_lines_scenes_and_waits_are_only_where_they_are_safe(schemas: dict[str, dict[str, Any]]):
-    assert holders(schemas, "Line") | holders(schemas, "HomeLine") == set(LINES)
+    assert holders(schemas, "Line") | holders(schemas, "HomeLine") == {x for x in LINES if not x.startswith("BookPage.")}
     assert holders(schemas, "HomeLine") == {"View.home"}
     assert holders(schemas, "SceneId") == {"Scene.scene_id"}
     assert holders(schemas, "Scene") == {"View.scene"}
     assert schemas["View"]["properties"]["scene"]["anyOf"][0] == {"$ref": "#/components/schemas/Scene"}, "one scene, not a list"
+
+
+def test_the_books_words_are_a_reply_of_their_own_and_the_view_has_none(schemas: dict[str, dict[str, Any]]):
+    components: Any = document()["components"]
+    book = reached(components["schemas"], "BookShown")
+    assert "BookPage" in book and "BookPage" not in schemas
+    assert loose(book) == []
+    assert holders(book, "Line") == {x for x in LINES if x.startswith("BookPage.")}
 
 
 def test_what_the_page_must_not_know_does_not_come_through():

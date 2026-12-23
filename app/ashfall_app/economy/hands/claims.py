@@ -12,6 +12,7 @@ from ...engine.core.ids import CardId
 from ...engine.core.segments import Segment
 from ...engine.core.units import RATE_SCALE
 from ..shares import NONE, WHOLE, Part, Worker
+from ..stages import goes_on
 from ..state import Claim, Economy
 from ..stores import Town, acts, number_of
 from .hours import A_DAY, hours
@@ -27,7 +28,7 @@ def parts_of(town: Town, here: tuple[PersonId, ...], crews: Crews, open_: Set[Ca
     for effect, n in _daily(town):
         who = tuple(p for t in effect.reaches for p in _people(town, t, here, crews))
         card = next((t.card for t in effect.within if isinstance(t, CardTarget) and t.card in open_
-                     and town.plan.catalogue.cards[t.card].standing), None)
+                     and goes_on(town.plan.catalogue.cards[t.card])), None)
         for person in who:
             _take(out, person, Part(effect.id, n / A_DAY / len(who), card))
     for at, claim in enumerate(town.economy.claims):

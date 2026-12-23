@@ -30,6 +30,11 @@ export class Asking {
     return this.stack.at(-1)?.id ?? null;
   }
 
+  /** Those open, the first opened first. */
+  get ids(): string[] {
+    return this.stack.map((q) => q.id);
+  }
+
   has(id: string): boolean {
     return this.stack.some((q) => q.id === id);
   }
