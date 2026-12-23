@@ -811,7 +811,8 @@
     "work": 0,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c21",
@@ -845,7 +846,8 @@
     "work": 0,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c22",
@@ -879,7 +881,8 @@
     "work": 0,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c23",
@@ -914,7 +917,8 @@
     "work": 0,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c24",
@@ -950,7 +954,8 @@
     "work": 0,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c25",
@@ -985,7 +990,8 @@
     "work": 0,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c26",
@@ -1017,7 +1023,8 @@
     "work": 0,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    }
   ],
   "stores": [

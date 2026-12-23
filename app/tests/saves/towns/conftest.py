@@ -80,12 +80,12 @@ class Town:
         assert r.status_code == 200, r.text
         return r.json()
 
-    def begin(self) -> None:
+    def begin(self, ore: int = 20) -> None:
         """A town in the state of the made-up game's own start, nine hours in."""
         r = self.post("", EVENING)
         assert r.status_code == 200, r.text
         with self.engine.begin() as conn:
-            conn.execute(update(towns).values(state=encode(start(GAME, ore=20))))
+            conn.execute(update(towns).values(state=encode(start(GAME, ore=ore))))
         self.game.clock.tick(9 * HOUR)
 
     def row(self) -> tuple[int, str]:
