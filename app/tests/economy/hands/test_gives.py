@@ -6,6 +6,7 @@ import pytest
 
 from ashfall_app.design.cards import Card
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS, Not
 from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PlaceTarget, StoreTarget, Target
 from ashfall_app.design.ids import EffectId, PlaceId
 from ashfall_app.economy.hands.gives import on_a_card
@@ -109,6 +110,18 @@ def test_one_that_is_used_is_of_each_thing_that_goes_in_or_comes_out(used: str) 
 
 def test_one_that_is_used_asks_for_a_card_that_uses_it() -> None:
     assert an_hour_of(POT, on("a", "meals", "4/5", per=Per.USED, used="meat"))["meals"] == 6
+
+
+@pytest.mark.parametrize(("seen", "meals"), [(False, Fraction(33, 5)), (True, 6)])
+def test_one_that_takes_over_stands_alone(seen: bool, meals: Fraction) -> None:
+    """ii-4/r_fat_over, "once the Still that the bear's fat was for is over", takes over i-4/r_fat_still."""
+    still = on("still", "meals", "11/10", per=Per.USED, used="meals")
+    over = replace(on("over", "meals", 1, per=Per.USED, used="meals"), takes_over=(still.id,), when=ALWAYS if seen else Not(ALWAYS))
+    assert an_hour_of(POT, still, over)["meals"] == meals
+
+
+def test_the_real_fat_is_taken_over_once_its_still_is_past(made: Catalogue) -> None:
+    assert made.effects[EffectId("ii-4/r_fat_over")].takes_over == ("i-4/r_fat_still",)
 
 
 def test_a_share_by_night_goes_in_the_dark_alone() -> None:
