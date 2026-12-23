@@ -85,7 +85,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": true,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c02",
@@ -151,7 +152,8 @@
     },
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c03",
@@ -216,7 +218,64 @@
     },
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": 0
+   },
+   {
+    "card": "c04",
+    "name": "Repaint the green door (5)",
+    "paragraphs": [
+     "Two coats, and a day to dry between them."
+    ],
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "group": "could_start",
+    "changes": [],
+    "matters": "price",
+    "stage": 1,
+    "stages": [
+     {
+      "stage": 1,
+      "done": false,
+      "takes": [
+       {
+        "store": "s01",
+        "name": "red paint",
+        "units": 21600000
+       }
+      ],
+      "waits": []
+     }
+    ],
+    "price": [
+     {
+      "store": "s01",
+      "name": "red paint",
+      "need_units": 21600000,
+      "have_units": 32400000
+     }
+    ],
+    "price_if_tapped": null,
+    "ready_at": null,
+    "back_at": null,
+    "out": [],
+    "least": 0,
+    "most": 0,
+    "if_empty": null,
+    "usual": [],
+    "settings": [],
+    "count": null,
+    "links": [],
+    "work": 21600,
+    "nobody_on": false,
+    "one_tap": "start",
+    "blocked": null,
+    "queue_as": null,
+    "glows": false,
+    "opens_at": null,
+    "times": 8
    }
   ],
   "stores": [

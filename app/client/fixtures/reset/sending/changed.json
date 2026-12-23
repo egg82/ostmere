@@ -129,7 +129,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c28",
@@ -293,7 +294,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    }
   ],
   "stores": [

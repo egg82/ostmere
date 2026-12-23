@@ -26,6 +26,7 @@ from .hands.called import begins, counted, full_at, marks
 from .hands.claims import left_of, on_owed, pace, worked
 from .hands.mixes import latched, order_now
 from .hands.people import hands_now, room_now
+from .hands.times import worked_at
 from .plan import plan_of
 from .settling.day import Day, a_day
 from .settling.spans import moved, reaches
@@ -229,7 +230,7 @@ def after(at: Instant, to: int) -> Economy:
     was = {s: amount_in(economy, s) for s in sorted({*economy.stores, *at.table.rates})}
     amounts = {s: there + moved(at.table.rates.get(s, NONE), economy.time, to) for s, there in was.items()}
     cellar.held_to(at.town, was, amounts, at.caps)
-    tallies = tallied(at.town.plan, economy.tallies, at.table.lines, economy.time, to)
+    tallies = tallied(at.town.plan, economy.tallies, at.table.lines, economy.time, to) | worked_at(at.town, at.table.each, to)
     cards = dict(economy.cards)
     for (card, store), rate in at.table.piles.items():
         state = cards.get(card, CardState())

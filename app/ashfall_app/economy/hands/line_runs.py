@@ -6,6 +6,7 @@ from dataclasses import replace
 from fractions import Fraction
 
 from ...design.cards import Card
+from ...design.conditions import Facts
 from ...design.evaluate import first
 from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId, StoreId
@@ -21,10 +22,13 @@ HOUR = 3600
 type Each = Mapping[PersonId, Mapping[CardId, Fraction]]
 
 
+def whole(card: Card, facts: Facts) -> int:
+    """Thousandths of a hand-second in its bar, at the pace the card's skill makes of an hour, as every other bar is worked."""
+    return int((first(card.work_hh, facts.holds) or NONE) * HOUR) * RATE_SCALE
+
+
 def left(town: Town, entry: QueuedRun) -> int:
-    """Thousandths of a hand-second, at the pace the card's skill makes of an hour, as every other bar is worked."""
-    hours = first(town.plan.catalogue.cards[entry.card].work_hh, town.facts.holds) or NONE
-    return max(0, int(hours * HOUR) * RATE_SCALE - entry.done)
+    return max(0, whole(town.plan.catalogue.cards[entry.card], town.facts) - entry.done)
 
 
 def running(economy: Economy) -> tuple[int, QueuedRun] | None:
@@ -67,8 +71,14 @@ def _pace(town: Town, card: Card) -> Fraction:
     return faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects)
 
 
-def _rate(town: Town, each: Each, entry: QueuedRun) -> Fraction:
-    return each.get(PLAYER, {}).get(entry.card, NONE) * _pace(town, town.plan.catalogue.cards[entry.card])
+def _rate(town: Town, each: Each, card: CardId) -> Fraction:
+    return each.get(PLAYER, {}).get(card, NONE) * _pace(town, town.plan.catalogue.cards[card])
+
+
+def put_in(town: Town, each: Each, card: CardId, to: int) -> int:
+    """What the player's hands do of the line from the economy's own time to `to`. A run does no more than is left of its bar."""
+    now, more = _run_now(town.economy), moved(_rate(town, each, card), town.economy.time, to)
+    return min(left(town, now), more) if now and now.card == card else more
 
 
 def counted(town: Town, each: Each, to: int) -> Economy:
@@ -76,7 +86,7 @@ def counted(town: Town, each: Each, to: int) -> Economy:
     economy, queue = town.economy, town.economy.orders.queue
     if (entry := _run_now(economy)) is None:
         return economy
-    done = entry.done + min(left(town, entry), moved(_rate(town, each, entry), economy.time, to))
+    done = entry.done + put_in(town, each, entry.card, to)
     if (now := running(economy)) is None:
         day = economy.days[PLAYER]
         return replace(economy, days={**economy.days, PLAYER: replace(day, bars={**day.bars, entry.card: done})})
@@ -85,7 +95,7 @@ def counted(town: Town, each: Each, to: int) -> Economy:
 
 def full_at(town: Town, each: Each) -> int | None:
     now = _run_now(town.economy)
-    return None if now is None else reaches(_rate(town, each, now), town.economy.time, left(town, now))
+    return None if now is None else reaches(_rate(town, each, now.card), town.economy.time, left(town, now))
 
 
 def needs_of(town: Town, entry: QueuedRun) -> Mapping[StoreId, int] | None:

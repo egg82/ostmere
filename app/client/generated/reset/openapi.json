@@ -1298,6 +1298,18 @@
               }
             ],
             "description": "When it could be tapped, for a card the queue takes as `tap` that can't be yet: its price is in the stores, or the task that has the\nhands is done, as things go now. Null: it can be now, or nobody can say when."
+          },
+          "times": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How often the player did it, however it was asked for. Null: it doesn't repeat by their hand.",
+            "title": "Times"
           }
         },
         "required": [
@@ -1328,7 +1340,8 @@
           "blocked",
           "queue_as",
           "glows",
-          "opens_at"
+          "opens_at",
+          "times"
         ],
         "title": "Card",
         "type": "object"
