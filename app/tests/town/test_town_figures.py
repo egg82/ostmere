@@ -45,8 +45,8 @@ def test_the_pose_is_the_pieces_where_the_record_has_one() -> None:
 
 
 @pytest.mark.parametrize(("light", "at"), [(Light.MORNING, (100, 100)), (Light.DAY, (100, 100)),
-                                           (Light.DUSK, (200, 200)), (Light.NIGHT, (200, 200))])
-def test_morning_and_day_use_the_day_records_dusk_and_night_the_night_ones(light: Light, at: tuple[int, int]) -> None:
+                                           (Light.DARK, (100, 100)), (Light.DUSK, (100, 100)), (Light.NIGHT, (200, 200))])
+def test_people_are_on_their_night_side_only_by_night(light: Light, at: tuple[int, int]) -> None:
     made = town([person("ann", side("fire"), side("bed", "sleeps"))], SPOTS)
     seen = look(made, light=light)
     assert seen is not None and seen.light is light

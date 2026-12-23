@@ -71,17 +71,19 @@ def _size(record: Screen | None, facts: Facts) -> tuple[int, int] | None:
 
 
 def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now = Now()) -> Picture | None:
-    """One picture by its own name, such as a scene's backdrop. None: the sheets give it no size in pixels, or don't have it."""
+    """One picture by its own name, such as a scene's backdrop. Things are on their night side in the dark and at dusk too, and people
+    only by night (ruling 547a). None: the sheets give it no size in pixels, or don't have it."""
     record = next((p for p in _of(catalogue, "pictures") if p.id == name), None)
     size = _size(record, facts)
     if record is None or size is None:
         return None
     side = "day" if light in (Light.MORNING, Light.DAY) else "night"
+    theirs = "night" if light is Light.NIGHT else "day"
     spots = _of(catalogue, "spots")
     here = whereabouts(catalogue)
     spot_by = {person: work_spot(catalogue, facts, cards) for person, cards in now.running.items()}
     work = {person: spot for person, spot in spot_by.items() if spot is not None}
-    everyone = standing(here, facts, side, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work)
+    everyone = standing(here, facts, theirs, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work)
     page = next((p for p in _of(catalogue, "pages") if _said(p.fields.get("picture"), facts) == name), None)
     there = seated(everyone, name, now.scene, spots)
     seats = there.figures
