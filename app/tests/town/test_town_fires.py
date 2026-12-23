@@ -8,8 +8,12 @@ from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact
 from ashfall_app.design.effects import On
 from ashfall_app.design.ids import EffectId, StateId
 from ashfall_app.design.records import StateDef, StateKind
+from ashfall_app.game.drawn import Layer
+from ashfall_app.game.town.figures import layers_of, states_of, unlit_of
 from ashfall_app.game.town.now import Now, now_of
+from ashfall_app.game.town.pieces import drawn_as, fire_of
 from ashfall_app.story.steps import begin
+from tests.design.design_sheets import compiled
 from tests.economy.small import begun, rate, small
 from tests.economy.towns import holding
 from tests.town.sheets import look, shows, spot, thing, town
@@ -71,3 +75,18 @@ def test_the_picture_is_told_which_fires_are_out_as_the_economy_has_them():
     for there, out in ((0, {name}), (5, set[str]())):
         loop = begun(holding(dry_wood=there), made)
         assert set(now_of(made, begin(made), loop.now()).out) == out
+
+
+def test_every_real_record_with_a_fire_has_an_unlit_state_or_is_only_a_light():
+    screens = compiled().screens
+    scene, rows = [s for s in screens if s.kind == "scene"], [s for s in screens if s.kind == "scenes"]
+    states, layers, unlit = states_of(rows), layers_of(rows), unlit_of(rows)
+    fires = [r for r in drawn_as(scene, rows) if fire_of(r)]
+    without: list[str] = []
+    for record in fires:
+        if layers.get(record.id) in (Layer.LIGHT, Layer.GROUND_LIGHT) or not record.fields.get("piece"):
+            continue
+        own = {key: cases for (ident, key), cases in states.items() if ident == record.id}
+        shown = {case.value for cases in own.values() for case in cases}
+        without += [record.id] if not own else sorted(f"{record.id} {state}" for state in shown - {None} if (record.id, state) not in unlit)
+    assert fires and without == []
