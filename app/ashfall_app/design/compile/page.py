@@ -66,7 +66,7 @@ class Pages:
         dropped = {p for p in (*DROPPED.get(kind, {}), *STANDS.get(kind, ())) if "." not in p} | {key, *WHENS}
         when: Condition = ALWAYS if kind == "spots" else self.src.when(r.get("when", r.get("opens")))
         fields = {k: self.field(kind, at, k, v) for k, v in r.items() if k not in dropped}
-        name = f"{r['kind']}:{r[key]}" if kind == "ui-words" else self.names("scene", at, r[key]) if kind == "scenes" else self.ident(kind, at, r[key])
+        name = f"{r['kind']}:{str(r[key]).removeprefix(r['kind'] + ':')}" if kind == "ui-words" else self.names("scene", at, r[key]) if kind == "scenes" else self.ident(kind, at, r[key])
         sides: dict[str, Json] = {"": r} if kind == "scene" else {s: r[s] for s in ("day", "night") if r[s]} if kind == "people" else {}
         return Screen(kind, name, self.src.opened(at, when, name=r["id"] if kind == "scene" else "") if at else when, fields, StretchId(at),
                       {s: self.company(at, there["with"]) for s, there in sides.items() if "with" in there},
