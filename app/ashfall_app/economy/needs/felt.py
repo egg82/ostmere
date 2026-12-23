@@ -26,16 +26,16 @@ def filling(needs: tuple[Need, ...], facts: KeptFacts, running: Set[Source], pau
     return tuple(out)
 
 
-def by_hand(effect: Effect) -> Amounts:
-    """What it makes in one hand-hour."""
-    assert isinstance(effect.amount, Fraction)
-    return tuple((t.store, effect.amount) for t in effect.reaches if isinstance(t, StoreTarget))
+def by_hand(effects: Iterable[Effect]) -> Amounts:
+    """What they make in one hand-hour. No level, yield or scale makes it more (ruling 520)."""
+    return tuple((t.store, e.amount) for e in effects if isinstance(e.amount, Fraction) for t in e.reaches if isinstance(t, StoreTarget))
 
 
-def with_work(uses: Iterable[Use], made: Mapping[CardId, Amounts]) -> list[Use]:
-    """`made` comes with the need that the same work fills, where it fills one: a card is one use, whose hands are counted once."""
+def with_work(uses: Iterable[Use], made: Mapping[CardId, Amounts], lines: Set[CardId]) -> list[Use]:
+    """`made` comes with what else the same work does, where it does more: a card is one use, whose hands are counted once. One of the
+    `lines` that has no use is closed, and makes nothing."""
     on_needs = tuple(replace(u, makes=(*u.makes, *made.get(CardId(u.source), ()))) if u.worked else u for u in uses)
-    alone = made.keys() - {u.source for u in on_needs}
+    alone = made.keys() - {u.source for u in on_needs} - lines
     return [*on_needs, *(Use(card, makes=more, worked=True) for card, more in made.items() if card in alone)]
 
 
