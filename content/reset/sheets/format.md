@@ -353,8 +353,9 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   The rest of the same file comes first, then the stretches before, as when a record falls back. If that one has `before` too, look on down. Its words (`at`, `pose`) are then only for a reader. If none holds, or it has no such side, they aren't drawn.
   A `pose` that names several is drawn as the first of them. `none` means nobody is drawn. A row fills in the order of
   `people.jsonl`, whoever is in the scene first, and when a picture's places are gone the rest aren't drawn. With no `day` or `night`, somebody isn't there.
-- `with` stands beside a `spot` of `follows` and says what somebody, or a scene record, goes with: `{"person"}`, `{"piece"}` (a scene record's id) or `{"card"}`, exactly one of them. They are drawn next to it, and not at all if it isn't in the picture.
-- A `spot` of `work` is the `spot` of the running card, the newest one that has one. `idle` beside it is where they are when none has.
+- `with` stands beside a `spot` of `follows` and says what somebody, or a scene record, goes with: `{"person"}`, `{"piece"}` (a scene record's id) or `{"card"}`, exactly one of them. They are drawn next to it, left and right in turn and each pair further out, and not at all if it isn't in the picture.
+  Somebody who `follows` is wherever that is. A person with no state that says where they are is where their records put them, and counts as in town once one holds.
+- A `spot` of `work` is the `spot` of the card they have hands on, the latest in story order that has one. `idle` beside it is where they are when none has. Where more people work than the spot holds, the rest stand next to it, as somebody who `follows` does.
 - `spot` on a card is where in the town its work is done, and may be a list as a person's may. A card that is done away from the town, or by nobody, has none.
 - `instead` on a spot is a list of `{"when", "spot"}`, first match first: where people go who would be at it, while its `when` holds. The new spot's own `instead` is read too. Things stay where they are.
 - `null` for a scene record's `day` or `night` means that it isn't drawn then. Its other side still is.
