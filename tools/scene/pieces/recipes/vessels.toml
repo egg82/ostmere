@@ -44,6 +44,7 @@ cask_banded = "2 | halve | sub 32 0 16 20 | swap grey+blue blackiron"
 wide = "_empty | size 26 16"
 leaking = ["wide", "oval 14 4 water | at 17 14", "rect 1 5 water | at 22 10"]
 sacked = "3 | swap yellow+light sacking"
+cask_row = "cask | each 0,0 17,0 34,0 51,0"
 
 [crocks_and_pots]
 crock = "1"

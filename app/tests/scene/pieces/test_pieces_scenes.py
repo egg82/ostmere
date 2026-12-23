@@ -20,7 +20,7 @@ SHEETS = build.ROOT / "content/reset/sheets"
 
 UNNAMED = {"after-the-ending": 10, 
            
-           "iv-2": 13, "iv-3": 24, "iv-4":
+           "iv-2": 7, "iv-3": 24, "iv-4":
            17, "iv-5": 8, "iv-6": 9, "iv-7": 13, "v-1": 11, "v-2": 17, "v-5": 6, "v-6": 8}
 """How many records of each stretch name no piece, in the sheet or in a row of their own. It only shrinks; none for a
 stretch that isn't here."""
@@ -162,8 +162,7 @@ def test_a_piece_from_todays_scene_says_where_it_stands():
     assert footless([{"record": "a", "piece": "x"}, {"record": "b", "piece": "y", "foot": None}, {"record": "c", "piece": "y", "foot": [1, 2]}], {"x": "prop"}) == ["a", "b"]
 
 
-SLIDES = {"i-3/gap_wall", "i-3/stream_wall", "i-5/ruin_beams", "i-5/hall_up", "i-5/bed_edges", "ii-2/site_elk_stakes",
-          "ii-2/site_patch_stakes", "ii-3/walls_post", "ii-4/hall_frame", "ii-4/post_roofed", "ii-6/dug_hole", "ii-7/wall_up"}
+SLIDES: set[str] = set()
 """The staged records whose drawing still changes size, so slides sideways as it is built. It only shrinks."""
 
 

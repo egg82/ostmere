@@ -28,6 +28,7 @@ bog = ["_pool", "_reeds | sub 0 0 16 15 | each 4,-9 60,-4 30,-11", "_reeds | sub
 _stones = "1 | sub 0 7 44 8 | ramp stone"
 short = "_stones | sub 0 0 22 8"
 long = "_stones | row 2 42"
+first = ["short", "rect 1 1 ink | fade 0.004 | each 0,0 85,7"]
 
 [stone_wall_stages]
 _wall = "1 | ramp brownstone"
@@ -37,6 +38,9 @@ wall_2 = ["_course | sub 3 0 38 6 | at 3 -5", "_course"]
 wall_3 = ["_course | sub 3 0 38 6 | at 3 -10", "_course | at 0 -5", "_course"]
 wall_4 = ["_wall | at 0 -16", "_course | at 0 -5", "_course"]
 lit_lines = ["wall_4", "line 5 6 14 8 glow", "line 14 8 17 14 flame", "line 24 5 32 9 glow", "line 32 9 39 7 flame", "line 8 17 20 19 flame", "line 27 16 36 18 glow"]
+low_1 = ["wall_1 | at 0 16", "rect 1 1 ink | fade 0.004 | each 0,0 43,22"]
+low_2 = ["wall_2 | at 0 11", "rect 1 1 ink | fade 0.004 | each 0,0 43,22"]
+low_3 = ["wall_3 | at 0 6", "rect 1 1 ink | fade 0.004 | each 0,0 43,22"]
 
 [warm_stones]
 warm = "1 | ramp brownstone | mul 1.12 1.0 0.9"
