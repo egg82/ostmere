@@ -67,10 +67,12 @@ def _economy(save: Save, catalogue: Catalogue) -> Economy:
     stores = {StoreId(to): put(amount_in(old, StoreId(row.id)), now) for row in rows if row.keeps is Keeps.STORE and (to := row.to)}
     stores |= {StoreId(row.id): put(int(row.amount * QUANTITY_SCALE), now) for row in rows if row.keeps is Keeps.COUNT and row.amount is not None}
     done = {CardId(row.id): state_of(old, CardId(row.id)).stage for row in rows if row.keeps is Keeps.CARD}
-    mixes, days = _hands(old, rows)
+    alone = _alone(catalogue)
+    mixes, days = _hands(old, rows, alone)
     return replace(
-        begin(catalogue, save.calendar.first_dawn), time=now, dusk=old.dusk, stores=stores, mixes=mixes, days=days, placed=old.placed,
-        last_work=old.last_work, cards={card: CardState(stage=stage) for card, stage in done.items() if stage},
+        begin(catalogue, save.calendar.first_dawn), time=now, dusk=old.dusk, stores=stores, mixes=mixes, days=days,
+        placed={who: crew for who, crew in old.placed.items() if crew not in alone}, last_work=old.last_work,
+        cards={card: CardState(stage=stage) for card, stage in done.items() if stage},
         skills={skill: Learned(work=put(0, now), old=level) for skill, level in _levels(old, catalogue).items()},
     )
 
@@ -81,15 +83,25 @@ def _levels(old: Economy, catalogue: Catalogue) -> Mapping[SkillId, int]:
     return untouched | {skill: reach(had, catalogue.effects).level for skill, had in old.skills.items()}
 
 
-def _hands(old: Economy, rows: tuple[Carry, ...]) -> tuple[tuple[Mix, ...], Mapping[PersonId | CrewId, Day]]:
-    """Shares under their new names, and idle where a card has none. A rule goes with the last of its mix's cards (ruling 452)."""
+def _alone(catalogue: Catalogue) -> Mapping[PersonId | CrewId, PersonId]:
+    """The crews of one that end with the stretch, and who each is."""
+    ends = {row.stretch for row in catalogue.carried}
+    return {c.crew: c.lead for c in catalogue.crews if c.stretch in ends and c.lead and len(c.members) == 1}
+
+
+def _hands(old: Economy, rows: tuple[Carry, ...],
+           alone: Mapping[PersonId | CrewId, PersonId]) -> tuple[tuple[Mix, ...], Mapping[PersonId | CrewId, Day]]:
+    """Shares under their new names, and idle where a card has none. A rule goes with the last of its mix's cards (ruling 452).
+    The day of a crew of one that ends is its person's, before one of their own."""
     to = {CardId(row.id): CardId(new) for row in rows if row.keeps is Keeps.SHARE and (new := row.to)}
     mixes = tuple(replace(mix, parts=_parts(mix.parts, to)) for mix in old.mixes)
     empty = {mix.id for mix in mixes if not _works(mixes, mix.id, ())}
     days = dict[PersonId | CrewId, Day]()
     for who, day in old.days.items():
+        if who in days:
+            continue
         kept = [n for n, rule in enumerate(day.rules) if _goes_on(rule, empty)]
-        days[who] = Day(day.active, tuple(day.rules[n] for n in kept), tuple(new for new, n in enumerate(kept) if n in day.on))
+        days[alone.get(who, who)] = Day(day.active, tuple(day.rules[n] for n in kept), tuple(new for new, n in enumerate(kept) if n in day.on))
     return mixes, days
 
 

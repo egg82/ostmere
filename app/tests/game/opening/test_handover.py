@@ -8,7 +8,6 @@ from typing import Any
 
 import pytest
 
-from ashfall_app.design.cards import Again
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.compile.carried import carries, carry, unknown
@@ -17,7 +16,7 @@ from ashfall_app.design.conditions import ALWAYS, Not
 from ashfall_app.design.effects import SkillTarget
 from ashfall_app.design.effect_sheets import known
 from ashfall_app.design.evaluate import first
-from ashfall_app.design.ids import PLAYER, BeatId, EffectId, PersonId, StateId, StretchId
+from ashfall_app.design.ids import PLAYER, BeatId, CrewId, EffectId, PersonId, StateId, StretchId
 from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.design.targets import Targets
 from ashfall_app.economy.hands.people import in_town
@@ -34,13 +33,15 @@ from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.story.state import Answered, Reply, Since
 from tests.design.design_sheets import SHEETS
 from tests.design.opening.opening_sheets import OPENING, with_the_opening
-from tests.economy.small import card
 from tests.game.opening import plays, player
 
 SRC = Source({"stretch": [], "states": []}, Targets((), known({})))
 SKILLS = {SkillId(s) for s in ("crafting", "building", "combat", "arcana")}
 NEVER = Not(ALWAYS)
 LUCY = PersonId("lucy")
+CREW = CrewId("n1")
+"""Hers alone, until the opening ends."""
+ASKED = OfferId("o_cart_opening")
 FIRST = 40_000
 """The first dawn: before the end of one play and after that of the others."""
 PLAYS = tuple(plays.heads())
@@ -48,24 +49,19 @@ OWED_ROWS = tuple(json.loads(line) for line in (OPENING / "carried-owed.jsonl").
 OUTLIVES = tuple(r for r in OWED_ROWS if r["keeps"] == "outlives")
 """These name what is there, but the check of names lets no record read a later stretch, and each does in its `until`."""
 MAINS: dict[str, str] = {"scavenge": "scavenge_opening"}
-INPUTS = {"raised_bed": {"wattle": 4, "damp_wood": 8, "stones": 2}}
-"""Made up, for a card whose record the opening hasn't got yet."""
 BUILT = ("build_shelter", "build_woodstack", "build_lean_to", "build_larder", "build_smoke_rack", "give_stool", "set_snare")
 
 
 @cache
 def made() -> Catalogue:
-    """The opening as far as its sheets go, with a small card for each that is still to come, and the two flags of the fifth sha."""
+    """The opening as far as its sheets go, with the two flags of the fifth sha."""
     found = {path: text for path, text in with_the_opening().items() if "/" not in path or path.split("/")[0] in ("i-0", "i-1")}
     found["i-0/carried.jsonl"] += "".join(json.dumps(r) + "\n" for r in OUTLIVES)
     got, _ = compile_found(found)
-    ids = {r["id"] for r in OWED_ROWS if r["keeps"] != "store"} - {r["id"] for r in OUTLIVES} | {"n1_walk_ridge"}
-    coming = {CardId(i): replace(card(i, INPUTS.get(i)), stretch=StretchId("i-0"), stages=3, again=Again.TAP) for i in sorted(ids)}
     flags = {StateId(s): StateDef(StateId(s), StateKind.FLAG, (), None, None) for s in ("old_bed", "old_screen")}
-    rows = tuple(carry(SRC, "i-0", r) for r in OWED_ROWS if r not in OUTLIVES)
     top = got.effects[EffectId("i-0/scavenging_top_2")]
     tops = {EffectId(f"later/{s}"): replace(top, id=EffectId(f"later/{s}"), of=s, reaches=(SkillTarget(s),), when=NEVER) for s in SKILLS}
-    return replace(got, effects={**got.effects, **tops}, cards={**got.cards, **coming}, states={**got.states, **flags}, carried=(*got.carried, *rows))
+    return replace(got, effects={**got.effects, **tops}, states={**got.states, **flags})
 
 
 def main_card(name: str) -> CardId:
@@ -88,17 +84,17 @@ def before(play: str, **more: Any) -> Save:
         lifts = tuple(e for e in made().effects if e.startswith(f"i-0/{s}_top_"))[: level - 1]
         skills[SkillId(s)] = Learned(put(10 ** 9, at), lifts, old=level - len(lifts))
     mixes = {MixId(m): Mix(MixId(m), m, tuple(CardShare(main_card(c), n) for c, n in parts.items())) for m, parts in end["mixes"].items()}
-    days: dict[Any, Day] = {PLAYER: Day(MixId(end["active"])), LUCY: Day(None)}
+    days: dict[Any, Day] = {PLAYER: Day(MixId(end["active"])), CREW: Day(None)}
     for order in end["orders"]:
         then: Any = order["then"]
         name: str = then if isinstance(then, str) else then["mix"]
         mixes.setdefault(MixId(name), Mix(MixId(name), "", (CardShare(main_card(name), 10_000),)))
         when = Otherwise() if order["when"] == "AfterTime" else StoreLevel(
             StoreId(order["subject"]["store"]), False, order["value"] * QUANTITY_SCALE, order["release"] * QUANTITY_SCALE)
-        who = LUCY if name.startswith("n1_") else PLAYER
+        who = CREW if name.startswith("n1_") else PLAYER
         days[who] = replace(days[who], rules=(*days[who].rules, MixRule(when, MixId(name))))
     reply = next(h.partition("o_cart_")[2] for h in end["has"] if h.startswith("answer:o_cart_"))
-    answered = {OfferId("o_cart"): Answered(AnswerId(reply), Reply.YES, Since(save.calendar.days, 1))}
+    answered = {ASKED: Answered(AnswerId(reply), Reply.YES, Since(save.calendar.days, 1))}
     economy = replace(save.economy, stores=stores, cards=cards, skills=skills, mixes=tuple(mixes.values()), days=days)
     seen = {**save.story.seen, BeatId("t_hungry"): Since(0, 1)}
     story = replace(save.story, seen=seen, answered=answered, states={**save.story.states, StateId("hungry"): True, **more})
@@ -145,9 +141,8 @@ def moved(*names: tuple[str, str]) -> Callable[[str], None]:
 
 def refund(play: str) -> dict[str, int]:
     done = plays.end(play)["done"]
-    bed, screen = done.get("raised_bed", [0])[0], done.get("screen_fire", [0])[0]
-    costs = first(made().cards[CardId("screen_fire")].inputs, lambda _: True) or {}
-    return {"damp_wood": 8 * bed, "stones": 2 * bed + int(costs[StoreId("stones")]) * screen}
+    costs = {c: first(made().cards[CardId(c)].inputs, lambda _: True) or {} for c in ("raised_bed", "screen_fire")}
+    return {s: sum(int(costs[c].get(StoreId(s), 0)) * done.get(c, [0])[0] for c in costs) for s in ("damp_wood", "stones")}
 
 
 REFUND = {play: refund(play) for play in PLAYS}
@@ -162,11 +157,8 @@ def absent(*names: str) -> Callable[[str], None]:
         for name in names:
             assert StoreId(name) not in now.economy.stores and CardId(name) not in now.economy.cards and StateId(name) not in now.story.states
             assert all(name not in shares(now, m.id) for m in now.economy.mixes)
-            assert CardId(name) not in made().cards or name in COMING or not facts.holds(made().cards[CardId(name)].when)
+            assert CardId(name) not in made().cards or not facts.holds(made().cards[CardId(name)].when)
     return check
-
-
-COMING = {r["id"] for r in OWED_ROWS}
 
 
 def never_touched(*names: str) -> Callable[[str], None]:
@@ -207,7 +199,8 @@ def news(play: str) -> None:
 
 
 def walked(play: str) -> None:
-    assert pair(play)[1].story.answered[OfferId("o_cart")].answer == plays.end(play)["has"][
+    now = pair(play)[1]
+    assert set(now.story.answered) == {ASKED} and now.story.answered[ASKED].answer == plays.end(play)["has"][
         next(n for n, h in enumerate(plays.end(play)["has"]) if h.startswith("answer:"))].partition("o_cart_")[2]
 
 
@@ -218,7 +211,7 @@ def season(play: str) -> None:
 def here(who: PersonId) -> Callable[[str], None]:
     def check(play: str) -> None:
         now = pair(play)[1]
-        assert now.economy.days[who].active == pair(play)[0].economy.days[who].active
+        assert now.economy.days[who].active == pair(play)[0].economy.days[CREW if who == LUCY else who].active
         assert who == PLAYER or who in in_town(Seam().town(now.economy, made(), facts_of(now, made(), Seam())))
     return check
 
@@ -247,16 +240,17 @@ def rules(play: str) -> None:
     """A rule goes on for a card that does, and Lucy's are on her row."""
     was, now = pair(play)
     ends = {"lay_to_dry", "Rest", "n1_walk_ridge"}
-    for who in (PLAYER, LUCY):
-        had = [r.mix for r in was.economy.days[who].rules]
+    assert set(now.economy.days) == {PLAYER, LUCY}
+    for who, under in ((PLAYER, PLAYER), (LUCY, CREW)):
+        had = [r.mix for r in was.economy.days[under].rules]
         assert [r.mix for r in now.economy.days[who].rules] == [m for m in had if m not in ends]
-        assert now.economy.days[who].active == was.economy.days[who].active
+        assert now.economy.days[who].active == was.economy.days[under].active
 
 
 def hers(play: str) -> None:
     was, now = pair(play)
     names = {"n1_cut": "cut_wood", "n1_forage": "dig_roots", "n1_scavenge": "scavenge"}
-    had = [names[r.mix] for r in was.economy.days[LUCY].rules if r.mix in names]
+    had = [names[r.mix] for r in was.economy.days[CREW].rules if r.mix in names]
     assert len(had) == 2 and [shares(now, r.mix) for r in now.economy.days[LUCY].rules] == [{card: 10_000} for card in had]
 
 
@@ -315,9 +309,19 @@ def test_days_count_from_the_hand_over() -> None:
     was, now = pair("woodstack_first")
     assert (was.calendar.dawns, was.calendar.days) == (1, 1)
     assert (now.calendar.dawns, now.calendar.days) == (1, 0)
-    assert now.story.since["start"] == now.story.answered[OfferId("o_cart")].at == Since(0, 1), "nobody has looked in since that dawn"
+    assert now.story.since["start"] == now.story.answered[ASKED].at == Since(0, 1), "nobody has looked in since that dawn"
     later = advance(now, made(), FIRST + DAY).save
     assert later.calendar.days == 1
+
+
+def test_the_day_of_a_crew_of_one_goes_to_its_person_before_their_own() -> None:
+    was = before("base")
+    hers, own = was.economy.days[CREW], Day(MixId("Main"))
+    for days in ({LUCY: own, CREW: hers}, {CREW: hers, LUCY: own}):
+        economy = replace(was.economy, days={PLAYER: was.economy.days[PLAYER], **days}, placed={LUCY: CREW})
+        now = over(replace(was, economy=economy)).economy
+        assert set(now.days) == {PLAYER, LUCY} and not now.placed
+        assert now.days[LUCY] == pair("base")[1].economy.days[LUCY] and now.days[LUCY].rules and now.days[LUCY].active is None
 
 
 def test_a_pile_goes_back_as_far_as_there_is_room() -> None:

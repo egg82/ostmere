@@ -10,3 +10,17 @@
 {"keeps": "share", "id": "forage", "to": "dig_roots"}
 {"keeps": "share", "id": "cook_roots", "to": "cook_roots"}
 {"keeps": "build", "id": "screen_fire", "back": ["damp_wood", "stones"], "leaves": "old_screen"}
+{"keeps": "store", "id": "smoked", "to": "smoked_strips"}
+{"keeps": "store", "id": "catch", "to": "meat"}
+{"keeps": "card", "id": "build_shelter"}
+{"keeps": "card", "id": "build_woodstack"}
+{"keeps": "card", "id": "build_lean_to"}
+{"keeps": "card", "id": "build_larder"}
+{"keeps": "card", "id": "build_smoke_rack"}
+{"keeps": "card", "id": "give_stool"}
+{"keeps": "card", "id": "set_snare"}
+{"keeps": "share", "id": "n1_cut", "to": "cut_wood"}
+{"keeps": "share", "id": "n1_gather", "to": "cut_wood"}
+{"keeps": "share", "id": "n1_forage", "to": "dig_roots"}
+{"keeps": "share", "id": "n1_scavenge", "to": "scavenge"}
+{"keeps": "build", "id": "raised_bed", "back": ["damp_wood", "stones"], "leaves": "old_bed"}
