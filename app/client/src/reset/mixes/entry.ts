@@ -16,7 +16,7 @@ export function dayEntry(ctx: ScreenContext, open: (owner: string) => void): { n
       node.hidden = !day || view.mixes.length === 0;
       if (!day) return;
       owner = day.owner;
-      const mix = view.mixes.find((m) => m.mix === (day.running ?? day.active));
+      const mix = view.mixes.find((m) => m.mix === day.active);
       const strip = el("span", "twice-strip");
       strip.append(...(mix?.parts ?? []).map((p, i) => {
         const seg = el("span", `twice-seg ${hueOf(i)}`);

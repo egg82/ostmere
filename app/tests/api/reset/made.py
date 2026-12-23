@@ -191,7 +191,7 @@ def largest_mix() -> r.Shown:
 
 def small_mix(share: int = 5000) -> r.Shown:
     """Three cards with room left, one of them with a full store, and a second mix that has a retired card."""
-    parts = [d.CardPart(kind="card", card="c00", share=share), d.CardPart(kind="card", card="c01", share=2000),
+    parts: list[d.Part] = [d.CardPart(kind="card", card="c00", share=share), d.CardPart(kind="card", card="c01", share=2000),
              d.CardPart(kind="card", card="c04", share=1000)]
     old = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
                 parts=[d.CardPart(kind="card", card="c02", share=5000), d.CardPart(kind="card", card="c31", share=2500)])

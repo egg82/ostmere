@@ -2,7 +2,7 @@
 import { Layer } from "../../ui/back";
 import { el, setText } from "../../ui/dom";
 import { Drafts } from "../mixes/drafts";
-import { mixPage } from "../mixes/page";
+import { MixPage } from "../mixes/page";
 import { newCards, workPage } from "../work/work";
 import type { Screen, ScreenContext, View } from "./screen";
 import { townScreen } from "./town";
@@ -58,7 +58,7 @@ export function homeScreen(ctx: ScreenContext): Screen {
   node.append(page, nav);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
-  const days = mixPage(ctx, new Drafts(browserStore()), () => { closeDay(); });
+  const days = new MixPage(ctx, new Drafts(browserStore()), () => { closeDay(); });
   const layer = new Layer(() => { closeDay(); });
   let cameFrom = 0;
 

@@ -32,6 +32,7 @@ export function effects(ctx: ScreenContext, toStore: (store: string) => void): {
     made = keyed(goals, lines, (g) => g.card, made, () => {
       const button = el("button", "effect-goal");
       button.type = "button";
+      button.addEventListener("click", () => { const store = button.dataset["store"]; if (store) toStore(store); });
       return { node: button };
     });
     for (const g of lines) {
@@ -39,7 +40,7 @@ export function effects(ctx: ScreenContext, toStore: (store: string) => void): {
       const store = g.limit?.id ?? null;
       button.disabled = store === null;
       button.setAttribute("aria-pressed", String(store !== null && store === shown.limit));
-      button.onclick = () => { if (store !== null) toStore(store); };
+      button.dataset["store"] = store ?? "";
       button.replaceChildren(el("span", "goal-name", g.name), " ", change(ctx, g.now, g.after), " ", el("span", "goal-limit", g.limited));
     }
     full.replaceChildren(...shown.full.map((f) => el("p", "", f)));
