@@ -2523,6 +2523,43 @@
         "title": "MixEntry",
         "type": "object"
       },
+      "MixGoal": {
+        "additionalProperties": false,
+        "description": "What a mix in the queue could be ended by.",
+        "properties": {
+          "until": {
+            "discriminator": {
+              "mapping": {
+                "share": "#/components/schemas/ShareReached",
+                "skill": "#/components/schemas/SkillReached",
+                "store": "#/components/schemas/StoreReached"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoreReached"
+              },
+              {
+                "$ref": "#/components/schemas/ShareReached"
+              },
+              {
+                "$ref": "#/components/schemas/SkillReached"
+              }
+            ],
+            "title": "Until"
+          },
+          "lands_at": {
+            "$ref": "#/components/schemas/At"
+          }
+        },
+        "required": [
+          "until",
+          "lands_at"
+        ],
+        "title": "MixGoal",
+        "type": "object"
+      },
       "MixPart": {
         "additionalProperties": false,
         "properties": {
@@ -3457,6 +3494,14 @@
             },
             "title": "Rows Full",
             "type": "array"
+          },
+          "goals": {
+            "description": "What the player's own mix comes to with no rule, tap or queue over it, at the rates it begins with. One that never lands isn't here.",
+            "items": {
+              "$ref": "#/components/schemas/MixGoal"
+            },
+            "title": "Goals",
+            "type": "array"
           }
         },
         "required": [
@@ -3465,7 +3510,8 @@
           "stores_after",
           "landings",
           "bar",
-          "rows_full"
+          "rows_full",
+          "goals"
         ],
         "title": "Preview",
         "type": "object"

@@ -226,7 +226,15 @@ def preview(bar: d.DayBar, wasted: int) -> r.Preview:
     waste = d.Waste(card="c04", store="s04", name="marbles", wasted=wasted)
     return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=bar, rows_full=[r.RowFull(owner=day(0).owner, full=[waste])], stores_after=[
         r.StoreAfter(store=s.store, rate=s.now.rate + 150, fills_at=None if s.fills_at is None else s.fills_at - 900, empties_at=s.empties_at)
-        for s in stores() if s.now], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])])
+        for s in stores() if s.now], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])], goals=mix_goals())
+
+
+def mix_goals() -> list[d.MixGoal]:
+    paint, tins = STORES[1], STORES[3]
+    return [d.MixGoal(until=d.StoreReached(kind="store", store=paint.id, name=paint.name, level_units=60 * 3_600_000), lands_at=NOW + 5 * 3600 + 600),
+            *(d.MixGoal(until=d.ShareReached(kind="share", store=s.id, name=s.name, share=bp), lands_at=NOW + bp * n)
+              for s, n in ((paint, 6), (tins, 9)) for bp in (2500, 5000, 7500, 10_000)),
+            d.MixGoal(until=d.SkillReached(kind="skill", skill="k1", name="Painting", level=5), lands_at=NOW + 2 * DAY)]
 
 
 def home_after_60_days() -> r.Shown:

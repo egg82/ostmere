@@ -8,7 +8,7 @@ from ..design.ids import OPENING, PlaceId, StateId
 from ..economy.stages import taps
 from ..economy.state import CardShare as CardShare
 from ..economy.state import Mix as Mix
-from ..economy.state import Queued, Rule
+from ..economy.state import Queued, Rule, Until
 from ..economy.state import Otherwise as Otherwise
 from ..economy.state import RuleKind as RuleKind
 from ..economy.state import SeasonIs as SeasonIs
@@ -184,3 +184,13 @@ class Named(Enum):
     """A job or state that keeps somebody, as the reason in words."""
     NEED = "need"
     """A card, as what it waits for in words."""
+
+
+@dataclass(frozen=True)
+class GoalView:
+    """What a mix in the queue could be ended by."""
+
+    until: Until
+    name: str
+    """Of its store or skill."""
+    lands_at: int

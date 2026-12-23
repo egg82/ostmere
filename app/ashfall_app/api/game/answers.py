@@ -7,7 +7,7 @@ from ...game.actions import Why
 from ..error_models import ErrorCode
 from .around import Landing
 from .base import At, Id, Rate, Wire, Words
-from .days import DayBar, Waste
+from .days import DayBar, MixGoal, Waste
 from .picture import Picture
 from .view import View, Word
 from .words import Chapter
@@ -96,6 +96,8 @@ class Preview(Wire):
     bar: DayBar
     rows_full: list[RowFull]
     """What would be wasted, for every row that wastes anything. A row that isn't here wastes nothing."""
+    goals: list[MixGoal]
+    """What the player's own mix comes to with no rule, tap or queue over it, at the rates it begins with. One that never lands isn't here."""
 
 
 type Reply = Annotated[Shown | Refused | CatchingUp, Field(discriminator="kind")]

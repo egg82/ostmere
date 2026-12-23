@@ -23,10 +23,11 @@ from .known import Seam
 from .page import Ended, LastVisit, Look, looked, replied, told
 from .save import Save
 from .screen import Party, View
-from .show.ahead import ahead, tried
+from .show.ahead import ahead, runs_to, tried
 from .show.party import party as party_shown
 from .show.whole import shown
 from .versions import SAVE_FORMAT
+from .work import GoalView
 
 
 @dataclass(frozen=True)
@@ -138,6 +139,11 @@ def forecast(save: Save, catalogue: Catalogue, until: int, trying: tuple[Action,
     so what it says is what happens. It is slow on a full save: `stop` bounds the work, and Forecast.until says how far it got."""
     copy = attempt(save, catalogue, trying)
     return copy if isinstance(copy, Refusal) else ahead(copy, catalogue, until, stop)
+
+
+def goals(save: Save, catalogue: Catalogue) -> tuple[GoalView, ...]:
+    """What the player's own mix could be ended by in the queue, each with when it lands."""
+    return runs_to(save, catalogue)
 
 
 def attempt(save: Save, catalogue: Catalogue, trying: tuple[Action, ...]) -> Save | Refusal:
