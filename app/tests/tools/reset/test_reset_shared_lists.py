@@ -34,3 +34,23 @@ def test_a_scene_record_that_takes_over_none_is_found() -> None:
     sheets = copy.deepcopy(SHEETS)
     sheets[0]["scene"][0]["takes_over"] = ["barn"]
     assert f"{sheets[0].id}: scene {sheets[0]['scene'][0]['id']} takes over barn, which isn't an earlier one" in fields.problems(sheets, ROOT)
+
+
+@pytest.mark.parametrize("tap", [True, {"name": "a hen"}, {"name": " ", "spot": "lamps_near"}, {"name": "a hen", "spot": "no_such"}, {"name": "a hen", "spot": "follows"}])
+def test_a_tap_with_nothing_to_mark_or_say_is_found(tap: Record | bool) -> None:
+    sheets = copy.deepcopy(SHEETS)
+    line: Record = sheets[0]["lines"][0]
+    line["tap"] = tap
+    assert f"{sheets[0].id}: line {line['id']}: its tap needs a name and a spot in a picture" in fields.problems(sheets, ROOT)
+    line["tap"] = {"name": "a hen", "spot": "lamps_near"}
+    assert fields.problems(sheets, ROOT) == []
+
+
+@pytest.mark.parametrize("change", [{"caption": ""}, {"caption": []}, {"caption": [{"when": "seen:K1", "caption": "A hen"}]}, {"caption": "A hen", "plays": "stop"}, {"caption": "A hen", "sound": None}])
+def test_a_caption_with_no_sound_to_tell_of_is_found(change: Record) -> None:
+    sheets = copy.deepcopy(SHEETS)
+    played: Record = next(s for s in sheets[0]["screen"] if s.get("plays") == "once")
+    played.update(change)
+    if change.get("sound", "") is None:
+        del played["sound"]
+    assert f"{sheets[0].id}: screen {played['id']}: a caption goes on a sound that plays, in words" in fields.problems(sheets, ROOT)

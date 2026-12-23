@@ -1,5 +1,5 @@
 """Questions, the work page's cards, and the party board."""
-from ...game.work import CardChange, CardGroup, Matters
+from ...game.work import CardChange, CardGroup, CardTap, Matters
 from .base import Amount, At, HandSeconds, Id, Price, Seconds, Thing, Wire, Words
 from .words import Link
 
@@ -177,3 +177,7 @@ class Card(Wire):
     settings: list[Setting]
     count: Words | None
     links: list[Link]
+    work: HandSeconds
+    """In each stage, or in a round of a card with no stages. 0: it takes none."""
+    one_tap: CardTap | None
+    """What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked."""

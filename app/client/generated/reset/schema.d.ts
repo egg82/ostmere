@@ -180,6 +180,10 @@ export interface components {
             count: components["schemas"]["Words"] | null;
             /** Links */
             links: components["schemas"]["Link"][];
+            /** @description In each stage, or in a round of a card with no stages. 0: it takes none. */
+            work: components["schemas"]["HandSeconds"];
+            /** @description What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked. */
+            one_tap: components["schemas"]["CardTap"] | null;
         };
         /**
          * CardChange
@@ -202,6 +206,12 @@ export interface components {
             card: components["schemas"]["Id"];
             share: components["schemas"]["Share"];
         };
+        /**
+         * CardTap
+         * @description What sending a card with nobody named does now.
+         * @enum {string}
+         */
+        CardTap: "start" | "stop";
         /**
          * CatchingUp
          * @description The game is still working through the time away. The town is drawn as it was, with no number in it, and nothing was applied.
@@ -1297,7 +1307,8 @@ export interface components {
         Why: "stale" | "gone" | "greyed" | "short" | "busy" | "left_out" | "party_size" | "not_offered" | "bad_shape";
         /**
          * Word
-         * @description One of the page's own words that this view needs, by its id in the sheets. The one text that can hold a blank in braces: the
+         * @description One of the page's own words that this view needs, by its id in the sheets. A heading is `heading/<id>`, since
+         *     other words share its id, and the plural of an item is `many/<id>`. The one text that can hold a blank in braces: the
          *     page fills it from what is beside it in the view.
          */
         Word: {
