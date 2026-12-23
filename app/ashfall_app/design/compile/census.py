@@ -12,6 +12,7 @@ CARRIED = {
     "states": "id kind values start rule[].when rule[].value fixed odd hushes nightly.when nightly.stones on_board mark_of goes_out[].when goes_out[].rates",
     "thresholds": "state measures of set level ends",
     "needs": "need fill.rate fill.card fill.amount fill.times[].when fill.times[].by slows.state slows.when slows.hands",
+    "carried": "keeps id to amount back leaves until",
     "beats": "id when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
              "takes[].when takes[].what takes[].each takes[].amount takes[].leaves says repeats at_once waits_for "
              "reopens[].when reopens[].card clears[].when clears[].scene clears[].states bill_from",
