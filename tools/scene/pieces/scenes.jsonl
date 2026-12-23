@@ -10,7 +10,7 @@
 {"record": "after-the-ending/small_house_upper", "foot": [95, 557], "day": "lane", "night": "lane", "fit": "near", "wants": "the window lit and dark"}
 {"record": "after-the-ending/small_house_middle", "foot": [95, 623], "day": "lane", "night": "lane", "fit": "near", "wants": "the window lit and dark"}
 {"record": "i-0/cleared_ground", "piece": "opened_ground", "foot": [271, 265], "layer": "ground", "day": "bare", "night": "bare", "fit": "best", "wants": null}
-{"record": "i-0/warm_stone", "layer": "ground", "day": "stone", "night": "stone", "fit": "best", "wants": null}
+{"record": "i-0/set_stone", "layer": "ground", "day": "stone", "night": "stone", "fit": "best", "wants": null}
 {"record": "i-0/camp_fire", "piece": "opened_fire", "foot": [272, 261], "burns": [{"state": "lit", "flames": "flames"}], "day": [{"when": "done:strike_fire", "state": "lit"}, {"when": "always", "state": "laid"}], "night": [{"when": "done:strike_fire", "state": "lit"}, {"when": "always", "state": "laid"}], "fit": "near", "wants": "burning as a loop, and its light on the ground"}
 {"record": "i-0/fireback", "piece": "opened_fireback", "foot": [274, 190], "day": "stones", "night": "stones", "fit": "best", "wants": null}
 {"record": "i-0/lean_to", "piece": "opened_lean_to", "foot": [38, 246], "day": "built", "night": "built", "fit": "best", "wants": null}
