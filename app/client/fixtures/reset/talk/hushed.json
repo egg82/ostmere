@@ -39,7 +39,8 @@
       "id": "l1",
       "words": "The mill door"
      }
-    ]
+    ],
+    "home_part": "waiting"
    }
   ],
   "scene": null,
@@ -479,6 +480,7 @@
     "active": "m1",
     "running": "m1",
     "rules": [],
+    "passed": [],
     "full": []
    }
   ],

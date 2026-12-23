@@ -33,7 +33,8 @@
     "face": null,
     "struck": false,
     "tap": null,
-    "links": []
+    "links": [],
+    "home_part": "opener"
    },
    {
     "line": "xh2",
@@ -50,7 +51,8 @@
       "id": "q3",
       "words": "something to ask you"
      }
-    ]
+    ],
+    "home_part": "waiting"
    }
   ],
   "scene": null,
@@ -550,6 +552,7 @@
     "active": "m1",
     "running": "m1",
     "rules": [],
+    "passed": [],
     "full": []
    }
   ],

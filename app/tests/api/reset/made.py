@@ -10,7 +10,7 @@ from ashfall_app.api.game.base import Motion, Thing, Wire
 from ashfall_app.api.game.view import View, Word
 from ashfall_app.game.actions import OrderList, Why
 from ashfall_app.game.drawn import Light, Plays
-from ashfall_app.game.told import BookPart, LinkTo, Voice
+from ashfall_app.game.told import BookPart, HomePart, LinkTo, Voice
 from ashfall_app.game.work import CardChange, CardGroup, CardTap, Matters, ScreenKind
 from tests.api.reset.made_party import PARTIES
 from tests.api.reset import made_head as head, made_talk as talk
@@ -244,10 +244,10 @@ def preview(bar: d.DayBar, wasted: int) -> r.Preview:
 
 def home_after_60_days() -> r.Shown:
     return view(
-        home=[line(1, "The gate's been painted. So has the gatekeeper's dog, a little."),
-              line(2, "They finished the long fence while you were out."),
-              line(3, "Orla has something to ask you.", links=[link(LinkTo.QUESTION, Thing(id="q3", name="q"), "something to ask you")]),
-              line(4, "The damp got into twelve sheets of blotting paper.")],
+        home=[talk.home(HomePart.OPENER, 1, "The gate's been painted. So has the gatekeeper's dog, a little."),
+              talk.home(HomePart.FINISHED, 2, "They finished the long fence while you were out."),
+              talk.home(HomePart.WAITING, 3, "Orla has something to ask you.", [link(LinkTo.QUESTION, Thing(id="q3", name="q"), "something to ask you")]),
+              talk.home(HomePart.LOST, 4, "The damp got into twelve sheets of blotting paper.")],
         scene=w.Scene(scene_id="b3", lines=[line(5, LONG, Voice.PERSON, BERTRAND)], picture=picture("gate", Light.MORNING, 3), moved=[]),
         questions=questions().view.questions[2:], ended=[
             w.Ended(card="c21", name="Hang the shutters", result=Thing(id="o2", name="One shutter short"), hurts=[

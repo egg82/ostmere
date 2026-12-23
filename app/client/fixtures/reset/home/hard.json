@@ -43,7 +43,8 @@
     "face": null,
     "struck": false,
     "tap": null,
-    "links": []
+    "links": [],
+    "home_part": "opener"
    },
    {
     "line": "xh2",
@@ -54,7 +55,8 @@
     "face": null,
     "struck": false,
     "tap": null,
-    "links": []
+    "links": [],
+    "home_part": "finished"
    },
    {
     "line": "xh3",
@@ -65,18 +67,8 @@
     "face": null,
     "struck": false,
     "tap": null,
-    "links": []
-   },
-   {
-    "line": "xh4",
-    "text": "The damp got into twelve sheets of blotting paper. The back shed has no door.",
-    "voice": "telling",
-    "person": null,
-    "name": null,
-    "face": null,
-    "struck": false,
-    "tap": null,
-    "links": []
+    "links": [],
+    "home_part": "finished"
    },
    {
     "line": "xh5",
@@ -93,7 +85,8 @@
       "id": "q3",
       "words": "something to ask you"
      }
-    ]
+    ],
+    "home_part": "waiting"
    },
    {
     "line": "xh6",
@@ -110,7 +103,8 @@
       "id": "q2",
       "words": "What colour, then?"
      }
-    ]
+    ],
+    "home_part": "waiting"
    },
    {
     "line": "xh7",
@@ -127,7 +121,8 @@
       "id": "c01",
       "words": "The south shed"
      }
-    ]
+    ],
+    "home_part": "waiting"
    },
    {
     "line": "xh8",
@@ -149,7 +144,8 @@
       "id": "c14",
       "words": "the shed"
      }
-    ]
+    ],
+    "home_part": "waiting"
    },
    {
     "line": "xh9",
@@ -166,7 +162,20 @@
       "id": "s04",
       "words": "marbles"
      }
-    ]
+    ],
+    "home_part": "waiting"
+   },
+   {
+    "line": "xh4",
+    "text": "The damp got into twelve sheets of blotting paper. The back shed has no door.",
+    "voice": "telling",
+    "person": null,
+    "name": null,
+    "face": null,
+    "struck": false,
+    "tap": null,
+    "links": [],
+    "home_part": "lost"
    }
   ],
   "scene": {
@@ -2580,6 +2589,7 @@
     "active": "m1",
     "running": "m1",
     "rules": [],
+    "passed": [],
     "full": [
      {
       "card": "c04",

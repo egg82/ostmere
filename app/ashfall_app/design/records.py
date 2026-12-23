@@ -109,6 +109,19 @@ class Slot(Enum):
     RETURN = "return"
 
 
+class HomePart(Enum):
+    """The parts of the coming-home scene (SC54), in the order they are shown."""
+
+    OPENER = "opener"
+    FINISHED = "finished"
+    WAITING = "waiting"
+    LOST = "lost"
+
+
+HOME_SEQ = {HomePart.OPENER: Fraction(1), HomePart.FINISHED: Fraction(2), HomePart.WAITING: Fraction(3)}
+"""The `seq` of each part that the sheets write. They write none that is LOST."""
+
+
 @dataclass(frozen=True)
 class Blank:
     """How one `{blank}` is filled. The sheets' example isn't compiled, so it can't reach a player (EN73)."""
