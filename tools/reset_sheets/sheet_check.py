@@ -31,7 +31,7 @@ class Names:
         beats, offers, cards = ({r["id"] for r in sheet[k]} for k in ("beats", "offers", "play"))
         waiting = {b["id"] for b in sheet["beats"] if not b["lands"].startswith("card:")}
         for kind, ids in (("seen", beats), ("waits", waiting), ("open", offers), ("stage", cards), ("done", cards), ("sent", cards), ("party", cards),
-                          ("days", beats | offers | cards), ("visited", beats | offers | cards | {"start"})):
+                          ("days", beats | offers | cards), ("visited", beats | offers | cards | {"start"}), ("sign", beats)):
             self.by[kind] |= ids
         self.plays |= beats | {f"built:{c}" for c in cards}
         self.plays |= {f"{o['id']}={a['id']}" for o in sheet["offers"] for a in [*o["answers"], {"id": "left"}]}

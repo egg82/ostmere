@@ -198,6 +198,8 @@ class Run:
         if kind in ("days", "visited"):
             day, count = self.at.get(name, (None, 0))
             return None if day is None else int(self.day - day) if kind == "days" else len(self.visited) - count
+        if kind == "sign":
+            return self.since_sign(name)
         if kind == "open":
             return name in self.asked
         if kind in ("sent", "party"):
@@ -205,6 +207,14 @@ class Run:
             return sent if kind == "sent" else len(sent)
         stage = self.stages.get(name, 0)
         return {"stage": stage, "done": 0 < self.full.get(name, 0) <= stage}[kind]
+
+    def since_sign(self, scene: str) -> int | None:
+        """Days since a season's sign, no further than the day after the last one the player looked in on before today (EN63)."""
+        if scene not in self.at:
+            return None
+        told, today = self.at[scene][0], int(self.day)
+        looked_in = max((day for day in self.visited if day < today), default=int(told))
+        return min(int(self.day - told), looked_in + 1 - int(told))
 
     def derived(self, kind: str, name: str) -> Value:
         """What a rule gives now, or whether a scene is waiting."""
