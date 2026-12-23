@@ -111,7 +111,7 @@ def test_a_rule_can_tap_only_a_card_of_the_opening(opening: bool) -> None:
     if opening:
         assert isinstance(got, Done) and decode(encode(got.save)).economy.days[PLAYER].rules == (rule,)
     else:
-        assert got == Refusal(Why.GONE)
+        assert got == Refusal(Why.NOT_OPENING)
 
 
 @pytest.fixture(scope="session")
