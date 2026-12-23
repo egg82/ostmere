@@ -245,11 +245,12 @@ export class MixPage implements Screen {
   }
 
   /** Each mix by its name, and what sets it apart: that it can't run, isn't saved, or runs now by a rule. */
-  private mixes({ view, day }: Editing): { id: string; text: string }[] {
+  private mixes({ view, day, mix }: Editing): { id: string; text: string }[] {
     const { ctx } = this;
     const says = (m: Wire["Mix"]): string[] => [
       m.name, ...(m.retired ? [ctx.word("retired")] : []), ...(this.drafts.has(m.mix) ? [ctx.word("draft")] : []),
       ...(m.mix === day.running && day.running !== day.active ? [ctx.word("now")] : [])];
+    if (view.mixes.length === 0) return [{ id: mix.mix, text: ctx.word("new_mix") }];
     return view.mixes.map((m) => ({ id: m.mix, text: says(m).join(" \u00b7 ") }));
   }
 }

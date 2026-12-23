@@ -12,16 +12,17 @@ export interface Lasts { text: string; shape: "full" | "empty" | "falling" | "ri
 const cut = (rate: number, places: number): number => Math.sign(rate) * Math.round(Math.abs(perHour(rate)) * 10 ** places);
 
 /** The fewest decimals at which the list, as it is written, adds up to the rate as it is written, and nothing that moves
- * reads as nought. Three always do: a rate is whole thousandths of an item an hour. */
-function decimals(store: Store): number {
+ * reads as nought. Three always do: a rate is whole thousandths of an item an hour. `then` is what the rate would be. */
+function decimals(store: Store, then: number): number {
   const rates = store.sources.map((s) => s.rate), whole = store.now?.rate ?? 0;
-  const holds = (d: number): boolean => rates.reduce((sum, r) => sum + cut(r, d), 0) === cut(whole, d) && [whole, ...rates].every((r) => r === 0 || cut(r, d) !== 0);
+  const holds = (d: number): boolean => rates.reduce((sum, r) => sum + cut(r, d), 0) === cut(whole, d)
+    && [whole, then, ...rates].every((r) => r === 0 || cut(r, d) !== 0) && (then === whole || cut(then, d) !== cut(whole, d));
   return [1, 2].find(holds) ?? 3;
 }
 
 /** Writes any of this store's rates, with its sign, all to the same place. */
-export function rateWriter(store: Store): (rate: number) => string {
-  const d = decimals(store);
+export function rateWriter(store: Store, then = store.now?.rate ?? 0): (rate: number) => string {
+  const d = decimals(store, then);
   return (rate) => {
     const n = cut(rate, d);
     return `${n > 0 ? "+" : n < 0 ? "\u2212" : ""}${Math.abs(n) / 10 ** d}`;

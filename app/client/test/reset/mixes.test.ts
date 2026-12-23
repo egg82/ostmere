@@ -4,7 +4,9 @@ import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import { Drafts, edited, fresh, stepped, undone } from "../../src/reset/mixes/drafts";
 import { Editing } from "../../src/reset/mixes/editing";
+import { storeLines } from "../../src/reset/mixes/facts";
 import { alike, holds, idleOf, joined, kept, nudged, typed, withShare, type Part } from "../../src/reset/mixes/shares";
+import type { ScreenContext } from "../../src/reset/shell/screen";
 import { FakeEvent, type FakeEl } from "../fake-dom";
 import { page, payload, wait, type Page } from "./page";
 
@@ -139,6 +141,21 @@ assert.deepEqual(all(p, ".mix-tile").map((t) => t.dataset["part"]), ["card:c05"]
 assert.ok(button(p, "\u2039\u00a0\u00a0Cards that make rope"));
 press(all(p, ".effect-goal")[1]!);
 assert.equal(all(p, ".mix-tile").length, 24);
+
+// with no mix yet the picker says that this is a new one
+const none = payload<Wire["Shown"]>("quiet");
+none.view.mixes = [];
+p = await opened(["quiet"], (server) => { server.open = () => Promise.resolve(none); });
+assert.deepEqual(all(p, ".head-pick")[1]!.querySelectorAll("option").map((o) => o.textContent), ["New mix"]);
+
+// a slow rate is never written as nought, and an edit that changes one never reads as no change
+const slow = payload<Wire["Shown"]>("quiet").view;
+const base = slow.stores.find((s) => s.now)!;
+slow.stores = [{ ...base, sources: [{ ...base.sources[0]!, rate: 40 }], now: { ...base.now!, rate: 40 } }];
+const ctx = { word: (id: string) => id, now: () => slow.at } as unknown as ScreenContext;
+assert.equal(storeLines(ctx, slow, null)[0]!.now, "+0.04");
+const faster = { landings: [], stores_after: [{ store: base.store, rate: 43, fills_at: null, empties_at: null }] } as unknown as Wire["Preview"];
+assert.deepEqual([storeLines(ctx, slow, faster)[0]!.now, storeLines(ctx, slow, faster)[0]!.after], ["+0.04", "+0.043"]);
 
 // adding: the first share is an equal slice, out of the idle time and then from the others in proportion
 const card = (id: string): { kind: "card"; id: string } => ({ kind: "card", id });
