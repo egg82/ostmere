@@ -252,18 +252,54 @@
 {"record": "iv-7/boots_row", "day": "row", "night": "row", "fit": "best", "wants": null}
 {"record": "iv-7/keepers_seated", "day": "sitting", "night": "sitting", "fit": "near", "wants": "two keepers facing north"}
 {"record": "iv-7/seat_stone", "day": "seat", "night": "seat", "fit": "best", "wants": null}
+{"record": "v-1/lamp_board", "day": "pegs", "night": "pegs", "fit": "near", "wants": "a small peg for each walker, and a lamp under the board at night"}
 {"record": "v-1/two_sticks", "day": "sticks", "night": null, "fit": "best", "wants": null}
 {"record": "v-1/packs_row", "day": "packs", "night": "packs", "fit": "best", "wants": null}
+{"record": "v-1/hare", "day": "leap", "night": "leap", "fit": "best", "wants": null}
+{"record": "v-1/seed_bags", "day": null, "night": "small", "fit": "near", "wants": "the empty basket by the pot by day, and cloth bags on the beds"}
+{"record": "v-1/coats_row", "day": "hooks", "night": "hooks", "fit": "near", "wants": "a new coat on a hook for each one sewn"}
 {"record": "v-1/tan_tub", "day": "tub", "night": "tub", "fit": "near", "wants": "the tub covered at night"}
 {"record": "v-1/spirit_lamps", "day": "lamp", "night": "lamp", "fit": "near", "wants": "the blue light at night"}
+{"record": "v-1/bed_cart", "day": "roofed", "night": "roofed", "fit": "near", "wants": "the bed inside, and the door shut at night"}
+{"record": "v-1/bed_cart_up", "day": "roofed", "night": "roofed", "fit": "near", "wants": "the bed inside, and the door shut at night"}
+{"record": "v-1/bed_cart_half", "day": "roofed", "night": "roofed", "fit": "near", "wants": "the bed with half a load round it, and the door shut at night"}
 {"record": "v-1/door_bench", "day": "bench", "night": "bench", "fit": "best", "wants": null}
+{"record": "v-1/grey_glow", "day": "day", "night": "night", "fit": "best", "wants": null}
+{"record": "v-1/grey_horse", "day": "mid_step", "night": "mid_step", "fit": "near", "wants": "the heap of ash behind the horse"}
+{"record": "v-1/scarp_goats", "day": "standing", "night": "standing", "fit": "near", "wants": "a row of goats, dark against the sky at night"}
+{"record": "v-1/cairn_hut", "day": "lane", "night": "lane", "fit": "best", "wants": null}
+{"record": "v-2/wed_cask", "day": "cask", "night": "cask", "fit": "best", "wants": null}
+{"record": "v-2/sent_casks", "day": "cask", "night": "cask", "fit": "near", "wants": "two casks side by side"}
 {"record": "v-2/gate_slide", "day": "strip", "night": "strip", "fit": "best", "wants": null}
+{"record": "v-2/footing_1", "day": "one", "night": "one", "fit": "near", "wants": "the stone set flat in the ground"}
+{"record": "v-2/footing_2", "day": "one", "night": "one", "fit": "near", "wants": "the stone set flat in the ground"}
+{"record": "v-2/footing_3", "day": "one", "night": "one", "fit": "near", "wants": "the stone set flat in the ground"}
+{"record": "v-2/footing_4", "day": "one", "night": "one", "fit": "near", "wants": "the stone set flat in the ground"}
+{"record": "v-2/edward_cord_floor", "day": "coiled", "night": "coiled", "fit": "best", "wants": null}
+{"record": "v-2/nest_own_hut", "day": "fresh", "night": "fresh", "fit": "best", "wants": null}
+{"record": "v-2/herd_ewe_lamp", "day": null, "night": "broken_horn", "fit": "near", "wants": "prints round the lamp by day"}
+{"record": "v-2/tahr_far", "day": "very_small", "night": null, "fit": "near", "wants": "a string of several, one behind another"}
+{"record": "v-2/cauk_heap", "day": [{"when": "stage:loose_cauk>=6", "state": "heap"}, {"when": "always", "state": "small_heap"}], "night": [{"when": "stage:loose_cauk>=6", "state": "heap"}, {"when": "always", "state": "small_heap"}], "fit": "best", "wants": null}
+{"record": "v-2/cairn_north", "day": "blanket", "night": "blanket", "fit": "best", "wants": null}
+{"record": "v-3/lamp_house_walls", "day": [{"when": "walls_up>=4", "state": "stage_3"}, {"when": "walls_up>=2", "state": "stage_2"}, {"when": "always", "state": "stage_1"}], "night": [{"when": "walls_up>=4", "state": "stage_3"}, {"when": "walls_up>=2", "state": "stage_2"}, {"when": "always", "state": "stage_1"}], "fit": "best", "wants": null}
+{"record": "v-3/lamp_house", "day": "small_dark", "night": [{"when": "seen:B48", "state": "small_lit"}, {"when": "always", "state": "small_dark"}], "fit": "best", "wants": null}
+{"record": "v-3/great_shell", "day": "ash_hill", "night": null, "fit": "best", "wants": null}
+{"record": "v-3/great_shell_open", "day": "broken", "night": "broken", "fit": "near", "wants": "the near side lit from the window at night"}
+{"record": "v-3/great_shell_piece", "day": "one", "night": "one", "fit": "best", "wants": null}
 {"record": "v-3/small_town_chips", "day": "town", "night": "town", "fit": "best", "wants": null}
 {"record": "v-3/small_house_gate", "day": "stone", "night": "stone", "fit": "best", "wants": null}
 {"record": "v-3/small_house_fire", "day": "stone", "night": "stone", "fit": "near", "wants": "the thread on the stone"}
 {"record": "v-3/small_house_sorrel", "day": "stone", "night": "stone", "fit": "best", "wants": null}
 {"record": "v-3/small_house_ridge", "day": "stone", "night": "stone", "fit": "best", "wants": null}
 {"record": "v-3/small_house_cart", "day": "stone", "night": "stone", "fit": "near", "wants": "the boot with pebbles round the stone"}
+{"record": "v-3/tub_sacking", "day": "sacked", "night": "sacked", "fit": "best", "wants": null}
+{"record": "v-3/lamps_out_far", "day": "unlit", "night": "unlit", "fit": "near", "wants": "three dark lamps in a line"}
+{"record": "v-3/lamps_out_two", "day": "unlit", "night": "unlit", "fit": "near", "wants": "two dark lamps in a line"}
+{"record": "v-3/lamps_out_all", "day": "unlit", "night": "unlit", "fit": "near", "wants": "twelve dark lamps along the road"}
+{"record": "v-3/ounce_tracks", "day": "ounce", "night": "ounce", "fit": "near", "wants": "the tracks going round the foot of the lamps"}
+{"record": "v-3/chalk_goat", "day": "chalk", "night": "chalk", "fit": "best", "wants": null}
+{"record": "v-3/lamp_goat", "day": "whittled", "night": "whittled", "fit": "near", "wants": "the folded label under it, and its shadow on the lamp glass at night"}
+{"record": "v-3/board_gap", "day": "pegs", "night": "pegs", "fit": "near", "wants": "one clear gap in the row of pegs"}
 {"record": "v-4/house_window", "day": null, "night": "night", "fit": "best", "wants": null}
 {"record": "v-4/shell_parcel", "day": "parcel", "night": "parcel", "fit": "best", "wants": null}
 {"record": "v-5/watson_pail", "day": "pail", "night": "pail", "fit": "best", "wants": null}
