@@ -1,0 +1,125 @@
+"""The pictures of a view: the town, a scene, a place and the map, with who stands where and what is heard. The records' conditions
+are already read, so only what is drawn or heard now is here. Positions are pixels of the picture, from its top left."""
+from dataclasses import dataclass
+from enum import Enum
+
+from ..design.ids import CrewId, PersonId, PlaceId
+
+
+class Light(Enum):
+    NIGHT = "night"
+    MORNING = "morning"
+    DAY = "day"
+    DUSK = "dusk"
+
+
+@dataclass(frozen=True)
+class PieceView:
+    """One drawing. The day's or the night's is already picked, and a build's is the stage it is at (SC57, SC58)."""
+
+    piece: str
+    x: int
+    y: int
+    """Its foot: a piece further down is drawn over one further up."""
+
+
+@dataclass(frozen=True)
+class FigureView:
+    """Somebody in the picture, at a spot with room for them (SC59)."""
+
+    person: PersonId
+    sprite: str
+    pose: str
+    x: int
+    y: int
+
+
+@dataclass(frozen=True)
+class FocusView:
+    x: int
+    y: int
+
+
+@dataclass(frozen=True)
+class Picture:
+    picture: str
+    shows: str
+    """What it shows, in words, for a screen reader."""
+    width: int
+    height: int
+    light: Light
+    pieces: tuple[PieceView, ...]
+    figures: tuple[FigureView, ...]
+    focus: FocusView | None
+    """Where something is happening. None: nowhere in particular (SC61)."""
+
+
+@dataclass(frozen=True)
+class PersonView:
+    """Somebody the player has met (SC60, SC72)."""
+
+    person: PersonId
+    face: str | None
+    crew: CrewId | None
+    place: PlaceId | None
+    """Where they are now. None: away from every place with a page."""
+    doing: str
+    kept: str | None
+    """Why they can't be sent, in words. None: they can."""
+
+
+@dataclass(frozen=True)
+class PlaceView:
+    """A place with a page of its own (SC32). Its cards, stores, people and changeable answers are those that name it."""
+
+    place: PlaceId
+    new: bool
+    picture: Picture | None
+    reached: str | None
+    """The line that reaches it, in words."""
+    counts: tuple[str, ...]
+    became: str | None
+    """One line, once it is finished (SC33)."""
+
+
+@dataclass(frozen=True)
+class MarkView:
+    """A place on the map that can be tapped."""
+
+    place: PlaceId
+    x: int
+    y: int
+
+
+@dataclass(frozen=True)
+class SheetView:
+    """One sheet of the map that has opened (SC34)."""
+
+    sheet: str
+    title: str
+    new: bool
+    picture: Picture
+    marks: tuple[MarkView, ...]
+
+
+class Plays(Enum):
+    ONCE = "once"
+    BED = "bed"
+    MUSIC = "music"
+    SILENCE = "silence"
+
+
+@dataclass(frozen=True)
+class SoundView:
+    """A sound whose condition holds. A stop has already taken out the beds it ends, and `same_as` is already followed (SC62)."""
+
+    sound: str
+    plays: Plays
+    pieces: tuple[str, ...]
+    """Recordings. Several are taken in turn for MUSIC and are parts of one sound otherwise. Empty: it plays as silence."""
+    place: PlaceId | None
+    """The page it is heard on. None: everywhere."""
+    keeps: tuple[str, ...]
+    """The sounds a SILENCE leaves playing."""
+    caption: str | None
+    """What it tells, when nothing else on screen does (SC64)."""
