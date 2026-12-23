@@ -80,6 +80,11 @@ def _seen(picture: Record, names: Names) -> Iterator[str]:
     """Its views, the largest first, and when there is ash on it."""
     if "ash" in picture:
         yield from names.wrong(picture["ash"])
+    if "ash_over" in picture:
+        if "ash" not in picture:
+            yield "ash over a part of it, and no word on when"
+        wide, high = (int(n) for n in picture["size"].split(" x "))
+        yield from (f"no part of it is {box}" for box in picture["ash_over"] if not (0 <= box[0] < box[2] <= wide and 0 <= box[1] < box[3] <= high))
     views: list[Record] = picture.get("views") or []
     for view in views:
         yield from names.wrong(view["when"])

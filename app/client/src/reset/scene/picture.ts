@@ -60,7 +60,7 @@ export class Pictured {
     this.node.dataset.light = picture.light;
     this.drawn.setAttribute("aria-label", light === null ? picture.shows : `${picture.shows}, ${light}`);
     for (const part of [this.drawn, this.ash.node, this.burning, this.lit]) Object.assign(part.style, { width: `${picture.width}px`, height: `${picture.height}px` });
-    this.ash.show(picture.ash, this.art.drawing("ash"));
+    this.ash.show(picture.ash, picture.ash_amount, this.art.drawing("ash"));
     this.drawn.style.filter = this.ash.node.style.filter = filterFor(picture.light);
     const still = this.loops.still();
     const stood = ordered([

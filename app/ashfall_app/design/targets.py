@@ -28,6 +28,13 @@ def exact(amount: object) -> Fraction:
     return Fraction(repr(amount) if isinstance(amount, float) else amount)
 
 
+def whole(amount: object) -> int:
+    found = exact(amount)
+    if found.denominator != 1:
+        raise ValueError(f"not a whole number: {amount!r}")
+    return int(found)
+
+
 @dataclass(frozen=True)
 class Reach:
     """What one word came to. `when` holds conditions as the sheets write them, any of which may hold."""

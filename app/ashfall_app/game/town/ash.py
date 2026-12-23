@@ -1,18 +1,32 @@
-"""Where there is ash in the air of a picture (ruling 526): over all that shows of it, while its `ash` holds."""
-from ...design.conditions import Facts
-from ...design.records import Screen
+"""The ash in the air of a picture (rulings 526, 542): over the parts of it that are out of doors, while its `ash` holds, and as much as
+the season says."""
+from collections.abc import Iterable
+
+from ...design.conditions import Fact, Facts
+from ...design.records import Screen, StateDef
+from ...design.sides import listed
 from ..drawn import BoxView
 from .pieces import is_condition
 
-PARTLY = {
-    "lift_head": (BoxView(0, 0, 262, 288), BoxView(262, 0, 480, 34), BoxView(262, 160, 480, 288)),
-    "gatehouse": (BoxView(0, 0, 226, 60), BoxView(0, 180, 226, 288), BoxView(226, 0, 480, 24), BoxView(226, 236, 480, 288)),
-}
-"""What is out of doors in the pictures that have a room in them, as their grounds are drawn. No field of pictures.jsonl says it."""
+OPENING = 1
+"""What falls in the opening, by which the rest is counted."""
 
 
-def ash_over(record: Screen, facts: Facts, size: tuple[int, int]) -> tuple[BoxView, ...]:
+def ash_in(record: Screen, facts: Facts, size: tuple[int, int], states: Iterable[StateDef]) -> tuple[tuple[BoxView, ...], int]:
+    """Where it is, and how much."""
     when = record.fields.get("ash")
-    if not is_condition(when) or not facts.holds(when):
-        return ()
-    return PARTLY.get(record.id, (BoxView(0, 0, *size),))
+    amount = _amount(facts, states) if is_condition(when) and facts.holds(when) else 0
+    if amount == 0:
+        return (), 0
+    return tuple(_box(b) for b in listed(record.fields.get("ash_over"))) or (BoxView(0, 0, *size),), amount
+
+
+def _amount(facts: Facts, states: Iterable[StateDef]) -> int:
+    said = next((s for s in states if s.ash), None)
+    now = facts.value((Fact.STATE, said.id)) if said else None
+    return said.ash.get(now, OPENING) if said and isinstance(now, str) else OPENING
+
+
+def _box(value: object) -> BoxView:
+    left, top, right, bottom = (int(str(n)) for n in listed(value))
+    return BoxView(left, top, right, bottom)

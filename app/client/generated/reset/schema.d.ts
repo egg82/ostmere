@@ -1183,6 +1183,11 @@ export interface components {
              * @description The parts with ash in the air: the drawing `ash`, repeated from the picture's top left corner. Empty: none.
              */
             ash: components["schemas"]["Box"][];
+            /**
+             * Ash Amount
+             * @description How many times what falls in the opening. 0 where there is none.
+             */
+            ash_amount: number;
         };
         /**
          * Piece

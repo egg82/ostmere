@@ -63,6 +63,8 @@ class Picture(Wire):
     """Where something is happening, for a screen that can't show it all. Null: nowhere in particular."""
     ash: list[Box]
     """The parts with ash in the air: the drawing `ash`, repeated from the picture's top left corner. Empty: none."""
+    ash_amount: int
+    """How many times what falls in the opening. 0 where there is none."""
 
 
 class Person(Wire):

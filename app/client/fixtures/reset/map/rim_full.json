@@ -714,7 +714,8 @@
      "x1": 960,
      "y1": 832
     }
-   ]
+   ],
+   "ash_amount": 1
   },
   "people": [
    {
@@ -1323,7 +1324,8 @@
        "x1": 960,
        "y1": 832
       }
-     ]
+     ],
+     "ash_amount": 1
     },
     "reached": null,
     "counts": [],
@@ -1454,7 +1456,8 @@
        "x1": 960,
        "y1": 832
       }
-     ]
+     ],
+     "ash_amount": 1
     },
     "reached": null,
     "counts": [],
@@ -1585,7 +1588,8 @@
        "x1": 960,
        "y1": 832
       }
-     ]
+     ],
+     "ash_amount": 1
     },
     "reached": null,
     "counts": [],
@@ -1716,7 +1720,8 @@
        "x1": 960,
        "y1": 832
       }
-     ]
+     ],
+     "ash_amount": 1
     },
     "reached": null,
     "counts": [],
@@ -1847,7 +1852,8 @@
        "x1": 960,
        "y1": 832
       }
-     ]
+     ],
+     "ash_amount": 1
     },
     "reached": null,
     "counts": [],
@@ -1978,7 +1984,8 @@
        "x1": 960,
        "y1": 832
       }
-     ]
+     ],
+     "ash_amount": 1
     },
     "reached": null,
     "counts": [],
@@ -2009,7 +2016,8 @@
      ],
      "figures": [],
      "focus": null,
-     "ash": []
+     "ash": [],
+     "ash_amount": 0
     },
     "marks": [
      {

@@ -1,4 +1,4 @@
-{"id": "season", "kind": "choice", "values": ["still", "drift", "clear"], "start": "still", "about": "The season now. Only a beat turns it."}
+{"id": "season", "kind": "choice", "values": ["still", "drift", "clear"], "start": "still", "about": "The season now. Only a beat turns it.", "ash": {"still": 1, "drift": 3, "clear": 0}}
 {"id": "martin_is", "kind": "choice", "values": ["unmet", "edge", "town", "post", "road", "hurt", "dead"], "start": "unmet", "about": "Where Martin is. edge: he has asked and hasn't been settled. town: he lives and works in the camp."}
 {"id": "o_stay", "kind": "choice", "values": ["room", "bay", "no", "left"], "about": "The first answer to Martin. It never changes after that.", "read_later": ["i-2", "iii-2", "the-close"]}
 {"id": "martin_sleeps", "kind": "choice", "values": ["fire", "bay", "far", "outside"], "about": "Where Martin sleeps now. Lines about tonight read this one, and lines about his first night read o_stay."}
