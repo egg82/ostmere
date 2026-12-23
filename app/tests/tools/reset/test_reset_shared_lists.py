@@ -61,3 +61,12 @@ def test_a_page_word_that_is_there_twice_is_found() -> None:
     assert list(fields.twice(ui)) == []
     again = next(w for w in ui if w["kind"] == "heading")
     assert list(fields.twice([*ui, {**again, "kind": "state"}])) == [f"ui-words: {again['id']} is there more than once, as heading, state"]
+
+
+def test_a_person_left_as_before_with_nothing_before_is_found() -> None:
+    sheets = copy.deepcopy(SHEETS)
+    first: Record = next(p for p in reversed(sheets[0]["people"]) if p["day"])
+    for person in sheets[0]["people"]:
+        if person["person"] == first["person"] and person["day"]:
+            person["day"]["before"] = {"spot": "day"}
+    assert any(f"{first['person']}: no earlier day to read its spot from" in found for found in fields.problems(sheets, ROOT))

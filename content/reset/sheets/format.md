@@ -314,7 +314,9 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - `place` on a beat, an offer and a card is the page it belongs to. `backdrop` on a beat is the picture it plays in, and `picture` still says in words what is there.
 - `spot`, in a person's `day` and `night` and on a scene record, is where they stand. It may be a list of `{"when", "spot"}`, first match first.
   `during` on a spot is a note for whoever draws the picture, and no condition: a spot can always be used, and a person's or a scene record's own `when` says who or what is there.
-  `follows` means with whatever the words name, `work` means at the running card's spot, and `none` means nobody is drawn. A row fills in the order of
+  `before` on a `day` or a `night` is for what stays as it was: `{"spot": "night", "pose": "day"}`, either or both, says which side to read it from in the next of that person's records down whose `when` holds.
+  The rest of the same file comes first, then the stretches before, as when a record falls back. If that one has `before` too, look on down. Its words (`at`, `pose`) are then only for a reader. If none holds, or it has no such side, they aren't drawn.
+  A `pose` that names several is drawn as the first of them. `follows` means with whatever the words name, `work` means at the running card's spot, and `none` means nobody is drawn. A row fills in the order of
   `people.jsonl`, whoever is in the scene first, and when a picture's places are gone the rest aren't drawn. With no `day` or `night`, somebody isn't there.
 - `acts`, on a rate and on each entry of `pays`: `on` (what kind of thing), `of` (which one), `op` (`add`, `take`, `times`, `divide`, `set`), `per`, and `scope` where it
   isn't the whole town. `for` is what `"per": "each"` counts: a state or a thing there are so many of now, which multiplies it, or a card, a beat or a raid, and then it acts once each time that happens. A walker is each one who went on that card, the player included.
