@@ -40,7 +40,7 @@ def party(save: Save, catalogue: Catalogue, card_id: CardId, people: tuple[Perso
     others = tuple((p, why or _with(d.at.town, card, now, p)) for p in could_go(card.doer) if p not in now.people and ((why := cant.get(p)) is None or why.why is not Why.GONE))
     return Party(
         people=tuple(p for p in now.people if p not in away), odds=_odds(d.at.town, card, now.people), others=others, refusal=got.refusal, out=_out(got.town, card, got.trip), cold=(), coats=(),
-        food=on_top.get(MEALS, 0), fuel=tuple((s, n) for s, n in on_top.items() if s != MEALS), hurts=_hurts(d.at.town, now), names=_names(d, got, others, away))
+        food=on_top.get(MEALS, 0), fuel=tuple((s, n) for s, n in on_top.items() if s != MEALS), hurts=_hurts(d.at.town, now), names=_names(d, got, card, others, away))
 
 
 def _odds(town: Town, card: Card, people: tuple[PersonId, ...]) -> Odds | None:
@@ -76,11 +76,12 @@ def _out(town: Town, card: Card, trip: Trip) -> int | None:
     return seconds
 
 
-def _names(d: Desk, got: Picked, others: tuple[tuple[PersonId, Refusal | Odds | None], ...], unknown: set[PersonId]) -> Mapping[tuple[Named, str], str]:
+def _names(d: Desk, got: Picked, card: Card, others: tuple[tuple[PersonId, Refusal | Odds | None], ...], unknown: set[PersonId]) -> Mapping[tuple[Named, str], str]:
     """`unknown` are those picked whom the player hasn't met. They are counted and not named."""
     people = (*(p for p in got.now.people if p not in unknown), *(p for p, _ in others))
     out = {(Named.PERSON, str(p)): called(d, p, d.facts) for p in people}
     out |= {(Named.STORE, str(s)): d.words.own.get(f"item:{s}", "") for s in got.takes}
+    out |= {(Named.OUTCOME, o.id): d.words.own.get(f"outcome:{card.id}={o.id}", d.words.own.get(f"outcome:{o.id}", o.id)) for o in card.outcomes}   # with no word of its own, the sheets' id is the word (format.md)
     short_of = len(unknown) or got.now.least - len(got.now.people)
     out |= kept_words(d, (*(why for _, why in others if isinstance(why, Refusal)), *((got.refusal,) if got.refusal else ())), short_of)
     return {key: word for key, word in out.items() if word}
