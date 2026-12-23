@@ -4,7 +4,7 @@ import json
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Any, cast
+from typing import Any
 
 from ..engine.core.ids import CardId, SkillId, StoreId
 from .effects import (BillTarget, CardTarget, ConsumerTarget, CrewTarget, Event, Flow, Measured, PersonTarget, PlaceTarget,
@@ -122,7 +122,8 @@ def top_of(row: Record) -> Top | None:
 
 
 def names(row: Record, key: str) -> tuple[str, ...]:
-    return tuple(str(x) for x in cast(list[object], row.get(key) or []))
+    found: list[object] = row.get(key) or []
+    return tuple(str(x) for x in found)
 
 
 def read_rows(text: str) -> list[Record]:

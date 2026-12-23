@@ -2,7 +2,7 @@
 import re
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
-from typing import Any, cast
+from typing import Any
 
 from ..engine.core.ids import CardId
 from .compile_effects import EffectCompiler, Parse, cards, reaches_store
@@ -104,16 +104,16 @@ def _answers(offer: Record) -> Iterator[Record]:
         yield from _list([left])
 
 
-def _costs(cost: object) -> Iterator[tuple[str, object, str]]:
+def _costs(cost: Any) -> Iterator[tuple[str, object, str]]:
     cases: list[dict[str, Any]] = _list(cost) if isinstance(cost, list) else [{"when": "always", "cost": cost or {}}]
     for case in cases:
         for word, amount in case["cost"].items():
             yield word, amount, case["when"]
 
 
-def _list(value: object) -> list[dict[str, Any]]:
+def _list(value: Any) -> list[dict[str, Any]]:
     """The records of a list; a field that is words or missing has none."""
-    return [v for v in cast(list[Any], value) if isinstance(v, dict)] if isinstance(value, list) else []
+    return [v for v in value or () if isinstance(v, dict)]
 
 
 def circles(effects: Mapping[EffectId, Effect]) -> list[str]:

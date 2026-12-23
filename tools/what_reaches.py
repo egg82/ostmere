@@ -3,11 +3,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "app"))
-
-from ashfall_app.design.conditions import Atom, Fact  # noqa: E402
-from ashfall_app.design.effect_sheets import compile_effects  # noqa: E402
-from ashfall_app.design.ids import EffectId  # noqa: E402
 
 
 def plain(targets: tuple[object, ...]) -> str:
@@ -16,6 +11,10 @@ def plain(targets: tuple[object, ...]) -> str:
 
 
 def main(wanted: list[str]) -> int:
+    sys.path.insert(0, str(ROOT / "app"))
+    from ashfall_app.design.conditions import Atom, Fact
+    from ashfall_app.design.effect_sheets import compile_effects
+    from ashfall_app.design.ids import EffectId
     sheets = ROOT / "content/reset/sheets"
     files = {str(p.relative_to(sheets)): p.read_text(encoding="utf-8") for p in sorted(sheets.rglob("*.jsonl"))}
     made = compile_effects(files, lambda text: Atom(Fact.STATE, text))
