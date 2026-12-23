@@ -5,10 +5,10 @@ from fractions import Fraction
 
 from ashfall_app.design.cards import ByCrew, Card, Outcome, Sets, SetTo
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Join, Name, Value
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Join, Name, Not, Value
 from ashfall_app.design.ids import BeatId, OutcomeId, PersonId, PlaceId, StateId, StretchId
-from ashfall_app.design.records import Beat, Line, OnStage, OnVisit, Slot, StateDef, StateKind, Stretch
-from ashfall_app.design.scenes.moves import Held
+from ashfall_app.design.records import Beat, Line, Move, OnStage, OnVisit, Slot, StateDef, StateKind, Stretch
+from ashfall_app.design.scenes.moves import Held, comes_to
 from ashfall_app.economy.state import Economy, Orders, RaidState
 from ashfall_app.economy.steps import Change, Step
 from ashfall_app.engine.core.ids import CardId, LineKey, StoreId
@@ -67,13 +67,19 @@ def state(name: str, kind: StateKind = StateKind.FLAG, rule: Condition | None = 
 
 def catalogue(beats: tuple[Beat, ...] = (), lines: tuple[Line, ...] = (), cards: tuple[Card, ...] = (),
               states: tuple[StateDef, ...] = (), second_opens: Condition = Atom(Fact.SEEN, "never")) -> Catalogue:
-    """Each beat with no line of its own is given one."""
+    """Each beat with no line of its own is given one. A state that hushes is joined to the rest as the compile step does, and
+    `hunt` is a job to be out on."""
     own = [line(f"{b.id}.1", b.id) for b in beats if b.says is None and not any(x.where == b.id for x in lines)]
+    hushes = [(s.hushes, Not(Atom(Fact.STATE, s.id))) for s in states if s.hushes is not None]
+    quiet = Join(True, tuple(bar for at, bar in hushes if at == TWO_ID))
+    beats = tuple(replace(b, hush=quiet) if b.stretch == ONE_ID else b for b in beats)
+    lines = tuple(replace(x, when=both(x.when, *(bar for _, bar in hushes))) if isinstance(x.where, Slot) and x.seq != 3 else x for x in lines)
     where: dict[Slot | str, tuple[Line, ...]] = {}
     for x in (*lines, *own):
         where[x.where] = (*where.get(x.where, ()), x)
+    where = {at: tuple(sorted(xs, key=lambda x: (x.seq, x.stretch == ONE_ID))) if at is Slot.RETURN else xs for at, xs in where.items()}
     stretches = (Stretch(ONE_ID, 0, 1, ALWAYS, seen("never")), Stretch(TWO_ID, 1, 1, second_opens, seen("never")))
-    return Catalogue("", stretches, {s.id: s for s in states}, {b.id: b for b in beats}, {}, {c.id: c for c in cards}, (), {}, {}, (),
+    return Catalogue("", stretches, {s.id: s for s in states}, {b.id: b for b in beats}, {}, {c.id: c for c in (card("hunt", None), *cards)}, (), {}, {}, (),
                      where, frozenset(), frozenset(), {}, (), frozenset())
 
 
@@ -102,6 +108,9 @@ class World(NothingKnown):
     def seam(self) -> Seam:
         def apply(economy: Economy, catalogue: Catalogue, facts: object, changes: tuple[Change, ...]) -> Step:
             self.applied += changes
+            for move in (c for c in changes if isinstance(c, Move)):
+                now = self.store(move.store)
+                self.stores[move.store] = Held(now.stock + comes_to(move, now), now.room)
             return Step(economy, None, frozenset())
         return Seam(lambda economy, catalogue: self, apply)
 
@@ -115,14 +124,14 @@ def new(book: Catalogue) -> Save:
     return Save(1, 1, "", 0, Calendar(DAY), economy(), begin(book))
 
 
-def look(save: Save, book: Catalogue, days: int = 0, world: World | None = None) -> LookedIn:
-    """A visit a minute later, or after that many dawns. Whatever it left to read is read."""
+def look(save: Save, book: Catalogue, days: int = 0, world: World | None = None, read: bool = True) -> LookedIn:
+    """A visit a minute later, or after that many dawns. Whatever it left to read is read, unless `read` is False."""
     calendar = save.calendar
     for _ in range(days):
         calendar = dawn(calendar).calendar
     now = calendar.last_seen + 60 if not days else next_dawn(calendar) - DAY + 60
     got = visit(replace(save, calendar=calendar), book, now, Asks.OPENS, (world or World()).seam())
-    return replace(got, save=replace(got.save, story=replace(got.save.story, unshown=())))
+    return replace(got, save=replace(got.save, story=replace(got.save.story, unshown=()))) if read else got
 
 
 def owe(save: Save, name: str, stage: int = 1, ended: str | None = None, at: int = 10**9) -> Save:
