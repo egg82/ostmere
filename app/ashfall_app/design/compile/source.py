@@ -83,7 +83,8 @@ class Source:
     def __post_init__(self) -> None:
         for order, (at, r) in enumerate(self.rows["stretch"]):
             self.stretches[at] = Stretch(StretchId(at), order, story_order(at)[0], self.when(r["opens"]), self.when(r["ends"]),
-                                         tuple(self._close(c) for c in r.get("closes", ())), r.get("drops_waiting", False))
+                                         tuple(self._close(c) for c in r.get("closes", ())), r.get("drops_waiting", False),
+                                         self.when(r["second_day"]) if "second_day" in r else None)
             for entry in r.get("closes", ()):
                 bar = Not(self.when(entry["when"]))
                 for name in (*entry.get("offers", ()), *entry.get("cards", ())):

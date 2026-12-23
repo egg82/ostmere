@@ -245,6 +245,8 @@ class Stretch:
     closes: tuple[Close, ...] = ()
     drops_waiting: bool = False
     """As it opens, the scenes that wait are dropped for good."""
+    second_day: Condition | None = None
+    """On a stretch that is handed over: from when what is said in it is of Day 2. All before it is of Day 1 (ruling 449)."""
 
 
 @dataclass(frozen=True)
