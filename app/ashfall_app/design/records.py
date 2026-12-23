@@ -8,7 +8,7 @@ from fractions import Fraction
 from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from .cards import Sets
 from .conditions import Cases, Condition, Value
-from .effects import Effect
+from .effects import Bound, Effect
 from .ids import BeatId, PersonId, PlaceId, StateId, StretchId, SumId
 
 
@@ -59,6 +59,8 @@ class Move:
     takes: bool
     part: bool = False
     leaves: Fraction = Fraction(0)
+    upto: Bound | None = None
+    """What an amount stops at: the room left in the store, or what is in it."""
 
 
 @dataclass(frozen=True)
@@ -110,6 +112,14 @@ class Blank:
 
 
 @dataclass(frozen=True)
+class Tap:
+    """What the player taps before the line goes on. Both are None where the sheet says only that it waits."""
+
+    name: str | None = None
+    spot: str | None = None
+
+
+@dataclass(frozen=True)
 class Line:
     id: LineKey
     stretch: StretchId
@@ -122,7 +132,7 @@ class Line:
     blanks: Mapping[str, Blank]
     sets: Sets
     silent: bool = False
-    tap: bool = False
+    tap: Tap | None = None
     struck: bool = False
 
 

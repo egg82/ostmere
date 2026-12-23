@@ -1,0 +1,138 @@
+"""The whole compile, in the order the kinds need each other."""
+import hashlib
+from collections.abc import Iterator, Mapping
+from dataclasses import dataclass, replace
+from typing import Any
+
+from ...engine.core.ids import CardId, StoreId
+from ..catalogue import Catalogue, CatalogueError, Sum
+from ..compile_effects import cards as cards_of
+from ..conditions import Cases
+from ..effect_sheets import by_kind, compile_effects, known
+from ..effects import CardTarget, Effect, Target
+from ..ids import EffectId, SumId
+from ..sum_index import Bad, Index
+from ..sum_language import parse as parse_sum
+from ..targets import Targets
+from . import story
+from .cards import Cards
+from .census import census
+from .page import Pages
+from .source import Json, Source, both, read
+
+
+@dataclass(frozen=True)
+class _Sheet:
+    id: str
+    records: Mapping[str, list[Json]]
+
+    def __getitem__(self, kind: str, /) -> list[Json]:
+        return self.records[kind]
+
+
+def digest(files: Mapping[str, str]) -> str:
+    whole = hashlib.sha256()
+    for path in sorted(files):
+        whole.update(f"{path}\0{len(files[path])}\0{files[path]}".encode())
+    return whole.hexdigest()
+
+
+def _bare(targets: tuple[Target, ...]) -> tuple[Target, ...]:
+    """The table names a card as `<stretch>/<card>`. No two share an id, so everything else has it bare."""
+    return tuple(replace(t, card=CardId(t.card.rpartition("/")[2])) if isinstance(t, CardTarget) else t for t in targets)
+
+
+def _effects(src: Source, files: Mapping[str, str]) -> dict[EffectId, Effect]:
+    """Rates, pays and costs. What a scene or an answer gives is a Move, so no gift is here to be given twice."""
+    made = compile_effects(files, src.when)
+    src.problems += made.problems
+    rates = {f"{at}/{r['id']}": at for at, r in src.rows["rates"]}
+    out: dict[EffectId, Effect] = {}
+    for name, e in made.effects.items():
+        if name.rsplit("/", 2)[-2] in ("gives", "takes"):
+            continue
+        out[name] = replace(e, reaches=_bare(e.reaches), within=_bare(e.within), each=_bare(e.each),
+                            when=both(src.stretches[rates[name]].opens, e.when) if name in rates else e.when)
+        assert len(cards_of(out[name])) == len(cards_of(e))
+    return out
+
+
+class _Sums:
+    def __init__(self, src: Source) -> None:
+        self.src, self.made = src, dict[SumId, Sum]()
+        rows = src.rows
+        sheets = [_Sheet(at, {k: [r for s, r in rows[k] if s == at] for k in ("rates", "play", "offers", "beats", "states")})
+                  for at in src.stretches]
+        self.index = Index(sheets, [r for _, r in rows["ui-words"]], [r["name"] for _, r in rows["sum-names"]],
+                           {r["person"] for _, r in rows["people"]})
+
+    def add(self, text: str) -> SumId:
+        """One sum for each text, whichever blanks share it."""
+        name = SumId(text)
+        if name not in self.made:
+            self.made[name] = Sum(name, parse_sum(text, self.index))
+        return name
+
+    def rows(self) -> dict[tuple[str, str], tuple[Cases[SumId], str]]:
+        out: dict[tuple[str, str], tuple[Cases[SumId], str]] = {}
+        for _, r in self.src.rows["sums"]:
+            try:
+                out[r["stretch"], r["from"]] = self.src.cases(r["source"], "source", self.add), r.get("as", "")
+            except Bad as fault:
+                self.src.problems.append(f"{r['stretch']}/sums: {fault}")
+        return out
+
+
+def _own(src: Source, sums: _Sums) -> dict[str, SumId]:
+    """Fills that are their own sum: a count or a choice by name, `stage:`, `input:`, `cost:`; `built` is the list of what ended."""
+    kinds = {r["id"]: r["kind"] for _, r in src.rows["states"]}
+    out: dict[str, SumId] = {}
+    fills = {f for _, r in src.rows["lines"] for f in r.get("fills", {}).values() if isinstance(f, str)}
+    for fill in sorted(fills):
+        try:
+            out[fill] = SumId("built") if fill == "built" else sums.add(f"say:{fill}" if kinds.get(fill) == "choice" else fill)
+        except Bad as fault:
+            src.problems.append(f"fill {fill}: {fault}")
+    return out
+
+
+def _unique(src: Source, kind: str) -> Iterator[str]:
+    seen = set[str]()
+    for at, r in src.rows[kind]:
+        if r["id"] in seen:
+            yield f"{at}/{r['id']}: a second {kind} record with this id"
+        seen.add(r["id"])
+
+
+def compile_sheets(files: Mapping[str, str]) -> Catalogue:
+    """The sheets, as path under content/reset/sheets to text. Raises CatalogueError with every fault found."""
+    made, problems = compile_found(files)
+    if problems:
+        raise CatalogueError(problems)
+    return made
+
+
+def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]:
+    """What did compile, and every fault. A record with a fault is left out, so only a test may use a catalogue that has any."""
+    rows = read(files)
+    sheets: Any = by_kind(files)
+    src = Source(rows, Targets((r for _, r in rows["targets"]), known(sheets)))
+    src.problems += census(rows)
+    for kind in ("states", "beats", "offers", "play", "lines"):
+        src.problems += _unique(src, kind)
+    effects = _effects(src, files)
+    sums, pages, cards = _Sums(src), Pages(src), Cards(src, effects)
+    rowed = sums.rows()
+    asked, texts = story.Questions(src, effects), story.Lines(src, rowed, _own(src, sums))
+    lines = [line for _, line in src.each("lines", texts.line)]
+    order = src.stretches
+    crews = [(order[at].order, crew) for at, r in rows["crews"] for _, crew in [("", cards.crew(at, r))]]
+    made = Catalogue(
+        digest(files), tuple(order.values()),
+        {s.id: s for _, s in src.each("states", lambda at, r: story.state(src, at, r))},
+        {b.id: b for _, b in src.each("beats", lambda at, r: story.beat(src, at, r))},
+        {q.id: q for _, q in src.each("offers", asked.question)}, {c.id: c for _, c in src.each("play", cards.card)},
+        tuple(crew for _, crew in sorted(crews, key=lambda c: -c[0])), pages.roster(), effects,
+        tuple(b for _, b in src.each("bill", cards.bill)), story.by_place(src, lines), frozenset(line.id for line in lines),
+        frozenset(StoreId(i) for i in src.targets.known.ids["store"]), sums.made, pages.all(), frozenset())
+    return made, tuple(src.problems)

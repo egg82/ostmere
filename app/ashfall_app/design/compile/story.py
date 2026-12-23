@@ -1,0 +1,114 @@
+"""States, scenes, questions and lines."""
+from collections.abc import Mapping
+from fractions import Fraction
+
+from ...engine.core.ids import AnswerId, CardId, LineKey, OfferId
+from ..conditions import ALWAYS, Case, Cases, Value
+from ..effects import Effect
+from ..ids import BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
+from ..records import (Answer, Beat, Blank, Clear, Left, Line, OnStage, OnVisit, Question, Slot, StateDef, StateKind, Tap)
+from ..sets import read_sets
+from ..targets import exact
+from .source import Json, Source, both
+
+TALK = (Slot.CHATTER, Slot.NAG, Slot.JOURNAL, Slot.SCREEN)
+WAITING = 3
+"""The `seq` of the coming-home scene that says what is waiting: all of it that plays under a hush (EN12)."""
+
+
+def people(record: Json, key: str) -> tuple[PersonId, ...]:
+    return tuple(PersonId(p) for p in record.get(key, ()))
+
+
+def state(src: Source, at: str, r: Json) -> StateDef:
+    kind, night = StateKind(r["kind"]), r.get("nightly")
+    start: Value = r.get("start", 0 if kind is StateKind.COUNT else None)
+    rule: Cases[Value] | None = tuple(Case(src.when(c["when"]), c["value"]) for c in r["rule"]) if "rule" in r else None
+    return StateDef(StateId(r["id"]), kind, tuple(r.get("values", ())), start, rule,
+                    src.when(r["fixed"]) if "fixed" in r else None, bool(r.get("odd")) or night is not None,
+                    (src.when(night["when"]), exact(night["stones"])) if night else None,
+                    StretchId(at) if r.get("hushes") else None, r.get("on_board"))
+
+
+def beat(src: Source, at: str, r: Json) -> Beat:
+    lands, _, stage = r["lands"].partition("@")
+    where = OnStage(CardId(lands.removeprefix("card:")), int(stage)) if stage else OnVisit({"visit": False, "light": True}[lands])
+    return Beat(BeatId(r["id"]), StretchId(at), src.opened(at, src.when(r["when"]), *src.hushed.get(at, ())), where, r["light"],
+                people(r, "who"), PlaceId(r["place"]), r["backdrop"], read_sets(r["sets"]), r.get("at_once", False),
+                r.get("repeats", False), StateId(r["says"]) if "says" in r else None, people(r, "waits_for"), src.moves(r),
+                tuple((src.when(c["when"]), CardId(c["card"])) for c in r.get("reopens", ())),
+                tuple(Clear(src.when(c["when"]), BeatId(c["scene"]), tuple(StateId(s) for s in c["states"]))
+                      for c in r.get("clears", ())))
+
+
+class Questions:
+    def __init__(self, src: Source, effects: Mapping[EffectId, Effect]) -> None:
+        self.src, self.effects = src, effects
+
+    def cost(self, at: str, cost: Json | list[Json] | None) -> Cases[tuple[Effect, ...]]:
+        """The effects made of it, numbered through its cases as compile_effects numbers them."""
+        cases: list[Json] = cost if isinstance(cost, list) else [{"when": "always", "cost": cost or {}}]
+        n, out = 0, list[Case[tuple[Effect, ...]]]()
+        for case in cases:
+            made = tuple(self.effects[EffectId(f"{at}/cost/{n + i}")] for i in range(len(case["cost"])))
+            n += len(made)
+            out.append(Case(self.src.when(case["when"]), made))
+        return tuple(out)
+
+    def answer(self, question: str, r: Json, prefix: str = "") -> Answer:
+        grey = r.get("grey")
+        greys = self.src.cases(grey, "line", LineKey) if grey else ()
+        return Answer(AnswerId(r["id"]), tuple(LineKey(i) for i in r["card"]), self.src.when(r.get("when")), greys,
+                      self.cost(f"{question}/{prefix}{r['id']}", r.get("cost")), self.src.moves(r), read_sets(r["sets"]),
+                      r.get("counts") == "no" or r["id"] == "no")
+
+    def question(self, at: str, r: Json) -> Question:
+        src, name, left = self.src, r["id"], r["left"]
+        bars = src.shut.get(name, ())
+        change: Json = r.get("change") or {"until": "always", "answers": []}
+        return Question(
+            OfferId(name), StretchId(at), src.opened(at, src.when(r["when"]), *bars), people(r, "who"), PlaceId(r["place"]),
+            LineKey(r["told"]), tuple(self.answer(name, a) for a in r["answers"]),
+            Left(read_sets(left["sets"]), left.get("soon", False), self.cost(f"{name}/left", left.get("cost")), src.moves(left))
+            if left else None,
+            LineKey(r["holds"]) if "holds" in r else None, tuple(self.answer(name, a, "change/") for a in change["answers"]),
+            both(src.when(change["until"]), *bars), both(src.when(r["again"]), *bars) if "again" in r else None,
+            r.get("pick", False))
+
+
+class Lines:
+    def __init__(self, src: Source, sums: Mapping[tuple[str, str], tuple[Cases[SumId], str]], own: Mapping[str, SumId]) -> None:
+        """`sums` by stretch and a fill's `from`; `own` by a fill that is its own sum."""
+        self.src, self.sums, self.own = src, sums, own
+
+    def line(self, at: str, r: Json) -> Line:
+        slot = Slot(r["in"]) if r["in"] in Slot else None
+        when = self.src.when(r["when"])
+        if slot is not None:
+            hushed = slot in TALK or slot is Slot.RETURN and r["seq"] != WAITING
+            when = self.src.opened(at, when, *(self.src.quiet.get(at, ()) if slot in TALK else ()),
+                                   *(self.src.hushed.get(at, ()) if hushed else ()))
+        tap = r.get("tap")
+        return Line(LineKey(r["id"]), StretchId(at), slot or r["in"], exact(r["seq"]), r["who"], when, r["text"],
+                    {k: self.blank(at, f) for k, f in r.get("fills", {}).items()}, read_sets(r.get("sets", {})),
+                    r.get("silent", False), Tap(tap["name"], tap["spot"]) if isinstance(tap, dict) else Tap() if tap else None,
+                    r.get("struck", False))
+
+    def blank(self, at: str, fill: str | Json) -> Blank:
+        if isinstance(fill, str):
+            return Blank((Case(ALWAYS, self.own[fill]),), "")
+        return Blank(*self.sums[at, fill["from"]])
+
+
+def by_place(src: Source, lines: list[Line]) -> dict[Slot | str, tuple[Line, ...]]:
+    """In the order they are tried: a slot's from the latest stretch back, then by `seq`, then as written. A place that belongs
+    to a record isn't turned round, so an older stretch's version still comes first."""
+    found: dict[Slot | str, list[Line]] = {}
+    for line in lines:
+        found.setdefault(line.where, []).append(line)
+    def key(line: Line) -> tuple[Fraction, int, Fraction]:
+        turned = isinstance(line.where, Slot) or line.where.startswith("built:")
+        first = line.seq if line.where is Slot.RETURN or not turned else Fraction(0)
+        return first, -src.stretches[line.stretch].order if turned else 0, line.seq
+
+    return {where: tuple(sorted(group, key=key)) for where, group in found.items()}

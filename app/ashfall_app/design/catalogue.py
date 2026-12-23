@@ -8,6 +8,7 @@ from .conditions import Cases
 from .effects import Effect
 from .ids import BeatId, EffectId, PersonId, StateId, SumId
 from .records import Beat, Line, Question, Screen, Slot, StateDef, Stretch
+from .sum_language import Node
 
 CATALOGUE_FORMAT = 1
 
@@ -22,11 +23,10 @@ class CatalogueError(ValueError):
 
 @dataclass(frozen=True)
 class Sum:
-    """One number a line can say, as a tree the compile step parsed. L1 and G4 settle `body`, which must hold no text to
-    parse at run time."""
+    """One number a line can say, as a tree the compile step parsed."""
 
     id: SumId
-    body: object
+    body: Node
 
 
 @dataclass(frozen=True)
@@ -34,7 +34,7 @@ class Catalogue:
     """Mappings keep story order: stretch, then file, then line."""
 
     digest: str
-    """Of the file. Kept on a save for reports only: a save never needs the catalogue it was made under."""
+    """Of the sheets it was made from. Kept on a save for reports only: a save never needs the catalogue it was made under."""
     stretches: tuple[Stretch, ...]
     states: Mapping[StateId, StateDef]
     beats: Mapping[BeatId, Beat]
@@ -55,13 +55,3 @@ class Catalogue:
     reserved: frozenset[str]
     """Ids a release had and this one doesn't. The compile refuses to reuse one (EN77)."""
 
-
-def compile_sheets(files: Mapping[str, str]) -> bytes:
-    """The sheets, as path under content/reset/sheets to text, as the catalogue file. The same files give the same bytes.
-    Raises CatalogueError with every fault. The caller reads and writes the disk."""
-    raise NotImplementedError
-
-
-def load_catalogue(raw: bytes) -> Catalogue:
-    """The entry point: once, as the process starts. Raises CatalogueError on another CATALOGUE_FORMAT."""
-    raise NotImplementedError
