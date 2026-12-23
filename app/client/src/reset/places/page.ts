@@ -4,10 +4,10 @@ import { el, keyed, place, rekey, setText } from "../../ui/dom";
 import { StoreGroup } from "../head/stores";
 import { dayName } from "../mixes/entry";
 import { changeableCard, changeableOn } from "../questions/changeable";
-import { Pictured } from "../scene/picture";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { CardRow } from "../work/card";
 import { Looked } from "../work/looked";
+import { Looking } from "./looking";
 import { personRow } from "./person";
 
 /** The id the town's page goes by. */
@@ -36,7 +36,7 @@ class PlacePage implements Screen {
   readonly node = el("div", "place-page");
   private readonly title = el("h1", "screen-title");
   private readonly became = el("p", "place-became");
-  private readonly picture: Pictured;
+  private readonly picture: Looking;
   private readonly days = el("div", "place-days");
   private readonly counts = el("ul", "place-counts");
   private readonly way = section("way_there");
@@ -53,7 +53,7 @@ class PlacePage implements Screen {
   private shown: View | null = null;
 
   constructor(private readonly ctx: ScreenContext, private readonly id: string, private readonly toDay?: (owner: string) => void) {
-    this.picture = new Pictured(ctx.art);
+    this.picture = new Looking(ctx);
     this.storeGroup = new StoreGroup(ctx);
     this.looked = new Looked(ctx);
     this.stores.body.className = "stores-panel";
@@ -98,7 +98,7 @@ class PlacePage implements Screen {
     this.became.hidden = !at?.became;
     const drawn = id === TOWN ? view.picture : at?.picture ?? null;
     this.picture.node.hidden = drawn === null;
-    if (drawn) this.picture.draw(drawn, ctx.word(drawn.light));
+    if (drawn) this.picture.draw(view, drawn);
     way.body.replaceChildren(el("p", "", at?.reached ?? ""));
     this.part(way, !!at?.reached);
     past.body.replaceChildren(...(at?.past ?? []).map((t) => el("p", "", t)));
