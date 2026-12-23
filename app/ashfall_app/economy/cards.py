@@ -84,6 +84,11 @@ def taps(card: Card, facts: Facts) -> bool:
     return not card.at_dawn and (mine or rolls or bool(own_days(card, facts)))
 
 
+def takes_hands(card: Card, facts: Facts) -> bool:
+    """A tap of it has all of the player's hands until its bar is full."""
+    return taps(card, facts) and card.stretch == OPENING and isinstance(card.doer, ByCrew) and not card.passes and not own_days(card, facts)
+
+
 def _untapped(town: Town, card: Card) -> bool:
     return taps(card, town.facts) and not state_of(town.economy, card.id).tapped and not by_share(town, card)
 
@@ -163,7 +168,7 @@ def _start(town: Town, card: Card) -> Economy:
     started = replace(state, chances=chances, work=Segment(economy.time, state.given, 0), given=0, paid=took, ends=None if lasts is None else economy.time + lasts, trip=trip, pile=pile,
                       pays=frozenset(e.id for e, _ in card.pays if facts.holds(e.when)) if card.passes else None,
                       settings=settings, whole_day=bool(days), next_party=() if once else state.next_party)
-    if lasts is None and not card.passes and card.stretch == OPENING and isinstance(card.doer, ByCrew) and taps(card, facts) and state.tapped:
+    if takes_hands(card, facts) and state.tapped:
         economy = replace(economy, days={**economy.days, PLAYER: replace(economy.days.get(PLAYER, Day(None)), tap=card.id)})
     stores = dict(economy.stores)
     for store, n in took.items():
