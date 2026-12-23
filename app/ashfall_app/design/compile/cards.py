@@ -18,6 +18,8 @@ LAID_UP = ("stay_off", "laid_up", "second_hurt", "frost_3_down", "frost_4_down",
 """EN106's states. Each names whoever goes on no walk."""
 NEVER: Condition = Not(ALWAYS)
 STANDS_IN = {"second_hurt": "second_off"}
+NOT_WITH_PASSES = ("who", "crew", "skill", "hours_out", "at_share", "kind", "lands", "at_once")
+"""What says who does a card, or when it is done in another way."""
 
 
 def told(pays: list[Json]) -> Mapping[StoreId, Fraction]:
@@ -38,6 +40,7 @@ class Cards:
     def card(self, at: str, r: Json) -> Card:
         src, name, again = self.src, r["id"], r.get("again")
         standing = r.get("kind") == "standing"
+        self.timed(r)
         skill = src.cases(r.get("skill"), "skill", lambda s: None if s is None else SkillId(s))
         setting: Json | list[Json] = r.get("setting") or list[Json]()
         settings = setting if isinstance(setting, list) else [setting]
@@ -57,12 +60,24 @@ class Cards:
             src.when(r.get("odds_known")),
             tuple(Setting(StateId(s["state"]), src.cases(s["values"], "values", choices)) for s in settings),
             self.standing(r) if standing else None, src.when(r["until"]) if "until" in r else None,
-            Again.NIGHT if again == "night" else EachSeason(season) if season
+            Again(again) if again in ("night", "tap") else EachSeason(season) if season
             else both(src.when(again), *src.shut.get(name, ())) if again else None,
             tuple((src.when(t["when"]), CardId(t["card"])) for t in r.get("takes_over", ())), r.get("lands") == "light",
             r.get("crosses", False), r.get("street"), r.get("heat") == "full", r.get("at_once", False),
             r.get("at_share", False), src.cases(r["spot"], "spot", src.spot) if "spot" in r else (), r.get("lesson", False),
-            self.left(r), told(r["pays"]))
+            self.left(r), told(r["pays"]), r.get("passes", False))
+
+    def timed(self, r: Json) -> None:
+        if r.get("again") == "tap" and r["stages"] is not None:
+            raise ValueError("a card tapped again and again has no last stage: `stages` is null")
+        if not r.get("passes"):
+            return
+        if named := [key for key in NOT_WITH_PASSES if r.get(key)]:
+            raise ValueError(f"it passes by itself, and has {named}")
+        if any("own_days" in case.value for case in self.src.cases(r["inputs"], "inputs", self.stores)):
+            raise ValueError("it passes by itself, and takes days of the player's own")
+        if not all(case.value > 0 for case in self.src.cases(r["work_hh"], "work_hh", exact)):
+            raise ValueError("it passes by itself, in no time")
 
     def left(self, r: Json) -> PersonId | None:
         who = self.crew_of(r).get("left")

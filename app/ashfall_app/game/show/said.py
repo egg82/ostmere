@@ -6,6 +6,7 @@ from ...design.conditions import Facts
 from ...design.ids import PLAYER, PersonId
 from ...design.records import HOME_SEQ, HomePart
 from ...design.sides import point
+from ...economy.stages import unlisted
 from ...story.reading import Working
 from ...story.state import Said
 from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TapOn, Voice
@@ -66,11 +67,12 @@ def home(d: Desk) -> tuple[HomeSpoken, ...]:
 
 
 def ended(d: Desk) -> tuple[EndedView, ...]:
-    """One whose scene is still unread is told after it (EN22)."""
+    """One whose scene is still unread is told after it (EN22). A card the page never lists is here for its words alone."""
     unread = {s.beat for s in d.real.story.unshown}
     return tuple(EndedView(e.result.finish.card, e.result.finish.outcome, all_spoken(d, e.result.lines),
                            tuple(HurtView(h.person, h.bed_until, h.work_until) for h in e.hurts))
-                 for e in d.real.page.last.ended if e.result.after not in unread and e.result.finish.card in d.catalogue.cards)
+                 for e in d.real.page.last.ended if e.result.after not in unread and (card := d.catalogue.cards.get(e.result.finish.card))
+                 and (e.result.lines or not unlisted(card)))
 
 
 def talk(d: Desk) -> tuple[Spoken, ...]:

@@ -5,7 +5,7 @@ from dataclasses import replace
 from enum import Enum
 from fractions import Fraction
 
-from ..design.cards import ByCrew, ByParty, Card, Sets, SetTo
+from ..design.cards import Again, ByCrew, ByParty, Card, Sets, SetTo
 from ..design.conditions import Fact, Facts, Value
 from ..design.evaluate import first
 from ..design.effects import PersonTarget, StateTarget
@@ -73,6 +73,8 @@ def _short(town: Town, card: Card) -> bool:
 def taps(card: Card, facts: Facts) -> bool:
     """A card with stages that the player does, and one whose outcome a crew brings, wait to be sent (ruling 339). A party's own is
     whoever picks it."""
+    if card.passes or card.again is Again.TAP:
+        return card.again is Again.TAP
     mine = card.stages is not None and isinstance(card.doer, ByCrew) and card.doer.crew == PersonTarget(PLAYER)
     rolls = bool(card.outcomes) and isinstance(card.doer, ByCrew) and not card.at_once
     return not card.at_dawn and (mine or rolls or bool(own_days(card, facts)))
@@ -140,7 +142,7 @@ def _start(town: Town, card: Card) -> Economy:
     took = asks(town, card, trip)
     pile = {store: n - took.get(store, 0) for store, n in state.pile.items() if n > took.get(store, 0)}
     days = own_days(card, facts)
-    lasts = int(days * DAY) if days else town.lasts(town, card, trip) if trip and not card.at_share else None
+    lasts = _passes_in(card, facts) if card.passes else int(days * DAY) if days else town.lasts(town, card, trip) if trip and not card.at_share else None
     once = card.stages is not None or not (took or lasts or first(card.work_hh, facts.holds))
     people = trip.people if trip else ()
     chances = state.chances if state.trip or not card.outcomes else parts(odds_now(town, card, people, settings))
@@ -151,6 +153,10 @@ def _start(town: Town, card: Card) -> Economy:
         if (left := n - state.pile.get(store, 0)) > 0:
             stores[store] = put(amount_in(economy, store) - left, economy.time)
     return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards={**economy.cards, card.id: started})
+
+
+def _passes_in(card: Card, facts: Facts) -> int:
+    return int((first(card.work_hh, facts.holds) or 0) * HOUR)
 
 
 def left_out(town: Town, card: Card, people: tuple[PersonId, ...]) -> bool:
@@ -205,7 +211,7 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
     economy = came_back(town, card, state.trip, first(card.work_hh, as_set(town, state).holds) or Fraction(0)) if state.ends is not None else town.economy
     last = card.stages is None or state.stage + 1 >= card.stages
     trip = replace(state.trip, back_at=economy.time) if state.trip and last else state.trip
-    after = replace(state, stage=state.stage + 1, work=None, ends=None, whole_day=False, paid={}, lit=False, before=before_marks(town, card.id) if last else {}, trip=None if last else trip,
+    after = replace(state, stage=state.stage + 1, work=None, ends=None, whole_day=False, paid={}, lit=False, tapped=state.tapped and card.again is not Again.TAP, before=before_marks(town, card.id) if last else {}, trip=None if last else trip,
                     last_trip=trip if last else state.last_trip, owed=last)
     town = replace(town, economy=replace(economy, cards={**economy.cards, card.id: after}))
     brought = {store: int(n * QUANTITY_SCALE) for store, n in card.brings.items()} if last else {}

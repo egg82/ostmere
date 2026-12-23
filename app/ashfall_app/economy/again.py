@@ -55,7 +55,7 @@ def returned(town: Town) -> tuple[Economy, tuple[Name, ...]]:
     new: dict[CardId, CardState] = {}
     for card in town.plan.returning:
         was = state = state_of(town.economy, card.id)
-        if card.again is not Again.NIGHT and not isinstance(card.again, EachSeason) and card.again is not None:
+        if card.again is not None and not isinstance(card.again, Again | EachSeason):
             holding = town.facts.holds(card.again)
             if holding != state.holding:
                 state = replace(state, holding=holding)
