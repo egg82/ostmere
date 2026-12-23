@@ -16,7 +16,7 @@ from ashfall_app.game.going import go
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import decode, encode
 from ashfall_app.story.state import Finish
-from tests.economy.small import DAY, HOUR, there
+from tests.economy.small import DAY, HAND_HOUR, HOUR, there
 from tests.game.joined import FIRST, WALL, book, stands, start
 from tests.story.small import TWO_ID
 
@@ -36,7 +36,7 @@ def test_marks_are_set_before_anything_else_moves() -> None:
     assert came.caught_up and [(f.card, f.stage, f.at, f.last) for f in came.finished] == [
         ("wall", 1, 5 * HOUR, False), ("wall", 2, 8 * HOUR, True)]
     path = came.save.economy.cards[CardId("path")]
-    assert stands(came.save, "built") is True and path.work is not None and path.work.start_value == HOUR
+    assert stands(came.save, "built") is True and path.work is not None and path.work.start_value == HAND_HOUR
 
 
 def test_nothing_is_said_and_what_waits_still_waits() -> None:

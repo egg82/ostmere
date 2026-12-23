@@ -1,6 +1,6 @@
 """The town, a scene, a place and the map as drawn pieces, the people in them, and what is heard. Positions are pixels of the
 picture, from its top left."""
-from ...game.drawn import Light, Plays
+from ...game.drawn import Layer, Light, Plays
 from .base import Id, Thing, Wire, Words
 
 
@@ -20,7 +20,9 @@ class Piece(Wire):
     """Which of the piece's drawings. None: nothing says yet, and it is left out."""
     x: int
     y: int
-    """Its foot. A piece further down is drawn over one further up."""
+    """Its foot. A piece further down is drawn over one further up in the same layer."""
+    layer: Layer
+    """The layers are drawn in the order that they are listed in. People stand."""
     loop: Loop | None
     """Null: it is one drawing."""
 

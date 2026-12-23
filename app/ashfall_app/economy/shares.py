@@ -77,7 +77,7 @@ class Held:
     parts: Mapping[ConsumerId, int] = field(default_factory=dict[ConsumerId, int])
     """The player's, in basis points. One that isn't named has an equal part of what the named ones leave."""
     first_out: tuple[str, ...] = ()
-    """Sources that go without before the others do, in that order, those not named before them all (EN56)."""
+    """Sources that go without in that order. What an equal part each comes to between them feeds the last named first (EN56, ruling 529)."""
     fed_last: tuple[str, ...] = ()
     """Sources that go without before any other, together."""
 

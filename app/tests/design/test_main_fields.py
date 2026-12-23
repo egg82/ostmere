@@ -11,7 +11,8 @@ from ashfall_app.design.cards import Card, Standing
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile import owed
 from ashfall_app.design.compile.census import census
-from ashfall_app.design.conditions import Atom, Fact
+from ashfall_app.design.compile.source import is_list
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Not, Op
 from ashfall_app.design.effect_sheets import compile_effects
 from ashfall_app.design.effects import (CardTarget, Cause, Effect, Measured, On, PersonTarget, StateTarget,
                                         StoreTarget)
@@ -54,7 +55,7 @@ def test_a_rate_is_shown_as_a_card_a_person_or_a_word(made: Catalogue) -> None:
     shown = {e.id: e.shown_as for e in made.effects.values() if e.shown_as}
     assert shown[EffectId("i-1/r_hearth")] == Cause("cause_clay_hearth")
     assert shown[EffectId("i-2/r_rack_smoke")] == CardTarget(CardId("fill_rack"))
-    assert Counter(type(s) for s in shown.values()) == {Cause: 154, PersonTarget: 26, CardTarget: 5}
+    assert Counter(type(s) for s in shown.values()) == {Cause: 172, PersonTarget: 30, CardTarget: 5}
 
 
 def test_every_holder_is_a_caps(made: Catalogue) -> None:
@@ -118,6 +119,25 @@ def test_one_season_waits_for_its_bill_and_the_wards_wait_for_a_build(made: Cata
     """Rulings 432 and 435."""
     assert {b.id: b.bill_from for b in made.beats.values() if b.bill_from} == {"still_turn": Atom(Fact.SEEN, "lift_night")}
     assert {b.id: b.after for b in made.bill if b.after} == dict.fromkeys(("ward_gate", "ward_post", "ward_walk"), ("wall_stakes",))
+
+
+def test_a_picture_no_page_has_a_name_of_its_own(made: Catalogue) -> None:
+    """Ruling 523. A page's picture goes by the page's name."""
+    pages: list[Any] = [json.loads(row)["picture"] for path, text in files().items() if path.endswith("pages.jsonl") for row in text.splitlines()]
+    paged = {case["picture"] for told in pages if is_list(told) for case in told} | {told for told in pages if isinstance(told, str)}
+    named = {s.id: s.fields.get("name") for s in made.screens if s.kind == "pictures"}
+    assert paged and named and {name for name, said in named.items() if not said} <= paged
+    assert not [name for name, said in named.items() if said and name in paged]
+
+
+def test_a_picture_says_how_much_of_it_is_shown_and_when_it_has_ash(made: Catalogue) -> None:
+    """Ruling 526. The first view that holds, the last always; no ash once the stone is held."""
+    pictures = {s.id: s.fields for s in made.screens if s.kind == "pictures"}
+    views = pictures["town"]["views"]
+    assert isinstance(views, tuple)
+    assert (views[0], views[-1]) == (Case(Atom(Fact.STAGE, "kin_beds", Op.AT_LEAST, 1), (960, 832)), Case(ALWAYS, (480, 288)))
+    ash = {name: said["ash"] for name, said in pictures.items() if "ash" in said}
+    assert len(ash) == 16 and set(ash.values()) == {Not(Atom(Fact.STATE, "stone_held"))}
 
 
 def test_what_is_owed_is_there(made: Catalogue) -> None:

@@ -56,6 +56,12 @@ eyes = { today = "day_four.dayfour_world.eyes" }
 [opened_ground]
 bare = { today = "day_one.dayone_pieces.cleared" }
 
+[fire_light]
+fire = { today = "draw.parts.firelight 0.55" }
+backed = { today = "draw.parts.firelight 0.55 | draw.parts.firelight 0.25" }
+evening = { today = "draw.parts.firelight 0.55 | draw.parts.firelight 0.7" }
+evening_backed = { today = "draw.parts.firelight 0.55 | draw.parts.firelight 0.25 | draw.parts.firelight 0.7" }
+
 [opened_fire]
 laid = { today = "day_one.dayone_pieces.camp_fire 0" }
 lit = { today = "day_one.dayone_pieces.camp_fire 1" }
@@ -98,3 +104,20 @@ one_cut = { today = "day_eleven.dayeleven_made.tally_board" }
 
 [leaning_spear]
 leaning = { today = "day_four.dayfour_made.spear_leaning" }
+
+[camp_road]
+length_1 = { today = "day_sixteen.daysixteen_made.road road_1 walls" }
+length_2 = { today = "day_sixteen.daysixteen_made.road road_2 walls" }
+length_3 = { today = "day_sixteen.daysixteen_made.road road_3 walls" }
+length_4 = { today = "day_sixteen.daysixteen_made.road road_4 walls" }
+
+[ridge_road]
+length_1 = { today = "day_sixteen.daysixteen_made.road road_over_1 walls" }
+length_2 = { today = "day_sixteen.daysixteen_made.road road_over_2 walls" }
+
+[wood_shed]
+built = { today = "day_four.dayfour_made.woodshed 1 | day_four.dayfour_made.woodshed 2 | day_four.dayfour_made.woodshed 3" }
+
+[sown_beds]
+green = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3 | day_fifteen.dayfifteen_made.beds 2" }
+frosted = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3 | day_fifteen.dayfifteen_made.beds 2 | day_fifteen.dayfifteen_made.beds_frost 2" }

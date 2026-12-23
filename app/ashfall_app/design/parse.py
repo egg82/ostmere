@@ -23,8 +23,6 @@ class BadCondition(ValueError):
 
 def parse(text: str) -> Condition:
     """Raises BadCondition."""
-    if text.strip() == "always":
-        return ALWAYS
     reader = _Reader(text)
     node = reader.either()
     if reader.next < len(reader.tokens):
@@ -87,7 +85,7 @@ class _Reader:
         at, head = self.tokens[self.next]
         self.next += 1
         if isinstance(head, Atom):
-            return head
+            return ALWAYS if head == Atom(Fact.STATE, "always") else head
         if head == "!":
             return Not(self._one())
         if head == "(":

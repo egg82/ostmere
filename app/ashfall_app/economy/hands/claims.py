@@ -121,13 +121,9 @@ def on_owed(workers: tuple[Worker, ...]) -> Mapping[int, Fraction]:
     return out
 
 
-def pace(hands: Fraction) -> Fraction:
-    """Hand-seconds, as spans.moved reads a rate."""
-    return hands / RATE_SCALE
-
-
 def left_of(claim: Claim) -> int:
-    return claim.whole - claim.work.start_value
+    """Thousandths of a hand-second, which is what spans.moved makes of hands."""
+    return claim.whole * RATE_SCALE - claim.work.start_value
 
 
 def worked(claim: Claim, hands: int, awaiting: Container[EffectId], to: int) -> Claim | None:

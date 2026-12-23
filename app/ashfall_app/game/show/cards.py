@@ -14,6 +14,7 @@ from ...economy.cards import Wait, asks, goes_now, paces, state_of, waits
 from ...economy.hands.by_share import lent
 from ...economy.hands.glow import glowing
 from ...economy.hands.people import could_work
+from ...economy.hands.times import times_done
 from ...economy.limits.floors import floor, spare
 from ...economy.limits.pools import left_standing
 from ...economy.settling.spans import reaches
@@ -21,7 +22,7 @@ from ...economy.stages import goes, under_way
 from ...economy.state import CardState, Day, StoreLevel
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
-from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
+from ...engine.core.units import QUANTITY_SCALE
 from ...story.lines import word
 from ..page import CardLook
 from ..views.choices import CardView
@@ -47,7 +48,7 @@ def cards(d: Desk) -> tuple[CardView, ...]:
 def _ready(d: Desk) -> Mapping[CardId, int]:
     now, out = d.save.economy.time, {c: s.ends for c, s in d.save.economy.cards.items() if s.ends is not None}
     for card, (hands, left) in paces(d.at.town, d.at.table.hands).items():
-        when = reaches(hands / RATE_SCALE, now, left) if left else now
+        when = reaches(hands, now, left) if left else now
         if when is not None:
             out[card] = when
     return out
@@ -101,7 +102,8 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
         work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
-        queue_as=queues_as(card, d.facts))
+        queue_as=queues_as(card, d.facts),
+        times=times_done(d.save.economy, card, d.facts))
 
 
 

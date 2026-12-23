@@ -17,7 +17,7 @@ from .limits import levels
 from .plan import FOOD, Plan
 from .settling.day import Day
 from .shares import NONE, Table, Worker
-from .limits.held import EMPTY
+from .limits.held import EMPTY, gone_out
 from .limits.inside import inside
 from .stores import DRY_WOOD, EATS, MEALS, POT_STANDS, Town, amount_in, is_out, mouths, tonight
 
@@ -112,8 +112,12 @@ def _under(store: str, whole: int) -> Row:
     return _from(store, whole * QUANTITY_SCALE, False)
 
 
-def _out(store: str) -> Row:
-    return Row(lambda seen: is_out(seen.town, StoreId(store)))
+def _out(store: StoreId) -> Row:
+    """Empty, and where its state lists what goes out, with one of those out (ruling 529)."""
+    def out(seen: Seen) -> bool:
+        listed = seen.town.plan.catalogue.states[EMPTY[store]].goes_out
+        return is_out(seen.town, store) and (not listed or bool(gone_out(seen.town, seen.table, store)))
+    return Row(out)
 
 
 def _unlit(state: StateId) -> Row:

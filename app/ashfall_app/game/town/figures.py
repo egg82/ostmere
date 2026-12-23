@@ -9,7 +9,7 @@ from ...design.evaluate import first
 from ...design.ids import PersonId, StateId
 from ...design.records import Company, Screen
 from ...design.sides import TOWN, parts, point, told, words
-from ..drawn import FigureView
+from ..drawn import FigureView, Layer
 
 
 type States = Mapping[tuple[str, str], Cases[str]]
@@ -77,6 +77,11 @@ def states_of(rows: Sequence[Screen]) -> States:
 def feet_of(rows: Sequence[Screen]) -> dict[str, tuple[int, int]]:
     """Where the rows of `scenes` put a drawing that doesn't stand on its record's spot."""
     return {r.id: point(r.fields["foot"]) for r in rows if r.fields.get("foot")}
+
+
+def layers_of(rows: Sequence[Screen]) -> dict[str, Layer]:
+    """What the rows of `scenes` lay their drawings with, where one doesn't stand."""
+    return {r.id: Layer(r.fields["layer"]) for r in rows if "layer" in r.fields}
 
 
 def sprite(person: PersonId, record: Screen) -> str:

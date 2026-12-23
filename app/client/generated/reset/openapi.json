@@ -1298,6 +1298,18 @@
               }
             ],
             "description": "When it could be tapped, for a card the queue takes as `tap` that can't be yet: its price is in the stores, or the task that has the\nhands is done, as things go now. Null: it can be now, or nobody can say when."
+          },
+          "times": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How often the player did it, however it was asked for. Null: it doesn't repeat by their hand.",
+            "title": "Times"
           }
         },
         "required": [
@@ -1328,7 +1340,8 @@
           "blocked",
           "queue_as",
           "glows",
-          "opens_at"
+          "opens_at",
+          "times"
         ],
         "title": "Card",
         "type": "object"
@@ -2198,6 +2211,17 @@
         ],
         "title": "Landing",
         "type": "object"
+      },
+      "Layer": {
+        "description": "What a drawing is laid with. The order here is the order they are drawn in, and the foot only orders one with another in\nthe same layer (people are with STANDING).",
+        "enum": [
+          "ground",
+          "ground_light",
+          "standing",
+          "light"
+        ],
+        "title": "Layer",
+        "type": "string"
       },
       "Light": {
         "enum": [
@@ -3394,9 +3418,13 @@
             "type": "integer"
           },
           "y": {
-            "description": "Its foot. A piece further down is drawn over one further up.",
+            "description": "Its foot. A piece further down is drawn over one further up in the same layer.",
             "title": "Y",
             "type": "integer"
+          },
+          "layer": {
+            "$ref": "#/components/schemas/Layer",
+            "description": "The layers are drawn in the order that they are listed in. People stand."
           },
           "loop": {
             "anyOf": [
@@ -3415,6 +3443,7 @@
           "state",
           "x",
           "y",
+          "layer",
           "loop"
         ],
         "title": "Piece",

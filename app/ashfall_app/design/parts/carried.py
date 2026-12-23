@@ -24,7 +24,7 @@ class Keeps(Enum):
     BUILD = "build"
     """It ends, and what it took of the stores in `back` goes back into them. `leaves` is set if there was any."""
     OUTLIVES = "outlives"
-    """The card or rate goes on until `until`, which may read a later stretch. A card's share of every mix is the card `to`'s from then on."""
+    """The card or rate goes on until `until`, which may read a later stretch. A scene record isn't drawn while `until` holds. A card's share of every mix is the card `to`'s from then on."""
 
 
 @dataclass(frozen=True)

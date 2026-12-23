@@ -6,7 +6,7 @@ import { queueWay } from "../queue/way";
 import { named } from "../talk/leads";
 import { putNotes } from "../talk/notes";
 import { timeBar } from "./bar";
-import { factOf, type Card } from "./facts";
+import { factOf, held, type Card } from "./facts";
 import { ring } from "./glow";
 import { startWay } from "./go";
 import type { Looked } from "./looked";
@@ -17,6 +17,7 @@ export class CardRow {
   readonly node = el("li", "work-card");
   readonly head = el("button", "card-head");
   private readonly name = el("span", "card-name");
+  private readonly times = el("span", "card-times");
   /** What has to be on screen, whole, for the card to have been seen. */
   readonly top = el("div", "card-top");
   private readonly under = el("div", "card-under");
@@ -37,7 +38,7 @@ export class CardRow {
     this.head.type = "button";
     this.head.dataset["card"] = this.top.dataset["card"] = id;
     this.head.setAttribute("aria-expanded", "false");
-    this.head.append(this.name);
+    this.head.append(this.name, this.times);
     title.append(this.head);
     this.top.append(title, this.under);
     this.body.hidden = true;
@@ -53,6 +54,7 @@ export class CardRow {
     const { ctx } = this;
     const changes = this.looked.marked(card.card), opening = view.opened !== null;
     setText(this.name, card.name);
+    setText(this.times, card.times ? ` ${card.times}` : "");
     const place = el("span", "card-place");
     if (changes.has("first_shown")) place.append(mark(ctx, "first_shown"));
     if (card.at_place && card.at_place.id !== this.here) {
@@ -70,7 +72,7 @@ export class CardRow {
     if (!changes.has("first_shown")) said.append(...markOf(ctx, changes, "new_stage", "need_met", "price"));
     this.way.draw(card, view);
     this.go.draw(card, view, this.open);
-    const plain = opening && fact.shape === "open" && card.matters === "nothing";
+    const plain = opening && fact.shape === "open" && card.matters === "nothing" && !held(view, card);
     if (!plain || (this.go.button.hidden && this.way.button.hidden)) said.append(el("span", "fact-words", fact.text));   // the button beside it says as much
     this.under.replaceChildren(place, " ", said);
     this.bar.draw(card, view);

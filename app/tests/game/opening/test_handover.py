@@ -47,7 +47,7 @@ ASKED = OfferId("o_cart_opening")
 FIRST = 40_000
 """The first dawn: before the end of one play and after that of the others."""
 PLAYS = tuple(plays.heads())
-BUILT = ("build_shelter", "build_woodstack", "build_lean_to", "build_larder", "build_smoke_rack", "give_stool", "set_snare")
+BUILT = ("build_shelter", "build_woodstack", "build_lean_to", "build_larder", "build_smoke_rack", "build_fireback", "give_stool", "set_snare")
 
 
 @cache
@@ -385,7 +385,7 @@ def test_what_the_two_builds_took_is_told_and_nothing_else_is_kept(play: str) ->
     was, now = pair(play)
     assert set(now.story.states) == {"cart_news"}
     assert set(now.economy.stores) == {"heap", "damp_wood", "dry_wood", "stones", "roots", "smoked_strips", "meat"}
-    assert set(now.economy.cards) <= {CardId(c) for c in BUILT}
+    assert set(now.economy.cards) <= {CardId(c) for c in (*BUILT, "make_room")}
     assert decode(encode(now)) == now
     assert settled(now, made(), Seam()) == now
     assert was.economy.time == now.economy.time

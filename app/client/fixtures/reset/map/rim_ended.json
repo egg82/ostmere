@@ -85,7 +85,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c01",
@@ -140,7 +141,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    },
    {
     "card": "c02",
@@ -195,7 +197,8 @@
     "blocked": null,
     "queue_as": null,
     "glows": false,
-    "opens_at": null
+    "opens_at": null,
+    "times": null
    }
   ],
   "stores": [
@@ -570,6 +573,7 @@
      "state": "whole",
      "x": 90,
      "y": 300,
+     "layer": "standing",
      "loop": null
     },
     {
@@ -577,6 +581,7 @@
      "state": "whole",
      "x": 300,
      "y": 360,
+     "layer": "standing",
      "loop": null
     },
     {
@@ -584,6 +589,7 @@
      "state": "whole",
      "x": 510,
      "y": 420,
+     "layer": "standing",
      "loop": null
     },
     {
@@ -591,6 +597,7 @@
      "state": "whole",
      "x": 720,
      "y": 480,
+     "layer": "standing",
      "loop": {
       "frames": 8,
       "ms": 160
@@ -1167,6 +1174,7 @@
        "state": "whole",
        "x": 90,
        "y": 300,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1174,6 +1182,7 @@
        "state": "whole",
        "x": 300,
        "y": 360,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1181,6 +1190,7 @@
        "state": "whole",
        "x": 510,
        "y": 420,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1188,6 +1198,7 @@
        "state": "whole",
        "x": 720,
        "y": 480,
+       "layer": "standing",
        "loop": {
         "frames": 8,
         "ms": 160
@@ -1286,6 +1297,7 @@
        "state": "whole",
        "x": 90,
        "y": 300,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1293,6 +1305,7 @@
        "state": "whole",
        "x": 300,
        "y": 360,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1300,6 +1313,7 @@
        "state": "whole",
        "x": 510,
        "y": 420,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1307,6 +1321,7 @@
        "state": "whole",
        "x": 720,
        "y": 480,
+       "layer": "standing",
        "loop": {
         "frames": 8,
         "ms": 160
@@ -1405,6 +1420,7 @@
        "state": "whole",
        "x": 90,
        "y": 300,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1412,6 +1428,7 @@
        "state": "whole",
        "x": 300,
        "y": 360,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1419,6 +1436,7 @@
        "state": "whole",
        "x": 510,
        "y": 420,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1426,6 +1444,7 @@
        "state": "whole",
        "x": 720,
        "y": 480,
+       "layer": "standing",
        "loop": {
         "frames": 8,
         "ms": 160
@@ -1524,6 +1543,7 @@
        "state": "whole",
        "x": 90,
        "y": 300,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1531,6 +1551,7 @@
        "state": "whole",
        "x": 300,
        "y": 360,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1538,6 +1559,7 @@
        "state": "whole",
        "x": 510,
        "y": 420,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1545,6 +1567,7 @@
        "state": "whole",
        "x": 720,
        "y": 480,
+       "layer": "standing",
        "loop": {
         "frames": 8,
         "ms": 160
@@ -1643,6 +1666,7 @@
        "state": "whole",
        "x": 90,
        "y": 300,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1650,6 +1674,7 @@
        "state": "whole",
        "x": 300,
        "y": 360,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1657,6 +1682,7 @@
        "state": "whole",
        "x": 510,
        "y": 420,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1664,6 +1690,7 @@
        "state": "whole",
        "x": 720,
        "y": 480,
+       "layer": "standing",
        "loop": {
         "frames": 8,
         "ms": 160
@@ -1762,6 +1789,7 @@
        "state": "whole",
        "x": 90,
        "y": 300,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1769,6 +1797,7 @@
        "state": "whole",
        "x": 300,
        "y": 360,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1776,6 +1805,7 @@
        "state": "whole",
        "x": 510,
        "y": 420,
+       "layer": "standing",
        "loop": null
       },
       {
@@ -1783,6 +1813,7 @@
        "state": "whole",
        "x": 720,
        "y": 480,
+       "layer": "standing",
        "loop": {
         "frames": 8,
         "ms": 160
@@ -1883,6 +1914,7 @@
        "state": "whole",
        "x": 480,
        "y": 560,
+       "layer": "standing",
        "loop": null
       }
      ],

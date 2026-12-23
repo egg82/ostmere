@@ -16,6 +16,9 @@ from .source import Json, Source, both, is_list, is_record
 KEYS = {"people": "person", "pages": "place", "pictures": "picture", "handover": "name", "sum-names": "name", "poses": "person", "scenes": "record", "files": "piece"}
 KINDS = ("scene", "people", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names", "poses", "scenes", "files")
 WHENS = ("when", "opens")
+CONDITIONS = {("scene", "until"), ("pictures", "ash")}
+SAID = {"views": "size"}
+"""What each case of a list says, where that isn't the list's own word."""
 NAMES = {"screen": ("same_as", "ends", "keeps"), "scene": ("takes_over",)}
 """Fields that name records of the same kind."""
 STANDS = {"people": ("day.with", "day.idle", "night.with", "night.idle"), "scene": ("with", "idle"), "spots": ("instead",)}
@@ -65,7 +68,7 @@ class Pages:
         fields = {k: self.field(kind, at, k, v) for k, v in r.items() if k not in dropped}
         name = f"{r['kind']}:{r[key]}" if kind == "ui-words" else self.names("scene", at, r[key]) if kind == "scenes" else self.ident(kind, at, r[key])
         sides: dict[str, Json] = {"": r} if kind == "scene" else {s: r[s] for s in ("day", "night") if r[s]} if kind == "people" else {}
-        return Screen(kind, name, self.src.opened(at, when) if at else when, fields, StretchId(at),
+        return Screen(kind, name, self.src.opened(at, when, name=r["id"] if kind == "scene" else "") if at else when, fields, StretchId(at),
                       {s: self.company(at, there["with"]) for s, there in sides.items() if "with" in there},
                       {s: self.src.spot(there["idle"]) for s, there in sides.items() if "idle" in there},
                       self.src.cases(r["instead"], "spot", self.src.spot) if "instead" in r else ())
@@ -83,7 +86,7 @@ class Pages:
     def field(self, kind: str, at: str, key: str, value: Any) -> object:
         if key in NAMES.get(kind, ()):
             return tuple(self.names(kind, at, str(n)) for n in value) if is_list(value) else self.names(kind, at, str(value))
-        if kind == "scene" and key == "until":
+        if (kind, key) in CONDITIONS:
             return self.src.when(str(value))
         return self.plain(kind, key, value)
 
@@ -93,7 +96,7 @@ class Pages:
             return {k: self.plain(kind, k, v) for k, v in value.items() if f"{key}.{k}" not in (*DROPPED.get(kind, {}), *STANDS.get(kind, ()))}
         if is_list(value):
             if value and is_record(value[0]) and "when" in value[0]:
-                return self.src.cases(value, "state" if kind == "scenes" else key, lambda v: v)
+                return self.src.cases(value, "state" if kind == "scenes" else SAID.get(key, key), lambda v: tuple(v) if is_list(v) else v)
             return tuple(self.plain(kind, key, v) for v in value)
         return value
 

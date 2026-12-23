@@ -47,6 +47,27 @@ assert.equal(count(p), "");
 p = await up(at([{ stages, stage: 2, changes: [] }], { opened: null }));
 assert.equal(said(), undefined, "after the opening the row is as it was");
 
+const busy: Card["blocked"] = { reason: "not now", unmet: [], short: [], waits_for: [] };
+const line: Partial<Card> = { changes: [], group: null, queue_as: "run", one_tap: null, work: 6 };
+const under: Partial<View> = { queued: [{ kind: "run", card: "x0", name: "card 0", done_work: 0, work: 5 }], queued_on: 0 };
+const start = (id: string): FakeEl => row(p, id).querySelector(".card-go")!;
+const fact = (id: string): string | undefined => row(p, id).querySelector(".fact-words")?.textContent;
+p = await up(at([{ ...line, work: 5 }, { ...line, blocked: busy }], under));
+assert.equal(start("x0").hidden, true, "it is under way");
+assert.deepEqual([start("x1").hidden, start("x1").getAttribute("aria-disabled"), fact("x1")], [false, "true", "6s"], "its button is grey, and it says how long it takes");
+start("x1").click();
+await wait();
+assert.equal(p.server.asked.length, 0, "a grey button asks for nothing");
+send(p, at([line, line]));
+assert.deepEqual([start("x1").hidden, start("x1").getAttribute("aria-disabled"), fact("x1")], [false, "false", undefined]);
+start("x1").click();
+await wait();
+assert.equal(p.server.asked.length, 1);
+send(p, at([line, { ...line, blocked: { ...busy, short: [{ store: "s", name: "s", units: 1 }] } }], under));
+assert.equal(start("x1").hidden, true, "one that is short of something says that instead");
+p = await up(at([line, { ...line, group: "could_start", blocked: busy }], { ...under, opened: null }));
+assert.equal(start("x1").hidden, true, "after the opening the row is as it was");
+
 const day = { ...base.days[0]!, active: null };
 const above = (): boolean => {
   const all = p.root.querySelector(".work-page")!.children, bar = all.findIndex((n) => n.classList.contains("to-day"));

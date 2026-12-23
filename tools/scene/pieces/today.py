@@ -2,8 +2,8 @@
 
     { today = "day_three.daythree_fire.hearth 1 @0 | day_three.daythree_fire.pot" }
 
-Layers from the back to the front, each a function under tools/scene and its words: a whole number, `walls` for the ruin's
-outline, or `@n` for the n-th picture of the several that it returns. They draw on the whole scene at its own scale, so a
+Layers from the back to the front, each a function under tools/scene and its words: a number, `walls` for the ruin's
+outline, another word as it stands, or `@n` for the n-th picture of the several that it returns. They draw on the whole scene at its own scale, so a
 piece's states are cut out by one box and stay in register; the middle of that box's bottom edge is the piece's foot."""
 from __future__ import annotations
 
@@ -22,11 +22,13 @@ def layer(text: str) -> Image.Image:
     return made[picked[0]] if picked else made
 
 
-def word(text: str) -> int | Image.Image:
-    if text != "walls":
+def word(text: str) -> float | str | Image.Image:
+    if text == "walls":
+        from draw import parts
+        return parts.ruin().getchannel("A")
+    if text.isdigit():
         return int(text)
-    from draw import parts
-    return parts.ruin().getchannel("A")
+    return float(text) if text.replace(".", "", 1).isdigit() else text
 
 
 def scene(text: str) -> Image.Image:

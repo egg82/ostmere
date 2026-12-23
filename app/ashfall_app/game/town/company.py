@@ -11,7 +11,7 @@ from ...design.evaluate import first
 from ...design.ids import PersonId
 from ...design.records import Company, PieceTarget, Screen
 from ...engine.core.ids import CardId
-from ..drawn import FigureView, PieceView
+from ..drawn import FigureView, Layer, PieceView
 from .figures import Stand, States, away, moved
 from .pieces import spot_of
 
@@ -41,6 +41,8 @@ class Placed:
     """`figures.states_of` the scene records."""
     feet: Mapping[str, Point]
     """`figures.feet_of` them. Whatever is beside a thing keeps to the thing's spot."""
+    layers: Mapping[str, Layer]
+    """`figures.layers_of` them."""
     side: str
     work: str | None
     _beside: Counter[Point] = field(default_factory=Counter[Point])
@@ -94,10 +96,11 @@ class Placed:
 
     def pieces(self) -> tuple[PieceView, ...]:
         """One whose row shows nothing now isn't drawn, but what goes with it still has its place."""
+        order = [*Layer]
         out: list[PieceView] = []
         for ident, record in self.scene.items():
             at, cases = self.piece(ident), self.states.get((ident, self.side))
             state = None if cases is None else first(cases, self.facts.holds)
             if at is not None and (cases is None or state is not None):
-                out.append(PieceView(str(record.fields["piece"]), state, *self.feet.get(ident, at)))
-        return tuple(sorted(out, key=lambda p: (p.y, p.x)))
+                out.append(PieceView(str(record.fields["piece"]), state, *self.feet.get(ident, at), layer=self.layers.get(ident, Layer.STANDING)))
+        return tuple(sorted(out, key=lambda p: (order.index(p.layer), p.y, p.x)))

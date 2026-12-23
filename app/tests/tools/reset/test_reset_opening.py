@@ -90,6 +90,8 @@ PLANTS: dict[str, tuple[str, Callable[[list[Record]], object], str]] = {
     "what is carried, elsewhere": ("i-1/carried.jsonl", lambda r: r.append({"keeps": "state", "id": "cart_news"}), "carried.jsonl is for the opening alone"),
     "what is carried, with an unknown field": ("i-0/carried.jsonl", lambda r: r[0].update(mood=1), "no field mood"),
     "what is carried and isn't there": ("i-0/carried.jsonl", lambda r: r[0].update(id="gone"), "carries what isn't there: 'gone'"),
+    "a scene record of another stretch's, carried": ("i-0/carried.jsonl", lambda r: r.append({"keeps": "outlives", "id": "track", "until": "seen:B5"}), "carries what isn't there: 'track'"),
+    "a scene record, carried until nothing": ("i-0/carried.jsonl", lambda r: r.append({"keeps": "outlives", "id": "camp_fire", "until": "gone"}), "no state called 'gone'"),
     "carried in no way": ("i-0/carried.jsonl", lambda r: r[0].update(keeps="mist"), "can't be kept as 'mist'"),
     "carried until nothing": ("i-0/carried.jsonl", lambda r: having("until")(r).update(until="gone"), "no state called 'gone'"),
 }

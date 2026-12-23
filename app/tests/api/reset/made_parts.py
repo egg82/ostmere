@@ -3,7 +3,7 @@ screens to be tried on, and one id is never a name."""
 from ashfall_app.api.game import around as a, days as d, picture as p, words as w, work as k
 from ashfall_app.api.game.base import Amount, Motion, Price, Thing
 from ashfall_app.engine.core.units import QUANTITY_SCALE as Q
-from ashfall_app.game.drawn import Light
+from ashfall_app.game.drawn import Layer, Light
 from ashfall_app.game.told import LinkTo, Voice
 from ashfall_app.game.work import CardGroup, Matters
 
@@ -31,7 +31,7 @@ def line(i: int | str, text: str, voice: Voice = Voice.TELLING, who: Thing | Non
 def picture(drawing: str = "town", light: Light = Light.DAY, figures: int = 8) -> p.Picture:
     return p.Picture(
         drawing=drawing, shows="A yard with three sheds and a painted door", width=960, height=832, light=light,
-        pieces=[p.Piece(piece=f"shed_{i}", state="whole", x=90 + 210 * i, y=300 + 60 * i,
+        pieces=[p.Piece(piece=f"shed_{i}", state="whole", x=90 + 210 * i, y=300 + 60 * i, layer=Layer.STANDING,
                         loop=p.Loop(frames=8, ms=160) if i == 3 else None) for i in range(4)],
         figures=[p.Figure(person=t.id, name=t.name, sprite=f"sprite_{t.id}", pose="standing", x=100 + 22 * (i % 30), y=340 + 40 * (i // 30))
                  for i, t in enumerate(PEOPLE[:figures])],
@@ -82,7 +82,7 @@ def card(i: int, group: CardGroup | None = CardGroup.COULD_START, **over: object
         paragraphs=["Two coats, and a day to dry between them."], at_place=TOWN, group=group, changes=[], matters=Matters.PRICE, stage=1,
         stages=[k.Stage(stage=1, done=False, takes=[amount(1, 6)], waits=[])], price=[price(1, 6, 9)], price_if_tapped=None,
         ready_at=None, back_at=None, out=[], least=0, most=0, if_empty=None, usual=[], settings=[], count=None, links=[],
-        work=6 * 3600, nobody_on=False, one_tap=None, blocked=None, queue_as=None, opens_at=None, glows=False,
+        work=6 * 3600, nobody_on=False, one_tap=None, blocked=None, queue_as=None, opens_at=None, glows=False, times=None,
     )
     return k.Card.model_validate({**{f: getattr(base, f) for f in k.Card.model_fields}, **over})
 

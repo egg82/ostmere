@@ -219,11 +219,11 @@ Serves: `i-1/scene.jsonl`, `frost`, `i-2/scene.jsonl`, `fog`. Carried by: `scene
 **SC58.** Day and night each have their own drawing where the sheet gives one. The town's day and night follow the story's clock and not the player's.
 Serves: `scene.jsonl` (`day`, `night`); `docs/decisions/clock.md`. Carried by: Clock, `scene/light.ts`. Checked by: one still for each, in each act.
 
-**SC59.** Everybody in town is at the spot, in the pose and with the sprite of their first record that holds, by day and by night. Somebody who is away isn't drawn. A spot holds as many as it says. Whoever is in the scene is placed first, and when a picture's places are gone the rest aren't drawn.
+**SC59.** Everybody in town is at the spot, in the pose and with the sprite of their first record that holds, by day and by night, each side by itself: whoever works elsewhere by day and sleeps in town is drawn there at night. Somebody who is away isn't drawn. A spot holds as many as it says. Whoever is in the scene is placed first, and when a picture's places are gone the rest aren't drawn.
 Serves: `people.jsonl`. Carried by: Living world. Checked by: a script over random players that lists everybody who shares a spot or has none, which must come back empty.
 
-**SC60.** Tapping a person in the picture says who they are, what they're doing and why they can't be sent, and links to their page.
-Serves: `people.jsonl` (`job`); Issue UI. Carried by: `ui/town/personpage.ts`; the tap is new. Checked by: tapping five people on the phone, including two who stand close together.
+**SC60.** Tapping a person in the picture says who they are, the card they are on by its name if they are on one, and why they can't be sent, and links to their page.
+Serves: `play.jsonl` (a card's label; `job` in `people.jsonl` is a writer's note); Issue UI. Carried by: `ui/town/personpage.ts`; the tap is new. Checked by: tapping five people on the phone, including two who stand close together.
 
 **SC61.** On the phone the picture shows the part of town where something is happening, and can be dragged to the rest. That is the newest open question or scene, else the newest finished build, else where the player is drawn. It never pushes the question or the goal off the first screen.
 Serves: `scene.jsonl` (`at`), whose places spread over the whole town; Issue UI ("mostly on a phone"). Carried by: `scene/crop.ts`, `scene/focus.ts`. Checked by: the late save on the phone.

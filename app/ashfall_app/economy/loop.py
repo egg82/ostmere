@@ -12,7 +12,7 @@ from ..design.conditions import Facts, Name
 from ..design.ids import StateId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.state import Pause
-from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
+from ..engine.core.units import QUANTITY_SCALE
 from .again import left, returned, taken_over
 from .cardlife.away import let_go
 from .cardlife.hurts import hurt_now
@@ -23,9 +23,10 @@ from .live import LiveFacts
 from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, last_work, turns
 from .night import LIT, darkened, went_dark
 from .hands.called import begins, counted, full_at, marks
-from .hands.claims import left_of, on_owed, pace, worked
+from .hands.claims import left_of, on_owed, worked
 from .hands.mixes import latched, order_now
 from .hands.people import hands_now, room_now
+from .hands.times import worked_at
 from .plan import plan_of
 from .settling.day import Day, a_day
 from .settling.spans import moved, reaches
@@ -193,7 +194,7 @@ def next_finish(at: Instant) -> tuple[int, CardId] | None:
     due = [(state.ends, card) for card, state in economy.cards.items() if state.ends is not None and not state.held]
     due += [(economy.time, card) for card, state in economy.cards.items() if state.held and state.lit]
     for card, (hands, left) in paces(at.town, at.table.hands).items():
-        when = reaches(hands / RATE_SCALE, economy.time, left) if left else economy.time
+        when = reaches(hands, economy.time, left) if left else economy.time
         due += [(when, card)] if when is not None else []
     return min(due, default=None)
 
@@ -217,7 +218,7 @@ def events(at: Instant) -> list[int]:
     for (card, store), left in at.wants.items():
         more = left - amount_in(economy, store)
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
-    out += [reaches(pace(hands), economy.time, left_of(economy.claims[n])) for n, hands in at.owed.items()]
+    out += [reaches(hands, economy.time, left_of(economy.claims[n])) for n, hands in at.owed.items()]
     out += [reaches(pace, economy.time, left) for pace, left in turns_at(at.town, at.table.each)]
     out += [*(case.ends for case in economy.cases), full_at(at.town, at.table.each)]
     out += [since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL)]
@@ -229,7 +230,7 @@ def after(at: Instant, to: int) -> Economy:
     was = {s: amount_in(economy, s) for s in sorted({*economy.stores, *at.table.rates})}
     amounts = {s: there + moved(at.table.rates.get(s, NONE), economy.time, to) for s, there in was.items()}
     cellar.held_to(at.town, was, amounts, at.caps)
-    tallies = tallied(at.town.plan, economy.tallies, at.table.lines, economy.time, to)
+    tallies = tallied(at.town.plan, economy.tallies, at.table.lines, economy.time, to) | worked_at(at.town, at.table.each, to)
     cards = dict(economy.cards)
     for (card, store), rate in at.table.piles.items():
         state = cards.get(card, CardState())
@@ -238,9 +239,9 @@ def after(at: Instant, to: int) -> Economy:
     for card, (hands, left) in paces(at.town, at.table.hands).items():
         state = cards[card]
         assert state.work is not None
-        done = min(left, moved(hands / RATE_SCALE, economy.time, to))
+        done = min(left, moved(hands, economy.time, to))
         cards[card] = replace(state, work=replace(state.work, start_value=state.work.start_value + done))
-    claims = tuple(c for n, claim in enumerate(economy.claims) if (c := worked(claim, moved(pace(at.owed.get(n, NONE)), economy.time, to), at.town.plan.awaiting, to)))
+    claims = tuple(c for n, claim in enumerate(economy.claims) if (c := worked(claim, moved(at.owed.get(n, NONE), economy.time, to), at.town.plan.awaiting, to)))
     if to > economy.time and digging(at.town.plan, at.table):
         tallies[DUG] = economy.dusk
     return replace(counted(at.town, at.table.each, to), time=to, stores={s: put(n, to) for s, n in amounts.items()}, cards=cards, claims=claims,

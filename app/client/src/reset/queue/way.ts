@@ -26,7 +26,7 @@ export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLE
     draw: (card, view) => {
       shown = { card, view };
       doing.draw(view);
-      const queued = view.queued.some((q) => q.kind !== "mix" && q.card === card.card);
+      const queued = view.queued.some((q, n) => q.kind !== "mix" && q.card === card.card && n !== view.queued_on);
       button.hidden = !queued && (card.queue_as !== "tap" || card.opens_at === null);
       if (button.hidden) return;
       const words = ctx.word(queued ? "queued" : "when_ready");

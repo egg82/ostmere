@@ -1,0 +1,18 @@
+// The card that the hands are on doesn't stand "in Next" as well, unless another round of it does.
+import assert from "node:assert/strict";
+import type { Wire } from "../../../src/api/reset";
+import { changed, page, payload, wait } from "../page";
+
+type Shown = Wire["Shown"];
+const day = payload<Shown>("first_day").view, card = day.cards[3]!;
+const run = (done_work: number): Wire["View"]["queued"][number] => ({ kind: "run", card: card.card, name: card.name, work: 5, done_work });
+const p = await page(["first_day"]);
+const inNext = async (queued: Wire["View"]["queued"], queued_on: number | null): Promise<boolean> => {
+  p.held.take(changed({ kind: "view", view: day } as Shown, (v) => ({ ...v, queued, queued_on })));
+  await wait();
+  const row = p.root.querySelectorAll(".work-card").find((n) => n.querySelector(".card-name")?.textContent === card.name)!;
+  return !row.querySelector(".card-queue")!.hidden;
+};
+assert.equal(await inNext([run(0)], null), true);
+assert.equal(await inNext([run(2)], 0), false);
+assert.equal(await inNext([run(2), run(0)], 0), true);

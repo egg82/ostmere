@@ -248,9 +248,9 @@ def _queue(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | Refus
 def _until_fits(town: Town, until: Until) -> bool:
     match until:
         case StoreAt(store, level):
-            return store in town.plan.catalogue.stores and level >= 0
+            return store in town.plan.catalogue.shown_stores and level >= 0
         case StoreShare(store, share_bp):
-            return store in town.plan.catalogue.stores and store not in town.plan.uncapped and 0 < share_bp <= WHOLE
+            return store in town.plan.catalogue.shown_stores and store not in town.plan.uncapped and 0 < share_bp <= WHOLE
         case SkillAt(skill, level):
             return level > 0 and any(lift_of(effect) == skill for effect in town.plan.lifts)
 
@@ -268,7 +268,7 @@ def _shut(town: Town, name: CardId, who: PersonId | CrewId) -> Why | None:
 def _rule_fits(catalogue: Catalogue, rule: Rule) -> bool:
     match rule.when:
         case StoreLevel(store, over, level, until):
-            return store in catalogue.stores and min(level, until) >= 0 and (until <= level if over else until >= level)
+            return store in catalogue.shown_stores and min(level, until) >= 0 and (until <= level if over else until >= level)
         case SeasonIs(season):
             return SEASON in catalogue.states and season in catalogue.states[SEASON].values
         case Otherwise():

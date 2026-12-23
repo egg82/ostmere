@@ -15,7 +15,7 @@ def first_day() -> dict[str, object]:
             a.Felt(need="n02", name="peckish", costs_now="+40% biscuits eaten", tone=Tone.HUNGRY),
             a.Felt(need="n03", name="yawning", costs_now="-35% brush speed", tone=Tone.TIRED)]
     return {"camp": camp(), "coming": a.Coming(at=NOW + 420, later=False), "felt": felt, "opened": a.Opened(open_parts=[PagePart.BOOK, PagePart.MIX], open_skills=["k1"]), "cards": [card(1, one_tap=CardTap.START, glows=True), card(2, matters=Matters.SHORT, price=[price(1, 6, 2)], blocked=short),
-                                    card(3, blocked=waiting)]}
+                                    card(3, blocked=waiting, times=0), card(4, one_tap=CardTap.START, times=8)]}
 
 
 def camp(**over: object) -> a.Camp:

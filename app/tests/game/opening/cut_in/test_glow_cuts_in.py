@@ -14,7 +14,7 @@ from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import Refusal, Send, SetQueue, SetRules, Why
 from ashfall_app.game.api import Done, act, advance, view, visit
 from ashfall_app.game.save import Save
-from tests.economy.small import HOUR, line
+from tests.economy.small import HAND_HOUR, HOUR, line
 from tests.game.joined import start
 from tests.game.opening.cut_in.test_cut_in import FIRST, SECOND, at_work, by_entry, by_rule, has_hands, tap, tapped_card
 from tests.game.opening.cut_in.test_cut_in import made as jobs_made
@@ -80,7 +80,7 @@ def test_it_takes_the_hands_from_a_card_that_an_entry_or_a_rule_has(put: Callabl
     after = tap(save, catalogue, RING, NOW)
     assert (has_hands(after), after.economy.orders.queue) == (RING, queue)
     work = after.economy.cards[FIRST].work
-    assert work is not None and work.start_value == HOUR
+    assert work is not None and work.start_value == HAND_HOUR
 
 
 @pytest.mark.parametrize("at_line", [queued_line, ruled_line, lapsed_line])
@@ -93,6 +93,15 @@ def test_it_takes_the_hands_from_a_line_which_keeps_its_count_and_gets_no_entry(
     entry = next((e.done for e in save.economy.orders.queue if isinstance(e, QueuedRun)), save.economy.days[PLAYER].bars.get(CHOP, 0))
     assert entry == HOUR * 1000
     assert (after.economy.orders.queue, after.economy.days[PLAYER].bars) == (save.economy.orders.queue, save.economy.days[PLAYER].bars)
+
+
+@pytest.mark.parametrize("put", [by_entry, by_rule, rule_off])
+def test_a_line_that_waits_half_done_keeps_its_count_when_a_job_is_cut_in_on(put: Callable[[Save], Save]) -> None:
+    catalogue, half = made(), {CHOP: HOUR * 1000}
+    save = put(at_work(catalogue, fullness=9))
+    days = {PLAYER: replace(save.economy.days[PLAYER], bars=half)}
+    after = tap(replace(save, economy=replace(save.economy, days=days)), catalogue, RING, NOW)
+    assert (has_hands(after), after.economy.days[PLAYER].bars) == (RING, half)
 
 
 def test_it_does_not_take_them_from_a_card_that_the_player_tapped() -> None:

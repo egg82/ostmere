@@ -209,3 +209,5 @@ class Card(Wire):
     opens_at: At | None
     """When it could be tapped, for a card the queue takes as `tap` that can't be yet: its price is in the stores, or the task that has the
     hands is done, as things go now. Null: it can be now, or nobody can say when."""
+    times: int | None
+    """How often the player did it, however it was asked for. Null: it doesn't repeat by their hand."""

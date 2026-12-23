@@ -5,7 +5,7 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.game.calendar import Calendar
-from ashfall_app.game.drawn import Light, PieceView
+from ashfall_app.game.drawn import Layer, Light, PieceView
 from ashfall_app.game.town import light_at, town_name
 from tests.town.sheets import facts, look, one, shows, spot, thing, things, town
 
@@ -112,6 +112,16 @@ def test_a_row_with_a_foot_draws_its_piece_there_and_what_is_beside_it_keeps_to_
     before = {p.piece: (p.x, p.y) for p in plain.pieces}
     assert (7, 9) not in before.values()
     assert {p.piece: (p.x, p.y) for p in seen.pieces} == before | {"well": (7, 9)}
+
+
+def test_what_lies_flat_is_under_all_that_stands_however_low_its_foot() -> None:
+    scene = [thing("cairn", "hill"), thing("frost", "yard"), thing("glow", "yard"), thing("beam", "hill")]
+    rows = [shows("i-1/cairn", "up"), shows("i-1/frost", "white") | {"layer": "ground"},
+            shows("i-1/glow", "red") | {"layer": "ground_light"}, shows("i-1/beam", "warm") | {"layer": "light"}]
+    seen = look(town(spots=SPOTS, scene=scene, scenes=rows))
+    assert seen is not None
+    assert [(p.piece, p.layer) for p in seen.pieces] == [
+        ("frost", Layer.GROUND), ("glow", Layer.GROUND_LIGHT), ("cairn", Layer.STANDING), ("beam", Layer.LIGHT)]
 
 
 def test_a_picture_with_no_size_in_pixels_is_not_drawn() -> None:
