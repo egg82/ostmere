@@ -27,7 +27,7 @@ class Told:
     story: Story
     scenes: tuple[Scene, ...]
     lines: tuple[Said, ...]
-    """Replies, talk, notes and journal pages, in the order they play."""
+    """Replies and talk, in the order they play. Journal pages are in the story's own journal."""
     asks: tuple[Ask, ...]
     changed: frozenset[Name]
     more: bool = False
@@ -37,6 +37,8 @@ class Told:
     """From `arrive` alone: what the next call in this visit takes."""
     home: tuple[Said, ...] = ()
     """The coming-home scene, before anything else (EN24)."""
+    notes: tuple[Said, ...] = ()
+    """Screen notes that came true, for the page to keep until dismissed."""
 
 
 @dataclass(frozen=True)
@@ -119,9 +121,9 @@ def arrive(story: Story, catalogue: Catalogue, facts: Facts, arrival: Arrival,
     opened = scenes.at_once(work, arrival.after_night, progress.played)
     if opened is not None:
         return _scene(work, opened, store, Progress((), (*progress.played, opened.id), progress.said))
-    said = talk.talk(work, arrival.raids) if arrival.began else ()
+    said = talk.talk(work, arrival.raids, arrival.began)
     questions.asked(work)
-    return replace(_told(work), lines=said)
+    return replace(_told(work), lines=said.lines, notes=said.notes)
 
 
 def _opening(work: Working, arrival: Arrival) -> Told:

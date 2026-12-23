@@ -1,0 +1,156 @@
+"""Chatter, nags, journal pages, screen notes and raid lines (EN12, EN68, EN72, EN80)."""
+from collections import Counter
+from dataclasses import replace
+
+import pytest
+import sheet_model
+
+from ashfall_app.design.catalogue import Catalogue, Sum
+from ashfall_app.design.conditions import ALWAYS, Case
+from ashfall_app.design.ids import PlaceId, SumId
+from ashfall_app.design.records import Blank, Line, Slot, StateDef, StateKind
+from ashfall_app.design.sum_language import Count
+from ashfall_app.engine.core.ids import LineKey, StoreId
+from ashfall_app.game.page import Page
+from ashfall_app.game.save import Save
+from ashfall_app.game.visits import LookedIn
+from ashfall_app.story.state import Said
+from tests.design.design_sheets import SHEETS
+from tests.story import reader_visits
+from tests.story.small import TWO_ID, World, beat, card, catalogue, flag, line, look, new, owe, sit, state, with_states
+
+
+def chat(name: str, seq: int = 1, **more: object) -> Line:
+    return line(name, Slot.CHATTER, seq, who="ann", **more)
+
+
+def nag(name: str, seq: int = 1) -> Line:
+    return line(name, Slot.NAG, seq)
+
+
+def said(got: LookedIn) -> list[str]:
+    return [x.line for x in got.lines]
+
+
+def two_stretches(*lines: Line, states: tuple[StateDef, ...] = (), act: int = 1) -> Catalogue:
+    made = catalogue(lines=lines, states=states, second_opens=flag("on"))
+    return replace(made, stretches=(made.stretches[0], replace(made.stretches[1], act=act)))
+
+
+def visits(made: Catalogue, save: Save, many: int) -> list[list[str]]:
+    out = list[list[str]]()
+    for _ in range(many):
+        got = look(save, made, 1)
+        save = got.save
+        out.append(said(got))
+    return out
+
+
+def test_en72_a_visit_has_two_chatter_lines_and_one_nag_the_latest_stretch_first_and_each_once() -> None:
+    made = two_stretches(chat("old.1"), chat("old.2", 2), chat("new.1", at=TWO_ID), nag("nag.1"), nag("nag.2", 2))
+    assert visits(made, with_states(new(made), on=True), 3) == [["new.1", "old.1", "nag.1"], ["old.2", "nag.2"], []]
+
+
+def test_en71_once_one_version_of_a_line_is_said_no_other_plays() -> None:
+    made = catalogue(lines=(chat("first", when=flag("on")), chat("second")), states=(state("on"),))
+    save = look(with_states(new(made), on=False), made, 1).save
+    assert save.story.said == {"second"}
+    assert said(look(with_states(save, on=True), made, 1)) == []
+
+
+def test_en72_an_acts_chatter_stops_when_the_next_act_opens_and_its_journal_does_not() -> None:
+    made = two_stretches(chat("old"), chat("new", at=TWO_ID), line("page", Slot.JOURNAL), act=2)
+    got = look(with_states(new(made), on=True), made, 1)
+    assert said(got) == ["new"] and [x.line for x in got.save.story.journal] == ["page"]
+
+
+def test_en12_a_hushed_line_plays_later() -> None:
+    made = two_stretches(chat("old"), states=(replace(state("mourning"), hushes=TWO_ID),))
+    held = look(with_states(new(made), mourning=True), made, 1)
+    assert said(held) == [] and said(look(with_states(held.save, mourning=False), made, 1)) == ["old"]
+
+
+def test_en72_a_journal_page_and_a_note_are_written_once_as_each_becomes_true() -> None:
+    lines = (line("page", Slot.JOURNAL, when=flag("on")), replace(line("page.n", Slot.JOURNAL), text=""),
+             line("note", Slot.SCREEN, when=flag("on")))
+    made = catalogue(lines=lines, states=(state("on"),))
+    before = look(new(made), made, 1)
+    assert (before.save.story.journal, before.notes) == ((), ())
+    due = look(with_states(before.save, on=True), made, 1)
+    assert [x.line for x in due.save.story.journal] == ["page"] and [x.line for x in due.notes] == ["note"] and said(due) == []
+    after = look(due.save, made, 1)
+    assert (after.save.story.journal, after.notes) == (due.save.story.journal, ())
+
+
+def test_en72_a_page_and_a_note_that_come_true_while_the_page_is_open_are_written_then() -> None:
+    lines = (line("page", Slot.JOURNAL), line("note", Slot.SCREEN), chat("talk"), nag("nag"))
+    made = catalogue((beat("b", stage=("hut", 1)),), lines, (card("hut"),))
+    save = look(new(made), made, 1).save
+    save = replace(save, story=replace(save.story, said=frozenset(), journal=()))
+    got = sit(owe(save, "hut"), made, World({"hut": 1}))
+    assert not got.began and said(got) == []
+    assert [x.line for x in got.save.story.journal] == ["page"] and [x.line for x in got.notes] == ["note"]
+
+
+def counted() -> Catalogue:
+    made = catalogue(lines=(replace(line("page", Slot.JOURNAL), text="We have {n}.",
+                                    blanks={"n": Blank((Case(ALWAYS, SumId("it")),), "")}),),
+                     states=(state("sacks", StateKind.COUNT),))
+    body = Count("sacks")
+    return replace(made, sums={SumId("it"): Sum(SumId("it"), body)})
+
+
+def test_en80_a_page_keeps_the_number_it_was_written_with() -> None:
+    made = counted()
+    save = look(with_states(new(made), sacks=3), made, 1).save
+    later = look(with_states(save, sacks=7), made, 1).save
+    assert [x.text for x in later.story.journal] == ["We have three."]
+
+
+def raided(save: Save, *places: str) -> Save:
+    untold = tuple((PlaceId(p), StoreId("wood"), 3) for p in places)
+    return replace(save, economy=replace(save.economy, raids=replace(save.economy.raids, untold=untold)))
+
+
+def test_en68_a_raid_is_told_by_the_latest_stretchs_line_that_holds_one_for_each() -> None:
+    lines = (line("old", Slot.RAID), line("new", Slot.RAID, at=TWO_ID, when=flag("late")))
+    made = catalogue(lines=lines, states=(state("late"),), second_opens=flag("on"))
+    save = with_states(new(made), on=True, late=False)
+    assert said(look(raided(save, "road"), made, 2)) == ["old"]
+    assert said(look(raided(with_states(save, late=True), "road", "gate"), made, 2)) == ["new", "new"]
+
+
+STRETCHES = tuple(sorted(p.parent.name for p in SHEETS.glob("*/stretch.json")))
+
+
+@pytest.mark.parametrize("stretch", ("i-4", "ii-4", "iii-5", "v-5"))
+def test_en72_over_the_readers_visits_nobody_hears_a_line_twice_or_too_many(made: Catalogue, stretch: str,
+                                                                          monkeypatch: pytest.MonkeyPatch) -> None:
+    """The reader's players, with what the game has said carried from each visit to the next."""
+    assert stretch in STRETCHES
+    once = {x.id: (x.stretch, x.seq, x.where) for where in (Slot.CHATTER, Slot.NAG, Slot.JOURNAL, Slot.SCREEN)
+            for x in made.lines[where]}
+    heard: dict[str, object] = {"said": frozenset[LineKey](), "journal": tuple[Said, ...]()}
+    told: list[list[LineKey]] = []
+    game = reader_visits.visit
+
+    def carried(save: Save, book: Catalogue, *rest: object) -> LookedIn:
+        story = save.story
+        story = replace(story, said=(story.said - once.keys()) | heard["said"], journal=heard["journal"])  # type: ignore[operator, arg-type]
+        got = game(replace(save, story=story, page=Page()), book, *rest)  # type: ignore[arg-type]
+        heard["said"] = got.save.story.said & once.keys()
+        pages = got.save.story.journal[len(story.journal):]
+        heard["journal"] = got.save.story.journal
+        told.append([x.line for x in (*got.lines, *got.notes, *pages) if x.line in once])
+        return got
+
+    monkeypatch.setattr(reader_visits, "visit", carried)
+    sheets = sheet_model.load(SHEETS)
+    upto = next(n for n, s in enumerate(sheets, 1) if s.id == stretch)
+    reader_visits.compare(made, sheets[:upto], 1)
+    all_told = [once[x] for visit_told in told for x in visit_told]
+    assert not [x for x, n in Counter(all_told).items() if n > 1]
+    for visit_told in told:
+        slots = Counter(once[x][2] for x in visit_told)
+        assert slots[Slot.CHATTER] <= 2 and slots[Slot.NAG] <= 1, slots
+    assert {Slot.CHATTER, Slot.JOURNAL} <= {x[2] for x in all_told}

@@ -25,6 +25,7 @@ class LookedIn:
     scenes: tuple[Scene, ...] = ()
     results: tuple[Result, ...] = ()
     lines: tuple[Said, ...] = ()
+    notes: tuple[Said, ...] = ()
 
 
 def visit(save: Save, catalogue: Catalogue, now: int, asks: Asks, seam: Seam) -> LookedIn:
@@ -46,7 +47,8 @@ def visit(save: Save, catalogue: Catalogue, now: int, asks: Asks, seam: Seam) ->
         progress = step.progress
     save = _shown(save, catalogue, look.began, seam)
     return LookedIn(save, look.began, calendar.away, told[0].home, tuple(s for t in told for s in t.scenes),
-                    tuple(r for t in told for r in t.results), tuple(line for t in told for line in t.lines))
+                    tuple(r for t in told for r in t.results), tuple(line for t in told for line in t.lines),
+                    tuple(note for t in told for note in t.notes))
 
 
 def _step(save: Save, catalogue: Catalogue, arrival: Arrival, progress: Progress | None, seam: Seam) -> tuple[Told, Save]:
