@@ -37,6 +37,8 @@ class Matters(Enum):
     TIME_LEFT = "time_left"
     SHORT = "short"
     PRICE = "price"
+    NEED = "need"
+    """An unmet need of the next stage, in the card's `need`."""
     COUNT = "count"
     NOTHING = "nothing"
 
