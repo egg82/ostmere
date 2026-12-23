@@ -4,18 +4,19 @@ from dataclasses import dataclass, field, replace
 from enum import Enum
 from fractions import Fraction
 
-from ..design.cards import Outcome, Sets
+from ..design.cards import Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import Effect
-from ..design.ids import ConsumerId, OutcomeId, PersonId, StateId
+from ..design.ids import ConsumerId, PersonId, StateId
 from ..design.records import Move
 from ..design.scenes.moves import Held
 from ..engine.core.ids import CardId, SkillId, StoreId
 from .again import afresh, turned
 from .cardlife.away import looked_in, night_away
 from .cardlife.hurts import up_again
-from .cards import chosen, light, send, state_of
+from .cardlife.odds import Odds, odds_now, roll
+from .cards import chosen, light, send, set_now, state_of
 from .changes import held as held_in
 from .changes import in_piles, move, pay, show, tell_raids
 from .changes import price as price_of
@@ -118,6 +119,8 @@ def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int
     loop.now()
     before = dict(loop.live.counts)
     finished = loop.run(to, watched, seen)
+    if finished and finished.last and (state := state_of(loop.economy, finished.card)).chances:
+        finished = replace(finished, outcome=roll(seed, finished.card, state.turns, state.chances))
     stopped = finished is not None or loop.turned or bool(loop.sets or loop.afresh)
     return replace(_step(loop, before, facts, finished, (*loop.afresh, *loop.left)), sets=loop.sets, stopped=stopped)
 
@@ -212,25 +215,10 @@ def measure(economy: Economy, catalogue: Catalogue, facts: Facts) -> Mapping[Sta
     return dict(loop.live.counts)
 
 
-@dataclass(frozen=True)
-class Odds:
-    """What the card shows and what the roll uses: one value, from one function (EN48)."""
-
-    known: bool
-    """False: the screen says nobody knows, and gets no figures."""
-    chances: tuple[tuple[OutcomeId, Fraction], ...]
-    """Those that can happen to this party, adding up to exactly 1."""
-
-
 def odds(economy: Economy, catalogue: Catalogue, facts: Facts, card: CardId, party: tuple[PersonId, ...]) -> Odds:
     """Pure in its arguments, so a party nobody has sent can be asked about."""
-    raise NotImplementedError
-
-
-def roll(seed: int, card: CardId, turn: int, chances: Odds, outcomes: tuple[Outcome, ...]) -> OutcomeId:
-    """Decided by the save's seed, the card and its try (`turn` is CardState.turns) alone,
-    never by the clock or how often the game was opened (EN49)."""
-    raise NotImplementedError
+    there, asked = town(economy, catalogue, facts), catalogue.cards[card]
+    return odds_now(there, asked, party, set_now(asked, there.facts))
 
 
 @dataclass(frozen=True)

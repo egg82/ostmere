@@ -107,7 +107,7 @@ def test_a_card_that_sends_its_own_cant_be_stopped_yet() -> None:
 @pytest.mark.parametrize(("change", "people", "reason"), [
     ({}, (), Why.PARTY_SIZE), ({}, (A, B, C), Why.PARTY_SIZE), ({}, (A, A), Why.BAD_SHAPE), ({}, (PersonId("nobody"),), Why.NOT_OFFERED),
     ({"inputs": {"ore": 5}}, (A,), Why.SHORT), ({"needs": {1: Atom(Fact.STATE, "ready")}}, (A,), Why.GREYED),
-    ({"outcomes": (Outcome(OutcomeId("won"), ALWAYS, (), {}),)}, (A,), Why.NOT_BUILT), ({"at_dawn": True}, (A,), Why.NOT_BUILT)])
+    ({"at_dawn": True}, (A,), Why.NOT_BUILT)])
 def test_sending_is_refused_for_the_reason_the_board_gives(change: dict[str, Any], people: tuple[PersonId, ...], reason: Why) -> None:
     game = made(walk(**change))
     save = start(game)
