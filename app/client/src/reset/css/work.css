@@ -50,7 +50,7 @@
 .work-card:has(> .card-go:not([hidden])) > .card-top { flex: 1 1 11rem; min-width: 0; }
 .work-card:has(> .card-go:not([hidden])) > :not(.card-top, .card-go, .card-queue) { flex: 0 0 100%; min-width: 0; }
 .card-go { margin: .4rem 1rem .4rem auto; min-width: 5.5rem; }
-.card-bar { height: 2px; margin: 0 1rem .6rem; background: var(--track); }
+.card-bar { box-sizing: border-box; height: calc(2px + .6rem); padding: 0 1rem .6rem; background: var(--track) content-box; }
 .card-fill { display: block; height: 100%; background: var(--ember); transform-origin: 0 0; animation: card-fill var(--left) linear both; }
 @keyframes card-fill { from { transform: scaleX(var(--from)); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .card-fill { animation: none; transform: scaleX(var(--done)); } }

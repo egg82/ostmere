@@ -65,10 +65,11 @@ export class CardRow {
     const fact = factOf(ctx, view, card);
     const said = el("span", `card-fact ${fact.shape}`);
     if (!changes.has("first_shown")) said.append(...markOf(ctx, changes, "new_stage", "need_met", "price"));
-    said.append(el("span", "fact-words", fact.text));
-    this.under.replaceChildren(place, " ", said);
     this.way.draw(card, view);
     this.go.draw(card, view, this.open);
+    const plain = view.opened !== null && fact.shape === "open" && card.matters === "nothing";
+    if (!plain || (this.go.button.hidden && this.way.button.hidden)) said.append(el("span", "fact-words", fact.text));   // the button beside it says as much
+    this.under.replaceChildren(place, " ", said);
     this.bar.draw(card, view);
     this.node.classList.toggle("marked", changes.size > 0);
     putNotes(this.notes, ctx.notes.beside(ctx, view, "card", card.card));

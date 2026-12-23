@@ -7,7 +7,6 @@ import { goneNodes, saidNodes } from "../party/ended";
 import type { View } from "../shell/screen";
 import { CardRow } from "./card";
 import { endsOf, going, type Card } from "./facts";
-import { Last } from "./last";
 import { Looked } from "./looked";
 import { queueList } from "../queue/list";
 
@@ -39,7 +38,6 @@ export function workPage(ctx: TabContext): Tab {
   const queue = queueList(ctx);
   const said = el("div", "work-said");
   said.setAttribute("role", "status");
-  const last = new Last();
   node.append(said, day.node, queue.node, ...groups.map((g) => g.box), empty, standing);
   let rows = new Map<string, CardRow>();
   const places = new Map<string, { node: HTMLElement }>();
@@ -51,7 +49,7 @@ export function workPage(ctx: TabContext): Tab {
 
   function draw(sent: View): void {
     shown = sent;
-    const view = last.of(sent, node.isConnected && document.visibilityState !== "hidden"), opening = view.opened !== null;
+    const view = ctx.last.of(sent, node.isConnected && document.visibilityState !== "hidden"), opening = view.opened !== null;
     looked.take(view.cards);
     drawSaid(opening ? view : null);
     const cards = view.cards.filter((c) => opening || c.group !== null);
@@ -73,7 +71,7 @@ export function workPage(ctx: TabContext): Tab {
     empty.hidden = empty.textContent === "";
     day.draw(view);
     queue.draw(view);
-    if (opening && view.queued.length === 1 && view.queued[0]!.kind === "run") queue.node.hidden = true;   // its card counts it down
+    if (opening && view.queued.every((q) => q.kind === "run" && rows.has(q.card))) queue.node.hidden = true;   // their cards say it
     drawStanding(ctx, view, standing, places);
     steady();
     count();

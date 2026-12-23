@@ -2,6 +2,8 @@
 // every one again until the player next arrives.
 import type { View } from "../shell/screen";
 
+const tells = (e: View["ended"][number]): boolean => e.result !== null || e.lines.length + e.hurts.length > 0;
+
 export class Last {
   private from = 0;
   private upto = 0;
@@ -12,7 +14,7 @@ export class Last {
     const n = view.ended.length;
     if (n < this.upto) { this.from = this.upto = 0; this.seen = false; }
     if (n > this.upto) {
-      if (this.seen) this.from = this.upto;
+      if (this.seen && view.ended.slice(this.upto).some(tells)) this.from = this.upto;
       this.upto = n;
       this.seen = false;
     }
