@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parents[2]
 HELD = ROOT / "app/tests/held/text_size.json"
 LIMIT = 100_000
 SUFFIXES = {".md", ".txt", ".css"}
-EXCLUDED = ("app/client/generated/", "app/tests/fixtures/", "app/tests/readouts/")
+EXCLUDED = ("app/client/generated/", "app/tests/fixtures/")
 
 
 def wanted(rel: str) -> bool:

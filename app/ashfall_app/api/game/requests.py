@@ -1,0 +1,146 @@
+"""What the page sends. An action, a party and a preview carry `after`, the View.actions that the page drew from: any other count
+is refused as stale, and nothing of the request is applied."""
+from typing import Annotated, Literal
+
+from pydantic import Field
+
+from ...game.actions import OrderList
+from .base import Id, SceneId, Share, Wire
+from .days import Part, Rule
+
+MOST_PEOPLE = 64
+MOST_ROWS = 200
+"""Bounds on a request's lists, so a page can't send without end. Both are above what one list on screen holds."""
+
+
+class AnswerQuestion(Wire):
+    """A first answer, or a change to one."""
+
+    kind: Literal["answer"]
+    question: Id
+    answer: Id
+
+
+class Send(Wire):
+    """Sends a party, or starts a card that nobody is picked for. Nobody named, on a card that is out, takes its people off after
+    this trip."""
+
+    kind: Literal["send"]
+    card: Id
+    person_ids: Annotated[list[Id], Field(max_length=MOST_PEOPLE)]
+
+
+class ChangeSetting(Wire):
+    kind: Literal["change_setting"]
+    card: Id
+    setting: Id
+    option: Id
+
+
+class SaveMix(Wire):
+    """A new mix or a new form of one. `mix` is the page's own id for a new one."""
+
+    kind: Literal["save_mix"]
+    mix: Id
+    parts: Annotated[list[Part], Field(max_length=MOST_ROWS)]
+
+
+class DeleteMix(Wire):
+    kind: Literal["delete_mix"]
+    mix: Id
+
+
+class RunMix(Wire):
+    kind: Literal["run_mix"]
+    owner: Id
+    mix: Id
+
+
+class SetRules(Wire):
+    kind: Literal["set_rules"]
+    owner: Id
+    rules: Annotated[list[Rule], Field(max_length=MOST_ROWS)]
+
+
+class PlacePerson(Wire):
+    kind: Literal["place_person"]
+    person: Id
+    crew: Id
+
+
+class PartyPick(Wire):
+    choice: Id
+    card: Id | None
+
+
+class SetOrder(Wire):
+    """The whole list in its new order. `picks` is for `parties` and `ids` for the others; the other one is empty."""
+
+    kind: Literal["set_order"]
+    which: OrderList
+    ids: Annotated[list[Id], Field(max_length=MOST_ROWS)]
+    picks: Annotated[list[PartyPick], Field(max_length=MOST_ROWS)]
+
+
+class SharePart(Wire):
+    consumer: Id
+    share: Share
+
+
+class SplitStore(Wire):
+    kind: Literal["split_store"]
+    store: Id
+    shares: Annotated[list[SharePart], Field(max_length=MOST_ROWS)]
+
+
+class PayBill(Wire):
+    kind: Literal["pay_bill"]
+    line: Id
+
+
+class SceneShown(Wire):
+    """The scene's last line has been on screen."""
+
+    kind: Literal["scene_shown"]
+    scene_id: SceneId
+
+
+type Action = Annotated[
+    AnswerQuestion | Send | ChangeSetting | SaveMix | DeleteMix | RunMix | SetRules | PlacePerson | SetOrder | SplitStore | PayBill
+    | SceneShown,
+    Field(discriminator="kind"),
+]
+
+
+class ActRequest(Wire):
+    after: int
+    action: Action
+
+
+class PartyRequest(Wire):
+    """What the card would say of this party. Nothing is sent and nothing changes."""
+
+    after: int
+    card: Id
+    person_ids: Annotated[list[Id], Field(max_length=MOST_PEOPLE)]
+
+
+class PreviewRequest(Wire):
+    """What these actions would do, tried on a copy. For the mix editor, before anything is saved."""
+
+    after: int
+    trying: Annotated[list[Action], Field(min_length=1, max_length=20)]
+
+
+class LookRequest(Wire):
+    """What the player has now opened or dismissed, so that its mark clears. It isn't an action: it carries no count, changes nothing
+    in the game, and sending it twice is the same as once."""
+
+    card_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)]
+    question_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)]
+    page_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)]
+    note_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)]
+    other_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)]
+    """Screens, places, map sheets and stores."""
+
+

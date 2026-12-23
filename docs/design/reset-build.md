@@ -121,7 +121,7 @@ Module names under a package are where the owning item puts the work; most don't
 | design/conditions | 7 8 23 |
 | design/parse | 7 |
 | design/evaluate | 7 |
-| design/facts | 8 |
+| design/facts | 8 9 |
 | design/sets | 10 |
 | design/circles | 8 23 |
 | design/effects | 3 5 93 95 127 128 |

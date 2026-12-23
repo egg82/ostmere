@@ -1,0 +1,46 @@
+"""Scenes, talk, notes, results and the Book, from the view to the wire."""
+from ...game import told
+from ...game.work import Named
+from . import words
+from .convert_drawn import picture
+from .names import Names
+
+
+def link(k: told.Link) -> words.Link:
+    return words.Link(to=k.to, id=k.id, words=k.words)
+
+
+def line(s: told.Spoken) -> words.Line:
+    return words.Line(
+        line=s.line, text=s.text, voice=s.voice, person=s.person, name=s.name, face=s.face, struck=s.struck,
+        tap=None if s.tap is None else words.TapOn(name=s.tap.name, x=s.tap.x, y=s.tap.y), links=[link(k) for k in s.links],
+    )
+
+
+def scene(n: Names, s: told.SceneView) -> words.Scene:
+    return words.Scene(scene_id=s.beat, lines=[line(x) for x in s.lines], picture=picture(n, s.picture), moved=n.amounts(s.moved))
+
+
+def end(e: told.EndView) -> words.End:
+    return words.End(lines=[line(x) for x in e.lines], button=e.button)
+
+
+def ended(n: Names, e: told.EndedView) -> words.Ended:
+    return words.Ended(
+        card=e.card, name=n(Named.CARD, e.card), result=None if e.outcome is None else n.thing(Named.OUTCOME, e.outcome),
+        lines=[line(x) for x in e.lines],
+        hurts=[words.Hurt(person=h.person, name=n(Named.PERSON, h.person), bed_until=h.bed_until, work_until=h.work_until)
+               for h in e.hurts],
+    )
+
+
+def note(x: told.NoteView) -> words.Note:
+    return words.Note(line=x.line, text=x.text, beside=None if x.beside is None else link(x.beside), links=[link(k) for k in x.links])
+
+
+def chapter(p: told.PartView) -> words.Chapter:
+    return words.Chapter(
+        part=p.part, title=p.title, new_pages=sum(g.new for g in p.pages),
+        pages=[words.BookPage(page=g.page, title=g.title, new=g.new, lines=[line(x) for x in g.lines], person=g.person,
+                              sketch=g.sketch, gone=list(g.gone)) for g in p.pages],
+    )

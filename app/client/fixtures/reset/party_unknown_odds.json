@@ -1,0 +1,105 @@
+{
+ "kind": "party",
+ "party": {
+  "card": "c20",
+  "going": [
+   {
+    "id": "p00",
+    "name": "Orla Attercliffe"
+   },
+   {
+    "id": "p03",
+    "name": "Pim Attercliffe"
+   }
+  ],
+  "odds": {
+   "known": false,
+   "chances": []
+  },
+  "others": [
+   {
+    "person": "p01",
+    "name": "Bertrand Attercliffe",
+    "kept": "In bed until Thursday, with a paint tin's dent in one foot.",
+    "odds": null
+   },
+   {
+    "person": "p02",
+    "name": "Sunniva Attercliffe",
+    "kept": "Out at the quay until tomorrow.",
+    "odds": null
+   },
+   {
+    "person": "p04",
+    "name": "Ghislaine Attercliffe",
+    "kept": null,
+    "odds": {
+     "known": false,
+     "chances": []
+    }
+   },
+   {
+    "person": "p05",
+    "name": "Tobiah Attercliffe",
+    "kept": null,
+    "odds": {
+     "known": false,
+     "chances": []
+    }
+   },
+   {
+    "person": "p06",
+    "name": "Wen Attercliffe",
+    "kept": null,
+    "odds": {
+     "known": false,
+     "chances": []
+    }
+   },
+   {
+    "person": "p07",
+    "name": "Maximilienne Attercliffe",
+    "kept": null,
+    "odds": {
+     "known": false,
+     "chances": []
+    }
+   },
+   {
+    "person": "p08",
+    "name": "Rufus Attercliffe",
+    "kept": null,
+    "odds": {
+     "known": false,
+     "chances": []
+    }
+   },
+   {
+    "person": "p09",
+    "name": "Ilse Attercliffe",
+    "kept": null,
+    "odds": {
+     "known": false,
+     "chances": []
+    }
+   }
+  ],
+  "blocked": null,
+  "cannot_go": [],
+  "trip": 172800,
+  "cold": [
+   "p03"
+  ],
+  "coats": [
+   "p00"
+  ],
+  "food_units": 43200000,
+  "fuel": [
+   {
+    "store": "s06",
+    "name": "candles",
+    "units": 10800000
+   }
+  ]
+ }
+}

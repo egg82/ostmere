@@ -10,7 +10,7 @@
     "build:fixtures": "node build.mjs --fixtures build-dev",
     "test": "node test.mjs",
     "typecheck": "tsc --noEmit",
-    "types": "openapi-typescript generated/openapi.json -o generated/schema.d.ts"
+    "types": "openapi-typescript generated/openapi.json -o generated/schema.d.ts && openapi-typescript generated/reset/openapi.json -o generated/reset/schema.d.ts"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

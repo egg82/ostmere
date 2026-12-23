@@ -1,0 +1,42 @@
+"""Pictures, people, places, the map and sounds, from the view to the wire."""
+from collections.abc import Iterable
+
+from ...game import drawn
+from ...game.work import Named
+from . import picture as wire
+from .names import Names
+
+
+def picture(n: Names, p: drawn.Picture) -> wire.Picture:
+    return wire.Picture(
+        drawing=p.picture, shows=p.shows, width=p.width, height=p.height, light=p.light,
+        pieces=[wire.Piece(piece=x.piece, x=x.x, y=x.y) for x in p.pieces],
+        figures=[wire.Figure(person=f.person, name=n(Named.PERSON, f.person), sprite=f.sprite, pose=f.pose, x=f.x, y=f.y)
+                 for f in p.figures],
+        focus=None if p.focus is None else wire.Focus(x=p.focus.x, y=p.focus.y),
+    )
+
+
+def people(n: Names, rows: Iterable[drawn.PersonView]) -> list[wire.Person]:
+    return [wire.Person(
+        person=p.person, name=n(Named.PERSON, p.person), face=p.face, in_crew=None if p.crew is None else n.thing(Named.CREW, p.crew),
+        at_place=None if p.place is None else n.thing(Named.PLACE, p.place), doing=p.doing, kept=p.kept,
+    ) for p in rows]
+
+
+def places(n: Names, rows: Iterable[drawn.PlaceView]) -> list[wire.Place]:
+    return [wire.Place(
+        place=p.place, name=n(Named.PLACE, p.place), new=p.new, picture=None if p.picture is None else picture(n, p.picture),
+        reached=p.reached, counts=list(p.counts), became=p.became,
+    ) for p in rows]
+
+
+def sheet(n: Names, s: drawn.SheetView) -> wire.MapSheet:
+    return wire.MapSheet(
+        sheet=s.sheet, title=s.title, new=s.new, picture=picture(n, s.picture),
+        marks=[wire.MapMark(place=m.place, name=n(Named.PLACE, m.place), x=m.x, y=m.y) for m in s.marks],
+    )
+
+
+def sound(s: drawn.SoundView) -> wire.Sound:
+    return wire.Sound(sound=s.sound, plays=s.plays, recordings=list(s.pieces), place=s.place, keeps=list(s.keeps), caption=s.caption)
