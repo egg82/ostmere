@@ -70,16 +70,20 @@ export function webSpeaker(deps: SpeakerDeps): Speaker {
   }
 
   const player = (kind: Kind, recording: string) => players.get(`${kind}:${recording}`);
+  const allowed = () => deps.mute.get() && !deps.page.hidden;
+  const wake = () => { if (context && context.state !== "running" && allowed()) void context.resume().catch(() => undefined); };
 
   return {
     unlock() {
       try {
         context ??= deps.makeContext();
-        if (context.state !== "running" && deps.mute.get() && !deps.page.hidden) void context.resume().catch(() => undefined);
+        // a context made while muted would run, unheard; nothing else would stop it
+        if (!allowed()) void context.suspend().catch(() => undefined);
+        wake();
         open();
       } catch { /* a browser with no audio stays silent */ }
     },
-    refresh() { for (const refresh of refreshes) refresh(); },
+    refresh() { for (const refresh of refreshes) refresh(); wake(); },
     load(kind, recording) {
       const key = `${kind}:${recording}`;
       let load = loads.get(key);

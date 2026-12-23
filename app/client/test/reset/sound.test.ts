@@ -192,6 +192,7 @@ for (const muted of [true, false]) {
   speaker.unlock();
   speaker.unlock();
   assert.equal(await early, true);
+  assert.equal(suspended, 0);
   assert.equal(made, 1, "one context for the page");
   assert.equal(await speaker.load("bed", "wind"), true);
   assert.equal(await speaker.load("bed", "gone"), false);
@@ -218,6 +219,17 @@ for (const muted of [true, false]) {
   assert.equal(played.length, 3, "nor while muted");
 }
 
+// opened while muted: the context made by the tap is put to rest
+{
+  let suspended = 0;
+  const speaker = webSpeaker({
+    makeContext: () => ({ state: "running", suspend: async () => { suspended++; }, resume: async () => undefined }) as unknown as SpeakerContext,
+    fetchBytes: async () => new ArrayBuffer(1), page: { hidden: false, addEventListener: () => undefined }, mute: { get: () => false, set: () => undefined },
+  });
+  speaker.unlock();
+  assert.equal(suspended, 1);
+}
+
 // a browser with no audio at all
 {
   const speaker = webSpeaker({ makeContext: () => { throw new Error("none"); }, fetchBytes: async () => new ArrayBuffer(1), page: { hidden: false, addEventListener: () => undefined }, mute: { get: () => true, set: () => undefined } });
@@ -226,9 +238,9 @@ for (const muted of [true, false]) {
   assert.equal(speaker.music("one", () => undefined), null);
 }
 
-// the caption's gap: above the lowest controls, in its own column only, and none where they fill the page
+// the caption's gap: above the lowest controls, in its own column only, and where they fill the page, the least of them
 const column = { left: 50, right: 310 };
 assert.equal(gapFor(40, column, 600, []), 556);
 assert.equal(gapFor(40, column, 600, [{ top: 540, bottom: 600, left: 0, right: 360 }]), 500);
 assert.equal(gapFor(40, column, 600, [{ top: 540, bottom: 600, left: 0, right: 40 }]), 556);
-assert.equal(gapFor(40, column, 100, [{ top: 0, bottom: 100, left: 0, right: 360 }]), null);
+assert.equal(gapFor(40, column, 100, [{ top: 0, bottom: 30, left: 0, right: 360 }, { top: 40, bottom: 100, left: 0, right: 360 }]), 28);

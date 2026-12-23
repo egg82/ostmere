@@ -1,8 +1,9 @@
 /* The mute button and the captions (sound/). The button stands at the right end of the goal's bar, which is at the top of
    every screen, and the bar keeps that room. The caption's height on the page is set where no control is (sound/caption.ts). */
-:root { --mute-w: 2.75rem; }
+/* its width stays a thumb's at any text size: the goal needs the room more than the note does */
+:root { --mute-w: 44px; }
 .goal-bar { padding-right: var(--mute-w); }
-.sound-mute { position: fixed; z-index: 6; top: env(safe-area-inset-top); right: max(0px, calc((100% - 46rem) / 2)); width: var(--mute-w); min-width: 44px; height: var(--mute-w); min-height: 44px; padding: 0; box-sizing: border-box; cursor: pointer; border: 0; font: inherit; font-size: var(--t-story); line-height: 1; color: var(--ink-hi); background: var(--raise); }
+.sound-mute { position: fixed; z-index: 6; top: env(safe-area-inset-top); right: max(0px, calc((100% - 46rem) / 2)); width: var(--mute-w); height: clamp(44px, var(--goal-h, 44px), 5.5rem); padding: 0; box-sizing: border-box; cursor: pointer; border: 0; font: inherit; font-size: var(--t-story); line-height: 1; color: var(--ink-hi); background: var(--raise); }
 .sound-mute:hover { background: var(--press); }
 .sound-mute.off { color: var(--ink-dim); text-decoration: line-through; text-decoration-thickness: 2px; }
 .sound-mute:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }

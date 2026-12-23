@@ -5,16 +5,21 @@ import { el, setText } from "../../ui/dom";
 
 const CONTROLS = "button, a[href], input, select, textarea, summary, [role=button]";
 const STEP = 4;
+/** A control's focus ring stands this far out of it. */
+const RING = 6;
 
 export interface Box { top: number; bottom: number; left: number; right: number }
 
-/** The top of the lowest gap of this height between the controls in its column, or null where there is none. */
-export function gapFor(height: number, column: { left: number; right: number }, viewport: number, controls: readonly Box[]): number | null {
+/** The top of the lowest gap of this height between the controls in its column. Where there is none, as with large text
+ * on a full page, the place that covers the least of them. */
+export function gapFor(height: number, column: { left: number; right: number }, viewport: number, controls: readonly Box[]): number {
   const across = controls.filter((c) => c.right > column.left && c.left < column.right && c.bottom > c.top);
-  for (let top = viewport - height - STEP; top >= 0; top -= STEP) {
-    if (across.every((c) => c.bottom <= top || c.top >= top + height)) return top;
+  let best = 0, least = Infinity;
+  for (let top = viewport - height - STEP; top >= 0 && least > 0; top -= STEP) {
+    const covered = across.reduce((sum, c) => sum + Math.max(0, Math.min(c.bottom, top + height) - Math.max(c.top, top)), 0);
+    if (covered < least) { best = top; least = covered; }
   }
-  return null;
+  return best;
 }
 
 export interface Captions {
@@ -28,13 +33,20 @@ export function captions(): Captions {
   node.setAttribute("role", "status");
   const place = () => {
     if (node.childElementCount === 0) return;
-    const controls = [...document.querySelectorAll<HTMLElement>(CONTROLS)].map((c) => c.getBoundingClientRect()).filter((r) => r.height > 0);
+    const controls = [...document.querySelectorAll<HTMLElement>(CONTROLS)].map((c) => c.getBoundingClientRect()).filter((r) => r.height > 0)
+      .map((r) => ({ top: r.top - RING, bottom: r.bottom + RING, left: r.left, right: r.right }));
     const box = node.getBoundingClientRect();
-    const top = gapFor(box.height, box, document.documentElement.clientHeight, controls);
-    node.style.top = top === null ? "" : `${top}px`;
+    node.style.top = `${gapFor(box.height, box, document.documentElement.clientHeight, controls)}px`;
+  };
+  // the screen under it lays itself out, scrolls and changes while the caption is up
+  let watching = 0;
+  const watch = () => {
+    watching = 0;
+    if (node.childElementCount === 0) return;
+    place();
+    watching = window.setTimeout(watch, 200);
   };
   addEventListener("scroll", place, { capture: true, passive: true });
-  addEventListener("resize", place);
   return {
     node,
     show(words) {
@@ -42,6 +54,7 @@ export function captions(): Captions {
       setText(line, words);
       node.append(line);
       place();
+      if (!watching) watching = window.setTimeout(watch, 200);
       setTimeout(() => { line.remove(); place(); }, readingMs(words));
     },
   };
