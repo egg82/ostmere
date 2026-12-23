@@ -1,0 +1,125 @@
+"""Rates, `pays`, costs and gifts to Effect (EN3). The caller gives the parser of conditions."""
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, replace
+from fractions import Fraction
+
+from ..engine.core.ids import CardId, StoreId
+from .conditions import ALWAYS, Condition, Join
+from .effects import Bound, CardTarget, Do, Effect, Measured, On, Per, SkillTarget, StoreTarget
+from .ids import EffectId
+from .targets import Reach, Record, Targets, exact, names, top_of
+
+type Parse = Callable[[str], Condition]
+
+
+@dataclass(frozen=True)
+class EffectCompiler:
+    targets: Targets
+    parse: Parse
+    rates: Mapping[str, tuple[str, ...]]
+    """Each rate id, with the stretches that have one (EN4)."""
+
+    def rate(self, stretch: str, record: Record) -> Effect:
+        made = self._acts(f"{stretch}/{record['id']}", record)
+        assert made is not None, "a rate can't be `said`"
+        return replace(made, takes_over=tuple(self.rate_id(stretch, i) for i in names(record, "takes_over")))
+
+    def pays(self, card: str, n: int, record: Record) -> Effect | None:
+        """None for `said`: something else does the work."""
+        return self._acts(f"{card}/pays/{n}", record)
+
+    def cost(self, answer: str, n: int, word: str, amount: object) -> Effect:
+        """`answer` is `<question>/<answer>`."""
+        row = self.targets.row("cost", word)
+        on = On(row["as"])
+        unit = row.get("unit")
+        return Effect(EffectId(f"{answer}/cost/{n}"), on, word, Do.TAKE, exact(amount), Per.ONCE, None,
+                      self.targets.reach("cost", word).targets, unit=None if unit is None else str(unit))
+
+    def gift(self, source: str, n: int, record: Record, takes: bool = False) -> Effect:
+        """One entry of `gives` or `takes` whose amount is a number. A part of a store is a records.Move."""
+        store = str(record.get("store", record["what"]))
+        return Effect(EffectId(f"{source}/{'takes' if takes else 'gives'}/{n}"), On.STORE, store, Do.TAKE if takes else Do.ADD,
+                      exact(record["amount"]), Per.ONCE, None, (self.targets.target("store", store),),
+                      when=self._when(record, ()))
+
+    def rate_id(self, stretch: str, name: str) -> EffectId:
+        """A rate named by another record. A bare id is its own stretch's, or the only one there is."""
+        if "/" in name:
+            at, bare = name.split("/", 1)
+            if at in self.rates.get(bare, ()):
+                return EffectId(name)
+            raise ValueError(f"names a rate that isn't there: {name}")
+        found = self.rates.get(name, ())
+        if len(found) > 1:
+            raise ValueError(f"{name} is in {' and '.join(found)}: name its stretch")
+        if not found:
+            raise ValueError(f"names a rate that isn't there: {name}")
+        return EffectId(f"{found[0]}/{name}")
+
+    def _acts(self, at: str, record: Record) -> Effect | None:
+        acts = record["acts"]
+        assert isinstance(acts, Mapping)
+        if acts["on"] == "said":
+            return None
+        on, of = On(acts["on"]), str(acts["of"])
+        op, per = Do(acts["op"]), Per.STANDING if acts.get("per") is None else Per(acts["per"])
+        unit = None if acts.get("unit") is None else str(acts["unit"])
+        reaches = self.targets.reach("of", of, at, on.value).targets
+        if not reaches and on is not On.SHOWN:
+            raise ValueError(f"{of!r} reaches nothing")
+        scope = self._word("scope", acts, at)
+        if on is On.TOP and "scope" in acts:
+            top = top_of(self.targets.row("scope", str(acts["scope"]), at))
+            reaches = tuple(replace(t, top=top) if isinstance(t, SkillTarget) else t for t in reaches)
+        if on in (On.NEED, On.LESSER_NEED) and unit in self.targets.known.ids["store"]:
+            reaches = tuple(replace(t, item=StoreId(str(unit))) if isinstance(t, CardTarget) else t for t in reaches)
+        each = self._word("for", acts, at)
+        skips = self.targets.skips(at)
+        return Effect(EffectId(at), on, of, op, self._amount(at, record), per, acts.get("scope"), reaches, scope.targets,
+                      self._when(record, (scope, each)), each=each.targets if "for" in acts or per is not Per.EACH else reaches, days=_whole(record.get("days")),
+                      upto=_upto(record.get("upto")), sized_hh=_maybe(record.get("sized_hh")),
+                      cart_days=_maybe(record.get("cart_days")), unit=unit,
+                      skips=tuple(EffectId(i) for i in skips if "/" in i))
+
+    def _word(self, field: str, acts: Mapping[str, object], at: str) -> Reach:
+        word = acts.get(field)
+        if word is None:
+            return Reach()
+        if self.targets.row(field, str(word), at)["kind"] == "top":
+            return Reach()
+        return self.targets.reach(field, str(word), at)
+
+    def _when(self, record: Record, words: tuple[Reach, ...]) -> Condition:
+        parts = [] if record.get("when", "always") == "always" else [self.parse(str(record["when"]))]
+        for word in words:
+            held = tuple(self.parse(c) for c in word.when)
+            if held:
+                parts.append(held[0] if len(held) == 1 else Join(False, held))
+        return ALWAYS if not parts else parts[0] if len(parts) == 1 else Join(True, tuple(parts))
+
+    def _amount(self, at: str, record: Record) -> Fraction | Measured:
+        """`game` and `all` are worked out by the economy, under the effect's own id."""
+        amount = record["amount"]
+        return Measured(at) if amount in ("game", "all") else exact(amount)
+
+
+def reaches_store(effect: Effect, store: str) -> bool:
+    return any(isinstance(t, StoreTarget) and t.store == store for t in effect.reaches) or effect.unit == store
+
+
+def cards(effect: Effect) -> tuple[CardId, ...]:
+    """Every card an effect names, in any of its three places."""
+    return tuple(t.card for t in (*effect.reaches, *effect.within, *effect.each) if isinstance(t, CardTarget))
+
+
+def _maybe(value: object) -> Fraction | None:
+    return None if value is None else exact(value)
+
+
+def _whole(value: object) -> int | None:
+    return None if value is None else int(exact(value))
+
+
+def _upto(value: object) -> Bound | Fraction | None:
+    return Bound(value) if value in ("room", "stock") else _maybe(value)

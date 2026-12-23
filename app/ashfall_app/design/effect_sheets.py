@@ -1,0 +1,151 @@
+"""Every effect of the sheets in one pass, and the checks that need them all: EN3, EN4, EN5, EN93, EN95, EN127."""
+import re
+from collections.abc import Callable, Iterator, Mapping
+from dataclasses import dataclass, field
+
+from .compile_effects import EffectCompiler, Parse, cards, reaches_store
+from .effects import CardTarget, Effect, On
+from .ids import EffectId
+from .targets import Known, Record, Targets, read_rows
+
+NAME = re.compile(r"(?:(?P<stretch>[^/]+)/)?(?P<kind>[a-z-]+?)(?:-\d+)?\.jsonl$")
+
+
+@dataclass
+class EffectSheets:
+    effects: dict[EffectId, Effect] = field(default_factory=dict[EffectId, Effect])
+    said: int = 0
+    problems: list[str] = field(default_factory=list[str])
+
+
+type Sheets = Mapping[str, list[tuple[str, Record]]]
+
+
+def by_kind(files: Mapping[str, str]) -> Sheets:
+    """Records by kind of file, each with its stretch, or "" for a file that serves them all."""
+    found: dict[str, list[tuple[str, Record]]] = {}
+    for path, text in files.items():
+        if hit := NAME.fullmatch(path):
+            found.setdefault(hit["kind"], []).extend((hit["stretch"] or "", r) for r in read_rows(text))
+    return found
+
+
+def known(sheets: Sheets) -> Known:
+    def ids(kind: str, key: str = "id") -> frozenset[str]:
+        return frozenset(str(r[key]) for _, r in sheets.get(kind, []))
+
+    words = sheets.get("ui-words", [])
+    play = [(f"{s}/{r['id']}", r) for s, r in sheets.get("play", [])]
+    return Known({"store": frozenset(str(r["id"]) for _, r in words if r["kind"] == "item"),
+                  "skill": frozenset(str(r["id"]) for _, r in words if r["kind"] == "skill"),
+                  "card": frozenset(i for i, _ in play), "person": ids("people", "person"),
+                  "crew": ids("crews", "crew"), "place": ids("pages", "place"), "state": ids("states"),
+                  "scene": frozenset(f"{s}/{r['id']}" for s, r in sheets.get("beats", [])), "bill": ids("bill"),
+                  "consumer": frozenset(i for i, _ in play), "event": frozenset(), "measured": frozenset()},
+                 tuple(i for i, r in play if r.get("crosses")), frozenset(i for i, r in play if r.get("outcomes")),
+                 {i: str(r["street"]) for i, r in play if r.get("street")})
+
+
+def compile_effects(files: Mapping[str, str], parse: Parse) -> EffectSheets:
+    """Every rate, `pays`, cost and gift, or a problem that names the record."""
+    sheets = by_kind(files)
+    stretches: dict[str, tuple[str, ...]] = {}
+    for stretch, r in sheets.get("rates", []):
+        stretches[str(r["id"])] = (*stretches.get(str(r["id"]), ()), stretch)
+    maker = EffectCompiler(Targets((r for _, r in sheets.get("targets", [])), known(sheets)), parse, stretches)
+    out = EffectSheets()
+    for name, make in _jobs(sheets, maker):
+        try:
+            made = make()
+        except (ValueError, KeyError, AssertionError) as fault:
+            out.problems.append(f"{name}: {fault}")
+            continue
+        if made is None:
+            out.said += 1
+        else:
+            out.effects[made.id] = made
+    out.problems += [*circles(out.effects), *missing_skips(out.effects)]
+    return out
+
+
+type Job = tuple[str, Callable[[], Effect | None]]
+
+
+def _jobs(sheets: Sheets, maker: EffectCompiler) -> Iterator[Job]:
+    for s, r in sheets.get("rates", []):
+        yield f"{s}/{r['id']}", lambda s=s, r=r: maker.rate(s, r)
+    for s, r in sheets.get("play", []):
+        for n, p in enumerate(_list(r.get("pays"))):
+            yield f"{s}/{r['id']}/pays/{n}", lambda c=f"{s}/{r['id']}", n=n, p=p: maker.pays(c, n, p)
+    for _, r in sheets.get("offers", []):
+        for part in _answers(r):
+            at = f"{r['id']}/{part.get('id', 'left')}"
+            for n, (word, amount, _) in enumerate(_costs(part.get("cost"))):
+                yield f"{at}/cost/{n}", lambda at=at, n=n, w=word, a=amount: maker.cost(at, n, w, a)
+            yield from _gifts(at, part, maker)
+    for s, r in sheets.get("beats", []):
+        yield from _gifts(f"{s}/{r['id']}", r, maker)
+
+
+def _gifts(at: str, record: Record, maker: EffectCompiler) -> Iterator[Job]:
+    for key in ("gives", "takes"):
+        for n, g in enumerate(_list(record.get(key))):
+            if not isinstance(g["amount"], str) or g["amount"][0].isdigit():
+                yield f"{at}/{key}/{n}", lambda g=g, n=n, t=key == "takes": maker.gift(at, n, g, t)
+
+
+def _answers(offer: Record) -> Iterator[Record]:
+    yield from _list(offer.get("answers"))
+    yield from (c | {"id": f"change/{c.get('id', n)}"} for n, c in enumerate(_list(offer.get("change"))))
+    left = offer.get("left")
+    if isinstance(left, dict):
+        yield left
+
+
+def _costs(cost: object) -> Iterator[tuple[str, object, str]]:
+    cases = _list(cost) if isinstance(cost, list) else [{"when": "always", "cost": cost or {}}]
+    for case in cases:
+        for word, amount in case["cost"].items():
+            yield word, amount, case["when"]
+
+
+def _list(value: object) -> list[dict]:
+    return [v for v in value if isinstance(v, dict)] if isinstance(value, list) else []
+
+
+def circles(effects: Mapping[EffectId, Effect]) -> list[str]:
+    """EN5: following takes_over never comes back to where it began."""
+    found: list[str] = []
+    for start in effects:
+        todo, seen = list(effects[start].takes_over), set[EffectId]()
+        while todo:
+            at = todo.pop()
+            if at == start:
+                found.append(f"{start}: takes_over goes round in a circle")
+                break
+            if at not in seen and at in effects:
+                seen.add(at)
+                todo += effects[at].takes_over
+    return found
+
+
+def missing_skips(effects: Mapping[EffectId, Effect]) -> list[str]:
+    return [f"{e.id}: leaves alone a rate that isn't there: {i}" for e in effects.values() for i in e.skips if i not in effects]
+
+
+def acts_on_cards(effect: Effect) -> tuple[str, ...]:
+    """EN93, EN95: the cards one effect reaches or counts."""
+    return tuple(dict.fromkeys(cards(effect)))
+
+
+def multiplied(effects: Mapping[EffectId, Effect], by: EffectId, store: str) -> tuple[EffectId, ...]:
+    """EN127: the needs for a store that a multiplying rate acts on."""
+    rate = effects[by]
+    return tuple(e.id for e in effects.values() if e.on in (On.NEED, On.LESSER_NEED) and e.id != by
+                 and e.id not in rate.skips and reaches_store(e, store))
+
+
+def unpaired(effects: Mapping[EffectId, Effect], pairs: Mapping[str, tuple[str, ...]]) -> list[str]:
+    """EN95: an effect on a case that misses a card which unpicks it."""
+    return [f"{e.id}: reaches {case} and not {also}" for e in effects.values() for case, others in pairs.items()
+            for also in others if CardTarget(case) in e.reaches and CardTarget(also) not in e.reaches]

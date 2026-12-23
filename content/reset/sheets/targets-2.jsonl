@@ -1,0 +1,148 @@
+{"field": "scope", "phrase": "the day after", "kind": "when", "ids": ["o_martin_shift=left"]}
+{"field": "scope", "phrase": "the day of the lighting", "kind": "state", "ids": ["light_price"]}
+{"field": "scope", "phrase": "the den", "kind": "place", "ids": ["game:den_mouth"]}
+{"field": "scope", "phrase": "the far lamps, oil and spirit", "kind": "when", "ids": ["cart_short=lamps"]}
+{"field": "scope", "phrase": "the far table's people", "kind": "when", "ids": ["table_way=grown"]}
+{"field": "scope", "phrase": "the guard", "kind": "state", "ids": ["stay_off"]}
+{"field": "scope", "phrase": "the night ration, meals", "kind": "store", "ids": ["meals"]}
+{"field": "scope", "phrase": "the player, past second top", "kind": "person", "ids": ["player"]}
+{"field": "scope", "phrase": "the road", "kind": "when", "ids": ["stray_way=catch"]}
+{"field": "scope", "phrase": "the road or the heaps", "kind": "when", "ids": ["seen:one_long_leg"]}
+{"field": "scope", "phrase": "the shell", "kind": "place", "ids": ["game:lhouse_shell"]}
+{"field": "scope", "phrase": "the three", "kind": "card", "ids": ["iii-2/meet_walk"], "sure": "guess"}
+{"field": "scope", "phrase": "the town's own hauling", "kind": "store", "ids": ["stones"]}
+{"field": "scope", "phrase": "the town's own stone", "kind": "store", "ids": ["stones"]}
+{"field": "scope", "phrase": "the walker whose place the player took", "kind": "when", "ids": ["stay_way=go"]}
+{"field": "scope", "phrase": "the walks stores", "kind": "when", "ids": ["cart_short=stores"]}
+{"field": "scope", "phrase": "the works list", "kind": "when", "ids": ["seen:clear_lands"]}
+{"field": "scope", "phrase": "thomasina", "kind": "person", "ids": ["thomasina"]}
+{"field": "scope", "phrase": "timber", "kind": "card", "ids": ["iii-2/fell_timber_iron"]}
+{"field": "scope", "phrase": "town", "kind": "place", "ids": ["town"]}
+{"field": "scope", "phrase": "town end lamps", "kind": "none", "ids": []}
+{"field": "scope", "phrase": "town_guard", "kind": "when", "ids": ["watch_by=giles"]}
+{"field": "scope", "phrase": "trade", "kind": "when", "ids": ["fifth_is=hides"]}
+{"field": "scope", "phrase": "trade_run", "kind": "card", "ids": ["iii-8/trade_run"]}
+{"field": "scope", "phrase": "two days", "kind": "state", "ids": ["deep_down"]}
+{"field": "scope", "phrase": "two far lamps out; walks past them a day longer", "kind": "when", "ids": ["ounce_next=far_lamps"]}
+{"field": "scope", "phrase": "two setters", "kind": "crew", "ids": ["setters"]}
+{"field": "scope", "phrase": "unfed", "kind": "state", "ids": ["feeds"]}
+{"field": "scope", "phrase": "upstairs_sleepers", "kind": "measured", "ids": ["game:loft_sleepers"], "sure": "guess"}
+{"field": "scope", "phrase": "waking at home", "kind": "when", "ids": ["sat_last"]}
+{"field": "scope", "phrase": "walk", "kind": "tag", "ids": ["walk"]}
+{"field": "scope", "phrase": "walk_1", "kind": "card", "ids": ["ii-1/walk_1"]}
+{"field": "scope", "phrase": "walk_alone", "kind": "tag", "ids": ["walk"]}
+{"field": "scope", "phrase": "walk_hurt", "kind": "state", "ids": ["walk_hurt"]}
+{"field": "scope", "phrase": "walk_steam", "kind": "card", "ids": ["ii-6/walk_steam"]}
+{"field": "scope", "phrase": "walked_smoker", "kind": "state", "ids": ["walked_smoker"]}
+{"field": "scope", "phrase": "walker", "kind": "tag", "ids": ["warm_room"]}
+{"field": "scope", "phrase": "walkers, sweeping the clamp", "kind": "crew", "ids": ["walkers"]}
+{"field": "scope", "phrase": "walks", "rates": ["iii-7/r_edith_walks"], "kind": "tag", "ids": ["walk"], "sure": "guess"}
+{"field": "scope", "phrase": "walks", "rates": ["iv-5/r_oil_walks"], "kind": "tag", "ids": ["city_walk"]}
+{"field": "scope", "phrase": "walks below", "kind": "card", "ids": ["iii-4/deep_walk"]}
+{"field": "scope", "phrase": "wall_gate", "kind": "card", "ids": ["i-3/wall_gate"]}
+{"field": "scope", "phrase": "wall_stakes", "kind": "card", "ids": ["ii-7/wall_stakes"]}
+{"field": "scope", "phrase": "wall_stone", "kind": "card", "ids": ["ii-7/wall_stone"]}
+{"field": "scope", "phrase": "ward_gate", "kind": "when", "ids": ["ward_gate"]}
+{"field": "scope", "phrase": "warm stones", "kind": "when", "ids": ["home_hold=ember"]}
+{"field": "scope", "phrase": "warm stones: -1 in place of -2", "kind": "state", "ids": ["coats_stones"]}
+{"field": "scope", "phrase": "warm stones: 2 in place of 1", "kind": "state", "ids": ["coats_stones"]}
+{"field": "scope", "phrase": "warm_beds", "kind": "card", "ids": ["i-6/warm_beds"]}
+{"field": "scope", "phrase": "warm_ground", "kind": "card", "ids": ["ii-1/warm_ground"]}
+{"field": "scope", "phrase": "warmed bed", "kind": "place", "ids": ["game:beds"], "sure": "guess"}
+{"field": "scope", "phrase": "watch", "rates": ["iv-3/r_watch_plain", "iv-4/r_keeper_watch_beside", "iv-4/r_keeper_watch_two", "iv-4/r_watch_hands", "iv-4/r_watch_hands_none", "iv-5/r_naming_home", "iv-5/r_oil_watch"], "kind": "place", "ids": ["watch"], "sure": "guess"}
+{"field": "scope", "phrase": "watch", "rates": ["iii-8/r_camp_far_watch", "iii-8/r_fed_lamps"], "kind": "card", "ids": ["iii-8/camp"]}
+{"field": "scope", "phrase": "watch beside the rope", "kind": "card", "ids": ["iii-9/gate_wider"]}
+{"field": "scope", "phrase": "watch_bed", "kind": "card", "ids": ["iv-3/watch_bed"]}
+{"field": "scope", "phrase": "watch_fire", "kind": "card", "ids": ["i-1/watch_fire"]}
+{"field": "scope", "phrase": "watch_hearth", "kind": "card", "ids": ["iv-4/watch_hearth"]}
+{"field": "scope", "phrase": "water_office_clerk", "kind": "when", "ids": ["water_names=sheets"]}
+{"field": "scope", "phrase": "water_office_street", "kind": "when", "ids": ["ward_is=broken"]}
+{"field": "scope", "phrase": "way_baldwin=night", "kind": "when", "ids": ["way_baldwin=night"]}
+{"field": "scope", "phrase": "way_baldwin=round", "kind": "when", "ids": ["way_baldwin=round"]}
+{"field": "scope", "phrase": "way_catherine=fire", "kind": "when", "ids": ["way_catherine=fire"]}
+{"field": "scope", "phrase": "way_catherine=places", "kind": "when", "ids": ["way_catherine=places"]}
+{"field": "scope", "phrase": "way_davy2=go", "kind": "when", "ids": ["way_davy2=go"]}
+{"field": "scope", "phrase": "way_davy2=wait", "kind": "when", "ids": ["way_davy2=wait"]}
+{"field": "scope", "phrase": "way_davy=go", "kind": "when", "ids": ["way_davy=go"]}
+{"field": "scope", "phrase": "way_davy=wait", "kind": "when", "ids": ["way_davy=wait"]}
+{"field": "scope", "phrase": "way_kate=home", "kind": "when", "ids": ["way_kate=home"]}
+{"field": "scope", "phrase": "way_kate=stay", "kind": "when", "ids": ["way_kate=stay"]}
+{"field": "scope", "phrase": "way_marian=far", "kind": "when", "ids": ["way_marian=far"]}
+{"field": "scope", "phrase": "way_marian=rest", "kind": "when", "ids": ["way_marian=rest"]}
+{"field": "scope", "phrase": "way_nest=home", "kind": "when", "ids": ["way_nest=home"]}
+{"field": "scope", "phrase": "way_nest=turn", "kind": "when", "ids": ["way_nest=turn"]}
+{"field": "scope", "phrase": "way_oliver=light", "kind": "when", "ids": ["way_oliver=light"]}
+{"field": "scope", "phrase": "way_oliver=rest", "kind": "when", "ids": ["way_oliver=rest"]}
+{"field": "scope", "phrase": "way_ralph=cellar", "kind": "when", "ids": ["way_ralph=cellar"]}
+{"field": "scope", "phrase": "way_ralph=drain", "kind": "when", "ids": ["way_ralph=drain"]}
+{"field": "scope", "phrase": "way_richard=down", "kind": "when", "ids": ["way_richard=down"]}
+{"field": "scope", "phrase": "way_richard=keep", "kind": "when", "ids": ["way_richard=keep"]}
+{"field": "scope", "phrase": "way_ursula=open", "kind": "when", "ids": ["way_ursula=open"]}
+{"field": "scope", "phrase": "way_ursula=weir", "kind": "when", "ids": ["way_ursula=weir"]}
+{"field": "scope", "phrase": "wayfinding", "kind": "skill", "ids": ["wayfinding"], "sure": "guess"}
+{"field": "scope", "phrase": "waystation", "kind": "place", "ids": ["house"]}
+{"field": "scope", "phrase": "wedge", "kind": "card", "ids": ["ii-7/wedge"]}
+{"field": "scope", "phrase": "wedge_went", "kind": "when", "ids": ["wedge_went=burned"]}
+{"field": "scope", "phrase": "weir", "kind": "card", "ids": ["ii-3/weir"]}
+{"field": "scope", "phrase": "where nest slept", "kind": "when", "ids": ["nest_sleeps=hut"]}
+{"field": "scope", "phrase": "where those people sleep", "kind": "state", "ids": ["sixth_is"], "sure": "guess"}
+{"field": "scope", "phrase": "who catch the fever", "kind": "state", "ids": ["sick_n"]}
+{"field": "scope", "phrase": "whoever had the lesson", "kind": "state", "ids": ["o_smith"]}
+{"field": "scope", "phrase": "whoever lives at the lamp-house", "kind": "place", "ids": ["game:lhouse_house"], "sure": "guess"}
+{"field": "scope", "phrase": "whoever lives there", "kind": "state", "ids": ["lives_up"]}
+{"field": "scope", "phrase": "wood", "kind": "skill", "ids": ["woodcutting"], "sure": "guess"}
+{"field": "scope", "phrase": "wood_from", "kind": "state", "ids": ["wood_from"]}
+{"field": "scope", "phrase": "work done out on the walk", "kind": "tag", "ids": ["walk"]}
+{"field": "scope", "phrase": "work_in_street_alone", "kind": "card", "ids": ["iv-2/search_upper", "iv-2/search_cellar", "iv-2/search_box", "iv-2/stamp_case", "iv-4/lens_grind", "iv-4/lens_loft", "iv-4/lens_store", "iv-4/lens_proving", "iv-4/lens_closet", "iv-4/lens_case", "iv-5/row_tally", "iv-5/row_loft", "iv-5/row_sealing", "iv-5/row_cellar", "iv-5/row_case", "iv-6/oldest_hall", "iv-6/oldest_seals", "iv-6/oldest_orders", "iv-6/oldest_strong", "iv-6/oldest_desk"]}
+{"field": "scope", "phrase": "working", "kind": "tag", "ids": ["working"]}
+{"field": "scope", "phrase": "worst_way", "kind": "state", "ids": ["worst_way"]}
+{"field": "scope", "phrase": "wraps", "kind": "store", "ids": ["game:wraps"]}
+{"field": "scope", "phrase": "yard", "kind": "place", "ids": ["game:lift_yard"]}
+{"field": "cost", "phrase": "barley_seed", "as": "store", "kind": "store", "ids": ["barley_seed"]}
+{"field": "cost", "phrase": "beams", "as": "store", "kind": "store", "ids": ["beams"]}
+{"field": "cost", "phrase": "chitin", "as": "store", "kind": "store", "ids": ["chitin"]}
+{"field": "cost", "phrase": "cord", "as": "store", "kind": "store", "ids": ["cord"]}
+{"field": "cost", "phrase": "dry_wood", "as": "store", "kind": "store", "ids": ["dry_wood"]}
+{"field": "cost", "phrase": "dust", "as": "store", "kind": "store", "ids": ["dust"]}
+{"field": "cost", "phrase": "fat", "as": "store", "kind": "store", "ids": ["fat"]}
+{"field": "cost", "phrase": "hand_hours", "as": "hours", "unit": "hand_hours", "kind": "flow", "ids": ["town"]}
+{"field": "cost", "phrase": "hours_of_your_work", "as": "hours", "unit": "hours", "kind": "person", "ids": ["player"]}
+{"field": "cost", "phrase": "iron", "as": "store", "kind": "store", "ids": ["iron"]}
+{"field": "cost", "phrase": "lamp_nights", "as": "store", "kind": "store", "ids": ["lamp_nights"]}
+{"field": "cost", "phrase": "meals", "as": "store", "kind": "store", "ids": ["meals"]}
+{"field": "cost", "phrase": "morning_hours", "as": "hours", "unit": "hours", "kind": "person", "ids": ["player"], "sure": "guess"}
+{"field": "cost", "phrase": "nights_of_wood", "as": "store", "kind": "store", "ids": ["nights_of_wood"]}
+{"field": "cost", "phrase": "pale_ash", "as": "store", "kind": "store", "ids": ["pale_ash"]}
+{"field": "cost", "phrase": "pelts", "as": "store", "kind": "store", "ids": ["pelts"]}
+{"field": "cost", "phrase": "percent_of_drying_wall", "as": "yield", "unit": "percent", "kind": "place", "ids": ["game:drying_wall"], "sure": "guess"}
+{"field": "cost", "phrase": "percent_of_your_day", "as": "share", "unit": "percent", "kind": "person", "ids": ["player"]}
+{"field": "cost", "phrase": "planks", "as": "store", "kind": "store", "ids": ["planks"]}
+{"field": "cost", "phrase": "ruddle", "as": "store", "kind": "store", "ids": ["ruddle"]}
+{"field": "cost", "phrase": "scribes_days", "as": "hours", "unit": "days", "kind": "crew", "ids": ["scribes"]}
+{"field": "cost", "phrase": "silver", "as": "store", "kind": "store", "ids": ["silver"]}
+{"field": "cost", "phrase": "stones", "as": "store", "kind": "store", "ids": ["stones"]}
+{"field": "cost", "phrase": "timber", "as": "store", "kind": "store", "ids": ["timber"]}
+{"field": "cost", "phrase": "wolf_hair", "as": "store", "kind": "store", "ids": ["wolf_hair"]}
+{"field": "of", "phrase": "walk", "rates": ["iv-1/r_walk_mark"], "kind": "crosses", "ids": ["rolled"]}
+{"field": "skips", "phrase": "iv-2/r_warm_round", "kind": "street", "ids": ["stamp"], "sure": "guess"}
+{"field": "skips", "phrase": "iv-2/r_warm_edge", "kind": "street", "ids": ["stamp"], "sure": "guess"}
+{"field": "skips", "phrase": "iv-4/r_still_lamps", "kind": "rate", "ids": ["iv-4/r_line_lamps_still", "iv-5/r_old_oil_burn", "iv-5/r_oil_legs_night", "iv-5/r_oil_ralph_night"]}
+{"field": "per", "phrase": "face", "kind": "place", "ids": ["game:face"]}
+{"field": "also", "phrase": "iv-3/ward_case", "kind": "card", "ids": ["iv-3/lift_long", "iv-3/lift_short"]}
+{"field": "also", "phrase": "iv-4/lens_case", "kind": "card", "ids": ["iv-4/lens_lift"]}
+{"field": "also", "phrase": "iv-5/row_case", "kind": "card", "ids": ["iv-5/row_lift"]}
+{"field": "tag", "phrase": "build", "kind": "card", "ids": ["i-3/steep_roofs", "i-4/dig_cellar", "i-5/hall", "i-5/hall_door", "i-6/hall_hearth", "i-7/road_bridge", "ii-2/post_road", "ii-2/post_elk", "ii-2/post_patch", "ii-2/ring_cache", "ii-3/post_walls", "ii-3/practice_building", "ii-4/shore_hall", "ii-4/hall_steep", "ii-4/hall_under", "ii-4/hall_loft", "ii-4/filter_bed", "ii-4/post_roof", "ii-5/reed_roof", "ii-5/practice_building_2", "ii-6/dig_store", "ii-6/daub_post", "ii-6/cut_bend", "ii-7/wedge", "ii-7/reline", "ii-7/lift", "ii-7/wall_stone", "ii-7/wall_stakes", "iii-1/floor_again", "iii-1/lift_yard", "iii-1/forge_plan", "iii-1/cold_store", "iii-1/flats_drain", "iii-2/forge", "iii-2/second_house", "iii-3/draught", "iii-3/hall_steep_2", "iii-3/hall_under_2", "iii-3/hall_loft_2", "iii-3/lampway", "iii-4/sweep_house", "iii-4/anchor", "iii-5/far_anchor", "iii-5/forge_again", "iii-6/reading_room", "iii-6/pit_well", "iii-6/floor_stones", "iii-6/relight_post", "iii-7/bank_stones", "iii-7/sick_stones", "iii-8/camp", "iii-8/stockade", "iii-8/section", "iii-8/end_bay", "iii-8/anchor_2", "iii-9/gate_wider", "iii-9/deep_section", "iv-2/gate_well", "iv-2/watch_footings", "iv-3/sleep_room", "iv-3/watch_room", "iv-3/watch_stones", "iv-4/watch_hearth", "v-2/footings", "v-3/walls", "v-5/hearth", "v-5/set_piece", "v-5/last_course", "after-the-ending/shelf_use", "after-the-ending/lead_roof", "after-the-ending/lead_hall"]}
+{"field": "tag", "phrase": "cart", "kind": "card", "ids": ["ii-4/first_cart", "ii-4/first_cart_me", "iii-1/ore_cart", "ii-6/load_house"]}
+{"field": "tag", "phrase": "city_job", "kind": "card", "ids": ["iv-1/city_walk", "iv-1/city_day", "iv-1/wasp_cure", "iv-1/street_walk", "iv-1/street_day", "iv-1/street_back", "iv-2/gate_day", "iv-2/gate_well", "iv-2/watch_footings", "iv-2/press_lease", "iv-2/press_day", "iv-2/search_upper", "iv-2/search_cellar", "iv-2/search_box", "iv-2/stamp_case", "iv-2/clerks_first", "iv-2/clerks_home", "iv-2/sort_paper", "iv-3/ward_case", "iv-3/press_ward", "iv-3/press_mason", "iv-3/press_water", "iv-3/test_heron", "iv-3/test_ewer", "iv-3/test_fish", "iv-3/test_boy", "iv-3/break_ewer", "iv-3/break_fish", "iv-3/break_boy", "iv-3/sleep_room", "iv-3/watch_room", "iv-3/watch_bed", "iv-3/lift_long", "iv-3/lift_short", "iv-3/registry_read", "iv-3/water_walk", "iv-3/water_strip", "iv-3/clerk_name", "iv-4/causeway_line", "iv-4/line_poles", "iv-4/keepers_crew", "iv-4/keeper_lens", "iv-4/press_order", "iv-4/press_builder", "iv-4/press_seal", "iv-4/lens_grind", "iv-4/lens_loft", "iv-4/lens_store", "iv-4/lens_proving", "iv-4/lens_closet", "iv-4/lens_case", "iv-4/lens_lift", "iv-4/lens_walk", "iv-4/lens_strip", "iv-4/watch_hearth", "iv-4/watson_name", "iv-5/watch_fuel", "iv-5/press_tide", "iv-5/press_plan", "iv-5/press_keys", "iv-5/row_tally", "iv-5/row_loft", "iv-5/row_sealing", "iv-5/row_cellar", "iv-5/row_case", "iv-5/row_lift", "iv-5/row_walk", "iv-5/keeper_row", "iv-5/row_strip", "iv-6/causeway_works", "iv-6/press_seating", "iv-6/press_entry", "iv-6/press_opened", "iv-6/oldest_hall", "iv-6/oldest_seals", "iv-6/oldest_orders", "iv-6/oldest_strong", "iv-6/oldest_desk", "iv-6/oldest_case", "iv-6/copy_ewer", "iv-6/copy_heron", "iv-6/copy_fish", "iv-6/copy_boy", "iv-6/deep_haul", "iv-6/deep_strip", "iv-6/deep_clerks", "iv-6/keeper_deep", "iv-6/water_last_day", "iv-6/ash_walk", "iv-6/water_burning", "iv-6/water_strip_last", "iv-6/water_shut_crew", "iv-6/cold_streets", "iv-6/nest_again", "iv-6/worst_load"]}
+{"field": "tag", "phrase": "city_walk", "kind": "card", "ids": ["iv-1/city_walk", "iv-1/city_day", "iv-1/street_walk", "iv-1/street_day", "iv-2/gate_walk", "iv-2/gate_day", "iv-2/clerks_first", "iv-2/clerks_home", "iv-3/water_walk", "iv-3/water_strip", "iv-4/lens_walk", "iv-4/lens_strip", "iv-5/row_walk", "iv-5/row_strip", "iv-6/deep_haul", "iv-6/deep_strip", "iv-6/deep_clerks", "iv-6/ash_walk", "iv-6/worst_load", "iv-6/water_strip_last", "iv-6/water_shut_crew"]}
+{"field": "tag", "phrase": "fight", "kind": "card", "ids": ["ii-5/spear_pack", "ii-6/cat_hunt_1", "ii-6/cat_hunt_2", "ii-6/cat_hunt_3", "ii-6/cat_alone", "ii-6/hunt_rut", "ii-7/dog_off_1", "ii-7/dog_off_2", "ii-7/dog_kill_1", "ii-7/dog_kill_2", "iii-5/hunt_melt", "iii-5/drive_elk", "v-6/door_fight"]}
+{"field": "tag", "phrase": "lamps_below", "kind": "card", "ids": ["iii-1/second_lamp", "iii-6/reading_lamps"]}
+{"field": "tag", "phrase": "post_list", "kind": "card", "ids": ["ii-3/night_stakes", "ii-3/clear_cache", "ii-3/drag_marks", "ii-3/last_stand", "ii-3/weir"]}
+{"field": "tag", "phrase": "push_walk", "kind": "card", "ids": ["v-1/push_1", "v-1/push_2"]}
+{"field": "tag", "phrase": "road_walk", "kind": "card", "ids": ["ii-1/walk_1", "ii-1/walk_2", "ii-1/walk_3", "ii-2/walk_4", "ii-2/walk_5", "ii-2/walk_far", "ii-3/walk_6", "ii-6/walk_steam", "ii-4/first_cart", "ii-4/first_cart_me", "ii-6/load_house"]}
+{"field": "tag", "phrase": "two_places", "kind": "card", "ids": ["i-4/hunt_bear", "i-7/search_dark", "ii-1/walk_1", "ii-1/walk_2", "ii-1/walk_3", "ii-2/post_road", "ii-2/post_elk", "ii-2/post_patch", "ii-2/walk_4", "ii-2/walk_5", "ii-2/walk_far", "ii-2/fight_boar", "ii-2/hunt_boar", "ii-3/walk_6", "ii-4/first_cart", "ii-4/drag_fetch", "ii-5/spear_pack", "ii-5/far_pack", "ii-6/cat_hunt_1", "ii-6/cat_hunt_2", "ii-6/cat_hunt_3", "ii-6/walk_steam", "ii-6/hunt_rut", "ii-6/wake_stone", "ii-7/dog_off_1", "ii-7/dog_off_2", "ii-7/dog_kill_1", "ii-7/dog_kill_2", "iii-3/second_anvil", "iii-4/deep_walk", "iii-4/deep_again", "iii-5/hunt_melt", "iii-5/drive_elk", "iii-8/trade_run", "iii-8/spirit_still", "iv-1/city_walk", "iv-1/street_walk", "iv-2/gate_walk", "iv-2/clerks_first", "iv-2/clerks_home", "iv-3/water_walk", "iv-3/water_strip", "iv-4/lens_walk", "iv-4/lens_strip", "iv-5/row_walk", "iv-5/row_strip", "iv-6/deep_haul", "iv-6/deep_strip", "iv-6/deep_clerks", "iv-6/ash_walk", "iv-6/water_burning", "iv-6/water_strip_last", "iv-6/water_shut_crew", "iv-6/nest_again", "iv-6/worst_load", "iv-7/road_1", "iv-7/road_2", "iv-7/road_3", "v-1/push_1", "v-1/cold_gear", "v-1/oilcloth_walk", "v-1/fill_in", "v-1/push_2", "v-2/tahr_hunt", "v-2/north_walk", "v-2/carry_home", "v-3/press_walk", "v-3/ounce_hunt", "v-3/scarp_walk", "v-4/dig_1", "v-4/dig_2", "v-4/dig_3", "v-4/cairn_low", "v-4/cairn_leaning", "v-4/cairn_split", "v-4/cairn_tall", "v-4/cairn_capped", "v-4/cairn_case", "v-4/cairn_unpick", "v-5/roll_pages", "v-5/fetch_paper", "after-the-ending/walk_glow", "after-the-ending/walk_west", "after-the-ending/walk_south"]}
+{"field": "tag", "phrase": "v4_walk", "kind": "card", "ids": ["v-4/dig_1", "v-4/dig_2", "v-4/dig_3", "v-4/crack_1", "v-4/crack_2", "v-4/crack_3", "v-4/cairn_low", "v-4/cairn_leaning", "v-4/cairn_split", "v-4/cairn_tall", "v-4/cairn_capped", "v-4/cairn_case"]}
+{"field": "tag", "phrase": "walk", "kind": "card", "ids": ["ii-1/walk_1", "ii-1/walk_2", "ii-1/walk_3", "ii-2/walk_4", "ii-2/walk_5", "ii-2/walk_far", "ii-3/walk_6", "ii-6/walk_steam", "iii-4/deep_walk", "iii-4/deep_again", "after-the-ending/walk_glow", "after-the-ending/walk_west", "after-the-ending/walk_south", "v-2/walk_gully", "v-2/walk_ring", "v-2/walk_rocks"]}
+{"field": "tag", "phrase": "ward_lay", "kind": "card", "ids": ["ii-6/lay_gate", "ii-6/lay_walk", "ii-6/lay_post", "ii-6/larder_ward"]}
+{"field": "tag", "phrase": "warm_room", "kind": "card", "ids": ["iv-1/city_day", "iv-1/street_day", "iv-2/gate_day"]}
+{"field": "tag", "phrase": "working", "kind": "card", "ids": ["i-2/hand_on_stone", "i-6/warm_beds", "iii-4/anchor", "iii-5/far_anchor", "iii-8/anchor_2"]}
