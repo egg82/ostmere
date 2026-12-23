@@ -13,7 +13,7 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
 from .plan import HOURS, Plan, largest, signed
-from .shares import NONE, WHOLE, Held, Source, Use
+from .shares import NONE, WHOLE, Held, Source, Use, Worker
 from .stages import between, price
 from .state import CardState, Economy, Trip
 
@@ -54,16 +54,15 @@ class Town:
     economy: Economy
     plan: Plan
     facts: Facts
-    hands: Callable[["Town"], Mapping[CardId, Fraction]]
+    workers: Callable[["Town"], tuple[Worker, ...]]
     backings: Callable[["Town"], tuple[Backing, ...]]
     leaves: Callable[["Town", Card], Trip | None]
     lasts: Callable[["Town", Card, Trip], int | None]
 
 
-def hands_now(town: Town) -> Mapping[CardId, Fraction]:
-    """Hand-hours an hour on each standing card and on each stage under way that is worked by the hour. Nobody works yet: item E3 fills this from the mixes, with a card's skill and
-    the YIELD rates in it, and gives the hands of a card that is slowed or stopped to the rest of the mix."""
-    return {}
+def hands_now(town: Town) -> tuple[Worker, ...]:
+    """Everybody who works, with what they do. Nobody works yet: item E3 fills this from the mixes (economy/mixes.py)."""
+    return ()
 
 
 def leaves_now(town: Town, card: Card) -> Trip | None:
@@ -144,25 +143,26 @@ def tonight(town: Town, store: StoreId) -> dict[Source, Fraction]:
     return {e.id: -n for e in town.plan.nightly if acts(town, e) for s, n in by_night(town, e) if s == store}
 
 
-def uses(town: Town) -> tuple[Use, ...]:
+def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
     out: list[Use] = []
     for effect in (*town.plan.even, *(town.plan.nightly if town.economy.time >= town.economy.dusk else ())):
         if acts(town, effect):
             flows = by_night(town, effect) if effect.per is Per.NIGHT else amounts(town, effect)
             hourly = [(s, n / HOURS[effect.per]) for s, n in flows]
             out.append(Use(effect.id, tuple((s, -n) for s, n in hourly if n < 0), tuple((s, n) for s, n in hourly if n > 0)))
-    hands = town.hands(town)
-    out += [use for card in town.plan.standing if (use := _worked(town, card, hands.get(card.id, NONE)))]
+    has_a_share = {card for worker in workers for plan in worker.plans for card in plan}
+    out += [use for card in town.plan.standing if (use := _worked(town, card, card.id in has_a_share))]
     eaten = mouths(town) * EATS
     return (*(u for u in out if u.takes or u.makes), *((Use(MOUTHS, ((MEALS, eaten),)),) if eaten else ()))
 
 
-def _worked(town: Town, card: Card, hands: Fraction) -> Use | None:
-    """`by_itself` is of the first thing it makes, and what else it makes comes with it. `takes` is for each of the first."""
+def _worked(town: Town, card: Card, has_a_share: bool) -> Use | None:
+    """What one hand-hour does, or an hour of a card that works by itself, which is never given a share. `by_itself` is of the first
+    thing it makes, and what else it makes comes with it. `takes` is for each of the first."""
     work = card.standing
     assert work is not None
     by_itself = (work.by_itself or NONE) / work.makes[0][1] if work.makes else NONE
-    pace = hands + by_itself
+    pace = by_itself or (WHOLE if has_a_share else NONE)
     if not pace or not town.facts.holds(card.when) or work.retired_by is not None and town.facts.holds(work.retired_by):
         return None
     made = pace * work.makes[0][1]
@@ -175,7 +175,7 @@ def _worked(town: Town, card: Card, hands: Fraction) -> Use | None:
                 if n:
                     side = makes if n > 0 else takes
                     side[store] = side.get(store, NONE) + abs(n) * count
-    return Use(card.id, tuple(takes.items()), tuple(makes.items()), hands)
+    return Use(card.id, tuple(takes.items()), tuple(makes.items()), not by_itself)
 
 
 def cap(town: Town, store: StoreId) -> int:

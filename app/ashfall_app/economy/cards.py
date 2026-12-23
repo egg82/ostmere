@@ -118,9 +118,8 @@ def set_now(card: Card, facts: Facts) -> Mapping[StateId, Value]:
     return out
 
 
-def paces(town: Town) -> Mapping[CardId, tuple[Fraction, int]]:
+def paces(town: Town, hands: Mapping[CardId, Fraction]) -> Mapping[CardId, tuple[Fraction, int]]:
     """Hands on each stage under way that is worked by the hour, and the hand-seconds it still wants."""
-    hands = town.hands(town)
     out: dict[CardId, tuple[Fraction, int]] = {}
     for card, state in town.economy.cards.items():
         if state.work is not None and state.ends is None and is_open(town, town.plan.catalogue.cards[card]):

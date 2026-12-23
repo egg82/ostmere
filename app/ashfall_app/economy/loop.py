@@ -11,13 +11,14 @@ from ..design.conditions import Facts
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.state import Pause
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
+from .balance import table
 from .cards import finish, paces, started, withdrawn
 from .fires import fired
 from .live import LiveFacts
 from .measures import FULL, WEEK, Seen, counts, turns
 from .night import LIT, darkened
 from .plan import plan_of
-from .shares import NONE, Table, table
+from .shares import NONE, Table, Worker
 from .state import CardState, Economy, Finished, Trip
 from .stores import (Backing, Town, amount_in, backings_now, cap, hands_now, how_held, is_out, lasts_now, leaves_now, open_backings, put, uses, wanting)
 
@@ -29,7 +30,7 @@ ROUNDS = 8
 class Asks:
     """The seams, so that a test can put somebody to work before the item that does so is there."""
 
-    hands: Callable[[Town], Mapping[CardId, Fraction]] = hands_now
+    workers: Callable[[Town], tuple[Worker, ...]] = hands_now
     backings: Callable[[Town], tuple[Backing, ...]] = backings_now
     leaves: Callable[[Town, Card], Trip | None] = leaves_now
     lasts: Callable[[Town, Card, Trip], int | None] = lasts_now
@@ -95,14 +96,15 @@ class Loop:
         return at
 
     def _at(self) -> Instant:
-        town = Town(self.economy, self.plan, self.live, self.asks.hands, self.asks.backings, self.asks.leaves, self.asks.lasts)
-        running, wants = uses(town), wanting(town)
+        town = Town(self.economy, self.plan, self.live, self.asks.workers, self.asks.backings, self.asks.leaves, self.asks.lasts)
+        workers = town.workers(town)
+        running, wants = uses(town, workers), wanting(town)
         behind = {b.reserve for b in open_backings(town)}
         stores = {s for u in running for s, _ in (*u.takes, *u.makes)} | self.economy.stores.keys() | {s for _, s in wants} | behind
         caps = {s: cap(town, s) for s in sorted(stores)}
         held = how_held(town, wants, caps)
         full = frozenset(s for s, how in held.items() if how.full and not how.wanted_by)
-        return Instant(town, table(running, held), caps, wants, full)
+        return Instant(town, table(running, workers, held), caps, wants, full)
 
     def run(self, to: int) -> Finished | None:
         while True:
@@ -130,7 +132,7 @@ def next_finish(at: Instant) -> tuple[int, CardId] | None:
     """When the next stage finishes at these rates, and whose. Item E6 rolls for it where `cards.finish` leaves `outcome` None."""
     economy = at.town.economy
     due = [(state.ends, card) for card, state in economy.cards.items() if state.ends is not None]
-    for card, (hands, left) in paces(at.town).items():
+    for card, (hands, left) in paces(at.town, at.table.hands).items():
         when = reaches(hands / RATE_SCALE, economy.time, left) if left else economy.time
         due += [(when, card)] if when is not None else []
     return min(due, default=None)
@@ -167,7 +169,7 @@ def after(at: Instant, to: int) -> Economy:
         state = cards.get(card, CardState())
         more = min(at.wants[card, store], moved(rate, economy.time, to))
         cards[card] = replace(state, pile={**state.pile, store: state.pile.get(store, 0) + more})
-    for card, (hands, left) in paces(at.town).items():
+    for card, (hands, left) in paces(at.town, at.table.hands).items():
         state = cards[card]
         assert state.work is not None
         done = min(left, moved(hands / RATE_SCALE, economy.time, to))

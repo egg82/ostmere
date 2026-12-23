@@ -12,6 +12,7 @@ from ashfall_app.design.records import Answer, Question, StateDef, StateKind, St
 from ashfall_app.economy.cards import set_now, state_of
 from ashfall_app.economy.loop import Asks, Loop
 from ashfall_app.economy.plan import plan_of
+from ashfall_app.economy.shares import Worker
 from ashfall_app.economy.state import Economy, Trip
 from ashfall_app.economy.stores import Backing, Town
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
@@ -62,9 +63,14 @@ OPEN: dict[Name, Value] = {(Fact.OPENED, "one"): True}
 def begun(economy: Economy, made: Catalogue, facts: Mapping[Name, Value] = OPEN, hands: Mapping[str, Number] | None = None,
           backings: Callable[[Town], tuple[Backing, ...]] = lambda _: (), out: int | None = None) -> Loop:
     """`out` is the hours every party is gone for a stage, and those picked go as soon as the card lets them."""
-    working = {CardId(c): Fraction(n) for c, n in (hands or {}).items()}
+    working = pinned(hands or {})
     return Loop(economy, made, facts_of(made, facts), Asks(lambda _: working, backings, leaves,
                                                              lambda _town, _card, _trip: None if out is None else out * HOUR))
+
+
+def pinned(hands: Mapping[str, Number]) -> tuple[Worker, ...]:
+    """So many hands on each card, who do nothing else."""
+    return tuple(Worker(((PersonId(f"on_{c}"), Fraction(n)),), ({CardId(c): Fraction(1)},)) for c, n in hands.items())
 
 
 def leaves(town: Town, job: Card) -> Trip | None:
