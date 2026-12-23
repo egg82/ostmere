@@ -93,24 +93,32 @@ class Note(Wire):
     links: list[Link]
 
 
+class BookMarks(Wire):
+    """What the page holds of the Book without its words, which are a request of their own (BookShown)."""
+
+    revision: Id
+    """Changes when anything in the Book's own words does, and not when a page is only read. Ask for the Book again when it differs."""
+    new_page_ids: list[Id]
+    """The pages not yet read, in the Book's order: part by part, each oldest first. The first is where the tab's mark leads.
+    A page is read by naming it in LookRequest.page_ids."""
+
+
 class BookPage(Wire):
     page: Id
     title: Words
-    new: bool
     lines: list[Line]
     person: Id | None
     """Whose page it is."""
     sketch: Id | None
-    """Null: the page is finished without one."""
+    """A piece's drawing. Null: the page is finished without one."""
     gone: list[Words]
     """Sentences saying what has gone from the page."""
 
 
 class Chapter(Wire):
-    """One part of the Book."""
+    """One part of the Book that has opened."""
 
     part: BookPart
     title: Words
-    new_pages: int
     pages: list[BookPage]
     """Oldest first. Empty for `waiting`, whose rows are the open questions."""

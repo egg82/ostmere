@@ -10,10 +10,10 @@ from ashfall_app.api.game.base import Motion, Thing, Wire
 from ashfall_app.api.game.view import View, Word
 from ashfall_app.game.actions import OrderList, Why
 from ashfall_app.game.drawn import Light, Plays
-from ashfall_app.game.told import BookPart, HomePart, LinkTo, Voice
+from ashfall_app.game.told import HomePart, LinkTo, Voice
 from ashfall_app.game.work import CardChange, CardGroup, CardTap, Matters, ScreenKind
 from tests.api.reset.made_party import PARTIES
-from tests.api.reset import made_head as head, made_places as at, made_talk as talk
+from tests.api.reset import made_book as books, made_head as head, made_places as at, made_talk as talk
 from tests.api.reset.made_parts import (
     DAY, LONG, MILL, NOW, PEOPLE, Q, QUAY, STORES, TOWN, amount, answer, card, day, line, link, picture, price, stores,
 )
@@ -61,7 +61,7 @@ def view(**over: object) -> r.Shown:
         "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q))],
         "bar": d.DayBar(claims=[], hands=None), "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None,
         "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN), place(MILL)], "map": [], "sounds": [],
-        "book": [], "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)],
+        "book": books.marks(books.few()), "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)],
         "own_words": own_words(),
     }
     return r.Shown(kind="view", view=View.model_validate({**base, **over}))
@@ -284,16 +284,6 @@ def places() -> r.Shown:
 
 
 def forty_people() -> r.Shown:
-    def page(i: int, part: str, new: bool, **over: object) -> w.BookPage:
-        return w.BookPage.model_validate({"page": f"{part}{i}", "title": f"Day {i + 1}", "new": new, "sketch": None, "person": None, "gone": [],
-                                          "lines": [line(f"{part}{i}", LONG if i == 1 else "We painted a door.", Voice.JOURNAL)], **over})
-
-    chapters: list[tuple[BookPart, str, list[w.BookPage]]] = [
-        (BookPart.JOURNAL, "The journal", [page(i, "j", i > 10, sketch="sketch_door" if i % 2 else None) for i in range(13)]),
-        (BookPart.PEOPLE, "The people", [page(i, "f", i == 1, title=t.name, person=t.id, gone=["What she said about the kettle is gone."]
-                                              if i == 0 else []) for i, t in enumerate(PEOPLE)]),
-        (BookPart.HAPPENED, "What happened", [page(0, "h", False)]), (BookPart.WAITING, "Waiting on you", []),
-        (BookPart.LONG_WORK, "The long work", [page(0, "w", False)])]
     sounds: list[tuple[str, Plays, list[str], str | None, str | None]] = [
         ("y1", Plays.BED, ["wind"], None, None), ("y2", Plays.BED, ["kettle"], MILL.id, None), ("y3", Plays.MUSIC, ["tune_a", "tune_b"], None, None),
         ("y4", Plays.ONCE, ["bell"], None, "A bell, three times."), ("y5", Plays.SILENCE, [], QUAY.id, None)]
@@ -303,7 +293,6 @@ def forty_people() -> r.Shown:
         notes=[w.Note(line="x90", text="Each coat takes a day to dry.", beside=link(LinkTo.CARD, Thing(id="c01", name="c"), "coat"), links=[]),
                w.Note(line="x91", text=LONG, beside=None, links=[]),
                w.Note(line="x92", text="The mill has its own page.", beside=None, links=[link(LinkTo.PLACE, MILL, "The mill")])],
-        book=[w.Chapter(part=part, title=t, new_pages=sum(x.new for x in pages), pages=pages) for part, t, pages in chapters],
         sounds=[p.Sound(sound=s, plays=how, recordings=files, place=at, keeps=["y1"] if how is Plays.SILENCE else [], caption=c)
                 for s, how, files, at, c in sounds])
 
@@ -347,6 +336,10 @@ MADE: dict[str, Callable[[], Wire]] = {
     "talk/hushed": lambda: view(home=talk.hushed()), "home/short": lambda: view(home=talk.home_short(), questions=questions().view.questions[2:]),
     "home/hard": lambda: view(**{**thirty_and_asks(), "home": talk.home_hard(), "scene": home_after_60_days().view.scene}),
     "catching/half": lambda: catching_up(8),
+    "book/visit": lambda: view(**books.visit(), questions=questions().view.questions), "book/visit_words": lambda: books.shown(books.few()),
+    "book/read": lambda: view(book=books.marks(books.few()), screens=[a.Screen(screen=ScreenKind.BOOK, new=False)]),
+    "book/full": lambda: view(**books.full_view(), people=people(40), questions=questions().view.questions),
+    "book/full_words": lambda: books.shown(books.full()),
     "head/hard": lambda: view(**head.hard()), "head/last_day": lambda: view(**head.last_day()),
     "head/ends": lambda: view(**head.ends()), "head/bare": lambda: view(**head.bare()),
     "place/hard": lambda: view(**at.hard()), "place/early": lambda: view(**at.early()),

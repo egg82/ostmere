@@ -7,11 +7,11 @@ import json
 from pydantic import TypeAdapter
 from pydantic.json_schema import GenerateJsonSchema
 
-from .answers import PartyReply, PreviewReply, Reply
+from .answers import BookReply, PartyReply, PreviewReply, Reply
 from .requests import ActRequest, LookRequest, PartyRequest, PreviewRequest
 
 ROOTS: tuple[tuple[str, object], ...] = (
-    ("Reply", Reply), ("PartyReply", PartyReply), ("PreviewReply", PreviewReply),
+    ("Reply", Reply), ("PartyReply", PartyReply), ("PreviewReply", PreviewReply), ("BookReply", BookReply),
     ("ActRequest", ActRequest), ("PartyRequest", PartyRequest), ("PreviewRequest", PreviewRequest), ("LookRequest", LookRequest),
 )
 

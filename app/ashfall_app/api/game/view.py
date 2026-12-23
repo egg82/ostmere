@@ -3,7 +3,7 @@ from .around import BillCard, Goal, Landing, NeedBar, Road, Screen, Season, Skil
 from .base import At, Id, Wire, Words
 from .days import Day, DayBar, Mix, OrderRows, PartyChoice
 from .picture import MapSheet, Person, Picture, Place, Sound
-from .words import Chapter, End, Ended, HomeLine, Line, Note, Scene
+from .words import BookMarks, End, Ended, HomeLine, Line, Note, Scene
 from .work import Card, Changeable, Question
 
 
@@ -56,7 +56,7 @@ class View(Wire):
     people: list[Person]
     places: list[Place]
     map: list[MapSheet]
-    book: list[Chapter]
+    book: BookMarks
     sounds: list[Sound]
     screens: list[Screen]
     own_words: list[Word]

@@ -3407,7 +3407,17 @@
    }
   ],
   "map": [],
-  "book": [],
+  "book": {
+   "revision": "0955f94a06709bf1",
+   "new_page_ids": [
+    "j3",
+    "j4",
+    "f_p00",
+    "f_p01",
+    "h2",
+    "w1"
+   ]
+  },
   "sounds": [],
   "screens": [
    {

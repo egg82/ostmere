@@ -1,0 +1,88 @@
+"""The Book's payloads: what the view says of it (BookMarks), and its own words (BookShown). Made up, as made_parts.py is."""
+from ashfall_app.api.game import answers as r, words as w
+from ashfall_app.api.game.convert_words import revision
+from ashfall_app.game.told import BookPart, LinkTo, Voice
+from tests.api.reset.made_parts import LONG, MILL, PEOPLE, QUAY, line, link
+
+TITLES = {BookPart.JOURNAL: "Journal", BookPart.PEOPLE: "People", BookPart.HAPPENED: "What happened", BookPart.WAITING: "Waiting on you",
+          BookPart.LONG_WORK: "The town's long work"}
+LINKED = "Orla Attercliffe walked down to The mill at Farthing Bottom with the last tin of red."
+
+
+class Pages:
+    """One Book and which of its pages nobody has read."""
+
+    def __init__(self) -> None:
+        self.parts: dict[BookPart, list[w.BookPage]] = {part: [] for part in TITLES}
+        self.new: set[str] = set()
+
+    def add(self, part: BookPart, page: str, title: str, *texts: str, new: bool = False, **over: object) -> None:
+        voice = Voice.JOURNAL if part is BookPart.JOURNAL else Voice.TELLING
+        said = [line(f"{page}_{i}", t, voice, links=[link(LinkTo.PERSON, PEOPLE[0]), link(LinkTo.PLACE, MILL)] if t == LINKED else None)
+                for i, t in enumerate(texts)]
+        self.parts[part].append(w.BookPage.model_validate(
+            {"page": page, "title": title, "lines": said, "person": None, "sketch": None, "gone": [], **over}))
+        if new:
+            self.new.add(page)
+
+    def chapters(self) -> list[w.Chapter]:
+        return [w.Chapter(part=part, title=title, pages=self.parts[part]) for part, title in TITLES.items()]
+
+
+def marks(book: Pages) -> w.BookMarks:
+    chapters = book.chapters()
+    return w.BookMarks(revision=revision(chapters), new_page_ids=[g.page for c in chapters for g in c.pages if g.page in book.new])
+
+
+def shown(book: Pages) -> r.BookShown:
+    chapters = book.chapters()
+    return r.BookShown(kind="book", revision=revision(chapters), chapters=chapters)
+
+
+def person(book: Pages, i: int, *texts: str, new: bool = False, gone: list[str] | None = None) -> None:
+    t = PEOPLE[i]
+    book.add(BookPart.PEOPLE, f"f_{t.id}", t.name, *texts, new=new, person=t.id, gone=gone or [])
+
+
+def few() -> Pages:
+    """A visit that has brought two pages of the journal, two of people, one of what happened and one of the long work."""
+    book = Pages()
+    book.add(BookPart.JOURNAL, "j1", "The first coat", "We opened the red and it had gone thick on top.", "It stirred out in the end.")
+    book.add(BookPart.JOURNAL, "j2", "Rain all morning", "Nothing dried. We counted brushes instead.")
+    book.add(BookPart.JOURNAL, "j3", "The green door", LINKED, "The door is still green.", new=True, sketch="sketch_door")
+    book.add(BookPart.JOURNAL, "j4", "What the kettle said", LONG, "Nobody argued with that.", new=True)
+    person(book, 0, "Paints doors. Won't use a small brush.", LINKED, "Has started keeping the lids.", new=True)
+    person(book, 1, "Mends the ladder, and then mends it again.", new=True,
+           gone=["Something you knew about Bertrand Attercliffe is gone from this page."])
+    person(book, 2, "Keeps the biscuits.", "Says there are none.")
+    person(book, 3, "Asks about the brush.")
+    book.add(BookPart.HAPPENED, "h1", "The ladder broke", "It broke at the third rung.")
+    book.add(BookPart.HAPPENED, "h2", "A cart from the quay", "It brought nine tins, all of them green.", new=True,
+             lines=[line("h2_0", "It brought nine tins to The quay, all of them green.", links=[link(LinkTo.PLACE, QUAY)])])
+    book.add(BookPart.LONG_WORK, "w1", "The long fence", "Forty boards done. Nobody has counted what's left.", new=True)
+    return book
+
+
+def full() -> Pages:
+    """The Book at its fullest: hundreds of pages, scores of them unread, long names and long pages."""
+    book = Pages()
+    for i in range(260):
+        book.add(BookPart.JOURNAL, f"j{i}", f"Day {i + 1}" if i % 9 else f"Day {i + 1}, when the whole back shed had to be done over again",
+                 LONG if i % 11 == 0 or i == 200 else "We painted a door.", "Then we washed the brushes.",
+                 new=i >= 200, sketch="sketch_door" if i % 3 == 0 else None)
+    for i in range(len(PEOPLE)):
+        person(book, i, "Paints doors.", LINKED, new=i % 8 == 1,
+               gone=["Something you knew about them is gone from this page."] if i == 9 else [])
+    for i in range(90):
+        book.add(BookPart.HAPPENED, f"h{i}", f"Tin number {i + 1}", "Another tin came.", new=i >= 70)
+    for i in range(24):
+        book.add(BookPart.LONG_WORK, f"w{i}", f"Board {i + 1}", "One more board.", new=i >= 20)
+    return book
+
+
+def visit() -> dict[str, object]:
+    return {"book": marks(few())}
+
+
+def full_view() -> dict[str, object]:
+    return {"book": marks(full())}
