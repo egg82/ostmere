@@ -146,7 +146,7 @@ Module names under a package are where the owning item puts the work; most don't
 | economy/measures | 13 82 86 155 |
 | economy/stores | 35 56 112 115 116 124 125 |
 | economy/settling | 55 57 |
-| economy/mixes | 52 53 81 97 110 136 139 |
+| economy/hands/mixes | 52 53 81 97 110 136 139 |
 | economy/skills | 60 61 62 |
 | economy/arcana | 84 |
 | economy/cards | 20 37 38 39 50 65 96 105 109 138 |

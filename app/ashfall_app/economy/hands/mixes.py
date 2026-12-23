@@ -3,14 +3,14 @@ from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
-from ..design.cards import Card
-from ..design.conditions import Fact, Facts
-from ..design.evaluate import first
-from ..design.ids import PLAYER, CrewId, PersonId
-from ..engine.core.ids import CardId, MixId, StoreId
-from .shares import NONE, WHOLE
-from .state import CardShare, Day, Economy, MixRule, MixShare, Otherwise, RuleKind, SeasonIs, StoreLevel
-from .stores import Town, amount_in
+from ...design.cards import Card
+from ...design.conditions import Fact, Facts
+from ...design.evaluate import first
+from ...design.ids import PLAYER, CrewId, PersonId
+from ...engine.core.ids import CardId, MixId, StoreId
+from ..shares import NONE, WHOLE
+from ..state import CardShare, Day, Economy, MixRule, MixShare, Otherwise, RuleKind, SeasonIs, StoreLevel
+from ..stores import Town, amount_in
 
 type Shares = Mapping[CardId, Fraction]
 """Parts of one's time. What they leave of the whole is idle."""

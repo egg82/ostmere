@@ -8,7 +8,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.ids import PLAYER, PersonId
 from ashfall_app.economy.loop import Loop
-from ashfall_app.economy.people import in_town, room_now
+from ashfall_app.economy.hands.people import in_town, room_now
 from ashfall_app.economy.shares import Worker
 from ashfall_app.economy.state import CardShare, CardState, Day, Mix
 from ashfall_app.engine.core.ids import CardId, MixId

@@ -16,7 +16,7 @@ from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift
 from .fires import taken_along
 from .food import fed
-from .mixes import has_share
+from .hands.mixes import has_share
 from .stages import between, finished, goes, needs_met, own_days, price
 from .state import CardState, Economy, Finished, Trip
 from .stores import Town, amount_in, put, shut

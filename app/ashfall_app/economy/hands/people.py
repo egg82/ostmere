@@ -6,17 +6,17 @@ from dataclasses import dataclass
 from fractions import Fraction
 from functools import cached_property
 
-from ..design.cards import ByParty, Card, Crew
-from ..design.conditions import Fact
-from ..design.effects import CrewTarget, PersonTarget, PlaceTarget, Who
-from ..design.evaluate import first
-from ..design.ids import PLAYER, CrewId, PersonId, PlaceId
-from ..engine.core.ids import CardId
-from .cards import all_day, is_open, state_of
+from ...design.cards import ByParty, Card, Crew
+from ...design.conditions import Fact
+from ...design.effects import CrewTarget, PersonTarget, PlaceTarget, Who
+from ...design.evaluate import first
+from ...design.ids import PLAYER, CrewId, PersonId, PlaceId
+from ...engine.core.ids import CardId
+from ..cards import all_day, is_open, state_of
 from .mixes import Shares, retired, runs, shares_of
-from .shares import NONE, WHOLE, Worker
-from .stages import finished, under_way
-from .stores import Town
+from ..shares import NONE, WHOLE, Worker
+from ..stages import finished, under_way
+from ..stores import Town
 
 FACES = {PlaceId("game:face"): (CardId("first_face"), CardId("sump"))}
 """The cards that each open one of what a crew's `per` counts. No field in the sheets says so."""

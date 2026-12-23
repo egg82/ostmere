@@ -10,7 +10,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Name, Op, Value
 from ashfall_app.design.effects import CrewTarget, PersonTarget
 from ashfall_app.design.ids import PLAYER, CrewId, PersonId, StretchId
-from ashfall_app.economy.mixes import runs
+from ashfall_app.economy.hands.mixes import runs
 from ashfall_app.economy.state import CardShare, CardState, Day, Economy, Mix, MixRule, MixShare, Otherwise, StoreLevel, Trip
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.segments import Segment

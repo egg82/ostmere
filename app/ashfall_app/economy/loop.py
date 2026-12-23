@@ -17,8 +17,8 @@ from .fires import fired
 from .live import LiveFacts
 from .measures import FULL, WEEK, Seen, counts, turns
 from .night import LIT, darkened, went_dark
-from .mixes import latched, marks, order_now
-from .people import hands_now, room_now
+from .hands.mixes import latched, marks, order_now
+from .hands.people import hands_now, room_now
 from .plan import plan_of
 from .settling.balance import table
 from .shares import NONE, Held, Table, Use, Worker
