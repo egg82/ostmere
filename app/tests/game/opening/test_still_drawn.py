@@ -103,9 +103,16 @@ def test_the_fires_light_is_the_same_over_the_hand_over(light: Light, backed: in
 def test_the_light_has_the_firebacks_shadow_for_as_long_as_the_fireback_stands(light: Light) -> None:
     lit = put_so(before("base"), stages={"ring_it": 1, "strike_fire": 1})
     bare, backed = (over(put_so(lit, stages={"build_fireback": n})) for n in (0, 1))
-    assert fire_lights(bare, light) != fire_lights(backed, light)
-    hearths = [put_so(backed, stages={"clay_hearth": n}) for n in (1, 2, 3)]
-    assert [fire_lights(save, light) for save in hearths] == [fire_lights(bare, light)] * 3
+    assert len(fire_lights(bare, light)) == 1 and fire_lights(bare, light) != fire_lights(backed, light)
+    for n in (1, 2, 3):
+        hearth, without = (put_so(save, stages={"clay_hearth": n}) for save in (backed, bare))
+        assert "opened_fireback" in drawn(hearth, compiled(), light) and fire_lights(hearth, light) == fire_lights(backed, light)
+        assert "opened_fireback" not in drawn(without, compiled(), light) and fire_lights(without, light) == fire_lights(bare, light)
+    late = put_so(backed, stages={"clay_hearth": 3})
+    late = replace(late, story=replace(late.story, opened=frozenset(s.id for s in compiled().stretches)))
+    assert "opened_fireback" in drawn(late, compiled(), light) and fire_lights(late, light) == fire_lights(backed, light)
+    apart = put_so(late, "clay_out")
+    assert "opened_fireback" not in drawn(apart, compiled(), light) and fire_lights(apart, light) == []
 
 
 def test_a_scene_record_that_no_row_names_ends_with_the_opening() -> None:
@@ -145,7 +152,7 @@ def ended(save: Save, name: str) -> Save | None:
         case "smoke_rack": return put_so(save, "B5")
         case "lean_to": return put_so(save, "map_sheet")
         case "shelter": return put_so(save, "B16")
-        case "fireback": return put_so(save, stages={"clay_hearth": 1})
+        case "fireback": return put_so(save, "clay_out")
         case "stool": return put_so(save, states={"edward_is": "town"})
         case _: return None
 
