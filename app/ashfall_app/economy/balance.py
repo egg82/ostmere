@@ -1,7 +1,10 @@
 """How the hands and the stores settle with each other (EN55, EN57, answer 321). Everything that draws on an empty store gets an equal
 part of what comes in, everything that takes something to fill a full one an equal part of what is used, and a card works only as much
 as its part feeds. The hands it can't use go to the rest of their mix, which may fill or draw on those same stores. So each limited
-store has a level, the most that any one thing gets of it, and each card it limits has one, and all are found together (forms.py)."""
+store has a level, the most that any one thing gets of it, and each card it limits has one, and all are found together (forms.py).
+
+Freed hands feed back both ways, so the search can fail to end. Then they stay idle, and as much runs as the stores can feed
+(`_Problem.without`), for as long as the stores stand like that."""
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from fractions import Fraction
@@ -9,8 +12,9 @@ from functools import cached_property
 
 from ..design.ids import ConsumerId, PersonId
 from ..engine.core.ids import CardId, StoreId
-from .forms import NOTHING, Form, Left, fixed, levels, total
-from .shares import NONE, WHOLE, Held, Line, Source, Table, Use, Worker
+from .forms import NOTHING, Form, Left, Unsettled, fixed, levels, total
+from .most import Row, most
+from .shares import NONE, WHOLE, Amounts, Held, Line, Source, Table, Use, Worker
 
 type Hands = tuple[tuple[Mapping[CardId, Form], ...], ...]
 """By worker and then by plan."""
@@ -163,6 +167,37 @@ class _Problem:
             out.append(Left(None if limit is None else limit - hands.get(card, NOTHING), tops.get(card, NONE)))
         return tuple(out)
 
+    def settled(self) -> tuple[Hands, dict[Source, Fraction]]:
+        count = len(self.gates) + len(self.limited)
+        at = tuple(None if x is None else fixed(x) for x in levels(count, self.tried)) if count else ()
+        by_plan, _ = self.hands({card: cap for card, i in self.limited.items() if (cap := at[i]) is not None})
+        return by_plan, {source: form.value for source, form in self.paces(at, _by_card(by_plan)).items()}
+
+    def without(self) -> tuple[Hands, dict[Source, Fraction]]:
+        """Every pace with no hands handed on. The parts aren't equal here, but nothing is used that isn't there, and whatever is held
+        back is held by a store that comes out even (most.py)."""
+        bound = [u for u in self.uses if any(u.source in g.weights for g in self.gates)]
+        wants = {u.source: self.whole.get(CardId(u.source), NONE) if u.worked else WHOLE for u in self.uses}
+        rows = [self._row(gate, bound, wants) for gate in self.gates if not gate.before]
+        parts = most([max(len(g.before) for g in self.gates if u.source in g.weights) for u in bound], rows)
+        part = {u.source: n for u, n in zip(bound, parts, strict=True)}
+        hands = tuple(tuple({c: form.by(part.get(c, WHOLE)) for c, form in plan.items()} for plan in plans) for plans in self.hands({})[0])
+        return hands, {s: want * part.get(s, WHOLE) for s, want in wants.items()}
+
+    def _row(self, gate: _Gate, bound: list[Use], wants: Mapping[Source, Fraction]) -> Row:
+        """What fills a full store without being slowed by it is lost there, so it takes no room."""
+        row, there = dict[int, Fraction](), NONE
+        place = {u.source: i for i, u in enumerate(bound)}
+        for use in self.uses:
+            takes = _of(use.takes, gate.store)
+            makes = _of(use.makes[:1] if use.takes else (), gate.store) if gate.full else _of(use.makes, gate.store)
+            more = (makes - takes if gate.full else takes - makes) * wants[use.source]
+            if use.source in place:
+                row[place[use.source]] = more
+            else:
+                there -= more
+        return row, there
+
     def _left(self, gate: _Gate, paces: Mapping[Source, Form]) -> Left:
         own = {u.source: paces[u.source].by(n) for u in self.uses if u.source in gate.weights
                for s, n in (u.makes[:1] if gate.full else u.takes) if s == gate.store}
@@ -172,6 +207,10 @@ class _Problem:
                       for s, n in u.takes if s == gate.store)
         there = takes - makes if gate.full else makes - takes
         return Left(there - total(own.values()), max((form.value / gate.weights[s] for s, form in own.items()), default=NONE))
+
+
+def _of(amounts: Amounts, store: StoreId) -> Fraction:
+    return _sum(n for s, n in amounts if s == store)
 
 
 def _rank(source: Source, held: Held) -> int:
@@ -197,11 +236,11 @@ def _each(workers: tuple[Worker, ...], hands: Hands) -> dict[PersonId, Mapping[C
 
 def table(uses: tuple[Use, ...], workers: tuple[Worker, ...], held: Mapping[StoreId, Held]) -> Table:
     problem = _Problem(uses, tuple(w for w in workers if w.whole), held)
-    count = len(problem.gates) + len(problem.limited)
-    at = tuple(None if x is None else fixed(x) for x in levels(count, problem.tried)) if count else ()
-    by_plan, _ = problem.hands({card: cap for card, i in problem.limited.items() if (cap := at[i]) is not None})
+    try:
+        by_plan, paces = problem.settled()
+    except Unsettled:
+        by_plan, paces = problem.without()
     hands = _by_card(by_plan)
-    paces = {source: form.value for source, form in problem.paces(at, hands).items()}
     wants = {u.source: max(paces[u.source], problem.whole.get(CardId(u.source), NONE)) if u.worked else WHOLE for u in uses}
     lines = [Line(u.source, s, sign * n * wants[u.source], sign * n * paces[u.source])
              for u in uses for sign, flows in ((-1, u.takes), (1, u.makes)) for s, n in flows if wants[u.source]]
