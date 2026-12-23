@@ -118,6 +118,19 @@ def _no_meal(seen: Seen) -> bool:
     return seen.town.facts.holds(POT_STANDS) and is_out(seen.town, MEALS)
 
 
+LONG = 30 * 24
+"""Hours of meals that are more than enough to start counting: design session 19's "past thirty days" (stores_long)."""
+
+
+def _long(seen: Seen) -> int:
+    """The least the meals store holds for more than that, by what is in it. None where nothing eats."""
+    return int(LONG * seen.table.draws(MEALS) * QUANTITY_SCALE) + 1
+
+
+def _lasts_long(seen: Seen) -> bool:
+    return bool(seen.table.draws(MEALS)) and amount_in(seen.town.economy, MEALS) >= _long(seen)
+
+
 def _two_days(seen: Seen) -> int:
     """The same by day as by night."""
     nights = tonight(seen.town, DRY_WOOD)
@@ -191,6 +204,8 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "hair_six": _at_least("wolf_hair", 6), "poles_enough": _at_least("long_poles", 24), "cord_enough": _at_least("cord", 480),
     "dust_full": _from("dust", 120 * QUANTITY_SCALE + 1),
     "wood_lean": Row(_lean, lambda seen: ((DRY_WOOD, _two_days(seen)),)),
+    "stores_long": Row(_lasts_long, lambda seen: ((MEALS, _long(seen)),)),
+    "stores_hold": Row(lambda seen: seen.table.falls(MEALS) <= 0),
     "stores_full": Row(lambda seen: seen.full.issuperset(FOOD)),
     "chitin_full": Row(lambda seen: _full_for_a_week(seen, CHITIN)), "other_full": Row(_other_full),
     "store_week": Row(lambda seen: any(_full_for_a_week(seen, s) for s in FOOD)),
@@ -205,7 +220,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
 OWED: Mapping[str, tuple[str, ...]] = {
     "E3": ("heap", "near_roots", "short_night", "jobs_over", "trade_most", "trade_least",
            "trade_tried_all", "vincent_high", "anne_high", "ursula_high", "oliver_high"),
-    "E5": ("stores_long", "beds_more", "tahr_short", "party_out", "most_sent", "guard_hurt", "house_hurt", "house_mark_full",
+    "E5": ("beds_more", "tahr_short", "party_out", "most_sent", "guard_hurt", "house_hurt", "house_mark_full",
            "game:mark"),
     "E8": ("name_never",), "E9": ("page_unread",),
     "E10": ("shelves_full", "oil_short", "oil_full", "relay_short", "runs_down"),

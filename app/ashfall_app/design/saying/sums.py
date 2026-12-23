@@ -17,6 +17,10 @@ class NoNumber(LookupError):
     """The run has no number for it: nothing works the name out yet, or it asks about something that never happened."""
 
 
+class NeverOut(NoNumber):
+    """A store that isn't going down has no days left to count: a fill's `never` is said instead."""
+
+
 def no_numbers(facts: KeptFacts) -> Callable[[Ref], Answer]:
     def ask(ref: Ref) -> Answer:
         raise NoNumber(ref.text)

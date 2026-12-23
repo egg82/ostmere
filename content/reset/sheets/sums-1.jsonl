@@ -468,7 +468,7 @@
 {"stretch": "iii-2", "from": "whole panes in Vincent's crate, in words", "source": "game:panes_whole"}
 {"stretch": "iii-2", "from": "work_hh of meet_walk, in days", "source": "work:meet_walk / 24"}
 {"stretch": "iii-3", "from": "days since bowl_sign, in words; with one, 'a day'", "source": "days:bowl_sign"}
-{"stretch": "iii-3", "from": "days until the stores are eaten, by what is in them now", "source": "down(lasts:meals)", "as": "words"}
+{"stretch": "iii-3", "from": "days until the stores are eaten, by what is in them now", "source": "down(stock_lasts:meals)", "as": "words"}
 {"stretch": "iii-3", "from": "days until the stores can't fill every bowl, at what the town eats and brings in now", "source": "down(lasts:meals)", "as": "words"}
 {"stretch": "iii-3", "from": "days until the stores can't fill every bowl, in words", "source": "down(lasts:meals)", "as": "words"}
 {"stretch": "iii-3", "from": "days until they can't fill the last four", "source": "game:days_till_short_four"}

@@ -2,22 +2,31 @@
 game and the sheets' own reader (tools/reset_sheets/sums/values.py) give the same one."""
 from dataclasses import replace
 from fractions import Fraction
+from itertools import product
 
 from sums.values import value
 from test_catalogue_sums import index
 from tests.story import small as story
 
+from ashfall_app.design.cards import SetTo
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import Fact
 from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.saying.sums import READ, Answer, NoNumber, comes_to
+from ashfall_app.design.saying.words import words
 from ashfall_app.design.sum_language import Num, Ref, nodes
 from ashfall_app.economy.saying.numbers import HEADS, KINDS, NAMED
 from ashfall_app.economy.state import CardState
-from ashfall_app.engine.core.ids import CardId
+from ashfall_app.engine.core.ids import CardId, OfferId, StoreId
+from ashfall_app.engine.core.segments import Segment
+from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import new_save
 from ashfall_app.game.blanks import GAME, OWED, numbers, owed
+from ashfall_app.game.calendar import since
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
+from ashfall_app.story.lines import worth
+from ashfall_app.story.reading import Working
 
 STORY = {"away", "gives", "takes", *READ}
 
@@ -99,3 +108,38 @@ def test_en156_one_page_paid_with_a_supper_is_its_own_row(made: Catalogue) -> No
     ask = numbers(save, made, Seam())(facts)
     row = next(s for s in made.screens if s.id == "value:work_paid=o_far")
     assert [ask(Ref("game", (n,), f"game:{n}")) for n in ("pages_gone", "great_workings")] == ["one page", row.fields["text"]]
+
+
+def test_r439_however_the_workings_were_paid_the_pages_line_counts_by_the_three_flags(made: Catalogue) -> None:
+    line = next(x for each in made.lines.values() for x in each if x.id == "hand.price.page_before")
+    ways = [[{s: to.value for s, to in a.sets.items() if isinstance(to, SetTo) and (s == o or s.startswith("lost_"))}
+             for a in made.questions[OfferId(o)].answers] for o in ("o_page", "o_far", "o_cold_page")]
+    paid = set[int]()
+    for chosen in product(*ways):
+        save = story.with_states(new_save(made, 7, 20 * 3600), **{str(s): v for way in chosen for s, v in way.items()})
+        facts = facts_of(save, made, Seam())
+        assert isinstance(facts, KeptFacts)
+        gone = sum(facts.value((Fact.STATE, f"lost_{p}")) is True for p in ("supper", "mark", "bowl"))
+        assert (facts.value((Fact.STATE, "page_paid_before")) is True) is (gone > 0), chosen
+        if gone:
+            work = Working(save.story, made, facts, since(save.calendar), numbers(save, made, Seam()))
+            pages, works = (worth(work, line, line.blanks[b], {}, (), "so ") for b in ("pages", "work"))
+            assert (pages, works.count(" and to ") + 1) == (f"{words(Fraction(gone))} page{'s' * (gone > 1)}", len(
+                [way for way in chosen if any(str(s).startswith("lost_") for s in way)])), chosen
+            paid.add(gone)
+    assert paid == {1, 2, 3}
+
+
+def test_r456_the_days_that_go_by_what_is_in_the_store_reckon_nothing_coming_in(made: Catalogue) -> None:
+    line = next(x for each in made.lines.values() for x in each if x.id == "valley_night.9.0")
+    save = new_save(made, 7, 20 * 3600)
+    cards = {**save.economy.cards, CardId("cook_pot"): CardState(stage=1)}
+    stores = {**save.economy.stores, StoreId("meals"): Segment(0, units(600), 0, None)}
+    save = replace(save, economy=replace(save.economy, cards=cards, stores=stores))
+    facts = facts_of(save, made, Seam())
+    assert isinstance(facts, KeptFacts)
+    ask = numbers(save, made, Seam())
+    eating = ask(facts)(Ref("people", ("eating",), "people:eating"))
+    assert isinstance(eating, Fraction) and eating > 0
+    said = worth(Working(save.story, made, facts, since(save.calendar), ask), line, line.blanks["a"], {}, (), "last us ")
+    assert said == words(Fraction(600 // (6 * eating)))

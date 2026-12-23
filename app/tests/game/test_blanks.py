@@ -27,9 +27,10 @@ def ref(text: str) -> Ref:
     return Ref(kind, tuple(name.split("/" if kind == "rate" else ".")), text)
 
 
-def says(body: Node, made: Catalogue, style: str = "", where: Slot | str = "talk", **stores: int) -> str:
+def says(body: Node, made: Catalogue, style: str = "", where: Slot | str = "talk", never: str = "", text_: str = "It is {n}.",
+         **stores: int) -> str:
     made = replace(made, sums={SumId("it"): Sum(SumId("it"), body)})
-    line = replace(story.line("l", where), text="It is {n}.", blanks={"n": Blank((Case(ALWAYS, SumId("it")),), style)})
+    line = replace(story.line("l", where), text=text_, blanks={"n": Blank((Case(ALWAYS, SumId("it")),), style, never=never)})
     return spoken(start(made, **stores), made, line, Seam())
 
 
@@ -41,6 +42,18 @@ def test_en73_a_blank_is_the_runs_own_number() -> None:
 def test_en73_a_name_that_nothing_works_out_yet_is_a_mark_and_no_number() -> None:
     assert says(ref("game:near_trees_left"), book()) == f"It is {UNKNOWN}."
     assert says(Calc("/", Num("4"), ref("store:ore")), book()) == f"It is {UNKNOWN}."
+
+
+def test_r456_a_store_that_is_not_going_down_is_said_in_the_fills_own_words() -> None:
+    def said(text: str, never: str) -> str:
+        return says(ref("lasts:ore"), book(), never=never, text_=text, ore=3)
+    assert said("It is {n}.", "not soon") == "It is not soon."
+    assert said("{n}, they say.", "not soon") == "Not soon, they say."
+    assert said("It is {n}.", "") == f"It is {UNKNOWN}."
+
+
+def test_r456_never_is_not_for_a_number_that_nothing_works_out() -> None:
+    assert says(ref("game:near_trees_left"), book(), never="not soon") == f"It is {UNKNOWN}."
 
 
 def test_en74_a_changed_cost_changes_the_line_even_before_its_when_holds() -> None:

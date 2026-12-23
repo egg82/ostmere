@@ -111,6 +111,14 @@ class Table:
             out[line.store] = out.get(line.store, NONE) + line.gets
         return out
 
+    def draws(self, store: StoreId) -> Fraction:
+        """What is burned, eaten or used up of a store an hour at full pace, whether or not there is any."""
+        return -sum((line.want for line in self.lines if line.store == store and line.want < 0), NONE)
+
+    def falls(self, store: StoreId) -> Fraction:
+        """How much faster a store is drawn on than it is filled, an hour. Unlike `rates`, an empty one that is still wanted falls."""
+        return self.draws(store) - sum((line.gets for line in self.lines if line.store == store and line.want > 0), NONE)
+
 
 def parted(there: Fraction, wants: Mapping[Source, Fraction], parts: Mapping[ConsumerId, int]) -> dict[Source, Fraction]:
     """`there` in parts, equal ones unless `parts` says. What one doesn't want is parted again between the others."""

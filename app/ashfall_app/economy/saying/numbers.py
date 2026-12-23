@@ -10,7 +10,7 @@ from ...design.conditions import Atom, Fact, Facts
 from ...design.effects import Effect, On, Per, StoreTarget
 from ...design.evaluate import first
 from ...design.ids import PLAYER, EffectId
-from ...design.saying.sums import Answer, NoNumber
+from ...design.saying.sums import Answer, NeverOut, NoNumber
 from ...design.saying.words import words
 from ...design.sum_index import item_key
 from ...design.sum_language import Ref
@@ -130,14 +130,24 @@ def _party(card: Card, ref: Ref) -> ByParty:
 
 def _lasts(town: TownNumbers, ref: Ref) -> Answer:
     store = StoreId(ref.parts[0])
-    used = -town.at.table.rates.get(store, Fraction(0)) * DAY
-    if used <= 0:
+    falls = town.at.table.falls(store) * DAY
+    if falls <= 0:
+        raise NeverOut(ref.text)
+    return Fraction(amount_in(town.at.town.economy, store), QUANTITY_SCALE) / falls
+
+
+def _stock_lasts(town: TownNumbers, ref: Ref) -> Answer:
+    """By what is in the store: nothing coming in is reckoned."""
+    store = StoreId(ref.parts[0])
+    used = town.at.table.draws(store) * DAY
+    if not used:
         raise NoNumber(ref.text)
     return Fraction(amount_in(town.at.town.economy, store), QUANTITY_SCALE) / used
 
 
 KINDS: Mapping[str, Callable[[TownNumbers, Ref], Answer]] = {
     "rate": _rate, "input": _input, "cost": _cost, "pays": _pays, "now": _now, "out": _out, "flats": _flats, "lasts": _lasts,
+    "stock_lasts": _stock_lasts,
     "work": lambda town, ref: _there(first(town.card(ref).work_hh, town.facts.holds), ref),
     "stages": lambda town, ref: Fraction(_there(town.card(ref).stages, ref)),
     "there": lambda town, ref: Fraction(base(town.card(ref), town.facts), HOUR),
