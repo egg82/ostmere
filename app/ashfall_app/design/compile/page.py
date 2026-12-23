@@ -15,7 +15,7 @@ NAMES = {"screen": ("same_as", "ends", "keeps"), "scene": ("takes_over",)}
 """Fields that name records of the same kind."""
 WHERE = {"isabella": "pair_at"}
 """Whoever's place is kept by a state that isn't `<person>_is`."""
-TOWN = frozenset({"town", "hall", "cellar"})
+TOWN = frozenset({"town", "hall", "cellar", "stream", "slope"})
 """The pictures that show the town, for anybody no state places."""
 
 

@@ -26,7 +26,7 @@ SMALL = Catalogue("sheets", (), {}, {}, {}, {}, (), {}, {}, (), {}, frozenset(),
 @pytest.fixture(scope="module")
 def written(tmp_path_factory: pytest.TempPathFactory, made: Catalogue) -> Path:
     """The real sheets, by the command the image build runs."""
-    def compiled(files: Mapping[str, str]) -> Catalogue:
+    def compiled(files: Mapping[str, str], released: str) -> Catalogue:
         assert digest(files) == made.digest
         return made
     out = tmp_path_factory.mktemp("codec") / "build" / "catalogue.jsonl"
@@ -52,14 +52,20 @@ def test_what_was_loaded_writes_the_same_file(back: Catalogue, written: Path) ->
 
 def test_the_command_fails_and_writes_nothing_for_sheets_with_a_fault(
         tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
-    def faulty(_: object) -> Catalogue:
+    given = list[str]()
+
+    def faulty(_: object, released: str) -> Catalogue:
+        given.append(released)
         raise CatalogueError(("the first fault", "the second fault"))
-    out = tmp_path / "catalogue.jsonl"
-    assert command.main([str(tmp_path), str(out)]) == 1
+    out, sheets = tmp_path / "catalogue.jsonl", tmp_path / "sheets"
+    sheets.mkdir()
+    assert command.main([str(sheets), str(out)]) == 1
     assert "no sheets" in capsys.readouterr().err
-    (tmp_path / "words.jsonl").write_text("{}", encoding="utf-8")
+    (sheets / "words.jsonl").write_text("{}", encoding="utf-8")
+    (tmp_path / "released.jsonl").write_text('{"id": "card/x"}', encoding="utf-8")
     monkeypatch.setattr(command, "compile_sheets", faulty)
-    assert command.main([str(tmp_path), str(out)]) == 1
+    assert command.main([str(sheets), str(out)]) == 1
+    assert given == ['{"id": "card/x"}']
     assert "the first fault\nthe second fault\n2 faults" in capsys.readouterr().err
     assert not out.exists()
 

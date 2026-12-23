@@ -38,7 +38,8 @@ def record(day: str) -> str:
 IS = '\n{"id": "somebody_is", "kind": "choice", "values": ["town", "road"], "about": ""}\n'
 
 
-@pytest.mark.parametrize(("spot", "there"), [("ruin", True), ("hall_bench_back", True), ("post_fire", False), ("follows", False)])
+@pytest.mark.parametrize(("spot", "there"), [("ruin", True), ("hall_bench_back", True), ("clay_bank", True), ("slope_near", True),
+                                              ("flats_bank", False), ("post_fire", False), ("follows", False)])
 def test_with_no_state_the_spot_decides(spot: str, there: bool) -> None:
     assert in_town(record('{"pose": "", "spot": "%s"}' % spot), "", {}) is there
 

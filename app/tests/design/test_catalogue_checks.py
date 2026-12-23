@@ -14,8 +14,9 @@ from ashfall_app.design.compile import checks, checks_names
 from ashfall_app.design.compile.source import both
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import SceneTarget
-from ashfall_app.design.ids import BeatId, StateId
+from ashfall_app.design.ids import BeatId, EffectId, StateId
 from ashfall_app.design.parse import parse
+from ashfall_app.design.records import StateKind
 from ashfall_app.engine.core.ids import CardId
 
 pytestmark = pytest.mark.usefixtures("made")
@@ -56,6 +57,29 @@ def test_a_later_stretch_may_close_a_card_and_the_card_may_not_say_so_itself() -
     twice = replace(made, cards={**made.cards, card.id: replace(card, when=both(card.when, bar))})
     later = [a for a in checks_names.atoms(close.when) if made.stretches[at.order]]
     assert later and found(checks_names.names, twice, f"/{card.id}")
+
+
+def test_a_blank_looks_ahead_only_to_a_later_rate_that_takes_over_one_it_names() -> None:
+    made = compiled()
+    line = next(n for group in made.lines.values() for n in group if n.id == "card_fountain_break")
+    made = replace(made, lines={"one": (line,)}, screens=())
+    later, earlier = made.effects[EffectId("iv-6/r_worst_day")], EffectId("iv-2/r_trip")
+    assert earlier in later.takes_over
+    assert not found(checks_names.names, made, f"/{line.id}")
+    alone = replace(made, effects={**made.effects, later.id: replace(later, takes_over=())})
+    assert f"names rate {later.id}, which a later stretch has" in found(checks_names.names, alone, f"/{line.id}")
+    other = list(made.beats)[-1]
+    blank = next(k for k, b in line.blanks.items() if any("r_worst_day" in c.value for c in b.sum))
+    first, *rest = line.blanks[blank].sum
+    cases = (Case(both(first.when, parse(f"seen:{other}")), first.value), *rest)
+    planted = replace(line, blanks={blank: replace(line.blanks[blank], sum=cases)})
+    assert found(checks_names.names, replace(made, lines={"one": (planted,)}), f"/{line.id}") == [f"reads seen:{other}, which a later stretch has"]
+
+
+def test_the_answer_the_game_keeps_is_a_question_and_its_answer() -> None:
+    kept = compiled().states[StateId("game:sorrel_answer")]
+    assert kept.kind is StateKind.CHOICE and kept.start is None and kept.measured
+    assert "o_pale/early" in kept.values and all("/" in v for v in kept.values)
 
 
 def test_a_set_of_what_is_not_declared() -> None:

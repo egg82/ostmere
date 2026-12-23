@@ -2,7 +2,7 @@
 and tools/reset_sheets both parse with this; the running game holds only trees."""
 import math
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from typing import Any
 
@@ -71,6 +71,22 @@ class Call:
 
 
 type Node = Num | Ref | Count | Say | Minus | Calc | Call
+
+
+def nodes(node: Node) -> Iterator[Node]:
+    """Every node of a tree, itself first."""
+    yield node
+    match node:
+        case Minus():
+            yield from nodes(node.part)
+        case Calc():
+            yield from nodes(node.left)
+            yield from nodes(node.right)
+        case Call():
+            for arg in node.args:
+                yield from nodes(arg)
+        case _:
+            pass
 
 
 def _ref(text: str) -> Ref:

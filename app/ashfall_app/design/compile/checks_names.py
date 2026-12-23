@@ -1,17 +1,18 @@
 """Every name a record reads or reaches is there, and in its own or an earlier stretch (EN1)."""
 from collections.abc import Iterable, Iterator, Mapping
-from dataclasses import fields, is_dataclass
+from dataclasses import fields, is_dataclass, replace
 from fractions import Fraction
 from functools import cache
 from typing import Any, TypeGuard
 
 from ..cards import AddTo, SetTo, Standing
 from ..catalogue import Catalogue
-from ..conditions import Atom, Condition, Fact, Join, Not, Op
+from ..conditions import Atom, Condition, Fact, Join, Name, Not, Op
 from ..effects import BillTarget, CardTarget, CrewTarget, PersonTarget, SceneTarget, StateTarget, StoreTarget
-from ..ids import StateId
+from ..ids import EffectId, StateId, StretchId, SumId
 from ..records import Beat, Close, Line, Slot, StateKind
 from ..sets import set_problems
+from ..sum_language import Ref, nodes
 from .source import is_record
 
 GAMES = {Fact.STATE: ("away", "just_back"), Fact.DAYS: ("start",), Fact.VISITED: ("start",)}
@@ -111,6 +112,27 @@ def _own(when: Condition, bars: list[Condition]) -> Condition:
     return Join(True, parts)
 
 
+def _rates(made: Catalogue, name: SumId) -> set[EffectId]:
+    found = made.sums.get(name)
+    return {EffectId("/".join(n.parts)) for n in nodes(found.body) if isinstance(n, Ref) and n.kind == "rate"} if found else set()
+
+
+def _blank_cases(made: Catalogue, order: Mapping[StretchId, int], line: Line,
+                 at: int) -> Iterator[tuple[Condition, frozenset[Name], list[str]]]:
+    """Each case of a line's blanks, the later names it may read, and each later rate it may not name. A blank looks ahead
+    only to a later rate that takes over one it names, and to what that rate's `when` reads (EN1)."""
+    for blank in line.blanks.values():
+        here = {i for c in blank.sum for i in _rates(made, c.value) if order[StretchId(i.partition("/")[0])] <= at}
+        for case in blank.sum:
+            may, wrong = set[Name](), list[str]()
+            for i in sorted(_rates(made, case.value) - here):
+                if here.intersection(made.effects[i].takes_over):
+                    may |= {(a.fact, a.name) for a in atoms(made.effects[i].when)}
+                else:
+                    wrong.append(f"names rate {i}, which a later stretch has")
+            yield case.when, frozenset(may), wrong
+
+
 def names(made: Catalogue) -> Iterator[str]:
     homes, seen = _homes(made), dict[tuple[int, int, bool], list[str]]()
     order = {s.id: s.order for s in made.stretches}
@@ -118,6 +140,12 @@ def names(made: Catalogue) -> Iterator[str]:
     hushes: list[tuple[int, Condition]] = [(order[s.hushes], Not(Atom(Fact.STATE, i))) for i, s in made.states.items() if s.hushes]
     for name, at, record in _records(made):
         bars = _bars(closes, hushes, name.rpartition("/")[2], at, record)
+        if isinstance(record, Line) and record.blanks:
+            for when, may, wrong in _blank_cases(made, order, record, at):
+                last = len(made.stretches)
+                wrong += [p for a in atoms(when) if (p := _wrong(made, homes, a, last if (a.fact, a.name) in may else at))]
+                yield from (f"{name}: {p}" for p in wrong)
+            record = replace(record, blanks={})
         for when, later in conditions(record):
             own = _own(when, bars) if bars else when
             key = (id(own), at, later)
