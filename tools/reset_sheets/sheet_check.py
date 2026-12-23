@@ -203,6 +203,7 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
             yield from (f"card {card['id']}: {w}" for w in _cases(value_cases(s), "values", names))
         yield from (f"card {card['id']}: {w}" for w in cards.problems(card, names.wrong, names.by["stage"], names.crews))
         yield from (f"card {card['id']}: {w}" for k in ("inputs", "work_hh", "skill") for w in _cases(card[k], k, names))
+        yield from (f"card {card['id']}: {w}" for w in _cases(card.get("hours_out", 0), "hours", names))
         yield from (f"card {card['id']}: {w}" for n in card.get("needs", []) for w in names.wrong(n["until"]))
         for mark in card.get("marks", []):
             yield from (f"card {card['id']}: {w}" for w in [*names.wrong(mark["when"]), *names.unset(mark["sets"])])

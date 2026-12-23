@@ -1,8 +1,8 @@
 {"id": "thin_still_sign", "when": "seen:kin_in & !thin_still", "lines": ["screen.thin_still_sign"], "why": "The season card: the sign is read in kin_in, and the turn is three days off at most"}
 {"id": "kin_mouths", "when": "seen:kin_in & seen:first_supper & !done:kin_beds", "lines": ["screen.kin_beds"], "why": "M62: each new mouth shows on the pot's card"}
-{"id": "snd_his_burning", "when": "seen:his_burning & !days:his_burning>=1", "sound": "a fire, and one voice singing", "why": "his_burning, from its sixth line", "plays": "once"}
+{"id": "snd_his_burning", "when": "seen:his_burning & !days:his_burning>=1", "sound": "a fire, and one voice singing", "piece": ["big_fire", "one_singer"], "why": "his_burning, from its sixth line", "plays": "once"}
 {"id": "snd_hens", "when": "seen:kin_in", "sound": "missing: three hens, by day", "why": "The yard has hens in it from kin_in", "plays": "bed", "at": "town"}
-{"id": "snd_still_turn", "when": "seen:turn_still & !days:turn_still>=1", "sound": "the yard with no wind in it, and drips off the eaves", "why": "The Still has come in. Its figures are in turn_still's second line", "plays": "bed", "at": "town"}
-{"id": "snd_well", "when": "seen:well_dug & !days:well_dug>=1", "sound": "a bucket going down on a rope, and then a splash", "why": "well_dug, its fourth line", "plays": "once"}
+{"id": "snd_still_turn", "when": "seen:turn_still & !days:turn_still>=1", "sound": "the yard with no wind in it, and drips off the eaves, as i-2's snd_fog", "why": "The Still has come in. Its figures are in turn_still's second line", "plays": "bed", "at": "town", "same_as": "i-2/snd_fog"}
+{"id": "snd_well", "when": "seen:well_dug & !days:well_dug>=1", "sound": "a bucket going down on a rope, a long gap, and then a splash", "piece": ["rope_creak", "splash"], "asset": ["rope_creak", "splash"], "why": "well_dug, its fourth line", "plays": "once"}
 {"id": "skill_scribing", "when": "done:reading_room", "why": "Scribing opens, as iii-2's skill_smithing"}
-{"id": "snd_reading", "when": "stage:reading_room>=1 & reading", "sound": "missing: paper being turned over, by day", "why": "The reading room is in use", "plays": "bed", "at": "town"}
+{"id": "snd_reading", "when": "stage:reading_room>=1 & reading", "sound": "paper being turned over, by day", "piece": "page_turn", "why": "The reading room is in use", "plays": "bed", "at": "town"}

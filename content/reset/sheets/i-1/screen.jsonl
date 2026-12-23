@@ -4,8 +4,8 @@
 {"id": "martins_row", "when": "martin_is=town", "lines": ["card_row_martin"], "why": "A second person's share: a third row in the mix, set to roots, which glows until it has been opened once"}
 {"id": "which_is_short", "when": "seen:K1", "lines": ["card_ready_in", "card_waiting_for"], "why": "S3: on every open build"}
 {"id": "crafting_top", "when": "done:clay_hearth", "lines": ["screen_crafting"], "why": "I-1 lifts Crafting's top; on the skill page, with a mark on its tab"}
-{"id": "snd_howls", "when": "seen:SL1 & !seen:K3", "sound": "missing: one wolf far off and one nearer, then nothing", "why": "With K3", "plays": "once"}
-{"id": "snd_glow", "when": "seen:B5", "sound": "missing: a very low hum, under every night in camp from now on; the fire's crackle drops out once, as it starts", "why": "With B5", "plays": "bed", "at": "town"}
-{"id": "music", "when": "always", "sound": "as day two", "why": "The Still has one mood until B7", "plays": "music"}
+{"id": "snd_howls", "when": "seen:SL1 & !seen:K3", "sound": "one wolf far off and one nearer, then nothing", "piece": "wolf_howl", "asset": "wolf_howl", "why": "With K3", "plays": "once"}
+{"id": "snd_glow", "when": "seen:B5", "sound": "a very low hum, under every night in camp from now on; the fire's crackle drops out once, as it starts", "piece": "low_hum", "why": "With B5", "plays": "bed", "at": "town"}
+{"id": "music", "when": "always", "sound": "missing: the Still's first mood, the one that has played since day two", "why": "The Still has one mood until B7", "plays": "music"}
 {"id": "ground_picked", "when": "always", "lines": ["screen_ground"], "why": "At B4 the sheets' gathering rates take over (sizes-notes item 9)"}
 {"id": "needs_over", "when": "always", "lines": ["screen_needs"], "why": "At B4 the three needs and the night clocks end (sizes-notes item 13)"}

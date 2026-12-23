@@ -645,7 +645,6 @@
 {"field": "for", "value": "paid_stretch", "what": "each stretch of the causeway whose upkeep is paid for, stone or brush"}
 {"field": "for", "value": "pelt", "what": "each unsinged pelt that is combed"}
 {"field": "for", "value": "person placed", "what": "each person placed on that road for the night"}
-{"field": "for", "value": "person who is out", "what": "each person who is out on a job when it comes"}
 {"field": "for", "value": "person with a lasting mark from the keepers", "what": "each person with one of the marks `what` lists"}
 {"field": "for", "value": "place the light reaches, first season", "what": "each place the light reaches, in its first season"}
 {"field": "for", "value": "place with its bar full", "what": "each place the light reaches whose bar is full"}
@@ -672,7 +671,7 @@
 {"field": "for", "value": "second_job_same_stay", "what": "the second job the player does in one stay, once"}
 {"field": "for", "value": "section built again after upkeep slipped", "what": "each section built again after its upkeep was let slip"}
 {"field": "for", "value": "section laid now", "what": "each section laid while the rate holds"}
-{"field": "for", "value": "section of piles, each Clear", "what": "each section of piles standing at the start of a Clear, shoes_due of them"}
+{"field": "for", "value": "section of piles, each Clear", "what": "each section of piles standing as the shoes fall due in a Clear, shoes_due of them"}
 {"field": "for", "value": "section of piles, once", "what": "each section of piles standing, once and not at every Clear"}
 {"field": "for", "value": "setter", "what": "each setter"}
 {"field": "for", "value": "shelf", "what": "each shelf of the ledger copied"}

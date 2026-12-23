@@ -28,13 +28,14 @@ none of them met. Before that, a few players who always look in after the same g
 | `pictures.jsonl` | one picture the game draws | `picture`, `shows`, `size`, `states`, `art` |
 | `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `when` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
+| `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
 | `acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
 | `bill.jsonl` | one thing paid for each season, beside the stretches' folders | `id`, `price`, `joins`, `leaves`, `seasons`, `pays`, `order`, `unpaid`, `back`, `sets` |
 | `gaps.txt` | what the path leaves open | the question, the proposed answer, and what it touches |
 
 `visits` is how many visits one of `check`'s random players has for the stretch, 30 where it is left out. Give it where that isn't enough to reach `ends`.
 
-The five from `pages.jsonl` to `acts-vocabulary.jsonl` stand beside the stretches' folders and serve them all, split as the lines files are when they grow long. `i-1/handover.jsonl` lists what the first two days leave behind.
+The six from `pages.jsonl` to `acts-vocabulary.jsonl` stand beside the stretches' folders and serve them all, split as the lines files are when they grow long. `i-1/handover.jsonl` lists what the first two days leave behind.
 
 A long file splits into `lines-1.jsonl`, `lines-2.jsonl` and so on; keep each under 100 KB. They are read in that
 order, so versions that have to be looked at before all the others go at the top of the first.
@@ -204,18 +205,19 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `pays` is a list of `{"what", "amount"}`. An amount nobody has worked out is `null`, with a gap, never a guess.
   An entry may have a `when`, read as `gives` are (every one that holds is paid), and a `stage`, the one stage that pays it.
 - `lands: "light"` on a card: nobody works on it. It is done, once, as the first visit after a night has passed opens, after what was left is settled and before that visit's scenes are picked, and reads everything as it stands then.
-- `again` on a card is what starts it afresh: `night`, `season:<name>` (each turn into that season), or a condition (each time it comes to hold). Its stages go back to nothing and so do `done:` and `sent:`, but `days:` still counts from the last time it was finished. `night` is one try a night: once the card is done and a dawn has come since somebody was sent, it starts afresh if its `when` still holds. If it doesn't, the card stays done.
+- `again` on a card is what starts it afresh: `night`, `season:<name>` (each turn into that season), or a condition (each time it comes to hold). Its stages go back to nothing and so do `done:` and `sent:`, but `days:` still counts from the last time it was finished. `night` is one try a night: once the card is done and a dawn has come since somebody was sent, it starts afresh if its `when` holds. If it doesn't, the card stays done and is looked at again at every dawn after, so a hunt that waits for an arm to heal comes back.
   What its marks and outcomes set stays. (`play` does such a card once.)
 - `takes_over` on a card is a list of `{"when", "card"}`: while the `when` holds, this card closes the older one where it stands, and the same people go on with it at once, with nobody picked.
 - `"heat": "full"` marks a smithing card that makes something out of iron. While the working gives the forge only its lesser need, the card doesn't start its next stage, and says why. A stage under way is finished. (`play` doesn't enforce this.)
-- `"crosses": true` is on every card whose people go over the flats and back. A walk, a crossing and a job over there all mean a card that has it. Its `hours_out` is only the time over there, and the rates on the crossing add the flats, once for the card. Two walks in IV-1, `city_walk` and `street_walk`, come before iv-2's `r_trip` and hold their own crossing. A card for people who are over there already, such as `gate_day`, `nest_again` or an unpicking, doesn't have it. `street` is the warm street that a card's work is in,
+- `"crosses": true` is on every card whose people go over the flats and back. A walk, a crossing and a job over there all mean a card that has it. Its `hours_out` is only the time over there, and the rates on the crossing add the flats, once for the card. Two walks in IV-1, `city_walk` and `street_walk`, come before iv-2's `r_trip` and hold their own crossing: each has the 12 hours over, and the 12 home are in `city_day` and `street_back`. Either walk is 48 in all. A card for people who are over there already, such as `gate_day`, `nest_again` or an unpicking, doesn't have it. `street` is the warm street that a card's work is in,
   one of `stamp`, `water`, `lens`, `row` and `stacks`.
 - A job has `who` as `{"slots": 4, "least": 2, "from": [...], "if_empty": [...]}`. `least` is left out when one person is enough.
-  `hours_out` is how long somebody is gone for the whole card, the walk included but not the flats on a card with `crosses`, shared evenly over its stages, and `work_hh` is only the work of one stage. A stage with no work and no price takes none of it, and the others keep their own shares. Where a card's text gives days, the text wins.
-  Only a party's card, one that names a walker, or a crew's with `crosses` has it: any other crew's card is a line in the mix, however far off the work is. A few others are named exceptions, such as `footings` and `walls`, and are read the same way. It is the base, and the live rates on that time add to it: one for each stage goes on that stage, and any other on the whole before it is shared.
+  `hours_out` is how long somebody is gone for the whole card, the walk included but not the flats on a card with `crosses`, shared evenly over its stages, and `work_hh` is only the work of one stage. A stage with no work and no price takes none of it, and the others keep their own shares. Where a card's text gives days, the text wins. `hours_out` may be a list of `{"when", "hours"}`, read as `inputs` are, as the job starts. On a card with `hours_out`, that is all the time the work gets, however much `work_hh` asks: `work_hh` then counts only toward the skill.
+  Only a party's card, one that names a walker, or a crew's with `crosses` has it: any other crew's card is a line in the mix, however far off the work is. A card that runs at the player's share, such as `lift_long` or `copy_ewer`, has none: nobody is out, and it takes its work divided by the share. A few others are named exceptions, such as `footings` and `walls`, and are read the same way. It is the base, and the live rates on that time add to it: one for each stage goes on that stage, and any other on the whole before it is shared.
   Where the text gives no time, it is the way there and back and `work_hh` shared by those sent, rounded up to 12 hours. A night away is 24 and home by dark is 12, and nobody is gone for less than the nights the card shows.
   `slots` may be a list of `{"when", "slots"}`, read as `inputs` are, where something opens another place. `alone` names whoever may go by themselves where `least` is two.
   `party_of` is a list of cards: the people out on one of them go on with this card as they are, and nobody is picked. The older card waits, and finishes when this one does, with its `pays`, its `marks` and its lines.
+  `held` goes with `party_of`, and is a condition: while it holds, the older card that party is on doesn't finish, however long the player is away, and its people stay where they are. A scene that has to play before their question can be asked doesn't wait for them: it uses a version that none of them speaks in.
   `leaves_out` is a list of `{"person", "when"}`: whoever can't go just now.
   Nobody who is laid up, standing guard or told to stay off the walks goes on any walk, whichever sheet the card is in: a card's own `leaves_out` adds to that.
   Where everybody sent is staying over the flats already as the job starts, nobody crosses, and no rate on the crossing is added. Whoever holds the mouth for the player doesn't count.
@@ -255,7 +257,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - Everybody eats 0.25 meals an hour, a child too, from the first hand-hour on `cook_pot`: from the town's store, or from an outpost's own where it has one. Somebody out on a job whose card takes food eats that. Every rate that gives a number of mouths is `shown`.
 - `by_itself` is how many it makes an hour with nobody on it, and such a card is never given a share.
 - `retired_by` is a condition, and the only one that may name a later sheet's records. While it holds the card isn't in the mix, and its share goes to the card that does the same work now, or is idle if there is none.
-- `pool` names the rate that says how much the card can make in all. When that is spent, the card ends.
+- `pool` names the rate that says how much the card can make in all. When that is spent, the card ends, unless a rate puts some back, as `r_home_regrow` does: then it makes only what has come back, and the rest of its share goes to the rest of the mix.
 - `stage:` of a standing card is 1 from its first hand-hour. `sheets.py play` counts no takes or makes, except a card's `brings`.
 - An item in `ui-words.jsonl` that no standing card makes says in `comes_by` what fills it: a `job`, a `scene`, or `claim` where it is hours, places or carts and no store at all.
 
@@ -271,7 +273,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - `crew_last=hides` is the `racks` crew, and `crew_last=readers` is `scribes`.
 - The bill is taken at the times in `pays`: `turn`, `day_10`, and `weekly` after that, for weeks the player visited. It runs in `order`, which the player can change. A line is paid
   whole or not at all, one that can't be paid is passed over for the next, and nobody owes. A price in hand-hours is a line in the mix until it is worked off.
-- `price` names the rates, card or question the amount is read from; a question's is the cost of the answer that stands, read as things are when the bill is taken. Where that cost counts a guard on another line, it counts only one that comes earlier in the order. A rate named there is charged by the bill and by nothing else. A card named there is itself the payment: the line takes nothing, the card starts afresh at each time in the line's `pays`, and what `unpaid` says comes only if the line's season ends with the card not done. While a question named there is on screen to be asked again, the bill passes its line over: the answer's cost is the payment, and if the question is left, the bill takes the line then. `joins` and `leaves` are conditions.
+- `price` names the rates, card or question the amount is read from; a question's is the cost of the answer that would set the state the line is named for to what it is now, read as things are when the bill is taken. So a guard that was moved, or that John set, is charged at the price in the question for the road it's on now. Where that cost counts a guard on another line, it counts only one that comes earlier in the order. A rate named there is charged by the bill and by nothing else. A card named there is itself the payment: the line takes nothing, the card starts afresh at each time in the line's `pays`, and what `unpaid` says comes only if the line's season ends with the card not done. While a question named there is on screen to be asked again, the bill passes its line over: the answer's cost is the payment, and if the question is left, the bill takes the line then. `joins` and `leaves` are conditions.
 - `sets` is what paying sets. `unpaid` lasts until the line is paid: `sets`, `off` (rates and cards that stop counting), `on` (rates that start) or `holds` (states that hold whatever
   their rule says). `null` means nothing is lost. `back` is `pay` (the next payment, or paid from the list on any day), `answer` (asked again), the cards and rates that build it again, or `null`.
 - The first Still's bill is taken once, on the first visit after `seen:lift_night`; until then guards stand unpaid and wolf-wards are down. An open `wall_stakes` takes its hair before any ward does.
@@ -295,7 +297,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - One name for one thing: the stone heap holds stones, the scrap pile holds iron.
 - Every choice is read again after its first reply, in its own stretch. `check` lists the ones that aren't.
 - Every beat and offer names the beat or ruling it serves.
-- Paid art is named by pack and file and never copied. What we don't own is `missing: <what is needed>`.
+- Art and sound are named by `piece`, and only names and paths go in the repo: never a picture, a sound or anything cut from one, and nothing from a Mana Seed pack. What nobody has yet is `missing: <what is needed>`, with no `piece`.
 - Anything that would move the spine stops and goes to the design session.
 
 ## Fields the build reads
@@ -312,11 +314,18 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - `takes_over` on a rate names the older rates it replaces while its `when` holds. On a scene record it names the older scene records that aren't drawn while its `when` holds.
 - `top` on a rate that lifts a skill's top says which: `old`, `second` or `story`.
 - `sized_hh` on a skill's top is the work it takes to get there.
-- `with` on a crew or a party is who goes along and takes no place. They are out for as long as the job is, and `sent:`, `party:`, `slots` and `least` count only those picked.
-  A card with the player in `with` waits while they are away or off their feet, and its `least` is 0 where they may go alone.
+- `with` on a crew or a party is who goes along and takes no place. They are out for as long as the job is, and `sent:`, `party:`, `slots` and `least` count only those picked. An entry may be `{"person", "when"}`, read as a crew's `members` are: they go along only if its `when` holds as the job starts.
+  A card with the player in `with`, where that entry's `when` holds, waits while they are away or off their feet, and its `least` is 0 where they may go alone.
 - `seq` may be a decimal, to put a line between two others.
 - `crew` on a card says who does it where nobody is picked. A card where somebody is picked has its `who` as an object, and `who_words` keeps the sentence.
-- `plays` on a sound: `once`, `bed` (while its `when` holds), `music`, `silence` (takes the others away while it holds), or `stop`, which ends the beds in its `ends`.
+- `piece` on a scene record, a person and a sound is the id of its row in `pieces.jsonl`, or a list of them; `art`, `sprite` and `sound` still say in words what is wanted.
+  A row's `from` is `owned` (used as it is), `made` (from owned pieces, as `how` says), `drawn` (by the game's own code, as `how` says) or `missing`, for one layer of a sound whose other layers are had.
+  `file` is the path inside `pack`, `box` is left, top, width and height in pixels, and `cut` is the start and end in seconds. In the pack `freesound`, `file` is the sound's number there. A piece made from several files has them in `parts`, which `how` calls part 1, part 2 and so on.
+- `asset` on a sound is what the owner picked by ear, one or more of its `piece`. A sound with a `piece` and no `asset` has candidates only, and plays as silence.
+- What a sound plays is said one way only: `missing: `, a `piece`, `same_as`, `"plays": "stop"`, or `"plays": "silence"` and none of the others.
+  `same_as` is an earlier sound, as "<stretch>/<id>", never one that has a `same_as` itself. Its `asset` is what plays, by this record's own `when` and `plays`. One recording wanted by two records at once plays once.
+  `keeps`, on a silence, lists the sounds it leaves playing. With none, it takes everything away.
+- `plays` on a sound: `once`, `bed` (while its `when` holds), `music`, `silence` (takes the others away while it holds, and may have a `piece` or `same_as` that plays instead), or `stop`, which ends the beds in its `ends` for as long as its `when` holds.
   At most two beds play at once, the latest stretch's first. `at` is the page a sound belongs to, if it is heard only there.
 
 ## What a story read can't judge
