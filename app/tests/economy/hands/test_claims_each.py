@@ -38,7 +38,8 @@ def test_a_run_is_owed_once_as_it_sets_out_and_the_first_is_not() -> None:
         assert loop.run(2) is None and len(loop.economy.claims) == len(owed)
 
 
-IN_PLACE = replace(takes("stand", 1, "days", ME, Per.EACH), each=(Event("game:walk"),), when=Atom(Fact.STATE, "goes"))
+IN_PLACE = replace(takes("stand", 1, "days", ME, Per.EACH), each=(Event("game:walk"),), when=Atom(Fact.STATE, "goes"),
+                   in_place_of=StateId("whose"))
 """A day of the player's for each walk that n1 would have gone on."""
 
 
@@ -46,7 +47,7 @@ def walked(people: tuple[PersonId, ...], stayer: str | None = "n1", goes: bool =
     """What is owed two hours after a party sets out on a card whose places n1, the player, a and b could take."""
     who = replace(PARTY, come=(PersonId("n1"), PLAYER, A, B))
     made = small(IN_PLACE, cards=(replace(WALK, **{"doer": who, **card}),))
-    loop = begun(send(holding(), JOB, people), made, {**OPEN, (Fact.STATE, "stayer"): stayer, (Fact.STATE, "goes"): goes}, out=12)
+    loop = begun(send(holding(), JOB, people), made, {**OPEN, (Fact.STATE, "whose"): stayer, (Fact.STATE, "goes"): goes}, out=12)
     assert loop.run(2) is None and loop.economy.cards[JOB].trip
     return [c.whole for c in loop.economy.claims]
 

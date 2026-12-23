@@ -19,7 +19,7 @@ RULED = {"iv-1 gap 49": "game:mark", "iii-6 gap 24": "game:furthest_paces"}
 
 
 def problems(made: Catalogue, released: Mapping[str, bool]) -> tuple[str, ...]:
-    return (*checks_names.names(made), *checks_names.given(made), *checks_names.reached(made), *ruled(made), *hurt(made), *whole(made),
+    return (*checks_names.names(made), *checks_names.given(made), *checks_names.reached(made), *ruled(made), *counted(made), *hurt(made), *whole(made),
             *kept(made, released), *worded(made))
 
 
@@ -29,6 +29,22 @@ def ruled(made: Catalogue) -> Iterator[str]:
         state = made.states.get(StateId(name))
         if state is None or not state.measured:
             yield f"{gap}: the game keeps {name}, and no state is there for it"
+
+
+def counted(made: Catalogue) -> Iterator[str]:
+    """What a name counts its days from is there: the state, each value of it that has a card, the card and its stage (480)."""
+    for name, since in made.counted_from.items():
+        state = made.states.get(since.state)
+        if state is None:
+            yield f"{name}: counts from {since.state}, and no state is there for it"
+        for value, ident in since.cards.items():
+            card = made.cards.get(ident)
+            if state is not None and value not in state.values:
+                yield f"{name}: counts from {since.state}={value}, which it never is"
+            if card is None:
+                yield f"{name}: counts from {ident}, and no card is there for it"
+            elif not 1 <= since.stage <= (card.stages or 1):
+                yield f"{name}: counts from stage {since.stage} of {ident}, which has {card.stages or 1}"
 
 
 def hurt(made: Catalogue) -> Iterator[str]:

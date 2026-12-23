@@ -35,8 +35,8 @@ class Season(Wire):
 
 class Source(Wire):
     source: Id | None
-    """Null, and the name with it: what the named rows don't account for."""
-    name: Words | None
+    """Null: the last row, for what the named rows don't account for."""
+    name: Words
     rate: Rate
 
 

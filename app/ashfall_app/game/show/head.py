@@ -147,10 +147,10 @@ def _pays(d: Desk, state: StateId, words: str) -> str | None:
 
 
 def _added_up(named: tuple[tuple[str | None, int], ...], whole: int) -> tuple[tuple[str | None, int], ...]:
-    """The rows with what they leave of the rate, so they add up to it. What rounding alone would leave goes on the largest."""
+    """What rounding leaves of the rate goes on the largest row, so that they add up to it."""
     rest = whole - sum(by for _, by in named)
-    if abs(rest) >= len(named):
-        return (*named, (None, rest)) if rest else named
+    if not named:
+        return named
     at = max(range(len(named)), key=lambda n: abs(named[n][1]))
     return tuple((source, by + rest if n == at else by) for n, (source, by) in enumerate(named))
 
@@ -165,11 +165,12 @@ def _cause(d: Desk, source: str) -> str:
 def _store(d: Desk, store: StoreId) -> StoreView:
     economy, shown = d.save.economy, {c.id for c in d.cards}
     lines = [line for line in d.at.table.lines if line.store == store and line.gets]
-    of: dict[str, Fraction] = {}
+    of: dict[str | None, Fraction] = {}
     for line in lines:
-        if row := str(line.source) if line.source in shown else _cause(d, str(line.source)):
-            of[row] = of.get(row, Fraction(0)) + line.gets
-    named: tuple[tuple[str | None, int], ...] = tuple((source, math.floor(by * RATE_SCALE)) for source, by in of.items())
+        row = str(line.source) if line.source in shown else _cause(d, str(line.source)) or None
+        of[row] = of.get(row, Fraction(0)) + line.gets
+    rest = math.floor(of.pop(None, Fraction(0)) * RATE_SCALE)
+    named = (*((source, math.floor(by * RATE_SCALE)) for source, by in of.items()), *(((None, rest),) if rest else ()))
     makes = tuple(card.id for card in d.cards if card.standing and any(s == store for s, _ in card.standing.makes))
     seg, new = economy.stores.get(store), store not in d.real.page.looked.stores
     if seg is None:

@@ -119,7 +119,7 @@ class StoreRow {
     this.sources = rekey(store.sources, (s) => s.source ?? "", this.sources, () => ({ node: el("li", "rate-source") }));
     this.why.replaceChildren(...store.sources.map((s) => {
       const { node } = this.sources.get(s.source ?? "")!;
-      node.replaceChildren(el("span", "", s.name ?? ""), " ", el("span", "source-rate", write(s.rate)));
+      node.replaceChildren(el("span", "", s.name), " ", el("span", "source-rate", write(s.rate)));
       return node;
     }));
   }

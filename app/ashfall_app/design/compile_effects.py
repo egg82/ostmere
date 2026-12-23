@@ -3,7 +3,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
-from ..engine.core.ids import CardId, StoreId
+from ..engine.core.ids import CardId, OfferId, StoreId
 from .conditions import ALWAYS, Condition, Join
 from .effects import (Bound, CardTarget, Cause, Do, Effect, Meant, Measured, On, Per, PersonTarget, ShownAs, SkillTarget,
                       StoreTarget)
@@ -33,6 +33,8 @@ class EffectCompiler:
                        no_cap=bool(record.get("no_cap", False)), past_floor=bool(record.get("past_floor", False)),
                        hurt=None if record.get("hurt") is None else Laid(record["hurt"]),
                        clears=None if record.get("clears") is None else StateId(str(record["clears"])),
+                       in_place_of=None if record.get("in_place_of") is None else StateId(str(record["in_place_of"])),
+                       first_waits_for=None if record.get("first_waits_for") is None else OfferId(str(record["first_waits_for"])),
                        out_as=None if record.get("out_as") is None else str(record["out_as"]),
                        but=tuple(PersonId(i) for i in names(record, "but")), cards=tuple(CardId(i) for i in names(record, "cards")),
                        claim_as=None if record.get("claim_as") is None else str(record["claim_as"]),

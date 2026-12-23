@@ -6,7 +6,7 @@ from fractions import Fraction
 from .hands.claims import owe
 from .hands.first_shares import start_with
 from .hands.fresh import answered, hurt_on
-from .hands.leaving import in_place_of, owed_by
+from .hands.leaving import owed_by
 from ..design.cards import Card
 from ..design.conditions import Fact
 from ..design.effects import Effect
@@ -66,7 +66,7 @@ def taken_along(town: Town, card: Card, trip: Trip) -> Economy:
         if effect.as_they_leave and acts_on(leaving, effect, trip):
             town = _by(town, effect, walkers(effect, card.id, trip, {}))
     for effect in town.plan.owed_leaving.get(card.id, ()):
-        stayer = leaving.facts.value((Fact.STATE, place)) if (place := in_place_of(effect)) else None
+        stayer = leaving.facts.value((Fact.STATE, place)) if (place := effect.in_place_of) else None
         if acts_on(leaving, effect, trip) and owed_by(effect, card, trip, stayer):
             town = replace(town, economy=owe(town, replace(effect, each=())))
     return town.economy

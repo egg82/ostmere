@@ -109,6 +109,11 @@ def test_a_rate_names_who_has_to_be_on_the_trip(made: Catalogue) -> None:
     assert {e.id for e in made.effects.values() if e.as_they_leave} == {"ii-7/r_strip_meat", "iv-1/r_clerk_bread", "iv-2/r_cold_bread"}
 
 
+def test_a_rate_for_walks_says_whose_place_the_player_takes(made: Catalogue) -> None:
+    """Ruling 507."""
+    assert {e.id: e.in_place_of for e in made.effects.values() if e.in_place_of} == {"v-3/r_stay_go": "stayer"}
+
+
 def test_one_season_waits_for_its_bill_and_the_wards_wait_for_a_build(made: Catalogue) -> None:
     """Rulings 432 and 435."""
     assert {b.id: b.bill_from for b in made.beats.values() if b.bill_from} == {"still_turn": Atom(Fact.SEEN, "lift_night")}
