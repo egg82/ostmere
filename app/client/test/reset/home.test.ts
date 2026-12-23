@@ -108,3 +108,22 @@ assert.equal(p.root.querySelector(".as-it-was"), null, "the scene was taken from
 p.main().click();
 await wait(5);
 assert.ok(p.root.querySelector(".as-it-was"), "the town isn't up");
+
+// the server is told it was shown when the player goes on from it, by the button or by a link, and not before
+const heard = (): { page: Promise<Page>; told: (readonly string[])[] } => {
+  const told: (readonly string[])[] = [];
+  return { told, page: page(["home/hard"], (s) => { s.look = (r) => { if (r.talk_ids?.length) told.push(r.talk_ids); return Promise.resolve(); }; }) };
+};
+const homeLines = home.view.home.map((l) => l.line);
+const byButton = heard();
+p = await byButton.page;
+const comings = (): (readonly string[])[] => byButton.told.filter((ids) => ids.some((id) => homeLines.includes(id)));
+assert.deepEqual(comings(), [], "told before the player went on");
+p.main().click();
+await wait(5);
+assert.deepEqual(comings(), [homeLines]);
+const byLink = heard();
+p = await byLink.page;
+all(p, ".way").find((w) => w.textContent === "the mill")!.click();
+await wait(5);
+assert.deepEqual(byLink.told.filter((ids) => ids.some((id) => homeLines.includes(id))), [homeLines]);

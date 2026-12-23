@@ -731,7 +731,8 @@ export interface components {
             other_ids: components["schemas"]["Id"][];
             /**
              * Talk Ids
-             * @description Lines of View.talk that have been on screen. Until then an answer's reply comes again with every view, a reload included.
+             * @description Lines of View.talk that have been on screen, and those of View.home once the player has gone on from them. Until then an
+             *     answer's reply and the coming home come again with every view, a reload included.
              * @default []
              */
             talk_ids: components["schemas"]["Id"][];
