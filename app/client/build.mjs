@@ -1,5 +1,5 @@
 // Bundles the page's TypeScript into one directory that holds nothing hand-written (default build/, gitignored):
-// src/main.ts -> game.js, and the CSS it imports -> game.css. The image copies that directory to
+// src/main.ts -> game.js, and the CSS it imports -> game.css; src/new.ts, the new game's page, -> new.js and new.css. The image copies that directory to
 // ashfall_app/build/client, which the server serves at /build/<build>/.
 // `--fixtures` bundles fixtures/dev-main.ts instead: the page against hand-built Steps, for screenshots. Never shipped.
 // It also bundles fixtures/reset-main.ts, the new game's page (src/reset/), and lays its payloads and the fonts beside it: serve the directory
@@ -14,7 +14,7 @@ const outdir = args.find((a) => !a.startsWith('--')) ?? 'build';
 
 rmSync(outdir, { recursive: true, force: true });
 await build({
-  entryPoints: fixtures ? { game: 'fixtures/dev-main.ts', reset: 'fixtures/reset-main.ts' } : { game: 'src/main.ts' },
+  entryPoints: fixtures ? { game: 'fixtures/dev-main.ts', reset: 'fixtures/reset-main.ts' } : { game: 'src/main.ts', new: 'src/new.ts' },
   outdir,
   bundle: true,
   format: 'esm',
@@ -28,4 +28,4 @@ if (fixtures) {
   cpSync('fixtures/reset', `${outdir}/payloads`, { recursive: true });
   cpSync('../ashfall_app/static/fonts', `${outdir}/fonts`, { recursive: true });
 }
-console.log(`bundled ${fixtures ? 'fixtures/dev-main.ts' : 'src/main.ts'} into ${outdir}/`);
+console.log(`bundled ${fixtures ? 'fixtures/dev-main.ts' : 'src/main.ts and src/new.ts'} into ${outdir}/`);

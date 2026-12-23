@@ -19,7 +19,7 @@ from ...saves.towns.phases import phase
 from ..errors import not_found, rate_limited, unavailable
 from ..player import session
 from . import answers, asked, work
-from .convert import wire_view
+from .convert import wire_book, wire_view
 from .convert_work import block
 from .names import Names
 from .requests import ActRequest, BeginRequest, LookRequest, OpenRequest
@@ -82,6 +82,13 @@ def add_town_routes(router: APIRouter) -> None:
         with _answered():
             catalogue = towns.catalogue()
             return _reply(towns.act(account, asked.action(sent.action, catalogue), sent.after), catalogue, account)
+
+    @router.post("/town/book", response_model=answers.BookReply, operation_id="read_town_book", responses=_ERRORS)
+    def book(request: Request) -> answers.BookReply:
+        """The Book's words as of the view that the page holds: the save isn't moved to now, so its revision is that view's."""
+        account, towns = session.account(request), services.of(request).towns
+        with _answered():
+            return wire_book(_view(towns.stored(account), towns.catalogue(), account))
 
     @router.post("/town/look", status_code=204, response_model=None, operation_id="look_in_town", responses=_ERRORS)
     def look(request: Request, sent: LookRequest) -> None:

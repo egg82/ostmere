@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0e10">
+<meta name="robots" content="noindex">
+<title>The Breaking of Ostmere</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<!-- While a deploy rolls, the bundle can be asked of the other build, which hasn't got it: the page is asked for again (index.html says more). -->
+<link rel="stylesheet" href="/build/{{build}}/new.css">
+<script type="module" src="/build/{{build}}/new.js" onerror="setTimeout(function () { location.reload(); }, 5000)"></script>
+</head>
+<body>
+<!-- Until there is a game (app/client/src/reset/shell/enter.ts). The words are index.html's. -->
+<main id="way-in" class="way-in">
+  <h1>The Breaking of Ostmere</h1>
+  <button id="begin" class="main-button" type="button" hidden>Begin</button>
+  <p id="away" role="status" hidden>Can't reach the server. Try again in a moment.</p>
+</main>
+<div id="page"></div>
+</body>
+</html>

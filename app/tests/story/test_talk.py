@@ -109,6 +109,21 @@ def test_en80_a_page_keeps_the_number_it_was_written_with() -> None:
     assert [x.text for x in later.story.journal] == ["We have three."]
 
 
+@pytest.mark.parametrize("slot", (Slot.JOURNAL, Slot.SCREEN, Slot.CHATTER, Slot.NAG))
+def test_a_line_waits_for_a_number_that_nobody_knows_yet_and_no_other_version_takes_its_place(slot: Slot) -> None:
+    """Ruling 428."""
+    known = counted()
+    page = replace(known.lines[Slot.JOURNAL][0], where=slot, blanks={"n": Blank((Case(flag("told"), SumId("it")),), "")})
+    made = replace(known, lines={slot: (page, replace(page, id=LineKey("page.other"), text="We have some.", blanks={}))})
+
+    def told(got: LookedIn) -> list[str]:
+        return [x.text for x in (*got.lines, *got.notes, *got.save.story.journal)]
+
+    waits = look(with_states(new(made), sacks=3, told=False), made, 1)
+    assert told(waits) == [] and not waits.save.story.said
+    assert told(look(with_states(waits.save, told=True), made, 1)) == [f"We have {'3' if slot is Slot.SCREEN else 'three'}."]
+
+
 def raided(save: Save, *places: str) -> Save:
     untold = tuple((PlaceId(p), StoreId("wood"), 3) for p in places)
     return replace(save, economy=replace(save.economy, raids=replace(save.economy.raids, untold=untold)))

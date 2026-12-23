@@ -90,6 +90,9 @@ class PgTowns:
 
         return self._landed(account_id, "act", work)
 
+    def stored(self, account_id: int) -> Save:
+        return self._read(account_id)[1].save
+
     def look(self, account_id: int, seen: Seen) -> None:
         def work(read: Read) -> Worked[None]:
             with phase("look", account_id, cards=len(seen.cards), dismissed=len(seen.dismissed), shown=len(seen.shown)):

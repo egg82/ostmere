@@ -43,6 +43,8 @@ def page_files(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     client.mkdir()
     (client / "game.js").write_text("// js")
     (client / "game.css").write_text("/* css */")
+    (client / "new.js").write_text("// js")
+    (client / "new.css").write_text("/* css */")
     assets = tmp_path / "assets" / "art"
     assets.mkdir(parents=True)
     (assets / "ruin.png").write_bytes(b"\x89PNG")
@@ -124,13 +126,23 @@ def test_the_web_server_serves_the_page_its_bundle_and_the_assets(page_files: Pa
         assert r.headers.get_list("x-ashfall-server") == ["web"], path
 
 
+def test_the_new_games_page_has_its_own_path_and_bundle(page_files: Path):
+    client = TestClient(web.create_app())
+    new = client.get("/new")
+    assert new.status_code == 200 and "{{build}}" not in new.text and "game.js" not in new.text
+    for name in ["new.js", "new.css"]:
+        assert f'"/build/main-abc-1/{name}"' in new.text
+        assert client.get(f"/build/main-abc-1/{name}").status_code == 200
+    assert "new.js" not in client.get("/").text
+
+
 def test_webz_is_ready_when_the_images_bundle_is_there(page_files: Path):
     r = TestClient(web.create_app()).get("/webz")
     assert r.status_code == 200
     assert r.headers["x-ashfall-build"] == "main-abc-1"
 
 
-@pytest.mark.parametrize("name", ["game.js", "game.css"])
+@pytest.mark.parametrize("name", ["game.js", "game.css", "new.js", "new.css"])
 def test_webz_fails_when_a_bundle_file_is_missing_or_empty(page_files: Path, name: str):
     client = TestClient(web.create_app())
     (page_files / "client" / name).write_text("")

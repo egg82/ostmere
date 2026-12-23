@@ -29,6 +29,14 @@ one(p, ".question-row").click();
 assert.ok(p.root.querySelector(".question-screen"), "the question isn't up");
 assert.equal(all(p, ".talk-line").length, 0, "talk on a question screen");
 
+// what was on screen is told once, all together
+{
+  const told: string[][] = [];
+  p = await page(["talk/hard"], (s) => { const look = s.look; s.look = (r) => { if (r.talk_ids?.length) told.push(r.talk_ids); return look(r); }; });
+  one(p, '[data-tab="town"]').click();
+  assert.deepEqual(told, [hard.view.talk.map((l) => l.line)]);
+}
+
 // nor on a scene
 const playing: Shown = { ...hard, view: { ...hard.view, scene: payload<Shown>("home/hard").view.scene } };
 p = await page(["talk/hard"], (s) => { s.open = () => Promise.resolve(playing); });

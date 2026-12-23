@@ -10,7 +10,7 @@ from ..design.evaluate import holds
 from ..design.ids import PlaceId, StretchId
 from ..design.records import Line, Slot
 from ..engine.core.ids import LineKey, StoreId
-from .lines import speaks, versions
+from .lines import UNKNOWN, fill, speaks, versions
 from .reading import Working
 from .results import said
 from .state import Said
@@ -54,14 +54,14 @@ def talk(work: Working, raids: tuple[Raid, ...], began: bool) -> Talked:
 
 def _fresh(work: Working, slot: Slot, stretches: Set[StretchId]) -> Iterator[Line]:
     """Each line of a slot that holds, has words and hasn't been said, from `stretches` alone. Once any version of a line has
-    been said, none plays."""
+    been said, none plays. One with a number that nobody knows yet waits for it, and no other version takes its place (ruling 428)."""
     heard: Set[LineKey] = work.story.said | {page.line for page in work.story.journal}
     facts = _Pass(work)
     for mine in work.catalogue.line_versions[slot]:
         if mine[0].stretch not in stretches or any(line.id in heard for line in mine):
             continue
         line = next((line for line in mine if speaks(line, facts)), None)
-        if line is not None and line.text:
+        if line is not None and line.text and UNKNOWN not in fill(work, line):
             yield line
 
 

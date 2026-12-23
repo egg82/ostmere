@@ -8,7 +8,7 @@ from ...design.ids import StateId
 from ...economy.state import Economy
 from ...engine.core.segments import Segment
 from ...story.reading import Working
-from ...story.state import Story
+from ...story.state import Said, Story
 from ..known import Seam
 from ..save import Save
 from ..joint import facts_of, working
@@ -16,6 +16,11 @@ from ..joint import facts_of, working
 
 def unread(save: Save) -> bool:
     return any(scene.lines for scene in save.story.unshown)
+
+
+def kept_back(save: Save, said: Said) -> bool:
+    """A journal line or a note as new as a scene nobody has read may have come with it, and that scene can be from a day before today."""
+    return any(line.dawn <= said.dawn for scene in save.story.unshown for line in scene.lines)
 
 
 def before(save: Save, catalogue: Catalogue, seam: Seam) -> tuple[Save, Working]:
