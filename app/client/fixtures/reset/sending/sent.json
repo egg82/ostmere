@@ -79,7 +79,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c21",
@@ -117,7 +118,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    }
   ],
   "stores": [

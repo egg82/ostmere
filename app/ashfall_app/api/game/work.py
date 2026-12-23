@@ -211,3 +211,5 @@ class Card(Wire):
     hands is done, as things go now. Null: it can be now, or nobody can say when."""
     times: int | None
     """How often the player did it, however it was asked for. Null: it doesn't repeat by their hand."""
+    done_work: HandSeconds | None
+    """How much of `work` is done in the round that the player's mix is on, which ends at `ready_at`. Null: the mix isn't on it, or the opening is over."""

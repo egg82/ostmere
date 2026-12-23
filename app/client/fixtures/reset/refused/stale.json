@@ -90,7 +90,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c01",
@@ -147,7 +148,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c02",
@@ -204,7 +206,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    }
   ],
   "stores": [

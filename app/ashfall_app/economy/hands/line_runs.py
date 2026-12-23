@@ -71,13 +71,13 @@ def _pace(town: Town, card: Card) -> Fraction:
     return faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects)
 
 
-def _rate(town: Town, each: Each, card: CardId) -> Fraction:
+def rate_of(town: Town, each: Each, card: CardId) -> Fraction:
     return each.get(PLAYER, {}).get(card, NONE) * _pace(town, town.plan.catalogue.cards[card])
 
 
 def put_in(town: Town, each: Each, card: CardId, to: int) -> int:
     """What the player's hands do of the line from the economy's own time to `to`. A run does no more than is left of its bar."""
-    now, more = _run_now(town.economy), moved(_rate(town, each, card), town.economy.time, to)
+    now, more = _run_now(town.economy), moved(rate_of(town, each, card), town.economy.time, to)
     return min(left(town, now), more) if now and now.card == card else more
 
 
@@ -95,7 +95,7 @@ def counted(town: Town, each: Each, to: int) -> Economy:
 
 def full_at(town: Town, each: Each) -> int | None:
     now = _run_now(town.economy)
-    return None if now is None else reaches(_rate(town, each, now.card), town.economy.time, left(town, now))
+    return None if now is None else reaches(rate_of(town, each, now.card), town.economy.time, left(town, now))
 
 
 def needs_of(town: Town, entry: QueuedRun) -> Mapping[StoreId, int] | None:

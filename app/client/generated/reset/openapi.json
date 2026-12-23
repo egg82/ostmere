@@ -1310,6 +1310,17 @@
             ],
             "description": "How often the player did it, however it was asked for. Null: it doesn't repeat by their hand.",
             "title": "Times"
+          },
+          "done_work": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HandSeconds"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How much of `work` is done in the round that the player's mix is on, which ends at `ready_at`. Null: the mix isn't on it, or the opening is over."
           }
         },
         "required": [
@@ -1341,7 +1352,8 @@
           "queue_as",
           "glows",
           "opens_at",
-          "times"
+          "times",
+          "done_work"
         ],
         "title": "Card",
         "type": "object"
