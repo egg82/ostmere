@@ -43,6 +43,10 @@
 {"kind": "stores", "id": "evening_2", "field": "cap_items", "value": 5, "part": "F1d"}
 {"kind": "stores", "id": "night_2", "field": "label_key", "value": "store_night_2", "part": "F1d"}
 {"kind": "stores", "id": "night_2", "field": "cap_items", "value": 20, "part": "F1d"}
+{"kind": "stores", "id": "walk", "field": "label_key", "value": "store_walk", "part": "F1d"}
+{"kind": "stores", "id": "walk", "field": "cap_items", "value": 1, "part": "F1d"}
+{"kind": "stores", "id": "walk_out", "field": "label_key", "value": "store_walk_out", "part": "F1d"}
+{"kind": "stores", "id": "walk_out", "field": "cap_items", "value": 75, "part": "F1d"}
 {"kind": "stores", "id": "n1_worked", "field": "opens", "value": null, "part": "F1h"}
 {"kind": "camp", "id": "stand_up", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "stand_up", "field": "site", "value": {"no_site": "the player stands up, looks round and searches a coat where they lay in the ruin, before any camp is built; no layer marks the spot"}, "part": "F1h"}
@@ -177,6 +181,10 @@
 {"kind": "cards", "id": "n1_scavenge", "field": "site", "value": {"no_site": "stones are picked from the rubble under the far wall stub, part of the ruin's backdrop and not a layer of its own"}, "part": "F1h"}
 {"kind": "cards", "id": "n1_scavenge", "field": "presentation", "value": "action", "part": "F1h"}
 {"kind": "cards", "id": "n1_scavenge", "field": "twin_of", "value": "scavenge", "part": "F1g"}
+{"kind": "camp", "id": "n1_walk_ridge", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
+{"kind": "cards", "id": "n1_walk_ridge", "field": "site", "value": {"no_site": "a walk out to the ridge, which is far backdrop and past the camp; nothing in the scene stands there"}, "part": "F1h"}
+{"kind": "cards", "id": "n1_walk_ridge", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "n1_walk_ridge", "field": "twin_of", "value": "walk_ridge", "part": "F1g"}
 {"kind": "camp", "id": "give_stool", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "give_stool", "field": "site", "value": {"layer": "stool"}, "part": "F1h"}
 {"kind": "cards", "id": "give_stool", "field": "only_player", "value": "story", "part": "F1h"}
@@ -202,6 +210,9 @@
 {"kind": "cards", "id": "raised_bed", "field": "site", "value": {"layer": "raised_bed_3"}, "part": "F1h"}
 {"kind": "cards", "id": "raised_bed", "field": "only_player", "value": "project", "part": "F1h"}
 {"kind": "cards", "id": "raised_bed", "field": "presentation", "value": "craft", "part": "F1h"}
+{"kind": "camp", "id": "walk_ridge", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
+{"kind": "cards", "id": "walk_ridge", "field": "site", "value": {"no_site": "a walk out to the ridge, which is far backdrop and past the camp; nothing in the scene stands there"}, "part": "F1h"}
+{"kind": "cards", "id": "walk_ridge", "field": "presentation", "value": "narrative", "part": "F1h"}
 {"kind": "cards", "id": "n1_weave_wattle", "field": "upside_key", "value": "up_weave_wattle", "part": "F1h"}
 {"kind": "cards", "id": "n1_weave_wattle", "field": "site", "value": {"no_site": "wattle is woven seated, from damp wood anywhere in the camp; no layer shows it"}, "part": "F1h"}
 {"kind": "cards", "id": "n1_weave_wattle", "field": "presentation", "value": "action", "part": "F1h"}
@@ -216,6 +227,7 @@
 {"kind": "standing", "id": "snare_3", "field": "label_key", "value": "action_snare", "part": "F1e"}
 {"kind": "standing", "id": "evening_2", "field": "label_key", "value": "action_evening_2", "part": "F1h"}
 {"kind": "standing", "id": "night_2", "field": "label_key", "value": "action_night_2", "part": "F1h"}
+{"kind": "standing", "id": "walk_out", "field": "label_key", "value": "action_walk_out", "part": "F1h"}
 {"kind": "triggers", "id": "t_wc_4", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_4"}, "part": "F1e"}
 {"kind": "triggers", "id": "t_wc_5", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_5"}, "part": "F1e"}
 {"kind": "triggers", "id": "t_wc_6", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_6"}, "part": "F1e"}
@@ -306,6 +318,10 @@
 {"kind": "camp", "id": "camp_5", "field": "pays_key", "value": "camp_pays_5", "part": "F1h"}
 {"kind": "camp", "id": "camp_6", "field": "pays_key", "value": "pays_unknown", "part": "F1h"}
 {"kind": "camp", "id": "camp_7", "field": "pays_key", "value": "camp_pays_1", "part": "F1h"}
+{"kind": "camp", "id": "camp_8", "field": "pays_key", "value": "pays_unknown", "part": "F1h"}
+{"kind": "offers", "id": "o_cart_go", "field": "promise", "value": true, "part": "F1h"}
+{"kind": "offers", "id": "o_cart_go", "field": "queues", "value": ["walk_ridge"], "part": "F1k"}
+{"kind": "places", "id": "p_ridge", "field": "whole", "value": {"id": "p_ridge", "stamp": "mountain", "at": [0, 2], "reveal": {"unlock_kind": "card", "id": "walk_ridge"}, "label_key": "place_ridge", "walks": ["walk_ridge"]}, "part": "F1h"}
 {"kind": "skills", "id": "scavenging", "field": "levels", "value": [{"level": 2, "pays_key": "pays_find"}, {"level": 3, "pays_key": "pays_find"}, {"level": 4, "pays_key": "pays_unknown"}], "part": "F1d"}
 {"kind": "skills", "id": "scavenging", "field": "opens", "value": "seen:t_nail", "part": "F1h"}
 {"kind": "skills", "id": "woodcutting", "field": "levels", "value": [{"level": 2, "pays_key": "pays_crafts"}, {"level": 3, "pays_key": "pays_unknown"}], "part": "F1d"}
@@ -349,6 +365,11 @@
 {"kind": "subjects", "id": "s_screen", "field": "misremember", "value": {"keys": ["j_screen_wrong"]}, "part": "F1h"}
 {"kind": "subjects", "id": "s_screen", "field": "correction", "value": {"keys": ["j_screen_right"]}, "part": "F1h"}
 {"kind": "subjects", "id": "s_screen", "field": "repeat", "value": {"keys": ["j_screen_again_1", "j_screen_again_2"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_b4_went", "field": "kind", "value": "beat", "part": "F1h"}
+{"kind": "subjects", "id": "s_b4_went", "field": "catchup", "value": {"keys": ["j_b4_went_catchup"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_b4_went", "field": "late", "value": {"keys": ["j_b4_went_late"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_b4_she_went", "field": "kind", "value": "beat", "part": "F1h"}
+{"kind": "subjects", "id": "s_b4_she_went", "field": "catchup", "value": {"keys": ["j_b4_she_catchup"]}, "part": "F1h"}
 {"kind": "subjects", "id": "s_give_stool", "field": "kind", "value": "beat", "part": "F1h"}
 {"kind": "subjects", "id": "s_give_stool", "field": "catchup", "value": {"keys": ["j_give_stool_catchup"]}, "part": "F1h"}
 {"kind": "subjects", "id": "s_give_stool", "field": "late", "value": {"keys": ["j_give_stool_late"]}, "part": "F1h"}
