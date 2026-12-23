@@ -7,7 +7,7 @@ from fractions import Fraction
 
 from ..design.cards import Due
 from ..design.conditions import Fact, Facts
-from ..design.effects import On, Per
+from ..design.effects import Per
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .bill.paying import Billed, take
@@ -19,7 +19,7 @@ from .plan import NIGHTFALL, town_stores
 from .shares import NONE
 from .state import Economy
 from .limits.floors import spare
-from .stores import FED_LAST, LAMP_OIL, Town, acts, amount_in, amounts, tonight
+from .stores import FED_LAST, LAMP_OIL, Town, acts, amount_in, amounts, brought, tonight
 
 LIT = frozenset({OIL_OUT, OIL_LOW})
 """The states whose lamps are out, which a dusk reads as if none were."""
@@ -129,12 +129,7 @@ def _days_counted(town: Town) -> dict[str, int]:
 
 
 def _brought(town: Town) -> Town:
-    gives: dict[StoreId, Fraction] = {}
-    for effect in town.plan.nightly:
-        for store, n in amounts(town, effect) if effect.on is not On.NEED and acts(town, effect) else ():
-            if n > 0:
-                gives[store] = gives.get(store, NONE) + n
-    for store, n in sorted(gives.items()):
+    for store, n in sorted(brought(town).items()):
         town = _by(town, store, int(n * QUANTITY_SCALE))
     return town
 
