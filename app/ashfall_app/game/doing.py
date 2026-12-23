@@ -7,14 +7,14 @@ from ..design.catalogue import Catalogue
 from ..design.evaluate import first
 from ..design.ids import PLAYER, BillId, CrewId, PersonId, StateId
 from ..economy import orders
-from ..economy.bill.paying import lacking
+from ..economy.bill.paying import Paid, lacking
 from ..economy.bill.prices import by_hand, on_list, price, reordered
 from ..economy.cards import is_open, state_of, taps
 from ..economy.hands.mixes import retired_in
 from ..economy.hands.people import crews_now, in_town
 from ..economy.stages import between, finished
 from ..economy.state import CardShare, Mix, MixRule, MixShare, Otherwise, SeasonIs, StoreLevel
-from ..economy.steps import BillPaid, Change, Chosen, Sent
+from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
 from ..engine.core.ids import MixId
 from ..story import steps
@@ -99,7 +99,7 @@ def _paid(town: Town, name: BillId) -> Change | Refusal:
     if line is None:
         return Refusal(Why.GONE)
     short = lacking(town, line, price(town, line))
-    return Refusal(Why.SHORT, short=tuple(short.items())) if short else BillPaid(name)
+    return Refusal(Why.SHORT, short=tuple(short.items())) if short else Paid(line)
 
 
 def _shown(save: Save, catalogue: Catalogue, action: SceneShown, seam: Seam) -> Given | Refusal:

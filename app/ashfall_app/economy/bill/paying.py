@@ -33,6 +33,13 @@ class Billed:
     """In the order the bill ran."""
 
 
+@dataclass(frozen=True)
+class Paid:
+    """The player pays a line that stands unpaid. There is enough for all of it."""
+
+    line: BillLine
+
+
 def take(town: Town, due: Due) -> Billed:
     """Every line that pays at this time, one after another. Each reads the last one's sets."""
     if first_day.held(town.economy):

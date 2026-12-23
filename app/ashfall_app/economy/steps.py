@@ -8,7 +8,7 @@ from ..design.cards import Due, Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import Effect
-from ..design.ids import BeatId, BillId, ConsumerId, PersonId, StateId
+from ..design.ids import BeatId, ConsumerId, PersonId, StateId
 from ..design.records import Move
 from ..design.scenes.moves import Held
 from ..engine.core.ids import CardId, SkillId, StoreId
@@ -83,18 +83,11 @@ class SeasonTurned:
 
 
 @dataclass(frozen=True)
-class BillPaid:
-    """The player pays a line that stands unpaid. There is enough for all of it."""
-
-    line: BillId
-
-
-@dataclass(frozen=True)
 class VisitBegan:
     """A visit has begun, and none of its scenes has played."""
 
 
-type Change = (Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen | LightCame | Watched | VisitBegan | SeasonTurned | BillPaid
+type Change = (Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen | LightCame | Watched | VisitBegan | SeasonTurned | paying.Paid
                | Order)
 """All that a visit or an action can do to the economy: a cost or gift, a scene's gives and takes, a finished card undone, what the
 player has now been shown, and what they have ordered."""
@@ -217,8 +210,8 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
             case VisitBegan():
                 billed = paying.looked_in(town)
                 after, sets = billed.economy, [*sets, *billed.sets]
-            case BillPaid(name):
-                billed = paying.pay(town, next(line for line in catalogue.bill if line.id == name))
+            case paying.Paid(name):
+                billed = paying.pay(town, name)
                 after, sets = billed.economy, [*sets, *billed.sets]
             case RaidsTold():
                 after = tell_raids(town.economy)
