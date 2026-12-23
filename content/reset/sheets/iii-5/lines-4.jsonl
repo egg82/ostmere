@@ -5,7 +5,7 @@
 {"id": "runs_short.2.3", "in": "runs_short", "seq": 2, "who": "humphrey", "when": "fuel_way=none & cart_gone", "text": "There are no more carts coming, and one that set out never got to us.", "from": "new"}
 {"id": "runs_short.2.4", "in": "runs_short", "seq": 2, "who": "humphrey", "when": "fuel_way=none", "text": "There are no more carts coming.", "from": "new"}
 {"id": "runs_short.2.5", "in": "runs_short", "seq": 2, "who": "humphrey", "when": "carts_gone", "text": "More than one of the carts never got to us. What's still to come won't make it up.", "from": "new"}
-{"id": "runs_short.2.7", "in": "runs_short", "seq": 2, "who": "humphrey", "when": "!cart_gone & !carts_gone", "text": "The carts haven't been full when they got to us. There wasn't the charcoal in town to fill them. What's still to come won't make it up.", "from": "new"}
+{"id": "runs_short.2.7", "in": "runs_short", "seq": 2, "who": "humphrey", "when": "!cart_gone & !carts_gone", "text": "We haven't lost a cart, but there isn't enough out there. What's still to come won't make it up.", "from": "new"}
 {"id": "runs_short.2.6", "in": "runs_short", "seq": 2, "who": "humphrey", "when": "always", "text": "One of the carts never got to us. What's still to come won't make it up.", "from": "new"}
 {"id": "runs_short.3", "in": "runs_short", "seq": 3, "who": "lucy", "when": "always", "text": "How long does that give you?", "from": "new"}
 {"id": "runs_short.4", "in": "runs_short", "seq": 4, "who": "humphrey", "when": "nights_left<1", "text": "We're at the bottom of the store now. It's {d} until the buyer comes.", "from": "new", "fills": {"d": {"from": "nights until the sixth after the hold", "example": "four nights"}}}

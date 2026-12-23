@@ -28,7 +28,7 @@
 {"id": "oil_full", "kind": "flag", "odd": true, "about": "There is oil enough in the store that nobody worries about it. The real game counts it.", "read_later": ["v-3"]}
 {"id": "saved_told", "kind": "flag", "about": "The player has heard what became of the oil that Constance wanted kept.", "read_later": []}
 {"id": "o_notch", "kind": "choice", "values": ["stop", "crews", "no", "left"], "about": "The first answer to Baldwin about a day when nothing happens. left: he tries it alone.", "read_later": ["the-close"]}
-{"id": "notch_way", "kind": "choice", "values": ["stop", "crews", "no", "back"], "start": "no", "about": "What is being done about Baldwin's day now. back: everybody had stopped, and the player sent them back to work before noon.", "read_later": ["the-close"]}
+{"id": "notch_way", "kind": "choice", "values": ["stop", "crews", "no", "back"], "start": "no", "about": "What is being done about Baldwin's day now. back: the day off was given, and the player took it back before idle_day played.", "read_later": ["the-close"]}
 {"id": "crew_last", "kind": "choice", "values": ["hides", "wood", "stone", "forge", "readers"], "start": "hides", "about": "Which home crew has its day off last, as the card is set.", "read_later": []}
 {"id": "o_slide", "kind": "choice", "values": ["leave", "grit", "left"], "about": "The first answer about the slide at the gate. left: a cart goes into the ditch and Lucy grits it.", "read_later": ["the-close"]}
 {"id": "slide_way", "kind": "choice", "values": ["leave", "grit"], "about": "How the track below the gate is now. leave: it is a slide, and the carts go round by the stream.", "read_later": ["v-3"]}
