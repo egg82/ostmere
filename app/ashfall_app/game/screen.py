@@ -59,7 +59,7 @@ class AnswerView:
     sections: tuple[tuple[str | None, str], ...]
     """The text after the button's label, cut at its headings (SC21). One with no heading for a plain answer."""
     stands: bool
-    """How things stand now, for a question that can be changed."""
+    """How things stand now, for a question that can be changed or is asked again."""
 
 
 @dataclass(frozen=True)
@@ -78,6 +78,8 @@ class QuestionView:
     again: bool
     holds: str | None
     """For one that is never left."""
+    soon: bool
+    """Left as soon as the player has gone past it, not a day later (EN28)."""
     until: str | None
     """What ends the chance to change it, in words."""
     links: tuple[Link, ...]

@@ -1,23 +1,29 @@
 // Puts the screen that the view calls for in the page, and leaves it alone while the player isn't finished with it.
 import { el, setText } from "../../ui/dom";
+import { Asking } from "../questions/asking";
 import { Pictured } from "../scene/picture";
 import type { Actions } from "./actions";
 import type { Art } from "./art";
 import type { Held, Sent } from "./held";
-import type { Screen, ScreenContext, View } from "./screen";
+import type { Screen, ScreenContext, ScreenRow, View } from "./screen";
 import { screens } from "./screens";
 import { wordIn } from "./words";
 
 export class Shell {
-  private readonly rows = screens();
+  private readonly rows: readonly ScreenRow[];
   private readonly ctx: ScreenContext;
   private up: { id: string; screen: Screen } | null = null;
   /** The view on screen: older than the held one while a screen is holding. */
   private shown: View | null = null;
+  /** How far down each screen the player was when it went. */
+  private readonly places = new Map<string, number>();
 
-  constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, private readonly art: Art) {
+  constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, private readonly art: Art,
+    pages: readonly ScreenRow[] = []) {
+    const asking = new Asking(() => this.ctx.done());
+    this.rows = screens(asking, pages);
     this.ctx = {
-      actions, art,
+      actions, art, asking,
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");
         return wordIn(this.shown, id, blanks);
@@ -38,11 +44,14 @@ export class Shell {
     this.root.removeAttribute("aria-busy");
     const row = this.rows.find((r) => r.when(view));
     if (!row) throw new Error("no screen for this view");
-    if (this.up?.id !== row.id) {
+    const fresh = this.up?.id !== row.id;
+    if (fresh) {
+      if (this.up) this.places.set(this.up.id, window.scrollY);
       this.up = { id: row.id, screen: row.make(this.ctx) };
       this.root.replaceChildren(this.up.screen.node);
     }
-    this.up.screen.draw(view);
+    this.up!.screen.draw(view);
+    if (fresh) window.scrollTo(0, (row.keepsPlace && this.places.get(row.id)) || 0);
   }
 
   private showTownAsItWas(sent: Exclude<Sent, { kind: "view" }>): void {

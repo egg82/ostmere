@@ -822,6 +822,86 @@
    {
     "word": "dusk",
     "text": "dusk"
+   },
+   {
+    "word": "waiting",
+    "text": "Waiting on you"
+   },
+   {
+    "word": "asked_by",
+    "text": "{person} asks"
+   },
+   {
+    "word": "answer",
+    "text": "Answer"
+   },
+   {
+    "word": "confirm",
+    "text": "Confirm"
+   },
+   {
+    "word": "back",
+    "text": "Back"
+   },
+   {
+    "word": "change_answer",
+    "text": "Change"
+   },
+   {
+    "word": "can_leave",
+    "text": "If you leave this for more than a day, it's settled without you."
+   },
+   {
+    "word": "can_leave_soon",
+    "text": "Answer before you go, or it's settled without you."
+   },
+   {
+    "word": "answer_cost",
+    "text": "Costs"
+   },
+   {
+    "word": "answer_free",
+    "text": "Costs nothing"
+   },
+   {
+    "word": "have",
+    "text": "You have {n}"
+   },
+   {
+    "word": "short_of",
+    "text": "Not enough {item}: {n} more needed"
+   },
+   {
+    "word": "answered",
+    "text": "You chose: {answer}"
+   },
+   {
+    "word": "change_until",
+    "text": "You can change this until {when}."
+   },
+   {
+    "word": "change_costs",
+    "text": "Changing it costs {cost}"
+   },
+   {
+    "word": "change_free",
+    "text": "Changing it costs nothing"
+   },
+   {
+    "word": "waiting_empty",
+    "text": "Nobody is waiting on you."
+   },
+   {
+    "word": "changed",
+    "text": "Changed"
+   },
+   {
+    "word": "dismiss",
+    "text": "Dismiss"
+   },
+   {
+    "word": "new",
+    "text": "New"
    }
   ]
  }

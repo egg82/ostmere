@@ -12,7 +12,8 @@ export interface FixtureServer extends Server {
   readonly asked: { after: number; action: Action }[];
 }
 
-/** Opens `payloads[0]`. Each scene reported moves to the next of them, and after the last to `quiet`. A payload that is a refusal, a
+/** Opens `payloads[0]`. Each scene reported, and each answer given, moves to the next of them, and after the last to `quiet`; a refusal there is
+ * the answer, and its view is the save from then on. A payload that is a refusal, a
  * party or a preview is what is answered to one, over `quiet`. */
 export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): FixtureServer {
   const asked: FixtureServer["asked"] = [];
@@ -37,8 +38,12 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
       asked.push(request);
       if (refused) return Promise.resolve(refused);
       actions += 1;
-      if (request.action.kind === "scene_shown") {
+      if (request.action.kind === "scene_shown" || request.action.kind === "answer") {
         const next = waiting.shift();
+        if (next?.kind === "refused") {
+          if (next.view) now = { kind: "view", view: { ...next.view, actions } };
+          return Promise.resolve({ ...next, view: next.view && { ...next.view, actions } });
+        }
         now = next?.kind === "view" ? next : quiet;
       }
       return Promise.resolve(counted(now));

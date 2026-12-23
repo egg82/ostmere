@@ -17,13 +17,15 @@ from tests.api.reset.made_parts import (
 
 OUT = Path(__file__).resolve().parents[3] / "client/fixtures/reset"
 SHEETS = Path(__file__).resolve().parents[4] / "content/reset/sheets"
-OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk")
+OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
+             "waiting", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "answer_cost", "answer_free",
+             "have", "short_of", "answered", "change_until", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new")
 ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 
 
 def own_words() -> list[Word]:
     rows = [json.loads(row) for f in sorted(SHEETS.glob("ui-words-*.jsonl")) for row in f.read_text(encoding="utf-8").splitlines()]
-    said = {row["id"]: row["text"] for row in rows if row["kind"] != "heading"}   # `journal` is a heading's id and a voice's
+    said = {row["id"]: row["text"] for row in sorted(rows, key=lambda row: row["kind"] != "heading")}   # `journal` is a heading's id and a voice's
     return [Word(word=i, text=said[i]) for i in OWN_WORDS]
 
 
@@ -94,26 +96,33 @@ def scene_light(light: Light) -> r.Shown:
                 scene=w.Scene(scene_id="b2", lines=[line(1, "The door's still wet.")], picture=picture("street", light, 3), moved=[]))
 
 
-def questions() -> r.Shown:
-    """`q1` has a fourth answer that isn't on screen, and the payload says nothing of it."""
+def questions(have: float = 40, soon: bool = False) -> r.Shown:
+    """`q1` has a fourth answer that isn't on screen, and the payload says nothing of it. `have` is what there is towards its first."""
     short = k.Block(reason=None, short=[amount(1, 7)])
     greyed = k.Block(reason="Not while the ladder's at the quay.", short=[])
     rows = [("Who holds the brush", "You do."), ("What it costs you", LONG), ("What it costs the town", "The kettle, most mornings.")]
     asked = [
-        ("q1", [answer(1, "Red", "Two coats.", cost=[price(0, 4, 40)]), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
-                answer(3, "Ask at the quay", "They have a man for it.", blocked=greyed, cost_work=6 * 3600)], None, False),
+        ("q1", [answer(1, "Red", "Two coats.", cost=[price(0, 4, have)],
+                       blocked=k.Block(reason=None, short=[amount(0, 4 - have)]) if have < 4 else None), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
+                answer(3, "Ask at the quay", "They have a man for it.", blocked=greyed, cost_work=6 * 3600, work_name="hours of work")], None, False),
         ("q2", [answer(i, f"Plan {i}", "x", sections=[k.Section(heading=h, text=t) for h, t in rows]) for i in (4, 5, 6)],
          "The mill can't open until this is settled.", False),
-        ("q3", [answer(7, "Yes", "She can have the biscuits."), answer(8, "No", "They're for the painters.")], None, True)]
+        ("q3", [answer(7, "Yes", "She can have the biscuits.", stands=True), answer(8, "No", "They're for the painters.")], None, True)]
     return view(
         questions=[k.Question(question=q, asks=[PEOPLE[i]], place=TOWN.id, paragraphs=["What colour, then?", LONG] if i else ["What colour?"],
                               answers=given, told="Somebody will remember what you say.", asked_at=NOW - DAY * (3 - i), new=i == 2,
-                              again=again, holds=holds, links=[link(LinkTo.PLACE, MILL, "the mill")] if i else [])
+                              again=again, holds=holds, soon=soon and i == 0, links=[link(LinkTo.PLACE, MILL, "the mill")] if i else [])
                    for i, (q, given, holds, again) in enumerate(asked)],
         changeable=[k.Changeable(question="q4", place=MILL.id, person=who, paragraphs=["Who keeps the key to the paint shed?"],
                                  answers=[answer(9, "Orla", "She has it now.", stands=True),
                                           answer(10, "Nobody", "Leave it on the hook.", cost=[price(0, 2, 40)])],
-                                 told="She'll notice.", until="Until the shed is pulled down.") for who in (None, ORLA.id)])
+                                 told="She'll notice.", until="the shed is pulled down") for who in (None, ORLA.id)])
+
+
+def answered(q: str, **over: object) -> r.Shown:
+    """The save after `q` was answered."""
+    left = questions().view
+    return view(actions=313, questions=[x for x in left.questions if x.question != q], changeable=left.changeable, **over)
 
 
 def party(known: bool = True) -> k.Party:
@@ -254,6 +263,10 @@ MADE: dict[str, Callable[[], Wire]] = {
     "scene_night": lambda: scene_light(Light.NIGHT), "scene_morning": lambda: scene_light(Light.MORNING),
     "scene_day": lambda: scene_light(Light.DAY), "catching_up": catching_up, "preview": preview,
     "party": lambda: r.PartyShown(kind="party", party=party()), "party_unknown_odds": lambda: r.PartyShown(kind="party", party=party(False)),
+    "question_soon": lambda: questions(soon=True), "question_answered": lambda: answered("q1"),
+    "question_reply": lambda: answered("q1", scene=w.Scene(scene_id="b5", picture=picture("street", Light.DAY, 3), moved=[], lines=[
+        line(1, "Red, then. I'll want the big brush.", Voice.PERSON, ORLA)])),
+    "refused_moved": lambda: refused(Why.STALE, now=questions(have=2.96).view),
     "refused_stale": lambda: refused(Why.STALE, now=quiet().view),
     "refused_short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)])),
     "refused_left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),

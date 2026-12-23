@@ -42,7 +42,8 @@ def _questions(n: Names, v: View) -> list[work.Question]:
     asked = sorted((q for q in v.questions if not q.change), key=lambda q: q.asked_at)
     return [work.Question(
         question=q.question, asks=n.things(Named.PERSON, q.asks), place=q.place, paragraphs=list(q.lines), answers=answers(n, q),
-        told=q.told, asked_at=q.asked_at, new=q.new, again=q.again, holds=q.holds, links=[link(k) for k in q.links],
+        told=q.told, asked_at=q.asked_at, new=q.new, again=q.again, holds=q.holds,
+        soon=q.soon and not q.again and q.holds is None, links=[link(k) for k in q.links],
     ) for q in asked]
 
 
