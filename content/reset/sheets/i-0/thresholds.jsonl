@@ -102,3 +102,4 @@
 {"state": "camp_level_4", "measures": "store", "of": "camp", "set": "at_least", "level": 10800, "ends": null, "source": "days/week_one/day_one.toml camp_levels"}
 {"state": "camp_level_6", "measures": "store", "of": "camp", "set": "at_least", "level": 54000, "ends": null, "source": "days/week_one/day_one.toml camp_levels"}
 {"state": "camp_level_8", "measures": "store", "of": "camp", "set": "at_least", "level": 150000, "ends": null, "source": "days/week_one/day_two.toml camp_levels"}
+{"state": "n1_ruled", "measures": "rules", "of": "n1", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml triggers t_her_rule"}

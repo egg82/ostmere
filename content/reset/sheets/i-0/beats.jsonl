@@ -103,6 +103,7 @@
 {"id": "t_n1_works", "when": "done:take_stock", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_n1_works"}
 {"id": "t_n1_cuts", "when": "done:take_stock", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_n1_cuts"}
 {"id": "t_her_first", "when": "n1_worked_1", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_her_first"}
+{"id": "t_her_rule", "when": "n1_ruled", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_her_rule"}
 {"id": "t_n1_weaves", "when": "done:take_stock & done:evening", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_n1_weaves"}
 {"id": "t_dusk_2", "when": "stage:evening_2>=5", "lands": "now", "light": "dusk", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_dusk_2"}
 {"id": "t_night_2", "when": "stage:night_2>=1", "lands": "now", "light": "night", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_night_2"}

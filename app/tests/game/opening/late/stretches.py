@@ -11,7 +11,7 @@ from tests.game.opening.compare import Row, compared
 from tests.game.opening.player import Player, begun, catalogue, stops
 
 FILE = Path(__file__).with_name("late.jsonl")
-STRETCHES = ((9200, 9410), (14900, 15120), (19450, 19625))
+STRETCHES = ((9200, 9410), (14480, 15120), (19450, 19625))
 """From the second of a kept save, at which no tap has the hands, to the last second that is played."""
 
 

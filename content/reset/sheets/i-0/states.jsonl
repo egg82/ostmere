@@ -106,3 +106,4 @@
 {"id": "camp_level_6", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_one.toml camp_levels"}
 {"id": "camp_level_8", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml camp_levels"}
 {"id": "o_cart_opening", "kind": "choice", "values": ["go", "she_goes"], "about": "days/week_one/day_two.toml offers o_cart"}
+{"id": "n1_ruled", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_her_rule"}

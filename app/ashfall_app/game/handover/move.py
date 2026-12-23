@@ -98,7 +98,8 @@ def _hands(old: Economy, rows: tuple[Carry, ...],
     out = dict[PersonId | CrewId, Day]()
     for who, day in days.items():
         kept = [(n, new) for n, rule in enumerate(day.rules) if (new := _goes_on(rule, to, stores, works, mixes))]
-        out[who] = Day(day.active, tuple(new for _, new in kept), tuple(at for at, (n, _) in enumerate(kept) if n in day.on))
+        out[who] = Day(day.active, tuple(new for _, new in kept), tuple(at for at, (n, _) in enumerate(kept) if n in day.on),
+                       tuple(at for at, (n, _) in enumerate(kept) if n in day.made))
     return tuple(mixes.values()), out
 
 
