@@ -26,7 +26,12 @@ def is_less(effect: Effect) -> bool:
 
 
 def _known(effect: Effect) -> bool:
-    return effect.unit in _IN_HOURS and _plain(effect)
+    return _in_hours(effect) and _plain(effect)
+
+
+def _in_hours(effect: Effect) -> bool:
+    """An amount on `hours` with no unit is hand-hours, whoever's they are."""
+    return effect.unit in _IN_HOURS or effect.on is On.HOURS and effect.unit is None
 
 
 def _plain(effect: Effect) -> bool:
@@ -45,9 +50,7 @@ def held_daily(effect: Effect) -> bool:
 
 
 def _takes(effect: Effect) -> bool:
-    """Of `hours` with no unit, it is hand-hours."""
-    in_hours = effect.unit in _IN_HOURS if effect.on is On.SHARE else effect.on is On.HOURS and effect.unit in (None, *_IN_HOURS)
-    return in_hours and _plain(effect) and is_less(effect) and effect.reaches == (PersonTarget(PLAYER),)
+    return effect.on in (On.SHARE, On.HOURS) and _known(effect) and is_less(effect) and effect.reaches == (PersonTarget(PLAYER),)
 
 
 def owed_each(effect: Effect) -> bool:
@@ -65,9 +68,9 @@ def owed_season(effect: Effect) -> bool:
 
 
 def owed_once(effect: Effect) -> bool:
-    """A rate that asks for hours once, or takes a part of the player's day once (487), and no answer's cost. One within a card is the hours
-    that the card's own trip takes already."""
-    if effect.per is Per.ONCE and _takes(effect):
+    """A rate that asks for hours once, or takes a part of the player's day once (487), or hours with no unit of whomever it names, and no
+    answer's cost. One within a card is the hours that the card's own trip takes already."""
+    if effect.per is Per.ONCE and _takes(effect) or effect.unit is None and cost_in_hours(effect):
         return not any(isinstance(t, CardTarget) for t in effect.within)
     return effect.on is On.NEED and effect.per is Per.ONCE and effect.unit is None and effect.reaches == (StoreTarget(HAND_HOURS),)
 
