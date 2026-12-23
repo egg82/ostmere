@@ -20,8 +20,7 @@
 {"kind": "stores", "id": "flint", "field": "one_time", "value": false, "part": "F1g"}
 {"kind": "stores", "id": "flint", "field": "opens", "value": "seen:t_wall", "part": "F1h"}
 {"kind": "stores", "id": "roots", "field": "opens", "value": "seen:t_hungry", "part": "F1h"}
-{"kind": "stores", "id": "camp", "field": "label_key", "value": "store_camp", "part": "F1d"}
-{"kind": "stores", "id": "camp", "field": "cap_items", "value": 1500, "part": "F1d"}
+{"kind": "stores", "id": "camp", "field": "opens", "value": "seen:t_wall", "part": "F1h"}
 {"kind": "stores", "id": "settled", "field": "label_key", "value": "store_settled", "part": "F1d"}
 {"kind": "stores", "id": "settled", "field": "cap_items", "value": 3, "part": "F1d"}
 {"kind": "stores", "id": "evening", "field": "label_key", "value": "store_evening", "part": "F1d"}
@@ -41,13 +40,16 @@
 {"kind": "stores", "id": "night", "field": "label_key", "value": "store_night", "part": "F1d"}
 {"kind": "stores", "id": "night", "field": "cap_items", "value": 20, "part": "F1d"}
 {"kind": "stores", "id": "wattle", "field": "opens", "value": "done:evening", "part": "F1h"}
+{"kind": "camp", "id": "stand_up", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "stand_up", "field": "site", "value": {"no_site": "the player stands up, looks round and searches a coat where they lay in the ruin, before any camp is built; no layer marks the spot"}, "part": "F1h"}
 {"kind": "cards", "id": "stand_up", "field": "only_player", "value": "alone", "part": "F1h"}
 {"kind": "cards", "id": "stand_up", "field": "presentation", "value": "narrative", "part": "F1h"}
 {"kind": "cards", "id": "stand_up", "field": "glows", "value": true, "part": "F1h"}
+{"kind": "camp", "id": "look_around", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "look_around", "field": "site", "value": {"no_site": "the player stands up, looks round and searches a coat where they lay in the ruin, before any camp is built; no layer marks the spot"}, "part": "F1h"}
 {"kind": "cards", "id": "look_around", "field": "only_player", "value": "alone", "part": "F1h"}
 {"kind": "cards", "id": "look_around", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "camp", "id": "search_coat", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "search_coat", "field": "site", "value": {"no_site": "the player stands up, looks round and searches a coat where they lay in the ruin, before any camp is built; no layer marks the spot"}, "part": "F1h"}
 {"kind": "cards", "id": "search_coat", "field": "only_player", "value": "alone", "part": "F1h"}
 {"kind": "cards", "id": "search_coat", "field": "presentation", "value": "narrative", "part": "F1h"}
@@ -59,6 +61,7 @@
 {"kind": "cards", "id": "woodcutting", "field": "presentation", "value": "action", "part": "F1h"}
 {"kind": "cards", "id": "forage", "field": "site", "value": {"no_site": "foraged out in the ruin and past its walls, no one place in the scene"}, "part": "F1h"}
 {"kind": "cards", "id": "forage", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "camp", "id": "rest", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "rest", "field": "site", "value": {"no_site": "rested against the wall of the ruin, which is backdrop and not a layer of its own"}, "part": "F1h"}
 {"kind": "cards", "id": "rest", "field": "only_player", "value": "self", "part": "F1h"}
 {"kind": "cards", "id": "rest", "field": "presentation", "value": "action", "part": "F1h"}
@@ -67,43 +70,53 @@
 {"kind": "cards", "id": "lay_to_dry", "field": "only_player", "value": "station", "part": "F1h"}
 {"kind": "cards", "id": "lay_to_dry", "field": "presentation", "value": "action", "part": "F1h"}
 {"kind": "cards", "id": "lay_to_dry", "field": "lane", "value": "rack", "part": "F1c"}
+{"kind": "camp", "id": "clear_spot", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "clear_spot", "field": "site", "value": {"layer": "cleared"}, "part": "F1h"}
 {"kind": "cards", "id": "clear_spot", "field": "only_player", "value": "alone", "part": "F1h"}
 {"kind": "cards", "id": "clear_spot", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "camp", "id": "ring_it", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "ring_it", "field": "site", "value": {"layer": "ring"}, "part": "F1h"}
 {"kind": "cards", "id": "ring_it", "field": "only_player", "value": "alone", "part": "F1h"}
 {"kind": "cards", "id": "ring_it", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "camp", "id": "strike_fire", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "strike_fire", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
 {"kind": "cards", "id": "strike_fire", "field": "only_player", "value": "alone", "part": "F1h"}
 {"kind": "cards", "id": "strike_fire", "field": "presentation", "value": "narrative", "part": "F1h"}
 {"kind": "cards", "id": "strike_fire", "field": "glows", "value": true, "part": "F1h"}
+{"kind": "camp", "id": "knap_edge", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "knap_edge", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
 {"kind": "cards", "id": "knap_edge", "field": "only_player", "value": "alone", "part": "F1h"}
 {"kind": "cards", "id": "knap_edge", "field": "presentation", "value": "narrative", "part": "F1h"}
 {"kind": "cards", "id": "roast_roots", "field": "outcome", "value": {"fullness": 7}, "part": "F1e"}
+{"kind": "camp", "id": "roast_roots", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "roast_roots", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
 {"kind": "cards", "id": "roast_roots", "field": "only_player", "value": "alone", "part": "F1h"}
 {"kind": "cards", "id": "roast_roots", "field": "presentation", "value": "narrative", "part": "F1h"}
 {"kind": "cards", "id": "roast_roots", "field": "modifiers", "value": {"target": "rate", "id": "hunger", "flow": "cost", "store": "fullness", "kind": "mul_bp", "amount_bp": 1000, "source": "roasted"}, "part": "F1e"}
+{"kind": "camp", "id": "make_stool", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "make_stool", "field": "upside_key", "value": "up_stool", "part": "F1h"}
 {"kind": "cards", "id": "make_stool", "field": "site", "value": {"layer": "stool"}, "part": "F1h"}
 {"kind": "cards", "id": "make_stool", "field": "only_player", "value": "alone", "part": "F1h"}
 {"kind": "cards", "id": "make_stool", "field": "presentation", "value": "craft", "part": "F1h"}
 {"kind": "cards", "id": "make_stool", "field": "modifiers", "value": {"target": "rate", "id": "rest", "flow": "make", "store": "energy", "kind": "mul_bp", "amount_bp": 15000, "source": "stool"}, "part": "F1e"}
+{"kind": "camp", "id": "build_fireback", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "build_fireback", "field": "upside_key", "value": "up_fireback", "part": "F1h"}
 {"kind": "cards", "id": "build_fireback", "field": "site", "value": {"layer": "fireback"}, "part": "F1h"}
 {"kind": "cards", "id": "build_fireback", "field": "only_player", "value": "project", "part": "F1h"}
 {"kind": "cards", "id": "build_fireback", "field": "presentation", "value": "craft", "part": "F1h"}
+{"kind": "camp", "id": "read_by_fire", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "read_by_fire", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
 {"kind": "cards", "id": "read_by_fire", "field": "only_player", "value": "alone", "part": "F1h"}
 {"kind": "cards", "id": "read_by_fire", "field": "presentation", "value": "narrative", "part": "F1h"}
 {"kind": "cards", "id": "cook_roots", "field": "outcome", "value": {"fullness": 7}, "part": "F1e"}
+{"kind": "camp", "id": "cook_roots", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "cook_roots", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
 {"kind": "cards", "id": "cook_roots", "field": "only_player", "value": "self", "part": "F1h"}
 {"kind": "cards", "id": "cook_roots", "field": "presentation", "value": "action", "part": "F1h"}
 {"kind": "cards", "id": "weave_wattle", "field": "upside_key", "value": "up_weave_wattle", "part": "F1h"}
 {"kind": "cards", "id": "weave_wattle", "field": "site", "value": {"no_site": "wattle is woven seated, from damp wood anywhere in the camp; no layer shows it"}, "part": "F1h"}
 {"kind": "cards", "id": "weave_wattle", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "camp", "id": "screen_fire", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "screen_fire", "field": "upside_key", "value": "up_screen_fire", "part": "F1h"}
 {"kind": "cards", "id": "screen_fire", "field": "site", "value": {"no_site": "the screen is built beside the fire, and the scene draws none for it"}, "part": "F1h"}
 {"kind": "cards", "id": "screen_fire", "field": "only_player", "value": "project", "part": "F1h"}
@@ -120,7 +133,6 @@
 {"kind": "standing", "id": "night", "field": "label_key", "value": "action_night", "part": "F1h"}
 {"kind": "camp", "id": "camp_1", "field": "pays_key", "value": "camp_pays_1", "part": "F1h"}
 {"kind": "camp", "id": "camp_2", "field": "pays_key", "value": "camp_pays_2", "part": "F1h"}
-{"kind": "camp", "id": "camp", "field": "items_per_hour", "value": 3600, "part": "F1d"}
 {"kind": "skills", "id": "scavenging", "field": "levels", "value": [{"level": 2, "pays_key": "pays_find"}, {"level": 3, "pays_key": "pays_find"}, {"level": 4, "pays_key": "pays_unknown"}], "part": "F1d"}
 {"kind": "skills", "id": "scavenging", "field": "opens", "value": "seen:t_nail", "part": "F1h"}
 {"kind": "skills", "id": "woodcutting", "field": "levels", "value": [{"level": 2, "pays_key": "pays_crafts"}, {"level": 3, "pays_key": "pays_unknown"}], "part": "F1d"}
