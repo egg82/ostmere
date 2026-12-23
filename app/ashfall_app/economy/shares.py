@@ -48,6 +48,8 @@ class Held:
     full: bool = False
     short: bool = False
     """It lives off what comes in."""
+    eases: bool = False
+    """What takes something to fill it makes only what is used."""
     wanted_by: tuple[CardId, ...] = ()
     """Open builds that still want some, which a full store's spare goes to (EN35)."""
     backing: tuple[Source, StoreId] | None = None

@@ -52,6 +52,8 @@ class Instant:
     caps: Mapping[StoreId, int]
     wants: Mapping[tuple[CardId, StoreId], int]
     full: frozenset[StoreId]
+    filled: frozenset[StoreId]
+    """Those that something in town fills, at whatever pace."""
 
 
 def moved(rate: Fraction, since: int, to: int) -> int:
@@ -110,7 +112,8 @@ class Loop:
         caps = {s: cap(town, s) for s in sorted(stores)}
         held = how_held(town, wants, caps)
         full = frozenset(s for s, how in held.items() if how.full and not how.wanted_by)
-        return Instant(town, self._table((running, workers, held, room_now(town, workers))), caps, wants, full)
+        filled = frozenset(s for u in running for s, _ in u.makes)
+        return Instant(town, self._table((running, workers, held, room_now(town, workers))), caps, wants, full, filled)
 
     def _table(self, asked: Asked) -> Table:
         for known, found in self.settled:
@@ -159,7 +162,7 @@ def events(at: Instant) -> list[int]:
     marked = [*turns(Seen(at.town, at.table, at.full)), *marks(economy)]
     for store, rate in at.table.rates.items():
         there = amount_in(economy, store)
-        lines = [at.caps[store], *(p.resume_at for p in economy.pauses if p.store == store), *(m for s, m in marked if s == store),
+        lines = [at.caps[store], *([at.caps[store] - _an_hour(at, store)] if store in economy.parted else []), *(p.resume_at for p in economy.pauses if p.store == store), *(m for s, m in marked if s == store),
                  *(math.ceil(b.floor * QUANTITY_SCALE) + 1 for b in open_backings(at.town) if b.reserve == store)]
         out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in lines]
         out.append(reaches(rate, economy.time, -there))
@@ -195,16 +198,33 @@ def _noted(at: Instant) -> Economy:
     """Who lives off what comes in, since when each store has been full, and which rules a store has set off."""
     economy = at.town.economy
     short = [pause for store in at.caps if is_out(at.town, store) for pause in _paused(at, store)]
+    parted = {store for store in at.caps if _parted(at, store, any(p.store == store for p in short))}
     tallies = {n: t for n, t in economy.tallies.items() if not n.startswith(FULL)}
     tallies |= {FULL + s: economy.tallies.get(FULL + s, economy.time) for s in sorted(at.full)}
-    return replace(economy, pauses=tuple(short), tallies=tallies, days=latched(economy))
+    return replace(economy, pauses=tuple(short), tallies=tallies, days=latched(economy), parted=frozenset(parted))
+
+
+def _an_hour(at: Instant, store: StoreId) -> int:
+    """What everything that draws on a store takes in an hour at the pace it asks, or the whole store if that is less."""
+    return min(at.caps[store], math.ceil(-sum((x.want for x in at.table.lines if x.store == store and x.want < 0), NONE) * QUANTITY_SCALE))
+
+
+def _parted(at: Instant, store: StoreId, dry: bool) -> bool:
+    """Whether the cards at a store keep to their parts as it moves off empty or off full. They would else start with its first drop
+    and be stopped by the next. What is left in one that nothing here fills any more is used.
+    Whether what fills it happens to stand still is no reason: two stores could then stop and start each other each second."""
+    rate, there, top = at.table.rates.get(store, NONE), amount_in(at.town.economy, store), at.caps[store]
+    if store in at.town.economy.parted and 0 < there < top:
+        return store in at.filled if dry else there >= top - _an_hour(at, store)
+    held = any(abs(x.gets) < abs(x.want) for x in at.table.lines if x.store == store)
+    return held and (there == 0 and dry and rate > 0 or there >= top and rate < 0)
 
 
 def _paused(at: Instant, store: StoreId) -> list[Pause]:
     """They all start again together, at an hour's worth for the pace they ask, or at a full store if that is less."""
     lines = [line for line in at.table.lines if line.store == store and line.want < 0]
     before = any(p.store == store for p in at.town.economy.pauses)
-    again = min(at.caps[store], math.ceil(-sum((line.want for line in lines), NONE) * QUANTITY_SCALE))
+    again = _an_hour(at, store)
     there = amount_in(at.town.economy, store)
     if there >= again or there and not before:
         return []

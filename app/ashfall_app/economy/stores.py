@@ -236,9 +236,13 @@ def open_backings(town: Town) -> tuple[Backing, ...]:
 
 def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapping[StoreId, int]) -> dict[StoreId, Held]:
     behind: dict[StoreId, tuple[Source, StoreId]] = {b.store: (b.source, b.reserve) for b in open_backings(town)}
-    return {store: Held(amount_in(town.economy, store) >= top, amount_in(town.economy, store) == 0,
-                        tuple(card for card, s in wants if s == store), behind.get(store),
-                        town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ())) for store, top in caps.items()}
+    out: dict[StoreId, Held] = {}
+    for store, top in caps.items():
+        there, parted, dry = amount_in(town.economy, store), store in town.economy.parted, is_short(town.economy, store)
+        out[store] = Held(there >= top, there == 0 or parted and dry, there >= top or parted and not dry,
+                          tuple(card for card, s in wants if s == store), behind.get(store),
+                          town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()))
+    return out
 
 
 def first_out(town: Town, store: StoreId) -> tuple[str, ...]:
