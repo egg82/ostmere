@@ -10,6 +10,7 @@ from ..design.effects import CardTarget, Do, Effect, Holder, Measured, On, Per, 
 from ..design.ids import EffectId, PlaceId, StateId
 from ..engine.core.ids import CardId, StoreId
 from .hands.gives import by_card, by_pay
+from .hands.hours import HAND_HOURS, by_awaited, held_daily, owed_once
 from .stages import goes
 
 HOURS = {Per.HOUR: 1, Per.DAY: 24, Per.WEEK: 168, Per.NIGHT: 12}
@@ -59,8 +60,6 @@ NOT_THE_TOWNS: Mapping[str, tuple[str, ...]] = {
 }
 """Rates that read as if they were a town store's, and are of something else: a load, a pool or the reserve, whose two stores
 have no cap rule yet, so that nothing fills them. Each with the item whose it is."""
-AS_THEY_LEAVE = frozenset(EffectId(name) for name in ("ii-7/r_strip_meat", "iv-1/r_clerk_bread", "iv-2/r_cold_bread"))
-"""Rates that stand for `as_they_leave` until the sheets have that field."""
 LATER = frozenset(EffectId(name) for table in (OWED_RATES, NOT_THE_TOWNS) for names in table.values() for name in names)
 """None of these acts."""
 
@@ -97,8 +96,8 @@ class Plan:
 
     @cached_property
     def _flows(self) -> tuple[Effect, ...]:
-        """`times` changes others, and is in `scaling`, but for what it leaves of a store once."""
-        return tuple(e for e in self._brought if e.on in AMOUNTS and (e.op in (Do.ADD, Do.TAKE, Do.SET) or leaves_a_part(e))
+        """`times` changes others, and is in `scaling`."""
+        return tuple(e for e in self._brought if e.on in AMOUNTS and e.op in (Do.ADD, Do.TAKE, Do.SET)
                      and town_stores(e) and not isinstance(e.amount, Measured))
 
     @cached_property
@@ -110,6 +109,21 @@ class Plan:
     @cached_property
     def at_once(self) -> tuple[Effect, ...]:
         return tuple(e for e in self._firing if e.per is Per.ONCE)
+
+    @cached_property
+    def daily(self) -> tuple[Effect, ...]:
+        """Hours held out of every day, the oldest first."""
+        return tuple(e for e in self._brought if held_daily(e))
+
+    @cached_property
+    def owed_once(self) -> tuple[Effect, ...]:
+        passed_on = handed(self.catalogue)
+        return tuple(e for e in self._brought if owed_once(e) and e.id not in passed_on)
+
+    @cached_property
+    def awaiting(self) -> Mapping[EffectId, tuple[Effect, ...]]:
+        """What pays after the hours of a rate, by that rate."""
+        return by_awaited(self._brought)
 
     @cached_property
     def with_card(self) -> Mapping[CardId, tuple[Effect, ...]]:
@@ -197,9 +211,8 @@ def handed(catalogue: Catalogue) -> set[EffectId]:
     return pays | {effect.id for a in answers for case in a.cost for effect in case.value}
 
 
-HAND_HOURS = StoreId("hand_hours")
 NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), StoreId("cart_days")}
-"""What a rate names like a store and is hours owed, or room on a cart. Items E3 and S1 bring those."""
+"""What a rate names like a store and is hours owed, or room on a cart. Claims (hands/claims.py) and item S1 bring those."""
 
 
 def fires(effect: Effect) -> bool:
@@ -212,15 +225,6 @@ def fires(effect: Effect) -> bool:
     if effect.per is Per.EACH:
         return bool(effect.each) and all(isinstance(t, CardTarget) for t in effect.each)
     return effect.per is Per.USED and bool(effect.each) and all(isinstance(t, StoreTarget) for t in effect.each)
-
-
-def leaves_a_part(effect: Effect) -> bool:
-    """Once, what is in the store is this many times what it was."""
-    return effect.on is On.STORE and effect.op is Do.TIMES and effect.per is Per.ONCE and effect.unit is None
-
-
-def goes_with_them(effect: Effect) -> bool:
-    return effect.as_they_leave or effect.id in AS_THEY_LEAVE
 
 
 def starts(effect: Effect) -> bool:

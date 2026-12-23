@@ -26,7 +26,7 @@ class _OfRun:
     def value(self, name: Name) -> Value | frozenset[str]:
         if name[0] is Fact.OPENED:
             return name[1] in self.opened
-        if name[0] is Fact.DROPPED:
+        if name[0] is Fact.DROPPED:   # the reader drops no scenes
             return False
         got = self.run.value(name[0].value, name[1])
         return frozenset(got) if isinstance(got, list) else got

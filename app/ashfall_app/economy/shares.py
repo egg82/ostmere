@@ -24,6 +24,20 @@ class Use:
     makes: Amounts = ()
     worked: bool = False
     """A card. Its amounts are for each hand-hour, and how many of those it has comes from the workers."""
+    spares: bool = False
+    """What it makes is what other needs don't ask for, and nothing that comes in."""
+
+
+@dataclass(frozen=True)
+class Part:
+    """A part of one's day that goes before the shares."""
+
+    source: EffectId
+    of_day: Fraction
+    card: CardId | None = None
+    """The standing card it is worked on. It is then in the first of the worker's plans too."""
+    owed: int | None = None
+    """Its place in Economy.claims, for hours that are worked off."""
 
 
 @dataclass(frozen=True)
@@ -35,6 +49,8 @@ class Worker:
     plans: tuple[Mapping[CardId, Fraction], ...]
     """What they do, as parts of their time. What the cards of one plan can't use goes to the next, and after the last to nothing. What
     a plan leaves of the whole is idle."""
+    claims: tuple[Part, ...] = ()
+    """What goes before all of `plans`, which come to no more than these leave."""
 
     @cached_property
     def whole(self) -> Fraction:
@@ -50,6 +66,8 @@ class Held:
     """It lives off what comes in."""
     eases: bool = False
     """What takes something to fill it makes only what is used."""
+    over: bool = False
+    """It holds more than it has room for, as its cap was lowered. Nothing comes in until that is used."""
     wanted_by: tuple[CardId, ...] = ()
     """Open builds that still want some, which a full store's spare goes to (EN35)."""
     backing: tuple[Source, StoreId] | None = None

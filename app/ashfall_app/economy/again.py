@@ -46,7 +46,7 @@ def turned(town: Town, turn: bool) -> tuple[Economy, tuple[Name, ...]]:
                 new[card.id] = replace(state, due=True)
             elif finished(state, card) and town.facts.holds(card.when):
                 new[card.id] = _again(state)
-    return _written(town.economy, new)
+    return written(town.economy, new)
 
 
 def returned(town: Town) -> tuple[Economy, tuple[Name, ...]]:
@@ -66,7 +66,7 @@ def returned(town: Town) -> tuple[Economy, tuple[Name, ...]]:
                 state = _again(state)
         if state != was:
             new[card.id] = state
-    return _written(town.economy, new)
+    return written(town.economy, new)
 
 
 def taken_over(town: Town) -> tuple[Economy, tuple[Name, ...]]:
@@ -76,13 +76,13 @@ def taken_over(town: Town) -> tuple[Economy, tuple[Name, ...]]:
             old, new = state_of(town.economy, older), state_of(town.economy, card.id)
             if old.trip and not new.trip and not finished(new, card) and town.facts.holds(when):
                 went = replace(old.trip, left_at=town.economy.time, back_at=town.economy.time, settings=set_now(card, town.facts))
-                return _written(town.economy, {
+                return written(town.economy, {
                     older: replace(old, work=None, ends=None, whole_day=False, trip=None, last_trip=old.trip),
                     card.id: replace(new, trip=went)})
     return town.economy, ()
 
 
-def _written(economy: Economy, new: Mapping[CardId, CardState]) -> tuple[Economy, tuple[Name, ...]]:
+def written(economy: Economy, new: Mapping[CardId, CardState]) -> tuple[Economy, tuple[Name, ...]]:
     changed = {card: state for card, state in new.items() if state != state_of(economy, card)}
     names = tuple((fact, str(card)) for card, state in changed.items() for fact in (Fact.STAGE, Fact.DONE, Fact.SENT, Fact.PARTY)
                   if _seen(state) != _seen(state_of(economy, card)))

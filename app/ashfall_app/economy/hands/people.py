@@ -13,8 +13,9 @@ from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId, PlaceId
 from ...engine.core.ids import CardId
 from ..cards import all_day, is_open, state_of
+from .claims import after_claims, parts_of
 from .mixes import Shares, retired, runs, shares_of
-from ..shares import NONE, WHOLE, Worker
+from ..shares import NONE, WHOLE, Part, Worker
 from ..stages import finished, under_way
 from ..stores import Town
 
@@ -157,6 +158,21 @@ class _Folk:
         return (*(self.work_of(crew) if crew else ()), *own, *(() if who == PLAYER else _alike(open_)))
 
 
+    def claims_of(self, who: PersonId) -> tuple[Part, ...]:
+        """Whoever is out, or has the whole day on one stage, has no time for any."""
+        return () if who in self.away or who == PLAYER and all_day(self.town) else self._claims.get(who, ())
+
+    @cached_property
+    def _claims(self) -> Mapping[PersonId, tuple[Part, ...]]:
+        there = tuple(who for who in self.here if who not in self.away)
+        return parts_of(self.town, there, self.named, {card.id for card in self.open})
+
+    def in_order(self, who: PersonId) -> bool:
+        """What they do first is a mix that somebody has set, not equal parts."""
+        crew = self.crew_of.get(who)
+        return runs(self.town, crew if crew and self.work_of(crew) else who).mix is not None
+
+
 def _alike(cards: Iterable[CardId]) -> tuple[Shares, ...]:
     which = tuple(cards)
     return ({card: Fraction(1, len(which)) for card in which},) if which else ()
@@ -165,11 +181,13 @@ def _alike(cards: Iterable[CardId]) -> tuple[Shares, ...]:
 def hands_now(town: Town) -> tuple[Worker, ...]:
     """Everybody who works, those who spend their time alike together."""
     folk = _Folk(town)
-    out: dict[tuple[tuple[tuple[CardId, Fraction], ...], ...], list[tuple[PersonId, Fraction]]] = {}
+    out: dict[tuple[tuple[tuple[tuple[CardId, Fraction], ...], ...], tuple[Part, ...]], list[tuple[PersonId, Fraction]]] = {}
     for who in folk.here:
-        if (able := fit(town, who)) and (plans := folk.day_of(who)):
-            out.setdefault(tuple(tuple(plan.items()) for plan in plans), []).append((who, able))
-    return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans)) for plans, people in out.items())
+        claims = folk.claims_of(who)
+        plans = after_claims(folk.day_of(who), claims, folk.in_order(who)) if claims else folk.day_of(who)
+        if (able := fit(town, who)) and (plans or claims):
+            out.setdefault((tuple(tuple(plan.items()) for plan in plans), claims), []).append((who, able))
+    return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims) for (plans, claims), people in out.items())
 
 
 def room_now(town: Town, workers: tuple[Worker, ...]) -> Mapping[CardId, Fraction]:
