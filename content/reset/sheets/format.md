@@ -203,7 +203,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `every` in a rate's `acts` is for one that comes round at more than a dawn: `"per": "day", "every": 2` acts at every second dawn. Marian's trips are counted from `seen:charcoal_down` whatever is answered later, and she makes them only while she is at the patch, in town or at the post.
 - `days` is for how many days a rate acts from when its `when` first holds, once in the game. Days while the `when` doesn't hold aren't used up.
 - `from` on a rate names the store it comes out of, or what supplies an amount that is `game`. `pool` names the rate that says how much this one can move in all, as on a standing card.
-- A `floor` is the least a store is drawn down to, by costs, cards, rates and the bill. What a scene `takes` goes under it, and so does `r_feast_reserve`. The working on the wolves is a scene.
+- A `floor` is the least a store is drawn down to, by costs, cards, rates and the bill. What a scene `takes` goes under it, and so does a rate with `"past_floor": true`. The working on the wolves is a scene.
 - `in` on a cap says what it is the cap of, when that isn't the town's store: `walk_bag`, `pool` and the rest of its rows in the vocabulary. What such a thing holds is its own, and the store's cap stays as it was.
 - `goes_out` on a store's empty state lists what burns from it, first to stop first: the first list whose `when` holds. `goes_out_with` on a later rate puts it beside the one it names.
 - A rate `for` a count, such as `grown_days`, acts once for each that it stands at. One `for` `short_party` acts only on such a job, once.
