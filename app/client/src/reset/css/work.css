@@ -18,6 +18,9 @@
 .work-card { border-top: 1px solid var(--rule); }
 .work-card:last-child { border-bottom: 1px solid var(--rule); }
 .work-card.marked { box-shadow: inset 3px 0 0 var(--ink-hi); }
+/* the glow (work/glow.ts): drawn inside the row, which runs to the screen's edges on a phone */
+.work-card.glow { position: relative; }
+.work-card.glow::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border: 1px solid var(--ember-hot); border-radius: 2px; }
 .card-title { margin: 0; font: inherit; }
 /* the whole top opens the card, but for a name in it that leads somewhere */
 .card-top { position: relative; min-height: 2.75rem; padding: .5rem 1rem; box-sizing: border-box; line-height: 1.35; }

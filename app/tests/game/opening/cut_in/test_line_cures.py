@@ -11,7 +11,7 @@ from ashfall_app.economy.state import Queued, QueuedRun, QueuedTap, StoreLevel, 
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import Refusal, Send, SetQueue, SetRules, Why
-from ashfall_app.game.api import Done, act, advance, view
+from ashfall_app.game.api import Done, act, advance, view, visit
 from ashfall_app.game.save import Save
 from tests.economy.small import HOUR, line
 from tests.game.opening.cut_in.test_cut_in import FIRST, NAP, SECOND, at_work, has_hands
@@ -107,3 +107,12 @@ def test_a_tap_is_of_a_line_that_stands_first() -> None:
     save = at_work(catalogue)
     for queue in ((), (QueuedTap(SECOND, 1), QueuedRun(BREW))):
         assert act(save, catalogue, NOW, SetQueue(queue, tapped=True), save.actions) == Refusal(Why.BAD_SHAPE)
+
+
+def test_a_page_left_open_and_one_closed_give_the_same_save() -> None:
+    catalogue, end = made(), 6 * HOUR
+    save = cut(catalogue)
+    whole = advance(save, catalogue, end).save.economy
+    for at in (NOW + 1, 3 * HOUR - 1, 3 * HOUR, 3 * HOUR + 1, 5 * HOUR - 1, 5 * HOUR):
+        seen = visit(visit(save, catalogue, at, True).save, catalogue, end, True).save.economy
+        assert (seen.stores, seen.days, seen.orders, seen.cards) == (whole.stores, whole.days, whole.orders, whole.cards)

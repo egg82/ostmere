@@ -1283,6 +1283,11 @@
             ],
             "description": "What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither."
           },
+          "glows": {
+            "description": "The page marks it as the next to tap: at most one card is, and none that was ever done.",
+            "title": "Glows",
+            "type": "boolean"
+          },
           "opens_at": {
             "anyOf": [
               {
@@ -1322,6 +1327,7 @@
           "one_tap",
           "blocked",
           "queue_as",
+          "glows",
           "opens_at"
         ],
         "title": "Card",

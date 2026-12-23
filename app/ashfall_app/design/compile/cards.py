@@ -65,7 +65,7 @@ class Cards:
             tuple((src.when(t["when"]), CardId(t["card"])) for t in r.get("takes_over", ())), r.get("lands") == "light",
             r.get("crosses", False), r.get("street"), r.get("heat") == "full", r.get("at_once", False),
             r.get("at_share", False), src.cases(r["spot"], "spot", src.spot) if "spot" in r else (), r.get("lesson", False),
-            self.left(r), told(r["pays"]), r.get("passes", False))
+            self.left(r), told(r["pays"]), r.get("passes", False), r.get("glows", False))
 
     def timed(self, r: Json) -> None:
         if not r.get("passes"):

@@ -12,6 +12,7 @@ from ...design.saying.sums import NoNumber
 from ...economy.cardlife.parties import why_not
 from ...economy.cards import Wait, asks, goes_now, paces, state_of, waits
 from ...economy.hands.by_share import lent
+from ...economy.hands.glow import glowing
 from ...economy.hands.people import could_work
 from ...economy.limits.floors import floor, spare
 from ...economy.settling.spans import reaches
@@ -37,7 +38,9 @@ def cards(d: Desk) -> tuple[CardView, ...]:
     ready = _ready(d)
     mine = could_work(d.at.town, PLAYER)
     idle = {c for c, s in d.save.economy.cards.items() if under_way(s) and c in mine and not d.at.table.hands.get(c)}
-    return tuple(replace(_card(d, card, ready.get(card.id), card.id in idle), opens_at=_opens_at(d, card, ready)) for card in d.cards)
+    glows = glowing(d.at.town, d.cards)
+    return tuple(replace(_card(d, card, ready.get(card.id), card.id in idle), opens_at=_opens_at(d, card, ready), glows=card.id == glows)
+                 for card in d.cards)
 
 
 def _ready(d: Desk) -> Mapping[CardId, int]:
