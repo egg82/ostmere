@@ -61,6 +61,30 @@ def test_a_row_declared_twice_or_wanted_by_none_is_found(monkeypatch: pytest.Mon
     assert found(monkeypatch, [*ROWS, ROWS[0], spare]) == [f"piece {ROWS[0]['id']} is declared 2 times", "piece spare: no record wants it"]
 
 
+LAST = SHEETS[0].id + "/x"
+SOUND_PLANTS: dict[str, tuple[Record, str]] = {
+    "nothing said": ({"plays": "once"}, "nothing says what plays: missing, a piece, same_as, a stop or a silence"),
+    "missing and the same": ({"sound": "missing: a hen", "plays": "once", "same_as": "i-1/snd_howls"}, "it is a sound of its own and same_as"),
+    "a piece and a stop": ({"piece": first(ROWS, "owned")["id"], "plays": "stop", "ends": ["i-1/snd_howls"]}, "it is a sound of its own and a stop"),
+    "a stop with no ends": ({"plays": "stop"}, "a stop, and no ends"),
+    "ends and no stop": ({"plays": "silence", "ends": ["i-1/snd_howls"]}, "it has ends, and isn't a stop"),
+    "keeps and no silence": ({"plays": "once", "same_as": "i-1/snd_howls", "keeps": ["i-1/snd_glow"]}, "it keeps others, and isn't a silence with nothing of its own"),
+    "the same as itself": ({"plays": "once", "same_as": LAST}, "its same_as is itself"),
+    "a silence that keeps itself": ({"plays": "silence", "keeps": [LAST]}, "its keeps is itself"),
+    "the same as a later one": ({"plays": "once", "same_as": "i-2/snd_fog"}, "its same_as i-2/snd_fog isn't a sound of this sheet or an earlier one"),
+    "keeps what isn't there": ({"plays": "silence", "keeps": ["i-1/no_such"]}, "its keeps i-1/no_such isn't a sound of this sheet or an earlier one"),
+    "ends what isn't there": ({"plays": "stop", "ends": ["i-1/no_such"]}, "its ends i-1/no_such isn't a sound of this sheet or an earlier one"),
+    "the same at second hand": ({"plays": "once", "same_as": "i-1/y"}, "its same_as i-1/y is itself the same as another"),
+}
+
+
+@pytest.mark.parametrize("plant", SOUND_PLANTS)
+def test_a_sound_that_does_not_say_one_way_what_plays_is_found(plant: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    record, says = SOUND_PLANTS[plant]
+    copy_of_first: Record = {"id": "y", "sound": "a hen", "plays": "once", "same_as": "i-1/snd_howls"}
+    assert found(monkeypatch, ROWS, {"screen": [copy_of_first, {"id": "x", "sound": "a hen"} | record]}) == [f"i-1: screen x: {says}"]
+
+
 HAD, GONE = first(ROWS, "owned")["id"], first(ROWS, "missing")["id"]
 RECORD_PLANTS: dict[str, tuple[str, Record, str]] = {
     "no such piece": ("scene", {"art": "a hen", "piece": "no_such"}, "no piece called no_such"),

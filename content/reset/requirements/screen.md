@@ -235,7 +235,7 @@ Serves: issue 949 (the art stays); #30. Carried by: `ui/book/`. Checked by: a lo
 
 ## Sound
 
-**SC62.** Each sound plays for its own condition, in the way its `plays` says: once, as a bed, as music, as a silence that takes the others away, or as a stop that ends a bed. At most two beds play at once, the latest stretch's first.
+**SC62.** Each sound plays for its own condition, in the way its `plays` says: once, as a bed, as music, as a silence that takes the others away except those it `keeps`, or as a stop that ends the beds in its `ends`. A sound with `same_as` plays the earlier sound's recording by its own condition. At most two beds play at once, the latest stretch's first.
 Serves: `ii-5/screen.jsonl`, `snd_dust_room`, `i-2/screen.jsonl`, `music_b7`, `v-6/screen.jsonl`, `snd_hand`. Carried by: `audio/slots.ts`, `audio/bed.ts`, `audio/piece.ts`, `audio/cues.ts`. Checked by: a list of what would play for each beat, with no sound files needed.
 
 **SC63.** A sound that belongs to a place plays only while that place is on screen.
@@ -245,7 +245,7 @@ Serves: `iii-4/screen.jsonl`, `snd_post_quiet`. Carried by: `audio/bed.ts`. Chec
 Serves: `i-4/screen.jsonl`, `snd_crows`, whose count can be heard before anybody says it. Carried by: new, a caption. Checked by: playing I-4 muted and being able to give the count.
 
 **SC65.** One tap mutes everything, and the choice is kept on that device. Nothing plays while the page is hidden. A sound whose file is missing is silent and breaks nothing.
-Serves: every `missing:` sound; `docs/design/sound.md`. Carried by: `audio/mute.ts`, `audio/locator.ts`. Checked by: a run with no sound files at all.
+Serves: every `missing:` sound, and every one with no `asset`; `docs/design/sound.md`. Carried by: `audio/mute.ts`, `audio/locator.ts`. Checked by: a run with no sound files at all.
 **SC74.** The owner picks every sound and piece of music by ear, from candidates screened by machine and put in the listening room.
 Serves: every `sound` in the sheets and the cues in `docs/design/sound.md`; #80, #259. Carried by: the listening room. Checked by: a list of sounds with no pick, which play as silence (SC65).
 

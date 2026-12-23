@@ -6,4 +6,4 @@
 {"id": "snd_dog", "when": "dog_is=here", "sound": "brass feet on frozen ground, keeping pace with the player", "piece": "metal_feet", "why": "The dog, all the while it's here", "plays": "bed"}
 {"id": "snd_rope_road", "when": "seen:rope_laid & !days:rope_laid>=1", "sound": "missing: a great many feet shuffling backwards, and one song", "why": "rope_laid", "plays": "once"}
 {"id": "snd_cage", "when": "seen:B26 & !days:B26>=1", "sound": "a drum running out, and then nothing", "piece": "drum_turning", "why": "B26", "plays": "once"}
-{"id": "snd_still_back", "when": "seen:still_turn & season=still", "sound": "as i-1's fog: everything close and dull, and water dripping", "why": "The Still, all through", "plays": "bed"}
+{"id": "snd_still_back", "when": "seen:still_turn & season=still", "sound": "as i-2's snd_fog: everything close and dull, and water dripping", "why": "The Still, all through", "plays": "bed", "same_as": "i-2/snd_fog"}

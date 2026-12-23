@@ -7,5 +7,5 @@
 {"id": "two_buttons", "when": "seen:tooth_found & days:tooth_found>=1 & !bad_day & !mourning", "lines": ["screen.two_buttons"], "why": "new-3-tooth, the morning after. It doesn't say who"}
 {"id": "snd_burst", "when": "(seen:burst & !days:burst>=1) | (seen:burst_left & !days:burst_left>=1)", "sound": "missing: stone splitting, then fire and water", "why": "burst and burst_left, at their first line", "plays": "once"}
 {"id": "snd_crack_hum", "when": "seen:B32 & !seam", "sound": "a low hum from under the ground", "piece": "ground_hum", "why": "The crack, while it waits", "plays": "bed", "at": "town"}
-{"id": "snd_forge_still", "when": "forge_is=cracked & !stage:forge_again>=2", "sound": "the yard with no hammer in it", "why": "The forge is down", "plays": "silence", "at": "town"}
-{"id": "snd_mourning", "when": "mourning", "sound": "nothing but the wind", "why": "nobody_sat's day", "plays": "silence", "at": "town"}
+{"id": "snd_forge_still", "when": "forge_is=cracked & !stage:forge_again>=2", "sound": "the yard with no hammer in it", "why": "The forge is down", "plays": "stop", "at": "town", "ends": ["iii-2/snd_hammer", "iii-3/snd_two_hammers"]}
+{"id": "snd_mourning", "when": "mourning", "sound": "nothing but the wind", "why": "nobody_sat's day", "plays": "silence", "at": "town", "keeps": ["ii-4/snd_drift"]}

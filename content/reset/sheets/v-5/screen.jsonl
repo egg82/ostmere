@@ -8,7 +8,7 @@
 {"id": "scr_rim_open", "when": "seen:clay_out", "lines": ["screen.v5.rim_top", "screen.v5.rim_bars"], "why": "the Rim screen, S-rim: its top, and under the bars"}
 {"id": "scr_rim_read", "when": "seen:clear_in", "lines": ["screen.v5.rim_bar", "screen.v5.rim_map"], "why": "the Rim screen once the bars have been read: each bar, and the map's line"}
 {"id": "scr_rim_jobs", "when": "jobs_over & seen:clay_out", "lines": ["screen.v5.rim_jobs.post", "screen.v5.rim_jobs.camp", "screen.v5.rim_jobs.watch", "screen.v5.rim_jobs.house"], "why": "the Rim screen, S-rim: more jobs than people"}
-{"id": "snd_dance", "when": "seen:last_dance", "sound": "a fiddle and feet on boards; singers and feet where walter_is!=town", "piece": "fiddle_changed", "why": "last_dance", "plays": "once"}
+{"id": "snd_dance", "when": "seen:last_dance", "sound": "a fiddle and feet on boards; singers and feet where walter_is!=town", "piece": ["fiddle_changed", "town_singing"], "why": "last_dance", "plays": "once"}
 {"id": "snd_string", "when": "string_broke", "sound": "a fiddle string breaking", "piece": "string_break", "why": "last_dance", "plays": "once"}
 {"id": "snd_board", "when": "seen:who_stands", "sound": "a board taken down, and chalk", "piece": "board_and_chalk", "why": "who_stands", "plays": "once"}
 {"id": "snd_gate_early", "when": "seen:walk_out", "sound": "a wooden gate opening, and feet on ash; only the gate where nobody was placed", "piece": "gate_open_feet", "why": "walk_out", "plays": "once"}
