@@ -183,12 +183,39 @@
 {"record": "iii-9/lidded_tub", "day": "tub", "night": "tub", "fit": "best", "wants": null}
 {"record": "iii-9/loaf_end", "day": "thing", "night": "thing", "fit": "best", "wants": null}
 {"record": "iii-9/wasp_scrap", "day": "scrap", "night": "scrap", "fit": "best", "wants": null}
+{"record": "iv-1/bells_steam", "day": "tower_lit", "night": "tower", "fit": "near", "wants": "steam up the towers' sides and two bells in an open wall"}
+{"record": "iv-1/dead_fountains", "day": "dry", "night": "dry", "fit": "near", "wants": "six dry basins in three pairs"}
+{"record": "iv-1/ledge_cat", "day": "thin", "night": "thin", "fit": "best", "wants": null}
+{"record": "iv-1/two_desks", "day": "desk", "night": "desk", "fit": "near", "wants": "two desks against the side walls and the window with nails between them"}
+{"record": "iv-1/blank_piles", "day": "desk", "night": "desk", "fit": "near", "wants": "a pile of blank paper on each side of the desk"}
+{"record": "iv-1/paper_nest", "day": [{"when": "wasps_late", "state": "over_doorway"}, {"when": "always", "state": "cart_size"}], "night": [{"when": "wasps_late", "state": "over_doorway"}, {"when": "always", "state": "cart_size"}], "fit": "near", "wants": "the lines of writing round the nest"}
 {"record": "iv-1/wooden_boat", "day": "boat", "night": "boat", "fit": "best", "wants": null}
+{"record": "iv-1/stamped_table", "day": "stamped", "night": "stamped", "fit": "near", "wants": "two stamp marks, scrubbed pale"}
+{"record": "iv-1/warm_cobbles", "day": "offices", "night": "offices", "fit": "near", "wants": "wet steaming cobbles, eleven windows, frost on the roofs, and the windows without lamps at night"}
+{"record": "iv-1/archive_door_shut", "day": "stone_carved", "night": "stone_carved", "fit": "near", "wants": "the door half open with shelves of files behind it"}
+{"record": "iv-1/archive_door_cut", "day": "stone_shut", "night": "stone_shut", "fit": "near", "wants": "a square hole where the stone was"}
+{"record": "iv-1/street_figure", "day": "down_stand", "night": "down_stand", "fit": "near", "wants": "the air shaking round the figure"}
 {"record": "iv-1/mouth_steps", "day": "flight", "night": "flight", "fit": "near", "wants": "packs on the steps, and the lamp at night"}
+{"record": "iv-1/stone_by_gate", "day": "carved", "night": "carved", "fit": "near", "wants": "the papers tied in red tape on top of the stone"}
 {"record": "iv-2/big_lens", "day": "lens", "night": "lens", "fit": "best", "wants": null}
+{"record": "iv-2/gatehouse", "day": "gatehouse", "night": "gatehouse", "fit": "best", "wants": null}
+{"record": "iv-2/iron_door", "day": "black", "night": "black", "fit": "near", "wants": "a thin line of light under the door at night"}
+{"record": "iv-2/paper_counter", "day": "counter", "night": "counter", "fit": "near", "wants": "a turnip on the sill"}
 {"record": "iv-2/door_tray_prop", "day": "tray", "night": "tray", "fit": "best", "wants": null}
+{"record": "iv-2/case_heaps", "day": "heap", "night": "heap", "fit": "near", "wants": "two heaps with a clean sheet between them, one going when read, and a lamp over them"}
 {"record": "iv-2/anchor_lid", "day": "lid", "night": "lid", "fit": "near", "wants": "paper slips round the lid"}
+{"record": "iv-2/daybook_table", "day": "shut", "night": "shut", "fit": "near", "wants": "a lamp over the book at night"}
 {"record": "iv-2/dead_book", "day": "book", "night": "book", "fit": "near", "wants": "the pen beside the book, and the book shut"}
+{"record": "iv-3/fount_heron", "day": "heron", "night": "heron", "fit": "near", "wants": "the basin dry, and a faint warmth over it at night"}
+{"record": "iv-3/fount_ewer", "day": "ewer", "night": "ewer", "fit": "near", "wants": "the basin dry, and a faint warmth over it at night"}
+{"record": "iv-3/fount_fish", "day": "dry", "night": "dry", "fit": "near", "wants": "a stone fish in the basin, and a faint warmth over it at night"}
+{"record": "iv-3/fount_boy", "day": "boy_dry", "night": "boy_dry", "fit": "near", "wants": "a faint warmth over it at night"}
+{"record": "iv-3/fount_cold_one", "day": "dry", "night": "dry", "fit": "near", "wants": "a plain stone white with frost, its basin spilling into the next"}
+{"record": "iv-3/fount_cold_two", "day": "dry", "night": "dry", "fit": "near", "wants": "a plain stone white with frost, its basin spilling into the next"}
+{"record": "iv-3/heron_split", "day": "heron_halves", "night": "heron_halves", "fit": "best", "wants": null}
+{"record": "iv-3/heron_spout", "day": "full", "night": "full", "fit": "near", "wants": "a spout running from the basin under a skin of ice"}
+{"record": "iv-3/ward_stone_heron", "day": "heron_side", "night": "heron_side", "fit": "near", "wants": "a small cat cut on the underneath"}
+{"record": "iv-3/registry_presses", "day": [{"when": "ward_is=broken", "state": "burned"}, {"when": "always", "state": "rows"}], "night": [{"when": "ward_is=broken", "state": "burned"}, {"when": "always", "state": "rows"}], "fit": "near", "wants": "frost on the handles, and only the nearest shelves burned through"}
 {"record": "iv-5/old_oil_shed", "day": "jar", "night": "jar", "fit": "near", "wants": "a row of jars, as many as there are"}
 {"record": "iv-6/deep_stacks_cold", "day": "robe", "night": "robe", "fit": "near", "wants": "the fallen clerks and the four bare shelves"}
 {"record": "iv-6/water_door_wedged", "day": "wedge", "night": "wedge", "fit": "near", "wants": "the shut door over the wedge"}
