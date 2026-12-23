@@ -1,0 +1,40 @@
+[cairns]
+_big = "1 | sub 4 5 10 7"
+seat = ["open", "rect 18 3 stone3 | at 10 29", "rect 18 1 stone1 | at 10 32"]
+_blanket = "2 | sub 1 5 14 19 | ramp linen | mul 0.8 0.8 0.78"
+blanket = ["open", "_blanket | size 22 25 | at 8 15", "1 | sub 4 5 10 7 | ramp stone | each 4,11 24,11"]
+blanket_heap_1 = ["blanket", "1 | sub 4 5 10 7 | ramp stone | at 29 36"]
+blanket_heap_2 = ["blanket_heap_1", "1 | sub 4 5 10 7 | ramp stone | at 37 37"]
+blanket_heap_3 = ["blanket_heap_2", "1 | sub 4 5 10 7 | ramp stone | at 33 32"]
+
+[broken_shell]
+_marks = ["line 0 0 4 6 ink", "line 8 0 8 6 ink", "line 12 0 16 6 ink", "line 16 0 12 6 ink", "ring 6 7 ink | at 20 0", "line 30 0 30 6 ink", "line 30 3 34 0 ink", "rect 5 1 ink | each 38,0 38,3 38,6"]
+_marks_2 = ["rect 5 1 ink | each 0,0 0,6", "line 2 0 2 6 ink", "line 9 0 9 6 ink", "line 9 6 13 6 ink", "line 17 6 19 0 ink", "line 19 0 21 6 ink", "line 25 0 25 6 ink", "line 25 0 29 3 ink", "line 29 3 25 6 ink", "ring 6 7 ink | at 34 0"]
+broken = ["_wall", "rect 44 11 stone2 | fade 0.8 | at 32 20", "rect 47 11 stone2 | fade 0.8 | each 76,20 51,32", "rect 44 1 stone0 | fade 0.6 | at 32 31", "rect 47 1 stone0 | fade 0.6 | each 76,31 51,43", "_marks | at 32 22", "_marks_2 | at 80 22", "_marks | flip | at 53 34", "_bank | at 0 28"]
+_heap = "3 | drop green | ramp stone | mul 1.15 1.15 1.15"
+_one = "_heap | sub 4 5 10 7"
+_pile = "_heap | sub 100 2 24 14"
+way_in_1 = ["broken", "oval 34 12 ash0 | at 58 68", "oval 26 7 stone0 | at 62 71", "_one | each 50,71 92,71"]
+_hole = ["oval 26 20 ink", "rect 26 18 ink | at 0 10"]
+way_in_2 = ["broken", "_hole | at 62 50", "_one | each 53,56 53,63 87,56 87,63 58,47 66,44 75,44 83,48", "_pile | at 34 65", "_one | each 90,71 98,72"]
+_floor = ["rect 26 3 earth2 | at 2 39", "rect 22 3 earth1 | at 4 36", "rect 18 3 earth0 | at 6 33"]
+way_in_3 = ["broken", "rect 30 42 ink | at 60 36", "_floor | at 60 36", "rect 4 42 wood | each 58,36 88,36", "rect 1 42 wooddark | each 61,36 91,36", "rect 38 5 wood | at 56 33", "rect 38 1 woodlight | at 56 33", "rect 38 1 wooddark | at 56 37", "_pile | each 30,65 38,59 94,65", "_one | each 116,71 23,72"]
+
+[round_hearth]
+stage_1 = ["oval 72 30 mud1 | at -4 -1", "oval 66 25 ink | at -1 1", "_ring_1"]
+stage_2 = "_ring_2"
+stage_3 = "_ring_3"
+stage_4 = "_ring_4"
+stage_5 = "_ring_5"
+_flame = "2 | trim"
+_lip = "_ring_5 | sub 0 11 64 53 | clear 0 0 64 1"
+_mask = "oval 60 18 ember0 | at 2 2"
+half = ["_ring_5", "_mask", "_flame | each 12,-1 25,2 38,0", "_ring_5 | sub 14 20 36 40 | at 14 20"]
+alight = ["_ring_5", "oval 60 18 ember1 | at 2 2", "_flame | each 15,-6 26,-8 37,-6 8,-1 20,0 32,0 44,-1", "_ring_5 | sub 8 20 48 40 | at 8 20"]
+
+[flat_stone]
+stone = "1"
+
+[polished_ice]
+_ice = "1 | halve | sub 80 0 16 7 | ramp ice"
+strip = ["_ice | row 8 16 | clear 0 0 2 1 | clear 126 0 2 1 | clear 0 6 3 1 | clear 125 6 3 1", "rect 124 5 ice2 | fade 0.6 | at 2 1", "rect 122 1 ice1 | at 3 6", "rect 52 1 white | each 8,2 70,2", "rect 18 1 frost | each 36,3 100,3"]

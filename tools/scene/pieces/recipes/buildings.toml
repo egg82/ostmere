@@ -38,7 +38,8 @@ bench = ["rect 50 4 wood", "rect 50 1 woodlight", "rect 50 1 bark | at 0 4", "re
 bench_tilted = "bench | slope 2"
 hearth = "_hearth"
 pegs = ["rect 60 1 wooddark", "rect 1 2 woodlight | row 6 11 | at 2 0", "pegged_pelts._hide | row 2 22 | at 4 3", "pegged_pelts._hide | ramp bear | at 45 3"]
-hall = ["_boards | at 0 26", "_wall", "hearth | at 59 12", "pegs | sub 0 0 50 18 | at 5 5", "pegs | flip | sub 0 0 50 18 | at 105 5", "bench | row 2 51 | at 29 54", "table | at 32 60", "bench | row 2 51 | at 29 96"]
+_pegs = ["rect 50 1 wooddark", "rect 1 2 woodlight | row 5 11 | at 2 0", "pegged_pelts._hide | at 4 3", "pegged_pelts._hide | ramp bear | at 28 3"]
+hall = ["_boards | at 0 26", "_wall", "hearth | at 59 12", "_pegs | each 5,5 106,5", "bench | row 2 51 | at 29 54", "table | at 32 60", "bench | row 2 51 | at 29 96"]
 
 [stake_rings]
 _stake = "1 | sub 2 0 4 12"
@@ -73,3 +74,52 @@ barred = ["_plain", "rect 30 4 wood | at -1 12", "rect 30 1 woodlight | at -1 12
 warded = ["1", "line 0 31 27 31 ink"]
 burned = ["rect 24 26 ink | at 2 2", "1 | ramp char | clear 9 4 5 17 | clear 18 13 5 13 | speck stonedark 0.05"]
 half_rebuilt = "2 | sub 13 10 26 16"
+
+[small_huts]
+_roof = "1 | sub 0 0 92 54 | clear 0 0 8 24 | clear 85 0 7 24 | clear 0 47 92 7"
+_right = "1 | sub 38 55 31 29"
+_door = "1 | sub 21 55 18 29"
+_left = "_right | flip"
+_straw = "_roof | sub 0 0 92 47"
+_wide = ["_left | sub 0 0 24 29", "_door | at 24 0", "_right | sub 7 0 24 29 | at 42 0"]
+larger = ["_wide | at 7 27", "_straw | size 80 36"]
+fresh = ["_wide | at 7 27", "_straw | size 80 36 | mul 1.12 1.1 0.95"]
+lane = ["_wide | sub 3 0 60 29 | at 5 25", "_straw | size 70 33"]
+_long_wall = ["_left", "_right | sub 0 0 16 27 | row 2 16 | at 31 0", "_door | at 63 0", "_right | sub 0 0 16 27 | row 4 16 | at 81 0", "_right | at 145 0"]
+_long_roof = ["_straw | sub 0 0 45 47", "_straw | sub 36 0 20 47 | row 5 20 | at 45 0", "_straw | sub 47 0 45 47 | at 143 0"]
+long = ["_long_wall | at 6 45", "_long_roof"]
+long_cut = ["rect 172 26 wood0 | at 8 22", "rect 172 1 wood1 | grid 1 5 1 5 | at 8 24", "_long_wall | sub 0 0 176 16 | at 6 8", "_long_wall | sub 0 14 176 15 | at 6 45"]
+
+[reeds_and_frame]
+_stack = "1 | swap any dead"
+bundle = ["_stack | turn", "rect 2 20 cord0 | at 11 3", "rect 1 20 cord2 | at 11 3"]
+bundles = ["bundle | each 0,0 22,2 10,12"]
+_wall = "2 | sub 0 64 126 32 | clear 30 0 33 32"
+_plain = "2 | sub 0 64 30 28"
+_pole = "steep_roofs._pole"
+frame = ["_pole | each 2,-36 60,-52 118,-36", "line 5 -34 63 -50 wood", "line 5 -33 63 -49 wooddark", "line 63 -50 121 -34 wood", "line 63 -49 121 -33 wooddark", "_plain | sub 4 0 26 28 | each 28,0 40,0", "_wall"]
+
+[cage_and_drum]
+cage = "1 | sub 11 0 43 76"
+_mine = "2 | swap yellow+blue wood"
+post = "_mine | sub 0 0 6 56"
+beam = "_mine | sub 4 16 34 6"
+frame = "_mine | sub 0 0 63 56 | clear 20 22 8 26"
+shaft = ["rect 52 30 ink | at 6 26", "rect 52 6 earth0 | at 6 26", "frame", "line 32 4 32 40 cord"]
+drum = ["rect 4 20 bark | each 0,3 38,3", "rect 1 20 wood | each 0,3 38,3", "rect 38 10 wood1 | at 2 2", "rect 38 7 wood2 | at 2 2", "rect 38 2 wood3 | at 2 3", "rect 2 12 cord1 | row 8 2 | at 13 1", "rect 1 10 cord3 | row 8 2 | at 13 1", "rect 1 12 cord0 | each 12,1 29,1", "rect 6 2 stonedark | at 42 6", "rect 2 7 stonedark | at 46 6"]
+
+[timber_house]
+_wall = "steep_roofs._wall"
+footing = ["_wall | sub 0 0 103 8 | at 0 22", "steep_roofs._pole | sub 0 0 6 14 | each 0,16 49,16 97,16"]
+half_walls = ["_wall | sub 0 0 44 16 | at 0 14", "_wall | sub 0 0 38 16 | at 65 14", "steep_roofs._pole | sub 0 38 6 30 | each 0,0 97,0 40,0 63,0"]
+walls = "steep_roofs._house"
+whole = ["steep_roofs._house", "steep_roofs._thatched"]
+
+[gallery_board]
+_board = "1"
+across = ["cage_and_drum.frame", "_board | sub 0 0 30 12 | row 2 30 | at 2 34"]
+
+[daubed_post]
+_daub = "stake_rings.wall_3 | ramp ash"
+walls = ["_daub", "_daub | speck ash2 1.0 | fade 0.72 | clear 0 0 100 3", "rect 92 1 ash1 | at 0 35"]
+whole = ["walls | sub 2 8 72 30 | at 8 44", "stake_rings.store | sub 35 45 18 29 | at 35 45", "stake_rings.roof | sub 0 0 88 49"]

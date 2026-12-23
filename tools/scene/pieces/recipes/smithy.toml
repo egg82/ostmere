@@ -1,0 +1,44 @@
+[forge]
+_stone = ["rect 36 14 stone0 | at 2 1", "rect 40 9 stone0 | at 0 4", "rect 34 11 stone2 | at 3 2", "rect 38 6 stone2 | at 1 5", "rect 29 2 stone3 | at 6 2", "rect 4 2 stone3 | at 2 5", "rect 36 2 stone1 | at 2 11", "line 24 4 29 8 stone1", "line 29 8 27 11 stone1", "line 8 9 13 6 stone1", "rect 2 1 stone3 | each 16,7 32,8 9,5"]
+stone_cold = "_stone"
+stone_hot = "_stone | ramp hot"
+_pleats = ["rect 4 8 hide0 | at 11 9", "rect 3 6 hide2 | at 11 10", "rect 5 12 hide0 | at 15 7", "rect 3 10 hide2 | at 15 8", "rect 5 15 hide0 | at 20 5", "rect 3 13 hide2 | at 20 6", "rect 5 18 hide0 | at 25 4", "rect 3 16 hide2 | at 25 5", "rect 1 5 hide3 | at 12 10", "rect 1 8 hide3 | at 16 9", "rect 1 10 hide3 | at 21 7", "rect 1 13 hide3 | at 26 6"]
+_blower = ["_pleats", "rect 24 3 wood2 | slope -6 | at 9 2", "rect 24 1 wood3 | slope -6 | at 9 2", "rect 24 3 wood1 | slope 6 | at 9 15", "rect 24 1 wood2 | slope 6 | at 9 15", "rect 3 7 iron1 | at 8 9", "rect 9 3 iron1 | at 0 11", "rect 9 1 iron3 | at 0 11"]
+_pole = "2 | sub 1 0 6 48"
+bellows = ["_pole | each 7,-22 32,-22", "line 12 -16 12 9 cord", "line 30 -16 30 3 cord", "_blower", "rect 34 3 wood1 | at 5 -20", "rect 34 1 wood2 | at 5 -20", "_pole | each 1,-17 38,-17"]
+bellows_old = "bellows | ramp greywood"
+_bay = "3 | ramp stone | sub 0 0 24 10"
+_course = ["_bay | row 2 24", "rect 48 1 stone3"]
+_mouth = ["oval 18 16 ink", "rect 18 11 ink | at 0 8"]
+stage_1 = "_course"
+stage_2 = ["_course | each 0,10 0,0", "_mouth | sub 0 0 18 15 | at 15 5"]
+stage_3 = ["_course | each 0,20 0,10 0,0", "_mouth | at 15 11"]
+_fire = ["5 | drop red+purple | ramp stone", "4 | at 15 14"]
+beside = ["stage_3", "_fire | at 54 -8"]
+wide = ["stage_3 | sub 0 0 36 30", "stage_3 | sub 9 0 39 30 | at 36 0", "4 | at 16 14", "4 | at 43 14"]
+_stones = "6 | ramp stone"
+_anvil = "1 | trim | ramp iron"
+fallen = ["_course | sub 0 0 30 10 | at 0 8", "_course | sub 0 0 17 10 | at 0 -1", "_stones | sub 0 0 63 16 | each 14,12 24,18 4,22", "_anvil | at 62 4"]
+deep = ["oval 60 34 stone0", "oval 54 29 ink | at 3 2", "rect 18 4 stone1 | at 21 2", "rect 16 4 stone0 | at 22 6", "rect 14 3 stone0 | at 23 10", "rect 18 1 stone3 | at 21 2", "rect 16 1 stone2 | at 22 6", "rect 14 1 stone1 | at 23 10", "4 | at 22 13", "_stones | sub 0 5 14 9 | each -6,8 -5,18 4,27 16,32 30,32 44,27 53,18 53,8 44,-1 4,-1"]
+
+[anvils]
+anvil = "1 | sub 3 3 29 16 | trim | ramp iron"
+broken = ["2 | sub 0 0 12 16 | size 18 18 | at 0 11", "anvil | sub 8 0 18 15 | at 0 0"]
+
+[iron_pins]
+pins = "1 | sub 17 0 28 15 | trim"
+head = "2 | sub 7 0 9 9 | ramp iron"
+
+[iron_bars]
+_bars = "1 | trim | ramp iron"
+bars = "_bars"
+_hot = "1 | trim | ramp hot"
+glowing = ["_hot"]
+half_glowing = ["_bars", "_hot | sub 0 0 48 6"]
+collar = { a = "iron1", b = "iron3", rows = ".bb. b..a b..a .aa." }
+
+[small_furnace]
+furnace = "1 | clear 0 0 5 3 | clear 15 0 9 3"
+
+[iron_seal]
+seal = ["1 | ramp iron", "rect 1 5 iron0 | each 7,6", "rect 5 1 iron0 | each 5,8", "rect 1 1 iron0 | each 5,6 9,10"]

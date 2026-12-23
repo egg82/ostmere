@@ -1,0 +1,83 @@
+[warm_street]
+_stone = "1 | sub 0 4 15 24"
+_low = ["_stone | row 10 15", "_stone | sub 0 0 15 16 | row 10 15 | at 0 24"]
+_timber = "2 | sub 0 1 14 18 | row 11 14 | sub 0 0 150 18"
+_eave = ["rect 150 3 wooddark", "rect 150 1 wood"]
+_roof = ["3 | row 5 32 | sub 0 0 150 36", "_eave | at 0 35"]
+_road = "4 | mul 0.62 0.64 0.68 | row 5 32 | sub 0 0 150 16"
+_road_cold = ["_road", "_road | speck frost 0.12 3"]
+_c1 = "5 | sub 104 0 26 36 | swap blue iron"
+_c2 = "5 | sub 26 0 26 36 | swap blue iron"
+_c3 = "5 | sub 260 0 26 36 | swap red iron"
+_c4 = "6 | sub 26 0 26 36 | swap yellow iron"
+_up = ["_c1 | sub 0 0 26 29", "_c2 | sub 0 0 26 29 | at 50 0", "_c3 | sub 0 0 26 29 | at 100 0"]
+_down = ["_c1 | sub 0 18 26 11 | at 0 18", "_c1 | sub 0 0 26 19 | at 0 5", "_c2 | sub 0 18 26 11 | at 50 18", "_c2 | sub 0 0 26 19 | at 50 5", "_c3 | sub 0 18 26 11 | at 100 18", "_c3 | sub 0 0 26 19 | at 100 5"]
+_hole = ["rect 38 30 wooddark", "rect 34 26 ink | at 2 2"]
+_desk = ["rect 34 7 wood", "rect 34 1 woodlight", "rect 34 1 wooddark | at 0 6", "rect 9 2 pale | at 13 0"]
+_bars = ["rect 38 2 wood", "rect 38 2 woodlight | at 0 28", "rect 2 30 wood | each 0,0 36,0"]
+_front = ["_low | at 0 38", "_roof"]
+_holes = "_hole | row 3 50 | at 6 42"
+_desks = ["_desk | row 3 50 | at 8 63", "_bars | row 3 50 | at 6 42"]
+offices = ["_road | at 0 78", "_front", "_holes", "_down | sub 0 0 126 24 | at 12 40", "_desks"]
+offices_looking = ["_road | at 0 78", "_front", "_holes", "_up | sub 0 0 126 24 | at 12 40", "_desks"]
+_pane = "8 | sub 1 2 6 12 | row 6 6"
+_roof_lit = ["_roof", "rect 40 16 wooddark | at 55 9", "_pane | at 57 11"]
+_roof_cold = ["_roof", "rect 40 16 wooddark | at 55 9", "_pane | ramp ice | mul 0.8 0.85 0.95 | speck frost 0.2 | at 57 11"]
+_open = ["rect 150 40 ink", "rect 150 12 earth1 | at 0 28", "rect 5 40 wood | each 0,0 48,0 97,0 145,0", "rect 1 40 wooddark | each 4,0 52,0 101,0 149,0"]
+_wheel = ["oval 13 13 stone0", "oval 11 11 stone2 | at 1 1", "oval 7 7 stone1 | at 3 3", "rect 3 3 wooddark | at 5 5", "rect 2 9 wood | each -1,6 12,6", "rect 16 1 wooddark | at -1 14"]
+_wheels = "_wheel | row 3 48 | at 29 20"
+_sparks = "rect 1 1 flame | each 0,2 2,0 3,3 5,1 1,5 4,-2"
+_seat = "7"
+_sit = ["_c1 | sub 0 0 26 24", "_c1 | sub 0 30 26 4 | at 0 24"]
+_sit_2 = ["_c2 | sub 0 0 26 24", "_c2 | sub 0 30 26 4 | at 0 24"]
+_sit_3 = ["_c3 | sub 0 0 26 24", "_c3 | sub 0 30 26 4 | at 0 24"]
+_sit_4 = ["_c4 | sub 0 0 26 24", "_c4 | sub 0 30 26 4 | at 0 24"]
+_side_1 = "5 | sub 104 72 26 36 | swap blue iron"
+_side_2 = "5 | sub 26 72 26 36 | swap blue iron"
+_side_3 = "5 | sub 260 72 26 36 | swap red iron"
+_bend = ["_side_1 | sub 0 18 26 16 | at 0 18", "_side_1 | sub 0 0 26 19 | at 2 4", "_side_2 | sub 0 18 26 16 | at 48 18", "_side_2 | sub 0 0 26 19 | at 50 4", "_side_3 | sub 0 18 26 16 | at 96 18", "_side_3 | sub 0 0 26 19 | at 98 4"]
+_idle = ["_seat | row 3 48 | at 6 20", "_sit", "_sit_2 | at 48 0", "_sit_3 | at 96 0"]
+workshop = ["_road | at 0 78", "_open | at 0 38", "_roof_lit", "_bend | at 6 44", "_wheels | at 0 42", "_sparks | row 3 48 | at 39 57"]
+workshop_idle = ["_road | at 0 78", "_open | at 0 38", "_roof_lit", "_wheels | at 0 42", "_idle | at 6 48"]
+workshop_cold = ["_road_cold | at 0 78", "_open | at 0 38", "_roof_cold", "_wheels | at 0 42", "rect 1 1 frost | each 12,70 30,66 66,72 88,69 110,71 131,67"]
+_shutter = ["rect 6 14 wood", "rect 6 1 woodlight", "rect 6 1 wooddark | each 0,4 0,9 0,13"]
+_window = ["rect 18 14 wooddark", "rect 14 11 ink | at 2 2", "_shutter | each -6,0 18,0"]
+_quay = ["9 | row 5 32 | sub 0 0 150 14 | mul 0.6 0.72 0.72 | at 0 10", "_road | sub 0 0 150 10", "rect 150 2 stone0 | at 0 9"]
+_stores = ["_stone | row 10 15 | at 0 54", "_stone | sub 0 0 15 16 | row 10 15 | at 0 78", "_timber | at 0 38", "rect 150 1 wooddark | at 0 55", "_roof", "_window | row 3 50 | at 16 40", "rect 30 34 wooddark | row 3 50 | at 10 60", "rect 26 32 ink | row 3 50 | at 12 62"]
+_slate = ["rect 8 6 stone0", "rect 6 4 stone1 | at 1 1", "rect 3 1 white | at 2 2"]
+_tally = ["_seat | row 3 50 | at 6 20", "_sit_4", "_sit_2 | at 50 0", "_sit | at 100 0"]
+stores = ["_quay | at 0 94", "_stores", "_tally | at 12 66", "_slate | row 3 50 | at 21 87"]
+stores_idle = ["_quay | at 0 94", "_stores", "_tally | at 12 66", "_slate | each 38,96 88,97 132,96"]
+_ruin = "10 | sub 50 0 158 32 | swap yellow blackiron | mul 0.42 0.42 0.45"
+_steps = ["rect 30 14 stone0", "rect 26 12 ink | at 2 2", "rect 26 2 stone2 | at 2 2", "rect 22 2 stone1 | at 4 5", "rect 18 2 stone0 | at 6 8"]
+stores_burned = ["_quay | at 0 32", "_road | speck frost 0.1 4 | sub 0 0 150 9 | at 0 32", "_ruin | sub 0 0 150 32", "_steps | at 54 26"]
+
+[shut_road_lamps]
+unlit = ["1", "1 | sub 5 7 4 4 | ramp blackiron | at 5 7"]
+shuttered = ["unlit", "rect 3 5 iron1 | each 4,6 7,6", "rect 1 5 iron0 | each 3,6 7,6 10,6"]
+shut_in = ["shuttered", "rect 1 1 white | at 7 8"]
+
+[low_lamp_house]
+_night = "stone_house.small_lit | mul 0.42 0.48 0.66"
+night = ["_night", "rect 10 10 ember0 | at 9 67", "rect 4 4 flame | each 9,73 14,73", "rect 2 2 glow | at 11 75", "rect 1 10 ink | at 13 67", "rect 10 1 ink | at 9 71"]
+
+[far_unpaid]
+_night = "1 | mul 0.42 0.44 0.52"
+walk_1 = "_night | sub 0 144 48 48 | halve"
+walk_2 = "_night | sub 48 144 48 48 | halve"
+walk_3 = "_night | sub 96 144 48 48 | halve"
+
+[map_road_lights]
+_point = ["rect 3 1 flame | at 0 1", "rect 1 3 flame | at 1 0", "rect 1 1 glow | at 1 1"]
+point = "_point | fade 0.5"
+road = "_point | each 0,14 9,11 18,10 27,12 36,13 45,10 54,6 63,3 72,2 | fade 0.5"
+stopped = ["ring 9 9 flame | fade 0.5", "_point | at 3 3"]
+
+[chip_town]
+_town = "1 | halve | ramp stone"
+_a = "_town | sub 0 0 16 16"
+_b = "_town | sub 16 0 16 16"
+_c = "_town | sub 32 16 16 16"
+_chips = "rect 2 1 stone2 | each 3,34 20,16 40,35 52,20 14,30"
+_wool = ["line 0 18 14 21 blue2", "line 14 21 30 19 blue2", "line 30 19 44 23 blue2", "line 44 23 62 21 blue2", "line 0 19 14 22 blue1", "line 14 22 30 20 blue1", "line 30 20 44 24 blue1", "line 44 24 62 22 blue1"]
+town = ["_wool", "_chips", "_a | each 4,2 38,3", "_b | each 20,0 2,24", "_c | each 24,25 45,27"]
