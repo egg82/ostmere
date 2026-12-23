@@ -1,20 +1,22 @@
 """A made-up town, a few records each, written as the sheets write them and compiled by the sheets' own step. Nothing here is
 from the story: ids are invented."""
-from collections.abc import Collection
+from collections.abc import Collection, Mapping
 from dataclasses import replace
 from typing import Any
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.page import KINDS, Pages
 from ashfall_app.design.compile.source import Json, Source
-from ashfall_app.design.conditions import Fact, Name, Value
+from ashfall_app.design.conditions import ALWAYS, Case, Fact, Name, Value
 from ashfall_app.design.effect_sheets import by_kind, known
 from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.ids import PersonId, PlaceId
 from ashfall_app.design.targets import Targets
+from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.drawn import Light, Picture
 from ashfall_app.game.town import picture
-from tests.economy.small import small
+from ashfall_app.game.town.now import Now
+from tests.economy.small import card, small
 from tests.economy.towns import facts_of
 
 STRETCHES = ("i-1", "i-2", "i-3")
@@ -44,14 +46,15 @@ def one(name: str, size: str = "960 x 832; the views below are its top left corn
 
 
 def town(people: Rows = [], spots: list[Json] = [], scene: Rows = [], pages: list[Json] | None = None,
-         poses: list[Json] | None = None, states: list[str] = [], pictures: list[Json] | None = None) -> Catalogue:
+         poses: list[Json] | None = None, states: list[str] = [], pictures: list[Json] | None = None, jobs: Mapping[str, str | None] = {}) -> Catalogue:
     """The catalogue: everybody's `stands` is shown by the state `standing`, unless `poses` says otherwise. A pose's row is
-    the piece's where the record has one."""
+    the piece's where the record has one. `jobs` are cards, oldest first, each with its spot."""
     if poses is None:
         poses = [{"person": r.get("piece") or r["person"], "pose": s["pose"], "state": f"is {s['pose']}", "fit": "best", "wants": None}
                  for _, r in people for s in (r["day"], r["night"]) if s]
     pages = pages if pages is not None else [{"place": "town", "name": "Town", "opens": "always", "picture": "town"}]
     rows: dict[str, Rows] = {kind: [] for kind in KINDS}
+    rows |= {"play": [("i-1", {"id": name}) for name in jobs]}
     rows |= {
         "stretch": [(s, {"id": s, "opens": "always", "ends": "always"}) for s in STRETCHES],
         "states": [("i-1", {"id": s, "kind": "choice", "values": [], "about": ""}) for s in states],
@@ -63,7 +66,8 @@ def town(people: Rows = [], spots: list[Json] = [], scene: Rows = [], pages: lis
     book = Pages(source)
     screens, roster = book.all(), book.roster()
     assert not source.problems, source.problems
-    return replace(small(), screens=screens, people=roster)
+    cards = {CardId(n): replace(card(n), spot=(Case(ALWAYS, at),) if at else ()) for n, at in jobs.items()}
+    return replace(small(), screens=screens, people=roster, cards=cards)
 
 
 def facts(made: Catalogue, **state: Value) -> KeptFacts:
@@ -74,8 +78,10 @@ def facts(made: Catalogue, **state: Value) -> KeptFacts:
     return facts_of(made, known_)
 
 
-def look(made: Catalogue, *, light: Light = Light.DAY, page: str = "town", scene: Collection[str] = (), **state: Value) -> Picture | None:
-    return picture(made, facts(made, **state), PlaceId(page), light, tuple(PersonId(p) for p in scene))
+def look(made: Catalogue, *, light: Light = Light.DAY, page: str = "town", scene: Collection[str] = (),
+         running: Collection[str] = (), now: Now = Now(), **state: Value) -> Picture | None:
+    now = replace(now, scene=tuple(PersonId(p) for p in scene), running=tuple(CardId(c) for c in running))
+    return picture(made, facts(made, **state), PlaceId(page), light, now)
 
 
 def where(made: Catalogue, **more: Any) -> dict[str, tuple[int, int]]:

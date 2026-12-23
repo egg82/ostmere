@@ -11,10 +11,10 @@ from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .plan import Plan
 from .shares import NONE, Table
+from .plan import FOOD
 from .stores import DRY_WOOD, MEALS, POT_STANDS, Town, amount_in, is_out, tonight
 
 WEEK = 7 * 86_400
-FOOD = (MEALS, StoreId("roots"), StoreId("meat"), StoreId("smoked_strips"))
 CHITIN = StoreId("chitin")
 LEAST_ANSWERS = 4
 """Before a way of answering is one (EN82)."""

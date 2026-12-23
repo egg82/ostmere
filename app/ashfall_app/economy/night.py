@@ -1,5 +1,6 @@
 """The two ends of a night. At dusk the lamps' oil is read. At the dawn, with the night's use over (it runs in the loop), some of what
 is left spoils and then what the night brought comes in."""
+import math
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
@@ -59,15 +60,17 @@ class Dawned:
 
 
 def mixed(dawned: Dawned) -> Economy:
-    """What pays so many dawns after hours were worked off. What else comes to rest at a dawn is item E3's."""
+    """What pays so many dawns after hours were worked off, each at its own dawn. The claim goes with the last."""
     town = dawned.town
     for claim in town.economy.claims:
-        waits = town.plan.awaiting.get(claim.source, ()) if claim.done_at is not None else ()
-        due = [e for e in waits if e.after and claim.done_at is not None and town.economy.time - claim.done_at > (e.after.days - 1) * A_DAY]
-        for effect in due:
-            for store, n in amounts(town, effect) if acts(town, effect) else ():
+        if claim.done_at is None:
+            continue
+        waits = [(e, e.after.days) for e in town.plan.awaiting.get(claim.source, ()) if e.after]
+        dawns = math.ceil(Fraction(town.economy.time - claim.done_at, A_DAY))
+        for effect in (e for e, days in waits if days == dawns and acts(town, e)):
+            for store, n in amounts(town, effect):
                 town = _by(town, store, int(n * QUANTITY_SCALE))
-        if len(due) == len(waits) and due:
+        if dawns >= max((days for _, days in waits), default=0):
             town = replace(town, economy=replace(town.economy, claims=tuple(c for c in town.economy.claims if c != claim)))
     return town.economy
 

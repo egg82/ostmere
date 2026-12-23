@@ -6,7 +6,6 @@ import sheet_model
 from tests.design.design_sheets import SHEETS
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.game.town.figures import Lost
 from tests.design.town.faults import Fault, Town
 from tests.design.town.players import visits
 
@@ -14,13 +13,24 @@ ACTS = ("i", "ii", "iii", "iv", "v", "after the acts")
 
 SEATS = "Does the spot hold one more, or does this person stand somewhere else? (asked with #1037)"
 KNOWN: dict[Fault, tuple[tuple[str, ...], str]] = {
-    ("full", "john", "woodstack"): (("i",), SEATS),
-    ("full", "ivo", "woodstack"): (("i", "ii", "iii"), SEATS),
+    ("full", "elizabeth", "beds"): (("i",), SEATS),
+    ("full", "joan", "beds"): (("i",), SEATS),
+    ("full", "martin", "by_fire"): (("i",), SEATS),
+    ("full", "richard", "by_fire"): (("i",), SEATS),
+    ("full", "martin", "field"): (("i",), SEATS),
+    ("full", "richard", "field"): (("i",), SEATS),
+    ("full", "richard", "fire_far"): (("i",), SEATS),
+    ("full", "mary", "fire_left_front"): (("i",), SEATS),
+    ("full", "edward", "fire_right_front"): (("i", "ii", "iii", "iv"), SEATS),
     ("full", "richard", "hearth_right"): (("i",), SEATS),
-    ("full", "hugh", "woodstack"): (("iii",), SEATS),
+    ("full", "ivo", "woodstack"): (("i", "ii", "iii"), SEATS),
+    ("full", "john", "woodstack"): (("i",), SEATS),
     ("full", "humphrey", "post_store"): (("iii",), SEATS),
     ("full", "lettice", "post_store"): (("iii", "iv", "v", "after the acts"), SEATS),
+    ("full", "hugh", "woodstack"): (("iii",), SEATS),
+    ("full", "lewis", "forge"): (("iv",), SEATS),
     ("full", "helen", "stream"): (("iv", "v"), SEATS),
+    ("full", "maud", "stream"): (("iv", "v"), SEATS),
 }
 """The sheets' own faults: the acts whose players meet each, and what was asked of the design. A row goes as soon as they
 don't meet it."""
@@ -46,4 +56,4 @@ def test_nobody_is_without_a_seat_a_spot_or_a_pose(made: Catalogue, act: str) ->
             found |= town.faults(facts)
             players += 1
     assert players
-    assert {f for f in found if f[0] != Lost.WAITS.name} == {f for f, (acts, _) in KNOWN.items() if act in acts}
+    assert found == {f for f, (acts, _) in KNOWN.items() if act in acts}
