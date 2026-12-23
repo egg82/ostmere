@@ -11,6 +11,7 @@ import { putNotes } from "../talk/notes";
 import { Talk } from "../talk/talk";
 import { newCards, workPage } from "../work/work";
 import type { Screen, ScreenContext, View, Where } from "./screen";
+import { trailBar } from "./trail";
 import type { WordId } from "./words";
 
 export interface TabContext extends ScreenContext {
@@ -58,11 +59,13 @@ function drawButton(ctx: ScreenContext, t: { row: TabRow; button: HTMLElement; w
 }
 
 /** Opens on the first tab there is, which is the work page. */
-export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][number]["screen"] | null }): Screen {
+export function homeScreen(ctx: ScreenContext): Screen {
   const node = el("div", "home-screen");
   const page = el("main", "tab-page");
   const nav = el("nav", "tab-bar");
   const newest = new Newest(ctx);
+  const back = trailBar(ctx);
+  const last = ctx.visited;
   const notes = el("div", "home-notes");
   const talk = new Talk(ctx);
   let view: View | null = null;
@@ -74,12 +77,12 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
     button.type = "button";
     button.dataset["tab"] = row.id;
     button.append(word, count);
-    button.addEventListener("click", () => { go(row.id); open()?.tab?.tapped?.(); });
+    button.addEventListener("click", () => { if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); });
     return { row, button, word, count, tab: null as Tab | null };
   });
   const tabCtx: TabContext = { ...ctx, toDay, recount };
   nav.append(...tabs.map((t) => t.button));
-  node.append(newest.node, notes, talk.node, page, nav);
+  node.append(newest.node, notes, talk.node, page, back.node, nav);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
   const day = dayOver(ctx, node, () => { if (view) draw(view); });
@@ -114,7 +117,8 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
     if (day.up) { day.draw(next); noteScreen(where()); return; }
     const opened = tabs.filter((t) => next.screens.some((s) => s.screen === t.row.id));
     const usable = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
-    if (!usable.some((t) => t.row.id === on)) { go((usable.find((t) => t.row.id === last.tab) ?? usable[0]!).row.id); return; }
+    const wanted = usable.find((t) => t.row.id === last.tab);   // another than `on` when Back has put it there
+    if (!usable.some((t) => t.row.id === on) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }
     newest.draw(next);
     putNotes(notes, ctx.notes.loose(ctx, next));
     talk.draw(next);
@@ -122,6 +126,8 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
     nav.hidden = usable.length < 2;
     for (const t of tabs) t.button.hidden = !usable.includes(t);
     recount();
+    back.draw();
+    if (last.day !== null) toDay(last.day);   // Back to a day that a link led away from
   }
   function recount(): void {
     if (!view) return;

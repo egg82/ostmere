@@ -12,6 +12,7 @@ import { storyNow } from "./clock";
 import type { Held, Sent } from "./held";
 import type { Screen, ScreenContext, ScreenRow, View, Where } from "./screen";
 import { screens } from "./screens";
+import { Trail } from "./trail";
 import { wordIn } from "./words";
 
 export class Shell {
@@ -42,7 +43,7 @@ export class Shell {
     const asking = this.asking = new Asking(() => this.ctx.done());
     this.rows = screens(asking, pages);
     this.ctx = {
-      actions, art, asking, fresh: new Opened(actions), visited: { place: null }, notes: new Notes(),
+      actions, art, asking, fresh: new Opened(actions), visited: { place: null, tab: null, day: null }, trail: new Trail(), notes: new Notes(),
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");
         return wordIn(this.shown, id, blanks);
@@ -53,7 +54,7 @@ export class Shell {
       goTo: (to) => {
         if (!this.shown || this.up?.screen.holding?.()) return;
         this.going = to;
-        if (to.page === "card") { this.visits.clear(); asking.closeAll(); }
+        if (to.page === "card") { this.leave(); this.visits.clear(); asking.closeAll(); }
         if (to.page === "card" || this.up?.row.goalOnly) this.ctx.done();
         else this.arrive();
       },
@@ -77,6 +78,28 @@ export class Shell {
     if (going.page === "store") this.head.toStore(going.id);
     else if (going.page !== "card") this.visits.open({ page: going.page, id: going.id }, this.over(up.row));
     else up.screen.goTo!(going);
+  }
+
+  /** A card is on the work page: whatever else is up is left, and Back comes to it again, as far down (SC2). */
+  private leave(): void {
+    const { up, asking, visits } = this;
+    const { tab, day } = this.ctx.visited;
+    const over = visits.all, questions = asking.ids, listed = asking.listed;
+    if (!up || (tab === "work" && day === null && over.length === 0 && questions.length === 0 && !listed)) return;
+    const at = window.scrollY;
+    // The home screen's own, under what is over it.
+    const home = up.row.id !== "home" ? this.places.get("home") ?? 0 : this.mounted === up.screen ? at : this.scrolls.get(up.screen) ?? 0;
+    this.ctx.trail.push(() => {
+      this.ctx.visited.tab = tab;
+      this.ctx.done();
+      window.scrollTo(0, home);
+      if (listed) asking.openList();
+      for (const id of questions) asking.open(id);
+      for (const v of over) visits.open(v.to, v.over);
+      this.ctx.visited.day = day;
+      this.ctx.done();
+      window.scrollTo(0, at);
+    });
   }
 
   /** What a page opened now would be over. */

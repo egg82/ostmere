@@ -23,6 +23,7 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, redraw: () => voi
   function close(): void {
     if (!days.node.isConnected) return;
     layer.set(false);
+    ctx.visited.day = null;
     node.replaceChildren(...under);
     redraw();
     window.scrollTo(0, cameFrom);
@@ -35,6 +36,7 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, redraw: () => voi
       cameFrom = window.scrollY;
       under = Array.from(node.children);
       layer.set(true);
+      ctx.visited.day = owner;
       days.show(owner);
       node.replaceChildren(days.node);
       window.scrollTo(0, 0);
@@ -42,7 +44,7 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, redraw: () => voi
     },
     close,
     draw: (view) => { days.draw(view); },
-    left: () => { layer.set(false); },
+    left: () => { layer.set(false); ctx.visited.day = null; },
   };
 }
 

@@ -13,7 +13,11 @@ const scrolled: number[] = [];
 const retreat = async (): Promise<void> => { history.back(); await wait(5); };
 const open = async (p: Page, sel: string): Promise<void> => { one(p, sel).click(); await wait(5); };
 
-const p = await page(["book/visit", "book/visit_words"]);
+// the goal waits on a card of the work page
+const visit = payload<Wire["Shown"]>("book/visit");
+const card = visit.view.cards.find((c) => c.group !== null)!.card;
+const shown: Wire["Shown"] = { ...visit, view: { ...visit.view, goal: { text: "Go there", links: [{ to: "card", id: card, words: "there" }] } } };
+const p = await page(["book/visit", "book/visit_words"], (s) => { s.open = () => Promise.resolve(shown); });
 Object.assign(window, { scrollTo: (_x: number, y: number) => { scrolled.push(y); }, scrollY: 0 });
 await open(p, '.tab[data-tab="book"]');
 back(p);
@@ -41,3 +45,18 @@ await open(p, '.waiting-list [data-question="q2"]');
 assert.equal(all(p, ".book-screen").length, 0);
 await retreat();
 assert.equal(one(p, '.book-part[data-part="waiting"]').getAttribute("aria-pressed"), "true");
+
+// a link to a card changes tab: Back is the page again, where it was, and then the list (SC2)
+await open(p, '.book-part[data-part="journal"]');
+Object.assign(window, { scrollY: 300 });
+await open(p, '.book-row[data-page="j3"]');
+Object.assign(window, { scrollY: 140 });
+await open(p, ".goal-line");
+assert.equal(all(p, ".work-page").length, 1);
+scrolled.length = 0;
+await retreat();
+assert.equal(title(p), "The green door");
+assert.equal(scrolled.at(-1), 140);
+await retreat();
+assert.equal(title(p), null);
+assert.equal(scrolled.at(-1), 300);
