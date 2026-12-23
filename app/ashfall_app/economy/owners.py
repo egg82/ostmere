@@ -5,9 +5,9 @@ from collections.abc import Mapping
 
 from ..design.catalogue import Catalogue
 from ..design.effects import CrewTarget, Do, Effect, Event, Flow, Measured, On, Per, StateTarget, Target
-from .plan import AMOUNTS, HAND_HOURS, HOURS, NO_STORE, fires, handed, town_stores
+from .plan import AMOUNTS, HAND_HOURS, HOURS, NO_STORE, fires, handed, spoils, town_stores
 
-RUNS = {*HOURS, Per.NIGHT}
+RUNS = {*HOURS}
 CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None): "cart"}
 """What the carts and the roads do."""
 
@@ -60,11 +60,6 @@ def kind(effect: Effect) -> str | None:
         return "level" if effect.on is On.STORE else "times"
     wrong = effect.per is not Per.STANDING if effect.on is On.CAP else effect.per is Per.STANDING and effect.op is not Do.TIMES
     return effect.per.value if wrong else None
-
-
-def spoils(effect: Effect) -> bool:
-    """A part of what is there, lost by the day or night."""
-    return effect.unit == "fraction" and effect.per in (Per.DAY, Per.NIGHT) and effect.on in (On.STORE, On.NEED)
 
 
 def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:

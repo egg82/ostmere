@@ -3,17 +3,17 @@ them live off what comes in (EN56)."""
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
+from functools import cached_property
 
 from ..design.cards import Card
 from ..design.conditions import Atom, Condition, Fact, Facts, Not, Op
-from ..design.effects import CardTarget, Do, Effect, On, StateTarget, StoreTarget, Target
+from ..design.effects import CardTarget, Do, Effect, On, Per, StateTarget, StoreTarget, Target
 from ..design.evaluate import first
 from ..design.ids import PLAYER, ConsumerId, EffectId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
-from ..engine.core.state import StoreState
 from ..engine.core.units import QUANTITY_SCALE
-from .plan import HOURS, Plan, largest, signed
+from .plan import HOURS, Plan, signed
 from .shares import NONE, WHOLE, Held, Source, Use
 from .stages import between, price
 from .state import CardState, Economy, Trip
@@ -22,7 +22,7 @@ OPENS_WITH = Fraction(36)
 """What a store holds before a rate says otherwise (content/reset/sheets/format.md, "Rates")."""
 EATS = Fraction(1, 4)
 """Meals an hour for each mouth (the same, "Standing cards")."""
-MOUTHS, MEALS, DRY_WOOD = ConsumerId("game:mouths"), StoreId("meals"), StoreId("dry_wood")
+MOUTHS, MEALS, DRY_WOOD, LAMP_OIL = ConsumerId("game:mouths"), StoreId("meals"), StoreId("dry_wood"), StoreId("lamp_nights")
 POT_STANDS: Condition = Atom(Fact.STAGE, "cook_pot", Op.AT_LEAST, 1)
 """Nobody eats from the pot, and it can't be empty, before its first hand-hour (i-1, `no_meal`)."""
 HEARTH = EffectId("i-1/r_hearth")
@@ -32,6 +32,10 @@ _HEARTH_LAST: Condition = Atom(Fact.STATE, "edward_work", Op.IS, "fire")
 SHUTS: Mapping[StoreId, tuple[tuple[Condition, tuple[EffectId, ...]], ...]] = {
     DRY_WOOD: ((_HEARTH_LAST, (*_RACK_AND_GAP, _CAMP, HEARTH)), (Not(_HEARTH_LAST), (*_RACK_AND_GAP, HEARTH, _CAMP)))}
 """Which fires go out first when a store is empty (EN56), as i-2's `wood_out` says it in words."""
+FED_LAST: Mapping[StoreId, tuple[EffectId, ...]] = {LAMP_OIL: tuple(EffectId(name) for name in (
+    "iv-7/r_road_plain_oil", "iv-7/r_carry_oil", "iv-7/r_beacon_oil", "iv-7/r_lodge_plain_oil", "v-3/r_crew_lit_oil"))}
+"""What has only what all the others leave of an empty store: the lamps of the road north (EN129). No field in the sheets tells them
+from the town's."""
 
 
 @dataclass(frozen=True)
@@ -57,6 +61,11 @@ class Town:
     lasts: Callable[["Town", Card, Trip], int | None]
     lesser_heat: Callable[["Town"], bool]
     order: Callable[["Town"], tuple[Card, ...]]
+
+    @cached_property
+    def asked(self) -> Mapping[StoreId, Fraction]:
+        """Every store's cap reads it, and it takes a look at every card."""
+        return _asked(self)
 
 
 def order_now(town: Town) -> tuple[Card, ...]:
@@ -149,11 +158,22 @@ def amounts(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
     return tuple((t.store, each * scaled(town, effect, t.store)) for t in effect.reaches if isinstance(t, StoreTarget))
 
 
+def by_night(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
+    """What of a NIGHT's amounts runs evenly through the dark: all but what comes in. A need below none is what another is spared."""
+    return tuple((s, n) for s, n in amounts(town, effect) if n < 0 or effect.on is On.NEED)
+
+
+def tonight(town: Town, store: StoreId) -> dict[Source, Fraction]:
+    """What each thing that burns by night wants of a store for one whole night, below 0 for what it spares."""
+    return {e.id: -n for e in town.plan.nightly if acts(town, e) for s, n in by_night(town, e) if s == store}
+
+
 def uses(town: Town) -> tuple[Use, ...]:
     out: list[Use] = []
-    for effect in town.plan.even:
+    for effect in (*town.plan.even, *(town.plan.nightly if town.economy.time >= town.economy.dusk else ())):
         if acts(town, effect):
-            hourly = [(s, n / HOURS[effect.per]) for s, n in amounts(town, effect)]
+            flows = by_night(town, effect) if effect.per is Per.NIGHT else amounts(town, effect)
+            hourly = [(s, n / HOURS[effect.per]) for s, n in flows]
             out.append(Use(effect.id, tuple((s, -n) for s, n in hourly if n < 0), tuple((s, n) for s, n in hourly if n > 0)))
     hands = town.hands(town)
     out += [use for card in town.plan.standing if (use := _worked(town, card, hands.get(card.id, NONE)))]
@@ -190,16 +210,25 @@ def cap(town: Town, store: StoreId) -> int:
     held = max(of[Do.SET], default=OPENS_WITH) + sum(of[Do.ADD], NONE) - sum(of[Do.TAKE], NONE)
     for by in of[Do.TIMES]:
         held *= by
-    return int(max(held, largest(asked(town, store))) * QUANTITY_SCALE)
+    return int(max(held, town.asked.get(store, NONE)) * QUANTITY_SCALE)
 
 
-def asked(town: Town, store: StoreId) -> list[Fraction]:
-    """What one stage of each open build, and one answer to each open question, takes of a store."""
-    stages = [price(card, town.facts) for card in open_builds(town)]
-    answers = [answer for q in town.plan.catalogue.questions.values() if town.facts.value((Fact.OPEN, q.id)) for answer in q.answers]
-    costs = [sum((e.amount for e in first(a.cost, town.facts.holds) or () if isinstance(e.amount, Fraction)
-                  and StoreTarget(store) in e.reaches), NONE) for a in answers]
-    return [stage.get(store, NONE) for stage in stages] + costs
+def _asked(town: Town) -> Mapping[StoreId, Fraction]:
+    """The largest that one stage of an open build, or one answer to an open question, takes of each store."""
+    single = [price(card, town.facts) for card in open_builds(town)]
+    for question in town.plan.catalogue.questions.values():
+        for answer in question.answers if town.facts.value((Fact.OPEN, question.id)) else ():
+            cost: dict[StoreId, Fraction] = {}
+            for effect in first(answer.cost, town.facts.holds) or ():
+                for target in effect.reaches:
+                    if isinstance(target, StoreTarget) and isinstance(effect.amount, Fraction):
+                        cost[target.store] = cost.get(target.store, NONE) + effect.amount
+            single.append(cost)
+    out: dict[StoreId, Fraction] = {}
+    for price_of in single:
+        for store, n in price_of.items():
+            out[store] = max(out.get(store, NONE), n)
+    return out
 
 
 def open_builds(town: Town) -> list[Card]:
@@ -220,12 +249,12 @@ def wanting(town: Town) -> Mapping[tuple[CardId, StoreId], int]:
 
 
 def amount_in(economy: Economy, store: StoreId) -> int:
-    return economy.stores[store].segment.start_value if store in economy.stores else 0
+    return economy.stores[store].start_value if store in economy.stores else 0
 
 
-def put(store: StoreId, amount: int, time: int) -> StoreState:
+def put(amount: int, time: int) -> Segment:
     """The save keeps how much there is. How fast it changes is worked out, never saved."""
-    return StoreState(store, Segment(time, amount, 0))
+    return Segment(time, amount, 0)
 
 
 def is_short(economy: Economy, store: StoreId) -> bool:
@@ -247,7 +276,7 @@ def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapp
     behind: dict[StoreId, tuple[Source, StoreId]] = {b.store: (b.source, b.reserve) for b in open_backings(town)}
     return {store: Held(amount_in(town.economy, store) >= top, amount_in(town.economy, store) == 0,
                         tuple(card for card, s in wants if s == store), behind.get(store),
-                        town.economy.orders.splits.get(store, {}), first_out(town, store)) for store, top in caps.items()}
+                        town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ())) for store, top in caps.items()}
 
 
 def first_out(town: Town, store: StoreId) -> tuple[str, ...]:

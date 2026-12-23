@@ -9,7 +9,10 @@ from ..economy.state import Finished
 from ..economy.steps import Forecast, Stop
 from ..engine.core.ids import CardId, LineKey
 from ..story.state import Said, Scene
+from . import visits
 from .actions import Action, Refusal
+from .calendar import Asks
+from .known import Seam
 from .page import Ended, Look, looked
 from .save import Save
 from .screen import Party, View
@@ -59,7 +62,12 @@ def advance(save: Save, catalogue: Catalogue, now: int, stop: Stop | None = None
 def visit(save: Save, catalogue: Catalogue, now: int, opened: bool, stop: Stop | None = None) -> Visit:
     """Advances, then looks in. `opened` is True when the page has just been opened; a visit also begins an hour after the last
     request. A dawn alone begins none: the page may be open with nobody at it, so `act` begins that one."""
-    raise NotImplementedError
+    came = advance(visits.settled(save, catalogue, Seam()), catalogue, now, stop)
+    if not came.caught_up:
+        return Visit(came.save, False, 0, (), (), (), (), False)
+    seen = visits.visit(came.save, catalogue, now, Asks.OPENS if opened else Asks.READS, Seam())
+    ended = tuple(Ended(result, ()) for result in seen.results)
+    return Visit(seen.save, seen.began, seen.away, seen.scenes, seen.home, seen.lines, ended, True)
 
 
 def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) -> Done | Refusal:

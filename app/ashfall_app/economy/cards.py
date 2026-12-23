@@ -132,7 +132,7 @@ def _start(town: Town, card: Card) -> Economy:
     stores = dict(economy.stores)
     for store, n in took.items():
         if (left := n - state.pile.get(store, 0)) > 0:
-            stores[store] = put(store, amount_in(economy, store) - left, economy.time)
+            stores[store] = put(amount_in(economy, store) - left, economy.time)
     return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards={**economy.cards, card.id: started})
 
 

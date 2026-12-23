@@ -1,11 +1,10 @@
 """Mixes, rules, claims and the lists the player puts in order."""
-from enum import Enum
 from typing import Annotated, Literal
 
 from pydantic import Field
 
 from ...game.actions import OrderList
-from .base import Amount, HandSeconds, Id, Rate, Share, Thing, Wire, Words
+from .base import Amount, HandSeconds, Id, Rate, Share, Thing, Units, Wire, Words
 
 
 class CardPart(Wire):
@@ -33,35 +32,34 @@ class Mix(Wire):
     """A card in it that is gone: the mix is greyed and names it."""
 
 
-class Watched(Enum):
-    STORE = "store"
-    SKILL = "skill"
-    CARD = "card"
+class StoreLevel(Wire):
+    """Holds once the store is over, or under, `level_units`, and goes on holding until it is back at `until_units`."""
+
+    kind: Literal["store"]
+    store: Id
+    over: bool
+    level_units: Units
+    until_units: Units
 
 
-class Turn(Enum):
-    AT_LEAST = "at_least"
-    AT_MOST = "at_most"
+class SeasonIs(Wire):
+    kind: Literal["season"]
+    season_id: Id
 
 
-class Test(Wire):
-    """The player's own condition. It starts at `on_level` and stops at `off_level`."""
+class Otherwise(Wire):
+    """Always holds."""
 
-    watched: Watched
-    id: Id
-    turn: Turn
-    on_level: int
-    """Engine units for a store, a level for a skill, times done for a card; basis points of the cap where `on_of_cap` or `off_of_cap` says so."""
-    off_level: int
-    on_of_cap: bool
-    off_of_cap: bool
+    kind: Literal["otherwise"]
+
+
+type When = Annotated[StoreLevel | SeasonIs | Otherwise, Field(discriminator="kind")]
 
 
 class Rule(Wire):
-    """While `when` holds and no `unless` does, `mix` runs. The first rule that is on wins."""
+    """While `when` holds, `mix` runs. The first rule that holds and whose mix can run wins."""
 
-    when: Test
-    unless: list[Test]
+    when: When
     mix: Id
 
 
@@ -85,6 +83,8 @@ class Day(Wire):
     running: Id | None
     """The mix that runs now, which a rule may have put over it."""
     rules: list[Rule]
+    passed: list[int]
+    """The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run."""
     full: list[Waste]
 
 

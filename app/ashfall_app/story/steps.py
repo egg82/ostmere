@@ -1,21 +1,21 @@
 """The story's entry points, called by game/ alone. Each gives a new story, what was said, and what it asks of the economy as
 `Ask` values, which game/ hands on. The story never moves a store itself."""
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 
 from ..design.cards import Sets
 from ..design.catalogue import Catalogue
-from ..design.conditions import Fact, Facts, Name, Value
-from ..design.effects import Effect
-from ..design.ids import BeatId, PlaceId, StateId
-from ..design.records import Move
-from ..design.sets import applied
-from ..engine.core.ids import AnswerId, CardId, OfferId, StoreId
+from ..design.conditions import Fact, Facts, Name
+from ..design.ids import BeatId, PlaceId
+from ..design.records import Beat
+from ..design.scenes.landing import last_stage
+from ..design.scenes.moves import Held
+from ..engine.core.ids import AnswerId, OfferId, StoreId
+from . import questions, results, returns, scenes, talk
 from .marks import Went, done
-from .state import Finish, Progress, Result, Said, Scene, Since, Story
-
-type Ask = Effect | Move | CardId
-"""A cost or gift, a scene's gives and takes, or a finished card to reopen. An effect whose `each` is something the story does,
-a scene or an answer, is asked for as it happens."""
+from .reading import Rest, Working
+from .scenes import Ask
+from .state import Finish, Progress, Result, Said, Scene, Season, SeasonClock, Since, Story
 
 
 @dataclass(frozen=True)
@@ -34,6 +34,8 @@ class Told:
     """Each plays after the scene its card brought (EN22)."""
     progress: Progress | None = None
     """From `arrive` alone: what the next call in this visit takes."""
+    home: tuple[Said, ...] = ()
+    """The coming-home scene, before anything else (EN24)."""
 
 
 @dataclass(frozen=True)
@@ -41,36 +43,56 @@ class Arrival:
     """What the calendar says of this visit."""
 
     now: Since
-    away: int
+    long_away: bool
+    """Long enough for the coming-home scene."""
     just_back: bool
     after_night: bool
     raids: tuple[tuple[PlaceId, StoreId | None, int], ...]
     """The economy's RaidState.untold, one line for each (EN68). `game` sends RaidsTold once `more` is False."""
+    last: int
+    """When the player last looked in, in seconds since the save began. What finished since is what coming home names."""
+    began: bool = True
+    """False: the last visit goes on and a card has finished in it. Its scene plays now, and what waits keeps to the next visit
+    (section 13, 3)."""
+
+
+class _Nothing:
+    """What the rest of a save answers before there is one."""
+
+    def value(self, name: Name) -> None:
+        return None
+
+    def busy(self, person: str) -> None:
+        return None
 
 
 def begin(catalogue: Catalogue) -> Story:
-    raise NotImplementedError
+    """`start` is before any day looked in, so the first day counts towards `visited:start`, as the sheets' reader has it."""
+    start = Since(0, 0)
+    story = Story(states={}, fixed={}, seen={}, unshown=(), owed=(), asked={}, answered={}, since={"start": start}, said=frozenset(),
+                  journal=(), season=SeasonClock(start, None, Season.HELD, 0), last_return=None)
+    work = Working(story, catalogue, _Nothing(), start)
+    work.settle()
+    return work.story
+
+
+def settle(story: Story, catalogue: Catalogue, rest: Rest, now: Since) -> Told:
+    """After anything outside the story has changed: rules that stop and stretches that open (EN1, EN9)."""
+    work = Working(story, catalogue, rest, now)
+    work.settle()
+    return _told(work)
 
 
 def card_done(story: Story, catalogue: Catalogue, facts: Facts, finish: Finish, now: Since, went: Went) -> Told:
     """The outcome's sets, then the marks in order, then the card's pays as `asks`. `finish` joins `Story.owed`, and its scene and
-    result line wait for somebody to look in. `facts` has the card's stage as done, and `went` is economy/cards.py's."""
-    card = catalogue.cards[finish.card]
-    brought = done(card, finish, catalogue, facts, went)
-    since = {**story.since, str(card.id): now} if brought.last else story.since
-    names = {(fact, str(card.id)) for fact in (Fact.STAGE, Fact.DONE, Fact.SENT, Fact.PARTY, Fact.DAYS, Fact.VISITED)}
-    states = dict(story.states)
-    for sets in brought.sets:
-        new = applied(sets, lambda state: states[state] if state in states else _value(facts, state))
-        states |= new
-        names |= {(Fact.STATE, str(state)) for state in new}
-    return Told(replace(story, states=states, since=since, owed=(*story.owed, finish)), (), (), brought.pays, frozenset(names))
-
-
-def _value(facts: Facts, state: StateId) -> Value:
-    value = facts.value((Fact.STATE, state))
-    assert not isinstance(value, frozenset)
-    return value
+    result line wait for somebody to look in. `facts` has the card's stage as done, and `went` is economy/went.py's."""
+    card, work = catalogue.cards[finish.card], Working(story, catalogue, facts, now)
+    owed = tuple(f for f in story.owed if card.stages is not None or f.card != card.id or f.outcome != finish.outcome)
+    since = {**story.since, card.id: now} if last_stage(card, finish.stage) else story.since
+    work.change(replace(story, owed=(*owed, finish), since=since),
+                ((fact, card.id) for fact in (Fact.STAGE, Fact.DONE, Fact.SENT, Fact.PARTY, Fact.DAYS, Fact.VISITED)))
+    pays = done(work, card, finish, went)
+    return replace(_told(work), asks=pays)
 
 
 def turn(story: Story, catalogue: Catalogue, facts: Facts, now: Since) -> Told:
@@ -79,10 +101,44 @@ def turn(story: Story, catalogue: Catalogue, facts: Facts, now: Since) -> Told:
 
 
 def arrive(story: Story, catalogue: Catalogue, facts: Facts, arrival: Arrival,
-           progress: Progress | None) -> Told:
-    """A visit's next step, None being its first: what was left, coming home, scenes, `at_once` scenes, then talk
-    and new questions."""
-    raise NotImplementedError
+           progress: Progress | None, store: Callable[[StoreId], Held]) -> Told:
+    """A visit's next step, None being its first: coming home with what was left and what is told without a scene, then a scene
+    a step, `at_once` scenes last, then talk and new questions. `store` is the stores as they are now."""
+    work = Working(story, catalogue, facts, arrival.now)
+    if progress is None:
+        return _opening(work, arrival)
+    for n, name in enumerate(progress.picks):
+        beat = catalogue.beats[name]
+        if not scenes.kept_away(beat, work):
+            return _scene(work, beat, store, Progress(progress.picks[n + 1:], (*progress.played, name), progress.said))
+    opened = scenes.at_once(work, arrival.after_night, progress.played)
+    if opened is not None:
+        return _scene(work, opened, store, Progress((), (*progress.played, opened.id), progress.said))
+    said = talk.talk(work, arrival.raids) if arrival.began else ()
+    questions.asked(work)
+    return replace(_told(work), lines=said)
+
+
+def _opening(work: Working, arrival: Arrival) -> Told:
+    """Scenes are picked before anything here is said, so they are those that could play as the visit began."""
+    if not arrival.began:
+        picks = scenes.brought_since(work, arrival.last)
+        return replace(_told(work), results=results.tell(work), more=True, progress=Progress(picks))
+    picks = scenes.picks(work, arrival.after_night, arrival.just_back)
+    home = returns.coming_home(work, arrival.last) if arrival.long_away else ()
+    questions.passed_over(work)
+    told = results.tell(work)
+    return replace(_told(work), home=home, results=told, more=True, progress=Progress(picks))
+
+
+def _scene(work: Working, beat: Beat, store: Callable[[StoreId], Held], progress: Progress) -> Told:
+    played = scenes.play(work, beat, store)
+    told = results.tell(played.work, beat.id)
+    return replace(_told(played.work), scenes=(played.scene,), asks=played.asks, results=told, more=True, progress=progress)
+
+
+def _told(work: Working) -> Told:
+    return Told(work.story, (), (), (), work.changed)
 
 
 def answer(story: Story, catalogue: Catalogue, facts: Facts, question: OfferId, choice: AnswerId, now: Since) -> Told:
@@ -93,9 +149,16 @@ def answer(story: Story, catalogue: Catalogue, facts: Facts, question: OfferId, 
 def shown(story: Story, catalogue: Catalogue, facts: Facts, beat: BeatId, now: Since) -> Told:
     """The scene's last line has been on screen: it leaves `unshown`, and `seen` is stamped again with this day
     (SC7). Its sets and its asks went when the visit picked it."""
-    raise NotImplementedError
+    work = Working(story, catalogue, facts, now)
+    scene = next((s for s in story.unshown if s.beat == beat), None)
+    if scene is not None:
+        work.change(replace(story, unshown=tuple(s for s in story.unshown if s is not scene)))
+        work.play(beat, scene.first)
+    return _told(work)
 
 
-def put(story: Story, catalogue: Catalogue, facts: Facts, sets: Sets) -> Told:
-    """States something outside the story set: a card's setting, a payment's, or a measured state."""
-    raise NotImplementedError
+def put(story: Story, catalogue: Catalogue, facts: Facts, sets: Sets, now: Since) -> Told:
+    """States something outside the story set: a card's setting or a payment's."""
+    work = Working(story, catalogue, facts, now)
+    work.put(sets)
+    return _told(work)

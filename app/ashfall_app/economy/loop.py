@@ -16,6 +16,7 @@ from .cards import finish, paces, started, withdrawn
 from .fires import fired
 from .live import LiveFacts
 from .measures import FULL, WEEK, Seen, counts, turns
+from .night import LIT, darkened, went_dark
 from .plan import plan_of
 from .shares import NONE, Table, table
 from .state import CardState, Economy, Finished, Trip
@@ -79,6 +80,15 @@ class Loop:
         """What a card that started afresh, or went over to another, has changed. The facts must be read again."""
 
     def now(self) -> Instant:
+        """At dusk the lamps' oil is read too, against every lamp that is set to burn."""
+        at = self._settled()
+        if self.economy.time == self.economy.dusk and not went_dark(self.economy):
+            self.live.count({state: False for state in LIT & self.plan.measured})
+            self.economy = darkened(self._at().town)
+            at = self._settled()
+        return at
+
+    def _settled(self) -> Instant:
         """Settles the counts with the rates that read them, and writes down who has run short and what is full."""
         at = self._at()
         for _ in range(ROUNDS):
@@ -141,7 +151,7 @@ def next_finish(at: Instant) -> tuple[int, CardId] | None:
 def events(at: Instant) -> list[int]:
     """Every instant at which a rate or a count could change."""
     economy = at.town.economy
-    out: list[int | None] = []
+    out: list[int | None] = [economy.dusk]
     marked = turns(Seen(at.town, at.table, at.full))
     for store, rate in at.table.rates.items():
         there = amount_in(economy, store)
@@ -163,7 +173,7 @@ def after(at: Instant, to: int) -> Economy:
     for store in {*stores, *at.table.rates}:
         there = amount_in(economy, store)
         value = there + moved(at.table.rates.get(store, NONE), economy.time, to)
-        stores[store] = put(store, max(0, min(value, max(there, at.caps[store]))), to)
+        stores[store] = put(max(0, min(value, max(there, at.caps[store]))), to)
     cards = dict(economy.cards)
     for (card, store), rate in at.table.piles.items():
         state = cards.get(card, CardState())

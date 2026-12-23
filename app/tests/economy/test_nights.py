@@ -1,12 +1,15 @@
-"""EN125 and what a night takes."""
+"""EN57 and EN125: what a night takes, evenly from 17:00 to 05:00, and what it brings at its dawn."""
 from collections.abc import Mapping
 from fractions import Fraction
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import Atom, Fact, Name, Value
-from ashfall_app.design.effects import Do, On, Per
-from ashfall_app.economy.steps import dawn, run
-from tests.economy.small import DAY, OPEN, rate, small, there
+from ashfall_app.design.conditions import ALWAYS, Atom, Fact, Name, Value
+from ashfall_app.design.effects import On, Per
+from ashfall_app.design.records import Move
+from ashfall_app.economy.loop import Loop
+from ashfall_app.economy.steps import apply, dawn, run
+from ashfall_app.engine.core.ids import StoreId
+from tests.economy.small import DAY, OPEN, begun, counted, rate, small, there, went
 from tests.economy.towns import facts_of, holding
 
 type Oils = tuple[Fraction, Fraction]
@@ -38,9 +41,76 @@ def test_the_real_kitchen_fills_both(made: Catalogue) -> None:
     assert new["lamp_nights"] - plain["lamp_nights"] == 12 - 6
 
 
-def test_a_night_takes_what_is_there_in_equal_parts_and_spoils_the_rest() -> None:
-    lamps = [rate(name, On.NEED, "fat", 6, Per.NIGHT) for name in ("camp", "gate")]
-    spoils = rate("ash", On.NEED, "meat", "1/4", Per.DAY, Do.SET, unit="fraction")
-    made = small(*lamps, rate("scraps", On.STORE, "fat", 2, Per.NIGHT), rate("fed", On.NEED, "meat", 4, Per.NIGHT), spoils)
-    assert a_day(made, OPEN, fat=20, meat=24) == {"fat": 10, "meat": 15}
-    assert a_day(made, OPEN, fat=3, meat=3) == {"fat": 0, "meat": 0}
+def test_a_night_takes_its_amount_evenly_and_to_the_last_unit() -> None:
+    uses = [rate("lamps", On.NEED, "fat", 7, Per.NIGHT), rate("salve", On.NEED, "fat", "2/3", Per.NIGHT), rate("pot", On.NEED, "fat", 5, Per.DAY)]
+    made = small(*uses)
+    loop = went(begun(holding(fat=30), made), 12)
+    assert there(loop.economy, "fat") == Fraction(30) - Fraction(5, 2)
+    assert there(went(loop, 6).economy, "fat") == Fraction(30) - Fraction(15, 4) - Fraction(23, 6)
+    assert a_day(made, OPEN, fat=30) == {"fat": Fraction(30) - 5 - 7 - Fraction(2, 3)}
+    assert a_day(made, OPEN, fat=6) == {"fat": 0}
+
+
+def test_what_the_night_brings_comes_in_one_go_at_dawn() -> None:
+    made = small(rate("lamps", On.NEED, "fat", 6, Per.NIGHT), rate("scraps", On.STORE, "fat", 2, Per.NIGHT))
+    assert there(went(begun(holding(fat=9), made), 24).economy, "fat") == 3
+    assert a_day(made, OPEN, fat=9) == {"fat": 5} and a_day(made, OPEN, fat=3) == {"fat": 2}
+
+
+def test_what_spares_a_use_spares_it_all_night() -> None:
+    """A need below none is no gift at dawn: the lamps want that much less."""
+    made = small(rate("lamps", On.NEED, "fat", 6, Per.NIGHT), rate("held", On.NEED, "fat", -3, Per.NIGHT))
+    assert there(went(begun(holding(fat=9), made), 18).economy, "fat") == Fraction(15, 2)
+    assert a_day(made, OPEN, fat=3) == {"fat": 0}
+
+
+def drawn(loop: Loop, store: str) -> dict[str, Fraction]:
+    return {str(x.source): -x.gets for x in loop.now().table.lines if x.store == store and x.want < 0}
+
+
+def test_a_scarce_store_is_shared_by_the_hour_and_by_the_night() -> None:
+    made = small(rate("pot", On.NEED, "fat", 2), rate("lamps", On.NEED, "fat", 12, Per.NIGHT), rate("rendered", On.STORE, "fat", 1))
+    loop = went(begun(holding(fat=0), made), Fraction(119, 10))
+    assert drawn(loop, "fat") == {"pot": 1}
+    for hours in (Fraction(1, 10), 6, Fraction(59, 10)):
+        assert drawn(went(loop, hours), "fat") == {"pot": Fraction(1, 2), "lamps": Fraction(1, 2)}
+
+
+COLONY = "iii-1/r_colony_fat"
+YARD: dict[Name, Value] = {(Fact.OPENED, "iii-1"): True, (Fact.SEEN, "first_shift"): True, (Fact.DONE, "first_face"): True,
+                           (Fact.STATE, "o_kitchen"): "stewpot", (Fact.STATE, "colony_way"): "lit"}
+
+
+def test_the_real_yard_takes_its_whole_night(made: Catalogue) -> None:
+    plain = a_day(made, {**YARD, (Fact.STATE, "colony_way"): "out"}, fat=200)
+    assert plain["fat"] - a_day(made, YARD, fat=200)["fat"] == 12
+
+
+def test_the_real_uses_of_fat_share_the_dark(made: Catalogue) -> None:
+    loop = begun(holding(fat=0), made, YARD)
+    by_day = drawn(loop, "fat")
+    by_night = drawn(went(loop, 12), "fat")
+    assert COLONY not in by_day and by_night.keys() == {*by_day, COLONY}
+    assert sum(by_night.values()) == sum(by_day.values()) > 0 and len({*by_night.values()}) == 1
+
+
+def test_a_gift_at_midnight_is_used_from_then_on() -> None:
+    made = small(*(rate(name, On.NEED, "fat", 12, Per.NIGHT) for name in ("camp", "gate")))
+    loop = went(begun(holding(fat=0), made), 19)
+    given = apply(loop.economy, made, facts_of(made, OPEN), (Move(ALWAYS, StoreId("fat"), Fraction(30), False),)).economy
+    assert drawn(begun(given, made), "fat") == {"camp": 1, "gate": 1}
+    assert there(went(begun(given, made), 5).economy, "fat") == 20
+
+
+def test_the_real_yard_burns_a_gift_at_midnight(made: Catalogue) -> None:
+    loop = went(begun(holding(fat=0), made, YARD), 19)
+    assert drawn(loop, "fat")[COLONY] < 1
+    given = apply(loop.economy, made, facts_of(made, YARD), (Move(ALWAYS, StoreId("fat"), Fraction(30), False),)).economy
+    assert drawn(begun(given, made, YARD), "fat")[COLONY] == 1
+
+
+def test_two_days_of_wood_are_two_nights_of_the_fires_that_burn_by_night() -> None:
+    made = small(rate("hearth", On.NEED, "dry_wood", 1), rate("home", On.NEED, "dry_wood", 2, Per.NIGHT), counts=("wood_lean",))
+    assert [counted(begun(holding(dry_wood=n), made), "wood_lean") for n in (51, 52)] == [True, False]
+    in_the_dark = [went(begun(holding(dry_wood=n), made), 13) for n in (65, 66)]
+    assert [counted(loop, "wood_lean") for loop in in_the_dark] == [True, False]
