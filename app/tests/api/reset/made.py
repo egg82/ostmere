@@ -1,5 +1,5 @@
 """The example payloads in client/fixtures/reset, one function for each file. In app/, `python -m tests.api.reset.made` writes them.
-Made up from end to end (made_parts.py)."""
+Made up from end to end (made_parts.py), but for the page's own words, which are the sheet's."""
 import json
 from collections.abc import Callable
 from pathlib import Path
@@ -16,7 +16,15 @@ from tests.api.reset.made_parts import (
 )
 
 OUT = Path(__file__).resolve().parents[3] / "client/fixtures/reset"
+SHEETS = Path(__file__).resolve().parents[4] / "content/reset/sheets"
+OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk")
 ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
+
+
+def own_words() -> list[Word]:
+    rows = [json.loads(row) for f in sorted(SHEETS.glob("ui-words-*.jsonl")) for row in f.read_text(encoding="utf-8").splitlines()]
+    said = {row["id"]: row["text"] for row in rows if row["kind"] != "heading"}   # `journal` is a heading's id and a voice's
+    return [Word(word=i, text=said[i]) for i in OWN_WORDS]
 
 
 def view(**over: object) -> r.Shown:
@@ -30,7 +38,7 @@ def view(**over: object) -> r.Shown:
         "bar": d.DayBar(claims=[], hands=None), "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None,
         "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN)], "map": [], "sounds": [],
         "book": [], "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)],
-        "own_words": [Word(word="ui_go_on", text="Go on")],
+        "own_words": own_words(),
     }
     return r.Shown(kind="view", view=View.model_validate({**base, **over}))
 
@@ -66,6 +74,19 @@ def scene_45_lines() -> r.Shown:
     lines[8] = line(8, "You can call me Pim.", Voice.PERSON, PIM, name="The man with the ladder")
     lines[9] = line(9, "Everyone does, once I'm down.", Voice.PERSON, PIM)
     return view(scene=w.Scene(scene_id="b1", lines=lines, picture=picture("street", Light.DUSK, 4), moved=[amount(1, -4), amount(0, 12)]))
+
+
+def scene_taps() -> r.Shown:
+    """Four things to tap, two of them one after the other, with all three voices between."""
+    spots = [("The open tin", 140, 380), ("The brush on the wall", 300, 360), ("The painted door", 620, 470), ("The ladder", 900, 520)]
+    tin, brush, door, ladder = (w.TapOn(name=n, x=x, y=y) for n, x, y in spots)
+    lines = [
+        line(1, "Somebody has left everything out."), line(2, "Mind the tin.", Voice.PERSON, ORLA, tap=tin),
+        line(3, "The brush has gone hard.", tap=brush), line(4, "It was soft on Tuesday.", Voice.PERSON, BERTRAND),
+        line(5, "The brush was soft on Tuesday.", Voice.JOURNAL, struck=True), line(6, "The brush was never soft.", Voice.JOURNAL),
+        line(7, "The door is still wet.", tap=door), line(8, "Then hold the ladder, would you?", Voice.PERSON, PIM, tap=ladder),
+        line(9, "It holds.")]
+    return view(scene=w.Scene(scene_id="b4", lines=lines, picture=picture("street", Light.DAY, 3), moved=[amount(0, 1)]))
 
 
 def scene_light(light: Light) -> r.Shown:
@@ -227,7 +248,8 @@ def refused(why: Why, block: k.Block | None = None, kept: list[k.Kept] | None = 
 
 
 MADE: dict[str, Callable[[], Wire]] = {
-    "quiet": quiet, "scene_45_lines": scene_45_lines, "questions": questions, "thirty_cards": thirty_cards, "largest_mix": largest_mix,
+    "quiet": quiet, "scene_45_lines": scene_45_lines, "scene_taps": scene_taps,
+    "questions": questions, "thirty_cards": thirty_cards, "largest_mix": largest_mix,
     "home_after_60_days": home_after_60_days, "places": places, "forty_people": forty_people, "close_end": close_end,
     "scene_night": lambda: scene_light(Light.NIGHT), "scene_morning": lambda: scene_light(Light.MORNING),
     "scene_day": lambda: scene_light(Light.DAY), "catching_up": catching_up, "preview": preview,

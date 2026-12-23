@@ -3769,7 +3769,7 @@
       },
       "Word": {
         "additionalProperties": false,
-        "description": "One of the page's own words that this view needs.",
+        "description": "One of the page's own words that this view needs, by its id in the sheets. The one text that can hold a blank in braces: the\npage fills it from what is beside it in the view.",
         "properties": {
           "word": {
             "$ref": "#/components/schemas/Id"
