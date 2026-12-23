@@ -3387,6 +3387,46 @@
    {
     "word": "nobody_on",
     "text": "Nobody is working on this. Give it a share of your mix."
+   },
+   {
+    "word": "heading/queue",
+    "text": "Next"
+   },
+   {
+    "word": "queue_until",
+    "text": "{mix} until {goal}"
+   },
+   {
+    "word": "queue_store",
+    "text": "{store} {n}"
+   },
+   {
+    "word": "queue_share",
+    "text": "{store} at {n}%"
+   },
+   {
+    "word": "queue_skill",
+    "text": "{skill} {n}"
+   },
+   {
+    "word": "queue_remove",
+    "text": "Remove"
+   },
+   {
+    "word": "queue_up",
+    "text": "Move up"
+   },
+   {
+    "word": "queue_down",
+    "text": "Move down"
+   },
+   {
+    "word": "when_ready",
+    "text": "When ready"
+   },
+   {
+    "word": "queued",
+    "text": "in Next"
    }
   ]
  }

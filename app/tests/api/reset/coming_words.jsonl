@@ -1,0 +1,10 @@
+{"id": "queue", "kind": "heading", "text": "Next", "where": "work page, over the queue", "from": "new"}
+{"id": "queue_until", "kind": "state", "text": "{mix} until {goal}", "where": "the queue, a mix", "from": "new"}
+{"id": "queue_store", "kind": "state", "text": "{store} {n}", "where": "the queue, what ends a mix", "from": "new"}
+{"id": "queue_share", "kind": "state", "text": "{store} at {n}%", "where": "the queue, what ends a mix", "from": "new"}
+{"id": "queue_skill", "kind": "state", "text": "{skill} {n}", "where": "the queue, what ends a mix", "from": "new"}
+{"id": "queue_remove", "kind": "button", "text": "Remove", "where": "the queue", "from": "new"}
+{"id": "queue_up", "kind": "button", "text": "Move up", "where": "the queue", "from": "new"}
+{"id": "queue_down", "kind": "button", "text": "Move down", "where": "the queue", "from": "new"}
+{"id": "when_ready", "kind": "button", "text": "When ready", "where": "a card's row", "from": "new"}
+{"id": "queued", "kind": "state", "text": "in Next", "where": "a card's row", "from": "new"}
