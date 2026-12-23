@@ -4,9 +4,8 @@ from collections.abc import Callable, Mapping
 from dataclasses import replace
 
 from ...design.catalogue import Catalogue
-from ...design.conditions import Fact, Name
+from ...design.conditions import Name
 from ...design.effects import CardTarget, Effect, Event, Measured, On
-from ...design.ids import StateId
 from ...engine.core.ids import CardId
 from ..again import written
 from ..cards import left_out
@@ -17,8 +16,6 @@ from ..stores import Town, acts
 HOUR = 3600
 DAY = 24 * HOUR
 HALF_DAY = Event("game:half_day_away")
-NAMING = StateId("full_days")
-"""While it holds no unpick loses anything. No field of the rate says so."""
 
 
 def let_go(town: Town) -> tuple[Economy, tuple[Name, ...]]:
@@ -60,7 +57,7 @@ def _rates(catalogue: Catalogue, card: CardId) -> list[Effect]:
 
 def _losing(town: Town, card: CardId) -> int:
     """What a half-day takes as things stand, 0 for nothing."""
-    return 0 if town.facts.value((Fact.STATE, NAMING)) is True else max(0, takes(town, card))
+    return max(0, takes(town, card))
 
 
 def _freed(state: CardState) -> CardState:
