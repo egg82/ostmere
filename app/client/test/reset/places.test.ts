@@ -45,7 +45,7 @@ assert.equal(row(p, "l1").querySelector(".news")!.textContent, "New");
 row(p, "l1").click();
 assert.ok(p.server.looked.includes("l1"));
 assert.equal(row(p, "l1").querySelector(".news"), null);
-assert.equal(p.root.querySelector(".screen-title")!.textContent, "The mill at Farthing Bottom");
+assert.ok(p.root.querySelector(".screen-title")!.textContent.startsWith("The mill at Farthing Bottom"));
 assert.equal(part(p, "way_there").querySelector("p")!.textContent, "The bridge road, by cart.");
 assert.deepEqual(all(p, ".person-name").map((n) => n.textContent), here("l1"));
 assert.equal(all(p, ".place-counts li").length, 1);

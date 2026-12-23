@@ -70,9 +70,8 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
 
   function goTo(to: Where): void {
     day.close();
-    if (to.page !== "card") return;
-    go("work");
-    open()?.tab?.showCard?.(to.id);
+    go(to.page === "card" ? "work" : "town");   // until a place's page opens over the tab (#1044)
+    if (to.page === "card") open()?.tab?.showCard?.(to.id);
   }
 
   function go(id: TabRow["id"]): void {
