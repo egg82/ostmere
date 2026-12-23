@@ -4,6 +4,7 @@ from dataclasses import replace
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Condition, Fact
 from ashfall_app.design.cards import Card, Mark
+from ashfall_app.design.evaluate import reads
 from ashfall_app.design.ids import BeatId
 from ashfall_app.design.records import Beat, Line, OnStage, StateDef
 from ashfall_app.design.scenes.landing import stops
@@ -222,20 +223,52 @@ def test_378_states_that_read_each_other_dont_hang_the_opening() -> None:
     assert first_heard(needing(flag("far")), states=round_about) == ["old", "own"]
 
 
-def test_340_on_the_real_sheets_the_last_stretch_drops_what_waits(made: Catalogue) -> None:
+def named_as_seen(made: Catalogue, when: Condition) -> set[str]:
+    """The scenes `when` reads as seen, by name or through states' rules. The test's own walk."""
+    found, states, todo = set[str](), set[str](), list(reads(when))
+    while todo:
+        fact, name = todo.pop()
+        if fact is Fact.SEEN:
+            found.add(name)
+        elif fact is Fact.STATE and name not in states:
+            states.add(name)
+            todo += [n for case in made.rules.get(name, ()) for n in reads(case.when)]
+    return found
+
+
+def opening_the_last(made: Catalogue, world: World) -> tuple[set[BeatId], set[BeatId], set[BeatId], Save]:
+    """What waited before the dropping stretch opened and what waits after, what the cards then on screen need, and that save."""
     last = next(s for s in made.stretches if s.drops_waiting)
     save = at(made, last.order)
     save = replace(save, story=replace(save.story, opened=save.story.opened - {last.id}, seen={}))
-    seam = World().seam()
     early = [b.id for s in made.stretches if s.order < last.order for b in made.beats.values() if b.stretch == s.id]
 
     def waiting(of: Save) -> set[BeatId]:
-        facts = facts_of(of, made, seam)
+        facts = facts_of(of, made, world.seam())
         return {b for b in early if facts.value((Fact.WAITS, b))}
 
-    opened = settled(with_states(save, o_go_on="on"), made, seam)
+    opened = settled(with_states(save, o_go_on="on"), made, world.seam())
     assert last.id in opened.story.opened
-    left = waiting(opened)
-    assert len(waiting(save)) > 20 > len(left)
-    assert all(isinstance(made.beats[b].lands, OnStage) for b in left)
-    assert not set(names(look(opened, made, 1))) & (waiting(save) - left)
+    facts = facts_of(opened, made, world.seam())
+    on_screen = [c for c in made.cards.values()
+                 if not facts.value((Fact.DONE, c.id)) and not any(facts.holds(w) for w in made.taken_by.get(c.id, ()))
+                 and (facts.value((Fact.SENT, c.id)) or facts.holds(c.when))]
+    needed = {BeatId(b) for c in on_screen for when in c.needs.values() for b in named_as_seen(made, when)}
+    return waiting(save), waiting(opened), needed, opened
+
+
+def test_340_on_the_real_sheets_the_last_stretch_drops_what_waits(made: Catalogue) -> None:
+    before, left, needed, opened = opening_the_last(made, World())
+    assert len(before) > 20 > len(left)
+    assert all(isinstance(made.beats[b].lands, OnStage) or b in needed for b in left)
+    assert not set(names(look(opened, made, 1))) & (before - left)
+
+
+def test_378_on_the_real_sheets_what_a_card_on_screen_needs_is_kept(made: Catalogue) -> None:
+    """With somebody out on every card that needs anything, so that each is on screen."""
+    out = World(values={(Fact.SENT, c.id): frozenset({"ann"}) for c in made.cards.values() if c.needs})
+    before, left, needed, _ = opening_the_last(made, out)
+    assert before & needed
+    assert before & needed <= left
+    assert all(isinstance(made.beats[b].lands, OnStage) or b in needed for b in left)
+    assert before - left
