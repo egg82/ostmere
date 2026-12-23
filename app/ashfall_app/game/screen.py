@@ -11,7 +11,6 @@ from ..economy.steps import Odds
 from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.mixes.mixes import Mix
-from ..story.state import Said
 from .actions import Refusal
 
 
@@ -179,7 +178,6 @@ class View:
     skills: tuple[SkillView, ...]
     cards: tuple[CardView, ...]
     questions: tuple[QuestionView, ...]
-    journal: tuple[Said, ...]
     day: DayBar
     mixes: tuple[Mix, ...]
     orders: Orders
@@ -188,7 +186,5 @@ class View:
     """None before the first bill and after the last."""
     raids: tuple[RaidView, ...]
     needs: tuple[NeedView, ...]
-    screen: tuple[Mapping[str, object], ...]
-    """The page's records that hold: people at their spots, scenery, sounds, tabs."""
     words: Mapping[LineKey, str]
     """The page's own words that this view needs."""

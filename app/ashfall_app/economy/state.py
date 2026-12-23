@@ -170,6 +170,8 @@ class Economy:
     """Seconds used of an effect with `days`, and firings of a ONCE effect."""
     tallies: Mapping[str, int]
     """Counts a measure needs and no other field gives, such as hand-hours by person (EN86). Names are measures.py's."""
+    arcana_from: int | None = None
+    """The player's Arcana level as the stretch in economy/arcana.py first opened (EN84). None before."""
 
 
 @dataclass(frozen=True)
