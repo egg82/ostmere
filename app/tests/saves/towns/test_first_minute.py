@@ -24,7 +24,7 @@ def test_a_new_save_opens_on_the_openings_first_screen_and_nothing_of_the_next_s
     assert [s["screen"] for s in v["screens"]] == ["work", "town", "book"]
     for later in ("stores", "skills", "people", "questions", "notes", "talk", "orders", "mixes", "needs", "home", "landings", "roads"):
         assert v[later] == [], later
-    assert (v["scene"], v["bill"], v["camp"]) == (None, None, None)
+    assert (v["scene"], v["bill"], v["camp"], v["season"], v["felt"]) == (None, None, None, None, [])
 
 
 def test_a_job_that_ends_while_the_page_is_open_is_told_once_however_often_it_reads(town: Town, made: Catalogue):

@@ -32,7 +32,9 @@ def goal(d: Desk) -> str | None:
     return next((d.text(line) for line in wrote if line.stretch == latest and speaks(line, d.facts)), "") or None
 
 
-def season(d: Desk) -> SeasonView:
+def season(d: Desk) -> SeasonView | None:
+    if not any(d.facts.holds(s.when) for s in d.words.season_card):
+        return None
     now = d.facts.value((Fact.STATE, "season"))
     left = None if d.held else season_left(d.save)
     return SeasonView(d.words.own.get(f"season:{now}"), (), None, left)

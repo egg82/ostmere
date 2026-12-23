@@ -47,6 +47,6 @@ def ends() -> dict[str, object]:
 
 
 def bare() -> dict[str, object]:
-    """The first visit: no store yet, and a season that changes nothing."""
-    return {"stores": [], "season": a.Season(name="The dry weeks", effects=[], next=None, days_left=None),
+    """The first visit: no store yet, and no season."""
+    return {"stores": [], "season": None,
             "goal": a.Goal(text="Find a brush.", links=[])}

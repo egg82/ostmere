@@ -1811,7 +1811,8 @@ export interface components {
             goal: components["schemas"]["Goal"] | null;
             /** Landings */
             landings: components["schemas"]["Landing"][];
-            season: components["schemas"]["Season"];
+            /** @description Null until the game shows it. */
+            season: components["schemas"]["Season"] | null;
             /**
              * Home
              * @description The coming-home scene, played before `scene`, the lines of each part together and the parts in the order of `home_part`. Empty:

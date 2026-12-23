@@ -245,7 +245,8 @@ class View:
     at: int
     actions: int
     goal: str | None
-    season: SeasonView
+    season: SeasonView | None
+    """None until `season_card` of the sheets shows it."""
     stores: tuple[StoreView, ...]
     skills: tuple[SkillView, ...]
     cards: tuple[CardView, ...]

@@ -19,7 +19,7 @@ def wire_view(v: View) -> view.View:
     n = Names(v)
     return view.View(
         at=v.at, actions=v.actions, town=v.town, goal=None if v.goal is None else around.Goal(text=v.goal, links=[link(k) for k in v.goal_links]),
-        landings=landings(n, v.landings), season=_season(v.season), home=[home_line(s) for s in v.home],
+        landings=landings(n, v.landings), season=_season(v.season) if v.season else None, home=[home_line(s) for s in v.home],
         scene=scene(n, v.scene) if v.scene else None,
         end=end(v.end) if v.end else None, ended=[ended(n, e) for e in v.ended], talk=[line(s) for s in v.talk],
         notes=[note(x) for x in v.notes], questions=_questions(n, v), changeable=_changeable(n, v),

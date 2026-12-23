@@ -5171,7 +5171,15 @@
             "type": "array"
           },
           "season": {
-            "$ref": "#/components/schemas/Season"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Season"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null until the game shows it."
           },
           "home": {
             "description": "The coming-home scene, played before `scene`, the lines of each part together and the parts in the order of `home_part`. Empty:\nthere is none.",

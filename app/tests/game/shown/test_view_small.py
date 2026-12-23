@@ -30,6 +30,9 @@ from tests.story import small
 WOOD, OIL, SHED, ASH = StoreId("wood"), StoreId("oil"), CardId("shed"), OfferId("o_ash")
 
 
+SEASON_CARD = Screen("screen", "season_card", ALWAYS, {})
+
+
 def word(kind: str, name: str) -> Screen:
     return Screen("ui-words", f"{kind}:{name}", ALWAYS, {"kind": kind, "text": f"the {name}"})
 
@@ -55,7 +58,7 @@ def book() -> Catalogue:
     made = small.catalogue(beats=(replace(small.beat("B1"), sets=small.sets(met=True)),), lines=lines, cards=(shed, walk, late),
                            states=(small.state("met"),), questions=(asked("o_ash"),))
     people = (Screen("people", "ann", small.flag("met"), {"name": "Ann the smith"}), Screen("people", "ann", ALWAYS, {"name": "a stranger"}))
-    words = (*(word("item", s) for s in ("wood", "oil")), word("outcome", "won"), word("person", "player"), word("season", "still"),
+    words = (*(word("item", s) for s in ("wood", "oil")), word("outcome", "won"), word("person", "player"), word("season", "still"), SEASON_CARD,
              Screen("pages", "town", ALWAYS, {"name": "the town"}))
     return replace(made, screens=(*people, *words), stores=frozenset({WOOD, OIL}),
                    people={PersonId(p): (Case(ALWAYS, True),) for p in ("player", "ann", "bob")})
@@ -295,14 +298,25 @@ def test_every_id_in_the_view_is_named_and_no_other():
     assert {i for k, i in got.names if k is Named.PERSON} == {PLAYER} | {p for c in got.cards for p in (*c.out, *c.usual)}, "whose day it is"
 
 
+def test_the_season_is_shown_once_its_card_opens():
+    """`season_card` of screen.jsonl. Until it holds the page has no season, as in the opening."""
+    made = book()
+    met = replace(made, screens=tuple(replace(s, when=small.flag("met")) if s is SEASON_CARD else s for s in made.screens))
+    save = begun(met)
+    later = replace(save, story=replace(save.story, states={**save.story.states, StateId("met"): True}))
+    before, after = view(save, met), view(later, met)
+    assert (before.season, wire_view(before).season) == (None, None)
+    assert after.season and wire_view(after).season
+
+
 def test_a_missing_word_is_none_and_the_wire_takes_it():
     made = book()
     made = replace(made, lines={k: v for k, v in made.lines.items() if k != Slot.GOAL},
                    screens=tuple(s for s in made.screens if s.id != "season:still"))
     got = view(begun(made, unread=True), made)
-    assert (got.goal, got.season.name, got.picture, got.scene and got.scene.picture) == (None, None, None, None)
+    assert got.season and (got.goal, got.season.name, got.picture, got.scene and got.scene.picture) == (None, None, None, None)
     wire = wire_view(got)
-    assert (wire.goal, wire.season.name, wire.picture, wire.scene and wire.scene.picture) == (None, None, None, None)
+    assert wire.season and (wire.goal, wire.season.name, wire.picture, wire.scene and wire.scene.picture) == (None, None, None, None)
     cards = wire_view(view(begun(made), made)).cards
     assert cards and all(c.at_place is None for c in cards), "no page of their place has opened"
 
