@@ -146,7 +146,7 @@ def _start(town: Town, card: Card) -> Economy:
     took = asks(town, card, trip)
     pile = {store: n - took.get(store, 0) for store, n in state.pile.items() if n > took.get(store, 0)}
     days = own_days(card, facts)
-    lasts = _passes_in(card, facts) if card.passes and not by_level(card) else int(days * DAY) if days else town.lasts(town, card, trip) if trip and not card.at_share else None
+    lasts = passes_in(card, facts) if card.passes and not by_level(card) else int(days * DAY) if days else town.lasts(town, card, trip) if trip and not card.at_share else None
     once = card.stages is not None or not (took or lasts or first(card.work_hh, facts.holds))
     people = trip.people if trip else ()
     chances = state.chances if state.trip or not card.outcomes else parts(odds_now(town, card, people, settings))
@@ -162,7 +162,7 @@ def _start(town: Town, card: Card) -> Economy:
     return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards={**economy.cards, card.id: started})
 
 
-def _passes_in(card: Card, facts: Facts) -> int:
+def passes_in(card: Card, facts: Facts) -> int:
     return int((first(card.work_hh, facts.holds) or 0) * HOUR)
 
 

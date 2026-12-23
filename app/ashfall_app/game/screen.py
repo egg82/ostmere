@@ -11,7 +11,7 @@ from ..economy.steps import Landing
 from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
-from .told import CampView, EndedView, EndView, FeltView, HomeSpoken, Link, NoteView, OpenView, PartView, SceneView, Spoken
+from .told import CampView, ComingView, EndedView, EndView, FeltView, HomeSpoken, Link, NoteView, OpenView, PartView, SceneView, Spoken
 from .views.choices import CardView, QuestionView
 from .work import DayView, GuardView, Named, QueueView, ScreenView
 
@@ -174,6 +174,8 @@ class View:
     felt: tuple[FeltView, ...] = ()
     camp: CampView | None = None
     """In the sheets' order. `needs` is what places need, and these are the player's own."""
+    coming: ComingView | None = None
+    """None: nothing is known to come by itself, or the opening is over."""
     opened: OpenView | None = None
     """None: the opening is over, and every part of the page is open."""
     rim_top: tuple[str, ...] = ()

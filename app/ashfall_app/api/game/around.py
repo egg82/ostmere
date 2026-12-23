@@ -132,6 +132,14 @@ class Camp(Wire):
     """What is said instead of `next` once the store is there."""
 
 
+class Coming(Wire):
+    """The next new thing that comes by itself: when, and never what."""
+
+    at: At
+    later: bool
+    """It is a day off or more: `coming_later` words it, and not `coming_new`."""
+
+
 class Opened(Wire):
     """What of the page has opened, in the opening. A store that hasn't isn't sent at all."""
 

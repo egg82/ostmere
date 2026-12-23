@@ -170,6 +170,15 @@ class CampView:
 
 
 @dataclass(frozen=True)
+class ComingView:
+    """When the next new thing comes if the player changes nothing, and never what it is."""
+
+    at: int
+    later: bool
+    """It is a day off or more, which is worded another way."""
+
+
+@dataclass(frozen=True)
 class FeltView:
     """A need of the player's own that is on (cold, hungry, tired)."""
 

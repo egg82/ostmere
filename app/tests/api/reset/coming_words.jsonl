@@ -1,0 +1,2 @@
+{"id": "coming_new", "kind": "state", "text": "Something new", "where": "the head of the page", "serves": "F1ik", "from": "today:app/ashfall_app/rules/opening.toml#ui.next.unnamed"}
+{"id": "coming_later", "kind": "state", "text": "Further on", "where": "the head of the page", "serves": "F1ik", "from": "today:app/ashfall_app/rules/opening.toml#ui.next.later"}

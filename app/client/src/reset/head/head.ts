@@ -5,6 +5,7 @@ import { noteScreen } from "../../telemetry";
 import { Layer } from "../../ui/back";
 import type { ScreenContext, View } from "../shell/screen";
 import { CampBar } from "./camp";
+import { ComingLine } from "./coming";
 import { FeltRow } from "./felt";
 import { GoalLine } from "./goal";
 import { putNotes } from "../talk/notes";
@@ -23,11 +24,12 @@ export interface Folded {
 }
 
 const FOLDED: readonly { id: string; make(ctx: ScreenContext): Folded }[] = [{ id: "season", make: seasonCard }, { id: "stores", make: storesCard }];
-const TICK_MS = 5000;
+const TICK_MS = 5000, SECOND_MS = 1000;
 
 export class Head {
   readonly node = el("div", "page-head");
   private readonly goal: GoalLine;
+  private readonly coming: ComingLine;
   private readonly felt = new FeltRow();
   private readonly camp = new CampBar();
   private readonly tiles = el("div", "head-tiles");
@@ -46,6 +48,7 @@ export class Head {
 
   constructor(private readonly ctx: ScreenContext) {
     this.goal = new GoalLine(ctx);
+    this.coming = new ComingLine(ctx);
     this.cards = FOLDED.map(({ id, make }) => {
       const card = make(ctx), tile = el("button", "head-tile");
       tile.type = "button";
@@ -57,22 +60,25 @@ export class Head {
     this.return.type = "button";
     this.return.addEventListener("click", () => { this.back(); });
     this.tiles.append(...this.cards.map((c) => c.tile), this.return);
-    this.node.append(this.goal.node, this.felt.node, this.camp.node, this.tiles, ...this.cards.map((c) => c.card.panel), this.notes);
+    this.node.append(this.goal.node, this.coming.node, this.felt.node, this.camp.node, this.tiles, ...this.cards.map((c) => c.card.panel), this.notes);
     if (typeof ResizeObserver !== "undefined") {
       const watch = new ResizeObserver(() => { this.measure(); });
       watch.observe(this.goal.node);
+      watch.observe(this.coming.node);
       watch.observe(this.felt.node);
       watch.observe(this.camp.node);
       watch.observe(this.tiles);
     }
     this.unfold(null);
     window.setTimeout(this.tick, TICK_MS);
+    window.setTimeout(this.second, SECOND_MS);
   }
 
   /** `whole` but for a scene, which has the goal alone. `home`: nothing is open over the town. `under`: the screen below. */
   draw(view: View, whole: boolean, home: boolean, under: HTMLElement): void {
     this.shown = { view, whole, home, under };
     this.goal.draw(view, whole);
+    this.coming.draw(view, whole);
     this.felt.draw(view, whole);
     this.camp.draw(view, whole, this.ctx.now());
     this.tiles.hidden = !whole;
@@ -149,10 +155,15 @@ export class Head {
     else { this.camp.draw(view, true, this.ctx.now()); this.drawCards(view); }
   };
 
+  private readonly second = (): void => {
+    window.setTimeout(this.second, SECOND_MS);
+    if (this.node.isConnected && this.shown) this.coming.draw(this.shown.view, this.shown.whole);
+  };
+
   /** The screens under it are as tall as what it leaves (css/head.css). */
   private measure(): void {
     const tall = (node: HTMLElement): number => node.getBoundingClientRect().height, style = document.documentElement.style;
     style.setProperty("--goal-h", `${tall(this.goal.node)}px`);
-    style.setProperty("--head-h", `${tall(this.goal.node) + tall(this.felt.node) + tall(this.camp.node) + tall(this.tiles)}px`);
+    style.setProperty("--head-h", `${tall(this.goal.node) + tall(this.coming.node) + tall(this.felt.node) + tall(this.camp.node) + tall(this.tiles)}px`);
   }
 }

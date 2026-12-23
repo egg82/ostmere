@@ -1,24 +1,26 @@
 """What comes if nobody looks in (EN54): the save moved forward by the game's own steps, and what is seen on the way."""
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import replace
 from fractions import Fraction
 
 from ...design.catalogue import Catalogue
-from ...design.conditions import Facts
-from ...design.ids import OPENING, PLAYER, StateId
+from ...design.conditions import Fact, Facts, Name, Value
+from ...design.facts import KeptFacts
+from ...design.ids import OPENING, PLAYER, PersonId, StateId
 from ...economy import steps
-from ...economy.cards import asks, state_of
+from ...economy.cards import asks, passes_in, state_of
 from ...economy.hands.mixes import shares_of
 from ...economy.hands.until import units
 from ...economy.limits.floors import floor, spare
+from ...economy.limits.levels import to_come
 from ...economy.loop import Instant, Loop
 from ...economy.settling.spans import reaches
 from ...economy.skills.learning import rising
 from ...economy.skills.tops import reach
-from ...economy.stages import goes
+from ...economy.stages import by_level, goes
 from ...economy.state import Day, Economy, SkillAt, StoreAt, StoreShare
 from ...economy.steps import Forecast, Landing, Step, Stop
-from ...economy.stores import NO_CAP, amount_in, cap
+from ...economy.stores import NO_CAP, Town, amount_in, cap
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..actions import Action, GiveAnswer, Refusal, SceneShown, Why
@@ -26,6 +28,7 @@ from ..doing import do
 from ..going import go, here
 from ..known import Seam
 from ..save import Save
+from ..told import ComingView
 from ..work import GoalView
 from .desk import Desk, desk
 
@@ -138,3 +141,69 @@ def _of_skills(d: Desk, at: Instant) -> Iterator[GoalView]:
         lands = reaches(rate, town.economy.time, work * RATE_SCALE - learned.part)
         if lands is not None:
             yield GoalView(SkillAt(skill, stands.level + 1), name, lands)
+
+
+FAR = 86_400
+"""From here on today's page has the other wording."""
+
+
+class _Then:
+    """What a condition reads once the time or a level has moved on, and all else as it is now."""
+
+    kept: Mapping[str, Value] = {}
+
+    def __init__(self, now: Facts) -> None:
+        self.now, self.moved = now, dict[Name, Value]()
+
+    def value(self, name: Name) -> Value | frozenset[str]:
+        return self.moved[name] if name in self.moved else self.now.value(name)
+
+    def busy(self, person: PersonId) -> CardId | None:
+        return self.now.busy(person)
+
+
+def coming(d: Desk) -> ComingView | None:
+    """The first second at which a scene of the opening that has something to say lands, by the clock and today's rates alone. Whatever
+    waits for the player as well isn't known to come."""
+    if not d.first_day:
+        return None
+    at_rest = _without_hands(d)
+    facts, catalogue, now = at_rest.town.facts, d.catalogue, d.save.economy.time
+    waits = [b for b in catalogue.lands_now if b.id not in d.save.story.seen and not facts.holds(b.when)
+             and any(line.text for line in catalogue.lines.get(str(b.id), ()))]
+    rules = {name: rule for name, rule in catalogue.rules.items() if (fixed := catalogue.states[StateId(name)].fixed) is None or not facts.holds(fixed)}
+    source = _Then(facts)
+    then = KeptFacts(rules, {b.id: b.when for b in catalogue.beats.values()}, source)
+    turns = sorted([*_levels(at_rest), *_stages(at_rest.town)], key=lambda turn: turn[0])
+    for at, told in turns:
+        source.moved.update(told)
+        then.changed(*told)
+        if any(then.holds(b.when) and then.holds(b.hush) for b in waits):
+            return ComingView(at, at - now >= FAR)
+    return None
+
+
+def _without_hands(d: Desk) -> Instant:
+    """The town with the player at nothing: what a tap or the player's mix brings doesn't come by itself."""
+    economy = d.save.economy
+    if economy.days.get(PLAYER, Day(None)) == Day(None):
+        return d.at
+    return Loop(replace(economy, orders=replace(economy.orders, queue=()), days={**economy.days, PLAYER: Day(None)}), d.catalogue, d.facts).now()
+
+
+def _levels(at_rest: Instant) -> Iterator[tuple[int, Mapping[Name, Value]]]:
+    for state, (at, on) in to_come(at_rest.town, at_rest.table).items():
+        yield at, {(Fact.STATE, state): on}
+
+
+def _stages(town: Town) -> Iterator[tuple[int, Mapping[Name, Value]]]:
+    """Of each card that passes by itself: the end of the stage under way, and of those after it that wait for nothing."""
+    for name, state in town.economy.cards.items():
+        card = town.plan.catalogue.cards[name]
+        if state.ends is None or not card.passes or card.stages is None:
+            continue
+        lasts = 0 if by_level(card) or asks(town, card, None) else passes_in(card, town.facts)
+        for more, stage in enumerate(range(state.stage + 1, card.stages + 1)):
+            if more and (not lasts or stage in card.needs):
+                break
+            yield state.ends + more * lasts, {(Fact.STAGE, name): stage, (Fact.DONE, name): stage >= card.stages}
