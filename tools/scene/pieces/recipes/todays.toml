@@ -48,20 +48,24 @@ lit = { today = "day_one.dayone_pieces.camp_fire 1" }
 [opened_fireback]
 stones = { today = "day_one.dayone_pieces.fireback" }
 
-[opened_lean_to]
-built = { today = "day_one.dayone_pieces.lean_to" }
 
-[opened_larder]
-built = { today = "day_one.dayone_pieces.larder" }
+[night_eyes]
+eyes = { today = "day_four.dayfour_world.eyes" }
 
-[opened_rack]
-poles = { today = "day_one.dayone_pieces.smoke_rack" }
+[scored_line]
+line = { today = "day_eight.dayeight_world.scored_line" }
 
-[opened_shelter]
-built = { today = "day_one.dayone_pieces.shelter" }
+[wall_gate]
+shut = { today = "day_eight.dayeight_made.gate" }
 
-[opened_woodstack]
-built = { today = "day_one.dayone_pieces.woodstack" }
+[road_smokes]
+smokes = { today = "day_eight.dayeight_world.road_smoke walls" }
 
-[opened_stones]
-few = { today = "day_one.dayone_pieces.stones" }
+[stake_hut]
+hut = { today = "day_eleven.dayeleven_made.hut" }
+
+[tally_stump]
+one_cut = { today = "day_eleven.dayeleven_made.tally_board" }
+
+[leaning_spear]
+leaning = { today = "day_four.dayfour_made.spear_leaning" }
