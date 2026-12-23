@@ -14,7 +14,7 @@ from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import Refusal, Send, SetQueue, SetRules, Why
 from ashfall_app.game.api import Done, act, advance, view, visit
 from ashfall_app.game.save import Save
-from tests.economy.small import HOUR, line
+from tests.economy.small import HAND_HOUR, HOUR, line
 from tests.game.joined import start
 from tests.game.opening.cut_in.test_cut_in import FIRST, SECOND, at_work, by_entry, by_rule, has_hands, tap, tapped_card
 from tests.game.opening.cut_in.test_cut_in import made as jobs_made
@@ -80,7 +80,7 @@ def test_it_takes_the_hands_from_a_card_that_an_entry_or_a_rule_has(put: Callabl
     after = tap(save, catalogue, RING, NOW)
     assert (has_hands(after), after.economy.orders.queue) == (RING, queue)
     work = after.economy.cards[FIRST].work
-    assert work is not None and work.start_value == HOUR
+    assert work is not None and work.start_value == HAND_HOUR
 
 
 @pytest.mark.parametrize("at_line", [queued_line, ruled_line, lapsed_line])
