@@ -12,7 +12,7 @@ from sheet_walk import one_visit
 from sheet_words import holds
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Join, Name, Value
+from ashfall_app.design.conditions import Name, Value
 from ashfall_app.design.ids import BeatId, StateId
 from ashfall_app.design.records import OnStage
 from ashfall_app.engine.core.ids import CardId, LineKey, OfferId
@@ -20,6 +20,7 @@ from ashfall_app.game.calendar import DAY, Asks, Calendar
 from ashfall_app.game.save import Save
 from ashfall_app.game.visits import visit
 from ashfall_app.story.state import Asked, Finish, Since
+from tests.story.reader_rules import RULES, Ruled
 from tests.story.small import World, names, new
 
 LONG_AGO = 60
@@ -27,27 +28,21 @@ LONG_AGO = 60
 VISITS = (0, 0, 0, 3, 0, 0, 14, 0)
 """Days away before each visit compared. The second return comes once `just_back` can hold again."""
 MISSED = 0.2
-NEVER = Join(False, ())
 CALENDAR = (StateId("away"), StateId("just_back"))
 
 
 @dataclass(frozen=True)
 class Compared:
     away: int
-    reader: tuple[str, ...]
-    ruled: tuple[str, ...]
-    """The reader's by the two rulings it hasn't got: story order (EN15), and no scene whose `when` has ended by its turn (319)."""
-    ended: tuple[str, ...]
-    """Those that 319 kept back."""
+    by_rules: tuple[tuple[str, ...], ...]
+    """The reader's, then with each of reader_rules.RULES added to it."""
     game: tuple[str, ...]
-    unbarred: tuple[str, ...]
-    """The game's with nobody out but those a scene `waits_for`, and nothing hushed: EN12 and EN19 as the reader has them."""
-    nobody_out: tuple[str, ...]
-    """With the first of the two put aside alone."""
-    out: frozenset[str]
-    """Everybody out on a job."""
-    hushing: tuple[str, ...] = ()
-    """The states that hushed the town by the end of the visit."""
+    reader: tuple[str, ...] = ()
+
+    def why(self) -> list[str]:
+        """The rules that change what the reader plays, and `fault` if the game's differs from the reader's with all of them."""
+        changed = [rule for rule, before, after in zip(RULES, self.by_rules[:-1], self.by_rules[1:], strict=True) if before != after]
+        return [*changed, *(["fault"] if self.game != self.by_rules[-1] or self.reader != self.by_rules[0] else [])]
 
 
 class Economy(World):
@@ -70,16 +65,14 @@ class Watched(Table):
         self.finished, self.played = list[Finish](), list[str]()
         self.away_before = self.away_now = 0
         self.copied: Compared | None = None
-        self.ended: list[str] | None = None
         super().__init__(sheets, run)
 
     def visit(self, order: list[str], away: int = 0) -> str:
-        self.finished, self.played, self.copied = [], [], None
+        self.finished, self.played, self.copied = [], list[str](), None
         self.away_before, self.away_now = int(str(self.run.states["away"])), away
         page = super().visit(order, away)
         assert self.copied is not None
-        self.compared.append(replace(self.copied, reader=tuple(self.played),
-                                     hushing=tuple(s["id"] for s in self.book.states("hushes") if self.run.value("state", s["id"]))))
+        self.compared.append(replace(self.copied, reader=tuple(self.played)))
         return page
 
     def finish(self, card: Record, stage: int) -> None:
@@ -93,24 +86,9 @@ class Watched(Table):
 
     def scenes(self) -> None:
         self.copied = self.copied or self.game(self)
-        ruled, ended = self._ruled()
-        self.copied = replace(self.copied, ruled=ruled, ended=ended)
         super().scenes()
-
-    def _ruled(self) -> tuple[tuple[str, ...], tuple[str, ...]]:
-        """The same scenes by the two rulings, on a copy of the run."""
-        run, ordinary, page = self.run, self.book.ordinary, self.page
-        self.run, self.page, self.ended = deepcopy(run), [], []
-        self.book.ordinary = [b | {"light": "day"} for b in ordinary]
-        super().scenes()
-        out = tuple(self.played), tuple(self.ended)
-        self.run, self.page, self.ended, self.book.ordinary, self.played = run, page, None, ordinary, []
-        return out
 
     def scene(self, beat: Record) -> None:
-        if self.ended is not None and not holds(beat["when"], self.run):
-            self.ended.append(beat["id"])
-            return
         self.played.append(beat["id"])
         super().scene(beat)
 
@@ -120,7 +98,9 @@ def compare(made: Catalogue, sheets: list[Sheet], seed: int = 0) -> list[Compare
     has missed some of the two stretches before, so that older scenes wait too."""
     book = _upto(made, sheets)
     run = Run(day=LONG_AGO - 0.5, visited=list(range(LONG_AGO)))
-    table = Watched([replace(s, head=s.head | {"opens": "always"}) for s in sheets], run, lambda t: _game(book, t))
+    opened = [replace(s, head=s.head | {"opens": "always"}) for s in sheets]
+    ruled = Ruled(opened, deepcopy(run))
+    table = Watched(opened, run, lambda t: _game(book, t, ruled))
     run.at["start"] = (0, 0)
     order, rng = [c["id"] for s in sheets for c in s["play"]], Random(f"{seed} {sheets[-1].id}")
     for sheet in sheets[:-1]:
@@ -152,17 +132,10 @@ def _upto(made: Catalogue, sheets: list[Sheet]) -> Catalogue:
                    beats={i: b for i, b in made.beats.items() if b.stretch in ids})
 
 
-def _game(book: Catalogue, table: Watched) -> Compared:
-    save = _save(book, table)
+def _game(book: Catalogue, table: Watched, ruled: Ruled) -> Compared:
     jobs = {p: c["id"] for c in table.cards() if table.run.stages.get(c["id"], 0) < (c["stages"] or 1) for p in table.run.sent.get(c["id"], [])}
-
-    def play(out: Mapping[str, str], book: Catalogue) -> tuple[str, ...]:
-        return tuple(names(visit(save, book, _now(table.run), Asks.OPENS, Economy(table.run, out).seam())))
-
-    # `out` can't say whom a scene waits for, so those scenes are barred here by the reader's own rule.
-    free = replace(book, beats={i: replace(b, hush=NEVER) if set(b.waits_for) & set(jobs) else b for i, b in book.beats.items()})
-    unbarred = replace(free, beats={i: replace(b, hush=NEVER if b.hush is NEVER else ALWAYS) for i, b in free.beats.items()})
-    return Compared(table.away_now, (), (), (), play(jobs, book), play({}, unbarred), play({}, free), frozenset(jobs))
+    got = visit(_save(book, table), book, _now(table.run), Asks.OPENS, Economy(table.run, jobs).seam())
+    return Compared(table.away_now, ruled.by_rules(table.run, jobs), tuple(names(got)))
 
 
 def _untold(book: Catalogue, run: Run, finished: list[Finish]) -> list[Finish]:
