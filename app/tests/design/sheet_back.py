@@ -9,7 +9,7 @@ from ashfall_app.design.cards import AddTo, BillLine, ByCrew, Card, Crew, Due, E
 from ashfall_app.design.conditions import ALWAYS, Atom, Cases, Condition, Fact, Join, Not
 from ashfall_app.design.effects import (Bound, CardTarget, ConsumerTarget, CrewTarget, Effect, Measured, PersonTarget, PlaceTarget,
                                         StateTarget)
-from ashfall_app.design.records import Answer, Beat, Blank, Line, Move, OnStage, Question, Slot, StateDef
+from ashfall_app.design.records import Answer, Beat, Blank, Line, Move, OnStage, PieceTarget, Question, Screen, Slot, StateDef
 
 type Said = dict[str, Any]
 
@@ -93,7 +93,7 @@ def question(q: Question) -> Said:
 
 def effect(e: Effect) -> Said:
     acts = {"on": e.on.value, "of": e.of, "op": e.op.value, "per": None if e.per.value == "standing" else e.per.value,
-            "scope": e.scope, "unit": e.unit, "in": e.held_in and e.held_in.value, "every": e.every if e.every != 1 else None}
+            "scope": e.scope, "unit": e.unit, "in": e.held_in and e.held_in.value, "every": e.every if e.every != 1 else None, "person": e.person}
     return {"when": when(e.when), "amount": "game" if isinstance(e.amount, Measured) else e.amount, "acts": acts}
 
 
@@ -120,6 +120,11 @@ def flow(items: tuple[tuple[str, Any], ...]) -> list[Said]:
     return [{"what": str(i), "amount": n} for i, n in items]
 
 
+def drawn(spot: Cases[str]) -> Any:
+    """One that always holds was no list."""
+    return spot[0].value if len(spot) == 1 and spot[0].when == ALWAYS else cases(spot, "spot")
+
+
 def card(c: Card) -> Said:
     s = c.standing
     again = c.again if c.again is None or isinstance(c.again, Atom | Not | Join) else (
@@ -138,7 +143,8 @@ def card(c: Card) -> Said:
         "at_once": c.at_once, "at_share": c.at_share, "until": c.until and when(c.until),
         "again": again if isinstance(again, str | None) else when(again),
         "takes_over": [{"when": when(w), "card": i} for w, i in c.takes_over], "lands": "light" if c.at_dawn else None,
-        "crosses": c.crosses, "street": c.street, "heat": "full" if c.full_heat else None, "at_once": c.at_once, **_doer(c)}
+        "crosses": c.crosses, "street": c.street, "heat": "full" if c.full_heat else None, "at_once": c.at_once,
+        "spot": drawn(c.spot), **_doer(c)}
 
 
 def crew(c: Crew) -> Said:
@@ -187,3 +193,15 @@ def fields(found: Mapping[str, object]) -> Any:
             return [back(v, key) for v in value]
         return Fraction(repr(value)) if isinstance(value, float) else value
     return full(back(found, ""))
+
+
+def screen(s: Screen) -> Any:
+    """With what its typed fields hold put back beside the spot it belongs to."""
+    out = fields(s.fields) | full({"instead": cases(s.instead, "spot")})
+    for side, to in s.goes_with.items():
+        what, name = (("person", to.person) if isinstance(to, PersonTarget) else ("piece", to.piece) if isinstance(to, PieceTarget)
+                      else ("card", to.card))
+        (out[side] if side else out)["with"] = {what: str(name)}
+    for side, spot in s.idle.items():
+        (out[side] if side else out)["idle"] = spot
+    return out

@@ -1,0 +1,63 @@
+"""Where everybody and everything stands: a spot in a picture, or what they go with."""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+import pytest
+import sheet_places as places
+from sheet_model import Record, load, shared
+from sheets import ROOT
+
+SHEETS = load(ROOT)
+
+
+@pytest.mark.parametrize(("change", "wrong"), [
+    ({"spot": "no_such"}, "no spot called no_such"),
+    ({"spot": "follows"}, "`follows` and `with` go together"),
+    ({"spot": "yard", "with": {"person": "lucy"}}, "`follows` and `with` go together"),
+    ({"spot": "follows", "with": {"person": "nobody_such"}}, "it can't go with {'person': 'nobody_such'}"),
+    ({"spot": "follows", "with": {"person": "lucy", "card": "clay_hearth"}}, "it can't go with {'person': 'lucy', 'card': 'clay_hearth'}"),
+    ({"spot": "work"}, "`work` and `idle` go together"),
+    ({"spot": "work", "idle": "none"}, "no spot called none"),
+    ({"spot": [{"when": "seen:K1", "spot": "yard"}]}, "no spot that always holds"),
+    ({"spot": [{"when": "seen:no_such", "spot": "yard"}, {"when": "always", "spot": "yard"}]}, "no seen called 'no_such' in 'seen:no_such'"),
+])
+def test_somebody_who_stands_nowhere_is_found(change: Record, wrong: str) -> None:
+    sheets = [copy.deepcopy(SHEETS[0]), *SHEETS[1:]]
+    person: Record = next(p for p in sheets[0]["people"] if p["person"] == "lucy" and p["day"])
+    person["day"] = {"at": "the yard", "pose": "standing", **change}
+    assert places.problems(SHEETS, ROOT) == []
+    assert places.problems(sheets, ROOT) == [f"{sheets[0].id}: lucy: {wrong}"]
+
+
+@pytest.mark.parametrize("there", [{"person": "lucy"}, {"piece": "camp_fire"}, {"card": "clay_hearth"}])
+def test_somebody_can_go_with_a_person_a_thing_or_a_card(there: Record) -> None:
+    sheets = [copy.deepcopy(SHEETS[0]), *SHEETS[1:]]
+    sheets[0]["people"][0]["day"] = {"at": "beside it", "pose": "standing", "spot": "follows", "with": there}
+    assert places.problems(sheets, ROOT) == []
+
+
+def test_a_thing_never_drawn_and_a_card_with_no_real_spot_are_found() -> None:
+    sheets = [copy.deepcopy(SHEETS[0]), *SHEETS[1:]]
+    thing, card = sheets[0]["scene"][0], sheets[0]["play"][0]
+    thing["day"] = thing["night"] = None
+    card["spot"] = "follows"
+    assert places.problems(sheets, ROOT) == [f"{sheets[0].id}: scene {thing['id']}: drawn neither by day nor by night", f"{sheets[0].id}: card {card['id']}: no spot called follows"]
+
+
+@pytest.mark.parametrize(("stem", "change", "wrong"), [
+    ("pages", {"name": [{"when": "seen:B14", "name": "The town"}]}, "page town: no name that always holds"),
+    ("pages", {"picture": [{"when": "always", "picture": "barn"}]}, "page town: no picture called barn"),
+    ("spots", {"instead": [{"when": "seen:no_such", "spot": "yard"}]}, "no seen called 'no_such' in 'seen:no_such'"),
+    ("spots", {"instead": [{"when": "always", "spot": "work"}]}, "no spot called work"),
+])
+def test_a_page_or_a_spot_with_a_bad_case_is_found(tmp_path: Path, stem: str, change: Record, wrong: str) -> None:
+    for name in ("pages", "pictures", "spots"):
+        records = shared(ROOT, name)
+        if name == stem:
+            records[0].update(change)
+        (tmp_path / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in records), encoding="utf-8")
+    found = places.problems(SHEETS, tmp_path)
+    assert len(found) == 1 and found[0].endswith(wrong)

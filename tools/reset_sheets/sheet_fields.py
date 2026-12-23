@@ -1,4 +1,4 @@
-"""Check the fields a build reads against the lists they come from: pages, pictures, spots and the vocabulary of what a rate acts on."""
+"""Check the fields a build reads against the lists they come from, such as the vocabulary of what a rate acts on."""
 from __future__ import annotations
 
 from collections import defaultdict
@@ -7,6 +7,7 @@ from pathlib import Path
 
 from sheet_model import Record, Sheet, change_of, shared
 from sheet_pieces import problems as pieces
+from sheet_places import problems as places
 from sheet_standing import problems as standing
 
 OPEN: dict[str, set[None]] = {"per": {None}, "scope": {None}}
@@ -15,8 +16,7 @@ PLAYS = ("once", "bed", "music", "silence", "stop")
 
 
 def problems(sheets: list[Sheet], root: Path) -> list[str]:
-    pages, pictures = {p["place"] for p in shared(root, "pages")}, {p["picture"] for p in shared(root, "pictures")}
-    spots, words = {s["id"] for s in shared(root, "spots")}, defaultdict[str, set[str | None]](set)
+    words = defaultdict[str, set[str | None]](set)
     for word in shared(root, "acts-vocabulary"):
         words[word["field"]].add(word["value"])
     out, rates, drawn = list[str](), set[str](), set[str]()
@@ -24,11 +24,11 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
         rates |= {f"{sheet.id}/{r['id']}" for r in sheet["rates"]}
         drawn |= {s["id"] for s in sheet["scene"]}
         out += [f"{sheet.id}: scene {s['id']} takes over {r}, which isn't an earlier one" for s in sheet["scene"] for r in s.get("takes_over", []) if r not in drawn]
-        out += [f"{sheet.id}: {x}" for x in (*_places(sheet, pages, pictures, spots), *_acts(sheet, words, rates), *_named(sheet))]
+        out += [f"{sheet.id}: {x}" for x in (*_sounds(sheet), *_acts(sheet, words, rates), *_named(sheet))]
     out += _before(sheets)
     ui = shared(root, "ui-words")
     out += twice(ui)
-    return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root)
+    return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root) + places(sheets, root)
 
 
 def twice(ui: list[Record]) -> Iterator[str]:
@@ -39,16 +39,7 @@ def twice(ui: list[Record]) -> Iterator[str]:
     yield from (f"ui-words: {i} is there more than once, as {', '.join(k)}" for i, k in kinds.items() if len(k) > 1 and sorted(k) != ["bill", "setting"])
 
 
-def _places(sheet: Sheet, pages: set[str], pictures: set[str], spots: set[str]) -> Iterator[str]:
-    for kind in ("beats", "offers", "play"):
-        yield from (f"{kind} {r['id']}: no page called {r.get('place')}" for r in sheet[kind] if r.get("place") not in pages)
-    yield from (f"beats {b['id']}: no picture called {b.get('backdrop')}" for b in sheet["beats"] if b.get("backdrop") not in pictures)
-    sides: list[tuple[str, Record]] = [(p["person"], p[side]) for p in sheet["people"] for side in ("day", "night") if p[side]]
-    for who, side in [*sides, *((s["id"], s) for s in sheet["scene"])]:
-        spot: str | list[Record] | None = side.get("spot")
-        cases: list[str | None] = [c["spot"] for c in spot] if isinstance(spot, list) else [spot]
-        yield from (f"{who}: no spot called {c}" for c in cases if c not in spots)
-    yield from (f"line {x['id']}: its tap needs a name and a spot in a picture" for x in sheet["lines"] if "tap" in x and not _tap(x["tap"], spots))
+def _sounds(sheet: Sheet) -> Iterator[str]:
     yield from (f"screen {s['id']}: a caption goes on a sound that plays, in words" for s in sheet["screen"]
                 if "caption" in s and ("sound" not in s or s.get("plays") not in ("once", "bed") or not _said(s["caption"])))
     yield from (f"screen {s['id']}: a sound can't play as {s.get('plays')}" for s in sheet["screen"] if "sound" in s and s.get("plays") not in PLAYS)
@@ -82,10 +73,6 @@ def _before(sheets: list[Sheet]) -> Iterator[str]:
                 yield from (f"{sheet.id}: people {n}, {who}: no earlier {there} to read its {part} from" for part, there in before.items() if (who, there, part) not in said)
                 own += [(who, side, part) for part in ("spot", "pose") if record[side] and part not in before]
             said |= set(own)
-
-
-def _tap(tap: Record | bool, spots: set[str]) -> bool:
-    return isinstance(tap, dict) and set(tap) == {"name", "spot"} and bool(str(tap["name"]).strip()) and tap["spot"] in spots - {"follows", "work", "none"}
 
 
 def _acts(sheet: Sheet, words: dict[str, set[str | None]], rates: set[str]) -> Iterator[str]:

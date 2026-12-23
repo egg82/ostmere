@@ -125,8 +125,19 @@ def test_what_a_real_party_takes_along_stops_nobody(made: Catalogue) -> None:
         only = replace(only, effects={rate.id: rate}, cards={card.id: replace(card, inputs=(), needs={})})
         assert isinstance(card.doer, ByParty)
         for stock, left in ((3, 2), (0, 0)):
-            loop = begun(send(holding(**{store: stock}), card.id, card.doer.come[:1]), only, out=12)
+            loop = begun(send(holding(**{store: stock}), card.id, (rate.person,) if rate.person else card.doer.come[:1]), only, out=12)
             assert loop.run(1) is None and state_of(loop.economy, card.id).trip and there(loop.economy, store) == left
+
+
+def test_the_one_real_rate_with_a_person_takes_nothing_when_others_walk(made: Catalogue) -> None:
+    ((rate, who),) = [(replace(e, when=ALWAYS), e.person) for e in made.effects.values() if e.person]
+    only, (card,) = alone(made, "walk_2")
+    only = replace(only, effects={rate.id: rate}, cards={card.id: replace(card, inputs=(), needs={})})
+    assert isinstance(card.doer, ByParty) and who in card.doer.come
+    others = tuple(p for p in card.doer.come if p != who)
+    for people, left in ((others[:1], 3), (others[:2], 3), ((*others[:1], who), 2)):
+        loop = begun(send(holding(smoked_strips=3), card.id, people), only, out=12)
+        assert loop.run(1) is None and state_of(loop.economy, card.id).trip and there(loop.economy, "smoked_strips") == left
 
 
 def test_only_a_walk_in_the_open_has_its_food_set(made: Catalogue) -> None:
