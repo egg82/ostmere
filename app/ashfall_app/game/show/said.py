@@ -9,6 +9,7 @@ from ...design.sides import point
 from ...story.reading import Working
 from ...story.state import Said
 from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TapOn, Voice
+from .before import kept_back
 from .desk import Desk
 
 VOICES = {"telling": Voice.TELLING, "journal": Voice.JOURNAL}
@@ -77,7 +78,5 @@ def talk(d: Desk) -> tuple[Spoken, ...]:
 
 
 def notes(d: Desk) -> tuple[NoteView, ...]:
-    """Today's may have come with the scene that is unread."""
-    today = d.real.calendar.days
     return tuple(NoteView(n.said.line, n.said.text, None, ()) for n in d.real.page.notes
-                 if not n.dismissed and not (d.held and n.said.dawn >= today))
+                 if not n.dismissed and not kept_back(d.real, n.said))
