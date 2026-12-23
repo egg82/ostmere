@@ -65,6 +65,10 @@ def digest(found: Mapping[str, tuple[type, str]]) -> str:
 VERSION = digest(SHAPES)
 
 
+def _kind(value: object) -> type:
+    return type(value)
+
+
 class _Writer:
     def __init__(self) -> None:
         self.rows: list[str] = []
@@ -88,7 +92,7 @@ class _Writer:
         return [self.put(v) for v in values]
 
     def row(self, value: Any) -> list[object]:
-        kind: type = type(value)
+        kind = _kind(value)
         name = kind.__name__
         if name in SHAPES and SHAPES[name][0] is kind:
             if name not in FIELDS:
