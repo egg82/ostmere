@@ -68,6 +68,9 @@ class KeptFacts:
 
     def holds(self, when: Condition) -> bool:
         """Kept under the tree's `id`: hashing a long rule costs more than reading it."""
+        known = self._answers.get(id(when))   # nearly every call ends here, before the lambdas are made
+        if known is not None:
+            return bool(known)
         return bool(self._keep(id(when), lambda: holds(when, self.value), lambda: reads(when), when))
 
     def _keep(self, key: _Key, work: Callable[[], Value], read: Callable[[], Iterable[Name]],
