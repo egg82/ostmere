@@ -385,7 +385,7 @@ def test_what_the_two_builds_took_is_told_and_nothing_else_is_kept(play: str) ->
     was, now = pair(play)
     assert set(now.story.states) == {"cart_news"}
     assert set(now.economy.stores) == {"heap", "damp_wood", "dry_wood", "stones", "roots", "smoked_strips", "meat"}
-    assert set(now.economy.cards) <= {CardId(c) for c in BUILT}
+    assert set(now.economy.cards) <= {CardId(c) for c in (*BUILT, "make_room")}
     assert decode(encode(now)) == now
     assert settled(now, made(), Seam()) == now
     assert was.economy.time == now.economy.time

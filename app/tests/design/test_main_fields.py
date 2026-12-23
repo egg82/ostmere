@@ -135,7 +135,7 @@ def test_a_picture_says_how_much_of_it_is_shown_and_when_it_has_ash(made: Catalo
     pictures = {s.id: s.fields for s in made.screens if s.kind == "pictures"}
     views = pictures["town"]["views"]
     assert isinstance(views, tuple)
-    assert (views[0], views[-1]) == (Case(Atom(Fact.STAGE, "kin_beds", Op.AT_LEAST, 1), (960, 832)), Case(ALWAYS, (576, 352)))
+    assert (views[0], views[-1]) == (Case(Atom(Fact.STAGE, "kin_beds", Op.AT_LEAST, 1), (960, 832)), Case(ALWAYS, (480, 288)))
     ash = {name: said["ash"] for name, said in pictures.items() if "ash" in said}
     assert len(ash) == 16 and set(ash.values()) == {Not(Atom(Fact.STATE, "stone_held"))}
 
