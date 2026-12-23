@@ -31,9 +31,9 @@ assert.ok(root.hidden);
 const bursts = (c: object | null, whole = true): boolean => { root.classList.remove("burst"); draw(c, 0, whole); return root.classList.contains("burst"); };
 const next = { ...camp, level_from: 30, level_to: 50 };
 const fresh = new CampBar();
-fresh.draw({ camp } as unknown as View, true, 0);
+fresh.draw({ camp: camp as object } as View, true, 0);
 assert.ok(!fresh.node.classList.contains("burst"));
-fresh.draw({ camp: next } as unknown as View, true, 0);
+fresh.draw({ camp: next as object } as View, true, 0);
 assert.ok(fresh.node.classList.contains("burst"));
 assert.ok(!bursts(camp));
 assert.ok(!bursts(next, false));
@@ -43,5 +43,5 @@ assert.ok(!bursts(null));
 assert.ok(bursts(camp));
 
 // the clock brings the store to its level: what the game says of it now is asked for, once it is there and never while it is held short
-const seen = (c: object, now: number): boolean => turned({ at: 5, stores: [], camp: c } as unknown as View, now);
+const seen = (c: object, now: number): boolean => turned({ at: 5, stores: [] as object[], camp: c } as View, now);
 assert.deepEqual([seen(camp, 19), seen(camp, 20), seen(held, 90), seen({ ...camp, level_to: null }, 90), seen({ ...camp, level_to: 12 }, 90)], [false, true, false, false, false]);
