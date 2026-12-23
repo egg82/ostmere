@@ -127,10 +127,11 @@ def test_what_is_counted_is_kept_only_for_the_very_save_it_was_read_from() -> No
     changed = ((replace(save, economy=holding(pale_ash=1)), book, seam, (True, 0)),
                (with_states(save, q="yes"), book, seam, (False, 1)),
                (replace(save, calendar=replace(save.calendar, away=3)), book, seam, (False, 1)),
-               (with_states(save, q="yes"), replace(book, questions={}), seam, (False, 0)),
                (save, book, Seam(lambda _, made: FromEconomy(holding(pale_ash=1), made)), (True, 0)))
     for its_save, its_book, its_seam, answer in changed:
         assert (read(save, book, seam), read(its_save, its_book, its_seam), read(save, book, seam)) == ((False, 0), answer, (False, 0))
+    yes = with_states(save, q="yes")
+    assert (read(yes, book, seam), read(yes, replace(book, questions={}), seam)) == ((False, 1), (False, 0))
     watched = Seam(Watched)
     assert (read(save, book, watched), read(replace(save, actions=9), book, watched), len(measured)) == ((False, 0), (False, 0), 1)
 

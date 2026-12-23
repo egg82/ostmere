@@ -7,7 +7,7 @@ from ashfall_app.design.conditions import Not
 from ashfall_app.engine.core.ids import OfferId
 from ashfall_app.game.visits import settled
 from ashfall_app.story.state import Reply
-from tests.story.asking import give, gone_past, is_, is_open, left, on_screen, question, see, state_of
+from tests.story.questions.asking import give, gone_past, is_, is_open, left, on_screen, question, see, state_of
 from tests.story.small import World, beat, both, catalogue, flag, look, new, seen, sets, state, with_states
 
 Q = OfferId("q")

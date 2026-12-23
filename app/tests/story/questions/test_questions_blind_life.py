@@ -4,7 +4,7 @@ import pytest
 from ashfall_app.design.conditions import Atom, Condition, Fact, Not
 from ashfall_app.story.state import Reply
 
-from tests.story.blind import ASK, OTHER, World, ask, book_of, left, on_screen, opened, put, reply_of, state_of, visits
+from tests.story.questions.blind import ASK, OTHER, World, ask, book_of, left, on_screen, opened, put, reply_of, state_of, visits
 from tests.story.small import both, flag, line, new, state
 
 
