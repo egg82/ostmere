@@ -72,7 +72,7 @@ def test_a_skill_that_the_mix_teaches_has_its_next_level(town: Town) -> None:
     town.serve(catalogue=replace(GOALS_GAME, cards={**GOALS_GAME.cards, dig.id: dig}, effects=lifts))
     page.done(RESTS)
     levels = [g for g in _goals(page, "digs") if g["until"]["kind"] == "skill"]
-    assert [(g["until"]["skill"], g["until"]["name"], g["until"]["level"]) for g in levels] == [(SKILL, f"the {SKILL}", 1)]
+    assert [(g["until"]["skill"], g["until"]["name"], g["until"]["level"]) for g in levels] == [(SKILL, f"the {SKILL}", 2)]
     page.done({"kind": "set_queue", "queue": [{"kind": "mix", "mix": "digs", "until": _until(levels[0])}]})
     page.town.game.clock.tick(levels[0]["lands_at"] - page.view["at"] - 1)
     assert len(page.town.open()["view"]["queued"]) == 1
