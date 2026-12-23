@@ -64,8 +64,8 @@ def test_one_that_is_taken_out_of_the_queue_lets_go_of_the_hands() -> None:
 
 
 def test_it_begins_once_the_stores_hold_all_that_it_takes() -> None:
-    """Four roots a run, and one comes in an hour."""
-    loop = through(lined(POTS, made=FED), 4 * HOUR)
+    """Four roots a run, and one comes in an hour. The player looks with one there."""
+    loop = through(through(lined(POTS, made=FED), HOUR), 4 * HOUR)
     assert there(loop.economy, "wood") == 4 and on(loop) == {PLAYER: {"pot": 1}}
     assert there(through(loop, 6 * HOUR).economy, "meals") == 2 and loop.economy.orders.queue == ()
 
