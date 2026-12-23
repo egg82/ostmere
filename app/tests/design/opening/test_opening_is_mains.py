@@ -1,4 +1,4 @@
-"""To the end of day_one.toml, the opening's sheets against the three rule files of the old game: every word, cost and time, whole and in order."""
+"""To the offer at the end of day_two.toml, the opening's sheets against the three rule files of the old game: every word, cost and time, whole and in order."""
 import json
 import re
 import tomllib
@@ -12,8 +12,11 @@ from tests.design.opening.opening_sheets import OPENING, Row, rows
 
 RULES = Path(__file__).resolve().parents[3] / "ashfall_app" / "rules"
 FILES = ("opening.toml", "days/week_one/day_one.toml", "days/week_one/day_two.toml")
+NOT_YET = {"walk_ridge", "n1_walk_ridge", "t_walk_out", "t_walk_out_2", "t_walk_out_3", "t_walk_out_4", "t_b4_went", "t_b4_she_went",
+           "walk", "walk_out", "s_b4_went", "s_b4_she_went", "aim_after", "cart_news"}
+"""What only the offer at the end of day two opens."""
 CARRIED = {"cards": {"id", "label_key", "stage_key", "upside_key", "work_s", "cap", "inputs", "requires", "line_keys", "outcome",
-                     "finished", "skill", "xp_per_hour"},
+                     "finished", "skill", "xp_per_hour", "lane"},
            "triggers": {"id", "when", "requires", "outcome"}, "chips": {"id", "when", "on_line_key"},
            "stores": {"id", "cap_items", "label_key", "clock"}, "standing": {"id", "costs", "makes", "label_key"},
            "subjects": {"id", "source", "first"}, "aims": {"id", "text_key", "after"}, "skills": {"id", "label_key"},
@@ -22,7 +25,8 @@ CARRIED = {"cards": {"id", "label_key", "stage_key", "upside_key", "work_s", "ca
 
 NEEDS = {("chips", "cold", "effects"), ("chips", "hungry", "effects"), ("chips", "tired", "effects"), ("stores", "fullness", "initial_items"),
          ("stores", "energy", "initial_items"), ("cards", "rest", "makes"), ("cards", "make_stool", "modifiers"), ("cards", "roast_roots", "outcome"),
-         ("cards", "roast_roots", "modifiers"), ("cards", "cook_roots", "outcome"), ("cards", "screen_fire", "modifiers")}
+         ("cards", "roast_roots", "modifiers"), ("cards", "cook_roots", "outcome"), ("cards", "screen_fire", "modifiers"),
+         ("cards", "raised_bed", "modifiers")}
 """What the needs' records say, which test_needs_are_mains.py holds to main's."""
 
 
@@ -32,7 +36,7 @@ def main() -> tuple[dict[str, Any], ...]:
 
 
 def old(kind: str) -> list[Row]:
-    return [*main()[0][kind], *main()[1].get(kind, ())]
+    return [r for d in main() for r in d.get(kind, ()) if r["id"] not in NOT_YET]
 
 
 def words() -> dict[str, str]:
@@ -74,6 +78,7 @@ def test_cards_stand_in_order_with_their_times_and_costs() -> None:
         if row.get("kind") == "standing":
             assert {t["what"]: t["amount"] for t in row["takes"]} == cost, card["id"]
             made = items(card["outcome"]["stores"]) | {"camp": card["work_s"]}
+            assert row["crew"] == ({"kind": "crew", "of": "n1"} if card.get("lane") == "n1" else {"kind": "anyone"}), card["id"]
             assert row["brings"] == made
             assert {m["what"]: Fraction(m["amount"]) * card["work_s"] / 3600 for m in row["makes"]} == made, card["id"]
         else:
@@ -84,23 +89,22 @@ def test_cards_stand_in_order_with_their_times_and_costs() -> None:
 def camp_levels() -> list[dict[str, Any]]:
     """In order; a held level gives way to the later file's at the same mark."""
     found = {n["at_items"]: n for d in main() for n in (*d.get("camp", {}).get("levels", ()), *d.get("camp_levels", ()))}
-    here = {n["at_items"] for d in main()[:2] for n in (*d.get("camp", {}).get("levels", ()), *d.get("camp_levels", ()))}
-    return [found[at] for at in sorted(found) if at in here]
+    return [n for _, n in sorted(found.items()) if not {"walk_ridge"} & set(n.get("lifted_by", ()))]
 
 
 def test_what_a_level_of_the_camp_does_to_the_rack() -> None:
     row = by_source("play", "source", "cards")["lay_to_dry"]
     levels = [(n, v) for n, v in enumerate(camp_levels(), 1) if {m["id"] for m in v["modifiers"]} == {"lay_to_dry"}]
-    (low, first), (high, second) = levels
-    top, middle = f"camp_level_{high}", f"camp_level_{low}"
-    amounts = [second["pays_to"], first["pays_to"], first["pays_from"]]
-    assert second["pays_from"] == first["pays_to"]
+    assert len(levels) == 3
+    names = [f"camp_level_{n}" for n, _ in reversed(levels)]
+    amounts = [*(v["pays_to"] for _, v in reversed(levels)), levels[0][1]["pays_from"]]
+    assert [v["pays_from"] for _, v in reversed(levels)] == amounts[1:]
     assert [(c["when"], c["inputs"]) for c in row["inputs"]] == [
-        (w, {"damp_wood": n}) for w, n in zip((top, middle, "always"), amounts, strict=True)]
+        (w, {"damp_wood": n}) for w, n in zip((*names, "always"), amounts, strict=True)]
     assert [(p["when"], p["what"], p["amount"]) for p in row["pays"]] == [
-        (w, "dry_wood", n) for w, n in zip((top, f"{middle} & !{top}", f"!{middle}"), amounts, strict=True)]
+        (w, "dry_wood", n) for w, n in zip((names[0], *(f"{low} & !{high}" for high, low in zip(names, names[1:], strict=False)), f"!{names[-1]}"), amounts, strict=True)]
     made = items(next(c for c in old("cards") if c["id"] == "lay_to_dry")["outcome"]["stores"])
-    assert made == {"dry_wood": first["pays_from"]}
+    assert made == {"dry_wood": amounts[-1]}
 
 
 def camp_cap() -> int:
@@ -110,12 +114,14 @@ def camp_cap() -> int:
 
 
 def test_each_second_of_work_by_hand_fills_the_camp_by_one() -> None:
-    """A card with a lane of its own fills nothing; a mix share pays by `makes`, any other card while it is worked."""
+    """A card with a lane of its own fills nothing, but for the one lane that is ruled; a mix share pays by `makes`, any other card while it is worked."""
     running = {r["state"]: r["of"] for r in rows("thresholds") if r["measures"] == "running"}
     worked = {running[r["when"]]: r["acts"] for r in rows("rates") if r["id"].startswith("camp_") and r["acts"]["on"] == "store"}
     shared = {r["id"]: {m["what"]: m["amount"] for m in r["makes"]} for r in rows("play") if r.get("kind") == "standing"}
+    assert shared.pop("n1_weave_wattle")["camp"] == 3600
+    ruled = {lane["id"] for lane in main()[2]["lanes"] if lane.get("ruled")}
     names = {card["id"]: by_source("play", "source", "cards")[card["id"]]["id"] for card in old("cards")}
-    assert set(worked) | set(shared) == {names[c["id"]] for c in old("cards") if "lane" not in c}
+    assert set(worked) | set(shared) == {names[c["id"]] for c in old("cards") if c.get("lane") in (None, *ruled)}
     assert not set(worked) & set(shared)
     pace = main()[0]["camp"]["items_per_hour"]
     amounts = {r["amount"] for r in rows("rates") if r["acts"]["of"] == "camp" and r["acts"]["on"] == "store"}
@@ -136,7 +142,7 @@ def test_clocks_take_mains_time() -> None:
 
 
 def test_a_level_of_a_skill_takes_mains_work() -> None:
-    curve = [n for d in main()[:2] for n in d["curve_items"]]
+    curve = [n for d in main() for n in d["curve_items"]]
     paces = {c["skill"]: c["xp_per_hour"] for c in old("cards") if "xp_per_hour" in c}
     tops = [r for r in rows("rates") if r["acts"]["on"] == "top"]
     assert len(tops) == len(curve) * len(paces)
@@ -166,7 +172,8 @@ def test_a_trigger_gives_and_says_what_it_did() -> None:
     chips = {c["when"]["id"]: c["on_line_key"] for c in main()[0]["chips"] if "on_line_key" in c}
     spoken = [t for t in old("triggers") if t["id"] in sheet]
     assert list(sheet) == [t["id"] for t in spoken]
-    assert {t["id"] for t in old("triggers")} - set(sheet) == {"t_evening", "t_night", "t_screen_open"}
+    assert {t["id"] for t in old("triggers")} - set(sheet) == {"t_evening", "t_night", "t_screen_open", "t_her_rule"}
+    assert {("triggers", "t_her_rule", "when"), ("triggers", "t_her_rule", "line_keys")} <= owed()
     for trigger in spoken:
         outcome, name = trigger["outcome"], trigger["id"]
         assert {g["what"]: g["amount"] for g in sheet[name].get("gives", ())} == items(outcome.get("stores", [])), name
@@ -184,10 +191,19 @@ def test_what_a_load_of_the_smoke_rack_pays() -> None:
     counted = 0
     for card in (c for c in old("cards") if c.get("lane") == "smoke"):
         base = items(card["outcome"]["stores"])["smoked"]
-        more = [(w, base * m["amount_bp"] / 10000) for w, m in raised if (m["target"], m["id"]) == ("rate", card["id"])]
-        assert [(p["when"], p["amount"]) for p in sheet[card["id"]]["pays"]] == [("always", base), *more], card["id"]
+        asked = [(w, m) for w, m in raised if (m["target"], m["id"]) == ("rate", card["id"])]
+        more = [(w, base * Fraction(m["amount_bp"], 10000)) for w, m in asked if m["kind"] == "add_bp"]
+        less = [(w, Fraction(m["amount_bp"], 10000)) for w, m in asked if m["kind"] == "mul_bp"]
+        assert less == ([("seen:t_rack_lean", Fraction(5, 8))] if card["id"] == "smoke_catch" else [])
+        paid = [(p["when"], Fraction(p["amount"])) for p in sheet[card["id"]]["pays"]]
+        if less:
+            ((then, by),) = less
+            parts = [("", Fraction(base)), *((f"{w} & ", n) for w, n in more)]
+            assert paid == [(f"{w}{no}{then}", n * k) for w, n in parts for no, k in (("!", 1), ("", by))]
+        else:
+            assert paid == [("always", base), *more], card["id"]
         counted += len(more)
-    assert counted == 3
+    assert counted == 4
 
 
 def test_a_first_finish_is_one_the_engine_can_see() -> None:
@@ -223,9 +239,9 @@ def test_a_first_finish_is_one_the_engine_can_see() -> None:
 def test_a_trigger_of_the_night_comes_when_mains_does() -> None:
     """Each by its own level, or by the clock's own step."""
     sheet, levels = by_source("beats", "serves", "triggers"), {r["state"]: r for r in rows("thresholds")}
-    late = [t for t in main()[1]["triggers"] if t["id"] in sheet and (
+    late = [t for d in main()[1:] for t in d["triggers"] if t["id"] in sheet and (
         t["when"]["subject_kind"] == "skill_level" or t["when"]["id"] in {s["id"] for s in old("stores") if "clock" in s})]
-    assert len(late) > 50
+    assert len(late) > 80
     for trigger in late:
         asked, when = trigger["when"], sheet[trigger["id"]]["when"]
         assert asked["test"] == "at_least"
@@ -239,8 +255,8 @@ def test_a_trigger_of_the_night_comes_when_mains_does() -> None:
 def test_a_trigger_of_a_store_comes_at_mains_amount() -> None:
     sheet, levels = by_source("beats", "serves", "triggers"), {r["state"]: r for r in rows("thresholds")}
     start = {s["id"]: s["initial_items"] for s in old("stores") if "initial_items" in s}
-    asked = {t["id"]: t["when"] for t in main()[1]["triggers"] if t["when"]["id"] in ("catch", "stock_ready", "h7_clock")}
-    assert len(asked) == 5
+    asked = {t["id"]: t["when"] for d in main()[1:] for t in d["triggers"] if t["when"]["id"] in ("catch", "stock_ready", "h7_clock", "n1_worked")}
+    assert len(asked) == 6
     for name, a in asked.items():
         when = sheet[name]["when"]
         if a["id"] == "h7_clock":
@@ -254,9 +270,9 @@ def test_a_trigger_of_a_store_comes_at_mains_amount() -> None:
 def test_a_card_opens_waits_and_shuts_with_mains_triggers() -> None:
     """A card that a trigger retires with nothing in its place is no longer offered once that trigger has come."""
     sheet, gone = by_source("play", "source", "cards"), 0
-    told = {f"seen:{t['id']}": t["outcome"].get("unlocks", []) for t in main()[1]["triggers"]}
-    for card in main()[1]["cards"]:
-        if card["id"] not in ("sit_up", "look_out"):
+    told = {f"seen:{t['id']}": t["outcome"].get("unlocks", []) for d in main()[1:] for t in d["triggers"]}
+    for card in old("cards"):
+        if card["id"] not in ("sit_up", "look_out", "make_room", "raised_bed"):
             continue
         row = sheet[card["id"]]
         opens, _, shuts = row["when"].partition(" & !")
@@ -269,14 +285,14 @@ def test_a_card_opens_waits_and_shuts_with_mains_triggers() -> None:
 
 
 def test_the_page_and_the_goal_change_with_mains_triggers() -> None:
-    told = {u["id"]: f"seen:{t['id']}" for t in main()[1]["triggers"] for u in t["outcome"].get("unlocks", ()) if u["unlock_kind"] == "feature"}
+    told = {u["id"]: f"seen:{t['id']}" for t in old("triggers")[len(main()[0]["triggers"]):] for u in t["outcome"].get("unlocks", ()) if u["unlock_kind"] == "feature"}
     page, goals = {r["id"]: r["when"] for r in rows("screen")}, [r for r in rows("lines") if r["in"] == "goal"]
     assert [r["id"] for r in goals] == [a["text_key"] for a in reversed(old("aims"))]
-    told |= {u["id"]: f"done:{c['id']}" for c in main()[1]["cards"] for u in c.get("finished", {}).get("unlocks", ()) if u["unlock_kind"] == "feature"}
-    assert len(told) == 9 and {i: page[i] for i in told} == told
-    after = {a["text_key"]: a["after"] for a in main()[1]["aims"]}
+    told |= {u["id"]: f"done:{c['id']}" for c in old("cards")[len(main()[0]["cards"]):] for u in c.get("finished", {}).get("unlocks", ()) if u["unlock_kind"] == "feature"}
+    assert len(told) == 16 and {i: page[i] for i in told} == told
+    after = {a["text_key"]: a["after"] for a in old("aims")[len(main()[0]["aims"]):]}
     named = [r for r in goals if r["id"] in after and after[r["id"]]["id"] in told]
-    assert len(named) == 3 and all(r["when"] == told[after[r["id"]]["id"]] for r in named)
+    assert len(named) == 6 and all(r["when"] == told[after[r["id"]]["id"]] for r in named)
 
 
 def test_levels_are_mains() -> None:
@@ -298,7 +314,7 @@ def test_levels_are_mains() -> None:
 def test_stores_and_what_burns() -> None:
     caps = {r["acts"]["of"]: r["amount"] for r in rows("rates") if r["acts"]["on"] == "cap" and r["acts"]["op"] == "set"}
     held = {s["id"]: s["cap_items"] for s in old("stores")}
-    assert len(caps) == 15
+    assert len(caps) == 16
     assert caps == {i: held[i] for i in caps} | {"camp": camp_cap()}
     more = {(r["when"], r["acts"]["of"], r["amount"] * 10000) for r in rows("rates") if r["acts"]["on"] == "cap" and r["acts"]["op"] == "times"}
     raised = [(f"camp_level_{n}", m) for n, v in enumerate(camp_levels(), 1) for m in v["modifiers"]]
@@ -306,10 +322,29 @@ def test_stores_and_what_burns() -> None:
     assert more == {(w, m["id"], m["amount_bp"]) for w, m in raised if m["target"] == "cap"}
     lifts = [(r["when"], r["amount"]) for r in rows("rates") if r["acts"]["on"] == "cap" and r["acts"]["op"] == "add"]
     marks = sorted(n["at_items"] for d in main() for n in d.get("camp_levels", ()))
-    under = [m for m in marks if m >= camp_cap()][:2]
-    assert lifts == [("done:take_stock", 1), (f"camp_level_{len(camp_levels())}", under[1] - under[0])]
+    six, seven, eight = [m for m in marks if m > camp_cap()]
+    assert lifts == [("done:take_stock", 1), ("camp_level_6", seven - six), ("camp_level_7", eight - 1 - seven)]
     burnt = {(r["acts"]["of"], r["amount"]) for r in rows("rates") if r["acts"]["on"] == "need" and r["acts"]["op"] == "add"}
     assert burnt == {(c["store"], c["items_per_hour"]) for r in old("standing") for c in r.get("costs", ()) if c["store"] in caps}
+
+
+def test_her_cards_are_hers_alone_from_the_day_she_stays() -> None:
+    """The one lane with a person of its own: a crew of one, who is in town from the card that main's lane opens with."""
+    play = {r["id"]: r for r in rows("play")}
+    hers = {i for i, r in play.items() if r.get("crew") == {"kind": "crew", "of": "n1"}}
+    (weave,) = main()[2]["town_cards"]
+    name = weave["id"].format(lane="n1")
+    assert hers == {c["id"] for c in old("cards") if c.get("lane") == "n1"} | {name}
+    assert "n1" in weave["lanes"] and play[name]["when"] == "seen:t_n1_weaves"
+    assert Fraction(play[name]["work_hh"]) * 3600 == weave["work_s"]
+    assert play[name]["brings"] == items(weave["outcome"]["stores"]) | {"camp": weave["work_s"]}
+    assert {t["what"]: t["amount"] for t in play[name]["takes"]} == items(weave["inputs"])
+    opens = next(f"done:{c['id']}" for c in old("cards") for u in c.get("finished", {}).get("unlocks", ()) if u == {"unlock_kind": "feature", "id": "n1"})
+    ((crew,), (person,)) = rows("crews"), rows("people")
+    assert (crew["crew"], crew["size"], crew["members"]) == ("n1", 1, [person["person"]])
+    assert crew["when"] == person["when"] == opens
+    gone = {u["id"]: (f"seen:{t['id']}", u["replaced_by"]) for t in old("triggers") for u in t["outcome"].get("unlocks", ()) if "replaced_by" in u}
+    assert {i: (play[i]["retired_by"], play[i]["share_to"]) for i in gone} == gone and "n1_gather" in gone
 
 
 @pytest.mark.parametrize("kind", CARRIED)

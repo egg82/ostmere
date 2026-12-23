@@ -30,10 +30,12 @@ def test_the_drains_and_what_changes_them() -> None:
 
 def test_the_fills_and_the_slower_hands() -> None:
     warmth, _, energy = rows("needs")
-    (fire,), (rest,), (stool,) = field("standing", "fire", "makes"), field("cards", "rest", "makes"), field("cards", "make_stool", "modifiers")
+    (fire,), (rest,) = field("standing", "fire", "makes"), field("cards", "rest", "makes")
+    (stool,), (bed,) = field("cards", "make_stool", "modifiers"), field("cards", "raised_bed", "modifiers")
     assert (warmth["need"], warmth["fill"]["rate"], warmth["fill"]["amount"]) == (fire["store"], "need_fire", fire["items_per_hour"])
     assert (energy["need"], energy["fill"]["card"], energy["fill"]["amount"]) == (rest["store"], "rest", rest["items_per_hour"])
-    assert [(t["when"], of_ten_thousand(t["by"])) for t in energy["fill"]["times"]] == [("done:make_stool", stool["amount_bp"])]
+    assert [(t["when"], of_ten_thousand(t["by"])) for t in energy["fill"]["times"]] == [
+        ("done:make_stool", stool["amount_bp"]), ("done:raised_bed", bed["amount_bp"])]
     for need in (warmth, energy):
         (hands,) = field("chips", need["slows"]["state"], "effects")
         assert hands["id"] == "hands" and of_ten_thousand(need["slows"]["hands"]) == hands["amount_bp"]

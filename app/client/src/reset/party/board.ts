@@ -7,6 +7,7 @@ import { Doing } from "../work/doing";
 import type { Card } from "../work/facts";
 import type { Drawn, Part } from "../work/parts";
 import { Foot } from "./foot";
+import { hurtOf } from "./hurt";
 import { oddsWith, outcomesOf } from "./odds";
 import { PersonRow } from "./person";
 import { Pick, type Party } from "./pick";
@@ -69,7 +70,7 @@ class Board implements Part {
     setText(this.size, ctx.word("least_most", { n: String(card.least), m: String(card.most) }));
     setText(this.empty, card.if_empty ? ctx.word("if_nobody", { people: LIST.format(card.if_empty.going.map((t) => t.name)) }) : ctx.word("waits_sent"));
     for (const t of this.people) this.row(t, card);
-    this.foot.draw(card, pick, pick.ids.map((id) => this.people.find((t) => t.id === id)?.name ?? id));
+    this.foot.draw(card, pick, pick.ids.map((id) => this.people.find((t) => t.id === id)?.name ?? null));
   }
 
   /** Those who go first, then those who could, then those who can't. Whoever is there already stays put. */
@@ -91,11 +92,12 @@ class Board implements Part {
     const { party, ids } = this.pick;
     const picked = ids.includes(t.id);
     const other = this.last?.others.find((o) => o.person === t.id);
+    const hurt = this.last && hurtOf(this.ctx, this.last, t.id);
     const now = party?.others.find((o) => o.person === t.id);
     const under = party && !picked && now?.odds?.known ? oddsWith(this.ctx, outcomesOf(party), party.odds?.chances ?? null, now.odds.chances) : [];
     this.rows.get(t.id)!.draw({
       name: t.name, picked, full: card.most > 1 && ids.length >= card.most, under,
-      kept: other?.kept ?? this.last?.cannot_go.find((k) => k.person === t.id)?.because ?? null,
+      kept: hurt ?? other?.kept ?? this.last?.cannot_go.find((k) => k.person === t.id)?.because ?? null, hurt: hurt !== null,
     });
   }
 

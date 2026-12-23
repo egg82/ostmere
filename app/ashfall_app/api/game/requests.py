@@ -161,6 +161,7 @@ class LookRequest(Wire):
     other_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)]
     """Screens, places, map sheets and stores."""
     talk_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)] = []
-    """Lines of View.talk that have been on screen. Until then an answer's reply comes again with every view, a reload included."""
+    """Lines of View.talk that have been on screen, and those of View.home once the player has gone on from them. Until then an
+    answer's reply and the coming home come again with every view, a reload included."""
 
 

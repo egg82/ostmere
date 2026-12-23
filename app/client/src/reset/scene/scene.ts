@@ -90,10 +90,16 @@ class SceneScreen implements Screen {
   /** Leaves the coming home for something it names. A scene that is still to play comes first. */
   private readonly follow = (go: () => void): void => {
     if (!this.play) return;
-    this.past.add(this.play.key);
-    this.play = null;
+    this.gone(this.play);
     go();
   };
+
+  /** The player has gone on from it. Until the server hears that of the coming home, it comes again after a reload. */
+  private gone(play: Play): void {
+    this.past.add(play.key);
+    this.play = null;
+    if (play.whole) this.ctx.actions.look({ talk_ids: play.lines.map((l) => l.line) }).catch(() => undefined);
+  }
 
   private showRest(): void {
     if (!this.play || this.waits) return;
@@ -158,8 +164,7 @@ class SceneScreen implements Screen {
     this.main.removeAttribute("aria-busy");
     this.leaving = false;
     if (!told) return;   // still here: the next press asks again
-    this.past.add(play.key);
-    this.play = null;
+    this.gone(play);
     this.ctx.done();
   }
 }

@@ -116,7 +116,7 @@ def _ended(seen: visits.LookedIn) -> tuple[Ended, ...]:
 
 
 def look(save: Save, look: Look, dismissed: frozenset[LineKey], shown: frozenset[LineKey] = frozenset()) -> Save:
-    """What the player has opened, read or dismissed, and the replies that have been on screen. It isn't an action: it carries no count and moves none. A question that is
+    """What the player has opened, read or dismissed, and the replies and coming home that have been on screen. It isn't an action: it carries no count and moves none. A question that is
     looked at can be left from the next day on (EN28)."""
     seen = cards_seen(save.story, look.questions, since(save.calendar))
     return replace(save, story=seen, page=looked(save.page, look, dismissed, shown))

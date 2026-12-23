@@ -180,4 +180,5 @@ def test_the_last_visits_words_stay_until_the_next_one_begins():
     assert reload(replace(small_save(), page=page)).page.last == late
     more = told(page, False, LastVisit(talk=(said("raid"),)))
     assert more.last == LastVisit((said("home"),), (), (said("talk"), said("raid")))
-    assert told(more, True, LastVisit()).last == LastVisit()
+    shown = looked(more, Look(), shown=frozenset({LineKey("home")}))
+    assert told(shown, True, LastVisit()).last == LastVisit()

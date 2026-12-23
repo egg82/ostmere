@@ -36,10 +36,18 @@ export class Forecast {
     const mine = ++this.asked;
     this.resting = true;
     window.setTimeout(() => { this.resting = false; this.ask(); }, EVERY_MS);
-    this.actions.preview(trying).then(
+    this.foretold(trying).then(
       (got) => { this.heard(mine, got); },
       () => { this.heard(mine, null); },
     );
+  }
+
+  /** A server still catching up is asked again once it has caught up. */
+  private async foretold(trying: Action[]): Promise<Wire["Preview"] | Wire["Refused"]> {
+    for (;;) {
+      const got = await this.actions.preview(trying) ?? await this.actions.open();
+      if (got) return got;
+    }
   }
 
   private heard(mine: number, got: Wire["Preview"] | Wire["Refused"] | null): void {

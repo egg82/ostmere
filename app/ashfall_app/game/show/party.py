@@ -16,6 +16,7 @@ from ..actions import Refusal, Why
 from ..known import Seam
 from ..save import Save
 from ..screen import Odds, Party
+from ..told import HurtView
 from ..work import Named
 from .desk import Desk, desk
 from .kept import kept_words
@@ -39,7 +40,7 @@ def party(save: Save, catalogue: Catalogue, card_id: CardId, people: tuple[Perso
     others = tuple((p, why or _with(d.at.town, card, now, p)) for p in could_go(card.doer) if p not in now.people and ((why := cant.get(p)) is None or why.why is not Why.GONE))
     return Party(
         people=tuple(p for p in now.people if p not in away), odds=_odds(d.at.town, card, now.people), others=others, refusal=got.refusal, out=_out(got.town, card, got.trip), cold=(), coats=(),
-        food=on_top.get(MEALS, 0), fuel=tuple((s, n) for s, n in on_top.items() if s != MEALS), names=_names(d, got, others, away))
+        food=on_top.get(MEALS, 0), fuel=tuple((s, n) for s, n in on_top.items() if s != MEALS), hurts=_hurts(d.at.town, now), names=_names(d, got, others, away))
 
 
 def _odds(town: Town, card: Card, people: tuple[PersonId, ...]) -> Odds | None:
@@ -55,6 +56,12 @@ def _with(town: Town, card: Card, now: parties.Party, person: PersonId) -> Odds 
     if now.places > 1 and len(now.people) >= now.places:
         return None
     return _odds(town, card, (person,) if now.places == 1 else (*now.people, person))
+
+
+def _hurts(town: Town, now: parties.Party) -> tuple[HurtView, ...]:
+    """Somebody the story put to bed has no days of their own, so nobody can say for how long."""
+    kept = {c.person for c in now.cant if c.why is parties.Why.HURT}
+    return tuple(HurtView(h.person, h.bed_until, h.work_until) for h in town.economy.hurts if h.person in kept)
 
 
 def _out(town: Town, card: Card, trip: Trip) -> int | None:

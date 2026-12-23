@@ -731,7 +731,8 @@ export interface components {
             other_ids: components["schemas"]["Id"][];
             /**
              * Talk Ids
-             * @description Lines of View.talk that have been on screen. Until then an answer's reply comes again with every view, a reload included.
+             * @description Lines of View.talk that have been on screen, and those of View.home once the player has gone on from them. Until then an
+             *     answer's reply and the coming home come again with every view, a reload included.
              * @default []
              */
             talk_ids: components["schemas"]["Id"][];
@@ -914,6 +915,11 @@ export interface components {
             food_units: number;
             /** Fuel */
             fuel: components["schemas"]["Amount"][];
+            /**
+             * Hurts
+             * @description Those a hurt keeps from this card, in the party or not. These times say why better than `kept` and `because` do.
+             */
+            hurts: components["schemas"]["Hurt"][];
         };
         /** PartyChoice */
         PartyChoice: {
@@ -1615,7 +1621,7 @@ export interface components {
          * Why
          * @enum {string}
          */
-        Why: "stale" | "gone" | "greyed" | "short" | "busy" | "left_out" | "party_size" | "not_offered" | "bad_shape" | "not_built";
+        Why: "stale" | "gone" | "greyed" | "short" | "busy" | "left_out" | "hurt" | "party_size" | "not_offered" | "bad_shape" | "not_built";
         /**
          * Word
          * @description One of the page's own words that this view needs, by its id in the sheets. A heading is `heading/<id>`, since
