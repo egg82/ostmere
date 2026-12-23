@@ -218,7 +218,7 @@ def screen(s: Screen) -> Any:
     """With what its typed fields hold put back beside the spot it belongs to."""
     out = fields(s.fields) | full({"instead": cases(s.instead, "spot")})
     if s.kind == "scenes":
-        out |= {side: cases(words(s.fields[side]), "state") for side in ("day", "night") if isinstance(s.fields[side], tuple)}
+        out |= {side: cases(words(s.fields[side]), "state") for side in ("day", "night") if words(s.fields[side]) and isinstance(s.fields[side], tuple)}
     for side, to in s.goes_with.items():
         what, name = (("person", to.person) if isinstance(to, PersonTarget) else ("piece", to.piece) if isinstance(to, PieceTarget)
                       else ("card", to.card))

@@ -277,7 +277,7 @@ game:<name>                  anything else only the game knows
 - A `floor` is the least a store is drawn down to, by costs, cards, rates and the bill. What a scene `takes` goes under it, and so does a rate with `"past_floor": true`. The working on the wolves is a scene.
 - `in` on a cap says what it is the cap of, when that isn't the town's store: `walk_bag`, `pool` and the rest of its rows in the vocabulary. What such a thing holds is its own, and the store's cap stays as it was. The cellar's cap on meat is shared by meat and smoked strips, one for one, and its roots are two to a meal.
   On a `time` it says which time is meant, when that isn't the trip's own hours: `between`, `flats_again` or `late`. On a `speed` it is `learning` where the levels come faster and not the work.
-- `goes_out` on a store's empty state lists what burns from it, first to stop first: the first list whose `when` holds. While the store is empty, the parts these would each get of what comes in are put together, and the last to stop is fed first, each up to its whole draw. One that gets less than that still burns. One that gets nothing is out, and the state holds only while one is. A fire that is out is drawn unlit, and gives no light. `goes_out_with` on a later rate puts it beside the one it names. `out_as` on each is its words in the list of what is out.
+- `goes_out` on a store's empty state lists what burns from it, first to stop first: the first list whose `when` holds. While the store is empty, the parts these would each get of what comes in are put together, and the last to stop is fed first, each up to its whole draw. One that gets less than that still burns. One that gets nothing is out, and the state holds only while one is. `fire_of` on a scene record lists the rates whose fire it draws. Once every one of them that holds is out, the record is drawn unlit, and one that is only a light isn't drawn. With none that holds, it's drawn as usual. `goes_out_with` on a later rate puts it beside the one it names. `out_as` on each is its words in the list of what is out.
 - A rate `for` a count, such as `grown_days`, acts once for each that it stands at. One `for` `short_party` acts only on such a job, once.
 - `cart_days` is the carts that a need ties up. `unit` is what `amount` is counted in, and it counts: 24 hand-hours are a day's work, and a percentage is of what the rate acts on.
 - A rate that is `per: season` on another rate's number acts at each turn after its `when` first held.
@@ -451,7 +451,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - `shown_as` on a rate is the name of its row where a store's rate is opened up: exactly one of `{"card"}` (its label), `{"person"}` (their name) and `{"word"}`, an id of the kind `cause` in `ui-words.jsonl`. Rates of one store with the same `shown_as` are one row, with their sum.
   It is on every rate `on` a `store`, or a `need` or `yield` of one, that is `per` `hour`, `day`, `night` or `week`, and on no other. A rate that is `per: used` has no row: it changes the row of what uses or makes the thing. An item that `comes_by` a `claim` is no store, a need counted in `measures` is met by a working and not from a store, and a `times` or `divide` has no row but changes the ones it acts on.
   A `cause` has to be true of every rate that uses it.
-- `takes_over` on a rate names the older rates it replaces while its `when` holds. On a scene record it names the older scene records that aren't drawn while its `when` holds.
+- `takes_over` on a rate names the older rates it replaces while its `when` holds. On a scene record it names the older scene records that aren't drawn while its `when` holds, with the stretch before the name where two have it: `i-1/camp_fire`.
 - `top` on a rate that lifts a skill's top says which: `old`, `second` or `story`.
 - `sized_hh` on a skill's top is the work it takes to get there. `same_pace: true` beside it says that the levels it opens make no work faster.
 - `with` on a crew or a party is who goes along and takes no place. They are out for as long as the job is, and `sent:`, `party:`, `slots` and `least` count only those picked. An entry may be `{"person", "when"}`, read as a crew's `members` are: they go along only if its `when` holds as the job starts.
@@ -475,7 +475,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 
 ## The opening's own files and fields
 
-The first two days are the stretch `i-0`. The files and fields below, `second_day`, `dark_until` and `same_pace` are its alone: `check` refuses them in any other stretch.
+The first two days are the stretch `i-0`. The files and fields below, `second_day`, `light` in `stretch.json` and `same_pace` are its alone: `check` refuses them in any other stretch.
 
 | File | One record is | Fields |
 |---|---|---|
@@ -495,7 +495,8 @@ The first two days are the stretch `i-0`. The files and fields below, `second_da
   - `outlives`: the card, rate or scene record goes on until `until`, which may name a later sheet's records. `to` is the card that follows it, if one does.
     A scene record isn't drawn while its `until` holds, and is drawn again if it stops holding. `!always` is for one that stands for good.
 - A word that only the opening's `targets.jsonl` has can't be used by another stretch's rate.
-- `dark_until` in `stretch.json` is a condition. Until it first holds, the town's picture is darker than on any night, at whatever hour. After that it is lit as on any other day or night.
+- `light` in `stretch.json` is how the town's picture is lit while the opening lasts, whatever the player's clock says: a list of `{"when", "light"}`, first match first, the last `always`. A light is `dark` (darker than any night), `night`, `dusk` or `day`. Everybody is on the `night` side of their record in `night`, and on the `day` side in the others.
+  After the hand-over the picture keeps the last of these until the clock's next dawn or nightfall, and goes by the clock from then on. Rates that act after dark always go by the clock.
 - `"lands": "now"` on a beat: the scene comes in the instant its `when` holds. It can't be `at_once` or `repeats`, and may have no words.
 - `"again": "tap"` on a card: each tap does it again.
 - `"glows": true` on a card: it glows until it is first done. Only one does at a time, the first in file order that can be started, and it goes on glowing while something else has the hands. A tap on it cuts in on a line that the queue or a rule runs.

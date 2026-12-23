@@ -173,3 +173,28 @@ def test_what_shares_a_long_ground_has_a_foot_of_its_own(spot_name: str) -> None
     there = [feet[r.id] for r in screens if r.kind == "scene" and (first(words(r.fields["spot"]), lambda _: True) == spot_name) and r.id in feet]
     assert there and None not in there
     assert spot_name != "houses" or len(set(there)) == len(there)
+
+
+def test_a_record_that_names_a_list_of_pieces_shows_each_of_them_the_first_on_top():
+    """Ruling 548b: a flat stone over a faint patch, both under everybody. The row names a state for each."""
+    stone = thing("stone", "yard")
+    record = (stone[0], stone[1] | {"piece": ["flat_stone", "ground_ring"]})
+    row = shows("i-1/stone", ["set", "patch"]) | {"layer": "ground"}
+    seen = look(town(scene=[record], spots=SPOTS, scenes=[row]))
+    assert seen is not None
+    assert [(p.piece, p.state, p.layer) for p in seen.pieces] == [("ground_ring", "patch", Layer.GROUND), ("flat_stone", "set", Layer.GROUND)]
+
+
+@pytest.mark.parametrize("chain", [("i-0",), ("i-0", "i-1")])
+def test_the_flat_stone_is_there_from_the_cleared_spot_on_in_both_the_first_stretches(chain: tuple[str, ...], monkeypatch: pytest.MonkeyPatch):
+    """Ruling 548b."""
+    monkeypatch.setattr("tests.town.sheets.STRETCHES", chain)
+
+    def stones(**state: Any) -> int:
+        seen = look(compiled(), state__player_is="town", **state)
+        assert seen is not None
+        return [p.piece for p in seen.pieces].count("flat_stone")
+    assert stones(stage__stand_up=3, done__stand_up=True, done__clear_spot=True, stage__clear_spot=2,
+                  state__cart_news=len(chain) > 1) == 1   # which ends the opening
+    if chain == ("i-0",):
+        assert stones(stage__stand_up=3, done__stand_up=True) == 0
