@@ -4,9 +4,10 @@ from dataclasses import replace
 from fractions import Fraction
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import Fact, Name, Value
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Op, Value
 from ashfall_app.design.effects import On
-from ashfall_app.design.ids import ConsumerId, EffectId
+from ashfall_app.design.ids import ConsumerId, EffectId, StateId
+from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.stores import Backing, Town
@@ -52,10 +53,18 @@ def test_a_small_gift_to_an_empty_store_is_used() -> None:
     assert there(went(loop, Fraction(1, 2)).economy, "meals") == 0
 
 
+def ids(*names: str) -> tuple[EffectId, ...]:
+    return tuple(EffectId(n) for n in names)
+
+
 def fires(comes_in: Number, facts: Mapping[Name, Value] = OPEN) -> set[str]:
     """Those that burn on what comes in, each wanting one an hour."""
     burn = [rate(name, On.NEED, "dry_wood", 1) for name in FIRES]
     made = small(*burn, rate("cut", On.STORE, "dry_wood", comes_in))
+    kept = Atom(Fact.STATE, "edward_work", Op.IS, "fire")
+    order = (Case(kept, ids(RACK, GAP, CAMP, HEARTH)), Case(ALWAYS, ids(RACK, GAP, HEARTH, CAMP)))
+    out = StateDef(StateId("wood_out"), StateKind.FLAG, (), None, None, measured=True, goes_out=order)
+    made = replace(made, states={out.id: out})
     return {name for name, n in drawn(begun(holding(dry_wood=0), made, facts), "dry_wood").items() if n == 1}
 
 

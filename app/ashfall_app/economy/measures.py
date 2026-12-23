@@ -10,7 +10,7 @@ from ..design.records import Question
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .shares import NONE, Table
-from .stores import DRY_WOOD, MEALS, POT_STANDS, Town, amount_in, is_out, tonight
+from .stores import DRY_WOOD, EMPTY, MEALS, POT_STANDS, Town, amount_in, is_out, tonight
 
 WEEK = 7 * 86_400
 FOOD = (MEALS, StoreId("roots"), StoreId("meat"), StoreId("smoked_strips"))
@@ -134,7 +134,7 @@ DAYS: Mapping[StateId, Condition] = {StateId("grown_days"): Atom(Fact.STATE, "ta
 
 
 ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
-    "no_meal": Row(_no_meal), "wood_out": _out("dry_wood"), "charwood_out": _out("charwood"), "no_fat": _out("fat"),
+    "no_meal": Row(_no_meal), **{str(state): _out(store) for store, state in EMPTY.items()},
     "no_pelts": _under("pelts", 1), "ash_short": _under("pale_ash", 10), "ash_some": _at_least("pale_ash", 1),
     "ash_forty": _at_least("pale_ash", 40), "ash_ready": _at_least("pale_ash", 300), "ash_ready_2": _at_least("pale_ash", 450),
     "hair_six": _at_least("wolf_hair", 6), "poles_enough": _at_least("long_poles", 24), "cord_enough": _at_least("cord", 480),
