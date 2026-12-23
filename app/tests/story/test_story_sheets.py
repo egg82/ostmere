@@ -2,6 +2,8 @@
 from collections.abc import Iterable, Mapping
 from dataclasses import replace
 
+import pytest
+
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Fact, Name, Value
 from ashfall_app.design.evaluate import reads
@@ -16,7 +18,7 @@ from ashfall_app.story.reading import Working
 from ashfall_app.story.scenes import kept_away
 from ashfall_app.story.state import Since
 from tests.story.small import World, beat, look, names, new, owe
-from tests.story.test_story_real import at
+from tests.story.test_story_real import at, part_of
 
 JOB = CardId("a_job_of_no_scenes")
 TALK = (Slot.CHATTER, Slot.NAG, Slot.JOURNAL, Slot.SCREEN)
@@ -178,12 +180,13 @@ def test_en22_every_result_comes_after_the_scenes_of_its_cards_last_stage(made: 
         assert [r.after for r in got.results if r.lines] == [names(got)[-1]], card
 
 
-def test_en26_no_opener_comes_twice_running_in_any_stretch(made: Catalogue) -> None:
-    """With only last time's holding there is none (ruling 310). Most stretches have another. No question is asked: it has no
+@pytest.mark.parametrize(("part", "least"), [(0, 7), (1, 7), (2, 6)])
+def test_en26_no_opener_comes_twice_running_in_any_stretch(made: Catalogue, part: int, least: int) -> None:
+    """With only last time's holding there is none (ruling 310). Most stretches have another: `least` of each part, over half in all. No question is asked: it has no
     part in this."""
     free = tuple(replace(x, hush=ALWAYS) for x in made.lines[Slot.RETURN])
     book, turns = replace(made, lines={**untalked(made), Slot.RETURN: free}, questions={}), 0
-    for stretch in made.stretches:
+    for stretch in part_of(made, part):
         save, openers = at(made, stretch.order), list[LineKey | None]()
         for _ in range(3):
             back = look(save, book, days=14)
@@ -194,4 +197,4 @@ def test_en26_no_opener_comes_twice_running_in_any_stretch(made: Catalogue) -> N
             continue
         assert openers[0] is not None and openers[0] != openers[1] != openers[2], (stretch.id, openers)
         turns += openers[1] is not None
-    assert turns > len(made.stretches) / 2
+    assert turns >= least
