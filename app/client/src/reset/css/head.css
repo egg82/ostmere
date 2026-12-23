@@ -21,6 +21,7 @@ button.goal-line, .goal-way, .head-tile, .store-rate { cursor: pointer; }
 
 /* the countdown to the next new thing (head/coming.ts): plain text, no card */
 .coming-line { padding: .35rem 1rem; font-size: var(--t-meta); font-variant-numeric: tabular-nums; color: var(--ink); background: var(--bg); border-bottom: 1px solid var(--rule); }
+.coming-line::first-letter { text-transform: uppercase; }
 .coming-line[hidden] { display: none; }
 
 /* the needs that are on (head/felt.ts): each its shape and word, what it costs under it; a row of as many as fit */

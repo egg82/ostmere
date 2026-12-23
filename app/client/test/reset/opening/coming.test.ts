@@ -11,17 +11,17 @@ const p = await page(["first_day"]), { view } = payload<Wire["Shown"]>("first_da
 const coming = view.coming;
 assert.ok(coming);
 const shown = p.root.querySelector(".coming-line");
-assert.ok(shown && !shown.hidden && shown.textContent.startsWith("Something new · in "));
+assert.ok(shown && !shown.hidden && shown.textContent.startsWith("something new · in "));
 
 let now = coming.at - 420;
 const line = new ComingLine({ now: () => now, word: (id: WordId, blanks?: Record<string, string>) => wordIn(view, id, blanks) } as ScreenContext);
 line.draw(view, true);
-assert.equal(line.node.textContent, "Something new · in 7 minutes");
+assert.equal(line.node.textContent, "something new · in 7 minutes");
 now = coming.at - 45;
 line.draw(view, true);
-assert.equal(line.node.textContent, "Something new · in 45s");
+assert.equal(line.node.textContent, "something new · in 45s");
 line.draw({ ...view, coming: { at: now + 2 * 86_400, later: true } }, true);
-assert.equal(line.node.textContent, "Further on · in 2 days");
+assert.equal(line.node.textContent, "further on · in 2 days");
 line.draw(view, false);
 assert.ok(line.node.hidden);
 line.draw({ ...view, coming: null }, true);
