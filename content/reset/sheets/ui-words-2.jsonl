@@ -314,6 +314,7 @@
 {"id": "bill_paid", "kind": "state", "text": "Paid", "where": "the season's bill", "serves": "EN64", "from": "new"}
 {"id": "bill_hours", "kind": "state", "text": "Being worked off", "where": "the season's bill", "serves": "EN64", "from": "new"}
 {"id": "bill_short", "kind": "state", "text": "Can't be paid", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "bill_next", "kind": "state", "text": "Due again in {d}", "where": "the season's bill, beside Pay now and Paid, on a line that falls due again this season", "serves": "EN64", "from": "new"}
 {"id": "deep_sends", "kind": "setting", "text": "Who sends the walks", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "deep_sends=off", "kind": "value", "text": "You pick each party", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "deep_sends=on", "kind": "value", "text": "The walks go by themselves", "where": "the card that holds it", "serves": "SC30", "from": "new"}
