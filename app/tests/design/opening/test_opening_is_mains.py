@@ -194,7 +194,7 @@ def test_a_trigger_gives_and_says_what_it_did() -> None:
         assert said(name) == [*outcome.get("line_keys", ()), *felt], name
         paid = [r["value"] for r in rows("owed") if (r["kind"], r["id"], r["field"]) == ("triggers", name, "modifiers")]
         kept = [m for m in outcome.get("modifiers", []) if (m["target"], m["id"]) != ("rate", "smoke_catch")]
-        assert paid == [m for m in kept if m["target"] != "work" or m["id"] in ("smoke_catch", "smoke_roots")], name
+        assert paid == [m for m in kept if m["target"] != "work"], name
 
 
 def test_what_a_load_of_the_smoke_rack_pays() -> None:
