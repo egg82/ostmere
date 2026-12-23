@@ -83,7 +83,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   A turn comes every seven days of that clock, so an absence brings one at most, however long it was.
   `turn_n`, `turn_step` and `breath_n` are written out as far as the eleventh breath and go on past it the same way, with no end. A rule that names every fourth breath, as `dune_now` does, goes on too.
 - While the close plays, from `fin_rim` to `o_go_on`, the town stands still: no rate, feed, upkeep, hurt, raid or season runs. At `o_go_on` every earlier stretch's scene that is waiting is dropped,
-  but not one that lands on a stage of a card still on screen. One that comes true later still plays.
+  but not one that lands on a stage of a card still on screen, nor one that such a card `needs`, by name or through a state's rule. One that comes true later still plays.
   The stretch that opens then says so with `"drops_waiting": true`. A dropped scene never plays, even if its `when` ends and holds again. It isn't seen, and `waits:` no longer holds for it.
   Of a scene that `repeats`, only the time that was waiting is dropped, and it plays the next time its `when` comes to hold.
 
