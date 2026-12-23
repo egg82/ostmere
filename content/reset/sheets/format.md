@@ -326,7 +326,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - `crew` on a card says who does it where nobody is picked. A card where somebody is picked has its `who` as an object, and `who_words` keeps the sentence.
 - `piece` on a scene record, a person and a sound is the id of its row in `pieces.jsonl`, or a list of them; `art`, `sprite` and `sound` still say in words what is wanted.
   A row's `from` is `owned` (used as it is), `made` (from owned pieces, as `how` says), `drawn` (by the game's own code, as `how` says) or `missing`, for one layer of a sound whose other layers are had.
-  `file` is the path inside `pack`, `box` is left, top, width and height in pixels, and `cut` is the start and end in seconds. In the pack `freesound`, `file` is the sound's number there. A piece made from several files has them in `parts`, which `how` calls part 1, part 2 and so on.
+  `file` is the path inside `pack`, `box` is left, top, width and height in pixels, and `cut` is the start and end in seconds. In the packs `freesound` and `bbc-remarc` (the BBC's sound effects archive), `file` is the sound's number there. A piece made from several files has them in `parts`, which `how` calls part 1, part 2 and so on.
 - `asset` on a sound is what the owner picked by ear, one or more of its `piece`. A sound with a `piece` and no `asset` has candidates only, and plays as silence.
 - What a sound plays is said one way only: `missing: `, a `piece`, `same_as`, `"plays": "stop"`, or `"plays": "silence"` and none of the others.
   `same_as` is an earlier sound, as "<stretch>/<id>", never one that has a `same_as` itself. Its `asset` is what plays, by this record's own `when` and `plays`. One recording wanted by two records at once plays once.

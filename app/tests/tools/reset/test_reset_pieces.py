@@ -12,6 +12,8 @@ from sheets import ROOT
 
 SHEETS = load(ROOT)
 ROWS = shared(ROOT, "pieces")
+GONE: Record = {"id": "not_had_yet", "kind": "sound", "shows": "a hen", "from": "missing"}
+"""Planted, because the sheets may have every piece they want."""
 
 
 def found(monkeypatch: pytest.MonkeyPatch, rows: list[Record], records: dict[str, list[Record]] | None = None) -> list[str]:
@@ -50,7 +52,7 @@ ROW_PLANTS: dict[str, tuple[str, Callable[[Record], object], str]] = {
 @pytest.mark.parametrize("plant", ROW_PLANTS)
 def test_a_faulty_row_is_found(plant: str, monkeypatch: pytest.MonkeyPatch) -> None:
     source, spoil, says = ROW_PLANTS[plant]
-    rows = copy.deepcopy(ROWS)
+    rows = copy.deepcopy([*ROWS, GONE])
     row = first(rows, source)
     spoil(row)
     assert any(x.startswith(f"piece {row['id']}: ") and says in x for x in found(monkeypatch, rows))
@@ -85,18 +87,19 @@ def test_a_sound_that_does_not_say_one_way_what_plays_is_found(plant: str, monke
     assert found(monkeypatch, ROWS, {"screen": [copy_of_first, {"id": "x", "sound": "a hen"} | record]}) == [f"i-1: screen x: {says}"]
 
 
-HAD, GONE = first(ROWS, "owned")["id"], first(ROWS, "missing")["id"]
+HAD = first(ROWS, "owned")["id"]
 RECORD_PLANTS: dict[str, tuple[str, Record, str]] = {
     "no such piece": ("scene", {"art": "a hen", "piece": "no_such"}, "no piece called no_such"),
     "missing and named": ("scene", {"art": "missing: a hen", "piece": HAD}, "its art is missing, and it names a piece"),
-    "had and not": ("people", {"sprite": "a hen", "piece": [GONE]}, "nothing it names is had, and its sprite doesn't say missing"),
+    "had and not": ("people", {"sprite": "a hen", "piece": [GONE["id"]]}, "nothing it names is had, and its sprite doesn't say missing"),
     "a picture picked by ear": ("scene", {"art": "a hen", "piece": HAD, "asset": HAD}, "only a sound has an asset"),
     "picked from elsewhere": ("screen", {"sound": "a hen", "piece": HAD, "asset": "other"}, "its asset other isn't one of its pieces"),
-    "picked and missing": ("screen", {"sound": "a hen", "piece": [HAD, GONE], "asset": GONE}, f"its asset {GONE} is missing"),
+    "picked and missing": ("screen", {"sound": "a hen", "piece": [HAD, GONE["id"]], "asset": GONE["id"]}, f"its asset {GONE['id']} is missing"),
 }
 
 
 @pytest.mark.parametrize("plant", RECORD_PLANTS)
 def test_a_record_at_odds_with_its_pieces_is_found(plant: str, monkeypatch: pytest.MonkeyPatch) -> None:
     kind, record, says = RECORD_PLANTS[plant]
-    assert found(monkeypatch, ROWS, {kind: [{"id": "x"} | record]}) == [f"{SHEETS[0].id}: {kind} x: {says}"]
+    rows = [*ROWS, GONE] if GONE["id"] in record["piece"] else ROWS
+    assert found(monkeypatch, rows, {kind: [{"id": "x"} | record]}) == [f"{SHEETS[0].id}: {kind} x: {says}"]
