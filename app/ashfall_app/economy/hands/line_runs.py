@@ -14,7 +14,7 @@ from ..limits.floors import spare
 from ..settling.spans import moved, reaches
 from ..shares import NONE
 from ..skills.tops import faster
-from ..state import Day, Economy, Queued, QueuedRun
+from ..state import Day, Economy, Queued, QueuedRun, TapRule
 from ..stores import Town, amount_in, line_use
 
 HOUR = 3600
@@ -101,21 +101,27 @@ def _open(town: Town, entry: QueuedRun) -> bool:
     return needs is not None and not any(pause.store in needs for pause in town.economy.pauses)
 
 
-def can_begin(town: Town, entry: QueuedRun) -> bool:
-    """The stores hold all that it takes, as they must for a card's price."""
-    return _open(town, entry) and all(spare(town, store) >= n for store, n in (needs_of(town, entry) or {}).items())
+def rest_of(economy: Economy, card: CardId) -> QueuedRun:
+    """The line's bar as `tapped` would take it up."""
+    bars = economy.days.get(PLAYER, Day(None)).bars
+    entry = next((entry for entry in economy.orders.queue if isinstance(entry, QueuedRun) and entry.card == card), QueuedRun(card))
+    return replace(entry, done=entry.done + bars.get(card, 0))
 
 
-def can_go_on(town: Town, card: CardId) -> bool:
-    """A rule can tap the line: it has a bar, and what it takes has not run out."""
-    entry = QueuedRun(card)
-    return left(town, entry) > 0 and _open(town, entry)
+def can_begin(town: Town, card: CardId) -> bool:
+    """The stores hold all that the rest of the bar takes, as they must for a card's price."""
+    rest = rest_of(town.economy, card)
+    return _open(town, rest) and all(spare(town, store) >= n for store, n in (needs_of(town, rest) or {}).items())
 
 
 def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
-    """What each store crosses as an entry can begin, as measures.Turn."""
-    return [(store, n + amount_in(town.economy, store) - spare(town, store)) for entry in town.economy.orders.queue
-            if isinstance(entry, QueuedRun) for store, n in (needs_of(town, entry) or {}).items()]
+    """What each store crosses as an entry can begin, or the line of a rule that is on, as measures.Turn."""
+    day = town.economy.days.get(PLAYER, Day(None))
+    ruled = [rule.card for n, rule in enumerate(day.rules) if n in day.on and isinstance(rule, TapRule)]
+    lines = [card for card in ruled if town.plan.catalogue.cards[card].standing]
+    lines += [entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedRun)]
+    return [(store, n + amount_in(town.economy, store) - spare(town, store)) for card in dict.fromkeys(lines)
+            for store, n in (needs_of(town, rest_of(town.economy, card)) or {}).items()]
 
 
 def let_go(town: Town) -> Economy:

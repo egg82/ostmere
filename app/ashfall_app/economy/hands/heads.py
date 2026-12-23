@@ -17,7 +17,7 @@ from ..stages import under_way
 from ..state import Queued, QueuedMix, QueuedRun, QueuedTap
 from ..stores import Town, cap
 from .by_share import by_share
-from .line_runs import needs_of
+from .line_runs import needs_of, rest_of
 
 
 def controlling(town: Town, table: Table) -> Queued | None:
@@ -44,7 +44,7 @@ def _opens(town: Town, table: Table, card: Card) -> bool:
 
 
 def _run_stuck(town: Town, table: Table, card: Card, entry: QueuedRun) -> bool:
-    needs = needs_of(town, entry)
+    needs = needs_of(town, rest_of(town.economy, entry.card))
     if needs is None:
         return not _opens(town, table, card)
     paused = {pause.store for pause in town.economy.pauses}
