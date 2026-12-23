@@ -7,8 +7,10 @@ from functools import cached_property, lru_cache
 from ...design.cards import Card
 from ...design.catalogue import Catalogue
 from ...design.conditions import Facts
+from ...design.facts import KeptFacts
 from ...design.records import Line, Screen, Slot
 from ...design.effects import Effect
+from ...design.saying.sums import Numbers
 from ...design.scenes.moves import Held
 from ...economy.cards import is_open, state_of
 from ...economy.changes import held
@@ -19,6 +21,7 @@ from ...economy.stores import Town, shut
 from ...engine.core.ids import LineKey, StoreId
 from ...story.lines import fill, versions
 from ...story.reading import Working
+from ..blanks import numbers
 from ..known import FromEconomy, Seam
 from ..save import Save
 from .before import before, unread
@@ -119,7 +122,7 @@ class Desk:
         return tuple(sorted((had | asked) & self.catalogue.stores))
 
     def text(self, line: Line) -> str:
-        return fill(line, self.facts, {}, ())
+        return fill(self.work, line)
 
     def texts(self, where: str) -> tuple[str, ...]:
         return tuple(self.text(line) for line in versions(self.catalogue, where, self.facts) if line.text)
@@ -135,4 +138,11 @@ class Desk:
 
 def desk(save: Save, catalogue: Catalogue, seam: Seam) -> Desk:
     was, work = before(save, catalogue, seam)
+    work.numbers = _kept(numbers(was, catalogue, seam), work.facts)
     return Desk(save, was, catalogue, work)
+
+
+def _kept(asked: Numbers, facts: KeptFacts) -> Numbers:
+    """Every line of a view reads the same facts, so the town is worked out for its numbers once and not for each blank."""
+    one = asked(facts)
+    return lambda other: one if other is facts else asked(other)

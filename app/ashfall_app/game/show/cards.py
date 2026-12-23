@@ -15,7 +15,7 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..page import CardLook
 from ..screen import CardView
-from ..seen import could_start
+from .seen import could_start
 from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView
 from .desk import Desk
 

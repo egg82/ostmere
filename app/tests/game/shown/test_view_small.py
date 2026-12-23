@@ -19,7 +19,7 @@ from ashfall_app.game.actions import Why
 from ashfall_app.game.api import look, view
 from ashfall_app.game.page import Ended, LastVisit, Look, Note
 from ashfall_app.game.save import Save
-from ashfall_app.game.seen import card_looks
+from ashfall_app.game.show.seen import card_looks
 from ashfall_app.game.work import CardChange, Named
 from ashfall_app.story.state import Asked, Finish, Result, Said, Scene, Since
 from tests.story import small

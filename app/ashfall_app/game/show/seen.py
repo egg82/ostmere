@@ -1,16 +1,16 @@
 """A card as it stands now, to be kept as the player last saw it (SC22)."""
 from collections.abc import Mapping
 
-from ..design.cards import Card
-from ..design.catalogue import Catalogue
-from ..economy.cards import Wait, asks, is_open, state_of, waits
-from ..economy.stages import goes, under_way
-from ..economy.stores import Town
-from ..engine.core.ids import CardId
-from .joint import facts_of
-from .known import Seam
-from .page import CardLook
-from .save import Save
+from ...design.cards import Card
+from ...design.catalogue import Catalogue
+from ...economy.cards import Wait, asks, is_open, state_of, waits
+from ...economy.stages import goes, under_way
+from ...economy.stores import Town
+from ...engine.core.ids import CardId
+from ..joint import facts_of
+from ..known import Seam
+from ..page import CardLook
+from ..save import Save
 
 
 def card_looks(save: Save, catalogue: Catalogue, cards: tuple[CardId, ...]) -> Mapping[CardId, CardLook]:

@@ -1,5 +1,6 @@
 """Whether a view holds anything that its save may not show. It reads the save's facts and the catalogue, and none of the code that
 fills a view (ashfall_app/game/show): what may be shown is worked out here a second time, from the requirements."""
+import re
 from collections.abc import Iterable, Iterator, Mapping, Set
 from dataclasses import dataclass, fields, is_dataclass
 from enum import Enum
@@ -21,6 +22,15 @@ from ashfall_app.game.screen import View
 from ashfall_app.game.visits import facts_of
 from ashfall_app.game.work import Named
 from ashfall_app.story.state import Said
+
+BLANK = re.compile(r"\\\{\w+\\\}")
+"""A blank in an escaped line. What stands there in a view is a number of the game's own, so only the words around it are compared."""
+
+
+def _has_words(text: str) -> bool:
+    """It has a blank, and words around it. A line that is all blank would let anything through."""
+    around, blanks = BLANK.subn("", re.escape(text))
+    return bool(blanks and re.search(r"[^\W\d_]", around))
 
 
 @dataclass(frozen=True)
@@ -75,7 +85,7 @@ def _card_on(save: Save, catalogue: Catalogue, facts: Facts, card: CardId) -> bo
 
 
 def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], questions: Set[str], told: list[Said], held: bool) -> Iterator[str]:
-    """Each line is allowed as written. Nothing says yet that a blank is filled (E9)."""
+    """Each line as it is written, its blanks in it."""
     yield from (s.text for s in told)
     yield from (m.name for m in save.economy.mixes)
     for s in catalogue.screens:
@@ -150,13 +160,14 @@ def leaks(got: View, save: Save, catalogue: Catalogue) -> list[str]:
     ok = may(save, catalogue)
     kinds: dict[Named, frozenset[str]] = {Named.CARD: ok.cards, Named.STORE: ok.stores, Named.PERSON: ok.people}
     texts = {" ".join(t.split()) for t in ok.texts} | {""} | {p.capitalize() for p in ok.people}
+    filled = re.compile("|".join(BLANK.sub(".+", re.escape(t)) for t in texts if _has_words(t)) or "(?!)")
     out = [f"name {k.value} {i}" for k, i in got.names if i not in kinds.get(k, {i})]
     out += [f"card {c.card}" for c in got.cards if c.card not in ok.cards]
     out += [f"question {q.question}" for q in got.questions if q.question not in ok.questions]
     out += [f"store {s.store}" for s in got.stores if s.store not in ok.stores]
     out += [f"store of {q.question}: {s}" for q in got.questions for a in q.answers for s, _, _ in a.cost if s not in catalogue.stores]
     for where, value in _strings(got):
-        if where.rsplit(".", 1)[-1] in TEXTS and " ".join(value.split()) not in texts:
+        if where.rsplit(".", 1)[-1] in TEXTS and (said := " ".join(value.split())) not in texts and not filled.fullmatch(said):
             out.append(f"text at {where}")
         if where.endswith(".line") and value not in ok.lines | set(got.words):
             out.append(f"line {where} {value}")
