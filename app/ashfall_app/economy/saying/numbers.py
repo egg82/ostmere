@@ -130,7 +130,8 @@ def _party(card: Card, ref: Ref) -> ByParty:
 
 def _lasts(town: TownNumbers, ref: Ref) -> Answer:
     store = StoreId(ref.parts[0])
-    falls = town.at.table.falls(store) * DAY
+    day = town.at.day(store)
+    falls = day.draws - day.comes
     if falls <= 0:
         raise NeverOut(ref.text)
     return Fraction(amount_in(town.at.town.economy, store), QUANTITY_SCALE) / falls
@@ -139,7 +140,7 @@ def _lasts(town: TownNumbers, ref: Ref) -> Answer:
 def _stock_lasts(town: TownNumbers, ref: Ref) -> Answer:
     """By what is in the store: nothing coming in is reckoned."""
     store = StoreId(ref.parts[0])
-    used = town.at.table.draws(store) * DAY
+    used = town.at.day(store).draws
     if not used:
         raise NoNumber(ref.text)
     return Fraction(amount_in(town.at.town.economy, store), QUANTITY_SCALE) / used
