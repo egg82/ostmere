@@ -9,6 +9,9 @@ furrows = { today = "day_three.daythree_world.field walls" }
 stage_1 = { today = "day_three.daythree_pieces.hearth 1" }
 stage_2 = { today = "day_three.daythree_pieces.hearth 2" }
 stage_3 = { today = "day_three.daythree_pieces.hearth 3" }
+flames_1 = { today = "day_three.daythree_pieces.flames_in 1" }
+flames_2 = { today = "day_three.daythree_pieces.flames_in 2" }
+flames_3 = { today = "day_three.daythree_pieces.flames_in 3" }
 
 [larder_flags]
 stage_1 = { today = "day_three.daythree_made.larder_floor 1" }

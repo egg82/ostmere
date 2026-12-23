@@ -17,7 +17,7 @@ from ashfall_app.design.ids import BeatId, PlaceId, StateId
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import advance
-from ashfall_app.game.drawn import Light
+from ashfall_app.game.drawn import Layer, Light
 from ashfall_app.game.joint import facts_of, settled
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
@@ -100,6 +100,15 @@ def test_the_bare_earth_round_the_fire_stays_over_the_hand_over_and_under_the_he
     grounds = [[piece for piece in drawn(save, compiled(), light) if piece in drawings] for save in saves]
     assert grounds == [["opened_ground"], ["worn_ground"], ["worn_ground"], ["worn_ground"]]
     assert {drawings[piece][-1] for (piece,) in grounds} == {"day_one.dayone_pieces.cleared"}
+
+
+@pytest.mark.parametrize("light", [Light.DAY, Light.NIGHT])
+def test_there_is_one_fire_and_the_hearth_has_it_once_it_is_begun(light: Light) -> None:
+    now = over(put_so(before("base"), stages={"ring_it": 1, "strike_fire": 1}))
+    seen = [picture(compiled(), facts_of(put_so(now, stages={"clay_hearth": n}), compiled(), Seam()), PlaceId("town"), light) for n in range(4)]
+    fires = [[(p.piece, p.state) for p in got.pieces if p.layer is Layer.FLAME] for got in seen if got is not None]
+    assert fires == [[("opened_fire", "flames")], *([("clay_hearth", f"flames_{n}")] for n in (1, 2, 3))]
+    assert "opened_fire" not in drawn(put_so(now, stages={"clay_hearth": 1}), compiled(), light)
 
 
 def test_a_scene_record_that_no_row_names_ends_with_the_opening() -> None:
