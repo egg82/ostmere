@@ -76,6 +76,8 @@ def test_a_mix_behind_a_stuck_tap_waits_and_so_does_all_behind_it() -> None:
     queue = run("dear"), QueuedMix(MixId("cut"), StoreAt(StoreId("wood"), units(4))), run("rest")
     loop = through(lined(DRY, *queue), 3 * HOUR)
     assert there(loop.economy, "stone") == 3 and loop.economy.orders.queue == queue
+    there_already = run("dear"), QueuedMix(MixId("cut"), StoreAt(StoreId("wood"), 0))
+    assert through(lined(DRY, *there_already), 1).economy.orders.queue == there_already, "nor is its store looked at"
 
 
 @pytest.mark.parametrize(("made", "runs"), [(FED, "dig"), (DRY, "rest"), (catalogue(COMES, needy=AFTER), "rest")])
