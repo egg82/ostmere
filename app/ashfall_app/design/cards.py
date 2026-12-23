@@ -10,7 +10,7 @@ from .conditions import Cases, Condition, Value
 from .effects import Effect, Target, Who
 from .ids import BillId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId, StretchId
 
-type Sets = Mapping[StateId, "SetTo | AddTo"]
+type Sets = Mapping[StateId, SetTo | AddTo]
 
 
 @dataclass(frozen=True)
