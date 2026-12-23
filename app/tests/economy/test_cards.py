@@ -2,10 +2,11 @@
 from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
+from typing import Any
 
 from ashfall_app.design.cards import ByCrew, ByParty, Card, EachSeason, Mark, Setting, SetTo
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Not, Op, Value
-from ashfall_app.design.effects import CardTarget, Do, On, Per, PersonTarget, StoreTarget
+from ashfall_app.design.effects import CardTarget, On, Per, PersonTarget, StoreTarget
 from ashfall_app.design.ids import PLAYER, PersonId, StateId
 from ashfall_app.economy.cards import Wait, all_day, as_it_went, chosen, send, state_of, waits
 from ashfall_app.economy.loop import Loop
@@ -21,9 +22,8 @@ ANSWERED = Atom(Fact.STATE, "answered")
 PARTY = ByParty((Case(ALWAYS, 2),), 1, (PersonId("a"), PersonId("b")), (), ALWAYS, ())
 
 
-def job(inputs: Mapping[str, int] | None = None, work: int = 0, **more: object) -> Card:
-    made = replace(card("job", inputs), work_hh=(Case(ALWAYS, Fraction(work)),))
-    return replace(made, **more)  # pyright: ignore[reportArgumentType]
+def job(inputs: Mapping[str, int] | None = None, work: int = 0, **more: Any) -> Card:
+    return replace(card("job", inputs), **{"work_hh": (Case(ALWAYS, Fraction(work)),), **more})
 
 
 def ends(loop: Loop, hours: int) -> Finished:

@@ -12,6 +12,7 @@ from ashfall_app.economy.steps import dawn
 from ashfall_app.economy.stores import Town, amount_in
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
+from tests.economy.small import through
 from tests.economy.towns import facts_of, holding
 
 HOUR = 3600
@@ -33,7 +34,7 @@ def played(made: Catalogue, stops: list[int]) -> Economy:
     economy, facts = holding(1234, dry_wood=9, damp_wood=5, roots=3, meat=1, meals=2, smoked_strips=20), facts_of(made, FACTS)
     for stop in sorted({*stops, *(d for d in DAWNS if 1234 < d <= stops[-1])}):
         loop = Loop(economy, made, facts, Asks(hands))
-        assert loop.run(stop) is None
+        through(loop, stop)
         economy = dawn(loop.economy, made, facts, frozenset(), 1).economy if stop in DAWNS else loop.economy
     return economy
 

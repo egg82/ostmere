@@ -62,7 +62,7 @@ def begun(economy: Economy, made: Catalogue, facts: Mapping[Name, Value] = OPEN,
     """`out` is the hours every party is gone for a stage, and those picked go as soon as the card lets them."""
     working = {CardId(c): Fraction(n) for c, n in (hands or {}).items()}
     return Loop(economy, made, facts_of(made, facts), Asks(lambda _: working, backings, leaves,
-                                                             lambda *_: None if out is None else out * HOUR))
+                                                             lambda _town, _card, _trip: None if out is None else out * HOUR))
 
 
 def leaves(town: Town, job: Card) -> Trip | None:
@@ -71,9 +71,16 @@ def leaves(town: Town, job: Card) -> Trip | None:
 
 
 def went(loop: Loop, hours: Number) -> Loop:
-    """The same town, so many hours on, with no stage finished."""
-    assert loop.run(loop.economy.time + int(Fraction(hours) * HOUR)) is None
+    """The same town, so many hours on, through every stage that finishes."""
+    through(loop, loop.economy.time + int(Fraction(hours) * HOUR))
     loop.now()
+    return loop
+
+
+def through(loop: Loop, to: int) -> Loop:
+    """Up to `to`, past every stage that finishes. The facts stay as they are, so no mark is applied."""
+    while loop.run(to) is not None or loop.sets:
+        assert not loop.sets
     return loop
 
 

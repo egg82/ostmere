@@ -15,7 +15,7 @@ from ..engine.core.state import StoreState
 from ..engine.core.units import QUANTITY_SCALE
 from .plan import HOURS, Plan, largest, signed
 from .shares import NONE, WHOLE, Held, Source, Use
-from .stages import between, needs_met, price
+from .stages import between, price
 from .state import CardState, Economy, Trip
 
 OPENS_WITH = Fraction(36)
@@ -185,9 +185,9 @@ def asked(town: Town, store: StoreId) -> list[Fraction]:
 
 
 def open_builds(town: Town) -> list[Card]:
-    """Builds on screen that are between stages, and whose next stage `needs` nothing else first."""
+    """Builds on screen that are between stages. One that `needs` something else first still fills its pile (EN20)."""
     return [c for c in town.plan.builds if between(state := town.economy.cards.get(c.id, CardState()), c)
-            and (state.trip is not None or town.facts.holds(c.when)) and needs_met(state, c, town.facts)]
+            and (state.trip is not None or town.facts.holds(c.when))]
 
 
 def wanting(town: Town) -> Mapping[tuple[CardId, StoreId], int]:

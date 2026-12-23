@@ -11,7 +11,7 @@ from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.stores import Backing, Town
 from ashfall_app.engine.core.ids import StoreId
-from tests.economy.small import HOUR, OPEN, Number, begun, counted, line, rate, small, there, went
+from tests.economy.small import HOUR, OPEN, Number, begun, counted, line, rate, small, there, through, went
 from tests.economy.test_split_spans import FACTS
 from tests.economy.towns import holding
 
@@ -109,9 +109,9 @@ def a_week_away(made: Catalogue, facts: Mapping[Name, Value]) -> None:
     eaten = -loop.now().table.rates[StoreId("reserve")]
     lasts = int(60 / eaten * HOUR)
     assert 0 < lasts < 168 * HOUR
-    assert loop.run(lasts - 60) is None and counted(loop, "no_meal") is False
+    assert counted(through(loop, lasts - 60), "no_meal") is False
     assert 40 < there(loop.economy, "reserve") < 41 and there(loop.economy, "meals") == 0
-    assert loop.run(168 * HOUR) is None and counted(loop, "no_meal") is True
+    assert counted(through(loop, 168 * HOUR), "no_meal") is True
     assert there(loop.economy, "reserve") == 40
 
 

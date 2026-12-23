@@ -133,7 +133,8 @@ def handed(catalogue: Catalogue) -> set[EffectId]:
     return pays | {effect.id for a in answers for case in a.cost for effect in case.value}
 
 
-NO_STORE = {StoreId("hand_hours"), StoreId("loads"), StoreId("carry_loads"), StoreId("cart_days")}
+HAND_HOURS = StoreId("hand_hours")
+NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), StoreId("cart_days")}
 """What a rate names like a store and is hours owed, or room on a cart. Items E3 and S1 bring those."""
 
 

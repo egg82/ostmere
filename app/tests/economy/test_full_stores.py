@@ -2,8 +2,9 @@
 from dataclasses import replace
 from fractions import Fraction
 
+from ashfall_app.design.cards import Card
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import Fact, Name, Value
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Value
 from ashfall_app.design.effects import On
 from ashfall_app.economy.state import CardState, Economy
 from ashfall_app.engine.core.ids import CardId, StoreId
@@ -20,22 +21,29 @@ def pile(economy: Economy, name: str, store: str = "stone") -> Fraction:
     return Fraction(economy.cards[CardId(name)].pile.get(StoreId(store), 0), units(1))
 
 
+def waiting(name: str, stone: int) -> Card:
+    """A build whose stage needs something that hasn't happened, so that its pile stays beside it (EN20)."""
+    return replace(card(name, {"stone": stone}), needs={1: Atom(Fact.SEEN, "later")})
+
+
 def test_the_piles_of_open_builds_come_to_more_than_the_cap_and_the_store_keeps_its_own() -> None:
-    made = small(rate("fall", On.STORE, "stone", 2), cards=(card("wall", {"stone": 60}), card("gate", {"stone": 40})))
+    made = small(rate("fall", On.STORE, "stone", 2), cards=(waiting("wall", 60), waiting("gate", 40)))
     loop = went(begun(holding(stone=60), made), 100)
     assert (pile(loop.economy, "wall"), pile(loop.economy, "gate"), there(loop.economy, "stone")) == (60, 40, 60)
 
 
 def test_a_pile_under_work_is_no_part_of_what_the_cap_counts() -> None:
-    made = small(rate("fall", On.STORE, "stone", 2), cards=(card("wall", {"stone": 60}),))
+    made = small(rate("fall", On.STORE, "stone", 2), cards=(replace(card("wall", {"stone": 60}), work_hh=(Case(ALWAYS, Fraction(9)),)),))
     under_way = CardState(pile={StoreId("stone"): units(60)}, work=Segment(0, 0, 0))
     loop = went(begun(replace(holding(stone=30), cards={CardId("wall"): under_way}), made), 10)
     assert (pile(loop.economy, "wall"), there(loop.economy, "stone")) == (60, 36)
 
 
 def test_on_the_real_sheets_open_builds_share_what_a_full_store_cant_hold(made: Catalogue) -> None:
-    """100 stones come in. The largest cost asked is the cap, and the smallest pile fills first."""
-    loop = went(begun(holding(stones=36), made, FOUND, {"stream_bed": 2}), 5)
+    """100 stones come in. The largest cost asked is the cap, and the smallest pile fills first. No stage
+    starts, so that every pile stays beside its build."""
+    later = {name: replace(c, needs={n: Atom(Fact.SEEN, "later") for n in range(1, (c.stages or 1) + 1)}) for name, c in made.cards.items()}
+    loop = went(begun(holding(stones=36), replace(made, cards=later), FOUND, {"stream_bed": 2}), 5)
     assert there(loop.economy, "stones") == 48
     assert [pile(loop.economy, name, "stones") for name in ("rack_roof", "clay_hearth", "larder_floor")] == [24, 30, 34]
 
