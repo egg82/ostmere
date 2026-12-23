@@ -6,9 +6,9 @@ line = { today = "day_three.daythree_world.track walls" }
 furrows = { today = "day_three.daythree_world.field walls" }
 
 [clay_hearth]
-stage_1 = { today = "day_three.daythree_fire.hearth 1 @0 | draw.parts.camp_fire 1 | day_three.daythree_fire.hearth 1 @1 | day_three.daythree_fire.pot" }
-stage_2 = { today = "day_three.daythree_fire.hearth 2 @0 | draw.parts.camp_fire 1 | day_three.daythree_fire.hearth 2 @1 | day_three.daythree_fire.pot" }
-stage_3 = { today = "day_three.daythree_fire.hearth 3 @0 | draw.parts.camp_fire 1 | day_three.daythree_fire.hearth 3 @1 | day_three.daythree_fire.pot" }
+stage_1 = { today = "day_three.daythree_pieces.hearth 1" }
+stage_2 = { today = "day_three.daythree_pieces.hearth 2" }
+stage_3 = { today = "day_three.daythree_pieces.hearth 3" }
 
 [larder_flags]
 stage_1 = { today = "day_three.daythree_made.larder_floor 1" }
@@ -50,7 +50,7 @@ row = { today = "day_four.dayfour_world.ridge_shapes walls" }
 eyes = { today = "day_four.dayfour_world.eyes" }
 
 [worn_ground]
-paths = { today = "grounds.worn.paths town" }
+paths = { today = "grounds.worn.paths town | day_one.dayone_pieces.cleared" }
 
 [opened_ground]
 bare = { today = "day_one.dayone_pieces.cleared" }

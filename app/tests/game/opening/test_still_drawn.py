@@ -1,9 +1,11 @@
 """What the opening built is still drawn after it (ruling 527): a row of carried.jsonl names a scene record under `outlives`."""
 import json
+import tomllib
 from collections import defaultdict
 from collections.abc import Mapping
 from dataclasses import replace
 from functools import cache
+from pathlib import Path
 
 import pytest
 
@@ -26,6 +28,7 @@ from tests.design.design_sheets import compiled
 from tests.design.opening.opening_sheets import first_two, rows
 from tests.game.opening.test_handover import before, made, over
 
+ROOT = Path(__file__).resolve().parents[4]
 LARDER = {"keeps": "outlives", "id": "larder", "until": "stage:clay_hearth>=1"}
 """The scenario's own row, in place of the sheet's: its `until` is one that this test can start and stop."""
 
@@ -83,6 +86,20 @@ def test_the_fire_is_the_same_over_the_hand_over(light: Light) -> None:
     seen = [picture(compiled(), facts_of(save, compiled(), Seam()), PlaceId("town"), light) for save in (was, over(was))]
     fires = [[p for p in got.pieces if p.piece == "opened_fire"] for got in seen if got is not None]
     assert fires[0] and fires[0] == fires[1]
+
+
+@pytest.mark.parametrize("light", [Light.DARK, Light.DAY, Light.NIGHT])
+def test_the_bare_earth_round_the_fire_stays_over_the_hand_over_and_under_the_hearth(light: Light) -> None:
+    """The opening's own drawing of it ends; the worn ground's has the same earth in it, over the paths."""
+    recipes = tomllib.loads((ROOT / "tools/scene/pieces/recipes/todays.toml").read_text())
+    drawings = {piece: [layer.strip() for layer in recipes[piece][state]["today"].split("|")]
+                for piece, state in (("opened_ground", "bare"), ("worn_ground", "paths"))}
+    was = put_so(before("base"), stages={"clear_spot": 2})
+    now = over(was)
+    saves = (was, now, put_so(now, stages={"clay_hearth": 1}), put_so(now, stages={"clay_hearth": 3}))
+    grounds = [[piece for piece in drawn(save, compiled(), light) if piece in drawings] for save in saves]
+    assert grounds == [["opened_ground"], ["worn_ground"], ["worn_ground"], ["worn_ground"]]
+    assert {drawings[piece][-1] for (piece,) in grounds} == {"day_one.dayone_pieces.cleared"}
 
 
 def test_a_scene_record_that_no_row_names_ends_with_the_opening() -> None:
