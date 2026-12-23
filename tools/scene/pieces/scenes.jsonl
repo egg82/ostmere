@@ -26,13 +26,18 @@
 {"record": "i-1/ploughshare", "day": "blade", "night": null, "fit": "near", "wants": "the wire and nails round the blade"}
 {"record": "i-1/frost", "piece": "ground_frost", "day": "white", "night": "white", "fit": "near", "wants": "the bare ring widened to the warm stone, and thin by day"}
 {"record": "i-1/ground_glow", "piece": "crack_glow", "day": null, "night": "red", "fit": "best", "wants": null}
+{"record": "i-2/fog", "piece": "fog_layers", "day": [{"when": "seen:CO2", "state": "thin"}, {"when": "always", "state": "thick"}], "night": [{"when": "seen:CO2", "state": "thin"}, {"when": "always", "state": "thick"}], "fit": "near", "wants": "thickest towards the gap, and the firelight stopping a few steps out at night"}
 {"record": "i-2/wet_wood", "day": "film", "night": "film", "fit": "near", "wants": "the sticks under the wet film"}
 {"record": "i-2/dry_wood_row", "day": "round_roof", "night": "round_roof", "fit": "near", "wants": "the pale dry row of wood under the roof"}
+{"record": "i-2/wood_cover", "piece": "pegged_pelts", "day": "pelt", "night": "pelt", "fit": "near", "wants": "two pelts laid over the wood, with stones on the corners"}
 {"record": "i-2/soft_wood", "day": "wet", "night": "wet", "fit": "near", "wants": "steam at night"}
+{"record": "i-2/deer_kill", "piece": "track_kill", "day": "kill", "night": null, "fit": "best", "wants": null}
+{"record": "i-2/ring_prints", "piece": "print_ring", "day": "ring", "night": null, "fit": "near", "wants": "the ring widened to go right round the camp"}
 {"record": "i-2/wet_stick", "day": null, "night": "unlit", "fit": "near", "wants": "the steam and then the small flame in turn"}
 {"record": "i-2/pale_ash", "day": "hand", "night": "hand", "fit": "near", "wants": "the small heap beside the hand shape"}
 {"record": "i-2/log_row", "day": "wet", "night": "wet", "fit": "near", "wants": "the pale dry logs by the stone among the dark ones"}
 {"record": "i-2/lucys_shovel", "day": "shovel", "night": "shovel", "fit": "best", "wants": null}
+{"record": "i-2/short_stool", "piece": "office_furniture", "day": "stool", "night": "stool", "fit": "best", "wants": null}
 {"record": "i-2/cot", "day": "bare", "night": "bare", "fit": "near", "wants": "the pelt only at its condition, and the sleeper on it"}
 {"record": "i-2/cord_basket", "day": "fill_1", "night": "fill_1", "fit": "near", "wants": "the amount of cord at which each fill shows"}
 {"record": "i-2/short_wall", "day": "short", "night": "short", "fit": "near", "wants": "the whole wall, for after a move"}

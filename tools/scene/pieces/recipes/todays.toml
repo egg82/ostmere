@@ -36,3 +36,9 @@ white = { today = "day_three.daythree_world.frost walls" }
 
 [crack_glow]
 red = { today = "day_three.daythree_world.warm_glow 146" }
+
+[track_kill]
+kill = { today = "day_four.dayfour_world.kill walls | day_four.dayfour_world.wolf_prints walls" }
+
+[print_ring]
+ring = { today = "day_four.dayfour_world.ring_prints" }
