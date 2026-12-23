@@ -35,7 +35,7 @@ def parties(made: Catalogue) -> list[Card]:
 def hours_gone(made: Catalogue, card: Card, *effects: str) -> int | None:
     """Alone on screen, in a town with plenty and everybody at home. The hours from setting out to the last stage's end."""
     assert isinstance(card.doer, ByParty)
-    only = replace(card, when=ALWAYS, needs={}, doer=replace(card.doer, leaves_out=()))
+    only = replace(card, when=ALWAYS, needs={}, outcomes=(), doer=replace(card.doer, leaves_out=()))
     acting = {EffectId(e): replace(made.effects[EffectId(e)], when=ALWAYS) for e in effects}
     people = {p: (Case(ALWAYS, True),) for p in made.people}
     town = replace(made, cards={card.id: only}, effects=acting, people=people, questions={}, states={})

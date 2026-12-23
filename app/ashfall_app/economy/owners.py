@@ -6,6 +6,7 @@ from collections.abc import Mapping, Set
 from ..design.catalogue import Catalogue
 from ..design.effects import CrewTarget, Do, Effect, Event, Flow, Holder, Measured, On, Per, StateTarget, Target
 from ..design.ids import EffectId
+from .cardlife.odds import built
 from .hands.hours import cost_in_hours, is_less
 from .hands.gives import handed
 from .limits.later import LATER
@@ -23,18 +24,20 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E4": {On.STORE: {"every": 5}},
     "E5": {On.CAP: {"people": 23, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 8},
            On.STORE: {"counted": 14}, On.HOURS: {"to have": 33, "people": 37}},
+    # Lasting marks, the dog, the ward and one good lesson (EN107, EN108); whom a bright night lays up.
+    "E6": {On.ODDS: {"percent_points": 10, "steps": 1, "percent": 2}},
     "E10": {On.CAP: {"season": 12, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 11},
             On.STORE: {"loads": 3, "fires season": 8}, On.YIELD: {"fires season": 2, "fraction": 1},
             On.HOURS: {"season": 55, "week": 2}},
     "S1": {On.CAP: {"carts": 4, "loads": 5, "fraction_of_load": 3, "percent": 4, "fraction": 5, "sacks": 1, "legs_guarded": 1,
-                    "flag": 1, "teams": 1},
+                    "flag": 1, "teams": 1}, On.ODDS: {"bad_nights": 2},
            On.NEED: {"fires each raid": 6, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
            # Raids' visits: r_ounce_cans, r_ounce_cart, r_house_load.
            On.STORE: {"fires each raid": 2, "fires each cart": 1, "fires once load": 1, "fires visit": 3},
            On.YIELD: {"fires each load": 1, "times": 1}},
     # What the beds bear (EN115).
     "S2": {On.YIELD: {"times": 7, "fraction": 4}},
-    "S3": {On.CAP: {"measures": 2, "lamps": 2, "elsewhere": 8, "lamp_can": 1},
+    "S3": {On.CAP: {"measures": 2, "lamps": 2, "elsewhere": 8, "lamp_can": 1}, On.ODDS: {"fraction": 3},
            On.NEED: {"measures": 66, "lamp_nights": 3, "nights_of_the_road": 1, "housings": 1, "elsewhere": 15},
            On.STORE: {"elsewhere": 20, "from": 2}, On.YIELD: {"measures": 4}, On.HOURS: {"visit": 1}},
     "S4": {On.CAP: {"nights": 6, "half_nights": 4, "steps": 3, "runs": 2, "loads_a_stay": 1, "walk_bag": 2, "cache": 1},
@@ -110,6 +113,8 @@ def of_a_day(effect: Effect) -> str:
 def lacking(effect: Effect, passed_on: Set[EffectId]) -> str | None:
     """What the economy can't do of a rate. A start is done as it falls due (economy/fires.py), and never as a pay. One that falls due
     as something happens, and is no card's pay and no answer's cost, needs somebody to say when."""
+    if effect.on is On.ODDS:
+        return None if built(effect) else effect.unit or "fraction"
     if effect.on is On.HOURS:
         return None if effect.id in passed_on and cost_in_hours(effect) else of_a_day(effect)
     if effect.id not in passed_on and town_stores(effect) and starts(effect):

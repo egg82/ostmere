@@ -151,6 +151,7 @@ export class MixPage implements Screen {
 
   private async save(): Promise<void> {
     if (!this.now) return;
+    if (this.now.first) { this.ask({ kind: "name" }); return; }
     const from = this.now.mix.mix, { owner } = this;
     await this.send(this.now.trying(), from, () => { this.now?.picked.delete(owner); }, () => this.save());
   }
@@ -206,7 +207,7 @@ export class MixPage implements Screen {
     this.title.textContent = mine ? ctx.word("your_day") : dayName(ctx, day);
     this.head.draw({
       people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, mixes: this.mixes(now), mix: mix.mix, saving: this.saving,
-      undo: draft.steps.length > 0, save: this.retry !== null || now.trying().length > 0 && kept(draft.now).length > 0 && !elsewhere,
+      undo: draft.steps.length > 0, save: this.retry !== null || (now.first || now.trying().length > 0) && kept(draft.now).length > 0 && !elsewhere,
     });
     this.bar.draw({ view, bar: mine ? after?.bar ?? view.bar : null, parts: draft.now, chosen: key });
     this.notice.textContent = now.stopped && mix.retired ? ctx.word("retired_mix", { card: mix.retired.name }) : "";

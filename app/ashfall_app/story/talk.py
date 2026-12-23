@@ -53,7 +53,7 @@ def talk(work: Working, raids: tuple[Raid, ...], began: bool) -> Talked:
 
 
 def _fresh(work: Working, slot: Slot, stretches: Set[StretchId]) -> Iterator[Line]:
-    """Each line of a slot that holds, has words and hasn't been said, from `stretches` alone. Once any version of a line has
+    """Each line of a slot that holds, has words or sets something, and hasn't been said, from `stretches` alone. Once any version of a line has
     been said, none plays. One with a number that nobody knows yet waits for it, and no other version takes its place (ruling 428)."""
     heard: Set[LineKey] = work.story.said | {page.line for page in work.story.journal}
     facts = _Pass(work)
@@ -61,7 +61,7 @@ def _fresh(work: Working, slot: Slot, stretches: Set[StretchId]) -> Iterator[Lin
         if mine[0].stretch not in stretches or any(line.id in heard for line in mine):
             continue
         line = next((line for line in mine if speaks(line, facts)), None)
-        if line is not None and line.text and UNKNOWN not in fill(work, line):
+        if line is not None and (line.text or line.sets) and UNKNOWN not in fill(work, line):
             yield line
 
 
@@ -78,8 +78,11 @@ def _in_story_order(work: Working, lines: list[Line]) -> list[Line]:
 
 
 def _say(work: Working, lines: list[Line]) -> tuple[Said, ...]:
-    """Every one is filled before any of them sets anything. What is said is kept as filled here, a page for good (EN80)."""
-    spoken = tuple(said(work, line) for line in lines)
+    """Every one is filled before any of them sets anything. What is said is kept as filled here, a page for good (EN80). One with no
+    words shows nothing, but counts as said and does what it sets (ruling 427): iii-5 can't be reached without."""
+    spoken = tuple(said(work, line) for line in lines if line.text)
+    if silent := frozenset(line.id for line in lines if not line.text):
+        work.change(replace(work.story, said=work.story.said | silent))
     for line in lines:
         work.put(line.sets)
     return spoken

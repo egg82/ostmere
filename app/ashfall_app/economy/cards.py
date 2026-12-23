@@ -14,6 +14,7 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
 from .cardlife.hurts import mended
+from .cardlife.odds import odds_now, parts
 from .changes import held, shift
 from .fires import taken_along
 from .food import fed
@@ -111,7 +112,7 @@ def waits(town: Town, card: Card) -> tuple[Wait, ...]:
 def is_open(town: Town, card: Card) -> bool:
     """A job somebody has gone on isn't closed when its `when` stops holding."""
     state = state_of(town.economy, card.id)
-    return goes(card) and not finished(state, card) and not shut(town, card) and (state.trip is not None or town.facts.holds(card.when))
+    return (state.trip is not None or town.facts.holds(card.when)) and goes(card) and not finished(state, card) and not shut(town, card)
 
 
 def all_day(town: Town) -> tuple[CardId, ...]:
@@ -141,7 +142,9 @@ def _start(town: Town, card: Card) -> Economy:
     days = own_days(card, facts)
     lasts = int(days * DAY) if days else town.lasts(town, card, trip) if trip and not card.at_share else None
     once = card.stages is not None or not (took or lasts or first(card.work_hh, facts.holds))
-    started = replace(state, work=Segment(economy.time, state.given, 0), given=0, paid=took, ends=None if lasts is None else economy.time + lasts, trip=trip, pile=pile,
+    people = trip.people if trip else ()
+    chances = state.chances if state.trip or not card.outcomes else parts(odds_now(town, card, people, settings))
+    started = replace(state, chances=chances, work=Segment(economy.time, state.given, 0), given=0, paid=took, ends=None if lasts is None else economy.time + lasts, trip=trip, pile=pile,
                       settings=settings, whole_day=bool(days), next_party=() if once else state.next_party)
     stores = dict(economy.stores)
     for store, n in took.items():

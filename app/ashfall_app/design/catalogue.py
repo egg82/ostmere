@@ -6,7 +6,7 @@ from itertools import groupby
 
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
 from .cards import BillLine, ByCrew, Card, Crew
-from .conditions import Cases, Condition, Fact, Join, Value
+from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value
 from .effects import Effect, On, StateTarget
 from .ids import BeatId, EffectId, PersonId, StateId, SumId
 from .records import Beat, Line, Question, Screen, Slot, StateDef, Stretch
@@ -66,8 +66,12 @@ class Catalogue:
 
     @cached_property
     def rules(self) -> Mapping[str, Cases[Value]]:
-        """Each worked-out state's rule."""
-        return {str(s.id): s.rule for s in self.states.values() if s.rule is not None}
+        """Each worked-out state's rule, behind what makes it hold whatever that says: an unpaid line of the season's bill."""
+        held: dict[StateId, Cases[Value]] = {}
+        for line in self.bill:
+            for state in line.holds:
+                held[state] = (*held.get(state, ()), Case[Value](Atom(Fact.UNPAID, str(line.id), Op.TRUE), True))
+        return {str(s.id): (*held.get(s.id, ()), *s.rule) for s in self.states.values() if s.rule is not None}
 
     @cached_property
     def speeds(self) -> tuple[Effect, ...]:

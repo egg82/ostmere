@@ -7,17 +7,19 @@ import sheet_model
 
 from ashfall_app.design.catalogue import Catalogue, Sum
 from ashfall_app.design.conditions import ALWAYS, Case, Condition
-from ashfall_app.design.ids import PlaceId, StretchId, SumId
+from ashfall_app.design.ids import PlaceId, StateId, StretchId, SumId
 from ashfall_app.design.records import Blank, Line, Slot, StateDef, StateKind
 from ashfall_app.design.sum_language import Count
 from ashfall_app.engine.core.ids import LineKey, StoreId
+from ashfall_app.game.calendar import Asks
+from ashfall_app.game.known import Seam
 from ashfall_app.game.page import Page
 from ashfall_app.game.save import Save
 from ashfall_app.game.visits import LookedIn
 from ashfall_app.story.state import Said
 from tests.design.design_sheets import SHEETS
 from tests.story import reader_visits
-from tests.story.small import ONE_ID, TWO_ID, World, beat, card, catalogue, flag, line, look, new, owe, sit, state, with_states
+from tests.story.small import ONE_ID, TWO_ID, World, beat, card, catalogue, flag, line, look, new, owe, sets, sit, state, with_states
 
 
 def chat(name: str, seq: int = 1, when: Condition = ALWAYS, at: StretchId = ONE_ID) -> Line:
@@ -124,6 +126,27 @@ def test_a_line_waits_for_a_number_that_nobody_knows_yet_and_no_other_version_ta
     assert told(look(with_states(waits.save, told=True), made, 1)) == [f"We have {'3' if slot is Slot.SCREEN else 'three'}."]
 
 
+def test_a_line_with_no_words_does_what_it_sets_once_and_is_never_shown() -> None:
+    """Ruling 427. One that sets nothing isn't said at all, so the real line can still come."""
+    quiet = replace(line("page.asked", Slot.JOURNAL, when=flag("on")), text="", sets=sets(form="asked"))
+    never = replace(line("other.n", Slot.JOURNAL, 2), text="")
+    made = catalogue(lines=(quiet, replace(quiet, id=LineKey("page.b"), when=ALWAYS, text="Later."), never),
+                     states=(state("on"), state("form", StateKind.CHOICE)))
+    got = look(with_states(new(made), on=True), made, 1)
+    assert got.save.story.states[StateId("form")] == "asked"
+    assert (got.lines, got.notes, got.save.story.journal, got.save.story.said) == ((), (), (), {quiet.id})
+    later = look(with_states(got.save, on=False, form="changed"), made, 1).save.story
+    assert later.states[StateId("form")] == "changed" and later.journal == ()
+
+
+def test_every_real_line_with_no_words_that_sets_something_sets_it(made: Catalogue) -> None:
+    quiet = [x for x in made.lines[Slot.JOURNAL] if not x.text and x.sets]
+    assert len(quiet) >= 11 and any("strip_form" in x.sets for x in quiet)
+    for one in quiet:
+        alone = catalogue(lines=(replace(one, when=ALWAYS, hush=ALWAYS, stretch=ONE_ID),), states=tuple(state(s) for s in one.sets))
+        assert set(one.sets) <= set(look(new(alone), alone, 1).save.story.states)
+
+
 def raided(save: Save, *places: str) -> Save:
     untold = tuple((PlaceId(p), StoreId("wood"), 3) for p in places)
     return replace(save, economy=replace(save.economy, raids=replace(save.economy.raids, untold=untold)))
@@ -147,17 +170,16 @@ def test_en72_over_the_readers_visits_nobody_hears_a_line_twice_or_too_many(made
     assert stretch in STRETCHES
     once = {x.id: (x.stretch, x.seq, x.where) for where in (Slot.CHATTER, Slot.NAG, Slot.JOURNAL, Slot.SCREEN)
             for x in made.lines[where]}
-    heard: dict[str, object] = {"said": frozenset[LineKey](), "journal": tuple[Said, ...]()}
+    heard, journal = frozenset[LineKey](), tuple[Said, ...]()
     told: list[list[LineKey]] = []
     game = reader_visits.visit
 
-    def carried(save: Save, book: Catalogue, *rest: object) -> LookedIn:
-        story = save.story
-        story = replace(story, said=(story.said - once.keys()) | heard["said"], journal=heard["journal"])  # type: ignore[operator, arg-type]
-        got = game(replace(save, story=story, page=Page()), book, *rest)  # type: ignore[arg-type]
-        heard["said"] = got.save.story.said & once.keys()
-        pages = got.save.story.journal[len(story.journal):]
-        heard["journal"] = got.save.story.journal
+    def carried(save: Save, book: Catalogue, now: int, asks: Asks, seam: Seam) -> LookedIn:
+        nonlocal heard, journal
+        story = replace(save.story, said=(save.story.said - once.keys()) | heard, journal=journal)
+        got = game(replace(save, story=story, page=Page()), book, now, asks, seam)
+        heard, pages = got.save.story.said & once.keys(), got.save.story.journal[len(journal):]
+        journal = got.save.story.journal
         told.append([x.line for x in (*got.lines, *got.notes, *pages) if x.line in once])
         return got
 

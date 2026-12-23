@@ -6,19 +6,21 @@ from fractions import Fraction
 from functools import cached_property
 
 from ..design.cards import Card
-from ..design.conditions import Atom, Condition, Fact, Facts, Op
+from ..design.conditions import Atom, Condition, Fact, Op
 from ..design.effects import CardTarget, CrewTarget, Do, Effect, On, Per, StateTarget, StoreTarget, Target
 from ..design.evaluate import first
+from ..design.facts import KeptFacts
 from ..design.ids import PLAYER, ConsumerId, EffectId, StateId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
+from .bill.lines import stopped
 from .cardlife.sick import nobody_left
 from .hands.gives import an_hour, shared
 from .limits.pools import pool_left
 from .plan import HOURS, Plan, shares_in, signed
 from .skills.tops import faster
-from .shares import NONE, WHOLE, Held, Source, Use, Worker
+from .shares import NONE, WHOLE, Source, Use, Worker
 from .stages import between, price
 from .state import CardState, Economy, Trip
 
@@ -56,13 +58,14 @@ class Town:
 
     economy: Economy
     plan: Plan
-    facts: Facts
+    facts: KeptFacts
     workers: Callable[["Town"], tuple[Worker, ...]]
     backings: Callable[["Town"], tuple[Backing, ...]]
     leaves: Callable[["Town", Card], Trip | None]
     lasts: Callable[["Town", Card, Trip], int | None]
     lesser_heat: Callable[["Town"], bool]
     order: Callable[["Town"], tuple[Card, ...]]
+    billed: Callable[["Town"], Mapping[StoreId, Fraction]]
 
     @cached_property
     def asked(self) -> Mapping[StoreId, Fraction]:
@@ -73,7 +76,12 @@ class Town:
     def builds(self) -> tuple[Card, ...]:
         """Builds on screen that are between stages. One that `needs` something else first still fills its pile (EN20)."""
         return tuple(c for c in self.plan.builds if between(state := self.economy.cards.get(c.id, CardState()), c)
-                     and not shut(self, c) and (state.trip is not None or self.facts.holds(c.when)))
+                     and (state.trip is not None or self.facts.holds(c.when)) and not shut(self, c))
+
+    @cached_property
+    def stopped(self) -> frozenset[str]:
+        """Rates and cards that an unpaid line of the season's bill keeps from counting."""
+        return stopped(self.economy.unpaid, self.plan.catalogue)
 
 
 def lesser_heat_now(town: Town) -> bool:
@@ -126,7 +134,11 @@ def mouths(town: Town) -> int:
 
 def acts(town: Town, effect: Effect) -> bool:
     """It holds, and nothing that holds has taken over (EN5)."""
-    return town.facts.holds(effect.when) and not any(town.facts.holds(e.when) for e in town.plan.overruled.get(effect.id, ()))
+    return _holds(town, effect) and not any(_holds(town, e) for e in town.plan.overruled.get(effect.id, ()))
+
+
+def _holds(town: Town, effect: Effect) -> bool:
+    return effect.id not in town.stopped and town.facts.holds(effect.when)
 
 
 def acts_now(town: Town, effect: Effect) -> bool:
@@ -207,7 +219,7 @@ def _worked(town: Town, card: Card, has_a_share: bool) -> Use | None:
 
 def cap(town: Town, store: StoreId) -> int:
     """In engine units. The store's own room and the cellar's, and never less than the largest single cost asked of the store now
-    (format.md, "Rates"). The season's bill is one cost too: item E10."""
+    (format.md, "Rates"). All that the season's bill can take at once is one cost too."""
     if store in town.plan.uncapped:
         return NO_CAP
     held = _room(town, town.plan.caps.get(store, ()), OPENS_WITH) + _room(town, town.plan.cellar.get(store, ()), NONE)
@@ -226,7 +238,7 @@ def _room(town: Town, caps: tuple[Effect, ...], opens: Fraction) -> Fraction:
 
 def _asked(town: Town) -> Mapping[StoreId, Fraction]:
     """The largest that one stage of an open build, or one answer to an open question, takes of each store."""
-    single = [price(card, town.facts) for card in town.builds]
+    single = [price(card, town.facts) for card in town.builds] + [town.billed(town)]
     for question in town.plan.catalogue.questions.values():
         for answer in question.answers if town.facts.value((Fact.OPEN, question.id)) else ():
             cost: dict[StoreId, Fraction] = {}
@@ -275,20 +287,3 @@ def is_out(town: Town, store: StoreId) -> bool:
 
 def open_backings(town: Town) -> tuple[Backing, ...]:
     return tuple(b for b in town.backings(town) if amount_in(town.economy, b.reserve) > b.floor * QUANTITY_SCALE)
-
-
-def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapping[StoreId, int]) -> dict[StoreId, Held]:
-    behind: dict[StoreId, tuple[Source, StoreId]] = {b.store: (b.source, b.reserve) for b in open_backings(town)}
-    out: dict[StoreId, Held] = {}
-    for store, top in caps.items():
-        there, parted, dry = amount_in(town.economy, store), store in town.economy.parted, is_short(town.economy, store)
-        out[store] = Held(there >= top, there == 0 or parted and dry, there >= top or parted and not dry, there > top,
-                          tuple(card for card, s in wants if s == store), behind.get(store),
-                          town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()))
-    return out
-
-
-def first_out(town: Town, store: StoreId) -> tuple[str, ...]:
-    state = town.plan.catalogue.states.get(EMPTY[store]) if store in EMPTY else None
-    listed = first(state.goes_out, town.facts.holds) if state else None
-    return tuple(one for named in listed or () for one in (named, *town.plan.beside.get(named, ())))

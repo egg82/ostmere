@@ -89,7 +89,7 @@ class Party:
 
     people: tuple[PersonId, ...]
     odds: Odds | None
-    """None for a card with no outcomes, and for every card until item E6 has odds."""
+    """None for a card with no outcomes, and while nobody is picked."""
     others: tuple[tuple[PersonId, Refusal | Odds | None], ...]
     """Everybody else who could go: why they can't, or the odds with them along."""
     refusal: Refusal | None

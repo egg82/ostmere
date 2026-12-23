@@ -1,7 +1,7 @@
 """Cards as the catalogue holds them. A field's meaning is the one in content/reset/sheets/format.md, "Cards" and "Crews and
 the season's bill"; only what the compiled form changes is said here."""
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 from fractions import Fraction
 
@@ -151,6 +151,8 @@ class Card:
     lesson: bool = False
     left: PersonId | None = None
     """Who its crew is where that is a state, and the question that sets it was left."""
+    said: Mapping[StoreId, Fraction] = field(default_factory=dict[StoreId, Fraction])
+    """What a `pays` with `on: said` hands over, which something else does: only a line reads it."""
 
 
 @dataclass(frozen=True)

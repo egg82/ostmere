@@ -1,6 +1,7 @@
 """What a save answers beyond its story: the calendar's own words, then the economy."""
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from functools import cached_property
 from typing import Protocol
 
 from ..design.catalogue import Catalogue
@@ -12,6 +13,7 @@ from ..design.saying.sums import Answer, no_numbers
 from ..design.scenes.moves import Held
 from ..design.sum_language import Ref
 from ..economy import steps as economy_steps
+from ..economy.bill.lines import stopped
 from ..economy.cardlife.parties import busy_with
 from ..economy.saying.numbers import TownNumbers
 from ..economy.state import CardState, Economy
@@ -28,7 +30,7 @@ class Known(Protocol):
     """What the economy knows, for conditions and for what a scene moves."""
 
     def value(self, name: Name) -> Value | frozenset[str]:
-        """STAGE, DONE, SENT and PARTY. None for anything else."""
+        """STAGE, DONE, SENT, PARTY and UNPAID. None for anything else."""
         ...
 
     def busy(self, person: PersonId) -> CardId | None:
@@ -96,9 +98,17 @@ class FromEconomy(NothingKnown):
     economy: Economy
     catalogue: Catalogue
 
+    @cached_property
+    def _stopped(self) -> frozenset[str]:
+        return stopped(self.economy.unpaid, self.catalogue)
+
     def value(self, name: Name) -> Value | frozenset[str]:
+        if name[0] is Fact.UNPAID:
+            return name[1] in self.economy.unpaid
         fact, card = name[0], CardId(name[1])
         state, stages = self.economy.cards.get(card, CardState()), self.catalogue.cards[card].stages if card in self.catalogue.cards else None
+        if card in self._stopped:
+            state = replace(state, stage=0)
         done = stages is not None and state.stage >= stages
         trip = state.trip or (state.last_trip if done else None)
         people = frozenset(str(p) for p in trip.people) if trip else frozenset[str]()

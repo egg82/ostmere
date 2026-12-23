@@ -65,6 +65,13 @@ def test_a_new_field_is_on_neither_list() -> None:
         assert list(census({kind: [(at, first | {"unheard_of": 1})]})), kind
 
 
+def test_the_order_the_files_come_in_makes_no_difference() -> None:
+    """A disk lists them in any order. Without the lines, most of the compile."""
+    unspoken = {p: "" if "/lines" in p else text for p, text in files().items()}
+    here = [list(compile_found({p: unspoken[p] for p in paths})[0].effects) for paths in (sorted(unspoken), sorted(unspoken, reverse=True))]
+    assert here[0] and here[0] == here[1]
+
+
 def test_a_second_record_with_an_id_is_a_fault() -> None:
     path = "i-1/states.jsonl"
     # Without the lines, most of the compile: a state read twice needs none.

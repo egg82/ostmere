@@ -4,6 +4,7 @@ from dataclasses import replace
 from ...design.catalogue import Catalogue
 from ...economy.state import Economy
 from ...engine.core.segments import Segment
+from ...story.questions import held_back
 from ...story.reading import Working
 from ...story.state import Said, Story
 from ..known import Seam
@@ -42,7 +43,8 @@ def _story(story: Story) -> Story:
             states.pop(name, None)
         if scene.first:
             seen.pop(scene.beat, None)
-    return replace(story, states=states, seen=seen)
+    asked = {q: on for q, on in story.asked.items() if not held_back(story, q)}
+    return replace(story, states=states, seen=seen, asked=asked)
 
 
 def _economy(save: Save) -> Economy:

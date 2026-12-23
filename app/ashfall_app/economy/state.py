@@ -131,6 +131,8 @@ class CardState:
     """Since when a mark in progress has been losing work, with nobody at the stone (EN96). The hours the game was closed are left out."""
     away_takes: int = 0
     """Hand-seconds each half-day of that takes, as the rates that acted said."""
+    chances: tuple[tuple[OutcomeId, int], ...] = ()
+    """What could come of it as whoever does it set out, each as a part of their sum. It rolls by these."""
     turns: int = 0
     """Times it has started afresh, so a retry rolls again (EN50)."""
     held: bool = False
@@ -276,6 +278,8 @@ class Economy:
     parted: frozenset[StoreId] = frozenset()
     """Stores that cards still get only their part of though they are no longer empty, or no longer full: up to an hour's worth from there,
     or until they stop moving away from it (answer 359)."""
+    last_work: SkillId | None = None
+    """The skill of the last card the player's own hands worked on (EN155)."""
 
 
 @dataclass(frozen=True)

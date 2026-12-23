@@ -92,7 +92,8 @@ class _Folk:
     def open(self) -> tuple[Card, ...]:
         """What hands can be on now, but for the jobs that somebody is out on. It never asks what is in the stores: a card that waits
         for its store keeps its share, and lets go of the hands by itself (settling/balance.py)."""
-        return tuple(card for card in self.town.plan.catalogue.cards.values() if self._can_run(card))
+        busy = {card for card, state in self.town.economy.cards.items() if under_way(state)}
+        return tuple(card for card in self.town.plan.catalogue.cards.values() if (card.standing or card.id in busy) and self._can_run(card))
 
     def _can_run(self, card: Card) -> bool:
         if card.standing is not None:

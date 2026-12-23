@@ -19,7 +19,7 @@ from .cardlife.parties import lasts_now, leaves_now
 from .cards import finish, paces, started, state_of, withdrawn
 from .fires import fired
 from .live import LiveFacts
-from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, turns
+from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, last_work, turns
 from .night import LIT, darkened, went_dark
 from .hands.claims import left_of, on_owed, pace, worked
 from .hands.mixes import latched, marks, order_now
@@ -28,10 +28,12 @@ from .plan import plan_of
 from .settling.balance import table
 from .shares import NONE, Held, Table, Use, Worker
 from .state import CardState, Economy, Finished, Trip
+from .bill.prices import at_once
 from .limits.floors import backings_now
+from .limits.held import how_held
 from .limits.pools import POOLED, pool_left
 from .skills.learning import lifted, practised, turns_at
-from .stores import (Backing, Town, amount_in, cap, how_held, is_out, lesser_heat_now, open_backings, put, uses, wanting)
+from .stores import (Backing, Town, amount_in, cap, is_out, lesser_heat_now, open_backings, put, uses, wanting)
 
 type Asked = tuple[tuple[Use, ...], tuple[Worker, ...], Mapping[StoreId, Held], Mapping[CardId, Fraction]]
 KEPT = 12
@@ -49,6 +51,7 @@ class Asks:
     lasts: Callable[[Town, Card, Trip], int | None] = lasts_now
     lesser_heat: Callable[[Town], bool] = lesser_heat_now
     order: Callable[[Town], tuple[Card, ...]] = order_now
+    billed: Callable[[Town], Mapping[StoreId, Fraction]] = at_once
 
 
 NOW = Asks()
@@ -101,6 +104,8 @@ class Loop:
         """One of the `watched` counts has changed, for the story to see before anything else moves."""
         self.left: tuple[Name, ...] = ()
         """Who has gone out on what since the facts were read. The loop's own facts have it already."""
+        self._last: tuple[object, Instant] | None = None
+        """The last instant that nothing more came of, and `live.stands` then. It holds for that very economy until a fact changes."""
 
     def _left(self, begun: Economy) -> None:
         for card, state in begun.cards.items():
@@ -118,11 +123,14 @@ class Loop:
 
     def _settled(self) -> Instant:
         """Settles the counts with the rates that read them, and writes down who has run short and what is full."""
+        if self._last and self._last[0] is self.live.stands and self._last[1].town.economy is self.economy:
+            return self._last[1]
         at = self._at()
         for _ in range(ROUNDS):
             told = self.live.count(counts(Seen(at.town, at.table, at.full, at.workers)))
             noted = _noted(at)
             if not told and noted == self.economy:
+                self._last = self.live.stands, at
                 break
             self.economy = noted
             at = self._at()
@@ -133,7 +141,7 @@ class Loop:
 
     def _at(self) -> Instant:
         town = Town(self.economy, self.plan, self.live, self.asks.workers, self.asks.backings, self.asks.leaves, self.asks.lasts,
-                    self.asks.lesser_heat, self.asks.order)
+                    self.asks.lesser_heat, self.asks.order, self.asks.billed)
         workers = town.workers(town)
         running, wants = uses(town, workers), wanting(town)
         behind = {b.reserve for b in open_backings(town)}
@@ -194,7 +202,7 @@ class Loop:
 
 
 def next_finish(at: Instant) -> tuple[int, CardId] | None:
-    """When the next stage finishes at these rates, and whose. Item E6 rolls for it where `cards.finish` leaves `outcome` None."""
+    """When the next stage finishes at these rates, and whose. `steps.run` rolls for what comes of it."""
     economy = at.town.economy
     due = [(state.ends, card) for card, state in economy.cards.items() if state.ends is not None]
     for card, (hands, left) in paces(at.town, at.table.hands).items():
@@ -252,8 +260,7 @@ def after(at: Instant, to: int) -> Economy:
     if to > economy.time and digging(at.town.plan, at.table):
         tallies[DUG] = economy.dusk
     return replace(economy, time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims,
-                   skills=practised(at.town, at.table.each, to),
-                   tallies=tallies)
+                   skills=practised(at.town, at.table.each, to), tallies=tallies, last_work=last_work(at, to))
 
 
 def _noted(at: Instant) -> Economy:
