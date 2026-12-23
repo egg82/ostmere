@@ -1,15 +1,41 @@
-"""What a night took and gave, in one piece at the dawn that ends it: the amounts written by the night, and what spoiled."""
+"""The two ends of a night. At dusk the lamps' oil is read. At the dawn, with the night's use over (it runs in the loop), some of what
+is left spoils and then what the night brought comes in."""
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
-from ..design.effects import Effect, StoreTarget
+from ..design.conditions import Fact
+from ..design.effects import On, Per
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift
-from .shares import NONE, Source, fed
+from .measures import OIL_LOW, OIL_OUT, UNLIT
+from .plan import NIGHTFALL, town_stores
+from .shares import NONE
 from .state import Economy
-from .stores import Town, acts, amount_in, amounts, how_held
+from .stores import FED_LAST, LAMP_OIL, Town, acts, amount_in, amounts, tonight
+
+LIT = frozenset({OIL_OUT, OIL_LOW})
+"""The states whose lamps are out, which a dusk reads as if none were."""
+ROAD_NIGHTS = 3
+"""Of the whole road, for its furthest lamps to be lit again (EN129)."""
+SPOILED = "spoiled:"
+"""A tally by season and rate: when a rate that acts once a season did."""
+
+
+def darkened(town: Town) -> Economy:
+    """What the store holds at dusk against the whole of tonight's need, the town's lamps first and then the road's. Item S3 brings how
+    many lamps the road has, the far pair's own tank (EN130), the setter's hours, and what `oil_low` means after `where_house`."""
+    wants, there = tonight(town, LAMP_OIL), Fraction(amount_in(town.economy, LAMP_OIL), QUANTITY_SCALE)
+    road = sum((n for source, n in wants.items() if source in FED_LAST[LAMP_OIL]), NONE)
+    whole, tallies = sum(wants.values(), NONE), dict(town.economy.tallies)
+    was_low = UNLIT + OIL_LOW in tallies
+    unlit = {OIL_OUT: there < whole - road, OIL_LOW: road > 0 and (there < whole or was_low and there < ROAD_NIGHTS * road)}
+    for state, is_so in unlit.items():
+        tallies.pop(UNLIT + state, None)
+        if is_so:
+            tallies[UNLIT + state] = town.economy.time
+    return replace(town.economy, tallies=tallies)
 
 
 @dataclass(frozen=True)
@@ -52,28 +78,22 @@ SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, healed, printed, billed
 
 
 def passed(dawned: Dawned) -> Economy:
-    """The night's amounts, then what spoils of what is left, then each item's own."""
-    town = _spoiled(_nightly(dawned.town))
+    """What spoils of what the night left, then what it brought, then each item's own."""
+    economy = dawned.town.economy
+    town = _brought(_spoiled(replace(dawned.town, economy=replace(economy, dusk=economy.time + NIGHTFALL))))
     for seam in SEAMS:
         town = replace(town, economy=seam(replace(dawned, town=town)))
     return town.economy
 
 
-def _nightly(town: Town) -> Town:
-    """What came in is there for what the night wants, and those that want the same store share it as by day (EN57)."""
+def _brought(town: Town) -> Town:
     gives: dict[StoreId, Fraction] = {}
-    wants: dict[StoreId, dict[Source, Fraction]] = {}
     for effect in town.plan.nightly:
-        for store, n in amounts(town, effect) if acts(town, effect) else ():
+        for store, n in amounts(town, effect) if effect.on is not On.NEED and acts(town, effect) else ():
             if n > 0:
                 gives[store] = gives.get(store, NONE) + n
-            elif n < 0:
-                wants.setdefault(store, {})[effect.id] = -n
-    for store in sorted(gives.keys() | wants.keys()):
-        there = Fraction(amount_in(town.economy, store), QUANTITY_SCALE) + gives.get(store, NONE)
-        how = how_held(town, {}, {store: 0})[store]
-        taken = sum(fed(there, wants.get(store, {}), how).values(), NONE)
-        town = _by(town, store, int((gives.get(store, NONE) - taken) * QUANTITY_SCALE))
+    for store, n in sorted(gives.items()):
+        town = _by(town, store, int(n * QUANTITY_SCALE))
     return town
 
 
@@ -83,15 +103,20 @@ def _by(town: Town, store: StoreId, by: int) -> Town:
 
 
 def _spoiled(town: Town) -> Town:
+    """The largest part that any rate takes of a store, and no other's. A rate that is `per: season` acts at the first dawn of a season
+    that it holds at, and has then acted even where another took more."""
+    season = f"{SPOILED}{town.facts.value((Fact.STATE, 'season'))}:"
+    tallies = {name: at for name, at in town.economy.tallies.items() if not name.startswith(SPOILED) or name.startswith(season)}
     parts: dict[StoreId, Fraction] = {}
     for effect in town.plan.spoiling:
-        for store in _reached(effect) if acts(town, effect) else ():
+        if not acts(town, effect) or season + effect.id in tallies:
+            continue
+        if effect.per is Per.SEASON:
+            tallies[season + effect.id] = town.economy.time
+        for store in town_stores(effect):
             assert isinstance(effect.amount, Fraction)
             parts[store] = max(parts.get(store, NONE), effect.amount)
+    town = replace(town, economy=replace(town.economy, tallies=tallies))
     for store, part in sorted(parts.items()):
         town = _by(town, store, -int(amount_in(town.economy, store) * part))
     return town
-
-
-def _reached(effect: Effect) -> tuple[StoreId, ...]:
-    return tuple(t.store for t in effect.reaches if isinstance(t, StoreTarget))

@@ -10,7 +10,7 @@ from ..design.records import Question
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .shares import NONE, Table
-from .stores import DRY_WOOD, MEALS, POT_STANDS, Town, amount_in, is_out
+from .stores import DRY_WOOD, MEALS, POT_STANDS, Town, amount_in, is_out, tonight
 
 WEEK = 7 * 86_400
 FOOD = (MEALS, StoreId("roots"), StoreId("meat"), StoreId("smoked_strips"))
@@ -19,6 +19,9 @@ LEAST_ANSWERS = 4
 """Before a way of answering is one (EN82)."""
 FULL = "full:"
 """A tally by store: when it last became full. Absent while it isn't."""
+UNLIT = "unlit:"
+"""A tally by state: the dusk that last found too little oil for the lamps it stands for. Absent when that dusk found enough."""
+OIL_OUT, OIL_LOW = StateId("oil_out"), StateId("oil_low")
 
 
 @dataclass(frozen=True)
@@ -63,13 +66,20 @@ def _out(store: str) -> Row:
     return Row(lambda seen: is_out(seen.town, StoreId(store)))
 
 
+def _unlit(state: StateId) -> Row:
+    """Read at dusk, by economy/night.py."""
+    return Row(lambda seen: UNLIT + state in seen.town.economy.tallies)
+
+
 def _no_meal(seen: Seen) -> bool:
     return seen.town.facts.holds(POT_STANDS) and is_out(seen.town, MEALS)
 
 
 def _two_days(seen: Seen) -> int:
-    burn = sum((-line.want for line in seen.table.lines if line.store == DRY_WOOD and line.want < 0), NONE)
-    return int(burn * 48 * QUANTITY_SCALE)
+    """The same by day as by night."""
+    nights = tonight(seen.town, DRY_WOOD)
+    burn = sum((-line.want for line in seen.table.lines if line.store == DRY_WOOD and line.want < 0 and line.source not in nights), NONE)
+    return int((burn * 48 + sum(nights.values(), NONE) * 2) * QUANTITY_SCALE)
 
 
 def _lean(seen: Seen) -> bool:
@@ -130,6 +140,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "chitin_full": Row(lambda seen: _full_for_a_week(seen, CHITIN)), "other_full": Row(_other_full),
     "store_week": Row(lambda seen: any(_full_for_a_week(seen, s) for s in FOOD)),
     "plays_no": Row(_mostly("no")), "plays_left": Row(_mostly("left")), "tally_mixed": Row(_mixed),
+    OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW),
     "asked_yes": _all("yes"), "asked_no": _all("no"), "asked_left": _all("left"),
 }.items()}
 
@@ -143,7 +154,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "S1": ("raid_took_pelts", "raid_took", "cart_lost", "cart_gone", "carts_gone", "poles_gone", "post_raided", "camp_raided",
            "watch_raided", "house_raided"),
     "S2": ("watch_full", "spare_kept", "order_short", "road_slack", "road_stretched", "causeway_dark"),
-    "S3": ("post_fuel", "old_oil_gone", "oil_out", "oil_low", "oil_nights", "lamps_bound", "lamps_plain"),
+    "S3": ("post_fuel", "old_oil_gone", "oil_nights", "lamps_bound", "lamps_plain"),
     "S4": ("walked_out", "below_far", "pelts_short"), "S5": ("hand_past",), "S7": ("trouble_now", "trouble_who", "night_sleeper"),
 }
 """The ONE list of counts that a later item brings, by that item. It only gets shorter. The state keeps what the save has."""
