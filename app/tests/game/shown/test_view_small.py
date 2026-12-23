@@ -20,7 +20,7 @@ from ashfall_app.game.api import look, view
 from ashfall_app.game.page import Ended, LastVisit, Look, Note
 from ashfall_app.game.save import Save
 from ashfall_app.game.show.seen import card_looks
-from ashfall_app.game.work import CardChange, Named
+from ashfall_app.game.work import CardChange, Matters, Named
 from ashfall_app.story.state import Asked, Finish, Result, Said, Scene, Since
 from tests.economy.small import line, rate
 from tests.game.shown.leaks import leaks
@@ -87,6 +87,30 @@ def test_a_card_is_marked_once_what_it_was_short_of_is_there(then: int, now: int
     save = look(save, Look(cards=card_looks(holding(then), made, (SHED,))), frozenset())
     save = replace(save, economy=replace(save.economy, cards={SHED: CardState(work=work)}))
     assert next(c for c in view(save, made).cards if c.card == SHED).changes == marks
+
+
+def test_a_card_is_short_only_of_what_its_pile_and_the_store_dont_have():
+    """SC23, EN35, SC47: a pile fills only from a store that is full, so what the store holds counts too. Nobody has counted the oil."""
+    made = book()
+    shed = replace(made.cards[SHED], inputs=(Case(ALWAYS, {WOOD: Fraction(18), OIL: Fraction(5)}),))
+    made = replace(made, cards={**made.cards, SHED: shed})
+    save = begun(made)
+    save = replace(save, economy=replace(save.economy, stores={WOOD: Segment(0, units(12), 0)}, cards={SHED: CardState(pile={WOOD: units(6)})}))
+    got = view(save, made)
+    [card] = [c for c in got.cards if c.card == SHED]
+    assert (card.matters, card.inputs) == (Matters.SHORT, ((WOOD, units(18), units(18)), (OIL, None, units(5))))
+    assert [p.have_units for c in wire_view(got).cards if c.card == SHED for p in c.price] == [units(18), None]
+
+
+def test_a_job_in_the_town_says_when_it_is_done_and_not_when_somebody_is_back():
+    """SC23, the time left. Nobody left the town for it, so there is no return to wait for, and none that is past."""
+    made = book()
+    save = begun(made)
+    for back, shown in ((0, None), (90, 90)):
+        trip = Trip((PersonId("bob"),), (), 0, back, {})
+        walk = CardState(work=Segment(0, 0, 0), ends=120, trip=trip)
+        [card] = [c for c in view(replace(save, economy=replace(save.economy, cards={CardId("walk"): walk})), made).cards if c.card == "walk"]
+        assert (card.back_at, card.ready_at, card.out) == (shown, 120, trip.people)
 
 
 def test_an_unread_scene_holds_back_what_it_changed():

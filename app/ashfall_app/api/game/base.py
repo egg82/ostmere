@@ -47,7 +47,8 @@ class Price(Wire):
     store: Id
     name: Words
     need_units: Units
-    have_units: Units
+    have_units: Units | None
+    """None: nobody has counted."""
 
 
 class Motion(Wire):
