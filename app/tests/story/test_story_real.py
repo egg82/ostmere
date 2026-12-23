@@ -1,0 +1,40 @@
+"""The same rules on the real catalogue, by id only."""
+from dataclasses import replace
+from time import perf_counter
+
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.records import Slot
+from ashfall_app.game.save import Save
+from tests.story.small import World, look, names, new
+
+
+def at(made: Catalogue, order: int) -> Save:
+    """A save with every scene of the stretches before that one seen, and those stretches opened."""
+    save = new(made)
+    before = {s.id for s in made.stretches if s.order < order}
+    then = save.story.since["start"]
+    return replace(save, story=replace(save.story, opened=frozenset({made.stretches[order].id, *before}),
+                                       seen={b.id: then for b in made.beats.values() if b.stretch in before}))
+
+
+def test_the_first_visit_plays_something_of_the_first_stretch(made: Catalogue) -> None:
+    got = look(new(made), made, world=World({"walk_edge": 1}))
+    assert names(got) and {made.beats[s.beat].stretch for s in got.scenes} == {made.stretches[0].id}
+
+
+def test_every_stretch_picks_within_the_limit_and_a_return_plays_one(made: Catalogue) -> None:
+    played, spoken = 0, {x.stretch for x in made.lines[Slot.RETURN] if x.text}
+    wordless = {x.stretch for x in made.lines[Slot.RETURN]} - spoken
+    assert len(wordless) == 1, "the close alone hushes even what is waiting"
+    for stretch in made.stretches:
+        save = at(made, stretch.order)
+        for days, most in ((1, 3), (14, 1)):
+            began = perf_counter()
+            got = look(save, made, days=days)
+            took = perf_counter() - began
+            limited = [s.beat for s in got.scenes if not made.beats[s.beat].at_once]
+            print(stretch.id, days, len(got.scenes), [x.line for x in got.home], f"{took:.3f} s")
+            assert len(limited) <= most
+            assert bool(got.home) == (days == 14 and stretch.id not in wordless)
+            played += len(got.scenes)
+    assert played > 30
