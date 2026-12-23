@@ -1,5 +1,6 @@
 """What the opening built is still drawn after it (ruling 527): a row of carried.jsonl names a scene record under `outlives`."""
 import json
+from collections import defaultdict
 from collections.abc import Mapping
 from dataclasses import replace
 from functools import cache
@@ -15,10 +16,11 @@ from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import advance
 from ashfall_app.game.drawn import Light
-from ashfall_app.game.joint import facts_of
+from ashfall_app.game.joint import facts_of, settled
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.town import picture
+from ashfall_app.game.town.pieces import drawn_as, shown, spot_of
 from ashfall_app.story.state import Since
 from tests.design.design_sheets import compiled
 from tests.design.opening.opening_sheets import first_two, rows
@@ -132,3 +134,33 @@ def test_the_woodstack_never_goes() -> None:
     row = next(r for r in compiled().carried if r.id == "woodstack")
     assert row.until == Not(ALWAYS)
     assert "opened_woodstack" in drawn(put_so(now, *compiled().beats), compiled())
+
+
+APART = {"clay_hearth": {"fireback", "i-1/camp_fire", "i-1/ground_glow"}}
+"""By spot, the records that are drawn at it together and are different things. Two at a spot that aren't here are one thing twice."""
+
+
+def at_start(stretch: str) -> Save:
+    """All that is carried is built, and the stretch has just opened."""
+    now = over(put_so(before("base"), stages=dict.fromkeys(BUILT.values(), 1) | {"ring_it": 1, "strike_fire": 1}))
+    opened = settled(now if stretch == "i-1" else put_so(now, "B5"), compiled(), Seam())
+    assert max(opened.story.opened) == stretch
+    return opened
+
+
+@pytest.mark.parametrize("side", ["day", "night"])
+@pytest.mark.parametrize("stretch", ["i-1", "i-2"])
+def test_nothing_is_drawn_twice_as_a_stretch_starts(stretch: str, side: str) -> None:
+    book, by_kind = compiled(), {k: [s for s in compiled().screens if s.kind == k] for k in ("scene", "scenes")}
+    facts, at = facts_of(at_start(stretch), book, Seam()), defaultdict[str | None, set[str]](set)
+    for name, record in shown(facts, side, drawn_as(by_kind["scene"], by_kind["scenes"])).items():
+        at[spot_of(record, facts, None)].add(name)
+    assert set(BUILT) - {"smoke_rack"} <= set().union(*at.values())
+    assert {spot: names for spot, names in at.items() if len(names) > 1 and not names <= APART.get(str(spot), set())} == {}
+
+
+def test_there_is_one_rack_whatever_has_become_of_it() -> None:
+    """i-2's own rack is drawn whole, so it takes over the opening's poles."""
+    now = at_start("i-2")
+    for save in (at_start("i-1"), now, put_so(now, "B7"), put_so(now, "B7", stages={"fill_rack": 1})):
+        assert len([p for p in drawn(save, compiled()) if p in ("opened_rack", "smoking_rack")]) == 1
