@@ -41,9 +41,8 @@ def turns(town: Town, table: Table) -> Iterable[int | None]:
         yield reaches(rate, now, by + (rate > 0))
     if (more := left(town)) is not None:
         yield _together(rates, now, more)
-        back = [-more, *([_an_hour(town, table) - more] if any(packed(town, store) for store in BOTH) else [])]
-        for by in back:
-            yield _together(rates, now, -by)
+        if any(packed(town, store) for store in BOTH):
+            yield _together(rates, now, more - _an_hour(town, table))
 
 
 def held_to(town: Town, was: Mapping[StoreId, int], now: dict[StoreId, int], caps: Mapping[StoreId, int]) -> None:

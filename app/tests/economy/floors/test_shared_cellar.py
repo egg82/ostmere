@@ -51,5 +51,7 @@ def test_r478_both_stores_never_hold_more_than_the_cellar_over_their_own(cards: 
 
 
 def test_r478_what_fills_both_fills_the_cellar() -> None:
-    whole, _, most = went((SNARES, line("racks", {"smoked_strips": 6})), [30 * HOUR], 30, 30)
+    cards = SNARES, line("racks", {"smoked_strips": 6})
+    whole, _, most = went(cards, [30 * HOUR], 30, 30)
     assert most == ROOM == there(whole, "meat") + there(whole, "smoked_strips") - 2 * OWN
+    assert went(cards, [4 * HOUR, 9 * HOUR, 30 * HOUR], 30, 30)[0] == whole
