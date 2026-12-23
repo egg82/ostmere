@@ -1,0 +1,13 @@
+// What the page asks of the server (app/ashfall_app/api/game), narrow enough for a fixture to stand in (fixtures/reset-server.ts).
+import type { Wire } from "../../api/reset";
+
+export type Reply = Wire["Shown"] | Wire["Refused"] | Wire["CatchingUp"];
+
+/** Each rejects when no answer came. */
+export interface Server {
+  open(): Promise<Reply>;
+  act(request: Wire["ActRequest"]): Promise<Reply>;
+  party(request: Wire["PartyRequest"]): Promise<Wire["PartyShown"] | Wire["Refused"] | Wire["CatchingUp"]>;
+  preview(request: Wire["PreviewRequest"]): Promise<Wire["Preview"] | Wire["Refused"] | Wire["CatchingUp"]>;
+  look(request: Wire["LookRequest"]): Promise<void>;
+}
