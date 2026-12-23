@@ -42,29 +42,32 @@ def turned(a: dict[str, int], b: dict[str, int]) -> dict[str, tuple[int, int]]:
     return {k: (a[k], b[k]) for k in a if k in b and abs(a[k] - b[k]) >= sinks.RETUNE_BP}
 
 
-@pytest.fixture(name="at")
+@pytest.fixture(name="at", scope="module")
 def _at(shipped_ruleset: ShippedRuleset) -> tuple[Save, Rules]:
     rules = shipped_ruleset.rs.rules
     return rebase_logged(text(), rules).save, rules
 
 
-def test_the_saved_screen_is_one_where_the_two_reads_part(at: tuple[Save, Rules]):
+@pytest.fixture(name="tuned", scope="module")
+def _tuned(at: tuple[Save, Rules]) -> tuple[Verb, ...]:
+    """The verbs of retune_trips' edit on the saved screen, worked out once for both tests: it is the dearest step of each."""
+    save, rules = at
+    m = sinks.retune_trips(view(save, rules), rules, save, list(TRIPS), {})
+    assert m is not None
+    return tuple(m[1])
+
+
+def test_the_saved_screen_is_one_where_the_two_reads_part(at: tuple[Save, Rules], tuned: tuple[Verb, ...]):
     """The case still holds on today's rules: retune_trips turns the trips, and a ride_along read of its edit against the
     same view would turn one of them again by RETUNE_BP or more. If this fails, the fixture no longer shows the case:
     capture a save where it does."""
     save, rules = at
-    v = view(save, rules)
-    m = sinks.retune_trips(v, rules, save, list(TRIPS), {})
-    assert m is not None
-    ridden = sinks.ride_along(v, rules, save, tuple(m[1]), TRIPS)
-    assert turned(trip_shares(applied(save, rules, m[1])), trip_shares(applied(save, rules, ridden)))
+    ridden = sinks.ride_along(view(save, rules), rules, save, tuned, TRIPS)
+    assert turned(trip_shares(applied(save, rules, tuned)), trip_shares(applied(save, rules, ridden)))
 
 
-def test_a_retune_of_the_trips_settles_within_two_moves(at: tuple[Save, Rules]):
+def test_a_retune_of_the_trips_settles_within_two_moves(at: tuple[Save, Rules], tuned: tuple[Verb, ...]):
     save, rules = at
-    v = view(save, rules)
-    tuned = sinks.retune_trips(v, rules, save, list(TRIPS), {})
-    assert tuned is not None
     seen = [trip_shares(save)]
     for _ in range(2):
         m = moves.move(view(save, rules), save, rules, LATER, sinks.SINKS["typical"], True, frozenset(), {})
@@ -73,4 +76,4 @@ def test_a_retune_of_the_trips_settles_within_two_moves(at: tuple[Save, Rules]):
         save = applied(save, rules, m[1])
         seen.append(trip_shares(save))
     assert len(seen) < 3 or not turned(seen[1], seen[2]), seen
-    assert seen[1] == trip_shares(applied(at[0], rules, tuned[1])), "the first move saves retune_trips' shares"
+    assert seen[1] == trip_shares(applied(at[0], rules, tuned)), "the first move saves retune_trips' shares"
