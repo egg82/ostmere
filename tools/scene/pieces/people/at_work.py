@@ -1,4 +1,4 @@
-"""The player at a job, each state today's own drawing of it (cast/player_layers.py and the modules it takes from), cut so
+"""The player at a job or with nothing in hand, each state today's own drawing of it (cast/player_layers.py and the modules it takes from), cut so
 that the feet are at the middle of the bottom edge, as a person's picture is placed. A prop that reaches under
 the feet lifts the figure by as much."""
 from __future__ import annotations
@@ -18,7 +18,13 @@ CLEARING = (282.0, 246.0)
 """cast/sited_work.py's `clearing_a_spot`."""
 
 LAYERS: dict[str, tuple[str, Feet]] = {
+    "first_lying": ("figure_lying", LIE),
+    "on_arm": ("figure_arm", LIE),
+    "on_knees": ("figure_knees", LIE),
     "stood_up": ("figure_up", (LIE[0], LIE[1] + 2)),
+    "by_fire": ("figure_by_fire", BY_FIRE),
+    "on_stool": ("figure_on_stool", SEAT),
+    "by_fire_stool_away": ("figure_by_fire_stool_away", SEAT),
     "carrying": ("figure_gathering", GAP),
     "picking": ("figure_scavenging", RUBBLE),
     "against_wall": ("figure_resting", WALL_REST),
