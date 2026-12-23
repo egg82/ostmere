@@ -172,7 +172,8 @@ def test_each_real_rate_reaches_the_cards_it_names(made: Catalogue) -> None:
     for which, rates in plan_of(made).on_card.items():
         for e in rates:
             found.setdefault(e.id, set()).add(which)
-    assert found == REACHES
+    assert found == REACHES | {"iii-5/r_home_charwood": {"fetch_charwood"}, "iii-5/r_home_poles": {"fell_long_poles"},
+                               "iii-6/r_relit_poles": {"fell_long_poles"}, "v-5/r_open_poles": {"fell_long_poles"}}
     assert all(on_a_card(made.effects[EffectId(name)]) for name in REACHES)
 
 

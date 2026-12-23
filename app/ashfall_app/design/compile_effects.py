@@ -5,11 +5,13 @@ from fractions import Fraction
 
 from ..engine.core.ids import CardId, StoreId
 from .conditions import ALWAYS, Condition, Join
-from .effects import After, Bound, CardTarget, Cause, Do, Effect, Holder, Measured, On, Per, PersonTarget, ShownAs, SkillTarget, StoreTarget
-from .ids import EffectId, PersonId
+from .effects import (After, Bound, CardTarget, Cause, Do, Effect, Holder, Laid, Meant, Measured, On, Per, PersonTarget, ShownAs, SkillTarget,
+                      StoreTarget)
+from .ids import EffectId, PersonId, StateId
 from .targets import Reach, Record, Targets, UnknownTarget, exact, names, top_of
 
 type Parse = Callable[[str], Condition]
+MEANT = {On.TIME: (Meant.BETWEEN, Meant.FLATS_AGAIN, Meant.LATE), On.SPEED: (Meant.LEARNING,)}
 
 
 @dataclass(frozen=True)
@@ -27,6 +29,9 @@ class EffectCompiler:
         return replace(made, takes_over=tuple(self.rate_id(stretch, i) for i in names(record, "takes_over")),
                        out_of=self._out_of(record), pool=pool, goes_out_with=beside, shown_as=_shown_as(record.get("shown_as")),
                        no_cap=bool(record.get("no_cap", False)), past_floor=bool(record.get("past_floor", False)),
+                       hurt=None if record.get("hurt") is None else Laid(record["hurt"]),
+                       clears=None if record.get("clears") is None else StateId(str(record["clears"])),
+                       head_start=_whole(record.get("head_start")),
                        after=None if after is None else After(self.rate_id(stretch, str(after["rate"])), int(exact(after["days"]))))
 
     def _out_of(self, record: Record) -> StoreId | None:
@@ -98,8 +103,9 @@ class EffectCompiler:
             reaches = tuple(replace(t, item=StoreId(str(unit))) if isinstance(t, CardTarget) else t for t in reaches)
         each = self._word("for", acts, at)
         skips = self.targets.skips(at)
-        if "in" in acts and on is not On.CAP or "every" in acts and per is not Per.DAY:
-            raise ValueError("`in` is only for a cap, and `every` only for what comes by the day")
+        held_in, meant = _in(on, acts.get("in"))
+        if "every" in acts and per is not Per.DAY:
+            raise ValueError("`every` is only for what comes by the day")
         person = None if acts.get("person") is None else self.targets.target("person", str(acts["person"]))
         if person and not (each.targets and all(isinstance(t, CardTarget) for t in each.targets) and per is Per.EACH):
             raise ValueError("`person` is only for what comes with a trip")
@@ -108,7 +114,7 @@ class EffectCompiler:
                       upto=_upto(record.get("upto")), sized_hh=_maybe(record.get("sized_hh")),
                       cart_days=_maybe(record.get("cart_days")), unit=unit,
                       skips=tuple(EffectId(i) for i in skips if "/" in i), as_they_leave=bool(record.get("as_they_leave", False)),
-                      held_in=Holder(acts["in"]) if "in" in acts else None, every=int(exact(acts.get("every", 1))),
+                      held_in=held_in, meant=meant, every=int(exact(acts.get("every", 1))),
                       person=person.person if isinstance(person, PersonTarget) else None)
 
     def _word(self, field: str, acts: Record, at: str) -> Reach:
@@ -155,6 +161,16 @@ def _shown_as(named: Record | None) -> ShownAs | None:
             return Cause(word)
         case _:
             raise ValueError(f"can't be shown as {named}")
+
+
+def _in(on: On, word: object) -> tuple[Holder | None, Meant | None]:
+    if word is None:
+        return None, None
+    if on is On.CAP:
+        return Holder(word), None
+    if (meant := Meant(word)) not in MEANT.get(on, ()):
+        raise ValueError(f"`in` {word} isn't for what is `on` {on.value}")
+    return None, meant
 
 
 def _maybe(value: object) -> Fraction | None:

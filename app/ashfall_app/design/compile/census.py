@@ -22,18 +22,18 @@ CARRIED = {
             "pays[].stage pays[].amount pays[].acts.* brings.* marks[].when marks[].sets.* outcomes[].id outcomes[].when "
             "outcomes[].odds outcomes[].odds[].when outcomes[].odds[].odds outcomes[].sets.* odds_known setting.* setting[].* "
             "makes[].what makes[].amount takes[].what takes[].amount by_itself retired_by pool until again lands crosses "
-            "street heat at_once takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
+            "street heat at_once lesson crew.left takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
             "crew.with[].person crew.with[].when who.slots who.slots[].when who.slots[].slots who.least who.from who.if_empty "
             "who.waits who.leaves_out[].person who.leaves_out[].when who.with who.with[].person who.with[].when who.alone "
             "who.party_of who.held who.fill at_once at_share share_to share_to[].when share_to[].card "
             "spot spot[].when spot[].spot",
     "lines": "id in seq who when text sets.* silent tap tap.name tap.spot struck fills.*",
-    "rates": "id when amount takes_over cart_days sized_hh upto days as_they_leave no_cap past_floor acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
+    "rates": "id when amount takes_over cart_days sized_hh upto days as_they_leave no_cap past_floor hurt clears head_start acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
              "acts.in acts.every acts.person from pool after.rate after.days goes_out_with shown_as.card shown_as.person shown_as.word",
     "crews": "crew when lead members members[].person members[].when size hold",
     "people": "person when day.pose day.spot day.spot[].when day.spot[].spot night.pose night.spot night.spot[].when "
               "night.spot[].spot day.before.spot day.before.pose "
-              "night.before.spot night.before.pose day night piece name day.with.* day.idle night.with.* night.idle",
+              "night.before.spot night.before.pose day night piece name day.with.* day.idle night.with.* night.idle guest",
     "scene": "id when until day night piece spot spot[].when spot[].spot takes_over with.* idle",
     "screen": "id when lines plays at piece asset same_as ends keeps caption caption[].when caption[].caption",
     "bill": "id price joins leaves seasons pays order unpaid unpaid.sets.* unpaid.off unpaid.on unpaid.holds back sets.*",

@@ -148,6 +148,9 @@ class Card:
     """The player alone works it at the share set for it, and isn't out meanwhile (EN97)."""
     spot: Cases[str] = ()
     """Where in the town its work is done. None for one done away from it, or by nobody."""
+    lesson: bool = False
+    left: PersonId | None = None
+    """Who its crew is where that is a state, and the question that sets it was left."""
 
 
 @dataclass(frozen=True)

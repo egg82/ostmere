@@ -11,18 +11,7 @@ from tests.design.town.players import visits
 
 ACTS = ("i", "ii", "iii", "iv", "v", "after the acts")
 
-SEATS = "Does the spot hold one more, or does this person stand somewhere else? (asked with #1037)"
-KNOWN: dict[Fault, tuple[tuple[str, ...], str]] = {
-    ("full", "mary", "fire_left_front"): (("i",), SEATS),
-    ("full", "edward", "fire_right_front"): (("i", "ii", "iii", "iv"), SEATS),
-    ("full", "richard", "hearth_right"): (("i",), SEATS),
-    ("full", "ivo", "woodstack"): (("i", "ii", "iii"), SEATS),
-    ("full", "john", "woodstack"): (("i",), SEATS),
-    ("full", "humphrey", "post_store"): (("iii",), SEATS),
-    ("full", "lettice", "post_store"): (("iii", "iv", "v", "after the acts"), SEATS),
-    ("full", "hugh", "woodstack"): (("iii",), SEATS),
-    ("full", "helen", "stream"): (("iv", "v"), SEATS),
-}
+KNOWN: dict[Fault, tuple[tuple[str, ...], str]] = {}
 """The sheets' own faults: the acts whose players meet each, and what was asked of the design. A row goes as soon as they
 don't meet it."""
 
