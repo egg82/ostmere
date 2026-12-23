@@ -14,6 +14,7 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
 from .cardlife.sick import nobody_left
+from .hands.gives import an_hour
 from .plan import HOURS, Plan, signed
 from .shares import NONE, WHOLE, Held, Source, Use, Worker
 from .stages import between, price
@@ -78,7 +79,7 @@ def lesser_heat_now(town: Town) -> bool:
 
 def shut(town: Town, card: Card) -> bool:
     """Another card has taken it over, or it is for the sick and they have all had it."""
-    return nobody_left(town.economy, card) or any(town.facts.holds(when) for when in town.plan.taken_by.get(card.id, ()))
+    return nobody_left(town.economy, card) or any(town.facts.holds(when) for when in town.plan.catalogue.taken_by.get(card.id, ()))
 
 
 def leaves_now(town: Town, card: Card) -> Trip | None:
@@ -137,6 +138,11 @@ def acts(town: Town, effect: Effect) -> bool:
     return town.facts.holds(effect.when) and not any(town.facts.holds(e.when) for e in town.plan.overruled.get(effect.id, ()))
 
 
+def acts_now(town: Town, effect: Effect) -> bool:
+    """The same, but one that is `per: night` only in the dark."""
+    return acts(town, effect) and (effect.per is not Per.NIGHT or town.economy.time >= town.economy.dusk)
+
+
 def scaled(town: Town, effect: Effect, store: StoreId) -> Fraction:
     """What multiplies a need: every rate that reaches the store, but for one with a scope the need isn't in, and one that
     leaves it alone (EN127)."""
@@ -188,9 +194,10 @@ def _worked(town: Town, card: Card, has_a_share: bool) -> Use | None:
     pace = by_itself or (WHOLE if has_a_share else NONE)
     if not pace or not town.facts.holds(card.when) or work.retired_by is not None and town.facts.holds(work.retired_by):
         return None
-    made = pace * work.makes[0][1]
-    moves = {**{s: n * made for s, n in work.takes}, **{s: n * pace for s, n in work.makes}}
-    takes, makes = {s: n * made for s, n in work.takes}, {s: n * pace for s, n in work.makes}
+    made, given = an_hour(work, tuple(e for e in town.plan.on_card.get(card.id, ()) if acts_now(town, e)))
+    first = made[work.makes[0][0]] if work.makes else NONE
+    takes, makes = {s: n * pace * first for s, n in work.takes}, {s: n * pace for s, n in given.items() if n}
+    moves = {**takes, **makes}
     for effect in town.plan.with_use.get(card.id, ()):
         if acts(town, effect):
             count = sum((moves.get(t.store, NONE) for t in effect.each if isinstance(t, StoreTarget)), NONE)

@@ -6,10 +6,10 @@ from functools import cached_property, lru_cache
 
 from ..design.cards import Card
 from ..design.catalogue import Catalogue
-from ..design.conditions import Condition
 from ..design.effects import CardTarget, Do, Effect, Holder, Measured, On, Per, PlaceTarget, StoreTarget
 from ..design.ids import EffectId, PlaceId, StateId
 from ..engine.core.ids import CardId, StoreId
+from .hands.gives import by_card, by_pay
 from .stages import goes
 
 HOURS = {Per.HOUR: 1, Per.DAY: 24, Per.WEEK: 168, Per.NIGHT: 12}
@@ -132,6 +132,15 @@ class Plan:
         return out
 
     @cached_property
+    def on_card(self) -> Mapping[CardId, tuple[Effect, ...]]:
+        """What changes what a hand-hour gives, by card."""
+        return by_card(self._brought, self.standing)
+
+    @cached_property
+    def on_pay(self) -> Mapping[EffectId, tuple[Effect, ...]]:
+        return by_pay(self._brought, self.catalogue.cards.values())
+
+    @cached_property
     def scaling(self) -> tuple[Effect, ...]:
         """What multiplies the needs of a store."""
         return tuple(e for e in self._brought if e.on is On.NEED and e.op is Do.TIMES and town_stores(e))
@@ -171,15 +180,6 @@ class Plan:
     @cached_property
     def takers(self) -> tuple[Card, ...]:
         return tuple(c for c in self.jobs if c.takes_over)
-
-    @cached_property
-    def taken_by(self) -> Mapping[CardId, tuple[Condition, ...]]:
-        """When each card is closed by another that takes it over."""
-        out: dict[CardId, tuple[Condition, ...]] = {}
-        for card in self.takers:
-            for when, older in card.takes_over:
-                out[older] = (*out.get(older, ()), when)
-        return out
 
     @cached_property
     def builds(self) -> tuple[Card, ...]:

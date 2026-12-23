@@ -61,8 +61,9 @@ class KeptFacts:
                 return self._keep(name, lambda: first(rule, self.holds),
                                   lambda: (n for case in rule for n in reads(case.when)))
         if fact is Fact.WAITS:
-            when, seen = self._whens[ident], (Fact.SEEN, ident)
-            return self._keep(name, lambda: not self._source.value(seen) and self.holds(when), lambda: (seen, *reads(when)))
+            when, out = self._whens[ident], ((Fact.SEEN, ident), (Fact.DROPPED, ident))
+            return self._keep(name, lambda: not any(self._source.value(n) for n in out) and self.holds(when),
+                              lambda: (*out, *reads(when)))
         return self._source.value(name)
 
     def holds(self, when: Condition) -> bool:

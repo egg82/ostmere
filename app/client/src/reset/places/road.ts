@@ -1,0 +1,48 @@
+// A road's page (SC35): where the next raid would go, what it would take, what guards it and what each guard costs, in that
+// order. It is a forecast, and its words say "would". A guard whose cost the payload leaves out has none shown.
+import { el, setText } from "../../ui/dom";
+import type { Screen, ScreenContext, View } from "../shell/screen";
+import { linked } from "../talk/leads";
+import { items } from "../shell/amounts";
+import { priceText } from "../work/facts";
+
+type Road = View["roads"][number];
+
+function guardRow(ctx: ScreenContext, guard: Road["guards"][number]): HTMLElement {
+  const row = el("li", guard.on ? "road-guard on" : "road-guard");
+  row.append(el("p", "guard-name", guard.on ? ctx.word("raid_guard", { who: guard.name }) : guard.name));
+  if (guard.costs?.length) row.append(el("p", "guard-cost", ctx.word("raid_cost", { cost: priceText(guard.costs) })));
+  return row;
+}
+
+function forecast(ctx: ScreenContext, view: View, road: Road): HTMLElement[] {
+  const { raids } = road;
+  const out: HTMLElement[] = [];
+  if (raids) {
+    const where = el("p", "raid-where");
+    where.append(...linked(ctx, view, ctx.word("raid_where", { place: raids.name }), [{ to: "place", id: raids.id, words: raids.name }]));
+    out.push(where, ...road.loses.map((a) => el("p", "raid-takes", ctx.word("raid_takes", { n: items(a.units), item: a.name }))));
+  }
+  if (!road.guards.some((g) => g.on)) out.push(el("p", "raid-unguarded", ctx.word("raid_unguarded")));
+  const guards = el("ul", "road-guards");
+  guards.append(...road.guards.map((g) => guardRow(ctx, g)));
+  return [...out, guards];
+}
+
+export function roadPage(ctx: ScreenContext, id: string): Screen {
+  const node = el("div", "road-page");
+  const title = el("h1", "screen-title");
+  const head = el("h2", "group-title");
+  const body = el("div", "road-body");
+  node.append(title, head, body);
+  return {
+    node,
+    draw: (view) => {
+      const road = view.roads.find((r) => r.road === id);
+      setText(title, road?.name ?? "");
+      setText(head, ctx.word("heading/next_raid"));
+      body.replaceChildren(...(road ? forecast(ctx, view, road) : []));
+      head.hidden = !road;
+    },
+  };
+}

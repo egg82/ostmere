@@ -13,7 +13,7 @@ from ashfall_app.game.drawn import Light, Plays
 from ashfall_app.game.told import BookPart, HomePart, LinkTo, Voice
 from ashfall_app.game.work import CardChange, CardGroup, CardTap, Matters, ScreenKind
 from tests.api.reset.made_party import PARTIES
-from tests.api.reset import made_head as head, made_places as at, made_talk as talk
+from tests.api.reset import made_head as head, made_map as drawn, made_places as at, made_talk as talk
 from tests.api.reset.made_parts import (
     DAY, LONG, MILL, NOW, PEOPLE, Q, QUAY, STORES, TOWN, amount, answer, card, day, line, link, picture, price, stores,
 )
@@ -38,6 +38,8 @@ OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling
              "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
              "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no",
              "heading/finished", "heading/still_waiting", "heading/lost",
+             "heading/next_raid", "raid_where", "raid_takes", "raid_guard", "raid_unguarded", "raid_cost",
+             "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
              "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open",
              "rate_none", "not_counted", "catching_up", "sound_on", "sound_off",
              )
@@ -60,7 +62,7 @@ def view(**over: object) -> r.Shown:
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
         "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q))],
         "bar": d.DayBar(claims=[], hands=None), "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None,
-        "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN), place(MILL)], "map": [], "sounds": [],
+        "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN), place(MILL)], "map": [], "rim_top": [], "rim_under": [], "sounds": [],
         "book": [], "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)],
         "own_words": own_words(),
     }
@@ -354,6 +356,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)])),
     "refused/left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),
     **{name: partial(view, **over) for name, over in PARTIES.items()},
+    **{name: lambda make=make: view(**make()) for name, make in drawn.MADE.items()},
 }
 
 

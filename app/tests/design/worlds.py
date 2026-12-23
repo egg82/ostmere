@@ -29,6 +29,8 @@ class OfRun:
         self.kept: dict[str, GameValue] = {}
 
     def value(self, name: Name) -> GameValue | frozenset[str]:
+        if name[0] is Fact.DROPPED:
+            return False  # the reader drops no scene
         got = self.run.value(name[0].value, name[1])
         return frozenset(got) if isinstance(got, list) else got
 

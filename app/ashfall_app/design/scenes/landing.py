@@ -17,10 +17,11 @@ def landing(catalogue: Catalogue, card: CardId, stage: int) -> tuple[Beat, ...]:
 
 
 def stops(catalogue: Catalogue, card: Card, stage: int, facts: Facts) -> bool:
-    """With `stage` stages up, no more go up until every scene on this one has been seen. What is carried to it piles up beside
-    it. Nothing stops a card that is finished or that has no stages."""
+    """With `stage` stages up, no more go up until every scene on this one has been seen or dropped. What is carried to it piles up
+    beside it. Nothing stops a card that is finished or that has no stages."""
     return card.stages is not None and stage < card.stages and any(
-        not facts.value((Fact.SEEN, b.id)) for b in landing(catalogue, card.id, stage))
+        not facts.value((Fact.SEEN, b.id)) and not facts.value((Fact.DROPPED, b.id))
+        for b in landing(catalogue, card.id, stage))
 
 
 def last_stage(card: Card, stage: int) -> bool:

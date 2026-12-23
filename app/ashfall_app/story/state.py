@@ -150,3 +150,6 @@ class Story:
     """Stretches whose `opens` has held (EN1)."""
     ended: frozenset[StretchId] = frozenset()
     """Of those, the ones whose `ends` has held."""
+    dropped: frozenset[BeatId] = frozenset()
+    """Scenes that waited as a stretch that `drops_waiting` opened (ruling 340). One that repeats leaves as its `when` stops
+    holding."""

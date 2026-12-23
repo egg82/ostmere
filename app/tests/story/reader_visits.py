@@ -127,13 +127,13 @@ def compare(made: Catalogue, sheets: list[Sheet], seed: int = 0) -> list[Compare
     order, rng = [c["id"] for s in sheets for c in s["play"]], Random(f"{seed} {sheets[-1].id}")
     for sheet in sheets[:-1]:
         missed = [b["id"] for b in sheet["beats"] if seed and sheet in sheets[-3:] and rng.random() < MISSED]
-        _lived(run, sheet, missed)
+        lived(run, sheet, missed)
     for away in VISITS:
         one_visit(table, rng, 0.0, order, away)
     return table.compared
 
 
-def _lived(run: Run, sheet: Sheet, missed: list[str]) -> None:
+def lived(run: Run, sheet: Sheet, missed: list[str]) -> None:
     """Every scene seen but those `missed`, every question answered with the first answer there was, every card done."""
     for beat in (b for b in sheet["beats"] if b["id"] not in missed):
         run.seen.append(beat["id"])
