@@ -28,6 +28,9 @@ LONG_AGO = 60
 VISITS = (0, 0, 0, 3, 0, 0, 14, 0, 60)
 """Days away before each visit compared. Each later return comes once `just_back` can hold again."""
 MISSED = 0.2
+FINISHED = "352"
+"""The reader's own list of what was finished leaves out a card that repeats, and keeps what an earlier return told. The comparison
+gives it the list of this absence."""
 CALENDAR = (StateId("away"), StateId("just_back"))
 
 
@@ -41,10 +44,14 @@ class Compared:
     home: tuple[str, ...] = ()
     """The game's coming-home lines, and the reader's (EN25)."""
     reader_home: tuple[str, ...] = ()
+    by_its_own_list: tuple[str, ...] = ()
+    """The reader's coming-home lines with FINISHED left out."""
 
     def why(self) -> list[str]:
         """The rules that change what the reader plays, and `fault` if the game's differs from the reader's with all of them."""
         changed = [rule for rule, before, after in zip(RULES, self.by_rules[:-1], self.by_rules[1:], strict=True) if before != after]
+        if self.by_its_own_list != self.reader_home:
+            changed.append(FINISHED)
         same = self.game == self.by_rules[-1] and self.reader == self.by_rules[0] and self.home == self.reader_home
         return [*changed, *([] if same else ["fault"])]
 
@@ -66,17 +73,17 @@ class Watched(Table):
 
     def __init__(self, sheets: list[Sheet], run: Run, game: Callable[["Watched"], Compared]) -> None:
         self.game, self.compared = game, list[Compared]()
-        self.finished, self.played, self.home = list[Finish](), list[str](), list[str]()
+        self.finished, self.played, self.home, self.own_home = list[Finish](), list[str](), list[str](), list[str]()
         self.away_before = self.away_now = 0
         self.copied: Compared | None = None
         super().__init__(sheets, run)
 
     def visit(self, order: list[str], away: int = 0) -> str:
-        self.finished, self.played, self.home, self.copied = [], list[str](), list[str](), None
+        self.finished, self.played, self.home, self.own_home, self.copied = [], list[str](), list[str](), list[str](), None
         self.away_before, self.away_now = int(str(self.run.states["away"])), away
         page = super().visit(order, away)
         assert self.copied is not None
-        self.compared.append(replace(self.copied, reader=tuple(self.played), reader_home=tuple(self.home)))
+        self.compared.append(replace(self.copied, reader=tuple(self.played), reader_home=tuple(self.home), by_its_own_list=tuple(self.own_home)))
         return page
 
     def finish(self, card: Record, stage: int) -> None:
@@ -86,13 +93,18 @@ class Watched(Table):
     def say(self, where: str) -> None:
         if where == "return":
             self.copied = self.game(self)
-            self.home = [x["id"] for x in self.slot(where) if x["text"] and (x["seq"] != 2 or self._built())]
+            self.own_home = self._shown(where)
+            kept, self.built = self.built, self._finished()
+            self.home = self._shown(where)
+            self.built = kept
         super().say(where)
 
-    def _built(self) -> bool:
-        """Something was finished while the player was away that has a name to be told by. The reader says so either way."""
+    def _shown(self, where: str) -> list[str]:
+        return [x["id"] for x in self.slot(where) if self.words(x)]
+
+    def _finished(self) -> list[str]:
         stages = {c["id"]: c["stages"] for s in self.sheets for c in s["play"]}
-        return any(f"built:{f.card}" in self.book.slots and f.stage >= (stages[f.card] or 1) for f in self.finished)
+        return [f.card for f in self.finished if f.stage >= (stages[f.card] or 1)]
 
     def scenes(self) -> None:
         self.copied = self.copied or self.game(self)

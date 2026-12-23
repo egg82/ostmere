@@ -10,7 +10,7 @@ from ..compile_effects import cards as cards_of
 from ..conditions import Cases
 from ..effect_sheets import by_kind, compile_effects, known
 from ..effects import CardTarget, Effect, SceneTarget, Target
-from ..ids import BeatId, EffectId, SumId
+from ..ids import BUILT, BeatId, EffectId, SumId
 from ..sum_index import Bad, Index
 from ..sum_language import parse as parse_sum
 from ..targets import Targets
@@ -104,7 +104,7 @@ def _own(src: Source, sums: _Sums) -> dict[str, SumId]:
     fills = {f for _, r in src.rows["lines"] for f in r.get("fills", {}).values() if isinstance(f, str)}
     for fill in sorted(fills):
         try:
-            out[fill] = SumId("built") if fill == "built" else sums.add(f"say:{fill}" if kinds.get(fill) == "choice" else fill)
+            out[fill] = BUILT if fill == "built" else sums.add(f"say:{fill}" if kinds.get(fill) == "choice" else fill)
         except Bad as fault:
             src.problems.append(f"fill {fill}: {fault}")
     return out
