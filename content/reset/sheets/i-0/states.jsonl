@@ -113,3 +113,5 @@
 {"id": "camp_level_6", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_one.toml camp_levels"}
 {"id": "camp_level_8", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml camp_levels"}
 {"id": "o_cart_opening", "kind": "choice", "values": ["go", "she_goes"], "about": "days/week_one/day_two.toml offers o_cart"}
+{"id": "smoke_catch_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/build.py layer meat_on_rack"}
+{"id": "smoke_roots_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/build.py layer meat_on_rack"}

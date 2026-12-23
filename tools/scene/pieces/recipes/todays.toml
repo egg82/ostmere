@@ -160,3 +160,9 @@ green_but_two_beds = { today = "day_four.dayfour_made.turned 1 | day_four.dayfou
 black_two_beds = { today = "pieces.beds.killed two_beds" }
 bare_two_beds = { today = "pieces.beds.pulled two_beds" }
 white = { today = "pieces.beds.white" }
+
+[opened_strips]
+hung = { today = "day_one.dayone.meat_on_rack" }
+
+[opened_prints]
+line = { today = "day_one.dayone_world.prints PRINTS" }

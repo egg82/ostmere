@@ -3,7 +3,7 @@
     { today = "day_three.daythree_fire.hearth 1 @0 | day_three.daythree_fire.pot" }
 
 Layers from the back to the front, each a function under tools/scene and its words: a number, `walls` for the ruin's
-outline, another word as it stands, or `@n` for the n-th picture of the several that it returns. They draw on the whole scene at its own scale, so a
+outline, a word in capitals the function's module's constant of that name, another word as it stands, or `@n` for the n-th picture of the several that it returns. They draw on the whole scene at its own scale, so a
 piece's states are cut out by one box and stay in register; the middle of that box's bottom edge is the piece's foot."""
 from __future__ import annotations
 
@@ -18,7 +18,8 @@ def layer(text: str) -> Image.Image:
     path, *words = text.split()
     module, _, name = path.rpartition(".")
     picked = [int(w[1:]) for w in words if w.startswith("@")]
-    made: Any = getattr(importlib.import_module(module), name)(*[word(w) for w in words if not w.startswith("@")])
+    at = importlib.import_module(module)
+    made: Any = getattr(at, name)(*[getattr(at, w) if w.isupper() else word(w) for w in words if not w.startswith("@")])
     return made[picked[0]] if picked else made
 
 
