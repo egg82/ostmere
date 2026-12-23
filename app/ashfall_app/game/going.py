@@ -1,0 +1,69 @@
+"""Time, from one instant to the next. The economy stops wherever the story has something to do, and the story has done it before
+anything else moves."""
+from dataclasses import dataclass, replace
+
+from ..design.catalogue import Catalogue
+from ..economy.state import Finished
+from ..economy.steps import Dawn, Step, Stop
+from ..economy.went import went
+from ..story import steps
+from ..story.state import Finish
+from . import calendar
+from .calendar import next_dawn, since
+from .joint import facts_of, settled, taken_in
+from .known import Seam
+from .save import Save
+
+
+@dataclass(frozen=True)
+class Gone:
+    save: Save
+    finished: tuple[Finished, ...]
+    there: bool
+    """False: `stop` ended it, at save.economy.time."""
+
+
+def go(save: Save, catalogue: Catalogue, to: int, seam: Seam, stop: Stop | None = None) -> Gone:
+    """Up to `to` and through all that happens at it, a dawn included. At one instant it is what finishes, then the dawn, then what
+    begins. A `to` before the save's own time is read as that. `stop` is asked after each step, so some of the way is always made."""
+    to, finished = max(to, save.economy.time), list[Finished]()
+    save = settled(save, catalogue, seam)
+    while True:
+        due = next_dawn(save.calendar)
+        step = seam.run(save.economy, catalogue, facts_of(save, catalogue, seam), min(to, due), save.seed, catalogue.settles_by)
+        save = _told(replace(save, economy=step.economy), catalogue, step, seam)
+        finished += [step.finished] if step.finished else []
+        if not step.stopped:
+            if due > to:
+                return Gone(save, tuple(finished), True)
+            save = _dawned(save, catalogue, seam)
+        if stop is not None and stop():
+            return Gone(save, tuple(finished), False)
+
+
+def here(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
+    """All that can begin or finish at this very instant, after something else than time has changed the save."""
+    return go(save, catalogue, save.economy.time, seam).save
+
+
+def _told(save: Save, catalogue: Catalogue, step: Step, seam: Seam) -> Save:
+    """What the economy stopped for, or a dawn brought, taken into the story."""
+    if done := step.finished:
+        told = steps.card_done(save.story, catalogue, facts_of(save, catalogue, seam), Finish(done.card, done.stage, done.outcome, done.at),
+                               since(save.calendar), went(done.card, done.trip, done.settings))
+        save = taken_in(save, catalogue, told, seam)[1]
+    for sets in step.sets:
+        told = steps.put(save.story, catalogue, facts_of(save, catalogue, seam), sets, since(save.calendar))
+        save = settled(replace(save, story=told.story), catalogue, seam)
+    return settled(save, catalogue, seam)
+
+
+def _dawned(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
+    """The calendar's day, the story's, and then what the night did and the dawn brings."""
+    day = calendar.dawn(save.calendar)
+    save = replace(save, calendar=day.calendar)
+    told = steps.turn(save.story, catalogue, facts_of(save, catalogue, seam), since(save.calendar))
+    save = settled(taken_in(save, catalogue, told, seam)[1], catalogue, seam)
+    due = frozenset(what for what, is_so in ((Dawn.VISITED, day.visited), (Dawn.TURN, day.turn)) if is_so)
+    step = seam.dawn(save.economy, catalogue, facts_of(save, catalogue, seam), due, save.seed)
+    return _told(replace(save, economy=step.economy), catalogue, step, seam)

@@ -5,18 +5,25 @@ from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
 from ..design.ids import PersonId
+from ..economy import steps as economy
 from ..economy.state import Finished
 from ..economy.steps import Forecast, Stop
 from ..engine.core.ids import CardId, LineKey
+from ..story import steps as story
 from ..story.state import Said, Scene
 from ..story.steps import cards_seen
 from . import visits
-from .actions import Action, Refusal
-from .calendar import Asks, since
+from .actions import Action, Refusal, Why
+from .calendar import Asks, Calendar, since
+from .counts import Claim, claim, counted
+from .doing import do
+from .going import go, here
+from .joint import settled
 from .known import Seam
-from .page import Ended, Look, looked
+from .page import Ended, LastVisit, Look, looked, told
 from .save import Save
 from .screen import Party, View
+from .versions import SAVE_FORMAT
 
 
 @dataclass(frozen=True)
@@ -51,38 +58,62 @@ class Done:
 
 
 def new_save(catalogue: Catalogue, seed: int, first_dawn: int) -> Save:
-    raise NotImplementedError
+    """`first_dawn` is from calendar.first_dawn, on the player's own clock."""
+    save = Save(SAVE_FORMAT, seed, catalogue.digest, 0, Calendar(first_dawn), economy.begin(catalogue, first_dawn), story.begin(catalogue))
+    return settled(save, catalogue, Seam())
 
 
 def advance(save: Save, catalogue: Catalogue, now: int, stop: Stop | None = None) -> Advanced:
     """Moves time and nothing else: work, dawns, turns, cards finishing and their marks. Never a visit, so nothing is said and
     what waits for the player still waits. advance to a then b is advance to b."""
-    raise NotImplementedError
+    gone = go(replace(save, made_under=catalogue.digest), catalogue, now, Seam(), stop)
+    return Advanced(gone.save, gone.finished, gone.there)
 
 
 def visit(save: Save, catalogue: Catalogue, now: int, opened: bool, stop: Stop | None = None) -> Visit:
     """Advances, then looks in. `opened` is True when the page has just been opened; a visit also begins an hour after the last
     request. A dawn alone begins none: the page may be open with nobody at it, so `act` begins that one."""
-    came = advance(visits.settled(save, catalogue, Seam()), catalogue, now, stop)
+    came = advance(save, catalogue, now, stop)
     if not came.caught_up:
         return Visit(came.save, False, 0, (), (), (), (), False)
-    seen = visits.visit(came.save, catalogue, now, Asks.OPENS if opened else Asks.READS, Seam())
-    ended = tuple(Ended(result, ()) for result in seen.results)
-    return Visit(seen.save, seen.began, seen.away, seen.scenes, seen.home, seen.lines, ended, True)
+    seen = _looked_in(came.save, catalogue, now, Asks.OPENS if opened else Asks.READS)
+    return Visit(seen.save, seen.began, seen.away, seen.scenes, seen.home, seen.lines, _ended(seen), True)
 
 
 def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) -> Done | Refusal:
     """Visits, then applies `action` whole or not at all. The first action after a dawn begins a visit. `after` is the save's `actions`
     as the page last saw it; any other count is Refusal(STALE), but for the last action sent again, which is Done and changes
     nothing (counts.py). A refusal keeps no change, the visit's included."""
-    raise NotImplementedError
+    match claim(save, action, after):
+        case Claim.REPEAT:
+            return Done(save, (), ())
+        case Claim.OLD:
+            return Refusal(Why.STALE)
+        case Claim.NEW:
+            pass
+    seen = _looked_in(advance(save, catalogue, now).save, catalogue, now, Asks.ACTS)
+    given = do(seen.save, catalogue, action, Seam())
+    if isinstance(given, Refusal):
+        return given
+    return Done(counted(here(given.save, catalogue, Seam()), action), seen.scenes, (*seen.lines, *given.lines))
+
+
+def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits.LookedIn:
+    """With what it told kept for the page, which an action's own answer has no room for."""
+    seen = visits.visit(save, catalogue, now, asks, Seam())
+    page = told(seen.save.page, seen.began, LastVisit(seen.home, _ended(seen), seen.lines))
+    return replace(seen, save=here(replace(seen.save, page=page), catalogue, Seam()))
+
+
+def _ended(seen: visits.LookedIn) -> tuple[Ended, ...]:
+    return tuple(Ended(result, ()) for result in seen.results)
 
 
 def look(save: Save, look: Look, dismissed: frozenset[LineKey]) -> Save:
     """What the player has opened, read or dismissed. It isn't an action: it carries no count and moves none. A question that is
     looked at can be left from the next day on (EN28)."""
-    story = cards_seen(save.story, look.questions, since(save.calendar))
-    return replace(save, story=story, page=looked(save.page, look, dismissed))
+    seen = cards_seen(save.story, look.questions, since(save.calendar))
+    return replace(save, story=seen, page=looked(save.page, look, dismissed))
 
 
 def view(save: Save, catalogue: Catalogue) -> View:
