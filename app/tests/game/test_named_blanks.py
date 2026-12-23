@@ -72,7 +72,8 @@ def test_the_people_at_the_gate_are_the_family_not_yet_in_town() -> None:
 
 def test_the_seasons_days_left_are_its_clocks_and_none_before_a_sign() -> None:
     made = book()
-    save = start(made)
+    new = start(made)
+    save = replace(new, calendar=replace(new.calendar, days=5))
 
     def counting(phase: Season, ends: int | None) -> Save:
         return replace(save, story=replace(save.story, season=replace(save.story.season, phase=phase, ends_dawn=ends)))
