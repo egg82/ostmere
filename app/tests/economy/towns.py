@@ -1,10 +1,11 @@
 """A small save and the facts about it, for the economy's scenarios."""
 from collections.abc import Mapping
+from dataclasses import replace
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Name, Value
 from ashfall_app.design.facts import KeptFacts
-from ashfall_app.design.ids import PersonId
+from ashfall_app.design.ids import EffectId, PersonId
 from ashfall_app.economy.plan import NIGHTFALL
 from ashfall_app.economy.stores import put
 from ashfall_app.economy.state import Economy, Orders, RaidState
@@ -29,6 +30,11 @@ class Told:
 def facts_of(catalogue: Catalogue, facts: Mapping[Name, Value]) -> KeptFacts:
     rules = {str(s.id): s.rule for s in catalogue.states.values() if s.rule is not None}
     return KeptFacts(rules, {b.id: b.when for b in catalogue.beats.values()}, Told(facts))
+
+
+def past(economy: Economy, *rates: str) -> Economy:
+    """The same town, with these `once` rates long since fired."""
+    return replace(economy, spent={**economy.spent, **{EffectId(name): 1 for name in rates}})
 
 
 def holding(time: int = 0, **stores: int) -> Economy:

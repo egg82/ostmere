@@ -7,7 +7,7 @@ from ..effects import Effect
 from ..records import Answer, StateDef, Stretch
 
 FIELDS: Mapping[tuple[type, str], str] = {
-    (Card, "at_once"): "E4", (Card, "at_share"): "E3", (Standing, "share_to"): "E3",
+    (Card, "at_share"): "E3", (Standing, "share_to"): "E3",
     (Stretch, "drops_waiting"): "E7", (Answer, "claimed_by"): "E8",
     (StateDef, "goes_out"): "L3", (Effect, "goes_out_with"): "L3", (Effect, "pool"): "L3"}
 COUNTED: Mapping[str, str] = {"game:short_party": "E5"}

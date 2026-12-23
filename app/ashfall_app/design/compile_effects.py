@@ -103,7 +103,7 @@ class EffectCompiler:
                       self._when(record, (scope, each)), each=each.targets if "for" in acts or per is not Per.EACH else reaches, days=_whole(record.get("days")),
                       upto=_upto(record.get("upto")), sized_hh=_maybe(record.get("sized_hh")),
                       cart_days=_maybe(record.get("cart_days")), unit=unit,
-                      skips=tuple(EffectId(i) for i in skips if "/" in i),
+                      skips=tuple(EffectId(i) for i in skips if "/" in i), as_they_leave=bool(record.get("as_they_leave", False)),
                       held_in=Holder(acts["in"]) if "in" in acts else None, every=int(exact(acts.get("every", 1))))
 
     def _word(self, field: str, acts: Record, at: str) -> Reach:

@@ -1,34 +1,33 @@
 """Who brings each rate on a store, a need, a yield or a cap that nothing in the economy does yet. Every other such rate has its
 place in plan.py, or is a cost or a pay that changes.py takes."""
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Mapping, Set
 
 from ..design.catalogue import Catalogue
-from ..design.effects import CrewTarget, Do, Effect, Holder, Measured, On, Per
+from ..design.effects import CrewTarget, Do, Effect, Event, Flow, Holder, Measured, On, Per, StateTarget, Target
 from ..design.ids import EffectId
-from .plan import AMOUNTS, HOURS, spoils, town_stores
+from .plan import AMOUNTS, CAPS, HAND_HOURS, HOURS, LATER, NO_STORE, fires, handed, leaves_a_part, spoils, starts, town_stores
 
 RUNS = {*HOURS}
+CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None): "cart"}
+"""What the carts and the roads do."""
 
 _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "solo_cards": 1, "entries": 1, "snares": 1, "pieces": 1},
-           On.NEED: {"hand_hours": 5, "people_days": 2, "days": 7, "people": 21, "percent": 4},
+           On.NEED: {"fires once hours": 4, "hand_hours": 5, "people_days": 2, "days": 7, "people": 21, "percent": 4},
            On.YIELD: {"times": 29, "fraction": 10, "hand_hours": 2, "percent": 2, "standing": 1}},
     "L3": {On.FLOOR: {"floor": 3}},
-    "E4": {On.CAP: {"day": 1, "each": 1, "once": 3},
-           On.NEED: {"fires each": 16, "fires once": 8, "fires used": 1, "fraction": 9},
-           On.STORE: {"fires each": 26, "every": 5, "after": 1, "fires once": 42, "fires used": 3, "level": 9, "standing": 5, "game": 4, "fraction": 3,
-                      "beds_of_barley": 1, "cartloads": 1, "casks": 1, "days": 1, "nights_of_wood": 2, "sowings": 1, "suppers": 1},
-           On.YIELD: {"fires each": 3, "fires once": 2, "fires used": 1, "elsewhere": 34, "game": 1, "beds_covered": 1, "meals": 1,
-                      "roots": 2}},
+    "E4": {On.STORE: {"every": 5, "after": 1}},
     "E5": {On.CAP: {"people": 23, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 10},
            On.STORE: {"counted": 14}},
     "E10": {On.CAP: {"season": 12, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 11},
             On.STORE: {"loads": 3, "fires season": 8}, On.YIELD: {"fires season": 2}},
     "S1": {On.CAP: {"carts": 4, "loads": 5, "fraction_of_load": 3, "percent": 4, "fraction": 5, "sacks": 1, "legs_guarded": 1,
                     "flag": 1, "teams": 1},
+           On.NEED: {"fires each raid": 6, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
            # Raids' visits: r_ounce_cans, r_ounce_cart, r_house_load.
-           On.STORE: {"fires visit": 3}},
+           On.STORE: {"fires each raid": 2, "fires each cart": 1, "fires once load": 1, "fires visit": 3},
+           On.YIELD: {"fires each load": 1}},
     "S3": {On.CAP: {"measures": 2, "lamps": 2, "elsewhere": 8, "lamp_can": 1},
            On.NEED: {"measures": 66, "lamp_nights": 3, "nights_of_the_road": 1, "housings": 1, "elsewhere": 15},
            On.STORE: {"elsewhere": 20, "from": 2}, On.YIELD: {"measures": 4}},
@@ -38,8 +37,8 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "S5": {On.CAP: {"pool": 1}, On.YIELD: {"sheets": 1}},
     "S6": {On.CAP: {"road_end": 1, "hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3}},
 }
-"""The ONE list of rates that a later item brings, by that item, then by what `kind` or `owing` calls them, and how many. An item
-that brings some lowers their count or takes the entry off. No count is ever raised."""
+"""The rates that a later item brings and that go by kind: by that item, then by what `kind` or `owing` calls them, and how many.
+Those that go one by one are in plan.OWED_RATES. An item that brings some lowers their count or takes the entry off. No count is ever raised."""
 
 
 def _summed() -> Counter[tuple[On, str]]:
@@ -79,27 +78,40 @@ def kind(effect: Effect) -> str | None:
         return "counted"
     if effect.op in (Do.TIMES, Do.DIVIDE) and effect.on in (On.STORE, On.YIELD) or effect.op is Do.SET and effect.on is On.STORE:
         return "level" if effect.on is On.STORE else "times"
-    wrong = effect.per is not Per.STANDING if effect.on is On.CAP else effect.per is Per.STANDING and effect.op is not Do.TIMES
+    wrong = effect.per not in CAPS if effect.on is On.CAP else effect.per is Per.STANDING and effect.op is not Do.TIMES
     return effect.per.value if wrong else None
 
 
 def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
-    """How many there are of each. One that falls due as something happens, and is no card's pay and no answer's cost, needs
-    somebody to say when."""
-    handed = _handed(catalogue)
-    out = Counter[tuple[On, str]]()
-    for effect in catalogue.effects.values():
-        if what := kind(effect):
-            out[effect.on, what] += 1
-        elif effect.on in AMOUNTS and effect.per not in (*RUNS, Per.STANDING) and effect.id not in handed:
-            out[effect.on, f"fires {effect.per.value}"] += 1
-    return out
+    """How many there are of each, but for those that plan.py names one by one."""
+    passed_on = handed(catalogue)
+    left = ((e.on, lacking(e, passed_on)) for e in catalogue.effects.values() if e.id not in LATER)
+    return Counter((on, what) for on, what in left if what)
 
 
-def _handed(catalogue: Catalogue) -> set[EffectId]:
-    pays = {effect.id for card in catalogue.cards.values() for effect, _ in card.pays}
-    answers = [a for q in catalogue.questions.values() for a in (*q.answers, *q.changes, *((q.left,) if q.left else ()))]
-    return pays | {effect.id for a in answers for case in a.cost for effect in case.value}
+def lacking(effect: Effect, passed_on: Set[EffectId]) -> str | None:
+    """What the economy can't do of a rate. A part left and a start are done as they fall due (economy/fires.py), and never as a pay.
+    One that falls due as something happens, and is no card's pay and no answer's cost,
+    needs somebody to say when."""
+    if effect.id not in passed_on and town_stores(effect) and (leaves_a_part(effect) or starts(effect)):
+        return None
+    if what := kind(effect):
+        return what
+    if effect.on in AMOUNTS and effect.per not in (*RUNS, Per.STANDING) and effect.id not in passed_on and not fires(effect):
+        return f"fires {effect.per.value} {cause(effect)}".rstrip()
+    return None
+
+
+def cause(effect: Effect) -> str:
+    """What makes a rate fire that no card's finish does, or what it moves that is no store. Empty for a visit and a season."""
+    if effect.per not in (Per.ONCE, Per.EACH, Per.USED):
+        return ""
+    if moves := set(town_stores(effect)) & NO_STORE:
+        return CARTED.get(effect.each[0], "load") if effect.each else "hours" if HAND_HOURS in moves else "load"
+    first = effect.each[0]
+    if isinstance(first, Event):
+        return CARTED.get(first, "event")
+    return "raid" if isinstance(first, Flow) else "count" if isinstance(first, StateTarget) else "card"
 
 
 def check(catalogue: Catalogue) -> None:
