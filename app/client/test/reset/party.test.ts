@@ -1,0 +1,99 @@
+// Sending people (SC27 to SC29), a card's settings (SC30) and how a job ended (SC31), on the payloads of fixtures/reset/sending.
+import assert from "node:assert/strict";
+import type { FakeEl } from "../fake-dom";
+import { page, wait, type Page } from "./page";
+
+const card = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === id)!.closest(".work-card")!;
+const open = async (p: Page, id: string): Promise<FakeEl> => { const c = card(p, id); c.querySelector(".card-head")!.click(); await wait(); return c; };
+const send = (c: FakeEl): FakeEl => c.querySelector(".party-foot")!.querySelector(".main-button")!;
+const note = (c: FakeEl): string => c.querySelector(".party-note")!.textContent;
+const person = (c: FakeEl, id: string): FakeEl => c.querySelectorAll(".person").find((b) => b.dataset["person"] === id)!;
+const figures = (c: FakeEl): string[] => c.querySelectorAll(".outcome-n").map((n) => n.textContent);
+const off = (b: FakeEl): boolean => b.getAttribute("aria-disabled") === "true";
+
+// everybody is listed, whoever can't go with the reason; the usual party is picked, and one tap on the open card sends it
+let p = await page(["sending/board", "sending/sent"]);
+let c = await open(p, "c20");
+assert.equal(c.querySelectorAll(".person").length, 40);
+assert.equal(c.querySelectorAll(".why-kept").length, 13);
+assert.equal(c.querySelector(".party-size")!.textContent, "At least 2, at most 4");
+assert.equal(c.querySelector(".party-empty")!.textContent, "If you send nobody, Orla Attercliffe, Sunniva Attercliffe, and Pim Attercliffe will go.");
+assert.deepEqual(figures(c), ["62%", "37%", "1%"]);
+assert.equal(c.querySelectorAll(".with-them").length, 24, "each other name that could go has its odds");
+person(c, "p01").click();
+assert.equal(person(c, "p01").getAttribute("aria-pressed"), "false", "somebody who can't go isn't picked");
+send(c).click();
+await wait();
+assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "send", card: "c20", person_ids: ["p00", "p02", "p03"] }]);
+assert.equal(card(p, "c20").querySelector(".party-board")!.hidden, true);
+
+// over and under its size, nobody picked, one person only, and odds that nobody knows
+p = await page(["sending/board"]);
+c = await open(p, "c24");
+assert.deepEqual([note(c), off(send(c))], ["No room for more: 3 / 2", true]);
+c = await open(p, "c25");
+assert.deepEqual([note(c), off(send(c))], ["1 more needed", true]);
+c = await open(p, "c26");
+assert.deepEqual([note(c), off(send(c)), figures(c)], ["Nobody picked yet", true, ["\u2013", "\u2013", "\u2013"]]);
+c = await open(p, "c21");
+person(c, "p05").click();
+await wait();
+assert.equal(send(c).textContent, "Send Tobiah Attercliffe");
+c = await open(p, "c22");
+assert.equal(c.querySelector(".outcomes")!.textContent, "Nobody knows the chances.");
+assert.equal(c.querySelectorAll(".with-them").length, 0);
+
+// odds are for the party as it is picked: none while they are asked for, and a late answer to an older party is dropped
+const held: (() => void)[] = [];
+p = await page(["sending/board"], (s) => {
+  const party = s.party;
+  s.party = (r) => new Promise((done) => { held.push(() => { void party(r).then((got) => done(got.kind === "party" ? { ...got, party: { ...got.party, trip: r.person_ids.length * 86_400 * 3 } } : got)); }); });
+});
+c = await open(p, "c20");
+person(c, "p05").click();
+person(c, "p05").click();
+person(c, "p06").click();
+assert.deepEqual([figures(c), off(send(c)), c.querySelectorAll(".with-them").length], [["\u2013", "\u2013", "\u2013"], true, 0]);
+held[2]!();
+await wait();
+const newest = figures(c);
+assert.ok(newest.every((f) => f.endsWith("%")));
+held[0]!();
+held[1]!();
+await wait();
+assert.deepEqual(figures(c), newest);
+assert.equal(c.querySelector(".party-trip")!.textContent.includes("12 days"), true, "an older party's answer was drawn");
+
+// no answer about the odds, then a refused Send: said there, and the pick stands
+let down = true;
+p = await page(["sending/board", "refused/left_out"], (s) => { const party = s.party; s.party = (r) => (down ? Promise.reject(new Error("offline")) : party(r)); });
+c = await open(p, "c21");
+assert.deepEqual([send(c).textContent, off(send(c)), figures(c).length], ["Try again", false, 0]);
+down = false;
+send(c).click();
+await wait();
+assert.equal(p.server.asked.length, 0, "asking for the odds again sends nobody");
+send(c).click();
+await wait();
+assert.equal(c.querySelector(".party-foot")!.querySelector(".refused")!.textContent, "Bertrand Attercliffe: In bed until Thursday.");
+assert.equal(person(c, "p02").getAttribute("aria-pressed"), "true");
+
+// settings: what each choice changes, one tap, the place on its row
+p = await page(["sending/settings", "sending/changed"]);
+c = await open(p, "c27");
+assert.equal(c.querySelectorAll(".choice-effect").length, 5);
+assert.deepEqual(c.querySelectorAll(".counts-from").map((n) => n.textContent), ["From the next coat.", "From the next door."]);
+c.querySelectorAll(".choice")[1]!.click();
+await wait();
+assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "change_setting", card: "c27", setting: "v1", option: "fast" }]);
+assert.deepEqual(c.querySelectorAll(".choice").slice(0, 2).map((b) => b.getAttribute("aria-pressed")), ["false", "true"]);
+c = await open(p, "c28");
+assert.deepEqual(c.querySelectorAll(".setting-row").map((r) => r.querySelector(".setting-place")!.textContent), ["Lower Example", "The mill at Farthing Bottom", "The quay", "Cooper's Lane"]);
+assert.equal(c.querySelectorAll(".effects").length, 1);
+
+// how a job ended: on its card while that is closed, and on a row of its own when the card has gone
+p = await page(["sending/ended_hurt"]);
+assert.deepEqual(card(p, "c20").querySelectorAll(".hurt-until").map((n) => n.textContent), ["Hurt, up in 2 days", "Hurt, up in 5 days"]);
+assert.equal(card(p, "c20").querySelector(".ended-as")!.textContent, "The ladder goes");
+p = await page(["sending/ended_well"]);
+assert.deepEqual(p.root.querySelectorAll(".gone-name").map((n) => n.textContent), ["Wash the brushes"]);

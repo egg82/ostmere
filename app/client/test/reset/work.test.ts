@@ -56,21 +56,21 @@ assert.equal(tab(p, "work").textContent, "Work");
 // one tap: what is sent, and why not, at the card
 p = await page(["thirty_cards", "refused/short"]);
 head(p, "c10").click();
-card(p, "c10").querySelector(".main-button")!.click();
+card(p, "c10").querySelector(".card-tap")!.querySelector(".main-button")!.click();
 await wait();
 assert.deepEqual(p.server.asked, [{ after: 312, action: { kind: "send", card: "c10", person_ids: [] } }]);
-assert.equal(card(p, "c10").querySelector(".refused")!.textContent, "Not enough red paint: 7 more needed. Not enough rope: 2 more needed.");
+assert.equal(card(p, "c10").querySelector(".card-tap")!.querySelector(".refused")!.textContent, "Not enough red paint: 7 more needed. Not enough rope: 2 more needed.");
 head(p, "c20").click();
 assert.equal(card(p, "c20").querySelector(".card-tap")!.hidden, true, "a card that needs people has no start of its own");
 head(p, "c05").click();
-assert.equal(card(p, "c05").querySelector(".quiet-button")!.textContent, "Stop");
+assert.equal(card(p, "c05").querySelector(".card-tap")!.querySelector(".quiet-button")!.textContent, "Stop");
 
 // no answer came: said at the card, nothing sent again by itself, and one press tries it again
 let down = true;
 p = await page(["thirty_cards"], (s) => { const act = s.act; s.act = (r) => (down ? Promise.reject(new Error("offline")) : act(r)); });
 head(p, "c10").click();
-const start = (): FakeEl => card(p, "c10").querySelector(".main-button")!;
-const said = (): string => card(p, "c10").querySelector(".refused")!.textContent;
+const start = (): FakeEl => card(p, "c10").querySelector(".card-tap")!.querySelector(".main-button")!;
+const said = (): string => card(p, "c10").querySelector(".card-tap")!.querySelector(".refused")!.textContent;
 start().click();
 await wait();
 assert.equal(said(), "The game didn't answer. What you did may not have been saved.");

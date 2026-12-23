@@ -50,6 +50,35 @@ class Choices {
   }
 }
 
+/** A box for each setting, or for each that several places have; `rows` is given its buttons. */
+function boxes(all: Setting[], rows: Map<string, Choices>, wish: (s: Setting, option: string) => void): HTMLElement[] {
+  return groupsOf(all).map((group) => {
+    const first = group[0]!;
+    const box = el("div", "setting");
+    box.append(el("h4", "part-title", first.name));
+    if (group.length === 1) {
+      const at = first.at_place;
+      const one = new Choices(first, at ? `${first.name}: ${at.name}` : first.name, true, (o) => wish(first, o));
+      rows.set(first.setting, one);
+      box.append(...(at ? [el("p", "setting-place", at.name)] : []), one.node);
+    } else {
+      const told = el("dl", "effects");
+      for (const o of first.options) told.append(el("dt", "", o.name), el("dd", "", o.effect));
+      const places = el("ul", "setting-places");
+      for (const s of group) {
+        const row = el("li", "setting-row");
+        const one = new Choices(s, `${s.name}: ${s.at_place!.name}`, false, (o) => wish(s, o));
+        rows.set(s.setting, one);
+        row.append(el("span", "setting-place", s.at_place!.name), one.node);
+        places.append(row);
+      }
+      box.append(told, places);
+    }
+    box.append(el("p", "counts-from", first.counts_from));
+    return box;
+  });
+}
+
 export function settingsPart(ctx: ScreenContext): Part {
   const node = el("section", "settings");
   const list = el("div", "settings-list");
@@ -92,34 +121,6 @@ export function settingsPart(ctx: ScreenContext): Part {
     void send();
   }
 
-  function make(all: Setting[]): void {
-    rows.clear();
-    list.replaceChildren(...groupsOf(all).map((group) => {
-      const first = group[0]!;
-      const box = el("div", "setting");
-      box.append(el("h4", "part-title", first.name));
-      if (group.length === 1) {
-        const at = first.at_place;
-        const one = new Choices(first, at ? `${first.name}: ${at.name}` : first.name, true, (o) => wish(first, o));
-        rows.set(first.setting, one);
-        box.append(...(at ? [el("p", "setting-place", at.name)] : []), one.node);
-      } else {
-        const told = el("dl", "effects");
-        for (const o of first.options) told.append(el("dt", "", o.name), el("dd", "", o.effect));
-        const places = el("ul", "setting-places");
-        for (const s of group) {
-          const row = el("li", "setting-row");
-          const one = new Choices(s, `${s.name}: ${s.at_place!.name}`, false, (o) => wish(s, o));
-          rows.set(s.setting, one);
-          row.append(el("span", "setting-place", s.at_place!.name), one.node);
-          places.append(row);
-        }
-        box.append(told, places);
-      }
-      box.append(el("p", "counts-from", first.counts_from));
-      return box;
-    }));
-  }
   return {
     node,
     draw: ({ card: now, view }) => {
@@ -128,7 +129,7 @@ export function settingsPart(ctx: ScreenContext): Part {
       doing.draw(view);
       if (!doing.busy && !doing.unanswered) wishes.clear();
       const shape = JSON.stringify(shown.map((s) => ({ ...s, option: "" })));
-      if (shape !== made) { made = shape; make(shown); }   // else the buttons stay, and focus with them
+      if (shape !== made) { made = shape; rows.clear(); list.replaceChildren(...boxes(shown, rows, wish)); }   // else the buttons stay, and focus with them
       node.hidden = shown.length === 0;
       show();
     },
