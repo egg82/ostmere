@@ -80,7 +80,7 @@ class Figure:
             return None
         out = square()
         out.alpha_composite(img, (FEET[0] - w // 2, FEET[1] - h))
-        return _moved(flip(out), 1, 0) if turned else out
+        return _moved(flip(out), -1, 0) if turned else out
 
 
 def held(img: Image.Image, thing: Thing, facing: str, dy: int = 0, dx: int = 0) -> Image.Image:

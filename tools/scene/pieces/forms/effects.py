@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 
 from draw import kit
 from pieces.forms.drawn import (
-    blown, crack, cracked, dunes, flame, fog, glow, loop, marks, over, painted, patch, plume, silhouettes, sky, speckle, wave)
+    blown, cracked, dunes, flame, fog, glow, loop, marks, over, painted, patch, plume, silhouettes, sky, speckle, wave)
 from pieces.ops import CLEAR, swap
 from pieces.palette import INKS, RAMPS, Rgb
 from pieces.recipe import States
