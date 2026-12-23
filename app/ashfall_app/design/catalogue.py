@@ -121,7 +121,7 @@ class Catalogue:
 
     @cached_property
     def by_hand(self) -> Mapping[CardId, tuple[Effect, ...]]:
-        """What each hand-hour on a card that ends makes, by card."""
+        """What each hand-hour on a card makes beside what its own record says, by card."""
         out: dict[CardId, tuple[Effect, ...]] = {}
         for effect in self.effects.values():
             for target in effect.each if effect.per is Per.HAND_HOUR else ():

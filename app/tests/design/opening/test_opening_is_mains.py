@@ -78,7 +78,7 @@ def test_cards_stand_in_order_with_their_times_and_costs() -> None:
         cost = items(card.get("inputs", []))
         if row.get("kind") == "standing":
             assert {t["what"]: t["amount"] for t in row["takes"]} == cost, card["id"]
-            made = items(card["outcome"]["stores"]) | {"camp": card["work_s"]}
+            made = items(card["outcome"]["stores"])
             assert row["crew"] == ({"kind": "crew", "of": "n1"} if card.get("lane") == "n1" else {"kind": "anyone"}), card["id"]
             assert row["brings"] == made
             assert {m["what"]: Fraction(m["amount"]) * card["work_s"] / 3600 for m in row["makes"]} == made, card["id"]
@@ -114,8 +114,8 @@ def camp_cap() -> int:
 
 
 def test_each_second_of_work_by_hand_fills_the_camp_by_one() -> None:
-    """A card with a lane of its own fills nothing, but for the one lane that is ruled; a line of the mix pays by `makes`, and any other card
-    by the hands on it. The one that takes hours of the player's whole share has no hands of its own, and pays while it runs."""
+    """A card with a lane of its own fills nothing, but for the one lane that is ruled; any other card, a line of
+    the mix too, pays by the hands on it (ruling 520). The one that takes hours of the player's whole share has no hands of its own, and pays while it runs."""
     running = {r["state"]: r["of"] for r in rows("thresholds") if r["measures"] == "running"}
     fills = [r for r in rows("rates") if r["id"].startswith("camp_") and r["acts"]["on"] == "store"]
     by_hand = {r["acts"]["for"]: r for r in fills if r["acts"]["per"] == "hand_hour"}
@@ -123,17 +123,15 @@ def test_each_second_of_work_by_hand_fills_the_camp_by_one() -> None:
     assert len(by_hand) + len(by_clock) == len(fills) and {r["when"] for r in by_hand.values()} == {"always"}
     assert set(by_clock) == {r["id"] for r in rows("play") if "own_days" in r["inputs"]}
     worked = {**by_hand, **by_clock}
-    shared = {r["id"]: {m["what"]: m["amount"] for m in r["makes"]} for r in rows("play") if r.get("kind") == "standing"}
-    assert shared.pop("n1_weave_wattle")["camp"] == 3600
+    lines = {r["id"]: {m["what"] for m in r["makes"]} for r in rows("play") if r.get("kind") == "standing"}
+    assert set(lines) <= set(by_hand) and not any("camp" in made for made in lines.values())
     ruled = {lane["id"] for lane in main()[2]["lanes"] if lane.get("ruled")}
     names = {card["id"]: by_source("play", "source", "cards")[card["id"]]["id"] for card in old("cards")}
-    assert set(worked) | set(shared) == {names[c["id"]] for c in old("cards") if c.get("lane") in (None, *ruled)}
-    assert not set(worked) & set(shared)
+    assert set(worked) - {"n1_weave_wattle"} == {names[c["id"]] for c in old("cards") if c.get("lane") in (None, *ruled)}
     pace = main()[0]["camp"]["items_per_hour"]
     amounts = {r["amount"] for r in rows("rates") if r["acts"]["of"] == "camp" and r["acts"]["on"] == "store"}
-    assert amounts | {m["camp"] for m in shared.values()} == {pace}
+    assert amounts == {pace}
     assert all((r["acts"]["of"], r["acts"]["op"]) == ("camp", "add") for r in worked.values())
-    assert all(next(iter(m)) != "camp" for m in shared.values()), "a full first store stops a card that takes something"
 
 
 def clock_stores() -> dict[str, int]:
@@ -392,7 +390,7 @@ def test_her_cards_are_hers_alone_from_the_day_she_stays() -> None:
     assert hers == {c["id"] for c in old("cards") if c.get("lane") == "n1"} | {name}
     assert "n1" in weave["lanes"] and play[name]["when"] == "seen:t_n1_weaves"
     assert Fraction(play[name]["work_hh"]) * 3600 == weave["work_s"]
-    assert play[name]["brings"] == items(weave["outcome"]["stores"]) | {"camp": weave["work_s"]}
+    assert play[name]["brings"] == items(weave["outcome"]["stores"])
     assert {t["what"]: t["amount"] for t in play[name]["takes"]} == items(weave["inputs"])
     opens = next(f"done:{c['id']}" for c in old("cards") for u in c.get("finished", {}).get("unlocks", ()) if u == {"unlock_kind": "feature", "id": "n1"})
     ((crew,), (person,)) = rows("crews"), rows("people")

@@ -31,6 +31,16 @@
 {"field": "for", "phrase": "give_stool", "kind": "card", "ids": ["i-0/give_stool"]}
 {"field": "for", "phrase": "make_room", "kind": "card", "ids": ["i-0/make_room"]}
 {"field": "for", "phrase": "build_shelter", "kind": "card", "ids": ["i-0/build_shelter"]}
+{"field": "for", "phrase": "gather_wood", "kind": "card", "ids": ["i-0/gather_wood"]}
+{"field": "for", "phrase": "scavenge_opening", "kind": "card", "ids": ["i-0/scavenge_opening"]}
+{"field": "for", "phrase": "woodcutting", "kind": "card", "ids": ["i-0/woodcutting"]}
+{"field": "for", "phrase": "forage", "kind": "card", "ids": ["i-0/forage"]}
+{"field": "for", "phrase": "weave_wattle", "kind": "card", "ids": ["i-0/weave_wattle"]}
+{"field": "for", "phrase": "n1_forage", "kind": "card", "ids": ["i-0/n1_forage"]}
+{"field": "for", "phrase": "n1_gather", "kind": "card", "ids": ["i-0/n1_gather"]}
+{"field": "for", "phrase": "n1_cut", "kind": "card", "ids": ["i-0/n1_cut"]}
+{"field": "for", "phrase": "n1_scavenge", "kind": "card", "ids": ["i-0/n1_scavenge"]}
+{"field": "for", "phrase": "n1_weave_wattle", "kind": "card", "ids": ["i-0/n1_weave_wattle"]}
 {"field": "of", "phrase": "n1", "kind": "crew", "ids": ["n1"]}
 {"field": "for", "phrase": "build_woodstack", "kind": "card", "ids": ["i-0/build_woodstack"]}
 {"field": "for", "phrase": "raised_bed", "kind": "card", "ids": ["i-0/raised_bed"]}

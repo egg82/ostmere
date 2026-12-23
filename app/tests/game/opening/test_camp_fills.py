@@ -5,16 +5,18 @@ from fractions import Fraction
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import Fact, Name, Value
+from ashfall_app.design.conditions import ALWAYS, Fact, Name, Value
 from ashfall_app.design.ids import OPENING, BeatId, StateId
 from ashfall_app.economy.shares import Table
-from ashfall_app.economy.state import CardState, Economy
+from ashfall_app.economy.skills.tops import lift_of, speed
+from ashfall_app.economy.state import CardState, Economy, Learned
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.state import Segment
 from ashfall_app.game.actions import Send
 from ashfall_app.game.api import Done, act, advance
 from ashfall_app.story.state import Since
+from tests.design.opening.opening_sheets import NEW_NAMES
 from tests.design.opening.test_opening_is_mains import old
 from tests.economy.small import begun as pinned_to, there, through
 from tests.economy.towns import holding
@@ -54,6 +56,20 @@ def test_a_card_fills_the_camp_by_the_hands_on_it(made: Catalogue, hands: Fracti
     cards = by_hand()
     assert len(cards) == 28
     assert {c: table(made, at_work(c), c, hands).rates.get(CAMP) for c in cards} == dict.fromkeys(cards, 3600 * hands)
+
+
+def test_a_line_fills_it_as_much_at_any_level_of_its_skill(made: Catalogue) -> None:
+    """A second for a second, as any other card (ruling 520), and what the line is for comes faster."""
+    lines = tuple(c for name in old("cards") if (c := CardId(str(NEW_NAMES.get(name["id"], name["id"])))) in made.cards and made.cards[c].standing)
+    assert len(lines) == 9
+    skills = {case.value for c in lines for case in made.cards[c].skill}
+    lifts = {s: tuple(e.id for e in made.effects.values() if lift_of(e) == s and str(e.id).startswith("i-0/") and e.sized_hh) for s in skills if s}
+    up = {s: Learned(Segment(0, 10**9, 0), of) for s, of in lifts.items()}
+    assert all(speed(learned, made.effects) > 1 for learned in up.values())
+    shown = {c: replace(card, when=ALWAYS, standing=replace(card.standing, retired_by=None)) for c, card in made.cards.items() if card.standing}
+    for card in (*lines, CardId("n1_weave_wattle")):
+        at = [table(replace(made, cards={**made.cards, **shown}), replace(holding(camp=0, dry_wood=9, damp_wood=5), skills=skills), card, Fraction(1, 2)).rates for skills in ({}, up)]
+        assert [rates[CAMP] for rates in at] == [1800, 1800], card
 
 
 @pytest.mark.parametrize("hands", [Fraction(1), Fraction(1, 6)])
