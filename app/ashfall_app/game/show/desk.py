@@ -146,11 +146,11 @@ class Desk:
 
 def desk(save: Save, catalogue: Catalogue, seam: Seam) -> Desk:
     was, work = before(save, catalogue, seam)
-    work.numbers = _kept(numbers(was, catalogue, seam), work.facts)
+    work.numbers = kept(numbers(was, catalogue, seam), work.facts)
     return Desk(save, was, catalogue, work)
 
 
-def _kept(asked: Numbers, facts: KeptFacts) -> Numbers:
+def kept(asked: Numbers, facts: KeptFacts) -> Numbers:
     """Every line of a view reads the same facts, so the town is worked out for its numbers once and not for each blank."""
     one = asked(facts)
     return lambda other: one if other is facts else asked(other)
