@@ -129,9 +129,9 @@ class PlacePage implements Screen {
   private drawCards(view: View): void {
     const { looked } = this;
     const mine = view.cards.filter((c) => c.at_place.id === this.id);
-    const next = rekey(mine, (c) => c.card, this.rows, (c) => new CardRow(this.ctx, looked, c.card));
-    for (const [key, row] of this.rows) if (!next.has(key)) looked.drop(row.head);
-    for (const [key, row] of next) if (!this.rows.has(key)) looked.follow(row.head);
+    const next = rekey(mine, (c) => c.card, this.rows, (c) => new CardRow(this.ctx, looked, c.card, this.id));
+    for (const [key, row] of this.rows) if (!next.has(key)) looked.drop(row.top);
+    for (const [key, row] of next) if (!this.rows.has(key)) looked.follow(row.top);
     this.rows = next;
     looked.take(mine);
     place(this.cardList, mine.map((c) => next.get(c.card)!.node));

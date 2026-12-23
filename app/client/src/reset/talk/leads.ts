@@ -40,6 +40,37 @@ export function leads(ctx: ScreenContext, view: View, link: Link): Go | null {
   return to && (() => { ctx.goTo(to); });
 }
 
+/** Every name on the page that leads somewhere is made here. `here`: the place whose page it is written on, which it doesn't lead to. */
+function way(go: Go, words: string, went: (go: Go) => void): HTMLButtonElement {
+  const node = el("button", "way", words);
+  node.type = "button";
+  node.addEventListener("click", () => { tapFeedback(); went(go); });
+  return node;
+}
+
+function onIt(view: View, link: Link, here: string | null): boolean {
+  const to = here === null ? null : pageOf(view, link);
+  return to?.page === "place" && to.id === here;
+}
+
+/** A named thing as something to tap, or as plain words where it has no page. */
+export function named(ctx: ScreenContext, view: View, to: Link["to"], id: string, words: string, here: string | null = null): Node | string {
+  const link = { to, id, words }, go = onIt(view, link, here) ? null : leads(ctx, view, link);
+  return go ? way(go, words, (g) => { g(); }) : words;
+}
+
+/** Written paragraphs, each name in them to tap. One that none of them spells out is after the last. */
+export function prose(ctx: ScreenContext, view: View, texts: readonly string[], links: readonly Link[], here: string | null = null): HTMLElement[] {
+  let left = links.filter((l) => !onIt(view, l, here));
+  return texts.map((text, i) => {
+    const mine = left.filter((l) => i === texts.length - 1 || text.includes(l.words));
+    left = left.filter((l) => !mine.includes(l));
+    const p = el("p");
+    p.append(...linked(ctx, view, text, mine));
+    return p;
+  });
+}
+
 /** The text with each link in it to tap, in place. A link whose words aren't there is a button after them. */
 export function linked(ctx: ScreenContext, view: View, text: string, links: readonly Link[], went: (go: Go) => void = (go) => { go(); }): (Node | string)[] {
   const out: (Node | string)[] = [], after: (Node | string)[] = [];
@@ -47,9 +78,7 @@ export function linked(ctx: ScreenContext, view: View, text: string, links: read
   const found = links.map((l) => ({ l, go: leads(ctx, view, l), at: text.indexOf(l.words) })).sort((a, b) => a.at - b.at);
   for (const { l, go, at } of found) {
     if (!go) continue;
-    const node = el("button", "way", l.words);
-    node.type = "button";
-    node.addEventListener("click", () => { tapFeedback(); went(go); });
+    const node = way(go, l.words, went);
     const cut = at < 0 ? -1 : rest.indexOf(l.words);
     if (cut < 0) { after.push(" ", node); continue; }
     out.push(rest.slice(0, cut), node);

@@ -4,6 +4,7 @@ import { el } from "../../ui/dom";
 import { face } from "../scene/face";
 import { itemsHeld, itemsNeeded, listed } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
+import { linked } from "../talk/leads";
 
 type Answer = Wire["Answer"];
 const HOUR = 3600, DAY = 24 * HOUR;
@@ -23,13 +24,16 @@ export function since(at: number, now: number): string {
   return s >= HOUR ? AGO.format(-Math.floor(s / HOUR), "hour") : AGO.format(-Math.max(1, Math.floor(s / 60)), "minute");
 }
 
-/** Everybody who asks, by face and name, and since when. */
-export function whoAsks(ctx: ScreenContext, q: Wire["Question"], view: View): HTMLElement {
+/** Everybody who asks, by face and name, and since when. `tapped`: a name leads to where they are. A row that is itself to tap has none. */
+export function whoAsks(ctx: ScreenContext, q: Wire["Question"], view: View, tapped = false): HTMLElement {
   const node = el("span", "asks");
   const one = el("span", "asker");
   for (const who of q.asks) one.append(face(ctx.art, who.id, view.people.find((p) => p.person === who.id)?.face ?? null, who.name));
   const names = q.asks.map((who) => who.name);
-  one.append(el("span", "", names.length > 1 ? ctx.word("asked_by_many", { people: listed(names) }) : ctx.word("asked_by", { person: names[0]! })));
+  const said = el("span");
+  const text = names.length > 1 ? ctx.word("asked_by_many", { people: listed(names) }) : ctx.word("asked_by", { person: names[0]! });
+  said.append(...linked(ctx, view, text, tapped ? q.asks.map((who) => ({ to: "person" as const, id: who.id, words: who.name })) : []));
+  one.append(said);
   node.append(one);
   const when = el("span", "since", since(q.asked_at, view.at));
   if (q.new) when.prepend(el("b", "", ctx.word("new")), " ");

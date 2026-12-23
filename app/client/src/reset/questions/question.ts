@@ -7,6 +7,7 @@ import { noAnswer, whyNot } from "../shell/refusal";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { answersOf, type Answers } from "./answers";
 import { isChange, type Asked } from "./asking";
+import { prose } from "../talk/leads";
 import { costLine, whoAsks } from "./says";
 
 type Answer = Wire["Answer"];
@@ -66,7 +67,7 @@ class QuestionScreen implements Screen {
     }
     setText(this.back, this.ctx.word("back"));
     setText(this.find, this.ctx.word("answer"));
-    this.text.replaceChildren(...(isChange(asked) ? [] : [whoAsks(this.ctx, asked, view)]), ...asked.paragraphs.map((t) => el("p", "", t)),
+    this.text.replaceChildren(...(isChange(asked) ? [] : [whoAsks(this.ctx, asked, view, true)]), ...prose(this.ctx, view, asked.paragraphs, isChange(asked) ? [] : asked.links),
       ...this.ctx.notes.beside(this.ctx, view, "question", asked.question));
     this.answers = answersOf(this.ctx, { answers: asked.answers, change: isChange(asked), pick: (a) => this.pick(a) });
     this.side.replaceChildren(this.answers.node, ...this.after(asked));
