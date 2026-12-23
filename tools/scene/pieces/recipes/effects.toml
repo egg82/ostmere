@@ -32,3 +32,7 @@ _tall = { rows = "....ooo.... ...ooooo... ...ooooo... ...ooooo... ....ooo.... ..
 _broad = { rows = ".....ooo..... ....ooooo.... ....ooooo.... ....ooooo.... .....ooo..... ..ooooooooo.. .ooooooooooo. .ooooooooooo. .ooooooooooo. .ooooooooooo. ..ooooooooo.. ..ooooooooo.. ..ooooooooo..", o = "iron1" }
 _small = { rows = "...oo... ..oooo.. ..oooo.. ...oo... ..oooo.. .oooooo. .oooooo. ..oooo.. ..oooo..", o = "iron1" }
 row = ["_tall | at 0 1", "_broad | at 13 2", "_small | at 28 6", "_tall | flip | at 37 1", "_tall | at 52 1", "_broad | flip | at 64 2", "_small | at 80 6", "_small | flip | at 90 6", "_tall | at 99 1", "_broad | at 114 2"]
+
+[thin_smoke]
+leaning = "thin_still | lean 14"
+leaning_red = ["leaning", "oval 8 6 red | fade 0.8 | at 2 47", "oval 4 3 glow | fade 0.7 | at 4 49"]

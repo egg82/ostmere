@@ -37,6 +37,7 @@ _grey = "1 | ramp stone"
 standing = "_grey"
 lantern_head = ["_grey | clear 0 0 16 7", "2 | sub 3 9 10 10 | swap blue+green stone | at 1 -2"]
 sitting = ["_grey | sub 0 0 16 15 | at 0 4", "_grey | sub 0 19 16 6 | size 16 4 | at 0 18"]
+rows = "standing | each 0,0 40,0 4,14 36,14 8,28 32,28"
 
 [brass_dog]
 _ribs = { rows = "swwwsswwwsswwwsswwwsswwws. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. .kklmskklmskklmskklmskklms .kklmskklmskklmskklmskksss ..kkssskklmskklmskksss.... ........kkssskksss........ ..........................", k = "ink", l = "brass3", m = "brass2", s = "brass1", w = "bone3" }

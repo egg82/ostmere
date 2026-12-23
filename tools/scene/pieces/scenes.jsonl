@@ -387,17 +387,23 @@
 {"record": "iii-2/bed_stool", "day": "stool", "night": "stool", "fit": "best", "wants": null}
 {"record": "iii-2/pot_gatepost", "day": null, "night": null, "fit": "none", "wants": "a scrubbed metal pot with a word in soot underneath"}
 {"record": "iii-2/spear_iron_head", "day": "head", "night": "head", "fit": "near", "wants": "the old ploughshare beside it"}
+{"record": "iii-3/smoke_leaning", "piece": "thin_smoke", "day": "leaning", "night": "leaning_red", "fit": "near", "wants": "the slanting smoke moving, as the upright smoke does"}
 {"record": "iii-3/steam_lid", "day": "flat", "night": "flat", "fit": "best", "wants": null}
 {"record": "iii-3/low_board", "day": "across", "night": "across", "fit": "best", "wants": null}
 {"record": "iii-3/draught_furnace", "day": "furnace", "night": "furnace", "fit": "near", "wants": "smoke from the chimney and the red mouth at night"}
+{"record": "iii-3/hall_work", "piece": "steep_roofs", "day": [{"when": "hall_next=steep", "state": "frame"}, {"when": "hall_next=under", "state": "under_earth"}, {"when": "always", "state": "loft_timber"}], "night": [{"when": "hall_next=steep", "state": "frame"}, {"when": "hall_next=under", "state": "under_earth"}, {"when": "always", "state": "loft_timber"}], "fit": "near", "wants": "the plain roof under the steep poles, a smaller heap once it is lined, and the planks and poles inside a door"}
 {"record": "iii-3/count_wall", "day": "chalked", "night": "chalked", "fit": "near", "wants": "rows of chalk marks"}
 {"record": "iii-3/three_pins", "day": "pins", "night": "pins", "fit": "best", "wants": null}
 {"record": "iii-3/half_anvil", "day": "broken", "night": "broken", "fit": "best", "wants": null}
 {"record": "iii-3/anvil_two", "day": "anvil", "night": "anvil", "fit": "near", "wants": "the cloth over the second anvil"}
 {"record": "iii-3/panes_door", "day": "panes_lit", "night": "panes_dark", "fit": "best", "wants": null}
 {"record": "iii-3/pane_one", "day": "panes_lit", "night": "panes_dark", "fit": "near", "wants": "one small pane alone"}
+{"record": "iii-3/stair_lamps", "piece": "lamp_rack", "day": [{"when": "stage:lampway>=3", "state": "stairs_3"}, {"when": "stage:lampway>=2", "state": "stairs_2"}, {"when": "always", "state": "stairs_1"}], "night": [{"when": "stage:lampway>=3", "state": "stairs_3"}, {"when": "stage:lampway>=2", "state": "stairs_2"}, {"when": "always", "state": "stairs_1"}], "fit": "best", "wants": null}
 {"record": "iii-3/stair_rope", "day": "strung", "night": "strung", "fit": "near", "wants": "the iron pin, and the rope running down"}
+{"record": "iii-3/last_lamp", "piece": "lamp_rack", "day": "lamp", "night": "lamp", "fit": "best", "wants": null}
+{"record": "iii-3/low_dog", "piece": "brass_dog", "day": "lying", "night": "lying", "fit": "best", "wants": null}
 {"record": "iii-3/low_door_first", "day": "stone_carved", "night": "stone_carved", "fit": "near", "wants": "keepers standing on both sides"}
+{"record": "iii-3/low_keepers", "piece": "stone_keepers", "day": "rows", "night": "rows", "fit": "best", "wants": null}
 {"record": "iii-3/low_room", "day": "cot", "night": "cot", "fit": "near", "wants": "the stone under the cot, the cup and slate, the empty peg and the cuts"}
 {"record": "iii-3/low_door_shut", "day": "stone_shut", "night": "stone_shut", "fit": "best", "wants": null}
 {"record": "iii-4/red_ore", "day": "middle", "night": "middle", "fit": "best", "wants": null}

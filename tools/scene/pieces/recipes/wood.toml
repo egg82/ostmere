@@ -125,6 +125,9 @@ props = "1"
 [lamp_rack]
 rack = "1 | sub 46 16 52 16"
 lamp = "1 | sub 3 10 11 11"
+stairs_1 = "lamp"
+stairs_2 = "lamp | each 0,0 9,12"
+stairs_3 = "lamp | each 0,0 9,12 18,24"
 
 [lamp_post]
 post = ["2 | sub 0 4 16 12 | ramp stone | each -6,33 6,33 0,36", "1 | swap blue+green blackiron"]
