@@ -61,7 +61,8 @@ def begun(made: Catalogue, unread: bool = False) -> Save:
     wood = {WOOD: Segment(0, 100, 0)}
     story = save.story
     if unread:
-        scene = Scene(BeatId("B1"), (Said(LineKey("scene_line"), "Hello.", 0),), {WOOD: 40}, piled={WOOD: 10})
+        scene = Scene(BeatId("B1"), (Said(LineKey("scene_line"), "Hello.", 0),), {WOOD: 40}, piled={WOOD: 10},
+                      unset=frozenset({StateId("met")}))
         story = replace(story, unshown=(scene,), states={**story.states, StateId("met"): True}, seen={BeatId("B1"): Since(0, 1)},
                         asked={ASH: Asked(Since(0, 1))})
     return replace(save, economy=replace(save.economy, stores=wood), story=story)

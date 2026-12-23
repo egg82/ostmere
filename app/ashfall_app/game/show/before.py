@@ -1,10 +1,7 @@
 """The save as it was before the scenes nobody has read yet (SC7), as far as a save tells."""
 from dataclasses import replace
 
-from ...design.cards import AddTo, Sets
 from ...design.catalogue import Catalogue
-from ...design.conditions import Value
-from ...design.ids import StateId
 from ...economy.state import Economy
 from ...engine.core.segments import Segment
 from ...story.reading import Working
@@ -19,10 +16,9 @@ def unread(save: Save) -> bool:
 
 
 def before(save: Save, catalogue: Catalogue, seam: Seam) -> tuple[Save, Working]:
-    """A state that a scene set is as it started, because the save doesn't keep what it was."""
     if not unread(save):
         return save, working(save, catalogue, seam)
-    story = _story(save.story, catalogue)
+    story = _story(save.story)
     was = replace(save, story=story, economy=_economy(save))
     now, then = facts_of(save, catalogue, seam), working(was, catalogue, seam)
     opened = {s.id for s in catalogue.stretches if s.id in story.opened and now.holds(s.opens) and not then.facts.holds(s.opens)}
@@ -32,28 +28,16 @@ def before(save: Save, catalogue: Catalogue, seam: Seam) -> tuple[Save, Working]
     return was, then
 
 
-def _story(story: Story, catalogue: Catalogue) -> Story:
-    states, seen, answered = dict(story.states), dict(story.seen), dict(story.answered)
-    for scene in story.unshown:
-        beat = catalogue.beats.get(scene.beat)
-        if beat is None:
-            continue
-        said = {line.line for line in scene.lines}
-        played = [line.sets for line in catalogue.lines.get(str(beat.id), ()) if line.id in said or not line.text]
-        for sets in (beat.sets, *played):
-            _undo(sets, states)
-        if scene.first:
-            seen.pop(beat.id, None)
-    return replace(story, states=states, seen=seen, answered=answered)
-
-
-def _undo(sets: Sets, states: dict[StateId, Value]) -> None:
-    for name, to in sets.items():
-        was = states.get(name)
-        if isinstance(to, AddTo) and isinstance(was, int):
-            states[name] = was - to.by
-        else:
+def _story(story: Story) -> Story:
+    """Latest first, so a state that several set ends as it was before the earliest."""
+    states, seen = dict(story.states), dict(story.seen)
+    for scene in reversed(story.unshown):
+        states.update(scene.was)
+        for name in scene.unset:
             states.pop(name, None)
+        if scene.first:
+            seen.pop(scene.beat, None)
+    return replace(story, states=states, seen=seen)
 
 
 def _economy(save: Save) -> Economy:
