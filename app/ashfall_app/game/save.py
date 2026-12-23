@@ -1,33 +1,28 @@
 """The save document. One JSON object, `format` first. Loading reads it as it is: nothing in it is replayed or worked out again."""
-from dataclasses import dataclass
+import json
+from dataclasses import dataclass, field
+from typing import NoReturn
 
 from ..economy.state import Economy
+from ..engine.mixes.mixes import CardShare, SubMix
+from ..engine.orders.orders import AfterTime, AtLeast, AtMost, CardCount, LaneRules, Running, SkillLevel, StoreValue, Unlocked
 from ..story.state import Story
+from .calendar import Calendar
+from .codec import Codec, Json, ShapeError, codec
+from .page import Page
+from .versions import SAVE_FORMAT, STEPS, upgraded
 
-SAVE_FORMAT = 1
-"""Raised only when a field changes meaning or shape, with a step that turns the old form into the new. A new field with a
-default needs no step."""
+TAGS = (
+    (CardShare, "card"), (SubMix, "mix"),
+    (AtLeast, "at_least"), (AtMost, "at_most"), (AfterTime, "after_time"),
+    (StoreValue, "store"), (SkillLevel, "level"), (CardCount, "count"), (Unlocked, "unlocked"), (Running, "running"),
+    (LaneRules, "lane_rules"),
+)
+"""The word a saved value of each class carries where it could be one of several. Released words stay."""
 
 
 class SaveFormatError(ValueError):
     """Not a save, or one of a later release than this one."""
-
-
-@dataclass(frozen=True)
-class Calendar:
-    """Dawns and visits. A dawn is every 86,400 seconds from `first_dawn`."""
-
-    first_dawn: int
-    """The first dawn, in seconds since the save began, from the time zone given to new_save. It doesn't move."""
-    dawns: int
-    visits: int
-    visited_days: tuple[int, ...]
-    """The dawn count on each day looked in, oldest first."""
-    last_seen: int
-    """When the page last asked for anything, for the hour that makes a new visit."""
-    away: int = 0
-    just_back: bool = False
-    """Both are this visit's, and stand until the next."""
 
 
 @dataclass(frozen=True)
@@ -42,13 +37,52 @@ class Save:
     calendar: Calendar
     economy: Economy
     story: Story
+    last_action: str = ""
+    """What counts.py knows the last action by, so that one sent twice is seen."""
+    page: Page = field(default_factory=Page)
+
+
+def save_codec() -> Codec:
+    return codec(Save, TAGS)
 
 
 def encode(save: Save) -> str:
     """Canonical JSON: equal saves give equal text."""
-    raise NotImplementedError
+    if save.format != SAVE_FORMAT:
+        raise SaveFormatError(f"a save is written in format {SAVE_FORMAT}, not {save.format}")
+    return json.dumps(save_codec().write(save), ensure_ascii=False, separators=(",", ":"))
 
 
 def decode(text: str) -> Save:
     """Raises SaveFormatError. An id the catalogue has lost is kept as it is, and nothing reads it."""
-    raise NotImplementedError
+    try:
+        return save_codec().read(upgraded(document(text), STEPS, SAVE_FORMAT), "save")
+    except ShapeError as e:
+        raise SaveFormatError(str(e)) from e
+
+
+def document(text: str) -> dict[str, Json]:
+    """The JSON object, its `format` one this build can read."""
+    try:
+        doc: Json = json.loads(text, object_pairs_hook=_once, parse_float=_no_part, parse_constant=_no_part)
+    except (ValueError, RecursionError) as e:
+        raise SaveFormatError(f"not a save: {e}") from e
+    if not isinstance(doc, dict):
+        raise SaveFormatError("not a save: no object")
+    at = doc.get("format")
+    if type(at) is not int or at < 1:
+        raise SaveFormatError("not a save: no format")
+    if at > SAVE_FORMAT:
+        raise SaveFormatError(f"the save is in format {at}, and this build reads up to {SAVE_FORMAT}")
+    return doc
+
+
+def _once(pairs: list[tuple[str, Json]]) -> dict[str, Json]:
+    out = dict(pairs)
+    if len(out) != len(pairs):
+        raise ValueError("a name is there twice")
+    return out
+
+
+def _no_part(text: str) -> NoReturn:
+    raise ValueError(f"{text} isn't a whole number, and every number in a save is")

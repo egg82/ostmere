@@ -1,0 +1,958 @@
+{
+ "kind": "refused",
+ "why": "stale",
+ "blocked": null,
+ "cannot_go": [],
+ "view": {
+  "at": 17280000,
+  "actions": 312,
+  "town": "Lower Example",
+  "goal": {
+   "text": "Paint the mill door before the rain comes.",
+   "links": [
+    {
+     "to": "place",
+     "id": "l1",
+     "words": "the mill door"
+    }
+   ]
+  },
+  "landings": [],
+  "season": {
+   "name": "The dry weeks",
+   "effects": [
+    "Paint dries in half the time."
+   ],
+   "next": null,
+   "days_left": null
+  },
+  "home": [],
+  "scene": null,
+  "end": null,
+  "ended": [],
+  "talk": [],
+  "notes": [],
+  "questions": [],
+  "changeable": [],
+  "cards": [
+   {
+    "card": "c00",
+    "name": "Repaint the green door (1)",
+    "paragraphs": [
+     "Two coats, and a day to dry between them."
+    ],
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "group": "could_start",
+    "changes": [],
+    "matters": "price",
+    "stage": 1,
+    "stages": [
+     {
+      "stage": 1,
+      "done": false,
+      "takes": [
+       {
+        "store": "s01",
+        "name": "red paint",
+        "units": 21600000
+       }
+      ],
+      "waits": []
+     }
+    ],
+    "price": [
+     {
+      "store": "s01",
+      "name": "red paint",
+      "need_units": 21600000,
+      "have_units": 32400000
+     }
+    ],
+    "price_if_tapped": null,
+    "ready_at": null,
+    "back_at": null,
+    "out": [],
+    "least": 0,
+    "most": 0,
+    "if_empty": null,
+    "settings": [],
+    "count": null,
+    "links": [],
+    "work": 21600,
+    "one_tap": null
+   },
+   {
+    "card": "c01",
+    "name": "Repaint the north shed (2)",
+    "paragraphs": [
+     "Two coats, and a day to dry between them."
+    ],
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "group": "could_start",
+    "changes": [],
+    "matters": "price",
+    "stage": 1,
+    "stages": [
+     {
+      "stage": 1,
+      "done": false,
+      "takes": [
+       {
+        "store": "s01",
+        "name": "red paint",
+        "units": 21600000
+       }
+      ],
+      "waits": []
+     }
+    ],
+    "price": [
+     {
+      "store": "s01",
+      "name": "red paint",
+      "need_units": 21600000,
+      "have_units": 32400000
+     }
+    ],
+    "price_if_tapped": null,
+    "ready_at": null,
+    "back_at": null,
+    "out": [],
+    "least": 0,
+    "most": 0,
+    "if_empty": null,
+    "settings": [],
+    "count": null,
+    "links": [],
+    "work": 21600,
+    "one_tap": null
+   },
+   {
+    "card": "c02",
+    "name": "Repaint the long fence behind the bakery (3)",
+    "paragraphs": [
+     "Two coats, and a day to dry between them."
+    ],
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "group": "could_start",
+    "changes": [],
+    "matters": "price",
+    "stage": 1,
+    "stages": [
+     {
+      "stage": 1,
+      "done": false,
+      "takes": [
+       {
+        "store": "s01",
+        "name": "red paint",
+        "units": 21600000
+       }
+      ],
+      "waits": []
+     }
+    ],
+    "price": [
+     {
+      "store": "s01",
+      "name": "red paint",
+      "need_units": 21600000,
+      "have_units": 32400000
+     }
+    ],
+    "price_if_tapped": null,
+    "ready_at": null,
+    "back_at": null,
+    "out": [],
+    "least": 0,
+    "most": 0,
+    "if_empty": null,
+    "settings": [],
+    "count": null,
+    "links": [],
+    "work": 21600,
+    "one_tap": null
+   }
+  ],
+  "stores": [
+   {
+    "store": "s00",
+    "name": "buttons",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 144000000,
+     "rate": 1250,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 17740800,
+    "empties_at": null,
+    "sources": [
+     {
+      "source": "c00",
+      "name": "Sorting, row 1",
+      "rate": 1250
+     }
+    ],
+    "made_by": [
+     "c00"
+    ],
+    "split": []
+   },
+   {
+    "store": "s01",
+    "name": "red paint",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 147600000,
+     "rate": 600,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 18234000,
+    "empties_at": null,
+    "sources": [
+     {
+      "source": "c01",
+      "name": "Sorting, row 2",
+      "rate": 1350
+     },
+     {
+      "source": "e1",
+      "name": "The damp in the back shed",
+      "rate": -750
+     }
+    ],
+    "made_by": [
+     "c01"
+    ],
+    "split": []
+   },
+   {
+    "store": "s02",
+    "name": "tin kettles",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 151200000,
+     "rate": -50,
+     "limit": 0
+    },
+    "cap": 720000000,
+    "fills_at": null,
+    "empties_at": 20304000,
+    "sources": [
+     {
+      "source": "c02",
+      "name": "Sorting, row 3",
+      "rate": 1450
+     },
+     {
+      "source": "e1",
+      "name": "The damp in the back shed",
+      "rate": -1500
+     }
+    ],
+    "made_by": [
+     "c02"
+    ],
+    "split": []
+   },
+   {
+    "store": "s03",
+    "name": "sheets of hand-pressed blotting paper",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 154800000,
+     "rate": 1550,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 17644645,
+    "empties_at": null,
+    "sources": [
+     {
+      "source": "c03",
+      "name": "Sorting, row 4",
+      "rate": 1550
+     }
+    ],
+    "made_by": [
+     "c03"
+    ],
+    "split": []
+   },
+   {
+    "store": "s04",
+    "name": "marbles",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 158400000,
+     "rate": 900,
+     "limit": 158400000
+    },
+    "cap": 158400000,
+    "fills_at": 17280000,
+    "empties_at": null,
+    "sources": [
+     {
+      "source": "c04",
+      "name": "Sorting, row 5",
+      "rate": 1650
+     },
+     {
+      "source": "e1",
+      "name": "The damp in the back shed",
+      "rate": -750
+     }
+    ],
+    "made_by": [
+     "c04"
+    ],
+    "split": []
+   },
+   {
+    "store": "s05",
+    "name": "rope",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 162000000,
+     "rate": 250,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 19512000,
+    "empties_at": null,
+    "sources": [
+     {
+      "source": "c05",
+      "name": "Sorting, row 6",
+      "rate": 1750
+     },
+     {
+      "source": "e1",
+      "name": "The damp in the back shed",
+      "rate": -1500
+     }
+    ],
+    "made_by": [
+     "c05"
+    ],
+    "split": []
+   },
+   {
+    "store": "s06",
+    "name": "candles",
+    "at_place": {
+     "id": "l1",
+     "name": "The mill at Farthing Bottom"
+    },
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 165600000,
+     "rate": 1850,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 17579675,
+    "empties_at": null,
+    "sources": [
+     {
+      "source": "c06",
+      "name": "Sorting, row 7",
+      "rate": 1850
+     }
+    ],
+    "made_by": [
+     "c06"
+    ],
+    "split": [
+     {
+      "consumer": "u1",
+      "name": "The front shed",
+      "share": 6000
+     },
+     {
+      "consumer": "u2",
+      "name": "The back shed",
+      "share": 4000
+     }
+    ]
+   },
+   {
+    "store": "s07",
+    "name": "biscuits",
+    "at_place": {
+     "id": "l1",
+     "name": "The mill at Farthing Bottom"
+    },
+    "new": true,
+    "now": {
+     "since": 17280000,
+     "value": 169200000,
+     "rate": 1200,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 17739000,
+    "empties_at": null,
+    "sources": [
+     {
+      "source": "c07",
+      "name": "Sorting, row 8",
+      "rate": 1950
+     },
+     {
+      "source": "e1",
+      "name": "The damp in the back shed",
+      "rate": -750
+     }
+    ],
+    "made_by": [
+     "c07"
+    ],
+    "split": []
+   }
+  ],
+  "skills": [
+   {
+    "skill": "k1",
+    "name": "Painting",
+    "level": 4,
+    "top": 10,
+    "now": {
+     "since": 17280000,
+     "value": 144000000,
+     "rate": 1250,
+     "limit": 720000000
+    }
+   }
+  ],
+  "bar": {
+   "claims": [],
+   "hands": null
+  },
+  "days": [
+   {
+    "owner": "player",
+    "name": "You",
+    "is_crew": false,
+    "active": "m1",
+    "running": "m1",
+    "rules": [],
+    "full": []
+   }
+  ],
+  "mixes": [
+   {
+    "mix": "m1",
+    "name": "Weekdays, with the long fence",
+    "parts": [
+     {
+      "kind": "card",
+      "card": "c00",
+      "share": 3333
+     },
+     {
+      "kind": "card",
+      "card": "c01",
+      "share": 3333
+     },
+     {
+      "kind": "card",
+      "card": "c02",
+      "share": 3333
+     }
+    ],
+    "retired": null
+   }
+  ],
+  "orders": [],
+  "party_order": [],
+  "bill": null,
+  "roads": [],
+  "needs": [],
+  "picture": {
+   "drawing": "town",
+   "shows": "A yard with three sheds and a painted door",
+   "width": 960,
+   "height": 832,
+   "light": "day",
+   "pieces": [
+    {
+     "piece": "shed_0",
+     "x": 90,
+     "y": 300
+    },
+    {
+     "piece": "shed_1",
+     "x": 300,
+     "y": 360
+    },
+    {
+     "piece": "shed_2",
+     "x": 510,
+     "y": 420
+    },
+    {
+     "piece": "shed_3",
+     "x": 720,
+     "y": 480
+    }
+   ],
+   "figures": [
+    {
+     "person": "p00",
+     "name": "Orla Attercliffe",
+     "sprite": "sprite_p00",
+     "pose": "standing",
+     "x": 100,
+     "y": 340
+    },
+    {
+     "person": "p01",
+     "name": "Bertrand Attercliffe",
+     "sprite": "sprite_p01",
+     "pose": "standing",
+     "x": 122,
+     "y": 340
+    },
+    {
+     "person": "p02",
+     "name": "Sunniva Attercliffe",
+     "sprite": "sprite_p02",
+     "pose": "standing",
+     "x": 144,
+     "y": 340
+    },
+    {
+     "person": "p03",
+     "name": "Pim Attercliffe",
+     "sprite": "sprite_p03",
+     "pose": "standing",
+     "x": 166,
+     "y": 340
+    },
+    {
+     "person": "p04",
+     "name": "Ghislaine Attercliffe",
+     "sprite": "sprite_p04",
+     "pose": "standing",
+     "x": 188,
+     "y": 340
+    },
+    {
+     "person": "p05",
+     "name": "Tobiah Attercliffe",
+     "sprite": "sprite_p05",
+     "pose": "standing",
+     "x": 210,
+     "y": 340
+    },
+    {
+     "person": "p06",
+     "name": "Wen Attercliffe",
+     "sprite": "sprite_p06",
+     "pose": "standing",
+     "x": 232,
+     "y": 340
+    },
+    {
+     "person": "p07",
+     "name": "Maximilienne Attercliffe",
+     "sprite": "sprite_p07",
+     "pose": "standing",
+     "x": 254,
+     "y": 340
+    }
+   ],
+   "focus": {
+    "x": 320,
+    "y": 360
+   }
+  },
+  "people": [
+   {
+    "person": "p00",
+    "name": "Orla Attercliffe",
+    "face": "face_p00",
+    "in_crew": {
+     "id": "g0",
+     "name": "Painters, table 1"
+    },
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint by the back shed",
+    "kept": null
+   },
+   {
+    "person": "p01",
+    "name": "Bertrand Attercliffe",
+    "face": "face_p01",
+    "in_crew": {
+     "id": "g1",
+     "name": "Painters, table 2"
+    },
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint by the back shed",
+    "kept": "In bed until Thursday, with a paint tin's dent in one foot."
+   },
+   {
+    "person": "p02",
+    "name": "Sunniva Attercliffe",
+    "face": "face_p02",
+    "in_crew": {
+     "id": "g2",
+     "name": "Painters, table 3"
+    },
+    "at_place": {
+     "id": "l2",
+     "name": "The quay"
+    },
+    "doing": "Mixing red paint by the back shed",
+    "kept": "Out at the quay until tomorrow."
+   },
+   {
+    "person": "p03",
+    "name": "Pim Attercliffe",
+    "face": "face_p03",
+    "in_crew": {
+     "id": "g3",
+     "name": "Painters, table 4"
+    },
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint by the back shed",
+    "kept": null
+   }
+  ],
+  "places": [
+   {
+    "place": "town",
+    "name": "Lower Example",
+    "new": false,
+    "picture": {
+     "drawing": "town",
+     "shows": "A yard with three sheds and a painted door",
+     "width": 960,
+     "height": 832,
+     "light": "day",
+     "pieces": [
+      {
+       "piece": "shed_0",
+       "x": 90,
+       "y": 300
+      },
+      {
+       "piece": "shed_1",
+       "x": 300,
+       "y": 360
+      },
+      {
+       "piece": "shed_2",
+       "x": 510,
+       "y": 420
+      },
+      {
+       "piece": "shed_3",
+       "x": 720,
+       "y": 480
+      }
+     ],
+     "figures": [
+      {
+       "person": "p00",
+       "name": "Orla Attercliffe",
+       "sprite": "sprite_p00",
+       "pose": "standing",
+       "x": 100,
+       "y": 340
+      },
+      {
+       "person": "p01",
+       "name": "Bertrand Attercliffe",
+       "sprite": "sprite_p01",
+       "pose": "standing",
+       "x": 122,
+       "y": 340
+      },
+      {
+       "person": "p02",
+       "name": "Sunniva Attercliffe",
+       "sprite": "sprite_p02",
+       "pose": "standing",
+       "x": 144,
+       "y": 340
+      },
+      {
+       "person": "p03",
+       "name": "Pim Attercliffe",
+       "sprite": "sprite_p03",
+       "pose": "standing",
+       "x": 166,
+       "y": 340
+      },
+      {
+       "person": "p04",
+       "name": "Ghislaine Attercliffe",
+       "sprite": "sprite_p04",
+       "pose": "standing",
+       "x": 188,
+       "y": 340
+      },
+      {
+       "person": "p05",
+       "name": "Tobiah Attercliffe",
+       "sprite": "sprite_p05",
+       "pose": "standing",
+       "x": 210,
+       "y": 340
+      },
+      {
+       "person": "p06",
+       "name": "Wen Attercliffe",
+       "sprite": "sprite_p06",
+       "pose": "standing",
+       "x": 232,
+       "y": 340
+      },
+      {
+       "person": "p07",
+       "name": "Maximilienne Attercliffe",
+       "sprite": "sprite_p07",
+       "pose": "standing",
+       "x": 254,
+       "y": 340
+      }
+     ],
+     "focus": {
+      "x": 320,
+      "y": 360
+     }
+    },
+    "reached": null,
+    "counts": [],
+    "became": null
+   }
+  ],
+  "map": [],
+  "book": [],
+  "sounds": [],
+  "screens": [
+   {
+    "screen": "work",
+    "new": false
+   },
+   {
+    "screen": "town",
+    "new": false
+   },
+   {
+    "screen": "book",
+    "new": false
+   }
+  ],
+  "own_words": [
+   {
+    "word": "next",
+    "text": "Next"
+   },
+   {
+    "word": "show_rest",
+    "text": "Show the rest"
+   },
+   {
+    "word": "go_on",
+    "text": "Go on"
+   },
+   {
+    "word": "struck",
+    "text": "crossed out: {text}"
+   },
+   {
+    "word": "gained",
+    "text": "Into the stores: {n} {item}"
+   },
+   {
+    "word": "spent",
+    "text": "Out of the stores: {n} {item}"
+   },
+   {
+    "word": "telling",
+    "text": "The story"
+   },
+   {
+    "word": "journal",
+    "text": "Your journal"
+   },
+   {
+    "word": "night",
+    "text": "night"
+   },
+   {
+    "word": "morning",
+    "text": "morning"
+   },
+   {
+    "word": "day",
+    "text": "day"
+   },
+   {
+    "word": "dusk",
+    "text": "dusk"
+   },
+   {
+    "word": "tab_work",
+    "text": "Work"
+   },
+   {
+    "word": "tab_town",
+    "text": "Town"
+   },
+   {
+    "word": "heading/new",
+    "text": "New or changed"
+   },
+   {
+    "word": "heading/under_way",
+    "text": "Under way"
+   },
+   {
+    "word": "heading/could_start",
+    "text": "Could be started"
+   },
+   {
+    "word": "heading/stages",
+    "text": "Stages"
+   },
+   {
+    "word": "new",
+    "text": "New"
+   },
+   {
+    "word": "changed",
+    "text": "Changed"
+   },
+   {
+    "word": "ready_in",
+    "text": "About {t} left"
+   },
+   {
+    "word": "out_until",
+    "text": "Back in {t}"
+   },
+   {
+    "word": "waiting_for",
+    "text": "Waiting for {n} more {what}"
+   },
+   {
+    "word": "short_of",
+    "text": "Not enough {item}: {n} more needed"
+   },
+   {
+    "word": "answer_cost",
+    "text": "Costs"
+   },
+   {
+    "word": "answer_free",
+    "text": "Costs nothing"
+   },
+   {
+    "word": "stage_of",
+    "text": "Stage {n} of {all}"
+   },
+   {
+    "word": "stage_done",
+    "text": "Built"
+   },
+   {
+    "word": "stage_next",
+    "text": "Next"
+   },
+   {
+    "word": "stage_later",
+    "text": "Later"
+   },
+   {
+    "word": "price_now",
+    "text": "Now {n}"
+   },
+   {
+    "word": "price_after",
+    "text": "Then {n}"
+   },
+   {
+    "word": "amount",
+    "text": "{n} / {cap}"
+   },
+   {
+    "word": "store_full",
+    "text": "Full: {item}"
+   },
+   {
+    "word": "wasted",
+    "text": "{n} {item} an hour wasted"
+   },
+   {
+    "word": "goal_in",
+    "text": "in {d}"
+   },
+   {
+    "word": "goal_never",
+    "text": "never"
+   },
+   {
+    "word": "goal_limited",
+    "text": "held back by {store} (you have {n})"
+   },
+   {
+    "word": "work_empty",
+    "text": "Nothing to do here right now."
+   },
+   {
+    "word": "start",
+    "text": "Start"
+   },
+   {
+    "word": "stop",
+    "text": "Stop"
+   },
+   {
+    "word": "hours",
+    "text": "hour of work"
+   },
+   {
+    "word": "many/hours",
+    "text": "hours of work"
+   }
+  ]
+ }
+}
