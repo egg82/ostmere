@@ -69,7 +69,7 @@ def test_a_hurt_due_to_end_while_the_player_is_away_keeps_the_last_day_in_bed_fo
     assert not able(away) and why(away, 1) is Why.HURT
     back = seen(away)
     assert able(back) and why(back, 1) is None and why(back, 0) is Why.HURT, "the days off the walk went by meanwhile"
-    assert why(on(back, 5 * DAY, looks=True), 0) is None
+    assert why(on(back, 5 * DAY, looks=False), 0) is None, "and end at a dawn, with nobody looking"
     long = seen(on(holding(), 9 * DAY, looks=False))
     assert able(long) and not long.hurts, "all of it healed but the last of the bed"
 
