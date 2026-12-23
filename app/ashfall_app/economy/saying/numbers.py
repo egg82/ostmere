@@ -1,5 +1,6 @@
 """What a line may say of the town (EN73, EN74): one row for each kind of name in a sum, each asking the rule that charges or moves
 the thing itself. A card is read as if it were open, so a price is the same before its `when` holds."""
+import math
 from collections.abc import Callable, Mapping
 from fractions import Fraction
 from functools import cached_property
@@ -195,6 +196,28 @@ def _great_workings(town: TownNumbers) -> Answer:
     return " and to ".join(found)
 
 
+def _off_work(person: str) -> Callable[[TownNumbers], Answer]:
+    """Dawns until a hurt no longer keeps them off any work. Its days end at a dawn."""
+    def days(town: TownNumbers) -> Answer:
+        economy = town.at.town.economy
+        ends = next((h.work_until for h in economy.hurts if h.person == person), None)
+        if ends is None:
+            raise NoNumber(f"{person} has no hurt")
+        return Fraction(max(0, math.ceil(Fraction(ends - economy.time, DAY * HOUR))))
+    return days
+
+
+def _post_stage(town: TownNumbers) -> Answer:
+    """Days since the first stage was done at the site in use."""
+    card = POSTS.get(town.facts.value((Fact.STATE, "site")))
+    days = town.facts.value((Fact.DAYS, card)) if card else None
+    if not isinstance(days, int):
+        raise NoNumber("no stage of a post stands")
+    return Fraction(days)
+
+
+POSTS: Mapping[object, str] = {"road": "post_road", "elk": "post_elk", "patch": "post_patch"}
+"""The card of the post's first stage, by site."""
 BEDS, WORK_PAID = "beds", "value:work_paid="
 PAGES, PRICES = ("lost_supper", "lost_mark", "lost_bowl"), ("supper", "mark", "bowl")
 NAMED: Mapping[str, Callable[[TownNumbers], Answer]] = {
@@ -202,6 +225,7 @@ NAMED: Mapping[str, Callable[[TownNumbers], Answer]] = {
     "beds_planted": lambda town: Fraction(amount_in(town.at.town.economy, StoreId(BEDS)), QUANTITY_SCALE),
     "meals_eaten_day": lambda town: mouths(town.at.town) * EATS * DAY,
     "meals_made_day": lambda town: town.at.day(MEALS).comes,
+    "rest_days_edith": _off_work("edith"), "rest_days_martin": _off_work("martin"), "days_since_post_stage": _post_stage,
 }
 """One row for each `game:` name that the town works out."""
 HEADS: Mapping[str, Callable[[TownNumbers], Answer]] = {
