@@ -216,12 +216,19 @@
 {"record": "ii-4/hall_frame", "day": [{"when": "stage:hall_steep>=3", "state": "half_thatch"}, {"when": "always", "state": "walls"}], "night": [{"when": "stage:hall_steep>=3", "state": "half_thatch"}, {"when": "always", "state": "walls"}], "fit": "near", "wants": "stages of the two flat roofs"}
 {"record": "ii-4/hall_new", "day": [{"when": "hall_kind=steep", "state": "camp_whole"}, {"when": "always", "state": "low_whole"}], "night": [{"when": "hall_kind=steep", "state": "camp_whole"}, {"when": "always", "state": "low_whole"}], "fit": "near", "wants": "the floor hatch, the row of small windows, and the door lit at night"}
 {"record": "ii-4/salvage_heap", "day": "old_poles", "night": "old_poles", "fit": "best", "wants": null}
+{"record": "ii-4/hall_door_off", "piece": "larder_doors", "day": "latched", "night": "latched", "fit": "near", "wants": "a hall door with no iron latches, leaning on the wall, with the chalked list on it"}
+{"record": "ii-4/board_out", "piece": "tally_boards", "day": "tally", "night": "tally", "fit": "near", "wants": "the names cut in it when names_way=cut"}
 {"record": "ii-4/supper_logs", "day": "ring", "night": "ring", "fit": "best", "wants": null}
+{"record": "ii-4/roof_beds", "piece": "pole_cot", "day": "pelt", "night": "pelt", "fit": "near", "wants": "a second bed, a stool, and a lamp by night"}
+{"record": "ii-4/moved_bed", "piece": "pole_cot", "day": "pelt", "night": "pelt", "fit": "near", "wants": "a second bed beside it when martin_is=hurt & elizabeth_is=hurt"}
 {"record": "ii-4/drift_ash", "day": "drift", "night": "drift", "fit": "best", "wants": null}
 {"record": "ii-4/drift_wind", "day": "blown", "night": "blown", "fit": "best", "wants": null}
 {"record": "ii-4/sick_fire", "day": "blankets", "night": "blankets", "fit": "best", "wants": null}
+{"record": "ii-4/boil_pot", "piece": "crocks_and_pots", "day": "big_pot", "night": "big_pot", "fit": "near", "wants": "steam off the pot"}
+{"record": "ii-4/hand_pot", "piece": "crocks_and_pots", "day": "big_pot", "night": "big_pot", "fit": "near", "wants": "water in the pot, and steam by day"}
 {"record": "ii-4/filter_up", "day": "bed", "night": "bed", "fit": "near", "wants": "the frame part built, for the first stage"}
 {"record": "ii-4/post_roofed", "day": [{"when": "stage:post_roof>=4", "state": "store"}, {"when": "always", "state": "roof"}], "night": [{"when": "stage:post_roof>=4", "state": "store"}, {"when": "always", "state": "roof"}], "fit": "best", "wants": null}
+{"record": "ii-4/marian_clamp", "piece": "charcoal_clamp", "day": "clamp", "night": "opened", "fit": "near", "wants": "smoke off the mound"}
 {"record": "ii-5/gate_moth", "day": null, "night": "large", "fit": "near", "wants": "the large moth opening and shutting its wings"}
 {"record": "ii-5/trunk_moths", "day": "swarm", "night": "swarm", "fit": "near", "wants": "several moths all flat on the bark"}
 {"record": "ii-5/larder_bar", "day": "barred", "night": "barred", "fit": "best", "wants": null}
