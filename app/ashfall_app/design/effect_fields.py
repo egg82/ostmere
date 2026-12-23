@@ -5,7 +5,8 @@ from dataclasses import replace
 
 from ..engine.core.ids import CardId
 from .compile_effects import Parse
-from .effects import CardTarget, Effect, Floor, Instead, Most, Walkers
+from .effects import CardTarget, Effect, Instead
+from .parts.walkers import Floor, Most, Walkers
 from .ids import EffectId, StateId
 from .targets import Record, Targets, exact, names
 

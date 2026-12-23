@@ -6,8 +6,9 @@ from typing import Any
 
 from ashfall_app.design.cards import ByCrew, ByParty, Card, Outcome, Setting
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Name, Op, Value
-from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PersonTarget, StoreTarget, Walkers
+from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PersonTarget, StoreTarget
 from ashfall_app.design.ids import PLAYER, OutcomeId, PersonId, StateId
+from ashfall_app.design.parts.walkers import Walkers
 from ashfall_app.economy.cards import Wait, send, state_of, waits
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import Finished, Trip
