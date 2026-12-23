@@ -399,7 +399,7 @@ def test_her_cards_are_hers_alone_from_the_day_she_stays() -> None:
     assert play[name]["brings"] == items(weave["outcome"]["stores"])
     assert {t["what"]: t["amount"] for t in play[name]["takes"]} == items(weave["inputs"])
     opens = next(f"done:{c['id']}" for c in old("cards") for u in c.get("finished", {}).get("unlocks", ()) if u == {"unlock_kind": "feature", "id": "n1"})
-    ((crew,), (person,)) = rows("crews"), rows("people")
+    (crew,), (person,) = rows("crews"), [r for r in rows("people") if r["person"] != "player"]
     assert (crew["crew"], crew["size"], crew["members"]) == ("n1", 1, [person["person"]])
     assert crew["when"] == person["when"] == opens
     gone = {u["id"]: (f"seen:{t['id']}", u["replaced_by"]) for t in old("triggers") for u in t["outcome"].get("unlocks", ()) if "replaced_by" in u}

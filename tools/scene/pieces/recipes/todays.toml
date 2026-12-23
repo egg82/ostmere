@@ -37,18 +37,31 @@ white = { today = "day_three.daythree_world.frost walls" }
 [crack_glow]
 red = { today = "day_three.daythree_world.warm_glow 146" }
 
-[track_kill]
-kill = { today = "day_four.dayfour_world.kill walls | day_four.dayfour_world.wolf_prints walls" }
 
-[print_ring]
-ring = { today = "day_four.dayfour_world.ring_prints" }
+[opened_ground]
+bare = { today = "day_one.dayone_pieces.cleared" }
 
-[turned_beds]
-stage_1 = { today = "day_four.dayfour_made.turned 1" }
-stage_2 = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3" }
+[opened_fire]
+laid = { today = "day_one.dayone_pieces.camp_fire 0" }
+lit = { today = "day_one.dayone_pieces.camp_fire 1" }
 
-[ridge_shapes]
-row = { today = "day_four.dayfour_world.ridge_shapes walls" }
+[opened_fireback]
+stones = { today = "day_one.dayone_pieces.fireback" }
 
-[night_eyes]
-eyes = { today = "day_four.dayfour_world.eyes" }
+[opened_lean_to]
+built = { today = "day_one.dayone_pieces.lean_to" }
+
+[opened_larder]
+built = { today = "day_one.dayone_pieces.larder" }
+
+[opened_rack]
+poles = { today = "day_one.dayone_pieces.smoke_rack" }
+
+[opened_shelter]
+built = { today = "day_one.dayone_pieces.shelter" }
+
+[opened_woodstack]
+built = { today = "day_one.dayone_pieces.woodstack" }
+
+[opened_stones]
+few = { today = "day_one.dayone_pieces.stones" }
