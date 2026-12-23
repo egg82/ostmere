@@ -157,7 +157,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 
 ## Offers
 
-- An answer has `id`, `card` (its button's line id, then its text's), `cost` and `sets`, and somebody reacts to it. It may have a
+- An answer has `id`, `card` (its button's line id, then its text's; each names the first version, and every line with the same `in` and `seq` is one more), `cost` and `sets`, and somebody reacts to it. It may have a
   `when`, with `grey` naming the line shown while it can't be picked, or a list of `{"when", "line"}`: the first that holds is
   shown, and with none the answer isn't on screen at all. The game greys an answer the player can't pay for by itself.
 - `who` is who asks the question, not everybody who speaks in the replies.
@@ -315,6 +315,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
   Rates that no line of the bill names, such as `r_sink` and the `r_tend_` rates, go on unchanged, and so does the number of raids a season.
   Every line whose `back` is `pay` counts as paid from then on, so what its `unpaid` turned off, held or cleared comes back. A guard that is `none` stays `none`, and piles that have fallen wait for `piles_again`. What `o_go_on` sets does the same for the near runs and the causeway.
 - A line's name in `ui-words.jsonl` has its `id` and the kind `bill`. A setting may have the same `id`; no other two rows do. What a rate is `shown_as` has the kind `cause`.
+  A crew's name is `crew:<id>`, of the kind `crew`. The two with none, `party` and `water_office_clerks`, have no row in the list of days.
 
 ## Rules for writers
 

@@ -63,6 +63,13 @@ def test_a_page_word_that_is_there_twice_is_found() -> None:
     assert list(fields.twice([*ui, {**again, "kind": "state"}])) == [f"ui-words: {again['id']} is there more than once, as heading, state"]
 
 
+def test_a_crew_with_no_name_and_a_name_with_no_crew_are_found() -> None:
+    ui = shared(ROOT, "ui-words")
+    assert list(fields.crews(SHEETS, ui)) == []
+    named = [w for w in ui if w["id"] != "crew:road"] + [{"id": "crew:party", "kind": "crew"}]
+    assert list(fields.crews(SHEETS, named)) == ["ui-words: crew:party is the name of no crew with a row", "ui-words: crew:road is missing"]
+
+
 def test_a_person_left_as_before_with_nothing_before_is_found() -> None:
     sheets = copy.deepcopy(SHEETS)
     first: Record = next(p for p in reversed(sheets[0]["people"]) if p["day"])
