@@ -23,7 +23,8 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
     out, rates, drawn = list[str](), set[str](), set[str]()
     for sheet in sheets:
         rates |= {f"{sheet.id}/{r['id']}" for r in sheet["rates"]}
-        drawn |= {s["id"] for s in sheet["scene"]}
+        drawn |= {i for s in sheet["scene"] for i in (s["id"], f"{sheet.id}/{s['id']}")}
+        out += [f"{sheet.id}: scene {s['id']} draws the fire of {r}, which is no rate" for s in sheet["scene"] for r in s.get("fire_of", []) if r not in rates]
         out += [f"{sheet.id}: scene {s['id']} takes over {r}, which isn't an earlier one" for s in sheet["scene"] for r in s.get("takes_over", []) if r not in drawn]
         out += [f"{sheet.id}: {x}" for x in (*_sounds(sheet), *_acts(sheet, words, rates), *_named(sheet))]
     out += _before(sheets)
