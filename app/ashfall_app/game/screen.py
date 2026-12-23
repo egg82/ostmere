@@ -13,7 +13,7 @@ from ..engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .actions import Refusal
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
-from .told import EndedView, EndView, HomeSpoken, Link, NoteView, PartView, SceneView, Spoken
+from .told import EndedView, EndView, HomeSpoken, HurtView, Link, NoteView, PartView, SceneView, Spoken
 from .work import (
     CardChange,
     CardGroup, CardTap,
@@ -102,6 +102,8 @@ class Party:
     """Who gets the coats there are."""
     food: int
     fuel: tuple[tuple[StoreId, int], ...]
+    hurts: tuple[HurtView, ...] = ()
+    """Those a hurt keeps from this card, picked or not, and for how long."""
     names: Mapping[tuple[Named, str], str] = field(default_factory=dict[tuple[Named, str], str])
     """The written name of every id in it that has one, for a party asked about by itself."""
 

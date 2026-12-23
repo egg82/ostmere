@@ -116,6 +116,8 @@ class Why(Enum):
     SHORT = "short"
     BUSY = "busy"
     LEFT_OUT = "left_out"
+    HURT = "hurt"
+    """In bed, or up and still kept from this card."""
     PARTY_SIZE = "party_size"
     NOT_OFFERED = "not_offered"
     BAD_SHAPE = "bad_shape"

@@ -1668,6 +1668,10 @@
     "text": "Hurt, up in {t}"
    },
    {
+    "word": "full_day",
+    "text": "Can work a full day in {t}"
+   },
+   {
     "word": "many/meals",
     "text": "meals"
    },

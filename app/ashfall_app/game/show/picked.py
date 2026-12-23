@@ -12,7 +12,7 @@ from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
 from ..actions import Refusal, Why
 
-WHY = {parties.Why.BUSY: Why.BUSY, parties.Why.LEFT_OUT: Why.LEFT_OUT, parties.Why.GONE: Why.GONE}
+WHY = {parties.Why.BUSY: Why.BUSY, parties.Why.LEFT_OUT: Why.LEFT_OUT, parties.Why.GONE: Why.GONE, parties.Why.HURT: Why.HURT}
 
 
 @dataclass(frozen=True)

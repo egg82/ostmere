@@ -19,6 +19,12 @@ def everybody(count: int) -> list[p.Person]:
                      kept=KEPT[i // 3 % 5] if i % 3 == 1 else None) for i, t in enumerate(PEOPLE[:count])]
 
 
+def hurts() -> list[w.Hurt]:
+    """`p16` is in bed, and `p31` is up and kept from this card for a while yet."""
+    return [w.Hurt(person=t.id, name=t.name, bed_until=NOW + bed * DAY, work_until=NOW + work * DAY)
+            for t, bed, work in ((PEOPLE[16], 2, 5), (PEOPLE[31], -1, 3))]
+
+
 def odds(red: int) -> k.Odds:
     rows = (("o1", "The door is red", red), ("o2", "The door is pink", 99 - red), ("o3", "The ladder goes", 1))
     return k.Odds(known=True, chances=[k.Chance(outcome=o, name=n, percent=x) for o, n, x in rows])
@@ -28,7 +34,7 @@ def usual_party(count: int = 40) -> k.Party:
     going = [ORLA, SUNNIVA, PIM]
     return k.Party(
         card="c20", going=going, odds=odds(62), blocked=None, cannot_go=[], trip=2 * DAY, cold=[], coats=[ORLA.id], food_units=12 * Q,
-        fuel=[amount(6, 3)], others=[k.Candidate(person=t.person, name=t.name, kept=t.kept, odds=None if t.kept else odds(62 + i % 4))
+        fuel=[amount(6, 3)], hurts=hurts(), others=[k.Candidate(person=t.person, name=t.name, kept=t.kept, odds=None if t.kept else odds(62 + i % 4))
                                      for i, t in enumerate(everybody(count)) if t.person not in {g.id for g in going}])
 
 

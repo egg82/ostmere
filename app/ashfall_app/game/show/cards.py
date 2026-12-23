@@ -3,12 +3,11 @@ from collections.abc import Mapping
 
 from ...design.cards import ByParty, Card
 from ...design.conditions import Fact, Value
-from ...design.effects import PersonTarget
 from ...design.evaluate import first
 from ...design.ids import PersonId, StateId
 from ...design.saying.sums import NoNumber
+from ...economy.cardlife.parties import why_not
 from ...economy.cards import Wait, asks, goes_now, paces, state_of, waits
-from ...economy.hands.people import in_town
 from ...economy.limits.floors import spare
 from ...economy.settling.spans import reaches
 from ...economy.stages import goes, under_way
@@ -52,7 +51,7 @@ def _card(d: Desk, card: Card, ready: int | None) -> CardView:
     return CardView(
         card=card.id, lines=d.texts(f"card:{card.id}")[1:], stage=min(state.stage + 1, card.stages or state.stage + 1), stages=card.stages,
         inputs=tuple((store, _towards(town, state, store), n) for store, n in wants.items()), least=party.least if party else 0,
-        most=(first(party.slots, d.facts.holds) or 0) if party else 0, if_empty=None, usual=_usual(d, party, state), settings=settings,
+        most=(first(party.slots, d.facts.holds) or 0) if party else 0, if_empty=None, usual=_usual(d, card, party, state), settings=settings,
         back_at=trip.back_at if trip and trip.back_at > d.save.economy.time else None, place=card.place, group=_group(card, running, why, changes), changes=changes,
         matters=_matters(running, why, wants), ready_at=ready if running else None, out=trip.people if trip else (),
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
@@ -100,15 +99,12 @@ def _matters(running: bool, why: tuple[Wait, ...], takes: Mapping[StoreId, int])
     return Matters.PRICE if takes else Matters.NOTHING
 
 
-def _usual(d: Desk, party: ByParty | None, state: CardState) -> tuple[PersonId, ...]:
+def _usual(d: Desk, card: Card, party: ByParty | None, state: CardState) -> tuple[PersonId, ...]:
     """Those the player last sent, less whoever can't go now, or else those who go when nobody is named."""
     if party is None:
         return ()
-    town = d.at.town
-    here, beds = frozenset(in_town(town)), {h.person for h in town.economy.hurts if h.bed_until > town.economy.time}
-    out = {m.who.person for m in party.leaves_out if isinstance(m.who, PersonTarget) and d.facts.holds(m.when)}
     sent = state.last_trip.people if state.last_trip else ()
-    return tuple(p for p in sent or party.if_empty if p in here and p not in beds and p not in out and d.facts.busy(p) is None)
+    return tuple(p for p in sent or party.if_empty if why_not(d.at.town, card, p) is None)
 
 
 def _settings(d: Desk, card: Card, values: Mapping[StateId, tuple[Value, ...]]) -> tuple[SettingView, ...]:

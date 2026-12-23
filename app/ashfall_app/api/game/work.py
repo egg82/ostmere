@@ -1,7 +1,7 @@
 """Questions, the work page's cards, and the party board."""
 from ...game.work import CardChange, CardGroup, CardTap, Matters
 from .base import Amount, At, HandSeconds, Id, Price, Seconds, Thing, Wire, Words
-from .words import Link
+from .words import Hurt, Link
 
 
 class Kept(Wire):
@@ -148,6 +148,8 @@ class Party(Wire):
     food_units: int
     """Engine units of meals."""
     fuel: list[Amount]
+    hurts: list[Hurt]
+    """Those a hurt keeps from this card, in the party or not. These times say why better than `kept` and `because` do."""
 
 
 class Card(Wire):
