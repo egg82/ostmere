@@ -330,6 +330,8 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - What a sound plays is said one way only: `missing: `, a `piece`, `same_as`, `"plays": "stop"`, or `"plays": "silence"` and none of the others.
   `same_as` is an earlier sound, as "<stretch>/<id>", never one that has a `same_as` itself. Its `asset` is what plays, by this record's own `when` and `plays`. One recording wanted by two records at once plays once.
   `keeps`, on a silence, lists the sounds it leaves playing. With none, it takes everything away.
+- `caption` on a sound says what is heard, for the few that tell the player something no line or picture says at the time. It shows once, as the sound starts, whether or not anything can be heard. It gives no more than the ear would, and never what it means.
+  It may be a list of `{"when", "caption"}`, first match first. A noise that tells nothing has none.
 - `plays` on a sound: `once`, `bed` (while its `when` holds), `music`, `silence` (takes the others away while it holds, and may have a `piece` or `same_as` that plays instead), or `stop`, which ends the beds in its `ends` for as long as its `when` holds.
   At most two beds play at once, the latest stretch's first. One piece of music plays at a time, that of the latest stretch whose `when` holds,
   and one with several in `asset` plays them in turn, each to its end. On any other sound several are parts of one sound. `at` is the page a sound belongs to, if it is heard only there.

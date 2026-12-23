@@ -46,7 +46,7 @@ def test_a_tap_with_nothing_to_mark_or_say_is_found(tap: Record | bool) -> None:
     assert fields.problems(sheets, ROOT) == []
 
 
-@pytest.mark.parametrize("change", [{"caption": ""}, {"caption": "A hen", "plays": "stop"}, {"caption": "A hen", "sound": None}])
+@pytest.mark.parametrize("change", [{"caption": ""}, {"caption": []}, {"caption": [{"when": "seen:K1", "caption": "A hen"}]}, {"caption": "A hen", "plays": "stop"}, {"caption": "A hen", "sound": None}])
 def test_a_caption_with_no_sound_to_tell_of_is_found(change: Record) -> None:
     sheets = copy.deepcopy(SHEETS)
     played: Record = next(s for s in sheets[0]["screen"] if s.get("plays") == "once")

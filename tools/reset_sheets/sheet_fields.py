@@ -40,8 +40,15 @@ def _places(sheet: Sheet, pages: set[str], pictures: set[str], spots: set[str]) 
         yield from (f"{who}: no spot called {c}" for c in cases if c not in spots)
     yield from (f"line {x['id']}: its tap needs a name and a spot in a picture" for x in sheet["lines"] if "tap" in x and not _tap(x["tap"], spots))
     yield from (f"screen {s['id']}: a caption goes on a sound that plays, in words" for s in sheet["screen"]
-                if "caption" in s and ("sound" not in s or s.get("plays") not in ("once", "bed") or not str(s["caption"] or "").strip()))
+                if "caption" in s and ("sound" not in s or s.get("plays") not in ("once", "bed") or not _said(s["caption"])))
     yield from (f"screen {s['id']}: a sound can't play as {s.get('plays')}" for s in sheet["screen"] if "sound" in s and s.get("plays") not in PLAYS)
+
+
+def _said(caption: str | list[Record] | None) -> bool:
+    """Words, or a list of cases that always comes to some."""
+    if isinstance(caption, list):
+        return bool(caption) and caption[-1].get("when") == "always" and all(str(c.get("caption") or "").strip() for c in caption)
+    return bool((caption or "").strip())
 
 
 def _tap(tap: Record | bool, spots: set[str]) -> bool:
