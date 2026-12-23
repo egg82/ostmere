@@ -2,6 +2,7 @@
 """Check the build sheets, or play them as a story.
 
     sheets.py check                    what is wrong, then what many random players never met
+    sheets.py sums                     only what is wrong with the sums behind the lines' blanks, in seconds
     sheets.py play SAVE [options]      one visit, half a day after the last; SAVE is made if it isn't there
         --do card,card                 what the camp works on, most wanted first (default: everything, as listed)
         --answer o_stay=room           answer a question, or change an answer that can still be changed
@@ -21,11 +22,10 @@ import sheet_check as check
 import sheet_fields as fields
 import sheet_regulars as regulars
 import sheet_walk as walk
-from sheet_model import Run, Sheet, load
+from sheet_model import ROOT, Run, Sheet, load
 from sheet_play import Table
 from sheet_words import holds
-
-ROOT = Path(__file__).resolve().parents[2] / "content/reset/sheets"
+from sums.check import blanks
 
 
 def play(sheets: list[Sheet], a: argparse.Namespace) -> None:
@@ -48,7 +48,7 @@ def play(sheets: list[Sheet], a: argparse.Namespace) -> None:
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("what", choices=("check", "play"))
+    p.add_argument("what", choices=("check", "sums", "play"))
     p.add_argument("save", nargs="?", type=Path)
     p.add_argument("--root", type=Path, default=ROOT)
     p.add_argument("--upto")
@@ -64,7 +64,11 @@ def main() -> int:
             p.error("play needs a save file")
         play(sheets, a)
         return 0
-    wrong = check.problems(sheets) + fields.problems(sheets, a.root) + bill.problems(sheets, a.root)
+    if a.what == "sums":
+        wrong, needed = check.sum_problems(sheets, a.root), blanks(sheets)
+        print("\n".join(wrong) or f"every blank has a sum: {len(needed)} forms, {sum(map(len, needed.values()))} blanks")
+        return 1 if wrong else 0
+    wrong = check.problems(sheets, a.root) + fields.problems(sheets, a.root) + bill.problems(sheets, a.root)
     print("\n".join(wrong) or f"nothing wrong in {len(sheets)} sheet(s), {sum(len(s['lines']) for s in sheets)} lines")
     if not wrong:
         print("\n".join(regulars.report(sheets, walk.JOBS)), flush=True)

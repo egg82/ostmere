@@ -1,0 +1,739 @@
+{"stretch": "iii-8", "from": "r_need_gate_lamps_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iii-8/r_need_gate_lamps_clear_lesser"}, {"when": "season=drift", "source": "rate:iii-8/r_need_gate_lamps_drift_lesser"}, {"when": "always", "source": "rate:iii-8/r_need_gate_lamps_still_lesser"}]}
+{"stretch": "iii-8", "from": "r_need_gate_lamps_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iii-8/r_need_gate_lamps_clear_whole"}, {"when": "season=drift", "source": "rate:iii-8/r_need_gate_lamps_drift_whole"}, {"when": "always", "source": "rate:iii-8/r_need_gate_lamps_still_whole"}]}
+{"stretch": "iii-8", "from": "r_need_hides_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iii-8/r_need_hides_clear_lesser"}, {"when": "season=drift", "source": "rate:iii-8/r_need_hides_drift_lesser"}, {"when": "always", "source": "rate:iii-8/r_need_hides_still_lesser"}]}
+{"stretch": "iii-8", "from": "r_need_hides_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iii-8/r_need_hides_clear_whole"}, {"when": "season=drift", "source": "rate:iii-8/r_need_hides_drift_whole"}, {"when": "always", "source": "rate:iii-8/r_need_hides_still_whole"}]}
+{"stretch": "iii-8", "from": "r_need_pans_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iii-8/r_need_pans_clear_lesser"}, {"when": "season=drift", "source": "rate:iii-8/r_need_pans_drift_lesser"}, {"when": "always", "source": "rate:iii-8/r_need_pans_still_lesser"}]}
+{"stretch": "iii-8", "from": "r_need_pans_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iii-8/r_need_pans_clear_whole"}, {"when": "season=drift", "source": "rate:iii-8/r_need_pans_drift_whole"}, {"when": "always", "source": "rate:iii-8/r_need_pans_still_whole"}]}
+{"stretch": "iii-8", "from": "r_pile_shoes", "source": "rate:iii-8/r_pile_shoes"}
+{"stretch": "iii-8", "from": "r_price_ask: what a run would cost in roots afterwards", "source": "game:run_price_after"}
+{"stretch": "iii-8", "from": "r_price_refused: an eighth of the price after the notches, in roots", "source": "round(rate:iii-8/r_price_refused * game:run_price_base)", "as": "words"}
+{"stretch": "iii-8", "from": "r_price_split", "source": "rate:iii-8/r_price_split", "as": "fraction"}
+{"stretch": "iii-8", "from": "r_price_split, in roots", "source": "round(rate:iii-8/r_price_split * game:run_price_base)", "as": "words"}
+{"stretch": "iii-8", "from": "r_run_ahead: what a load of clay will be worth one run on", "source": "game:clay_worth_next", "as": "words"}
+{"stretch": "iii-8", "from": "r_run_days", "source": "rate:iii-8/r_run_days"}
+{"stretch": "iii-8", "from": "r_run_oil", "source": "rate:iii-8/r_run_oil"}
+{"stretch": "iii-8", "from": "r_run_pelts divided by r_run_wraps", "source": "rate:iii-8/r_run_pelts / rate:iii-8/r_run_wraps", "as": "words"}
+{"stretch": "iii-8", "from": "r_run_ruddle", "source": "rate:iii-8/r_run_ruddle"}
+{"stretch": "iii-8", "from": "r_run_share", "source": "-rate:iii-8/r_run_share * 100", "as": "words"}
+{"stretch": "iii-8", "from": "r_run_wraps", "source": "rate:iii-8/r_run_wraps"}
+{"stretch": "iii-8", "from": "r_spirit_bowls", "source": "rate:iii-8/r_spirit_bowls"}
+{"stretch": "iii-8", "from": "r_teller_ambrose", "source": "rate:iii-8/r_teller_ambrose"}
+{"stretch": "iii-8", "from": "r_teller_ambrose times r_teller_nobook", "source": "rate:iii-8/r_teller_ambrose * rate:iii-8/r_teller_nobook"}
+{"stretch": "iii-8", "from": "r_teller_ambrose_cost", "source": "abs(rate:iii-8/r_teller_ambrose_cost)"}
+{"stretch": "iii-8", "from": "r_teller_bridget", "source": "rate:iii-8/r_teller_bridget"}
+{"stretch": "iii-8", "from": "r_teller_bridget times r_teller_nobook", "source": "rate:iii-8/r_teller_bridget * rate:iii-8/r_teller_nobook"}
+{"stretch": "iii-8", "from": "r_teller_ivo", "source": "rate:iii-8/r_teller_ivo"}
+{"stretch": "iii-8", "from": "r_teller_ivo times r_teller_nobook", "source": "rate:iii-8/r_teller_ivo * rate:iii-8/r_teller_nobook"}
+{"stretch": "iii-8", "from": "r_teller_ivo_cost", "source": "abs(rate:iii-8/r_teller_ivo_cost)"}
+{"stretch": "iii-8", "from": "r_teller_kate", "source": "rate:iii-8/r_teller_kate"}
+{"stretch": "iii-8", "from": "r_teller_kate times r_teller_nobook", "source": "rate:iii-8/r_teller_kate * rate:iii-8/r_teller_nobook"}
+{"stretch": "iii-8", "from": "r_teller_kate_cost", "source": "abs(rate:iii-8/r_teller_kate_cost)"}
+{"stretch": "iii-8", "from": "r_teller_runs", "source": "abs(rate:iii-8/r_teller_runs)"}
+{"stretch": "iii-8", "from": "retie_runs' work_hh", "source": "work:retie_runs"}
+{"stretch": "iii-8", "from": "retie_runs' work_hh while runs_down", "source": "game:retie_hours"}
+{"stretch": "iii-8", "from": "salt_cask's pays", "source": "pays:salt_cask.meals"}
+{"stretch": "iii-8", "from": "salt_cask's work_hh", "source": "work:salt_cask"}
+{"stretch": "iii-8", "from": "section's bundles with lay_way=fascines", "source": "input:section.bundles@lay_way=fascines"}
+{"stretch": "iii-8", "from": "section's cord with lay_way=fascines", "source": "input:section.cord@lay_way=fascines"}
+{"stretch": "iii-8", "from": "section's iron with lay_way=piles", "source": "input:section.iron@lay_way=piles@forge_is=whole"}
+{"stretch": "iii-8", "from": "section's stones with lay_way=stone", "source": [{"when": "posts_way=follow & laid_here>=2", "source": "900"}, {"when": "always", "source": "1125"}], "as": "words"}
+{"stretch": "iii-8", "from": "section's stones with posts_way=follow", "source": "input:section.stones@lay_way=stone@posts_way=follow@laid_here=2"}
+{"stretch": "iii-8", "from": "section's stones with posts_way=straight", "source": "input:section.stones@lay_way=stone@posts_way=straight"}
+{"stretch": "iii-8", "from": "section's timber with lay_way=fascines", "source": "input:section.timber@lay_way=fascines"}
+{"stretch": "iii-8", "from": "section's timber with lay_way=piles", "source": "input:section.timber@lay_way=piles@forge_is=whole"}
+{"stretch": "iii-8", "from": "section's work_hh", "source": "work:section"}
+{"stretch": "iii-8", "from": "spirit_still's work_hh", "source": "work:spirit_still"}
+{"stretch": "iii-8", "from": "stockade's stages", "source": "stages:stockade"}
+{"stretch": "iii-8", "from": "stockade's work_hh", "source": "work:stockade"}
+{"stretch": "iii-8", "from": "the days his run west takes, there and back", "source": "game:days_run_west"}
+{"stretch": "iii-8", "from": "the days since Baldwin came, less four, as a word with a capital", "source": "game:days_baldwin_came - 4", "as": "capital"}
+{"stretch": "iii-8", "from": "the days since Baldwin came, less three, as a word with a capital", "source": "game:days_baldwin_came - 3", "as": "capital"}
+{"stretch": "iii-8", "from": "the days since Baldwin came, less two, as a word with a capital", "source": "game:days_baldwin_came - 2", "as": "capital"}
+{"stretch": "iii-8", "from": "the days since Baldwin came, today's included, as a word with a capital", "source": "game:days_baldwin_came", "as": "capital"}
+{"stretch": "iii-8", "from": "the furthest any walk below has got, in paces", "source": "game:furthest_paces"}
+{"stretch": "iii-8", "from": "the loads of clay in trade_pay, as sacks", "source": "game:trade_clay_sacks"}
+{"stretch": "iii-8", "from": "the near runs", "source": "game:near_runs"}
+{"stretch": "iii-8", "from": "the people r_camp_far_watch pays for", "source": "-rate:iii-8/r_camp_far_watch / 24", "as": "words"}
+{"stretch": "iii-8", "from": "the stones in a section, bank_stones", "source": "input:bank_stones.stones"}
+{"stretch": "iii-8", "from": "tie_brush's makes, bundles", "source": "makes:tie_brush.bundles"}
+{"stretch": "iii-8", "from": "trade_bed's work_hh", "source": "round(2 * work:trade_bed) / 2", "as": "words"}
+{"stretch": "iii-8", "from": "trade_run's hours_out", "source": "there:trade_run", "as": "words"}
+{"stretch": "iii-8", "from": "what a run costs in roots now", "source": "game:run_price"}
+{"stretch": "iii-8", "from": "what a run costs in roots now, from every r_price rate that holds", "source": "game:run_price"}
+{"stretch": "iii-8", "from": "what a run costs in roots now: r_price_full, less r_price_notch for each notch, never under r_price_floor, and r_price_elder", "source": "game:run_price_base", "as": "words"}
+{"stretch": "iii-8", "from": "what a run would cost in roots without r_price_elder", "source": "game:run_price_base - rate:iii-8/r_price_elder", "as": "words"}
+{"stretch": "iii-8", "from": "what gets less than its whole need on the list today, by name", "source": "game:short_on_list"}
+{"stretch": "iii-8", "from": "what his day-pole has for that day", "source": "game:day_pole_note"}
+{"stretch": "iii-8", "from": "what is left of the player's day after both claims, in percent", "source": "game:day_left_pct"}
+{"stretch": "iii-8", "from": "what is left of the player's day after the first claim, in percent", "source": "game:day_left_first_pct"}
+{"stretch": "iii-8", "from": "what the first load of clay is worth today, in roots", "source": "game:clay_worth_first"}
+{"stretch": "iii-8", "from": "what the second load is worth today, in roots", "source": "game:clay_worth_second"}
+{"stretch": "iii-9", "from": "an ordinary cart's load, r_two_carts", "source": "96", "as": "words"}
+{"stretch": "iii-9", "from": "cut_walls's makes, cut_stone", "source": "makes:cut_walls.cut_stone"}
+{"stretch": "iii-9", "from": "days since turn_clear", "source": "days:turn_clear"}
+{"stretch": "iii-9", "from": "days:turn_clear, less one", "source": "days:turn_clear - 1"}
+{"stretch": "iii-9", "from": "deep_section's work_hh", "source": "work:deep_section"}
+{"stretch": "iii-9", "from": "dig, hand-hours a stage, in people for a day", "source": "work:dig / 12"}
+{"stretch": "iii-9", "from": "faithful_n", "source": "faithful_n"}
+{"stretch": "iii-9", "from": "fallen_n", "source": "fallen_n"}
+{"stretch": "iii-9", "from": "gate_wider's work_hh, and r_two_carts: two people", "source": "work:gate_wider / 12"}
+{"stretch": "iii-9", "from": "how often the player has counted Elizabeth's food in front of people, two at least", "source": "game:times_counted_food"}
+{"stretch": "iii-9", "from": "iii-8 r_bundles_rot", "source": "rate:iii-8/r_bundles_rot"}
+{"stretch": "iii-9", "from": "iii-8 r_pile_shoes", "source": "rate:iii-8/r_pile_shoes"}
+{"stretch": "iii-9", "from": "input:piles_again.iron", "source": "input:piles_again.iron"}
+{"stretch": "iii-9", "from": "input:piles_again.stones", "source": "input:piles_again.stones"}
+{"stretch": "iii-9", "from": "input:piles_again.timber", "source": "input:piles_again.timber"}
+{"stretch": "iii-9", "from": "measures your working moves today", "source": "game:working_moves", "as": "words"}
+{"stretch": "iii-9", "from": "o_far_table.broken, percent_of_your_day", "source": "cost:o_far_table.broken.percent_of_your_day / 100", "as": "fraction"}
+{"stretch": "iii-9", "from": "o_far_table.broken, the first of its gives, to the nearest ten", "source": "game:far_table_give"}
+{"stretch": "iii-9", "from": "older_dig, hand-hours, in people for a day", "source": "work:older_dig / 12"}
+{"stretch": "iii-9", "from": "path III-9, the usual crew", "source": "6", "as": "words"}
+{"stretch": "iii-9", "from": "path III-9, two crews: twelve people", "source": "2 * 6", "as": "words"}
+{"stretch": "iii-9", "from": "r_feast_food", "source": "abs(rate:iii-9/r_feast_food)"}
+{"stretch": "iii-9", "from": "r_feast_slow", "source": "abs(rate:iii-9/r_feast_slow) / 100", "as": "fraction"}
+{"stretch": "iii-9", "from": "r_feast_slow: days:wedding", "source": "3", "as": "words"}
+{"stretch": "iii-9", "from": "r_fed_hearth_low", "source": "rate:iii-9/r_fed_hearth_low", "as": "fraction"}
+{"stretch": "iii-9", "from": "r_floor", "source": "rate:iii-9/r_floor"}
+{"stretch": "iii-9", "from": "r_great_loads", "source": "rate:iii-9/r_great_loads"}
+{"stretch": "iii-9", "from": "r_great_loads over an ordinary cart's 96", "source": "rate:iii-9/r_great_loads / 96"}
+{"stretch": "iii-9", "from": "r_great_people", "source": "rate:iii-9/r_great_people"}
+{"stretch": "iii-9", "from": "r_great_raid and r_two_raid", "source": "rate:iii-9/r_great_raid"}
+{"stretch": "iii-9", "from": "r_grown_guard", "source": "rate:iii-9/r_grown_guard"}
+{"stretch": "iii-9", "from": "r_grown_pay, as a part of the pot's day", "source": "round(game:pot_meals_day / -rate:iii-9/r_grown_pay)", "as": "ordinal"}
+{"stretch": "iii-9", "from": "r_margin_back", "source": "rate:iii-9/r_margin_back"}
+{"stretch": "iii-9", "from": "r_need_barley_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iii-9/r_need_barley_clear_lesser"}, {"when": "season=drift", "source": "rate:iii-9/r_need_barley_drift_lesser"}, {"when": "always", "source": "rate:iii-9/r_need_barley_still_lesser"}]}
+{"stretch": "iii-9", "from": "r_need_barley_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iii-9/r_need_barley_clear_whole"}, {"when": "season=drift", "source": "rate:iii-9/r_need_barley_drift_whole"}, {"when": "always", "source": "rate:iii-9/r_need_barley_still_whole"}]}
+{"stretch": "iii-9", "from": "r_need_hearth_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iii-9/r_need_hearth_clear_lesser"}, {"when": "season=drift", "source": "rate:iii-9/r_need_hearth_drift_lesser"}, {"when": "always", "source": "rate:iii-9/r_need_hearth_still_lesser"}]}
+{"stretch": "iii-9", "from": "r_need_hearth_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iii-9/r_need_hearth_clear_whole"}, {"when": "season=drift", "source": "rate:iii-9/r_need_hearth_drift_whole"}, {"when": "always", "source": "rate:iii-9/r_need_hearth_still_whole"}]}
+{"stretch": "iii-9", "from": "r_need_road_lamps_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iii-9/r_need_road_lamps_clear_lesser"}, {"when": "season=drift", "source": "rate:iii-9/r_need_road_lamps_drift_lesser"}, {"when": "always", "source": "rate:iii-9/r_need_road_lamps_still_lesser"}]}
+{"stretch": "iii-9", "from": "r_need_road_lamps_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iii-9/r_need_road_lamps_clear_whole"}, {"when": "season=drift", "source": "rate:iii-9/r_need_road_lamps_drift_whole"}, {"when": "always", "source": "rate:iii-9/r_need_road_lamps_still_whole"}]}
+{"stretch": "iii-9", "from": "r_need_stones_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iii-9/r_need_stones_clear_lesser"}, {"when": "season=drift", "source": "rate:iii-9/r_need_stones_drift_lesser"}, {"when": "always", "source": "rate:iii-9/r_need_stones_still_lesser"}]}
+{"stretch": "iii-9", "from": "r_need_stones_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iii-9/r_need_stones_clear_whole"}, {"when": "season=drift", "source": "rate:iii-9/r_need_stones_drift_whole"}, {"when": "always", "source": "rate:iii-9/r_need_stones_still_whole"}]}
+{"stretch": "iii-9", "from": "r_quarry_half", "source": "rate:iii-9/r_quarry_half", "as": "fraction"}
+{"stretch": "iii-9", "from": "r_race_even: days:one_long_leg", "source": "3 - days:one_long_leg"}
+{"stretch": "iii-9", "from": "r_race_even: twelve people, an hour a day", "source": "abs(rate:iii-9/r_race_even) / 12"}
+{"stretch": "iii-9", "from": "r_shoes_slip", "source": "rate:iii-9/r_shoes_slip"}
+{"stretch": "iii-9", "from": "r_strings_run", "source": "abs(rate:iii-9/r_strings_run)"}
+{"stretch": "iii-9", "from": "r_two_carts", "source": "rate:iii-9/r_two_carts"}
+{"stretch": "iii-9", "from": "sixth_takes, by its name on the list", "source": "game:short_on_list"}
+{"stretch": "iii-9", "from": "the share of a stone section that is laid twice", "source": "rate:iii-8/r_lay_again", "as": "fraction"}
+{"stretch": "iii-9", "from": "three, less deep_n", "source": "3 - deep_n"}
+{"stretch": "iii-9", "from": "turn_clear's days:anne_frost, at most", "source": "max(1, 3 - days:anne_frost)", "as": "words"}
+{"stretch": "iv-1", "from": "cost:o_hugh.press.percent_of_your_day", "source": "cost:o_hugh.press.percent_of_your_day / 100", "as": "fraction"}
+{"stretch": "iv-1", "from": "cost:o_pile.guard.hand_hours", "source": "cost:o_pile.guard.hand_hours"}
+{"stretch": "iv-1", "from": "cost:o_pile.move.hand_hours", "source": "cost:o_pile.move.hand_hours"}
+{"stretch": "iv-1", "from": "cost:o_way_out.finish.percent_of_your_day", "source": "cost:o_way_out.finish.percent_of_your_day"}
+{"stretch": "iv-1", "from": "days:o_hugh, in words", "source": "days:o_hugh"}
+{"stretch": "iv-1", "from": "everybody who eats in town tonight, the clerk with them", "source": "people:eating"}
+{"stretch": "iv-1", "from": "how many people live in the town", "source": "people:town"}
+{"stretch": "iv-1", "from": "how many times the player has been sent on a risky job", "source": "game:risky_jobs"}
+{"stretch": "iv-1", "from": "how many went to the city", "source": "game:city_walkers_gone"}
+{"stretch": "iv-1", "from": "meals in city_walk's inputs, for each who goes", "source": "input:city_walk.meals@2 / 2"}
+{"stretch": "iv-1", "from": "meals in street_walk's inputs, for each who goes", "source": "input:street_walk.meals@2 / 2"}
+{"stretch": "iv-1", "from": "r_clerk_bowl", "source": "abs(rate:iv-1/r_clerk_bowl)"}
+{"stretch": "iv-1", "from": "r_clerk_bread", "source": "abs(rate:iv-1/r_clerk_bread)", "as": "noun"}
+{"stretch": "iv-1", "from": "r_clerk_mind", "source": "abs(rate:iv-1/r_clerk_mind)", "as": "roughly"}
+{"stretch": "iv-1", "from": "r_deep_hugh", "source": "rate:iv-1/r_deep_hugh"}
+{"stretch": "iv-1", "from": "r_deep_hugh_picks", "source": "abs(rate:iv-1/r_deep_hugh_picks)"}
+{"stretch": "iv-1", "from": "r_deep_lewis", "source": "abs(rate:iv-1/r_deep_lewis)"}
+{"stretch": "iv-1", "from": "r_deep_vincent", "source": "abs(rate:iv-1/r_deep_vincent)"}
+{"stretch": "iv-1", "from": "r_mark_night", "source": "abs(rate:iv-1/r_mark_night)"}
+{"stretch": "iv-1", "from": "r_raid_fewer", "source": "abs(rate:iv-1/r_raid_fewer)"}
+{"stretch": "iv-1", "from": "r_raid_sooner", "source": "rate:iv-1/r_raid_sooner"}
+{"stretch": "iv-1", "from": "r_relay_richard", "source": "abs(rate:iv-1/r_relay_richard)"}
+{"stretch": "iv-1", "from": "r_relay_sybil", "source": "abs(rate:iv-1/r_relay_sybil)"}
+{"stretch": "iv-1", "from": "r_second_days", "source": "rate:iv-1/r_second_days"}
+{"stretch": "iv-1", "from": "r_second_weeks", "source": "rate:iv-1/r_second_weeks", "as": "noun"}
+{"stretch": "iv-1", "from": "r_sink, times sinking", "source": "abs(rate:iv-1/r_sink) * sinking"}
+{"stretch": "iv-1", "from": "r_wasps_cut", "source": "rate:iv-1/r_wasps_cut"}
+{"stretch": "iv-1", "from": "r_wasps_late", "source": "rate:iv-1/r_wasps_late"}
+{"stretch": "iv-1", "from": "r_wasps_smoke", "source": "rate:iv-1/r_wasps_smoke"}
+{"stretch": "iv-1", "from": "r_wasps_wax", "source": "rate:iv-1/r_wasps_wax"}
+{"stretch": "iv-1", "from": "raid_lost's takes, iron", "source": "takes:raid_lost.iron"}
+{"stretch": "iv-1", "from": "raid_lost's takes, timber", "source": "takes:raid_lost.timber"}
+{"stretch": "iv-1", "from": "the stones raid_lost took", "source": "takes:raid_lost.stones"}
+{"stretch": "iv-1", "from": "wasp_cure's odds with wasps_late, in ten", "source": "odds:wasp_cure.whoever_holds_the_ladder_is_stung_and_laid_up_for_a_day_or_two / 10"}
+{"stretch": "iv-1", "from": "wasp_cure's odds, in ten", "source": "odds:wasp_cure.whoever_holds_the_ladder_is_stung_and_laid_up_for_a_day_or_two / 10"}
+{"stretch": "iv-1", "from": "whole scribes in town: Kate and Prudence, and Denis once he counts as one", "source": "game:scribes_whole"}
+{"stretch": "iv-2", "from": "beds in town with nobody in them, for walked-home clerks", "source": "game:beds_empty"}
+{"stretch": "iv-2", "from": "clerks still at their desks in the stamp office street", "source": "game:clerks_at_desks"}
+{"stretch": "iv-2", "from": "crossing of clerks_first, with every live rate on the crossing, in words with the unit", "source": "flats:clerks_first / 24", "as": "days"}
+{"stretch": "iv-2", "from": "crossing of clerks_home, with every live rate on the crossing, in words with the unit", "source": "flats:clerks_home / 24", "as": "days"}
+{"stretch": "iv-2", "from": "crossing of gate_walk and gate_day, with every live rate on the crossing, in words with the unit", "source": "flats:gate_walk / 24", "as": "days"}
+{"stretch": "iv-2", "from": "crossing of near_street, with every live rate on the crossing, in words with the unit", "source": "flats:near_street / 24", "as": "days"}
+{"stretch": "iv-2", "from": "crossing of search_box, with every live rate on the crossing, in words with the unit", "source": "flats:search_box / 24", "as": "days"}
+{"stretch": "iv-2", "from": "crossing of search_cellar, with every live rate on the crossing, in words with the unit", "source": "flats:search_cellar / 24", "as": "days"}
+{"stretch": "iv-2", "from": "crossing of search_upper, with every live rate on the crossing, in words with the unit", "source": "flats:search_upper / 24", "as": "days"}
+{"stretch": "iv-2", "from": "crossing of stamp_case, with every live rate on the crossing, in words with the unit", "source": "flats:stamp_case / 24", "as": "days"}
+{"stretch": "iv-2", "from": "days since o_retrain was asked", "source": "days:o_retrain"}
+{"stretch": "iv-2", "from": "hours_out and crossing of search_box as one sum, with every live rate on both, in words with the unit", "source": "out:search_box / 24", "as": "days"}
+{"stretch": "iv-2", "from": "hours_out and crossing of search_cellar as one sum, with every live rate on both, in words with the unit", "source": "out:search_cellar / 24", "as": "days"}
+{"stretch": "iv-2", "from": "hours_out and crossing of search_upper as one sum, with every live rate on both, in words with the unit", "source": "out:search_upper / 24", "as": "days"}
+{"stretch": "iv-2", "from": "hours_out and crossing of stamp_case as one sum, with every live rate on both, in words with the unit", "source": "out:stamp_case / 24", "as": "days"}
+{"stretch": "iv-2", "from": "hours_out of clerks_first, with the live rates on it, in words with the unit", "source": "(out:clerks_first - flats:clerks_first) / 24", "as": "days"}
+{"stretch": "iv-2", "from": "hours_out of clerks_home, with the live rates on it, in words with the unit", "source": "(out:clerks_home - flats:clerks_home) / 24", "as": "days"}
+{"stretch": "iv-2", "from": "hours_out of gate_walk and gate_day, with the live rates on it, in words with the unit", "source": "(out:gate_walk - flats:gate_walk + there:gate_day) / 24", "as": "days"}
+{"stretch": "iv-2", "from": "hours_out of near_street, with the live rates on it, in words with the unit", "source": "(out:near_street - flats:near_street) / 24", "as": "days"}
+{"stretch": "iv-2", "from": "hours_out of search_box, with the live rates on it, in words with the unit", "source": "(out:search_box - flats:search_box) / 24", "as": "days"}
+{"stretch": "iv-2", "from": "hours_out of search_cellar, with the live rates on it, in words with the unit", "source": "(out:search_cellar - flats:search_cellar) / 24", "as": "days"}
+{"stretch": "iv-2", "from": "hours_out of search_upper, with the live rates on it, in words with the unit", "source": "(out:search_upper - flats:search_upper) / 24", "as": "days"}
+{"stretch": "iv-2", "from": "hours_out of stamp_case, with the live rates on it, in words with the unit", "source": "(out:stamp_case - flats:stamp_case) / 24", "as": "days"}
+{"stretch": "iv-2", "from": "jobs that need somebody every day", "source": "game:daily_jobs"}
+{"stretch": "iv-2", "from": "meals in gate_walk's inputs, for each who goes", "source": "input:gate_walk.meals@2 / 2"}
+{"stretch": "iv-2", "from": "people free to work", "source": "game:people_free"}
+{"stretch": "iv-2", "from": "r_again_ralph", "source": "rate:iv-2/r_again_ralph"}
+{"stretch": "iv-2", "from": "r_arcana_sharper", "source": "rate:iv-2/r_arcana_sharper - 1", "as": "fraction"}
+{"stretch": "iv-2", "from": "r_beside_shows", "source": "abs(rate:iv-2/r_beside_shows)"}
+{"stretch": "iv-2", "from": "r_clerks_bowl", "source": "abs(rate:iv-2/r_clerks_bowl)"}
+{"stretch": "iv-2", "from": "r_clerks_mark", "source": "rate:iv-2/r_clerks_mark"}
+{"stretch": "iv-2", "from": "r_clerks_mind", "source": "abs(rate:iv-2/r_clerks_mind)", "as": "roughly"}
+{"stretch": "iv-2", "from": "r_cold_footings", "source": "rate:iv-2/r_cold_footings - 1", "as": "fraction"}
+{"stretch": "iv-2", "from": "r_gate_casks", "source": "abs(rate:iv-2/r_gate_casks)", "as": "fraction"}
+{"stretch": "iv-2", "from": "r_mouth_alone", "source": "rate:iv-2/r_mouth_alone", "as": "times"}
+{"stretch": "iv-2", "from": "r_place_kin", "source": "abs(rate:iv-2/r_place_kin)"}
+{"stretch": "iv-2", "from": "r_warm_edge", "source": "rate:iv-2/r_warm_edge"}
+{"stretch": "iv-2", "from": "r_warm_round", "source": "rate:iv-2/r_warm_round"}
+{"stretch": "iv-2", "from": "r_warm_round: hours more for a walk", "source": "rate:iv-2/r_warm_round"}
+{"stretch": "iv-2", "from": "r_warm_sorted", "source": "rate:iv-2/r_warm_sorted", "as": "fraction"}
+{"stretch": "iv-2", "from": "stages x stones of gate_well", "source": "input:gate_well.stones*all"}
+{"stretch": "iv-2", "from": "stages x work_hh of gate_well", "source": "work:gate_well * stages:gate_well"}
+{"stretch": "iv-2", "from": "stages x work_hh of teach_him", "source": "work:teach_him * stages:teach_him"}
+{"stretch": "iv-2", "from": "twelve less street_loads", "source": "12 - street_loads"}
+{"stretch": "iv-2", "from": "when the answer would reach the player, by where they are", "source": "game:answer_arrives"}
+{"stretch": "iv-2", "from": "whole scribes with nobody sitting beside them", "source": "game:scribes_free"}
+{"stretch": "iv-2", "from": "work and crossing of clerks_first as one sum", "source": "out:clerks_first / 24"}
+{"stretch": "iv-2", "from": "work and crossing of clerks_home as one sum", "source": "out:clerks_home / 24"}
+{"stretch": "iv-2", "from": "work and crossing of gate_walk and gate_day as one sum", "source": "(out:gate_walk + there:gate_day) / 24"}
+{"stretch": "iv-2", "from": "work and crossing of near_street as one sum", "source": "out:near_street / 24"}
+{"stretch": "iv-2", "from": "work and crossing of search_box as one sum", "source": "out:search_box / 24"}
+{"stretch": "iv-2", "from": "work and crossing of search_cellar as one sum", "source": "out:search_cellar / 24"}
+{"stretch": "iv-2", "from": "work and crossing of search_upper as one sum", "source": "out:search_upper / 24"}
+{"stretch": "iv-2", "from": "work of search_box, with no crossing", "source": "work:search_box / 24", "as": "days"}
+{"stretch": "iv-2", "from": "work of search_cellar, with no crossing", "source": "work:search_cellar / 24", "as": "days"}
+{"stretch": "iv-2", "from": "work of search_upper, with no crossing", "source": "work:search_upper / 24", "as": "days"}
+{"stretch": "iv-2", "from": "work_hh of gate_well", "source": "work:gate_well"}
+{"stretch": "iv-2", "from": "work_hh of lesson_over", "source": "work:lesson_over"}
+{"stretch": "iv-2", "from": "work_hh of sort_paper", "source": "work:sort_paper"}
+{"stretch": "iv-2", "from": "work_hh of teach_him", "source": "work:teach_him"}
+{"stretch": "iv-2", "from": "work_hh of watch_footings", "source": "work:watch_footings"}
+{"stretch": "iv-3", "from": "crossing of break_boy, with every live rate on the crossing, in words with the unit", "source": "flats:break_boy / 24", "as": "days"}
+{"stretch": "iv-3", "from": "crossing of break_ewer, with every live rate on the crossing, in words with the unit", "source": "flats:break_ewer / 24", "as": "days"}
+{"stretch": "iv-3", "from": "crossing of break_fish, with every live rate on the crossing, in words with the unit", "source": "flats:break_fish / 24", "as": "days"}
+{"stretch": "iv-3", "from": "crossing of test_boy, with every live rate on the crossing, in words with the unit", "source": "flats:test_boy / 24", "as": "days"}
+{"stretch": "iv-3", "from": "crossing of test_ewer, with every live rate on the crossing, in words with the unit", "source": "flats:test_ewer / 24", "as": "days"}
+{"stretch": "iv-3", "from": "crossing of test_fish, with every live rate on the crossing, in words with the unit", "source": "flats:test_fish / 24", "as": "days"}
+{"stretch": "iv-3", "from": "crossing of test_heron, with every live rate on the crossing, in words with the unit", "source": "flats:test_heron / 24", "as": "days"}
+{"stretch": "iv-3", "from": "crossing of water_strip, with every live rate on the crossing, in words with the unit", "source": "flats:water_strip / 24", "as": "days"}
+{"stretch": "iv-3", "from": "crossing of water_walk, with every live rate on the crossing, in words with the unit", "source": "flats:water_walk / 24", "as": "days"}
+{"stretch": "iv-3", "from": "days at the share that is set, with the crossing", "source": "game:job_days_left"}
+{"stretch": "iv-3", "from": "days left at the share that is set, with the crossing", "source": "game:job_days_left"}
+{"stretch": "iv-3", "from": "days since the Clear began", "source": "game:days_clear_began"}
+{"stretch": "iv-3", "from": "days since the board's order was changed", "source": "game:days_order_changed"}
+{"stretch": "iv-3", "from": "hours_out of break_boy, with the live rates on it, in words with the unit", "source": "(out:break_boy - flats:break_boy) / 24", "as": "days"}
+{"stretch": "iv-3", "from": "hours_out of break_ewer, with the live rates on it, in words with the unit", "source": "(out:break_ewer - flats:break_ewer) / 24", "as": "days"}
+{"stretch": "iv-3", "from": "hours_out of break_fish, with the live rates on it, in words with the unit", "source": "(out:break_fish - flats:break_fish) / 24", "as": "days"}
+{"stretch": "iv-3", "from": "hours_out of test_boy, with the live rates on it, in words with the unit", "source": "(out:test_boy - flats:test_boy) / 24", "as": "days"}
+{"stretch": "iv-3", "from": "hours_out of test_ewer, with the live rates on it, in words with the unit", "source": "(out:test_ewer - flats:test_ewer) / 24", "as": "days"}
+{"stretch": "iv-3", "from": "hours_out of test_fish, with the live rates on it, in words with the unit", "source": "(out:test_fish - flats:test_fish) / 24", "as": "days"}
+{"stretch": "iv-3", "from": "hours_out of test_heron, with the live rates on it, in words with the unit", "source": "(out:test_heron - flats:test_heron) / 24", "as": "days"}
+{"stretch": "iv-3", "from": "hours_out of ward_case, with the live rates on it, in words with the unit", "source": "(out:ward_case - flats:ward_case) / 24", "as": "days"}
+{"stretch": "iv-3", "from": "hours_out of water_strip, with the live rates on it, in words with the unit", "source": "(out:water_strip - flats:water_strip) / 24", "as": "days"}
+{"stretch": "iv-3", "from": "hours_out of water_walk, with the live rates on it, in words with the unit", "source": "(out:water_walk - flats:water_walk) / 24", "as": "days"}
+{"stretch": "iv-3", "from": "lawrence_hand, the fingers lost to the nights outside", "source": "game:fingers_lost"}
+{"stretch": "iv-3", "from": "nights he would be out there at the share that is set", "source": "game:nights_out_share"}
+{"stretch": "iv-3", "from": "r_break_paper, the bundles that burn", "source": "rate:iv-3/r_break_paper"}
+{"stretch": "iv-3", "from": "r_clerk_denis, the time it costs Denis", "source": "abs(rate:iv-3/r_clerk_denis) / 24"}
+{"stretch": "iv-3", "from": "r_clerk_hand, the nights after which he loses the use of the hand", "source": "rate:iv-3/r_clerk_hand"}
+{"stretch": "iv-3", "from": "r_entry_share, as a part of the day", "source": "rate:iv-3/r_entry_share"}
+{"stretch": "iv-3", "from": "r_route_long", "source": "rate:iv-3/r_route_long"}
+{"stretch": "iv-3", "from": "r_route_short", "source": "rate:iv-3/r_route_short"}
+{"stretch": "iv-3", "from": "r_stream_chores", "source": "abs(rate:iv-3/r_stream_chores)"}
+{"stretch": "iv-3", "from": "r_trip, or r_worst_day there and back while it holds, in words with the unit, shown whether or not the player would cross now", "source": [{"when": "season=drift & seen:drift_in & cause_worst", "source": "rate:iv-6/r_worst_day * 2"}, {"when": "always", "source": "rate:iv-2/r_trip"}], "as": "days"}
+{"stretch": "iv-3", "from": "r_water_bowl, the meals a day for each clerk", "source": "abs(rate:iv-3/r_water_bowl)"}
+{"stretch": "iv-3", "from": "r_water_led, what goes on the bar of whoever leads one out", "source": "rate:iv-3/r_water_led"}
+{"stretch": "iv-3", "from": "r_water_mind, the hours a day of minding for each clerk", "source": "abs(rate:iv-3/r_water_mind)"}
+{"stretch": "iv-3", "from": "registry_read's work", "source": "work:registry_read / 24"}
+{"stretch": "iv-3", "from": "registry_read's work, halved by r_reader_half", "source": "work:registry_read * rate:iv-3/r_reader_half / 24"}
+{"stretch": "iv-3", "from": "registry_read's work, with r_reader_half and the crossing", "source": "game:card_days_share"}
+{"stretch": "iv-3", "from": "the card's work for Kate's crew", "source": "game:card_days_kate"}
+{"stretch": "iv-3", "from": "the sheets he had finished when the stone was cracked", "source": "game:sheets_finished"}
+{"stretch": "iv-3", "from": "the slots of water_strip", "source": "slots:water_strip"}
+{"stretch": "iv-3", "from": "the stages of lift_long", "source": "stages:lift_long"}
+{"stretch": "iv-3", "from": "the stages of lift_short", "source": "stages:lift_short"}
+{"stretch": "iv-3", "from": "water_strip's loads, all kinds together", "source": "pays:water_strip_last.silver + pays:water_strip_last.old_paper + pays:water_strip_last.iron"}
+{"stretch": "iv-3", "from": "when the answer would reach the player, by where they are", "source": "game:answer_arrives"}
+{"stretch": "iv-3", "from": "work and crossing of break_boy as one sum", "source": "out:break_boy / 24"}
+{"stretch": "iv-3", "from": "work and crossing of break_ewer as one sum", "source": "out:break_ewer / 24"}
+{"stretch": "iv-3", "from": "work and crossing of break_fish as one sum", "source": "out:break_fish / 24"}
+{"stretch": "iv-3", "from": "work and crossing of test_boy as one sum", "source": "out:test_boy / 24"}
+{"stretch": "iv-3", "from": "work and crossing of test_ewer as one sum", "source": "out:test_ewer / 24"}
+{"stretch": "iv-3", "from": "work and crossing of test_fish as one sum", "source": "out:test_fish / 24"}
+{"stretch": "iv-3", "from": "work and crossing of test_heron as one sum", "source": "out:test_heron / 24"}
+{"stretch": "iv-3", "from": "work and crossing of water_strip as one sum", "source": "out:water_strip / 24"}
+{"stretch": "iv-3", "from": "work and crossing of water_walk as one sum", "source": "out:water_walk / 24"}
+{"stretch": "iv-3", "from": "work_hh of press_mason", "source": "work:press_mason"}
+{"stretch": "iv-3", "from": "work_hh of press_ward", "source": "work:press_ward"}
+{"stretch": "iv-3", "from": "work_hh of press_water", "source": "work:press_water"}
+{"stretch": "iv-4", "from": "cost:o_alice_letter.send.hand_hours", "source": "cost:o_alice_letter.send.hand_hours"}
+{"stretch": "iv-4", "from": "cost:o_his_hands.hands.percent_of_your_day", "source": "cost:o_his_hands.hands.percent_of_your_day / 100", "as": "fraction"}
+{"stretch": "iv-4", "from": "cost:o_his_hands.warm.percent_of_your_day", "source": "cost:o_his_hands.warm.percent_of_your_day / 100", "as": "fraction"}
+{"stretch": "iv-4", "from": "cost:o_sit_up.sit.hours_of_your_work", "source": "cost:o_sit_up.sit.hours_of_your_work"}
+{"stretch": "iv-4", "from": "crossing of lens_closet, with every live rate on the crossing, in words with the unit", "source": "flats:lens_closet / 24", "as": "days"}
+{"stretch": "iv-4", "from": "crossing of lens_grind, with every live rate on the crossing, in words with the unit", "source": "flats:lens_grind / 24", "as": "days"}
+{"stretch": "iv-4", "from": "crossing of lens_loft, with every live rate on the crossing, in words with the unit", "source": "flats:lens_loft / 24", "as": "days"}
+{"stretch": "iv-4", "from": "crossing of lens_proving, with every live rate on the crossing, in words with the unit", "source": "flats:lens_proving / 24", "as": "days"}
+{"stretch": "iv-4", "from": "crossing of lens_store, with every live rate on the crossing, in words with the unit", "source": "flats:lens_store / 24", "as": "days"}
+{"stretch": "iv-4", "from": "crossing of lens_strip, with every live rate on the crossing, in words with the unit", "source": "flats:lens_strip / 24", "as": "days"}
+{"stretch": "iv-4", "from": "days left at the share that is set", "source": "game:share_days_left"}
+{"stretch": "iv-4", "from": "days since Denis went over to hang the gatehouse door", "source": "game:days_denis_gate"}
+{"stretch": "iv-4", "from": "days the last Still took", "source": "game:days_last_still"}
+{"stretch": "iv-4", "from": "hours_out and crossing of lens_closet as one sum, with every live rate on both, in words with the unit", "source": "out:lens_closet / 24", "as": "days"}
+{"stretch": "iv-4", "from": "hours_out and crossing of lens_grind as one sum, with every live rate on both, in words with the unit", "source": "out:lens_grind / 24", "as": "days"}
+{"stretch": "iv-4", "from": "hours_out and crossing of lens_loft as one sum, with every live rate on both, in words with the unit", "source": "out:lens_loft / 24", "as": "days"}
+{"stretch": "iv-4", "from": "hours_out and crossing of lens_proving as one sum, with every live rate on both, in words with the unit", "source": "out:lens_proving / 24", "as": "days"}
+{"stretch": "iv-4", "from": "hours_out and crossing of lens_store as one sum, with every live rate on both, in words with the unit", "source": "out:lens_store / 24", "as": "days"}
+{"stretch": "iv-4", "from": "hours_out of lens_closet, with the live rates on it, in words with the unit", "source": "(out:lens_closet - flats:lens_closet) / 24", "as": "days"}
+{"stretch": "iv-4", "from": "hours_out of lens_grind, with the live rates on it, in words with the unit", "source": "(out:lens_grind - flats:lens_grind) / 24", "as": "days"}
+{"stretch": "iv-4", "from": "hours_out of lens_loft, with the live rates on it, in words with the unit", "source": "(out:lens_loft - flats:lens_loft) / 24", "as": "days"}
+{"stretch": "iv-4", "from": "hours_out of lens_proving, with the live rates on it, in words with the unit", "source": "(out:lens_proving - flats:lens_proving) / 24", "as": "days"}
+{"stretch": "iv-4", "from": "hours_out of lens_store, with the live rates on it, in words with the unit", "source": "(out:lens_store - flats:lens_store) / 24", "as": "days"}
+{"stretch": "iv-4", "from": "hours_out of lens_strip, with the live rates on it, in words with the unit", "source": "(out:lens_strip - flats:lens_strip) / 24", "as": "days"}
+{"stretch": "iv-4", "from": "input:line_poles.iron", "source": "input:line_poles.iron"}
+{"stretch": "iv-4", "from": "lamps in the town, less one", "source": "game:lamps_town - 1"}
+{"stretch": "iv-4", "from": "pairs of boots by the fire", "source": "game:boots_by_fire"}
+{"stretch": "iv-4", "from": "r_chest_hours", "source": "rate:iv-4/r_chest_hours"}
+{"stretch": "iv-4", "from": "r_down_escort", "source": "rate:iv-4/r_down_escort"}
+{"stretch": "iv-4", "from": "r_down_ore, as what is added", "source": "rate:iv-4/r_down_ore - 1"}
+{"stretch": "iv-4", "from": "r_hearth_wood", "source": "rate:iv-4/r_hearth_wood"}
+{"stretch": "iv-4", "from": "r_keeper_hands", "source": "rate:iv-4/r_keeper_hands"}
+{"stretch": "iv-4", "from": "r_keeper_heat, as a share of the forge's heat", "source": "abs(rate:iv-4/r_keeper_heat)"}
+{"stretch": "iv-4", "from": "r_keeper_stone", "source": "rate:iv-4/r_keeper_stone"}
+{"stretch": "iv-4", "from": "r_keeper_unmake_lens", "source": "rate:iv-4/r_keeper_unmake_lens"}
+{"stretch": "iv-4", "from": "r_keeper_watch_beside", "source": "abs(rate:iv-4/r_keeper_watch_beside)"}
+{"stretch": "iv-4", "from": "r_keeper_watch_two", "source": "rate:iv-4/r_keeper_watch_two"}
+{"stretch": "iv-4", "from": "r_keepers_n", "source": "rate:iv-4/r_keepers_n"}
+{"stretch": "iv-4", "from": "r_keepers_n less keepers_lost", "source": "rate:iv-4/r_keepers_n - keepers_lost"}
+{"stretch": "iv-4", "from": "r_lens_blanks, less two for each day since lens_opens", "source": "max(0, rate:iv-4/r_lens_blanks - 2 * days:lens_opens)"}
+{"stretch": "iv-4", "from": "r_lens_days_break", "source": "rate:iv-4/r_lens_days_break"}
+{"stretch": "iv-4", "from": "r_lens_days_carry, for the crates still there", "source": "rate:iv-4/r_lens_days_carry"}
+{"stretch": "iv-4", "from": "r_lens_days_search", "source": "rate:iv-4/r_lens_days_search"}
+{"stretch": "iv-4", "from": "r_lens_days_unpick", "source": "rate:iv-4/r_lens_days_unpick"}
+{"stretch": "iv-4", "from": "r_lens_vincent", "source": "abs(rate:iv-4/r_lens_vincent) / 24", "as": "noun"}
+{"stretch": "iv-4", "from": "r_letter_space", "source": "abs(rate:iv-4/r_letter_space)"}
+{"stretch": "iv-4", "from": "r_line_escort", "source": "rate:iv-4/r_line_escort"}
+{"stretch": "iv-4", "from": "r_line_escort_drift", "source": "rate:iv-4/r_line_escort_drift"}
+{"stretch": "iv-4", "from": "r_line_lamps", "source": "rate:iv-4/r_line_lamps"}
+{"stretch": "iv-4", "from": "r_line_lamps_still", "source": "rate:iv-4/r_line_lamps_still"}
+{"stretch": "iv-4", "from": "r_line_loads", "source": "rate:iv-4/r_line_loads"}
+{"stretch": "iv-4", "from": "r_line_season", "source": "rate:iv-4/r_line_season"}
+{"stretch": "iv-4", "from": "r_line_turns", "source": "rate:iv-4/r_line_turns"}
+{"stretch": "iv-4", "from": "r_line_turns_both", "source": "rate:iv-4/r_line_turns_both"}
+{"stretch": "iv-4", "from": "r_mark_room", "source": "rate:iv-1/r_mark_room"}
+{"stretch": "iv-4", "from": "r_mine_escort", "source": "rate:iv-4/r_mine_escort"}
+{"stretch": "iv-4", "from": "r_mouth_alone", "source": "rate:iv-2/r_mouth_alone", "as": "times"}
+{"stretch": "iv-4", "from": "r_pour_six", "source": "rate:iv-4/r_pour_six", "as": "roughly"}
+{"stretch": "iv-4", "from": "r_pour_whole", "source": "rate:iv-4/r_pour_whole"}
+{"stretch": "iv-4", "from": "r_still_sign", "source": "rate:iv-4/r_still_sign"}
+{"stretch": "iv-4", "from": "r_teller_bridget", "source": "rate:iii-8/r_teller_bridget"}
+{"stretch": "iv-4", "from": "r_teller_bridget times r_teller_nobook", "source": "rate:iii-8/r_teller_bridget * rate:iii-8/r_teller_nobook"}
+{"stretch": "iv-4", "from": "r_teller_ivo", "source": "rate:iii-8/r_teller_ivo"}
+{"stretch": "iv-4", "from": "r_teller_ivo times r_teller_nobook", "source": "rate:iii-8/r_teller_ivo * rate:iii-8/r_teller_nobook"}
+{"stretch": "iv-4", "from": "r_teller_ivo_cost", "source": "abs(rate:iii-8/r_teller_ivo_cost)"}
+{"stretch": "iv-4", "from": "r_teller_kate", "source": "rate:iii-8/r_teller_kate"}
+{"stretch": "iv-4", "from": "r_teller_kate times r_teller_nobook", "source": "rate:iii-8/r_teller_kate * rate:iii-8/r_teller_nobook"}
+{"stretch": "iv-4", "from": "r_teller_kate_cost", "source": "abs(rate:iii-8/r_teller_kate_cost)"}
+{"stretch": "iv-4", "from": "r_teller_runs", "source": "abs(rate:iii-8/r_teller_runs)"}
+{"stretch": "iv-4", "from": "r_watch_davy", "source": "rate:iv-4/r_watch_davy", "as": "fraction"}
+{"stretch": "iv-4", "from": "r_watch_giles", "source": "abs(rate:iv-4/r_watch_giles)"}
+{"stretch": "iv-4", "from": "r_watch_giles_home", "source": "abs(rate:iv-4/r_watch_giles_home)"}
+{"stretch": "iv-4", "from": "r_watch_hands", "source": "rate:iv-4/r_watch_hands"}
+{"stretch": "iv-4", "from": "sixteen less lenses", "source": "16 - lenses"}
+{"stretch": "iv-4", "from": "the blanks the clerks finish in a day", "source": "2"}
+{"stretch": "iv-4", "from": "the loads that lens_strip pays", "source": "pays:lens_strip.silver + pays:lens_strip.old_paper + pays:lens_strip.iron"}
+{"stretch": "iv-4", "from": "the slots of lens_strip", "source": "slots:lens_strip"}
+{"stretch": "iv-4", "from": "the slots of lens_walk", "source": "slots:lens_walk"}
+{"stretch": "iv-4", "from": "the stages of lens_lift", "source": "stages:lens_lift"}
+{"stretch": "iv-4", "from": "when the answer would reach the player, by where they are", "source": "game:answer_arrives"}
+{"stretch": "iv-4", "from": "work and crossing of lens_closet as one sum", "source": "out:lens_closet / 24"}
+{"stretch": "iv-4", "from": "work and crossing of lens_grind as one sum", "source": "out:lens_grind / 24"}
+{"stretch": "iv-4", "from": "work and crossing of lens_loft as one sum", "source": "out:lens_loft / 24"}
+{"stretch": "iv-4", "from": "work and crossing of lens_proving as one sum", "source": "out:lens_proving / 24"}
+{"stretch": "iv-4", "from": "work and crossing of lens_store as one sum", "source": "out:lens_store / 24"}
+{"stretch": "iv-4", "from": "work and crossing of lens_strip as one sum", "source": "out:lens_strip / 24"}
+{"stretch": "iv-4", "from": "work of lens_closet, with no crossing", "source": "work:lens_closet / 24"}
+{"stretch": "iv-4", "from": "work of lens_grind, with no crossing", "source": "work:lens_grind / 24"}
+{"stretch": "iv-4", "from": "work of lens_loft, with no crossing", "source": "work:lens_loft / 24"}
+{"stretch": "iv-4", "from": "work of lens_proving, with no crossing", "source": "work:lens_proving / 24"}
+{"stretch": "iv-4", "from": "work of lens_store, with no crossing", "source": "work:lens_store / 24"}
+{"stretch": "iv-4", "from": "work_hh of line_poles", "source": "work:line_poles"}
+{"stretch": "iv-4", "from": "work_hh of press_builder", "source": "work:press_builder"}
+{"stretch": "iv-4", "from": "work_hh of press_order", "source": "work:press_order"}
+{"stretch": "iv-4", "from": "work_hh of press_seal", "source": "work:press_seal"}
+{"stretch": "iv-4", "from": "work_hh of press_seal, times r_break_lens", "source": "work:press_seal * rate:iv-3/r_break_lens"}
+{"stretch": "iv-4", "from": "work_hh of watson_name, in days of one person", "source": "work:watson_name / 24"}
+{"stretch": "iv-5", "from": "beside_is", "source": "game:beside_name"}
+{"stretch": "iv-5", "from": "bowls on the table tonight", "source": "game:bowls_tonight"}
+{"stretch": "iv-5", "from": "cost:o_birth_lamp.both.lamp_nights", "source": "cost:o_birth_lamp.both.lamp_nights"}
+{"stretch": "iv-5", "from": "cost:o_birth_lamp.both.nights_of_wood", "source": "cost:o_birth_lamp.both.nights_of_wood"}
+{"stretch": "iv-5", "from": "cost:o_birth_lamp.fire.nights_of_wood", "source": "cost:o_birth_lamp.fire.nights_of_wood"}
+{"stretch": "iv-5", "from": "cost:o_birth_lamp.lamp.lamp_nights", "source": "cost:o_birth_lamp.lamp.lamp_nights"}
+{"stretch": "iv-5", "from": "cost:o_record.book.scribes_days", "source": "cost:o_record.book.scribes_days"}
+{"stretch": "iv-5", "from": "cost:o_record.box.scribes_days", "source": "cost:o_record.box.scribes_days"}
+{"stretch": "iv-5", "from": "cost:o_record.shelf.scribes_days", "source": "cost:o_record.shelf.scribes_days"}
+{"stretch": "iv-5", "from": "crossing of row_cellar, with every live rate on the crossing, in words with the unit", "source": "flats:row_cellar / 24", "as": "days"}
+{"stretch": "iv-5", "from": "crossing of row_loft, with every live rate on the crossing, in words with the unit", "source": "flats:row_loft / 24", "as": "days"}
+{"stretch": "iv-5", "from": "crossing of row_sealing, with every live rate on the crossing, in words with the unit", "source": "flats:row_sealing / 24", "as": "days"}
+{"stretch": "iv-5", "from": "crossing of row_strip, with every live rate on the crossing, in words with the unit", "source": "flats:row_strip / 24", "as": "days"}
+{"stretch": "iv-5", "from": "crossing of row_tally, with every live rate on the crossing, in words with the unit", "source": "flats:row_tally / 24", "as": "days"}
+{"stretch": "iv-5", "from": "days from the end of lying_in to the end of light_work", "source": "game:days_light_work_left - game:days_lying_in_left"}
+{"stretch": "iv-5", "from": "days left at the share that is set", "source": "game:share_days_left"}
+{"stretch": "iv-5", "from": "days left of light_work", "source": "game:days_light_work_left"}
+{"stretch": "iv-5", "from": "days left of lying_in", "source": "game:days_lying_in_left"}
+{"stretch": "iv-5", "from": "hours_out and crossing of row_cellar as one sum, with every live rate on both, in words with the unit", "source": "out:row_cellar / 24", "as": "days"}
+{"stretch": "iv-5", "from": "hours_out and crossing of row_loft as one sum, with every live rate on both, in words with the unit", "source": "out:row_loft / 24", "as": "days"}
+{"stretch": "iv-5", "from": "hours_out and crossing of row_sealing as one sum, with every live rate on both, in words with the unit", "source": "out:row_sealing / 24", "as": "days"}
+{"stretch": "iv-5", "from": "hours_out and crossing of row_strip as one sum", "source": "out:row_strip / 24", "as": "days"}
+{"stretch": "iv-5", "from": "hours_out and crossing of row_tally as one sum, with every live rate on both, in words with the unit", "source": "out:row_tally / 24", "as": "days"}
+{"stretch": "iv-5", "from": "hours_out of row_cellar, with the live rates on it, in words with the unit", "source": "(out:row_cellar - flats:row_cellar) / 24", "as": "days"}
+{"stretch": "iv-5", "from": "hours_out of row_loft, with the live rates on it, in words with the unit", "source": "(out:row_loft - flats:row_loft) / 24", "as": "days"}
+{"stretch": "iv-5", "from": "hours_out of row_sealing, with the live rates on it, in words with the unit", "source": "(out:row_sealing - flats:row_sealing) / 24", "as": "days"}
+{"stretch": "iv-5", "from": "hours_out of row_strip, with the live rates on it, in words with the unit", "source": "(out:row_strip - flats:row_strip) / 24", "as": "days"}
+{"stretch": "iv-5", "from": "hours_out of row_tally, with the live rates on it, in words with the unit", "source": "(out:row_tally - flats:row_tally) / 24", "as": "days"}
+{"stretch": "iv-5", "from": "nights of charcoal at the watch", "source": "store:charcoal / game:watch_sacks_night"}
+{"stretch": "iv-5", "from": "nights of charcoal in the town's woodshed", "source": "game:woodshed_nights"}
+{"stretch": "iv-5", "from": "nights the causeway and the walks would have burned the jars that were lost, at r_old_oil_burn, or at r_old_oil_burn_clear once the Still is over", "source": "game:jars_burned_nights"}
+{"stretch": "iv-5", "from": "nights the jars last, at r_old_oil_burn, or at r_old_oil_burn_clear out of the Still, with the word night or nights", "source": [{"when": "season=still", "source": "down(game:old_oil / rate:iv-5/r_old_oil_burn)"}, {"when": "always", "source": "down(game:old_oil / rate:iv-5/r_old_oil_burn_clear)"}], "as": "noun:night"}
+{"stretch": "iv-5", "from": "nights the store lasts with every face open", "source": "game:store_nights"}
+{"stretch": "iv-5", "from": "nights the store lasts with old oil burning, with the word night or nights", "source": "game:store_nights_old_oil", "as": "noun:night"}
+{"stretch": "iv-5", "from": "nights the store lasts with one face shut at night", "source": "game:store_nights_one_face"}
+{"stretch": "iv-5", "from": "nights the store lasts without old oil, with the word night or nights", "source": "game:store_nights_no_old_oil", "as": "noun:night"}
+{"stretch": "iv-5", "from": "r_birth_dark", "source": "rate:iv-5/r_birth_dark"}
+{"stretch": "iv-5", "from": "r_birth_odds_both", "source": "rate:iv-5/r_birth_odds_both"}
+{"stretch": "iv-5", "from": "r_birth_odds_one", "source": "rate:iv-5/r_birth_odds_one"}
+{"stretch": "iv-5", "from": "r_face_shift", "source": "abs(rate:iv-5/r_face_shift)"}
+{"stretch": "iv-5", "from": "r_jar", "source": "rate:iv-5/r_jar"}
+{"stretch": "iv-5", "from": "r_keeper_unmake_row", "source": "rate:iv-5/r_keeper_unmake_row"}
+{"stretch": "iv-5", "from": "r_lying_in", "source": "rate:iv-5/r_lying_in"}
+{"stretch": "iv-5", "from": "r_lying_in + r_lying_in_hard", "source": "rate:iv-5/r_lying_in + rate:iv-5/r_lying_in_hard"}
+{"stretch": "iv-5", "from": "r_marian_cart", "source": "rate:iv-5/r_marian_cart"}
+{"stretch": "iv-5", "from": "r_marian_free", "source": "rate:iv-5/r_marian_free"}
+{"stretch": "iv-5", "from": "r_marian_price", "source": "rate:iv-5/r_marian_price"}
+{"stretch": "iv-5", "from": "r_marian_sells", "source": "rate:iv-5/r_marian_sells"}
+{"stretch": "iv-5", "from": "r_marian_sold", "source": "rate:iv-5/r_marian_sold"}
+{"stretch": "iv-5", "from": "r_mark_room", "source": "rate:iv-1/r_mark_room"}
+{"stretch": "iv-5", "from": "r_mouth_alone", "source": "rate:iv-2/r_mouth_alone", "as": "times"}
+{"stretch": "iv-5", "from": "r_oil_out_city", "source": "rate:iv-5/r_oil_out_city"}
+{"stretch": "iv-5", "from": "r_row_cellar", "source": "rate:iv-5/r_row_cellar"}
+{"stretch": "iv-5", "from": "r_row_days_both, for the dry jars still there", "source": "rate:iv-5/r_row_days_both"}
+{"stretch": "iv-5", "from": "r_row_days_break", "source": "rate:iv-5/r_row_days_break"}
+{"stretch": "iv-5", "from": "r_row_days_leave, for the jars still there", "source": "rate:iv-5/r_row_days_leave"}
+{"stretch": "iv-5", "from": "r_row_days_search", "source": "rate:iv-5/r_row_days_search"}
+{"stretch": "iv-5", "from": "r_row_days_unpick", "source": "rate:iv-5/r_row_days_unpick"}
+{"stretch": "iv-5", "from": "r_row_jars", "source": "rate:iv-5/r_row_jars"}
+{"stretch": "iv-5", "from": "r_row_jars less jars", "source": "rate:iv-5/r_row_jars - jars"}
+{"stretch": "iv-5", "from": "r_spirit_bowls", "source": "rate:iii-8/r_spirit_bowls"}
+{"stretch": "iv-5", "from": "r_still_lamps", "source": "rate:iv-4/r_still_lamps - 1", "as": "fraction"}
+{"stretch": "iv-5", "from": "r_told_bridget", "source": "abs(rate:iv-5/r_told_bridget)"}
+{"stretch": "iv-5", "from": "r_told_ivo", "source": "abs(rate:iv-5/r_told_ivo)"}
+{"stretch": "iv-5", "from": "r_told_kate", "source": "abs(rate:iv-5/r_told_kate)"}
+{"stretch": "iv-5", "from": "r_told_sorrel", "source": "abs(rate:iv-5/r_told_sorrel)"}
+{"stretch": "iv-5", "from": "r_watch_sacks_still", "source": "rate:iv-5/r_watch_sacks_still"}
+{"stretch": "iv-5", "from": "r_watch_sacks_still less Marian's", "source": "rate:iv-5/r_watch_sacks_still - 2"}
+{"stretch": "iv-5", "from": "taken_is", "source": "game:taken_name"}
+{"stretch": "iv-5", "from": "the loads that row_strip pays", "source": "pays:row_strip.silver + pays:row_strip.iron"}
+{"stretch": "iv-5", "from": "the old oil left, in lamp-nights, over r_jar, rounded up", "source": "up(game:old_oil / rate:iv-5/r_jar)", "as": "words"}
+{"stretch": "iv-5", "from": "the season card's count", "source": "game:season_card_count"}
+{"stretch": "iv-5", "from": "the slots of row_strip", "source": "slots:row_strip"}
+{"stretch": "iv-5", "from": "the slots of row_walk", "source": "slots:row_walk"}
+{"stretch": "iv-5", "from": "the stages of row_lift", "source": "stages:row_lift"}
+{"stretch": "iv-5", "from": "told_lost", "source": "told_lost"}
+{"stretch": "iv-5", "from": "when the answer would reach the player, by where they are", "source": "game:answer_arrives"}
+{"stretch": "iv-5", "from": "work and crossing of row_cellar as one sum", "source": "out:row_cellar / 24"}
+{"stretch": "iv-5", "from": "work and crossing of row_loft as one sum", "source": "out:row_loft / 24"}
+{"stretch": "iv-5", "from": "work and crossing of row_sealing as one sum", "source": "out:row_sealing / 24"}
+{"stretch": "iv-5", "from": "work and crossing of row_tally as one sum", "source": "out:row_tally / 24"}
+{"stretch": "iv-5", "from": "work of row_cellar, with no crossing", "source": "work:row_cellar / 24"}
+{"stretch": "iv-5", "from": "work of row_loft, with no crossing", "source": "work:row_loft / 24"}
+{"stretch": "iv-5", "from": "work of row_sealing, with no crossing", "source": "work:row_sealing / 24"}
+{"stretch": "iv-5", "from": "work of row_tally, with no crossing", "source": "work:row_tally / 24"}
+{"stretch": "iv-5", "from": "work_hh of press_keys", "source": "work:press_keys"}
+{"stretch": "iv-5", "from": "work_hh of press_plan", "source": "work:press_plan"}
+{"stretch": "iv-5", "from": "work_hh of press_tide", "source": "work:press_tide"}
+{"stretch": "iv-5", "from": "work_hh of row_case, in days", "source": "work:row_case / 24"}
+{"stretch": "iv-6", "from": "crossing of ash_walk, with every live rate on the crossing, in words with the unit", "source": "flats:ash_walk / 24", "as": "days"}
+{"stretch": "iv-6", "from": "crossing of deep_clerks, with every live rate on the crossing, in words with the unit", "source": "flats:deep_clerks / 24", "as": "days"}
+{"stretch": "iv-6", "from": "crossing of deep_strip, with every live rate on the crossing, in words with the unit", "source": "flats:deep_strip / 24", "as": "days"}
+{"stretch": "iv-6", "from": "crossing of oldest_desk, with every live rate on the crossing, in words with the unit", "source": "flats:oldest_desk / 24", "as": "days"}
+{"stretch": "iv-6", "from": "crossing of oldest_hall, with every live rate on the crossing, in words with the unit", "source": "flats:oldest_hall / 24", "as": "days"}
+{"stretch": "iv-6", "from": "crossing of oldest_orders, with every live rate on the crossing, in words with the unit", "source": "flats:oldest_orders / 24", "as": "days"}
+{"stretch": "iv-6", "from": "crossing of oldest_seals, with every live rate on the crossing, in words with the unit", "source": "flats:oldest_seals / 24", "as": "days"}
+{"stretch": "iv-6", "from": "crossing of oldest_strong, with every live rate on the crossing, in words with the unit", "source": "flats:oldest_strong / 24", "as": "days"}
+{"stretch": "iv-6", "from": "crossing of water_burning, with every live rate on the crossing, in words with the unit", "source": "flats:water_burning / 24", "as": "days"}
+{"stretch": "iv-6", "from": "crossing of water_strip_last, with every live rate on the crossing, in words with the unit", "source": "flats:water_strip_last / 24", "as": "days"}
+{"stretch": "iv-6", "from": "damp_wood of water_burning, in carts of 96", "source": "input:water_burning.damp_wood / 96", "as": "noun"}
+{"stretch": "iv-6", "from": "days of r_pupil_time", "source": "4"}
+{"stretch": "iv-6", "from": "hours_out and crossing of oldest_desk as one sum, with every live rate on both, in words with the unit", "source": "out:oldest_desk / 24", "as": "days"}
+{"stretch": "iv-6", "from": "hours_out and crossing of oldest_hall as one sum, with every live rate on both, in words with the unit", "source": "out:oldest_hall / 24", "as": "days"}
+{"stretch": "iv-6", "from": "hours_out and crossing of oldest_orders as one sum, with every live rate on both, in words with the unit", "source": "out:oldest_orders / 24", "as": "days"}
+{"stretch": "iv-6", "from": "hours_out and crossing of oldest_seals as one sum, with every live rate on both, in words with the unit", "source": "out:oldest_seals / 24", "as": "days"}
+{"stretch": "iv-6", "from": "hours_out and crossing of oldest_strong as one sum, with every live rate on both, in words with the unit", "source": "out:oldest_strong / 24", "as": "days"}
+{"stretch": "iv-6", "from": "hours_out of ash_walk, with the live rates on it, in words with the unit", "source": "(out:ash_walk - flats:ash_walk) / 24", "as": "days"}
+{"stretch": "iv-6", "from": "hours_out of deep_clerks, with the live rates on it, in words with the unit", "source": "(out:deep_clerks - flats:deep_clerks) / 24", "as": "days"}
+{"stretch": "iv-6", "from": "hours_out of deep_strip, with the live rates on it, in words with the unit", "source": "(out:deep_strip - flats:deep_strip) / 24", "as": "days"}
+{"stretch": "iv-6", "from": "hours_out of oldest_desk, with the live rates on it, in words with the unit", "source": "(out:oldest_desk - flats:oldest_desk) / 24", "as": "days"}
+{"stretch": "iv-6", "from": "hours_out of oldest_hall, with the live rates on it, in words with the unit", "source": "(out:oldest_hall - flats:oldest_hall) / 24", "as": "days"}
+{"stretch": "iv-6", "from": "hours_out of oldest_orders, with the live rates on it, in words with the unit", "source": "(out:oldest_orders - flats:oldest_orders) / 24", "as": "days"}
+{"stretch": "iv-6", "from": "hours_out of oldest_seals, with the live rates on it, in words with the unit", "source": "(out:oldest_seals - flats:oldest_seals) / 24", "as": "days"}
+{"stretch": "iv-6", "from": "hours_out of oldest_strong, with the live rates on it, in words with the unit", "source": "(out:oldest_strong - flats:oldest_strong) / 24", "as": "days"}
+{"stretch": "iv-6", "from": "hours_out of water_burning, with the live rates on it, in words with the unit", "source": "(out:water_burning - flats:water_burning) / 24", "as": "days"}
+{"stretch": "iv-6", "from": "hours_out of water_strip_last, with the live rates on it, in words with the unit", "source": "(out:water_strip_last - flats:water_strip_last) / 24", "as": "days"}
+{"stretch": "iv-6", "from": "iii-8 r_bundles_rot times the bundles in one brush section (input:section.bundles), rounded up", "source": "up(rate:iii-8/r_bundles_rot * input:section.bundles@lay_way=fascines)", "as": "words"}
+{"stretch": "iv-6", "from": "names found for the water office's clerks who are still there", "source": "game:clerk_names_left"}
+{"stretch": "iv-6", "from": "pays of water_strip_last", "source": "pays:water_strip_last.silver + pays:water_strip_last.old_paper + pays:water_strip_last.iron"}
+{"stretch": "iv-6", "from": "r_arcana_sharper", "source": "rate:iv-2/r_arcana_sharper", "as": "times"}
+{"stretch": "iv-6", "from": "r_ash_again_cord", "source": "abs(rate:iv-6/r_ash_again_cord)"}
+{"stretch": "iv-6", "from": "r_ash_again_stone", "source": "abs(rate:iv-6/r_ash_again_stone)"}
+{"stretch": "iv-6", "from": "r_ash_keep_cord", "source": "abs(rate:iv-6/r_ash_keep_cord)"}
+{"stretch": "iv-6", "from": "r_ash_keep_days", "source": "abs(rate:iv-6/r_ash_keep_days)", "as": "article"}
+{"stretch": "iv-6", "from": "r_ash_keep_stone", "source": "abs(rate:iv-6/r_ash_keep_stone)"}
+{"stretch": "iv-6", "from": "r_ash_round", "source": "rate:iv-6/r_ash_round", "as": "article"}
+{"stretch": "iv-6", "from": "r_clerks_bowl", "source": "abs(rate:iv-2/r_clerks_bowl)"}
+{"stretch": "iv-6", "from": "r_clerks_mind", "source": "abs(rate:iv-2/r_clerks_mind)", "as": "roughly"}
+{"stretch": "iv-6", "from": "r_cold_burn_wood, in carts of 96", "source": "abs(rate:iv-6/r_cold_burn_wood) / 96", "as": "noun"}
+{"stretch": "iv-6", "from": "r_deep_reach", "source": "rate:iv-6/r_deep_reach"}
+{"stretch": "iv-6", "from": "r_fresh_down", "source": "rate:iv-6/r_fresh_down"}
+{"stretch": "iv-6", "from": "r_fresh_turn", "source": "abs(rate:iv-6/r_fresh_turn)"}
+{"stretch": "iv-6", "from": "r_keeper_unmake_deep", "source": "rate:iv-6/r_keeper_unmake_deep"}
+{"stretch": "iv-6", "from": "r_mark_room", "source": "rate:iv-1/r_mark_room"}
+{"stretch": "iv-6", "from": "r_mouth_alone", "source": "rate:iv-2/r_mouth_alone", "as": "times"}
+{"stretch": "iv-6", "from": "r_nest_big", "source": "rate:iv-6/r_nest_big"}
+{"stretch": "iv-6", "from": "r_nest_cut", "source": "rate:iv-6/r_nest_cut"}
+{"stretch": "iv-6", "from": "r_nest_door", "source": "rate:iv-6/r_nest_door - 1", "as": "again"}
+{"stretch": "iv-6", "from": "r_nest_smoke", "source": "rate:iv-6/r_nest_smoke"}
+{"stretch": "iv-6", "from": "r_oldest_days_burn", "source": "rate:iv-6/r_oldest_days_burn"}
+{"stretch": "iv-6", "from": "r_oldest_days_burn_there", "source": "rate:iv-6/r_oldest_days_burn_there"}
+{"stretch": "iv-6", "from": "r_oldest_days_shelf", "source": "rate:iv-6/r_oldest_days_shelf", "as": "roughly"}
+{"stretch": "iv-6", "from": "r_oldest_sum_bowls, or the real game's count", "source": "rate:iv-6/r_oldest_sum_bowls"}
+{"stretch": "iv-6", "from": "r_oldest_sum_clerks less deep_in", "source": "rate:iv-6/r_oldest_sum_clerks - deep_in"}
+{"stretch": "iv-6", "from": "r_oldest_sum_scribes, or the real game's count", "source": "game:scribes_free"}
+{"stretch": "iv-6", "from": "r_pupil_metal", "source": "rate:iv-6/r_pupil_metal", "as": "fraction"}
+{"stretch": "iv-6", "from": "r_pupil_time", "source": "rate:iv-6/r_pupil_time", "as": "fraction"}
+{"stretch": "iv-6", "from": "r_shelf_boy_denis", "source": "rate:iv-6/r_shelf_boy_denis"}
+{"stretch": "iv-6", "from": "r_shelf_boy_letters", "source": "abs(rate:iv-6/r_shelf_boy_letters)"}
+{"stretch": "iv-6", "from": "r_water_bowl", "source": "abs(rate:iv-3/r_water_bowl)"}
+{"stretch": "iv-6", "from": "r_water_led", "source": "rate:iv-3/r_water_led"}
+{"stretch": "iv-6", "from": "r_water_mind", "source": "abs(rate:iv-3/r_water_mind)", "as": "roughly"}
+{"stretch": "iv-6", "from": "r_worst_day", "source": "rate:iv-6/r_worst_day", "as": "article"}
+{"stretch": "iv-6", "from": "r_worst_half", "source": "rate:iv-6/r_worst_half", "as": "fraction"}
+{"stretch": "iv-6", "from": "shelves of the ledger", "source": "4"}
+{"stretch": "iv-6", "from": "sunk_n, as a word that opens a sentence", "source": "sunk_n", "as": "capital"}
+{"stretch": "iv-6", "from": "the chandlery's clerks who still walk", "source": "game:chandlery_walkers"}
+{"stretch": "iv-6", "from": "the lens office's clerks who still walk", "source": "game:lens_walkers"}
+{"stretch": "iv-6", "from": "the loads in the deep stacks when nobody had been", "source": "24"}
+{"stretch": "iv-6", "from": "the party that would go on water_burning, with the word person or people", "source": "game:party_water_burning", "as": "noun:person"}
+{"stretch": "iv-6", "from": "the season card's count", "source": "game:season_card_count"}
+{"stretch": "iv-6", "from": "the slots of deep_haul", "source": "slots:deep_haul"}
+{"stretch": "iv-6", "from": "the slots of deep_strip", "source": "slots:deep_strip"}
+{"stretch": "iv-6", "from": "the slots of water_burning", "source": "slots:water_burning"}
+{"stretch": "iv-6", "from": "the slots of water_shut_crew", "source": "slots:water_shut_crew"}
+{"stretch": "iv-6", "from": "the slots of water_strip_last", "source": "slots:water_strip_last"}
+{"stretch": "iv-6", "from": "the slots of worst_load", "source": "slots:worst_load"}
+{"stretch": "iv-6", "from": "thirty-one less water_in", "source": "31 - water_in"}
+{"stretch": "iv-6", "from": "twenty-four less deep_loads", "source": "24 - deep_loads"}
+{"stretch": "iv-6", "from": "when the answer would reach the player, by where they are", "source": "game:answer_arrives"}
+{"stretch": "iv-6", "from": "work and crossing of ash_walk as one sum", "source": "out:ash_walk / 24"}
+{"stretch": "iv-6", "from": "work and crossing of deep_clerks as one sum", "source": "out:deep_clerks / 24"}
+{"stretch": "iv-6", "from": "work and crossing of deep_strip as one sum", "source": "out:deep_strip / 24"}
+{"stretch": "iv-6", "from": "work and crossing of oldest_desk as one sum", "source": "out:oldest_desk / 24"}
+{"stretch": "iv-6", "from": "work and crossing of oldest_hall as one sum", "source": "out:oldest_hall / 24"}
+{"stretch": "iv-6", "from": "work and crossing of oldest_orders as one sum", "source": "out:oldest_orders / 24"}
+{"stretch": "iv-6", "from": "work and crossing of oldest_seals as one sum", "source": "out:oldest_seals / 24"}
+{"stretch": "iv-6", "from": "work and crossing of oldest_strong as one sum", "source": "out:oldest_strong / 24"}
+{"stretch": "iv-6", "from": "work and crossing of water_burning as one sum", "source": "out:water_burning / 24"}
+{"stretch": "iv-6", "from": "work and crossing of water_strip_last as one sum", "source": "out:water_strip_last / 24"}
+{"stretch": "iv-6", "from": "work of oldest_desk, with no crossing", "source": "work:oldest_desk / 24"}
+{"stretch": "iv-6", "from": "work of oldest_hall", "source": "work:oldest_hall / 24"}
+{"stretch": "iv-6", "from": "work of oldest_hall, with no crossing", "source": "work:oldest_hall / 24"}
+{"stretch": "iv-6", "from": "work of oldest_orders, with no crossing", "source": "work:oldest_orders / 24"}
+{"stretch": "iv-6", "from": "work of oldest_seals, with no crossing", "source": "work:oldest_seals / 24"}
+{"stretch": "iv-6", "from": "work of oldest_strong, with no crossing", "source": "work:oldest_strong / 24"}
+{"stretch": "iv-6", "from": "work_hh of copy_boy", "source": "work:copy_boy"}
+{"stretch": "iv-6", "from": "work_hh of copy_ewer", "source": "work:copy_ewer"}
+{"stretch": "iv-6", "from": "work_hh of copy_fish", "source": "work:copy_fish"}
+{"stretch": "iv-6", "from": "work_hh of copy_heron", "source": "work:copy_heron"}
+{"stretch": "iv-6", "from": "work_hh of press_entry", "source": "work:press_entry"}
+{"stretch": "iv-6", "from": "work_hh of press_opened", "source": "work:press_opened"}
+{"stretch": "iv-6", "from": "work_hh of press_seating", "source": "work:press_seating"}
+{"stretch": "iv-7", "from": "Watson's time, path IV-7, new-4-lamp-names", "source": "game:watson_time"}
+{"stretch": "iv-7", "from": "beacon: days of the share over thirty days, with anchors", "source": [{"when": "spacing=third", "source": "4.8 + 0.25 * min(4, ward_stones + min(deep_loads, 6)) + max(0, 4 - ward_stones - min(deep_loads, 6))"}, {"when": "spacing=every", "source": "18.9 + 0.25 * min(12, ward_stones + min(deep_loads, 6)) + max(0, 12 - ward_stones - min(deep_loads, 6))"}, {"when": "always", "source": "7.2 + 0.25 * min(6, ward_stones + min(deep_loads, 6)) + max(0, 6 - ward_stones - min(deep_loads, 6))"}], "as": "days"}
+{"stretch": "iv-7", "from": "beacon: lamp-nights of oil a night at the spacing set", "source": [{"when": "spacing=third", "source": "2.7"}, {"when": "spacing=every", "source": "8"}, {"when": "always", "source": "4"}], "as": "roughly"}
+{"stretch": "iv-7", "from": "beacon: the night the furthest lamps go out from the oil in store", "source": [{"when": "spacing=third", "source": "down(store:lamp_nights / (2.7 + 1))"}, {"when": "spacing=every", "source": "down(store:lamp_nights / (8 + 1))"}, {"when": "always", "source": "down(store:lamp_nights / (4 + 1))"}], "as": "ordinal"}
+{"stretch": "iv-7", "from": "carry: days of the share over thirty days, with anchors", "source": [{"when": "spacing=third", "source": "5 + 0.25 * min(4, ward_stones + min(deep_loads, 6)) + max(0, 4 - ward_stones - min(deep_loads, 6))"}, {"when": "spacing=every", "source": "5 + 0.25 * min(12, ward_stones + min(deep_loads, 6)) + max(0, 12 - ward_stones - min(deep_loads, 6))"}, {"when": "always", "source": "5 + 0.25 * min(6, ward_stones + min(deep_loads, 6)) + max(0, 6 - ward_stones - min(deep_loads, 6))"}], "as": "days"}
+{"stretch": "iv-7", "from": "carry: lamp-nights of oil a night at the spacing set", "source": [{"when": "spacing=third", "source": "4"}, {"when": "spacing=every", "source": "12"}, {"when": "always", "source": "6"}]}
+{"stretch": "iv-7", "from": "carry: the night the furthest lamps go out from the oil in store", "source": [{"when": "spacing=third", "source": "down(store:lamp_nights / (4 + 1))"}, {"when": "spacing=every", "source": "down(store:lamp_nights / (12 + 1))"}, {"when": "always", "source": "down(store:lamp_nights / (6 + 1))"}], "as": "ordinal"}
+{"stretch": "iv-7", "from": "frost_down", "source": "game:frost_down"}
+{"stretch": "iv-7", "from": "gap_2, as the card is set, with edge_is=back", "source": [{"when": "ration=full & spacing=every", "source": "50"}, {"when": "ration=full", "source": "20"}, {"when": "spacing=every", "source": "20"}, {"when": "always", "source": "10"}]}
+{"stretch": "iv-7", "from": "gap_2, as the card is set, with edge_is=on", "source": [{"when": "spacing=third", "source": "20"}, {"when": "spacing=second & ration=half", "source": "20"}, {"when": "always", "source": "50"}]}
+{"stretch": "iv-7", "from": "lamp-nights in the reserve", "source": "game:reserve_lamp_nights"}
+{"stretch": "iv-7", "from": "lamp-nights the road burns a night, by o_cold and spacing", "source": "game:road_burn_night"}
+{"stretch": "iv-7", "from": "lodge: days more each Drift at the spacing set", "source": [{"when": "spacing=third", "source": "0.5"}, {"when": "spacing=every", "source": "1.4"}, {"when": "always", "source": "0.7"}], "as": "days"}
+{"stretch": "iv-7", "from": "lodge: days of the share at the spacing set", "source": [{"when": "spacing=third", "source": "1.3"}, {"when": "spacing=every", "source": "4"}, {"when": "always", "source": "2"}], "as": "days"}
+{"stretch": "iv-7", "from": "lodge: stones at the spacing set", "source": [{"when": "spacing=third", "source": "10"}, {"when": "spacing=every", "source": "78"}, {"when": "always", "source": "21"}]}
+{"stretch": "iv-7", "from": "nights the two furthest lamps burn on 15 lamp-nights, by o_cold", "source": [{"when": "o_cold=carry", "source": "7"}, {"when": "o_cold=beacon", "source": "11"}, {"when": "always", "source": "4"}]}
+{"stretch": "iv-7", "from": "nights the two furthest lamps burn on 30 lamp-nights, by o_cold", "source": [{"when": "o_cold=carry", "source": "15"}, {"when": "o_cold=beacon", "source": "22"}, {"when": "always", "source": "7"}]}
+{"stretch": "iv-7", "from": "plain: days of the share over thirty days, with anchors", "source": [{"when": "spacing=third", "source": "2.4 + 0.25 * min(4, ward_stones + min(deep_loads, 6)) + max(0, 4 - ward_stones - min(deep_loads, 6))"}, {"when": "spacing=every", "source": "7.2 + 0.25 * min(12, ward_stones + min(deep_loads, 6)) + max(0, 12 - ward_stones - min(deep_loads, 6))"}, {"when": "always", "source": "3.6 + 0.25 * min(6, ward_stones + min(deep_loads, 6)) + max(0, 6 - ward_stones - min(deep_loads, 6))"}], "as": "days"}
+{"stretch": "iv-7", "from": "plain: lamp-nights of oil a night at the spacing set", "source": [{"when": "spacing=third", "source": "8"}, {"when": "spacing=every", "source": "24"}, {"when": "always", "source": "12"}]}
+{"stretch": "iv-7", "from": "plain: the night the furthest lamps go out from the oil in store", "source": [{"when": "spacing=third", "source": "down(store:lamp_nights / (8 + 1))"}, {"when": "spacing=every", "source": "down(store:lamp_nights / (24 + 1))"}, {"when": "always", "source": "down(store:lamp_nights / (12 + 1))"}], "as": "ordinal"}
+{"stretch": "iv-7", "from": "r_beacon_crack, for each dimmed lamp, each Drift", "source": "1 / rate:iv-7/r_beacon_crack", "as": "words"}
+{"stretch": "iv-7", "from": "r_beacon_paid", "source": "rate:iv-7/r_beacon_paid"}
+{"stretch": "iv-7", "from": "r_chest_hours", "source": "rate:iv-4/r_chest_hours"}
+{"stretch": "iv-7", "from": "r_lodge_paid", "source": "rate:iv-7/r_lodge_paid"}
+{"stretch": "iv-7", "from": "r_party_late", "source": "rate:iv-7/r_party_late"}
+{"stretch": "iv-7", "from": "r_ralph_lamp", "source": "rate:iv-7/r_ralph_lamp"}
+{"stretch": "iv-7", "from": "r_ralph_lamp, and iv-5's r_oil_mine or r_oil_mine_shut, whichever holds", "source": "game:mine_lamp_oil"}
+{"stretch": "iv-7", "from": "r_ration_food or r_ration_food_half, by ration", "source": [{"when": "ration=half", "source": "rate:iv-7/r_ration_food_half"}, {"when": "always", "source": "rate:iv-7/r_ration_food"}]}
+{"stretch": "iv-7", "from": "r_warm_stone_hours", "source": "rate:iv-7/r_warm_stone_hours"}
+{"stretch": "iv-7", "from": "road_2's iron, for all four cairns", "source": [{"when": "spacing=every", "source": "16"}, {"when": "spacing=third", "source": "4"}, {"when": "always", "source": "8"}]}
+{"stretch": "iv-7", "from": "road_2's lead, for all four cairns", "source": [{"when": "spacing=every", "source": "32"}, {"when": "spacing=third", "source": "8"}, {"when": "always", "source": "16"}]}
+{"stretch": "iv-7", "from": "road_2's lenses, for all four cairns", "source": [{"when": "spacing=every", "source": "4"}, {"when": "spacing=third", "source": "1"}, {"when": "always", "source": "2"}]}
+{"stretch": "iv-7", "from": "strip_lead's makes, lead", "source": "makes:strip_lead.lead"}
+{"stretch": "iv-7", "from": "the days until the furthest lamps go out, from what is in the oil store", "source": "game:days_lamps_out"}
+{"stretch": "iv-7", "from": "the floor of Constance's reserve of oil, after she has raised it a step", "source": "rate:iv-7/r_oil_floor + rate:iv-7/r_oil_floor_raised"}
+{"stretch": "iv-7", "from": "the hour a whole day after the tap", "source": "game:answer_hour"}
+{"stretch": "iv-7", "from": "the hours until the player wakes, from the party's walk home", "source": "game:hours_till_wake"}
+{"stretch": "iv-7", "from": "the lamps at the spacing that is set", "source": [{"when": "spacing=third", "source": "4"}, {"when": "spacing=every", "source": "12"}, {"when": "always", "source": "6"}]}
+{"stretch": "iv-7", "from": "the lamps, the every-cairn card", "source": "12"}
+{"stretch": "iv-7", "from": "the lamps, the second-cairn card", "source": "6"}
+{"stretch": "iv-7", "from": "the lamps, the third-cairn card", "source": "4"}
+{"stretch": "iv-7", "from": "the loads on this stretch, by iv-7's gaps.txt, gap 60", "source": "game:stretch_loads"}
+{"stretch": "iv-7", "from": "the loads the party that is set can carry, less its food, by iv-7's gaps.txt, gap 60", "source": "game:party_loads_less_food"}
+{"stretch": "iv-7", "from": "the odds of one in, the every-cairn card", "source": "round(100 / odds:road_1.Florence_comes_home_frostbitten@gap_1=one_in_fifty)"}
+{"stretch": "iv-7", "from": "the odds of one in, the second-cairn card", "source": "round(100 / odds:road_1.Florence_comes_home_frostbitten@gap_1=one_in_twenty)"}
+{"stretch": "iv-7", "from": "the odds of one in, the third-cairn card", "source": "round(100 / odds:road_1.Florence_comes_home_frostbitten@gap_1=one_in_ten)"}
+{"stretch": "iv-7", "from": "the real number of stones the lamp's place in the row takes", "source": "game:lamp_stones_real"}
+{"stretch": "iv-7", "from": "what the road's lamps burn in a night, as they stand", "source": "game:road_burn_as_stands"}
+{"stretch": "v-1", "from": "days away", "source": "away"}
+{"stretch": "v-1", "from": "days since Grace was born", "source": "game:days_grace_born"}
+{"stretch": "v-1", "from": "lamps on the road before fill_in", "source": "game:lamps_before_fill_in"}
+{"stretch": "v-1", "from": "lamps on the road before the setters filled it in", "source": "game:lamps_before_fill_in"}
+{"stretch": "v-1", "from": "lenses brought in off the road", "source": "game:lenses_brought"}
+{"stretch": "v-1", "from": "nights past the last cairn that this walker's coat is good for: night_pelts, night_oil or night_stones, the pelts handed out first", "source": "game:coat_nights"}
+{"stretch": "v-1", "from": "oilcloth_walk's pays", "source": "pays:oilcloth_walk.oilcloth"}
+{"stretch": "v-1", "from": "pelts a stage on the card clear_beds", "source": "input:clear_beds.pelts"}
+{"stretch": "v-1", "from": "pelts in a pair of boots, on the card cold_gear", "source": "1"}
+{"stretch": "v-1", "from": "pelts in one walker's gear", "source": [{"when": "boots_are=dressed", "source": "4 + rate:v-1/r_boots_hides"}, {"when": "always", "source": "4"}]}
+{"stretch": "v-1", "from": "pelts in one walker's gear, as the boots are made now", "source": [{"when": "boots_are=dressed", "source": "4 + rate:v-1/r_boots_hides"}, {"when": "always", "source": "4"}]}
+{"stretch": "v-1", "from": "pelts in one walker's gear, less r_boots_hides", "source": "4 + rate:v-1/r_boots_hides"}
+{"stretch": "v-1", "from": "pelts the card clear_beds still wants", "source": "input:clear_beds.pelts * (stages:clear_beds - stage:clear_beds)"}
+{"stretch": "v-1", "from": "pelts the card clear_beds takes, all its stages together", "source": "input:clear_beds.pelts*all"}
+{"stretch": "v-1", "from": "pelts the card cold_gear wants for its next stage", "source": "input:cold_gear.pelts"}
+{"stretch": "v-1", "from": "r_beacon_share for the lamps there are, and r_beacon_second if it holds", "source": "game:beacon_share_total"}
+{"stretch": "v-1", "from": "r_beacon_share for twelve lamps, and r_beacon_second", "source": "12 * rate:iv-7/r_beacon_share + rate:iv-7/r_beacon_second"}
+{"stretch": "v-1", "from": "r_boots_oil", "source": "rate:v-1/r_boots_oil"}
+{"stretch": "v-1", "from": "r_cart_bed_load is one in this many", "source": "5 / rate:v-1/r_cart_bed_load"}
+{"stretch": "v-1", "from": "r_cart_change", "source": "rate:v-1/r_cart_change", "as": "days"}
+{"stretch": "v-1", "from": "r_dark_crack, for each dark lamp, each cold night", "source": "1 / rate:v-1/r_dark_crack"}
+{"stretch": "v-1", "from": "r_dark_lens", "source": "rate:v-1/r_dark_lens"}
+{"stretch": "v-1", "from": "r_fell_hours", "source": "rate:v-1/r_fell_hours"}
+{"stretch": "v-1", "from": "r_frost_3_days", "source": "rate:v-1/r_frost_3_days"}
+{"stretch": "v-1", "from": "r_grace_sooner", "source": "rate:v-1/r_grace_sooner"}
+{"stretch": "v-1", "from": "r_hand_player", "source": "rate:v-1/r_hand_player"}
+{"stretch": "v-1", "from": "r_hand_setter", "source": "rate:v-1/r_hand_setter"}
+{"stretch": "v-1", "from": "r_lodge_share for each new lamp, counted on from lamps_bound, and lamps_plain at iv-7's price for each", "source": "game:lodge_share_new"}
+{"stretch": "v-1", "from": "r_lodge_silver", "source": "rate:iv-7/r_lodge_silver"}
+{"stretch": "v-1", "from": "r_lodge_stones, counted on from lamps_bound", "source": "game:lodge_stones_total"}
+{"stretch": "v-1", "from": "r_piers_place", "source": "rate:v-1/r_piers_place"}
+{"stretch": "v-1", "from": "r_spirit_food", "source": "rate:v-1/r_spirit_food"}
+{"stretch": "v-1", "from": "r_stones_share", "source": "rate:v-1/r_stones_share"}
+{"stretch": "v-1", "from": "spirit_still's work_hh", "source": "work:spirit_still"}
+{"stretch": "v-1", "from": "stages of cold_gear", "source": "stages:cold_gear"}
+{"stretch": "v-1", "from": "the card cold_streets", "source": "1", "as": "noun:load"}
+{"stretch": "v-1", "from": "the hours on the warm stone's card", "source": "rate:iv-7/r_warm_stone_hours"}
+{"stretch": "v-1", "from": "the odds in ten that somebody on push_2 is hurt, as risk_is stands with turn_at=last", "source": [{"when": "low_now>=3", "source": "2"}, {"when": "always", "source": "5"}]}
+{"stretch": "v-1", "from": "the people a burning of cold streets takes", "source": "2"}
+{"stretch": "v-1", "from": "the season card's count", "source": "game:season_card_count"}
+{"stretch": "v-1", "from": "times the player has died and got up again", "source": "game:deaths_risen"}
+{"stretch": "v-2", "from": "cart-days a load to the hollow", "source": "5"}
+{"stretch": "v-2", "from": "cart-days a load to the last cairn", "source": "3"}
+{"stretch": "v-2", "from": "crossings", "source": "3"}
+{"stretch": "v-2", "from": "days William is away, V-4 to V-5", "source": "game:william_away"}
+{"stretch": "v-2", "from": "days away", "source": "away"}
+{"stretch": "v-2", "from": "days herd_shy lasts", "source": "7"}
+{"stretch": "v-2", "from": "days it lasts", "source": "7"}
+{"stretch": "v-2", "from": "days of tahr_hunt", "source": "stages:tahr_hunt"}
+{"stretch": "v-2", "from": "days the extra lasts", "source": "7"}
+{"stretch": "v-2", "from": "days until William's next run, in V-4", "source": "game:days_william_next"}
+{"stretch": "v-2", "from": "home crews, the stages of crews_off", "source": "stages:crews_off"}
+{"stretch": "v-2", "from": "input:carry_home.walk_days", "source": "input:carry_home.walk_days"}
+{"stretch": "v-2", "from": "input:footings.stones, in loads of 96", "source": "input:footings.stones / 96"}
+{"stretch": "v-2", "from": "input:north_walk.meals", "source": "input:north_walk.meals"}
+{"stretch": "v-2", "from": "lamp-nights in the reserve, from iv-7's table", "source": "game:reserve_lamp_nights"}
+{"stretch": "v-2", "from": "lamp-nights in the share, from iv-7's table", "source": "rate:iv-7/r_floor_count"}
+{"stretch": "v-2", "from": "meals for one walker on walk_gully, paid at its first stage", "source": "input:walk_gully.meals"}
+{"stretch": "v-2", "from": "meals for one walker on walk_ring, paid at its first stage", "source": "input:walk_ring.meals"}
+{"stretch": "v-2", "from": "meals for one walker on walk_rocks, paid at its first stage", "source": "input:walk_rocks.meals"}
+{"stretch": "v-2", "from": "meals off tahr_hunt", "source": "pays:tahr_hunt.meals"}
+{"stretch": "v-2", "from": "nights of food in the full store", "source": "game:store_food_nights"}
+{"stretch": "v-2", "from": "nights the share lasted, from iv-7's table", "source": [{"when": "o_cold=carry", "source": "7"}, {"when": "o_cold=beacon", "source": "11"}, {"when": "always", "source": "4"}]}
+{"stretch": "v-2", "from": "oil_nights", "source": "oil_nights"}
+{"stretch": "v-2", "from": "points of cauk a stage", "source": "pays:loose_cauk.cauk"}
+{"stretch": "v-2", "from": "points of loose cauk left", "source": "(stages:loose_cauk - stage:loose_cauk) * pays:loose_cauk.cauk"}
+{"stretch": "v-2", "from": "r_cord_north", "source": "rate:v-2/r_cord_north"}
+{"stretch": "v-2", "from": "r_dark_walk", "source": "rate:v-2/r_dark_walk"}
+{"stretch": "v-2", "from": "r_full_setters", "source": "rate:v-2/r_full_setters / 2", "as": "fraction"}
+{"stretch": "v-2", "from": "r_gully_cauk", "source": "rate:v-2/r_gully_cauk"}
+{"stretch": "v-2", "from": "r_herd_lost", "source": "rate:v-2/r_herd_lost"}
+{"stretch": "v-2", "from": "r_herd_wool", "source": "rate:v-2/r_herd_wool"}
+{"stretch": "v-2", "from": "r_job_cans", "source": "rate:v-2/r_job_cans"}
+{"stretch": "v-2", "from": "r_notch_more", "source": "rate:v-2/r_notch_more"}
+{"stretch": "v-2", "from": "r_notch_up", "source": "rate:v-2/r_notch_up"}
+{"stretch": "v-2", "from": "r_oil_anne", "source": "abs(rate:v-2/r_oil_anne)"}
+{"stretch": "v-2", "from": "r_oil_hand", "source": "rate:v-2/r_oil_hand"}
+{"stretch": "v-2", "from": "r_oil_short", "source": "abs(rate:v-2/r_oil_short)"}
+{"stretch": "v-2", "from": "r_oil_ursula", "source": "rate:v-2/r_oil_ursula"}
+{"stretch": "v-2", "from": "r_oil_vincent", "source": "1 - rate:v-2/r_oil_vincent", "as": "fraction"}
+{"stretch": "v-2", "from": "r_ring_nights", "source": "abs(rate:v-2/r_ring_nights)"}
+{"stretch": "v-2", "from": "r_site_cauk", "source": "rate:v-2/r_site_cauk"}
+{"stretch": "v-2", "from": "r_site_hold_cairn_clear", "source": "rate:v-2/r_site_hold_cairn_clear"}
+{"stretch": "v-2", "from": "r_site_hold_cairn_drift", "source": "rate:v-2/r_site_hold_cairn_drift"}
+{"stretch": "v-2", "from": "r_site_hold_cairn_still", "source": "rate:v-2/r_site_hold_cairn_still"}
+{"stretch": "v-2", "from": "r_site_hold_hollow_clear", "source": "rate:v-2/r_site_hold_hollow_clear"}
+{"stretch": "v-2", "from": "r_site_hold_hollow_drift", "source": "rate:v-2/r_site_hold_hollow_drift"}
+{"stretch": "v-2", "from": "r_site_hold_hollow_still", "source": "rate:v-2/r_site_hold_hollow_still"}
+{"stretch": "v-2", "from": "r_site_lamps", "source": "rate:v-2/r_site_lamps"}
+{"stretch": "v-2", "from": "r_site_walk", "source": "rate:v-2/r_site_walk"}
+{"stretch": "v-2", "from": "r_slide_carts", "source": "abs(rate:v-2/r_slide_carts)"}
+{"stretch": "v-2", "from": "stages of a crossing", "source": "stages:walk_gully"}
+{"stretch": "v-2", "from": "stages of north_walk", "source": "stages:north_walk"}
+{"stretch": "v-2", "from": "tahr in the herd", "source": "game:herd_tahr"}
+{"stretch": "v-2", "from": "tahr wool off tahr_hunt", "source": "pays:tahr_hunt.tahr_wool"}
+{"stretch": "v-2", "from": "tahr wool off walk_rocks", "source": "pays:walk_rocks.tahr_wool"}
+{"stretch": "v-2", "from": "the change's cost, cart_days", "source": "cost:o_house_site.hollow.cart_days"}
+{"stretch": "v-2", "from": "the last lamp on the road that was filled", "source": "game:last_lamp_filled"}
+{"stretch": "v-2", "from": "the r_tend_ rate of whoever would go, by site_is", "source": [{"when": "site_is=hollow", "source": "rate:v-2/r_tend_vincent_far"}, {"when": "always", "source": "rate:v-2/r_tend_vincent"}]}
+{"stretch": "v-2", "from": "v-1's spirit in a far lamp, bowls a night", "source": "rate:v-1/r_spirit_food"}
+{"stretch": "v-2", "from": "walkers on a crossing", "source": "slots:walk_gully"}
+{"stretch": "v-2", "from": "walkers that much wool will gear", "source": "2"}
+{"stretch": "v-2", "from": "work_hh of footings", "source": "work:footings"}
+{"stretch": "v-3", "from": "input:fetch_piece.cart_days", "source": "input:fetch_piece.cart_days"}
+{"stretch": "v-3", "from": "input:relight_home.own_days", "source": "input:relight_home.own_days", "as": "days"}
+{"stretch": "v-3", "from": "input:relight_road.own_days", "source": "input:relight_road.own_days"}
+{"stretch": "v-3", "from": "input:scarp_walk.meals, on leaners_way=close", "source": "input:scarp_walk.meals@leaners_way=close"}
+{"stretch": "v-3", "from": "input:scarp_walk.meals, on leaners_way=wide", "source": "input:scarp_walk.meals@leaners_way=wide"}
+{"stretch": "v-3", "from": "input:walls.cart_days", "source": "input:walls.cart_days"}
+{"stretch": "v-3", "from": "input:walls.cart_days, of a course nobody has set", "source": [{"when": "site_is=hollow", "source": "10"}, {"when": "always", "source": "6"}]}
+{"stretch": "v-3", "from": "input:walls.stones, in loads of 96", "source": "input:walls.stones / 96"}
+{"stretch": "v-3", "from": "input:walls.stones, in loads of 96, of a course nobody has set", "source": "input:walls.stones@!pressed_first / 96"}
+{"stretch": "v-3", "from": "input:warm_carried.own_days", "source": "input:warm_carried.own_days", "as": "days"}
+{"stretch": "v-3", "from": "ounce_hunt's meals, for one", "source": "input:ounce_hunt.meals@stage=0@1@sent=player"}
+{"stretch": "v-3", "from": "ounce_hunt's odds of a hurt for each, for three", "source": "odds:ounce_hunt.Sybil_comes_home_hurt@3"}
+{"stretch": "v-3", "from": "ounce_hunt's odds of a hurt for each, for two", "source": "odds:ounce_hunt.Sybil_comes_home_hurt@2"}
+{"stretch": "v-3", "from": "ounce_hunt's odds of a hurt, for one", "source": "odds:ounce_hunt.Sybil_comes_home_hurt@1"}
+{"stretch": "v-3", "from": "ounce_hunt's odds that nobody is hurt, for one", "source": "odds:ounce_hunt.the_den_is_empty_and_everybody_comes_home_whole@1"}
+{"stretch": "v-3", "from": "ounce_hunt's odds that nobody is hurt, for three", "source": "odds:ounce_hunt.the_den_is_empty_and_everybody_comes_home_whole@3"}
+{"stretch": "v-3", "from": "ounce_hunt's odds that nobody is hurt, for two", "source": "odds:ounce_hunt.the_den_is_empty_and_everybody_comes_home_whole@2"}
+{"stretch": "v-3", "from": "ounces_left", "source": "ounces_left"}
+{"stretch": "v-3", "from": "press_walk's odds that nobody is hurt, for the party that is out", "source": "odds:press_walk.everybody_comes_home_whole"}
+{"stretch": "v-3", "from": "r_clawed_down", "source": "rate:v-3/r_clawed_down"}
+{"stretch": "v-3", "from": "r_crew_lit_oil for each of lamps_gone, without its sign", "source": "abs(rate:v-3/r_crew_lit_oil) * lamps_gone"}
+{"stretch": "v-3", "from": "r_den_hours", "source": "rate:v-3/r_den_hours"}

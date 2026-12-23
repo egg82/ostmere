@@ -4,11 +4,13 @@ from __future__ import annotations
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterator
+from pathlib import Path
 
 import sheet_cards as cards
 import sheet_conditions as conditions
 import sheet_crews as crews
-from sheet_model import Record, Sheet, change_of, greys_of, settings_of, value_cases
+from sheet_model import ROOT, Record, Sheet, change_of, greys_of, settings_of, value_cases
+from sums import check as sums
 
 SLOTS = ("chatter", "return", "goal", "nag", "journal", "screen", "raid")
 CONDITIONAL = ("beats", "offers", "play", "lines", "people", "scene", "screen", "rates")
@@ -67,14 +69,23 @@ class Names:
         return card in self.by["stage"] if at else where in self.plays or where.startswith("card:")
 
 
-def problems(sheets: list[Sheet]) -> list[str]:
+def problems(sheets: list[Sheet], root: Path = ROOT) -> list[str]:
     names, out, ids = Names(), list[str](), Counter[str]()
     for sheet in sheets:
         names.add(sheet)
         names.stretches.append(sheet.id)
         out += [f"{sheet.id}: {x}" for x in _sheet(sheet, names)]
         ids.update(r["id"] for k in ("states", "beats", "play", "lines") for r in sheet[k])
-    return out + [f"{i} is declared {n} times" for i, n in ids.items() if n > 1]
+    out += [f"{i} is declared {n} times" for i, n in ids.items() if n > 1]
+    return out + sums.problems(sheets, names, root)
+
+
+def sum_problems(sheets: list[Sheet], root: Path = ROOT) -> list[str]:
+    """Only what is wrong with the blanks' sums."""
+    names = Names()
+    for sheet in sheets:
+        names.add(sheet)
+    return sums.problems(sheets, names, root)
 
 
 def _sheet(sheet: Sheet, names: Names) -> Iterator[str]:
