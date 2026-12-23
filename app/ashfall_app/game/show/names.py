@@ -49,6 +49,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= {(Named.PLACE, p): page_name(d, p) or "" for p in places}
     out |= {(Named.SOURCE, k): _card(d, CardId(k)) for s in stores for k, _ in s.sources if k}
     out |= {(Named.SOURCE, k): _said(d, k) for s in stores for k, _ in s.sources if k in d.words.causes}
+    out |= {(Named.SOURCE, k): called(d, k, d.facts) for s in stores for k, _ in s.sources if k and k in d.catalogue.people}
     if any(k is None for s in stores for k, _ in s.sources):
         out[Named.SOURCE, REST] = own.get(f"state:{REST}", "")
     out |= {(Named.SOURCE, c.source): _claim(d, c) for c in claims}
@@ -65,8 +66,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
 
 
 def _said(d: Desk, cause: str) -> str:
-    """The last of the cause's words that holds."""
-    text = next((text for when, text in reversed(d.words.causes[cause]) if d.facts.holds(when)), "")
+    text = d.cause(cause)
     for person in d.words.people:
         if f"{{{person}}}" in text:
             text = text.replace(f"{{{person}}}", called(d, person, d.facts))

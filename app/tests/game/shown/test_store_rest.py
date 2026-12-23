@@ -4,12 +4,26 @@ from fractions import Fraction
 
 import pytest
 
-from ashfall_app.design.effects import On
+from ashfall_app.api.game.convert import wire_view
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import Atom, Fact
+from ashfall_app.design.effects import CardTarget, On, PersonTarget, ShownAs
+from ashfall_app.design.ids import PLAYER, EffectId
+from ashfall_app.economy.hands.people import in_town
 from ashfall_app.engine.core.units import RATE_SCALE
 from ashfall_app.game.api import view
+from ashfall_app.game.known import Seam
+from ashfall_app.game.screen import View
+from ashfall_app.game.show.desk import desk
 from tests.economy.small import line, rate
+from tests.economy.towns import facts_of
+from tests.game.late_save import Ids, late_save
+from tests.game.shown.random_saves import random_save
 from tests.game.shown.test_view_small import WOOD, begun, book
 from tests.story import small
+from tests.story.conftest import made
+
+__all__ = ["made"]
 
 
 def rows(*unnamed: str) -> tuple[list[tuple[str | None, int]], int]:
@@ -34,3 +48,44 @@ def test_a_rest_that_comes_to_nothing_has_no_row() -> None:
     assert None not in dict(rows()[0])
     assert None not in dict(rows("1/2", "-1/2")[0])
     assert None not in dict(rows(str(Fraction(1, 9 * RATE_SCALE)))[0]), "less than the page can say"
+
+
+def named(made: Catalogue, shown_as: ShownAs, store: str = "dry_wood") -> tuple[View, list[tuple[str, str]]]:
+    """The late save with one more rate off a store, shown as that, and its rows with their names."""
+    made = replace(made, effects={**made.effects, EffectId("i-1/new"): replace(rate("i-1/new", On.STORE, store, -1000), shown_as=shown_as)})
+    got = view(late_save(Ids.of(made)), made)
+    [sent] = [s for s in wire_view(got).stores if s.store == store]
+    return got, [(r.source or "", r.name) for r in sent.sources]
+
+
+def test_a_rate_shown_as_a_person_has_their_row_once_the_player_has_met_them(made: Catalogue) -> None:
+    here = set(in_town(desk(late_save(Ids.of(made)), made, Seam()).at.town))
+    known, away = min(here - {PLAYER}), min(set(made.people) - here - {PLAYER})
+    _, rows_of = named(made, PersonTarget(known))
+    assert [name for source, name in rows_of if source == known] and "" not in dict(rows_of)
+    assert away not in dict(named(made, PersonTarget(away))[1])
+
+
+def test_a_rate_shown_as_a_card_has_its_row_once_the_card_is_on_screen_or_done(made: Catalogue) -> None:
+    now = desk(late_save(Ids.of(made)), made, Seam())
+    shown = next(c.id for c in now.cards if now.texts(f"card:{c.id}"))
+    unseen = next(c for c in made.cards if c not in {x.id for x in now.cards} and not now.facts.holds(Atom(Fact.DONE, c)))
+    assert [name for source, name in named(made, CardTarget(shown))[1] if source == shown]
+    assert unseen not in dict(named(made, CardTarget(unseen))[1])
+
+
+def test_hours_and_carts_are_no_store_and_have_no_rate(made: Catalogue) -> None:
+    """525: what `comes_by` a claim says how much is left, with no rate and no rows."""
+    for seed in range(6):
+        for s in view(random_save(made, seed, False), made).stores:
+            if s.store in ("hand_hours", "cart_days") and s.now is not None:
+                assert (s.now.rate, s.now.limit, s.sources, s.fills_at, s.empties_at) == (0, None, (), None, None)
+
+
+def test_a_word_still_names_a_rate_that_goes_on_past_its_stretch(made: Catalogue) -> None:
+    """524: i-0 line 49 is carried until its own `until`, and its word isn't."""
+    d = desk(late_save(Ids.of(made)), made, Seam())
+    d.work.facts = facts_of(made, {(Fact.OPENED, "i-0"): True, (Fact.STATE, "cart_news"): True, (Fact.SEEN, "t_hungry"): True})
+    assert d.facts.holds(made.effects[EffectId("i-0/need_eating")].when) and d.cause("action_eating")
+    d.work.facts = facts_of(made, {})
+    assert not d.cause("action_eating")
