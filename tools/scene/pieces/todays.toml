@@ -13,7 +13,6 @@ player = ["chara2", 2]
 
 # What today's scene code draws, by the kind of piece it is. recipes/todays.toml has their states.
 [scene]
-camp_fire = "prop"
 camp_track = "prop"
 far_field = "prop"
 clay_hearth = "building"
@@ -39,6 +38,7 @@ opened_rack = "building"
 opened_shelter = "building"
 opened_woodstack = "building"
 opened_stones = "prop"
+opened_stool = "prop"
 scored_line = "effect"
 wall_gate = "building"
 road_smokes = "effect"
