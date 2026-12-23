@@ -1,0 +1,73 @@
+// A new rule (SC75): a store, a side of a level, where it lets go and what it does, put in before the "otherwise" rule.
+import assert from "node:assert/strict";
+import type { Wire } from "../../../src/api/reset";
+import { FakeEvent, type FakeEl } from "../../fake-dom";
+import { changed, page, wait, type Page } from "../page";
+
+const Q = 3_600_000;
+const WET: Wire["Day"]["rules"][number] = { kind: "mix", when: { kind: "season", season_id: "wet", name: "The long wet" }, mix: "m1" };
+const OTHER: Wire["Day"]["rules"][number] = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
+const bareWet = { ...WET, when: { ...WET.when, name: null } };
+
+const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); };
+const opened = async (rules: Wire["Day"]["rules"]): Promise<Page> => {
+  const p = await page(["largest_mix"], (server) => {
+    const open = server.open.bind(server);
+    server.open = async () => changed(await open(), (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, passed: [], rules })) }));
+    server.act = (body) => { server.asked.push(body); return server.open(); };
+  });
+  press(p.root.querySelector(".to-day")!);
+  await wait();
+  return p;
+};
+const one = (p: Page, selector: string): FakeEl => p.root.querySelector(selector)!;
+const put = (p: Page, selector: string, value: string, event = "change"): void => {
+  Object.assign(one(p, selector), { value });
+  one(p, selector).dispatchEvent(new FakeEvent(event));
+};
+const added = async (p: Page): Promise<unknown[]> => {
+  const before = p.server.asked.length;
+  press(one(p, ".rule-add"));
+  await wait(20);
+  return p.server.asked.slice(before).map((a) => a.action);
+};
+const all = (rules: unknown[]): unknown => [{ kind: "set_rules", owner: "player", rules }];
+const stored = (over: boolean, level: number, until: number, store: string): object =>
+  ({ kind: "store", store, name: null, over, level_units: level * Q, until_units: until * Q });
+
+const p = await opened([WET, OTHER]);
+const view = p.held.view!;
+const [first, second] = view.stores.map((s) => s.store);
+press(one(p, ".rule-make"));
+assert.equal(one(p, ".rule-add").getAttribute("aria-disabled"), "true");
+assert.deepEqual(await added(p), [], "no level, no rule");
+put(p, ".rule-level", "2");
+assert.equal(Reflect.get(one(p, ".rule-until"), "value"), "2", "it lets go where it starts, until told otherwise");
+put(p, ".rule-until", "4");
+assert.deepEqual(await added(p), all([bareWet, { kind: "mix", when: stored(false, 2, 4, first!), mix: view.mixes[0]!.mix }, OTHER]));
+assert.equal(p.root.querySelector(".rule-add"), null, "the form is put away");
+
+// a card to tap, the other store, the other side: the two levels stay in order
+press(one(p, ".rule-make"));
+put(p, ".rule-store", second!);
+put(p, ".rule-level", "2");
+put(p, ".rule-until", "4");
+put(p, ".rule-side", "over");
+put(p, ".rule-use", "tap c01");
+assert.deepEqual(await added(p), all([bareWet, { kind: "tap", when: stored(true, 2, 2, second!), card: "c01", name: null }, OTHER]));
+
+press(one(p, ".rule-make"));
+assert.equal(Reflect.get(one(p, ".rule-level"), "value"), "", "a new form is empty");
+press(one(p, ".rule-back"));
+assert.equal(p.root.querySelector(".rule-add"), null);
+
+// none yet: the list is there to make one, and it is the only rule
+const none = await opened([]);
+press(one(none, ".rule-make"));
+put(none, ".rule-level", "1");
+assert.deepEqual(await added(none), all([{ kind: "mix", when: stored(false, 1, 1, first!), mix: view.mixes[0]!.mix }]));
+
+// no room: the line says so, and nothing is offered
+const full = await opened(Array.from({ length: 200 }, () => OTHER));
+assert.equal(full.root.querySelector(".rule-make"), null);
+assert.equal(one(full, ".rule-new").textContent, "There's no room for another rule.");

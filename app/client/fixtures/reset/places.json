@@ -1993,6 +1993,30 @@
     "text": "Until"
    },
    {
+    "word": "new_rule",
+    "text": "New rule"
+   },
+   {
+    "word": "rules_how",
+    "text": "The first rule that holds sets your mix, and it goes on working while you're away."
+   },
+   {
+    "word": "rules_full",
+    "text": "There's no room for another rule."
+   },
+   {
+    "word": "heading/rule_run",
+    "text": "Use"
+   },
+   {
+    "word": "rule_reaches",
+    "text": "reaches"
+   },
+   {
+    "word": "rule_falls",
+    "text": "is under"
+   },
+   {
     "word": "heading/goal",
     "text": "Goal"
    },
