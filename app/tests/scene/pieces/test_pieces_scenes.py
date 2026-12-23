@@ -17,10 +17,28 @@ from tests.scene.pieces.blank import SCENE, build, drawings
 SHEETS = build.ROOT / "content/reset/sheets"
 
 
-def asked(sheets: Path = SHEETS) -> dict[str, dict[str, Any]]:
-    """Each scene record that names a piece, by stretch and id, in the sheets' order."""
+UNNAMED = {"after-the-ending": 10, "i-2": 14, "i-3": 9, "i-4": 7, "i-5": 3, "i-6": 2, "i-7": 1, "ii-1": 3, "ii-2": 4,
+           "ii-3": 6, "ii-4": 7, "ii-5": 9, "ii-6": 10, "ii-7": 13, "iii-1": 15, "iii-2": 6, "iii-3": 6, "iii-4": 8,
+           "iii-5": 16, "iii-6": 11, "iii-7": 24, "iii-8": 14, "iii-9": 10, "iv-1": 14, "iv-2": 13, "iv-3": 24, "iv-4":
+           17, "iv-5": 8, "iv-6": 9, "iv-7": 13, "v-1": 11, "v-2": 17, "v-5": 6, "v-6": 8}
+"""How many records of each stretch name no piece, in the sheet or in a row of their own. It only shrinks; none for a
+stretch that isn't here."""
+
+
+def records(sheets: Path = SHEETS) -> dict[str, dict[str, Any]]:
+    """Every scene record, by stretch and id, in the sheets' order."""
     return {f"{f.parent.name}/{r['id']}": r for f in sorted(sheets.glob("*/scene.jsonl"))
-            for r in map(json.loads, f.read_text().splitlines()) if r.get("piece")}
+            for r in map(json.loads, f.read_text().splitlines()) if "id" in r}
+
+
+def asked(table: list[dict[str, Any]], every: Mapping[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """The records that name a piece, and those whose own row says which (null where nothing is made yet)."""
+    own = {r["record"]: r["piece"] for r in table if "piece" in r}
+    return {k: {**r, "piece": r.get("piece") or own[k]} for k, r in every.items() if r.get("piece") or k in own}
+
+
+def unnamed(table: list[dict[str, Any]], every: Mapping[str, dict[str, Any]]) -> dict[str, int]:
+    return dict(Counter(k.partition("/")[0] for k in every if k not in asked(table, every)))
 
 
 FILES = {Fact.STATE: "states", Fact.SEEN: "beats", Fact.WAITS: "beats", Fact.SIGN: "beats", Fact.DONE: "play",
@@ -51,7 +69,7 @@ def wrong(atom: Atom, there: Names) -> str | None:
 @pytest.fixture
 def states(monkeypatch: pytest.MonkeyPatch) -> dict[str, set[str]]:
     """The states and loops the build makes for each piece a scene record names."""
-    made = drawings(monkeypatch, {r["piece"] for r in asked().values()})
+    made = drawings(monkeypatch, {r["piece"] for r in asked(rows(), records()).values() if r["piece"]})
     return {p: names | set(build.loops(names)) for p, names in made.items()}
 
 
@@ -101,8 +119,21 @@ def scene_problems(table: list[dict[str, Any]], records: Mapping[str, Mapping[st
 
 
 def test_every_scene_record_with_a_piece_has_one_row_naming_what_is_made(states: dict[str, set[str]]):
-    assert len(states) > 200 and len(asked()) > 500
-    assert scene_problems(rows(), asked(), states, names()) == []
+    there = asked(rows(), records())
+    assert len(states) > 200 and len(there) > 500
+    assert scene_problems(rows(), there, states, names()) == []
+
+
+def test_a_record_whose_sheet_names_no_piece_is_named_in_its_row_stretch_by_stretch():
+    assert unnamed(rows(), records()) == UNNAMED
+
+
+def test_a_row_names_the_piece_of_a_record_that_has_none():
+    every = {"i-1/a": {"id": "a"}, "i-1/b": {"id": "b", "piece": "pail"}, "i-2/c": {"id": "c"}}
+    row = {"record": "i-1/a", "piece": "hearth"}
+    assert unnamed([], every) == {"i-1": 1, "i-2": 1}
+    assert unnamed([row], every) == {"i-2": 1}
+    assert {k: r["piece"] for k, r in asked([row], every).items()} == {"i-1/a": "hearth", "i-1/b": "pail"}
 
 
 def test_planted_faults_in_the_scenes_are_caught():
