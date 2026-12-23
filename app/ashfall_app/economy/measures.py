@@ -9,7 +9,8 @@ from ..design.ids import StateId
 from ..design.records import Question
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
-from .shares import NONE, Table
+from .hands.bar import is_full
+from .shares import NONE, Table, Worker
 from .plan import FOOD
 from .stores import DRY_WOOD, MEALS, POT_STANDS, Town, amount_in, is_out, tonight
 
@@ -22,6 +23,8 @@ FULL = "full:"
 UNLIT = "unlit:"
 """A tally by state: the dusk that last found too little oil for the lamps it stands for. Absent when that dusk found enough."""
 OIL_OUT, OIL_LOW = StateId("oil_out"), StateId("oil_low")
+BAR_FULL = StateId("bar_full")
+"""A tally by the state's own name, from the first claim on the player's day that has failed. It stays."""
 
 
 @dataclass(frozen=True)
@@ -31,6 +34,7 @@ class Seen:
     town: Town
     table: Table
     full: frozenset[StoreId]
+    workers: tuple[Worker, ...]
 
 
 type Turn = tuple[StoreId, int]
@@ -144,12 +148,13 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "chitin_full": Row(lambda seen: _full_for_a_week(seen, CHITIN)), "other_full": Row(_other_full),
     "store_week": Row(lambda seen: any(_full_for_a_week(seen, s) for s in FOOD)),
     "plays_no": Row(_mostly("no")), "plays_left": Row(_mostly("left")), "tally_mixed": Row(_mixed),
+    BAR_FULL: Row(lambda seen: BAR_FULL in seen.town.economy.tallies or is_full(seen.workers)),
     OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW),
     "asked_yes": _all("yes"), "asked_no": _all("no"), "asked_left": _all("left"),
 }.items()} | {name: Row(lambda seen, name=name: seen.town.economy.tallies.get(name, 0)) for name in DAYS}
 
 OWED: Mapping[str, tuple[str, ...]] = {
-    "E3": ("heap", "near_roots", "short_night", "bar_full", "jobs_over", "last_work", "trade_most", "trade_least",
+    "E3": ("heap", "near_roots", "short_night", "jobs_over", "last_work", "trade_most", "trade_least",
            "trade_tried_all", "vincent_high", "anne_high", "ursula_high", "oliver_high"),
     "E5": ("stores_long", "beds_more", "tahr_short", "party_out", "most_sent", "guard_hurt", "house_hurt", "house_mark_full",
            "game:mark"),
