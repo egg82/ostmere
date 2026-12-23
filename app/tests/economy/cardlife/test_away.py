@@ -13,7 +13,7 @@ from ashfall_app.economy.cards import send, state_of
 from ashfall_app.economy.state import CardShare, CardState, Day, Economy, Mix
 from ashfall_app.economy.steps import Dawn, LightCame, apply, dawn
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
-from tests.economy.small import DAY, HOUR, OPEN, Played, begun, card, rate, small, there
+from tests.economy.small import DAY, HAND_HOUR, HOUR, OPEN, Played, begun, card, rate, small, there
 from tests.economy.towns import facts_of, holding
 
 STONE = Atom(Fact.STATE, "at_watch")
@@ -86,7 +86,7 @@ def test_home_halfway_through_a_mark_and_back() -> None:
     assert play.state.trip and play.state.trip.people == (PLAYER,)
     play.on(5, HERE).on(0, HOME)
     assert play.state.trip is None and play.state.work is None, "at once"
-    assert play.on(3, HOME).state.given == 6 * HOUR, "not yet half a day"
+    assert play.on(3, HOME).state.given == 6 * HAND_HOUR, "not yet half a day"
     play.on(5, HERE)
     assert play.finished == 0
     play.on(1, HERE)
@@ -96,10 +96,10 @@ def test_home_halfway_through_a_mark_and_back() -> None:
 
 def test_each_half_day_away_takes_work_and_never_below_none() -> None:
     play = Play(hours=2).on(8, HERE).on(11, HOME).on(0, HERE)
-    assert play.state.work and play.state.work.start_value == 8 * HOUR
+    assert play.state.work and play.state.work.start_value == 8 * HAND_HOUR
     for away, left in ((12, 6), (24, 4), (36, 2), (48, 0), (96, 0)):
         play = Play(hours=2).on(8, HERE).on(away, HOME).on(0, HERE)
-        assert play.state.work and play.state.work.start_value == left * HOUR, away
+        assert play.state.work and play.state.work.start_value == left * HAND_HOUR, away
 
 
 def test_two_marks_done_and_one_begun() -> None:
@@ -115,19 +115,19 @@ def test_two_marks_done_and_one_begun() -> None:
 def test_a_change_to_breaking_and_back() -> None:
     play = Play().on(28, HERE).on(48, facts(True, "break"))
     assert (play.finished, play.state.stage, play.state.trip) == (2, 2, None), "nobody unpicks a stone that is to be broken"
-    assert play.state.given == 4 * HOUR
+    assert play.state.given == 4 * HAND_HOUR
     play.on(48, facts(False, "break"))
-    assert (play.state.stage, play.state.given) == (2, 4 * HOUR)
+    assert (play.state.stage, play.state.given) == (2, 4 * HAND_HOUR)
     assert play.on(8, HERE).finished == 3
 
 
 def test_nothing_is_lost_while_the_game_is_closed() -> None:
     play = Play(hours=2).on(8, HERE).on(16, HOME)
-    assert play.state.given == 6 * HOUR, "the day they went home they had looked in"
+    assert play.state.given == 6 * HAND_HOUR, "the day they went home they had looked in"
     play.on(10 * 24, HOME, seen=False)
-    assert play.state.given == 6 * HOUR
+    assert play.state.given == 6 * HAND_HOUR
     play.on(14, HOME).opened(HOME).on(1, HOME).on(0, HERE)
-    assert play.state.work and play.state.work.start_value == 6 * HOUR, "nor from the dawn until the game was opened"
+    assert play.state.work and play.state.work.start_value == 6 * HAND_HOUR, "nor from the dawn until the game was opened"
 
 
 def test_a_rate_of_none_that_takes_over_stops_the_loss() -> None:
@@ -135,17 +135,17 @@ def test_a_rate_of_none_that_takes_over_stops_the_loss() -> None:
     none = replace(lost("lift_long", 0), id=EffectId("none"), when=waits, takes_over=(EffectId("off"),))
     held = {**HOME, (Fact.STATE, "ward_waits"): True}
     play = Play(hours=2, also=(none,)).on(8, HERE).on(72, held)
-    assert (play.state.given, play.state.away_since) == (8 * HOUR, None), "no clock runs for a sum of none"
+    assert (play.state.given, play.state.away_since) == (8 * HAND_HOUR, None), "no clock runs for a sum of none"
     play = Play(hours=2, also=(none,)).on(8, HERE).on(24, HOME).on(72, held).on(0, HERE)
-    assert play.state.work and play.state.work.start_value == 4 * HOUR, "the two half-days before it took over still count"
+    assert play.state.work and play.state.work.start_value == 4 * HAND_HOUR, "the two half-days before it took over still count"
     play = Play(hours=2, also=(none,)).on(8, HERE).on(72, held).on(12, HOME).on(0, HERE)
-    assert play.state.work and play.state.work.start_value == 6 * HOUR, "and the loss goes on once it stops"
+    assert play.state.work and play.state.work.start_value == 6 * HAND_HOUR, "and the loss goes on once it stops"
 
 
 def test_an_unpick_that_no_rate_reaches_waits_and_loses_nothing() -> None:
     for name in ("lens_lift", "row_lift", "copy_ewer"):
         play = Play(name, loses=False).on(8, HERE).on(100, HOME)
-        assert play.state.trip is None and play.state.given == 8 * HOUR
+        assert play.state.trip is None and play.state.given == 8 * HAND_HOUR
         assert play.on(4, HERE).finished == 1
 
 

@@ -35,7 +35,7 @@ class CardState:
     stage: int = 0
     pile: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
     work: Segment | None = None
-    """Hand-seconds put into the stage under way, None between stages. It starts as the stage does."""
+    """Thousandths of a hand-second put into the stage under way, None between stages. It starts as the stage does."""
     ends: int | None = None
     """When the stage under way is done, for one that takes time and not hands: a trip, or a day of the player's own."""
     whole_day: bool = False
@@ -58,7 +58,7 @@ class CardState:
     pays: frozenset[EffectId] | None = None
     """On a card that passes by itself, those of its pays that held as the bar began: it gives by what it took by."""
     given: int = 0
-    """Hand-seconds the next stage starts with, from one that was open as the card started afresh."""
+    """Thousandths of a hand-second that the next stage starts with, from one that was open as the card started afresh."""
     before: Mapping[StateId, Value] = field(default_factory=dict[StateId, Value])
     """States as they stood before the last finish's marks, for the rates that fire with it and read them so."""
     due: bool = False
@@ -70,7 +70,7 @@ class CardState:
     away_since: int | None = None
     """Since when a mark in progress has been losing work, with nobody at the stone (EN96). The hours the game was closed are left out."""
     away_takes: int = 0
-    """Hand-seconds each half-day of that takes, as the rates that acted said."""
+    """Thousandths of a hand-second that each half-day of that takes, as the rates that acted said."""
     chances: tuple[tuple[OutcomeId, int], ...] = ()
     """What could come of it as whoever does it set out, each as a part of their sum. It rolls by these."""
     turns: int = 0
@@ -122,7 +122,7 @@ class Claim:
     who: PersonId | CrewId | None
     """None is the town."""
     work: Segment
-    """Hand-seconds put in."""
+    """Thousandths of a hand-second put in."""
     whole: int
     """Hand-seconds it takes."""
     done_at: int | None = None

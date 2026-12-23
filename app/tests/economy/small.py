@@ -17,10 +17,12 @@ from ashfall_app.economy.state import Economy, Trip
 from ashfall_app.economy.limits.floors import backings_now
 from ashfall_app.economy.stores import Backing, Town
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
-from ashfall_app.engine.core.units import QUANTITY_SCALE
+from ashfall_app.engine.core.units import QUANTITY_SCALE, units
 from tests.economy.towns import facts_of
 
 HOUR = 3600
+HAND_HOUR = units(1)
+"""An hour of one pair of hands, as a card counts its work."""
 DAY = 24 * HOUR
 type Number = int | str | Fraction
 

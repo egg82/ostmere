@@ -7,6 +7,7 @@ from ...design.catalogue import Catalogue
 from ...design.conditions import Name
 from ...design.effects import CardTarget, Effect, Event, Measured, On
 from ...engine.core.ids import CardId
+from ...engine.core.units import RATE_SCALE
 from ..again import written
 from ..cards import left_out
 from ..plan import NIGHTFALL
@@ -57,7 +58,7 @@ def _rates(catalogue: Catalogue, card: CardId) -> list[Effect]:
 
 def _losing(town: Town, card: CardId) -> int:
     """What a half-day takes as things stand, 0 for nothing."""
-    return max(0, takes(town, card))
+    return max(0, takes(town, card)) * RATE_SCALE
 
 
 def _freed(state: CardState) -> CardState:

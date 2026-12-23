@@ -10,10 +10,9 @@ from tests.game.opening.player import Player, begun, catalogue, stops
 from tests.game.opening.waits import MISSES, WAITS
 
 UNTIL = 4500
-OFF = {87: 3, 105: -1, 106: -1, 107: -1, 108: -1, 109: -1, 124: -1, 125: -1, 126: -1, 137: 1, 138: 1, 146: 2, 147: -1, 148: -1, 149: -1,
-       151: -1, 152: -1, 153: -1, 155: -1, 156: -7, 161: -1, 162: -1, 164: -1, 165: -1, 166: -1, 167: -1, 170: -4, 171: -4, 172: -4, 173: -1,
-       174: -1, 175: -1, 176: -1, 177: -1, 179: -1, 180: -1, 185: -5, 186: -5, 187: -5, 189: -4, 190: -4, 191: -1, 192: -1, 193: -4, 194: -4,
-       195: -4, 196: -4, 197: -5, 198: -5, 199: -5, 200: -5, 201: -5, 202: -5, 203: -5, 204: -5, 205: -5, 206: -5, 207: -1, 210: -1, 211: -1}
+OFF = {87: 3, 105: -1, 106: -1, 107: -1, 108: -1, 109: -1, 124: -1, 125: -1, 126: -1, 137: 1, 138: 1, 146: 3, 156: -4, 170: -3, 171: -3,
+       172: -3, 185: -3, 186: -3, 187: -3, 189: -3, 190: -3, 191: -1, 192: -1, 193: -3, 194: -3, 195: -3, 196: -3, 197: -3, 198: -3,
+       199: -3, 200: -3, 201: -3, 202: -3, 203: -3, 204: -3, 205: -3, 206: -3, 258: 2}
 """Seconds that a row comes late, by its number in the recording. Every other row comes at its own second. The bar of 156 is full on main at
 508: it tells a finish of a card with no cap at its next event, here 512 (its loop/schedule.py, `_completion_events`)."""
 
@@ -60,7 +59,7 @@ def held(rows: list[Row]) -> list[Row]:
 @pytest.mark.timeout(60)
 def test_every_row_that_waits_for_nothing_comes_in_order_and_within_its_bar(beside: list[Row]) -> None:
     rows = held(beside)
-    assert len(rows) == 190 and [r["n"] for r in rows if r["played"] is None] == []
+    assert len(rows) == 195 and [r["n"] for r in rows if r["played"] is None] == []
     assert [r["played"] for r in rows] == sorted(r["played"] for r in rows)
     assert [r["n"] for r in rows if abs(r["off"]) > r["bar"]] == []
 

@@ -20,7 +20,7 @@ from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import Refusal, Send, Why
 from ashfall_app.game.api import Done, act, advance, view, visit
 from ashfall_app.game.save import Save
-from tests.economy.small import HOUR
+from tests.economy.small import HAND_HOUR, HOUR
 from tests.game.joined import book, job, start
 
 FIRST, MEAL, NAP, SECOND = (CardId(c) for c in ("first", "meal", "nap", "second"))
@@ -79,7 +79,7 @@ def test_a_cure_of_a_need_that_shows_takes_the_hands_and_the_job_goes_to_the_que
     assert has_hands(save) == MEAL
     assert save.economy.orders.queue == (QueuedTap(FIRST, 1),)
     work = save.economy.cards[FIRST].work
-    assert work is not None and work.start_value == HOUR
+    assert work is not None and work.start_value == HAND_HOUR
 
 
 @pytest.mark.parametrize("cuts", [(), (3,), (4,), (3, 4)])
