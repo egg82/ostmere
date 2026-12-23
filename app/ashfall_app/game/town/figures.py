@@ -74,6 +74,11 @@ def states_of(rows: Sequence[Screen]) -> States:
         (r.id, side): words(r.fields[side]) for r in rows if r.kind == "scenes" for side in ("day", "night")}
 
 
+def feet_of(rows: Sequence[Screen]) -> dict[str, tuple[int, int]]:
+    """Where the rows of `scenes` put a drawing that doesn't stand on its record's spot."""
+    return {r.id: point(r.fields["foot"]) for r in rows if r.fields.get("foot")}
+
+
 def sprite(person: PersonId, record: Screen) -> str:
     """The piece that one of their records draws them as."""
     return str(record.fields.get("piece") or person)
