@@ -6,11 +6,14 @@ again after the ending, and from then on it waits for the player."""
 from dataclasses import dataclass, replace
 from enum import Enum
 
+from ..economy.steps import Dawn
 from ..story.state import Since
 
 DAY = 86_400
 WEEK = 7
 """Days between turns after the ending (EN66)."""
+TENTH_DAY = 9
+"""Dawns from the day a season turned to its tenth day."""
 DAWN_HOUR = 5
 """On the player's clock as the save begins. It decides `first_dawn`, which the save keeps, so a new hour is for new saves alone."""
 NEW_VISIT = 3_600
@@ -100,6 +103,15 @@ def dawn(calendar: Calendar) -> Dawned:
     held = gone is not None and gone > 0 and gone % WEEK == 0 and not visited
     now = replace(calendar, dawns=calendar.dawns + 1, days=calendar.days + (not held))
     return Dawned(now, visited, gone is not None and not held and (gone + 1) % WEEK == 0)
+
+
+def paid_on(calendar: Calendar, turned: Since) -> Dawn | None:
+    """What of the season's bill falls due with the dawn that has just been counted (EN64). The day of the turn is the season's first.
+    Nothing for a week that nobody looked in: the seven days that end with this dawn."""
+    past = calendar.days - turned.dawn - TENTH_DAY
+    if past < 0 or past % WEEK or calendar.visited_days[-1] < calendar.dawns - WEEK:
+        return None
+    return Dawn.WEEK if past else Dawn.TENTH_DAY
 
 
 def resume(calendar: Calendar) -> Calendar:

@@ -3,13 +3,13 @@ already been brought up to `now`."""
 from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
-from ..economy.steps import CardsShown, Change, LightCame, RaidsTold
+from ..economy.steps import CardsShown, Change, LightCame, RaidsTold, SeasonTurned
 from ..story import steps
 from ..story.state import Progress, Result, Said, Scene
 from ..story.steps import Arrival, Told
 from . import blanks
 from .calendar import LONG_AWAY, Asks, look_in, since
-from .going import here
+from .going import here, kept
 from .joint import facts_of, settled, taken_in
 from .known import Seam
 from .save import Save
@@ -39,11 +39,13 @@ def visit(save: Save, catalogue: Catalogue, now: int, asks: Asks, seam: Seam) ->
     save = settled(save, catalogue, seam)
     if look.after_night and any(card.at_dawn for card in catalogue.cards.values()):
         save = here(_applied(save, catalogue, (LightCame(),), seam), catalogue, seam)
-    told, progress = list[Told](), None
+    told, progress, turns = list[Told](), None, save.story.season.turns
     while not told or told[-1].more:
         step, save = _step(save, catalogue, arrival, progress, seam)
         told.append(step)
         progress = step.progress
+    if save.story.season.turns != turns:
+        save = _applied(save, catalogue, (SeasonTurned(),), seam)
     save = _shown(save, catalogue, look.began, seam)
     return LookedIn(save, look.began, calendar.away, told[0].home, tuple(s for t in told for s in t.scenes),
                     tuple(r for t in told for r in t.results), tuple(line for t in told for line in t.lines))
@@ -67,4 +69,4 @@ def _applied(save: Save, catalogue: Catalogue, changes: tuple[Change, ...], seam
     if not changes:
         return save
     step = seam.apply(save.economy, catalogue, facts_of(save, catalogue, seam), changes)
-    return settled(replace(save, economy=step.economy), catalogue, seam)
+    return kept(replace(save, economy=step.economy), catalogue, step, seam)

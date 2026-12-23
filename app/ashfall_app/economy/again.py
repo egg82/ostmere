@@ -32,8 +32,8 @@ def _due(state: CardState) -> CardState:
     return _again(state) if state.stage or state.work else state
 
 
-def turned(town: Town, turn: bool) -> tuple[Economy, tuple[Name, ...]]:
-    """At a dawn: a card of the season that a turn brings, and one to be tried again each night."""
+def turned(town: Town, turn: bool, night: bool = True) -> tuple[Economy, tuple[Name, ...]]:
+    """A card of the season that a `turn` brings, and at a dawn, the end of a `night`, one to be tried again each night."""
     season = town.facts.value((Fact.STATE, "season"))
     new: dict[CardId, CardState] = {}
     for card in town.plan.returning:
@@ -41,7 +41,7 @@ def turned(town: Town, turn: bool) -> tuple[Economy, tuple[Name, ...]]:
         if isinstance(card.again, EachSeason):
             if turn and card.again.season == season:
                 new[card.id] = _due(state)
-        elif card.again is Again.NIGHT:
+        elif card.again is Again.NIGHT and night:
             if state.trip and state.trip.left_at < town.economy.time:
                 new[card.id] = replace(state, due=True)
             elif finished(state, card) and town.facts.holds(card.when):

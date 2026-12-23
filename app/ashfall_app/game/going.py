@@ -31,7 +31,7 @@ def go(save: Save, catalogue: Catalogue, to: int, seam: Seam, stop: Stop | None 
     while True:
         due = next_dawn(save.calendar)
         step = seam.run(save.economy, catalogue, facts_of(save, catalogue, seam), min(to, due), save.seed, catalogue.settles_by)
-        save = _told(replace(save, economy=step.economy), catalogue, step, seam)
+        save = kept(replace(save, economy=step.economy), catalogue, step, seam)
         finished += [step.finished] if step.finished else []
         if not step.stopped:
             if due > to:
@@ -46,8 +46,8 @@ def here(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
     return go(save, catalogue, save.economy.time, seam).save
 
 
-def _told(save: Save, catalogue: Catalogue, step: Step, seam: Seam) -> Save:
-    """What the economy stopped for, or a dawn brought, taken into the story."""
+def kept(save: Save, catalogue: Catalogue, step: Step, seam: Seam) -> Save:
+    """What the economy stopped for, or a dawn or a visit brought, taken into the story."""
     if done := step.finished:
         told = steps.card_done(save.story, catalogue, facts_of(save, catalogue, seam), Finish(done.card, done.stage, done.outcome, done.at),
                                since(save.calendar), went(done.card, done.trip, done.settings))
@@ -64,6 +64,7 @@ def _dawned(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
     save = replace(save, calendar=day.calendar)
     told = steps.turn(save.story, catalogue, facts_of(save, catalogue, seam), since(save.calendar), day.visited)
     save = settled(taken_in(save, catalogue, told, seam)[1], catalogue, seam)
-    due = frozenset(what for what, is_so in ((Dawn.VISITED, day.visited), (Dawn.TURN, day.turn)) if is_so)
+    paid = calendar.paid_on(day.calendar, save.story.season.turned)
+    due = frozenset(what for what, is_so in ((Dawn.VISITED, day.visited), (Dawn.TURN, day.turn), (paid, True)) if what and is_so)
     step = seam.dawn(save.economy, catalogue, facts_of(save, catalogue, seam), due, save.seed)
-    return _told(replace(save, economy=step.economy), catalogue, step, seam)
+    return kept(replace(save, economy=step.economy), catalogue, step, seam)

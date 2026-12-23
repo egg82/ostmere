@@ -66,7 +66,12 @@ class LightCame:
     before the visit's scenes are picked."""
 
 
-type Change = Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen | LightCame | Order
+@dataclass(frozen=True)
+class SeasonTurned:
+    """The story has turned the season, on the visit that is ending now. After every scene of the visit and the questions it asks."""
+
+
+type Change = Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen | LightCame | SeasonTurned | Order
 """All that a visit or an action can do to the economy: a cost or gift, a scene's gives and takes, a finished card undone, what the
 player has now been shown, and what they have ordered."""
 
@@ -97,7 +102,10 @@ class Dawn(Enum):
     VISITED = "visited"
     """The player looked in the day before, so dangers may roll."""
     TURN = "turn"
-    BILL = "bill"
+    """After the ending. Before it a season turns on a visit: SeasonTurned."""
+    TENTH_DAY = "tenth_day"
+    WEEK = "week"
+    """Seven days after the season's tenth day, or after another of these. Neither comes for a week nobody looked in."""
 
 
 def begin(catalogue: Catalogue, first_dawn: int) -> Economy:
@@ -132,7 +140,7 @@ def dawn(economy: Economy, catalogue: Catalogue, facts: Facts, due: frozenset[Da
     town = loop.now().town
     before = dict(loop.live.counts)
     town = replace(town, economy=night_away(town, Dawn.VISITED in due))
-    loop.economy = passed(Dawned(town, Dawn.TURN in due, Dawn.BILL in due, Dawn.VISITED in due, seed))
+    loop.economy = passed(Dawned(town, Dawn.TURN in due, bool(due & {Dawn.TENTH_DAY, Dawn.WEEK}), Dawn.VISITED in due, seed))
     loop.economy, back = turned(replace(town, economy=loop.economy), Dawn.TURN in due)
     loop.now()
     return _step(loop, before, facts, changed=back)
@@ -161,6 +169,9 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 after = send(town.economy, card, people)
             case Chosen(card, setting):
                 after = chosen(town.economy, card, setting)
+            case SeasonTurned():
+                after, back = turned(town, True, night=False)
+                names += back
             case RaidsTold():
                 after = tell_raids(town.economy)
             case _:
