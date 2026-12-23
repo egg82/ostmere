@@ -12,7 +12,9 @@ every push to `main` or `reset` (the branch the new game is built on) and a manu
 run: a pull request that changes only `docs/`, `android/`, top-level Markdown or `LICENSE` runs `docs` (the citation
 tests and the household-names guard), and anything else runs the code set: `tests` (five shards, on a `postgres:18.6`
 container, production's version), `shards-cover`, `mutant-plants`, `playthrough-smoke` (the opening's representative
-routes), `engine-bench`, strict `pyright` and `client`, while `app-image` builds `app/Containerfile` beside them.
+routes), `engine-bench`, strict `pyright` and `client`, while `app-image` builds `app/Containerfile` beside them,
+with two more build contexts, `reset` (`content/reset`) and `pieces` (`tools/scene/pieces`), so a sheet that doesn't
+compile fails that job.
 `app/tests/tools/test_workflow_paths.py` fails when a workflow calls a module, path or action that is not tracked.
 
 A pull request, and a push to `reset`, builds the image and pushes nothing. On `main` the image is pushed by digest
@@ -325,6 +327,24 @@ The host, the CI runners and the cluster are shared with whatever other sessions
 before a suite, a test container, a pipeline or an API burst, check who else is busy and coordinate only on real
 contention (method and limits in the `fanout-craft` skill, `references/shared-resources.md`<!--external-->). Research that lands under `docs/research/` is sent to the habits session too,
 the parts that apply to it.
+
+## The new game
+
+For the game on the `reset` branch (`docs/design/reset-build.md`):
+
+- **The catalogue.** From `app/`, `python -m tools.compile_sheets` writes the file the game loads, which git ignores. Run
+  it again after any change to a sheet or to a catalogue type.
+- **The sums in the sheets.** `python tools/reset_sheets/sheets.py sums` checks the sums behind the lines' blanks alone,
+  in seconds.
+- **The art of buildings, props, people and effects.** `python tools/scene/pieces/build.py` cuts and makes it from the bought packs into
+  `$ASHFALL_ASSETS/art/pieces`, with a manifest of states, sizes and digests; a first argument names another
+  directory, and `--only` some pieces. A recipe is a TOML file in `tools/scene/pieces/recipes/`: a state is a stack of
+  layers or a small drawing in letters. Colours are in `palette.py`, operations in `ops.py`, and shapes that need a
+  function in `tools/scene/pieces/forms/`. `not_made.toml` lists the rows with no recipe, `missing` (the packs can't give it) or `left`
+  (still to make), and `app/tests/scene/pieces/` holds that every building and prop row is in exactly one of the three.
+- **The first release.** Set `RELEASED = True` in `app/ashfall_app/game/versions.py`, then from `app/` run
+  `python -m tests.game.kept_saves --write` and commit both files. From then on a change to a saved type needs a step in
+  `STEPS` there, its own test, and the same command.
 
 ## Where things are
 
