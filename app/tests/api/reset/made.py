@@ -30,7 +30,7 @@ OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling
              "makes_none", "your_day", "day_of", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills", "empties", "steady",
              "store_empty", "full", "retired", "retired_mix", "heading/stores", "heading/people", "more", "less",
              "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
-             "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no")
+             "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no", "sound_on", "sound_off")
 ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 
 

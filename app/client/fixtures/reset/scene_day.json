@@ -1292,6 +1292,14 @@
    {
     "word": "delete_no",
     "text": "Keep it"
+   },
+   {
+    "word": "sound_on",
+    "text": "Sound on"
+   },
+   {
+    "word": "sound_off",
+    "text": "Sound off"
    }
   ]
  }
