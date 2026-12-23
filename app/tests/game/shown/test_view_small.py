@@ -8,7 +8,7 @@ from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact
-from ashfall_app.design.effects import CardTarget, Do, Effect, Flow, On, Per
+from ashfall_app.design.effects import CardTarget, Cause, Do, Effect, Flow, On, Per
 from ashfall_app.design.ids import PLAYER, BeatId, EffectId, OutcomeId, PersonId, PlaceId, StateId
 from ashfall_app.design.parts.walkers import Walkers
 from ashfall_app.design.records import Answer, HomePart, Question, Screen, Slot
@@ -171,6 +171,20 @@ def test_what_the_named_sources_of_a_store_dont_account_for_is_one_row_with_no_n
         assert store.sources[0][1] == 4 * RATE_SCALE and sum(by for _, by in store.sources) == store.now.rate
         assert [(r.source, r.name) for s in wire_view(got).stores if s.store == "wood" for r in s.sources] == [
             (source, None if source is None else "name_saw") for source in rows]
+
+
+def test_rates_of_one_cause_are_one_row_named_by_the_last_of_its_words_that_holds():
+    made = book()
+    rows = [(ALWAYS, "the draught"), (ALWAYS, "{ann}'s draught"), (small.flag("never"), "no draught")]
+    words = tuple(Screen("ui-words", "cause:draught", when, {"kind": "cause", "text": text}) for when, text in rows)
+    rates = [replace(rate(name, On.STORE, "wood", "1/7"), shown_as=Cause("draught")) for name in ("well", "drip")]
+    town = replace(made, effects={e.id: e for e in (*rates, rate("leak", On.STORE, "wood", "1/7"))}, screens=(*made.screens, *words))
+    got = view(begun(town), town)
+    [store] = [s for s in got.stores if s.store == WOOD]
+    assert [source for source, _ in store.sources] == ["draught", None]
+    assert store.now is not None and sum(by for _, by in store.sources) == store.now.rate
+    assert [(r.source, r.name) for s in wire_view(got).stores if s.store == "wood" for r in s.sources] == [
+        ("draught", "a stranger's draught"), (None, None)]
 
 
 def test_what_rounding_alone_would_leave_of_a_stores_rate_is_no_row_of_its_own():

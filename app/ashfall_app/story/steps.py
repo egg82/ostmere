@@ -9,7 +9,7 @@ from ..design.conditions import Fact, Facts, Name
 from ..design.ids import BeatId, PlaceId
 from ..design.records import Beat, OnInstant
 from ..design.saying.sums import Numbers, no_numbers
-from ..design.scenes.landing import last_stage
+from ..design.scenes.landing import last_stage, stage_name
 from ..design.scenes.moves import Held
 from ..engine.core.ids import AnswerId, OfferId, StoreId
 from . import questions, results, returns, scenes, seasons, talk
@@ -72,7 +72,7 @@ class _Nothing:
 def begin(catalogue: Catalogue) -> Story:
     """`start` is before any day looked in, so the first day counts towards `visited:start`, as the sheets' reader has it."""
     start = Since(0, 0)
-    story = Story(states={}, fixed={}, seen={}, unshown=(), owed=(), asked={}, answered={}, since={"start": start}, said=frozenset(),
+    story = Story(states={}, fixed={}, seen={}, unshown=(), owed=(), asked={}, answered={}, since={"start": start}, stages={}, said=frozenset(),
                   journal=(), season=SeasonClock(start, None, Season.HELD, 0, 0), last_return=None)
     work = Working(story, catalogue, _Nothing(), start)
     work.settle()
@@ -92,8 +92,12 @@ def card_done(story: Story, catalogue: Catalogue, facts: Facts, finish: Finish, 
     card, work = catalogue.cards[finish.card], Working(story, catalogue, facts, now)
     owed = tuple(f for f in story.owed if card.stages is not None or f.card != card.id or f.outcome != finish.outcome)
     since = {**story.since, card.id: now} if last_stage(card, finish.stage) else story.since
-    work.change(replace(story, owed=(*owed, finish), since=since),
-                ((fact, card.id) for fact in (Fact.STAGE, Fact.DONE, Fact.SENT, Fact.PARTY, Fact.DAYS, Fact.VISITED)))
+    dated, stages = finish.stage in catalogue.dated.get(card.id, ()), story.stages
+    if dated:
+        stages = {**stages, stage_name(card.id, finish.stage): now}
+    names = [(fact, str(card.id)) for fact in (Fact.STAGE, Fact.DONE, Fact.SENT, Fact.PARTY, Fact.DAYS, Fact.VISITED)]
+    work.change(replace(story, owed=(*owed, finish), since=since, stages=stages),
+                (*names, *((Fact.DAYS, name) for name in stages if dated)))
     pays = done(work, card, finish, went)
     return replace(_told(work), asks=pays)
 

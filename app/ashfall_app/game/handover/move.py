@@ -52,7 +52,7 @@ def _counted_afresh(calendar: Calendar) -> tuple[Calendar, Since]:
 def _story(story: Story, start: Since) -> Story:
     """Whatever happened before happened as the count starts. A line that was said keeps its day (story/results.py)."""
     return replace(
-        story, seen=dict.fromkeys(story.seen, start), since=dict.fromkeys((*story.since, HANDED), start),
+        story, seen=dict.fromkeys(story.seen, start), since=dict.fromkeys((*story.since, HANDED), start), stages=dict.fromkeys(story.stages, start),
         asked={q: replace(a, first=start, seen=a.seen and start) for q, a in story.asked.items()},
         answered={q: replace(a, at=start) for q, a in story.answered.items()},
         season=replace(story.season, turned=start, looked_in=0),

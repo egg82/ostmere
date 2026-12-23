@@ -4821,6 +4821,18 @@
           },
           "until_units": {
             "$ref": "#/components/schemas/Units"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The store's, which may not be on screen. Every rule that is shown has it; one that is sent has none."
           }
         },
         "required": [

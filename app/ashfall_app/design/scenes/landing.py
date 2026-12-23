@@ -24,6 +24,11 @@ def stops(catalogue: Catalogue, card: Card, stage: int, facts: Facts) -> bool:
         for b in landing(catalogue, card.id, stage))
 
 
+def stage_name(card: CardId, stage: int) -> str:
+    """What `Fact.DAYS` asks for the day of one stage by."""
+    return f"{card}@{stage}"
+
+
 def last_stage(card: Card, stage: int) -> bool:
     """The card is finished with this one, as an unlimited card is each time."""
     return card.stages is None or stage >= card.stages

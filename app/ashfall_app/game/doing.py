@@ -1,5 +1,7 @@
 """Every action but an answer: whether it can be done now, and doing it. An action is applied whole or refused, and `doing` is the ONE
 table of who does which."""
+from collections import Counter
+from collections.abc import Iterable
 from dataclasses import replace
 
 from ..design.cards import ByParty, Card, SetTo
@@ -195,12 +197,25 @@ def _holds(mixes: dict[MixId, tuple[CardShare | MixShare, ...]], mix: MixId, sou
     return mix == sought or any(_holds(mixes, p.mix, sought) for p in mixes.get(mix, ()) if isinstance(p, MixShare))
 
 
+def _added[Row](sent: Iterable[Row], saved: Iterable[Row]) -> tuple[Row, ...]:
+    """The rows that the save doesn't have, a row sent more often than it is saved among them. Only these are checked: the page sends
+    whole lists, so a saved row is never refused, whatever is on screen or whatever hour it is."""
+    return tuple((Counter(sent) - Counter(saved)).elements())
+
+
+def _uncounted(entry: Queued) -> Queued:
+    """A run's `done` is the game's count and no part of what the player asked for."""
+    return replace(entry, done=0) if isinstance(entry, QueuedRun) else entry
+
+
 def _rules(catalogue: Catalogue, town: Town, action: SetRules) -> Change | Refusal:
-    if not _here(town, action.who) or not all(isinstance(rule, TapRule) or _has(town, rule.mix) for rule in action.rules):
+    was = town.economy.days.get(action.who)
+    added = _added(action.rules, was.rules if was else ())
+    if not _here(town, action.who) or not all(isinstance(rule, TapRule) or _has(town, rule.mix) for rule in added):
         return Refusal(Why.GONE)
-    if why := next((why for rule in action.rules if isinstance(rule, TapRule) and (why := _shut(town, rule.card, action.who))), None):
+    if why := next((why for rule in added if isinstance(rule, TapRule) and (why := _shut(town, rule.card, action.who))), None):
         return Refusal(why)
-    if not all(_rule_fits(catalogue, rule) for rule in action.rules):
+    if not all(_rule_fits(catalogue, rule) for rule in added):
         return Refusal(Why.BAD_SHAPE)
     return orders.RulesSet(action.who, action.rules)
 
@@ -208,7 +223,7 @@ def _rules(catalogue: Catalogue, town: Town, action: SetRules) -> Change | Refus
 def _queue(catalogue: Catalogue, town: Town, queue: tuple[Queued, ...]) -> Change | Refusal:
     if len(queue) > MOST_QUEUED:
         return Refusal(Why.QUEUE_FULL)
-    for entry in queue:
+    for entry in _added(map(_uncounted, queue), map(_uncounted, town.economy.orders.queue)):
         if isinstance(entry, QueuedTap | QueuedRun):
             if why := _shut(town, entry.card, PLAYER):
                 return Refusal(why)

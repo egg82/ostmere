@@ -227,11 +227,11 @@ def cap(town: Town, store: StoreId) -> int:
     (format.md, "Rates"). All that the season's bill can take at once is one cost too."""
     if store in town.plan.uncapped:
         return NO_CAP
-    held = _room(town, town.plan.caps.get(store, ()), OPENS_WITH) + _room(town, town.plan.cellar.get(store, ()), NONE)
+    held = room_by(town, town.plan.caps.get(store, ()), OPENS_WITH) + room_by(town, town.plan.cellar.get(store, ()), NONE)
     return int(max(held, town.asked.get(store, NONE)) * QUANTITY_SCALE)
 
 
-def _room(town: Town, caps: tuple[Effect, ...], opens: Fraction) -> Fraction:
+def room_by(town: Town, caps: tuple[Effect, ...], opens: Fraction) -> Fraction:
     """The most that any of them sets, then what adds to it and multiplies it."""
     told = [e for e in caps if acts(town, e)]
     of = {op: [e.amount for e in told if e.op is op and isinstance(e.amount, Fraction)] for op in Do}

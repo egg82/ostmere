@@ -12,6 +12,7 @@ from ..shares import NONE, WHOLE
 from ..stages import under_way
 from ..state import CardShare, Day, Economy, MixShare, Otherwise, QueuedMix, QueuedRun, Rule, RuleKind, SeasonIs, StoreLevel, TapRule
 from ..stores import Town, amount_in
+from .line_runs import can_begin
 
 type Shares = Mapping[CardId, Fraction]
 """Parts of one's time. What they leave of the whole is idle."""
@@ -35,7 +36,7 @@ def runs(town: Town, who: PersonId | CrewId) -> Runs:
     for n, rule in enumerate(day.rules):
         if isinstance(rule, TapRule):
             if n in day.on and town.plan.catalogue.cards[rule.card].standing:
-                if town.facts.holds(town.plan.catalogue.cards[rule.card].when) and not retired(town, rule.card):
+                if town.facts.holds(town.plan.catalogue.cards[rule.card].when) and not retired(town, rule.card) and can_begin(town, rule.card):
                     return Runs(None, tuple(passed), rule.card)
                 passed.append(n)
         elif _holds(rule.when, n in day.on, town.facts):

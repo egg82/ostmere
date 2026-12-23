@@ -12,6 +12,7 @@ from .ids import BeatId, EffectId, PersonId, StateId, SumId
 from .opening.needs import Need
 from .opening.opens import Opens
 from .parts.carried import Carry, Keeps
+from .parts.counted import StageSince
 from .parts.levels import Level
 from .records import Beat, Line, OnInstant, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
@@ -90,6 +91,20 @@ class Catalogue:
     def called(self) -> Mapping[str, str]:
         """What ui-words calls each thing, by id."""
         return {s.id: str(s.fields["text"]) for s in self.screens if s.kind == "ui-words"}
+
+    @cached_property
+    def counted_from(self) -> Mapping[str, StageSince]:
+        """By `game:` name, the stage that its days count from."""
+        return {s.id: StageSince.read(s.fields["since"]) for s in self.screens if s.kind == "sum-names" and "since" in s.fields}
+
+    @cached_property
+    def dated(self) -> Mapping[CardId, frozenset[int]]:
+        """The stages whose day the save keeps, as some name counts from it."""
+        out: dict[CardId, frozenset[int]] = {}
+        for since in self.counted_from.values():
+            for card in since.cards.values():
+                out[card] = out.get(card, frozenset()) | {since.stage}
+        return out
 
     @cached_property
     def named(self) -> Mapping[str, tuple[Screen, ...]]:

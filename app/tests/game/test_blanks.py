@@ -40,7 +40,7 @@ def test_en73_a_blank_is_the_runs_own_number() -> None:
 
 
 def test_en73_a_name_that_nothing_works_out_yet_is_a_mark_and_no_number() -> None:
-    assert says(ref("game:short_of"), book()) == f"It is {UNKNOWN}."
+    assert says(ref("game:stair_steps"), book()) == f"It is {UNKNOWN}."
     assert says(Calc("/", Num("4"), ref("store:ore")), book()) == f"It is {UNKNOWN}."
 
 
@@ -53,7 +53,7 @@ def test_r456_a_store_that_is_not_going_down_is_said_in_the_fills_own_words() ->
 
 
 def test_r456_never_is_not_for_a_number_that_nothing_works_out() -> None:
-    assert says(ref("game:short_of"), book(), never="not soon") == f"It is {UNKNOWN}."
+    assert says(ref("game:stair_steps"), book(), never="not soon") == f"It is {UNKNOWN}."
 
 
 def test_en74_a_changed_cost_changes_the_line_even_before_its_when_holds() -> None:

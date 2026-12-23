@@ -12,7 +12,7 @@ from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRu
 from ..stores import Town
 from .by_share import can_share, lent
 from .heads import controlling
-from .line_runs import (bar_now, barless, begin_turns, can_begin, can_go_on, counted as counted, full_at as full_at, left, let_go, running,
+from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, running,
                         tapped, untapped)
 from .mixes import Runs, levels, queued_mix, retired, retired_in, runs, shares_of
 from .until import done_turns, is_there
@@ -101,7 +101,7 @@ def _next(town: Town, table: Table) -> Economy:
     if now.mix is not None or now.card is not None and not card.passes:
         return town.economy
     if isinstance(head, QueuedRun):
-        return tapped(town.economy, card.id) if can_begin(town, head) else town.economy
+        return tapped(town.economy, card.id) if can_begin(town, card.id) else town.economy
     return _tapped(town, card.id) if _tappable(town, card) else town.economy
 
 
@@ -118,7 +118,7 @@ def called(town: Town) -> Economy:
         if not isinstance(rule, TapRule) or n not in day.on:
             continue
         card = town.plan.catalogue.cards[rule.card]
-        if card.standing and not retired(town, card.id) and can_go_on(town, card.id) and _free(town, day, n):
+        if card.standing and not retired(town, card.id) and left(town, QueuedRun(card.id)) > 0 and can_begin(town, card.id) and _free(town, day, n):
             return tapped(town.economy, card.id)
         if _tappable(town, card) and (card.passes or _free(town, day, n)):
             return _tapped(town, card.id)
