@@ -282,5 +282,7 @@ class Effect:
     pool: EffectId | None = None
     """The rate that says how much this one can move in all."""
     after: After | None = None
+    person: PersonId | None = None
+    """It acts only on a trip that this person is on."""
     goes_out_with: EffectId | None = None
     """Where an empty store shuts what burns, this goes out beside that one (StateDef.goes_out)."""

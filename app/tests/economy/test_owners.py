@@ -1,6 +1,7 @@
 """Nothing the economy can't do goes unsaid: every count and every rate has something that does it or an item that owes it."""
 from collections.abc import Callable, Mapping
 from dataclasses import replace
+from fractions import Fraction
 from pathlib import Path
 
 import pytest
@@ -8,7 +9,7 @@ import pytest
 from ashfall_app import catalogue_file
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.codec import dump
-from ashfall_app.design.effects import Do, Effect, On, Per
+from ashfall_app.design.effects import Do, Effect, Holder, On, Per
 from ashfall_app.design.ids import EffectId, StateId
 from ashfall_app.economy import plan
 from ashfall_app.economy.owners import OWED, lacking, owing
@@ -98,6 +99,14 @@ def test_nothing_that_is_owed_fires(made: Catalogue) -> None:
     fired, passed_on = firing(Plan(made)), handed(made)
     assert len(fired) > 50
     assert [e.id for e in fired if e.id in plan.LATER or lacking(e, passed_on)] == []
+
+
+@pytest.mark.parametrize(("of", "says"), [
+    (replace(rate("a", On.CAP, "fat", 9, Per.STANDING, unit="meals"), held_in=Holder.CELLAR), "meals"),
+    (rate("a", On.STORE, "fat", Fraction(1, 2), Per.ONCE, Do.TIMES), "level")])
+def test_a_rate_that_would_be_read_as_another_is_owed(of: Effect, says: str) -> None:
+    """A cellar's room in meals would be read as items, and so would a part of a store."""
+    assert dict(owing(small(of))) == {(of.on, says): 1}
 
 
 def test_a_rate_on_either_path_owes_nothing() -> None:

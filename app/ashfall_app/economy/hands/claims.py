@@ -1,0 +1,124 @@
+"""What goes before the shares of a day (EN110, EN139, answer 324): the standing claims, oldest first, and then the hours owed. A
+standing claim is held evenly all day. Hours owed take all that is left of the day of those who owe them until they are worked off, so what
+doesn't fit runs on into the next day by itself."""
+from collections.abc import Mapping, Set
+from dataclasses import replace
+from fractions import Fraction
+
+from ...design.conditions import Fact
+from ...design.effects import CardTarget, CrewTarget, Do, Effect, On, PersonTarget, StateTarget, Target
+from ...design.ids import PLAYER, CrewId, PersonId
+from ...engine.core.ids import CardId
+from ...engine.core.segments import Segment
+from ...engine.core.units import RATE_SCALE
+from ..shares import NONE, WHOLE, Part, Worker
+from ..state import Claim, Economy
+from ..stores import Town, acts, number_of
+from .hours import A_DAY, hours
+
+HOUR = 3_600
+type Crews = Mapping[CrewId, tuple[PersonId, ...]]
+
+
+def parts_of(town: Town, here: tuple[PersonId, ...], crews: Crews, open_: Set[CardId]) -> Mapping[PersonId, tuple[Part, ...]]:
+    """Everybody's own, in the order they are filled. A claim on several people takes the same of each, and the player is none of the
+    town's. One that has no room left is short, and nothing is owed for it."""
+    out: dict[PersonId, tuple[Part, ...]] = {}
+    for effect, n in _daily(town):
+        who = tuple(p for t in effect.reaches for p in _people(town, t, here, crews))
+        card = next((t.card for t in effect.within if isinstance(t, CardTarget) and t.card in open_
+                     and town.plan.catalogue.cards[t.card].standing), None)
+        for person in who:
+            _take(out, person, Part(effect.id, n / A_DAY / len(who), card))
+    for at, claim in enumerate(town.economy.claims):
+        if claim.done_at is None:
+            for person in _owing(claim, here, crews):
+                _take(out, person, Part(claim.source, WHOLE, None, at))
+    return out
+
+
+def _take(out: dict[PersonId, tuple[Part, ...]], who: PersonId, part: Part) -> None:
+    had = out.get(who, ())
+    if n := min(part.of_day, WHOLE - sum((p.of_day for p in had), NONE)):
+        out[who] = (*had, replace(part, of_day=n))
+
+
+def _daily(town: Town) -> list[tuple[Effect, Fraction]]:
+    """Each claim and its hand-hours a day. Rates that are a need of one thing are one claim: the last that sets it, and what others add."""
+    out = list[tuple[Effect, Fraction]]()
+    needs: dict[tuple[tuple[Target, ...], tuple[Target, ...]], tuple[Effect, Fraction, Fraction]] = {}
+    for effect in town.plan.daily:
+        if not acts(town, effect):
+            continue
+        n = hours(effect) * number_of(town, effect.each)
+        if effect.on is not On.NEED:
+            out.append((effect, n))
+            continue
+        key = (effect.reaches, effect.within)
+        first, base, more = needs.get(key, (effect, NONE, NONE))
+        needs[key] = (first, n, more) if effect.op is Do.SET else (first, base, more + n)
+    return [(e, n) for e, n in (*out, *((e, base + more) for e, base, more in needs.values())) if n > 0]
+
+
+def _people(town: Town, target: Target, here: tuple[PersonId, ...], crews: Crews) -> tuple[PersonId, ...]:
+    match target:
+        case PersonTarget(person):
+            return tuple(p for p in here if p == person)
+        case CrewTarget(crew):
+            return crews.get(crew, ())
+        case StateTarget(state):
+            return tuple(p for p in here if p == town.facts.value((Fact.STATE, state)))
+        case _:
+            return tuple(p for p in here if p != PLAYER)
+
+
+def _owing(claim: Claim, here: tuple[PersonId, ...], crews: Crews) -> tuple[PersonId, ...]:
+    if claim.who is None:
+        return tuple(p for p in here if p != PLAYER)
+    return crews[CrewId(claim.who)] if claim.who in crews else tuple(p for p in here if p == claim.who)
+
+
+def after_claims(plans: tuple[Mapping[CardId, Fraction], ...], parts: tuple[Part, ...], in_order: bool) -> tuple[Mapping[CardId, Fraction], ...]:
+    """What the claims leave of what somebody does. A claim that is a card's is the least of that card's share, counted once. Of a mix
+    that somebody has set, the last goes short first, and equal parts all go short alike."""
+    if not parts:
+        return plans
+    least: dict[CardId, Fraction] = {}
+    for part in parts:
+        if part.card is not None:
+            least[part.card] = least.get(part.card, NONE) + part.of_day
+    first: Mapping[CardId, Fraction] = plans[0] if plans else {}
+    more = {card: max(NONE, n - least.get(card, NONE)) for card, n in first.items()}
+    left, asked = WHOLE - sum((p.of_day for p in parts), NONE), sum(more.values(), NONE)
+    for card, n in more.items():
+        more[card] = min(n, left) if in_order else n * min(WHOLE, left / asked) if asked else NONE
+        left -= more[card] if in_order else NONE
+    first = {card: n for card in {**least, **more} if (n := least.get(card, NONE) + more.get(card, NONE))}
+    return (first, *plans[1:]) if plans or first else ()
+
+
+def owe(town: Town, effect: Effect) -> Economy:
+    """The last to be owed is the last to be worked off."""
+    target = effect.reaches[0]
+    who = target.person if isinstance(target, PersonTarget) else target.crew if isinstance(target, CrewTarget) else None
+    whole, economy = int(hours(effect) * number_of(town, effect.each) * HOUR), town.economy
+    return replace(economy, claims=(*economy.claims, Claim(effect.id, who, Segment(economy.time, 0, 0), whole))) if whole > 0 else economy
+
+
+def on_owed(workers: tuple[Worker, ...]) -> Mapping[int, Fraction]:
+    """Hands on each claim, by its place in Economy.claims."""
+    out: dict[int, Fraction] = {}
+    for worker in workers:
+        for part in worker.claims:
+            if part.owed is not None:
+                out[part.owed] = out.get(part.owed, NONE) + part.of_day * worker.whole
+    return out
+
+
+def pace(hands: Fraction) -> Fraction:
+    """Hand-seconds, as loop.moved reads a rate."""
+    return hands / RATE_SCALE
+
+
+def left_of(claim: Claim) -> int:
+    return claim.whole - claim.work.start_value

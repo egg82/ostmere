@@ -146,6 +146,8 @@ class Card:
     """Its people are there already: it finishes and rolls as soon as `when` holds, and nobody is sent."""
     at_share: bool = False
     """The player alone works it at the share set for it, and isn't out meanwhile (EN97)."""
+    spot: Cases[str] = ()
+    """Where in the town its work is done. None for one done away from it, or by nobody."""
 
 
 @dataclass(frozen=True)

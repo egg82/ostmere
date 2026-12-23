@@ -10,7 +10,7 @@ Every change reaches `main` through a pull request (`gh pr create`), and branch 
 which fails unless every job the run was meant to run passed. `.github/workflows/ci.yml` runs on every pull request,
 every push to `main` or `reset` (the branch the new game is built on) and a manual dispatch. Its `changes` job sorts the
 run: a pull request that changes only `docs/`, `android/`, top-level Markdown or `LICENSE` runs `docs` (the citation
-tests and the household-names guard), and anything else runs the code set: `tests` (four shards, on a `postgres:18.6`
+tests and the household-names guard), and anything else runs the code set: `tests` (five shards, on a `postgres:18.6`
 container, production's version), `shards-cover`, `mutant-plants`, `playthrough-smoke` (the opening's representative
 routes), `engine-bench`, strict `pyright` and `client`, while `app-image` builds `app/Containerfile` beside them.
 `app/tests/tools/test_workflow_paths.py` fails when a workflow calls a module, path or action that is not tracked.
@@ -215,10 +215,11 @@ suite still runs in seconds.
   about 115 ms (create its database 26 ms, drop it 38 ms, boot the app 85 ms). Tried and left out: caching the opening per
   session (7-8%, inside the box's ~20% run-to-run noise) and one reused database truncated between tests (no gain, and
   three tests rename a table).
-- **`tests` runs as four parallel shards** (`app/tools/shards.py`), dealt by measured time so each takes about the same:
+- **`tests` runs as five parallel shards** (`app/tools/shards.py`), dealt by measured time so each takes about the same:
   shard a is `tests/saves` less `tests/saves/catching_up`, and `tests/web`; shard c is `tests/rules`, `tests/harness`
   and `tests/api/wire`; shard d is `tests/saves/catching_up`, `tests/api_contract`, `tests/reminders`, `tests/db` and
-  `tests/accounts`; shard b is everything else, as an `--ignore` of those paths, so a new test directory lands in b. The `shards-cover` job fails
+  `tests/accounts`; shard e is the new game's own suites (`tests/design`, `tests/economy`, `tests/story`, `tests/game`,
+  `tests/api/reset`); shard b is everything else, as an `--ignore` of those paths, so a new test directory lands in b. The `shards-cover` job fails
   unless the four collect exactly what one run does. Each job's pytest should stay under about 5 minutes on a slow runner
   (runner speed varies about 1.65x).
 - **Test jobs install from pip's cache**, keyed on `requirements*.txt`, so a job spends seconds, not minutes, on

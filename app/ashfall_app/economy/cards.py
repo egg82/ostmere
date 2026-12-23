@@ -19,7 +19,7 @@ from .food import fed
 from .hands.mixes import has_share
 from .stages import between, finished, goes, needs_met, own_days, price
 from .state import CardState, Economy, Finished, Trip
-from .stores import Town, amount_in, put, shut
+from .stores import Town, amount_in, put, shut, walked_now
 from .went import as_set, before_marks
 
 HOUR = 3600
@@ -47,7 +47,7 @@ def asks(town: Town, card: Card, trip: Trip | None) -> Mapping[StoreId, int]:
     """What starting takes, from the pile and then the store: the stage's price, and food for those who leave with it."""
     out = {store: int(n * QUANTITY_SCALE) for store, n in price(card, town.facts).items() if n}
     if trip and state_of(town.economy, card.id).trip is None:
-        out = fed(town, card, trip, out)
+        out = walked_now(town, card, fed(town, card, trip, out))
     return {store: n for store, n in out.items() if n}
 
 
@@ -63,7 +63,7 @@ def _short(town: Town, card: Card) -> bool:
     return any(n - pile.get(store, 0) > amount_in(town.economy, store) for store, n in asks(town, card, _goes_now(town, card)).items())
 
 
-def _taps(card: Card, facts: Facts) -> bool:
+def taps(card: Card, facts: Facts) -> bool:
     """A card with stages that the player does, and one whose outcome a crew brings, wait to be sent (ruling 339). A party's own is
     whoever picks it."""
     mine = card.stages is not None and isinstance(card.doer, ByCrew) and card.doer.crew == PersonTarget(PLAYER)
@@ -72,7 +72,7 @@ def _taps(card: Card, facts: Facts) -> bool:
 
 
 def _untapped(town: Town, card: Card) -> bool:
-    return _taps(card, town.facts) and not state_of(town.economy, card.id).tapped
+    return taps(card, town.facts) and not state_of(town.economy, card.id).tapped
 
 
 def _day_taken(town: Town, card: Card) -> bool:
@@ -139,10 +139,17 @@ def _start(town: Town, card: Card) -> Economy:
     return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards={**economy.cards, card.id: started})
 
 
+def left_out(town: Town, card: Card, people: tuple[PersonId, ...]) -> bool:
+    """The card leaves out every one of these now."""
+    assert isinstance(card.doer, ByParty)
+    out = {m.who.person for m in card.doer.leaves_out if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)}
+    return out.issuperset(people)
+
+
 def _alone(town: Town, card: Card) -> Trip | None:
     """The player begins once it has a share. `sent:` and the marks read who it was, as of any party."""
     now = town.economy.time
-    return Trip((PLAYER,), (), now, now, set_now(card, town.facts)) if has_share(town, PLAYER, card.id) else None
+    return Trip((PLAYER,), (), now, now, set_now(card, town.facts)) if has_share(town, PLAYER, card.id) and not left_out(town, card, (PLAYER,)) else None
 
 
 def set_now(card: Card, facts: Facts) -> Mapping[StateId, Value]:

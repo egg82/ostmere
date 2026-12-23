@@ -1,0 +1,174 @@
+"""Every action but an answer: whether it can be done now, and doing it. An action is applied whole or refused, and `doing` is the ONE
+table of who does which."""
+from dataclasses import replace
+
+from ..design.cards import ByParty, Card, SetTo
+from ..design.catalogue import Catalogue
+from ..design.evaluate import first
+from ..design.ids import PLAYER, CrewId, PersonId, StateId
+from ..economy import orders
+from ..economy.cards import is_open, state_of, taps
+from ..economy.hands.mixes import retired_in
+from ..economy.hands.people import crews_now, in_town
+from ..economy.stages import between, finished
+from ..economy.state import CardShare, Mix, MixRule, MixShare, Otherwise, SeasonIs, StoreLevel
+from ..economy.steps import Change, Chosen, Sent
+from ..economy.stores import Town
+from ..engine.core.ids import MixId
+from ..story import steps
+from . import answers
+from .actions import (Action, ChangeSetting, DeleteMix, GiveAnswer, PayBill, PlacePerson, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
+                      SetRules, SplitStore, Why)
+from .answers import Given
+from .calendar import since
+from .joint import facts_of, settled
+from .known import Seam
+from .save import Save
+
+WHOLE = 10_000
+SEASON = StateId("season")
+
+
+def do(save: Save, catalogue: Catalogue, action: Action, seam: Seam) -> Given | Refusal:
+    """`save` has been brought up to now and visited. What begins at this very instant because of it is `going.here`'s."""
+    match action:
+        case GiveAnswer():
+            return answers.give(save, catalogue, action, seam)
+        case SceneShown():
+            return _shown(save, catalogue, action, seam)
+        case ChangeSetting():
+            return _setting(save, catalogue, action, seam)
+        case SetOrder() | PayBill():
+            return Refusal(Why.NOT_BUILT)
+        case _:
+            asked = _change(save, catalogue, seam.town(save.economy, catalogue, facts_of(save, catalogue, seam)), action, seam)
+            return asked if isinstance(asked, Refusal) else _applied(save, catalogue, asked, seam)
+
+
+def _applied(save: Save, catalogue: Catalogue, change: Change, seam: Seam) -> Given:
+    step = seam.apply(save.economy, catalogue, facts_of(save, catalogue, seam), (change,))
+    return Given(settled(replace(save, economy=step.economy), catalogue, seam), ())
+
+
+type _Order = Send | SaveMix | DeleteMix | RunMix | SetRules | PlacePerson | SplitStore
+
+
+def _change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: Seam) -> Change | Refusal:
+    match action:
+        case Send():
+            return _sent(catalogue, town, action)
+        case SaveMix():
+            return _mix(catalogue, town, action)
+        case DeleteMix(mix):
+            return orders.MixDeleted(mix) if _has(town, mix) else Refusal(Why.GONE)
+        case RunMix(who, mix):
+            if not _has(town, mix) or not _here(town, who):
+                return Refusal(Why.GONE)
+            return Refusal(Why.GREYED) if retired_in(town, mix) else orders.MixRun(who, mix)
+        case SetRules():
+            return _rules(catalogue, town, action)
+        case PlacePerson(person, crew):
+            crews = crews_now(town)
+            if person not in in_town(town) or crew not in crews:
+                return Refusal(Why.GONE)
+            return orders.Placed(person, crew) if person in crews[crew] else Refusal(Why.NOT_OFFERED)
+        case SplitStore():
+            return _split(save, catalogue, action, seam)
+
+
+def _shown(save: Save, catalogue: Catalogue, action: SceneShown, seam: Seam) -> Given | Refusal:
+    if all(scene.beat != action.beat for scene in save.story.unshown):
+        return Refusal(Why.GONE)
+    told = steps.shown(save.story, catalogue, facts_of(save, catalogue, seam), action.beat, since(save.calendar))
+    return Given(settled(replace(save, story=told.story), catalogue, seam), told.lines)
+
+
+def _setting(save: Save, catalogue: Catalogue, action: ChangeSetting, seam: Seam) -> Given | Refusal:
+    card, facts = catalogue.cards.get(action.card), facts_of(save, catalogue, seam)
+    if card is None or finished(state_of(save.economy, card.id), card) or not facts.holds(card.when):
+        return Refusal(Why.GONE)
+    setting = next((s for s in card.settings if s.state == action.state), None)
+    if setting is None:
+        return Refusal(Why.GONE)
+    if not any(value == action.value and type(value) is type(action.value) for value in first(setting.values, facts.holds) or ()):
+        return Refusal(Why.NOT_OFFERED)
+    told = steps.put(save.story, catalogue, facts, {action.state: SetTo(action.value)}, since(save.calendar))
+    return _applied(settled(replace(save, story=told.story), catalogue, seam), catalogue, Chosen(card.id, action.state), seam)
+
+
+def _sent(catalogue: Catalogue, town: Town, action: Send) -> Change | Refusal:
+    """Only the tap that starts a card is built. Nobody can be sent before item E5 has parties leave, nor a card be started whose outcome
+    item E6 is to roll."""
+    card = catalogue.cards.get(action.card)
+    if card is None or not is_open(town, card):
+        return Refusal(Why.GONE)
+    if isinstance(card.doer, ByParty) and not card.at_share or card.outcomes:
+        return Refusal(Why.NOT_BUILT)
+    if action.people:
+        return Refusal(Why.BAD_SHAPE)
+    return Sent(card.id) if _can_tap(town, card) else Refusal(Why.GONE)
+
+
+def _can_tap(town: Town, card: Card) -> bool:
+    state = state_of(town.economy, card.id)
+    return taps(card, town.facts) and between(state, card) and not state.tapped
+
+
+def _has(town: Town, mix: MixId) -> bool:
+    return any(m.id == mix for m in town.economy.mixes)
+
+
+def _here(town: Town, who: PersonId | CrewId) -> bool:
+    return who == PLAYER or who in in_town(town) or who in crews_now(town)
+
+
+def _mix(catalogue: Catalogue, town: Town, action: SaveMix) -> Change | Refusal:
+    """A card that isn't open can stay in a mix that has it, but not come into one."""
+    was = next((m for m in town.economy.mixes if m.id == action.mix), None)
+    name = action.name if action.name is not None else was.name if was else None
+    inside = [part.card if isinstance(part, CardShare) else part.mix for part in action.parts]
+    mixes = {m.id: m.parts for m in town.economy.mixes} | {action.mix: action.parts}
+    if name is None or len(set(inside)) < len(inside) or any(p.share_bp <= 0 for p in action.parts) or sum(p.share_bp for p in action.parts) > WHOLE:
+        return Refusal(Why.BAD_SHAPE)
+    if any(isinstance(p, MixShare) and (p.mix not in mixes or _holds(mixes, p.mix, action.mix)) for p in action.parts):
+        return Refusal(Why.BAD_SHAPE)
+    kept = {p.card for p in (was.parts if was else ()) if isinstance(p, CardShare)}
+    for part in action.parts:
+        if isinstance(part, CardShare) and part.card not in kept:
+            card = catalogue.cards.get(part.card)
+            if card is None or finished(state_of(town.economy, card.id), card) or not town.facts.holds(card.when):
+                return Refusal(Why.GONE)
+    return orders.MixSaved(Mix(action.mix, name, action.parts))
+
+
+def _holds(mixes: dict[MixId, tuple[CardShare | MixShare, ...]], mix: MixId, sought: MixId) -> bool:
+    """`sought` is `mix` or somewhere inside it. The saved mixes have no circle but one that goes through `sought`."""
+    return mix == sought or any(_holds(mixes, p.mix, sought) for p in mixes.get(mix, ()) if isinstance(p, MixShare))
+
+
+def _rules(catalogue: Catalogue, town: Town, action: SetRules) -> Change | Refusal:
+    if not _here(town, action.who) or not all(_has(town, rule.mix) for rule in action.rules):
+        return Refusal(Why.GONE)
+    if not all(_rule_fits(catalogue, rule) for rule in action.rules):
+        return Refusal(Why.BAD_SHAPE)
+    return orders.RulesSet(action.who, action.rules)
+
+
+def _rule_fits(catalogue: Catalogue, rule: MixRule) -> bool:
+    match rule.when:
+        case StoreLevel(store, over, level, until):
+            return store in catalogue.stores and min(level, until) >= 0 and (until <= level if over else until >= level)
+        case SeasonIs(season):
+            return SEASON in catalogue.states and season in catalogue.states[SEASON].values
+        case Otherwise():
+            return True
+
+
+def _split(save: Save, catalogue: Catalogue, action: SplitStore, seam: Seam) -> Change | Refusal:
+    parts = dict(action.shares_bp)
+    if len(parts) < len(action.shares_bp) or any(bp < 0 for bp in parts.values()) or sum(parts.values()) > WHOLE:
+        return Refusal(Why.BAD_SHAPE)
+    users = seam.users(save.economy, catalogue, facts_of(save, catalogue, seam), action.store) | set(save.economy.orders.splits.get(action.store, ()))
+    if action.store not in catalogue.stores or not parts.keys() <= users:
+        return Refusal(Why.GONE)
+    return orders.StoreSplit(action.store, parts)

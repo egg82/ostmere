@@ -4084,7 +4084,8 @@
           "left_out",
           "party_size",
           "not_offered",
-          "bad_shape"
+          "bad_shape",
+          "not_built"
         ],
         "title": "Why",
         "type": "string"

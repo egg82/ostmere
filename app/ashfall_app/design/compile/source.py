@@ -118,6 +118,12 @@ class Source:
             raise ValueError(f"names a rate that isn't there: {name}")
         return EffectId(f"{stretch or at}/{bare}")
 
+    def spot(self, name: str) -> str:
+        """A spot in a picture."""
+        if all(name != r["id"] or r["picture"] is None for _, r in self.rows["spots"]):
+            raise ValueError(f"no spot in a picture is called {name}")
+        return name
+
     def opened(self, at: str, when: Condition, *more: Condition) -> Condition:
         """With the stretch having opened joined: nothing of a stretch takes part before it (EN1)."""
         return both(Atom(Fact.OPENED, self.stretches[at].id), when, *more)

@@ -8,21 +8,24 @@ from fractions import Fraction
 from ..design.cards import Card, Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts, Name
+from ..design.ids import StateId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.state import Pause
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
-from .again import returned, taken_over
+from .again import left, returned, taken_over
+from .cardlife.away import let_go
 from .cards import finish, paces, started, withdrawn
 from .fires import fired
 from .live import LiveFacts
 from .measures import FULL, WEEK, Seen, counts, turns
 from .night import LIT, darkened, went_dark
+from .hands.claims import left_of, on_owed, pace
 from .hands.mixes import latched, marks, order_now
 from .hands.people import hands_now, room_now
 from .plan import plan_of
 from .settling.balance import table
 from .shares import NONE, Held, Table, Use, Worker
-from .state import CardState, Economy, Finished, Trip
+from .state import CardState, Claim, Economy, Finished, Trip
 from .stores import (Backing, Town, amount_in, backings_now, cap, how_held, is_out, lasts_now, leaves_now, lesser_heat_now, open_backings,
                      put, uses, wanting)
 
@@ -58,6 +61,8 @@ class Instant:
     full: frozenset[StoreId]
     filled: frozenset[StoreId]
     """Those that something in town fills, at whatever pace."""
+    owed: Mapping[int, Fraction]
+    """Hands on each of Economy.claims that is being worked off."""
 
 
 def moved(rate: Fraction, since: int, to: int) -> int:
@@ -86,7 +91,9 @@ class Loop:
         self.sets: tuple[Sets, ...] = ()
         """Settings that fell, for the story to put before anything else moves."""
         self.afresh: tuple[Name, ...] = ()
-        """What a card that started afresh, or went over to another, has changed. The facts must be read again."""
+        """What a card that started afresh, went over to another or sent its people out has changed. The facts must be read again."""
+        self.turned = False
+        """One of the `watched` counts has changed, for the story to see before anything else moves."""
 
     def now(self) -> Instant:
         """At dusk the lamps' oil is read too, against every lamp that is set to burn."""
@@ -120,7 +127,7 @@ class Loop:
         held = how_held(town, wants, caps)
         full = frozenset(s for s, how in held.items() if how.full and not how.wanted_by)
         filled = frozenset(s for u in running for s, _ in u.makes)
-        return Instant(town, self._table((running, workers, held, room_now(town, workers))), caps, wants, full, filled)
+        return Instant(town, self._table((running, workers, held, room_now(town, workers))), caps, wants, full, filled, on_owed(workers))
 
     def _table(self, asked: Asked) -> Table:
         for known, found in self.settled:
@@ -130,13 +137,20 @@ class Loop:
         self.settled = [(asked, found), *self.settled[:KEPT - 1]]
         return found
 
-    def run(self, to: int) -> Finished | None:
+    def run(self, to: int, watched: frozenset[StateId] | None = None) -> Finished | None:
+        """`watched` has the counts that the story settles by. With it given, the loop stops as one of them changes and as a party leaves,
+        for the story to look. Without, nobody is listening."""
+        self.now()
+        before = {state: self.live.counts[state] for state in (watched or frozenset()) & self.live.counts.keys()}
         while True:
             at = self.now()
+            self.turned = any(self.live.counts[state] != value for state, value in before.items())
+            if self.turned:
+                return None
             if (paid := fired(at.town)) != self.economy:
                 self.economy = paid
                 continue
-            for change in (returned, taken_over):
+            for change in (returned, taken_over, let_go):
                 self.economy, self.afresh = change(at.town)
                 if self.afresh:
                     return None
@@ -145,7 +159,10 @@ class Loop:
             if self.sets:
                 return None
             if (begun := started(at.town)) != self.economy:
+                self.afresh = () if watched is None else left(self.economy, begun)
                 self.economy = begun
+                if self.afresh:
+                    return None
                 continue
             done = next_finish(at)
             if self.economy.time == to and not (done and done[0] == to):
@@ -174,7 +191,7 @@ def events(at: Instant) -> list[int]:
     marked = [*turns(Seen(at.town, at.table, at.full)), *marks(economy)]
     for store, rate in at.table.rates.items():
         there = amount_in(economy, store)
-        lines = [at.caps[store], *([at.caps[store] - _an_hour(at, store)] if store in economy.parted else []),
+        lines = [at.caps[store] + (there > at.caps[store]), *([at.caps[store] - _an_hour(at, store)] if store in economy.parted else []),
                  *(p.resume_at for p in economy.pauses if p.store == store), *(m for s, m in marked if s == store),
                  *(math.ceil(b.floor * QUANTITY_SCALE) + 1 for b in open_backings(at.town) if b.reserve == store)]
         out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in lines]
@@ -183,6 +200,8 @@ def events(at: Instant) -> list[int]:
     for (card, store), left in at.wants.items():
         more = left - amount_in(economy, store)
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
+    out += [reaches(pace(hands), economy.time, left_of(economy.claims[n])) for n, hands in at.owed.items()]
+    out += [case.ends for case in economy.cases]
     out += [since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL)]
     return [when for when in out if when is not None and when > economy.time]
 
@@ -204,7 +223,19 @@ def after(at: Instant, to: int) -> Economy:
         assert state.work is not None
         done = min(left, moved(hands / RATE_SCALE, economy.time, to))
         cards[card] = replace(state, work=replace(state.work, start_value=state.work.start_value + done))
-    return replace(economy, time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards)
+    claims = tuple(c for n, claim in enumerate(economy.claims) if (c := _worked(at, n, claim, to)))
+    return replace(economy, time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims)
+
+
+def _worked(at: Instant, place: int, claim: Claim, to: int) -> Claim | None:
+    """None once it is worked off and nothing waits on it."""
+    if claim.done_at is not None:
+        return claim
+    more = min(left_of(claim), moved(pace(at.owed.get(place, NONE)), at.town.economy.time, to))
+    after = replace(claim, work=replace(claim.work, start_value=claim.work.start_value + more))
+    if left_of(after):
+        return after
+    return replace(after, done_at=to) if claim.source in at.town.plan.awaiting else None
 
 
 def _noted(at: Instant) -> Economy:

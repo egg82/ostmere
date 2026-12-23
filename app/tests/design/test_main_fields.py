@@ -1,13 +1,14 @@
 """Each field the sheets gained on main, seen in a compiled record of the real catalogue."""
 from dataclasses import fields
 from fractions import Fraction
+from typing import Any
 
 from ashfall_app.design.cards import Card, Standing
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile import owed
-from ashfall_app.design.effects import After, Effect, Holder, Measured, On, StateTarget, StoreTarget
-from ashfall_app.design.ids import EffectId, StateId
-from ashfall_app.design.records import Answer, StateDef, Stretch
+from ashfall_app.design.effects import After, Effect, Holder, Measured, On, PersonTarget, StateTarget, StoreTarget
+from ashfall_app.design.ids import PLAYER, EffectId, StateId
+from ashfall_app.design.records import Answer, PieceTarget, Screen, StateDef, Stretch
 from ashfall_app.engine.core.ids import CardId, StoreId
 
 
@@ -34,7 +35,7 @@ def test_a_rates_new_fields(made: Catalogue) -> None:
 def test_every_holder_is_a_caps(made: Catalogue) -> None:
     """The next rows of the vocabulary's `in` need a home too."""
     assert {e.held_in for e in made.effects.values() if e.held_in} == set(Holder)
-    assert rate(made, "i-4/r_cellar_roots").held_in is Holder.CELLAR and rate(made, "i-4/r_cellar_roots").amount == Fraction(48)
+    assert rate(made, "i-4/r_cellar_roots").held_in is Holder.CELLAR and rate(made, "i-4/r_cellar_roots").amount == Fraction(96)
 
 
 def test_a_states_a_cards_an_answers_and_a_stretchs_new_fields(made: Catalogue) -> None:
@@ -51,7 +52,38 @@ def test_a_states_a_cards_an_answers_and_a_stretchs_new_fields(made: Catalogue) 
     assert [s.id for s in made.stretches if s.drops_waiting] == ["after-the-ending"]
 
 
+def test_where_people_things_and_cards_are_drawn(made: Catalogue) -> None:
+    of = {kind: [s for s in made.screens if s.kind == kind] for kind in ("people", "scene", "spots", "pages")}
+    with_whom = {s.id: s.goes_with[""] for s in of["scene"] if s.goes_with}
+    assert with_whom["second_anchor"] == PieceTarget("anchor_stone") and with_whom["the_dog"] == PersonTarget(PLAYER)
+    sides = [(s, side, s.fields[side]) for s in of["people"] for side in ("day", "night") if s.fields[side]]
+    follows, works = ({(s.id, s.stretch, side) for s, side, there in sides if word in spots(there)} for word in ("follows", "work"))
+    assert follows == {(s.id, s.stretch, side) for s in of["people"] for side in s.goes_with} and follows
+    assert works == {(s.id, s.stretch, side) for s in of["people"] for side in s.idle} and works
+    assert {s.fields["night"] for s in of["scene"] if s.id == "track"} == {None}
+    turned = {s.id: s.instead for s in of["spots"] if s.instead}
+    assert turned and {case.value for cases in turned.values() for case in cases} <= {s.id for s in of["spots"]}
+    lists = {(s.id, name) for s in of["pages"] for name in ("name", "picture") if isinstance(s.fields[name], tuple)}
+    assert lists == {("town", "name"), ("watch", "picture"), ("house", "picture")}
+    placed = {i: [case.value for case in c.spot] for i, c in made.cards.items() if c.spot}
+    assert len(placed) == 203 and placed[CardId("anchor")] == ["forge", "gallery_face", "beds", "post_fire"]
+
+
+def spots(there: Any) -> list[str]:
+    """The spots of one side, but for one that is read from a record further down."""
+    spot = there["spot"]
+    if "spot" in there.get("before", {}):
+        return []
+    return [spot] if isinstance(spot, str) else [case.value for case in spot]
+
+
+def test_a_rate_names_who_has_to_be_on_the_trip(made: Catalogue) -> None:
+    assert {e.id: e.person for e in made.effects.values() if e.person} == {EffectId("ii-7/r_strip_meat"): "john"}
+    assert {e.id for e in made.effects.values() if e.as_they_leave} == {"ii-7/r_strip_meat", "iv-1/r_clerk_bread", "iv-2/r_cold_bread"}
+
+
 def test_what_is_owed_is_there(made: Catalogue) -> None:
-    kinds = (Card, Standing, Effect, StateDef, Stretch, Answer)
+    kinds = (Card, Standing, Effect, StateDef, Stretch, Answer, Screen)
     assert owed.FIELDS and all(kind in kinds and name in {f.name for f in fields(kind)} for kind, name in owed.FIELDS)
+    assert owed.PASSED.keys() <= {(s.kind, name) for s in made.screens for name in s.fields}
     assert {Measured(name) for name in owed.COUNTED} <= {t for e in made.effects.values() for t in e.each}

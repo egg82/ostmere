@@ -27,7 +27,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture` |
 | `pictures.jsonl` | one picture the game draws | `picture`, `shows`, `size`, `states`, `art` |
-| `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `during` |
+| `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `during`, `instead` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
 | `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
 | `acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
@@ -154,7 +154,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 | `return` | the coming-home scene: an opener, what was finished while the player was away (`built:<card>`; nothing if nothing was), then what is waiting |
 
 For `goal` and `built:`, the latest stretch that has any line for the slot speaks and the earlier ones don't. `return` works by
-`seq`: 1 is the opener, 2 what was finished, 3 what is waiting, and a later stretch replaces only the ones it writes. A person's
+`seq`: 1 is the opener, 2 what was finished, 3 what is waiting (a line for 2 plays with `{built}` empty if nothing was, and isn't shown if that leaves it no words), and a later stretch replaces only the ones it writes. A person's
 records in `people.jsonl` fall back: the latest stretch's are looked at first, in file order, and the first whose `when` holds is the one used.
 If none of them holds, the stretch before's are looked at, and so on. Journal lines from earlier stretches can still play,
 and so can chatter from earlier stretches of the same act. An act's chatter stops when the next act opens.
@@ -252,6 +252,8 @@ game:<name>                  anything else only the game knows
 - Spoiling is taken at dawn, from what the night's use has left and before the night's income arrives. Where two such rates act on the same food the larger is used, and they never add up. One that is `per: season` is taken once in each season its `when` names, at the first dawn it holds.
 - What hurts, marks or cracks is rolled once for each dawn after a day the player looked in, and never for days away.
 - `after` on a rate that pays once is `{"rate", "days"}`: it pays at that many dawns after the hours of the rate it names, one of the same sheet, are worked off.
+- `person` in a rate's `acts` is for one that acts only on a trip that person is on.
+- A cap that is lowered takes nothing out of the store: what is over it stays until it is used, and nothing more comes in till then.
 - `every` in a rate's `acts` is for one that comes round at more than a dawn: `"per": "day", "every": 2` acts at every second dawn. Marian's trips are counted from `seen:charcoal_down` whatever is answered later, and she makes them only while she is at the patch, in town or at the post.
 - `days` is for how many days a rate acts from when its `when` first holds, once in the game. Days while the `when` doesn't hold aren't used up.
 - `from` on a rate names the store it comes out of, or what supplies an amount that is `game`. `pool` names the rate that says how much this one can move in all, as on a standing card.
@@ -274,7 +276,7 @@ game:<name>                  anything else only the game knows
 - Where two builds want the same store and it can't pay both, the one higher in the mix is paid first. They start in story order, and the player can move them.
 - What a party eats is part of the card's price, with whatever a rate adds to it. It is taken as they leave, by the settings of that moment, and a party that can't pay doesn't go.
   A rate that sets what a walk needs from a store stands in place of the card's own price in that store, and rates that add to it come on top.
-  What a rate `on` a `store` takes for each walk or trip leaves with them too, as far as the store has it, but is no price and stops nobody. What is made, lost on the way or taken by the season's bill is counted when that happens.
+  A rate with `"as_they_leave": true` takes from its store as the party leaves too, as far as the store has it, but is no price and stops nobody. Any other rate on a store is counted when the thing it is `for` happens.
 - `"at_share": true` on a card the player does alone: it runs at the share set for it on the player's bar, the player isn't out, and other one-place jobs over there can take what is left of the day.
 - `"at_once": true` on a card with `outcomes`: its people are there already, so nobody is sent. It finishes and rolls as soon as its `when` holds, in file order.
 - A card with stages whose `crew` is the player waits for their tap, even with no work and no price.
@@ -335,10 +337,12 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - While a store is empty, everything that draws on it lives off what comes in, in equal parts, and what one can't use goes to the others. All go back to their whole draw when it holds an hour of them together.
   A card does only the work its part feeds, and the rest of its share goes to the rest of the mix. With nothing coming in it stops, and it starts again by itself.
   A mix with nothing else in it stays the running mix. Its hands go to the town's cards, and the player's stay idle.
-- `slots` on a standing card's `crew` is the most people who can work on it at once, for each thing `per` names. The rest of their hands go to the rest of the mix.
+  Freed hands are handed on once, and only to cards that nothing holds back. A card that is held back keeps its pace even if they feed the store it waits for: what they make builds up there, and the card goes back to its whole draw at the combined hour. If handing on empties or fills another store, the cards on it slow down and what that frees is idle.
+  All of this is worked out again from the start whenever a store runs out, fills or reaches the hour, a card ends or a mix changes.
+- `slots` on a standing card's `crew` is the most people who can work on it at once, for each thing `per` names. A `face` is an ore face that its card has opened (`first_face`, then `sump`), lit or dark. The rest of their hands go to the rest of the mix.
 - Everybody eats 0.25 meals an hour, a child too, from the first hand-hour on `cook_pot`: from the town's store, or from an outpost's own where it has one. Somebody out on a job whose card takes food eats that. Every rate that gives a number of mouths is `shown`.
 - `by_itself` is how many it makes an hour with nobody on it, and such a card is never given a share.
-- `retired_by` is a condition, and the only one that may name a later sheet's records. While it holds the card isn't in the mix, and its share goes to the card that `share_to` names, or is idle if there is none. `share_to` is a card, or a list of `{"when", "card"}`, first match first. The new card takes the share of everybody who had one on the old, even if its `who` is one person: that is whose skill counts.
+- `retired_by` is a condition. It and a `when` in `share_to` are the only ones that may name a later sheet's records. While it holds the card isn't in the mix, and its share goes to the card that `share_to` names, or is idle if there is none. `share_to` is a card, or a list of `{"when", "card"}`, first match first. The new card takes the share of everybody who had one on the old, even if its `who` is one person: that is whose skill counts.
 - `pool` names the rate that says how much the card can make in all. When that is spent, the card ends, unless a rate puts some back, as `r_home_regrow` does: then it makes only what has come back, and the rest of its share goes to the rest of the mix.
 - `stage:` of a standing card is 1 from its first hand-hour. `sheets.py play` counts no takes or makes, except a card's `brings`.
 - An item in `ui-words.jsonl` that no standing card makes says in `comes_by` what fills it: a `job`, a `scene`, or `claim` where it is hours, places or carts and no store at all.
@@ -395,8 +399,14 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   `during` on a spot is a note for whoever draws the picture, and no condition: a spot can always be used, and a person's or a scene record's own `when` says who or what is there.
   `before` on a `day` or a `night` is for what stays as it was: `{"spot": "night", "pose": "day"}`, either or both, says which side to read it from in the next of that person's records down whose `when` holds.
   The rest of the same file comes first, then the stretches before, as when a record falls back. If that one has `before` too, look on down. Its words (`at`, `pose`) are then only for a reader. If none holds, or it has no such side, they aren't drawn.
-  A `pose` that names several is drawn as the first of them. `follows` means with whatever the words name, `work` means at the running card's spot, and `none` means nobody is drawn. A row fills in the order of
+  A `pose` that names several is drawn as the first of them. `none` means nobody is drawn. A row fills in the order of
   `people.jsonl`, whoever is in the scene first, and when a picture's places are gone the rest aren't drawn. With no `day` or `night`, somebody isn't there.
+- `with` stands beside a `spot` of `follows` and says what somebody, or a scene record, goes with: `{"person"}`, `{"piece"}` (a scene record's id) or `{"card"}`, exactly one of them. They are drawn next to it, and not at all if it isn't in the picture.
+- A `spot` of `work` is the `spot` of the running card, the newest one that has one. `idle` beside it is where they are when none has.
+- `spot` on a card is where in the town its work is done, and may be a list as a person's may. A card that is done away from the town, or by nobody, has none.
+- `instead` on a spot is a list of `{"when", "spot"}`, first match first: where people go who would be at it, while its `when` holds. The new spot's own `instead` is read too. Things stay where they are.
+- `null` for a scene record's `day` or `night` means that it isn't drawn then. Its other side still is.
+- `name` and `picture` of a page may be lists of `{"when", "name"}` and `{"when", "picture"}`, first match first. The town's name is used wherever the page is named, but the tab keeps its own word.
 - `acts`, on a rate and on each entry of `pays`: `on` (what kind of thing), `of` (which one), `op` (`add`, `take`, `times`, `divide`, `set`), `per`, and `scope` where it
   isn't the whole town. `for` is what `"per": "each"` counts: a state or a thing there are so many of now, which multiplies it, or a card, a beat or a raid, and then it acts once each time that happens. A walker is each one who went on that card, the player included.
   With `"per": "used"`, `for` is something that is used, made, moved or turned into something else, and the rate acts on each one as that happens, never times how many are in store. It is also for what is true of each one by itself, such as how long a warm stone lasts. `amount` is never read with its sign turned. `said` means that something else does the work, and `shown` that a number is only shown.
