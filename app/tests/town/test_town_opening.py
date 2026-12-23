@@ -1,4 +1,5 @@
 """Where i-0's own records put the player, from the first second on: never in a bed before there is a roof over it."""
+from collections.abc import Collection
 from fractions import Fraction
 from typing import Any
 
@@ -27,9 +28,9 @@ LIT = UP | {"done__strike_fire": True}
 
 
 def player(state: dict[str, Any], light: Light, monkeypatch: pytest.MonkeyPatch,
-           running: tuple[str, ...] = ()) -> list[tuple[str | None, int, int]]:
+           running: Collection[str] = ()) -> list[tuple[str | None, int, int]]:
     monkeypatch.setattr(sheets, "STRETCHES", ("i-0",))
-    held = {f"state__{card}_running": True for card in running}
+    held: dict[str, Any] = {f"state__{card}_running": True for card in running}
     seen = sheets.look(compiled(), light=light, running={"player": running}, state__player_is="town", **state, **held)
     assert seen is not None
     return [(f.pose, f.x, f.y) for f in seen.figures if f.person == "player"]
@@ -123,8 +124,8 @@ OPENED = {(Fact.DONE, "search_coat"): True, (Fact.DONE, "knap_edge"): True, (Fac
 @pytest.mark.parametrize("card", ["gather_wood", "forage", "woodcutting"])
 def test_a_card_on_its_mix_turn_takes_the_player_to_it(card: str, monkeypatch: pytest.MonkeyPatch) -> None:
     made = compiled()
-    hands = (Worker(((PLAYER, Fraction(1)),), ({CardId(card): Fraction(1)},)),)
-    loop = Played(holding(), made, {**FACTS, **OPENED}, Asks(lambda _: hands, backings_now, leaves))
+    mixed = (Worker(((PLAYER, Fraction(1)),), ({CardId(card): Fraction(1)},)),)
+    loop = Played(holding(), made, {**FACTS, **OPENED}, Asks(lambda _: mixed, backings_now, leaves))
     hands = now_of(made, begin(made), loop.now()).running[PLAYER]
     assert card in hands and counted(loop, f"{card}_running") is True
     at = {"gather_wood": ("carrying", 261, 171), "forage": ("picking", 384, 160), "woodcutting": ("carrying", 261, 171)}
