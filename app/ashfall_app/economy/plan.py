@@ -10,7 +10,7 @@ from ..design.effects import CardTarget, Do, Effect, Holder, Measured, On, Per, 
 from ..design.ids import EffectId, PlaceId, StateId
 from ..engine.core.ids import CardId, StoreId
 from .hands.gives import by_card, by_pay
-from .hands.hours import HAND_HOURS, by_awaited, held_daily, owed_once
+from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_once
 from .stages import goes
 
 HOURS = {Per.HOUR: 1, Per.DAY: 24, Per.WEEK: 168, Per.NIGHT: 12}
@@ -119,6 +119,10 @@ class Plan:
     def owed_once(self) -> tuple[Effect, ...]:
         passed_on = handed(self.catalogue)
         return tuple(e for e in self._brought if owed_once(e) and e.id not in passed_on)
+
+    @cached_property
+    def first_shares(self) -> tuple[Effect, ...]:
+        return tuple(e for e in self._brought if first_share(e))
 
     @cached_property
     def awaiting(self) -> Mapping[EffectId, tuple[Effect, ...]]:
