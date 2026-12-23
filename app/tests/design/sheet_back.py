@@ -1,7 +1,7 @@
 """A compiled record turned back into the form sheet_said.py gives the sheet's own."""
 from collections.abc import Callable, Mapping
 from fractions import Fraction
-from typing import Any
+from typing import Any, TypeGuard
 
 from sheet_said import every, full
 
@@ -162,14 +162,22 @@ def line(n: Line) -> Said:
             "fills": {k: blank(b) for k, b in n.blanks.items()}}
 
 
+def _is_mapping(value: object) -> TypeGuard[Mapping[str, object]]:
+    return isinstance(value, Mapping)
+
+
+def _is_tuple(value: object) -> TypeGuard[tuple[Any, ...]]:
+    return isinstance(value, tuple)
+
+
 def fields(found: Mapping[str, object]) -> Any:
     """What a page's record holds: tuples were lists, and cases were cases."""
     def back(value: object, key: str) -> Any:
         if isinstance(value, Atom | Not | Join):
             return when(value)
-        if isinstance(value, Mapping):
+        if _is_mapping(value):
             return {str(k): back(v, str(k)) for k, v in value.items()}
-        if isinstance(value, tuple):
+        if _is_tuple(value):
             if value and hasattr(value[0], "when"):
                 return cases(value, key)
             return [back(v, key) for v in value]

@@ -6,10 +6,11 @@ from typing import Any
 
 import pytest
 import sheet_back as back
-from sheet_said import Rows, condition, every, full, leaves, rows, said, tally
+from sheet_said import Rows, condition, every, full, is_list, is_record, leaves, rows, said, tally
 from test_compile_sheets import compiled, files
 
 from ashfall_app.design.effects import Effect
+from ashfall_app.design.ids import EffectId
 
 type Said = dict[str, Any]
 type Pair = tuple[str, Said, Said]
@@ -66,7 +67,8 @@ def own(at: str, got: Any, bars: Iterable[Any]) -> Any:
 
 def target(field: str, phrase: str, rate: str = "") -> Said:
     found = [r for _, r in raw()["targets"] if (r["field"], r["phrase"]) == (field, phrase)]
-    return next((r for r in found if rate in r.get("rates", ())), next((r for r in found if "rates" not in r), {}))
+    none: Said = {}
+    return next((r for r in found if rate in r.get("rates", ())), next((r for r in found if "rates" not in r), none))
 
 
 def with_stores(record: Said) -> Said:
@@ -147,11 +149,11 @@ def _card(r: Said, bars: list[Any]) -> Said:
     if again and again != "night" and not again.startswith("season:"):
         want["again"] = every(condition(again), *bars)
     who = r["who"]
-    if isinstance(who, dict):
+    if is_record(who):
         want.pop("crew", None)
         asked = condition(who["waits"]) if "waits" in who else every() if r.get("outcomes") else ("not", every())
         want["who"] |= {"waits": ("waits", asked), "least": want["who"].get("least", 1)}
-        always_out = [m["person"] if isinstance(m, dict) and "when" not in m else m for m in want["who"].get("leaves_out", [])]
+        always_out = [m["person"] if is_record(m) and "when" not in m else m for m in want["who"].get("leaves_out", [])]
         want["who"]["leaves_out"] = always_out + _laid_up(r, who)
     else:
         del want["who"]
@@ -191,7 +193,7 @@ def rates() -> Iterable[Pair]:
     assert len(raw()["rates"]) == sum(1 for i in effects if i.count("/") == 1)
     for at, r in raw()["rates"]:
         name = f"{at}/{r['id']}"
-        got, want = back.rate(effects[name]), counting(said("rates", r), name)
+        got, want = back.rate(effects[EffectId(name)]), counting(said("rates", r), name)
         want |= {"id": name}
         if "takes_over" in want:
             want["takes_over"] = [whole_rate(i) for i in want["takes_over"]]
@@ -221,7 +223,7 @@ def bill() -> Iterable[Pair]:
         bare: Callable[[list[str]], list[str]] = lambda ids: [named.get(i, i) for i in ids]
         want |= {"price": bare(r["price"]), "seasons": sorted(r["seasons"]), "pays": sorted(r["pays"])}
         want["unpaid"] = want.get("unpaid", {}) | {k: bare(want["unpaid"][k]) for k in ("off", "on") if k in want.get("unpaid", {})}
-        if isinstance(r["back"], list):
+        if is_list(r["back"]):
             want["back"] = bare(r["back"])
         yield b.id, full({"unpaid": {"sets": {}}} | want | {"sets": r.get("sets", {})}), full(back.bill(b))
 
@@ -232,7 +234,8 @@ def page(kind: str) -> Iterable[Pair]:
     for (at, r), s in zip(in_order(kind), made, strict=True):
         want = said(kind, r)
         same = {x["id"]: a for a, x in raw()[kind]} if kind in ("scene", "screen") else {}
-        shared = {i for i, n in Counter(x.get("id") for _, x in raw()[kind]).items() if n > 1} if same else set()
+        ids = Counter[str | None](x.get("id") for _, x in raw()[kind])
+        shared = {i for i, n in ids.items() if n > 1} if same else set[str | None]()
         for field in ("same_as", "ends", "keeps", "takes_over"):
             if same and field in want:
                 listed = want[field] if isinstance(want[field], list) else [want[field]]

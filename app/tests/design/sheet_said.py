@@ -6,7 +6,7 @@ import re
 from collections import defaultdict
 from collections.abc import Iterator, Mapping
 from fractions import Fraction
-from typing import Any
+from typing import Any, TypeGuard
 
 type Rows = dict[str, list[tuple[str, dict[str, Any]]]]
 
@@ -37,6 +37,14 @@ def rows(files: Mapping[str, str]) -> Rows:
         texts = [files[path]] if name.endswith(".json") else files[path].splitlines()
         out[kind] += [(folder, json.loads(t, parse_float=Fraction)) for t in texts if t.strip()]
     return out
+
+
+def is_record(value: object) -> TypeGuard[dict[str, Any]]:
+    return isinstance(value, dict)
+
+
+def is_list(value: object) -> TypeGuard[list[Any]]:
+    return isinstance(value, list)
 
 
 def every(*parts: Any) -> Any:
@@ -73,16 +81,17 @@ def condition(text: str) -> Any:
 
 def number(value: Any) -> Any:
     """`game`, `all`, `room`, a state's name: a word stays one."""
-    plain = isinstance(value, bool) or value is None or isinstance(value, str) and not re.fullmatch(r"-?[\d.]+(/\d+)?", value)
-    return value if plain else Fraction(value)
+    if value is None or isinstance(value, bool) or isinstance(value, str) and not re.fullmatch(r"-?[\d.]+(/\d+)?", value):
+        return value
+    return Fraction(value)
 
 
 def normal(value: Any, key: str = "") -> Any:
-    listed = isinstance(value, list) and value and isinstance(value[0], dict) and "when" in value[0]
+    listed = is_list(value) and bool(value) and is_record(value[0]) and "when" in value[0]
     if (key in CASES or key in DRAWN and listed) and value is not None:
         inner = (CASES | DRAWN)[key]
-        return [{"when": condition(c["when"]), inner: _plain(c[inner], inner)}
-                for c in (value if listed else [{"when": "always", inner: value}])]
+        given: list[dict[str, Any]] = value if listed else [{"when": "always", inner: value}]
+        return [{"when": condition(c["when"]), inner: _plain(c[inner], inner)} for c in given]
     return _plain(value, key)
 
 
@@ -91,10 +100,10 @@ def _plain(value: Any, key: str) -> Any:
         return {k: number(v) for k, v in value.items()}
     if key == "sets":
         return value
-    if isinstance(value, dict):
+    if is_record(value):
         return {k: normal(v, k) for k, v in value.items()}
-    if isinstance(value, list):
-        return [_plain(v, key) if not isinstance(v, dict) else _plain(v, "") for v in value]
+    if is_list(value):
+        return [_plain(v, "" if is_record(v) else key) for v in value]
     if key in CONDITIONS and isinstance(value, str):
         return condition(value)
     return number(value) if key in NUMBERS else value
@@ -102,10 +111,10 @@ def _plain(value: Any, key: str) -> Any:
 
 def full(value: Any) -> Any:
     """Without what says nothing: null, false, `always`, and empty lists and objects. A record of `sets` is kept whole."""
-    if isinstance(value, dict):
+    if is_record(value):
         inner = {k: v if k == "sets" else full(v) for k, v in value.items()}
         return {k: v for k, v in inner.items() if v is not None and v is not False and v != [] and v != {} and v != [{}] and v != every()}
-    if isinstance(value, list):
+    if is_list(value):
         return [full(v) for v in value]
     return value
 
@@ -117,10 +126,10 @@ def said(kind: str, record: dict[str, Any]) -> dict[str, Any]:
 
 
 def leaves(value: Any, at: str = "") -> Iterator[tuple[str, Any]]:
-    if isinstance(value, dict):
+    if is_record(value):
         for k, v in value.items():
             yield from leaves(v, f"{at}.{k}")
-    elif isinstance(value, list):
+    elif is_list(value):
         for v in value:
             yield from leaves(v, at)
     else:
