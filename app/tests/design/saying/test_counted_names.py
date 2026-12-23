@@ -11,6 +11,7 @@ from ashfall_app.design.ids import BeatId, EffectId, PersonId, StateId, StretchI
 from ashfall_app.design.saying.sums import Answer, NoNumber
 from ashfall_app.design.sum_language import Ref
 from ashfall_app.economy.state import CardState, Hurt, Trip
+from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
@@ -138,3 +139,11 @@ def test_r478_the_cellars_room_for_strips_is_its_cap_on_meat_less_the_meat_and_t
     save = cellared(made, "cold")
     held = [stocked(save, meat=meat, smoked_strips=strips) for meat, strips in ((0, 0), (10, 0), (0, 10), (10, 25), (30, 30))]
     assert [asked(made, at, "cellar_room_strips") for at in held] == [48, 38, 38, 13, 0]
+
+
+def test_the_iron_in_the_ore_and_charcoal_in_store_is_said_as_the_forges_line_takes_them(made: Catalogue) -> None:
+    """o_iron.left's own example is forty iron: 160 ore and 80 charcoal, and what is over makes none."""
+    save = begun(made)
+    now = save.economy.time
+    stores = {**save.economy.stores, StoreId("ore"): put(units(163), now), StoreId("charcoal"): put(units(90), now)}
+    assert asked(made, replace(save, economy=replace(save.economy, stores=stores)), "iron_could_make") == 40
