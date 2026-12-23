@@ -21,13 +21,13 @@ from .fires import fired
 from .live import LiveFacts
 from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, turns
 from .night import LIT, darkened, went_dark
-from .hands.claims import left_of, on_owed, pace
+from .hands.claims import left_of, on_owed, pace, worked
 from .hands.mixes import latched, marks, order_now
 from .hands.people import hands_now, room_now
 from .plan import plan_of
 from .settling.balance import table
 from .shares import NONE, Held, Table, Use, Worker
-from .state import CardState, Claim, Economy, Finished, Trip
+from .state import CardState, Economy, Finished, Trip
 from .limits.floors import backings_now
 from .limits.pools import POOLED, pool_left
 from .skills.learning import lifted, practised, turns_at
@@ -246,23 +246,12 @@ def after(at: Instant, to: int) -> Economy:
         assert state.work is not None
         done = min(left, moved(hands / RATE_SCALE, economy.time, to))
         cards[card] = replace(state, work=replace(state.work, start_value=state.work.start_value + done))
-    claims = tuple(c for n, claim in enumerate(economy.claims) if (c := _worked(at, n, claim, to)))
+    claims = tuple(c for n, claim in enumerate(economy.claims) if (c := worked(claim, moved(pace(at.owed.get(n, NONE)), economy.time, to), at.town.plan.awaiting, to)))
     if to > economy.time and digging(at.town.plan, at.table):
         tallies[DUG] = economy.dusk
     return replace(economy, time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims,
                    skills=practised(at.town, at.table.each, to),
                    tallies=tallies)
-
-
-def _worked(at: Instant, place: int, claim: Claim, to: int) -> Claim | None:
-    """None once it is worked off and nothing waits on it."""
-    if claim.done_at is not None:
-        return claim
-    more = min(left_of(claim), moved(pace(at.owed.get(place, NONE)), at.town.economy.time, to))
-    after = replace(claim, work=replace(claim.work, start_value=claim.work.start_value + more))
-    if left_of(after):
-        return after
-    return replace(after, done_at=to) if claim.source in at.town.plan.awaiting else None
 
 
 def _noted(at: Instant) -> Economy:
