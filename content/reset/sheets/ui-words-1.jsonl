@@ -195,7 +195,7 @@
 {"id": "rate_of", "kind": "heading", "text": "What changes {store}", "where": "head and stores", "serves": "SC44 SC45 SC46", "from": "new"}
 {"id": "yours", "kind": "heading", "text": "Yours", "where": "head and stores", "serves": "SC44 SC45 SC46", "from": "today:app/ashfall_app/rules/opening.toml#ui.ledger.yours"}
 {"id": "book", "kind": "heading", "text": "Book", "where": "Book", "serves": "SC51 SC52", "from": "today:app/ashfall_app/rules/opening.toml#ui.tab.book"}
-{"id": "journal", "kind": "heading", "text": "Journal", "where": "Book", "serves": "SC51 SC52", "from": "new"}
+{"id": "journal_pages", "kind": "heading", "text": "Journal", "where": "Book", "serves": "SC51 SC52", "from": "new"}
 {"id": "people", "kind": "heading", "text": "People", "where": "Book", "serves": "SC51 SC52", "from": "new"}
 {"id": "happened", "kind": "heading", "text": "What happened", "where": "Book", "serves": "SC51 SC52", "from": "new"}
 {"id": "waiting", "kind": "heading", "text": "Waiting on you", "where": "Book", "serves": "SC51 SC52", "from": "sheet:ii-3/card_waiting.1"}

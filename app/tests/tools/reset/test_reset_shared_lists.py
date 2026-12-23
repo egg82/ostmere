@@ -54,3 +54,10 @@ def test_a_caption_with_no_sound_to_tell_of_is_found(change: Record) -> None:
     if change.get("sound", "") is None:
         del played["sound"]
     assert f"{sheets[0].id}: screen {played['id']}: a caption goes on a sound that plays, in words" in fields.problems(sheets, ROOT)
+
+
+def test_a_page_word_that_is_there_twice_is_found() -> None:
+    ui = shared(ROOT, "ui-words")
+    assert list(fields.twice(ui)) == []
+    again = next(w for w in ui if w["kind"] == "heading")
+    assert list(fields.twice([*ui, {**again, "kind": "state"}])) == [f"ui-words: {again['id']} is there more than once, as heading, state"]

@@ -1,6 +1,6 @@
 1. The second half is written, in lines-2.jsonl, and the daily lines in lines-3.jsonl.
 2. The plain roof isn't here. o_hall is never left in this stretch, and the path's "left until the Drift ends" falls at II-5's season turn. Proposed: II-5 puts up the plain roof.
-3. Shoring saves fourteen poles, so the shored hall takes 10 or 2. A stage's input can't differ from the next stage's, so the list says 2.5 or 0.5 a stage. The build must round so that the total is 10 or 2, or the format needs inputs by stage.
+3. Shoring saves fourteen poles, so the shored hall takes 10 or 2. A stage's input can't differ from the next stage's, so the list said 2.5 or 0.5 a stage. Settled: the inputs go by stage, 3, 3, 2 and 2, or 1, 1, 0 and 0.
 4. `fall` sets the hurts on one of its leave lines, because a beat's `sets` has no `when`. Ruled right as it is.
 5. Marian's terms can change once season=clear. Ruled.
 6. The first cart's two drivers are fixed by who is hurt, so the player picks whether to send, not whom. Ruled.

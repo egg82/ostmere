@@ -185,10 +185,13 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   `amount` the number. A line or a card may say the number, but this is where the build reads it.
 - An answer whose effect isn't in `sets`, `cost`, a card's `pays` or a rate does nothing.
 - Everybody's day is 24 hand-hours, the player's too, and so is a day's work wherever a line counts work in days or in people for a day.
-- It is dark for twelve hours, the last twelve before dawn, in every season. A rate `for` `after_dark` acts in those hours and no others.
+- Dawn is at 05:00 on the player's own clock. It is dark for twelve hours, from 17:00 to dawn, in every season. A rate `for` `after_dark` acts in those hours and no others.
 - A daily claim in hand-hours is a line of its own in the mix, filled before the shares the player sets. If there aren't the hands for it, nothing happens and nothing is owed.
 - What burns, pays or makes runs every night. What hurts, marks or cracks is rolled once for each dawn after a day the player looked in, and never for days away.
 - `days` is for how many days a rate acts from when its `when` first holds, once in the game. Days while the `when` doesn't hold aren't used up.
+- `from` on a rate names the store it comes out of, or what supplies an amount that is `game`. `pool` names the rate that says how much this one can move in all, as on a standing card.
+- A `floor` is the least a store is drawn down to. Only `r_feast_reserve` may go under one.
+- A rate `for` a count, such as `grown_days`, acts once for each that it stands at. One `for` `short_party` acts only on such a job, once.
 - `cart_days` is the carts that a need ties up. `unit` is what `amount` is counted in, and it counts: 24 hand-hours are a day's work, and a percentage is of what the rate acts on.
 - A rate that is `per: season` on another rate's number acts at each turn after its `when` first held.
 - A number that is a fraction and no exact decimal is written as one, `"1/3"` or `"2/3"`, here and in a card's `work_hh` and `odds`, and is worked exactly. Every other number is exact as it stands.
@@ -281,7 +284,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - The bill ends at `o_go_on`. Its list goes from the screen with its order and its button, and so does any price in hand-hours still in the mix. Nothing falls due after that, and a guard or a ward that stands then stands for good, with its rates. The hair at the gate and the walkers' cord are no longer drawn (`wards_swept`), but what they saved is still saved.
   Rates that no line of the bill names, such as `r_sink` and the `r_tend_` rates, go on unchanged, and so does the number of raids a season.
   Every line whose `back` is `pay` counts as paid from then on, so what its `unpaid` turned off, held or cleared comes back. A guard that is `none` stays `none`, and piles that have fallen wait for `piles_again`. What `o_go_on` sets does the same for the near runs and the causeway.
-- A line's name in `ui-words.jsonl` has its `id` and the kind `bill`.
+- A line's name in `ui-words.jsonl` has its `id` and the kind `bill`. A setting may have the same `id`; no other two rows do.
 
 ## Rules for writers
 
