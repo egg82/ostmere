@@ -188,8 +188,8 @@ class Learned:
     """Hand-seconds of lessons, for when the next part opens."""
     ahead: int = 0
     """Those of a part that has opened, which are being paid out."""
-    old: int = 0
-    """The level the player had as the sheets began."""
+    old: int = 1
+    """The level before any lift: 1, or what the opening left the player with."""
     part: int = 0
     """Of the next hand-second of `work`, in thousandths."""
 
