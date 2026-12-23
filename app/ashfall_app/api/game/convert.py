@@ -69,7 +69,7 @@ def _store(n: Names, v: View, i: int) -> around.Store:
     return around.Store(
         store=s.store, name=n(Named.STORE, s.store), at_place=None if s.place is None else n.thing(Named.PLACE, s.place),
         new=s.new, now=None if s.now is None else n.motion(s.now), cap=s.cap, fills_at=s.fills_at, empties_at=s.empties_at,
-        sources=[around.Source(source=k, name=n(Named.SOURCE, k), rate=r) for k, r in s.sources], made_by=list(s.made_by),
+        sources=[around.Source(source=k, name=None if k is None else n(Named.SOURCE, k), rate=r) for k, r in s.sources], made_by=list(s.made_by),
         split=[around.Split(consumer=k, name=n(Named.CONSUMER, k), share=bp) for k, bp in s.split],
     )
 

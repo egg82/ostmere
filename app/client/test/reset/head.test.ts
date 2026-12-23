@@ -91,6 +91,13 @@ assert.deepEqual(part(".store-have"), ["0 / 40", "40 / 40", "7 / 40", "9 / 40", 
 assert.ok([".store-have", ".store-rate", ".rate-list"].every((s) => rows[6]!.querySelector(s)!.hidden));
 assert.deepEqual(rows[2]!.querySelectorAll(".rate-list > li").map((n) => n.textContent), ["Nothing is changing it."]);
 
+// what the named rows don't account for is a row with its figure and no name
+p = await page(["head/hard"]);
+tile(p, "stores").click();
+const list = p.root.querySelectorAll(".store-row")[3]!.querySelectorAll(".rate-list > li");
+assert.equal(list.length, 6);
+assert.equal(list[5]!.querySelector(".source-rate")!.textContent, list[5]!.textContent.trim());
+
 // in every payload, what the list says adds up to what the rate says, as written
 const names = filesIn("fixtures/reset", ".json").map((f) => f.slice(0, -5));
 const number = (s: string): number => Math.round(Number(s.replace("\u2212", "-")) * 1000);

@@ -62,7 +62,7 @@ def store(thing: Thing, have: float, cap: int | None, sources: list[a.Source], *
     return a.Store.model_validate({**base, **over})
 
 
-def source(i: int | str, name: str, rate: int) -> a.Source:
+def source(i: int | str | None, name: str | None, rate: int) -> a.Source:
     return a.Source(source=f"c{i:02}" if isinstance(i, int) else i, name=name, rate=rate)
 
 

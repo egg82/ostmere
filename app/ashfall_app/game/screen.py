@@ -34,8 +34,9 @@ class StoreView:
     now: Segment | None
     """The page samples it against the clock, and reads from it how long the store lasts. None: nobody has counted it yet."""
     cap: int | None
-    sources: tuple[tuple[str, int], ...]
-    """Every effect and card on the rate, adding up to it."""
+    sources: tuple[tuple[str | None, int], ...]
+    """The rows of the rate, adding up to it: each card on screen that is on it, then what they don't account for as one row
+    with None (SC46)."""
     made_by: tuple[CardId, ...]
     """The cards on screen that make it (SC40)."""
     split: tuple[tuple[ConsumerId, int], ...]
