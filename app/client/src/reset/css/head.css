@@ -19,6 +19,10 @@ button.goal-line, .goal-way, .head-tile, .store-rate { cursor: pointer; }
 .goal-way { flex: 1; }
 .goal-way::after, .goal-line.goes::after { content: "\203A"; margin-left: auto; padding-left: .5rem; font-size: var(--t-story); font-style: normal; line-height: 1; }
 
+/* the countdown to the next new thing (head/coming.ts): plain text, no card */
+.coming-line { padding: .35rem 1rem; font-size: var(--t-meta); font-variant-numeric: tabular-nums; color: var(--ink); background: var(--bg); border-bottom: 1px solid var(--rule); }
+.coming-line[hidden] { display: none; }
+
 /* the needs that are on (head/felt.ts): each its shape and word, what it costs under it; a row of as many as fit */
 .felt { display: flex; flex-wrap: wrap; gap: .2rem .9rem; padding: .35rem 1rem; box-sizing: border-box; list-style: none; line-height: 1.3; font-size: var(--t-meta); background: var(--bg); border-bottom: 1px solid var(--rule); }
 .felt[hidden] { display: none; }

@@ -618,6 +618,7 @@
   "bill": null,
   "roads": [],
   "camp": null,
+  "coming": null,
   "felt": [],
   "needs": [],
   "picture": {
@@ -1774,6 +1775,14 @@
    {
     "word": "heading/rule_run",
     "text": "Use"
+   },
+   {
+    "word": "coming_new",
+    "text": "Something new"
+   },
+   {
+    "word": "coming_later",
+    "text": "Further on"
    },
    {
     "word": "heading/goal",

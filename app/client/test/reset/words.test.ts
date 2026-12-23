@@ -8,7 +8,8 @@ import { payload } from "./page";
 const SHEETS = "../../content/reset/sheets";
 type Row = { id: string; kind: string; text: string; plural?: string };
 const read = (file: string): Row[] => readFileSync(file, "utf8").trim().split("\n").filter(Boolean).map((r) => JSON.parse(r) as Row);
-const rows = readdirSync(SHEETS).filter((f) => f.startsWith("ui-words-")).flatMap((f) => read(`${SHEETS}/${f}`));
+// the opening's own sheet first: the page has a few words of its own there
+const rows = ["i-0/ui-words.jsonl", ...readdirSync(SHEETS).filter((f) => f.startsWith("ui-words-"))].flatMap((f) => read(`${SHEETS}/${f}`));
 // words whose sheet rows are still on their way: a row that has arrived says the same
 const coming = read("../tests/api/reset/coming_words.jsonl");
 assert.deepEqual(coming.filter((c) => rows.some((r) => r.id === c.id && r.kind === c.kind && r.text !== c.text)), []);

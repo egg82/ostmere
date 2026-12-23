@@ -536,6 +536,18 @@ export interface components {
             fails: boolean;
         };
         /**
+         * Coming
+         * @description The next new thing that comes by itself: when, and never what.
+         */
+        Coming: {
+            at: components["schemas"]["At"];
+            /**
+             * Later
+             * @description It is a day off or more: `coming_later` words it, and not `coming_new`.
+             */
+            later: boolean;
+        };
+        /**
          * Day
          * @description One person's or crew's row.
          */
@@ -1922,6 +1934,8 @@ export interface components {
             roads: components["schemas"]["Road"][];
             /** @description Null: nothing of the camp is shown yet. */
             camp: components["schemas"]["Camp"] | null;
+            /** @description The countdown to the next new thing. Null: there is no line. */
+            coming: components["schemas"]["Coming"] | null;
             /**
              * Felt
              * @description The player's own needs, in the order to draw them. Empty: none is on.

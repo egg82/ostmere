@@ -18,7 +18,7 @@ from ashfall_app.game.api import advance, party
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, encode
-from ashfall_app.game.screen import Party
+from ashfall_app.game.views.choices import Party
 from ashfall_app.game.work import Named
 from tests.economy.cardlife.test_parties import A, B, C, walk
 from tests.economy.small import HOUR, rate

@@ -15,7 +15,8 @@ from ...engine.core.ids import CardId, StoreId
 from ..actions import Refusal, Why
 from ..known import Seam
 from ..save import Save
-from ..screen import Odds, Party
+from ...economy.steps import Odds
+from ..views.choices import Party
 from ..told import HurtView
 from ..work import Named
 from .desk import Desk, desk

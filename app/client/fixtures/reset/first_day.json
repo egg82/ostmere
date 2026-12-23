@@ -561,6 +561,10 @@
    "held_at": null,
    "held_says": null
   },
+  "coming": {
+   "at": 17280420,
+   "later": false
+  },
   "felt": [
    {
     "need": "n01",
@@ -1744,6 +1748,14 @@
    {
     "word": "heading/rule_run",
     "text": "Use"
+   },
+   {
+    "word": "coming_new",
+    "text": "Something new"
+   },
+   {
+    "word": "coming_later",
+    "text": "Further on"
    },
    {
     "word": "heading/goal",

@@ -8,7 +8,8 @@ from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferI
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.game.actions import Refusal, Why
 from ashfall_app.game.drawn import Light, PersonView, Picture
-from ashfall_app.game.screen import AnswerView, CardView, DayBar, Party, QuestionView, StoreView, View
+from ashfall_app.game.screen import DayBar, StoreView, View
+from ashfall_app.game.views.choices import AnswerView, CardView, Party, QuestionView
 from ashfall_app.game.told import SceneView, SeasonView, Spoken, Voice
 from ashfall_app.game.work import CardGroup, DayView, Matters, Named, StageView
 

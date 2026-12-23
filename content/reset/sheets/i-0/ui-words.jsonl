@@ -51,3 +51,5 @@
 {"id": "camp_unnamed", "kind": "camp", "text": "something new", "where": "the camp's bar", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.next.unnamed"}
 {"id": "camp_held", "kind": "camp", "text": "level {level}: opens later on", "where": "the camp's bar", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.camp.held"}
 {"id": "camp_lifted", "kind": "camp", "text": "level {level}: finish {card}", "where": "the camp's bar", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.camp.lifted"}
+{"id": "coming_new", "kind": "state", "text": "Something new", "where": "the head of the page", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.next.unnamed"}
+{"id": "coming_later", "kind": "state", "text": "Further on", "where": "the head of the page", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.next.later"}
