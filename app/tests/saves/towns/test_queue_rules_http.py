@@ -1,7 +1,7 @@
 """The rules that tap and the queue, sent and shown over the real endpoint (rulings 462 and 463)."""
 from dataclasses import replace
 from fractions import Fraction
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
@@ -37,8 +37,9 @@ def _queue_game() -> Catalogue:
     where = {str(w.where): (w,) for w in words}
     screen = Screen("ui-words", f"skill:{SKILL}", ALWAYS, {"kind": "skill", "text": f"the {SKILL}"})
     return replace(GAME, cards={**GAME.cards, **{c.id: c for c in cards}}, lines={**GAME.lines, **where},
-                   line_ids=GAME.line_ids | {w.id for w in words}, screens=(*GAME.screens, screen, Screen("ui-words", "item:stone", ALWAYS, {"kind": "item", "text": "the stone"})),
-                   effects={**GAME.effects, LIFT.id: LIFT}, stores=GAME.stores | {"stone"})
+                   line_ids=GAME.line_ids | {w.id for w in words}, screens=(*GAME.screens, screen, Screen("ui-words", "item:stone", ALWAYS, {"kind": "item", "text": "the stone"}),
+                                Screen("ui-words", "item:gem", ALWAYS, {"kind": "item", "text": "the gem"})),
+                   effects={**GAME.effects, LIFT.id: LIFT}, stores=GAME.stores | {"stone", "gem"})
 
 
 QUEUE_GAME = _queue_game()
@@ -76,18 +77,24 @@ def _tap(card: str, until: int) -> dict[str, Any]:
     return {"kind": "tap", "card": card, "until_stages": until}
 
 
+def _named(rule: dict[str, Any], store: str) -> dict[str, Any]:
+    return {**rule, "when": {**rule["when"], "name": store}}
+
+
 def test_a_rule_that_taps_is_sent_and_shown_beside_one_with_a_mix(town: Town) -> None:
     page = Page(town)
     rules = [{"kind": "tap", "when": LOW, "card": "rack"}, {"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]
     view = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})
-    shown = [{**rules[0], "name": "name_rack"}, rules[1]]
+    shown = [_named({**rules[0], "name": "name_rack"}, "the ore"), rules[1]]
     assert view["days"][0]["rules"] == shown
     assert page.done(_queue())["days"][0]["rules"] == shown, "and it is still there when the view is read again"
 
 
 @pytest.mark.parametrize("rule", [{"kind": "tap", "when": {"kind": "otherwise"}, "card": "rack"},
-                                  {"kind": "tap", "when": LOW, "card": "rack", "name": "mine"}])
-def test_a_rule_that_taps_takes_a_stores_level_only_and_no_name(town: Town, rule: dict[str, Any]) -> None:
+                                  {"kind": "tap", "when": LOW, "card": "rack", "name": "mine"},
+                                  _named({"kind": "tap", "when": LOW, "card": "rack"}, "the ore"),
+                                  _named({"kind": "mix", "when": LOW, "mix": "mine"}, "the ore")])
+def test_a_rule_takes_no_name_of_a_card_or_a_store_and_one_that_taps_a_stores_level_only(town: Town, rule: dict[str, Any]) -> None:
     page = Page(town)
     r = town.post("/act", {"after": page.view["actions"], "action": {"kind": "set_rules", "owner": "player", "rules": [rule]}})
     assert r.status_code == 422, r.text
@@ -95,7 +102,9 @@ def test_a_rule_that_taps_takes_a_stores_level_only_and_no_name(town: Town, rule
 
 def _as_sent(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """What the page sends back of what it was shown: no names, and no count of work."""
-    return [{k: v for k, v in row.items() if k not in ("name", "done_work", "work")} for row in rows]
+    def bare(part: dict[str, Any]) -> dict[str, Any]:
+        return {k: bare(cast("dict[str, Any]", v)) if isinstance(v, dict) else v for k, v in part.items() if k not in ("name", "done_work", "work")}
+    return [bare(row) for row in rows]
 
 
 def test_every_row_the_player_made_is_shown_and_sending_back_what_is_shown_changes_nothing(town: Town) -> None:
@@ -106,13 +115,31 @@ def test_every_row_the_player_made_is_shown_and_sending_back_what_is_shown_chang
     page.done({"kind": "set_rules", "owner": "player", "rules": rules})
     view = page.done(_queue(_tap("veil", 1), _tap("rack", 1)))
     assert "veil" not in [c["card"] for c in view["cards"]]
-    assert view["days"][0]["rules"] == [{**rules[0], "name": "name_veil"}, {**rules[1], "name": "name_rack"}]
+    assert view["days"][0]["rules"] == [_named({**rules[0], "name": "name_veil"}, "the ore"), _named({**rules[1], "name": "name_rack"}, "the ore")]
     assert [(e["card"], e["name"]) for e in view["queued"]] == [("veil", "name_veil"), ("rack", "name_rack")]
     before = town.save().economy
     after = page.done({"kind": "set_rules", "owner": "player", "rules": _as_sent(view["days"][0]["rules"])},
                       _queue(*_as_sent(view["queued"])))
     now = town.save().economy
     assert (now.days, now.orders, after["queued"]) == (before.days, before.orders, view["queued"])
+
+
+def test_a_stores_level_names_its_store_on_either_rule_though_the_store_is_not_on_screen(town: Town) -> None:
+    page = Page(town)
+    assert "gem" not in [s["store"] for s in page.view["stores"]]
+    over = {**LOW, "store": "gem"}
+    rules = [{"kind": "mix", "when": over, "mix": "mine"}, {"kind": "tap", "when": over, "card": "rack"}]
+    [day] = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})["days"][:1]
+    assert [r["when"]["name"] for r in day["rules"]] == ["the gem", "the gem"]
+
+
+def test_a_rule_on_a_store_the_game_no_longer_has_is_left_out(town: Town) -> None:
+    page = Page(town)
+    rules = [{"kind": "mix", "when": {**LOW, "store": "gem"}, "mix": "mine"}, {"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]
+    page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})
+    town.serve(catalogue=replace(QUEUE_GAME, stores=QUEUE_GAME.stores - {"gem"},
+                                 screens=tuple(s for s in QUEUE_GAME.screens if s.id != "item:gem")))
+    assert town.open()["view"]["days"][0]["rules"] == [rules[1]]
 
 
 def test_the_queue_is_sent_whole_and_shown_in_its_order_with_names(town: Town) -> None:

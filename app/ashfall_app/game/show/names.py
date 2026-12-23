@@ -5,7 +5,7 @@ from ...design.effects import CardTarget
 from ...design.ids import EffectId
 from ...economy.hands.mixes import parts_in
 from ...economy.shares import WHOLE
-from ...economy.state import CardShare, Mix, QueuedMix, SkillAt, TapRule
+from ...economy.state import CardShare, Mix, QueuedMix, SkillAt, StoreLevel, TapRule
 from ...engine.core.ids import CardId
 from ..screen import BillView, CardView, ClaimView, QuestionView, StoreView
 from ..told import EndedView, Spoken
@@ -31,7 +31,8 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
         e.card for e in d.save.economy.orders.queue if not isinstance(e, QueuedMix) and e.card in d.catalogue.cards}
     of_stores = {s.store for s in stores} | set(moved) | {s for c in cards for s, _, _ in c.inputs} | {
         s for q in questions for a in q.answers for s, _, _ in a.cost} | {s for r in refusals for s, _ in r.short} | {
-        s for day in days for _, s, _ in day.full} | {s for row in rows for s, _ in row.price} | {
+        s for day in days for _, s, _ in day.full} | {
+        r.when.store for day in days for r in day.rules if isinstance(r.when, StoreLevel)} | {s for row in rows for s, _ in row.price} | {
         e.until.store for e in d.save.economy.orders.queue if isinstance(e, QueuedMix) and not isinstance(e.until, SkillAt) and e.until.store in d.catalogue.stores}
     people = {p for c in cards for p in (*c.out, *c.usual)} | {p for q in questions for p in q.asks} | {
         s.person for s in lines if s.person} | {h.person for e in ended for h in e.hurts} | {d_.who for d_ in days if not d_.crew}

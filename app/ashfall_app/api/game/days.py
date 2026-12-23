@@ -40,6 +40,8 @@ class StoreLevel(Wire):
     over: bool
     level_units: Units
     until_units: Units
+    name: Words | None = None
+    """The store's, which may not be on screen. Every rule that is shown has it; one that is sent has none."""
 
 
 class SeasonIs(Wire):
