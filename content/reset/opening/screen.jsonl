@@ -15,3 +15,10 @@
 {"id": "n1", "when": "done:take_stock", "lines": [], "why": "days/week_one/day_one.toml features"}
 {"id": "roots_to_stock", "when": "seen:t_stock_ready", "lines": [], "why": "days/week_one/day_one.toml features"}
 {"id": "screen", "when": "done:screen_fire", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "n1_named", "when": "done:give_stool", "lines": [], "why": "days/week_one/day_two.toml features"}
+{"id": "dusk_2", "when": "seen:t_dusk_2", "lines": [], "why": "days/week_one/day_two.toml features"}
+{"id": "night_2", "when": "seen:t_night_2", "lines": [], "why": "days/week_one/day_two.toml features"}
+{"id": "night_2_sound", "when": "seen:t_night_2", "lines": [], "why": "days/week_one/day_two.toml features"}
+{"id": "morning_3", "when": "seen:t_morning_3", "lines": [], "why": "days/week_one/day_two.toml features"}
+{"id": "n1_shelter", "when": "done:build_shelter", "lines": [], "why": "days/week_one/day_two.toml features"}
+{"id": "woodstack", "when": "done:build_woodstack", "lines": [], "why": "days/week_one/day_two.toml features"}
