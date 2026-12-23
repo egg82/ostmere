@@ -7,7 +7,7 @@ from functools import cached_property
 
 from ..design.cards import Card
 from ..design.conditions import Atom, Condition, Fact, Op
-from ..design.effects import CardTarget, CrewTarget, Do, Effect, On, Per, StateTarget, StoreTarget, Target
+from ..design.effects import CardTarget, CrewTarget, Do, Effect, Measured, On, Per, StateTarget, StoreTarget, Target
 from ..design.evaluate import first
 from ..design.facts import KeptFacts
 from ..design.ids import PLAYER, ConsumerId, EffectId
@@ -98,14 +98,20 @@ def walked_now(town: Town, card: Card, food: Mapping[StoreId, int]) -> Mapping[S
     return food
 
 
+COUNTS: Mapping[Target, Callable[[Town], Fraction]] = {Measured("game:dark_now"): lambda town: WHOLE if town.economy.time >= town.economy.dusk else NONE}
+"""What the town counts for itself, by the word a rate counts it with."""
+
+
 def number_of(town: Town, each: tuple[Target, ...]) -> Fraction:
     """How many there are now of what a rate counts. A crew is as many as its record's `size` says. What only the game counts
-    (`Measured`, with the item that owes each) comes to none, so its rates stand still until then."""
+    (`Measured`, with the item that owes each) and COUNTS hasn't comes to none, so its rates stand still until then."""
     if not each:
         return WHOLE
     count = NONE
     for target in each:
-        if isinstance(target, StateTarget):
+        if target in COUNTS:
+            count += COUNTS[target](town)
+        elif isinstance(target, StateTarget):
             count += _whole(town.facts.value((Fact.STATE, target.state)))
         elif isinstance(target, CardTarget):
             count += _whole(town.facts.value((Fact.STAGE, target.card)))

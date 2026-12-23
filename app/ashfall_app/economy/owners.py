@@ -12,6 +12,7 @@ from .hands.hours import cost_in_hours, is_less
 from .hands.gives import handed
 from .limits.later import LATER, POOLS
 from .plan import AMOUNTS, CAPS, HAND_HOURS, HOURS, NO_STORE, fires, plan_of, spoils, starts, town_stores
+from .stores import COUNTS
 
 RUNS = {*HOURS, Per.HAND_HOUR}
 CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None): "cart"}
@@ -23,7 +24,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            # Two skills' practice, and a cost that i-2/r_mary_wall takes already.
            On.YIELD: {"hand_hours": 2, "percent": 2}, On.HOURS: {"claim": 53, "visit": 9}},
     "E4": {On.STORE: {"every": 5}},
-    "E5": {On.CAP: {"people": 23, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 8},
+    "E5": {On.CAP: {"people": 23, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 7},
            On.STORE: {"counted": 14}, On.HOURS: {"to have": 32, "people": 37}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
     "E6": {On.ODDS: {"percent_points": 8, "steps": 1, "percent": 2}},
@@ -82,7 +83,7 @@ def kind(effect: Effect) -> str | None:
         return "elsewhere"
     if effect.out_of is not None:
         return "from"
-    if any(isinstance(t, Measured) or isinstance(t, CrewTarget) and effect.on is On.CAP for t in effect.each):
+    if any(isinstance(t, Measured) and t not in COUNTS or isinstance(t, CrewTarget) and effect.on is On.CAP for t in effect.each):
         return "counted"
     if effect.op in (Do.TIMES, Do.DIVIDE) and effect.on in (On.STORE, On.YIELD) or effect.op is Do.SET and effect.on is On.STORE:
         return "level" if effect.on is On.STORE else "times"
