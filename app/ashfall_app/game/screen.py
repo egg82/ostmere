@@ -6,11 +6,10 @@ from dataclasses import dataclass
 from ..design.conditions import Value
 from ..design.effects import Target
 from ..design.ids import BillId, ConsumerId, EffectId, PersonId, PlaceId, StateId
-from ..economy.state import Orders
+from ..economy.state import Mix, Orders
 from ..economy.steps import Landing, Odds
 from ..engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
 from ..engine.core.segments import Segment
-from ..engine.mixes.mixes import Mix
 from .actions import Refusal
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
 from .told import EndedView, EndView, Link, NoteView, PartView, SceneView, Spoken
@@ -116,6 +115,8 @@ class CardView:
     """Both 0 for a card that nobody is picked for."""
     if_empty: Party | None
     """Who goes if the player sends nobody. None: nobody does."""
+    usual: tuple[PersonId, ...]
+    """Who the party board opens with: those the player last sent on it, less whoever can't go now, or else `if_empty`'s."""
     settings: Mapping[StateId, tuple[Value, ...]]
     back_at: int | None
     place: PlaceId

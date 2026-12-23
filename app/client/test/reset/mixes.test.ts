@@ -178,7 +178,7 @@ await wait(20);
 assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "delete_mix", mix: "m2" }]);
 assert.equal(all(p, "option").filter((o) => held(o, "value") === "m2").length, 0);
 const ruledView = structuredClone(payload<Wire["Shown"]>("mixes/small").view);
-ruledView.days[1]!.rules = [{ when: { kind: "store", store: "s04", at_least: 1 } as never, unless: [], mix: "m1" }];
+ruledView.days[1]!.rules = [{ when: { kind: "store", store: "s04", over: true, level_units: 1, until_units: 0 }, mix: "m1" }];
 assert.deepEqual(new Editing(ruledView, new Drafts(null)).users, { people: ["Bertrand Attercliffe"], mixes: [], ruled: true });
 
 // no answer: the line says so and the button asks again
@@ -195,3 +195,18 @@ press(button(p, "Try again"));
 await wait(20);
 assert.equal(p.server.asked[0]!.action.kind, "save_mix");
 assert.equal(one(p, ".mix-page > .refused").hidden, true);
+
+// a link in the head leaves the mix page for what it names
+p = await opened(SMALL);
+press(one(p, ".goal-line"));
+assert.equal(p.root.querySelector(".mix-page"), null);
+assert.equal(one(p, ".tab[aria-current]").dataset["tab"], "town");
+
+// a store nobody has counted says so, with no number, on its row and under the goal it holds back
+const unsure = structuredClone(payload<Wire["Shown"]>("mixes/small"));
+const limit = unsure.view.landings[0]!.short_of!;
+unsure.view.stores.find((s) => s.store === limit.id)!.now = null;
+p = await opened(SMALL, (server) => { server.open = () => Promise.resolve(unsure); });
+const row = all(p, ".effect-store").find((r) => r.querySelector(".store-name")!.textContent === limit.name)!;
+assert.deepEqual([row.querySelector(".change")!.textContent, row.querySelector(".store-until")!.textContent], ["Not counted yet", ""]);
+assert.equal(one(p, ".goal-limit").textContent, limit.name);

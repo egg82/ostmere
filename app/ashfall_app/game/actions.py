@@ -4,9 +4,8 @@ from enum import Enum
 
 from ..design.conditions import Value
 from ..design.ids import BeatId, BillId, ConsumerId, CrewId, PersonId, PlaceId, StateId
-from ..economy.state import MixRule, PartyRule
+from ..economy.state import MixRule, Part, PartyRule
 from ..engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, StoreId
-from ..engine.mixes.mixes import Mix
 
 
 @dataclass(frozen=True)
@@ -35,14 +34,17 @@ class ChangeSetting:
 
 @dataclass(frozen=True)
 class SaveMix:
-    mix: Mix
+    """A new mix or a new form of one."""
+
+    mix: MixId
+    parts: tuple[Part, ...]
     name: str | None = None
     """What the player called it. None: it keeps the name it has."""
 
 
 @dataclass(frozen=True)
 class DeleteMix:
-    """Every rule that runs the mix goes with it, in the same action."""
+    """Every rule that runs the mix goes with it, in the same action, and it leaves every mix that holds it (economy/mixes.py)."""
 
     mix: MixId
 

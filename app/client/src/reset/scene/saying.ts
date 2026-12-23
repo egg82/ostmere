@@ -28,7 +28,7 @@ export class Saying {
   add(lines: readonly Line[]): void {
     for (const old of Array.from(this.node.children)) old.classList.add("old");
     const made = lines.map((l) => {
-      const node = this.line(l, sameVoice(l, this.last));
+      const node = lineNode(this.ctx, l, sameVoice(l, this.last));
       this.last = l;
       return node;
     });
@@ -63,27 +63,29 @@ export class Saying {
     if (first) this.node.scrollTop = first.offsetTop - 8;   // the browser stops at the end of the scroll
   }
 
-  private line(line: Line, same: boolean): HTMLElement {
-    const node = el("div", `said ${line.voice}`);
-    node.dataset.line = line.line;
-    if (!same) node.append(this.who(line));
-    else node.classList.add("same");
-    const words = el("p", "words");
-    if (line.struck) {
-      const drawn = el("s", "", line.text);
-      drawn.setAttribute("aria-hidden", "true");
-      words.append(drawn, el("span", "heard-only", this.ctx.word("struck", { text: line.text })));
-    } else words.textContent = line.text;
-    node.append(words);
-    return node;
-  }
+}
 
-  private who(line: Line): HTMLElement {
-    if (line.voice === "telling") return el("p", "who heard-only", this.ctx.word("telling"));
-    if (line.voice === "journal") return el("p", "who", this.ctx.word("journal"));
-    const name = line.name ?? "";
-    const who = el("p", "who");
-    who.append(face(this.ctx.art, line.person ?? "", line.face, name), el("span", "name", name));
-    return who;
-  }
+/** One line, with who says it over it unless the line before was theirs too. */
+export function lineNode(ctx: ScreenContext, line: Line, same: boolean): HTMLElement {
+  const node = el("div", `said ${line.voice}`);
+  node.dataset.line = line.line;
+  if (!same) node.append(whoSays(ctx, line));
+  else node.classList.add("same");
+  const words = el("p", "words");
+  if (line.struck) {
+    const drawn = el("s", "", line.text);
+    drawn.setAttribute("aria-hidden", "true");
+    words.append(drawn, el("span", "heard-only", ctx.word("struck", { text: line.text })));
+  } else words.textContent = line.text;
+  node.append(words);
+  return node;
+}
+
+function whoSays(ctx: ScreenContext, line: Line): HTMLElement {
+  if (line.voice === "telling") return el("p", "who heard-only", ctx.word("telling"));
+  if (line.voice === "journal") return el("p", "who", ctx.word("journal"));
+  const name = line.name ?? "";
+  const who = el("p", "who");
+  who.append(face(ctx.art, line.person ?? "", line.face, name), el("span", "name", name));
+  return who;
 }

@@ -8,6 +8,7 @@ from pydantic import BaseModel, TypeAdapter, ValidationError
 
 from ashfall_app.api.game.answers import CatchingUp, PartyReply, Preview, PreviewReply, Refused, Reply, Shown
 from ashfall_app.api.game.spec import document
+from tests.api.reset import made
 from tests.api.reset.made import MADE, OUT, text
 
 SPEC = Path(__file__).resolve().parents[3] / "client/generated/reset/openapi.json"
@@ -97,6 +98,15 @@ def test_the_hard_cases_are_in_the_payloads():
     assert isinstance(read(loaded("catching_up")), CatchingUp) and isinstance(read(loaded("preview")), Preview)
     stale = read(loaded("refused/stale"))
     assert isinstance(stale, Refused) and stale.view is not None
+
+
+def test_a_store_whose_sources_are_off_is_not_written(monkeypatch: pytest.MonkeyPatch):
+    good = shown("quiet").view
+    first = good.stores[0]
+    bad = first.model_copy(update={"sources": first.sources[1:]})
+    monkeypatch.setitem(made.MADE, "quiet", lambda: Shown(kind="view", view=good.model_copy(update={"stores": [bad, *good.stores[1:]]})))
+    with pytest.raises(ValueError, match="quiet.*buttons"):
+        text("quiet")
 
 
 def test_no_payload_holds_an_unfilled_blank():

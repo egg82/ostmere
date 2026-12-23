@@ -48,7 +48,8 @@ class Store(Wire):
     at_place: Thing | None
     """The outpost whose own it is. Null: the town's."""
     new: bool
-    now: Motion
+    now: Motion | None
+    """Null: nobody has counted it, and the page says that and no number."""
     cap: Units | None
     """Null: it has none."""
     fills_at: At | None

@@ -48,7 +48,7 @@ class SaveMix(Wire):
 
 
 class DeleteMix(Wire):
-    """Every rule that runs the mix is removed by the server in the same action."""
+    """The server removes every rule that runs the mix, and takes it out of every mix that holds it, in the same action."""
 
     kind: Literal["delete_mix"]
     mix: Id

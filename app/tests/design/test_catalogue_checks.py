@@ -76,6 +76,19 @@ def test_a_blank_looks_ahead_only_to_a_later_rate_that_takes_over_one_it_names()
     assert found(checks_names.names, replace(made, lines={"one": (planted,)}), f"/{line.id}") == [f"reads seen:{other}, which a later stretch has"]
 
 
+def test_a_state_that_hushes_is_read_by_a_hush_from_any_stretch_and_by_no_when_before_its_own() -> None:
+    made = replace(compiled(), effects={}, screens=())
+    order = {s.id: s.order for s in made.stretches}
+    line = next(n for group in made.lines.values() for n in group if order[n.stretch] == 0 and n.hush != ALWAYS)
+    last = max((s for s in made.states.values() if s.hushes), key=lambda s: order[s.stretch]).id
+    def of(planted: Any) -> list[str]:
+        return found(checks_names.names, replace(made, lines={"one": (planted,)}), f"/{line.id}")
+    assert not of(line)
+    assert of(replace(line, when=parse(f"!{last}"))) == [f"reads state:{last}, which a later stretch has"]
+    assert of(replace(line, hush=both(line.hush, parse("season=summer")))) == [
+        "is hushed by state:season, which is no state that hushes"]
+
+
 def test_the_answer_the_game_keeps_is_a_question_and_its_answer() -> None:
     kept = compiled().states[StateId("game:sorrel_answer")]
     assert kept.kind is StateKind.CHOICE and kept.start is None and kept.measured

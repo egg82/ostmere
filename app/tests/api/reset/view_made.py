@@ -2,11 +2,10 @@
 from fractions import Fraction
 
 from ashfall_app.design.ids import BeatId, OutcomeId, PersonId, PlaceId, StateId
-from ashfall_app.economy.state import Orders
+from ashfall_app.economy.state import CardShare, Mix, Orders
 from ashfall_app.economy.steps import Landing, Odds
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, StoreId
 from ashfall_app.engine.core.segments import Segment
-from ashfall_app.engine.mixes.mixes import CardShare, Mix
 from ashfall_app.game.actions import Refusal, Why
 from ashfall_app.game.drawn import Light, PersonView, Picture
 from ashfall_app.game.screen import AnswerView, CardView, DayBar, Party, QuestionView, SeasonView, StoreView, View
@@ -28,7 +27,7 @@ def made_view() -> View:
     party = Party((ANN,), odds, ((BO, kept),), None, 3600, (), (), 0, ())
     stages = tuple(StageView(i, i < 2, ((STORE, 5),), waits) for i, waits in ((1, ()), (2, ("Two dry days",)), (3, ("secret_wait",))))
     card = CardView(
-        card=CARD, lines=("Paint it.",), stage=2, stages=3, inputs=((STORE, 1, 5),), least=1, most=2, if_empty=party, settings={},
+        card=CARD, lines=("Paint it.",), stage=2, stages=3, inputs=((STORE, 1, 5),), least=1, most=2, if_empty=party, usual=(ANN,), settings={},
         back_at=None, place=SHED, group=CardGroup.CHANGED, changes=(), matters=Matters.PRICE, ready_at=None, out=(), stage_rows=stages,
         if_tapped=None, setting_rows=(), count=None, links=(), work=3600, one_tap=None)
     greyed = Refusal(Why.GREYED, line=LineKey("why_1"))
@@ -45,10 +44,10 @@ def made_view() -> View:
     return View(
         at=9, actions=2, goal="Paint the gate.", season=SeasonView("Dry", (), None, None),
         stores=(StoreView(STORE, None, Segment(9, 1, 0), 10, (("c1", 0),), (CARD,), (), None, None, False),), skills=(), cards=(card,),
-        questions=(question,), day=DayBar((), None), mixes=(Mix(MixId("m1"), (CardShare(CARD, 5000),)),),
+        questions=(question,), day=DayBar((), None), mixes=(Mix(MixId("m1"), "Days", (CardShare(CARD, 5000),)),),
         orders=Orders((), (StateId("secret_state"),), (), (), (), {}), bill=None, raids=(), needs=(),
         words={LineKey("why_1"): "Not today."}, town="Example", names=names,
         home=(), scene=SceneView(BeatId("b1"), (spoken("Hello."),), PICTURE, ((STORE, -2),)), end=None, ended=(), talk=(), notes=(),
         book=(), goal_links=(), landings=(Landing(CARD, None, STORE),), picture=PICTURE,
         people=(PersonView(ANN, None, None, SHED, "Painting", None),), places=(), map=(), sounds=(), screens=(),
-        days=(DayView("p1", False, MixId("m1"), MixId("m1"), (), ()),), greyed_mixes={})
+        days=(DayView("p1", False, MixId("m1"), MixId("m1"), (), (), ()),), greyed_mixes={})
