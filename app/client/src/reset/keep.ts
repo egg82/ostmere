@@ -1,7 +1,7 @@
 // Reads the game again while the page is open: as the next thing in it is due to end, every STEADY_MS besides, and when the page is shown again.
-import type { View } from "./screen";
-import type { Actions } from "./actions";
-import type { Held } from "./held";
+import type { View } from "./shell/screen";
+import type { Actions } from "./shell/actions";
+import type { Held } from "./shell/held";
 
 const STEADY_MS = 10_000;
 /** The view's seconds are whole, so what is due by them may be up to a second away. */

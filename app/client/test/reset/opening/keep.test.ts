@@ -1,11 +1,11 @@
 // The page reads the game again as the next thing in it ends, and a card of the mix can be started before there is a mix.
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import { keepUp, untilNext } from "../../src/reset/shell/keep";
-import { Actions } from "../../src/reset/shell/actions";
-import { Held } from "../../src/reset/shell/held";
-import { runOnce } from "../../src/reset/work/run";
-import { changed, page, payload, until } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import { keepUp, untilNext } from "../../../src/reset/keep";
+import { Actions } from "../../../src/reset/shell/actions";
+import { Held } from "../../../src/reset/shell/held";
+import { runOnce } from "../../../src/reset/work/run";
+import { changed, page, payload, until } from "../page";
 
 type View = Wire["View"];
 const view = payload<Wire["Shown"]>("thirty_cards").view;

@@ -28,7 +28,7 @@ import { walkOffStale } from "../ui/back";
 import { Actions } from "./shell/actions";
 import type { Art } from "./shell/art";
 import { Held } from "./shell/held";
-import { keepUp } from "./shell/keep";
+import { keepUp } from "./keep";
 import type { ScreenRow } from "./shell/screen";
 import type { Server } from "./shell/server";
 import { Shell } from "./shell/shell";
