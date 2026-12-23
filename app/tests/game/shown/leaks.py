@@ -3,7 +3,7 @@ fills a view (ashfall_app/game/show): what may be shown is worked out here a sec
 from collections.abc import Iterable, Iterator, Mapping, Set
 from dataclasses import dataclass, fields, is_dataclass
 from enum import Enum
-from typing import cast
+from typing import TypeGuard
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.cards import Sets, SetTo
@@ -164,6 +164,14 @@ TEXTS = {"text", "goal", "lines", "told", "holds", "words", "name", "names", "to
 """Fields of a view that hold words. Any other string in it is an id, which `names` has to hold as well."""
 
 
+def _is_map(x: object) -> TypeGuard[Mapping[object, object]]:
+    return isinstance(x, Mapping)
+
+
+def _is_row(x: object) -> TypeGuard[Iterable[object]]:
+    return isinstance(x, tuple | list)
+
+
 def _strings(x: object, where: str = "view") -> Iterator[tuple[str, str]]:
     if isinstance(x, Enum) or x is None:
         return
@@ -172,10 +180,10 @@ def _strings(x: object, where: str = "view") -> Iterator[tuple[str, str]]:
     elif is_dataclass(x) and not isinstance(x, type):
         for f in fields(x):
             yield from _strings(getattr(x, f.name), f"{where}.{f.name}")
-    elif isinstance(x, Mapping):
-        for v in cast(Mapping[object, object], x).values():
+    elif _is_map(x):
+        for v in x.values():
             yield from _strings(v, where)
-    elif isinstance(x, tuple | list):
-        for v in cast(Iterable[object], x):
+    elif _is_row(x):
+        for v in x:
             yield from _strings(v, where)
 

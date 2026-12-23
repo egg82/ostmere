@@ -1,11 +1,11 @@
 """What is being said: the scene, coming home, results, talk and notes. What plays after an unread scene waits for its end."""
 from collections.abc import Iterable
 from fractions import Fraction
-from typing import cast
 
 from ...design.conditions import Facts
 from ...design.ids import PLAYER, PersonId
 from ...design.records import HOME_SEQ, HomePart
+from ...design.sides import point
 from ...story.reading import Working
 from ...story.state import Said
 from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TapOn, Voice
@@ -30,14 +30,9 @@ def spoken(d: Desk, said: Said, facts: Facts) -> Spoken:
     tap = line.tap if line is not None else None
     spot = next((s for s in d.catalogue.screens if s.kind == "spots" and s.id == tap.spot), None) if tap is not None and tap.spot else None
     at = spot.fields.get("at") if spot is not None else None
-    on = TapOn(tap.name, *_middle(at)) if tap is not None and tap.name and at is not None else None
+    on = TapOn(tap.name, *point(at)) if tap is not None and tap.name and at is not None else None
     return Spoken(said.line, said.text, voice, person, called(d, who, facts) if person else None, None,
                   line is not None and line.struck, on, ())
-
-
-def _middle(at: object) -> tuple[int, int]:
-    x, y = cast(tuple[object, object], at)
-    return int(str(x)), int(str(y))
 
 
 def all_spoken(d: Desk, said: Iterable[Said]) -> tuple[Spoken, ...]:
