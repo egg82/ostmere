@@ -1,7 +1,7 @@
 """The rules that tap and the queue, sent and shown over the real endpoint (rulings 462 and 463)."""
 from dataclasses import replace
 from fractions import Fraction
-from typing import Any, cast
+from typing import Any
 
 import pytest
 
@@ -95,8 +95,7 @@ def test_a_rule_that_taps_takes_a_stores_level_only_and_no_name(town: Town, rule
 
 def _as_sent(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """What the page sends back of what it was shown: no names, and no count of work."""
-    return [{k: ({f: x for f, x in cast("dict[str, Any]", v).items() if f != "name"} if isinstance(v, dict) else v)
-             for k, v in row.items() if k not in ("name", "done_work", "work")} for row in rows]
+    return [{k: v for k, v in row.items() if k not in ("name", "done_work", "work")} for row in rows]
 
 
 def test_every_row_the_player_made_is_shown_and_sending_back_what_is_shown_changes_nothing(town: Town) -> None:
