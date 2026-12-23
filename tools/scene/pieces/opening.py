@@ -1,0 +1,56 @@
+"""The opening's things for pieces/today.py, each with the grade that today's build bakes into its layer."""
+from __future__ import annotations
+
+import random
+
+from PIL import Image
+
+from day_one import dayone
+from day_two import daytwo
+from draw import parts
+from draw.tints import WOOD
+from frame.output import Layer, bake
+
+
+def baked(name: str, img: Image.Image) -> Image.Image:
+    return bake(Layer(id=name, img=img, when="always"))
+
+
+def cleared() -> Image.Image:
+    return baked("cleared", parts.cleared(random.Random(7)))
+
+
+def camp_fire(lit: int) -> Image.Image:
+    ring, _ = parts.campfire_split("camp_campfire_unlit")
+    _, top = parts.campfire_split("camp_campfire_lit" if lit else "camp_campfire_unlit")
+    out = baked("ring", parts.at_fire(ring))
+    out.alpha_composite(baked("fire_lit" if lit else "fire_laid", parts.at_fire(top)))
+    return out
+
+
+def fireback() -> Image.Image:
+    return baked("fireback", parts.fireback())
+
+
+def lean_to() -> Image.Image:
+    return baked("lean_to", dayone.lean_to())
+
+
+def larder() -> Image.Image:
+    return baked("larder", dayone.larder(WOOD))
+
+
+def smoke_rack() -> Image.Image:
+    return baked("smoke_rack", dayone.smoke_rack())
+
+
+def shelter() -> Image.Image:
+    return baked("n1_shelter", daytwo.n1_shelter())
+
+
+def woodstack() -> Image.Image:
+    return baked("woodstack", daytwo.woodstack())
+
+
+def stones() -> Image.Image:
+    return baked("stones_1", parts.stones_heap(0))

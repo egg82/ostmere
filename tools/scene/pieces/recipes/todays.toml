@@ -36,3 +36,31 @@ white = { today = "day_three.daythree_world.frost walls" }
 
 [crack_glow]
 red = { today = "day_three.daythree_world.warm_glow 146" }
+
+[opened_ground]
+bare = { today = "pieces.opening.cleared" }
+
+[opened_fire]
+laid = { today = "pieces.opening.camp_fire 0" }
+lit = { today = "pieces.opening.camp_fire 1" }
+
+[opened_fireback]
+stones = { today = "pieces.opening.fireback" }
+
+[opened_lean_to]
+built = { today = "pieces.opening.lean_to" }
+
+[opened_larder]
+built = { today = "pieces.opening.larder" }
+
+[opened_rack]
+poles = { today = "pieces.opening.smoke_rack" }
+
+[opened_shelter]
+built = { today = "pieces.opening.shelter" }
+
+[opened_woodstack]
+built = { today = "pieces.opening.woodstack" }
+
+[opened_stones]
+few = { today = "pieces.opening.stones" }
