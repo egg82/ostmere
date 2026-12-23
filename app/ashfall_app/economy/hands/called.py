@@ -20,6 +20,8 @@ def begins(town: Town) -> Economy:
 
 def _left(town: Town) -> Economy:
     """An entry whose card or mix is gone for good leaves from anywhere, and the head once it is done."""
+    if not town.economy.orders.queue:
+        return town.economy
     queue = tuple(entry for entry in town.economy.orders.queue if not _gone(town, entry))
     while queue and _done(town, queue[0]):
         queue = queue[1:]
