@@ -1,0 +1,151 @@
+"""What a line may say of the town (EN73, EN74): one row for each kind of name in a sum, each asking the rule that charges or moves
+the thing itself. A card is read as if it were open, so a price is the same before its `when` holds."""
+from collections.abc import Callable, Mapping
+from fractions import Fraction
+from functools import cached_property
+
+from ...design.cards import ByParty, Card, Standing
+from ...design.catalogue import Catalogue
+from ...design.conditions import Facts
+from ...design.effects import Effect, StoreTarget
+from ...design.evaluate import first
+from ...design.ids import PLAYER, EffectId
+from ...design.saying.sums import Answer, NoNumber
+from ...design.sum_index import item_key
+from ...design.sum_language import Ref
+from ...engine.core.ids import AnswerId, CardId, OfferId, StoreId
+from ...engine.core.units import QUANTITY_SCALE
+from ..cardlife.parties import hours_of, with_rates
+from ..cards import base
+from ..changes import price as price_of
+from ..hands.gives import an_hour
+from ..loop import Instant, Loop
+from ..stages import OWN_DAYS, own_days, price
+from ..state import Economy
+from ..stores import acts_now, amount_in, cap, mouths
+
+HOUR, DAY = 3600, 24
+
+
+class TownNumbers:
+    """Of one save as it stands. Nothing is worked out before a line asks."""
+
+    def __init__(self, economy: Economy, catalogue: Catalogue, facts: Facts) -> None:
+        self._economy, self.catalogue, self.facts = economy, catalogue, facts
+
+    @cached_property
+    def at(self) -> Instant:
+        return Loop(self._economy, self.catalogue, self.facts).now()
+
+    def __call__(self, ref: Ref) -> Answer:
+        """Raises NoNumber."""
+        found = KINDS.get(ref.kind)
+        if found is None:
+            raise NoNumber(ref.text)
+        return found(self, ref)
+
+    def card(self, ref: Ref) -> Card:
+        return self.catalogue.cards[CardId(ref.parts[0])]
+
+
+def _amount(effect: Effect) -> Fraction:
+    if not isinstance(effect.amount, Fraction):
+        raise NoNumber(effect.id)
+    return effect.amount
+
+
+def _of(effect: Effect, item: str) -> bool:
+    return any(isinstance(t, StoreTarget) and t.store == item for t in effect.reaches) or item_key(effect.of) == item
+
+
+def _there[T](value: T | None, ref: Ref) -> T:
+    if value is None:
+        raise NoNumber(ref.text)
+    return value
+
+
+def _rate(town: TownNumbers, ref: Ref) -> Answer:
+    return _amount(town.catalogue.effects[EffectId("/".join(ref.parts))])
+
+
+def _input(town: TownNumbers, ref: Ref) -> Answer:
+    card, item = town.card(ref), ref.parts[1]
+    one = own_days(card, town.facts) if item == OWN_DAYS else price(card, town.facts).get(StoreId(item), Fraction(0))
+    return one * (card.stages or 1) if ref.whole else one
+
+
+def _cost(town: TownNumbers, ref: Ref) -> Answer:
+    """What `pay` would charge. A cost in hours takes nothing from a store, so its own amount is said."""
+    question, item = town.catalogue.questions[OfferId(ref.parts[0])], ref.parts[2]
+    for answer in (*question.answers, *question.changes):
+        if answer.id == AnswerId(ref.parts[1]):
+            cost = tuple(e for e in first(answer.cost, town.facts.holds) or () if _of(e, item))
+            if cost:
+                charged = price_of(town.at.town, cost).get(StoreId(item))
+                return Fraction(charged, QUANTITY_SCALE) if charged else sum((_amount(e) for e in cost), Fraction(0))
+    raise NoNumber(ref.text)
+
+
+def _pays(town: TownNumbers, ref: Ref) -> Answer:
+    found = [e for e, _ in town.card(ref).pays if _of(e, ref.parts[1])]
+    held = [e for e in found if town.facts.holds(e.when)] or found
+    if not held:
+        raise NoNumber(ref.text)
+    return _amount(held[0])
+
+
+def _standing(town: TownNumbers, ref: Ref) -> Standing:
+    return _there(town.card(ref).standing, ref)
+
+
+def _figure(figures: Mapping[StoreId, Fraction], ref: Ref) -> Answer:
+    return _there(figures.get(StoreId(ref.parts[1])), ref)
+
+
+def _now(town: TownNumbers, ref: Ref) -> Answer:
+    card, at = town.card(ref), town.at.town
+    return _figure(an_hour(_standing(town, ref), tuple(e for e in at.plan.on_card.get(card.id, ()) if acts_now(at, e)))[1], ref)
+
+
+def _out(town: TownNumbers, ref: Ref) -> Answer:
+    card = town.card(ref)
+    return Fraction(with_rates(town.at.town, card, base(card, town.facts)), HOUR)
+
+
+def _flats(town: TownNumbers, ref: Ref) -> Answer:
+    card = town.card(ref)
+    return hours_of(town.at.town, card, base(card, town.facts))[1] / HOUR
+
+
+def _party(card: Card, ref: Ref) -> ByParty:
+    if not isinstance(card.doer, ByParty):
+        raise NoNumber(ref.text)
+    return card.doer
+
+
+def _lasts(town: TownNumbers, ref: Ref) -> Answer:
+    store = StoreId(ref.parts[0])
+    used = -town.at.table.rates.get(store, Fraction(0)) * DAY
+    if used <= 0:
+        raise NoNumber(ref.text)
+    return Fraction(amount_in(town.at.town.economy, store), QUANTITY_SCALE) / used
+
+
+KINDS: Mapping[str, Callable[[TownNumbers, Ref], Answer]] = {
+    "rate": _rate, "input": _input, "cost": _cost, "pays": _pays, "now": _now, "out": _out, "flats": _flats, "lasts": _lasts,
+    "work": lambda town, ref: _there(first(town.card(ref).work_hh, town.facts.holds), ref),
+    "stages": lambda town, ref: Fraction(_there(town.card(ref).stages, ref)),
+    "there": lambda town, ref: Fraction(base(town.card(ref), town.facts), HOUR),
+    "slots": lambda town, ref: Fraction(_there(first(_party(town.card(ref), ref).slots, town.facts.holds), ref)),
+    "least": lambda town, ref: Fraction(_party(town.card(ref), ref).least),
+    "makes": lambda town, ref: _figure(dict(_standing(town, ref).makes), ref),
+    "uses": lambda town, ref: _figure(dict(_standing(town, ref).takes), ref),
+    "by_itself": lambda town, ref: _there(_standing(town, ref).by_itself, ref),
+    "store": lambda town, ref: Fraction(amount_in(town.at.town.economy, StoreId(ref.parts[0])), QUANTITY_SCALE),
+    "cap": lambda town, ref: Fraction(cap(town.at.town, StoreId(ref.parts[0])), QUANTITY_SCALE),
+    "people": lambda town, ref: _there(HEADS.get(ref.parts[0]), ref)(town),
+}
+HEADS: Mapping[str, Callable[[TownNumbers], Answer]] = {
+    "eating": lambda town: Fraction(mouths(town.at.town)),
+    "town": lambda town: Fraction(sum(who == PLAYER or bool(first(cases, town.facts.holds)) for who, cases in town.catalogue.people.items())),
+}

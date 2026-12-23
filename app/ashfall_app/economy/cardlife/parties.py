@@ -123,7 +123,12 @@ def lasts_now(town: Town, card: Card, trip: Trip) -> int | None:
 
 
 def with_rates(town: Town, card: Card, seconds: int) -> int:
-    """A rate that sets the time stands in for the base, those that add to it come on top, and then those that multiply it."""
+    return int(sum(hours_of(town, card, seconds)))
+
+
+def hours_of(town: Town, card: Card, seconds: int) -> tuple[Fraction, Fraction]:
+    """Seconds of its own and of the crossing. A rate that sets the time stands in for the base, those that add to it come on top,
+    and then those that multiply it."""
     crossing, own = Fraction(0), Fraction(seconds)
     acting = [e for e in town.plan.on_time if _reaches(card, e) and acts(town, e)]
     for effect in sorted(acting, key=lambda e: (Do.SET, Do.ADD, Do.TAKE, Do.TIMES, Do.DIVIDE).index(e.op)):
@@ -136,7 +141,7 @@ def with_rates(town: Town, card: Card, seconds: int) -> int:
             crossing += -by if effect.op is Do.TAKE else by
         else:
             own = by if effect.op is Do.SET else own - by if effect.op is Do.TAKE else own + by
-    return int(max(Fraction(0), own) + max(Fraction(0), crossing))
+    return max(Fraction(0), own), max(Fraction(0), crossing)
 
 
 def _reaches(card: Card, effect: Effect) -> bool:

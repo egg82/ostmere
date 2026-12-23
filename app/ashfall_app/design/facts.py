@@ -85,6 +85,10 @@ class KeptFacts:
     def busy(self, person: PersonId) -> CardId | None:
         return self._source.busy(person)
 
+    def supposing(self, told: Mapping[Name, Value | frozenset[str]]) -> "KeptFacts":
+        """The same save as it is now, were these so. A state in `told` is that whatever its rule says."""
+        return KeptFacts(self._rules, self._whens, _Supposed(self._source, told))
+
     def changed(self, *names: Name) -> None:
         """Forget every answer read from these, and what was read from those."""
         todo = [(_SAME.get(fact, fact), ident) if ident else (fact, ident) for fact, ident in names]
@@ -96,6 +100,22 @@ class KeptFacts:
                     del self._answers[key]
                     if isinstance(key, tuple):
                         todo.append(key)
+
+
+class _Supposed:
+    def __init__(self, source: Source, told: Mapping[Name, Value | frozenset[str]]) -> None:
+        self._source, self._told = source, told
+
+    @property
+    def kept(self) -> Mapping[str, Value]:
+        states = {name: value for (fact, name), value in self._told.items() if fact is Fact.STATE and not isinstance(value, frozenset)}
+        return {**self._source.kept, **states}
+
+    def value(self, name: Name) -> Value | frozenset[str]:
+        return self._told[name] if name in self._told else self._source.value(name)
+
+    def busy(self, person: PersonId) -> CardId | None:
+        return self._source.busy(person)
 
 
 def _filed_under(name: Name) -> tuple[Name, ...]:

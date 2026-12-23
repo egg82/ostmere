@@ -7,6 +7,7 @@ from ..economy.steps import CardsShown, Change, LightCame, RaidsTold
 from ..story import steps
 from ..story.state import Progress, Result, Said, Scene
 from ..story.steps import Arrival, Told
+from . import blanks
 from .calendar import LONG_AWAY, Asks, look_in, since
 from .going import here
 from .joint import facts_of, settled, taken_in
@@ -50,7 +51,8 @@ def visit(save: Save, catalogue: Catalogue, now: int, asks: Asks, seam: Seam) ->
 
 def _step(save: Save, catalogue: Catalogue, arrival: Arrival, progress: Progress | None, seam: Seam) -> tuple[Told, Save]:
     known, facts = seam.known(save.economy, catalogue), facts_of(save, catalogue, seam)
-    told = steps.arrive(save.story, catalogue, facts, arrival, progress, lambda store: known.store(store, facts))
+    told = steps.arrive(save.story, catalogue, facts, arrival, progress, lambda store: known.store(store, facts),
+                        blanks.numbers(save, catalogue, seam))
     return taken_in(save, catalogue, told, seam)
 
 
