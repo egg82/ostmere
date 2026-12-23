@@ -4,13 +4,13 @@ from fractions import Fraction
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import Fact, Name, Value
+from ashfall_app.design.conditions import Atom, Fact, Name, Value
 from ashfall_app.design.effects import On, Per
 from ashfall_app.design.saying.sums import NeverOut
 from ashfall_app.design.sum_language import Ref
 from ashfall_app.economy.saying.numbers import TownNumbers
 from ashfall_app.economy.state import Economy
-from tests.economy.small import HOUR, OPEN, Played, counted, rate, small, through
+from tests.economy.small import HOUR, OPEN, Played, counted, rate, small, there, through
 from tests.economy.towns import facts_of, holding
 
 FED: dict[Name, Value] = {**OPEN, (Fact.STAGE, "cook_pot"): 1}
@@ -46,14 +46,17 @@ def test_with_nobody_eating_it_is_not_long() -> None:
 
 
 def test_the_store_stops_being_long_at_the_same_instant_however_the_span_is_cut() -> None:
-    def played(stops: list[int]) -> tuple[Economy, Value]:
-        economy = holding(meals=361)
+    """Ore comes in only while it is long, so its amount says when that ended: an hour in."""
+    mined = rate("mine", On.STORE, "ore", 1, when=Atom(Fact.STATE, "stores_long"))
+    made = small(mined, counts=("stores_long",), mouths=2)
+
+    def played(stops: list[int]) -> Economy:
+        economy = holding(meals=361, ore=0)
         for stop in stops:
-            loop = through(Played(economy, town(0), FED), stop)
-            economy = loop.economy
-        return economy, counted(Played(economy, town(0), FED), "stores_long")
+            economy = through(Played(economy, made, FED), stop).economy
+        return economy
+    assert there(played([3 * HOUR]), "ore") == 2
     assert played([3 * HOUR]) == played([HOUR, 2 * HOUR - 1, 2 * HOUR, 3 * HOUR])
-    assert [played([HOUR])[1], played([3 * HOUR])[1]] == [True, False]
 
 
 def days(kind: str, meals: int, coming: int) -> Fraction:
