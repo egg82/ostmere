@@ -1331,8 +1331,9 @@ export interface components {
         };
         /** Source */
         Source: {
-            source: components["schemas"]["Id"];
-            name: components["schemas"]["Words"];
+            /** @description Null, and the name with it: what the named rows don't account for. */
+            source: components["schemas"]["Id"] | null;
+            name: components["schemas"]["Words"] | null;
             rate: components["schemas"]["Rate"];
         };
         /** Split */

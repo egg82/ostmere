@@ -8,6 +8,7 @@ from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.game.api import view
+from ashfall_app.game.screen import View
 from tests.game.late_save import Ids, late_save
 from tests.game.shown.leaks import leaks
 from tests.game.shown.random_saves import random_save
@@ -16,12 +17,19 @@ from tests.story.conftest import made
 __all__ = ["made"]
 
 
+def off(got: View) -> list[tuple[str, int, int]]:
+    """The counted stores whose rows don't add up to the rate (SC46), each with both."""
+    return [(s.store, sum(by for _, by in s.sources), s.now.rate) for s in got.stores
+            if s.now is not None and sum(by for _, by in s.sources) != s.now.rate]
+
+
 @pytest.mark.parametrize("seed", range(8))
 def test_a_view_holds_only_what_its_save_may_show(made: Catalogue, seed: int) -> None:
     save = random_save(made, seed, unread=seed % 2 == 1)
     got = view(save, made)
     assert len(got.cards) + len(got.questions) > 0 and got.ended and bool(got.scene) == (seed % 2 == 1)
     assert Counter(leaks(got, save, made)) == {}
+    assert off(got) == [] and any(source is None for s in got.stores for source, _ in s.sources)
     assert wire_view(got).at == save.economy.time
 
 
@@ -41,4 +49,4 @@ def test_the_late_save_is_shown(made: Catalogue) -> None:
     got = view(save, made)
     took = thread_time() - began
     print(f"late view {took:.3f} s")
-    assert got.cards and wire_view(got).cards
+    assert got.cards and wire_view(got).cards and off(got) == []

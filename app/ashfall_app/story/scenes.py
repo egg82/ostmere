@@ -69,7 +69,9 @@ def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Playe
         if before.facts.holds(clear.when):
             before.clear(clear)
     lines, first, work = _lines(beat, before), beat.id not in before.story.seen, before.copy()
-    for sets in (*(line.sets for line in lines), beat.sets):
+    applied, states = (*(line.sets for line in lines), beat.sets), work.story.states
+    named = frozenset(name for sets in applied for name in sets)
+    for sets in applied:
         work.put(sets)
     work.play(beat.id, first)
     work.undrop(beat.id)
@@ -77,7 +79,8 @@ def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Playe
     moved = come_to(moves, store, lambda count: _count(work, count))
     reopened = tuple(card for when, card in beat.reopens if work.facts.holds(when))
     said = tuple(Said(line.id, fill(before, line, moved), before.now.dawn) for line in lines if line.text)
-    scene = Scene(beat.id, said, moved, first)
+    was = {name: states[name] for name in sorted(named) if name in states}
+    scene = Scene(beat.id, said, moved, first, was=was, unset=named - states.keys())
     if said:
         work.change(replace(work.story, unshown=(*work.story.unshown, scene)))
     return Played(work, scene, (*moves, *reopened))

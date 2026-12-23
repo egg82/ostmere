@@ -3823,10 +3823,25 @@
         "additionalProperties": false,
         "properties": {
           "source": {
-            "$ref": "#/components/schemas/Id"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null, and the name with it: what the named rows don't account for."
           },
           "name": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "rate": {
             "$ref": "#/components/schemas/Rate"

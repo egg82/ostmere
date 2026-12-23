@@ -18,7 +18,7 @@ def hard() -> dict[str, object]:
                   + ([DAMP] if i % 3 == 0 else [])) for i, t in enumerate([*STORES, *MORE])]
     town[3] = store(STORES[3], 61.5, 400, [
         source("c03", "Pressing paper by hand", 2125), source("c04", "Pressing paper at the mill", 1333), source("e3", "Two dry rooms", 346), DAMP,
-        source("p03", "Pim, who writes everything down twice", -4210)])
+        source("p03", "Pim, who writes everything down twice", -4210), source(None, None, -620)])
     away = [store(t, 18 + 9 * i, 60, [source(f"t{i}", "The cart from town", 900), source("e4", "The people who live here", -350 * i)], at_place=p)
             for p in (MILL, QUAY) for i, t in enumerate(STORES[:4])]
     return {
