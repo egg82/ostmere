@@ -9,7 +9,7 @@ import pytest
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import Standing
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Atom, Condition, Fact, Op
+from ashfall_app.design.conditions import ALWAYS, Atom, Condition, Fact, Not, Op
 from ashfall_app.design.effects import On
 from ashfall_app.design.ids import OPENING, BeatId
 from ashfall_app.design.parts.levels import Level, Measures
@@ -94,6 +94,19 @@ def test_a_scene_at_a_level_moves_with_the_pace_of_its_store() -> None:
     later = visit(save, made, 2 * HOUR, True).save
     assert coming(later, made) == ComingView(6 * HOUR, False), "at the same pace it is the same second"
     assert coming(later, faster) == ComingView(4 * HOUR, False)
+
+
+def test_a_level_over_the_stores_cap_never_comes() -> None:
+    """A store opens with room for 36."""
+    at_cap, over = (small({"rich": level(ORE, False, n)}, rich_now=flag("rich")) for n in (36, 37))
+    assert coming(on_first_day(at_cap, ore=30), at_cap) == ComingView(6 * HOUR, False)
+    assert coming(on_first_day(over, ore=30), over) is None
+
+
+def test_a_scene_can_wait_for_a_level_to_end() -> None:
+    made = small({"plenty": level(WOOD, False, 4)}, thin=Not(flag("plenty")))
+    got = coming(on_first_day(made, wood=9), made)
+    assert got is not None and 5 * HOUR <= got.at <= 5 * HOUR + 1
 
 
 def test_what_the_players_own_hands_bring_does_not_come_by_itself() -> None:
