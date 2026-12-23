@@ -32,7 +32,7 @@ export function whoAsks(ctx: ScreenContext, q: Wire["Question"], view: View): HT
   one.append(el("span", "", names.length > 1 ? ctx.word("asked_by_many", { people: listed(names) }) : ctx.word("asked_by", { person: names[0]! })));
   node.append(one);
   const when = el("span", "since", since(q.asked_at, view.at));
-  if (q.new) when.prepend(el("b", "", ctx.word("new")), " ");
+  if (q.new) when.prepend(el("b", "", ctx.word("new_entry")), " ");
   node.append(when);
   return node;
 }

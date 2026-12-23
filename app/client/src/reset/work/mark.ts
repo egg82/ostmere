@@ -3,7 +3,7 @@ import { el } from "../../ui/dom";
 import type { ScreenContext } from "../shell/screen";
 import type { Change } from "./looked";
 
-const WORD = { first_shown: "new", new_stage: "stage_new", need_met: "need_met", price: "changed" } as const satisfies Record<Change, string>;
+const WORD = { first_shown: "new_entry", new_stage: "stage_new", need_met: "need_met", price: "changed" } as const satisfies Record<Change, string>;
 
 export const mark = (ctx: ScreenContext, change: Change): HTMLElement => el("span", "news", ctx.word(WORD[change]));
 

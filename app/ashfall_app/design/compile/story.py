@@ -7,14 +7,13 @@ from ...engine.core.ids import AnswerId, CardId, LineKey, OfferId
 from ..conditions import ALWAYS, Case, Cases, Value
 from ..effects import Effect
 from ..ids import BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
-from ..records import (Answer, Beat, Blank, Clear, Left, Line, OnStage, OnVisit, Question, Slot, StateDef, StateKind, Tap)
+from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Line, OnStage, OnVisit, Question, Slot, StateDef, StateKind,
+                       Tap)
 from ..sets import read_sets
 from ..targets import exact
 from .source import Json, Source, both
 
 TALK = (Slot.CHATTER, Slot.NAG, Slot.JOURNAL, Slot.SCREEN)
-WAITING = 3
-"""The `seq` of the coming-home scene that says what is waiting: all of it that plays under a hush (EN12)."""
 
 
 def people(record: Json, key: str) -> tuple[PersonId, ...]:
@@ -28,7 +27,9 @@ def state(src: Source, at: str, r: Json) -> StateDef:
     return StateDef(StateId(r["id"]), kind, tuple(r.get("values", ())), start, rule,
                     src.when(r["fixed"]) if "fixed" in r else None, bool(r.get("odd")) or night is not None,
                     (src.when(night["when"]), exact(night["stones"])) if night else None,
-                    StretchId(at) if r.get("hushes") else None, r.get("on_board"), StretchId(at))
+                    StretchId(at) if r.get("hushes") else None, r.get("on_board"),
+                    src.cases(r["goes_out"], "rates", lambda listed: tuple(src.rate(at, i) for i in listed)) if "goes_out" in r else (),
+                    StretchId(at))
 
 
 def beat(src: Source, at: str, r: Json) -> Beat:
@@ -56,12 +57,13 @@ class Questions:
             out.append(Case(self.src.when(case["when"]), made))
         return tuple(out)
 
-    def answer(self, question: str, r: Json, prefix: str = "") -> Answer:
+    def answer(self, at: str, question: str, r: Json, prefix: str = "") -> Answer:
         grey = r.get("grey")
         greys = self.src.cases(grey, "line", LineKey) if grey else ()
         return Answer(AnswerId(r["id"]), tuple(LineKey(i) for i in r["card"]), self.src.when(r.get("when")), greys,
                       self.cost(f"{question}/{prefix}{r['id']}", r.get("cost")), self.src.moves(r), read_sets(r["sets"]),
-                      r.get("counts") == "no" or r["id"] == "no")
+                      r.get("counts") == "no" or r["id"] == "no",
+                      self.src.rate(at, r["claimed_by"]) if "claimed_by" in r else None)
 
     def question(self, at: str, r: Json) -> Question:
         src, name, left = self.src, r["id"], r["left"]
@@ -69,10 +71,10 @@ class Questions:
         change: Json = r.get("change") or {"until": "always", "answers": []}
         return Question(
             OfferId(name), StretchId(at), src.opened(at, src.when(r["when"]), *bars), people(r, "who"), PlaceId(r["place"]),
-            LineKey(r["told"]), tuple(self.answer(name, a) for a in r["answers"]),
+            LineKey(r["told"]), tuple(self.answer(at, name, a) for a in r["answers"]),
             Left(read_sets(left["sets"]), left.get("soon", False), self.cost(f"{name}/left", left.get("cost")), src.moves(left))
             if left else None,
-            LineKey(r["holds"]) if "holds" in r else None, tuple(self.answer(name, a, "change/") for a in change["answers"]),
+            LineKey(r["holds"]) if "holds" in r else None, tuple(self.answer(at, name, a, "change/") for a in change["answers"]),
             both(src.when(change["until"]), *bars), both(src.when(r["again"]), *bars) if "again" in r else None,
             r.get("pick", False))
 
@@ -87,7 +89,7 @@ class Lines:
         when, hush = self.src.when(r["when"]), ALWAYS
         if slot is not None:
             when = self.src.opened(at, when, *(self.src.quiet.get(at, ()) if slot in TALK else ()))
-            if slot in TALK or slot is Slot.RETURN and r["seq"] != WAITING:
+            if slot in TALK or slot is Slot.RETURN and r["seq"] != HOME_SEQ[HomePart.WAITING]:  # what is waiting is all of the coming home that plays under a hush (EN12)
                 hush = both(*self.src.silence)
         return Line(LineKey(r["id"]), StretchId(at), slot or r["in"], exact(r["seq"]), r["who"], when, r["text"],
                     {k: self.blank(at, f) for k, f in r.get("fills", {}).items()}, read_sets(r.get("sets", {})),

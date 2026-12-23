@@ -6,12 +6,12 @@ import type { Wire } from "../../api/reset";
 export const WORDS = [
   "next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
   "heading/waiting", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "answer_cost", "answer_free", "have",
-  "short_of", "answered", "change_for_now", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new",
+  "short_of", "answered", "change_for_now", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new_entry",
   "tab_work", "tab_town", "heading/new", "heading/under_way", "heading/could_start", "heading/stages",
   "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
   "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
   "work_empty", "start", "stop", "hours", "many/hours",
-  "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open", "rate_none", "not_counted",
+  "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open", "rate_none", "not_counted", "catching_up",
   "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many",
   "heading/who_can_go", "send", "send_one", "go", "least_most", "need_more_people", "party_full", "nobody_going", "if_nobody",
   "waits_sent", "odds", "odds_unknown", "odds_none", "odds_sure", "party_cold", "result", "hurt", "many/meals",
@@ -20,11 +20,12 @@ export const WORDS = [
   "store_empty", "full", "retired", "retired_mix", "heading/stores", "heading/people", "more", "less",
   "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
   "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no", "sound_on", "sound_off",
+  "heading/finished", "heading/still_waiting", "heading/lost",
 ] as const;
 export type WordId = (typeof WORDS)[number];
 
 /** The word, with each {blank} filled. One that is missing, or a blank with nothing for it, is a fault and says so. */
-export function wordIn(view: Wire["View"], id: WordId, blanks: Record<string, string> = {}): string {
+export function wordIn(view: Pick<Wire["View"], "own_words">, id: WordId, blanks: Record<string, string> = {}): string {
   const found = view.own_words.find((w) => w.word === id);
   if (!found) throw new Error(`the view has no word ${id}`);
   return found.text.replace(/\{(\w+)\}/g, (_, name: string) => {

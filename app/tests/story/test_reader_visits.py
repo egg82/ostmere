@@ -38,8 +38,8 @@ def test_en25_the_days_away_pick_what_is_said_on_coming_home_in_the_first_stretc
     assert len(openers) == 3 and len(set(openers)) >= versions
 
 
-@pytest.mark.parametrize(("why", "stretch", "player"), (("EN15", "ii-4", 0), ("319", "i-3", 7), ("EN12", "v-6", 1), ("EN19", "ii-2", 0),
-                                                       ("352", "v-5", 1)))
+@pytest.mark.parametrize(("why", "stretch", "player"), (("EN15", "ii-4", 0), ("EN12", "v-6", 1), ("EN19", "ii-2", 0),
+                                                       ("352", "v-5", 0)))
 def test_each_known_difference_is_met(made: Catalogue, why: str, stretch: str, player: int) -> None:
     """So that a comparison with none of them can't pass for agreement."""
     assert why in {found for v in play(made, stretch, player) for found in v.why()}

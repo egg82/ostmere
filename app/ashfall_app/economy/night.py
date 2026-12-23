@@ -9,7 +9,7 @@ from ..design.effects import On, Per
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift
-from .measures import OIL_LOW, OIL_OUT, UNLIT
+from .measures import DAYS, OIL_LOW, OIL_OUT, UNLIT
 from .plan import NIGHTFALL, town_stores
 from .shares import NONE
 from .state import Economy
@@ -80,10 +80,19 @@ SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, healed, printed, billed
 def passed(dawned: Dawned) -> Economy:
     """What spoils of what the night left, then what it brought, then each item's own."""
     economy = dawned.town.economy
-    town = _brought(_spoiled(replace(dawned.town, economy=replace(economy, dusk=economy.time + NIGHTFALL))))
+    counted = _days_counted(dawned.town)
+    town = _brought(_spoiled(replace(dawned.town, economy=replace(economy, tallies=counted, dusk=economy.time + NIGHTFALL))))
     for seam in SEAMS:
         town = replace(town, economy=seam(replace(dawned, town=town)))
     return town.economy
+
+
+def _days_counted(town: Town) -> dict[str, int]:
+    tallies = dict(town.economy.tallies)
+    for name, when in DAYS.items():
+        if name in town.plan.catalogue.states and town.facts.holds(when):
+            tallies[name] = tallies.get(name, 0) + 1
+    return tallies
 
 
 def _brought(town: Town) -> Town:

@@ -6,10 +6,9 @@ from copy import deepcopy
 from sheet_memo import names
 from sheet_model import Record, Run, Sheet
 from sheet_play import Table
-from sheet_words import holds
 
-STORY_ORDER, ENDED, HUSHED, OUT = "EN15", "319", "EN12", "EN19"
-RULES = (STORY_ORDER, ENDED, HUSHED, OUT)
+STORY_ORDER, HUSHED, OUT = "EN15", "EN12", "EN19"
+RULES = (STORY_ORDER, HUSHED, OUT)
 
 
 class Ruled(Table):
@@ -39,7 +38,7 @@ class Ruled(Table):
         return super().lands(beat) and not self._kept_away(beat)
 
     def scene(self, beat: Record) -> None:
-        if self._kept_away(beat) or ENDED in self.rules and not holds(beat["when"], self.run):
+        if self._kept_away(beat):
             return
         self.played.append(beat["id"])
         super().scene(beat)

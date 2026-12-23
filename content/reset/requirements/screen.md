@@ -83,7 +83,7 @@ Serves: format.md, Offers (`grey`). Carried by: `ui/cards/cardneeds.ts`; the hid
 **SC19.** A question that is never left shows its `holds` line. A question that can be left goes only after it has been on screen, a day has passed and the player has gone past it again, or on the next visit where it is marked `soon`.
 Serves: `i-5/offers.jsonl`, `o_deer`; GA2. Carried by: Offers and quests. Checked by: closing the page with a question open for a month, which must leave it open.
 
-**SC20.** An answer that can still be changed isn't listed with the open questions. It is on the page of the thing or person it's about, showing how things stand now, what each change costs and what ends the chance.
+**SC20.** An answer that can still be changed isn't listed with the open questions. It is on the page of the thing or person it's about, showing how things stand now, what each change costs and that it can be changed for now. It never says what ends the chance, since that can give away what is coming.
 Serves: format.md, Offers (`change`); the playtest finding that old questions bury new ones. Carried by: new, on the place and person pages. Checked by: the late save's home screen, which lists no answered question except one that `again` has asked once more.
 
 **SC21.** `o_final` can be read side by side, one row for each heading in its text, and one answer at a time on the phone. The settled words are not cut.
@@ -162,6 +162,9 @@ Serves: `ii-3/screen.jsonl`, `share_bar`, `iii-4/screen.jsonl`, `claim_bar`, `iv
 
 **SC43.** A row whose store is full says so and says what is being wasted. A mix holding a retired card is greyed and names the card.
 Serves: `i-2/screen.jsonl`, `store_full` (GA8); S5. Carried by: `game/cards/wasted.ts`, `ui/hands/hands.ts`. Checked by: a look at both.
+
+**SC75.** Rules open from the mix bar. A rule is one line that says when it holds and which mix it sets, and the first in the list that holds is the one that runs, here or away. A rule can wait on two things: how much a store holds, with a second level where it lets go, or the season. Under them all is the mix for otherwise. Only stores on screen and seasons the player has lived through can be picked. The game never makes a rule, offers one or changes the order. A rule whose mix can't run is passed over and says so.
+Serves: issue 949, playing at the player's own pace; EN79. Carried by: the rules page. Checked by: a week away over a store that empties and fills, which changes mix at the two levels and nowhere else.
 
 ## The goal, the season and the stores
 
