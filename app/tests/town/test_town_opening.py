@@ -100,10 +100,11 @@ AT_WORK = [
 ]
 
 
-@pytest.mark.parametrize("light", [Light.DAY, Light.DUSK])
+@pytest.mark.parametrize("light", [Light.DAY, Light.DUSK, Light.NIGHT])
 @pytest.mark.parametrize(("state", "card", "there"), AT_WORK)
 def test_while_a_card_runs_the_player_is_at_the_work(state: dict[str, Any], card: str, there: tuple[str, int, int], light: Light,
                                                      monkeypatch: pytest.MonkeyPatch) -> None:
+    """By night too, as today's figure is: ruling 538 puts them to bed with nothing in hand and says nothing of a card running."""
     assert player(state, light, monkeypatch, (card,)) == [there]
 
 
