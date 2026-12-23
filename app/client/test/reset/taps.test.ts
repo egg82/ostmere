@@ -1,5 +1,5 @@
 // Every row of the table of taps whose page is built (SC1), on the hardest payload, from the home screen. A tap is only made on
-// what is on screen. A page of the Book isn't built. The count is the same on a phone and a desktop: one DOM.
+// what is on screen. The count is the same on a phone and a desktop: one DOM.
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import type { FakeEl } from "../fake-dom";
@@ -117,3 +117,9 @@ assert.ok(shown(t.p, ".season-panel").textContent.includes(hard.season!.effects[
 t.done();
 t = await from("goal", 1);
 assert.ok(shown(t.p, ".goal-line").textContent.includes(hard.goal.text));
+
+// a new page in the Book: two taps at most, and it opens on that page
+const b = await page(["book/visit", "book/visit_words"]);
+shown(b, '.tab[data-tab="book"]').click();
+await wait(5);
+assert.equal(shown(b, ".leaf-title").textContent, "The green door", "a new page: 1 tap, and it opens on that page");

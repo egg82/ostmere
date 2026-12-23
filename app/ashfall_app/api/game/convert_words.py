@@ -1,4 +1,6 @@
 """Scenes, talk, notes, results and the Book, from the view to the wire."""
+from hashlib import sha256
+
 from ...game import told
 from ...game.work import Named
 from . import words
@@ -44,7 +46,17 @@ def note(x: told.NoteView) -> words.Note:
 
 def chapter(p: told.PartView) -> words.Chapter:
     return words.Chapter(
-        part=p.part, title=p.title, new_pages=sum(g.new for g in p.pages),
-        pages=[words.BookPage(page=g.page, title=g.title, new=g.new, lines=[line(x) for x in g.lines], person=g.person,
+        part=p.part, title=p.title,
+        pages=[words.BookPage(page=g.page, title=g.title, lines=[line(x) for x in g.lines], person=g.person,
                               sketch=g.sketch, gone=list(g.gone)) for g in p.pages],
     )
+
+
+def revision(parts: list[words.Chapter]) -> str:
+    """The same words give the same one, on any server."""
+    return sha256("".join(p.model_dump_json() for p in parts).encode()).hexdigest()[:16]
+
+
+def book_marks(book: tuple[told.PartView, ...]) -> words.BookMarks:
+    return words.BookMarks(revision=revision([chapter(p) for p in book]),
+                           new_page_ids=[g.page for p in book for g in p.pages if g.new])

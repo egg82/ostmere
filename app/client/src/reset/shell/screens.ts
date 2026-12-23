@@ -11,13 +11,12 @@ import type { ScreenRow } from "./screen";
  * are what the player goes to by themselves, and the town is under them all. */
 export function screens(asking: Asking, pages: readonly ScreenRow[] = []): readonly ScreenRow[] {
   const past = new Set<string>();
-  const last: Parameters<typeof homeScreen>[1] = { tab: null };
   return [
     { id: "scene", goalOnly: true, when: (v) => hasPlay(v, past), make: (ctx) => sceneScreen(ctx, past) },
     { id: "end", goalOnly: true, when: (v) => v.end !== null && !past.has("end"), make: (ctx) => endScreen(ctx, past) },
     { id: "question", when: (v) => asking.asked(v) !== null, make: questionScreen },
     { id: "waiting", when: () => asking.listed, make: waitingScreen, keepsPlace: true },
     ...pages,
-    { id: "home", when: () => true, make: (ctx) => homeScreen(ctx, last), keepsPlace: true },
+    { id: "home", when: () => true, make: homeScreen, keepsPlace: true },
   ];
 }

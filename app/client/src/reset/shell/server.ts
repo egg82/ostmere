@@ -9,5 +9,7 @@ export interface Server {
   act(request: Wire["ActRequest"]): Promise<Reply>;
   party(request: Wire["PartyRequest"]): Promise<Wire["PartyShown"] | Wire["Refused"] | Wire["CatchingUp"]>;
   preview(request: Wire["PreviewRequest"]): Promise<Wire["Preview"] | Wire["Refused"] | Wire["CatchingUp"]>;
+  /** The Book's words. Asked for when the Book is opened, and again when View.book.revision has moved. */
+  book(): Promise<Wire["BookShown"] | Wire["CatchingUp"]>;
   look(request: Wire["LookRequest"]): Promise<void>;
 }
