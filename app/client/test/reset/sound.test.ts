@@ -28,6 +28,8 @@ interface Run {
   muted: boolean;
   hidden: boolean;
   stored: Map<string, string>;
+  /** What a load waits for: the first tap. */
+  tap: Promise<void>;
   open(): Playing;
   end(): void;
 }
@@ -37,11 +39,11 @@ function run(files: readonly string[]): Run {
   let ended: () => void = () => undefined;
   const there = (recording: string) => { if (!files.includes(recording)) throw new Error(`asked to play ${recording}, which isn't there`); };
   const made: Run = {
-    log: [], place: "town", muted: false, hidden: false, stored: new Map(),
+    log: [], place: "town", muted: false, hidden: false, stored: new Map(), tap: Promise.resolve(),
     open() {
       const speaker: Speaker = {
         unlock: () => undefined, refresh: () => undefined,
-        load: async (_, recording) => files.includes(recording),
+        load: async (_, recording) => { await made.tap; return files.includes(recording); },
         once: (r) => { there(r); made.log.push(`once ${r}`); return () => made.log.push(`cut ${r}`); },
         bed: (r, on) => { there(r); made.log.push(`bed ${r} ${on ? "on" : "off"}`); },
         music: (r, done) => { there(r); made.log.push(`music ${r}`); ended = done; return { stop: () => made.log.push(`stop ${r}`) }; },
@@ -136,6 +138,27 @@ assert.deepEqual(pick([sound("a", "bed", []), wind, rain], "town").looping.map((
   assert.deepEqual(await step(r, () => playing.draw([wind, sound("gust", "once", ["wind"])])), ["bed wind on"]);
   await step(r, () => playing.draw([]));
   assert.deepEqual(await step(r, () => playing.draw([sound("x", "once", ["crow"]), sound("y", "once", ["crow"])])), ["once crow"]);
+}
+
+// before the first tap: what arrives muted stays unplayed, and what has left the list by the tap isn't played
+for (const muted of [true, false]) {
+  const r = run(ALL), playing = r.open();
+  let release: () => void = () => undefined;
+  r.tap = new Promise((done) => { release = done; });
+  playing.draw([]);
+  r.muted = muted;
+  playing.draw([fire]);
+  if (!muted) playing.draw([]);
+  r.muted = false;
+  assert.deepEqual(await step(r, () => { playing.changed(); release(); }), [], muted ? "muted" : "gone");
+}
+{
+  const r = run(ALL), playing = r.open();
+  let release: () => void = () => undefined;
+  r.tap = new Promise((done) => { release = done; });
+  playing.draw([]);
+  playing.draw([fire]);
+  assert.deepEqual(await step(r, release), ["once big_fire"]);
 }
 
 // the real speaker over today's player, on a context that only counts

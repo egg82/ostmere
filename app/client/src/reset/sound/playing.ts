@@ -129,9 +129,8 @@ export class Playing {
   /** What is new in the list: its caption, and for a once sound its one time. A device that has kept nothing yet takes
    * what it is first given as old, so a new phone on an old save doesn't play the whole story at once. */
   private putStarting(sounds: readonly Sound[]): void {
-    const first = this.started === null;
     const started = this.started ?? new Set(sounds.map((s) => s.sound));
-    const fresh = first ? [] : this.picked.starting.filter((s) => !started.has(s.sound));
+    const fresh = this.picked.starting.filter((s) => !started.has(s.sound));
     const listed = new Set(sounds.map((s) => s.sound));
     this.started = new Set([...started, ...fresh.map((s) => s.sound)].filter((id) => listed.has(id)));
     keep(this.deps, this.started);
