@@ -71,7 +71,7 @@
 {"stretch": "i-4", "from": "bad_night's takes, or all there were if that is fewer", "source": "takes:bad_night.smoked_strips"}
 {"stretch": "i-4", "from": "bear_home's takes", "source": "takes:bear_home.pelts"}
 {"stretch": "i-4", "from": "bear_home's takes, or all there were if that is fewer", "source": "takes:bear_home.smoked_strips"}
-{"stretch": "i-4", "from": "days laid up by the bear", "source": "game:laid_up_days"}
+{"stretch": "i-4", "from": "days laid up by the bear", "source": "rate:i-4/r_bear_down"}
 {"stretch": "i-4", "from": "days the Drift has left", "source": "game:season_days_left"}
 {"stretch": "i-4", "from": "fat from the bear", "source": "pays:hunt_bear.fat"}
 {"stretch": "i-4", "from": "fat in the tub", "source": "store:fat"}
@@ -115,7 +115,7 @@
 {"stretch": "i-6", "from": "the stages of road_mine", "source": "stages:road_mine"}
 {"stretch": "i-6", "from": "the stages of road_robert", "source": "stages:road_robert"}
 {"stretch": "i-6", "from": "the stages of road_start", "source": "stages:road_start"}
-{"stretch": "i-7", "from": "days laid up by the pack", "source": "game:laid_up_days"}
+{"stretch": "i-7", "from": "days laid up by the pack", "source": "rate:i-7/r_pack_down"}
 {"stretch": "i-7", "from": "flat cakes from one bag", "source": "40"}
 {"stretch": "i-7", "from": "r_cooking_top", "source": "rate:i-7/r_cooking_top"}
 {"stretch": "i-7", "from": "r_scavenging_top", "source": "rate:i-7/r_scavenging_top"}
@@ -145,7 +145,7 @@
 {"stretch": "ii-1", "from": "the fish in the pool, less 20", "source": "game:beds_dead_pool - 20"}
 {"stretch": "ii-1", "from": "warm_ground pays", "source": "pays:warm_ground.beds"}
 {"stretch": "ii-2", "from": "Marian's share, one basket in this many", "source": "round(1 / rate:ii-2/r_site_patch_share)"}
-{"stretch": "ii-2", "from": "days laid up by the boar", "source": "game:laid_up_days"}
+{"stretch": "ii-2", "from": "days laid up by the boar", "source": "rate:ii-2/r_boar_down"}
 {"stretch": "ii-2", "from": "fight_boar's odds of scattering them, out of 100", "source": "odds:fight_boar.scattered"}
 {"stretch": "ii-2", "from": "grown's takes", "source": "takes:grown.stakes"}
 {"stretch": "ii-2", "from": "how many loads post_elk takes", "source": "stages:post_elk"}
@@ -290,9 +290,9 @@
 {"stretch": "ii-5", "from": "wolves a night's meat brings in", "source": "2"}
 {"stretch": "ii-5", "from": "wolves in the far pack", "source": "pays:far_pack.singed_coats"}
 {"stretch": "ii-6", "from": "daub_post's hand-hours, as people for a day", "source": "work:daub_post / 24"}
-{"stretch": "ii-6", "from": "days the player is hurt by the cat", "source": "game:laid_up_days"}
+{"stretch": "ii-6", "from": "days the player is hurt by the cat", "source": "rate:ii-6/r_cat_down"}
 {"stretch": "ii-6", "from": "days until the Clear ends", "source": "game:days_to_clear_end"}
-{"stretch": "ii-6", "from": "days with a torn arm", "source": "game:laid_up_days"}
+{"stretch": "ii-6", "from": "days with a torn arm", "source": "rate:ii-6/r_cat_arm"}
 {"stretch": "ii-6", "from": "dig_store's hand-hours a stage", "source": "work:dig_store"}
 {"stretch": "ii-6", "from": "dig_store's hand-hours, all three stages", "source": "work:dig_store * stages:dig_store"}
 {"stretch": "ii-6", "from": "first_iron's road-iron", "source": "gives:first_iron.road_iron"}
@@ -337,7 +337,7 @@
 {"stretch": "ii-7", "from": "cord the lift takes", "source": "input:lift.cord*all"}
 {"stretch": "ii-7", "from": "days r_burned_hand lasts", "source": "3"}
 {"stretch": "ii-7", "from": "days r_traces_off lasts", "source": "3"}
-{"stretch": "ii-7", "from": "days with a torn arm", "source": "game:laid_up_days"}
+{"stretch": "ii-7", "from": "days with a torn arm", "source": "rate:ii-7/r_dog_arm"}
 {"stretch": "ii-7", "from": "half of the lift's cord", "source": "input:lift.cord@stage=2@rope_from=new / 2"}
 {"stretch": "ii-7", "from": "half of the lift's long poles", "source": "input:lift.long_poles@stage=1@wood_from=felled / 2"}
 {"stretch": "ii-7", "from": "long poles the lift takes", "source": "input:lift.long_poles*all"}
