@@ -4,18 +4,24 @@ from fractions import Fraction
 from typing import Any
 
 import pytest
+from sqlalchemy import update
 
+from ashfall_app.db.tables import towns
 from ashfall_app.design.cards import Again, Card
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
-from ashfall_app.design.ids import OPENING
+from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.design.effects import SkillTarget
 from ashfall_app.design.records import Screen
+from ashfall_app.economy.stages import OWN_DAYS
+from ashfall_app.economy.state import QueuedTap, TapRule
+from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.game.save import encode
 from tests.economy.cardlife.test_odds_points import LIFT
 from tests.economy.small import line as line_of
 from tests.game.joined import job
 from tests.saves.towns.conftest import GAME, Town
-from tests.story.small import flag, line
+from tests.story.small import flag, line, with_states
 
 LOW = {"kind": "store", "store": "ore", "over": False, "level_units": 0, "until_units": 1}
 """Never holds, so the rules wait and nothing is tapped."""
@@ -37,11 +43,24 @@ def _queue_game() -> Catalogue:
     where = {str(w.where): (w,) for w in words}
     screen = Screen("ui-words", f"skill:{SKILL}", ALWAYS, {"kind": "skill", "text": f"the {SKILL}"})
     return replace(GAME, cards={**GAME.cards, **{c.id: c for c in cards}}, lines={**GAME.lines, **where},
-                   line_ids=GAME.line_ids | {w.id for w in words}, screens=(*GAME.screens, screen, Screen("ui-words", "item:stone", ALWAYS, {"kind": "item", "text": "the stone"})),
-                   effects={**GAME.effects, LIFT.id: LIFT}, stores=GAME.stores | {"stone"})
+                   line_ids=GAME.line_ids | {w.id for w in words}, screens=(*GAME.screens, screen, Screen("ui-words", "item:stone", ALWAYS, {"kind": "item", "text": "the stone"}),
+                                Screen("ui-words", "item:gem", ALWAYS, {"kind": "item", "text": "the gem"})),
+                   effects={**GAME.effects, LIFT.id: LIFT}, stores=GAME.stores | {"stone", "gem"})
 
 
 QUEUE_GAME = _queue_game()
+
+
+def _lamp_game() -> Catalogue:
+    """With `lamp`, which takes the player's own day until it is dark, and so is tapped and queued only until then."""
+    takes = (Case(flag("dark"), {StoreId("ore"): Fraction(100)}), Case(ALWAYS, {StoreId("ore"): Fraction(100), OWN_DAYS: Fraction(1)}))
+    lamp = replace(job("lamp", 1, stages=None), inputs=takes, stretch=OPENING)
+    named = line("name_lamp", "card:lamp")
+    return replace(QUEUE_GAME, cards={**QUEUE_GAME.cards, lamp.id: lamp}, lines={**QUEUE_GAME.lines, "card:lamp": (named,)},
+                   line_ids=QUEUE_GAME.line_ids | {named.id})
+
+
+LAMP_GAME = _lamp_game()
 
 
 class Page:
@@ -56,6 +75,11 @@ class Page:
         if got["kind"] == "view":
             self.view = got["view"]
         return got
+
+    def dusk(self) -> None:
+        with self.town.engine.begin() as conn:
+            conn.execute(update(towns).values(state=encode(with_states(self.town.save(), dark=True))))
+        self.view = self.town.open()["view"]
 
     def done(self, *actions: dict[str, Any]) -> dict[str, Any]:
         for action in actions:
@@ -76,18 +100,24 @@ def _tap(card: str, until: int) -> dict[str, Any]:
     return {"kind": "tap", "card": card, "until_stages": until}
 
 
+def _named(rule: dict[str, Any], store: str) -> dict[str, Any]:
+    return {**rule, "when": {**rule["when"], "name": store}}
+
+
 def test_a_rule_that_taps_is_sent_and_shown_beside_one_with_a_mix(town: Town) -> None:
     page = Page(town)
     rules = [{"kind": "tap", "when": LOW, "card": "rack"}, {"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]
     view = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})
-    shown = [{**rules[0], "name": "name_rack"}, rules[1]]
+    shown = [_named({**rules[0], "name": "name_rack"}, "the ore"), rules[1]]
     assert view["days"][0]["rules"] == shown
     assert page.done(_queue())["days"][0]["rules"] == shown, "and it is still there when the view is read again"
 
 
 @pytest.mark.parametrize("rule", [{"kind": "tap", "when": {"kind": "otherwise"}, "card": "rack"},
-                                  {"kind": "tap", "when": LOW, "card": "rack", "name": "mine"}])
-def test_a_rule_that_taps_takes_a_stores_level_only_and_no_name(town: Town, rule: dict[str, Any]) -> None:
+                                  {"kind": "tap", "when": LOW, "card": "rack", "name": "mine"},
+                                  _named({"kind": "tap", "when": LOW, "card": "rack"}, "the ore"),
+                                  _named({"kind": "mix", "when": LOW, "mix": "mine"}, "the ore")])
+def test_a_rule_takes_no_name_of_a_card_or_a_store_and_one_that_taps_a_stores_level_only(town: Town, rule: dict[str, Any]) -> None:
     page = Page(town)
     r = town.post("/act", {"after": page.view["actions"], "action": {"kind": "set_rules", "owner": "player", "rules": [rule]}})
     assert r.status_code == 422, r.text
@@ -95,7 +125,9 @@ def test_a_rule_that_taps_takes_a_stores_level_only_and_no_name(town: Town, rule
 
 def _as_sent(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """What the page sends back of what it was shown: no names, and no count of work."""
-    return [{k: v for k, v in row.items() if k not in ("name", "done_work", "work")} for row in rows]
+    def bare(part: dict[str, Any]) -> dict[str, Any]:
+        return {k: v for k, v in part.items() if k not in ("name", "done_work", "work")}
+    return [{k: bare(v) if k in ("when", "until") else v for k, v in bare(row).items()} for row in rows]
 
 
 def test_every_row_the_player_made_is_shown_and_sending_back_what_is_shown_changes_nothing(town: Town) -> None:
@@ -106,13 +138,31 @@ def test_every_row_the_player_made_is_shown_and_sending_back_what_is_shown_chang
     page.done({"kind": "set_rules", "owner": "player", "rules": rules})
     view = page.done(_queue(_tap("veil", 1), _tap("rack", 1)))
     assert "veil" not in [c["card"] for c in view["cards"]]
-    assert view["days"][0]["rules"] == [{**rules[0], "name": "name_veil"}, {**rules[1], "name": "name_rack"}]
+    assert view["days"][0]["rules"] == [_named({**rules[0], "name": "name_veil"}, "the ore"), _named({**rules[1], "name": "name_rack"}, "the ore")]
     assert [(e["card"], e["name"]) for e in view["queued"]] == [("veil", "name_veil"), ("rack", "name_rack")]
     before = town.save().economy
     after = page.done({"kind": "set_rules", "owner": "player", "rules": _as_sent(view["days"][0]["rules"])},
                       _queue(*_as_sent(view["queued"])))
     now = town.save().economy
     assert (now.days, now.orders, after["queued"]) == (before.days, before.orders, view["queued"])
+
+
+def test_a_stores_level_names_its_store_on_either_rule_though_the_store_is_not_on_screen(town: Town) -> None:
+    page = Page(town)
+    assert "gem" not in [s["store"] for s in page.view["stores"]]
+    over = {**LOW, "store": "gem"}
+    rules = [{"kind": "mix", "when": over, "mix": "mine"}, {"kind": "tap", "when": over, "card": "rack"}]
+    [day] = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})["days"][:1]
+    assert [r["when"]["name"] for r in day["rules"]] == ["the gem", "the gem"]
+
+
+def test_a_rule_on_a_store_the_game_no_longer_has_is_left_out(town: Town) -> None:
+    page = Page(town)
+    rules = [{"kind": "mix", "when": {**LOW, "store": "gem"}, "mix": "mine"}, {"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]
+    page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})
+    town.serve(catalogue=replace(QUEUE_GAME, stores=QUEUE_GAME.stores - {"gem"},
+                                 screens=tuple(s for s in QUEUE_GAME.screens if s.id != "item:gem")))
+    assert town.open()["view"]["days"][0]["rules"] == [rules[1]]
 
 
 def test_the_queue_is_sent_whole_and_shown_in_its_order_with_names(town: Town) -> None:
@@ -183,3 +233,98 @@ def test_the_places_of_the_rules_passed_over_count_the_rules_that_tap(town: Town
              {"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]
     [day] = Page(town).done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})["days"][:1]
     assert (day["passed"], day["running"]) == ([1], "mine")
+
+
+def _lamp_page(town: Town) -> Page:
+    page = Page(town)
+    town.serve(catalogue=LAMP_GAME)
+    page.view = town.open()["view"]
+    return page
+
+
+def _rules(*rules: dict[str, Any]) -> dict[str, Any]:
+    return {"kind": "set_rules", "owner": "player", "rules": list(rules)}
+
+
+def _refused(page: Page, why: str, action: dict[str, Any]) -> None:
+    got = page.send(action)
+    assert (got["kind"], got.get("why")) == ("refused", why), got
+
+
+LAMP_TAP = _tap("lamp", 1)
+
+
+def test_a_queued_card_that_can_no_longer_be_tapped_stays_and_can_be_put_in_a_new_order(town: Town) -> None:
+    page = _lamp_page(town)
+    page.done(_queue(LAMP_TAP, _tap("rack", 1)))
+    page.dusk()
+    assert [c["queue_as"] for c in page.view["cards"] if c["card"] == "lamp"] in ([], [None])
+    page.done(_queue(_tap("rack", 1), LAMP_TAP))
+    assert town.save().economy.orders.queue == (QueuedTap(CardId("rack"), 1), QueuedTap(CardId("lamp"), 1))
+
+
+@pytest.mark.parametrize("rows", [(_tap("lamp", 2),), ({"kind": "run", "card": "lamp"},), (LAMP_TAP, LAMP_TAP)])
+def test_a_queue_row_changed_or_sent_once_more_than_it_is_saved_is_new(town: Town, rows: tuple[dict[str, Any], ...]) -> None:
+    page = _lamp_page(town)
+    page.done(_queue(LAMP_TAP))
+    page.dusk()
+    _refused(page, "gone", _queue(*rows))
+    page.done(_queue(LAMP_TAP))
+
+
+def test_a_queue_row_that_was_never_saved_is_refused_after_dusk(town: Town) -> None:
+    page = _lamp_page(town)
+    page.dusk()
+    _refused(page, "gone", _queue(LAMP_TAP))
+
+
+def _until(level: int) -> dict[str, Any]:
+    return {"kind": "mix", "mix": "mine", "until": {"kind": "store", "store": "ore", "level_units": level}}
+
+
+def test_a_queued_mix_that_took_a_later_card_since_stays_and_a_change_to_its_row_is_new(town: Town) -> None:
+    page = Page(town)
+    page.done(_mix("mine"), _queue(_until(10**12), _tap("rack", 1)))
+    page.done({**_mix("mine"), "parts": [{"kind": "card", "card": "chore", "share": 1000}]})
+    _refused(page, "not_opening", _queue(_until(10**12 + 1)))
+    page.done(_queue(_tap("rack", 1), _until(10**12)))
+
+
+def test_a_queued_run_is_the_saved_one_however_much_of_it_is_done(town: Town) -> None:
+    page = Page(town)
+    run: dict[str, Any] = {"kind": "run", "card": "dig"}
+    page.done(_queue(run, _tap("rack", 1)))
+    town.game.clock.tick(3600)
+    later = replace(QUEUE_GAME.cards[CardId("dig")], stretch="later")
+    town.serve(catalogue=replace(QUEUE_GAME, cards={**QUEUE_GAME.cards, later.id: later}))
+    page.view = town.open()["view"]
+    view = page.done(_queue(_tap("rack", 1), run))
+    assert [e.get("done_work") for e in view["queued"]] == [None, 3600]
+    _refused(page, "not_opening", _queue(run, run))
+
+
+RULE: dict[str, Any] = {"kind": "tap", "when": {**LOW, "level_units": 10, "until_units": 20}, "card": "lamp"}
+OTHER = {"kind": "tap", "when": LOW, "card": "rack"}
+
+
+def test_a_rule_on_a_card_that_can_no_longer_be_tapped_stays_and_can_be_put_in_a_new_order(town: Town) -> None:
+    page = _lamp_page(town)
+    page.done(_rules(RULE, OTHER))
+    page.dusk()
+    view = page.done(_rules(OTHER, RULE))
+    assert [r["card"] for r in view["days"][0]["rules"]] == ["rack", "lamp"]
+    assert [r.card for r in town.save().economy.days[PLAYER].rules if isinstance(r, TapRule)] == ["rack", "lamp"]
+
+
+def _changed(**when: Any) -> dict[str, Any]:
+    return {**RULE, "when": {**RULE["when"], **when}}
+
+
+@pytest.mark.parametrize("rows", [(_changed(store="stone"),), (_changed(over=True, level_units=30),), (_changed(level_units=11),),
+                                  (_changed(until_units=21),), (RULE, RULE)])
+def test_a_rule_changed_in_any_field_or_sent_once_more_than_it_is_saved_is_new(town: Town, rows: tuple[dict[str, Any], ...]) -> None:
+    page = _lamp_page(town)
+    page.done(_rules(RULE))
+    page.dusk()
+    _refused(page, "gone", _rules(*rows))
+    page.done(_rules(RULE))

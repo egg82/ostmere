@@ -1665,6 +1665,11 @@ export interface components {
             over: boolean;
             level_units: components["schemas"]["Units"];
             until_units: components["schemas"]["Units"];
+            /**
+             * @description The store's, which may not be on screen. Every rule that is shown has it; one that is sent has none.
+             * @default null
+             */
+            name: components["schemas"]["Words"] | null;
         };
         /** StoreReached */
         StoreReached: {

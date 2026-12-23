@@ -1631,7 +1631,8 @@
        "store": "s01",
        "over": false,
        "level_units": 2000,
-       "until_units": 4000
+       "until_units": 4000,
+       "name": "red paint"
       },
       "mix": "m2"
      },
@@ -1657,7 +1658,8 @@
        "store": "s01",
        "over": false,
        "level_units": 2000,
-       "until_units": 4000
+       "until_units": 4000,
+       "name": "red paint"
       },
       "card": "c01",
       "name": "Repaint the north shed (2)"

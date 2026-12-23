@@ -23,10 +23,14 @@ def mix(n: Names, m: Mix, retired: CardId | None) -> days.Mix:
     )
 
 
-def _when(k: RuleKind) -> days.When:
+def _level(n: Names, k: StoreLevel) -> days.StoreLevel:
+    return days.StoreLevel(kind="store", store=k.store, over=k.over, level_units=k.level, until_units=k.until, name=n(Named.STORE, k.store))
+
+
+def _when(n: Names, k: RuleKind) -> days.When:
     match k:
-        case StoreLevel(store, over, level, until):
-            return days.StoreLevel(kind="store", store=store, over=over, level_units=level, until_units=until)
+        case StoreLevel():
+            return _level(n, k)
         case SeasonIs(season):
             return days.SeasonIs(kind="season", season_id=season)
         case Otherwise():
@@ -35,10 +39,8 @@ def _when(k: RuleKind) -> days.When:
 
 def _rule(n: Names, r: Rule) -> days.MixRule | days.TapRule:
     if isinstance(r, TapRule):
-        w = r.when
-        return days.TapRule(kind="tap", card=r.card, name=n(Named.CARD, r.card),
-                                 when=days.StoreLevel(kind="store", store=w.store, over=w.over, level_units=w.level, until_units=w.until))
-    return days.MixRule(kind="mix", when=_when(r.when), mix=r.mix)
+        return days.TapRule(kind="tap", card=r.card, name=n(Named.CARD, r.card), when=_level(n, r.when))
+    return days.MixRule(kind="mix", when=_when(n, r.when), mix=r.mix)
 
 
 def row(n: Names, r: QueueRow) -> days.TapRow | days.RunRow | days.MixRow:
