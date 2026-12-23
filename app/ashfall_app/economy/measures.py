@@ -134,19 +134,21 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
 }.items()}
 
 OWED: Mapping[str, tuple[str, ...]] = {
+    "L3": ("game:sorrel_answer",),
     "E3": ("heap", "near_roots", "short_night", "bar_full", "jobs_over", "last_work", "trade_most", "trade_least",
            "trade_tried_all", "vincent_high", "anne_high", "ursula_high", "oliver_high"),
     "E4": ("cart_size", "larder_bare", "runs_down", "road_cleared"),
-    "E5": ("stores_long", "beds_more", "tahr_short", "party_out", "most_sent", "guard_hurt", "house_hurt", "house_mark_full"),
+    "E5": ("stores_long", "beds_more", "tahr_short", "party_out", "most_sent", "guard_hurt", "house_hurt", "house_mark_full",
+           "game:mark"),
     "E8": ("name_never",), "E9": ("page_unread",),
     "E10": ("shelves_full", "oil_short", "oil_full", "relay_short"),
     "S1": ("raid_took_pelts", "raid_took", "cart_lost", "cart_gone", "carts_gone", "poles_gone", "post_raided", "camp_raided",
            "watch_raided", "house_raided"),
     "S2": ("watch_full", "spare_kept", "order_short", "road_slack", "road_stretched", "causeway_dark"),
     "S3": ("post_fuel", "old_oil_gone", "oil_out", "oil_low", "oil_nights", "lamps_bound", "lamps_plain"),
-    "S4": ("walked_out", "below_far", "pelts_short"), "S5": ("hand_past",), "S7": ("trouble_now", "trouble_who", "night_sleeper"),
+    "S4": ("walked_out", "below_far", "pelts_short", "game:furthest_paces"), "S5": ("hand_past",), "S7": ("trouble_now", "trouble_who", "night_sleeper"),
 }
-"""The ONE list of counts that a later item brings, by that item. It only gets shorter. The state keeps what the save has."""
+"""The ONE list of counts that a later item brings, by that item (L3 takes its own out of the catalogue). It only gets shorter. The state keeps what the save has."""
 
 
 def check(catalogue: Catalogue) -> None:
