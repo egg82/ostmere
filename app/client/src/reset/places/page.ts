@@ -88,8 +88,7 @@ class PlacePage implements Screen {
     const open = changeableOn(view, { place: id });
     this.decided.body.replaceChildren(...open.map((c) => changeableCard(ctx, c)));
     this.part(this.decided, open.length > 0);
-    if (at) ctx.fresh.open(id, at.new);
-    for (const s of held) ctx.fresh.open(s.store, s.new);
+    ctx.fresh.openAll([[id, at?.new ?? false], ...held.map((s) => [s.store, s.new] as const)]);
   }
 
   private part(s: Section, has: boolean): void {

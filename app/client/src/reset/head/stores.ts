@@ -25,7 +25,7 @@ export function storesCard(ctx: ScreenContext): Folded {
       if (view.stores.some((s) => ctx.fresh.marked(s.store, s.new))) name.append(" ", el("span", "news", ctx.word("new_entry")));
       return [name, under(ctx, view)];
     },
-    opened: (view) => { for (const s of view.stores) ctx.fresh.open(s.store, s.new); },
+    opened: (view) => { ctx.fresh.openAll(view.stores.map((s) => [s.store, s.new])); },
     bring: (id) => { panel.querySelector(`[data-store="${id}"]`)?.scrollIntoView({ block: "center" }); },
   };
 }
