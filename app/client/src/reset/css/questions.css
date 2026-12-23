@@ -5,9 +5,9 @@
 .question-text { padding: 1rem 0 .25rem; }
 .question-text > p { max-width: 40rem; margin: .75rem 0 0; font-size: var(--t-story); line-height: 1.4; color: var(--ink-hi); }
 .moved:empty { display: none; }
-.moved { flex: 1 0 100%; margin: 0; padding: .4rem .75rem; font-weight: 500; color: var(--ink-hi); border-left: 3px solid var(--ember); background: var(--ask-ground); }
+.moved { flex: 1 0 100%; box-sizing: border-box; margin: 0; padding: .4rem .75rem; font-weight: 500; color: var(--ink-hi); border-left: 3px solid var(--ember); background: var(--ask-ground); }
 .asks { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
-.asker { display: flex; align-items: center; gap: .5rem; font-weight: 500; color: var(--ink-hi); }
+.asker { display: flex; flex-wrap: wrap; min-width: 0; align-items: center; gap: .5rem; font-weight: 500; color: var(--ink-hi); }
 .since { font-size: var(--t-meta); color: var(--ink-dim); }
 .since > b { margin-right: .3rem; color: var(--ember-hot); }
 
@@ -59,7 +59,7 @@
 
 .newest > .given { margin: 0; }
 .newest { display: grid; gap: .6rem; padding: 0 1rem 1rem; }
-.question-row { display: grid; gap: .4rem; width: 100%; padding: .75rem .9rem; box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; color: var(--ink); background: var(--raise); border: 0; border-radius: 2px; box-shadow: var(--drop); }
+.question-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; width: 100%; padding: .75rem .9rem; box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; color: var(--ink); background: var(--raise); border: 0; border-radius: 2px; box-shadow: var(--drop); }
 .question-row:hover { background: var(--press); }
 .question-row:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }
 .newest > .question-row { background: var(--ask-ground); box-shadow: inset 0 0 0 1px var(--ember-hot); }
@@ -67,7 +67,8 @@
 .waiting-list { display: grid; gap: .6rem; padding-bottom: 1rem; }
 .all-waiting { justify-self: start; }
 .all-waiting > b { margin-left: .3rem; }
-.given { margin-bottom: .6rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem .9rem; border-left: 3px solid var(--rule); }
+.given { margin-bottom: .6rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem .9rem; border-left: 3px solid var(--rule); }
+.given > div { flex: 1 1 10rem; }
 .given p { margin: 0; color: var(--ink-hi); }
 .given .quiet-button { flex: none; }
 .changeable { padding: .75rem 1rem; border-top: 1px solid var(--rule); }
