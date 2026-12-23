@@ -574,21 +574,25 @@
    "pieces": [
     {
      "piece": "shed_0",
+     "state": "whole",
      "x": 90,
      "y": 300
     },
     {
      "piece": "shed_1",
+     "state": "whole",
      "x": 300,
      "y": 360
     },
     {
      "piece": "shed_2",
+     "state": "whole",
      "x": 510,
      "y": 420
     },
     {
      "piece": "shed_3",
+     "state": "whole",
      "x": 720,
      "y": 480
     }
@@ -1160,21 +1164,25 @@
      "pieces": [
       {
        "piece": "shed_0",
+       "state": "whole",
        "x": 90,
        "y": 300
       },
       {
        "piece": "shed_1",
+       "state": "whole",
        "x": 300,
        "y": 360
       },
       {
        "piece": "shed_2",
+       "state": "whole",
        "x": 510,
        "y": 420
       },
       {
        "piece": "shed_3",
+       "state": "whole",
        "x": 720,
        "y": 480
       }
@@ -1268,21 +1276,25 @@
      "pieces": [
       {
        "piece": "shed_0",
+       "state": "whole",
        "x": 90,
        "y": 300
       },
       {
        "piece": "shed_1",
+       "state": "whole",
        "x": 300,
        "y": 360
       },
       {
        "piece": "shed_2",
+       "state": "whole",
        "x": 510,
        "y": 420
       },
       {
        "piece": "shed_3",
+       "state": "whole",
        "x": 720,
        "y": 480
       }
@@ -1376,21 +1388,25 @@
      "pieces": [
       {
        "piece": "shed_0",
+       "state": "whole",
        "x": 90,
        "y": 300
       },
       {
        "piece": "shed_1",
+       "state": "whole",
        "x": 300,
        "y": 360
       },
       {
        "piece": "shed_2",
+       "state": "whole",
        "x": 510,
        "y": 420
       },
       {
        "piece": "shed_3",
+       "state": "whole",
        "x": 720,
        "y": 480
       }
@@ -1484,21 +1500,25 @@
      "pieces": [
       {
        "piece": "shed_0",
+       "state": "whole",
        "x": 90,
        "y": 300
       },
       {
        "piece": "shed_1",
+       "state": "whole",
        "x": 300,
        "y": 360
       },
       {
        "piece": "shed_2",
+       "state": "whole",
        "x": 510,
        "y": 420
       },
       {
        "piece": "shed_3",
+       "state": "whole",
        "x": 720,
        "y": 480
       }
@@ -1592,21 +1612,25 @@
      "pieces": [
       {
        "piece": "shed_0",
+       "state": "whole",
        "x": 90,
        "y": 300
       },
       {
        "piece": "shed_1",
+       "state": "whole",
        "x": 300,
        "y": 360
       },
       {
        "piece": "shed_2",
+       "state": "whole",
        "x": 510,
        "y": 420
       },
       {
        "piece": "shed_3",
+       "state": "whole",
        "x": 720,
        "y": 480
       }
@@ -1700,21 +1724,25 @@
      "pieces": [
       {
        "piece": "shed_0",
+       "state": "whole",
        "x": 90,
        "y": 300
       },
       {
        "piece": "shed_1",
+       "state": "whole",
        "x": 300,
        "y": 360
       },
       {
        "piece": "shed_2",
+       "state": "whole",
        "x": 510,
        "y": 420
       },
       {
        "piece": "shed_3",
+       "state": "whole",
        "x": 720,
        "y": 480
       }
@@ -1810,6 +1838,7 @@
      "pieces": [
       {
        "piece": "map_road_1",
+       "state": "whole",
        "x": 480,
        "y": 560
       }

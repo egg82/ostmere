@@ -18,6 +18,8 @@ class PieceView:
     """One drawing. The day's or the night's is already picked, and a build's is the stage it is at (SC57, SC58)."""
 
     piece: str
+    state: str | None
+    """Which of the piece's drawings. None: the art's table has no row for the record yet, and the page leaves it out."""
     x: int
     y: int
     """Its foot: a piece further down is drawn over one further up."""

@@ -3331,6 +3331,17 @@
           "piece": {
             "$ref": "#/components/schemas/Id"
           },
+          "state": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Which of the piece's drawings. None: nothing says yet, and it is left out."
+          },
           "x": {
             "title": "X",
             "type": "integer"
@@ -3343,6 +3354,7 @@
         },
         "required": [
           "piece",
+          "state",
           "x",
           "y"
         ],

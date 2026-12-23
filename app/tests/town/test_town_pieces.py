@@ -1,8 +1,13 @@
 """SC57, SC58 and SC71: what stands in a picture, and what the town is called."""
+from typing import Any
+
+import pytest
+
+from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.game.calendar import Calendar
 from ashfall_app.game.drawn import Light, PieceView
 from ashfall_app.game.town import light_at, town_name
-from tests.town.sheets import facts, look, one, spot, thing, things, town
+from tests.town.sheets import facts, look, one, shows, spot, thing, things, town
 
 SPOTS = [spot("yard", 0, (100, 100), None), spot("hill", 3, (200, 50)), spot("gate", 0, (5, 5), None, "post")]
 
@@ -28,7 +33,7 @@ def test_one_that_takes_over_hides_the_older_while_it_holds() -> None:
 def test_it_stands_at_its_spot_and_a_lower_one_is_drawn_over() -> None:
     made = town(spots=SPOTS, scene=[thing("well", "yard"), thing("cairn", "hill"), thing("lamp", "gate")])
     seen = look(made)
-    assert seen is not None and seen.pieces == (PieceView("cairn", 200, 50), PieceView("well", 100, 100))
+    assert seen is not None and seen.pieces == (PieceView("cairn", None, 200, 50), PieceView("well", None, 100, 100))
     assert (seen.picture, seen.width, seen.height) == ("town", 960, 832)
 
 
@@ -42,7 +47,37 @@ def test_the_spot_of_a_thing_may_be_a_list() -> None:
     either = [{"when": "seen:carried", "spot": "hill"}, {"when": "always", "spot": "yard"}]
     moved = town(spots=SPOTS, scene=[thing("stone", either)])
     seen = look(moved, seen__carried=True)
-    assert things(made) == ["stone"] and seen is not None and seen.pieces == (PieceView("stone", 200, 50),)
+    assert things(made) == ["stone"] and seen is not None and seen.pieces == (PieceView("stone", None, 200, 50),)
+
+
+def states(made: Catalogue, light: Light = Light.DAY, **state: Any) -> dict[str, str | None]:
+    seen = look(made, light=light, **state)
+    assert seen is not None
+    return {p.piece: p.state for p in seen.pieces}
+
+
+def test_a_thing_is_drawn_in_the_state_of_the_day_or_the_night_and_the_first_case_that_holds() -> None:
+    lit = [{"when": "seen:fed", "state": "burning"}, {"when": "always", "state": "cold"}]
+    made = town(spots=SPOTS, scene=[thing("lamp", "yard")], scenes=[shows("i-1/lamp", "out", lit)])
+    assert states(made) == states(made, seen__fed=True) == {"lamp": "out"}
+    assert (states(made, Light.NIGHT), states(made, Light.NIGHT, seen__fed=True)) == ({"lamp": "cold"}, {"lamp": "burning"})
+
+
+def test_a_thing_with_no_row_has_no_state_and_one_whose_row_shows_nothing_is_not_there() -> None:
+    fed = [{"when": "seen:fed", "state": None}, {"when": "always", "state": "whole"}]
+    made = town(spots=SPOTS, scene=[thing("well", "yard"), thing("loaf", "hill")], scenes=[shows("i-1/loaf", fed)])
+    assert (states(made), states(made, seen__fed=True)) == ({"well": None, "loaf": "whole"}, {"well": None})
+
+
+def test_two_stretches_records_of_one_name_each_have_their_own_state() -> None:
+    made = town(spots=SPOTS, scene=[thing("oven", "yard", piece="old"), thing("oven", "hill", piece="new", stretch="i-2")],
+                scenes=[shows("i-1/oven", "bare"), shows("i-2/oven", "roofed")])
+    assert states(made) == {"old": "bare", "new": "roofed"}
+
+
+def test_a_row_for_a_record_that_is_not_there_is_a_fault() -> None:
+    with pytest.raises(AssertionError, match="names 0 records"):
+        town(scene=[thing("well", "yard")], scenes=[shows("i-1/wall", "whole")])
 
 
 def test_nothing_of_a_stretch_shows_before_it_opens() -> None:

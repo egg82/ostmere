@@ -31,7 +31,7 @@ def line(i: int | str, text: str, voice: Voice = Voice.TELLING, who: Thing | Non
 def picture(drawing: str = "town", light: Light = Light.DAY, figures: int = 8) -> p.Picture:
     return p.Picture(
         drawing=drawing, shows="A yard with three sheds and a painted door", width=960, height=832, light=light,
-        pieces=[p.Piece(piece=f"shed_{i}", x=90 + 210 * i, y=300 + 60 * i) for i in range(4)],
+        pieces=[p.Piece(piece=f"shed_{i}", state="whole", x=90 + 210 * i, y=300 + 60 * i) for i in range(4)],
         figures=[p.Figure(person=t.id, name=t.name, sprite=f"sprite_{t.id}", pose="standing", x=100 + 22 * (i % 30), y=340 + 40 * (i // 30))
                  for i, t in enumerate(PEOPLE[:figures])],
         focus=p.Focus(x=320, y=360),

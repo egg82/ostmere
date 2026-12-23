@@ -22,7 +22,7 @@ type Pair = tuple[str, Said, Said]
 
 ACTS = ["i", "ii", "iii", "iv", "v"]
 TALK = {"chatter", "nag", "journal", "screen"}
-PAGE = ("scene", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names", "poses")
+PAGE = ("scene", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names", "poses", "scenes")
 
 
 @cache
@@ -270,7 +270,7 @@ def bill() -> Iterable[Pair]:
 
 
 def page(kind: str) -> Iterable[Pair]:
-    key = {"pages": "place", "pictures": "picture", "handover": "name", "sum-names": "name", "poses": "person"}.get(kind, "id")
+    key = {"pages": "place", "pictures": "picture", "handover": "name", "sum-names": "name", "poses": "person", "scenes": "record"}.get(kind, "id")
     made = [s for s in compiled().screens if s.kind == kind]
     for (at, r), s in zip(in_order(kind), made, strict=True):
         want = said(kind, r)
@@ -284,6 +284,9 @@ def page(kind: str) -> Iterable[Pair]:
                               f"{at}/{i}" if i in shared else i.rpartition("/")[2] for i in listed]
                 want[field] = full_names if isinstance(want[field], list) else full_names[0]
         name = f"{r['kind']}:{r[key]}" if kind == "ui-words" else f"{at}/{r[key]}" if r[key] in shared else r[key]
+        if kind == "scenes":
+            bare_id = r[key].rpartition("/")[2]
+            name = r[key] if sum(x["id"] == bare_id for _, x in raw()["scene"]) > 1 else bare_id
         assert s.id == name
         opens = want.pop("opens", None)
         want |= {"when": want.pop("when", opens or every())}

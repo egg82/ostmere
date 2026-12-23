@@ -8,6 +8,8 @@ class Piece(Wire):
     """One drawing, the right one for this light and stage."""
 
     piece: Id
+    state: Id | None
+    """Which of the piece's drawings. None: nothing says yet, and it is left out."""
     x: int
     y: int
     """Its foot. A piece further down is drawn over one further up."""
