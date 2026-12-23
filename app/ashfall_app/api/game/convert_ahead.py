@@ -5,9 +5,9 @@ from dataclasses import dataclass
 
 from ...economy.steps import Forecast
 from ...engine.core.units import RATE_SCALE
-from ...game.screen import GoalView, Party, View
+from ...game.screen import Party, View
 from ...economy.state import SkillAt
-from ...game.work import Named
+from ...game.work import GoalView, Named
 from . import answers, convert_work, days
 from .convert import landings
 from .convert_days import bar, day, reached

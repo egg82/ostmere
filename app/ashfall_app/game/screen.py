@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from ..design.conditions import Value
 from ..design.effects import Target
 from ..design.ids import BillId, ConsumerId, EffectId, PersonId, PlaceId, StateId
-from ..economy.state import Mix, Orders, Until
+from ..economy.state import Mix, Orders
 from ..economy.steps import Forecast as Forecast
 from ..economy.steps import Landing, Odds
 from ..engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
@@ -221,16 +221,6 @@ class SeasonView:
     """From the sign on."""
     days_left: int | None
     """At most. None: nothing is counting, and the card says so."""
-
-
-@dataclass(frozen=True)
-class GoalView:
-    """What a mix in the queue could be ended by."""
-
-    until: Until
-    name: str
-    """Of its store or skill."""
-    lands_at: int
 
 
 @dataclass(frozen=True)

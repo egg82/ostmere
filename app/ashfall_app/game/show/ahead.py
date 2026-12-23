@@ -26,7 +26,7 @@ from ..doing import do
 from ..going import go, here
 from ..known import Seam
 from ..save import Save
-from ..screen import GoalView
+from ..work import GoalView
 from .desk import Desk, desk
 
 
