@@ -18,18 +18,13 @@
 {"stretch": "i-1", "from": "rate r_watch_fire", "source": "rate:i-1/r_watch_fire"}
 {"stretch": "i-1", "from": "scavenge's makes, stones", "source": "makes:scavenge.stones"}
 {"stretch": "i-1", "from": "stream_bed's makes, stones", "source": "makes:stream_bed.stones"}
-{"stretch": "i-1", "from": "the near trees' count, which starts at r_near_trees", "source": "game:near_trees_left"}
-{"stretch": "i-1", "from": "the store that takes longest", "source": "game:full_store"}
-{"stretch": "i-1", "from": "time to the next stage at this mix", "source": "game:card_ready"}
 {"stretch": "i-1", "from": "walk_snares's makes, meat", "source": "makes:walk_snares.meat"}
-{"stretch": "i-1", "from": "what the stage is short of", "source": "game:short_of"}
 {"stretch": "i-2", "from": "beds by the stream", "source": "6"}
 {"stretch": "i-2", "from": "beds by the warm stone", "source": "4"}
 {"stretch": "i-2", "from": "cord in Edward's basket", "source": "store:cord"}
 {"stretch": "i-2", "from": "days since CO2", "source": "days:CO2"}
 {"stretch": "i-2", "from": "days since hunt_wolf", "source": "days:hunt_wolf"}
 {"stretch": "i-2", "from": "fill_rack's stages, in words", "source": "stages:fill_rack"}
-{"stretch": "i-2", "from": "hands on the full store's line", "source": "game:full_store_hands"}
 {"stretch": "i-2", "from": "logs in the row", "source": "20"}
 {"stretch": "i-2", "from": "logs in the row that touch the stone", "source": "4"}
 {"stretch": "i-2", "from": "pelts for a won hunt", "source": "pays:hunt_wolf.pelts"}
@@ -42,11 +37,9 @@
 {"stretch": "i-2", "from": "seed beds dug in this stage, by the stream, in words", "source": "game:bed_beds"}
 {"stretch": "i-2", "from": "seed beds dug in this stage, by the warm stone, in words", "source": "game:bed_beds"}
 {"stretch": "i-2", "from": "strips on the smoking rack when the wolves came", "source": "takes:B7.smoked_strips"}
-{"stretch": "i-2", "from": "the full store", "source": "game:full_store"}
 {"stretch": "i-2", "from": "the spear's work_hh", "source": "work:spear"}
 {"stretch": "i-2", "from": "twist_cord's makes, cord", "source": "makes:twist_cord.cord"}
 {"stretch": "i-2", "from": "what Edward's basket holds", "source": "rate:i-2/r_edward_basket"}
-{"stretch": "i-2", "from": "what has stopped, in the order in the state wood_out", "source": "game:wood_out_list"}
 {"stretch": "i-3", "from": "cut_stakes's makes, stakes", "source": "makes:cut_stakes.stakes"}
 {"stretch": "i-3", "from": "cut_stakes's takes, damp_wood", "source": "uses:cut_stakes.damp_wood"}
 {"stretch": "i-3", "from": "days left on the sign; it stays at 1 while a scene it waits for hasn't played", "source": "game:sign_days"}
@@ -64,7 +57,6 @@
 {"stretch": "i-3", "from": "refill_rack's stages, in words", "source": "stages:refill_rack"}
 {"stretch": "i-3", "from": "roofs standing that aren't steep", "source": "stages:steep_roofs - stage:steep_roofs"}
 {"stretch": "i-3", "from": "smoke_meat's makes, smoked_strips", "source": "makes:smoke_meat.smoked_strips"}
-{"stretch": "i-3", "from": "stored meals and what the mix makes, against what everyone eats", "source": "game:meals_run_out"}
 {"stretch": "i-3", "from": "strips taken: 12, or all there are if that's fewer", "source": "takes:WA2.smoked_strips"}
 {"stretch": "i-3", "from": "strips taken: 8, or all there are if that's fewer", "source": "takes:last_loss.smoked_strips"}
 {"stretch": "i-4", "from": "bad_night's takes", "source": "takes:bad_night.pelts"}
@@ -98,8 +90,8 @@
 {"stretch": "i-5", "from": "the stages of hall", "source": "stages:hall"}
 {"stretch": "i-5", "from": "the stages of hunt_deer", "source": "stages:hunt_deer"}
 {"stretch": "i-5", "from": "what the answer to o_sun gave", "source": [{"when": "cellar_use=roots", "source": "rate:i-4/r_cellar_roots"}, {"when": "always", "source": "rate:i-4/r_cellar_meat"}]}
-{"stretch": "i-5", "from": "what this answer gives: meals of roots, the room left in the cellar, 48 at most", "source": "min(48, game:cellar_room)"}
-{"stretch": "i-5", "from": "what this answer gives: strips of smoked meat, the room left in the cellar, 48 at most", "source": "min(48, game:cellar_room)"}
+{"stretch": "i-5", "from": "what this answer gives: meals of roots, the room left in the cellar, 48 at most", "source": "min(48, game:cellar_room_roots)"}
+{"stretch": "i-5", "from": "what this answer gives: strips of smoked meat, the room left in the cellar, 48 at most", "source": "min(48, game:cellar_room_strips)"}
 {"stretch": "i-5", "from": "work_hh of hunt_deer", "source": "work:hunt_deer"}
 {"stretch": "i-6", "from": "near_roots, which the digging for the pot runs down", "source": "near_roots"}
 {"stretch": "i-6", "from": "r_ash_beds times the beds that are planted", "source": "rate:i-6/r_ash_beds * game:beds_planted"}
@@ -342,7 +334,7 @@
 {"stretch": "ii-7", "from": "half of the lift's long poles", "source": "input:lift.long_poles@stage=1@wood_from=felled / 2"}
 {"stretch": "ii-7", "from": "long poles the lift takes", "source": "input:lift.long_poles*all"}
 {"stretch": "ii-7", "from": "people on the rope, the player among them", "source": "game:rope_people"}
-{"stretch": "ii-7", "from": "people who sleep in the loft", "source": "people:sleeping_loft"}
+{"stretch": "ii-7", "from": "people who sleep in the loft", "source": "rate:ii-4/r_loft_beds"}
 {"stretch": "ii-7", "from": "people's days for the whole of wall_stone", "source": "work:wall_stone * stages:wall_stone / 24"}
 {"stretch": "ii-7", "from": "planks to lay the floor again", "source": "input:reline.planks"}
 {"stretch": "ii-7", "from": "r_craft_oliver", "source": "rate:ii-7/r_craft_oliver - 1", "as": "fraction"}

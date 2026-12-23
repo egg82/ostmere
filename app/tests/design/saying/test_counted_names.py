@@ -1,15 +1,17 @@
 """EN73 on the real catalogue: names that are counted from what the save holds already."""
 from dataclasses import replace
+from fractions import Fraction
 
 from tests.story import small as story
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.facts import KeptFacts
-from ashfall_app.design.ids import BeatId, EffectId, PersonId, StateId
+from ashfall_app.design.ids import BeatId, EffectId, PersonId, StateId, StretchId
 from ashfall_app.design.saying.sums import Answer, NoNumber
 from ashfall_app.design.sum_language import Ref
 from ashfall_app.economy.state import CardState, Hurt
-from ashfall_app.engine.core.ids import CardId
+from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import new_save
 from ashfall_app.game.blanks import numbers
@@ -94,3 +96,27 @@ def test_the_loads_of_wood_near_the_camp_are_those_not_yet_cut(made: Catalogue) 
     save = begun(made)
     cut = [replace(save, economy=replace(save.economy, tallies={**save.economy.tallies, "made:cut_wood": units(n)})) for n in (0, 23, 24, 1000, 1440, 9000)]
     assert [asked(made, at, "near_trees_left") for at in cut] == [60, 60, 59, 19, 0, 0]
+
+
+def stocked(save: Save, **stores: int) -> Save:
+    held = {**save.economy.stores, **{StoreId(name): Segment(0, units(n), 0, None) for name, n in stores.items()}}
+    return replace(save, economy=replace(save.economy, stores=held))
+
+
+def cellared(made: Catalogue, use: str) -> Save:
+    save = story.with_states(begun(made), cellar_use=use)
+    return replace(save, story=replace(save.story, opened=save.story.opened | {StretchId("i-4")}))
+
+
+def test_r478_the_cellars_room_for_roots_is_the_roots_that_still_fit_two_to_a_meal_and_none_over(made: Catalogue) -> None:
+    save = cellared(made, "roots")
+    top = asked(made, stocked(save, roots=0), "cellar_room_roots")
+    assert isinstance(top, Fraction) and top >= 48
+    assert [asked(made, stocked(save, roots=2 * int(top) - n), "cellar_room_roots") for n in (0, 1, 2, 5)] == [0, 0, 1, 2]
+    assert asked(made, stocked(save, roots=2 * int(top) + 40), "cellar_room_roots") == 0
+
+
+def test_r478_the_cellars_room_for_strips_is_its_cap_on_meat_less_the_meat_and_the_strips(made: Catalogue) -> None:
+    save = cellared(made, "cold")
+    held = [stocked(save, meat=meat, smoked_strips=strips) for meat, strips in ((0, 0), (10, 0), (0, 10), (10, 25), (30, 30))]
+    assert [asked(made, at, "cellar_room_strips") for at in held] == [48, 38, 38, 13, 0]
