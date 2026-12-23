@@ -12,7 +12,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile import owed
 from ashfall_app.design.compile.census import census
 from ashfall_app.design.compile.source import is_list
-from ashfall_app.design.conditions import Atom, Fact
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Not, Op
 from ashfall_app.design.effect_sheets import compile_effects
 from ashfall_app.design.effects import (CardTarget, Cause, Effect, Measured, On, PersonTarget, StateTarget,
                                         StoreTarget)
@@ -55,7 +55,7 @@ def test_a_rate_is_shown_as_a_card_a_person_or_a_word(made: Catalogue) -> None:
     shown = {e.id: e.shown_as for e in made.effects.values() if e.shown_as}
     assert shown[EffectId("i-1/r_hearth")] == Cause("cause_clay_hearth")
     assert shown[EffectId("i-2/r_rack_smoke")] == CardTarget(CardId("fill_rack"))
-    assert Counter(type(s) for s in shown.values()) == {Cause: 154, PersonTarget: 26, CardTarget: 5}
+    assert Counter(type(s) for s in shown.values()) == {Cause: 172, PersonTarget: 30, CardTarget: 5}
 
 
 def test_every_holder_is_a_caps(made: Catalogue) -> None:
@@ -128,6 +128,16 @@ def test_a_picture_no_page_has_a_name_of_its_own(made: Catalogue) -> None:
     named = {s.id: s.fields.get("name") for s in made.screens if s.kind == "pictures"}
     assert paged and named and {name for name, said in named.items() if not said} <= paged
     assert not [name for name, said in named.items() if said and name in paged]
+
+
+def test_a_picture_says_how_much_of_it_is_shown_and_when_it_has_ash(made: Catalogue) -> None:
+    """Ruling 526. The first view that holds, the last always; no ash once the stone is held."""
+    pictures = {s.id: s.fields for s in made.screens if s.kind == "pictures"}
+    views = pictures["town"]["views"]
+    assert isinstance(views, tuple)
+    assert (views[0], views[-1]) == (Case(Atom(Fact.STAGE, "kin_beds", Op.AT_LEAST, 1), (960, 832)), Case(ALWAYS, (576, 352)))
+    ash = {name: said["ash"] for name, said in pictures.items() if "ash" in said}
+    assert len(ash) == 16 and set(ash.values()) == {Not(Atom(Fact.STATE, "stone_held"))}
 
 
 def test_what_is_owed_is_there(made: Catalogue) -> None:

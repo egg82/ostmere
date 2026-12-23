@@ -11,7 +11,7 @@ from typing import Any, TypeGuard
 type Rows = dict[str, list[tuple[str, dict[str, Any]]]]
 
 ATOM = re.compile(r"[A-Za-z_][\w.\-]*(?::[\w.\-]+)?(?:\s*(?:!=|>=|<=|=|<|>)\s*[\w.\-]+)?")
-CONDITIONS = {"when", "until", "opens", "ends", "fixed", "odds_known", "retired_by", "joins", "leaves", "held", "waits", "bill_from"}
+CONDITIONS = {"when", "until", "opens", "ends", "fixed", "odds_known", "retired_by", "joins", "leaves", "held", "waits", "bill_from", "ash"}
 CASES = {"inputs": "inputs", "work_hh": "work_hh", "skill": "skill", "hours_out": "hours", "odds": "odds", "slots": "slots", "share_to": "card",
          "values": "values", "cost": "cost", "grey": "line", "source": "source"}
 """A field that may be a list of cases, and the key its value has in one."""
