@@ -4,7 +4,7 @@ from fractions import Fraction
 
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact
+from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import PLAYER, BeatId, OutcomeId, PersonId, PlaceId, StateId
 from ashfall_app.design.records import Answer, HomePart, Question, Screen, Slot
 from ashfall_app.economy.state import CardState, Trip
@@ -123,5 +123,5 @@ def test_every_id_in_the_view_is_named_and_no_other():
     made = book()
     got = view(begun(made), made)
     assert got.names[Named.CARD, "shed"] == "name_shed" and got.names[Named.STORE, "wood"] == "the wood"
-    assert {i for k, i in got.names if k is Named.CARD} == {"shed", "walk"} and (Named.STORE, "oil") not in got.names
-    assert Atom(Fact.STATE, "met") and (Named.PERSON, PLAYER) in got.names
+    assert {i for k, i in got.names if k is Named.CARD} == {c.card for c in got.cards} >= {"shed", "walk"} and (Named.STORE, "oil") not in got.names
+    assert (Named.PERSON, PLAYER) in got.names

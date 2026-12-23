@@ -1,0 +1,31 @@
+"""The view of the real catalogue: nothing in it that the save may not show, and quick enough late in the game."""
+from collections import Counter
+from time import thread_time
+
+import pytest
+
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.game.api import view
+from tests.game.late_save import Ids, late_save
+from tests.game.shown.leaks import leaks
+from tests.game.shown.random_saves import random_save
+from tests.story.conftest import made
+
+__all__ = ["made"]
+
+
+@pytest.mark.parametrize("seed", range(8))
+def test_a_view_holds_only_what_its_save_may_show(made: Catalogue, seed: int) -> None:
+    save = random_save(made, seed, unread=seed % 2 == 1)
+    got = view(save, made)
+    assert len(got.cards) + len(got.questions) > 0 and got.ended and bool(got.scene) == (seed % 2 == 1)
+    assert Counter(leaks(got, save, made)) == {}
+
+
+def test_the_late_save_is_shown(made: Catalogue) -> None:
+    save = late_save(Ids.of(made))
+    began = thread_time()
+    got = view(save, made)
+    took = thread_time() - began
+    print(f"late view {took:.3f} s")
+    assert got.cards

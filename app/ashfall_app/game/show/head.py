@@ -36,9 +36,9 @@ def stores(d: Desk) -> tuple[StoreView, ...]:
 
 
 def _store(d: Desk, store: StoreId) -> StoreView:
-    economy, made = d.save.economy, d.catalogue.cards
+    economy, shown = d.save.economy, {c.id for c in d.cards}
     lines = [line for line in d.at.table.lines if line.store == store and line.gets]
-    named = tuple((str(line.source), math.floor(line.gets * RATE_SCALE)) for line in lines if line.source in made)
+    named = tuple((str(line.source), math.floor(line.gets * RATE_SCALE)) for line in lines if line.source in shown)
     makes = tuple(card.id for card in d.cards if card.standing and any(s == store for s, _ in card.standing.makes))
     seg, new = economy.stores.get(store), store not in d.real.page.looked.stores
     if seg is None:

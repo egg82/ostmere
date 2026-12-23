@@ -7,14 +7,18 @@ from ...design.cards import Card
 from ...design.catalogue import Catalogue
 from ...design.conditions import Facts
 from ...design.records import Line, Screen
+from ...design.effects import Effect
+from ...design.scenes.moves import Held
 from ...economy.cards import is_open, state_of
+from ...economy.changes import held
+from ...economy.changes import price as due
 from ...economy.loop import Instant, Loop
 from ...economy.stages import finished, goes, price
-from ...economy.stores import shut
+from ...economy.stores import Town, shut
 from ...engine.core.ids import LineKey, StoreId
 from ...story.lines import fill, versions
 from ...story.reading import Working
-from ..known import Known, Seam
+from ..known import FromEconomy, Seam
 from ..save import Save
 from .before import before, unread
 
@@ -26,9 +30,9 @@ class Words:
         self.lines: Mapping[LineKey, Line] = {line.id: line for lines in catalogue.lines.values() for line in lines}
         self.own: Mapping[str, str] = {s.id: str(s.fields.get("plural") or s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words"}
         self.people: dict[str, list[Screen]] = {}
-        for s in catalogue.screens:
-            if s.kind == "people" and "name" in s.fields:
-                self.people.setdefault(s.id, []).insert(0, s)
+        order = {s.id: s.order for s in catalogue.stretches}
+        for s in sorted((s for s in catalogue.screens if s.kind == "people" and "name" in s.fields), key=lambda s: -order.get(s.stretch, 0)):
+            self.people.setdefault(s.id, []).append(s)
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")
 
 
@@ -49,13 +53,25 @@ def _words(key: _ById) -> Words:
 
 
 @dataclass(frozen=True)
+class AtHand(FromEconomy):
+    """What the economy knows, asked of the town that is already worked out."""
+
+    town: Town
+
+    def store(self, store: StoreId, facts: Facts) -> Held:
+        return held(self.town, store)
+
+    def due(self, cost: tuple[Effect, ...], facts: Facts) -> Mapping[StoreId, int]:
+        return due(self.town, cost)
+
+
+@dataclass(frozen=True)
 class Desk:
     real: Save
     save: Save
     """As it was before the scenes nobody has read (SC7)."""
     catalogue: Catalogue
     work: Working
-    known: Known
 
     @property
     def facts(self) -> Facts:
@@ -72,6 +88,10 @@ class Desk:
     @cached_property
     def at(self) -> Instant:
         return Loop(self.save.economy, self.catalogue, self.facts).now()
+
+    @cached_property
+    def known(self) -> "AtHand":
+        return AtHand(self.save.economy, self.catalogue, self.at.town)
 
     @cached_property
     def cards(self) -> tuple[Card, ...]:
@@ -106,4 +126,4 @@ class Desk:
 
 def desk(save: Save, catalogue: Catalogue, seam: Seam) -> Desk:
     was, work = before(save, catalogue, seam)
-    return Desk(save, was, catalogue, work, seam.known(was.economy, catalogue))
+    return Desk(save, was, catalogue, work)
