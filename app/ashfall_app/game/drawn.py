@@ -67,6 +67,16 @@ class FocusView:
 
 
 @dataclass(frozen=True)
+class BoxView:
+    """A part of a picture, from its top left corner to its bottom right."""
+
+    x0: int
+    y0: int
+    x1: int
+    y1: int
+
+
+@dataclass(frozen=True)
 class Picture:
     picture: str
     shows: str
@@ -78,6 +88,8 @@ class Picture:
     figures: tuple[FigureView, ...]
     focus: FocusView | None
     """Where something is happening. None: nowhere in particular (SC61)."""
+    ash: tuple[BoxView, ...] = ()
+    """The parts with ash in the air. Empty: none."""
 
 
 @dataclass(frozen=True)

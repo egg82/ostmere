@@ -36,6 +36,7 @@ def picture(drawing: str = "town", light: Light = Light.DAY, figures: int = 8) -
         figures=[p.Figure(person=t.id, name=t.name, sprite=f"sprite_{t.id}", pose="standing", x=100 + 22 * (i % 30), y=340 + 40 * (i // 30))
                  for i, t in enumerate(PEOPLE[:figures])],
         focus=p.Focus(x=320, y=360),
+        ash=[p.Box(x0=0, y0=0, x1=960, y1=832)],
     )
 
 

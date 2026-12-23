@@ -964,6 +964,36 @@
         "title": "BookShown",
         "type": "object"
       },
+      "Box": {
+        "additionalProperties": false,
+        "description": "A part of a picture, from its top left corner to its bottom right.",
+        "properties": {
+          "x0": {
+            "title": "X0",
+            "type": "integer"
+          },
+          "y0": {
+            "title": "Y0",
+            "type": "integer"
+          },
+          "x1": {
+            "title": "X1",
+            "type": "integer"
+          },
+          "y1": {
+            "title": "Y1",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x0",
+          "y0",
+          "x1",
+          "y1"
+        ],
+        "title": "Box",
+        "type": "object"
+      },
       "Camp": {
         "additionalProperties": false,
         "description": "The camp's level, from the first one reached. It isn't among `stores`.",
@@ -3380,6 +3410,14 @@
               }
             ],
             "description": "Where something is happening, for a screen that can't show it all. Null: nowhere in particular."
+          },
+          "ash": {
+            "description": "The parts with ash in the air: the drawing `ash`, repeated from the picture's top left corner. Empty: none.",
+            "items": {
+              "$ref": "#/components/schemas/Box"
+            },
+            "title": "Ash",
+            "type": "array"
           }
         },
         "required": [
@@ -3390,7 +3428,8 @@
           "light",
           "pieces",
           "figures",
-          "focus"
+          "focus",
+          "ash"
         ],
         "title": "Picture",
         "type": "object"
