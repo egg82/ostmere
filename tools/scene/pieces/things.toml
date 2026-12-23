@@ -96,8 +96,8 @@ grip = [6, 4]
 hand = "both"
 
 [hide]
-art = ["rect 13 10 hide2", "rect 13 1 hide0", "rect 1 10 hide0", "rect 1 10 hide0 | at 12 0", "rect 11 1 hide3 | at 1 2", "rect 3 1 hide0 | each 0,9 5,9 10,9", "rect 2 1 hide1 | each 3,8 8,8"]
-grip = [6, 3]
+art = { rows = ".oo.....oo. ohho...ohho ohhhooohhho .ohlhhhhho. .ollhhdhho. olllhhhdhdo ollhhhhhddo .ohhhhhhddo ohhdhhhhhdo ohdoohhodo. .o....o..o.", o = "hide0", l = "hide3", h = "hide2", d = "hide1" }
+grip = [5, 2]
 hand = "both"
 
 [stone]

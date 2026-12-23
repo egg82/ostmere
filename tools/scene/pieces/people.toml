@@ -47,8 +47,10 @@ sheet = "ink front linen3 7,11,13,3 | ink front linen1 7,13,13,1 | ink left line
 
 [wear.road_coat]
 sheet = "dress grey+pale+green deer 19 31 0 9 | dress grey+pale+green deer 19 31 17 25 | cloth deer 20 31 hands"
-over_front = "rect 5 9 lead2 | at 11 21"
-over_left = "rect 2 9 lead2 | at 8 21"
+_front = { rows = "dmmhm mdmhm mmdmm hmmdm hmmmd mhmmd mhdmm mdmhm dmmhm", h = "lead3", m = "lead2", d = "lead1" }
+_left = { rows = "hm md dm hm hd mh md dm hm", h = "lead3", m = "lead2", d = "lead1" }
+over_front = "_front | at 11 21"
+over_left = "_left | at 8 21"
 
 [wear.grey]
 sheet = "ink front greyhair3 9,14 12,13 15,14"
