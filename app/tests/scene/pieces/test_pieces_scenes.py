@@ -171,8 +171,8 @@ def staged(table: list[dict[str, Any]], every: Mapping[str, dict[str, Any]]) -> 
     there = asked(table, every)
     out: dict[str, tuple[str, list[str]]] = {}
     for r in table:
-        named = there[r["record"]]["piece"]
-        several = zip(named, r["day"], r["night"], strict=True) if isinstance(named, list) else [(named, r["day"], r["night"])]
+        named: str | list[str] = there[r["record"]]["piece"]
+        several: list[tuple[str, Any, Any]] = list(zip(named, r["day"], r["night"], strict=True)) if isinstance(named, list) else [(named, r["day"], r["night"])]
         for piece, *sides in several:
             cases: list[dict[str, Any]] = [c for side in sides if not isinstance(side, str) for c in side or ()]
             if any("stage:" in c["when"] or "laid_" in c["when"] for c in cases):
