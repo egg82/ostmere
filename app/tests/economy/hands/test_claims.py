@@ -1,0 +1,151 @@
+"""What goes before the shares of a day (EN110, EN139, answer 324), each on one small town."""
+from collections.abc import Mapping
+from dataclasses import replace
+from fractions import Fraction
+
+import pytest
+
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.effects import After, CardTarget, CrewTarget, Do, Effect, On, Per, PersonTarget, Target
+from ashfall_app.design.ids import PLAYER, EffectId, PersonId
+from ashfall_app.economy.changes import pay
+from ashfall_app.economy.hands.hours import cost_in_hours, hours
+from ashfall_app.economy.night import Dawned, passed
+from ashfall_app.economy.plan import NIGHTFALL, plan_of
+from ashfall_app.economy.state import CardShare, Day, Economy, Mix
+from ashfall_app.engine.core.ids import CardId, MixId
+from tests.economy.hands.test_hands import WALLS, crewed
+from tests.economy.small import DAY, HOUR, OPEN, Number, Played, line, rate, small, there, through, went
+from tests.economy.towns import holding
+
+ANN, BO = PersonId("m0"), PersonId("m1")
+CUT, DIG = line("cut", {"wood": 1}), line("dig", {"stone": 1})
+CAPS = tuple(rate(f"cap_{s}", On.CAP, s, 100_000, Per.STANDING) for s in ("wood", "stone", "meals"))
+
+
+def takes(name: str, amount: Number, unit: str, who: Target, per: Per = Per.DAY, within: tuple[Target, ...] = ()) -> Effect:
+    return replace(rate(name, On.SHARE, "x", amount, per, Do.TAKE, within=within, unit=unit), reaches=(who,))
+
+
+def owed(name: str, amount: Number) -> Effect:
+    return rate(name, On.NEED, "hand_hours", amount, Per.ONCE)
+
+
+def town(*effects: Effect, mouths: int = 0) -> Catalogue:
+    return small(*CAPS, *effects, cards=(CUT, DIG), stores=("wood", "stone", "meals"), mouths=mouths)
+
+
+def set_to(made: Catalogue, **bp: int) -> Played:
+    mix = Mix(MixId("own"), "own", tuple(CardShare(CardId(c), n) for c, n in bp.items()))
+    return Played(replace(holding(wood=0, stone=0, meals=0), mixes=(mix,), days={PLAYER: Day(mix.id)}), made, OPEN)
+
+
+def on(loop: Played, who: PersonId = PLAYER) -> Mapping[CardId, Fraction]:
+    return loop.now().table.each.get(who, {})
+
+
+def charged(loop: Played, cost: Effect) -> Played:
+    loop.economy = pay(loop.now().town, cost)[0]
+    return loop
+
+
+ME = PersonTarget(PLAYER)
+
+
+def test_a_claim_leaves_the_last_of_the_mix_short_and_idle_time_goes_first() -> None:
+    made = town(takes("c", 25, "percent", ME))
+    assert on(set_to(made, cut=5000, dig=5000)) == {"cut": Fraction(1, 2), "dig": Fraction(1, 4)}
+    assert on(set_to(made, cut=5000, dig=2000)) == {"cut": Fraction(1, 2), "dig": Fraction(1, 5)}
+
+
+def test_a_claim_that_is_a_cards_share_is_the_least_it_can_be_and_counts_once() -> None:
+    """EN110."""
+    made = town(takes("c", 25, "percent", ME, within=(CardTarget(CardId("cut")),)))
+    assert on(set_to(made, dig=10_000)) == {"cut": Fraction(1, 4), "dig": Fraction(3, 4)}
+    assert on(set_to(made, cut=2500, dig=7500)) == {"cut": Fraction(1, 4), "dig": Fraction(3, 4)}
+    assert on(set_to(made, cut=4000, dig=6000)) == {"cut": Fraction(2, 5), "dig": Fraction(3, 5)}
+
+
+def test_older_claims_are_filled_first_and_the_last_owes_nothing() -> None:
+    made = town(takes("a", 90, "percent", ME), takes("b", 25, "percent", ME, within=(CardTarget(CardId("cut")),)))
+    loop = set_to(made, dig=10_000)
+    assert on(loop) == {"cut": Fraction(1, 10)} and not loop.economy.claims
+
+
+def test_a_claim_on_the_town_takes_the_same_of_everybody_but_the_player() -> None:
+    made = town(rate("w", On.NEED, "hand_hours", 1, Per.DAY, unit="people"), mouths=2)
+    loop = set_to(made, dig=10_000)
+    assert on(loop) == {"dig": 1}
+    assert on(loop, ANN) == on(loop, BO) == {"cut": Fraction(1, 4), "dig": Fraction(1, 4)}
+
+
+def test_an_answers_hours_are_worked_off_before_any_share_after_the_standing_claims() -> None:
+    """6 hours at the three quarters a claim leaves is 8 hours."""
+    made = town(takes("c", 25, "percent", ME))
+    loop = charged(set_to(made, dig=7500), takes("cost", 25, "percent", ME, Per.ONCE))
+    assert on(loop) == {}
+    assert there(went(loop, 8).economy, "stone") == 0 and not loop.economy.claims
+    assert there(went(loop, 4).economy, "stone") == 3
+
+
+def test_what_does_not_fit_runs_on_past_the_dawn_one_after_the_other() -> None:
+    loop = set_to(town(), dig=10_000)
+    for name in ("a", "b"):
+        charged(loop, takes(name, 100, "percent", ME, Per.ONCE))
+    went(loop, 24)
+    assert [c.source for c in loop.economy.claims] == ["b"]
+    assert there(went(loop, 25).economy, "stone") == 1
+
+
+def test_a_crews_hours_come_from_the_crew_alone() -> None:
+    made = crewed(town(mouths=2), (WALLS, (ANN,)))
+    loop = charged(set_to(made), replace(takes("cost", 1, "days", CrewTarget(WALLS), Per.ONCE), on=On.HOURS))
+    assert on(loop, ANN) == {} and sum(on(loop, BO).values()) == 1
+    went(loop, 24)
+    assert not loop.economy.claims
+
+
+def test_a_first_job_is_owed_once_and_pays_at_the_seventh_dawn_after_it() -> None:
+    """EN139."""
+    fed = replace(rate("fed", On.STORE, "meals", 84, Per.ONCE), after=After(EffectId("job"), 7))
+    made = town(owed("job", 48), fed, mouths=2)
+    loop = set_to(made)
+    went(loop, 23)
+    assert loop.economy.claims[0].done_at is None and there(loop.economy, "wood") == 0
+    went(loop, 2)
+    assert loop.economy.claims[0].done_at == DAY and there(loop.economy, "wood") == 1
+
+    def dawn(at: int) -> Economy:
+        return passed(Dawned(replace(loop.now().town, economy=replace(loop.economy, time=at)), False, False, False, 1))
+    assert there(dawn(7 * DAY), "meals") == 0
+    after = dawn(8 * DAY)
+    assert there(after, "meals") == 84 and not after.claims
+
+
+@pytest.mark.parametrize("cuts", [(7,), (1, 1, 20, 2), (11, 13)])
+def test_a_claim_and_owed_hours_over_a_dawn_come_to_the_same_wherever_the_span_is_cut(cuts: tuple[int, ...]) -> None:
+    made = town(takes("c", 17, "percent", ME), owed("job", 70), mouths=2)
+
+    def end(stops: tuple[int, ...]) -> Economy:
+        loop = charged(set_to(made, cut=3000, dig=7000), takes("cost", 100, "percent", ME, Per.ONCE))
+        dawn, last = loop.economy.dusk + NIGHTFALL, 60 * HOUR
+        for at in sorted({dawn, last, *(sum(stops[:n + 1]) * 4321 for n in range(len(stops)))}):
+            through(loop, at)
+            if at == dawn:
+                assert len(loop.economy.claims) == 2
+                loop.economy = passed(Dawned(loop.now().town, False, False, False, 1))
+        assert not loop.economy.claims
+        return loop.economy
+    assert end(cuts) == end(())
+
+
+def test_the_real_claims_and_costs_are_hours_of_somebodys_day(made: Catalogue) -> None:
+    """The working on the beds (EN110), the first job's three sums and what waits on one of them (EN139)."""
+    plan = plan_of(made)
+    least = next(e for e in plan.daily if e.id == "i-6/r_working")
+    assert hours(least) == Fraction(18, 5) and least.within == (CardTarget(CardId("warm_beds")),)
+    assert {e.id: hours(e) for e in plan.owed_once} == {"ii-2/r_site_elk_track": 96, "v-6/r_job_roofs": 96, "v-6/r_job_beds": 168,
+                                                      "v-6/r_job_ridge": 240}
+    assert [e.id for e in plan.awaiting[EffectId("v-6/r_job_beds")]] == ["v-6/r_job_beds_pay"]
+    costs = [e for q in made.questions.values() for a in (*q.answers, *q.changes) for case in a.cost for e in case.value]
+    assert len([e for e in costs if cost_in_hours(e)]) > 80

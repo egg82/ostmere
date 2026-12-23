@@ -169,7 +169,9 @@ class Claim:
     who: PersonId | CrewId | None
     """None is the town."""
     work: Segment
-    """Hand-seconds put in, up to the claim's whole."""
+    """Hand-seconds put in."""
+    whole: int
+    """Hand-seconds it takes."""
     done_at: int | None = None
     """When it was worked off. It is kept after that only while a pay still waits on this."""
 

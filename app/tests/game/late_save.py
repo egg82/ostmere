@@ -78,7 +78,7 @@ def economy() -> Economy:
         pauses=(Pause(CardId("card_number_1"), StoreId("wood"), 10**9),),
         hurts=(Hurt(people[0], EffectId("i-1/r"), NOW - 5, NOW + 5, NOW + 10),),
         cases=(Case(Ill.FEVER, None, NOW + 7), Case(Ill.GUMS, people[2], NOW + 7, True)),
-        claims=(Claim(EffectId("i-1/r"), people[3], segment(3), NOW), Claim(EffectId("i-2/r"), None, segment(4))),
+        claims=(Claim(EffectId("i-1/r"), people[3], segment(3), 3, NOW), Claim(EffectId("i-2/r"), None, segment(4), 5)),
         placed={p: CrewId("crew") for p in people},
         orders=Orders((StateId("fire"),), (StateId("fire"), StateId("lamp")), (PlaceId("post"),), (BillId("salt"),),
                       (PartyRule("rested", None),), {StoreId("wood"): {ConsumerId("game:fire"): 2_500}}),

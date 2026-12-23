@@ -10,6 +10,8 @@ from ..design.records import Move
 from ..design.scenes.moves import Held, comes_to
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
+from .hands.claims import owe
+from .hands.hours import cost_in_hours
 from .owners import kind
 from .plan import AMOUNTS, town_stores
 from .shares import Source, parted
@@ -85,8 +87,8 @@ def price(town: Town, cost: tuple[Effect, ...]) -> Moved:
 
 
 def claimed(town: Town, effect: Effect) -> Economy:
-    """A cost or gift that is no amount in a store, such as hours owed (EN139). Nothing yet: item E3 brings the claims."""
-    return town.economy
+    """A cost or gift that is no amount in a store. Hours are owed from now (EN139), and any other comes to nothing yet."""
+    return owe(town, effect) if cost_in_hours(effect) else town.economy
 
 
 def show(economy: Economy, cards: tuple[CardId, ...]) -> Economy:

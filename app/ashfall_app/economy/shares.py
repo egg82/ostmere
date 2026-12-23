@@ -27,6 +27,18 @@ class Use:
 
 
 @dataclass(frozen=True)
+class Part:
+    """A part of one's day that goes before the shares."""
+
+    source: EffectId
+    of_day: Fraction
+    card: CardId | None = None
+    """The standing card it is worked on. It is then in the first of the worker's plans too."""
+    owed: int | None = None
+    """Its place in Economy.claims, for hours that are worked off."""
+
+
+@dataclass(frozen=True)
 class Worker:
     """People who all spend their time alike."""
 
@@ -35,6 +47,8 @@ class Worker:
     plans: tuple[Mapping[CardId, Fraction], ...]
     """What they do, as parts of their time. What the cards of one plan can't use goes to the next, and after the last to nothing. What
     a plan leaves of the whole is idle."""
+    claims: tuple[Part, ...] = ()
+    """What goes before all of `plans`, which come to no more than these leave."""
 
     @cached_property
     def whole(self) -> Fraction:
