@@ -12,7 +12,8 @@ from ashfall_app.design.ids import StateId
 from ashfall_app.design.records import Level, Measures, StateDef, StateKind
 from ashfall_app.economy.measures import check
 from ashfall_app.economy.cards import send
-from ashfall_app.economy.state import Economy
+from ashfall_app.economy.state import Economy, Learned
+from ashfall_app.engine.core.ids import SkillId
 from tests.economy.cardlife.test_card_rules import A, JOB, PARTY, job
 from tests.economy.skills.test_skills import CARVE, lift, town
 from tests.economy.small import HOUR, Number, Played, begun, counted, line, rate, small
@@ -104,6 +105,45 @@ def test_a_skill_comes_to_its_level_with_the_work() -> None:
     loop = town(made, {"carve": 1})
     assert counted(loop, "it") is False
     assert turned(loop, 12 * HOUR) == 10 * HOUR and counted(loop, "it") is True
+
+
+PRACTISED = Level(Measures.PRACTICE, "craft", False, Fraction(4, HOUR), None)
+
+
+@pytest.mark.parametrize(("hands", "comes"), [(1, 4), (Fraction(1, 2), 8), (Fraction(3, 4), 6)])
+def test_an_amount_of_practice_is_reached_with_the_work_and_not_as_it_starts(hands: Fraction | int, comes: int) -> None:
+    loop = town(leveled(small(lift("first"), cards=(CARVE,)), {"it": PRACTISED}), {"carve": hands})
+    assert counted(loop, "it") is False
+    assert turned(loop, HOUR) == comes and counted(loop, "it") is True
+
+
+def test_practice_is_waited_for_beside_a_head_start() -> None:
+    made = leveled(small(lift("first"), cards=(CARVE,)), {"it": PRACTISED})
+    taught = {SkillId("craft"): Learned(ahead=HOUR)}
+    assert turned(town(made, {"carve": 1}, economy=replace(holding(), skills=taught)), HOUR) == 2
+
+
+def test_no_part_of_a_second_of_practice_is_lost_as_the_hands_change() -> None:
+    made = leveled(small(lift("first"), cards=(CARVE,)), {"it": PRACTISED})
+    economy = town(made, {"carve": 1}).economy
+    for to, hands in ((1, Fraction(1, 2)), (3, Fraction(1, 4)), (4, Fraction(1, 2))):
+        loop = town(made, {"carve": hands}, economy=economy)
+        assert loop.run(to) is None
+        economy = loop.economy
+    assert economy.skills[SkillId("craft")].work.start_value == 1
+    assert turned(town(made, {"carve": Fraction(1, 2)}, economy=economy), HOUR) == 9
+
+
+def test_a_level_is_still_waited_for_once_the_practice_before_it_is_done() -> None:
+    made = leveled(small(lift("first"), cards=(CARVE,)), {"first": PRACTISED, "it": Level(Measures.SKILL, "craft", False, Fraction(1), None)})
+    assert turned(town(made, {"carve": 1}), 12 * HOUR) == 4 * HOUR
+
+
+def test_no_part_of_a_second_is_kept_past_the_top() -> None:
+    loop = town(small(lift("first"), cards=(CARVE,)), {"carve": Fraction(1, 3)})
+    assert loop.run(60 * HOUR + 1) is None
+    learned = loop.economy.skills[SkillId("craft")]
+    assert (learned.work.start_value, learned.part) == (19 * HOUR, 0)
 
 
 @pytest.mark.parametrize(("hands", "says"), [({"carve": 1}, True), ({"carve": 0}, False), ({"other": 1}, False)])

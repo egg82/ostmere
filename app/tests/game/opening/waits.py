@@ -13,7 +13,6 @@ WAITS: dict[tuple[str, str], str] = {
     **{("opens", i): RULES for i in ("cook_roots", "screen_fire", "weave_wattle", "tinder_fungus", "wattle", "wire")},
     ("trigger", "camp_2"): FASTER, ("line", "l_camp_2"): FASTER,
     **{("done", i): FIRST_BAR for i in ("gather_wood", "scavenge", "woodcutting")},
-    ("trigger", "t_stack"): FIRST_BAR, ("line", "l_stack"): FIRST_BAR,
     **{("opens", i): PAGE for i in ("nails", "flint", "camp")},
 }
 

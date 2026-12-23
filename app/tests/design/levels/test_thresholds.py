@@ -26,6 +26,8 @@ CASES: tuple[tuple[Row, Level], ...] = (
      Level(Measures.STORE, "roots", True, Fraction(3), Fraction(6))),
     ({"state": "t_cuts", "measures": "skill", "of": "woodcutting", "set": "at_least", "level": 2, "ends": None},
      Level(Measures.SKILL, "woodcutting", False, Fraction(2), None)),
+    ({"state": "t_starts", "measures": "practice", "of": "woodcutting", "set": "at_least", "level": "1/900", "ends": None},
+     Level(Measures.PRACTICE, "woodcutting", False, Fraction(1, 900), None)),
     ({"state": "t_digs", "measures": "running", "of": "dig_roots", "set": "at_least", "level": 1, "ends": None},
      Level(Measures.RUNNING, "dig_roots", False, Fraction(1), None)))
 """The shapes the opening's records have, on things the sheets have now."""
@@ -64,7 +66,7 @@ def test_the_real_town_counts_them() -> None:
     made, _ = leveled()
     loop = begun(holding(dry_wood=15, roots=4), made, FACTS, {"dig_roots": 1})
     assert {str(r["state"]): counted(loop, r["state"]) for r, _ in CASES} == {
-        "t_cold": True, "t_wood": True, "t_low": False, "t_cuts": False, "t_digs": True}
+        "t_cold": True, "t_wood": True, "t_low": False, "t_cuts": False, "t_starts": False, "t_digs": True}
 
 
 def test_no_real_count_is_lost(made: Catalogue) -> None:
@@ -75,7 +77,7 @@ def test_a_level_that_cannot_be_is_a_fault() -> None:
     wrong: dict[str, Row] = {
         "a level sets a flag that is `odd`": {"state": "t_plain"}, "a flag that is `odd`": {"state": "t_many"},
         "flag that is `odd`": {"state": "nobodys"}, "no store 'gold'": {"of": "gold"},
-        "no skill 'dry_wood'": {"measures": "skill"}, "no card 'dry_wood'": {"measures": "running"},
+        "no skill 'dry_wood'": {"measures": "skill"}, "no skill 'roots'": {"measures": "practice", "of": "roots"}, "no card 'dry_wood'": {"measures": "running"},
         "it would end where it is set": {"ends": 16}, "'weight' is not a valid Measures": {"measures": "weight"},
         "KeyError 'above'": {"set": "above"}, "not a number": {"level": None}}
     rows = [WOOD | change for change in wrong.values()]

@@ -218,7 +218,8 @@ def test_a_first_finish_is_one_the_engine_can_see() -> None:
         row, when = sheet[asked["id"]], beats[trigger["id"]]["when"]
         if trigger["id"] == "t_stack":
             assert when in levels, when
-            assert (levels[when]["measures"], levels[when]["of"], levels[when]["level"]) == ("running", "woodcutting", 1)
+            worked = Fraction(cards["woodcutting"]["work_s"] * asked["value"], 3_600)
+            assert (levels[when]["measures"], levels[when]["of"], Fraction(levels[when]["level"])) == ("practice", "woodcutting", worked)
         elif row["stages"] and asked["value"] < row["stages"]:
             assert when == f"stage:{row['id']}>={asked['value']}", trigger["id"]
         elif row["stages"]:

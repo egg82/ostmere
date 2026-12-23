@@ -246,6 +246,8 @@ class Learned:
     """Those of a part that has opened, which are being paid out."""
     old: int = 0
     """The level the player had as the sheets began."""
+    part: int = 0
+    """Of the next hand-second of `work`, in thousandths."""
 
 
 @dataclass(frozen=True)
