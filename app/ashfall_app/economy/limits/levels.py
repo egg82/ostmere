@@ -4,11 +4,11 @@ import math
 from collections.abc import Callable, Mapping
 from fractions import Fraction
 
+from ...design.catalogue import Catalogue
 from ...design.ids import StateId
 from ...design.records import Level, Measures
 from ...engine.core.ids import CardId, SkillId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from ..plan import Plan
 from ..shares import NONE, Table
 from ..skills.tops import NEW, reach
 from ..stores import Town, amount_in
@@ -58,14 +58,14 @@ def _holds(town: Town, table: Table, state: StateId, level: Level) -> bool:
 
 
 def held(town: Town, table: Table) -> dict[StateId, bool]:
-    return {state: _holds(town, table, state, level) for state, level in town.plan.levels.items()}
+    return {state: _holds(town, table, state, level) for state, level in town.plan.catalogue.levels.items()}
 
 
 def kept(town: Town, table: Table) -> dict[str, int]:
     """A tally by the state's own name while it holds, for one whose end is not where it is set."""
-    return {state: 1 for state, level in town.plan.levels.items() if level.ends is not None and _holds(town, table, state, level)}
+    return {state: 1 for state, level in town.plan.catalogue.levels.items() if level.ends is not None and _holds(town, table, state, level)}
 
 
-def turns(plan: Plan) -> list[tuple[StoreId, int]]:
+def turns(catalogue: Catalogue) -> list[tuple[StoreId, int]]:
     """Every mark of a store. A skill's level and a card's hands change only at an event the loop has already."""
-    return [(StoreId(level.of), mark) for level in plan.levels.values() if level.measures is Measures.STORE for mark in _marks(level)]
+    return [(StoreId(level.of), mark) for level in catalogue.levels.values() if level.measures is Measures.STORE for mark in _marks(level)]
