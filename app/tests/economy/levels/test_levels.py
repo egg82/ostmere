@@ -86,6 +86,7 @@ def thermostat(stops: tuple[int, ...]) -> tuple[Economy, list[int]]:
         while loop.economy.time < stop:
             assert loop.run(stop, frozenset({StateId("it")})) is None
             turns += [loop.economy.time] if loop.turned else []
+            assert len(turns) < 40, "it turns on and off each second"
     return loop.economy, turns
 
 
