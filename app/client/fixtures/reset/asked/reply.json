@@ -405,6 +405,7 @@
     "least": 0,
     "most": 0,
     "if_empty": null,
+    "usual": [],
     "settings": [],
     "count": null,
     "links": [],
@@ -454,6 +455,7 @@
     "least": 0,
     "most": 0,
     "if_empty": null,
+    "usual": [],
     "settings": [],
     "count": null,
     "links": [],
@@ -503,6 +505,7 @@
     "least": 0,
     "most": 0,
     "if_empty": null,
+    "usual": [],
     "settings": [],
     "count": null,
     "links": [],
@@ -1375,6 +1378,78 @@
    {
     "word": "asked_by_many",
     "text": "{people} ask"
+   },
+   {
+    "word": "heading/who_can_go",
+    "text": "Who can go"
+   },
+   {
+    "word": "send",
+    "text": "Send them"
+   },
+   {
+    "word": "send_one",
+    "text": "Send {person}"
+   },
+   {
+    "word": "go",
+    "text": "Go yourself"
+   },
+   {
+    "word": "least_most",
+    "text": "At least {n}, at most {m}"
+   },
+   {
+    "word": "need_more_people",
+    "text": "{n} more needed"
+   },
+   {
+    "word": "party_full",
+    "text": "No room for more"
+   },
+   {
+    "word": "nobody_going",
+    "text": "Nobody picked yet"
+   },
+   {
+    "word": "if_nobody",
+    "text": "If you send nobody, {people} will go."
+   },
+   {
+    "word": "waits_sent",
+    "text": "Nobody goes unless you send them."
+   },
+   {
+    "word": "odds",
+    "text": "{p}%"
+   },
+   {
+    "word": "odds_unknown",
+    "text": "Nobody knows the chances."
+   },
+   {
+    "word": "odds_none",
+    "text": "can't happen"
+   },
+   {
+    "word": "odds_sure",
+    "text": "certain"
+   },
+   {
+    "word": "party_cold",
+    "text": "These people haven't enough to keep the cold off, so the walk takes a day longer."
+   },
+   {
+    "word": "result",
+    "text": "What happened"
+   },
+   {
+    "word": "hurt",
+    "text": "Hurt, up in {t}"
+   },
+   {
+    "word": "many/meals",
+    "text": "meals"
    }
   ]
  }

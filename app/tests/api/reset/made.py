@@ -2,6 +2,7 @@
 Made up from end to end (made_parts.py), but for the page's own words, which are the sheet's."""
 import json
 from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 
 from ashfall_app.api.game import answers as r, around as a, days as d, picture as p, words as w, work as k
@@ -11,6 +12,7 @@ from ashfall_app.game.actions import OrderList, Why
 from ashfall_app.game.drawn import Light, Plays
 from ashfall_app.game.told import BookPart, LinkTo, Voice
 from ashfall_app.game.work import CardChange, CardGroup, CardTap, Matters, ScreenKind
+from tests.api.reset.made_party import PARTIES
 from tests.api.reset.made_parts import (
     DAY, LONG, MILL, NOW, PEOPLE, Q, QUAY, STORES, TOWN, amount, answer, card, day, line, link, picture, price, stores,
 )
@@ -25,7 +27,9 @@ OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling
              "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
              "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
              "work_empty", "start", "stop", "hours", "many/hours",
-             "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many")
+             "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many",
+             "heading/who_can_go", "send", "send_one", "go", "least_most", "need_more_people", "party_full", "nobody_going", "if_nobody",
+             "waits_sent", "odds", "odds_unknown", "odds_none", "odds_sure", "party_cold", "result", "hurt", "many/meals")
 ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 
 
@@ -307,6 +311,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "refused/stale": lambda: refused(Why.STALE, now=quiet().view),
     "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)])),
     "refused/left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),
+    **{name: partial(view, **over) for name, over in PARTIES.items()},
 }
 
 

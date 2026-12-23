@@ -72,7 +72,7 @@ def card(i: int, group: CardGroup | None = CardGroup.COULD_START, **over: object
         card=f"c{i:02}", name=f"Repaint the {('green door', 'north shed', 'long fence behind the bakery', 'boat')[i % 4]} ({i + 1})",
         paragraphs=["Two coats, and a day to dry between them."], at_place=TOWN, group=group, changes=[], matters=Matters.PRICE, stage=1,
         stages=[k.Stage(stage=1, done=False, takes=[amount(1, 6)], waits=[])], price=[price(1, 6, 9)], price_if_tapped=None,
-        ready_at=None, back_at=None, out=[], least=0, most=0, if_empty=None, settings=[], count=None, links=[],
+        ready_at=None, back_at=None, out=[], least=0, most=0, if_empty=None, usual=[], settings=[], count=None, links=[],
         work=6 * 3600, one_tap=None,
     )
     return k.Card.model_validate({**{f: getattr(base, f) for f in k.Card.model_fields}, **over})

@@ -125,7 +125,7 @@ export interface components {
             name: components["schemas"]["Words"];
             /** @description Why they can't go. Null: they can. */
             kept: components["schemas"]["Words"] | null;
-            /** @description With them along. Null: they can't go, or the card has no odds. */
+            /** @description With them along, or in the one's place on a card that takes one. Null: they can't go, there is no room, or the card has no odds. */
             odds: components["schemas"]["Odds"] | null;
         };
         /** Card */
@@ -177,6 +177,11 @@ export interface components {
             most: number;
             /** @description Who goes if the player sends nobody. Null: nobody does. */
             if_empty: components["schemas"]["Party"] | null;
+            /**
+             * Usual
+             * @description Who the party board opens with: those the player last sent on it, less whoever can't go now, or else `if_empty`'s. Empty: nobody.
+             */
+            usual: components["schemas"]["Id"][];
             /** Settings */
             settings: components["schemas"]["Setting"][];
             count: components["schemas"]["Words"] | null;
