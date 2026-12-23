@@ -3,6 +3,7 @@ levels, and the marks the loop stops at."""
 import math
 from collections.abc import Callable, Mapping
 from fractions import Fraction
+from functools import cache
 
 from ...design.catalogue import Catalogue
 from ...design.ids import StateId
@@ -34,6 +35,7 @@ READINGS: Mapping[Measures, tuple[Reading, int]] = {
 """What each is read as, and how many of that make one of the sheets'."""
 
 
+@cache
 def _marks(level: Level) -> tuple[int, int]:
     """The least reading above the level that sets the state and above the one that ends it, for `at_most`. Else the least that is
     at each."""
@@ -44,19 +46,27 @@ def _marks(level: Level) -> tuple[int, int]:
     return mark(level.level), mark(level.level if level.ends is None else level.ends)
 
 
-def _holds(town: Town, table: Table, state: StateId, level: Level) -> bool:
-    there = READINGS[level.measures][0](town, table, level.of)
-    mark = _marks(level)[1 if state in town.economy.tallies else 0]
-    return there < mark if level.at_most else there >= mark
+def _holding(town: Town, table: Table) -> set[StateId]:
+    """Many levels are of one skill or store, so each of those is read once."""
+    read, out = dict[tuple[Measures, str], int](), set[StateId]()
+    for state, level in town.plan.catalogue.levels.items():
+        of = (level.measures, level.of)
+        there = read[of] if of in read else read.setdefault(of, READINGS[level.measures][0](town, table, level.of))
+        mark = _marks(level)[1 if state in town.economy.tallies else 0]
+        if there < mark if level.at_most else there >= mark:
+            out.add(state)
+    return out
 
 
 def held(town: Town, table: Table) -> dict[StateId, bool]:
-    return {state: _holds(town, table, state, level) for state, level in town.plan.catalogue.levels.items()}
+    holding = _holding(town, table)
+    return {state: state in holding for state in town.plan.catalogue.levels}
 
 
 def kept(town: Town, table: Table) -> dict[str, int]:
     """A tally by the state's own name while it holds, for one whose end is not where it is set."""
-    return {state: 1 for state, level in town.plan.catalogue.levels.items() if level.ends is not None and _holds(town, table, state, level)}
+    levels, holding = town.plan.catalogue.levels, _holding(town, table)
+    return {state: 1 for state in levels if levels[state].ends is not None and state in holding}
 
 
 def turns(catalogue: Catalogue) -> list[tuple[StoreId, int]]:

@@ -185,10 +185,3 @@ def stops(player: Player, acts: Iterator[Row], to: int) -> None:
         player.opens(r["at"])
     while player.save.economy.time < to:
         player.step(min(to, player.until or to))
-
-
-def play(acts: Iterator[Row], to: int) -> Player:
-    made, _ = catalogue()
-    player = begun(made)
-    stops(player, acts, to)
-    return player
