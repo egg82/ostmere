@@ -525,6 +525,20 @@
   "party_order": [],
   "bill": null,
   "roads": [],
+  "camp": {
+   "title": "Burrow level 1",
+   "now": {
+    "since": 0,
+    "value": 43200000,
+    "rate": 1000,
+    "limit": null
+   },
+   "level_from": 36000000,
+   "level_to": 72000000,
+   "next": "level 2: the shelf holds 9 instead of 6",
+   "held_at": null,
+   "held_says": null
+  },
   "felt": [
    {
     "need": "n01",

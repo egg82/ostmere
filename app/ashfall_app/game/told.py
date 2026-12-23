@@ -7,6 +7,7 @@ from ..design.opening.needs import Tone
 from ..design.opening.opens import PagePart
 from ..design.records import HomePart
 from ..engine.core.ids import CardId, LineKey, SkillId, StoreId
+from ..engine.core.segments import Segment
 from .drawn import Picture
 
 
@@ -147,6 +148,24 @@ class PartView:
     part: BookPart
     title: str
     pages: tuple[PageView, ...]
+
+
+@dataclass(frozen=True)
+class CampView:
+    """The camp's level, from the first one reached. Its store is no store to the page."""
+
+    title: str
+    now: Segment
+    since: int
+    """The store's amount at the level reached, where the bar starts."""
+    to: int | None
+    """At the next level. None: there is no next."""
+    next: str | None
+    """What the next level brings."""
+    held_at: int | None
+    """The amount the store stops at while the next level waits for a card. None: it doesn't wait."""
+    waits: str | None
+    """What is said instead of `next` once the store is there."""
 
 
 @dataclass(frozen=True)

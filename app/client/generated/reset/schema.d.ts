@@ -312,6 +312,23 @@ export interface components {
             chapters: components["schemas"]["Chapter"][];
         };
         /**
+         * Camp
+         * @description The camp's level, from the first one reached. It isn't among `stores`.
+         */
+        Camp: {
+            title: components["schemas"]["Words"];
+            now: components["schemas"]["Motion"];
+            /** @description Where the bar starts: the amount at the level reached. */
+            level_from: components["schemas"]["Units"];
+            /** @description The amount at the next level. Null: there is no next. */
+            level_to: components["schemas"]["Units"] | null;
+            next: components["schemas"]["Words"] | null;
+            /** @description Where the store stops while the next level waits. Null: it doesn't wait. */
+            held_at: components["schemas"]["Units"] | null;
+            /** @description What is said instead of `next` once the store is there. */
+            held_says: components["schemas"]["Words"] | null;
+        };
+        /**
          * Candidate
          * @description Somebody who isn't in the party.
          */
@@ -1840,6 +1857,8 @@ export interface components {
             bill: components["schemas"]["BillCard"] | null;
             /** Roads */
             roads: components["schemas"]["Road"][];
+            /** @description Null: nothing of the camp is shown yet. */
+            camp: components["schemas"]["Camp"] | null;
             /**
              * Felt
              * @description The player's own needs, in the order to draw them. Empty: none is on.
