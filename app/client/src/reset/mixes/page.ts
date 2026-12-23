@@ -188,6 +188,7 @@ export class MixPage implements Screen {
       this.saving = false;
       this.foresee();
       this.redraw();
+      if (!this.said.hidden) this.said.scrollIntoView?.({ block: "center" });   // large text: the page scrolls, and the line is below
     }
   }
 
