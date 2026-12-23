@@ -34,7 +34,7 @@ assert.deepEqual([send(c).textContent, c.querySelectorAll(".outcome-n").every((n
 
 // until an answer has named the one who goes, the button names nobody
 p = await page(["sending/board"], (s) => { s.party = () => new Promise(() => undefined); });
-assert.equal(send(await open(p, "c21")).textContent, "Send");
+assert.equal(send(await open(p, "c21")).textContent, "Send them");
 
 // a mix's forecast is asked for again as well, though the count of actions is the same once the server has caught up
 const after = payload<Wire["Preview"]>("preview");
