@@ -1,13 +1,14 @@
-{"field": "for", "phrase": "after_dark", "kind": "measured", "ids": ["game:dark_now"], "sure": "guess"}
+{"field": "for", "phrase": "after_dark", "kind": "measured", "ids": ["game:dark_now"]}
 {"field": "for", "phrase": "answer_read_at_home", "kind": "event", "ids": ["game:answer"]}
 {"field": "for", "phrase": "arcana_level", "kind": "measured", "ids": ["game:arcana_gained"]}
 {"field": "for", "phrase": "bed", "rates": ["i-6/r_covers_bed", "i-6/r_stones_bed", "ii-1/r_warm_meals", "ii-6/r_frost_covers", "ii-6/r_frost_stones"], "kind": "card", "ids": ["i-6/more_beds"]}
-{"field": "for", "phrase": "bed", "rates": ["i-6/r_ash_beds", "i-6/r_ash_beds_crop", "iii-4/r_tired_ash"], "kind": "store", "ids": ["beds"], "sure": "guess"}
+{"field": "for", "phrase": "bed", "rates": ["i-6/r_ash_beds", "i-6/r_ash_beds_crop"], "kind": "store", "ids": ["beds"]}
+{"field": "for", "phrase": "bed", "rates": ["iii-4/r_tired_ash"], "kind": "measured", "ids": ["game:quickened_beds"]}
 {"field": "for", "phrase": "bed with no pelt", "kind": "card", "ids": ["v-1/clear_beds"]}
 {"field": "for", "phrase": "bound_lamp", "kind": "state", "ids": ["lamps_bound"]}
 {"field": "for", "phrase": "bound_lamp_more_than_last", "kind": "state", "ids": ["lamps_bound"]}
 {"field": "for", "phrase": "build, once", "kind": "tag", "ids": ["build"]}
-{"field": "for", "phrase": "bundle", "kind": "card", "ids": ["iv-2/clerks_home"], "sure": "guess"}
+{"field": "for", "phrase": "bundle", "kind": "event", "ids": ["game:clerk_walk_bundle"]}
 {"field": "for", "phrase": "cairn searched", "kind": "event", "ids": ["game:cairn_searched"]}
 {"field": "for", "phrase": "cairn that had no lamp", "kind": "measured", "ids": ["game:cairns_unlit"]}
 {"field": "for", "phrase": "cairn_stone_bound", "kind": "event", "ids": ["game:stone_seated"]}
@@ -22,17 +23,22 @@
 {"field": "for", "phrase": "change over", "kind": "event", "ids": ["game:change:o_nets"]}
 {"field": "for", "phrase": "chest_stone", "kind": "state", "ids": ["keepers_out"]}
 {"field": "for", "phrase": "city_end_lamps", "kind": "card", "ids": ["iv-3/watch_lamps"]}
-{"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_bed", "iv-2/r_clerks_bowl", "iv-2/r_clerks_load", "iv-2/r_clerks_mark", "iv-2/r_clerks_mind", "iv-3/r_water_bed", "iv-3/r_water_bowl", "iv-3/r_water_led", "iv-3/r_water_load", "iv-3/r_water_mind"], "kind": "state", "ids": ["clerks_in"], "sure": "guess"}
-{"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_work", "iv-3/r_water_work"], "kind": "measured", "ids": ["game:clerks_beside_a_scribe"], "sure": "guess"}
+{"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_bowl", "iv-2/r_clerks_mind"], "kind": "state", "ids": ["clerks_in"]}
+{"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_bed"], "kind": "event", "ids": ["game:up:clerks_in"]}
+{"field": "for", "phrase": "clerk", "rates": ["iv-3/r_water_bowl", "iv-3/r_water_mind"], "kind": "state", "ids": ["water_in"]}
+{"field": "for", "phrase": "clerk", "rates": ["iv-3/r_water_bed"], "kind": "event", "ids": ["game:up:water_in"]}
+{"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_load", "iv-2/r_clerks_mark"], "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
+{"field": "for", "phrase": "clerk", "rates": ["iv-3/r_water_load", "iv-3/r_water_led"], "kind": "card", "ids": ["iv-3/water_walk"]}
+{"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_work", "iv-3/r_water_work"], "kind": "measured", "ids": ["game:clerks_beside_a_scribe"]}
 {"field": "for", "phrase": "cold night, each dark lamp", "kind": "measured", "ids": ["game:far_lamps_dark"]}
 {"field": "for", "phrase": "cold road", "kind": "measured", "ids": ["game:cold_roads"]}
 {"field": "for", "phrase": "cold_keeper", "kind": "state", "ids": ["keepers_out"]}
-{"field": "for", "phrase": "cold_street", "kind": "card", "ids": ["iv-6/cold_streets"], "sure": "guess"}
+{"field": "for", "phrase": "cold_street", "kind": "event", "ids": ["game:street_cold"]}
 {"field": "for", "phrase": "cracked stone, and a new stone", "kind": "state", "ids": ["lamps_cracked"]}
 {"field": "for", "phrase": "cracked_lamp", "kind": "state", "ids": ["lamps_cracked"]}
-{"field": "for", "phrase": "crate in lenses", "kind": "card", "ids": ["iv-4/lens_walk"], "sure": "guess"}
-{"field": "for", "phrase": "crossing", "kind": "tag", "ids": ["city_job"], "sure": "guess"}
-{"field": "for", "phrase": "dark lamp past the safe ones", "kind": "state", "ids": ["near_past", "far_past"]}
+{"field": "for", "phrase": "crate in lenses", "kind": "event", "ids": ["game:lens_crate"]}
+{"field": "for", "phrase": "crossing", "kind": "event", "ids": ["game:crossing_one_way"]}
+{"field": "for", "phrase": "dark lamp past the safe ones", "kind": "measured", "ids": ["game:dark_past_on_that_road"]}
 {"field": "for", "phrase": "day of a run", "kind": "card", "ids": ["iii-8/trade_run"]}
 {"field": "for", "phrase": "day_of_copying", "kind": "card", "ids": ["iv-6/copy_ewer"]}
 {"field": "for", "phrase": "day_of_food", "kind": "store", "ids": ["meals"]}
@@ -44,12 +50,12 @@
 {"field": "for", "phrase": "dig with ralph on it", "kind": "card", "ids": ["v-4/dig_1", "v-4/dig_2"]}
 {"field": "for", "phrase": "dimmed_lamp", "kind": "measured", "ids": ["game:road_lamps_dimmed"]}
 {"field": "for", "phrase": "elk killed", "kind": "card", "ids": ["iii-5/drive_elk"]}
-{"field": "for", "phrase": "fallen_section", "kind": "state", "ids": ["fallen_n"], "sure": "guess"}
-{"field": "for", "phrase": "feed a day", "kind": "state", "ids": ["feeds"], "sure": "guess"}
+{"field": "for", "phrase": "fallen_section", "kind": "state", "ids": ["fallen_n"]}
+{"field": "for", "phrase": "feed a day", "kind": "state", "ids": ["feeds"]}
 {"field": "for", "phrase": "first of book_fund, book_crew, book_survey", "kind": "card", "ids": ["v-4/book_fund", "v-4/book_crew", "v-4/book_survey"]}
-{"field": "for", "phrase": "five loads", "kind": "when", "ids": ["cart_is=bed"], "sure": "guess"}
+{"field": "for", "phrase": "five loads", "kind": "measured", "ids": ["game:five_road_loads"]}
 {"field": "for", "phrase": "footing stone", "kind": "card", "ids": ["v-2/footings"]}
-{"field": "for", "phrase": "four_loads", "kind": "when", "ids": ["ration=full"], "sure": "guess"}
+{"field": "for", "phrase": "four_loads", "kind": "measured", "ids": ["game:four_road_loads"]}
 {"field": "for", "phrase": "fresh_hurt", "kind": "event", "ids": ["game:hurt"]}
 {"field": "for", "phrase": "guarded_place", "kind": "measured", "ids": ["game:guarded_places"]}
 {"field": "for", "phrase": "half_day_away", "kind": "event", "ids": ["game:half_day_away"]}
@@ -60,28 +66,28 @@
 {"field": "for", "phrase": "hunt", "kind": "card", "ids": ["iii-5/hunt_melt"]}
 {"field": "for", "phrase": "iron made", "kind": "store", "ids": ["iron"]}
 {"field": "for", "phrase": "jar", "kind": "store", "ids": ["jars"]}
-{"field": "for", "phrase": "job_over_there", "kind": "tag", "ids": ["city_job"]}
-{"field": "for", "phrase": "keeper_lost", "kind": "state", "ids": ["keepers_lost"]}
-{"field": "for", "phrase": "laid_pile_section", "kind": "state", "ids": ["laid_piles"]}
+{"field": "for", "phrase": "job_over_there", "kind": "crosses", "ids": []}
+{"field": "for", "phrase": "keeper_lost", "kind": "event", "ids": ["game:up:keepers_lost"]}
+{"field": "for", "phrase": "laid_pile_section", "kind": "measured", "ids": ["game:pile_sections_standing"]}
 {"field": "for", "phrase": "lamp", "kind": "measured", "ids": ["game:road_lamps"]}
-{"field": "for", "phrase": "lamp dark with its stone whole", "kind": "when", "ids": ["road_hold=lodge"], "sure": "guess"}
+{"field": "for", "phrase": "lamp dark with its stone whole", "kind": "measured", "ids": ["game:lamps_dark_whole"]}
 {"field": "for", "phrase": "lamp on a live cinder", "kind": "measured", "ids": ["game:cinder_lamps"]}
 {"field": "for", "phrase": "lamp on the road", "kind": "measured", "ids": ["game:road_lamps"]}
 {"field": "for", "phrase": "lamp pane", "kind": "event", "ids": ["game:lamp_pane"]}
 {"field": "for", "phrase": "lamp that went out", "kind": "state", "ids": ["lamps_gone"]}
 {"field": "for", "phrase": "lamp whose lens cracks; one lens with it", "kind": "event", "ids": ["game:lens_cracks"]}
-{"field": "for", "phrase": "lamp with a cracked lens", "kind": "state", "ids": ["lamps_cracked"]}
+{"field": "for", "phrase": "lamp with a cracked lens", "kind": "measured", "ids": ["game:lamps_cracked_lens"]}
 {"field": "for", "phrase": "lamp-night of spirit", "kind": "card", "ids": ["iii-8/spirit_still"]}
 {"field": "for", "phrase": "lamp_bound", "kind": "state", "ids": ["lamps_bound"]}
 {"field": "for", "phrase": "leg pinned", "kind": "card", "ids": ["iii-2/iron_pins"]}
 {"field": "for", "phrase": "leg pinned, each season turn", "kind": "card", "ids": ["iii-2/iron_pins"]}
-{"field": "for", "phrase": "lens that cracks", "kind": "state", "ids": ["lamps_cracked"]}
+{"field": "for", "phrase": "lens that cracks", "kind": "event", "ids": ["game:lens_cracks"]}
 {"field": "for", "phrase": "level", "kind": "measured", "ids": ["game:skill_level"]}
-{"field": "for", "phrase": "load", "rates": ["i-3/pick_bloom/pays/0", "i-3/r_caps_kept"], "kind": "card", "ids": ["i-3/pick_bloom"], "sure": "guess"}
+{"field": "for", "phrase": "load", "rates": ["i-3/pick_bloom/pays/0", "i-3/r_caps_kept"], "kind": "card", "ids": ["i-3/pick_bloom"]}
 {"field": "for", "phrase": "load", "rates": ["ii-6/r_load_house", "ii-6/r_load_line"], "kind": "card", "ids": ["ii-6/load_house"]}
 {"field": "for", "phrase": "load", "rates": ["ii-7/r_room_share", "ii-7/r_rope_half"], "kind": "event", "ids": ["game:cart_trip"]}
-{"field": "for", "phrase": "load", "rates": ["ii-6/r_scav_nest"], "kind": "none", "ids": [], "sure": "guess"}
-{"field": "for", "phrase": "load", "rates": ["iii-8/r_clay_load"], "kind": "store", "ids": ["clay"]}
+{"field": "for", "phrase": "load", "rates": ["ii-6/r_scav_nest"], "kind": "none", "ids": []}
+{"field": "for", "phrase": "load", "rates": ["iii-8/r_clay_load"], "kind": "card", "ids": ["iii-8/trade_run"]}
 {"field": "for", "phrase": "load", "rates": ["iv-1/r_mark_room"], "kind": "tag", "ids": ["warm_room"]}
 {"field": "for", "phrase": "load after the first", "kind": "card", "ids": ["iii-8/trade_run"]}
 {"field": "for", "phrase": "load_without_place", "kind": "measured", "ids": ["game:loads_unplaced"]}
@@ -95,20 +101,20 @@
 {"field": "for", "phrase": "one of Prudence's lessons", "kind": "event", "ids": ["game:lesson"]}
 {"field": "for", "phrase": "one of the fevered", "kind": "event", "ids": ["game:case"]}
 {"field": "for", "phrase": "one of the sick", "kind": "event", "ids": ["game:case"]}
-{"field": "for", "phrase": "one with sore gums, as many as there are beds of greens", "kind": "when", "ids": ["sick_beds=greens"], "sure": "guess"}
+{"field": "for", "phrase": "one with sore gums, as many as there are beds of greens", "kind": "state", "ids": ["gums_n"]}
 {"field": "for", "phrase": "other home crew", "kind": "place", "ids": ["town"]}
-{"field": "for", "phrase": "paid_brush_stretch", "kind": "state", "ids": ["laid_bundles", "relay_rule"]}
-{"field": "for", "phrase": "paid_stone_stretch", "kind": "state", "ids": ["sunk_n", "sinking", "relay_rule"]}
-{"field": "for", "phrase": "paid_stretch", "kind": "state", "ids": ["soft_n", "relay_rule"]}
-{"field": "for", "phrase": "pelt", "kind": "event", "ids": ["game:pelt_plucked"], "sure": "guess"}
+{"field": "for", "phrase": "paid_brush_stretch", "kind": "measured", "ids": ["game:brush_stretches_paid"]}
+{"field": "for", "phrase": "paid_stone_stretch", "kind": "measured", "ids": ["game:stone_stretches_paid"]}
+{"field": "for", "phrase": "paid_stretch", "kind": "measured", "ids": ["game:stretches_paid"]}
+{"field": "for", "phrase": "pelt", "kind": "event", "ids": ["game:pelt_plucked"]}
 {"field": "for", "phrase": "person placed", "kind": "event", "ids": ["game:placed"]}
-{"field": "for", "phrase": "person with a lasting mark from the keepers", "kind": "measured", "ids": ["game:marked_people"], "sure": "guess"}
+{"field": "for", "phrase": "person with a lasting mark from the keepers", "kind": "measured", "ids": ["game:marked_people"]}
 {"field": "for", "phrase": "place the light reaches, first season", "kind": "measured", "ids": ["game:places_reached"]}
 {"field": "for", "phrase": "place with its bar full", "kind": "place", "ids": ["post", "camp", "watch", "house"]}
 {"field": "for", "phrase": "place with its bar not full", "kind": "place", "ids": ["post", "camp", "watch", "house"]}
 {"field": "for", "phrase": "plain lamp standing in (lamps_gone)", "kind": "state", "ids": ["lamps_gone"]}
 {"field": "for", "phrase": "plain_lamp", "kind": "state", "ids": ["lamps_plain"]}
-{"field": "for", "phrase": "plain_lamp_warmed", "kind": "state", "ids": ["lamps_plain"]}
+{"field": "for", "phrase": "plain_lamp_warmed", "kind": "measured", "ids": ["game:road_lamps_by_hand"]}
 {"field": "for", "phrase": "point of the named partner material", "kind": "store", "ids": ["cauk", "stones", "charwood", "ruddle"]}
 {"field": "for", "phrase": "raid", "kind": "flow", "ids": ["raids"]}
 {"field": "for", "phrase": "raid on a fuel cart", "kind": "flow", "ids": ["raids"]}
@@ -120,69 +126,81 @@
 {"field": "for", "phrase": "root", "kind": "store", "ids": ["roots"]}
 {"field": "for", "phrase": "row", "kind": "card", "ids": ["i-2/fill_rack", "i-3/refill_rack"]}
 {"field": "for", "phrase": "run", "kind": "card", "ids": ["iii-8/trade_run"]}
-{"field": "for", "phrase": "run west", "kind": "card", "ids": ["iii-8/trade_run"], "sure": "guess"}
+{"field": "for", "phrase": "run west", "kind": "card", "ids": ["iii-8/trade_run"]}
 {"field": "for", "phrase": "run, per run refused", "kind": "state", "ids": ["refused_runs"]}
 {"field": "for", "phrase": "sack", "kind": "person", "ids": ["marian"]}
 {"field": "for", "phrase": "sack brought home", "kind": "card", "ids": ["iii-5/load_sacks"]}
-{"field": "for", "phrase": "second_job_same_stay", "kind": "tag", "ids": ["city_job"]}
+{"field": "for", "phrase": "second_job_same_stay", "kind": "crosses", "ids": []}
 {"field": "for", "phrase": "section built again after upkeep slipped", "kind": "state", "ids": ["laid_here"]}
 {"field": "for", "phrase": "section laid now", "kind": "card", "ids": ["iii-7/bank_stones"]}
-{"field": "for", "phrase": "section of piles, each Clear", "kind": "state", "ids": ["laid_piles"]}
-{"field": "for", "phrase": "section of piles, once", "kind": "state", "ids": ["laid_piles"]}
+{"field": "for", "phrase": "section of piles, each Clear", "kind": "measured", "ids": ["game:pile_sections_standing"]}
+{"field": "for", "phrase": "section of piles, once", "kind": "measured", "ids": ["game:pile_sections_standing"]}
 {"field": "for", "phrase": "setter", "kind": "crew", "ids": ["setters"]}
 {"field": "for", "phrase": "shelf", "kind": "none", "ids": []}
 {"field": "for", "phrase": "sinking_section", "kind": "state", "ids": ["sinking"]}
-{"field": "for", "phrase": "six loads home from the lamp-house", "kind": "when", "ids": ["lives_up=oliver"], "sure": "guess"}
-{"field": "for", "phrase": "sled", "kind": "measured", "ids": ["game:sleds"], "sure": "guess"}
+{"field": "for", "phrase": "six loads home from the lamp-house", "kind": "measured", "ids": ["game:six_lamp_house_loads"]}
+{"field": "for", "phrase": "sled", "kind": "measured", "ids": ["game:sleds"]}
 {"field": "for", "phrase": "sleeper", "kind": "measured", "ids": ["game:slept_above_moths"]}
 {"field": "for", "phrase": "split bar", "kind": "state", "ids": ["bars_split"]}
 {"field": "for", "phrase": "split with the town", "kind": "person", "ids": ["marian"]}
 {"field": "for", "phrase": "stage", "kind": "card", "ids": ["i-5/pull_beams", "i-6/more_beds", "ii-1/fish_all", "ii-1/fish_some", "iii-7/pool_fish", "iii-9/dig", "v-2/loose_cauk"]}
 {"field": "for", "phrase": "stay_change", "kind": "event", "ids": ["game:change:o_beds"]}
-{"field": "for", "phrase": "stone", "kind": "event", "ids": ["game:stone_warmed"], "sure": "guess"}
+{"field": "for", "phrase": "stone", "kind": "event", "ids": ["game:stone_warmed"]}
 {"field": "for", "phrase": "stone section", "kind": "none", "ids": []}
 {"field": "for", "phrase": "stretch", "kind": "measured", "ids": ["game:road_stretches"]}
 {"field": "for", "phrase": "stretch of the road", "kind": "measured", "ids": ["game:road_stretches"]}
-{"field": "for", "phrase": "sunk_brush_stretch", "kind": "state", "ids": ["sunk_n", "laid_bundles"]}
-{"field": "for", "phrase": "sunk_stone_stretch", "kind": "state", "ids": ["sunk_n"]}
+{"field": "for", "phrase": "sunk_brush_stretch", "kind": "measured", "ids": ["game:brush_stretches_sunk"]}
+{"field": "for", "phrase": "sunk_stone_stretch", "kind": "measured", "ids": ["game:stone_stretches_sunk"]}
 {"field": "for", "phrase": "sunk_stretch", "kind": "state", "ids": ["sunk_n"]}
-{"field": "for", "phrase": "three_days", "kind": "event", "ids": ["game:three_days"], "sure": "guess"}
+{"field": "for", "phrase": "three_days", "kind": "event", "ids": ["game:three_days"]}
 {"field": "for", "phrase": "time hurt, on any walk with that person", "kind": "measured", "ids": ["game:times_hurt"]}
 {"field": "for", "phrase": "trip", "kind": "tag", "ids": ["road_walk", "cart"]}
 {"field": "for", "phrase": "trip of that cart", "kind": "event", "ids": ["game:cart_trip"]}
-{"field": "for", "phrase": "trip of the player's", "kind": "state", "ids": ["fuel_trips"]}
+{"field": "for", "phrase": "trip of the player's", "kind": "card", "ids": ["iii-5/carry_fuel"]}
 {"field": "for", "phrase": "undimmed_road_lamp", "kind": "measured", "ids": ["game:road_lamps_bright"]}
 {"field": "for", "phrase": "unsearched_room", "kind": "none", "ids": []}
-{"field": "for", "phrase": "walk", "rates": ["i-7/r_stew_carry", "ii-1/r_edith_eats", "ii-1/r_edith_walks", "ii-1/r_walk_stew", "ii-1/r_walk_stew_food", "ii-1/r_walk_stew_raw", "ii-1/r_walked_bags", "ii-7/r_dog_nose", "ii-7/r_way_alone_save", "ii-7/r_way_line_slow", "ii-7/r_way_party", "ii-7/r_way_party_more", "ii-7/r_wayfind_gate", "iii-4/deep_again/pays/0", "iii-4/deep_walk/pays/0", "iv-1/r_clerk_bread", "iv-1/r_clerk_emptier", "iv-2/r_cold_bread", "iv-2/r_street_paper_few", "iv-3/r_route_long", "iv-3/r_route_short", "iv-4/r_keeper_walk", "iv-5/r_keeper_walk_row", "iv-6/r_keeper_walk_deep", "v-3/r_stay_hand"], "kind": "tag", "ids": ["walk"]}
-{"field": "for", "phrase": "walk", "rates": ["iv-1/r_wasps_door", "iv-2/r_warm_edge", "iv-2/r_warm_round"], "kind": "crosses", "ids": []}
+{"field": "for", "phrase": "walk", "rates": ["i-7/r_stew_carry", "ii-1/r_edith_eats", "ii-1/r_edith_walks", "ii-1/r_walk_stew", "ii-1/r_walk_stew_food", "ii-1/r_walk_stew_raw", "ii-1/r_walked_bags", "ii-7/r_dog_nose", "ii-7/r_way_alone_save", "ii-7/r_way_line_slow", "ii-7/r_way_party", "ii-7/r_way_party_more", "ii-7/r_wayfind_gate"], "kind": "tag", "ids": ["walk"]}
+{"field": "for", "phrase": "walk", "rates": ["iii-4/deep_walk/pays/0"], "kind": "card", "ids": ["iii-4/deep_walk"]}
+{"field": "for", "phrase": "walk", "rates": ["iii-4/deep_again/pays/0"], "kind": "card", "ids": ["iii-4/deep_again"]}
+{"field": "for", "phrase": "walk", "rates": ["iv-2/r_street_paper_few"], "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
+{"field": "for", "phrase": "walk", "rates": ["iv-4/r_keeper_walk"], "kind": "card", "ids": ["iv-4/lens_walk"]}
+{"field": "for", "phrase": "walk", "rates": ["iv-5/r_keeper_walk_row"], "kind": "card", "ids": ["iv-5/row_walk"]}
+{"field": "for", "phrase": "walk", "rates": ["iv-6/r_keeper_walk_deep"], "kind": "card", "ids": ["iv-6/deep_haul"]}
+{"field": "for", "phrase": "walk", "rates": ["v-3/r_stay_hand"], "kind": "event", "ids": ["game:walk"]}
+{"field": "for", "phrase": "walk", "rates": ["iv-1/r_clerk_bread", "iv-1/r_clerk_emptier", "iv-1/r_wasps_door", "iv-2/r_cold_bread", "iv-2/r_warm_edge", "iv-2/r_warm_round", "iv-3/r_route_long", "iv-3/r_route_short"], "kind": "crosses", "ids": []}
 {"field": "for", "phrase": "walk in V-4", "kind": "tag", "ids": ["v4_walk"]}
 {"field": "for", "phrase": "walk in the walker's place", "kind": "event", "ids": ["game:walk"]}
-{"field": "for", "phrase": "walk into the city", "kind": "card", "ids": ["iv-2/near_street", "iv-4/lens_walk", "iv-5/row_walk", "iv-6/deep_haul", "after-the-ending/walk_city"], "sure": "guess"}
-{"field": "for", "phrase": "walk past the lamp-house", "kind": "event", "ids": ["game:tag:v4_walk", "game:v-3/ounce_hunt"], "sure": "guess"}
-{"field": "for", "phrase": "walk past the last cairn", "kind": "event", "ids": ["game:v-2/north_walk", "game:v-2/carry_home", "game:v-3/press_walk", "game:v-3/ounce_hunt", "game:v-3/scarp_walk", "game:tag:v4_walk"], "sure": "guess"}
-{"field": "for", "phrase": "walk round the scarps", "kind": "card", "ids": ["v-3/scarp_walk"], "sure": "guess"}
+{"field": "for", "phrase": "walk into the city", "kind": "card", "ids": ["iv-2/near_street", "iv-4/lens_walk", "iv-5/row_walk", "iv-6/deep_haul", "after-the-ending/walk_city"]}
+{"field": "for", "phrase": "walk past the lamp-house", "kind": "event", "ids": ["game:tag:v4_walk", "game:v-3/ounce_hunt", "game:v-3/scarp_walk", "game:v-4/cairn_unpick"]}
+{"field": "for", "phrase": "walk past the last cairn", "kind": "event", "ids": ["game:v-2/north_walk", "game:v-2/carry_home", "game:v-3/press_walk", "game:v-3/ounce_hunt", "game:v-3/scarp_walk", "game:tag:v4_walk", "game:v-4/cairn_unpick"]}
+{"field": "for", "phrase": "walk round the scarps", "kind": "card", "ids": ["v-3/scarp_walk"]}
 {"field": "for", "phrase": "walk with that person on it", "kind": "event", "ids": ["game:walk"]}
 {"field": "for", "phrase": "walk_of_five", "kind": "card", "ids": ["iv-6/deep_haul"]}
 {"field": "for", "phrase": "walk_or_load", "kind": "tag", "ids": ["walk", "cart"]}
-{"field": "for", "phrase": "walker", "rates": ["v-1/r_boots_hides", "v-1/r_boots_oil", "v-1/r_cart_bed_step", "v-1/r_dark_step", "v-1/r_half_step", "v-1/r_marian_step", "v-1/r_push2_hand", "v-1/r_push_hand", "v-1/r_spirit_step"], "kind": "tag", "ids": ["push_walk"], "sure": "guess"}
-{"field": "for", "phrase": "walker", "rates": ["iv-1/r_find_mix", "iv-1/r_find_mix_silver", "iv-1/r_find_mix_tools", "iv-1/r_find_paper", "iv-1/r_find_silver", "iv-1/r_find_tools", "iv-2/r_street_paper"], "kind": "tag", "ids": ["city_walk"], "sure": "guess"}
-{"field": "for", "phrase": "walker", "rates": ["ii-5/r_dust_night"], "kind": "measured", "ids": ["game:dust_walker"], "sure": "guess"}
+{"field": "for", "phrase": "walker", "rates": ["v-1/r_push_hand", "v-1/r_push2_hand"], "kind": "tag", "ids": ["push_walk"]}
+{"field": "for", "phrase": "walker", "rates": ["v-1/r_half_step", "v-1/r_marian_step"], "kind": "card", "ids": ["v-1/push_2"]}
+{"field": "for", "phrase": "walker", "rates": ["v-1/r_boots_hides", "v-1/r_boots_oil"], "kind": "card", "ids": ["v-1/cold_gear"]}
+{"field": "for", "phrase": "walker", "rates": ["v-1/r_cart_bed_step", "v-1/r_spirit_step", "v-1/r_dark_step"], "kind": "event", "ids": ["game:walk"]}
+{"field": "for", "phrase": "walker", "rates": ["iv-1/r_find_mix", "iv-1/r_find_mix_silver", "iv-1/r_find_mix_tools", "iv-1/r_find_paper", "iv-1/r_find_silver", "iv-1/r_find_tools"], "kind": "card", "ids": ["iv-1/city_day", "iv-2/near_street", "after-the-ending/walk_city"]}
+{"field": "for", "phrase": "walker", "rates": ["iv-2/r_street_paper"], "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
+{"field": "for", "phrase": "walker", "rates": ["ii-5/r_dust_night"], "kind": "measured", "ids": ["game:dust_walker"]}
 {"field": "for", "phrase": "walker", "rates": ["v-4/r_case_again"], "kind": "event", "ids": ["game:walk"]}
-{"field": "for", "phrase": "walker in a tahr-wool coat", "kind": "state", "ids": ["coats_wool"]}
+{"field": "for", "phrase": "walker in a tahr-wool coat", "kind": "measured", "ids": ["game:walkers_in_wool"]}
 {"field": "for", "phrase": "walker on the road", "kind": "event", "ids": ["game:walker"]}
 {"field": "for", "phrase": "walker past the lamp-house or sleeping there", "kind": "event", "ids": ["game:walker"]}
 {"field": "for", "phrase": "walker past the lamp-house, while lit", "kind": "when", "ids": ["seen:B48"]}
-{"field": "for", "phrase": "walker with warm stones", "kind": "state", "ids": ["coats_stones"]}
+{"field": "for", "phrase": "walker with warm stones", "kind": "measured", "ids": ["game:walkers_with_stones"]}
 {"field": "for", "phrase": "walker_past_two", "kind": "tag", "ids": ["walk"]}
 {"field": "for", "phrase": "ward", "kind": "event", "ids": ["game:ward_laid"]}
 {"field": "for", "phrase": "ward laid again, each season", "kind": "tag", "ids": ["ward_lay"]}
 {"field": "for", "phrase": "ward_stone", "kind": "store", "ids": ["ward_stones"]}
 {"field": "for", "phrase": "ward_stone_seated", "kind": "event", "ids": ["game:stone_seated"]}
-{"field": "for", "phrase": "watch_crew", "kind": "measured", "ids": ["game:watch_crew"], "sure": "guess"}
+{"field": "for", "phrase": "watch_crew", "kind": "measured", "ids": ["game:watch_crew"]}
 {"field": "for", "phrase": "week_hurt", "kind": "event", "ids": ["game:hurt"]}
-{"field": "for", "phrase": "working_keeper", "kind": "state", "ids": ["keepers_out"]}
+{"field": "for", "phrase": "working_keeper", "kind": "measured", "ids": ["game:keepers_working"]}
 {"field": "of", "phrase": "ambrose", "kind": "person", "ids": ["ambrose"]}
 {"field": "of", "phrase": "anchor", "kind": "card", "ids": ["iii-4/anchor"]}
+{"field": "of", "phrase": "anchor", "rates": ["iii-6/r_thin_source", "iii-7/r_thin_older"], "kind": "tag", "ids": ["working"]}
 {"field": "of", "phrase": "anne", "kind": "person", "ids": ["anne"]}
 {"field": "of", "phrase": "arcana", "kind": "skill", "ids": ["arcana"]}
 {"field": "of", "phrase": "at_home", "kind": "state", "ids": ["at_home"]}
@@ -211,6 +229,7 @@
 {"field": "of", "phrase": "building", "kind": "skill", "ids": ["building"]}
 {"field": "of", "phrase": "bundles", "kind": "store", "ids": ["bundles"]}
 {"field": "of", "phrase": "cairn_case", "kind": "card", "ids": ["v-4/cairn_case"]}
+{"field": "of", "phrase": "cairn_case", "rates": ["v-4/r_case_again"], "kind": "card", "ids": ["v-4/cairn_low", "v-4/cairn_leaning", "v-4/cairn_split", "v-4/cairn_tall", "v-4/cairn_capped", "v-4/cairn_unpick", "v-4/cairn_case"]}
 {"field": "of", "phrase": "cairn_unpick", "kind": "card", "ids": ["v-4/cairn_unpick"]}
 {"field": "of", "phrase": "camp", "kind": "card", "ids": ["iii-8/camp"]}
 {"field": "of", "phrase": "camp_bar", "kind": "state", "ids": ["camp_bar"]}
@@ -218,8 +237,9 @@
 {"field": "of", "phrase": "cans_full", "kind": "state", "ids": ["cans_full"]}
 {"field": "of", "phrase": "carry_loads", "kind": "store", "ids": ["carry_loads"]}
 {"field": "of", "phrase": "cart", "kind": "tag", "ids": ["cart"]}
+{"field": "of", "phrase": "cart", "rates": ["ii-6/r_bend_true"], "kind": "tag", "ids": ["road_walk", "cart"]}
 {"field": "of", "phrase": "cart_days", "kind": "store", "ids": ["cart_days"]}
-{"field": "of", "phrase": "cart_stop", "kind": "place", "ids": ["game:cart_stop"], "sure": "guess"}
+{"field": "of", "phrase": "cart_stop", "kind": "place", "ids": ["game:cart_stop"]}
 {"field": "of", "phrase": "cart_with", "kind": "state", "ids": ["cart_with"]}
 {"field": "of", "phrase": "carters", "kind": "crew", "ids": ["carters"]}
 {"field": "of", "phrase": "carts_last", "kind": "state", "ids": ["carts_last"]}
@@ -231,14 +251,14 @@
 {"field": "of", "phrase": "chandlery", "kind": "place", "ids": ["game:chandlery"]}
 {"field": "of", "phrase": "charcoal", "kind": "store", "ids": ["charcoal"]}
 {"field": "of", "phrase": "charwood", "kind": "store", "ids": ["charwood"]}
-{"field": "of", "phrase": "chequer_tools", "kind": "store", "ids": ["game:chequer_tools"], "sure": "guess"}
+{"field": "of", "phrase": "chequer_tools", "kind": "store", "ids": ["game:chequer_tools"]}
 {"field": "of", "phrase": "chewed_paper", "kind": "store", "ids": ["chewed_paper"]}
 {"field": "of", "phrase": "chitin", "kind": "store", "ids": ["chitin"]}
 {"field": "of", "phrase": "choir_work", "kind": "state", "ids": ["choir_work"]}
 {"field": "of", "phrase": "city_day", "kind": "card", "ids": ["iv-1/city_day"]}
 {"field": "of", "phrase": "city_end_lamps", "kind": "consumer", "ids": ["game:city_end_lamps"]}
 {"field": "of", "phrase": "city_first", "kind": "state", "ids": ["city_first"]}
-{"field": "of", "phrase": "city_job", "kind": "crosses", "ids": [], "sure": "guess"}
+{"field": "of", "phrase": "city_job", "kind": "crosses", "ids": []}
 {"field": "of", "phrase": "city_walk", "kind": "card", "ids": ["iv-1/city_walk"]}
 {"field": "of", "phrase": "clawed_down", "kind": "state", "ids": ["clawed_down"]}
 {"field": "of", "phrase": "clay", "kind": "store", "ids": ["clay"]}
@@ -247,6 +267,7 @@
 {"field": "of", "phrase": "clerk_name", "kind": "card", "ids": ["iv-3/clerk_name"]}
 {"field": "of", "phrase": "clerk_steps", "kind": "state", "ids": ["clerk_steps"]}
 {"field": "of", "phrase": "clerks_first", "kind": "card", "ids": ["iv-2/clerks_first"]}
+{"field": "of", "phrase": "clerks_first", "rates": ["iv-2/r_clerks_load"], "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
 {"field": "of", "phrase": "cold_gear", "kind": "card", "ids": ["v-1/cold_gear"]}
 {"field": "of", "phrase": "cold_lit", "kind": "state", "ids": ["cold_lit"]}
 {"field": "of", "phrase": "combat", "kind": "skill", "ids": ["combat"]}
@@ -272,7 +293,7 @@
 {"field": "of", "phrase": "deep_in", "kind": "state", "ids": ["deep_in"]}
 {"field": "of", "phrase": "deep_stacks", "kind": "place", "ids": ["game:deep_stacks"]}
 {"field": "of", "phrase": "deep_walk", "kind": "card", "ids": ["iii-4/deep_walk"]}
-{"field": "of", "phrase": "denis", "kind": "person", "ids": ["denis"], "sure": "guess"}
+{"field": "of", "phrase": "denis", "kind": "person", "ids": ["denis"]}
 {"field": "of", "phrase": "dig", "kind": "card", "ids": ["iii-9/dig"]}
 {"field": "of", "phrase": "dog_hurt", "kind": "state", "ids": ["dog_hurt"]}
 {"field": "of", "phrase": "dry_wood", "kind": "store", "ids": ["dry_wood"]}
@@ -285,7 +306,7 @@
 {"field": "of", "phrase": "eel_oil", "kind": "store", "ids": ["eel_oil"]}
 {"field": "of", "phrase": "elizabeth_cant", "kind": "state", "ids": ["elizabeth_cant"]}
 {"field": "of", "phrase": "elizabeth_is", "kind": "state", "ids": ["elizabeth_is"]}
-{"field": "of", "phrase": "facts", "kind": "store", "ids": ["game:facts"], "sure": "guess"}
+{"field": "of", "phrase": "facts", "kind": "store", "ids": ["game:facts"]}
 {"field": "of", "phrase": "far_anchor", "kind": "card", "ids": ["iii-5/far_anchor"]}
 {"field": "of", "phrase": "far_by", "kind": "state", "ids": ["far_by"]}
 {"field": "of", "phrase": "far_guard", "kind": "state", "ids": ["far_guard"]}
@@ -299,16 +320,19 @@
 {"field": "of", "phrase": "fill_in", "kind": "card", "ids": ["v-1/fill_in"]}
 {"field": "of", "phrase": "final_way", "kind": "state", "ids": ["final_way"]}
 {"field": "of", "phrase": "first_face", "kind": "card", "ids": ["iii-1/first_face"]}
+{"field": "of", "phrase": "first_face", "rates": ["iii-1/r_face_hands"], "kind": "card", "ids": ["iii-1/dig_ore", "iii-2/dig_ore_iron"]}
 {"field": "of", "phrase": "first_pour", "kind": "card", "ids": ["iv-7/first_pour"]}
 {"field": "of", "phrase": "fish", "kind": "store", "ids": ["fish"]}
 {"field": "of", "phrase": "flats_drain", "kind": "card", "ids": ["iii-1/flats_drain"]}
+{"field": "of", "phrase": "flats_drain", "rates": ["iii-1/r_flats"], "kind": "card", "ids": ["iii-8/section", "iii-9/deep_section"]}
 {"field": "of", "phrase": "floor", "kind": "consumer", "ids": ["game:floor"]}
 {"field": "of", "phrase": "floor_again", "kind": "card", "ids": ["iii-1/floor_again"]}
 {"field": "of", "phrase": "floor_is", "kind": "state", "ids": ["floor_is"]}
 {"field": "of", "phrase": "footings", "kind": "card", "ids": ["v-2/footings"]}
 {"field": "of", "phrase": "foraging", "kind": "skill", "ids": ["foraging"]}
-{"field": "of", "phrase": "forge", "on": ["cap", "lesser_need", "need", "time"], "kind": "card", "ids": ["iii-2/forge"], "sure": "guess"}
-{"field": "of", "phrase": "forge", "on": ["hours"], "kind": "crew", "ids": ["forge"], "sure": "guess"}
+{"field": "of", "phrase": "forge", "on": ["time"], "kind": "card", "ids": ["iii-2/forge"]}
+{"field": "of", "phrase": "forge", "on": ["cap", "lesser_need", "need"], "kind": "consumer", "ids": ["game:forge"]}
+{"field": "of", "phrase": "forge", "on": ["hours"], "kind": "crew", "ids": ["forge"]}
 {"field": "of", "phrase": "frost_1", "kind": "state", "ids": ["frost_1"]}
 {"field": "of", "phrase": "frost_3", "kind": "state", "ids": ["frost_3"]}
 {"field": "of", "phrase": "frost_4", "kind": "state", "ids": ["frost_4"]}
@@ -320,15 +344,16 @@
 {"field": "of", "phrase": "glass_lamp", "kind": "state", "ids": ["glass_lamp"]}
 {"field": "of", "phrase": "great_cart", "kind": "state", "ids": ["great_cart"]}
 {"field": "of", "phrase": "greens", "on": ["lesser_need", "need"], "kind": "consumer", "ids": ["game:greens"]}
-{"field": "of", "phrase": "greens", "on": ["yield"], "kind": "place", "ids": ["game:greens"], "sure": "guess"}
+{"field": "of", "phrase": "greens", "on": ["yield"], "kind": "place", "ids": ["game:greens"]}
 {"field": "of", "phrase": "greens_hand", "kind": "card", "ids": ["iii-4/greens_hand"]}
 {"field": "of", "phrase": "guard_now", "kind": "state", "ids": ["guard_now"]}
-{"field": "of", "phrase": "guards", "kind": "place", "ids": ["game:guards"], "sure": "guess"}
+{"field": "of", "phrase": "guards", "kind": "place", "ids": ["game:guards"]}
 {"field": "of", "phrase": "hall_loft", "kind": "card", "ids": ["ii-4/hall_loft"]}
 {"field": "of", "phrase": "hand_hours", "kind": "store", "ids": ["hand_hours"]}
-{"field": "of", "phrase": "heads_and_pins", "kind": "place", "ids": ["game:heads_and_pins"], "sure": "guess"}
-{"field": "of", "phrase": "hearth", "on": ["lesser_need", "need", "time", "worth"], "kind": "card", "ids": ["v-5/hearth"], "sure": "guess"}
-{"field": "of", "phrase": "hearth", "on": ["hours", "share"], "kind": "crew", "ids": ["hearth"], "sure": "guess"}
+{"field": "of", "phrase": "heads_and_pins", "kind": "place", "ids": ["game:heads_and_pins"]}
+{"field": "of", "phrase": "hearth", "rates": ["iii-9/r_need_hearth_still_whole", "iii-9/r_need_hearth_still_lesser", "iii-9/r_need_hearth_drift_whole", "iii-9/r_need_hearth_drift_lesser", "iii-9/r_need_hearth_clear_whole", "iii-9/r_need_hearth_clear_lesser"], "on": ["need", "lesser_need"], "kind": "consumer", "ids": ["game:second_house_hearth"]}
+{"field": "of", "phrase": "hearth", "rates": ["v-5/r_partner", "v-5/r_clay_footing", "v-5/r_way_open"], "on": ["need", "time", "worth"], "kind": "card", "ids": ["v-5/hearth"]}
+{"field": "of", "phrase": "hearth", "on": ["hours", "share"], "kind": "crew", "ids": ["hearth"]}
 {"field": "of", "phrase": "hearth_carts", "kind": "card", "ids": ["v-5/hearth_carts"]}
 {"field": "of", "phrase": "hides", "kind": "store", "ids": ["hides"]}
 {"field": "of", "phrase": "holder", "kind": "state", "ids": ["holder"]}
@@ -338,13 +363,14 @@
 {"field": "of", "phrase": "house_dim_carry", "kind": "state", "ids": ["house_dim_carry"]}
 {"field": "of", "phrase": "house_hurt", "kind": "state", "ids": ["house_hurt"]}
 {"field": "of", "phrase": "house_light", "kind": "state", "ids": ["house_light"]}
-{"field": "of", "phrase": "house_room", "kind": "place", "ids": ["game:house_room"], "sure": "guess"}
+{"field": "of", "phrase": "house_room", "rates": ["ii-7/r_floor_stop"], "kind": "place", "ids": ["game:house_room"]}
+{"field": "of", "phrase": "house_room", "rates": ["ii-7/r_lit_stop"], "kind": "place", "ids": ["game:cart_stop"]}
 {"field": "of", "phrase": "house_stands", "kind": "state", "ids": ["house_stands"]}
 {"field": "of", "phrase": "humphrey", "kind": "person", "ids": ["humphrey"]}
 {"field": "of", "phrase": "hunt_boar", "kind": "card", "ids": ["ii-2/hunt_boar"]}
 {"field": "of", "phrase": "hunt_hurt", "kind": "state", "ids": ["hunt_hurt"]}
 {"field": "of", "phrase": "hunt_melt", "kind": "card", "ids": ["iii-5/hunt_melt"]}
-{"field": "of", "phrase": "hurt", "kind": "event", "ids": ["game:hurt"], "sure": "guess"}
+{"field": "of", "phrase": "hurt", "kind": "event", "ids": ["game:hurt"]}
 {"field": "of", "phrase": "hurt_far", "kind": "state", "ids": ["hurt_far"]}
 {"field": "of", "phrase": "hurt_house", "kind": "state", "ids": ["hurt_house"]}
 {"field": "of", "phrase": "hurt_near", "kind": "state", "ids": ["hurt_near"]}
@@ -361,10 +387,13 @@
 {"field": "of", "phrase": "in_wool", "kind": "state", "ids": ["in_wool"]}
 {"field": "of", "phrase": "iron", "kind": "store", "ids": ["iron"]}
 {"field": "of", "phrase": "iron_axes", "kind": "card", "ids": ["iii-2/iron_axes"]}
+{"field": "of", "phrase": "iron_axes", "rates": ["iii-2/r_axe_old"], "kind": "card", "ids": ["iii-1/fell_timber"]}
 {"field": "of", "phrase": "iron_nails", "kind": "card", "ids": ["iii-2/iron_nails"]}
 {"field": "of", "phrase": "iron_picks", "kind": "card", "ids": ["iii-2/iron_picks"]}
+{"field": "of", "phrase": "iron_picks", "rates": ["iii-2/r_pick_old"], "kind": "card", "ids": ["iii-1/dig_ore"]}
 {"field": "of", "phrase": "jar_lamps", "kind": "state", "ids": ["jar_lamps"]}
-{"field": "of", "phrase": "jars", "kind": "store", "ids": ["jars"], "sure": "guess"}
+{"field": "of", "phrase": "jars", "rates": ["iv-5/r_old_oil_burn", "iv-5/r_old_oil_burn_clear", "iv-5/r_jar"], "kind": "store", "ids": ["jars"]}
+{"field": "of", "phrase": "jars", "rates": ["iv-5/r_row_jars", "iv-5/r_row_cellar", "iv-5/r_row_dry"], "kind": "store", "ids": ["game:chandlery_jars"]}
 {"field": "of", "phrase": "john", "kind": "person", "ids": ["john"]}
 {"field": "of", "phrase": "john_cant", "kind": "state", "ids": ["john_cant"]}
 {"field": "of", "phrase": "john_is", "kind": "state", "ids": ["john_is"]}
@@ -380,7 +409,7 @@
 {"field": "of", "phrase": "lamps", "kind": "store", "ids": ["lamps"]}
 {"field": "of", "phrase": "lawrence_hand", "kind": "state", "ids": ["lawrence_hand"]}
 {"field": "of", "phrase": "lead", "kind": "store", "ids": ["lead"]}
-{"field": "of", "phrase": "leader", "kind": "measured", "ids": ["game:leader"], "sure": "guess"}
+{"field": "of", "phrase": "leader", "kind": "measured", "ids": ["game:leader"]}
 {"field": "of", "phrase": "lens", "kind": "store", "ids": ["lens"]}
 {"field": "of", "phrase": "lens_case", "kind": "card", "ids": ["iv-4/lens_case"]}
 {"field": "of", "phrase": "lens_cold", "kind": "state", "ids": ["lens_cold"]}
@@ -388,6 +417,7 @@
 {"field": "of", "phrase": "lens_lift", "kind": "card", "ids": ["iv-4/lens_lift"]}
 {"field": "of", "phrase": "lens_office", "kind": "place", "ids": ["game:lens_office"]}
 {"field": "of", "phrase": "lens_strip", "kind": "card", "ids": ["iv-4/lens_strip"]}
+{"field": "of", "phrase": "lens_strip", "rates": ["iv-6/r_cold_shut"], "kind": "card", "ids": ["iv-4/lens_strip", "iv-5/row_strip"]}
 {"field": "of", "phrase": "lens_walk", "kind": "card", "ids": ["iv-4/lens_walk"]}
 {"field": "of", "phrase": "lens_whole", "kind": "state", "ids": ["lens_whole"]}
 {"field": "of", "phrase": "lesson_smith", "kind": "card", "ids": ["iii-3/lesson_smith"]}
@@ -395,7 +425,7 @@
 {"field": "of", "phrase": "lettice", "kind": "person", "ids": ["lettice"]}
 {"field": "of", "phrase": "lettice_is", "kind": "state", "ids": ["lettice_is"]}
 {"field": "of", "phrase": "lewis", "kind": "person", "ids": ["lewis"]}
-{"field": "of", "phrase": "lift", "kind": "card", "ids": ["ii-7/lift"], "sure": "guess"}
+{"field": "of", "phrase": "lift", "kind": "card", "ids": ["ii-7/lift"]}
 {"field": "of", "phrase": "lift_yard", "kind": "card", "ids": ["iii-1/lift_yard"]}
 {"field": "of", "phrase": "line", "kind": "place", "ids": ["game:line"]}
 {"field": "of", "phrase": "list_lost", "kind": "state", "ids": ["list_lost"]}
@@ -409,7 +439,7 @@
 {"field": "of", "phrase": "lost_stones", "kind": "state", "ids": ["lost_stones"]}
 {"field": "of", "phrase": "lucy", "kind": "person", "ids": ["lucy"]}
 {"field": "of", "phrase": "marian", "kind": "person", "ids": ["marian"]}
-{"field": "of", "phrase": "mark", "kind": "measured", "ids": ["game:mark"], "sure": "guess"}
+{"field": "of", "phrase": "mark", "kind": "measured", "ids": ["game:mark"]}
 {"field": "of", "phrase": "martin", "kind": "person", "ids": ["martin"]}
 {"field": "of", "phrase": "martin_cant", "kind": "state", "ids": ["martin_cant"]}
 {"field": "of", "phrase": "martin_is", "kind": "state", "ids": ["martin_is"]}
@@ -422,10 +452,10 @@
 {"field": "of", "phrase": "names", "kind": "store", "ids": ["names"]}
 {"field": "of", "phrase": "names_copy", "kind": "card", "ids": ["v-4/names_copy"]}
 {"field": "of", "phrase": "near_roots", "kind": "state", "ids": ["near_roots"]}
-{"field": "of", "phrase": "near_snares", "kind": "place", "ids": ["game:near_snares"], "sure": "guess"}
-{"field": "of", "phrase": "near_trees", "kind": "store", "ids": ["game:near_trees"], "sure": "guess"}
+{"field": "of", "phrase": "near_snares", "kind": "place", "ids": ["game:near_snares"]}
+{"field": "of", "phrase": "near_trees", "kind": "store", "ids": ["game:near_trees"]}
 {"field": "of", "phrase": "near_walk", "kind": "card", "ids": ["v-6/near_walk"]}
-{"field": "of", "phrase": "nearest_unpaid", "kind": "measured", "ids": ["game:nearest_unpaid"], "sure": "guess"}
+{"field": "of", "phrase": "nearest_unpaid", "kind": "measured", "ids": ["game:nearest_unpaid"]}
 {"field": "of", "phrase": "nest", "kind": "person", "ids": ["nest"]}
 {"field": "of", "phrase": "nicholas", "kind": "person", "ids": ["nicholas"]}
 {"field": "of", "phrase": "night_off", "kind": "state", "ids": ["night_off"]}
@@ -442,7 +472,8 @@
 {"field": "of", "phrase": "oil_nights", "kind": "state", "ids": ["oil_nights"]}
 {"field": "of", "phrase": "oilcloth", "kind": "store", "ids": ["oilcloth"]}
 {"field": "of", "phrase": "old_iron", "kind": "store", "ids": ["old_iron"]}
-{"field": "of", "phrase": "old_paper", "kind": "store", "ids": ["old_paper"], "sure": "guess"}
+{"field": "of", "phrase": "old_paper", "rates": ["ii-6/r_lit_sheets", "ii-6/r_one_sheet"], "kind": "measured", "ids": ["game:map_sheets"]}
+{"field": "of", "phrase": "old_paper", "kind": "store", "ids": ["old_paper"]}
 {"field": "of", "phrase": "oldest_case", "kind": "card", "ids": ["iv-6/oldest_case"]}
 {"field": "of", "phrase": "oldest_is", "kind": "state", "ids": ["oldest_is"]}
 {"field": "of", "phrase": "oliver", "kind": "person", "ids": ["oliver"]}
@@ -487,7 +518,7 @@
 {"field": "of", "phrase": "road_hold", "kind": "state", "ids": ["road_hold"]}
 {"field": "of", "phrase": "road_iron", "kind": "store", "ids": ["road_iron"]}
 {"field": "of", "phrase": "road_lamps", "on": ["lesser_need", "need"], "kind": "consumer", "ids": ["game:road_lamps"]}
-{"field": "of", "phrase": "road_lamps", "on": ["shown"], "kind": "place", "ids": ["game:road_lamps"], "sure": "guess"}
+{"field": "of", "phrase": "road_lamps", "on": ["shown"], "kind": "place", "ids": ["game:road_lamps"]}
 {"field": "of", "phrase": "road_stretch", "kind": "card", "ids": ["iv-7/road_1", "iv-7/road_2", "iv-7/road_3"]}
 {"field": "of", "phrase": "road_way", "kind": "state", "ids": ["road_way"]}
 {"field": "of", "phrase": "robert", "kind": "person", "ids": ["robert"]}
@@ -503,8 +534,8 @@
 {"field": "of", "phrase": "scribes", "kind": "crew", "ids": ["scribes"]}
 {"field": "of", "phrase": "scribing", "kind": "skill", "ids": ["scribing"]}
 {"field": "of", "phrase": "seal_known", "kind": "state", "ids": ["seal_known"]}
-{"field": "of", "phrase": "seam_ashwood", "kind": "place", "ids": ["game:seam_ashwood"], "sure": "guess"}
-{"field": "of", "phrase": "seam_town", "kind": "place", "ids": ["game:seam_town"], "sure": "guess"}
+{"field": "of", "phrase": "seam_ashwood", "kind": "place", "ids": ["game:seam_ashwood"]}
+{"field": "of", "phrase": "seam_town", "kind": "place", "ids": ["game:seam_town"]}
 {"field": "of", "phrase": "season", "kind": "state", "ids": ["season"]}
 {"field": "of", "phrase": "second_house", "kind": "card", "ids": ["iii-2/second_house"]}
 {"field": "of", "phrase": "second_hurt", "kind": "state", "ids": ["second_hurt"]}
@@ -514,17 +545,17 @@
 {"field": "of", "phrase": "shell_warm", "kind": "state", "ids": ["shell_warm"]}
 {"field": "of", "phrase": "shoes_late", "kind": "state", "ids": ["shoes_late"]}
 {"field": "of", "phrase": "shovel_roofs", "kind": "card", "ids": ["i-3/shovel_roofs"]}
-{"field": "of", "phrase": "sick", "on": ["cap", "shown", "time"], "kind": "place", "ids": ["game:sick"], "sure": "guess"}
+{"field": "of", "phrase": "sick", "on": ["cap", "shown", "time"], "kind": "place", "ids": ["game:sick"]}
 {"field": "of", "phrase": "sick", "on": ["lesser_need", "need"], "kind": "consumer", "ids": ["game:sick"]}
 {"field": "of", "phrase": "signed_way", "kind": "state", "ids": ["signed_way"]}
 {"field": "of", "phrase": "silver", "kind": "store", "ids": ["silver"]}
 {"field": "of", "phrase": "singed_coats", "kind": "store", "ids": ["singed_coats"]}
 {"field": "of", "phrase": "site", "kind": "state", "ids": ["site"]}
 {"field": "of", "phrase": "small", "on": ["lesser_need", "need"], "kind": "consumer", "ids": ["game:small"]}
-{"field": "of", "phrase": "small", "on": ["yield"], "kind": "place", "ids": ["game:small"], "sure": "guess"}
+{"field": "of", "phrase": "small", "on": ["yield"], "kind": "place", "ids": ["game:small"]}
 {"field": "of", "phrase": "smithing", "kind": "skill", "ids": ["smithing"]}
 {"field": "of", "phrase": "smoked_strips", "kind": "store", "ids": ["smoked_strips"]}
-{"field": "of", "phrase": "smoking_rack", "kind": "place", "ids": ["game:smoking_rack"], "sure": "guess"}
+{"field": "of", "phrase": "smoking_rack", "kind": "place", "ids": ["game:smoking_rack"]}
 {"field": "of", "phrase": "snare_runs", "kind": "card", "ids": ["iii-7/snare_runs"]}
 {"field": "of", "phrase": "sorrel", "kind": "person", "ids": ["sorrel"]}
 {"field": "of", "phrase": "sorrel_told", "kind": "state", "ids": ["sorrel_told"]}
@@ -532,12 +563,14 @@
 {"field": "of", "phrase": "spellcraft", "kind": "skill", "ids": ["spellcraft"]}
 {"field": "of", "phrase": "spirit_still", "kind": "card", "ids": ["iii-8/spirit_still"]}
 {"field": "of", "phrase": "splice", "kind": "card", "ids": ["iii-1/splice"]}
+{"field": "of", "phrase": "splice", "rates": ["iii-1/r_rope_whole"], "kind": "card", "ids": ["ii-7/lift"]}
 {"field": "of", "phrase": "stakes", "kind": "store", "ids": ["stakes"]}
 {"field": "of", "phrase": "stamp_office_street", "kind": "place", "ids": ["game:stamp_office_street"]}
 {"field": "of", "phrase": "stand_board", "kind": "card", "ids": ["v-5/stand_board"]}
 {"field": "of", "phrase": "stayer", "kind": "state", "ids": ["stayer"]}
-{"field": "of", "phrase": "stone", "on": ["store", "time", "yield"], "kind": "store", "ids": ["stone"], "sure": "guess"}
-{"field": "of", "phrase": "stone", "on": ["hours"], "kind": "crew", "ids": ["stone"], "sure": "guess"}
+{"field": "of", "phrase": "stone", "on": ["time"], "kind": "crew", "ids": ["stone"]}
+{"field": "of", "phrase": "stone", "on": ["store", "yield"], "kind": "store", "ids": ["stone"]}
+{"field": "of", "phrase": "stone", "on": ["hours"], "kind": "crew", "ids": ["stone"]}
 {"field": "of", "phrase": "stone_held", "kind": "state", "ids": ["stone_held"]}
 {"field": "of", "phrase": "stones", "kind": "store", "ids": ["stones"]}
 {"field": "of", "phrase": "stray_way", "kind": "state", "ids": ["stray_way"]}
@@ -550,7 +583,7 @@
 {"field": "of", "phrase": "thomasina", "kind": "person", "ids": ["thomasina"]}
 {"field": "of", "phrase": "thompson", "kind": "person", "ids": ["thompson"]}
 {"field": "of", "phrase": "timber", "kind": "store", "ids": ["timber"]}
-{"field": "of", "phrase": "tools", "kind": "measured", "ids": ["game:tools"], "sure": "guess"}
+{"field": "of", "phrase": "tools", "kind": "measured", "ids": ["game:tools"]}
 {"field": "of", "phrase": "town", "kind": "flow", "ids": ["town"]}
 {"field": "of", "phrase": "trade_bed", "kind": "card", "ids": ["iii-8/trade_bed"]}
 {"field": "of", "phrase": "trade_run", "kind": "card", "ids": ["iii-8/trade_run"]}
@@ -559,15 +592,16 @@
 {"field": "of", "phrase": "ulric_is", "kind": "state", "ids": ["ulric_is"]}
 {"field": "of", "phrase": "vincent", "kind": "person", "ids": ["vincent"]}
 {"field": "of", "phrase": "walk", "kind": "tag", "ids": ["walk"]}
-{"field": "of", "phrase": "walked_meat", "kind": "store", "ids": ["walked_meat"], "sure": "guess"}
-{"field": "of", "phrase": "walker", "kind": "measured", "ids": ["game:walker"], "sure": "guess"}
+{"field": "of", "phrase": "walk", "rates": ["iv-7/r_edge_wind"], "kind": "card", "ids": ["iv-7/road_2"]}
+{"field": "of", "phrase": "walked_meat", "kind": "store", "ids": ["walked_meat"]}
+{"field": "of", "phrase": "walker", "kind": "measured", "ids": ["game:walker"]}
 {"field": "of", "phrase": "wall", "kind": "consumer", "ids": ["game:wall"]}
 {"field": "of", "phrase": "walls", "kind": "card", "ids": ["v-3/walls"]}
 {"field": "of", "phrase": "ward_case", "kind": "card", "ids": ["iv-3/ward_case"]}
 {"field": "of", "phrase": "ward_is", "kind": "state", "ids": ["ward_is"]}
-{"field": "of", "phrase": "ward_stones", "kind": "store", "ids": ["ward_stones"], "sure": "guess"}
+{"field": "of", "phrase": "ward_stones", "kind": "store", "ids": ["ward_stones"]}
 {"field": "of", "phrase": "warm_hearth", "kind": "card", "ids": ["v-5/warm_hearth"]}
-{"field": "of", "phrase": "warm_stone", "kind": "place", "ids": ["game:warm_stone"], "sure": "guess"}
+{"field": "of", "phrase": "warm_stone", "kind": "place", "ids": ["game:warm_stone"]}
 {"field": "of", "phrase": "watch_bar", "kind": "state", "ids": ["watch_bar"]}
 {"field": "of", "phrase": "watch_bed", "kind": "card", "ids": ["iv-3/watch_bed"]}
 {"field": "of", "phrase": "watch_footings", "kind": "card", "ids": ["iv-2/watch_footings"]}
@@ -588,8 +622,8 @@
 {"field": "of", "phrase": "wolf_hair", "kind": "store", "ids": ["wolf_hair"]}
 {"field": "of", "phrase": "wolf_pelts", "kind": "store", "ids": ["wolf_pelts"]}
 {"field": "of", "phrase": "woodcutting", "kind": "skill", "ids": ["woodcutting"]}
-{"field": "of", "phrase": "works_list", "kind": "place", "ids": ["game:works_list"], "sure": "guess"}
-{"field": "of", "phrase": "worst_outcome", "kind": "event", "ids": ["game:worst_outcome"], "sure": "guess"}
+{"field": "of", "phrase": "works_list", "kind": "place", "ids": ["game:works_list"]}
+{"field": "of", "phrase": "worst_outcome", "kind": "event", "ids": ["game:worst_outcome"]}
 {"field": "of", "phrase": "yard", "kind": "consumer", "ids": ["game:yard"]}
 {"field": "scope", "phrase": "Ashwood seam", "kind": "store", "ids": ["game:seam_ashwood"]}
 {"field": "scope", "phrase": "B24", "kind": "when", "ids": ["seen:B24"]}
@@ -597,13 +631,13 @@
 {"field": "scope", "phrase": "III-9's causeway", "kind": "card", "ids": ["iii-8/section", "iii-9/deep_section"]}
 {"field": "scope", "phrase": "Isabella's people", "kind": "card", "ids": ["iii-8/camp"]}
 {"field": "scope", "phrase": "Lewis's work, wrong or redone", "kind": "person", "ids": ["lewis"]}
-{"field": "scope", "phrase": "Mary's greens", "kind": "consumer", "ids": ["game:greens"], "sure": "guess"}
+{"field": "scope", "phrase": "Mary's greens", "kind": "consumer", "ids": ["game:greens"]}
 {"field": "scope", "phrase": "Sorrel's page", "kind": "person", "ids": ["sorrel"]}
 {"field": "scope", "phrase": "Thomasina or Richard", "kind": "person", "ids": ["thomasina", "richard"]}
 {"field": "scope", "phrase": "a Drift", "kind": "when", "ids": ["season=drift"]}
 {"field": "scope", "phrase": "a face", "kind": "card", "ids": ["iii-1/dig_ore", "iii-2/dig_ore_iron"]}
-{"field": "scope", "phrase": "a lamp and a fire", "kind": "when", "ids": ["seen:birth_warning"], "sure": "guess"}
-{"field": "scope", "phrase": "a lamp bedded in cauk", "kind": "card", "ids": ["after-the-ending/bed_lamp", "after-the-ending/bed_far_end"], "sure": "guess"}
+{"field": "scope", "phrase": "a lamp and a fire", "kind": "when", "ids": ["!(night_way=lamp | night_way=fire)"]}
+{"field": "scope", "phrase": "a lamp bedded in cauk", "kind": "card", "ids": ["after-the-ending/bed_lamp", "after-the-ending/bed_far_end"]}
 {"field": "scope", "phrase": "a party on cairn_low, cairn_leaning, cairn_split, cairn_tall, cairn_capped, cairn_unpick or cairn_case that is short of nights", "kind": "card", "ids": ["v-4/cairn_low", "v-4/cairn_leaning", "v-4/cairn_split", "v-4/cairn_tall", "v-4/cairn_capped", "v-4/cairn_unpick", "v-4/cairn_case"]}
 {"field": "scope", "phrase": "a rested crew, seven days after its day off", "kind": "card", "ids": ["v-2/crews_off"]}
 {"field": "scope", "phrase": "a second at the lamp-house", "kind": "state", "ids": ["lives_up"]}
@@ -637,19 +671,19 @@
 {"field": "scope", "phrase": "bench_by", "kind": "when", "ids": ["bench_by=robert"]}
 {"field": "scope", "phrase": "bend", "kind": "place", "ids": ["game:road_bend"]}
 {"field": "scope", "phrase": "bend_way", "kind": "when", "ids": ["bend_way=lamp"]}
-{"field": "scope", "phrase": "big_carts", "kind": "when", "ids": ["cart_size=big"], "sure": "guess"}
+{"field": "scope", "phrase": "big_carts", "kind": "when", "ids": ["cart_size=big"]}
 {"field": "scope", "phrase": "boiling water", "kind": "when", "ids": ["water_clean"]}
 {"field": "scope", "phrase": "both cold roads", "kind": "when", "ids": ["anybody_up"]}
 {"field": "scope", "phrase": "bowls", "kind": "store", "ids": ["meals"]}
 {"field": "scope", "phrase": "breakfast", "kind": "card", "ids": ["i-1/cook_pot"]}
 {"field": "scope", "phrase": "broken stone", "kind": "none", "ids": []}
 {"field": "scope", "phrase": "brush sections, each Drift", "kind": "state", "ids": ["laid_bundles"]}
-{"field": "scope", "phrase": "building", "kind": "skill", "ids": ["building"], "sure": "guess"}
+{"field": "scope", "phrase": "building", "kind": "skill", "ids": ["building"]}
 {"field": "scope", "phrase": "cache_fail", "kind": "when", "ids": ["cache_fail=killed"]}
 {"field": "scope", "phrase": "cage_gate", "kind": "card", "ids": ["iii-2/cage_gate"]}
 {"field": "scope", "phrase": "cage_gate, unfed", "kind": "card", "ids": ["iii-2/cage_gate"]}
 {"field": "scope", "phrase": "camp", "kind": "card", "ids": ["iii-8/camp"]}
-{"field": "scope", "phrase": "camp_fire", "kind": "consumer", "ids": ["game:camp_fire"], "sure": "guess"}
+{"field": "scope", "phrase": "camp_fire", "kind": "consumer", "ids": ["game:camp_fire"]}
 {"field": "scope", "phrase": "cards_with_two_places", "kind": "tag", "ids": ["two_places"]}
 {"field": "scope", "phrase": "carried stones still warm, one day", "kind": "when", "ids": ["road_hold=carry"]}
 {"field": "scope", "phrase": "cart_guard", "kind": "when", "ids": ["lost_is=giles"]}
@@ -662,28 +696,29 @@
 {"field": "scope", "phrase": "cauk the lamp-house sends", "kind": "place", "ids": ["game:lhouse_house"]}
 {"field": "scope", "phrase": "causeway", "rates": ["iv-1/r_raid_fewer", "iv-1/r_raid_sooner", "iv-4/r_line_loads", "iv-4/r_watch_giles", "iv-5/r_oil_causeway", "v-5/r_stand_causeway"], "kind": "place", "ids": ["game:flats_road"]}
 {"field": "scope", "phrase": "causeway", "rates": ["iii-1/r_flats"], "kind": "card", "ids": ["iii-8/section", "iii-9/deep_section"]}
-{"field": "scope", "phrase": "causeway_and_walks", "kind": "tag", "ids": ["city_walk"], "sure": "guess"}
+{"field": "scope", "phrase": "causeway_and_walks", "kind": "consumer", "ids": ["game:causeway_lamps", "game:city_walk_lamps"]}
 {"field": "scope", "phrase": "causeway_end", "kind": "card", "ids": ["iv-1/street_walk"]}
 {"field": "scope", "phrase": "causeway_line", "kind": "card", "ids": ["iv-4/causeway_line"]}
 {"field": "scope", "phrase": "cellar", "kind": "none", "ids": []}
-{"field": "scope", "phrase": "cellar into pot", "rates": ["iii-7/r_hoard_draw", "iii-9/r_reserve_draw"], "kind": "when", "ids": ["hoard_now=draw"], "sure": "guess"}
+{"field": "scope", "phrase": "cellar into pot", "rates": ["iii-7/r_hoard_draw"], "kind": "when", "ids": ["hoard_now=draw"]}
+{"field": "scope", "phrase": "cellar into pot", "rates": ["iii-9/r_reserve_draw"], "kind": "when", "ids": ["table_way=reserve"]}
 {"field": "scope", "phrase": "cellar into pot", "rates": ["iii-9/r_hoard_back"], "kind": "none", "ids": []}
 {"field": "scope", "phrase": "chandlery", "kind": "card", "ids": ["iv-5/row_walk"]}
 {"field": "scope", "phrase": "children's bed", "kind": "when", "ids": ["fed_small=whole"]}
 {"field": "scope", "phrase": "childrens_legs", "kind": "when", "ids": ["oil_now=legs"]}
 {"field": "scope", "phrase": "chronicle", "kind": "when", "ids": ["names_book"]}
-{"field": "scope", "phrase": "city_loads", "kind": "tag", "ids": ["city_walk"], "sure": "guess"}
+{"field": "scope", "phrase": "city_loads", "kind": "card", "ids": ["iv-1/city_day", "iv-2/near_street", "after-the-ending/walk_city"]}
 {"field": "scope", "phrase": "clamp", "kind": "place", "ids": ["game:clamp_yard"]}
 {"field": "scope", "phrase": "clay_hearth", "kind": "card", "ids": ["i-1/clay_hearth"]}
 {"field": "scope", "phrase": "cleaning water", "kind": "when", "ids": ["water_clean"]}
 {"field": "scope", "phrase": "clear", "kind": "when", "ids": ["season=clear"]}
 {"field": "scope", "phrase": "clerk", "kind": "person", "ids": ["clerk"]}
-{"field": "scope", "phrase": "clerk_walks", "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"], "sure": "guess"}
+{"field": "scope", "phrase": "clerk_walks", "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
 {"field": "scope", "phrase": "clerks_home", "kind": "card", "ids": ["iv-2/clerks_home"]}
-{"field": "scope", "phrase": "clockwork and lenses", "kind": "store", "ids": ["game:chequer_tools"], "sure": "guess"}
+{"field": "scope", "phrase": "clockwork and lenses", "kind": "store", "ids": ["game:chequer_tools"]}
 {"field": "scope", "phrase": "cold shelf", "kind": "when", "ids": ["newt_is=shelf"]}
 {"field": "scope", "phrase": "cold_store", "kind": "card", "ids": ["iii-1/cold_store"]}
-{"field": "scope", "phrase": "crafting", "kind": "skill", "ids": ["crafting"], "sure": "guess"}
+{"field": "scope", "phrase": "crafting", "kind": "skill", "ids": ["crafting"]}
 {"field": "scope", "phrase": "crew lays stone after dark", "kind": "when", "ids": ["sixth_is=road_lamps"]}
 {"field": "scope", "phrase": "crews", "kind": "place", "ids": ["town"]}
 {"field": "scope", "phrase": "days the crock feeds everybody", "kind": "when", "ids": ["crock_way=keep"]}
@@ -733,7 +768,7 @@
 {"field": "scope", "phrase": "far table's margin", "kind": "when", "ids": ["table_way=grown"]}
 {"field": "scope", "phrase": "far_lamps", "kind": "when", "ids": ["far_lamps=dark"]}
 {"field": "scope", "phrase": "far_table", "kind": "when", "ids": ["far_table"]}
-{"field": "scope", "phrase": "fat", "kind": "store", "ids": ["fat"], "sure": "guess"}
+{"field": "scope", "phrase": "fat", "kind": "store", "ids": ["fat"]}
 {"field": "scope", "phrase": "feeding a place that is outside", "kind": "state", "ids": ["o_go_on"]}
 {"field": "scope", "phrase": "fell_timber", "kind": "card", "ids": ["iii-1/fell_timber"]}
 {"field": "scope", "phrase": "fever's worst", "kind": "when", "ids": ["thin_still"]}
@@ -746,18 +781,18 @@
 {"field": "scope", "phrase": "first in the standing order until full", "kind": "when", "ids": ["short_way=send"]}
 {"field": "scope", "phrase": "first load", "kind": "card", "ids": ["iii-8/trade_run"]}
 {"field": "scope", "phrase": "first trade_run", "kind": "card", "ids": ["iii-8/trade_run"]}
-{"field": "scope", "phrase": "first_cart", "kind": "card", "ids": ["iv-4/causeway_line"], "sure": "guess"}
+{"field": "scope", "phrase": "first_cart", "kind": "event", "ids": ["game:first_cart"]}
 {"field": "scope", "phrase": "first_cart_me", "kind": "card", "ids": ["ii-4/first_cart_me"]}
 {"field": "scope", "phrase": "first_face", "kind": "card", "ids": ["iii-1/first_face"]}
 {"field": "scope", "phrase": "first_hard_frost", "kind": "state", "ids": ["frost_took"]}
 {"field": "scope", "phrase": "first_working", "kind": "when", "ids": ["seen:working_stands"]}
 {"field": "scope", "phrase": "fish", "kind": "when", "ids": ["nets_way=nets"]}
-{"field": "scope", "phrase": "fish_all", "kind": "store", "ids": ["fish"], "sure": "guess"}
-{"field": "scope", "phrase": "floor_sleepers", "kind": "measured", "ids": ["game:loft_sleepers"], "sure": "guess"}
+{"field": "scope", "phrase": "fish_all", "kind": "card", "ids": ["ii-1/fish_all", "ii-1/fish_some"]}
+{"field": "scope", "phrase": "floor_sleepers", "kind": "measured", "ids": ["game:loft_sleepers"]}
 {"field": "scope", "phrase": "flux_way", "kind": "state", "ids": ["flux_way"]}
-{"field": "scope", "phrase": "fog", "kind": "when", "ids": ["season=still", "season=drift"], "sure": "guess"}
+{"field": "scope", "phrase": "fog", "kind": "when", "ids": ["season=still", "season=drift"]}
 {"field": "scope", "phrase": "food", "kind": "person", "ids": ["marian"]}
-{"field": "scope", "phrase": "foraging", "kind": "skill", "ids": ["foraging"], "sure": "guess"}
+{"field": "scope", "phrase": "foraging", "kind": "skill", "ids": ["foraging"]}
 {"field": "scope", "phrase": "forge", "kind": "card", "ids": ["iii-2/make_iron"]}
 {"field": "scope", "phrase": "forge only", "kind": "person", "ids": ["martin"]}
 {"field": "scope", "phrase": "forge's pile", "kind": "place", "ids": ["game:forge"]}
@@ -766,13 +801,13 @@
 {"field": "scope", "phrase": "found_stop", "kind": "card", "ids": ["after-the-ending/found_stop"]}
 {"field": "scope", "phrase": "found_wool", "kind": "card", "ids": ["after-the-ending/found_wool"]}
 {"field": "scope", "phrase": "fourth place", "kind": "card", "ids": ["iii-4/deep_walk"]}
-{"field": "scope", "phrase": "frost", "kind": "when", "ids": ["season=clear"], "sure": "guess"}
+{"field": "scope", "phrase": "frost", "kind": "when", "ids": ["season=clear"]}
 {"field": "scope", "phrase": "frost_took", "kind": "state", "ids": ["frost_took"]}
 {"field": "scope", "phrase": "frost_way", "kind": "state", "ids": ["frost_way"]}
 {"field": "scope", "phrase": "frosty night", "kind": "when", "ids": ["season=clear"]}
 {"field": "scope", "phrase": "frozen brine", "kind": "card", "ids": ["iii-8/salt_cask"]}
 {"field": "scope", "phrase": "fuel cart", "kind": "state", "ids": ["fuel_way"]}
-{"field": "scope", "phrase": "fuel cart drivers and road time", "kind": "crew", "ids": ["carters"], "sure": "guess"}
+{"field": "scope", "phrase": "fuel cart drivers and road time", "kind": "measured", "ids": ["game:fuel_cart"]}
 {"field": "scope", "phrase": "fuel carts", "kind": "state", "ids": ["fuel_way"]}
 {"field": "scope", "phrase": "fuel leg", "kind": "place", "ids": ["post"]}
 {"field": "scope", "phrase": "fuel leg's guard", "kind": "place", "ids": ["post"]}
@@ -838,7 +873,7 @@
 {"field": "scope", "phrase": "lamp-house out, no cauk, no warmth", "kind": "when", "ids": ["ounce_next=lamp_house"]}
 {"field": "scope", "phrase": "lamp_house", "kind": "place", "ids": ["game:lhouse_house"]}
 {"field": "scope", "phrase": "lamps", "rates": ["iii-7/r_lamps_fat", "iii-7/r_oil_lamps"], "kind": "when", "ids": ["oil_now=lamps"]}
-{"field": "scope", "phrase": "lamps", "rates": ["ii-7/r_wayfind_anne"], "kind": "place", "ids": ["house"], "sure": "guess"}
+{"field": "scope", "phrase": "lamps", "rates": ["ii-7/r_wayfind_anne"], "kind": "place", "ids": ["game:road_lamps"]}
 {"field": "scope", "phrase": "lamps", "rates": ["v-2/r_draw_home_lamp"], "kind": "when", "ids": ["home_hold=lamp"]}
 {"field": "scope", "phrase": "lamps in vincent's care", "kind": "person", "ids": ["vincent"]}
 {"field": "scope", "phrase": "lampway, each lamp hung", "kind": "card", "ids": ["iii-3/lampway"]}
@@ -858,14 +893,14 @@
 {"field": "scope", "phrase": "lift", "kind": "card", "ids": ["ii-7/lift"]}
 {"field": "scope", "phrase": "lift_room", "kind": "state", "ids": ["lift_room"]}
 {"field": "scope", "phrase": "light of each lamp still lit, one day", "kind": "state", "ids": ["road_hold"]}
-{"field": "scope", "phrase": "line", "kind": "place", "ids": ["game:line"], "sure": "guess"}
+{"field": "scope", "phrase": "line", "kind": "place", "ids": ["game:line"]}
 {"field": "scope", "phrase": "line unread", "kind": "card", "ids": ["iii-2/meet_walk"]}
 {"field": "scope", "phrase": "list", "kind": "tag", "ids": ["post_list"]}
 {"field": "scope", "phrase": "lit_way", "kind": "state", "ids": ["lit_way"]}
 {"field": "scope", "phrase": "lone_went=wolf_killed", "kind": "when", "ids": ["lone_went=wolf_killed"]}
-{"field": "scope", "phrase": "lone_wolves", "kind": "flow", "ids": ["lone_wolves"], "sure": "guess"}
+{"field": "scope", "phrase": "lone_wolves", "kind": "flow", "ids": ["lone_wolves"]}
 {"field": "scope", "phrase": "low faces", "kind": "card", "ids": ["iii-1/dig_ore", "iii-2/dig_ore_iron"]}
-{"field": "scope", "phrase": "lowest", "kind": "none", "ids": [], "sure": "guess"}
+{"field": "scope", "phrase": "lowest", "kind": "none", "ids": []}
 {"field": "scope", "phrase": "make_lye", "kind": "card", "ids": ["i-3/make_lye"]}
 {"field": "scope", "phrase": "map table", "kind": "card", "ids": ["iii-4/sweep_house"]}
 {"field": "scope", "phrase": "margin into pot", "kind": "none", "ids": []}
@@ -878,9 +913,9 @@
 {"field": "scope", "phrase": "mary_digs=stone", "kind": "when", "ids": ["mary_digs=stone"]}
 {"field": "scope", "phrase": "mary_digs=stream", "kind": "when", "ids": ["mary_digs=stream"]}
 {"field": "scope", "phrase": "meat and hides", "kind": "card", "ids": ["iii-5/hunt_melt"]}
-{"field": "scope", "phrase": "mine", "kind": "place", "ids": ["lift"], "sure": "guess"}
+{"field": "scope", "phrase": "mine", "kind": "place", "ids": ["lift"]}
 {"field": "scope", "phrase": "miners below", "kind": "person", "ids": ["lewis"]}
-{"field": "scope", "phrase": "mining", "kind": "skill", "ids": ["mining"], "sure": "guess"}
+{"field": "scope", "phrase": "mining", "kind": "skill", "ids": ["mining"]}
 {"field": "scope", "phrase": "more_beds", "kind": "card", "ids": ["i-6/more_beds"]}
 {"field": "scope", "phrase": "morning after the lighting", "kind": "when", "ids": ["final_way=sorrel"]}
 {"field": "scope", "phrase": "moths", "kind": "place", "ids": ["game:moth_room"]}
@@ -897,16 +932,16 @@
 {"field": "scope", "phrase": "nets", "kind": "when", "ids": ["nets_way=traps"]}
 {"field": "scope", "phrase": "newt", "kind": "when", "ids": ["newt_is=shelf"]}
 {"field": "scope", "phrase": "next Clear", "kind": "when", "ids": ["season=clear"]}
-{"field": "scope", "phrase": "next sowing", "kind": "event", "ids": ["game:next_sowing"], "sure": "guess"}
+{"field": "scope", "phrase": "next sowing", "kind": "event", "ids": ["game:next_sowing"]}
 {"field": "scope", "phrase": "night gallery", "kind": "when", "ids": ["ralph_sees"]}
 {"field": "scope", "phrase": "night_lamps", "kind": "when", "ids": ["guard_line=lamps"]}
 {"field": "scope", "phrase": "night_stakes", "kind": "card", "ids": ["ii-3/night_stakes"]}
-{"field": "scope", "phrase": "no carrying", "kind": "tag", "ids": ["walk", "cart"], "sure": "guess"}
-{"field": "scope", "phrase": "no carrying, no walks below", "kind": "tag", "ids": ["walk", "cart"], "sure": "guess"}
-{"field": "scope", "phrase": "no digging, spear or carrying", "kind": "tag", "ids": ["fight", "walk", "cart"], "sure": "guess"}
-{"field": "scope", "phrase": "no heavy work, no far jobs", "kind": "none", "ids": [], "sure": "guess"}
+{"field": "scope", "phrase": "no carrying", "kind": "tag", "ids": ["walk", "cart"]}
+{"field": "scope", "phrase": "no carrying, no walks below", "kind": "tag", "ids": ["cart", "deep_walk"]}
+{"field": "scope", "phrase": "no digging, spear or carrying", "kind": "tag", "ids": ["fight", "walk", "cart", "digging"]}
+{"field": "scope", "phrase": "no heavy work, no far jobs", "kind": "none", "ids": []}
 {"field": "scope", "phrase": "no walks, messages only", "kind": "tag", "ids": ["walk"]}
-{"field": "scope", "phrase": "not for the city", "kind": "tag", "ids": ["city_job"], "sure": "guess"}
+{"field": "scope", "phrase": "not for the city", "kind": "crosses", "ids": []}
 {"field": "scope", "phrase": "not walkers with warm stones", "kind": "state", "ids": ["coats_stones"]}
 {"field": "scope", "phrase": "o_build_2", "kind": "state", "ids": ["o_build_2"]}
 {"field": "scope", "phrase": "o_craft", "kind": "state", "ids": ["o_craft"]}
@@ -928,13 +963,13 @@
 {"field": "scope", "phrase": "one setter", "kind": "crew", "ids": ["setters"]}
 {"field": "scope", "phrase": "one setter, the far lamps", "kind": "crew", "ids": ["setters"]}
 {"field": "scope", "phrase": "only dim instead of going out", "kind": "when", "ids": ["lens_whole"]}
-{"field": "scope", "phrase": "only one of a lamp and a fire", "kind": "when", "ids": ["seen:birth_warning"], "sure": "guess"}
+{"field": "scope", "phrase": "only one of a lamp and a fire", "kind": "when", "ids": ["night_way=lamp | night_way=fire"]}
 {"field": "scope", "phrase": "open_went=wolf_killed", "kind": "when", "ids": ["open_went=wolf_killed"]}
 {"field": "scope", "phrase": "ore lost", "kind": "person", "ids": ["lewis"]}
 {"field": "scope", "phrase": "own_hand_cards_at_home", "kind": "person", "ids": ["player"]}
 {"field": "scope", "phrase": "pack_sits", "kind": "when", "ids": ["pack_sits"]}
-{"field": "scope", "phrase": "palisade", "kind": "bill", "ids": ["stockade"], "sure": "guess"}
-{"field": "scope", "phrase": "palisade_and_roofs", "kind": "bill", "ids": ["stockade"], "sure": "guess"}
+{"field": "scope", "phrase": "palisade", "kind": "place", "ids": ["game:palisade"]}
+{"field": "scope", "phrase": "palisade_and_roofs", "kind": "place", "ids": ["game:palisade", "game:roofs"]}
 {"field": "scope", "phrase": "parties with the player", "kind": "person", "ids": ["player"]}
 {"field": "scope", "phrase": "party_board", "kind": "state", "ids": ["caught"]}
 {"field": "scope", "phrase": "peat_cut", "kind": "card", "ids": ["iii-1/peat_cut"]}
@@ -951,8 +986,11 @@
 {"field": "scope", "phrase": "post guard", "kind": "place", "ids": ["post"]}
 {"field": "scope", "phrase": "post, eaten there", "kind": "place", "ids": ["post"]}
 {"field": "scope", "phrase": "post_elk", "kind": "card", "ids": ["ii-2/post_elk"]}
+{"field": "scope", "phrase": "post_elk", "rates": ["ii-2/r_haul_elk"], "kind": "none", "ids": []}
 {"field": "scope", "phrase": "post_patch", "kind": "card", "ids": ["ii-2/post_patch"]}
+{"field": "scope", "phrase": "post_patch", "rates": ["ii-2/r_haul_patch"], "kind": "none", "ids": []}
 {"field": "scope", "phrase": "post_road", "kind": "card", "ids": ["ii-2/post_road"]}
+{"field": "scope", "phrase": "post_road", "rates": ["ii-2/r_haul_road"], "kind": "none", "ids": []}
 {"field": "scope", "phrase": "post_walls", "kind": "card", "ids": ["ii-3/post_walls"]}
 {"field": "scope", "phrase": "pot", "kind": "place", "ids": ["game:pot"]}
 {"field": "scope", "phrase": "pot, all meat", "kind": "place", "ids": ["game:pot"]}
@@ -974,6 +1012,7 @@
 {"field": "scope", "phrase": "reserve", "kind": "when", "ids": ["table_way=reserve"]}
 {"field": "scope", "phrase": "retie_runs", "kind": "card", "ids": ["iii-8/retie_runs"]}
 {"field": "scope", "phrase": "ring_cache", "kind": "card", "ids": ["ii-2/ring_cache"]}
+{"field": "scope", "phrase": "ring_cache", "rates": ["ii-2/r_cache_reach", "ii-3/r_cache_rooted"], "kind": "none", "ids": []}
 {"field": "scope", "phrase": "road", "rates": ["i-5/r_road", "i-7/r_press_tired", "i-7/r_robert_hands"], "kind": "crew", "ids": ["road"]}
 {"field": "scope", "phrase": "road", "rates": ["iv-7/r_floor_count", "iv-7/r_floor_overrule"], "kind": "consumer", "ids": ["game:far_lamps"]}
 {"field": "scope", "phrase": "road", "rates": ["ii-6/r_bend_true"], "kind": "tag", "ids": ["road_walk", "cart"]}
@@ -991,13 +1030,13 @@
 {"field": "scope", "phrase": "rut_went=killed", "kind": "when", "ids": ["rut_went=killed"]}
 {"field": "scope", "phrase": "salt_cask", "kind": "card", "ids": ["iii-8/salt_cask"]}
 {"field": "scope", "phrase": "salve", "kind": "store", "ids": ["fat"]}
-{"field": "scope", "phrase": "scavenging", "kind": "skill", "ids": ["scavenging"], "sure": "guess"}
-{"field": "scope", "phrase": "school town's wrappers", "kind": "store", "ids": ["old_paper"], "sure": "guess"}
+{"field": "scope", "phrase": "scavenging", "kind": "skill", "ids": ["scavenging"]}
+{"field": "scope", "phrase": "school town's wrappers", "kind": "store", "ids": ["old_paper"]}
 {"field": "scope", "phrase": "scribes", "kind": "crew", "ids": ["scribes"]}
 {"field": "scope", "phrase": "scribes in a frost", "kind": "crew", "ids": ["scribes"]}
 {"field": "scope", "phrase": "scribes' reading", "kind": "person", "ids": ["kate"]}
-{"field": "scope", "phrase": "scribing", "kind": "skill", "ids": ["scribing"], "sure": "guess"}
-{"field": "scope", "phrase": "second top", "kind": "top", "ids": ["second"], "sure": "guess"}
+{"field": "scope", "phrase": "scribing", "kind": "skill", "ids": ["scribing"]}
+{"field": "scope", "phrase": "second top", "kind": "top", "ids": ["second"]}
 {"field": "scope", "phrase": "second_hurt", "kind": "state", "ids": ["second_hurt"]}
 {"field": "scope", "phrase": "second_working", "kind": "card", "ids": ["iii-8/anchor_2"]}
 {"field": "scope", "phrase": "section", "kind": "none", "ids": []}
@@ -1016,13 +1055,14 @@
 {"field": "scope", "phrase": "silent_room", "kind": "place", "ids": ["game:moth_room"]}
 {"field": "scope", "phrase": "site", "kind": "state", "ids": ["site"]}
 {"field": "scope", "phrase": "sleep of whoever keeps the watch", "kind": "card", "ids": ["iv-4/watch_hearth"]}
-{"field": "scope", "phrase": "small_carts", "kind": "when", "ids": ["cart_size=small"], "sure": "guess"}
-{"field": "scope", "phrase": "smithing", "kind": "skill", "ids": ["smithing"], "sure": "guess"}
+{"field": "scope", "phrase": "small_carts", "kind": "when", "ids": ["cart_size=small"]}
+{"field": "scope", "phrase": "smithing", "kind": "skill", "ids": ["smithing"]}
 {"field": "scope", "phrase": "smoke_meat", "kind": "card", "ids": ["i-3/smoke_meat"]}
 {"field": "scope", "phrase": "smoking_rack", "rates": ["i-3/r_pack_rack", "i-6/r_strips_gone", "ii-1/r_lesson_edith"], "kind": "place", "ids": ["game:smoking_rack"]}
 {"field": "scope", "phrase": "smoking_rack", "rates": ["ii-1/r_film_spoils"], "kind": "place", "ids": ["game:smoking_rack", "game:far_rack"]}
 {"field": "scope", "phrase": "snare_runs", "kind": "card", "ids": ["iii-7/snare_runs"]}
-{"field": "scope", "phrase": "sore gums", "kind": "state", "ids": ["gums_n"], "sure": "guess"}
+{"field": "scope", "phrase": "sore gums", "rates": ["iii-7/r_gums_greens"], "kind": "state", "ids": ["gums_n"]}
+{"field": "scope", "phrase": "sore gums", "rates": ["iii-4/r_gums_table", "iii-4/r_gums_slow", "iii-5/r_melt_gums"], "kind": "measured", "ids": ["game:sore_gums"]}
 {"field": "scope", "phrase": "sore gums, without greens", "kind": "when", "ids": ["thin_still"]}
 {"field": "scope", "phrase": "sorrel_lessons", "kind": "person", "ids": ["sorrel"]}
 {"field": "scope", "phrase": "sorting", "kind": "state", "ids": ["reading"]}
@@ -1031,7 +1071,7 @@
 {"field": "scope", "phrase": "spear_went=won", "kind": "when", "ids": ["spear_went=won"]}
 {"field": "scope", "phrase": "spirit", "kind": "when", "ids": ["pair_at=town"]}
 {"field": "scope", "phrase": "spirit_still", "kind": "card", "ids": ["iii-8/spirit_still"]}
-{"field": "scope", "phrase": "stages 1 to 3", "kind": "none", "ids": [], "sure": "guess"}
+{"field": "scope", "phrase": "stages 1 to 3", "kind": "none", "ids": []}
 {"field": "scope", "phrase": "stakes, two days", "kind": "person", "ids": ["ulric"]}
 {"field": "scope", "phrase": "stakes_fail", "kind": "when", "ids": ["stakes_fail=killed"]}
 {"field": "scope", "phrase": "stamp_office_street", "kind": "when", "ids": ["first_case=cold"]}
@@ -1045,7 +1085,7 @@
 {"field": "scope", "phrase": "stone_cutting", "kind": "card", "ids": ["iii-4/dress_stone"]}
 {"field": "scope", "phrase": "stone_way", "kind": "state", "ids": ["stone_way"]}
 {"field": "scope", "phrase": "store", "kind": "store", "ids": ["pale_ash"]}
-{"field": "scope", "phrase": "story top", "kind": "top", "ids": ["story"], "sure": "guess"}
+{"field": "scope", "phrase": "story top", "kind": "top", "ids": ["story"]}
 {"field": "scope", "phrase": "stream", "kind": "card", "ids": ["i-1/dig_clay"]}
 {"field": "scope", "phrase": "stream bank cress", "kind": "card", "ids": ["iii-4/greens_hand"]}
 {"field": "scope", "phrase": "stream's pool", "kind": "card", "ids": ["iii-7/pool_fish"]}

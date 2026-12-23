@@ -1,4 +1,4 @@
-"""Cut and make the reset's buildings and props from the bought packs, as content/reset/sheets/pieces-*.jsonl names them.
+"""Cut and make the reset's buildings, props, people and effects from the bought packs, as content/reset/sheets/pieces-*.jsonl names them.
 
     python tools/scene/pieces/build.py [OUT] [--only ID ...]     # OUT defaults to $ASHFALL_ASSETS/art/pieces
 
@@ -16,6 +16,7 @@ import sys
 import time
 import tomllib
 from collections.abc import Iterable, Mapping
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -25,13 +26,16 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent))
 from draw import kit   # tools/scene, on the path from the line above
-from pieces import forms
+from pieces import figures, forms
+from pieces.forms import drawn
 from pieces.ops import trim
 from pieces.recipe import SHAPES, States, states
 
 Row = dict[str, Any]
 Recipe = dict[str, str | list[str] | dict[str, str]]
-KINDS = ("building", "prop")
+LENS = "kates_lens"
+"""A prop that is only ever on somebody's face, so it is made as a person is."""
+KINDS = ("building", "prop", "person", "effect")
 
 
 def rows(sheets: Path = ROOT / "content/reset/sheets") -> list[Row]:
@@ -53,6 +57,19 @@ def recipes(where: Path = HERE / "recipes") -> dict[str, Recipe]:
 def not_made() -> dict[str, dict[str, str]]:
     """`missing`: pieces the packs can't give, each with its reason. `left`: pieces still to make."""
     return tomllib.loads((HERE / "not_made.toml").read_text())
+
+
+@cache
+def people() -> dict[str, Any]:
+    """`wear`: what can be put on anybody. `people`: what each of them is seen doing and wearing."""
+    return tomllib.loads((HERE / "people.toml").read_text())
+
+
+def shown_as(row: Row, img: Image.Image) -> Image.Image:
+    """At the scene's scale. An effect keeps its whole canvas, so that a loop's frames stay in register."""
+    if row["kind"] == "effect":
+        return kit.up(img)
+    return figures.finish(img) if (row["kind"] == "person" or row["id"] == LENS) and img.size == (figures.SIDE, figures.SIDE) else kit.up(trim(img))
 
 
 def parts(row: Row) -> list[Row]:
@@ -93,7 +110,17 @@ def in_order(wanted: Iterable[str], book: Mapping[str, Recipe]) -> list[str]:
 def make(row: Row, book: Mapping[str, Recipe], packs: Path, done: Mapping[str, States]) -> States:
     cuts = [cut(p, packs) for p in parts(row)]
     draw = forms.FORMS.get(row["id"])
-    return states(book.get(row["id"], {}), cuts, done, draw(cuts) if draw else None)
+    made = states(book.get(row["id"], {}), cuts, done, draw(cuts) if draw else None)
+    if "_sheet" not in made:
+        return made
+    table = people()
+    return made | figures.poses(made, table["people"].get(row["id"], {}), table["wear"])
+
+
+def loops(names: Iterable[str]) -> dict[str, dict[str, int]]:
+    """The states that are frames of a loop: those of each `<name>_still`."""
+    have = set(names)
+    return {n.removesuffix("_still"): {"frames": drawn.FRAMES, "ms": drawn.MS} for n in sorted(have) if n.endswith("_still")}
 
 
 def digest(row: Row, made: States, packs: Path) -> str:
@@ -111,7 +138,7 @@ def write(out: Path, table: Mapping[str, Row], order: Iterable[str], book: Mappi
     manifest: dict[str, Row] = {}
     for piece in order:
         done[piece] = make(table[piece], book, packs, done)
-        shown = {n: kit.up(trim(i)) for n, i in done[piece].items() if not n.startswith("_")}
+        shown = {n: shown_as(table[piece], i) for n, i in done[piece].items() if not n.startswith("_")}
         folder = out / piece
         folder.mkdir(parents=True, exist_ok=True)
         for old in set(folder.glob("*.png")) - {folder / f"{n}.png" for n in shown}:
@@ -119,12 +146,13 @@ def write(out: Path, table: Mapping[str, Row], order: Iterable[str], book: Mappi
         for name, img in shown.items():
             img.save(folder / f"{name}.png")
         manifest[piece] = {"id": piece, "kind": table[piece]["kind"], "digest": digest(table[piece], done[piece], packs),
+                           "loops": loops(shown),
                            "states": {n: {"file": f"{piece}/{n}.png", "size": list(i.size)} for n, i in shown.items()}}
     return manifest
 
 
 def main() -> int:
-    ask = argparse.ArgumentParser(description="Make the reset's buildings and props.")
+    ask = argparse.ArgumentParser(description="Make the reset's pieces.")
     assets = os.environ.get("ASHFALL_ASSETS")
     ask.add_argument("out", nargs="?", type=Path, default=Path(assets) / "art/pieces" if assets else None)
     ask.add_argument("--only", nargs="+", default=None)

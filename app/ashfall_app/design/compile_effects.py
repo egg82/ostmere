@@ -38,7 +38,7 @@ class EffectCompiler:
                       unit=None if unit is None else str(unit))
 
     def gift(self, source: str, n: int, record: Record, takes: bool = False) -> Effect:
-        """One entry of `gives` or `takes` whose amount is a number. A part of a store is a records.Move."""
+        """One entry of `gives` or `takes` whose amount is a number; any other word than a part's is a problem."""
         store = str(record["what"])
         row = self.targets.rows.get(("gift", store), [{"ids": [store]}])[0]
         return Effect(EffectId(f"{source}/{'takes' if takes else 'gives'}/{n}"), On.STORE, store, Do.TAKE if takes else Do.ADD,

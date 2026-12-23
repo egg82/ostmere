@@ -6,6 +6,7 @@ from typing import Any
 
 from ..engine.core.ids import CardId
 from .compile_effects import EffectCompiler, Parse, cards, reaches_store
+from .effect_fields import add_fields
 from .effects import CardTarget, Effect, On
 from .ids import EffectId
 from .targets import Known, Record, Targets, read_rows
@@ -17,6 +18,8 @@ NAME = re.compile(r"(?:(?P<stretch>[^/]+)/)?(?P<kind>[a-z-]+?)(?:-\d+)?\.jsonl$"
 class EffectSheets:
     effects: dict[EffectId, Effect] = field(default_factory=dict[EffectId, Effect])
     said: int = 0
+    moves: list[str] = field(default_factory=list[str])
+    """The gifts that move a part of a store. They are no effect: records.Move is made of them."""
     problems: list[str] = field(default_factory=list[str])
 
 
@@ -56,7 +59,7 @@ def compile_effects(files: Mapping[str, str], parse: Parse) -> EffectSheets:
         stretches[str(r["id"])] = (*stretches.get(str(r["id"]), ()), stretch)
     maker = EffectCompiler(Targets((r for _, r in sheets.get("targets", [])), known(sheets)), parse, stretches)
     out = EffectSheets()
-    for name, make in _jobs(sheets, maker):
+    for name, make in _jobs(sheets, maker, out.moves):
         try:
             made = make()
         except (ValueError, KeyError, AssertionError) as fault:
@@ -66,6 +69,7 @@ def compile_effects(files: Mapping[str, str], parse: Parse) -> EffectSheets:
             out.said += 1
         else:
             out.effects[made.id] = made
+    out.problems += add_fields(out.effects, sheets, maker.targets, parse)
     out.problems += [*circles(out.effects), *missing_skips(out.effects)]
     return out
 
@@ -73,7 +77,7 @@ def compile_effects(files: Mapping[str, str], parse: Parse) -> EffectSheets:
 type Job = tuple[str, Callable[[], Effect | None]]
 
 
-def _jobs(sheets: Sheets, maker: EffectCompiler) -> Iterator[Job]:
+def _jobs(sheets: Sheets, maker: EffectCompiler, moves: list[str]) -> Iterator[Job]:
     for s, r in sheets.get("rates", []):
         yield f"{s}/{r['id']}", lambda s=s, r=r: maker.rate(s, r)
     for s, r in sheets.get("play", []):
@@ -84,15 +88,17 @@ def _jobs(sheets: Sheets, maker: EffectCompiler) -> Iterator[Job]:
             at = f"{r['id']}/{part.get('id', 'left')}"
             for n, (word, amount, when) in enumerate(_costs(part.get("cost"))):
                 yield f"{at}/cost/{n}", lambda at=at, n=n, w=word, a=amount, c=when: maker.cost(at, n, w, a, c)
-            yield from _gifts(at, part, maker)
+            yield from _gifts(at, part, maker, moves)
     for s, r in sheets.get("beats", []):
-        yield from _gifts(f"{s}/{r['id']}", r, maker)
+        yield from _gifts(f"{s}/{r['id']}", r, maker, moves)
 
 
-def _gifts(at: str, record: Record, maker: EffectCompiler) -> Iterator[Job]:
+def _gifts(at: str, record: Record, maker: EffectCompiler, moves: list[str]) -> Iterator[Job]:
     for key in ("gives", "takes"):
         for n, g in enumerate(_list(record.get(key))):
-            if not isinstance(g["amount"], str) or g["amount"][0].isdigit():
+            if g["amount"] in ("all", "half"):
+                moves.append(f"{at}/{key}/{n}")
+            else:
                 yield f"{at}/{key}/{n}", lambda g=g, n=n, t=key == "takes": maker.gift(at, n, g, t)
 
 
