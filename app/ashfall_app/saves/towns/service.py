@@ -19,7 +19,7 @@ from ...design.catalogue import Catalogue
 from ...game import api, calendar
 from ...game.actions import Action, Refusal
 from ...game.save import Save, SaveFormatError, decode, encode
-from ...game.seen import card_looks
+from ...game.show.seen import card_looks
 from ..wall import game_now, wall_budget
 from .interface import ActionsLimited, Behind, NoTown, Now, Refused, Seen, TownUnavailable
 from .phases import log, phase, who

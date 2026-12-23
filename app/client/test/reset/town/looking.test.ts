@@ -10,7 +10,8 @@ import { page, payload, type Page } from "../page";
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
 const one = (p: Page, sel: string): FakeEl => p.root.querySelector(sel)!;
 const view = payload<Wire["Shown"]>("forty_people").view;
-const figures = view.picture.figures;
+const seen = view.picture!;
+const figures = seen.figures;
 const pair = figures.slice(0, 3);   // 22 art pixels apart, side by side
 
 // who is under a point: two who stand close are both found, one further off isn't
@@ -32,10 +33,10 @@ const scrolled = box as FakeEl & { scrollLeft: number; scrollTop: number };
 const art = one(p, ".looking-art");
 const size = (w: number, h: number): void => { Object.assign(box, { clientWidth: w, clientHeight: h }); };
 size(360, 222);
-const focus = view.picture.focus ?? { x: view.picture.width / 2, y: view.picture.height / 2 };
+const focus = seen.focus ?? { x: seen.width / 2, y: seen.height / 2 };
 const again = async (): Promise<void> => { all(p, ".tab").find((t) => t.dataset["tab"] === "work")!.click(); all(p, ".tab").find((t) => t.dataset["tab"] === "town")!.click(); };
 await again();
-assert.equal(art.style["width"], `${view.picture.width}px`);
+assert.equal(art.style["width"], `${seen.width}px`);
 assert.equal(scrolled.scrollLeft, focus.x - 180);
 assert.equal(scrolled.scrollTop, focus.y - 111);
 // where the player dragged to is kept
@@ -66,7 +67,7 @@ assert.ok(said.includes(figures[0]!.name) && said.includes(figures[1]!.name));
 // missing drawings: a person stands as their initial, a piece and the ground are left out; a toned one is marked
 fakeDocument.body.replaceChildren();
 const picture = new Pictured(fixtureArt);
-const toned = { ...view.picture, figures: [{ ...figures[0]!, toned: true }, figures[1]!] };
+const toned = { ...seen, figures: [{ ...figures[0]!, toned: true }, figures[1]!] };
 picture.draw(toned, null);
 document.body.append(picture.node);
 const node = fakeDocument.body;
