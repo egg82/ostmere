@@ -63,7 +63,7 @@ class Unsettled(ValueError):
     """No start led to levels that fit."""
 
 
-STARTS: tuple[Fraction | None, ...] = (ZERO, Fraction(1, 10**6), None, Fraction(1))
+STARTS: tuple[Fraction, ...] = (ZERO, Fraction(1, 10**6), Fraction(1))
 """Nothing comes first: a ring of cards that each wait for the one before must not find itself running on nothing. More starts, or
 more HALVES, find almost no more answers and make the towns that have none slow."""
 
@@ -74,7 +74,8 @@ def levels(count: int, tried: Tried) -> Levels:
     pieces, so the steps get there or come back to where they have been. Then they go on from half way between the last two, and after
     HALVES of those from the next start, so this ends."""
     for start in STARTS:
-        at, last, been, halves = (start,) * count, (start,) * count, set[Levels](), 0
+        at: Levels = (start,) * count
+        last, been, halves = at, set[Levels](), 0
         while halves <= HALVES:
             if at in been:
                 at, halves = tuple(_between(x, y) for x, y in zip(at, last, strict=True)), halves + 1

@@ -22,7 +22,7 @@ from tests.economy.towns import facts_of, holding
 ANN, BO = PersonId("m0"), PersonId("m1")
 WOOD, WALLS = CrewId("wood"), CrewId("walls")
 HOUR = 3600
-type On = dict[str, dict[str, Fraction | int]]
+type On = dict[PersonId, dict[CardId, Fraction]]
 
 
 def gone(name: str, fact: str) -> Card:
@@ -109,7 +109,7 @@ def test_a_crew_works_alike_on_its_cards_and_a_job_away_has_it_whole() -> None:
     assert on(town(made, under_way=("beams",))) == {"m0": {"cut": Fraction(1, 2), "beams": Fraction(1, 2)}, "m1": {"dig": 1}}
     far = replace(of_crew(job("far"), WOOD), hours_out=(Case(ALWAYS, 9),))
     made = replace(made, cards={**made.cards, far.id: far})
-    assert on(town(made, under_way=("beams", "far")))["m0"] == {"far": 1}
+    assert on(town(made, under_way=("beams", "far")))[ANN] == {"far": 1}
 
 
 def test_somebody_in_two_crews_is_where_they_were_put_or_where_there_is_work() -> None:
@@ -117,7 +117,7 @@ def test_somebody_in_two_crews_is_where_they_were_put_or_where_there_is_work() -
     assert on(town(made)) == {"m0": {"cut": 1}}
     loop = town(made)
     loop.economy = replace(loop.economy, placed={ANN: WALLS})
-    assert on(loop)["m0"] == {"dig": 1}
+    assert on(loop)[ANN] == {"dig": 1}
 
 
 def test_a_crew_card_has_so_many_places_and_the_other_hands_go_on_with_the_mix() -> None:

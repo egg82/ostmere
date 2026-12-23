@@ -20,10 +20,12 @@ from .night import LIT, darkened
 from .plan import plan_of
 from .mixes import latched, marks
 from .people import hands_now, room_now
-from .shares import NONE, Table, Worker
+from .shares import NONE, Held, Table, Use, Worker
 from .state import CardState, Economy, Finished, Trip
 from .stores import (Backing, Town, amount_in, backings_now, cap, how_held, is_out, lasts_now, leaves_now, open_backings, put, uses, wanting)
 
+type Asked = tuple[tuple[Use, ...], tuple[Worker, ...], Mapping[StoreId, Held], Mapping[CardId, Fraction]]
+KEPT = 12
 ROUNDS = 8
 """A count can change a rate and the rate a count. Past this many turns at one instant the last answer stands."""
 
@@ -73,6 +75,8 @@ class Loop:
         self.asks, self.plan = asks, plan_of(catalogue)
         self.live = LiveFacts(self.plan, facts)
         self.economy = economy
+        self.settled: list[tuple[Asked, Table]] = []
+        """The last answers. Most events change nothing that the hands and stores settle by."""
         self.sets: tuple[Sets, ...] = ()
         """Settings that fell, for the story to put before anything else moves."""
 
@@ -106,7 +110,15 @@ class Loop:
         caps = {s: cap(town, s) for s in sorted(stores)}
         held = how_held(town, wants, caps)
         full = frozenset(s for s, how in held.items() if how.full and not how.wanted_by)
-        return Instant(town, table(running, workers, held, room_now(town, workers)), caps, wants, full)
+        return Instant(town, self._table((running, workers, held, room_now(town, workers))), caps, wants, full)
+
+    def _table(self, asked: Asked) -> Table:
+        for known, found in self.settled:
+            if known == asked:
+                return found
+        found = table(*asked)
+        self.settled = [(asked, found), *self.settled[:KEPT - 1]]
+        return found
 
     def run(self, to: int) -> Finished | None:
         while True:
