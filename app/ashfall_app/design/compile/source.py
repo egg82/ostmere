@@ -108,7 +108,7 @@ class Source:
     def _words_outlive(self) -> None:
         """A word goes on while any rate shown as it does."""
         lasting: dict[tuple[str, str], list[Condition]] = {}
-        for at, r in self.rows["rates"]:
+        for at, r in self.rows.get("rates", ()):
             if (at, r["id"]) in self.outlives and "word" in r.get("shown_as", {}):
                 lasting.setdefault((at, f"cause:{r['shown_as']['word']}"), []).append(self.outlives[at, r["id"]])
         self.outlives |= {word: untils[0] if len(untils) == 1 else Join(False, tuple(untils)) for word, untils in lasting.items()}
