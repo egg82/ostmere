@@ -145,8 +145,19 @@ assert.equal(all(p, ".mix-tile").length, 24);
 // with no mix yet the picker says that this is a new one
 const none = payload<Wire["Shown"]>("quiet");
 none.view.mixes = [];
-p = await opened(["quiet"], (server) => { server.open = () => Promise.resolve(none); });
+const foreseen: Wire["Action"][][] = [];
+p = await opened(["quiet"], (server) => {
+  server.open = () => Promise.resolve(none);
+  server.preview = (request) => { foreseen.push(request.trying); return Promise.resolve(after); };
+});
 assert.deepEqual(all(p, ".head-pick")[1]!.querySelectorAll("option").map((o) => o.textContent), ["New mix"]);
+// SC39: what the first mix would do shows before it is saved, as an edit of any other does
+press(button(p, "Add"));
+press(one(p, ".mix-tile"));
+await wait(200);
+assert.deepEqual(foreseen.at(-1)!.map((a) => a.kind), ["save_mix", "run_mix"]);
+assert.ok(foreseen.at(-1)!.every((a) => a.kind !== "save_mix" || a.name), "the server refuses a new mix with no name");
+assert.equal(held(one(p, ".mix-head").querySelector(".main-button")!, "disabled"), false);
 
 // a slow rate is never written as nought, and an edit that changes one never reads as no change
 const slow = payload<Wire["Shown"]>("quiet").view;
