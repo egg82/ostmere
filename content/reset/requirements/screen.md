@@ -134,7 +134,7 @@ Serves: a playtest finding, about streets already finished with. Carried by: `ui
 **SC34.** The map shows only what the sheets have opened, and draws new ground, sheets and lines when they come.
 Serves: `ii-7/screen.jsonl`, `map_sheets`, `iv-7/screen.jsonl`, `scr_map_cold`, `v-6/screen.jsonl`, `map_rim`. Carried by: Town map and world map. Checked by: stills of the map at the end of each act.
 
-**SC35.** A road's page shows where the next raid would go, what it would take, what guards it and what each guard costs.
+**SC35.** A road's page shows where the next raid would go, what it would take, what guards it and what each guard costs. After `o_go_on` it leaves the cost out.
 Serves: `ii-5/screen.jsonl`, `line_page`, `ii-6/screen.jsonl`, `cart_sizes`, `iii-4/screen.jsonl`, `post_quiet_line`. Carried by: Combat (supply), with a new page. Checked by: the page's forecast against the next raid with nothing changed.
 
 **SC36.** The Rim screen has a bar for each place, with what has arrived and what is on the road counted separately, and says which place goes short first. Its words stand on that screen and aren't repeated as notes.
