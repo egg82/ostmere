@@ -225,10 +225,10 @@ Serves: `people.jsonl`. Carried by: Living world. Checked by: a script over rand
 **SC60.** Tapping a person in the picture says who they are, what they're doing and why they can't be sent, and links to their page.
 Serves: `people.jsonl` (`job`); Issue UI. Carried by: `ui/town/personpage.ts`; the tap is new. Checked by: tapping five people on the phone, including two who stand close together.
 
-**SC61.** On the phone the picture shows the part of town where something is happening, and can be dragged to the rest. It never pushes the question or the goal off the first screen.
+**SC61.** On the phone the picture shows the part of town where something is happening, and can be dragged to the rest. That is the newest open question or scene, else the newest finished build, else where the player is drawn. It never pushes the question or the goal off the first screen.
 Serves: `scene.jsonl` (`at`), whose places spread over the whole town; Issue UI ("mostly on a phone"). Carried by: `scene/crop.ts`, `scene/focus.ts`. Checked by: the late save on the phone.
 **SC71.** The town's heading, everywhere it shows, uses the name the story has given the town by then.
-Serves: the beat that names the town; #38. Carried by: Living world. Checked by: the heading before and after that beat.
+Serves: `pages.jsonl` (`name`), which changes at B14; #38. Carried by: Living world. Checked by: the heading before and after that beat.
 
 **SC72.** The town page can group its people, search them and pin some, and stays quick to read with everybody the sheets bring.
 Serves: the cast at the end of the story; #86. Carried by: `ui/town/`. Checked by: finding one person by name in the late save, on the phone.

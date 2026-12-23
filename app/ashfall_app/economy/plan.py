@@ -59,8 +59,6 @@ NOT_THE_TOWNS: Mapping[str, tuple[str, ...]] = {
 }
 """Rates that read as if they were a town store's, and are of something else: a load, a pool or the reserve, whose two stores
 have no cap rule yet, so that nothing fills them. Each with the item whose it is."""
-AS_THEY_LEAVE = frozenset(EffectId(name) for name in ("ii-7/r_strip_meat", "iv-1/r_clerk_bread", "iv-2/r_cold_bread"))
-"""Rates that stand for `as_they_leave` until the sheets have that field."""
 LATER = frozenset(EffectId(name) for table in (OWED_RATES, NOT_THE_TOWNS) for names in table.values() for name in names)
 """None of these acts."""
 
@@ -97,8 +95,8 @@ class Plan:
 
     @cached_property
     def _flows(self) -> tuple[Effect, ...]:
-        """`times` changes others, and is in `scaling`, but for what it leaves of a store once."""
-        return tuple(e for e in self._brought if e.on in AMOUNTS and (e.op in (Do.ADD, Do.TAKE, Do.SET) or leaves_a_part(e))
+        """`times` changes others, and is in `scaling`."""
+        return tuple(e for e in self._brought if e.on in AMOUNTS and e.op in (Do.ADD, Do.TAKE, Do.SET)
                      and town_stores(e) and not isinstance(e.amount, Measured))
 
     @cached_property
@@ -212,15 +210,6 @@ def fires(effect: Effect) -> bool:
     if effect.per is Per.EACH:
         return bool(effect.each) and all(isinstance(t, CardTarget) for t in effect.each)
     return effect.per is Per.USED and bool(effect.each) and all(isinstance(t, StoreTarget) for t in effect.each)
-
-
-def leaves_a_part(effect: Effect) -> bool:
-    """Once, what is in the store is this many times what it was."""
-    return effect.on is On.STORE and effect.op is Do.TIMES and effect.per is Per.ONCE and effect.unit is None
-
-
-def goes_with_them(effect: Effect) -> bool:
-    return effect.as_they_leave or effect.id in AS_THEY_LEAVE
 
 
 def starts(effect: Effect) -> bool:

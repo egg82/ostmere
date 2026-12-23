@@ -15,8 +15,8 @@ CONDITIONS = {"when", "until", "opens", "ends", "fixed", "odds_known", "retired_
 CASES = {"inputs": "inputs", "work_hh": "work_hh", "skill": "skill", "hours_out": "hours", "odds": "odds", "slots": "slots", "share_to": "card",
          "values": "values", "cost": "cost", "grey": "line", "source": "source"}
 """A field that may be a list of cases, and the key its value has in one."""
-DRAWN = {"spot": "spot", "caption": "caption"}
-"""The same on a page's record, where one value stays as it is."""
+DRAWN = {"spot": "spot", "caption": "caption", "instead": "spot", "name": "name", "picture": "picture"}
+"""The same on a page's record, where one value stays as it is, and a card's `spot`."""
 NUMBERS = {"amount", "work_hh", "hours", "odds", "slots", "seq", "stones", "days", "sized_hh", "cart_days", "by_itself", "least",
            "stages", "stage", "order", "upto", "size"}
 NOTES = {

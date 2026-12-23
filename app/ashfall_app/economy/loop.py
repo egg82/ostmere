@@ -175,7 +175,7 @@ def events(at: Instant) -> list[int]:
     marked = [*turns(Seen(at.town, at.table, at.full)), *marks(economy)]
     for store, rate in at.table.rates.items():
         there = amount_in(economy, store)
-        lines = [at.caps[store], *([at.caps[store] - _an_hour(at, store)] if store in economy.parted else []),
+        lines = [at.caps[store] + (there > at.caps[store]), *([at.caps[store] - _an_hour(at, store)] if store in economy.parted else []),
                  *(p.resume_at for p in economy.pauses if p.store == store), *(m for s, m in marked if s == store),
                  *(math.ceil(b.floor * QUANTITY_SCALE) + 1 for b in open_backings(at.town) if b.reserve == store)]
         out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in lines]

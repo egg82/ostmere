@@ -5,6 +5,7 @@ cards of the same plan that nothing holds back, by the plan's own shares, and wh
 they are idle. Then the cards slow again to what the stores feed with the hands they now have, and what that frees stays idle until
 something else in the town changes."""
 from collections.abc import Iterable, Mapping, Set
+from dataclasses import replace
 from fractions import Fraction
 
 from ...design.ids import PersonId
@@ -84,27 +85,29 @@ def table(uses: tuple[Use, ...], workers: tuple[Worker, ...], held: Mapping[Stor
     lines = [Line(u.source, s, sign * n * wants[u.source], sign * n * paces[u.source])
              for u in uses for sign, flows in ((-1, u.takes), (1, u.makes)) for s, n in flows if wants[u.source]]
     on = {card: n for card, n in _by_card(hands).items() if n}
-    return _spare(lines, {u.source: paces[u.source] for u in uses if u.worked}, held, on, _each(working, hands))
+    spared = _spare(lines, {u.source: paces[u.source] for u in uses if u.worked}, {u.source for u in uses if u.spares}, held)
+    return replace(spared, hands=on, each=_each(working, hands))
 
 
-def _spare(lines: list[Line], working: Mapping[Source, Fraction], held: Mapping[StoreId, Held], hands: Mapping[CardId, Fraction],
-           each: Mapping[PersonId, Mapping[CardId, Fraction]]) -> Table:
-    """What a full store can't keep goes to the builds that want it, or is lost, and a reserve gives what an empty one can't."""
+def _spare(lines: list[Line], working: Mapping[Source, Fraction], spares: Set[Source], held: Mapping[StoreId, Held]) -> Table:
+    """What a full store can't keep goes to the builds that want it, or is lost, and a reserve gives what an empty one can't. One that
+    is over its cap keeps nothing of what comes in."""
     piles: dict[tuple[CardId, StoreId], Fraction] = {}
     wasted: dict[Source, Fraction] = {}
     for store, how in held.items():
-        over = total(line.gets for line in lines if line.store == store)
+        stay = spares if how.over else frozenset[Source]()
+        made = total(line.gets for line in lines if line.store == store and line.gets > 0 and line.source not in stay)
+        over = made if how.over else total(line.gets for line in lines if line.store == store)
         if how.full and over > 0 and how.wanted_by:
             for card in how.wanted_by:
                 share = piles[card, store] = over / len(how.wanted_by)
                 lines.append(Line(card, store, -share, -share))
         elif how.full and over > 0:
-            made = total(line.gets for line in lines if line.store == store and line.gets > 0)
             for line in [x for x in lines if x.store == store and x.gets > 0 and x.source in working]:
                 wasted[line.source] = max(wasted.get(line.source, NONE), working[line.source] * over / made)
-            lines = [Line(x.source, store, x.want, x.gets * (1 - over / made)) if x.store == store and x.gets > 0 else x
-                     for x in lines]
+            lines = [Line(x.source, store, x.want, x.gets * (1 - over / made))
+                     if x.store == store and x.gets > 0 and x.source not in stay else x for x in lines]
         elif how.short and over < 0 and how.backing is not None:
             source, reserve = how.backing
             lines += [Line(source, store, -over, -over), Line(source, reserve, over, over)]
-    return Table(tuple(lines), piles, wasted, hands, each)
+    return Table(tuple(lines), piles, wasted)

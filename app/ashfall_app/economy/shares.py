@@ -24,6 +24,8 @@ class Use:
     makes: Amounts = ()
     worked: bool = False
     """A card. Its amounts are for each hand-hour, and how many of those it has comes from the workers."""
+    spares: bool = False
+    """What it makes is what other needs don't ask for, and nothing that comes in."""
 
 
 @dataclass(frozen=True)
@@ -50,6 +52,8 @@ class Held:
     """It lives off what comes in."""
     eases: bool = False
     """What takes something to fill it makes only what is used."""
+    over: bool = False
+    """It holds more than it has room for, as its cap was lowered. Nothing comes in until that is used."""
     wanted_by: tuple[CardId, ...] = ()
     """Open builds that still want some, which a full store's spare goes to (EN35)."""
     backing: tuple[Source, StoreId] | None = None
