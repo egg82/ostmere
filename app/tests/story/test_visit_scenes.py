@@ -17,6 +17,7 @@ from tests.story.small import (
     owe,
     seen,
     sets,
+    sit,
     state,
     with_states,
 )
@@ -105,6 +106,24 @@ def test_311_an_unread_scene_has_happened_only_once() -> None:
     first = look(new(book), book, 1, read=False)
     again = look(first.save, book, 1, read=False)
     assert (names(again), again.save.story.unshown) == ([], first.scenes)
+
+
+def test_13_3_a_card_that_finishes_while_the_player_is_there_brings_its_scene_at_once() -> None:
+    chain = (beat("a", stage=("hut", 1)), beat("b", seen("a"), at_once=True), *FIVE)
+    book = catalogue(chain, (line("hut.r", "hut=well"),), (card("hut", 1, outcomes=(outcome("well"),)),))
+    first = look(new(book), book, 1)
+    built, soon = World({"hut": 1}), first.save.calendar.last_seen + 30
+    got = sit(owe(first.save, "hut", 1, "well", at=soon), book, built)
+    assert (got.began, names(got), [(r.after, r.lines[0].text) for r in got.results]) == (False, ["a", "b"], [("a", "hut.r")])
+    after = sit(got.save, book, built)
+    assert (names(after), after.results) == ([], ())
+
+
+def test_13_3_what_a_return_left_waiting_stays_until_the_next_visit() -> None:
+    book = catalogue((beat("a", stage=("hut", 1)), beat("b", stage=("shed", 1))), cards=(card("hut"), card("shed")))
+    built = World({"hut": 1, "shed": 1})
+    home = look(owe(owe(new(book), "hut", at=90_000), "shed", at=90_000), book, 5, built)
+    assert (names(home), names(sit(home.save, book, built)), names(look(home.save, book, 0, built))) == (["a"], [], ["b"])
 
 
 def test_en16_a_light_scene_waits_for_a_night() -> None:

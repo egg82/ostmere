@@ -32,6 +32,12 @@ def picks(work: Working, after_night: bool, just_back: bool) -> tuple[BeatId, ..
     return tuple(b.id for b in ready if b.id in plays)
 
 
+def brought_since(work: Working, last: int) -> tuple[BeatId, ...]:
+    """The scenes of what finished after `last`, in story order."""
+    done = {OnStage(f.card, f.stage) for f in work.story.owed if f.at > last}
+    return tuple(b.id for b in work.catalogue.beats.values() if not b.at_once and b.lands in done and _can_play(b, work, False))
+
+
 def at_once(work: Working, after_night: bool, played: tuple[BeatId, ...]) -> Beat | None:
     """The first `at_once` scene that can play now and hasn't in this visit (EN17)."""
     return next((b for b in work.catalogue.beats.values() if b.at_once and b.id not in played and _can_play(b, work, after_night)),

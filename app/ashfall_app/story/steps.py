@@ -49,6 +49,9 @@ class Arrival:
     """The economy's RaidState.untold, one line for each (EN68). `game` sends RaidsTold once `more` is False."""
     last: int
     """When the player last looked in, in seconds since the save began. What finished since is what coming home names."""
+    began: bool = True
+    """False: the last visit goes on and a card has finished in it. Its scene plays now, and what waits keeps to the next visit
+    (section 13, 3)."""
 
 
 class _Nothing:
@@ -114,13 +117,16 @@ def arrive(story: Story, catalogue: Catalogue, facts: Facts, arrival: Arrival,
     opened = scenes.at_once(work, arrival.after_night, progress.played)
     if opened is not None:
         return _scene(work, opened, store, Progress((), (*progress.played, opened.id), progress.said))
-    said = talk.talk(work, arrival.raids)
+    said = talk.talk(work, arrival.raids) if arrival.began else ()
     questions.asked(work)
     return replace(_told(work), lines=said)
 
 
 def _opening(work: Working, arrival: Arrival) -> Told:
     """Scenes are picked before anything here is said, so they are those that could play as the visit began."""
+    if not arrival.began:
+        picks = scenes.brought_since(work, arrival.last)
+        return replace(_told(work), results=results.tell(work), more=True, progress=Progress(picks))
     picks = scenes.picks(work, arrival.after_night, arrival.just_back)
     home = returns.coming_home(work, arrival.last) if arrival.long_away else ()
     questions.passed_over(work)

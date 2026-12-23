@@ -113,6 +113,12 @@ def test_en26_equal_absences_take_turns() -> None:
     assert (said(one), said(two), said(look(two.save, book, 3))) == (["first"], ["second"], ["first"])
 
 
+def test_en26_a_version_with_no_words_is_no_opener() -> None:
+    book = catalogue((), (replace(home("mute"), text=""), home("spoken"), home("wait", 3)))
+    one = look(new(book), book, 3)
+    assert (said(one), said(look(one.save, book, 3))) == (["wait"], ["wait"])
+
+
 def test_en26_an_ordinary_visit_between_changes_nothing() -> None:
     book = catalogue((), (home("first"), home("second")))
     one = look(new(book), book, 3)

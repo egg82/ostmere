@@ -134,6 +134,11 @@ def look(save: Save, book: Catalogue, days: int = 0, world: World | None = None,
     return replace(got, save=replace(got.save, story=replace(got.save.story, unshown=()))) if read else got
 
 
+def sit(save: Save, book: Catalogue, world: World) -> LookedIn:
+    """The page, still open, asks again a minute later."""
+    return visit(save, book, save.calendar.last_seen + 60, Asks.READS, world.seam())
+
+
 def owe(save: Save, name: str, stage: int = 1, ended: str | None = None, at: int = 10**9) -> Save:
     finish = Finish(CardId(name), stage, None if ended is None else OutcomeId(ended), at)
     return replace(save, story=replace(save.story, owed=(*save.story.owed, finish)))

@@ -21,7 +21,7 @@ def coming_home(work: Working, last: int) -> tuple[Said, ...]:
     parts = (opener, _part(work, FINISHED) if built else None, _part(work, WAITING))
     lines = tuple(line for line in parts if line is not None)
     said = tuple(Said(line.id, fill(line, work.facts, {}, built), work.now.dawn) for line in lines if line.text)
-    work.change(replace(work.story, last_return=None if opener is None else opener.id))
+    work.change(replace(work.story, last_return=opener.id if opener is not None and opener.text else None))
     for line in lines:
         work.put(line.sets)
     return said

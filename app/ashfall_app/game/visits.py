@@ -18,7 +18,7 @@ from .save import Save
 class LookedIn:
     save: Save
     began: bool
-    """False: this is still the last visit, and nothing was told."""
+    """False: this is still the last visit, and only what a card that finished in it brought is told."""
     away: int = 0
     home: tuple[Said, ...] = ()
     scenes: tuple[Scene, ...] = ()
@@ -30,17 +30,18 @@ def visit(save: Save, catalogue: Catalogue, now: int, asks: Asks, seam: Seam) ->
     last = save.calendar.last_seen
     look = look_in(save.calendar, now, asks)
     save = replace(save, calendar=look.calendar)
-    if not look.began:
+    if not look.began and not save.story.owed:
         return LookedIn(save, False)
     calendar = look.calendar
-    arrival = Arrival(since(calendar), calendar.away >= LONG_AWAY, calendar.just_back, look.after_night, save.economy.raids.untold, last)
+    arrival = Arrival(since(calendar), look.began and calendar.away >= LONG_AWAY, calendar.just_back, look.after_night,
+                      save.economy.raids.untold, last, look.began)
     save = _settled(save, catalogue, seam)
     told, progress = list[Told](), None
     while not told or told[-1].more:
         step, save = _step(save, catalogue, arrival, progress, seam)
         told.append(step)
         progress = step.progress
-    return LookedIn(save, True, calendar.away, told[0].home, tuple(s for t in told for s in t.scenes),
+    return LookedIn(save, look.began, calendar.away, told[0].home, tuple(s for t in told for s in t.scenes),
                     tuple(r for t in told for r in t.results), tuple(line for t in told for line in t.lines))
 
 
