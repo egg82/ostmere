@@ -175,18 +175,15 @@ def test_en22_every_result_comes_after_the_scenes_of_its_cards_last_stage(made: 
 
 
 def test_en26_no_opener_comes_twice_running_in_any_stretch(made: Catalogue) -> None:
-    """The latest stretch that wrote a return speaks, and one of them wrote no words and hushes the others."""
-    turns, order = 0, {s.id: s.order for s in made.stretches}
-    lines = made.lines[Slot.RETURN]
-    speaks = {order[x.stretch]: any(y.text for y in lines if y.stretch == x.stretch) for x in lines}
+    """With only last time's holding there is none (ruling 310). Most stretches have another."""
+    free = tuple(replace(x, hush=ALWAYS) for x in made.lines[Slot.RETURN])
+    book, turns = replace(made, lines={**made.lines, Slot.RETURN: free}), 0
     for stretch in made.stretches:
         save, openers = at(made, stretch.order), list[LineKey | None]()
         for _ in range(3):
-            back = look(save, made, days=14)
+            back = look(save, book, days=14)
             openers.append(back.save.story.last_return)
-            save = look(back.save, made, days=1).save
-        said = [x for x in openers if x is not None]
-        assert not any(a == b for a, b in zip(openers, openers[1:], strict=False) if a is not None), (stretch.id, openers)
-        assert bool(said) == speaks[max(n for n in speaks if n <= stretch.order)], (stretch.id, openers)
-        turns += len(set(said)) > 1
-    assert turns > 10
+            save = look(back.save, book, days=1).save
+        assert openers[0] is not None and openers[0] != openers[1] != openers[2], (stretch.id, openers)
+        turns += openers[1] is not None
+    assert turns > len(made.stretches) / 2
