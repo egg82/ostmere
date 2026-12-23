@@ -123,6 +123,7 @@ class CardView:
     """Who the party board opens with: those the player last sent on it, less whoever can't go now, or else `if_empty`'s."""
     settings: Mapping[StateId, tuple[Value, ...]]
     back_at: int | None
+    """When those who are out come back. None: nobody is out, and a job in the town has nobody out."""
     place: PlaceId
     group: CardGroup | None
     """None: it is on its place's page and not on the work page (SC24)."""
