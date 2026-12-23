@@ -3,7 +3,8 @@ from collections.abc import Iterable
 
 from ...economy.steps import Landing
 from ...game.actions import OrderList
-from ...game.screen import SeasonView, View
+from ...game.screen import View
+from ...game.told import SeasonView
 from ...game.work import REST, Named
 from . import around, days, view, work
 from .answers import BookShown

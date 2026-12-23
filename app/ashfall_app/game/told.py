@@ -185,3 +185,15 @@ class OpenView:
 
     parts: tuple[PagePart, ...]
     skills: tuple[SkillId, ...]
+
+
+@dataclass(frozen=True)
+class SeasonView:
+    """SC45."""
+
+    name: str | None
+    changes: tuple[str, ...]
+    next: str | None
+    """From the sign on."""
+    days_left: int | None
+    """At most. None: nothing is counting, and the card says so."""

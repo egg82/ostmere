@@ -13,7 +13,7 @@ from ..engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .actions import Refusal
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
-from .told import CampView, EndedView, EndView, FeltView, HomeSpoken, HurtView, Link, NoteView, OpenView, PartView, SceneView, Spoken
+from .told import CampView, EndedView, EndView, FeltView, HomeSpoken, HurtView, Link, NoteView, OpenView, PartView, SceneView, SeasonView, Spoken
 from .work import (
     CardChange,
     CardGroup, CardTap,
@@ -214,18 +214,6 @@ class RaidView:
     guards: tuple[StateId, ...]
     guard_rows: tuple[GuardView, ...]
     """Every guard the road can have, those in `guards` being on."""
-
-
-@dataclass(frozen=True)
-class SeasonView:
-    """SC45."""
-
-    name: str | None
-    changes: tuple[str, ...]
-    next: str | None
-    """From the sign on."""
-    days_left: int | None
-    """At most. None: nothing is counting, and the card says so."""
 
 
 @dataclass(frozen=True)
