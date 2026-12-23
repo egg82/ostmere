@@ -2,9 +2,11 @@
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from enum import Enum
-from ...design.conditions import Cases, Facts
+from ...design.catalogue import Catalogue
+from ...design.compile.page import WHERE
+from ...design.conditions import ALWAYS, Case, Cases, Facts
 from ...design.evaluate import first
-from ...design.ids import PersonId
+from ...design.ids import PersonId, StateId
 from ...design.records import Company, Screen
 from ...design.sides import TOWN, parts, point, told
 from ..drawn import FigureView
@@ -99,16 +101,23 @@ def stands(person: PersonId, records: Sequence[Screen], side: str, facts: Facts,
     return None if state is None else Stand(spot, piece, state, beside, at_work)
 
 
-def away(roster: dict[PersonId, Cases[bool]], person: PersonId, picture: object, facts: Facts) -> bool:
-    """Somebody away isn't in a picture of the town."""
-    return picture in TOWN and not first(roster[person], facts.holds)
+def whereabouts(catalogue: Catalogue) -> dict[PersonId, Cases[bool]]:
+    """Whom the drawing takes to be in town, which isn't whom the roster counts: what a person's own state says, and with no
+    such state they are wherever their records put them."""
+    return {person: cases if StateId(WHERE.get(person, f"{person}_is")) in catalogue.states else (Case(ALWAYS, True),)
+            for person, cases in catalogue.people.items()}
 
 
-def standing(roster: dict[PersonId, Cases[bool]], facts: Facts, side: str, people: Sequence[Screen],
+def away(here: dict[PersonId, Cases[bool]], person: PersonId, picture: object, facts: Facts) -> bool:
+    """Somebody away isn't in a picture of the town. `here` is `whereabouts`."""
+    return picture in TOWN and not first(here[person], facts.holds)
+
+
+def standing(here: dict[PersonId, Cases[bool]], facts: Facts, side: str, people: Sequence[Screen],
              spots: Sequence[Screen], poses: Sequence[Screen], work: Mapping[PersonId, str]) -> dict[PersonId, Stand | Lost]:
     """Everybody whose record puts them somewhere, in the roster's order. Whether somebody who follows is away is asked once the
     picture they follow into is known."""
-    theirs: dict[PersonId, list[Screen]] = {person: [] for person in roster}
+    theirs: dict[PersonId, list[Screen]] = {person: [] for person in here}
     for record in people:
         theirs[PersonId(record.id)].append(record)
     places = {spot.id: spot for spot in spots}
@@ -117,7 +126,7 @@ def standing(roster: dict[PersonId, Cases[bool]], facts: Facts, side: str, peopl
     for person, records in theirs.items():
         got = stands(person, records, side, facts, places, states, work.get(person))
         if got is None or (isinstance(got, Stand) and not got.beside
-                           and away(roster, person, places[got.spot].fields["picture"], facts)):
+                           and away(here, person, places[got.spot].fields["picture"], facts)):
             continue
         out[person] = got
     return out

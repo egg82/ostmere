@@ -39,18 +39,17 @@ IS = '\n{"id": "somebody_is", "kind": "choice", "values": ["town", "road"], "abo
 
 
 @pytest.mark.parametrize(("spot", "there"), [("ruin", True), ("hall_bench_back", True), ("clay_bank", True), ("slope_near", True),
-                                              ("flats_bank", True), ("post_fire", True), ("follows", True), ("work", True)])
-def test_with_no_state_one_record_that_holds_counts_them_in(spot: str, there: bool) -> None:
-    """Ruling 397."""
+                                              ("flats_bank", False), ("post_fire", False), ("follows", False)])
+def test_with_no_state_the_spot_decides(spot: str, there: bool) -> None:
     assert in_town(record('{"pose": "", "spot": "%s"}' % spot), "", {}) is there
-
-
-def test_with_no_state_and_no_record_that_holds_they_are_not_in() -> None:
-    row = record('{"pose": "", "spot": "ruin"}').replace('"always"', '"somebody_is=road"')
-    assert not in_town(row, "", {})
-    assert in_town(row, "", {"somebody_is": "road"}) is True
 
 
 def test_a_state_decides_over_the_spot() -> None:
     assert in_town(record('{"pose": "", "spot": "ruin"}'), IS, {"somebody_is": "town"}) is True
     assert not in_town(record('{"pose": "", "spot": "ruin"}'), IS, {"somebody_is": "road"})
+
+
+def test_the_later_spot_of_a_list_is_read_when_the_first_does_not_hold() -> None:
+    spots = '[{"when": "somebody_is=road", "spot": "ruin"}, {"when": "always", "spot": "post_fire"}]'
+    assert in_town(record('{"pose": "", "spot": %s}' % spots), "", {"somebody_is": "road"}) is True
+    assert in_town(record('{"pose": "", "spot": %s}' % spots), "", {}) is False

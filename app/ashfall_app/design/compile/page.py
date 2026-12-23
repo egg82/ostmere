@@ -1,15 +1,17 @@
 """The records the page alone reads, and the roster."""
 from collections import Counter
+from collections.abc import Sequence
 from functools import cached_property
 from typing import Any
 
 from ...engine.core.ids import CardId
-from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Fact, Op
+from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Fact, Join, Op
 from ..effects import CardTarget, PersonTarget
 from ..ids import PersonId, StretchId
 from ..records import Company, PieceTarget, Screen
+from ..sides import NOBODY, TOWN, told
 from .census import DROPPED
-from .source import Json, Source, is_list, is_record
+from .source import Json, Source, both, is_list, is_record
 
 KEYS = {"people": "person", "pages": "place", "pictures": "picture", "handover": "name", "sum-names": "name", "poses": "person"}
 KINDS = ("scene", "people", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names", "poses")
@@ -20,6 +22,22 @@ STANDS = {"people": ("day.with", "day.idle", "night.with", "night.idle"), "scene
 """Fields that Screen has a typed field for."""
 WHERE = {"isabella": "pair_at"}
 """Whoever's place is kept by a state that isn't `<person>_is`."""
+
+
+def expanded(records: Sequence[Screen], at: int, side: str, field: str) -> Cases[str | None]:
+    """One side of the record at `at` as cases, `before` written out. It grows fast down a long run of `before`, so it is only
+    for the few whom no state places; the game walks down instead (game/town/figures.py)."""
+    below, own = told(records[at], side, field)
+    if below is None:
+        return own
+    down = (Case(both(records[j].when, c.when), c.value)
+            for j in range(at + 1, len(records)) for c in expanded(records, j, below, field))
+    return (*down, NOBODY)
+
+
+def _parts(when: Condition) -> tuple[Condition, ...]:
+    """Its conjuncts, so that "the stretch has opened" stays one of a case's own."""
+    return when.parts if isinstance(when, Join) and when.every else (when,)
 
 
 class Pages:
@@ -91,8 +109,10 @@ class Pages:
         return tuple(self.screen("people", at, r) for at, r in rows)
 
     def roster(self) -> dict[PersonId, Cases[bool]]:
-        """Whether each is in town: what a state that places them says, else whether any record of theirs holds."""
+        """Whether each is in town: what a state that places them says, else whether the first record that holds has them
+        by day at a spot in one of the town's pictures."""
         states = {r["id"] for _, r in self.src.rows["states"]}
+        drawn = {r["id"]: r["picture"] in TOWN for _, r in self.src.rows["spots"]}
         theirs: dict[PersonId, list[Screen]] = {PersonId(r["person"]): [] for _, r in self.src.rows["people"]}
         for record in self.people:
             theirs[PersonId(record.id)].append(record)
@@ -102,5 +122,6 @@ class Pages:
             if state in states:
                 out[person] = (Case(self.src.opened(records[-1].stretch, Atom(Fact.STATE, state, Op.IS, "town")), True),)
                 continue
-            out[person] = tuple(Case(record.when, True) for record in records)
+            out[person] = tuple(Case(both(*_parts(record.when), c.when), c.value is not None and drawn[c.value])
+                                for at, record in enumerate(records) for c in expanded(records, at, "day", "spot"))
         return out

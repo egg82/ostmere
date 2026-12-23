@@ -1,5 +1,10 @@
 """Rulings 396 to 398: each person is at their own work, the rest of a full spot stand next to it, and nobody with no `_is` state is lost."""
+import pytest
+
 from ashfall_app.design.compile.source import Json
+from ashfall_app.design.evaluate import first
+from ashfall_app.design.ids import PersonId
+from ashfall_app.game.drawn import Light
 from ashfall_app.game.town.figures import seated, standing
 from tests.town.sheets import facts, person, side, spot, town, where
 
@@ -47,3 +52,16 @@ def test_one_with_no_state_who_follows_is_where_the_one_they_follow_is() -> None
 def test_one_idle_has_no_place_at_a_full_spot() -> None:
     made = town([person(n, side("work", idle="wall")) for n in ("ann", "bob", "cat")], SPOTS)
     assert where(made) == {"ann": (300, 300), "bob": (330, 300)}
+
+
+def test_with_no_state_they_are_drawn_where_a_record_puts_them_though_the_roster_does_not_count_them() -> None:
+    made = town([person("ann", None, night=side("fire"))], SPOTS)
+    assert not first(made.people[PersonId("ann")], facts(made).holds)
+    assert where(made, light=Light.NIGHT) == {"ann": (100, 100)}
+
+
+@pytest.mark.parametrize(("name", "state"), [("ann", "ann_is"), ("isabella", "pair_at")])
+def test_one_whose_own_state_says_away_is_not_drawn_in_the_town(name: str, state: str) -> None:
+    made = town([person(name, side("fire"))], SPOTS, states=[state])
+    assert where(made, **{f"state__{state}": "road"}) == {}
+    assert where(made, **{f"state__{state}": "town"}) == {name: (100, 100)}

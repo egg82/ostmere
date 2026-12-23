@@ -10,7 +10,8 @@ from ashfall_app.design.compile.source import Json, Source
 from ashfall_app.design.conditions import ALWAYS, Case, Fact, Name, Value
 from ashfall_app.design.effect_sheets import by_kind, known
 from ashfall_app.design.facts import KeptFacts
-from ashfall_app.design.ids import PersonId, PlaceId
+from ashfall_app.design.ids import PersonId, PlaceId, StateId
+from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.design.targets import Targets
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.drawn import Light, Picture
@@ -67,7 +68,8 @@ def town(people: Rows = [], spots: list[Json] = [], scene: Rows = [], pages: lis
     screens, roster = book.all(), book.roster()
     assert not source.problems, source.problems
     cards = {CardId(n): replace(card(n), spot=(Case(ALWAYS, at),) if at else ()) for n, at in jobs.items()}
-    return replace(small(), screens=screens, people=roster, cards=cards)
+    kept = {StateId(s): StateDef(StateId(s), StateKind.CHOICE, (), None, None) for s in states}
+    return replace(small(), screens=screens, people=roster, cards=cards, states=small().states | kept)
 
 
 def facts(made: Catalogue, **state: Value) -> KeptFacts:

@@ -7,7 +7,7 @@ from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.ids import PersonId
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.town import work_spot
-from ashfall_app.game.town.figures import Lost, Stand, seated, standing
+from ashfall_app.game.town.figures import Lost, Stand, seated, standing, whereabouts
 
 type Fault = tuple[str, str, str]
 """Why (`full`, or a `Lost`'s name), the person, and the spot where the spot is full."""
@@ -15,7 +15,7 @@ type Fault = tuple[str, str, str]
 
 class Town:
     def __init__(self, made: Catalogue) -> None:
-        self.made, self.roster = made, dict(made.people)
+        self.made, self.here = made, whereabouts(made)
         of = {kind: [s for s in made.screens if s.kind == kind] for kind in ("people", "spots", "poses")}
         self.people, self.spots, self.poses = of["people"], of["spots"], of["poses"]
         self.pictures = sorted({str(s.fields["picture"]) for s in self.spots if s.fields["picture"] is not None})
@@ -44,8 +44,8 @@ class Town:
         return out
 
     def _standing(self, facts: KeptFacts, side: str, work: str | None) -> dict[PersonId, Stand | Lost]:
-        each = {} if work is None else dict.fromkeys(self.roster, work)
-        return standing(self.roster, facts, side, self.people, self.spots, self.poses, each)
+        each = {} if work is None else dict.fromkeys(self.here, work)
+        return standing(self.here, facts, side, self.people, self.spots, self.poses, each)
 
     def _of(self, everyone: dict[PersonId, Stand | Lost]) -> set[Fault]:
         lost = {(got.name, str(person), "") for person, got in everyone.items() if isinstance(got, Lost)}

@@ -1,10 +1,13 @@
 """SC58, SC59 and ruling 6: who stands where."""
 import pytest
 
+from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.source import Json
+from ashfall_app.design.conditions import Value
+from ashfall_app.design.evaluate import first
 from ashfall_app.design.ids import PersonId
 from ashfall_app.game.drawn import FigureView, Light
-from tests.town.sheets import Rows, look, person, side, spot, town, where
+from tests.town.sheets import Rows, facts, look, person, side, spot, town, where
 
 SPOTS = [spot("fire", 1, (100, 100), None), spot("bed", 2, (200, 200)), spot("wall", 4, (300, 300)),
          spot("gate", 2, (50, 50), where="post"), spot("follows", 0, row=None) | {"picture": None, "at": None}]
@@ -147,8 +150,12 @@ def test_with_nothing_below_or_no_such_side_they_are_not_drawn(below: Rows) -> N
     assert where(made, light=Light.NIGHT) == {}
 
 
-def test_a_borrowed_spot_is_read_from_the_record_below_that_holds() -> None:
+def test_the_roster_places_somebody_with_no_state_by_the_borrowed_spot() -> None:
     made = town([person("ann", borrows({"spot": "day"}, "stands"), at="i-2"),
                  person("ann", side("wall"), when="seen:x"), person("ann", side("gate"))], SPOTS)
-    assert where(made) == {}
     assert where(made, seen__x=True) == {"ann": (300, 300)}
+    assert not _in_town(made) and _in_town(made, seen__x=True)
+
+
+def _in_town(made: Catalogue, **state: Value) -> bool:
+    return bool(first(made.people[ANN], facts(made, **state).holds))

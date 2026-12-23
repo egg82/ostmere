@@ -33,7 +33,8 @@ class Placed:
     """The things that show, by record id."""
     people: Mapping[PersonId, Stand]
     """Those who follow, and those at work whose spot is full."""
-    roster: dict[PersonId, Cases[bool]]
+    here: dict[PersonId, Cases[bool]]
+    """`figures.whereabouts`."""
     seats: Mapping[PersonId, Point]
     """Those who have one."""
     work: str | None
@@ -45,7 +46,7 @@ class Placed:
         if person in self.seats:
             return self.seats[person]
         got = self.people.get(person)
-        if got is None or away(self.roster, person, self.picture, self.facts):
+        if got is None or away(self.here, person, self.picture, self.facts):
             return None
         beside = got.beside
         return self._once(PersonTarget(person), lambda: self.at.get(got.spot) if beside is None else self._of(beside, True))
