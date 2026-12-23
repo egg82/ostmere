@@ -191,16 +191,22 @@
 {"record": "ii-2/fog_boar", "day": "shapes", "night": "shapes", "fit": "best", "wants": null}
 {"record": "ii-2/ash_cloak", "day": "bundle", "night": "bundle", "fit": "near", "wants": "a cloak tied by its corners with grey ash in it"}
 {"record": "ii-2/torn_coat", "day": "folded", "night": "folded", "fit": "near", "wants": "the other things that may lie there"}
+{"record": "ii-3/supper_bowl", "piece": "wooden_bowls", "day": null, "night": "full", "fit": "near", "wants": "steam off the bowl"}
+{"record": "ii-3/hurt_bed", "piece": "pole_cot", "day": "pelt", "night": "pelt", "fit": "near", "wants": "a stool beside it, and a lamp by night"}
 {"record": "ii-3/day_pole_yard", "day": "pole", "night": "pole", "fit": "best", "wants": null}
+{"record": "ii-3/day_pole_post", "piece": "notched_pole", "day": "pole", "night": "pole", "fit": "best", "wants": null}
 {"record": "ii-3/roof_ladder", "day": "ladder", "night": "ladder", "fit": "best", "wants": null}
 {"record": "ii-3/thatch_lift", "day": "left", "night": "left", "fit": "best", "wants": null}
 {"record": "ii-3/caps_fire", "day": null, "night": null, "fit": "none", "wants": "a burning heap of pale caps, and its ash"}
 {"record": "ii-3/seed_sack", "day": "full", "night": "full", "fit": "near", "wants": "the half sack tied with red cord, and at which point it shows"}
+{"record": "ii-3/new_rows", "piece": "turned_beds", "foot": null, "day": [{"when": "stage:beds_all>=4 | stage:beds_six>=3 | stage:beds_half>=2 | stage:beds_two>=1", "state": "stage_2"}, {"when": "stage:beds_all>=1 | stage:beds_six>=1 | stage:beds_half>=1", "state": "stage_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:beds_all>=4 | stage:beds_six>=3 | stage:beds_half>=2 | stage:beds_two>=1", "state": "stage_2"}, {"when": "stage:beds_all>=1 | stage:beds_six>=1 | stage:beds_half>=1", "state": "stage_1"}, {"when": "always", "state": null}], "fit": "near", "wants": "green from the fourth day, and steam off the rows"}
+{"record": "ii-3/far_rack_strips", "piece": "meat_strips", "day": "line", "night": "line", "fit": "best", "wants": null}
 {"record": "ii-3/stave_fire", "day": "stave", "night": "stave", "fit": "near", "wants": "the stave charred by day and burning at night"}
 {"record": "ii-3/cooper_tools", "day": "tools", "night": null, "fit": "best", "wants": null}
 {"record": "ii-3/job_list", "day": "chalked", "night": null, "fit": "near", "wants": "a list with names and blanks"}
 {"record": "ii-3/walls_post", "day": [{"when": "stage:post_walls>=4", "state": "wall_3"}, {"when": "stage:post_walls>=2", "state": "wall_2"}, {"when": "always", "state": "wall_1"}], "night": [{"when": "stage:post_walls>=4", "state": "wall_3"}, {"when": "stage:post_walls>=2", "state": "wall_2"}, {"when": "always", "state": "wall_1"}], "fit": "near", "wants": "the fire behind at night"}
 {"record": "ii-3/bier_fire", "day": "burnt", "night": "laid", "fit": "near", "wants": "a bed of ash by day and the long fire burning at night"}
+{"record": "ii-3/tally_board_names", "piece": "tally_boards", "day": "tally", "night": "tally", "fit": "near", "wants": "wider, with planks either side, names cut and a gap one name wide"}
 {"record": "ii-3/steam_hill", "day": "hill", "night": null, "fit": "best", "wants": null}
 {"record": "ii-3/near_stand", "day": "trees", "night": "trees", "fit": "near", "wants": "the six long poles beside the stumps, and at which point the trees are felled"}
 {"record": "ii-3/larger_hut", "day": "larger", "night": "larger", "fit": "near", "wants": "the hut dark at night"}
