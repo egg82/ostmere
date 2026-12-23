@@ -38,6 +38,7 @@ OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling
              "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
              "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no",
              "heading/finished", "heading/still_waiting", "heading/lost",
+             "heading/book", "new_pages", "new_page", "all_read", "first_new", "journal_empty", "people_empty", "happened_empty",
              "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open",
              "rate_none", "not_counted", "catching_up", "sound_on", "sound_off",
              )
@@ -337,7 +338,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "home/hard": lambda: view(**{**thirty_and_asks(), "home": talk.home_hard(), "scene": home_after_60_days().view.scene}),
     "catching/half": lambda: catching_up(8),
     "book/visit": lambda: view(**books.visit(), questions=questions().view.questions), "book/visit_words": lambda: books.shown(books.few()),
-    "book/read": lambda: view(book=books.marks(books.few()), screens=[a.Screen(screen=ScreenKind.BOOK, new=False)]),
+    "book/read": lambda: view(book=books.all_read(), screens=[a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)]),
     "book/full": lambda: view(**books.full_view(), people=people(40), questions=questions().view.questions),
     "book/full_words": lambda: books.shown(books.full()),
     "head/hard": lambda: view(**head.hard()), "head/last_day": lambda: view(**head.last_day()),

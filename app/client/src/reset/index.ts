@@ -21,6 +21,7 @@ import "./css/mixes.css";
 import "./css/places.css";
 import "./css/talk.css";
 import "./css/sound.css";
+import "./css/book.css";
 import { initTelemetry } from "../telemetry";
 import { walkOffStale } from "../ui/back";
 import { Actions } from "./shell/actions";

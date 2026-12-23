@@ -34,6 +34,12 @@ def marks(book: Pages) -> w.BookMarks:
     return w.BookMarks(revision=revision(chapters), new_page_ids=[g.page for c in chapters for g in c.pages if g.page in book.new])
 
 
+def all_read() -> w.BookMarks:
+    book = few()
+    book.new.clear()
+    return marks(book)
+
+
 def shown(book: Pages) -> r.BookShown:
     chapters = book.chapters()
     return r.BookShown(kind="book", revision=revision(chapters), chapters=chapters)
