@@ -9,7 +9,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.saying.sums import READ, NoNumber, comes_to
 from ashfall_app.design.sum_language import Num, Ref, nodes
-from ashfall_app.economy.numbers import HEADS, KINDS
+from ashfall_app.economy.saying.numbers import HEADS, KINDS
 from ashfall_app.game.api import new_save
 from ashfall_app.game.blanks import GAME, OWED, numbers, owed
 from ashfall_app.game.joint import facts_of

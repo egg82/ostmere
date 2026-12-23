@@ -4,25 +4,25 @@ from collections.abc import Callable, Mapping
 from fractions import Fraction
 from functools import cached_property
 
-from ..design.cards import ByParty, Card, Standing
-from ..design.catalogue import Catalogue
-from ..design.conditions import Facts
-from ..design.effects import Effect, StoreTarget
-from ..design.evaluate import first
-from ..design.ids import PLAYER, EffectId
-from ..design.saying.sums import Answer, NoNumber
-from ..design.sum_index import item_key
-from ..design.sum_language import Ref
-from ..engine.core.ids import AnswerId, CardId, OfferId, StoreId
-from ..engine.core.units import QUANTITY_SCALE
-from .cardlife.parties import hours_of, with_rates
-from .cards import base
-from .changes import price as price_of
-from .hands.gives import an_hour
-from .loop import Instant, Loop
-from .stages import OWN_DAYS, own_days, price
-from .state import Economy
-from .stores import acts_now, amount_in, cap, mouths
+from ...design.cards import ByParty, Card, Standing
+from ...design.catalogue import Catalogue
+from ...design.conditions import Facts
+from ...design.effects import Effect, StoreTarget
+from ...design.evaluate import first
+from ...design.ids import PLAYER, EffectId
+from ...design.saying.sums import Answer, NoNumber
+from ...design.sum_index import item_key
+from ...design.sum_language import Ref
+from ...engine.core.ids import AnswerId, CardId, OfferId, StoreId
+from ...engine.core.units import QUANTITY_SCALE
+from ..cardlife.parties import hours_of, with_rates
+from ..cards import base
+from ..changes import price as price_of
+from ..hands.gives import an_hour
+from ..loop import Instant, Loop
+from ..stages import OWN_DAYS, own_days, price
+from ..state import Economy
+from ..stores import acts_now, amount_in, cap, mouths
 
 HOUR, DAY = 3600, 24
 

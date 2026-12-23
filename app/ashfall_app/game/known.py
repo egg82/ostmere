@@ -13,7 +13,7 @@ from ..design.scenes.moves import Held
 from ..design.sum_language import Ref
 from ..economy import steps as economy_steps
 from ..economy.cardlife.parties import busy_with
-from ..economy.numbers import TownNumbers
+from ..economy.saying.numbers import TownNumbers
 from ..economy.state import CardState, Economy
 from ..economy.steps import Change, Dawn, Step
 from ..economy.stores import Town
