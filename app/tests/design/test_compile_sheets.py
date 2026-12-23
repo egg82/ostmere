@@ -199,3 +199,15 @@ def test_a_gift_can_be_multiplied_by_a_count_and_by_nothing_else() -> None:
             src.moves({"gives": [gift | wrong]})
     beat = next(r for _, r in rows["beats"])
     assert not list(census({"beats": [("", beat | {"gives": [gift | {"each": count}], "takes": [gift | {"each": count}]})]}))
+
+
+def test_a_scene_can_land_at_its_instant_but_not_repeat_or_chain() -> None:
+    found = {p: "" if "/lines" in p else text for p, text in files().items()}
+    path = next(p for p in sorted(found) if p.endswith("/beats.jsonl"))
+    *first, rest = found[path].split("\n", 3)
+    records = [{k: v for k, v in json.loads(row).items() if k not in ("at_once", "repeats")} | {"lands": "now"} for row in first]
+    fields: tuple[dict[str, bool], ...] = ({}, {"at_once": True}, {"repeats": True})
+    made, problems = compile_found(found | {path: "\n".join([*(json.dumps(r | f) for r, f in zip(records, fields, strict=True)), rest])})
+    ids = [str(r["id"]) for r in records]
+    assert [b.id for b in made.lands_now] == ids
+    assert [any(name in p and "lands now" in p for p in problems) for name in ids] == [False, True, True]

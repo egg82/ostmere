@@ -7,7 +7,7 @@ from ..design.cards import Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name
 from ..design.ids import BeatId, PlaceId
-from ..design.records import Beat
+from ..design.records import Beat, OnInstant
 from ..design.saying.sums import Numbers, no_numbers
 from ..design.scenes.landing import last_stage
 from ..design.scenes.moves import Held
@@ -109,11 +109,14 @@ def turn(story: Story, catalogue: Catalogue, facts: Facts, now: Since, visited: 
 def arrive(story: Story, catalogue: Catalogue, facts: Facts, arrival: Arrival,
            progress: Progress | None, store: Callable[[StoreId], Held], numbers: Numbers = no_numbers) -> Told:
     """A visit's next step, None being its first: coming home with what was left and what is told without a scene, then a scene
-    a step, `at_once` scenes last, then talk and new questions. A picked scene whose `when` has ended by its turn goes on waiting,
+    a step, those that have landed first and `at_once` ones last, then talk and new questions. A picked scene whose `when` has ended by its turn goes on waiting,
     and nothing takes its place (ruling 319). `store` is the stores as they are now."""
     work = Working(story, catalogue, facts, arrival.now, numbers)
     if progress is None:
         return _opening(work, arrival)
+    if (landed := scenes.telling(work)) is not None:
+        scenes.tell(work, landed)
+        return replace(_told(work), scenes=(landed,), more=True, progress=replace(progress, played=(*progress.played, landed.beat)))
     for n, name in enumerate(progress.picks):
         beat = catalogue.beats[name]
         if name not in work.story.dropped and work.facts.holds(beat.when) and not scenes.kept_away(beat, work):
@@ -144,11 +147,23 @@ def _scene(work: Working, beat: Beat, store: Callable[[StoreId], Held], progress
     return replace(_told(played.work), scenes=(played.scene,), asks=played.asks, results=told, more=True, progress=progress)
 
 
+def landing(story: Story, catalogue: Catalogue, facts: Facts, now: Since) -> tuple[Beat, ...]:
+    """The scenes to `land` at this instant, each in turn. What they do may bring more, for the next call."""
+    return scenes.landing(Working(story, catalogue, facts, now))
+
+
+def land(story: Story, catalogue: Catalogue, facts: Facts, beat: Beat, now: Since, store: Callable[[StoreId], Held],
+         numbers: Numbers) -> Told:
+    """The scene plays with nobody there: it is kept in `Story.landed` until a visit tells it (ruling 460)."""
+    played = scenes.play(Working(story, catalogue, facts, now, numbers), beat, store)
+    return replace(_told(played.work), scenes=(played.scene,), asks=played.asks)
+
+
 def piled(told: Told, into: Mapping[StoreId, int]) -> Told:
     """The scene of this step, with the part of its gifts that the economy put into the open builds' piles."""
     scene = replace(told.scenes[0], piled=into)
-    unshown = tuple(scene if s is told.scenes[0] else s for s in told.story.unshown)
-    return replace(told, scenes=(scene,), story=replace(told.story, unshown=unshown))
+    unshown, landed = (tuple(scene if s is told.scenes[0] else s for s in kept) for kept in (told.story.unshown, told.story.landed))
+    return replace(told, scenes=(scene,), story=replace(told.story, unshown=unshown, landed=landed))
 
 
 def _told(work: Working) -> Told:
@@ -165,12 +180,13 @@ def answer(story: Story, catalogue: Catalogue, facts: Facts, question: OfferId, 
 
 def shown(story: Story, catalogue: Catalogue, facts: Facts, beat: BeatId, now: Since) -> Told:
     """The scene's last line has been on screen: it leaves `unshown`, and `seen` is stamped again with this day
-    (SC7). Its sets and its asks went when the visit picked it."""
+    (SC7), but for one that landed at its instant (ruling 460). Its sets and its asks went when it was picked."""
     work = Working(story, catalogue, facts, now)
     scene = next((s for s in story.unshown if s.beat == beat), None)
     if scene is not None:
         work.change(replace(story, unshown=tuple(s for s in story.unshown if s is not scene)))
-        work.play(beat, scene.first)
+        known = catalogue.beats.get(beat)
+        work.play(beat, scene.first and not (known is not None and isinstance(known.lands, OnInstant)))
     return _told(work)
 
 

@@ -3,6 +3,7 @@ from dataclasses import replace
 
 from ...design.catalogue import Catalogue
 from ...economy.state import Economy
+from ...economy.stores import cap
 from ...engine.core.segments import Segment
 from ...story.questions import held_back
 from ...story.reading import Working
@@ -18,14 +19,14 @@ def unread(save: Save) -> bool:
 
 def kept_back(save: Save, said: Said) -> bool:
     """A journal line or a note as new as a scene nobody has read may have come with it, and that scene can be from a day before today."""
-    return any(line.dawn <= said.dawn for scene in save.story.unshown for line in scene.lines)
+    return any(line.dawn <= said.dawn for scene in save.story.unread for line in scene.lines)
 
 
 def before(save: Save, catalogue: Catalogue, seam: Seam) -> tuple[Save, Working]:
-    if not unread(save):
+    if not save.story.unread:
         return save, working(save, catalogue, seam)
     story = _story(save.story)
-    was = replace(save, story=story, economy=_economy(save))
+    was = replace(save, story=story, economy=_economy(save, catalogue, seam))
     now, then = facts_of(save, catalogue, seam), working(was, catalogue, seam)
     opened = {s.id for s in catalogue.stretches if s.id in story.opened and now.holds(s.opens) and not then.facts.holds(s.opens)}
     if opened:
@@ -37,7 +38,7 @@ def before(save: Save, catalogue: Catalogue, seam: Seam) -> tuple[Save, Working]
 def _story(story: Story) -> Story:
     """Latest first, so a state that several set ends as it was before the earliest."""
     states, seen = dict(story.states), dict(story.seen)
-    for scene in reversed(story.unshown):
+    for scene in reversed(story.unread):
         states.update(scene.was)
         for name in scene.unset:
             states.pop(name, None)
@@ -47,12 +48,18 @@ def _story(story: Story) -> Story:
     return replace(story, states=states, seen=seen, asked=asked)
 
 
-def _economy(save: Save) -> Economy:
-    """Less what the scenes gave, but for what went into the builds' piles."""
+def _economy(save: Save, catalogue: Catalogue, seam: Seam) -> Economy:
+    """Less what the scenes gave, but for what went into the builds' piles. A store that has filled again since a scene took from it
+    was no fuller than its cap."""
     stores = dict(save.economy.stores)
-    for scene in save.story.unshown:
+    for scene in save.story.unread:
         for store, by in scene.moved.items():
             if store in stores:
                 kept = stores[store].start_value - (by - scene.piled.get(store, 0))
                 stores[store] = Segment(save.economy.time, max(0, kept), 0)
+    if over := [s for s, there in stores.items() if there.start_value > save.economy.stores[s].start_value]:
+        town = seam.town(save.economy, catalogue, facts_of(save, catalogue, seam))
+        for store in over:
+            most = max(cap(town, store), save.economy.stores[store].start_value)
+            stores[store] = replace(stores[store], start_value=min(stores[store].start_value, most))
     return replace(save.economy, stores=stores)

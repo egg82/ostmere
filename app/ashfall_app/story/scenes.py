@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 from ..design.conditions import Fact
 from ..design.effects import Effect
 from ..design.ids import PLAYER, BeatId, PersonId, StateId
-from ..design.records import Beat, Line, Move, OnStage
+from ..design.records import Beat, Line, Move, OnInstant, OnStage
 from ..design.scenes.landing import works_past
 from ..design.scenes.moves import Held, come_to
 from ..engine.core.ids import CardId, StoreId
@@ -45,11 +45,35 @@ def at_once(work: Working, after_night: bool, played: tuple[BeatId, ...]) -> Bea
                 None)
 
 
-def kept_away(beat: Beat, work: Working) -> bool:
-    """The town is hushed (EN12), or somebody the scene can't do without is out on a job (EN19)."""
+def landing(work: Working) -> tuple[Beat, ...]:
+    """What lands at this instant, in story order. All of it does, whatever the first of them changes (ruling 460)."""
+    return tuple(b for b in work.catalogue.lands_now if b.id not in work.story.seen and work.facts.holds(b.when))
+
+
+def telling(work: Working) -> Scene | None:
+    """The earliest scene that has landed, isn't told and isn't kept away. Its `when` isn't read again."""
+    return next((s for s in work.story.landed if not _untellable(s, work)), None)
+
+
+def tell(work: Working, scene: Scene) -> None:
+    story = work.story
+    work.change(replace(story, landed=tuple(s for s in story.landed if s is not scene), unshown=(*story.unshown, scene)))
+
+
+def _untellable(scene: Scene, work: Working) -> bool:
+    beat = work.catalogue.beats.get(scene.beat)
+    if beat is None:
+        return False
+    chosen = {said.line for said in scene.lines}
+    return kept_away(beat, work, tuple(x for lines in work.catalogue.lines.values() for x in lines if x.id in chosen))
+
+
+def kept_away(beat: Beat, work: Working, lines: tuple[Line, ...] | None = None) -> bool:
+    """The town is hushed (EN12), or somebody the scene can't do without is out on a job (EN19). `lines` are those of a scene that
+    has already picked them."""
     if not work.facts.holds(beat.hush):
         return True
-    speakers = {PersonId(line.who) for line in _lines(beat, work)} & set(beat.who)
+    speakers = {PersonId(line.who) for line in (_lines(beat, work) if lines is None else lines)} & set(beat.who)
     needed = speakers | set(beat.waits_for) | ({PLAYER} & set(beat.who))
     jobs = {card for person in needed if (card := work.facts.busy(person)) is not None}
     return any(not works_past(work.catalogue, beat, work.catalogue.cards[card], work.facts) for card in jobs)
@@ -82,7 +106,8 @@ def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Playe
     was = {name: states[name] for name in sorted(named) if name in states}
     scene = Scene(beat.id, said, moved, first, was=was, unset=named - states.keys())
     if said:
-        work.change(replace(work.story, unshown=(*work.story.unshown, scene)))
+        story, now = work.story, isinstance(beat.lands, OnInstant)
+        work.change(replace(story, landed=(*story.landed, scene)) if now else replace(story, unshown=(*story.unshown, scene)))
     return Played(work, scene, (*moves, *reopened))
 
 
@@ -93,6 +118,8 @@ def _can_play(beat: Beat, work: Working, after_night: bool) -> bool:
 
 
 def _landed(beat: Beat, work: Working, after_night: bool) -> bool:
+    if isinstance(beat.lands, OnInstant):
+        return False
     if not isinstance(beat.lands, OnStage):
         return after_night or not beat.lands.light
     return stage_done(work.catalogue, work.facts, work.story, beat)
@@ -105,9 +132,9 @@ def _lines(beat: Beat, work: Working) -> tuple[Line, ...]:
 
 
 def _unread(work: Working, waiting: bool = False) -> int:
-    """`waiting` leaves out those a card brought."""
+    """`waiting` leaves out those a card brought. One that landed at its instant takes no room."""
     beats = (work.catalogue.beats[scene.beat] for scene in work.story.unshown if scene.beat in work.catalogue.beats)
-    return sum(not b.at_once and not (waiting and isinstance(b.lands, OnStage)) for b in beats)
+    return sum(not b.at_once and not isinstance(b.lands, OnInstant) and not (waiting and isinstance(b.lands, OnStage)) for b in beats)
 
 
 def _count(work: Working, name: StateId) -> int:

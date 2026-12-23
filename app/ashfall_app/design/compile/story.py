@@ -7,7 +7,7 @@ from ...engine.core.ids import AnswerId, CardId, LineKey, OfferId
 from ..conditions import ALWAYS, Case, Cases, Value
 from ..effects import Effect
 from ..ids import BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
-from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Level, Line, OnStage, OnVisit, Question, Slot, StateDef, StateKind,
+from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Level, Line, OnInstant, OnStage, OnVisit, Question, Slot, StateDef, StateKind,
                        Tap)
 from ..sets import read_sets
 from ..targets import exact
@@ -34,7 +34,10 @@ def state(src: Source, at: str, r: Json, levels: Mapping[str, Level]) -> StateDe
 
 def beat(src: Source, at: str, r: Json) -> Beat:
     lands, _, stage = r["lands"].partition("@")
-    where = OnStage(CardId(lands.removeprefix("card:")), int(stage)) if stage else OnVisit({"visit": False, "light": True}[lands])
+    where = (OnStage(CardId(lands.removeprefix("card:")), int(stage)) if stage
+             else {"visit": OnVisit(False), "light": OnVisit(True), "now": OnInstant()}[lands])
+    if isinstance(where, OnInstant) and (r.get("at_once") or r.get("repeats")):
+        src.problems.append(f"{at}/{r['id']}: a scene that lands now can't be at_once or repeat")
     return Beat(BeatId(r["id"]), StretchId(at), src.opened(at, src.when(r["when"])), where, r["light"],
                 people(r, "who"), PlaceId(r["place"]), r["backdrop"], read_sets(r["sets"]), r.get("at_once", False),
                 r.get("repeats", False), StateId(r["says"]) if "says" in r else None, people(r, "waits_for"), src.moves(r),

@@ -86,7 +86,7 @@ class Scene:
     """What its gives and takes come to in each store, below 0 for out of it, in engine units, by design/scenes/moves.py, which the
     economy uses too. It is what the end of the scene shows and what a `gives:` or `takes:` sum prints."""
     first: bool = True
-    """It hadn't played before, so the day it is read is the day `days:` counts from."""
+    """It hadn't played before, so the day it is read is the day `days:` counts from, but for one that landed at its instant."""
     piled: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
     """The part of `moved` that went on into the open builds' piles. The rest is what `view` holds back from the stores until the
     end of the scene (SC7)."""
@@ -161,3 +161,15 @@ class Story:
     dropped: frozenset[BeatId] = frozenset()
     """Scenes that waited as a stretch that `drops_waiting` opened (ruling 340). One that repeats leaves as its `when` stops
     holding."""
+    landed: tuple[Scene, ...] = ()
+    """Played at their instant and not yet told, in the order they landed (ruling 460). A visit moves each to `unshown`."""
+
+    @property
+    def to_tell(self) -> bool:
+        """Something has happened that the next request may tell, whether or not it begins a visit."""
+        return bool(self.owed or self.landed)
+
+    @property
+    def unread(self) -> tuple[Scene, ...]:
+        """Every scene that has done what it does and hasn't been read to its end."""
+        return *self.unshown, *self.landed
