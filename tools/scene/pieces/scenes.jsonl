@@ -174,10 +174,14 @@
 {"record": "ii-2/map_pebble", "day": "pebble", "night": "pebble", "fit": "best", "wants": null}
 {"record": "ii-2/flat_stone", "day": "bare", "night": "bare", "fit": "near", "wants": "the things laid on the stone"}
 {"record": "ii-2/gate_rope", "day": "strung", "night": "strung", "fit": "near", "wants": "a rope hanging down from a gate bar"}
+{"record": "ii-2/sorrel_bucket", "piece": "pail_and_ladle", "day": "pail", "night": null, "fit": "near", "wants": "no ladle, and gone by noon"}
 {"record": "ii-2/bark_book", "day": "book", "night": "book", "fit": "near", "wants": "a book of bark leaves sewn with cord"}
 {"record": "ii-2/door_scratches", "day": "scratched", "night": "scratched", "fit": "near", "wants": "one more line of writing a day"}
+{"record": "ii-2/post_stacks", "piece": "cut_stones", "day": "small_heap", "night": "small_heap", "fit": "near", "wants": "a stack of stakes beside the stones, both shorter with each load"}
 {"record": "ii-2/load_marks", "day": "chalked", "night": "chalked", "fit": "near", "wants": "one short line for each load"}
 {"record": "ii-2/site_road_stakes", "day": "ring", "night": "ring", "fit": "near", "wants": "a sixth of the ring a load, the stone and the light"}
+{"record": "ii-2/site_elk_stakes", "piece": "stake_rings", "day": [{"when": "stage:post_elk>=4", "state": "ring"}, {"when": "stage:post_elk>=1", "state": "holes"}, {"when": "always", "state": null}], "night": [{"when": "stage:post_elk>=4", "state": "ring"}, {"when": "stage:post_elk>=1", "state": "holes"}, {"when": "always", "state": null}], "fit": "near", "wants": "a quarter of the ring a load, with pale fungus all round it"}
+{"record": "ii-2/site_patch_stakes", "piece": "stake_rings", "day": [{"when": "stage:post_patch>=10", "state": "ring"}, {"when": "stage:post_patch>=1", "state": "holes"}, {"when": "always", "state": null}], "night": [{"when": "stage:post_patch>=10", "state": "ring"}, {"when": "stage:post_patch>=1", "state": "holes"}, {"when": "always", "state": null}], "fit": "near", "wants": "a tenth of the ring a load, a fence once left_patch, and lit a little by night"}
 {"record": "ii-2/clamp", "day": "clamp", "night": "opened", "fit": "best", "wants": null}
 {"record": "ii-2/far_smoke", "day": "far", "night": null, "fit": "best", "wants": null}
 {"record": "ii-2/warm_patch", "day": "flat_place", "night": null, "fit": "near", "wants": "steam off the bare ground with lines running to it"}
