@@ -329,6 +329,7 @@ jobs:
           context: app
           build-contexts: |
             reset=content/reset
+            pieces=tools/scene/pieces
           file: app/Containerfile
           platforms: linux/amd64
           build-args: |

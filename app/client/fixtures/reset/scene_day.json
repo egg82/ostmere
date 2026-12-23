@@ -949,6 +949,8 @@
    }
   ],
   "map": [],
+  "rim_top": [],
+  "rim_under": [],
   "book": [],
   "sounds": [],
   "screens": [
@@ -1529,6 +1531,54 @@
    {
     "word": "heading/lost",
     "text": "Lost while you were away"
+   },
+   {
+    "word": "heading/next_raid",
+    "text": "The next raid"
+   },
+   {
+    "word": "raid_where",
+    "text": "It would go for {place}."
+   },
+   {
+    "word": "raid_takes",
+    "text": "It would take {n} {item}."
+   },
+   {
+    "word": "raid_guard",
+    "text": "Guarded by {who}"
+   },
+   {
+    "word": "raid_unguarded",
+    "text": "Nobody is guarding it."
+   },
+   {
+    "word": "raid_cost",
+    "text": "Guarding costs {cost}"
+   },
+   {
+    "word": "heading/rim",
+    "text": "The Rim"
+   },
+   {
+    "word": "arrived",
+    "text": "Arrived: {n}"
+   },
+   {
+    "word": "on_road",
+    "text": "On the road: {n}"
+   },
+   {
+    "word": "bar_need",
+    "text": "{n} of {all}"
+   },
+   {
+    "word": "first_short",
+    "text": "{place} goes short first."
+   },
+   {
+    "word": "none_short",
+    "text": "No place goes short."
    },
    {
     "word": "heading/goal",

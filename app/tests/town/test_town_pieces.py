@@ -1,0 +1,72 @@
+"""SC57, SC58 and SC71: what stands in a picture, and what the town is called."""
+from ashfall_app.game.calendar import Calendar
+from ashfall_app.game.drawn import Light, PieceView
+from ashfall_app.game.town import light_at, town_name
+from tests.town.sheets import facts, look, one, spot, thing, things, town
+
+SPOTS = [spot("yard", 0, (100, 100), None), spot("hill", 3, (200, 50)), spot("gate", 0, (5, 5), None, "post")]
+
+
+def test_it_shows_from_its_when_until_its_until() -> None:
+    made = town(spots=SPOTS, scene=[thing("well", "yard", "seen:dug", until="seen:filled")])
+    assert [things(made), things(made, seen__dug=True), things(made, seen__dug=True, seen__filled=True)] == [[], ["well"], []]
+
+
+def test_a_build_shows_each_of_its_stages() -> None:
+    made = town(spots=SPOTS, scene=[thing("pegs", "yard", "stage:barn>=1", until="stage:barn>=2"),
+                                    thing("walls", "yard", "stage:barn>=2", until="stage:barn>=3"),
+                                    thing("barn", "yard", "stage:barn>=3")])
+    assert [things(made, stage__barn=n) for n in range(4)] == [[], ["pegs"], ["walls"], ["barn"]]
+
+
+def test_one_that_takes_over_hides_the_older_while_it_holds() -> None:
+    made = town(spots=SPOTS, scene=[thing("thatch", "yard"),
+                                    thing("char", "yard", "seen:fire", stretch="i-2", takes_over=["thatch"])])
+    assert (things(made), things(made, seen__fire=True)) == (["thatch"], ["char"])
+
+
+def test_it_stands_at_its_spot_and_a_lower_one_is_drawn_over() -> None:
+    made = town(spots=SPOTS, scene=[thing("well", "yard"), thing("cairn", "hill"), thing("lamp", "gate")])
+    seen = look(made)
+    assert seen is not None and seen.pieces == (PieceView("cairn", 200, 50), PieceView("well", 100, 100))
+    assert (seen.picture, seen.width, seen.height) == ("town", 960, 832)
+
+
+def test_day_and_night_each_show_where_the_sheet_gives_a_drawing() -> None:
+    made = town(spots=SPOTS, scene=[thing("sun", "yard", night=None), thing("glow", "hill", day=None)])
+    assert (things(made), things(made, light=Light.NIGHT)) == (["sun"], ["glow"])
+
+
+def test_the_spot_of_a_thing_may_be_a_list() -> None:
+    made = town(spots=SPOTS, scene=[thing("stone", "yard")])
+    either = [{"when": "seen:carried", "spot": "hill"}, {"when": "always", "spot": "yard"}]
+    moved = town(spots=SPOTS, scene=[thing("stone", either)])
+    seen = look(moved, seen__carried=True)
+    assert things(made) == ["stone"] and seen is not None and seen.pieces == (PieceView("stone", 200, 50),)
+
+
+def test_nothing_of_a_stretch_shows_before_it_opens() -> None:
+    made = town(spots=SPOTS, scene=[thing("well", "yard", stretch="i-2")])
+    assert things(made) == ["well"] and things(made, **{"opened__i-2": False}) == []
+
+
+def test_a_page_takes_the_first_picture_that_holds_and_its_name() -> None:
+    pages = [{"place": "town", "name": [{"when": "seen:named", "name": "Hopeful"}, {"when": "always", "name": "Camp"}],
+              "opens": "always", "picture": [{"when": "seen:moved", "picture": "upper"}, {"when": "always", "picture": "town"}]}]
+    made = town(pages=pages, pictures=[one("town"), one("upper", "480 x 288")])
+    before, after = look(made), look(made, seen__moved=True)
+    assert before is not None and after is not None
+    assert (before.picture, after.picture, after.width, after.height) == ("town", "upper", 480, 288)
+    assert (town_name(made, facts(made)), town_name(made, facts(made, seen__named=True))) == ("Camp", "Hopeful")
+    assert before.shows == "Camp"
+
+
+def test_a_picture_with_no_size_in_pixels_is_not_drawn() -> None:
+    assert look(town(pictures=[one("town", "as the Map tab")])) is None
+
+
+def test_it_is_day_from_a_dawn_to_nightfall_and_night_to_the_next() -> None:
+    calendar = Calendar(first_dawn=50_000, dawns=2)
+    dawn = 50_000 + 86_400
+    assert [light_at(calendar, t) for t in (dawn, dawn + 43_199, dawn + 43_200, dawn + 86_399)] == [
+        Light.DAY, Light.DAY, Light.NIGHT, Light.NIGHT]

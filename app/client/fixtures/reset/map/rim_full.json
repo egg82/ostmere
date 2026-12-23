@@ -1,0 +1,2537 @@
+{
+ "kind": "view",
+ "view": {
+  "at": 17280000,
+  "actions": 312,
+  "town": "Lower Example",
+  "goal": {
+   "text": "Paint the mill door before the rain comes.",
+   "links": [
+    {
+     "to": "place",
+     "id": "l1",
+     "words": "the mill door"
+    }
+   ]
+  },
+  "landings": [],
+  "season": {
+   "name": "The dry weeks",
+   "effects": [
+    "Paint dries in half the time."
+   ],
+   "next": null,
+   "days_left": null
+  },
+  "home": [],
+  "scene": null,
+  "end": null,
+  "ended": [],
+  "talk": [],
+  "notes": [],
+  "questions": [],
+  "changeable": [],
+  "cards": [
+   {
+    "card": "c00",
+    "name": "Repaint the green door (1)",
+    "paragraphs": [
+     "Two coats, and a day to dry between them."
+    ],
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "group": "could_start",
+    "changes": [],
+    "matters": "price",
+    "stage": 1,
+    "stages": [
+     {
+      "stage": 1,
+      "done": false,
+      "takes": [
+       {
+        "store": "s01",
+        "name": "red paint",
+        "units": 21600000
+       }
+      ],
+      "waits": []
+     }
+    ],
+    "price": [
+     {
+      "store": "s01",
+      "name": "red paint",
+      "need_units": 21600000,
+      "have_units": 32400000
+     }
+    ],
+    "price_if_tapped": null,
+    "ready_at": null,
+    "back_at": null,
+    "out": [],
+    "least": 0,
+    "most": 0,
+    "if_empty": null,
+    "usual": [],
+    "settings": [],
+    "count": null,
+    "links": [],
+    "work": 21600,
+    "one_tap": null
+   },
+   {
+    "card": "c01",
+    "name": "Repaint the north shed (2)",
+    "paragraphs": [
+     "Two coats, and a day to dry between them."
+    ],
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "group": "could_start",
+    "changes": [],
+    "matters": "price",
+    "stage": 1,
+    "stages": [
+     {
+      "stage": 1,
+      "done": false,
+      "takes": [
+       {
+        "store": "s01",
+        "name": "red paint",
+        "units": 21600000
+       }
+      ],
+      "waits": []
+     }
+    ],
+    "price": [
+     {
+      "store": "s01",
+      "name": "red paint",
+      "need_units": 21600000,
+      "have_units": 32400000
+     }
+    ],
+    "price_if_tapped": null,
+    "ready_at": null,
+    "back_at": null,
+    "out": [],
+    "least": 0,
+    "most": 0,
+    "if_empty": null,
+    "usual": [],
+    "settings": [],
+    "count": null,
+    "links": [],
+    "work": 21600,
+    "one_tap": null
+   },
+   {
+    "card": "c02",
+    "name": "Repaint the long fence behind the bakery (3)",
+    "paragraphs": [
+     "Two coats, and a day to dry between them."
+    ],
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "group": "could_start",
+    "changes": [],
+    "matters": "price",
+    "stage": 1,
+    "stages": [
+     {
+      "stage": 1,
+      "done": false,
+      "takes": [
+       {
+        "store": "s01",
+        "name": "red paint",
+        "units": 21600000
+       }
+      ],
+      "waits": []
+     }
+    ],
+    "price": [
+     {
+      "store": "s01",
+      "name": "red paint",
+      "need_units": 21600000,
+      "have_units": 32400000
+     }
+    ],
+    "price_if_tapped": null,
+    "ready_at": null,
+    "back_at": null,
+    "out": [],
+    "least": 0,
+    "most": 0,
+    "if_empty": null,
+    "usual": [],
+    "settings": [],
+    "count": null,
+    "links": [],
+    "work": 21600,
+    "one_tap": null
+   }
+  ],
+  "stores": [
+   {
+    "store": "s00",
+    "name": "buttons",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 144000000,
+     "rate": 1250,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 17740800,
+    "empties_at": null,
+    "sources": [
+     {
+      "source": "c00",
+      "name": "Sorting, row 1",
+      "rate": 1250
+     }
+    ],
+    "made_by": [
+     "c00"
+    ],
+    "split": []
+   },
+   {
+    "store": "s01",
+    "name": "red paint",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 147600000,
+     "rate": 600,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 18234000,
+    "empties_at": null,
+    "sources": [
+     {
+      "source": "c01",
+      "name": "Sorting, row 2",
+      "rate": 1350
+     },
+     {
+      "source": "e1",
+      "name": "The damp in the back shed",
+      "rate": -750
+     }
+    ],
+    "made_by": [
+     "c01"
+    ],
+    "split": []
+   },
+   {
+    "store": "s02",
+    "name": "tin kettles",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 151200000,
+     "rate": -50,
+     "limit": 0
+    },
+    "cap": 720000000,
+    "fills_at": null,
+    "empties_at": 20304000,
+    "sources": [
+     {
+      "source": "c02",
+      "name": "Sorting, row 3",
+      "rate": 1450
+     },
+     {
+      "source": "e1",
+      "name": "The damp in the back shed",
+      "rate": -1500
+     }
+    ],
+    "made_by": [
+     "c02"
+    ],
+    "split": []
+   },
+   {
+    "store": "s03",
+    "name": "sheets of hand-pressed blotting paper",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 154800000,
+     "rate": 1550,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 17644645,
+    "empties_at": null,
+    "sources": [
+     {
+      "source": "c03",
+      "name": "Sorting, row 4",
+      "rate": 1550
+     }
+    ],
+    "made_by": [
+     "c03"
+    ],
+    "split": []
+   },
+   {
+    "store": "s04",
+    "name": "marbles",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 158400000,
+     "rate": 900,
+     "limit": 158400000
+    },
+    "cap": 158400000,
+    "fills_at": null,
+    "empties_at": null,
+    "sources": [
+     {
+      "source": "c04",
+      "name": "Sorting, row 5",
+      "rate": 1650
+     },
+     {
+      "source": "e1",
+      "name": "The damp in the back shed",
+      "rate": -750
+     }
+    ],
+    "made_by": [
+     "c04"
+    ],
+    "split": []
+   },
+   {
+    "store": "s05",
+    "name": "rope",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 162000000,
+     "rate": 250,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 19512000,
+    "empties_at": null,
+    "sources": [
+     {
+      "source": "c05",
+      "name": "Sorting, row 6",
+      "rate": 1750
+     },
+     {
+      "source": "e1",
+      "name": "The damp in the back shed",
+      "rate": -1500
+     }
+    ],
+    "made_by": [
+     "c05"
+    ],
+    "split": []
+   },
+   {
+    "store": "s06",
+    "name": "candles",
+    "at_place": {
+     "id": "l1",
+     "name": "The mill at Farthing Bottom"
+    },
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 165600000,
+     "rate": 1850,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 17579675,
+    "empties_at": null,
+    "sources": [
+     {
+      "source": "c06",
+      "name": "Sorting, row 7",
+      "rate": 1850
+     }
+    ],
+    "made_by": [
+     "c06"
+    ],
+    "split": [
+     {
+      "consumer": "u1",
+      "name": "The front shed",
+      "share": 6000
+     },
+     {
+      "consumer": "u2",
+      "name": "The back shed",
+      "share": 4000
+     }
+    ]
+   },
+   {
+    "store": "s07",
+    "name": "biscuits",
+    "at_place": {
+     "id": "l1",
+     "name": "The mill at Farthing Bottom"
+    },
+    "new": true,
+    "now": {
+     "since": 17280000,
+     "value": 169200000,
+     "rate": 1200,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 17739000,
+    "empties_at": null,
+    "sources": [
+     {
+      "source": "c07",
+      "name": "Sorting, row 8",
+      "rate": 1950
+     },
+     {
+      "source": "e1",
+      "name": "The damp in the back shed",
+      "rate": -750
+     }
+    ],
+    "made_by": [
+     "c07"
+    ],
+    "split": []
+   }
+  ],
+  "skills": [
+   {
+    "skill": "k1",
+    "name": "Painting",
+    "level": 4,
+    "top": 10,
+    "now": {
+     "since": 17280000,
+     "value": 144000000,
+     "rate": 1250,
+     "limit": 720000000
+    }
+   }
+  ],
+  "bar": {
+   "claims": [],
+   "hands": null
+  },
+  "days": [
+   {
+    "owner": "player",
+    "name": "You",
+    "is_crew": false,
+    "active": "m1",
+    "running": "m1",
+    "rules": [],
+    "passed": [],
+    "full": []
+   }
+  ],
+  "mixes": [
+   {
+    "mix": "m1",
+    "name": "Weekdays, with the long fence",
+    "parts": [
+     {
+      "kind": "card",
+      "card": "c00",
+      "share": 3333
+     },
+     {
+      "kind": "card",
+      "card": "c01",
+      "share": 3333
+     },
+     {
+      "kind": "card",
+      "card": "c02",
+      "share": 3333
+     }
+    ],
+    "retired": null
+   }
+  ],
+  "orders": [],
+  "party_order": [],
+  "bill": null,
+  "roads": [],
+  "needs": [
+   {
+    "row": 0,
+    "name": "Lower Example",
+    "place": "town",
+    "needs_units": 432000000,
+    "arrived_units": 432000000,
+    "on_road_units": 0,
+    "short_at": null
+   },
+   {
+    "row": 1,
+    "name": "The mill at Farthing Bottom",
+    "place": "l1",
+    "needs_units": 324000000,
+    "arrived_units": 144000000,
+    "on_road_units": 108000000,
+    "short_at": 18057600
+   },
+   {
+    "row": 2,
+    "name": "The quay",
+    "place": "l2",
+    "needs_units": 324000000,
+    "arrived_units": 223200000,
+    "on_road_units": 43200000,
+    "short_at": 17625600
+   },
+   {
+    "row": 3,
+    "name": "Cooper's Lane",
+    "place": "l3",
+    "needs_units": 216000000,
+    "arrived_units": 0,
+    "on_road_units": 216000000,
+    "short_at": 17452800
+   },
+   {
+    "row": 4,
+    "name": "The dye yard",
+    "place": "l4",
+    "needs_units": 5040000000,
+    "arrived_units": 1260000000,
+    "on_road_units": 0,
+    "short_at": 18230400
+   },
+   {
+    "row": 5,
+    "name": "The sail loft",
+    "place": "l5",
+    "needs_units": 144000000,
+    "arrived_units": 198000000,
+    "on_road_units": 36000000,
+    "short_at": null
+   }
+  ],
+  "picture": {
+   "drawing": "town",
+   "shows": "A yard with three sheds and a painted door",
+   "width": 960,
+   "height": 832,
+   "light": "day",
+   "pieces": [
+    {
+     "piece": "shed_0",
+     "x": 90,
+     "y": 300
+    },
+    {
+     "piece": "shed_1",
+     "x": 300,
+     "y": 360
+    },
+    {
+     "piece": "shed_2",
+     "x": 510,
+     "y": 420
+    },
+    {
+     "piece": "shed_3",
+     "x": 720,
+     "y": 480
+    }
+   ],
+   "figures": [
+    {
+     "person": "p00",
+     "name": "Orla Attercliffe",
+     "sprite": "sprite_p00",
+     "pose": "standing",
+     "x": 100,
+     "y": 340
+    },
+    {
+     "person": "p01",
+     "name": "Bertrand Attercliffe",
+     "sprite": "sprite_p01",
+     "pose": "standing",
+     "x": 122,
+     "y": 340
+    },
+    {
+     "person": "p02",
+     "name": "Sunniva Attercliffe",
+     "sprite": "sprite_p02",
+     "pose": "standing",
+     "x": 144,
+     "y": 340
+    },
+    {
+     "person": "p03",
+     "name": "Pim Attercliffe",
+     "sprite": "sprite_p03",
+     "pose": "standing",
+     "x": 166,
+     "y": 340
+    },
+    {
+     "person": "p04",
+     "name": "Ghislaine Attercliffe",
+     "sprite": "sprite_p04",
+     "pose": "standing",
+     "x": 188,
+     "y": 340
+    },
+    {
+     "person": "p05",
+     "name": "Tobiah Attercliffe",
+     "sprite": "sprite_p05",
+     "pose": "standing",
+     "x": 210,
+     "y": 340
+    },
+    {
+     "person": "p06",
+     "name": "Wen Attercliffe",
+     "sprite": "sprite_p06",
+     "pose": "standing",
+     "x": 232,
+     "y": 340
+    },
+    {
+     "person": "p07",
+     "name": "Maximilienne Attercliffe",
+     "sprite": "sprite_p07",
+     "pose": "standing",
+     "x": 254,
+     "y": 340
+    }
+   ],
+   "focus": {
+    "x": 320,
+    "y": 360
+   }
+  },
+  "people": [
+   {
+    "person": "p00",
+    "name": "Orla Attercliffe",
+    "face": "face_p00",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p01",
+    "name": "Bertrand Attercliffe",
+    "face": "face_p01",
+    "in_crew": null,
+    "at_place": {
+     "id": "l1",
+     "name": "The mill at Farthing Bottom"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p02",
+    "name": "Sunniva Attercliffe",
+    "face": "face_p02",
+    "in_crew": null,
+    "at_place": {
+     "id": "l1",
+     "name": "The mill at Farthing Bottom"
+    },
+    "doing": "Mixing red paint",
+    "kept": "In bed until Thursday."
+   },
+   {
+    "person": "p03",
+    "name": "Pim Attercliffe",
+    "face": "face_p03",
+    "in_crew": null,
+    "at_place": {
+     "id": "l1",
+     "name": "The mill at Farthing Bottom"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p04",
+    "name": "Ghislaine Attercliffe",
+    "face": "face_p04",
+    "in_crew": null,
+    "at_place": {
+     "id": "l2",
+     "name": "The quay"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p05",
+    "name": "Tobiah Attercliffe",
+    "face": "face_p05",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p06",
+    "name": "Wen Attercliffe",
+    "face": "face_p06",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p07",
+    "name": "Maximilienne Attercliffe",
+    "face": "face_p07",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p08",
+    "name": "Rufus Attercliffe",
+    "face": "face_p08",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p09",
+    "name": "Ilse Attercliffe",
+    "face": "face_p09",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p10",
+    "name": "Orla Featherstonehaugh",
+    "face": "face_p10",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p11",
+    "name": "Bertrand Featherstonehaugh",
+    "face": "face_p11",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p12",
+    "name": "Sunniva Featherstonehaugh",
+    "face": "face_p12",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p13",
+    "name": "Pim Featherstonehaugh",
+    "face": "face_p13",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p14",
+    "name": "Ghislaine Featherstonehaugh",
+    "face": "face_p14",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p15",
+    "name": "Tobiah Featherstonehaugh",
+    "face": "face_p15",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p16",
+    "name": "Wen Featherstonehaugh",
+    "face": "face_p16",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p17",
+    "name": "Maximilienne Featherstonehaugh",
+    "face": "face_p17",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p18",
+    "name": "Rufus Featherstonehaugh",
+    "face": "face_p18",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p19",
+    "name": "Ilse Featherstonehaugh",
+    "face": "face_p19",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p20",
+    "name": "Orla Moss",
+    "face": "face_p20",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p21",
+    "name": "Bertrand Moss",
+    "face": "face_p21",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p22",
+    "name": "Sunniva Moss",
+    "face": "face_p22",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p23",
+    "name": "Pim Moss",
+    "face": "face_p23",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p24",
+    "name": "Ghislaine Moss",
+    "face": "face_p24",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p25",
+    "name": "Tobiah Moss",
+    "face": "face_p25",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p26",
+    "name": "Wen Moss",
+    "face": "face_p26",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p27",
+    "name": "Maximilienne Moss",
+    "face": "face_p27",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p28",
+    "name": "Rufus Moss",
+    "face": "face_p28",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p29",
+    "name": "Ilse Moss",
+    "face": "face_p29",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p30",
+    "name": "Orla Vandersteen",
+    "face": "face_p30",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p31",
+    "name": "Bertrand Vandersteen",
+    "face": "face_p31",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p32",
+    "name": "Sunniva Vandersteen",
+    "face": "face_p32",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p33",
+    "name": "Pim Vandersteen",
+    "face": "face_p33",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p34",
+    "name": "Ghislaine Vandersteen",
+    "face": "face_p34",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p35",
+    "name": "Tobiah Vandersteen",
+    "face": "face_p35",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p36",
+    "name": "Wen Vandersteen",
+    "face": "face_p36",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p37",
+    "name": "Maximilienne Vandersteen",
+    "face": "face_p37",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p38",
+    "name": "Rufus Vandersteen",
+    "face": "face_p38",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   },
+   {
+    "person": "p39",
+    "name": "Ilse Vandersteen",
+    "face": "face_p39",
+    "in_crew": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Mixing red paint",
+    "kept": null
+   }
+  ],
+  "places": [
+   {
+    "place": "town",
+    "name": "Lower Example",
+    "new": false,
+    "picture": {
+     "drawing": "town",
+     "shows": "A yard with three sheds and a painted door",
+     "width": 960,
+     "height": 832,
+     "light": "day",
+     "pieces": [
+      {
+       "piece": "shed_0",
+       "x": 90,
+       "y": 300
+      },
+      {
+       "piece": "shed_1",
+       "x": 300,
+       "y": 360
+      },
+      {
+       "piece": "shed_2",
+       "x": 510,
+       "y": 420
+      },
+      {
+       "piece": "shed_3",
+       "x": 720,
+       "y": 480
+      }
+     ],
+     "figures": [
+      {
+       "person": "p00",
+       "name": "Orla Attercliffe",
+       "sprite": "sprite_p00",
+       "pose": "standing",
+       "x": 100,
+       "y": 340
+      },
+      {
+       "person": "p01",
+       "name": "Bertrand Attercliffe",
+       "sprite": "sprite_p01",
+       "pose": "standing",
+       "x": 122,
+       "y": 340
+      },
+      {
+       "person": "p02",
+       "name": "Sunniva Attercliffe",
+       "sprite": "sprite_p02",
+       "pose": "standing",
+       "x": 144,
+       "y": 340
+      },
+      {
+       "person": "p03",
+       "name": "Pim Attercliffe",
+       "sprite": "sprite_p03",
+       "pose": "standing",
+       "x": 166,
+       "y": 340
+      },
+      {
+       "person": "p04",
+       "name": "Ghislaine Attercliffe",
+       "sprite": "sprite_p04",
+       "pose": "standing",
+       "x": 188,
+       "y": 340
+      },
+      {
+       "person": "p05",
+       "name": "Tobiah Attercliffe",
+       "sprite": "sprite_p05",
+       "pose": "standing",
+       "x": 210,
+       "y": 340
+      },
+      {
+       "person": "p06",
+       "name": "Wen Attercliffe",
+       "sprite": "sprite_p06",
+       "pose": "standing",
+       "x": 232,
+       "y": 340
+      },
+      {
+       "person": "p07",
+       "name": "Maximilienne Attercliffe",
+       "sprite": "sprite_p07",
+       "pose": "standing",
+       "x": 254,
+       "y": 340
+      }
+     ],
+     "focus": {
+      "x": 320,
+      "y": 360
+     }
+    },
+    "reached": null,
+    "counts": [],
+    "became": null,
+    "past": []
+   },
+   {
+    "place": "l1",
+    "name": "The mill at Farthing Bottom",
+    "new": false,
+    "picture": {
+     "drawing": "l1",
+     "shows": "A yard with three sheds and a painted door",
+     "width": 960,
+     "height": 832,
+     "light": "day",
+     "pieces": [
+      {
+       "piece": "shed_0",
+       "x": 90,
+       "y": 300
+      },
+      {
+       "piece": "shed_1",
+       "x": 300,
+       "y": 360
+      },
+      {
+       "piece": "shed_2",
+       "x": 510,
+       "y": 420
+      },
+      {
+       "piece": "shed_3",
+       "x": 720,
+       "y": 480
+      }
+     ],
+     "figures": [
+      {
+       "person": "p00",
+       "name": "Orla Attercliffe",
+       "sprite": "sprite_p00",
+       "pose": "standing",
+       "x": 100,
+       "y": 340
+      },
+      {
+       "person": "p01",
+       "name": "Bertrand Attercliffe",
+       "sprite": "sprite_p01",
+       "pose": "standing",
+       "x": 122,
+       "y": 340
+      },
+      {
+       "person": "p02",
+       "name": "Sunniva Attercliffe",
+       "sprite": "sprite_p02",
+       "pose": "standing",
+       "x": 144,
+       "y": 340
+      },
+      {
+       "person": "p03",
+       "name": "Pim Attercliffe",
+       "sprite": "sprite_p03",
+       "pose": "standing",
+       "x": 166,
+       "y": 340
+      },
+      {
+       "person": "p04",
+       "name": "Ghislaine Attercliffe",
+       "sprite": "sprite_p04",
+       "pose": "standing",
+       "x": 188,
+       "y": 340
+      },
+      {
+       "person": "p05",
+       "name": "Tobiah Attercliffe",
+       "sprite": "sprite_p05",
+       "pose": "standing",
+       "x": 210,
+       "y": 340
+      },
+      {
+       "person": "p06",
+       "name": "Wen Attercliffe",
+       "sprite": "sprite_p06",
+       "pose": "standing",
+       "x": 232,
+       "y": 340
+      },
+      {
+       "person": "p07",
+       "name": "Maximilienne Attercliffe",
+       "sprite": "sprite_p07",
+       "pose": "standing",
+       "x": 254,
+       "y": 340
+      }
+     ],
+     "focus": {
+      "x": 320,
+      "y": 360
+     }
+    },
+    "reached": null,
+    "counts": [],
+    "became": null,
+    "past": []
+   },
+   {
+    "place": "l2",
+    "name": "The quay",
+    "new": false,
+    "picture": {
+     "drawing": "l2",
+     "shows": "A yard with three sheds and a painted door",
+     "width": 960,
+     "height": 832,
+     "light": "day",
+     "pieces": [
+      {
+       "piece": "shed_0",
+       "x": 90,
+       "y": 300
+      },
+      {
+       "piece": "shed_1",
+       "x": 300,
+       "y": 360
+      },
+      {
+       "piece": "shed_2",
+       "x": 510,
+       "y": 420
+      },
+      {
+       "piece": "shed_3",
+       "x": 720,
+       "y": 480
+      }
+     ],
+     "figures": [
+      {
+       "person": "p00",
+       "name": "Orla Attercliffe",
+       "sprite": "sprite_p00",
+       "pose": "standing",
+       "x": 100,
+       "y": 340
+      },
+      {
+       "person": "p01",
+       "name": "Bertrand Attercliffe",
+       "sprite": "sprite_p01",
+       "pose": "standing",
+       "x": 122,
+       "y": 340
+      },
+      {
+       "person": "p02",
+       "name": "Sunniva Attercliffe",
+       "sprite": "sprite_p02",
+       "pose": "standing",
+       "x": 144,
+       "y": 340
+      },
+      {
+       "person": "p03",
+       "name": "Pim Attercliffe",
+       "sprite": "sprite_p03",
+       "pose": "standing",
+       "x": 166,
+       "y": 340
+      },
+      {
+       "person": "p04",
+       "name": "Ghislaine Attercliffe",
+       "sprite": "sprite_p04",
+       "pose": "standing",
+       "x": 188,
+       "y": 340
+      },
+      {
+       "person": "p05",
+       "name": "Tobiah Attercliffe",
+       "sprite": "sprite_p05",
+       "pose": "standing",
+       "x": 210,
+       "y": 340
+      },
+      {
+       "person": "p06",
+       "name": "Wen Attercliffe",
+       "sprite": "sprite_p06",
+       "pose": "standing",
+       "x": 232,
+       "y": 340
+      },
+      {
+       "person": "p07",
+       "name": "Maximilienne Attercliffe",
+       "sprite": "sprite_p07",
+       "pose": "standing",
+       "x": 254,
+       "y": 340
+      }
+     ],
+     "focus": {
+      "x": 320,
+      "y": 360
+     }
+    },
+    "reached": null,
+    "counts": [],
+    "became": null,
+    "past": []
+   },
+   {
+    "place": "l3",
+    "name": "Cooper's Lane",
+    "new": false,
+    "picture": {
+     "drawing": "l3",
+     "shows": "A yard with three sheds and a painted door",
+     "width": 960,
+     "height": 832,
+     "light": "day",
+     "pieces": [
+      {
+       "piece": "shed_0",
+       "x": 90,
+       "y": 300
+      },
+      {
+       "piece": "shed_1",
+       "x": 300,
+       "y": 360
+      },
+      {
+       "piece": "shed_2",
+       "x": 510,
+       "y": 420
+      },
+      {
+       "piece": "shed_3",
+       "x": 720,
+       "y": 480
+      }
+     ],
+     "figures": [
+      {
+       "person": "p00",
+       "name": "Orla Attercliffe",
+       "sprite": "sprite_p00",
+       "pose": "standing",
+       "x": 100,
+       "y": 340
+      },
+      {
+       "person": "p01",
+       "name": "Bertrand Attercliffe",
+       "sprite": "sprite_p01",
+       "pose": "standing",
+       "x": 122,
+       "y": 340
+      },
+      {
+       "person": "p02",
+       "name": "Sunniva Attercliffe",
+       "sprite": "sprite_p02",
+       "pose": "standing",
+       "x": 144,
+       "y": 340
+      },
+      {
+       "person": "p03",
+       "name": "Pim Attercliffe",
+       "sprite": "sprite_p03",
+       "pose": "standing",
+       "x": 166,
+       "y": 340
+      },
+      {
+       "person": "p04",
+       "name": "Ghislaine Attercliffe",
+       "sprite": "sprite_p04",
+       "pose": "standing",
+       "x": 188,
+       "y": 340
+      },
+      {
+       "person": "p05",
+       "name": "Tobiah Attercliffe",
+       "sprite": "sprite_p05",
+       "pose": "standing",
+       "x": 210,
+       "y": 340
+      },
+      {
+       "person": "p06",
+       "name": "Wen Attercliffe",
+       "sprite": "sprite_p06",
+       "pose": "standing",
+       "x": 232,
+       "y": 340
+      },
+      {
+       "person": "p07",
+       "name": "Maximilienne Attercliffe",
+       "sprite": "sprite_p07",
+       "pose": "standing",
+       "x": 254,
+       "y": 340
+      }
+     ],
+     "focus": {
+      "x": 320,
+      "y": 360
+     }
+    },
+    "reached": null,
+    "counts": [],
+    "became": null,
+    "past": []
+   },
+   {
+    "place": "l4",
+    "name": "The dye yard",
+    "new": false,
+    "picture": {
+     "drawing": "l4",
+     "shows": "A yard with three sheds and a painted door",
+     "width": 960,
+     "height": 832,
+     "light": "day",
+     "pieces": [
+      {
+       "piece": "shed_0",
+       "x": 90,
+       "y": 300
+      },
+      {
+       "piece": "shed_1",
+       "x": 300,
+       "y": 360
+      },
+      {
+       "piece": "shed_2",
+       "x": 510,
+       "y": 420
+      },
+      {
+       "piece": "shed_3",
+       "x": 720,
+       "y": 480
+      }
+     ],
+     "figures": [
+      {
+       "person": "p00",
+       "name": "Orla Attercliffe",
+       "sprite": "sprite_p00",
+       "pose": "standing",
+       "x": 100,
+       "y": 340
+      },
+      {
+       "person": "p01",
+       "name": "Bertrand Attercliffe",
+       "sprite": "sprite_p01",
+       "pose": "standing",
+       "x": 122,
+       "y": 340
+      },
+      {
+       "person": "p02",
+       "name": "Sunniva Attercliffe",
+       "sprite": "sprite_p02",
+       "pose": "standing",
+       "x": 144,
+       "y": 340
+      },
+      {
+       "person": "p03",
+       "name": "Pim Attercliffe",
+       "sprite": "sprite_p03",
+       "pose": "standing",
+       "x": 166,
+       "y": 340
+      },
+      {
+       "person": "p04",
+       "name": "Ghislaine Attercliffe",
+       "sprite": "sprite_p04",
+       "pose": "standing",
+       "x": 188,
+       "y": 340
+      },
+      {
+       "person": "p05",
+       "name": "Tobiah Attercliffe",
+       "sprite": "sprite_p05",
+       "pose": "standing",
+       "x": 210,
+       "y": 340
+      },
+      {
+       "person": "p06",
+       "name": "Wen Attercliffe",
+       "sprite": "sprite_p06",
+       "pose": "standing",
+       "x": 232,
+       "y": 340
+      },
+      {
+       "person": "p07",
+       "name": "Maximilienne Attercliffe",
+       "sprite": "sprite_p07",
+       "pose": "standing",
+       "x": 254,
+       "y": 340
+      }
+     ],
+     "focus": {
+      "x": 320,
+      "y": 360
+     }
+    },
+    "reached": null,
+    "counts": [],
+    "became": null,
+    "past": []
+   },
+   {
+    "place": "l5",
+    "name": "The sail loft",
+    "new": false,
+    "picture": {
+     "drawing": "l5",
+     "shows": "A yard with three sheds and a painted door",
+     "width": 960,
+     "height": 832,
+     "light": "day",
+     "pieces": [
+      {
+       "piece": "shed_0",
+       "x": 90,
+       "y": 300
+      },
+      {
+       "piece": "shed_1",
+       "x": 300,
+       "y": 360
+      },
+      {
+       "piece": "shed_2",
+       "x": 510,
+       "y": 420
+      },
+      {
+       "piece": "shed_3",
+       "x": 720,
+       "y": 480
+      }
+     ],
+     "figures": [
+      {
+       "person": "p00",
+       "name": "Orla Attercliffe",
+       "sprite": "sprite_p00",
+       "pose": "standing",
+       "x": 100,
+       "y": 340
+      },
+      {
+       "person": "p01",
+       "name": "Bertrand Attercliffe",
+       "sprite": "sprite_p01",
+       "pose": "standing",
+       "x": 122,
+       "y": 340
+      },
+      {
+       "person": "p02",
+       "name": "Sunniva Attercliffe",
+       "sprite": "sprite_p02",
+       "pose": "standing",
+       "x": 144,
+       "y": 340
+      },
+      {
+       "person": "p03",
+       "name": "Pim Attercliffe",
+       "sprite": "sprite_p03",
+       "pose": "standing",
+       "x": 166,
+       "y": 340
+      },
+      {
+       "person": "p04",
+       "name": "Ghislaine Attercliffe",
+       "sprite": "sprite_p04",
+       "pose": "standing",
+       "x": 188,
+       "y": 340
+      },
+      {
+       "person": "p05",
+       "name": "Tobiah Attercliffe",
+       "sprite": "sprite_p05",
+       "pose": "standing",
+       "x": 210,
+       "y": 340
+      },
+      {
+       "person": "p06",
+       "name": "Wen Attercliffe",
+       "sprite": "sprite_p06",
+       "pose": "standing",
+       "x": 232,
+       "y": 340
+      },
+      {
+       "person": "p07",
+       "name": "Maximilienne Attercliffe",
+       "sprite": "sprite_p07",
+       "pose": "standing",
+       "x": 254,
+       "y": 340
+      }
+     ],
+     "focus": {
+      "x": 320,
+      "y": 360
+     }
+    },
+    "reached": null,
+    "counts": [],
+    "became": null,
+    "past": []
+   }
+  ],
+  "map": [
+   {
+    "sheet": "n1",
+    "title": "The near side",
+    "new": false,
+    "picture": {
+     "drawing": "map_1",
+     "shows": "A river, two bridges and the roofs along them, drawn from above",
+     "width": 960,
+     "height": 832,
+     "light": "day",
+     "pieces": [
+      {
+       "piece": "map_road_1",
+       "x": 480,
+       "y": 560
+      }
+     ],
+     "figures": [],
+     "focus": null
+    },
+    "marks": [
+     {
+      "place": "town",
+      "name": "Lower Example",
+      "x": 470,
+      "y": 470
+     },
+     {
+      "place": "l1",
+      "name": "The mill at Farthing Bottom",
+      "x": 170,
+      "y": 250
+     },
+     {
+      "place": "l2",
+      "name": "The quay",
+      "x": 760,
+      "y": 620
+     },
+     {
+      "place": "l3",
+      "name": "Cooper's Lane",
+      "x": 250,
+      "y": 690
+     },
+     {
+      "place": "l4",
+      "name": "The dye yard",
+      "x": 700,
+      "y": 200
+     },
+     {
+      "place": "l5",
+      "name": "The sail loft",
+      "x": 748,
+      "y": 232
+     }
+    ]
+   }
+  ],
+  "rim_top": [
+   "Everything past the painted line needs paint sent out to it before the cold."
+  ],
+  "rim_under": [
+   "A bar counts what has got there and what is still on the way. Only what has got there is used."
+  ],
+  "book": [],
+  "sounds": [],
+  "screens": [
+   {
+    "screen": "work",
+    "new": false
+   },
+   {
+    "screen": "town",
+    "new": false
+   },
+   {
+    "screen": "map",
+    "new": false
+   },
+   {
+    "screen": "book",
+    "new": false
+   },
+   {
+    "screen": "roads",
+    "new": false
+   },
+   {
+    "screen": "needs",
+    "new": true
+   }
+  ],
+  "own_words": [
+   {
+    "word": "next",
+    "text": "Next"
+   },
+   {
+    "word": "show_rest",
+    "text": "Show the rest"
+   },
+   {
+    "word": "go_on",
+    "text": "Go on"
+   },
+   {
+    "word": "struck",
+    "text": "crossed out: {text}"
+   },
+   {
+    "word": "gained",
+    "text": "Into the stores: {n} {item}"
+   },
+   {
+    "word": "spent",
+    "text": "Out of the stores: {n} {item}"
+   },
+   {
+    "word": "telling",
+    "text": "The story"
+   },
+   {
+    "word": "journal",
+    "text": "Your journal"
+   },
+   {
+    "word": "night",
+    "text": "night"
+   },
+   {
+    "word": "morning",
+    "text": "morning"
+   },
+   {
+    "word": "day",
+    "text": "day"
+   },
+   {
+    "word": "dusk",
+    "text": "dusk"
+   },
+   {
+    "word": "heading/waiting",
+    "text": "Waiting on you"
+   },
+   {
+    "word": "asked_by",
+    "text": "{person} asks"
+   },
+   {
+    "word": "answer",
+    "text": "Answer"
+   },
+   {
+    "word": "confirm",
+    "text": "Confirm"
+   },
+   {
+    "word": "back",
+    "text": "Back"
+   },
+   {
+    "word": "change_answer",
+    "text": "Change"
+   },
+   {
+    "word": "can_leave",
+    "text": "If you leave this for more than a day, it's settled without you."
+   },
+   {
+    "word": "can_leave_soon",
+    "text": "Answer before you go, or it's settled without you."
+   },
+   {
+    "word": "answer_cost",
+    "text": "Costs"
+   },
+   {
+    "word": "answer_free",
+    "text": "Costs nothing"
+   },
+   {
+    "word": "have",
+    "text": "You have {n}"
+   },
+   {
+    "word": "short_of",
+    "text": "Not enough {item}: {n} more needed"
+   },
+   {
+    "word": "answered",
+    "text": "You chose: {answer}"
+   },
+   {
+    "word": "change_for_now",
+    "text": "You can change this for now."
+   },
+   {
+    "word": "change_costs",
+    "text": "Changing it costs {cost}"
+   },
+   {
+    "word": "change_free",
+    "text": "Changing it costs nothing"
+   },
+   {
+    "word": "waiting_empty",
+    "text": "Nobody is waiting on you."
+   },
+   {
+    "word": "changed",
+    "text": "Changed"
+   },
+   {
+    "word": "dismiss",
+    "text": "Dismiss"
+   },
+   {
+    "word": "new_entry",
+    "text": "New"
+   },
+   {
+    "word": "tab_work",
+    "text": "Work"
+   },
+   {
+    "word": "tab_town",
+    "text": "Town"
+   },
+   {
+    "word": "tab_map",
+    "text": "Map"
+   },
+   {
+    "word": "tab_book",
+    "text": "Book"
+   },
+   {
+    "word": "heading/here",
+    "text": "Who's here"
+   },
+   {
+    "word": "heading/stores_here",
+    "text": "Stores"
+   },
+   {
+    "word": "heading/work_here",
+    "text": "Work here"
+   },
+   {
+    "word": "heading/decided_here",
+    "text": "What you've decided"
+   },
+   {
+    "word": "heading/way_there",
+    "text": "The way there"
+   },
+   {
+    "word": "heading/past_here",
+    "text": "What happened here"
+   },
+   {
+    "word": "nobody_here",
+    "text": "Nobody is here."
+   },
+   {
+    "word": "heading/new",
+    "text": "New or changed"
+   },
+   {
+    "word": "heading/under_way",
+    "text": "Under way"
+   },
+   {
+    "word": "heading/could_start",
+    "text": "Could be started"
+   },
+   {
+    "word": "heading/stages",
+    "text": "Stages"
+   },
+   {
+    "word": "ready_in",
+    "text": "About {t} left"
+   },
+   {
+    "word": "out_until",
+    "text": "Back in {t}"
+   },
+   {
+    "word": "waiting_for",
+    "text": "Waiting for {n} more {what}"
+   },
+   {
+    "word": "stage_of",
+    "text": "Stage {n} of {all}"
+   },
+   {
+    "word": "stage_done",
+    "text": "Built"
+   },
+   {
+    "word": "stage_next",
+    "text": "Next"
+   },
+   {
+    "word": "stage_later",
+    "text": "Later"
+   },
+   {
+    "word": "price_now",
+    "text": "Now {n}"
+   },
+   {
+    "word": "price_after",
+    "text": "Then {n}"
+   },
+   {
+    "word": "amount",
+    "text": "{n} / {cap}"
+   },
+   {
+    "word": "store_full",
+    "text": "Full: {item}"
+   },
+   {
+    "word": "wasted",
+    "text": "{n} {item} an hour wasted"
+   },
+   {
+    "word": "goal_in",
+    "text": "in {d}"
+   },
+   {
+    "word": "goal_never",
+    "text": "never"
+   },
+   {
+    "word": "goal_limited",
+    "text": "held back by {store} (you have {n})"
+   },
+   {
+    "word": "work_empty",
+    "text": "Nothing to do here right now."
+   },
+   {
+    "word": "start",
+    "text": "Start"
+   },
+   {
+    "word": "stop",
+    "text": "Stop"
+   },
+   {
+    "word": "hours",
+    "text": "hour of work"
+   },
+   {
+    "word": "many/hours",
+    "text": "hours of work"
+   },
+   {
+    "word": "need_met",
+    "text": "Can go on now"
+   },
+   {
+    "word": "stage_new",
+    "text": "New stage"
+   },
+   {
+    "word": "moved_on",
+    "text": "Something changed before that went through, so nothing was done. Here's how things stand now."
+   },
+   {
+    "word": "ask_gone",
+    "text": "That question isn't open any more."
+   },
+   {
+    "word": "cant_now",
+    "text": "That can't be done now."
+   },
+   {
+    "word": "no_answer",
+    "text": "The game didn't answer. What you did may not have been saved."
+   },
+   {
+    "word": "try_again",
+    "text": "Try again"
+   },
+   {
+    "word": "goes_on_here",
+    "text": "Work that goes on here: {n}"
+   },
+   {
+    "word": "asked_by_many",
+    "text": "{people} ask"
+   },
+   {
+    "word": "heading/who_can_go",
+    "text": "Who can go"
+   },
+   {
+    "word": "send",
+    "text": "Send them"
+   },
+   {
+    "word": "send_one",
+    "text": "Send {person}"
+   },
+   {
+    "word": "go",
+    "text": "Go yourself"
+   },
+   {
+    "word": "least_most",
+    "text": "At least {n}, at most {m}"
+   },
+   {
+    "word": "need_more_people",
+    "text": "{n} more needed"
+   },
+   {
+    "word": "party_full",
+    "text": "No room for more"
+   },
+   {
+    "word": "nobody_going",
+    "text": "Nobody picked yet"
+   },
+   {
+    "word": "if_nobody",
+    "text": "If you send nobody, {people} will go."
+   },
+   {
+    "word": "waits_sent",
+    "text": "Nobody goes unless you send them."
+   },
+   {
+    "word": "odds",
+    "text": "{p}%"
+   },
+   {
+    "word": "odds_unknown",
+    "text": "Nobody knows the chances."
+   },
+   {
+    "word": "odds_none",
+    "text": "can't happen"
+   },
+   {
+    "word": "odds_sure",
+    "text": "certain"
+   },
+   {
+    "word": "party_cold",
+    "text": "These people haven't enough to keep the cold off, so the walk takes a day longer."
+   },
+   {
+    "word": "result",
+    "text": "What happened"
+   },
+   {
+    "word": "hurt",
+    "text": "Hurt, up in {t}"
+   },
+   {
+    "word": "many/meals",
+    "text": "meals"
+   },
+   {
+    "word": "save",
+    "text": "Save"
+   },
+   {
+    "word": "save_new",
+    "text": "Save as new"
+   },
+   {
+    "word": "add",
+    "text": "Add"
+   },
+   {
+    "word": "undo",
+    "text": "Undo"
+   },
+   {
+    "word": "less_share",
+    "text": "Less {card}"
+   },
+   {
+    "word": "more_share",
+    "text": "More {card}"
+   },
+   {
+    "word": "type_share",
+    "text": "Share of {card}"
+   },
+   {
+    "word": "draft",
+    "text": "Not saved yet"
+   },
+   {
+    "word": "idle",
+    "text": "idle"
+   },
+   {
+    "word": "now",
+    "text": "now"
+   },
+   {
+    "word": "after",
+    "text": "after"
+   },
+   {
+    "word": "makes",
+    "text": "Cards that make {store}"
+   },
+   {
+    "word": "makes_none",
+    "text": "No card you have makes {store}."
+   },
+   {
+    "word": "your_day",
+    "text": "Your day"
+   },
+   {
+    "word": "day_of",
+    "text": "{person}'s day"
+   },
+   {
+    "word": "day_of_crew",
+    "text": "The day for {crew}"
+   },
+   {
+    "word": "claims",
+    "text": "Already spoken for: {n}% of your day"
+   },
+   {
+    "word": "over",
+    "text": "{n}% over. {what} won't get done."
+   },
+   {
+    "word": "free_people",
+    "text": "People free: {n}"
+   },
+   {
+    "word": "jobs_waiting",
+    "text": "Jobs that need somebody: {n}"
+   },
+   {
+    "word": "per_hour",
+    "text": "{n} an hour"
+   },
+   {
+    "word": "fills",
+    "text": "full in {d}"
+   },
+   {
+    "word": "empties",
+    "text": "empty in {d}"
+   },
+   {
+    "word": "steady",
+    "text": "steady"
+   },
+   {
+    "word": "store_empty",
+    "text": "empty"
+   },
+   {
+    "word": "full",
+    "text": "full"
+   },
+   {
+    "word": "retired",
+    "text": "No longer done"
+   },
+   {
+    "word": "retired_mix",
+    "text": "{card} is no longer done, so this mix can't run."
+   },
+   {
+    "word": "heading/stores",
+    "text": "Stores"
+   },
+   {
+    "word": "heading/people",
+    "text": "People"
+   },
+   {
+    "word": "more",
+    "text": "Show more"
+   },
+   {
+    "word": "less",
+    "text": "Show less"
+   },
+   {
+    "word": "mix_moved",
+    "text": "This mix was changed somewhere else while you were editing it."
+   },
+   {
+    "word": "keep_mine",
+    "text": "Keep mine"
+   },
+   {
+    "word": "use_saved",
+    "text": "Use the saved one"
+   },
+   {
+    "word": "mix_users",
+    "text": "Also used by {people}"
+   },
+   {
+    "word": "heading/an_hour",
+    "text": "an hour"
+   },
+   {
+    "word": "heading/which_mix",
+    "text": "Mix"
+   },
+   {
+    "word": "heading/name_mix",
+    "text": "Name this mix"
+   },
+   {
+    "word": "delete_mix",
+    "text": "Delete mix"
+   },
+   {
+    "word": "delete_mix_sure",
+    "text": "Delete {mix}? You can't get it back."
+   },
+   {
+    "word": "delete_mix_ruled",
+    "text": "A rule runs {mix}. If you delete the mix, the rule goes too."
+   },
+   {
+    "word": "delete_yes",
+    "text": "Delete"
+   },
+   {
+    "word": "delete_no",
+    "text": "Keep it"
+   },
+   {
+    "word": "heading/finished",
+    "text": "Finished while you were away"
+   },
+   {
+    "word": "heading/still_waiting",
+    "text": "Waiting for you"
+   },
+   {
+    "word": "heading/lost",
+    "text": "Lost while you were away"
+   },
+   {
+    "word": "heading/next_raid",
+    "text": "The next raid"
+   },
+   {
+    "word": "raid_where",
+    "text": "It would go for {place}."
+   },
+   {
+    "word": "raid_takes",
+    "text": "It would take {n} {item}."
+   },
+   {
+    "word": "raid_guard",
+    "text": "Guarded by {who}"
+   },
+   {
+    "word": "raid_unguarded",
+    "text": "Nobody is guarding it."
+   },
+   {
+    "word": "raid_cost",
+    "text": "Guarding costs {cost}"
+   },
+   {
+    "word": "heading/rim",
+    "text": "The Rim"
+   },
+   {
+    "word": "arrived",
+    "text": "Arrived: {n}"
+   },
+   {
+    "word": "on_road",
+    "text": "On the road: {n}"
+   },
+   {
+    "word": "bar_need",
+    "text": "{n} of {all}"
+   },
+   {
+    "word": "first_short",
+    "text": "{place} goes short first."
+   },
+   {
+    "word": "none_short",
+    "text": "No place goes short."
+   },
+   {
+    "word": "heading/goal",
+    "text": "Goal"
+   },
+   {
+    "word": "heading/season",
+    "text": "Season"
+   },
+   {
+    "word": "heading/rate_of",
+    "text": "What changes {store}"
+   },
+   {
+    "word": "season_next",
+    "text": "{season} comes next, in {n} days at most."
+   },
+   {
+    "word": "season_next_one",
+    "text": "{season} comes next, in a day at most."
+   },
+   {
+    "word": "season_open",
+    "text": "Nothing is counting down to the next season."
+   },
+   {
+    "word": "rate_none",
+    "text": "Nothing is changing it."
+   },
+   {
+    "word": "not_counted",
+    "text": "Not counted yet"
+   },
+   {
+    "word": "catching_up",
+    "text": "Catching up on the time away… {percent}%"
+   },
+   {
+    "word": "sound_on",
+    "text": "Sound on"
+   },
+   {
+    "word": "sound_off",
+    "text": "Sound off"
+   }
+  ]
+ }
+}
