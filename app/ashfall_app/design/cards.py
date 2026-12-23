@@ -102,6 +102,14 @@ class EachSeason:
 
 
 @dataclass(frozen=True)
+class SaysLeft:
+    """While `when` holds, a card says how many are left of what it thins, in the page's own word for it."""
+
+    when: Condition
+    word: str
+
+
+@dataclass(frozen=True)
 class Standing:
     """The part only a standing card has. `takes` is for each item of the first thing in `makes`."""
 
@@ -114,6 +122,7 @@ class Standing:
     """Who gets its share once `retired_by` holds. With none, the share is idle."""
     thins: tuple[tuple[StateId, int], ...] = ()
     """What it counts down and never stops for: one of each for that many it makes, down to none."""
+    says_left: SaysLeft | None = None
 
 
 @dataclass(frozen=True)

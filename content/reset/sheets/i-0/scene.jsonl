@@ -1,12 +1,12 @@
 {"id": "cleared_ground", "at": "round the fire's place", "when": "stage:clear_spot>=2", "day": "bare earth, swept of ash", "night": "as by day", "art": "tools/scene, as today", "spot": "clay_hearth"}
 {"id": "camp_fire", "at": "FIRE (8.5, 6.95)", "when": "done:ring_it", "day": "a ring of stones with the wood laid in it, then burning", "night": "as by day", "art": "tools/scene, as today", "spot": "clay_hearth"}
-{"id": "fireback", "at": "behind the fire", "when": "done:build_fireback", "day": "stones piled in a low arc", "night": "as by day", "art": "tools/scene, as today", "spot": "clay_hearth"}
+{"id": "fireback", "at": "behind the fire", "when": "done:build_fireback", "day": "stones piled in a low arc", "night": "as by day", "art": "tools/scene, as today", "spot": "fireback"}
 {"id": "lean_to", "at": "under the ruin wall", "when": "done:build_lean_to", "day": "the lean-to, its open side toward the gap", "night": "as by day", "art": "tools/scene, as today", "spot": "lean_to"}
 {"id": "larder", "at": "the larder's ground", "when": "done:build_larder", "day": "three courses of dry stone and a plank lid", "night": "as by day", "art": "tools/scene, as today", "spot": "larder"}
 {"id": "smoke_rack", "at": "the smoking rack's ground", "when": "done:build_smoke_rack", "day": "the frame and its pole", "night": "as by day", "art": "tools/scene, as today", "spot": "smoking_rack"}
 {"id": "shelter", "at": "SHELTER (15.4, 9.0)", "when": "done:build_shelter", "day": "a hide on a pole frame, a bedroll under it", "night": "as by day", "art": "tools/scene, as today", "spot": "shelter"}
 {"id": "woodstack", "at": "against the wall stub", "when": "done:build_woodstack", "day": "split wood on a stone footing", "night": "as by day", "art": "tools/scene, as today", "spot": "woodstack"}
-{"id": "stones", "at": "RUBBLE", "when": "first_scavenge_opening", "day": "the first stones carried in", "night": "as by day", "art": "tools/scene, as today", "spot": "rubble"}
+{"id": "stones", "at": "RUBBLE", "when": "first_scavenge_opening", "day": "the first stones carried in", "night": "as by day", "art": "tools/scene, as today", "spot": "stone_pile"}
 {"id": "ground_glow", "at": "under the ash round the fire", "when": "seen:t_nightfall", "day": null, "night": "a dull red in the cracks", "art": "tools/scene, as today", "spot": "clay_hearth", "until": "seen:t_morning"}
 {"id": "fire_light", "at": "over everything round the fire", "when": "done:strike_fire", "day": "the fire's light on the ground", "night": "stronger, in the dark", "art": "tools/scene, as today", "spot": "clay_hearth"}
 {"id": "worn_ground", "at": "the ring round the fire and the ways out of it", "when": "cart_news", "day": "trodden paths", "night": "as by day", "art": "tools/scene/grounds, the shapes marked `worn`", "spot": "clay_hearth"}

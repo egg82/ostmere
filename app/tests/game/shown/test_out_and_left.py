@@ -5,10 +5,12 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.api.game.convert import wire_view
+from ashfall_app.design.cards import SaysLeft
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS, Condition, Not
 from ashfall_app.design.ids import BeatId, StateId
 from ashfall_app.economy.limits.pools import MADE
-from ashfall_app.engine.core.ids import StoreId
+from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.api import view
@@ -55,6 +57,23 @@ def test_what_is_left_standing_is_on_the_card_that_cuts_it(made: Catalogue, cut:
     assert [line[:len(said or "")] for line in told(save)] == ([said] if said else [])
     unseen = {beat: since for beat, since in save.story.seen.items() if beat != BeatId("K1")}
     assert not told(replace(save, story=replace(save.story, seen=unseen)))
+
+
+def test_a_card_says_what_is_left_when_its_own_field_says_and_in_its_word(made: Catalogue) -> None:
+    """`says_left` on the card (528): no card is known by name here."""
+    save, cut = late_save(Ids.of(made)), CardId("cut_wood")
+
+    def told(*fields: tuple[Condition, str]) -> list[str]:
+        card = made.cards[cut]
+        assert card.standing
+        own = replace(card, standing=replace(card.standing, says_left=SaysLeft(*fields[0]) if fields else None))
+        [shown] = [c for c in view(save, replace(made, cards={**made.cards, cut: own})).cards if c.card == cut]
+        return list(shown.lines)
+    plain = told()
+    assert told((ALWAYS, "trees_left")) == [*plain, "About 60 loads of wood left standing near the camp"]
+    assert told((Not(ALWAYS), "trees_left")) == plain
+    [other] = [str(s.fields["text"]) for s in made.screens if s.kind == "ui-words" and s.id == "state:queued"]
+    assert told((ALWAYS, "queued")) == [*plain, other]
 
 
 def test_only_what_comes_by_a_claim_has_no_rate_to_write(made: Catalogue) -> None:

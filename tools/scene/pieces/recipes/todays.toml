@@ -124,5 +124,15 @@ length_2 = { today = "day_sixteen.daysixteen_made.road road_over_2 walls" }
 built = { today = "day_four.dayfour_made.woodshed 1 | day_four.dayfour_made.woodshed 2 | day_four.dayfour_made.woodshed 3" }
 
 [sown_beds]
+sown = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3 | day_fifteen.dayfifteen_made.beds 1" }
 green = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3 | day_fifteen.dayfifteen_made.beds 2" }
-frosted = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3 | day_fifteen.dayfifteen_made.beds 2 | day_fifteen.dayfifteen_made.beds_frost 2" }
+green_but_row = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3 | pieces.beds.left row" }
+black_row = { today = "pieces.beds.killed row" }
+bare_row = { today = "pieces.beds.pulled row" }
+green_but_bed = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3 | pieces.beds.left bed" }
+black_bed = { today = "pieces.beds.killed bed" }
+bare_bed = { today = "pieces.beds.pulled bed" }
+green_but_two_beds = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3 | pieces.beds.left two_beds" }
+black_two_beds = { today = "pieces.beds.killed two_beds" }
+bare_two_beds = { today = "pieces.beds.pulled two_beds" }
+white = { today = "pieces.beds.white" }
