@@ -28,7 +28,17 @@ class Known(Protocol):
         """As `Facts.busy`."""
         ...
 
-    def store(self, store: StoreId) -> Held: ...
+    def store(self, store: StoreId) -> Held:
+        """Its `room` is the store's and what the open builds' piles still want, which is what a gift can fill."""
+        ...
+
+    def arcana(self) -> int:
+        """The player's Arcana level (EN84)."""
+        ...
+
+    def on_screen(self, facts: Facts) -> tuple[CardId, ...]:
+        """The cards the page shows now (EN51)."""
+        ...
 
 
 class NothingKnown:
@@ -42,6 +52,12 @@ class NothingKnown:
 
     def store(self, store: StoreId) -> Held:
         return Held(0, None)
+
+    def arcana(self) -> int:
+        return 0
+
+    def on_screen(self, facts: Facts) -> tuple[CardId, ...]:
+        return ()
 
 
 def _nothing_known(economy: Economy, catalogue: Catalogue) -> Known:

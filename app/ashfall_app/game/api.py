@@ -62,7 +62,7 @@ def advance(save: Save, catalogue: Catalogue, now: int, stop: Stop | None = None
 def visit(save: Save, catalogue: Catalogue, now: int, opened: bool, stop: Stop | None = None) -> Visit:
     """Advances, then looks in. `opened` is True when the page has just been opened; a visit also begins an hour after the last
     request. A dawn alone begins none: the page may be open with nobody at it, so `act` begins that one."""
-    came = advance(save, catalogue, now, stop)
+    came = advance(visits.settled(save, catalogue, Seam()), catalogue, now, stop)
     if not came.caught_up:
         return Visit(came.save, False, 0, (), (), (), (), False)
     seen = visits.visit(came.save, catalogue, now, Asks.OPENS if opened else Asks.READS, Seam())
