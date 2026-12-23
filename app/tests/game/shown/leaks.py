@@ -135,7 +135,7 @@ def _stands(facts: Facts, sets: Sets) -> bool:
 
 def _versions(catalogue: Catalogue, facts: Facts, key: LineKey, held: bool) -> list[str]:
     """A record names a line's first version (389): what may be shown is the first at that place and seq whose `when` holds."""
-    there = next(([y for y in each if y.seq == x.seq] for each in catalogue.lines.values() for x in each if x.id == key), [])
+    there = next(([y for y in each if y.seq == x.seq] for each in catalogue.lines.values() for x in each if x.id == key), list[Line]())
     if held:
         return [x.text for x in there]
     return [x.text for x in there if facts.holds(x.when) and facts.holds(x.hush)][:1]

@@ -7,7 +7,7 @@ from functools import cached_property, lru_cache
 from ...design.cards import Card
 from ...design.catalogue import Catalogue
 from ...design.conditions import Facts
-from ...design.records import Line, Screen
+from ...design.records import Line, Screen, Slot
 from ...design.effects import Effect
 from ...design.scenes.moves import Held
 from ...economy.cards import is_open, state_of
@@ -29,7 +29,7 @@ class Words:
 
     def __init__(self, catalogue: Catalogue) -> None:
         self.lines: Mapping[LineKey, Line] = {line.id: line for lines in catalogue.lines.values() for line in lines}
-        self.seats: Mapping[LineKey, tuple[str, Fraction]] = {line.id: (where, line.seq) for where, lines in catalogue.lines.items() for line in lines}
+        self.seats: Mapping[LineKey, tuple[Slot | str, Fraction]] = {line.id: (where, line.seq) for where, lines in catalogue.lines.items() for line in lines}
         """Where each line plays. All the lines of one seat are versions of one another."""
         self.own: Mapping[str, str] = {s.id: str(s.fields.get("plural") or s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words"}
         self.people: dict[str, list[Screen]] = {}

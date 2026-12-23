@@ -2,6 +2,7 @@
 from fractions import Fraction
 
 from ...design.effects import Effect
+from ...design.records import Slot
 from ...economy.changes import claimed
 from ...engine.core.ids import LineKey, StoreId
 from ...story import questions
@@ -35,7 +36,7 @@ def _question(d: Desk, shown: Shown) -> QuestionView:
         soon=q.left is not None and q.left.soon, links=())
 
 
-def questions_lines(d: Desk, where: str, taken: set[tuple[str, Fraction]]) -> tuple[str, ...]:
+def questions_lines(d: Desk, where: str, taken: set[tuple[Slot | str, Fraction]]) -> tuple[str, ...]:
     """What the card says besides its buttons and the lines that the record names."""
     return tuple(d.text(line) for line in questions.versions(d.catalogue, where, d.facts) if (where, line.seq) not in taken and line.text)
 
