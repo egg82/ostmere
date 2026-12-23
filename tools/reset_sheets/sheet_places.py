@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from itertools import pairwise
 from pathlib import Path
 
 from sheet_check import Names
@@ -21,6 +22,8 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
         out += [f"{sheet.id}: {x}" for x in (*_pages(sheet, places, pictures), *_stands(sheet, ids, drawn, names))]
     for page in pages:
         out += [f"page {page['place']}: {w}" for key, listed in (("name", None), ("picture", pictures)) for w in _cases(page[key], key, listed, names)]
+    for drawing in shared(root, "pictures"):
+        out += [f"picture {drawing['picture']}: {w}" for w in _seen(drawing, names)]
     for spot in spots:
         out += [f"spot {spot['id']}: {w}" for c in spot.get("instead", []) for w in (*names.wrong(c["when"]), *_listed(c["spot"], "spot", ids - UNMARKED - {spot["id"]}))]
     return out
@@ -71,6 +74,19 @@ def _cases(value: str | list[Record] | None, key: str, listed: set[str] | None, 
         yield from _listed(case[key], key, listed)
     if not cases or cases[-1]["when"] != "always":
         yield f"no {key} that always holds"
+
+
+def _seen(picture: Record, names: Names) -> Iterator[str]:
+    """Its views, the largest first, and when there is ash on it."""
+    if "ash" in picture:
+        yield from names.wrong(picture["ash"])
+    views: list[Record] = picture.get("views") or []
+    for view in views:
+        yield from names.wrong(view["when"])
+    if views and views[-1]["when"] != "always":
+        yield "no view that always holds"
+    if any(small > large for one, after in pairwise(views) for large, small in zip(one["size"], after["size"], strict=True)):
+        yield "a later view is larger than the one before it, so the picture would shrink"
 
 
 def _listed(value: str | None, key: str, listed: set[str] | None) -> Iterator[str]:

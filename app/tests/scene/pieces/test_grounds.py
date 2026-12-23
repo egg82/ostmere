@@ -10,12 +10,11 @@ from grounds import build   # tools/scene, on the path from the line above
 from grounds.lay import air, materials
 
 BOOK, SIZES, SPOTS = build.recipes(), build.sizes(), build.rows("spots.jsonl")
-SHEET_FAULT = pytest.mark.xfail(strict=True, reason="the sheet's row runs down out of the picture from its last line")
 
 
 def with_places() -> list[object]:
     kept = [s for s in SPOTS if s["picture"] in BOOK and s.get("at") and s["holds"]]
-    return [pytest.param(s, id=s["id"], marks=SHEET_FAULT if s["id"] == "ridge_wall" else ()) for s in kept]
+    return [pytest.param(s, id=s["id"]) for s in kept]
 
 
 @pytest.mark.parametrize("spot", with_places())

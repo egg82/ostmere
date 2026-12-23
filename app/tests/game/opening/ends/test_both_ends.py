@@ -1,14 +1,18 @@
 """Both answers of the opening, given and then left alone: the town they come to by themselves is the one that the hand-over's records say, and
 it still is after the first dawn. The question is put on the page; everything after it is what a player taps, and time."""
 from functools import cache
+from typing import Any
 
 import pytest
 
+from ashfall_app.design.evaluate import first
 from ashfall_app.design.ids import PLAYER, StateId, StretchId
 from ashfall_app.economy.state import CardShare, MixRule, Otherwise
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.game.actions import RunMix, SaveMix, SetRules
-from ashfall_app.game.api import advance, visit
+from ashfall_app.game.api import advance, new_save, visit
+from ashfall_app.game.joint import facts_of
+from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode, encode
 from tests.economy.small import DAY, HOUR
 from tests.game.opening import test_handover as handed
@@ -63,3 +67,18 @@ def test_after_the_first_dawn_nothing_of_the_opening_is_left_over(play: str) -> 
     assert save.economy.orders.queue == () and all(day.tap is None and not day.bars for day in save.economy.days.values())
     cards = handed.made().cards
     assert not [c for m in save.economy.mixes for c in handed.shares(save, m.id) if cards[CardId(c)].stretch == "i-0"]
+
+
+def shown(save: Save) -> object:
+    """How much of the town's picture is in sight: the first of its views that holds."""
+    [town] = [s for s in handed.made().screens if s.kind == "pictures" and s.id == "town"]
+    views: Any = town.fields["views"]
+    return first(views, facts_of(save, handed.made(), Seam()).holds)
+
+
+@pytest.mark.parametrize("play", handed.PLAYS)
+def test_the_towns_picture_is_no_smaller_once_the_opening_is_over(play: str) -> None:
+    """Ruling 526. It grew during the opening, and no later view holds yet."""
+    was, now = handed.pair(play)
+    assert shown(new_save(handed.made(), 7, 20 * HOUR)) == (480, 288)
+    assert [shown(save) for save in (was, now)] == [(576, 352)] * 2

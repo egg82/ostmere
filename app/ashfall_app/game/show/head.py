@@ -12,7 +12,7 @@ from ...design.parts.levels import Level
 from ...design.records import Slot
 from ...design.saying.words import digits
 from ...economy.hands.people import in_town
-from ...economy.limits.held import first_out
+from ...economy.limits.held import gone_out
 from ...economy.settling.spans import reaches
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.segments import Segment
@@ -203,6 +203,5 @@ def _store(d: Desk, store: StoreId) -> StoreView:
 
 def _out(d: Desk, store: StoreId) -> tuple[str, ...]:
     """What wants some of an empty store and gets none of it, by its rate's `out_as`."""
-    stopped = {str(line.source) for line in d.at.table.lines if line.store == store and line.want < 0 and not line.gets}
-    rates = (d.catalogue.effects[EffectId(name)] for name in first_out(d.at.town, store) if name in stopped)
+    rates = (d.catalogue.effects[EffectId(name)] for name in gone_out(d.at.town, d.at.table, store))
     return tuple(d.words.own[f"state:{rate.out_as}"] for rate in rates if rate.out_as)
