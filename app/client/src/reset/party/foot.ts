@@ -1,5 +1,6 @@
 // What stands at the foot of the screen while a party is picked: how it would end for the party as it is now, what stops it, and Send.
 import { el, setText } from "../../ui/dom";
+import { MoreCue } from "../../ui/morecue";
 import { items } from "../shell/amounts";
 import { span } from "../shell/clock";
 import { reasons } from "../shell/refusal";
@@ -19,6 +20,7 @@ export class Foot {
   readonly note = el("p", "party-note");
   private readonly odds = el("ul", "outcomes");
   private readonly trip = el("p", "party-trip");
+  private readonly cues: MoreCue[];
   /** What was last known of the ways it can end, so that the names stay while the figures are asked for. */
   private last: Party | null = null;
 
@@ -27,7 +29,10 @@ export class Foot {
     this.note.setAttribute("role", "status");
     this.odds.setAttribute("aria-live", "polite");
     this.odds.setAttribute("aria-atomic", "true");
-    this.node.append(this.odds, this.trip, this.note, doing.said, this.button);
+    const words = el("div", "foot-words");
+    words.append(this.note, doing.said, this.trip);
+    this.node.append(this.odds, words, this.button);
+    this.cues = [new MoreCue(this.odds, this.odds), new MoreCue(words, words)];
     this.button.addEventListener("click", tap);
   }
 
@@ -58,6 +63,15 @@ export class Foot {
     else this.button.removeAttribute("aria-busy");
     if (this.ready(card, pick)) this.button.removeAttribute("aria-disabled");
     else this.button.setAttribute("aria-disabled", "true");
+    for (const cue of this.cues) cue.update();
+  }
+
+  /** What was just said makes the foot taller, and near the top of its card a taller foot reaches below the screen. The browser
+   * takes a stuck foot's button for one in view, so the page is moved by what is short. */
+  keepOnScreen(): void {
+    const floor = window.innerHeight - parseFloat(getComputedStyle(this.node).bottom);
+    const under = this.button.getBoundingClientRect().bottom - floor;
+    if (under > 0) window.scrollBy(0, under + 8);
   }
 
   private label(pick: Pick, names: readonly string[]): Parameters<ScreenContext["word"]> {

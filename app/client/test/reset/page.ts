@@ -33,7 +33,7 @@ class Watch {
 /** The page once its first line is up. `change` may break the server first. */
 export async function page(names: string[], change: (server: FixtureServer) => void = () => undefined): Promise<Page> {
   install();
-  Object.assign(globalThis, { IntersectionObserver: Watch });
+  Object.assign(globalThis, { IntersectionObserver: Watch, getComputedStyle: () => ({ bottom: "0px" }) });
   Object.assign(window, { scrollTo: () => undefined, scrollBy: () => undefined });
   fakeDocument.body.replaceChildren();
   const made = document.createElement("div");

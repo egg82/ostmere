@@ -1,5 +1,6 @@
 // Sending people (SC27 to SC29), a card's settings (SC30) and how a job ended (SC31), on the payloads of fixtures/reset/sending.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import type { FakeEl } from "../fake-dom";
 import { page, wait, type Page } from "./page";
 
@@ -97,3 +98,28 @@ assert.deepEqual(card(p, "c20").querySelectorAll(".hurt-until").map((n) => n.tex
 assert.equal(card(p, "c20").querySelector(".ended-as")!.textContent, "The ladder goes");
 p = await page(["sending/ended_well"]);
 assert.deepEqual(p.root.querySelectorAll(".gone-name").map((n) => n.textContent), ["Wash the brushes"]);
+
+// a part of the foot that runs past what it shows says so, and after a Send that wasn't done the button is brought back on screen
+for (const then of [["refused/left_out"], []]) {
+  p = await page(["sending/board", ...then], (s) => { if (then.length === 0) s.act = () => Promise.reject(new Error("offline")); });
+  c = await open(p, "c20");
+  const [odds, words] = [c.querySelector(".outcomes")!, c.querySelector(".foot-words")!];
+  for (const part of [odds, words]) Object.assign(part, { scrollHeight: 300, clientHeight: 100, scrollTop: 0 });
+  const moved: number[] = [];
+  Object.assign(globalThis, { getComputedStyle: () => ({ bottom: "120px" }) });
+  Object.assign(window, { innerHeight: 640, scrollBy: (_x: number, y: number) => { moved.push(y); } });
+  Object.assign(send(c), { rect: { top: 650, bottom: 738, left: 0, right: 360, width: 360, height: 88 } });
+  assert.deepEqual(moved, [], "nothing moves on opening a card");
+  send(c).click();
+  await wait(20);
+  assert.deepEqual([moved, odds.classList.contains("more"), words.classList.contains("more")], [[226], true, true]);
+}
+
+// the fake DOM lays nothing out, so the rules that hold Send on screen and fade what runs past are read; a render measured them
+const rules = (file: string): string => readFileSync(`src/reset/css/${file}.css`, "utf8");
+const has = (file: string, rule: RegExp): void => { assert.ok(rule.test(rules(file)), `${file}.css has no ${String(rule)}`); };
+has("party", /^\.party-foot \{ display: flex; flex-direction: column; box-sizing: border-box; max-height: calc\(100dvh - [^;]*var\(--bar-h\)\); \}$/m);
+for (const part of ["outcomes", "foot-words"]) has("party", new RegExp(`^\\.${part} \\{[^}]*overflow-y: auto`, "m"));
+has("party", /^\.party-foot > \.main-button \{ flex: none;/m);
+has("questions", /^\.moved \{ max-height: \d+dvh; overflow-y: auto; \}$/m);
+has("shell", /^\.more \{[^}]*mask-image: linear-gradient/m);

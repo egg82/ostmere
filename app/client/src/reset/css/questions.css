@@ -5,6 +5,7 @@
 .question-text { padding: 1rem 0 .25rem; }
 .question-text > p { max-width: 40rem; margin: .75rem 0 0; font-size: var(--t-story); line-height: 1.4; color: var(--ink-hi); }
 .moved:empty { display: none; }
+.moved { max-height: 20dvh; overflow-y: auto; }
 .moved { flex: 1 0 100%; box-sizing: border-box; margin: 0; padding: .4rem .75rem; font-weight: 500; color: var(--ink-hi); border-left: 3px solid var(--ember); background: var(--ask-ground); }
 .asks { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
 .asker { display: flex; flex-wrap: wrap; min-width: 0; align-items: center; gap: .5rem; font-weight: 500; color: var(--ink-hi); }

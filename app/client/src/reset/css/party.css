@@ -30,17 +30,20 @@
 
 .party-foot { position: sticky; z-index: 2; bottom: var(--bar-h); margin: .9rem -1rem -1rem; padding: .6rem 1rem .75rem; background: var(--bg); border-top: 1px solid var(--ink-dim); }
 .party-board > .party-foot { margin-top: .9rem; }
-.outcomes { max-height: 20dvh; overflow-y: auto; }
+/* The foot is never taller than the screen leaves: the odds give way first, then the words under them, and Send never does. */
+.party-foot { display: flex; flex-direction: column; box-sizing: border-box; max-height: calc(100dvh - var(--goal-h, 0px) - var(--bar-h)); }
+.outcomes { flex: 0 1000 auto; min-height: 2.5rem; max-height: 20dvh; overflow-y: auto; }
+.foot-words { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
 .outcome { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; column-gap: .5rem; padding: .1rem 0 .25rem; line-height: 1.25; }
 .outcome > .letter { align-self: start; margin-top: .15em; }
 .outcome-n { font-weight: 700; color: var(--ink-hi); font-variant-numeric: tabular-nums; }
 .chance { grid-column: 2 / 4; height: 4px; margin-top: .15rem; background: var(--track); position: relative; }
 .chance::before { content: ""; position: absolute; inset: 0; background: var(--ink-dim); transform: scaleX(var(--full)); transform-origin: 0 0; }
 .unknown { color: var(--ink-hi); font-style: italic; }
-.card-body .party-foot > p { margin-top: .3rem; }
+.card-body .foot-words > p { margin-top: .3rem; }
 .party-trip { font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
 .party-note { font-weight: 500; color: var(--ink-hi); }
-.party-foot > .main-button { width: 100%; margin-top: .5rem; }
+.party-foot > .main-button { flex: none; width: 100%; margin-top: .5rem; }
 .party-foot > .main-button[aria-disabled="true"] { cursor: default; color: var(--ink-dim); background: var(--raise); box-shadow: inset 0 0 0 1px var(--ink-dim); }
 
 .setting + .setting { margin-top: 1rem; }
@@ -80,8 +83,8 @@
 
 @media (min-width: 48rem) {
   .could-go-list { display: grid; grid-template-columns: 1fr 1fr; }
-  .party-foot { bottom: 0; }
-  .party-foot > .main-button { width: auto; min-width: 12rem; }
+  .party-foot { bottom: 0; max-height: calc(100dvh - var(--goal-h, 0px) - 3rem); }
+  .party-foot > .main-button { align-self: flex-start; width: auto; min-width: 12rem; }
   .setting-row { display: grid; grid-template-columns: 14rem minmax(0, 1fr); align-items: center; column-gap: 1rem; }
   .setting-row > .choices { margin-top: 0; }
 }

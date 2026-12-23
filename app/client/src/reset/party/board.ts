@@ -128,6 +128,9 @@ class Board implements Part {
       this.theirs = false;
       if (!this.node.hidden && this.card) this.lookAgain(this.card);
     }
-    else if (got && !got.view) await this.ctx.actions.open();   // refused against this very count: what is on screen is old
+    else {
+      if (got && !got.view) await this.ctx.actions.open();   // refused against this very count: what is on screen is old
+      foot.keepOnScreen();
+    }
   }
 }
