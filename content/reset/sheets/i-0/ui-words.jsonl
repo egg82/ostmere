@@ -55,3 +55,4 @@
 {"id": "coming_new", "kind": "state", "text": "something new", "where": "the head of the page", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.next.unnamed"}
 {"id": "coming_later", "kind": "state", "text": "further on", "where": "the head of the page", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.next.later"}
 {"id": "first_mix", "kind": "state", "text": "Main", "where": "mix editor", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.default"}
+{"id": "mix_after", "kind": "state", "text": "then {mix}", "where": "mix editor", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.hands.then"}

@@ -3,11 +3,11 @@ from dataclasses import replace
 
 from ashfall_app.design.cards import Again, ByCrew, Card, Standing
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS
+from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.design.effects import PersonTarget
 from ashfall_app.design.records import Screen
-from ashfall_app.economy.state import QueuedRun
+from ashfall_app.economy.state import CardShare, QueuedRun
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.actions import SetQueue
 from ashfall_app.game.api import Done, act, view, visit
@@ -62,3 +62,14 @@ def test_after_the_opening_a_card_of_the_mix_has_no_end() -> None:
     save = mixed(catalogue)
     after = replace(save, story=replace(save.story, opened=save.story.opened | {catalogue.stretches[1].id}))
     assert row(after, catalogue).done_work is None
+
+
+def test_a_line_that_is_retired_is_off_the_page_and_its_mix_names_the_heir() -> None:
+    catalogue = made()
+    pick = catalogue.cards[PICK]
+    assert pick.standing is not None
+    gone = replace(pick, standing=replace(pick.standing, retired_by=ALWAYS, share_to=(Case(ALWAYS, HAUL),)))
+    after = replace(catalogue, cards={**catalogue.cards, PICK: gone})
+    seen = view(visit(mixed(catalogue), after, HOUR, True).save, after)
+    assert [c.card for c in seen.cards if c.card in (PICK, HAUL)] == [HAUL]
+    assert [m.parts for m in seen.mixes] == [(CardShare(HAUL, 10_000),)]

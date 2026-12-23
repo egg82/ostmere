@@ -148,7 +148,7 @@ export class Shell {
     if (last) {
       const at = this.mounted === last.screen ? window.scrollY : this.scrolls.get(last.screen) ?? 0;
       this.places.set(last.key, at);
-      if (this.visits.any) this.under.set(last.key, last.screen);
+      if (this.visits.any || this.waitsUnder(last, key)) this.under.set(last.key, last.screen);
       else last.screen.left?.();
     }
     let screen = this.under.get(key);
@@ -174,7 +174,13 @@ export class Shell {
     return at ? "from the keyboard" : "moved";
   }
 
+  /** In the opening a scene over the work page isn't leaving it: the cards stand where they stood when it has been read. */
+  private waitsUnder(was: { key: string }, now: string): boolean {
+    return this.shown?.opened !== null && was.key === "home" && now === "scene";
+  }
+
   private letGo(): void {
+    if (this.up?.key === "scene" && this.under.has("home")) return;
     for (const screen of this.under.values()) if (screen !== this.up?.screen) screen.left?.();
     this.under.clear();
   }

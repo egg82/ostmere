@@ -16,6 +16,7 @@ from ...design.scenes.moves import Held
 from ...economy.cards import is_open, state_of
 from ...economy.changes import held
 from ...economy.changes import price as due
+from ...economy.hands.mixes import retired
 from ...economy.loop import Instant, Loop
 from ...economy.stages import finished, goes, price, unlisted
 from ...economy.stores import Town, shut
@@ -126,7 +127,7 @@ class Desk:
 
     def _shows(self, card: Card) -> bool:
         town = self.at.town
-        if unlisted(card):
+        if unlisted(card) or retired(town, card.id):
             return False
         if goes(card):
             return is_open(town, card)
