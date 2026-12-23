@@ -1297,7 +1297,8 @@ export interface components {
         Why: "stale" | "gone" | "greyed" | "short" | "busy" | "left_out" | "party_size" | "not_offered" | "bad_shape";
         /**
          * Word
-         * @description One of the page's own words that this view needs.
+         * @description One of the page's own words that this view needs, by its id in the sheets. The one text that can hold a blank in braces: the
+         *     page fills it from what is beside it in the view.
          */
         Word: {
             word: components["schemas"]["Id"];
