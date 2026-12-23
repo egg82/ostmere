@@ -10,13 +10,15 @@ from ..catalogue import Catalogue
 from ..conditions import ALWAYS, Atom, Condition, Fact, Join, Name, Not, Op
 from ..effects import BillTarget, CardTarget, CrewTarget, PersonTarget, SceneTarget, StateTarget, StoreTarget
 from ..ids import EffectId, StateId, StretchId, SumId
-from ..records import Beat, Close, Line, Slot, StateKind
+from ..records import Beat, Line, Slot, StateKind
 from ..sets import set_problems
 from ..sum_language import Ref, nodes
 from .source import is_record
 
 GAMES = {Fact.STATE: ("away", "just_back"), Fact.DAYS: ("start",), Fact.VISITED: ("start",)}
 """Names format.md gives every condition, with no record."""
+PLAIN = frozenset({str, int, bool, Fraction})
+"""Types that hold no condition."""
 type Homes = Mapping[Fact, Mapping[str, int]]
 
 
@@ -34,19 +36,27 @@ def _parts(kind: type) -> tuple[str, ...]:
     return tuple(f.name for f in fields(kind))
 
 
-def conditions(value: Any, *, later: bool = False) -> Iterator[tuple[Condition, bool]]:
+def conditions(value: Any) -> list[tuple[Condition, bool]]:
     """Each condition in a record, and whether it may name a later sheet's, as only `retired_by` may,
     with the `share_to` that is read while it holds."""
-    if isinstance(value, Atom | Not | Join):
-        yield value, later
+    found: list[tuple[Condition, bool]] = []
+    _gather(value, False, found)
+    return found
+
+
+def _gather(value: object, later: bool, found: list[tuple[Condition, bool]]) -> None:
+    kind = type(value)
+    if isinstance(value, (Atom, Not, Join)):
+        found.append((value, later))
     elif is_dataclass(value):
-        for name in _parts(type(value)):
+        for name in _parts(kind):
             held = getattr(value, name)
-            if held is not None and not isinstance(held, str | int | Fraction):
-                yield from conditions(held, later=later or isinstance(value, Standing) and name in ("retired_by", "share_to"))
+            if held and type(held) not in PLAIN:
+                _gather(held, later or kind is Standing and name in ("retired_by", "share_to"), found)
     else:
         for inner in _held(value):
-            yield from conditions(inner, later=later)
+            if inner and type(inner) not in PLAIN:
+                _gather(inner, later, found)
 
 
 def atoms(when: Condition) -> Iterator[Atom]:
@@ -95,13 +105,25 @@ def _records(made: Catalogue) -> Iterator[tuple[str, int, Any]]:
     yield from ((f"{r.stretch}/carried/{r.id}", len(order), r) for r in made.carried)
 
 
-def _bars(closes: list[tuple[int, Close]], untils: Mapping[str, Condition], name: str, at: int, record: Any) -> list[Condition]:
-    """What later stretches' `closes` (EN34) and its own carried row's `until` put at the end of this record's conditions."""
-    talk = isinstance(record, Line) and record.where in (Slot.CHATTER, Slot.NAG, Slot.JOURNAL, Slot.SCREEN)
-    bare = name.rpartition("/")[2]
-    bars: list[Condition] = [Not(c.when) for order, c in closes if order > at
-                             if bare in (*c.questions, *c.cards) or talk and record.stretch in c.talk]
-    return [*bars, Not(untils[name])] if name in untils else bars
+class _Closes:
+    """Every stretch's `closes` (EN34), by what each one shuts."""
+
+    def __init__(self, made: Catalogue) -> None:
+        self.all = [(s.order, Not(c.when)) for s in made.stretches for c in s.closes]
+        self.named, self.talk = dict[str, set[int]](), dict[str, set[int]]()
+        for i, c in enumerate(c for s in made.stretches for c in s.closes):
+            for name in (*c.questions, *c.cards):
+                self.named.setdefault(name, set()).add(i)
+            for stretch in c.talk:
+                self.talk.setdefault(stretch, set()).add(i)
+
+    def bars(self, untils: Mapping[str, Condition], name: str, at: int, record: Any) -> list[Condition]:
+        """What later stretches' `closes` and its own carried row's `until` put at the end of this record's conditions."""
+        shut = self.named.get(name.rpartition("/")[2], frozenset[int]())
+        if isinstance(record, Line) and record.where in (Slot.CHATTER, Slot.NAG, Slot.JOURNAL, Slot.SCREEN):
+            shut = shut | self.talk.get(record.stretch, frozenset[int]())
+        bars: list[Condition] = [bar for order, bar in map(self.all.__getitem__, sorted(shut)) if order > at]
+        return [*bars, Not(untils[name])] if name in untils else bars
 
 
 def _own(when: Condition, bars: list[Condition]) -> Condition:
@@ -145,10 +167,10 @@ def _blank_cases(made: Catalogue, order: Mapping[StretchId, int], line: Line,
 def names(made: Catalogue) -> Iterator[str]:
     homes, seen = _homes(made), dict[tuple[int, int, bool], list[str]]()
     order = {s.id: s.order for s in made.stretches}
-    closes = [(s.order, c) for s in made.stretches for c in s.closes]
+    closes = _Closes(made)
     untils = {f"{r.stretch}/{r.id}": r.until for r in made.carried if r.until is not None}
     for name, at, record in _records(made):
-        bars = _bars(closes, untils, name, at, record)
+        bars = closes.bars(untils, name, at, record)
         if isinstance(record, Beat | Line):
             yield from (f"{name}: {p}" for p in _hushers(made, record.hush))
             record = replace(record, hush=ALWAYS)
