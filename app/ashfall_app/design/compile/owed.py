@@ -2,12 +2,11 @@
 shorter: whoever reads a field takes it off."""
 from collections.abc import Mapping
 
-from ..cards import Card, Standing
+from ..cards import Card
 from ..effects import Effect
 from ..records import Answer, Screen, StateDef, Stretch
 
 FIELDS: Mapping[tuple[type, str], str] = {
-    (Card, "at_share"): "E3", (Standing, "share_to"): "E3",
     (Stretch, "drops_waiting"): "E7", (Answer, "claimed_by"): "E8",
     (StateDef, "goes_out"): "L3", (Effect, "goes_out_with"): "L3", (Effect, "pool"): "L3",
     (Card, "spot"): "P9", (Screen, "goes_with"): "P9", (Screen, "idle"): "P9", (Screen, "instead"): "P9"}

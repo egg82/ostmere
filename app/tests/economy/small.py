@@ -11,7 +11,8 @@ from ashfall_app.design.ids import EffectId, PersonId, PlaceId, StateId, Stretch
 from ashfall_app.design.records import Answer, Question, StateDef, StateKind, Stretch
 from ashfall_app.economy.cards import set_now, state_of
 from ashfall_app.economy.live import LiveFacts
-from ashfall_app.economy.loop import Asks, Loop
+from ashfall_app.economy.loop import NOW, Asks, Loop
+from ashfall_app.economy.shares import Worker
 from ashfall_app.economy.state import Economy, Trip
 from ashfall_app.economy.stores import Backing, Town
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
@@ -62,7 +63,7 @@ OPEN: dict[Name, Value] = {(Fact.OPENED, "one"): True}
 class Played(Loop):
     """A town that is told `given`, and in which a setting that falls is set."""
 
-    def __init__(self, economy: Economy, made: Catalogue, given: Mapping[Name, Value], asks: Asks) -> None:
+    def __init__(self, economy: Economy, made: Catalogue, given: Mapping[Name, Value], asks: Asks = NOW) -> None:
         super().__init__(economy, made, facts_of(made, given), asks)
         self.given = given
 
@@ -75,9 +76,14 @@ class Played(Loop):
 def begun(economy: Economy, made: Catalogue, facts: Mapping[Name, Value] = OPEN, hands: Mapping[str, Number] | None = None,
           backings: Callable[[Town], tuple[Backing, ...]] = lambda _: (), out: int | None = None, **more: Any) -> Played:
     """`out` is the hours every party is gone for a stage, and those picked go as soon as the card lets them. `more` is the other seams."""
-    working = {CardId(c): Fraction(n) for c, n in (hands or {}).items()}
+    working = pinned(hands or {})
     return Played(economy, made, facts, Asks(lambda _: working, backings, leaves,
-                                                             lambda _town, _card, _trip: None if out is None else out * HOUR, **more))
+                                             lambda _town, _card, _trip: None if out is None else out * HOUR, **more))
+
+
+def pinned(hands: Mapping[str, Number]) -> tuple[Worker, ...]:
+    """So many hands on each card, who do nothing else."""
+    return tuple(Worker(((PersonId(f"on_{c}"), Fraction(n)),), ({CardId(c): Fraction(1)},)) for c, n in hands.items())
 
 
 def leaves(town: Town, job: Card) -> Trip | None:
