@@ -3,6 +3,8 @@ mark only where its number is owed or the save has nothing to count."""
 import random
 from dataclasses import replace
 
+import pytest
+
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact
 from ashfall_app.design.facts import KeptFacts
@@ -21,8 +23,8 @@ from ashfall_app.game.save import Save
 from ashfall_app.story.lines import UNKNOWN, fill, versions, worth
 from ashfall_app.story.reading import Working
 
-SEEDS = range(1)
-"""One save: it says some 1,250 lines, and a second would take the test past half its ceiling on a slow runner (tests/time_gate.py)."""
+PARTS = 2
+"""One save says some 1,250 lines, and half of them at a time stay well under the ceiling on a slow runner (tests/time_gate.py)."""
 
 
 def rolled(made: Catalogue, seed: int) -> Save:
@@ -54,11 +56,12 @@ def excused(made: Catalogue, blank: Blank, facts: KeptFacts, save: Save) -> bool
     return False
 
 
-def faults(made: Catalogue, seed: int) -> tuple[int, list[str]]:
-    save = rolled(made, seed)
+def faults(made: Catalogue, part: int) -> tuple[int, list[str]]:
+    save = rolled(made, 0)
     work = Working(save.story, made, facts_of(save, made, Seam()), since(save.calendar), numbers(save, made, Seam()))
+    mine = tuple(made.lines)[part::PARTS]
     spoken, found = 0, list[str]()
-    for line in (each for where in made.lines for each in versions(made, where, work.facts) if each.blanks):
+    for line in (each for where in mine for each in versions(made, where, work.facts) if each.blanks):
         spoken += 1
         said = fill(work, line)
         if "{" in said:
@@ -74,7 +77,7 @@ def faults(made: Catalogue, seed: int) -> tuple[int, list[str]]:
     return spoken, found
 
 
-def test_en73_every_line_a_random_save_can_pick_is_said(made: Catalogue) -> None:
-    for seed in SEEDS:
-        spoken, found = faults(made, seed)
-        assert spoken and found == [], seed
+@pytest.mark.parametrize("part", range(PARTS))
+def test_en73_every_line_a_random_save_can_pick_is_said(made: Catalogue, part: int) -> None:
+    spoken, found = faults(made, part)
+    assert spoken > 300 and found == []
