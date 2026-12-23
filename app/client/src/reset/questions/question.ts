@@ -59,11 +59,12 @@ class QuestionScreen implements Screen {
   draw(view: View): void {
     const asked = this.ctx.asking.asked(view);
     if (!asked || asked === this.asked) return;   // the same view again: what is picked stays
-    const first = this.asked?.question !== asked.question;
+    const was = this.asked, first = was?.question !== asked.question;
     this.asked = asked;
+    if (!first && this.named(was, asked, view)) return;
     if (first) {
       setText(this.moved, "");
-      if (!isChange(asked)) void this.ctx.actions.look({ question_ids: [asked.question] }).catch(() => undefined);   // its mark stays till the next time
+      if (!isChange(asked)) void this.opened(asked).catch(() => undefined);
     }
     setText(this.back, this.ctx.word("back"));
     setText(this.find, this.ctx.word("answer"));
@@ -74,6 +75,22 @@ class QuestionScreen implements Screen {
     this.node.classList.toggle("wide", this.answers.node.className === "sides");
     this.pick(null);
     if (first) this.text.focus({ preventScroll: true });
+  }
+
+  /** Whoever asks it is met by its being opened, so the view after that is the first to name them. */
+  private async opened(q: Wire["Question"]): Promise<void> {
+    await this.ctx.actions.look({ question_ids: [q.question] });
+    if (q.new) await this.ctx.actions.open();
+  }
+
+  /** Whether nothing but who asks is other than it was. Then only that is drawn: the pick stays, and so does the mark till the next time. */
+  private named(was: Asked | null, now: Asked, view: View): boolean {
+    if (!was || isChange(was) || isChange(now)) return false;
+    const like = { ...now, asks: was.asks, new: was.new };
+    if (JSON.stringify(like) !== JSON.stringify(was)) return false;
+    this.asked = { ...now, new: was.new };
+    this.text.querySelector(".asks")?.replaceWith(whoAsks(this.ctx, this.asked, view, true));
+    return true;
   }
 
   /** What follows from answering, and from not answering. */

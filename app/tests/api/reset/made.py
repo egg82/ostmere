@@ -136,6 +136,12 @@ def three_ask() -> r.Shown:
     return r.Shown(kind="view", view=view.model_copy(update={"questions": [*view.questions[:-1], newest]}))
 
 
+def unmet_asks() -> r.Shown:
+    """The newest question hasn't been opened, and whoever asks it isn't met."""
+    view = questions().view
+    return r.Shown(kind="view", view=view.model_copy(update={"questions": [*view.questions[:-1], view.questions[-1].model_copy(update={"asks": []})]}))
+
+
 def answered(q: str, **over: object) -> r.Shown:
     """The save after `q` was answered."""
     left = questions().view
@@ -324,7 +330,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "asked/reply": lambda: answered("q1", scene=w.Scene(scene_id="b5", picture=picture("street", Light.DAY, 3), moved=[], lines=[
         line(1, "Red, then. I'll want the big brush.", Voice.PERSON, ORLA)])),
     "asked/moved": lambda: refused(Why.STALE, now=questions(have=2.96).view),
-    "asked/gone": lambda: refused(Why.GONE, now=without("q1")), "asked/three": three_ask,
+    "asked/gone": lambda: refused(Why.GONE, now=without("q1")), "asked/three": three_ask, "asked/unmet": unmet_asks,
     "talk/hard": lambda: view(**{**thirty_and_asks(), **talk.hard()}), "talk/quiet": lambda: view(**talk.quiet_day()),
     "talk/raid": lambda: view(**talk.raid()), "talk/reply": lambda: answered("q1", **talk.reply()),
     "talk/hushed": lambda: view(home=talk.hushed()), "home/short": lambda: view(home=talk.home_short(), questions=questions().view.questions[2:]),
