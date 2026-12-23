@@ -4,7 +4,7 @@ import type { Wire } from "../../src/api/reset";
 import { fixtureArt } from "../../fixtures/reset-art";
 import { Pictured } from "../../src/reset/scene/picture";
 import { under } from "../../src/reset/places/looking";
-import { FakeEvent, type FakeEl } from "../fake-dom";
+import { fakeDocument, FakeEvent, type FakeEl } from "../fake-dom";
 import { page, payload, type Page } from "./page";
 
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
@@ -28,6 +28,7 @@ assert.deepEqual(buttons.map((b) => b.getAttribute("aria-label")), drawn.map((f)
 
 // laid out on a phone: no smaller than its own pixels, and scrolled to where something is happening
 const box = one(p, ".looking-box");
+const scrolled = box as FakeEl & { scrollLeft: number; scrollTop: number };
 const art = one(p, ".looking-art");
 const size = (w: number, h: number): void => { Object.assign(box, { clientWidth: w, clientHeight: h }); };
 size(360, 222);
@@ -35,13 +36,13 @@ const focus = view.picture.focus ?? { x: view.picture.width / 2, y: view.picture
 const again = async (): Promise<void> => { all(p, ".tab").find((t) => t.dataset["tab"] === "work")!.click(); all(p, ".tab").find((t) => t.dataset["tab"] === "town")!.click(); };
 await again();
 assert.equal(art.style["width"], `${view.picture.width}px`);
-assert.equal((box as unknown as { scrollLeft: number }).scrollLeft, focus.x - 180);
-assert.equal((box as unknown as { scrollTop: number }).scrollTop, focus.y - 111);
+assert.equal(scrolled.scrollLeft, focus.x - 180);
+assert.equal(scrolled.scrollTop, focus.y - 111);
 // where the player dragged to is kept
 Object.assign(box, { scrollLeft: 400, scrollTop: 90 });
 box.dispatchEvent(new FakeEvent("scroll"));
 await again();
-assert.equal((box as unknown as { scrollLeft: number }).scrollLeft, 400);
+assert.equal(scrolled.scrollLeft, 400);
 
 // a key on one button says that one: what they're doing and why they can't be sent
 const card = one(p, ".who-card");
@@ -63,11 +64,12 @@ assert.deepEqual(said, under(figures, 1, { x: figures[0]!.x + 11, y: figures[0]!
 assert.ok(said.includes(figures[0]!.name) && said.includes(figures[1]!.name));
 
 // missing drawings: a person stands as their initial, a piece and the ground are left out; a toned one is marked
-p.root.replaceChildren();
+fakeDocument.body.replaceChildren();
 const picture = new Pictured(fixtureArt);
 const toned = { ...view.picture, figures: [{ ...figures[0]!, toned: true }, figures[1]!] };
 picture.draw(toned, null);
-const node = picture.node as unknown as FakeEl;
+document.body.append(picture.node);
+const node = fakeDocument.body;
 assert.deepEqual(node.querySelectorAll("img.stood").map((i) => i.classList.contains("toned")).filter(Boolean), [true]);
 for (const img of node.querySelectorAll("img")) img.dispatchEvent(new FakeEvent("error"));
 assert.equal(node.querySelectorAll("img").length, 0);
