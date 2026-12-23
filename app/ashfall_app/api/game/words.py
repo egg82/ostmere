@@ -84,7 +84,8 @@ class Ended(Wire):
 
 
 class Note(Wire):
-    """Stays until it is dismissed (LookRequest)."""
+    """Stays until it is dismissed (LookRequest). Its words are on a page of the Book from when it is first sent, where they are
+    read again once it is dismissed (SC53): a dismissal brings no new view, so the page doesn't ask for the Book again."""
 
     line: Id
     text: Words
