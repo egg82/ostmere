@@ -11,6 +11,7 @@ from ashfall_app.design.cards import Card, Standing
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile import owed
 from ashfall_app.design.compile.census import census
+from ashfall_app.design.compile.source import is_list
 from ashfall_app.design.conditions import Atom, Fact
 from ashfall_app.design.effect_sheets import compile_effects
 from ashfall_app.design.effects import (CardTarget, Cause, Effect, Measured, On, PersonTarget, StateTarget,
@@ -118,6 +119,15 @@ def test_one_season_waits_for_its_bill_and_the_wards_wait_for_a_build(made: Cata
     """Rulings 432 and 435."""
     assert {b.id: b.bill_from for b in made.beats.values() if b.bill_from} == {"still_turn": Atom(Fact.SEEN, "lift_night")}
     assert {b.id: b.after for b in made.bill if b.after} == dict.fromkeys(("ward_gate", "ward_post", "ward_walk"), ("wall_stakes",))
+
+
+def test_a_picture_no_page_has_a_name_of_its_own(made: Catalogue) -> None:
+    """Ruling 523. A page's picture goes by the page's name."""
+    pages: list[Any] = [json.loads(row)["picture"] for path, text in files().items() if path.endswith("pages.jsonl") for row in text.splitlines()]
+    paged = {case["picture"] for told in pages if is_list(told) for case in told} | {told for told in pages if isinstance(told, str)}
+    named = {s.id: s.fields.get("name") for s in made.screens if s.kind == "pictures"}
+    assert paged and named and {name for name, said in named.items() if not said} <= paged
+    assert not [name for name, said in named.items() if said and name in paged]
 
 
 def test_what_is_owed_is_there(made: Catalogue) -> None:
