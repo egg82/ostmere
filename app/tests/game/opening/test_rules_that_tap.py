@@ -1,10 +1,12 @@
 """In the opening a player's rule can tap a card, at one level of a store and until another (ruling 462)."""
 from dataclasses import replace
+from fractions import Fraction
 
 import pytest
 
 from ashfall_app.design.cards import Again, ByCrew, Card
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import PersonTarget
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.economy.state import Day, MixRule, Otherwise, Rule, StoreLevel, TapRule
@@ -22,7 +24,7 @@ def opening(card: Card) -> Card:
 
 REST = opening(replace(job("rest", 2), stages=None, again=Again.TAP, doer=ByCrew(PersonTarget(PLAYER))))
 RACK = opening(replace(job("rack", 3), stages=None, again=Again.TAP, passes=True))
-LINE = opening(CUT)
+LINE = opening(replace(CUT, work_hh=(Case(ALWAYS, Fraction(3)),)))
 MADE = small(cards=(DIG, LINE, REST, RACK))
 
 
@@ -34,10 +36,15 @@ def tap(name: str) -> TapRule:
     return TapRule(LOW, CardId(name))
 
 
-def test_a_line_that_a_rule_taps_has_all_the_hands_from_its_level_until_the_other() -> None:
+def test_a_line_that_a_rule_taps_has_all_the_hands_from_its_level_until_the_bar_it_is_in_is_full() -> None:
     loop = through(ruled(tap("cut")), 5 * HOUR)
-    assert (there(loop.economy, "wood"), there(loop.economy, "stone")) == (4, 3), "two hours cut from the level itself, and then the mix"
+    assert (there(loop.economy, "wood"), there(loop.economy, "stone")) == (5, 2), "at the other level after two hours of a bar of three, and then the mix"
     assert loop.economy.days[PLAYER].on == ()
+
+
+def test_a_line_that_a_rule_taps_is_run_again_while_the_store_is_short_of_the_other_level() -> None:
+    loop = through(ruled(tap("cut"), wood=0), 8 * HOUR)
+    assert (there(loop.economy, "wood"), there(loop.economy, "stone")) == (6, 2), "at 3 it begins a second bar"
 
 
 def test_a_rule_with_a_mix_waits_until_the_store_is_past_its_level() -> None:

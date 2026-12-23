@@ -1,5 +1,6 @@
 """How one person's or crew's time is saved: the mixes, the rules over them and the tap that has the hands."""
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 
 from ...engine.core.ids import CardId, MixId, SkillId, StoreId
 
@@ -140,4 +141,6 @@ class Day:
     on: tuple[int, ...] = ()
     """The positions in `rules` of the StoreLevel rules that are latched on."""
     tap: CardId | None = None
-    """The opening's card that was tapped, or the line that an entry of the queue runs. It has all of the hands until its bar is full."""
+    """The opening's card that was tapped, or the line that a rule or an entry of the queue runs. It has all of the hands until its bar is full."""
+    bars: Mapping[CardId, int] = field(default_factory=dict[CardId, int])
+    """What is done of the bar of each line that a rule began and no entry of the queue counts, in thousandths of a hand-second."""
