@@ -9,7 +9,7 @@ from ashfall_app.economy.state import CardState
 from ashfall_app.economy.steps import CardsShown, Change, RaidsTold, Reopen, Step, apply, begin
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
-from tests.economy.small import OPEN, card, rate, small, there
+from tests.economy.small import DAY, OPEN, card, rate, small, there
 from tests.economy.towns import facts_of, holding
 
 STONE = StoreId("stone")
@@ -52,7 +52,7 @@ def test_two_piles_have_equal_parts_of_a_gift() -> None:
 
 def test_the_page_and_a_card_done_again_are_kept() -> None:
     made = small(cards=(card("wall"),))
-    begun = begin(made)
+    begun = begin(made, DAY)
     raided = replace(begun, time=9, raids=replace(begun.raids, untold=((made.cards[CardId("wall")].place, None, 1),)),
                      cards={CardId("wall"): CardState(stage=1, turns=1)})
     step = apply(raided, made, facts_of(made, OPEN), (Reopen(CardId("wall")), CardsShown((CardId("wall"),)), RaidsTold()))

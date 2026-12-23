@@ -3,6 +3,7 @@ from dataclasses import replace
 
 from ashfall_app.design.ids import BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, PlaceId, StateId, StretchId
 from ashfall_app.economy.state import (
+    CardShare,
     CardState,
     Case,
     Claim,
@@ -11,17 +12,20 @@ from ashfall_app.economy.state import (
     Hurt,
     Ill,
     Load,
+    Mix,
     MixRule,
+    MixShare,
     Orders,
+    Otherwise,
     PartyRule,
     RaidState,
+    SeasonIs,
+    StoreLevel,
     Trip,
 )
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
 from ashfall_app.engine.core.segments import Segment
-from ashfall_app.engine.core.state import Pause, StoreState
-from ashfall_app.engine.mixes.mixes import CardShare, Mix, SubMix
-from ashfall_app.engine.orders.orders import AtLeast, AtMost, GuardedLatch, SkillLevel, StoreValue
+from ashfall_app.engine.core.state import Pause
 from ashfall_app.game.calendar import Calendar
 from ashfall_app.game.page import CardLook, Ended, LastVisit, Look, Note, Page
 from ashfall_app.game.save import Save
@@ -59,16 +63,17 @@ def economy() -> Economy:
     cards = {CardId(f"card_number_{n}"): CardState(stage=n % 6, pile={StoreId("wood"): n * 10**6}, last_trip=trip, turns=n)
              for n in range(400)}
     cards[CardId("card_number_1")] = CardState(work=segment(1), trip=trip, held=True, first_shown=NOW, next_party=tuple(people[:2]))
-    rule = MixRule(AtMost(StoreValue(StoreId("wood")), 10**9, 2 * 10**9), (AtLeast(SkillLevel(SkillId("arcana")), 3, 3),),
-                   MixId("evening"))
+    rules = (MixRule(StoreLevel(StoreId("wood"), False, 10**9, 2 * 10**9), MixId("evening")),
+             MixRule(SeasonIs("wet"), MixId("evening")), MixRule(Otherwise(), MixId("evening")))
     return Economy(
         time=NOW,
-        stores={StoreId(f"store_{n}"): StoreState(StoreId(f"store_{n}"), segment(n)) for n in range(60)},
+        stores={StoreId(f"store_{n}"): segment(n) for n in range(60)},
         skills={SkillId(f"skill_{n}"): segment(n) for n in range(12)},
         cards=cards,
-        mixes=tuple(Mix(MixId(f"mix {n}"), (*(CardShare(CardId(f"card_number_{c}"), 900) for c in range(8)), SubMix(MixId("mix 0"), 7)))
+        mixes=tuple(Mix(MixId(f"mix {n}"), f"Mix {n}",
+                        (*(CardShare(CardId(f"card_number_{c}"), 900) for c in range(8)), MixShare(MixId("mix 0"), 7)))
                     for n in range(24)),
-        days={**{p: Day(MixId("evening"), (rule, rule), (True, GuardedLatch(True, (False,)))) for p in people},
+        days={**{p: Day(MixId("evening"), rules, (0,)) for p in people},
               CrewId("crew"): Day(None)},
         pauses=(Pause(CardId("card_number_1"), StoreId("wood"), 10**9),),
         hurts=(Hurt(people[0], EffectId("i-1/r"), NOW - 5, NOW + 5, NOW + 10),),
@@ -83,6 +88,7 @@ def economy() -> Economy:
         unpaid=frozenset({BillId("salt"), BillId("cloth")}),
         spent={EffectId(f"iv-{n % 7}/r_effect_{n}"): n for n in range(500)},
         tallies={f"hours:{p}": 10**9 for p in people},
+        dusk=NOW + 20_000,
         arcana_from=7,
     )
 

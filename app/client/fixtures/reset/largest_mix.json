@@ -1530,18 +1530,29 @@
     "rules": [
      {
       "when": {
-       "watched": "store",
-       "id": "s01",
-       "turn": "at_most",
-       "on_level": 2000,
-       "off_level": 4000,
-       "on_of_cap": true,
-       "off_of_cap": true
+       "kind": "store",
+       "store": "s01",
+       "over": false,
+       "level_units": 2000,
+       "until_units": 4000
       },
-      "unless": [],
       "mix": "m2"
+     },
+     {
+      "when": {
+       "kind": "season",
+       "season_id": "wet"
+      },
+      "mix": "m1"
+     },
+     {
+      "when": {
+       "kind": "otherwise"
+      },
+      "mix": "m1"
      }
     ],
+    "passed": [],
     "full": [
      {
       "card": "c04",
@@ -1558,6 +1569,7 @@
     "active": "m1",
     "running": "m1",
     "rules": [],
+    "passed": [],
     "full": []
    },
    {
@@ -1567,6 +1579,7 @@
     "active": "m1",
     "running": "m1",
     "rules": [],
+    "passed": [],
     "full": []
    },
    {
@@ -1576,6 +1589,7 @@
     "active": "m1",
     "running": "m1",
     "rules": [],
+    "passed": [],
     "full": []
    }
   ],

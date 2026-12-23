@@ -3,7 +3,13 @@ from dataclasses import dataclass
 from enum import Enum
 
 from ..design.ids import PlaceId, StateId
+from ..economy.state import CardShare as CardShare
+from ..economy.state import Mix as Mix
 from ..economy.state import MixRule
+from ..economy.state import Otherwise as Otherwise
+from ..economy.state import RuleKind as RuleKind
+from ..economy.state import SeasonIs as SeasonIs
+from ..economy.state import StoreLevel as StoreLevel
 from ..engine.core.ids import CardId, MixId, StoreId
 
 
@@ -84,6 +90,8 @@ class DayView:
     running: MixId | None
     """What runs now: a rule's mix over it, or the same."""
     rules: tuple[MixRule, ...]
+    passed: tuple[int, ...]
+    """The positions in `rules` of those that hold and are passed over, because their mix can't run."""
     full: tuple[tuple[CardId, StoreId, int], ...]
     """Cards whose store is full, and what each wastes, in engine units a second."""
 
