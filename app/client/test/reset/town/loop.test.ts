@@ -13,7 +13,7 @@ const page = { shown: true }, frames = [0, 1].map(() => ({ style: { visibility: 
 let due: (() => void)[] = [];
 Object.assign(globalThis, { window: { setTimeout: (fn: () => void) => due.push(fn), clearTimeout: () => undefined } });
 const pass = (): void => { const now = due; due = []; now.forEach((fn) => { fn(); }); };
-new Loops().show([{ loop: { frames: 2, ms: 160 }, frames: frames as unknown as HTMLElement[] }]);
+new Loops().show([{ loop: { frames: 2, ms: 160 }, frames }]);
 assert.equal(frames.filter((f) => f.style.visibility === "").length, 1, "one frame shows at a time");
 pass();
 assert.equal(due.length, 1, "it goes on while its picture is on the page");
