@@ -3,6 +3,7 @@ them live off what comes in (EN56)."""
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
+from functools import cached_property
 
 from ..design.cards import Card
 from ..design.conditions import Atom, Condition, Fact, Facts, Not, Op
@@ -12,13 +13,15 @@ from ..design.ids import PLAYER, ConsumerId, EffectId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
-from .plan import HOURS, Plan, largest, signed
+from .plan import HOURS, Plan, signed
 from .shares import NONE, WHOLE, Held, Source, Use, Worker
 from .stages import between, price
 from .state import CardState, Economy, Trip
 
 OPENS_WITH = Fraction(36)
 """What a store holds before a rate says otherwise (content/reset/sheets/format.md, "Rates")."""
+A_MEAL = {StoreId("roots"): Fraction(2)}
+"""How much of a store makes one meal, where a rate counts it in meals (i-4/r_cellar_roots)."""
 EATS = Fraction(1, 4)
 """Meals an hour for each mouth (the same, "Standing cards")."""
 MOUTHS, MEALS, DRY_WOOD, LAMP_OIL = ConsumerId("game:mouths"), StoreId("meals"), StoreId("dry_wood"), StoreId("lamp_nights")
@@ -58,6 +61,29 @@ class Town:
     backings: Callable[["Town"], tuple[Backing, ...]]
     leaves: Callable[["Town", Card], Trip | None]
     lasts: Callable[["Town", Card, Trip], int | None]
+    lesser_heat: Callable[["Town"], bool]
+    order: Callable[["Town"], tuple[Card, ...]]
+
+    @cached_property
+    def asked(self) -> Mapping[StoreId, Fraction]:
+        """Every store's cap reads it, and it takes a look at every card."""
+        return _asked(self)
+
+
+def order_now(town: Town) -> tuple[Card, ...]:
+    """Which card pays first where two want one store: the one higher in the mix (ruling 336). In the order of the story until
+    item E3 reads it from the running mix."""
+    return town.plan.jobs
+
+
+def lesser_heat_now(town: Town) -> bool:
+    """The held working gives the forge only its lesser need. Never yet: item S3 brings the working's feeds (EN58)."""
+    return False
+
+
+def shut(town: Town, card: Card) -> bool:
+    """Another card has taken it over."""
+    return any(town.facts.holds(when) for when in town.plan.taken_by.get(card.id, ()))
 
 
 def leaves_now(town: Town, card: Card) -> Trip | None:
@@ -174,29 +200,41 @@ def _worked(town: Town, card: Card, has_a_share: bool) -> Use | None:
 
 
 def cap(town: Town, store: StoreId) -> int:
-    """In engine units. The most that any rate sets, then what adds to it and multiplies it, and never less than the largest
+    """In engine units. The most that any rate sets, then what adds to it and multiplies it, then the cellar's room, and never less than the largest
     single cost asked of the store now (format.md, "Rates"). The season's bill is one cost too: item E10."""
     told = [e for e in town.plan.caps.get(store, ()) if acts(town, e)]
     of = {op: [e.amount for e in told if e.op is op and isinstance(e.amount, Fraction)] for op in Do}
     held = max(of[Do.SET], default=OPENS_WITH) + sum(of[Do.ADD], NONE) - sum(of[Do.TAKE], NONE)
     for by in of[Do.TIMES]:
         held *= by
-    return int(max(held, largest(asked(town, store))) * QUANTITY_SCALE)
+    for e in town.plan.cellar.get(store, ()):
+        if acts(town, e) and isinstance(e.amount, Fraction):
+            held += e.amount * (A_MEAL[store] if e.unit == "meals" else WHOLE)
+    return int(max(held, town.asked.get(store, NONE)) * QUANTITY_SCALE)
 
 
-def asked(town: Town, store: StoreId) -> list[Fraction]:
-    """What one stage of each open build, and one answer to each open question, takes of a store."""
-    stages = [price(card, town.facts) for card in open_builds(town)]
-    answers = [answer for q in town.plan.catalogue.questions.values() if town.facts.value((Fact.OPEN, q.id)) for answer in q.answers]
-    costs = [sum((e.amount for e in first(a.cost, town.facts.holds) or () if isinstance(e.amount, Fraction)
-                  and StoreTarget(store) in e.reaches), NONE) for a in answers]
-    return [stage.get(store, NONE) for stage in stages] + costs
+def _asked(town: Town) -> Mapping[StoreId, Fraction]:
+    """The largest that one stage of an open build, or one answer to an open question, takes of each store."""
+    single = [price(card, town.facts) for card in open_builds(town)]
+    for question in town.plan.catalogue.questions.values():
+        for answer in question.answers if town.facts.value((Fact.OPEN, question.id)) else ():
+            cost: dict[StoreId, Fraction] = {}
+            for effect in first(answer.cost, town.facts.holds) or ():
+                for target in effect.reaches:
+                    if isinstance(target, StoreTarget) and isinstance(effect.amount, Fraction):
+                        cost[target.store] = cost.get(target.store, NONE) + effect.amount
+            single.append(cost)
+    out: dict[StoreId, Fraction] = {}
+    for price_of in single:
+        for store, n in price_of.items():
+            out[store] = max(out.get(store, NONE), n)
+    return out
 
 
 def open_builds(town: Town) -> list[Card]:
     """Builds on screen that are between stages. One that `needs` something else first still fills its pile (EN20)."""
     return [c for c in town.plan.builds if between(state := town.economy.cards.get(c.id, CardState()), c)
-            and (state.trip is not None or town.facts.holds(c.when))]
+            and not shut(town, c) and (state.trip is not None or town.facts.holds(c.when))]
 
 
 def wanting(town: Town) -> Mapping[tuple[CardId, StoreId], int]:

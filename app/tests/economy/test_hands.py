@@ -10,14 +10,13 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Name, Op, Value
 from ashfall_app.design.effects import CrewTarget, PersonTarget
 from ashfall_app.design.ids import PLAYER, CrewId, PersonId, StretchId
-from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.mixes import runs
 from ashfall_app.economy.state import CardShare, CardState, Day, Economy, Mix, MixRule, MixShare, Otherwise, StoreLevel, Trip
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
-from tests.economy.small import OPEN, card, line, small, there, through, went
-from tests.economy.towns import facts_of, holding
+from tests.economy.small import OPEN, Played, card, line, small, there, through, went
+from tests.economy.towns import holding
 
 ANN, BO = PersonId("m0"), PersonId("m1")
 WOOD, WALLS = CrewId("wood"), CrewId("walls")
@@ -52,14 +51,14 @@ def mix(name: str, **parts: int) -> Mix:
 
 
 def town(made: Catalogue, *mixes: Mix, days: Mapping[str, Day | str] | None = None, facts: Mapping[Name, Value] = OPEN,
-         under_way: tuple[str, ...] = (), **stores: int) -> Loop:
+         under_way: tuple[str, ...] = (), **stores: int) -> Played:
     """Nobody is put to work by the test: who works is what the save says."""
     given = {PersonId(who): day if isinstance(day, Day) else Day(MixId(day)) for who, day in (days or {}).items()}
     cards = {CardId(c): CardState(work=Segment(0, 0, 0)) for c in under_way}
-    return Loop(replace(holding(**stores), mixes=mixes, days=given, cards=cards), made, facts_of(made, facts))
+    return Played(replace(holding(**stores), mixes=mixes, days=given, cards=cards), made, facts)
 
 
-def on(loop: Loop) -> On:
+def on(loop: Played) -> On:
     return {who: dict(cards) for who, cards in loop.now().table.each.items()}
 
 
@@ -177,7 +176,7 @@ def test_a_rule_and_a_dry_store_on_the_way_split_anywhere(cut: int) -> None:
     def played(stops: list[int]) -> Economy:
         loop = town(made, *mixes, days={"m0": Day(MixId("burn"), (MixRule(LOW, MixId("cut")),)), PLAYER: "burn"}, wood=2, roots=5)
         for stop in stops:
-            loop = Loop(through(loop, stop).economy, made, facts_of(made, OPEN))
+            loop = Played(through(loop, stop).economy, made, OPEN)
         return loop.economy
 
     end = 12 * HOUR

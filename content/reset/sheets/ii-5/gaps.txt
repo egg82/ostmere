@@ -42,7 +42,7 @@
 23. Closed: john_escort is gone. John's line about two people is II-6's, at a later turn.
 24. After the first two raids, each raid has one line of John's, drawn from a small set (rulings-0). No slot plays a line when a raid lands between visits. Proposed: a slot `raid`, one line a raid, read by what was taken. Not written.
    Ruled: yes. One line a raid, spoken by John. The daily writer writes it, once the tool has the slot.
-25. o_open_book=open shows a real question of Sorrel's, who answered it and what they said, and one the player answered. The sheets don't record any answer of the player's to Sorrel. Proposed: the real game keeps them; the examples in the fills are made up by the sheet writer.
+25. o_open_book=open shows a real question of Sorrel's, who answered it and what they said, and one the player answered. The sheets don't record any answer of the player's to Sorrel. Settled: both pages are written out, from what was asked in SL31 and dawn, which everybody has seen by then.
    Ruled: the real game keeps the answers. If it has none of the player's, that page isn't shown.
 26. card_ashcap_pick says the two kinds look the same when they're cut small. The path gives no reason why a cap picked at random could be the wrong one, when Lettice can tell them apart. Proposed: keep.
    Ruled: keep.

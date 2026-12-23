@@ -12,7 +12,7 @@ from ..evaluate import first, holds
 from ..ids import StateId
 from . import checks_names
 
-RULED = {"iv-1 gap 49": "game:mark", "iii-6 gap 24": "game:furthest_paces", "ii-5 gap 25": "game:sorrel_answer"}
+RULED = {"iv-1 gap 49": "game:mark", "iii-6 gap 24": "game:furthest_paces"}
 """EN14: what each gap ruled the game's to keep, and the state that keeps it."""
 
 

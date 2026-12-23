@@ -28,18 +28,20 @@ def state(src: Source, at: str, r: Json) -> StateDef:
     return StateDef(StateId(r["id"]), kind, tuple(r.get("values", ())), start, rule,
                     src.when(r["fixed"]) if "fixed" in r else None, bool(r.get("odd")) or night is not None,
                     (src.when(night["when"]), exact(night["stones"])) if night else None,
-                    StretchId(at) if r.get("hushes") else None, r.get("on_board"), StretchId(at))
+                    StretchId(at) if r.get("hushes") else None, r.get("on_board"),
+                    src.cases(r["goes_out"], "rates", lambda listed: tuple(src.rate(at, i) for i in listed)) if "goes_out" in r else (),
+                    StretchId(at))
 
 
 def beat(src: Source, at: str, r: Json) -> Beat:
     lands, _, stage = r["lands"].partition("@")
     where = OnStage(CardId(lands.removeprefix("card:")), int(stage)) if stage else OnVisit({"visit": False, "light": True}[lands])
-    return Beat(BeatId(r["id"]), StretchId(at), src.opened(at, src.when(r["when"]), *src.hushed.get(at, ())), where, r["light"],
+    return Beat(BeatId(r["id"]), StretchId(at), src.opened(at, src.when(r["when"])), where, r["light"],
                 people(r, "who"), PlaceId(r["place"]), r["backdrop"], read_sets(r["sets"]), r.get("at_once", False),
                 r.get("repeats", False), StateId(r["says"]) if "says" in r else None, people(r, "waits_for"), src.moves(r),
                 tuple((src.when(c["when"]), CardId(c["card"])) for c in r.get("reopens", ())),
                 tuple(Clear(src.when(c["when"]), BeatId(c["scene"]), tuple(StateId(s) for s in c["states"]))
-                      for c in r.get("clears", ())))
+                      for c in r.get("clears", ())), both(*src.hushed.get(at, ())))
 
 
 class Questions:
@@ -56,12 +58,13 @@ class Questions:
             out.append(Case(self.src.when(case["when"]), made))
         return tuple(out)
 
-    def answer(self, question: str, r: Json, prefix: str = "") -> Answer:
+    def answer(self, at: str, question: str, r: Json, prefix: str = "") -> Answer:
         grey = r.get("grey")
         greys = self.src.cases(grey, "line", LineKey) if grey else ()
         return Answer(AnswerId(r["id"]), tuple(LineKey(i) for i in r["card"]), self.src.when(r.get("when")), greys,
                       self.cost(f"{question}/{prefix}{r['id']}", r.get("cost")), self.src.moves(r), read_sets(r["sets"]),
-                      r.get("counts") == "no" or r["id"] == "no")
+                      r.get("counts") == "no" or r["id"] == "no",
+                      self.src.rate(at, r["claimed_by"]) if "claimed_by" in r else None)
 
     def question(self, at: str, r: Json) -> Question:
         src, name, left = self.src, r["id"], r["left"]
@@ -69,10 +72,10 @@ class Questions:
         change: Json = r.get("change") or {"until": "always", "answers": []}
         return Question(
             OfferId(name), StretchId(at), src.opened(at, src.when(r["when"]), *bars), people(r, "who"), PlaceId(r["place"]),
-            LineKey(r["told"]), tuple(self.answer(name, a) for a in r["answers"]),
+            LineKey(r["told"]), tuple(self.answer(at, name, a) for a in r["answers"]),
             Left(read_sets(left["sets"]), left.get("soon", False), self.cost(f"{name}/left", left.get("cost")), src.moves(left))
             if left else None,
-            LineKey(r["holds"]) if "holds" in r else None, tuple(self.answer(name, a, "change/") for a in change["answers"]),
+            LineKey(r["holds"]) if "holds" in r else None, tuple(self.answer(at, name, a, "change/") for a in change["answers"]),
             both(src.when(change["until"]), *bars), both(src.when(r["again"]), *bars) if "again" in r else None,
             r.get("pick", False))
 
@@ -84,15 +87,15 @@ class Lines:
 
     def line(self, at: str, r: Json) -> Line:
         slot = Slot(r["in"]) if r["in"] in Slot else None
-        when = self.src.when(r["when"])
+        when, hush = self.src.when(r["when"]), ALWAYS
         if slot is not None:
-            hushed = slot in TALK or slot is Slot.RETURN and r["seq"] != WAITING
-            when = self.src.opened(at, when, *(self.src.quiet.get(at, ()) if slot in TALK else ()),
-                                   *(self.src.hushed.get(at, ()) if hushed else ()))
+            when = self.src.opened(at, when, *(self.src.quiet.get(at, ()) if slot in TALK else ()))
+            if slot in TALK or slot is Slot.RETURN and r["seq"] != WAITING:
+                hush = both(*self.src.silence)
         return Line(LineKey(r["id"]), StretchId(at), slot or r["in"], exact(r["seq"]), r["who"], when, r["text"],
                     {k: self.blank(at, f) for k, f in r.get("fills", {}).items()}, read_sets(r.get("sets", {})),
                     r.get("silent", False), self.tap(r.get("tap")),
-                    r.get("struck", False))
+                    r.get("struck", False), hush)
 
     def tap(self, tap: Any) -> Tap | None:
         return None if not tap else Tap() if tap is True else Tap(tap["name"], tap["spot"])

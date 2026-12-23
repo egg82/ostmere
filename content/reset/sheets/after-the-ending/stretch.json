@@ -1,7 +1,7 @@
 {
  "id": "after-the-ending",
  "title": "After the ending",
- "opens": "o_go_on",
+ "opens": "o_go_on", "drops_waiting": true,
  "ends": "all_told",
  "hands_per_visit": 240,
  "hands_source": "v-6's 240: about 40 working hands in town",

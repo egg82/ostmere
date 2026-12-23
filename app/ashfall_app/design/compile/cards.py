@@ -12,8 +12,6 @@ from ..targets import exact
 from .source import Json, Source, both, is_record
 from .story import people
 
-AT_SHARE = {"lift_long", "lift_short", "lens_lift", "row_lift", "copy_ewer", "copy_heron", "copy_fish", "copy_boy"}
-"""The cards that have the field `at_share` in the sheets to come. It goes when they are here."""
 LAID_UP = ("stay_off", "laid_up", "second_hurt", "frost_3_down", "frost_4_down", "frost_5_down", "clawed_down", "guard_hurt",
            "crack_down", "house_hurt", "far_guard", "house_stands")
 """EN106's states. Each names whoever goes on no walk."""
@@ -54,8 +52,8 @@ class Cards:
             Again.NIGHT if again == "night" else EachSeason(season) if season
             else both(src.when(again), *src.shut.get(name, ())) if again else None,
             tuple((src.when(t["when"]), CardId(t["card"])) for t in r.get("takes_over", ())), r.get("lands") == "light",
-            r.get("crosses", False), r.get("street"), r.get("heat") == "full",
-            r.get("at_share", name in AT_SHARE))
+            r.get("crosses", False), r.get("street"), r.get("heat") == "full", r.get("at_once", False),
+            r.get("at_share", False))
 
     def stores(self, raw: Json) -> Mapping[StoreId, Fraction]:
         """A card's own days and hours stand among its inputs under their item's name, as the sheets have them."""
@@ -68,7 +66,13 @@ class Cards:
         def flow(key: str) -> tuple[tuple[StoreId, Fraction], ...]:
             return tuple(item for m in r.get(key, ()) for item in self.stores({m["what"]: m["amount"]}).items())
         return Standing(flow("makes"), flow("takes"), None if r.get("by_itself") is None else exact(r["by_itself"]),
-                        self.src.when(r["retired_by"]) if "retired_by" in r else None, self.pool(r.get("pool")))
+                        self.src.when(r["retired_by"]) if "retired_by" in r else None, self.pool(r.get("pool")),
+                        self.src.cases(r["share_to"], "card", self.heir) if "share_to" in r else ())
+
+    def heir(self, name: str) -> CardId:
+        if all(name != r["id"] or r.get("kind") != "standing" for _, r in self.src.rows["play"]):
+            raise ValueError(f"its share can't go to {name}, which is no standing card")
+        return CardId(name)
 
     def pool(self, name: str | None) -> EffectId | None:
         if name is None:

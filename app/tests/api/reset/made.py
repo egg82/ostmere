@@ -2,15 +2,18 @@
 Made up from end to end (made_parts.py), but for the page's own words, which are the sheet's."""
 import json
 from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 
 from ashfall_app.api.game import answers as r, around as a, days as d, picture as p, words as w, work as k
-from ashfall_app.api.game.base import Thing, Wire
+from ashfall_app.api.game.base import Motion, Thing, Wire
 from ashfall_app.api.game.view import View, Word
 from ashfall_app.game.actions import OrderList, Why
 from ashfall_app.game.drawn import Light, Plays
 from ashfall_app.game.told import BookPart, LinkTo, Voice
 from ashfall_app.game.work import CardChange, CardGroup, CardTap, Matters, ScreenKind
+from tests.api.reset.made_party import PARTIES
+from tests.api.reset import made_head as head
 from tests.api.reset.made_parts import (
     DAY, LONG, MILL, NOW, PEOPLE, Q, QUAY, STORES, TOWN, amount, answer, card, day, line, link, picture, price, stores,
 )
@@ -20,17 +23,22 @@ SHEETS = Path(__file__).resolve().parents[4] / "content/reset/sheets"
 COMING = Path(__file__).with_name("coming_words.jsonl")
 OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
              "heading/waiting", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "answer_cost", "answer_free",
-             "have", "short_of", "answered", "change_for_now", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new",
+             "have", "short_of", "answered", "change_for_now", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new_entry",
              "tab_work", "tab_town", "heading/new", "heading/under_way", "heading/could_start", "heading/stages",
              "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
              "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
              "work_empty", "start", "stop", "hours", "many/hours",
              "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many",
+             "heading/who_can_go", "send", "send_one", "go", "least_most", "need_more_people", "party_full", "nobody_going", "if_nobody",
+             "waits_sent", "odds", "odds_unknown", "odds_none", "odds_sure", "party_cold", "result", "hurt", "many/meals",
              "save", "save_new", "add", "undo", "less_share", "more_share", "type_share", "draft", "idle", "now", "after", "makes",
              "makes_none", "your_day", "day_of", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills", "empties", "steady",
              "store_empty", "full", "retired", "retired_mix", "heading/stores", "heading/people", "more", "less",
              "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
-             "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no")
+             "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no",
+             "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open",
+             "rate_none", "not_counted", "sound_on", "sound_off",
+             )
 ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 
 
@@ -48,7 +56,7 @@ def view(**over: object) -> r.Shown:
         "goal": a.Goal(text="Paint the mill door before the rain comes.", links=[link(LinkTo.PLACE, MILL, "the mill door")]),
         "season": a.Season(name="The dry weeks", effects=["Paint dries in half the time."], next=None, days_left=None),
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
-        "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=stores()[0].now)],
+        "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q))],
         "bar": d.DayBar(claims=[], hands=None), "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None,
         "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN)], "map": [], "sounds": [],
         "book": [], "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)],
@@ -231,7 +239,7 @@ def preview(bar: d.DayBar, wasted: int) -> r.Preview:
     waste = d.Waste(card="c04", store="s04", name="marbles", wasted=wasted)
     return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=bar, rows_full=[r.RowFull(owner=day(0).owner, full=[waste])], stores_after=[
         r.StoreAfter(store=s.store, rate=s.now.rate + 150, fills_at=None if s.fills_at is None else s.fills_at - 900, empties_at=s.empties_at)
-        for s in stores()], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])])
+        for s in stores() if s.now], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])])
 
 
 def home_after_60_days() -> r.Shown:
@@ -324,16 +332,29 @@ MADE: dict[str, Callable[[], Wire]] = {
         line(1, "Red, then. I'll want the big brush.", Voice.PERSON, ORLA)])),
     "asked/moved": lambda: refused(Why.STALE, now=questions(have=2.96).view),
     "asked/gone": lambda: refused(Why.GONE, now=without("q1")), "asked/three": three_ask,
+    "head/hard": lambda: view(**head.hard()), "head/last_day": lambda: view(**head.last_day()),
+    "head/ends": lambda: view(**head.ends()), "head/bare": lambda: view(**head.bare()),
     "refused/stale": lambda: refused(Why.STALE, now=quiet().view),
     "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)])),
     "refused/left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),
+    **{name: partial(view, **over) for name, over in PARTIES.items()},
 }
 
 
+def off(stores: list[a.Store]) -> list[str]:
+    """The stores whose sources don't add up to the rate."""
+    return [s.name for s in stores if sum(x.rate for x in s.sources) != (s.now.rate if s.now else 0)]
+
+
 def text(name: str) -> str:
-    return json.dumps(MADE[name]().model_dump(mode="json"), indent=1, ensure_ascii=False) + "\n"
+    made = MADE[name]()
+    shown = getattr(made, "view", None)
+    if isinstance(shown, View) and off(shown.stores):
+        raise ValueError(f"{name}: what changes {off(shown.stores)} doesn't add up to the rate")
+    return json.dumps(made.model_dump(mode="json"), indent=1, ensure_ascii=False) + "\n"
 
 
 if __name__ == "__main__":
     for made in MADE:
+        (OUT / made).parent.mkdir(exist_ok=True)
         (OUT / f"{made}.json").write_text(text(made), encoding="utf-8")

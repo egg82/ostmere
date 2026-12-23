@@ -8,7 +8,7 @@ from typing import Any, TypeGuard
 from ...engine.core.ids import CardId, OfferId, StoreId
 from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Fact, Join, Not
 from ..effects import Bound
-from ..ids import StateId, StretchId
+from ..ids import EffectId, StateId, StretchId
 from ..parse import parse
 from ..records import Close, Move, Stretch
 from ..targets import Targets, exact, names
@@ -70,14 +70,16 @@ class Source:
     quiet: dict[str, list[Condition]] = field(default_factory=dict[str, list[Condition]])
     """The same for a stretch's daily talk."""
     hushed: dict[str, list[Condition]] = field(default_factory=dict[str, list[Condition]])
-    """That no later stretch's `hushes` state holds (EN12)."""
+    """That no later stretch's `hushes` state holds, for a stretch's scenes (EN12)."""
+    silence: list[Condition] = field(default_factory=list[Condition])
+    """That no stretch's does, for the town's daily talk (EN12)."""
     kinds: dict[str, str] = field(default_factory=dict[str, str])
     """Each state's kind."""
 
     def __post_init__(self) -> None:
         for order, (at, r) in enumerate(self.rows["stretch"]):
             self.stretches[at] = Stretch(StretchId(at), order, story_order(at)[0], self.when(r["opens"]), self.when(r["ends"]),
-                                         tuple(self._close(c) for c in r.get("closes", ())))
+                                         tuple(self._close(c) for c in r.get("closes", ())), r.get("drops_waiting", False))
             for entry in r.get("closes", ()):
                 bar = Not(self.when(entry["when"]))
                 for name in (*entry.get("offers", ()), *entry.get("cards", ())):
@@ -87,9 +89,11 @@ class Source:
         self.kinds = {r["id"]: r["kind"] for _, r in self.rows["states"]}
         for at, r in self.rows["states"]:
             if r.get("hushes"):
+                quiet = Not(Atom(*(self._state(r["id"]))))
+                self.silence.append(quiet)
                 for older in self.stretches.values():
                     if older.order < self.stretches[at].order:
-                        self.hushed.setdefault(older.id, []).append(Not(Atom(*(self._state(r["id"])))))
+                        self.hushed.setdefault(older.id, []).append(quiet)
 
     def _close(self, entry: Json) -> Close:
         return Close(self.when(entry["when"]), tuple(OfferId(i) for i in entry.get("offers", ())),
@@ -106,6 +110,13 @@ class Source:
         if words not in self.parsed:
             self.parsed[words] = parse(words)
         return self.parsed[words]
+
+    def rate(self, at: str, name: str) -> EffectId:
+        """A rate another record names, with its stretch. A bare id is one of the record's own sheet."""
+        stretch, _, bare = name.rpartition("/")
+        if all((stretch or at, bare) != (s, r["id"]) for s, r in self.rows["rates"]):
+            raise ValueError(f"names a rate that isn't there: {name}")
+        return EffectId(f"{stretch or at}/{bare}")
 
     def opened(self, at: str, when: Condition, *more: Condition) -> Condition:
         """With the stretch having opened joined: nothing of a stretch takes part before it (EN1)."""

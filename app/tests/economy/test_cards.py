@@ -8,10 +8,11 @@ from ashfall_app.design.cards import ByCrew, ByParty, Card, EachSeason, Mark, Se
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Not, Op, Value
 from ashfall_app.design.effects import CardTarget, On, Per, PersonTarget, StoreTarget
 from ashfall_app.design.ids import PLAYER, PersonId, StateId
-from ashfall_app.economy.cards import Wait, all_day, as_it_went, chosen, send, state_of, waits
+from ashfall_app.economy.cards import Wait, all_day, chosen, send, state_of, waits
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import Economy, Finished
 from ashfall_app.economy.steps import Chosen, Dawn, Sent, apply, dawn
+from ashfall_app.economy.went import as_it_went
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
 from tests.economy.small import DAY, HOUR, OPEN, begun, card, line, rate, small, there

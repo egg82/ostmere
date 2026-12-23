@@ -13,8 +13,8 @@ from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.steps import apply, dawn
 from ashfall_app.engine.core.ids import StoreId
-from tests.economy.small import OPEN, after_gifts, begun, counted, rate, small, went
-from tests.economy.towns import facts_of, holding
+from tests.economy.small import OPEN, begun, counted, rate, small, went
+from tests.economy.towns import facts_of, holding, past
 
 ROAD = "iv-7/r_road_plain_oil"
 STATES = ("oil_out", "oil_low")
@@ -86,7 +86,7 @@ NORTH: dict[Name, Value] = {**FOG, (Fact.OPENED, "iv-7"): True, (Fact.STATE, "o_
     (FOG, 15, set[str]()), (FOG, 14, {"oil_out"}),
     (NORTH, 19, set[str]()), (NORTH, 18, {"oil_low"}), (NORTH, 15, {"oil_low"}), (NORTH, 14, {*STATES})])
 def test_the_real_lamps_are_read_at_dusk(made: Catalogue, facts: Mapping[Name, Value], oil: int, says: set[str]) -> None:
-    loop = went(begun(after_gifts(holding(lamp_nights=oil), made), made, facts), 12)
+    loop = went(begun(past(holding(lamp_nights=oil), "iv-5/r_oil_start"), made, facts), 12)
     assert dark(loop) == says
     lamps_out = {"iv-5/r_oil_walks", "iv-5/r_oil_watch"}
     assert lamps_out & lit(loop).keys() == (set() if "oil_out" in says else lamps_out)

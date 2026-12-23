@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 
 from ..design.conditions import Value
-from ..design.ids import BeatId, OutcomeId, StateId
+from ..design.ids import BeatId, OutcomeId, StateId, StretchId
 from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 
 
@@ -23,8 +23,10 @@ class Asked:
 
     first: Since
     again: bool = False
-    shown: bool = False
-    """Its card has been on screen, so going past it can count (EN28)."""
+    seen: Since | None = None
+    """When its card was first on screen. The day before it can be left counts from then (EN28)."""
+    last_visit: bool = False
+    """A visit a day or more after that has begun, and it can still be answered. It is left as the next one opens."""
 
 
 class Reply(Enum):
@@ -36,10 +38,14 @@ class Reply(Enum):
 @dataclass(frozen=True)
 class Answered:
     answer: AnswerId | None
-    """The first answer, or None if it was left. How things stand now is in the question's states."""
+    """The last one given, or None if it was left. The first is the question's own state, and how things are now is in the states
+    the answers set."""
     reply: Reply
     at: Since
+    """When it was answered or left. A change doesn't move it, and an answer to a second asking does."""
     changed: bool = False
+    asked_again: bool = False
+    """Its second asking is over, answered or gone past. There is no third (EN31)."""
 
 
 @dataclass(frozen=True)
@@ -74,9 +80,11 @@ class Scene:
     beat: BeatId
     lines: tuple[Said, ...]
     moved: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
-    """What its gives and takes came to in each store, below 0 for out of it, in engine units. The story picks a scene before
-    they are applied, so `game` writes this from economy's Step.moved. It is what the end of the scene shows, what a `gives:` or
-    `takes:` sum prints, and what `view` holds back until then."""
+    """What its gives and takes come to in each store, below 0 for out of it, in engine units, by design/scenes/moves.py, which the
+    economy uses too. It is what the end of the scene shows, what a `gives:` or `takes:` sum prints, and what `view` holds back
+    until then."""
+    first: bool = True
+    """It hadn't played before, so the day it is read is the day `days:` counts from."""
 
 
 @dataclass(frozen=True)
@@ -96,21 +104,19 @@ class Result:
 
     finish: Finish
     lines: tuple[Said, ...]
+    after: BeatId | None = None
+    """The scene of this visit that it plays after. None is before them all, once coming home is done (EN22, EN24)."""
 
 
 @dataclass(frozen=True)
 class Progress:
     """How far one visit has got. Each `arrive` gives it and the next one takes it; it is never saved."""
 
-    seen: frozenset[BeatId]
-    """What had been seen when the visit began."""
-    could: frozenset[BeatId]
-    """Scenes whose `when` held when the visit began. One that isn't here was opened by another in this visit and waits for the
-    next, unless it is `at_once`. It covers a scene opened by a state another scene set, which `seen` can't show."""
-    home: bool = False
-    """Coming home has played, or this visit has none."""
+    picks: tuple[BeatId, ...]
+    """Scenes still to play, in order, all of them picked as the visit began. One that another scene opened isn't here and waits
+    for the next visit, unless it is `at_once`."""
     played: tuple[BeatId, ...] = ()
-    """In order. What counts towards the visit's limit is worked out from each beat."""
+    """In order. No scene plays twice in a visit."""
     said: tuple[LineKey, ...] = ()
     """Talk, notes and raid lines."""
 
@@ -122,7 +128,8 @@ class Story:
     fixed: Mapping[StateId, Value]
     """What each `fixed` rule gave as it stopped (EN9)."""
     seen: Mapping[BeatId, Since]
-    """Stamped as a visit picks the scene, so `seen:` holds from then, and again by `shown`, so its day is the day it was read."""
+    """The first time, or since the scene was started afresh. Stamped as a visit picks the scene, so `seen:` holds from then, and
+    again by `shown`, so its day is the day it was read."""
     unshown: tuple[Scene, ...]
     """Picked and not yet seen to the end, in the order they play. A reopened page starts them again as they are (SC7)."""
     owed: tuple[Finish, ...]
@@ -130,10 +137,14 @@ class Story:
     asked: Mapping[OfferId, Asked]
     answered: Mapping[OfferId, Answered]
     since: Mapping[str, Since]
-    """First time for a beat or question, last finish for a card, and `start`."""
+    """First time for a question, last finish for a card, and `start`. A beat's is in `seen`."""
     said: frozenset[LineKey]
     """Lines that play once a game."""
     journal: tuple[Said, ...]
     season: SeasonClock
     last_return: LineKey | None
-    """The opener of the last coming-home scene (EN26)."""
+    """The opener of the last coming-home scene (EN26), None if it had none."""
+    opened: frozenset[StretchId] = frozenset()
+    """Stretches whose `opens` has held (EN1)."""
+    ended: frozenset[StretchId] = frozenset()
+    """Of those, the ones whose `ends` has held."""

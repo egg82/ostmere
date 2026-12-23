@@ -435,6 +435,7 @@
     "least": 0,
     "most": 0,
     "if_empty": null,
+    "usual": [],
     "settings": [],
     "count": null,
     "links": [],
@@ -484,6 +485,7 @@
     "least": 0,
     "most": 0,
     "if_empty": null,
+    "usual": [],
     "settings": [],
     "count": null,
     "links": [],
@@ -533,6 +535,7 @@
     "least": 0,
     "most": 0,
     "if_empty": null,
+    "usual": [],
     "settings": [],
     "count": null,
     "links": [],
@@ -667,7 +670,7 @@
      "limit": 158400000
     },
     "cap": 158400000,
-    "fills_at": 17280000,
+    "fills_at": null,
     "empties_at": null,
     "sources": [
      {
@@ -1264,7 +1267,7 @@
     "text": "Dismiss"
    },
    {
-    "word": "new",
+    "word": "new_entry",
     "text": "New"
    },
    {
@@ -1406,6 +1409,78 @@
    {
     "word": "asked_by_many",
     "text": "{people} ask"
+   },
+   {
+    "word": "heading/who_can_go",
+    "text": "Who can go"
+   },
+   {
+    "word": "send",
+    "text": "Send them"
+   },
+   {
+    "word": "send_one",
+    "text": "Send {person}"
+   },
+   {
+    "word": "go",
+    "text": "Go yourself"
+   },
+   {
+    "word": "least_most",
+    "text": "At least {n}, at most {m}"
+   },
+   {
+    "word": "need_more_people",
+    "text": "{n} more needed"
+   },
+   {
+    "word": "party_full",
+    "text": "No room for more"
+   },
+   {
+    "word": "nobody_going",
+    "text": "Nobody picked yet"
+   },
+   {
+    "word": "if_nobody",
+    "text": "If you send nobody, {people} will go."
+   },
+   {
+    "word": "waits_sent",
+    "text": "Nobody goes unless you send them."
+   },
+   {
+    "word": "odds",
+    "text": "{p}%"
+   },
+   {
+    "word": "odds_unknown",
+    "text": "Nobody knows the chances."
+   },
+   {
+    "word": "odds_none",
+    "text": "can't happen"
+   },
+   {
+    "word": "odds_sure",
+    "text": "certain"
+   },
+   {
+    "word": "party_cold",
+    "text": "These people haven't enough to keep the cold off, so the walk takes a day longer."
+   },
+   {
+    "word": "result",
+    "text": "What happened"
+   },
+   {
+    "word": "hurt",
+    "text": "Hurt, up in {t}"
+   },
+   {
+    "word": "many/meals",
+    "text": "meals"
    },
    {
     "word": "save",
@@ -1578,6 +1653,46 @@
    {
     "word": "delete_no",
     "text": "Keep it"
+   },
+   {
+    "word": "heading/goal",
+    "text": "Goal"
+   },
+   {
+    "word": "heading/season",
+    "text": "Season"
+   },
+   {
+    "word": "heading/rate_of",
+    "text": "What changes {store}"
+   },
+   {
+    "word": "season_next",
+    "text": "{season} comes next, in {n} days at most."
+   },
+   {
+    "word": "season_next_one",
+    "text": "{season} comes next, in a day at most."
+   },
+   {
+    "word": "season_open",
+    "text": "Nothing is counting down to the next season."
+   },
+   {
+    "word": "rate_none",
+    "text": "Nothing is changing it."
+   },
+   {
+    "word": "not_counted",
+    "text": "Not counted yet"
+   },
+   {
+    "word": "sound_on",
+    "text": "Sound on"
+   },
+   {
+    "word": "sound_off",
+    "text": "Sound off"
    }
   ]
  }

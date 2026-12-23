@@ -10,14 +10,14 @@ from ashfall_app.design.cards import Card
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import Do, On, StoreTarget
 from ashfall_app.design.ids import ConsumerId, PersonId
-from ashfall_app.economy.loop import Asks, Loop, after, events
+from ashfall_app.economy.loop import Asks, after, events
 from ashfall_app.economy.plan import plan_of
 from ashfall_app.economy.settling.balance import table
 from ashfall_app.economy.shares import Amounts, Held, Table, Use, Worker
 from ashfall_app.economy.state import Economy
 from ashfall_app.engine.core.ids import CardId, StoreId
-from tests.economy.small import DAY, OPEN, line, rate, small, through
-from tests.economy.towns import facts_of, holding
+from tests.economy.small import DAY, OPEN, Played, line, rate, small, through
+from tests.economy.towns import holding
 
 type Wild = tuple[tuple[Use, ...], tuple[Worker, ...], dict[StoreId, Held], dict[CardId, Fraction]]
 STORMS = (3, 19, 39)
@@ -126,7 +126,7 @@ def _held(town: Callable[[random.Random], Wild], seeds: range) -> int:
     return sum(checked(rng, town(rng)) for rng in map(random.Random, seeds))
 
 
-def begins(seed: int) -> Callable[[Economy | None], Loop]:
+def begins(seed: int) -> Callable[[Economy | None], Played]:
     """A wild town with something in its stores, as it begins or from a save."""
     rng = random.Random(seed)
     stores = [f"s{n}" for n in range(rng.randint(2, 5))]
@@ -137,7 +137,7 @@ def begins(seed: int) -> Callable[[Economy | None], Loop]:
     workers = tuple(Worker(((PersonId(f"p{n}"), Fraction(rng.randint(1, 3))),), tuple(_plan(rng, [*made.cards]) for _ in range(rng.randint(1, 3))))
                     for n in range(rng.randint(1, 3)))
     first = holding(0, **{store: rng.randint(0, 36) for store in stores})
-    return lambda save: Loop(save or first, made, facts_of(made, OPEN), Asks(lambda _: workers))
+    return lambda save: Played(save or first, made, OPEN, Asks(lambda _: workers))
 
 
 def _line(rng: random.Random, name: str, stores: list[str]) -> Card:
@@ -147,7 +147,7 @@ def _line(rng: random.Random, name: str, stores: list[str]) -> Card:
                 {s: Fraction(rng.randint(1, 6), rng.randint(1, 4)) for s in mixed[made:][:taken]})
 
 
-def instants(loop: Loop, to: int) -> int:
+def instants(loop: Played, to: int) -> int:
     """How often anything changes on the way there."""
     count = 0
     while loop.economy.time < to and count < 1000:

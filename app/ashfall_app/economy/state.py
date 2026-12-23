@@ -114,6 +114,18 @@ class CardState:
     trip: Trip | None = None
     last_trip: Trip | None = None
     """What the card's own marks read, and `sent:` once it is done."""
+    paid: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
+    """What the stage under way took."""
+    given: int = 0
+    """Hand-seconds the next stage starts with, from one that was open as the card started afresh."""
+    before: Mapping[StateId, Value] = field(default_factory=dict[StateId, Value])
+    """States as they stood before the last finish's marks, for the rates that fire with it and read them so."""
+    due: bool = False
+    """It starts afresh once whoever is out on it is done."""
+    holding: bool = False
+    """The condition its `again` waits for held when last looked at, so only its coming to hold counts."""
+    lit: bool = False
+    """The first visit after a night has come, for a card that waits for that."""
     turns: int = 0
     """Times it has started afresh, so a retry rolls again (EN50)."""
     held: bool = False

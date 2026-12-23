@@ -46,8 +46,10 @@ def shuts(field: str, name: str) -> list[Any]:
 
 
 @cache
-def hushes(at: str) -> list[Any]:
-    return [("not", ("atom", r["id"])) for s, r in in_order("states") if r.get("hushes") and order().index(at) < order().index(s)]
+def hushes(after: str = "") -> list[Any]:
+    """The bars of the states that hush: those of the stretches after `after`, or all of them."""
+    return [("not", ("atom", r["id"])) for s, r in in_order("states")
+            if r.get("hushes") and (not after or order().index(after) < order().index(s))]
 
 
 def own(at: str, got: Any, bars: Iterable[Any]) -> Any:
@@ -104,7 +106,7 @@ def counting(r: Said, at: str = "") -> Said:
 def stretches() -> Iterable[Pair]:
     for (_, r), s in zip(in_order("stretch"), compiled().stretches, strict=True):
         plain = {k: v for k, v in said("stretch", r).items() if k != "closes"}
-        yield s.id, plain, full({"id": s.id, "opens": back.when(s.opens), "ends": back.when(s.ends)})
+        yield s.id, plain, full({"id": s.id, "opens": back.when(s.opens), "ends": back.when(s.ends), "drops_waiting": s.drops_waiting})
 
 
 def states() -> Iterable[Pair]:
@@ -115,7 +117,8 @@ def states() -> Iterable[Pair]:
 def beats() -> Iterable[Pair]:
     for (at, r), b in zip(in_order("beats"), compiled().beats.values(), strict=True):
         got = back.beat(b)
-        yield b.id, with_stores(said("beats", r)), full(got | {"when": own(at, got["when"], hushes(at))})
+        want = with_stores(said("beats", r)) | {"hush": every(*hushes(at))}
+        yield b.id, full(want), full(got | {"when": own(at, got["when"], ())})
 
 
 def offers() -> Iterable[Pair]:
@@ -125,6 +128,7 @@ def offers() -> Iterable[Pair]:
         for a in (*parts, want.get("left", {})):
             with_stores(a)
         for a in parts:
+            a |= {"claimed_by": f"{at}/{a['claimed_by']}"} if "claimed_by" in a else {}
             a |= {"counts": "no"} if a["id"] == "no" else {}
         if bars and "change" in want:
             want["change"]["until"] = every(want["change"].get("until", every()), *bars)
@@ -190,9 +194,10 @@ def lines() -> Iterable[Pair]:
             row = sums[at, fill["from"]] if isinstance(fill, dict) else {"source": f"say:{fill}" if kinds.get(fill) == "choice" else fill}
             want["fills"][name] = said("sums", {k: v for k, v in row.items() if k in ("source", "as")})
         talk = r["in"] in TALK
-        bars = [*(shuts("talk", at) if talk else ()), *(hushes(at) if talk or r["in"] == "return" and r["seq"] != 3 else ())]
+        bars = shuts("talk", at) if talk else []
+        want |= {"hush": every(*hushes())} if talk or r["in"] == "return" and r["seq"] != 3 else {}
         slot = talk or r["in"] in ("goal", "raid", "return")
-        yield r["id"], want, full(made | {"when": own(at, made["when"], bars) if slot else made["when"]})
+        yield r["id"], full(want), full(made | {"when": own(at, made["when"], bars) if slot else made["when"]})
 
 
 def rates() -> Iterable[Pair]:
@@ -204,6 +209,11 @@ def rates() -> Iterable[Pair]:
         want |= {"id": name}
         if "takes_over" in want:
             want["takes_over"] = [whole_rate(i) for i in want["takes_over"]]
+        want |= {k: whole_rate(want[k]) for k in ("pool", "goes_out_with") if k in want}
+        if "after" in want:
+            want["after"] = want["after"] | {"rate": f"{at}/{want['after']['rate']}"}
+        if (source := want.pop("from", None)) is not None and " " not in source:
+            want["from"], = target("of", source).get("ids", [source])
         yield name, want, full(got | {"when": own(at, got["when"], ())})
 
 

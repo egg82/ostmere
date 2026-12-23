@@ -7,9 +7,9 @@ from fractions import Fraction
 
 from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from .cards import Sets
-from .conditions import Cases, Condition, Value
+from .conditions import ALWAYS, Cases, Condition, Value
 from .effects import Bound, Effect
-from .ids import BeatId, PersonId, PlaceId, StateId, StretchId, SumId
+from .ids import BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
 
 
 class StateKind(Enum):
@@ -32,8 +32,10 @@ class StateDef:
     nightly: tuple[Condition, Fraction] | None = None
     """The stones each night takes while the condition holds. The state is whether there were too few."""
     hushes: StretchId | None = None
-    """The state's own stretch, if it hushes. While it holds, every line and scene of an earlier stretch waits (EN12)."""
+    """The state's own stretch, if it hushes. While it holds, all daily talk waits, and every scene of an earlier stretch (EN12)."""
     on_board: str | None = None
+    goes_out: Cases[tuple[EffectId, ...]] = ()
+    """On a store's empty state: what burns from it, first to stop first."""
     stretch: StretchId = StretchId("")
     """The sheet it is in. "" for one the game gives (EN14), there from the first day."""
 
@@ -92,6 +94,9 @@ class Beat:
     moves: tuple[Move, ...] = ()
     reopens: tuple[tuple[Condition, CardId], ...] = ()
     clears: tuple[Clear, ...] = ()
+    hush: Condition = ALWAYS
+    """That no later stretch's `hushes` state holds (EN12). Apart from `when`, since a result still waits for a scene that is
+    only hushed (EN22)."""
 
 
 class Slot(Enum):
@@ -138,6 +143,9 @@ class Line:
     silent: bool = False
     tap: Tap | None = None
     struck: bool = False
+    hush: Condition = ALWAYS
+    """That no `hushes` state holds (EN12), for daily talk and a return but for what is waiting. Apart from `when`, which
+    reads nothing of a later stretch."""
 
 
 @dataclass(frozen=True)
@@ -153,6 +161,8 @@ class Answer:
     sets: Sets
     refuses: bool = False
     """The sheets' `counts: no`, or an id of `no`."""
+    claimed_by: EffectId | None = None
+    """The rate that takes `cost`, which is then shown and not charged."""
 
 
 @dataclass(frozen=True)
@@ -202,6 +212,8 @@ class Stretch:
     ends: Condition
     """As `opens`: once it has held, the stretch has ended for good."""
     closes: tuple[Close, ...] = ()
+    drops_waiting: bool = False
+    """As it opens, the scenes that wait are dropped for good."""
 
 
 @dataclass(frozen=True)

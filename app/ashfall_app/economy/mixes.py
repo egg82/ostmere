@@ -4,6 +4,7 @@ from dataclasses import dataclass, replace
 from fractions import Fraction
 
 from ..design.conditions import Fact, Facts
+from ..design.evaluate import first
 from ..design.ids import CrewId, PersonId
 from ..engine.core.ids import CardId, MixId, StoreId
 from .shares import NONE, WHOLE
@@ -55,9 +56,9 @@ def retired(town: Town, card: CardId) -> bool:
 
 
 def share_to(town: Town, card: CardId) -> CardId | None:
-    """The card that has the share of one that is retired, None where the share stands idle. The sheets' field `share_to` isn't here
-    yet, so no card has one."""
-    return None
+    """The card that has the share of one that is retired, None where the share stands idle."""
+    work = town.plan.catalogue.cards[card].standing
+    return first(work.share_to, town.facts.holds) if work else None
 
 
 def shares_of(town: Town, mix: MixId | None) -> Shares:

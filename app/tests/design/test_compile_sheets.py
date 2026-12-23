@@ -16,9 +16,10 @@ from ashfall_app.design.conditions import Atom, Condition, Fact, Join
 from ashfall_app.design.effect_sheets import by_kind, known
 from ashfall_app.design.effects import CardTarget, SceneTarget
 from ashfall_app.design.evaluate import reads
-from ashfall_app.design.ids import StretchId
+from ashfall_app.design.ids import EffectId, StretchId
 from ashfall_app.design.records import Slot
 from ashfall_app.design.targets import Targets
+from ashfall_app.engine.core.ids import CardId
 
 
 @cache
@@ -68,6 +69,20 @@ def test_a_second_record_with_an_id_is_a_fault() -> None:
     first = unspoken[path].splitlines()[0]
     name = json.loads(first)["id"]
     assert any(p.startswith(f"i-1/{name}: a second states") for p in compile_found(unspoken | {path: unspoken[path] + "\n" + first})[1])
+
+
+def test_what_leaves_with_a_party_and_what_happens_at_once_are_read(made: Catalogue) -> None:
+    found = {p: "" if "/lines" in p else text for p, text in files().items()}
+    planted: list[str] = []
+    for path, field in (("ii-7/rates.jsonl", "as_they_leave"), ("ii-7/play.jsonl", "at_once")):
+        first, _, rest = found[path].partition("\n")
+        record = json.loads(first)
+        found[path] = json.dumps(record | {field: True}) + "\n" + rest
+        planted.append(record["id"])
+    rate, card = EffectId(f"ii-7/{planted[0]}"), CardId(planted[1])
+    now, _ = compile_found(found)
+    assert (now.effects[rate].as_they_leave, now.cards[card].at_once) == (True, True)
+    assert (made.effects[rate].as_they_leave, made.cards[card].at_once) == (False, False)
 
 
 def test_every_card_and_scene_an_effect_names_is_a_record(made: Catalogue) -> None:

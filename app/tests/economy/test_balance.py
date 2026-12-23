@@ -9,15 +9,15 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import On
 from ashfall_app.design.ids import ConsumerId, PersonId
-from ashfall_app.economy.loop import Asks, Loop, after, events
+from ashfall_app.economy.loop import Asks, after, events
 from ashfall_app.economy.settling.balance import table
 from ashfall_app.economy.shares import Held, Table, Use, Worker
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.stores import Town
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
-from tests.economy.small import HOUR, OPEN, begun, line, rate, small, there, through, went
-from tests.economy.towns import facts_of, holding
+from tests.economy.small import HOUR, OPEN, Played, begun, line, rate, small, there, through, went
+from tests.economy.towns import holding
 
 EMPTY, FULL = Held(short=True), Held(full=True, eases=True)
 type Numbers = Mapping[str, int]
@@ -159,8 +159,8 @@ def mixed(*workers: Worker) -> Callable[[Town], tuple[Worker, ...]]:
     return lambda _: workers
 
 
-def moves(made: Catalogue, economy: Economy, *workers: Worker) -> Loop:
-    return Loop(economy, made, facts_of(made, OPEN), Asks(mixed(*workers)))
+def moves(made: Catalogue, economy: Economy, *workers: Worker) -> Played:
+    return Played(economy, made, OPEN, Asks(mixed(*workers)))
 
 
 STEEL = small(cards=(line("burn", {"charcoal": 5}), line("smelt", {"iron": 3}, {"charcoal": 2})))
@@ -192,7 +192,7 @@ def test_what_is_left_on_the_way_there_is_used_once_nobody_brings_more() -> None
     assert loop.now().table.hands == {"smelt": 1} and there(went(loop, 1).economy, "charcoal") == 0
 
 
-def feast() -> Loop:
+def feast() -> Played:
     """The meals are full. The pot makes the one that is eaten and what it leaves goes to the feast, which eats more."""
     return moves(POTS, holding(meals=36, roots=36), Worker(((PersonId("ann"), Fraction(1)),), ({CardId("pot"): Fraction(1)}, {CardId("feast"): Fraction(1)})))
 
@@ -214,7 +214,7 @@ def test_cut_anywhere_they_end_the_same(cut: int) -> None:
     for begins in (lambda: moves(STEEL, holding(charcoal=0), *halves("burn", "smelt")), feast):
         whole, loop = through(begins(), end).economy, begins()
         for stop in (*sorted(random.Random(cut).sample(range(1, end), 30)), end):
-            loop = Loop(through(loop, stop).economy, loop.plan.catalogue, facts_of(loop.plan.catalogue, OPEN), loop.asks)
+            loop = Played(through(loop, stop).economy, loop.plan.catalogue, OPEN, loop.asks)
         assert loop.economy == whole
 
 

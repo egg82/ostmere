@@ -7,22 +7,24 @@ from fractions import Fraction
 
 from ..design.cards import Card, Sets
 from ..design.catalogue import Catalogue
-from ..design.conditions import Facts
+from ..design.conditions import Facts, Name
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.state import Pause
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
-from .settling.balance import table
+from .again import returned, taken_over
 from .cards import finish, paces, started, withdrawn
 from .fires import fired
 from .live import LiveFacts
 from .measures import FULL, WEEK, Seen, counts, turns
-from .night import LIT, darkened
-from .plan import plan_of
+from .night import LIT, darkened, went_dark
 from .mixes import latched, marks
 from .people import hands_now, room_now
+from .plan import plan_of
+from .settling.balance import table
 from .shares import NONE, Held, Table, Use, Worker
 from .state import CardState, Economy, Finished, Trip
-from .stores import (Backing, Town, amount_in, backings_now, cap, how_held, is_out, lasts_now, leaves_now, open_backings, put, uses, wanting)
+from .stores import (Backing, Town, amount_in, backings_now, cap, how_held, is_out, lasts_now, leaves_now, lesser_heat_now, open_backings,
+                     order_now, put, uses, wanting)
 
 type Asked = tuple[tuple[Use, ...], tuple[Worker, ...], Mapping[StoreId, Held], Mapping[CardId, Fraction]]
 KEPT = 12
@@ -38,6 +40,8 @@ class Asks:
     backings: Callable[[Town], tuple[Backing, ...]] = backings_now
     leaves: Callable[[Town, Card], Trip | None] = leaves_now
     lasts: Callable[[Town, Card, Trip], int | None] = lasts_now
+    lesser_heat: Callable[[Town], bool] = lesser_heat_now
+    order: Callable[[Town], tuple[Card, ...]] = order_now
 
 
 NOW = Asks()
@@ -81,11 +85,13 @@ class Loop:
         """The last answers. Most events change nothing that the hands and stores settle by."""
         self.sets: tuple[Sets, ...] = ()
         """Settings that fell, for the story to put before anything else moves."""
+        self.afresh: tuple[Name, ...] = ()
+        """What a card that started afresh, or went over to another, has changed. The facts must be read again."""
 
     def now(self) -> Instant:
         """At dusk the lamps' oil is read too, against every lamp that is set to burn."""
         at = self._settled()
-        if self.economy.time == self.economy.dusk:
+        if self.economy.time == self.economy.dusk and not went_dark(self.economy):
             self.live.count({state: False for state in LIT & self.plan.measured})
             self.economy = darkened(self._at().town)
             at = self._settled()
@@ -104,7 +110,8 @@ class Loop:
         return at
 
     def _at(self) -> Instant:
-        town = Town(self.economy, self.plan, self.live, self.asks.workers, self.asks.backings, self.asks.leaves, self.asks.lasts)
+        town = Town(self.economy, self.plan, self.live, self.asks.workers, self.asks.backings, self.asks.leaves, self.asks.lasts,
+                    self.asks.lesser_heat, self.asks.order)
         workers = town.workers(town)
         running, wants = uses(town, workers), wanting(town)
         behind = {b.reserve for b in open_backings(town)}
@@ -129,6 +136,11 @@ class Loop:
             if (paid := fired(at.town)) != self.economy:
                 self.economy = paid
                 continue
+            for change in (returned, taken_over):
+                self.economy, self.afresh = change(at.town)
+                if self.afresh:
+                    return None
+                at = replace(at, town=replace(at.town, economy=self.economy))
             self.economy, self.sets = withdrawn(at.town)
             if self.sets:
                 return None
