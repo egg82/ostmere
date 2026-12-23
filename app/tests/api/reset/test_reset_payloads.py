@@ -15,6 +15,7 @@ REGEN = ("in app/: python -m ashfall_app.api.game.spec > client/generated/reset/
          "in app/: python -m tests.api.reset.made")
 REPLIES: tuple[TypeAdapter[Any], ...] = tuple(TypeAdapter(t) for t in (Reply, PartyReply, PreviewReply))
 BY_KIND = {"party": REPLIES[1], "preview": REPLIES[2]}
+type Json = dict[str, Json] | list[Json] | str | int | float | bool | None
 FILES = sorted(p.stem for p in OUT.glob("*.json"))
 
 
@@ -104,7 +105,7 @@ def test_no_payload_holds_an_unfilled_blank():
     assert [n for n in FILES for v in strings(loaded(n)) if "{" in v] == []
 
 
-def strings(x: Any) -> list[str]:
+def strings(x: Json) -> list[str]:
     if isinstance(x, dict):
         return [s for v in x.values() for s in strings(v)]
     if isinstance(x, list):

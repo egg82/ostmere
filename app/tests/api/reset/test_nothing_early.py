@@ -18,6 +18,7 @@ LINES = {
     "View.home": "played as the page opens", "Scene.lines": "the one scene being played", "End.lines": "on screen",
     "Ended.lines": "this visit's results", "View.talk": "this visit's talk", "BookPage.lines": "written already",
 }
+type Json = dict[str, Json] | list[Json] | str | int | float | bool | None
 STRINGS = {"Id", "SceneId", "Words"}
 
 
@@ -33,9 +34,10 @@ def reached(schemas: dict[str, Any], root: str) -> dict[str, dict[str, Any]]:
     return out
 
 
-def refs(x: Any) -> list[str]:
+def refs(x: Json) -> list[str]:
     if isinstance(x, dict):
-        own = [x["$ref"].split("/")[-1]] if isinstance(x.get("$ref"), str) else []
+        ref = x.get("$ref")
+        own = [ref.split("/")[-1]] if isinstance(ref, str) else []
         return own + [r for v in x.values() for r in refs(v)]
     return [r for v in x for r in refs(v)] if isinstance(x, list) else []
 
