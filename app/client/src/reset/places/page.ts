@@ -67,7 +67,10 @@ class PlacePage implements Screen {
     window.setTimeout(this.tick, TICK_MS);
   }
 
-  left(): void { this.looked.left(); }
+  left(): void {
+    this.looked.left();
+    this.storeGroup.left();
+  }
 
   draw(view: View): void {
     this.shown = view;
@@ -86,6 +89,7 @@ class PlacePage implements Screen {
     this.decided.body.replaceChildren(...open.map((c) => changeableCard(ctx, c)));
     this.part(this.decided, open.length > 0);
     if (at) ctx.fresh.open(id, at.new);
+    for (const s of held) ctx.fresh.open(s.store, s.new);
   }
 
   private part(s: Section, has: boolean): void {

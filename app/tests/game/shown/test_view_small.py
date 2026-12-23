@@ -8,8 +8,9 @@ from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact
-from ashfall_app.design.effects import Do, Effect, Flow, On, Per
+from ashfall_app.design.effects import CardTarget, Do, Effect, Flow, On, Per
 from ashfall_app.design.ids import PLAYER, BeatId, EffectId, OutcomeId, PersonId, PlaceId, StateId
+from ashfall_app.design.parts.walkers import Walkers
 from ashfall_app.design.records import Answer, HomePart, Question, Screen, Slot
 from ashfall_app.economy.state import CardState, Trip
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
@@ -100,6 +101,19 @@ def test_a_card_is_short_only_of_what_its_pile_and_the_store_dont_have():
     [card] = [c for c in got.cards if c.card == SHED]
     assert (card.matters, card.inputs) == (Matters.SHORT, ((WOOD, units(18), units(18)), (OIL, None, units(5))))
     assert [p.have_units for c in wire_view(got).cards if c.card == SHED for p in c.price] == [units(18), None]
+
+
+@pytest.mark.parametrize(("sent", "wants"), [((), ()), (("ann",), ((WOOD, units(3), units(8)),)), (("ann", "bob"), ((WOOD, units(3), units(16)),))])
+def test_a_card_short_of_its_partys_food_names_it(sent: tuple[str, ...], wants: tuple[tuple[StoreId, int, int], ...]):
+    """SC23, ruling 338: the food goes with those picked, so with nobody picked there is none to name."""
+    made, walk = book(), CardId("walk")
+    food = replace(rate("food", On.NEED, "wood", 8, Per.EACH), each=(CardTarget(walk),), walkers=Walkers())
+    made = replace(made, effects={food.id: food}, cards={**made.cards, walk: replace(made.cards[walk], hours_out=(Case(ALWAYS, 24),))})
+    save = begun(made)
+    waiting = CardState(next_party=tuple(PersonId(p) for p in sent))
+    save = replace(save, economy=replace(save.economy, stores={WOOD: Segment(0, units(3), 0)}, cards={walk: waiting}))
+    [card] = [c for c in view(save, made).cards if c.card == walk]
+    assert (card.matters, card.inputs) == (Matters.SHORT if sent else Matters.NOTHING, wants)
 
 
 def test_a_job_in_the_town_says_when_it_is_done_and_not_when_somebody_is_back():

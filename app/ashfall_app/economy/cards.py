@@ -58,7 +58,8 @@ def asks(town: Town, card: Card, trip: Trip | None) -> Mapping[StoreId, int]:
     return {store: n for store, n in out.items() if n}
 
 
-def _goes_now(town: Town, card: Card) -> Trip | None:
+def goes_now(town: Town, card: Card) -> Trip | None:
+    """The party that is out on it, or would leave as its next stage starts. None: nobody would."""
     if (trip := state_of(town.economy, card.id).trip) or not isinstance(card.doer, ByParty) or card.at_dawn:
         return trip
     return _alone(town, card) if card.at_share else town.leaves(town, card)
@@ -67,7 +68,7 @@ def _goes_now(town: Town, card: Card) -> Trip | None:
 def _short(town: Town, card: Card) -> bool:
     """The pile and what is in the store come to less than that. A store always has room for the largest single price."""
     pile = state_of(town.economy, card.id).pile
-    return any(n - pile.get(store, 0) > spare(town, store) for store, n in asks(town, card, _goes_now(town, card)).items())
+    return any(n - pile.get(store, 0) > spare(town, store) for store, n in asks(town, card, goes_now(town, card)).items())
 
 
 def taps(card: Card, facts: Facts) -> bool:
@@ -87,7 +88,7 @@ def _day_taken(town: Town, card: Card) -> bool:
 
 
 def _nobody_goes(town: Town, card: Card) -> bool:
-    return isinstance(card.doer, ByParty) and not card.at_dawn and not card.at_share and _goes_now(town, card) is None
+    return isinstance(card.doer, ByParty) and not card.at_dawn and not card.at_share and goes_now(town, card) is None
 
 
 WAITS: tuple[tuple[Wait, Callable[[Town, Card], bool]], ...] = (
@@ -133,7 +134,7 @@ def started(town: Town) -> Economy:
 
 def _start(town: Town, card: Card) -> Economy:
     economy, facts, state = town.economy, town.facts, state_of(town.economy, card.id)
-    trip = _goes_now(town, card)
+    trip = goes_now(town, card)
     if isinstance(card.doer, ByParty) and trip is None and not card.at_dawn:
         return economy
     settings = trip.settings if trip else set_now(card, facts)

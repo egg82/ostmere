@@ -15,6 +15,7 @@ export function storesCard(ctx: ScreenContext): Folded {
   return {
     panel,
     draw(view) {
+      if (panel.hidden) for (const g of groups.values()) g.left();
       const places = new Map(view.stores.map((s) => [s.at_place?.id ?? "", s.at_place?.name ?? view.town]));
       const next = keyed(panel, Array.from(places), ([id]) => id, groups, () => new StoreGroup(ctx));
       groups = next;
@@ -43,16 +44,23 @@ export class StoreGroup {
   private readonly title = el("h2", "group-title");
   private readonly list = el("ul", "store-list");
   private rows = new Map<string, StoreRow>();
+  /** Marked New for as long as the player has them in front of them, so nothing moves while they read. */
+  private readonly news = new Set<string>();
 
   constructor(private readonly ctx: ScreenContext) {
     this.node.append(this.title, this.list);
   }
 
+  left(): void { this.news.clear(); }
+
   draw(name: string, named: boolean, stores: Store[], view: View): void {
     setText(this.title, name);
     this.title.hidden = !named;
     this.rows = keyed(this.list, stores, keyOf, this.rows, () => new StoreRow(this.ctx));
-    for (const s of stores) this.rows.get(keyOf(s))!.draw(s, view);
+    for (const s of stores) {
+      if (this.ctx.fresh.marked(s.store, s.new)) this.news.add(s.store);
+      this.rows.get(keyOf(s))!.draw(s, view, this.news.has(s.store));
+    }
   }
 }
 
@@ -82,13 +90,13 @@ class StoreRow {
     this.why.hidden = !this.open;
   }
 
-  draw(store: Store, view: View): void {
+  draw(store: Store, view: View, isNew: boolean): void {
     this.node.dataset["store"] = store.store;
     // an outpost's store has the same name: the note is on the town's, or on the only one there is
     const first = view.stores.find((s) => s.store === store.store) === store;
     putNotes(this.notes, first ? this.ctx.notes.beside(this.ctx, view, "store", store.store) : []);
     const { ctx } = this, how = lasts(ctx, store), write = rateWriter(store);
-    this.name.replaceChildren(store.name, ...(store.new ? [" ", el("span", "news", ctx.word("new_entry"))] : []));
+    this.name.replaceChildren(store.name, ...(isNew ? [" ", el("span", "news", ctx.word("new_entry"))] : []));
     this.how.className = `store-lasts ${how?.shape ?? ""}`;
     this.how.replaceChildren(...(how ? [el("span", "lasts-words", how.text)] : store.now ? [] : [ctx.word("not_counted")]));
     this.have.hidden = this.rate.hidden = store.now === null;
