@@ -12,6 +12,7 @@ from ashfall_app.design.records import Blank, StateKind
 from ashfall_app.design.saying.sums import READ, NoNumber
 from ashfall_app.design.sum_language import Count, Ref, Say, nodes
 from ashfall_app.economy.state import CardState
+from ashfall_app.engine.core.ids import CardId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import new_save
@@ -79,3 +80,18 @@ def faults(made: Catalogue, part: int) -> tuple[int, list[str]]:
 def test_en73_every_line_a_random_save_can_pick_is_said(made: Catalogue, part: int) -> None:
     spoken, found = faults(made, part)
     assert spoken > 300 and found == []
+
+
+@pytest.mark.parametrize("seed", (0, 2))
+def test_a_store_that_holds_has_its_own_words_and_a_number_in_them(made: Catalogue, seed: int) -> None:
+    """Rulings 456 and 467, on the real records: what is picked goes by whether the town's meals go down over a whole day."""
+    said, hold = dict[str, str](), "valley_night.9.hold"
+    for pot in (False, True):
+        save = rolled(made, seed)
+        cards = {**save.economy.cards, CardId("cook_pot"): CardState(stage=int(pot))}
+        save = replace(save, economy=replace(save.economy, cards=cards))
+        work = Working(save.story, made, facts_of(save, made, Seam()), since(save.calendar), numbers(save, made, Seam()))
+        line, = (x for x in versions(made, "valley_night", work.facts) if x.id.startswith("valley_night.9"))
+        said[line.id] = fill(work, line)
+        assert (line.id == hold) is bool(work.facts.value((Fact.STATE, "stores_hold")))
+    assert hold in said and len(said) == 2 and UNKNOWN not in said[hold]
