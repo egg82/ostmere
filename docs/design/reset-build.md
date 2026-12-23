@@ -66,8 +66,8 @@ home, one scene, any `at_once` scenes, then talk.
 ## Rulings
 
 - **A closed page in the middle of a scene (SC7).** A scene's sets, gives and takes apply when the visit picks it. It is kept
-  in `Story.unshown` and replayed in the same versions. `seen:` holds as soon as the visit picks it, and `shown` stamps
-  its day again once the last line has been on screen. While anything is unshown, `view` holds back what the scene changed: new
+  in `Story.unshown` and replayed in the same versions. `seen:` holds as soon as the visit picks it, and `shown` stamps its
+  day again once the last line has been on screen. While anything is unshown, `view` holds back what the scene changed: new
   questions, stores and the goal show as they were until the player reaches the end. `Scene.moved` says how much to hold back
   in each store, and is what the end of the scene shows (SC14). An action that depends on them is refused until then.
 - **A scene opened by another in the same visit waits for the next, unless it is `at_once` (EN15, EN17).** `Progress` holds what
@@ -77,10 +77,11 @@ home, one scene, any `at_once` scenes, then talk.
 - **One seed, in the save.** `run` and `dawn` are given it. A card's roll is made from the seed, the card and its try.
 - **An effect that fires on something the story does**, such as an answer or a scene, comes back in `Told.asks`. The economy
   fires the rest itself.
-- **The sheets' `of`, `scope`, `for` and a crew's `per` words reach targets through data, not code.** Each phrase
-  already has a target in the design session's scope files (`scopes.jsonl`, with `scopes-final.jsonl` over it, the newer
-  winning). Item L3 brings them into the repo, with the word `face` that two crews' `per` has. Every word comes to one closed set, `design.effects.Target`. `of` and
-  `scope` are kept apart, as `reaches` and `within`, because some rates name one person in each.
+- **The sheets' `of`, `scope`, `for` and a crew's `per` words reach targets through data, not code.** Each phrase already has
+  a target in the design session's scope files (`scopes.jsonl`, with `scopes-final.jsonl` over it, the newer winning). Item
+  L3 brings them into the repo, with the word `face` that two crews' `per` has. Every word comes to one closed set,
+  `design.effects.Target`. `of` and `scope` are kept apart, as `reaches` and `within`, because some rates name one person in
+  each.
 - **Hushes (EN12).** `StateDef.hushes` is the hushing state's stretch. The compile step joins "that state doesn't hold" to the
   `when` of every scene and line of an earlier stretch, by `Stretch.order`, so nothing looks for it at run time.
 - **Dawn is fixed at `new_save`** from the player's time zone, then every 86,400 seconds. Clock changes and a move of time
