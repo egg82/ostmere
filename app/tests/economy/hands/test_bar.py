@@ -76,6 +76,7 @@ def test_hands_that_a_store_holds_back_are_idle_and_their_line_stays() -> None:
     found = bar(loop)
     assert (claimed(found), lines(found), found.idle * 100) == ([("a", 25), ("b", 0)], {"saw": 0}, 75)
     assert found.fails == () and counted(loop, "bar_full") is False
+    assert lines(bar(set_to(town(cards=(SAW,)), saw=5000))) == {"saw": 0}
 
 
 def test_hours_that_are_worked_off_wait_and_never_fail() -> None:

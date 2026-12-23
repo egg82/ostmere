@@ -4,7 +4,7 @@ from dataclasses import replace
 from fractions import Fraction
 
 from .hands.claims import owe
-from .hands.mixes import start_with
+from .hands.first_shares import start_with
 from ..design.cards import Card
 from ..design.effects import Effect
 from ..engine.core.units import QUANTITY_SCALE
