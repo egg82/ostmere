@@ -104,11 +104,6 @@ def test_the_same_save_gives_the_same_picture() -> None:
     assert look(made) == look(made)
 
 
-def test_a_spot_with_no_place_of_its_own_draws_nobody() -> None:
-    made = town([person("ann", side("follows"))], SPOTS)
-    assert where(made) == {}
-
-
 def test_a_pose_that_is_unseen_or_has_no_row_draws_nobody() -> None:
     made = town([person("ann", side("fire", "hidden")), person("bob", side("wall", "unwritten"))], SPOTS,
                 poses=[{"person": "ann", "pose": "hidden", "state": None, "fit": "unseen", "wants": None}])

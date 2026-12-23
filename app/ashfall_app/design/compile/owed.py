@@ -2,13 +2,10 @@
 shorter: whoever reads a field takes it off."""
 from collections.abc import Mapping
 
-from ..cards import Card
-from ..records import Answer, Screen
+from ..records import Answer
 
-FIELDS: Mapping[tuple[type, str], str] = {
-    (Answer, "claimed_by"): "E8",
-    (Card, "spot"): "P9", (Screen, "goes_with"): "P9", (Screen, "idle"): "P9", (Screen, "instead"): "P9"}
-PASSED: Mapping[tuple[str, str], str] = {("pages", "name"): "P9", ("pages", "picture"): "P9"}
+FIELDS: Mapping[tuple[type, str], str] = {(Answer, "claimed_by"): "E8"}
+PASSED: Mapping[tuple[str, str], str] = {}
 """The same for what a page's record passes through in `Screen.fields`, by kind and field: here a list by `when`."""
 COUNTED: Mapping[str, str] = {"game:short_party": "E5"}
 """What a rate counts by a word the economy has no number for yet. The rates that wait for more than that are in economy/owners.py."""
