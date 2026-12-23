@@ -113,7 +113,7 @@ class CardView:
     stage: int
     stages: int | None
     inputs: tuple[tuple[StoreId, int | None, int], ...]
-    """Each with what there is towards it, in the pile and the store together, and what the stage takes. None: nobody has counted."""
+    """Each with what there is towards it, in the pile and the store together, and what the stage takes, with the food of a party that would leave as it starts. None: nobody has counted."""
     least: int
     most: int
     """Both 0 for a card that nobody is picked for."""

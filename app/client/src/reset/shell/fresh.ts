@@ -14,10 +14,14 @@ export class Opened {
   }
 
   /** The player has it in front of them. */
-  open(id: string, isNew: boolean): void {
-    if (!this.marked(id, isNew)) return;
-    this.done.add(id);
-    // one that doesn't arrive is marked again, and told again when it is next opened
-    this.actions.look({ other_ids: [id] }).catch(() => { this.done.delete(id); });
+  open(id: string, isNew: boolean): void { this.openAll([[id, isNew]]); }
+
+  /** Several at once, told in one request. */
+  openAll(shown: readonly (readonly [id: string, isNew: boolean])[]): void {
+    const ids = Array.from(new Set(shown.filter(([id, isNew]) => this.marked(id, isNew)).map(([id]) => id)));
+    if (ids.length === 0) return;
+    for (const id of ids) this.done.add(id);
+    // what doesn't arrive is marked again, and told again when it is next opened
+    this.actions.look({ other_ids: ids }).catch(() => { for (const id of ids) this.done.delete(id); });
   }
 }
