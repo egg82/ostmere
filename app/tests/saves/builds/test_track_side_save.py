@@ -12,15 +12,16 @@ from ashfall_app.engine import (
     QUANTITY_SCALE as Q, CardId, Rules, Save, SideId, SideStrength, StoreId, Unlock, UnlockKind, advance,
     explain_strength, rebase, segment, view,
 )
-from tests.daythree.play.content import rules3
+from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, OPENING, load_opening, to_rules
 
 CAPTURED = Path(__file__).resolve().parent / "captured" / "f9-track-side.json"
 TRACK, LAID = CardId("field_track"), StoreId("track_laid")
 DAY_S = 86_400
 
 
+@cache
 def today() -> Rules:
-    return rules3()
+    return to_rules(load_opening(OPENING, (*CHAPTERS, *IN_WRITING)))
 
 
 @cache

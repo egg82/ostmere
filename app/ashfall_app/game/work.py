@@ -1,0 +1,127 @@
+"""What a view says of a card, a road and somebody's day beyond their figures."""
+from dataclasses import dataclass
+from enum import Enum
+
+from ..design.ids import PlaceId, StateId
+from ..economy.state import MixRule
+from ..engine.core.ids import CardId, MixId, StoreId
+
+
+class CardGroup(Enum):
+    """The work page's three (SC22)."""
+
+    CHANGED = "changed"
+    UNDER_WAY = "under_way"
+    COULD_START = "could_start"
+
+
+class CardChange(Enum):
+    FIRST_SHOWN = "first_shown"
+    NEW_STAGE = "new_stage"
+    NEED_MET = "need_met"
+    PRICE = "price"
+
+
+class Matters(Enum):
+    """Which one number a closed card shows (SC23)."""
+
+    TIME_LEFT = "time_left"
+    SHORT = "short"
+    PRICE = "price"
+    COUNT = "count"
+    NOTHING = "nothing"
+
+
+@dataclass(frozen=True)
+class StageView:
+    """`waits` is words that are already on the card, for the stage that is next (SC25)."""
+
+    stage: int
+    done: bool
+    takes: tuple[tuple[StoreId, int], ...]
+    waits: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class SettingView:
+    """One setting, on its place's row where a card has one for each place (SC30)."""
+
+    state: StateId
+    place: PlaceId | None
+    now: str
+    """The id of the option in force."""
+    options: tuple[tuple[str, str, str], ...]
+    """Each value written as text, its name, and what it changes, in words."""
+    counts_from: str
+
+
+@dataclass(frozen=True)
+class GuardView:
+    """Something that guards a road (SC35)."""
+
+    guard: StateId
+    on: bool
+    cost: tuple[tuple[StoreId, int], ...] | None
+    """None once the screen leaves costs out."""
+
+
+@dataclass(frozen=True)
+class DayView:
+    """The day of one person or crew that has a row (SC41, SC43)."""
+
+    who: str
+    crew: bool
+    active: MixId | None
+    """The player's choice."""
+    running: MixId | None
+    """What runs now: a rule's mix over it, or the same."""
+    rules: tuple[MixRule, ...]
+    full: tuple[tuple[CardId, StoreId, int], ...]
+    """Cards whose store is full, and what each wastes, in engine units a second."""
+
+
+class ScreenKind(Enum):
+    WORK = "work"
+    TOWN = "town"
+    MAP = "map"
+    BOOK = "book"
+    MIXES = "mixes"
+    RULES = "rules"
+    STORES = "stores"
+    SKILLS = "skills"
+    PARTY = "party"
+    ROADS = "roads"
+    NEEDS = "needs"
+    BILL = "bill"
+    ORDERS = "orders"
+
+
+@dataclass(frozen=True)
+class ScreenView:
+    """A tab, page or board whose record has opened it (SC3)."""
+
+    screen: ScreenKind
+    new: bool
+    """Not opened by the player yet."""
+
+
+class Named(Enum):
+    """What an id in View.names is an id of. Two kinds can use one id."""
+
+    STORE = "store"
+    CARD = "card"
+    PERSON = "person"
+    CREW = "crew"
+    PLACE = "place"
+    SKILL = "skill"
+    MIX = "mix"
+    OUTCOME = "outcome"
+    SETTING = "setting"
+    GUARD = "guard"
+    BILL = "bill"
+    CONSUMER = "consumer"
+    CHAIN = "chain"
+    SOURCE = "source"
+    """An effect or card on a rate, or a claim on a day."""
+    KEEPS = "keeps"
+    """A job or state that keeps somebody, as the reason in words."""

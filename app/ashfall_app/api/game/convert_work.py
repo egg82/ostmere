@@ -1,0 +1,94 @@
+"""Questions, cards and parties, from the view to the wire."""
+from collections.abc import Iterable
+from fractions import Fraction
+
+from ...game.actions import Refusal, Why
+from ...game.screen import AnswerView, CardView, Odds, Party, QuestionView
+from ...game.work import Named, SettingView
+from . import work
+from .convert_words import link
+from .names import Names
+
+
+def percents(chances: tuple[Fraction, ...]) -> tuple[int, ...]:
+    """Whole percents adding up to 100, for chances that add up to 1. One above nothing gets at least 1 and one short of certain at
+    most 99 (SC29); the rest goes by largest remainder. The sheets give a card far fewer than 100 outcomes."""
+    shown = [max(1, int(c * 100)) if c else 0 for c in chances]
+    while (left := 100 - sum(shown)) and any(chances):
+        step = 1 if left > 0 else -1
+        can = [i for i, c in enumerate(chances) if c and (step > 0 or shown[i] > 1)]
+        shown[max(can, key=lambda i: step * (chances[i] * 100 - shown[i]))] += step
+    return tuple(shown)
+
+
+def block(n: Names, r: Refusal | None) -> work.Block | None:
+    """GREYED and SHORT say why in themselves. Any other `why` is one of the page's own words, sent under its name."""
+    if r is None:
+        return None
+    if r.line is not None:
+        reason = n.words[r.line]
+    else:
+        reason = None if r.why is Why.SHORT else n(Named.KEEPS, r.why.value)
+    return work.Block(reason=reason, short=n.amounts(r.short))
+
+
+def _kept(n: Names, r: Refusal) -> str:
+    return n(Named.KEEPS, r.people[0][1]) if r.people else n(Named.KEEPS, r.why.value)
+
+
+def answers(n: Names, q: QuestionView) -> list[work.Answer]:
+    return [_answer(n, a) for a in q.answers]
+
+
+def _answer(n: Names, a: AnswerView) -> work.Answer:
+    return work.Answer(
+        answer=a.answer, button=a.lines[0], sections=[work.Section(heading=h, text=t) for h, t in a.sections],
+        cost=_price(n, a.cost), cost_work=a.hours, blocked=block(n, a.refusal), stands=a.stands,
+    )
+
+
+def _price(n: Names, rows: Iterable[tuple[str, int, int]]) -> list[work.Price]:
+    """Rows of a store, what is needed and what there is."""
+    return [work.Price(store=s, name=n(Named.STORE, s), need_units=need, have_units=have) for s, need, have in rows]
+
+
+def _odds(n: Names, odds: Odds | None) -> work.Odds | None:
+    if odds is None:
+        return None
+    if not odds.known:
+        return work.Odds(known=False, chances=[])
+    shown = percents(tuple(c for _, c in odds.chances))
+    return work.Odds(known=True, chances=[work.Chance(outcome=o, name=n(Named.OUTCOME, o), percent=p)
+                                          for (o, _), p in zip(odds.chances, shown, strict=True)])
+
+
+def party(n: Names, card_id: str, p: Party) -> work.Party:
+    return work.Party(
+        card=card_id, going=n.things(Named.PERSON, p.people), odds=_odds(n, p.odds),
+        others=[work.Candidate(person=who, name=n(Named.PERSON, who), kept=_kept(n, x) if isinstance(x, Refusal) else None,
+                               odds=None if isinstance(x, Refusal) else _odds(n, x)) for who, x in p.others],
+        blocked=block(n, p.refusal),
+        cannot_go=[work.Kept(person=who, name=n(Named.PERSON, who), because=n(Named.KEEPS, by))
+                   for who, by in (p.refusal.people if p.refusal else ())],
+        trip=p.out, cold=list(p.cold), coats=list(p.coats), food_units=p.food, fuel=n.amounts(p.fuel),
+    )
+
+
+def _setting(n: Names, s: SettingView) -> work.Setting:
+    return work.Setting(
+        setting=s.state, name=n(Named.SETTING, s.state), at_place=None if s.place is None else n.thing(Named.PLACE, s.place),
+        option=s.now, options=[work.Option(option=o, name=name, effect=does) for o, name, does in s.options], counts_from=s.counts_from,
+    )
+
+
+def card(n: Names, c: CardView) -> work.Card:
+    return work.Card(
+        card=c.card, name=n(Named.CARD, c.card), paragraphs=list(c.lines), at_place=n.thing(Named.PLACE, c.place), group=c.group,
+        changes=list(c.changes), matters=c.matters, stage=c.stage,
+        stages=[work.Stage(stage=s.stage, done=s.done, takes=n.amounts(s.takes), waits=list(s.waits) if s.stage == c.stage else [])
+                for s in c.stage_rows],
+        price=_price(n, ((s, need, have) for s, have, need in c.inputs)),
+        price_if_tapped=None if c.if_tapped is None else n.amounts(c.if_tapped), ready_at=c.ready_at, back_at=c.back_at,
+        out=n.things(Named.PERSON, c.out), least=c.least, most=c.most, if_empty=party(n, c.card, c.if_empty) if c.if_empty else None,
+        settings=[_setting(n, s) for s in c.setting_rows], count=c.count, links=[link(k) for k in c.links],
+    )

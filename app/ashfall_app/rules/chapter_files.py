@@ -6,8 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OPENING = HERE / "opening.toml"
 ORDER = HERE / "days" / "order.toml"
-"""The day chapters' order, as data: a new day is a line there and a file, and no Python changes (tests/weektwo/keys.py
-keys each chapter's saved end by the days up to it, so an edit here would re-key every chapter)."""
+"""The day chapters' order, as data: a new day is a line there and a file, and no Python changes."""
 DAYS = tuple(HERE / "days" / f"{name}.toml" for name in tomllib.loads(ORDER.read_text())["days"])
 """The day chapters after the opening, in story order: a new day goes on the end of ORDER."""
 

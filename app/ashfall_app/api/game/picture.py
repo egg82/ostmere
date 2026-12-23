@@ -1,0 +1,99 @@
+"""The town, a scene, a place and the map as drawn pieces, the people in them, and what is heard. Positions are pixels of the
+picture, from its top left."""
+from ...game.drawn import Light, Plays
+from .base import Id, Thing, Wire, Words
+
+
+class Piece(Wire):
+    """One drawing, the right one for this light and stage."""
+
+    piece: Id
+    x: int
+    y: int
+    """Its foot. A piece further down is drawn over one further up."""
+
+
+class Figure(Wire):
+    person: Id
+    name: Words
+    sprite: Id
+    pose: Id
+    x: int
+    y: int
+
+
+class Focus(Wire):
+    x: int
+    y: int
+
+
+class Picture(Wire):
+    drawing: Id
+    shows: Words
+    """For a screen reader."""
+    width: int
+    height: int
+    light: Light
+    pieces: list[Piece]
+    figures: list[Figure]
+    focus: Focus | None
+    """Where something is happening, for a screen that can't show it all. Null: nowhere in particular."""
+
+
+class Person(Wire):
+    """Somebody the player has met."""
+
+    person: Id
+    name: Words
+    face: Id | None
+    in_crew: Thing | None
+    at_place: Thing | None
+    """Null: away from every place with a page."""
+    doing: Words
+    kept: Words | None
+    """Why they can't be sent. Null: they can."""
+
+
+class Place(Wire):
+    """A place with a page. Its cards, stores, people and changeable answers are the view's that name it."""
+
+    place: Id
+    name: Words
+    new: bool
+    picture: Picture | None
+    reached: Words | None
+    """The line that reaches it. Null: none does."""
+    counts: list[Words]
+    became: Words | None
+    """One line once it is finished: it is folded to this, and its page stays."""
+
+
+class MapMark(Wire):
+    place: Id
+    name: Words
+    x: int
+    y: int
+
+
+class MapSheet(Wire):
+    sheet: Id
+    title: Words
+    new: bool
+    picture: Picture
+    marks: list[MapMark]
+
+
+class Sound(Wire):
+    """A sound that should play while it is in the view, in the order given. The page takes the first two beds and the first
+    music that belong where it is. One seen in the view before isn't started again."""
+
+    sound: Id
+    plays: Plays
+    recordings: list[Id]
+    """In turn for music, together otherwise. Empty, or a file that is missing: silence."""
+    place: Id | None
+    """Heard on this place's page alone. Null: everywhere."""
+    keeps: list[Id]
+    """The sounds a `silence` leaves playing."""
+    caption: Words | None
+    """Shown with it, when nothing else on screen tells the player this."""

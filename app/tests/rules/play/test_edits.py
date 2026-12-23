@@ -1,6 +1,9 @@
 """edits.as_sent, the one place every test player's SaveMix passes through (playthrough.Player.decide), on the casting
 contract's fixture world: t_b holds t_b_chop in the town mix, and it retires after the cast. Ids are the fixture's."""
+import importlib.util
+import sys
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
@@ -8,9 +11,23 @@ from ashfall_app.engine import BP, CardId, CardShare, Mix, SaveMix, decide
 from ashfall_app.engine.mixes.mixes import flatten_shares
 from ashfall_app.engine.mixes.mixruns import running_town_mix
 from tests.rules.play.edits import as_sent
-from tests.weekfive import fixtures
 
-casting = fixtures.world("casting_world", "casting")
+CONTRACT = Path(__file__).resolve().parents[2] / "engine_contract"
+
+
+def world(name: str, folder: str) -> ModuleType:
+    """`<folder>/<name>.py` of the engine contract suite as a module (kept in sys.modules, so a second load is the first)."""
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, CONTRACT / folder / f"{name}.py")
+    assert spec is not None and spec.loader is not None, name
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+casting = world("casting_world", "casting")
 RETIRE_CHOP = ('[[triggers]]\nid = "t_retire_chop"\nwhen = { test = "after_time", value = 207 }\n'
                'outcome = { unlocks = [{ unlock_kind = "retired", id = "t_b_chop" }] }\n\n')
 CHOPS = dict(t_a_chop=1000, t_b_chop=3000, t_c_chop=1000, t_m_chop=1000)

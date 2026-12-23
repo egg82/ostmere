@@ -1,0 +1,109 @@
+"""Scenes, talk, notes, results and the Book: words that have been said or are being said."""
+from ...game.told import BookPart, LinkTo, Voice
+from .base import Amount, At, Id, SceneId, Thing, Wire, Words
+from .picture import Picture
+
+
+class Link(Wire):
+    """A page that something on screen names."""
+
+    to: LinkTo
+    id: Id
+    words: Words
+    """The part of the text that is tapped, as it stands there."""
+
+
+class TapOn(Wire):
+    """What a line waits for: marked in the picture at x, y (pixels), with a button that has its name."""
+
+    name: Words
+    x: int
+    y: int
+
+
+class Line(Wire):
+    """One line. A tap shows the next; nothing goes by itself."""
+
+    line: Id
+    text: Words
+    voice: Voice
+    person: Id | None
+    """The speaker, for `person` alone."""
+    name: Words | None
+    """What the speaker is called as this is said. It can change within a scene."""
+    face: Id | None
+    struck: bool
+    """Drawn struck through, and a screen reader is told so."""
+    tap: TapOn | None
+    """Null: any tap goes on. "Show the rest" stops here otherwise."""
+    links: list[Link]
+
+
+class Scene(Wire):
+    """The scene being played, whole. Report it with scene_shown once its last line has shown; the next one, if there is one,
+    comes in that answer."""
+
+    scene_id: SceneId
+    lines: list[Line]
+    picture: Picture
+    moved: list[Amount]
+    """What it put in the stores or took out, shown at its end."""
+
+
+class End(Wire):
+    """The close's own screen."""
+
+    lines: list[Line]
+    button: Words
+
+
+class Hurt(Wire):
+    person: Id
+    name: Words
+    bed_until: At
+    work_until: At
+    """When they can work a full day again."""
+
+
+class Ended(Wire):
+    """A job that has just ended."""
+
+    card: Id
+    name: Words
+    result: Thing | None
+    """Null for a job with one way to end."""
+    lines: list[Line]
+    hurts: list[Hurt]
+
+
+class Note(Wire):
+    """Stays until it is dismissed (LookRequest)."""
+
+    line: Id
+    text: Words
+    beside: Link | None
+    """What it is about, if that is on screen."""
+    links: list[Link]
+
+
+class BookPage(Wire):
+    page: Id
+    title: Words
+    new: bool
+    lines: list[Line]
+    person: Id | None
+    """Whose page it is."""
+    sketch: Id | None
+    """Null: the page is finished without one."""
+    gone: list[Words]
+    """Sentences saying what has gone from the page."""
+
+
+class Chapter(Wire):
+    """One part of the Book."""
+
+    part: BookPart
+    title: Words
+    new_pages: int
+    pages: list[BookPage]
+    """Oldest first. Empty for `waiting`, whose rows are the open questions."""

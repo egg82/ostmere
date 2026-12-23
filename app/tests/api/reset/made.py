@@ -1,0 +1,247 @@
+"""The example payloads in client/fixtures/reset, one function for each file. In app/, `python -m tests.api.reset.made` writes them.
+Made up from end to end (made_parts.py)."""
+import json
+from collections.abc import Callable
+from pathlib import Path
+
+from ashfall_app.api.game import answers as r, around as a, days as d, picture as p, words as w, work as k
+from ashfall_app.api.game.base import Thing, Wire
+from ashfall_app.api.game.view import View, Word
+from ashfall_app.game.actions import OrderList, Why
+from ashfall_app.game.drawn import Light, Plays
+from ashfall_app.game.told import BookPart, LinkTo, Voice
+from ashfall_app.game.work import CardChange, CardGroup, Matters, ScreenKind
+from tests.api.reset.made_parts import (
+    DAY, LONG, MILL, NOW, PEOPLE, Q, QUAY, STORES, TOWN, amount, answer, card, day, line, link, picture, price, stores,
+)
+
+OUT = Path(__file__).resolve().parents[3] / "client/fixtures/reset"
+ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
+
+
+def view(**over: object) -> r.Shown:
+    """An ordinary visit with nothing waiting, and `over` on top."""
+    base: dict[str, object] = {
+        "at": NOW, "actions": 312, "town": TOWN.name, "landings": [], "home": [], "scene": None, "end": None, "ended": [], "talk": [],
+        "goal": a.Goal(text="Paint the mill door before the rain comes.", links=[link(LinkTo.PLACE, MILL, "the mill door")]),
+        "season": a.Season(name="The dry weeks", effects=["Paint dries in half the time."], next=None, days_left=None),
+        "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
+        "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=stores()[0].now)],
+        "bar": d.DayBar(claims=[], hands=None), "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None,
+        "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN)], "map": [], "sounds": [],
+        "book": [], "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)],
+        "own_words": [Word(word="ui_go_on", text="Go on")],
+    }
+    return r.Shown(kind="view", view=View.model_validate({**base, **over}))
+
+
+def mix(parts: int, retired: Thing | None = None) -> d.Mix:
+    return d.Mix(mix="m1", name="Weekdays, with the long fence", retired=retired, parts=[
+        d.CardPart(kind="card", card=f"c{i:02}", share=10_000 // parts) for i in range(parts)])
+
+
+def people(count: int) -> list[p.Person]:
+    kept = {1: "In bed until Thursday, with a paint tin's dent in one foot.", 2: "Out at the quay until tomorrow."}
+    return [p.Person(person=t.id, name=t.name, face=f"face_{t.id}", in_crew=Thing(id=f"g{i % 4}", name=f"Painters, table {i % 4 + 1}"),
+                     at_place=QUAY if i == 2 else TOWN, doing="Mixing red paint by the back shed", kept=kept.get(i))
+            for i, t in enumerate(PEOPLE[:count])]
+
+
+def place(t: Thing, **over: object) -> p.Place:
+    return p.Place.model_validate({"place": t.id, "name": t.name, "new": False, "picture": picture(t.id), "reached": None, "counts": [],
+                                   "became": None, **over})
+
+
+def quiet() -> r.Shown:
+    return view()
+
+
+def scene_45_lines() -> r.Shown:
+    lines = [line(i, f"That's {i} brushes counted, and the tin's still open.", Voice.PERSON, PEOPLE[i % 2]) for i in range(45)]
+    lines[0] = line(0, "The whole street has come out to look at a door.")
+    lines[1] = line(1, LONG, Voice.PERSON, ORLA)
+    lines[5] = line(5, "There's a tin on the step with no lid on it.", tap=w.TapOn(name="The open tin", x=300, y=360))
+    lines[6] = line(6, "Paint it blue.", struck=True)
+    lines[7] = line(7, "We counted the brushes twice today.", Voice.JOURNAL)
+    lines[8] = line(8, "You can call me Pim.", Voice.PERSON, PIM, name="The man with the ladder")
+    lines[9] = line(9, "Everyone does, once I'm down.", Voice.PERSON, PIM)
+    return view(scene=w.Scene(scene_id="b1", lines=lines, picture=picture("street", Light.DUSK, 4), moved=[amount(1, -4), amount(0, 12)]))
+
+
+def scene_light(light: Light) -> r.Shown:
+    return view(picture=picture(light=light),
+                scene=w.Scene(scene_id="b2", lines=[line(1, "The door's still wet.")], picture=picture("street", light, 3), moved=[]))
+
+
+def questions() -> r.Shown:
+    """`q1` has a fourth answer that isn't on screen, and the payload says nothing of it."""
+    short = k.Block(reason=None, short=[amount(1, 7)])
+    greyed = k.Block(reason="Not while the ladder's at the quay.", short=[])
+    rows = [("Who holds the brush", "You do."), ("What it costs you", LONG), ("What it costs the town", "The kettle, most mornings.")]
+    asked = [
+        ("q1", [answer(1, "Red", "Two coats.", cost=[price(0, 4, 40)]), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
+                answer(3, "Ask at the quay", "They have a man for it.", blocked=greyed, cost_work=6 * 3600)], None, False),
+        ("q2", [answer(i, f"Plan {i}", "x", sections=[k.Section(heading=h, text=t) for h, t in rows]) for i in (4, 5, 6)],
+         "The mill can't open until this is settled.", False),
+        ("q3", [answer(7, "Yes", "She can have the biscuits."), answer(8, "No", "They're for the painters.")], None, True)]
+    return view(
+        questions=[k.Question(question=q, asks=[PEOPLE[i]], place=TOWN.id, paragraphs=["What colour, then?", LONG] if i else ["What colour?"],
+                              answers=given, told="Somebody will remember what you say.", asked_at=NOW - DAY * (3 - i), new=i == 2,
+                              again=again, holds=holds, links=[link(LinkTo.PLACE, MILL, "the mill")] if i else [])
+                   for i, (q, given, holds, again) in enumerate(asked)],
+        changeable=[k.Changeable(question="q4", place=MILL.id, person=who, paragraphs=["Who keeps the key to the paint shed?"],
+                                 answers=[answer(9, "Orla", "She has it now.", stands=True),
+                                          answer(10, "Nobody", "Leave it on the hook.", cost=[price(0, 2, 40)])],
+                                 told="She'll notice.", until="Until the shed is pulled down.") for who in (None, ORLA.id)])
+
+
+def party(known: bool = True) -> k.Party:
+    def odds(good: int) -> k.Odds:
+        rows = [("o1", "The door is red", good), ("o2", "The door is pink", 99 - good), ("o3", "The ladder goes", 1)]
+        return k.Odds(known=known, chances=[k.Chance(outcome=o, name=n, percent=x) for o, n, x in rows] if known else [])
+
+    rows = people(10)
+    return k.Party(
+        card="c20", going=[ORLA, PIM], odds=odds(62), blocked=None, cannot_go=[], trip=2 * DAY, cold=[PIM.id], coats=[ORLA.id],
+        others=[k.Candidate(person=t.person, name=t.name, kept=t.kept, odds=None if t.kept else odds(64 + i))
+                for i, t in enumerate(rows) if t.person not in (ORLA.id, PIM.id)], food_units=12 * Q, fuel=[amount(6, 3)])
+
+
+def thirty_cards() -> r.Shown:
+    options = [k.Option(option="slow", name="Slowly", effect="Uses half the paint, and takes a day more."),
+               k.Option(option="fast", name="Fast", effect="Done by tonight.")]
+    setting = [k.Setting(setting=f"v{i}", name="How to paint", at_place=t, option="slow", options=options, counts_from="From the next coat.")
+               for i, t in enumerate((MILL, QUAY))]
+    stages = [k.Stage(stage=i, done=i < 3, takes=[amount(1, 6), amount(5, 2)],
+                      waits=["Four painters, and there are three.", "A dry day."] if i == 3 else []) for i in range(1, 6)]
+    cards = [card(i) for i in range(30)]
+    cards[0] = card(0, CardGroup.CHANGED, changes=[CardChange.FIRST_SHOWN], paragraphs=[LONG])
+    cards[1] = card(1, CardGroup.CHANGED, changes=[CardChange.NEW_STAGE, CardChange.NEED_MET, CardChange.PRICE], stage=3, stages=stages,
+                    matters=Matters.SHORT, price=[price(1, 6, 2), price(5, 2, 2)])
+    for i in range(2, 9):
+        cards[i] = card(i, CardGroup.UNDER_WAY, matters=Matters.TIME_LEFT, ready_at=NOW + i * 5000)
+    cards[9] = card(9, CardGroup.UNDER_WAY, matters=Matters.TIME_LEFT, back_at=NOW + DAY, out=[SUNNIVA], least=1, most=2)
+    cards[20] = card(20, least=1, most=3, if_empty=party(), price_if_tapped=[amount(1, 9)], links=[link(LinkTo.PLACE, MILL)])
+    cards[28] = card(28, None, at_place=MILL, stages=[], price=[], matters=Matters.COUNT, count="14 doors painted")
+    cards[29] = card(29, None, at_place=MILL, stages=[], price=[], matters=Matters.NOTHING, settings=setting)
+    return view(cards=cards, places=[place(TOWN), place(MILL)])
+
+
+def largest_mix() -> r.Shown:
+    big = mix(24)
+    nested = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
+                   parts=[d.MixPart(kind="mix", mix="m1", share=5000), d.CardPart(kind="card", card="c31", share=2500)])
+    test = d.Test(watched=d.Watched.STORE, id="s01", turn=d.Turn.AT_MOST, on_level=2000, off_level=4000, on_of_cap=True, off_of_cap=True)
+    waste = d.Waste(card="c04", store="s04", name="marbles", wasted=1600)
+    claims = [("e2", "The first coat on the mill", 5000, False), ("e3", "What you promised the bakery", 4000, False),
+              ("e4", "Carrying the ladder home", 2500, True)]
+    return view(
+        cards=[card(i) for i in range(24)], mixes=[big, nested],
+        bar=d.DayBar(claims=[d.Claim(source=s, name=n, share=x, fails=f) for s, n, x, f in claims], hands=d.Hands(free=3, jobs=5)),
+        days=[day(0, rules=[d.Rule(when=test, unless=[], mix="m2")], running="m2", full=[waste]), day(1), day(2), day(9, crew=True)],
+        landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 3 * DAY, short_of=STORES[1]),
+                  a.Landing(card="c02", name=card(2).name, lands_at=None, short_of=STORES[5])])
+
+
+def preview() -> r.Preview:
+    return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=d.DayBar(claims=[], hands=None), stores_after=[
+        r.StoreAfter(store=s.store, rate=s.now.rate + 150, fills_at=None if s.fills_at is None else s.fills_at - 900, empties_at=s.empties_at)
+        for s in stores()], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])])
+
+
+def home_after_60_days() -> r.Shown:
+    return view(
+        home=[line(1, "The gate's been painted. So has the gatekeeper's dog, a little."),
+              line(2, "They finished the long fence while you were out."),
+              line(3, "Orla has something to ask you.", links=[link(LinkTo.QUESTION, Thing(id="q3", name="q"), "something to ask you")]),
+              line(4, "The damp got into twelve sheets of blotting paper.")],
+        scene=w.Scene(scene_id="b3", lines=[line(5, LONG, Voice.PERSON, BERTRAND)], picture=picture("gate", Light.MORNING, 3), moved=[]),
+        questions=questions().view.questions[2:], ended=[
+            w.Ended(card="c21", name="Hang the shutters", result=Thing(id="o2", name="One shutter short"), hurts=[
+                w.Hurt(person=BERTRAND.id, name=BERTRAND.name, bed_until=NOW + 2 * DAY, work_until=NOW + 5 * DAY)],
+                lines=[line(6, "It held until he let go of it.", Voice.PERSON, BERTRAND)]),
+            w.Ended(card="c22", name="Wash the brushes", result=None, lines=[line(7, "They're clean.")], hurts=[])])
+
+
+def places() -> r.Shown:
+    lane = Thing(id="l3", name="Cooper's Lane")
+    marks = [p.MapMark(place=t.id, name=t.name, x=200 + 90 * i, y=300) for i, t in enumerate((TOWN, MILL, QUAY, lane))]
+    guards = [a.Guard(guard="w1", name="A lamp on the bridge", on=True, costs=[amount(6, 2)]),
+              a.Guard(guard="w2", name="A dog", on=False, costs=[amount(7, 5)])]
+    loses = [amount(7, 14)]
+    kinds = (ScreenKind.MAP, ScreenKind.ROADS, ScreenKind.NEEDS, ScreenKind.BILL, ScreenKind.ORDERS)
+    return view(
+        places=[place(TOWN), place(MILL, new=True, reached="The bridge road, by cart.", counts=["3 nights of candles left"]), place(QUAY),
+                place(lane, picture=None, became="Finished. Every door on it is red.")],
+        map=[p.MapSheet(sheet="n1", title="The near side", new=False, picture=picture("map_near"), marks=marks[:2]),
+             p.MapSheet(sheet="n2", title="Over the bridge", new=True, picture=picture("map_far"), marks=marks[2:])],
+        roads=[a.Road(road="r1", name="The bridge road", raids=MILL, loses=loses, guards=guards),
+               a.Road(road="r2", name="The quay road", raids=None, loses=[], guards=[a.Guard(guard="w3", name="A gate", on=True, costs=None)])],
+        needs=[a.NeedBar(row=i, name=t.name, place=t.id, needs_units=90 * Q, arrived_units=(40 + 9 * i) * Q, on_road_units=12 * Q,
+                         short_at=None if i else NOW + 4 * DAY) for i, t in enumerate((MILL, QUAY, lane))],
+        season=a.Season(name="The dry weeks", effects=["Paint dries in half the time."], next="Rain, by the look of the hill.", days_left=6),
+        bill=a.BillCard(due_at=NOW + 6 * DAY, rows=[d.Bill(line="z1", name="Whitewash", costs=[amount(1, 20)], work=0, unpaid=False),
+                                                    d.Bill(line="z2", name="Sweeping", costs=[], work=9 * 3600, unpaid=True)]),
+        orders=[d.OrderRows(which=OrderList.CARTS, things=[MILL, QUAY]),
+                d.OrderRows(which=OrderList.BILL, things=[Thing(id="z1", name="Whitewash"), Thing(id="z2", name="Sweeping")])],
+        party_order=[d.PartyChoice(choice="rested", only_card=None)], screens=[a.Screen(screen=s, new=s is ScreenKind.NEEDS) for s in kinds],
+        cards=[card(1, None, at_place=MILL, stages=[], count="14 doors painted", matters=Matters.COUNT)])
+
+
+def forty_people() -> r.Shown:
+    def page(i: int, part: str, new: bool, **over: object) -> w.BookPage:
+        return w.BookPage.model_validate({"page": f"{part}{i}", "title": f"Day {i + 1}", "new": new, "sketch": None, "person": None, "gone": [],
+                                          "lines": [line(f"{part}{i}", LONG if i == 1 else "We painted a door.", Voice.JOURNAL)], **over})
+
+    chapters: list[tuple[BookPart, str, list[w.BookPage]]] = [
+        (BookPart.JOURNAL, "The journal", [page(i, "j", i > 10, sketch="sketch_door" if i % 2 else None) for i in range(13)]),
+        (BookPart.PEOPLE, "The people", [page(i, "f", i == 1, title=t.name, person=t.id, gone=["What she said about the kettle is gone."]
+                                              if i == 0 else []) for i, t in enumerate(PEOPLE)]),
+        (BookPart.HAPPENED, "What happened", [page(0, "h", False)]), (BookPart.WAITING, "Waiting on you", []),
+        (BookPart.LONG_WORK, "The long work", [page(0, "w", False)])]
+    sounds: list[tuple[str, Plays, list[str], str | None, str | None]] = [
+        ("y1", Plays.BED, ["wind"], None, None), ("y2", Plays.BED, ["kettle"], MILL.id, None), ("y3", Plays.MUSIC, ["tune_a", "tune_b"], None, None),
+        ("y4", Plays.ONCE, ["bell"], None, "A bell, three times."), ("y5", Plays.SILENCE, [], QUAY.id, None)]
+    return view(
+        people=people(40), picture=picture(figures=40), talk=[line(1, "Has anyone seen my good brush?", Voice.PERSON, PIM),
+                                                              line(2, "It's in the soup.", Voice.PERSON, SUNNIVA)],
+        notes=[w.Note(line="x90", text="Each coat takes a day to dry.", beside=link(LinkTo.CARD, Thing(id="c01", name="c"), "coat"), links=[]),
+               w.Note(line="x91", text=LONG, beside=None, links=[]),
+               w.Note(line="x92", text="The mill has its own page.", beside=None, links=[link(LinkTo.PLACE, MILL, "The mill")])],
+        book=[w.Chapter(part=part, title=t, new_pages=sum(x.new for x in pages), pages=pages) for part, t, pages in chapters],
+        sounds=[p.Sound(sound=s, plays=how, recordings=files, place=at, keeps=["y1"] if how is Plays.SILENCE else [], caption=c)
+                for s, how, files, at, c in sounds])
+
+
+def close_end() -> r.Shown:
+    return view(end=w.End(lines=[line(1, "Every door on the street is red."), line(2, "Thank you for the paint.")], button="Go on"),
+                season=a.Season(name="The long evening", effects=["Nothing dries, and nothing needs to."], next=None, days_left=None))
+
+
+def catching_up() -> r.CatchingUp:
+    return r.CatchingUp(kind="catching_up", town=TOWN.name, picture=picture(), reached_at=NOW - 20 * DAY, until_at=NOW)
+
+
+def refused(why: Why, block: k.Block | None = None, kept: list[k.Kept] | None = None, now: View | None = None) -> r.Refused:
+    return r.Refused(kind="refused", why=why, blocked=block, cannot_go=kept or [], view=now)
+
+
+MADE: dict[str, Callable[[], Wire]] = {
+    "quiet": quiet, "scene_45_lines": scene_45_lines, "questions": questions, "thirty_cards": thirty_cards, "largest_mix": largest_mix,
+    "home_after_60_days": home_after_60_days, "places": places, "forty_people": forty_people, "close_end": close_end,
+    "scene_night": lambda: scene_light(Light.NIGHT), "scene_morning": lambda: scene_light(Light.MORNING),
+    "scene_day": lambda: scene_light(Light.DAY), "catching_up": catching_up, "preview": preview,
+    "party": lambda: r.PartyShown(kind="party", party=party()), "party_unknown_odds": lambda: r.PartyShown(kind="party", party=party(False)),
+    "refused_stale": lambda: refused(Why.STALE, now=quiet().view),
+    "refused_short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)])),
+    "refused_left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),
+}
+
+
+def text(name: str) -> str:
+    return json.dumps(MADE[name]().model_dump(mode="json"), indent=1, ensure_ascii=False) + "\n"
+
+
+if __name__ == "__main__":
+    for made in MADE:
+        (OUT / f"{made}.json").write_text(text(made), encoding="utf-8")

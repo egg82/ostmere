@@ -1,0 +1,13 @@
+{
+ "kind": "refused",
+ "why": "left_out",
+ "blocked": null,
+ "cannot_go": [
+  {
+   "person": "p01",
+   "name": "Bertrand Attercliffe",
+   "because": "In bed until Thursday."
+  }
+ ],
+ "view": null
+}

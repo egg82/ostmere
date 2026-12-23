@@ -1,0 +1,179 @@
+"""Questions, the work page's cards, and the party board."""
+from ...game.work import CardChange, CardGroup, Matters
+from .base import Amount, At, HandSeconds, Id, Price, Seconds, Thing, Wire, Words
+from .words import Link
+
+
+class Kept(Wire):
+    """Somebody who can't go, and why."""
+
+    person: Id
+    name: Words
+    because: Words | None
+
+
+class Section(Wire):
+    heading: Words | None
+    """Null for text with no headings. Answers with headings can be read side by side, a row for each."""
+    text: Words
+
+
+class Block(Wire):
+    """Why something can't be done now. At least one of the two is given."""
+
+    reason: Words | None
+    """The written reason."""
+    short: list[Amount]
+    """What is missing, and how much of it."""
+
+
+class Answer(Wire):
+    """One that can't be picked and has no reason to show isn't sent at all."""
+
+    answer: Id
+    button: Words
+    sections: list[Section]
+    cost: list[Price]
+    cost_work: HandSeconds
+    blocked: Block | None
+    """Null: it can be picked."""
+    stands: bool
+    """How things stand now, for a question that can be changed."""
+
+
+class Question(Wire):
+    """Nothing is paid until the player confirms an answer."""
+
+    question: Id
+    asks: list[Thing]
+    """The people who ask."""
+    place: Id
+    paragraphs: list[Words]
+    answers: list[Answer]
+    told: Words
+    asked_at: At
+    new: bool
+    again: bool
+    """It was answered once and is asked again."""
+    holds: Words | None
+    """What waits on it. Null: it can be left, and the page says in its own words that going past it settles it."""
+    links: list[Link]
+
+
+class Changeable(Wire):
+    """An answer that can still be changed. It is on the page of the person or place it is about, never with the open questions."""
+
+    question: Id
+    place: Id
+    person: Id | None
+    """On this person's page. Null: on the place's."""
+    paragraphs: list[Words]
+    answers: list[Answer]
+    told: Words
+    until: Words
+    """What ends the chance."""
+
+
+class Stage(Wire):
+    stage: int
+    """From 1."""
+    done: bool
+    takes: list[Amount]
+    waits: list[Words]
+    """What the next stage waits for. Empty for every later one."""
+
+
+class Option(Wire):
+    option: Id
+    name: Words
+    effect: Words
+    """What choosing it changes."""
+
+
+class Setting(Wire):
+    setting: Id
+    name: Words
+    at_place: Thing | None
+    """The place whose row it is on, where a card has one for each."""
+    option: Id
+    """The one in force."""
+    options: list[Option]
+    counts_from: Words
+
+
+class Chance(Wire):
+    outcome: Id
+    name: Words
+    percent: int
+    """Never 0 for a chance above nothing and never 100 for one short of certain."""
+
+
+class Odds(Wire):
+    known: bool
+    """False: the card says that nobody knows, and `chances` is empty."""
+    chances: list[Chance]
+
+
+class Candidate(Wire):
+    """Somebody who isn't in the party."""
+
+    person: Id
+    name: Words
+    kept: Words | None
+    """Why they can't go. Null: they can."""
+    odds: Odds | None
+    """With them along. Null: they can't go, or the card has no odds."""
+
+
+class Party(Wire):
+    """One party on one card, before anybody is sent."""
+
+    card: Id
+    going: list[Thing]
+    odds: Odds | None
+    others: list[Candidate]
+    blocked: Block | None
+    """Why this party can't be sent. Null: it can."""
+    cannot_go: list[Kept]
+    """Which of them can't go."""
+    trip: Seconds
+    """From leaving to back."""
+    cold: list[Id]
+    """The walkers that the night is too much for."""
+    coats: list[Id]
+    """Who gets the coats there are."""
+    food_units: int
+    """Engine units of meals."""
+    fuel: list[Amount]
+
+
+class Card(Wire):
+    card: Id
+    name: Words
+    paragraphs: list[Words]
+    at_place: Thing
+    group: CardGroup | None
+    """Null: it is on its place's page alone."""
+    changes: list[CardChange]
+    """What is new on it since the player last looked."""
+    matters: Matters
+    """The one number that a closed card shows."""
+    stage: int
+    """The one under way or next, from 1."""
+    stages: list[Stage]
+    """Empty for a card that goes on for as long as it has a share."""
+    price: list[Price]
+    price_if_tapped: list[Amount] | None
+    """What the next tap would change the price to. Null: it wouldn't."""
+    ready_at: At | None
+    back_at: At | None
+    out: list[Thing]
+    """The people out on it."""
+    least: int
+    most: int
+    """People it takes. Both 0: nobody is picked for it."""
+    if_empty: Party | None
+    """Who goes if the player sends nobody. Null: nobody does."""
+    settings: list[Setting]
+    count: Words | None
+    links: list[Link]

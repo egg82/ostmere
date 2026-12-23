@@ -1,0 +1,138 @@
+"""The words of a view: scenes, talk, notes, results and the Book. Everything here has been said, or is being said now."""
+from dataclasses import dataclass
+from enum import Enum
+
+from ..design.ids import BeatId, OutcomeId, PersonId
+from ..engine.core.ids import CardId, LineKey, StoreId
+from .drawn import Picture
+
+
+class LinkTo(Enum):
+    CARD = "card"
+    QUESTION = "question"
+    PLACE = "place"
+    PERSON = "person"
+    STORE = "store"
+    ROAD = "road"
+    BOOK_PAGE = "book_page"
+    SCREEN = "screen"
+
+
+@dataclass(frozen=True)
+class Link:
+    """A page that something on screen names (SC2)."""
+
+    to: LinkTo
+    id: str
+    words: str
+    """The part of the text that is tapped, as it stands there."""
+
+
+class Voice(Enum):
+    PERSON = "person"
+    TELLING = "telling"
+    JOURNAL = "journal"
+
+
+@dataclass(frozen=True)
+class TapOn:
+    """What a line waits for (SC8). `x` and `y` are its middle in the scene's picture, in pixels."""
+
+    name: str
+    x: int
+    y: int
+
+
+@dataclass(frozen=True)
+class Spoken:
+    """A line as it is shown, numbers filled."""
+
+    line: LineKey
+    text: str
+    voice: Voice
+    person: PersonId | None
+    """The speaker, for PERSON alone."""
+    name: str | None
+    """What the speaker is called as this line is said, so a name given in a scene changes at its line (SC11)."""
+    face: str | None
+    struck: bool
+    tap: TapOn | None
+    links: tuple[Link, ...]
+
+
+@dataclass(frozen=True)
+class SceneView:
+    """The one scene being played: the first of Story.unshown, whole. The ones after it aren't in the view."""
+
+    beat: BeatId
+    lines: tuple[Spoken, ...]
+    """Never empty (SC13)."""
+    picture: Picture
+    moved: tuple[tuple[StoreId, int], ...]
+    """What it put in each store, below 0 for out of it, to show at its end (SC14)."""
+
+
+@dataclass(frozen=True)
+class EndView:
+    """The close's own screen, after its last scene (SC15)."""
+
+    lines: tuple[Spoken, ...]
+    button: str
+
+
+@dataclass(frozen=True)
+class HurtView:
+    person: PersonId
+    bed_until: int
+    work_until: int
+
+
+@dataclass(frozen=True)
+class EndedView:
+    """A job this visit tells of (SC31)."""
+
+    card: CardId
+    outcome: OutcomeId | None
+    lines: tuple[Spoken, ...]
+    hurts: tuple[HurtView, ...]
+
+
+@dataclass(frozen=True)
+class NoteView:
+    """A note that nobody has dismissed (SC53)."""
+
+    line: LineKey
+    text: str
+    beside: Link | None
+    links: tuple[Link, ...]
+
+
+class BookPart(Enum):
+    JOURNAL = "journal"
+    PEOPLE = "people"
+    HAPPENED = "happened"
+    WAITING = "waiting"
+    """Its rows are the view's questions, so it has no pages of its own."""
+    LONG_WORK = "long_work"
+
+
+@dataclass(frozen=True)
+class PageView:
+    page: str
+    title: str
+    new: bool
+    lines: tuple[Spoken, ...]
+    person: PersonId | None
+    sketch: str | None
+    """A piece id. None: the page has none and is finished without it (SC73)."""
+    gone: tuple[str, ...]
+    """Sentences saying what has gone from the page (SC52)."""
+
+
+@dataclass(frozen=True)
+class PartView:
+    """One part of the Book that has opened, its pages oldest first."""
+
+    part: BookPart
+    title: str
+    pages: tuple[PageView, ...]

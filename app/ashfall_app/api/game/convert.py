@@ -1,0 +1,98 @@
+"""The view as the wire sends it. Pure: the same view gives the same payload."""
+from ...game.actions import OrderList
+from ...game.screen import SeasonView, View
+from ...game.work import Named
+from . import around, days, view, work
+from .convert_days import bar, bill, day, mix
+from .convert_drawn import people, picture, places, sheet, sound
+from .convert_work import answers, card
+from .convert_words import chapter, end, ended, line, link, note, scene
+from .names import Names
+
+
+def wire_view(v: View) -> view.View:
+    """Everything of `v` that the page draws. `screen` isn't read: every record in it has a typed field."""
+    n = Names(v)
+    return view.View(
+        at=v.at, actions=v.actions, town=v.town, goal=around.Goal(text=v.goal, links=[link(k) for k in v.goal_links]),
+        landings=landings(n, v), season=_season(v.season), home=[line(s) for s in v.home],
+        scene=scene(n, v.scene) if v.scene else None,
+        end=end(v.end) if v.end else None, ended=[ended(n, e) for e in v.ended], talk=[line(s) for s in v.talk],
+        notes=[note(x) for x in v.notes], questions=_questions(n, v), changeable=_changeable(n, v),
+        cards=[card(n, c) for c in v.cards], stores=[_store(n, v, i) for i in range(len(v.stores))], skills=_skills(n, v),
+        bar=bar(n, v.day), days=[day(n, d) for d in v.days], mixes=[mix(n, m, v.greyed_mixes.get(m.id)) for m in v.mixes],
+        orders=_orders(n, v), party_order=_party_order(n, v), bill=bill(n, v.bill) if v.bill else None,
+        roads=_roads(n, v), needs=_needs(v), picture=picture(n, v.picture), people=people(n, v.people), places=places(n, v.places),
+        map=[sheet(n, s) for s in v.map], book=[chapter(p) for p in v.book], sounds=[sound(s) for s in v.sounds],
+        screens=[around.Screen(screen=s.screen, new=s.new) for s in v.screens],
+        own_words=[view.Word(word=k, text=t) for k, t in v.words.items()],
+    )
+
+
+def _season(s: SeasonView) -> around.Season:
+    return around.Season(name=s.name, effects=list(s.changes), next=s.next, days_left=s.days_left)
+
+
+def landings(n: Names, v: View) -> list[around.Landing]:
+    return [around.Landing(card=x.card, name=n(Named.CARD, x.card), lands_at=x.at,
+                           short_of=None if x.short_of is None else n.thing(Named.STORE, x.short_of)) for x in v.landings]
+
+
+def _questions(n: Names, v: View) -> list[work.Question]:
+    asked = sorted((q for q in v.questions if not q.change), key=lambda q: q.asked_at)
+    return [work.Question(
+        question=q.question, asks=n.things(Named.PERSON, q.asks), place=q.place, paragraphs=list(q.lines), answers=answers(n, q),
+        told=q.told, asked_at=q.asked_at, new=q.new, again=q.again, holds=q.holds, links=[link(k) for k in q.links],
+    ) for q in asked]
+
+
+def _changeable(n: Names, v: View) -> list[work.Changeable]:
+    out: list[work.Changeable] = []
+    for q in v.questions:
+        if not q.change:
+            continue
+        if q.until is None:
+            raise ValueError(f"{q.question} can be changed and doesn't say until when")
+        out.append(work.Changeable(question=q.question, place=q.place, person=q.about, paragraphs=list(q.lines),
+                                   answers=answers(n, q), told=q.told, until=q.until))
+    return out
+
+
+def _store(n: Names, v: View, i: int) -> around.Store:
+    s = v.stores[i]
+    return around.Store(
+        store=s.store, name=n(Named.STORE, s.store), at_place=None if s.place is None else n.thing(Named.PLACE, s.place),
+        new=s.new, now=n.motion(s.now), cap=s.cap, fills_at=s.fills_at, empties_at=s.empties_at,
+        sources=[around.Source(source=k, name=n(Named.SOURCE, k), rate=r) for k, r in s.sources], made_by=list(s.made_by),
+        split=[around.Split(consumer=k, name=n(Named.CONSUMER, k), share=bp) for k, bp in s.split],
+    )
+
+
+def _skills(n: Names, v: View) -> list[around.Skill]:
+    return [around.Skill(skill=s.skill, name=n(Named.SKILL, s.skill), level=s.level, top=s.top, now=n.motion(s.now))
+            for s in v.skills]
+
+
+def _orders(n: Names, v: View) -> list[days.OrderRows]:
+    o = v.orders
+    lists = ((OrderList.CHAIN, Named.CHAIN, o.chain), (OrderList.CARTS, Named.PLACE, o.carts), (OrderList.BILL, Named.BILL, o.bill))
+    return [days.OrderRows(which=which, things=n.things(kind, ids)) for which, kind, ids in lists if ids]
+
+
+def _party_order(n: Names, v: View) -> list[days.PartyChoice]:
+    return [days.PartyChoice(choice=p.choice, only_card=None if p.card is None else n.thing(Named.CARD, p.card))
+            for p in v.orders.parties]
+
+
+def _roads(n: Names, v: View) -> list[around.Road]:
+    return [around.Road(
+        road=r.road, name=n(Named.PLACE, r.road), raids=None if r.place is None else n.thing(Named.PLACE, r.place),
+        loses=n.amounts(r.loses),
+        guards=[around.Guard(guard=g.guard, name=n(Named.GUARD, g.guard), on=g.on,
+                             costs=None if g.cost is None else n.amounts(g.cost)) for g in r.guard_rows],
+    ) for r in v.raids]
+
+
+def _needs(v: View) -> list[around.NeedBar]:
+    return [around.NeedBar(row=i, name=x.name, place=x.place, needs_units=x.needs, arrived_units=x.arrived, on_road_units=x.on_road,
+                           short_at=x.short_at) for i, x in enumerate(v.needs)]
