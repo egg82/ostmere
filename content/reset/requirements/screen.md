@@ -151,7 +151,7 @@ Serves: Issue UI ("precise fingers"). Carried by: `ui/mixes/sharebar.ts`. Checke
 **SC39.** The effect of an edit shows as the player makes it, before saving. Undo steps back through the edits, and leaving keeps them as a draft.
 Serves: Issue UI (one mix saved 27 times in about 12 minutes, which I take to mean saving was how the player saw the effect). Carried by: `ui/mixes/mixpreview.ts`, `ui/mixes/editordrafts.ts`; undo is new. Checked by: one tuning session in the telemetry, counting saves.
 
-**SC40.** For each open goal the editor says when it lands at this mix and which store limits it, and tapping that store shows the cards that make it. It states facts and never suggests a fix.
+**SC40.** For each open goal the editor says when it lands at this mix and which store limits it, and tapping that store shows the cards that make it. The goal line's own card comes first, then the soonest. A job that waits for a tap or a party isn't listed, and of several stores that are short the one that fills last is named. It states facts and never suggests a fix.
 Serves: S3; `i-1/screen.jsonl`, `which_is_short`. Carried by: `ui/mixes/goaltimes.ts`; the tap is new. Checked by: the time shown against the time it lands with nothing changed.
 
 **SC41.** The player can move between people inside the editor: their own day, then each person or crew with a row.
@@ -194,7 +194,7 @@ Serves: format.md, States (`hushes`). Carried by: Gates. Checked by: a visit dur
 **SC51.** The Book marks every new page by name and says how many there are. The mark on the tab leads straight to the first one, each clears when it has been shown, and when all are read the Book says so.
 Serves: Issue UI ("The Book doesn't mark new pages well"). Carried by: `ui/book/book.ts`, `ui/book/journalnav.ts`. Checked by: a visit that brings two journal pages, a person's page and a question.
 
-**SC52.** The Book holds the journal, the people, what happened, "Waiting on you" and, from B33, the town's long work. A person's page changes when the story changes what is known of them, and says when something has gone from it.
+**SC52.** The Book holds the journal, the people, what happened, "Waiting on you" and, from B33, the town's long work. A person's page changes when the story changes what is known of them, and says when something has gone from it. It opens with the first scene they are in, and holds what is known of them, the questions they asked with what was answered, and links to the days they spoke. What happened has a page a day: everything said on screen that day but the journal and notes, as it was said. Its pages are never marked new.
 Serves: `ii-3/screen.jsonl`, `waiting_page`, `iii-6/lines-3.jsonl`, `B33.8`, `after-the-ending/screen.jsonl`, `scr_fade`. Carried by: Knowledge; Chronicle and unwrap. Checked by: a look at each page in the late save.
 
 **SC53.** A note on screen shows once, beside the thing it's about where that thing is on screen, and stays until the player dismisses it. It can be read again in the Book.

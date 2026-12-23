@@ -112,7 +112,7 @@
 {"id": "basin_falls.5.2", "in": "basin_falls", "seq": 5, "who": "telling", "when": "always", "text": "Denis takes his coat back. He carries it to the gatehouse over his arm.", "from": "new"}
 {"id": "hand_looked.1", "in": "hand_looked", "seq": 1, "who": "telling", "when": "always", "text": "Denis has brought Lawrence to Catherine's table. She sits him down, and takes the bandage off his hand a turn at a time.", "from": "new"}
 {"id": "hand_looked.2.2", "in": "hand_looked", "seq": 2, "who": "telling", "when": "lawrence_hand=gone", "text": "None of the fingers will bend.", "from": "new"}
-{"id": "hand_looked.2.3", "in": "hand_looked", "seq": 2, "who": "telling", "when": "always", "text": "The skin's black on {f} of the fingers, as far as the second joint.", "from": "new", "fills": {"f": {"from": "lawrence_hand, the fingers lost to the nights outside", "example": "two"}}}
+{"id": "hand_looked.2.3", "in": "hand_looked", "seq": 2, "who": "telling", "when": "always", "text": "The skin's black on {f} of the fingers, as far as the second joint.", "from": "new", "fills": {"f": {"from": "lawrence_hand, the fingers lost to the nights outside", "example": "two", "zero": "none"}}}
 {"id": "hand_looked.3", "in": "hand_looked", "seq": 3, "who": "catherine", "when": "always", "text": "How long was he out? After dark as well? Who was with him?", "from": "path"}
 {"id": "hand_looked.4", "in": "hand_looked", "seq": 4, "who": "telling", "when": "always", "text": "You tell her he was out every night that you worked on the stone, until it was finished. You say you were with him in the daytime. Nobody was with him at night.", "from": "new"}
 {"id": "hand_looked.5", "in": "hand_looked", "seq": 5, "who": "denis", "when": "nest_from", "text": "He had Nest's coat on. And there were boards up.", "from": "new"}
@@ -129,7 +129,7 @@
 {"id": "sheets_kate.6.2", "in": "sheets_kate", "seq": 6, "who": "telling", "when": "clerk_is=home", "text": "The clerk with the stamp is at the end of the table. Kate slides each sheet along to her when it's done, and she stamps it.", "from": "new"}
 {"id": "sheets_kate.6.3", "in": "sheets_kate", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "sheets_kate.7", "in": "sheets_kate", "seq": 7, "who": "denis", "when": "always", "text": "How many does that make?", "from": "new"}
-{"id": "sheets_kate.8", "in": "sheets_kate", "seq": 8, "who": "kate", "when": "!names_whole", "text": "There are {n}. I don't know who the others were.", "from": "new", "fills": {"n": {"from": "the sheets he had finished when the stone was cracked", "example": "twelve"}}}
+{"id": "sheets_kate.8", "in": "sheets_kate", "seq": 8, "who": "kate", "when": "!names_whole", "text": "There are {n}. I don't know who the others were.", "from": "new", "fills": {"n": {"from": "the sheets he had finished when the stone was cracked", "example": "twelve", "zero": "none"}}}
 {"id": "sheets_kate.8.2", "in": "sheets_kate", "seq": 8, "who": "kate", "when": "always", "text": "Thirty-one, with him. He put himself last.", "from": "new"}
 {"id": "sheets_kate.9", "in": "sheets_kate", "seq": 9, "who": "denis", "when": "always", "text": "Where do they go now?", "from": "new"}
 {"id": "sheets_kate.10", "in": "sheets_kate", "seq": 10, "who": "kate", "when": "bedesman_is=town", "text": "The bedesman wants to borrow them next. I've said yes, if nobody puts a bowl down on them.", "from": "new"}

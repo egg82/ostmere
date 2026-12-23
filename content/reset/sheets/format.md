@@ -56,6 +56,7 @@ order, so versions that have to be looked at before all the others go at the top
 | `open:o_bank` | the question is on screen and unanswered |
 | `days:B5>=3` | three days have passed since that beat, card or question. A beat or a question counts from its first time, a card from the last time it was finished |
 | `visited:K2>=7` | the player has looked in on seven days since. Use this wherever a week nobody visited doesn't count (GA1). `visited:start` counts from the beginning |
+| `sign:ulric_sign>=3` | three days have passed since the scene that read a season's sign, counted no further than the day after the last one the player looked in on before today. So a season never turns before the player has had a visit on the old one's last day (EN63). Use it for a season's count and nothing else: the season's card counts by it |
 | `sent:walk=davy`, `party:walk>=3` | Davy went on that job; three or more did. On a card with no stages it is the trip that is out now, and in the card's own marks the one that has just come back |
 | `o_stay=room`, `o_stay!=no`, `heap<12`, `no_meal` | a state has that value; a flag is set |
 | `away>=3` | this visit comes after three days away |
@@ -139,9 +140,9 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `cost:<offer>.<answer>.<item>`, or `{"from": "what is counted", "example": "six"}` for a number only the real game knows,
   which `sums.jsonl` says how to work out (Sums).
   `play` prints the example, except where `from` is `away`, which it counts itself.
-  Every price in a line is a blank, so a changed cost never makes a line untrue. A plain number comes out as digits on a card or a button when the game's own voice says it, and as words everywhere else: in a scene, in speech, in the journal and in a note. At the start of a sentence it is always words. None is "no" before a noun and "none" elsewhere.
+  Every price in a line is a blank, so a changed cost never makes a line untrue. A plain number comes out as digits where the game's own voice says it on a card, a button, a goal or a `screen` note, and as words everywhere else: in a scene, in speech, in the journal, in chatter and coming home. At the start of a sentence it is always words. Zero in words is "no", or "none" where the fill says `"zero": "none"` because no noun follows.
   A blank filled from a rate reads its amount whether or not its `when` holds, because a card shows a price before it's paid.
-- A journal page keeps the words and numbers it was written with, whatever changes later.
+- The journal has one page a day, headed `day_page`, its lines in the order they were written and that day's `screen` notes under them. It keeps the words and numbers it was written with, whatever changes later.
 
 | Slot | Speaks |
 |---|---|
@@ -264,7 +265,7 @@ game:<name>                  anything else only the game knows
 - A `floor` is the least a store is drawn down to, by costs, cards, rates and the bill. What a scene `takes` goes under it, and so does a rate with `"past_floor": true`. The working on the wolves is a scene.
 - `in` on a cap says what it is the cap of, when that isn't the town's store: `walk_bag`, `pool` and the rest of its rows in the vocabulary. What such a thing holds is its own, and the store's cap stays as it was.
   On a `time` it says which time is meant, when that isn't the trip's own hours: `between`, `flats_again` or `late`. On a `speed` it is `learning` where the levels come faster and not the work.
-- `goes_out` on a store's empty state lists what burns from it, first to stop first: the first list whose `when` holds. `goes_out_with` on a later rate puts it beside the one it names.
+- `goes_out` on a store's empty state lists what burns from it, first to stop first: the first list whose `when` holds. `goes_out_with` on a later rate puts it beside the one it names. `out_as` on each is its words in the list of what is out.
 - A rate `for` a count, such as `grown_days`, acts once for each that it stands at. One `for` `short_party` acts only on such a job, once.
 - `cart_days` is the carts that a need ties up. `unit` is what `amount` is counted in, and it counts: 24 hand-hours are a day's work, and a percentage is of what the rate acts on.
 - A rate that is `per: season` on another rate's number acts at each turn after its `when` first held.
@@ -346,6 +347,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
   A mix with nothing else in it stays the running mix. Its hands go to the town's cards, and the player's stay idle.
   Freed hands are handed on once, and only to cards that nothing holds back. A card that is held back keeps its pace even if they feed the store it waits for: what they make builds up there, and the card goes back to its whole draw at the combined hour. If handing on empties or fills another store, the cards on it slow down and what that frees is idle.
   All of this is worked out again from the start whenever a store runs out, fills or reaches the hour, a card ends or a mix changes.
+- `thins` on a standing card counts something down that it never stops for: one of `near_trees` for every 24 it makes, down to none. A line about it isn't shown once none are left.
 - `slots` on a standing card's `crew` is the most people who can work on it at once, for each thing `per` names. A `face` is an ore face that its card has opened (`first_face`, then `sump`), lit or dark. The rest of their hands go to the rest of the mix.
 - Everybody eats 0.25 meals an hour, a child too, from the first hand-hour on `cook_pot`: from the town's store, or from an outpost's own where it has one. Somebody out on a job whose card takes food eats that. Every rate that gives a number of mouths is `shown`.
 - `by_itself` is how many it makes an hour with nobody on it, and such a card is never given a share.
