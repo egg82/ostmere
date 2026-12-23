@@ -3,9 +3,10 @@ from collections.abc import Callable, Mapping
 from fractions import Fraction
 from functools import partial
 from itertools import groupby
+from typing import Protocol
 
 from ..design.catalogue import Catalogue
-from ..design.conditions import Facts, Value
+from ..design.conditions import Condition, Facts, Value
 from ..design.evaluate import first
 from ..design.facts import KeptFacts
 from ..design.ids import BUILT, BeatId
@@ -21,7 +22,11 @@ CARD = "card:"
 """What a card's own lines play in. A plain number is in digits there and on the page's labels, and in words anywhere else (EN74)."""
 
 
-def speaks(line: Line, facts: Facts) -> bool:
+class Holds(Protocol):
+    def holds(self, when: Condition) -> bool: ...
+
+
+def speaks(line: Line, facts: Holds) -> bool:
     """Its `when` holds, and nothing hushes it (EN12)."""
     return facts.holds(line.hush) and facts.holds(line.when)
 

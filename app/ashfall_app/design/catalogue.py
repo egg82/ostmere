@@ -2,6 +2,7 @@
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from functools import cached_property
+from itertools import groupby
 
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
 from .cards import BillLine, Card, Crew
@@ -56,6 +57,12 @@ class Catalogue:
     screens: tuple[Screen, ...]
     reserved: frozenset[str]
     """Ids a release had and this one doesn't. The compile refuses to reuse one (EN77)."""
+
+    @cached_property
+    def line_versions(self) -> Mapping[Slot, tuple[tuple[Line, ...], ...]]:
+        """Each slot's lines, the versions of one line together (EN71): those of one stretch with one `seq`."""
+        return {slot: tuple(tuple(group) for _, group in groupby(self.lines.get(slot, ()), key=lambda x: (x.stretch, x.seq)))
+                for slot in Slot}
 
     @cached_property
     def rules(self) -> Mapping[str, Cases[Value]]:

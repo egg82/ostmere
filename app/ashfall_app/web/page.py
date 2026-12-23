@@ -32,6 +32,7 @@ def inline_fonts(html: str) -> str:
 
 
 INDEX = inline_fonts((HERE / "static" / "index.html").read_text())   # {{build}}: the build of the bundle it loads
+NEW = inline_fonts((HERE / "static" / "new.html").read_text())   # the new game's page, at /new until it replaces today's
 PRIVACY = inline_fonts((HERE / "static" / "privacy.html").read_text())
 ROBOTS = (HERE / "static" / "robots.txt").read_text()
 PUSH = HERE / "static" / "push"   # the service worker and web manifest, served from the root (reminders)
@@ -153,7 +154,7 @@ class AssetFiles(RevalidatedFiles):
 
 def bundle_present() -> bool:
     """The bundle's files are in the image and not empty."""
-    return all((CLIENT / name).is_file() and (CLIENT / name).stat().st_size > 0 for name in ("game.js", "game.css"))
+    return all((CLIENT / name).is_file() and (CLIENT / name).stat().st_size > 0 for name in ("game.js", "game.css", "new.js", "new.css"))
 
 
 def serve_bundle(app: FastAPI, version: str) -> None:
@@ -199,6 +200,10 @@ def serve_shell(app: FastAPI, version: str) -> None:
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
     def index() -> str:
         return front.replace(og.IMAGE_PLACEHOLDER, og.card_url(files.card_hash(og.CARD_PATH) if files else None))
+
+    @app.get("/new", response_class=HTMLResponse, include_in_schema=False)
+    def new_game() -> str:
+        return NEW.replace("{{build}}", version)
 
     @app.get("/privacy", response_class=HTMLResponse, include_in_schema=False)
     def privacy() -> str:

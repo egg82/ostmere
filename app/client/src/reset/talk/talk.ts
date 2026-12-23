@@ -11,15 +11,25 @@ type Line = Wire["Line"];
 export class Talk {
   readonly node = el("ul", "talk");
   private drawn = "";
+  /** The lines the server has been told were on screen: until it is, a reply comes again after a reload. */
+  private readonly told = new Set<string>();
 
   constructor(private readonly ctx: ScreenContext) {}
 
   draw(view: View): void {
+    this.tell(view.talk.map((l) => l.line));
     this.node.hidden = view.talk.length === 0;
     const now = JSON.stringify(view.talk.map((l) => [l, this.go(view, l) !== null]));
     if (now === this.drawn) return;   // what the player is reading, or has in focus, stays as it is
     this.drawn = now;
     this.node.replaceChildren(...view.talk.map((l) => this.row(view, l)));
+  }
+
+  private tell(lines: readonly string[]): void {
+    const news = lines.filter((l) => !this.told.has(l));
+    if (news.length === 0 || !this.node.isConnected) return;
+    for (const l of news) this.told.add(l);
+    this.ctx.actions.look({ talk_ids: news }).catch(() => { for (const l of news) this.told.delete(l); });
   }
 
   /** To who speaks, or to the one thing that a line with no speaker names. */

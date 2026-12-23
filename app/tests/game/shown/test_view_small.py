@@ -236,3 +236,28 @@ def test_a_missing_word_is_none_and_the_wire_takes_it():
     assert (wire.goal, wire.season.name, wire.picture, wire.scene and wire.scene.picture) == (None, None, None, None)
     cards = wire_view(view(begun(made), made)).cards
     assert cards and all(c.at_place is None for c in cards), "no page of their place has opened"
+
+
+def test_the_book_has_a_page_a_day_with_its_notes_last_and_says_which_are_new():
+    """SC51, SC53, EN80, ruling 420. What an unread scene may have brought waits until it is read, also when the scene is from the day before."""
+    made = book()
+    made = replace(made, screens=(*made.screens, word("person", "journal"), word("heading", "waiting"), word("light", "day")))
+    early, late, note, last = (Said(LineKey(name), f"{name}, 3 cords.", dawn) for name, dawn in (("early", 0), ("late", 0), ("note", 0), ("last", 2)))
+    save = begun(made, unread=True)
+    scene = replace(save.story.unshown[0], lines=(Said(LineKey("scene_line"), "Hello.", 2),))
+    save = replace(save, calendar=replace(save.calendar, days=3), story=replace(save.story, unshown=(scene,), journal=(early, late, last)),
+                   page=replace(save.page, notes=(Note(note, dismissed=True),)))
+
+    def pages(s: Save) -> list[tuple[str, list[str], bool]]:
+        journal, waiting = view(s, made).book
+        assert (journal.title, waiting.title, waiting.pages) == ("the journal", "the waiting", ())
+        return [(p.page, [line.line for line in p.lines], p.new) for p in journal.pages]
+
+    first = ("day_0_3", ["early", "late", "note"], True)
+    assert pages(save) == [first]
+    assert view(save, made).book[0].pages[0].title == "The day 1"
+    save = look(save, Look(read=frozenset({LineKey("day_0_3")})), frozenset())
+    after = pages(replace(save, story=replace(save.story, unshown=())))
+    assert after == [(*first[:2], False), ("day_2_1", ["last"], True)]
+    more = replace(save, story=replace(save.story, unshown=(), journal=(early, late, replace(early, line=LineKey("third")), last)))
+    assert [new for _, _, new in pages(more)] == [True, True]
