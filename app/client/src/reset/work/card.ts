@@ -48,6 +48,13 @@ export class CardRow {
     if (this.open) for (const p of this.parts) p.draw({ card, view, changes });
   }
 
+  /** Opens it, and brings its head to the top of the screen. */
+  show(): void {
+    if (!this.open) this.head.click();
+    this.head.focus({ preventScroll: true });
+    this.head.scrollIntoView({ block: "start" });
+  }
+
   private toggle(id: string): void {
     this.open = !this.open;
     this.head.setAttribute("aria-expanded", String(this.open));

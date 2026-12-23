@@ -1,5 +1,5 @@
 /* Questions (questions/): the page of one, the list, the home screen's newest, and an answer that can still be changed. */
-.question-screen, .waiting-screen { display: flex; flex-direction: column; min-height: 100dvh; max-width: 46rem; margin: 0 auto; box-sizing: border-box; padding: env(safe-area-inset-top) 1rem 0; }
+.question-screen, .waiting-screen { display: flex; flex-direction: column; min-height: calc(100dvh - var(--head-h, 0px)); max-width: 46rem; margin: 0 auto; box-sizing: border-box; padding: env(safe-area-inset-top) 1rem 0; }
 .waiting-screen > .screen-title { padding-inline: 0; }
 :is(.question-text, .screen-title):focus { outline: none; }
 .question-text { padding: 1rem 0 .25rem; }
@@ -47,7 +47,7 @@
 /* side by side: a phone reads one answer at a time, its button above it */
 .sides, .sides :is(tbody, tr, td, th) { display: block; }
 .sides { margin-top: 1rem; }
-.sides > thead { position: sticky; top: 0; z-index: 1; display: block; background: var(--bg); }
+.sides > thead { position: sticky; top: var(--goal-h, 0px); z-index: 1; display: block; background: var(--bg); }
 .sides > thead > tr { display: flex; flex-wrap: wrap; gap: .25rem; }
 .sides > thead th { flex: 1 1 5.5rem; min-width: min-content; overflow-wrap: normal; padding: 0 .4rem; background: var(--raise); border-bottom: 3px solid transparent; }
 .sides > thead th.on { background: var(--press); border-bottom-color: var(--ink-hi); }
@@ -58,7 +58,8 @@
 .sides .answer-text { margin: 0; line-height: 1.45; }
 
 .newest > .given { margin: 0; }
-.newest { display: grid; gap: .6rem; padding: 0 1rem 1rem; }
+.newest { display: grid; gap: .6rem; padding: 1rem; }
+.newest:empty { display: none; }
 .question-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; width: 100%; padding: .75rem .9rem; box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; color: var(--ink); background: var(--raise); border: 0; border-radius: 2px; box-shadow: var(--drop); }
 .question-row:hover { background: var(--press); }
 .question-row:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }
@@ -80,7 +81,7 @@
 @media (min-width: 60rem) {
   /* the question on the left stays while its answers scroll */
   .question-screen:not(.wide) { display: grid; grid-template: "text side" 1fr "bar bar" / 1fr 1fr; column-gap: 2.5rem; max-width: 68rem; }
-  .question-screen:not(.wide) > .question-text { grid-area: text; position: sticky; top: 0; align-self: start; max-height: calc(100dvh - 5rem); overflow-y: auto; box-sizing: border-box; }
+  .question-screen:not(.wide) > .question-text { grid-area: text; position: sticky; top: var(--goal-h, 0px); align-self: start; max-height: calc(100dvh - 5rem); overflow-y: auto; box-sizing: border-box; }
   .question-screen:not(.wide) > .question-side { grid-area: side; }
   .question-screen:not(.wide) > .foot-bar { grid-area: bar; }
   .question-screen.wide { max-width: 80rem; }

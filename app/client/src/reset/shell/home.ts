@@ -2,7 +2,7 @@
 import { el, setText } from "../../ui/dom";
 import { Newest } from "../questions/newest";
 import { newCards, workPage } from "../work/work";
-import type { Screen, ScreenContext, View } from "./screen";
+import type { Screen, ScreenContext, View, Where } from "./screen";
 import { townScreen } from "./town";
 import type { WordId } from "./words";
 
@@ -14,6 +14,8 @@ export interface TabContext extends ScreenContext {
 export interface Tab extends Screen {
   /** How many new things are still to be looked at, once the page has been open. */
   fresh?(): number;
+  /** Opens this card and brings it on screen. The tab is open. */
+  showCard?(card: string): void;
   /** Shows this place's page. The tab is open. */
   showPlace?(place: string): void;
 }
@@ -50,10 +52,16 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
     button.addEventListener("click", () => { go(row.id); });
     return { row, button, word, count, tab: null as Tab | null };
   });
-  const tabCtx: TabContext = { ...ctx, toPlace: (place) => { go("town"); open()?.tab?.showPlace?.(place); } };
+  const tabCtx: TabContext = { ...ctx, toPlace: (place) => goTo({ page: "place", id: place }) };
   nav.append(...tabs.map((t) => t.button));
   node.append(newest.node, page, nav);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
+
+  function goTo(to: Where): void {
+    go(to.page === "card" ? "work" : "town");
+    if (to.page === "card") open()?.tab?.showCard?.(to.id);
+    else open()?.tab?.showPlace?.(to.id);
+  }
 
   function go(id: TabRow["id"]): void {
     if (id === on || !view) return;
@@ -86,5 +94,5 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
       t.count.hidden = n === 0;
     }
   }
-  return { node, draw, left: () => open()?.tab?.left?.() };
+  return { node, draw, goTo, left: () => open()?.tab?.left?.() };
 }

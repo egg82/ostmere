@@ -1,5 +1,16 @@
 // Amounts as the player reads them. The wire counts in engine units (app/ashfall_app/engine/core/units.py, QUANTITY_SCALE).
+import type { Wire } from "../../api/reset";
+
 const UNITS_PER_ITEM = 3_600_000;
+
+/** A moving amount at a moment of the story's clock (shell/clock.ts), held at its limit once there. */
+export function heldAt(m: Wire["Motion"], now: number): number {
+  const moved = m.value + m.rate * (now - m.since);
+  return m.limit === null ? moved : m.rate < 0 ? Math.max(m.limit, moved) : Math.min(m.limit, moved);
+}
+
+/** Items an hour, with its sign. */
+export const perHour = (rate: number): number => (rate * 3600) / UNITS_PER_ITEM;
 
 /** Items, to one place at most, with no sign: the words around it say which way it went. */
 export function items(units: number): string {

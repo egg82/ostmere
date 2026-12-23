@@ -7,12 +7,17 @@ import type { WordId } from "./words";
 
 export type View = Wire["View"];
 
+/** What a link on the page leads to. */
+export interface Where { readonly page: "card" | "place"; readonly id: string }
+
 export interface Screen {
   readonly node: HTMLElement;
   /** The view is new, or the screen is. The node is in the page. */
   draw(view: View): void;
   /** The player hasn't finished with what is shown, so a new view waits until ctx.done(). */
   holding?(): boolean;
+  /** Shows this card or place. The screen is up. */
+  goTo?(to: Where): void;
   /** The player went to something else, and the node is out of the page or about to be. */
   left?(): void;
 }
@@ -26,6 +31,8 @@ export interface ScreenContext {
   word(id: WordId, blanks?: Record<string, string>): string;
   /** The player has finished with what the screen was holding: show what the newest view calls for. */
   done(): void;
+  /** Closes what is over the town and goes to a card or a place. */
+  goTo(to: Where): void;
   /** The story's clock now, in seconds since the save began. */
   now(): number;
 }
@@ -34,6 +41,8 @@ export interface ScreenRow {
   readonly id: string;
   /** The player comes back to where they had scrolled to on it. Otherwise it starts at its top. */
   readonly keepsPlace?: boolean;
+  /** Only the goal stands above it, and leads nowhere: nothing goes in front of a scene. */
+  readonly goalOnly?: boolean;
   when(view: View): boolean;
   make(ctx: ScreenContext): Screen;
 }
