@@ -59,9 +59,9 @@ def test_en28_en29_en31_every_question_is_left_as_its_sheet_says(made: Catalogue
 
 
 def test_en29_every_outcome_has_a_reaction(made: Catalogue) -> None:
-    silent = [f"{q.id}={name}" for q in made.questions.values() for name in (*(a.id for a in q.answers), *(("left",) if q.left else ()))
-              if not made.lines.get(f"{q.id}={name}")]
-    assert silent == []
+    outcomes = [f"{q.id}={name}" for q in made.questions.values() for name in (*(a.id for a in q.answers), *(("left",) if q.left else ()))]
+    outcomes += [f"{q.id}>{a.id}" for q in made.questions.values() for a in q.changes]
+    assert [where for where in outcomes if not made.lines.get(where)] == []
 
 
 def test_en30_every_answer_can_be_given_and_every_change_made(made: Catalogue) -> None:
