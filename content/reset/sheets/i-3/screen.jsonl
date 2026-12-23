@@ -1,7 +1,7 @@
 {"id": "drift_card", "when": "seen:sign_drift", "lines": ["card_drift", "card_drift_does"], "why": "The season card, from the sign on: what is coming, the days left, what it changes. It asks nothing"}
 {"id": "meals_until", "when": "seen:sign_drift", "lines": ["card_meals"], "why": "The pot says how long meals last, so the Drift is felt on its first day (math I-3)"}
 {"id": "woodcutting_top", "when": "seen:WA1", "lines": ["screen_woodcutting"], "why": "Woodcutting's top lifts"}
-{"id": "snd_drift", "when": "season=drift", "sound": "missing: warm wind with grit in it, and crows muttering", "why": "With B8, until the season turns", "plays": "bed"}
-{"id": "snd_howls", "when": "seen:U1", "sound": "missing: howls from three places, one at a time", "why": "With U1", "plays": "once"}
-{"id": "snd_knock", "when": "seen:at_gate", "sound": "missing: knocking on stakes", "why": "With at_gate", "plays": "once"}
-{"id": "music_drift", "when": "season=drift", "sound": "missing: the Drift's own mood", "why": "The first season turn", "plays": "music"}
+{"id": "snd_drift", "when": "season=drift", "sound": "warm wind with grit in it, and crows muttering", "piece": ["crows_many", "gritty_wind"], "asset": "crows_many", "why": "With B8, until the season turns", "plays": "bed"}
+{"id": "snd_howls", "when": "seen:U1", "sound": "howls from three places, one at a time", "piece": "wolf_howl", "asset": "wolf_howl", "why": "With U1", "plays": "once"}
+{"id": "snd_knock", "when": "seen:at_gate", "sound": "knocking on stakes", "piece": "knocking_on_stakes", "why": "With at_gate", "plays": "once"}
+{"id": "music_drift", "when": "season=drift", "sound": "the Drift's own mood", "piece": "drift_mood", "why": "The first season turn", "plays": "music"}

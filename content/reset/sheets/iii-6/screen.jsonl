@@ -5,4 +5,4 @@
 {"id": "snd_still_turn", "when": "seen:turn_still & !days:turn_still>=1", "sound": "the yard with no wind in it, and drips off the eaves", "why": "The Still has come in. Its figures are in turn_still's second line", "plays": "bed", "at": "town"}
 {"id": "snd_well", "when": "seen:well_dug & !days:well_dug>=1", "sound": "a bucket going down on a rope, and then a splash", "why": "well_dug, its fourth line", "plays": "once"}
 {"id": "skill_scribing", "when": "done:reading_room", "why": "Scribing opens, as iii-2's skill_smithing"}
-{"id": "snd_reading", "when": "stage:reading_room>=1 & reading", "sound": "missing: paper being turned over, by day", "why": "The reading room is in use", "plays": "bed", "at": "town"}
+{"id": "snd_reading", "when": "stage:reading_room>=1 & reading", "sound": "paper being turned over, by day", "piece": "page_turn", "why": "The reading room is in use", "plays": "bed", "at": "town"}
