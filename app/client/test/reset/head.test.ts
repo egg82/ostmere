@@ -123,3 +123,33 @@ for (const name of names) {
   }
 }
 assert.ok(names.length > 25 && checked > 150, `${names.length} payloads, ${checked} stores`);
+
+// the player's own needs that are on: a chip each, in the order sent, its word over what it costs, and a tone for its shape
+const felt = (q: Page): string[][] => q.root.querySelectorAll(".chip").map((c) => [c.dataset["tone"]!, ...c.querySelectorAll("span").map((s) => s.textContent)]);
+const sent = view("first_day").felt.map((f) => [f.tone, f.name, f.costs_now]);
+assert.equal(sent.length, 3);
+p = await page(["first_day"], (server) => {
+  const open = server.open, act = server.act;
+  let off = false;
+  const fewer = <T extends { kind: string }>(got: T): T => {
+    const v = (got as unknown as Wire["Shown"]).view;
+    return off && got.kind === "view" ? { ...got, view: { ...v, felt: v.felt.slice(1).reverse() } } : got;
+  };
+  server.act = async (request) => { off = true; return fewer(await act(request)); };
+  server.open = async () => fewer(await open());
+});
+assert.deepEqual(felt(p), sent);
+assert.ok(!one(p, ".felt").hidden && p.root.querySelectorAll(".felt button").length === 0, "a chip is a state, not a control");
+// one goes off, and the two left come the other way round
+p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === "c01")!.click();
+one(p, ".card-tap > button").click();
+await wait(80);
+assert.deepEqual(felt(p), sent.slice(1).reverse());
+p = await page(["quiet"]);
+assert.equal(p.root.querySelectorAll(".chip").length, 0);
+assert.ok(one(p, ".felt").hidden, "none on draws no row");
+p = await page(["scene_taps"], (server) => {
+  const open = server.open;
+  server.open = async () => { const got = await open(); return got.kind === "view" ? { ...got, view: { ...got.view, felt: view("first_day").felt } } : got; };
+});
+assert.ok(one(p, ".felt").hidden, "a scene has the goal alone");
