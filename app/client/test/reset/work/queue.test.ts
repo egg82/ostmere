@@ -1,8 +1,8 @@
 // The queue on the work page: what is in it and what ends each, taking one out, moving one, and a card's own way in.
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import type { FakeEl } from "../fake-dom";
-import { changed, page, payload, wait, type Page } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import type { FakeEl } from "../../fake-dom";
+import { changed, page, payload, wait, type Page } from "../page";
 
 type Shown = Wire["Shown"];
 const big = payload<Shown>("largest_mix").view;
@@ -43,9 +43,10 @@ const asked = p.server.asked.length;
 await press(0, ".queue-up");
 await press(2, ".queue-down");
 assert.equal(p.server.asked.length, asked, "the ends have nowhere to go");
-p = await page(["largest_mix"], (s) => { s.act = () => Promise.resolve({ kind: "refused", why: "cant_now", blocked: null, cannot_go: [], view: null } as unknown as Wire["Refused"]); });
+const { cannot_go } = payload<Wire["Refused"]>("refused/left_out");
+p = await page(["largest_mix", "refused/left_out"]);
 await press(0, ".queue-out");
-assert.equal(one(p, ".queue .refused").textContent, big.own_words.find((w) => w.word === "cant_now")!.text);
+assert.equal(one(p, ".queue > .refused").textContent, cannot_go.map((k) => `${k.name}: ${k.because}`).join(" "));
 
 // a card's own way in, by what the queue takes it as
 const card = (id: string): FakeEl => all(p, ".work-card").find((c) => c.querySelector(".card-head")!.dataset["card"] === id)!;
