@@ -103,3 +103,13 @@ def test_the_one_scene_of_somebody_just_back_is_a_finished_cards(before: int, me
     run = Run(states={"away": before}, stages={JOB: sheet["play"][0]["stages"]})
     play(run, [], 3, [sheet])
     assert sorted(run.seen, key=met.index) == met
+
+
+@pytest.mark.parametrize(("gaps", "turns_on"), [((1, 1, 1, 1), 3), ((2, 3, 1), 5), ((2, 1, 5), 3), ((5, 1), 6), ((5, 5), 10), ((1, 1, 40), 42)])
+def test_a_season_turns_only_after_a_visit_on_the_last_day_of_its_count(gaps: tuple[int, ...], turns_on: int) -> None:
+    sheet, run = only_scenes(scene("told"), scene("turns", "sign:told>=3")), Run()
+    play(run, [], 0, [sheet])
+    told = run.at["told"][0]
+    for gap in gaps:
+        play(run, [], gap, [sheet])
+    assert run.at["turns"][0] - told == turns_on

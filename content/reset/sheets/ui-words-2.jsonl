@@ -481,3 +481,7 @@
 {"id": "out_gap", "kind": "state", "text": "the fire at the gap", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
 {"id": "out_hearth", "kind": "state", "text": "the hearth", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
 {"id": "out_camp", "kind": "state", "text": "the camp fire", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
+{"id": "day_page", "kind": "heading", "text": "Day {n}", "where": "Book, over a page of the journal and of what happened, and in links to them; the first day is 1", "serves": "SC51 SC52", "from": "new"}
+{"id": "talked", "kind": "heading", "text": "Days you talked", "where": "Book, a person's page, over the links to the days they spoke", "serves": "SC52", "from": "new"}
+{"id": "cant_go_this", "kind": "state", "text": "Can't go on this one", "where": "party board, somebody the card leaves out", "serves": "SC27", "from": "new"}
+{"id": "not_in_town", "kind": "state", "text": "Not in town", "where": "party board, somebody the card needs who isn't there", "serves": "SC27", "from": "new"}

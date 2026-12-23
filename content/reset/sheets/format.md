@@ -53,6 +53,7 @@ order, so versions that have to be looked at before all the others go at the top
 | `open:o_bank` | the question is on screen and unanswered |
 | `days:B5>=3` | three days have passed since that beat, card or question. A beat or a question counts from its first time, a card from the last time it was finished |
 | `visited:K2>=7` | the player has looked in on seven days since. Use this wherever a week nobody visited doesn't count (GA1). `visited:start` counts from the beginning |
+| `sign:ulric_sign>=3` | three days have passed since the scene that read a season's sign, counted no further than the day after the last one the player looked in on before today. So a season never turns before the player has had a visit on the old one's last day (EN63). Use it for a season's count and nothing else: the season's card counts by it |
 | `sent:walk=davy`, `party:walk>=3` | Davy went on that job; three or more did. On a card with no stages it is the trip that is out now, and in the card's own marks the one that has just come back |
 | `o_stay=room`, `o_stay!=no`, `heap<12`, `no_meal` | a state has that value; a flag is set |
 | `away>=3` | this visit comes after three days away |
@@ -137,7 +138,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `play` prints the example, except where `from` is `away`, which it counts itself.
   Every price in a line is a blank, so a changed cost never makes a line untrue. A plain number comes out as digits where the game's own voice says it on a card, a button, a goal or a `screen` note, and as words everywhere else: in a scene, in speech, in the journal, in chatter and coming home. At the start of a sentence it is always words. Zero in words is "no", or "none" where the fill says `"zero": "none"` because no noun follows.
   A blank filled from a rate reads its amount whether or not its `when` holds, because a card shows a price before it's paid.
-- A journal page keeps the words and numbers it was written with, whatever changes later.
+- The journal has one page a day, headed `day_page`, its lines in the order they were written and that day's `screen` notes under them. It keeps the words and numbers it was written with, whatever changes later.
 
 | Slot | Speaks |
 |---|---|
