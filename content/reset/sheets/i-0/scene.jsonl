@@ -16,3 +16,5 @@
 {"id": "ground_glow", "at": "under the ash round the fire", "when": "seen:t_nightfall", "day": null, "night": "a dull red in the cracks", "art": "tools/scene, as today", "spot": "clay_hearth", "until": "seen:t_morning"}
 {"id": "fire_light", "at": "over everything round the fire", "when": "done:strike_fire", "day": "the fire's light on the ground", "night": "stronger, in the dark", "art": "tools/scene, as today", "spot": "clay_hearth"}
 {"id": "worn_ground", "at": "the ring round the fire and the ways out of it", "when": "cart_news", "day": "trodden paths", "night": "as by day", "art": "tools/scene/grounds, the shapes marked `worn`", "spot": "clay_hearth"}
+{"id": "strips", "at": "over the pole of the smoking rack", "when": "smoke_catch_running | smoke_roots_running", "day": "two strips hung over the pole while it smokes", "night": "as by day", "art": "tools/scene, as today", "spot": "rack_strips"}
+{"id": "prints", "at": "from the gap to the larder", "when": "seen:t_prints", "day": "one line of prints in the ash", "night": "as by day", "art": "tools/scene, as today", "spot": "first_prints"}

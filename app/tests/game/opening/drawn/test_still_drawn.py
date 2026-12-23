@@ -182,7 +182,7 @@ def ended(save: Save, name: str) -> Save | None:
         case "shelter": return put_so(save, "B16")
         case "fireback": return put_so(save, "clay_out")
         case "stool": return put_so(save, states={"edward_is": "town"})
-        case "drying_rail": return put_so(save, "names_after")
+        case "drying_rail": return put_so(save, states={"mary_digs": "stone"})
         case "snares": return put_so(save, "WA1")
         case _: return None
 

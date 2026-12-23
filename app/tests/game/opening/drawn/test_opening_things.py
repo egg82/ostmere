@@ -9,13 +9,14 @@ from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, SkillId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.api import new_save
-from ashfall_app.game.drawn import Light
+from ashfall_app.game.drawn import Layer, Light
 from ashfall_app.game.joint import facts_of, settled
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.town import picture
 from ashfall_app.design.ids import PlaceId
 from tests.design.design_sheets import compiled
+from tests.game.opening.drawn.test_still_drawn import put_so
 from tests.game.opening.test_handover import FIRST, before, over
 
 
@@ -81,3 +82,37 @@ def test_the_birch_lies_felled_once_wood_has_been_cut() -> None:
 def test_there_is_a_snare_for_each_that_has_been_set() -> None:
     start = new_save(compiled(), 1, FIRST)
     assert [states_of(at_card(start, "set_snare", n)).get("opened_snares") for n in range(4)] == [None, "one", "two", "three"]
+
+
+@pytest.mark.parametrize("card", ["smoke_catch", "smoke_roots"])
+def test_strips_hang_on_the_rack_while_it_smokes(card: str) -> None:
+    start = new_save(compiled(), 1, FIRST)
+    saves = (start, at_card(start, card, 0, working=True), at_card(start, card, 1))
+    assert [states_of(save).get("opened_strips") for save in saves] == [None, "hung", None]
+
+
+def test_the_strips_end_with_the_opening_as_their_cards_do() -> None:
+    was = at_card(before("base"), "smoke_catch", 0, working=True)
+    assert "opened_strips" in states_of(was)
+    assert "opened_strips" not in states_of(over(was))
+
+
+def test_the_prints_lie_in_the_ash_from_when_they_are_seen_to_the_openings_end() -> None:
+    start = new_save(compiled(), 1, FIRST)
+    was = put_so(before("base"), "t_prints")
+    saves = (start, put_so(start, "t_prints"), was, over(was))
+    assert [states_of(save).get("opened_prints") for save in saves] == [None, "line", "line", None]
+    got = picture(compiled(), facts_of(was, compiled(), Seam()), PlaceId("town"), Light.DAY)
+    assert got is not None
+    assert [p.layer for p in got.pieces if p.piece == "opened_prints"] == [Layer.GROUND]
+
+
+@pytest.mark.parametrize(("under", "over_it"), [("opened_rack", "opened_strips"), ("opened_stones", "opened_birch")])
+def test_what_lies_on_another_is_drawn_after_it(under: str, over_it: str) -> None:
+    """As today's picture has it. The town's list is in the order it is drawn in."""
+    was = put_so(holding(before("base"), stones=6), "t_stack")
+    was = at_card(at_card(was, "build_smoke_rack", 1), "smoke_catch", 0, working=True)
+    got = picture(compiled(), facts_of(was, compiled(), Seam()), PlaceId("town"), Light.DAY)
+    assert got is not None
+    drawn = [p.piece for p in got.pieces]
+    assert drawn.index(under) < drawn.index(over_it)
