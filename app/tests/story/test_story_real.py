@@ -8,11 +8,19 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact
 from ashfall_app.design.evaluate import reads
 from ashfall_app.design.ids import OPENING
-from ashfall_app.design.records import OnVisit, Slot
+from ashfall_app.design.records import OnVisit, Slot, Stretch
 from ashfall_app.game.save import Save
 from ashfall_app.story.state import HANDED
 from tests.game.past_opening import past_opening
 from tests.story.small import World, look, names, new
+
+
+PARTS = 3
+
+
+def part_of(made: Catalogue, part: int) -> tuple[Stretch, ...]:
+    """Every stretch is in one of the PARTS, so that a test which plays them all stays under the time gate."""
+    return made.stretches[part::PARTS]
 
 
 def at(made: Catalogue, order: int) -> Save:
@@ -32,13 +40,14 @@ def test_the_first_visit_plays_something_of_the_first_stretch(made: Catalogue) -
         assert bool(names(got)) == any(isinstance(b.lands, OnVisit) for b in made.beats.values() if b.stretch == stretch)
 
 
-@pytest.mark.parametrize(("days", "most", "plays"), [(1, 3, 30), (14, 1, 20)])
-def test_every_stretch_picks_within_the_limit_and_a_return_plays_one(made: Catalogue, days: int, most: int, plays: int) -> None:
+@pytest.mark.parametrize(("days", "most", "part", "plays"), [(1, 3, 0, 12), (1, 3, 1, 11), (1, 3, 2, 8), (14, 1, 0, 9), (14, 1, 1, 7), (14, 1, 2, 5)])
+def test_every_stretch_picks_within_the_limit_and_a_return_plays_one(made: Catalogue, days: int, most: int, part: int, plays: int) -> None:
+    """`plays` is the least of each part: 31 in all a day on, and 21 after two weeks."""
     played, spoken = 0, {x.stretch for x in made.lines[Slot.RETURN] if x.text}
     wordless = {x.stretch for x in made.lines[Slot.RETURN]} - spoken
     assert len(wordless) == 1, "the close alone hushes even what is waiting"
     assert {s.id for s in made.stretches} - spoken - wordless == {OPENING}, "the one stretch with no `return` line"
-    for stretch in made.stretches:
+    for stretch in part_of(made, part):
         save = at(made, stretch.order)
         began = perf_counter()
         got = look(save, made, days=days)
@@ -48,7 +57,7 @@ def test_every_stretch_picks_within_the_limit_and_a_return_plays_one(made: Catal
         assert len(limited) <= most
         assert bool(got.home) == (days == 14 and stretch.id in spoken)
         played += len(got.scenes)
-    assert played > plays
+    assert played >= plays
 
 
 def test_en12_a_hush_of_any_stretch_silences_all_daily_talk_and_the_older_scenes(made: Catalogue) -> None:
