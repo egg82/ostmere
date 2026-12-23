@@ -69,7 +69,7 @@ def test_cards_stand_in_order_with_their_times_and_costs() -> None:
         cost = items(card.get("inputs", []))
         if row.get("kind") == "standing":
             assert {t["what"]: t["amount"] for t in row["takes"]} == cost, card["id"]
-            made = items(card["outcome"]["stores"])
+            made = items(card["outcome"]["stores"]) | {"camp": card["work_s"]}
             assert row["brings"] == made
             assert {m["what"]: Fraction(m["amount"]) * card["work_s"] / 3600 for m in row["makes"]} == made, card["id"]
         else:
@@ -83,6 +83,27 @@ def test_what_a_level_of_the_camp_does_to_the_rack() -> None:
     assert [(p["what"], p["amount"]) for p in row["pays"]] == [("dry_wood", level["pays_to"]), ("dry_wood", level["pays_from"])]
     made = items(next(c for c in old("cards") if c["id"] == "lay_to_dry")["outcome"]["stores"])
     assert made == {"dry_wood": level["pays_from"]}
+
+
+def camp_cap() -> int:
+    """Under the first level that something lifts, whatever `cap_items` says: rules/expand/camp_convert.py."""
+    levels = [n for d in main() for n in (*d.get("camp", {}).get("levels", ()), *d.get("camp_levels", ()))]
+    return min(n["at_items"] for n in levels if n.get("held") and n.get("lifted_by")) - 1
+
+
+def test_each_second_of_work_by_hand_fills_the_camp_by_one() -> None:
+    """A card with a lane of its own fills nothing; a mix share pays by `makes`, any other card while it is worked."""
+    running = {r["state"]: r["of"] for r in rows("thresholds") if r["measures"] == "running"}
+    worked = {running[r["when"]]: r["acts"] for r in rows("rates") if r["id"].startswith("camp_") and r["acts"]["on"] == "store"}
+    shared = {r["id"]: {m["what"]: m["amount"] for m in r["makes"]} for r in rows("play") if r.get("kind") == "standing"}
+    names = {card["id"]: by_source("play", "source", "cards")[card["id"]]["id"] for card in old("cards")}
+    assert set(worked) | set(shared) == {names[c["id"]] for c in old("cards") if "lane" not in c}
+    assert not set(worked) & set(shared)
+    pace = main()[0]["camp"]["items_per_hour"]
+    amounts = {r["amount"] for r in rows("rates") if r["acts"]["of"] == "camp" and r["acts"]["on"] == "store"}
+    assert amounts | {m["camp"] for m in shared.values()} == {pace}
+    assert all((a["of"], a["op"], a["per"]) == ("camp", "add", "hour") for a in worked.values())
+    assert all(next(iter(m)) != "camp" for m in shared.values()), "a full first store stops a card that takes something"
 
 
 def test_clocks_take_mains_time() -> None:
@@ -148,8 +169,8 @@ def test_levels_are_mains() -> None:
 def test_stores_and_what_burns() -> None:
     caps = {r["acts"]["of"]: r["amount"] for r in rows("rates") if r["acts"]["on"] == "cap" and r["acts"]["op"] == "set"}
     held = {s["id"]: s["cap_items"] for s in old("stores")}
-    assert len(caps) == 9
-    assert caps == {i: held[i] for i in caps}
+    assert len(caps) == 10
+    assert caps == {i: held[i] for i in caps} | {"camp": camp_cap()}
     more = {r["acts"]["of"]: r["amount"] * 10000 for r in rows("rates") if r["acts"]["on"] == "cap" and r["acts"]["op"] == "times"}
     assert more == {m["id"]: m["amount_bp"] for m in main()[0]["camp"]["levels"][1]["modifiers"]}
     burnt = {(r["acts"]["of"], r["amount"]) for r in rows("rates") if r["acts"]["on"] == "need" and r["acts"]["op"] == "add"}
