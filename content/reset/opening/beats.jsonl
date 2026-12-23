@@ -1,0 +1,17 @@
+{"id": "t_first_wood", "when": "done:gather_wood", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_first_wood"}
+{"id": "t_nail", "when": "done:scavenge_opening", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_nail", "gives": [{"when": "always", "what": "nails", "amount": 1}]}
+{"id": "t_wall", "when": "done:lay_to_dry", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_wall"}
+{"id": "t_flint", "when": "scavenging_level_2", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_flint", "gives": [{"when": "always", "what": "flint", "amount": 1}]}
+{"id": "t_flint_2", "when": "scavenging_level_3", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_flint_2", "gives": [{"when": "always", "what": "flint", "amount": 1}]}
+{"id": "t_stack", "when": "done:woodcutting", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_stack"}
+{"id": "t_woodcutting_2", "when": "woodcutting_level_2", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_woodcutting_2"}
+{"id": "t_hungry", "when": "hungry", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_hungry"}
+{"id": "t_first_roots", "when": "done:forage", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_first_roots"}
+{"id": "t_tired", "when": "tired", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_tired"}
+{"id": "t_stool_first", "when": "read_by_fire_running & done:make_stool & !done:build_fireback", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_stool_first"}
+{"id": "t_fireback_first", "when": "read_by_fire_running & done:build_fireback & !done:make_stool", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_fireback_first"}
+{"id": "t_settled", "when": "settled>=3", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_settled"}
+{"id": "t_cook", "when": "done:roast_roots", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_one.toml triggers t_cook"}
+{"id": "camp_1", "when": "camp_level_1", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml camp levels"}
+{"id": "camp_2", "when": "camp_level_2", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml camp levels"}
+{"id": "H1", "when": "stage:evening>=1", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "H1"}

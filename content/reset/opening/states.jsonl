@@ -1,0 +1,13 @@
+{"id": "cart_news", "kind": "flag", "about": "day_two.toml end_feature"}
+{"id": "settled", "kind": "count", "start": 0, "about": "opening.toml stores settled"}
+{"id": "cold", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml chips cold"}
+{"id": "hungry", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml chips hungry"}
+{"id": "tired", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml chips tired"}
+{"id": "camp_level_1", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml camp levels"}
+{"id": "flint_1", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml cards strike_fire"}
+{"id": "nails_1", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml cards strike_fire"}
+{"id": "woodcutting_level_2", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml cards make_stool"}
+{"id": "scavenging_level_2", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml triggers t_flint"}
+{"id": "scavenging_level_3", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml triggers t_flint_2"}
+{"id": "read_by_fire_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml triggers t_stool_first"}
+{"id": "camp_level_2", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml camp levels"}

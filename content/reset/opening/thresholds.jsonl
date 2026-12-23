@@ -1,0 +1,11 @@
+{"state": "cold", "measures": "need", "of": "warmth", "set": "at_most", "level": 3, "ends": 5, "source": "opening.toml chips cold"}
+{"state": "hungry", "measures": "need", "of": "fullness", "set": "at_most", "level": 3, "ends": 6, "source": "opening.toml chips hungry"}
+{"state": "tired", "measures": "need", "of": "energy", "set": "at_most", "level": 3, "ends": 6, "source": "opening.toml chips tired"}
+{"state": "camp_level_1", "measures": "store", "of": "camp", "set": "at_least", "level": 150, "ends": null, "source": "opening.toml camp levels"}
+{"state": "flint_1", "measures": "store", "of": "flint", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards strike_fire"}
+{"state": "nails_1", "measures": "store", "of": "nails", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards strike_fire"}
+{"state": "woodcutting_level_2", "measures": "skill", "of": "woodcutting", "set": "at_least", "level": 2, "ends": null, "source": "opening.toml cards make_stool"}
+{"state": "scavenging_level_2", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 2, "ends": null, "source": "opening.toml triggers t_flint"}
+{"state": "scavenging_level_3", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 3, "ends": null, "source": "opening.toml triggers t_flint_2"}
+{"state": "read_by_fire_running", "measures": "running", "of": "read_by_fire", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml triggers t_stool_first"}
+{"state": "camp_level_2", "measures": "store", "of": "camp", "set": "at_least", "level": 360, "ends": null, "source": "opening.toml camp levels"}
