@@ -10,11 +10,11 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import TypedDict
 
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 from draw import kit
 from pieces.dress import FACINGS, cell
-from pieces.ops import flip, trim
+from pieces.ops import flip, light, trim
 from pieces.palette import INKS, RAMPS
 from pieces.recipe import State, States, stack, states
 from pieces.things import Thing, thing
@@ -215,6 +215,20 @@ def asleep(who: Figure, cover: str) -> Image.Image:
     return _bed(who, True, cover, 12 if who.child else 15)
 
 
+def on_side(who: Figure, cover: str) -> Image.Image:
+    """Asleep on one side: the head seen in profile, the knees drawn up under the blanket."""
+    body, out = _flat(who, "left", True), square()
+    long, deep = body.width + 5, 17
+    x, y, up_to = FEET[0] - long // 2, FEET[1] - deep, 11 if who.child else 14
+    out.alpha_composite(_roll(long, deep, ROLL), (x, y))
+    out.alpha_composite(body, (x + 2, y + 2))
+    blanket = [(*s, 255) for s in RAMPS[cover]]
+    out.alpha_composite(_roll(long - up_to + 1, deep - 4, blanket, 7), (x + up_to, y + 4))
+    hip = ImageDraw.Draw(out)
+    hip.chord((x + up_to + 1, y + 2, x + up_to + 13, y + 10), 180, 360, fill=blanket[2], outline=blanket[0])
+    return out
+
+
 def covered(who: Figure, cover: str) -> Image.Image:
     """The blanket right up over the head: only the top of the hair shows."""
     return _bed(who, True, cover, 6)
@@ -238,10 +252,45 @@ LOW = {"standing": 0, "sitting": 7, "crouching": 6, "bending": 3}
 AHEAD = {"standing": 0, "sitting": 0, "crouching": -3, "bending": -2}
 
 
+def _bowed(who: Figure, img: Image.Image, facing: str, down: int) -> Image.Image:
+    """A sitting figure with the head let down that far, and forward or to one side by a pixel."""
+    neck = 11 if who.child else 8
+    head, out = _rows(img, 40, neck), _rows(img, neck, 0)
+    out.alpha_composite(_moved(head, -1 if facing == "left" else 1, down))
+    return out
+
+
+def dozing(who: Figure, facing: str) -> Image.Image:
+    """Asleep sitting up: the eyes shut and the head let fall."""
+    img = sitting(who, facing)
+    return _bowed(who, img if who.child else _shut(img, facing), facing, 2)
+
+
+def _shut(img: Image.Image, facing: str) -> Image.Image:
+    """The upper row of each eye painted as the skin beside it, in a sitting figure."""
+    out, y, px = img.copy(), FEET[1] - 12, img.load()
+    assert px is not None
+    if facing == "back":
+        return out
+    for x in range(FEET[0] - 6, FEET[0] + 7):
+        here, under = kit.rgba(px, x, y), kit.rgba(px, x, y + 1)
+        if here[3] and light(here) < 0.3 and light(under) < 0.3:
+            skin = [p for p in (kit.rgba(px, x + i, y) for i in (1, -1, 2, -2)) if light(p) > 0.7]
+            out.paste(skin[0] if skin else here, (x, y, x + 1, y + 1))
+    return out
+
+
 def doing(who: Figure, how: str, what: str) -> States:
-    """The body in one way of holding itself, with a thing in hand, for the facings it can be seen from."""
+    """The body in one way of holding itself, with a thing in hand, for the facings it can be seen from. "walking" is the
+    walk's twelve frames, the thing held instead of what is otherwise carried."""
+    if how == "walking":
+        return {f"{what}_{f}_{i + 1}": held(who.frame(f, i), thing(what), f, 0 if i == 1 else 1)
+                for f in FACINGS for i in range(3)}
     seen = ("front", "left", "right", "back") if how in ("standing", "sitting") else ("left", "right")
-    return {f"{how}_{what}_{f}": held(BODY[how](who, f), thing(what), f, LOW[how], AHEAD[how] if f in ("left", "right") else 0, how == "sitting")
+    held_thing, body = thing(what), {f: BODY[how](who, f) for f in seen}
+    if how == "sitting" and held_thing.seated:   # worked at on the knees, the head over it
+        held_thing, body = thing(held_thing.seated), {f: _bowed(who, i, f, 1) for f, i in body.items()}
+    return {f"{how}_{what}_{f}": held(body[f], held_thing, f, LOW[how], AHEAD[how] if f in ("left", "right") else 0, how == "sitting")
             for f in seen}
 
 
@@ -253,7 +302,8 @@ def common(who: Figure, cover: str) -> States:
     """What everybody has: the walk, standing with the load put down, sitting, bending to work, and the beds."""
     return walking(who) | {f"{how}_{f}": BODY[how](who, f) for how in ("standing", "sitting") for f in FACINGS} | {
         f"{how}_{f}": BODY[how](who, f) for how in ("crouching", "bending") for f in ("left", "right")} | {
-        "lying": lying(who), "asleep": asleep(who, cover), "covered": covered(who, cover), "propped": propped(who, cover)}
+        "lying": lying(who), "asleep": asleep(who, cover), "covered": covered(who, cover), "propped": propped(who, cover),
+        "asleep_side": on_side(who, cover)} | {f"asleep_sitting_{f}": dozing(who, f) for f in FACINGS}
 
 
 def worn(who: Figure, chain: str, wears: Mapping[str, Mapping[str, State]], own: Mapping[str, str]) -> Figure:
