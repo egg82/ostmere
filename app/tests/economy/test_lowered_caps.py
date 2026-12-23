@@ -17,7 +17,7 @@ from ashfall_app.economy.state import Economy
 from ashfall_app.economy.stores import cap
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
-from tests.economy.small import HOUR, OPEN, Asks, Number, Played, begun, line, rate, small, there, through, went
+from tests.economy.small import HOUR, OPEN, Asks, Number, Played, begun, card, line, rate, small, there, through, went
 from tests.economy.test_full_stores import pile, waiting
 from tests.economy.towns import holding
 
@@ -61,6 +61,13 @@ def test_what_comes_in_goes_to_the_piles_that_want_it() -> None:
     loop = went(begun(holding(stone=30), made), 3)
     assert (there(loop.economy, "stone"), pile(loop.economy, "wall")) == (21, 6)
     assert (there(went(loop, 3).economy, "stone"), pile(loop.economy, "wall")) == (12, 10)
+
+
+def test_a_card_that_takes_something_works_on_for_a_pile() -> None:
+    made = small(lowered("plank"), used(2, "plank"), cards=(line("saw", {"plank": 2}, {"log": 3}), replace(card("wall", {"plank": 10}),
+                                                                                                         needs=waiting("w", 1).needs)))
+    loop = went(begun(holding(plank=30, log=36), made, hands={"saw": 1}), 3)
+    assert (there(loop.economy, "plank"), pile(loop.economy, "wall", "plank"), there(loop.economy, "log")) == (24, 6, 18)
 
 
 def test_a_card_that_takes_something_stands_still_and_its_hands_go_on() -> None:
