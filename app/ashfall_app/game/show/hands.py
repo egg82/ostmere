@@ -6,6 +6,7 @@ from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
 from ...economy.hands.bar import bar_of
+from ...economy.hands.heads import controlling
 from ...economy.hands.line_runs import running
 from ...economy.hands.mixes import retired_in, runs
 from ...economy.hands.people import in_town
@@ -70,13 +71,13 @@ def _seen(d: Desk, entry: Queued, shown: set[CardId]) -> bool:
 
 
 def _on(d: Desk) -> int | None:
-    """A run that has the hands, or else the head: a mix that no tap or rule is over, or a card that hands are on."""
+    """A run that has the hands, or else the entry that controls: a mix that no tap or rule is over, or a card that hands are on."""
     if (now := running(d.at.town.economy)) is not None:
         return now[0]
-    head = next(iter(d.at.town.economy.orders.queue), None)
-    if isinstance(head, QueuedMix):
-        return None if _ruled(d) else 0
-    return 0 if isinstance(head, QueuedTap) and d.at.table.hands.get(head.card) else None
+    head = controlling(d.at.town, d.at.table)
+    if isinstance(head, QueuedMix) and not _ruled(d) or isinstance(head, QueuedTap) and d.at.table.hands.get(head.card):
+        return d.at.town.economy.orders.queue.index(head)
+    return None
 
 
 def _ruled(d: Desk) -> bool:
