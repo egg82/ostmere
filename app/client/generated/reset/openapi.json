@@ -1,0 +1,3795 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ostmere",
+    "version": "0"
+  },
+  "paths": {},
+  "components": {
+    "schemas": {
+      "ActRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "after": {
+            "title": "After",
+            "type": "integer"
+          },
+          "action": {
+            "$ref": "#/components/schemas/Action"
+          }
+        },
+        "required": [
+          "after",
+          "action"
+        ],
+        "title": "ActRequest",
+        "type": "object"
+      },
+      "Action": {
+        "discriminator": {
+          "mapping": {
+            "answer": "#/components/schemas/AnswerQuestion",
+            "change_setting": "#/components/schemas/ChangeSetting",
+            "delete_mix": "#/components/schemas/DeleteMix",
+            "pay_bill": "#/components/schemas/PayBill",
+            "place_person": "#/components/schemas/PlacePerson",
+            "run_mix": "#/components/schemas/RunMix",
+            "save_mix": "#/components/schemas/SaveMix",
+            "scene_shown": "#/components/schemas/SceneShown",
+            "send": "#/components/schemas/Send",
+            "set_order": "#/components/schemas/SetOrder",
+            "set_rules": "#/components/schemas/SetRules",
+            "split_store": "#/components/schemas/SplitStore"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AnswerQuestion"
+          },
+          {
+            "$ref": "#/components/schemas/Send"
+          },
+          {
+            "$ref": "#/components/schemas/ChangeSetting"
+          },
+          {
+            "$ref": "#/components/schemas/SaveMix"
+          },
+          {
+            "$ref": "#/components/schemas/DeleteMix"
+          },
+          {
+            "$ref": "#/components/schemas/RunMix"
+          },
+          {
+            "$ref": "#/components/schemas/SetRules"
+          },
+          {
+            "$ref": "#/components/schemas/PlacePerson"
+          },
+          {
+            "$ref": "#/components/schemas/SetOrder"
+          },
+          {
+            "$ref": "#/components/schemas/SplitStore"
+          },
+          {
+            "$ref": "#/components/schemas/PayBill"
+          },
+          {
+            "$ref": "#/components/schemas/SceneShown"
+          }
+        ]
+      },
+      "Amount": {
+        "additionalProperties": false,
+        "properties": {
+          "store": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "units": {
+            "$ref": "#/components/schemas/Units",
+            "description": "Below 0 only for what a scene took out."
+          }
+        },
+        "required": [
+          "store",
+          "name",
+          "units"
+        ],
+        "title": "Amount",
+        "type": "object"
+      },
+      "Answer": {
+        "additionalProperties": false,
+        "description": "One that can't be picked and has no reason to show isn't sent at all.",
+        "properties": {
+          "answer": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "button": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/Section"
+            },
+            "title": "Sections",
+            "type": "array"
+          },
+          "cost": {
+            "items": {
+              "$ref": "#/components/schemas/Price"
+            },
+            "title": "Cost",
+            "type": "array"
+          },
+          "cost_work": {
+            "$ref": "#/components/schemas/HandSeconds"
+          },
+          "blocked": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Block"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: it can be picked."
+          },
+          "stands": {
+            "description": "How things stand now, for a question that can be changed.",
+            "title": "Stands",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "answer",
+          "button",
+          "sections",
+          "cost",
+          "cost_work",
+          "blocked",
+          "stands"
+        ],
+        "title": "Answer",
+        "type": "object"
+      },
+      "AnswerQuestion": {
+        "additionalProperties": false,
+        "description": "A first answer, or a change to one.",
+        "properties": {
+          "kind": {
+            "const": "answer",
+            "title": "Kind",
+            "type": "string"
+          },
+          "question": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "answer": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "kind",
+          "question",
+          "answer"
+        ],
+        "title": "AnswerQuestion",
+        "type": "object"
+      },
+      "At": {
+        "description": "A moment, in seconds since the save began.",
+        "type": "integer"
+      },
+      "Bill": {
+        "additionalProperties": false,
+        "properties": {
+          "line": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "costs": {
+            "items": {
+              "$ref": "#/components/schemas/Amount"
+            },
+            "title": "Costs",
+            "type": "array"
+          },
+          "work": {
+            "$ref": "#/components/schemas/HandSeconds"
+          },
+          "unpaid": {
+            "description": "It can be paid on any day.",
+            "title": "Unpaid",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "line",
+          "name",
+          "costs",
+          "work",
+          "unpaid"
+        ],
+        "title": "Bill",
+        "type": "object"
+      },
+      "BillCard": {
+        "additionalProperties": false,
+        "properties": {
+          "due_at": {
+            "$ref": "#/components/schemas/At"
+          },
+          "rows": {
+            "description": "In the player's order.",
+            "items": {
+              "$ref": "#/components/schemas/Bill"
+            },
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "due_at",
+          "rows"
+        ],
+        "title": "BillCard",
+        "type": "object"
+      },
+      "Block": {
+        "additionalProperties": false,
+        "description": "Why something can't be done now. At least one of the two is given.",
+        "properties": {
+          "reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The written reason."
+          },
+          "short": {
+            "description": "What is missing, and how much of it.",
+            "items": {
+              "$ref": "#/components/schemas/Amount"
+            },
+            "title": "Short",
+            "type": "array"
+          }
+        },
+        "required": [
+          "reason",
+          "short"
+        ],
+        "title": "Block",
+        "type": "object"
+      },
+      "BookPage": {
+        "additionalProperties": false,
+        "properties": {
+          "page": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "title": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "new": {
+            "title": "New",
+            "type": "boolean"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "person": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whose page it is."
+          },
+          "sketch": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: the page is finished without one."
+          },
+          "gone": {
+            "description": "Sentences saying what has gone from the page.",
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Gone",
+            "type": "array"
+          }
+        },
+        "required": [
+          "page",
+          "title",
+          "new",
+          "lines",
+          "person",
+          "sketch",
+          "gone"
+        ],
+        "title": "BookPage",
+        "type": "object"
+      },
+      "BookPart": {
+        "enum": [
+          "journal",
+          "people",
+          "happened",
+          "waiting",
+          "long_work"
+        ],
+        "title": "BookPart",
+        "type": "string"
+      },
+      "Candidate": {
+        "additionalProperties": false,
+        "description": "Somebody who isn't in the party.",
+        "properties": {
+          "person": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "kept": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why they can't go. Null: they can."
+          },
+          "odds": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Odds"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "With them along. Null: they can't go, or the card has no odds."
+          }
+        },
+        "required": [
+          "person",
+          "name",
+          "kept",
+          "odds"
+        ],
+        "title": "Candidate",
+        "type": "object"
+      },
+      "Card": {
+        "additionalProperties": false,
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "paragraphs": {
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Paragraphs",
+            "type": "array"
+          },
+          "at_place": {
+            "$ref": "#/components/schemas/Thing"
+          },
+          "group": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CardGroup"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: it is on its place's page alone."
+          },
+          "changes": {
+            "description": "What is new on it since the player last looked.",
+            "items": {
+              "$ref": "#/components/schemas/CardChange"
+            },
+            "title": "Changes",
+            "type": "array"
+          },
+          "matters": {
+            "$ref": "#/components/schemas/Matters",
+            "description": "The one number that a closed card shows."
+          },
+          "stage": {
+            "description": "The one under way or next, from 1.",
+            "title": "Stage",
+            "type": "integer"
+          },
+          "stages": {
+            "description": "Empty for a card that goes on for as long as it has a share.",
+            "items": {
+              "$ref": "#/components/schemas/Stage"
+            },
+            "title": "Stages",
+            "type": "array"
+          },
+          "price": {
+            "items": {
+              "$ref": "#/components/schemas/Price"
+            },
+            "title": "Price",
+            "type": "array"
+          },
+          "price_if_tapped": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Amount"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the next tap would change the price to. Null: it wouldn't.",
+            "title": "Price If Tapped"
+          },
+          "ready_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "back_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "out": {
+            "description": "The people out on it.",
+            "items": {
+              "$ref": "#/components/schemas/Thing"
+            },
+            "title": "Out",
+            "type": "array"
+          },
+          "least": {
+            "title": "Least",
+            "type": "integer"
+          },
+          "most": {
+            "description": "People it takes. Both 0: nobody is picked for it.",
+            "title": "Most",
+            "type": "integer"
+          },
+          "if_empty": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Party"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who goes if the player sends nobody. Null: nobody does."
+          },
+          "settings": {
+            "items": {
+              "$ref": "#/components/schemas/Setting"
+            },
+            "title": "Settings",
+            "type": "array"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "title": "Links",
+            "type": "array"
+          }
+        },
+        "required": [
+          "card",
+          "name",
+          "paragraphs",
+          "at_place",
+          "group",
+          "changes",
+          "matters",
+          "stage",
+          "stages",
+          "price",
+          "price_if_tapped",
+          "ready_at",
+          "back_at",
+          "out",
+          "least",
+          "most",
+          "if_empty",
+          "settings",
+          "count",
+          "links"
+        ],
+        "title": "Card",
+        "type": "object"
+      },
+      "CardChange": {
+        "enum": [
+          "first_shown",
+          "new_stage",
+          "need_met",
+          "price"
+        ],
+        "title": "CardChange",
+        "type": "string"
+      },
+      "CardGroup": {
+        "description": "The work page's three (SC22).",
+        "enum": [
+          "changed",
+          "under_way",
+          "could_start"
+        ],
+        "title": "CardGroup",
+        "type": "string"
+      },
+      "CardPart": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "card",
+            "title": "Kind",
+            "type": "string"
+          },
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "share": {
+            "$ref": "#/components/schemas/Share"
+          }
+        },
+        "required": [
+          "kind",
+          "card",
+          "share"
+        ],
+        "title": "CardPart",
+        "type": "object"
+      },
+      "CatchingUp": {
+        "additionalProperties": false,
+        "description": "The game is still working through the time away. The town is drawn as it was, with no number in it, and nothing was applied.\nAsk again at once.",
+        "properties": {
+          "kind": {
+            "const": "catching_up",
+            "title": "Kind",
+            "type": "string"
+          },
+          "town": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "picture": {
+            "$ref": "#/components/schemas/Picture"
+          },
+          "reached_at": {
+            "$ref": "#/components/schemas/At"
+          },
+          "until_at": {
+            "$ref": "#/components/schemas/At"
+          }
+        },
+        "required": [
+          "kind",
+          "town",
+          "picture",
+          "reached_at",
+          "until_at"
+        ],
+        "title": "CatchingUp",
+        "type": "object"
+      },
+      "Chance": {
+        "additionalProperties": false,
+        "properties": {
+          "outcome": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "percent": {
+            "description": "Never 0 for a chance above nothing and never 100 for one short of certain.",
+            "title": "Percent",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "outcome",
+          "name",
+          "percent"
+        ],
+        "title": "Chance",
+        "type": "object"
+      },
+      "ChangeSetting": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "change_setting",
+            "title": "Kind",
+            "type": "string"
+          },
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "setting": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "option": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "kind",
+          "card",
+          "setting",
+          "option"
+        ],
+        "title": "ChangeSetting",
+        "type": "object"
+      },
+      "Changeable": {
+        "additionalProperties": false,
+        "description": "An answer that can still be changed. It is on the page of the person or place it is about, never with the open questions.",
+        "properties": {
+          "question": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "place": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "person": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "On this person's page. Null: on the place's."
+          },
+          "paragraphs": {
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Paragraphs",
+            "type": "array"
+          },
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/Answer"
+            },
+            "title": "Answers",
+            "type": "array"
+          },
+          "told": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "until": {
+            "$ref": "#/components/schemas/Words",
+            "description": "What ends the chance."
+          }
+        },
+        "required": [
+          "question",
+          "place",
+          "person",
+          "paragraphs",
+          "answers",
+          "told",
+          "until"
+        ],
+        "title": "Changeable",
+        "type": "object"
+      },
+      "Chapter": {
+        "additionalProperties": false,
+        "description": "One part of the Book.",
+        "properties": {
+          "part": {
+            "$ref": "#/components/schemas/BookPart"
+          },
+          "title": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "new_pages": {
+            "title": "New Pages",
+            "type": "integer"
+          },
+          "pages": {
+            "description": "Oldest first. Empty for `waiting`, whose rows are the open questions.",
+            "items": {
+              "$ref": "#/components/schemas/BookPage"
+            },
+            "title": "Pages",
+            "type": "array"
+          }
+        },
+        "required": [
+          "part",
+          "title",
+          "new_pages",
+          "pages"
+        ],
+        "title": "Chapter",
+        "type": "object"
+      },
+      "Claim": {
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "share": {
+            "$ref": "#/components/schemas/Share"
+          },
+          "fails": {
+            "title": "Fails",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "source",
+          "name",
+          "share",
+          "fails"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "Day": {
+        "additionalProperties": false,
+        "description": "One person's or crew's row.",
+        "properties": {
+          "owner": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "is_crew": {
+            "title": "Is Crew",
+            "type": "boolean"
+          },
+          "active": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The mix the player chose."
+          },
+          "running": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The mix that runs now, which a rule may have put over it."
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/Rule"
+            },
+            "title": "Rules",
+            "type": "array"
+          },
+          "full": {
+            "items": {
+              "$ref": "#/components/schemas/Waste"
+            },
+            "title": "Full",
+            "type": "array"
+          }
+        },
+        "required": [
+          "owner",
+          "name",
+          "is_crew",
+          "active",
+          "running",
+          "rules",
+          "full"
+        ],
+        "title": "Day",
+        "type": "object"
+      },
+      "DayBar": {
+        "additionalProperties": false,
+        "description": "Every claim on the player's day, in the order they are filled. Together they can be over the whole.",
+        "properties": {
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/Claim"
+            },
+            "title": "Claims",
+            "type": "array"
+          },
+          "hands": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Hands"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null until the game shows it."
+          }
+        },
+        "required": [
+          "claims",
+          "hands"
+        ],
+        "title": "DayBar",
+        "type": "object"
+      },
+      "DeleteMix": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "delete_mix",
+            "title": "Kind",
+            "type": "string"
+          },
+          "mix": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "kind",
+          "mix"
+        ],
+        "title": "DeleteMix",
+        "type": "object"
+      },
+      "End": {
+        "additionalProperties": false,
+        "description": "The close's own screen.",
+        "properties": {
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "button": {
+            "$ref": "#/components/schemas/Words"
+          }
+        },
+        "required": [
+          "lines",
+          "button"
+        ],
+        "title": "End",
+        "type": "object"
+      },
+      "Ended": {
+        "additionalProperties": false,
+        "description": "A job that has just ended.",
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Thing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null for a job with one way to end."
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "hurts": {
+            "items": {
+              "$ref": "#/components/schemas/Hurt"
+            },
+            "title": "Hurts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "card",
+          "name",
+          "result",
+          "lines",
+          "hurts"
+        ],
+        "title": "Ended",
+        "type": "object"
+      },
+      "Figure": {
+        "additionalProperties": false,
+        "properties": {
+          "person": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "sprite": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "pose": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "person",
+          "name",
+          "sprite",
+          "pose",
+          "x",
+          "y"
+        ],
+        "title": "Figure",
+        "type": "object"
+      },
+      "Focus": {
+        "additionalProperties": false,
+        "properties": {
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ],
+        "title": "Focus",
+        "type": "object"
+      },
+      "Goal": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "title": "Links",
+            "type": "array"
+          }
+        },
+        "required": [
+          "text",
+          "links"
+        ],
+        "title": "Goal",
+        "type": "object"
+      },
+      "Guard": {
+        "additionalProperties": false,
+        "properties": {
+          "guard": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "on": {
+            "title": "On",
+            "type": "boolean"
+          },
+          "costs": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Amount"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null once the page leaves costs out.",
+            "title": "Costs"
+          }
+        },
+        "required": [
+          "guard",
+          "name",
+          "on",
+          "costs"
+        ],
+        "title": "Guard",
+        "type": "object"
+      },
+      "HandSeconds": {
+        "description": "Work, in seconds of one person's time.",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "Hands": {
+        "additionalProperties": false,
+        "properties": {
+          "free": {
+            "title": "Free",
+            "type": "integer"
+          },
+          "jobs": {
+            "description": "Jobs that need somebody.",
+            "title": "Jobs",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "free",
+          "jobs"
+        ],
+        "title": "Hands",
+        "type": "object"
+      },
+      "Hurt": {
+        "additionalProperties": false,
+        "properties": {
+          "person": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "bed_until": {
+            "$ref": "#/components/schemas/At"
+          },
+          "work_until": {
+            "$ref": "#/components/schemas/At",
+            "description": "When they can work a full day again."
+          }
+        },
+        "required": [
+          "person",
+          "name",
+          "bed_until",
+          "work_until"
+        ],
+        "title": "Hurt",
+        "type": "object"
+      },
+      "Id": {
+        "description": "An id of something on screen. Never shown to the player.",
+        "maxLength": 120,
+        "minLength": 1,
+        "type": "string"
+      },
+      "Kept": {
+        "additionalProperties": false,
+        "description": "Somebody who can't go, and why.",
+        "properties": {
+          "person": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "because": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "person",
+          "name",
+          "because"
+        ],
+        "title": "Kept",
+        "type": "object"
+      },
+      "Landing": {
+        "additionalProperties": false,
+        "description": "When an open goal's next stage lands if nothing is changed.",
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "lands_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: not within what was looked at, which is never a guess."
+          },
+          "short_of": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Thing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The store that limits it. Its `made_by` says what makes it."
+          }
+        },
+        "required": [
+          "card",
+          "name",
+          "lands_at",
+          "short_of"
+        ],
+        "title": "Landing",
+        "type": "object"
+      },
+      "Light": {
+        "enum": [
+          "night",
+          "morning",
+          "day",
+          "dusk"
+        ],
+        "title": "Light",
+        "type": "string"
+      },
+      "Line": {
+        "additionalProperties": false,
+        "description": "One line. A tap shows the next; nothing goes by itself.",
+        "properties": {
+          "line": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "text": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "voice": {
+            "$ref": "#/components/schemas/Voice"
+          },
+          "person": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The speaker, for `person` alone."
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the speaker is called as this is said. It can change within a scene."
+          },
+          "face": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "struck": {
+            "description": "Drawn struck through, and a screen reader is told so.",
+            "title": "Struck",
+            "type": "boolean"
+          },
+          "tap": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TapOn"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: any tap goes on. \"Show the rest\" stops here otherwise."
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "title": "Links",
+            "type": "array"
+          }
+        },
+        "required": [
+          "line",
+          "text",
+          "voice",
+          "person",
+          "name",
+          "face",
+          "struck",
+          "tap",
+          "links"
+        ],
+        "title": "Line",
+        "type": "object"
+      },
+      "Link": {
+        "additionalProperties": false,
+        "description": "A page that something on screen names.",
+        "properties": {
+          "to": {
+            "$ref": "#/components/schemas/LinkTo"
+          },
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "words": {
+            "$ref": "#/components/schemas/Words",
+            "description": "The part of the text that is tapped, as it stands there."
+          }
+        },
+        "required": [
+          "to",
+          "id",
+          "words"
+        ],
+        "title": "Link",
+        "type": "object"
+      },
+      "LinkTo": {
+        "enum": [
+          "card",
+          "question",
+          "place",
+          "person",
+          "store",
+          "road",
+          "book_page",
+          "screen"
+        ],
+        "title": "LinkTo",
+        "type": "string"
+      },
+      "LookRequest": {
+        "additionalProperties": false,
+        "description": "What the player has now opened or dismissed, so that its mark clears. It isn't an action: it carries no count, changes nothing\nin the game, and sending it twice is the same as once.",
+        "properties": {
+          "card_ids": {
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 200,
+            "title": "Card Ids",
+            "type": "array"
+          },
+          "question_ids": {
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 200,
+            "title": "Question Ids",
+            "type": "array"
+          },
+          "page_ids": {
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 200,
+            "title": "Page Ids",
+            "type": "array"
+          },
+          "note_ids": {
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 200,
+            "title": "Note Ids",
+            "type": "array"
+          },
+          "other_ids": {
+            "description": "Screens, places, map sheets and stores.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 200,
+            "title": "Other Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "card_ids",
+          "question_ids",
+          "page_ids",
+          "note_ids",
+          "other_ids"
+        ],
+        "title": "LookRequest",
+        "type": "object"
+      },
+      "MapMark": {
+        "additionalProperties": false,
+        "properties": {
+          "place": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "place",
+          "name",
+          "x",
+          "y"
+        ],
+        "title": "MapMark",
+        "type": "object"
+      },
+      "MapSheet": {
+        "additionalProperties": false,
+        "properties": {
+          "sheet": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "title": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "new": {
+            "title": "New",
+            "type": "boolean"
+          },
+          "picture": {
+            "$ref": "#/components/schemas/Picture"
+          },
+          "marks": {
+            "items": {
+              "$ref": "#/components/schemas/MapMark"
+            },
+            "title": "Marks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "sheet",
+          "title",
+          "new",
+          "picture",
+          "marks"
+        ],
+        "title": "MapSheet",
+        "type": "object"
+      },
+      "Matters": {
+        "description": "Which one number a closed card shows (SC23).",
+        "enum": [
+          "time_left",
+          "short",
+          "price",
+          "count",
+          "nothing"
+        ],
+        "title": "Matters",
+        "type": "string"
+      },
+      "Mix": {
+        "additionalProperties": false,
+        "description": "The shares add up to 10000 at most; the rest is idle.",
+        "properties": {
+          "mix": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/Part"
+            },
+            "title": "Parts",
+            "type": "array"
+          },
+          "retired": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Thing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A card in it that is gone: the mix is greyed and names it."
+          }
+        },
+        "required": [
+          "mix",
+          "name",
+          "parts",
+          "retired"
+        ],
+        "title": "Mix",
+        "type": "object"
+      },
+      "MixPart": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "mix",
+            "title": "Kind",
+            "type": "string"
+          },
+          "mix": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "share": {
+            "$ref": "#/components/schemas/Share"
+          }
+        },
+        "required": [
+          "kind",
+          "mix",
+          "share"
+        ],
+        "title": "MixPart",
+        "type": "object"
+      },
+      "Motion": {
+        "additionalProperties": false,
+        "description": "An amount that moves: value + rate * (now - since), held at `limit` once there. The page samples it against the clock.",
+        "properties": {
+          "since": {
+            "$ref": "#/components/schemas/At"
+          },
+          "value": {
+            "$ref": "#/components/schemas/Units"
+          },
+          "rate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Units"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: nothing stops it."
+          }
+        },
+        "required": [
+          "since",
+          "value",
+          "rate",
+          "limit"
+        ],
+        "title": "Motion",
+        "type": "object"
+      },
+      "NeedBar": {
+        "additionalProperties": false,
+        "description": "What one place has of what it needs.",
+        "properties": {
+          "row": {
+            "title": "Row",
+            "type": "integer"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "place": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "needs_units": {
+            "title": "Needs Units",
+            "type": "integer"
+          },
+          "arrived_units": {
+            "title": "Arrived Units",
+            "type": "integer"
+          },
+          "on_road_units": {
+            "title": "On Road Units",
+            "type": "integer"
+          },
+          "short_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: it doesn't go short. The lowest goes first."
+          }
+        },
+        "required": [
+          "row",
+          "name",
+          "place",
+          "needs_units",
+          "arrived_units",
+          "on_road_units",
+          "short_at"
+        ],
+        "title": "NeedBar",
+        "type": "object"
+      },
+      "Note": {
+        "additionalProperties": false,
+        "description": "Stays until it is dismissed (LookRequest).",
+        "properties": {
+          "line": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "text": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "beside": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Link"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What it is about, if that is on screen."
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "title": "Links",
+            "type": "array"
+          }
+        },
+        "required": [
+          "line",
+          "text",
+          "beside",
+          "links"
+        ],
+        "title": "Note",
+        "type": "object"
+      },
+      "Odds": {
+        "additionalProperties": false,
+        "properties": {
+          "known": {
+            "description": "False: the card says that nobody knows, and `chances` is empty.",
+            "title": "Known",
+            "type": "boolean"
+          },
+          "chances": {
+            "items": {
+              "$ref": "#/components/schemas/Chance"
+            },
+            "title": "Chances",
+            "type": "array"
+          }
+        },
+        "required": [
+          "known",
+          "chances"
+        ],
+        "title": "Odds",
+        "type": "object"
+      },
+      "Option": {
+        "additionalProperties": false,
+        "properties": {
+          "option": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "effect": {
+            "$ref": "#/components/schemas/Words",
+            "description": "What choosing it changes."
+          }
+        },
+        "required": [
+          "option",
+          "name",
+          "effect"
+        ],
+        "title": "Option",
+        "type": "object"
+      },
+      "OrderList": {
+        "enum": [
+          "chain",
+          "carts",
+          "bill",
+          "parties"
+        ],
+        "title": "OrderList",
+        "type": "string"
+      },
+      "OrderRows": {
+        "additionalProperties": false,
+        "description": "One list for set_order, in its order now.",
+        "properties": {
+          "which": {
+            "$ref": "#/components/schemas/OrderList"
+          },
+          "things": {
+            "items": {
+              "$ref": "#/components/schemas/Thing"
+            },
+            "title": "Things",
+            "type": "array"
+          }
+        },
+        "required": [
+          "which",
+          "things"
+        ],
+        "title": "OrderRows",
+        "type": "object"
+      },
+      "Part": {
+        "discriminator": {
+          "mapping": {
+            "card": "#/components/schemas/CardPart",
+            "mix": "#/components/schemas/MixPart"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CardPart"
+          },
+          {
+            "$ref": "#/components/schemas/MixPart"
+          }
+        ]
+      },
+      "Party": {
+        "additionalProperties": false,
+        "description": "One party on one card, before anybody is sent.",
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "going": {
+            "items": {
+              "$ref": "#/components/schemas/Thing"
+            },
+            "title": "Going",
+            "type": "array"
+          },
+          "odds": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Odds"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "others": {
+            "items": {
+              "$ref": "#/components/schemas/Candidate"
+            },
+            "title": "Others",
+            "type": "array"
+          },
+          "blocked": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Block"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why this party can't be sent. Null: it can."
+          },
+          "cannot_go": {
+            "description": "Which of them can't go.",
+            "items": {
+              "$ref": "#/components/schemas/Kept"
+            },
+            "title": "Cannot Go",
+            "type": "array"
+          },
+          "trip": {
+            "$ref": "#/components/schemas/Seconds",
+            "description": "From leaving to back."
+          },
+          "cold": {
+            "description": "The walkers that the night is too much for.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Cold",
+            "type": "array"
+          },
+          "coats": {
+            "description": "Who gets the coats there are.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Coats",
+            "type": "array"
+          },
+          "food_units": {
+            "description": "Engine units of meals.",
+            "title": "Food Units",
+            "type": "integer"
+          },
+          "fuel": {
+            "items": {
+              "$ref": "#/components/schemas/Amount"
+            },
+            "title": "Fuel",
+            "type": "array"
+          }
+        },
+        "required": [
+          "card",
+          "going",
+          "odds",
+          "others",
+          "blocked",
+          "cannot_go",
+          "trip",
+          "cold",
+          "coats",
+          "food_units",
+          "fuel"
+        ],
+        "title": "Party",
+        "type": "object"
+      },
+      "PartyChoice": {
+        "additionalProperties": false,
+        "properties": {
+          "choice": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "only_card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Thing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: every job with one place."
+          }
+        },
+        "required": [
+          "choice",
+          "only_card"
+        ],
+        "title": "PartyChoice",
+        "type": "object"
+      },
+      "PartyPick": {
+        "additionalProperties": false,
+        "properties": {
+          "choice": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "choice",
+          "card"
+        ],
+        "title": "PartyPick",
+        "type": "object"
+      },
+      "PartyReply": {
+        "discriminator": {
+          "mapping": {
+            "catching_up": "#/components/schemas/CatchingUp",
+            "party": "#/components/schemas/PartyShown",
+            "refused": "#/components/schemas/Refused"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/PartyShown"
+          },
+          {
+            "$ref": "#/components/schemas/Refused"
+          },
+          {
+            "$ref": "#/components/schemas/CatchingUp"
+          }
+        ]
+      },
+      "PartyRequest": {
+        "additionalProperties": false,
+        "description": "What the card would say of this party. Nothing is sent and nothing changes.",
+        "properties": {
+          "after": {
+            "title": "After",
+            "type": "integer"
+          },
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "person_ids": {
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 64,
+            "title": "Person Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "after",
+          "card",
+          "person_ids"
+        ],
+        "title": "PartyRequest",
+        "type": "object"
+      },
+      "PartyShown": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "party",
+            "title": "Kind",
+            "type": "string"
+          },
+          "party": {
+            "$ref": "#/components/schemas/Party"
+          }
+        },
+        "required": [
+          "kind",
+          "party"
+        ],
+        "title": "PartyShown",
+        "type": "object"
+      },
+      "PayBill": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "pay_bill",
+            "title": "Kind",
+            "type": "string"
+          },
+          "line": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "kind",
+          "line"
+        ],
+        "title": "PayBill",
+        "type": "object"
+      },
+      "Person": {
+        "additionalProperties": false,
+        "description": "Somebody the player has met.",
+        "properties": {
+          "person": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "face": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "in_crew": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Thing"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "at_place": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Thing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: away from every place with a page."
+          },
+          "doing": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "kept": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why they can't be sent. Null: they can."
+          }
+        },
+        "required": [
+          "person",
+          "name",
+          "face",
+          "in_crew",
+          "at_place",
+          "doing",
+          "kept"
+        ],
+        "title": "Person",
+        "type": "object"
+      },
+      "Picture": {
+        "additionalProperties": false,
+        "properties": {
+          "drawing": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "shows": {
+            "$ref": "#/components/schemas/Words",
+            "description": "For a screen reader."
+          },
+          "width": {
+            "title": "Width",
+            "type": "integer"
+          },
+          "height": {
+            "title": "Height",
+            "type": "integer"
+          },
+          "light": {
+            "$ref": "#/components/schemas/Light"
+          },
+          "pieces": {
+            "items": {
+              "$ref": "#/components/schemas/Piece"
+            },
+            "title": "Pieces",
+            "type": "array"
+          },
+          "figures": {
+            "items": {
+              "$ref": "#/components/schemas/Figure"
+            },
+            "title": "Figures",
+            "type": "array"
+          },
+          "focus": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Focus"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where something is happening, for a screen that can't show it all. Null: nowhere in particular."
+          }
+        },
+        "required": [
+          "drawing",
+          "shows",
+          "width",
+          "height",
+          "light",
+          "pieces",
+          "figures",
+          "focus"
+        ],
+        "title": "Picture",
+        "type": "object"
+      },
+      "Piece": {
+        "additionalProperties": false,
+        "description": "One drawing, the right one for this light and stage.",
+        "properties": {
+          "piece": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "description": "Its foot. A piece further down is drawn over one further up.",
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "piece",
+          "x",
+          "y"
+        ],
+        "title": "Piece",
+        "type": "object"
+      },
+      "Place": {
+        "additionalProperties": false,
+        "description": "A place with a page. Its cards, stores, people and changeable answers are the view's that name it.",
+        "properties": {
+          "place": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "new": {
+            "title": "New",
+            "type": "boolean"
+          },
+          "picture": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Picture"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reached": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The line that reaches it. Null: none does."
+          },
+          "counts": {
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Counts",
+            "type": "array"
+          },
+          "became": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "One line once it is finished: it is folded to this, and its page stays."
+          }
+        },
+        "required": [
+          "place",
+          "name",
+          "new",
+          "picture",
+          "reached",
+          "counts",
+          "became"
+        ],
+        "title": "Place",
+        "type": "object"
+      },
+      "PlacePerson": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "place_person",
+            "title": "Kind",
+            "type": "string"
+          },
+          "person": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "crew": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "kind",
+          "person",
+          "crew"
+        ],
+        "title": "PlacePerson",
+        "type": "object"
+      },
+      "Plays": {
+        "enum": [
+          "once",
+          "bed",
+          "music",
+          "silence"
+        ],
+        "title": "Plays",
+        "type": "string"
+      },
+      "Preview": {
+        "additionalProperties": false,
+        "description": "How things would stand. The stores are those in the view, in the same order.",
+        "properties": {
+          "kind": {
+            "const": "preview",
+            "title": "Kind",
+            "type": "string"
+          },
+          "until_at": {
+            "$ref": "#/components/schemas/At",
+            "description": "How far ahead it looked."
+          },
+          "stores_after": {
+            "items": {
+              "$ref": "#/components/schemas/StoreAfter"
+            },
+            "title": "Stores After",
+            "type": "array"
+          },
+          "landings": {
+            "items": {
+              "$ref": "#/components/schemas/Landing"
+            },
+            "title": "Landings",
+            "type": "array"
+          },
+          "bar": {
+            "$ref": "#/components/schemas/DayBar"
+          }
+        },
+        "required": [
+          "kind",
+          "until_at",
+          "stores_after",
+          "landings",
+          "bar"
+        ],
+        "title": "Preview",
+        "type": "object"
+      },
+      "PreviewReply": {
+        "discriminator": {
+          "mapping": {
+            "catching_up": "#/components/schemas/CatchingUp",
+            "preview": "#/components/schemas/Preview",
+            "refused": "#/components/schemas/Refused"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Preview"
+          },
+          {
+            "$ref": "#/components/schemas/Refused"
+          },
+          {
+            "$ref": "#/components/schemas/CatchingUp"
+          }
+        ]
+      },
+      "PreviewRequest": {
+        "additionalProperties": false,
+        "description": "What these actions would do, tried on a copy. For the mix editor, before anything is saved.",
+        "properties": {
+          "after": {
+            "title": "After",
+            "type": "integer"
+          },
+          "trying": {
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Trying",
+            "type": "array"
+          }
+        },
+        "required": [
+          "after",
+          "trying"
+        ],
+        "title": "PreviewRequest",
+        "type": "object"
+      },
+      "Price": {
+        "additionalProperties": false,
+        "description": "One line of a price: what it takes and what there is towards it.",
+        "properties": {
+          "store": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "need_units": {
+            "$ref": "#/components/schemas/Units"
+          },
+          "have_units": {
+            "$ref": "#/components/schemas/Units"
+          }
+        },
+        "required": [
+          "store",
+          "name",
+          "need_units",
+          "have_units"
+        ],
+        "title": "Price",
+        "type": "object"
+      },
+      "Question": {
+        "additionalProperties": false,
+        "description": "Nothing is paid until the player confirms an answer.",
+        "properties": {
+          "question": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "asks": {
+            "description": "The people who ask.",
+            "items": {
+              "$ref": "#/components/schemas/Thing"
+            },
+            "title": "Asks",
+            "type": "array"
+          },
+          "place": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "paragraphs": {
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Paragraphs",
+            "type": "array"
+          },
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/Answer"
+            },
+            "title": "Answers",
+            "type": "array"
+          },
+          "told": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "asked_at": {
+            "$ref": "#/components/schemas/At"
+          },
+          "new": {
+            "title": "New",
+            "type": "boolean"
+          },
+          "again": {
+            "description": "It was answered once and is asked again.",
+            "title": "Again",
+            "type": "boolean"
+          },
+          "holds": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What waits on it. Null: it can be left, and the page says in its own words that going past it settles it."
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "title": "Links",
+            "type": "array"
+          }
+        },
+        "required": [
+          "question",
+          "asks",
+          "place",
+          "paragraphs",
+          "answers",
+          "told",
+          "asked_at",
+          "new",
+          "again",
+          "holds",
+          "links"
+        ],
+        "title": "Question",
+        "type": "object"
+      },
+      "Rate": {
+        "description": "Engine units a second. Times 3600 and divided by 3600000, it is items an hour.",
+        "type": "integer"
+      },
+      "Refused": {
+        "additionalProperties": false,
+        "description": "Nothing of the request was applied.",
+        "properties": {
+          "kind": {
+            "const": "refused",
+            "title": "Kind",
+            "type": "string"
+          },
+          "why": {
+            "$ref": "#/components/schemas/Why"
+          },
+          "blocked": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Block"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The written reason or what is short, for `greyed` and `short`."
+          },
+          "cannot_go": {
+            "description": "For `left_out` and `busy`.",
+            "items": {
+              "$ref": "#/components/schemas/Kept"
+            },
+            "title": "Cannot Go",
+            "type": "array"
+          },
+          "view": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/View"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The save as it is now, for `stale`: draw it. Null for every other reason."
+          }
+        },
+        "required": [
+          "kind",
+          "why",
+          "blocked",
+          "cannot_go",
+          "view"
+        ],
+        "title": "Refused",
+        "type": "object"
+      },
+      "Reply": {
+        "discriminator": {
+          "mapping": {
+            "catching_up": "#/components/schemas/CatchingUp",
+            "refused": "#/components/schemas/Refused",
+            "view": "#/components/schemas/Shown"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Shown"
+          },
+          {
+            "$ref": "#/components/schemas/Refused"
+          },
+          {
+            "$ref": "#/components/schemas/CatchingUp"
+          }
+        ]
+      },
+      "Road": {
+        "additionalProperties": false,
+        "description": "Where the next raid on a road would go.",
+        "properties": {
+          "road": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "raids": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Thing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The place. Null: nowhere."
+          },
+          "loses": {
+            "items": {
+              "$ref": "#/components/schemas/Amount"
+            },
+            "title": "Loses",
+            "type": "array"
+          },
+          "guards": {
+            "items": {
+              "$ref": "#/components/schemas/Guard"
+            },
+            "title": "Guards",
+            "type": "array"
+          }
+        },
+        "required": [
+          "road",
+          "name",
+          "raids",
+          "loses",
+          "guards"
+        ],
+        "title": "Road",
+        "type": "object"
+      },
+      "Rule": {
+        "additionalProperties": false,
+        "description": "While `when` holds and no `unless` does, `mix` runs. The first rule that is on wins.",
+        "properties": {
+          "when": {
+            "$ref": "#/components/schemas/Test"
+          },
+          "unless": {
+            "items": {
+              "$ref": "#/components/schemas/Test"
+            },
+            "title": "Unless",
+            "type": "array"
+          },
+          "mix": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "when",
+          "unless",
+          "mix"
+        ],
+        "title": "Rule",
+        "type": "object"
+      },
+      "RunMix": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "run_mix",
+            "title": "Kind",
+            "type": "string"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "mix": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "kind",
+          "owner",
+          "mix"
+        ],
+        "title": "RunMix",
+        "type": "object"
+      },
+      "SaveMix": {
+        "additionalProperties": false,
+        "description": "A new mix or a new form of one. `mix` is the page's own id for a new one.",
+        "properties": {
+          "kind": {
+            "const": "save_mix",
+            "title": "Kind",
+            "type": "string"
+          },
+          "mix": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/Part"
+            },
+            "maxItems": 200,
+            "title": "Parts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "mix",
+          "parts"
+        ],
+        "title": "SaveMix",
+        "type": "object"
+      },
+      "Scene": {
+        "additionalProperties": false,
+        "description": "The scene being played, whole. Report it with scene_shown once its last line has shown; the next one, if there is one,\ncomes in that answer.",
+        "properties": {
+          "scene_id": {
+            "$ref": "#/components/schemas/SceneId"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "picture": {
+            "$ref": "#/components/schemas/Picture"
+          },
+          "moved": {
+            "description": "What it put in the stores or took out, shown at its end.",
+            "items": {
+              "$ref": "#/components/schemas/Amount"
+            },
+            "title": "Moved",
+            "type": "array"
+          }
+        },
+        "required": [
+          "scene_id",
+          "lines",
+          "picture",
+          "moved"
+        ],
+        "title": "Scene",
+        "type": "object"
+      },
+      "SceneId": {
+        "description": "The id of the scene being played. Never shown to the player.",
+        "maxLength": 120,
+        "minLength": 1,
+        "type": "string"
+      },
+      "SceneShown": {
+        "additionalProperties": false,
+        "description": "The scene's last line has been on screen.",
+        "properties": {
+          "kind": {
+            "const": "scene_shown",
+            "title": "Kind",
+            "type": "string"
+          },
+          "scene_id": {
+            "$ref": "#/components/schemas/SceneId"
+          }
+        },
+        "required": [
+          "kind",
+          "scene_id"
+        ],
+        "title": "SceneShown",
+        "type": "object"
+      },
+      "Screen": {
+        "additionalProperties": false,
+        "description": "A tab, page or board that has opened. One that hasn't isn't sent.",
+        "properties": {
+          "screen": {
+            "$ref": "#/components/schemas/ScreenKind"
+          },
+          "new": {
+            "title": "New",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "screen",
+          "new"
+        ],
+        "title": "Screen",
+        "type": "object"
+      },
+      "ScreenKind": {
+        "enum": [
+          "work",
+          "town",
+          "map",
+          "book",
+          "mixes",
+          "rules",
+          "stores",
+          "skills",
+          "party",
+          "roads",
+          "needs",
+          "bill",
+          "orders"
+        ],
+        "title": "ScreenKind",
+        "type": "string"
+      },
+      "Season": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "effects": {
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Effects",
+            "type": "array"
+          },
+          "next": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null before the sign."
+          },
+          "days_left": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "At most. Null: nothing is counting, and the card says so.",
+            "title": "Days Left"
+          }
+        },
+        "required": [
+          "name",
+          "effects",
+          "next",
+          "days_left"
+        ],
+        "title": "Season",
+        "type": "object"
+      },
+      "Seconds": {
+        "description": "A length of time, in seconds.",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "Section": {
+        "additionalProperties": false,
+        "properties": {
+          "heading": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null for text with no headings. Answers with headings can be read side by side, a row for each."
+          },
+          "text": {
+            "$ref": "#/components/schemas/Words"
+          }
+        },
+        "required": [
+          "heading",
+          "text"
+        ],
+        "title": "Section",
+        "type": "object"
+      },
+      "Send": {
+        "additionalProperties": false,
+        "description": "Sends a party, or starts a card that nobody is picked for. Nobody named, on a card that is out, takes its people off after\nthis trip.",
+        "properties": {
+          "kind": {
+            "const": "send",
+            "title": "Kind",
+            "type": "string"
+          },
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "person_ids": {
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 64,
+            "title": "Person Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "card",
+          "person_ids"
+        ],
+        "title": "Send",
+        "type": "object"
+      },
+      "SetOrder": {
+        "additionalProperties": false,
+        "description": "The whole list in its new order. `picks` is for `parties` and `ids` for the others; the other one is empty.",
+        "properties": {
+          "kind": {
+            "const": "set_order",
+            "title": "Kind",
+            "type": "string"
+          },
+          "which": {
+            "$ref": "#/components/schemas/OrderList"
+          },
+          "ids": {
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 200,
+            "title": "Ids",
+            "type": "array"
+          },
+          "picks": {
+            "items": {
+              "$ref": "#/components/schemas/PartyPick"
+            },
+            "maxItems": 200,
+            "title": "Picks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "which",
+          "ids",
+          "picks"
+        ],
+        "title": "SetOrder",
+        "type": "object"
+      },
+      "SetRules": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "set_rules",
+            "title": "Kind",
+            "type": "string"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/Rule"
+            },
+            "maxItems": 200,
+            "title": "Rules",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "owner",
+          "rules"
+        ],
+        "title": "SetRules",
+        "type": "object"
+      },
+      "Setting": {
+        "additionalProperties": false,
+        "properties": {
+          "setting": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "at_place": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Thing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The place whose row it is on, where a card has one for each."
+          },
+          "option": {
+            "$ref": "#/components/schemas/Id",
+            "description": "The one in force."
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/Option"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "counts_from": {
+            "$ref": "#/components/schemas/Words"
+          }
+        },
+        "required": [
+          "setting",
+          "name",
+          "at_place",
+          "option",
+          "options",
+          "counts_from"
+        ],
+        "title": "Setting",
+        "type": "object"
+      },
+      "Share": {
+        "description": "A part in basis points: 10000 is the whole.",
+        "maximum": 10000,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "SharePart": {
+        "additionalProperties": false,
+        "properties": {
+          "consumer": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "share": {
+            "$ref": "#/components/schemas/Share"
+          }
+        },
+        "required": [
+          "consumer",
+          "share"
+        ],
+        "title": "SharePart",
+        "type": "object"
+      },
+      "Shown": {
+        "additionalProperties": false,
+        "description": "The save as it is now. After an action, with that action in it.",
+        "properties": {
+          "kind": {
+            "const": "view",
+            "title": "Kind",
+            "type": "string"
+          },
+          "view": {
+            "$ref": "#/components/schemas/View"
+          }
+        },
+        "required": [
+          "kind",
+          "view"
+        ],
+        "title": "Shown",
+        "type": "object"
+      },
+      "Skill": {
+        "additionalProperties": false,
+        "properties": {
+          "skill": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "level": {
+            "title": "Level",
+            "type": "integer"
+          },
+          "top": {
+            "title": "Top",
+            "type": "integer"
+          },
+          "now": {
+            "$ref": "#/components/schemas/Motion",
+            "description": "Experience, in the same units as a store."
+          }
+        },
+        "required": [
+          "skill",
+          "name",
+          "level",
+          "top",
+          "now"
+        ],
+        "title": "Skill",
+        "type": "object"
+      },
+      "Sound": {
+        "additionalProperties": false,
+        "description": "A sound that should play while it is in the view, in the order given. The page takes the first two beds and the first\nmusic that belong where it is. One seen in the view before isn't started again.",
+        "properties": {
+          "sound": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "plays": {
+            "$ref": "#/components/schemas/Plays"
+          },
+          "recordings": {
+            "description": "In turn for music, together otherwise. Empty, or a file that is missing: silence.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Recordings",
+            "type": "array"
+          },
+          "place": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Heard on this place's page alone. Null: everywhere."
+          },
+          "keeps": {
+            "description": "The sounds a `silence` leaves playing.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Keeps",
+            "type": "array"
+          },
+          "caption": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Shown with it, when nothing else on screen tells the player this."
+          }
+        },
+        "required": [
+          "sound",
+          "plays",
+          "recordings",
+          "place",
+          "keeps",
+          "caption"
+        ],
+        "title": "Sound",
+        "type": "object"
+      },
+      "Source": {
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "rate": {
+            "$ref": "#/components/schemas/Rate"
+          }
+        },
+        "required": [
+          "source",
+          "name",
+          "rate"
+        ],
+        "title": "Source",
+        "type": "object"
+      },
+      "Split": {
+        "additionalProperties": false,
+        "properties": {
+          "consumer": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "share": {
+            "$ref": "#/components/schemas/Share"
+          }
+        },
+        "required": [
+          "consumer",
+          "name",
+          "share"
+        ],
+        "title": "Split",
+        "type": "object"
+      },
+      "SplitStore": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "split_store",
+            "title": "Kind",
+            "type": "string"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "shares": {
+            "items": {
+              "$ref": "#/components/schemas/SharePart"
+            },
+            "maxItems": 200,
+            "title": "Shares",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "store",
+          "shares"
+        ],
+        "title": "SplitStore",
+        "type": "object"
+      },
+      "Stage": {
+        "additionalProperties": false,
+        "properties": {
+          "stage": {
+            "description": "From 1.",
+            "title": "Stage",
+            "type": "integer"
+          },
+          "done": {
+            "title": "Done",
+            "type": "boolean"
+          },
+          "takes": {
+            "items": {
+              "$ref": "#/components/schemas/Amount"
+            },
+            "title": "Takes",
+            "type": "array"
+          },
+          "waits": {
+            "description": "What the next stage waits for. Empty for every later one.",
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Waits",
+            "type": "array"
+          }
+        },
+        "required": [
+          "stage",
+          "done",
+          "takes",
+          "waits"
+        ],
+        "title": "Stage",
+        "type": "object"
+      },
+      "Store": {
+        "additionalProperties": false,
+        "properties": {
+          "store": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "at_place": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Thing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The outpost whose own it is. Null: the town's."
+          },
+          "new": {
+            "title": "New",
+            "type": "boolean"
+          },
+          "now": {
+            "$ref": "#/components/schemas/Motion"
+          },
+          "cap": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Units"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: it has none."
+          },
+          "fills_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "empties_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sources": {
+            "description": "Everything that changes the rate, adding up to it.",
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "made_by": {
+            "description": "The cards on screen that make it.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Made By",
+            "type": "array"
+          },
+          "split": {
+            "items": {
+              "$ref": "#/components/schemas/Split"
+            },
+            "title": "Split",
+            "type": "array"
+          }
+        },
+        "required": [
+          "store",
+          "name",
+          "at_place",
+          "new",
+          "now",
+          "cap",
+          "fills_at",
+          "empties_at",
+          "sources",
+          "made_by",
+          "split"
+        ],
+        "title": "Store",
+        "type": "object"
+      },
+      "StoreAfter": {
+        "additionalProperties": false,
+        "properties": {
+          "store": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "rate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "fills_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "empties_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "store",
+          "rate",
+          "fills_at",
+          "empties_at"
+        ],
+        "title": "StoreAfter",
+        "type": "object"
+      },
+      "TapOn": {
+        "additionalProperties": false,
+        "description": "What a line waits for: marked in the picture at x, y (pixels), with a button that has its name.",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "x",
+          "y"
+        ],
+        "title": "TapOn",
+        "type": "object"
+      },
+      "Test": {
+        "additionalProperties": false,
+        "description": "The player's own condition. It starts at `on_level` and stops at `off_level`.",
+        "properties": {
+          "watched": {
+            "$ref": "#/components/schemas/Watched"
+          },
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "turn": {
+            "$ref": "#/components/schemas/Turn"
+          },
+          "on_level": {
+            "description": "Engine units for a store, a level for a skill, times done for a card; basis points of the cap where `on_of_cap` or `off_of_cap` says so.",
+            "title": "On Level",
+            "type": "integer"
+          },
+          "off_level": {
+            "title": "Off Level",
+            "type": "integer"
+          },
+          "on_of_cap": {
+            "title": "On Of Cap",
+            "type": "boolean"
+          },
+          "off_of_cap": {
+            "title": "Off Of Cap",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "watched",
+          "id",
+          "turn",
+          "on_level",
+          "off_level",
+          "on_of_cap",
+          "off_of_cap"
+        ],
+        "title": "Test",
+        "type": "object"
+      },
+      "Thing": {
+        "additionalProperties": false,
+        "description": "Something on screen by its id and its name.",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "Thing",
+        "type": "object"
+      },
+      "Turn": {
+        "enum": [
+          "at_least",
+          "at_most"
+        ],
+        "title": "Turn",
+        "type": "string"
+      },
+      "Units": {
+        "description": "An amount of a store in engine units: 3600000 to one item.",
+        "type": "integer"
+      },
+      "View": {
+        "additionalProperties": false,
+        "description": "What is on screen now and nothing more. The page draws from this alone and keeps nothing that the next one leaves out.",
+        "properties": {
+          "at": {
+            "$ref": "#/components/schemas/At"
+          },
+          "actions": {
+            "description": "The count that the next action is made against.",
+            "title": "Actions",
+            "type": "integer"
+          },
+          "town": {
+            "$ref": "#/components/schemas/Words",
+            "description": "The town's name as the story has it by now."
+          },
+          "goal": {
+            "$ref": "#/components/schemas/Goal"
+          },
+          "landings": {
+            "items": {
+              "$ref": "#/components/schemas/Landing"
+            },
+            "title": "Landings",
+            "type": "array"
+          },
+          "season": {
+            "$ref": "#/components/schemas/Season"
+          },
+          "home": {
+            "description": "The coming-home scene, played before `scene`. Empty: there is none.",
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "title": "Home",
+            "type": "array"
+          },
+          "scene": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Scene"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "end": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/End"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ended": {
+            "items": {
+              "$ref": "#/components/schemas/Ended"
+            },
+            "title": "Ended",
+            "type": "array"
+          },
+          "talk": {
+            "description": "Two at most and a nag or a raid line, all drawn alike and never in front of a scene or a question.",
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "title": "Talk",
+            "type": "array"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/Note"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "questions": {
+            "description": "Every open one, oldest first.",
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            },
+            "title": "Questions",
+            "type": "array"
+          },
+          "changeable": {
+            "items": {
+              "$ref": "#/components/schemas/Changeable"
+            },
+            "title": "Changeable",
+            "type": "array"
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/Card"
+            },
+            "title": "Cards",
+            "type": "array"
+          },
+          "stores": {
+            "items": {
+              "$ref": "#/components/schemas/Store"
+            },
+            "title": "Stores",
+            "type": "array"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/Skill"
+            },
+            "title": "Skills",
+            "type": "array"
+          },
+          "bar": {
+            "$ref": "#/components/schemas/DayBar"
+          },
+          "days": {
+            "description": "The player's first.",
+            "items": {
+              "$ref": "#/components/schemas/Day"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "mixes": {
+            "items": {
+              "$ref": "#/components/schemas/Mix"
+            },
+            "title": "Mixes",
+            "type": "array"
+          },
+          "orders": {
+            "items": {
+              "$ref": "#/components/schemas/OrderRows"
+            },
+            "title": "Orders",
+            "type": "array"
+          },
+          "party_order": {
+            "items": {
+              "$ref": "#/components/schemas/PartyChoice"
+            },
+            "title": "Party Order",
+            "type": "array"
+          },
+          "bill": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BillCard"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "roads": {
+            "items": {
+              "$ref": "#/components/schemas/Road"
+            },
+            "title": "Roads",
+            "type": "array"
+          },
+          "needs": {
+            "items": {
+              "$ref": "#/components/schemas/NeedBar"
+            },
+            "title": "Needs",
+            "type": "array"
+          },
+          "picture": {
+            "$ref": "#/components/schemas/Picture",
+            "description": "The town."
+          },
+          "people": {
+            "items": {
+              "$ref": "#/components/schemas/Person"
+            },
+            "title": "People",
+            "type": "array"
+          },
+          "places": {
+            "items": {
+              "$ref": "#/components/schemas/Place"
+            },
+            "title": "Places",
+            "type": "array"
+          },
+          "map": {
+            "items": {
+              "$ref": "#/components/schemas/MapSheet"
+            },
+            "title": "Map",
+            "type": "array"
+          },
+          "book": {
+            "items": {
+              "$ref": "#/components/schemas/Chapter"
+            },
+            "title": "Book",
+            "type": "array"
+          },
+          "sounds": {
+            "items": {
+              "$ref": "#/components/schemas/Sound"
+            },
+            "title": "Sounds",
+            "type": "array"
+          },
+          "screens": {
+            "items": {
+              "$ref": "#/components/schemas/Screen"
+            },
+            "title": "Screens",
+            "type": "array"
+          },
+          "own_words": {
+            "items": {
+              "$ref": "#/components/schemas/Word"
+            },
+            "title": "Own Words",
+            "type": "array"
+          }
+        },
+        "required": [
+          "at",
+          "actions",
+          "town",
+          "goal",
+          "landings",
+          "season",
+          "home",
+          "scene",
+          "end",
+          "ended",
+          "talk",
+          "notes",
+          "questions",
+          "changeable",
+          "cards",
+          "stores",
+          "skills",
+          "bar",
+          "days",
+          "mixes",
+          "orders",
+          "party_order",
+          "bill",
+          "roads",
+          "needs",
+          "picture",
+          "people",
+          "places",
+          "map",
+          "book",
+          "sounds",
+          "screens",
+          "own_words"
+        ],
+        "title": "View",
+        "type": "object"
+      },
+      "Voice": {
+        "enum": [
+          "person",
+          "telling",
+          "journal"
+        ],
+        "title": "Voice",
+        "type": "string"
+      },
+      "Waste": {
+        "additionalProperties": false,
+        "description": "A card in the running mix whose store is full.",
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "wasted": {
+            "$ref": "#/components/schemas/Rate"
+          }
+        },
+        "required": [
+          "card",
+          "store",
+          "name",
+          "wasted"
+        ],
+        "title": "Waste",
+        "type": "object"
+      },
+      "Watched": {
+        "enum": [
+          "store",
+          "skill",
+          "card"
+        ],
+        "title": "Watched",
+        "type": "string"
+      },
+      "Why": {
+        "enum": [
+          "stale",
+          "gone",
+          "greyed",
+          "short",
+          "busy",
+          "left_out",
+          "party_size",
+          "not_offered",
+          "bad_shape"
+        ],
+        "title": "Why",
+        "type": "string"
+      },
+      "Word": {
+        "additionalProperties": false,
+        "description": "One of the page's own words that this view needs.",
+        "properties": {
+          "word": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "text": {
+            "$ref": "#/components/schemas/Words"
+          }
+        },
+        "required": [
+          "word",
+          "text"
+        ],
+        "title": "Word",
+        "type": "object"
+      },
+      "Words": {
+        "description": "Text for the player, numbers already filled.",
+        "minLength": 1,
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+"""Pieces of the made-up payloads (made.py). Nothing here is from the sheets: the people, places and words are invented for the
+screens to be tried on, and one id is never a name."""
+from ashfall_app.api.game import around as a, days as d, picture as p, words as w, work as k
+from ashfall_app.api.game.base import Amount, Motion, Price, Thing
+from ashfall_app.engine.core.units import QUANTITY_SCALE as Q
+from ashfall_app.game.drawn import Light
+from ashfall_app.game.told import LinkTo, Voice
+from ashfall_app.game.work import CardGroup, Matters
+
+DAY = 86_400
+NOW = 200 * DAY
+NAMES = ("Orla", "Bertrand", "Sunniva", "Pim", "Ghislaine", "Tobiah", "Wen", "Maximilienne", "Rufus", "Ilse")
+SURNAMES = ("Attercliffe", "Featherstonehaugh", "Moss", "Vandersteen")
+PEOPLE = [Thing(id=f"p{i:02}", name=f"{NAMES[i % 10]} {SURNAMES[i // 10]}") for i in range(40)]
+TOWN, MILL, QUAY = Thing(id="town", name="Lower Example"), Thing(id="l1", name="The mill at Farthing Bottom"), Thing(id="l2", name="The quay")
+STORES = [Thing(id=f"s{i:02}", name=x) for i, x in enumerate((
+    "buttons", "red paint", "tin kettles", "sheets of hand-pressed blotting paper", "marbles", "rope", "candles", "biscuits"))]
+LONG = ("The kettle has been on since before anybody was up, and the painter is still explaining why the green door has to be red. He "
+        "says a green door looks shut even when it's open. She says it looked open enough to him on Tuesday, when he walked through it "
+        "with both hands full of her best biscuits and said nothing about the paint at all. Somebody at the back asks whether there are "
+        "any biscuits left. There aren't, and nobody will say who had the last one, though two people look at the floor.")
+"""As long as the longest line a scene has (SC5, 490 characters)."""
+
+
+def line(i: int | str, text: str, voice: Voice = Voice.TELLING, who: Thing | None = None, name: str | None = None, struck: bool = False,
+         tap: w.TapOn | None = None, links: list[w.Link] | None = None) -> w.Line:
+    return w.Line(line=f"x{i}", text=text, voice=voice, person=who.id if who else None, name=name or (who.name if who else None),
+                  face=f"face_{who.id}" if who else None, struck=struck, tap=tap, links=links or [])
+
+
+def picture(drawing: str = "town", light: Light = Light.DAY, figures: int = 8) -> p.Picture:
+    return p.Picture(
+        drawing=drawing, shows="A yard with three sheds and a painted door", width=960, height=832, light=light,
+        pieces=[p.Piece(piece=f"shed_{i}", x=90 + 210 * i, y=300 + 60 * i) for i in range(4)],
+        figures=[p.Figure(person=t.id, name=t.name, sprite=f"sprite_{t.id}", pose="standing", x=100 + 22 * (i % 30), y=340 + 40 * (i // 30))
+                 for i, t in enumerate(PEOPLE[:figures])],
+        focus=p.Focus(x=320, y=360),
+    )
+
+
+def amount(store: int, items: float) -> Amount:
+    return Amount(store=STORES[store].id, name=STORES[store].name, units=int(items * Q))
+
+
+def price(store: int, need: float, have: float) -> Price:
+    return Price(store=STORES[store].id, name=STORES[store].name, need_units=int(need * Q), have_units=int(have * Q))
+
+
+def link(to: LinkTo, thing: Thing, words: str | None = None) -> w.Link:
+    return w.Link(to=to, id=thing.id, words=words or thing.name)
+
+
+def stores() -> list[a.Store]:
+    out: list[a.Store] = []
+    for i, s in enumerate(STORES):
+        up, down = 1250 + 100 * i, -750 * (i % 3)
+        rate, falls, cap = up + down, up + down < 0, 44 if i == 4 else 200
+        out.append(a.Store(
+            store=s.id, name=s.name, at_place=MILL if i > 5 else None, new=i == 7,
+            now=Motion(since=NOW, value=(40 + i) * Q, rate=rate, limit=0 if falls else cap * Q), cap=cap * Q,
+            fills_at=None if falls else NOW + (cap - 40 - i) * Q // rate, empties_at=NOW + (40 + i) * Q // -rate if falls else None,
+            sources=[a.Source(source=f"c{i:02}", name=f"Sorting, row {i + 1}", rate=up)]
+            + ([a.Source(source="e1", name="The damp in the back shed", rate=down)] if down else []), made_by=[f"c{i:02}"],
+            split=[a.Split(consumer="u1", name="The front shed", share=6000), a.Split(consumer="u2", name="The back shed", share=4000)]
+            if i == 6 else [],
+        ))
+    return out
+
+
+def card(i: int, group: CardGroup | None = CardGroup.COULD_START, **over: object) -> k.Card:
+    base = k.Card(
+        card=f"c{i:02}", name=f"Repaint the {('green door', 'north shed', 'long fence behind the bakery', 'boat')[i % 4]} ({i + 1})",
+        paragraphs=["Two coats, and a day to dry between them."], at_place=TOWN, group=group, changes=[], matters=Matters.PRICE, stage=1,
+        stages=[k.Stage(stage=1, done=False, takes=[amount(1, 6)], waits=[])], price=[price(1, 6, 9)], price_if_tapped=None,
+        ready_at=None, back_at=None, out=[], least=0, most=0, if_empty=None, settings=[], count=None, links=[],
+    )
+    return k.Card.model_validate({**{f: getattr(base, f) for f in k.Card.model_fields}, **over})
+
+
+def answer(i: int, button: str, text: str, **over: object) -> k.Answer:
+    base = {"answer": f"a{i}", "button": button, "sections": [k.Section(heading=None, text=text)], "cost": [], "cost_work": 0,
+            "blocked": None, "stands": False}
+    return k.Answer.model_validate({**base, **over})
+
+
+def day(i: int, crew: bool = False, **over: object) -> d.Day:
+    owner = Thing(id="player", name="You") if i == 0 else Thing(id="g1", name="The painters") if crew else PEOPLE[i]
+    return d.Day.model_validate({"owner": owner.id, "name": owner.name, "is_crew": crew, "active": "m1", "running": "m1", "rules": [],
+                                 "full": [], **over})

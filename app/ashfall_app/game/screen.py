@@ -7,12 +7,25 @@ from ..design.conditions import Value
 from ..design.effects import Target
 from ..design.ids import BillId, ConsumerId, EffectId, PersonId, PlaceId, StateId
 from ..economy.state import Orders
-from ..economy.steps import Odds
-from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, SkillId, StoreId
+from ..economy.steps import Landing, Odds
+from ..engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.mixes.mixes import Mix
 from ..story.state import Said
 from .actions import Refusal
+from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
+from .told import EndedView, EndView, Link, NoteView, PartView, SceneView, Spoken
+from .work import (
+    CardChange,
+    CardGroup,
+    DayView,
+    GuardView,
+    Matters,
+    Named,
+    ScreenView,
+    SettingView,
+    StageView,
+)
 
 
 @dataclass(frozen=True)
@@ -29,6 +42,9 @@ class StoreView:
     """The cards on screen that make it (SC40)."""
     split: tuple[tuple[ConsumerId, int], ...]
     """Who shares it and each one's basis points, empty for a store that nothing shares."""
+    fills_at: int | None
+    empties_at: int | None
+    new: bool
 
 
 @dataclass(frozen=True)
@@ -40,6 +56,10 @@ class AnswerView:
     """Each with what it costs and what the player has (SC17)."""
     hours: int
     """Hand-seconds of the player's or the town's that it costs."""
+    sections: tuple[tuple[str | None, str], ...]
+    """The text after the button's label, cut at its headings (SC21). One with no heading for a plain answer."""
+    stands: bool
+    """How things stand now, for a question that can be changed."""
 
 
 @dataclass(frozen=True)
@@ -49,6 +69,18 @@ class QuestionView:
     answers: tuple[AnswerView, ...]
     told: str
     change: bool
+    asks: tuple[PersonId, ...]
+    place: PlaceId
+    about: PersonId | None
+    """Whose page a changeable answer is on. None: the place's (SC20)."""
+    asked_at: int
+    new: bool
+    again: bool
+    holds: str | None
+    """For one that is never left."""
+    until: str | None
+    """What ends the chance to change it, in words."""
+    links: tuple[Link, ...]
 
 
 @dataclass(frozen=True)
@@ -87,6 +119,21 @@ class CardView:
     """Who goes if the player sends nobody. None: nobody does."""
     settings: Mapping[StateId, tuple[Value, ...]]
     back_at: int | None
+    place: PlaceId
+    group: CardGroup | None
+    """None: it is on its place's page and not on the work page (SC24)."""
+    changes: tuple[CardChange, ...]
+    matters: Matters
+    ready_at: int | None
+    """When the stage under way is done."""
+    out: tuple[PersonId, ...]
+    stage_rows: tuple[StageView, ...]
+    if_tapped: tuple[tuple[StoreId, int], ...] | None
+    """The price after the player's next tap, where that tap changes it (SC26)."""
+    setting_rows: tuple[SettingView, ...]
+    """`settings` as the card shows them."""
+    count: str | None
+    links: tuple[Link, ...]
 
 
 @dataclass(frozen=True)
@@ -140,6 +187,8 @@ class RaidView:
     place: PlaceId | None
     loses: tuple[tuple[StoreId, int], ...]
     guards: tuple[StateId, ...]
+    guard_rows: tuple[GuardView, ...]
+    """Every guard the road can have, those in `guards` being on."""
 
 
 @dataclass(frozen=True)
@@ -164,6 +213,8 @@ class NeedView:
     on_road: int
     short_at: int | None
     """When it goes short. The lowest goes first."""
+    name: str
+    place: PlaceId | None
 
 
 @dataclass(frozen=True)
@@ -192,3 +243,30 @@ class View:
     """The page's records that hold: people at their spots, scenery, sounds, tabs."""
     words: Mapping[LineKey, str]
     """The page's own words that this view needs."""
+    town: str
+    """The name the story has given the town by now (SC71)."""
+    names: Mapping[tuple[Named, str], str]
+    """The written name of every id in the view, and of no other. Somebody who hasn't given a name has the sheets' `name` (SC11)."""
+    home: tuple[Spoken, ...]
+    """The coming-home scene, played before `scene`. Empty on a visit without one (SC54)."""
+    scene: SceneView | None
+    end: EndView | None
+    ended: tuple[EndedView, ...]
+    talk: tuple[Spoken, ...]
+    """This visit's talk, nag and raid lines. Nothing says which is which, because they look the same (SC49)."""
+    notes: tuple[NoteView, ...]
+    book: tuple[PartView, ...]
+    goal_links: tuple[Link, ...]
+    landings: tuple[Landing, ...]
+    """For each open goal's card, if the player changes nothing (SC40)."""
+    picture: Picture
+    people: tuple[PersonView, ...]
+    places: tuple[PlaceView, ...]
+    map: tuple[SheetView, ...]
+    sounds: tuple[SoundView, ...]
+    """The latest stretch's first. The page plays the first two beds and the first music that belong where it is."""
+    screens: tuple[ScreenView, ...]
+    days: tuple[DayView, ...]
+    """The player's first."""
+    greyed_mixes: Mapping[MixId, CardId]
+    """Each with the retired card it holds (SC43)."""

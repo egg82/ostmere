@@ -1,0 +1,71 @@
+"""What the server answers. `kind` says which."""
+from typing import Annotated, Literal
+
+from pydantic import Field
+
+from ...game.actions import Why
+from .around import Landing
+from .base import At, Id, Rate, Wire, Words
+from .days import DayBar
+from .picture import Picture
+from .view import View
+from .work import Block, Kept, Party
+
+
+class Shown(Wire):
+    """The save as it is now. After an action, with that action in it."""
+
+    kind: Literal["view"]
+    view: View
+
+
+class Refused(Wire):
+    """Nothing of the request was applied."""
+
+    kind: Literal["refused"]
+    why: Why
+    blocked: Block | None
+    """The written reason or what is short, for `greyed` and `short`."""
+    cannot_go: list[Kept]
+    """For `left_out` and `busy`."""
+    view: View | None
+    """The save as it is now, for `stale`: draw it. Null for every other reason."""
+
+
+class CatchingUp(Wire):
+    """The game is still working through the time away. The town is drawn as it was, with no number in it, and nothing was applied.
+    Ask again at once."""
+
+    kind: Literal["catching_up"]
+    town: Words
+    picture: Picture
+    reached_at: At
+    until_at: At
+
+
+class PartyShown(Wire):
+    kind: Literal["party"]
+    party: Party
+
+
+class StoreAfter(Wire):
+    store: Id
+    rate: Rate
+    fills_at: At | None
+    empties_at: At | None
+
+
+class Preview(Wire):
+    """How things would stand. The stores are those in the view, in the same order."""
+
+    kind: Literal["preview"]
+    until_at: At
+    """How far ahead it looked."""
+    stores_after: list[StoreAfter]
+    landings: list[Landing]
+    bar: DayBar
+
+
+type Reply = Annotated[Shown | Refused | CatchingUp, Field(discriminator="kind")]
+type PartyReply = Annotated[PartyShown | Refused | CatchingUp, Field(discriminator="kind")]
+type PreviewReply = Annotated[Preview | Refused | CatchingUp, Field(discriminator="kind")]

@@ -1,0 +1,114 @@
+"""The goal, the season, stores, skills, roads and the season's bill."""
+from ...game.work import ScreenKind
+from .base import Amount, At, Id, Motion, Rate, Share, Thing, Units, Wire, Words
+from .days import Bill
+from .words import Link
+
+
+class Goal(Wire):
+    text: Words
+    links: list[Link]
+
+
+class Landing(Wire):
+    """When an open goal's next stage lands if nothing is changed."""
+
+    card: Id
+    name: Words
+    lands_at: At | None
+    """Null: not within what was looked at, which is never a guess."""
+    short_of: Thing | None
+    """The store that limits it. Its `made_by` says what makes it."""
+
+
+class Season(Wire):
+    name: Words
+    effects: list[Words]
+    next: Words | None
+    """Null before the sign."""
+    days_left: int | None
+    """At most. Null: nothing is counting, and the card says so."""
+
+
+class Source(Wire):
+    source: Id
+    name: Words
+    rate: Rate
+
+
+class Split(Wire):
+    consumer: Id
+    name: Words
+    share: Share
+
+
+class Store(Wire):
+    store: Id
+    name: Words
+    at_place: Thing | None
+    """The outpost whose own it is. Null: the town's."""
+    new: bool
+    now: Motion
+    cap: Units | None
+    """Null: it has none."""
+    fills_at: At | None
+    empties_at: At | None
+    sources: list[Source]
+    """Everything that changes the rate, adding up to it."""
+    made_by: list[Id]
+    """The cards on screen that make it."""
+    split: list[Split]
+
+
+class Skill(Wire):
+    skill: Id
+    name: Words
+    level: int
+    top: int
+    now: Motion
+    """Experience, in the same units as a store."""
+
+
+class Guard(Wire):
+    guard: Id
+    name: Words
+    on: bool
+    costs: list[Amount] | None
+    """Null once the page leaves costs out."""
+
+
+class Road(Wire):
+    """Where the next raid on a road would go."""
+
+    road: Id
+    name: Words
+    raids: Thing | None
+    """The place. Null: nowhere."""
+    loses: list[Amount]
+    guards: list[Guard]
+
+
+class NeedBar(Wire):
+    """What one place has of what it needs."""
+
+    row: int
+    name: Words
+    place: Id | None
+    needs_units: int
+    arrived_units: int
+    on_road_units: int
+    short_at: At | None
+    """Null: it doesn't go short. The lowest goes first."""
+
+
+class BillCard(Wire):
+    due_at: At
+    rows: list[Bill]
+    """In the player's order."""
+
+
+class Screen(Wire):
+    """A tab, page or board that has opened. One that hasn't isn't sent."""
+
+    screen: ScreenKind
+    new: bool
