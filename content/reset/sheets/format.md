@@ -26,7 +26,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture` |
 | `pictures.jsonl` | one picture the game draws | `picture`, `shows`, `size`, `states`, `art` |
-| `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `during` |
+| `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `during`, `instead` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
 | `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
 | `acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
@@ -345,8 +345,14 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   `during` on a spot is a note for whoever draws the picture, and no condition: a spot can always be used, and a person's or a scene record's own `when` says who or what is there.
   `before` on a `day` or a `night` is for what stays as it was: `{"spot": "night", "pose": "day"}`, either or both, says which side to read it from in the next of that person's records down whose `when` holds.
   The rest of the same file comes first, then the stretches before, as when a record falls back. If that one has `before` too, look on down. Its words (`at`, `pose`) are then only for a reader. If none holds, or it has no such side, they aren't drawn.
-  A `pose` that names several is drawn as the first of them. `follows` means with whatever the words name, `work` means at the running card's spot, and `none` means nobody is drawn. A row fills in the order of
+  A `pose` that names several is drawn as the first of them. `none` means nobody is drawn. A row fills in the order of
   `people.jsonl`, whoever is in the scene first, and when a picture's places are gone the rest aren't drawn. With no `day` or `night`, somebody isn't there.
+- `with` stands beside a `spot` of `follows` and says what somebody, or a scene record, goes with: `{"person"}`, `{"piece"}` (a scene record's id) or `{"card"}`, exactly one of them. They are drawn next to it, and not at all if it isn't in the picture.
+- A `spot` of `work` is the `spot` of the running card, the newest one that has one. `idle` beside it is where they are when none has.
+- `spot` on a card is where in the town its work is done, and may be a list as a person's may. A card that is done away from the town, or by nobody, has none.
+- `instead` on a spot is a list of `{"when", "spot"}`, first match first: where people go who would be at it, while its `when` holds. The new spot's own `instead` is read too. Things stay where they are.
+- `null` for a scene record's `day` or `night` means that it isn't drawn then. Its other side still is.
+- `name` and `picture` of a page may be lists of `{"when", "name"}` and `{"when", "picture"}`, first match first. The town's name is used wherever the page is named, but the tab keeps its own word.
 - `acts`, on a rate and on each entry of `pays`: `on` (what kind of thing), `of` (which one), `op` (`add`, `take`, `times`, `divide`, `set`), `per`, and `scope` where it
   isn't the whole town. `for` is what `"per": "each"` counts: a state or a thing there are so many of now, which multiplies it, or a card, a beat or a raid, and then it acts once each time that happens. A walker is each one who went on that card, the player included.
   With `"per": "used"`, `for` is something that is used, made, moved or turned into something else, and the rate acts on each one as that happens, never times how many are in store. It is also for what is true of each one by itself, such as how long a warm stone lasts. `amount` is never read with its sign turned. `said` means that something else does the work, and `shown` that a number is only shown.
