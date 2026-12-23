@@ -448,3 +448,32 @@
 {"id": "cause_house_lamp", "kind": "cause", "text": "The lamp in the lamp-house", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_hearth_waits", "kind": "cause", "text": "The Hearth's fire", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_weir_lamps", "kind": "cause", "text": "Lamps at the weir", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "crew:hearth", "kind": "crew", "text": "The hearth crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:wood", "kind": "crew", "text": "The wood crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:field", "kind": "crew", "text": "The field crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:road", "kind": "crew", "text": "The road crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:pot", "kind": "crew", "text": "The kitchen crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:racks", "kind": "crew", "text": "The rack crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:post", "kind": "crew", "text": "The post crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:walkers", "kind": "crew", "text": "The walkers", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:roofs", "kind": "crew", "text": "The roof crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:carters", "kind": "crew", "text": "The carters", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:stream", "kind": "crew", "text": "The stream crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:lift", "kind": "crew", "text": "The lift crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:mine", "kind": "crew", "text": "The miners", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:forge", "kind": "crew", "text": "The forge crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:lamp_makers", "kind": "crew", "text": "The lamp-makers", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:stone", "kind": "crew", "text": "The stone crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:scribes", "kind": "crew", "text": "Kate's crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:causeway", "kind": "crew", "text": "The causeway crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:carriers", "kind": "crew", "text": "The carriers", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:denis", "kind": "crew", "text": "Denis's crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:keepers", "kind": "crew", "text": "The keepers", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:lamplighters", "kind": "crew", "text": "The lamplighters", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:setters", "kind": "crew", "text": "The setters", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "crew:dune", "kind": "crew", "text": "The dune crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "close", "kind": "button", "text": "Close", "where": "the town picture and its list", "serves": "SC72", "from": "new"}
+{"id": "pin", "kind": "button", "text": "Pin", "where": "the town's list of people", "serves": "SC72", "from": "new"}
+{"id": "unpin", "kind": "button", "text": "Unpin", "where": "the town's list of people", "serves": "SC72", "from": "new"}
+{"id": "find_person", "kind": "heading", "text": "Find somebody", "where": "the search box over the town's list of people", "serves": "SC72", "from": "new"}
+{"id": "no_crew", "kind": "heading", "text": "In no crew", "where": "the town's list of people, over those in none", "serves": "SC72", "from": "new"}

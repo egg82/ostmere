@@ -219,7 +219,7 @@
 {"stretch": "ii-4", "from": "B22 gives", "source": "gives:B22.meals"}
 {"stretch": "ii-4", "from": "days since the post's first stage", "source": "game:days_since_post_stage"}
 {"stretch": "ii-4", "from": "drag_fetch pays", "source": "pays:drag_fetch.meals"}
-{"stretch": "ii-4", "from": "fetch_charwood's makes, charwood", "source": "makes:fetch_charwood.charwood"}
+{"stretch": "ii-4", "from": "fetch_charwood's makes after the rates on it, charwood", "source": "now:fetch_charwood.charwood"}
 {"stretch": "ii-4", "from": "filter_bed's charcoal, both stages", "source": "input:filter_bed.charcoal*all"}
 {"stretch": "ii-4", "from": "filter_bed's sand, both stages", "source": "input:filter_bed.sand*all"}
 {"stretch": "ii-4", "from": "filter_bed's stones, both stages", "source": "input:filter_bed.stones*all"}
@@ -232,7 +232,7 @@
 {"stretch": "ii-4", "from": "input:hall_under.stones over all its stages", "source": "input:hall_under.stones*all"}
 {"stretch": "ii-4", "from": "input:shore_hall.long_poles", "source": "input:shore_hall.long_poles"}
 {"stretch": "ii-4", "from": "john_times, said as once or twice", "source": "john_times", "as": "times"}
-{"stretch": "ii-4", "from": "one over fell_long_poles's makes, long_poles", "source": "1 / makes:fell_long_poles.long_poles"}
+{"stretch": "ii-4", "from": "one over fell_long_poles's makes after the rates on it, long_poles", "source": "1 / now:fell_long_poles.long_poles"}
 {"stretch": "ii-4", "from": "r_boil_fuel", "source": "rate:ii-4/r_boil_fuel"}
 {"stretch": "ii-4", "from": "r_clamp_tally", "source": "rate:ii-4/r_clamp_tally"}
 {"stretch": "ii-4", "from": "r_clamp_tally_dear", "source": "rate:ii-4/r_clamp_tally_dear"}

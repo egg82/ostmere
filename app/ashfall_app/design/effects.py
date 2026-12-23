@@ -201,6 +201,22 @@ class Holder(Enum):
     """Room on top of the store's own."""
 
 
+class Laid(Enum):
+    """The days a rate counts are a hurt's: off their feet, or off some work once they are up."""
+
+    BED = "bed"
+    WORK = "work"
+
+
+class Meant(Enum):
+    """Which time, or which speed, a rate is about when that isn't a trip's own hours or how fast the work goes."""
+
+    BETWEEN = "between"
+    FLATS_AGAIN = "flats_again"
+    LATE = "late"
+    LEARNING = "learning"
+
+
 @dataclass(frozen=True)
 class After:
     """It pays at this many dawns after the hours of `rate` are worked off."""
@@ -256,6 +272,13 @@ class Effect:
     this it is counted as the card ends."""
     held_in: Holder | None = None
     """The sheets' `in`, on a CAP."""
+    meant: Meant | None = None
+    """The sheets' `in`, on a TIME or a SPEED."""
+    hurt: Laid | None = None
+    clears: StateId | None = None
+    """The state it ends when its days are over."""
+    head_start: int | None = None
+    """On LEARNING: the most hand-hours it holds."""
     every: int = 1
     """With DAY: it acts at every so many dawns, all of `amount` at once."""
     out_of: StoreId | None = None

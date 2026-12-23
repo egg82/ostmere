@@ -197,8 +197,8 @@
     dried will hold a fire in a seam-cold hut. Charcoal holds best. Peat holds too, at fewer nights a load, and the card
     shows both figures (S3, r4-N22). On both answers the town gets a small clamp in the home woods, which burns
     what the long-pole count never counted (stumps, brush, the old palisade's stakes): a small pool shown on its card,
-    about three weeks' bridge (M16). Nothing at home grows long poles or charwood, so a post brought home ends both until it
-    is relit, and the card says what is waiting on poles. *Bring them home:* Marian,
+    about three weeks' bridge (M16). Nothing at home grows long poles or charwood, so with the post brought home the town
+    cuts and fetches both alone, at twice the hours, until it is relit, and the card says what is waiting on poles. *Bring them home:* Marian,
     Nicholas and the burners walk in. The post's stores freeze and are lost, Marian's tally goes with the sacks and her terms harden; the post stands
     cold and empty until relit as a cold post with a fuel upkeep, and until then the home clamp is the only charcoal.
     Everyone lives. *Keep the post:* the post's own clamp still burns, but it warms its own burners first, so the card

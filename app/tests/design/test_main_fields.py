@@ -44,7 +44,7 @@ def test_a_rate_is_shown_as_a_card_a_person_or_a_word(made: Catalogue) -> None:
     shown = {e.id: e.shown_as for e in made.effects.values() if e.shown_as}
     assert shown[EffectId("i-1/r_hearth")] == Cause("cause_clay_hearth")
     assert shown[EffectId("i-2/r_rack_smoke")] == CardTarget(CardId("fill_rack"))
-    assert Counter(type(s) for s in shown.values()) == {Cause: 145, PersonTarget: 25, CardTarget: 4}
+    assert Counter(type(s) for s in shown.values()) == {Cause: 143, PersonTarget: 25, CardTarget: 4}
 
 
 def test_every_holder_is_a_caps(made: Catalogue) -> None:
@@ -110,7 +110,8 @@ SHEET = "iii-9/rates.jsonl"
 
 def compiled_with(**fields: bool) -> Effect:
     rows = [json.loads(line) for line in files()[SHEET].splitlines()]
-    planted = "\n".join(json.dumps(r | fields if r["id"] == "r_reserve_kept" else r) for r in rows)
+    bare = [{k: v for k, v in r.items() if k not in ("no_cap", "past_floor")} for r in rows]
+    planted = "\n".join(json.dumps(r | fields if r["id"] == "r_reserve_kept" else r) for r in bare)
     assert not list(census({"rates": [(SHEET, r | fields) for r in rows]}))
     made = compile_effects(files() | {SHEET: planted}, parse)
     assert not made.problems, made.problems

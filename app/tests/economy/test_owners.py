@@ -109,19 +109,20 @@ def test_each_rate_that_isnt_the_towns_would_act_on_it(made: Catalogue, monkeypa
     assert [name for name in named(NOT_THE_TOWNS) if name not in acting] == []
 
 
-def test_nothing_fills_the_reserve_yet(made: Catalogue) -> None:
-    """Its two stores have no cap rule yet, so that they would hold what any store opens with."""
+def test_what_fills_the_reserve_acts_since_its_stores_have_no_cap(made: Catalogue) -> None:
     reserve = {StoreId("game:reserve_meals"), StoreId("game:reserve_oil")}
     into = {e.id for e in made.effects.values() if e.on is On.STORE and reserve & set(town_stores(e))}
     every = Plan(made)
     assert len(into) > 4
-    assert into & {*handed(made), *(e.id for e in (*firing(every), *every.even, *every.nightly))} == set()
+    assert into - {*handed(made), *(e.id for e in (*firing(every), *every.even, *every.nightly))} == set()
 
 
 def test_nothing_that_is_owed_fires(made: Catalogue) -> None:
     fired, passed_on = firing(Plan(made)), handed(made)
     assert len(fired) > 50
-    assert [e.id for e in fired if e.id in plan.LATER or lacking(e, passed_on)] == []
+    waited, uncapped = set(named(NOT_THE_TOWNS)), Plan(made).uncapped
+    assert [e.id for e in fired if e.id in plan.LATER and not (e.id in waited and set(town_stores(e)) <= uncapped)
+            or lacking(e, passed_on)] == []
 
 
 @pytest.mark.parametrize(("of", "says"), [

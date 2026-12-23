@@ -17,7 +17,7 @@ CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None
 
 _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "solo_cards": 1, "entries": 1, "snares": 1, "pieces": 1},
-           On.NEED: {"hand_hours": 5, "people_days": 2, "days": 7, "people": 12, "percent": 4},
+           On.NEED: {"hand_hours": 5, "people_days": 2, "days": 5, "people": 12, "percent": 4},
            # Two skills' practice, and a cost that i-2/r_mary_wall takes already.
            On.YIELD: {"hand_hours": 2, "percent": 2}, On.HOURS: {"claim": 81, "visit": 9}},
     "E4": {On.STORE: {"every": 5}},

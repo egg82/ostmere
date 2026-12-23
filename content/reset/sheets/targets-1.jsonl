@@ -79,6 +79,7 @@
 {"field": "for", "phrase": "lamp with a cracked lens", "kind": "measured", "ids": ["game:lamps_cracked_lens"]}
 {"field": "for", "phrase": "lamp-night of spirit", "kind": "card", "ids": ["iii-8/spirit_still"]}
 {"field": "for", "phrase": "lamp_bound", "kind": "state", "ids": ["lamps_bound"]}
+{"field": "for", "phrase": "lamps_bedded", "kind": "state", "ids": ["lamps_bedded"]}
 {"field": "for", "phrase": "leg pinned", "kind": "card", "ids": ["iii-2/iron_pins"]}
 {"field": "for", "phrase": "leg pinned, each season turn", "kind": "card", "ids": ["iii-2/iron_pins"]}
 {"field": "for", "phrase": "lens that cracks", "kind": "event", "ids": ["game:lens_cracks"]}
@@ -769,6 +770,8 @@
 {"field": "scope", "phrase": "fat", "kind": "store", "ids": ["fat"]}
 {"field": "scope", "phrase": "feeding a place that is outside", "kind": "state", "ids": ["o_go_on"]}
 {"field": "scope", "phrase": "fell_timber", "kind": "card", "ids": ["iii-1/fell_timber"]}
+{"field": "scope", "phrase": "fell_long_poles", "kind": "card", "ids": ["ii-4/fell_long_poles"]}
+{"field": "scope", "phrase": "fetch_charwood", "kind": "card", "ids": ["ii-4/fetch_charwood"]}
 {"field": "scope", "phrase": "fever's worst", "kind": "when", "ids": ["thin_still"]}
 {"field": "scope", "phrase": "field", "kind": "when", "ids": ["choir_work=field"]}
 {"field": "scope", "phrase": "fight", "kind": "tag", "ids": ["fight"]}
