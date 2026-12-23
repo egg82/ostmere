@@ -16,7 +16,7 @@ from ..cardlife.hurts import in_bed, off_work
 from ..cardlife.parties import on_it
 from ..cards import all_day, is_open, state_of
 from .claims import after_claims, parts_of
-from .mixes import Shares, retired, runs, shares_of
+from .mixes import Shares, retired, runs, shares_now, shares_of
 from ..needs.felt import pace
 from ..shares import NONE, WHOLE, Part, Worker
 from ..skills.pupils import pupil
@@ -161,7 +161,7 @@ class _Folk:
             return ()
         crew, open_ = self.crew_of.get(who), (*self.for_all, *self.own(who))
         theirs = {card.id for card in self.for_crew.get(crew, ())} if crew else set[CardId]()
-        own = self._that_can(shares_of(self.town, runs(self.town, who).mix), {*open_, *theirs})
+        own = self._that_can(shares_now(self.town, who), {*open_, *theirs})
         return (*(self.work_of(crew) if crew else ()), *own, *(() if who == PLAYER else _alike(open_)))
 
 
@@ -177,7 +177,8 @@ class _Folk:
     def in_order(self, who: PersonId) -> bool:
         """What they do first is a mix that somebody has set, not equal parts."""
         crew = self.crew_of.get(who)
-        return runs(self.town, crew if crew and self.work_of(crew) else who).mix is not None
+        now = runs(self.town, crew if crew and self.work_of(crew) else who)
+        return now.mix is not None or now.card is not None
 
 
 def _alike(cards: Iterable[CardId]) -> tuple[Shares, ...]:

@@ -2,10 +2,10 @@
 table of who does which."""
 from dataclasses import replace
 
-from ..design.cards import ByParty, Card, SetTo
+from ..design.cards import ByCrew, ByParty, Card, SetTo
 from ..design.catalogue import Catalogue
 from ..design.evaluate import first
-from ..design.ids import PLAYER, BillId, CrewId, PersonId, StateId
+from ..design.ids import OPENING, PLAYER, BillId, CrewId, PersonId, StateId
 from ..economy import orders
 from ..economy.bill.paying import Paid, lacking
 from ..economy.bill.prices import by_hand, on_list, price, reordered
@@ -13,10 +13,10 @@ from ..economy.cards import is_open, state_of, taps
 from ..economy.hands.mixes import retired_in
 from ..economy.hands.people import crews_now, in_town
 from ..economy.stages import between, finished
-from ..economy.state import CardShare, Mix, MixRule, MixShare, Otherwise, SeasonIs, StoreLevel
+from ..economy.state import CardShare, Mix, MixShare, Otherwise, Rule, SeasonIs, StoreLevel, TapRule
 from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
-from ..engine.core.ids import MixId
+from ..engine.core.ids import CardId, MixId
 from ..story import steps
 from . import answers
 from .actions import (Action, ChangeSetting, DeleteMix, GiveAnswer, OrderList, PayBill, PlacePerson, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
@@ -186,14 +186,20 @@ def _holds(mixes: dict[MixId, tuple[CardShare | MixShare, ...]], mix: MixId, sou
 
 
 def _rules(catalogue: Catalogue, town: Town, action: SetRules) -> Change | Refusal:
-    if not _here(town, action.who) or not all(_has(town, rule.mix) for rule in action.rules):
+    if not _here(town, action.who) or not all(_opens(town, rule.card, action.who) if isinstance(rule, TapRule) else _has(town, rule.mix) for rule in action.rules):
         return Refusal(Why.GONE)
     if not all(_rule_fits(catalogue, rule) for rule in action.rules):
         return Refusal(Why.BAD_SHAPE)
     return orders.RulesSet(action.who, action.rules)
 
 
-def _rule_fits(catalogue: Catalogue, rule: MixRule) -> bool:
+def _opens(town: Town, name: CardId, who: PersonId | CrewId) -> bool:
+    """One of the opening's cards that the player can tap, or has in a mix."""
+    card = town.plan.catalogue.cards.get(name)
+    return who == PLAYER and card is not None and card.stretch == OPENING and isinstance(card.doer, ByCrew) and (card.standing is not None or taps(card, town.facts))
+
+
+def _rule_fits(catalogue: Catalogue, rule: Rule) -> bool:
     match rule.when:
         case StoreLevel(store, over, level, until):
             return store in catalogue.stores and min(level, until) >= 0 and (until <= level if over else until >= level)

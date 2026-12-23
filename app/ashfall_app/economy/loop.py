@@ -17,11 +17,12 @@ from .again import left, returned, taken_over
 from .cardlife.away import let_go
 from .cardlife.hurts import hurt_now
 from .cardlife.parties import lasts_now, leaves_now
-from .cards import finish, held_up, paces, started, state_of, stops_short, withdrawn
+from .cards import finish, held_up, paces, state_of, stops_short, withdrawn
 from .fires import fired
 from .live import LiveFacts
 from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, last_work, turns
 from .night import LIT, darkened, went_dark
+from .hands.called import begins
 from .hands.claims import left_of, on_owed, pace, worked
 from .hands.mixes import latched, marks, order_now
 from .hands.people import hands_now, room_now
@@ -175,7 +176,7 @@ class Loop:
             self.economy, self.sets = withdrawn(at.town)
             if self.sets:
                 return None
-            if (begun := started(at.town)) != self.economy:
+            if (begun := begins(at.town)) != self.economy:
                 self._left(begun)
                 self.afresh = () if watched is None else left(self.economy, begun)
                 self.economy = begun

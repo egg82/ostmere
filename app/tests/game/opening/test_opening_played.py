@@ -10,7 +10,8 @@ from tests.game.opening.player import Player, begun, catalogue, stops
 from tests.game.opening.waits import WAITS
 
 UNTIL = 512
-OFF = {74: 1, 75: 1, 76: 1, 87: 3, 107: -1, 108: -1, 109: -1, 126: -1}
+OFF = {74: 1, 75: 1, 76: 1, 87: 3, 107: -1, 108: -1, 109: -1, 126: -1, 137: 1, 138: 1, 146: 2, 147: -1, 148: -1,
+       151: -1, 152: -1, 153: -1, 161: -1, 162: -1, 165: -1}
 """Seconds that a row comes late, by its number in the recording. Every other row comes at its own second."""
 
 
@@ -42,7 +43,7 @@ def held(rows: list[Row]) -> list[Row]:
 @pytest.mark.timeout(60)
 def test_every_row_that_waits_for_nothing_comes_in_order_and_within_its_bar(halfway: Player, beside: list[Row]) -> None:
     rows = held(beside)
-    assert len(rows) == 80 and [r["n"] for r in rows if r["played"] is None] == []
+    assert len(rows) == 91 and [r["n"] for r in rows if r["played"] is None] == []
     assert [r["played"] for r in rows] == sorted(r["played"] for r in rows)
     assert [r["n"] for r in rows if abs(r["off"]) > r["bar"]] == []
 
