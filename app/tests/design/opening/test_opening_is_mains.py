@@ -179,7 +179,7 @@ def upsides() -> dict[str, str]:
 def test_an_upside_with_a_figure_is_the_cards_own() -> None:
     (weave,) = main()[2]["town_cards"]
     of = {c["id"]: c["upside_key"] for c in old("cards") if "upside_key" in c} | {weave["id"].format(lane="n1"): weave["upside_key"]}
-    assert len(upsides()) == 8
+    assert len(upsides()) == 9
     assert upsides() == {i: of[i] for i in upsides()}
 
 

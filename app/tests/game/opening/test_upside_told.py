@@ -12,9 +12,9 @@ from tests.design.opening.test_opening_is_mains import main, old, words
 from tests.game.opening.player import begun, catalogue
 
 FIGURES = {"make_stool": ["+50%"], "build_fireback": ["-33.33%"], "build_larder": ["+100%", "+200%"], "screen_fire": ["-25%"],
-           "build_woodstack": ["+100%"], "raised_bed": ["+30%"]}
-WAITS = {"build_lean_to", "build_shelter"}
-"""No effect of theirs is in the sheets yet: owed.jsonl has both."""
+           "build_woodstack": ["+100%"], "build_shelter": ["+20%"], "raised_bed": ["+30%"]}
+WAITS = {"build_lean_to"}
+"""Its effect isn't in the sheets yet: owed.jsonl has it."""
 
 
 @cache

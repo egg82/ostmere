@@ -28,6 +28,7 @@
 {"id": "build_larder", "kind": "upside", "text": "{pct} root capacity, {pct_b} smoked capacity", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#up_larder"}
 {"id": "weave_wattle", "kind": "upside", "text": "one wattle; the screen takes {cap}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#up_weave_wattle"}
 {"id": "screen_fire", "kind": "upside", "text": "{pct} warmth lost to the cold", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#up_screen_fire"}
+{"id": "build_shelter", "kind": "upside", "text": "{pct} Lucy's work speed", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_two.toml#up_shelter"}
 {"id": "build_woodstack", "kind": "upside", "text": "{pct} dry wood capacity", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_two.toml#up_woodstack"}
 {"id": "raised_bed", "kind": "upside", "text": "Rest {pct}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_two.toml#up_raised_bed"}
 {"id": "n1_weave_wattle", "kind": "upside", "text": "one wattle; the screen takes {cap}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#up_weave_wattle"}
