@@ -40,7 +40,7 @@ def seated(roster: dict[PersonId, Cases[bool]], facts: Facts, picture: str, side
     for record in people:
         theirs[PersonId(record.id)].append(record)
     places = {spot.id: _seats(spot) for spot in spots if spot.fields["picture"] == picture}
-    states = {(PersonId(p.id), p.fields["pose"]): str(p.fields["state"]) for p in poses if p.fields["fit"] != "unseen"}
+    states = {(p.id, p.fields["pose"]): str(p.fields["state"]) for p in poses if p.fields["fit"] != "unseen"}
     taken: set[tuple[int, int]] = set()
     figures: list[FigureView] = []
     unseated: list[tuple[PersonId, str]] = []
@@ -54,7 +54,8 @@ def seated(roster: dict[PersonId, Cases[bool]], facts: Facts, picture: str, side
         spot = read(records, at, side, "spot", facts)
         if spot is None or spot not in places:
             continue
-        pose = states.get((person, read(records, at, side, "pose", facts)))
+        piece = str(records[at].fields.get("piece") or person)
+        pose = states.get((piece, read(records, at, side, "pose", facts)))
         if pose is None:
             continue
         seat = next((s for s in places[spot] if s not in taken), None)
@@ -62,5 +63,5 @@ def seated(roster: dict[PersonId, Cases[bool]], facts: Facts, picture: str, side
             unseated.append((person, spot))
             continue
         taken.add(seat)
-        figures.append(FigureView(person, str(records[at].fields.get("piece") or person), pose, *seat))
+        figures.append(FigureView(person, piece, pose, *seat))
     return Seated(tuple(sorted(figures, key=lambda f: (f.y, f.x))), tuple(unseated))

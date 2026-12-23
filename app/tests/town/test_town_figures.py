@@ -35,6 +35,15 @@ def test_with_no_piece_of_its_own_the_sprite_is_the_persons() -> None:
     assert seen is not None and [f.sprite for f in seen.figures] == ["ann"]
 
 
+def test_the_pose_is_the_pieces_where_the_record_has_one() -> None:
+    made = town([person("ann", side("fire"), piece="ann_young"), person("bob", side("wall"))], SPOTS,
+                poses=[{"person": p, "pose": "stands", "state": f"{p} standing", "fit": "best", "wants": None}
+                       for p in ("ann", "ann_young", "bob")])
+    seen = look(made)
+    assert seen is not None
+    assert [(f.sprite, f.pose) for f in seen.figures] == [("ann_young", "ann_young standing"), ("bob", "bob standing")]
+
+
 @pytest.mark.parametrize(("light", "at"), [(Light.MORNING, (100, 100)), (Light.DAY, (100, 100)),
                                            (Light.DUSK, (200, 200)), (Light.NIGHT, (200, 200))])
 def test_morning_and_day_use_the_day_records_dusk_and_night_the_night_ones(light: Light, at: tuple[int, int]) -> None:

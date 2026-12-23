@@ -45,9 +45,10 @@ def one(name: str, size: str = "960 x 832; the views below are its top left corn
 
 def town(people: Rows = [], spots: list[Json] = [], scene: Rows = [], pages: list[Json] | None = None,
          poses: list[Json] | None = None, states: list[str] = [], pictures: list[Json] | None = None) -> Catalogue:
-    """The catalogue: everybody's `stands` is shown by the state `standing`, unless `poses` says otherwise."""
+    """The catalogue: everybody's `stands` is shown by the state `standing`, unless `poses` says otherwise. A pose's row is
+    the piece's where the record has one."""
     if poses is None:
-        poses = [{"person": r["person"], "pose": s["pose"], "state": f"is {s['pose']}", "fit": "best", "wants": None}
+        poses = [{"person": r.get("piece") or r["person"], "pose": s["pose"], "state": f"is {s['pose']}", "fit": "best", "wants": None}
                  for _, r in people for s in (r["day"], r["night"]) if s]
     pages = pages if pages is not None else [{"place": "town", "name": "Town", "opens": "always", "picture": "town"}]
     rows: dict[str, Rows] = {kind: [] for kind in KINDS}
