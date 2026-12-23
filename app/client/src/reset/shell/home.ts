@@ -1,5 +1,6 @@
-// The page when nothing plays: the tabs, and the page of the one that is open. To add a tab, add its row to TABS.
+// The page when nothing plays: the newest question, the tabs, and the page of the one that is open. To add a tab, add its row to TABS.
 import { el, setText } from "../../ui/dom";
+import { Newest } from "../questions/newest";
 import { newCards, workPage } from "../work/work";
 import type { Screen, ScreenContext, View } from "./screen";
 import { townScreen } from "./town";
@@ -32,10 +33,11 @@ const TABS: readonly TabRow[] = [
 ];
 
 /** Opens on the first tab there is, which is the work page. */
-export function homeScreen(ctx: ScreenContext): Screen {
+export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][number]["screen"] | null }): Screen {
   const node = el("div", "home-screen");
   const page = el("main", "tab-page");
   const nav = el("nav", "tab-bar");
+  const newest = new Newest(ctx);
   let view: View | null = null;
   let on: TabRow["id"] | null = null;
   const tabs = TABS.map((row) => {
@@ -50,13 +52,14 @@ export function homeScreen(ctx: ScreenContext): Screen {
   });
   const tabCtx: TabContext = { ...ctx, toPlace: (place) => { go("town"); open()?.tab?.showPlace?.(place); } };
   nav.append(...tabs.map((t) => t.button));
-  node.append(page, nav);
+  node.append(newest.node, page, nav);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
   function go(id: TabRow["id"]): void {
     if (id === on || !view) return;
     open()?.tab?.left?.();
     on = id;
+    last.tab = id;
     const t = open();
     if (!t) return;
     t.tab ??= t.row.make(tabCtx);
@@ -69,7 +72,8 @@ export function homeScreen(ctx: ScreenContext): Screen {
     view = next;
     const opened = tabs.filter((t) => next.screens.some((s) => s.screen === t.row.id));
     const usable = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
-    if (!usable.some((t) => t.row.id === on)) { go(usable[0]!.row.id); return; }
+    if (!usable.some((t) => t.row.id === on)) { go((usable.find((t) => t.row.id === last.tab) ?? usable[0]!).row.id); return; }
+    newest.draw(next);
     open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
     nav.hidden = usable.length < 2;
     for (const t of tabs) {

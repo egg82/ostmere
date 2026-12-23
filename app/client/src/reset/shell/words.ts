@@ -5,10 +5,13 @@ import type { Wire } from "../../api/reset";
 /** Every one the page asks for. test/reset/words.test.ts holds them to the sheets. */
 export const WORDS = [
   "next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
-  "tab_work", "tab_town", "heading/new", "heading/under_way", "heading/could_start", "heading/stages", "new", "changed",
-  "ready_in", "out_until", "waiting_for", "short_of", "answer_cost", "answer_free", "stage_of", "stage_done", "stage_next", "stage_later",
+  "heading/waiting", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "answer_cost", "answer_free", "have",
+  "short_of", "answered", "change_for_now", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new",
+  "tab_work", "tab_town", "heading/new", "heading/under_way", "heading/could_start", "heading/stages",
+  "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
   "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
   "work_empty", "start", "stop", "hours", "many/hours",
+  "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many",
 ] as const;
 export type WordId = (typeof WORDS)[number];
 

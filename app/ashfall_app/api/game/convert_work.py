@@ -9,6 +9,9 @@ from . import work
 from .convert_words import link
 from .names import Names
 
+WORK = "hours"
+"""The sheets' id for an hour of work, beside the stores in a cost."""
+
 
 def percents(chances: tuple[Fraction, ...]) -> tuple[int, ...]:
     """Whole percents adding up to 100, for chances that add up to 1. One above nothing gets at least 1 and one short of certain at
@@ -37,13 +40,15 @@ def _kept(n: Names, r: Refusal) -> str:
 
 
 def answers(n: Names, q: QuestionView) -> list[work.Answer]:
-    return [_answer(n, a) for a in q.answers]
+    """All but one that can't be picked and has no reason to show: that one isn't on screen (SC18)."""
+    return [_answer(n, a) for a in q.answers if a.refusal is None or a.refusal.why is not Why.GREYED or a.refusal.line is not None]
 
 
 def _answer(n: Names, a: AnswerView) -> work.Answer:
     return work.Answer(
         answer=a.answer, button=a.lines[0], sections=[work.Section(heading=h, text=t) for h, t in a.sections],
-        cost=_price(n, a.cost), cost_work=a.hours, blocked=block(n, a.refusal), stands=a.stands,
+        cost=_price(n, a.cost), cost_work=a.hours,
+        work_name=n(Named.STORE, WORK) if a.hours else None, blocked=block(n, a.refusal), stands=a.stands,
     )
 
 

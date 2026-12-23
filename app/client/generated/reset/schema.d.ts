@@ -33,11 +33,13 @@ export interface components {
             /** Cost */
             cost: components["schemas"]["Price"][];
             cost_work: components["schemas"]["HandSeconds"];
+            /** @description What to call those hours, after their number. Null: it costs none. */
+            work_name: components["schemas"]["Words"] | null;
             /** @description Null: it can be picked. */
             blocked: components["schemas"]["Block"] | null;
             /**
              * Stands
-             * @description How things stand now, for a question that can be changed.
+             * @description How things stand now, for a question that can be changed or is asked again.
              */
             stands: boolean;
         };
@@ -263,8 +265,6 @@ export interface components {
             /** Answers */
             answers: components["schemas"]["Answer"][];
             told: components["schemas"]["Words"];
-            /** @description What ends the chance. */
-            until: components["schemas"]["Words"];
         };
         /**
          * Chapter
@@ -834,6 +834,11 @@ export interface components {
             again: boolean;
             /** @description What waits on it. Null: it can be left, and the page says in its own words that going past it settles it. */
             holds: components["schemas"]["Words"] | null;
+            /**
+             * Soon
+             * @description Going past it settles it at once, not a day later. False where `holds` or `again` is given: those are never settled so.
+             */
+            soon: boolean;
             /** Links */
             links: components["schemas"]["Link"][];
         };
