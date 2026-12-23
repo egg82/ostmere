@@ -11,8 +11,9 @@ from sheet_walk import one_visit
 from sheet_words import holds
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Name, Value
+from ashfall_app.design.conditions import ALWAYS, Join, Name, Value
 from ashfall_app.design.ids import BeatId, StateId
+from ashfall_app.design.records import OnStage
 from ashfall_app.engine.core.ids import CardId, LineKey, OfferId
 from ashfall_app.game.calendar import DAY, Asks, Calendar
 from ashfall_app.game.save import Save
@@ -24,6 +25,8 @@ LONG_AGO = 60
 """Days before the first visit compared when everything in the earlier stretches happened."""
 VISITS = (0, 0, 0, 3, 0, 0, 14, 0)
 """Days away before each visit compared. The second return comes once `just_back` can hold again."""
+MISSED = 0.2
+NEVER = Join(False, ())
 CALENDAR = (StateId("away"), StateId("just_back"))
 
 
@@ -87,22 +90,24 @@ class Watched(Table):
 
 
 def compare(made: Catalogue, sheets: list[Sheet], seed: int = 0) -> list[Compared]:
-    """The last of `sheets`, from the day it opens, by somebody who does every job."""
+    """The last of `sheets`, from the day it opens, by somebody who does every job. Player 0 has seen every scene before it. Any other
+    has missed some of the two stretches before, so that older scenes wait too."""
     book = _upto(made, sheets)
     run = Run(day=LONG_AGO - 0.5, visited=list(range(LONG_AGO)))
     table = Watched([replace(s, head=s.head | {"opens": "always"}) for s in sheets], run, lambda t: _game(book, t))
     run.at["start"] = (0, 0)
-    for sheet in sheets[:-1]:
-        _lived(run, sheet)
     order, rng = [c["id"] for s in sheets for c in s["play"]], Random(f"{seed} {sheets[-1].id}")
+    for sheet in sheets[:-1]:
+        missed = [b["id"] for b in sheet["beats"] if seed and sheet in sheets[-3:] and rng.random() < MISSED]
+        _lived(run, sheet, missed)
     for away in VISITS:
         one_visit(table, rng, 0.0, order, away)
     return table.compared
 
 
-def _lived(run: Run, sheet: Sheet) -> None:
-    """Every scene seen, every question answered with the first answer there was, every card done."""
-    for beat in sheet["beats"]:
+def _lived(run: Run, sheet: Sheet, missed: list[str]) -> None:
+    """Every scene seen but those `missed`, every question answered with the first answer there was, every card done."""
+    for beat in (b for b in sheet["beats"] if b["id"] not in missed):
         run.seen.append(beat["id"])
         run.at[beat["id"]] = (0, 0)
         run.put(beat["sets"])
@@ -129,9 +134,16 @@ def _game(book: Catalogue, table: Watched) -> Compared:
         return tuple(names(visit(save, book, _now(table.run), Asks.OPENS, Economy(table.run, out).seam())))
 
     # `out` can't say whom a scene waits for, so those scenes are barred here by the reader's own rule.
-    free = replace(book, beats={i: b for i, b in book.beats.items() if not set(b.waits_for) & set(jobs)})
-    unbarred = replace(free, beats={i: replace(b, hush=ALWAYS) for i, b in free.beats.items()})
+    free = replace(book, beats={i: replace(b, hush=NEVER) if set(b.waits_for) & set(jobs) else b for i, b in book.beats.items()})
+    unbarred = replace(free, beats={i: replace(b, hush=NEVER if b.hush is NEVER else ALWAYS) for i, b in free.beats.items()})
     return Compared(table.away_now, (), play(jobs, book), play({}, unbarred), play({}, free))
+
+
+def _untold(book: Catalogue, run: Run, finished: list[Finish]) -> list[Finish]:
+    """What was done before this visit, on whose stage a scene still waits."""
+    waiting = {b.lands for b in book.beats.values() if isinstance(b.lands, OnStage) and b.id not in run.seen}
+    now = {OnStage(f.card, f.stage) for f in finished}
+    return [Finish(at.card, at.stage, None, 0) for at in sorted(waiting - now, key=str) if run.stages.get(at.card, 0) >= at.stage]
 
 
 def _now(run: Run) -> int:
@@ -150,7 +162,7 @@ def _save(book: Catalogue, table: Watched) -> Save:
     states = {StateId(k): v for k, v in run.states.items() if k not in CALENDAR}
     story = replace(
         save.story, states=_plain(states), fixed=_plain({StateId(k): v for k, v in run.kept.items()}),
-        seen={BeatId(b): since[b] for b in run.seen}, since=since, owed=tuple(table.finished),
+        seen={BeatId(b): since[b] for b in run.seen}, since=since, owed=(*_untold(book, run, table.finished), *table.finished),
         asked={OfferId(o): Asked(since[o]) for o in run.asked}, said=frozenset(LineKey(x) for x in run.said),
         opened=frozenset(s.id for s in book.stretches))
     return replace(save, calendar=calendar, story=story)
