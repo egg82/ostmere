@@ -6,6 +6,7 @@ from itertools import product
 
 from sums.values import value
 from test_catalogue_sums import index
+from tests.game.past_opening import past_opening
 from tests.story import small as story
 
 from ashfall_app.design.cards import SetTo
@@ -79,7 +80,7 @@ def test_a_number_no_run_changes_is_the_one_the_sheets_reader_gives(made: Catalo
 
 
 def test_the_towns_named_numbers_are_worked_out_from_the_real_sheets(made: Catalogue) -> None:
-    save = new_save(made, 7, 20 * 3600)
+    save = past_opening(new_save(made, 7, 20 * 3600), made)
 
     def asked(name: str, **states: str) -> Answer:
         at = story.with_states(save, **states)
@@ -115,9 +116,9 @@ def test_r439_however_the_workings_were_paid_the_pages_line_counts_by_the_three_
     line = next(x for each in made.lines.values() for x in each if x.id == "hand.price.page_before")
     ways = [[{s: to.value for s, to in a.sets.items() if isinstance(to, SetTo) and (s == o or s.startswith("lost_"))}
              for a in made.questions[OfferId(o)].answers] for o in ("o_page", "o_far", "o_cold_page")]
-    paid = set[int]()
+    paid, new = set[int](), new_save(made, 7, 20 * 3600)
     for chosen in product(*ways):
-        save = story.with_states(new_save(made, 7, 20 * 3600), **{str(s): v for way in chosen for s, v in way.items()})
+        save = story.with_states(new, **{str(s): v for way in chosen for s, v in way.items()})
         facts = facts_of(save, made, Seam())
         assert isinstance(facts, KeptFacts)
         gone = sum(facts.value((Fact.STATE, f"lost_{p}")) is True for p in ("supper", "mark", "bowl"))

@@ -1,17 +1,25 @@
-"""The first scenes of the real game over HTTP and a real Postgres, each request made from the view before it."""
+"""The first scenes after the opening, in the real game over HTTP and a real Postgres, each request made from the view before it."""
+from sqlalchemy import update
+
+from ashfall_app.db.tables import towns
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.sides import words
+from ashfall_app.game.save import encode
 from ashfall_app.game.show.own import OWN_WORDS
 from tests.economy.small import HOUR
+from tests.game.past_opening import past_opening
 from tests.saves.towns.conftest import Town
 from tests.story.conftest import made
 
 __all__ = ["made"]
 
 
-def test_a_new_game_is_played_to_its_first_answer_and_opened_again(town: Town, made: Catalogue):
+def test_a_town_past_its_opening_is_played_to_its_first_answer_and_opened_again(town: Town, made: Catalogue):
     town.serve(catalogue=made)
-    began = town.post("", {"second_of_day": 75600}).json()["view"]
+    town.post("", {"second_of_day": 75600})
+    with town.engine.begin() as conn:
+        conn.execute(update(towns).values(state=encode(past_opening(town.save(), made))))
+    began = town.open()["view"]
     assert (began["scene"], began["questions"], began["actions"]) == (None, [], 0)
     assert began["town"] in {case.value for s in made.screens if s.kind == "pages" and s.id == "town" for case in words(s.fields["name"])}
     assert {w["word"] for w in began["own_words"]} == set(OWN_WORDS)

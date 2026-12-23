@@ -33,6 +33,7 @@ from .settling.spans import moved, reaches
 from .shares import NONE, Table, Worker
 from .state import CardState, Economy, Finished, Trip
 from .bill.prices import at_once
+from .limits import cellar
 from .limits.floors import backings_now
 from .limits.held import how_held
 from .limits.levels import kept
@@ -213,9 +214,11 @@ def events(at: Instant) -> list[int]:
     economy = at.town.economy
     out: list[int | None] = [economy.dusk]
     marked = [*turns(Seen(at.town, at.table, at.full, at.workers, at.day)), *marks(at.town)]
+    out += cellar.turns(at.town, at.table)
+    packed = cellar.left(at.town) is not None
     for store, rate in at.table.rates.items():
         there = amount_in(economy, store)
-        lines = [at.caps[store] + (there > at.caps[store]), *([at.caps[store] - _an_hour(at, store)] if store in economy.parted else []),
+        lines = [*([] if packed and store in cellar.BOTH else [at.caps[store] + (there > at.caps[store])]), *([at.caps[store] - _an_hour(at, store)] if store in economy.parted else []),
                  *(p.resume_at for p in economy.pauses if p.store == store), *(m for s, m in marked if s == store),
                  *(math.ceil(b.floor * QUANTITY_SCALE) + 1 for b in open_backings(at.town) if b.reserve == store)]
         out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in lines]
@@ -234,11 +237,9 @@ def events(at: Instant) -> list[int]:
 
 def after(at: Instant, to: int) -> Economy:
     economy = at.town.economy
-    stores = dict(economy.stores)
-    for store in {*stores, *at.table.rates}:
-        there = amount_in(economy, store)
-        value = there + moved(at.table.rates.get(store, NONE), economy.time, to)
-        stores[store] = put(max(0, min(value, max(there, at.caps[store]))), to)
+    was = {s: amount_in(economy, s) for s in sorted({*economy.stores, *at.table.rates})}
+    amounts = {s: there + moved(at.table.rates.get(s, NONE), economy.time, to) for s, there in was.items()}
+    cellar.held_to(at.town, was, amounts, at.caps)
     tallies = tallied(at.town.plan, economy.tallies, at.table.lines, economy.time, to)
     cards = dict(economy.cards)
     for (card, store), rate in at.table.piles.items():
@@ -253,7 +254,7 @@ def after(at: Instant, to: int) -> Economy:
     claims = tuple(c for n, claim in enumerate(economy.claims) if (c := worked(claim, moved(pace(at.owed.get(n, NONE)), economy.time, to), at.town.plan.awaiting, to)))
     if to > economy.time and digging(at.town.plan, at.table):
         tallies[DUG] = economy.dusk
-    return replace(counted(at.town, at.table.each, to), time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims,
+    return replace(counted(at.town, at.table.each, to), time=to, stores={s: put(n, to) for s, n in amounts.items()}, cards=cards, claims=claims,
                    skills=practised(at.town, at.table.each, to), tallies=tallies, last_work=last_work(at, to))
 
 
@@ -279,6 +280,8 @@ def _parted(at: Instant, store: StoreId, dry: bool) -> bool:
     and be stopped by the next. What is left in one that nothing here fills any more is used.
     Whether what fills it happens to stand still is no reason: two stores could then stop and start each other each second."""
     rate, there, top = at.table.rates.get(store, NONE), amount_in(at.town.economy, store), at.caps[store]
+    if (packed := cellar.stays_packed(at.town, at.table, store)) is not None:
+        return packed
     if store in at.town.economy.parted and 0 < there < top:
         return store in at.filled and (dry or there >= top - _an_hour(at, store))
     held = any(abs(x.gets) < abs(x.want) for x in at.table.lines if x.store == store)

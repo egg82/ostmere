@@ -17,7 +17,7 @@ ENGINE = Path(__file__).resolve().parents[3] / "content" / "reset" / "requiremen
 
 def is_walk(card: dict[str, Any]) -> bool:
     """Design answer 286: a party's card that takes time out or crosses. No other party card is a walk."""
-    return isinstance(card["who"], dict) and bool(card.get("hours_out") or card.get("crosses"))
+    return isinstance(card.get("who"), dict) and bool(card.get("hours_out") or card.get("crosses"))
 
 
 @cache

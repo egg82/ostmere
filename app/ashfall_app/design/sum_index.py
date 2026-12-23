@@ -163,7 +163,7 @@ class Index:
         if beat not in self.beats:
             raise Bad(f"unknown beat {beat}")
         moved: list[Record] = self.beats[beat].get(kind) or []
-        if not any(item_key(g["what"]) == item for g in moved):
+        if not any(item_key((g.get("part") or {"of": g["what"]})["of"]) == item for g in moved):
             raise Bad(f"{beat} {kind} no {item}")
 
     def _store(self, _kind: str, arg: str) -> None:

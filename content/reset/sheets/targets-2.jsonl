@@ -136,8 +136,6 @@
 {"field": "gift", "phrase": "smoked strips, as many as the cellar has room left for, 48 at most", "kind": "store", "ids": ["smoked_strips"], "upto": "room"}
 {"field": "gift", "phrase": "meals of roots, as many as the cellar has room left for, 48 at most", "kind": "store", "ids": ["meals"], "upto": "room"}
 {"field": "gift", "phrase": "smoked strips, as many as there are, up to this many", "kind": "store", "ids": ["smoked_strips"], "upto": "stock"}
-{"field": "gift", "phrase": "wraps cut to fit a six-year-old", "kind": "store", "ids": ["game:wraps"]}
-{"field": "gift", "phrase": "meals inside the larder", "kind": "store", "ids": ["game:larder_meals"]}
 {"field": "per", "phrase": "face", "kind": "place", "ids": ["game:face"]}
 {"field": "also", "phrase": "iv-3/ward_case", "kind": "card", "ids": ["iv-3/lift_long", "iv-3/lift_short"]}
 {"field": "also", "phrase": "iv-4/lens_case", "kind": "card", "ids": ["iv-4/lens_lift"]}

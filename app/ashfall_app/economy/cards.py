@@ -5,11 +5,11 @@ from dataclasses import replace
 from enum import Enum
 from fractions import Fraction
 
-from ..design.cards import Again, ByCrew, ByParty, Card, Sets, SetTo
+from ..design.cards import Again, ByParty, Card, Sets, SetTo
 from ..design.conditions import Fact, Facts, Value
 from ..design.evaluate import first
 from ..design.effects import PersonTarget, StateTarget
-from ..design.ids import OPENING, PLAYER, PersonId, StateId
+from ..design.ids import PLAYER, PersonId, StateId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
@@ -20,7 +20,7 @@ from .fires import taken_along
 from .food import fed
 from .hands.by_share import by_share
 from .hands.mixes import has_share
-from .stages import between, by_level, finished, goes, needs_met, own_days, price
+from .stages import between, by_level, finished, goes, needs_met, own_days, price, takes_hands, taps
 from .state import CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
 from .skills.learning import came_back
@@ -72,16 +72,6 @@ def _short(town: Town, card: Card) -> bool:
     """The pile and what is in the store come to less than that. A store always has room for the largest single price."""
     pile = state_of(town.economy, card.id).pile
     return any(n - pile.get(store, 0) > spare(town, store) for store, n in asks(town, card, goes_now(town, card)).items())
-
-
-def taps(card: Card, facts: Facts) -> bool:
-    """A card with stages that the player does, and one whose outcome a crew brings, wait to be sent (ruling 339). A party's own is
-    whoever picks it."""
-    if card.passes or card.again is Again.TAP:
-        return card.again is Again.TAP
-    mine = card.stages is not None and isinstance(card.doer, ByCrew) and card.doer.crew == PersonTarget(PLAYER)
-    rolls = bool(card.outcomes) and isinstance(card.doer, ByCrew) and not card.at_once
-    return not card.at_dawn and (mine or rolls or bool(own_days(card, facts)))
 
 
 def _untapped(town: Town, card: Card) -> bool:
@@ -163,7 +153,7 @@ def _start(town: Town, card: Card) -> Economy:
     started = replace(state, chances=chances, work=Segment(economy.time, state.given, 0), given=0, paid=took, ends=None if lasts is None else economy.time + lasts, trip=trip, pile=pile,
                       pays=frozenset(e.id for e, _ in card.pays if facts.holds(e.when)) if card.passes else None,
                       settings=settings, whole_day=bool(days), next_party=() if once else state.next_party)
-    if lasts is None and not card.passes and card.stretch == OPENING and isinstance(card.doer, ByCrew) and taps(card, facts) and state.tapped:
+    if takes_hands(card, facts) and state.tapped:
         economy = replace(economy, days={**economy.days, PLAYER: replace(economy.days.get(PLAYER, Day(None)), tap=card.id)})
     stores = dict(economy.stores)
     for store, n in took.items():

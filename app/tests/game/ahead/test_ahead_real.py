@@ -10,6 +10,7 @@ from ashfall_app.game.show.desk import desk
 from ashfall_app.game.known import Seam
 from tests.economy.small import HOUR
 from tests.game.late_save import Ids, late_save
+from tests.game.past_opening import past_opening
 from tests.story.conftest import made
 
 __all__ = ["made"]
@@ -17,7 +18,7 @@ HALF = 12 * HOUR
 
 
 def test_what_it_says_of_a_new_game_is_what_then_happens(made: Catalogue) -> None:
-    save = visit(new_save(made, 7, 20 * HOUR), made, 0, True).save
+    save = visit(past_opening(new_save(made, 7, 20 * HOUR), made), made, 0, True).save
     got = forecast(save, made, HALF)
     assert isinstance(got, Forecast) and got.until == HALF and got.landings and got.fills
     then = advance(save, made, HALF)

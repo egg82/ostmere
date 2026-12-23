@@ -21,7 +21,8 @@ from .settling.day import brought
 from .shares import NONE
 from .state import Economy
 from .limits.floors import spare
-from .stores import FED_LAST, LAMP_OIL, Town, acts, amount_in, amounts, tonight
+from .limits.held import FED_LAST
+from .stores import LAMP_OIL, Town, acts, amount_in, amounts, tonight
 
 LIT = frozenset({OIL_OUT, OIL_LOW})
 """The states whose lamps are out, which a dusk reads as if none were."""

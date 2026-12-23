@@ -18,7 +18,7 @@ don't meet it."""
 
 @cache
 def sheets() -> list[sheet_model.Sheet]:
-    return sheet_model.closed(sheet_model.load(SHEETS))
+    return sheet_model.closed(sheet_model.played(sheet_model.load(SHEETS)))
 
 
 def act_of(stretch: str) -> str:

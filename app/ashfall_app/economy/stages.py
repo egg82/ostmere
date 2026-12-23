@@ -2,9 +2,11 @@
 from collections.abc import Mapping
 from fractions import Fraction
 
-from ..design.cards import Again, ByParty, Card
+from ..design.cards import Again, ByCrew, ByParty, Card
 from ..design.conditions import ALWAYS, Facts
+from ..design.effects import PersonTarget
 from ..design.evaluate import first
+from ..design.ids import OPENING, PLAYER
 from ..engine.core.ids import StoreId
 from .state import CardState
 
@@ -41,6 +43,21 @@ def price(card: Card, facts: Facts) -> Mapping[StoreId, Fraction]:
 
 def own_days(card: Card, facts: Facts) -> Fraction:
     return (first(card.inputs, facts.holds) or {}).get(OWN_DAYS, Fraction(0))
+
+
+def taps(card: Card, facts: Facts) -> bool:
+    """A card with stages that the player does, and one whose outcome a crew brings, wait to be sent (ruling 339). A party's own is
+    whoever picks it."""
+    if card.passes or card.again is Again.TAP:
+        return card.again is Again.TAP
+    mine = card.stages is not None and isinstance(card.doer, ByCrew) and card.doer.crew == PersonTarget(PLAYER)
+    rolls = bool(card.outcomes) and isinstance(card.doer, ByCrew) and not card.at_once
+    return not card.at_dawn and (mine or rolls or bool(own_days(card, facts)))
+
+
+def takes_hands(card: Card, facts: Facts) -> bool:
+    """A tap of it has all of the player's hands until its bar is full."""
+    return taps(card, facts) and card.stretch == OPENING and isinstance(card.doer, ByCrew) and not card.passes and not own_days(card, facts)
 
 
 def unlisted(card: Card) -> bool:

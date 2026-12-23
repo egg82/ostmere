@@ -278,3 +278,7 @@ class Effect:
     """The id of its words in the list of what is out."""
     claim_as: str | None = None
     """The id of its words on the day bar, where it takes some of somebody's day."""
+    but: tuple[PersonId, ...] = ()
+    """Whoever it leaves out, where `of` is a word for several people."""
+    cards: tuple[CardId, ...] = ()
+    """Whose hurts count, for what comes with a fresh hurt."""

@@ -2,9 +2,19 @@
 from collections.abc import Mapping
 
 from ...design.evaluate import first
+from ...design.ids import EffectId, StateId
 from ...engine.core.ids import CardId, StoreId
 from ..shares import Held, Source
-from ..stores import EMPTY, FED_LAST, Town, amount_in, is_short, open_backings
+from ..stores import DRY_WOOD, LAMP_OIL, Town, amount_in, is_short, open_backings
+from .cellar import packed
+
+EMPTY: Mapping[StoreId, StateId] = {DRY_WOOD: StateId("wood_out"), StoreId("charwood"): StateId("charwood_out"),
+                                    StoreId("fat"): StateId("no_fat")}
+"""The state that says each of these is empty. Its `goes_out` is what goes out, and in which order (EN56)."""
+FED_LAST: Mapping[StoreId, tuple[EffectId, ...]] = {LAMP_OIL: tuple(EffectId(name) for name in (
+    "iv-7/r_road_plain_oil", "iv-7/r_carry_oil", "iv-7/r_beacon_oil", "iv-7/r_lodge_plain_oil", "v-3/r_crew_lit_oil"))}
+"""What has only what all the others leave of an empty store: the lamps of the road north (EN129). No field in the sheets tells them
+from the town's."""
 
 
 def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapping[StoreId, int]) -> dict[StoreId, Held]:
@@ -12,7 +22,8 @@ def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapp
     out: dict[StoreId, Held] = {}
     for store, top in caps.items():
         there, parted, dry = amount_in(town.economy, store), store in town.economy.parted, is_short(town.economy, store)
-        out[store] = Held(there >= top, there == 0 or parted and dry, there >= top or parted and not dry, there > top,
+        full = there >= top or packed(town, store)
+        out[store] = Held(full, there == 0 or parted and dry, full or parted and not dry, there > top,
                           tuple(card for card, s in wants if s == store), behind.get(store),
                           town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()))
     return out

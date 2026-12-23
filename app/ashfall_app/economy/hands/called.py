@@ -7,10 +7,10 @@ from ...design.ids import PLAYER
 from ...engine.core.ids import CardId, StoreId
 from ..cards import Wait, started, state_of, waits
 from ..shares import Table
-from ..stages import finished, under_way
+from ..stages import finished, takes_hands, under_way
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
-from .by_share import can_share, lent
+from .by_share import lent
 from .heads import controlling
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, running,
                         tapped, untapped)
@@ -27,16 +27,16 @@ def begins(town: Town, table: Table) -> Economy:
 
 
 def _handed(town: Town) -> Economy:
-    """A bar that a share began has all of the hands once its card is tapped."""
+    """A bar that a share began, or that was cut in on, has all of the hands once its card is tapped."""
     economy, day = town.economy, town.economy.days.get(PLAYER, Day(None))
     for card, state in economy.cards.items():
-        if day.tap is None and state.tapped and can_share(town.plan.catalogue.cards[card]) and under_way(state):
+        if day.tap is None and state.tapped and takes_hands(town.plan.catalogue.cards[card], town.facts) and under_way(state):
             return replace(economy, days={**economy.days, PLAYER: replace(day, tap=card)})
     return economy
 
 
 def _tappable(town: Town, card: Card) -> bool:
-    return waits(town, card) == (Wait.TAP,) or lent(state_of(town.economy, card.id), card)
+    return waits(town, card) == (Wait.TAP,) or lent(state_of(town.economy, card.id), card, town.facts)
 
 
 def _left(town: Town, table: Table) -> Economy:
@@ -92,13 +92,15 @@ def _done(town: Town, entry: Queued) -> bool:
 
 
 def _next(town: Town, table: Table) -> Economy:
-    """The entry that controls is tapped if only a tap holds it back. It waits while a rule's mix runs, and for hands if it needs them."""
+    """The entry that controls is tapped if only a tap holds it back. It waits while a rule's mix runs, unless its bar was
+    begun and left, and for hands if it needs them."""
     head = controlling(town, table)
     if head is None or isinstance(head, QueuedMix):
         return town.economy
     card, day = town.plan.catalogue.cards[head.card], town.economy.days.get(PLAYER, Day(None))
     now = _without_own(town, day)
-    if now.mix is not None or now.card is not None and not card.passes:
+    left_off = isinstance(head, QueuedTap) and lent(state_of(town.economy, card.id), card, town.facts)
+    if now.mix is not None and not left_off or now.card is not None and not card.passes:
         return town.economy
     if isinstance(head, QueuedRun):
         return tapped(town.economy, card.id) if can_begin(town, card.id) else town.economy

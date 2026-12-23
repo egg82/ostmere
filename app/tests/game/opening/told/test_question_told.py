@@ -9,7 +9,7 @@ from ashfall_app.game.api import view
 from ashfall_app.game.screen import QuestionView
 from ashfall_app.story.state import Asked, Since
 from tests.api.reset.view_made import made_view
-from tests.design.opening.opening_sheets import with_the_opening
+from tests.design.opening.opening_sheets import first_two
 from tests.game.opening.player import catalogue
 from tests.game.shown.test_view_small import ASH, begun, book
 
@@ -44,7 +44,7 @@ def test_the_real_openings_has_none_and_words_of_its_own() -> None:
 
 
 def test_a_later_question_without_it_is_a_fault() -> None:
-    found = {p: t for p, t in with_the_opening().items() if "/" not in p or p.split("/")[0] in ("i-0", "i-1")}
+    found = first_two()
     offers = [json.loads(line) for line in found["i-1/offers.jsonl"].splitlines()]
     name = offers[0]["id"]
     del offers[0]["told"]

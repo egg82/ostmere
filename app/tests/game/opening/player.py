@@ -19,12 +19,11 @@ from ashfall_app.game.api import Done, act, advance, new_save, view, visit
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
-from tests.design.opening.opening_sheets import with_the_opening
+from tests.design.opening.opening_sheets import NEW_NAMES, first_two
+from tests.design.test_compile_sheets import files
 from tests.economy.small import DAY, HOUR
 
 Row = dict[str, Any]
-NEW_NAMES = {"scavenge": "scavenge_opening"}
-"""Main's names that the sheets had to change."""
 HANDS = MixId("hands")
 SKILLS = ("scavenging", "woodcutting", "foraging", "cooking")
 """Main starts every skill at level 1."""
@@ -36,10 +35,7 @@ FELT = ("cold", "hungry", "tired")
 
 def catalogue(whole: bool = False) -> tuple[Catalogue, tuple[str, ...]]:
     """With only the stretch after the opening, unless `whole`: a play then takes a tenth of the time, and comes to the same."""
-    found = with_the_opening()
-    if not whole:
-        found = {path: text for path, text in found.items() if "/" not in path or path.split("/")[0] in ("i-0", "i-1")}
-    return compile_found(found)
+    return compile_found(files() if whole else first_two())
 
 
 @dataclass

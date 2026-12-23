@@ -11,12 +11,12 @@ from ashfall_app.design.evaluate import first as chosen
 from ashfall_app.design.sides import words
 from ashfall_app.design.cards import Sets, SetTo
 from ashfall_app.design.conditions import Condition, Fact, Facts
-from ashfall_app.design.effects import StoreTarget
+from ashfall_app.design.effects import On, StoreTarget
 from ashfall_app.design.evaluate import reads
 from ashfall_app.design.ids import EffectId, StateId
 from ashfall_app.design.records import Line, Slot
 from ashfall_app.economy.state import CardShare
-from ashfall_app.engine.core.ids import CardId, LineKey, OfferId
+from ashfall_app.engine.core.ids import CardId, LineKey, OfferId, StoreId
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import View
@@ -62,6 +62,8 @@ def may(save: Save, catalogue: Catalogue) -> May:
                       and (q.id in save.story.answered or save.story.states.get(StateId(q.id)) is not None)}
     stores = {*save.economy.stores, *(s for c in cards for case in catalogue.cards[CardId(c)].inputs for s in case.value)}
     bill = [b for b in catalogue.bill if facts.holds(b.joins) and not (b.leaves and facts.holds(b.leaves))]
+    if any(e.on in (On.SHARE, On.HOURS) for q in questions for a in catalogue.questions[OfferId(q)].answers for case in a.cost for e in case.value):
+        stores.add(StoreId("hours"))  # the word its button's hours of work are counted in
     stores |= {t.store for b in bill for i in b.price if (e := catalogue.effects.get(EffectId(i))) for t in e.reaches if isinstance(t, StoreTarget)}
     moved = {s for x in save.story.unshown for s in x.moved}
     asks = {p for q in questions for p in catalogue.questions[OfferId(q)].who}
@@ -104,6 +106,9 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
             yield from (case.value for case in cases) if held else (now,) if now else ()
     for card in cards:
         yield from _held(catalogue, facts, f"card:{card}", held)
+        for fact, step in {name for when in catalogue.cards[CardId(card)].needs.values() for name in reads(when)}:
+            if fact is Fact.DONE:   # what the card waits for is named as the old game has it, on screen or not
+                yield from (f"{name} ×{{n}} · have {{have}}" for name in _held(catalogue, facts, f"card:{step}", held))
     for q in questions:
         yield from _held(catalogue, facts, f"card:{q}", held)
         asked = catalogue.questions[OfferId(q)]

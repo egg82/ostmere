@@ -1,15 +1,20 @@
 """What a gift or a take comes to in a store (EN21). The one place it is worked out: the story fills a scene's lines from it, and
 the economy puts the same figure in the store."""
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from fractions import Fraction
+from typing import Protocol
 
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from ..conditions import ALWAYS
-from ..effects import Bound
-from ..ids import StateId
+from ..conditions import ALWAYS, Condition
+from ..effects import Bound, Effect
+from ..ids import EffectId, StateId
 from ..records import Move
+
+
+class Holds(Protocol):
+    def holds(self, when: Condition) -> bool: ...
 
 
 @dataclass(frozen=True)
@@ -20,14 +25,13 @@ class Held:
     room: int | None
     """What it would still take in, as whoever calls has worked it out: the store's own room and, for a gift, what the open builds'
     piles still want of it as well. None is a store with no cap."""
-    part_of: StoreId | None = None
-    """The store that this is only a part of."""
 
 
-def comes_to(move: Move, held: Held, count: int = 1) -> int:
+def comes_to(move: Move, held: Held, count: int = 1, inside: int | None = None) -> int:
     """What goes into the store, below 0 for out of it, in engine units, a part of one rounded down. `count` is the value of the
-    state `move.each` names. `move.when` isn't looked at."""
-    whole = held.stock if move.part else count * QUANTITY_SCALE
+    state `move.each` names, and `inside` what is in the part of the store that `move.inside` is about. `move.when` isn't looked at."""
+    whole = held.stock if inside is None else inside
+    whole = whole if move.part else count * QUANTITY_SCALE
     limits = [int(move.amount * whole)]
     if move.takes:
         limits.append(held.stock - int(move.leaves * QUANTITY_SCALE))
@@ -39,12 +43,19 @@ def comes_to(move: Move, held: Held, count: int = 1) -> int:
     return -size if move.takes else size
 
 
-def of_the_whole(move: Move, held: Held) -> Move:
-    """A take from a part of a store as the same amount out of the store itself. What is in the part is read as the scene starts, since
-    what the scene sets may end it. Any other move is left as it is."""
-    if held.part_of is None:
+def in_part(move: Move, held: Held, rates: Mapping[EffectId, Effect], facts: Holds) -> int | None:
+    """What is in the part of the store that the move is about, in engine units. None while none of its rates holds."""
+    shares = [e.amount for e in (rates[name] for name in move.inside) if facts.holds(e.when) and isinstance(e.amount, Fraction)]
+    return int(held.stock * shares[0]) if shares else None
+
+
+def of_the_whole(move: Move, held: Held, rates: Mapping[EffectId, Effect], facts: Holds) -> Move:
+    """A take from a part of a store as the same amount out of the store itself. `facts` are those the scene starts with, since what it
+    sets may end the part. Any other move is left as it is."""
+    if not move.inside:
         return move
-    return Move(ALWAYS, held.part_of, Fraction(-comes_to(move, held), QUANTITY_SCALE), takes=True)
+    size = -comes_to(move, held, inside=in_part(move, held, rates, facts) or 0)
+    return Move(ALWAYS, move.store, Fraction(size, QUANTITY_SCALE), takes=True)
 
 
 def come_to(moves: Iterable[Move], store: Callable[[StoreId], Held], count: Callable[[StateId], int]) -> dict[StoreId, int]:

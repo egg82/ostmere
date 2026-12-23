@@ -130,14 +130,6 @@
 {"kind": "triggers", "id": "t_n1_works", "field": "orders", "value": [{"tap_card": "n1_forage"}], "part": "F1t"}
 {"kind": "triggers", "id": "t_her_rule", "field": "when", "value": {"test": "at_least", "subject_kind": "lane_rules", "id": "n1", "value": 1}, "part": "F1t"}
 {"kind": "triggers", "id": "t_her_rule", "field": "line_keys", "value": ["l_her_rule"], "part": "F1t"}
-{"kind": "camp", "id": "camp_1", "field": "pays_key", "value": "camp_pays_1", "part": "F1h"}
-{"kind": "camp", "id": "camp_2", "field": "pays_key", "value": "camp_pays_2", "part": "F1h"}
-{"kind": "camp", "id": "camp_3", "field": "pays_key", "value": "camp_pays_1", "part": "F1h"}
-{"kind": "camp", "id": "camp_4", "field": "pays_key", "value": "camp_pays_4", "part": "F1h"}
-{"kind": "camp", "id": "camp_5", "field": "pays_key", "value": "camp_pays_5", "part": "F1h"}
-{"kind": "camp", "id": "camp_6", "field": "pays_key", "value": "pays_unknown", "part": "F1h"}
-{"kind": "camp", "id": "camp_7", "field": "pays_key", "value": "camp_pays_1", "part": "F1h"}
-{"kind": "camp", "id": "camp_8", "field": "pays_key", "value": "pays_unknown", "part": "F1h"}
 {"kind": "offers", "id": "o_cart_go", "field": "queues", "value": ["walk_ridge"], "part": "F1k"}
 {"kind": "places", "id": "p_ridge", "field": "whole", "value": {"id": "p_ridge", "stamp": "mountain", "at": [0, 2], "reveal": {"unlock_kind": "card", "id": "walk_ridge"}, "label_key": "place_ridge", "walks": ["walk_ridge"]}, "part": "F1h"}
 {"kind": "skills", "id": "scavenging", "field": "levels", "value": [{"level": 2, "pays_key": "pays_find"}, {"level": 3, "pays_key": "pays_find"}, {"level": 4, "pays_key": "pays_unknown"}], "part": "F1d"}

@@ -2,7 +2,7 @@
 from collections import Counter
 from typing import Any
 
-from tests.game.opening.player import NEW_NAMES
+from tests.design.opening.opening_sheets import NEW_NAMES
 from tests.game.opening.waits import waits
 
 Row = dict[str, Any]

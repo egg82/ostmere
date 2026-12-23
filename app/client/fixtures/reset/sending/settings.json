@@ -604,6 +604,7 @@
   "party_order": [],
   "bill": null,
   "roads": [],
+  "camp": null,
   "felt": [],
   "needs": [],
   "picture": {
@@ -1667,6 +1668,30 @@
    {
     "word": "none_short",
     "text": "No place goes short."
+   },
+   {
+    "word": "rules",
+    "text": "Rules"
+   },
+   {
+    "word": "rule_under",
+    "text": "When {store} is under {n}, until it's back to {m}: {mix}"
+   },
+   {
+    "word": "rule_over",
+    "text": "When {store} reaches {n}, until it's down to {m}: {mix}"
+   },
+   {
+    "word": "rule_season",
+    "text": "{season}: {mix}"
+   },
+   {
+    "word": "rule_else",
+    "text": "Otherwise: {mix}"
+   },
+   {
+    "word": "rule_passed",
+    "text": "{mix} can't run, so this rule is passed over."
    },
    {
     "word": "heading/goal",

@@ -11,12 +11,12 @@ from ..design.ids import OPENING, PLAYER, BillId, CrewId, PersonId, StateId
 from ..economy import orders
 from ..economy.bill.paying import Paid, lacking
 from ..economy.bill.prices import by_hand, on_list, price, reordered
-from ..economy.cards import is_open, state_of, taps
+from ..economy.cards import is_open, state_of
 from ..economy.hands.by_share import lent
 from ..economy.hands.mixes import retired_in, shares_of
 from ..economy.hands.people import crews_now, in_town
 from ..economy.skills.tops import lift_of
-from ..economy.stages import between, finished
+from ..economy.stages import between, finished, taps
 from ..economy.state import CardShare, Mix, MixShare, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, Rule, SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShare, TapRule, Until
 from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
@@ -162,7 +162,7 @@ def _party(town: Town, card: Card, doer: ByParty, people: tuple[PersonId, ...]) 
 
 def _can_tap(town: Town, card: Card) -> bool:
     state = state_of(town.economy, card.id)
-    return taps(card, town.facts) and between(state, card) and not state.tapped or lent(state, card)
+    return taps(card, town.facts) and between(state, card) and not state.tapped or lent(state, card, town.facts)
 
 
 def _has(town: Town, mix: MixId) -> bool:

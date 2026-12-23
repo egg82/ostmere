@@ -18,13 +18,14 @@ CASES = {"inputs": "inputs", "work_hh": "work_hh", "skill": "skill", "hours_out"
 DRAWN = {"spot": "spot", "caption": "caption", "instead": "spot", "name": "name", "picture": "picture"}
 """The same on a page's record, where one value stays as it is, and a card's `spot`."""
 NUMBERS = {"amount", "work_hh", "hours", "odds", "slots", "seq", "stones", "days", "sized_hh", "cart_days", "by_itself", "least",
-           "stages", "stage", "order", "upto", "size"}
+           "stages", "stage", "order", "upto", "size", "by", "hands", "level"}
 NOTES = {
     "stretch": "hands_per_visit hands_source visits limit tinker starts_with title",
     "states": "about read_later", "beats": "where picture serves", "offers": "where serves",
     "play": "source who_words", "lines": "from", "rates": "what source", "crews": "source", "people": "job sprite",
     "scene": "at art", "screen": "why sound", "handover": "from", "pages": "why", "pictures": "shows art", "pieces": "shows how",
     "spots": "when during", "ui-words": "where serves from", "sum-names": "means", "bill": "", "sums": "", "poses": "wants",
+    "carried": "", "thresholds": "source", "opens": "source", "needs": "source",
 }
 """Words for people and where a thing came from, which format.md gives no part in the game."""
 
@@ -129,8 +130,10 @@ def _says(value: Any) -> bool:
 
 
 def said(kind: str, record: dict[str, Any]) -> dict[str, Any]:
-    """A state's `values` and a sound's `ends` are lists of names, and not the cases and the condition those words are elsewhere."""
+    """A state's `values` and a sound's `ends` are lists of names, and a level's `ends` a number, and not the cases and the condition those words
+    are elsewhere."""
     names = {k: record[k] for k in ("values", "ends") if kind in ("states", "screen") and k in record}
+    names |= {"ends": number(record["ends"])} if kind == "thresholds" else {}
     return full(normal({k: v for k, v in record.items() if k not in NOTES[kind].split() and k not in names}) | names)
 
 

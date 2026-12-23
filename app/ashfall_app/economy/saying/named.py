@@ -9,14 +9,13 @@ from ...design.ids import EffectId, StateId
 from ...design.saying.sums import Answer, NoNumber
 from ...design.saying.words import words
 from ...design.scenes.landing import stage_name
-from ...design.scenes.moves import Held, comes_to
+from ...design.scenes.moves import Held, comes_to, in_part
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from ..limits.inside import LARDER_MEALS, inside
 from ..limits.pools import left_standing
 from ..plan import HOURS
 from ..state import CardState
-from ..stores import DRY_WOOD, EATS, MEALS, acts, amount_in, amounts, cap, mouths, room_by
+from ..stores import DRY_WOOD, EATS, MEALS, STRIPS, acts, amount_in, amounts, cap, cellar_room, mouths
 from .asked import DAY, HOUR, TownAsked, amount, of
 
 def _fire_burn_night(town: TownAsked) -> Answer:
@@ -121,32 +120,38 @@ def _trees(town: TownAsked) -> Answer:
 
 
 def _saved(town: TownAsked) -> Answer:
-    """What the scene that takes from inside the larder leaves of what is there."""
-    there = inside(town.at.town, LARDER_MEALS)
-    take = next((m for beat in town.catalogue.beats.values() for m in beat.moves if m.takes and m.store == LARDER_MEALS), None)
+    """What the scene that takes from inside a part of the food leaves of what is there."""
+    held = Held(amount_in(town.at.town.economy, MEALS), None)
+    take = next((m for beat in town.catalogue.beats.values() for m in beat.moves if m.inside and m.store == MEALS), None)
+    there = None if take is None else in_part(take, held, town.catalogue.effects, town.facts)
     if there is None or take is None:
         raise NoNumber("nothing says what is inside")
-    return Fraction(there + comes_to(take, Held(there, None)), QUANTITY_SCALE)
+    return Fraction(there + comes_to(take, held, inside=there), QUANTITY_SCALE)
+
+
+def _iron_would_make(town: TownAsked) -> Answer:
+    """Whole iron, by what the forge's line takes for each. It needs no forge at work, as a line can ask before there is one."""
+    forge = town.catalogue.cards[CardId(FORGE)].standing
+    assert forge is not None
+    return Fraction(min(amount_in(town.at.town.economy, store) // (n * QUANTITY_SCALE) for store, n in forge.takes))
 
 
 def _roots_fit(town: TownAsked) -> Answer:
-    """In meals: the roots that the store and its cellar still have room for, and no part of a meal."""
+    """In meals, and no part of one."""
+    return Fraction(_fits(town, ROOTS) // ROOTS_A_MEAL)
+
+
+def _fits(town: TownAsked, store: StoreId) -> Fraction:
+    """What a gift to the cellar brings: what the store and its cellar have room for now, and no more than the cellar alone holds."""
     now = town.at.town
-    return Fraction(max(0, cap(now, ROOTS) - amount_in(now.economy, ROOTS)) // (ROOTS_A_MEAL * QUANTITY_SCALE))
+    return min(cellar_room(now, store), Fraction(max(0, cap(now, store) - amount_in(now.economy, store)), QUANTITY_SCALE))
 
 
-def _strips_fit(town: TownAsked) -> Answer:
-    """The cellar's room for meat, which raw meat and strips share one for one, less both."""
-    now = town.at.town
-    room = room_by(now, now.plan.cellar.get(MEAT, ()), Fraction(0))
-    return max(Fraction(0), room - Fraction(amount_in(now.economy, MEAT) + amount_in(now.economy, STRIPS), QUANTITY_SCALE))
-
-
-ROOTS, MEAT, STRIPS = StoreId("roots"), StoreId("meat"), StoreId("smoked_strips")
+ROOTS = StoreId("roots")
 ROOTS_A_MEAL = 2
 """As cook_pot takes them (format.md, "Rates": the cellar's roots are two to a meal)."""
 NEAR_TREES = StateId("near_trees")
-HUNT, FISHING = "hunt_deer", ("fish_all", "fish_some")
+HUNT, FISHING, FORGE = "hunt_deer", ("fish_all", "fish_some"), "make_iron"
 BEDS, WORK_PAID = "beds", "value:work_paid="
 PAGES, PRICES = ("lost_supper", "lost_mark", "lost_bowl"), ("supper", "mark", "bowl")
 NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
@@ -157,7 +162,7 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "rest_days_edith": _off_work("edith"), "rest_days_martin": _off_work("martin"), "days_since_post_stage": _post_stage,
     "pack_size": _pack, "map_sheets": _map_sheets,
     "herd_deer": lambda town: (_deer_back if town.facts.holds(Atom(Fact.SEEN, "X1")) else _deer_left)(town), "deer_now": _deer_back, "beds_dead_pool": _pool,
-    "cellar_room_roots": _roots_fit, "cellar_room_strips": _strips_fit,
-    "near_trees_left": _trees, "fire_meals_saved": _saved,
+    "cellar_room_roots": _roots_fit, "cellar_room_strips": lambda town: _fits(town, STRIPS),
+    "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
 }
 """One row for each `game:` name that the town works out."""

@@ -6,7 +6,9 @@ from ...design.cards import ByParty, Card
 from ...design.ids import OPENING, PersonId, StateId
 from ...economy.cardlife import parties
 from ...economy.cards import Wait, asks, base, is_open, send, set_now, state_of, waits
+from ...economy.hands.cut_in import busy_with, cuts_in
 from ...economy.limits.floors import spare
+from ...economy.stages import takes_hands
 from ...economy.state import Trip
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
@@ -88,8 +90,11 @@ def _cant_go(town: Town, card: Card, now: parties.Party) -> Refusal | None:
 def lacks(town: Town, card: Card) -> Refusal | None:
     """Why a tap of one of the opening's cards starts nothing. None too for a card of any later stretch, which keeps the tap."""
     others = tuple(why for why in waits(town, card) if why is not Wait.TAP)
-    if card.stretch != OPENING or not others:
+    if card.stretch != OPENING:
         return None
+    if not others:
+        busy = busy_with(town) if takes_hands(card, town.facts) and not cuts_in(town, card) else None
+        return Refusal(Why.BUSY, card=busy) if busy else None
     return Refusal(Why.SHORT, short=_short_of(town, card, asks(town, card, None))) if Wait.PILE in others else Refusal(
         Why.GREYED, waits=others, card=card.id)
 

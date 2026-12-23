@@ -15,6 +15,7 @@ from ashfall_app.game.joint import settled
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, encode
 from tests.economy.small import HOUR
+from tests.game.past_opening import past_opening
 from tests.saves.towns.conftest import Town
 from tests.story.conftest import made
 from tests.story.small import with_states
@@ -25,8 +26,8 @@ WALK, FUEL, BROUGHT = "carry_fuel", StoreId("peat"), StoreId("fuel_at_the_post")
 
 
 def ready(made: Catalogue) -> Save:
-    """A new game moved to where the walk is open, with fuel for two trips."""
-    save = new_save(made, 7, 20 * HOUR)
+    """A game past its opening, moved to where the walk is open, with fuel for two trips."""
+    save = past_opening(new_save(made, 7, 20 * HOUR), made)
     save = replace(save, story=replace(save.story, opened=save.story.opened | {StretchId("iii-5")}),
                    economy=replace(save.economy, stores={**save.economy.stores, FUEL: put(units(200), 0)}))
     return settled(with_states(save, seam="held", told_now="whole", post_way="keep", fuel_way="peat"), made, Seam())

@@ -131,6 +131,12 @@ def load(root: Path, upto: str | None = None) -> list[Sheet]:
     return sheets
 
 
+def played(sheets: list[Sheet]) -> list[Sheet]:
+    """The sheets that `play` and the random players begin in: without the opening, which app/tests/game/opening holds second by second against the old game's recording. What it hands over is in i-1's handover.jsonl."""
+    after = [s for s in sheets if s.id != OPENING]
+    return [Sheet(after[0].id, after[0].head | {"opens": "always"}, after[0].records), *after[1:]]
+
+
 @dataclass
 class Run:
     """One player's game so far. Everything here goes in the save file."""

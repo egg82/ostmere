@@ -8,11 +8,6 @@ from ashfall_app.design.effects import Effect, On
 from ashfall_app.design.ids import StateId
 from ashfall_app.design.cards import SetTo
 
-PLAYERS = StateId("player_is")
-"""A rate that is paired by what its outcomes set (ii-3/r_list_hurt) says in its words that the player isn't meant, who has days of their
-own there. No field says it."""
-
-
 def parts(when: Condition) -> list[Condition]:
     if isinstance(when, Join) and when.every:
         return [p for part in when.parts for p in parts(part)]
@@ -53,8 +48,8 @@ def ends(made: Catalogue, rate: Effect) -> dict[str, set[object]]:
     wants = [part for part in hurt if not isinstance(part, Not)]
     up = [b for b in made.beats.values() if days(parts(b.when)) and SetTo("town") in b.sets.values() and (not over or b.id in over)]
     named = [b for b in up if all(part in parts(b.when) for part in wants)]
-    noted = set_beside(made, hurt)
-    return {str(b.id): days(parts(b.when)) for b in named or [b for b in up if noted & states_in(parts(b.when)) and set(b.sets) != {PLAYERS}]}
+    noted, left_out = set_beside(made, hurt), {StateId(f"{person}_is") for person in rate.but}
+    return {str(b.id): days(parts(b.when)) for b in named or [b for b in up if noted & states_in(parts(b.when)) and not (b.sets and set(b.sets) <= left_out)]}
 
 
 def states_in(when: list[Condition]) -> set[tuple[str, object]]:

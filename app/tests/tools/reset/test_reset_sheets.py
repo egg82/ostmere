@@ -10,12 +10,12 @@ import sheet_check as check
 import sheet_conditions as conditions
 import sheet_standing as standing
 import sheet_walk as walk
-from sheet_model import Record, Run, Sheet, load, record, story_order
+from sheet_model import Record, Run, Sheet, load, played, record, story_order
 from sheet_play import Table
 from sheet_words import spoken
 from sheets import ROOT
 
-SHEETS = load(ROOT, "i-1")
+SHEETS = played(load(ROOT, "i-1"))
 ALL = [c["id"] for c in SHEETS[0]["play"]]
 
 

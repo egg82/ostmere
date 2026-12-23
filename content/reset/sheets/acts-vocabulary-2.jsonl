@@ -541,7 +541,6 @@
 {"field": "scope", "value": "worst_way", "what": "the states after-the-ending id"}
 {"field": "scope", "value": "wraps", "what": "the item in ui-words"}
 {"field": "scope", "value": "yard", "what": "the lift yard"}
-{"field": "for", "value": "three_days", "what": "every third day while the rate holds"}
 {"field": "scope", "value": "not for the city", "what": "only jobs in the city are barred"}
 {"field": "scope", "value": "no heavy work, no far jobs", "what": "light work in town is still done"}
 {"field": "scope", "value": "lowest", "what": "the least it can come to, not what it starts at"}

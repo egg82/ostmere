@@ -9,7 +9,7 @@ from ...economy.state import CardShare, Mix, QueuedMix, SkillAt, StoreLevel, Tap
 from ...engine.core.ids import CardId
 from ..screen import BillView, CardView, ClaimView, QuestionView, StoreView
 from ..told import EndedView, Spoken
-from ..work import DayView, Named
+from ..work import WORK, DayView, Named
 from ..actions import Refusal
 from .desk import Desk
 from .kept import kept_words
@@ -42,6 +42,8 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
         out |= c.if_empty.names if c.if_empty else {}   # first, so that the view's own words stand
     out |= {(Named.CARD, c): _card(d, c) for c in of_cards}
     out |= {(Named.STORE, s): own.get(f"item:{s}", "") for s in of_stores}
+    if any(a.hours for q in questions for a in q.answers):
+        out[Named.STORE, WORK] = own.get(f"item:{WORK}", "")
     out |= {(Named.PERSON, p): called(d, p, d.facts) for p in people}
     out |= {(Named.PLACE, p): page_name(d, p) or "" for p in places}
     out |= {(Named.SOURCE, k): _card(d, CardId(k)) for s in stores for k, _ in s.sources if k}

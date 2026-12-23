@@ -16,6 +16,7 @@ from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, encode
 from ashfall_app.story.state import Since
 from tests.economy.small import HOUR
+from tests.game.past_opening import past_opening
 from tests.saves.towns.conftest import Town
 from tests.story.conftest import made
 from tests.story.small import with_states
@@ -25,8 +26,8 @@ HUNT = CardId("hunt_wolf")
 
 
 def ready(made: Catalogue) -> Save:
-    """A new game moved to where the hunt is on the board."""
-    save = new_save(made, 7, 20 * HOUR)
+    """A game past its opening, moved to where the hunt is on the board."""
+    save = past_opening(new_save(made, 7, 20 * HOUR), made)
     story = replace(save.story, opened=save.story.opened | {StretchId("i-2")}, seen={**save.story.seen, BeatId("CO2"): Since(0, 0)})
     return settled(with_states(replace(save, story=story), martin_is="town"), made, Seam())
 

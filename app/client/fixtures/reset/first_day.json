@@ -525,6 +525,20 @@
   "party_order": [],
   "bill": null,
   "roads": [],
+  "camp": {
+   "title": "Burrow level 1",
+   "now": {
+    "since": 0,
+    "value": 43200000,
+    "rate": 1000,
+    "limit": null
+   },
+   "level_from": 36000000,
+   "level_to": 72000000,
+   "next": "level 2: the shelf holds 9 instead of 6",
+   "held_at": null,
+   "held_says": null
+  },
   "felt": [
    {
     "need": "n01",
@@ -1615,6 +1629,30 @@
    {
     "word": "none_short",
     "text": "No place goes short."
+   },
+   {
+    "word": "rules",
+    "text": "Rules"
+   },
+   {
+    "word": "rule_under",
+    "text": "When {store} is under {n}, until it's back to {m}: {mix}"
+   },
+   {
+    "word": "rule_over",
+    "text": "When {store} reaches {n}, until it's down to {m}: {mix}"
+   },
+   {
+    "word": "rule_season",
+    "text": "{season}: {mix}"
+   },
+   {
+    "word": "rule_else",
+    "text": "Otherwise: {mix}"
+   },
+   {
+    "word": "rule_passed",
+    "text": "{mix} can't run, so this rule is passed over."
    },
    {
     "word": "heading/goal",

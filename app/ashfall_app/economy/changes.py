@@ -18,7 +18,6 @@ from .plan import AMOUNTS, town_stores
 from .shares import Source, parted
 from .state import CardState, Economy
 from .limits.floors import spare
-from .limits.inside import PARTS, inside
 from .stores import Town, acts, amount_in, amounts, cap, put, wanting
 
 type Moved = Mapping[StoreId, int]
@@ -26,8 +25,6 @@ type Moved = Mapping[StoreId, int]
 
 def held(town: Town, store: StoreId) -> Held:
     """The room is the store's own and what the open builds' piles still want. A part of a store has none of its own."""
-    if store in PARTS:
-        return Held(inside(town, store) or 0, None, PARTS[store][0])
     there = amount_in(town.economy, store)
     return Held(there, max(0, cap(town, store) - there) + sum(n for (_, s), n in wanting(town).items() if s == store))
 
