@@ -22,7 +22,7 @@ GAME: Mapping[str, Callable[[Save], Answer]] = {
     "season_days_left": lambda save: _number(season_left(save)),
     "days_to_clear_end": lambda save: _number(season_left(save) if save.story.states.get(SEASON) == CLEAR else None),
 }
-"""One row for each `game:` name that is built from the calendar or the story. economy/saying/numbers.py's NAMED has the town's."""
+"""One row for each `game:` name that is built from the calendar or the story. economy/saying/named.py's NAMED has the town's."""
 
 OWED: Mapping[str, tuple[str, ...]] = {
     "E6": tuple("""

@@ -15,7 +15,8 @@ from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.saying.sums import READ, Answer, NoNumber, comes_to
 from ashfall_app.design.saying.words import words
 from ashfall_app.design.sum_language import Num, Ref, nodes
-from ashfall_app.economy.saying.numbers import HEADS, KINDS, NAMED
+from ashfall_app.economy.saying.named import NAMED
+from ashfall_app.economy.saying.numbers import HEADS, KINDS
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId, OfferId, StoreId
 from ashfall_app.engine.core.segments import Segment
