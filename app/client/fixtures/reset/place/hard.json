@@ -55,6 +55,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      },
@@ -70,6 +71,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      }
@@ -110,6 +112,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": true
      },
@@ -133,6 +136,7 @@
       ],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      }
@@ -159,6 +163,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": true
      },
@@ -182,6 +187,7 @@
       ],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      }
@@ -208,6 +214,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": true
      },
@@ -231,6 +238,7 @@
       ],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      }

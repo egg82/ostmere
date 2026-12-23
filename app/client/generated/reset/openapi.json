@@ -646,6 +646,17 @@
             ],
             "description": "What to call those hours, after their number. Null: it costs none."
           },
+          "work_one": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`work_name` after a number that reads 1. Null as `work_name` is, or with no word of its own."
+          },
           "blocked": {
             "anyOf": [
               {
@@ -670,6 +681,7 @@
           "cost",
           "cost_work",
           "work_name",
+          "work_one",
           "blocked",
           "stands"
         ],

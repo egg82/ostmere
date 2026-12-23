@@ -33,8 +33,11 @@ assert.equal(priceText(needed({ ...payload<Wire["Shown"]>("scene_taps").view.car
 
 // a question's cost, and what the answer just given took
 const asked = payload<Wire["Shown"]>("questions").view.questions[0]!.answers[0]!;
-const answer: Wire["Answer"] = { ...asked, cost: [price(Q), price(3 * Q)], cost_work: 0, work_name: null };
+const answer: Wire["Answer"] = { ...asked, cost: [price(Q), price(3 * Q)], cost_work: 0, work_name: null, work_one: null };
 assert.deepEqual(takes(answer), ["1 peg", "3 pegs"]);
+// the work it costs, by the number as it is printed, which rounds up to a tenth
+const work = (cost_work: number): string[] => takes({ ...answer, cost: [], cost_work, work_name: "hours of work", work_one: "hour of work" });
+assert.deepEqual([3600, 3599, 3601, 10800].flatMap(work), ["1 hour of work", "1 hour of work", "1.1 hours of work", "3 hours of work"]);
 const words = payload<Wire["Shown"]>("scene_taps").view;
 const ctx = { word: (w: Parameters<typeof wordIn>[1], fills?: Record<string, string>) => wordIn(words, w, fills), asking: { gone: false, given: answer } } as ScreenContext;
 assert.deepEqual(Array.from(givenNode(ctx)[0]!.querySelectorAll("p"), (n) => n.textContent).slice(1), ["Out of the stores: 1 peg", "Out of the stores: 3 pegs"]);

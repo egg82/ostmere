@@ -51,7 +51,10 @@ export function takes(a: Answer): string[] {
     const n = itemsNeeded(p.need_units);
     return `${n} ${nameFor(p, n)}`;
   });
-  if (a.work_name !== null) out.push(`${Math.ceil((a.cost_work / HOUR) * 10) / 10} ${a.work_name}`);
+  if (a.work_name !== null) {
+    const n = String(Math.ceil((a.cost_work / HOUR) * 10) / 10);
+    out.push(`${n} ${nameFor({ name: a.work_name, one: a.work_one }, n)}`);
+  }
   return out;
 }
 

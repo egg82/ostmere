@@ -43,6 +43,8 @@ class Answer(Wire):
     cost_work: HandSeconds
     work_name: Words | None
     """What to call those hours, after their number. Null: it costs none."""
+    work_one: Words | None
+    """`work_name` after a number that reads 1. Null as `work_name` is, or with no word of its own."""
     blocked: Block | None
     """Null: it can be picked."""
     stands: bool

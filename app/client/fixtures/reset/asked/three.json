@@ -63,6 +63,7 @@
       ],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      },
@@ -86,6 +87,7 @@
       ],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": {
        "reason": null,
        "unmet": [],
@@ -113,6 +115,7 @@
       "cost": [],
       "cost_work": 21600,
       "work_name": "hours of work",
+      "work_one": "hour of work",
       "blocked": {
        "reason": "Not while the ladder's at the quay.",
        "unmet": [],
@@ -164,6 +167,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      },
@@ -187,6 +191,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      },
@@ -210,6 +215,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      }
@@ -262,6 +268,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": true
      },
@@ -277,6 +284,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      }
@@ -317,6 +325,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": true
      },
@@ -340,6 +349,7 @@
       ],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      }
@@ -366,6 +376,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": true
      },
@@ -389,6 +400,7 @@
       ],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      }

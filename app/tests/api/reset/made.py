@@ -108,7 +108,7 @@ def questions(have: float = 40, soon: bool = False) -> r.Shown:
     asked = [
         ("q1", [answer(1, "Red", "Two coats.", cost=[price(0, 4, have)],
                        blocked=k.Block(reason=None, short=[amount(0, 4 - have)], unmet=[], waits_for=[]) if have < 4 else None), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
-                answer(3, "Ask at the quay", "They have a man for it.", blocked=greyed, cost_work=6 * 3600, work_name="hours of work")], None, False),
+                answer(3, "Ask at the quay", "They have a man for it.", blocked=greyed, cost_work=6 * 3600, work_name="hours of work", work_one="hour of work")], None, False),
         ("q2", [answer(i, f"Plan {i}", "x", sections=[k.Section(heading=h, text=t) for h, t in rows]) for i in (4, 5, 6)],
          "The mill can't open until this is settled.", False),
         ("q3", [answer(7, "Yes", "She can have the biscuits.", stands=True), answer(8, "No", "They're for the painters.")], None, True)]

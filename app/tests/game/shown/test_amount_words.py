@@ -15,7 +15,8 @@ from ashfall_app.game.show.desk import Words
 from ashfall_app.game.show.own import own_words
 from ashfall_app.game.show.whole import shown
 from tests.design.design_sheets import compiled
-from tests.game.shown.test_view_small import OIL, WOOD, begun, book
+from tests.game.shown.test_names_and_may import DIG
+from tests.game.shown.test_view_small import ASH, OIL, WOOD, begun, book
 
 MAINS = Path(__file__).parents[3] / "ashfall_app/rules/opening.toml"
 
@@ -60,3 +61,15 @@ def test_an_amount_has_the_singular_that_a_price_has() -> None:
 def test_one_nail_is_worded_as_one() -> None:
     words = Words(compiled())
     assert (words.one_of["nails"], words.own["item:nails"]) == ("nail", "nails")
+
+
+def test_the_work_an_answer_costs_has_its_singular_too() -> None:
+    made = book()
+    question = made.questions[ASH]
+    yes = replace(question.answers[0], cost=(Case(ALWAYS, (DIG,)),))
+    hours = Screen("ui-words", "item:hours", ALWAYS, {"text": "hour of work", "plural": "hours of work"})
+    made = replace(made, questions={ASH: replace(question, answers=(yes,))}, screens=(*made.screens, hours))
+    save = begun(made, unread=True)
+    save = replace(save, story=replace(save.story, unshown=()))
+    [asked] = wire_view(shown(save, made, Seam())).questions
+    assert [(a.work_name, a.work_one) for a in asked.answers] == [("hours of work", "hour of work")]
