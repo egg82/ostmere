@@ -14,7 +14,7 @@
 12. Settled: on "left" Mary gets 4 beds, 2 a stage; half a bed is where she is that day, and the day she waited is the day she is late. She can be moved once, until
     I-5 sets seed_sown; the second digging is the whole work again, and the wall has its quarter back as soon as she leaves the stone.
 13. martin_settled (I-1 gap 10) is set by B7. On martin_sleeps=outside, Lucy moves his blanket in, so martin_sleeps becomes `far`. o_stay stays `no`.
-14. Settled: card_full, card_wood_out and the beat fire_out (I-1 gap 11). Order when wood runs out: smoking rack, fire at the gap, hearth, camp fire.
+14. Settled: the page's words `store_full`, `wasted` and `wood_out`, and the beat fire_out (I-1 gap 11). Order when wood runs out: smoking rack, fire at the gap, hearth, camp fire.
     While Edward keeps the hearth, it goes out last of all, after the camp fire.
 15. The path gives no GA3 line for an unfilled smoking rack. Mary's is proposed (nag.102).
 16. Settled: the rats are a line only (chatter.114). No roots are lost, whether the larder has a floor or not.

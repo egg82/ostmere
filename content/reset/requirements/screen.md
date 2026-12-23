@@ -97,7 +97,7 @@ This section and the next answer two playtest findings. In one tester's saved pl
 Serves: a playtest finding, that long cards of old jobs bury what is new. Carried by: `ui/cards/cardgroups.ts`, `ui/feedback/fresh.ts`. Checked by: the late save after one visit with one new card, which must be first and be the only one marked.
 
 **SC23.** A closed card is its name, its place, its state and the one number that matters now (time left, what is short, or its price). The rest opens on a tap.
-Serves: the same finding; `i-1/screen.jsonl`, `which_is_short`. Carried by: `ui/cards/cardrow.ts`. Checked by: the late save's work page on the phone, with no closed card over three lines.
+Serves: the same finding; the words `ready_in` and `waiting_for`. Carried by: `ui/cards/cardrow.ts`. Checked by: the late save's work page on the phone, with no closed card over three lines.
 
 **SC24.** A card is kept at its place. The work page shows only cards that can be acted on now or that somebody is out on. A standing card, one that only holds a setting or that shows a count, is on its place's page.
 Serves: the playtest finding that a finished place's cards should stand at that place; iv-2 gap 16. Carried by: `ui/map/mappage.ts`, which already takes walks off the Tasks page. Checked by: a list of every card id by page on the late save.
@@ -152,7 +152,7 @@ Serves: Issue UI ("precise fingers"). Carried by: `ui/mixes/sharebar.ts`. Checke
 Serves: Issue UI (one mix saved 27 times in about 12 minutes, which I take to mean saving was how the player saw the effect). Carried by: `ui/mixes/mixpreview.ts`, `ui/mixes/editordrafts.ts`; undo is new. Checked by: one tuning session in the telemetry, counting saves.
 
 **SC40.** For each open goal the editor says when it lands at this mix and which store limits it, and tapping that store shows the cards that make it. The goal line's own card comes first, then the soonest. A job that waits for a tap or a party isn't listed, and of several stores that are short the one that fills last is named. It states facts and never suggests a fix.
-Serves: S3; `i-1/screen.jsonl`, `which_is_short`. Carried by: `ui/mixes/goaltimes.ts`; the tap is new. Checked by: the time shown against the time it lands with nothing changed.
+Serves: S3; the words `ready_in` and `waiting_for`. Carried by: `ui/mixes/goaltimes.ts`; the tap is new. Checked by: the time shown against the time it lands with nothing changed.
 
 **SC41.** The player can move between people inside the editor: their own day, then each person or crew with a row.
 Serves: `i-1/screen.jsonl`, `martins_row`, `i-2/screen.jsonl`, `marys_row`, `i-6/screen.jsonl`, `pair_row`. Carried by: `ui/town/personmix.ts` and the editor, made one screen. Checked by: changing three people's days without leaving it.
@@ -161,7 +161,7 @@ Serves: `i-1/screen.jsonl`, `martins_row`, `i-2/screen.jsonl`, `marys_row`, `i-6
 Serves: `ii-3/screen.jsonl`, `share_bar`, `iii-4/screen.jsonl`, `claim_bar`, `iv-2/screen.jsonl`, `scr_share`; Q16. Carried by: `ui/mixes/sharebar.ts`; claims are new. Checked by: a save with claims over the whole day.
 
 **SC43.** A row whose store is full says so and says what is being wasted. A mix holding a retired card is greyed and names the card.
-Serves: `i-2/screen.jsonl`, `store_full` (GA8); S5. Carried by: `game/cards/wasted.ts`, `ui/hands/hands.ts`. Checked by: a look at both.
+Serves: the words `store_full` and `wasted` (GA8); S5. Carried by: `game/cards/wasted.ts`, `ui/hands/hands.ts`. Checked by: a look at both.
 
 **SC75.** Rules open from the mix bar. A rule is one line that says when it holds and which mix it sets, and the first in the list that holds is the one that runs, here or away. A rule can wait on two things: how much a store holds, with a second level where it lets go, or the season. Under them all is the mix for otherwise. Only stores on screen and seasons the player has lived through can be picked. The game never makes a rule, offers one or changes the order. A rule whose mix can't run is passed over and says so.
 Serves: issue 949, playing at the player's own pace; EN79. Carried by: the rules page. Checked by: a week away over a store that empties and fills, which changes mix at the two levels and nowhere else.
@@ -175,7 +175,7 @@ Serves: format.md, the slots table (`goal`); #945. Carried by: `ui/story/aim.ts`
 Serves: `i-3/screen.jsonl`, `drift_card`, `iii-3/screen.jsonl`, `card_sign`, `v-6/screen.jsonl`, `season_held`; GA1. Carried by: new; the head is `ui/story/headseat.ts`. Checked by: stills at a sign, a turn and the held season.
 
 **SC46.** Every store shows what it holds, its rate and how long it lasts. Tapping a rate lists everything that changes it, each by its source. The town's stores and each outpost's are grouped, so no row grows without end.
-Serves: `rates.jsonl` in every stretch, such as `i-1/rates.jsonl`, `r_camp_fire`; `i-3/screen.jsonl`, `meals_until`, `iii-3/screen.jsonl`, `count_row`. Carried by: Stores and caps; Modifiers. Checked by: the list adding up to the rate, for every store in the late save.
+Serves: `rates.jsonl` in every stretch, such as `i-1/rates.jsonl`, `r_camp_fire`; the words `empties` and `wood_out`; `iii-3/screen.jsonl`, `count_row`. Carried by: Stores and caps; Modifiers. Checked by: the list adding up to the rate, for every store in the late save.
 
 **SC47.** Every number the player sees is read from the game when it's drawn, including numbers inside written lines. A count nobody has taken is left out and never shown as nought.
 Serves: format.md, Lines (`fills`); the exception that numbers on screen are true. Carried by: `game/page/text.ts`. Checked by: a script that finds any `{` or any example value left in the page's text.
