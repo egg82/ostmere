@@ -68,9 +68,15 @@ def _asks_again(work: Working, question: Question) -> bool:
             and work.stands(question, again=True))
 
 
+def held_back(story: Story, question: OfferId) -> bool:
+    """A question the player hasn't seen isn't on the page before the scenes it came with have been read to the end (SC7)."""
+    return bool(story.unshown) and question in story.asked and story.asked[question].seen is None
+
+
 def seen(story: Story, questions: Iterable[OfferId], now: Since) -> Story:
     """Their cards are on screen. The first time counts."""
-    fresh = {q: replace(story.asked[q], seen=now) for q in questions if q in story.asked and story.asked[q].seen is None}
+    fresh = {q: replace(story.asked[q], seen=now) for q in questions
+             if q in story.asked and story.asked[q].seen is None and not held_back(story, q)}
     return replace(story, asked={**story.asked, **fresh}) if fresh else story
 
 
@@ -149,12 +155,14 @@ def can_change(work: Working, question: Question) -> bool:
 def shown(work: Working) -> tuple[Shown, ...]:
     """Every question on screen and every answer that can be changed, as the catalogue has them."""
     return tuple(Shown(q, work.story.asked.get(q.id), choices(work, q)) for q in work.catalogue.questions.values()
-                 if q.id in work.story.asked or can_change(work, q))
+                 if q.id in work.story.asked and not held_back(work.story, q.id) or can_change(work, q))
 
 
 def choices(work: Working, question: Question) -> tuple[Choice, ...]:
     """The answers on screen: those that can be picked, those greyed with their line, and the one that stands. Any other isn't there at
-    all (EN32). None if the question is neither asked nor changeable."""
+    all (EN32). None if the question is neither asked nor changeable, or is held back."""
+    if held_back(work.story, question.id):
+        return ()
     if question.id in work.story.asked:
         answers = question.answers
     else:

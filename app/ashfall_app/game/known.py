@@ -1,10 +1,11 @@
 """What a save answers beyond its story: the calendar's own words, then the economy."""
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Protocol
 
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name, Value
+from ..design.effects import Effect
 from ..design.ids import PersonId
 from ..design.scenes.moves import Held
 from ..economy import steps as economy_steps
@@ -32,6 +33,11 @@ class Known(Protocol):
         """Its `room` is the store's and what the open builds' piles still want, which is what a gift can fill."""
         ...
 
+    def due(self, cost: Effect) -> Mapping[StoreId, int]:
+        """What a cost comes to in each store, above 0 and in engine units, before what is there limits it. Hours come to nothing
+        here: they never stop an answer (format.md, Offers)."""
+        ...
+
     def arcana(self) -> int:
         """The player's Arcana level (EN84)."""
         ...
@@ -52,6 +58,9 @@ class NothingKnown:
 
     def store(self, store: StoreId) -> Held:
         return Held(0, None)
+
+    def due(self, cost: Effect) -> Mapping[StoreId, int]:
+        return {}
 
     def arcana(self) -> int:
         return 0

@@ -6,6 +6,7 @@ from fractions import Fraction
 from ashfall_app.design.cards import ByCrew, Card, Outcome, Sets, SetTo
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Join, Name, Not, Value
+from ashfall_app.design.effects import Effect, StoreTarget
 from ashfall_app.design.ids import BeatId, OutcomeId, PersonId, PlaceId, StateId, StretchId
 from ashfall_app.design.records import Beat, Line, Move, OnStage, OnVisit, Question, Slot, StateDef, StateKind, Stretch
 from ashfall_app.design.scenes.moves import Held, comes_to
@@ -106,9 +107,16 @@ class World(NothingKnown):
     def store(self, store: StoreId) -> Held:
         return self.stores.get(store, Held(0, None))
 
+    def due(self, cost: Effect) -> Mapping[StoreId, int]:
+        assert isinstance(cost.amount, Fraction)
+        return {t.store: int(cost.amount * ONE) for t in cost.reaches if isinstance(t, StoreTarget)}
+
     def seam(self) -> Seam:
         def apply(economy: Economy, catalogue: Catalogue, facts: object, changes: tuple[Change, ...]) -> Step:
             self.applied += changes
+            for store, due in (d for c in changes if isinstance(c, Effect) for d in self.due(c).items()):
+                now = self.store(store)
+                self.stores[store] = Held(max(0, now.stock - due), now.room)
             for move in (c for c in changes if isinstance(c, Move)):
                 now = self.store(move.store)
                 self.stores[move.store] = Held(now.stock + comes_to(move, now), now.room)
