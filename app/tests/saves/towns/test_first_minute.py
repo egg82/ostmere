@@ -61,3 +61,18 @@ def test_work_of_the_opening_is_new_until_it_is_looked_at_wherever_its_place_is(
     assert looked.status_code == 204, looked.text
     v = town.open(arriving=False)["view"]
     assert {c["card"]: c["changes"] for c in v["cards"]} == {"gather_wood": [], "scavenge_opening": []}
+
+
+def test_the_page_is_sent_through_a_rest_that_fills_the_need_before_it_ends(town: Town, made: Catalogue):
+    """The need is no store to the player, so it has no name and no waste to tell."""
+    _begun(town, made)
+    town.game.clock.tick(452)
+    v = town.open(arriving=False)["view"]
+    while v["scene"]:
+        v = town.act({"kind": "scene_shown", "scene_id": v["scene"]["scene_id"]}, v["actions"])["view"]
+    for wait in (0, 1):   # the second begins rested, and is full before it ends
+        v = town.act({"kind": "send", "card": "rest", "person_ids": []}, v["actions"])["view"]
+        ends = next(c for c in v["cards"] if c["card"] == "rest")["ready_at"]
+        town.game.clock.tick(ends - v["at"] - wait)
+        v = town.open(arriving=False)["view"]
+    assert ends > v["at"] and all(d["full"] == [] for d in v["days"])
