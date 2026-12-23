@@ -9,7 +9,7 @@ import pytest
 from ashfall_app.design.cards import Card, Outcome, SetTo
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Not, Op
-from ashfall_app.design.ids import OutcomeId, StateId
+from ashfall_app.design.ids import PLAYER, OutcomeId, StateId
 from ashfall_app.economy.cardlife.odds import HARM, can_hurt, roll
 from ashfall_app.economy.cards import state_of
 from ashfall_app.engine.core.ids import SkillId, StoreId
@@ -68,6 +68,8 @@ def test_one_that_cannot_hurt_this_party_finishes_while_the_game_is_closed() -> 
     game = game_with(risky(when=Atom(Fact.SENT, str(WALK), Op.IS, str(B))))
     assert done(advance(sent(start(game), game, A), game, 2 * DAY).save) == 1
     assert done(advance(sent(start(game), game, B), game, 2 * DAY).save) == 0
+    never = game_with(walk(outcomes=(comes("won", "1"), replace(comes("hurt", "0"), sets=HURT))))
+    assert done(advance(sent(start(never), never, A), never, 2 * DAY).save) == 1
 
 
 def test_a_card_that_goes_again_by_itself_makes_one_trip_a_visit() -> None:
@@ -94,7 +96,7 @@ def test_a_span_cut_anywhere_stops_at_the_same_place(card: Card) -> None:
 def test_nobody_works_or_learns_on_one_that_has_stopped() -> None:
     skilled = risky(hours=None, skill=(Case[SkillId | None](ALWAYS, SkillId("combat")),))
     game = game_with(skilled)
-    save = sent(start(game), game, A)
+    save = sent(start(game), game, PLAYER)
     at_the_stop, later = (advance(save, game, days * DAY).save.economy for days in (2, 6))
     assert state_of(at_the_stop, WALK).held and at_the_stop.skills == later.skills
     assert state_of(at_the_stop, WALK).work == state_of(later, WALK).work
