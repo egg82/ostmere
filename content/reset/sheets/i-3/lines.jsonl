@@ -281,7 +281,6 @@
 {"id": "card_drift", "in": "card:season_drift", "seq": 1, "who": "telling", "when": "season=drift", "text": "The Drift: the season when ash falls.", "from": "new"}
 {"id": "card_drift.2", "in": "card:season_drift", "seq": 1, "who": "telling", "when": "always", "text": "The Drift is coming: the season when ash falls. Days left: {n}.", "from": "new", "fills": {"n": {"from": "days left on the sign; it stays at 1 while a scene it waits for hasn't played", "example": "2"}}}
 {"id": "card_drift_does", "in": "card:season_drift", "seq": 2, "who": "telling", "when": "always", "text": "Hunting and digging bring in half as much, and the roofs need the ash shovelled off them.", "from": "new"}
-{"id": "card_meals", "in": "card:meals", "seq": 1, "who": "telling", "when": "always", "text": "Meals last until {when}.", "from": "new", "fills": {"when": {"from": "stored meals and what the mix makes, against what everyone eats", "example": "tomorrow night"}}}
 {"id": "card_ash.2", "in": "card:ash", "seq": 2, "who": "telling", "when": "seen:SL15", "text": "It's the only ash that's any use for beds, mortar or lye.", "from": "new", "silent": true}
 {"id": "card_o_side.1", "in": "card:o_side", "seq": 1, "who": "telling", "when": "always", "text": "The palisade has three sides. Which one goes up first?", "from": "new"}
 {"id": "card_side_told", "in": "card:o_side", "seq": 2, "who": "telling", "when": "always", "text": "The wolves will come in wherever it's still open, and the last open side is the one they're sure to use.", "from": "new"}
