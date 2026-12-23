@@ -2483,6 +2483,10 @@
     "text": "Main"
    },
    {
+    "word": "mix_after",
+    "text": "then {mix}"
+   },
+   {
     "word": "delete_mix_ruled",
     "text": "A rule runs {mix}. If you delete the mix, the rule goes too."
    },

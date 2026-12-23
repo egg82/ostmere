@@ -26,7 +26,7 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       const mix = view.mixes.find((m) => m.mix === day.active);
       const name = mix?.name ?? (view.mixes.length === 0 ? ctx.word("new_mix") : "");
       const waits = view.opened !== null && mix !== undefined && day.running === null;   // a tapped card has the hands, and the mix has them back after it
-      const said = [...(name ? [waits ? ctx.word("price_after", { n: name }) : name] : []), ...(drafts.has(mix?.mix ?? "") ? [ctx.word("draft")] : [])].join(" \u00b7 ");
+      const said = [...(name ? [waits ? ctx.word("mix_after", { mix: name }) : name] : []), ...(drafts.has(mix?.mix ?? "") ? [ctx.word("draft")] : [])].join(" \u00b7 ");
       const strip = el("span", "twice-strip");
       strip.append(...(mix?.parts ?? []).map((p, i) => {
         const seg = el("span", `twice-seg ${hueOf(i)}`);

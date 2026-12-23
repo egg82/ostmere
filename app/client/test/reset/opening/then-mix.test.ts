@@ -14,5 +14,5 @@ const said = async (over: { running: string | null; opened?: null }): Promise<[s
   return [entry.querySelector(".to-day-mix")!.textContent, entry.classList.contains("waits")];
 };
 assert.deepEqual(await said({ running: "m" }), ["Main", false]);
-assert.deepEqual(await said({ running: null }), ["Then Main", true]);
+assert.deepEqual(await said({ running: null }), ["then Main", true]);
 assert.deepEqual(await said({ running: null, opened: null }), ["Main", false], "after the opening no tap takes the hands off it");
