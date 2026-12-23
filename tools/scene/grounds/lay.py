@@ -170,13 +170,26 @@ def far(img: Image.Image, foot: int, walls: bool, along: int) -> None:
 def thing(name: str) -> Image.Image:
     """A loose thing of the ground's own, from `things` in materials.toml: a stone, a dead tree."""
     t = materials()["things"][name]
-    return kit.grade(kit.load(t["sheet"]).crop(tuple(t["box"])), 0.35, (0.93, 1.0, 1.1), 0.85, 0.8)
+    art, k = kit.load(t["sheet"]).crop(tuple(t["box"])), t.get("scale", 1)
+    g = t.get("grade", {"sat": 0.35, "mul": (0.93, 1.0, 1.1), "bright": 0.85, "contrast": 0.8})
+    return kit.grade(kit.resize(art, (art.width * k, art.height * k)), g["sat"], tuple(g["mul"]), g["bright"], g["contrast"])
+
+
+def lost(img: Image.Image, foot: int) -> None:
+    """Flat ground going off into the haze: all but gone at the top, clear from row `foot` down."""
+    veil = Image.new("RGBA", img.size, (*valley.HAZE, 0))
+    d = ImageDraw.Draw(veil)
+    for y in range(foot):
+        d.line(((0, y), (img.width, y)), fill=(*valley.HAZE, round(235 * (1 - y / foot) ** 0.8)))
+    img.alpha_composite(veil)
 
 
 def lay(size: Size, recipe: Recipe) -> Image.Image:
     img = fill(size, recipe["floor"], SEED)
     for i, s in enumerate(recipe.get("shapes", [])):
         put(img, s, SEED + i)
+    if "haze" in recipe:
+        lost(img, recipe["haze"])
     if "far" in recipe:
         far(img, recipe["far"], recipe.get("ruin", False), recipe.get("along", 0))
     stood = sorted((y, x, name, how == "turned") for how in ("things", "turned") for name, at in recipe.get(how, {}).items()

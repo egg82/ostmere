@@ -108,6 +108,47 @@ scale = 2
 kind = "wall"
 grade = { sat = 0.35, mul = [0.95, 1.0, 1.08], bright = 0.55, contrast = 0.75 }
 
+[crypt_wall]
+sheet = "elements_castlecatacomb_4.6.25/RPGMAKER/1X/tilesets/tileA5_catacomb.png"
+box = [0, 68, 40, 58]
+scale = 2
+kind = "wall"
+grade = { sat = 0.3, mul = [1.0, 1.0, 1.0], bright = 0.75, contrast = 0.75 }
+
+[crypt_floor]
+sheet = "elements_castlecatacomb_4.6.25/RPGMAKER/1X/tilesets/tileA5_catacomb.png"
+cells = [[0, 1], [1, 1], [2, 1], [3, 1]]
+scale = 2
+kind = "floor"
+grade = { sat = 0.3, mul = [1.05, 1.0, 0.98], bright = 1.2, contrast = 0.8 }
+
+[cobbles]
+sheet = "elements_castlecatacomb_4.6.25/RPGMAKER/1X/tilesets/tileA5_castle_int.png"
+cells = [[0, 1], [1, 1], [2, 1]]
+scale = 2
+kind = "floor"
+grade = { sat = 0.3, mul = [0.95, 1.0, 1.08], bright = 0.58, contrast = 0.8 }
+
+[paving]
+sheet = "elements_castlecatacomb_4.6.25/RPGMAKER/1X/tilesets/tileA5_castle_int.png"
+cells = [[3, 1]]
+scale = 2
+kind = "floor"
+grade = { sat = 0.3, mul = [0.98, 1.0, 1.05], bright = 0.68, contrast = 0.8 }
+edge = 0.4
+
+[things.window]
+sheet = "elements_castlecatacomb_4.6.25/RPGMAKER/1X/tilesets/tileA5_castle_ext.png"
+box = [35, 35, 46, 60]
+scale = 2
+grade = { sat = 0.35, mul = [0.95, 1.0, 1.08], bright = 0.6, contrast = 0.8 }
+
+[things.archway]
+sheet = "elements_castlecatacomb_4.6.25/RPGMAKER/1X/tilesets/tileA5_castle_int.png"
+box = [88, 167, 128, 206]
+scale = 2
+grade = { sat = 0.35, mul = [0.95, 1.0, 1.08], bright = 0.6, contrast = 0.8 }
+
 [things.stones]
 sheet = "tf_ashlands/2x_RMVX/tf_B_ashlands_2.png"
 box = [96, 64, 160, 96]
