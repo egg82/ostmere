@@ -20,7 +20,7 @@ def places(d: Desk) -> tuple[PlaceView, ...]:
 
 
 def town_picture(d: Desk) -> Picture | None:
-    """The town as it was before any scene nobody has read, in the light of the story's clock, or the opening's first dark. Whoever
+    """The town as it was before any scene nobody has read, in the light of the clock, or of the opening's own story. Whoever
     it draws is met by that, and named: the roster isn't asked (ruling 521)."""
     return picture(d.catalogue, d.facts, TOWN, town_light(d.catalogue, d.facts, d.save.calendar, d.save.economy.time), now_of(d.catalogue, d.save.story, d.at))
 

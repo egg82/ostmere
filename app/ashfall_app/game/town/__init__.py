@@ -33,9 +33,9 @@ def light_at(calendar: Calendar, at: int) -> Light:
 
 
 def town_light(catalogue: Catalogue, facts: Facts, calendar: Calendar, at: int) -> Light:
-    """`light_at`'s, but dark in the opening until its `dark_until` holds (ruling 534)."""
-    dark = any(s.dark_until is not None and not facts.holds(s.dark_until) and not facts.holds(s.ends) for s in catalogue.stretches)
-    return Light.DARK if dark else light_at(calendar, at)
+    """The story's in a stretch that says its own `light` (ruling 547a), and else the clock's."""
+    told = next((first(s.light, facts.holds) for s in catalogue.stretches if s.light and not facts.holds(s.ends)), None)
+    return light_at(calendar, at) if told is None else Light(told)
 
 
 def _said(value: object, facts: Facts) -> str | None:
