@@ -12,8 +12,7 @@ from ..economy.steps import Forecast, Odds, Stop
 from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.mixes.mixes import Mix
-from ..story.state import Said
-from ..story.steps import Scene
+from ..story.state import Said, Scene
 from .actions import Action, Refusal
 from .save import Save
 

@@ -67,12 +67,23 @@ class SeasonClock:
 
 
 @dataclass(frozen=True)
+class Scene:
+    """A scene as the visit picked it, its versions chosen and its numbers filled."""
+
+    beat: BeatId
+    lines: tuple[Said, ...]
+
+
+@dataclass(frozen=True)
 class Story:
     states: Mapping[StateId, Value]
     """Only what something set. A worked-out state is never here."""
     fixed: Mapping[StateId, Value]
     """What each `fixed` rule gave as it stopped (EN9)."""
     seen: Mapping[BeatId, Since]
+    """Stamped when a scene's last line has shown, not when it was picked."""
+    unshown: tuple[Scene, ...]
+    """Picked and not yet seen to the end, in the order they play. A reopened page starts them again as they are (SC7)."""
     owed: tuple[tuple[CardId, int], ...]
     """Stages finished whose scene hasn't played, oldest first."""
     asked: Mapping[OfferId, Asked]

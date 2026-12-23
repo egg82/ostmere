@@ -53,10 +53,12 @@ class ByParty:
 
 @dataclass(frozen=True)
 class ByCrew:
-    """A line in the mix. `crew` is a crew, a state that names who, or None for anyone."""
+    """A line in the mix. `crew` is a crew, a state that names who, PLAYER, or None for anyone."""
 
-    crew: CrewId | StateId | None
+    crew: CrewId | StateId | PersonId | None
     slots: int | None = None
+    per: str | None = None
+    """The sheets' word for what each `slots` places belong to. None: the places are the card's."""
     along: tuple[Member, ...] = ()
 
 
@@ -128,6 +130,8 @@ class Card:
     odds_known: Condition
     settings: tuple[Setting, ...]
     standing: Standing | None = None
+    until: Condition | None = None
+    """The card's own `until`, as the sheet has it."""
     again: Again | EachSeason | Condition | None = None
     takes_over: tuple[tuple[Condition, CardId], ...] = ()
     at_dawn: bool = False

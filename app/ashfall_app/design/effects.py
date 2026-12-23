@@ -109,7 +109,7 @@ class Measured:
 
 
 type Amount = Fraction | Measured
-"""Exact. A sheet's 0.1 is 1/10, read from its text and never through a float."""
+"""Exact, read from the sheet's text and never through a float: 0.1 is 1/10, and the string "2/3" is two thirds (EN128)."""
 
 
 @dataclass(frozen=True)

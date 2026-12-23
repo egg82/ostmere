@@ -92,7 +92,7 @@ class PayBill:
 
 @dataclass(frozen=True)
 class SceneShown:
-    """The last line has been on screen. Until then the scene starts again when the page opens (SC7)."""
+    """The last line has been on screen. Until then the scene is in Story.unshown and starts again when the page opens (SC7)."""
 
     beat: BeatId
 

@@ -9,16 +9,10 @@ from ..design.effects import Effect
 from ..design.ids import BeatId, OutcomeId
 from ..design.records import Move
 from ..engine.core.ids import AnswerId, CardId, OfferId
-from .state import Said, Since, Story
+from .state import Said, Scene, Since, Story
 
 type Ask = Effect | Move | CardId
 """A cost or gift, a scene's gives and takes, or a finished card to reopen."""
-
-
-@dataclass(frozen=True)
-class Scene:
-    beat: BeatId
-    lines: tuple[Said, ...]
 
 
 @dataclass(frozen=True)
@@ -67,6 +61,12 @@ def arrive(story: Story, catalogue: Catalogue, facts: Facts, arrival: Arrival) -
 
 def answer(story: Story, catalogue: Catalogue, facts: Facts, question: OfferId, choice: AnswerId, now: Since) -> Told:
     """A first answer, a second asking's, or a change. game/ has already checked that it can be given and paid for."""
+    raise NotImplementedError
+
+
+def shown(story: Story, catalogue: Catalogue, facts: Facts, beat: BeatId, now: Since) -> Told:
+    """The scene's last line has been on screen: it leaves `unshown`, and `seen` takes this day (SC7). Its sets and its asks
+    went when the visit picked it."""
     raise NotImplementedError
 
 
