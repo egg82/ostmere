@@ -4,11 +4,12 @@ from collections.abc import Mapping
 from ...design.cards import ByParty, Card
 from ...design.conditions import Fact, Value
 from ...design.evaluate import first
-from ...design.ids import PersonId, StateId
+from ...design.ids import PLAYER, PersonId, StateId
 from ...design.saying.sums import NoNumber
 from ...economy.cardlife.parties import why_not
 from ...economy.cards import Wait, asks, goes_now, paces, state_of, waits
 from ...economy.hands.by_share import lent
+from ...economy.hands.people import could_work
 from ...economy.limits.floors import spare
 from ...economy.settling.spans import reaches
 from ...economy.stages import goes, under_way
@@ -30,7 +31,9 @@ HOUR = 3600
 
 def cards(d: Desk) -> tuple[CardView, ...]:
     ready = _ready(d)
-    return tuple(_card(d, card, ready.get(card.id)) for card in d.cards)
+    mine = could_work(d.at.town, PLAYER)
+    idle = {c for c, s in d.save.economy.cards.items() if under_way(s) and c in mine and not d.at.table.hands.get(c)}
+    return tuple(_card(d, card, ready.get(card.id), card.id in idle) for card in d.cards)
 
 
 def _ready(d: Desk) -> Mapping[CardId, int]:
@@ -42,7 +45,7 @@ def _ready(d: Desk) -> Mapping[CardId, int]:
     return out
 
 
-def _card(d: Desk, card: Card, ready: int | None) -> CardView:
+def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
     state, town = state_of(d.save.economy, card.id), d.at.town
     why, takes = waits(town, card), asks(town, card, None)
     wants = asks(town, card, goes_now(town, card))
@@ -59,7 +62,7 @@ def _card(d: Desk, card: Card, ready: int | None) -> CardView:
         matters=_matters(running, why, wants), ready_at=ready if running else None, out=trip.people if trip else (),
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
-        work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking)
+        work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on)
 
 
 def _towards(town: Town, state: CardState, store: StoreId) -> int | None:

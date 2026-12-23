@@ -196,6 +196,15 @@ def _without(plans: tuple[Shares, ...], off: Set[CardId]) -> tuple[Shares, ...]:
     return tuple(out)
 
 
+def could_work(town: Town, who: PersonId) -> frozenset[CardId]:
+    """The cards that `who` could have hands on now, waiting for nothing else: they are here and fit, and nothing has their whole day."""
+    folk = _Folk(town)
+    taken = who in folk.away or who == PLAYER and all_day(town) or sum((p.of_day for p in folk.claims_of(who)), NONE) >= WHOLE
+    if taken or not fit(town, who):
+        return frozenset()
+    return frozenset((*folk.for_all, *folk.own(who))) - off_work(town, who)
+
+
 def hands_now(town: Town) -> tuple[Worker, ...]:
     """Everybody who works, those who spend their time alike together."""
     folk = _Folk(town)

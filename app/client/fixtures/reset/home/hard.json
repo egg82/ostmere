@@ -564,6 +564,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -701,6 +702,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -752,6 +754,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -803,6 +806,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -841,6 +845,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -881,6 +886,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": "stop",
     "blocked": null
    },
@@ -932,6 +938,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -983,6 +990,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -1023,7 +1031,7 @@
      }
     ],
     "price_if_tapped": null,
-    "ready_at": 17320000,
+    "ready_at": null,
     "back_at": null,
     "out": [],
     "least": 0,
@@ -1034,6 +1042,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": true,
     "one_tap": null,
     "blocked": null
    },
@@ -1090,6 +1099,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -1141,6 +1151,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": "start",
     "blocked": null
    },
@@ -1192,6 +1203,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": "start",
     "blocked": null
    },
@@ -1243,6 +1255,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": "start",
     "blocked": null
    },
@@ -1294,6 +1307,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": "start",
     "blocked": null
    },
@@ -1351,6 +1365,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -1395,6 +1410,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": "start",
     "blocked": null
    },
@@ -1446,6 +1462,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -1497,6 +1514,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -1548,6 +1566,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -1599,6 +1618,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -1876,6 +1896,7 @@
      }
     ],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -1927,6 +1948,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -1978,6 +2000,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -2029,6 +2052,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -2080,6 +2104,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -2131,6 +2156,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -2182,6 +2208,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -2233,6 +2260,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -2264,6 +2292,7 @@
     "count": "14 doors painted",
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -2340,6 +2369,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    }
@@ -4307,6 +4337,10 @@
    {
     "word": "sound_off",
     "text": "Sound off"
+   },
+   {
+    "word": "nobody_on",
+    "text": "Nobody is working on this. Give it a share of your mix."
    }
   ]
  }

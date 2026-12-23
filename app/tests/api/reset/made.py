@@ -166,6 +166,7 @@ def thirty_cards() -> r.Shown:
                     matters=Matters.SHORT, price=[price(1, 6, 2), price(5, 2, 2)])
     for i in range(2, 9):
         cards[i] = card(i, CardGroup.UNDER_WAY, matters=Matters.TIME_LEFT, ready_at=NOW + i * 5000)
+    cards[8] = card(8, CardGroup.UNDER_WAY, matters=Matters.TIME_LEFT, nobody_on=True)
     cards[9] = card(9, CardGroup.UNDER_WAY, matters=Matters.TIME_LEFT, back_at=NOW + DAY, out=[SUNNIVA], least=1, most=2)
     cards[5] = card(5, CardGroup.UNDER_WAY, stages=[], price=[], matters=Matters.NOTHING, one_tap=CardTap.STOP, out=[ORLA, PIM], least=1, most=2)
     cards[4] = card(4, CardGroup.UNDER_WAY, stages=[], matters=Matters.NOTHING)

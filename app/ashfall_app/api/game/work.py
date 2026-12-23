@@ -190,6 +190,9 @@ class Card(Wire):
     links: list[Link]
     work: HandSeconds
     """In each stage, or in a round of a card with no stages. 0: it takes none."""
+    nobody_on: bool
+    """It is under way, the player can work on it, nobody has hands on it and it waits for nothing else. The page says so in place
+    of its end time."""
     one_tap: CardTap | None
     """What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked."""
     blocked: Block | None
