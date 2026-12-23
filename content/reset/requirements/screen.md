@@ -83,7 +83,7 @@ Serves: format.md, Offers (`grey`). Carried by: `ui/cards/cardneeds.ts`; the hid
 **SC19.** A question that is never left shows its `holds` line. A question that can be left goes only after it has been on screen, a day has passed and the player has gone past it again, or on the next visit where it is marked `soon`.
 Serves: `i-5/offers.jsonl`, `o_deer`; GA2. Carried by: Offers and quests. Checked by: closing the page with a question open for a month, which must leave it open.
 
-**SC20.** An answer that can still be changed isn't listed with the open questions. It is on the page of the thing or person it's about, showing how things stand now, what each change costs and what ends the chance.
+**SC20.** An answer that can still be changed isn't listed with the open questions. It is on the page of the thing or person it's about, showing how things stand now, what each change costs and that it can be changed for now. It never says what ends the chance, since that can give away what is coming.
 Serves: format.md, Offers (`change`); the playtest finding that old questions bury new ones. Carried by: new, on the place and person pages. Checked by: the late save's home screen, which lists no answered question except one that `again` has asked once more.
 
 **SC21.** `o_final` can be read side by side, one row for each heading in its text, and one answer at a time on the phone. The settled words are not cut.
