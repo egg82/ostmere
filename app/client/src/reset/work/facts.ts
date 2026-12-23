@@ -1,6 +1,6 @@
 // What a card says of itself, from the view alone. Nothing here touches the page.
 import type { Wire } from "../../api/reset";
-import { items, itemsNeeded } from "../shell/amounts";
+import { items, itemsHeld, itemsNeeded } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 
@@ -73,6 +73,13 @@ export const going = (view: View, card: Card): boolean =>
 export const held = (view: View, card: Card): boolean =>
   view.opened !== null && card.blocked !== null && [card.blocked.short, card.blocked.unmet, card.blocked.waits_for].every((x) => x.length === 0) && !going(view, card);
 
+/** In the opening today's row, the need and what there is of it; after it what is missing, one of a thing in its singular. */
+function shortText(ctx: ScreenContext, view: View, p: Wire["Price"]): string {
+  if (view.opened !== null) return ctx.word("wait/store", { store: p.name, n: itemsNeeded(p.need_units) }) + (p.have_units === null ? "" : ctx.word("wait/have", { have: itemsHeld(p.have_units) }));
+  const n = itemsNeeded(shortBy(p));
+  return ctx.word("waiting_for", { n, what: n === "1" ? p.one ?? p.name : p.name });
+}
+
 /** The one thing a closed card says beyond its name and place (SC23). A full store goes before the rest: it is waste (SC43). */
 export function factOf(ctx: ScreenContext, view: View, card: Card): Fact {
   const full = fullOf(view, card.card)[0];
@@ -88,7 +95,7 @@ export function factOf(ctx: ScreenContext, view: View, card: Card): Fact {
     }
     case "short": {
       const short = card.price.find((p) => shortBy(p) > 0);
-      return short ? { text: ctx.word("waiting_for", { n: itemsNeeded(shortBy(short)), what: short.name }), shape: "waiting" } : state();
+      return short ? { text: shortText(ctx, view, short), shape: "waiting" } : state();
     }
     case "price": {
       const cost = card.price.length === 0 ? ctx.word("answer_free") : `${ctx.word("answer_cost")} ${priceText(needed(card), 2)}`;

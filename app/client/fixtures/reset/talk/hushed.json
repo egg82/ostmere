@@ -84,7 +84,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -140,7 +141,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -196,7 +198,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -1206,6 +1209,14 @@
    {
     "word": "waiting_for",
     "text": "Waiting for {n} more {what}"
+   },
+   {
+    "word": "wait/store",
+    "text": "{store} {n}"
+   },
+   {
+    "word": "wait/have",
+    "text": " · have {have}"
    },
    {
     "word": "stage_of",

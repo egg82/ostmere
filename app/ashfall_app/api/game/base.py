@@ -49,6 +49,8 @@ class Price(Wire):
     need_units: Units
     have_units: Units | None
     """None: nobody has counted."""
+    one: Words | None
+    """The store's name for one of it, where its word has a plural."""
 
 
 class Motion(Wire):

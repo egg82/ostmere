@@ -37,6 +37,7 @@ class Words:
         self.seats: Mapping[LineKey, tuple[Slot | str, Fraction]] = {line.id: (where, line.seq) for where, lines in catalogue.lines.items() for line in lines}
         """Where each line plays. All the lines of one seat are versions of one another."""
         self.own: Mapping[str, str] = {s.id: str(s.fields.get("plural") or s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words"}
+        self.one_of = {s.id.removeprefix("item:"): str(s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words" and s.id.startswith("item:") and "plural" in s.fields}
         self.causes: dict[str, list[tuple[Condition, str]]] = {}
         """A word that changes later has a row for each time, in the order they are written."""
         self.lasting: dict[str, tuple[Condition, str]] = {}

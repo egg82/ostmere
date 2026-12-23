@@ -27,7 +27,7 @@ ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 
 def own_words() -> list[Word]:
     rows = [json.loads(row) for f in [SHEETS / "i-0/ui-words.jsonl", *sorted(SHEETS.glob("ui-words-*.jsonl")), COMING] for row in f.read_text(encoding="utf-8").splitlines()]
-    said = {f"heading/{row['id']}" if row["kind"] == "heading" else row["id"]: row["text"] for row in rows}
+    said = {f"{row['kind']}/{row['id']}" if row["kind"] in ("heading", "wait") else row["id"]: row["text"] for row in rows}
     said |= {f"many/{row['id']}": row["plural"] for row in rows if row.get("plural")}
     coming = [json.loads(row)["id"] for row in COMING.read_text(encoding="utf-8").splitlines()]
     return [Word(word=i, text=said[i]) for i in dict.fromkeys([*OWN_WORDS, *coming])]
