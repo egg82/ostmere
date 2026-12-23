@@ -1608,7 +1608,7 @@
    },
    {
     "word": "day_of_crew",
-    "text": "The day for {crew}"
+    "text": "{crew}: a day's work"
    },
    {
     "word": "claims",
