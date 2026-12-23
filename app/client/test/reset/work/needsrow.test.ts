@@ -23,3 +23,8 @@ assert.equal(await row(true, 3, null), "stones 3");
 assert.equal(await row(false, 3, 2), "Waiting for 1 more stone");
 assert.equal(await row(false, 14, 2), "Waiting for 12 more stones");
 assert.equal(await row(false, 3, 2, null), "Waiting for 1 more stones", "a word with no plural of its own stays as it is");
+
+// a part of a thing is whole: what is needed rounded up, what there is rounded down
+assert.equal(await row(true, 2.2, 1.8), "stones 3 · have 1");
+assert.equal(await row(false, 3, 1.8), "Waiting for 2 more stones");
+assert.equal(await row(false, 3, 2.8), "Waiting for 1 more stone");

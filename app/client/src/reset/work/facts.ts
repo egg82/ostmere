@@ -1,6 +1,6 @@
 // What a card says of itself, from the view alone. Nothing here touches the page.
 import type { Wire } from "../../api/reset";
-import { items, itemsHeld, itemsNeeded } from "../shell/amounts";
+import { itemsHeld, itemsNeeded } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 
@@ -11,7 +11,7 @@ type Full = Wire["Waste"];
 export interface Fact { text: string; shape: "going" | "waiting" | "full" | "open" }
 
 /** "6 red paint", with the store's name as the server has it. */
-export const amount = (a: { name: string; units: number }): string => `${items(a.units)} ${a.name}`;
+export const amount = (a: { name: string; units: number }): string => `${itemsNeeded(a.units)} ${a.name}`;
 
 export const needed = (card: Card): Wire["Amount"][] => card.price.map((p) => ({ store: p.store, name: p.name, units: p.need_units }));
 

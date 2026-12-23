@@ -1,7 +1,7 @@
 // An open card's stages in order, with what each takes, what is in the pile and what the next waits for (SC25, EN35, EN37), and the
 // price, now and after the next tap (SC26). A card with one stage or none has the price alone.
 import { el } from "../../ui/dom";
-import { items, itemsHeld } from "../shell/amounts";
+import { itemsHeld, itemsNeeded } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { named } from "../talk/leads";
@@ -47,7 +47,7 @@ function price(ctx: ScreenContext, view: View, card: Card, changes: ReadonlySet<
     const row = el("li", shortBy(p) > 0 ? "price-row short" : "price-row");
     const bar = el("span", "pile");
     bar.style.setProperty("--full", String(Math.min(1, 1 - shortBy(p) / p.need_units)));
-    row.append(priceName(ctx, view, p), el("span", "price-n", p.have_units === null ? items(p.need_units) : ctx.word("amount", { n: itemsHeld(p.have_units), cap: items(p.need_units) })), bar);
+    row.append(priceName(ctx, view, p), el("span", "price-n", p.have_units === null ? itemsNeeded(p.need_units) : ctx.word("amount", { n: itemsHeld(p.have_units), cap: itemsNeeded(p.need_units) })), bar);
     rows.append(row);
   }
   if (card.work > 0) {

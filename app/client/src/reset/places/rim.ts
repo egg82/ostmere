@@ -1,7 +1,7 @@
 // The Rim screen (SC36): which place goes short first, then a bar for each, the one that goes short soonest at the top. What
 // has arrived is solid and what is on the road is striped, each with its number. Its own words stand here and nowhere else.
 import { el, setText } from "../../ui/dom";
-import { items } from "../shell/amounts";
+import { itemsHeld, itemsNeeded } from "../shell/amounts";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { named } from "../talk/leads";
 
@@ -28,7 +28,7 @@ function bar(ctx: ScreenContext, view: View, need: Need): HTMLElement {
   const row = el("li", "rim-bar");
   const name = el("p", "rim-name");
   name.append(need.place === null ? need.name : named(ctx, view, "place", need.place, need.name));
-  name.append(el("span", "rim-of", ctx.word("bar_need", { n: items(need.arrived_units), all: items(need.needs_units) })));
+  name.append(el("span", "rim-of", ctx.word("bar_need", { n: itemsHeld(need.arrived_units), all: itemsNeeded(need.needs_units) })));
   const track = el("div", "rim-track");
   track.setAttribute("aria-hidden", "true");
   for (const [kind, part] of [["arrived", share(need.arrived_units, 0, need.needs_units)],
@@ -38,8 +38,8 @@ function bar(ctx: ScreenContext, view: View, need: Need): HTMLElement {
     track.append(fill);
   }
   const numbers = el("p", "rim-numbers");
-  numbers.append(counted("arrived", ctx.word("arrived", { n: items(need.arrived_units) })), " ",
-    counted("on-road", ctx.word("on_road", { n: items(need.on_road_units) })));
+  numbers.append(counted("arrived", ctx.word("arrived", { n: itemsHeld(need.arrived_units) })), " ",
+    counted("on-road", ctx.word("on_road", { n: itemsHeld(need.on_road_units) })));
   row.append(name, track, numbers);
   return row;
 }
