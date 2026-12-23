@@ -7,10 +7,11 @@ from fractions import Fraction
 
 from ..design.cards import Card, Sets
 from ..design.catalogue import Catalogue
-from ..design.conditions import Facts
+from ..design.conditions import Facts, Name
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.state import Pause
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
+from .again import returned, taken_over
 from .cards import finish, paces, started, withdrawn
 from .fires import fired
 from .live import LiveFacts
@@ -18,7 +19,8 @@ from .measures import FULL, WEEK, Seen, counts, turns
 from .plan import plan_of
 from .shares import NONE, Table, table
 from .state import CardState, Economy, Finished, Trip
-from .stores import (Backing, Town, amount_in, backings_now, cap, hands_now, how_held, is_out, lasts_now, leaves_now, open_backings, put, uses, wanting)
+from .stores import (Backing, Town, amount_in, backings_now, cap, hands_now, how_held, is_out, lasts_now, leaves_now, lesser_heat_now, open_backings,
+                     order_now, put, uses, wanting)
 
 ROUNDS = 8
 """A count can change a rate and the rate a count. Past this many turns at one instant the last answer stands."""
@@ -32,6 +34,8 @@ class Asks:
     backings: Callable[[Town], tuple[Backing, ...]] = backings_now
     leaves: Callable[[Town, Card], Trip | None] = leaves_now
     lasts: Callable[[Town, Card, Trip], int | None] = lasts_now
+    lesser_heat: Callable[[Town], bool] = lesser_heat_now
+    order: Callable[[Town], tuple[Card, ...]] = order_now
 
 
 NOW = Asks()
@@ -71,6 +75,8 @@ class Loop:
         self.economy = economy
         self.sets: tuple[Sets, ...] = ()
         """Settings that fell, for the story to put before anything else moves."""
+        self.afresh: tuple[Name, ...] = ()
+        """What a card that started afresh, or went over to another, has changed. The facts must be read again."""
 
     def now(self) -> Instant:
         """Settles the counts with the rates that read them, and writes down who has run short and what is full."""
@@ -85,7 +91,8 @@ class Loop:
         return at
 
     def _at(self) -> Instant:
-        town = Town(self.economy, self.plan, self.live, self.asks.hands, self.asks.backings, self.asks.leaves, self.asks.lasts)
+        town = Town(self.economy, self.plan, self.live, self.asks.hands, self.asks.backings, self.asks.leaves, self.asks.lasts,
+                    self.asks.lesser_heat, self.asks.order)
         running, wants = uses(town), wanting(town)
         behind = {b.reserve for b in open_backings(town)}
         stores = {s for u in running for s, _ in (*u.takes, *u.makes)} | self.economy.stores.keys() | {s for _, s in wants} | behind
@@ -100,6 +107,11 @@ class Loop:
             if (paid := fired(at.town)) != self.economy:
                 self.economy = paid
                 continue
+            for change in (returned, taken_over):
+                self.economy, self.afresh = change(at.town)
+                if self.afresh:
+                    return None
+                at = replace(at, town=replace(at.town, economy=self.economy))
             self.economy, self.sets = withdrawn(at.town)
             if self.sets:
                 return None

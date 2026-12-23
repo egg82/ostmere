@@ -12,9 +12,10 @@ from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Op, Va
 from ashfall_app.design.effects import CardTarget, Effect, On, Per
 from ashfall_app.design.ids import OutcomeId, PersonId, StateId
 from ashfall_app.design.records import StateDef, StateKind
-from ashfall_app.economy.cards import send, went
+from ashfall_app.economy.cards import send
 from ashfall_app.economy.state import Economy, Finished
 from ashfall_app.economy.steps import apply
+from ashfall_app.economy.went import went
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.story.state import Finish, Since, Story
 from ashfall_app.story.steps import Told, card_done

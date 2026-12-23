@@ -5,9 +5,10 @@ from ashfall_app.design.cards import ByParty, Card, EachSeason
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Fact
 from ashfall_app.design.ids import PersonId
-from ashfall_app.economy.cards import Wait, as_it_went, send, state_of, waits
+from ashfall_app.economy.cards import Wait, send, state_of, waits
 from ashfall_app.economy.state import CardState
 from ashfall_app.economy.steps import Dawn, dawn
+from ashfall_app.economy.went import as_it_went
 from ashfall_app.engine.core.ids import CardId
 from tests.economy.small import DAY, OPEN, begun
 from tests.economy.towns import facts_of, holding

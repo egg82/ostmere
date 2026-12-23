@@ -1,6 +1,7 @@
 """Made-up catalogues, a few records each, for the economy's scenarios."""
 from collections.abc import Callable, Mapping
 from fractions import Fraction
+from typing import Any
 
 from ashfall_app.design.cards import ByCrew, Card, Standing
 from ashfall_app.design.catalogue import Catalogue
@@ -58,11 +59,11 @@ OPEN: dict[Name, Value] = {(Fact.OPENED, "one"): True}
 
 
 def begun(economy: Economy, made: Catalogue, facts: Mapping[Name, Value] = OPEN, hands: Mapping[str, Number] | None = None,
-          backings: Callable[[Town], tuple[Backing, ...]] = lambda _: (), out: int | None = None) -> Loop:
-    """`out` is the hours every party is gone for a stage, and those picked go as soon as the card lets them."""
+          backings: Callable[[Town], tuple[Backing, ...]] = lambda _: (), out: int | None = None, **more: Any) -> Loop:
+    """`out` is the hours every party is gone for a stage, and those picked go as soon as the card lets them. `more` is the other seams."""
     working = {CardId(c): Fraction(n) for c, n in (hands or {}).items()}
     return Loop(economy, made, facts_of(made, facts), Asks(lambda _: working, backings, leaves,
-                                                             lambda _town, _card, _trip: None if out is None else out * HOUR))
+                                                             lambda _town, _card, _trip: None if out is None else out * HOUR, **more))
 
 
 def leaves(town: Town, job: Card) -> Trip | None:

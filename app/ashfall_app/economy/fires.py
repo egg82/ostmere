@@ -1,15 +1,18 @@
 """The rates that fire: `once` as its `when` first holds, and `each` as its card finishes, after its marks. A card's own
 pays come from the story, which reads their `when` after the marks, and go through changes.pay."""
 from dataclasses import replace
+from fractions import Fraction
 
 from ..design.cards import Card
 from ..design.effects import Effect
 from ..engine.core.units import QUANTITY_SCALE
-from .cards import as_it_went
 from .changes import held, shift
+from .food import is_food
 from .plan import signed, town_stores
+from .shares import WHOLE
 from .state import CardState, Economy
 from .stores import Town, acts, scaled
+from .went import as_it_went, walkers
 
 
 def fired(town: Town) -> Economy:
@@ -31,14 +34,14 @@ def fired(town: Town) -> Economy:
 def _with(town: Town, card: Card, state: CardState) -> Town:
     went = replace(town, facts=as_it_went(town, card.id, state.last_trip, state.settings))
     for effect in town.plan.with_card.get(card.id, ()):
-        if acts(went, effect):
-            town = _by(town, effect)
+        if not is_food(card, effect) and acts(went, effect):
+            town = _by(town, effect, walkers(effect, card.id, state.last_trip, state.before))
     return town
 
 
-def _by(town: Town, effect: Effect) -> Town:
+def _by(town: Town, effect: Effect, times: Fraction = WHOLE) -> Town:
     for store in town_stores(effect):
-        by, there = int(signed(effect) * scaled(town, effect, store) * QUANTITY_SCALE), held(town, store)
+        by, there = int(times * signed(effect) * scaled(town, effect, store) * QUANTITY_SCALE), held(town, store)
         by = max(by, -there.stock) if there.room is None else max(-there.stock, min(by, there.room))
         town = replace(town, economy=shift(town, store, by))
     return town

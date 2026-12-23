@@ -55,6 +55,24 @@ class Town:
     backings: Callable[["Town"], tuple[Backing, ...]]
     leaves: Callable[["Town", Card], Trip | None]
     lasts: Callable[["Town", Card, Trip], int | None]
+    lesser_heat: Callable[["Town"], bool]
+    order: Callable[["Town"], tuple[Card, ...]]
+
+
+def order_now(town: Town) -> tuple[Card, ...]:
+    """Which card pays first where two want one store: the one higher in the mix (ruling 336). In the order of the story until
+    item E3 reads it from the running mix."""
+    return town.plan.jobs
+
+
+def lesser_heat_now(town: Town) -> bool:
+    """The held working gives the forge only its lesser need. Never yet: item S3 brings the working's feeds (EN58)."""
+    return False
+
+
+def shut(town: Town, card: Card) -> bool:
+    """Another card has taken it over."""
+    return any(town.facts.holds(when) for when in town.plan.taken_by.get(card.id, ()))
 
 
 def hands_now(town: Town) -> Mapping[CardId, Fraction]:
@@ -187,7 +205,7 @@ def asked(town: Town, store: StoreId) -> list[Fraction]:
 def open_builds(town: Town) -> list[Card]:
     """Builds on screen that are between stages. One that `needs` something else first still fills its pile (EN20)."""
     return [c for c in town.plan.builds if between(state := town.economy.cards.get(c.id, CardState()), c)
-            and (state.trip is not None or town.facts.holds(c.when))]
+            and not shut(town, c) and (state.trip is not None or town.facts.holds(c.when))]
 
 
 def wanting(town: Town) -> Mapping[tuple[CardId, StoreId], int]:
