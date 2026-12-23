@@ -1,0 +1,63 @@
+"""When a card that can't be tapped yet could be: "When ready" is offered on that (SC22), as today's page does. An ore an hour comes in."""
+from dataclasses import replace
+from typing import Any
+
+import pytest
+
+from ashfall_app.engine.core.ids import CardId
+from tests.saves.towns.conftest import Town
+from tests.saves.towns.test_queue_rules_http import QUEUE_GAME, Page
+
+ORE = 3_600_000
+RACK = CardId("rack")
+BY_HAND = replace(QUEUE_GAME, cards={**QUEUE_GAME.cards, RACK: replace(QUEUE_GAME.cards[RACK], passes=False)})
+"""`rack` is worked by hand too, as `haul` is."""
+
+
+def _card(page: Page, name: str) -> dict[str, Any]:
+    return next(c for c in page.view["cards"] if c["card"] == name)
+
+
+def _at(page: Page, second: int) -> dict[str, Any]:
+    """`rack`, looked at then."""
+    page.town.game.clock.tick(second - page.view["at"])
+    page.view = page.town.open()["view"]
+    if scene := page.view["scene"]:
+        page.done({"kind": "scene_shown", "scene_id": scene["scene_id"]})
+    return _card(page, "rack")
+
+
+def _low(until: int) -> dict[str, Any]:
+    when = {"kind": "store", "store": "ore", "over": False, "level_units": 90 * ORE, "until_units": until * ORE}
+    return {"kind": "set_rules", "owner": "player", "rules": [{"kind": "tap", "when": when, "card": "haul"}]}
+
+
+def test_a_card_short_of_what_comes_in_says_the_second_it_can_be_tapped(town: Town) -> None:
+    page = Page(town, 99)
+    when = _card(page, "rack")["opens_at"]
+    assert when is not None and when > page.view["at"]
+    assert _at(page, when - 1)["one_tap"] is None
+    then = _at(page, when)
+    assert (then["one_tap"], then["opens_at"]) == ("start", None)
+
+
+def test_a_line_of_the_mix_and_a_card_that_can_be_tapped_have_no_time(town: Town) -> None:
+    page = Page(town, 200)
+    assert [_card(page, c)["opens_at"] for c in ("rack", "dig")] == [None, None]
+
+
+def test_a_card_waits_for_the_task_that_has_the_hands(town: Town) -> None:
+    page = Page(town, 400)
+    town.serve(catalogue=BY_HAND)
+    page.done({"kind": "send", "card": "haul", "person_ids": []})
+    haul = _card(page, "haul")
+    assert haul["ready_at"] is not None and haul["opens_at"] is None
+    assert _card(page, "rack")["opens_at"] == haul["ready_at"]
+    assert _card(page, "dig")["opens_at"] is None, "a line of the mix"
+
+
+@pytest.mark.parametrize(("until", "known"), [(95, False), (150, True)])
+def test_a_rule_that_lets_go_of_the_store_first_leaves_no_time(town: Town, until: int, known: bool) -> None:
+    page = Page(town, 20)
+    page.done(_low(until))
+    assert (_card(page, "rack")["opens_at"] is not None) is known

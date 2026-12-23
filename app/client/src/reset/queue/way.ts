@@ -1,4 +1,4 @@
-// "When ready" on a card's row: puts it at the queue's end, as Card.queue_as says. Once in, it says so and stays where it was.
+// "When ready" on a card's row: puts it at the queue's end, while Card.opens_at says when it could be tapped. Once in, it says so and stays where it was.
 import { el, setText, tapFeedback } from "../../ui/dom";
 import type { Wire } from "../../api/reset";
 import type { ScreenContext, View } from "../shell/screen";
@@ -27,7 +27,7 @@ export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLE
       shown = { card, view };
       doing.draw(view);
       const queued = view.queued.some((q) => q.kind !== "mix" && q.card === card.card);
-      button.hidden = card.queue_as === null || (!queued && card.one_tap === "start");
+      button.hidden = !queued && (card.queue_as !== "tap" || card.opens_at === null);
       if (button.hidden) return;
       const words = ctx.word(queued ? "queued" : "when_ready");
       setText(button, words);

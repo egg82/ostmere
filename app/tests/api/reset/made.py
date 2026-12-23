@@ -203,7 +203,7 @@ def largest_mix() -> r.Shown:
     claims = [("e2", "The first coat on the mill", 5000, False), ("e3", "What you promised the bakery", 4000, False),
               ("e4", "Carrying the ladder home", 2500, True)]
     return view(
-        cards=[card(i, queue_as={1: "tap", 2: "run"}.get(i)) for i in range(24)], mixes=[big, nested], queued=queued, queued_on=1,
+        cards=[card(i, queue_as={1: "tap", 2: "run", 3: "tap", 4: "tap"}.get(i), opens_at=NOW + 5400 if i == 3 else None) for i in range(24)], mixes=[big, nested], queued=queued, queued_on=1,
         bar=d.DayBar(claims=[d.Claim(source=s, name=n, share=x, fails=f) for s, n, x, f in claims], hands=d.Hands(free=3, jobs=5)),
         days=[day(0, rules=rules, running="m2", full=[waste]), day(1), day(2), day(9, crew=True)],
         landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 3 * DAY, short_of=STORES[1]),

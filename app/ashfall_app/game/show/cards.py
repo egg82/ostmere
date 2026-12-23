@@ -1,5 +1,6 @@
 """The cards on screen, each at its place (SC22 to SC26, SC30)."""
 from collections.abc import Mapping
+from dataclasses import replace
 from fractions import Fraction
 
 from ...design.cards import ByParty, Card
@@ -28,6 +29,7 @@ from .seen import could_start
 from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView, queues_as
 from .desk import Desk
 from .head import change
+from .opens import opens_at
 
 HOUR = 3600
 
@@ -36,7 +38,7 @@ def cards(d: Desk) -> tuple[CardView, ...]:
     ready = _ready(d)
     mine = could_work(d.at.town, PLAYER)
     idle = {c for c, s in d.save.economy.cards.items() if under_way(s) and c in mine and not d.at.table.hands.get(c)}
-    return tuple(_card(d, card, ready.get(card.id), card.id in idle) for card in d.cards)
+    return tuple(replace(_card(d, card, ready.get(card.id), card.id in idle), opens_at=opens_at(d, card, ready)) for card in d.cards)
 
 
 def _ready(d: Desk) -> Mapping[CardId, int]:

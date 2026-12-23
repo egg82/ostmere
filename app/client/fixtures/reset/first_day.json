@@ -83,7 +83,8 @@
     "nobody_on": false,
     "one_tap": "start",
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c02",
@@ -147,7 +148,8 @@
      ],
      "waits_for": []
     },
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c03",
@@ -210,7 +212,8 @@
       "needs"
      ]
     },
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    }
   ],
   "stores": [
@@ -1716,7 +1719,7 @@
    },
    {
     "word": "queue_share",
-    "text": "{store} at {n}%"
+    "text": "{store} {n}% full"
    },
    {
     "word": "queue_skill",
@@ -1727,11 +1730,11 @@
     "text": "Remove"
    },
    {
-    "word": "queue_up",
+    "word": "rule_up",
     "text": "Move up"
    },
    {
-    "word": "queue_down",
+    "word": "rule_down",
     "text": "Move down"
    },
    {
