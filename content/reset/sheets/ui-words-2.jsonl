@@ -197,6 +197,7 @@
 {"id": "out_until", "kind": "state", "text": "Back in {t}", "where": "cards", "serves": "SC27", "from": "new"}
 {"id": "out_on", "kind": "state", "text": "Out: {card}", "where": "cards", "serves": "SC27", "from": "new"}
 {"id": "hurt", "kind": "state", "text": "Hurt, up in {t}", "where": "cards", "serves": "SC27", "from": "new"}
+{"id": "full_day", "kind": "state", "text": "Can work a full day in {t}", "where": "the party screen, beside `hurt`", "serves": "SC27", "from": "new"}
 {"id": "away_now", "kind": "state", "text": "Away", "where": "cards", "serves": "SC27", "from": "new"}
 {"id": "odds_unknown", "kind": "state", "text": "Nobody knows the chances.", "where": "cards", "serves": "SC29", "from": "new"}
 {"id": "odds", "kind": "state", "text": "{p}%", "where": "cards", "serves": "SC28", "from": "new"}
