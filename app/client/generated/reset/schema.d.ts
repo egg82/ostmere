@@ -392,6 +392,8 @@ export interface components {
              *     or the card says so in `price` and `stages`.
              */
             blocked: components["schemas"]["Block"] | null;
+            /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
+            queue_as: components["schemas"]["Queueing"] | null;
         };
         /**
          * CardChange
@@ -514,7 +516,7 @@ export interface components {
             /** @description The mix that runs now, which a rule may have put over it. */
             running: components["schemas"]["Id"] | null;
             /** Rules */
-            rules: components["schemas"]["Rule"][];
+            rules: components["schemas"]["ShownRule"][];
             /**
              * Passed
              * @description The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run.
@@ -1218,6 +1220,12 @@ export interface components {
         };
         QueueRow: components["schemas"]["TapRow"] | components["schemas"]["RunRow"] | components["schemas"]["MixRow"];
         Queued: components["schemas"]["TapEntry"] | components["schemas"]["RunEntry"] | components["schemas"]["MixEntry"];
+        /**
+         * Queueing
+         * @description What the queue takes a card as. A rule that taps takes either.
+         * @enum {string}
+         */
+        Queueing: "tap" | "run";
         /** @description Engine units a second. Times 3600 and divided by 3600000, it is items an hour. */
         Rate: number;
         /**
@@ -1503,6 +1511,20 @@ export interface components {
              */
             kind: "view";
             view: components["schemas"]["View"];
+        };
+        ShownRule: components["schemas"]["MixRule"] | components["schemas"]["ShownTapRule"];
+        /** ShownTapRule */
+        ShownTapRule: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "tap";
+            /** @description A store's level. No other kind is taken. */
+            when: components["schemas"]["When"];
+            card: components["schemas"]["Id"];
+            /** @description The card's, which may not be on screen. */
+            name: components["schemas"]["Words"];
         };
         /** Skill */
         Skill: {

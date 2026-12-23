@@ -424,7 +424,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c01",
@@ -562,7 +563,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c02",
@@ -614,7 +616,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c03",
@@ -666,7 +669,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c04",
@@ -705,7 +709,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c05",
@@ -746,7 +751,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": "stop",
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c06",
@@ -798,7 +804,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c07",
@@ -850,7 +857,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c08",
@@ -902,7 +910,8 @@
     "work": 21600,
     "nobody_on": true,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c09",
@@ -959,7 +968,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c10",
@@ -1011,7 +1021,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": "start",
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c11",
@@ -1063,7 +1074,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": "start",
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c12",
@@ -1115,7 +1127,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": "start",
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c13",
@@ -1167,7 +1180,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": "start",
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c14",
@@ -1225,7 +1239,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c15",
@@ -1270,7 +1285,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": "start",
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c16",
@@ -1322,7 +1338,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c17",
@@ -1374,7 +1391,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c18",
@@ -1426,7 +1444,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c19",
@@ -1478,7 +1497,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c20",
@@ -1756,7 +1776,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c21",
@@ -1808,7 +1829,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c22",
@@ -1860,7 +1882,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c23",
@@ -1912,7 +1935,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c24",
@@ -1964,7 +1988,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c25",
@@ -2016,7 +2041,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c26",
@@ -2068,7 +2094,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c27",
@@ -2120,7 +2147,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c28",
@@ -2152,7 +2180,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c29",
@@ -2229,7 +2258,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    }
   ],
   "stores": [

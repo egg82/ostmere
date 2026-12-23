@@ -75,7 +75,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c21",
@@ -109,7 +110,8 @@
     "work": 0,
     "nobody_on": false,
     "one_tap": null,
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    }
   ],
   "stores": [

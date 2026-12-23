@@ -1192,6 +1192,17 @@
               }
             ],
             "description": "Why a tap would be refused now, for a card of the opening: its button is grey, and `one_tap` is null. Null: nothing is in the way,\nor the card says so in `price` and `stages`."
+          },
+          "queue_as": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Queueing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither."
           }
         },
         "required": [
@@ -1219,7 +1230,8 @@
           "work",
           "nobody_on",
           "one_tap",
-          "blocked"
+          "blocked",
+          "queue_as"
         ],
         "title": "Card",
         "type": "object"
@@ -1531,7 +1543,7 @@
           },
           "rules": {
             "items": {
-              "$ref": "#/components/schemas/Rule"
+              "$ref": "#/components/schemas/ShownRule"
             },
             "title": "Rules",
             "type": "array"
@@ -3602,6 +3614,15 @@
           }
         ]
       },
+      "Queueing": {
+        "description": "What the queue takes a card as. A rule that taps takes either.",
+        "enum": [
+          "tap",
+          "run"
+        ],
+        "title": "Queueing",
+        "type": "string"
+      },
       "Rate": {
         "description": "Engine units a second. Times 3600 and divided by 3600000, it is items an hour.",
         "type": "integer"
@@ -4357,6 +4378,52 @@
           "view"
         ],
         "title": "Shown",
+        "type": "object"
+      },
+      "ShownRule": {
+        "discriminator": {
+          "mapping": {
+            "mix": "#/components/schemas/MixRule",
+            "tap": "#/components/schemas/ShownTapRule"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MixRule"
+          },
+          {
+            "$ref": "#/components/schemas/ShownTapRule"
+          }
+        ]
+      },
+      "ShownTapRule": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "tap",
+            "title": "Kind",
+            "type": "string"
+          },
+          "when": {
+            "$ref": "#/components/schemas/When",
+            "description": "A store's level. No other kind is taken."
+          },
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words",
+            "description": "The card's, which may not be on screen."
+          }
+        },
+        "required": [
+          "kind",
+          "when",
+          "card",
+          "name"
+        ],
+        "title": "ShownTapRule",
         "type": "object"
       },
       "Skill": {

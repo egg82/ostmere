@@ -82,7 +82,8 @@
     "work": 21600,
     "nobody_on": false,
     "one_tap": "start",
-    "blocked": null
+    "blocked": null,
+    "queue_as": null
    },
    {
     "card": "c02",
@@ -144,7 +145,8 @@
       }
      ],
      "waits_for": []
-    }
+    },
+    "queue_as": null
    },
    {
     "card": "c03",
@@ -202,7 +204,8 @@
      "waits_for": [
       "needs"
      ]
-    }
+    },
+    "queue_as": null
    }
   ],
   "stores": [
