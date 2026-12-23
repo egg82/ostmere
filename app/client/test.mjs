@@ -19,12 +19,6 @@ globalThis.setTimeout = (fn, ms, ...args) => {
   return handle;
 };
 globalThis.clearTimeout = (handle) => { pending.delete(handle); realClear(handle); };
-const realInterval = globalThis.setInterval;
-globalThis.setInterval = (fn, ms, ...args) => {
-  const handle = realInterval(fn, ms, ...args);
-  pending.add(handle);
-  return handle;
-};
 const fail = (e) => {
   console.error(`FAIL ${running} (crashed): ${String(e?.stack ?? e).replace(/data:text\/javascript;base64,[A-Za-z0-9+/=]+/g, '<bundle>')}`);
   process.exit(1);
