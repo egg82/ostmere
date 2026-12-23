@@ -25,6 +25,9 @@ def main(wanted: list[str]) -> int:
             return 1
         print(f"{name}: {effect.on.value} {effect.op.value} {effect.amount} {effect.unit or ''} per {effect.per.value}")
         print(f"  reaches {plain(effect.reaches)}\n  within {plain(effect.within)}\n  each {plain(effect.each)}\n  when {effect.when}")
+        for field in ("skips", "walkers", "floor", "instead", "stages", "change"):
+            if value := getattr(effect, field):
+                print(f"  {field} {value}")
     return 0
 
 
