@@ -104,6 +104,8 @@ class Standing:
     by_itself: Fraction | None
     retired_by: Condition | None
     pool: EffectId | None
+    share_to: Cases[CardId] = ()
+    """Who gets its share once `retired_by` holds. With none, the share is idle."""
 
 
 @dataclass(frozen=True)
@@ -140,6 +142,10 @@ class Card:
     crosses: bool = False
     street: str | None = None
     full_heat: bool = False
+    at_once: bool = False
+    """Its people are there already: it finishes and rolls as soon as `when` holds, and nobody is sent."""
+    at_share: bool = False
+    """It runs at its share of the player's day, and the player isn't out."""
 
 
 @dataclass(frozen=True)

@@ -5,9 +5,9 @@ from fractions import Fraction
 
 from ..engine.core.ids import CardId, StoreId
 from .conditions import ALWAYS, Condition, Join
-from .effects import Bound, CardTarget, Do, Effect, Measured, On, Per, SkillTarget, StoreTarget
+from .effects import After, Bound, CardTarget, Do, Effect, Holder, Measured, On, Per, SkillTarget, StoreTarget
 from .ids import EffectId
-from .targets import Reach, Record, Targets, exact, names, top_of
+from .targets import Reach, Record, Targets, UnknownTarget, exact, names, top_of
 
 type Parse = Callable[[str], Condition]
 
@@ -22,7 +22,27 @@ class EffectCompiler:
     def rate(self, stretch: str, record: Record) -> Effect:
         made = self._acts(f"{stretch}/{record['id']}", record)
         assert made is not None, "a rate can't be `said`"
-        return replace(made, takes_over=tuple(self.rate_id(stretch, i) for i in names(record, "takes_over")))
+        after: Record | None = record.get("after")
+        pool, beside = (None if record.get(key) is None else self.rate_id(stretch, str(record[key])) for key in ("pool", "goes_out_with"))
+        return replace(made, takes_over=tuple(self.rate_id(stretch, i) for i in names(record, "takes_over")),
+                       out_of=self._out_of(record), pool=pool, goes_out_with=beside,
+                       after=None if after is None else After(self.rate_id(stretch, str(after["rate"])), int(exact(after["days"]))))
+
+    def _out_of(self, record: Record) -> StoreId | None:
+        """A `from` that names no store says what supplies an amount the game works out, in words for people."""
+        source = record.get("from")
+        if source is None:
+            return None
+        row = self.targets.rows.get(("of", str(source)), [{"kind": "store", "ids": [source]}])[0]
+        try:
+            store = self.targets.target("store", names(row, "ids")[0]) if row["kind"] == "store" else None
+        except UnknownTarget:
+            store = None
+        if isinstance(store, StoreTarget):
+            return store.store
+        if record["amount"] != "game":
+            raise ValueError(f"comes out of {source!r}, which is no store")
+        return None
 
     def pays(self, card: str, n: int, record: Record) -> Effect | None:
         """None for `said`: something else does the work."""
@@ -77,11 +97,14 @@ class EffectCompiler:
             reaches = tuple(replace(t, item=StoreId(str(unit))) if isinstance(t, CardTarget) else t for t in reaches)
         each = self._word("for", acts, at)
         skips = self.targets.skips(at)
+        if "in" in acts and on is not On.CAP or "every" in acts and per is not Per.DAY:
+            raise ValueError("`in` is only for a cap, and `every` only for what comes by the day")
         return Effect(EffectId(at), on, of, op, self._amount(at, record), per, acts.get("scope"), reaches, scope.targets,
                       self._when(record, (scope, each)), each=each.targets if "for" in acts or per is not Per.EACH else reaches, days=_whole(record.get("days")),
                       upto=_upto(record.get("upto")), sized_hh=_maybe(record.get("sized_hh")),
                       cart_days=_maybe(record.get("cart_days")), unit=unit,
-                      skips=tuple(EffectId(i) for i in skips if "/" in i))
+                      skips=tuple(EffectId(i) for i in skips if "/" in i),
+                      held_in=Holder(acts["in"]) if "in" in acts else None, every=int(exact(acts.get("every", 1))))
 
     def _word(self, field: str, acts: Record, at: str) -> Reach:
         word = acts.get(field)

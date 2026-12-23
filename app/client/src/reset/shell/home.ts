@@ -101,7 +101,7 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
       if (t.row.id === on) t.button.setAttribute("aria-current", "page");
       else t.button.removeAttribute("aria-current");
       setText(t.word, ctx.word(t.row.word));
-      t.count.replaceChildren(...(n > 0 ? [String(n), el("span", "heard-only", ` ${ctx.word("new")}`)] : []));
+      t.count.replaceChildren(...(n > 0 ? [String(n), el("span", "heard-only", ` ${ctx.word("new_entry")}`)] : []));
       t.count.hidden = n === 0;
     }
   }

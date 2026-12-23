@@ -8,15 +8,15 @@ NOTE = "words for people"
 FROM = "where the design took it from"
 CASES = "when"
 CARRIED = {
-    "stretch": "id opens ends closes[].when closes[].offers closes[].cards closes[].talk",
-    "states": "id kind values start rule[].when rule[].value fixed odd hushes nightly.when nightly.stones on_board",
+    "stretch": "id opens ends closes[].when closes[].offers closes[].cards closes[].talk drops_waiting",
+    "states": "id kind values start rule[].when rule[].value fixed odd hushes nightly.when nightly.stones on_board goes_out[].when goes_out[].rates",
     "beats": "id when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
              "takes[].when takes[].what takes[].each takes[].amount takes[].leaves says repeats at_once waits_for "
              "reopens[].when reopens[].card clears[].when clears[].scene clears[].states",
     "offers": "id when who place told holds pick again answers[].* change.until change.answers[].* left.sets.* left.soon "
               "left.cost.* left.gives[].when left.gives[].what left.gives[].each left.gives[].amount",
     "answer": "id card when counts sets.* cost.* cost[].when cost[].cost.* grey grey[].when grey[].line gives[].when "
-              "gives[].what gives[].each gives[].amount",
+              "gives[].what gives[].each gives[].amount claimed_by",
     "play": "id when kind stages place inputs.* inputs[].when inputs[].inputs.* work_hh work_hh[].when work_hh[].work_hh skill "
             "skill[].when skill[].skill hours_out hours_out[].when hours_out[].hours needs[].stage needs[].until pays[].when "
             "pays[].stage pays[].amount pays[].acts.* brings.* marks[].when marks[].sets.* outcomes[].id outcomes[].when "
@@ -25,12 +25,14 @@ CARRIED = {
             "street heat takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
             "crew.with[].person crew.with[].when who.slots who.slots[].when who.slots[].slots who.least who.from who.if_empty "
             "who.waits who.leaves_out[].person who.leaves_out[].when who.with who.with[].person who.with[].when who.alone "
-            "who.party_of who.held who.fill",
+            "who.party_of who.held who.fill at_once at_share share_to share_to[].when share_to[].card",
     "lines": "id in seq who when text sets.* silent tap tap.name tap.spot struck fills.*",
-    "rates": "id when amount takes_over cart_days sized_hh upto days acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for",
+    "rates": "id when amount takes_over cart_days sized_hh upto days acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
+             "acts.in acts.every from pool after.rate after.days goes_out_with",
     "crews": "crew when lead members members[].person members[].when size hold",
     "people": "person when day.pose day.spot day.spot[].when day.spot[].spot night.pose night.spot night.spot[].when "
-              "night.spot[].spot day night piece name",
+              "night.spot[].spot day.before.spot day.before.pose "
+              "night.before.spot night.before.pose day night piece name",
     "scene": "id when until day night piece spot spot[].when spot[].spot takes_over",
     "screen": "id when lines plays at piece asset same_as ends keeps caption caption[].when caption[].caption",
     "bill": "id price joins leaves seasons pays order unpaid unpaid.sets.* unpaid.off unpaid.on unpaid.holds back sets.*",
@@ -48,7 +50,7 @@ DROPPED = {
     "beats": {"where": NOTE, "picture": NOTE, "serves": FROM, "takes[].source": FROM},
     "offers": {"where": NOTE, "serves": FROM},
     "play": {"source": FROM, "who_words": NOTE, "pays[].what": "`acts` says it", "pays[].from": NOTE},
-    "lines": {"from": FROM}, "rates": {"what": "`acts` says it", "source": FROM, "from": NOTE}, "crews": {"source": FROM},
+    "lines": {"from": FROM}, "rates": {"what": "`acts` says it", "source": FROM}, "crews": {"source": FROM},
     "people": {"day.at": NOTE, "night.at": NOTE, "job": NOTE, "sprite": "`piece` names it"},
     "scene": {"at": "`spot` says it", "art": "`piece` names it"}, "screen": {"why": NOTE, "sound": "`piece` names it"},
     "handover": {"from": FROM}, "pages": {"why": NOTE}, "pictures": {"shows": NOTE, "art": NOTE},

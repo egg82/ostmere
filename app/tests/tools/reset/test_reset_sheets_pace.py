@@ -76,6 +76,17 @@ def waiting_scenes() -> Sheet:
     return sheet
 
 
+def test_a_scene_waits_when_an_earlier_one_of_the_visit_ends_its_when() -> None:
+    sheet = only_scenes(scene("leaves", "!seen:back", sets={"o_stay": "room"}), scene("talks", "o_stay!=room"), scene("back", "seen:leaves", sets={"o_stay": None}))
+    run = Run()
+    play(run, [], sheets=[sheet])
+    assert run.seen == ["leaves"]
+    play(run, [], sheets=[sheet])
+    assert run.seen == ["leaves", "back"]
+    play(run, [], sheets=[sheet])
+    assert run.seen == ["leaves", "back", "talks"]
+
+
 def test_only_the_first_return_in_a_row_is_just_back_and_every_one_brings_the_coming_home_scene() -> None:
     run, sheet = Run(), waiting_scenes()
     visits: list[tuple[object, int, bool]] = []

@@ -77,7 +77,7 @@ class StoreRow {
 
   draw(store: Store): void {
     const { ctx } = this, how = lasts(ctx, store), write = rateWriter(store);
-    this.name.replaceChildren(store.name, ...(store.new ? [" ", el("span", "news", ctx.word("new"))] : []));
+    this.name.replaceChildren(store.name, ...(store.new ? [" ", el("span", "news", ctx.word("new_entry"))] : []));
     this.how.className = `store-lasts ${how?.shape ?? ""}`;
     this.how.replaceChildren(...(how ? [el("span", "lasts-words", how.text)] : store.now ? [] : [ctx.word("not_counted")]));
     this.have.hidden = this.rate.hidden = store.now === null;

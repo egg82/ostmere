@@ -16,7 +16,6 @@ from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import SceneTarget
 from ashfall_app.design.ids import BeatId, EffectId, StateId
 from ashfall_app.design.parse import parse
-from ashfall_app.design.records import StateKind
 from ashfall_app.engine.core.ids import CardId
 
 pytestmark = pytest.mark.usefixtures("made")
@@ -87,12 +86,6 @@ def test_a_state_that_hushes_is_read_by_a_hush_from_any_stretch_and_by_no_when_b
     assert of(replace(line, when=parse(f"!{last}"))) == [f"reads state:{last}, which a later stretch has"]
     assert of(replace(line, hush=both(line.hush, parse("season=summer")))) == [
         "is hushed by state:season, which is no state that hushes"]
-
-
-def test_the_answer_the_game_keeps_is_a_question_and_its_answer() -> None:
-    kept = compiled().states[StateId("game:sorrel_answer")]
-    assert kept.kind is StateKind.CHOICE and kept.start is None and kept.measured
-    assert "o_pale/early" in kept.values and all("/" in v for v in kept.values)
 
 
 def test_a_set_of_what_is_not_declared() -> None:

@@ -6,7 +6,7 @@ from functools import cached_property, lru_cache
 
 from ..design.cards import Card
 from ..design.catalogue import Catalogue
-from ..design.effects import Do, Effect, Measured, On, Per, PlaceTarget, StoreTarget
+from ..design.effects import Do, Effect, Holder, Measured, On, Per, PlaceTarget, StoreTarget
 from ..design.ids import EffectId, PlaceId, StateId
 from ..engine.core.ids import StoreId
 
@@ -21,12 +21,6 @@ OUTGOING = {On.NEED}
 OWN_STORES = {(PlaceId("post"), StoreId("charcoal")), (PlaceId("post"), StoreId("meals"))}
 """A place and what it keeps in a store of its own. Item S3 gives them those stores (EN117); until then their flows and caps
 stand still, and never touch the town's."""
-OTHER_LIMITS = {EffectId(name): item for name, item in {
-    "ii-1/r_walk_caps": "S4", "i-7/r_stew_carry": "S4", "ii-1/r_pool_holds": "S5", "ii-2/r_cache_food": "S4", "ii-5/r_hair_hold": "S4",
-    "iii-9/r_floor": "the sheets' own floor", "iii-9/r_floor_none": "the sheets' own floor", "v-3/r_last_lamp_can": "S3",
-    "v-5/r_wait_stack": "S6", "iv-1/r_sink_cap": "S6"}.items()}
-"""Standing caps that name a store and hold something else: a load, a pool, a stack or a floor. Each with the item whose it
-is. No field in the sheets tells them apart."""
 
 
 @dataclass(frozen=True)
@@ -45,7 +39,7 @@ class Plan:
     @cached_property
     def even(self) -> tuple[Effect, ...]:
         """Amounts that run by the hour, day or week."""
-        return tuple(e for e in self._flows if e.per in HOURS and e.per is not Per.NIGHT and e.unit is None)
+        return tuple(e for e in self._flows if e.per in HOURS and e.per is not Per.NIGHT and e.unit is None and e.every == 1)
 
     @cached_property
     def nightly(self) -> tuple[Effect, ...]:
@@ -70,10 +64,16 @@ class Plan:
     def caps(self) -> Mapping[StoreId, tuple[Effect, ...]]:
         out: dict[StoreId, tuple[Effect, ...]] = {}
         for e in self.catalogue.effects.values():
-            if e.on is On.CAP and e.per is Per.STANDING and e.unit is None and e.id not in OTHER_LIMITS:
+            if e.on is On.CAP and e.per is Per.STANDING and e.unit is None and e.held_in is None:
                 for store in town_stores(e):
                     out[store] = (*out.get(store, ()), e)
         return out
+
+    @cached_property
+    def cellar(self) -> Mapping[StoreId, tuple[Effect, ...]]:
+        """What the cellar holds of each store, on top of the store's own cap."""
+        kept = [e for e in self.catalogue.effects.values() if e.on is On.CAP and e.held_in is Holder.CELLAR]
+        return {store: tuple(e for e in kept if store in town_stores(e)) for e in kept for store in town_stores(e)}
 
     @cached_property
     def standing(self) -> tuple[Card, ...]:

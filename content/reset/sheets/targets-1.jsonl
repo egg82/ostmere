@@ -184,7 +184,6 @@
 {"field": "for", "phrase": "walker", "rates": ["iv-1/r_find_mix", "iv-1/r_find_mix_silver", "iv-1/r_find_mix_tools", "iv-1/r_find_paper", "iv-1/r_find_silver", "iv-1/r_find_tools"], "kind": "card", "ids": ["iv-1/city_day", "iv-2/near_street", "after-the-ending/walk_city"]}
 {"field": "for", "phrase": "walker", "rates": ["iv-2/r_street_paper"], "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
 {"field": "for", "phrase": "walker", "rates": ["ii-5/r_dust_night"], "kind": "measured", "ids": ["game:dust_walker"]}
-{"field": "for", "phrase": "walker", "rates": ["v-4/r_case_again"], "kind": "event", "ids": ["game:walk"]}
 {"field": "for", "phrase": "walker in a tahr-wool coat", "kind": "measured", "ids": ["game:walkers_in_wool"]}
 {"field": "for", "phrase": "walker on the road", "kind": "event", "ids": ["game:walker"]}
 {"field": "for", "phrase": "walker past the lamp-house or sleeping there", "kind": "event", "ids": ["game:walker"]}
@@ -638,7 +637,6 @@
 {"field": "scope", "phrase": "a face", "kind": "card", "ids": ["iii-1/dig_ore", "iii-2/dig_ore_iron"]}
 {"field": "scope", "phrase": "a lamp and a fire", "kind": "when", "ids": ["!(night_way=lamp | night_way=fire)"]}
 {"field": "scope", "phrase": "a lamp bedded in cauk", "kind": "card", "ids": ["after-the-ending/bed_lamp", "after-the-ending/bed_far_end"]}
-{"field": "scope", "phrase": "a party on cairn_low, cairn_leaning, cairn_split, cairn_tall, cairn_capped, cairn_unpick or cairn_case that is short of nights", "kind": "card", "ids": ["v-4/cairn_low", "v-4/cairn_leaning", "v-4/cairn_split", "v-4/cairn_tall", "v-4/cairn_capped", "v-4/cairn_unpick", "v-4/cairn_case"]}
 {"field": "scope", "phrase": "a rested crew, seven days after its day off", "kind": "card", "ids": ["v-2/crews_off"]}
 {"field": "scope", "phrase": "a second at the lamp-house", "kind": "state", "ids": ["lives_up"]}
 {"field": "scope", "phrase": "after a wound", "kind": "when", "ids": ["o_hand=quick"]}
@@ -700,7 +698,7 @@
 {"field": "scope", "phrase": "causeway_end", "kind": "card", "ids": ["iv-1/street_walk"]}
 {"field": "scope", "phrase": "causeway_line", "kind": "card", "ids": ["iv-4/causeway_line"]}
 {"field": "scope", "phrase": "cellar", "kind": "none", "ids": []}
-{"field": "scope", "phrase": "cellar into pot", "rates": ["iii-7/r_hoard_draw"], "kind": "when", "ids": ["hoard_now=draw"]}
+{"field": "scope", "phrase": "cellar into pot", "rates": ["iii-7/r_hoard_draw", "iii-7/r_hoard_most"], "kind": "when", "ids": ["hoard_now=draw"]}
 {"field": "scope", "phrase": "cellar into pot", "rates": ["iii-9/r_reserve_draw"], "kind": "when", "ids": ["table_way=reserve"]}
 {"field": "scope", "phrase": "cellar into pot", "rates": ["iii-9/r_hoard_back"], "kind": "none", "ids": []}
 {"field": "scope", "phrase": "chandlery", "kind": "card", "ids": ["iv-5/row_walk"]}
@@ -735,7 +733,6 @@
 {"field": "scope", "phrase": "door_lamp", "kind": "when", "ids": ["door_lamp=lit"]}
 {"field": "scope", "phrase": "door_way", "kind": "when", "ids": ["door_way=keep"]}
 {"field": "scope", "phrase": "draught", "kind": "card", "ids": ["iii-3/draught"]}
-{"field": "scope", "phrase": "drawn from the cellar in all", "kind": "when", "ids": ["hoard_now=draw"]}
 {"field": "scope", "phrase": "drift", "kind": "when", "ids": ["season=drift"]}
 {"field": "scope", "phrase": "dry_rooms", "kind": "none", "ids": []}
 {"field": "scope", "phrase": "drying wall", "kind": "place", "ids": ["game:drying_wall"]}
@@ -765,7 +762,6 @@
 {"field": "scope", "phrase": "far road", "kind": "state", "ids": ["on_far"]}
 {"field": "scope", "phrase": "far table", "kind": "when", "ids": ["far_table"]}
 {"field": "scope", "phrase": "far table's hoard growth", "kind": "when", "ids": ["far_table"]}
-{"field": "scope", "phrase": "far table's margin", "kind": "when", "ids": ["table_way=grown"]}
 {"field": "scope", "phrase": "far_lamps", "kind": "when", "ids": ["far_lamps=dark"]}
 {"field": "scope", "phrase": "far_table", "kind": "when", "ids": ["far_table"]}
 {"field": "scope", "phrase": "fat", "kind": "store", "ids": ["fat"]}
@@ -1009,7 +1005,6 @@
 {"field": "scope", "phrase": "ralph", "kind": "person", "ids": ["ralph"]}
 {"field": "scope", "phrase": "reading_lamp", "kind": "card", "ids": ["iv-3/watch_lamps"]}
 {"field": "scope", "phrase": "reading_room", "kind": "card", "ids": ["iii-6/reading_room"]}
-{"field": "scope", "phrase": "reserve", "kind": "when", "ids": ["table_way=reserve"]}
 {"field": "scope", "phrase": "retie_runs", "kind": "card", "ids": ["iii-8/retie_runs"]}
 {"field": "scope", "phrase": "ring_cache", "kind": "card", "ids": ["ii-2/ring_cache"]}
 {"field": "scope", "phrase": "ring_cache", "rates": ["ii-2/r_cache_reach", "ii-3/r_cache_rooted"], "kind": "none", "ids": []}

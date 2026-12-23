@@ -1,4 +1,5 @@
 {"field": "on", "value": "cap", "what": "the most a store, cart, place or party can hold, or the warmth a walker can stand"}
+{"field": "on", "value": "floor", "what": "the least a store is drawn down to; whatever draws on it stops there"}
 {"field": "on", "value": "hours", "what": "work somebody has to give; take uses it up, add gives it back or brings more hands"}
 {"field": "on", "value": "lesser_need", "what": "the smaller amount a held thing gets by on"}
 {"field": "on", "value": "mark", "what": "the meter on a walker that fills across the flats"}
@@ -539,3 +540,13 @@
 {"field": "of", "value": "pupil_is", "what": "whoever the pupil is, the states iv-6 id"}
 {"field": "op", "value": "divide", "what": "divided by the amount; no record uses it yet"}
 {"field": "of", "value": "road_stretch", "what": "road_1, road_2 and road_3"}
+{"field": "of", "value": "reserve_meals", "what": "the meals in Constance's reserve, a store of its own. The town's meals are another"}
+{"field": "of", "value": "reserve_oil", "what": "the lamp-nights of oil in Constance's reserve, a store of its own"}
+{"field": "for", "value": "grown_days", "what": "the states iii-9 id: once for each day it counts"}
+{"field": "in", "value": "walk_bag", "what": "what one walk carries"}
+{"field": "in", "value": "pool", "what": "what the stream's pool has in it"}
+{"field": "in", "value": "cache", "what": "what lies in the cache at the ring"}
+{"field": "in", "value": "lamp_can", "what": "the lamp-house's own can"}
+{"field": "in", "value": "hearth_stack", "what": "the stack beside the last hearth, over the whole game"}
+{"field": "in", "value": "road_end", "what": "what is laid out ready at the road's end"}
+{"field": "in", "value": "cellar", "what": "what the cellar holds, on top of the store"}
