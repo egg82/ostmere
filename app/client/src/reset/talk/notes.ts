@@ -22,26 +22,32 @@ export class Notes {
     return this.nodes(ctx, view, (n) => n.beside?.to === "store" && hasPage(view, n));
   }
 
-  /** The notes about nothing that is on a page. */
+  /** The first note about nothing that is on a page: one at a time, the next when it is dismissed. */
   loose(ctx: ScreenContext, view: View): HTMLElement[] {
-    return this.nodes(ctx, view, (n) => !hasPage(view, n));
+    const [first] = this.left(view, (n) => !hasPage(view, n));
+    return first ? [this.node(ctx, view, first, () => this.loose(ctx, view))] : [];
   }
 
   private nodes(ctx: ScreenContext, view: View, which: (n: Note) => boolean): HTMLElement[] {
-    return view.notes.filter((n) => !this.gone.has(n.line) && which(n)).map((n) => this.node(ctx, view, n));
+    return this.left(view, which).map((n) => this.node(ctx, view, n));
   }
 
-  private node(ctx: ScreenContext, view: View, n: Note): HTMLElement {
+  private left(view: View, which: (n: Note) => boolean): Note[] {
+    return view.notes.filter((n) => !this.gone.has(n.line) && which(n));
+  }
+
+  private node(ctx: ScreenContext, view: View, n: Note, next: () => HTMLElement[] = () => []): HTMLElement {
     const node = el("div", "note");
     const words = el("p", "note-words");
-    const off = el("button", "quiet-button", ctx.word("dismiss"));
+    const off = el("button", "note-off", "\u2715");
     node.dataset["note"] = n.line;
     off.type = "button";
+    off.setAttribute("aria-label", ctx.word("dismiss"));
     off.addEventListener("click", () => {
       this.gone.add(n.line);
       ctx.actions.look({ note_ids: [n.line] }).catch(() => undefined);   // one that doesn't arrive is up again the next time
       leaveTo(node);
-      node.remove();
+      node.replaceWith(...next());
     });
     words.append(...linked(ctx, view, n.text, n.links));
     node.append(words, off);

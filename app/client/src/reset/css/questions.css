@@ -59,12 +59,19 @@
 .sides .answer-text { margin: 0; line-height: 1.45; }
 
 .newest > .given { margin: 0; }
-.newest { display: grid; gap: .6rem; padding: 1rem; }
+/* the paddings stop growing with the text where they would take the words' width */
+.newest { display: grid; gap: .6rem; padding: min(1rem, 5vw); }
 .newest:empty { display: none; }
-.question-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; width: 100%; padding: .75rem .9rem; box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; color: var(--ink); background: var(--raise); border: 0; border-radius: 2px; box-shadow: var(--drop); }
+.question-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; width: 100%; padding: min(.75rem, 4vw) min(.9rem, 4.5vw); box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; color: var(--ink); background: var(--raise); border: 0; border-radius: 2px; box-shadow: var(--drop); }
 .question-row:hover { background: var(--press); }
 .question-row:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }
 .newest > .question-row { background: var(--ask-ground); box-shadow: inset 0 0 0 1px var(--ember-hot); }
+/* text large for the width: the name goes round the face, which is beside its first line only */
+.question-row { container-type: inline-size; }
+@container (max-width: 15em) {
+  .asker { display: block; }
+  .asker > .face { float: left; margin-right: .5rem; }
+}
 .row-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: var(--t-story); line-height: 1.3; color: var(--ink-hi); }
 .waiting-list { display: grid; gap: .6rem; padding-bottom: 1rem; }
 .all-waiting { justify-self: start; }

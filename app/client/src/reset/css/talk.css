@@ -9,10 +9,19 @@ button.talk-line:hover { background: var(--raise); }
 .talk-name { font-size: var(--t-meta); color: var(--ink-dim); }
 .talk-words { grid-column: 2; }
 .talk-line.telling > .talk-words, .talk-line.journal > .talk-words { grid-column: 1 / 3; font-style: italic; }
+/* text large for the width (an em here is the reader's): the face is beside the name only, and the words have the whole line */
+.talk { container-type: inline-size; }
+@container (max-width: 15em) {
+  .talk-line { column-gap: .4rem; padding: .2rem .5rem; }
+  .talk-line > .face { grid-row: 1; margin-top: 0; }
+  .talk-words { grid-column: 1 / 3; }
+}
 
-.note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; margin: .4rem 1rem .6rem; padding: .3rem 0 .3rem .8rem; border-left: 3px solid var(--ink-dim); }
-.note-words { flex: 1 1 11rem; margin: 0; line-height: 1.35; color: var(--ink-hi); }
-.note > .quiet-button { flex: none; font-size: var(--t-body); }
+/* the cross stands at the top right corner, and the words keep clear of it. It is 44 px at any text size: the words need the width. */
+.note { position: relative; min-height: 44px; margin: .4rem 1rem .6rem; padding: .3rem 52px .3rem .8rem; box-sizing: border-box; border-left: 3px solid var(--ink-dim); }
+.note-words { margin: 0; line-height: 1.35; color: var(--ink-hi); }
+.note > .note-off { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font: inherit; line-height: 1; color: var(--ink); background: var(--raise); box-shadow: var(--drop); }
+.note > .note-off:hover { background: var(--press); }
 .newest .note, .question-text .note, .waiting-list .note { margin-inline: 0; }
 .store-row > .store-notes { grid-area: note; }
 .store-notes:empty, .card-notes:empty, .home-notes:empty { display: none; }
@@ -21,12 +30,13 @@ button.talk-line:hover { background: var(--raise); }
 .way { position: relative; display: inline; margin: 0; padding: 0; border: 0; cursor: pointer; font: inherit; text-align: left; color: inherit; text-decoration: underline; text-underline-offset: .2em; background: transparent; }
 .way::after { content: ""; position: absolute; inset: -.7rem -.3rem; }
 
-/* the coming home: what is waiting is a row to tap */
+/* the coming home: each part under its heading, and what is waiting is a row to tap */
+.home-part { margin: 1.1rem 0 .4rem; font: 400 var(--t-story)/1.2 "IM Fell English SC", Georgia, serif; letter-spacing: .02em; color: var(--ink-dim); }
 .said > .goes { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 2.75rem; padding: .35rem .75rem; box-sizing: border-box; border: 0; cursor: pointer; text-align: left; font: inherit; font-size: var(--t-story); line-height: 1.35; color: var(--ink-hi); background: var(--raise); border-radius: 2px; box-shadow: var(--drop); }
 .said > .goes:hover { background: var(--press); }
 .said > .goes::after { content: "\203A"; margin-left: auto; font-size: var(--t-story); line-height: 1; }
 
 .as-it-was > .away-said { display: flex; align-items: center; min-height: 2.75rem; margin: 0; padding: .3rem 1rem; box-sizing: border-box; border-bottom: 1px solid var(--rule); line-height: 1.35; font-variant-numeric: tabular-nums; color: var(--ink-hi); }
 .town-screen.as-it-was > .picture { height: 38dvh; }
-:is(.talk-line, .way, .goes):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+:is(.talk-line, .way, .goes, .note-off):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .way:focus-visible { outline-offset: 2px; }

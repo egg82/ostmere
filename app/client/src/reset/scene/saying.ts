@@ -3,6 +3,7 @@
 import type { Wire } from "../../api/reset";
 import { el, tapFeedback } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
+import type { WordId } from "../shell/words";
 import { leads, linked } from "../talk/leads";
 import { face } from "./face";
 import { sameVoice } from "./play";
@@ -29,12 +30,13 @@ export class Saying {
   }
 
   /** Adds these and brings the first of them into view: the last when they all fit. */
-  add(lines: readonly Line[], following: Following | null = null): void {
+  add(lines: readonly Line[], following: Following | null = null, heads: ReadonlyMap<string, WordId> = new Map()): void {
     for (const old of Array.from(this.node.children)) old.classList.add("old");
-    const made = lines.map((l) => {
-      const node = lineNode(this.ctx, l, sameVoice(l, this.last), following);
+    const made = lines.flatMap((l) => {
+      const head = heads.get(l.line);
+      const node = lineNode(this.ctx, l, !head && sameVoice(l, this.last), following);
       this.last = l;
-      return node;
+      return head ? [el("h2", "home-part", this.ctx.word(head)), node] : [node];
     });
     this.put(made);
   }

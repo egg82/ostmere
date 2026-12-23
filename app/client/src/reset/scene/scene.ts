@@ -113,7 +113,7 @@ class SceneScreen implements Screen {
   private show(count: number): void {
     const { play } = this;
     if (!play) return;
-    this.saying.add(play.lines.slice(this.shown, count), play.whole && this.view ? { view: this.view, went: this.follow } : null);
+    this.saying.add(play.lines.slice(this.shown, count), play.whole && this.view ? { view: this.view, went: this.follow } : null, play.heads);
     this.shown = count;
     const tap = play.lines[count - 1]?.tap ?? null;
     this.waits = tap !== null;

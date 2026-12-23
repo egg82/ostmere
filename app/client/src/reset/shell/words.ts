@@ -20,6 +20,7 @@ export const WORDS = [
   "store_empty", "full", "retired", "retired_mix", "heading/stores", "heading/people", "more", "less",
   "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
   "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no",
+  "heading/finished", "heading/still_waiting", "heading/lost",
 ] as const;
 export type WordId = (typeof WORDS)[number];
 

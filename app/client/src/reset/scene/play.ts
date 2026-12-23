@@ -1,7 +1,11 @@
 // What plays next, and how far one press takes it. Pure.
 import type { Wire } from "../../api/reset";
+import type { WordId } from "../shell/words";
 
 type Line = Wire["Line"];
+
+/** The heading over each part of the coming home. The opener has none. */
+const PART_HEADS: Partial<Record<Wire["HomePart"], WordId>> = { finished: "heading/finished", waiting: "heading/still_waiting", lost: "heading/lost" };
 
 export interface Play {
   readonly key: string;
@@ -10,6 +14,8 @@ export interface Play {
   /** What its end is reported by. Null: the coming home, which isn't a scene of its own. */
   readonly sceneId: string | null;
   readonly lines: readonly Line[];
+  /** The headings, each under the id of the line it stands over. */
+  readonly heads: ReadonlyMap<string, WordId>;
   readonly picture: Wire["Picture"];
   readonly moved: readonly Wire["Amount"][];
 }
@@ -17,10 +23,20 @@ export interface Play {
 /** The coming home and then the scene, less what the player has gone past. A scene with no lines never opens. */
 export function playOf(view: Wire["View"], past: ReadonlySet<string>): Play | null {
   const home = `home ${view.home.map((l) => l.line).join(" ")}`;
-  if (view.home.length > 0 && !past.has(home)) return { key: home, whole: true, sceneId: null, lines: view.home, picture: view.picture, moved: [] };
+  if (view.home.length > 0 && !past.has(home)) return { key: home, whole: true, sceneId: null, lines: view.home, heads: headsOf(view.home), picture: view.picture, moved: [] };
   const { scene } = view;
   if (!scene || scene.lines.length === 0 || past.has(sceneKey(scene.scene_id))) return null;
-  return { key: sceneKey(scene.scene_id), whole: false, sceneId: scene.scene_id, lines: scene.lines, picture: scene.picture, moved: scene.moved };
+  return { key: sceneKey(scene.scene_id), whole: false, sceneId: scene.scene_id, lines: scene.lines, heads: new Map(), picture: scene.picture, moved: scene.moved };
+}
+
+/** Over the first line of each part that has a heading. The lines come with each part's together. */
+function headsOf(lines: Wire["View"]["home"]): Map<string, WordId> {
+  const out = new Map<string, WordId>();
+  lines.forEach((l, i) => {
+    const word = PART_HEADS[l.home_part];
+    if (word && lines[i - 1]?.home_part !== l.home_part) out.set(l.line, word);
+  });
+  return out;
 }
 
 function sceneKey(id: string): string {
