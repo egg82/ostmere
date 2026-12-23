@@ -28,14 +28,24 @@ may import, so no clock, disk or unseeded chance gets in.
 
 ## Entry points
 
-- `design.catalogue`: `compile_sheets`, `load_catalogue`.
+- `design.compile.build.compile_sheets`: the sheets' text to a `Catalogue`. Only `app/tools/compile_sheets.py` and tests call it.
+- `catalogue_file.load_catalogue`: the compiled file to a `Catalogue`. It stands outside the four packages because it reads the
+  disk.
 - `game.api`: `new_save`, `advance`, `visit`, `act`, `view`, `forecast`, `party`. What `view` and `party` give is in
   `game.screen`.
 
 Nothing outside the four packages calls anything else in them.
 
-The image is built from `app/`, and `content/` is outside it. Item L1 writes the compiled catalogue under `app/` before
-the image build.
+## The catalogue file
+
+`python -m tools.compile_sheets`, from `app/`, compiles `content/reset/sheets` to `ashfall_app/build/catalogue.jsonl`, which git
+ignores. `app/Containerfile` does the same in a stage of its own, with the sheets as the build context named `sheets`; the
+image holds the file and no sheet, and a sheet that doesn't compile fails the build.
+
+`design.codec` writes and reads it. The first line is a header. After it each distinct record, tuple or mapping is one JSON
+row, which points at the rows above it, so a condition that thousands of lines share is written and held once. The header
+has a digest of every type the catalogue can hold, taken from the types themselves: a file written under other types is
+refused. Raise `CATALOGUE_FORMAT` when a field comes to mean something else and its type stays the same.
 
 ## The loop
 
@@ -97,7 +107,6 @@ home, one scene, any `at_once` scenes, then talk.
 
 - **A scene's own line that prints what the scene gave.** Its numbers are filled as the visit picks it, before anything has
   moved. No type settles which comes first. Items L1 and G4 say whether such a line exists.
-- **`Sum.body`** is a placeholder until item L1.
 
 ## Where each requirement lives
 

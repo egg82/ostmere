@@ -1,4 +1,4 @@
-"""The entry points. Everything outside the four packages calls these and design.catalogue.load_catalogue, and nothing else.
+"""The entry points. Everything outside the four packages calls these and catalogue_file.load_catalogue, and nothing else.
 
 `now` is seconds since the save began. A `now` before the save's own time is read as the save's time."""
 from dataclasses import dataclass
