@@ -230,7 +230,7 @@ def people() -> Iterable[Pair]:
         want = said("people", r)
         for part in ("day", "night"):
             want.get(part, {}).pop("at", None)
-        yield f"{at}/{s.id}", want, back.fields(s.fields) | full({"person": s.id, "when": own(at, back.when(s.when), ())})
+        yield f"{at}/{s.id}", want, back.screen(s) | full({"person": s.id, "when": own(at, back.when(s.when), ())})
 
 
 def bill() -> Iterable[Pair]:
@@ -263,7 +263,7 @@ def page(kind: str) -> Iterable[Pair]:
         assert s.id == name
         opens = want.pop("opens", None)
         want |= {"when": want.pop("when", opens or every())}
-        yield name, full(want), full(back.fields(s.fields) | {key: r[key], "when": own(at, back.when(s.when), ()) if at else back.when(s.when)})
+        yield name, full(want), full(back.screen(s) | {key: r[key], "when": own(at, back.when(s.when), ()) if at else back.when(s.when)})
 
 
 KINDS: dict[str, Callable[[], Iterable[Pair]]] = {

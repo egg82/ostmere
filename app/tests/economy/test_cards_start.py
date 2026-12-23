@@ -10,7 +10,7 @@ from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PersonTa
 from ashfall_app.design.ids import PLAYER, OutcomeId, PersonId, StateId
 from ashfall_app.economy.cards import Wait, send, state_of, waits
 from ashfall_app.economy.loop import Loop
-from ashfall_app.economy.state import Finished
+from ashfall_app.economy.state import Finished, Trip
 from ashfall_app.economy.steps import LightCame, apply
 from ashfall_app.economy.stores import Town
 from ashfall_app.engine.core.ids import CardId, StoreId
@@ -117,6 +117,34 @@ def test_what_goes_along_is_read_as_they_leave() -> None:
         assert out.run(1) is None
         back = begun(out.economy, made, way(home), out=12)
         assert ends(back, 13) and back.run(DAY) is None and there(back.economy, "strips") == after
+
+
+def test_a_rate_with_a_person_acts_only_on_a_trip_that_person_is_on() -> None:
+    """Picked, or gone along. It is the same for what goes with them, for the food, and for what is lost by the way."""
+    lost = replace(eats("lost", -2), on=On.STORE, walkers=None, person=B)
+    walk = replace(WALK, stages=1)
+    for of in (lost, replace(lost, as_they_leave=True), replace(eats("eaten", 2, each=False), person=B)):
+        for people, along, after in (((A,), (), 9), ((B,), (), 7), ((A, B), (), 7), ((A,), (B,), 7)):
+            def leaves(town: Town, _: Card, people: tuple[PersonId, ...] = people, along: tuple[PersonId, ...] = along) -> Trip | None:
+                now = town.economy.time
+                return Trip(people, along, now, now, {}) if now == 0 else None
+            loop = begun(holding(strips=9), small(of, cards=(walk,)), out=12)
+            loop.asks = replace(loop.asks, leaves=leaves)
+            assert ends(loop, 13) and loop.run(DAY) is None and there(loop.economy, "strips") == after
+
+
+def test_a_rate_that_sets_the_food_for_one_person_leaves_the_others_price() -> None:
+    walk = replace(WALK, stages=1, inputs=(Case(ALWAYS, {StoreId("strips"): Fraction(12)}),))
+    none = replace(eats("none", 0, each=False), op=Do.SET, person=B)
+    for who, after in ((A, 8), (B, 20)):
+        loop = begun(send(holding(strips=20), JOB, (who,)), small(none, cards=(walk,)), way("near"), out=12)
+        assert loop.run(1) is None and there(loop.economy, "strips") == after
+
+
+def test_a_crew_makes_no_trip_that_anybody_is_on() -> None:
+    along = replace(eats("along", -2), on=On.STORE, walkers=None, person=A)
+    loop = begun(holding(strips=9), small(along, cards=(job(work_hh=(Case(ALWAYS, Fraction(6)),)),)), hands={"job": 1})
+    assert ends(loop, 7) and loop.run(DAY) is None and there(loop.economy, "strips") == 9
 
 
 def test_a_crew_that_nobody_leaves_with_takes_its_things_at_the_end() -> None:

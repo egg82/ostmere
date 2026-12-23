@@ -13,10 +13,11 @@ from ashfall_app.design.compile.census import census
 from ashfall_app.design.compile.given import GIVEN
 from ashfall_app.design.compile.source import Source, read
 from ashfall_app.design.conditions import Atom, Condition, Fact, Join
-from ashfall_app.design.effect_sheets import by_kind, known
+from ashfall_app.design.effect_sheets import by_kind, compile_effects, known
 from ashfall_app.design.effects import CardTarget, SceneTarget
 from ashfall_app.design.evaluate import reads
 from ashfall_app.design.ids import EffectId, StretchId
+from ashfall_app.design.parse import parse
 from ashfall_app.design.records import Slot
 from ashfall_app.design.targets import Targets
 from ashfall_app.engine.core.ids import CardId
@@ -85,6 +86,31 @@ def test_what_leaves_with_a_party_and_what_happens_at_once_are_read(made: Catalo
     now, _ = compile_found(found)
     assert (now.effects[rate].as_they_leave, now.cards[card].at_once) == (True, True)
     assert (made.effects[rate].as_they_leave, made.cards[card].at_once) == (False, False)
+
+
+def test_a_place_or_a_companion_that_isnt_there_is_a_fault() -> None:
+    found = {p: "" if "/lines" in p else text for p, text in files().items()}
+    planted = (("ii-7/scene.jsonl", "the_dog", {"with": {"person": "player", "card": "anchor"}}),
+               ("iii-6/scene.jsonl", "kates_lens", {"with": {"person": "nobody"}}),
+               ("iii-8/scene.jsonl", "second_anchor", {"with": {"piece": "no_such_piece"}}),
+               ("iii-4/play.jsonl", "anchor", {"spot": "work"}),
+               ("spots.jsonl", "hall_kate", {"instead": [{"when": "always", "spot": "nowhere"}]}))
+    for path, name, wrong in planted:
+        records = [json.loads(line) for line in found[path].splitlines()]
+        assert [r["id"] for r in records].count(name) == 1, name
+        found[path] = "\n".join(json.dumps(r | wrong if r["id"] == name else r) for r in records)
+    told = compile_found(found)[1]
+    for path, name, _ in planted:
+        assert any(p.startswith(f"{path.rpartition('/')[0]}/{name}: ") for p in told), (name, told[:9])
+
+
+def test_a_person_is_only_for_what_comes_with_a_trip() -> None:
+    text = files()["ii-7/rates.jsonl"]
+    strips = next(r for r in map(json.loads, text.splitlines()) if r["id"] == "r_strip_meat")
+    for acts in ({"for": None, "per": "day"}, {"person": "nobody"}):
+        wrong = strips | {"acts": {k: v for k, v in (strips["acts"] | acts).items() if v is not None}}
+        problems = compile_effects(files() | {"ii-7/rates.jsonl": json.dumps(wrong)}, parse).problems
+        assert any(p.startswith("ii-7/r_strip_meat: ") for p in problems), acts
 
 
 def test_every_card_and_scene_an_effect_names_is_a_record(made: Catalogue) -> None:

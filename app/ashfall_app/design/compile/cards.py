@@ -53,7 +53,7 @@ class Cards:
             else both(src.when(again), *src.shut.get(name, ())) if again else None,
             tuple((src.when(t["when"]), CardId(t["card"])) for t in r.get("takes_over", ())), r.get("lands") == "light",
             r.get("crosses", False), r.get("street"), r.get("heat") == "full", r.get("at_once", False),
-            r.get("at_share", False))
+            r.get("at_share", False), src.cases(r["spot"], "spot", src.spot) if "spot" in r else ())
 
     def stores(self, raw: Json) -> Mapping[StoreId, Fraction]:
         """A card's own days and hours stand among its inputs under their item's name, as the sheets have them."""

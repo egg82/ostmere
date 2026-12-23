@@ -6,7 +6,7 @@ from collections.abc import Mapping, Set
 from ..design.catalogue import Catalogue
 from ..design.effects import CrewTarget, Do, Effect, Event, Flow, Holder, Measured, On, Per, StateTarget, Target
 from ..design.ids import EffectId
-from .plan import AMOUNTS, CAPS, HAND_HOURS, HOURS, LATER, NO_STORE, fires, handed, leaves_a_part, plan_of, spoils, starts, town_stores
+from .plan import AMOUNTS, CAPS, HAND_HOURS, HOURS, LATER, NO_STORE, fires, handed, plan_of, spoils, starts, town_stores
 
 RUNS = {*HOURS}
 CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None): "cart"}
@@ -69,10 +69,10 @@ def kind(effect: Effect) -> str | None:
         return "every"
     if effect.after is not None:
         return "after"
-    if effect.held_in is Holder.CELLAR:
-        return None
     if effect.unit is not None and not spoils(effect):
         return effect.unit
+    if effect.held_in is Holder.CELLAR:
+        return None
     if not town_stores(effect):
         return "elsewhere"
     if effect.out_of is not None:
@@ -94,10 +94,9 @@ def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
 
 
 def lacking(effect: Effect, passed_on: Set[EffectId]) -> str | None:
-    """What the economy can't do of a rate. A part left and a start are done as they fall due (economy/fires.py), and never as a pay.
-    One that falls due as something happens, and is no card's pay and no answer's cost,
-    needs somebody to say when."""
-    if effect.id not in passed_on and town_stores(effect) and (leaves_a_part(effect) or starts(effect)):
+    """What the economy can't do of a rate. A start is done as it falls due (economy/fires.py), and never as a pay. One that falls due
+    as something happens, and is no card's pay and no answer's cost, needs somebody to say when."""
+    if effect.id not in passed_on and town_stores(effect) and starts(effect):
         return None
     if what := kind(effect):
         return what

@@ -8,8 +8,8 @@ from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .plan import signed, town_stores
 from .state import Trip
-from .stores import Town, acts, scaled
-from .went import as_it_went, walkers
+from .stores import Town, scaled
+from .went import acts_on, as_it_went, walkers
 
 
 def is_food(card: Card, effect: Effect) -> bool:
@@ -24,7 +24,7 @@ def fed(town: Town, card: Card, trip: Trip, price: Mapping[StoreId, int]) -> Map
     if any(is_food(card, effect) for effect in town.plan.with_card.get(card.id, ())):
         leaving = replace(town, facts=as_it_went(town, card.id, trip, trip.settings))
         for effect in town.plan.with_card[card.id]:
-            if is_food(card, effect) and acts(leaving, effect):
+            if is_food(card, effect) and acts_on(leaving, effect, trip):
                 for store in town_stores(effect):
                     each = signed(effect) * scaled(leaving, effect, store) * walkers(effect, card.id, trip, {})
                     more = -int(each * QUANTITY_SCALE)

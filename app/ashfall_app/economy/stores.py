@@ -13,6 +13,7 @@ from ..design.ids import PLAYER, ConsumerId, EffectId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
+from .cardlife.sick import nobody_left
 from .hands.gives import an_hour
 from .plan import HOURS, Plan, signed
 from .shares import NONE, WHOLE, Held, Source, Use, Worker
@@ -21,8 +22,6 @@ from .state import CardState, Economy, Trip
 
 OPENS_WITH = Fraction(36)
 """What a store holds before a rate says otherwise (content/reset/sheets/format.md, "Rates")."""
-A_MEAL = {StoreId("roots"): Fraction(2)}
-"""How much of a store makes one meal, where a rate counts it in meals (i-4/r_cellar_roots)."""
 EATS = Fraction(1, 4)
 """Meals an hour for each mouth (the same, "Standing cards")."""
 MOUTHS, MEALS, DRY_WOOD, LAMP_OIL = ConsumerId("game:mouths"), StoreId("meals"), StoreId("dry_wood"), StoreId("lamp_nights")
@@ -77,8 +76,8 @@ def lesser_heat_now(town: Town) -> bool:
 
 
 def shut(town: Town, card: Card) -> bool:
-    """Another card has taken it over."""
-    return any(town.facts.holds(when) for when in town.plan.catalogue.taken_by.get(card.id, ()))
+    """Another card has taken it over, or it is for the sick and they have all had it."""
+    return nobody_left(town.economy, card) or any(town.facts.holds(when) for when in town.plan.catalogue.taken_by.get(card.id, ()))
 
 
 def leaves_now(town: Town, card: Card) -> Trip | None:
@@ -92,6 +91,13 @@ def lasts_now(town: Town, card: Card, trip: Trip) -> int | None:
     """Seconds the next stage takes a party that is out, None when it is worked by the hour. None yet: item E5 shares
     `hours_out` over the stages."""
     return None
+
+
+def walked_now(town: Town, card: Card, food: Mapping[StoreId, int]) -> Mapping[StoreId, int]:
+    """What a party takes as it leaves, in engine units by store, once walked strips stand in for plain ones (EN111): as many as it
+    would have taken of plain ones, and where fewer are left, those and plain strips for the rest. It still counts as a walk on
+    walked meat. As it is for now: item S4 brings the walked strips."""
+    return food
 
 
 def backings_now(town: Town) -> tuple[Backing, ...]:
@@ -170,7 +176,8 @@ def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
         if acts(town, effect):
             flows = by_night(town, effect) if effect.per is Per.NIGHT else amounts(town, effect)
             hourly = [(s, n / HOURS[effect.per]) for s, n in flows]
-            out.append(Use(effect.id, tuple((s, -n) for s, n in hourly if n < 0), tuple((s, n) for s, n in hourly if n > 0)))
+            out.append(Use(effect.id, tuple((s, -n) for s, n in hourly if n < 0), tuple((s, n) for s, n in hourly if n > 0),
+                           spares=effect.on is On.NEED))
     has_a_share = {card for worker in workers for plan in worker.plans for card in plan}
     out += [use for card in town.plan.standing if (use := _worked(town, card, card.id in has_a_share))]
     eaten = mouths(town) * EATS
@@ -201,17 +208,20 @@ def _worked(town: Town, card: Card, has_a_share: bool) -> Use | None:
 
 
 def cap(town: Town, store: StoreId) -> int:
-    """In engine units. The most that any rate sets, then what adds to it and multiplies it, then the cellar's room, and never less than the largest
-    single cost asked of the store now (format.md, "Rates"). The season's bill is one cost too: item E10."""
-    told = [e for e in town.plan.caps.get(store, ()) if acts(town, e)]
+    """In engine units. The store's own room and the cellar's, and never less than the largest single cost asked of the store now
+    (format.md, "Rates"). The season's bill is one cost too: item E10."""
+    held = _room(town, town.plan.caps.get(store, ()), OPENS_WITH) + _room(town, town.plan.cellar.get(store, ()), NONE)
+    return int(max(held, town.asked.get(store, NONE)) * QUANTITY_SCALE)
+
+
+def _room(town: Town, caps: tuple[Effect, ...], opens: Fraction) -> Fraction:
+    """The most that any of them sets, then what adds to it and multiplies it."""
+    told = [e for e in caps if acts(town, e)]
     of = {op: [e.amount for e in told if e.op is op and isinstance(e.amount, Fraction)] for op in Do}
-    held = max(of[Do.SET], default=OPENS_WITH) + sum(of[Do.ADD], NONE) - sum(of[Do.TAKE], NONE)
+    held = max(of[Do.SET], default=opens) + sum(of[Do.ADD], NONE) - sum(of[Do.TAKE], NONE)
     for by in of[Do.TIMES]:
         held *= by
-    for e in town.plan.cellar.get(store, ()):
-        if acts(town, e) and isinstance(e.amount, Fraction):
-            held += e.amount * (A_MEAL[store] if e.unit == "meals" else WHOLE)
-    return int(max(held, town.asked.get(store, NONE)) * QUANTITY_SCALE)
+    return held
 
 
 def _asked(town: Town) -> Mapping[StoreId, Fraction]:
@@ -278,7 +288,7 @@ def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapp
     out: dict[StoreId, Held] = {}
     for store, top in caps.items():
         there, parted, dry = amount_in(town.economy, store), store in town.economy.parted, is_short(town.economy, store)
-        out[store] = Held(there >= top, there == 0 or parted and dry, there >= top or parted and not dry,
+        out[store] = Held(there >= top, there == 0 or parted and dry, there >= top or parted and not dry, there > top,
                           tuple(card for card, s in wants if s == store), behind.get(store),
                           town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()))
     return out

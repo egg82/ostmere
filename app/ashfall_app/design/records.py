@@ -1,14 +1,14 @@
 """The story's records as the catalogue holds them. A field's meaning is the one in content/reset/sheets/format.md; only what
 the compiled form changes is said here."""
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 from fractions import Fraction
 
 from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from .cards import Sets
 from .conditions import ALWAYS, Cases, Condition, Value
-from .effects import Bound, Effect
+from .effects import Bound, CardTarget, Effect, PersonTarget
 from .ids import BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
 
 
@@ -230,6 +230,17 @@ class Stretch:
 
 
 @dataclass(frozen=True)
+class PieceTarget:
+    """One record of scene.jsonl."""
+
+    piece: str
+
+
+type Company = PersonTarget | PieceTarget | CardTarget
+"""Whom or what somebody, or a scene record, is drawn next to."""
+
+
+@dataclass(frozen=True)
 class Screen:
     """A record the page alone uses, passed through: scene, people, screen, spots, pictures, pieces, words, pages. `fields` is
     what the page reads once `when` holds."""
@@ -240,3 +251,9 @@ class Screen:
     fields: Mapping[str, object]
     stretch: StretchId = StretchId("")
     """"" for a file that serves them all."""
+    goes_with: Mapping[str, Company] = field(default_factory=dict[str, Company])
+    """The sheets' `with`, beside a spot of `follows`: by side, `day` or `night`, and "" for a scene record's one spot."""
+    idle: Mapping[str, str] = field(default_factory=dict[str, str])
+    """The spot for a spot of `work` while no running card has one, by side."""
+    instead: Cases[str] = ()
+    """On a spot: where people who would be at it go. The new spot's own is read too, and things stay where they are."""

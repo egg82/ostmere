@@ -186,7 +186,7 @@
 {"id": "card_search_wait", "in": "card:o_search=wait", "seq": 2, "who": "telling", "when": "always", "text": "Nobody is hurt. There may be less to find by then.", "from": "new"}
 {"id": "o_search_search.1", "in": "o_search=search", "seq": 1, "who": "lucy", "when": "always", "text": "Take the spear, and stay close enough to hear each other. Shout when you get to the end, so Anne knows it's you.", "from": "new"}
 {"id": "o_search_wait.1", "in": "o_search=wait", "seq": 1, "who": "lucy", "when": "always", "text": "All right. The boots are by the door. I'll wake Richard when I can see the gate.", "from": "new"}
-{"id": "o_search_left.1", "in": "o_search=left", "seq": 1, "who": "john", "when": "o_lamp!=sit | seen:T13", "text": "We waited for you to say. Then it was light.", "from": "path", "silent": true}
+{"id": "o_search_left.1", "in": "o_search=left", "seq": 1, "who": "john", "when": "(o_lamp!=sit | seen:T13) & john_is=town", "text": "We waited for you to say. Then it was light.", "from": "path", "silent": true}
 {"id": "card_search_dark.1", "in": "card:search_dark", "seq": 1, "who": "telling", "when": "always", "text": "Search for Robert in the dark", "from": "path"}
 {"id": "card_search_dark.2", "in": "card:search_dark", "seq": 2, "who": "telling", "when": "always", "text": "Send at least two. The more who go, the less likely it is that one of them gets hurt. The one hurt would be whoever walks in front: John if he goes, then you if you go, then Martin.", "from": "new"}
 {"id": "card_search_dark.3", "in": "card:search_dark", "seq": 3, "who": "telling", "when": "always", "text": "At worst, one person is hurt and laid up for {d} days. None of the searchers can die.", "from": "new", "fills": {"d": {"from": "days laid up by the pack", "example": "2"}}}

@@ -12,6 +12,7 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.state import Pause
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from .again import returned, taken_over
+from .cardlife.away import let_go
 from .cards import finish, paces, started, withdrawn
 from .fires import fired
 from .live import LiveFacts
@@ -139,7 +140,7 @@ class Loop:
             if (paid := fired(at.town)) != self.economy:
                 self.economy = paid
                 continue
-            for change in (returned, taken_over):
+            for change in (returned, taken_over, let_go):
                 self.economy, self.afresh = change(at.town)
                 if self.afresh:
                     return None
@@ -177,7 +178,7 @@ def events(at: Instant) -> list[int]:
     marked = [*turns(Seen(at.town, at.table, at.full)), *marks(economy)]
     for store, rate in at.table.rates.items():
         there = amount_in(economy, store)
-        lines = [at.caps[store], *([at.caps[store] - _an_hour(at, store)] if store in economy.parted else []),
+        lines = [at.caps[store] + (there > at.caps[store]), *([at.caps[store] - _an_hour(at, store)] if store in economy.parted else []),
                  *(p.resume_at for p in economy.pauses if p.store == store), *(m for s, m in marked if s == store),
                  *(math.ceil(b.floor * QUANTITY_SCALE) + 1 for b in open_backings(at.town) if b.reserve == store)]
         out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in lines]
@@ -187,6 +188,7 @@ def events(at: Instant) -> list[int]:
         more = left - amount_in(economy, store)
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
     out += [reaches(pace(hands), economy.time, left_of(economy.claims[n])) for n, hands in at.owed.items()]
+    out += [case.ends for case in economy.cases]
     out += [since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL)]
     return [when for when in out if when is not None and when > economy.time]
 
