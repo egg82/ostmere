@@ -1,0 +1,110 @@
+"""The economy's entry points, called by game/ alone. Each takes the economy and gives a new one."""
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+from enum import Enum
+from fractions import Fraction
+
+from ..design.cards import Outcome
+from ..design.catalogue import Catalogue
+from ..design.conditions import Facts, Name, Value
+from ..design.effects import Effect
+from ..design.ids import OutcomeId, PersonId, StateId
+from ..design.records import Move
+from ..engine.core.ids import CardId, SkillId, StoreId
+from .state import Economy, Finished
+
+
+@dataclass(frozen=True)
+class Reopen:
+    card: CardId
+
+
+type Change = Effect | Move | Reopen
+"""All the story can do to the economy: a cost or gift, a scene's gives and takes, a finished card undone."""
+
+
+@dataclass(frozen=True)
+class Step:
+    economy: Economy
+    finished: Finished | None
+    """Not None: it stopped at that instant, for the story to apply the marks before anything else moves."""
+    changed: frozenset[Name]
+    """Every name a condition could read that is different now. What re-tests conditions."""
+
+
+class Dawn(Enum):
+    """What falls due with a dawn, besides the night itself. A dawn can be all three."""
+
+    VISITED = "visited"
+    """The player looked in the day before, so dangers may roll."""
+    TURN = "turn"
+    BILL = "bill"
+
+
+def begin(catalogue: Catalogue) -> Economy:
+    """The economy at time 0."""
+    raise NotImplementedError
+
+
+def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int) -> Step:
+    """Event by event up to `to`, or to the first stage that finishes. Between events every rate is constant, so splitting a
+    span anywhere gives the same economy. `to` is never past the next dawn. A store that empties and refills in a repeating
+    pattern is solved as a cycle, not stepped (EN79)."""
+    raise NotImplementedError
+
+
+def dawn(economy: Economy, catalogue: Catalogue, facts: Facts, due: frozenset[Dawn], seed: int) -> Step:
+    """What a night took and what this dawn brings: fuel, feeds, the bill, raids, heals and rolls."""
+    raise NotImplementedError
+
+
+def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[Change, ...]) -> Step:
+    """The story's changes, in order. A take stops at what is there."""
+    raise NotImplementedError
+
+
+def measure(economy: Economy, catalogue: Catalogue, facts: Facts) -> Mapping[StateId, Value]:
+    """Every state the game counts for itself (EN13, EN82)."""
+    raise NotImplementedError
+
+
+@dataclass(frozen=True)
+class Odds:
+    """What the card shows and what the roll uses: one value, from one function (EN48)."""
+
+    known: bool
+    """False: the screen says nobody knows, and gets no figures."""
+    chances: tuple[tuple[OutcomeId, Fraction], ...]
+    """Those that can happen to this party, adding up to exactly 1."""
+
+
+def odds(economy: Economy, catalogue: Catalogue, facts: Facts, card: CardId, party: tuple[PersonId, ...]) -> Odds:
+    """Pure in its arguments, so a party nobody has sent can be asked about."""
+    raise NotImplementedError
+
+
+def roll(seed: int, card: CardId, turn: int, chances: Odds, outcomes: tuple[Outcome, ...]) -> OutcomeId:
+    """Decided by the seed, the card and its turn alone, never by the clock or how often the game was opened (EN49)."""
+    raise NotImplementedError
+
+
+@dataclass(frozen=True)
+class Landing:
+    """When one card's next stage lands. `at` is None past the horizon, never a guess."""
+
+    card: CardId
+    at: int | None
+    short_of: StoreId | None
+
+
+@dataclass(frozen=True)
+class Forecast:
+    until: int
+    landings: tuple[Landing, ...]
+    fills: Mapping[StoreId, int]
+    empties: Mapping[StoreId, int]
+    levels: Mapping[SkillId, tuple[int, ...]]
+
+
+type Stop = Callable[[], bool]
+"""Asked between instants. True ends the work there, and the answer says how far it got."""

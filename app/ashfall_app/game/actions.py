@@ -1,0 +1,129 @@
+"""Everything the player can do, as one closed union of plain values, and why the game says no."""
+from dataclasses import dataclass
+from enum import Enum
+
+from ..design.conditions import Value
+from ..design.ids import BeatId, BillId, CrewId, PersonId, PlaceId, StateId
+from ..economy.state import MixRule, PartyRule
+from ..engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, StoreId
+from ..engine.mixes.mixes import Mix
+
+
+@dataclass(frozen=True)
+class GiveAnswer:
+    """A first answer, or a change to one: the save knows which."""
+
+    question: OfferId
+    answer: AnswerId
+
+
+@dataclass(frozen=True)
+class Send:
+    """Sends a party, or starts a card that waits for a tap (nobody named). An empty party on a card that is running takes its
+    people off after this trip."""
+
+    card: CardId
+    people: tuple[PersonId, ...]
+
+
+@dataclass(frozen=True)
+class ChangeSetting:
+    card: CardId
+    state: StateId
+    value: Value
+
+
+@dataclass(frozen=True)
+class SaveMix:
+    mix: Mix
+
+
+@dataclass(frozen=True)
+class DeleteMix:
+    mix: MixId
+
+
+@dataclass(frozen=True)
+class RunMix:
+    who: PersonId | CrewId
+    mix: MixId
+
+
+@dataclass(frozen=True)
+class SetRules:
+    who: PersonId | CrewId
+    rules: tuple[MixRule, ...]
+
+
+@dataclass(frozen=True)
+class PlacePerson:
+    person: PersonId
+    crew: CrewId
+
+
+type Ordered = tuple[StateId, ...] | tuple[PlaceId, ...] | tuple[BillId, ...] | tuple[PartyRule, ...]
+
+
+class OrderList(Enum):
+    CHAIN = "chain"
+    CARTS = "carts"
+    BILL = "bill"
+    PARTIES = "parties"
+
+
+@dataclass(frozen=True)
+class SetOrder:
+    which: OrderList
+    order: Ordered
+
+
+@dataclass(frozen=True)
+class SplitStore:
+    store: StoreId
+    shares_bp: tuple[tuple[CardId, int], ...]
+
+
+@dataclass(frozen=True)
+class PayBill:
+    """Pays a line that went unpaid, on any day."""
+
+    line: BillId
+
+
+@dataclass(frozen=True)
+class SceneShown:
+    """The last line has been on screen. Until then the scene starts again when the page opens (SC7)."""
+
+    beat: BeatId
+
+
+type Action = (GiveAnswer | Send | ChangeSetting | SaveMix | DeleteMix | RunMix | SetRules | PlacePerson | SetOrder | SplitStore
+               | PayBill | SceneShown)
+
+
+class Why(Enum):
+    STALE = "stale"
+    """Made against another count. The page reads the save again and nothing was applied."""
+    GONE = "gone"
+    """The card, question or answer isn't on screen now."""
+    GREYED = "greyed"
+    SHORT = "short"
+    BUSY = "busy"
+    LEFT_OUT = "left_out"
+    PARTY_SIZE = "party_size"
+    NOT_OFFERED = "not_offered"
+    BAD_SHAPE = "bad_shape"
+    """A mix over the whole, a nesting circle, an order that isn't a reordering. The page can't make one."""
+
+
+@dataclass(frozen=True)
+class Refusal:
+    """Nothing changed. Data, not words: the page has the words by `why`."""
+
+    why: Why
+    line: LineKey | None = None
+    """The sheets' own reason, for GREYED."""
+    short: tuple[tuple[StoreId, int], ...] = ()
+    """What is missing and how much, in engine units."""
+    people: tuple[tuple[PersonId, CardId | StateId], ...] = ()
+    """Who can't go, and the job or state that keeps them."""

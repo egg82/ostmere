@@ -1,0 +1,87 @@
+"""The one condition language (EN7), as trees. The meanings are those of tools/reset_sheets/sheet_conditions.py; the text is
+parsed once, by the compile step, and the running game never sees it."""
+from dataclasses import dataclass
+from enum import Enum
+from typing import Protocol
+
+
+class Fact(Enum):
+    """The kinds of thing a condition reads. The value is the word before the colon in the sheets."""
+
+    STATE = "state"
+    SEEN = "seen"
+    WAITS = "waits"
+    DONE = "done"
+    STAGE = "stage"
+    OPEN = "open"
+    DAYS = "days"
+    VISITED = "visited"
+    SENT = "sent"
+    PARTY = "party"
+
+
+class Op(Enum):
+    TRUE = ""
+    """No operator: the fact is set, played, done or open."""
+    IS = "="
+    IS_NOT = "!="
+    AT_LEAST = ">="
+    AT_MOST = "<="
+    OVER = ">"
+    UNDER = "<"
+
+
+type Value = str | int | bool | None
+"""A state's value: a choice, a count, a flag, or None where nothing has set it."""
+type Name = tuple[Fact, str]
+"""One name a condition reads. A plain str, since the kind says which id it is."""
+
+
+@dataclass(frozen=True)
+class Atom:
+    fact: Fact
+    name: str
+    op: Op = Op.TRUE
+    against: str | int | None = None
+    """An int for the four orderings, a str for IS and IS_NOT, None for TRUE."""
+
+
+@dataclass(frozen=True)
+class Not:
+    part: "Condition"
+
+
+@dataclass(frozen=True)
+class Join:
+    every: bool
+    """True joins with `&`, False with `|`."""
+    parts: tuple["Condition", ...]
+
+
+type Condition = Atom | Not | Join
+
+ALWAYS = Join(True, ())
+
+
+@dataclass(frozen=True)
+class Case[T]:
+    """One entry of a list read first match first."""
+
+    when: Condition
+    value: T
+
+
+type Cases[T] = tuple[Case[T], ...]
+"""First match wins. A plain value in the sheets compiles to one ALWAYS case, so nothing asks which form a field had."""
+
+
+class Facts(Protocol):
+    """What a condition asks of a save. The only way the economy reads the story, and the story the economy. The game's
+    implementation keeps each worked-out answer until a name it read changes; what it keeps is never saved."""
+
+    def value(self, name: Name) -> Value | frozenset[str]:
+        """A set only for SENT (who is on that job). DAYS and VISITED are None before the thing first happened, and an
+        ordering against None is false."""
+        ...
+
+    def holds(self, when: Condition) -> bool: ...
