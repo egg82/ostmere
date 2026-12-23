@@ -36,7 +36,7 @@ def player(state: dict[str, Any], light: Light, monkeypatch: pytest.MonkeyPatch,
 
 
 @pytest.mark.parametrize("light", [Light.DARK, Light.DAY, Light.DUSK, Light.NIGHT])
-@pytest.mark.parametrize(("state", "stands"), [({}, ("lying", 56, 152)), (UP, ("standing_front", 56, 152))])
+@pytest.mark.parametrize(("state", "stands"), [({}, ("lying", 56, 152)), (UP, ("stood_up", 56, 152))])
 def test_until_the_fire_is_lit_the_player_is_where_they_lay(state: dict[str, Any], stands: tuple[str, int, int], light: Light,
                                                             monkeypatch: pytest.MonkeyPatch) -> None:
     assert player(state, light, monkeypatch) == [stands]

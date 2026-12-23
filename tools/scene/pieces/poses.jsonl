@@ -1057,6 +1057,7 @@
 {"person": "player", "pose": "with nothing in their hands", "state": "standing", "fit": "best", "wants": null}
 {"person": "player", "pose": "with the party", "state": "standing", "fit": "best", "wants": null}
 {"person": "player", "pose": "with the party, at the place the last scene left them", "state": "standing", "fit": "best", "wants": null}
+{"person": "player", "pose": "up from where they lay", "state": "stood_up", "fit": "best", "wants": null}
 {"person": "player", "pose": "carrying an armful of wood", "state": "carrying", "fit": "best", "wants": null}
 {"person": "player", "pose": "picking through the stones", "state": "picking", "fit": "best", "wants": null}
 {"person": "player", "pose": "sat against the wall", "state": "against_wall", "fit": "best", "wants": null}
