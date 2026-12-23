@@ -14,12 +14,14 @@ from ashfall_app.design.records import Answer, HomePart, Question, Screen, Slot
 from ashfall_app.economy.state import CardState, Trip
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from ashfall_app.engine.core.segments import Segment
+from ashfall_app.engine.core.units import RATE_SCALE
 from ashfall_app.game.actions import Why
 from ashfall_app.game.api import view
 from ashfall_app.game.page import Ended, LastVisit, Look, Note
 from ashfall_app.game.save import Save
 from ashfall_app.game.work import CardChange, Named
 from ashfall_app.story.state import Asked, Finish, Result, Said, Scene, Since
+from tests.economy.small import line, rate
 from tests.story import small
 
 WOOD, OIL, SHED, ASH = StoreId("wood"), StoreId("oil"), CardId("shed"), OfferId("o_ash")
@@ -87,6 +89,28 @@ def test_a_store_that_nobody_has_counted_has_no_amount():
     assert [(s.store, s.now) for s in empty.stores] == [(WOOD, None)], "the shed's card names it, and nothing names the oil"
     assert [(s.store, s.new) for s in view(replace(save, page=replace(save.page, looked=Look(stores=frozenset({WOOD})))), made).stores] == [
         (WOOD, False)]
+
+
+def test_what_the_named_sources_of_a_store_dont_account_for_is_one_row_with_no_name():
+    made, saw = book(), line("saw", {"wood": 2})
+    made = replace(made, cards={**made.cards, saw.id: saw}, lines={**made.lines, "card:saw": (small.line("name_saw", "card:saw"),)})
+    town = replace(made, effects={e.id: e for e in (rate("well", On.STORE, "wood", "1/7"), rate("drip", On.STORE, "wood", "1/7"))})
+    for catalogue, hourly, rows in ((made, Fraction(4), ["saw"]), (town, 4 + Fraction(2, 7), ["saw", None])):
+        got = view(begun(catalogue), catalogue)
+        [store] = [s for s in got.stores if s.store == WOOD]
+        assert store.now is not None and store.now.rate == int(hourly * RATE_SCALE)
+        assert [source for source, _ in store.sources] == rows
+        assert store.sources[0][1] == 4 * RATE_SCALE and sum(by for _, by in store.sources) == store.now.rate
+        assert [(r.source, r.name) for s in wire_view(got).stores if s.store == "wood" for r in s.sources] == [
+            (source, None if source is None else "name_saw") for source in rows]
+
+
+def test_a_card_that_takes_a_store_and_makes_it_has_one_row_there():
+    made, saw = book(), line("saw", {"wood": 3}, {"wood": "1/2"})
+    made = replace(made, cards={**made.cards, saw.id: saw}, lines={**made.lines, "card:saw": (small.line("name_saw", "card:saw"),)})
+    got = view(begun(made), made)
+    [store] = [s for s in got.stores if s.store == WOOD]
+    assert store.now is not None and store.now.rate != 0 and store.sources == (("saw", store.now.rate),)
 
 
 def test_an_answer_is_offered_greyed_with_its_line_or_not_there():

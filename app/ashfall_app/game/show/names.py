@@ -20,7 +20,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     own = d.words.own
     mixes = [m for m in d.save.economy.mixes]
     shared = {p.card for m in mixes for p in m.parts if isinstance(p, CardShare) and p.card in d.catalogue.cards}
-    of_cards = {c.card for c in cards} | {e.card for e in ended} | shared | set(greyed) | {CardId(k) for s in stores for k, _ in s.sources} | {
+    of_cards = {c.card for c in cards} | {e.card for e in ended} | shared | set(greyed) | {CardId(k) for s in stores for k, _ in s.sources if k} | {
         c for s in stores for c in s.made_by}
     refusals: list[Refusal] = [a.refusal for q in questions for a in q.answers if a.refusal]
     of_stores = {s.store for s in stores} | set(moved) | {s for c in cards for s, _, _ in c.inputs} | {
@@ -34,7 +34,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= {(Named.STORE, s): own.get(f"item:{s}", "") for s in of_stores}
     out |= {(Named.PERSON, p): called(d, p, d.facts) for p in people}
     out |= {(Named.PLACE, p): page_name(d, p) or "" for p in places}
-    out |= {(Named.SOURCE, k): _card(d, CardId(k)) for s in stores for k, _ in s.sources}
+    out |= {(Named.SOURCE, k): _card(d, CardId(k)) for s in stores for k, _ in s.sources if k}
     out |= {(Named.MIX, m.id): m.name for m in mixes}
     out |= {(Named.CREW, x.who): own.get(f"crew:{x.who}", "") for x in days if x.crew}
     out |= {(Named.OUTCOME, e.outcome): own.get(f"outcome:{e.card}={e.outcome}", own.get(f"outcome:{e.outcome}", ""))

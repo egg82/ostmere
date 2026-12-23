@@ -725,12 +725,12 @@
     "now": {
      "since": 17280000,
      "value": 221400000,
-     "rate": -1156,
+     "rate": -1776,
      "limit": 0
     },
     "cap": 1440000000,
     "fills_at": null,
-    "empties_at": 17471522,
+    "empties_at": 17404662,
     "sources": [
      {
       "source": "c03",
@@ -756,6 +756,11 @@
       "source": "p03",
       "name": "Pim, who writes everything down twice",
       "rate": -4210
+     },
+     {
+      "source": null,
+      "name": null,
+      "rate": -620
      }
     ],
     "made_by": [],
