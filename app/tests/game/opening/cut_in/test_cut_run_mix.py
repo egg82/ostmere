@@ -13,8 +13,8 @@ from tests.game.opening.cut_in.test_cut_in_opening import LINE, REST, cut_at
 from tests.game.opening.player import catalogue
 
 OTHER, RULED = CardId("forage"), MixId("m")
-CUT, UNDER_WAY, END = 3, 20, 60
-"""The second of the cut, one at which the run has the hands again, and one by which it is done."""
+CUT, UNDER_WAY, END = 3, 23, 60
+"""The second of the cut, one at which the run has the hands again (the cure ends at 22, at the pace it began at), and one by which it is done."""
 
 
 @cache
@@ -56,7 +56,7 @@ def test_with_the_page_open_it_comes_to_what_it_does_with_the_page_closed(set_up
             assert save.economy == closed(second).economy, second
 
 
-@pytest.mark.parametrize("cut", [4, 12, 17, 18, 19])
+@pytest.mark.parametrize("cut", [4, 12, 21, 22, 23])
 def test_cut_anywhere_the_save_is_the_same(set_up: Save, cut: int) -> None:
     made = catalogue()[0]
     half = advance(set_up, made, cut).save
