@@ -88,6 +88,7 @@ def _card_on(save: Save, catalogue: Catalogue, facts: Facts, card: CardId) -> bo
 def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], questions: Set[str], told: list[Said], held: bool) -> Iterator[str]:
     """Each line as it is written, its blanks in it."""
     yield from (s.text for s in told)
+    yield from (f"Day {s.dawn + 1}" for s in told)   # the title of its page in the Book
     yield from (m.name for m in save.economy.mixes)
     for s in catalogue.screens:
         if s.kind == "ui-words":
