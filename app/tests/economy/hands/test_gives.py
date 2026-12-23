@@ -56,6 +56,15 @@ def test_a_rate_that_sets_it_replaces_it_and_the_others_act_on_that(turned: bool
     assert an_hour_of(MINE, *(reversed(rates) if turned else rates))["ore"] == 2
 
 
+def test_where_two_set_it_the_latest_in_the_story_does() -> None:
+    assert an_hour_of(MINE, on("a", "ore", 4, Do.SET), on("b", "ore", 5, Do.SET))["ore"] == 5
+
+
+def test_an_hour_never_makes_less_than_none() -> None:
+    got = an_hour_of(POT, on("a", "meals", 7, Do.TAKE))
+    assert (got.get("meals", 0), got["roots"]) == (0, 0)
+
+
 @pytest.mark.parametrize("turned", [False, True])
 def test_the_steps_come_in_the_sheets_order(turned: bool) -> None:
     """Set 4, add 3 and take 1, times 5 and divided by 2, less a tenth: each off what the one before left."""
