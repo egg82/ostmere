@@ -85,7 +85,7 @@ def test_hours_of_somebodys_day_that_nobody_brings_are_owed_and_an_answers_are_n
 def test_every_real_rate_of_hours_is_an_answers_cost_or_charged_once_or_owed(made: Catalogue) -> None:
     hours, passed_on = [e for e in made.effects.values() if e.on is On.HOURS], handed(made)
     costs = [e for e in hours if e.id in passed_on and cost_in_hours(e)]
-    once = [e for e in hours if e in plan_of(made).owed_once]
+    once = {e.id for e in hours} & {e.id for e in (*plan_of(made).owed_once, *plan_of(made).owed_anew)}
     assert len(costs) > 30 and sum(n for (on, _), n in owing(made).items() if on is On.HOURS) == len(hours) - len(costs) - len(once)
 
 

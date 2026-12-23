@@ -1,5 +1,5 @@
-"""Every rate that takes part of the player's day is charged, or is listed here with why not. So is every rate `on` `hours` that takes
-`once`, whomever it names. The rest of other people's hours go by kind in economy/owners.py."""
+"""Every rate that takes part of the player's day is charged, or is listed here with why not. Every rate `on` `hours` that takes `once` is
+owed, whomever it names. The rest of other people's hours go by kind in economy/owners.py."""
 from collections.abc import Mapping
 
 from ashfall_app.design.catalogue import Catalogue
@@ -18,13 +18,6 @@ UNCHARGED: Mapping[str, tuple[str, ...]] = {
     "nothing in the economy says when it happens yet": ("ii-7/r_room_share",),
 }
 
-NOT_OWED: Mapping[str, tuple[str, ...]] = {
-    "they are on the road by a state, and have no day in town to give": ("v-4/r_william_away",),
-    "they stand on a road from placed_out on, and have no day in town to give": (
-        "v-5/r_stand_causeway", "v-5/r_stand_far", "v-5/r_stand_near", "v-5/r_stand_second"),
-}
-
-
 def counted(effect: Effect) -> bool:
     owed = {state for states in OWED.values() for state in states}
     return not any(isinstance(t, Measured) or isinstance(t, StateTarget) and t.state in owed for t in effect.each)
@@ -40,8 +33,8 @@ def test_what_takes_part_of_the_players_day_is_charged_or_listed(made: Catalogue
     assert takes - charged - costs == {name for names in UNCHARGED.values() for name in names}
 
 
-def test_hours_that_anybody_is_to_give_once_are_owed_or_listed(made: Catalogue) -> None:
+def test_hours_that_anybody_is_to_give_once_are_owed(made: Catalogue) -> None:
     owed = {e.id for e in plan_of(made).owed_once}
     takes = {e.id for e in made.effects.values() if e.on is On.HOURS and e.per is Per.ONCE and is_less(e)}
     assert "iv-1/r_pile_left" in owed
-    assert takes - owed - handed(made) == {name for names in NOT_OWED.values() for name in names}
+    assert not takes - owed - handed(made)

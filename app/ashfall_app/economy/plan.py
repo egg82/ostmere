@@ -1,6 +1,6 @@
 """What the economy looks up again and again in a catalogue, worked out once."""
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from functools import cached_property, lru_cache
 
@@ -11,7 +11,7 @@ from ..design.parts.kept import Holder
 from ..design.ids import EffectId, PlaceId, StateId
 from ..engine.core.ids import CardId, StoreId
 from .hands.gives import by_card, by_pay, handed
-from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_once, owed_season
+from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
 from .limits.later import LATER, NOT_THE_TOWNS, POOLS
 from .skills.tops import lift_of
@@ -92,6 +92,10 @@ class Plan:
     def owed_once(self) -> tuple[Effect, ...]:
         passed_on, trips = handed(self.catalogue), {c.id for c in self.catalogue.cards.values() if c.hours_out is not None}
         return tuple(e for e in self._brought if owed_once(e, trips) and e.id not in passed_on)
+
+    @cached_property
+    def owed_anew(self) -> tuple[Effect, ...]:
+        return tuple(replace(e, each=()) for e in self._brought if owed_anew(e))
 
     @cached_property
     def owed_leaving(self) -> Mapping[CardId, tuple[Effect, ...]]:

@@ -1,4 +1,4 @@
-"""An amount on `hours` that has a unit is owed once too (format.md, "Rates"), unless an absence takes those hours already."""
+"""An amount on `hours` that has a unit is owed too (format.md, "Rates"): once, or each time that what it is for comes to be."""
 from dataclasses import replace
 from fractions import Fraction
 
@@ -6,14 +6,12 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Value
-from ashfall_app.design.ids import EffectId
-from ashfall_app.economy.hands.hours import OWED_BY_NOBODY
-from ashfall_app.economy.hands.people import in_town
-from ashfall_app.economy.loop import Loop
+from ashfall_app.design.effects import On
+from ashfall_app.design.ids import PLAYER, EffectId
 from ashfall_app.economy.measures import OIL_LOW, UNLIT
 from ashfall_app.economy.plan import plan_of
 from tests.design.rates.test_owed_once import HOUR, Facts, at, once, owed
-from tests.economy.towns import facts_of, holding
+from tests.economy.towns import holding
 
 
 def also(facts: Facts, fact: Fact, name: str, value: Value = True) -> Facts:
@@ -33,7 +31,7 @@ CASES: tuple[tuple[str, Facts, str | None, int], ...] = (
     ("v-3/r_crew_lit_all", also(at("v-3", lamps_gone=12), Fact.VISITED, "road_read", 4), "setters", 72),
     ("v-5/r_hen_round", at("v-5", o_hen="round"), "stone", 48),
     ("v-6/r_lost_stones", at("v-6", stone_held=True, o_orders="set", night_off="stones"), None, 72),
-    ("v-6/r_lost_binding", at("v-6", stone_held=True, o_orders="set", night_off="first"), None, 96),
+    ("v-6/r_lost_binding", at("v-6", stone_held=True, o_orders="set", night_off="first"), PLAYER, 24),
 )
 
 
@@ -46,13 +44,18 @@ def test_it_is_owed_once_by_whom_it_names_or_else_by_the_town(made: Catalogue, n
     assert len(owed(once(made, facts, town.economy), name)) == 1
 
 
-def test_a_setter_owes_the_walk_once_the_far_pair_has_gone_dark(made: Catalogue) -> None:
+def test_a_setter_owes_the_walk_each_time_the_far_pair_goes_dark(made: Catalogue) -> None:
     name, lit = "iv-7/r_dark_relight", holding(roots=50)
     dark = replace(lit, tallies={**lit.tallies, UNLIT + OIL_LOW: 0})
     assert not owed(once(made, at("iv-7"), lit), name)
     town = once(made, at("iv-7"), dark)
     assert [(claim.who, claim.whole) for claim in owed(town, name)] == [("setters", 12 * HOUR)]
-    assert len(owed(once(made, at("iv-7"), town.economy), name)) == 1
+    still = once(made, at("iv-7"), town.economy)
+    assert len(owed(still, name)) == 1
+    relit = once(made, at("iv-7"), replace(still.economy, tallies=lit.tallies))
+    assert len(owed(relit, name)) == 1
+    again = once(made, at("iv-7"), replace(relit.economy, tallies=dark.tallies))
+    assert [(claim.who, claim.whole) for claim in owed(again, name)] == [("setters", 12 * HOUR)] * 2
 
 
 def test_an_amount_of_nothing_is_read_and_owes_nothing(made: Catalogue) -> None:
@@ -61,15 +64,8 @@ def test_an_amount_of_nothing_is_read_and_owes_nothing(made: Catalogue) -> None:
     assert not owed(once(made, also(at("iv-5", post_joined=True), Fact.SEEN, "marian_fog"), holding(roots=50)), name)
 
 
-@pytest.mark.parametrize(("who", "name", "here", "gone"), (
-    ("william", "v-4/r_william_away", also(at("iii-8", "v-4", william_is="town"), Fact.SEEN, "william_eve"),
-     also(at("iii-8", "v-4", william_is="road"), Fact.SEEN, "william_eve")),
-    *(("denis", f"v-5/{rate}", at("iii-6", "v-5", denis_in=True, **{went: "denis"}),
-       at("iii-6", "v-5", denis_in=True, placed_out=True, **{went: "denis", **more})) for rate, went, more in (
-        ("r_stand_causeway", "went_causeway", {}), ("r_stand_near", "went_near", {}),
-        ("r_stand_second", "went_second", {"went_near": "hugh"}), ("r_stand_far", "went_far", {})))), ids=lambda v: v if isinstance(v, str) else "")
-def test_whoever_is_away_has_no_day_to_owe_from(made: Catalogue, who: str, name: str, here: Facts, gone: Facts) -> None:
-    def there(facts: Facts) -> bool:
-        return who in in_town(Loop(holding(roots=50), made, facts_of(made, facts)).now().town)
-    assert there(here) and not there(gone)
-    assert EffectId(name) in OWED_BY_NOBODY and not owed(once(made, gone, holding(roots=50)), name)
+@pytest.mark.parametrize("name", ("v-4/r_william_away", "v-5/r_stand_causeway", "v-5/r_stand_near", "v-5/r_stand_second", "v-5/r_stand_far"))
+def test_the_days_of_somebody_away_are_only_shown(made: Catalogue, name: str) -> None:
+    """517: they are out of the town already, so nothing is owed."""
+    effect = made.effects[EffectId(name)]
+    assert effect.on is On.SHOWN and effect.id not in {e.id for e in (*plan_of(made).owed_once, *plan_of(made).owed_anew)}
