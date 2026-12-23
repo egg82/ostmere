@@ -178,7 +178,7 @@ def test_whom_the_towns_picture_draws_is_kept_as_met_and_nobody_it_doesnt(town: 
     town.serve(catalogue=replace(GAME, screens=screens, people={**GAME.people, **drawn.people}))
     ready(town)
     assert town.post("/look", {**{k: [] for k in ("card_ids", "question_ids", "page_ids", "note_ids", "other_ids")}, "people_ids": ["ann", "eve", "no_such"]}).status_code == 204
-    assert town.save().page.looked.people == {"ann"}
+    assert town.save().page.looked.people - set(GAME.people) == {"ann"}, "the made-up game's own are met from its start"
 
 
 def test_each_phase_is_logged_with_no_account_id_and_no_words(town: Town, caplog: pytest.LogCaptureFixture):

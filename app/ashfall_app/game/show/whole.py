@@ -11,9 +11,9 @@ from .ahead import coming
 from .bill import bill
 from .book import book
 from .cards import cards
-from .desk import desk
+from .desk import TOWN, desk
 from .names import names
-from .places import TOWN, opened, page_name, places, screens, town_picture
+from .places import opened, page_name, places, screens
 
 
 def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None = None) -> View:
@@ -24,7 +24,7 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
     moved = [s for s, _ in scene.moved] if scene else []
     refusals = [a.refusal for q in asked for a in q.answers if a.refusal] + [c.lacks for c in jobs if c.lacks] + ([refusal] if refusal else [])
     words: Mapping[str, str] = {**d.words.page, **questions.reasons(d, refusals)}
-    there, drawn = places(d), town_picture(d)
+    there, drawn = places(d), d.town_picture
     town, costs = page_name(d, TOWN), bill(d)
     assert town is not None, "the town's page always holds"
     return View(

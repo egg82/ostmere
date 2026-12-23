@@ -1,28 +1,18 @@
 """Places with a page of their own, and what is new to the player (SC3, SC32)."""
 
 from ...design.ids import PlaceId
-from ..drawn import Picture, PlaceView
+from ..drawn import PlaceView
 from ...design.evaluate import first
 from ...design.sides import words
 from ..told import OpenView
-from ..town import picture, town_light
-from ..town.now import now_of
 from ..work import ScreenKind, ScreenView
 from .desk import Desk
-
-TOWN = PlaceId("town")
 
 
 def places(d: Desk) -> tuple[PlaceView, ...]:
     looked = d.real.page.looked.places
     pages = [PlaceId(s.id) for s in d.words.pages if d.facts.holds(s.when)]
     return tuple(PlaceView(p, p not in looked, None, None, (), None, ()) for p in dict.fromkeys(pages))
-
-
-def town_picture(d: Desk) -> Picture | None:
-    """The town as it was before any scene nobody has read, in the light of the story's clock, or the opening's first dark. Whoever
-    it draws is met by that, and named: the roster isn't asked (ruling 521)."""
-    return picture(d.catalogue, d.facts, TOWN, town_light(d.catalogue, d.facts, d.save.calendar, d.save.economy.time), now_of(d.catalogue, d.save.story, d.at))
 
 
 def screens(d: Desk) -> tuple[ScreenView, ...]:

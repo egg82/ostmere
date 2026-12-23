@@ -99,7 +99,7 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         inputs=tuple((store, _towards(town, state, store), n) for store, n in wants.items()), least=party.least if party else 0,
         most=(first(party.slots, d.facts.holds) or 0) if party else 0, if_empty=if_empty(d, card), usual=_usual(d, card, party, state), settings=settings,
         back_at=trip.back_at if trip and trip.back_at > d.save.economy.time else None, place=card.place, group=_group(card, running, why, changes), changes=changes,
-        matters=_matters(running or turn is not None, why, wants), ready_at=ready if running else turn[1] if turn else None, out=trip.people if trip else (),
+        matters=_matters(running or turn is not None, why, wants), ready_at=ready if running else turn[1] if turn else None, out=tuple(p for p in trip.people if p in d.met) if trip else (),
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
         work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
@@ -192,7 +192,7 @@ def _usual(d: Desk, card: Card, party: ByParty | None, state: CardState) -> tupl
     if party is None:
         return ()
     sent = state.last_trip.people if state.last_trip else ()
-    return tuple(p for p in sent or party.if_empty if why_not(d.at.town, card, p) is None)
+    return tuple(p for p in sent or party.if_empty if p in d.met and why_not(d.at.town, card, p) is None)
 
 
 def _settings(d: Desk, card: Card, values: Mapping[StateId, tuple[Value, ...]]) -> tuple[SettingView, ...]:

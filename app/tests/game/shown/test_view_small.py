@@ -24,6 +24,7 @@ from ashfall_app.game.show.seen import card_looks
 from ashfall_app.game.work import CardChange, Matters, Named
 from ashfall_app.story.state import Asked, Finish, Result, Said, Scene, Since
 from tests.economy.small import line, rate
+from tests.game.shown.acquainted import knows
 from tests.game.shown.leaks import leaks
 from tests.story import small
 
@@ -123,6 +124,7 @@ def test_a_job_in_the_town_says_when_it_is_done_and_not_when_somebody_is_back():
     """SC23, the time left. Nobody left the town for it, so there is no return to wait for, and none that is past."""
     made = book()
     save = begun(made)
+    save = knows(save, ["bob"])
     for back, shown in ((0, None), (90, 90)):
         trip = Trip((PersonId("bob"),), (), 0, back, {})
         walk = CardState(work=Segment(0, 0, 0), ends=120, trip=trip)
@@ -263,6 +265,7 @@ def test_an_answer_none_of_whose_button_lines_holds_is_an_error():
 def test_the_party_board_opens_with_the_last_sent_who_can_still_go():
     made = book()
     save = begun(made)
+    save = knows(save, ["ann", "bob"])
     trip = Trip((PersonId("ann"), PersonId("bob")), (), 0, 0, {})
     out = Trip((PersonId("bob"),), (), 0, 90, {})
     cards = {CardId("walk"): CardState(last_trip=trip), SHED: CardState(trip=out, ends=90, work=Segment(0, 0, 0))}
