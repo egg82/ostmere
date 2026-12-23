@@ -9,6 +9,9 @@ export const WORDS = [
   "ready_in", "out_until", "waiting_for", "short_of", "answer_cost", "answer_free", "stage_of", "stage_done", "stage_next", "stage_later",
   "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
   "work_empty", "start", "stop", "hours", "many/hours",
+  "back", "save", "save_new", "add", "undo", "less_share", "more_share", "type_share", "draft", "idle", "now", "after", "makes",
+  "makes_none", "your_day", "day_of", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills", "empties", "steady",
+  "store_empty", "full", "retired", "retired_mix", "heading/stores", "heading/people", "change", "more", "less",
 ] as const;
 export type WordId = (typeof WORDS)[number];
 

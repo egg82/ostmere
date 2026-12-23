@@ -20,11 +20,12 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
   const asked: FixtureServer["asked"] = [];
   const looked: string[] = [];
   const first = payloads[0] ?? quiet;
-  const waiting = payloads.slice(1).filter((p) => p.kind !== "refused");
+  const waiting = payloads.slice(1).filter((p) => p.kind !== "refused" && p.kind !== "preview");
   let now: Reply = first.kind === "view" || first.kind === "catching_up" ? first : quiet;
   let actions = now.kind === "view" ? now.view.actions : 0;
   /** The last answer was that it is still catching up: the next one takes its time, so that can be looked at. */
   let caughtUp = false;
+  const forecast = payloads.find((p) => p.kind === "preview") ?? null;
   const refused = payloads.find((p) => p.kind === "refused") ?? null;
   const counted = (reply: Reply): Reply => (reply.kind === "view" ? { ...reply, view: { ...reply.view, actions } } : reply);
   return {
@@ -40,6 +41,7 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
       asked.push(request);
       if (refused) return Promise.resolve(refused);
       actions += 1;
+      if (now.kind === "view") now = { ...now, view: mixed(now.view, request.action) };
       if (request.action.kind === "scene_shown") {
         const next = waiting.shift();
         now = next?.kind === "view" ? next : quiet;
@@ -47,7 +49,16 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
       return Promise.resolve(counted(now));
     },
     party: () => (first.kind === "party" ? Promise.resolve(first) : Promise.reject(new Error("open party.json to be answered one"))),
-    preview: () => (first.kind === "preview" ? Promise.resolve(first) : Promise.reject(new Error("open preview.json to be answered one"))),
+    preview: () => (forecast ? Promise.resolve(forecast) : Promise.reject(new Error("open preview.json, or name it in `then`, to be answered one"))),
     look: (request) => { looked.push(...request.card_ids); return Promise.resolve(); },
   };
+}
+
+/** The view with a mix saved or chosen, as the real server would answer. The numbers stay as they are. */
+function mixed(view: Wire["View"], action: Action): Wire["View"] {
+  if (action.kind === "run_mix") return { ...view, days: view.days.map((d) => (d.owner === action.owner ? { ...d, active: action.mix, running: action.mix } : d)) };
+  if (action.kind !== "save_mix") return view;
+  const old = view.mixes.find((m) => m.mix === action.mix);
+  const saved = { mix: action.mix, name: old?.name ?? action.mix, parts: action.parts, retired: null };
+  return { ...view, mixes: old ? view.mixes.map((m) => (m === old ? saved : m)) : [...view.mixes, saved] };
 }

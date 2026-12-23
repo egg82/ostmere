@@ -21,7 +21,11 @@ OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling
              "tab_work", "tab_town", "heading/new", "heading/under_way", "heading/could_start", "heading/stages", "new", "changed",
              "ready_in", "out_until", "waiting_for", "short_of", "answer_cost", "answer_free", "stage_of", "stage_done", "stage_next",
              "stage_later", "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
-             "work_empty", "start", "stop", "hours", "many/hours")
+             "work_empty", "start", "stop", "hours", "many/hours",
+             "back", "save", "save_new", "add", "undo", "less_share", "more_share", "type_share", "draft", "idle", "now", "after",
+             "makes", "makes_none", "your_day", "day_of", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills",
+             "empties", "steady", "store_empty", "full", "retired", "retired_mix", "heading/stores", "heading/people", "change",
+             "more", "less")
 ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 
 
@@ -185,8 +189,20 @@ def largest_mix() -> r.Shown:
                   a.Landing(card="c02", name=card(2).name, lands_at=None, short_of=STORES[5])])
 
 
-def preview() -> r.Preview:
-    return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=d.DayBar(claims=[], hands=None), stores_after=[
+def small_mix(share: int = 5000) -> r.Shown:
+    """Three cards with room left, one of them with a full store, and a second mix that has a retired card."""
+    parts = [d.CardPart(kind="card", card="c00", share=share), d.CardPart(kind="card", card="c01", share=2000),
+             d.CardPart(kind="card", card="c04", share=1000)]
+    old = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
+                parts=[d.CardPart(kind="card", card="c02", share=5000), d.CardPart(kind="card", card="c31", share=2500)])
+    return view(
+        cards=[card(i) for i in range(6)], mixes=[d.Mix(mix="m1", name="Weekdays", retired=None, parts=parts), old],
+        days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", wasted=1600)]), day(1, active="m2", running=None)],
+        landings=largest_mix().view.landings[:1])
+
+
+def preview(bar: d.DayBar) -> r.Preview:
+    return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=bar, stores_after=[
         r.StoreAfter(store=s.store, rate=s.now.rate + 150, fills_at=None if s.fills_at is None else s.fills_at - 900, empties_at=s.empties_at)
         for s in stores()], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])])
 
@@ -273,7 +289,8 @@ MADE: dict[str, Callable[[], Wire]] = {
     "questions": questions, "thirty_cards": thirty_cards, "one_new_card": one_new_card, "largest_mix": largest_mix,
     "home_after_60_days": home_after_60_days, "places": places, "forty_people": forty_people, "close_end": close_end,
     "scene_night": lambda: scene_light(Light.NIGHT), "scene_morning": lambda: scene_light(Light.MORNING),
-    "scene_day": lambda: scene_light(Light.DAY), "catching_up": catching_up, "preview": preview,
+    "scene_day": lambda: scene_light(Light.DAY), "catching_up": catching_up, "preview": lambda: preview(largest_mix().view.bar), "mixes/small_after": lambda: preview(small_mix().view.bar),
+    "mixes/small": small_mix, "mixes/small_changed": lambda: small_mix(4000),
     "party": lambda: r.PartyShown(kind="party", party=party()), "party_unknown_odds": lambda: r.PartyShown(kind="party", party=party(False)),
     "refused/stale": lambda: refused(Why.STALE, now=quiet().view),
     "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)])),

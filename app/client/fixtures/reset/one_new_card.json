@@ -2722,6 +2722,138 @@
    {
     "word": "many/hours",
     "text": "hours of work"
+   },
+   {
+    "word": "back",
+    "text": "Back"
+   },
+   {
+    "word": "save",
+    "text": "Save"
+   },
+   {
+    "word": "save_new",
+    "text": "Save as new"
+   },
+   {
+    "word": "add",
+    "text": "Add"
+   },
+   {
+    "word": "undo",
+    "text": "Undo"
+   },
+   {
+    "word": "less_share",
+    "text": "Less {card}"
+   },
+   {
+    "word": "more_share",
+    "text": "More {card}"
+   },
+   {
+    "word": "type_share",
+    "text": "Share of {card}"
+   },
+   {
+    "word": "draft",
+    "text": "Not saved yet"
+   },
+   {
+    "word": "idle",
+    "text": "idle"
+   },
+   {
+    "word": "now",
+    "text": "now"
+   },
+   {
+    "word": "after",
+    "text": "after"
+   },
+   {
+    "word": "makes",
+    "text": "Cards that make {store}"
+   },
+   {
+    "word": "makes_none",
+    "text": "No card you have makes {store}."
+   },
+   {
+    "word": "your_day",
+    "text": "Your day"
+   },
+   {
+    "word": "day_of",
+    "text": "{person}'s day"
+   },
+   {
+    "word": "claims",
+    "text": "Already spoken for: {n}% of your day"
+   },
+   {
+    "word": "over",
+    "text": "{n}% over. {what} won't get done."
+   },
+   {
+    "word": "free_people",
+    "text": "People free: {n}"
+   },
+   {
+    "word": "jobs_waiting",
+    "text": "Jobs that need somebody: {n}"
+   },
+   {
+    "word": "per_hour",
+    "text": "{n} an hour"
+   },
+   {
+    "word": "fills",
+    "text": "full in {d}"
+   },
+   {
+    "word": "empties",
+    "text": "empty in {d}"
+   },
+   {
+    "word": "steady",
+    "text": "steady"
+   },
+   {
+    "word": "store_empty",
+    "text": "empty"
+   },
+   {
+    "word": "full",
+    "text": "full"
+   },
+   {
+    "word": "retired",
+    "text": "No longer done"
+   },
+   {
+    "word": "retired_mix",
+    "text": "{card} is no longer done, so this mix can't run."
+   },
+   {
+    "word": "heading/stores",
+    "text": "Stores"
+   },
+   {
+    "word": "heading/people",
+    "text": "People"
+   },
+   {
+    "word": "change",
+    "text": "Change"
+   },
+   {
+    "word": "more",
+    "text": "Show more"
+   },
+   {
+    "word": "less",
+    "text": "Show less"
    }
   ]
  }
