@@ -113,3 +113,15 @@ def test_a_season_turns_only_after_a_visit_on_the_last_day_of_its_count(gaps: tu
     for gap in gaps:
         play(run, [], gap, [sheet])
     assert run.at["turns"][0] - told == turns_on
+
+
+def test_a_line_of_talk_is_said_once_whichever_version_it_was_and_each_stretch_has_its_own() -> None:
+    first, second = only_scenes(), only_scenes()
+    second.id = "i-2"
+    for sheet, when, text in ((first, "away<1", "First."), (first, "away>=2", "First, reworded."), (second, "away>=1", "Second."), (second, "always", "")):
+        name = f"{sheet.id} {when}"
+        sheet["lines"].append(words(name, "journal", "journal") | {"id": name, "seq": 900, "when": when, "text": text, "silent": True})
+    run = Run()
+    pages = [play(run, [], away, [first, second]) for away in (0, 1, 2)]
+    assert [[x in page for x in ("First.", "First, reworded.", "Second.")] for page in pages] == [
+        [True, False, False], [False, False, True], [False, False, False]]

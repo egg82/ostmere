@@ -150,6 +150,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 | `raid` | one a raid on the road, when somebody next looks in, from the latest stretch with one that holds. Only the real game has raids, so `play` never speaks these |
 | `return` | the coming-home scene: an opener, what was finished while the player was away (`built:<card>`; nothing if nothing was), then what is waiting |
 
+In `chatter`, `nag`, `journal` and `screen` a line is said once whichever of its versions it was, and the same `seq` in two stretches is two lines. A version with no words doesn't count as said. If the version picked has a number the game doesn't know yet, the line isn't said that day, and no other version is tried in its place: it is looked at again the next day.
 For `goal` and `built:`, the latest stretch that has any line for the slot speaks and the earlier ones don't. `return` works by
 `seq`: 1 is the opener, 2 what was finished, 3 what is waiting (a line for 2 plays with `{built}` empty if nothing was, and isn't shown if that leaves it no words), and a later stretch replaces only the ones it writes. A person's
 records in `people.jsonl` fall back: the latest stretch's are looked at first, in file order, and the first whose `when` holds is the one used.
