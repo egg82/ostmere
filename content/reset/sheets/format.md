@@ -277,7 +277,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - `sets` is what paying sets. `unpaid` lasts until the line is paid: `sets`, `off` (rates and cards that stop counting), `on` (rates that start) or `holds` (states that hold whatever
   their rule says). `null` means nothing is lost. `back` is `pay` (the next payment, or paid from the list on any day), `answer` (asked again), the cards and rates that build it again, or `null`.
 - The first Still's bill is taken once, on the first visit after `seen:lift_night`; until then guards stand unpaid and wolf-wards are down. An open `wall_stakes` takes its hair before any ward does.
-- The bill ends at `o_go_on`. Its list goes from the screen with its order and its button, and so does any price in hand-hours still in the mix. Nothing falls due after that, and a guard or a ward that stands then stands for good, with its rates.
+- The bill ends at `o_go_on`. Its list goes from the screen with its order and its button, and so does any price in hand-hours still in the mix. Nothing falls due after that, and a guard or a ward that stands then stands for good, with its rates. The hair at the gate and the walkers' cord are no longer drawn (`wards_swept`), but what they saved is still saved.
   Rates that no line of the bill names, such as `r_sink` and the `r_tend_` rates, go on unchanged, and so does the number of raids a season.
   Every line whose `back` is `pay` counts as paid from then on, so what its `unpaid` turned off, held or cleared comes back. A guard that is `none` stays `none`, and piles that have fallen wait for `piles_again`. What `o_go_on` sets does the same for the near runs and the causeway.
 - A line's name in `ui-words.jsonl` has its `id` and the kind `bill`.
