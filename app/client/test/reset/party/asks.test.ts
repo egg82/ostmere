@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { Forecast } from "../../../src/reset/mixes/forecast";
-import type { Actions } from "../../../src/reset/shell/actions";
+import { Actions } from "../../../src/reset/shell/actions";
 import type { FakeEl } from "../../fake-dom";
 import { page, payload, wait, type Page } from "../page";
 
@@ -38,12 +38,14 @@ assert.equal(send(await open(p, "c21")).textContent, "Send them");
 
 // a mix's forecast is asked for again as well, though the count of actions is the same once the server has caught up
 const after = payload<Wire["Preview"]>("preview");
-const said: (Wire["Preview"] | null)[] = [null, after];
+const said: (Wire["Preview"] | Wire["CatchingUp"])[] = [behind, after];
 let opened = 0;
-const asks = { preview: () => Promise.resolve(said.shift()!), open: () => { opened += 1; return Promise.resolve(null); } } as unknown as Actions;
-const forecast = new Forecast(asks, () => undefined);
+p = await page(["quiet"], (s) => { s.preview = () => Promise.resolve(said.shift()!); });
+const reopen = p.server.open;
+p.server.open = () => { opened += 1; return reopen(); };
+const forecast = new Forecast(new Actions(p.server, p.held), () => undefined);
 forecast.try([{ kind: "delete_mix", mix: "m1" }]);
-await wait();
+await wait(20);
 assert.deepEqual([forecast.after, forecast.waiting, opened], [after, false, 1]);
 
 // the server's reason comes before the page's own count, which doesn't know of somebody the player hasn't met
