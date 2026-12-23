@@ -28,7 +28,7 @@ def state(src: Source, at: str, r: Json) -> StateDef:
     return StateDef(StateId(r["id"]), kind, tuple(r.get("values", ())), start, rule,
                     src.when(r["fixed"]) if "fixed" in r else None, bool(r.get("odd")) or night is not None,
                     (src.when(night["when"]), exact(night["stones"])) if night else None,
-                    StretchId(at) if r.get("hushes") else None, r.get("on_board"))
+                    StretchId(at) if r.get("hushes") else None, r.get("on_board"), StretchId(at))
 
 
 def beat(src: Source, at: str, r: Json) -> Beat:

@@ -22,15 +22,15 @@ assert.ok(tab(p, "work").textContent.startsWith("Work1"));
 p = await page(["thirty_cards"]);
 assert.deepEqual(groups(p), [2, 8, 18]);
 assert.equal(p.root.querySelectorAll(".card-head").some((h) => h.dataset["card"] === "c28"), false, "a standing card is on its place's page");
-assert.deepEqual(p.root.querySelectorAll(".to-place").map((n) => n.textContent), ["The mill at Farthing Bottom 2"]);
+assert.deepEqual(p.root.querySelectorAll(".to-place").map((n) => n.textContent), ["The mill at Farthing Bottom Work that goes on here: 2"]);
 const fact = (id: string): string => card(p, id).querySelector(".card-fact")!.textContent;
-assert.deepEqual(["c01", "c04", "c09", "c14", "c15", "c20"].map(fact), ["ChangedWaiting for 4 more red paint", "Full: marbles", "Back in 24 hours",
+assert.deepEqual(["c01", "c04", "c09", "c14", "c15", "c20"].map(fact), ["New stageCan go on nowChangedWaiting for 4 more red paint", "Full: marbles", "Back in 24 hours",
   "Waiting for 12 more sheets of hand-pressed blotting paper", "Costs nothing", "Costs 6 red paint"]);
 
 // an open card: the stages in order, what the next waits for, both prices, the waste
 assert.equal(card(p, "c01").querySelector(".stage"), null);
 head(p, "c01").click();
-assert.deepEqual(card(p, "c01").querySelectorAll(".stage-top").map((n) => n.textContent), ["1Built", "2Built", "3NextChanged", "4Later", "5Later"]);
+assert.deepEqual(card(p, "c01").querySelectorAll(".stage-top").map((n) => n.textContent), ["1Built", "2Built", "3NextNew stageCan go on now", "4Later", "5Later"]);
 assert.deepEqual(card(p, "c01").querySelectorAll(".waits").map((n) => n.textContent), ["Four painters, and there are three.", "A dry day."]);
 assert.deepEqual(card(p, "c01").querySelectorAll(".price-n").map((n) => n.textContent), ["2 / 6", "2 / 2"]);
 assert.equal(card(p, "c01").querySelector(".price-title")!.textContent, "CostsChanged");
@@ -64,6 +64,37 @@ head(p, "c20").click();
 assert.equal(card(p, "c20").querySelector(".card-tap")!.hidden, true, "a card that needs people has no start of its own");
 head(p, "c05").click();
 assert.equal(card(p, "c05").querySelector(".quiet-button")!.textContent, "Stop");
+
+// no answer came: said at the card, nothing sent again by itself, and one press tries it again
+let down = true;
+p = await page(["thirty_cards"], (s) => { const act = s.act; s.act = (r) => (down ? Promise.reject(new Error("offline")) : act(r)); });
+head(p, "c10").click();
+const start = (): FakeEl => card(p, "c10").querySelector(".main-button")!;
+const said = (): string => card(p, "c10").querySelector(".refused")!.textContent;
+start().click();
+await wait();
+assert.equal(said(), "The game didn't answer. What you did may not have been saved.");
+assert.equal(start().textContent, "Try again");
+down = false;
+await wait(80);
+assert.equal(p.server.asked.length, 0, "sent again by itself");
+start().click();
+await wait();
+assert.equal(p.server.asked.length, 1);
+assert.deepEqual([said(), start().textContent], ["", "Start"]);
+
+// the save had moved on; refused with nothing to say for it
+const view0 = payload<Wire["Shown"]>("thirty_cards").view;
+p = await page(["thirty_cards"], (s) => { s.act = () => Promise.resolve({ kind: "refused", why: "stale", blocked: null, cannot_go: [], view: { ...view0, actions: 313 } }); });
+head(p, "c10").click();
+start().click();
+await wait();
+assert.ok(said().startsWith("Something changed before that went through"), said());
+p = await page(["thirty_cards"], (s) => { s.act = () => Promise.resolve({ kind: "refused", why: "gone", blocked: null, cannot_go: [], view: null }); });
+head(p, "c10").click();
+start().click();
+await wait();
+assert.equal(said(), "That can't be done now.");
 
 // who works on it, through a mix inside a mix, and one that holds itself
 const { view } = payload<Wire["Shown"]>("thirty_cards");

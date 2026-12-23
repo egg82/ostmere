@@ -5,10 +5,12 @@ from functools import cache
 import pytest
 import sheet_model
 from design_sheets import SHEETS
+from sheet_said import Rows, rows
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.compile.build import compile_found, compile_sheets
+from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.compile.census import census
+from ashfall_app.design.compile.given import GIVEN
 from ashfall_app.design.compile.source import Source, read
 from ashfall_app.design.conditions import Atom, Condition, Fact, Join
 from ashfall_app.design.effect_sheets import by_kind, known
@@ -25,8 +27,16 @@ def files() -> dict[str, str]:
 
 
 @cache
+def raw() -> Rows:
+    return rows(files())
+
+
+@cache
 def compiled() -> Catalogue:
-    return compile_sheets(files())
+    """Every record compiled, without the requirements' checks: test_catalogue_checks.py runs each of those on its own."""
+    made, problems = compile_found(files())
+    assert not problems, "\n".join(problems)
+    return made
 
 
 def test_counts_and_texts_are_the_sheets(made: Catalogue) -> None:
@@ -35,6 +45,7 @@ def test_counts_and_texts_are_the_sheets(made: Catalogue) -> None:
     got = {"states": made.states, "beats": made.beats, "offers": made.questions, "play": made.cards}
     counts = {kind: len(ids) for kind, ids in got.items()} | {"lines": len(made.line_ids), "sums": len(made.sums)}
     print(counts)
+    raw["states"] += GIVEN
     for kind, ids in raw.items():
         assert ids and list(got[kind]) == ids, kind
     texts = {r["id"]: (r["text"], float(r["seq"]), r["in"]) for s in sheets for r in s["lines"]}
@@ -52,6 +63,7 @@ def test_a_new_field_is_on_neither_list() -> None:
 
 def test_a_second_record_with_an_id_is_a_fault() -> None:
     path = "i-1/states.jsonl"
+    # Without the lines, most of the compile: a state read twice needs none.
     unspoken = {p: "" if "/lines" in p else text for p, text in files().items()}
     first = unspoken[path].splitlines()[0]
     name = json.loads(first)["id"]

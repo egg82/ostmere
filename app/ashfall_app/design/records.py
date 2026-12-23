@@ -34,6 +34,8 @@ class StateDef:
     hushes: StretchId | None = None
     """The state's own stretch, if it hushes. While it holds, all daily talk waits, and every scene of an earlier stretch (EN12)."""
     on_board: str | None = None
+    stretch: StretchId = StretchId("")
+    """The sheet it is in. "" for one the game gives (EN14), there from the first day."""
 
 
 @dataclass(frozen=True)
@@ -183,6 +185,16 @@ class Question:
 
 
 @dataclass(frozen=True)
+class Close:
+    """What a stretch shuts of the ones before it. The compile has already joined it to each record named (EN34)."""
+
+    when: Condition
+    questions: tuple[OfferId, ...]
+    cards: tuple[CardId, ...]
+    talk: tuple[StretchId, ...]
+
+
+@dataclass(frozen=True)
 class Stretch:
     id: StretchId
     order: int
@@ -192,6 +204,7 @@ class Stretch:
     """Tested until it first holds. After that the save answers `Fact.OPENED` for the stretch, whatever `opens` comes to."""
     ends: Condition
     """As `opens`: once it has held, the stretch has ended for good."""
+    closes: tuple[Close, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -203,3 +216,5 @@ class Screen:
     id: str
     when: Condition
     fields: Mapping[str, object]
+    stretch: StretchId = StretchId("")
+    """"" for a file that serves them all."""

@@ -5,12 +5,12 @@ from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
 from typing import Any, TypeGuard
 
-from ...engine.core.ids import StoreId
+from ...engine.core.ids import CardId, OfferId, StoreId
 from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Fact, Join, Not
 from ..effects import Bound
 from ..ids import StateId, StretchId
 from ..parse import parse
-from ..records import Move, Stretch
+from ..records import Close, Move, Stretch
 from ..targets import Targets, exact, names
 
 type Json = dict[str, Any]
@@ -78,7 +78,8 @@ class Source:
 
     def __post_init__(self) -> None:
         for order, (at, r) in enumerate(self.rows["stretch"]):
-            self.stretches[at] = Stretch(StretchId(at), order, story_order(at)[0], self.when(r["opens"]), self.when(r["ends"]))
+            self.stretches[at] = Stretch(StretchId(at), order, story_order(at)[0], self.when(r["opens"]), self.when(r["ends"]),
+                                         tuple(self._close(c) for c in r.get("closes", ())))
             for entry in r.get("closes", ()):
                 bar = Not(self.when(entry["when"]))
                 for name in (*entry.get("offers", ()), *entry.get("cards", ())):
@@ -93,6 +94,10 @@ class Source:
                 for older in self.stretches.values():
                     if older.order < self.stretches[at].order:
                         self.hushed.setdefault(older.id, []).append(quiet)
+
+    def _close(self, entry: Json) -> Close:
+        return Close(self.when(entry["when"]), tuple(OfferId(i) for i in entry.get("offers", ())),
+                     tuple(CardId(i) for i in entry.get("cards", ())), tuple(StretchId(i) for i in entry.get("talk", ())))
 
     def _state(self, name: str) -> tuple[Any, str]:
         atom = self.when(name)
