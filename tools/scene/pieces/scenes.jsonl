@@ -216,12 +216,42 @@
 {"record": "iv-3/heron_spout", "day": "full", "night": "full", "fit": "near", "wants": "a spout running from the basin under a skin of ice"}
 {"record": "iv-3/ward_stone_heron", "day": "heron_side", "night": "heron_side", "fit": "near", "wants": "a small cat cut on the underneath"}
 {"record": "iv-3/registry_presses", "day": [{"when": "ward_is=broken", "state": "burned"}, {"when": "always", "state": "rows"}], "night": [{"when": "ward_is=broken", "state": "burned"}, {"when": "always", "state": "rows"}], "fit": "near", "wants": "frost on the handles, and only the nearest shelves burned through"}
+{"record": "iv-4/keepers_sat", "day": "sitting", "night": "sitting", "fit": "near", "wants": "a slate on the floor by each keeper"}
+{"record": "iv-4/poles_stumps", "day": "sawn", "night": "sawn", "fit": "near", "wants": "poles up to the first stretch and then a line of stumps"}
+{"record": "iv-4/poles_iron", "day": "iron_bound", "night": "iron_bound", "fit": "near", "wants": "a lamp on every passing cart at night"}
+{"record": "iv-4/lens_office_warm", "day": "workshop", "night": "workshop", "fit": "near", "wants": "a tall piece of steam standing in the street at night"}
+{"record": "iv-4/lens_keeper_sat", "day": "sitting", "night": "sitting", "fit": "best", "wants": null}
+{"record": "iv-4/lens_office_cold", "day": "workshop_cold", "night": "workshop_cold", "fit": "best", "wants": null}
+{"record": "iv-4/lens_office_slow", "day": "workshop_idle", "night": "workshop_idle", "fit": "near", "wants": "frost as far as the step, and one lamp at night"}
+{"record": "iv-5/still_fog_flats", "day": "thick", "night": "thick", "fit": "near", "wants": "two lamps showing in the fog, and two small blue lights at night"}
 {"record": "iv-5/old_oil_shed", "day": "jar", "night": "jar", "fit": "near", "wants": "a row of jars, as many as there are"}
+{"record": "iv-5/sorrel_fire_still", "day": "thin", "night": "thin", "fit": "near", "wants": "the ring of stones, the wood box and straw, and the small fire at night"}
+{"record": "iv-5/row_warm", "day": "stores", "night": "stores", "fit": "near", "wants": "fog stopping short of the walls, and clerks sitting behind the upstairs window at night"}
+{"record": "iv-5/row_warm_after", "day": "stores", "night": "stores", "fit": "near", "wants": "ash stopping short of the walls, and clerks sitting behind the upstairs window at night"}
+{"record": "iv-5/row_glow", "day": null, "night": "wide", "fit": "near", "wants": "grey smoke by day, and faces lit on the near bank"}
+{"record": "iv-5/row_glow_after", "day": null, "night": "wide", "fit": "near", "wants": "grey smoke a long way off by day and above the glow at night"}
+{"record": "iv-5/row_cold", "day": "stores_burned", "night": "stores_burned", "fit": "best", "wants": null}
+{"record": "iv-5/row_slow", "day": "stores_idle", "night": "stores_idle", "fit": "near", "wants": "no light in the stores at night"}
+{"record": "iv-6/sunk_stretches", "day": "way_round", "night": "way_round", "fit": "near", "wants": "a lamp at each end of the way round at night"}
+{"record": "iv-6/nest_over_door", "day": "over_doorway", "night": "over_doorway", "fit": "near", "wants": "lines of writing, the gap at the floor, and wasps out by day"}
+{"record": "iv-6/nest_back_smoked", "day": "burnt", "night": "burnt", "fit": "near", "wants": "the nest small, with lines of writing and wasps out by day"}
+{"record": "iv-6/nest_back_cut", "day": "cut", "night": "cut", "fit": "near", "wants": "the nest small, with lines of writing and wasps out by day"}
+{"record": "iv-6/planks_out", "day": "bridge", "night": "bridge", "fit": "best", "wants": null}
 {"record": "iv-6/deep_stacks_cold", "day": "robe", "night": "robe", "fit": "near", "wants": "the fallen clerks and the four bare shelves"}
 {"record": "iv-6/water_door_wedged", "day": "wedge", "night": "wedge", "fit": "near", "wants": "the shut door over the wedge"}
+{"record": "iv-6/stamped_rota", "day": "stamped", "night": "stamped", "fit": "near", "wants": "a written rota with the stamp in one corner"}
 {"record": "iv-6/hoe_handle", "day": "stick", "night": "stick", "fit": "best", "wants": null}
+{"record": "iv-7/housing_moulds", "day": "dark", "night": "dark", "fit": "near", "wants": "the box mould, the basin and a row of grey housings"}
+{"record": "iv-7/old_cairns", "day": "whole", "night": "whole", "fit": "near", "wants": "falling ash, and lamps on some cairns at night"}
+{"record": "iv-7/lamp_first", "day": "lit", "night": "lit", "fit": "near", "wants": "a bigger light at night"}
+{"record": "iv-7/glass_caked", "day": "caked", "night": "caked", "fit": "best", "wants": null}
 {"record": "iv-7/black_ring", "day": "patch", "night": "patch", "fit": "best", "wants": null}
+{"record": "iv-7/stray_path", "day": "worn", "night": "worn", "fit": "near", "wants": "the path as a ring round the cairn, with the mallet"}
+{"record": "iv-7/road_sled", "day": "sled", "night": "sled", "fit": "near", "wants": "housings and oil cans roped on, and a cover at night"}
+{"record": "iv-7/ash_crust", "day": "tile", "night": "shine", "fit": "best", "wants": null}
 {"record": "iv-7/boots_row", "day": "row", "night": "row", "fit": "best", "wants": null}
+{"record": "iv-7/keepers_seated", "day": "sitting", "night": "sitting", "fit": "near", "wants": "two keepers facing north"}
+{"record": "iv-7/seat_stone", "day": "seat", "night": "seat", "fit": "best", "wants": null}
 {"record": "v-1/two_sticks", "day": "sticks", "night": null, "fit": "best", "wants": null}
 {"record": "v-1/packs_row", "day": "packs", "night": "packs", "fit": "best", "wants": null}
 {"record": "v-1/tan_tub", "day": "tub", "night": "tub", "fit": "near", "wants": "the tub covered at night"}
