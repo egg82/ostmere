@@ -4,8 +4,8 @@ from fractions import Fraction
 
 from ashfall_app.design.cards import Card
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Op, Value
-from ashfall_app.design.effects import Do, Effect, On, Per
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Value
+from ashfall_app.design.effects import Do, Effect, On, Per, StoreTarget
 from ashfall_app.design.ids import PersonId
 from ashfall_app.design.records import Move
 from ashfall_app.economy.cards import Wait, waits
@@ -136,7 +136,7 @@ def test_the_real_pot_draws_on_the_reserve_down_to_its_floor(made: Catalogue) ->
 
 
 def test_only_the_wolf_hair_and_the_reserve_have_a_floor(made: Catalogue) -> None:
-    floored = {store for e in made.effects.values() if e.on is On.FLOOR for store in (t.store for t in e.reaches)}
+    floored = {t.store for e in made.effects.values() if e.on is On.FLOOR for t in e.reaches if isinstance(t, StoreTarget)}
     assert floored == {StoreId("wolf_hair"), StoreId(RESERVE)}
 
 

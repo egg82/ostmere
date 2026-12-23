@@ -3,8 +3,7 @@ shorter: whoever reads a field takes it off."""
 from collections.abc import Mapping
 
 from ..cards import Card
-from ..effects import Effect
-from ..records import Answer, Screen, StateDef
+from ..records import Answer, Screen
 
 FIELDS: Mapping[tuple[type, str], str] = {
     (Answer, "claimed_by"): "E8",
