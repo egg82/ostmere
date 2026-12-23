@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 import random
+from collections.abc import Collection
 
 from PIL import Image, ImageOps
 
@@ -69,14 +70,16 @@ MOUNDS = [(421, 452, 445, 476), (450, 452, 473, 476), (485, 452, 508, 476)]
 """The Farm and Fort sheet's three dark soil mounds."""
 
 
-def turned(stage: int) -> Image.Image:
-    """Row `stage` of the turned ground: three clods of the pack's soil mound in a staggered row, one more row a stage."""
+def turned(stage: int, clods: Collection[int] = range(3)) -> Image.Image:
+    """Row `stage` of the turned ground: three clods of the pack's soil mound in a staggered row, one more row a stage.
+    `clods` are those of the three that are drawn."""
     mounds = [cut(FARM, box) for box in MOUNDS]
     out = canvas()
     rng = random.Random(60 + stage)
     for i in range(3):
         m = mounds[rng.randrange(3)]
-        put(out, m, TURNED[0] + i * 21 + (stage % 2) * 6, TURNED[1] + (stage - 1) * 11)
+        if i in clods:
+            put(out, m, TURNED[0] + i * 21 + (stage % 2) * 6, TURNED[1] + (stage - 1) * 11)
     return out
 
 
