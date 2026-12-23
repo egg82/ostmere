@@ -16,9 +16,8 @@ const person = (id: string): string => hard.view.people.find((x) => x.person ===
 const card = (p: Page, id: string): FakeEl => all(p, ".card-top").find((c) => c.dataset["card"] === id)!.parentElement!;
 const head = (p: Page, id: string): FakeEl => card(p, id).querySelector(".card-head")!;
 const scroll = (y?: number): number => {
-  const w = window as unknown as { scrollY: number };
-  if (y !== undefined) w.scrollY = y;
-  return w.scrollY;
+  if (y !== undefined) Object.assign(window, { scrollY: y });
+  return window.scrollY;
 };
 const open = async (names: string[], change: Shown = hard): Promise<Page> => {
   const p = await page(names, (s) => { s.open = () => Promise.resolve(change); });
