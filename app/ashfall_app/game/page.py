@@ -4,7 +4,7 @@ picked and not yet read to its end is in Story.unshown."""
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
 
-from ..design.ids import PlaceId
+from ..design.ids import PersonId, PlaceId
 from ..economy.state import Hurt
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
 from ..story.state import Result, Said
@@ -62,8 +62,8 @@ class Look:
     """Pages of the Book. A page's id changes when it gets a line, so a page that changes is new again (SC51, SC52)."""
     cards: Mapping[CardId, CardLook] = field(default_factory=dict[CardId, CardLook])
     """A card that isn't here has never been looked at."""
-    town: frozenset[str] = frozenset()
-    """Side values: the sides of the town's picture that have been on screen. Whoever it draws on one of them is met by that."""
+    people: frozenset[PersonId] = frozenset()
+    """Whom the town's picture has drawn while it was on screen. They are met by that."""
 
 
 @dataclass(frozen=True)
@@ -81,7 +81,7 @@ def looked(page: Page, look: Look, dismissed: frozenset[LineKey] = frozenset(), 
     """Only ever adds, so the same twice is the same as once and two devices can't undo each other's."""
     was = page.looked
     now = Look(was.screens | look.screens, was.places | look.places, was.sheets | look.sheets, was.stores | look.stores,
-               was.questions | look.questions, was.read | look.read, {**was.cards, **look.cards}, was.town | look.town)
+               was.questions | look.questions, was.read | look.read, {**was.cards, **look.cards}, was.people | look.people)
     return replace(page, looked=now, unheard=page.unheard - shown, notes=tuple(
         replace(n, dismissed=True) if n.said.line in dismissed else n for n in page.notes))
 

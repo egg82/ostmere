@@ -9,6 +9,7 @@ from typing import Any
 
 import pytest
 
+from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.engine.core.ids import AnswerId, LineKey
 from ashfall_app.game import api
 from ashfall_app.game.actions import Refusal, Why
@@ -16,6 +17,8 @@ from ashfall_app.game.save import encode
 from tests.economy.small import DAY
 from tests.saves.towns.conftest import ASK, EVENING, GAME, NO, SHOWN, YES, Town
 from tests.story.small import line
+from tests.town.sheets import person, side, spot
+from tests.town.sheets import town as pictured
 
 
 def ready(town: Town) -> None:
@@ -167,6 +170,15 @@ def test_what_was_looked_at_is_kept_and_an_id_that_isnt_in_the_game_is_not(town:
     looked = town.save().page.looked
     assert (set(looked.cards), looked.questions, looked.stores, looked.screens) == ({"chore"}, {"ask"}, {"ore"}, {"work"})
     assert not looked.read and not looked.places
+
+
+def test_whom_the_towns_picture_draws_is_kept_as_met_and_nobody_it_doesnt(town: Town):
+    drawn = pictured(people=[person("ann", side("well"), side("well")), person("eve", None, None)], spots=[spot("well", 1, (100, 200))])
+    screens = (*(replace(s, when=ALWAYS) for s in drawn.screens), *(s for s in GAME.screens if s.kind not in ("pages", "people")))
+    town.serve(catalogue=replace(GAME, screens=screens, people={**GAME.people, **drawn.people}))
+    ready(town)
+    assert town.post("/look", {**{k: [] for k in ("card_ids", "question_ids", "page_ids", "note_ids", "other_ids")}, "people_ids": ["ann", "eve", "no_such"]}).status_code == 204
+    assert town.save().page.looked.people == {"ann"}
 
 
 def test_each_phase_is_logged_with_no_account_id_and_no_words(town: Town, caplog: pytest.LogCaptureFixture):

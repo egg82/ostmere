@@ -20,10 +20,10 @@ assert.deepEqual(under(pair, 2, { x: figures[0]!.x * 2, y: figures[0]!.y * 2 - 2
 assert.deepEqual(under(pair, 1, { x: figures[0]!.x, y: figures[0]!.y + 5 }), []);
 
 const p = await page(["forty_people"]);
-const light = seen.light;
-assert.deepEqual(p.server.lights, [], "nobody is met by a picture that isn't on screen");
+const everybody = figures.map((f) => f.person);
+assert.deepEqual(p.server.met, [], "nobody is met by a picture that isn't on screen");
 all(p, ".tab").find((t) => t.dataset["tab"] === "town")!.click();
-assert.deepEqual(p.server.lights, [light]);
+assert.deepEqual(p.server.met, everybody);
 
 // a button for each, named, in the order they are drawn
 const buttons = all(p, ".figure-tap");
@@ -43,7 +43,7 @@ const scale = 360 / 768;
 assert.equal(art.style["width"], `${seen.width * scale}px`);
 assert.equal(scrolled.scrollLeft, focus.x * scale - 180);
 assert.equal(scrolled.scrollTop, focus.y * scale - 111);
-assert.deepEqual(p.server.lights, [light], "a light is told once");
+assert.deepEqual(p.server.met, everybody, "each is told once");
 // where the player dragged to is kept
 Object.assign(box, { scrollLeft: 400, scrollTop: 90 });
 box.dispatchEvent(new FakeEvent("scroll"));
@@ -68,6 +68,11 @@ two.dispatchEvent(new FakeEvent("click", { detail: 1, clientX: figures[0]!.x * s
 const said = all(p, ".who-card .person-name").map((n) => n.textContent);
 assert.deepEqual(said, under(figures, scale, { x: figures[0]!.x * scale + 5, y: figures[0]!.y * scale - 20 }).map((f) => f.name));
 assert.ok(said.includes(figures[0]!.name) && said.includes(figures[1]!.name));
+
+const come = structuredClone(p.held.latest!) as Wire["Shown"];
+come.view.picture!.figures.push({ ...figures[0]!, person: "newcomer" });
+p.held.take(come);
+assert.deepEqual(p.server.met, [...everybody, "newcomer"], "who comes while it is on screen is told, and alone");
 
 // missing drawings: a person stands as their initial, a piece and the ground are left out; a toned one is marked
 fakeDocument.body.replaceChildren();

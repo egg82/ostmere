@@ -6,7 +6,6 @@ from pydantic import Field, field_validator
 
 from ...game.actions import OrderList
 from ...game.calendar import DAY
-from ...game.drawn import Light
 from .base import Id, SceneId, Share, Wire, Words
 from .days import Part, Queued, Rule, SeasonIs, StoreLevel, TapRule
 
@@ -178,8 +177,8 @@ class LookRequest(Wire):
     note_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)]
     other_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)]
     """Screens, places, map sheets and stores."""
-    town_lights: Annotated[list[Light], Field(max_length=len(Light))] = []
-    """What the town's picture has been on screen in. Whoever it draws on that light's side, day or night, has been met."""
+    people_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)] = []
+    """Whom the town's picture draws while it is on screen: they have been met. Only those it does draw now are kept."""
     talk_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)] = []
     """Lines of View.talk that have been on screen, and those of View.home once the player has gone on from them. Until then an
     answer's reply and the coming home come again with every view, a reload included."""

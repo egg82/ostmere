@@ -832,11 +832,11 @@ export interface components {
              */
             other_ids: components["schemas"]["Id"][];
             /**
-             * Town Lights
-             * @description What the town's picture has been on screen in. Whoever it draws on that light's side, day or night, has been met.
+             * People Ids
+             * @description Whom the town's picture draws while it is on screen: they have been met. Only those it does draw now are kept.
              * @default []
              */
-            town_lights: components["schemas"]["Light"][];
+            people_ids: components["schemas"]["Id"][];
             /**
              * Talk Ids
              * @description Lines of View.talk that have been on screen, and those of View.home once the player has gone on from them. Until then an

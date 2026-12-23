@@ -13,10 +13,10 @@ from ashfall_app.design.ids import PersonId, StretchId
 from ashfall_app.economy.plan import NIGHTFALL
 from ashfall_app.game.api import look, view
 from ashfall_app.game.calendar import next_dawn
-from ashfall_app.game.drawn import Light, Picture, Side
-from ashfall_app.game.page import Look
+from ashfall_app.game.drawn import Light, Picture
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import View
+from ashfall_app.game.show.seen import people_drawn
 from ashfall_app.game.work import Named
 from tests.game.shown.leaks import leaks, may
 from tests.game.shown.test_view_small import begun, book
@@ -88,17 +88,28 @@ def test_whoever_sleeps_in_town_is_drawn_and_named_at_night_alone():
     assert leaks(by_day, day, made) == leaks(by_night, night, made) == []
 
 
-@pytest.mark.parametrize(("sides", "met"), [((), False), ((Side.DAY,), False), ((Side.NIGHT,), True), ((Side.DAY, Side.NIGHT), True)])
-def test_a_figure_of_the_night_is_a_leak_by_day_until_that_side_was_shown(sides: tuple[Side, ...], met: bool):
+def told(save: Save, made: Catalogue, *people: str) -> Save:
+    """The page says these are drawn in the town's picture that it has on screen."""
+    sent = seen(LookRequest(card_ids=[], question_ids=[], page_ids=[], note_ids=[], other_ids=[], people_ids=[*people]), made)
+    return look(save, replace(sent.look, people=people_drawn(save, made, sent.people)), frozenset())
+
+
+def test_a_newcomer_of_the_night_is_a_leak_by_day_until_they_were_drawn():
+    before, made = street(), sleeper()
+    night = told(at_hour(here(), NIGHTFALL), before, *(f.person for f in drawn(view(at_hour(here(), NIGHTFALL), before)).figures))
+    assert night.page.looked.people == {"ann"}, "a night was shown before eve came"
+    for save, met in ((night, False), (told(night, made, "ann", "eve"), True)):
+        day = at_hour(save, 0)
+        got = view(day, made)
+        named = replace(got, names={**got.names, (Named.PERSON, "eve"): "Eve"})
+        assert ("eve" in may(day, made).people) is met
+        assert ("name person eve" in leaks(named, day, made)) is not met
+
+
+@pytest.mark.parametrize("unread", [False, True])
+def test_only_whom_the_picture_draws_now_is_kept_of_what_the_page_tells(unread: bool):
     made = sleeper()
-    save = look(at_hour(here(), 0), Look(town=frozenset(s.value for s in sides)), frozenset())
-    got = view(save, made)
-    named = replace(got, names={**got.names, (Named.PERSON, "eve"): "Eve"})
-    assert ("eve" in may(save, made).people) is met
-    assert ("name person eve" in leaks(named, save, made)) is not met
-
-
-@pytest.mark.parametrize(("light", "side"), [(Light.DARK, "night"), (Light.NIGHT, "night"), (Light.DUSK, "night"), (Light.MORNING, "day"), (Light.DAY, "day")])
-def test_the_page_says_the_light_it_showed_the_town_in_and_the_save_keeps_the_side(light: Light, side: str):
-    sent = LookRequest(card_ids=[], question_ids=[], page_ids=[], note_ids=[], other_ids=[], town_lights=[light])
-    assert seen(sent, street()).look.town == {side}
+    save = at_hour(here(unread=True), 0)
+    save = save if unread else replace(save, story=replace(save.story, unshown=()))
+    save = told(save, made, "ann", "bob", "eve", "nobody")
+    assert save.page.looked.people == ({"ann"} if unread else {"ann", "bob"})

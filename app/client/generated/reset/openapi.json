@@ -2442,14 +2442,14 @@
             "title": "Other Ids",
             "type": "array"
           },
-          "town_lights": {
+          "people_ids": {
             "default": [],
-            "description": "What the town's picture has been on screen in. Whoever it draws on that light's side, day or night, has been met.",
+            "description": "Whom the town's picture draws while it is on screen: they have been met. Only those it does draw now are kept.",
             "items": {
-              "$ref": "#/components/schemas/Light"
+              "$ref": "#/components/schemas/Id"
             },
-            "maxItems": 5,
-            "title": "Town Lights",
+            "maxItems": 200,
+            "title": "People Ids",
             "type": "array"
           },
           "talk_ids": {

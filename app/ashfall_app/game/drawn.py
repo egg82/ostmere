@@ -6,13 +6,6 @@ from enum import Enum
 from ..design.ids import CrewId, PersonId, PlaceId
 
 
-class Side(Enum):
-    """The two that a person's record has (SC59)."""
-
-    DAY = "day"
-    NIGHT = "night"
-
-
 class Light(Enum):
     DARK = "dark"
     """The dark that the player first wakes in, whatever the hour."""
@@ -20,11 +13,6 @@ class Light(Enum):
     MORNING = "morning"
     DAY = "day"
     DUSK = "dusk"
-
-    @property
-    def side(self) -> Side:
-        """Whose places people stand in by it."""
-        return Side.DAY if self in (Light.MORNING, Light.DAY) else Side.NIGHT
 
 
 class Layer(Enum):

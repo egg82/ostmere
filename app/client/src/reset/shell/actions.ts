@@ -46,7 +46,7 @@ export class Actions {
 
   /** What the player has opened or dismissed, so that its mark clears. */
   look(ids: Partial<Wire["LookRequest"]>): Promise<void> {
-    return this.server.look({ card_ids: [], question_ids: [], page_ids: [], note_ids: [], other_ids: [], town_lights: [], talk_ids: [], ...ids });
+    return this.server.look({ card_ids: [], question_ids: [], page_ids: [], note_ids: [], other_ids: [], people_ids: [], talk_ids: [], ...ids });
   }
 
   private count(): number {

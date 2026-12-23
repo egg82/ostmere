@@ -67,7 +67,7 @@ for (const gone of [none("no_account", 401), none("not_found", 404)]) {
   const server = new Served(), later = answers([{ status: 200, body: quiet }, { status: 200, body: quiet }, { status: 204 }]);
   await server.open();
   await server.open();
-  await server.look({ card_ids: [], question_ids: [], page_ids: [], note_ids: [], other_ids: [], town_lights: [], talk_ids: ["l1"] });
+  await server.look({ card_ids: [], question_ids: [], page_ids: [], note_ids: [], other_ids: [], people_ids: [], talk_ids: ["l1"] });
   assert.deepEqual(later.slice(0, 2).map((s) => s.body), [{ arriving: true }, { arriving: false }]);
 }
 

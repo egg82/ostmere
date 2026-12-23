@@ -13,7 +13,6 @@ from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, OfferId, Stor
 from ashfall_app.game.actions import Action, GiveAnswer, SceneShown, Send
 from ashfall_app.game.api import look
 from ashfall_app.game.counts import Claim, claim, counted
-from ashfall_app.game.drawn import Side
 from ashfall_app.game.page import CardLook, LastVisit, Look, looked, told
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.story.fixed import fix
@@ -149,7 +148,7 @@ LOOKS: list[Callable[[], Look]] = [
     lambda: Look(screens=frozenset({"book"})), lambda: Look(places=frozenset({PlaceId("post")})),
     lambda: Look(sheets=frozenset({"flats"})), lambda: Look(stores=frozenset({StoreId("wood")})),
     lambda: Look(questions=frozenset({OfferId("o_1")})), lambda: Look(read=frozenset({"day_0_1"})),
-    lambda: Look(cards={CARD: price(2)}), lambda: Look(town=frozenset({Side.NIGHT.value})),
+    lambda: Look(cards={CARD: price(2)}), lambda: Look(people=frozenset({PersonId("ann")})),
 ]
 
 

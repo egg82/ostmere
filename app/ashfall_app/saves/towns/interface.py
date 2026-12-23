@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from ...design.catalogue import Catalogue
+from ...design.ids import PersonId
 from ...engine.core.ids import CardId, LineKey
 from ...game.actions import Action, Refusal
 from ...game.page import Look
@@ -61,13 +62,15 @@ class Tried:
 
 @dataclass(frozen=True)
 class Seen:
-    """What the page says the player has seen. The service says how each card stood, and which of the pages the Book has."""
+    """What the page says the player has seen. The service says how each card stood, which of the pages the Book has,
+    and which of the people the town's picture draws."""
 
     look: Look
     cards: tuple[CardId, ...] = ()
     dismissed: frozenset[LineKey] = frozenset()
     shown: frozenset[LineKey] = frozenset()
     pages: tuple[str, ...] = ()
+    people: frozenset[PersonId] = frozenset()
 
 
 class Towns(Protocol):

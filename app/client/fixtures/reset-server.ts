@@ -15,8 +15,8 @@ export interface FixtureServer extends Server {
   readonly books: string[];
   /** Every card, screen, place, store and page of the Book reported as looked at, and every note dismissed. */
   readonly looked: string[];
-  /** Every light the town's picture was reported on screen in. */
-  readonly lights: string[];
+  /** Everybody the town's picture was reported to draw. */
+  readonly met: string[];
 }
 
 /** Opens `payloads[0]`. Each scene reported, and each answer given, moves to the next of them, and after the last to `quiet`. A party
@@ -25,7 +25,7 @@ export interface FixtureServer extends Server {
  * is what is answered to one, over `quiet`. The Book's words are those of `payloads` with the view's revision, or an empty Book. */
 export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): FixtureServer {
   const asked: FixtureServer["asked"] = [];
-  const looked: string[] = [], lights: string[] = [], books: string[] = [];
+  const looked: string[] = [], met: string[] = [], books: string[] = [];
   const first = payloads[0] ?? quiet;
   const waiting = payloads.slice(1).filter((p) => p.kind !== "preview" && p.kind !== "book");
   let now: Reply = first.kind === "view" || first.kind === "catching_up" ? first : quiet;
@@ -36,7 +36,7 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
   const refused = first.kind === "refused" ? first : null;
   const counted = (reply: Reply): Reply => (reply.kind === "view" ? { ...reply, view: { ...reply.view, actions } } : reply);
   return {
-    asked, looked, lights, books,
+    asked, looked, met, books,
     open: () => {
       const got = counted(now);
       const wait = caughtUp ? CATCHING_UP_MS : 0;
@@ -76,7 +76,7 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
       const got = payloads.find((p) => p.kind === "book" && p.revision === revision);
       return Promise.resolve(got?.kind === "book" ? got : { kind: "book", revision, chapters: [] });
     },
-    look: (request) => { looked.push(...request.card_ids, ...request.other_ids, ...request.note_ids, ...request.page_ids); lights.push(...request.town_lights); return Promise.resolve(); },
+    look: (request) => { looked.push(...request.card_ids, ...request.other_ids, ...request.note_ids, ...request.page_ids); met.push(...request.people_ids); return Promise.resolve(); },
   };
 }
 

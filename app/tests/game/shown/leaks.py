@@ -18,7 +18,6 @@ from ashfall_app.design.records import Line, Slot
 from ashfall_app.economy.state import CardShare
 from ashfall_app.economy.loop import Loop
 from ashfall_app.engine.core.ids import CardId, LineKey, OfferId, StoreId
-from ashfall_app.game.drawn import Light
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import View
@@ -82,12 +81,11 @@ def may(save: Save, catalogue: Catalogue) -> May:
 
 
 def _met(save: Save, catalogue: Catalogue, facts: Facts) -> set[str]:
-    """Whoever the town's picture draws now, or draws on a side that has been on screen (ruling 521)."""
-    now = town_light(catalogue, facts, save.calendar, save.economy.time)
-    lights = [now, *(light for light in (Light.DAY, Light.NIGHT) if light.side.value in save.page.looked.town)]
+    """Whoever the town's picture draws now, or has been on screen drawing (ruling 521)."""
+    light = town_light(catalogue, facts, save.calendar, save.economy.time)
     at = now_of(catalogue, save.story, Loop(save.economy, catalogue, facts).now())
-    drawn = [picture(catalogue, facts, PlaceId("town"), light, at) for light in lights]
-    return {str(f.person) for p in drawn if p for f in p.figures}
+    drawn = picture(catalogue, facts, PlaceId("town"), light, at)
+    return {*save.page.looked.people, *(f.person for f in (drawn.figures if drawn else ()))}
 
 
 def _told(save: Save, held: bool) -> list[Said]:
