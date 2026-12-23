@@ -1,0 +1,49 @@
+[written_sheet]
+sheet = "1"
+
+[torn_writing]
+scrap = "1 | trim | clear 7 0 4 2 | clear 8 2 3 2 | clear 9 4 2 1 | swap light thatch"
+
+[paper_tray]
+_crate = "1"
+tray = ["_crate | sub 0 0 16 5", "2 | trim | size 12 7 | at 2 1", "_crate | sub 0 9 16 7 | at 0 5"]
+
+[key_on_nail]
+key = { k = "blackiron0", a = "iron1", b = "iron3", n = "rust", rows = "..nn.. ..nk.. .kaak. kabbak kb..ak kab.ak .kaak. ..bk.. ..bk.. ..bk.. ..bak. ..bk.. ..baak ..bk.." }
+
+[small_finds]
+_table = "1 | sub 16 0 16 20 | trim | ramp wood"
+table = ["_table | size 42 18", "2 | trim | size 8 9 | at 3 1", "3 | trim | size 11 11 | ramp blackiron | at 14 1", "ring 5 5 brass3 | at 31 4", "rect 1 1 brass4 | at 32 4"]
+
+[office_furniture]
+desk = "1 | sub 0 1 48 54"
+stool = ["2 | sub 0 0 16 16", "rect 2 4 wood1 | at 3 16", "rect 2 3 wood1 | at 11 16"]
+_window = ["rect 26 20 wood0", "rect 22 16 ink | at 2 2", "rect 1 16 wood1 | at 12 2", "rect 22 1 wood1 | at 2 9"]
+window_nailed = ["_window", "rect 30 4 wood2 | slope 6 | at -2 3", "rect 30 1 wood3 | slope 6 | at -2 3", "rect 30 4 wood2 | slope -4 | at -2 9", "rect 30 1 wood3 | slope -4 | at -2 9", "rect 1 1 iron3 | each 0,5 25,10 1,15 24,11"]
+_run = "1 | sub 0 1 48 16"
+counter = ["rect 3 33 wood0 | each 40,-26 63,-26", "_window | at 40 -26", "_run | sub 0 0 24 16", "_run | sub 8 0 32 16 | row 2 32 | at 24 0", "_run | sub 24 0 24 16 | at 88 0", "rect 108 14 wood1 | at 2 16", "rect 1 14 wood0 | row 9 13 | at 2 16", "rect 108 1 wood0 | at 2 29"]
+
+[paper_nests]
+_wasp = { a = "brass3", b = "ink", w = "frost", rows = "ww. bab" }
+wasps = ["cart_size", "_wasp | each -6,14 62,8 60,34 -3,38 24,-5"]
+over_doorway = ["2 | row 5 15 | at 0 0", "1 | at 25 -4", "cart_size | size 40 32 | at 17 -22"]
+cut = ["_small | sub 0 0 18 24", "rect 1 20 white3 | at 18 2", "rect 1 20 linen2 | at 19 2", "rect 1 1 hide1 | grid 1 5 1 4 | at 18 4"]
+
+[sewn_book]
+book = ["1 | sub 0 0 16 9", "1 | sub 0 11 16 5 | at 0 9", "rect 2 1 outline | each 4,5 4,8"]
+
+[drying_papers]
+_top = "1 | sub 17 2 14 15 | ramp wood"
+_table = ["_top | sub 0 0 5 15", "_top | sub 5 0 4 15 | row 10 4 | at 5 0", "_top | sub 9 0 5 15 | at 45 0"]
+_sheet = "2 | sub 3 2 8 9 | swap red+brown tallow"
+_other = "2 | sub 3 2 8 9 | swap red+brown tallow | mul 0.93 0.9 0.82"
+drying = ["rect 2 5 wooddark | each 2,14 46,14", "_table", "_sheet | each 3,1 23,2", "_other | each 13,0 34,1"]
+
+[office_cupboards]
+_row = "1 | halve"
+rows = ["_row", "_row | mul 0.92 0.92 0.94 | at 0 36"]
+_burned = "_row | ramp char"
+burned = ["_burned | sub 0 0 32 31", "_burned | sub 32 8 34 23 | at 32 8", "_burned | sub 66 0 30 31 | clear 8 0 9 14 | clear 4 0 14 6 | at 66 0", "_burned | sub 96 14 30 17 | clear 0 0 6 4 | clear 20 0 10 7 | at 96 14", "rect 2 1 ember1 | each 14,29 72,28 110,30"]
+
+[oilcloth_parcel]
+parcel = ["1 | ramp blackiron", "1 | drop red+brown+purple+dark+blue | ramp cord"]

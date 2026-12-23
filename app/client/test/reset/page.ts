@@ -6,7 +6,7 @@ import { Held } from "../../src/reset/shell/held";
 import { Shell } from "../../src/reset/shell/shell";
 import { fixtureArt } from "../../fixtures/reset-art";
 import { fixtureServer, type FixtureServer, type Payload } from "../../fixtures/reset-server";
-import { fakeDocument, FakeEl, install } from "../fake-dom";
+import { fakeDocument, install, type FakeEl } from "../fake-dom";
 
 export const payload = <T extends Payload>(name: string): T => JSON.parse(readFileSync(`fixtures/reset/${name}.json`, "utf8")) as T;
 export const wait = (ms = 0): Promise<void> => new Promise((done) => { setTimeout(done, ms); });
@@ -22,13 +22,15 @@ export interface Page {
 /** The page once its first line is up. `change` may break the server first. */
 export async function page(names: string[], change: (server: FixtureServer) => void = () => undefined): Promise<Page> {
   install();
-  const root = new FakeEl("div");
-  fakeDocument.body.replaceChildren(root);
+  fakeDocument.body.replaceChildren();
+  const made = document.createElement("div");
+  document.body.append(made);
+  const root = fakeDocument.body.children[0]!;
   const server = fixtureServer(names.map((n) => payload(n)), payload<Wire["Shown"]>("quiet"));
   change(server);
   const held = new Held();
   const actions = new Actions(server, held);
-  new Shell(root as unknown as HTMLElement, held, actions, fixtureArt);
+  new Shell(made, held, actions, fixtureArt);
   await actions.open();
   await wait(80);
   const one = (selector: string): FakeEl => {

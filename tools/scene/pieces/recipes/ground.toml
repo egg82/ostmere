@@ -125,3 +125,69 @@ _turf = "1 | ramp earth"
 stack = "_turf | sub 19 3 31 21"
 tall_stack = "_turf | sub 50 0 16 28"
 bank = "2 | sub 16 56 32 24 | row 2 32 | ramp earth"
+
+[greens]
+row = "1 | sub 0 0 77 16"
+_tuft = "1 | sub 20 0 28 16 | trim"
+_water = ["warm_stream._far | row 2 32", "rect 64 10 water | at 0 7", "rect 64 1 mud | at 0 7", "rect 12 1 frost | fade 0.5 | each 8,12 40,14"]
+cress = ["_water", "_tuft | row 3 17 | at 3 -3", "_tuft | flip | row 3 17 | at 7 1"]
+sprouts = ["seed_cloth.cloth", "1 | sub 0 0 9 12 | trim | each 5,3 14,5"]
+
+[frost_things]
+_bucket = "2 | sub 0 0 18 17"
+_lizard = { rows = "...hhhhhh... ..hkkyykkh.. .hykkkkkkyh. .hwwkkkkwwh. .hwikkkkiwh. .hkkkkkkkkh. .hkyyyyyykh. hykh....hkyh hkkh....hkkh", h = "blackiron3", k = "blackiron0", y = "brass4", w = "white", i = "black" }
+bucket = ["_bucket", "_lizard | at 2 -5", "rect 1 1 frost | each 4,8 14,12 5,14 11,14"]
+jug = "3 | sub 0 0 16 13 | trim | ramp ice | rim frost 3"
+ring = ["ring 40 18 frost | speck ice2 0.3", "ring 36 15 frost | fade 0.5 | at 2 2"]
+
+[frosted_post]
+post = ["1 | trim", "rect 4 1 frost", "rect 1 1 frost | each 0,1 3,1 0,2 3,3 1,5"]
+
+[causeways]
+_planks = "1 | sub 6 4 54 40"
+timber = "_planks | row 3 46"
+_paving = ["2 | row 3 32 | at 0 0", "rect 96 5 stone1 | at 0 16", "rect 96 1 stone0 | at 0 20", "rect 1 5 stone0 | row 6 16 | at 7 16"]
+stone = "_paving"
+two_heights = ["_paving | sub 0 0 48 21 | at 48 0", "rect 48 6 stone1 | at 48 21", "rect 48 1 stone0 | at 48 26", "_paving | sub 0 0 48 21 | at 0 6"]
+_bundle = "3 | sub 0 1 14 14"
+brush = ["_bundle | row 7 13", "rect 92 1 cord2 | at 0 8", "rect 92 1 cord0 | at 0 9"]
+
+[pulled_stakes]
+_mud = "2 | sub 0 5 48 19"
+_stake = "1 | sub 14 0 6 16 | trim | turn"
+stakes = ["_mud", "_stake | each 3,2 20,8 32,3 9,13"]
+prints = "_mud"
+
+[worn_posts]
+_post = "1 | sub 24 0 7 16 | trim"
+_worn = ["_post | size 5 18", "rect 1 14 greywood3 | at 0 2", "rect 1 12 greywood2 | at 1 3"]
+_mud = ["oval 11 5 mud0", "oval 9 3 mud2 | at 1 1"]
+posts = ["_mud | each 0,14 15,11 31,15 45,12", "_worn | each 3,-1 18,-4 34,0 48,-3", "rect 7 1 mud2 | each 2,17 17,14 33,18 47,15"]
+
+[salt_pan]
+_ring = "1 | drop green+yellow"
+pan = ["_ring", "oval 40 28 white1 | at 4 5", "oval 38 25 white3 | at 5 7", "rect 3 1 white2 | each 12,12 24,16 31,11 17,22 28,25", "_ring | sub 0 0 48 5"]
+wide = "pan | trim | size 92 38"
+
+[stone_well]
+well = "1"
+
+[stone_steps]
+flight = ["rect 24 4 stone3", "rect 24 3 stone1 | at 0 4", "rect 28 4 stone3 | at -2 7", "rect 28 3 stone1 | at -2 11", "rect 32 4 stone3 | at -4 14", "rect 32 4 stone1 | at -4 18", "rect 32 1 stone0 | at -4 21", "rect 24 1 stone0 | at 0 6", "rect 28 1 stone0 | at -2 13", "rect 1 4 stone2 | each 8,0 17,7 4,14 20,14", "rect 4 1 stone2 | each 3,2 12,9 24,16"]
+
+[iron_lid]
+lid = "1"
+
+[fountains]
+_ring = "1 | drop green+yellow"
+dry = ["oval 40 30 stone1 | at 4 4", "oval 36 25 stone0 | at 6 8", "_ring"]
+full = ["oval 40 30 stone0 | at 4 4", "oval 38 26 water | at 5 7", "rect 8 1 frost | each 12,14 27,20 16,26", "_ring"]
+_plinth = ["rect 12 6 stone1", "rect 12 1 stone3", "rect 12 1 stone0 | at 0 5"]
+_heron = "2 | trim | ramp stone"
+heron = ["full", "_plinth | at 18 18", "_heron | at 15 -7"]
+ewer = ["full", "_plinth | at 18 18", "4 | sub 0 0 16 13 | ramp stone | at 16 6"]
+_boy = "5 | trim | sub 0 0 14 20 | ramp stone"
+boy = ["full", "_plinth | at 18 18", "_boy | at 18 0"]
+boy_dry = ["dry", "_plinth | at 18 18", "_boy | at 18 0"]
+heron_halves = ["dry", "_plinth | at 18 18", "_heron | sub 0 13 19 13 | at 15 6", "_heron | sub 0 0 19 13 | turn | at 44 28"]
+heron_side = "_heron | turn"

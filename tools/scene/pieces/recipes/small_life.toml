@@ -1,0 +1,80 @@
+[moths]
+_wing = { o = "hide0", b = "birch1", w = "birch3", e = "birch0", B = "birch2", rows = """
+oo.....
+obbo..o
+obwbo.o
+obewbob
+.obwbbB
+..obbwB
+.obwbob
+.obbo.b
+..oo...""" }
+open = ["_wing", "_wing | flip | at 6 0"]
+rest = { o = "hide0", b = "birch1", w = "birch3", e = "birch0", rows = """
+...o.o...
+....b....
+...obo...
+..obwbo..
+.obwbwbo.
+obwebewbo
+obbwbwbbo
+.oo.b.oo.""" }
+_half = { o = "hide0", b = "birch1", w = "birch2", e = "birch3", k = "birch0", B = "greywood1", rows = """
+oooo.......o..
+obbboo......o.
+obwwbboo....ob
+obwwwwbboo..oB
+.obweewwbboobB
+.obwekewwwbbbB
+..obweewwwwbBB
+..obbwwwwwbbBB
+...oobbbbbbbBB
+...obwwwwwbboB
+..obwwewwbbo.B
+..obwwwwbbo.oB
+..obbwwbbo..oB
+...obbbbo....o
+....oooo......""" }
+large = ["_half", "_half | flip | at 13 0"]
+swarm = ["rest | each 4,14 40,2 58,22", "open | each 20,0 0,30 30,18 52,38", "rest | each 22,36 72,8"]
+
+[woodlice]
+_shell = { o = "chitin0", a = "chitin2", b = "chitin3", c = "chitin4", d = "chitin5", e = "chitin5", rows = """
+......ooooooooo.....
+....ooeddedcdcboo...
+...oeddodcobcobboo..
+..oedocdocobcoabbao.
+.odcocdocdobbobaabao
+.ocbobcobcobaobaoaao
+ocbobboabboaaoaaoaao
+oboaooaaoaaoaaoaooo.
+.oooooooooooooooo...""" }
+still = ["_shell", "line 0 6 -3 4 chitin0", "line 0 7 -3 8 chitin0"]
+walk_1 = ["still", "line 4 9 3 10 chitin0", "line 9 9 8 10 chitin0", "line 14 9 13 10 chitin0", "rect 1 1 chitin1 | each 6,9 11,9 16,9"]
+walk_2 = ["still", "line 5 9 6 10 chitin0", "line 10 9 11 10 chitin0", "line 15 9 16 10 chitin0", "rect 1 1 chitin1 | each 3,9 8,9 13,9"]
+yard = ["still | each 0,0 34,4 70,-2 14,18 52,20 88,16", "still | flip | each 4,36 40,38 74,36 22,52 60,54 94,50"]
+shells = ["_shell | each 0,0 40,12", "_shell | upend | ramp stone | at 23 3", "_shell | upend | flip | ramp stone | at 12 14"]
+_bars = "1 | clear 32 30 16 2 | trim | ramp iron"
+pen = ["2 | trim | each 0,4 58,4", "_bars | at 11 0", "2 | trim | each -4,14 62,14", "_bars | sub 0 16 48 16 | at 11 16"]
+_pane_lit = { o = "bark", a = "brass1", b = "brass2", c = "wood3", d = "brass4", rows = """
+ooooooooooooo
+oabbccdccbbao
+oabccdddccbao
+oabbccdccbbao
+oaaaabbbaaaao
+oabbccdccbbao
+oabccdddccbao
+oabbccdccbbao
+oaaaabbbaaaao
+oabbccdccbbao
+oabccdddccbao
+oabbccdccbbao
+oaaaabbbaaaao
+ooooooooooooo""" }
+_wall = ["4 | row 5 16", "3 | at 16 0"]
+panes_lit = ["_wall | at 0 14", "4 | sub 0 0 16 16 | row 5 16 | at 0 0", "_pane_lit | each 20,1 34,1 48,1"]
+panes_dark = ["_wall | at 0 14", "4 | sub 0 0 16 16 | row 5 16 | at 0 0", "_pane_lit | ramp char | each 20,1 34,1 48,1"]
+
+[sealed_book]
+shut = "1"
+open = ["2 | trim", "rect 2 2 red | at 3 3"]
