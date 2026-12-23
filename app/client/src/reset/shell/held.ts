@@ -8,6 +8,10 @@ export class Held {
   private sent: Sent | null = null;
   private readonly heard: ((sent: Sent) => void)[] = [];
 
+  get latest(): Sent | null {
+    return this.sent;
+  }
+
   get view(): Wire["View"] | null {
     return this.sent?.kind === "view" ? this.sent.view : null;
   }

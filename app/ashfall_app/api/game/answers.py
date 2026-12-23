@@ -8,7 +8,7 @@ from .around import Landing
 from .base import At, Id, Rate, Wire, Words
 from .days import DayBar, Waste
 from .picture import Picture
-from .view import View
+from .view import View, Word
 from .work import Block, Kept, Party
 
 
@@ -41,6 +41,8 @@ class CatchingUp(Wire):
     picture: Picture
     reached_at: At
     until_at: At
+    own_words: list[Word]
+    """What the page says meanwhile: there may be no view yet to have them from."""
 
 
 class PartyShown(Wire):

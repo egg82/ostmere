@@ -2,15 +2,13 @@
 import { el } from "../../ui/dom";
 import { itemsNeeded } from "../shell/amounts";
 import type { ScreenContext } from "../shell/screen";
+import { cross } from "../talk/notes";
 import { takes } from "./says";
 
 function dismissable(ctx: ScreenContext, said: HTMLElement, dismissed: () => void): HTMLElement {
   const node = el("div", "given");
   said.setAttribute("role", "status");
-  const off = el("button", "quiet-button", ctx.word("dismiss"));
-  off.type = "button";
-  off.addEventListener("click", () => { dismissed(); node.remove(); });
-  node.append(said, off);
+  node.append(said, cross(ctx, () => { dismissed(); node.remove(); }));
   return node;
 }
 

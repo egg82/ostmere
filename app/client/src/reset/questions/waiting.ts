@@ -22,7 +22,7 @@ export function waitingList(ctx: ScreenContext): Screen {
   return {
     node,
     draw: (view) => node.replaceChildren(...(view.questions.length
-      ? view.questions.map((q) => questionRow(ctx, q, view)) : [el("p", "", ctx.word("waiting_empty"))])),
+      ? view.questions.flatMap((q) => [questionRow(ctx, q, view), ...ctx.notes.beside(ctx, view, "question", q.question)]) : [el("p", "", ctx.word("waiting_empty"))])),
   };
 }
 

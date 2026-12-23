@@ -7,14 +7,13 @@ from ...engine.core.ids import AnswerId, CardId, LineKey, OfferId
 from ..conditions import ALWAYS, Case, Cases, Value
 from ..effects import Effect
 from ..ids import BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
-from ..records import (Answer, Beat, Blank, Clear, Left, Line, OnStage, OnVisit, Question, Slot, StateDef, StateKind, Tap)
+from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Line, OnStage, OnVisit, Question, Slot, StateDef, StateKind,
+                       Tap)
 from ..sets import read_sets
 from ..targets import exact
 from .source import Json, Source, both
 
 TALK = (Slot.CHATTER, Slot.NAG, Slot.JOURNAL, Slot.SCREEN)
-WAITING = 3
-"""The `seq` of the coming-home scene that says what is waiting: all of it that plays under a hush (EN12)."""
 
 
 def people(record: Json, key: str) -> tuple[PersonId, ...]:
@@ -90,7 +89,7 @@ class Lines:
         when, hush = self.src.when(r["when"]), ALWAYS
         if slot is not None:
             when = self.src.opened(at, when, *(self.src.quiet.get(at, ()) if slot in TALK else ()))
-            if slot in TALK or slot is Slot.RETURN and r["seq"] != WAITING:
+            if slot in TALK or slot is Slot.RETURN and r["seq"] != HOME_SEQ[HomePart.WAITING]:  # what is waiting is all of the coming home that plays under a hush (EN12)
                 hush = both(*self.src.silence)
         return Line(LineKey(r["id"]), StretchId(at), slot or r["in"], exact(r["seq"]), r["who"], when, r["text"],
                     {k: self.blank(at, f) for k, f in r.get("fills", {}).items()}, read_sets(r.get("sets", {})),
