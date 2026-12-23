@@ -1,7 +1,7 @@
 """What a visit's page is given to draw, worked out from a save by `game.api.view`. Amounts are engine units and times are
 seconds since the save began, unless a field says otherwise."""
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from ..design.conditions import Value
 from ..design.effects import Target
@@ -87,19 +87,21 @@ class Party:
 
     people: tuple[PersonId, ...]
     odds: Odds | None
-    """None for a card with no outcomes."""
+    """None for a card with no outcomes, and for every card until item E6 has odds."""
     others: tuple[tuple[PersonId, Refusal | Odds | None], ...]
     """Everybody else who could go: why they can't, or the odds with them along."""
     refusal: Refusal | None
     """Why this party can't be sent as it is."""
-    out: int
-    """Seconds from leaving to back, the cold's extra day in it."""
+    out: int | None
+    """Seconds from leaving to back. None: it is worked by the hour. The cold's extra day is item S's, with `cold` and `coats`."""
     cold: tuple[PersonId, ...]
     """Walkers the night is too much for. Any at all makes the walk a day longer."""
     coats: tuple[PersonId, ...]
     """Who gets the coats there are."""
     food: int
     fuel: tuple[tuple[StoreId, int], ...]
+    names: Mapping[tuple[Named, str], str] = field(default_factory=dict[tuple[Named, str], str])
+    """The written name of every id in it that has one, for a party asked about by itself."""
 
 
 @dataclass(frozen=True)

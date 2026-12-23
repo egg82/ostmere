@@ -20,7 +20,6 @@ ROOTS: tuple[tuple[str, object], ...] = (
 
 
 def _paths() -> dict[str, object]:
-    """Party and preview have none yet: their entry points aren't there."""
     app = FastAPI(separate_input_output_schemas=False)
     app.include_router(town_routes("/api"))
     return app.openapi()["paths"]

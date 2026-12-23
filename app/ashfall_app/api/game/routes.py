@@ -14,15 +14,18 @@ from ...game.actions import Refusal, Why
 from ...game.save import Save
 from ...game.screen import View
 from ...game.work import Named
-from ...saves.towns.interface import ActionsLimited, Behind, NoTown, Now, Refused, TownUnavailable
+from ...saves.towns.interface import ActionsLimited, Behind, NoTown, Now, Refused, Tried, TownUnavailable
+from ...engine.core.ids import CardId
+from ...design.ids import PersonId
 from ...saves.towns.phases import phase
 from ..errors import not_found, rate_limited, unavailable
 from ..player import session
 from . import answers, asked, work
 from .convert import wire_view
+from .convert_ahead import preview, party_shown
 from .convert_work import block
 from .names import Names
-from .requests import ActRequest, BeginRequest, LookRequest, OpenRequest
+from .requests import ActRequest, BeginRequest, LookRequest, OpenRequest, PartyRequest, PreviewRequest
 
 type _Errors = dict[int | str, dict[str, object]]
 _BEGIN: _Errors = {
@@ -90,6 +93,31 @@ def add_town_routes(router: APIRouter) -> None:
         with _answered():
             towns.look(account, asked.seen(sent, towns.catalogue()))
 
+    @router.post("/town/party", response_model=answers.PartyReply, operation_id="ask_party", responses=_ERRORS)
+    def ask_party(request: Request, sent: PartyRequest) -> answers.PartyReply:
+        """What the card would say of this party. Nothing is sent, stored or counted."""
+        account, towns = session.account(request), services.of(request).towns
+        with _answered():
+            catalogue, got = towns.catalogue(), towns.read(account, sent.after)
+            if not isinstance(got, Now):
+                return _not_now(got, catalogue, account)
+            with phase("party", account, people=len(sent.person_ids)):
+                found = api.party(got.save, catalogue, CardId(sent.card), tuple(PersonId(p) for p in sent.person_ids))
+            if isinstance(found, Refusal):
+                return _not_now(Refused(found, got.save), catalogue, account)
+            return party_shown(sent.card, found)
+
+    @router.post("/town/preview", response_model=answers.PreviewReply, operation_id="preview_town", responses=_ERRORS)
+    def preview_town(request: Request, sent: PreviewRequest) -> answers.PreviewReply:
+        """What the actions would do, on a copy. Nothing is stored or counted."""
+        account, towns = session.account(request), services.of(request).towns
+        with _answered():
+            catalogue = towns.catalogue()
+            got = towns.attempt(account, tuple(asked.action(a, catalogue) for a in sent.trying), sent.after)
+            if not isinstance(got, Tried):
+                return _not_now(got, catalogue, account)
+            return preview(_view(got.save, catalogue, account), got.forecast)
+
 
 def _view(save: Save, catalogue: Catalogue, account: int, refusal: Refusal | None = None) -> View:
     with phase("view", account, actions=save.actions):
@@ -97,9 +125,13 @@ def _view(save: Save, catalogue: Catalogue, account: int, refusal: Refusal | Non
 
 
 def _reply(got: Now | Behind | Refused, catalogue: Catalogue, account: int) -> answers.Reply:
+    if isinstance(got, Now):
+        return answers.Shown(kind="view", view=wire_view(_view(got.save, catalogue, account)))
+    return _not_now(got, catalogue, account)
+
+
+def _not_now(got: Behind | Refused, catalogue: Catalogue, account: int) -> answers.CatchingUp | answers.Refused:
     match got:
-        case Now(save):
-            return answers.Shown(kind="view", view=wire_view(_view(save, catalogue, account)))
         case Behind(was, reached_at, until_at):
             v = wire_view(_view(was, catalogue, account))
             return answers.CatchingUp(kind="catching_up", town=v.town, picture=v.picture, reached_at=reached_at, until_at=until_at,

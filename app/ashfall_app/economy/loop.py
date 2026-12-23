@@ -150,13 +150,15 @@ class Loop:
         self.settled = [(asked, found), *self.settled[:KEPT - 1]]
         return found
 
-    def run(self, to: int, watched: frozenset[StateId] | None = None) -> Finished | None:
+    def run(self, to: int, watched: frozenset[StateId] | None = None, seen: Callable[[Instant], None] | None = None) -> Finished | None:
         """`watched` has the counts that the story settles by. With it given, the loop stops as one of them changes and as a party leaves,
-        for the story to look. Without, nobody is listening."""
+        for the story to look. Without, nobody is listening. `seen` is shown every instant on the way."""
         self.now()
         before = {state: self.live.counts[state] for state in (watched or frozenset()) & self.live.counts.keys()}
         while True:
             at = self.now()
+            if seen is not None:
+                seen(at)
             self.turned = any(self.live.counts[state] != value for state, value in before.items())
             if self.turned:
                 return None

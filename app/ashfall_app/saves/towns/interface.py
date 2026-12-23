@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from ...design.catalogue import Catalogue
+from ...economy.steps import Forecast
 from ...engine.core.ids import CardId, LineKey
 from ...game.actions import Action, Refusal
 from ...game.page import Look
@@ -51,6 +52,14 @@ class Refused:
 
 
 @dataclass(frozen=True)
+class Tried:
+    """A copy with the actions in it, and what comes of it. None of it was stored."""
+
+    save: Save
+    forecast: Forecast
+
+
+@dataclass(frozen=True)
 class Seen:
     """What the page says the player has seen. The service says how each card stood."""
 
@@ -73,6 +82,14 @@ class Towns(Protocol):
 
     def look(self, account_id: int, seen: Seen) -> None: ...
 
+    def read(self, account_id: int, after: int) -> Now | Behind | Refused:
+        """The save as it would be now, for a question about it. It stores nothing, not even what a `Behind` reached: `open` does that."""
+        ...
+
+    def attempt(self, account_id: int, trying: tuple[Action, ...], after: int) -> Tried | Behind | Refused:
+        """As `read`, with the actions done on a copy and looked ahead from."""
+        ...
+
 
 class NullTowns:
     def catalogue(self) -> Catalogue:
@@ -88,4 +105,10 @@ class NullTowns:
         raise TownUnavailable("the new game isn't here")
 
     def look(self, account_id: int, seen: Seen) -> None:
+        raise TownUnavailable("the new game isn't here")
+
+    def read(self, account_id: int, after: int) -> Now | Behind | Refused:
+        raise TownUnavailable("the new game isn't here")
+
+    def attempt(self, account_id: int, trying: tuple[Action, ...], after: int) -> Tried | Behind | Refused:
         raise TownUnavailable("the new game isn't here")

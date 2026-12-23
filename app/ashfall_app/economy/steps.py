@@ -19,7 +19,7 @@ from .changes import held as held_in
 from .changes import in_piles, move, pay, show, tell_raids
 from .changes import price as price_of
 from .hands.bar import DayBar, bar_of
-from .loop import Loop
+from .loop import Instant, Loop
 from .night import Dawned, passed
 from .orders import Order, ordered
 from .plan import NIGHTFALL
@@ -106,15 +106,17 @@ def begin(catalogue: Catalogue, first_dawn: int) -> Economy:
                    frozenset(), {}, {}, first_dawn - NIGHTFALL)
 
 
-def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int, watched: frozenset[StateId] | None = None) -> Step:
+def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int, watched: frozenset[StateId] | None = None,
+        seen: Callable[[Instant], None] | None = None) -> Step:
     """Event by event up to `to`, or to the first stage that finishes, setting that falls, card that starts afresh, party that leaves
     or `watched` count that changes (`Step.stopped`).
     Between events every rate is constant, so splitting a span anywhere gives the same economy. `to` is never past the next dawn. A store that empties and refills in a repeating
-    pattern is solved as a cycle, not stepped (EN79). `seed` is the save's, for the roll of a card that finishes."""
+    pattern is solved as a cycle, not stepped (EN79). `seed` is the save's, for the roll of a card that finishes.
+    `seen` is shown every instant at which a rate or a count could change, and changes nothing."""
     loop = Loop(economy, catalogue, facts)
     loop.now()
     before = dict(loop.live.counts)
-    finished = loop.run(to, watched)
+    finished = loop.run(to, watched, seen)
     stopped = finished is not None or loop.turned or bool(loop.sets or loop.afresh)
     return replace(_step(loop, before, facts, finished, (*loop.afresh, *loop.left)), sets=loop.sets, stopped=stopped)
 
@@ -237,15 +239,23 @@ class Landing:
     card: CardId
     at: int | None
     short_of: StoreId | None
+    """The store that its next stage waits for longest. None: it waits for none."""
 
 
 @dataclass(frozen=True)
 class Forecast:
     until: int
+    """How far it looked, which can be short of what was asked. What isn't in it doesn't happen before this."""
     landings: tuple[Landing, ...]
+    """For every job on screen that isn't finished."""
+    rates: Mapping[StoreId, Fraction]
+    """Items an hour as it begins. One that nothing moves isn't in it."""
     fills: Mapping[StoreId, int]
+    """When a store that has room is first full."""
     empties: Mapping[StoreId, int]
+    """When a store that holds something is first out."""
     levels: Mapping[SkillId, tuple[int, ...]]
+    """Empty until item E3 has skills grow."""
 
 
 type Stop = Callable[[], bool]

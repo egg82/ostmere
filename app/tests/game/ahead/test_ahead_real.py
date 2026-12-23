@@ -1,0 +1,34 @@
+"""Both, on the compiled sheets."""
+from ashfall_app.design.cards import ByParty
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.economy.steps import Forecast
+from ashfall_app.game.api import advance, forecast, new_save, party, visit
+from ashfall_app.game.screen import Party
+from ashfall_app.game.show.desk import desk
+from ashfall_app.game.known import Seam
+from tests.economy.small import DAY, HOUR
+from tests.game.late_save import Ids, late_save
+from tests.story.conftest import made
+
+__all__ = ["made"]
+
+
+def test_what_it_says_of_a_new_game_is_what_then_happens(made: Catalogue) -> None:
+    save = visit(new_save(made, 7, 20 * HOUR), made, 0, True).save
+    got = forecast(save, made, DAY)
+    assert isinstance(got, Forecast) and got.until == DAY and got.landings and got.fills
+    then = advance(save, made, DAY)
+    first = {f.card: f.at for f in reversed(then.finished)}
+    assert {x.card: x.at for x in got.landings} == {x.card: first.get(x.card) for x in got.landings}
+    for store, at in got.fills.items():
+        before, there, later = (advance(save, made, t).save.economy.stores[store].start_value for t in (at - 1, at, at + 1))
+        assert before < there and later <= there
+
+
+def test_every_party_card_on_the_late_saves_screen_can_be_asked_about(made: Catalogue) -> None:
+    save = late_save(Ids.of(made))
+    asked = [c for c in desk(save, made, Seam()).cards if isinstance(c.doer, ByParty) and not c.at_share][:6]
+    assert asked
+    for card in asked:
+        got = party(save, made, card.id, ())
+        assert isinstance(got, Party) and {p for p, _ in got.others} | set(got.people) >= set(card.doer.come if isinstance(card.doer, ByParty) else ())
