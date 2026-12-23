@@ -50,7 +50,7 @@ def picked(town: Town, card: Card, people: tuple[PersonId, ...]) -> Picked | Ref
     elif was.trip and card.stages is not None:
         refusal = Refusal(Why.GONE)
     else:
-        refusal = _cant_go(town, card, now) or (None if was.trip else _cant_start(there, card, takes))
+        refusal = _cant_go(now) or (None if was.trip else _cant_start(there, card, takes))
     return Picked(there, now, trip, takes, refusal)
 
 
@@ -67,22 +67,14 @@ def comes_off(town: Town, card: Card) -> bool:
     return bool(state.next_party) and not (state.trip and card.stages is not None)
 
 
-def unmet(town: Town, person: PersonId) -> bool:
-    """Nothing in the save says who has been met, so somebody who isn't in town is met only once they have been on a job."""
-    return all(person not in (*s.next_party, *(s.trip.people if s.trip else ()), *(s.last_trip.people if s.last_trip else ()))
-               for s in town.economy.cards.values())
-
-
 def keeps(c: parties.Cant) -> CardId | StateId:
     """The job, or the page's own word for why."""
     return c.card or StateId(WHY[c.why].value)
 
 
-def _cant_go(town: Town, card: Card, now: parties.Party) -> Refusal | None:
-    """The whole party waits for whoever can't go (ruling 393), so that comes first. Somebody the player hasn't met isn't named (426)."""
+def _cant_go(now: parties.Party) -> Refusal | None:
+    """The whole party waits for whoever can't go (ruling 393), so that comes first."""
     if now.missing:
-        if any(c.why is parties.Why.GONE and unmet(town, c.person) for c in now.missing):
-            return Refusal(Why.PARTY_SIZE)
         return Refusal(WHY[now.missing[0].why], people=tuple((c.person, keeps(c)) for c in now.missing))
     return None if now.goes else Refusal(Why.PARTY_SIZE)
 

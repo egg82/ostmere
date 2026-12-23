@@ -15,7 +15,6 @@ from ..page import CardLook
 from ..save import Save
 from .book import book
 from .desk import desk
-from .places import town_picture
 
 
 def card_looks(save: Save, catalogue: Catalogue, cards: tuple[CardId, ...]) -> Mapping[CardId, CardLook]:
@@ -38,7 +37,7 @@ def people_drawn(save: Save, catalogue: Catalogue, people: frozenset[PersonId]) 
     """Those of `people` that the town's picture draws. Any other id is left out: it would be met without having been seen."""
     if not people:
         return frozenset()
-    there = town_picture(desk(save, catalogue, Seam()))
+    there = desk(save, catalogue, Seam()).town_picture
     return people & {f.person for f in there.figures} if there else frozenset()
 
 

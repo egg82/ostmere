@@ -32,6 +32,8 @@ from .going import kept
 from .joint import facts_of, settled
 from .known import Seam
 from .save import Save
+from .show.desk import desk
+from .show.party import unnamed
 from .show.picked import comes_off, lacks, picked
 from .work import Queueing, queues_as
 
@@ -52,7 +54,9 @@ def do(save: Save, catalogue: Catalogue, action: Action, seam: Seam) -> Given | 
             return _setting(save, catalogue, action, seam)
         case _:
             asked = change(save, catalogue, seam.town(save.economy, catalogue, facts_of(save, catalogue, seam)), action, seam)
-            return asked if isinstance(asked, Refusal) else _applied(save, catalogue, asked, seam)
+            if isinstance(asked, Refusal):
+                return unnamed(asked, desk(save, catalogue, seam).met) if asked.people else asked
+            return _applied(save, catalogue, asked, seam)
 
 
 def _applied(save: Save, catalogue: Catalogue, change: Change, seam: Seam) -> Given:

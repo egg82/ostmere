@@ -11,7 +11,6 @@ from ...design.ids import EffectId, StateId
 from ...design.parts.levels import Level
 from ...design.records import Slot
 from ...design.saying.words import digits
-from ...economy.hands.people import in_town
 from ...economy.limits.held import gone_out
 from ...economy.settling.spans import reaches
 from ...engine.core.ids import CardId, StoreId
@@ -22,7 +21,6 @@ from ..blanks import season_left
 from ..told import CampView, FeltView, SeasonView
 from ..screen import StoreView
 from .desk import Desk
-from .picked import unmet
 
 
 def goal(d: Desk) -> str | None:
@@ -167,7 +165,7 @@ def _cause(d: Desk, source: str) -> str:
         case Cause(word):
             return word if d.cause(word) else ""
         case PersonTarget(person):
-            return person if person in in_town(d.at.town) or not unmet(d.at.town, person) else ""
+            return person if person in d.met else ""
         case CardTarget(card=card):
             seen = any(c.id == card for c in d.cards) or d.facts.holds(Atom(Fact.DONE, card))
             return card if seen and d.texts(f"card:{card}") else ""

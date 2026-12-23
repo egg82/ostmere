@@ -40,7 +40,7 @@ def days(d: Desk) -> tuple[DayView, ...]:
     here = in_town(d.at.town)
     crews = {c.crew for c in d.catalogue.crews if d.facts.holds(c.when) and f"crew:{c.crew}" in d.words.own}
     rows = d.save.economy.days
-    people = [PLAYER, *(w for w in here if w in rows and w != PLAYER)]
+    people = [PLAYER, *(w for w in here if w in rows and w in d.met and w != PLAYER)]
     return tuple(_day(d, who, who in crews) for who in (*people, *(w for w in rows if w in crews and w not in here)))
 
 
