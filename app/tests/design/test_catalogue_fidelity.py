@@ -11,6 +11,7 @@ from test_compile_sheets import compiled, raw
 
 from ashfall_app.design.effects import Effect
 from ashfall_app.design.ids import EffectId
+from tests.design.opening import opening_kinds
 
 pytestmark = pytest.mark.usefixtures("made")
 
@@ -32,7 +33,7 @@ def order() -> list[str]:
 
 
 def in_order(kind: str, latest_first: bool = False) -> list[tuple[str, Said]]:
-    return sorted(raw()[kind], key=lambda r: order().index(r[0]) * (-1 if latest_first else 1) if r[0] else 0)
+    return sorted(raw()[kind], key=lambda r: (order().index(r[0]) + 1) * (-1 if latest_first else 1) if r[0] else 0)
 
 
 def gate(at: str) -> Any:
@@ -52,9 +53,17 @@ def hushes(after: str = "") -> list[Any]:
             if r.get("hushes") and (not after or order().index(after) < order().index(s))]
 
 
-def own(at: str, got: Any, bars: Iterable[Any]) -> Any:
-    """The record's own condition: the stretch's part in front and the later stretches' bars behind are checked and taken off."""
-    found, front, behind = (list(every(c)[1]) if every(c)[0] == "and" else [c] for c in (got, gate(at), every(*bars)))
+def over(at: str, name: str) -> list[Any]:
+    """What ends a record of a stretch that carries things over: the stretch's end, or its own row's `until`."""
+    until = [r["until"] for s, r in raw()["carried"] if (s, r["id"]) == (at, name) and "until" in r]
+    carries = any(s == at for s, _ in raw()["carried"])
+    return [("not", condition(end)) for end in (until or [r["ends"] for s, r in raw()["stretch"] if s == at])[:1] if carries]
+
+
+def own(at: str, got: Any, bars: Iterable[Any], name: str = "") -> Any:
+    """The record's own condition: the stretch's part in front, and behind it the later stretches' bars and what ends it, are checked and
+    taken off. `name` is a card's or a rate's."""
+    found, front, behind = (list(every(c)[1]) if every(c)[0] == "and" else [c] for c in (got, gate(at), every(*bars, *over(at, name))))
     assert found[:len(front)] == front and found[len(found) - len(behind):] == behind, at
     return every(*found[len(front):len(found) - len(behind)])
 
@@ -105,8 +114,9 @@ def counting(r: Said, at: str = "") -> Said:
 
 def stretches() -> Iterable[Pair]:
     for (_, r), s in zip(in_order("stretch"), compiled().stretches, strict=True):
-        plain = {k: v for k, v in said("stretch", r).items() if k != "closes"}
-        yield s.id, plain, full({"id": s.id, "opens": back.when(s.opens), "ends": back.when(s.ends), "drops_waiting": s.drops_waiting})
+        plain = {k: v for k, v in said("stretch", r).items() if k != "closes"} | ({"second_day": condition(r["second_day"])} if "second_day" in r else {})
+        yield s.id, plain, full({"id": s.id, "opens": back.when(s.opens), "ends": back.when(s.ends), "drops_waiting": s.drops_waiting,
+                                 "second_day": s.second_day and back.when(s.second_day)})
 
 
 def states() -> Iterable[Pair]:
@@ -142,7 +152,7 @@ def offers() -> Iterable[Pair]:
 def play() -> Iterable[Pair]:
     for (at, r), c in zip(in_order("play"), compiled().cards.values(), strict=True):
         bars, got = shuts("cards", c.id), back.card(c)
-        yield c.id, _card(r, bars), full(got | {"when": own(at, got["when"], bars)})
+        yield c.id, _card(r, bars), full(got | {"when": own(at, got["when"], bars, c.id)})
 
 
 def _card(r: Said, bars: list[Any]) -> Said:
@@ -157,9 +167,9 @@ def _card(r: Said, bars: list[Any]) -> Said:
     if isinstance(r.get("setting"), dict):
         want["setting"] = [want["setting"]]
     again = r.get("again")
-    if again and again != "night" and not again.startswith("season:"):
+    if again and again not in ("night", "tap") and not again.startswith("season:"):
         want["again"] = every(condition(again), *bars)
-    who = r["who"]
+    who = r.get("who")
     if is_record(who):
         want.pop("crew", None)
         asked = condition(who["waits"]) if "waits" in who else every() if r.get("outcomes") else ("not", every())
@@ -167,7 +177,7 @@ def _card(r: Said, bars: list[Any]) -> Said:
         always_out = [m["person"] if is_record(m) and "when" not in m else m for m in want["who"].get("leaves_out", [])]
         want["who"]["leaves_out"] = always_out + _laid_up(r, who)
     else:
-        del want["who"]
+        want.pop("who", None)
         crew = want.setdefault("crew", {"kind": "anyone"})
         if "slots" in crew:
             crew["slots"] = r["crew"]["slots"]
@@ -214,7 +224,7 @@ def rates() -> Iterable[Pair]:
             want["after"] = want["after"] | {"rate": f"{at}/{want['after']['rate']}"}
         if (source := want.pop("from", None)) is not None and " " not in source:
             want["from"], = target("of", source).get("ids", [source])
-        yield name, want, full(got | {"when": own(at, got["when"], ())})
+        yield name, want, full(got | {"when": own(at, got["when"], (), r["id"])})
 
 
 def crews() -> Iterable[Pair]:
@@ -268,7 +278,8 @@ def page(kind: str) -> Iterable[Pair]:
 
 KINDS: dict[str, Callable[[], Iterable[Pair]]] = {
     "stretch": stretches, "states": states, "beats": beats, "offers": offers, "play": play, "lines": lines, "rates": rates,
-    "crews": crews, "people": people, "bill": bill, **{k: lambda k=k: page(k) for k in PAGE}}
+    "crews": crews, "people": people, "bill": bill, **{k: lambda k=k: page(k) for k in PAGE},
+    **{k: lambda k=k: opening_kinds.KINDS[k](raw()[k], compiled(), raw()["stretch"]) for k in opening_kinds.KINDS}}
 
 
 def differs(want: Said, got: Said) -> list[str]:

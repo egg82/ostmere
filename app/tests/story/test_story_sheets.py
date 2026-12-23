@@ -5,7 +5,7 @@ from dataclasses import replace
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Fact, Name, Value
 from ashfall_app.design.evaluate import reads
-from ashfall_app.design.ids import PLAYER, BeatId, OutcomeId, PersonId, StateId
+from ashfall_app.design.ids import OPENING, PLAYER, BeatId, OutcomeId, PersonId, StateId
 from ashfall_app.design.records import Beat, Line, OnStage, OnVisit, Slot
 from ashfall_app.design.scenes.landing import landing, stops
 from ashfall_app.engine.core.ids import CardId, LineKey
@@ -189,6 +189,9 @@ def test_en26_no_opener_comes_twice_running_in_any_stretch(made: Catalogue) -> N
             back = look(save, book, days=14)
             openers.append(back.save.story.last_return)
             save = look(back.save, book, days=1).save
+        if stretch.id == OPENING:
+            assert openers == [None] * 3, "it has no `return` line"
+            continue
         assert openers[0] is not None and openers[0] != openers[1] != openers[2], (stretch.id, openers)
         turns += openers[1] is not None
     assert turns > len(made.stretches) / 2

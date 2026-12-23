@@ -18,6 +18,7 @@ from ashfall_app.game.save import Save
 from ashfall_app.game.visits import settled
 from ashfall_app.story.state import Asked, Finish, Result, Said, Scene, Since
 from tests.game.late_save import DAYS
+from tests.game.past_opening import ENDS, past_opening
 from tests.story import small
 
 
@@ -25,16 +26,17 @@ def random_save(made: Catalogue, seed: int, unread: bool) -> Save:
     roll = Random(seed)
     upto = roll.randint(1, len(made.stretches))
     here = {s.id for s in made.stretches[:upto]}
-    save = small.new(made)
+    save = past_opening(small.new(made), made) if upto > 1 else small.new(made)
+    now = here - save.story.ended
     states = {s.id: value for s in made.states.values()
-              if s.rule is None and not s.measured and s.stretch in here and roll.random() < 0.6 and (value := _value(s, roll)) is not None}
+              if s.rule is None and not s.measured and s.stretch in now and s.id != ENDS and roll.random() < 0.6 and (value := _value(s, roll)) is not None}
     beats = [b for b in made.beats.values() if b.stretch in here]
     seen = {b.id: Since(roll.randint(0, DAYS), 1) for b in beats if roll.random() < 0.8}
-    story = replace(save.story, states=states, seen=seen, opened=frozenset(here))
+    story = replace(save.story, states={**save.story.states, **states}, seen=seen, opened=frozenset(here))
     asked = {q.id: Asked(Since(DAYS, 1), seen=Since(DAYS, 1) if roll.random() < 0.5 else None)
              for q in made.questions.values() if q.stretch in here and roll.random() < 0.05}
     save = replace(save, calendar=Calendar(20_000, DAYS, DAYS), story=replace(story, asked=asked))
-    cards = [c for c in made.cards.values() if c.stretch in here]
+    cards = [c for c in made.cards.values() if c.stretch in now]
     people = tuple(made.people)[1:]
     trip = Trip(tuple(roll.sample(people, 2)), (), 0, 90, {})
     touched = {c.id: CardState(roll.randint(0, c.stages or 0), last_trip=trip) for c in cards if roll.random() < 0.5}

@@ -54,7 +54,7 @@ def test_a_rate_is_shown_as_a_card_a_person_or_a_word(made: Catalogue) -> None:
     shown = {e.id: e.shown_as for e in made.effects.values() if e.shown_as}
     assert shown[EffectId("i-1/r_hearth")] == Cause("cause_clay_hearth")
     assert shown[EffectId("i-2/r_rack_smoke")] == CardTarget(CardId("fill_rack"))
-    assert Counter(type(s) for s in shown.values()) == {Cause: 143, PersonTarget: 25, CardTarget: 4}
+    assert Counter(type(s) for s in shown.values()) == {Cause: 154, PersonTarget: 25, CardTarget: 5}
 
 
 def test_every_holder_is_a_caps(made: Catalogue) -> None:
@@ -71,7 +71,8 @@ def test_a_states_a_cards_an_answers_and_a_stretchs_new_fields(made: Catalogue) 
         "lift_long", "lift_short", "lens_lift", "row_lift", "copy_ewer", "copy_heron", "copy_fish", "copy_boy"}
     heirs = {i: [case.value for case in c.standing.share_to] for i, c in made.cards.items() if c.standing and c.standing.share_to}
     assert heirs == {CardId("cook_pot"): ["pot_smoke", "pot_stew", "pot_fat"], CardId("fell_timber"): ["fell_timber_iron"],
-                     CardId("dig_ore"): ["dig_ore_iron"], CardId("dress_stone"): ["cut_walls"]}
+                     CardId("dig_ore"): ["dig_ore_iron"], CardId("dress_stone"): ["cut_walls"],
+                     CardId("gather_wood"): ["woodcutting"], CardId("n1_gather"): ["n1_cut"]}
     claimed = {(q.id, a.id, a.claimed_by) for q in made.questions.values() for a in (*q.answers, *q.changes) if a.claimed_by}
     assert claimed == {("o_fog", "hand", "i-2/r_hand_share"), ("o_frost", "stones", "i-5/r_stones"),
                        ("o_mary", "stone", "i-2/r_mary_wall")}
