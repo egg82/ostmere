@@ -7,7 +7,7 @@ from functools import cached_property
 
 from ..design.cards import Card
 from ..design.conditions import Atom, Condition, Fact, Op
-from ..design.effects import CardTarget, CrewTarget, Do, Effect, Measured, On, Per, StateTarget, StoreTarget, Target
+from ..design.effects import Do, Effect, On, Per, StoreTarget, Target
 from ..design.evaluate import first
 from ..design.facts import KeptFacts
 from ..design.ids import PLAYER, ConsumerId, EffectId
@@ -20,6 +20,7 @@ from .hands.gives import an_hour, shared
 from .limits.pools import pool_left
 from .needs.felt import by_hand, filling, with_work
 from .plan import HOURS, Plan, shares_in
+from .settling.counts import count_of
 from .settling.signs import signed
 from .skills.tops import faster
 from .shares import NONE, WHOLE, Source, Use, Worker
@@ -98,31 +99,9 @@ def walked_now(town: Town, card: Card, food: Mapping[StoreId, int]) -> Mapping[S
     return food
 
 
-COUNTS: Mapping[Target, Callable[[Town], Fraction]] = {Measured("game:dark_now"): lambda town: WHOLE if town.economy.time >= town.economy.dusk else NONE}
-"""What the town counts for itself, by the word a rate counts it with."""
-
-
 def number_of(town: Town, each: tuple[Target, ...]) -> Fraction:
-    """How many there are now of what a rate counts. A crew is as many as its record's `size` says. What only the game counts
-    (`Measured`, with the item that owes each) and COUNTS hasn't comes to none, so its rates stand still until then."""
-    if not each:
-        return WHOLE
-    count = NONE
-    for target in each:
-        if target in COUNTS:
-            count += COUNTS[target](town)
-        elif isinstance(target, StateTarget):
-            count += _whole(town.facts.value((Fact.STATE, target.state)))
-        elif isinstance(target, CardTarget):
-            count += _whole(town.facts.value((Fact.STAGE, target.card)))
-        elif isinstance(target, CrewTarget):
-            size = next((c.size for c in town.plan.catalogue.crews if c.crew == target.crew and town.facts.holds(c.when)), None)
-            count += _whole(town.facts.value((Fact.STATE, size)) if isinstance(size, str) else size)
-    return count
-
-
-def _whole(value: object) -> int:
-    return value if isinstance(value, int) else 0
+    """How many there are now of what a rate counts."""
+    return sum((Fraction(count_of(t, town.economy, town.facts, town.plan.catalogue.crews)) for t in each), NONE) if each else WHOLE
 
 
 def mouths(town: Town) -> int:
