@@ -21,7 +21,7 @@ stool = ["2 | sub 0 0 16 16", "rect 2 4 wood1 | at 3 16", "rect 2 3 wood1 | at 1
 _window = ["rect 26 20 wood0", "rect 22 16 ink | at 2 2", "rect 1 16 wood1 | at 12 2", "rect 22 1 wood1 | at 2 9"]
 window_nailed = ["_window", "rect 30 4 wood2 | slope 6 | at -2 3", "rect 30 1 wood3 | slope 6 | at -2 3", "rect 30 4 wood2 | slope -4 | at -2 9", "rect 30 1 wood3 | slope -4 | at -2 9", "rect 1 1 iron3 | each 0,5 25,10 1,15 24,11"]
 _run = "1 | sub 0 1 48 16"
-counter = ["rect 3 28 wood0 | each 40,-26 63,-26", "_window | at 40 -26", "_run | sub 0 0 24 16", "_run | sub 8 0 32 16 | row 2 32 | at 24 0", "_run | sub 24 0 24 16 | at 88 0", "rect 108 14 wood1 | at 2 16", "rect 1 14 wood0 | row 9 13 | at 2 16", "rect 108 1 wood0 | at 2 29"]
+counter = ["rect 3 33 wood0 | each 40,-26 63,-26", "_window | at 40 -26", "_run | sub 0 0 24 16", "_run | sub 8 0 32 16 | row 2 32 | at 24 0", "_run | sub 24 0 24 16 | at 88 0", "rect 108 14 wood1 | at 2 16", "rect 1 14 wood0 | row 9 13 | at 2 16", "rect 108 1 wood0 | at 2 29"]
 
 [paper_nests]
 _wasp = { a = "brass3", b = "ink", w = "frost", rows = "ww. bab" }

@@ -78,7 +78,7 @@ shut = ["1", "2 | sub 0 0 9 12 | trim | at -1 -2", "2 | trim | flip | sub 0 0 10
 
 [box_of_books]
 _book = "2 | sub 0 0 10 16 | trim"
-box = ["1", "_book | sub 0 0 8 8 | swap brown bear | at 1 0", "_book | sub 0 0 7 8 | at 7 -1", "1 | sub 0 9 16 7 | at 0 9"]
+box = ["1", "_book | sub 0 0 8 8 | swap brown dullteal | at 1 0", "_book | sub 0 0 7 8 | at 7 -1", "1 | sub 0 9 16 7 | at 0 9"]
 
 [stool_with_meat]
 stool = ["1", "2 | trim | size 9 3 | ramp meat | at 4 3"]

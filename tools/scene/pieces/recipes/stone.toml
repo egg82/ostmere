@@ -80,7 +80,7 @@ _post = "steep_roofs._pole | sub 0 38 6 30"
 _posts = "_post | each 0,0 38,0 70,0 106,0"
 posts = ["courses | at 0 13", "_posts"]
 _roof = "2 | sub 0 0 112 79"
-frame = ["_wall | at 0 76", "_roof | drop blue+grey+green"]
+frame = ["line 3 28 53 1 wood", "line 3 29 53 2 wooddark", "line 58 1 108 28 wood", "line 58 2 108 29 wooddark", "line 19 72 40 9 wood", "line 92 72 71 9 wood", "_wall | at 0 76", "_roof | drop blue+grey+green"]
 whole = ["_wall | at 0 76", "_roof"]
 
 [towers_and_gatehouse]
