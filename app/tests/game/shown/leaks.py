@@ -74,7 +74,8 @@ def _told(save: Save, held: bool) -> list[Said]:
     last, scene = save.page.last, next((s for s in save.story.unshown if s.lines), None)
     unread = {s.beat for s in save.story.unshown}
     ended = [s for e in last.ended if e.result.after not in unread for s in e.result.lines]
-    book = [s for s in (*save.story.journal, *(n.said for n in save.page.notes)) if not (held and s.dawn >= save.calendar.days)]
+    first = min((s.dawn for x in save.story.unshown for s in x.lines), default=save.calendar.days + 1)
+    book = [s for s in (*save.story.journal, *(n.said for n in save.page.notes)) if s.dawn < first]
     return [*(scene.lines if scene else ()), *last.coming_home, *ended, *(() if held else last.talk), *book]
 
 

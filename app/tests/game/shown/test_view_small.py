@@ -205,12 +205,13 @@ def test_a_missing_word_is_none_and_the_wire_takes_it():
 
 
 def test_the_book_holds_the_journal_and_the_notes_and_says_which_are_new():
-    """SC51, SC53. What today's scene may have brought waits until it is read."""
+    """SC51, SC53. What an unread scene may have brought waits until it is read, also when the scene is from the day before."""
     made = book()
     made = replace(made, screens=(*made.screens, word("person", "journal"), word("heading", "waiting")))
     said = [Said(LineKey(name), f"{name}, 3 cords.", dawn) for name, dawn in (("early", 0), ("note", 1), ("late", 2))]
     save = begun(made, unread=True)
-    save = replace(save, calendar=replace(save.calendar, days=2), story=replace(save.story, journal=(said[0], said[2])),
+    scene = replace(save.story.unshown[0], lines=(Said(LineKey("scene_line"), "Hello.", 2),))
+    save = replace(save, calendar=replace(save.calendar, days=3), story=replace(save.story, unshown=(scene,), journal=(said[0], said[2])),
                    page=replace(save.page, notes=(Note(said[1], dismissed=True),), looked=Look(read=frozenset({LineKey("early")}))))
 
     def pages(s: Save) -> list[tuple[str, str, bool]]:
