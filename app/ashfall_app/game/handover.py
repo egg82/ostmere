@@ -10,12 +10,12 @@ from ..design.catalogue import Catalogue
 from ..design.conditions import Value
 from ..design.ids import CrewId, PersonId, StateId
 from ..economy.cards import state_of
-from ..economy.skills.tops import reach
+from ..economy.skills.tops import lift_of, reach
 from ..economy.stages import price
 from ..economy.state import CardShare, CardState, Day, Economy, Learned, Mix, MixShare, Part
 from ..economy.steps import begin
 from ..economy.stores import Town, amount_in, cap, put
-from ..engine.core.ids import CardId, MixId, StoreId
+from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from ..story.state import Since, Story
 from .calendar import Calendar
@@ -71,8 +71,14 @@ def _economy(save: Save, catalogue: Catalogue) -> Economy:
     return replace(
         begin(catalogue, save.calendar.first_dawn), time=now, dusk=old.dusk, stores=stores, mixes=mixes, days=days, placed=old.placed,
         last_work=old.last_work, cards={card: CardState(stage=stage) for card, stage in done.items() if stage},
-        skills={skill: Learned(work=put(0, now), old=reach(had, catalogue.effects).level) for skill, had in old.skills.items()},
+        skills={skill: Learned(work=put(0, now), old=level) for skill, level in _levels(old, catalogue).items()},
     )
+
+
+def _levels(old: Economy, catalogue: Catalogue) -> Mapping[SkillId, int]:
+    """The level held is the top, and one never touched is at 1."""
+    untouched = {skill: 1 for effect in catalogue.effects.values() if (skill := lift_of(effect))}
+    return untouched | {skill: reach(had, catalogue.effects).level for skill, had in old.skills.items()}
 
 
 def _hands(old: Economy, rows: tuple[Carry, ...]) -> tuple[tuple[Mix, ...], Mapping[PersonId | CrewId, Day]]:

@@ -9,11 +9,12 @@ from typing import Any
 import pytest
 
 from ashfall_app.design.cards import Again
-from ashfall_app.design.carried import Keeps
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.compile.carried import carries, carry, unknown
 from ashfall_app.design.compile.source import Source, read
+from ashfall_app.design.conditions import ALWAYS, Not
+from ashfall_app.design.effects import SkillTarget
 from ashfall_app.design.effect_sheets import known
 from ashfall_app.design.evaluate import first
 from ashfall_app.design.ids import PLAYER, BeatId, EffectId, PersonId, StateId, StretchId
@@ -37,6 +38,8 @@ from tests.economy.small import card
 from tests.game.opening import plays, player
 
 SRC = Source({"stretch": [], "states": []}, Targets((), known({})))
+SKILLS = {SkillId(s) for s in ("crafting", "building", "combat", "arcana")}
+NEVER = Not(ALWAYS)
 LUCY = PersonId("lucy")
 FIRST = 40_000
 """The first dawn: before the end of one play and after that of the others."""
@@ -60,7 +63,13 @@ def made() -> Catalogue:
     coming = {CardId(i): replace(card(i, INPUTS.get(i)), stretch=StretchId("i-0"), stages=3, again=Again.TAP) for i in sorted(ids)}
     flags = {StateId(s): StateDef(StateId(s), StateKind.FLAG, (), None, None) for s in ("old_bed", "old_screen")}
     rows = tuple(carry(SRC, "i-0", r) for r in OWED_ROWS if r not in OUTLIVES)
-    return replace(got, cards={**got.cards, **coming}, states={**got.states, **flags}, carried=(*got.carried, *rows))
+    top = got.effects[EffectId("i-0/scavenging_top_2")]
+    tops = {EffectId(f"later/{s}"): replace(top, id=EffectId(f"later/{s}"), of=s, reaches=(SkillTarget(s),), when=NEVER) for s in SKILLS}
+    return replace(got, effects={**got.effects, **tops}, cards={**got.cards, **coming}, states={**got.states, **flags}, carried=(*got.carried, *rows))
+
+
+def main_card(name: str) -> CardId:
+    return CardId(MAINS.get(name, name))
 
 
 def there(save: Save, store: str) -> Fraction:
@@ -72,18 +81,18 @@ def before(play: str, **more: Any) -> Save:
     end, at = plays.end(play), plays.end(play)["at"]
     save = advance(new_save(made(), 1, FIRST), made(), at).save
     stores = {StoreId(s): put(int(Fraction(n) * QUANTITY_SCALE), at) for s, (n, _) in end["stores"].items()}
-    cards = {CardId(MAINS.get(c, c)): CardState(stage=n) for c, (n, most) in end["done"].items() if most is not None}
+    cards = {main_card(c): CardState(stage=n) for c, (n, most) in end["done"].items() if most is not None}
     held: dict[str, int] = end["levels"]
     skills = dict[SkillId, Learned]()
     for s, level in held.items():
         lifts = tuple(e for e in made().effects if e.startswith(f"i-0/{s}_top_"))[: level - 1]
         skills[SkillId(s)] = Learned(put(10 ** 9, at), lifts, old=level - len(lifts))
-    mixes = {MixId(m): Mix(MixId(m), m, tuple(CardShare(CardId(MAINS.get(c, c)), n) for c, n in parts.items())) for m, parts in end["mixes"].items()}
+    mixes = {MixId(m): Mix(MixId(m), m, tuple(CardShare(main_card(c), n) for c, n in parts.items())) for m, parts in end["mixes"].items()}
     days: dict[Any, Day] = {PLAYER: Day(MixId(end["active"])), LUCY: Day(None)}
     for order in end["orders"]:
         then: Any = order["then"]
         name: str = then if isinstance(then, str) else then["mix"]
-        mixes.setdefault(MixId(name), Mix(MixId(name), "", (CardShare(CardId(MAINS.get(name, name)), 10_000),)))
+        mixes.setdefault(MixId(name), Mix(MixId(name), "", (CardShare(main_card(name), 10_000),)))
         when = Otherwise() if order["when"] == "AfterTime" else StoreLevel(
             StoreId(order["subject"]["store"]), False, order["value"] * QUANTITY_SCALE, order["release"] * QUANTITY_SCALE)
         who = LUCY if name.startswith("n1_") else PLAYER
@@ -164,7 +173,8 @@ def never_touched(*names: str) -> Callable[[str], None]:
     def check(play: str) -> None:
         now = pair(play)[1]
         assert all(there(now, n) == 0 for n in names)
-        assert all(reach(now.economy.skills.get(SkillId(n), NEW), made().effects).level == 0 for n in names)
+        assert all(reach(now.economy.skills.get(SkillId(n), NEW), made().effects).level == 1 for n in names if SkillId(n) in SKILLS)
+        assert all(there(now, n) == 0 for n in names)
     return check
 
 
@@ -208,6 +218,7 @@ def season(play: str) -> None:
 def here(who: PersonId) -> Callable[[str], None]:
     def check(play: str) -> None:
         now = pair(play)[1]
+        assert now.economy.days[who].active == pair(play)[0].economy.days[who].active
         assert who == PLAYER or who in in_town(Seam().town(now.economy, made(), facts_of(now, made(), Seam())))
     return check
 
@@ -218,12 +229,13 @@ def always_on(play: str) -> None:
 
 
 def drawn(play: str) -> None:
-    assert not [r for r in made().carried if "stone" in r.id and r.keeps is not Keeps.STORE], "the camp stone is i-1's own to draw"
+    facts = facts_of(pair(play)[1], made(), Seam())
+    assert [facts.holds(s.when) for s in made().screens if s.id == "warm_stone" and s.kind == "scene"] == [True]
 
 
 def levels(play: str) -> None:
     now, held = pair(play)[1].economy, plays.end(play)["levels"]
-    assert {s: (reach(k, made().effects).level, reach(k, made().effects).top) for s, k in now.skills.items()} == {s: (n, n) for s, n in held.items()}
+    assert {s: (reach(k, made().effects).level, reach(k, made().effects).top) for s, k in now.skills.items() if s in held} == {s: (n, n) for s, n in held.items()}
 
 
 def as_the_sheets_say(play: str) -> None:
@@ -302,7 +314,8 @@ def test_days_count_from_the_hand_over() -> None:
     """Play 5 ends after a real dawn, and that one counts for nothing."""
     was, now = pair("woodstack_first")
     assert (was.calendar.dawns, was.calendar.days) == (1, 1)
-    assert (now.calendar.dawns, now.calendar.days, now.story.since["start"].dawn) == (1, 0, 0)
+    assert (now.calendar.dawns, now.calendar.days) == (1, 0)
+    assert now.story.since["start"] == now.story.answered[OfferId("o_cart")].at == Since(0, 1), "nobody has looked in since that dawn"
     later = advance(now, made(), FIRST + DAY).save
     assert later.calendar.days == 1
 
@@ -316,8 +329,16 @@ def test_a_pile_goes_back_as_far_as_there_is_room() -> None:
 
 def test_a_save_that_begins_at_the_next_stretch() -> None:
     now = over(new_save(made(), 1, FIRST))
-    assert there(now, "heap") == 264 and not now.economy.cards and not now.economy.skills
+    assert there(now, "heap") == 264 and not now.economy.cards and {had.old for had in now.economy.skills.values()} == {1}
+    assert set(now.story.states) == {"cart_news"}
     assert StretchId("i-1") in now.story.opened
+
+
+def test_two_cards_that_become_one_bring_both_shares_and_cook_roots_keeps_its_own() -> None:
+    was = before("base")
+    parts = tuple(CardShare(CardId(c), n) for c, n in (("gather_wood", 2_000), ("cook_roots", 1_000), ("woodcutting", 3_000)))
+    now = over(replace(was, economy=replace(was.economy, mixes=(*was.economy.mixes, Mix(MixId("two"), "two", parts)))))
+    assert shares(now, "two") == {"cut_wood": 5_000, "cook_roots": 1_000}
 
 
 def test_a_row_that_waits_names_what_the_opening_has_not_got() -> None:
