@@ -26,7 +26,7 @@ from tests.game.late_save import small_save
 JOB = CardId("job")
 WAY, SHUT, TOLD, NEAR = StateId("way"), StateId("shut"), StateId("told"), StateId("near")
 PARTY = ByParty((Case(ALWAYS, 2),), 1, (PersonId("a"), PersonId("b")), (), ALWAYS, ())
-EMPTY: Story = replace(small_save().story, states={}, fixed={}, owed=(), since={})
+EMPTY: Story = replace(small_save().story, states={}, fixed={}, owed=(), since={}, asked={})
 
 
 def paid(name: str, amount: int, per: Per = Per.ONCE, when: Atom | None = None) -> Effect:
