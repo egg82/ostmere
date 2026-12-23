@@ -58,6 +58,12 @@ def _is_player(town: Town, who: Target) -> bool:
     return who == PersonTarget(PLAYER)
 
 
+def _was_on(town: Town, card: Card, trip: Trip | None) -> bool:
+    if trip:
+        return PLAYER in (*trip.people, *trip.along)
+    return not isinstance(card.doer, ByParty) and card.doer.crew is not None and _is_player(town, card.doer.crew)
+
+
 def lifted(town: Town) -> Economy:
     """Each top is lifted once, as its `when` first holds, whatever becomes of it later. A lesson's top is for whoever had the lesson."""
     economy = town.economy
@@ -155,8 +161,11 @@ def turns_at(town: Town, each: Mapping[PersonId, Hands]) -> list[tuple[Fraction,
 
 
 def came_back(town: Town, card: Card, trip: Trip | None, work: Fraction) -> Economy:
-    """A stage that took its time and not hands: its hours of work count as they come home, in equal parts for those who went."""
+    """A stage that took its time and not hands: its hours of work count as they come home, in equal parts for those who went. One
+    the player was on is then the last their own hands worked (EN155)."""
     skill = skill_of(card, town.facts)
+    if skill and _was_on(town, card, trip):
+        town = replace(town, economy=replace(town.economy, last_work=skill))
     mine = PLAYER in trip.people if trip else not isinstance(card.doer, ByParty) and card.doer.crew == PersonTarget(PLAYER)
     learned = town.economy.skills.get(skill, NEW) if skill else NEW
     more = int(work * HOUR / (len(trip.people) if trip else 1))

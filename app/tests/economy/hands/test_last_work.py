@@ -3,19 +3,21 @@ from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
 
-from ashfall_app.design.cards import Card
+from ashfall_app.design.cards import ByParty, Card
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case, Fact
 from ashfall_app.design.ids import PLAYER, PersonId
-from ashfall_app.economy.loop import Asks
+from ashfall_app.economy.loop import NOW, Asks
 from ashfall_app.economy.loop import after as spent
 from ashfall_app.economy.shares import Worker
-from ashfall_app.economy.state import Economy
+from ashfall_app.economy.skills.learning import came_back
+from ashfall_app.economy.state import CardState, Economy, Trip
 from ashfall_app.engine.core.ids import CardId, SkillId
-from tests.economy.small import OPEN, Played, counted, line, small, through
+from tests.economy.small import OPEN, Played, begun, counted, line, small, through, went
 from tests.economy.towns import holding
 
 HOUR = 3600
+MARTIN = PersonId("m0")
 
 
 def skilled(name: str, skill: str | None) -> Card:
@@ -76,6 +78,31 @@ def test_among_cards_at_once_the_largest_skilled_share_counts_and_of_equal_ones_
     assert [after({"chop": "0.25", "dig": "0.75"}), after({"dig": "0.75", "chop": "0.25"}), after({"chop": "0.5", "dig": "0.5"}),
             after({"dig": "0.5", "chop": "0.5"}), after({"sit": "0.75", "chop": "0.25"})] == [
         "mining", "mining", "woodcutting", "mining", "woodcutting"]
+
+
+def came_home(skill: str | None, *went_: PersonId) -> list[str | None]:
+    """An hour into a party's two hour job, and after it, the last work kept."""
+    job = replace(skilled("far", skill), stages=1, standing=None, doer=ByParty((Case(ALWAYS, 2),), 1, (PLAYER, MARTIN), (), ALWAYS, ()))
+    economy = replace(holding(), cards={CardId("far"): CardState(next_party=went_)}, last_work=SkillId("carpentry"))
+    loop = begun(economy, small(cards=(job,), mouths=2), out=2)
+    return [went(loop, hours).economy.last_work for hours in (1, 2)]
+
+
+def test_a_job_out_with_the_player_along_is_the_last_work_once_it_is_done() -> None:
+    assert came_home("mining", PLAYER, MARTIN) == ["carpentry", "mining"]
+
+
+def test_a_job_others_do_without_the_player_is_not_and_one_with_no_skill_leaves_it() -> None:
+    assert [came_home("mining", MARTIN)[-1], came_home(None, PLAYER)[-1]] == ["carpentry", "carpentry"]
+
+
+def test_on_the_real_cards_a_partys_job_is_kept_only_if_the_player_went(made: Catalogue) -> None:
+    card = next(c for c in made.cards.values() if isinstance(c.doer, ByParty) and c.skill and c.skill[0].when == ALWAYS)
+
+    def back(*who: PersonId) -> str | None:
+        town_ = Played(holding(), made, OPEN, NOW).now().town
+        return came_back(town_, card, Trip(who, (), 0, HOUR, {}), Fraction(1)).last_work
+    assert [back(PLAYER, PersonId("martin")), back(PersonId("martin"))] == [card.skill[0].value, None]
 
 
 def test_on_the_real_cards_a_skilled_one_then_one_with_none(made: Catalogue) -> None:
