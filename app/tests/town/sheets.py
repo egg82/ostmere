@@ -42,7 +42,7 @@ def thing(name: str, at: str | list[Json], when: str = "always", piece: str | No
     return stretch, {"id": name, "spot": at, "when": when, "day": day, "night": night, "piece": piece or name, "art": "", **more}
 
 
-def shows(record: str, day: str | list[Json] | None, night: str | list[Json] | None = None) -> Json:
+def shows(record: str, day: str | list[str] | list[Json] | None, night: str | list[str] | list[Json] | None = None) -> Json:
     """A row of scenes.jsonl: `record` is `<stretch>/<id>`."""
     return {"record": record, "day": day, "night": night, "fit": "best", "wants": None}
 

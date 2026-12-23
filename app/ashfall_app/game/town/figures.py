@@ -69,9 +69,17 @@ def _seats(spot: Screen) -> tuple[tuple[int, int], ...]:
 
 def states_of(rows: Sequence[Screen]) -> States:
     """The art's two tables, read one way: the state for each piece's pose (`poses`), and for each side of a scene record
-    (`scenes`). No case that holds: nothing is drawn."""
+    (`scenes`). No case that holds: nothing is drawn. A row for a list of pieces lists a state for each, and the second on are
+    under the side's name with its number."""
     return {(r.id, str(r.fields["pose"])): words(r.fields["state"]) for r in rows if r.kind == "poses"} | {
-        (r.id, side): words(r.fields[side]) for r in rows if r.kind == "scenes" for side in ("day", "night")}
+        (r.id, f"{side}.{n}" if n else side): words(state) for r in rows if r.kind == "scenes" for side in ("day", "night")
+        for n, state in enumerate(each(r.fields[side]))}
+
+
+def each(value: object) -> tuple[object, ...]:
+    """A list of words is one for each piece. A word, or a list of cases, is for the one piece."""
+    several = listed(value)
+    return several if several and all(isinstance(s, str) for s in several) else (value,)
 
 
 def feet_of(rows: Sequence[Screen]) -> dict[str, tuple[int, int]]:
