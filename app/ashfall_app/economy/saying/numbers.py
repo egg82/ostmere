@@ -6,11 +6,12 @@ from functools import cached_property
 
 from ...design.cards import ByParty, Card, Standing
 from ...design.catalogue import Catalogue
-from ...design.conditions import Facts
+from ...design.conditions import Atom, Fact, Facts
 from ...design.effects import Effect, On, Per, StoreTarget
 from ...design.evaluate import first
 from ...design.ids import PLAYER, EffectId
 from ...design.saying.sums import Answer, NoNumber
+from ...design.saying.words import words
 from ...design.sum_index import item_key
 from ...design.sum_language import Ref
 from ...engine.core.ids import AnswerId, CardId, OfferId, StoreId
@@ -168,9 +169,25 @@ def _bed_beds(town: TownNumbers) -> Answer:
     return found[-1]
 
 
-BEDS = "beds"
+def _pages_gone(town: TownNumbers) -> Answer:
+    gone = sum(town.facts.holds(Atom(Fact.STATE, flag)) for flag in PAGES)
+    if not gone:
+        raise NoNumber("no page gone")
+    return f"{words(Fraction(gone))} {'page' if gone == 1 else 'pages'}"
+
+
+def _great_workings(town: TownNumbers) -> Answer:
+    rows = (s for s in town.catalogue.screens if s.kind == "ui-words" and s.id.startswith(WORK_PAID))
+    found = [str(s.fields["text"]) for s in rows if town.facts.value((Fact.STATE, s.id.removeprefix(WORK_PAID))) in PRICES]
+    if not found:
+        raise NoNumber("no working paid for")
+    return " and to ".join(found)
+
+
+BEDS, WORK_PAID = "beds", "value:work_paid="
+PAGES, PRICES = ("lost_supper", "lost_mark", "lost_bowl"), ("supper", "mark", "bowl")
 NAMED: Mapping[str, Callable[[TownNumbers], Answer]] = {
-    "fire_burn_night": _fire_burn_night, "bed_beds": _bed_beds,
+    "fire_burn_night": _fire_burn_night, "bed_beds": _bed_beds, "pages_gone": _pages_gone, "great_workings": _great_workings,
     "beds_planted": lambda town: Fraction(amount_in(town.at.town.economy, StoreId(BEDS)), QUANTITY_SCALE),
 }
 """One row for each `game:` name that the town works out."""

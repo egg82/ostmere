@@ -90,3 +90,12 @@ def test_the_roofs_still_to_steepen_are_all_of_the_stages_before_any_is_built(ma
     found = [s.body for s in made.sums.values() if {n.text for n in nodes(s.body) if isinstance(n, Ref)} == {
         "stages:steep_roofs", "stage:steep_roofs"}]
     assert [comes_to(body, facts, numbers(save, made, Seam()), lambda state, value: "") for body in found] == [4]
+
+
+def test_en156_one_page_paid_with_a_supper_is_its_own_row(made: Catalogue) -> None:
+    save = story.with_states(new_save(made, 7, 20 * 3600), o_far="supper", lost_supper=True)
+    facts = facts_of(save, made, Seam())
+    assert isinstance(facts, KeptFacts)
+    ask = numbers(save, made, Seam())(facts)
+    row = next(s for s in made.screens if s.id == "value:work_paid=o_far")
+    assert [ask(Ref("game", (n,), f"game:{n}")) for n in ("pages_gone", "great_workings")] == ["one page", row.fields["text"]]

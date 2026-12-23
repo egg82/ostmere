@@ -5,7 +5,7 @@ from ashfall_app.design.catalogue import Catalogue, Sum
 from ashfall_app.design.conditions import ALWAYS, Case, Condition
 from ashfall_app.design.effects import Do, On, Per
 from ashfall_app.design.ids import SumId
-from ashfall_app.design.records import Blank
+from ashfall_app.design.records import Blank, Screen
 from ashfall_app.design.sum_language import Ref
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId
@@ -64,3 +64,18 @@ def test_the_seasons_days_left_are_its_clocks_and_none_before_a_sign() -> None:
         return replace(save, story=replace(save.story, season=replace(save.story.season, phase=phase, ends_dawn=ends)))
     assert says("season_days_left", made, counting(Season.COUNTING, save.calendar.days + 3)) == "It is three."
     assert says("season_days_left", made, counting(save.story.season.phase, None)) == f"It is {UNKNOWN}."
+
+
+def test_en156_the_pages_gone_are_counted_and_each_working_a_page_paid_for_is_joined_in_row_order() -> None:
+    rows = tuple(Screen("ui-words", f"value:work_paid={offer}", ALWAYS, {"text": text})
+                 for offer, text in (("o_page", "dig"), ("o_far", "carry"), ("o_cold_page", "light")))
+    made = replace(book(), screens=rows)
+    one = story.with_states(start(made), o_page="mark", o_far="left", lost_mark=True)
+    three = story.with_states(one, o_far="bowl", o_cold_page="supper", lost_bowl=True, lost_supper=True)
+    assert [says("pages_gone", made, save) for save in (one, three)] == ["It is one page.", "It is three pages."]
+    assert [says("great_workings", made, save) for save in (one, three)] == ["It is dig.", "It is dig and to carry and to light."]
+
+
+def test_en156_with_no_page_gone_and_none_paid_for_there_is_no_number_and_no_words() -> None:
+    made = book()
+    assert [says(name, made) for name in ("pages_gone", "great_workings")] == [f"It is {UNKNOWN}."] * 2

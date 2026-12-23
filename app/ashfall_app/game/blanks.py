@@ -57,7 +57,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:names_written game:stayer_name game:trade_least game:trade_most game:furthest_behind game:names_short
         game:cheapest_warm game:lamps_gate_watch game:last_lamp_reach game:far_cold_name game:near_cold_name
         game:dark_lamps_names game:lamps_going_dark game:answers_no game:answers_yes game:clerks_home_count
-        game:great_workings game:lucy_marks game:lucy_marks_named game:roll_names game:pages_gone game:questions_passed
+        game:lucy_marks game:lucy_marks_named game:roll_names game:questions_passed
         game:questions_put game:last_lamp_lit game:shed_nights game:hand_share game:days_season_turned game:stores_list
         game:spoons_silver game:far_place_name game:places_outside game:player_name game:page_first_name game:page_second_name
         game:onion_days_sooner game:short_if_sick_first game:run_price_base game:clay_worth_next game:lamps_before_fill_in
