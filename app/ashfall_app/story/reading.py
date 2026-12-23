@@ -8,10 +8,11 @@ from ..design.cards import Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Name, Value
 from ..design.facts import KeptFacts
-from ..design.ids import BeatId, PersonId, StateId
+from ..design.ids import BeatId, PersonId, StateId, StretchId
 from ..design.records import Clear, Question
 from ..design.sets import applied
 from ..engine.core.ids import CardId, OfferId
+from .dropping import still_dropped, waiting
 from .fixed import fix
 from .state import Since, Story
 
@@ -48,6 +49,8 @@ class StorySource:
             return ident in self.story.opened
         if fact is Fact.OPEN:
             return ident in self.story.asked
+        if fact is Fact.DROPPED:
+            return ident in self.story.dropped
         if fact in (Fact.DAYS, Fact.VISITED):
             return self._since(fact, ident)
         return self._rest.value(name)
@@ -110,21 +113,36 @@ class Working:
         self.settle()
 
     def settle(self) -> None:
-        """Rules that stop, stretches that open or end, and questions that go unanswered (EN27), until nothing more does."""
+        """Rules that stop, stretches that open or end, scenes dropped or waiting again (ruling 340), and questions that go
+        unanswered (EN27), until nothing more does."""
         while True:
             story, names = fix(self.story, self.catalogue.states, self.facts)
             stretches = self.catalogue.stretches
             opened = story.opened | {s.id for s in stretches if s.id not in story.opened and self.facts.holds(s.opens)}
             ended = story.ended | {s.id for s in stretches if s.id in story.opened - story.ended and self.facts.holds(s.ends)}
             names |= {(Fact.OPENED, str(s)) for s in opened - story.opened}
+            dropped = still_dropped(self.catalogue, self.facts, story.dropped)
+            names |= {(Fact.DROPPED, str(b)) for b in story.dropped - dropped}
             if (opened, ended) != (story.opened, story.ended) or names:
-                self._turn_to(replace(story, opened=opened, ended=ended), names)
+                self._turn_to(replace(story, opened=opened, ended=ended, dropped=dropped), names)
+                self._drop(opened - story.opened)
                 continue
             gone = [q for q, asked in story.asked.items() if not self.stands(self.catalogue.questions[q], asked.again)]
             if not gone:
                 return
             self._turn_to(replace(story, asked={q: a for q, a in story.asked.items() if q not in gone}),
                           frozenset((Fact.OPEN, q) for q in gone))
+
+    def _drop(self, opening: frozenset[StretchId]) -> None:
+        """What waits as those stretches open, read with them already open."""
+        if found := waiting(self.catalogue, self.facts, self.story, opening):
+            self._turn_to(replace(self.story, dropped=self.story.dropped | found),
+                          frozenset((Fact.DROPPED, str(b)) for b in found))
+
+    def undrop(self, beat: BeatId) -> None:
+        """A scene that is playing wasn't waiting."""
+        if beat in self.story.dropped:
+            self._turn_to(replace(self.story, dropped=self.story.dropped - {beat}), frozenset({(Fact.DROPPED, str(beat))}))
 
     def settled(self, question: Question) -> bool:
         """Answered or left, or a scene or another question has settled it by setting its state."""

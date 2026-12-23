@@ -63,6 +63,15 @@ class Catalogue:
         return {str(s.id): s.rule for s in self.states.values() if s.rule is not None}
 
     @cached_property
+    def taken_by(self) -> Mapping[CardId, tuple[Condition, ...]]:
+        """When each card is closed by another that takes it over."""
+        out: dict[CardId, tuple[Condition, ...]] = {}
+        for card in self.cards.values():
+            for when, older in card.takes_over:
+                out[older] = (*out.get(older, ()), when)
+        return out
+
+    @cached_property
     def whens(self) -> Mapping[str, Condition]:
         """What has to hold for each scene to play, a hush included: what `waits:` reads."""
         return {str(b.id): Join(True, (b.when, b.hush)) for b in self.beats.values()}
