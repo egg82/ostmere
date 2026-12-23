@@ -34,7 +34,7 @@ def lined(*queue: Queued, rules: tuple[Rule, ...] = (), made: Catalogue = MADE) 
 
 
 def replace_queue(loop: Played, *queue: Queued) -> Played:
-    loop.economy = ordered(loop.economy, QueueSet(queue))
+    loop.economy = ordered(loop.now().town, QueueSet(queue))
     return loop
 
 

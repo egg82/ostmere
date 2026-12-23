@@ -219,7 +219,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
             case RaidsTold():
                 after = tell_raids(town.economy)
             case _:
-                after = ordered(town.economy, change)
+                after = ordered(town, change)
         for store, n in went.items():
             moved[store] = moved.get(store, 0) + n
             if more := in_piles(after, store) - in_piles(town.economy, store):

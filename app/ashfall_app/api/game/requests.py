@@ -80,6 +80,8 @@ class SetQueue(Wire):
 
     kind: Literal["set_queue"]
     queue: Annotated[list[Queued], Field(max_length=MOST_ROWS)]
+    tapped: bool = False
+    """The first is a line that the player starts now, as a tap starts a job, and not one that waits its turn."""
 
 
 class PlacePerson(Wire):

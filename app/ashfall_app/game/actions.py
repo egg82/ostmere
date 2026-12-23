@@ -67,6 +67,8 @@ class SetQueue:
     """The whole of what the player's hands do next, in order. Only the opening has one (ruling 463)."""
 
     queue: tuple[Queued, ...]
+    tapped: bool = False
+    """The first is a line the player starts now, as a tap starts a job. Without it the list is only put in order."""
 
 
 @dataclass(frozen=True)

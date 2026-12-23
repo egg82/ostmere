@@ -6,5 +6,5 @@ import type { View } from "../shell/screen";
 
 export function runOnce(view: View, card: Wire["Card"]): Action | null {
   if (card.queue_as !== "run" || card.blocked || view.queued.some((q) => q.kind === "run" && q.card === card.card)) return null;
-  return setQueue([{ kind: "run", card: card.card }, ...view.queued.map(entryOf)]);
+  return setQueue([{ kind: "run", card: card.card }, ...view.queued.map(entryOf)], true);
 }

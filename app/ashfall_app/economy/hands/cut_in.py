@@ -7,34 +7,37 @@ from ...engine.core.ids import CardId
 from ..cards import Wait, send, state_of, waits
 from ..needs.cures import cures_shown
 from ..stages import takes_hands
-from ..state import Day, Economy, QueuedTap, TapRule
+from ..state import Day, Economy, Queued, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
 from .by_share import lent
+from .line_runs import can_begin, sent_again, tapped
 
 
 def busy_with(town: Town) -> CardId | None:
-    """The card that a tap has the hands on. A line that a rule or an entry runs gives them up to any tap, and its count is kept."""
+    """The card that has the hands: one that was tapped, or a line that a rule or an entry runs. A mix has them for nobody."""
     tap = town.economy.days.get(PLAYER, Day(None)).tap
-    if tap is None or town.plan.catalogue.cards[tap].standing:
-        return None
-    return tap if town.facts.holds(town.plan.catalogue.cards[tap].when) else None
+    return tap if tap is not None and town.facts.holds(town.plan.catalogue.cards[tap].when) else None
 
 
 def line_held(town: Town, card: Card) -> CardId | None:
-    """The tapped card, a line's run too, that keeps the hands from a tap of this line. A cure isn't held: it is next in the queue."""
-    tap = town.economy.days.get(PLAYER, Day(None)).tap
-    if tap is None or tap == card.id or not card.standing or not town.facts.holds(town.plan.catalogue.cards[tap].when):
-        return None
-    return None if cures_shown(town, card) else tap
+    """The card, a line's run too, that keeps the hands from a tap of this line."""
+    busy = busy_with(town)
+    return busy if card.standing and busy != card.id and not cuts_in(town, card) else None
 
 
 def cuts_in(town: Town, card: Card) -> bool:
     """A tap of it takes the hands from the card that has them. A card that glows is to cut in here too, once a card can glow (F1h)."""
     busy = busy_with(town)
-    if busy is None or busy == card.id or not takes_hands(card, town.facts):
+    if busy is None or busy == card.id or not _ready(town, card):
         return False
-    ready = waits(town, card) == (Wait.TAP,) or lent(state_of(town.economy, card.id), card, town.facts)
-    return ready and cures_shown(town, card) and not cures_shown(town, town.plan.catalogue.cards[busy])
+    return cures_shown(town, card) and not cures_shown(town, town.plan.catalogue.cards[busy])
+
+
+def _ready(town: Town, card: Card) -> bool:
+    """A tap of it would have the hands, were they free."""
+    if card.standing:
+        return can_begin(town, card.id)
+    return takes_hands(card, town.facts) and (waits(town, card) == (Wait.TAP,) or lent(state_of(town.economy, card.id), card, town.facts))
 
 
 def sent(town: Town, card: CardId, people: tuple[PersonId, ...]) -> Economy:
@@ -42,10 +45,24 @@ def sent(town: Town, card: CardId, people: tuple[PersonId, ...]) -> Economy:
     return send(_cut(town, card) if not people and cuts_in(town, town.plan.catalogue.cards[card]) else town.economy, card, people)
 
 
+def queued(town: Town, queue: tuple[Queued, ...], starts: bool) -> Economy:
+    """The player's new list. If its first is a line that they start now and that cuts in, the line has the hands, and the job that had them
+    stands right behind it."""
+    economy = replace(town.economy, orders=replace(town.economy.orders, queue=sent_again(town.economy.orders.queue, queue)))
+    head, *rest = economy.orders.queue or (None,)
+    if not starts or not isinstance(head, QueuedRun) or not cuts_in(replace(town, economy=economy), town.plan.catalogue.cards[head.card]):
+        return economy
+    cut = _cut(replace(town, economy=replace(economy, orders=replace(economy.orders, queue=tuple(rest)))), head.card)
+    return tapped(replace(cut, orders=replace(cut.orders, queue=(head, *cut.orders.queue))), head.card)
+
+
 def _cut(town: Town, by: CardId) -> Economy:
-    """The job that had the hands keeps what is done of it, and goes to the front of the queue unless a rule that is on or an entry has it."""
+    """The job that had the hands keeps what is done of it, and goes to the front of the queue unless a rule that is on or an entry has it.
+    A line's run has its count in its entry or in `Day.bars`, and gets no entry."""
     economy, day, busy = town.economy, town.economy.days[PLAYER], busy_with(town)
     assert busy is not None
+    if town.plan.catalogue.cards[busy].standing:
+        return replace(economy, days={**economy.days, PLAYER: replace(day, tap=by)})
     state = state_of(economy, busy)
     ruled = any(isinstance(rule, TapRule) and rule.card == busy and n in day.on for n, rule in enumerate(day.rules))
     queue = economy.orders.queue

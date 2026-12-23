@@ -1491,6 +1491,12 @@ export interface components {
             kind: "set_queue";
             /** Queue */
             queue: components["schemas"]["Queued"][];
+            /**
+             * Tapped
+             * @description The first is a line that the player starts now, as a tap starts a job, and not one that waits its turn.
+             * @default false
+             */
+            tapped: boolean;
         };
         /** SetRules */
         SetRules: {

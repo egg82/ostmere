@@ -4344,6 +4344,12 @@
             "maxItems": 200,
             "title": "Queue",
             "type": "array"
+          },
+          "tapped": {
+            "default": false,
+            "description": "The first is a line that the player starts now, as a tap starts a job, and not one that waits its turn.",
+            "title": "Tapped",
+            "type": "boolean"
           }
         },
         "required": [
