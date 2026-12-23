@@ -60,6 +60,8 @@ roped = "1"
 cloth = ["_long", "2 | sub 5 5 8 13 | ramp linen | at 3 2"]
 sawn = "_bare | sub 0 5 6 12"
 iron_bound = ["_long", "rect 5 2 stone | each 0,4 0,14", "rect 5 1 stonedark | each 0,6 0,16"]
+_stiff = ["_bare", "rect 14 6 linen | at 4 3", "rect 14 1 white | at 4 3"]
+stiff = "_stiff | each 0,0 30,0 60,0 90,0"
 
 [stumps]
 axe = "1"
@@ -87,6 +89,7 @@ stumps = ["trunk_line._fork | sub 0 50 32 11 | at 0 50", "trunk_line._stump | at
 
 [notched_pole]
 pole = ["marker_stakes._bare | sub 0 8 6 9 | at 0 32", "marker_stakes._bare | sub 0 2 6 12 | each 0,10 0,21", "marker_stakes._bare", "rect 2 1 ink | each 1,6 1,11 1,16 1,21 1,26 1,31 1,36"]
+two_top = ["pole", "rect 2 2 ink | each 0,3 4,3"]
 
 [ladder]
 ladder = "1"
@@ -161,3 +164,4 @@ sticks = ["1 | sub 0 0 14 16", "line 9 8 13 11 cord", "rect 5 4 outline | at 12 
 [door_bench]
 _door = "1 | halve | sub 2 8 12 21 | turn | swap grey+blue+green+light wood"
 bench = ["rect 3 7 wooddark | each 3,6 24,6", "rect 1 7 bark | each 5,6 26,6", "_door | size 30 8"]
+turned_round = "bench | flip | row 3 34"

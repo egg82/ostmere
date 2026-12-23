@@ -57,6 +57,9 @@ _dome = "4 | sub 4 0 88 55 | clear 0 0 3 24 | clear 81 0 7 24"
 roof = "_dome"
 store = ["wall_3 | sub 2 8 72 30 | at 8 44", "4 | sub 21 55 18 29 | at 35 45", "_dome"]
 holes = "oval 4 3 ink | each 0,8 5,4 11,2 18,1 25,2 31,4 36,8 3,13 9,16 16,17 23,16 30,13"
+_side = "wall_1 | each 0,10 0,34"
+stockade_side = "wall_3 | row 2 56"
+stockade_round = ["stockade_side", "_side | each 0,14 133,14", "wall_2 | at 0 72", "wall_2 | at 102 72", "wall_gate.shut | trim | size 55 36 | at 47 72"]
 
 [charcoal_clamp]
 clamp = "1 | sub 0 0 80 44 | size 40 24 | ramp mud"
@@ -79,6 +82,10 @@ warded = ["1", "line 0 31 27 31 ink"]
 burned = ["rect 24 26 ink | at 2 2", "1 | ramp char | clear 9 4 5 17 | clear 18 13 5 13 | speck stonedark 0.05"]
 half_rebuilt = "2 | sub 13 10 26 16"
 cellar_open = ["latched", "rect 18 24 ink | at 5 3", "rect 5 24 wooddark | at 1 3"]
+_boards = ["rect 66 36 wood0", "rect 66 1 wood2", "rect 1 36 wood1 | grid 8 1 8 1 | at 6 0"]
+_shelf = ["rect 18 2 woodlight | at 40 14", "oval 7 6 linen | at 45 9", "rect 7 3 wood0 | at 45 12", "rect 3 2 green | at 47 7"]
+end_bay_open = ["_boards", "cellar_open | at 6 6", "_shelf"]
+end_bay_shut = ["_boards", "latched | at 6 6", "_shelf"]
 
 [small_huts]
 _roof = "1 | sub 0 0 92 54 | clear 0 0 8 24 | clear 85 0 7 24 | clear 0 47 92 7"
@@ -94,6 +101,42 @@ _long_wall = ["_left", "_right | sub 0 0 16 27 | row 2 16 | at 31 0", "_door | a
 _long_roof = ["_straw | sub 0 0 45 47", "_straw | sub 36 0 20 47 | row 5 20 | at 45 0", "_straw | sub 47 0 45 47 | at 143 0"]
 long = ["_long_wall | at 6 45", "_long_roof"]
 long_cut = ["rect 172 26 wood0 | at 8 22", "rect 172 1 wood1 | grid 1 5 1 5 | at 8 24", "_long_wall | sub 0 0 176 16 | at 6 8", "_long_wall | sub 0 14 176 15 | at 6 45"]
+_hut_posts = "marker_stakes._bare | sub 0 8 6 30 | each 6,26 30,22 54,22 66,26"
+_hut_walls = "_wide | at 5 27"
+_cut_narrow = ["stone_rooms.bare | sub 0 0 26 30 | at 0 26", "oval 16 20 ink | at 5 36"]
+narrow_1 = ["_cut_narrow"]
+narrow_1_fire = ["narrow_1", "opened_fire.flames | trim | at 108 40"]
+narrow_2 = ["_cut_narrow", "_hut_posts | at 48 0"]
+narrow_2_fire = ["narrow_2", "opened_fire.flames | trim | at 108 40"]
+narrow_3 = ["_cut_narrow", "_hut_posts | at 48 0", "_hut_walls | at 48 0"]
+narrow_3_fire = ["narrow_3", "opened_fire.flames | trim | at 108 40"]
+narrow_4 = ["_cut_narrow", "_hut_posts | at 48 0", "_hut_walls | at 48 0", "lane | at 46 0"]
+narrow_4_fire = ["narrow_4", "opened_fire.flames | trim | at 108 40"]
+narrow_5 = ["_cut_narrow", "_hut_posts | at 48 0", "_hut_walls | at 48 0", "lane | at 46 0", "_hut_posts | at 122 0"]
+narrow_5_fire = ["narrow_5", "opened_fire.flames | trim | at 108 40"]
+narrow_6 = ["_cut_narrow", "_hut_posts | at 48 0", "_hut_walls | at 48 0", "lane | at 46 0", "_hut_posts | at 122 0", "_hut_walls | at 122 0"]
+narrow_6_fire = ["narrow_6", "opened_fire.flames | trim | at 108 40"]
+narrow_7 = ["_cut_narrow", "_hut_posts | at 48 0", "_hut_walls | at 48 0", "lane | at 46 0", "_hut_posts | at 122 0", "_hut_walls | at 122 0", "lane | at 120 0"]
+narrow_7_fire = ["narrow_7", "opened_fire.flames | trim | at 108 40"]
+narrow_8 = ["_cut_narrow", "_hut_posts | at 48 0", "_hut_walls | at 48 0", "lane | at 46 0", "_hut_posts | at 122 0", "_hut_walls | at 122 0", "lane | at 120 0", "carts_and_sleds.whole | at 196 36"]
+narrow_8_fire = ["narrow_8", "opened_fire.flames | trim | at 108 40"]
+_cut_wide = ["stone_rooms.bare | sub 0 0 44 30 | at 0 26", "oval 34 20 ink | at 5 36"]
+wide_1 = ["_cut_wide"]
+wide_1_fire = ["wide_1", "opened_fire.flames | trim | at 108 40"]
+wide_2 = ["_cut_wide", "_hut_posts | at 48 0"]
+wide_2_fire = ["wide_2", "opened_fire.flames | trim | at 108 40"]
+wide_3 = ["_cut_wide", "_hut_posts | at 48 0", "_hut_walls | at 48 0"]
+wide_3_fire = ["wide_3", "opened_fire.flames | trim | at 108 40"]
+wide_4 = ["_cut_wide", "_hut_posts | at 48 0", "_hut_walls | at 48 0", "lane | at 46 0"]
+wide_4_fire = ["wide_4", "opened_fire.flames | trim | at 108 40"]
+wide_5 = ["_cut_wide", "_hut_posts | at 48 0", "_hut_walls | at 48 0", "lane | at 46 0", "_hut_posts | at 122 0"]
+wide_5_fire = ["wide_5", "opened_fire.flames | trim | at 108 40"]
+wide_6 = ["_cut_wide", "_hut_posts | at 48 0", "_hut_walls | at 48 0", "lane | at 46 0", "_hut_posts | at 122 0", "_hut_walls | at 122 0"]
+wide_6_fire = ["wide_6", "opened_fire.flames | trim | at 108 40"]
+wide_7 = ["_cut_wide", "_hut_posts | at 48 0", "_hut_walls | at 48 0", "lane | at 46 0", "_hut_posts | at 122 0", "_hut_walls | at 122 0", "lane | at 120 0"]
+wide_7_fire = ["wide_7", "opened_fire.flames | trim | at 108 40"]
+wide_8 = ["_cut_wide", "_hut_posts | at 48 0", "_hut_walls | at 48 0", "lane | at 46 0", "_hut_posts | at 122 0", "_hut_walls | at 122 0", "lane | at 120 0", "carts_and_sleds.whole | at 196 36"]
+wide_8_fire = ["wide_8", "opened_fire.flames | trim | at 108 40"]
 
 [reeds_and_frame]
 _stack = "1 | swap any dead"
