@@ -1,6 +1,7 @@
 """States, scenes, questions and lines."""
 from collections.abc import Mapping
 from fractions import Fraction
+from typing import Any
 
 from ...engine.core.ids import AnswerId, CardId, LineKey, OfferId
 from ..conditions import ALWAYS, Case, Cases, Value
@@ -88,16 +89,19 @@ class Lines:
             hushed = slot in TALK or slot is Slot.RETURN and r["seq"] != WAITING
             when = self.src.opened(at, when, *(self.src.quiet.get(at, ()) if slot in TALK else ()),
                                    *(self.src.hushed.get(at, ()) if hushed else ()))
-        tap = r.get("tap")
         return Line(LineKey(r["id"]), StretchId(at), slot or r["in"], exact(r["seq"]), r["who"], when, r["text"],
                     {k: self.blank(at, f) for k, f in r.get("fills", {}).items()}, read_sets(r.get("sets", {})),
-                    r.get("silent", False), Tap(tap["name"], tap["spot"]) if isinstance(tap, dict) else Tap() if tap else None,
+                    r.get("silent", False), self.tap(r.get("tap")),
                     r.get("struck", False))
+
+    def tap(self, tap: Any) -> Tap | None:
+        return None if not tap else Tap() if tap is True else Tap(tap["name"], tap["spot"])
 
     def blank(self, at: str, fill: str | Json) -> Blank:
         if isinstance(fill, str):
             return Blank((Case(ALWAYS, self.own[fill]),), "")
-        return Blank(*self.sums[at, fill["from"]])
+        cases, style = self.sums[at, fill["from"]]
+        return Blank(cases, style)
 
 
 def by_place(src: Source, lines: list[Line]) -> dict[Slot | str, tuple[Line, ...]]:

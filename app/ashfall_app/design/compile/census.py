@@ -2,7 +2,7 @@
 from collections.abc import Iterator
 from typing import Any
 
-from .source import Json, Row
+from .source import Json, Row, is_list, is_record
 
 NOTE = "words for people"
 FROM = "where the design took it from"
@@ -59,12 +59,11 @@ DROPPED = {
 
 
 def paths(value: Any, at: str = "") -> Iterator[str]:
-    if isinstance(value, dict):
-        parts: Json = value
-        for key, inner in parts.items():
+    if is_record(value):
+        for key, inner in value.items():
             yield from paths(inner, f"{at}.{key}" if at else key)
         return
-    listed: list[Any] = value if isinstance(value, list) else []
+    listed = value if is_list(value) else []
     if any(isinstance(v, dict) for v in listed):
         for inner in listed:
             yield from paths(inner, f"{at}[]" if isinstance(inner, dict) else at)

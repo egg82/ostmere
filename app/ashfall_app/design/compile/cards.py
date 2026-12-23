@@ -4,12 +4,12 @@ from fractions import Fraction
 
 from ...engine.core.ids import CardId, OfferId, SkillId, StoreId
 from ..cards import (Again, BillLine, ByCrew, ByParty, Card, Crew, Due, EachSeason, Mark, Member, Outcome, Setting, Standing)
-from ..conditions import ALWAYS, Condition, Not
+from ..conditions import ALWAYS, Condition, Not, Value
 from ..effects import CrewTarget, Effect, PersonTarget, StateTarget, Target, Who
 from ..ids import PLAYER, BillId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId, StretchId
 from ..sets import read_sets
 from ..targets import exact
-from .source import Json, Source, both
+from .source import Json, Source, both, is_record
 from .story import people
 
 LAID_UP = ("stay_off", "laid_up", "second_hurt", "frost_3_down", "frost_4_down", "frost_5_down", "clawed_down", "guard_hurt",
@@ -17,6 +17,10 @@ LAID_UP = ("stay_off", "laid_up", "second_hurt", "frost_3_down", "frost_4_down",
 """EN106's states. Each names whoever goes on no walk."""
 NEVER: Condition = Not(ALWAYS)
 STANDS_IN = {"second_hurt": "second_off"}
+
+
+def choices(values: list[Value]) -> tuple[Value, ...]:
+    return tuple(values)
 
 
 class Cards:
@@ -28,7 +32,7 @@ class Cards:
         standing = r.get("kind") == "standing"
         skill = src.cases(r.get("skill"), "skill", lambda s: None if s is None else SkillId(s))
         setting: Json | list[Json] = r.get("setting") or list[Json]()
-        settings = [setting] if isinstance(setting, dict) else setting
+        settings = setting if isinstance(setting, list) else [setting]
         paid = [(self.effects.get(EffectId(f"{at}/{name}/pays/{n}")), p.get("stage")) for n, p in enumerate(r["pays"])]
         season = again.removeprefix("season:") if again and again.startswith("season:") else None
         return Card(
@@ -42,7 +46,7 @@ class Cards:
             tuple(Outcome(OutcomeId(o["id"]), src.when(o.get("when")), src.cases(o["odds"], "odds", exact), read_sets(o["sets"]))
                   for o in r.get("outcomes", ())),
             src.when(r.get("odds_known")),
-            tuple(Setting(StateId(s["state"]), src.cases(s["values"], "values", tuple)) for s in settings),
+            tuple(Setting(StateId(s["state"]), src.cases(s["values"], "values", choices)) for s in settings),
             self.standing(r) if standing else None, src.when(r["until"]) if "until" in r else None,
             Again.NIGHT if again == "night" else EachSeason(season) if season
             else both(src.when(again), *src.shut.get(name, ())) if again else None,
@@ -88,13 +92,14 @@ class Cards:
 
     def doer(self, r: Json) -> ByParty | ByCrew:
         who, crew = r["who"], self.crew_of(r)
-        if isinstance(who, dict):
+        if is_record(who):
             return self.party(r, who)
+        along: list[str | Json] = crew.get("with", [])
         kinds: dict[str, Who | None] = {"anyone": None, "player": PersonTarget(PLAYER)}
         lead = (CrewTarget(CrewId(crew["of"])) if crew["kind"] == "crew" else StateTarget(StateId(crew["of"]))
                 if crew["kind"] == "state" else kinds[crew["kind"]])
         per: Target | None = self.src.targets.reach("per", crew["per"]).targets[0] if "per" in crew else None
-        return ByCrew(lead, crew.get("slots"), per, tuple(self.member(m) for m in crew.get("with", ())))
+        return ByCrew(lead, crew.get("slots"), per, tuple(self.member(m) for m in along))
 
     def party(self, r: Json, who: Json) -> ByParty:
         src = self.src

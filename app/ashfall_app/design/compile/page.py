@@ -6,7 +6,7 @@ from ..conditions import ALWAYS, Case, Cases, Condition
 from ..ids import PersonId
 from ..records import Screen
 from .census import DROPPED
-from .source import Json, Source
+from .source import Json, Source, is_list, is_record
 
 KEYS = {"people": "person", "pages": "place", "pictures": "picture", "handover": "name", "sum-names": "name"}
 KINDS = ("scene", "people", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names")
@@ -43,22 +43,19 @@ class Pages:
 
     def field(self, kind: str, at: str, key: str, value: Any) -> object:
         if key in NAMES.get(kind, ()):
-            several: list[str] = value if isinstance(value, list) else []
-            return tuple(self.names(kind, at, n) for n in several) if isinstance(value, list) else self.names(kind, at, str(value))
+            return tuple(self.names(kind, at, str(n)) for n in value) if is_list(value) else self.names(kind, at, str(value))
         if kind == "scene" and key == "until":
             return self.src.when(str(value))
         return self.plain(kind, key, value)
 
     def plain(self, kind: str, key: str, value: Any) -> object:
         """Lists as tuples, and a list of {"when", key} as cases."""
-        if isinstance(value, dict):
-            parts: Json = value
-            return {k: self.plain(kind, k, v) for k, v in parts.items() if f"{key}.{k}" not in DROPPED.get(kind, {})}
-        if isinstance(value, list):
-            listed: list[Any] = value
-            if listed and isinstance(listed[0], dict) and "when" in listed[0]:
+        if is_record(value):
+            return {k: self.plain(kind, k, v) for k, v in value.items() if f"{key}.{k}" not in DROPPED.get(kind, {})}
+        if is_list(value):
+            if value and is_record(value[0]) and "when" in value[0]:
                 return self.src.cases(value, key, lambda v: v)
-            return tuple(self.plain(kind, key, v) for v in listed)
+            return tuple(self.plain(kind, key, v) for v in value)
         return value
 
     def all(self) -> tuple[Screen, ...]:

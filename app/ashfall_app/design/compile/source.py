@@ -3,7 +3,7 @@ import json
 import re
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, TypeGuard
 
 from ...engine.core.ids import StoreId
 from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Join, Not
@@ -42,6 +42,14 @@ def read(files: Mapping[str, str]) -> dict[str, list[Row]]:
         rows = [text] if kind == "stretch" else [line for line in text.splitlines() if line.strip()]
         out.setdefault(kind, []).extend((at, json.loads(line)) for line in rows)
     return out
+
+
+def is_list(value: object) -> TypeGuard[list[Any]]:
+    return isinstance(value, list)
+
+
+def is_record(value: object) -> TypeGuard[Json]:
+    return isinstance(value, dict)
 
 
 def both(*parts: Condition) -> Condition:
@@ -97,7 +105,7 @@ class Source:
 
     def cases[T](self, value: Any, key: str, make: Callable[[Any], T]) -> Cases[T]:
         """A value, or the sheets' list of {"when", key}, first match first."""
-        listed: list[Any] = value if isinstance(value, list) else []
+        listed = value if is_list(value) else []
         if listed and isinstance(listed[0], dict) and "when" in listed[0]:
             return tuple(Case(self.when(c["when"]), make(c[key])) for c in listed)
         return (Case(ALWAYS, make(value)),)
