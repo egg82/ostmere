@@ -49,7 +49,7 @@
 {"field": "unit", "value": "days_ahead", "what": "a count of days ahead"}
 {"field": "unit", "value": "days_of_four", "what": "a count of days of four"}
 {"field": "unit", "value": "entries", "what": "a count of entries"}
-{"field": "unit", "value": "evenings", "what": "a count of evenings"}
+{"field": "unit", "value": "evenings", "what": "a count of evenings; of somebody's hours, six hand-hours each"}
 {"field": "unit", "value": "flag", "what": "1 is yes, 0 is no"}
 {"field": "unit", "value": "fraction", "what": "part of what it acts on, one being all"}
 {"field": "unit", "value": "fraction_of_base", "what": "part of the run's base price"}
