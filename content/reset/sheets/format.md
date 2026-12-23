@@ -424,13 +424,13 @@ The first two days are the stretch `i-0`. The files and fields below, `second_da
 | File | One record is | Fields |
 |---|---|---|
 | `opens.jsonl` | when a store or a skill first shows | `id`, `kind` (`store`, `skill`), `when`, `source` |
-| `thresholds.jsonl` | the amount that sets a flag | `state`, `measures` (`store`, `skill`, `practice`, `need`, `running`), `of`, `set` (`at_most`, `at_least`), `level`, `ends`, `source` |
+| `thresholds.jsonl` | the amount that sets a flag | `state`, `measures` (`store`, `skill`, `practice`, `need`, `running`, `rules`), `of`, `set` (`at_most`, `at_least`), `level`, `ends`, `source` |
 | `needs.jsonl` | one thing the player's body needs | `need` (a store), `fill`, `slows`, `told`, `source` |
 | `carried.jsonl` | one thing that lasts past the opening | `keeps`, `id`, and what that kind of `keeps` asks for |
 | `ui-words.jsonl`, `sums.jsonl`, `targets.jsonl` | one row that the opening adds to the shared list of that name | as in the shared list |
 
 - A store or a skill with no record in `opens.jsonl` never shows while the opening lasts. The parts of the page (`book`, `mix`, `ring`, `ledger`, `craft`) open by the `when` of the `screen` record with that id, and each needs one.
-- A flag in `thresholds.jsonl` is marked `odd` and has one record. `practice` is the hand-hours the player has put into a skill. `running` is 1 while the card has hands on it, somebody out or a stage passing by itself. The flag is cleared once the amount is past `ends`, which is never on the side of `level` that sets it. Between the two it stays as it was. With `ends` null it is cleared as soon as `level` no longer holds.
+- A flag in `thresholds.jsonl` is marked `odd` and has one record. `practice` is the hand-hours the player has put into a skill. `rules` is how many rules the player has made for a crew, the one that `of` names. `running` is 1 while the card has hands on it, somebody out or a stage passing by itself. The flag is cleared once the amount is past `ends`, which is never on the side of `level` that sets it. Between the two it stays as it was. With `ends` null it is cleared as soon as `level` no longer holds.
 - In `needs.jsonl`, `fill` is what meets the need: a `rate` or a `card`, not both, with its `amount` and `times`, a list of `{"when", "by"}`. `slows` is `{"state", "when", "hands"}`. Either may be null. `told` is `{"state", "opens", "tone", "rate"}`, with a `tone` of `cold`, `hungry` or `tired`. The number shown is that rate's, or the slower hands' where there is a `slows`, and then `rate` is null.
 - What `carried.jsonl` doesn't list ends with the stretch. By what `keeps` says:
   - `state`: it stays as it is set. `count`: it is set to `amount`.
