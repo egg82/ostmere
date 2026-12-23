@@ -198,7 +198,7 @@ def largest_mix() -> r.Shown:
              d.MixRule(kind="mix", when=d.SeasonIs(kind="season", season_id="wet"), mix="m1"), d.MixRule(kind="mix", when=d.Otherwise(kind="otherwise"), mix="m1"),
              d.TapRule(kind="tap", when=d.StoreLevel(kind="store", store="s01", over=False, level_units=2000, until_units=4000), card="c01", name=card(1).name)]
     queued = [d.TapRow(kind="tap", card="c01", name=card(1).name, until_stages=2), d.RunRow(kind="run", card="c02", name=card(2).name, done_work=3600, work=7200),
-              d.MixRow(kind="mix", mix="m2", name="Sundays", until=d.StoreReached(kind="store", store="s01", name=STORES[1].name, level_units=4000))]
+              d.MixRow(kind="mix", mix="m2", name="Sundays", until=d.StoreReached(kind="store", store="s01", name=STORES[1].name, level_units=40 * Q))]
     waste = d.Waste(card="c04", store="s04", name="marbles", wasted=1600)
     claims = [("e2", "The first coat on the mill", 5000, False), ("e3", "What you promised the bakery", 4000, False),
               ("e4", "Carrying the ladder home", 2500, True)]

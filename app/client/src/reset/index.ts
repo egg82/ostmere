@@ -16,6 +16,7 @@ import "./css/head.css";
 import "./css/scene.css";
 import "./css/questions.css";
 import "./css/work.css";
+import "./css/queue.css";
 import "./css/party.css";
 import "./css/mixes.css";
 import "./css/places.css";

@@ -8,6 +8,7 @@ import type { View } from "../shell/screen";
 import { CardRow } from "./card";
 import { going, type Card } from "./facts";
 import { Looked } from "./looked";
+import { queueList } from "../queue/list";
 
 type Group = NonNullable<Card["group"]>;
 const GROUPS: readonly { group: Group; word: "heading/new" | "heading/under_way" | "heading/could_start" }[] = [
@@ -32,7 +33,8 @@ export function workPage(ctx: TabContext): Tab {
   const empty = el("p", "work-empty");
   const standing = el("nav", "standing");
   const day = dayEntry(ctx, ctx.toDay);
-  node.append(day.node, ...groups.map((g) => g.box), empty, standing);
+  const queue = queueList(ctx);
+  node.append(day.node, queue.node, ...groups.map((g) => g.box), empty, standing);
   let rows = new Map<string, CardRow>();
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
@@ -62,6 +64,7 @@ export function workPage(ctx: TabContext): Tab {
     empty.textContent = groups.every((g) => g.box.hidden) ? ctx.word("work_empty") : "";
     empty.hidden = empty.textContent === "";
     day.draw(view);
+    queue.draw(view);
     drawStanding(ctx, view, standing, places);
     steady();
   }
