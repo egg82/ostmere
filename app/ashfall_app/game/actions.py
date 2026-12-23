@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from enum import Enum
 
 from ..design.conditions import Value
-from ..design.ids import BeatId, BillId, CrewId, PersonId, PlaceId, StateId
+from ..design.ids import BeatId, BillId, ConsumerId, CrewId, PersonId, PlaceId, StateId
 from ..economy.state import MixRule, PartyRule
 from ..engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, StoreId
 from ..engine.mixes.mixes import Mix
@@ -20,7 +20,7 @@ class GiveAnswer:
 @dataclass(frozen=True)
 class Send:
     """Sends a party, or starts a card that waits for a tap (nobody named). An empty party on a card that is running takes its
-    people off after this trip."""
+    people off after this trip. On a card that goes again by itself, it names who goes from the next trip on."""
 
     card: CardId
     people: tuple[PersonId, ...]
@@ -80,7 +80,7 @@ class SetOrder:
 @dataclass(frozen=True)
 class SplitStore:
     store: StoreId
-    shares_bp: tuple[tuple[CardId, int], ...]
+    shares_bp: tuple[tuple[ConsumerId, int], ...]
 
 
 @dataclass(frozen=True)
