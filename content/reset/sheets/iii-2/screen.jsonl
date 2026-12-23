@@ -4,7 +4,7 @@
 {"id": "line_blind", "when": "party:meet_walk>=1 & !days:meet_walk>=1", "why": "r_line_blind: the line's page says nobody is reading it today"}
 {"id": "road_red", "when": "seen:fire_1 & !seen:pot & !seen:met_home", "why": "The top of the town view has a red smear in the fog at night, larger after fire_2"}
 {"id": "glow_yard", "when": "seen:B29", "why": "The yard is lit red from the forge at night, from here on"}
-{"id": "snd_trench", "when": "stage:forge>=1 & !done:forge", "sound": "several spades, out of time with each other", "piece": "spades", "why": "The forge's work, by day", "plays": "bed", "at": "town"}
+{"id": "snd_trench", "when": "stage:forge>=1 & !done:forge", "sound": "several spades, out of time with each other", "piece": ["spades", "spade_other"], "asset": ["spades", "spade_other"], "why": "The forge's work, by day", "plays": "bed", "at": "town"}
 {"id": "snd_hall_full", "when": "seen:full_hall & !done:second_house", "sound": "a great many people breathing and turning over", "piece": "breathing_many", "why": "The hall, or the racks, at night", "plays": "bed", "at": "town"}
 {"id": "snd_buckets", "when": "seen:full_hall & !days:full_hall>=1", "sound": "two wooden buckets hitting a floor, and water", "piece": ["wood_knock", "splash"], "asset": ["wood_knock", "splash"], "why": "full_hall", "plays": "once"}
 {"id": "snd_bellows", "when": "seen:B29", "sound": "missing: one slow breath of a bellows, then another", "why": "The forge, while anybody works at it", "plays": "bed", "at": "town"}
