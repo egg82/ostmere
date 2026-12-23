@@ -44,7 +44,7 @@
 {"state": "first_scavenge_opening", "measures": "store", "of": "stones", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml triggers t_nail"}
 {"state": "scavenging_level_2", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 2, "ends": null, "source": "opening.toml triggers t_flint"}
 {"state": "scavenging_level_3", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 3, "ends": null, "source": "opening.toml triggers t_flint_2"}
-{"state": "woodcutting_running", "measures": "running", "of": "woodcutting", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml triggers t_stack"}
+{"state": "first_woodcutting", "measures": "practice", "of": "woodcutting", "set": "at_least", "level": "1/900", "ends": null, "source": "opening.toml triggers t_stack"}
 {"state": "first_forage", "measures": "store", "of": "roots", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml triggers t_first_roots"}
 {"state": "scavenging_level_4", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 4, "ends": null, "source": "days/week_one/day_one.toml triggers t_wire_1"}
 {"state": "scavenging_level_5", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 5, "ends": null, "source": "days/week_one/day_one.toml triggers t_wire_2"}

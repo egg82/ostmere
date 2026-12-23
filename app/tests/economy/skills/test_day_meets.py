@@ -7,7 +7,8 @@ import pytest
 
 from ashfall_app.design.cards import Card
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact
-from ashfall_app.design.effects import Do, Effect, Laid, On, Per, PersonTarget, SkillTarget
+from ashfall_app.design.effects import Do, Effect, On, Per, PersonTarget, SkillTarget
+from ashfall_app.design.parts.kept import Laid
 from ashfall_app.design.ids import PLAYER, EffectId
 from ashfall_app.economy.hands.people import hands_now
 from ashfall_app.economy.loop import Asks

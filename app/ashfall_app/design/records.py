@@ -23,6 +23,8 @@ class Measures(Enum):
 
     STORE = "store"
     SKILL = "skill"
+    PRACTICE = "practice"
+    """Of a skill too, in the hand-hours the player has put into it."""
     NEED = "need"
     RUNNING = "running"
     """1 while the card has hands on it, somebody out or a stage that passes by itself, else 0."""
