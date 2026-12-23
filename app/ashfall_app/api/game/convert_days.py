@@ -33,10 +33,10 @@ def _when(k: RuleKind) -> days.When:
             return days.Otherwise(kind="otherwise")
 
 
-def _rule(n: Names, r: Rule) -> days.MixRule | days.ShownTapRule:
+def _rule(n: Names, r: Rule) -> days.MixRule | days.TapRule:
     if isinstance(r, TapRule):
         w = r.when
-        return days.ShownTapRule(kind="tap", card=r.card, name=n(Named.CARD, r.card),
+        return days.TapRule(kind="tap", card=r.card, name=n(Named.CARD, r.card),
                                  when=days.StoreLevel(kind="store", store=w.store, over=w.over, level_units=w.level, until_units=w.until))
     return days.MixRule(kind="mix", when=_when(r.when), mix=r.mix)
 

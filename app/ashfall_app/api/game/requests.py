@@ -2,12 +2,12 @@
 is refused as stale, and nothing of the request is applied."""
 from typing import Annotated, Literal
 
-from pydantic import Field
+from pydantic import Field, field_validator
 
 from ...game.actions import OrderList
 from ...game.calendar import DAY
 from .base import Id, SceneId, Share, Wire, Words
-from .days import Part, Queued, Rule
+from .days import Part, Queued, Rule, TapRule
 
 MOST_PEOPLE = 64
 MOST_ROWS = 200
@@ -65,6 +65,13 @@ class SetRules(Wire):
     kind: Literal["set_rules"]
     owner: Id
     rules: Annotated[list[Rule], Field(max_length=MOST_ROWS)]
+
+    @field_validator("rules")
+    @classmethod
+    def _no_names(cls, rules: list[Rule]) -> list[Rule]:
+        if any(isinstance(rule, TapRule) and rule.name is not None for rule in rules):
+            raise ValueError("a rule is sent with no name")
+        return rules
 
 
 class SetQueue(Wire):

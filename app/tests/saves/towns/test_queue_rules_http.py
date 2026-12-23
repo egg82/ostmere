@@ -85,9 +85,10 @@ def test_a_rule_that_taps_is_sent_and_shown_beside_one_with_a_mix(town: Town) ->
     assert page.done(_queue())["days"][0]["rules"] == shown, "and it is still there when the view is read again"
 
 
-def test_a_rule_that_taps_takes_a_stores_level_only(town: Town) -> None:
+@pytest.mark.parametrize("rule", [{"kind": "tap", "when": {"kind": "otherwise"}, "card": "rack"},
+                                  {"kind": "tap", "when": LOW, "card": "rack", "name": "mine"}])
+def test_a_rule_that_taps_takes_a_stores_level_only_and_no_name(town: Town, rule: dict[str, Any]) -> None:
     page = Page(town)
-    rule = {"kind": "tap", "when": {"kind": "otherwise"}, "card": "rack"}
     r = town.post("/act", {"after": page.view["actions"], "action": {"kind": "set_rules", "owner": "player", "rules": [rule]}})
     assert r.status_code == 422, r.text
 

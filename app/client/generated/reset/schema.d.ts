@@ -516,7 +516,7 @@ export interface components {
             /** @description The mix that runs now, which a rule may have put over it. */
             running: components["schemas"]["Id"] | null;
             /** Rules */
-            rules: components["schemas"]["ShownRule"][];
+            rules: components["schemas"]["Rule"][];
             /**
              * Passed
              * @description The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run.
@@ -1512,20 +1512,6 @@ export interface components {
             kind: "view";
             view: components["schemas"]["View"];
         };
-        ShownRule: components["schemas"]["MixRule"] | components["schemas"]["ShownTapRule"];
-        /** ShownTapRule */
-        ShownTapRule: {
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            kind: "tap";
-            /** @description A store's level. No other kind is taken. */
-            when: components["schemas"]["When"];
-            card: components["schemas"]["Id"];
-            /** @description The card's, which may not be on screen. */
-            name: components["schemas"]["Words"];
-        };
         /** Skill */
         Skill: {
             skill: components["schemas"]["Id"];
@@ -1748,6 +1734,11 @@ export interface components {
             /** @description A store's level. No other kind is taken. */
             when: components["schemas"]["When"];
             card: components["schemas"]["Id"];
+            /**
+             * @description The card's, which may not be on screen. Every rule that is shown has it; one that is sent has none.
+             * @default null
+             */
+            name: components["schemas"]["Words"] | null;
         };
         /**
          * Thing

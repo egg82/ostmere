@@ -71,6 +71,8 @@ class TapRule(Wire):
     when: When
     """A store's level. No other kind is taken."""
     card: Id
+    name: Words | None = None
+    """The card's, which may not be on screen. Every rule that is shown has it; one that is sent has none."""
 
     @field_validator("when")
     @classmethod
@@ -81,14 +83,6 @@ class TapRule(Wire):
 
 
 type Rule = Annotated[MixRule | TapRule, Field(discriminator="kind")]
-
-
-class ShownTapRule(TapRule):
-    name: Words
-    """The card's, which may not be on screen."""
-
-
-type ShownRule = Annotated[MixRule | ShownTapRule, Field(discriminator="kind")]
 
 
 class TapEntry(Wire):
@@ -203,7 +197,7 @@ class Day(Wire):
     """The mix the player chose."""
     running: Id | None
     """The mix that runs now, which a rule may have put over it."""
-    rules: list[ShownRule]
+    rules: list[Rule]
     passed: list[int]
     """The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run."""
     full: list[Waste]
