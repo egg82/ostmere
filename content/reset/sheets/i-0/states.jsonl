@@ -116,3 +116,20 @@
 {"id": "smoke_catch_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/build.py layer meat_on_rack"}
 {"id": "smoke_roots_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/build.py layer meat_on_rack"}
 {"id": "n1_ruled", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_her_rule"}
+{"id": "gather_wood_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}
+{"id": "woodcutting_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}
+{"id": "scavenge_opening_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}
+{"id": "forage_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}
+{"id": "rest_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}
+{"id": "clear_spot_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}
+{"id": "knap_edge_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}
+{"id": "roast_roots_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}
+{"id": "sit_up_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}
+{"id": "look_out_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}
+{"id": "set_snare_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}
+{"id": "build_lean_to_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}
+{"id": "build_larder_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}
+{"id": "build_smoke_rack_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}
+{"id": "give_stool_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}
+{"id": "build_shelter_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}
+{"id": "build_woodstack_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/cast/player_layers.py, the player at the job"}

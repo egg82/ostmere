@@ -154,7 +154,9 @@ def write(out: Path, table: Mapping[str, Row], order: Iterable[str], book: Mappi
     manifest: dict[str, Row] = {}
     for piece in order:
         done[piece] = make(table[piece], book, packs, done)
-        shown = {n: shown_as(table[piece], i) for n, i in done[piece].items() if not n.startswith("_")}
+        cut_already = {n for n, v in book.get(piece, {}).items() if isinstance(v, dict) and "today" in v}
+        """A person's state from today's scene code is at the scene's scale already (pieces/people/at_work.py)."""
+        shown = {n: i if n in cut_already else shown_as(table[piece], i) for n, i in done[piece].items() if not n.startswith("_")}
         stands = {}
         if table[piece].get("from") == "today":
             stands = {"foot": today.foot(shown)}

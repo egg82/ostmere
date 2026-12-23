@@ -1057,6 +1057,23 @@
 {"person": "player", "pose": "with nothing in their hands", "state": "standing", "fit": "best", "wants": null}
 {"person": "player", "pose": "with the party", "state": "standing", "fit": "best", "wants": null}
 {"person": "player", "pose": "with the party, at the place the last scene left them", "state": "standing", "fit": "best", "wants": null}
+{"person": "player", "pose": "up from where they lay", "state": "stood_up", "fit": "best", "wants": null}
+{"person": "player", "pose": "carrying an armful of wood", "state": "carrying", "fit": "best", "wants": null}
+{"person": "player", "pose": "picking through the stones", "state": "picking", "fit": "best", "wants": null}
+{"person": "player", "pose": "sat against the wall", "state": "against_wall", "fit": "best", "wants": null}
+{"person": "player", "pose": "kneeling at the work", "state": "kneeling_work", "fit": "best", "wants": null}
+{"person": "player", "pose": "crouched at the snare", "state": "snaring", "fit": "best", "wants": null}
+{"person": "player", "pose": "knapping", "state": "knapping", "fit": "best", "wants": null}
+{"person": "player", "pose": "knapping on the stool", "state": "knapping_seated", "fit": "best", "wants": null}
+{"person": "player", "pose": "roasting", "state": "roasting", "fit": "best", "wants": null}
+{"person": "player", "pose": "roasting on the stool", "state": "roasting_seated", "fit": "best", "wants": null}
+{"person": "player", "pose": "reading", "state": "reading", "fit": "best", "wants": null}
+{"person": "player", "pose": "reading on the stool", "state": "reading_seated", "fit": "best", "wants": null}
+{"person": "player", "pose": "sitting up late on the stool", "state": "sitting_up", "fit": "best", "wants": null}
+{"person": "player", "pose": "sitting up with no stool", "state": "sitting_up_low", "fit": "best", "wants": null}
+{"person": "player", "pose": "looking out at the ridge", "state": "looking_out", "fit": "best", "wants": null}
+{"person": "player", "pose": "building", "state": "building", "fit": "best", "wants": null}
+{"person": "player", "pose": "giving up the stool", "state": "giving", "fit": "best", "wants": null}
 {"person": "player_older", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "player_older", "pose": "sitting down to do something that used to be done standing", "state": "sitting", "fit": "best", "wants": null}
 {"person": "player_older", "pose": "standing with one hand on the wall", "state": "standing", "fit": "best", "wants": null}
