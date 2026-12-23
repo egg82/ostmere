@@ -90,7 +90,7 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     def inside(x: int, y: int) -> bool:
         return 0 <= x <= size[0] and 0 <= y <= size[1] + _HALF
 
-    pieces = tuple(files.piece(p) for p in placed.pieces() if inside(p.x, p.y))
+    pieces = tuple(files.piece(p) for p in placed.pieces(inside))
     figures = tuple(files.figure(f) for f in sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)) if inside(f.x, f.y))
     built = (first(catalogue.cards[card].spot, facts.holds) for card in now.built)
     return Picture(name, "" if page is None else _said(page.fields["name"], facts) or "", *size, light,

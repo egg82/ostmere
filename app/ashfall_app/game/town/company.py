@@ -94,13 +94,14 @@ class Placed:
         found = ((person, got, self.person(person)) for person, got in self.people.items())
         return tuple(FigureView(person, got.piece, got.pose, *at) for person, got, at in found if at is not None)
 
-    def pieces(self) -> tuple[PieceView, ...]:
-        """One whose row shows nothing now isn't drawn, but what goes with it still has its place."""
+    def pieces(self, inside: Callable[[int, int], bool]) -> tuple[PieceView, ...]:
+        """One whose row shows nothing now isn't drawn, but what goes with it still has its place. `inside` is asked of where a thing
+        stands: a drawing may hang over the edge."""
         order = [*Layer]
         out: list[PieceView] = []
         for ident, record in self.scene.items():
             at, cases = self.piece(ident), self.states.get((ident, self.side))
             state = None if cases is None else first(cases, self.facts.holds)
-            if at is not None and (cases is None or state is not None):
+            if at is not None and inside(*at) and (cases is None or state is not None):
                 out.append(PieceView(str(record.fields["piece"]), state, *self.feet.get(ident, at), layer=self.layers.get(ident, Layer.STANDING)))
         return tuple(sorted(out, key=lambda p: (order.index(p.layer), p.y, p.x)))
