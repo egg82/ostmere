@@ -29,7 +29,7 @@ USUAL, FEWEST = 100, 100
 """An act with a sheet that says its `visits` is walked by fewer players, for as many visits as RUNS players of the USUAL number would make,
 but never by fewer than FEWEST."""
 CACHE = Path.home() / ".cache/reset-sheets"
-CACHE_DAYS = 7
+CACHE_DAYS = 2
 JOBS = max(1, min(8, (os.cpu_count() or 2) // 2))
 """Processes a check walks with: half the machine at most, since several checks often run at once."""
 
