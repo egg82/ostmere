@@ -67,7 +67,8 @@ may import, so no clock, disk or unseeded chance gets in.
 A sheet record's field may be a list of cases (a page's `name`): read it with `design.sides.words` and
 `design.evaluate.first`, never `str()`. `content/reset/released.jsonl`, the compile step's second input, holds an
 `{"id":"<kind>/<id>"}` row for each id a release had, marked `"gone": true` once taken out. Somebody with no
-`<person>_is` state is in town once any picture record of theirs holds.
+`<person>_is` state is in town while the first record of theirs that holds has them by day at a spot in one of the town's
+pictures; a picture draws them wherever their records put them.
 
 ### `economy`: stores, cards, people's time
 
