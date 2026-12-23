@@ -9,7 +9,7 @@ from .cards import BillLine, ByCrew, Card, Crew
 from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value
 from .effects import Effect, On, StateTarget
 from .ids import BeatId, EffectId, PersonId, StateId, SumId
-from .records import Beat, Line, Question, Screen, Slot, StateDef, Stretch
+from .records import Beat, Level, Line, OnInstant, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
 
 CATALOGUE_FORMAT = 1
@@ -114,6 +114,15 @@ class Catalogue:
     def whens(self) -> Mapping[str, Condition]:
         """What has to hold for each scene to play, a hush included: what `waits:` reads."""
         return {str(b.id): Join(True, (b.when, b.hush)) for b in self.beats.values()}
+
+    @cached_property
+    def lands_now(self) -> tuple[Beat, ...]:
+        return tuple(b for b in self.beats.values() if isinstance(b.lands, OnInstant))
+
+    @cached_property
+    def levels(self) -> Mapping[StateId, Level]:
+        """The states that an amount sets."""
+        return {s.id: s.level for s in self.states.values() if s.level is not None}
 
     @cached_property
     def settles_by(self) -> frozenset[StateId]:

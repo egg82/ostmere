@@ -148,6 +148,7 @@ def story(ids: Ids) -> Story:
         last_return=LineKey("l_return_3"),
         opened=frozenset(StretchId(s) for s in ids.stretches),
         ended=frozenset({StretchId("iv-1")}),
+        landed=(replace(scene, beat=BeatId(ids.seen[0])),),
     )
 
 

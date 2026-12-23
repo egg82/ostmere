@@ -13,6 +13,7 @@ from ..design.records import Question
 from ..engine.core.ids import SkillId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .hands.bar import is_full
+from .limits import levels
 from .plan import FOOD, Plan
 from .shares import NONE, Table, Worker
 from .stores import DRY_WOOD, EMPTY, MEALS, POT_STANDS, Town, amount_in, is_out, tonight
@@ -118,6 +119,19 @@ def _no_meal(seen: Seen) -> bool:
     return seen.town.facts.holds(POT_STANDS) and is_out(seen.town, MEALS)
 
 
+LONG = 30 * 24
+"""Hours of meals that are more than enough to start counting: design session 19's "past thirty days" (stores_long)."""
+
+
+def _long(seen: Seen) -> int:
+    """The least the meals store holds for more than that, by what is in it. None where nothing eats."""
+    return int(LONG * seen.table.draws(MEALS) * QUANTITY_SCALE) + 1
+
+
+def _lasts_long(seen: Seen) -> bool:
+    return bool(seen.table.draws(MEALS)) and amount_in(seen.town.economy, MEALS) >= _long(seen)
+
+
 def _two_days(seen: Seen) -> int:
     """The same by day as by night."""
     nights = tonight(seen.town, DRY_WOOD)
@@ -191,6 +205,8 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "hair_six": _at_least("wolf_hair", 6), "poles_enough": _at_least("long_poles", 24), "cord_enough": _at_least("cord", 480),
     "dust_full": _from("dust", 120 * QUANTITY_SCALE + 1),
     "wood_lean": Row(_lean, lambda seen: ((DRY_WOOD, _two_days(seen)),)),
+    "stores_long": Row(_lasts_long, lambda seen: ((MEALS, _long(seen)),)),
+    "stores_hold": Row(lambda seen: seen.table.falls(MEALS) <= 0),
     "stores_full": Row(lambda seen: seen.full.issuperset(FOOD)),
     "chitin_full": Row(lambda seen: _full_for_a_week(seen, CHITIN)), "other_full": Row(_other_full),
     "store_week": Row(lambda seen: any(_full_for_a_week(seen, s) for s in FOOD)),
@@ -205,7 +221,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
 OWED: Mapping[str, tuple[str, ...]] = {
     "E3": ("heap", "near_roots", "short_night", "jobs_over", "trade_most", "trade_least",
            "trade_tried_all", "vincent_high", "anne_high", "ursula_high", "oliver_high"),
-    "E5": ("stores_long", "beds_more", "tahr_short", "party_out", "most_sent", "guard_hurt", "house_hurt", "house_mark_full",
+    "E5": ("beds_more", "tahr_short", "party_out", "most_sent", "guard_hurt", "house_hurt", "house_mark_full",
            "game:mark"),
     "E8": ("name_never",), "E9": ("page_unread",),
     "E10": ("shelves_full", "oil_short", "oil_full", "relay_short", "runs_down"),
@@ -221,7 +237,9 @@ OWED: Mapping[str, tuple[str, ...]] = {
 
 def check(catalogue: Catalogue) -> None:
     """Raises for a count that nothing works out and no item owes, and for a name that is on the list for nothing."""
-    counted = {s.id for s in catalogue.states.values() if s.measured}
+    counted = {s.id for s in catalogue.states.values() if s.measured and s.level is None}
+    if both := catalogue.levels.keys() & ROWS.keys():
+        raise ValueError(f"{sorted(both)} have a level in the sheets and a row in economy/measures.py")
     owed = [StateId(name) for names in OWED.values() for name in names]
     if lost := counted - ROWS.keys() - set(owed):
         raise ValueError(f"nothing counts {sorted(lost)}: give each a row in economy/measures.py")
@@ -234,8 +252,8 @@ def rows_of(catalogue: Catalogue) -> dict[StateId, Row]:
 
 
 def counts(seen: Seen) -> dict[StateId, Value]:
-    return {name: row.value(seen) for name, row in rows_of(seen.town.plan.catalogue).items()}
+    return {**{name: row.value(seen) for name, row in rows_of(seen.town.plan.catalogue).items()}, **levels.held(seen.town, seen.table)}
 
 
 def turns(seen: Seen) -> list[Turn]:
-    return [turn for row in rows_of(seen.town.plan.catalogue).values() for turn in row.turns(seen)]
+    return [*(turn for row in rows_of(seen.town.plan.catalogue).values() for turn in row.turns(seen)), *levels.turns(seen.town.plan.catalogue)]

@@ -32,6 +32,7 @@ from .state import CardState, Economy, Finished, Trip
 from .bill.prices import at_once
 from .limits.floors import backings_now
 from .limits.held import how_held
+from .limits.levels import kept
 from .limits.pools import POOLED, pool_left
 from .skills.learning import lifted, practised, turns_at
 from .stores import (Backing, Town, amount_in, cap, is_out, lesser_heat_now, open_backings, put, uses, wanting)
@@ -254,12 +255,14 @@ def after(at: Instant, to: int) -> Economy:
 
 
 def _noted(at: Instant) -> Economy:
-    """Who lives off what comes in, since when each store has been full, and which rules a store has set off."""
+    """Who lives off what comes in, since when each store has been full, which states a level has set, and which rules a store has
+    set off."""
     economy = at.town.economy
     short = [pause for store in at.caps if is_out(at.town, store) for pause in _paused(at, store)]
     parted = {store for store in at.caps if _parted(at, store, any(p.store == store for p in short))}
-    tallies = {n: t for n, t in economy.tallies.items() if not n.startswith(FULL)}
+    tallies = {n: t for n, t in economy.tallies.items() if not n.startswith(FULL) and n not in at.town.plan.catalogue.levels}
     tallies |= {FULL + s: economy.tallies.get(FULL + s, economy.time) for s in sorted(at.full)}
+    tallies |= kept(at.town, at.table)
     return replace(economy, pauses=tuple(short), tallies=tallies, days=latched(economy), parted=frozenset(parted))
 
 

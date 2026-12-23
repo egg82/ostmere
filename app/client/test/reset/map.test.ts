@@ -59,6 +59,11 @@ assert.equal(seen.marked("n1", true), false);
 assert.equal(seen.marked("n1", false), false);
 assert.equal(seen.marked("n1", true), true);
 
+// what is opened together is told in one request, each thing once: a request for each of eight stores was more than the server took
+told.length = 0;
+seen.openAll([["s1", true], ["s2", false], ["s3", true], ["s1", true]]);
+assert.deepEqual(told, [["s1", "s3"]]);
+
 // a place on the map is something to tap: its page opens over the map, and Back returns to it
 p = await on("map/one");
 one(p, '.map-name[data-place="l1"]').click();

@@ -100,7 +100,7 @@ def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) 
         return given
     kept = replace(given.save, page=replied(given.save.page, given.lines))
     done = here(kept, catalogue, Seam())
-    brought = _looked_in(done, catalogue, now, Asks.READS) if done.story.owed else visits.LookedIn(done, False)
+    brought = _looked_in(done, catalogue, now, Asks.READS) if done.story.to_tell else visits.LookedIn(done, False)
     return Done(counted(brought.save, action), (*seen.scenes, *brought.scenes), (*seen.lines, *given.lines, *brought.lines))
 
 

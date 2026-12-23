@@ -10,9 +10,10 @@ CASES = "when"
 CARRIED = {
     "stretch": "id opens ends closes[].when closes[].offers closes[].cards closes[].talk drops_waiting",
     "states": "id kind values start rule[].when rule[].value fixed odd hushes nightly.when nightly.stones on_board goes_out[].when goes_out[].rates",
+    "thresholds": "state measures of set level ends",
     "beats": "id when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
              "takes[].when takes[].what takes[].each takes[].amount takes[].leaves says repeats at_once waits_for "
-             "reopens[].when reopens[].card clears[].when clears[].scene clears[].states",
+             "reopens[].when reopens[].card clears[].when clears[].scene clears[].states bill_from",
     "offers": "id when who place told holds pick again answers[].* change.until change.answers[].* left.sets.* left.soon "
               "left.cost.* left.gives[].when left.gives[].what left.gives[].each left.gives[].amount",
     "answer": "id card when counts sets.* cost.* cost[].when cost[].cost.* grey grey[].when grey[].line gives[].when "
@@ -20,7 +21,7 @@ CARRIED = {
     "play": "id when kind stages place inputs.* inputs[].when inputs[].inputs.* work_hh work_hh[].when work_hh[].work_hh skill "
             "skill[].when skill[].skill hours_out hours_out[].when hours_out[].hours needs[].stage needs[].until pays[].when "
             "pays[].stage pays[].amount pays[].acts.* brings.* marks[].when marks[].sets.* outcomes[].id outcomes[].when "
-            "outcomes[].odds outcomes[].odds[].when outcomes[].odds[].odds outcomes[].sets.* odds_known setting.* setting[].* "
+            "outcomes[].odds outcomes[].odds[].when outcomes[].odds[].odds outcomes[].sets.* outcomes[].worst outcomes[].harms odds_known setting.* setting[].* "
             "makes[].what makes[].amount takes[].what takes[].amount by_itself thins.* retired_by pool until again lands crosses "
             "street heat at_once lesson crew.left passes takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
             "crew.with[].person crew.with[].when who.slots who.slots[].when who.slots[].slots who.least who.from who.if_empty "
@@ -36,7 +37,7 @@ CARRIED = {
               "night.before.spot night.before.pose day night piece name day.with.* day.idle night.with.* night.idle guest",
     "scene": "id when until day night piece spot spot[].when spot[].spot takes_over with.* idle",
     "screen": "id when lines plays at piece asset same_as ends keeps caption caption[].when caption[].caption",
-    "bill": "id price joins leaves seasons pays order unpaid unpaid.sets.* unpaid.off unpaid.on unpaid.holds back sets.*",
+    "bill": "id price joins leaves seasons pays order unpaid unpaid.sets.* unpaid.off unpaid.on unpaid.holds back sets.* after",
     "handover": "name kind at_b4", "pages": "place name name[].when name[].name opens picture picture[].when picture[].picture", "pictures": "picture size states",
     "pieces": "id kind from pack file box cut credit parts[].pack parts[].file parts[].box parts[].cut",
     "spots": "id picture at for holds footprint.w footprint.h box door row shares instead[].when instead[].spot", "sums": "stretch from source as source[].when "
@@ -48,6 +49,7 @@ DROPPED = {
     "stretch": {"title": NOTE, "hands_per_visit": "the sheet tools' walk", "hands_source": FROM, "visits": "the sheet tools' walk",
                 "limit": NOTE, "tinker": NOTE, "starts_with": NOTE},
     "states": {"about": NOTE, "read_later": "the sheet tools' check of unread states"},
+    "thresholds": {"source": FROM},
     "beats": {"where": NOTE, "picture": NOTE, "serves": FROM, "takes[].source": FROM},
     "offers": {"where": NOTE, "serves": FROM},
     "play": {"source": FROM, "who_words": NOTE, "pays[].what": "`acts` says it", "pays[].from": NOTE},

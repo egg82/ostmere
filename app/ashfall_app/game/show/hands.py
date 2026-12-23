@@ -2,6 +2,7 @@
 import math
 
 from ...design.ids import PLAYER, CrewId, PersonId
+from ...economy.bill.prices import on_list
 from ...economy.hands.bar import bar_of
 from ...economy.hands.mixes import retired_in, runs
 from ...economy.hands.people import in_town
@@ -69,6 +70,6 @@ def _full(d: Desk, who: PersonId) -> tuple[tuple[CardId, StoreId, int], ...]:
 
 
 def orders(d: Desk) -> Orders:
-    """The player's shares of a store that is on screen. The other lists are neutral.py's."""
+    """The bill's list, and the player's shares of a store that is on screen. The other lists are neutral.py's."""
     splits = {s: kept for s, kept in d.save.economy.orders.splits.items() if s in d.stores}
-    return Orders((), (), (), (), (), splits)
+    return Orders((), (), (), tuple(line.id for line in on_list(d.at.town)), (), splits)

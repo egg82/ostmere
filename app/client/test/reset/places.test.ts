@@ -50,6 +50,16 @@ assert.equal(part(p, "way_there").querySelector("p")!.textContent, "The bridge r
 assert.deepEqual(all(p, ".person-name").map((n) => n.textContent), here("l1"));
 assert.equal(all(p, ".place-counts li").length, 1);
 assert.equal(all(p, ".place-page .store-row").length, hard.stores.filter((s) => s.at_place?.id === "l1").length);
+// a new store's mark stays while the page is up and is gone when the player comes back to it: the server was told once
+const newHere = hard.stores.filter((s) => s.at_place?.id === "l1" && s.new).map((s) => s.store);
+const marked = (): string[] => all(p, ".place-page .store-row").filter((r) => r.querySelector(".news")).map((r) => r.dataset["store"]!);
+assert.deepEqual(marked(), newHere);
+assert.ok(newHere.length > 0);
+tab(p, "town").click();
+tab(p, "map").click();
+assert.equal(all(p, ".place-page .store-row").length, hard.stores.filter((s) => s.at_place?.id === "l1").length);
+assert.deepEqual(marked(), []);
+for (const s of newHere) assert.equal(p.server.looked.filter((x) => x === s).length, 1, s);
 assert.deepEqual(all(p, ".place-page .card-head").map((h) => h.dataset["card"]), ["c02", "c03", "c04"]);
 assert.equal(part(p, "decided_here").querySelectorAll(".changeable").length, 1);
 assert.equal(all(p, ".place-person .changeable").length, 1, "a person's answer is by the person");

@@ -72,6 +72,10 @@ class Outcome:
     when: Condition
     odds: Cases[Fraction]
     sets: Sets
+    worst: bool = False
+    """A level takes its points off these (ruling 442)."""
+    harms: bool = False
+    """It hurts, lays up or kills somebody (ruling 457)."""
 
 
 @dataclass(frozen=True)
@@ -89,7 +93,7 @@ class Setting:
 class Again(Enum):
     NIGHT = "night"
     TAP = "tap"
-    """Never afresh: each time it is done it waits for the player's next tap, and its stage goes on counting."""
+    """Never afresh: each stage waits for a tap of its own, and the last, where it has one, ends the card."""
 
 
 @dataclass(frozen=True)
@@ -196,3 +200,5 @@ class BillLine:
     holds: tuple[StateId, ...]
     back: Due | OfferId | tuple[EffectId | CardId, ...] | None
     """TURN is the sheets' `pay`: the next payment, whenever that is."""
+    after: tuple[CardId, ...] = ()
+    """Builds with first call on what the line takes: while one is open, what its pile still wants of a store is set aside."""

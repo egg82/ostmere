@@ -6,8 +6,8 @@ from typing import Any
 
 import pytest
 import sheet_model
-from design_sheets import SHEETS
-from sheet_said import Rows, rows
+from tests.design.design_sheets import SHEETS
+from tests.design.sheet_said import Rows, rows
 
 from ashfall_app.design.cards import Again
 from ashfall_app.design.catalogue import Catalogue
@@ -84,6 +84,19 @@ def test_a_second_record_with_an_id_is_a_fault() -> None:
     assert any(p.startswith(f"i-1/{name}: a second states") for p in compile_found(unspoken | {path: unspoken[path] + "\n" + first})[1])
 
 
+def test_an_outcome_says_that_it_is_the_worst_and_that_it_harms() -> None:
+    """Rulings 442 and 457: two fields, each off unless the sheet says so."""
+    path = "i-2/play.jsonl"
+    # Without the lines, most of the compile.
+    unspoken = {p: "" if "/lines" in p else text for p, text in files().items()}
+    records = [json.loads(line) for line in unspoken[path].splitlines()]
+    card = next(r for r in records if r["id"] == "hunt_wolf")
+    card["outcomes"][1]["worst"], card["outcomes"][-1]["harms"] = True, True
+    made = compile_found(unspoken | {path: "\n".join(map(json.dumps, records))})[0]
+    said = [(o.worst, o.harms) for o in made.cards[CardId("hunt_wolf")].outcomes]
+    assert len(said) > 2 and said == [(n == 1, n == len(said) - 1) for n in range(len(said))]
+
+
 @pytest.mark.parametrize("kind", ["card", "person", "word"])
 def test_a_rate_is_shown_as_one_thing_only(kind: str) -> None:
     found = {p: "" if "/lines" in p else text for p, text in files().items()}
@@ -129,12 +142,12 @@ CLOCK: dict[str, Any] = {"id": "a_clock", "who": None, "when": "always", "stages
 UNFIT: dict[str, dict[str, Any]] = {
     "who": {"who": "player"}, "crew": {"crew": {"kind": "anyone"}}, "skill": {"skill": "foraging"}, "hours_out": {"hours_out": 2},
     "at_share": {"at_share": True}, "kind": {"kind": "standing"}, "lands": {"lands": "light"}, "at_once": {"at_once": True},
-    "own_days": {"inputs": {"own_days": 1}}, "no_time": {"work_hh": 0}, "tap": {"again": "tap"}}
+    "own_days": {"inputs": {"own_days": 1}}, "no_time": {"work_hh": 0}}
 
 
 def test_a_card_that_passes_names_nobody_and_a_time() -> None:
     """In one compile: the card as it should be, one tapped again, and one for each thing that it can't have beside it."""
-    cards = [CLOCK, CLOCK | {"id": "tapped", "stages": None, "again": "tap"}, *(CLOCK | more | {"id": f"bad_{n}"} for n, more in UNFIT.items())]
+    cards = [CLOCK, CLOCK | {"id": "tapped", "stages": None, "again": "tap"}, CLOCK | {"id": "tapped_thrice", "stages": 3, "again": "tap"}, *(CLOCK | more | {"id": f"bad_{n}"} for n, more in UNFIT.items())]
     found = {p: "" if "/lines" in p else text for p, text in files().items()}
     found["i-1/play.jsonl"] += "\n" + "\n".join(map(json.dumps, cards))
     made, told = compile_found(found)
@@ -143,7 +156,9 @@ def test_a_card_that_passes_names_nobody_and_a_time() -> None:
     clock, tapped = made.cards[CardId("a_clock")], made.cards[CardId("tapped")]
     assert (clock.passes, clock.stages, clock.work_hh[0].value, clock.again) == (True, 3, Fraction(1, 80), None)
     assert (tapped.passes, tapped.again) == (True, Again.TAP)
-    assert not any(card.passes for name, card in made.cards.items() if name not in ("a_clock", "tapped"))
+    thrice = made.cards[CardId("tapped_thrice")]
+    assert (thrice.stages, thrice.again) == (3, Again.TAP)
+    assert not any(card.passes for name, card in made.cards.items() if name not in ("a_clock", "tapped", "tapped_thrice"))
 
 
 def test_a_person_is_only_for_what_comes_with_a_trip() -> None:
@@ -197,3 +212,15 @@ def test_a_gift_can_be_multiplied_by_a_count_and_by_nothing_else() -> None:
             src.moves({"gives": [gift | wrong]})
     beat = next(r for _, r in rows["beats"])
     assert not list(census({"beats": [("", beat | {"gives": [gift | {"each": count}], "takes": [gift | {"each": count}]})]}))
+
+
+def test_a_scene_can_land_at_its_instant_but_not_repeat_or_chain() -> None:
+    found = {p: "" if "/lines" in p else text for p, text in files().items()}
+    path = next(p for p in sorted(found) if p.endswith("/beats.jsonl"))
+    *first, rest = found[path].split("\n", 3)
+    records = [{k: v for k, v in json.loads(row).items() if k not in ("at_once", "repeats")} | {"lands": "now"} for row in first]
+    fields: tuple[dict[str, bool], ...] = ({}, {"at_once": True}, {"repeats": True})
+    made, problems = compile_found(found | {path: "\n".join([*(json.dumps(r | f) for r, f in zip(records, fields, strict=True)), rest])})
+    ids = [str(r["id"]) for r in records]
+    assert [b.id for b in made.lands_now] == ids
+    assert [any(name in p and "lands now" in p for p in problems) for name in ids] == [False, True, True]

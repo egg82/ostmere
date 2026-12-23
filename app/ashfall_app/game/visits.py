@@ -5,11 +5,12 @@ from dataclasses import dataclass, replace
 from ..design.catalogue import Catalogue
 from ..economy.steps import CardsShown, Change, LightCame, RaidsTold, SeasonTurned, VisitBegan
 from ..story import steps
+from ..story.reading import SEASON
 from ..story.state import Progress, Result, Said, Scene
 from ..story.steps import Arrival, Told
 from . import blanks
 from .calendar import LONG_AWAY, Asks, look_in, since
-from .going import here, kept, stopped_short
+from .going import here, kept, landed, stopped_short
 from .joint import facts_of, settled, taken_in
 from .known import Seam
 from .save import Save
@@ -19,7 +20,7 @@ from .save import Save
 class LookedIn:
     save: Save
     began: bool
-    """False: this is still the last visit, and only what a card that finished in it brought is told."""
+    """False: this is still the last visit, and only what a card that finished in it brought and what has landed is told."""
     away: int = 0
     home: tuple[Said, ...] = ()
     scenes: tuple[Scene, ...] = ()
@@ -34,12 +35,12 @@ def visit(save: Save, catalogue: Catalogue, now: int, asks: Asks, seam: Seam) ->
     save = replace(save, calendar=look.calendar)
     if stopped_short(save):
         save = here(save, catalogue, seam)
-    if not look.began and not save.story.owed:
+    if not look.began and not save.story.to_tell:
         return LookedIn(save, False)
     calendar = look.calendar
     arrival = Arrival(since(calendar), look.began and calendar.away >= LONG_AWAY, calendar.just_back, look.after_night,
                       save.economy.raids.untold, last, look.began)
-    save = settled(save, catalogue, seam)
+    save = landed(settled(save, catalogue, seam), catalogue, seam)
     if look.after_night and any(card.at_dawn for card in catalogue.cards.values()):
         save = here(_applied(save, catalogue, (LightCame(),), seam), catalogue, seam)
     if look.began and catalogue.bill:
@@ -50,7 +51,8 @@ def visit(save: Save, catalogue: Catalogue, now: int, asks: Asks, seam: Seam) ->
         told.append(step)
         progress = step.progress
     if save.story.season.turns != turns:
-        save = _applied(save, catalogue, (SeasonTurned(),), seam)
+        by = next((s.beat for t in reversed(told) for s in t.scenes if SEASON in catalogue.beats[s.beat].sets), None)
+        save = _applied(save, catalogue, (SeasonTurned(by),), seam)
     save = _shown(save, catalogue, look.began, seam)
     return LookedIn(save, look.began, calendar.away, told[0].home, tuple(s for t in told for s in t.scenes),
                     tuple(r for t in told for r in t.results), tuple(line for t in told for line in t.lines),
@@ -61,7 +63,8 @@ def _step(save: Save, catalogue: Catalogue, arrival: Arrival, progress: Progress
     known, facts = seam.known(save.economy, catalogue), facts_of(save, catalogue, seam)
     told = steps.arrive(save.story, catalogue, facts, arrival, progress, lambda store: known.store(store, facts),
                         blanks.numbers(save, catalogue, seam))
-    return taken_in(save, catalogue, told, seam)
+    told, save = taken_in(save, catalogue, told, seam)
+    return told, landed(save, catalogue, seam)
 
 
 def _shown(save: Save, catalogue: Catalogue, began: bool, seam: Seam) -> Save:

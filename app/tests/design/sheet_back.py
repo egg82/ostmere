@@ -9,7 +9,7 @@ from ashfall_app.design.cards import AddTo, BillLine, ByCrew, Card, Crew, Due, E
 from ashfall_app.design.conditions import ALWAYS, Atom, Cases, Condition, Fact, Join, Not
 from ashfall_app.design.effects import (Bound, CardTarget, Cause, ConsumerTarget, CrewTarget, Effect, Measured, PersonTarget, PlaceTarget,
                                         StateTarget)
-from ashfall_app.design.records import Answer, Beat, Blank, Line, Move, OnStage, PieceTarget, Question, Screen, Slot, StateDef
+from ashfall_app.design.records import Answer, Beat, Blank, Line, Move, OnInstant, OnStage, PieceTarget, Question, Screen, Slot, StateDef
 
 type Said = dict[str, Any]
 
@@ -72,11 +72,13 @@ def state(s: StateDef) -> Said:
 
 
 def beat(b: Beat) -> Said:
-    lands = f"card:{b.lands.card}@{b.lands.stage}" if isinstance(b.lands, OnStage) else "light" if b.lands.light else "visit"
+    lands = (f"card:{b.lands.card}@{b.lands.stage}" if isinstance(b.lands, OnStage) else "now" if isinstance(b.lands, OnInstant)
+             else "light" if b.lands.light else "visit")
     return {"id": b.id, "when": when(b.when), "hush": when(b.hush), "lands": lands, "light": b.light, "who": list(b.who), "place": b.place,
             "backdrop": b.backdrop, "sets": sets(b.sets), "at_once": b.at_once, "repeats": b.repeats, "says": b.says,
             "waits_for": list(b.waits_for), "reopens": [{"when": when(w), "card": c} for w, c in b.reopens],
-            "clears": [{"when": when(c.when), "scene": c.scene, "states": list(c.states)} for c in b.clears], **moves(b.moves)}
+            "clears": [{"when": when(c.when), "scene": c.scene, "states": list(c.states)} for c in b.clears],
+            "bill_from": b.bill_from and when(b.bill_from), **moves(b.moves)}
 
 
 def answer(a: Answer) -> Said:
@@ -146,7 +148,8 @@ def card(c: Card) -> Said:
         "hours_out": cases(c.hours_out, "hours") if c.hours_out is not None else None,
         "needs": [{"stage": n, "until": when(w)} for n, w in c.needs.items()], "brings": dict(c.brings),
         "pays": [effect(e) | {"stage": n} for e, n in c.pays], "marks": [{"when": when(m.when), "sets": sets(m.sets)} for m in c.marks],
-        "outcomes": [{"id": o.id, "when": when(o.when), "odds": cases(o.odds, "odds"), "sets": sets(o.sets)} for o in c.outcomes],
+        "outcomes": [{"id": o.id, "when": when(o.when), "odds": cases(o.odds, "odds"), "sets": sets(o.sets)}
+                     | ({"worst": True} if o.worst else {}) | ({"harms": True} if o.harms else {}) for o in c.outcomes],
         "odds_known": when(c.odds_known), "setting": [{"state": x.state, "values": cases(x.values, "values", list)} for x in c.settings],
         "kind": "standing" if s else None, "makes": flow(s.makes if s else ()), "takes": flow(s.takes if s else ()),
         "by_itself": s and s.by_itself, "thins": s and dict(s.thins), "retired_by": s and s.retired_by and when(s.retired_by),
@@ -169,7 +172,7 @@ def bill(b: BillLine) -> Said:
     unpaid = {"sets": sets(b.unpaid_sets), "off": list(b.off), "on": list(b.on), "holds": list(b.holds)}
     return {"id": b.id, "price": list(b.price), "joins": when(b.joins), "leaves": b.leaves and when(b.leaves),
             "seasons": sorted(b.seasons), "pays": sorted(p.value for p in b.pays), "order": b.order, "unpaid": unpaid, "back": back,
-            "sets": sets(b.sets)}
+            "sets": sets(b.sets), "after": list(b.after)}
 
 
 def blank(b: Blank) -> Said:

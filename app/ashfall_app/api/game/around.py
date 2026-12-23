@@ -105,7 +105,8 @@ class NeedBar(Wire):
 
 
 class BillCard(Wire):
-    due_at: At
+    due_at: At | None
+    """Null: only a turn of the season takes any of it."""
     rows: list[Bill]
     """In the player's order."""
 

@@ -2,6 +2,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
+from functools import cache
 from itertools import accumulate
 
 from ...design.cards import Card
@@ -46,8 +47,13 @@ def is_second(effect: Effect) -> bool:
 def steps(effect: Effect) -> tuple[int, ...]:
     """Hand-seconds for each level of the part that a lift opens."""
     assert isinstance(effect.amount, Fraction) and effect.sized_hh is not None
-    weights = [STEEPER ** n for n in range(int(effect.amount))]
-    marks = [0, *(int(effect.sized_hh * HOUR * w / sum(weights)) for w in accumulate(weights))]
+    return _parted(int(effect.amount), effect.sized_hh)
+
+
+@cache
+def _parted(levels: int, sized_hh: Fraction) -> tuple[int, ...]:
+    weights = [STEEPER ** n for n in range(levels)]
+    marks = [0, *(int(sized_hh * HOUR * w / sum(weights)) for w in accumulate(weights))]
     return tuple(b - a for a, b in zip(marks, marks[1:], strict=False))
 
 

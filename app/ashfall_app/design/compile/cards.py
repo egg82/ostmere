@@ -55,8 +55,8 @@ class Cards:
              for stage in dict.fromkeys(n["stage"] for n in r.get("needs", ()))},
             tuple((effect, stage) for effect, stage in paid if effect is not None), self.stores(r.get("brings", {})),
             tuple(Mark(src.when(m["when"]), read_sets(m["sets"])) for m in r.get("marks", ())),
-            tuple(Outcome(OutcomeId(o["id"]), src.when(o.get("when")), src.cases(o["odds"], "odds", exact), read_sets(o["sets"]))
-                  for o in r.get("outcomes", ())),
+            tuple(Outcome(OutcomeId(o["id"]), src.when(o.get("when")), src.cases(o["odds"], "odds", exact), read_sets(o["sets"]), o.get("worst", False),
+                          o.get("harms", False)) for o in r.get("outcomes", ())),
             src.when(r.get("odds_known")),
             tuple(Setting(StateId(s["state"]), src.cases(s["values"], "values", choices)) for s in settings),
             self.standing(r) if standing else None, src.when(r["until"]) if "until" in r else None,
@@ -68,8 +68,6 @@ class Cards:
             self.left(r), told(r["pays"]), r.get("passes", False))
 
     def timed(self, r: Json) -> None:
-        if r.get("again") == "tap" and r["stages"] is not None:
-            raise ValueError("a card tapped again and again has no last stage: `stages` is null")
         if not r.get("passes"):
             return
         if named := [key for key in NOT_WITH_PASSES if r.get(key)]:
@@ -191,4 +189,4 @@ class Cards:
                         frozenset(r["seasons"]), frozenset(Due(p) for p in r["pays"]), r["order"], read_sets(r.get("sets", {})),
                         read_sets(unpaid.get("sets", {})), tuple(self.act(i) for i in off),
                         tuple(EffectId(self.named(i)) for i in on),
-                        tuple(StateId(s) for s in holds), again)
+                        tuple(StateId(s) for s in holds), again, tuple(CardId(self.named(i)) for i in r.get("after", ())))

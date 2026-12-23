@@ -113,7 +113,7 @@ class CardView:
     stage: int
     stages: int | None
     inputs: tuple[tuple[StoreId, int | None, int], ...]
-    """Each with what there is towards it, in the pile and the store together, and what the stage takes. None: nobody has counted."""
+    """Each with what there is towards it, in the pile and the store together, and what the stage takes, with the food of a party that would leave as it starts. None: nobody has counted."""
     least: int
     most: int
     """Both 0 for a card that nobody is picked for."""
@@ -182,7 +182,8 @@ class BillRow:
 
 @dataclass(frozen=True)
 class BillView:
-    due_at: int
+    due_at: int | None
+    """The next dawn that takes any of it. None: only a turn of the season does."""
     rows: tuple[BillRow, ...]
     """In the player's order."""
 
@@ -243,7 +244,7 @@ class View:
     orders: Orders
     """What SetOrder and SplitStore change, holding only what is on screen."""
     bill: BillView | None
-    """None before the first bill and after the last."""
+    """None before the season's bill begins, after the last, and while nothing is on it."""
     raids: tuple[RaidView, ...]
     needs: tuple[NeedView, ...]
     words: Mapping[str, str]

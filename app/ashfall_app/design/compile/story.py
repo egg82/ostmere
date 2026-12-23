@@ -7,7 +7,7 @@ from ...engine.core.ids import AnswerId, CardId, LineKey, OfferId
 from ..conditions import ALWAYS, Case, Cases, Value
 from ..effects import Effect
 from ..ids import BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
-from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Line, OnStage, OnVisit, Question, Slot, StateDef, StateKind,
+from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Level, Line, OnInstant, OnStage, OnVisit, Question, Slot, StateDef, StateKind,
                        Tap)
 from ..sets import read_sets
 from ..targets import exact
@@ -20,7 +20,7 @@ def people(record: Json, key: str) -> tuple[PersonId, ...]:
     return tuple(PersonId(p) for p in record.get(key, ()))
 
 
-def state(src: Source, at: str, r: Json) -> StateDef:
+def state(src: Source, at: str, r: Json, levels: Mapping[str, Level]) -> StateDef:
     kind, night = StateKind(r["kind"]), r.get("nightly")
     start: Value = r.get("start", 0 if kind is StateKind.COUNT else None)
     rule: Cases[Value] | None = tuple(Case(src.when(c["when"]), c["value"]) for c in r["rule"]) if "rule" in r else None
@@ -29,18 +29,22 @@ def state(src: Source, at: str, r: Json) -> StateDef:
                     (src.when(night["when"]), exact(night["stones"])) if night else None,
                     StretchId(at) if r.get("hushes") else None, r.get("on_board"),
                     src.cases(r["goes_out"], "rates", lambda listed: tuple(src.rate(at, i) for i in listed)) if "goes_out" in r else (),
-                    StretchId(at))
+                    StretchId(at), levels.get(r["id"]))
 
 
 def beat(src: Source, at: str, r: Json) -> Beat:
     lands, _, stage = r["lands"].partition("@")
-    where = OnStage(CardId(lands.removeprefix("card:")), int(stage)) if stage else OnVisit({"visit": False, "light": True}[lands])
+    where = (OnStage(CardId(lands.removeprefix("card:")), int(stage)) if stage
+             else {"visit": OnVisit(False), "light": OnVisit(True), "now": OnInstant()}[lands])
+    if isinstance(where, OnInstant) and (r.get("at_once") or r.get("repeats")):
+        src.problems.append(f"{at}/{r['id']}: a scene that lands now can't be at_once or repeat")
     return Beat(BeatId(r["id"]), StretchId(at), src.opened(at, src.when(r["when"])), where, r["light"],
                 people(r, "who"), PlaceId(r["place"]), r["backdrop"], read_sets(r["sets"]), r.get("at_once", False),
                 r.get("repeats", False), StateId(r["says"]) if "says" in r else None, people(r, "waits_for"), src.moves(r),
                 tuple((src.when(c["when"]), CardId(c["card"])) for c in r.get("reopens", ())),
                 tuple(Clear(src.when(c["when"]), BeatId(c["scene"]), tuple(StateId(s) for s in c["states"]))
-                      for c in r.get("clears", ())), both(*src.hushed.get(at, ())))
+                      for c in r.get("clears", ())), both(*src.hushed.get(at, ())),
+                src.when(r["bill_from"]) if "bill_from" in r else None)
 
 
 class Questions:
@@ -103,7 +107,7 @@ class Lines:
         if isinstance(fill, str):
             return Blank((Case(ALWAYS, self.own[fill]),), "")
         cases, style = self.sums[at, fill["from"]]
-        return Blank(cases, style, fill.get("zero", ""))
+        return Blank(cases, style, fill.get("zero", ""), fill.get("never", ""))
 
 
 def by_place(src: Source, lines: list[Line]) -> dict[Slot | str, tuple[Line, ...]]:

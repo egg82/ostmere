@@ -1,0 +1,172 @@
+"""Rulings 442 and 445, EN107: what moves the chances of a card after they are scaled to a hundred, all of it added once."""
+from dataclasses import replace
+from fractions import Fraction
+
+from ashfall_app.design.cards import ByParty, Card, Outcome, SetTo
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Name, Op, Value
+from ashfall_app.design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per, SkillTarget, Target, Top
+from ashfall_app.design.ids import PLAYER, EffectId, OutcomeId, PersonId
+from ashfall_app.economy.cardlife.odds import MARKS, WORST
+from ashfall_app.economy.skills.tops import steps as levels
+from ashfall_app.economy.state import Economy, Learned
+from ashfall_app.economy.steps import begin, odds
+from ashfall_app.engine.core.ids import CardId, SkillId
+from ashfall_app.engine.core.segments import Segment
+from tests.economy.cardlife.test_odds import FIRST_HOURS, able
+from tests.economy.cardlife.test_parties import WALK, walk
+from tests.economy.small import HOUR, OPEN, small
+from tests.economy.towns import facts_of
+
+JOHN, DAVY, A = PersonId("john"), PersonId("davy"), PersonId("m0")
+LIFT = Effect(EffectId("lift"), On.TOP, "combat", Do.ADD, Fraction(3), Per.ONCE, None, (SkillTarget(SkillId("combat"), Top.OLD),),
+              sized_hh=Fraction(19))
+
+
+def odds_rate(name: str, op: Do, amount: int, per: Per, reaches: tuple[Target, ...], **more: object) -> Effect:
+    return replace(Effect(EffectId(name), On.ODDS, name, op, Fraction(amount), per, None, reaches, unit="percent_points"), **more)
+
+
+def level(points: int) -> Effect:
+    return odds_rate("level", Do.TAKE, points, Per.EACH, (WORST,))
+
+
+MARKED = odds_rate("marked", Do.ADD, -10, Per.EACH, (Flow.TOWN,), each=(Measured("game:marked_people"),))
+WARD = odds_rate("ward", Do.ADD, 10, Per.STANDING, (CardTarget(WALK),), within=(CardTarget(WALK),))
+
+
+def comes(name: str, chance: str, worst: bool = False, when: Condition = ALWAYS, reading: Condition | None = None) -> Outcome:
+    cases = (*((Case(reading, Fraction(chance)),) if reading else ()), Case(ALWAYS, Fraction(chance)))
+    return Outcome(OutcomeId(name), when, cases, {}, worst=worst)
+
+
+FOUR = (comes("won", "0.5"), comes("lost", "0.2"), comes("hurt", "0.2", True), comes("dead", "0.1", True))
+
+
+def game(card: Card, *rates: Effect) -> Catalogue:
+    return small(LIFT, *rates, cards=(card,))
+
+
+def risky(*outcomes: Outcome) -> Card:
+    return walk(outcomes=outcomes or FOUR, slots=4)
+
+
+def chances(made: Catalogue, party: tuple[PersonId, ...] = (PLAYER,), risen: int = 0, *flags: str) -> dict[str, Fraction]:
+    economy: Economy = begin(made, 20 * HOUR)
+    if risen:
+        economy = replace(economy, skills={SkillId("combat"): Learned(Segment(0, sum(levels(LIFT)[:risen]), 0), (LIFT.id,))})
+    facts: dict[Name, Value] = {**OPEN, **{(Fact.STATE, f): True for f in flags}}
+    got = dict(odds(economy, made, facts_of(made, facts), CardId("walk"), party).chances)
+    assert sum(got.values()) == 1 and all(n >= 0 for n in got.values()), got
+    return {str(name): n * 100 for name, n in got.items()}
+
+
+def test_the_points_come_off_the_marked_outcomes_together_and_in_proportion_onto_the_first() -> None:
+    made = game(risky(), level(3))
+    assert chances(made, risen=1) == {"won": 53, "lost": 20, "hurt": 18, "dead": 9}
+    assert chances(made, (A,), risen=1) == {"won": 50, "lost": 20, "hurt": 20, "dead": 10}
+    assert chances(made) == {"won": 50, "lost": 20, "hurt": 20, "dead": 10}
+
+
+def test_the_marked_outcomes_never_go_below_one_in_a_hundred_together() -> None:
+    made = game(risky(), level(20))
+    assert chances(made, risen=2) == {"won": 79, "lost": 20, "hurt": Fraction(2, 3), "dead": Fraction(1, 3)}
+
+
+def test_with_nothing_marked_nothing_is_moved_even_where_an_outcome_hurts() -> None:
+    told = replace(comes("hurt", "0.3"), sets={"player_is": SetTo("hurt")}, harms=True)
+    made = game(risky(comes("won", "0.7"), told), level(3))
+    assert chances(made, risen=1) == {"won": 70, "hurt": 30}
+
+
+def test_the_first_that_can_happen_gets_them_and_only_marked_ones_that_can_happen_give_them() -> None:
+    never = Atom(Fact.STATE, "off", Op.TRUE, None)
+    made = game(risky(comes("first", "0.4", when=never), comes("won", "0.5"), comes("hurt", "0.3", True), comes("dead", "0.2", True, never)),
+                level(3))
+    assert chances(made, risen=1) == {"won": Fraction(125, 2) + 3, "hurt": Fraction(75, 2) - 3}
+
+
+def test_an_outcome_with_no_chance_cannot_happen_so_it_gets_none_of_them() -> None:
+    made = game(risky(comes("nil", "0"), comes("won", "0.5"), comes("hurt", "0.5", True)), level(3))
+    assert chances(made, risen=1) == {"nil": 0, "won": 53, "hurt": 47}
+
+
+def test_each_marked_person_in_the_party_takes_from_the_good_outcome_for_the_others_in_proportion() -> None:
+    made = game(risky(), MARKED)
+    assert chances(made, (JOHN, A), 0, "john_arm", "davy_limp") == {"won": 40, "lost": 24, "hurt": 24, "dead": 12}
+    assert chances(made, (JOHN, DAVY), 0, "john_arm", "davy_limp") == {"won": 30, "lost": 28, "hurt": 28, "dead": 14}
+    assert chances(made, (JOHN, DAVY), 0) == {"won": 50, "lost": 20, "hurt": 20, "dead": 10}
+
+
+def test_the_good_outcome_never_falls_below_five_in_a_hundred_for_marks() -> None:
+    made = game(risky(comes("won", "0.12"), comes("lost", "0.88")), MARKED)
+    assert chances(made, (JOHN, DAVY), 0, "john_arm", "davy_limp") == {"won": 5, "lost": 95}
+
+
+def test_a_job_whose_own_odds_read_the_mark_does_not_have_it_twice() -> None:
+    reads = Atom(Fact.STATE, "john_arm", Op.TRUE, None)
+    made = game(risky(comes("won", "0.5", reading=reads), comes("lost", "0.5")), MARKED)
+    assert chances(made, (JOHN,), 0, "john_arm") == {"won": 50, "lost": 50}
+    assert chances(made, (JOHN, DAVY), 0, "john_arm", "davy_limp") == {"won": 40, "lost": 60}
+
+
+def test_better_odds_go_to_the_good_outcome_from_the_others_in_proportion() -> None:
+    assert chances(game(risky(), WARD)) == {"won": 60, "lost": 16, "hurt": 16, "dead": 8}
+
+
+def test_the_points_of_all_three_are_added_once() -> None:
+    """Ten up and ten off leave the good outcome where it was, and the level's three come on top of that."""
+    made = game(risky(), level(3), MARKED, WARD)
+    assert chances(made, (PLAYER, JOHN), 1, "john_arm") == {"won": 53, "lost": 20, "hurt": 18, "dead": 9}
+    assert chances(made, (PLAYER,), 1) == {"won": 63, "lost": 16, "hurt": 14, "dead": 7}
+
+
+def test_the_figures_are_scaled_to_a_hundred_before_anything_is_taken_off() -> None:
+    made = game(risky(comes("won", "1"), comes("hurt", "1", True)), level(3))
+    assert chances(made, risen=1) == {"won": 53, "hurt": 47}
+
+
+COMBAT_LIFT = EffectId("i-4/r_combat_top_i4")
+
+
+def real(made: Catalogue, card: str, party: tuple[PersonId, ...], given: dict[Name, Value], economy: Economy | None = None) -> dict[str, Fraction]:
+    got = dict(odds(economy or begin(made, 20 * HOUR), made, facts_of(made, given), CardId(card), party).chances)
+    assert not got or sum(got.values()) == 1 and all(n >= 0 for n in got.values()), (card, party, got)
+    return {str(name): n * 100 for name, n in got.items()}
+
+
+def test_a_level_on_the_real_cards_moves_only_what_the_sheets_mark(made: Catalogue) -> None:
+    lift = made.effects[COMBAT_LIFT]
+    better = replace(begin(made, 20 * HOUR), skills={SkillId("combat"): Learned(Segment(0, levels(lift)[0], 0), (COMBAT_LIFT,))})
+    for name in FIRST_HOURS:
+        card = made.cards[CardId(name)]
+        worst = {str(o.id) for o in card.outcomes if o.worst}
+        for who in able(card):
+            was, now = (real(made, name, who, {(Fact.OPENED, "i-2"): True}, e) for e in (None, better))
+            there = sum((n for o, n in was.items() if o in worst), Fraction(0))
+            off = min(Fraction(1), max(there - 1, Fraction(0))) if PLAYER in who else 0
+            assert there - sum((n for o, n in now.items() if o in worst), Fraction(0)) == off, (name, who)
+
+
+def test_a_marked_party_of_every_real_card_still_adds_up_to_a_hundred(made: Catalogue) -> None:
+    flags: dict[Name, Value] = {(Fact.STATE, flag): True for flag in MARKS.values()}
+    flags |= {(Fact.OPENED, "iii-1"): True, (Fact.SEEN, "carried_up"): True}
+    moved = set[str]()
+    for card in made.cards.values():
+        if card.outcomes and isinstance(card.doer, ByParty):
+            party = tuple(MARKS)
+            whole, less = (real(made, str(card.id), party, given) for given in (dict[Name, Value]({(Fact.OPENED, "iii-1"): True}), flags))
+            if whole != less:
+                moved.add(str(card.id))
+    assert "deep_walk" in moved
+
+
+def test_the_ward_makes_one_real_hunt_ten_better_and_no_other_card(made: Catalogue) -> None:
+    opened: dict[Name, Value] = {(Fact.OPENED, "ii-6"): True}
+    moved = {}
+    for card in made.cards.values():
+        if card.outcomes and isinstance(card.doer, ByParty):
+            was, now = (real(made, str(card.id), (PLAYER,), given) for given in (opened, {**opened, (Fact.STATE, "ward_walk"): True}))
+            if was != now:
+                moved[str(card.id)] = next(iter(now.values())) - next(iter(was.values()))
+    assert moved == {"hunt_rut": 10}
