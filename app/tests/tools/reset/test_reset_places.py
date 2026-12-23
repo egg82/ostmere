@@ -55,6 +55,7 @@ def test_a_thing_never_drawn_and_a_card_with_no_real_spot_are_found() -> None:
     ("spots", {"instead": [{"when": "seen:no_such", "spot": "yard"}]}, "no seen called 'no_such' in 'seen:no_such'"),
     ("spots", {"instead": [{"when": "always", "spot": "work"}]}, "no spot called work"),
     ("pictures", {"ash": "!seen:no_such"}, "no seen called 'no_such' in '!seen:no_such'"),
+    ("pictures", {"ash_over": [[0, 0, 961, 40]]}, "picture town: no part of it is [0, 0, 961, 40]"),
     ("pictures", {"views": [{"when": "seen:B8", "size": [768, 448]}]}, "picture town: no view that always holds"),
     ("pictures", {"views": [{"when": "seen:B8", "size": [576, 448]}, {"when": "always", "size": [640, 384]}]},
      "a later view is larger than the one before it, so the picture would shrink"),

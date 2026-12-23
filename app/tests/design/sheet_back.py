@@ -68,7 +68,7 @@ def costs(found: Cases[tuple[Effect, ...]]) -> list[Said]:
 def state(s: StateDef) -> Said:
     return {"id": s.id, "kind": s.kind.value, "values": list(s.values), "start": s.start, "fixed": s.fixed and when(s.fixed),
             "rule": cases(s.rule, "value") if s.rule is not None else None, "hushes": s.hushes is not None, "on_board": s.on_board, "mark_of": s.mark_of,
-            "goes_out": cases(s.goes_out, "rates", list),
+            "goes_out": cases(s.goes_out, "rates", list), "ash": dict(s.ash),
             "odd": s.measured and s.nightly is None,
             "nightly": {"when": when(s.nightly[0]), "stones": s.nightly[1]} if s.nightly else None}
 

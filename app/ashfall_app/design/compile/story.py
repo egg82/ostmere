@@ -31,7 +31,8 @@ def state(src: Source, at: str, r: Json, levels: Mapping[str, Level]) -> StateDe
                     (src.when(night["when"]), exact(night["stones"])) if night else None,
                     StretchId(at) if r.get("hushes") else None, r.get("on_board"),
                     src.cases(r["goes_out"], "rates", lambda listed: tuple(src.rate(at, i) for i in listed)) if "goes_out" in r else (),
-                    StretchId(at), levels.get(r["id"]), PersonId(r["mark_of"]) if "mark_of" in r else None)
+                    StretchId(at), levels.get(r["id"]), PersonId(r["mark_of"]) if "mark_of" in r else None,
+                    {value: exact(times) for value, times in r.get("ash", {}).items()})
 
 
 def beat(src: Source, at: str, r: Json) -> Beat:
