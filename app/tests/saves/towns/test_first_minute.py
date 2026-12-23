@@ -1,0 +1,38 @@
+"""The first minute of a real new save over HTTP and a real Postgres, on the real sheets: what is up, and that what ends is told once."""
+from typing import Any
+
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.ids import OPENING
+from tests.saves.towns.conftest import Town
+from tests.story.conftest import made
+
+__all__ = ["made"]
+
+
+def _begun(town: Town, made: Catalogue) -> dict[str, Any]:
+    town.serve(catalogue=made)
+    r = town.post("", {"second_of_day": 61200})
+    assert r.status_code == 200, r.text
+    return r.json()["view"]
+
+
+def test_a_new_save_opens_on_the_openings_first_screen_and_nothing_of_the_next_stretch(town: Town, made: Catalogue):
+    v = _begun(town, made)
+    assert [c["card"] for c in v["cards"]] == ["stand_up"]
+    assert v["cards"][0]["one_tap"] == "start" and v["goal"]["text"]
+    assert {made.cards[c["card"]].stretch for c in v["cards"]} == {OPENING}
+    assert [s["screen"] for s in v["screens"]] == ["work", "town", "book"]
+    for later in ("stores", "skills", "people", "questions", "notes", "talk", "orders", "mixes", "needs", "home", "landings", "roads"):
+        assert v[later] == [], later
+    assert (v["scene"], v["bill"], v["camp"]) == (None, None, None)
+
+
+def test_a_job_that_ends_while_the_page_is_open_is_told_once_however_often_it_reads(town: Town, made: Catalogue):
+    v = _begun(town, made)
+    for stage in (1, 2):
+        v = town.act({"kind": "send", "card": "stand_up", "person_ids": []}, v["actions"])["view"]
+        town.game.clock.tick(4)
+        for _ in range(3):
+            v = town.open(arriving=False)["view"]
+            assert [e["card"] for e in v["ended"]] == ["stand_up"] * stage
+            assert [x["line"] for e in v["ended"] for x in e["lines"]] == ["l_up_1", "l_up_2"][:stage]
