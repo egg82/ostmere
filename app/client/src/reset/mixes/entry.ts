@@ -19,7 +19,7 @@ export function dayEntry(ctx: ScreenContext, open: (owner: string) => void): { n
     node,
     draw: (view) => {
       const day = view.days[0];
-      node.hidden = !day || !partOpen(view, "mix") || (view.opened !== null && view.mixes.length === 0);   // in the opening, a day with no mix has nothing to show
+      node.hidden = !day || !partOpen(view, "mix");
       if (!day) return;
       owner = day.owner;
       const mix = view.mixes.find((m) => m.mix === day.active);

@@ -1,4 +1,4 @@
-// In the opening New goes from a card that was started or opened, a card says how many of its stages are done, and there is no empty day.
+// In the opening New goes from a card that was started or opened, a card says how many of its stages are done, and an empty day stands under the work.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import type { FakeEl } from "../../fake-dom";
@@ -48,10 +48,14 @@ p = await up(at([{ stages, stage: 2, changes: [] }], { opened: null }));
 assert.equal(said(), undefined, "after the opening the row is as it was");
 
 const day = { ...base.days[0]!, active: null };
-const bar = (): boolean => p.root.querySelector(".to-day")!.hidden;
+const above = (): boolean => {
+  const all = p.root.querySelector(".work-page")!.children, bar = all.findIndex((n) => n.classList.contains("to-day"));
+  assert.equal(all[bar]!.hidden, false, "there is a way to a first mix");
+  return bar < all.findIndex((n) => n.classList.contains("work-group"));
+};
 p = await up(at([{}], { days: [day] }));
-assert.equal(bar(), true, "no mix was ever made");
-p = await up(at([{}], { days: [day], mixes: [base.mixes[0]!] }));
-assert.equal(bar(), false);
+assert.equal(above(), false, "no mix was ever made");
+send(p, at([{}], { days: [day], mixes: [base.mixes[0]!] }));
+assert.equal(above(), true, "the first one brings it up");
 p = await up(at([{}], { days: [day], opened: null }));
-assert.equal(bar(), false);
+assert.equal(above(), true);
