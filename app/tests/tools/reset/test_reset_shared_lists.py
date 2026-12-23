@@ -70,3 +70,28 @@ def test_a_person_left_as_before_with_nothing_before_is_found() -> None:
         if person["person"] == first["person"] and person["day"]:
             person["day"]["before"] = {"spot": "day"}
     assert any(f"{first['person']}: no earlier day to read its spot from" in found for found in fields.problems(sheets, ROOT))
+
+
+def test_a_rate_or_an_answer_that_names_no_rate_of_its_own_sheet_is_found() -> None:
+    sheets = copy.deepcopy(SHEETS)
+    sheet = next(s for s in sheets if s["rates"] and s["offers"])
+    rate, offer = sheet["rates"][0], sheet["offers"][0]
+    rate["after"] = {"rate": rate["id"], "days": 0}
+    offer["answers"][0]["claimed_by"] = "no_such"
+    found = fields.problems(sheets, ROOT)
+    assert f"{sheet.id}: rate {rate['id']}: it can't pay after {rate['after']}" in found
+    assert f"{sheet.id}: offer {offer['id']}: no rate here called no_such" in found
+
+
+@pytest.mark.parametrize(("change", "wrong"), [
+    ({"share_to": "no_such"}, "its share can't go to no_such, which is no standing card"),
+    ({"share_to": "scavenge", "retired_by": None}, "its share can't go on, because nothing retires it"),
+    ({"share_to": [{"when": "seen:no_such", "card": "scavenge"}]}, "no_such"),
+])
+def test_a_share_that_goes_on_to_nothing_is_found(change: Record, wrong: str) -> None:
+    sheets = copy.deepcopy(SHEETS)
+    card: Record = next(c for c in sheets[0]["play"] if "share_to" in c)
+    card.update(change)
+    if change.get("retired_by", "") is None:
+        del card["retired_by"]
+    assert any(f"card {card['id']}: " in x and wrong in x for x in fields.problems(sheets, ROOT))
