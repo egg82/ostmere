@@ -11,6 +11,7 @@ from ..design.effects import Effect
 from ..design.ids import OutcomeId, PersonId, StateId
 from ..design.records import Move
 from ..engine.core.ids import CardId, SkillId, StoreId
+from .cards import chosen, come_back, send
 from .changes import move, pay, reopen, show, tell_raids
 from .loop import Loop
 from .night import Dawned, passed
@@ -34,7 +35,23 @@ class RaidsTold:
     """The visit has told every raid in RaidState.untold."""
 
 
-type Change = Effect | Move | Reopen | CardsShown | RaidsTold
+@dataclass(frozen=True)
+class Sent:
+    """The player names who goes on a card. Nobody named is the tap that starts it, or takes its people off after this trip."""
+
+    card: CardId
+    people: tuple[PersonId, ...] = ()
+
+
+@dataclass(frozen=True)
+class Chosen:
+    """The player has changed a card's setting. The value itself goes to story.steps.put."""
+
+    card: CardId
+    setting: StateId
+
+
+type Change = Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen
 """All that a visit can do to the economy: a cost or gift, a scene's gives and takes, a finished card undone, and what the
 player has now been shown."""
 
@@ -47,7 +64,8 @@ class Step:
     changed: frozenset[Name]
     """Every name a condition could read that is different now. What re-tests conditions."""
     sets: tuple[Sets, ...] = ()
-    """What the bill sets, a paid line's `sets` and an unpaid one's `unpaid_sets`, in the order it ran, for `game` to hand to
+    """From `run`: settings whose value was taken away (EN39). It stopped there, and goes on once they are put. From `dawn`: what
+    the bill sets, a paid line's `sets` and an unpaid one's `unpaid_sets`, in the order it ran, for `game` to hand to
     story.steps.put one by one."""
     moved: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
     """From `apply` alone: what went into each store in the end, below 0 for out of it, in engine units. What went on to the open
@@ -70,13 +88,14 @@ def begin(catalogue: Catalogue) -> Economy:
 
 
 def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int) -> Step:
-    """Event by event up to `to`, or to the first stage that finishes. Between events every rate is constant, so splitting a
+    """Event by event up to `to`, or to the first stage that finishes or setting that falls. Between events every rate is constant, so splitting a
     span anywhere gives the same economy. `to` is never past the next dawn. A store that empties and refills in a repeating
     pattern is solved as a cycle, not stepped (EN79). `seed` is the save's, for the roll of a card that finishes."""
     loop = Loop(economy, catalogue, facts)
     loop.now()
     before = dict(loop.live.counts)
-    return _step(loop, before, facts, loop.run(to))
+    finished = loop.run(to)
+    return replace(_step(loop, before, facts, finished), sets=loop.sets)
 
 
 def _step(loop: Loop, before: Mapping[StateId, Value], facts: Facts, finished: Finished | None = None,
@@ -92,8 +111,11 @@ def dawn(economy: Economy, catalogue: Catalogue, facts: Facts, due: frozenset[Da
     town = loop.now().town
     before = dict(loop.live.counts)
     loop.economy = passed(Dawned(town, Dawn.TURN in due, Dawn.BILL in due, Dawn.VISITED in due, seed))
+    back: tuple[Name, ...] = ()
+    if Dawn.TURN in due:
+        loop.economy, back = come_back(replace(town, economy=loop.economy))
     loop.now()
-    return _step(loop, before, facts)
+    return _step(loop, before, facts, changed=back)
 
 
 def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[Change, ...]) -> Step:
@@ -113,6 +135,10 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 names += [(Fact.STAGE, card), (Fact.SENT, card)]
             case CardsShown(cards):
                 after = show(town.economy, cards)
+            case Sent(card, people):
+                after = send(town.economy, card, people)
+            case Chosen(card, setting):
+                after = chosen(town.economy, card, setting)
             case RaidsTold():
                 after = tell_raids(town.economy)
         town = replace(town, economy=after)

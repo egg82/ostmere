@@ -5,8 +5,7 @@ from collections.abc import Mapping
 
 from ..design.catalogue import Catalogue
 from ..design.effects import CrewTarget, Do, Effect, Measured, On, Per
-from ..design.ids import EffectId
-from .plan import AMOUNTS, HOURS, town_stores
+from .plan import AMOUNTS, HOURS, fires, handed, town_stores
 
 RUNS = {*HOURS, Per.NIGHT}
 
@@ -67,20 +66,14 @@ def spoils(effect: Effect) -> bool:
 def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
     """How many there are of each. One that falls due as something happens, and is no card's pay and no answer's cost, needs
     somebody to say when."""
-    handed = _handed(catalogue)
+    passed_on = handed(catalogue)
     out = Counter[tuple[On, str]]()
     for effect in catalogue.effects.values():
         if what := kind(effect):
             out[effect.on, what] += 1
-        elif effect.on in AMOUNTS and effect.per not in (*RUNS, Per.STANDING) and effect.id not in handed:
+        elif effect.on in AMOUNTS and effect.per not in (*RUNS, Per.STANDING) and effect.id not in passed_on and not fires(effect):
             out[effect.on, f"fires {effect.per.value}"] += 1
     return out
-
-
-def _handed(catalogue: Catalogue) -> set[EffectId]:
-    pays = {effect.id for card in catalogue.cards.values() for effect, _ in card.pays}
-    answers = [a for q in catalogue.questions.values() for a in (*q.answers, *q.changes, *((q.left,) if q.left else ()))]
-    return pays | {effect.id for a in answers for case in a.cost for effect in case.value}
 
 
 def check(catalogue: Catalogue) -> None:

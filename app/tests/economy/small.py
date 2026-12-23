@@ -8,8 +8,9 @@ from ashfall_app.design.conditions import ALWAYS, Case, Condition, Fact, Name, V
 from ashfall_app.design.effects import Do, Effect, On, Per, StoreTarget, Target
 from ashfall_app.design.ids import EffectId, PersonId, PlaceId, StateId, StretchId
 from ashfall_app.design.records import Answer, Question, StateDef, StateKind, Stretch
+from ashfall_app.economy.cards import set_now, state_of
 from ashfall_app.economy.loop import Asks, Loop
-from ashfall_app.economy.state import Economy
+from ashfall_app.economy.state import Economy, Trip
 from ashfall_app.economy.stores import Backing, Town
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
@@ -57,9 +58,16 @@ OPEN: dict[Name, Value] = {(Fact.OPENED, "one"): True}
 
 
 def begun(economy: Economy, made: Catalogue, facts: Mapping[Name, Value] = OPEN, hands: Mapping[str, Number] | None = None,
-          backings: Callable[[Town], tuple[Backing, ...]] = lambda _: ()) -> Loop:
+          backings: Callable[[Town], tuple[Backing, ...]] = lambda _: (), out: int | None = None) -> Loop:
+    """`out` is the hours every party is gone for a stage, and those picked go as soon as the card lets them."""
     working = {CardId(c): Fraction(n) for c, n in (hands or {}).items()}
-    return Loop(economy, made, facts_of(made, facts), Asks(lambda _: working, backings))
+    return Loop(economy, made, facts_of(made, facts), Asks(lambda _: working, backings, leaves,
+                                                             lambda *_: None if out is None else out * HOUR))
+
+
+def leaves(town: Town, job: Card) -> Trip | None:
+    people, now = state_of(town.economy, job.id).next_party, town.economy.time
+    return Trip(people, (), now, now, set_now(job, town.facts)) if people else None
 
 
 def went(loop: Loop, hours: Number) -> Loop:

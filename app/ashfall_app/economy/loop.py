@@ -5,17 +5,20 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
+from ..design.cards import Card, Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.state import Pause
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
+from .cards import finish, paces, started, withdrawn
+from .fires import fired
 from .live import LiveFacts
 from .measures import FULL, WEEK, Seen, counts, turns
 from .plan import plan_of
 from .shares import NONE, Table, table
-from .state import CardState, Economy, Finished
-from .stores import (Backing, Town, amount_in, backings_now, cap, hands_now, how_held, is_out, open_backings, put, uses, wanting)
+from .state import CardState, Economy, Finished, Trip
+from .stores import (Backing, Town, amount_in, backings_now, cap, hands_now, how_held, is_out, lasts_now, leaves_now, open_backings, put, uses, wanting)
 
 ROUNDS = 8
 """A count can change a rate and the rate a count. Past this many turns at one instant the last answer stands."""
@@ -27,6 +30,8 @@ class Asks:
 
     hands: Callable[[Town], Mapping[CardId, Fraction]] = hands_now
     backings: Callable[[Town], tuple[Backing, ...]] = backings_now
+    leaves: Callable[[Town, Card], Trip | None] = leaves_now
+    lasts: Callable[[Town, Card, Trip], int | None] = lasts_now
 
 
 NOW = Asks()
@@ -64,6 +69,8 @@ class Loop:
         self.asks, self.plan = asks, plan_of(catalogue)
         self.live = LiveFacts(self.plan, facts)
         self.economy = economy
+        self.sets: tuple[Sets, ...] = ()
+        """Settings that fell, for the story to put before anything else moves."""
 
     def now(self) -> Instant:
         """Settles the counts with the rates that read them, and writes down who has run short and what is full."""
@@ -78,7 +85,7 @@ class Loop:
         return at
 
     def _at(self) -> Instant:
-        town = Town(self.economy, self.plan, self.live, self.asks.hands, self.asks.backings)
+        town = Town(self.economy, self.plan, self.live, self.asks.hands, self.asks.backings, self.asks.leaves, self.asks.lasts)
         running, wants = uses(town), wanting(town)
         behind = {b.reserve for b in open_backings(town)}
         stores = {s for u in running for s, _ in (*u.takes, *u.makes)} | self.economy.stores.keys() | {s for _, s in wants} | behind
@@ -90,19 +97,33 @@ class Loop:
     def run(self, to: int) -> Finished | None:
         while True:
             at = self.now()
-            if self.economy.time == to:
+            if (paid := fired(at.town)) != self.economy:
+                self.economy = paid
+                continue
+            self.economy, self.sets = withdrawn(at.town)
+            if self.sets:
                 return None
+            if (begun := started(at.town)) != self.economy:
+                self.economy = begun
+                continue
             done = next_finish(at)
-            until: int = min([to, *events(at), *([done.at] if done else list[int]())])
+            if self.economy.time == to and not (done and done[0] == to):
+                return None
+            until: int = min([to, *events(at), *([done[0]] if done else list[int]())])
             self.economy = after(at, until)
-            if done and done.at == until:
-                return done
+            if done and done[0] == until:
+                self.economy, told = finish(replace(at.town, economy=self.economy), self.plan.catalogue.cards[done[1]])
+                return told
 
 
-def next_finish(at: Instant) -> Finished | None:
-    """The next stage to finish at these rates, its roll already made. None yet: item E4 works out the stages, from the hands
-    that item E3 puts on them, and item E6 the roll, which will want the save's seed here."""
-    return None
+def next_finish(at: Instant) -> tuple[int, CardId] | None:
+    """When the next stage finishes at these rates, and whose. Item E6 rolls for it where `cards.finish` leaves `outcome` None."""
+    economy = at.town.economy
+    due = [(state.ends, card) for card, state in economy.cards.items() if state.ends is not None]
+    for card, (hands, left) in paces(at.town).items():
+        when = reaches(hands / RATE_SCALE, economy.time, left) if left else economy.time
+        due += [(when, card)] if when is not None else []
+    return min(due, default=None)
 
 
 def events(at: Instant) -> list[int]:
@@ -117,6 +138,9 @@ def events(at: Instant) -> list[int]:
         out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in marks]
         out.append(reaches(rate, economy.time, -there))
     out += [reaches(rate, economy.time, at.wants[key]) for key, rate in at.table.piles.items()]
+    for (card, store), left in at.wants.items():
+        more = left - amount_in(economy, store)
+        out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
     out += [since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL)]
     return [when for when in out if when is not None and when > economy.time]
 
@@ -133,6 +157,11 @@ def after(at: Instant, to: int) -> Economy:
         state = cards.get(card, CardState())
         more = min(at.wants[card, store], moved(rate, economy.time, to))
         cards[card] = replace(state, pile={**state.pile, store: state.pile.get(store, 0) + more})
+    for card, (hands, left) in paces(at.town).items():
+        state = cards[card]
+        assert state.work is not None
+        done = min(left, moved(hands / RATE_SCALE, economy.time, to))
+        cards[card] = replace(state, work=replace(state.work, start_value=state.work.start_value + done))
     return replace(economy, time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards)
 
 
