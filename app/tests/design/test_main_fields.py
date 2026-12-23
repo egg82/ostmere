@@ -94,7 +94,7 @@ def test_where_people_things_and_cards_are_drawn(made: Catalogue) -> None:
     lists = {(s.id, name) for s in of["pages"] for name in ("name", "picture") if isinstance(s.fields[name], tuple)}
     assert lists == {("town", "name"), ("watch", "picture"), ("house", "picture")}
     placed = {i: [case.value for case in c.spot] for i, c in made.cards.items() if c.spot}
-    assert len(placed) == 203 and placed[CardId("anchor")] == ["forge", "gallery_face", "beds", "post_fire"]
+    assert len(placed) == 221 and placed[CardId("anchor")] == ["forge", "gallery_face", "beds", "post_fire"]
 
 
 def spots(there: Any) -> list[str]:
