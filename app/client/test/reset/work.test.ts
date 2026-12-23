@@ -116,3 +116,35 @@ assert.deepEqual(workersOf(nested, "c07").map((t) => t.name), ["You"]);
 assert.deepEqual(workersOf(nested, "c08"), []);
 
 assert.deepEqual([0, 90, 3599, 5400, 86_400, 172_800].map(span), ["1 minute", "2 minutes", "1 hour", "2 hours", "24 hours", "2 days"]);
+
+// a card whose tap would be refused: its button says why, can be reached, and sends nothing; then the same card with nothing in the way
+const button = (q: Page, id: string): FakeEl => card(q, id).querySelector(".card-tap > button")!;
+p = await page(["first_day"], (server) => {
+  const open = server.open, act = server.act;
+  let free = false;
+  const freed = <T extends { kind: string }>(got: T): T => {
+    const v = (got as unknown as Wire["Shown"]).view;
+    if (!free || got.kind !== "view") return got;
+    return { ...got, view: { ...v, cards: v.cards.map((c) => (c.card === "c02" ? { ...c, blocked: null, one_tap: "start" } : c)) } };
+  };
+  server.act = async (request) => { free = true; return freed(await act(request)); };
+  server.open = async () => freed(await open());
+});
+for (const id of ["c01", "c02", "c03"]) head(p, id).click();
+const short = button(p, "c02");
+assert.deepEqual(["c02", "c03"].map((id) => button(p, id).textContent), ["Not enough red paint: 4 more needed", "Not now"]);
+assert.ok(!short.hidden && !card(p, "c02").querySelector(".card-tap")!.hidden);
+assert.equal(short.getAttribute("aria-disabled"), "true");
+assert.equal(short.getAttribute("disabled"), null, "a disabled button can't be reached or read");
+short.click();
+button(p, "c03").click();
+await wait(20);
+assert.deepEqual(p.server.asked, []);
+button(p, "c01").click();
+await wait(80);
+assert.equal(button(p, "c02"), short, "the same node, so what has focus keeps it");
+assert.equal(short.textContent, "Start");
+assert.equal(short.getAttribute("aria-disabled"), null);
+short.click();
+await wait(20);
+assert.deepEqual(p.server.asked.map((r) => r.action), ["c01", "c02"].map((id) => ({ kind: "send", card: id, person_ids: [] })));

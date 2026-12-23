@@ -2,6 +2,7 @@
 import type { Wire } from "../../api/reset";
 import { el } from "../../ui/dom";
 import { face } from "../scene/face";
+import { blockedLines } from "../shell/refusal";
 import { itemsHeld, itemsNeeded, listed } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
 import { linked } from "../talk/leads";
@@ -72,7 +73,5 @@ export function costNode(ctx: ScreenContext, a: Answer): HTMLElement {
 
 /** Why it can't be picked: the written reason, then each thing that is short and by how much. */
 export function whyNot(ctx: ScreenContext, a: Answer): HTMLElement[] {
-  if (!a.blocked) return [];
-  const short = a.blocked.short.map((s) => ctx.word("short_of", { item: s.name, n: itemsNeeded(s.units) }));
-  return [...(a.blocked.reason === null ? [] : [a.blocked.reason]), ...short].map((t) => el("p", "why-not", t));
+  return a.blocked ? blockedLines(ctx, a.blocked).map((t) => el("p", "why-not", t)) : [];
 }
