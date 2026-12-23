@@ -9,7 +9,7 @@ from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Name, Value
 from ..design.facts import KeptFacts
 from ..design.ids import BeatId, PersonId, StateId
-from ..design.records import Clear
+from ..design.records import Clear, Question
 from ..design.sets import applied
 from ..engine.core.ids import CardId, OfferId
 from .fixed import fix
@@ -65,6 +65,24 @@ class StorySource:
         return self._now.dawn - then.dawn if fact is Fact.DAYS else self._now.visited - then.visited
 
 
+class _NothingOpen:
+    """The same save with no question on screen. Another question opening never takes one off, so a question that is asked reads
+    `open:` as no, in a state's rule as well (EN27)."""
+
+    def __init__(self, source: StorySource) -> None:
+        self._source = source
+
+    @property
+    def kept(self) -> Mapping[str, Value]:
+        return self._source.kept
+
+    def value(self, name: Name) -> Value | frozenset[str]:
+        return False if name[0] is Fact.OPEN else self._source.value(name)
+
+    def busy(self, person: PersonId) -> CardId | None:
+        return self._source.busy(person)
+
+
 class Working:
     """A story as one step changes it. `facts` always reads it as it is now, and `changed` has every name that differs."""
 
@@ -72,6 +90,7 @@ class Working:
         self.catalogue, self.now, self.rest = catalogue, now, rest
         self._source = StorySource(story, catalogue, now, rest)
         self.facts = KeptFacts(catalogue.rules, catalogue.whens, self._source)
+        self._unopened = KeptFacts(catalogue.rules, catalogue.whens, _NothingOpen(self._source))
         self.changed = frozenset[Name]()
 
     @property
@@ -89,21 +108,36 @@ class Working:
         self.settle()
 
     def settle(self) -> None:
-        """Rules that stop and stretches that open or end, until nothing more does."""
+        """Rules that stop, stretches that open or end, and questions that go unanswered (EN27), until nothing more does."""
         while True:
             story, names = fix(self.story, self.catalogue.states, self.facts)
             stretches = self.catalogue.stretches
             opened = story.opened | {s.id for s in stretches if s.id not in story.opened and self.facts.holds(s.opens)}
             ended = story.ended | {s.id for s in stretches if s.id in story.opened - story.ended and self.facts.holds(s.ends)}
             names |= {(Fact.OPENED, str(s)) for s in opened - story.opened}
-            if (opened, ended) == (story.opened, story.ended) and not names:
+            if (opened, ended) != (story.opened, story.ended) or names:
+                self._turn_to(replace(story, opened=opened, ended=ended), names)
+                continue
+            gone = [q for q, asked in story.asked.items() if not self.stands(self.catalogue.questions[q], asked.again)]
+            if not gone:
                 return
-            self._turn_to(replace(story, opened=opened, ended=ended), names)
+            self._turn_to(replace(story, asked={q: a for q, a in story.asked.items() if q not in gone}),
+                          frozenset((Fact.OPEN, q) for q in gone))
 
-    def put(self, sets: Sets) -> None:
-        if sets:
-            new = applied(sets, self._now_is)
-            self.change(replace(self.story, states={**self.story.states, **new}), ((Fact.STATE, name) for name in new))
+    def settled(self, question: Question) -> bool:
+        """Answered or left, or a scene or another question has settled it by setting its state."""
+        return question.id in self.story.answered or self.facts.value((Fact.STATE, question.id)) is not None
+
+    def stands(self, question: Question, again: bool) -> bool:
+        """Whether it stays on screen, asked for the first time or `again`."""
+        when = question.again if again else question.when
+        return when is not None and (again or not self.settled(question)) and self._unopened.holds(when)
+
+    def put(self, sets: Sets, story: Story | None = None, names: Iterable[Name] = ()) -> None:
+        """`story` and `names` are what else changes at the same moment."""
+        if sets or story is not None:
+            new, story = applied(sets, self._now_is), story or self.story
+            self.change(replace(story, states={**story.states, **new}), (*names, *((Fact.STATE, name) for name in new)))
 
     def play(self, beat: BeatId, stamp: bool) -> None:
         """The scene counts as seen, from today if `stamp`."""
@@ -128,6 +162,7 @@ class Working:
     def _turn_to(self, story: Story, names: frozenset[Name]) -> None:
         self._source.turn_to(story)
         self.facts.changed(*names)
+        self._unopened.changed(*names)
         self.changed |= names
 
 

@@ -9,9 +9,10 @@ from ..economy.state import Finished
 from ..economy.steps import Forecast, Stop
 from ..engine.core.ids import CardId, LineKey
 from ..story.state import Said, Scene
+from ..story.steps import cards_seen
 from . import visits
 from .actions import Action, Refusal
-from .calendar import Asks
+from .calendar import Asks, since
 from .known import Seam
 from .page import Ended, Look, looked
 from .save import Save
@@ -78,8 +79,10 @@ def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) 
 
 
 def look(save: Save, look: Look, dismissed: frozenset[LineKey]) -> Save:
-    """What the player has opened, read or dismissed. It isn't an action: it carries no count and moves none."""
-    return replace(save, page=looked(save.page, look, dismissed))
+    """What the player has opened, read or dismissed. It isn't an action: it carries no count and moves none. A question that is
+    looked at can be left from the next day on (EN28)."""
+    story = cards_seen(save.story, look.questions, since(save.calendar))
+    return replace(save, story=story, page=looked(save.page, look, dismissed))
 
 
 def view(save: Save, catalogue: Catalogue) -> View:
