@@ -6,8 +6,10 @@ again after the ending, and from then on it waits for the player."""
 from dataclasses import dataclass, replace
 from enum import Enum
 
+from ..economy.plan import NIGHTFALL
 from ..economy.steps import Dawn
 from ..story.state import Since
+from .drawn import Light
 
 DAY = 86_400
 WEEK = 7
@@ -20,6 +22,14 @@ NEW_VISIT = 3_600
 """Seconds since the page last asked for anything that make the next request a new visit (section 13, 1)."""
 LONG_AWAY = 3
 """Days away that make a visit `just_back`, as format.md's "Conditions" has it."""
+
+
+@dataclass(frozen=True)
+class Kept:
+    """The light that the opening's story left the town in, which stays until the clock has it (ruling 547a)."""
+
+    light: Light
+    until: int
 
 
 @dataclass(frozen=True)
@@ -42,6 +52,8 @@ class Calendar:
     """Dawns between this visit's day and the last day looked in before it."""
     just_back: bool = False
     """Both are this visit's, and stand until the next."""
+    kept: Kept | None = None
+    """From the hand-over on. It is never taken away: after its `until` it says nothing."""
 
 
 class Asks(Enum):
@@ -80,6 +92,11 @@ def first_dawn(second_of_day: int) -> int:
 
 def next_dawn(calendar: Calendar) -> int:
     return calendar.first_dawn + calendar.dawns * DAY
+
+
+def next_turn(calendar: Calendar, at: int) -> int:
+    """The clock's next dawn or nightfall after `at`."""
+    return at + NIGHTFALL - (at - calendar.first_dawn) % NIGHTFALL
 
 
 def since(calendar: Calendar) -> Since:

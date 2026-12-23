@@ -7,6 +7,7 @@ from dataclasses import replace
 
 from ...design.parts.carried import Carry, Keeps
 from ...design.catalogue import Catalogue
+from ...design.conditions import Facts
 from ...design.ids import CrewId, PersonId, StateId
 from ...economy.cards import state_of
 from ...economy.hands.first_shares import ALL, fresh
@@ -18,8 +19,10 @@ from ...economy.stores import Town, amount_in, cap, put
 from ...engine.core.ids import CardId, MixId, SkillId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ...story.state import HANDED, Since, Story
-from ..calendar import Calendar
+from ..calendar import Calendar, Kept, next_turn
+from ..drawn import Light
 from ..save import Save
+from ..town import story_light
 
 
 def due(save: Save, catalogue: Catalogue) -> bool:
@@ -28,7 +31,7 @@ def due(save: Save, catalogue: Catalogue) -> bool:
 
 def hand_over(save: Save, catalogue: Catalogue, town_of: Callable[[Save], Town]) -> Save:
     rows, was = catalogue.carried, town_of(save)
-    calendar, start = _counted_afresh(save.calendar)
+    calendar, start = _counted_afresh(save.calendar, _light(catalogue, was.facts), save.economy.time)
     back = {row: _went_in(was, row) for row in rows if row.keeps is Keeps.BUILD}
     left = {str(row.leaves): 1 for row, stores in back.items() if stores and row.leaves}
     kept = {StateId(row.id) for row in rows if row.keeps is Keeps.STATE}
@@ -43,10 +46,17 @@ def hand_over(save: Save, catalogue: Catalogue, town_of: Callable[[Save], Town])
     return save
 
 
-def _counted_afresh(calendar: Calendar) -> tuple[Calendar, Since]:
+def _light(catalogue: Catalogue, facts: Facts) -> Light | None:
+    """What the stretch that ends says of the light, by the facts as they are before the move."""
+    ends = {row.stretch for row in catalogue.carried}
+    return next((story_light(s, facts) for s in catalogue.stretches if s.id in ends), None)
+
+
+def _counted_afresh(calendar: Calendar, light: Light | None, now: int) -> tuple[Calendar, Since]:
     """This day is day 0, and counts as looked in as soon as somebody has."""
     last = calendar.visited_days[-1]
-    return replace(calendar, days=0, visited_days=(last,)), Since(0, 0 if last == calendar.dawns else 1)
+    kept = Kept(light, next_turn(calendar, now)) if light else None
+    return replace(calendar, days=0, visited_days=(last,), kept=kept), Since(0, 0 if last == calendar.dawns else 1)
 
 
 def _story(story: Story, start: Since) -> Story:

@@ -21,7 +21,7 @@ def player(state: dict[str, Any], light: Light, monkeypatch: pytest.MonkeyPatch)
     return [(f.pose, f.x, f.y) for f in seen.figures if f.person == "player"]
 
 
-@pytest.mark.parametrize("light", [Light.DAY, Light.NIGHT])
+@pytest.mark.parametrize("light", [Light.DARK, Light.DAY, Light.DUSK, Light.NIGHT])
 @pytest.mark.parametrize(("state", "stands"), [({}, ("lying", 56, 152)), (UP, ("standing_front", 56, 152))])
 def test_until_the_fire_is_lit_the_player_is_where_they_lay(state: dict[str, Any], stands: tuple[str, int, int], light: Light,
                                                             monkeypatch: pytest.MonkeyPatch) -> None:
@@ -48,11 +48,32 @@ def test_by_night_they_sleep_under_the_ruins_roof_until_there_is_a_lean_to(state
     assert [[pose for pose, _, _ in player(s, Light.NIGHT, monkeypatch)] for s in (state, built)] == [["lying"], ["asleep"]]
 
 
-@pytest.mark.parametrize(("after_dawn", "ordinary"), [(0, Light.DAY), (NIGHTFALL, Light.NIGHT)])
-@pytest.mark.parametrize(("state", "dark"), [({}, True), ({"done__look_around": True}, False), ({"cart_news": True}, False)])
-def test_it_is_dark_until_the_player_has_looked_round_whatever_the_hour_and_never_after_the_opening(
-        state: dict[str, Any], dark: bool, after_dawn: int, ordinary: Light) -> None:
+@pytest.mark.parametrize("light", [Light.DARK, Light.DUSK])
+@pytest.mark.parametrize("state", [LIT, STOOL, GIVEN])
+def test_they_are_up_in_the_dark_and_at_dusk_as_by_day(state: dict[str, Any], light: Light, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Ruling 547a."""
+    built = state | {"stage__build_lean_to": 1, "done__build_lean_to": True}
+    assert player(built, light, monkeypatch) == player(built, Light.DAY, monkeypatch) != player(built, Light.NIGHT, monkeypatch)
+
+
+NOON, NINE = 7 * 3_600, 16 * 3_600
+"""After a dawn at five."""
+STORY = (("done__look_around", Light.DAY), ("seen__t_settled", Light.DUSK), ("seen__t_nightfall", Light.NIGHT), ("seen__t_morning", Light.DAY),
+         ("seen__t_dusk_2", Light.DUSK), ("seen__t_night_2", Light.NIGHT), ("seen__t_morning_3", Light.DAY))
+"""What each step of the opening leaves the light at (ruling 547a)."""
+
+
+def lit(after_dawn: int, **known: Any) -> Light:
     made, dawn = compiled(), 50_000
-    known = {f"state__{k}" if k == "cart_news" else k: v for k, v in state.items()}
-    seen = town_light(made, sheets.facts(made, **known), Calendar(first_dawn=dawn, dawns=1), dawn + after_dawn)
-    assert seen is (Light.DARK if dark else ordinary)
+    return town_light(made, sheets.facts(made, **known), Calendar(first_dawn=dawn, dawns=1), dawn + after_dawn)
+
+
+@pytest.mark.parametrize("begun", [NOON, NINE])
+def test_the_opening_is_lit_by_its_story_whatever_the_hour(begun: int) -> None:
+    steps = [dict.fromkeys((name for name, _ in STORY[:n]), True) for n in range(len(STORY) + 1)]
+    assert [lit(begun, **known) for known in steps] == [Light.DARK, *(light for _, light in STORY)]
+
+
+@pytest.mark.parametrize(("after_dawn", "clock"), [(0, Light.DAY), (NIGHTFALL, Light.NIGHT)])
+def test_after_the_opening_it_is_lit_by_the_clock(after_dawn: int, clock: Light) -> None:
+    assert lit(after_dawn, state__cart_news=True) is clock

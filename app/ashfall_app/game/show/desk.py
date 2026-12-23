@@ -142,7 +142,7 @@ class Desk:
 
     @cached_property
     def town_picture(self) -> Picture | None:
-        """The town as it was before any scene nobody has read, in the light of the story's clock, or the opening's first dark. The roster
+        """The town as it was before any scene nobody has read, in the light of the clock, or of the opening's own story. The roster
         isn't asked who is in it (ruling 521)."""
         light = town_light(self.catalogue, self.facts, self.save.calendar, self.save.economy.time)
         return picture(self.catalogue, self.facts, TOWN, light, now_of(self.catalogue, self.save.story, self.at))

@@ -6,7 +6,7 @@ from ...design.catalogue import Catalogue
 from ...design.conditions import Facts
 from ...design.evaluate import first
 from ...design.ids import PlaceId
-from ...design.records import Screen
+from ...design.records import Screen, Stretch
 from ...design.sides import cases, point, words
 from ...economy.plan import NIGHTFALL
 from ...engine.core.ids import CardId
@@ -32,10 +32,18 @@ def light_at(calendar: Calendar, at: int) -> Light:
     return Light.DAY if (at - next_dawn(calendar)) % DAY < NIGHTFALL else Light.NIGHT
 
 
+def story_light(stretch: Stretch, facts: Facts) -> Light | None:
+    """How the story lights the town in a stretch that says so itself (ruling 547a)."""
+    told = first(stretch.light, facts.holds)
+    return None if told is None else Light(told)
+
+
 def town_light(catalogue: Catalogue, facts: Facts, calendar: Calendar, at: int) -> Light:
-    """`light_at`'s, but dark in the opening until its `dark_until` holds (ruling 534)."""
-    dark = any(s.dark_until is not None and not facts.holds(s.dark_until) and not facts.holds(s.ends) for s in catalogue.stretches)
-    return Light.DARK if dark else light_at(calendar, at)
+    """The story's until the hand-over, then that same light until the clock's next dawn or nightfall, and then the clock's."""
+    if calendar.kept is not None:
+        return calendar.kept.light if at < calendar.kept.until else light_at(calendar, at)
+    told = next((story_light(s, facts) for s in catalogue.stretches if s.light and not facts.holds(s.ends)), None)
+    return told or light_at(calendar, at)
 
 
 def _said(value: object, facts: Facts) -> str | None:
@@ -71,17 +79,19 @@ def _size(record: Screen | None, facts: Facts) -> tuple[int, int] | None:
 
 
 def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now = Now()) -> Picture | None:
-    """One picture by its own name, such as a scene's backdrop. None: the sheets give it no size in pixels, or don't have it."""
+    """One picture by its own name, such as a scene's backdrop. Things are on their night side in the dark and at dusk too, and people
+    only by night (ruling 547a). None: the sheets give it no size in pixels, or don't have it."""
     record = next((p for p in _of(catalogue, "pictures") if p.id == name), None)
     size = _size(record, facts)
     if record is None or size is None:
         return None
     side = "day" if light in (Light.MORNING, Light.DAY) else "night"
+    theirs = "night" if light is Light.NIGHT else "day"
     spots = _of(catalogue, "spots")
     here = whereabouts(catalogue)
     spot_by = {person: work_spot(catalogue, facts, cards) for person, cards in now.running.items()}
     work = {person: spot for person, spot in spot_by.items() if spot is not None}
-    everyone = standing(here, facts, side, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work)
+    everyone = standing(here, facts, theirs, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work)
     page = next((p for p in _of(catalogue, "pages") if _said(p.fields.get("picture"), facts) == name), None)
     there = seated(everyone, name, now.scene, spots)
     seats = there.figures
