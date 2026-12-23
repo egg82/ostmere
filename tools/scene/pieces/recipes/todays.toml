@@ -42,3 +42,13 @@ kill = { today = "day_four.dayfour_world.kill walls | day_four.dayfour_world.wol
 
 [print_ring]
 ring = { today = "day_four.dayfour_world.ring_prints" }
+
+[turned_beds]
+stage_1 = { today = "day_four.dayfour_made.turned 1" }
+stage_2 = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3" }
+
+[ridge_shapes]
+row = { today = "day_four.dayfour_world.ridge_shapes walls" }
+
+[night_eyes]
+eyes = { today = "day_four.dayfour_world.eyes" }
