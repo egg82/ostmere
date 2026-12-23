@@ -8,7 +8,7 @@ const said = async (over: { running: string | null; opened?: null }): Promise<[s
   const p = await page(["first_day"], (server) => {
     const mixes = [{ mix: "m", name: "Main", parts: [{ kind: "card" as const, card: "a", share: 10_000, idle: false }], retired: null }];
     const days = [{ ...base.view.days[0]!, active: "m", running: over.running }];
-    server.open = () => Promise.resolve({ ...base, view: { ...base.view, mixes, days, parts: ["mix"], ...("opened" in over ? { opened: null } : {}) } } as unknown as Wire["Shown"]);
+    server.open = () => Promise.resolve({ ...base, view: { ...base.view, mixes, days, ...("opened" in over ? { opened: null } : {}) } });
   });
   const entry = p.root.querySelector(".to-day")!;
   return [entry.querySelector(".to-day-mix")!.textContent, entry.classList.contains("waits")];
