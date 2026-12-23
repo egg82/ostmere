@@ -12,7 +12,7 @@ from ashfall_app.design.cards import Again, ByCrew, Card
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Name, Op, Value
 from ashfall_app.design.effects import On, PersonTarget
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.cards import Wait, send, state_of, waits
+from ashfall_app.economy.cards import Wait, is_open, send, state_of, waits
 from ashfall_app.economy.hands.people import hands_now
 from ashfall_app.economy.loop import Asks
 from ashfall_app.economy.stages import OWN_DAYS
@@ -132,3 +132,18 @@ def test_one_worked_at_the_players_share_waits_for_each_tap_too() -> None:
     made = small(cards=(job,), stores=("ash", "wood"))
     loop = begun(send(holding(wood=6), JOB, ()), made, hands={"job": 1})
     assert finishes(loop, 5 * HOUR) == [("job", 1, HOUR)] and waits(loop.now().town, job) == (Wait.TAP,)
+
+
+@pytest.mark.parametrize("job", [replace(OWN, stages=3), replace(RACK, stages=3)])
+def test_with_stages_each_waits_for_a_tap_of_its_own_and_the_last_ends_the_card(job: Card) -> None:
+    lasts = 5 if job.doer == MINE else 45
+    made = small(cards=(job,), stores=("ash", "wood"))
+    economy = holding(wood=12)
+    for n in range(1, 4):
+        assert waits(begun(economy, made).now().town, job) == (Wait.TAP,)
+        loop = tapped(job, economy)
+        assert finishes(loop, n * HOUR) == [("job", n, (n - 1) * HOUR + lasts)]
+        economy = loop.economy
+        assert there(economy, "wood") == 12 - 3 * n and (StoreId("ash") in economy.stores) == (n == 3)
+    done = tapped(job, economy)
+    assert not is_open(done.now().town, job) and finishes(done, DAY) == []
