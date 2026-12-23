@@ -23,11 +23,12 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
                       "roots": 2}},
     "E5": {On.CAP: {"people": 23, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 10},
            On.STORE: {"counted": 14}},
-    "E8": {On.STORE: {"fires visit": 3}},
     "E10": {On.CAP: {"season": 12, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 11},
             On.STORE: {"loads": 3, "fires season": 8}, On.YIELD: {"fires season": 2}},
     "S1": {On.CAP: {"carts": 4, "loads": 5, "fraction_of_load": 3, "percent": 4, "fraction": 5, "sacks": 1, "legs_guarded": 1,
-                    "flag": 1, "teams": 1}},
+                    "flag": 1, "teams": 1},
+           # Raids' visits: r_ounce_cans, r_ounce_cart, r_house_load.
+           On.STORE: {"fires visit": 3}},
     "S3": {On.CAP: {"measures": 2, "lamps": 2, "elsewhere": 8, "lamp_can": 1},
            On.NEED: {"measures": 66, "lamp_nights": 3, "nights_of_the_road": 1, "housings": 1, "elsewhere": 15},
            On.STORE: {"elsewhere": 20, "from": 2}, On.YIELD: {"measures": 4}},
@@ -39,8 +40,17 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
 }
 """The ONE list of rates that a later item brings, by that item, then by what `kind` or `owing` calls them, and how many. An item
 that brings some lowers their count or takes the entry off. No count is ever raised."""
-OWED: Mapping[tuple[On, str], tuple[str, int]] = {
-    (on, what): (item, n) for item, ons in _BY_ITEM.items() for on, kinds in ons.items() for what, n in kinds.items()}
+
+
+def _summed() -> Counter[tuple[On, str]]:
+    """How many of each are owed, by every item that owes some."""
+    out = Counter[tuple[On, str]]()
+    for ons in _BY_ITEM.values():
+        out.update({(on, what): n for on, kinds in ons.items() for what, n in kinds.items()})
+    return out
+
+
+OWED: Mapping[tuple[On, str], int] = _summed()
 
 
 def kind(effect: Effect) -> str | None:
@@ -94,6 +104,6 @@ def _handed(catalogue: Catalogue) -> set[EffectId]:
 
 def check(catalogue: Catalogue) -> None:
     """Raises for a rate that nothing does and no item owes."""
-    if over := {what: n for what, n in owing(catalogue).items() if n > OWED.get(what, ("", 0))[1]}:
+    if over := {what: n for what, n in owing(catalogue).items() if n > OWED.get(what, 0)}:
         names = sorted(f"{on.value} {what} ({n})" for (on, what), n in over.items())
         raise ValueError(f"nothing in the economy does these rates: {names}. Bring them, never raise a count in economy/owners.py")

@@ -37,7 +37,7 @@ OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling
              "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
              "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no",
              "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open",
-             "rate_none", "not_counted",
+             "rate_none", "not_counted", "sound_on", "sound_off",
              )
 ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 

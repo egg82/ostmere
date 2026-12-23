@@ -49,27 +49,30 @@ def visit(save: Save, catalogue: Catalogue, now: int, asks: Asks, seam: Seam) ->
 
 
 def _step(save: Save, catalogue: Catalogue, arrival: Arrival, progress: Progress | None, seam: Seam) -> tuple[Told, Save]:
-    store = seam.known(save.economy, catalogue).store
-    told = steps.arrive(save.story, catalogue, _facts(save, catalogue, seam), arrival, progress, store)
+    known, facts = seam.known(save.economy, catalogue), facts_of(save, catalogue, seam)
+    told = steps.arrive(save.story, catalogue, facts, arrival, progress, lambda store: known.store(store, facts))
+    return told, taken_in(save, catalogue, told, seam)
+
+
+def taken_in(save: Save, catalogue: Catalogue, told: Told, seam: Seam) -> Save:
+    """The story's step kept, and what it asks applied by the economy."""
     save = replace(save, story=told.story)
-    if not told.asks:
-        return told, save
-    return told, _apply(save, catalogue, tuple(_change(ask) for ask in told.asks), seam)
+    return _apply(save, catalogue, tuple(_change(ask) for ask in told.asks), seam) if told.asks else save
 
 
 def _shown(save: Save, catalogue: Catalogue, began: bool, seam: Seam) -> Save:
     """What the economy learns the player has now been told and shown."""
-    cards = seam.known(save.economy, catalogue).on_screen(_facts(save, catalogue, seam))
+    cards = seam.known(save.economy, catalogue).on_screen(facts_of(save, catalogue, seam))
     changes: tuple[Change, ...] = (*((RaidsTold(),) if began and save.economy.raids.untold else ()), *((CardsShown(cards),) if cards else ()))
     return _apply(save, catalogue, changes, seam) if changes else save
 
 
 def _apply(save: Save, catalogue: Catalogue, changes: tuple[Change, ...], seam: Seam) -> Save:
-    step = seam.apply(save.economy, catalogue, _facts(save, catalogue, seam), changes)
+    step = seam.apply(save.economy, catalogue, facts_of(save, catalogue, seam), changes)
     return settled(replace(save, economy=step.economy), catalogue, seam)
 
 
-def _facts(save: Save, catalogue: Catalogue, seam: Seam) -> Facts:
+def facts_of(save: Save, catalogue: Catalogue, seam: Seam) -> Facts:
     rest = Rest(save.calendar, seam.known(save.economy, catalogue))
     return Working(save.story, catalogue, rest, since(save.calendar)).facts
 

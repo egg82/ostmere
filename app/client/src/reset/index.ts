@@ -18,6 +18,7 @@ import "./css/questions.css";
 import "./css/work.css";
 import "./css/party.css";
 import "./css/mixes.css";
+import "./css/sound.css";
 import { walkOffStale } from "../ui/back";
 import { Actions } from "./shell/actions";
 import type { Art } from "./shell/art";
@@ -25,6 +26,7 @@ import { Held } from "./shell/held";
 import type { ScreenRow } from "./shell/screen";
 import type { Server } from "./shell/server";
 import { Shell } from "./shell/shell";
+import { pageSound } from "./sound/sound";
 
 /** Opens the save and shows it in `root`. */
 export async function start(root: HTMLElement, server: Server, art: Art, pages?: readonly ScreenRow[]): Promise<void> {
@@ -32,5 +34,6 @@ export async function start(root: HTMLElement, server: Server, art: Art, pages?:
   const held = new Held();
   const actions = new Actions(server, held);
   new Shell(root, held, actions, art, pages);
+  pageSound(held);
   await actions.open();
 }
