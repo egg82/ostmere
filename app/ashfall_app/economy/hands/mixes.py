@@ -5,6 +5,7 @@ from fractions import Fraction
 
 from ...design.cards import Card
 from ...design.conditions import Fact, Facts
+from ...design.effects import CardTarget, Effect
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...engine.core.ids import CardId, MixId, StoreId
@@ -111,6 +112,29 @@ def marks(economy: Economy) -> list[tuple[StoreId, int]]:
     """What a store crosses as a rule comes on or lets go, as measures.Turn."""
     levels = [rule.when for day in economy.days.values() for rule in day.rules if isinstance(rule.when, StoreLevel)]
     return [(when.store, line + when.over) for when in levels for line in (when.level, when.until)]
+
+
+def start_with(town: Town, effect: Effect) -> Economy:
+    """Puts what a card starts with into the player's own mix. Idle time goes first, and then the last of the mix. Rates on one card are
+    one setting: each acts as it comes to hold, and lets the others act again. With no mix yet it waits for one."""
+    economy, target, mine = town.economy, effect.within[0], town.economy.days.get(PLAYER, Day(None)).active
+    if not isinstance(target, CardTarget) or not isinstance(effect.amount, Fraction) or mine not in {m.id for m in economy.mixes}:
+        return economy
+    share = CardShare(target.card, int(effect.amount * 100))
+    mixes = tuple(replace(m, parts=_with_share(m.parts, share)) if m.id == mine else m for m in economy.mixes)
+    others = {e.id for e in town.plan.first_shares if e.within == effect.within}
+    return replace(economy, mixes=mixes, spent={**{e: n for e, n in economy.spent.items() if e not in others}, effect.id: 1})
+
+
+def _with_share(parts: tuple[CardShare | MixShare, ...], share: CardShare) -> tuple[CardShare | MixShare, ...]:
+    held = [i for i, p in enumerate(parts) if isinstance(p, CardShare) and p.card == share.card]
+    out = [share if i in held[:1] else p for i, p in enumerate(parts) if i not in held[1:]] + ([] if held else [share])
+    over = sum(p.share_bp for p in out) - 10_000
+    for i in reversed(range(len(out))):
+        if over > 0 and out[i] is not share:
+            less = min(over, out[i].share_bp)
+            out[i], over = replace(out[i], share_bp=out[i].share_bp - less), over - less
+    return tuple(p for p in out if p.share_bp)
 
 
 def delete_mix(economy: Economy, mix: MixId) -> Economy:
