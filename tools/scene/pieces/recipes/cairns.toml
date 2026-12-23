@@ -31,6 +31,11 @@ _lip = "_ring_5 | sub 0 11 64 53 | clear 0 0 64 1"
 _mask = "oval 60 18 ember0 | at 2 2"
 half = ["_ring_5", "_mask", "_flame | each 12,-1 25,2 38,0", "_ring_5 | sub 14 20 36 40 | at 14 20"]
 alight = ["_ring_5", "oval 60 18 ember1 | at 2 2", "_flame | each 15,-6 26,-8 37,-6 8,-1 20,0 32,0 44,-1", "_ring_5 | sub 8 20 48 40 | at 8 20"]
+_table = "hall_inside.table | size 46 24"
+_ink = ["rect 6 6 ink", "rect 2 3 ink | at 2 -3", "rect 1 3 frost1 | at 1 1"]
+_low = ["cut_stones.three | size 52 12 | at 0 24", "rect 44 6 ink | at 4 20", "oval 28 8 ember1 | at 12 20", "_flame | each 12,6 22,2 30,8", "cut_stones.one | size 10 22 | each -2,14 44,14"]
+reading = ["_low", "_ink | at 3 27", "_table | at 56 12"]
+reading_lamp = ["reading", "lamp_rack.lamp | at 74 2"]
 
 [flat_stone]
 stone = ["rect 7 7 stone0 | at 2 0", "rect 9 6 stone0 | at 1 1", "rect 10 4 stone0 | at 0 2", "rect 6 1 stone2 | at 2 1", "rect 8 2 stone2 | at 1 2", "rect 8 1 stone1 | at 1 4", "rect 7 1 stone1 | at 2 5", "rect 1 1 stone1 | each 6,2 7,3"]

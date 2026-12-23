@@ -43,6 +43,16 @@ standing = "_grey"
 lantern_head = ["_grey | clear 0 0 16 7", "2 | sub 3 9 10 10 | swap blue+green stone | at 1 -2"]
 sitting = ["_grey | sub 0 0 16 15 | at 0 4", "_grey | sub 0 19 16 6 | size 16 4 | at 0 18"]
 rows = "standing | each 0,0 40,0 4,14 36,14 8,28 32,28"
+yard = "standing | row 3 24"
+yard_lit = "lantern_head | row 3 24"
+_stone = ["cut_stones.one", "rect 16 1 ink | at 0 12"]
+_bundle = ["rect 16 12 ink", "rect 14 10 bone | at 1 1", "rect 14 1 hide3 | each 1,4 1,7", "rect 2 12 wooddark | at 7 0", "rect 16 1 wooddark | at 0 6"]
+blocks = ["standing | row 3 34", "_stone | each 4,18 38,18 72,18"]
+blocks_lit = ["lantern_head | row 3 34", "_stone | each 4,18 38,18 72,18"]
+bundles = ["standing | row 3 34", "_bundle | each 4,17 38,17 72,17"]
+bundles_lit = ["lantern_head | row 3 34", "_bundle | each 4,17 38,17 72,17"]
+door_pair = "standing | each 0,0 56,0"
+door_pair_lit = "lantern_head | each 0,0 56,0"
 
 [brass_dog]
 _ribs = { rows = "swwwsswwwsswwwsswwwsswwws. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. .kklmskklmskklmskklmskklms .kklmskklmskklmskklmskksss ..kkssskklmskklmskksss.... ........kkssskksss........ ..........................", k = "ink", l = "brass3", m = "brass2", s = "brass1", w = "bone3" }

@@ -104,6 +104,8 @@ robbed_pile = ["oval 36 12 earth | fade 0.6 | at 34 6", "_row | at 0 0", "_row |
 robbed_pile_frost = "robbed_pile | speck frost 0.2"
 clean_square = ["rect 56 28 earth | fade 0.7 | at 6 6", "oval 3 5 stonedark | each 8,0 24,1 40,0 56,2 0,10 1,24 64,9 63,23 14,36 32,35 50,37"]
 clean_square_frost = "clean_square | speck frost 0.2"
+_tubful = ["tubs.empty | size 24 26", "oval 18 9 hide3 | at 3 2", "bedrolls.folded | ramp sacking | size 22 12 | at 1 0"]
+laid_out = ["one | each 0,14 18,14 36,14 54,14", "one | size 12 9 | each 6,0 24,0 42,0", "_tubful | at 76 4"]
 
 [bare_line]
 line = "1 | turn | sub 3 0 40 16 | ramp earth | row 4 40"
