@@ -1386,7 +1386,7 @@ export interface components {
          * Why
          * @enum {string}
          */
-        Why: "stale" | "gone" | "greyed" | "short" | "busy" | "left_out" | "party_size" | "not_offered" | "bad_shape";
+        Why: "stale" | "gone" | "greyed" | "short" | "busy" | "left_out" | "party_size" | "not_offered" | "bad_shape" | "not_built";
         /**
          * Word
          * @description One of the page's own words that this view needs, by its id in the sheets. A heading is `heading/<id>`, since
