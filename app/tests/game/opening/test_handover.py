@@ -24,12 +24,13 @@ from ashfall_app.economy.hands.people import in_town
 from ashfall_app.economy.skills.tops import NEW, reach, speed
 from ashfall_app.economy.state import CardShare, CardState, Day, Learned, Mix, MixRule, Otherwise, QueuedTap, StoreLevel, TapRule
 from ashfall_app.economy.stores import amount_in, cap, put
-from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
+from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
-from ashfall_app.game.api import advance, new_save, visit
+from ashfall_app.game.api import advance, look, new_save, view, visit
 from ashfall_app.game.calendar import DAY
 from ashfall_app.game.joint import facts_of, settled
 from ashfall_app.game.known import Seam
+from ashfall_app.game.page import Look
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.story.state import Answered, Reply, Since
 from tests.design.design_sheets import SHEETS
@@ -313,6 +314,31 @@ def ended(play: str) -> None:
     absent("wattle", "nails", "flint", "wire", "tinder_fungus", "camp")(play)
 
 
+def looked_in(save: Save, dawns: int = 0) -> Save:
+    """A visit a minute later, or after so many dawns, with all of it read."""
+    now = save.calendar.last_seen + 60 if not dawns else FIRST + (save.calendar.dawns + dawns - 1) * DAY + 60
+    moved = advance(save, made(), now).save
+    got = visit(moved, made(), now, True).save
+    return replace(got, story=replace(got.story, unshown=()))
+
+
+def pages(save: Save) -> list[tuple[str, str, bool]]:
+    return [(p.page, p.title, p.new) for p in view(save, made()).book[0].pages]
+
+
+def day_number(play: str) -> None:
+    """Record 40. A dawn in the opening counts for nothing, and a page keeps its title, its id and its mark over the move."""
+    was = looked_in(before(play))
+    assert was.story.journal and [title for _, title, _ in pages(was)] == ["Day 1"]
+    was = look(was, Look(read=frozenset(LineKey(p) for p, _, _ in pages(was))), frozenset())
+    now = over(was)
+    assert pages(now) == pages(was) and not pages(now)[0][2]
+    now = looked_in(now)
+    assert [(title, new) for _, title, new in pages(now)] == [("Day 1", False), ("Day 2", True)]
+    now = looked_in(replace(now, story=replace(now.story, seen={**now.story.seen, BeatId("K1"): Since(0, 1)})), 1)
+    assert [title for _, title, _ in pages(now)] == ["Day 1", "Day 2", "Day 3"] and len({p for p, _, _ in pages(now)}) == 3
+
+
 CHECKS: dict[str, Callable[[str], None]] = {
     "cart_news": news, "who walked to the ridge": walked, "season": season, "heap": lambda play: _is(there(pair(play)[1], "heap"), 264),
     "lucy": here(LUCY), "player": here(PLAYER),
@@ -334,7 +360,7 @@ CHECKS: dict[str, Callable[[str], None]] = {
     "smoke_catch, smoke_roots": absent("smoke_catch", "smoke_roots", "smoked"), "Lucy's n1_ cards": hers,
     "rest, weave_wattle, every one-off": absent("rest", "weave_wattle", "stand_up", "ring_it", "wattle", "nails", "flint", "wire", "camp"),
     "raised_bed, screen_fire": taken_apart, "wattle, nails, flint, wire, tinder_fungus, the camp's level": ended,
-    "a rule on a card": on_a_card,
+    "a rule on a card": on_a_card, "the day's number": day_number,
 }
 
 
@@ -485,3 +511,17 @@ def test_a_rule_reads_its_store_by_the_new_name_and_goes_with_a_store_that_ends(
         rules = (TapRule(when, CardId("forage")) if taps else MixRule(when, all_of.id) for when in (at_most(s, 5, 9) for s in stores))
         now = over(with_rules(*rules, mixes=(all_of,))).economy
         assert [r.when for r in now.days[PLAYER].rules] == [at_most(s, 5, 9) for s in ("meat", "smoked_strips", "roots")]
+
+
+@pytest.mark.parametrize("night", [False, True])
+def test_the_second_day_begins_once_the_night_has_been_seen_and_not_by_a_dawn(night: bool) -> None:
+    """Rulings 449 and 420. The scene that ends the first day is of that day, and all that is said after it is of the next."""
+    was = new_save(made(), 1, FIRST)
+    cards = {CardId(c): CardState(stage=1) for c in ("strike_fire", *(("night",) if night else ()))}
+    was = replace(was, economy=replace(was.economy, cards=cards), calendar=replace(was.calendar, days=1))
+    said = visit(was, made(), 60, True).save
+    scenes = {s.beat: {x.dawn for x in s.lines} for s in said.story.unshown}
+    assert scenes.get(BeatId("t_h1")) == ({-1} if night else None)
+    assert {x.dawn for x in said.story.journal} == {0 if night else -1}
+    now = over(said).story
+    assert (now.journal, now.unshown) == (said.story.journal, said.story.unshown)

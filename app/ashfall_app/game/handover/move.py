@@ -17,12 +17,9 @@ from ...economy.steps import begin
 from ...economy.stores import Town, amount_in, cap, put
 from ...engine.core.ids import CardId, MixId, SkillId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from ...story.state import Since, Story
+from ...story.state import HANDED, Since, Story
 from ..calendar import Calendar
 from ..save import Save
-
-HANDED = "handover"
-"""Its stamp in Story.since: it has been made."""
 
 
 def due(save: Save, catalogue: Catalogue) -> bool:

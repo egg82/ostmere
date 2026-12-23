@@ -8,6 +8,10 @@ from ..design.ids import BeatId, OutcomeId, StateId, StretchId
 from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 
 
+HANDED = "handover"
+"""The stamp in Story.since of the hand-over (game/handover): it has been made."""
+
+
 @dataclass(frozen=True)
 class Since:
     """When something happened, by the save's two counts. `days:` is dawns since, `visited:` is visited days since. `dawn` is the story's
@@ -55,6 +59,7 @@ class Said:
     line: LineKey
     text: str
     dawn: int
+    """The day it is of: dawns since the hand-over, and -1 for the day before the one it was made on. It never changes."""
 
 
 class Season(Enum):
@@ -147,7 +152,7 @@ class Story:
     asked: Mapping[OfferId, Asked]
     answered: Mapping[OfferId, Answered]
     since: Mapping[str, Since]
-    """First time for a question, last finish for a card, and `start`. A beat's is in `seen`."""
+    """First time for a question, last finish for a card, `start` and HANDED. A beat's is in `seen`."""
     said: frozenset[LineKey]
     """Lines that play once a game."""
     journal: tuple[Said, ...]
