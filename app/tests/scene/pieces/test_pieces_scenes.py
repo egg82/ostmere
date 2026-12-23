@@ -21,10 +21,6 @@ from pieces import build, figures, recipe, things   # tools/scene, on the path f
 
 SHEETS = build.ROOT / "content/reset/sheets"
 
-UNREAD = {"iv-1": 12, "iv-2": 5, "iv-3": 10, "iv-4": 7, "iv-5": 8,
-          "iv-6": 6, "iv-7": 9, "v-1": 11, "v-2": 12, "v-3": 13, "v-4": 9, "v-5": 18, "v-6": 14}
-"""Scene records whose piece has several drawings that nobody has looked at yet, counted by stretch. It only shrinks."""
-
 
 def asked(sheets: Path = SHEETS) -> dict[str, dict[str, Any]]:
     """Each scene record that names a piece, by stretch and id, in the sheets' order."""
@@ -115,6 +111,7 @@ def scene_problems(table: list[dict[str, Any]], records: Mapping[str, Mapping[st
                    states: Mapping[str, set[str]], there: Names) -> list[str]:
     have = Counter(r["record"] for r in table)
     out = [f"left over: {k}" for k in have if k not in records]
+    out += [f"no row: {k}" for k in records if k not in have]
     out += [f"two rows: {k}" for k, n in have.items() if n > 1]
     if list(dict.fromkeys(r["record"] for r in table if r["record"] in records)) != [k for k in records if k in have]:
         out.append("not in the sheets' order")
@@ -133,18 +130,9 @@ def scene_problems(table: list[dict[str, Any]], records: Mapping[str, Mapping[st
     return sorted(out)
 
 
-def unread(table: list[dict[str, Any]], records: Mapping[str, Any]) -> dict[str, int]:
-    have = {r["record"] for r in table}
-    return dict(Counter(k.partition("/")[0] for k in records if k not in have))
-
-
 def test_every_scene_record_with_a_piece_has_one_row_naming_what_is_made(states: dict[str, set[str]]):
     assert len(states) > 200 and len(asked()) > 500
     assert scene_problems(rows(), asked(), states, names()) == []
-
-
-def test_the_records_without_a_row_are_those_held():
-    assert unread(rows(), asked()) == UNREAD
 
 
 def test_planted_faults_in_the_scenes_are_caught():
@@ -156,9 +144,9 @@ def test_planted_faults_in_the_scenes_are_caught():
     def found(*table: dict[str, Any], **records: Any) -> list[str]:
         return scene_problems(list(table), records or {"i-1/a": record}, {"a": {"up"}}, there)
     assert found(row) == []
-    assert unread([], {"i-1/a": record}) == {"i-1": 1}
+    assert found() == ["no row: i-1/a"]
     assert found(row, row) == ["two rows: i-1/a"]
-    assert found(other) == ["left over: i-1/b"]
+    assert found(row, other) == ["left over: i-1/b"]
     assert found(other, row, **{"i-1/a": record, "i-1/b": record}) == ["not in the sheets' order"]
     assert found(row | {"day": "gone"}) == ["i-1/a: gone is not made"]
     assert found(row | {"night": "up"}) == ["i-1/a: the record draws nothing by night"]
