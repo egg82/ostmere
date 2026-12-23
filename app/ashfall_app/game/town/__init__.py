@@ -14,10 +14,10 @@ from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
 from .ash import ash_in
 from .company import Placed
-from .figures import Stand, burns_of, feet_of, grounds_of, layers_of, seated, standing, states_of, whereabouts
+from .figures import Stand, burns_of, feet_of, grounds_of, layers_of, seated, standing, states_of, unlit_of, whereabouts
 from .files import files_of
 from .now import Now, focus
-from .pieces import drawn_as, shown
+from .pieces import drawn_as, fire_of, shown
 
 _SIZE = re.compile(r"(\d+) x (\d+)(;.*)?")
 """`size` in pictures.jsonl. The map's says it has none of its own."""
@@ -106,11 +106,14 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     anybodys = work_spot(catalogue, facts, {card for cards in now.running.values() for card in cards})
     at = {spot.id: point(spot.fields["at"]) for spot in spots if spot.fields["picture"] == name}
     instead = {spot.id: spot.instead for spot in spots}
-    placed = Placed(facts, name, at, instead, catalogue.cards, shown(facts, side, drawn_as(_of(catalogue, "scene"), _of(catalogue, "scenes"))),
+    things = shown(facts, side, drawn_as(_of(catalogue, "scene"), _of(catalogue, "scenes")))
+    cold = {ident for ident, thing in things.items() if (fire := fire_of(thing)) and fire.is_out(facts, catalogue.effects, now.out)}
+    placed = Placed(facts, name, at, instead, catalogue.cards, things,
                     {**{p: got for p, got in everyone.items() if isinstance(got, Stand) and got.beside}, **there.crowded}, here,
                     {f.person: (f.x, f.y) for f in seats},
                     states_of(_of(catalogue, "scenes")), feet_of(_of(catalogue, "scenes")), grounds_of(spots), layers_of(_of(catalogue, "scenes")),
-                    burns_of(_of(catalogue, "scenes")), side, anybodys)
+                    burns_of(_of(catalogue, "scenes")), side, anybodys, cold,
+                    unlit_of(_of(catalogue, "scenes")))
     files = files_of(_of(catalogue, "files"))
 
     def inside(x: int, y: int) -> bool:

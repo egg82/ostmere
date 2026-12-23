@@ -107,6 +107,11 @@ def burns_of(rows: Sequence[Screen]) -> dict[tuple[str, str], str]:
     return {(r.id, str(b["state"])): str(b["flames"]) for r in rows for b in map(parts, listed(r.fields.get("burns")))}
 
 
+def unlit_of(rows: Sequence[Screen]) -> dict[tuple[str, str], str]:
+    """By a row of `scenes` and a state of its drawing: the state it shows while its fire is out."""
+    return {(r.id, str(lit)): str(cold) for r in rows for lit, cold in parts(r.fields.get("unlit")).items()}
+
+
 def sprite(person: PersonId, record: Screen) -> str:
     """The piece that one of their records draws them as."""
     return str(record.fields.get("piece") or person)

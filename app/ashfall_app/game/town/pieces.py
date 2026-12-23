@@ -1,16 +1,35 @@
 """The buildings, props and effects in a picture (SC57, SC58)."""
-from collections.abc import Sequence
-from dataclasses import replace
+from collections.abc import Collection, Mapping, Sequence
+from dataclasses import dataclass, replace
 from typing import TypeGuard
 
 from ...design.conditions import Atom, Condition, Facts, Join, Not
+from ...design.effects import Effect
 from ...design.evaluate import first
+from ...design.ids import EffectId
 from ...design.records import Screen
 from ...design.sides import listed, words
 
 
 def is_condition(value: object) -> TypeGuard[Condition]:
     return isinstance(value, (Atom, Not, Join))
+
+
+@dataclass(frozen=True)
+class Fire:
+    """Whose fire a record draws (ruling 550)."""
+
+    rates: tuple[EffectId, ...]
+
+    def is_out(self, facts: Facts, effects: Mapping[EffectId, Effect], out: Collection[str]) -> bool:
+        """Every one of them that burns by now is out. With none burning by now there is no fire to be out."""
+        burning = [name for name in self.rates if facts.holds(effects[name].when)]
+        return bool(burning) and all(name in out for name in burning)
+
+
+def fire_of(record: Screen) -> Fire | None:
+    named = listed(record.fields.get("fire_of"))
+    return Fire(tuple(EffectId(str(name)) for name in named)) if named else None
 
 
 def drawn_as(scene: Sequence[Screen], rows: Sequence[Screen]) -> list[Screen]:
