@@ -273,10 +273,13 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `marks` is a list of `{"when", "sets"}`: what the save remembers once the card is done, such as who went and what they carried.
   A card with no stages does its marks each time.
   They are done in the order listed, and each sees what the ones before it set.
-- A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. Only a card with stages rolls them, when its last is done. `odds` is always a number, because the game has to roll it,
+- A risk has `outcomes`: `id`, `odds`, `sets`, `worst`, and a line for each. Only a card with stages rolls them, when its last is done. `odds` is always a number, because the game has to roll it,
   or a list of `{"when", "odds"}` where the first that holds is used and the last is `always`.
   An outcome may have a `when`: one that can't happen this time is neither rolled nor shown, such as a hurt to somebody who isn't there.
-  At least one outcome must always be possible.
+  At least one outcome must always be possible. The odds are weights among those that are: scaled to a hundred, and only then changed by the rates that act on odds, all together.
+  `"worst": true` is on every outcome in which somebody is hurt or killed or, where a card has none, on the one in which the job fails. The first listed is the best and never has it. What `r_combat_level` takes comes off
+  the worst ones that can happen, in proportion, never leaves them less than 1 in a hundred together, and goes to the first listed that can happen. It counts each level above the one held at the hand-over.
+  The odds are fixed as the party leaves, and are the ones its card showed.
   `odds_known` is the condition for showing it (leave it out if the town always knows). Until then the card says that nobody knows.
   Known odds are printed beside the outcome's `id`, so the `id` is a plain word for what happens.
   Where they hang on who goes, or how many, they are printed for each party that could go, before anybody is sent.

@@ -208,6 +208,8 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
         yield from (f"card {card['id']}: {w}" for n in card.get("needs", []) for w in names.wrong(n["until"]))
         for mark in card.get("marks", []):
             yield from (f"card {card['id']}: {w}" for w in [*names.wrong(mark["when"]), *names.unset(mark["sets"])])
+        if card.get("outcomes", [{}])[0].get("worst"):
+            yield f"card {card['id']}: its first outcome is the best and can't be a worst one"
         for o in card.get("outcomes", []):
             yield from (f"card {card['id']}: {o['id']}: {w}" for w in [*names.wrong(o.get("when", "always")), *_odds(o["odds"], names)])
             if f"{card['id']}={o['id']}" not in said:
