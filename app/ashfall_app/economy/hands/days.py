@@ -1,7 +1,7 @@
 """How one person's or crew's time is saved: the mixes, the rules over them and the tap that has the hands."""
 from dataclasses import dataclass
 
-from ...engine.core.ids import CardId, MixId, StoreId
+from ...engine.core.ids import CardId, MixId, SkillId, StoreId
 
 
 @dataclass(frozen=True)
@@ -85,12 +85,38 @@ class QueuedTap:
 
 
 @dataclass(frozen=True)
-class QueuedMix:
-    """The mix runs over the player's own until the store is at `level`. Engine units."""
+class StoreAt:
+    """The store holds `level` or more. Engine units."""
 
-    mix: MixId
     store: StoreId
     level: int
+
+
+@dataclass(frozen=True)
+class StoreShare:
+    """The store holds that part of what it has room for now, in whole things. Basis points."""
+
+    store: StoreId
+    share_bp: int
+
+
+@dataclass(frozen=True)
+class SkillAt:
+    """The player's skill is at `level` or past it, as the screen counts levels."""
+
+    skill: SkillId
+    level: int
+
+
+type Until = StoreAt | StoreShare | SkillAt
+
+
+@dataclass(frozen=True)
+class QueuedMix:
+    """The mix runs over the player's own until `until` holds."""
+
+    mix: MixId
+    until: Until
 
 
 @dataclass(frozen=True)

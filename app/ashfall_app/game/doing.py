@@ -13,8 +13,9 @@ from ..economy.cards import is_open, state_of, taps
 from ..economy.hands.by_share import lent
 from ..economy.hands.mixes import retired_in, shares_of
 from ..economy.hands.people import crews_now, in_town
+from ..economy.skills.tops import lift_of
 from ..economy.stages import between, finished
-from ..economy.state import CardShare, Mix, MixShare, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, Rule, SeasonIs, StoreLevel, TapRule
+from ..economy.state import CardShare, Mix, MixShare, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, Rule, SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShare, TapRule, Until
 from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
 from ..engine.core.ids import CardId, MixId
@@ -215,9 +216,19 @@ def _queue(catalogue: Catalogue, town: Town, queue: tuple[Queued, ...]) -> Chang
             return Refusal(Why.GONE)
         elif any(catalogue.cards[card].stretch != OPENING for card in shares_of(town, entry.mix)):
             return Refusal(Why.NOT_OPENING)
-        elif entry.store not in catalogue.stores or entry.level < 0:
+        elif not _until_fits(town, entry.until):
             return Refusal(Why.BAD_SHAPE)
     return orders.QueueSet(queue)
+
+
+def _until_fits(town: Town, until: Until) -> bool:
+    match until:
+        case StoreAt(store, level):
+            return store in town.plan.catalogue.stores and level >= 0
+        case StoreShare(store, share_bp):
+            return store in town.plan.catalogue.stores and store not in town.plan.uncapped and 0 < share_bp <= WHOLE
+        case SkillAt(skill, level):
+            return level > 0 and any(lift_of(effect) == skill for effect in town.plan.lifts)
 
 
 def _shut(town: Town, name: CardId, who: PersonId | CrewId) -> Why | None:

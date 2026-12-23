@@ -8,14 +8,14 @@ from ashfall_app.design.cards import Card
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Op
 from ashfall_app.design.effects import Do, Effect, On, Per, SkillTarget
-from ashfall_app.design.ids import EffectId, PLAYER
+from ashfall_app.design.ids import PLAYER, EffectId
 from ashfall_app.economy.state import Day, QueuedMix, SkillAt, StoreShare, Until
 from ashfall_app.engine.core.ids import CardId, MixId, SkillId, StoreId
 from tests.economy.hands.test_hands import CUT, DIG, mix, on, town
-from tests.economy.small import HOUR, OPEN, Played, rate, small, there, through
+from tests.economy.small import HOUR, OPEN, Played, line, rate, small, there, through
 
 CRAFT = SkillId("craft")
-CARVE: Card = replace(CUT, skill=(Case(ALWAYS, CRAFT),))
+CARVE: Card = replace(line("carve", {"spoons": 1}), skill=(Case(ALWAYS, CRAFT),))
 TOP = Effect(EffectId("top"), On.TOP, "craft", Do.ADD, Fraction(3), Per.ONCE, None, (SkillTarget(CRAFT),), sized_hh=Fraction(19))
 """Its levels come at 4, 10 and 19 hours."""
 LARGER = Atom(Fact.SEEN, "larger", Op.TRUE)
@@ -25,12 +25,13 @@ def room(name: str, whole: int, when: Condition = ALWAYS) -> Effect:
     return rate(name, On.CAP, "wood", whole, Per.STANDING, Do.SET, when)
 
 
-MADE = small(TOP, room("room", 10), room("more", 20, LARGER), cards=(DIG, CARVE))
+MADE = small(TOP, room("room", 10), room("more", 20, LARGER), cards=(DIG, CUT, CARVE))
 
 
 def lined(until: Until, made: Catalogue = MADE) -> Played:
-    loop = town(made, mix("dig", dig=10_000), mix("cut", cut=10_000), days={PLAYER: Day(mix("dig").id)}, facts=OPEN)
-    loop.economy = replace(loop.economy, orders=replace(loop.economy.orders, queue=(QueuedMix(MixId("cut"), until),)))
+    name = "carve" if isinstance(until, SkillAt) else "cut"
+    loop = town(made, mix("dig", dig=10_000), mix(name, **{name: 10_000}), days={PLAYER: Day(mix("dig").id)}, facts=OPEN)
+    loop.economy = replace(loop.economy, orders=replace(loop.economy.orders, queue=(QueuedMix(MixId(name), until),)))
     return loop
 
 
@@ -40,7 +41,7 @@ def is_on(loop: Played) -> CardId:
 
 def test_it_runs_until_the_skill_is_at_the_level() -> None:
     loop = through(lined(SkillAt(CRAFT, 2)), 10 * HOUR - 1)
-    assert is_on(loop) == "cut" and len(loop.economy.orders.queue) == 1
+    assert is_on(loop) == "carve" and len(loop.economy.orders.queue) == 1
     assert is_on(through(loop, 10 * HOUR)) == "dig" and loop.economy.orders.queue == ()
 
 

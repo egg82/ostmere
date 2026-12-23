@@ -7,10 +7,11 @@ from ...engine.core.ids import CardId, StoreId
 from ..cards import Wait, started, state_of, waits
 from ..stages import finished, under_way
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
-from ..stores import Town, amount_in
+from ..stores import Town
 from .by_share import can_share, lent
 from .line_runs import begin_turns, can_begin, full_at as full_at, left, let_go, queue_at as queue_at, running, untapped
 from .mixes import Runs, levels, retired, retired_in, runs
+from .until import done_turns, is_there
 
 
 def begins(town: Town) -> Economy:
@@ -58,7 +59,7 @@ def _gone(town: Town, entry: Queued) -> bool:
 def _done(town: Town, entry: Queued) -> bool:
     if isinstance(entry, QueuedTap):
         return state_of(town.economy, entry.card).stage >= entry.until
-    return isinstance(entry, QueuedMix) and amount_in(town.economy, entry.store) >= entry.level
+    return isinstance(entry, QueuedMix) and is_there(town, entry.until)
 
 
 def _next(town: Town) -> Economy:
@@ -77,7 +78,7 @@ def _next(town: Town) -> Economy:
 
 def marks(town: Town) -> list[tuple[StoreId, int]]:
     """What a store crosses as a rule comes on or lets go, or an entry is done or can begin, as measures.Turn."""
-    return [*levels(town.economy), *begin_turns(town)]
+    return [*levels(town.economy), *done_turns(town), *begin_turns(town)]
 
 
 def called(town: Town) -> Economy:

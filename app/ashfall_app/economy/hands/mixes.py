@@ -137,10 +137,9 @@ def _comes_on(rule: Rule, when: StoreLevel) -> int:
 
 
 def levels(economy: Economy) -> list[tuple[StoreId, int]]:
-    """What a store crosses as a rule comes on or lets go, or the head of the queue is done, as measures.Turn."""
+    """What a store crosses as a rule comes on or lets go, as measures.Turn."""
     whens = [(rule, rule.when) for day in economy.days.values() for rule in day.rules if isinstance(rule.when, StoreLevel)]
-    head = [(first.store, first.level) for first in economy.orders.queue[:1] if isinstance(first, QueuedMix)]
-    return head + [(when.store, line + when.over) for rule, when in whens for line in (_comes_on(rule, when), when.until)]
+    return [(when.store, line + when.over) for rule, when in whens for line in (_comes_on(rule, when), when.until)]
 
 
 def delete_mix(economy: Economy, mix: MixId) -> Economy:
