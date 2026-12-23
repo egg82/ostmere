@@ -46,7 +46,8 @@ def at_once(work: Working, after_night: bool, played: tuple[BeatId, ...]) -> Bea
 
 
 def landing(work: Working) -> tuple[Beat, ...]:
-    """What lands at this instant, in story order. All of it does, whatever the first of them changes (ruling 460)."""
+    """What lands at this instant, in story order. All of it does, whatever the first of them changes (ruling 460), and a stretch that
+    drops what waits as it opens in the same second doesn't stop it: playing takes it off `Story.dropped`."""
     return tuple(b for b in work.catalogue.lands_now if b.id not in work.story.seen and work.facts.holds(b.when))
 
 
