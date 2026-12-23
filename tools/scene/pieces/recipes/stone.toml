@@ -40,6 +40,9 @@ hearth = ["bare", "_hearth | at 42 -16"]
 cut_lines = ["bare", "line 14 8 26 20 frost1", "line 30 6 30 21 frost1", "line 36 9 48 18 frost1", "line 48 9 36 18 frost1", "line 56 20 70 7 frost1", "ring 11 11 frost1 | at 78 8", "line 96 8 112 8 frost1", "line 96 13 108 13 frost1", "line 96 18 112 18 frost1"]
 cot = ["rect 2 5 bark | each 3,8 37,8", "rect 42 8 hide2 | at 0 1", "rect 42 1 hide3 | at 0 1", "rect 44 2 wood | each -1,0 -1,8", "rect 44 1 bark | each -1,2 -1,10", "rect 3 10 cord | each 6,0 33,0"]
 lit = ["bare", "oval 84 44 glow | fade 0.18 | at 22 6", "oval 48 26 flame | fade 0.18 | at 40 14"]
+_stool = "office_furniture.stool | size 10 11"
+sickbed = ["cot", "_stool | at 46 3"]
+sickbed_lamp = ["sickbed", "lamp_rack.lamp | at 47 -3"]
 
 [stone_and_iron_doors]
 _rock = "2 | trim"
@@ -68,6 +71,7 @@ in_floor = ["_slab | grid 3 2 21 15", "one | size 18 12 | at 23 17"]
 carved = ["_slab", "3 | sub 0 0 16 12 | trim | ramp stone | at 4 4"]
 papers = ["4 | each 0,2 13,0 7,8", "ring 34 28 red | at -2 -2"]
 dry = ["oval 100 70 earth | fade 0.8", "in_floor | at 18 12"]
+frosted_floor = "in_floor | dust frost 3 | speck frost 0.15"
 
 [bare_line]
 line = "1 | turn | sub 3 0 40 16 | ramp earth | row 4 40"

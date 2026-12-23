@@ -129,6 +129,11 @@ stairs_1 = "lamp"
 stairs_2 = "lamp | each 0,0 9,12"
 stairs_3 = "lamp | each 0,0 9,12 18,24"
 low = "rack | mul 0.6 0.55 0.55"
+_glass = ["ring 9 10 frost | fade 0.8", "rect 1 3 white | at 2 3"]
+glassed = ["rack", "_glass | each 4,3 20,3 36,3"]
+six = "lamp | each 0,0 17,0 34,0 51,0 68,0 85,0"
+six_low = "six | mul 0.6 0.55 0.55"
+six_out = "six | mul 0.3 0.3 0.36"
 
 [lamp_post]
 post = ["2 | sub 0 4 16 12 | ramp stone | each -6,33 6,33 0,36", "1 | swap blue+green blackiron"]

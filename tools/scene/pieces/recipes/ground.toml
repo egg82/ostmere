@@ -92,6 +92,9 @@ _sticks = "1 | sub 14 12 24 24 | swap any wood"
 _ember = "_sticks | ramp char"
 laid = "_sticks | sub 0 6 24 12 | row 3 19"
 burnt = "laid | ramp char | speck flame 0.06 2"
+hot_ash = ["oval 70 16 soot | at -4 0", "oval 62 11 ash | fade 0.5 | at 0 3", "burnt | at 0 2", "rect 2 1 ember1 | each 5,13 16,14 29,13 44,14 58,11 63,6"]
+_flame = "burning_stick.flame_still | sub 9 0 7 8 | trim"
+alight = ["oval 70 16 soot | at -4 6", "oval 62 11 ember1 | fade 0.6 | at 0 9", "burnt | at 0 8", "_flame | each 1,4 9,2 17,5 25,0 33,3 41,1 49,4 56,3", "_flame | each 5,8 21,9 37,7 53,9"]
 
 [filter_bed]
 _trough = "1 | swap blue sacking"
@@ -99,6 +102,7 @@ bed = ["_trough", "rect 1 1 stone | each 5,3 9,4 14,3 18,4 21,3", "rect 1 1 ash 
 
 [burned_bones]
 ground = ["oval 70 22 soot | at -3 0", "oval 40 10 ink | at 8 6", "1 | at 0 3", "rect 1 1 ash | each 5,16 22,3 44,17 58,8 30,18"]
+scorched = ["oval 66 18 soot | fade 0.8", "oval 52 12 ink | at 7 3", "rect 1 1 ash | each 14,7 24,5 35,11 44,8 54,9"]
 
 [hair_wards]
 line = ["line 0 0 26 2 ink", "line 26 2 60 0 ink"]
@@ -134,6 +138,14 @@ cress = ["_water", "_tuft | row 3 17 | at 3 -3", "_tuft | flip | row 3 17 | at 7
 sprouts = ["seed_cloth.cloth", "1 | sub 0 0 9 12 | trim | each 5,3 14,5"]
 _knees = "oval 3 3 mud | each 0,0 4,0"
 bare = ["_water", "oval 62 11 wooddark | at 1 0", "_knees | each 7,3 18,1 30,4 41,2 50,4 13,6 24,6 36,7 46,6"]
+_soil = ["oval 32 12 mud", "oval 28 9 wooddark | at 2 2"]
+small_green = ["_soil", "row | sub 0 0 14 8 | at 3 0", "row | sub 30 0 14 8 | at 16 1"]
+small_bare = ["_soil", "rect 1 1 mud | each 6,5 11,7 16,4 22,7 26,5"]
+small_white = "small_bare | dust frost 2 | speck frost 0.4"
+_cover = ["rect 20 7 hide2", "rect 20 1 hide3", "rect 1 7 hide3 | each 5,0 14,0"]
+small_green_covered = ["small_green", "_cover | at 6 2"]
+small_bare_covered = ["small_bare", "_cover | at 6 2"]
+small_white_covered = ["small_white", "_cover | at 6 2"]
 
 [frost_things]
 _bucket = "2 | sub 0 0 18 17"
