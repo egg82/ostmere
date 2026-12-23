@@ -80,7 +80,7 @@
 .given > div { display: flow-root; }
 .given > div::before { content: ""; float: right; width: calc(52px - .9rem); height: calc(44px - .6rem); }
 .given p { margin: 0; color: var(--ink-hi); }
-.changeable { padding: .75rem 1rem; border-top: 1px solid var(--rule); }
+.changeable { box-sizing: border-box; padding: .75rem 1rem; border-top: 1px solid var(--rule); }
 .changeable > p { margin: .4rem 0; }
 .changes { margin: .5rem 0; padding: 0; list-style: none; }
 .changes > li { padding: .35rem 0; border-top: 1px solid var(--rule); }

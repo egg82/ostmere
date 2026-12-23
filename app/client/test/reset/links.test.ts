@@ -114,7 +114,7 @@ await wait(10);
 await phoneBack();
 assert.equal(title(p), placeName("l1"));
 await phoneBack();
-assert.equal(one(p, ".question-screen .question-text").textContent.includes(q1.paragraphs[0]), true, "the question it was asked over");
+assert.equal(one(p, ".question-screen .question-text").textContent.includes(q1.paragraphs[0]!), true, "the question it was asked over");
 assert.equal(one(p, ".question-screen").classList.contains("picked"), true, "with the answer still picked");
 await phoneBack();
 assert.equal(all(p, ".question-screen").length, 0);
@@ -125,7 +125,7 @@ const seen = reported.filter(([name]) => name === "screen").map(([, data]) => da
 assert.ok(seen.length > 10);
 for (const data of seen) {
   assert.deepEqual(Object.keys(data).sort(), ["from", "screen"]);
-  for (const id of Object.values(data)) assert.match(String(id), /^[a-z]+([/_][a-z0-9_]+)*$/);
+  for (const id of Object.values(data)) assert.ok(/^[a-z]+([/_][a-z0-9_]+)*$/.test(String(id)), String(id));
 }
 assert.ok(seen.some((d) => d["screen"] === "place/l1" && d["from"] === "work"));
 assert.ok(seen.some((d) => d["screen"] === "work" && d["from"] === "place/l1"));
