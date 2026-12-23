@@ -96,7 +96,7 @@ def story() -> Story:
         seen={BeatId(f"B{n}"): then for n in range(1_096)},
         unshown=(scene,),
         owed=(Finish(CardId("card_number_2"), 1, None, NOW),),
-        asked={OfferId("o_new"): Asked(then), OfferId("o_old"): Asked(then, True, True)},
+        asked={OfferId("o_new"): Asked(then), OfferId("o_old"): Asked(then, True, then)},
         answered={OfferId(f"o_question_{n}"): Answered(AnswerId("room"), Reply.YES, then) for n in range(323)},
         since={**{f"card_number_{n}": then for n in range(400)}, "start": Since(0, 0)},
         said=frozenset(LineKey(f"l_said_once_{n}") for n in range(4_100)),

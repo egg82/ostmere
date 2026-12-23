@@ -7,7 +7,7 @@ from ashfall_app.design.cards import ByCrew, Card, Outcome, Sets, SetTo
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Join, Name, Not, Value
 from ashfall_app.design.ids import BeatId, OutcomeId, PersonId, PlaceId, StateId, StretchId
-from ashfall_app.design.records import Beat, Line, Move, OnStage, OnVisit, Slot, StateDef, StateKind, Stretch
+from ashfall_app.design.records import Beat, Line, Move, OnStage, OnVisit, Question, Slot, StateDef, StateKind, Stretch
 from ashfall_app.design.scenes.moves import Held, comes_to
 from ashfall_app.economy.state import Economy, Orders, RaidState
 from ashfall_app.economy.steps import Change, Step
@@ -66,7 +66,8 @@ def state(name: str, kind: StateKind = StateKind.FLAG, rule: Condition | None = 
 
 
 def catalogue(beats: tuple[Beat, ...] = (), lines: tuple[Line, ...] = (), cards: tuple[Card, ...] = (),
-              states: tuple[StateDef, ...] = (), second_opens: Condition = Atom(Fact.SEEN, "never")) -> Catalogue:
+              states: tuple[StateDef, ...] = (), second_opens: Condition = Atom(Fact.SEEN, "never"),
+              questions: tuple[Question, ...] = ()) -> Catalogue:
     """Each beat with no line of its own is given one. A state that hushes is joined to the rest as the compile step does, and
     `hunt` is a job to be out on."""
     own = [line(f"{b.id}.1", b.id) for b in beats if b.says is None and not any(x.where == b.id for x in lines)]
@@ -79,7 +80,7 @@ def catalogue(beats: tuple[Beat, ...] = (), lines: tuple[Line, ...] = (), cards:
         where[x.where] = (*where.get(x.where, ()), x)
     where = {at: tuple(sorted(xs, key=lambda x: (x.seq, x.stretch == ONE_ID))) if at is Slot.RETURN else xs for at, xs in where.items()}
     stretches = (Stretch(ONE_ID, 0, 1, ALWAYS, seen("never")), Stretch(TWO_ID, 1, 1, second_opens, seen("never")))
-    return Catalogue("", stretches, {s.id: s for s in states}, {b.id: b for b in beats}, {}, {c.id: c for c in (card("hunt", None), *cards)}, (), {}, {}, (),
+    return Catalogue("", stretches, {s.id: s for s in states}, {b.id: b for b in beats}, {q.id: q for q in questions}, {c.id: c for c in (card("hunt", None), *cards)}, (), {}, {}, (),
                      where, frozenset(), frozenset(), {}, (), frozenset())
 
 

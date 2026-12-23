@@ -23,8 +23,8 @@ class Asked:
 
     first: Since
     again: bool = False
-    shown: bool = False
-    """Its card has been on screen, so going past it can count (EN28)."""
+    seen: Since | None = None
+    """When its card was first on screen. The day before it can be left counts from then (EN28)."""
 
 
 class Reply(Enum):
@@ -36,10 +36,14 @@ class Reply(Enum):
 @dataclass(frozen=True)
 class Answered:
     answer: AnswerId | None
-    """The first answer, or None if it was left. How things stand now is in the question's states."""
+    """The last one given, or None if it was left. The first is the question's own state, and how things are now is in the states
+    the answers set."""
     reply: Reply
     at: Since
+    """When it was answered or left. A change doesn't move it, and an answer to a second asking does."""
     changed: bool = False
+    asked_again: bool = False
+    """Its second asking is over, answered or gone past. There is no third (EN31)."""
 
 
 @dataclass(frozen=True)
