@@ -11,6 +11,7 @@ export type Visited = { readonly page: "place" | "road" | "rim"; readonly id: st
 interface Visit {
   /** Its kind and id, as telemetry has it. */
   readonly key: string;
+  readonly to: Visited;
   /** What it was opened over: the home screen, the waiting list, or a question by its id. */
   readonly over: string;
   readonly screen: Screen;
@@ -26,6 +27,11 @@ export class Visits {
     return this.stack.length > 0;
   }
 
+  /** What is open, the first opened first. */
+  get all(): { to: Visited; over: string }[] {
+    return this.stack.map(({ to, over }) => ({ to, over }));
+  }
+
   /** The page on top of this, if one is. */
   top(over: string | null): Screen | null {
     const last = this.stack.at(-1);
@@ -38,7 +44,7 @@ export class Visits {
     if (last?.key === key && last.over === over) return;
     if (to.page === "place") this.ctx.visited.place = to.id;   // the map's tab has it a tap away (SC1)
     const layer = new Layer(() => { this.drop(layer); this.redraw(); });
-    this.stack.push({ key, over, layer, screen: this.page(to, key, layer) });
+    this.stack.push({ key, to, over, layer, screen: this.page(to, key, layer) });
     layer.set(true);
     this.redraw();
   }
