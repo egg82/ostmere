@@ -72,10 +72,14 @@ def number_of(town: Town, each: tuple[Target, ...]) -> Fraction:
     count = NONE
     for target in each:
         if isinstance(target, StateTarget):
-            count += int(town.facts.value((Fact.STATE, target.state)) or 0)  # type: ignore[arg-type]
+            count += _whole(town.facts.value((Fact.STATE, target.state)))
         elif isinstance(target, CardTarget):
-            count += int(town.facts.value((Fact.STAGE, target.card)) or 0)  # type: ignore[arg-type]
+            count += _whole(town.facts.value((Fact.STAGE, target.card)))
     return count
+
+
+def _whole(value: object) -> int:
+    return value if isinstance(value, int) else 0
 
 
 def mouths(town: Town) -> int:
