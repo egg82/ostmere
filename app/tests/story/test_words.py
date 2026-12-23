@@ -45,6 +45,7 @@ def test_en154_then_a_persons_name_then_a_skills_word_then_the_number() -> None:
     assert reads("player", "person:player") == "It is person:player."
     assert reads("cooking", "skill:cooking") == "It is skill:cooking."
     assert reads(6) == "It is six."
+    assert reads("6") == "It is six.", "a choice state keeps its numbers as text"
     assert reads(6, where="card:wall") == "It is 6."
     assert reads(6, "value:*=6") == "It is value:*=6."
     assert reads("nothing") == f"It is {UNKNOWN}."

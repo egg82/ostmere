@@ -123,6 +123,6 @@ def word(catalogue: Catalogue, facts: Facts, state: str, value: Value) -> Answer
         return called(people_rows(catalogue).get(name, ()), name, facts)
     if f"skill:{name}" in rows:
         return rows[f"skill:{name}"]
-    if isinstance(value, int) and not isinstance(value, bool):
-        return Fraction(value)
+    if name.isdecimal():
+        return Fraction(name)
     raise NoNumber(f"no word for {state}={name}")
