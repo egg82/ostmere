@@ -122,14 +122,8 @@
 {"kind": "cards", "id": "n1_weave_wattle", "field": "site", "value": {"no_site": "wattle is woven seated, from damp wood anywhere in the camp; no layer shows it"}, "part": "F1h"}
 {"kind": "cards", "id": "n1_weave_wattle", "field": "presentation", "value": "action", "part": "F1h"}
 {"kind": "cards", "id": "n1_weave_wattle", "field": "twin_of", "value": "weave_wattle", "part": "F1g"}
-{"kind": "standing", "id": "chill", "field": "label_key", "value": "action_chill", "part": "F1e"}
-{"kind": "standing", "id": "weariness", "field": "label_key", "value": "action_weariness", "part": "F1e"}
-{"kind": "standing", "id": "hunger", "field": "label_key", "value": "action_hunger", "part": "F1e"}
 {"kind": "standing", "id": "evening", "field": "label_key", "value": "action_evening", "part": "F1h"}
 {"kind": "standing", "id": "night", "field": "label_key", "value": "action_night", "part": "F1h"}
-{"kind": "standing", "id": "snare_1", "field": "label_key", "value": "action_snare", "part": "F1e"}
-{"kind": "standing", "id": "snare_2", "field": "label_key", "value": "action_snare", "part": "F1e"}
-{"kind": "standing", "id": "snare_3", "field": "label_key", "value": "action_snare", "part": "F1e"}
 {"kind": "standing", "id": "evening_2", "field": "label_key", "value": "action_evening_2", "part": "F1h"}
 {"kind": "standing", "id": "night_2", "field": "label_key", "value": "action_night_2", "part": "F1h"}
 {"kind": "standing", "id": "walk_out", "field": "label_key", "value": "action_walk_out", "part": "F1h"}
@@ -220,4 +214,3 @@
 {"kind": "lanes", "id": "n1", "field": "name_key", "value": "name_n1", "part": "F1h"}
 {"kind": "line_kinds", "id": "line_kinds", "field": "whole", "value": {"l_her_row": "story", "l_her_first": "story", "l_her_rule": "story", "l_stool_1": "story", "l_stool_2": "story", "l_name": "story", "l_evening_2": "story", "l_night_2a": "story", "l_night_2b": "story", "l_morning_3": "story", "l_room_1": "story", "l_room_2": "story", "l_shelter": "story", "l_woodstack": "story", "l_bed_1": "story", "l_bed_2": "story", "l_bed_3": "story", "l_offer_1": "story", "l_offer_2": "story", "l_yes": "story", "l_walk_go": "story", "l_she_goes": "story", "l_walk_out": "story", "l_walk_out_2": "story", "l_walk_out_3": "story", "l_walk_out_4": "story", "l_b4_1": "story", "l_b4_2": "story", "l_b4_3": "story", "l_b4_4": "story", "l_b4_h1": "story", "l_b4_h2": "story", "l_b4_h3": "story", "l_camp_7": "level", "l_camp_8": "level", "l_seed_stand": "find", "l_lichen": "find", "l_clay_bank": "find", "l_old_bed": "find", "l_wet_hollow": "find", "l_root_mat": "find", "l_flagged_floor": "find", "l_fallen_gable": "find", "l_dressed_kerb": "find", "l_straight_poles": "find", "l_root_plate": "find", "l_tighter_rack": "level"}, "part": "F1h"}
 {"kind": "beat_lines", "id": "beat_lines", "field": "whole", "value": {"B4": ["l_b4_1", "l_b4_h1"]}, "part": "F1h"}
-{"kind": "standing_labels", "id": "standing_labels", "field": "whole", "value": {"n1_eating": [{"after": {"unlock_kind": "feature", "id": "n1_named"}, "label_key": "action_n1_eating_named"}]}, "part": "F1h"}

@@ -33,11 +33,16 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
 
 
 def twice(ui: list[Record]) -> Iterator[str]:
-    """Screens get a word by its id, so only a line of the bill and the setting it is named for may share one."""
-    kinds = defaultdict[str, list[str]](list)
+    """Screens get a word by its id, so only a line of the bill and the setting it is named for may share one, and the
+    words a cause has one after another."""
+    rows = defaultdict[str, list[Record]](list)
     for word in ui:
-        kinds[word["id"]].append(word["kind"])
-    yield from (f"ui-words: {i} is there more than once, as {', '.join(k)}" for i, k in kinds.items() if len(k) > 1 and sorted(k) != ["bill", "setting"])
+        rows[word["id"]].append(word)
+    for i, there in rows.items():
+        kinds = [w["kind"] for w in there]
+        later = set(kinds) == {"cause"} and all("when" in w for w in there[1:])
+        if len(there) > 1 and sorted(kinds) != ["bill", "setting"] and not later:
+            yield f"ui-words: {i} is there more than once, as {', '.join(kinds)}"
 
 
 def crews(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:

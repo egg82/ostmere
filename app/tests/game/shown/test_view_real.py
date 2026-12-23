@@ -29,7 +29,8 @@ def test_a_view_holds_only_what_its_save_may_show(made: Catalogue, seed: int) ->
     got = view(save, made)
     assert len(got.cards) + len(got.questions) > 0 and got.ended and bool(got.scene) == (seed % 2 == 1)
     assert Counter(leaks(got, save, made)) == {}
-    assert off(got) == [] and any(source is None for s in got.stores for source, _ in s.sources)
+    causes = {s.id.partition(":")[2] for s in made.screens if s.id.startswith("cause:")}
+    assert off(got) == [] and any(source is None or source in causes for s in got.stores for source, _ in s.sources), "what no card makes has a row"
     assert wire_view(got).at == save.economy.time
 
 

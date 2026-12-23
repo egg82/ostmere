@@ -6,7 +6,7 @@ from functools import cached_property, lru_cache
 
 from ...design.cards import Card
 from ...design.catalogue import Catalogue
-from ...design.conditions import Facts
+from ...design.conditions import Condition, Facts
 from ...design.facts import KeptFacts
 from ...design.ids import OPENING
 from ...design.records import Line, Slot
@@ -37,6 +37,11 @@ class Words:
         self.seats: Mapping[LineKey, tuple[Slot | str, Fraction]] = {line.id: (where, line.seq) for where, lines in catalogue.lines.items() for line in lines}
         """Where each line plays. All the lines of one seat are versions of one another."""
         self.own: Mapping[str, str] = {s.id: str(s.fields.get("plural") or s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words"}
+        self.causes: dict[str, list[tuple[Condition, str]]] = {}
+        """A word that changes later has a row for each time, in the order they are written."""
+        for s in catalogue.screens:
+            if s.kind == "ui-words" and s.id.startswith("cause:"):
+                self.causes.setdefault(s.id.partition(":")[2], []).append((s.when, str(s.fields["text"])))
         self.page = own_words(catalogue)
         self.people = catalogue.named
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")

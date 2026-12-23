@@ -51,3 +51,11 @@ def test_a_name_on_what_changes_no_stores_rate_is_found(change: Record) -> None:
 
 def test_a_word_no_rate_uses_is_found() -> None:
     assert sources.problems(SHEETS, [*UI, {"id": "cause_nothing", "kind": "cause"}]) == ["ui-words: no rate is shown as cause_nothing"]
+
+
+def test_only_a_word_with_a_when_of_its_own_follows_a_causes_first() -> None:
+    first = Record({"id": "draught", "kind": "cause", "text": "a"})
+    later = Record({**first, "text": "b", "when": "done:x"})
+    assert not list(fields.twice([first, later]))
+    for rows in ([first, first], [first, Record({**later, "kind": "item"})]):
+        assert list(fields.twice(rows)), rows

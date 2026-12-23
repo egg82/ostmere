@@ -4,6 +4,8 @@ from collections.abc import Iterator
 from fractions import Fraction
 
 from ...design.conditions import Atom, Fact
+from ...design.effects import Cause
+from ...design.ids import EffectId
 from ...design.records import Slot
 from ...economy.settling.spans import reaches
 from ...engine.core.ids import StoreId
@@ -61,13 +63,20 @@ def _added_up(named: tuple[tuple[str | None, int], ...], whole: int) -> tuple[tu
     return tuple((source, by + rest if n == at else by) for n, (source, by) in enumerate(named))
 
 
+def _cause(d: Desk, source: str) -> str:
+    """The word a rate is shown as, so that the rates of one cause are one row."""
+    effect = d.catalogue.effects.get(EffectId(source))
+    named = effect.shown_as if effect else None
+    return named.word if isinstance(named, Cause) and any(d.facts.holds(when) for when, _ in d.words.causes.get(named.word, ())) else ""
+
+
 def _store(d: Desk, store: StoreId) -> StoreView:
     economy, shown = d.save.economy, {c.id for c in d.cards}
     lines = [line for line in d.at.table.lines if line.store == store and line.gets]
     of: dict[str, Fraction] = {}
     for line in lines:
-        if line.source in shown:
-            of[str(line.source)] = of.get(str(line.source), Fraction(0)) + line.gets
+        if row := str(line.source) if line.source in shown else _cause(d, str(line.source)):
+            of[row] = of.get(row, Fraction(0)) + line.gets
     named: tuple[tuple[str | None, int], ...] = tuple((source, math.floor(by * RATE_SCALE)) for source, by in of.items())
     makes = tuple(card.id for card in d.cards if card.standing and any(s == store for s, _ in card.standing.makes))
     seg, new = economy.stores.get(store), store not in d.real.page.looked.stores

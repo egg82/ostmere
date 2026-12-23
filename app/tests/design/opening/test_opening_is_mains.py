@@ -201,6 +201,20 @@ def test_a_card_says_its_lines_in_order() -> None:
         assert said(f"card:{name}") == label, card["id"]
 
 
+def test_each_cause_of_a_rate_has_mains_words() -> None:
+    words = {r["id"]: r["text"] for r in rows("ui-words") if r["kind"] == "cause" and "when" not in r}
+    standing = {r["id"]: r["label_key"] for r in old("standing")}
+    strings = {k: v for d in main() for k, v in d.get("text", {}).items()}
+    for row in rows("rates"):
+        name = row["source"].rpartition("standing ")[2]
+        if name in standing and row["acts"]["on"] in ("store", "need") and row["acts"]["of"] != "camp":
+            key = row.get("shown_as", {}).get("word", "")
+            assert words.get(key) == strings[standing[name]], row["id"]
+    later = [(r["id"], r["text"], r["when"]) for r in rows("ui-words") if r["kind"] == "cause" and "when" in r]
+    [named] = [r["when"] for r in rows("screen") if r["id"] == "n1_named"]
+    assert later == [("action_n1_eating", strings["action_n1_eating_named"], named)]
+
+
 def test_a_trigger_gives_and_says_what_it_did() -> None:
     sheet = by_source("beats", "serves", "triggers")
     chips = {c["when"]["id"]: c["on_line_key"] for c in main()[0]["chips"] if "on_line_key" in c}

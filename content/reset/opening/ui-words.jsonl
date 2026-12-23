@@ -11,6 +11,11 @@
 {"id": "action_eating", "kind": "cause", "text": "Eating", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#action_eating"}
 {"id": "action_visitor", "kind": "cause", "text": "Losses", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#action_visitor"}
 {"id": "action_n1_eating", "kind": "cause", "text": "The woman's share", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#action_n1_eating"}
+{"id": "action_chill", "kind": "cause", "text": "The cold", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#action_chill"}
+{"id": "action_weariness", "kind": "cause", "text": "Weariness", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#action_weariness"}
+{"id": "action_hunger", "kind": "cause", "text": "Hunger", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#action_hunger"}
+{"id": "action_snare", "kind": "cause", "text": "Snare", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#action_snare"}
+{"id": "action_n1_eating", "kind": "cause", "text": "{n1}'s share", "when": "done:give_stool", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_two.toml#action_n1_eating_named"}
 {"id": "cold", "kind": "need", "text": "cold", "where": "needs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#chip_cold"}
 {"id": "cold", "kind": "need_cost", "text": "{pct} hands speed", "where": "needs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#chip_cold_cost"}
 {"id": "hungry", "kind": "need", "text": "hungry", "where": "needs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#chip_hungry"}
