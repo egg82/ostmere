@@ -69,6 +69,10 @@ export function whenText(ctx: ScreenContext, card: Card): string | null {
 export const going = (view: View, card: Card): boolean =>
   card.group === "under_way" || card.ready_at !== null || card.back_at !== null || card.out.length > 0 || runOf(view, card) !== null || workersOf(view, card.card).length > 0;
 
+/** Something else has the hands, for a card of the opening that is short of nothing: it can't be started yet, though it could be soon. */
+export const held = (view: View, card: Card): boolean =>
+  view.opened !== null && card.blocked !== null && [card.blocked.short, card.blocked.unmet, card.blocked.waits_for].every((x) => x.length === 0) && !going(view, card);
+
 /** The one thing a closed card says beyond its name and place (SC23). A full store goes before the rest: it is waste (SC43). */
 export function factOf(ctx: ScreenContext, view: View, card: Card): Fact {
   const full = fullOf(view, card.card)[0];
@@ -76,7 +80,7 @@ export function factOf(ctx: ScreenContext, view: View, card: Card): Fact {
   const run = runOf(view, card);
   if (run) return { text: leftText(ctx, view.at + run.work - run.done_work - ctx.now()), shape: "going" };
   const moving = going(view, card);
-  const state = (): Fact => (moving ? { text: ctx.word("heading/under_way"), shape: "going" } : { text: ctx.word("heading/could_start"), shape: "open" });
+  const state = (): Fact => (moving ? { text: ctx.word("heading/under_way"), shape: "going" } : held(view, card) && card.work > 0 ? { text: span(card.work), shape: "open" } : { text: ctx.word("heading/could_start"), shape: "open" });
   switch (card.matters) {
     case "time_left": {
       const when = whenText(ctx, card);
