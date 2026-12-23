@@ -6,7 +6,7 @@ import sys
 from collections import Counter
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 import pytest
 from PIL import Image
@@ -65,7 +65,8 @@ def states(monkeypatch: pytest.MonkeyPatch) -> dict[str, set[str]]:
     held = things.Thing(Image.new("RGBA", (3, 9), "red"), (1, 4), "one")
 
     def cut(part: build.Row, packs: Path) -> Image.Image:
-        return blank.resize(tuple((part.get("box") or (0, 0, 256, 256))[2:]))
+        _, _, width, height = part.get("box") or (0, 0, 256, 256)
+        return Image.new("RGBA", (width, height), (40, 60, 200, 255))
 
     def painted(*asked: object) -> Image.Image:
         return blank
@@ -96,8 +97,7 @@ def rows() -> list[dict[str, Any]]:
 def side_problems(key: str, shown: Any, states: set[str], there: Names) -> list[str]:
     """What is wrong with one `day` or `night`: a name, a list of cases read from the top, or nothing."""
     out: list[str] = []
-    listed: list[dict[str, Any]] = [{"when": "always", "state": shown}]
-    cases = cast("list[dict[str, Any]]", shown) if isinstance(shown, list) else listed
+    cases: list[dict[str, Any]] = [{"when": "always", "state": shown}] if shown is None or isinstance(shown, str) else shown
     for case in cases:
         if case["state"] is not None and case["state"] not in states:
             out.append(f"{key}: {case['state']} is not made")
