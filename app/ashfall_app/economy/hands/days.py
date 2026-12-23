@@ -93,7 +93,16 @@ class QueuedMix:
     level: int
 
 
-type Queued = QueuedTap | QueuedMix
+@dataclass(frozen=True)
+class QueuedRun:
+    """A line of the mix is run once: it has all of the hands until `done` comes to the card's `work_hh`."""
+
+    card: CardId
+    done: int = 0
+    """In thousandths of a hand-second. The game counts it, and what an action says of it is not read."""
+
+
+type Queued = QueuedTap | QueuedMix | QueuedRun
 
 
 @dataclass(frozen=True)
@@ -105,4 +114,4 @@ class Day:
     on: tuple[int, ...] = ()
     """The positions in `rules` of the StoreLevel rules that are latched on."""
     tap: CardId | None = None
-    """The opening's card that was tapped and has all of the hands until its bar is full."""
+    """The opening's card that was tapped, or the line that an entry of the queue runs. It has all of the hands until its bar is full."""

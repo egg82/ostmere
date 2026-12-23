@@ -10,7 +10,7 @@ from ...design.ids import PLAYER, CrewId, PersonId
 from ...engine.core.ids import CardId, MixId, StoreId
 from ..shares import NONE, WHOLE
 from ..stages import under_way
-from ..state import CardShare, Day, Economy, MixShare, Otherwise, QueuedMix, Rule, RuleKind, SeasonIs, StoreLevel, TapRule
+from ..state import CardShare, Day, Economy, MixShare, Otherwise, QueuedMix, QueuedRun, Rule, RuleKind, SeasonIs, StoreLevel, TapRule
 from ..stores import Town, amount_in
 
 type Shares = Mapping[CardId, Fraction]
@@ -116,8 +116,10 @@ def order_now(town: Town) -> tuple[Card, ...]:
 
 def latched(economy: Economy) -> Mapping[PersonId | CrewId, Day]:
     """Each day with the rules on that a store's level has set off and not yet let go, and with the tap whose bar is
-    still filling."""
-    return {who: replace(day, tap=day.tap if day.tap is not None and day.tap in economy.cards and under_way(economy.cards[day.tap]) else None, on=tuple(n for n, rule in enumerate(day.rules) if _on(economy, rule, n in day.on)))
+    still filling, or whose line an entry of the queue still runs."""
+    lines = {entry.card for entry in economy.orders.queue if isinstance(entry, QueuedRun)}
+    return {who: replace(day, tap=day.tap if day.tap is not None and (day.tap in lines or day.tap in economy.cards and under_way(economy.cards[day.tap])) else None,
+                         on=tuple(n for n, rule in enumerate(day.rules) if _on(economy, rule, n in day.on)))
             for who, day in economy.days.items()}
 
 
@@ -134,11 +136,11 @@ def _comes_on(rule: Rule, when: StoreLevel) -> int:
     return when.level + (-1 if when.over else 1) * isinstance(rule, TapRule)
 
 
-def marks(economy: Economy) -> list[tuple[StoreId, int]]:
+def levels(economy: Economy) -> list[tuple[StoreId, int]]:
     """What a store crosses as a rule comes on or lets go, or the head of the queue is done, as measures.Turn."""
-    levels = [(rule, rule.when) for day in economy.days.values() for rule in day.rules if isinstance(rule.when, StoreLevel)]
+    whens = [(rule, rule.when) for day in economy.days.values() for rule in day.rules if isinstance(rule.when, StoreLevel)]
     head = [(first.store, first.level) for first in economy.orders.queue[:1] if isinstance(first, QueuedMix)]
-    return head + [(when.store, line + when.over) for rule, when in levels for line in (_comes_on(rule, when), when.until)]
+    return head + [(when.store, line + when.over) for rule, when in whens for line in (_comes_on(rule, when), when.until)]
 
 
 def delete_mix(economy: Economy, mix: MixId) -> Economy:

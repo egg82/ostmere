@@ -3,18 +3,19 @@ from dataclasses import replace
 
 from ...design.cards import Card
 from ...design.ids import PLAYER
-from ...engine.core.ids import CardId
+from ...engine.core.ids import CardId, StoreId
 from ..cards import Wait, started, state_of, waits
 from ..stages import finished, under_way
-from ..state import Day, Economy, Queued, QueuedTap, TapRule
+from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town, amount_in
 from .by_share import can_share, lent
-from .mixes import Runs, retired_in, runs
+from .line_runs import begin_turns, can_begin, full_at as full_at, left, let_go, queue_at as queue_at, running, untapped
+from .mixes import Runs, levels, retired, retired_in, runs
 
 
 def begins(town: Town) -> Economy:
     """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the head of the queue."""
-    for step in (_left, _handed, started, called, _next):
+    for step in (_left, let_go, _handed, started, called, _next):
         if (economy := step(town)) != town.economy:
             return economy
     return town.economy
@@ -34,36 +35,49 @@ def _tappable(town: Town, card: Card) -> bool:
 
 
 def _left(town: Town) -> Economy:
-    """An entry whose card or mix is gone for good leaves from anywhere, and the head once it is done."""
-    if not town.economy.orders.queue:
-        return town.economy
-    queue = tuple(entry for entry in town.economy.orders.queue if not _gone(town, entry))
+    """An entry whose card or mix is gone for good leaves from anywhere, as does a run whose work is done, and the head once it is done.
+    The hands are free as a run leaves, so that a rule goes before the next."""
+    economy, now = town.economy, running(town.economy)
+    if not economy.orders.queue:
+        return economy
+    queue = tuple(entry for entry in economy.orders.queue if not _gone(town, entry))
     while queue and _done(town, queue[0]):
         queue = queue[1:]
-    return replace(town.economy, orders=replace(town.economy.orders, queue=queue))
+    free = untapped(economy) if now and _gone(town, now[1]) else economy
+    return replace(free, orders=replace(economy.orders, queue=queue))
 
 
 def _gone(town: Town, entry: Queued) -> bool:
     if isinstance(entry, QueuedTap):
         return finished(state_of(town.economy, entry.card), town.plan.catalogue.cards[entry.card])
+    if isinstance(entry, QueuedRun):
+        return retired(town, entry.card) or not left(town, entry)
     return bool(retired_in(town, entry.mix))
 
 
 def _done(town: Town, entry: Queued) -> bool:
     if isinstance(entry, QueuedTap):
         return state_of(town.economy, entry.card).stage >= entry.until
-    return amount_in(town.economy, entry.store) >= entry.level
+    return isinstance(entry, QueuedMix) and amount_in(town.economy, entry.store) >= entry.level
 
 
 def _next(town: Town) -> Economy:
     """The head of the queue is tapped if only a tap holds it back. It waits while a rule's mix runs, and for hands if it needs them."""
     head = next(iter(town.economy.orders.queue), None)
-    if not isinstance(head, QueuedTap):
+    if head is None or isinstance(head, QueuedMix):
         return town.economy
     card, day = town.plan.catalogue.cards[head.card], town.economy.days.get(PLAYER, Day(None))
     now = _without_own(town, day)
-    ready = _tappable(town, card) and now.mix is None and (card.passes or now.card is None)
-    return _tapped(town, card.id) if ready else town.economy
+    if now.mix is not None or now.card is not None and not card.passes:
+        return town.economy
+    if isinstance(head, QueuedRun):
+        return replace(town.economy, days={**town.economy.days, PLAYER: replace(day, tap=card.id)}) if can_begin(town, head) else town.economy
+    return _tapped(town, card.id) if _tappable(town, card) else town.economy
+
+
+def marks(town: Town) -> list[tuple[StoreId, int]]:
+    """What a store crosses as a rule comes on or lets go, or an entry is done or can begin, as measures.Turn."""
+    return [*levels(town.economy), *begin_turns(town)]
 
 
 def called(town: Town) -> Economy:

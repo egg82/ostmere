@@ -1,14 +1,19 @@
 """The player sets the opening's queue, and it goes on with the page closed (ruling 463)."""
+from dataclasses import replace
+from fractions import Fraction
+
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.state import MixRule, Otherwise, Queued, QueuedMix, QueuedTap, StoreLevel, TapRule
+from ashfall_app.design.conditions import ALWAYS, Case
+from ashfall_app.design.ids import OPENING, PLAYER
+from ashfall_app.economy.state import MixRule, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, StoreLevel, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.game.actions import Action, DeleteMix, Refusal, SaveMix, SetQueue, SetRules, Why
 from ashfall_app.game.api import Done, act, advance
 from ashfall_app.game.save import Save, decode, encode
 from tests.economy.small import HOUR
+from tests.economy.small import line as line_of
 from tests.game.opening.test_refused_taps import LONG, RACK, made, there
 
 
@@ -59,3 +64,15 @@ def test_a_mix_that_an_entry_names_is_not_deleted_and_one_that_only_a_rule_names
     assert act(save, catalogue, HOUR, DeleteMix(mine), save.actions) == Refusal(Why.QUEUED)
     freed = played(save, catalogue, SetQueue(()), DeleteMix(mine))
     assert freed.economy.mixes == () and freed.economy.days[PLAYER].rules == ()
+
+
+def test_a_line_is_queued_as_a_run_and_a_card_with_a_bar_as_a_tap() -> None:
+    catalogue, line = made(True), CardId("dig")
+    whole = replace(catalogue, cards={**catalogue.cards, line: replace(line_of("dig", {"stone": 1}), stretch=OPENING, work_hh=(Case(ALWAYS, Fraction(2)),))})
+    save = there(whole, ore=60)
+    for wrong in (QueuedTap(line, 1), QueuedRun(RACK)):
+        assert act(save, whole, HOUR, SetQueue((wrong,)), save.actions) == Refusal(Why.BAD_SHAPE)
+    lined = played(save, whole, SetQueue((QueuedRun(line, 9),)))
+    assert lined.economy.orders.queue == (QueuedRun(line),) and decode(encode(lined)) == lined
+    half, done = (advance(lined, whole, at * HOUR).save.economy for at in (2, 3))
+    assert half.orders.queue == (QueuedRun(line, HOUR * 1000),) and done.orders.queue == ()

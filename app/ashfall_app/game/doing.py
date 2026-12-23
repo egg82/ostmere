@@ -14,7 +14,7 @@ from ..economy.hands.by_share import lent
 from ..economy.hands.mixes import retired_in, shares_of
 from ..economy.hands.people import crews_now, in_town
 from ..economy.stages import between, finished
-from ..economy.state import CardShare, Mix, MixShare, Otherwise, Queued, QueuedMix, QueuedTap, Rule, SeasonIs, StoreLevel, TapRule
+from ..economy.state import CardShare, Mix, MixShare, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, Rule, SeasonIs, StoreLevel, TapRule
 from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
 from ..engine.core.ids import CardId, MixId
@@ -206,11 +206,11 @@ def _queue(catalogue: Catalogue, town: Town, queue: tuple[Queued, ...]) -> Chang
     if len(queue) > MOST_QUEUED:
         return Refusal(Why.QUEUE_FULL)
     for entry in queue:
-        if isinstance(entry, QueuedTap):
+        if isinstance(entry, QueuedTap | QueuedRun):
             if why := _shut(town, entry.card, PLAYER):
                 return Refusal(why)
-            if catalogue.cards[entry.card].standing:
-                return Refusal(Why.NOT_BUILT)
+            if (catalogue.cards[entry.card].standing is None) is isinstance(entry, QueuedRun):
+                return Refusal(Why.BAD_SHAPE)
         elif not _has(town, entry.mix):
             return Refusal(Why.GONE)
         elif any(catalogue.cards[card].stretch != OPENING for card in shares_of(town, entry.mix)):
