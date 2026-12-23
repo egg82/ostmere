@@ -1,0 +1,21 @@
+{
+ "kind": "refused",
+ "why": "short",
+ "blocked": {
+  "reason": null,
+  "short": [
+   {
+    "store": "s01",
+    "name": "red paint",
+    "units": 25200000
+   },
+   {
+    "store": "s05",
+    "name": "rope",
+    "units": 7200000
+   }
+  ]
+ },
+ "cannot_go": [],
+ "view": null
+}

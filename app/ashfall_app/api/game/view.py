@@ -1,0 +1,59 @@
+"""Everything on screen."""
+from .around import BillCard, Goal, Landing, NeedBar, Road, Screen, Season, Skill, Store
+from .base import At, Id, Wire, Words
+from .days import Day, DayBar, Mix, OrderRows, PartyChoice
+from .picture import MapSheet, Person, Picture, Place, Sound
+from .words import Chapter, End, Ended, Line, Note, Scene
+from .work import Card, Changeable, Question
+
+
+class Word(Wire):
+    """One of the page's own words that this view needs."""
+
+    word: Id
+    text: Words
+
+
+class View(Wire):
+    """What is on screen now and nothing more. The page draws from this alone and keeps nothing that the next one leaves out."""
+
+    at: At
+    actions: int
+    """The count that the next action is made against."""
+    town: Words
+    """The town's name as the story has it by now."""
+    goal: Goal
+    landings: list[Landing]
+    season: Season
+    home: list[Line]
+    """The coming-home scene, played before `scene`. Empty: there is none."""
+    scene: Scene | None
+    end: End | None
+    ended: list[Ended]
+    talk: list[Line]
+    """Two at most and a nag or a raid line, all drawn alike and never in front of a scene or a question."""
+    notes: list[Note]
+    questions: list[Question]
+    """Every open one, oldest first."""
+    changeable: list[Changeable]
+    cards: list[Card]
+    stores: list[Store]
+    skills: list[Skill]
+    bar: DayBar
+    days: list[Day]
+    """The player's first."""
+    mixes: list[Mix]
+    orders: list[OrderRows]
+    party_order: list[PartyChoice]
+    bill: BillCard | None
+    roads: list[Road]
+    needs: list[NeedBar]
+    picture: Picture
+    """The town."""
+    people: list[Person]
+    places: list[Place]
+    map: list[MapSheet]
+    book: list[Chapter]
+    sounds: list[Sound]
+    screens: list[Screen]
+    own_words: list[Word]

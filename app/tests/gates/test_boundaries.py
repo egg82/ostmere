@@ -18,7 +18,7 @@ PKG = ROOT / "ashfall_app"
 # is engine_contract/invariants/test_purity.py, which this gate does not repeat.
 ALLOWED: dict[str, set[str]] = {
     "accounts": {"clock", "db", "logs"},
-    "api": {"accounts", "db", "engine", "logs", "reminders", "rules", "saves", "services"},
+    "api": {"accounts", "db", "engine", "game", "logs", "reminders", "rules", "saves", "services"},
     "client_errors": {"logs"},
     "db": {"logs"},
     "design": {"engine"},
