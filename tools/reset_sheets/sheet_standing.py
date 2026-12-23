@@ -4,25 +4,26 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 from sheet_check import Names
-from sheet_model import Record, Sheet
+from sheet_model import OPENING, Record, Sheet
 
 COMES_BY = ("job", "scene", "claim")
 
 
-def problems(sheets: list[Sheet], words: list[Record], skills: set[str]) -> list[str]:
+def problems(sheets: list[Sheet], words: list[Record], skills: set[str], opening: frozenset[str] = frozenset()) -> list[str]:
+    """`opening` is the stores that only the opening has."""
     names, items, out = Names(), {w["id"]: w for w in words if w["kind"] == "item"}, list[str]()
     for sheet in sheets:
         names.add(sheet)
     rates = {f"{s.id}/{r['id']}" for s in sheets for r in s["rates"]}
     cards = [(s.id, c) for s in sheets for c in s["play"]]
     for stretch, card in cards:
-        out += [f"{stretch}: card {card['id']}: {x}" for x in _card(card, set(items), skills, rates, names)]
+        out += [f"{stretch}: card {card['id']}: {x}" for x in _card(card, set(items) | (opening if stretch == OPENING else frozenset()), skills | ({None} if stretch == OPENING else set()), rates, names)]
     out += _heirs([c for _, c in cards], names)
     made = {m["what"] for _, c in cards for m in c.get("makes", [])}
     return out + list(_stores(items, made))
 
 
-def _card(card: Record, items: set[str], skills: set[str], rates: set[str], names: Names) -> Iterator[str]:
+def _card(card: Record, items: set[str], skills: set[str | None], rates: set[str], names: Names) -> Iterator[str]:
     if "kind" not in card:
         yield from (f"{key} is only for a standing card" for key in ("takes", "makes", "retired_by", "share_to", "by_itself", "pool") if key in card)
         return

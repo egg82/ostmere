@@ -5,7 +5,8 @@ from collections import defaultdict
 from collections.abc import Iterator
 from pathlib import Path
 
-from sheet_model import Record, Sheet, change_of, shared
+from sheet_model import OPENING, Record, Sheet, change_of, shared
+from sheet_opening import problems as opening
 from sheet_pieces import problems as pieces
 from sheet_places import problems as places
 from sheet_sources import problems as sources
@@ -13,6 +14,8 @@ from sheet_standing import problems as standing
 
 OPEN: dict[str, set[None]] = {"per": {None}, "scope": {None}}
 """What may be left as null."""
+OPENING_KINDS = ("need", "need_cost", "wait", "clock_end", "upside")
+"""Kinds of word that only the opening's screens ask for, each by its kind and its id."""
 PLAYS = ("once", "bed", "music", "silence", "stop")
 
 
@@ -20,29 +23,37 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
     words = defaultdict[str, set[str | None]](set)
     for word in shared(root, "acts-vocabulary"):
         words[word["field"]].add(word["value"])
+    targets = shared(root, "targets")
+    own = shared(root / OPENING, "targets") if (root / OPENING).exists() else list[Record]()
+    here = defaultdict[str, set[str | None]](set, {k: set(v) for k, v in words.items()})
+    for row in own:
+        here[row["field"]].add(row["phrase"])
+    here["per"].add("hand_hour")
+    stores = frozenset[str](i for t in own if t["field"] == "of" and t["kind"] == "store" for i in t["ids"])
     out, rates, drawn = list[str](), set[str](), set[str]()
     for sheet in sheets:
         rates |= {f"{sheet.id}/{r['id']}" for r in sheet["rates"]}
         drawn |= {s["id"] for s in sheet["scene"]}
         out += [f"{sheet.id}: scene {s['id']} takes over {r}, which isn't an earlier one" for s in sheet["scene"] for r in s.get("takes_over", []) if r not in drawn]
-        out += [f"{sheet.id}: {x}" for x in (*_sounds(sheet), *_acts(sheet, words, rates), *_named(sheet))]
+        out += [f"{sheet.id}: {x}" for x in (*_sounds(sheet), *_acts(sheet, here if sheet.id == OPENING else words, rates), *_named(sheet))]
     out += _before(sheets)
     ui = shared(root, "ui-words")
     out += [*twice(ui), *crews(sheets, ui), *claims(sheets, ui)]
-    return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root) + places(sheets, root) + sources(sheets, ui)
+    return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}, stores) + pieces(sheets, root) + places(sheets, root) + sources(sheets, ui, stores) + opening(sheets, ui, targets, root)
 
 
 def twice(ui: list[Record]) -> Iterator[str]:
     """Screens get a word by its id, so only a line of the bill and the setting it is named for may share one."""
     kinds = defaultdict[str, list[str]](list)
     for word in ui:
-        kinds[word["id"]].append(word["kind"])
+        own = word["kind"] in OPENING_KINDS
+        kinds[f"{word['kind']}:{word['id']}" if own else word["id"]].append(word["kind"])
     yield from (f"ui-words: {i} is there more than once, as {', '.join(k)}" for i, k in kinds.items() if len(k) > 1 and sorted(k) != ["bill", "setting"])
 
 
 def crews(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
-    """Every crew with a day of its own has a name for its row, and no name is left over."""
-    want = {f"crew:{c['crew']}" for s in sheets for c in s["crews"]} - {"crew:party", "crew:water_office_clerks"}
+    """Every crew with a day of its own has a name for its row, and no name is left over. The opening's crews have no row."""
+    want = {f"crew:{c['crew']}" for s in sheets if s.id != OPENING for c in s["crews"]} - {"crew:party", "crew:water_office_clerks"}
     have = {w["id"] for w in ui if w["kind"] == "crew"}
     yield from (f"ui-words: {i} is {'missing' if i in want else 'the name of no crew with a row'}" for i in sorted(want ^ have))
 

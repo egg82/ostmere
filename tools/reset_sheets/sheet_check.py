@@ -9,7 +9,7 @@ from pathlib import Path
 import sheet_cards as cards
 import sheet_conditions as conditions
 import sheet_crews as crews
-from sheet_model import ROOT, Record, Sheet, change_of, greys_of, settings_of, value_cases
+from sheet_model import OPENING, ROOT, Record, Sheet, change_of, greys_of, settings_of, value_cases
 from sums import check as sums
 
 SLOTS = ("chatter", "return", "goal", "nag", "journal", "screen", "raid")
@@ -152,7 +152,7 @@ def _offers(sheet: Sheet, names: Names) -> Iterator[str]:
         groups: list[tuple[str, list[Record]]] = [("=", offer["answers"]), (">", change["answers"])]
         if offer["left"]:
             groups.append(("=", [{"id": "left", "card": [], **offer["left"]}]))
-        elif offer.get("holds") not in ids:
+        elif offer.get("holds") not in ids and ("holds" in offer or sheet.id != OPENING):
             yield f"offer {offer['id']}: never left, and no line says what waits for it"
         for mark, answers in groups:
             for a in answers:
@@ -165,18 +165,18 @@ def _offers(sheet: Sheet, names: Names) -> Iterator[str]:
                 yield from (f"offer {offer['id']}: no line {i}" for i in [*a["card"], *greys_of(a, "line")] if i not in ids)
                 yield from (f"offer {offer['id']}: {a['id']}: {w}" for when in greys_of(a, "when") for w in names.wrong(when))
                 yield from (f"offer {offer['id']}: {a['id']}: {w}" for w in _cases(a.get("cost", {}), "cost", names))
-        if offer["told"] not in ids:
-            yield f"offer {offer['id']}: no line {offer['told']}"
+        if offer.get("told") not in ids and ("told" in offer or sheet.id != OPENING):
+            yield f"offer {offer['id']}: no line {offer.get('told')}"
 
 
 def _beats(sheet: Sheet, names: Names) -> Iterator[str]:
     said = {line["in"] for line in sheet["lines"]}
     for beat in sheet["beats"]:
         kind, _, card = beat["lands"].partition(":")
-        if kind not in ("visit", "light", "card") or (kind == "card" and card.partition("@")[0] not in names.by["stage"]):
+        if kind not in ("visit", "light", "card", *(("now",) if sheet.id == OPENING else ())) or (kind == "card" and card.partition("@")[0] not in names.by["stage"]):
             yield f"beat {beat['id']} lands on nothing: {beat['lands']!r}"
         if "says" not in beat:
-            if beat["id"] not in said:
+            if beat["id"] not in said and beat["lands"] != "now":
                 yield f"beat {beat['id']} has no words"
         elif not names.values.get(beat["says"]):
             yield f"beat {beat['id']} says {beat['says']!r}, which is no state with values"
@@ -203,17 +203,17 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
     said = {line["in"] for line in sheet["lines"]}
     ids = {line["id"] for line in sheet["lines"]}
     for card in sheet["play"]:
-        if f"card:{card['id']}" not in said:
+        if f"card:{card['id']}" not in said and not card.get("passes"):
             yield f"card {card['id']} has no label"
         yield from (f"card {card['id']}: {w}" for w in names.wrong(card.get("odds_known", "always")))
-        if not isinstance(card["who"], str):
+        if not isinstance(card.get("who", ""), str):
             yield from (f"card {card['id']}: {w}" for x in card["who"].get("leaves_out", []) for w in names.wrong(x["when"]))
             yield from (f"card {card['id']}: {w}" for w in names.wrong(card["who"].get("waits", "always")))
             yield from (f"card {card['id']}: {w}" for w in _cases(card["who"]["slots"], "slots", names))
         for s in settings_of(card):
             yield from (f"card {card['id']}: its setting {w}" for c in value_cases(s) for v in c["values"] for w in names.unset({s["state"]: v}))
             yield from (f"card {card['id']}: {w}" for w in _cases(value_cases(s), "values", names))
-        yield from (f"card {card['id']}: {w}" for w in cards.problems(card, names.wrong, names.by["stage"], names.crews))
+        yield from (f"card {card['id']}: {w}" for w in cards.problems(card, names.wrong, names.by["stage"], names.crews, sheet.id == OPENING))
         yield from (f"card {card['id']}: {w}" for k in ("inputs", "work_hh", "skill") for w in _cases(card[k], k, names))
         yield from (f"card {card['id']}: {w}" for w in _cases(card.get("hours_out", 0), "hours", names))
         yield from (f"card {card['id']}: {w}" for n in card.get("needs", []) for w in names.wrong(n["until"]))
