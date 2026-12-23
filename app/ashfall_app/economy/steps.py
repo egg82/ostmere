@@ -6,11 +6,12 @@ from fractions import Fraction
 
 from ..design.cards import Outcome, Sets
 from ..design.catalogue import Catalogue
-from ..design.conditions import Facts, Name, Value
+from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import Effect
 from ..design.ids import OutcomeId, PersonId, StateId
 from ..design.records import Move
 from ..engine.core.ids import CardId, SkillId, StoreId
+from .loop import Loop
 from .state import Economy, Finished
 
 
@@ -68,7 +69,12 @@ def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int
     """Event by event up to `to`, or to the first stage that finishes. Between events every rate is constant, so splitting a
     span anywhere gives the same economy. `to` is never past the next dawn. A store that empties and refills in a repeating
     pattern is solved as a cycle, not stepped (EN79). `seed` is the save's, for the roll of a card that finishes."""
-    raise NotImplementedError
+    loop = Loop(economy, catalogue, facts)
+    loop.now()
+    before = dict(loop.live.counts)
+    finished = loop.run(to)
+    names = {(Fact.STATE, str(s)) for s, v in loop.live.counts.items() if v != before[s] or v != facts.value((Fact.STATE, s))}
+    return Step(loop.economy, finished, frozenset(names))
 
 
 def dawn(economy: Economy, catalogue: Catalogue, facts: Facts, due: frozenset[Dawn], seed: int) -> Step:
@@ -82,8 +88,10 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
 
 
 def measure(economy: Economy, catalogue: Catalogue, facts: Facts) -> Mapping[StateId, Value]:
-    """Every state the game counts for itself (EN13, EN82)."""
-    raise NotImplementedError
+    """Every state the game counts for itself (EN13, EN82), but for those a later item owes (measures.OWED)."""
+    loop = Loop(economy, catalogue, facts)
+    loop.now()
+    return dict(loop.live.counts)
 
 
 @dataclass(frozen=True)

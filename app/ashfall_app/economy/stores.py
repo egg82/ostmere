@@ -1,0 +1,202 @@
+"""What holds of the stores now: what fills and draws on them, their caps, the piles that open builds hold (EN35) and which of
+them live off what comes in (EN56)."""
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+from fractions import Fraction
+
+from ..design.cards import Card
+from ..design.conditions import Atom, Condition, Fact, Facts, Not, Op
+from ..design.effects import CardTarget, Do, Effect, On, StateTarget, StoreTarget, Target
+from ..design.evaluate import first
+from ..design.ids import PLAYER, ConsumerId, EffectId
+from ..engine.core.ids import CardId, StoreId
+from ..engine.core.units import QUANTITY_SCALE
+from .plan import HOURS, Plan, largest, signed
+from .shares import NONE, WHOLE, Held, Source, Use
+from .state import CardState, Economy
+
+OPENS_WITH = Fraction(36)
+"""What a store holds before a rate says otherwise (content/reset/sheets/format.md, "Rates")."""
+EATS = Fraction(1, 4)
+"""Meals an hour for each mouth (the same, "Standing cards")."""
+MOUTHS, MEALS, DRY_WOOD = ConsumerId("game:mouths"), StoreId("meals"), StoreId("dry_wood")
+POT_STANDS: Condition = Atom(Fact.STAGE, "cook_pot", Op.AT_LEAST, 1)
+"""Nobody eats from the pot, and it can't be empty, before its first hand-hour (i-1, `no_meal`)."""
+HEARTH = EffectId("i-1/r_hearth")
+_RACK_AND_GAP = (EffectId("i-2/r_rack_smoke"), EffectId("i-3/r_rack_smoke_on"), EffectId("i-1/r_watch_fire"))
+_CAMP = EffectId("i-1/r_camp_fire")
+_HEARTH_LAST: Condition = Atom(Fact.STATE, "edward_work", Op.IS, "fire")
+SHUTS: Mapping[StoreId, tuple[tuple[Condition, tuple[EffectId, ...]], ...]] = {
+    DRY_WOOD: ((_HEARTH_LAST, (*_RACK_AND_GAP, _CAMP, HEARTH)), (Not(_HEARTH_LAST), (*_RACK_AND_GAP, HEARTH, _CAMP)))}
+"""Which fires go out first when a store is empty (EN56), as i-2's `wood_out` says it in words."""
+
+
+@dataclass(frozen=True)
+class Backing:
+    """A reserve that makes up what an empty store can't give, down to its floor (EN124)."""
+
+    source: EffectId
+    store: StoreId
+    reserve: StoreId
+    floor: Fraction
+
+
+@dataclass(frozen=True)
+class Town:
+    """The economy at one instant, with everything that is asked of the rest of the game about it."""
+
+    economy: Economy
+    plan: Plan
+    facts: Facts
+    hands: Callable[["Town"], Mapping[CardId, Fraction]]
+    backings: Callable[["Town"], tuple[Backing, ...]]
+
+
+def hands_now(town: Town) -> Mapping[CardId, Fraction]:
+    """Hand-hours an hour on each standing card. Nobody works yet: item E3 fills this from the mixes, with a card's skill and
+    the YIELD rates in it, and gives the hands of a card that is slowed or stopped to the rest of the mix."""
+    return {}
+
+
+def backings_now(town: Town) -> tuple[Backing, ...]:
+    """The reserve behind the pot. None yet: the sheets are changing the reserve's rates (iii-9), and whoever brings its store
+    and floor into the catalogue reads them here."""
+    return ()
+
+
+def number_of(town: Town, each: tuple[Target, ...]) -> Fraction:
+    """How many there are now of what a rate counts. Crews (item E5), and what only the game counts (`Measured`, with the item
+    that owes each), come to none, so their rates stand still until then."""
+    if not each:
+        return WHOLE
+    count = NONE
+    for target in each:
+        if isinstance(target, StateTarget):
+            count += int(town.facts.value((Fact.STATE, target.state)) or 0)  # type: ignore[arg-type]
+        elif isinstance(target, CardTarget):
+            count += int(town.facts.value((Fact.STAGE, target.card)) or 0)  # type: ignore[arg-type]
+    return count
+
+
+def mouths(town: Town) -> int:
+    """Everybody in town. Item E5 takes off those out on a job that feeds them, and adds the crews nobody names."""
+    if not town.facts.holds(POT_STANDS):
+        return 0
+    return sum(person == PLAYER or bool(first(cases, town.facts.holds)) for person, cases in town.plan.catalogue.people.items())
+
+
+def acts(town: Town, effect: Effect) -> bool:
+    """It holds, and nothing that holds has taken over (EN5)."""
+    return town.facts.holds(effect.when) and not any(town.facts.holds(e.when) for e in town.plan.overruled.get(effect.id, ()))
+
+
+def scaled(town: Town, effect: Effect, store: StoreId) -> Fraction:
+    """What multiplies a need: every rate that reaches the store, but for one with a scope the need isn't in, and one that
+    leaves it alone (EN127)."""
+    by = WHOLE
+    if effect.on is On.NEED:
+        for other in town.plan.scaling:
+            reaches = StoreTarget(store) in other.reaches and effect.id not in other.skips
+            if reaches and (not other.within or set(other.within) & set(effect.within)) and acts(town, other):
+                assert isinstance(other.amount, Fraction)
+                by *= other.amount
+    return by
+
+
+def amounts(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
+    """What goes into each store for one `per` of the effect, below 0 for out of it."""
+    each = number_of(town, effect.each) * signed(effect)
+    return tuple((t.store, each * scaled(town, effect, t.store)) for t in effect.reaches if isinstance(t, StoreTarget))
+
+
+def uses(town: Town) -> tuple[Use, ...]:
+    out: list[Use] = []
+    for effect in town.plan.even:
+        if acts(town, effect):
+            hourly = [(s, n / HOURS[effect.per]) for s, n in amounts(town, effect)]
+            out.append(Use(effect.id, tuple((s, -n) for s, n in hourly if n < 0), tuple((s, n) for s, n in hourly if n > 0)))
+    hands = town.hands(town)
+    out += [use for card in town.plan.standing if (use := _worked(town, card, hands.get(card.id, NONE)))]
+    eaten = mouths(town) * EATS
+    return (*(u for u in out if u.takes or u.makes), *((Use(MOUTHS, ((MEALS, eaten),)),) if eaten else ()))
+
+
+def _worked(town: Town, card: Card, hands: Fraction) -> Use | None:
+    """`by_itself` is of the first thing it makes, and what else it makes comes with it. `takes` is for each of the first."""
+    work = card.standing
+    assert work is not None
+    by_itself = (work.by_itself or NONE) / work.makes[0][1] if work.makes else NONE
+    pace = hands + by_itself
+    if not pace or not town.facts.holds(card.when) or work.retired_by is not None and town.facts.holds(work.retired_by):
+        return None
+    made = pace * work.makes[0][1]
+    return Use(card.id, tuple((s, n * made) for s, n in work.takes), tuple((s, n * pace) for s, n in work.makes), hands)
+
+
+def cap(town: Town, store: StoreId) -> int:
+    """In engine units. The most that any rate sets, then what adds to it and multiplies it, and never less than the largest
+    single cost asked of the store now (format.md, "Rates"). The season's bill is one cost too: item E10."""
+    told = [e for e in town.plan.caps.get(store, ()) if acts(town, e)]
+    of = {op: [e.amount for e in told if e.op is op and isinstance(e.amount, Fraction)] for op in Do}
+    held = max(of[Do.SET], default=OPENS_WITH) + sum(of[Do.ADD], NONE) - sum(of[Do.TAKE], NONE)
+    for by in of[Do.TIMES]:
+        held *= by
+    return int(max(held, largest(asked(town, store))) * QUANTITY_SCALE)
+
+
+def asked(town: Town, store: StoreId) -> list[Fraction]:
+    """What one stage of each open build, and one answer to each open question, takes of a store."""
+    stages = [first(card.inputs, town.facts.holds) or {} for card in open_builds(town)]
+    answers = [answer for q in town.plan.catalogue.questions.values() if town.facts.value((Fact.OPEN, q.id)) for answer in q.answers]
+    costs = [sum((e.amount for e in first(a.cost, town.facts.holds) or () if isinstance(e.amount, Fraction)
+                  and StoreTarget(store) in e.reaches), NONE) for a in answers]
+    return [stage.get(store, NONE) for stage in stages] + costs
+
+
+def open_builds(town: Town) -> list[Card]:
+    """Builds on screen that are between stages. Item E4 leaves out one whose next stage `needs` something else first."""
+    return [c for c in town.plan.builds if _between(town.economy.cards.get(c.id, CardState()), c) and town.facts.holds(c.when)]
+
+
+def _between(state: CardState, card: Card) -> bool:
+    return state.work is None and state.trip is None and (card.stages is None or state.stage < card.stages)
+
+
+def wanting(town: Town) -> Mapping[tuple[CardId, StoreId], int]:
+    """What each open build's pile still wants of its next stage, in engine units."""
+    out: dict[tuple[CardId, StoreId], int] = {}
+    for card in open_builds(town):
+        pile = town.economy.cards.get(card.id, CardState()).pile
+        for store, n in (first(card.inputs, town.facts.holds) or {}).items():
+            if (left := int(n * QUANTITY_SCALE) - pile.get(store, 0)) > 0:
+                out[card.id, store] = left
+    return out
+
+
+def amount_in(economy: Economy, store: StoreId) -> int:
+    return economy.stores[store].segment.start_value if store in economy.stores else 0
+
+
+def is_short(economy: Economy, store: StoreId) -> bool:
+    """Empty, or not yet holding an hour's worth again since it was (format.md, "Standing cards")."""
+    return amount_in(economy, store) == 0 or any(p.store == store for p in economy.pauses)
+
+
+def is_out(town: Town, store: StoreId) -> bool:
+    """Short, with nothing behind it (EN124)."""
+    return is_short(town.economy, store) and all(b.store != store for b in open_backings(town))
+
+
+def open_backings(town: Town) -> tuple[Backing, ...]:
+    return tuple(b for b in town.backings(town) if amount_in(town.economy, b.reserve) > b.floor * QUANTITY_SCALE)
+
+
+def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapping[StoreId, int]) -> dict[StoreId, Held]:
+    behind: dict[StoreId, tuple[Source, StoreId]] = {b.store: (b.source, b.reserve) for b in open_backings(town)}
+    return {store: Held(amount_in(town.economy, store) >= top, is_short(town.economy, store),
+                        tuple(card for card, s in wants if s == store), behind.get(store),
+                        town.economy.orders.splits.get(store, {}), first_out(town, store)) for store, top in caps.items()}
+
+
+def first_out(town: Town, store: StoreId) -> tuple[str, ...]:
+    return next((order for when, order in SHUTS.get(store, ()) if town.facts.holds(when)), ())
