@@ -4,6 +4,7 @@ import { Asking } from "../questions/asking";
 import { Pictured } from "../scene/picture";
 import type { Actions } from "./actions";
 import type { Art } from "./art";
+import { storyNow } from "./clock";
 import type { Held, Sent } from "./held";
 import type { Screen, ScreenContext, ScreenRow, View } from "./screen";
 import { screens } from "./screens";
@@ -17,6 +18,7 @@ export class Shell {
   private shown: View | null = null;
   /** How far down each screen the player was when it went. */
   private readonly places = new Map<string, number>();
+  private shownAt = 0;
 
   constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, private readonly art: Art,
     pages: readonly ScreenRow[] = []) {
@@ -28,6 +30,7 @@ export class Shell {
         if (!this.shown) throw new Error("no view is on screen");
         return wordIn(this.shown, id, blanks);
       },
+      now: () => (this.shown ? storyNow(this.shown, performance.now() - this.shownAt) : 0),
       done: () => { if (this.held.view) this.show(this.held.view); },
     };
     held.onChange((sent) => this.changed(sent));
@@ -40,6 +43,7 @@ export class Shell {
   }
 
   private show(view: View): void {
+    if (this.shown !== view) this.shownAt = performance.now();
     this.shown = view;
     this.root.removeAttribute("aria-busy");
     const row = this.rows.find((r) => r.when(view));
@@ -47,6 +51,7 @@ export class Shell {
     const fresh = this.up?.id !== row.id;
     if (fresh) {
       if (this.up) this.places.set(this.up.id, window.scrollY);
+      this.up?.screen.left?.();
       this.up = { id: row.id, screen: row.make(this.ctx) };
       this.root.replaceChildren(this.up.screen.node);
     }

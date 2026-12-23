@@ -10,13 +10,16 @@ export type Payload = Reply | Wire["PartyShown"] | Wire["Preview"];
 export interface FixtureServer extends Server {
   /** Every action asked for, and the count it was made against. */
   readonly asked: { after: number; action: Action }[];
+  /** Every card reported as looked at. */
+  readonly looked: string[];
 }
 
-/** Opens `payloads[0]`. Each scene reported, and each answer given, moves to the next of them, and after the last to `quiet`; a refusal there is
- * the answer, and its view is the save from then on. A payload that is a refusal, a
- * party or a preview is what is answered to one, over `quiet`. */
+/** Opens `payloads[0]`. Each scene reported, and each answer given, moves to the next of them, and after the last to `quiet`. A refusal next in line
+ * is the answer to whatever is asked, and its view is the save from then on. A payload that is a refusal, a party or a preview
+ * is what is answered to one, over `quiet`. */
 export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): FixtureServer {
   const asked: FixtureServer["asked"] = [];
+  const looked: string[] = [];
   const first = payloads[0] ?? quiet;
   const waiting = payloads.slice(1);
   let now: Reply = first.kind === "view" || first.kind === "catching_up" ? first : quiet;
@@ -26,7 +29,7 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
   const refused = first.kind === "refused" ? first : null;
   const counted = (reply: Reply): Reply => (reply.kind === "view" ? { ...reply, view: { ...reply.view, actions } } : reply);
   return {
-    asked,
+    asked, looked,
     open: () => {
       const got = counted(now);
       const wait = caughtUp ? CATCHING_UP_MS : 0;
@@ -37,19 +40,21 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
     act: (request) => {
       asked.push(request);
       if (refused) return Promise.resolve(refused);
+      const next = waiting[0];
+      if (next?.kind === "refused") {
+        waiting.shift();
+        if (next.view) now = { kind: "view", view: { ...next.view, actions } };
+        return Promise.resolve({ ...next, view: next.view && { ...next.view, actions } });
+      }
       actions += 1;
       if (request.action.kind === "scene_shown" || request.action.kind === "answer") {
-        const next = waiting.shift();
-        if (next?.kind === "refused") {
-          if (next.view) now = { kind: "view", view: { ...next.view, actions } };
-          return Promise.resolve({ ...next, view: next.view && { ...next.view, actions } });
-        }
+        waiting.shift();
         now = next?.kind === "view" ? next : quiet;
       }
       return Promise.resolve(counted(now));
     },
     party: () => (first.kind === "party" ? Promise.resolve(first) : Promise.reject(new Error("open party.json to be answered one"))),
     preview: () => (first.kind === "preview" ? Promise.resolve(first) : Promise.reject(new Error("open preview.json to be answered one"))),
-    look: () => Promise.resolve(),
+    look: (request) => { looked.push(...request.card_ids); return Promise.resolve(); },
   };
 }

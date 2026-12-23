@@ -96,4 +96,5 @@ def card(n: Names, c: CardView) -> work.Card:
         price_if_tapped=None if c.if_tapped is None else n.amounts(c.if_tapped), ready_at=c.ready_at, back_at=c.back_at,
         out=n.things(Named.PERSON, c.out), least=c.least, most=c.most, if_empty=party(n, c.card, c.if_empty) if c.if_empty else None,
         settings=[_setting(n, s) for s in c.setting_rows], count=c.count, links=[link(k) for k in c.links],
+        work=c.work, one_tap=c.one_tap,
     )

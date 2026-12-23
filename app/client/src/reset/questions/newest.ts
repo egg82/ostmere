@@ -15,7 +15,7 @@ export class Newest {
     const rows: HTMLElement[] = givenNode(ctx);
     if (newest) rows.push(questionRow(ctx, newest, view));
     if (view.questions.length > 1) {
-      const all = el("button", "quiet-button all-waiting", ctx.word("waiting"));
+      const all = el("button", "quiet-button all-waiting", ctx.word("heading/waiting"));
       all.type = "button";
       all.append(" ", el("b", "", String(view.questions.length)));
       all.addEventListener("click", () => ctx.asking.openList());

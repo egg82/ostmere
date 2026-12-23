@@ -552,6 +552,21 @@
             },
             "title": "Links",
             "type": "array"
+          },
+          "work": {
+            "$ref": "#/components/schemas/HandSeconds",
+            "description": "In each stage, or in a round of a card with no stages. 0: it takes none."
+          },
+          "one_tap": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CardTap"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked."
           }
         },
         "required": [
@@ -574,7 +589,9 @@
           "if_empty",
           "settings",
           "count",
-          "links"
+          "links",
+          "work",
+          "one_tap"
         ],
         "title": "Card",
         "type": "object"
@@ -621,6 +638,15 @@
         ],
         "title": "CardPart",
         "type": "object"
+      },
+      "CardTap": {
+        "description": "What sending a card with nobody named does now.",
+        "enum": [
+          "start",
+          "stop"
+        ],
+        "title": "CardTap",
+        "type": "string"
       },
       "CatchingUp": {
         "additionalProperties": false,
@@ -3787,7 +3813,7 @@
       },
       "Word": {
         "additionalProperties": false,
-        "description": "One of the page's own words that this view needs, by its id in the sheets. The one text that can hold a blank in braces: the\npage fills it from what is beside it in the view.",
+        "description": "One of the page's own words that this view needs, by its id in the sheets. A heading is `heading/<id>`, since\nother words share its id, and the plural of an item is `many/<id>`. The one text that can hold a blank in braces: the\npage fills it from what is beside it in the view.",
         "properties": {
           "word": {
             "$ref": "#/components/schemas/Id"

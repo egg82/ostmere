@@ -13,7 +13,7 @@ from ashfall_app.game.screen import AnswerView, CardView, DayBar, Party, Questio
 from ashfall_app.game.told import SceneView, Spoken, Voice
 from ashfall_app.game.work import CardGroup, DayView, Matters, Named, StageView
 
-SECRETS = ("secret_record", "secret_wait", "secret_name", "secret_line", "secret_state")
+SECRETS = ("secret_wait", "secret_name", "secret_state")
 ANN, BO, SHED, CARD, STORE = PersonId("p1"), PersonId("p2"), PlaceId("l1"), CardId("c1"), StoreId("s1")
 PICTURE = Picture("town", "A shed", 100, 100, Light.DAY, (), (), None)
 
@@ -30,7 +30,7 @@ def made_view() -> View:
     card = CardView(
         card=CARD, lines=("Paint it.",), stage=2, stages=3, inputs=((STORE, 1, 5),), least=1, most=2, if_empty=party, settings={},
         back_at=None, place=SHED, group=CardGroup.CHANGED, changes=(), matters=Matters.PRICE, ready_at=None, out=(), stage_rows=stages,
-        if_tapped=None, setting_rows=(), count=None, links=())
+        if_tapped=None, setting_rows=(), count=None, links=(), work=3600, one_tap=None)
     greyed = Refusal(Why.GREYED, line=LineKey("why_1"))
     answers = tuple(AnswerView(AnswerId(a), ("Yes",), r, ((STORE, 5, 1),), 0, ((None, "It is."),), False)
                     for a, r in (("a1", None), ("a2", greyed), ("a3", Refusal(Why.SHORT, short=((STORE, 4),)))))
@@ -45,9 +45,9 @@ def made_view() -> View:
     return View(
         at=9, actions=2, goal="Paint the gate.", season=SeasonView("Dry", (), None, None),
         stores=(StoreView(STORE, None, Segment(9, 1, 0), 10, (("c1", 0),), (CARD,), (), None, None, False),), skills=(), cards=(card,),
-        questions=(question,), journal=(), day=DayBar((), None), mixes=(Mix(MixId("m1"), (CardShare(CARD, 5000),)),),
+        questions=(question,), day=DayBar((), None), mixes=(Mix(MixId("m1"), (CardShare(CARD, 5000),)),),
         orders=Orders((), (StateId("secret_state"),), (), (), (), {}), bill=None, raids=(), needs=(),
-        screen=({"id": "secret_record", "text": "secret_line"},), words={LineKey("why_1"): "Not today."}, town="Example", names=names,
+        words={LineKey("why_1"): "Not today."}, town="Example", names=names,
         home=(), scene=SceneView(BeatId("b1"), (spoken("Hello."),), PICTURE, ((STORE, -2),)), end=None, ended=(), talk=(), notes=(),
         book=(), goal_links=(), landings=(Landing(CARD, None, STORE),), picture=PICTURE,
         people=(PersonView(ANN, None, None, SHED, "Painting", None),), places=(), map=(), sounds=(), screens=(),

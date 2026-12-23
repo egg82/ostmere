@@ -95,7 +95,7 @@ def test_the_hard_cases_are_in_the_payloads():
     assert any(p.became for p in shown("places").view.places)
     assert len(shown("forty_people").view.people) == 40
     assert isinstance(read(loaded("catching_up")), CatchingUp) and isinstance(read(loaded("preview")), Preview)
-    stale = read(loaded("refused_stale"))
+    stale = read(loaded("refused/stale"))
     assert isinstance(stale, Refused) and stale.view is not None
 
 

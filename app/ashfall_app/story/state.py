@@ -10,7 +10,8 @@ from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 
 @dataclass(frozen=True)
 class Since:
-    """When something happened, by the save's two counts. `days:` is dawns since, `visited:` is visited days since."""
+    """When something happened, by the save's two counts. `days:` is dawns since, `visited:` is visited days since. `dawn` is the story's
+    count, Calendar.days, which waits for the player after the ending."""
 
     dawn: int
     visited: int

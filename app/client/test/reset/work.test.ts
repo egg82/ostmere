@@ -1,0 +1,75 @@
+// The work page: its groups and marks (SC22), closed and open cards (SC23, SC25, SC26), standing cards (SC24), a full store (SC43),
+// what is reported as looked at, and one tap with its refusal.
+import assert from "node:assert/strict";
+import type { Wire } from "../../src/api/reset";
+import { span } from "../../src/reset/shell/clock";
+import { workersOf } from "../../src/reset/work/facts";
+import type { FakeEl } from "../fake-dom";
+import { page, payload, wait, watching, type Page } from "./page";
+
+const head = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === id)!;
+const card = (p: Page, id: string): FakeEl => head(p, id).closest(".work-card")!;
+const groups = (p: Page): number[] => p.root.querySelectorAll(".work-group").map((g) => (g.hidden ? 0 : g.querySelectorAll(".work-card").length));
+const tab = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".tab").find((t) => t.dataset["tab"] === id)!;
+
+// one new card among thirty, last from the server: first on the page, and the only one marked
+let p = await page(["one_new_card"]);
+assert.equal(p.root.querySelector(".card-head")!.dataset["card"], "c30");
+assert.equal(p.root.querySelectorAll(".marked").length, 1);
+assert.deepEqual(p.root.querySelectorAll(".news").map((n) => n.textContent), ["New"]);
+assert.ok(tab(p, "work").textContent.startsWith("Work1"));
+
+p = await page(["thirty_cards"]);
+assert.deepEqual(groups(p), [2, 8, 18]);
+assert.equal(p.root.querySelectorAll(".card-head").some((h) => h.dataset["card"] === "c28"), false, "a standing card is on its place's page");
+assert.deepEqual(p.root.querySelectorAll(".to-place").map((n) => n.textContent), ["The mill at Farthing Bottom 2"]);
+const fact = (id: string): string => card(p, id).querySelector(".card-fact")!.textContent;
+assert.deepEqual(["c01", "c04", "c09", "c14", "c15", "c20"].map(fact), ["ChangedWaiting for 4 more red paint", "Full: marbles", "Back in 24 hours",
+  "Waiting for 12 more sheets of hand-pressed blotting paper", "Costs nothing", "Costs 6 red paint"]);
+
+// an open card: the stages in order, what the next waits for, both prices, the waste
+assert.equal(card(p, "c01").querySelector(".stage"), null);
+head(p, "c01").click();
+assert.deepEqual(card(p, "c01").querySelectorAll(".stage-top").map((n) => n.textContent), ["1Built", "2Built", "3NextChanged", "4Later", "5Later"]);
+assert.deepEqual(card(p, "c01").querySelectorAll(".waits").map((n) => n.textContent), ["Four painters, and there are three.", "A dry day."]);
+assert.deepEqual(card(p, "c01").querySelectorAll(".price-n").map((n) => n.textContent), ["2 / 6", "2 / 2"]);
+assert.equal(card(p, "c01").querySelector(".price-title")!.textContent, "CostsChanged");
+head(p, "c20").click();
+assert.deepEqual(card(p, "c20").querySelectorAll(".price-both").map((n) => n.textContent), ["Now 6 red paint", "Then 9 red paint"]);
+head(p, "c04").click();
+assert.ok(card(p, "c04").textContent.includes("1.6 marbles an hour wasted"));
+
+// opened is looked at, at once; the mark stays while the player is on the page, and one that was only seen is told on leaving
+assert.deepEqual(p.server.looked, ["c01"]);
+assert.deepEqual(groups(p), [2, 8, 18]);
+watching.at(-1)!.sees(head(p, "c00"));
+watching.at(-1)!.sees(head(p, "c02"));
+assert.deepEqual(p.server.looked, ["c01"]);
+tab(p, "town").click();
+assert.deepEqual(p.server.looked, ["c01", "c00"], "only news is told");
+assert.ok(p.root.querySelector(".town-screen"));
+tab(p, "work").click();
+assert.equal(p.root.querySelectorAll(".marked").length, 0);
+assert.equal(groups(p)[0], 0);
+assert.equal(tab(p, "work").textContent, "Work");
+
+// one tap: what is sent, and why not, at the card
+p = await page(["thirty_cards", "refused/short"]);
+head(p, "c10").click();
+card(p, "c10").querySelector(".main-button")!.click();
+await wait();
+assert.deepEqual(p.server.asked, [{ after: 312, action: { kind: "send", card: "c10", person_ids: [] } }]);
+assert.equal(card(p, "c10").querySelector(".refused")!.textContent, "Not enough red paint: 7 more needed. Not enough rope: 2 more needed.");
+head(p, "c20").click();
+assert.equal(card(p, "c20").querySelector(".card-tap")!.hidden, true, "a card that needs people has no start of its own");
+head(p, "c05").click();
+assert.equal(card(p, "c05").querySelector(".quiet-button")!.textContent, "Stop");
+
+// who works on it, through a mix inside a mix, and one that holds itself
+const { view } = payload<Wire["Shown"]>("thirty_cards");
+const mix = (id: string, parts: Wire["Mix"]["parts"]): Wire["Mix"] => ({ mix: id, name: id, retired: null, parts });
+const nested = { ...view, mixes: [mix("m1", [{ kind: "mix", mix: "m2", share: 1 }]), mix("m2", [{ kind: "mix", mix: "m1", share: 1 }, { kind: "card", card: "c07", share: 1 }])] };
+assert.deepEqual(workersOf(nested, "c07").map((t) => t.name), ["You"]);
+assert.deepEqual(workersOf(nested, "c08"), []);
+
+assert.deepEqual([0, 90, 3599, 5400, 86_400, 172_800].map(span), ["1 minute", "2 minutes", "1 hour", "2 hours", "24 hours", "2 days"]);

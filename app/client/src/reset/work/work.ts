@@ -1,0 +1,105 @@
+// The work page: what is new or changed, what is under way, what could be started (SC22), and a line to the cards that stand at
+// their places (SC24).
+import { el, keyed, place, rekey } from "../../ui/dom";
+import type { Tab, TabContext } from "../shell/home";
+import type { View } from "../shell/screen";
+import { CardRow } from "./card";
+import { going, type Card } from "./facts";
+import { Looked } from "./looked";
+
+type Group = NonNullable<Card["group"]>;
+const GROUPS: readonly { group: Group; word: "heading/new" | "heading/under_way" | "heading/could_start" }[] = [
+  { group: "changed", word: "heading/new" }, { group: "under_way", word: "heading/under_way" }, { group: "could_start", word: "heading/could_start" },
+];
+const TICK_MS = 30_000;
+
+/** The cards the player hasn't looked at since they changed. */
+export const newCards = (view: View): number => view.cards.filter((c) => c.group === "changed").length;
+
+export function workPage(ctx: TabContext): Tab {
+  const node = el("div", "work-page");
+  const looked = new Looked(ctx);
+  const groups = GROUPS.map(({ group, word }) => {
+    const box = el("section", `work-group ${group}`);
+    const title = el("h2", "group-title");
+    const list = el("ul", "card-list");
+    box.append(title, list);
+    return { group, word, box, title, list };
+  });
+  const empty = el("p", "work-empty");
+  const standing = el("nav", "standing");
+  node.append(...groups.map((g) => g.box), empty, standing);
+  let rows = new Map<string, CardRow>();
+  const places = new Map<string, { node: HTMLElement }>();
+  let shown: View | null = null;
+
+  /** A card that is news this visit stays with the news until the player leaves the page. */
+  const groupOf = (c: Card, view: View): Group =>
+    (looked.of(c.card).size > 0 ? "changed" : c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start");
+
+  function draw(view: View): void {
+    shown = view;
+    looked.take(view.cards);
+    const cards = view.cards.filter((c) => c.group !== null);
+    const steady = keepStill(node, rows);
+    const next = rekey(cards, (c) => c.card, rows, (c) => new CardRow(ctx, looked, c.card));
+    for (const [id, row] of rows) if (!next.has(id)) looked.drop(row.head);
+    for (const [id, row] of next) if (!rows.has(id)) looked.follow(row.head);
+    rows = next;
+    for (const g of groups) {
+      const mine = cards.filter((c) => groupOf(c, view) === g.group);
+      g.title.replaceChildren(ctx.word(g.word), " ", el("span", "group-n", String(mine.length)));
+      g.box.hidden = mine.length === 0;
+      place(g.list, mine.map((c) => rows.get(c.card)!.node));
+    }
+    for (const c of cards) rows.get(c.card)!.draw(c, view);
+    empty.textContent = cards.length === 0 ? ctx.word("work_empty") : "";
+    empty.hidden = cards.length > 0;
+    drawStanding(ctx, view, standing, places);
+    steady();
+  }
+
+  const tick = (): void => {
+    window.setTimeout(tick, TICK_MS);
+    if (!node.isConnected || !shown) return;
+    const now = ctx.now();
+    if (shown.cards.some((c) => [c.ready_at, c.back_at].some((t) => t !== null && t <= now))) void ctx.actions.open();
+    else draw(shown);
+  };
+  window.setTimeout(tick, TICK_MS);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") looked.hidden(); });
+  return { node, draw, left: () => looked.left(), fresh: () => looked.fresh };
+}
+
+/** Holds what the player is at where it is on screen while cards move from group to group around it. */
+function keepStill(page: HTMLElement, rows: Map<string, CardRow>): () => void {
+  const at = page.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
+  const row = at && Array.from(rows.values()).find((r) => r.node.contains(at));
+  if (!at || !row) return () => undefined;
+  const was = row.node.getBoundingClientRect().top;
+  return () => {
+    if (!row.node.isConnected) return;
+    if (document.activeElement !== at) at.focus({ preventScroll: true });
+    window.scrollBy(0, row.node.getBoundingClientRect().top - was);
+  };
+}
+
+function drawStanding(ctx: TabContext, view: View, nav: HTMLElement, made: Map<string, { node: HTMLElement }>): void {
+  const at = new Map<string, { id: string; name: string; n: number }>();
+  for (const c of view.cards.filter((x) => x.group === null)) {
+    at.set(c.at_place.id, { ...c.at_place, n: (at.get(c.at_place.id)?.n ?? 0) + 1 });
+  }
+  const rows = keyed(nav, Array.from(at.values()), (p) => p.id, made, (p) => {
+    const node = el("button", "to-place");
+    node.type = "button";
+    node.addEventListener("click", () => { ctx.toPlace(p.id); });
+    return { node };
+  });
+  made.clear();
+  for (const p of at.values()) {
+    const row = rows.get(p.id)!;
+    row.node.replaceChildren(el("span", "", p.name), " ", el("span", "group-n", String(p.n)));
+    made.set(p.id, row);
+  }
+  nav.hidden = at.size === 0;
+}

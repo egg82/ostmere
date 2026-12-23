@@ -1,11 +1,16 @@
-// The page's own words, by their ids in content/reset/sheets/ui-words-*.jsonl. The server sends the ones a view needs (own_words).
+// The page's own words, by their ids in content/reset/sheets/ui-words-*.jsonl, with `heading/` before a heading's
+// id and `many/` before an item's for its plural. The server sends the ones a view needs (own_words).
 import type { Wire } from "../../api/reset";
 
 /** Every one the page asks for. test/reset/words.test.ts holds them to the sheets. */
 export const WORDS = [
   "next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
-  "waiting", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "answer_cost", "answer_free", "have",
+  "heading/waiting", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "answer_cost", "answer_free", "have",
   "short_of", "answered", "change_until", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new",
+  "tab_work", "tab_town", "heading/new", "heading/under_way", "heading/could_start", "heading/stages",
+  "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
+  "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
+  "work_empty", "start", "stop", "hours", "many/hours",
 ] as const;
 export type WordId = (typeof WORDS)[number];
 

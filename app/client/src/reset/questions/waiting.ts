@@ -41,7 +41,7 @@ export function waitingScreen(ctx: ScreenContext): Screen {
   return {
     node,
     draw: (view) => {
-      setText(name, ctx.word("waiting"));
+      setText(name, ctx.word("heading/waiting"));
       setText(back, ctx.word("back"));
       given.replaceChildren(...givenNode(ctx));
       list.draw(view);
