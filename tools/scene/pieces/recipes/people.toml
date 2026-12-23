@@ -1,0 +1,310 @@
+# Each person's one walking sheet and what they always carry (figures.py makes their poses from these). Rows of a cell: hair
+# 6 to 13, face 13 to 19, body 20 to 27, hands 25 to 27, legs or skirt to 32. Part 1 is the sheet, the rest as in the row.
+# A front's own left hand is at 18,26 and a left-facing one's at 9,26.
+
+[thomasina]
+_sheet = "1 | dress green+pale+grey+red darkhair 19 32 | dress brown hide 6 18 | ink front outline 13,21,1,11 | ink front bear3 12,21,1,11 | soften 0.8"
+
+[alice]
+_sheet = "1 | dress purple hide 19 28 | dress grey greyhair 6 19 | ink front hide3 6,24,2,2 18,24,2,2 | dress pale linen 22 32 | soften 0.8"
+
+[elizabeth]
+_sheet = "1 | dress yellow+orange iron 18 33 | dress brown darkhair 6 18 | dress grey+brown dullteal 21 32 | ink front rust2 9,27,2,2 15,23,2,2 | ink left rust2 12,24,2,2 | ink right rust2 13,24,2,2 | ink back rust2 9,24,2,2 15,28,2,2 | soften 0.8"
+
+[joan]
+_sheet = "1 | dress orange+red+yellow tan 18 33 | dress grey darkhair 6 19 | dress grey plum 20 33 | soften 0.8"
+_over_front = "rect 2 7 darkhair1 | dots darkhair3 0,1 1,3 0,5 | at 16 18"
+_over_left = "rect 2 7 darkhair1 | dots darkhair3 0,1 1,3 0,5 | at 14 18"
+_over_back = "rect 2 9 darkhair1 | dots darkhair3 0,1 1,3 0,5 1,7 | at 12 18"
+
+[robert]
+_sheet = "1 | dress green+yellow+orange tan 19 32 | dress skin hide 27 32 9 17 | broad 1 | soften 0.8"
+_axe = "2 | swap blue+green+grey iron | swap purple+red wood | size 11 11"
+_load_front = "_axe | at 1 21"
+_load_left = "_axe | flip | at 12 21"
+_load_back = "_axe | at 1 21"
+
+[anne]
+_sheet = "1 | dress green slate 14 34 | dress brown+red ginger 6 18 | soften 0.85"
+_lamp = "2 | size 6 7"
+_load_front = "_lamp | at 7 24"
+_load_left = "_lamp | at 12 24"
+_load_back = "_lamp | at 14 24"
+
+[stranger]
+_sheet = "1 | dress green+pale ash 19 32 | dress green+grey+pale hide 5 12 | dress grey lead 20 32 | soften 0.7"
+
+[walter]
+_sheet = "1 | dress brown+skin deer 5 13 | dress brown earth 20 32 9 17 | soften 0.8"
+_roll = "2 | swap purple+red+brown linen | turn | size 14 14"
+_under_front = "_roll | at 13 9"
+_load_left = "_roll | flip | at 12 12"
+_load_back = "_roll | flip | at 6 12"
+
+[edith]
+_sheet = "1 | dress brown wood 6 18 | dress brown+grey+red slate 20 32 9 17 | ink front hide3 6,23,2,2 18,23,2,2 | soften 0.8"
+
+[sorrel]
+_sheet = "1 | dress pale+blue+grey thatch 19 33 | dress skin+brown thatch 24 29 | dress brown ginger 6 18 | ink front rust2 8,21,3,3 | ink front slate2 15,24,3,4 | ink front olive2 9,28,3,3 | ink left rust2 11,21,3,3 | ink left olive2 10,28,3,3 | ink right slate2 12,21,3,3 | ink right olive2 13,28,3,3 | ink back slate2 9,21,3,4 | ink back rust2 14,26,3,3 | soften 0.85"
+
+[sorrel_five_colours]
+_sheet = "1 | dress pale+blue+grey thatch 19 33 | dress skin+brown thatch 24 29 | dress brown ginger 6 18 | ink front red2 8,20,4,5 | ink front blue2 14,20,4,5 | ink front green2 8,26,4,6 | ink front tan2 14,26,4,6 | ink left red2 9,20,4,5 | ink left blue2 13,21,3,5 | ink left green2 9,26,4,6 | ink left tan2 13,27,3,4 | ink right blue2 13,20,4,5 | ink right red2 10,21,3,5 | ink right tan2 13,26,4,6 | ink right green2 10,27,3,4 | ink back blue2 8,20,4,5 | ink back red2 14,20,4,5 | ink back tan2 8,26,4,6 | ink back green2 14,26,4,6 | soften 0.95"
+
+[marian]
+_sheet = "1 | dress blue+pale char 19 33 | dress skin+brown char 22 28 | dress grey+pale greyhair 6 14 | broad 1 | soften 0.7"
+_rake = "2 | swap purple+red wood | swap green+blue iron | size 21 21"
+_under_front = "_rake | flip | upend | at 5 3"
+_load_left = "_rake | upend | flip | at 8 3"
+_load_back = "_rake | upend | at 0 3"
+
+[nicholas]
+_sheet = "1 | dress green+pale hide 19 34 | dress brown+orange+skin wood 6 13 | broad 2 | tall 3 | soften 0.8"
+_basket = "2 | halve | trim | size 8 8"
+_load_front = "_basket | each 1,24 17,24"
+_load_left = "_basket | at 4 24"
+_load_back = "_basket | each 0,24 16,24"
+
+[baldwin]
+_sheet = "1 | dress red+orange+brown wood 19 33 | dress grey+pale white 6 13 | ink front pale 9,22 11,25 15,21 16,26 10,29 14,28 7,23 18,22 | ink left pale 10,22 12,26 13,29 11,24 | ink right pale 15,22 13,26 12,29 14,24 | ink back pale 9,22 14,24 11,27 16,28 | soften 0.8"
+_knife = "2 | swap blue+green iron | swap purple+red wood | size 7 7"
+_load_front = "_knife | at 18 20"
+_load_left = "_knife | flip | at 2 20"
+
+[nest]
+_sheet = "1 | dress green green 19 34 | dress yellow+orange thatch 6 20 | tall 2 | soften 0.8"
+_hook = "2 | swap purple+red wood | swap blue+green iron | size 9 9"
+_load_front = "_hook | at 14 23"
+_load_left = "_hook | at 11 23"
+_load_back = "_hook | flip | at 3 23"
+
+[davy]
+_sheet = "1 | dress red+orange darkhair 5 17 | cloth slate 20 32 hands | ink front slate1 13,21,1,11 | soften 0.85"
+
+[lettice]
+_sheet = "1 | dress red+orange+pale rust 19 33 | dress brown greyhair 6 19 | tall -2 | soften 0.8"
+_pot = "2 | swap any blackiron | trim | size 12 12"
+_under_front = "_pot | at 14 14"
+_load_left = "_pot | at 14 17"
+_load_back = "_pot | at 7 18"
+
+[ambrose]
+_sheet = "1 | dress green bear 19 33 | dress grey+pale white 13 19 | soften 0.8"
+_stick = "rect 1 17 wood | dots woodlight 0,0 0,1 0,6"
+_load_front = "_stick | at 20 17"
+_load_left = "_stick | at 6 17"
+_load_back = "_stick | at 5 17"
+
+[oliver]
+_sheet = "1 | dress red+orange deer 6 16 | dress green deer 19 32 | broad 1 | soften 0.8"
+_knife = "2 | swap blue+green iron | swap purple+red wood | size 8 8"
+_load_front = "_knife | at 18 20"
+_load_left = "_knife | flip | at 1 20"
+
+[ulric]
+_sheet = "1 | dress blue+pale rust 19 31 | soften 0.8"
+
+[bedesman]
+_sheet = "1 | dress brown+yellow iron 20 33 9 17 | soften 0.6"
+_lamp = "2 | size 7 9"
+_load_front = "_lamp | at 17 25"
+_load_left = "_lamp | at 5 25"
+_under_back = "_lamp | at 2 25"
+
+[sybil]
+_sheet = "1 | dress red+green+brown lead 19 33 | dress red+brown+orange darkhair 6 18 | cloth lead 20 32 hands | soften 0.7"
+_spade = "2 | swap purple+red wood | size 18 18"
+_under_front = "_spade | flip | upend | at 9 8"
+_load_left = "_spade | upend | flip | at 9 8"
+_load_back = "_spade | upend | at 0 8"
+
+[ralph]
+_sheet = "1 | dress red+pale olive 19 32 | dress brown wetwood 4 13 | ink front frost2 9,31 16,31 | ink left frost2 10,31 | ink right frost2 15,31 | soften 0.8"
+_spade = "2 | swap purple+red wood | size 18 18"
+_under_front = "_spade | flip | upend | at 9 8"
+_load_left = "_spade | upend | flip | at 9 8"
+_load_back = "_spade | upend | at 0 8"
+
+[thompson]
+_sheet = "1 | dress pale+grey blue 20 32 | dress yellow+orange brass 20 32 | dress grey+pale greyhair 5 13 | soften 0.8"
+
+[thompson_old]
+_stoop = "1 | dress pale+grey blue 20 32 | dress yellow+orange brass 20 32 | dress grey+pale+brown white 5 13 | soften 0.8"
+_sheet = "_stoop | tall -2 24"
+_stick = "rect 1 17 wood | dots woodlight 0,0 0,1 0,6"
+_load_front = "_stick | at 20 17"
+_load_left = "_stick | at 6 17"
+_load_back = "_stick | at 5 17"
+
+[vincent]
+_sheet = "1 | dress red+orange+pale deer 19 33 | soften 0.8"
+_crate = "2 | swap purple+red+brown+green wood | trim | size 13 13"
+_under_front = "_crate | at 14 13"
+_load_left = "_crate | at 14 17"
+_load_back = "_crate | at 7 17"
+
+[florence]
+_sheet = "1 | dress red+pale+orange slate 19 33 | dress skin lead 22 28 | dress brown+skin deer 6 13 | soften 0.8"
+
+[constance]
+_sheet = "1 | dress purple olive 19 33 | dress pale linen 20 33 | dress grey greyhair 6 19 | soften 0.8"
+_over_front = "rect 2 8 greyhair2 | dots greyhair0 0,1 1,3 0,5 1,7 | at 16 17"
+_over_left = "rect 2 8 greyhair2 | dots greyhair0 0,1 1,3 0,5 1,7 | at 13 18"
+_over_back = "rect 2 10 greyhair2 | dots greyhair0 0,1 1,3 0,5 1,7 | at 12 17"
+
+[giles]
+_sheet = "1 | dress yellow+orange hide 5 33 | dress brown+grey olive 20 32 9 17 | dress brown olive 5 11 | soften 0.8"
+
+[lewis]
+_sheet = "1 | dress red+orange clay 19 32 | dress pale+blue brownstone 19 28 | ink front char1 6,24,2,1 18,24,2,1 | broad 2 | soften 0.8"
+
+[francisca]
+_sheet = "1 | dress green+pale hide 19 33 | tall -1 | soften 0.85"
+
+[prudence]
+_sheet = "1 | dress red+orange+pale ash 19 33 | dress brown tan 6 18 | ink front blue1 6,24,2,1 18,24,2,1 | ink left blue1 9,24,3,1 | ink right blue1 14,24,3,1 | soften 0.85"
+
+[piers]
+_sheet = "1 | dress green+brown bear 19 32 | dress grey white 5 14 | soften 0.7"
+_arm = { rows = "ooooooooo obbbbbbhh ooooooooo", o = "outline", b = "bear3", h = "hide3" }
+_over_front = "_arm | at 8 23"
+
+[kate]
+_sheet = "1 | dress blue+pale olive 19 33 | dress orange+yellow tan 5 19 | ink front soot 14,18 | soften 0.85"
+
+[catherine]
+_sheet = "1 | dress blue+pale tan 19 33 | dress yellow+orange+brown white 5 18 | ink front hide3 6,23,2,2 18,23,2,2 | soften 0.8"
+
+[winifred]
+_sheet = "1 | dress purple tan 5 24 | dress purple+grey tallow 25 33 | soften 0.75"
+
+[ursula]
+_sheet = "1 | dress red+orange tan 5 18 | dress purple+pale earth 19 33 | broad 2 | soften 0.8"
+_net = "2 | swap any cord | trim"
+_load_front = "_net | at 14 17"
+_load_left = "_net | at 11 18"
+_load_back = "_net | at 1 17"
+
+[helen]
+_sheet = "1 | dress blue+pale slate 19 33 | dress orange+yellow thatch 5 27 | soften 0.8"
+_over_front = ["rect 7 9 ash1 | at 10 22", "rect 7 2 ash0 | at 10 30"]
+_over_left = ["rect 4 9 ash1 | at 9 22", "rect 4 2 ash0 | at 9 30"]
+
+[denis]
+_sheet = "1 | dress red+orange earth 19 33 | dress pale linen 19 28 | dress brown thatch 4 12 | soften 0.8"
+_spade = "2 | swap purple+red wood | size 18 18"
+_under_front = "_spade | flip | upend | at 9 8"
+_load_left = "_spade | upend | flip | at 9 8"
+_load_back = "_spade | upend | at 0 8"
+
+[bridget]
+_sheet = "1 | dress purple+yellow+orange brownstone 18 33 | dress skin+yellow+orange+brown wood 5 13 | ink front rust2 8,22,3,3 | ink front olive2 15,26,3,3 | ink left rust2 11,23,3,3 | ink right olive2 13,24,3,3 | ink back olive2 9,24,3,3 | ink back rust2 14,27,3,3 | soften 0.85"
+_stick = "rect 1 17 wood | dots woodlight 0,0 0,1 0,6"
+_load_front = "_stick | at 20 17"
+_load_left = "_stick | at 6 17"
+_load_back = "_stick | at 5 17"
+
+[william]
+_sheet = "1 | dress yellow+orange tan 19 33 | dress grey+pale lead 5 12 | soften 0.8"
+_pack = "2 | swap purple+red+brown hide | trim | size 12 13"
+_pot = "3 | swap any blackiron | trim | size 9 8"
+_under_front = ["_pot | at 17 8", "_pack | at 15 15"]
+_load_left = ["_pack | at 14 16", "_pot | at 16 9"]
+_load_back = ["_pack | at 7 17", "_pot | at 9 10"]
+
+[isabella]
+_sheet = "1 | dress blue tallow 12 19 | dress grey+pale darkhair 5 21 | dress skin+brown+orange+yellow+pale+red rust 20 33 9 17 | dress orange+yellow+pale rust 20 33 | ink front greyhair3 7,14,1,3 18,14,1,3 | ink left greyhair3 12,14,2,2 | ink right greyhair3 13,14,2,2 | soften 0.8"
+
+[elder]
+_sheet = "1 | dress blue tallow 12 19 | dress grey+pale white 5 21 | dress skin+brown+orange+yellow+pale+red ash 20 33 9 17 | dress orange+yellow+pale ash 20 33 | soften 0.7"
+
+[hugh]
+_sheet = "1 | dress yellow+orange darkhair 5 20 | dress green+blue+grey+pale+brown rust 19 33 | cloth rust 20 31 hands | ink front greyhair3 8,14,1,3 17,14,1,3 | ink left greyhair3 12,14,2,2 | ink right greyhair3 13,14,2,2 | soften 0.8"
+
+[clerk]
+_sheet = "1 | dress green ash 5 34 | dress grey+pale+brown darkhair 6 19 0 8 | dress grey+pale+brown darkhair 6 13 | ink front hide3 7,24,1,2 | soften 0.6"
+
+[lawrence]
+_sheet = "1 | dress yellow+orange+green+pale lead 5 33 | soften 0.6"
+
+[watson]
+_sheet = "1 | dress yellow+orange+red lead 19 33 | dress brown lead 20 32 9 17 | soften 0.7"
+_book = "2 | swap any red | trim | size 7 7"
+_load_front = "_book | at 16 21"
+_load_left = "_book | at 9 21"
+_load_back = "_book | at 1 21"
+
+[town_guard]
+_sheet = "1 | dress green lead 5 34 | soften 0.6"
+_spear = ["rect 1 33 wood | at 1 4", "rect 3 4 iron3", "rect 1 5 iron1 | at 2 1"]
+_load_front = "_spear | at 20 1"
+_load_left = "_spear | at 5 1"
+_load_back = "_spear | at 3 1"
+
+[camp_hand]
+_sheet = "1 | dress blue+pale olive 19 33 | dress yellow+orange hide 4 17 | soften 0.8"
+
+[door_reader]
+_sheet = "1 | cloth earth 20 30 hands | soften 0.8"
+
+[night_carter]
+_sheet = "1 | dress pale+grey+brown slate 20 33 9 17 | dress green+grey+pale hide 4 18 | dress pale slate 19 27 | soften 0.8"
+
+[night_clerk]
+_sheet = "1 | dress blue+grey rust 19 33 | dress brown rust 20 32 9 17 | soften 0.8"
+
+[night_setter]
+_sheet = "1 | dress blue+green ash 14 34 | soften 0.7"
+
+[night_walker]
+_sheet = "1 | dress blue+grey+yellow+pale+orange bear 19 33 | dress orange+yellow+red hide 4 17 | soften 0.8"
+
+[player_older]
+_sheet = "1 | soften 0.8"
+
+[jerome]
+_sheet = "1 | dress orange+yellow+pale+grey clay 19 34 | dress brown clay 20 28 9 17 | soften 0.85"
+
+[etheldreda]
+_sheet = "1 | dress green+orange+yellow blue 19 33 | soften 0.8"
+
+[charles]
+_sheet = "1 | dress green+yellow+orange white 18 33 | ink front ash2 9,22 15,24 16,29 10,28 | ink back ash2 9,22 13,25 16,28 | soften 0.7"
+
+[blanche]
+_sheet = "1 | dress purple olive 18 34 | dress yellow+orange brass 4 34 | soften 0.8"
+_load_front = ["line 18 21 22 25 iron3", "line 22 21 18 25 iron2"]
+_load_left = ["line 3 21 7 25 iron3", "line 7 21 3 25 iron2"]
+
+[ivo]
+_sheet = "1 | dress brown+orange+red tan 21 28 | soften 0.85"
+
+[toby]
+_sheet = "1 | dress blue+pale olive 19 29 | dress blue iron 9 15 | dress orange+red ginger 13 19 | soften 0.8"
+
+[maud]
+_sheet = "1 | dress red+orange rust 20 30 | dress orange+yellow+red thatch 9 19 | soften 0.8"
+
+[owen]
+_sheet = "1 | cloth rust 21 28 | ink front ash 5,13 8,12 10,14 4,15 | ink left ash 6,13 9,14 7,15 | ink right ash 9,13 6,14 8,15 | ink back ash 5,13 8,14 10,15 6,17 | soften 0.8"
+
+[reginald]
+_sheet = "1 | dress red+orange hide 9 30 | soften 0.8"
+
+[magdalen]
+_sheet = "1 | dress green+pale slate 20 30 | dress red+orange rust 9 19 | soften 0.8"
+
+[alice_sewing]
+_sheet = "alice._sheet"
+
+[baby]
+_bundle = { rows = ".oooooooo. offfpppllo ofefplpplo ofefpplplo offfppllpo .oooooooo.", o = "outline", f = "hide3", e = "ink", p = "linen3", l = "linen2" }
+lying = "_bundle"
+carried = ["_bundle", "rect 3 1 hide1 | at 5 5"]
+sitting = { rows = "..ooooo.. .opppppo. .opfffpo. .opefepo. .opfffpo. opppppplo oplpppplo opplllppo .ooooooo.", o = "outline", f = "hide3", e = "ink", p = "linen3", l = "linen2" }
+crawling_1 = { rows = ".ooo....... offfoooooo. fefeppppplo offfpplplpo .ooppplpppo ..oho.oohoo", o = "outline", f = "hide3", e = "ink", p = "linen3", l = "linen2", h = "hide3" }
+crawling_2 = { rows = ".ooo....... offfoooooo. fefeppppplo offfpplplpo .ooppplpppo .oho...ooho", o = "outline", f = "hide3", e = "ink", p = "linen3", l = "linen2", h = "hide3" }
+
+[kates_lens]
+_sheet = "kate._sheet"
+_over_front = ["rect 2 2 frost | at 14 17", "ring 4 4 brass1 | at 13 16"]
+_over_left = ["rect 1 2 frost | at 8 17", "ring 3 4 brass1 | at 7 16"]
