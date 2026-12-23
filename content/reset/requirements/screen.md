@@ -235,7 +235,7 @@ Serves: issue 949 (the art stays); #30. Carried by: `ui/book/`. Checked by: a lo
 
 ## Sound
 
-**SC62.** Each sound plays for its own condition, in the way its `plays` says: once, as a bed, as music, as a silence that takes the others away except those it `keeps`, or as a stop that ends the beds in its `ends`. A sound with `same_as` plays the earlier sound's recording by its own condition. At most two beds play at once, the latest stretch's first.
+**SC62.** Each sound plays for its own condition, in the way its `plays` says: once, as a bed, as music, as a silence that takes the others away except those it `keeps`, or as a stop that ends the beds in its `ends`. A sound with `same_as` plays the earlier sound's recording by its own condition. At most two beds play at once, the latest stretch's first. One piece of music plays at a time, the latest stretch's, and one with several takes them in turn, each to its end.
 Serves: `ii-5/screen.jsonl`, `snd_dust_room`, `i-2/screen.jsonl`, `music_b7`, `v-6/screen.jsonl`, `snd_hand`. Carried by: `audio/slots.ts`, `audio/bed.ts`, `audio/piece.ts`, `audio/cues.ts`. Checked by: a list of what would play for each beat, with no sound files needed.
 
 **SC63.** A sound that belongs to a place plays only while that place is on screen.

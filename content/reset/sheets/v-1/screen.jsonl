@@ -5,4 +5,4 @@
 {"id": "snd_drip", "when": "seen:thaw", "sound": "slow drips on hot stone, several at once", "piece": "hot_drips", "asset": "hot_drips", "why": "thaw", "plays": "once"}
 {"id": "snd_cough", "when": "seen:cough_starts & coughing", "sound": "several people coughing in a big room at night, some way off", "piece": ["coughing", "child_cough", "dry_cough"], "asset": ["coughing", "child_cough", "dry_cough"], "why": "cough_starts, and each night until it ends", "plays": "bed", "at": "town"}
 {"id": "snd_wet_ground", "when": "on_push & seen:push_2_3", "sound": "boots on soft wet ground, no wind", "piece": "mud_step", "asset": "mud_step", "why": "push_2_3 to push_2_5, for a player who is out there", "plays": "bed", "at": "house"}
-{"id": "snd_reading", "when": "seen:denis_reads", "sound": "a big room gone quiet, one low voice, a page turning", "piece": "page_turn", "asset": "page_turn", "why": "denis_reads", "plays": "once"}
+{"id": "snd_reading", "when": "seen:denis_reads", "sound": "a big room gone quiet, one low voice, a page turning", "piece": ["page_turn", "quiet_voice"], "asset": ["page_turn", "quiet_voice"], "why": "denis_reads", "plays": "once"}

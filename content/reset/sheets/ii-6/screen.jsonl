@@ -1,5 +1,5 @@
 {"id": "cart_sizes", "when": "seen:Y8", "lines": ["cart_size.1001", "cart_size.1002"], "why": "Cart size, a setting on the line's page (rulings-a1 7)"}
-{"id": "snd_fire", "when": "larder_burned & !seen:larder_after", "sound": "a big fire, close, with people shouting over it", "piece": ["big_fire", "shout"], "asset": "big_fire", "why": "F3", "plays": "bed", "at": "town"}
+{"id": "snd_fire", "when": "larder_burned & !seen:larder_after", "sound": "a big fire, close, with people shouting over it", "piece": ["big_fire", "shout"], "asset": ["big_fire", "shout"], "why": "F3", "plays": "bed", "at": "town"}
 {"id": "snd_ridge", "when": "seen:X1 & !days:X1>=1", "sound": "no wind, and several people's feet on frost", "piece": "crust_steps_many", "why": "X1", "plays": "once"}
 {"id": "snd_cellar", "when": "season=clear & stage:load_house>=3 & swarm_way!=drop", "sound": "no sound at all in the house's cellar", "why": "r4-N46, the swarm in the cellar", "plays": "silence", "at": "lift"}
 {"id": "snd_rut", "when": "seen:rut & season=clear & rut_went!=killed", "sound": "a bull elk roaring, a long way off, at dusk", "piece": ["elk_a", "elk_b"], "asset": ["elk_a", "elk_b"], "why": "The rut", "plays": "bed"}
