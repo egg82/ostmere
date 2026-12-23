@@ -82,9 +82,10 @@ def test_hours_and_carts_are_no_store_and_have_no_rate(made: Catalogue) -> None:
                 assert (s.now.rate, s.now.limit, s.sources, s.fills_at, s.empties_at) == (0, None, (), None, None)
 
 
-def test_a_word_lasts_as_long_as_a_rate_that_goes_on_past_its_stretch(made: Catalogue) -> None:
-    """524: i-0 line 49 is carried until its own `until`, and its word with it."""
-    past = facts_of(made, {(Fact.OPENED, "i-0"): True, (Fact.STATE, "cart_news"): True, (Fact.SEEN, "t_hungry"): True})
-    word = {s.id: s for s in made.screens}
-    assert past.holds(made.effects[EffectId("i-0/need_eating")].when) and past.holds(word["cause:action_eating"].when)
-    assert not past.holds(word["cause:action_fire"].when)
+def test_a_word_still_names_a_rate_that_goes_on_past_its_stretch(made: Catalogue) -> None:
+    """524: i-0 line 49 is carried until its own `until`, and its word isn't."""
+    d = desk(late_save(Ids.of(made)), made, Seam())
+    d.work.facts = facts_of(made, {(Fact.OPENED, "i-0"): True, (Fact.STATE, "cart_news"): True, (Fact.SEEN, "t_hungry"): True})
+    assert d.facts.holds(made.effects[EffectId("i-0/need_eating")].when) and d.cause("action_eating")
+    d.work.facts = facts_of(made, {})
+    assert not d.cause("action_eating")

@@ -164,7 +164,7 @@ def _cause(d: Desk, source: str) -> str:
     named = effect.shown_as if effect else None
     match named:
         case Cause(word):
-            return word if any(d.facts.holds(when) for when, _ in d.words.causes.get(word, ())) else ""
+            return word if d.cause(word) else ""
         case PersonTarget(person):
             return person if person in in_town(d.at.town) or not unmet(d.at.town, person) else ""
         case CardTarget(card=card):

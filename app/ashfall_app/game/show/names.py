@@ -66,8 +66,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
 
 
 def _said(d: Desk, cause: str) -> str:
-    """The last of the cause's words that holds."""
-    text = next((text for when, text in reversed(d.words.causes[cause]) if d.facts.holds(when)), "")
+    text = d.cause(cause)
     for person in d.words.people:
         if f"{{{person}}}" in text:
             text = text.replace(f"{{{person}}}", called(d, person, d.facts))

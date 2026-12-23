@@ -76,7 +76,7 @@ class Source:
     over: dict[str, Condition] = field(default_factory=dict[str, Condition])
     """That a stretch with a carried.jsonl hasn't ended: nothing of it takes part after that."""
     outlives: dict[tuple[str, str], Condition] = field(default_factory=dict[tuple[str, str], Condition])
-    """What stands in place of that for a card or rate that goes on, and for the word that such a rate is shown as."""
+    """What stands in place of that for a card or rate that goes on."""
     kinds: dict[str, str] = field(default_factory=dict[str, str])
     """Each state's kind."""
 
@@ -95,7 +95,6 @@ class Source:
             self.over[at] = Not(self.stretches[at].ends)
             if "until" in r:
                 self.outlives[at, r["id"]] = Not(self.when(r["until"]))
-        self._words_outlive()
         self.kinds = {r["id"]: r["kind"] for _, r in self.rows["states"]}
         for at, r in self.rows["states"]:
             if r.get("hushes"):
@@ -104,14 +103,6 @@ class Source:
                 for older in self.stretches.values():
                     if older.order < self.stretches[at].order:
                         self.hushed.setdefault(older.id, []).append(quiet)
-
-    def _words_outlive(self) -> None:
-        """A word goes on while any rate shown as it does."""
-        lasting: dict[tuple[str, str], list[Condition]] = {}
-        for at, r in self.rows.get("rates", ()):
-            if (at, r["id"]) in self.outlives and "word" in r.get("shown_as", {}):
-                lasting.setdefault((at, f"cause:{r['shown_as']['word']}"), []).append(self.outlives[at, r["id"]])
-        self.outlives |= {word: untils[0] if len(untils) == 1 else Join(False, tuple(untils)) for word, untils in lasting.items()}
 
     def _close(self, entry: Json) -> Close:
         return Close(self.when(entry["when"]), tuple(OfferId(i) for i in entry.get("offers", ())),
@@ -143,7 +134,7 @@ class Source:
         return name
 
     def opened(self, at: str, when: Condition, *more: Condition, name: str = "") -> Condition:
-        """With the stretch having opened joined: nothing of a stretch takes part before it (EN1). `name` is a card's, a rate's or a word's."""
+        """With the stretch having opened joined: nothing of a stretch takes part before it (EN1). `name` is a card's or a rate's."""
         over = self.outlives.get((at, name), self.over.get(at))
         return both(Atom(Fact.OPENED, self.stretches[at].id), when, *more, *(() if over is None else (over,)))
 
