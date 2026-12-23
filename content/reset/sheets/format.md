@@ -439,7 +439,8 @@ The first two days are the stretch `i-0`. The files and fields below, `second_da
 - `"passes": true` on a card: nobody does it, and its `work_hh`, which is over 0, goes by itself. It has no `who`, `crew`, `hours_out`, `at_share`, `kind`, `lands` or `at_once`, and takes no `own_days`. It may have no label.
 - `"skill": null` on a standing card: it trains nothing.
 - An offer may leave out `told` and `holds`.
-- `"per": "hand_hour"` in a rate's `acts`: once for each hand-hour put into the one card that `for` names. It is only for `add` on a `store`.
+- `queues` on an answer is a list of cards that go to the front of the player's queue as it is given, in that order.
+- `"per": "hand_hour"` in a rate's `acts`: once for each hand-hour put into the one card that `for` names, a standing card too. It is only for `add` on a `store`, and no skill, level or rate on the card's work makes it more. What goes into `camp` always comes this way, and never from a card's `makes`.
 - A crew with no word of its own has no row.
 
 ## What a story read can't judge
