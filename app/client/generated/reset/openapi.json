@@ -3432,6 +3432,11 @@
             },
             "title": "Ash",
             "type": "array"
+          },
+          "ash_amount": {
+            "description": "How many times what falls in the opening. 0 where there is none.",
+            "title": "Ash Amount",
+            "type": "integer"
           }
         },
         "required": [
@@ -3443,7 +3448,8 @@
           "pieces",
           "figures",
           "focus",
-          "ash"
+          "ash",
+          "ash_amount"
         ],
         "title": "Picture",
         "type": "object"

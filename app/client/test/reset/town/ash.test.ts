@@ -26,5 +26,11 @@ const same = boxes()[0];
 pictured.draw({ ...seen, ash: [{ x0: 0, y0: 0, x1: 226, y1: 60 }, { x0: 226, y0: 236, x1: 480, y1: 288 }] }, null);
 assert.equal(boxes()[0], same, "drawn again, it goes on falling from where it was");
 
-pictured.draw({ ...seen, ash: [] }, null);
+pictured.draw({ ...seen, ash_amount: 3 }, null);
+const thick = boxes()[0]!.querySelector(".ash-falling")!.style;
+const [sheets, places] = [thick["backgroundImage"]!.split(", "), thick["backgroundPosition"]!.split(", ")];
+assert.deepEqual([sheets.length, new Set(sheets).size], [3, 1], "three times the ash is the drawing three times");
+assert.equal(new Set(places).size, 3, "and no speck of one lies on the same speck of another");
+
+pictured.draw({ ...seen, ash: [], ash_amount: 0 }, null);
 assert.equal(boxes().length, 0);

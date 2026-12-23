@@ -43,7 +43,7 @@ class StateDef:
     """On a measured flag: the amount that sets it (economy/limits/levels.py)."""
     mark_of: PersonId | None = None
     """Whose lasting mark this flag is (EN107)."""
-    ash: Mapping[str, Fraction] = field(default_factory=dict[str, Fraction])
+    ash: Mapping[str, int] = field(default_factory=dict[str, int])
     """On the season: by its values, how many times what falls in the opening is in the air."""
 
 

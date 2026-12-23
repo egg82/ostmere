@@ -880,7 +880,8 @@
      "x1": 960,
      "y1": 832
     }
-   ]
+   ],
+   "ash_amount": 1
   },
   "people": [
    {
@@ -1069,7 +1070,8 @@
        "x1": 960,
        "y1": 832
       }
-     ]
+     ],
+     "ash_amount": 1
     },
     "reached": null,
     "counts": [],
@@ -1200,7 +1202,8 @@
        "x1": 960,
        "y1": 832
       }
-     ]
+     ],
+     "ash_amount": 1
     },
     "reached": null,
     "counts": [],

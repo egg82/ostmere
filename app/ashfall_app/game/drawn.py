@@ -94,6 +94,8 @@ class Picture:
     """Where something is happening. None: nowhere in particular (SC61)."""
     ash: tuple[BoxView, ...] = ()
     """The parts with ash in the air. Empty: none."""
+    ash_amount: int = 0
+    """How many times what falls in the opening. 0 where there is none."""
 
 
 @dataclass(frozen=True)
