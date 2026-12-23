@@ -14,6 +14,8 @@ class Measures(Enum):
     NEED = "need"
     RUNNING = "running"
     """1 while the card has hands on it, somebody out or a stage that passes by itself, else 0."""
+    RULES = "rules"
+    """How many rules the player has made for a crew."""
 
 
 @dataclass(frozen=True)
@@ -22,7 +24,7 @@ class Level:
 
     measures: Measures
     of: str
-    """The store, skill, need or card."""
+    """The store, skill, need, card or crew."""
     at_most: bool
     """It is set at `level` and under, and ends above `ends`. Else it is set at `level` and over, and ends below `ends`."""
     level: Fraction

@@ -101,7 +101,7 @@ def _nears(town: Town, table: Table, level: Level) -> bool:
             skill = SkillId(level.of)
             within = level.measures is Measures.PRACTICE or level.level <= reach(town.economy.skills.get(skill, NEW), town.plan.catalogue.effects).top
             return not level.at_most and within and rising(town, table.each)[1].get(skill, NONE) > 0
-        case Measures.RUNNING:
+        case Measures.RUNNING | Measures.RULES:
             return False
 
 

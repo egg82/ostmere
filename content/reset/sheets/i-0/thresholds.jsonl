@@ -111,3 +111,4 @@
 {"state": "camp_level_8", "measures": "store", "of": "camp", "set": "at_least", "level": 150000, "ends": null, "source": "days/week_one/day_two.toml camp_levels"}
 {"state": "smoke_catch_running", "measures": "running", "of": "smoke_catch", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/build.py layer meat_on_rack"}
 {"state": "smoke_roots_running", "measures": "running", "of": "smoke_roots", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/build.py layer meat_on_rack"}
+{"state": "n1_ruled", "measures": "rules", "of": "n1", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml triggers t_her_rule"}

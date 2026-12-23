@@ -1,4 +1,4 @@
-"""States that an amount sets: a store, a skill's level, or a card that runs. What is read, how it stands against the state's two
+"""States that an amount sets: a store, a skill's level, a card that runs, or the rules of a crew. What is read, how it stands against the state's two
 levels, and the marks the loop stops at."""
 import math
 from collections.abc import Callable, Mapping
@@ -6,7 +6,7 @@ from fractions import Fraction
 from functools import cache
 
 from ...design.catalogue import Catalogue
-from ...design.ids import StateId
+from ...design.ids import CrewId, StateId
 from ...design.parts.levels import Level, Measures
 from ...engine.core.ids import CardId, SkillId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
@@ -35,9 +35,14 @@ def _running(town: Town, table: Table, of: str) -> int:
     return int(table.hands.get(CardId(of), NONE) > 0 or state is not None and (state.trip is not None or state.ends is not None))
 
 
+def _rules(town: Town, _: Table, of: str) -> int:
+    day = town.economy.days.get(CrewId(of))
+    return len(day.made) if day else 0
+
+
 READINGS: Mapping[Measures, tuple[Reading, int]] = {
     Measures.STORE: (_store, QUANTITY_SCALE), Measures.SKILL: (_skill, 1), Measures.PRACTICE: (_practice, HOUR),
-    Measures.RUNNING: (_running, 1), Measures.NEED: (_store, QUANTITY_SCALE)}
+    Measures.RUNNING: (_running, 1), Measures.NEED: (_store, QUANTITY_SCALE), Measures.RULES: (_rules, 1)}
 """What each is read as, and how many of that make one of the sheets'."""
 
 
@@ -96,7 +101,7 @@ def to_come(town: Town, table: Table) -> dict[StateId, tuple[int, bool]]:
 
 
 def turns(catalogue: Catalogue) -> list[tuple[StoreId, int]]:
-    """Every mark of a store. A skill's level and a card's hands change only at an event the loop has already."""
+    """Every mark of a store. A skill's level, a card's hands and a crew's rules change only at an event the loop has already."""
     return [(StoreId(level.of), mark) for level in catalogue.levels.values() if level.measures in (Measures.STORE, Measures.NEED) for mark in _marks(level)]
 
 

@@ -22,7 +22,7 @@ HEAD = ("second_day", "light")
 LIGHTS = ("dark", "night", "morning", "day", "dusk")
 PARTS = ("book", "mix", "ring", "ledger", "craft")
 """The parts of the page that open bit by bit, each with a `screen` record."""
-MEASURES = {"store": "store", "skill": "skill", "practice": "skill", "need": None, "running": "card"}
+MEASURES = {"store": "store", "skill": "skill", "practice": "skill", "need": None, "running": "card", "rules": "crew"}
 """What a level can be of, and the kind of name that is."""
 TONES = ("cold", "hungry", "tired")
 KEEPS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
@@ -39,7 +39,7 @@ def problems(sheets: list[Sheet], ui: list[Record], targets: list[Record], root:
     names = Names()
     for sheet in sheets:
         names.add(sheet)
-    ids: Ids = {"state": names.by["state"], "card": names.by["stage"], "rate": {r["id"] for s in sheets for r in s["rates"]},
+    ids: Ids = {"state": names.by["state"], "crew": {r["crew"] for s in sheets for r in s["crews"]}, "card": names.by["stage"], "rate": {r["id"] for s in sheets for r in s["rates"]},
                 "scene": {r["id"] for s in sheets if s.id == OPENING for r in s["scene"]},
                 "skill": {w["id"] for w in ui if w["kind"] == "skill"},
                 "store": {w["id"] for w in ui if w["kind"] == "item"} | {i for t in targets if t["kind"] == "store" for i in t["ids"]}}

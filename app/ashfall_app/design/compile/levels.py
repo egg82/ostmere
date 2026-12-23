@@ -14,6 +14,7 @@ SETS = {"at_most": True, "at_least": False}
 def levels_of(src: Source) -> Mapping[str, Level]:
     """By the state's id."""
     states, cards = {r["id"]: r for _, r in src.rows["states"]}, {r["id"] for _, r in src.rows["play"]}
+    crews = {r["crew"] for _, r in src.rows["crews"]}
     out: dict[str, Level] = {}
 
     def level(_: str, r: Json) -> Level:
@@ -24,6 +25,8 @@ def levels_of(src: Source) -> Mapping[str, Level]:
             raise ValueError("a second level for this state")
         if measures is Measures.RUNNING and of not in cards:
             raise ValueError(f"no card {of!r}")
+        if measures is Measures.RULES and of not in crews:
+            raise ValueError(f"no crew {of!r}")
         if measures in KINDS:
             src.targets.target(KINDS[measures], of)
         at_most, sets, ends = SETS[r["set"]], exact(r["level"]), None if r["ends"] is None else exact(r["ends"])
