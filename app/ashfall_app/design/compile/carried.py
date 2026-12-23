@@ -1,4 +1,4 @@
-"""carried.jsonl: what a stretch leaves in the save as it ends. Every id must be one the sheets have, but `leaves`."""
+"""carried.jsonl: what a stretch leaves in the save as it ends. Every id must be one the sheets have."""
 from collections.abc import Collection, Mapping
 
 from ...engine.core.ids import StoreId
@@ -23,7 +23,8 @@ def unknown(row: Carry, ids: Mapping[str, Collection[str]]) -> tuple[str, ...]:
         Keeps.BUILD: [(row.id, ("card",)), *((s, ("store",)) for s in row.back)],
         Keeps.OUTLIVES: [(row.id, ("card", "rate")), *(((row.to, ("card",)),) if row.to else ())],
     }
-    return tuple(name for name, kinds in asked[row.keeps] if all(name not in ids[kind] for kind in kinds))
+    left = [(row.leaves, ("state",))] if row.leaves else []
+    return tuple(name for name, kinds in (*asked[row.keeps], *left) if all(name not in ids[kind] for kind in kinds))
 
 
 def carries(src: Source, ids: Mapping[str, Collection[str]]) -> tuple[Carry, ...]:

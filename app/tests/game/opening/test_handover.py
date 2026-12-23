@@ -13,21 +13,20 @@ from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.compile.carried import carries
 from ashfall_app.design.compile.checks_names import names
 from ashfall_app.design.compile.source import Source, read
-from ashfall_app.design.conditions import ALWAYS, Not
+from ashfall_app.design.conditions import ALWAYS, Fact, Not
 from ashfall_app.design.effects import SkillTarget
 from ashfall_app.design.effect_sheets import known
 from ashfall_app.design.evaluate import first
 from ashfall_app.design.ids import PLAYER, BeatId, CrewId, EffectId, PersonId, StateId, StretchId
-from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.design.targets import Targets
 from ashfall_app.economy.hands.mixes import shares_of
 from ashfall_app.economy.hands.people import in_town
 from ashfall_app.economy.skills.tops import NEW, reach, speed
-from ashfall_app.economy.state import CardShare, CardState, Day, Learned, Mix, MixRule, Otherwise, StoreLevel
+from ashfall_app.economy.state import CardShare, CardState, Day, Learned, Mix, MixRule, Otherwise, QueuedTap, StoreLevel, TapRule
 from ashfall_app.economy.stores import amount_in, cap, put
 from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
-from ashfall_app.game.api import advance, new_save
+from ashfall_app.game.api import advance, new_save, visit
 from ashfall_app.game.calendar import DAY
 from ashfall_app.game.joint import facts_of, settled
 from ashfall_app.game.known import Seam
@@ -53,21 +52,24 @@ BUILT = ("build_shelter", "build_woodstack", "build_lean_to", "build_larder", "b
 
 @cache
 def made() -> Catalogue:
-    """The opening as far as its sheets go, with the two flags of the fifth sha, and cook_pot without the later cards that
+    """The opening as far as its sheets go, and cook_pot without the later cards that
     take its share."""
     found = {path: text for path, text in with_the_opening().items() if "/" not in path or path.split("/")[0] in ("i-0", "i-1")}
     play = [json.loads(line) for line in found["i-1/play.jsonl"].splitlines()]
     pot = {"retired_by", "share_to"}
     found["i-1/play.jsonl"] = "\n".join(json.dumps({k: v for k, v in r.items() if r["id"] != "cook_pot" or k not in pot}) for r in play)
     got, _ = compile_found(found)
-    flags = {StateId(s): StateDef(StateId(s), StateKind.FLAG, (), None, None) for s in ("old_bed", "old_screen")}
     top = got.effects[EffectId("i-0/scavenging_top_2")]
     tops = {EffectId(f"later/{s}"): replace(top, id=EffectId(f"later/{s}"), of=s, reaches=(SkillTarget(s),), when=NEVER) for s in SKILLS}
-    return replace(got, effects={**got.effects, **tops}, states={**got.states, **flags})
+    return replace(got, effects={**got.effects, **tops})
 
 
 def main_card(name: str) -> CardId:
     return CardId(MAINS.get(name, name))
+
+
+def at_most(store: str, level: int, until: int) -> StoreLevel:
+    return StoreLevel(StoreId(store), False, level * QUANTITY_SCALE, until * QUANTITY_SCALE)
 
 
 def there(save: Save, store: str) -> Fraction:
@@ -90,11 +92,14 @@ def before(play: str, **more: Any) -> Save:
     for order in end["orders"]:
         then: Any = order["then"]
         name: str = then if isinstance(then, str) else then["mix"]
-        mixes.setdefault(MixId(name), Mix(MixId(name), "", (CardShare(main_card(name), 10_000),)))
-        when = Otherwise() if order["when"] == "AfterTime" else StoreLevel(
-            StoreId(order["subject"]["store"]), False, order["value"] * QUANTITY_SCALE, order["release"] * QUANTITY_SCALE)
+        when = Otherwise() if order["when"] == "AfterTime" else at_most(order["subject"]["store"], order["value"], order["release"])
         who = CREW if name.startswith("n1_") else PLAYER
-        days[who] = replace(days[who], rules=(*days[who].rules, MixRule(when, MixId(name))))
+        if isinstance(then, str) and isinstance(when, StoreLevel):
+            rule = TapRule(when, main_card(name))
+        else:
+            mixes.setdefault(MixId(name), Mix(MixId(name), "", (CardShare(main_card(name), 10_000),)))
+            rule = MixRule(when, MixId(name))
+        days[who] = replace(days[who], rules=(*days[who].rules, rule))
     reply = next(h.partition("o_cart_")[2] for h in end["has"] if h.startswith("answer:o_cart_"))
     answered = {ASKED: Answered(AnswerId(reply), Reply.YES, Since(save.calendar.days, 1))}
     economy = replace(save.economy, stores=stores, cards=cards, skills=skills, mixes=tuple(mixes.values()), days=days)
@@ -245,22 +250,67 @@ def as_the_sheets_say(play: str) -> None:
     assert now.skills and {speed(had, made().effects) for had in now.skills.values()} == {1}
 
 
+GOES_ON = {"forage": "dig_roots", "n1_cut": "cut_wood", "n1_forage": "dig_roots", "n1_scavenge": "scavenge"}
+"""The cards that the plays' standing orders name and that go on."""
+
+
+def orders(play: str, hers: bool) -> list[dict[str, Any]]:
+    """Those of the play that go on, in order."""
+    return [o for o in plays.end(play)["orders"] if isinstance(o["then"], str) and o["then"] in GOES_ON and o["then"].startswith("n1_") is hers]
+
+
+def runs_all(save: Save, who: PersonId) -> list[str]:
+    """The one card of each rule's mix."""
+    out = list[str]()
+    for rule in save.economy.days[who].rules:
+        assert isinstance(rule, MixRule)
+        ((card, share),) = shares(save, rule.mix).items()
+        assert share == 10_000
+        out.append(card)
+    return out
+
+
 def rules(play: str) -> None:
-    """A rule goes on for a card that does, and Lucy's are on her row."""
+    """The mix that was chosen stays chosen, and a crew of one's is its person's."""
     was, now = pair(play)
-    ends = {"lay_to_dry", "Rest", "n1_walk_ridge"}
     assert set(now.economy.days) == {PLAYER, LUCY}
     for who, under in ((PLAYER, PLAYER), (LUCY, CREW)):
-        had = [r.mix for r in was.economy.days[under].rules]
-        assert [r.mix for r in now.economy.days[who].rules] == [m for m in had if m not in ends]
         assert now.economy.days[who].active == was.economy.days[under].active
 
 
 def hers(play: str) -> None:
+    wants = [GOES_ON[o["then"]] for o in orders(play, True)]
+    assert len(wants) == 2 and runs_all(pair(play)[1], LUCY) == wants
+
+
+def on_a_card(play: str) -> None:
+    """Record 39 with rulings 452 and 462."""
     was, now = pair(play)
-    names = {"n1_cut": "cut_wood", "n1_forage": "dig_roots", "n1_scavenge": "scavenge"}
-    had = [names[r.mix] for r in was.economy.days[CREW].rules if r.mix in names]
-    assert len(had) == 2 and [shares(now, r.mix) for r in now.economy.days[LUCY].rules] == [{card: 10_000} for card in had]
+    assert any(isinstance(r, TapRule) for r in was.economy.days[PLAYER].rules) and any(isinstance(r, TapRule) for r in was.economy.days[CREW].rules)
+    for who, of_hers in ((PLAYER, False), (LUCY, True)):
+        wants = [Otherwise() if o["when"] == "AfterTime" else at_most(o["subject"]["store"], o["value"], o["release"]) for o in orders(play, of_hers)]
+        assert wants and [r.when for r in now.economy.days[who].rules] == wants
+        assert runs_all(now, who) == [GOES_ON[o["then"]] for o in orders(play, of_hers)]
+
+
+def flag(save: Save, name: str) -> object:
+    return facts_of(save, made(), Seam()).value((Fact.STATE, name))
+
+
+def taken_apart(play: str) -> None:
+    was, now = pair(play)
+    done = plays.end(play)["done"]
+    for name, card in (("old_bed", "raised_bed"), ("old_screen", "screen_fire")):
+        assert (flag(was, name), flag(now, name)) == (False, card in done), name
+        assert CardId(card) not in now.economy.cards
+    moved(("damp_wood", "damp_wood"), ("stones", "stones"))(play)
+
+
+def ended(play: str) -> None:
+    held = plays.end(play)["stores"]
+    assert {"wattle", "nails", "camp"} <= {s for s, (n, _) in held.items() if Fraction(n)}
+    never_touched("wattle", "nails", "flint", "wire", "tinder_fungus", "camp")(play)
+    absent("wattle", "nails", "flint", "wire", "tinder_fungus", "camp")(play)
 
 
 CHECKS: dict[str, Callable[[str], None]] = {
@@ -283,6 +333,8 @@ CHECKS: dict[str, Callable[[str], None]] = {
     "cook_roots, n1_eating": is_same_share(("cook_roots",), "cook_roots"),
     "smoke_catch, smoke_roots": absent("smoke_catch", "smoke_roots", "smoked"), "Lucy's n1_ cards": hers,
     "rest, weave_wattle, every one-off": absent("rest", "weave_wattle", "stand_up", "ring_it", "wattle", "nails", "flint", "wire", "camp"),
+    "raised_bed, screen_fire": taken_apart, "wattle, nails, flint, wire, tinder_fungus, the camp's level": ended,
+    "a rule on a card": on_a_card,
 }
 
 
@@ -292,7 +344,7 @@ def _is(got: object, wants: object) -> None:
 
 def test_every_record_has_its_check() -> None:
     names = [json.loads(line)["name"] for line in (SHEETS / "i-1" / "handover.jsonl").read_text().splitlines()]
-    assert len(names) == 36 and names == list(CHECKS)
+    assert len(names) == 40 and names == list(CHECKS)
 
 
 @pytest.mark.parametrize("play", PLAYS)
@@ -304,8 +356,7 @@ def test_record(play: str, name: str) -> None:
 @pytest.mark.parametrize("play", PLAYS)
 def test_what_the_two_builds_took_is_told_and_nothing_else_is_kept(play: str) -> None:
     was, now = pair(play)
-    begun = {f for f, c in (("old_bed", "raised_bed"), ("old_screen", "screen_fire")) if c in plays.end(play)["done"]}
-    assert set(now.story.states) - {"cart_news"} == begun
+    assert set(now.story.states) == {"cart_news"}
     assert set(now.economy.stores) == {"heap", "damp_wood", "dry_wood", "stones", "roots", "smoked_strips", "meat"}
     assert set(now.economy.cards) <= {CardId(c) for c in BUILT}
     assert decode(encode(now)) == now
@@ -380,3 +431,57 @@ def test_the_compiler_refuses_a_row_that_names_nothing() -> None:
     src = Source(read(found) | {"states": []}, Targets((), known({})))
     assert carries(src, {"state": (), "store": (), "card": (), "rate": ()}) == ()
     assert src.problems == ["i-0/nobody: carries what isn't there: 'nobody'"]
+
+
+@pytest.mark.parametrize(("begun", "line"), [
+    (("raised_bed", "screen_fire"), "screen_apart"), (("raised_bed",), "screen_apart.bed"), (("screen_fire",), "screen_apart.screen"), ((), None)])
+def test_what_was_taken_apart_is_told_in_the_words_for_it(begun: tuple[str, ...], line: str | None) -> None:
+    """A stage of the one and a pile of the other are enough. The line is said by the first visit, and by no later one."""
+    was = before("base")
+    some = {"raised_bed": CardState(stage=1), "screen_fire": CardState(pile={StoreId("stones"): 1})}
+    cards = {c: s for c, s in was.economy.cards.items() if c not in some} | {CardId(c): some[c] for c in begun}
+    now = over(replace(was, economy=replace(was.economy, cards=cards)))
+    assert decode(encode(now)) == now
+    for _ in range(2):
+        now = visit(now, made(), now.calendar.last_seen + 60, True).save
+        assert [n.said.line for n in now.page.notes if n.said.line.startswith("screen_apart")] == ([line] if line else [])
+
+
+def with_rules(*rules: MixRule | TapRule, on: tuple[int, ...] = (), mixes: tuple[Mix, ...] = ()) -> Save:
+    was = before("base")
+    day = Day(None, rules, on, CardId("rest"))
+    orders = replace(was.economy.orders, queue=(QueuedTap(CardId("rest"), 3),))
+    return replace(was, economy=replace(was.economy, mixes=mixes, days={PLAYER: day}, orders=orders))
+
+
+def test_the_tap_and_the_queue_under_way_end_and_a_rule_that_goes_on_stays_on() -> None:
+    taps = [TapRule(at_most("roots", 5, 9), CardId(c)) for c in ("lay_to_dry", "forage", "rest", "woodcutting")]
+    now = over(with_rules(*taps, on=(0, 1, 3))).economy
+    assert now.orders.queue == () and now.days[PLAYER].tap is None
+    assert runs_all(over(with_rules(*taps)), PLAYER) == ["dig_roots", "cut_wood"] and now.days[PLAYER].on == (0, 1)
+    assert over(with_rules(*taps, on=(0, 3))).economy.days[PLAYER].on == (1,)
+
+
+def test_a_rule_that_tapped_takes_a_mix_that_is_the_card_alone_or_gets_one() -> None:
+    """Two taps that become one card share it. A mix with less than all of the card isn't it, and an id that is taken is left alone."""
+    def mix(name: str, share: int) -> Mix:
+        return Mix(MixId(name), "Mine", (CardShare(CardId("forage"), share),))
+    tap = TapRule(at_most("roots", 5, 9), CardId("forage"))
+    had = over(with_rules(tap, mixes=(mix("some", 9_000), mix("all", 10_000)))).economy
+    assert had.days[PLAYER].rules == (MixRule(tap.when, MixId("all")),) and len(had.mixes) == 2
+    wood = [TapRule(at_most("damp_wood", 5, 9), CardId(c)) for c in ("woodcutting", "gather_wood")]
+    got = over(with_rules(*wood, tap, mixes=(mix("dig_roots.1", 9_000),))).economy
+    assert [r.mix for r in got.days[PLAYER].rules if isinstance(r, MixRule)] == ["cut_wood.1", "cut_wood.1", "dig_roots.2"]
+    assert [(m.id, m.name, m.parts) for m in got.mixes] == [
+        ("dig_roots.1", "Mine", (CardShare(CardId("dig_roots"), 9_000),)), ("cut_wood.1", "", (CardShare(CardId("cut_wood"), 10_000),)),
+        ("dig_roots.2", "", (CardShare(CardId("dig_roots"), 10_000),))]
+
+
+def test_a_rule_reads_its_store_by_the_new_name_and_goes_with_a_store_that_ends() -> None:
+    """A store that is gone would read as empty, and hold the rule on for good."""
+    all_of = Mix(MixId("all"), "Mine", (CardShare(CardId("forage"), 10_000),))
+    stores = ("catch", "energy", "smoked", "roots")
+    for taps in (False, True):
+        rules = (TapRule(when, CardId("forage")) if taps else MixRule(when, all_of.id) for when in (at_most(s, 5, 9) for s in stores))
+        now = over(with_rules(*rules, mixes=(all_of,))).economy
+        assert [r.when for r in now.days[PLAYER].rules] == [at_most(s, 5, 9) for s in ("meat", "smoked_strips", "roots")]

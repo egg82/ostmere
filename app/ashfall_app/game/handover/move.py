@@ -7,12 +7,12 @@ from dataclasses import replace
 
 from ...design.parts.carried import Carry, Keeps
 from ...design.catalogue import Catalogue
-from ...design.conditions import Value
 from ...design.ids import CrewId, PersonId, StateId
 from ...economy.cards import state_of
+from ...economy.hands.first_shares import ALL, fresh
 from ...economy.skills.tops import lift_of, reach
 from ...economy.stages import price
-from ...economy.state import CardShare, CardState, Day, Economy, Learned, Mix, MixRule, MixShare, Part
+from ...economy.state import CardShare, CardState, Day, Economy, Learned, Mix, MixRule, MixShare, Part, Rule, StoreLevel, TapRule
 from ...economy.steps import begin
 from ...economy.stores import Town, amount_in, cap, put
 from ...engine.core.ids import CardId, MixId, SkillId, StoreId
@@ -33,10 +33,11 @@ def hand_over(save: Save, catalogue: Catalogue, town_of: Callable[[Save], Town])
     rows, was = catalogue.carried, town_of(save)
     calendar, start = _counted_afresh(save.calendar)
     back = {row: _went_in(was, row) for row in rows if row.keeps is Keeps.BUILD}
-    left: dict[StateId, Value] = {row.leaves: True for row, stores in back.items() if stores and row.leaves and row.leaves in catalogue.states}
+    left = {str(row.leaves): 1 for row, stores in back.items() if stores and row.leaves}
     kept = {StateId(row.id) for row in rows if row.keeps is Keeps.STATE}
-    states = {s: v for s, v in save.story.states.items() if s in kept} | left
-    save = replace(save, calendar=calendar, economy=_economy(save, catalogue), story=_story(replace(save.story, states=states), start))
+    states = {s: v for s, v in save.story.states.items() if s in kept}
+    economy = _economy(save, catalogue)
+    save = replace(save, calendar=calendar, economy=replace(economy, tallies={**economy.tallies, **left}), story=_story(replace(save.story, states=states), start))
     for stores in back.values():
         for store, n in stores.items():
             there = amount_in(save.economy, store)
@@ -52,13 +53,12 @@ def _counted_afresh(calendar: Calendar) -> tuple[Calendar, Since]:
 
 
 def _story(story: Story, start: Since) -> Story:
-    """Whatever happened before happened as the count starts."""
+    """Whatever happened before happened as the count starts. A line that was said keeps its day (story/results.py)."""
     return replace(
         story, seen=dict.fromkeys(story.seen, start), since=dict.fromkeys((*story.since, HANDED), start),
         asked={q: replace(a, first=start, seen=a.seen and start) for q, a in story.asked.items()},
         answered={q: replace(a, at=start) for q, a in story.answered.items()},
         season=replace(story.season, turned=start, looked_in=0),
-        journal=tuple(replace(said, dawn=0) for said in story.journal),
     )
 
 
@@ -91,24 +91,40 @@ def _alone(catalogue: Catalogue) -> Mapping[PersonId | CrewId, PersonId]:
 
 def _hands(old: Economy, rows: tuple[Carry, ...],
            alone: Mapping[PersonId | CrewId, PersonId]) -> tuple[tuple[Mix, ...], Mapping[PersonId | CrewId, Day]]:
-    """Shares under their new names, and idle where a card has none. A rule goes with the last of its mix's cards (ruling 452).
-    The day of a crew of one that ends is its person's, before one of their own."""
+    """Shares under their new names, and idle where a card has none. The day of a crew of one that ends is its person's, before one of
+    their own. Whatever else a Day or Orders holds of the opening is cleared, as both are made afresh."""
     to = {CardId(row.id): CardId(new) for row in rows if row.keeps is Keeps.SHARE and (new := row.to)}
-    mixes = tuple(replace(mix, parts=_parts(mix.parts, to)) for mix in old.mixes)
-    empty = {mix.id for mix in mixes if not _works(mixes, mix.id, ())}
-    days = dict[PersonId | CrewId, Day]()
-    for who, day in old.days.items():
-        if who in days:
-            continue
-        kept = [n for n, rule in enumerate(day.rules) if _goes_on(rule, empty)]
-        days[alone.get(who, who)] = Day(day.active, tuple(day.rules[n] for n in kept), tuple(new for new, n in enumerate(kept) if n in day.on))
-    return mixes, days
+    stores = {StoreId(row.id): StoreId(row.to or row.id) for row in rows if row.keeps in (Keeps.STORE, Keeps.COUNT)}
+    mixes = {mix.id: replace(mix, parts=_parts(mix.parts, to)) for mix in old.mixes}
+    works = {mix for mix in mixes if _works(tuple(mixes.values()), mix, ())}
+    days = {who: day for who, day in old.days.items() if who not in alone} | {alone[who]: day for who, day in old.days.items() if who in alone}
+    out = dict[PersonId | CrewId, Day]()
+    for who, day in days.items():
+        kept = [(n, new) for n, rule in enumerate(day.rules) if (new := _goes_on(rule, to, stores, works, mixes))]
+        out[who] = Day(day.active, tuple(new for _, new in kept), tuple(at for at, (n, _) in enumerate(kept) if n in day.on))
+    return tuple(mixes.values()), out
 
 
-def _goes_on(rule: MixRule, empty: Collection[MixId]) -> bool:
-    """The one place that says which of the player's rules outlive the opening. A rule that taps a card belongs here once there are any
-    (ruling 462). Whatever else a Day or Orders holds of the opening is cleared, as both are made afresh."""
-    return rule.mix not in empty
+def _goes_on(rule: Rule, to: Mapping[CardId, CardId], stores: Mapping[StoreId, StoreId], works: Collection[MixId],
+             mixes: dict[MixId, Mix]) -> MixRule | None:
+    """The one place that says which of the player's rules outlive the opening, and as what. A rule goes with the last of its mix's cards
+    (ruling 452), or with the card it taps, or with the store it reads. One that taps becomes a mix's at the same level (ruling 462)."""
+    when = rule.when
+    if isinstance(when, StoreLevel):
+        if when.store not in stores:
+            return None
+        when = replace(when, store=stores[when.store])
+    if isinstance(rule, TapRule):
+        return MixRule(when, _all_on(to[rule.card], mixes)) if rule.card in to else None
+    return MixRule(when, rule.mix) if rule.mix in works else None
+
+
+def _all_on(card: CardId, mixes: dict[MixId, Mix]) -> MixId:
+    """The first mix that is the card alone, made if there is none."""
+    parts = (CardShare(card, ALL),)
+    ident = next((mix.id for mix in mixes.values() if mix.parts == parts), None) or fresh(mixes, card)
+    mixes.setdefault(ident, Mix(ident, "", parts))
+    return ident
 
 
 def _parts(parts: tuple[Part, ...], to: Mapping[CardId, CardId]) -> tuple[Part, ...]:
