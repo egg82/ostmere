@@ -169,8 +169,8 @@ class Catalogue:
 
     @cached_property
     def from_inside(self) -> Mapping[StoreId, Move]:
-        """The take of a scene from inside a part of each store that has one."""
-        return {m.store: m for beat in self.beats.values() for m in beat.moves if m.inside and m.takes}
+        """The take of a scene from inside a part of each store that has one, with the rates that say how large the part is."""
+        return {m.store: m for beat in self.beats.values() for m in beat.moves if m.inside and m.takes and self.effects.keys() >= {*m.inside}}
 
     @cached_property
     def settles_by(self) -> frozenset[StateId]:
