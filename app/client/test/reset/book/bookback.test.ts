@@ -1,8 +1,8 @@
 // Back from what a page of the Book leads to (SC2): the same page or list, where it was.
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import { fakeDocument, type FakeEl } from "../fake-dom";
-import { page, payload, wait, type Page } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import { fakeDocument, type FakeEl } from "../../fake-dom";
+import { page, payload, wait, type Page } from "../page";
 
 const seen = (n: FakeEl | null): boolean => n === null || (!n.hidden && seen(n.parent));
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel).filter(seen);

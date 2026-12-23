@@ -2,10 +2,10 @@
 // when its page has been shown, and the line for when all are read (SC51); its parts, and what has gone from a person's page
 // (SC52); a page with a sketch and one without (SC73). Its words are a request of their own, made once for each form of them.
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import type { FixtureServer } from "../../fixtures/reset-server";
-import type { FakeEl } from "../fake-dom";
-import { page, payload, wait, type Page } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import type { FixtureServer } from "../../../fixtures/reset-server";
+import type { FakeEl } from "../../fake-dom";
+import { page, payload, wait, type Page } from "../page";
 
 const visit = payload<Wire["Shown"]>("book/visit").view;
 const words = payload<Wire["BookShown"]>("book/visit_words");
