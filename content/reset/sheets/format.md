@@ -191,6 +191,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `days` is for how many days a rate acts from when its `when` first holds, once in the game. Days while the `when` doesn't hold aren't used up.
 - `cart_days` is the carts that a need ties up. `unit` is for the words only.
 - A rate that is `per: season` on another rate's number acts at each turn after its `when` first held.
+- A number that is a fraction and no exact decimal is written as one, `"1/3"` or `"2/3"`, here and in a card's `work_hh` and `odds`, and is worked exactly. Every other number is exact as it stands.
 - A store opens with a cap of 36, and its cap is never less than the largest single cost asked of it while it is open. All that the season's bill can take from it at one time counts as a single cost.
 
 ## Cards

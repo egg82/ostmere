@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import json
+import re
 from collections import defaultdict
 from dataclasses import dataclass, field, fields, replace
+from fractions import Fraction
 from functools import cached_property, partial
 from pathlib import Path
 from typing import Any
@@ -21,6 +23,15 @@ LAST = {"the-close": (5, 100), "after-the-ending": (6, 0)}
 """The folders not named for an act and a number."""
 READ_AS = {"states": "state", "kept": "state", "stages": "stage", "full": "stage", "sent": "sent", "asked": "open", "at": "at"}
 """The fields of a run that conditions read by name, and the part of the run each is."""
+
+
+def record(line: str) -> Record:
+    """One line of a sheet. A fraction written as "2/3" is the number it stands for."""
+    return json.loads(line, object_hook=lambda o: {k: _number(v) for k, v in o.items()})
+
+
+def _number(value: Any) -> Any:
+    return float(Fraction(value)) if isinstance(value, str) and re.fullmatch(r"\d+/[1-9]\d*", value) else value
 
 
 def story_order(folder: str) -> tuple[int, int, str]:
@@ -95,7 +106,7 @@ def _jsonl(folder: Path, kind: str) -> list[Record]:
         for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if line.strip():
                 try:
-                    out.append(json.loads(line))
+                    out.append(record(line))
                 except json.JSONDecodeError as e:
                     raise SystemExit(f"{path}:{n}: {e}") from e
     return out
