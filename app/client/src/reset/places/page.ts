@@ -9,6 +9,7 @@ import { CardRow } from "../work/card";
 import { Looked } from "../work/looked";
 import { Looking } from "./looking";
 import { personRow } from "./person";
+import { Townsfolk } from "./townsfolk";
 
 /** The id the town's page goes by. */
 export const TOWN = "town";
@@ -51,11 +52,13 @@ class PlacePage implements Screen {
   private rows = new Map<string, CardRow>();
   private buttons = new Map<string, { node: HTMLButtonElement }>();
   private shown: View | null = null;
+  private readonly townsfolk: Townsfolk | null;
 
   constructor(private readonly ctx: ScreenContext, private readonly id: string, private readonly toDay?: (owner: string) => void) {
     this.picture = new Looking(ctx);
     this.storeGroup = new StoreGroup(ctx);
     this.looked = new Looked(ctx);
+    this.townsfolk = id === TOWN ? new Townsfolk(ctx, TOWN) : null;
     this.stores.body.className = "stores-panel";
     this.stores.body.append(this.storeGroup.node);
     this.cards.body.append(this.cardList);
@@ -106,6 +109,12 @@ class PlacePage implements Screen {
   }
 
   private drawPeople(view: View, at: Place | undefined): void {
+    if (this.townsfolk) {
+      if (!this.townsfolk.node.parentNode) this.people.body.replaceChildren(this.townsfolk.node);
+      this.townsfolk.draw(view);
+      this.part(this.people, view.people.length > 0);
+      return;
+    }
     const there = view.people.filter((p) => p.at_place?.id === this.id);
     const list = el("ul", "place-people");
     list.append(...there.map((p) => personRow(this.ctx, view, p)));
