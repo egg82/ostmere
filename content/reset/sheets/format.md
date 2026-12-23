@@ -135,7 +135,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - A `{blank}` is filled from the run. `fills` says with what: a state, `stage:<card>`, `input:<card>.<item>`,
   `cost:<offer>.<answer>.<item>`, or `{"from": "what is counted", "example": "six"}` for a number only the real game knows.
   `play` prints the example, except where `from` is `away`, which it counts itself.
-  Every price in a line is a blank, so a changed cost never makes a line untrue. Numbers in speech and in the journal come out as words.
+  Every price in a line is a blank, so a changed cost never makes a line untrue. A plain number comes out as digits on a card or a button when the game's own voice says it, and as words everywhere else: in a scene, in speech, in the journal and in a note. At the start of a sentence it is always words. None is "no" before a noun and "none" elsewhere.
   A blank filled from a rate reads its amount whether or not its `when` holds, because a card shows a price before it's paid.
 - A journal page keeps the words and numbers it was written with, whatever changes later.
 

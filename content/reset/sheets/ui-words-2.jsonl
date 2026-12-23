@@ -472,3 +472,8 @@
 {"id": "crew:lamplighters", "kind": "crew", "text": "The lamplighters", "where": "mix editor", "serves": "SC41", "from": "new"}
 {"id": "crew:setters", "kind": "crew", "text": "The setters", "where": "mix editor", "serves": "SC41", "from": "new"}
 {"id": "crew:dune", "kind": "crew", "text": "The dune crew", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "close", "kind": "button", "text": "Close", "where": "the town picture and its list", "serves": "SC72", "from": "new"}
+{"id": "pin", "kind": "button", "text": "Pin", "where": "the town's list of people", "serves": "SC72", "from": "new"}
+{"id": "unpin", "kind": "button", "text": "Unpin", "where": "the town's list of people", "serves": "SC72", "from": "new"}
+{"id": "find_person", "kind": "heading", "text": "Find somebody", "where": "the search box over the town's list of people", "serves": "SC72", "from": "new"}
+{"id": "no_crew", "kind": "heading", "text": "In no crew", "where": "the town's list of people, over those in none", "serves": "SC72", "from": "new"}
