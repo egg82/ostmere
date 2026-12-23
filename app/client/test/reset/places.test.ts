@@ -57,6 +57,7 @@ assert.equal(all(p, ".place-person .changeable").length, 1, "a person's answer i
 // a finished place is one line in the list, and its page keeps what happened there
 const finished = hard.places.find((x) => x.became !== null)!;
 assert.equal(row(p, "l3").querySelector(".place-became")!.textContent, finished.became);
+assert.deepEqual(["l1", "l3"].map((id) => row(p, id).classList.contains("finished")), [false, true]);
 row(p, "l3").click();
 assert.deepEqual(part(p, "past_here").querySelectorAll("p").map((n) => n.textContent), finished.past);
 assert.equal(part(p, "here").hidden, true);
