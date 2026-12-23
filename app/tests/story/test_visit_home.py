@@ -3,8 +3,9 @@ from dataclasses import replace
 
 import pytest
 
-from ashfall_app.design.conditions import ALWAYS, Atom, Condition, Fact, Not, Op
-from ashfall_app.design.records import Line, Slot
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Not, Op
+from ashfall_app.design.ids import BUILT
+from ashfall_app.design.records import Blank, Line, Slot
 from ashfall_app.game.visits import LookedIn
 from tests.story.small import (
     TWO_ID,
@@ -100,10 +101,19 @@ def test_en25_the_days_away_pick_the_version(days: int, opens: str) -> None:
     assert (said(first), said(look(first.save, book))) == ([opens], [])
 
 
-def test_en25_what_was_finished_is_told_only_if_something_was() -> None:
-    book = catalogue((), (OPENS, home("done", 2), line("hut.built", "built:hut")), (card("hut"), card("shed")))
-    done, nameless = (look(owe(new(book), name, at=2 * 86_400), book, 5, World({name: 1})) for name in ("hut", "shed"))
-    assert (said(done), said(nameless), said(look(new(book), book, 5))) == (["open", "done"], ["open"], ["open"])
+def finished(text: str) -> Line:
+    return replace(home("done", 2), text=text, blanks={"what": Blank((Case(ALWAYS, BUILT),), "")})
+
+
+@pytest.mark.parametrize(("text", "unfinished"), (("{what}", None), ("Before. {what} After.", "Before. After."), ("Words.", "Words.")))
+def test_352_what_was_finished_is_told_on_every_return_that_leaves_it_words(text: str, unfinished: str | None) -> None:
+    """A card that no `built:` line names, or none that holds, is nothing finished."""
+    lines = (OPENS, finished(text), line("hut.built", "built:hut"), line("mill.built", "built:mill", when=away(60)))
+    book = catalogue((), lines, (card("hut"), card("shed"), card("mill")))
+    done, *nothing = (look(owe(new(book), name, at=2 * 86_400), book, 5, World({name: 1})).home for name in ("hut", "shed", "mill"))
+    assert [x.text for x in done] == ["open", text]
+    for home_lines in (*nothing, look(new(book), book, 5).home):
+        assert [x.text for x in home_lines] == ["open", *([] if unfinished is None else [unfinished])]
 
 
 def test_en26_equal_absences_take_turns() -> None:

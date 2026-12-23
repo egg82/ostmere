@@ -18,7 +18,7 @@ from ashfall_app.game.answers import Given, give
 from ashfall_app.game.known import Seam
 from tests.economy.small import OPEN, rate, small
 from tests.economy.towns import facts_of, holding
-from tests.story.blind import ASK, answer, ask, book_of, takes, visits
+from tests.story.questions.blind import ASK, answer, ask, book_of, takes, visits
 
 
 def test_the_price_shown_is_what_apply_takes() -> None:

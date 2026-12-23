@@ -14,7 +14,7 @@ from ashfall_app.game.page import Look
 from ashfall_app.game.visits import settled
 from ashfall_app.story import questions
 from ashfall_app.story.state import Reply
-from tests.story.asking import costs, give, gone_past, is_, left, on_screen, picks, question, reading, reply, see, state_of
+from tests.story.questions.asking import costs, give, gone_past, is_, left, on_screen, picks, question, reading, reply, see, state_of
 from tests.story.small import World, beat, catalogue, flag, held, line, look, new, seen, sets, with_states
 
 Q = OfferId("q")

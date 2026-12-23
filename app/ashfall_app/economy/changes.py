@@ -25,6 +25,10 @@ def held(town: Town, store: StoreId) -> Held:
     return Held(there, max(0, cap(town, store) - there) + sum(n for (_, s), n in wanting(town).items() if s == store))
 
 
+def in_piles(economy: Economy, store: StoreId) -> int:
+    return sum(state.pile.get(store, 0) for state in economy.cards.values())
+
+
 def shift(town: Town, store: StoreId, by: int) -> Economy:
     """Below 0 for out of the store. Never more than `held` says there is, or is room for."""
     economy, there = town.economy, amount_in(town.economy, store)

@@ -11,9 +11,9 @@ from ashfall_app.design.effects import Effect, On, StoreTarget
 from ashfall_app.design.ids import BeatId, OutcomeId, PersonId, PlaceId, StateId, StretchId
 from ashfall_app.design.records import Beat, Line, Move, OnStage, OnVisit, Question, Slot, StateDef, StateKind, Stretch
 from ashfall_app.design.scenes.moves import Held, comes_to
-from ashfall_app.economy.plan import NIGHTFALL
-from ashfall_app.economy.state import Economy, Orders, RaidState
+from ashfall_app.economy.state import Economy
 from ashfall_app.economy.steps import Change, Step
+from ashfall_app.economy.steps import begin as new_economy
 from ashfall_app.engine.core.ids import CardId, LineKey, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
 from ashfall_app.game.calendar import DAY, Asks, Calendar, dawn, next_dawn
@@ -134,13 +134,8 @@ class World(NothingKnown):
         return Seam(lambda economy, catalogue: self, apply)
 
 
-def economy() -> Economy:
-    return Economy(0, {}, {}, {}, (), {}, (), (), (), (), {},
-                   Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()), frozenset(), {}, {}, DAY - NIGHTFALL)
-
-
 def new(book: Catalogue) -> Save:
-    return Save(1, 1, "", 0, Calendar(DAY), economy(), begin(book))
+    return Save(1, 1, "", 0, Calendar(DAY), new_economy(book, DAY), begin(book))
 
 
 def look(save: Save, book: Catalogue, days: int = 0, world: World | None = None, read: bool = True) -> LookedIn:
