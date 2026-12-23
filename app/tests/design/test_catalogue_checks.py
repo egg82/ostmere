@@ -21,7 +21,7 @@ from ashfall_app.engine.core.ids import CardId
 pytestmark = pytest.mark.usefixtures("made")
 
 ALL: tuple[Callable[[Catalogue], Iterable[str]], ...] = (
-    checks_names.names, checks_names.given, checks_names.reached, checks.ruled, checks.whole, checks.worded)
+    checks_names.names, checks_names.given, checks_names.reached, checks.ruled, checks.counted, checks.whole, checks.worded)
 
 
 @pytest.mark.parametrize("check", ALL, ids=lambda c: c.__name__)
@@ -115,6 +115,20 @@ def test_a_ruled_count_with_no_state() -> None:
     made = compiled()
     left = {i: s for i, s in made.states.items() if i != "game:mark"}
     assert list(checks.ruled(replace(made, states=left))) == ["iv-1 gap 49: the game keeps game:mark, and no state is there for it"]
+
+
+@pytest.mark.parametrize(("change", "problem"), [
+    ({"state": "no_such"}, "counts from no_such, and no state is there for it"),
+    ({"cards": {"road": "post_road", "moon": "post_elk"}}, "counts from site=moon, which it never is"),
+    ({"cards": {"road": "no_such"}}, "counts from no_such, and no card is there for it"),
+    ({"stage": 0}, "counts from stage 0 of post_road, which has 6"), ({"stage": 7}, "counts from stage 7 of post_road, which has 6")])
+def test_a_name_that_counts_its_days_from_what_is_not_there(change: dict[str, Any], problem: str) -> None:
+    """Ruling 480."""
+    screens = compiled().screens
+    row = next(s for s in screens if s.kind == "sum-names" and "since" in s.fields)
+    real: Any = row.fields["since"]
+    bad = replace(row, fields={**row.fields, "since": {**real, "cards": {"road": "post_road"}, **change}})
+    assert list(checks.counted(replace(compiled(), screens=tuple(bad if s is row else s for s in screens)))) == [f"{row.id}: {problem}"]
 
 
 def test_parts_of_a_store_that_come_to_no_whole() -> None:
