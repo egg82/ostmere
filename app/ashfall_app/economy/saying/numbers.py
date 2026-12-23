@@ -1,10 +1,9 @@
 """What a line may say of the town (EN73, EN74): one row for each kind of name in a sum, each asking the rule that charges or moves
 the thing itself. A card is read as if it were open, so a price is the same before its `when` holds."""
 import math
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sized
 from fractions import Fraction
 from functools import cached_property
-from typing import cast
 
 from ...design.cards import ByParty, Card, Standing
 from ...design.catalogue import Catalogue
@@ -228,9 +227,9 @@ def _map_sheets(town: TownNumbers) -> Answer:
     """Those of the first night, and one for each line the map's page has."""
     first_night = _amount(town.catalogue.effects[EffectId("ii-6/r_one_sheet")])
     lines = next((s.fields["lines"] for s in town.catalogue.screens if s.id == "map_sheets"), None)
-    if not isinstance(lines, tuple):
+    if not isinstance(lines, Sized):
         raise NoNumber("no page of the map")
-    return first_night + len(cast(tuple[str, ...], lines))
+    return first_night + len(lines)
 
 
 def _state_of(town: TownNumbers, card: str) -> CardState:
