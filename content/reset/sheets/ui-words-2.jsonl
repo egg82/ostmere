@@ -229,6 +229,8 @@
 {"id": "rule_run", "kind": "heading", "text": "Use", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_under", "kind": "state", "text": "When {store} is under {n}, until it's back to {m}: {mix}", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_over", "kind": "state", "text": "When {store} reaches {n}, until it's down to {m}: {mix}", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "rule_reaches", "kind": "state", "text": "reaches", "where": "rules, opened from the mix bar: the choice between the two ways a rule can wait on a store, for rule_over", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.rule.reaches_to"}
+{"id": "rule_falls", "kind": "state", "text": "is under", "where": "rules, opened from the mix bar: the choice between the two ways a rule can wait on a store, for rule_under", "serves": "SC75", "from": "new"}
 {"id": "rule_season", "kind": "state", "text": "{season}: {mix}", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_else", "kind": "state", "text": "Otherwise: {mix}", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_on", "kind": "state", "text": "on now", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}

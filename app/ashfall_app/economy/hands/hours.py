@@ -13,9 +13,9 @@ _IN_HOURS: Mapping[str | None, Fraction] = {"percent": Fraction(A_DAY, 100), "fr
                                            "hours": Fraction(1), "days": Fraction(A_DAY), "people": Fraction(A_DAY),
                                            "people_days": Fraction(A_DAY), "evenings": Fraction(6)}
 OWED_BY_NOBODY = frozenset(EffectId(name) for name in (
-    "v-4/r_william_away", "v-5/r_stand_causeway", "v-5/r_stand_near", "v-5/r_stand_second", "v-5/r_stand_far", "iii-9/r_drop_stone"))
-"""Those that say what an absence takes: hands/people.py leaves whoever is away out of the town for as long. The last is a craft's yield
-(ruling 513). The sheets have no field for either."""
+    "v-4/r_william_away", "v-5/r_stand_causeway", "v-5/r_stand_near", "v-5/r_stand_second", "v-5/r_stand_far"))
+"""Those that say what an absence takes: hands/people.py leaves whoever is away out of the town for as long.
+The sheets have no field for it."""
 
 
 def _on_the_town(effect: Effect) -> bool:
