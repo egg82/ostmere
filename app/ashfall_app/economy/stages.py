@@ -24,6 +24,11 @@ def between(state: CardState, card: Card) -> bool:
     return not under_way(state) and not finished(state, card)
 
 
+def goes_on(card: Card) -> bool:
+    """It has no last time: a line of the mix, or a card that is done as often as there are hours for it."""
+    return card.standing is not None or card.stages is None
+
+
 def needs_met(state: CardState, card: Card, facts: Facts) -> bool:
     """What the next stage `needs` holds (EN37)."""
     return facts.holds(card.needs.get(state.stage + 1, ALWAYS))
