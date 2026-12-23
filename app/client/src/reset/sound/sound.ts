@@ -17,16 +17,18 @@ export function pageSound(held: Held): void {
   const mute = browserSoundSwitch();
   const speaker = webSpeaker({ makeContext: () => new AudioContext({ latencyHint: "interactive" }) as SpeakerContext, fetchBytes: fetchRecording, page: document, mute });
   const said = captions();
-  const playing = new Playing({ speaker, mute, page: document, place: placeOnScreen, storage: () => localStorage, caption: (words) => said.show(words) });
+  const playing = new Playing({ speaker, mute, page: document, place: placeOnScreen, storage: () => localStorage, caption: said.show, captionsInTurn: said.inTurn });
   const button = muteButton(mute, () => playing.changed());
   document.body.append(button.node, said.node);
   // any tap may be the first, or may have changed the place on screen, which it has once its own work is done
-  const tapped = () => { speaker.unlock(); setTimeout(() => playing.changed()); };
+  const moved = () => { playing.changed(); said.place(); };
+  const tapped = () => { speaker.unlock(); setTimeout(moved); };
   for (const event of ["click", "keydown"]) document.addEventListener(event, tapped, true);
-  addEventListener("popstate", () => setTimeout(() => playing.changed()));
+  addEventListener("popstate", () => setTimeout(moved));
   held.onChange((sent) => {
     if (sent.kind !== "view") return;
     button.draw(sent.view);
     playing.draw(sent.view.sounds);
+    said.place();
   });
 }

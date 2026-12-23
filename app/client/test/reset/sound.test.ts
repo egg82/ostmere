@@ -1,6 +1,6 @@
 // Sound (SC62 to SC65): each way of playing through a series of views, listing what plays, with every file there and with none.
 import assert from "node:assert/strict";
-import { gapFor } from "../../src/reset/sound/caption";
+import { gapFor, inTurn, type Turn } from "../../src/reset/sound/caption";
 import { Playing } from "../../src/reset/sound/playing";
 import { pick, type Sound } from "../../src/reset/sound/pick";
 import { webSpeaker, type Speaker, type SpeakerContext } from "../../src/reset/sound/speaker";
@@ -20,6 +20,8 @@ const clamp = sound("clamp", "bed", ["clamp"], { place: "post" });
 const axe = sound("axe", "once", ["axe"], { place: "post" });
 const dust = sound("dust", "silence", ["drip"], { keeps: ["rain"] });
 const fire = sound("fire", "once", ["big_fire"]);
+const gull = sound("gull_again", "once", ["gull"], { caption: "Gull." });
+const crow = sound("axe_again", "once", ["axe"]);
 const ALL = [old, birds, wind, rain, hum, tunes, clamp, axe, dust, fire].flatMap((s) => s.recordings);
 
 interface Run {
@@ -54,6 +56,7 @@ function run(files: readonly string[]): Run {
         place: () => made.place,
         storage: () => ({ getItem: (k) => made.stored.get(k) ?? null, setItem: (k, v) => { made.stored.set(k, v); } }),
         caption: (words) => made.log.push(`caption ${words}`),
+        captionsInTurn: (turns) => made.log.push(...turns.map((t) => `caption ${t.words}`)),
       });
     },
     end: () => ended(),
@@ -138,6 +141,31 @@ assert.deepEqual(pick([sound("a", "bed", []), wind, rain], "town").looping.map((
   assert.deepEqual(await step(r, () => playing.draw([wind, sound("gust", "once", ["wind"])])), ["bed wind on"]);
   await step(r, () => playing.draw([]));
   assert.deepEqual(await step(r, () => playing.draw([sound("x", "once", ["crow"]), sound("y", "once", ["crow"])])), ["once crow"]);
+}
+
+// as the page opens, of the once sounds new since the list was last kept only the last plays, its caption first and the
+// others' after it in turn; a bed's caption is not one of them; once it is open each plays as it comes
+{
+  const r = run(ALL);
+  r.stored.set("ashfall.reset.sounds", "[]");
+  const playing = r.open();
+  r.log.length = 0;
+  playing.draw([old, birds, rain, sound("bell", "once", ["axe"]), fire]);
+  await wait();
+  assert.deepEqual(r.log, ["caption Rain.", "caption Old.", "caption Ten calls.", "bed rain on", "once big_fire"]);
+  assert.deepEqual(await step(r, () => playing.draw([rain, gull, crow])), ["caption Gull.", "once axe", "once gull"]);
+}
+// a caption waits for the one before it to have been read, and one that has left the view by its turn is left out
+{
+  const shown: string[] = [], waiting: (() => void)[] = [], ms: number[] = [];
+  let there = true;
+  const turn = (words: string, listed = () => true): Turn => ({ words, listed });
+  inTurn([turn("One."), turn("Two.", () => there), turn("Three.")], (w) => shown.push(w), (next, after) => { waiting.push(next); ms.push(after); });
+  assert.deepEqual(shown, ["One."]);
+  there = false;
+  waiting.shift()!();
+  assert.deepEqual(shown, ["One.", "Three."]);
+  assert.ok(ms.every((t) => t >= 3500), "each long enough to read");
 }
 
 // before the first tap: what arrives muted stays unplayed, and what has left the list by the tap isn't played
@@ -243,4 +271,6 @@ const column = { left: 50, right: 310 };
 assert.equal(gapFor(40, column, 600, []), 556);
 assert.equal(gapFor(40, column, 600, [{ top: 540, bottom: 600, left: 0, right: 360 }]), 500);
 assert.equal(gapFor(40, column, 600, [{ top: 540, bottom: 600, left: 0, right: 40 }]), 556);
+// a foot is kept clear before a control is
+assert.equal(gapFor(40, column, 100, [{ top: 60, bottom: 100, left: 0, right: 360, weight: 1000 }, { top: 0, bottom: 60, left: 0, right: 360 }]), 20);
 assert.equal(gapFor(40, column, 100, [{ top: 0, bottom: 30, left: 0, right: 360 }, { top: 40, bottom: 100, left: 0, right: 360 }]), 28);

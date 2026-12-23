@@ -1,6 +1,7 @@
 // Plays what the view lists (SC62 to SC65): each new view, tap and change of the page puts what is heard right.
 import type { SoundSwitch } from "../../audio/mute";
 import type { PageLike } from "../../audio/page";
+import type { Turn } from "./caption";
 import { pick, type Picked, type Sound } from "./pick";
 import type { Speaker } from "./speaker";
 
@@ -12,6 +13,7 @@ export interface PlayingDeps {
   /** Asked for on each use: even naming localStorage can throw. */
   storage: () => Pick<Storage, "getItem" | "setItem">;
   caption: (words: string) => void;
+  captionsInTurn: (turns: readonly Turn[]) => void;
 }
 
 const KEY = "ashfall.reset.sounds";
@@ -34,6 +36,8 @@ export class Playing {
   private readonly shots: { sound: string; cut: () => void }[] = [];
   private music: Music | null = null;
   private picked: Picked = pick([], "");
+  /** The first list of this opening of the page has been taken. */
+  private opened = false;
 
   constructor(private readonly deps: PlayingDeps) {
     this.started = kept(deps);
@@ -127,15 +131,26 @@ export class Playing {
   }
 
   /** What is new in the list: its caption, and for a once sound its one time. A device that has kept nothing yet takes
-   * what it is first given as old, so a new phone on an old save doesn't play the whole story at once. */
+   * what it is first given as old, so a new phone on an old save doesn't play the whole story at once. Of the once sounds
+   * that are new as the page opens, only the last plays: its caption first, then the others' in turn. */
   private putStarting(sounds: readonly Sound[]): void {
     const started = this.started ?? new Set(sounds.map((s) => s.sound));
     const fresh = this.picked.starting.filter((s) => !started.has(s.sound));
     const listed = new Set(sounds.map((s) => s.sound));
     this.started = new Set([...started, ...fresh.map((s) => s.sound)].filter((id) => listed.has(id)));
     keep(this.deps, this.started);
-    for (const s of fresh) if (s.caption !== null) this.deps.caption(s.caption);
-    if (this.audible()) this.shoot(fresh.filter((s) => s.plays === "once"));
+    const once = fresh.filter((s) => s.plays === "once");
+    const missed = this.opened ? [] : once.slice(0, -1);
+    const played = this.opened ? once : once.slice(-1);
+    for (const s of fresh) if (s.caption !== null && s.plays !== "once") this.deps.caption(s.caption);
+    if (this.opened) for (const s of played) { if (s.caption !== null) this.deps.caption(s.caption); }
+    else this.deps.captionsInTurn([...played, ...missed].flatMap((s) => this.turn(s)));
+    this.opened = true;
+    if (this.audible()) this.shoot(played);
+  }
+
+  private turn({ sound, caption }: Sound): Turn[] {
+    return caption === null ? [] : [{ words: caption, listed: () => this.sounds?.some((s) => s.sound === sound) ?? false }];
   }
 
   /** A recording that two of them want at once plays once. */
