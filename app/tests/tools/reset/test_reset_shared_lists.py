@@ -30,6 +30,14 @@ def test_a_rate_that_acts_on_something_unlisted_is_found(key: str) -> None:
     assert f"{sheets[0].id}: rate {rate['id']}: {key} no such thing isn't in the vocabulary" in fields.problems(sheets, ROOT)
 
 
+def test_a_scene_record_can_be_named_with_its_stretch_and_its_fire_is_a_rate() -> None:
+    sheets = copy.deepcopy(SHEETS)
+    first, later = sheets[0]["scene"][0], sheets[1]["scene"][0]
+    later["takes_over"], later["fire_of"] = [f"{sheets[0].id}/{first['id']}"], ["i-1/barn"]
+    found = [x for x in fields.problems(sheets, ROOT) if f"scene {later['id']} " in x]
+    assert found == [f"{sheets[1].id}: scene {later['id']} draws the fire of i-1/barn, which is no rate"]
+
+
 def test_a_scene_record_that_takes_over_none_is_found() -> None:
     sheets = copy.deepcopy(SHEETS)
     sheets[0]["scene"][0]["takes_over"] = ["barn"]
