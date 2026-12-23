@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 
 from PIL import Image
 
+from draw import kit
 from draw.props import figure_shadow
 from pieces.dress import FACINGS, cell
 from pieces.ops import flip
@@ -20,7 +21,7 @@ def square() -> Image.Image:
 
 def shadow(img: Image.Image, wide: int) -> None:
     """Today's soft oval, four rows of it at the packs' 1x."""
-    img.alpha_composite(figure_shadow(wide).resize((wide, 4), Image.Resampling.BOX), (FEET[0] - wide // 2, FEET[1] - 4))
+    img.alpha_composite(kit.resize(figure_shadow(wide), (wide, 4), Image.Resampling.BOX), (FEET[0] - wide // 2, FEET[1] - 4))
 
 
 @dataclass(frozen=True)

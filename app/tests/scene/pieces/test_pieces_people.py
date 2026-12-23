@@ -7,7 +7,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 
 SCENE = Path(__file__).resolve().parents[4] / "tools" / "scene"
 sys.path.insert(0, str(SCENE))
-from draw import props   # tools/scene, on the path from the line above
+from draw import kit, props   # tools/scene, on the path from the line above
 from pieces import build, figures, things
 from pieces.forms import drawn, effects
 from pieces.palette import RAMPS
@@ -154,10 +154,10 @@ def lined_at_the_edge(img: Image.Image) -> int:
     """How many pixels of the dark line's colour lie against clear ground."""
     wide = Image.new("RGBA", (img.width + 2, img.height + 2))
     wide.paste(img, (1, 1))
-    clear = wide.getchannel("A").point(lambda a: 255 if not a else 0).filter(ImageFilter.MaxFilter(3))
+    clear = kit.point(wide.getchannel("A"), lambda a: 255 if not a else 0).filter(ImageFilter.MaxFilter(3))
     away = ImageChops.difference(wide.convert("RGB"), Image.new("RGB", wide.size, DARK_LINE[:3])).split()
-    same = ImageChops.lighter(ImageChops.lighter(away[0], away[1]), away[2]).point([255] + [0] * 255)
-    return ImageChops.darker(same, clear).histogram()[255]
+    same = ImageChops.lighter(ImageChops.lighter(away[0], away[1]), away[2])
+    return ImageChops.darker(kit.point(same, lambda v: 255 if not v else 0), clear).histogram()[255]
 
 
 def test_nobody_has_a_dark_line_round_them_in_any_state(dressed: Image.Image):
@@ -176,4 +176,4 @@ def test_nobody_has_a_dark_line_round_them_in_any_state(dressed: Image.Image):
 
 def test_the_shadow_under_a_sitter_is_the_soft_one(sheet: Image.Image):
     img = figures.sitting(figures.Figure(sheet), "front")
-    assert img.getpixel((figures.FEET[0] - 7, figures.FEET[1] - 2)) == props.figure_shadow(20).resize((20, 4), Image.Resampling.BOX).getpixel((3, 2))
+    assert img.getpixel((figures.FEET[0] - 7, figures.FEET[1] - 2)) == kit.resize(props.figure_shadow(20), (20, 4), Image.Resampling.BOX).getpixel((3, 2))
