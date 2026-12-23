@@ -494,6 +494,7 @@ The first two days are the stretch `i-0`. The files and fields below, `second_da
   - `outlives`: the card, rate or scene record goes on until `until`, which may name a later sheet's records. `to` is the card that follows it, if one does.
     A scene record isn't drawn while its `until` holds, and is drawn again if it stops holding. `!always` is for one that stands for good.
 - A word that only the opening's `targets.jsonl` has can't be used by another stretch's rate.
+- `dark_until` in `stretch.json` is a condition. Until it first holds, the town's picture is darker than on any night, at whatever hour. After that it is lit as on any other day or night.
 - `"lands": "now"` on a beat: the scene comes in the instant its `when` holds. It can't be `at_once` or `repeats`, and may have no words.
 - `"again": "tap"` on a card: each tap does it again.
 - `"glows": true` on a card: it glows until it is first done. Only one does at a time, the first in file order that can be started, and it goes on glowing while something else has the hands. A tap on it cuts in on a line that the queue or a rule runs.

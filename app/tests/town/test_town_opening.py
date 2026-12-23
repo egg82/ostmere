@@ -14,17 +14,38 @@ UP = {"stage__stand_up": 3, "done__stand_up": True}
 LIT = UP | {"done__strike_fire": True}
 
 
-@pytest.mark.parametrize("light", [Light.DAY, Light.NIGHT])
-@pytest.mark.parametrize(("state", "stands"), [
-    ({}, ("lying", 56, 152)), (UP, ("standing_front", 56, 152)), (LIT, ("crouching_right", 206, 235)),
-    (LIT | {"done__make_stool": True}, ("sitting_front", 358, 259)),
-])
-def test_the_player_is_where_the_opening_has_them_by(state: dict[str, Any], stands: tuple[str, int, int], light: Light,
-                                                     monkeypatch: pytest.MonkeyPatch) -> None:
+def player(state: dict[str, Any], light: Light, monkeypatch: pytest.MonkeyPatch) -> list[tuple[str | None, int, int]]:
     monkeypatch.setattr(sheets, "STRETCHES", ("i-0",))
     seen = sheets.look(compiled(), light=light, state__player_is="town", **state)
     assert seen is not None
-    assert [(f.pose, f.x, f.y) for f in seen.figures if f.person == "player"] == [stands]
+    return [(f.pose, f.x, f.y) for f in seen.figures if f.person == "player"]
+
+
+@pytest.mark.parametrize("light", [Light.DAY, Light.NIGHT])
+@pytest.mark.parametrize(("state", "stands"), [({}, ("lying", 56, 152)), (UP, ("standing_front", 56, 152))])
+def test_until_the_fire_is_lit_the_player_is_where_they_lay(state: dict[str, Any], stands: tuple[str, int, int], light: Light,
+                                                            monkeypatch: pytest.MonkeyPatch) -> None:
+    assert player(state, light, monkeypatch) == [stands]
+
+
+STOOL = LIT | {"done__make_stool": True}
+GIVEN = STOOL | {"done__give_stool": True}
+
+
+@pytest.mark.parametrize("roof", [{}, {"stage__build_lean_to": 1, "done__build_lean_to": True}])
+@pytest.mark.parametrize(("state", "idle"), [
+    (LIT, ("crouching_right", 206, 235)), (STOOL, ("sitting_front", 358, 259)), (GIVEN, ("standing_front", 230, 280))])
+def test_with_nothing_in_hand_they_sit_on_the_stool_only_while_its_theirs(state: dict[str, Any], idle: tuple[str, int, int],
+                                                                          roof: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
+    """Ruling 538: by the fire before there is one, and at the edge of the light once it is given away."""
+    assert player(state | roof, Light.DAY, monkeypatch) == [idle]
+
+
+@pytest.mark.parametrize("state", [LIT, STOOL, GIVEN])
+def test_by_night_they_sleep_under_the_ruins_roof_until_there_is_a_lean_to(state: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
+    built = state | {"stage__build_lean_to": 1, "done__build_lean_to": True}
+    assert [[(x, y) for _, x, y in player(s, Light.NIGHT, monkeypatch)] for s in (state, built)] == [[(56, 152)], [(38, 242)]]
+    assert {pose for s in (state, built) for pose, _, _ in player(s, Light.NIGHT, monkeypatch)} == {"asleep"}
 
 
 @pytest.mark.parametrize(("after_dawn", "ordinary"), [(0, Light.DAY), (NIGHTFALL, Light.NIGHT)])
@@ -35,13 +56,3 @@ def test_it_is_dark_until_the_player_has_looked_round_whatever_the_hour_and_neve
     known = {f"state__{k}" if k == "cart_news" else k: v for k, v in state.items()}
     seen = town_light(made, sheets.facts(made, **known), Calendar(first_dawn=dawn, dawns=1), dawn + after_dawn)
     assert seen is (Light.DARK if dark else ordinary)
-
-
-@pytest.mark.parametrize(("light", "stands"), [(Light.DAY, (358, 259)), (Light.NIGHT, (38, 242))])
-def test_with_a_lean_to_they_sit_on_the_stool_by_day_and_lie_under_it_by_night(light: Light, stands: tuple[int, int],
-                                                                               monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(sheets, "STRETCHES", ("i-0",))
-    built: dict[str, Any] = LIT | {"done__make_stool": True, "stage__build_lean_to": 1, "done__build_lean_to": True}
-    seen = sheets.look(compiled(), light=light, state__player_is="town", **built)
-    assert seen is not None
-    assert [(f.x, f.y) for f in seen.figures if f.person == "player"] == [stands]
