@@ -18,6 +18,8 @@ export interface Screen {
   draw(view: View): void;
   /** The player hasn't finished with what is shown, so a new view waits until ctx.done(). */
   holding?(): boolean;
+  /** The id of what is on it, where that is more than its row's: a tab, or what is over one. */
+  where?(): string;
   /** Shows this card or place. The screen is up. */
   goTo?(to: Where): void;
   /** The player went to something else, and the node is out of the page or about to be. */

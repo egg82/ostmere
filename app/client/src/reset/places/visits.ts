@@ -63,6 +63,7 @@ export class Visits {
     node.append(inner.node, bar);
     return {
       node,
+      where: () => `place/${id}`,
       draw: (view) => { setText(back, this.ctx.word("back")); inner.draw(view); },
       left: () => inner.left?.(),
     };

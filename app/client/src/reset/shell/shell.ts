@@ -1,4 +1,5 @@
 // Puts the screen that the view calls for in the page, and leaves it alone while the player isn't finished with it.
+import { noteScreen } from "../../telemetry";
 import { Head } from "../head/head";
 import { Visits } from "../places/visits";
 import { Asking } from "../questions/asking";
@@ -95,6 +96,7 @@ export class Shell {
     const moved = this.mount(screen);
     this.head.draw(view, !row.goalOnly, row.id === "home" && screen === up.screen);
     screen.draw(view);
+    noteScreen(screen.where?.() ?? up.key);
     if (moved) window.scrollTo(0, this.scrolls.get(screen) ?? 0);
     if (!this.visits.any) this.letGo();
     this.arrive();

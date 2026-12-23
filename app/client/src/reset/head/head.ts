@@ -1,6 +1,7 @@
 // What stands above every screen: the goal, the season and the stores (SC44 to SC46). A scene has the goal alone. To add a
 // card, write a Folded and add its row to FOLDED; its tile stands beside the others and its panel opens under them.
 import { el, setText } from "../../ui/dom";
+import { noteScreen } from "../../telemetry";
 import { Layer } from "../../ui/back";
 import type { ScreenContext, View } from "../shell/screen";
 import { GoalLine } from "./goal";
@@ -33,6 +34,8 @@ export class Head {
   /** Where the player was when a link opened the stores, to go back to. Null: no link did. */
   private from: number | null = null;
   private readonly return = el("button", "head-back");
+  /** The screen an open panel stands over, as reported. Null: none is open. */
+  private below: string | null = null;
   private open: string | null = null;
   private shown: { view: View; whole: boolean; home: boolean } | null = null;
   private asked: View | null = null;
@@ -65,7 +68,7 @@ export class Head {
     this.shown = { view, whole, home };
     this.goal.draw(view, whole);
     this.tiles.hidden = !whole;
-    if (!whole) this.unfold(null);
+    if (!whole) { this.below = null; this.unfold(null); }
     this.drawCards(view);
     this.drawNotes();
   }
@@ -81,6 +84,12 @@ export class Head {
     const { from } = this;
     this.unfold(null);
     if (from !== null) window.scrollTo(0, from);
+  }
+
+  private report(id: string | null): void {
+    if (id !== null) { const from = noteScreen(id); this.below ??= from; return; }
+    if (this.below !== null) noteScreen(this.below);
+    this.below = null;
   }
 
   private drawNotes(): void {
@@ -110,6 +119,7 @@ export class Head {
       c.card.panel.hidden = c.id !== id;
     }
     this.layer.set(id !== null);
+    this.report(id);
     const card = this.cards.find((c) => c.id === id)?.card;
     if (card?.opened && this.shown) { card.opened(this.shown.view); this.drawCards(this.shown.view); }
     this.drawNotes();

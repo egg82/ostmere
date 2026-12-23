@@ -1,4 +1,5 @@
 // The page when nothing plays: the newest question, the tabs, and the page of the one that is open. To add a tab, add its row to TABS.
+import { noteScreen } from "../../telemetry";
 import { el, setText } from "../../ui/dom";
 import { dayOver } from "../mixes/over";
 import { Newest } from "../questions/newest";
@@ -92,7 +93,7 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
 
   function draw(next: View): void {
     view = next;
-    if (day.up) { day.draw(next); return; }
+    if (day.up) { day.draw(next); noteScreen(where()); return; }
     const opened = tabs.filter((t) => next.screens.some((s) => s.screen === t.row.id));
     const usable = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
     if (!usable.some((t) => t.row.id === on)) { go((usable.find((t) => t.row.id === last.tab) ?? usable[0]!).row.id); return; }
@@ -100,6 +101,7 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
     putNotes(notes, ctx.notes.loose(ctx, next));
     talk.draw(next);
     open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
+    noteScreen(where());
     nav.hidden = usable.length < 2;
     for (const t of tabs) {
       const n = t.tab?.fresh?.() ?? t.row.count(next);
@@ -114,5 +116,8 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
       t.count.hidden = n === 0 && !first;
     }
   }
-  return { node, draw, goTo, left: () => { day.left(); open()?.tab?.left?.(); } };
+  function where(): string {
+    return day.up ? "mixes" : open()?.tab?.where?.() ?? on!;
+  }
+  return { node, draw, where, goTo, left: () => { day.left(); open()?.tab?.left?.(); } };
 }

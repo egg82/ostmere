@@ -1,5 +1,6 @@
 // The map's tab until the map is drawn: every place with a page, and under them the page of the one the player was last at, so
 // that one is a tap from anywhere and any other is two (SC1). A finished place is one line saying what it became (SC33).
+import { noteScreen } from "../../telemetry";
 import { el, keyed, setText } from "../../ui/dom";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { placePage } from "./page";
@@ -26,7 +27,7 @@ export function placesTab(ctx: ScreenContext): Screen {
       const button = el("button", "place-row");
       button.type = "button";
       button.dataset["place"] = p.place;
-      button.addEventListener("click", () => { ctx.visited.place = p.place; if (shown) draw(shown); });
+      button.addEventListener("click", () => { ctx.visited.place = p.place; if (shown) draw(shown); noteScreen(where()); });
       return { node: button };
     });
     for (const p of view.places) {
@@ -40,5 +41,8 @@ export function placesTab(ctx: ScreenContext): Screen {
       else row.removeAttribute("aria-current");
     }
   }
-  return { node, draw, left: () => up?.screen.left?.() };
+  function where(): string {
+    return up ? `map/${up.id}` : "map";
+  }
+  return { node, draw, where, left: () => up?.screen.left?.() };
 }

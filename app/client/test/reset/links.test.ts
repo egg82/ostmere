@@ -1,0 +1,141 @@
+// A name that has a page is to tap and Back is where the player was, at the same scroll (SC2); what is reported of it is ids (SC4).
+import assert from "node:assert/strict";
+import type { Wire } from "../../src/api/reset";
+import type { FakeEl } from "../fake-dom";
+import { page, payload, wait, type Page } from "./page";
+
+type Shown = Wire["Shown"];
+const hard = payload<Shown>("place/hard");
+
+const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
+const one = (p: Page, sel: string): FakeEl => { const n = p.root.querySelector(sel); assert.ok(n, `no ${sel}`); return n; };
+const named = (p: Page, sel: string, words: string): FakeEl => { const n = all(p, `${sel} .way`).find((w) => w.textContent === words); assert.ok(n, `${words} is no link in ${sel}`); return n; };
+const title = (p: Page): string => one(p, ".visit-page .screen-title").textContent.replace(/ New$/, "");
+const placeName = (id: string): string => hard.view.places.find((x) => x.place === id)!.name;
+const person = (id: string): string => hard.view.people.find((x) => x.person === id)!.name;
+const card = (p: Page, id: string): FakeEl => all(p, ".card-top").find((c) => c.dataset["card"] === id)!.parentElement!;
+const head = (p: Page, id: string): FakeEl => card(p, id).querySelector(".card-head")!;
+const scroll = (y?: number): number => {
+  const w = window as unknown as { scrollY: number };
+  if (y !== undefined) w.scrollY = y;
+  return w.scrollY;
+};
+const open = async (names: string[], change: Shown = hard): Promise<Page> => {
+  const p = await page(names, (s) => { s.open = () => Promise.resolve(change); });
+  Object.assign(window, { scrollTo: (_x: number, y: number) => { scroll(y); } });
+  return p;
+};
+const phoneBack = async (): Promise<void> => { history.back(); await wait(10); };
+const button = async (p: Page): Promise<void> => { one(p, ".visit-page > .foot-bar > button").click(); await wait(10); };
+
+// a name on an open card, and one in its words
+const c03 = hard.view.cards.find((c) => c.card === "c03")!;
+const worded: Shown = {
+  ...hard, view: {
+    ...hard.view,
+    cards: hard.view.cards.map((c) => (c.card === "c03" ? { ...c, paragraphs: ["Ask at the quay first."], links: [{ to: "place" as const, id: "l2", words: "the quay" }] } : c)),
+  },
+};
+const reported: [string, Record<string, unknown>][] = [];
+
+// only the first page of a file hears the phone's Back: everything that goes back is on this one
+let p = await open(["place/hard"], worded);
+Object.assign(window, { umami: { track: (name: string, data: Record<string, unknown>) => { reported.push([name, data]); } } });
+
+// the card's place: the page of it, at its top; either Back is the card still open, as far down as it was
+head(p, "c03").click();
+for (const back of [phoneBack, () => button(p)]) {
+  scroll(300);
+  named(p, ".card-under", placeName("l1")).click();
+  await wait(10);
+  assert.equal(title(p), placeName("l1"));
+  assert.equal(scroll(), 0);
+  assert.equal(all(p, ".visit-page .card-under .way").length, 0, "a place's own page doesn't lead to itself");
+  await back();
+  assert.equal(all(p, ".visit-page").length, 0);
+  assert.equal(head(p, "c03").getAttribute("aria-expanded"), "true");
+  assert.equal(scroll(), 300);
+}
+
+// a word in the card, and a person on it
+named(p, ".card-words", "the quay").click();
+assert.equal(title(p), placeName("l2"));
+await button(p);
+named(p, ".on-it", person(c03.out[0]!.id)).click();
+assert.equal(title(p), placeName("l1"), "a person's name is the page of where they are");
+await phoneBack();
+
+// a store in a price: the stores open at it, and Back folds them and goes back down
+const stores = (): FakeEl => all(p, ".head-tile").find((t) => t.dataset["card"] === "stores")!;
+const price = c03.price[0]!;
+for (const back of [phoneBack, async (): Promise<void> => { one(p, ".head-back").click(); await wait(10); }]) {
+  scroll(200);
+  named(p, ".price-name", price.name).click();
+  assert.equal(stores().getAttribute("aria-expanded"), "true");
+  assert.equal(one(p, ".head-back").hidden, false);
+  scroll(20);
+  await back();
+  assert.equal(stores().getAttribute("aria-expanded"), "false");
+  assert.equal(one(p, ".head-back").hidden, true);
+  assert.equal(scroll(), 200);
+}
+
+// stores opened by their tile go back nowhere
+stores().click();
+assert.equal(one(p, ".head-back").hidden, true);
+stores().click();
+await wait(10);
+
+// a question: the asker and a place in its words; a change opened from that place, and each step back in turn
+const q1 = hard.view.questions[0]!, l1 = q1.links[0]!;
+assert.equal(all(p, ".question-row .way").length, 0, "a row that is itself to tap has no link in it");
+scroll(150);
+named(p, ".card-under", placeName("l1")).click();
+await wait(10);
+one(p, ".visit-page .changeable > button").click();
+await wait(10);
+assert.equal(all(p, ".question-screen").length, 1);
+await phoneBack();
+assert.equal(title(p), placeName("l1"), "back from a question opened on a place is the place");
+await phoneBack();
+assert.equal(head(p, "c03").getAttribute("aria-expanded"), "true", "what was open under a place and a question is still open");
+assert.equal(scroll(), 150);
+
+one(p, ".question-row").click();
+await wait(10);
+one(p, ".question-screen [data-answer]").click();
+named(p, ".asks", person(q1.asks[0]!.id)).click();
+assert.equal(title(p), placeName("town"));
+await button(p);
+named(p, ".question-text", l1.words).click();
+assert.equal(title(p), placeName("l1"));
+one(p, ".visit-page .changeable > button").click();
+await wait(10);
+await phoneBack();
+assert.equal(title(p), placeName("l1"));
+await phoneBack();
+assert.equal(one(p, ".question-screen .question-text").textContent.includes(q1.paragraphs[0]), true, "the question it was asked over");
+assert.equal(one(p, ".question-screen").classList.contains("picked"), true, "with the answer still picked");
+await phoneBack();
+assert.equal(all(p, ".question-screen").length, 0);
+assert.equal(scroll(), 150);
+
+// what is reported: which screen and from which, as ids
+const seen = reported.filter(([name]) => name === "screen").map(([, data]) => data);
+assert.ok(seen.length > 10);
+for (const data of seen) {
+  assert.deepEqual(Object.keys(data).sort(), ["from", "screen"]);
+  for (const id of Object.values(data)) assert.match(String(id), /^[a-z]+([/_][a-z0-9_]+)*$/);
+}
+assert.ok(seen.some((d) => d["screen"] === "place/l1" && d["from"] === "work"));
+assert.ok(seen.some((d) => d["screen"] === "work" && d["from"] === "place/l1"));
+assert.ok(seen.some((d) => d["screen"] === "stores" && d["from"] === "work"));
+assert.ok(seen.some((d) => d["screen"] === `question/${q1.question}` && d["from"] === "work"));
+
+// a name with no page is plain words
+const bare: Shown = { ...worded, view: { ...worded.view, places: worded.view.places.filter((x) => x.place === "town") } };
+p = await open(["place/hard"], bare);
+head(p, "c03").click();
+assert.ok(card(p, "c03").textContent.includes(placeName("l1")) && card(p, "c03").textContent.includes("Ask at the quay first."));
+assert.equal(card(p, "c03").querySelectorAll(".card-under .way, .card-words .way, .on-it .way").length, 0);
+assert.equal(card(p, "c01").querySelectorAll(".card-under .way").length, 1, "control: the town has a page");

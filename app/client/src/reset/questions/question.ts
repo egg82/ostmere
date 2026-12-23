@@ -58,7 +58,7 @@ class QuestionScreen implements Screen {
 
   draw(view: View): void {
     const asked = this.ctx.asking.asked(view);
-    if (!asked) return;
+    if (!asked || asked === this.asked) return;   // the same view again: what is picked stays
     const first = this.asked?.question !== asked.question;
     this.asked = asked;
     if (first) {
