@@ -1,20 +1,32 @@
 """The recorded opening on the new engine: "The order of beats, finishes and lines is exact, and each time agrees to within one bar of
 the card that brings it" (ruling 454), for every row of the first 512 seconds that waits for nothing."""
+from dataclasses import replace
+
 import pytest
 
 from tests.game.opening import plays
 from tests.game.opening.compare import Row, compared
-from tests.game.opening.player import play
+from tests.game.opening.player import Player, play, stops
 from tests.game.opening.waits import WAITS
 
-UNTIL = 512
+HALF, UNTIL = 300, 512
+ACTS = tuple(r for r in plays.rows("base") if r["kind"] == "act")
+pytestmark = pytest.mark.usefixtures("early")
 OFF = {74: 1, 75: 1, 76: 1, 87: 3, 107: -1, 108: -1, 109: -1, 126: -1}
 """Seconds that a row comes late, by its number in the recording. Every other row comes at its own second."""
 
 
 @pytest.fixture(scope="session")
-def seen() -> list[Row]:
-    return play((r for r in plays.rows("base") if r["kind"] == "act"), UNTIL).seen
+def early() -> Player:
+    """To the second the first tools are done. Timed apart from the rest of the play."""
+    return play((r for r in ACTS if r["at"] <= HALF), HALF)
+
+
+@pytest.fixture(scope="session")
+def seen(early: Player) -> list[Row]:
+    player = replace(early, seen=list(early.seen), refused=list(early.refused), filling=set(early.filling), open=set(early.open))
+    stops(player, (r for r in ACTS if r["at"] > HALF), UNTIL)
+    return player.seen
 
 
 @pytest.fixture(scope="session")
