@@ -13,8 +13,6 @@ UNCHARGED: Mapping[str, tuple[str, ...]] = {
     "nothing counts what it names yet": ("iv-7/r_road_plain_share", "iv-7/r_beacon_share", "iv-7/r_lodge_plain_share", "iv-7/r_lodge_drift",
                                          "v-1/r_stones_share"),
     "nothing in the economy says when it happens yet": ("ii-7/r_room_share", "iv-6/r_fresh_turn", "v-3/r_stay_go"),
-    "found by this check, with no ruling yet": ("ii-6/r_wake_again", "iii-7/r_toby_rope",
-                                                "v-2/r_job_cans", "v-5/r_light_day"),
 }
 
 

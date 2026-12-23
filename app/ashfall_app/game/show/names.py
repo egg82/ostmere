@@ -9,7 +9,7 @@ from ...economy.state import CardShare, Mix, QueuedMix, SkillAt, TapRule
 from ...engine.core.ids import CardId
 from ..screen import BillView, CardView, ClaimView, QuestionView, StoreView
 from ..told import EndedView, Spoken
-from ..work import DayView, Named
+from ..work import WORK, DayView, Named
 from ..actions import Refusal
 from .desk import Desk
 from .kept import kept_words
@@ -17,10 +17,6 @@ from .places import page_name
 from .said import called
 
 type Names = Mapping[tuple[Named, str], str]
-
-
-WORK = "hours"
-"""The item that an answer's hours of work are counted in."""
 
 
 def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, ...], stores: tuple[StoreView, ...], ended: tuple[EndedView, ...],
