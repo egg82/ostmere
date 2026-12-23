@@ -1,5 +1,6 @@
 """On the opening's own sheets: the queue's line is cut in on, and a rule's mix is on by the time the hands are free."""
 from functools import cache
+from itertools import pairwise
 
 import pytest
 
@@ -48,12 +49,13 @@ def test_the_run_has_the_hands_again_after_the_cure_though_a_rules_mix_is_on(set
     assert isinstance(was, QueuedRun) and isinstance(run, QueuedRun) and run.done > was.done > 0
 
 
-def test_with_the_page_open_it_comes_to_what_it_does_with_the_page_closed(set_up: Save) -> None:
-    made, save = catalogue()[0], set_up
-    for second in range(CUT + 1, END + 1):
+@pytest.mark.parametrize(("since", "until"), tuple(pairwise((CUT, UNDER_WAY, 41, END))))
+def test_with_the_page_open_it_comes_to_what_it_does_with_the_page_closed(set_up: Save, since: int, until: int) -> None:
+    """In three parts, each from where the one before it is held to come to."""
+    made, save = catalogue()[0], closed(since) if since > CUT else set_up
+    for second in range(since + 1, until + 1):
         save = visit(decode(encode(save)), made, second, False).save
-        if second in (UNDER_WAY, END):
-            assert save.economy == closed(second).economy, second
+    assert save.economy == closed(until).economy
 
 
 @pytest.mark.parametrize("cut", [4, 12, 21, 22, 23])
