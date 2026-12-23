@@ -96,9 +96,10 @@ def _said(d: Desk, part: Condition) -> str | None:
 
 def found_at(d: Desk, short: Iterable[StoreId]) -> str | None:
     """The level that the next of the first of these comes with: the lowest that a scene not yet played waits for, of a skill
-    the player has opened, with all else it waits for holding. None where a card on screen makes the store."""
+    the player has opened, with all else it waits for holding. None where a card of a stretch that has opened makes the store,
+    on screen yet or not."""
     for store in short:
-        if any(_makes(d, card, store) for card in d.cards):
+        if any(card.stretch in d.save.story.opened and _makes(d, card, store) for card in d.catalogue.cards.values()):
             continue
         waited = [level for beat in d.catalogue.beats.values()
                   if beat.id not in d.save.story.seen and any(m.store == store and not m.takes and d.facts.holds(m.when) for m in beat.moves)
