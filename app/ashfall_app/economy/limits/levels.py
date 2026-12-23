@@ -51,10 +51,10 @@ def _marks(level: Level) -> tuple[int, int]:
     return mark(level.level), mark(level.level if level.ends is None else level.ends)
 
 
-def _holding(town: Town, table: Table) -> set[StateId]:
+def _holding(town: Town, table: Table, levels: Mapping[StateId, Level]) -> set[StateId]:
     """Many levels are of one skill or store, so each of those is read once."""
     read, out = dict[tuple[Measures, str], int](), set[StateId]()
-    for state, level in town.plan.catalogue.levels.items():
+    for state, level in levels.items():
         of = (level.measures, level.of)
         there = read[of] if of in read else read.setdefault(of, READINGS[level.measures][0](town, table, level.of))
         mark = _marks(level)[1 if state in town.economy.tallies else 0]
@@ -64,14 +64,16 @@ def _holding(town: Town, table: Table) -> set[StateId]:
 
 
 def held(town: Town, table: Table) -> dict[StateId, bool]:
-    holding = _holding(town, table)
-    return {state: state in holding for state in town.plan.catalogue.levels}
+    levels = town.plan.catalogue.levels
+    holding = _holding(town, table, levels)
+    return {state: state in holding for state in levels}
 
 
 def kept(town: Town, table: Table) -> dict[str, int]:
     """A tally by the state's own name while it holds, for one whose end is not where it is set."""
-    levels, holding = town.plan.catalogue.levels, _holding(town, table)
-    return {state: 1 for state in levels if levels[state].ends is not None and state in holding}
+    levels = {state: level for state, level in town.plan.catalogue.levels.items() if level.ends is not None}
+    holding = _holding(town, table, levels)
+    return {state: 1 for state in levels if state in holding}
 
 
 def turns(catalogue: Catalogue) -> list[tuple[StoreId, int]]:
