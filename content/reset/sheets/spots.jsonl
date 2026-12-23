@@ -77,7 +77,7 @@
 {"id": "ridge_top", "picture": "town", "at": [291, 101], "for": "the top of the ridge, seen over the wall", "holds": 6, "row": [14, 0], "during": "i-1 to after-the-ending"}
 {"id": "rubble", "picture": "town", "at": [384, 160], "for": "RUBBLE, the stone heap; gone before the hut needs the ground", "holds": 1, "during": "i-1 to i-4"}
 {"id": "scrap_pile", "picture": "town", "at": [440, 158], "for": "the scrap pile", "holds": 1, "during": "i-1 to i-3"}
-{"id": "lean_to", "picture": "town", "at": [56, 152], "for": "LIE, under the lean-to", "holds": 1, "during": "i-1 to i-7"}
+{"id": "lean_to", "picture": "town", "at": [38, 242], "for": "the lean-to, in the open below the ruin's roof, and whoever lies in it", "holds": 1, "footprint": {"w": 68, "h": 50}, "box": [4, 196, 72, 246], "during": "i-0 to i-7"}
 {"id": "lies", "picture": "town", "at": [108, 158], "for": "LIES, the sick bed by the ruin wall", "holds": 1, "during": "i-4"}
 {"id": "ruin_wall_foot", "picture": "town", "at": [150, 216], "for": "the warm ground in front of the ruin wall", "holds": 3, "row": [20, 0], "during": "i-4 to i-5"}
 {"id": "pegged", "picture": "town", "at": [141, 275], "for": "PEGGED, the hide", "holds": 1, "during": "i-2 to i-4"}
@@ -214,3 +214,13 @@
 {"id": "follows", "picture": null, "at": null, "for": "no place of its own", "holds": 0}
 {"id": "work", "picture": null, "at": null, "for": "no place of its own", "holds": 0}
 {"id": "none", "picture": null, "at": null, "for": "no place of its own", "holds": 0}
+{"id": "stool", "picture": "town", "at": [331, 248], "for": "the player's first stool, at the right of the fire", "holds": 0, "footprint": {"w": 18, "h": 18}, "box": [331, 230, 349, 248], "during": "i-0 to i-1"}
+{"id": "seat", "picture": "town", "at": [358, 259], "for": "SEAT: whoever sits on that stool, their feet", "holds": 1, "during": "i-0 to i-1"}
+{"id": "roof_corner", "picture": "town", "at": [56, 152], "for": "LIE: on the ground under the ruin's roof, against the wall, before there is a lean-to", "holds": 1, "during": "i-0"}
+{"id": "damp_heap", "picture": "town", "at": [195, 173], "for": "the damp wood, by the end of the drying wall", "holds": 0, "footprint": {"w": 39, "h": 36}, "box": [195, 137, 234, 173], "during": "i-0"}
+{"id": "dry_stack", "picture": "town", "at": [4, 151], "for": "the dry wood, under the ruin's roof", "holds": 0, "footprint": {"w": 38, "h": 26}, "box": [4, 125, 42, 151], "during": "i-0"}
+{"id": "stone_pile", "picture": "town", "at": [346, 212], "for": "the stones brought in", "holds": 0, "footprint": {"w": 45, "h": 31}, "box": [346, 181, 391, 212], "during": "i-0"}
+{"id": "fireback", "picture": "town", "at": [230, 190], "for": "the stones stacked behind the first fire", "holds": 0, "footprint": {"w": 88, "h": 34}, "box": [230, 156, 318, 190], "during": "i-0 to i-1"}
+{"id": "birch", "picture": "town", "at": [368, 210], "for": "the birch trunk on the ground and its stump", "holds": 0, "footprint": {"w": 90, "h": 26}, "box": [368, 184, 458, 210], "during": "i-0 to i-3"}
+{"id": "first_snares", "picture": "town", "at": [429, 286], "for": "the three snares, by the birch", "holds": 0, "footprint": {"w": 46, "h": 70}, "box": [429, 216, 475, 286], "during": "i-0 to i-2"}
+{"id": "first_prints", "picture": "town", "at": [148, 196], "for": "one line of prints, from the gap to the larder", "holds": 0, "footprint": {"w": 156, "h": 56}, "box": [148, 140, 304, 196], "during": "i-0"}

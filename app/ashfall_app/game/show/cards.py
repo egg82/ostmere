@@ -7,7 +7,7 @@ from ...design.cards import ByParty, Card
 from ...design.conditions import Atom, Fact, Join, Value
 from ...design.evaluate import first
 from ...design.effects import Do
-from ...design.ids import PLAYER, BeatId, PersonId, StateId
+from ...design.ids import PLAYER, PersonId, StateId
 from ...design.saying.sums import NoNumber
 from ...economy.cardlife.parties import why_not
 from ...economy.cards import Wait, asks, goes_now, paces, state_of, waits
@@ -120,16 +120,13 @@ def _upside(d: Desk, card: Card) -> tuple[str, ...]:
     return () if "{" in said else (said,)
 
 
-LEFT: Mapping[StateId, tuple[Atom, str]] = {StateId("near_trees"): (Atom(Fact.SEEN, BeatId("K1")), "state:trees_left")}
-"""When a card says how many are left of what it cuts down, and its word (477). The sheets have no field for either."""
-
-
 def _left(d: Desk, card: Card) -> tuple[str, ...]:
-    town, said = d.at.town, list[str]()
-    for name, _ in card.standing.thins if card.standing else ():
-        if name in LEFT and d.facts.holds(LEFT[name][0]) and (n := left_standing(town.plan, town.economy.tallies, name)):
-            said.append(d.words.own[LEFT[name][1]].replace("{n}", str(n)))
-    return tuple(said)
+    """How many are left of what it cuts down, while the card says so and there are any (477)."""
+    town, says = d.at.town, card.standing and card.standing.says_left
+    if not card.standing or not says or not d.facts.holds(says.when):
+        return ()
+    left = (left_standing(town.plan, town.economy.tallies, name) for name, _ in card.standing.thins)
+    return tuple(d.words.own[f"state:{says.word}"].replace("{n}", str(n)) for n in left if n)
 
 
 def _done_times(d: Desk, card: CardId) -> tuple[Fraction, ...]:
