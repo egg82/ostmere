@@ -1,0 +1,30 @@
+[bent_blade]
+blade = ["1 | sub 5 1 9 10 | clear 0 3 4 7 | clear 4 5 2 5 | swap any iron", "rect 1 1 rust | each 4,2 7,6"]
+
+[shovel]
+shovel = "1"
+
+[thin_spear_head]
+head = ["1 | swap blue+light iron", "rect 1 1 wire | each 10,7 11,8 9,6"]
+
+[ground_meat]
+meat = "1"
+
+[near_snares]
+_stake = "1 | sub 2 0 4 12"
+knot_1 = ["_stake", "line 3 3 7 5 wire", "ring 9 8 wire | at 6 4", "rect 2 2 cord | at 2 3"]
+knot_2 = ["_stake", "line 3 3 7 5 wire", "ring 9 8 wire | at 6 4", "rect 2 1 cord | at 3 5", "rect 1 3 cord | at 2 3"]
+
+[hand_quern]
+_slab = "1 | sub 0 0 16 16 | trim | size 18 9 | ramp stone"
+quern = ["_slab | at 0 5", "_slab | sub 0 0 18 7 | size 16 7 | at 1 1", "rect 1 3 wood | at 13 -1", "rect 1 1 woodlight | at 13 -1"]
+
+[carts_and_sleds]
+_cart = "1 | clear 0 0 8 7"
+whole = "_cart"
+_body = "_cart | clear 24 14 9 10"
+one_wheel = ["_body | slope 5"]
+long = ["_cart | sub 0 0 20 24 | at 0 7", "_cart | sub 12 0 24 24 | at 12 3", "_cart | sub 18 0 18 24 | swap any wood | at 26 -1"]
+roofed = ["_cart", "rect 24 3 wood | slope -7 | at 9 0", "rect 24 1 woodlight | slope -7 | at 9 0", "rect 24 1 bark | slope -7 | at 9 3"]
+_bed = "1 | sub 9 2 24 14 | clear 0 0 1 1"
+sled = ["line 0 22 26 14 cord", "line 0 25 28 17 cord", "_body | sub 8 0 28 21 | at 24 -4", "line 26 18 50 11 woodlight", "line 26 19 50 12 bark", "line 30 21 56 13 woodlight", "line 30 22 56 14 bark"]

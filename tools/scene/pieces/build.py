@@ -1,0 +1,149 @@
+"""Cut and make the reset's buildings and props from the bought packs, as content/reset/sheets/pieces-*.jsonl names them.
+
+    python tools/scene/pieces/build.py [OUT] [--only ID ...]     # OUT defaults to $ASHFALL_ASSETS/art/pieces
+
+Writes OUT/<piece>/<state>.png and OUT/manifest.json: each piece's kind, states with their sizes, and a digest of what it
+was made from. Everything is worked at the packs' 1x and written at the scene's 2x; a piece stands on its bottom middle.
+Needs Pillow and the packs (~/src/time-fantasy, or TIME_FANTASY=...). The output is bought art: OUT is never inside the repo.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+import time
+import tomllib
+from collections.abc import Iterable, Mapping
+from pathlib import Path
+from typing import Any
+
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(HERE.parent))
+from draw import kit   # tools/scene, on the path from the line above
+from pieces import forms
+from pieces.ops import trim
+from pieces.recipe import SHAPES, States, states
+
+Row = dict[str, Any]
+Recipe = dict[str, str | list[str]]
+KINDS = ("building", "prop")
+
+
+def rows(sheets: Path = ROOT / "content/reset/sheets") -> list[Row]:
+    lines = [line for f in sorted(sheets.glob("pieces-*.jsonl")) for line in f.read_text().splitlines()]
+    return [r for r in map(json.loads, lines) if r["kind"] in KINDS]
+
+
+def recipes(where: Path = HERE / "recipes") -> dict[str, Recipe]:
+    """Every theme's recipes in one table; a piece is in one theme only."""
+    out: dict[str, Recipe] = {}
+    for f in sorted(where.glob("*.toml")):
+        for piece, recipe in tomllib.loads(f.read_text()).items():
+            if piece in out:
+                raise ValueError(f"{piece} has two recipes")
+            out[piece] = recipe
+    return out
+
+
+def not_made() -> dict[str, dict[str, str]]:
+    """`missing`: pieces the packs can't give, each with its reason. `left`: pieces nobody has worked on yet."""
+    return tomllib.loads((HERE / "not_made.toml").read_text())
+
+
+def parts(row: Row) -> list[Row]:
+    return row.get("parts") or ([row] if "pack" in row else [])
+
+
+def cut(part: Row, packs: Path) -> Image.Image:
+    img = Image.open(packs / part["pack"] / part["file"]).convert("RGBA")
+    x, y, w, h = part.get("box") or (0, 0, *img.size)
+    if x < 0 or y < 0 or x + w > img.width or y + h > img.height:
+        raise ValueError(f"{part['file']}: box {part['box']} is outside {img.size}")
+    return img.crop((x, y, x + w, y + h))
+
+
+def borrowed(recipe: Recipe) -> set[str]:
+    """The other pieces a recipe takes states from."""
+    layers = [t for v in recipe.values() for t in ([v] if isinstance(v, str) else v)]
+    starts = [t.split("|")[0].split() for t in layers]
+    return {s[0].rpartition(".")[0] for s in starts if s[0] not in SHAPES and "." in s[0]}
+
+
+def in_order(wanted: Iterable[str], book: Mapping[str, Recipe]) -> list[str]:
+    """The wanted pieces and those they borrow from, each after what it borrows."""
+    out: list[str] = []
+
+    def add(piece: str, asked: tuple[str, ...]) -> None:
+        if piece in asked:
+            raise ValueError(f"recipes go round in a ring: {' '.join((*asked, piece))}")
+        for other in sorted(borrowed(book.get(piece, {}))):
+            add(other, (*asked, piece))
+        if piece not in out:
+            out.append(piece)
+    for piece in wanted:
+        add(piece, ())
+    return out
+
+
+def make(row: Row, book: Mapping[str, Recipe], packs: Path, done: Mapping[str, States]) -> States:
+    cuts = [cut(p, packs) for p in parts(row)]
+    draw = forms.FORMS.get(row["id"])
+    return states(book.get(row["id"], {}), cuts, done, draw(cuts) if draw else None)
+
+
+def digest(row: Row, made: States, packs: Path) -> str:
+    """Of the row, the files it was cut from and the pixels that came out."""
+    h = hashlib.sha256(json.dumps(row, sort_keys=True).encode())
+    for f in sorted({f"{p['pack']}/{p['file']}" for p in parts(row)}):
+        h.update((packs / f).read_bytes())
+    for name in sorted(made):
+        h.update(name.encode() + made[name].tobytes())
+    return h.hexdigest()
+
+
+def write(out: Path, table: Mapping[str, Row], order: Iterable[str], book: Mapping[str, Recipe], packs: Path) -> dict[str, Row]:
+    done: dict[str, States] = {}
+    manifest: dict[str, Row] = {}
+    for piece in order:
+        done[piece] = make(table[piece], book, packs, done)
+        shown = {n: kit.up(trim(i)) for n, i in done[piece].items() if not n.startswith("_")}
+        folder = out / piece
+        folder.mkdir(parents=True, exist_ok=True)
+        for old in set(folder.glob("*.png")) - {folder / f"{n}.png" for n in shown}:
+            old.unlink()
+        for name, img in shown.items():
+            img.save(folder / f"{name}.png")
+        manifest[piece] = {"id": piece, "kind": table[piece]["kind"], "digest": digest(table[piece], done[piece], packs),
+                           "states": {n: {"file": f"{piece}/{n}.png", "size": list(i.size)} for n, i in shown.items()}}
+    return manifest
+
+
+def main() -> int:
+    ask = argparse.ArgumentParser(description="Make the reset's buildings and props.")
+    assets = os.environ.get("ASHFALL_ASSETS")
+    ask.add_argument("out", nargs="?", type=Path, default=Path(assets) / "art/pieces" if assets else None)
+    ask.add_argument("--only", nargs="+", default=None)
+    args = ask.parse_args()
+    if args.out is None:
+        ask.error("name a directory or set ASHFALL_ASSETS")
+    out = args.out.expanduser().resolve()
+    if out.is_relative_to(ROOT):
+        ask.error("the output is bought art and never goes inside the repo")
+    began, table, book = time.monotonic(), {r["id"]: r for r in rows()}, recipes()
+    order = in_order(args.only or [i for i in table if i in book or i in forms.FORMS], book)
+    manifest = write(out, table, order, book, kit.TF)
+    file = out / "manifest.json"
+    kept: dict[str, Row] = json.loads(file.read_text()) if args.only and file.exists() else {}
+    file.write_text(json.dumps(kept | manifest, indent=1, sort_keys=True) + "\n")
+    print(f"event=pieces_built pieces={len(manifest)} states={sum(len(p['states']) for p in manifest.values())} "
+          f"seconds={time.monotonic() - began:.1f}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

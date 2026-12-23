@@ -1,0 +1,14 @@
+"""Pieces, or some of their states, that need a function: what a stack of layers can't say. Each takes the row's parts,
+cut, and gives states by name; a recipe of the same piece may build on them."""
+from __future__ import annotations
+
+from collections.abc import Callable, Sequence
+
+from PIL import Image
+
+from pieces.forms import animals, land
+from pieces.recipe import States
+
+Form = Callable[[Sequence[Image.Image]], States]
+FORMS: dict[str, Form] = {
+    "deer_and_elk": animals.deer_and_elk, "second_ridge": land.second_ridge, "short_drying_wall": land.short_drying_wall}

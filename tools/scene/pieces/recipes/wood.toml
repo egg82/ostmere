@@ -1,0 +1,52 @@
+[logs_on_end]
+_a = "1 | sub 0 3 10 15"
+_b = "1 | sub 18 0 8 13"
+_c = "1 | sub 48 17 10 9"
+_d = "1 | sub 37 16 8 10"
+_ring = ["_b | at 24 0", "_d | at 12 5", "_c | at 38 4", "_a | sub 0 0 9 14 | at 1 8", "_b | at 50 8"]
+dry = ["1 | sub 19 0 7 13 | at 24 0", "1 | sub 49 16 10 10 | each 11,4 36,4", "1 | sub 19 0 7 13 | each 2,8 49,8"]
+wet = "dry | ramp wetwood"
+
+[single_logs]
+dry = "1 | row 3 25"
+wet = "dry | ramp wetwood"
+laid_out = ["dry", "wet | at 0 9", "dry | at 0 18"]
+
+[ruin_beams]
+_post = "2 | sub 0 0 6 64 | ramp greywood"
+_beam = "2 | sub 5 8 33 6 | ramp greywood"
+_log = "1 | ramp greywood"
+_short = "_post | sub 0 0 6 34"
+beams_1 = ["_beam | row 2 30 | at 3 9", "_post | sub 0 0 6 48 | each 0,0 30,0 60,0"]
+beams_2 = ["_beam | at 3 9", "_beam | slope 26 | at 34 12", "_post | sub 0 0 6 48 | each 0,0 30,0 60,0"]
+beams_3 = ["_beam | slope 26 | at 34 12", "_post | sub 0 0 6 48 | each 0,0 30,0", "_short | at 60 14"]
+beams_4 = ["_post | sub 0 0 6 48 | each 0,0 30,0", "_beam | row 2 30 | at 34 43"]
+beams_5 = ["_post | sub 0 0 6 48 | lean 14 | at 0 0", "_post | sub 0 0 6 48 | at 34 0", "_beam | at 42 43"]
+beams_6 = ["_short | at 0 14", "_post | sub 0 0 6 48 | lean -16 | at 24 0", "_log | at 44 36"]
+beams_7 = ["_short | sub 0 14 6 20 | at 0 28", "_beam | row 2 30 | at 8 41", "_log | at 34 33"]
+beams_8 = ["_log | at 0 0", "_log | flip | at 24 6", "_beam | at 8 14"]
+old_poles = "_beam | row 2 28 | each 2,10 0,15 5,5 9,0"
+
+[smoking_rack]
+_poles = "1 | drop blue | clear 18 28 10 26 | swap any wood"
+_bay = ["_poles | sub 5 8 32 6 | at 5 8", "_poles | sub 5 24 32 6 | at 5 24", "_poles | sub 0 0 6 52 | each 0,0 36,0"]
+plain = "_bay"
+greased = ["_bay", "rect 6 7 bark | each 0,36 36,36", "rect 2 7 grease | each 1,36 37,36"]
+thorned = ["_bay", "2 | ramp dead | sub 0 0 12 14 | each -4,36 32,36", "2 | ramp dead | sub 0 0 12 14 | flip | each -3,40 33,40"]
+
+[indoor_rack]
+
+bare = ["smoking_rack._poles | sub 5 8 22 6 | at 4 4", "smoking_rack._poles | sub 0 0 6 30 | each 0,0 24,0"]
+hung = ["bare", "pegged_pelts._meat | row 5 4 | at 6 9"]
+
+[pole_bridge]
+bridge = "1 | halve"
+planks = "1 | halve | sub 4 9 45 25"
+
+[signpost]
+bare = ["1", "rect 12 4 wood | at 2 3", "rect 12 1 woodlight | at 2 3", "rect 8 1 wooddark | at 4 5"]
+wool = ["bare", "rect 2 1 wool | at 11 7", "rect 1 2 wool | at 12 8"]
+
+[gate_lanterns]
+lantern = "1 | swap blue blackiron"
+stakes = "2"
