@@ -7,8 +7,8 @@ from tests.design.design_sheets import SHEETS
 from tests.design.test_compile_sheets import files
 
 OPENING = SHEETS.parent / "opening"
-LISTS = ("thresholds.jsonl", "owed.jsonl")
-"""Read by no compiler: the levels that set a state, and what no sheet has a field for."""
+OWED = "owed.jsonl"
+"""Read by no compiler: what no sheet has a field for."""
 type Row = dict[str, Any]
 
 
@@ -19,6 +19,6 @@ def rows(kind: str) -> tuple[Row, ...]:
 
 def with_the_opening() -> dict[str, str]:
     """The sheets as they will be: the opening is `i-0`, and `i-1` opens as it ends."""
-    found = files() | {f"i-0/{p.name}": p.read_text(encoding="utf-8") for p in OPENING.iterdir() if p.name not in LISTS}
+    found = files() | {f"i-0/{p.name}": p.read_text(encoding="utf-8") for p in OPENING.iterdir() if p.name != OWED}
     first = json.loads(found["i-1/stretch.json"]) | {"opens": json.loads(found["i-0/stretch.json"])["ends"]}
     return found | {"i-1/stretch.json": json.dumps(first)}

@@ -6,8 +6,8 @@ from typing import Any
 
 import pytest
 import sheet_model
-from design_sheets import SHEETS
-from sheet_said import Rows, rows
+from tests.design.design_sheets import SHEETS
+from tests.design.sheet_said import Rows, rows
 
 from ashfall_app.design.cards import Again
 from ashfall_app.design.catalogue import Catalogue

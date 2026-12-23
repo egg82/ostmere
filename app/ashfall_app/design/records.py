@@ -18,6 +18,30 @@ class StateKind(Enum):
     COUNT = "count"
 
 
+class Measures(Enum):
+    """What a level is of."""
+
+    STORE = "store"
+    SKILL = "skill"
+    NEED = "need"
+    RUNNING = "running"
+    """1 while the card has hands on it or somebody out, else 0."""
+
+
+@dataclass(frozen=True)
+class Level:
+    """The amount that sets a state, and the one that ends it. Between the two the state stays as it was."""
+
+    measures: Measures
+    of: str
+    """The store, skill, need or card."""
+    at_most: bool
+    """It is set at `level` and under, and ends above `ends`. Else it is set at `level` and over, and ends below `ends`."""
+    level: Fraction
+    ends: Fraction | None
+    """None where the state ends as soon as `level` doesn't hold."""
+
+
 @dataclass(frozen=True)
 class StateDef:
     id: StateId
@@ -38,6 +62,8 @@ class StateDef:
     """On a store's empty state: what burns from it, first to stop first."""
     stretch: StretchId = StretchId("")
     """The sheet it is in. "" for one the game gives (EN14), there from the first day."""
+    level: Level | None = None
+    """On a measured flag: the amount that sets it (economy/limits/levels.py)."""
 
 
 @dataclass(frozen=True)
