@@ -94,6 +94,9 @@ home, one scene, any `at_once` scenes, then talk.
   each.
 - **Hushes (EN12).** `StateDef.hushes` is the hushing state's stretch. The compile step joins "that state doesn't hold" to the
   `when` of every scene and line of an earlier stretch, by `Stretch.order`, so nothing looks for it at run time.
+- **A stretch that has opened stays open, and the same goes for its end.** The compile step joins `Fact.OPENED` with the stretch's id
+  to what belongs to the stretch, never the `opens` tree. The story tests `Stretch.opens` until it first holds, and the save
+  keeps that it has. `closes` is read live.
 - **Dawn is fixed at `new_save`** from the player's time zone, then every 86,400 seconds. Clock changes and a move of time
   zone don't shift it.
 - **Amounts are exact.** `Fraction` in records, integer engine units in the save. The sheets are to write an exact third as a

@@ -2,15 +2,21 @@
 import json
 from functools import cache
 
+import pytest
 import sheet_model
 from design_sheets import SHEETS
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found, compile_sheets
 from ashfall_app.design.compile.census import census
-from ashfall_app.design.compile.source import read
+from ashfall_app.design.compile.source import Source, read
+from ashfall_app.design.conditions import Atom, Condition, Fact, Join
+from ashfall_app.design.effect_sheets import by_kind, known
 from ashfall_app.design.effects import CardTarget, SceneTarget
+from ashfall_app.design.evaluate import reads
+from ashfall_app.design.ids import StretchId
 from ashfall_app.design.records import Slot
+from ashfall_app.design.targets import Targets
 
 
 @cache
@@ -62,3 +68,37 @@ def test_every_card_and_scene_an_effect_names_is_a_record() -> None:
         scenes |= {t.beat for t in targets if isinstance(t, SceneTarget)}
     assert cards and cards <= made.cards.keys()
     assert scenes and scenes <= made.beats.keys()
+
+
+def _opened(when: Condition) -> list[str]:
+    """The stretches a tree needs open: its own atom, or one joined with `&` at the top."""
+    parts = when.parts if isinstance(when, Join) and when.every else (when,)
+    return [p.name for p in parts if isinstance(p, Atom) and p.fact is Fact.OPENED]
+
+
+def test_a_record_reads_that_its_stretch_has_opened_and_never_how() -> None:
+    made = compiled()
+    gated = {f"{kind}/{r.id}": (r.stretch, r.when) for kind, rs in (("beat", made.beats), ("question", made.questions), ("card", made.cards))
+             for r in rs.values()}
+    gated |= {f"line/{r.id}": (r.stretch, r.when) for rs in made.lines.values() for r in rs if isinstance(r.where, Slot)}
+    gated |= {f"rate/{e.id}": (StretchId(e.id.split("/")[0]), e.when) for e in made.effects.values() if e.id.count("/") == 1}
+    assert {name.split("/")[0] for name in gated} == {"beat", "question", "card", "line", "rate"}
+    assert not [name for name, (stretch, when) in gated.items() if _opened(when) != [stretch]]
+    ids = {s.id for s in made.stretches}
+    assert all(set(_opened(crew.when)) <= ids and _opened(crew.when) for crew in made.crews)
+    assert all(_opened(case.when) for cases in made.people.values() for case in cases)
+    assert not any(name[0] is Fact.OPENED for s in made.stretches for tree in (s.opens, s.ends) for name in reads(tree))
+
+
+def test_a_gift_can_be_multiplied_by_a_count_and_by_nothing_else() -> None:
+    rows = read(files())
+    src = Source(rows, Targets((r for _, r in rows["targets"]), known(by_kind(files()))))
+    count, flag = (next(r["id"] for _, r in rows["states"] if r["kind"] == kind) for kind in ("count", "flag"))
+    gift = {"when": "always", "what": "meals", "amount": 10}
+    assert [(m.each, m.amount) for m in src.moves({"gives": [gift, gift | {"each": count}], "takes": [gift | {"each": count}]})] == [
+        (None, 10), (count, 10), (count, 10)]
+    for wrong in ({"each": flag}, {"each": "unheard_of"}, {"each": count, "amount": "all"}):
+        with pytest.raises(ValueError, match="each: "):
+            src.moves({"gives": [gift | wrong]})
+    beat = next(r for _, r in rows["beats"])
+    assert not list(census({"beats": [("", beat | {"gives": [gift | {"each": count}], "takes": [gift | {"each": count}]})]}))

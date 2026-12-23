@@ -10,13 +10,13 @@ CASES = "when"
 CARRIED = {
     "stretch": "id opens ends closes[].when closes[].offers closes[].cards closes[].talk",
     "states": "id kind values start rule[].when rule[].value fixed odd hushes nightly.when nightly.stones on_board",
-    "beats": "id when lands light who place backdrop sets.* gives[].when gives[].what gives[].amount takes[].when takes[].what "
-             "takes[].amount takes[].leaves says repeats at_once waits_for reopens[].when reopens[].card clears[].when "
-             "clears[].scene clears[].states",
+    "beats": "id when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
+             "takes[].when takes[].what takes[].each takes[].amount takes[].leaves says repeats at_once waits_for "
+             "reopens[].when reopens[].card clears[].when clears[].scene clears[].states",
     "offers": "id when who place told holds pick again answers[].* change.until change.answers[].* left.sets.* left.soon "
-              "left.cost.* left.gives[].when left.gives[].what left.gives[].amount",
+              "left.cost.* left.gives[].when left.gives[].what left.gives[].each left.gives[].amount",
     "answer": "id card when counts sets.* cost.* cost[].when cost[].cost.* grey grey[].when grey[].line gives[].when "
-              "gives[].what gives[].amount",
+              "gives[].what gives[].each gives[].amount",
     "play": "id when kind stages place inputs.* inputs[].when inputs[].inputs.* work_hh work_hh[].when work_hh[].work_hh skill "
             "skill[].when skill[].skill hours_out hours_out[].when hours_out[].hours needs[].stage needs[].until pays[].when "
             "pays[].stage pays[].amount pays[].acts.* brings.* marks[].when marks[].sets.* outcomes[].id outcomes[].when "

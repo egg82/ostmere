@@ -6,9 +6,9 @@ from dataclasses import dataclass, field
 from typing import Any, TypeGuard
 
 from ...engine.core.ids import StoreId
-from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Join, Not
+from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Fact, Join, Not
 from ..effects import Bound
-from ..ids import StretchId
+from ..ids import StateId, StretchId
 from ..parse import parse
 from ..records import Move, Stretch
 from ..targets import Targets, exact, names
@@ -71,6 +71,8 @@ class Source:
     """The same for a stretch's daily talk."""
     hushed: dict[str, list[Condition]] = field(default_factory=dict[str, list[Condition]])
     """That no later stretch's `hushes` state holds (EN12)."""
+    kinds: dict[str, str] = field(default_factory=dict[str, str])
+    """Each state's kind."""
 
     def __post_init__(self) -> None:
         for order, (at, r) in enumerate(self.rows["stretch"]):
@@ -81,6 +83,7 @@ class Source:
                     self.shut.setdefault(name, []).append(bar)
                 for name in entry.get("talk", ()):
                     self.quiet.setdefault(name, []).append(bar)
+        self.kinds = {r["id"]: r["kind"] for _, r in self.rows["states"]}
         for at, r in self.rows["states"]:
             if r.get("hushes"):
                 for older in self.stretches.values():
@@ -100,8 +103,8 @@ class Source:
         return self.parsed[words]
 
     def opened(self, at: str, when: Condition, *more: Condition) -> Condition:
-        """With the stretch's `opens` joined: nothing of a stretch takes part before it (EN1)."""
-        return both(self.stretches[at].opens, when, *more)
+        """With the stretch having opened joined: nothing of a stretch takes part before it (EN1)."""
+        return both(Atom(Fact.OPENED, self.stretches[at].id), when, *more)
 
     def cases[T](self, value: Any, key: str, make: Callable[[Any], T]) -> Cases[T]:
         """A value, or the sheets' list of {"when", key}, first match first."""
@@ -119,8 +122,12 @@ class Source:
         row = rows[0]
         store, amount = names(row, "ids")[0], g["amount"]
         self.targets.target("store", store)
+        each = g.get("each")
+        if each is not None and (self.kinds.get(each) != "count" or amount in PARTS):
+            raise ValueError(f"each: {each!r} is no count, or the amount is a part of the store")
         return Move(self.when(g["when"]), StoreId(store), PARTS[amount] if amount in PARTS else exact(amount), takes,
-                    amount in PARTS, exact(g.get("leaves", 0)), None if row.get("upto") is None else Bound(row["upto"]))
+                    amount in PARTS, exact(g.get("leaves", 0)), None if row.get("upto") is None else Bound(row["upto"]),
+                    None if each is None else StateId(each))
 
     def each[T](self, kind: str, make: Callable[[str, Json], T]) -> Iterator[tuple[str, T]]:
         """Every record of a kind made, or a problem that names it."""

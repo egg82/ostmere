@@ -18,7 +18,7 @@ from . import story
 from .cards import Cards
 from .census import census
 from .page import Pages
-from .source import Json, Source, both, read
+from .source import Json, Source, read
 
 
 @dataclass(frozen=True)
@@ -65,7 +65,7 @@ def _effects(src: Source, files: Mapping[str, str]) -> dict[EffectId, Effect]:
     for name, e in made.effects.items():
         if name.rsplit("/", 2)[-2] in ("gives", "takes"):
             continue
-        out[name] = replace(_bared(e), when=both(src.stretches[rates[name]].opens, e.when) if name in rates else e.when)
+        out[name] = replace(_bared(e), when=src.opened(rates[name], e.when) if name in rates else e.when)
         assert len(cards_of(out[name])) == len(cards_of(e))
     return out
 

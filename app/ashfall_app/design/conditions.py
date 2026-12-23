@@ -9,7 +9,7 @@ from .ids import PersonId
 
 
 class Fact(Enum):
-    """The kinds of thing a condition reads. The value is the word before the colon in the sheets."""
+    """The kinds of thing a condition reads. The value is the word before the colon in the sheets, but for OPENED."""
 
     STATE = "state"
     SEEN = "seen"
@@ -21,6 +21,9 @@ class Fact(Enum):
     VISITED = "visited"
     SENT = "sent"
     PARTY = "party"
+    OPENED = "opened"
+    """That a stretch's `opens` has held once, by the stretch's id. The save keeps it, and it never stops holding. No sheet
+    writes it: the compile step joins it to what belongs to the stretch."""
 
 
 class Op(Enum):

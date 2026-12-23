@@ -112,7 +112,7 @@ class Card:
     stretch: StretchId
     place: PlaceId
     when: Condition
-    """With the stretch's `opens` and every later `closes` already joined to it (EN1, EN34)."""
+    """With the stretch having opened (`Fact.OPENED`) and every later `closes` already joined to it (EN1, EN34)."""
     doer: Doer
     stages: int | None
     """None can be done as often as the player likes, and is what a standing card has."""
