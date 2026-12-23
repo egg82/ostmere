@@ -39,3 +39,6 @@ collar = { a = "iron1", b = "iron3", rows = ".bb. b..a b..a .aa." }
 
 [small_furnace]
 furnace = "1 | clear 0 0 5 3 | clear 15 0 9 3"
+
+[iron_seal]
+seal = ["1 | ramp iron", "rect 1 5 iron0 | each 7,6", "rect 5 1 iron0 | each 5,8", "rect 1 1 iron0 | each 5,6 9,10"]

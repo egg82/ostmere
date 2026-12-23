@@ -118,3 +118,8 @@ whole = ["steep_roofs._house", "steep_roofs._thatched"]
 [gallery_board]
 _board = "1"
 across = ["cage_and_drum.frame", "_board | sub 0 0 30 12 | row 2 30 | at 2 34"]
+
+[daubed_post]
+_daub = "stake_rings.wall_3 | ramp ash"
+walls = ["_daub", "_daub | speck ash2 1.0 | fade 0.72 | clear 0 0 100 3", "rect 92 1 ash1 | at 0 35"]
+whole = ["walls | sub 2 8 72 30 | at 8 44", "stake_rings.store | sub 35 45 18 29 | at 35 45", "stake_rings.roof | sub 0 0 88 49"]

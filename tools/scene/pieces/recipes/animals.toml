@@ -39,21 +39,21 @@ lantern_head = ["_grey | clear 0 0 16 7", "2 | sub 3 9 10 10 | swap blue+green s
 sitting = ["_grey | sub 0 0 16 15 | at 0 4", "_grey | sub 0 19 16 6 | size 16 4 | at 0 18"]
 
 [brass_dog]
-_ribs = ["rect 2 3 ink | row 5 5 | at 1 0", "rect 2 4 ink | row 5 5 | at 0 3", "rect 2 2 ink | row 5 5 | at 1 7"]
+_ribs = { rows = "swwwsswwwsswwwsswwwsswwws. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. .kklmskklmskklmskklmskklms .kklmskklmskklmskklmskksss ..kkssskklmskklmskksss.... ........kkssskksss........ ..........................", k = "ink", l = "brass3", m = "brass2", s = "brass1", w = "bone3" }
 _sit = "wolf_low.sitting | trim"
 _lie = "wolf_low.lying | trim"
 _bone = "1 | ramp bone"
 _brass = "1 | ramp brass"
-walk_1 = ["_bone | sub 0 0 65 66", "_brass | sub 18 30 26 22 | at 18 30", "_ribs | at 20 41"]
-stand = ["_bone | sub 65 0 65 66", "_brass | sub 83 30 26 22 | at 18 30", "_ribs | at 20 41"]
-walk_2 = ["_bone | sub 130 0 65 66", "_brass | sub 148 30 26 22 | at 18 30", "_ribs | at 20 41"]
-sitting = ["_sit | ramp bone", "_sit | ramp brass | sub 18 10 14 14 | at 18 10", "_ribs | sub 0 2 11 7 | slope 4 | at 19 17"]
-lying = ["_lie | ramp bone", "_lie | ramp brass | sub 18 5 26 13 | at 18 5", "_ribs | sub 0 2 23 7 | at 19 11"]
+walk_1 = ["_bone | sub 0 0 65 66", "_brass | mul 0.88 0.85 0.85 | sub 18 30 26 22 | at 18 30", "_ribs | at 18 41"]
+stand = ["_bone | sub 65 0 65 66", "_brass | mul 0.88 0.85 0.85 | sub 83 30 26 22 | at 18 30", "_ribs | at 18 41"]
+walk_2 = ["_bone | sub 130 0 65 66", "_brass | mul 0.88 0.85 0.85 | sub 148 30 26 22 | at 18 30", "_ribs | at 18 41"]
+sitting = ["_sit | ramp bone", "_sit | ramp brass | mul 0.88 0.85 0.85 | sub 18 10 14 14 | at 18 10", "_ribs | sub 0 0 15 9 | slope 5 | at 17 14"]
+lying = ["_lie | ramp bone", "_lie | ramp brass | mul 0.88 0.85 0.85 | sub 18 5 26 13 | at 18 5", "_ribs | at 18 7"]
 ribs = "lying | mul 0.68 0.68 0.72"
 
 [hanging_deer]
-_deer = "1 | sub 7 14 30 29 | turn | clear 18 0 12 30"
-deer = ["rect 44 4 wooddark", "rect 44 2 wood", "line 17 3 17 9 cord", "line 21 3 20 9 cord", "rect 2 9 deer1 | at 17 9", "rect 2 9 deer2 | at 20 9", "rect 2 2 outline | each 17,8 20,8", "_deer | at 6 16", "rect 2 10 deer1 | at 20 32", "rect 2 11 deer2 | at 17 33", "rect 2 1 outline | each 20,42 17,44"]
+_hung = { rows = "...........ommddo......... ...........ommddo......... ...........ommddo......... ...........ommddo......... ..........ommoddo......... ..........ommoddo......... ..........ommoddo......... ..........ommoddo......... ..........ommoddo......... ...........ommoddo........ ...........ommoddo........ ..........oommoddmo....... .........ommmmmmmmmo...... .........ommmmmmmddooo.... .........ommmmmmmmmmppo... .........oppmmmmmmddopo... .........oppmmmmmmmmmppo.. .........oppmmmmmmmddopo.. .........oppmmmmmmmddoppo. .........oppmmmmmmmddooo.. .........oppmmmmmmmddo.... .........oppmmmmmmmddo.... ........oppmmmmmmmmddo.... ........oppmmmmmmmmddo.... ........oppmmmmmmmmddo.... .......oppmmmmmmmmmddo.... .......oppmmmmmmmmddo..... .......oppmmmmmmmmddo..... .......oppmmmmmmmmddo..... .......oppmmmmmmmmddo..... ........oppmmmmmmmddo..... ........oppmmmmmmmddo..... ........oppmmmmmmmmddo.... .......oppmmmmmmmmmddo.... .......oppmmmmmmmmmddo.... ......oppmmmmmmmmmmddo.... ......oppooppmmmmmmddo.o.. .....omddoomddmmmmmddoodo. .....oddo..oddmmmmmddodoo. .....oddo..oddommmmmddoodo ......ommo.odoommmmmdoddo. ......ommooddoommmmmmdoo.. ......ommooddoommmmmmmo... ......ommooddo.ommmmmmo... .......oomoddo.ommommmo... .......oomoddo.ommmmmmo... ........oo.oddoommmmmmo... ...........oodoommmmmo.... ...........oodo.ommmmo.... ............oo..ommmo..... ................ooooo..... .................ooo......", o = "deer0", d = "deer1", m = "deer2", p = "deer3" }
+deer = ["_hung | at 6 3", "rect 40 4 wooddark", "rect 40 2 wood", "rect 5 2 cord | at 17 7"]
 
 [hens]
 hen_left_1 = "1 | sub 0 36 42 36"
@@ -92,3 +92,44 @@ right_step_2 = "1 | sub 96 96 48 48 | swap brown+yellow+red+green greywood"
 up_step_1 = "1 | sub 0 144 48 48 | swap brown+yellow+red+green greywood"
 up_stand = "1 | sub 48 144 48 48 | swap brown+yellow+red+green greywood"
 up_step_2 = "1 | sub 96 144 48 48 | swap brown+yellow+red+green greywood"
+
+[hare]
+_left = "1 | sub 0 36 126 36 | ramp deer"
+_right = "1 | sub 0 72 126 36 | ramp deer"
+_left_eared = ["_left | sub 0 0 126 23 | at 0 -2", "_left | sub 0 21 126 15 | at 0 21"]
+_right_eared = ["_right | sub 0 0 126 24 | at 0 -2", "_right | sub 0 22 126 14 | at 0 22"]
+left_1 = "_left_eared | sub 0 0 42 38"
+left_2 = "_left_eared | sub 42 0 42 38"
+left_3 = "_left_eared | sub 84 0 42 38"
+right_1 = "_right_eared | sub 0 0 42 38"
+right_2 = "_right_eared | sub 42 0 42 38"
+right_3 = "_right_eared | sub 84 0 42 38"
+leap = ["oval 16 3 outline | fade 0.4 | at 16 35", "right_3 | dust frost 1 | clear 23 0 19 25 | at 0 -3", "right_3 | sub 23 0 19 25 | at 23 -3"]
+
+[draught_horse]
+_tack = ["line 4 0 0 11 outline", "line 5 0 1 11 tan1", "line 6 0 2 11 outline", "line 3 6 27 6 outline", "line 4 7 27 7 tan1"]
+_left = "1 | sub 0 64 180 64"
+_right = "1 | sub 0 128 180 64"
+left_1 = ["_left | sub 0 0 60 64", "_tack | at 17 35"]
+left_2 = ["_left | sub 60 0 60 64", "_tack | at 17 35"]
+left_3 = ["_left | sub 120 0 60 64", "_tack | at 17 35"]
+right_1 = ["_right | sub 0 0 60 64", "_tack | flip | at 15 35"]
+right_2 = ["_right | sub 60 0 60 64", "_tack | flip | at 15 35"]
+right_3 = ["_right | sub 120 0 60 64", "_tack | flip | at 15 35"]
+mid_step = "left_1"
+
+[tahr]
+_goat = "1 | swap grey+green+blue+light deer"
+left_1 = "_goat | sub 0 36 42 36"
+left_2 = "_goat | sub 42 36 42 36"
+left_3 = "_goat | sub 84 36 42 36"
+right_1 = "_goat | sub 0 72 42 36"
+right_2 = "_goat | sub 42 72 42 36"
+right_3 = "_goat | sub 84 72 42 36"
+standing = "left_2"
+broken_horn = "left_2 | clear 6 8 14 6"
+very_small = "left_2 | trim | halve"
+
+[goat_toys]
+chalk = "1 | speck black 1.0 | rim white | drop dark"
+whittled = "1 | trim | ramp wood | halve"

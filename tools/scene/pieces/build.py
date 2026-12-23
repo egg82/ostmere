@@ -51,7 +51,7 @@ def recipes(where: Path = HERE / "recipes") -> dict[str, Recipe]:
 
 
 def not_made() -> dict[str, dict[str, str]]:
-    """`missing`: pieces the packs can't give, each with its reason. `left`: pieces nobody has worked on yet."""
+    """`missing`: pieces the packs can't give, each with its reason. `left`: pieces still to make."""
     return tomllib.loads((HERE / "not_made.toml").read_text())
 
 

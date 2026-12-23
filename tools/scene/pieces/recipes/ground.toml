@@ -135,8 +135,8 @@ sprouts = ["seed_cloth.cloth", "1 | sub 0 0 9 12 | trim | each 5,3 14,5"]
 
 [frost_things]
 _bucket = "2 | sub 0 0 18 17"
-_lizard = { o = "blackiron1", k = "blackiron0", y = "brass4", w = "white", rows = ".ooooo.... oywooyo... ooooooookk kkkyookyok ..kkkoykkk ....kkkkkk" }
-bucket = ["_lizard | at 0 -3", "_bucket | clear 3 0 10 3", "rect 1 1 frost | each 3,6 13,7 15,12 5,15"]
+_lizard = { rows = "...hhhhhh... ..hkkyykkh.. .hykkkkkkyh. .hwwkkkkwwh. .hwikkkkiwh. .hkkkkkkkkh. .hkyyyyyykh. hykh....hkyh hkkh....hkkh", h = "blackiron3", k = "blackiron0", y = "brass4", w = "white", i = "black" }
+bucket = ["_bucket", "_lizard | at 2 -5", "rect 1 1 frost | each 4,8 14,12 5,14 11,14"]
 jug = "3 | sub 0 0 16 13 | trim | ramp ice | rim frost 3"
 ring = ["ring 40 18 frost | speck ice2 0.3", "ring 36 15 frost | fade 0.5 | at 2 2"]
 

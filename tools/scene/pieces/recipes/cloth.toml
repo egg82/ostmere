@@ -72,8 +72,28 @@ _cloth = "1 | sub 1 5 14 19 | ramp sacking"
 shelter = ["rect 3 24 bark | each 2,0 62,0", "rect 1 24 wood | each 2,0 62,0", "line 3 2 63 2 cord", "line 47 2 38 23 ink", "line 47 2 40 23 ink", "line 47 2 42 23 ink", "line 47 2 44 23 ink", "line 47 2 46 23 ink", "line 47 2 48 23 ink", "line 47 2 50 23 ink", "line 47 2 52 23 ink", "line 47 2 54 23 ink", "line 47 2 39 23 ink", "line 47 2 41 23 ink", "line 47 2 43 23 ink", "line 47 2 45 23 ink", "line 47 2 47 23 ink", "line 47 2 49 23 ink", "line 47 2 51 23 ink", "line 47 2 53 23 ink", "line 47 2 56 23 sacking1", "line 47 2 57 23 sacking2", "_cloth | size 32 22 | lean 9 | at 6 2"]
 
 [shape_under_sacking]
-_half = "1 | sub 0 5 16 20 | turn | ramp sacking | mul 0.88 0.9 0.94"
-shape = ["_half | flip | size 26 15 | at 18 1", "_half | size 24 16 | sub 0 0 21 16", "rect 3 1 sacking1 | each 19,6 22,10 18,12"]
+shape = { rows = "................................................ ................................................ ................................................ ................................................ ...................aaa.......................... .......a.........aadddaa...................a.... ......ada.......addddddda..................d.... ...aaaddca.....adddddcccda..aa..........aaada... ...ddddccc.aaaaddddccccccdaaddaaaaa.aaaaddddc... ..addddcccadddddddcccbccccdddddddddadddddddcba.. .addcddcbccddddddcccbcccccccccccddcdddddcddbcc.. .ddccccbccccccccccbcccccccccccbccccccccccccccca. addccccccccccccccbccccccccccbcccccccccccbcccbcc. adccbcccbbcccccbcccccccbbccbccccccccccbcccccbbca acbcccccbbccccbcccccbbbbbbcccccccccccbccccccbbca acccbccbbbbccccccccbbbbbbbbbbbbbbbbbccccbccbbbba aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", a = "dead0", b = "dead1", c = "dead2", d = "dead3" }
 
 [wrapped_thing]
 thing = "1 | trim | ramp linen"
+
+[empty_robe]
+robe = { rows = "..........oooooo.......... ....oooooobbaabboooooo.... .ooobbbbbbbaooabbbbbbbooo. obbbbbbbbbbbaabbbbbbbbbbbo obabbbbbbabbbbbbabbbbbbabo oaabbbbbbabbbbbbabbbbbbaao oaaooooobbabbbbabboooooaao .oo....obbabbbbabbo....oo. .......obbabbbbabbo....... .......obbbabbabbbo....... .......obababbababo....... ......obbababbababbo...... ......obbabbbbbbabbo...... ......obabbabbabbabo...... ......obabbabbabbabo...... .....obbabbabbabbabbo..... .....obbabbabbabbabbo..... .....obabbbabbabbbabo..... .....oaaoaaoaaoaaoaao..... ......oo.oo.oo.oo.oo......", o = "iron0", a = "iron1", b = "stone2" }
+
+[boots_under_board]
+_boot = { rows = ".oooo.. .occo.. .obbo.. .obbo.. .obbooo .obbbbo oabbbbo oaaaaao ooooooo", o = "outline", c = "tan3", b = "tan2", a = "tan1" }
+row = ["_boot | each 0,20 6,20 15,20 21,20", "2 | sub 0 0 28 18", "rect 20 11 bone | at 4 4"]
+
+[frozen_packs]
+_pack = ["1 | sub 0 5 16 20", "rect 2 18 wooddark | each 3,1 10,1", "rect 2 2 stone2 | each 3,9 10,9"]
+_packs = ["_pack | each 0,2 26,4", "_pack | at 13 0"]
+packs = ["_packs | dust frost 2 | speck frost 0.05", "boots_under_board._boot | dust frost 1 | speck frost 0.08 | at 45 16"]
+
+[washing_and_loaves]
+_cloth = "2 | sub 4 7 7 13 | ramp linen"
+_sock = "_cloth | sub 0 0 4 9"
+washing = ["line 0 0 25 2 cord", "line 25 2 50 0 cord", "_cloth | at 4 1", "_sock | ramp dullteal | each 14,2 19,2", "_cloth | ramp sacking | at 26 3", "_sock | each 36,2 41,1"]
+loaves = "1 | each 0,2 13,0"
+
+[flat_cushion]
+cushion = "1 | sub 0 2 14 7 | size 14 6"

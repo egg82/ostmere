@@ -132,3 +132,16 @@ boat = "1"
 
 [round_lens]
 lens = ["oval 18 18 iron0", "oval 16 16 iron2 | at 1 1", "oval 12 12 iron0 | at 3 3", "oval 10 10 ice2 | at 4 4", "line 6 9 9 6 ice3", "line 6 10 10 6 ice3", "rect 2 1 ice1 | at 9 12", "rect 3 1 iron3 | at 5 1"]
+
+[stoppered_jar]
+jar = "1 | swap yellow+red+brown wood | swap blue+grey+green brownstone"
+
+[tanning_tub]
+tub = ["1 | sub 4 0 32 28", "2 | swap blue iron | at 33 5"]
+
+[spirit_lamp]
+lamp = { rows = "...f... ..fgf.. ...f... ..ooo.. ..sso.. .owcco. oweeeco oeeeedo .odddo. ooooooo", o = "iron0", s = "iron2", w = "white", c = "ice3", e = "ice2", d = "ice1", f = "flame", g = "white" }
+
+[pail_and_ladle]
+_ladle = ["line 0 0 5 14 wooddark", "line 1 0 6 14 woodlight", "rect 4 3 outline | at 4 13", "rect 2 2 wood | at 5 13"]
+pail = ["1 | sub 0 0 18 16", "_ladle | flip | at 17 0"]
