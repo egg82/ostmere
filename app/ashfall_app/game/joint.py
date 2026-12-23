@@ -14,8 +14,8 @@ from ..story.reading import Working
 from ..story.scenes import Ask
 from ..story.state import Story
 from ..story.steps import Told
-from . import handover
 from .calendar import Calendar, since
+from .handover import move as handover
 from .known import Known, Rest, Seam
 from .save import Save
 

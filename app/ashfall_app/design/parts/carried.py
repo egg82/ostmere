@@ -3,9 +3,9 @@ from dataclasses import dataclass
 from enum import Enum
 from fractions import Fraction
 
-from ..engine.core.ids import StoreId
-from .conditions import Condition
-from .ids import StateId, StretchId
+from ...engine.core.ids import StoreId
+from ..conditions import Condition
+from ..ids import StateId, StretchId
 
 
 class Keeps(Enum):

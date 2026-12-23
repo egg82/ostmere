@@ -2,7 +2,7 @@
 from collections.abc import Collection, Mapping
 
 from ...engine.core.ids import StoreId
-from ..carried import Carry, Keeps
+from ..parts.carried import Carry, Keeps
 from ..ids import StateId, StretchId
 from .source import Json, Source, exact
 
