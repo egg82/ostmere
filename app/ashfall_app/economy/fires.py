@@ -8,7 +8,7 @@ from ..design.effects import Effect
 from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift
 from .food import is_food
-from .plan import signed, town_stores
+from .plan import leaves_a_part, signed, starts, town_stores
 from .shares import WHOLE
 from .state import CardState, Economy
 from .stores import Town, acts, scaled
@@ -41,7 +41,11 @@ def _with(town: Town, card: Card, state: CardState) -> Town:
 
 def _by(town: Town, effect: Effect, times: Fraction = WHOLE) -> Town:
     for store in town_stores(effect):
-        by, there = int(times * signed(effect) * scaled(town, effect, store) * QUANTITY_SCALE), held(town, store)
+        there = held(town, store)
+        if starts(effect) and store in town.economy.stores:
+            continue
+        by = (int(there.stock * signed(effect)) - there.stock if leaves_a_part(effect)
+              else int(times * signed(effect) * scaled(town, effect, store) * QUANTITY_SCALE))
         by = max(by, -there.stock) if there.room is None else max(-there.stock, min(by, there.room))
         town = replace(town, economy=shift(town, store, by))
     return town

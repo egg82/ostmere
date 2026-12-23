@@ -1,17 +1,26 @@
 """Nothing the economy can't do goes unsaid: every count and every rate has something that does it or an item that owes it."""
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
-from ashfall_app.catalogue_file import load_catalogue
+from ashfall_app import catalogue_file
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.codec import dump
-from ashfall_app.design.effects import Do, On, Per
-from ashfall_app.design.ids import StateId
-from ashfall_app.economy.owners import OWED, owing
+from ashfall_app.design.effects import Do, Effect, On, Per
+from ashfall_app.design.ids import EffectId, StateId
+from ashfall_app.economy import plan
+from ashfall_app.economy.owners import OWED, lacking, owing
+from ashfall_app.economy.plan import NOT_THE_TOWNS, OWED_RATES, Plan, handed
 from tests.economy.small import rate, small
+
+
+@pytest.fixture(scope="module")
+def loaded(made: Catalogue, tmp_path_factory: pytest.TempPathFactory) -> Catalogue:
+    path = tmp_path_factory.mktemp("catalogue") / "it.jsonl"
+    path.write_text(dump(made), encoding="utf-8")
+    return catalogue_file.load_catalogue(path)
 
 
 def test_the_list_of_owed_rates_is_what_the_sheets_have(made: Catalogue) -> None:
@@ -19,13 +28,8 @@ def test_the_list_of_owed_rates_is_what_the_sheets_have(made: Catalogue) -> None
     assert dict(owing(made)) == {what: n for what, (_, n) in OWED.items()}
 
 
-def loaded(made: Catalogue, tmp_path: Path) -> Catalogue:
-    (tmp_path / "it.jsonl").write_text(dump(made), encoding="utf-8")
-    return load_catalogue(tmp_path / "it.jsonl")
-
-
-def test_the_real_catalogue_loads(made: Catalogue, tmp_path: Path) -> None:
-    assert loaded(made, tmp_path) == made
+def test_the_real_catalogue_loads(made: Catalogue, loaded: Catalogue) -> None:
+    assert loaded == made
 
 
 def nobody_counts(made: Catalogue) -> Catalogue:
@@ -33,16 +37,57 @@ def nobody_counts(made: Catalogue) -> Catalogue:
     return replace(made, states={**made.states, StateId("new"): replace(state, id=StateId("new"))})
 
 
-def nobody_does(made: Catalogue) -> Catalogue:
-    new = rate("new", On.STORE, "fat", 1, Per.WEEK, unit="points")
+def with_rate(made: Catalogue, new: Effect) -> Catalogue:
     return replace(made, effects={**made.effects, new.id: new})
 
 
-@pytest.mark.parametrize(("spoil", "says"), [(nobody_counts, r"nothing counts \['new'\]"), (nobody_does, r"store points \(4\)")])
-def test_one_with_nobody_is_refused_as_the_game_loads_it(made: Catalogue, tmp_path: Path, spoil: Callable[[Catalogue], Catalogue],
-                                                         says: str) -> None:
+def nobody_does(made: Catalogue) -> Catalogue:
+    return with_rate(made, rate("new", On.STORE, "fat", 1, Per.WEEK, unit="points"))
+
+
+def like_one_that_is_named(made: Catalogue) -> Catalogue:
+    """An item owes the rate it is a copy of, and not this one."""
+    return with_rate(made, replace(made.effects[EffectId("iv-4/r_lens_crates")], id=EffectId("new")))
+
+
+@pytest.mark.parametrize(("spoil", "says"), [(nobody_counts, r"nothing counts \['new'\]"), (nobody_does, r"store points \(4\)"),
+                                             (like_one_that_is_named, r"store level \(1\)")])
+def test_one_with_nobody_is_refused_as_the_game_loads_it(loaded: Catalogue, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+                                                         spoil: Callable[[Catalogue], Catalogue], says: str) -> None:
+    (tmp_path / "it.jsonl").touch()
+    def load(_: str) -> Catalogue:
+        return spoil(loaded)
+    monkeypatch.setattr(catalogue_file, "load", load)
     with pytest.raises(ValueError, match=says):
-        loaded(spoil(made), tmp_path)
+        catalogue_file.load_catalogue(tmp_path / "it.jsonl")
+
+
+def named(table: Mapping[str, tuple[str, ...]]) -> list[EffectId]:
+    return [EffectId(name) for names in table.values() for name in names]
+
+
+def firing(of: Plan) -> list[Effect]:
+    return [*of.at_once, *(e for by in (of.with_card, of.with_use) for effects in by.values() for e in effects)]
+
+
+def test_each_rate_that_is_owed_by_name_still_needs_its_item(made: Catalogue) -> None:
+    """One that something does now, or that the sheets have lost, comes off the list."""
+    names, passed_on = named(OWED_RATES), handed(made)
+    assert len(names) == len({*names, *named(NOT_THE_TOWNS)}) - len(named(NOT_THE_TOWNS))
+    assert [name for name in names if name not in made.effects or not lacking(made.effects[name], passed_on)] == []
+
+
+def test_each_rate_that_isnt_the_towns_would_act_on_it(made: Catalogue, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(plan, "LATER", frozenset[EffectId]())
+    every = Plan(made)
+    acting = {e.id for e in (*every.at_once, *(e for told in every.caps.values() for e in told))}
+    assert [name for name in named(NOT_THE_TOWNS) if name not in acting] == []
+
+
+def test_nothing_that_is_owed_fires(made: Catalogue) -> None:
+    fired, passed_on = firing(Plan(made)), handed(made)
+    assert len(fired) > 50
+    assert [e.id for e in fired if e.id in plan.LATER or lacking(e, passed_on)] == []
 
 
 def test_a_rate_on_either_path_owes_nothing() -> None:

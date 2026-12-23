@@ -1,11 +1,12 @@
 """Who brings each rate on a store, a need, a yield or a cap that nothing in the economy does yet. Every other such rate has its
 place in plan.py, or is a cost or a pay that changes.py takes."""
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Mapping, Set
 
 from ..design.catalogue import Catalogue
 from ..design.effects import CrewTarget, Do, Effect, Event, Flow, Measured, On, Per, StateTarget, Target
-from .plan import AMOUNTS, HAND_HOURS, HOURS, NO_STORE, fires, handed, spoils, town_stores
+from ..design.ids import EffectId
+from .plan import AMOUNTS, CAPS, HAND_HOURS, HOURS, LATER, NO_STORE, fires, handed, leaves_a_part, spoils, starts, town_stores
 
 RUNS = {*HOURS}
 CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None): "cart"}
@@ -15,12 +16,6 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"cards": 2, "cards_retired": 1, "kinds_of_work": 1, "solo_cards": 1, "entries": 1, "snares": 1, "pieces": 1},
            On.NEED: {"fires once hours": 4, "hand_hours": 5, "people_days": 2, "days": 7, "people": 21, "percent": 4},
            On.YIELD: {"times": 29, "fraction": 10, "hand_hours": 2, "percent": 2, "standing": 1}},
-    "E4": {On.CAP: {"day": 1, "each": 1, "once": 4, "sections": 1},
-           On.NEED: {"fires each event": 1, "fires each count": 1, "fires used count": 1, "fraction": 9},
-           On.STORE: {"fires each event": 5, "fires each count": 1, "fires used card": 1, "level": 9, "standing": 5, "game": 4, "fraction": 3,
-                      "beds_of_barley": 1, "cartloads": 1, "casks": 1, "days": 1, "nights_of_wood": 2, "sowings": 1, "suppers": 1},
-           On.YIELD: {"fires each event": 1, "elsewhere": 35, "game": 1, "beds_covered": 1, "meals": 1,
-                      "roots": 2}},
     "E5": {On.CAP: {"people": 23, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 10},
            On.STORE: {"counted": 14}},
     "E8": {On.STORE: {"fires visit": 5}},
@@ -38,8 +33,8 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "S5": {On.YIELD: {"sheets": 1}},
     "S6": {On.CAP: {"hours": 1, "points": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3}},
 }
-"""The ONE list of rates that a later item brings, by that item, then by what `kind` or `owing` calls them, and how many. An item
-that brings some lowers their count or takes the entry off. No count is ever raised."""
+"""The rates that a later item brings and that go by kind: by that item, then by what `kind` or `owing` calls them, and how many.
+Those that go one by one are in plan.OWED_RATES. An item that brings some lowers their count or takes the entry off. No count is ever raised."""
 OWED: Mapping[tuple[On, str], tuple[str, int]] = {
     (on, what): (item, n) for item, ons in _BY_ITEM.items() for on, kinds in ons.items() for what, n in kinds.items()}
 
@@ -58,21 +53,28 @@ def kind(effect: Effect) -> str | None:
         return "counted"
     if effect.op in (Do.TIMES, Do.DIVIDE) and effect.on in (On.STORE, On.YIELD) or effect.op is Do.SET and effect.on is On.STORE:
         return "level" if effect.on is On.STORE else "times"
-    wrong = effect.per is not Per.STANDING if effect.on is On.CAP else effect.per is Per.STANDING and effect.op is not Do.TIMES
+    wrong = effect.per not in CAPS if effect.on is On.CAP else effect.per is Per.STANDING and effect.op is not Do.TIMES
     return effect.per.value if wrong else None
 
 
 def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
-    """How many there are of each. One that falls due as something happens, and is no card's pay and no answer's cost, needs
-    somebody to say when."""
+    """How many there are of each, but for those that plan.py names one by one."""
     passed_on = handed(catalogue)
-    out = Counter[tuple[On, str]]()
-    for effect in catalogue.effects.values():
-        if what := kind(effect):
-            out[effect.on, what] += 1
-        elif effect.on in AMOUNTS and effect.per not in (*RUNS, Per.STANDING) and effect.id not in passed_on and not fires(effect):
-            out[effect.on, f"fires {effect.per.value} {cause(effect)}".rstrip()] += 1
-    return out
+    left = ((e.on, lacking(e, passed_on)) for e in catalogue.effects.values() if e.id not in LATER)
+    return Counter((on, what) for on, what in left if what)
+
+
+def lacking(effect: Effect, passed_on: Set[EffectId]) -> str | None:
+    """What the economy can't do of a rate. A part left and a start are done as they fall due (economy/fires.py), and never as a pay.
+    One that falls due as something happens, and is no card's pay and no answer's cost,
+    needs somebody to say when."""
+    if effect.id not in passed_on and town_stores(effect) and (leaves_a_part(effect) or starts(effect)):
+        return None
+    if what := kind(effect):
+        return what
+    if effect.on in AMOUNTS and effect.per not in (*RUNS, Per.STANDING) and effect.id not in passed_on and not fires(effect):
+        return f"fires {effect.per.value} {cause(effect)}".rstrip()
+    return None
 
 
 def cause(effect: Effect) -> str:
