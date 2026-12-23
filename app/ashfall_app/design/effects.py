@@ -183,7 +183,7 @@ class Effect:
     takes_over: tuple[EffectId, ...] = ()
     """These don't act while this one's `when` holds (EN5)."""
     each: tuple[Target, ...] = ()
-    """What `for` counts, any of them, empty for every `per` but EACH. A card, scene, Event or RAIDS fires it each time that
+    """What `for` counts, any of them, never empty for EACH unless SHOWN. With another `per` it multiplies. An EACH with no `for` counts what it reaches. For EACH, a card, scene, Event or RAIDS fires it each time that
     happens. Anything else multiplies it by how many there are now."""
     days: int | None = None
     """It stops for good after this many days of holding."""
@@ -192,3 +192,8 @@ class Effect:
     """On TOP: the hand-hours it takes to climb there, which sets how fast experience comes."""
     cart_days: Fraction | None = None
     """The fleet's cart-days that this need ties up."""
+    unit: str | None = None
+    """What `amount` counts where that isn't one of the thing: percent, fraction, hand_hours, days. On a need whose `reaches` isn't
+    a store, a store's name here is what it takes."""
+    skips: tuple[EffectId, ...] = ()
+    """Effects this one leaves alone though `reaches` has them (EN127)."""
