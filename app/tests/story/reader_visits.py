@@ -1,6 +1,7 @@
 """The same visits by the sheets' own reader (tools/reset_sheets) and by the game. The reader plays on; before each of its visits' scenes
 its run is copied into a save, and the game plays the visit from there."""
 from collections.abc import Callable, Mapping
+from copy import deepcopy
 from dataclasses import dataclass, replace
 from random import Random
 
@@ -34,11 +35,19 @@ CALENDAR = (StateId("away"), StateId("just_back"))
 class Compared:
     away: int
     reader: tuple[str, ...]
+    ruled: tuple[str, ...]
+    """The reader's by the two rulings it hasn't got: story order (EN15), and no scene whose `when` has ended by its turn (319)."""
+    ended: tuple[str, ...]
+    """Those that 319 kept back."""
     game: tuple[str, ...]
     unbarred: tuple[str, ...]
-    """The game's with nobody out but those a scene `waits_for`, and nothing hushed: the two rules the reader hasn't got."""
+    """The game's with nobody out but those a scene `waits_for`, and nothing hushed: EN12 and EN19 as the reader has them."""
     nobody_out: tuple[str, ...]
     """With the first of the two put aside alone."""
+    out: frozenset[str]
+    """Everybody out on a job."""
+    hushing: tuple[str, ...] = ()
+    """The states that hushed the town by the end of the visit."""
 
 
 class Economy(World):
@@ -61,6 +70,7 @@ class Watched(Table):
         self.finished, self.played = list[Finish](), list[str]()
         self.away_before = self.away_now = 0
         self.copied: Compared | None = None
+        self.ended: list[str] | None = None
         super().__init__(sheets, run)
 
     def visit(self, order: list[str], away: int = 0) -> str:
@@ -68,7 +78,8 @@ class Watched(Table):
         self.away_before, self.away_now = int(str(self.run.states["away"])), away
         page = super().visit(order, away)
         assert self.copied is not None
-        self.compared.append(replace(self.copied, reader=tuple(self.played)))
+        self.compared.append(replace(self.copied, reader=tuple(self.played),
+                                     hushing=tuple(s["id"] for s in self.book.states("hushes") if self.run.value("state", s["id"]))))
         return page
 
     def finish(self, card: Record, stage: int) -> None:
@@ -82,9 +93,24 @@ class Watched(Table):
 
     def scenes(self) -> None:
         self.copied = self.copied or self.game(self)
+        ruled, ended = self._ruled()
+        self.copied = replace(self.copied, ruled=ruled, ended=ended)
         super().scenes()
 
+    def _ruled(self) -> tuple[tuple[str, ...], tuple[str, ...]]:
+        """The same scenes by the two rulings, on a copy of the run."""
+        run, ordinary, page = self.run, self.book.ordinary, self.page
+        self.run, self.page, self.ended = deepcopy(run), [], []
+        self.book.ordinary = [b | {"light": "day"} for b in ordinary]
+        super().scenes()
+        out = tuple(self.played), tuple(self.ended)
+        self.run, self.page, self.ended, self.book.ordinary, self.played = run, page, None, ordinary, []
+        return out
+
     def scene(self, beat: Record) -> None:
+        if self.ended is not None and not holds(beat["when"], self.run):
+            self.ended.append(beat["id"])
+            return
         self.played.append(beat["id"])
         super().scene(beat)
 
@@ -136,7 +162,7 @@ def _game(book: Catalogue, table: Watched) -> Compared:
     # `out` can't say whom a scene waits for, so those scenes are barred here by the reader's own rule.
     free = replace(book, beats={i: replace(b, hush=NEVER) if set(b.waits_for) & set(jobs) else b for i, b in book.beats.items()})
     unbarred = replace(free, beats={i: replace(b, hush=NEVER if b.hush is NEVER else ALWAYS) for i, b in free.beats.items()})
-    return Compared(table.away_now, (), play(jobs, book), play({}, unbarred), play({}, free))
+    return Compared(table.away_now, (), (), (), play(jobs, book), play({}, unbarred), play({}, free), frozenset(jobs))
 
 
 def _untold(book: Catalogue, run: Run, finished: list[Finish]) -> list[Finish]:
