@@ -40,7 +40,7 @@ def went_dark(economy: Economy) -> bool:
 
 def darkened(town: Town) -> Economy:
     """What the store holds at dusk against the whole of tonight's need, the town's lamps first and then the road's. Item S3 brings how
-    many lamps the road has, the far pair's own tank (EN130), the setter's hours, and what `oil_low` means after `where_house`. A setting that
+    many lamps the road has, the far pair's own tank (EN130), and what `oil_low` means after `where_house`. A setting that
     falls with the dark has this read again at the same dusk, and what went dark then stays so."""
     wants, there = tonight(town, LAMP_OIL), Fraction(amount_in(town.economy, LAMP_OIL), QUANTITY_SCALE)
     road = sum((n for source, n in wants.items() if source in FED_LAST[LAMP_OIL]), NONE)

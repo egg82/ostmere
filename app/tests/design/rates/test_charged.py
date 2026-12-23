@@ -19,12 +19,10 @@ UNCHARGED: Mapping[str, tuple[str, ...]] = {
 }
 
 NOT_OWED: Mapping[str, tuple[str, ...]] = {
-    "it has a unit, and nothing brings those yet (E3's claims in economy/owners.py)": (
-        "ii-2/r_book_evening", "ii-7/r_evening_late", "iii-4/r_cradle_oliver", "iii-5/r_shift_home",
-        "iii-9/r_drop_stone", "iii-9/r_race_once", "iii-9/r_race_stop", "iii-9/r_rope_watch", "iv-5/r_marian_cart",
-        "iv-5/r_marian_driven", "iv-7/r_dark_relight", "v-3/r_crew_lit", "v-3/r_crew_lit_all", "v-4/r_william_away",
-        "v-5/r_hen_round", "v-5/r_stand_causeway", "v-5/r_stand_far", "v-5/r_stand_near", "v-5/r_stand_second",
-        "v-6/r_lost_binding", "v-6/r_lost_stones"),
+    "they are on the road by a state, and have no day in town to give": ("v-4/r_william_away",),
+    "they stand on a road from placed_out on, and have no day in town to give": (
+        "v-5/r_stand_causeway", "v-5/r_stand_far", "v-5/r_stand_near", "v-5/r_stand_second"),
+    "a yield in the fourteenth sha (513)": ("iii-9/r_drop_stone",),
 }
 
 

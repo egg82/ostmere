@@ -1,16 +1,21 @@
 """Which rates and costs are hours of somebody's day: those held every day, those owed as something happens, and what a pay waits on."""
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Set
 from fractions import Fraction
 
 from ...design.effects import CardTarget, CrewTarget, Do, Effect, Flow, Measured, On, PersonTarget, Per, StateTarget, StoreTarget
 from ...design.ids import PLAYER, EffectId
-from ...engine.core.ids import StoreId
+from ...engine.core.ids import CardId, StoreId
 
 HAND_HOURS = StoreId("hand_hours")
 A_DAY = 24
 """Hand-hours in everybody's day (format.md, "Rates")."""
 _IN_HOURS: Mapping[str | None, Fraction] = {"percent": Fraction(A_DAY, 100), "fraction": Fraction(A_DAY), "hand_hours": Fraction(1),
-                                           "hours": Fraction(1), "days": Fraction(A_DAY), "people": Fraction(A_DAY)}
+                                           "hours": Fraction(1), "days": Fraction(A_DAY), "people": Fraction(A_DAY),
+                                           "people_days": Fraction(A_DAY), "evenings": Fraction(6)}
+OWED_BY_NOBODY = frozenset(EffectId(name) for name in (
+    "v-4/r_william_away", "v-5/r_stand_causeway", "v-5/r_stand_near", "v-5/r_stand_second", "v-5/r_stand_far", "iii-9/r_drop_stone"))
+"""Those that say what an absence takes: hands/people.py leaves whoever is away out of the town for as long. The last is a craft's yield
+(ruling 513). The sheets have no field for either."""
 
 
 def _on_the_town(effect: Effect) -> bool:
@@ -67,11 +72,11 @@ def owed_season(effect: Effect) -> bool:
     return effect.per is Per.SEASON and _takes(effect)
 
 
-def owed_once(effect: Effect) -> bool:
-    """A rate that asks for hours once, or takes a part of the player's day once (487), or hours with no unit of whomever it names, and no
-    answer's cost. One within a card is the hours that the card's own trip takes already."""
-    if effect.per is Per.ONCE and _takes(effect) or effect.unit is None and cost_in_hours(effect):
-        return not any(isinstance(t, CardTarget) for t in effect.within)
+def owed_once(effect: Effect, trips: Set[CardId]) -> bool:
+    """A rate that asks for hours once, or takes hours or a part of the day once (487) of whomever it names, or else of the town, and no
+    answer's cost. One within a card that is a trip is the hours that the trip takes already."""
+    if cost_in_hours(effect):
+        return effect.id not in OWED_BY_NOBODY and not any(isinstance(t, CardTarget) and t.card in trips for t in effect.within)
     return effect.on is On.NEED and effect.per is Per.ONCE and effect.unit is None and effect.reaches == (StoreTarget(HAND_HOURS),)
 
 

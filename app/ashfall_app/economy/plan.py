@@ -90,8 +90,8 @@ class Plan:
 
     @cached_property
     def owed_once(self) -> tuple[Effect, ...]:
-        passed_on = handed(self.catalogue)
-        return tuple(e for e in self._brought if owed_once(e) and e.id not in passed_on)
+        passed_on, trips = handed(self.catalogue), {c.id for c in self.catalogue.cards.values() if c.hours_out is not None}
+        return tuple(e for e in self._brought if owed_once(e, trips) and e.id not in passed_on)
 
     @cached_property
     def owed_leaving(self) -> Mapping[CardId, tuple[Effect, ...]]:
