@@ -7,7 +7,7 @@ from typing import Any
 from ...engine.core.ids import CardId
 from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Fact, Join, Op
 from ..effects import CardTarget, PersonTarget
-from ..ids import PersonId, StretchId
+from ..ids import EffectId, PersonId, StretchId
 from ..records import Company, PieceTarget, Screen
 from ..sides import NOBODY, TOWN, told
 from .census import DROPPED
@@ -83,7 +83,15 @@ class Pages:
             raise ValueError(f"it can't go with {there}")
         return PersonTarget(PersonId(name)) if what == "person" else CardTarget(CardId(name))
 
+    def rate(self, name: str) -> EffectId:
+        """A rate that `fire_of` names, by its stretch and its id."""
+        if all(name != f"{s}/{r['id']}" for s, r in self.src.rows.get("rates", ())):
+            raise ValueError(f"no rate {name}")
+        return EffectId(name)
+
     def field(self, kind: str, at: str, key: str, value: Any) -> object:
+        if (kind, key) == ("scene", "fire_of"):
+            return tuple(self.rate(str(n)) for n in value)
         if key in NAMES.get(kind, ()):
             return tuple(self.names(kind, at, str(n)) for n in value) if is_list(value) else self.names(kind, at, str(value))
         if (kind, key) in CONDITIONS:

@@ -9,8 +9,17 @@ from day_three import daythree_fire as fire
 
 def hearth(stages: int) -> Image.Image:
     """All the courses so far round the opening's fire: its stones lie under them, its wood stands inside."""
+    return _built(stages, flames())
+
+
+def cold(stages: int) -> Image.Image:
+    """The same while its fire is out: no wood alight inside."""
+    return _built(stages)
+
+
+def _built(stages: int, *within: Image.Image) -> Image.Image:
     out = ring()
-    for img in (*(baked("clay_hearth", far) for far, _ in _courses(stages)), flames(), *_before(stages)):
+    for img in (*(baked("clay_hearth", far) for far, _ in _courses(stages)), *within, *_before(stages)):
         out.alpha_composite(img)
     return out
 

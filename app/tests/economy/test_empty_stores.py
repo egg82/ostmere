@@ -12,6 +12,8 @@ from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.stores import Backing, Town
 from ashfall_app.engine.core.ids import StoreId
+from ashfall_app.game.town.now import now_of
+from ashfall_app.story.steps import begin
 from tests.economy.small import HOUR, OPEN, Number, begun, counted, line, rate, small, there, through, went
 from tests.economy.test_split_spans import FACTS
 from tests.economy.towns import holding
@@ -80,6 +82,7 @@ def test_the_real_fires_go_out_in_that_order(made: Catalogue) -> None:
     loop = begun(holding(dry_wood=0), made, FACTS)
     want = {str(x.source): -x.want for x in loop.now().table.lines if x.store == "dry_wood" and x.want < 0}
     assert want.keys() == {CAMP, HEARTH, RACK} and counted(loop, "wood_out") is True
+    assert set(now_of(made, begin(made), loop.now()).out) == want.keys()
     dries = begun(holding(dry_wood=0), made, FACTS, {"cut_wood": Fraction(1, 8)})
     comes_in = sum(x.gets for x in dries.now().table.lines if x.store == "dry_wood" and x.gets > 0)
     assert 0 < comes_in < want[CAMP] + want[HEARTH]

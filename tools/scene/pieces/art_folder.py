@@ -49,7 +49,7 @@ def asked() -> Asked:
                 out |= {(str(p), str(s)) for p, s in zip(piece, side or (), strict=False) if s}
                 continue
             states = [side] if isinstance(side, str) else [case["state"] for case in side or ()]
-            out |= {(str(piece), state) for state in (*states, *(b["flames"] for b in row.get("burns", ()))) if state}
+            out |= {(str(piece), state) for state in (*states, *(b["flames"] for b in row.get("burns", ())), *row.get("unlit", {}).values()) if state}
     return out
 
 

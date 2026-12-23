@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 
 from ...design.catalogue import Catalogue
 from ...design.ids import PLAYER, PersonId
+from ...economy.limits.held import EMPTY, gone_out
 from ...economy.loop import Instant
 from ...economy.stages import finished
 from ...engine.core.ids import CardId
@@ -21,6 +22,8 @@ class Now:
     """Who each open question names, the newest question first."""
     built: Sequence[CardId] = ()
     """The finished builds, the newest first."""
+    out: Collection[str] = ()
+    """The rates that an empty store has stopped."""
 
 
 def now_of(catalogue: Catalogue, story: Story, at: Instant) -> Now:
@@ -34,7 +37,8 @@ def now_of(catalogue: Catalogue, story: Story, at: Instant) -> Now:
     asked = sorted(reversed([*story.asked.items()]), key=lambda one: newest(one[1].first), reverse=True)
     return Now(catalogue.beats[story.unshown[0].beat].who if story.unshown else (), running,
                tuple(catalogue.questions[offer].who for offer, _ in asked if offer in catalogue.questions),
-               tuple(sorted(built, key=lambda card: newest(story.since.get(card)), reverse=True)))
+               tuple(sorted(built, key=lambda card: newest(story.since.get(card)), reverse=True)),
+               frozenset(name for store in EMPTY for name in gone_out(at.town, at.table, store)))
 
 
 def focus(now: Now, figures: Sequence[FigureView], builds: Sequence[tuple[int, int]]) -> FocusView | None:
