@@ -5,6 +5,7 @@ from fractions import Fraction
 
 from .hands.claims import owe
 from .hands.first_shares import start_with
+from .hands.fresh import answered, hurt_on
 from .hands.leaving import in_place_of, owed_by
 from ..design.cards import Card
 from ..design.conditions import Fact
@@ -43,10 +44,10 @@ def fired(town: Town) -> Economy:
     for ident, state in tuple(town.economy.cards.items()):
         if state.owed:
             town = _with(town, town.plan.catalogue.cards[ident], state)
-            economy = town.economy
-            cards = {**economy.cards, ident: replace(economy.cards[ident], owed=False)}
+            economy = hurt_on(town, ident) if state.harmed else town.economy
+            cards = {**economy.cards, ident: replace(economy.cards[ident], owed=False, harmed=False)}
             town = replace(town, economy=replace(economy, cards=cards))
-    return town.economy
+    return answered(town)
 
 
 def _with(town: Town, card: Card, state: CardState) -> Town:

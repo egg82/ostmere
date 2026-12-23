@@ -26,8 +26,11 @@ def is_less(effect: Effect) -> bool:
 
 
 def _known(effect: Effect) -> bool:
-    return bool(effect.reaches) and effect.unit in _IN_HOURS and not isinstance(effect.amount, Measured) \
-        and not any(isinstance(t, CrewTarget | Measured) for t in effect.each)
+    return effect.unit in _IN_HOURS and _plain(effect)
+
+
+def _plain(effect: Effect) -> bool:
+    return bool(effect.reaches) and not isinstance(effect.amount, Measured) and not any(isinstance(t, CrewTarget | Measured) for t in effect.each)
 
 
 def held_daily(effect: Effect) -> bool:
@@ -42,7 +45,9 @@ def held_daily(effect: Effect) -> bool:
 
 
 def _takes(effect: Effect) -> bool:
-    return effect.on in (On.SHARE, On.HOURS) and _known(effect) and is_less(effect) and effect.reaches == (PersonTarget(PLAYER),)
+    """Of `hours` with no unit, it is hand-hours."""
+    in_hours = effect.unit in _IN_HOURS if effect.on is On.SHARE else effect.on is On.HOURS and effect.unit in (None, *_IN_HOURS)
+    return in_hours and _plain(effect) and is_less(effect) and effect.reaches == (PersonTarget(PLAYER),)
 
 
 def owed_each(effect: Effect) -> bool:

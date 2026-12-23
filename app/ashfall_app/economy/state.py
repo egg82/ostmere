@@ -48,6 +48,8 @@ class CardState:
     """The player has started a card that waits for it, and every stage of it goes on from that."""
     owed: bool = False
     """It has finished, and what fires with that waits until the story has applied its marks."""
+    harmed: bool = False
+    """What came of that finish hurt somebody. It is over once what fires with it has."""
     trip: Trip | None = None
     last_trip: Trip | None = None
     """What the card's own marks read, and `sent:` once it is done."""
