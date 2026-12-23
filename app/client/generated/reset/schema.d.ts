@@ -1078,8 +1078,13 @@ export interface components {
             /** Going */
             going: components["schemas"]["Thing"][];
             /**
+             * Along
+             * @description Those who go along with `going`, by name, each as said in the middle of a sentence.
+             */
+            along: string[];
+            /**
              * Unnamed
-             * @description How many leave beside `going`. They are counted and not named.
+             * @description How many leave beside `going` and `along`. They are counted and not named.
              */
             unnamed: number;
             odds: components["schemas"]["Odds"] | null;

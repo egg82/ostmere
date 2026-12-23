@@ -155,7 +155,7 @@ def party(known: bool = True) -> k.Party:
 
     rows = people(10)
     return k.Party(
-        card="c20", going=[ORLA, PIM], unnamed=0, odds=odds(62), blocked=None, cannot_go=[], trip=2 * DAY, cold=[PIM.id], coats=[ORLA.id],
+        card="c20", going=[ORLA, PIM], along=[], unnamed=0, odds=odds(62), blocked=None, cannot_go=[], trip=2 * DAY, cold=[PIM.id], coats=[ORLA.id],
         others=[k.Candidate(person=t.person, name=t.name, kept=t.kept, odds=None if t.kept else odds(64 + i))
                 for i, t in enumerate(rows) if t.person not in (ORLA.id, PIM.id)], food_units=12 * Q, fuel=[amount(6, 3)], hurts=[])
 
