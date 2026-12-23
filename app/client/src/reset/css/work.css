@@ -15,8 +15,10 @@
 .group-title { margin: 0; padding: .75rem 1rem .4rem; font: 400 var(--t-story)/1.2 "IM Fell English SC", Georgia, serif; letter-spacing: .02em; color: var(--ink-hi); }
 .group-n { font: 400 var(--t-meta)/1.2 "Alegreya Sans", system-ui, sans-serif; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
 .card-list, .price, .stage-list, .on-it { list-style: none; margin: 0; padding: 0; }
+html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen still itself */
 .work-card { border-top: 1px solid var(--rule); }
 .work-card:last-child { border-bottom: 1px solid var(--rule); }
+.work-card.over { opacity: .55; }   /* over, and standing until no finger is near */
 .work-card.marked { box-shadow: inset 3px 0 0 var(--ink-hi); }
 /* the glow (work/glow.ts): drawn inside the row, which runs to the screen's edges on a phone */
 .work-card.glow { position: relative; }

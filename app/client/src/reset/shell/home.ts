@@ -92,7 +92,7 @@ export function homeScreen(ctx: ScreenContext): Screen {
   const day = dayOver(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
 
   function toDay(owner: string): void {
-    if (view) day.open(owner, view);
+    if (view) { open()?.tab?.away?.(); day.open(owner, view); }
   }
 
   /** Only a card: a place opens over the page, and a store above it. */
@@ -138,8 +138,6 @@ export function homeScreen(ctx: ScreenContext): Screen {
     noteScreen(where());
     for (const t of tabs) drawButton(ctx, t, view, t.row.id === on, t.tab?.fresh?.() ?? t.row.count(view, ctx));
   }
-  function where(): string {
-    return day.up ? "mixes" : open()?.tab?.where?.() ?? on!;
-  }
-  return { node, draw, where, goTo, left: () => { day.left(); open()?.tab?.left?.(); } };
+  function where(): string { return day.up ? "mixes" : open()?.tab?.where?.() ?? on!; }
+  return { node, draw, where, goTo, away: () => { open()?.tab?.away?.(); }, left: () => { day.left(); open()?.tab?.left?.(); } };
 }
