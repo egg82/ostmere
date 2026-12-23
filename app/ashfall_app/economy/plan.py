@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from functools import cached_property, lru_cache
 
-from ..design.cards import Card
+from ..design.cards import Again, Card
 from ..design.catalogue import Catalogue
 from ..design.effects import CardTarget, Do, Effect, Flow, Holder, Measured, On, Per, PlaceTarget, StoreTarget
 from ..design.ids import EffectId, PlaceId, StateId
@@ -213,7 +213,7 @@ class Plan:
     @cached_property
     def returning(self) -> tuple[Card, ...]:
         """Cards that start afresh by themselves."""
-        return tuple(c for c in self.jobs if c.again is not None)
+        return tuple(c for c in self.jobs if c.again is not None and c.again is not Again.TAP)
 
     @cached_property
     def takers(self) -> tuple[Card, ...]:

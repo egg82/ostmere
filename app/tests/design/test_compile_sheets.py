@@ -1,12 +1,15 @@
 """The compile step over the real sheets, against the sheet tools' own reader, and red on planted faults."""
 import json
+from fractions import Fraction
 from functools import cache
+from typing import Any
 
 import pytest
 import sheet_model
 from design_sheets import SHEETS
 from sheet_said import Rows, rows
 
+from ashfall_app.design.cards import Again
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.compile.census import census
@@ -119,6 +122,28 @@ def test_a_place_or_a_companion_that_isnt_there_is_a_fault() -> None:
     told = compile_found(found)[1]
     for path, name, _ in planted:
         assert any(p.startswith(f"{path.rpartition('/')[0]}/{name}: ") for p in told), (name, told[:9])
+
+
+CLOCK: dict[str, Any] = {"id": "a_clock", "who": None, "when": "always", "stages": 3, "inputs": {}, "work_hh": "1/80", "skill": None, "pays": [],
+         "source": "test", "place": "town", "passes": True}
+UNFIT: dict[str, dict[str, Any]] = {
+    "who": {"who": "player"}, "crew": {"crew": {"kind": "anyone"}}, "skill": {"skill": "foraging"}, "hours_out": {"hours_out": 2},
+    "at_share": {"at_share": True}, "kind": {"kind": "standing"}, "lands": {"lands": "light"}, "at_once": {"at_once": True},
+    "own_days": {"inputs": {"own_days": 1}}, "no_time": {"work_hh": 0}, "tap": {"again": "tap"}}
+
+
+def test_a_card_that_passes_names_nobody_and_a_time() -> None:
+    """In one compile: the card as it should be, one tapped again, and one for each thing that it can't have beside it."""
+    cards = [CLOCK, CLOCK | {"id": "tapped", "stages": None, "again": "tap"}, *(CLOCK | more | {"id": f"bad_{n}"} for n, more in UNFIT.items())]
+    found = {p: "" if "/lines" in p else text for p, text in files().items()}
+    found["i-1/play.jsonl"] += "\n" + "\n".join(map(json.dumps, cards))
+    made, told = compile_found(found)
+    faults = {p.split(":")[0] for p in told if p.startswith(("i-1/bad_", "i-1/a_clock", "i-1/tapped"))}
+    assert faults == {f"i-1/bad_{n}" for n in UNFIT}, told[:9]
+    clock, tapped = made.cards[CardId("a_clock")], made.cards[CardId("tapped")]
+    assert (clock.passes, clock.stages, clock.work_hh[0].value, clock.again) == (True, 3, Fraction(1, 80), None)
+    assert (tapped.passes, tapped.again) == (True, Again.TAP)
+    assert not any(card.passes for name, card in made.cards.items() if name not in ("a_clock", "tapped"))
 
 
 def test_a_person_is_only_for_what_comes_with_a_trip() -> None:
