@@ -7,8 +7,8 @@ from ashfall_app.design.cards import ByParty, Card, Member
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Join, Name, Not, Op, Value
 from ashfall_app.design.effects import CardTarget, Effect, Event, On, Per, PersonTarget
-from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.cardlife.away import NAMING, UNPICKS, takes
+from ashfall_app.design.ids import PLAYER, EffectId
+from ashfall_app.economy.cardlife.away import NAMING, takes
 from ashfall_app.economy.cards import send, state_of
 from ashfall_app.economy.state import CardState, Economy
 from ashfall_app.economy.steps import Dawn, LightCame, apply, dawn
@@ -23,7 +23,7 @@ WHO = ByParty((Case(ALWAYS, 1),), 1, (PLAYER,), (PLAYER,), Not(ALWAYS), (Member(
 
 def unpick(name: str) -> Card:
     return replace(card(name, {"meals": 6}), doer=WHO, stages=3, when=UNPICK, work_hh=(Case(ALWAYS, Fraction(12)),),
-                   needs={n: STONE for n in (1, 2, 3)})
+                   needs={n: STONE for n in (1, 2, 3)}, at_share=True)
 
 
 def lost(name: str, hours: int = 12) -> Effect:
@@ -39,9 +39,9 @@ def facts(at_stone: bool, way: str = "unpick", naming: bool = False) -> dict[Nam
 class Play:
     """One unpick, with the player's whole hand on it whenever they are at the stone. Time 0 is a dawn."""
 
-    def __init__(self, name: str = "lift_long", hours: int = 12, loses: bool = True) -> None:
+    def __init__(self, name: str = "lift_long", hours: int = 12, loses: bool = True, also: tuple[Effect, ...] = ()) -> None:
         self.id = CardId(name)
-        self.made: Catalogue = small(*((lost(name, hours),) if loses else ()), cards=(unpick(name),))
+        self.made: Catalogue = small(*((lost(name, hours),) if loses else ()), *also, cards=(unpick(name),))
         self.economy: Economy = holding(meals=30)
         self.finished = 0
 
@@ -136,6 +136,18 @@ def test_nothing_is_lost_on_the_days_of_the_naming() -> None:
     assert after and after.start_value == 6 * HOUR, "the days after it count again"
 
 
+def test_a_rate_of_none_that_takes_over_stops_the_loss() -> None:
+    waits = Atom(Fact.STATE, "ward_waits")
+    none = replace(lost("lift_long", 0), id=EffectId("none"), when=waits, takes_over=(EffectId("off"),))
+    held = {**HOME, (Fact.STATE, "ward_waits"): True}
+    play = Play(hours=2, also=(none,)).on(8, HERE).on(72, held)
+    assert (play.state.given, play.state.away_since) == (8 * HOUR, None), "no clock runs for a sum of none"
+    play = Play(hours=2, also=(none,)).on(8, HERE).on(24, HOME).on(72, held).on(0, HERE)
+    assert play.state.work and play.state.work.start_value == 4 * HOUR, "the two half-days before it took over still count"
+    play = Play(hours=2, also=(none,)).on(8, HERE).on(72, held).on(12, HOME).on(0, HERE)
+    assert play.state.work and play.state.work.start_value == 6 * HOUR, "and the loss goes on once it stops"
+
+
 def test_an_unpick_that_no_rate_reaches_waits_and_loses_nothing() -> None:
     for name in ("lens_lift", "row_lift", "copy_ewer"):
         play = Play(name, loses=False).on(8, HERE).on(100, HOME)
@@ -152,7 +164,11 @@ def test_a_span_away_cut_anywhere_loses_the_same() -> None:
 
 def test_the_real_unpicks_and_the_rate_that_takes(made: Catalogue) -> None:
     assert NAMING in made.states
-    for name in UNPICKS:
+    unpicks = {c.id for c in made.cards.values() if c.at_share}
+    assert len(unpicks) == 8
+    for name in unpicks:
         job = made.cards[name]
         assert isinstance(job.doer, ByParty) and job.doer.come == (PLAYER,) and job.work_hh and job.hours_out is None
-    assert {name: takes(made, name) for name in UNPICKS if takes(made, name)} == {"lift_long": 12 * HOUR, "lift_short": 12 * HOUR}
+    off = {**OPEN, (Fact.STATE, "ward_way"): "unpick", (Fact.STATE, "ward_is"): "shut", (Fact.STATE, "at_watch"): False, (Fact.OPENED, "iv-3"): True}
+    town = begun(holding(), made, off).now().town
+    assert {name: takes(town, name) for name in unpicks if takes(town, name)} == {"lift_long": 12 * HOUR, "lift_short": 12 * HOUR}

@@ -17,30 +17,30 @@ from ..stores import Town, acts
 HOUR = 3600
 DAY = 24 * HOUR
 HALF_DAY = Event("game:half_day_away")
-UNPICKS = frozenset(CardId(c) for c in ("lift_long", "lift_short", "lens_lift", "row_lift", "copy_ewer", "copy_heron", "copy_fish", "copy_boy"))
-"""The cards EN96 lets the player off (answer 349). No field in the sheets tells them from other work by the hour, which nobody
-leaves halfway."""
 NAMING = StateId("full_days")
 """While it holds no unpick loses anything. No field of the rate says so."""
 
 
 def let_go(town: Town) -> tuple[Economy, tuple[Name, ...]]:
-    """At any instant. A clock runs in `away_since` while a rate takes work, and what it has come to goes as the rate stops."""
+    """At any instant. A clock runs in `away_since` while a half-day takes work, and what it has come to goes, at the amount it ran
+    at, as that amount changes."""
     new: dict[CardId, CardState] = {}
-    for ident in sorted(UNPICKS & town.economy.cards.keys()):
+    for ident in sorted(c for c in town.economy.cards if town.plan.catalogue.cards[c].at_share):
         card, state = town.plan.catalogue.cards[ident], town.economy.cards[ident]
         if state.trip and (_left_out(town, card, state.trip) or not town.facts.holds(card.when)):
             state = _freed(state)
-        if state.given and state.work is None and _losing(town, ident):
-            new[ident] = state if state.away_since is not None else replace(state, away_since=town.economy.time)
-        else:
-            new[ident] = replace(_settled(town, ident, state), away_since=None)
+        loses = _losing(town, ident) if state.given and state.work is None else 0
+        if loses != state.away_takes:
+            state = _settled(town, state)
+            since = None if not loses else town.economy.time if state.away_since is None else state.away_since
+            state = replace(state, away_since=since, away_takes=loses)
+        new[ident] = state
     return written(town.economy, new)
 
 
 def night_away(town: Town, visited: bool) -> Economy:
     """At a dawn. A day on which the player never looked in is a day the game was closed, and doesn't count."""
-    return _each(town, lambda ident, state: _settled(town, ident, state) if visited else _uncounted(town, state, town.economy.time - DAY))
+    return _each(town, lambda _, state: _settled(town, state) if visited else _uncounted(town, state, town.economy.time - DAY))
 
 
 def looked_in(town: Town) -> Economy:
@@ -48,17 +48,19 @@ def looked_in(town: Town) -> Economy:
     return _each(town, lambda _, state: _uncounted(town, state, town.economy.dusk - NIGHTFALL))
 
 
-def takes(catalogue: Catalogue, card: CardId) -> int:
-    """Hand-seconds that a half-day off this card's stone takes, by every rate that says so."""
-    return sum(-int(e.amount * HOUR) for e in _rates(catalogue, card) if not isinstance(e.amount, Measured))
+def takes(town: Town, card: CardId) -> int:
+    """Hand-seconds that a half-day off this card's stone takes, by the rates that act now."""
+    rates = (e for e in _rates(town.plan.catalogue, card) if acts(town, e))
+    return sum(-int(e.amount * HOUR) for e in rates if not isinstance(e.amount, Measured))
 
 
 def _rates(catalogue: Catalogue, card: CardId) -> list[Effect]:
     return [e for e in catalogue.effects.values() if e.on is On.HOURS and HALF_DAY in e.each and CardTarget(card) in e.reaches]
 
 
-def _losing(town: Town, card: CardId) -> bool:
-    return town.facts.value((Fact.STATE, NAMING)) is not True and any(acts(town, e) for e in _rates(town.plan.catalogue, card))
+def _losing(town: Town, card: CardId) -> int:
+    """What a half-day takes as things stand, 0 for nothing."""
+    return 0 if town.facts.value((Fact.STATE, NAMING)) is True else max(0, takes(town, card))
 
 
 def _left_out(town: Town, card: Card, trip: Trip) -> bool:
@@ -76,11 +78,11 @@ def _freed(state: CardState) -> CardState:
     return replace(state, trip=None, work=None, pile=pile, paid={}, given=state.work.start_value if state.work else state.given)
 
 
-def _settled(town: Town, card: CardId, state: CardState) -> CardState:
+def _settled(town: Town, state: CardState) -> CardState:
     if state.away_since is None:
         return state
     halves = (town.economy.time - state.away_since) // NIGHTFALL
-    return replace(state, given=max(0, state.given - halves * takes(town.plan.catalogue, card)), away_since=state.away_since + halves * NIGHTFALL)
+    return replace(state, given=max(0, state.given - halves * state.away_takes), away_since=state.away_since + halves * NIGHTFALL)
 
 
 def _uncounted(town: Town, state: CardState, closed_from: int) -> CardState:

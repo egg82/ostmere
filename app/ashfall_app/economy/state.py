@@ -128,6 +128,8 @@ class CardState:
     """The first visit after a night has come, for a card that waits for that."""
     away_since: int | None = None
     """Since when a mark in progress has been losing work, with nobody at the stone (EN96). The hours the game was closed are left out."""
+    away_takes: int = 0
+    """Hand-seconds each half-day of that takes, as the rates that acted said."""
     turns: int = 0
     """Times it has started afresh, so a retry rolls again (EN50)."""
     held: bool = False
