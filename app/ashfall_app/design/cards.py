@@ -1,0 +1,178 @@
+"""Cards as the catalogue holds them. A field's meaning is the one in content/reset/sheets/format.md, "Cards" and "Crews and
+the season's bill"; only what the compiled form changes is said here."""
+from collections.abc import Mapping
+from dataclasses import dataclass
+from enum import Enum
+from fractions import Fraction
+
+from ..engine.core.ids import CardId, OfferId, SkillId, StoreId
+from .conditions import Cases, Condition, Value
+from .effects import Effect, Target, Who
+from .ids import BillId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId, StretchId
+
+type Sets = Mapping[StateId, "SetTo | AddTo"]
+
+
+@dataclass(frozen=True)
+class SetTo:
+    value: Value
+    """None clears it."""
+
+
+@dataclass(frozen=True)
+class AddTo:
+    by: int
+
+
+@dataclass(frozen=True)
+class Member:
+    who: Who | None
+    """None is anyone."""
+    when: Condition
+
+
+@dataclass(frozen=True)
+class ByParty:
+    """People the player picks, or `if_empty` when nobody does. They are out for the whole job."""
+
+    slots: Cases[int]
+    least: int
+    come: tuple[PersonId, ...]
+    """The sheets' `from`, in order."""
+    if_empty: tuple[PersonId, ...]
+    waits: Condition
+    """Nobody goes unsent while it holds. ALWAYS for a card with outcomes, unless its text says otherwise (EN43)."""
+    leaves_out: tuple[Member, ...]
+    """The card's own, with every state of EN106 already added by the compile step."""
+    along: tuple[Member, ...] = ()
+    """The sheets' `with`."""
+    alone: tuple[PersonId, ...] = ()
+    party_of: tuple[CardId, ...] = ()
+    held: Condition | None = None
+    fill: CrewId | None = None
+
+
+@dataclass(frozen=True)
+class ByCrew:
+    """A line in the mix. `crew` is None for anyone."""
+
+    crew: Who | None
+    slots: int | None = None
+    per: Target | None = None
+    """What each `slots` places belong to, so there are that many for each one. None: the places are the card's."""
+    along: tuple[Member, ...] = ()
+
+
+type Doer = ByParty | ByCrew
+
+
+@dataclass(frozen=True)
+class Outcome:
+    id: OutcomeId
+    when: Condition
+    odds: Cases[Fraction]
+    sets: Sets
+
+
+@dataclass(frozen=True)
+class Mark:
+    when: Condition
+    sets: Sets
+
+
+@dataclass(frozen=True)
+class Setting:
+    state: StateId
+    values: Cases[tuple[Value, ...]]
+
+
+class Again(Enum):
+    NIGHT = "night"
+
+
+@dataclass(frozen=True)
+class EachSeason:
+    season: str
+
+
+@dataclass(frozen=True)
+class Standing:
+    """The part only a standing card has. `takes` is for each item of the first thing in `makes`."""
+
+    makes: tuple[tuple[StoreId, Fraction], ...]
+    takes: tuple[tuple[StoreId, Fraction], ...]
+    by_itself: Fraction | None
+    retired_by: Condition | None
+    pool: EffectId | None
+
+
+@dataclass(frozen=True)
+class Card:
+    id: CardId
+    stretch: StretchId
+    place: PlaceId
+    when: Condition
+    """With the stretch's `opens` and every later `closes` already joined to it (EN1, EN34)."""
+    doer: Doer
+    stages: int | None
+    """None can be done as often as the player likes, and is what a standing card has."""
+    inputs: Cases[Mapping[StoreId, Fraction]]
+    """For one stage."""
+    work_hh: Cases[Fraction]
+    skill: Cases[SkillId | None]
+    hours_out: Cases[int] | None
+    needs: Mapping[int, Condition]
+    """By stage, counted from 1."""
+    pays: tuple[tuple[Effect, int | None], ...]
+    """Each with the one stage that pays it, or None for the last."""
+    brings: Mapping[StoreId, Fraction]
+    marks: tuple[Mark, ...]
+    outcomes: tuple[Outcome, ...]
+    odds_known: Condition
+    settings: tuple[Setting, ...]
+    standing: Standing | None = None
+    until: Condition | None = None
+    """The card's own `until`, as the sheet has it."""
+    again: Again | EachSeason | Condition | None = None
+    takes_over: tuple[tuple[Condition, CardId], ...] = ()
+    at_dawn: bool = False
+    """`lands: light`: nobody works on it, and it is done as the first visit after a night opens."""
+    crosses: bool = False
+    street: str | None = None
+    full_heat: bool = False
+
+
+@dataclass(frozen=True)
+class Crew:
+    """One record. A crew is the first that holds, the latest stretch's first."""
+
+    crew: CrewId
+    when: Condition
+    lead: PersonId | None
+    members: tuple[Member, ...]
+    size: int | StateId | None
+    hold: tuple[PersonId, ...]
+
+
+class Due(Enum):
+    TURN = "turn"
+    DAY_10 = "day_10"
+    WEEKLY = "weekly"
+
+
+@dataclass(frozen=True)
+class BillLine:
+    id: BillId
+    price: tuple[EffectId | CardId | OfferId, ...]
+    joins: Condition
+    leaves: Condition | None
+    seasons: frozenset[str]
+    pays: frozenset[Due]
+    order: int
+    sets: Sets
+    unpaid_sets: Sets
+    off: tuple[EffectId | CardId, ...]
+    on: tuple[EffectId, ...]
+    holds: tuple[StateId, ...]
+    back: Due | OfferId | tuple[EffectId | CardId, ...] | None
+    """TURN is the sheets' `pay`: the next payment, whenever that is."""
