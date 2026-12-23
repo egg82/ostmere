@@ -730,3 +730,5 @@
 {"field": "scope", "value": "clerk_walks", "what": "clerks_first and clerks_home. Whoever leads the clerk brings no load"}
 {"field": "scope", "value": "city_loads", "what": "city_day, near_street and walk_city, whose loads go by o_haul. near_street pays no more walkers than it had loads left"}
 {"field": "scope", "value": "drying_wall", "what": "the play i-1 id"}
+{"field": "scope", "value": "fell_long_poles", "what": "the play ii-4 id"}
+{"field": "scope", "value": "fetch_charwood", "what": "the play ii-4 id"}
