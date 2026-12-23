@@ -1,0 +1,106 @@
+"""The cards on screen, each at its place (SC22 to SC26, SC30)."""
+from collections.abc import Mapping
+
+from ...design.cards import ByParty, Card
+from ...design.conditions import Fact, Value
+from ...design.effects import PersonTarget
+from ...design.evaluate import first
+from ...design.ids import PersonId, StateId
+from ...economy.cards import Wait, asks, paces, state_of, waits
+from ...economy.hands.people import in_town
+from ...economy.loop import reaches
+from ...economy.stages import goes, under_way
+from ...economy.state import CardState
+from ...engine.core.ids import CardId, StoreId
+from ...engine.core.units import RATE_SCALE
+from ..page import CardLook
+from ..screen import CardView
+from .seen import could_start
+from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView
+from .desk import Desk
+
+HOUR = 3600
+
+
+def cards(d: Desk) -> tuple[CardView, ...]:
+    ready = _ready(d)
+    return tuple(_card(d, card, ready.get(card.id)) for card in d.cards)
+
+
+def _ready(d: Desk) -> Mapping[CardId, int]:
+    now, out = d.save.economy.time, {c: s.ends for c, s in d.save.economy.cards.items() if s.ends is not None}
+    for card, (hands, left) in paces(d.at.town, d.at.table.hands).items():
+        when = reaches(hands / RATE_SCALE, now, left) if left else 0
+        if when is not None:
+            out[card] = now + when
+    return out
+
+
+def _card(d: Desk, card: Card, ready: int | None) -> CardView:
+    state, town = state_of(d.save.economy, card.id), d.at.town
+    why, takes = waits(town, card), asks(town, card, None)
+    running, trip = under_way(state) or state.trip is not None, state.trip
+    changes = _changes(state, takes, could_start(town, card), d.real.page.looked.cards.get(card.id)) if goes(card) else ()
+    party = card.doer if isinstance(card.doer, ByParty) else None
+    settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
+    return CardView(
+        card=card.id, lines=d.texts(f"card:{card.id}")[1:], stage=min(state.stage + 1, card.stages or state.stage + 1), stages=card.stages,
+        inputs=tuple((store, state.pile.get(store, 0), n) for store, n in takes.items()), least=party.least if party else 0,
+        most=(first(party.slots, d.facts.holds) or 0) if party else 0, if_empty=None, usual=_usual(d, party, state), settings=settings,
+        back_at=trip.back_at if trip else None, place=card.place, group=_group(card, running, why, changes), changes=changes,
+        matters=_matters(running, why, takes), ready_at=ready if running else None, out=trip.people if trip else (),
+        stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
+        if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
+        work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=CardTap.START if Wait.TAP in why else None)
+
+
+def _changes(state: CardState, takes: Mapping[StoreId, int], could: bool, looked: CardLook | None) -> tuple[CardChange, ...]:
+    if looked is None:
+        return (CardChange.FIRST_SHOWN,)
+    if looked.stage != state.stage:
+        return (CardChange.NEW_STAGE,)
+    need = (CardChange.NEED_MET,) if could and not looked.could_start else ()
+    return (*need, *((CardChange.PRICE,) if dict(looked.price) != dict(takes) else ()))
+
+
+def _group(card: Card, running: bool, why: tuple[Wait, ...], changes: tuple[CardChange, ...]) -> CardGroup | None:
+    if not goes(card):
+        return None
+    if changes:
+        return CardGroup.CHANGED
+    if running:
+        return CardGroup.UNDER_WAY
+    return CardGroup.COULD_START if not set(why) - {Wait.TAP, Wait.PILE} else None
+
+
+def _matters(running: bool, why: tuple[Wait, ...], takes: Mapping[StoreId, int]) -> Matters:
+    if running:
+        return Matters.TIME_LEFT
+    if Wait.PILE in why:
+        return Matters.SHORT
+    return Matters.PRICE if takes else Matters.NOTHING
+
+
+def _usual(d: Desk, party: ByParty | None, state: CardState) -> tuple[PersonId, ...]:
+    """Those the player last sent, less whoever can't go now, or else those who go when nobody is named."""
+    if party is None:
+        return ()
+    town = d.at.town
+    here, beds = frozenset(in_town(town)), {h.person for h in town.economy.hurts if h.bed_until > town.economy.time}
+    out = {m.who.person for m in party.leaves_out if isinstance(m.who, PersonTarget) and d.facts.holds(m.when)}
+    sent = state.last_trip.people if state.last_trip else ()
+    return tuple(p for p in sent or party.if_empty if p in here and p not in beds and p not in out and d.facts.busy(p) is None)
+
+
+def _settings(d: Desk, card: Card, values: Mapping[StateId, tuple[Value, ...]]) -> tuple[SettingView, ...]:
+    out = list[SettingView]()
+    for state, options in values.items():
+        rows = tuple((written(v), words, None) for v in options if (words := d.words.own.get(f"value:{state}={written(v)}")))
+        now = d.facts.value((Fact.STATE, state))
+        if rows and f"setting:{state}" in d.words.own and not isinstance(now, frozenset):
+            out.append(SettingView(state, None, written(now), rows, None))
+    return tuple(out)
+
+
+def written(value: Value) -> str:
+    return str(value).lower() if isinstance(value, bool) or value is None else str(value)

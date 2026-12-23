@@ -52,7 +52,8 @@ class Scene(Wire):
 
     scene_id: SceneId
     lines: list[Line]
-    picture: Picture
+    picture: Picture | None
+    """Null: there is no drawing of it."""
     moved: list[Amount]
     """What it put in the stores or took out, shown at its end."""
 
@@ -78,7 +79,7 @@ class Ended(Wire):
     card: Id
     name: Words
     result: Thing | None
-    """Null for a job with one way to end."""
+    """Null for a job with one way to end, or where the sheets have no words for how it did."""
     lines: list[Line]
     hurts: list[Hurt]
 

@@ -14,6 +14,7 @@ from ashfall_app.economy.live import LiveFacts
 from ashfall_app.economy.loop import NOW, Asks, Loop
 from ashfall_app.economy.shares import Worker
 from ashfall_app.economy.state import Economy, Trip
+from ashfall_app.economy.limits.floors import backings_now
 from ashfall_app.economy.stores import Backing, Town
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
@@ -74,7 +75,7 @@ class Played(Loop):
 
 
 def begun(economy: Economy, made: Catalogue, facts: Mapping[Name, Value] = OPEN, hands: Mapping[str, Number] | None = None,
-          backings: Callable[[Town], tuple[Backing, ...]] = lambda _: (), out: int | None = None, **more: Any) -> Played:
+          backings: Callable[[Town], tuple[Backing, ...]] = backings_now, out: int | None = None, **more: Any) -> Played:
     """`out` is the hours every party is gone for a stage, and those picked go as soon as the card lets them. `more` is the other seams."""
     working = pinned(hands or {})
     return Played(economy, made, facts, Asks(lambda _: working, backings, leaves,

@@ -34,14 +34,14 @@ def parts_of(town: Town, here: tuple[PersonId, ...], crews: Crews, open_: Set[Ca
     for at, claim in enumerate(town.economy.claims):
         if claim.done_at is None:
             for person in _owing(claim, here, crews):
-                _take(out, person, Part(claim.source, WHOLE, None, at))
+                _take(out, person, Part(claim.source, WHOLE, None, at), waits=True)
     return out
 
 
-def _take(out: dict[PersonId, tuple[Part, ...]], who: PersonId, part: Part) -> None:
+def _take(out: dict[PersonId, tuple[Part, ...]], who: PersonId, part: Part, waits: bool = False) -> None:
     had = out.get(who, ())
-    if n := min(part.of_day, WHOLE - sum((p.of_day for p in had), NONE)):
-        out[who] = (*had, replace(part, of_day=n))
+    n = min(part.of_day, WHOLE - sum((p.of_day for p in had), NONE))
+    out[who] = (*had, replace(part, of_day=n, short=NONE if waits else part.of_day - n))
 
 
 def _daily(town: Town) -> list[tuple[Effect, Fraction]]:

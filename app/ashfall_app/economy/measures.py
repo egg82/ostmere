@@ -9,9 +9,10 @@ from ..design.ids import StateId
 from ..design.records import Question
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
-from .shares import NONE, Table
+from .hands.bar import is_full
+from .shares import NONE, Table, Worker
 from .plan import FOOD
-from .stores import DRY_WOOD, MEALS, POT_STANDS, Town, amount_in, is_out, tonight
+from .stores import DRY_WOOD, EMPTY, MEALS, POT_STANDS, Town, amount_in, is_out, tonight
 
 WEEK = 7 * 86_400
 CHITIN = StoreId("chitin")
@@ -22,6 +23,8 @@ FULL = "full:"
 UNLIT = "unlit:"
 """A tally by state: the dusk that last found too little oil for the lamps it stands for. Absent when that dusk found enough."""
 OIL_OUT, OIL_LOW = StateId("oil_out"), StateId("oil_low")
+BAR_FULL = StateId("bar_full")
+"""A tally by the state's own name, from the first claim on the player's day that has failed. It stays."""
 
 
 @dataclass(frozen=True)
@@ -31,6 +34,7 @@ class Seen:
     town: Town
     table: Table
     full: frozenset[StoreId]
+    workers: tuple[Worker, ...]
 
 
 type Turn = tuple[StoreId, int]
@@ -134,7 +138,7 @@ DAYS: Mapping[StateId, Condition] = {StateId("grown_days"): Atom(Fact.STATE, "ta
 
 
 ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
-    "no_meal": Row(_no_meal), "wood_out": _out("dry_wood"), "charwood_out": _out("charwood"), "no_fat": _out("fat"),
+    "no_meal": Row(_no_meal), **{str(state): _out(store) for store, state in EMPTY.items()},
     "no_pelts": _under("pelts", 1), "ash_short": _under("pale_ash", 10), "ash_some": _at_least("pale_ash", 1),
     "ash_forty": _at_least("pale_ash", 40), "ash_ready": _at_least("pale_ash", 300), "ash_ready_2": _at_least("pale_ash", 450),
     "hair_six": _at_least("wolf_hair", 6), "poles_enough": _at_least("long_poles", 24), "cord_enough": _at_least("cord", 480),
@@ -144,12 +148,13 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "chitin_full": Row(lambda seen: _full_for_a_week(seen, CHITIN)), "other_full": Row(_other_full),
     "store_week": Row(lambda seen: any(_full_for_a_week(seen, s) for s in FOOD)),
     "plays_no": Row(_mostly("no")), "plays_left": Row(_mostly("left")), "tally_mixed": Row(_mixed),
+    BAR_FULL: Row(lambda seen: BAR_FULL in seen.town.economy.tallies or is_full(seen.workers)),
     OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW),
     "asked_yes": _all("yes"), "asked_no": _all("no"), "asked_left": _all("left"),
 }.items()} | {name: Row(lambda seen, name=name: seen.town.economy.tallies.get(name, 0)) for name in DAYS}
 
 OWED: Mapping[str, tuple[str, ...]] = {
-    "E3": ("heap", "near_roots", "short_night", "bar_full", "jobs_over", "last_work", "trade_most", "trade_least",
+    "E3": ("heap", "near_roots", "short_night", "jobs_over", "last_work", "trade_most", "trade_least",
            "trade_tried_all", "vincent_high", "anne_high", "ursula_high", "oliver_high"),
     "E5": ("stores_long", "beds_more", "tahr_short", "party_out", "most_sent", "guard_hurt", "house_hurt", "house_mark_full",
            "game:mark"),

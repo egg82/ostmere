@@ -2,12 +2,9 @@
 shorter: whoever reads a field takes it off."""
 from collections.abc import Mapping
 
-from ..effects import Effect
-from ..records import Answer, StateDef
+from ..records import Answer
 
-FIELDS: Mapping[tuple[type, str], str] = {
-    (Answer, "claimed_by"): "E8",
-    (StateDef, "goes_out"): "L3", (Effect, "goes_out_with"): "L3", (Effect, "pool"): "L3"}
+FIELDS: Mapping[tuple[type, str], str] = {(Answer, "claimed_by"): "E8"}
 PASSED: Mapping[tuple[str, str], str] = {}
 """The same for what a page's record passes through in `Screen.fields`, by kind and field: here a list by `when`."""
 COUNTED: Mapping[str, str] = {"game:short_party": "E5"}

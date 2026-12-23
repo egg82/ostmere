@@ -68,11 +68,12 @@ def join(conn: Connection, token: str | None, via: Via, secret: bytes, now: date
         if keep_words is not None:
             kept = _kept(conn, session.id, Ends(here, there), holds.here, keep_words, now)
             return kept if kept.kind == "clash" else _used(conn, via, secret, kept)
-        if holds.here + holds.there > max_saves:
+        if holds.here + holds.there > max_saves or joins.both_have_towns(conn, here, there):
             return Outcome("full", there=there, here=here, holds=holds)
         if not merge:
             return Outcome("confirm", there=there, here=here, holds=holds)
         saves_moved = joins.move_saves(conn, here, there)
+        joins.move_town(conn, here, there)
     moved = joins.move_sessions(conn, here, there)
     joins.move_reminders(conn, here, there)
     rows.keep_newest_sessions(conn, there, sessions.PER_ACCOUNT)

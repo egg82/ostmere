@@ -8,7 +8,7 @@ const CONTROLS = "button, a[href], input, select, textarea, summary, [role=butto
 /** What sticks to the bottom: covering any of one is worse than covering a control. */
 const FEET = ".tab-bar, .party-foot, .foot-bar, .mix-dock";
 const FOOT_WEIGHT = 1000;
-const PICTURE = ".scene-screen > .picture, .end-screen > .picture";
+const PICTURE = ".scene-screen > .picture:not([hidden]), .end-screen > .picture:not([hidden])";
 const STEP = 4;
 /** A control's focus ring stands this far out of it. */
 const RING = 6;

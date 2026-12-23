@@ -34,6 +34,7 @@ class Mix:
 
     id: MixId
     name: str
+    """What the player called it. Empty for one the game had to make, which goes by the card it was made for until they name it."""
     parts: tuple[Part, ...]
 
 

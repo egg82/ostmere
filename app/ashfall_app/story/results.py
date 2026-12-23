@@ -41,4 +41,4 @@ def _result(work: Working, finish: Finish, after: BeatId | None) -> Result:
 
 
 def said(work: Working, line: Line) -> Said:
-    return Said(line.id, fill(line, work.facts, {}, ()), work.now.dawn)
+    return Said(line.id, fill(work, line), work.now.dawn)

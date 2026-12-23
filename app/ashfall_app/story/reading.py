@@ -10,6 +10,7 @@ from ..design.conditions import Fact, Name, Value
 from ..design.facts import KeptFacts
 from ..design.ids import BeatId, PersonId, StateId, StretchId
 from ..design.records import Clear, Question
+from ..design.saying.sums import Numbers, no_numbers
 from ..design.sets import applied
 from ..engine.core.ids import CardId, OfferId
 from .dropping import still_dropped, waiting
@@ -91,8 +92,9 @@ class _NothingOpen:
 class Working:
     """A story as one step changes it. `facts` always reads it as it is now, and `changed` has every name that differs."""
 
-    def __init__(self, story: Story, catalogue: Catalogue, rest: Rest, now: Since) -> None:
-        self.catalogue, self.now, self.rest = catalogue, now, rest
+    def __init__(self, story: Story, catalogue: Catalogue, rest: Rest, now: Since, numbers: Numbers = no_numbers) -> None:
+        """`numbers` is what a line's blanks may ask of the rest of the game. Only a step that says something needs it."""
+        self.catalogue, self.now, self.rest, self.numbers = catalogue, now, rest, numbers
         self._source = StorySource(story, catalogue, now, rest)
         self.facts = KeptFacts(catalogue.rules, catalogue.whens, self._source)
         self._unopened = KeptFacts(catalogue.rules, catalogue.whens, _NothingOpen(self._source))
@@ -104,7 +106,7 @@ class Working:
 
     def copy(self) -> "Working":
         """To change with this one left as it is."""
-        out = Working(self.story, self.catalogue, self.rest, self.now)
+        out = Working(self.story, self.catalogue, self.rest, self.now, self.numbers)
         out.changed = self.changed
         return out
 

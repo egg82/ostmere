@@ -38,6 +38,8 @@ class Part:
     """The standing card it is worked on. It is then in the first of the worker's plans too."""
     owed: int | None = None
     """Its place in Economy.claims, for hours that are worked off."""
+    short: Fraction = NONE
+    """What it asks for past the room that the parts before it leave."""
 
 
 @dataclass(frozen=True)

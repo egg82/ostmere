@@ -1,0 +1,148 @@
+"""What every part of a view reads: the save as it may be shown, its facts, the economy at this instant and the sheets' words."""
+from collections.abc import Mapping
+from dataclasses import dataclass
+from fractions import Fraction
+from functools import cached_property, lru_cache
+
+from ...design.cards import Card
+from ...design.catalogue import Catalogue
+from ...design.conditions import Facts
+from ...design.facts import KeptFacts
+from ...design.records import Line, Screen, Slot
+from ...design.effects import Effect
+from ...design.saying.sums import Numbers
+from ...design.scenes.moves import Held
+from ...economy.cards import is_open, state_of
+from ...economy.changes import held
+from ...economy.changes import price as due
+from ...economy.loop import Instant, Loop
+from ...economy.stages import finished, goes, price
+from ...economy.stores import Town, shut
+from ...engine.core.ids import LineKey, StoreId
+from ...story.lines import fill, versions
+from ...story.reading import Working
+from ..blanks import numbers
+from ..known import FromEconomy, Seam
+from ..save import Save
+from .before import before, unread
+from .own import own_words
+
+
+class Words:
+    """The catalogue's lines and the page's own words, by id."""
+
+    def __init__(self, catalogue: Catalogue) -> None:
+        self.lines: Mapping[LineKey, Line] = {line.id: line for lines in catalogue.lines.values() for line in lines}
+        self.seats: Mapping[LineKey, tuple[Slot | str, Fraction]] = {line.id: (where, line.seq) for where, lines in catalogue.lines.items() for line in lines}
+        """Where each line plays. All the lines of one seat are versions of one another."""
+        self.own: Mapping[str, str] = {s.id: str(s.fields.get("plural") or s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words"}
+        self.page = own_words(catalogue)
+        self.people: dict[str, list[Screen]] = {}
+        order = {s.id: s.order for s in catalogue.stretches}
+        for s in sorted((s for s in catalogue.screens if s.kind == "people" and "name" in s.fields), key=lambda s: -order.get(s.stretch, 0)):
+            self.people.setdefault(s.id, []).append(s)
+        self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")
+
+
+class _ById:
+    def __init__(self, catalogue: Catalogue) -> None:
+        self.catalogue = catalogue
+
+    def __hash__(self) -> int:
+        return id(self.catalogue)
+
+    def __eq__(self, other: object) -> bool:
+        return isinstance(other, _ById) and other.catalogue is self.catalogue
+
+
+@lru_cache(maxsize=2)
+def _words(key: _ById) -> Words:
+    return Words(key.catalogue)
+
+
+@dataclass(frozen=True)
+class AtHand(FromEconomy):
+    """What the economy knows, asked of the town that is already worked out."""
+
+    town: Town
+
+    def store(self, store: StoreId, facts: Facts) -> Held:
+        return held(self.town, store)
+
+    def due(self, cost: tuple[Effect, ...], facts: Facts) -> Mapping[StoreId, int]:
+        return due(self.town, cost)
+
+
+@dataclass(frozen=True)
+class Desk:
+    real: Save
+    save: Save
+    """As it was before the scenes nobody has read (SC7)."""
+    catalogue: Catalogue
+    work: Working
+
+    @property
+    def facts(self) -> Facts:
+        return self.work.facts
+
+    @cached_property
+    def held(self) -> bool:
+        return unread(self.real)
+
+    @cached_property
+    def words(self) -> Words:
+        return _words(_ById(self.catalogue))
+
+    @cached_property
+    def at(self) -> Instant:
+        return Loop(self.save.economy, self.catalogue, self.facts).now()
+
+    @cached_property
+    def known(self) -> "AtHand":
+        return AtHand(self.save.economy, self.catalogue, self.at.town)
+
+    @cached_property
+    def cards(self) -> tuple[Card, ...]:
+        """Those on screen. While a scene is unread, one the player has never looked at may be the scene's, and waits."""
+        looked = self.real.page.looked.cards
+        return tuple(card for card in self.catalogue.cards.values() if self._shows(card) and (not self.held or card.id in looked))
+
+    def _shows(self, card: Card) -> bool:
+        town = self.at.town
+        if goes(card):
+            return is_open(town, card)
+        return not finished(state_of(town.economy, card.id), card) and not shut(town, card) and self.facts.holds(card.when)
+
+    @cached_property
+    def stores(self) -> tuple[StoreId, ...]:
+        """What the town has ever held, and what a card on screen asks for. A scene's gift alone opens none before it is read."""
+        there, looked = self.save.economy.stores, self.real.page.looked.stores
+        asked = {store for card in self.cards for store in price(card, self.facts)}
+        had = {s for s, seg in there.items() if not self.held or s in looked or seg.start_value}
+        return tuple(sorted((had | asked) & self.catalogue.stores))
+
+    def text(self, line: Line) -> str:
+        return fill(self.work, line)
+
+    def texts(self, where: str) -> tuple[str, ...]:
+        return tuple(self.text(line) for line in versions(self.catalogue, where, self.facts) if line.text)
+
+    def line(self, key: LineKey) -> str:
+        """A record names a line's first version (389). This is the one that holds. Empty: none does, or there is no such line."""
+        seat = self.words.seats.get(key)
+        if seat is None:
+            return ""
+        where, seq = seat
+        return next((self.text(line) for line in versions(self.catalogue, where, self.facts) if line.seq == seq), "")
+
+
+def desk(save: Save, catalogue: Catalogue, seam: Seam) -> Desk:
+    was, work = before(save, catalogue, seam)
+    work.numbers = _kept(numbers(was, catalogue, seam), work.facts)
+    return Desk(save, was, catalogue, work)
+
+
+def _kept(asked: Numbers, facts: KeptFacts) -> Numbers:
+    """Every line of a view reads the same facts, so the town is worked out for its numbers once and not for each blank."""
+    one = asked(facts)
+    return lambda other: one if other is facts else asked(other)

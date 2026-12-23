@@ -31,7 +31,11 @@ def taken_in(save: Save, catalogue: Catalogue, told: Told, seam: Seam) -> tuple[
 
 
 def facts_of(save: Save, catalogue: Catalogue, seam: Seam) -> Facts:
-    return Working(save.story, catalogue, _rest(save, catalogue, seam), since(save.calendar)).facts
+    return working(save, catalogue, seam).facts
+
+
+def working(save: Save, catalogue: Catalogue, seam: Seam) -> Working:
+    return Working(save.story, catalogue, _rest(save, catalogue, seam), since(save.calendar))
 
 
 @dataclass(frozen=True, eq=False)

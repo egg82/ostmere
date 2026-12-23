@@ -75,7 +75,8 @@ class SceneView:
     beat: BeatId
     lines: tuple[Spoken, ...]
     """Never empty (SC13)."""
-    picture: Picture
+    picture: Picture | None
+    """None: there is no drawing of it."""
     moved: tuple[tuple[StoreId, int], ...]
     """What it put in each store, below 0 for out of it, to show at its end (SC14)."""
 

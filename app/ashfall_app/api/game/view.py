@@ -24,7 +24,8 @@ class View(Wire):
     """The count that the next action is made against."""
     town: Words
     """The town's name as the story has it by now."""
-    goal: Goal
+    goal: Goal | None
+    """Null: none holds."""
     landings: list[Landing]
     season: Season
     home: list[HomeLine]
@@ -51,8 +52,8 @@ class View(Wire):
     bill: BillCard | None
     roads: list[Road]
     needs: list[NeedBar]
-    picture: Picture
-    """The town."""
+    picture: Picture | None
+    """The town. Null: there is no drawing of it."""
     people: list[Person]
     places: list[Place]
     map: list[MapSheet]

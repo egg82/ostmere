@@ -14,7 +14,8 @@ from ashfall_app.design.ids import EffectId, PersonId, StateId
 from ashfall_app.economy import plan
 from ashfall_app.economy.hands.hours import cost_in_hours
 from ashfall_app.economy.owners import OWED, lacking, owing
-from ashfall_app.economy.plan import NOT_THE_TOWNS, OWED_RATES, Plan, handed, town_stores
+from ashfall_app.economy.limits.later import NOT_THE_TOWNS, OWED_RATES
+from ashfall_app.economy.plan import Plan, handed, town_stores
 from ashfall_app.engine.core.ids import StoreId
 from tests.economy.small import rate, small
 

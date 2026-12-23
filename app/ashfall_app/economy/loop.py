@@ -18,7 +18,7 @@ from .cardlife.parties import lasts_now, leaves_now
 from .cards import finish, paces, started, state_of, withdrawn
 from .fires import fired
 from .live import LiveFacts
-from .measures import FULL, WEEK, Seen, counts, turns
+from .measures import BAR_FULL, FULL, WEEK, Seen, counts, turns
 from .night import LIT, darkened, went_dark
 from .hands.claims import left_of, on_owed, pace
 from .hands.mixes import latched, marks, order_now
@@ -27,8 +27,9 @@ from .plan import plan_of
 from .settling.balance import table
 from .shares import NONE, Held, Table, Use, Worker
 from .state import CardState, Claim, Economy, Finished, Trip
-from .stores import (Backing, Town, amount_in, backings_now, cap, how_held, is_out, lesser_heat_now, open_backings,
-                     put, uses, wanting)
+from .limits.floors import backings_now
+from .limits.pools import POOLED, pool_left
+from .stores import (Backing, Town, amount_in, cap, how_held, is_out, lesser_heat_now, open_backings, put, uses, wanting)
 
 type Asked = tuple[tuple[Use, ...], tuple[Worker, ...], Mapping[StoreId, Held], Mapping[CardId, Fraction]]
 KEPT = 12
@@ -62,6 +63,7 @@ class Instant:
     full: frozenset[StoreId]
     filled: frozenset[StoreId]
     """Those that something in town fills, at whatever pace."""
+    workers: tuple[Worker, ...]
     owed: Mapping[int, Fraction]
     """Hands on each of Economy.claims that is being worked off."""
 
@@ -116,12 +118,15 @@ class Loop:
         """Settles the counts with the rates that read them, and writes down who has run short and what is full."""
         at = self._at()
         for _ in range(ROUNDS):
-            told = self.live.count(counts(Seen(at.town, at.table, at.full)))
+            told = self.live.count(counts(Seen(at.town, at.table, at.full, at.workers)))
             noted = _noted(at)
             if not told and noted == self.economy:
                 break
             self.economy = noted
             at = self._at()
+        if self.live.counts.get(BAR_FULL) and BAR_FULL not in self.economy.tallies:
+            self.economy = replace(self.economy, tallies={**self.economy.tallies, BAR_FULL: 1})
+            at = replace(at, town=replace(at.town, economy=self.economy))
         return at
 
     def _at(self) -> Instant:
@@ -135,7 +140,7 @@ class Loop:
         held = how_held(town, wants, caps)
         full = frozenset(s for s, how in held.items() if how.full and not how.wanted_by)
         filled = frozenset(s for u in running for s, _ in u.makes)
-        return Instant(town, self._table((running, workers, held, room_now(town, workers))), caps, wants, full, filled, on_owed(workers))
+        return Instant(town, self._table((running, workers, held, room_now(town, workers))), caps, wants, full, filled, workers, on_owed(workers))
 
     def _table(self, asked: Asked) -> Table:
         for known, found in self.settled:
@@ -197,7 +202,7 @@ def events(at: Instant) -> list[int]:
     """Every instant at which a rate or a count could change."""
     economy = at.town.economy
     out: list[int | None] = [economy.dusk]
-    marked = [*turns(Seen(at.town, at.table, at.full)), *marks(economy)]
+    marked = [*turns(Seen(at.town, at.table, at.full, at.workers)), *marks(economy)]
     for store, rate in at.table.rates.items():
         there = amount_in(economy, store)
         lines = [at.caps[store] + (there > at.caps[store]), *([at.caps[store] - _an_hour(at, store)] if store in economy.parted else []),
@@ -206,6 +211,7 @@ def events(at: Instant) -> list[int]:
         out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in lines]
         out.append(reaches(rate, economy.time, -there))
     out += [reaches(rate, economy.time, at.wants[key]) for key, rate in at.table.piles.items()]
+    out += [reaches(x.gets, economy.time, left) for x in at.table.lines if (left := pool_left(at.town.plan, economy.tallies, x.source)) and x.gets > 0]
     for (card, store), left in at.wants.items():
         more = left - amount_in(economy, store)
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
@@ -222,6 +228,10 @@ def after(at: Instant, to: int) -> Economy:
         there = amount_in(economy, store)
         value = there + moved(at.table.rates.get(store, NONE), economy.time, to)
         stores[store] = put(max(0, min(value, max(there, at.caps[store]))), to)
+    tallies = dict(economy.tallies)
+    for line in at.table.lines:
+        if (left := pool_left(at.town.plan, economy.tallies, line.source)) and line.gets > 0:
+            tallies[POOLED + line.source] = tallies.get(POOLED + line.source, 0) + min(left, moved(line.gets, economy.time, to))
     cards = dict(economy.cards)
     for (card, store), rate in at.table.piles.items():
         state = cards.get(card, CardState())
@@ -233,7 +243,8 @@ def after(at: Instant, to: int) -> Economy:
         done = min(left, moved(hands / RATE_SCALE, economy.time, to))
         cards[card] = replace(state, work=replace(state.work, start_value=state.work.start_value + done))
     claims = tuple(c for n, claim in enumerate(economy.claims) if (c := _worked(at, n, claim, to)))
-    return replace(economy, time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims)
+    return replace(economy, time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims,
+                   tallies=tallies)
 
 
 def _worked(at: Instant, place: int, claim: Claim, to: int) -> Claim | None:

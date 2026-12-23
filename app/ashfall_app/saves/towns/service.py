@@ -1,0 +1,143 @@
+"""Towns on Postgres (interface.py). No lock is held and no connection kept while the game works: a request reads the row, works, and
+writes only if the row is still the one it read (db/towns.py `replace`). If it isn't, somebody else's request landed first, and this
+one begins again from what that one left. So a request is done when its write is committed, and one that lost has done nothing.
+
+Two pages that act in turn can't undo each other: every action names the count it was made against (game/counts.py), which is asked of
+the row that the write goes over."""
+import secrets
+from collections.abc import Callable
+from dataclasses import dataclass, replace
+
+from sqlalchemy import Engine
+
+from ... import logs
+from ...accounts import limits
+from ...clock import Clock
+from ...db import towns as rows
+from ...db import unit
+from ...design.catalogue import Catalogue
+from ...game import api, calendar
+from ...game.actions import Action, Refusal
+from ...game.save import Save, SaveFormatError, decode, encode
+from ...game.show.seen import card_looks
+from ..wall import game_now, wall_budget
+from .interface import ActionsLimited, Behind, NoTown, Now, Refused, Seen, TownUnavailable
+from .phases import log, phase, who
+
+TRIES = 6
+"""Every try that loses is another request that landed. Two pages, each with an open, an act and a look under way, are six."""
+
+
+@dataclass(frozen=True)
+class Worked[T]:
+    answer: T
+    save: Save | None
+    """What to store. None: nothing changed."""
+    acted: bool = False
+
+
+@dataclass(frozen=True)
+class Read:
+    save: Save
+    now: int
+
+
+class PgTowns:
+    def __init__(self, engine: Engine, catalogue: Catalogue, clock: Clock,
+                 stop_for: Callable[[], Callable[[], bool]] = wall_budget, seed: Callable[[], int] = lambda: secrets.randbits(63)) -> None:
+        """`stop_for` is called once for each request, as it begins, tries again included."""
+        self._engine, self._catalogue, self._clock, self._stop_for, self._seed = engine, catalogue, clock, stop_for, seed
+
+    def catalogue(self) -> Catalogue:
+        return self._catalogue
+
+    def begin(self, account_id: int, second_of_day: int) -> Now | Behind:
+        new = api.new_save(self._catalogue, self._seed(), calendar.first_dawn(second_of_day))
+        with phase("begin", account_id) as told, unit.begin(self._engine) as conn:
+            told["began"] = rows.begin(conn, account_id, _written(new), self._clock())
+        return self.open(account_id, True)
+
+    def open(self, account_id: int, opened: bool) -> Now | Behind:
+        stop = self._stop_for()
+
+        def work(read: Read) -> Worked[Now | Behind]:
+            with phase("forward", account_id, since_s=read.now - read.save.economy.time) as told:
+                seen = api.visit(read.save, self._catalogue, read.now, opened, stop)
+                told |= {"caught_up": seen.caught_up, "began": seen.opened, "scenes": len(seen.scenes), "ended": len(seen.ended)}
+            if not seen.caught_up:
+                return self._behind(account_id, read, seen.save)
+            return Worked(Now(seen.save), seen.save)
+
+        return self._landed(account_id, "open", work)
+
+    def act(self, account_id: int, action: Action, after: int) -> Now | Behind | Refused:
+        stop, kind = self._stop_for(), type(action).__name__
+
+        def work(read: Read) -> Worked[Now | Behind | Refused]:
+            with phase("forward", account_id, since_s=read.now - read.save.economy.time) as told:
+                came = api.advance(read.save, self._catalogue, read.now, stop)
+                told |= {"caught_up": came.caught_up, "ended": len(came.finished)}
+            if not came.caught_up:
+                return self._behind(account_id, read, came.save)
+            with phase("act", account_id, kind=kind, after=after, actions=came.save.actions) as told:
+                done = api.act(came.save, self._catalogue, read.now, action, after)
+                if isinstance(done, Refusal):
+                    told["result"] = done.why.value
+                    return Worked(Refused(done, came.save), None)
+                new = done.save.actions != came.save.actions
+                told |= {"result": "done" if new else "repeat", "lines": len(done.lines), "scenes": len(done.scenes)}
+            return Worked(Now(done.save), done.save if new else None, acted=new)
+
+        return self._landed(account_id, "act", work)
+
+    def look(self, account_id: int, seen: Seen) -> None:
+        def work(read: Read) -> Worked[None]:
+            with phase("look", account_id, cards=len(seen.cards), dismissed=len(seen.dismissed), shown=len(seen.shown)):
+                look = replace(seen.look, cards=card_looks(read.save, self._catalogue, seen.cards))
+                after = api.look(read.save, look, seen.dismissed, seen.shown)
+            return Worked(None, None if after == read.save else after)
+
+        self._landed(account_id, "look", work)
+
+    def _landed[T](self, account_id: int, asked: str, work: Callable[[Read], Worked[T]]) -> T:
+        """`work` on the row as it is, and its save stored over that very row."""
+        for tried in range(1, TRIES + 1):
+            row, read = self._read(account_id)
+            unit.release()
+            done = work(read)
+            if done.save is None or self._stored(account_id, row.rev, done.save, done.acted):
+                return done.answer
+            logs.info(log, "town.retry", account=who(account_id), asked=asked, tried=tried, most=TRIES)
+        raise TownUnavailable(f"other requests landed first {TRIES} times")
+
+    def _read(self, account_id: int) -> tuple[rows.TownRow, Read]:
+        with phase("load", account_id) as told:
+            with unit.read(self._engine) as conn:
+                row = rows.town(conn, account_id)
+            if row is None:
+                raise NoTown(f"account {who(account_id)} has no town")
+            told |= {"rev": row.rev, "chars": len(row.state)}
+            try:
+                save = decode(row.state)
+            except SaveFormatError as ex:
+                raise TownUnavailable("this build can't read the save") from ex
+        return row, Read(save, game_now(row.started_at, self._clock(), save.economy.time))
+
+    def _stored(self, account_id: int, rev: int, save: Save, acted: bool) -> bool:
+        with phase("save", account_id, rev=rev, actions=save.actions) as told:
+            new, now = _written(save), self._clock()
+            told["chars"] = len(new.state)
+            with unit.begin(self._engine) as conn:
+                stored = told["stored"] = rows.replace(conn, account_id, rev, new, now)
+                if stored and acted and (limited := limits.decided_in(conn, f"town:{account_id}", now)) is not None:
+                    raise ActionsLimited(limited.retry_after_s)
+        return stored
+
+    def _behind(self, account_id: int, read: Read, reached: Save) -> Worked[Behind]:
+        at = reached.economy.time
+        logs.info(log, "town.catching_up", account=who(account_id), gained_s=at - read.save.economy.time, behind_s=read.now - at)
+        return Worked(Behind(read.save, at, read.now), reached)
+
+
+def _written(save: Save) -> rows.Written:
+    return rows.Written(encode(save), save.actions, save.economy.time)

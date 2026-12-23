@@ -2,9 +2,11 @@
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from enum import Enum
-from ...design.conditions import Cases, Facts
+from ...design.catalogue import Catalogue
+from ...design.compile.page import WHERE
+from ...design.conditions import ALWAYS, Case, Cases, Facts
 from ...design.evaluate import first
-from ...design.ids import PersonId
+from ...design.ids import PersonId, StateId
 from ...design.records import Company, Screen
 from ...design.sides import TOWN, parts, point, told
 from ..drawn import FigureView
@@ -26,6 +28,8 @@ class Stand:
     pose: str
     beside: Company | None = None
     """Set for a spot of `follows`: they are drawn next to it (company.py)."""
+    at_work: bool = False
+    """The spot is that of the card in their hands: with no seat left there, they stand next to it."""
 
 
 @dataclass(frozen=True)
@@ -33,6 +37,8 @@ class Seated:
     figures: tuple[FigureView, ...]
     unseated: tuple[tuple[PersonId, str], ...]
     """Whose spot had no seat left, with the spot."""
+    crowded: Mapping[PersonId, Stand]
+    """The same for those at work, who are drawn next to it."""
 
 
 def _read(records: Sequence[Screen], at: int, side: str, field: str, facts: Facts) -> tuple[str, int, str] | None:
@@ -65,7 +71,7 @@ def states_of(poses: Sequence[Screen]) -> dict[tuple[str, str], str | None]:
 
 def stands(person: PersonId, records: Sequence[Screen], side: str, facts: Facts, spots: Mapping[str, Screen],
            states: Mapping[tuple[str, str], str | None], work: str | None) -> Stand | Lost | None:
-    """From their first record that holds. `work` is the spot of the running card, None with none running. None: that side draws
+    """From their first record that holds. `work` is the spot of the card in their hands, None with none. None: that side draws
     nobody in any picture."""
     at = next((n for n, record in enumerate(records) if facts.holds(record.when)), None)
     if at is None or not parts(records[at].fields.get(side)):
@@ -74,12 +80,12 @@ def stands(person: PersonId, records: Sequence[Screen], side: str, facts: Facts,
     if where is None:
         return Lost.NOWHERE
     spot, says, its_side = where
-    beside = None
+    beside, at_work = None, False
     if spot == "follows":
         beside = records[says].goes_with[its_side]
     else:
         if spot == "work":
-            spot = work or records[says].idle.get(its_side)
+            spot, at_work = work or records[says].idle.get(its_side), work is not None
             if spot is None:
                 return None
         spot = moved(spot, {name: record.instead for name, record in spots.items()}, facts)
@@ -92,28 +98,35 @@ def stands(person: PersonId, records: Sequence[Screen], side: str, facts: Facts,
     if (piece, pose[0]) not in states:
         return Lost.NO_ROW
     state = states[(piece, pose[0])]
-    return None if state is None else Stand(spot, piece, state, beside)
+    return None if state is None else Stand(spot, piece, state, beside, at_work)
 
 
-def away(roster: dict[PersonId, Cases[bool]], person: PersonId, picture: object, facts: Facts) -> bool:
-    """Somebody away isn't in a picture of the town."""
-    return picture in TOWN and not first(roster[person], facts.holds)
+def whereabouts(catalogue: Catalogue) -> dict[PersonId, Cases[bool]]:
+    """Whom the drawing takes to be in town, which isn't whom the roster counts: what a person's own state says, and with no
+    such state they are wherever their records put them."""
+    return {person: cases if StateId(WHERE.get(person, f"{person}_is")) in catalogue.states else (Case(ALWAYS, True),)
+            for person, cases in catalogue.people.items()}
 
 
-def standing(roster: dict[PersonId, Cases[bool]], facts: Facts, side: str, people: Sequence[Screen],
-             spots: Sequence[Screen], poses: Sequence[Screen], work: str | None) -> dict[PersonId, Stand | Lost]:
+def away(here: dict[PersonId, Cases[bool]], person: PersonId, picture: object, facts: Facts) -> bool:
+    """Somebody away isn't in a picture of the town. `here` is `whereabouts`."""
+    return picture in TOWN and not first(here[person], facts.holds)
+
+
+def standing(here: dict[PersonId, Cases[bool]], facts: Facts, side: str, people: Sequence[Screen],
+             spots: Sequence[Screen], poses: Sequence[Screen], work: Mapping[PersonId, str]) -> dict[PersonId, Stand | Lost]:
     """Everybody whose record puts them somewhere, in the roster's order. Whether somebody who follows is away is asked once the
     picture they follow into is known."""
-    theirs: dict[PersonId, list[Screen]] = {person: [] for person in roster}
+    theirs: dict[PersonId, list[Screen]] = {person: [] for person in here}
     for record in people:
         theirs[PersonId(record.id)].append(record)
     places = {spot.id: spot for spot in spots}
     states = states_of(poses)
     out: dict[PersonId, Stand | Lost] = {}
     for person, records in theirs.items():
-        got = stands(person, records, side, facts, places, states, work)
+        got = stands(person, records, side, facts, places, states, work.get(person))
         if got is None or (isinstance(got, Stand) and not got.beside
-                           and away(roster, person, places[got.spot].fields["picture"], facts)):
+                           and away(here, person, places[got.spot].fields["picture"], facts)):
             continue
         out[person] = got
     return out
@@ -121,19 +134,22 @@ def standing(roster: dict[PersonId, Cases[bool]], facts: Facts, side: str, peopl
 
 def seated(everyone: Mapping[PersonId, Stand | Lost], picture: str, scene: Collection[PersonId],
            spots: Sequence[Screen]) -> Seated:
-    """Whoever is in the scene is seated first, then the rest in the order given. A seat is taken once, so a row counted
-    from another's other end gets what that one has left."""
+    """Whoever is in the scene is seated first, then those not at work there, then those at work, each in the order given. A
+    seat is taken once, so a row counted from another's other end gets what that one has left."""
     places = {spot.id: _seats(spot) for spot in spots if spot.fields["picture"] == picture}
     taken: set[tuple[int, int]] = set()
     figures: list[FigureView] = []
     unseated: list[tuple[PersonId, str]] = []
-    for person, got in sorted(everyone.items(), key=lambda one: one[0] not in scene):
-        if not isinstance(got, Stand) or got.spot not in places:
-            continue
+    crowded: dict[PersonId, Stand] = {}
+    there = [(person, got) for person, got in everyone.items() if isinstance(got, Stand) and got.spot in places]
+    for person, got in sorted(there, key=lambda one: (one[0] not in scene, one[1].at_work)):
         seat = next((s for s in places[got.spot] if s not in taken), None)
         if seat is None:
-            unseated.append((person, got.spot))
+            if got.at_work:
+                crowded[person] = got
+            else:
+                unseated.append((person, got.spot))
             continue
         taken.add(seat)
         figures.append(FigureView(person, got.piece, got.pose, *seat))
-    return Seated(tuple(sorted(figures, key=lambda f: (f.y, f.x))), tuple(unseated))
+    return Seated(tuple(sorted(figures, key=lambda f: (f.y, f.x))), tuple(unseated), crowded)

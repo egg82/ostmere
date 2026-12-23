@@ -7,6 +7,8 @@ import type { Art } from "../shell/art";
 import { cover } from "./cover";
 
 type Picture = Wire["Picture"];
+/** `toned`: drawn with less colour than the rest, as today's game draws them. The wire has no such field yet. */
+type Figure = Picture["figures"][number] & { toned?: boolean };
 type Spot = { x: number; y: number };
 
 /** How much of the day's light there is, for the filter today's page uses. The wash over it is css/scene.css's. */
@@ -31,22 +33,24 @@ export class Pictured {
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => this.fit()).observe(this.node);
   }
 
-  /** `light` is the light's own word, for a screen reader. Null: there is none to say. */
-  draw(picture: Picture, light: string | null): void {
+  /** `light` is the light's own word, for a screen reader. Null: there is none to say. No picture: nothing is shown. */
+  draw(picture: Picture | null, light: string | null): void {
     this.picture = picture;
+    this.node.hidden = picture === null;
+    if (!picture) return;
     this.node.dataset.light = picture.light;
     this.drawn.setAttribute("aria-label", light === null ? picture.shows : `${picture.shows}, ${light}`);
     this.drawn.style.width = `${picture.width}px`;
     this.drawn.style.height = `${picture.height}px`;
     this.drawn.style.filter = lightFilter("none", DAYLIGHT[picture.light]);
     const stood = [
-      ...picture.pieces.map((p) => ({ x: p.x, y: p.y, src: this.art.piece(p.piece) })),
-      ...picture.figures.map((f) => ({ x: f.x, y: f.y, src: this.art.figure(f.sprite, f.pose) })),
+      ...picture.pieces.map((p) => ({ x: p.x, y: p.y, src: this.art.piece(p.piece), who: null })),
+      ...picture.figures.map((f: Figure) => ({ x: f.x, y: f.y, src: this.art.figure(f.sprite, f.pose), who: f })),
     ].sort((a, b) => a.y - b.y);
     this.drawn.replaceChildren(image("ground", this.art.drawing(picture.drawing)), ...stood.map((s) => {
-      const img = image("stood", s.src);
-      img.style.left = `${s.x}px`;
-      img.style.top = `${s.y}px`;
+      const { who } = s;
+      const img = image(who?.toned ? "stood toned" : "stood", s.src, who ? () => initial(who, s) : undefined);
+      put(img, s);
       return img;
     }));
     this.fit();
@@ -78,10 +82,23 @@ export class Pictured {
   }
 }
 
-function image(className: string, src: string): HTMLImageElement {
+/** Somebody with no drawing still stands there, as the first letter of their name. */
+function initial(who: Figure, at: Spot): HTMLElement {
+  const node = el("span", "stood unseen", who.name.charAt(0).toUpperCase());
+  put(node, at);
+  return node;
+}
+
+function put(node: HTMLElement, at: Spot): void {
+  node.style.left = `${at.x}px`;
+  node.style.top = `${at.y}px`;
+}
+
+/** A drawing that is missing is left out, or `instead` of it stands there. */
+function image(className: string, src: string, instead?: () => HTMLElement): HTMLImageElement {
   const img = el("img", className);
   img.alt = "";
-  img.addEventListener("error", () => img.remove());
+  img.addEventListener("error", () => { if (instead) img.replaceWith(instead()); else img.remove(); });
   img.src = src;
   return img;
 }

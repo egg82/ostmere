@@ -1,0 +1,68 @@
+"""The bar of somebody's day (EN53): what the claims take, what each line of their plans gets, and what is left idle. It is read off the
+table that the stores are worked out from, and is never worked out again. Every part is a part of the day, and they come to the whole."""
+from collections.abc import Mapping
+from dataclasses import dataclass
+from fractions import Fraction
+
+from ...design.ids import PLAYER, EffectId, PersonId
+from ...engine.core.ids import CardId
+from ..cardlife.parties import busy_with
+from ..cards import all_day
+from ..shares import NONE, WHOLE, Table, Worker
+from ..stores import Town
+from .people import fit, in_town
+
+
+@dataclass(frozen=True)
+class Claimed:
+    source: EffectId
+    gets: Fraction
+    """Less than it asks where it is short, or where a store holds back the card it is worked on."""
+    short: Fraction
+    """What the day has no room for. None is ever counted for hours that are worked off: they run on into the next day."""
+    card: CardId | None
+    """The card it is worked on, whose line in the bar is only what comes on top."""
+    owed: int | None
+    """Its place in Economy.claims, for hours that are worked off."""
+
+
+@dataclass(frozen=True)
+class DayBar:
+    claims: tuple[Claimed, ...]
+    """In the order they are filled."""
+    lines: Mapping[CardId, Fraction]
+    """Every line of their plans, in order, and nothing for one that gets nothing now."""
+    idle: Fraction
+
+    @property
+    def fails(self) -> tuple[Claimed, ...]:
+        """The claims that are short, the first to fail first."""
+        return tuple(c for c in reversed(self.claims) if c.short)
+
+
+def bar_of(town: Town, workers: tuple[Worker, ...], table: Table, who: PersonId) -> DayBar | None:
+    """None for somebody who has no day to spend: they aren't in town, or can't work. Whoever is out on a job, or has the whole day on one
+    stage, has that as the only line."""
+    if away := (all_day(town)[:1] if who == PLAYER else ()) or _out(town, who):
+        return DayBar((), {away[0]: WHOLE}, NONE)
+    if who not in in_town(town) or not (able := fit(town, who)):
+        return None
+    worker = next((w for w in workers if any(who == p for p, _ in w.people)), Worker((), ()))
+    lines = dict.fromkeys((c for plan in worker.plans for c in plan), NONE) | {c: n / able for c, n in table.each.get(who, {}).items()}
+    claims = list[Claimed]()
+    for part in worker.claims:
+        gets = part.of_day if part.card is None else min(part.of_day, lines.get(part.card, NONE))
+        if part.card is not None:
+            lines[part.card] = lines.get(part.card, NONE) - gets
+        claims.append(Claimed(part.source, gets, part.short, part.card, part.owed))
+    return DayBar(tuple(claims), lines, WHOLE - sum((c.gets for c in claims), NONE) - sum(lines.values(), NONE))
+
+
+def _out(town: Town, who: PersonId) -> tuple[CardId, ...]:
+    card = busy_with(town.economy, town.plan.catalogue, who)
+    return () if card is None else (card,)
+
+
+def is_full(workers: tuple[Worker, ...]) -> bool:
+    """A claim on the player's day has no room left in it."""
+    return any(part.short for w in workers if any(p == PLAYER for p, _ in w.people) for part in w.claims)

@@ -64,9 +64,9 @@ class SettingView:
     place: PlaceId | None
     now: str
     """The id of the option in force."""
-    options: tuple[tuple[str, str, str], ...]
-    """Each value written as text, its name, and what it changes, in words."""
-    counts_from: str
+    options: tuple[tuple[str, str, str | None], ...]
+    """Each value written as text, its name, and what it changes, in words. None: the sheets don't say."""
+    counts_from: str | None
 
 
 @dataclass(frozen=True)

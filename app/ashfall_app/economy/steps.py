@@ -18,6 +18,7 @@ from .cards import chosen, light, send, state_of
 from .changes import held as held_in
 from .changes import in_piles, move, pay, show, tell_raids
 from .changes import price as price_of
+from .hands.bar import DayBar, bar_of
 from .loop import Loop
 from .night import Dawned, passed
 from .orders import Order, ordered
@@ -187,6 +188,12 @@ def price(economy: Economy, catalogue: Catalogue, facts: Facts, cost: tuple[Effe
 def town(economy: Economy, catalogue: Catalogue, facts: Facts) -> Town:
     """As it is now, to ask economy/cards.py and economy/hands about."""
     return Loop(economy, catalogue, facts).now().town
+
+
+def day_bar(economy: Economy, catalogue: Catalogue, facts: Facts, who: PersonId) -> DayBar | None:
+    """How somebody's day is spent now (EN53). None for somebody who has none to spend."""
+    at = Loop(economy, catalogue, facts).now()
+    return bar_of(at.town, at.workers, at.table, who)
 
 
 def users(economy: Economy, catalogue: Catalogue, facts: Facts, store: StoreId) -> frozenset[ConsumerId]:
