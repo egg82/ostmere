@@ -330,6 +330,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "place/hard": lambda: view(**at.hard()), "place/early": lambda: view(**at.early()),
     "refused/stale": lambda: refused(Why.STALE, now=quiet().view),
     "first_day": lambda: view(**early.first_day()),
+    **{f"head/{make.__name__}": lambda make=make: view(**make()) for make in (early.camp_held, early.camp_last, early.camp_unnamed, early.camp_reached, early.one_cause)},
     "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)], unmet=[], waits_for=[])),
     "refused/left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),
     **{name: partial(view, **over) for name, over in PARTIES.items()},

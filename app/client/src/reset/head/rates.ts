@@ -49,6 +49,10 @@ export function pressing(ctx: ScreenContext, view: View): Store | null {
     ?? at("full").find((s) => view.days.some((d) => d.full.some((w) => w.store === s.store))) ?? null;
 }
 
-/** A store has filled or run out since the view was sent, so the rates in it may have changed. */
+/** The camp's store has come to its next level since the view was sent. Held, it stops short of it. */
+const levelled = ({ at, camp }: View, now: number): boolean =>
+  camp !== null && camp.level_to !== null && heldAt(camp.now, at) < camp.level_to && heldAt(camp.now, now) >= camp.level_to;
+
+/** A store has filled or run out since the view was sent, or the camp has come to a level, so what the view says may have changed. */
 export const turned = (view: View, now: number): boolean =>
-  view.stores.some((s) => [s.fills_at, s.empties_at].some((t) => t !== null && t > view.at && t <= now));
+  view.stores.some((s) => [s.fills_at, s.empties_at].some((t) => t !== null && t > view.at && t <= now)) || levelled(view, now);

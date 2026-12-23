@@ -528,8 +528,8 @@
   "camp": {
    "title": "Burrow level 1",
    "now": {
-    "since": 0,
-    "value": 43200000,
+    "since": 17280000,
+    "value": 46800000,
     "rate": 1000,
     "limit": null
    },
