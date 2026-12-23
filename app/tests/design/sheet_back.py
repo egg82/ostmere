@@ -7,7 +7,7 @@ from sheet_said import every, full
 
 from ashfall_app.design.cards import AddTo, BillLine, ByCrew, Card, Crew, Due, EachSeason, Member, Sets
 from ashfall_app.design.conditions import ALWAYS, Atom, Cases, Condition, Fact, Join, Not
-from ashfall_app.design.effects import (Bound, CardTarget, ConsumerTarget, CrewTarget, Effect, Measured, PersonTarget, PlaceTarget,
+from ashfall_app.design.effects import (Bound, CardTarget, Cause, ConsumerTarget, CrewTarget, Effect, Measured, PersonTarget, PlaceTarget,
                                         StateTarget)
 from ashfall_app.design.records import Answer, Beat, Blank, Line, Move, OnStage, PieceTarget, Question, Screen, Slot, StateDef
 
@@ -97,10 +97,15 @@ def effect(e: Effect) -> Said:
     return {"when": when(e.when), "amount": "game" if isinstance(e.amount, Measured) else e.amount, "acts": acts}
 
 
+def shown_as(e: Effect) -> Said | None:
+    kind = {CardTarget: "card", PersonTarget: "person", Cause: "word"}
+    return {kind[type(e.shown_as)]: e.shown_as.word if isinstance(e.shown_as, Cause) else named(e.shown_as)} if e.shown_as else None
+
+
 def rate(e: Effect) -> Said:
     return effect(e) | {"id": e.id, "takes_over": list(e.takes_over), "days": e.days, "sized_hh": e.sized_hh,
                         "cart_days": e.cart_days, "as_they_leave": e.as_they_leave, "no_cap": e.no_cap,
-                        "past_floor": e.past_floor, "from": e.out_of, "pool": e.pool, "goes_out_with": e.goes_out_with,
+                        "past_floor": e.past_floor, "from": e.out_of, "pool": e.pool, "goes_out_with": e.goes_out_with, "shown_as": shown_as(e),
                         "after": e.after and {"rate": e.after.rate, "days": e.after.days}, "upto": e.upto.value if isinstance(e.upto, Bound) else e.upto}
 
 

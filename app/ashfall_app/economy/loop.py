@@ -18,7 +18,7 @@ from .cardlife.parties import lasts_now, leaves_now
 from .cards import finish, paces, started, state_of, withdrawn
 from .fires import fired
 from .live import LiveFacts
-from .measures import BAR_FULL, FULL, WEEK, Seen, counts, turns
+from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, turns
 from .night import LIT, darkened, went_dark
 from .hands.claims import left_of, on_owed, pace
 from .hands.mixes import latched, marks, order_now
@@ -243,6 +243,8 @@ def after(at: Instant, to: int) -> Economy:
         done = min(left, moved(hands / RATE_SCALE, economy.time, to))
         cards[card] = replace(state, work=replace(state.work, start_value=state.work.start_value + done))
     claims = tuple(c for n, claim in enumerate(economy.claims) if (c := _worked(at, n, claim, to)))
+    if to > economy.time and digging(at.town.plan, at.table):
+        tallies[DUG] = economy.dusk
     return replace(economy, time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims,
                    tallies=tallies)
 

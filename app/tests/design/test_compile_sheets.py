@@ -74,6 +74,16 @@ def test_a_second_record_with_an_id_is_a_fault() -> None:
     assert any(p.startswith(f"i-1/{name}: a second states") for p in compile_found(unspoken | {path: unspoken[path] + "\n" + first})[1])
 
 
+@pytest.mark.parametrize("kind", ["card", "person", "word"])
+def test_a_rate_is_shown_as_one_thing_only(kind: str) -> None:
+    found = {p: "" if "/lines" in p else text for p, text in files().items()}
+    first, _, rest = found["i-1/rates.jsonl"].partition("\n")
+    record = json.loads(first)
+    shown = {kind: "a", "word" if kind != "word" else "card": "b"}
+    faulty = found | {"i-1/rates.jsonl": json.dumps(record | {"shown_as": shown}) + "\n" + rest}
+    assert any("can't be shown as" in p for p in compile_found(faulty)[1])
+
+
 def test_what_leaves_with_a_party_and_what_happens_at_once_are_read(made: Catalogue) -> None:
     found = {p: "" if "/lines" in p else text for p, text in files().items()}
     planted: list[str] = []

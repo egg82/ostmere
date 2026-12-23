@@ -14,9 +14,9 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
 from .cardlife.sick import nobody_left
-from .hands.gives import an_hour
+from .hands.gives import an_hour, shared
 from .limits.pools import pool_left
-from .plan import HOURS, Plan, signed
+from .plan import HOURS, Plan, shares_in, signed
 from .shares import NONE, WHOLE, Held, Source, Use, Worker
 from .stages import between, price
 from .state import CardState, Economy, Trip
@@ -129,14 +129,16 @@ def acts_now(town: Town, effect: Effect) -> bool:
 
 def scaled(town: Town, effect: Effect, store: StoreId) -> Fraction:
     """What multiplies a need: every rate that reaches the store, but for one with a scope the need isn't in, and one that
-    leaves it alone (EN127)."""
+    leaves it alone (EN127). What a rate brings in is multiplied by the yields that share its scope (iii-2/r_cage_unfed)."""
     by = WHOLE
-    if effect.on is On.NEED:
-        for other in town.plan.scaling:
-            reaches = StoreTarget(store) in other.reaches and effect.id not in other.skips
-            if reaches and (not other.within or set(other.within) & set(effect.within)) and acts(town, other):
-                assert isinstance(other.amount, Fraction)
-                by *= other.amount
+    for other in town.plan.scaling:
+        if other.on is On.NEED:
+            fits = effect.on is On.NEED and (not other.within or bool(set(other.within) & set(effect.within)))
+        else:
+            fits = shares_in(other, effect)
+        if fits and StoreTarget(store) in other.reaches and effect.id not in other.skips and acts(town, other):
+            assert isinstance(other.amount, Fraction)
+            by *= other.amount
     return by
 
 
@@ -179,7 +181,8 @@ def _worked(town: Town, card: Card, has_a_share: bool) -> Use | None:
     pace = by_itself or (WHOLE if has_a_share else NONE)
     if not pace or not town.facts.holds(card.when) or work.retired_by is not None and town.facts.holds(work.retired_by):
         return None
-    made, given = an_hour(work, tuple(e for e in town.plan.on_card.get(card.id, ()) if acts_now(town, e)))
+    rates = tuple(e for e in town.plan.on_card.get(card.id, ()) if acts_now(town, e))
+    made, given = an_hour(work, rates)
     first = made[work.makes[0][0]] if work.makes else NONE
     takes, makes = {s: n * pace * first for s, n in work.takes}, {s: n * pace for s, n in given.items() if n}
     moves = {**takes, **makes}
@@ -189,7 +192,8 @@ def _worked(town: Town, card: Card, has_a_share: bool) -> Use | None:
             for store, n in amounts(town, replace(effect, each=())):
                 if n:
                     side = makes if n > 0 else takes
-                    side[store] = side.get(store, NONE) + abs(n) * count
+                    came = shared(store, n * count, rates) if n > 0 and effect.on is On.YIELD else abs(n) * count
+                    side[store] = side.get(store, NONE) + came
     return Use(card.id, tuple(takes.items()), tuple(makes.items()), not by_itself)
 
 

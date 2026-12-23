@@ -115,6 +115,14 @@ def test_parts_of_a_store_that_come_to_no_whole() -> None:
     assert found(checks.whole, with_card("hearth", stages=3, inputs=by_stage), "/hearth") == ["its stages take 5/2 stones in all"]
 
 
+def test_only_what_is_claimed_may_be_taken_in_parts() -> None:
+    """Hours are claimed. Lamp-nights come by a job, and are a store like any other."""
+    half = {name: (Case(ALWAYS, {name: Fraction(1, 2)}),) for name in ("hand_hours", "lamp_nights")}
+    assert not list(checks.whole(with_card("hearth", stages=1, inputs=half["hand_hours"])))
+    assert found(checks.whole, with_card("hearth", stages=1, inputs=half["lamp_nights"]), "/hearth") == [
+        "its stages take 1/2 lamp_nights in all"]
+
+
 def test_a_released_id_stays_or_is_reserved() -> None:
     text = "\n".join(json.dumps(r) for r in (
         {"id": "card/hearth"}, {"id": "card/taken_out"}, {"id": "card/taken_out_well", "gone": True}, {"id": "state/season", "gone": True}))

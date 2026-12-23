@@ -207,6 +207,16 @@ class Instead:
     reaches: tuple[Target, ...]
 
 
+@dataclass(frozen=True)
+class Cause:
+    """A word of the page's own for what changes a store, of the kind `cause` in ui-words."""
+
+    word: str
+
+
+type ShownAs = CardTarget | PersonTarget | Cause
+
+
 class Holder(Enum):
     """What a cap is the cap of when that isn't the town's store. What such a thing holds is its own."""
 
@@ -290,3 +300,5 @@ class Effect:
     """It acts only on a trip that this person is on."""
     goes_out_with: EffectId | None = None
     """Where an empty store shuts what burns, this goes out beside that one (StateDef.goes_out)."""
+    shown_as: ShownAs | None = None
+    """The name of its row where a store's rate is opened up. Rates of one store with the same name are one row, with their sum."""

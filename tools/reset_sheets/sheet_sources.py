@@ -1,0 +1,31 @@
+"""Check the name a player reads for each source of a store's rate: a card, a person or a word of the page's own."""
+from __future__ import annotations
+
+from collections.abc import Iterator
+
+from sheet_model import Record, Sheet
+
+RUNS = {"hour", "day", "night", "week"}
+
+
+def problems(sheets: list[Sheet], ui: list[Record]) -> list[str]:
+    stores = {w["id"] for w in ui if w["kind"] == "item" and w.get("comes_by") != "claim"}
+    named = {"card": {c["id"] for s in sheets for c in s["play"]}, "person": {p["person"] for s in sheets for p in s["people"]},
+             "word": {w["id"] for w in ui if w["kind"] == "cause"}}
+    out = [f"{s.id}: rate {r['id']}: {w}" for s in sheets for r in s["rates"] for w in _wrong(r, stores, named)]
+    used = {r["shown_as"].get("word") for s in sheets for r in s["rates"] if "shown_as" in r}
+    return out + [f"ui-words: no rate is shown as {w}" for w in sorted(named["word"] - used)]
+
+
+def runs(rate: Record, stores: set[str]) -> bool:
+    """Whether it is a row of a store's running rate. Hours and carts are no store, `measures` are what a working gives, and a rate that multiplies changes the rows it acts on."""
+    acts: Record = rate.get("acts") or Record()
+    return acts.get("on") in ("store", "need") and acts.get("per") in RUNS and acts.get("of") in stores and acts.get("unit") != "measures" and acts.get("op") not in ("times", "divide")
+
+
+def _wrong(rate: Record, stores: set[str], named: dict[str, set[str]]) -> Iterator[str]:
+    shown: Record | None = rate.get("shown_as")
+    if runs(rate, stores) != ("shown_as" in rate):
+        yield "it changes a store's rate, and nothing says what it is shown as" if shown is None else "it is no part of a store's rate, so it can't be shown as anything"
+    elif shown is not None and (len(shown) != 1 or any(k not in named or v not in named[k] for k, v in shown.items())):
+        yield f"it can't be shown as {shown}"

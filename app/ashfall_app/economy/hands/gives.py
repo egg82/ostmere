@@ -1,6 +1,6 @@
 """What a hand-hour on a card gives (format.md, "Standing cards"): the figures of its record, with the rates on them. They go in one
-order, whoever does the work: first a rate that sets a figure stands in its place, then those that multiply it and those that take a
-share act on what is left, one after the other (i-2/r_fog_wall), so that their order makes no difference.
+order, whoever does the work (format.md, "Rules for writers"): a rate that sets a figure stands in its place, then what adds to it or takes
+from it in whole units, then what multiplies or divides it, and last the shares, each off what the one before left.
 
 `takes` is for each item made, so a rate on what an hour makes moves what it takes as well. One that is `per: used` is of each thing as
 it is used or made: the card takes what it did, and gives more or less for it."""
@@ -16,8 +16,6 @@ type Figures = Mapping[StoreId, Fraction]
 
 FIRST_MADE = {PlaceId("game:pot"): StoreId("meals")}
 """A place that is any of several cards, by the first thing they make."""
-SCOPE_IS_NO_MAKER = frozenset({EffectId("i-2/r_fog_wall"), EffectId("iii-3/r_air_open")})
-"""Their `scope` is a build that their `when` waits for, and they act on every card that makes the thing. No field in the sheets says so."""
 
 
 def on_a_card(effect: Effect) -> bool:
@@ -25,9 +23,8 @@ def on_a_card(effect: Effect) -> bool:
     if effect.on is not On.YIELD or not isinstance(effect.amount, Fraction):
         return False
     if effect.unit == "fraction":
-        return effect.op is Do.TAKE and effect.per in (Per.STANDING, Per.NIGHT)
-    return effect.unit is None and (effect.op is Do.TIMES and effect.per in (Per.STANDING, Per.USED)
-                                    or effect.op is Do.SET and effect.per is Per.STANDING)
+        return effect.op is Do.TAKE and effect.per in (Per.STANDING, Per.NIGHT, Per.USED)
+    return effect.unit is None and (effect.per is Per.STANDING or effect.op in (Do.TIMES, Do.DIVIDE) and effect.per is Per.USED)
 
 
 def reaches(effect: Effect, card: Card) -> bool:
@@ -40,7 +37,7 @@ def reaches(effect: Effect, card: Card) -> bool:
         return False
     if effect.per is Per.USED and not all(isinstance(t, StoreTarget) and t.store in made | taken for t in effect.each):
         return False
-    return not effect.within or effect.id in SCOPE_IS_NO_MAKER or any(
+    return not effect.within or any(
         t in effect.reaches or isinstance(t, CardTarget) and t.card == card.id
         or isinstance(t, PlaceTarget) and FIRST_MADE.get(t.place) == card.standing.makes[0][0] for t in effect.within)
 
@@ -64,19 +61,24 @@ def by_pay(effects: Iterable[Effect], cards: Iterable[Card]) -> Mapping[EffectId
 
 def an_hour(work: Standing, rates: tuple[Effect, ...]) -> tuple[Figures, Figures]:
     """What a hand-hour makes, which `takes` goes by, and what comes of it."""
-    made = {store: _set(store, rates, n) * _times(store, [e for e in rates if e.per is not Per.USED]) for store, n in work.makes}
-    return made, {store: n * _times(store, [e for e in rates if e.per is Per.USED]) for store, n in made.items()}
+    made = {store: _figure(store, n, [e for e in rates if e.per is not Per.USED]) for store, n in work.makes}
+    return made, {store: _figure(store, n, [e for e in rates if e.per is Per.USED]) for store, n in made.items()}
 
 
-def _set(store: StoreId, rates: tuple[Effect, ...], record: Fraction) -> Fraction:
-    """The latest in the story, where several do."""
-    return next((e.amount for e in reversed(rates) if e.op is Do.SET and StoreTarget(store) in e.reaches
-                 and isinstance(e.amount, Fraction)), record)
+def _figure(store: StoreId, record: Fraction, rates: Iterable[Effect]) -> Fraction:
+    """Where several set it, the latest in the story does. An hour never makes less than none."""
+    rates = tuple(rates)
+    on = [(e.op, e.unit, e.amount) for e in rates if StoreTarget(store) in e.reaches and isinstance(e.amount, Fraction)]
+    n = next((amount for op, _, amount in reversed(on) if op is Do.SET), record)
+    n += sum((amount if op is Do.ADD else -amount for op, unit, amount in on if unit is None and op in (Do.ADD, Do.TAKE)), Fraction(0))
+    return shared(store, max(n, Fraction(0)), rates)
 
 
-def _times(store: StoreId, rates: Iterable[Effect]) -> Fraction:
-    by = Fraction(1)
-    for e in rates:
-        if e.op is not Do.SET and StoreTarget(store) in e.reaches and isinstance(e.amount, Fraction):
-            by *= 1 - e.amount if e.op is Do.TAKE else e.amount
-    return by
+def shared(store: StoreId, n: Fraction, rates: Iterable[Effect]) -> Fraction:
+    """What multiplies or divides a figure, then the shares. What comes with each thing used is in `n` by now."""
+    on = [(e.op, e.unit, e.amount) for e in rates if StoreTarget(store) in e.reaches and isinstance(e.amount, Fraction)]
+    for op, _, amount in on:
+        n = n * amount if op is Do.TIMES else n / amount if op is Do.DIVIDE else n
+    for _, unit, amount in on:
+        n = n * (1 - amount) if unit == "fraction" else n
+    return n

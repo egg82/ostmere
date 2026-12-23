@@ -1,5 +1,6 @@
 """Each field the sheets gained on main, seen in a compiled record of the real catalogue."""
 import json
+from collections import Counter
 from dataclasses import fields
 from fractions import Fraction
 from typing import Any
@@ -11,7 +12,8 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile import owed
 from ashfall_app.design.compile.census import census
 from ashfall_app.design.effect_sheets import compile_effects
-from ashfall_app.design.effects import After, Effect, Holder, Measured, On, PersonTarget, StateTarget, StoreTarget
+from ashfall_app.design.effects import (After, CardTarget, Cause, Effect, Holder, Measured, On, PersonTarget, StateTarget,
+                                        StoreTarget)
 from ashfall_app.design.ids import PLAYER, EffectId, StateId
 from ashfall_app.design.parse import parse
 from ashfall_app.design.records import Answer, PieceTarget, Screen, StateDef, Stretch
@@ -38,6 +40,13 @@ def test_a_rates_new_fields(made: Catalogue) -> None:
     assert rate(made, "v-4/r_case_again").each == (Measured("game:short_party"),)
 
 
+def test_a_rate_is_shown_as_a_card_a_person_or_a_word(made: Catalogue) -> None:
+    shown = {e.id: e.shown_as for e in made.effects.values() if e.shown_as}
+    assert shown[EffectId("i-1/r_hearth")] == Cause("cause_clay_hearth")
+    assert shown[EffectId("i-2/r_rack_smoke")] == CardTarget(CardId("fill_rack"))
+    assert Counter(type(s) for s in shown.values()) == {Cause: 145, PersonTarget: 25, CardTarget: 4}
+
+
 def test_every_holder_is_a_caps(made: Catalogue) -> None:
     """The next rows of the vocabulary's `in` need a home too."""
     assert {e.held_in for e in made.effects.values() if e.held_in} == set(Holder)
@@ -54,7 +63,8 @@ def test_a_states_a_cards_an_answers_and_a_stretchs_new_fields(made: Catalogue) 
     assert heirs == {CardId("cook_pot"): ["pot_smoke", "pot_stew", "pot_fat"], CardId("fell_timber"): ["fell_timber_iron"],
                      CardId("dig_ore"): ["dig_ore_iron"], CardId("dress_stone"): ["cut_walls"]}
     claimed = {(q.id, a.id, a.claimed_by) for q in made.questions.values() for a in (*q.answers, *q.changes) if a.claimed_by}
-    assert claimed == {("o_fog", "hand", "i-2/r_hand_share"), ("o_frost", "stones", "i-5/r_stones")}
+    assert claimed == {("o_fog", "hand", "i-2/r_hand_share"), ("o_frost", "stones", "i-5/r_stones"),
+                       ("o_mary", "stone", "i-2/r_mary_wall")}
     assert [s.id for s in made.stretches if s.drops_waiting] == ["after-the-ending"]
 
 

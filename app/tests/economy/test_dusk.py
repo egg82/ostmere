@@ -7,12 +7,12 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Condition, Fact, Name, Not, Value
-from ashfall_app.design.effects import Effect, On, Per
+from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per
 from ashfall_app.design.records import Move
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.steps import apply, dawn
-from ashfall_app.engine.core.ids import StoreId
+from ashfall_app.engine.core.ids import CardId, StoreId
 from tests.economy.small import OPEN, begun, counted, rate, small, went
 from tests.economy.towns import facts_of, holding, past
 
@@ -74,6 +74,17 @@ def test_the_town_is_fed_before_the_road() -> None:
     made = small(lamps("hall", 12), lamps("mine", 12), lamps(ROAD, 12), rate("spill", On.NEED, "lamp_nights", 2),
                  rate("eels", On.STORE, "lamp_nights", 2))
     assert lit(went(begun(holding(lamp_nights=0), made), 13)) == dict.fromkeys(("hall", "mine", "spill"), Fraction(2, 3))
+
+
+BED = (CardTarget(CardId("bed_lamp")),)
+
+
+@pytest.mark.parametrize(("oil", "says"), [(2, set[str]()), (1, {"oil_out"})])
+def test_a_lamp_bedded_in_cauk_burns_a_third_at_dusk(oil: int, says: set[str]) -> None:
+    """after-the-ending/r_bed_oil, on a need of six that says the lamp is bedded."""
+    made = small(rate("lamp", On.NEED, "lamp_nights", 6, Per.NIGHT, within=BED),
+                 rate("bedded", On.NEED, "lamp_nights", "1/3", Per.NIGHT, Do.TIMES, within=BED), counts=STATES)
+    assert dark(went(begun(holding(lamp_nights=oil), made), 12)) & {"oil_out"} == says
 
 
 FOG: dict[Name, Value] = {(Fact.OPENED, "iv-5"): True, (Fact.SEEN, "fog_turn"): True, (Fact.STATE, "night_face"): "open",

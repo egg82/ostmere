@@ -6,6 +6,7 @@ import pytest
 
 from ashfall_app.design.cards import Card
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS, Not
 from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PlaceTarget, StoreTarget, Target
 from ashfall_app.design.ids import EffectId, PlaceId
 from ashfall_app.economy.hands.gives import on_a_card
@@ -56,6 +57,37 @@ def test_a_rate_that_sets_it_replaces_it_and_the_others_act_on_that(turned: bool
     assert an_hour_of(MINE, *(reversed(rates) if turned else rates))["ore"] == 2
 
 
+def test_where_two_set_it_the_latest_in_the_story_does() -> None:
+    assert an_hour_of(MINE, on("a", "ore", 4, Do.SET), on("b", "ore", 5, Do.SET))["ore"] == 5
+
+
+def test_an_hour_never_makes_less_than_none() -> None:
+    got = an_hour_of(POT, on("a", "meals", 7, Do.TAKE))
+    assert (got.get("meals", 0), got["roots"]) == (0, 0)
+
+
+@pytest.mark.parametrize("turned", [False, True])
+def test_the_steps_come_in_the_sheets_order(turned: bool) -> None:
+    """Set 4, add 3 and take 1, times 5 and divided by 2, less a tenth: each off what the one before left."""
+    rates = (on("a", "ore", "1/10", Do.TAKE, unit="fraction"), on("b", "ore", 5), on("c", "ore", 2, Do.DIVIDE),
+             on("d", "ore", 3, Do.ADD), on("e", "ore", 1, Do.TAKE), on("f", "ore", 4, Do.SET))
+    assert an_hour_of(MINE, *(reversed(rates) if turned else rates))["ore"] == Fraction(27, 2)
+
+
+def test_what_each_thing_used_adds_goes_in_before_what_multiplies() -> None:
+    """i-7/r_fat_made's kind, under a rate that multiplies and a share: half a fat and a quarter for each of 12 roots."""
+    added = replace(on("made", "fat", "1/4", Do.ADD, Per.USED, within=(CardTarget(CardId("pot")),)), each=(StoreTarget(StoreId("roots")),))
+    got = an_hour_of(POT, added, on("a", "fat", 3), on("b", "fat", "1/10", Do.TAKE, unit="fraction"))
+    assert got["fat"] == Fraction(189, 20)
+
+
+def test_a_share_that_is_used_goes_all_day_and_leaves_what_the_card_takes() -> None:
+    burnt = on("a", "meals", "1/10", Do.TAKE, Per.USED, "fraction", used="meals")
+    for start in (0, 12 * HOUR):
+        less = an_hour_of(POT, burnt, start=start)
+        assert (less["meals"], less["roots"]) == (Fraction(27, 5), -12)
+
+
 def test_it_reaches_the_cards_its_scope_names_and_no_other() -> None:
     other = line("hill", {"ore": 6})
     half = on("a", "ore", "1/2", within=(CardTarget(CardId("mine")),))
@@ -87,6 +119,18 @@ def test_one_that_is_used_asks_for_a_card_that_uses_it() -> None:
     assert an_hour_of(POT, on("a", "meals", "4/5", per=Per.USED, used="meat"))["meals"] == 6
 
 
+@pytest.mark.parametrize(("seen", "meals"), [(False, Fraction(33, 5)), (True, 6)])
+def test_one_that_takes_over_stands_alone(seen: bool, meals: Fraction) -> None:
+    """ii-4/r_fat_over, "once the Still that the bear's fat was for is over", takes over i-4/r_fat_still."""
+    still = on("still", "meals", "11/10", per=Per.USED, used="meals")
+    over = replace(on("over", "meals", 1, per=Per.USED, used="meals"), takes_over=(still.id,), when=ALWAYS if seen else Not(ALWAYS))
+    assert an_hour_of(POT, still, over)["meals"] == meals
+
+
+def test_the_real_fat_is_taken_over_once_its_still_is_past(made: Catalogue) -> None:
+    assert made.effects[EffectId("ii-4/r_fat_over")].takes_over == ("i-4/r_fat_still",)
+
+
 def test_a_share_by_night_goes_in_the_dark_alone() -> None:
     burnt = on("a", "ore", "1/10", Do.TAKE, Per.NIGHT, "fraction")
     assert an_hour_of(MINE, burnt)["ore"] == 6
@@ -116,9 +160,9 @@ def test_one_that_reaches_no_card_is_owed() -> None:
 ORE, POTS = {"dig_ore", "dig_ore_iron"}, {"cook_pot", "pot_smoke", "pot_stew", "pot_fat"}
 REACHES = {
     "i-2/r_fog_wall": {"drying_wall"}, "i-2/r_mary_wall": {"drying_wall"}, "i-3/r_drift_hunt": {"walk_snares"}, "i-6/r_knot": {"walk_snares"},
-    "i-3/r_drift_dig": {"dig_roots"}, "i-4/r_fat_still": POTS, "i-5/r_lamp_meals": POTS, "i-7/r_smoke_roots": {"pot_smoke"},
+    "i-3/r_drift_dig": {"dig_roots"}, "i-4/r_fat_still": POTS, "ii-4/r_fat_over": POTS, "i-5/r_lamp_meals": POTS, "i-7/r_smoke_roots": {"pot_smoke"},
     "i-7/r_stew_meals": {"pot_stew"}, "i-7/r_stew_lamp": {"pot_stew"}, "i-7/r_fat_meat": {"pot_fat"}, "iii-1/r_pot_fat": POTS,
-    "iii-7/r_children_burnt": POTS, "iii-1/r_ore_day": ORE, "iii-3/r_air_open": ORE, "iii-3/r_air_shut": ORE, "iii-3/r_air_hand_ore": ORE,
+    "iii-7/r_children_burnt": POTS, "iii-7/r_table_meat": {"smoke_meat"}, "iii-7/r_table_no_meat": {"smoke_meat"}, "iii-1/r_ore_day": ORE, "iii-3/r_air_open": ORE, "iii-3/r_air_shut": ORE, "iii-3/r_air_hand_ore": ORE,
     "iii-3/r_lewis_mine": ORE, "iii-5/r_gallery_low": ORE, "iv-4/r_down_ore": ORE, "iv-1/r_deep_lewis_forge": {"make_iron"}}
 """From the words of each rate."""
 
