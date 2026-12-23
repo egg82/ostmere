@@ -76,6 +76,27 @@ type Rule = MixRule | TapRule
 
 
 @dataclass(frozen=True)
+class QueuedTap:
+    """The card is tapped each time it can start, until `until` of its stages are done in all. One card may stand in the queue several
+    times, each entry with one more than the one before."""
+
+    card: CardId
+    until: int
+
+
+@dataclass(frozen=True)
+class QueuedMix:
+    """The mix runs over the player's own until the store is at `level`. Engine units."""
+
+    mix: MixId
+    store: StoreId
+    level: int
+
+
+type Queued = QueuedTap | QueuedMix
+
+
+@dataclass(frozen=True)
 class Day:
     """One person's or crew's time. `active` is the player's choice; a rule's mix over it is worked out, never saved."""
 

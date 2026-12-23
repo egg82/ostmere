@@ -10,7 +10,8 @@ from ..engine.core.ids import CardId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.state import Pause
 from .hands.days import (CardShare as CardShare, Day as Day, Mix as Mix, MixRule as MixRule, MixShare as MixShare, Otherwise as Otherwise,
-                         Part as Part, Rule as Rule, RuleKind as RuleKind, SeasonIs as SeasonIs, StoreLevel as StoreLevel, TapRule as TapRule)
+                         Part as Part, Queued as Queued, QueuedMix as QueuedMix, QueuedTap as QueuedTap,
+                         Rule as Rule, RuleKind as RuleKind, SeasonIs as SeasonIs, StoreLevel as StoreLevel, TapRule as TapRule)
 
 
 @dataclass(frozen=True)
@@ -154,6 +155,8 @@ class Orders:
     parties: tuple[PartyRule, ...]
     splits: Mapping[StoreId, Mapping[ConsumerId, int]]
     """Basis points of a shared store. Absent means equal parts (EN57)."""
+    queue: tuple[Queued, ...] = ()
+    """What the player's hands do next, in the opening alone (ruling 463). Only the first acts, after the rules and before the mix."""
 
 
 @dataclass(frozen=True)
