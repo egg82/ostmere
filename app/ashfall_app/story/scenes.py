@@ -7,7 +7,7 @@ from ..design.effects import Effect
 from ..design.ids import PLAYER, BeatId, PersonId, StateId
 from ..design.records import Beat, Line, Move, OnInstant, OnStage
 from ..design.scenes.landing import works_past
-from ..design.scenes.moves import Held, come_to
+from ..design.scenes.moves import Held, come_to, of_the_whole
 from ..engine.core.ids import CardId, StoreId
 from .dropping import stage_done
 from .lines import fill, versions
@@ -101,7 +101,7 @@ def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Playe
         work.put(sets)
     work.play(beat.id, first)
     work.undrop(beat.id)
-    moves = tuple(m for m in beat.moves if work.facts.holds(m.when))
+    moves = tuple(of_the_whole(m, store(m.store)) for m in beat.moves if work.facts.holds(m.when))
     moved = come_to(moves, store, lambda count: _count(work, count))
     reopened = tuple(card for when, card in beat.reopens if work.facts.holds(when))
     spoken = tuple(said(before, line, fill(before, line, moved)) for line in lines if line.text)

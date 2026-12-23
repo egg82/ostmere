@@ -36,7 +36,7 @@ from .bill.prices import at_once
 from .limits.floors import backings_now
 from .limits.held import how_held
 from .limits.levels import kept
-from .limits.pools import POOLED, pool_left
+from .limits.pools import pool_left, tallied
 from .skills.learning import lifted, practised, turns_at
 from .stores import (Backing, Town, amount_in, cap, is_out, lesser_heat_now, open_backings, put, uses, wanting)
 
@@ -239,10 +239,7 @@ def after(at: Instant, to: int) -> Economy:
         there = amount_in(economy, store)
         value = there + moved(at.table.rates.get(store, NONE), economy.time, to)
         stores[store] = put(max(0, min(value, max(there, at.caps[store]))), to)
-    tallies = dict(economy.tallies)
-    for line in at.table.lines:
-        if (left := pool_left(at.town.plan, economy.tallies, line.source)) and line.gets > 0:
-            tallies[POOLED + line.source] = tallies.get(POOLED + line.source, 0) + min(left, moved(line.gets, economy.time, to))
+    tallies = tallied(at.town.plan, economy.tallies, at.table.lines, economy.time, to)
     cards = dict(economy.cards)
     for (card, store), rate in at.table.piles.items():
         state = cards.get(card, CardState())

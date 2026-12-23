@@ -2,9 +2,11 @@
 the economy puts the same figure in the store."""
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
+from fractions import Fraction
 
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
+from ..conditions import ALWAYS
 from ..effects import Bound
 from ..ids import StateId
 from ..records import Move
@@ -18,6 +20,8 @@ class Held:
     room: int | None
     """What it would still take in, as whoever calls has worked it out: the store's own room and, for a gift, what the open builds'
     piles still want of it as well. None is a store with no cap."""
+    part_of: StoreId | None = None
+    """The store that this is only a part of."""
 
 
 def comes_to(move: Move, held: Held, count: int = 1) -> int:
@@ -33,6 +37,14 @@ def comes_to(move: Move, held: Held, count: int = 1) -> int:
         limits.append(held.stock)
     size = max(0, min(limits))
     return -size if move.takes else size
+
+
+def of_the_whole(move: Move, held: Held) -> Move:
+    """A take from a part of a store as the same amount out of the store itself. What is in the part is read as the scene starts, since
+    what the scene sets may end it. Any other move is left as it is."""
+    if held.part_of is None:
+        return move
+    return Move(ALWAYS, held.part_of, Fraction(-comes_to(move, held), QUANTITY_SCALE), takes=True)
 
 
 def come_to(moves: Iterable[Move], store: Callable[[StoreId], Held], count: Callable[[StateId], int]) -> dict[StoreId, int]:
