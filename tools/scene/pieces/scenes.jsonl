@@ -329,24 +329,39 @@
 {"record": "ii-7/ulric_box", "day": "box", "night": "box", "fit": "best", "wants": null}
 {"record": "ii-7/long_beam", "piece": "cage_and_drum", "day": "beam", "night": "beam", "fit": "best", "wants": null}
 {"record": "ii-7/gate_lamp_anne", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "near", "wants": "the hook it hangs on"}
+{"record": "iii-1/rope_spliced", "piece": "cage_and_drum", "day": "shaft", "night": "shaft", "fit": "near", "wants": "the thick new place in the rope"}
+{"record": "iii-1/floor_back", "piece": "stone_rooms", "day": "cot", "night": "cot", "fit": "near", "wants": "the pale new boards of the floor round the bed"}
 {"record": "iii-1/yard_posts", "day": "post", "night": "post", "fit": "near", "wants": "two posts together, lit and unlit"}
+{"record": "iii-1/ore_shed", "piece": "pole_roof", "foot": null, "day": "stage_2", "night": "stage_2", "fit": "near", "wants": "four poles, and a size smaller than the rack roof"}
 {"record": "iii-1/gallery_props", "day": "props", "night": "props", "fit": "best", "wants": null}
 {"record": "iii-1/lamp_rack", "day": "rack", "night": "rack", "fit": "best", "wants": null}
 {"record": "iii-1/bedrolls", "day": "folded", "night": "floor", "fit": "near", "wants": "a row of rolled bedrolls along the wall"}
 {"record": "iii-1/woodlice_yard", "day": null, "night": "yard", "fit": "best", "wants": null}
+{"record": "iii-1/marian_cart", "piece": "carts_and_sleds", "day": "whole", "night": "whole", "fit": "best", "wants": null}
+{"record": "iii-1/town_cart", "piece": "carts_and_sleds", "day": "whole", "night": "whole", "fit": "near", "wants": "a woodlouse asleep in the cart at night"}
+{"record": "iii-1/lamps_out", "piece": "shut_road_lamps", "day": "unlit", "night": "unlit", "fit": "near", "wants": "several unlit lamps in a row inside the door"}
 {"record": "iii-1/shells", "day": "shells", "night": "shells", "fit": "best", "wants": null}
 {"record": "iii-1/face_one", "day": "face", "night": "face", "fit": "near", "wants": "four lamps hung high"}
 {"record": "iii-1/ore_heap", "day": "middle", "night": "middle", "fit": "near", "wants": "a heap that grows, and the lean-to over it"}
 {"record": "iii-1/forge_board", "day": "board", "night": "board", "fit": "best", "wants": null}
+{"record": "iii-1/ore_cart_gate", "piece": "carts_and_sleds", "day": "whole", "night": "whole", "fit": "near", "wants": "the ore that fills the cart"}
 {"record": "iii-1/warm_prints", "day": "prints", "night": "prints", "fit": "best", "wants": null}
 {"record": "iii-1/hot_spring", "day": "pool", "night": "pool", "fit": "near", "wants": "the crack in the rock, the people round it and the fish"}
 {"record": "iii-1/half_sticks", "day": "half", "night": "half", "fit": "near", "wants": "more than one half stick"}
+{"record": "iii-1/salt_flat", "piece": "sacks", "day": "half", "night": "half", "fit": "near", "wants": "a salt sack nearly flat, flatter than half full"}
+{"record": "iii-1/spring_crock", "piece": "crocks_and_pots", "day": "crock", "night": "crock", "fit": "near", "wants": "the cloudy water in it"}
 {"record": "iii-1/peat_stacks", "day": "tall_stack", "night": "tall_stack", "fit": "near", "wants": "rows of stacks"}
 {"record": "iii-1/peat_bank", "day": "bank", "night": "bank", "fit": "best", "wants": null}
+{"record": "iii-1/peat_smoke_post", "piece": "thin_smoke", "day": "thin", "night": "thin", "fit": "near", "wants": "the smoke yellow, and lower than the charcoal's"}
 {"record": "iii-1/cold_room", "day": [{"when": "done:cold_store", "state": "iron"}, {"when": "always", "state": null}], "night": [{"when": "done:cold_store", "state": "iron"}, {"when": "always", "state": null}], "fit": "near", "wants": "the hole in the wall before the door, and shelves"}
 {"record": "iii-1/sump_wet", "day": "gallery", "night": "gallery", "fit": "best", "wants": null}
+{"record": "iii-1/sump_dry", "piece": "ore", "day": "face", "night": "face", "fit": "near", "wants": "the channel along the foot of the wall"}
 {"record": "iii-1/flats_cut", "day": "drain", "night": "drain", "fit": "near", "wants": "the line of pegs, and a longer drain for each stage"}
+{"record": "iii-1/second_lamp_hung", "piece": "lamp_rack", "day": "lamp", "night": "lamp", "fit": "near", "wants": "a second lamp beside the first once done:second_lamp"}
 {"record": "iii-1/keeper_one", "day": "lantern_head", "night": "lantern_head", "fit": "best", "wants": null}
+{"record": "iii-1/keepers_three", "piece": "stone_keepers", "day": "standing", "night": "standing", "fit": "near", "wants": "three keepers together, one with a slate"}
+{"record": "iii-1/bed_john", "piece": "pole_cot", "day": "pelt", "night": "pelt", "fit": "near", "wants": "the foot of the bed toward the door, and a lamp beside it at night"}
+{"record": "iii-1/bed_next", "piece": "pole_cot", "day": "pelt", "night": "pelt", "fit": "near", "wants": "a blanket folded at the foot of the bed"}
 {"record": "iii-1/ruddle_paper", "day": "ruddle", "night": "ruddle", "fit": "near", "wants": "the scrap of paper and the stone with the ruddle"}
 {"record": "iii-2/forge_trench", "day": "trench", "night": "trench", "fit": "best", "wants": null}
 {"record": "iii-2/forge_line", "day": "line", "night": "line", "fit": "best", "wants": null}
