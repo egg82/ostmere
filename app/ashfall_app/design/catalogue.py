@@ -5,6 +5,7 @@ from functools import cached_property
 from itertools import groupby
 
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
+from .carried import Carry
 from .cards import BillLine, ByCrew, Card, Crew
 from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value
 from .effects import Effect, On, StateTarget
@@ -57,6 +58,8 @@ class Catalogue:
     screens: tuple[Screen, ...]
     reserved: frozenset[str]
     """Ids a release had and this one doesn't. The compile refuses to reuse one (EN77)."""
+    carried: tuple[Carry, ...] = ()
+    """What a stretch leaves in the save as it ends."""
 
     @cached_property
     def line_versions(self) -> Mapping[Slot, tuple[tuple[Line, ...], ...]]:

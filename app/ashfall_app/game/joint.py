@@ -14,6 +14,7 @@ from ..story.reading import Working
 from ..story.scenes import Ask
 from ..story.state import Story
 from ..story.steps import Told
+from . import handover
 from .calendar import Calendar, since
 from .known import Known, Rest, Seam
 from .save import Save
@@ -84,5 +85,8 @@ def settled(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
         if story is save.story:
             break
         save = replace(save, story=story)
+    if handover.due(save, catalogue):
+        moved = handover.hand_over(save, catalogue, lambda now: seam.town(now.economy, catalogue, facts_of(now, catalogue, seam)))
+        return settled(moved, catalogue, seam)
     level = seam.known(save.economy, catalogue).arcana()
     return replace(save, economy=arcana.keep_level(save.economy, arcana.COUNTS_FROM in story.opened, level))
