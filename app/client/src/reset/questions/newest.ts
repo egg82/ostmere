@@ -13,7 +13,7 @@ export class Newest {
     const { ctx } = this;
     const newest = view.questions.at(-1);
     const rows: HTMLElement[] = givenNode(ctx);
-    if (newest) rows.push(questionRow(ctx, newest, view));
+    if (newest) rows.push(questionRow(ctx, newest, view), ...ctx.notes.beside(ctx, view, "question", newest.question));
     if (view.questions.length > 1) {
       const all = el("button", "quiet-button all-waiting", ctx.word("heading/waiting"));
       all.type = "button";

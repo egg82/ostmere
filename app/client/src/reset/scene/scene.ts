@@ -31,6 +31,7 @@ class SceneScreen implements Screen {
   private waits = false;
   private reported: Promise<boolean> | null = null;
   private leaving = false;
+  private view: View | null = null;
 
   constructor(private readonly ctx: ScreenContext, private readonly past: Set<string>) {
     this.picture = new Pictured(ctx.art);
@@ -53,6 +54,7 @@ class SceneScreen implements Screen {
     const play = playOf(view, this.past);
     if (!play || play.key === this.play?.key) return;
     this.play = play;
+    this.view = view;
     this.shown = 0;
     this.waits = this.leaving = false;
     this.reported = null;
@@ -62,7 +64,7 @@ class SceneScreen implements Screen {
     setText(this.rest, this.ctx.word("show_rest"));
     this.buttons();
     this.main.focus({ preventScroll: true });
-    window.setTimeout(() => { if (this.play === play && this.shown === 0) this.show(1); }, FIRST_LINE_MS);
+    window.setTimeout(() => { if (this.play === play && this.shown === 0) this.show(play.whole ? play.lines.length : 1); }, FIRST_LINE_MS);
   }
 
   private get finished(): boolean {
@@ -82,8 +84,16 @@ class SceneScreen implements Screen {
     tapFeedback();
     if (this.waits) this.found();
     else if (this.finished) void this.leave(this.play);
-    else this.show(this.shown + 1);
+    else this.show(this.play.whole ? this.play.lines.length : this.shown + 1);
   }
+
+  /** Leaves the coming home for something it names. A scene that is still to play comes first. */
+  private readonly follow = (go: () => void): void => {
+    if (!this.play) return;
+    this.past.add(this.play.key);
+    this.play = null;
+    go();
+  };
 
   private showRest(): void {
     if (!this.play || this.waits) return;
@@ -103,7 +113,7 @@ class SceneScreen implements Screen {
   private show(count: number): void {
     const { play } = this;
     if (!play) return;
-    this.saying.add(play.lines.slice(this.shown, count));
+    this.saying.add(play.lines.slice(this.shown, count), play.whole && this.view ? { view: this.view, went: this.follow } : null);
     this.shown = count;
     const tap = play.lines[count - 1]?.tap ?? null;
     this.waits = tap !== null;
@@ -122,9 +132,9 @@ class SceneScreen implements Screen {
 
   private buttons(): void {
     const tap = this.waits ? this.play?.lines[this.shown - 1]?.tap : null;
-    setText(this.main, tap ? tap.name : this.ctx.word(this.finished ? "go_on" : "next"));
+    setText(this.main, tap ? tap.name : this.ctx.word(this.finished || this.play?.whole ? "go_on" : "next"));
     this.main.classList.toggle("thing", this.waits);
-    const none = this.waits || this.finished;
+    const none = this.waits || this.finished || this.play?.whole === true;
     if (none && document.activeElement === this.rest) this.main.focus({ preventScroll: true });
     this.rest.disabled = none;
   }
