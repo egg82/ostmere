@@ -1711,6 +1711,16 @@ export interface components {
             made_by: components["schemas"]["Id"][];
             /** Split */
             split: components["schemas"]["Split"][];
+            /**
+             * Rated
+             * @description False: hours or carts, so the page says how much is left and no rate.
+             */
+            rated: boolean;
+            /**
+             * Went Out
+             * @description What has gone out for want of it, in the order it went.
+             */
+            went_out: components["schemas"]["Words"][];
         };
         /** StoreAfter */
         StoreAfter: {

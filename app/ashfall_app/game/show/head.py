@@ -12,6 +12,7 @@ from ...design.parts.levels import Level
 from ...design.records import Slot
 from ...design.saying.words import digits
 from ...economy.hands.people import in_town
+from ...economy.limits.held import first_out
 from ...economy.settling.spans import reaches
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.segments import Segment
@@ -184,11 +185,12 @@ def _store(d: Desk, store: StoreId) -> StoreView:
     rest = math.floor(of.pop(None, Fraction(0)) * RATE_SCALE)
     named = (*((source, math.floor(by * RATE_SCALE)) for source, by in of.items()), *(((None, rest),) if rest else ()))
     makes = tuple(card.id for card in d.cards if card.standing and any(s == store for s, _ in card.standing.makes))
-    seg, new = economy.stores.get(store), store not in d.real.page.looked.stores
+    seg, new, rated = economy.stores.get(store), store not in d.real.page.looked.stores, store not in d.words.claims
     if seg is None:
-        return StoreView(store, None, None, None, (), makes, (), None, None, new)
-    if store in d.words.claims:
-        return StoreView(store, None, Segment(economy.time, seg.start_value, 0, None), d.at.caps.get(store), (), makes, (), None, None, new)
+        return StoreView(store, None, None, None, (), makes, (), None, None, new, rated=rated)
+    if not rated:
+        return StoreView(store, None, Segment(economy.time, seg.start_value, 0, None), d.at.caps.get(store), (), makes, (), None, None, new,
+                         rated=rated)
     rate, cap = d.at.table.rates.get(store, Fraction(0)), d.at.caps.get(store)
     whole, there = math.floor(rate * RATE_SCALE), seg.start_value
     named = _added_up(named, whole)
@@ -196,4 +198,11 @@ def _store(d: Desk, store: StoreId) -> StoreView:
     empties = None if rate >= 0 or there == 0 else reaches(rate, economy.time, -there)
     limit = None if not whole else max(cap, there) if whole > 0 and cap is not None else 0 if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), cap, named, makes, (),
-                     fills, empties, new)
+                     fills, empties, new, went_out=_out(d, store))
+
+
+def _out(d: Desk, store: StoreId) -> tuple[str, ...]:
+    """What wants some of an empty store and gets none of it, by its rate's `out_as`."""
+    stopped = {str(line.source) for line in d.at.table.lines if line.store == store and line.want < 0 and not line.gets}
+    rates = (d.catalogue.effects[EffectId(name)] for name in first_out(d.at.town, store) if name in stopped)
+    return tuple(d.words.own[f"state:{rate.out_as}"] for rate in rates if rate.out_as)

@@ -1,6 +1,6 @@
 // The stores (SC46): the town's and each outpost's under their own names, and on a tap of a rate, everything that changes it.
 import { el, keyed, rekey, setText } from "../../ui/dom";
-import { heldAt, itemsHeld } from "../shell/amounts";
+import { heldAt, itemsHeld, listed } from "../shell/amounts";
 import { storesShown } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { putNotes } from "../talk/notes";
@@ -100,11 +100,15 @@ class StoreRow {
     const { ctx } = this, how = lasts(ctx, store), write = rateWriter(store);
     this.name.replaceChildren(store.name, ...(isNew ? [" ", el("span", "news", ctx.word("new_entry"))] : []));
     this.how.className = `store-lasts ${how?.shape ?? ""}`;
-    this.how.replaceChildren(...(how ? [el("span", "lasts-words", how.text)] : store.now ? [] : [ctx.word("not_counted")]));
-    this.have.hidden = this.rate.hidden = store.now === null;
-    if (store.now === null) { this.open = false; this.fold(); return; }
+    const words = store.went_out.length > 0 ? ctx.word("wood_out", { list: listed(store.went_out) }) : how?.text;
+    this.how.replaceChildren(...(words ? [el("span", "lasts-words", words)] : store.now ? [] : [ctx.word("not_counted")]));
+    this.have.hidden = store.now === null;
+    this.rate.hidden = store.now === null || !store.rated;
+    if (this.rate.hidden) { this.open = false; this.fold(); }
+    if (store.now === null) return;
     const n = itemsHeld(heldAt(store.now, ctx.now()));
     setText(this.have, store.cap === null ? n : ctx.word("amount", { n, cap: itemsHeld(store.cap) }));
+    if (!store.rated) return;
     setText(this.written, store.now.rate === 0 ? ctx.word("steady") : ctx.word("per_hour", { n: write(store.now.rate) }));
     setText(this.asks, `. ${ctx.word("heading/rate_of", { store: store.name })}`);
     this.drawWhy(store, write);

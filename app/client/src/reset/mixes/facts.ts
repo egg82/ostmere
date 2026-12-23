@@ -30,9 +30,9 @@ function untilText(ctx: ScreenContext, store: View["stores"][number], s: Moving,
   return ctx.word(full ? "fills" : "empties", { d: span(at - ctx.now()) });
 }
 
-/** Every store, those that the edit changes first. */
+/** Every store with a rate, those that the edit changes first. */
 export function storeLines(ctx: ScreenContext, view: View, after: Preview | null): StoreLine[] {
-  const lines = view.stores.map((s): StoreLine => {
+  const lines = view.stores.filter((s) => s.rated).map((s): StoreLine => {
     if (!s.now) return { id: s.store, name: s.name, now: ctx.word("not_counted"), after: null, until: "", way: "uncounted", changed: false };
     const then = after?.stores_after.find((a) => a.store === s.store);
     const was: Moving = { rate: s.now.rate, fills_at: s.fills_at, empties_at: s.empties_at };
