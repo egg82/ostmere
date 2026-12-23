@@ -551,3 +551,6 @@
 {"field": "in", "value": "hearth_stack", "what": "the stack beside the last hearth, over the whole game"}
 {"field": "in", "value": "road_end", "what": "what is laid out ready at the road's end"}
 {"field": "in", "value": "cellar", "what": "what the cellar holds, on top of the store"}
+{"field": "in", "value": "between", "what": "the days from one run to the next, not the hours of a run"}
+{"field": "in", "value": "flats_again", "what": "the days on the flats for one more job in the same stay"}
+{"field": "in", "value": "late", "what": "the hours a cart is late in fog or falling ash, not those of its trip"}

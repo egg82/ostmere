@@ -12,7 +12,7 @@
 {"id": "the_hearth", "picture": "town", "at": [228, 262], "for": "the Hearth, on the ground the clay hearth leaves", "holds": 8, "row": [12, 0], "footprint": {"w": 94, "h": 80}, "box": [228, 182, 322, 262], "door": [236, 270], "during": "stage:hearth>=1"}
 {"id": "warm_stone", "picture": "town", "at": [216, 254], "for": "the warm stone beside the fire", "holds": 2, "row": [0, 14], "footprint": {"w": 20, "h": 14}, "box": [206, 240, 226, 254], "door": [218, 262], "during": "i-1 to after-the-ending"}
 {"id": "gate", "picture": "town", "at": [291, 149], "for": "the gate in the gap side; its posts at x 270 and 312", "holds": 1, "footprint": {"w": 42, "h": 29}, "box": [270, 120, 312, 149], "during": "i-3 to after-the-ending"}
-{"id": "woodstack", "picture": "town", "at": [323, 150], "for": "the low stack of day two, only for a player who built it", "holds": 1, "footprint": {"w": 90, "h": 42}, "box": [323, 108, 413, 150], "door": [368, 154], "during": "the player built the woodstack on day two"}
+{"id": "woodstack", "picture": "town", "at": [323, 150], "for": "the low stack of day two, only for a player who built it", "holds": 3, "row": [18, 0], "footprint": {"w": 90, "h": 42}, "box": [323, 108, 413, 150], "door": [368, 154], "during": "the player built the woodstack on day two"}
 {"id": "hut", "picture": "town", "at": [428, 167], "for": "Thomasina's hut", "holds": 4, "row": [10, 0], "footprint": {"w": 64, "h": 54}, "box": [420, 113, 484, 167], "door": [446, 170], "during": "i-4 to after-the-ending"}
 {"id": "bay", "picture": "town", "at": [512, 176], "for": "Martin's bay by the gap", "holds": 1, "footprint": {"w": 56, "h": 36}, "box": [485, 140, 541, 176], "during": "i-1 to i-7"}
 {"id": "watch_fire", "picture": "town", "at": [573, 192], "for": "the watch fire", "holds": 2, "row": [32, 3], "footprint": {"w": 60, "h": 55}, "box": [542, 164, 602, 219], "during": "i-1 to ii-7"}
@@ -54,9 +54,9 @@
 {"id": "fire_left_front", "picture": "town", "at": [227, 309], "for": "N3_BY_FIRE", "holds": 1, "during": "i-2 to after-the-ending"}
 {"id": "fire_right_front", "picture": "town", "at": [320, 309], "for": "N4_BY_FIRE, the short stool", "holds": 1, "during": "i-2 to after-the-ending"}
 {"id": "edge_of_light", "picture": "town", "at": [230, 280], "for": "EDGE_OF_LIGHT", "holds": 1, "during": "i-1 to i-6"}
-{"id": "hearth_right", "picture": "town", "at": [345, 238], "for": "the right-hand end of the hearth: Edward's cot, then whoever sleeps there", "holds": 2, "row": [18, 0], "during": "i-2 to v-5"}
+{"id": "hearth_right", "picture": "town", "at": [345, 238], "for": "the right-hand end of the hearth: Edward's cot, then whoever sleeps there", "holds": 3, "row": [18, 0], "during": "i-2 to v-5"}
 {"id": "hearth_ring", "picture": "town", "at": [210, 330], "for": "round the fire outside the hall, in front", "holds": 10, "row": [20, 0], "during": "ii-1 to after-the-ending"}
-{"id": "pot", "picture": "town", "at": [385, 240], "for": "the pot by the hearth, and the hens at its scraps", "holds": 3, "row": [18, 0], "during": "iii-7 to after-the-ending"}
+{"id": "pot", "picture": "town", "at": [385, 240], "for": "the pot by the hearth, and the hens at its scraps", "holds": 4, "row": [18, 0], "during": "iii-7 to after-the-ending"}
 {"id": "sorrels_fire", "picture": "town", "at": [425, 340], "for": "Sorrel's fire, across the yard from the hall door", "holds": 4, "row": [18, 0], "during": "iii-8 to after-the-ending"}
 {"id": "yard", "picture": "town", "at": [340, 410], "for": "the open yard", "holds": 8, "row": [16, 0], "during": "ii-3 to after-the-ending"}
 {"id": "carts", "picture": "town", "at": [345, 445], "for": "carts standing in the yard", "holds": 4, "row": [28, 0], "during": "ii-4 to after-the-ending"}
@@ -84,7 +84,7 @@
 {"id": "beds_stone", "picture": "town", "at": [206, 290], "for": "the beds by the warm stone", "holds": 2, "row": [14, 0], "during": "mary_digs=stone"}
 {"id": "snares", "picture": "town", "at": [744, 430], "for": "the near snares, moved off the beds, downstream", "holds": 2, "row": [-14, 0], "during": "i-3 to after-the-ending"}
 {"id": "melt", "picture": "town", "at": [890, 330], "for": "the melt, past the stream wall", "holds": 4, "row": [16, 0], "during": "i-5 to after-the-ending"}
-{"id": "stream", "picture": "town", "at": [800, 440], "for": "the warm stream at the way through the wall; the intake is here", "holds": 4, "row": [0, 24], "during": "i-1 to after-the-ending"}
+{"id": "stream", "picture": "town", "at": [800, 440], "for": "the warm stream at the way through the wall; the intake is here", "holds": 6, "row": [0, 18], "during": "i-1 to after-the-ending"}
 {"id": "weir", "picture": "town", "at": [810, 500], "for": "the traps and the weir", "holds": 2, "row": [18, 0], "during": "iii-6 to after-the-ending"}
 {"id": "filter", "picture": "town", "at": [805, 210], "for": "the stream above the yard", "holds": 1, "during": "ii-4 to after-the-ending"}
 {"id": "pyre", "picture": "town", "at": [720, 270], "for": "the pyre, on open ground well away from the fire", "holds": 1, "during": "i-4 to i-5"}
@@ -136,8 +136,8 @@
 {"id": "trunks_patch", "picture": "trunks", "at": [120, 130], "for": "the warm patch, with the clamp", "holds": 5, "row": [20, 0], "footprint": {"w": 70, "h": 64}, "box": [40, 60, 110, 124], "during": "marian_is!=unmet"}
 {"id": "trunks_hollow", "picture": "trunks", "at": [250, 130], "for": "the hollow with the trampled ash", "holds": 6, "row": [16, 0], "during": "seen:B23_far"}
 {"id": "post_hut", "picture": "post", "at": [200, 78], "for": "the hut, walls and then roof", "holds": 1, "footprint": {"w": 100, "h": 70}, "box": [170, 80, 270, 150], "during": "stage:post_walls>=1"}
-{"id": "post_store", "picture": "post", "at": [330, 150], "for": "the store beside the hut; sacks against it", "holds": 3, "row": [18, 0], "footprint": {"w": 46, "h": 40}, "box": [280, 106, 326, 146], "during": "stage:post_roof>=1"}
-{"id": "post_beds", "picture": "post", "at": [180, 142], "for": "beds inside the hut, drawn with the wall cut away at night", "holds": 6, "row": [15, 0], "during": "stage:post_walls>=1"}
+{"id": "post_store", "picture": "post", "at": [330, 150], "for": "the store beside the hut; sacks against it", "holds": 7, "row": [18, 0], "footprint": {"w": 46, "h": 40}, "box": [280, 106, 326, 146], "during": "stage:post_roof>=1"}
+{"id": "post_beds", "picture": "post", "at": [180, 142], "for": "beds inside the hut, drawn with the wall cut away at night", "holds": 7, "row": [15, 0], "during": "stage:post_walls>=1"}
 {"id": "post_fire", "picture": "post", "at": [200, 186], "for": "round the fire", "holds": 7, "row": [18, 0], "during": "always"}
 {"id": "post_clamp", "picture": "post", "at": [60, 200], "for": "the clamp, ten steps off", "holds": 3, "row": [18, 0], "footprint": {"w": 60, "h": 50}, "box": [50, 140, 110, 190], "during": "seen:post_stands"}
 {"id": "post_stakes", "picture": "post", "at": [330, 240], "for": "along the stakes and outside them", "holds": 6, "row": [20, 0], "during": "from ii-2"}
