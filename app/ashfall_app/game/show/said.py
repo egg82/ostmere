@@ -6,6 +6,7 @@ from ...design.conditions import Facts
 from ...design.ids import PLAYER, PersonId
 from ...design.records import HOME_SEQ, HomePart
 from ...design.sides import point
+from ...story.lines import called as story_called
 from ...story.reading import Working
 from ...story.state import Said
 from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TapOn, Voice
@@ -17,10 +18,9 @@ PARTS: dict[Fraction, HomePart] = {seq: part for part, seq in HOME_SEQ.items()}
 
 
 def called(d: Desk, person: str, facts: Facts) -> str:
-    """The sheets' `name` while one holds, the latest stretch's first. Nobody else's id is a word to hide (sheet_page.py says so too)."""
     if person == PLAYER:
         return d.words.own.get("person:player", "")
-    return next((str(s.fields["name"]) for s in d.words.people.get(person, ()) if facts.holds(s.when)), person.capitalize())
+    return story_called(d.words.people.get(person, ()), person, facts)
 
 
 def spoken(d: Desk, said: Said, facts: Facts) -> Spoken:

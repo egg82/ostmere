@@ -22,8 +22,8 @@ EXAMPLES = (
 
 @pytest.mark.parametrize(("style", "number", "want"), EXAMPLES)
 def test_a_number_is_said_as_the_sheets_say_it(style: str, number: str, want: str) -> None:
-    assert said(Fraction(number), style, words, "It is ", ".") == want
+    assert said(Fraction(number), style, words, "It is ") == want
 
 
 def test_a_cards_plain_number_is_in_digits() -> None:
-    assert [said(Fraction(n), "", digits, "It is ", ".") for n in ("12", "0.75", "100", "1/3")] == ["12", "0.75", "100", "0.33"]
+    assert [said(Fraction(n), "", digits, "It is ") for n in ("12", "0.75", "100", "1/3")] == ["12", "0.75", "100", "0.33"]
