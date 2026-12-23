@@ -49,8 +49,14 @@ def made_states() -> dict[str, set[str]]:
 @pytest.fixture
 def states(monkeypatch: pytest.MonkeyPatch) -> dict[str, set[str]]:
     held = things.Thing(Image.new("RGBA", (3, 9), "red"), (1, 4), "one")
-    monkeypatch.setattr(figures, "thing", lambda _: held)
-    monkeypatch.setattr(figures, "worn", lambda who, *_: who)   # a wear changes pixels, not names
+
+    def thing(name: str) -> things.Thing:
+        return held
+
+    def worn(who: figures.Figure, chain: str, *asked: object) -> figures.Figure:
+        return who   # a wear changes pixels, not names
+    monkeypatch.setattr(figures, "thing", thing)
+    monkeypatch.setattr(figures, "worn", worn)
     return made_states()
 
 
