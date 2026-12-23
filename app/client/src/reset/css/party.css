@@ -44,7 +44,6 @@
 .party-trip { font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
 .party-note { font-weight: 500; color: var(--ink-hi); }
 .party-foot > .main-button { flex: none; width: 100%; margin-top: .5rem; }
-.party-foot > .main-button[aria-disabled="true"] { cursor: default; color: var(--ink-dim); background: var(--raise); box-shadow: inset 0 0 0 1px var(--ink-dim); }
 
 .setting + .setting { margin-top: 1rem; }
 .setting-place { color: var(--ink-hi); font-weight: 500; }
