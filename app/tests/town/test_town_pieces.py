@@ -120,7 +120,7 @@ def test_a_row_with_a_foot_draws_its_piece_there_and_what_is_beside_it_keeps_to_
 def test_a_thing_stands_at_the_bottom_middle_of_its_spots_ground_and_a_person_on_the_spot() -> None:
     """Ruling 539: only where the spot says its ground and the row has no foot. What is beside it keeps to the spot."""
     spots = [spot("follows", 0, row=None) | {"picture": None, "at": None}, spot("yard", 2, (100, 50)) | {"box": [100, 50, 181, 90]}, spot("door", 1, (30, 40))]
-    scene = [thing("well", "yard"), thing("sack", "yard"), thing("post", "door"), thing("pail", "follows", **{"with": {"piece": "well"}})]
+    scene = [thing("well", "yard"), thing("sack", "yard"), thing("post", "door"), ("i-1", thing("pail", "follows")[1] | {"with": {"piece": "well"}})]
     rows = [shows("i-1/sack", "seen", "seen") | {"foot": [7, 9]}]
     book = town([person("ann", side("yard"), side("yard"))], spots, scene, scenes=rows)
     for light in (Light.DAY, Light.NIGHT):
