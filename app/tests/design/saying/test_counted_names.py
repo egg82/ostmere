@@ -69,3 +69,21 @@ def test_the_sheets_of_the_map_are_the_first_nights_and_one_for_each_that_the_ma
 def worked(save: Save, **stages: int) -> Save:
     cards = {**save.economy.cards, **{CardId(card): CardState(stage=n) for card, n in stages.items()}}
     return replace(save, economy=replace(save.economy, cards=cards))
+
+
+def test_the_deer_are_one_for_each_stage_left_and_twice_that_from_the_next_clears_first_scene(made: Catalogue) -> None:
+    save = begun(made)
+    assert [asked(made, worked(save, hunt_deer=n), "herd_deer") for n in (0, 2, 6)] == [6, 4, 0]
+    two = worked(save, hunt_deer=2)
+    assert asked(made, two, "deer_now") == 8
+    back = replace(two, story=replace(two.story, seen={**two.story.seen, BeatId("X1"): Since(0, 0)}))
+    assert [asked(made, back, name) for name in ("herd_deer", "deer_now")] == [8, 8]
+
+
+def test_the_pool_has_what_it_holds_less_what_each_stage_of_fishing_took(made: Catalogue) -> None:
+    save = begun(made)
+    fished = [worked(save, fish_all=a, fish_some=s) for a, s in ((0, 0), (2, 0), (0, 3), (1, 2), (5, 0))]
+    assert [asked(made, at, "beds_dead_pool") for at in fished] == [60, 36, 30, 28, 0]
+    again = replace(worked(save, fish_all=2), economy=replace(save.economy, cards={
+        CardId("fish_all"): CardState(stage=2), CardId("fish_some"): CardState(turns=1)}))
+    assert asked(made, again, "beds_dead_pool") is None
