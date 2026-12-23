@@ -23,5 +23,6 @@ def test_the_late_save_names_real_things_at_the_made_up_counts(made: Catalogue) 
 def test_a_whole_visit_runs_on_the_late_save(made: Catalogue) -> None:
     save = late_save(Ids.of(made))
     got = visit(save, made, save.calendar.last_seen + 60, Asks.OPENS, Seam())
-    assert got.began and [r.finish.card for r in got.results] == [save.story.owed[0].card]
+    assert got.began and got.results[0].finish == save.story.owed[0]
+    assert all(r.finish.at == save.economy.time for r in got.results[1:]), "only what finishes as the light comes joins it"
     assert got.save.story.owed == ()

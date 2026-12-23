@@ -86,10 +86,10 @@ jobs:
       - working-directory: app
         run: python -m pytest -q tests/gates/test_doc_citations.py tests/gates/test_decision_citations.py tests/gates/test_gates_command.py tests/gates/test_household_names.py
 
-  # Four shards (app/tools/shards.py), dealt by measured time: a is tests/saves (less catching_up) and web; c is
-  # tests/rules, harness and api/wire; d is catching_up, api_contract, reminders, db and accounts; b is everything else,
-  # so a new test directory runs in b.
-  # `shards-cover` fails if the four together are not the whole suite.
+  # Five shards (app/tools/shards.py), dealt by measured time: a is tests/saves (less catching_up) and web; c is
+  # tests/rules, harness and api/wire; d is catching_up, api_contract, reminders, db and accounts; e is the new game's own
+  # suites; b is everything else, so a new test directory runs in b.
+  # `shards-cover` fails if the five together are not the whole suite.
   tests:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -98,7 +98,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [a, b, c, d]
+        shard: [a, b, c, d, e]
     env:
       # app/tests/gates/test_household_names.py: the names, held only as this secret; unset (forks), it skips.
       OSTMERE_HOUSEHOLD_NAMES: ${{ secrets.OSTMERE_HOUSEHOLD_NAMES }}
@@ -124,7 +124,7 @@ jobs:
         working-directory: app
         run: python -m tools.shards "${{ matrix.shard }}" -q --durations=25 --durations-min=1
 
-  # Collection only (no database): the four shards of `tests` together collect exactly what one unsharded run does.
+  # Collection only (no database): the five shards of `tests` together collect exactly what one unsharded run does.
   shards-cover:
     needs: changes
     if: needs.changes.outputs.code == 'true'

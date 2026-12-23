@@ -96,8 +96,11 @@ def card_done(story: Story, catalogue: Catalogue, facts: Facts, finish: Finish, 
 
 
 def turn(story: Story, catalogue: Catalogue, facts: Facts, now: Since) -> Told:
-    """A dawn's share of the story: the season's count, and the turns after the ending."""
-    raise NotImplementedError
+    """A dawn's share of the story: the season's count, and the turns after the ending. Neither yet: item E10 brings both, and will
+    want Dawned.visited. What a new day settles is settled."""
+    work = Working(story, catalogue, facts, now)
+    work.settle()
+    return _told(work)
 
 
 def arrive(story: Story, catalogue: Catalogue, facts: Facts, arrival: Arrival,
