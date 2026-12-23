@@ -27,7 +27,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent))
 from draw import kit   # tools/scene, on the path from the line above
 from pieces import figures, forms
-from pieces.forms import effects
+from pieces.forms import drawn
 from pieces.ops import trim
 from pieces.recipe import SHAPES, States, states
 
@@ -120,7 +120,7 @@ def make(row: Row, book: Mapping[str, Recipe], packs: Path, done: Mapping[str, S
 def loops(names: Iterable[str]) -> dict[str, dict[str, int]]:
     """The states that are frames of a loop: those of each `<name>_still`."""
     have = set(names)
-    return {n.removesuffix("_still"): {"frames": effects.FRAMES, "ms": effects.MS} for n in sorted(have) if n.endswith("_still")}
+    return {n.removesuffix("_still"): {"frames": drawn.FRAMES, "ms": drawn.MS} for n in sorted(have) if n.endswith("_still")}
 
 
 def digest(row: Row, made: States, packs: Path) -> str:

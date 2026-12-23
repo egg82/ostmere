@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageStat
 SCENE = Path(__file__).resolve().parents[4] / "tools" / "scene"
 sys.path.insert(0, str(SCENE))
 from pieces import build, figures, things   # tools/scene, on the path from the line above
-from pieces.forms import effects
+from pieces.forms import drawn, effects
 from pieces.palette import RAMPS
 from pieces.recipe import States, states
 
@@ -30,9 +30,9 @@ def loop_faults(made: States) -> list[str]:
     """Loops with a frame missing, frames of different sizes, nothing moving, or a jump where the last meets the first."""
     out: list[str] = []
     for name in (n.removesuffix("_still") for n in made if n.endswith("_still")):
-        frames = [made.get(f"{name}_{i + 1}") for i in range(effects.FRAMES)]
+        frames = [made.get(f"{name}_{i + 1}") for i in range(drawn.FRAMES)]
         whole = [f for f in frames if f is not None]
-        if len(whole) < effects.FRAMES or len({f.size for f in whole}) > 1:
+        if len(whole) < drawn.FRAMES or len({f.size for f in whole}) > 1:
             out.append(f"{name}: frames missing or of different sizes")
             continue
         steps = [sum(a != b for a, b in zip(x.tobytes(), y.tobytes(), strict=True)) for x, y in zip(whole, whole[1:] + whole[:1], strict=True)]
@@ -51,7 +51,7 @@ def brightness(img: Image.Image) -> float:
 
 def flashes(made: States, name: str) -> int:
     """How often in one loop the whole picture gets brighter by a tenth of full light or more."""
-    lights = [brightness(made[f"{name}_{i + 1}"]) for i in range(effects.FRAMES)]
+    lights = [brightness(made[f"{name}_{i + 1}"]) for i in range(drawn.FRAMES)]
     return sum(b - a > 25 for a, b in zip(lights, lights[1:] + lights[:1], strict=True))
 
 
@@ -60,7 +60,7 @@ def test_a_drawn_effect_loops_without_a_jump_or_a_flash(name: str):
     made = DRAWN[name]([])
     assert made and all(img.getchannel("A").getbbox() for img in made.values()), "a state is empty"
     assert loop_faults(made) == []
-    seconds = effects.FRAMES * effects.MS / 1000
+    seconds = drawn.FRAMES * drawn.MS / 1000
     assert all(flashes(made, n.removesuffix("_still")) / seconds <= 3 for n in made if n.endswith("_still"))
 
 
@@ -70,8 +70,8 @@ def test_planted_faults_in_a_loop_are_caught():
     assert loop_faults({n: i for n, i in made.items() if n != "smoke_4"}) == ["smoke: frames missing or of different sizes"]
     assert loop_faults({n: made["smoke_1"] for n in made}) == ["smoke: does not move"]
     white, black = Image.new("RGBA", (4, 4), "white"), Image.new("RGBA", (4, 4), "black")
-    blink = {f"b_{i + 1}": white if i % 2 else black for i in range(effects.FRAMES)}
-    assert flashes(blink, "b") / (effects.FRAMES * effects.MS / 1000) > 3
+    blink = {f"b_{i + 1}": white if i % 2 else black for i in range(drawn.FRAMES)}
+    assert flashes(blink, "b") / (drawn.FRAMES * drawn.MS / 1000) > 3
 
 
 def test_a_person_has_every_common_pose_and_what_their_entry_asks(sheet: Image.Image):
