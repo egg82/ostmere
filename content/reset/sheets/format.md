@@ -25,7 +25,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture` |
-| `pictures.jsonl` | one picture the game draws | `picture`, `shows`, `size`, `states`, `art` |
+| `pictures.jsonl` | one picture the game draws | `picture`, `name`, `shows`, `size`, `states`, `art` |
 | `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `during`, `instead` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
 | `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
@@ -366,7 +366,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 
 The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stands a field for the game, and `check` holds it to its list.
 
-- `place` on a beat, an offer and a card is the page it belongs to. `backdrop` on a beat is the picture it plays in, and `picture` still says in words what is there.
+- `place` on a beat, an offer and a card is the page it belongs to. `backdrop` on a beat is the picture it plays in, and `picture` still says in words what is there. `name` on a picture that no page has is what a player who can't see it is told, and a page's picture goes by the page's name.
 - `spot`, in a person's `day` and `night` and on a scene record, is where they stand. It may be a list of `{"when", "spot"}`, first match first.
   `during` on a spot is a note for whoever draws the picture, and no condition: a spot can always be used, and a person's or a scene record's own `when` says who or what is there.
   `before` on a `day` or a `night` is for what stays as it was: `{"spot": "night", "pose": "day"}`, either or both, says which side to read it from in the next of that person's records down whose `when` holds.
@@ -435,10 +435,12 @@ The first two days are the stretch `i-0`. The files and fields below, `second_da
 - A word that only the opening's `targets.jsonl` has can't be used by another stretch's rate.
 - `"lands": "now"` on a beat: the scene comes in the instant its `when` holds. It can't be `at_once` or `repeats`, and may have no words.
 - `"again": "tap"` on a card: each tap does it again.
+- `"glows": true` on a card: it glows until it is first done. Only one does at a time, the first in file order that can be started, and it goes on glowing while something else has the hands. A tap on it cuts in on a line that the queue or a rule runs.
 - `"passes": true` on a card: nobody does it, and its `work_hh`, which is over 0, goes by itself. It has no `who`, `crew`, `hours_out`, `at_share`, `kind`, `lands` or `at_once`, and takes no `own_days`. It may have no label.
 - `"skill": null` on a standing card: it trains nothing.
 - An offer may leave out `told` and `holds`.
-- `"per": "hand_hour"` in a rate's `acts`: once for each hand-hour put into the one card that `for` names. It is only for `add` on a `store`.
+- `queues` on an answer is a list of cards that go to the front of the player's queue as it is given, in that order.
+- `"per": "hand_hour"` in a rate's `acts`: once for each hand-hour put into the one card that `for` names, a standing card too. It is only for `add` on a `store`, and no skill, level or rate on the card's work makes it more. What goes into `camp` always comes this way, and never from a card's `makes`.
 - A crew with no word of its own has no row.
 
 ## What a story read can't judge
