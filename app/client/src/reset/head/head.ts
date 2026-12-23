@@ -1,6 +1,7 @@
 // What stands above every screen: the goal, the season and the stores (SC44 to SC46). A scene has the goal alone. To add a
 // card, write a Folded and add its row to FOLDED; its tile stands beside the others and its panel opens under them.
-import { el } from "../../ui/dom";
+import { el, setText } from "../../ui/dom";
+import { noteScreen } from "../../telemetry";
 import { Layer } from "../../ui/back";
 import type { ScreenContext, View } from "../shell/screen";
 import { GoalLine } from "./goal";
@@ -13,6 +14,8 @@ export interface Folded {
   readonly panel: HTMLElement;
   /** Puts the panel right, and answers what its tile says. Null: there is nothing to open. */
   draw(view: View): Node[] | null;
+  /** The player has the panel open. */
+  opened?(view: View): void;
   /** Brings this one on screen. The panel is open. */
   bring?(id: string): void;
 }
@@ -27,9 +30,14 @@ export class Head {
   /** The notes about a store stand under the tiles while the stores are folded away, and in their rows when they aren't. */
   private readonly notes = el("div", "head-notes");
   private readonly cards;
-  private readonly layer = new Layer(() => { this.unfold(null); });
+  private readonly layer = new Layer(() => { this.back(); });
+  /** Where the player was when a link opened the stores, to go back to. Null: no link did. */
+  private from: number | null = null;
+  private readonly return = el("button", "head-back");
+  /** The screen an open panel stands over, as reported. Null: none is open. */
+  private below: string | null = null;
   private open: string | null = null;
-  private shown: { view: View; whole: boolean; home: boolean } | null = null;
+  private shown: { view: View; whole: boolean; home: boolean; under: HTMLElement } | null = null;
   private asked: View | null = null;
 
   constructor(private readonly ctx: ScreenContext) {
@@ -42,7 +50,9 @@ export class Head {
       card.panel.classList.add("head-panel");
       return { id, card, tile };
     });
-    this.tiles.append(...this.cards.map((c) => c.tile));
+    this.return.type = "button";
+    this.return.addEventListener("click", () => { this.back(); });
+    this.tiles.append(...this.cards.map((c) => c.tile), this.return);
     this.node.append(this.goal.node, this.tiles, ...this.cards.map((c) => c.card.panel), this.notes);
     if (typeof ResizeObserver !== "undefined") {
       const watch = new ResizeObserver(() => { this.measure(); });
@@ -53,26 +63,41 @@ export class Head {
     window.setTimeout(this.tick, TICK_MS);
   }
 
-  /** `whole` but for a scene, which has the goal alone. `home`: nothing is open over the town. */
-  draw(view: View, whole: boolean, home: boolean): void {
-    this.shown = { view, whole, home };
+  /** `whole` but for a scene, which has the goal alone. `home`: nothing is open over the town. `under`: the screen below. */
+  draw(view: View, whole: boolean, home: boolean, under: HTMLElement): void {
+    this.shown = { view, whole, home, under };
     this.goal.draw(view, whole);
     this.tiles.hidden = !whole;
-    if (!whole) this.unfold(null);
+    if (!whole) { this.below = null; this.unfold(null); }
     this.drawCards(view);
     this.drawNotes();
   }
 
   /** Opens the stores at this one. */
   toStore(id: string): void {
+    this.from ??= window.scrollY;
     this.unfold("stores");
     this.cards.find((c) => c.id === "stores")?.card.bring?.(id);
   }
 
-  private drawNotes(): void {
+  private back(): void {
+    const { from } = this;
+    this.unfold(null);
+    if (from !== null) window.scrollTo(0, from);
+  }
+
+  private report(id: string | null): void {
+    if (id !== null) { const from = noteScreen(id); this.below ??= from; return; }
+    if (this.below !== null) noteScreen(this.below);
+    this.below = null;
+  }
+
+  /** A note about a store whose row the screen below draws is at the row alone. Asked again when that screen turns to another page. */
+  drawNotes(): void {
     const { shown, ctx } = this;
     const here = shown?.home && this.open !== "stores";
-    putNotes(this.notes, here ? ctx.notes.ofStores(ctx, shown.view) : []);
+    const rows = new Set(Array.from(shown?.under.querySelectorAll<HTMLElement>(".store-notes .note") ?? [], (n) => n.dataset["note"]));
+    putNotes(this.notes, here ? ctx.notes.ofStores(ctx, shown.view).filter((n) => !rows.has(n.dataset["note"])) : []);
     this.notes.hidden = !here;
   }
 
@@ -87,12 +112,18 @@ export class Head {
 
   private unfold(id: string | null): void {
     this.open = id;
+    if (id !== "stores") this.from = null;
+    this.return.hidden = this.from === null;
+    if (this.shown) setText(this.return, this.ctx.word("back"));
     this.tiles.classList.toggle("unfolded", id !== null);
     for (const c of this.cards) {
       c.tile.setAttribute("aria-expanded", String(c.id === id));
       c.card.panel.hidden = c.id !== id;
     }
     this.layer.set(id !== null);
+    this.report(id);
+    const card = this.cards.find((c) => c.id === id)?.card;
+    if (card?.opened && this.shown) { card.opened(this.shown.view); this.drawCards(this.shown.view); }
     this.drawNotes();
   }
 

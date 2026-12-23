@@ -22,7 +22,7 @@ let p = await page(["quiet"]);
 assert.equal(one(p, ".goal-text").textContent, view("quiet").goal.text);
 assert.equal(p.root.querySelectorAll(".goal-way").length, 0);
 one(p, ".goal-line").click();
-assert.equal(one(p, ".tab[aria-current]").dataset["tab"], "town");
+assert.equal(p.root.querySelectorAll(".visit-page").length, 1);
 
 // one that doesn't fit opens in full and closes, and has its way beside it
 p = await page(["head/hard"]);
@@ -36,7 +36,7 @@ assert.ok(!one(p, ".goal-bar").classList.contains("open"));
 one(p, ".goal-way").click();
 assert.equal(p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === "c01")!.getAttribute("aria-expanded"), "true");
 
-// one that fits and waits on nothing is no button, and one that leads out of a question closes it
+// one that fits and waits on nothing is no button, and a place named over a question is a step on from it
 p = await page(["head/bare"]);
 assert.equal(one(p, ".goal-line").tagName.toLowerCase(), "p");
 p = await page(["questions"]);
@@ -45,7 +45,9 @@ assert.equal(p.root.querySelectorAll(".question-screen").length, 1);
 one(p, ".goal-line").click();
 await wait(20);
 assert.equal(p.root.querySelectorAll(".question-screen").length, 0);
-assert.equal(one(p, ".tab[aria-current]").dataset["tab"], "town");
+one(p, ".visit-page > .foot-bar > button").click();
+await wait(20);
+assert.equal(p.root.querySelectorAll(".question-screen").length, 1);
 
 // a scene has the goal alone, and it leads nowhere
 p = await page(["scene_taps"]);

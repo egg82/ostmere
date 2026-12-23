@@ -2,6 +2,7 @@
 import { el, setText } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import { endedNodes } from "../party/ended";
+import { named } from "../talk/leads";
 import { putNotes } from "../talk/notes";
 import { factOf, type Card } from "./facts";
 import type { Looked } from "./looked";
@@ -12,7 +13,9 @@ export class CardRow {
   readonly node = el("li", "work-card");
   readonly head = el("button", "card-head");
   private readonly name = el("span", "card-name");
-  private readonly under = el("span", "card-under");
+  /** What has to be on screen, whole, for the card to have been seen. */
+  readonly top = el("div", "card-top");
+  private readonly under = el("div", "card-under");
   /** How its last job ended, seen with the card closed too (SC31). */
   private readonly ended = el("div", "card-ended");
   private readonly notes = el("div", "card-notes");
@@ -21,15 +24,17 @@ export class CardRow {
   private shown: { card: Card; view: View } | null = null;
   private open = false;
 
-  constructor(private readonly ctx: ScreenContext, private readonly looked: Looked, id: string) {
+  /** `here`: the place whose page this is on. */
+  constructor(private readonly ctx: ScreenContext, private readonly looked: Looked, id: string, private readonly here: string | null = null) {
     const title = el("h3", "card-title");
     this.head.type = "button";
-    this.head.dataset["card"] = id;
+    this.head.dataset["card"] = this.top.dataset["card"] = id;
     this.head.setAttribute("aria-expanded", "false");
-    this.head.append(this.name, this.under);
+    this.head.append(this.name);
     title.append(this.head);
+    this.top.append(title, this.under);
     this.body.hidden = true;
-    this.node.append(title, this.notes, this.ended, this.body);
+    this.node.append(this.top, this.notes, this.ended, this.body);
     this.head.addEventListener("click", () => { this.toggle(id); });
   }
 
@@ -40,7 +45,11 @@ export class CardRow {
     setText(this.name, card.name);
     const place = el("span", "card-place");
     if (changes.has("first_shown")) place.append(mark(ctx, "first_shown"));
-    place.append(el("span", "", card.at_place.name));
+    if (card.at_place.id !== this.here) {
+      const at = el("span");
+      at.append(named(ctx, view, "place", card.at_place.id, card.at_place.name));
+      place.append(at);
+    }
     if (changes.has("new_stage") && card.stages.length > 1) {
       place.append(el("span", "card-stage", ctx.word("stage_of", { n: String(card.stage), all: String(card.stages.length) })));
     }
@@ -53,7 +62,7 @@ export class CardRow {
     putNotes(this.notes, ctx.notes.beside(ctx, view, "card", card.card));
     this.ended.replaceChildren(...endedNodes(ctx, view, card.card));
     this.ended.hidden = this.ended.childElementCount === 0;
-    if (this.open) for (const p of this.parts) p.draw({ card, view, changes });
+    if (this.open) for (const p of this.parts) p.draw({ card, view, changes, here: this.here });
   }
 
   /** Opens it, and brings its head to the top of the screen. */

@@ -27,7 +27,7 @@ def people(n: Names, rows: Iterable[drawn.PersonView]) -> list[wire.Person]:
 def places(n: Names, rows: Iterable[drawn.PlaceView]) -> list[wire.Place]:
     return [wire.Place(
         place=p.place, name=n(Named.PLACE, p.place), new=p.new, picture=None if p.picture is None else picture(n, p.picture),
-        reached=p.reached, counts=list(p.counts), became=p.became,
+        reached=p.reached, counts=list(p.counts), became=p.became, past=list(p.past),
     ) for p in rows]
 
 

@@ -39,9 +39,9 @@ export class Looked {
     return Array.from(this.marks.keys()).filter((c) => !this.told.has(c)).length;
   }
 
-  /** `head` is what has to be on screen, whole, for the card to have been seen. */
-  follow(head: HTMLElement): void { this.watch.observe(head); }
-  drop(head: HTMLElement): void { this.watch.unobserve(head); }
+  /** `top` is what has to be on screen, whole, for the card to have been seen. */
+  follow(top: HTMLElement): void { this.watch.observe(top); }
+  drop(top: HTMLElement): void { this.watch.unobserve(top); }
 
   opened(card: string): void { this.tell([card]); }
 
