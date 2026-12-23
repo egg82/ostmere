@@ -1,22 +1,36 @@
 """Where i-0's own records put the player, from the first second on: never in a bed before there is a roof over it."""
+from fractions import Fraction
 from typing import Any
 
 import pytest
 
+from ashfall_app.design.conditions import Fact
+from ashfall_app.design.ids import PLAYER
+from ashfall_app.economy.limits.floors import backings_now
+from ashfall_app.economy.loop import Asks
 from ashfall_app.economy.plan import NIGHTFALL
+from ashfall_app.economy.shares import Worker
+from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.calendar import Calendar
 from ashfall_app.game.drawn import Light
 from ashfall_app.game.town import town_light
+from ashfall_app.game.town.now import now_of
+from ashfall_app.story.steps import begin
 from tests.design.design_sheets import compiled
+from tests.economy.small import Played, counted, leaves
+from tests.economy.test_split_spans import FACTS
+from tests.economy.towns import holding
 from tests.town import sheets
 
 UP = {"stage__stand_up": 3, "done__stand_up": True}
 LIT = UP | {"done__strike_fire": True}
 
 
-def player(state: dict[str, Any], light: Light, monkeypatch: pytest.MonkeyPatch) -> list[tuple[str | None, int, int]]:
+def player(state: dict[str, Any], light: Light, monkeypatch: pytest.MonkeyPatch,
+           running: tuple[str, ...] = ()) -> list[tuple[str | None, int, int]]:
     monkeypatch.setattr(sheets, "STRETCHES", ("i-0",))
-    seen = sheets.look(compiled(), light=light, state__player_is="town", **state)
+    held = {f"state__{card}_running": True for card in running}
+    seen = sheets.look(compiled(), light=light, running={"player": running}, state__player_is="town", **state, **held)
     assert seen is not None
     return [(f.pose, f.x, f.y) for f in seen.figures if f.person == "player"]
 
@@ -54,6 +68,66 @@ def test_they_are_up_in_the_dark_and_at_dusk_as_by_day(state: dict[str, Any], li
     """Ruling 547a."""
     built = state | {"stage__build_lean_to": 1, "done__build_lean_to": True}
     assert player(built, light, monkeypatch) == player(built, Light.DAY, monkeypatch) != player(built, Light.NIGHT, monkeypatch)
+
+
+BUILT_LEAN_TO = {"stage__build_lean_to": 1, "done__build_lean_to": True}
+LOOKED = LIT | BUILT_LEAN_TO
+ROOMED = GIVEN | {"done__make_room": True}
+AT_WORK = [
+    pytest.param(UP, "gather_wood", ("carrying", 261, 171), id="gathering"),
+    pytest.param(LIT, "woodcutting", ("carrying", 261, 171), id="cutting"),
+    pytest.param(UP, "scavenge_opening", ("picking", 384, 160), id="scavenging"),
+    pytest.param(LIT, "forage", ("picking", 384, 160), id="foraging"),
+    pytest.param(UP, "rest", ("against_wall", 91, 162), id="resting"),
+    pytest.param(UP, "clear_spot", ("kneeling_work", 282, 246), id="clearing"),
+    pytest.param(LIT, "knap_edge", ("knapping", 206, 235), id="knapping"),
+    pytest.param(STOOL, "knap_edge", ("knapping_seated", 358, 259), id="knapping-on-the-stool"),
+    pytest.param(LIT, "roast_roots", ("roasting", 206, 235), id="roasting"),
+    pytest.param(STOOL, "roast_roots", ("roasting_seated", 358, 259), id="roasting-on-the-stool"),
+    pytest.param(GIVEN, "roast_roots", ("roasting", 206, 235), id="roasting-once-the-stool-is-given"),
+    pytest.param(LIT, "read_by_fire", ("reading", 206, 235), id="reading"),
+    pytest.param(STOOL, "read_by_fire", ("reading_seated", 358, 259), id="reading-on-the-stool"),
+    pytest.param(LIT, "sit_up", ("sitting", 206, 235), id="sitting-up"),
+    pytest.param(STOOL, "sit_up", ("sitting_up", 358, 259), id="sitting-up-on-the-stool"),
+    pytest.param(LIT, "look_out", ("looking_out", 306, 157), id="looking-out"),
+    pytest.param(LIT, "set_snare", ("snaring", 424, 246), id="snaring"),
+    pytest.param(LOOKED, "build_lean_to", ("building", 78, 256), id="lean-to"),
+    pytest.param(LOOKED, "build_larder", ("building", 158, 210), id="larder"),
+    pytest.param(LOOKED, "build_smoke_rack", ("building", 192, 283), id="smoke-rack"),
+    pytest.param(ROOMED, "build_shelter", ("building", 525, 350), id="shelter"),
+    pytest.param(ROOMED, "build_woodstack", ("building", 400, 162), id="woodstack"),
+    pytest.param(STOOL, "give_stool", ("giving", 398, 265), id="giving-the-stool"),
+]
+
+
+@pytest.mark.parametrize("light", [Light.DAY, Light.DUSK])
+@pytest.mark.parametrize(("state", "card", "there"), AT_WORK)
+def test_while_a_card_runs_the_player_is_at_the_work(state: dict[str, Any], card: str, there: tuple[str, int, int], light: Light,
+                                                     monkeypatch: pytest.MonkeyPatch) -> None:
+    assert [(x, y) for _, x, y in player(state, light, monkeypatch, (card,))] == [there[1:]]
+
+
+@pytest.mark.parametrize(("cards", "there"), [
+    (("gather_wood", "scavenge_opening"), ("picking", 384, 160)), (("scavenge_opening", "woodcutting"), ("carrying", 261, 171)),
+    (("woodcutting", "forage"), ("picking", 384, 160)), (("give_stool", "build_shelter"), ("building", 525, 350)),
+    (("build_lean_to", "give_stool"), ("giving", 398, 265))])
+def test_of_two_cards_in_hand_the_pose_is_of_the_one_whose_spot_they_are_at(cards: tuple[str, ...], there: tuple[str, int, int],
+                                                                            monkeypatch: pytest.MonkeyPatch) -> None:
+    assert [(x, y) for _, x, y in player(STOOL | {"done__make_room": True}, Light.DAY, monkeypatch, cards)] == [there[1:]]
+
+
+OPENED = {(Fact.DONE, "search_coat"): True, (Fact.DONE, "knap_edge"): True, (Fact.SEEN, "t_hungry"): True}
+
+
+@pytest.mark.parametrize("card", ["gather_wood", "forage", "woodcutting"])
+def test_a_card_on_its_mix_turn_takes_the_player_to_it(card: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    made = compiled()
+    hands = (Worker(((PLAYER, Fraction(1)),), ({CardId(card): Fraction(1)},)),)
+    loop = Played(holding(), made, {**FACTS, **OPENED}, Asks(lambda _: hands, backings_now, leaves))
+    hands = now_of(made, begin(made), loop.now()).running[PLAYER]
+    assert card in hands
+    at = {"gather_wood": ("carrying", 261, 171), "forage": ("picking", 384, 160), "woodcutting": ("carrying", 261, 171)}
+    assert [(x, y) for _, x, y in player(LIT, Light.DAY, monkeypatch, hands)] == [at[card][1:]]
 
 
 NOON, NINE = 7 * 3_600, 16 * 3_600
