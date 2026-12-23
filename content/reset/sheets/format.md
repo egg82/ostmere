@@ -20,7 +20,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `play.jsonl` | one card | `id`, `who`, `when`, `stages`, `inputs`, `work_hh`, `skill`, `pays`, `outcomes`, `lands`, `again`, `takes_over`, `heat`, `crosses`, `street`, `hours_out`, `source` |
 | `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets`, `tap`, `struck` |
 | `rates.jsonl` | one lasting effect on a rate, a store or somebody's hours | `id`, `when`, `what`, `amount`, `source` |
-| `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite` |
+| `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite`, `guest` |
 | `crews.jsonl` | one crew, each time it changes | `crew`, `when`, `lead`, `members`, `size`, `hold`, `source` |
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
@@ -354,7 +354,8 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   A `pose` that names several is drawn as the first of them. `none` means nobody is drawn. A row fills in the order of
   `people.jsonl`, whoever is in the scene first, and when a picture's places are gone the rest aren't drawn. With no `day` or `night`, somebody isn't there.
 - `with` stands beside a `spot` of `follows` and says what somebody, or a scene record, goes with: `{"person"}`, `{"piece"}` (a scene record's id) or `{"card"}`, exactly one of them. They are drawn next to it, left and right in turn and each pair further out, and not at all if it isn't in the picture.
-  Somebody who `follows` is wherever that is. A person with no state that says where they are is where their records put them, and counts as in town once one holds.
+  Somebody who `follows` is wherever that is. A person with no state that says where they are is where their records put them, and lives where their night is: at an outpost if that is in its picture, and otherwise in town, even if they work on the flats or the road by day.
+- `"guest": true` on a person's record means that they are only drawn: they aren't one of the town's, so they eat nothing of its food, need no bed and give no hands. Everybody else counts, a child too, who works as half a person.
 - A `spot` of `work` is the `spot` of the card they have hands on, the latest in story order that has one. `idle` beside it is where they are when none has. Where more people work than the spot holds, the rest stand next to it, as somebody who `follows` does.
 - `spot` on a card is where in the town its work is done, and may be a list as a person's may. A card that is done away from the town, or by nobody, has none.
 - `instead` on a spot is a list of `{"when", "spot"}`, first match first: where people go who would be at it, while its `when` holds. The new spot's own `instead` is read too. Things stay where they are.
