@@ -82,8 +82,8 @@ def _jobs(sheets: Sheets, maker: EffectCompiler) -> Iterator[Job]:
     for _, r in sheets.get("offers", []):
         for part in _answers(r):
             at = f"{r['id']}/{part.get('id', 'left')}"
-            for n, (word, amount, _) in enumerate(_costs(part.get("cost"))):
-                yield f"{at}/cost/{n}", lambda at=at, n=n, w=word, a=amount: maker.cost(at, n, w, a)
+            for n, (word, amount, when) in enumerate(_costs(part.get("cost"))):
+                yield f"{at}/cost/{n}", lambda at=at, n=n, w=word, a=amount, c=when: maker.cost(at, n, w, a, c)
             yield from _gifts(at, part, maker)
     for s, r in sheets.get("beats", []):
         yield from _gifts(f"{s}/{r['id']}", r, maker)

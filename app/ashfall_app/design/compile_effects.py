@@ -28,13 +28,14 @@ class EffectCompiler:
         """None for `said`: something else does the work."""
         return self._acts(f"{card}/pays/{n}", record)
 
-    def cost(self, answer: str, n: int, word: str, amount: object) -> Effect:
+    def cost(self, answer: str, n: int, word: str, amount: object, when: str = "always") -> Effect:
         """`answer` is `<question>/<answer>`."""
         row = self.targets.row("cost", word)
         on = On(row["as"])
         unit = row.get("unit")
         return Effect(EffectId(f"{answer}/cost/{n}"), on, word, Do.TAKE, exact(amount), Per.ONCE, None,
-                      self.targets.reach("cost", word).targets, unit=None if unit is None else str(unit))
+                      self.targets.reach("cost", word).targets, when=self._when({"when": when}, ()),
+                      unit=None if unit is None else str(unit))
 
     def gift(self, source: str, n: int, record: Record, takes: bool = False) -> Effect:
         """One entry of `gives` or `takes` whose amount is a number. A part of a store is a records.Move."""

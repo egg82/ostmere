@@ -113,3 +113,12 @@ def test_a_planted_fault_in_the_table_is_found(files: dict[str, str]) -> None:
     lost = table.replace('"iv-4/r_line_lamps_still"', '"iv-4/r_line_lamps_gone"')
     assert lost != table
     assert any("r_line_lamps_gone" in p for p in compile_effects({**files, "targets-2.jsonl": lost}, parse).problems)
+
+
+def test_a_cost_that_depends_keeps_its_condition(files: dict[str, str], effects: dict[EffectId, Effect]) -> None:
+    raw = [json.loads(line) for p, t in files.items() if p.endswith("offers.jsonl") for line in t.splitlines()]
+    want = [(f"{o['id']}/{a['id']}", case["when"]) for o in raw for a in o["answers"] if isinstance(a["cost"], list)
+            for case in a["cost"] for _ in case["cost"]]
+    assert len(want) > 10
+    got = [(i.rsplit("/cost/", 1)[0], e.when.name) for i, e in effects.items() if "/cost/" in i and isinstance(e.when, Atom)]
+    assert set(want) <= set(got) | {(i, "always") for i, _ in want}
