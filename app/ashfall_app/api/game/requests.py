@@ -5,7 +5,7 @@ from typing import Annotated, Literal
 from pydantic import Field
 
 from ...game.actions import OrderList
-from .base import Id, SceneId, Share, Wire
+from .base import Id, SceneId, Share, Wire, Words
 from .days import Part, Rule
 
 MOST_PEOPLE = 64
@@ -42,10 +42,14 @@ class SaveMix(Wire):
 
     kind: Literal["save_mix"]
     mix: Id
+    name: Words | None
+    """What the player called it. Null: it keeps the name it has."""
     parts: Annotated[list[Part], Field(max_length=MOST_ROWS)]
 
 
 class DeleteMix(Wire):
+    """Every rule that runs the mix is removed by the server in the same action."""
+
     kind: Literal["delete_mix"]
     mix: Id
 

@@ -1,0 +1,253 @@
+// The mix page (SC37 to SC43): one person's day, the cards in their mix, and what an edit does, on one phone screen.
+import { el } from "../../ui/dom";
+import type { Wire } from "../../api/reset";
+import { items } from "../shell/amounts";
+import type { Action } from "../shell/actions";
+import type { Screen, ScreenContext, View } from "../shell/screen";
+import { noAnswer, whyNot } from "../shell/refusal";
+import { askSheet, type Asking } from "./ask";
+import { dayBar } from "./bar";
+import { shareDock } from "./dock";
+import { stepped, undone, type Draft, type Drafts } from "./drafts";
+import { Editing, type Shown } from "./editing";
+import { effects } from "./effect";
+import { nameOf } from "./facts";
+import { Forecast } from "./forecast";
+import { tileGrid } from "./grid";
+import { mixHead } from "./head";
+import type { Showing } from "./offered";
+import { idleOf, joined, kept, keyOf, refOf, shareOf, withShare, type Part, type Ref } from "./shares";
+import { mixTools } from "./tools";
+import { conflict } from "./twice";
+
+const HOUR = 3600;
+/** With no more tiles than this the page has room for two wide columns and the stores' times. */
+const FEW = 12;
+
+export class MixPage implements Screen {
+  readonly node = el("main", "mix-page");
+  private readonly title = el("h1", "heard-only");
+  private readonly notice = el("p", "mix-notice");
+  private readonly said = el("p", "refused");
+  private readonly body = el("div", "mix-body");
+  private readonly forecast: Forecast;
+  private readonly head;
+  private readonly bar;
+  private readonly grid;
+  private readonly tools;
+  private readonly effect;
+  private readonly dock;
+  private readonly twice;
+  private now: Editing | null = null;
+  private owner = "";
+  private chosen: Ref | null = null;
+  private saving = false;
+  private asking: Asking | null = null;
+  /** What got no answer, to be asked again. */
+  private retry: (() => void) | null = null;
+  private readonly sheet;
+  /** What each gave to the card added last, shown while the shares are still as that left them. */
+  private gave: { parts: readonly Part[]; by: Map<string, number> } | null = null;
+
+  constructor(private readonly ctx: ScreenContext, private readonly drafts: Drafts, close: () => void) {
+    this.forecast = new Forecast(ctx.actions, () => { this.redraw(); });
+    this.head = mixHead(ctx, {
+      back: close, person: (id) => { this.show(id); }, mix: (id) => { this.now?.picked.set(this.owner, id); this.restart(); },
+      undo: () => { this.edit(undone); }, save: () => { if (this.retry) this.retry(); else void this.save(); },
+    });
+    this.bar = dayBar(ctx);
+    this.grid = tileGrid(ctx, (r) => { this.chosen = r; this.redraw(); }, (r) => { this.join(r); });
+    this.tools = mixTools(ctx, { back: () => { this.look({ kind: "mix" }); }, add: () => { this.look({ kind: "add" }); },
+      saveNew: () => { this.ask({ kind: "name" }); }, drop: () => { this.askDelete(); } });
+    this.sheet = askSheet(ctx, { yes: (name) => { void (this.asking?.kind === "delete" ? this.drop(this.asking.mix) : this.saveAs(name)); }, no: () => { this.ask(null); } });
+    this.effect = effects(ctx, (store) => {
+      const on = this.now?.showing;
+      this.look(on?.kind === "store" && on.store === store ? { kind: "mix" } : { kind: "store", store });
+    });
+    this.dock = shareDock(ctx, (share, going) => { this.edit((d) => (this.chosen ? stepped(d, withShare(d.now, this.chosen, share), going) : d)); });
+    this.twice = conflict(ctx, {
+      take: () => { if (this.now) this.drafts.drop(this.now.mix.mix); this.restart(); },
+      keep: () => { this.edit((d) => ({ ...d, from: this.now?.mix.parts ?? d.from })); },
+    });
+    this.said.setAttribute("role", "status");
+    this.body.append(this.notice, this.twice.node, this.sheet.node, this.grid.node, this.tools.node);
+    this.node.append(this.title, this.head.node, this.bar.node, this.body, this.effect.node, this.said, this.dock.node);
+  }
+
+  /** Opens on this person's day. */
+  show(owner: string): void {
+    this.owner = owner;
+    if (this.now) { this.now.owner = owner; this.restart(); }
+  }
+
+  draw(view: View): void {
+    const news = this.now?.view.actions !== view.actions;
+    this.now ??= new Editing(view, this.drafts);
+    this.now.view = view;
+    if (!view.days.some((d) => d.owner === this.owner)) this.owner = view.days[0]?.owner ?? "";
+    this.now.owner = this.owner;
+    if (news) this.foresee();
+    this.redraw();
+  }
+
+  private foresee(): void {
+    this.forecast.try(this.now?.trying() ?? []);
+  }
+
+  private edit(how: (d: Draft) => Draft): void {
+    if (!this.now) return;
+    this.drafts.keep(this.now.mix.mix, how(this.now.draft));
+    this.quiet();
+    this.foresee();
+    this.redraw();
+  }
+
+  private join(r: Ref): void {
+    if (!this.now) return;
+    const before = this.now.draft.now, parts = joined(before, r);
+    this.gave = { parts, by: new Map(parts.map((p) => [keyOf(refOf(p)), Math.max(0, shareOf(before, refOf(p)) - p.share)])) };
+    this.now.showing = { kind: "mix" };   // first: the edit's redraw keeps the chosen tile only if it is among those shown
+    this.chosen = r;
+    this.edit((d) => stepped(d, parts, false));
+    this.grid.focus();
+  }
+
+  private restart(): void {
+    this.chosen = null;
+    this.quiet();
+    if (this.now) this.now.showing = { kind: "mix" };
+    this.foresee();
+    this.redraw();
+  }
+
+  private look(next: Showing): void {
+    if (!this.now) return;
+    this.now.showing = next;
+    this.redraw();
+    this.body.scrollTop = 0;
+    this.grid.focus();
+  }
+
+  /** Forgets what was asked and what came of it. */
+  private quiet(): void {
+    this.said.textContent = "";
+    this.asking = null;
+    this.retry = null;
+  }
+
+  private ask(asking: Asking | null): void {
+    this.quiet();
+    this.asking = asking;
+    this.redraw();
+    if (!asking) this.grid.focus();
+  }
+
+  private askDelete(): void {
+    if (!this.now) return;
+    const { people, mixes, ruled } = this.now.users;
+    this.ask({ kind: "delete", mix: this.now.mix.mix, ruled, users: [...people, ...mixes] });
+  }
+
+  private async save(): Promise<void> {
+    if (!this.now) return;
+    const from = this.now.mix.mix, { owner } = this;
+    await this.send(this.now.trying(), from, () => { this.now?.picked.delete(owner); }, () => this.save());
+  }
+
+  private async saveAs(name: string): Promise<void> {
+    if (!this.now) return;
+    const from = this.now.mix.mix, { owner } = this;
+    await this.send(this.now.tryingAsNew(name), from, () => { this.now?.picked.delete(owner); this.asking = null; }, () => this.saveAs(name));
+  }
+
+  private async drop(mix: string): Promise<void> {
+    await this.send([{ kind: "delete_mix", mix }], mix, () => { this.now?.picked.forEach((id, o) => { if (id === mix) this.now?.picked.delete(o); }); this.asking = null; }, () => this.drop(mix));
+  }
+
+  /** One request after another, and `done` once all are in; `from` is the mix whose draft that settles. */
+  private async send(doing: Action[], from: string, done: () => void, again: () => Promise<void>): Promise<void> {
+    if (this.saving) return;
+    this.saving = true;
+    this.retry = null;
+    this.said.textContent = "";
+    this.redraw();
+    try {
+      for (const action of doing) {
+        const got = await this.ctx.actions.act(action);
+        if (got) {
+          if (got.why === "stale" && !got.view) await this.ctx.actions.open();   // refused against this very count: what is on screen is old
+          this.said.textContent = whyNot(this.ctx, got);
+          return;
+        }
+        if (action.kind === "save_mix" || action.kind === "delete_mix") this.drafts.drop(from);
+      }
+      done();
+    } catch {
+      this.retry = () => { void again(); };
+    } finally {
+      this.saving = false;
+      this.foresee();
+      this.redraw();
+      if (!this.said.hidden) this.said.scrollIntoView?.({ block: "center" });   // large text: the page scrolls, and the line is below
+    }
+  }
+
+  private redraw(): void {
+    const { now, ctx } = this;
+    if (!now) return;
+    const { view, mix, day, draft } = now;
+    const { after } = this.forecast;
+    const tiles = now.tiles(after);
+    if (!tiles.some((t) => this.chosen && keyOf(t.ref) === keyOf(this.chosen))) this.chosen = tiles[0]?.ref ?? null;
+    const on = this.chosen, key = on && keyOf(on);
+    const mine = day.owner === view.days[0]?.owner;
+    const elsewhere = this.drafts.elsewhere(mix.mix, mix.parts);
+    this.title.textContent = mine ? ctx.word("your_day") : ctx.word("day_of", { person: day.name });
+    this.head.draw({
+      people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, mixes: this.mixes(now), mix: mix.mix, saving: this.saving,
+      undo: draft.steps.length > 0, save: this.retry !== null || now.trying().length > 0 && kept(draft.now).length > 0 && !elsewhere,
+    });
+    this.bar.draw({ view, bar: mine ? after?.bar ?? view.bar : null, parts: draft.now, chosen: key });
+    this.notice.textContent = now.stopped && mix.retired ? ctx.word("retired_mix", { card: mix.retired.name }) : "";
+    this.notice.hidden = !now.stopped;
+    this.node.classList.toggle("cannot-run", now.stopped);
+    this.node.classList.toggle("roomy", tiles.length <= FEW);
+    this.twice.draw(elsewhere ? { saved: mix.parts, mine: draft.now } : null);
+    const label = this.label(now, tiles.length > 0);
+    const full = tiles.map((t) => this.wasted(t));
+    const gave = this.gave?.parts === draft.now ? this.gave.by : null;
+    this.grid.draw(tiles.map((t, i) => ({ ...t, full: full[i] ?? null, gave: gave?.get(keyOf(t.ref)) ?? 0 })), key, label);
+    this.tools.draw(now, label);
+    const limit = now.showing.kind === "store" ? now.showing.store : null;
+    this.effect.draw({ view, after, waiting: this.forecast.waiting, full: full.filter((f) => f !== null), limit });
+    if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);
+    const asked = this.asking, unanswered = this.retry !== null;
+    this.sheet.draw(asked, mix.name, unanswered, asked ? this.said.textContent : "");
+    this.grid.node.hidden = this.tools.node.hidden = asked !== null;
+    if (unanswered && !asked) noAnswer(ctx, this.said, this.head.save);
+    this.said.hidden = asked !== null || this.said.textContent === "";
+    this.dock.draw(on && !asked ? { name: nameOf(view, mix, on), share: shareOf(draft.now, on), idle: idleOf(draft.now) } : null);
+  }
+
+  private wasted({ waste }: Shown): string | null {
+    if (!waste) return null;
+    return `${this.ctx.word("store_full", { item: waste.name })}, ${this.ctx.word("wasted", { n: items(waste.wasted * HOUR), item: waste.name })}`;
+  }
+
+  /** What the tiles are. */
+  private label({ view, showing, mix }: Editing, some: boolean): string {
+    if (showing.kind === "mix") return mix.name;
+    if (showing.kind === "add") return this.ctx.word("add");
+    const store = view.stores.find((s) => s.store === showing.store)?.name ?? "";
+    return this.ctx.word(some ? "makes" : "makes_none", { store });
+  }
+
+  /** Each mix by its name, and what sets it apart: that it can't run, isn't saved, or runs now by a rule. */
+  private mixes({ view, day }: Editing): { id: string; text: string }[] {
+    const { ctx } = this;
+    const says = (m: Wire["Mix"]): string[] => [
+      m.name, ...(m.retired ? [ctx.word("retired")] : []), ...(this.drafts.has(m.mix) ? [ctx.word("draft")] : []),
+      ...(m.mix === day.running && day.running !== day.active ? [ctx.word("now")] : [])];
+    return view.mixes.map((m) => ({ id: m.mix, text: says(m).join(" \u00b7 ") }));
+  }
+}

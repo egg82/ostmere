@@ -317,7 +317,10 @@ export interface components {
             /** @description Null until the game shows it. */
             hands: components["schemas"]["Hands"] | null;
         };
-        /** DeleteMix */
+        /**
+         * DeleteMix
+         * @description Every rule that runs the mix is removed by the server in the same action.
+         */
         DeleteMix: {
             /**
              * @description discriminator enum property added by openapi-typescript
@@ -785,6 +788,11 @@ export interface components {
             /** Landings */
             landings: components["schemas"]["Landing"][];
             bar: components["schemas"]["DayBar"];
+            /**
+             * Rows Full
+             * @description What would be wasted, for every row that wastes anything. A row that isn't here wastes nothing.
+             */
+            rows_full: components["schemas"]["RowFull"][];
         };
         PreviewReply: components["schemas"]["Preview"] | components["schemas"]["Refused"] | components["schemas"]["CatchingUp"];
         /**
@@ -881,6 +889,15 @@ export interface components {
             guards: components["schemas"]["Guard"][];
         };
         /**
+         * RowFull
+         * @description The cards of one row whose store would be full.
+         */
+        RowFull: {
+            owner: components["schemas"]["Id"];
+            /** Full */
+            full: components["schemas"]["Waste"][];
+        };
+        /**
          * Rule
          * @description While `when` holds and no `unless` does, `mix` runs. The first rule that is on wins.
          */
@@ -911,6 +928,8 @@ export interface components {
              */
             kind: "save_mix";
             mix: components["schemas"]["Id"];
+            /** @description What the player called it. Null: it keeps the name it has. */
+            name: components["schemas"]["Words"] | null;
             /** Parts */
             parts: components["schemas"]["Part"][];
         };
