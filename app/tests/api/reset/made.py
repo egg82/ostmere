@@ -108,7 +108,7 @@ def questions(have: float = 40, soon: bool = False) -> r.Shown:
     asked = [
         ("q1", [answer(1, "Red", "Two coats.", cost=[price(0, 4, have)],
                        blocked=k.Block(reason=None, short=[amount(0, 4 - have)], unmet=[], waits_for=[]) if have < 4 else None), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
-                answer(3, "Ask at the quay", "They have a man for it.", blocked=greyed, cost_work=6 * 3600, work_name="hours of work")], None, False),
+                answer(3, "Ask at the quay", "They have a man for it.", blocked=greyed, cost_work=6 * 3600, work_name="hours of work", work_one="hour of work")], None, False),
         ("q2", [answer(i, f"Plan {i}", "x", sections=[k.Section(heading=h, text=t) for h, t in rows]) for i in (4, 5, 6)],
          "The mill can't open until this is settled.", False),
         ("q3", [answer(7, "Yes", "She can have the biscuits.", stands=True), answer(8, "No", "They're for the painters.")], None, True)]
@@ -155,7 +155,7 @@ def party(known: bool = True) -> k.Party:
 
     rows = people(10)
     return k.Party(
-        card="c20", going=[ORLA, PIM], odds=odds(62), blocked=None, cannot_go=[], trip=2 * DAY, cold=[PIM.id], coats=[ORLA.id],
+        card="c20", going=[ORLA, PIM], unnamed=0, odds=odds(62), blocked=None, cannot_go=[], trip=2 * DAY, cold=[PIM.id], coats=[ORLA.id],
         others=[k.Candidate(person=t.person, name=t.name, kept=t.kept, odds=None if t.kept else odds(64 + i))
                 for i, t in enumerate(rows) if t.person not in (ORLA.id, PIM.id)], food_units=12 * Q, fuel=[amount(6, 3)], hurts=[])
 

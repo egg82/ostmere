@@ -178,6 +178,8 @@ export interface components {
             cost_work: components["schemas"]["HandSeconds"];
             /** @description What to call those hours, after their number. Null: it costs none. */
             work_name: components["schemas"]["Words"] | null;
+            /** @description `work_name` after a number that reads 1. Null as `work_name` is, or with no word of its own. */
+            work_one: components["schemas"]["Words"] | null;
             /** @description Null: it can be picked. */
             blocked: components["schemas"]["Block"] | null;
             /**
@@ -1075,6 +1077,11 @@ export interface components {
             card: components["schemas"]["Id"];
             /** Going */
             going: components["schemas"]["Thing"][];
+            /**
+             * Unnamed
+             * @description How many leave beside `going`. They are counted and not named.
+             */
+            unnamed: number;
             odds: components["schemas"]["Odds"] | null;
             /** Others */
             others: components["schemas"]["Candidate"][];

@@ -47,7 +47,7 @@ def _answer(n: Names, a: AnswerView) -> work.Answer:
     return work.Answer(
         answer=a.answer, button=a.lines[0], sections=[work.Section(heading=h, text=t) for h, t in a.sections],
         cost=_price(n, a.cost), cost_work=a.hours,
-        work_name=n(Named.STORE, WORK) if a.hours else None, blocked=block(n, a.refusal), stands=a.stands,
+        work_name=n(Named.STORE, WORK) if a.hours else None, work_one=n.maybe(Named.ONE_OF, WORK) if a.hours else None, blocked=block(n, a.refusal), stands=a.stands,
     )
 
 
@@ -68,7 +68,7 @@ def _odds(n: Names, odds: Odds | None) -> work.Odds | None:
 
 def party(n: Names, card_id: str, p: Party) -> work.Party:
     return work.Party(
-        card=card_id, going=n.things(Named.PERSON, p.people), odds=_odds(n, p.odds),
+        card=card_id, going=n.things(Named.PERSON, p.people), unnamed=p.unnamed, odds=_odds(n, p.odds),
         others=[work.Candidate(person=who, name=n(Named.PERSON, who), kept=_kept(n, x) if isinstance(x, Refusal) else None,
                                odds=None if isinstance(x, Refusal) else _odds(n, x)) for who, x in p.others],
         blocked=block(n, p.refusal),
