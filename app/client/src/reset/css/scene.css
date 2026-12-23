@@ -37,7 +37,7 @@
 /* a person: their face, their name, and the line set in under them */
 .person > .words { padding-left: 2.75rem; }
 .face { position: relative; flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; overflow: hidden; border-radius: 2px; font-weight: 500; color: var(--bg); background: var(--hue); }
-.face > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.face > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; background: var(--hue); }   /* the drawing has no ground of its own, and hides the letter */
 /* the telling: no face and no name, in the slant that today's strip has */
 .telling > .words { font-style: italic; }
 /* the journal: its page and its hand (css/sheets.css, .journal-note) */

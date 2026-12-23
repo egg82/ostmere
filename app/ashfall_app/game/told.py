@@ -59,6 +59,7 @@ class Spoken:
     name: str | None
     """What the speaker is called as this line is said, so a name given in a scene changes at its line (SC11)."""
     face: str | None
+    """The piece whose face the speaker has as this line is said: the one a picture draws them as (SC10). None for the other voices."""
     struck: bool
     tap: TapOn | None
     links: tuple[Link, ...]

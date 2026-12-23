@@ -11,6 +11,7 @@ from ...story.lines import called as story_called
 from ...story.reading import Working
 from ...story.state import Said
 from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TapOn, Voice
+from ..town.figures import face_of
 from .before import kept_back
 from .desk import Desk
 
@@ -33,7 +34,8 @@ def spoken(d: Desk, said: Said, facts: Facts) -> Spoken:
     spot = next((s for s in d.catalogue.screens if s.kind == "spots" and s.id == tap.spot), None) if tap is not None and tap.spot else None
     at = spot.fields.get("at") if spot is not None else None
     on = TapOn(tap.name, *point(at)) if tap is not None and tap.name and at is not None else None
-    return Spoken(said.line, said.text, voice, person, called(d, who, facts) if person else None, None,
+    return Spoken(said.line, said.text, voice, person, called(d, who, facts) if person else None,
+                  face_of(person, d.words.looks.get(person, ()), d.words.drawn, facts) if person else None,
                   line is not None and line.struck, on, ())
 
 

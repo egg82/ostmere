@@ -9,7 +9,7 @@ from ...design.catalogue import Catalogue
 from ...design.conditions import Condition, Facts
 from ...design.facts import KeptFacts
 from ...design.ids import OPENING
-from ...design.records import Line, Slot
+from ...design.records import Line, Screen, Slot
 from ...design.effects import Effect
 from ...design.saying.sums import Numbers
 from ...design.scenes.moves import Held
@@ -44,6 +44,11 @@ class Words:
                 self.causes.setdefault(s.id.partition(":")[2], []).append((s.when, str(s.fields["text"])))
         self.page = own_words(catalogue)
         self.people = catalogue.named
+        self.looks: dict[str, list[Screen]] = {}
+        for s in catalogue.screens:
+            if s.kind == "people":
+                self.looks.setdefault(s.id, []).append(s)
+        self.drawn = frozenset(s.id for s in catalogue.screens if s.kind == "poses")
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")
         self.season_card = tuple(s for s in catalogue.screens if (s.kind, s.id) == ("screen", "season_card"))
 
