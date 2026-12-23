@@ -43,7 +43,7 @@ def test_a_source_with_no_name_is_found_from_the_sheets_own_check() -> None:
     assert f"{SHEETS[0].id}: rate r_hearth: {UNNAMED}" in fields.problems(broken("r_hearth", {"shown_as": None}), ROOT)
 
 
-@pytest.mark.parametrize("change", [{"on": "yield"}, {"per": "once"}, {"of": "hand_hours"}, {"unit": "measures"}])
+@pytest.mark.parametrize("change", [{"on": "yield"}, {"per": "once"}, {"of": "hand_hours"}, {"unit": "measures"}, {"op": "times"}])
 def test_a_name_on_what_changes_no_stores_rate_is_found(change: Record) -> None:
     acts: Record = next(r for r in SHEETS[0]["rates"] if r["id"] == "r_hearth")["acts"]
     assert sources.problems(broken("r_hearth", {"acts": acts | change}), UI) == [f"{SHEETS[0].id}: rate r_hearth: {NO_PART}"]

@@ -18,9 +18,9 @@ def problems(sheets: list[Sheet], ui: list[Record]) -> list[str]:
 
 
 def runs(rate: Record, stores: set[str]) -> bool:
-    """Whether it is part of a store's running rate. Hours and carts are no store, and `measures` are what a working gives."""
+    """Whether it is a row of a store's running rate. Hours and carts are no store, `measures` are what a working gives, and a rate that multiplies changes the rows it acts on."""
     acts: Record = rate.get("acts") or Record()
-    return acts.get("on") in ("store", "need") and acts.get("per") in RUNS and acts.get("of") in stores and acts.get("unit") != "measures"
+    return acts.get("on") in ("store", "need") and acts.get("per") in RUNS and acts.get("of") in stores and acts.get("unit") != "measures" and acts.get("op") not in ("times", "divide")
 
 
 def _wrong(rate: Record, stores: set[str], named: dict[str, set[str]]) -> Iterator[str]:

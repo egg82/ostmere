@@ -359,7 +359,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   Several rates on one figure act in this order: `set` first, then `add` and `take` in whole units, then `times` and `divide`, and last the shares (`take` with `unit` `fraction`), each off what the one before it left. A `times` that is `per: used` changes what is made and not what it takes.
   An `amount` of `game` comes from the thing `from` names, in words for the builder.
 - `shown_as` on a rate is the name of its row where a store's rate is opened up: exactly one of `{"card"}` (its label), `{"person"}` (their name) and `{"word"}`, an id of the kind `cause` in `ui-words.jsonl`. Rates of one store with the same `shown_as` are one row, with their sum.
-  It is on every rate `on` a `store`, or a `need` of one, that is `per` `hour`, `day`, `night` or `week`, and on no other. An item that `comes_by` a `claim` is no store, and a need counted in `measures` is met by a working and not from a store.
+  It is on every rate `on` a `store`, or a `need` of one, that is `per` `hour`, `day`, `night` or `week`, and on no other. An item that `comes_by` a `claim` is no store, a need counted in `measures` is met by a working and not from a store, and a `times` or `divide` has no row but changes the ones it acts on.
   A `cause` has to be true of every rate that uses it.
 - `takes_over` on a rate names the older rates it replaces while its `when` holds. On a scene record it names the older scene records that aren't drawn while its `when` holds.
 - `top` on a rate that lifts a skill's top says which: `old`, `second` or `story`.
