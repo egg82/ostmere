@@ -1,11 +1,12 @@
 """A visit with the real economy behind it (EN13, EN21, SC7): what a scene gives and takes, and what it then finds counted."""
 from collections import Counter
+from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Atom, Fact, Facts, Op
-from ashfall_app.design.ids import PersonId
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Facts, Op, Value
+from ashfall_app.design.ids import PersonId, StateId
 from ashfall_app.design.records import Move, StateDef, StateKind
 from ashfall_app.design.scenes.moves import come_to
 from ashfall_app.economy import changes
@@ -21,7 +22,7 @@ from ashfall_app.game.save import Save
 from ashfall_app.game.visits import LookedIn, facts_of, visit
 from tests.economy import small as town
 from tests.economy.towns import holding
-from tests.story.small import beat, catalogue, flag, names, new, sets, state
+from tests.story.small import beat, catalogue, flag, names, new, sets, state, with_states
 
 STONE, WALL = StoreId("stone"), CardId("wall")
 ANN, BOB, CAT = PersonId("ann"), PersonId("bob"), PersonId("cat")
@@ -105,6 +106,33 @@ def test_what_cards_and_parties_answer_comes_from_the_economy() -> None:
     assert of("shed") == [2, True, {"ann", "bob"}, 2]
     assert of("hunt") == [0, False, frozenset(), 0]
     assert [known.busy(p) for p in (ANN, CAT, PersonId("player"))] == ["walk", "walk", None]
+
+
+def test_what_is_counted_is_kept_only_for_the_very_save_it_was_read_from() -> None:
+    """Each change alone, and read again: the economy, the story, the calendar, the catalogue, and what answers for the economy."""
+    days = Case[Value](Atom(Fact.STATE, "away", Op.AT_LEAST, 3), "yes")
+    book = catalogue(states=(counted("ash_some"), counted("asked_yes", StateKind.COUNT), state("q", StateKind.CHOICE),
+                             replace(state("r", StateKind.CHOICE), rule=(days,))))
+    book = replace(book, questions={OfferId(q): town.question(q) for q in ("q", "r")})
+    save, seam, measured = new(book), Seam(), list[Economy]()
+
+    class Watched(FromEconomy):
+        def measured(self, facts: Facts) -> Mapping[StateId, Value]:
+            measured.append(self.economy)
+            return super().measured(facts)
+
+    def read(save: Save, book: Catalogue, seam: Seam) -> tuple[object, object]:
+        facts = facts_of(save, book, seam)
+        return facts.value((Fact.STATE, "ash_some")), facts.value((Fact.STATE, "asked_yes"))
+    changed = ((replace(save, economy=holding(pale_ash=1)), book, seam, (True, 0)),
+               (with_states(save, q="yes"), book, seam, (False, 1)),
+               (replace(save, calendar=replace(save.calendar, away=3)), book, seam, (False, 1)),
+               (with_states(save, q="yes"), replace(book, questions={}), seam, (False, 0)),
+               (save, book, Seam(lambda _, made: FromEconomy(holding(pale_ash=1), made)), (True, 0)))
+    for its_save, its_book, its_seam, answer in changed:
+        assert (read(save, book, seam), read(its_save, its_book, its_seam), read(save, book, seam)) == ((False, 0), answer, (False, 0))
+    watched = Seam(Watched)
+    assert (read(save, book, watched), read(replace(save, actions=9), book, watched), len(measured)) == ((False, 0), (False, 0), 1)
 
 
 def test_a_real_save_counts_every_state_that_has_a_row(made: Catalogue) -> None:

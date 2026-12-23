@@ -1,18 +1,21 @@
 """Looking in: the calendar, then the story a step at a time, the economy applying what each step asks before the next. Time has
 already been brought up to `now`."""
+from collections.abc import Callable
 from dataclasses import dataclass, replace
+from functools import lru_cache
 
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts
 from ..economy import arcana
+from ..economy.state import Economy
 from ..economy.steps import CardsShown, Change, RaidsTold, Reopen
 from ..story import steps
 from ..story.reading import Working
 from ..story.scenes import Ask
-from ..story.state import Progress, Result, Said, Scene
+from ..story.state import Progress, Result, Said, Scene, Story
 from ..story.steps import Arrival, Told
-from .calendar import LONG_AWAY, Asks, look_in, since
-from .known import Rest, Seam
+from .calendar import LONG_AWAY, Asks, Calendar, look_in, since
+from .known import Known, Rest, Seam
 from .save import Save
 
 
@@ -79,11 +82,38 @@ def facts_of(save: Save, catalogue: Catalogue, seam: Seam) -> Facts:
     return Working(save.story, catalogue, _rest(save, catalogue, seam), since(save.calendar)).facts
 
 
+@dataclass(frozen=True, eq=False)
+class _Measured:
+    """All that a measure is made from, by which very objects they are. Each is held, so that no new one can take an old one's
+    place, and none is ever changed where it stands: whatever differs in a save is a new object."""
+
+    economy: Economy
+    story: Story
+    calendar: Calendar
+    catalogue: Catalogue
+    known: Callable[[Economy, Catalogue], Known]
+
+    def _ids(self) -> tuple[int, ...]:
+        return id(self.economy), id(self.story), id(self.calendar), id(self.catalogue), id(self.known)
+
+    def __hash__(self) -> int:
+        return hash(self._ids())
+
+    def __eq__(self, other: object) -> bool:
+        return isinstance(other, _Measured) and self._ids() == other._ids()
+
+
 def _rest(save: Save, catalogue: Catalogue, seam: Seam) -> Rest:
-    """What is counted is worked out from facts without any counts: the rules that read one are the economy's to answer meanwhile."""
-    known = seam.known(save.economy, catalogue)
-    bare = Working(save.story, catalogue, Rest(save.calendar, known), since(save.calendar)).facts
-    return Rest(save.calendar, known, known.measured(bare))
+    return _rest_of(_Measured(save.economy, save.story, save.calendar, catalogue, seam.known))
+
+
+@lru_cache(maxsize=1)
+def _rest_of(made: _Measured) -> Rest:
+    """What is counted is worked out from facts without any counts: the rules that read one are the economy's to answer meanwhile.
+    Measuring reads the whole town, and a step ends on the save that the next begins with."""
+    known, now = made.known(made.economy, made.catalogue), since(made.calendar)
+    bare = Working(made.story, made.catalogue, Rest(made.calendar, known), now).facts
+    return Rest(made.calendar, known, known.measured(bare))
 
 
 def _change(ask: Ask) -> Change:

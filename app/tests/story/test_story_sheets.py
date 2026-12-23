@@ -173,9 +173,10 @@ def test_en22_every_result_comes_after_the_scenes_of_its_cards_last_stage(made: 
 
 
 def test_en26_no_opener_comes_twice_running_in_any_stretch(made: Catalogue) -> None:
-    """With only last time's holding there is none (ruling 310). Most stretches have another."""
+    """With only last time's holding there is none (ruling 310). Most stretches have another. No question is asked: it has no
+    part in this."""
     free = tuple(replace(x, hush=ALWAYS) for x in made.lines[Slot.RETURN])
-    book, turns = replace(made, lines={**made.lines, Slot.RETURN: free}), 0
+    book, turns = replace(made, lines={**made.lines, Slot.RETURN: free}, questions={}), 0
     for stretch in made.stretches:
         save, openers = at(made, stretch.order), list[LineKey | None]()
         for _ in range(3):

@@ -1,5 +1,5 @@
 """What the economy looks up again and again in a catalogue, worked out once."""
-from collections.abc import Iterable, Mapping
+from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import cached_property, lru_cache
@@ -128,7 +128,3 @@ def _plan(key: _ById) -> Plan:
 
 def plan_of(catalogue: Catalogue) -> Plan:
     return _plan(_ById(catalogue))
-
-
-def largest(amounts: Iterable[Fraction]) -> Fraction:
-    return max(amounts, default=Fraction(0))

@@ -2,6 +2,7 @@
 parsed once, by the compile step, and the running game never sees it."""
 from dataclasses import dataclass
 from enum import Enum
+from functools import cached_property
 from typing import Protocol
 
 from ..engine.core.ids import CardId
@@ -51,10 +52,18 @@ class Atom:
     against: str | int | None = None
     """An int for the four orderings, a str for IS and IS_NOT, None for TRUE."""
 
+    @cached_property
+    def reads(self) -> frozenset[Name]:
+        return frozenset({(self.fact, self.name)})
+
 
 @dataclass(frozen=True)
 class Not:
     part: "Condition"
+
+    @cached_property
+    def reads(self) -> frozenset[Name]:
+        return self.part.reads
 
 
 @dataclass(frozen=True)
@@ -62,6 +71,11 @@ class Join:
     every: bool
     """True joins with `&`, False with `|`."""
     parts: tuple["Condition", ...]
+
+    @cached_property
+    def reads(self) -> frozenset[Name]:
+        """Every name in it. Kept, since each reading of a save asks again and a condition never changes."""
+        return frozenset[Name]().union(*(part.reads for part in self.parts))
 
 
 type Condition = Atom | Not | Join

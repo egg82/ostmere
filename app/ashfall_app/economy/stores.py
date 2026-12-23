@@ -3,6 +3,7 @@ them live off what comes in (EN56)."""
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from fractions import Fraction
+from functools import cached_property
 
 from ..design.cards import Card
 from ..design.conditions import Atom, Condition, Fact, Facts, Not, Op
@@ -12,7 +13,7 @@ from ..design.ids import PLAYER, ConsumerId, EffectId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
-from .plan import HOURS, Plan, largest, signed
+from .plan import HOURS, Plan, signed
 from .shares import NONE, WHOLE, Held, Source, Use
 from .state import CardState, Economy
 
@@ -55,6 +56,11 @@ class Town:
     facts: Facts
     hands: Callable[["Town"], Mapping[CardId, Fraction]]
     backings: Callable[["Town"], tuple[Backing, ...]]
+
+    @cached_property
+    def asked(self) -> Mapping[StoreId, Fraction]:
+        """Every store's cap reads it, and it takes a look at every card."""
+        return _asked(self)
 
 
 def hands_now(town: Town) -> Mapping[CardId, Fraction]:
@@ -161,16 +167,25 @@ def cap(town: Town, store: StoreId) -> int:
     held = max(of[Do.SET], default=OPENS_WITH) + sum(of[Do.ADD], NONE) - sum(of[Do.TAKE], NONE)
     for by in of[Do.TIMES]:
         held *= by
-    return int(max(held, largest(asked(town, store))) * QUANTITY_SCALE)
+    return int(max(held, town.asked.get(store, NONE)) * QUANTITY_SCALE)
 
 
-def asked(town: Town, store: StoreId) -> list[Fraction]:
-    """What one stage of each open build, and one answer to each open question, takes of a store."""
-    stages = [first(card.inputs, town.facts.holds) or {} for card in open_builds(town)]
-    answers = [answer for q in town.plan.catalogue.questions.values() if town.facts.value((Fact.OPEN, q.id)) for answer in q.answers]
-    costs = [sum((e.amount for e in first(a.cost, town.facts.holds) or () if isinstance(e.amount, Fraction)
-                  and StoreTarget(store) in e.reaches), NONE) for a in answers]
-    return [stage.get(store, NONE) for stage in stages] + costs
+def _asked(town: Town) -> Mapping[StoreId, Fraction]:
+    """The largest that one stage of an open build, or one answer to an open question, takes of each store."""
+    single = [first(card.inputs, town.facts.holds) or {} for card in open_builds(town)]
+    for question in town.plan.catalogue.questions.values():
+        for answer in question.answers if town.facts.value((Fact.OPEN, question.id)) else ():
+            cost: dict[StoreId, Fraction] = {}
+            for effect in first(answer.cost, town.facts.holds) or ():
+                for target in effect.reaches:
+                    if isinstance(target, StoreTarget) and isinstance(effect.amount, Fraction):
+                        cost[target.store] = cost.get(target.store, NONE) + effect.amount
+            single.append(cost)
+    out: dict[StoreId, Fraction] = {}
+    for price_of in single:
+        for store, n in price_of.items():
+            out[store] = max(out.get(store, NONE), n)
+    return out
 
 
 def open_builds(town: Town) -> list[Card]:
