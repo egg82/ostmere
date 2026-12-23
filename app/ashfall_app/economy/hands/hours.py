@@ -2,8 +2,8 @@
 from collections.abc import Iterable, Mapping
 from fractions import Fraction
 
-from ...design.effects import CrewTarget, Do, Effect, Flow, Measured, On, PersonTarget, Per, StateTarget, StoreTarget
-from ...design.ids import EffectId
+from ...design.effects import CardTarget, CrewTarget, Do, Effect, Flow, Measured, On, PersonTarget, Per, StateTarget, StoreTarget
+from ...design.ids import PLAYER, EffectId
 from ...engine.core.ids import StoreId
 
 HAND_HOURS = StoreId("hand_hours")
@@ -21,7 +21,7 @@ def _on_somebody(effect: Effect) -> bool:
     return all(t is Flow.TOWN or isinstance(t, PersonTarget | CrewTarget | StateTarget) for t in effect.reaches)
 
 
-def _is_less(effect: Effect) -> bool:
+def is_less(effect: Effect) -> bool:
     return isinstance(effect.amount, Fraction) and (effect.op is Do.TAKE and effect.amount >= 0 or effect.op is Do.ADD and effect.amount < 0)
 
 
@@ -35,7 +35,7 @@ def held_daily(effect: Effect) -> bool:
     if effect.per is not Per.DAY or not _known(effect):
         return False
     if effect.on is On.SHARE:
-        return _is_less(effect) and _on_somebody(effect)
+        return is_less(effect) and _on_somebody(effect)
     return effect.on is On.NEED and effect.op in (Do.SET, Do.ADD, Do.TAKE) and _on_the_town(effect)
 
 
@@ -44,8 +44,14 @@ def owed_once(effect: Effect) -> bool:
     return effect.on is On.NEED and effect.per is Per.ONCE and effect.unit is None and effect.reaches == (StoreTarget(HAND_HOURS),)
 
 
+def first_share(effect: Effect) -> bool:
+    """What a card has of the player's day to start with, which they can move after."""
+    return effect.on is On.SHARE and effect.op is Do.SET and effect.per is Per.ONCE and effect.unit == "percent" \
+        and effect.reaches == (PersonTarget(PLAYER),) and len(effect.within) == 1 and isinstance(effect.within[0], CardTarget)
+
+
 def cost_in_hours(effect: Effect) -> bool:
-    return effect.on in (On.SHARE, On.HOURS) and effect.per is Per.ONCE and _known(effect) and _is_less(effect) and _on_somebody(effect)
+    return effect.on in (On.SHARE, On.HOURS) and effect.per is Per.ONCE and _known(effect) and is_less(effect) and _on_somebody(effect)
 
 
 def hours(effect: Effect) -> Fraction:

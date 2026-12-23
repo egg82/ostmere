@@ -4,6 +4,7 @@ from dataclasses import replace
 from fractions import Fraction
 
 from .hands.claims import owe
+from .hands.mixes import start_with
 from ..design.cards import Card
 from ..design.effects import Effect
 from ..engine.core.units import QUANTITY_SCALE
@@ -27,6 +28,9 @@ def fired(town: Town) -> Economy:
         if effect.id not in town.economy.spent and acts(town, effect):
             economy = owe(town, effect)
             town = replace(town, economy=replace(economy, spent={**economy.spent, effect.id: 1}))
+    for effect in town.plan.first_shares:
+        if effect.id not in town.economy.spent and acts(town, effect):
+            town = replace(town, economy=start_with(town, effect))
     for ident, state in tuple(town.economy.cards.items()):
         if state.owed:
             town = _with(town, town.plan.catalogue.cards[ident], state)

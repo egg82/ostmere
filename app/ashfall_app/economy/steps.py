@@ -115,7 +115,7 @@ def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int
     before = dict(loop.live.counts)
     finished = loop.run(to, watched)
     stopped = finished is not None or loop.turned or bool(loop.sets or loop.afresh)
-    return replace(_step(loop, before, facts, finished, loop.afresh), sets=loop.sets, stopped=stopped)
+    return replace(_step(loop, before, facts, finished, (*loop.afresh, *loop.left)), sets=loop.sets, stopped=stopped)
 
 
 def _step(loop: Loop, before: Mapping[StateId, Value], facts: Facts, finished: Finished | None = None,
