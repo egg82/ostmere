@@ -9,7 +9,7 @@
 .asks { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
 .asker { display: flex; align-items: center; gap: .5rem; font-weight: 500; color: var(--ink-hi); }
 .since { font-size: var(--t-meta); color: var(--ink-dim); }
-.since > b { color: var(--ember-hot); }
+.since > b { margin-right: .3rem; color: var(--ember-hot); }
 
 .answers { display: grid; gap: .6rem; margin-top: 1rem; }
 .answer { position: relative; padding: .3rem .9rem .7rem; border-radius: 2px; background: var(--raise); box-shadow: var(--drop); }
@@ -39,17 +39,17 @@
 .leave { margin: .4rem 0 1rem; color: var(--ink); }
 
 .foot-bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin: auto -1rem 0; padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--rule); }
-.foot-bar > .main-button { flex: 0 1 60%; }
+.foot-bar > .main-button { flex: 0 1 auto; min-width: min(60%, 12rem); overflow-wrap: normal; }
 .chosen { flex: 1 0 100%; margin: 0; }
-.chosen > b { font-weight: 500; color: var(--ink-hi); }
+.chosen > b { margin-right: .5rem; font-weight: 500; color: var(--ink-hi); }
 .picked .find { display: none; }
 
 /* side by side: a phone reads one answer at a time, its button above it */
 .sides, .sides :is(tbody, tr, td, th) { display: block; }
 .sides { margin-top: 1rem; }
 .sides > thead { position: sticky; top: 0; z-index: 1; display: block; background: var(--bg); }
-.sides > thead > tr { display: flex; gap: .25rem; }
-.sides > thead th { flex: 1 1 0; min-width: 0; padding: 0 .4rem; background: var(--raise); border-bottom: 3px solid transparent; }
+.sides > thead > tr { display: flex; flex-wrap: wrap; gap: .25rem; }
+.sides > thead th { flex: 1 1 5.5rem; min-width: min-content; overflow-wrap: normal; padding: 0 .4rem; background: var(--raise); border-bottom: 3px solid transparent; }
 .sides > thead th.on { background: var(--press); border-bottom-color: var(--ink-hi); }
 .sides .corner { display: none; }
 .sides tbody th { margin: .9rem 0 .15rem; text-align: left; font-weight: 500; color: var(--ink-hi); }
@@ -66,6 +66,7 @@
 .row-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: var(--t-story); line-height: 1.3; color: var(--ink-hi); }
 .waiting-list { display: grid; gap: .6rem; padding-bottom: 1rem; }
 .all-waiting { justify-self: start; }
+.all-waiting > b { margin-left: .3rem; }
 .given { margin-bottom: .6rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem .9rem; border-left: 3px solid var(--rule); }
 .given p { margin: 0; color: var(--ink-hi); }
 .given .quiet-button { flex: none; }
@@ -73,7 +74,7 @@
 .changeable > p { margin: .4rem 0; }
 .changes { margin: .5rem 0; padding: 0; list-style: none; }
 .changes > li { padding: .35rem 0; border-top: 1px solid var(--rule); }
-.changes b { font-weight: 500; color: var(--ink-hi); }
+.changes b { margin-right: .5rem; font-weight: 500; color: var(--ink-hi); }
 
 @media (min-width: 60rem) {
   /* the question on the left stays while its answers scroll */
@@ -90,8 +91,9 @@
   .sides > thead { display: table-header-group; }
   .sides tbody { display: table-row-group; }
   .sides > thead > tr, .sides tr { display: table-row; }
-  .sides :is(td, td:not(.on), tbody th, thead th, .corner) { display: table-cell; padding: .6rem .8rem; vertical-align: top; border-bottom: 1px solid var(--rule); }
-  .sides > thead th, .sides > thead th.on { padding-block: 0; background: var(--bg); border-bottom-color: var(--rule); }
+  .sides td:not(.on) { display: table-cell; }
+  .sides :is(td, th) { display: table-cell; padding: .6rem .8rem; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  .sides > thead th, .sides > thead th.on { min-width: 0; padding-block: 0; background: var(--bg); border-bottom-color: var(--rule); }
   .sides :is(.corner, tbody th) { width: 9rem; padding-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
