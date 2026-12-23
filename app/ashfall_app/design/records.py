@@ -141,6 +141,9 @@ class Line:
     silent: bool = False
     tap: Tap | None = None
     struck: bool = False
+    hush: Condition = ALWAYS
+    """That no `hushes` state holds (EN12), for daily talk and a return but for what is waiting. Apart from `when`, which
+    reads nothing of a later stretch."""
 
 
 @dataclass(frozen=True)

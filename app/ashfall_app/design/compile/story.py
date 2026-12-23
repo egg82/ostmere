@@ -84,15 +84,15 @@ class Lines:
 
     def line(self, at: str, r: Json) -> Line:
         slot = Slot(r["in"]) if r["in"] in Slot else None
-        when = self.src.when(r["when"])
+        when, hush = self.src.when(r["when"]), ALWAYS
         if slot is not None:
-            hushed = slot in TALK or slot is Slot.RETURN and r["seq"] != WAITING
-            when = self.src.opened(at, when, *(self.src.quiet.get(at, ()) if slot in TALK else ()),
-                                   *(self.src.silence if hushed else ()))
+            when = self.src.opened(at, when, *(self.src.quiet.get(at, ()) if slot in TALK else ()))
+            if slot in TALK or slot is Slot.RETURN and r["seq"] != WAITING:
+                hush = both(*self.src.silence)
         return Line(LineKey(r["id"]), StretchId(at), slot or r["in"], exact(r["seq"]), r["who"], when, r["text"],
                     {k: self.blank(at, f) for k, f in r.get("fills", {}).items()}, read_sets(r.get("sets", {})),
                     r.get("silent", False), self.tap(r.get("tap")),
-                    r.get("struck", False))
+                    r.get("struck", False), hush)
 
     def tap(self, tap: Any) -> Tap | None:
         return None if not tap else Tap() if tap is True else Tap(tap["name"], tap["spot"])
