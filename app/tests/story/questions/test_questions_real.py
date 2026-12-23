@@ -8,7 +8,7 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Condition, Fact, Join, Not
 from ashfall_app.design.evaluate import reads
-from ashfall_app.design.records import Answer, Move, Question
+from ashfall_app.design.records import Answer, Move, Question, Slot
 from ashfall_app.engine.core.ids import OfferId
 from ashfall_app.story import questions
 from ashfall_app.story.state import Reply
@@ -30,9 +30,10 @@ def free(question: Question) -> Question:
 
 
 def alone(made: Catalogue, question: Question) -> Catalogue:
-    """With no rule that stops, which every step would try."""
+    """With no rule that stops, which every step would try, and no lines but those of records: no stretch is open to say the rest."""
     states = {name: state for name, state in made.states.items() if state.fixed is None}
-    return replace(made, beats={}, questions={question.id: question}, stretches=(), states=states)
+    lines = {where: group for where, group in made.lines.items() if not isinstance(where, Slot)}
+    return replace(made, beats={}, questions={question.id: question}, stretches=(), states=states, lines=lines)
 
 
 def test_en27_open_never_counts_against_one_on_screen(made: Catalogue) -> None:
