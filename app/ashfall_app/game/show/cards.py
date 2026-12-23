@@ -8,6 +8,7 @@ from ...design.ids import PersonId, StateId
 from ...design.saying.sums import NoNumber
 from ...economy.cardlife.parties import why_not
 from ...economy.cards import Wait, asks, goes_now, paces, state_of, waits
+from ...economy.hands.by_share import lent
 from ...economy.limits.floors import spare
 from ...economy.settling.spans import reaches
 from ...economy.stages import goes, under_way
@@ -68,7 +69,7 @@ def _towards(town: Town, state: CardState, store: StoreId) -> int | None:
 
 def _one_tap(town: Town, card: Card, why: tuple[Wait, ...]) -> CardTap | None:
     if not isinstance(card.doer, ByParty) or card.at_share:
-        return CardTap.START if Wait.TAP in why else None
+        return CardTap.START if Wait.TAP in why or lent(state_of(town.economy, card.id), card) else None
     if comes_off(town, card):
         return CardTap.STOP
     return CardTap.START if Wait.PARTY in why and not card.doer.least and not not_built(card) else None
