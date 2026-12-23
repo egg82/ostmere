@@ -20,7 +20,7 @@
 
 .work-card:has(> .card-queue:not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; }
 .work-card:has(> .card-queue:not([hidden])) > .card-top { flex: 1 1 11rem; min-width: 0; }
-.work-card:has(> .card-queue:not([hidden])) > :not(.card-top, .card-queue) { flex: 0 0 100%; min-width: 0; }
+.work-card:has(> .card-queue:not([hidden])) > :not(.card-top, .card-queue) { flex: 0 1 100%; min-width: 0; }
 .card-queue { margin: .25rem 1rem .25rem auto; padding: 0 .8rem; font-size: var(--t-meta); }
 .card-queue[aria-disabled="true"] { color: var(--ink-dim); background: none; box-shadow: none; cursor: default; }
 .work-card > .refused:empty { display: none; }
