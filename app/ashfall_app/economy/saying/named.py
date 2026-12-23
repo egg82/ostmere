@@ -1,0 +1,163 @@
+"""The `game:` names of format.md's sums that the town works out, each by the rule that moves the thing itself."""
+import math
+from collections.abc import Callable, Mapping, Sized
+from fractions import Fraction
+
+from ...design.conditions import Atom, Fact
+from ...design.effects import On, Per
+from ...design.ids import EffectId, StateId
+from ...design.saying.sums import Answer, NoNumber
+from ...design.saying.words import words
+from ...design.scenes.landing import stage_name
+from ...design.scenes.moves import Held, comes_to
+from ...engine.core.ids import CardId, StoreId
+from ...engine.core.units import QUANTITY_SCALE
+from ..limits.inside import LARDER_MEALS, inside
+from ..limits.pools import left_standing
+from ..plan import HOURS
+from ..state import CardState
+from ..stores import DRY_WOOD, EATS, MEALS, acts, amount_in, amounts, cap, mouths, room_by
+from .asked import DAY, HOUR, TownAsked, amount, of
+
+def _fire_burn_night(town: TownAsked) -> Answer:
+    """What the needs for dry wood that hold now come to over a day and its night."""
+    at = town.at.town
+    return sum((-n * (1 if e.per is Per.NIGHT else Fraction(DAY, HOURS[e.per]))
+                for e in (*at.plan.even, *at.plan.nightly) if e.on is On.NEED and acts(at, e)
+                for store, n in amounts(at, e) if store == DRY_WOOD), Fraction(0))
+
+
+def _bed_beds(town: TownAsked) -> Answer:
+    """One stage's share of the beds a begun card pays. Of two pays that both hold, the later is the one kept."""
+    begun = [(card, [e for e, _ in card.pays if of(e, BEDS) and town.facts.holds(e.when)])
+             for card in town.catalogue.cards.values() if card.stages and town.at.town.economy.cards.get(card.id, CardState()).stage]
+    found = [amount(pays[-1]) / card.stages for card, pays in begun if pays and card.stages]
+    if not found:
+        raise NoNumber("no beds dug")
+    return found[-1]
+
+
+def _pages_gone(town: TownAsked) -> Answer:
+    gone = sum(town.facts.holds(Atom(Fact.STATE, flag)) for flag in PAGES)
+    if not gone:
+        raise NoNumber("no page gone")
+    return f"{words(Fraction(gone))} {'page' if gone == 1 else 'pages'}"
+
+
+def _great_workings(town: TownAsked) -> Answer:
+    rows = (s for s in town.catalogue.screens if s.kind == "ui-words" and s.id.startswith(WORK_PAID))
+    found = [str(s.fields["text"]) for s in rows if town.facts.value((Fact.STATE, s.id.removeprefix(WORK_PAID))) in PRICES]
+    if not found:
+        raise NoNumber("no working paid for")
+    return " and to ".join(found)
+
+
+def _off_work(person: str) -> Callable[[TownAsked], Answer]:
+    """Dawns until a hurt no longer keeps them off any work. Its days end at a dawn."""
+    def days(town: TownAsked) -> Answer:
+        economy = town.at.town.economy
+        ends = next((h.work_until for h in economy.hurts if h.person == person), None)
+        if ends is None:
+            raise NoNumber(f"{person} has no hurt")
+        return Fraction(max(0, math.ceil(Fraction(ends - economy.time, DAY * HOUR))))
+    return days
+
+
+def _post_stage(town: TownAsked) -> Answer:
+    """Days since the first stage was done at the site in use."""
+    since = town.catalogue.counted_from["game:days_since_post_stage"]
+    card = since.cards.get(str(town.facts.value((Fact.STATE, since.state))))
+    days = town.facts.value((Fact.DAYS, stage_name(card, since.stage))) if card else None
+    if not isinstance(days, int):
+        raise NoNumber("no stage of a post stands")
+    return Fraction(days)
+
+
+def _pack(town: TownAsked) -> Answer:
+    size = town.facts.value((Fact.STATE, "pack_size"))
+    if not isinstance(size, str):
+        raise NoNumber("no pack has come")
+    return Fraction(size)
+
+
+def _map_sheets(town: TownAsked) -> Answer:
+    """Those of the first night, and one for each line the map's page has."""
+    first_night = amount(town.catalogue.effects[EffectId("ii-6/r_one_sheet")])
+    lines = next((s.fields["lines"] for s in town.catalogue.screens if s.id == "map_sheets"), None)
+    if not isinstance(lines, Sized):
+        raise NoNumber("no page of the map")
+    return first_night + len(lines)
+
+
+def _state_of(town: TownAsked, card: str) -> CardState:
+    return town.at.town.economy.cards.get(CardId(card), CardState())
+
+
+def _deer_left(town: TownAsked) -> Fraction:
+    """One for each stage of the hunt not done."""
+    return Fraction((town.catalogue.cards[CardId(HUNT)].stages or 0) - _state_of(town, HUNT).stage)
+
+
+def _deer_back(town: TownAsked) -> Fraction:
+    """As the next Clear's first scene puts them on the grass."""
+    return _deer_left(town) * amount(town.catalogue.effects[EffectId("i-5/r_herd")])
+
+
+def _pool(town: TownAsked) -> Answer:
+    """What the pool holds, less what each stage of fishing took. It is full again as the smaller fishing starts afresh, and stages
+    of the other from before that can't be told from later ones."""
+    if _state_of(town, FISHING[1]).turns and _state_of(town, FISHING[0]).stage:
+        raise NoNumber("nothing says when the fish were taken")
+    taken = sum((_state_of(town, name).stage * amount(pay) for name in FISHING
+                 for pay, _ in town.catalogue.cards[CardId(name)].pays if of(pay, "fish")), Fraction(0))
+    return max(Fraction(0), amount(town.catalogue.effects[EffectId("ii-1/r_pool_holds")]) - taken)
+
+
+def _trees(town: TownAsked) -> Answer:
+    left = left_standing(town.at.town.plan, town.at.town.economy.tallies, NEAR_TREES)
+    if left is None:
+        raise NoNumber("nothing says how many there were")
+    return Fraction(left)
+
+
+def _saved(town: TownAsked) -> Answer:
+    """What the scene that takes from inside the larder leaves of what is there."""
+    there = inside(town.at.town, LARDER_MEALS)
+    take = next((m for beat in town.catalogue.beats.values() for m in beat.moves if m.takes and m.store == LARDER_MEALS), None)
+    if there is None or take is None:
+        raise NoNumber("nothing says what is inside")
+    return Fraction(there + comes_to(take, Held(there, None)), QUANTITY_SCALE)
+
+
+def _roots_fit(town: TownAsked) -> Answer:
+    """In meals: the roots that the store and its cellar still have room for, and no part of a meal."""
+    now = town.at.town
+    return Fraction(max(0, cap(now, ROOTS) - amount_in(now.economy, ROOTS)) // (ROOTS_A_MEAL * QUANTITY_SCALE))
+
+
+def _strips_fit(town: TownAsked) -> Answer:
+    """The cellar's room for meat, which raw meat and strips share one for one, less both."""
+    now = town.at.town
+    room = room_by(now, now.plan.cellar.get(MEAT, ()), Fraction(0))
+    return max(Fraction(0), room - Fraction(amount_in(now.economy, MEAT) + amount_in(now.economy, STRIPS), QUANTITY_SCALE))
+
+
+ROOTS, MEAT, STRIPS = StoreId("roots"), StoreId("meat"), StoreId("smoked_strips")
+ROOTS_A_MEAL = 2
+"""As cook_pot takes them (format.md, "Rates": the cellar's roots are two to a meal)."""
+NEAR_TREES = StateId("near_trees")
+HUNT, FISHING = "hunt_deer", ("fish_all", "fish_some")
+BEDS, WORK_PAID = "beds", "value:work_paid="
+PAGES, PRICES = ("lost_supper", "lost_mark", "lost_bowl"), ("supper", "mark", "bowl")
+NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
+    "fire_burn_night": _fire_burn_night, "bed_beds": _bed_beds, "pages_gone": _pages_gone, "great_workings": _great_workings,
+    "beds_planted": lambda town: Fraction(amount_in(town.at.town.economy, StoreId(BEDS)), QUANTITY_SCALE),
+    "meals_eaten_day": lambda town: mouths(town.at.town) * EATS * DAY,
+    "meals_made_day": lambda town: town.at.day(MEALS).comes,
+    "rest_days_edith": _off_work("edith"), "rest_days_martin": _off_work("martin"), "days_since_post_stage": _post_stage,
+    "pack_size": _pack, "map_sheets": _map_sheets,
+    "herd_deer": lambda town: (_deer_back if town.facts.holds(Atom(Fact.SEEN, "X1")) else _deer_left)(town), "deer_now": _deer_back, "beds_dead_pool": _pool,
+    "cellar_room_roots": _roots_fit, "cellar_room_strips": _strips_fit,
+    "near_trees_left": _trees, "fire_meals_saved": _saved,
+}
+"""One row for each `game:` name that the town works out."""

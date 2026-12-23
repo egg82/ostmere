@@ -22,17 +22,16 @@ GAME: Mapping[str, Callable[[Save], Answer]] = {
     "season_days_left": lambda save: _number(season_left(save)),
     "days_to_clear_end": lambda save: _number(season_left(save) if save.story.states.get(SEASON) == CLEAR else None),
 }
-"""One row for each `game:` name that is built from the calendar or the story. economy/saying/numbers.py's NAMED has the town's."""
+"""One row for each `game:` name that is built from the calendar or the story. economy/saying/named.py's NAMED has the town's."""
 
 OWED: Mapping[str, tuple[str, ...]] = {
     "E6": tuple("""
         odds: game:odds_door""".split()),
     "E8": tuple("""
-        game:card_ready game:full_store game:full_store_hands game:meals_run_out game:days_till_short_four game:days_courses_up
+        game:days_till_short_four game:days_courses_up
         game:nights_to_sixth""".split()),
     "E9": tuple("""
-        game:short_of game:wood_out_list game:cellar_room
-        game:rope_people people:sleeping_loft game:days_digging_ore game:iron_could_make game:shift_digging game:axe_users
+        game:rope_people game:days_digging_ore game:iron_could_make game:shift_digging game:axe_users
         game:panes_whole game:fathoms_pin_to_bottom game:fathoms_coil game:fathoms_top_to_pin game:made_today_player
         game:made_thing game:stair_steps game:days_count_today_nest game:days_count_today_came game:pot_portions
         game:deep_down_name game:candle_ends game:people_ridge game:people_from_post game:pins_box game:pins_today

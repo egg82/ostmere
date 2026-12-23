@@ -1,17 +1,20 @@
 """EN73 on the real catalogue: names that are counted from what the save holds already."""
 from dataclasses import replace
+from fractions import Fraction
 
+import pytest
 from tests.story import small as story
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.facts import KeptFacts
-from ashfall_app.design.ids import BeatId, EffectId, PersonId, StateId
+from ashfall_app.design.ids import BeatId, EffectId, PersonId, StateId, StretchId
 from ashfall_app.design.saying.sums import Answer, NoNumber
 from ashfall_app.design.sum_language import Ref
-from ashfall_app.economy.state import CardState, Hurt
-from ashfall_app.engine.core.ids import CardId
+from ashfall_app.economy.state import CardState, Hurt, Trip
+from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
-from ashfall_app.game.api import new_save
+from ashfall_app.game.api import advance, new_save
 from ashfall_app.game.blanks import numbers
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
@@ -46,14 +49,31 @@ def test_the_days_until_somebody_hurt_can_work_are_the_dawns_until_their_days_of
     assert [asked(made, one, f"rest_days_{who}") for who in ("martin", "edith")] == [None, 4]
 
 
-def test_the_days_since_the_posts_first_stage_count_from_the_site_that_stands(made: Catalogue) -> None:
-    save = begun(made)
-    now = replace(save, calendar=replace(save.calendar, days=20))
-    done = {**now.story.since, "post_road": Since(6, 0), "post_elk": Since(13, 0), "post_patch": Since(9, 0)}
-    for site, dawn in (("road", 6), ("elk", 13), ("patch", 9)):
-        stood = replace(now, story=replace(now.story, since=done))
-        assert asked(made, story.with_states(stood, site=site), "days_since_post_stage") == 20 - dawn
-    assert asked(made, story.with_states(now, site="elk"), "days_since_post_stage") is None
+def one_stage(made: Catalogue, save: Save, card: str, days: int) -> Save:
+    """The next stage of a party's card, home so many days from now, by the game's own clock."""
+    now, name = save.economy.time, CardId(card)
+    trip = Trip((PersonId("john"), PersonId("elizabeth")), (), now, now + days * DAY, {})
+    before = save.economy.cards.get(name, CardState())
+    out = replace(before, work=None, trip=trip, ends=now + days * DAY)
+    gone = advance(replace(save, economy=replace(save.economy, cards={**save.economy.cards, name: out})), made, now + days * DAY + HOUR).save
+    assert gone.economy.cards[name].stage == before.stage + 1
+    return gone
+
+
+@pytest.mark.parametrize(("site", "card"), [("road", "post_road"), ("elk", "post_elk"), ("patch", "post_patch")])
+def test_r480_the_days_since_the_posts_first_stage_go_on_from_it_when_the_later_ones_are_done(made: Catalogue, site: str, card: str) -> None:
+    save = story.with_states(begun(made), site=site, john_is="town", elizabeth_is="town")
+    assert asked(made, save, "days_since_post_stage") is None
+    first = one_stage(made, save, card, 1)
+    assert asked(made, first, "days_since_post_stage") == 0
+    second = one_stage(made, first, card, 3)
+    assert asked(made, second, "days_since_post_stage") == 3
+    last = replace(second, economy=replace(second.economy, cards={**second.economy.cards, CardId(card): CardState(stage=(made.cards[CardId(card)].stages or 0) - 1)}))
+    assert asked(made, one_stage(made, last, card, 2), "days_since_post_stage") == 5
+
+
+def test_r480_only_the_stages_that_a_name_counts_from_have_a_day_in_the_save(made: Catalogue) -> None:
+    assert made.dated == {CardId(card): frozenset({1}) for card in ("post_road", "post_elk", "post_patch")}
 
 
 def test_the_pack_is_as_many_as_its_state_says_and_none_before_it_comes(made: Catalogue) -> None:
@@ -94,3 +114,27 @@ def test_the_loads_of_wood_near_the_camp_are_those_not_yet_cut(made: Catalogue) 
     save = begun(made)
     cut = [replace(save, economy=replace(save.economy, tallies={**save.economy.tallies, "made:cut_wood": units(n)})) for n in (0, 23, 24, 1000, 1440, 9000)]
     assert [asked(made, at, "near_trees_left") for at in cut] == [60, 60, 59, 19, 0, 0]
+
+
+def stocked(save: Save, **stores: int) -> Save:
+    held = {**save.economy.stores, **{StoreId(name): Segment(0, units(n), 0, None) for name, n in stores.items()}}
+    return replace(save, economy=replace(save.economy, stores=held))
+
+
+def cellared(made: Catalogue, use: str) -> Save:
+    save = story.with_states(begun(made), cellar_use=use)
+    return replace(save, story=replace(save.story, opened=save.story.opened | {StretchId("i-4")}))
+
+
+def test_r478_the_cellars_room_for_roots_is_the_roots_that_still_fit_two_to_a_meal_and_none_over(made: Catalogue) -> None:
+    save = cellared(made, "roots")
+    top = asked(made, stocked(save, roots=0), "cellar_room_roots")
+    assert isinstance(top, Fraction) and top >= 48
+    assert [asked(made, stocked(save, roots=2 * int(top) - n), "cellar_room_roots") for n in (0, 1, 2, 5)] == [0, 0, 1, 2]
+    assert asked(made, stocked(save, roots=2 * int(top) + 40), "cellar_room_roots") == 0
+
+
+def test_r478_the_cellars_room_for_strips_is_its_cap_on_meat_less_the_meat_and_the_strips(made: Catalogue) -> None:
+    save = cellared(made, "cold")
+    held = [stocked(save, meat=meat, smoked_strips=strips) for meat, strips in ((0, 0), (10, 0), (0, 10), (10, 25), (30, 30))]
+    assert [asked(made, at, "cellar_room_strips") for at in held] == [48, 38, 38, 13, 0]

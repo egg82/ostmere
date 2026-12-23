@@ -32,7 +32,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
 | `acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
 | `sums.jsonl` | how one blank is worked out, beside the stretches' folders | `stretch`, `from`, `source`, `as` |
-| `sum-names.jsonl` | one thing only the game knows that a sum may name | `name`, `means` |
+| `sum-names.jsonl` | one thing only the game knows that a sum may name | `name`, `means`, `since` |
 | `bill.jsonl` | one thing paid for each season, beside the stretches' folders | `id`, `price`, `joins`, `leaves`, `seasons`, `pays`, `order`, `unpaid`, `back`, `sets`, `after` |
 | `gaps.txt` | what the path leaves open | the question, the proposed answer, and what it touches |
 
@@ -142,6 +142,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `cost:<offer>.<answer>.<item>`, or `{"from": "what is counted", "example": "six"}` for a number only the real game knows,
   which `sums.jsonl` says how to work out (Sums).
   `play` prints the example, except where `from` is `away`, which it counts itself.
+  `people` beside `from` is `{"scene", "but"}`: everybody in that scene's `who` who is in town or at the post and out on no job as it starts, less those in `but`, whose entries may be `{"person", "when"}`.
   Every price in a line is a blank, so a changed cost never makes a line untrue. A plain number comes out as digits where the game's own voice says it on a card, a button, a goal or a `screen` note, and as words everywhere else: in a scene, in speech, in the journal, in chatter and coming home. At the start of a sentence it is always words. Zero in words is "no", or "none" where the fill says `"zero": "none"` because no noun follows.
   A blank that counts how long a store lasts reckons with what is burned or eaten and what comes in over a whole day, the dark hours included, unless its `from` says it goes by what is in the store. Where the store isn't going down, the fill's `never` is printed in place of the number.
   A blank filled from a rate reads its amount whether or not its `when` holds, because a card shows a price before it's paid.
@@ -205,6 +206,7 @@ game:<name>                  anything else only the game knows
 ```
 
 - Every `people:` and `game:` name is listed once in `sum-names.jsonl` with its meaning.
+- `since` on a name, `{"state", "stage", "cards"}`, says that it counts the days from when that stage was done: of the card that `cards` has for the state's value. The save keeps the day of those stages, and of no other but a card's last.
 - A blank that depends on something is a list of `{"when", "source"}`, first match first, the last `always`.
 - `say:<state>` prints a choice as its word in ui-words. It stands alone.
 - The sum is always the number the line says, not the rate's own: "a quarter faster" from a rate of 1.25 is `rate:... - 1`,
@@ -267,7 +269,7 @@ game:<name>                  anything else only the game knows
 - `days` is for how many days a rate acts from when its `when` first holds, once in the game. Days while the `when` doesn't hold aren't used up.
 - `from` on a rate names the store it comes out of, or what supplies an amount that is `game`. `pool` names the rate that says how much this one can move in all, as on a standing card.
 - A `floor` is the least a store is drawn down to, by costs, cards, rates and the bill. What a scene `takes` goes under it, and so does a rate with `"past_floor": true`. The working on the wolves is a scene.
-- `in` on a cap says what it is the cap of, when that isn't the town's store: `walk_bag`, `pool` and the rest of its rows in the vocabulary. What such a thing holds is its own, and the store's cap stays as it was.
+- `in` on a cap says what it is the cap of, when that isn't the town's store: `walk_bag`, `pool` and the rest of its rows in the vocabulary. What such a thing holds is its own, and the store's cap stays as it was. The cellar's cap on meat is shared by meat and smoked strips, one for one, and its roots are two to a meal.
   On a `time` it says which time is meant, when that isn't the trip's own hours: `between`, `flats_again` or `late`. On a `speed` it is `learning` where the levels come faster and not the work.
 - `goes_out` on a store's empty state lists what burns from it, first to stop first: the first list whose `when` holds. `goes_out_with` on a later rate puts it beside the one it names. `out_as` on each is its words in the list of what is out.
 - A rate `for` a count, such as `grown_days`, acts once for each that it stands at. One `for` `short_party` acts only on such a job, once.
