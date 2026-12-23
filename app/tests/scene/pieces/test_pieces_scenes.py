@@ -5,7 +5,7 @@ import json
 from collections import Counter
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
@@ -162,9 +162,9 @@ def staged(table: list[dict[str, Any]], every: Mapping[str, dict[str, Any]]) -> 
     there = asked(table, every)
     out: dict[str, tuple[str, list[str]]] = {}
     for r in table:
-        cases: list[dict[str, Any]] = [c for side in (r["day"], r["night"]) if isinstance(side, list) for c in side]
+        sides: list[Any] = [r["day"], r["night"]]
+        cases: list[dict[str, Any]] = [c for side in sides if isinstance(side, list) for c in cast("list[dict[str, Any]]", side)]
         if any("stage:" in c["when"] or "laid_" in c["when"] for c in cases):
-            sides: list[Any] = [r["day"], r["night"]]
             states: list[str] = [c["state"] for c in cases if c["state"]] + [s for s in sides if isinstance(s, str)]
             states += [b["flames"] for b in r.get("burns", ())]
             out[r["record"]] = (there[r["record"]]["piece"], list(dict.fromkeys(states)))
