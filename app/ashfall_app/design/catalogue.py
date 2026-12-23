@@ -9,6 +9,7 @@ from .cards import BillLine, ByCrew, Card, Crew
 from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value
 from .effects import Effect, On, StateTarget
 from .ids import BeatId, EffectId, PersonId, StateId, SumId
+from .opening.needs import Need
 from .records import Beat, Level, Line, OnInstant, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
 
@@ -57,6 +58,7 @@ class Catalogue:
     screens: tuple[Screen, ...]
     reserved: frozenset[str]
     """Ids a release had and this one doesn't. The compile refuses to reuse one (EN77)."""
+    needs: tuple[Need, ...] = ()
 
     @cached_property
     def line_versions(self) -> Mapping[Slot, tuple[tuple[Line, ...], ...]]:

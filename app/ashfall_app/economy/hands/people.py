@@ -17,6 +17,7 @@ from ..cardlife.parties import on_it
 from ..cards import all_day, is_open, state_of
 from .claims import after_claims, parts_of
 from .mixes import Shares, retired, runs, shares_of
+from ..needs.felt import pace
 from ..shares import NONE, WHOLE, Part, Worker
 from ..skills.pupils import pupil
 from ..stages import finished, under_way
@@ -38,7 +39,7 @@ def in_town(town: Town) -> tuple[PersonId, ...]:
 
 def fit(town: Town, who: PersonId) -> Fraction:
     """The hand-hours an hour somebody is good for. Item S5 lowers it for the sick."""
-    return NONE if who in in_bed(town) else WHOLE
+    return NONE if who in in_bed(town) else pace(town.plan.catalogue.needs, town.facts) if who == PLAYER else WHOLE
 
 
 @dataclass(frozen=True)

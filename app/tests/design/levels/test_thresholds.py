@@ -64,7 +64,7 @@ def test_the_real_town_counts_them() -> None:
     made, _ = leveled()
     loop = begun(holding(dry_wood=15, roots=4), made, FACTS, {"dig_roots": 1})
     assert {str(r["state"]): counted(loop, r["state"]) for r, _ in CASES} == {
-        "t_cold": False, "t_wood": True, "t_low": False, "t_cuts": False, "t_digs": True}
+        "t_cold": True, "t_wood": True, "t_low": False, "t_cuts": False, "t_digs": True}
 
 
 def test_no_real_count_is_lost(made: Catalogue) -> None:

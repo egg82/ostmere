@@ -29,6 +29,11 @@ CARRIED = {"cards": {"id", "label_key", "stage_key", "upside_key", "work_s", "ca
            "features": {"id"}}
 """The fields a sheet's record says. Any other field of a record has a row in owed.jsonl."""
 
+NEEDS = {("chips", "cold", "effects"), ("chips", "hungry", "effects"), ("chips", "tired", "effects"), ("stores", "fullness", "initial_items"),
+         ("stores", "energy", "initial_items"), ("cards", "rest", "makes"), ("cards", "make_stool", "modifiers"), ("cards", "roast_roots", "outcome"),
+         ("cards", "roast_roots", "modifiers"), ("cards", "cook_roots", "outcome"), ("cards", "screen_fire", "modifiers")}
+"""What the needs' records say, which test_needs_are_mains.py holds to main's."""
+
 
 @cache
 def main() -> tuple[dict[str, Any], ...]:
@@ -257,7 +262,7 @@ def test_levels_are_mains() -> None:
 def test_stores_and_what_burns() -> None:
     caps = {r["acts"]["of"]: r["amount"] for r in rows("rates") if r["acts"]["on"] == "cap" and r["acts"]["op"] == "set"}
     held = {s["id"]: s["cap_items"] for s in old("stores")}
-    assert len(caps) == 10
+    assert len(caps) == 13
     assert caps == {i: held[i] for i in caps} | {"camp": camp_cap()}
     more = {r["acts"]["of"]: r["amount"] * 10000 for r in rows("rates") if r["acts"]["on"] == "cap" and r["acts"]["op"] == "times"}
     assert more == {m["id"]: m["amount_bp"] for m in main()[0]["camp"]["levels"][1]["modifiers"]}
@@ -269,7 +274,7 @@ def test_stores_and_what_burns() -> None:
 def test_no_field_is_left_out_unsaid(kind: str) -> None:
     assert old(kind) if kind != "skills" else main()[0][kind]
     missing = [(kind, r["id"], field) for r in old(kind) for field in r
-               if field not in CARRIED[kind] and (kind, r["id"], field) not in owed()]
+               if field not in CARRIED[kind] and (kind, r["id"], field) not in owed() | NEEDS]
     assert not missing
 
 

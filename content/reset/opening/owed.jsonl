@@ -1,16 +1,13 @@
 {"kind": "chips", "id": "cold", "field": "label_key", "value": "chip_cold", "part": "F1h"}
 {"kind": "chips", "id": "cold", "field": "cost_key", "value": "chip_cold_cost", "part": "F1h"}
-{"kind": "chips", "id": "cold", "field": "effects", "value": [{"target": "lane", "id": "hands", "kind": "mul_bp", "amount_bp": 8000, "source": "cold"}], "part": "F1e"}
 {"kind": "chips", "id": "cold", "field": "tone", "value": "cold", "part": "F1h"}
 {"kind": "chips", "id": "cold", "field": "opens", "value": "done:strike_fire", "part": "F1h"}
 {"kind": "chips", "id": "hungry", "field": "label_key", "value": "chip_hungry", "part": "F1h"}
 {"kind": "chips", "id": "hungry", "field": "cost_key", "value": "chip_hungry_cost", "part": "F1h"}
-{"kind": "chips", "id": "hungry", "field": "effects", "value": [{"target": "rate", "id": "weariness", "flow": "cost", "store": "energy", "kind": "mul_bp", "amount_bp": 15000, "source": "hungry"}], "part": "F1e"}
 {"kind": "chips", "id": "hungry", "field": "tone", "value": "hungry", "part": "F1h"}
 {"kind": "chips", "id": "hungry", "field": "opens", "value": "always", "part": "F1h"}
 {"kind": "chips", "id": "tired", "field": "label_key", "value": "chip_tired", "part": "F1h"}
 {"kind": "chips", "id": "tired", "field": "cost_key", "value": "chip_tired_cost", "part": "F1h"}
-{"kind": "chips", "id": "tired", "field": "effects", "value": [{"target": "lane", "id": "hands", "kind": "mul_bp", "amount_bp": 5000, "source": "tired"}], "part": "F1e"}
 {"kind": "chips", "id": "tired", "field": "tone", "value": "tired", "part": "F1h"}
 {"kind": "chips", "id": "tired", "field": "opens", "value": "always", "part": "F1h"}
 {"kind": "stores", "id": "damp_wood", "field": "opens", "value": "seen:t_first_wood", "part": "F1h"}
@@ -26,13 +23,8 @@
 {"kind": "stores", "id": "evening", "field": "label_key", "value": "store_evening", "part": "F1d"}
 {"kind": "stores", "id": "evening", "field": "cap_items", "value": 1, "part": "F1d"}
 {"kind": "stores", "id": "warmth", "field": "label_key", "value": "store_warmth", "part": "F1e"}
-{"kind": "stores", "id": "warmth", "field": "cap_items", "value": 10, "part": "F1e"}
 {"kind": "stores", "id": "fullness", "field": "label_key", "value": "store_fullness", "part": "F1e"}
-{"kind": "stores", "id": "fullness", "field": "cap_items", "value": 10, "part": "F1e"}
-{"kind": "stores", "id": "fullness", "field": "initial_items", "value": 10, "part": "F1e"}
 {"kind": "stores", "id": "energy", "field": "label_key", "value": "store_energy", "part": "F1e"}
-{"kind": "stores", "id": "energy", "field": "cap_items", "value": 10, "part": "F1e"}
-{"kind": "stores", "id": "energy", "field": "initial_items", "value": 10, "part": "F1e"}
 {"kind": "stores", "id": "wire", "field": "one_time", "value": false, "part": "F1g"}
 {"kind": "stores", "id": "wire", "field": "opens", "value": "done:evening", "part": "F1h"}
 {"kind": "stores", "id": "tinder_fungus", "field": "one_time", "value": true, "part": "F1g"}
@@ -65,7 +57,6 @@
 {"kind": "cards", "id": "rest", "field": "site", "value": {"no_site": "rested against the wall of the ruin, which is backdrop and not a layer of its own"}, "part": "F1h"}
 {"kind": "cards", "id": "rest", "field": "only_player", "value": "self", "part": "F1h"}
 {"kind": "cards", "id": "rest", "field": "presentation", "value": "action", "part": "F1h"}
-{"kind": "cards", "id": "rest", "field": "makes", "value": [{"store": "energy", "items_per_hour": 2400}], "part": "F1e"}
 {"kind": "cards", "id": "lay_to_dry", "field": "site", "value": {"layer": "rack"}, "part": "F1h"}
 {"kind": "cards", "id": "lay_to_dry", "field": "only_player", "value": "station", "part": "F1h"}
 {"kind": "cards", "id": "lay_to_dry", "field": "presentation", "value": "action", "part": "F1h"}
@@ -87,18 +78,15 @@
 {"kind": "cards", "id": "knap_edge", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
 {"kind": "cards", "id": "knap_edge", "field": "only_player", "value": "alone", "part": "F1h"}
 {"kind": "cards", "id": "knap_edge", "field": "presentation", "value": "narrative", "part": "F1h"}
-{"kind": "cards", "id": "roast_roots", "field": "outcome", "value": {"fullness": 7}, "part": "F1e"}
 {"kind": "camp", "id": "roast_roots", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "roast_roots", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
 {"kind": "cards", "id": "roast_roots", "field": "only_player", "value": "alone", "part": "F1h"}
 {"kind": "cards", "id": "roast_roots", "field": "presentation", "value": "narrative", "part": "F1h"}
-{"kind": "cards", "id": "roast_roots", "field": "modifiers", "value": {"target": "rate", "id": "hunger", "flow": "cost", "store": "fullness", "kind": "mul_bp", "amount_bp": 1000, "source": "roasted"}, "part": "F1e"}
 {"kind": "camp", "id": "make_stool", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "make_stool", "field": "upside_key", "value": "up_stool", "part": "F1h"}
 {"kind": "cards", "id": "make_stool", "field": "site", "value": {"layer": "stool"}, "part": "F1h"}
 {"kind": "cards", "id": "make_stool", "field": "only_player", "value": "alone", "part": "F1h"}
 {"kind": "cards", "id": "make_stool", "field": "presentation", "value": "craft", "part": "F1h"}
-{"kind": "cards", "id": "make_stool", "field": "modifiers", "value": {"target": "rate", "id": "rest", "flow": "make", "store": "energy", "kind": "mul_bp", "amount_bp": 15000, "source": "stool"}, "part": "F1e"}
 {"kind": "camp", "id": "build_fireback", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "build_fireback", "field": "upside_key", "value": "up_fireback", "part": "F1h"}
 {"kind": "cards", "id": "build_fireback", "field": "site", "value": {"layer": "fireback"}, "part": "F1h"}
@@ -116,7 +104,6 @@
 {"kind": "cards", "id": "look_out", "field": "site", "value": {"no_site": "looked out through the gap in the ruin's wall, which is backdrop at this point and not a layer of its own"}, "part": "F1h"}
 {"kind": "cards", "id": "look_out", "field": "only_player", "value": "alone", "part": "F1h"}
 {"kind": "cards", "id": "look_out", "field": "presentation", "value": "narrative", "part": "F1h"}
-{"kind": "cards", "id": "cook_roots", "field": "outcome", "value": {"fullness": 7}, "part": "F1e"}
 {"kind": "camp", "id": "cook_roots", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "cook_roots", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
 {"kind": "cards", "id": "cook_roots", "field": "only_player", "value": "self", "part": "F1h"}
@@ -129,14 +116,9 @@
 {"kind": "cards", "id": "screen_fire", "field": "site", "value": {"no_site": "the screen is built beside the fire, and the scene draws none for it"}, "part": "F1h"}
 {"kind": "cards", "id": "screen_fire", "field": "only_player", "value": "project", "part": "F1h"}
 {"kind": "cards", "id": "screen_fire", "field": "presentation", "value": "craft", "part": "F1h"}
-{"kind": "cards", "id": "screen_fire", "field": "modifiers", "value": {"target": "rate", "id": "chill", "flow": "cost", "store": "warmth", "kind": "mul_bp", "amount_bp": 7500, "source": "screen"}, "part": "F1e"}
 {"kind": "standing", "id": "chill", "field": "label_key", "value": "action_chill", "part": "F1e"}
-{"kind": "standing", "id": "chill", "field": "costs", "value": {"store": "warmth", "items_per_hour": 3600}, "part": "F1e"}
-{"kind": "standing", "id": "fire", "field": "makes", "value": {"store": "warmth", "items_per_hour": 7200}, "part": "F1e"}
 {"kind": "standing", "id": "weariness", "field": "label_key", "value": "action_weariness", "part": "F1e"}
-{"kind": "standing", "id": "weariness", "field": "costs", "value": {"store": "energy", "items_per_hour": 54}, "part": "F1e"}
 {"kind": "standing", "id": "hunger", "field": "label_key", "value": "action_hunger", "part": "F1e"}
-{"kind": "standing", "id": "hunger", "field": "costs", "value": {"store": "fullness", "items_per_hour": 60}, "part": "F1e"}
 {"kind": "standing", "id": "evening", "field": "label_key", "value": "action_evening", "part": "F1h"}
 {"kind": "standing", "id": "night", "field": "label_key", "value": "action_night", "part": "F1h"}
 {"kind": "triggers", "id": "t_stack", "field": "when", "value": "the first bar of woodcutting: damp_wood was filled before it", "part": "F1e"}
