@@ -30,6 +30,11 @@ export class Editing {
     return this.view.mixes.find((m) => m.mix === id) ?? this.view.mixes[0] ?? NONE;
   }
 
+  /** There is no mix yet, and saving names this one. */
+  get first(): boolean {
+    return this.mix === NONE;
+  }
+
   get draft(): Draft {
     return this.drafts.of(this.mix.mix, this.mix.parts);
   }

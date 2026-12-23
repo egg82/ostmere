@@ -1,10 +1,10 @@
 """Everybody's day: mixes, rules and what a full store wastes (SC41, SC43)."""
 import math
 
-from ...design.ids import CrewId, PersonId
+from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.hands.mixes import retired_in, runs
 from ...economy.hands.people import in_town
-from ...economy.state import CardShare, Mix, Orders
+from ...economy.state import CardShare, Day, Mix, Orders
 from ...engine.core.ids import CardId, MixId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..work import DayView
@@ -23,16 +23,17 @@ def greyed(d: Desk) -> dict[MixId, CardId]:
 
 
 def days(d: Desk) -> tuple[DayView, ...]:
-    """A crew that the sheets have no word for has no row yet: nothing would say whose it is."""
+    """The player's is always there and first, since a first mix is made on it. A crew that the sheets have no word for has no row yet:
+    nothing would say whose it is."""
     here = in_town(d.at.town)
     crews = {c.crew for c in d.catalogue.crews if d.facts.holds(c.when) and f"crew:{c.crew}" in d.words.own}
     rows = d.save.economy.days
-    people = [w for w in here if w in rows]
+    people = [PLAYER, *(w for w in here if w in rows and w != PLAYER)]
     return tuple(_day(d, who, who in crews) for who in (*people, *(w for w in rows if w in crews and w not in here)))
 
 
 def _day(d: Desk, who: PersonId | CrewId, crew: bool) -> DayView:
-    day, now, known = d.save.economy.days[who], runs(d.at.town, who), {m.id for m in d.save.economy.mixes}
+    day, now, known = d.save.economy.days.get(who, Day(None)), runs(d.at.town, who), {m.id for m in d.save.economy.mixes}
     kept = {n: rule for n, rule in enumerate(day.rules) if rule.mix in known}
     place = {n: i for i, n in enumerate(kept)}
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),

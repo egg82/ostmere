@@ -7,7 +7,7 @@ import pytest
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Case
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact
 from ashfall_app.design.effects import Do, Effect, Flow, On, Per
 from ashfall_app.design.ids import PLAYER, BeatId, EffectId, OutcomeId, PersonId, PlaceId, StateId
 from ashfall_app.design.records import Answer, HomePart, Question, Screen, Slot
@@ -23,6 +23,7 @@ from ashfall_app.game.show.seen import card_looks
 from ashfall_app.game.work import CardChange, Named
 from ashfall_app.story.state import Asked, Finish, Result, Said, Scene, Since
 from tests.economy.small import line, rate
+from tests.game.shown.leaks import leaks
 from tests.story import small
 
 WOOD, OIL, SHED, ASH = StoreId("wood"), StoreId("oil"), CardId("shed"), OfferId("o_ash")
@@ -98,6 +99,17 @@ def test_an_unread_scene_holds_back_what_it_changed():
     assert held.scene is not None and [x.text for x in held.scene.lines] == ["Hello."] and held.scene.moved == ((WOOD, 40),)
     assert held.scene.lines[0].name == "a stranger" and read.scene is None
     assert read.names[Named.PERSON, "ann"] == "Ann the smith"
+
+
+def test_a_goal_waits_for_the_question_that_its_words_give_away():
+    made = book()
+    goals = (small.line("goal_asked", Slot.GOAL, when=Atom(Fact.OPEN, ASH)), small.line("goal_old", Slot.GOAL))
+    made = replace(made, lines={**made.lines, Slot.GOAL: goals})
+    held = begun(made, unread=True)
+    read, looked = (replace(held, story=replace(held.story, **more)) for more in (dict(unshown=()), dict(asked={ASH: Asked(Since(0, 1), seen=Since(0, 1))})))
+    assert [view(s, made).goal for s in (held, read, looked)] == ["goal_old", "goal_asked", "goal_asked"]
+    assert not leaks(view(held, made), held, made)
+    assert leaks(replace(view(held, made), goal="goal_asked"), held, made) == ["text at view.goal"]
 
 
 def test_a_store_that_nobody_has_counted_has_no_amount():
@@ -205,6 +217,11 @@ def test_the_party_board_opens_with_the_last_sent_who_can_still_go():
     assert fresh.usual == ("bob",) and fresh.changes == (CardChange.FIRST_SHOWN,)
 
 
+def test_the_player_has_a_day_before_there_is_any_mix():
+    got = view(begun(book()), book())
+    assert [(d.who, d.active, d.running) for d in got.days] == [(PLAYER, None, None)] and got.mixes == ()
+
+
 def test_the_last_visits_words_are_there_with_their_part_and_speaker():
     made = book()
     save = begun(made)
@@ -223,7 +240,7 @@ def test_every_id_in_the_view_is_named_and_no_other():
     got = view(begun(made), made)
     assert got.names[Named.CARD, "shed"] == "name_shed" and got.names[Named.STORE, "wood"] == "the wood"
     assert {i for k, i in got.names if k is Named.CARD} == {c.card for c in got.cards} >= {"shed", "walk"} and (Named.STORE, "oil") not in got.names
-    assert (Named.PERSON, PLAYER) not in got.names, "nothing in this view names the player"
+    assert {i for k, i in got.names if k is Named.PERSON} == {PLAYER} | {p for c in got.cards for p in (*c.out, *c.usual)}, "whose day it is"
 
 
 def test_a_missing_word_is_none_and_the_wire_takes_it():

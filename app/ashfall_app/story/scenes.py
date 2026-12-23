@@ -35,8 +35,8 @@ def picks(work: Working, after_night: bool, just_back: bool) -> tuple[BeatId, ..
 
 
 def brought_since(work: Working, last: int) -> tuple[BeatId, ...]:
-    """The scenes of what finished after `last`, in story order."""
-    done = {OnStage(f.card, f.stage) for f in work.story.owed if f.at > last}
+    """The scenes of what finished since `last`, in story order. What finished in that same second may be what the last request set going."""
+    done = {OnStage(f.card, f.stage) for f in work.story.owed if f.at >= last}
     return tuple(b.id for b in work.catalogue.beats.values() if not b.at_once and b.lands in done and _can_play(b, work, False))
 
 
