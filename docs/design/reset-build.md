@@ -29,7 +29,8 @@ may import, so no clock, disk or unseeded chance gets in.
 ## Entry points
 
 - `design.catalogue`: `compile_sheets`, `load_catalogue`.
-- `game.api`: `new_save`, `advance`, `visit`, `act`, `view`, `forecast`, `odds`.
+- `game.api`: `new_save`, `advance`, `visit`, `act`, `view`, `forecast`, `party`. What `view` and `party` give is in
+  `game.screen`.
 
 Nothing outside the four packages calls anything else in them.
 
@@ -38,11 +39,14 @@ the image build.
 
 ## The loop
 
-- `economy.steps.run` goes no further than the next dawn, and stops when a card's stage finishes. It returns `Finished` with
-  the roll already made.
+- `economy.steps.run` goes no further than the next dawn, and stops when a card's stage finishes. It takes the save's seed and
+  returns `Finished` with the roll already made.
 - `story.steps.card_done` applies the sets and marks and returns `asks`. `game` hands those to `economy.steps.apply`.
-- At a dawn: the calendar, then `story.steps.turn`, then `economy.steps.dawn`.
-- A visit calls `story.steps.arrive` until `more` is False, applying the asks between calls.
+- At a dawn: the calendar, then `story.steps.turn`, then `economy.steps.dawn`. What the bill set comes back in `Step.sets`, and
+  `game` gives each to `story.steps.put`.
+- A visit calls `story.steps.arrive` until `more` is False, applying the asks between calls and handing each call the
+  `Progress` that the last one gave. `game` writes what the asks moved, `Step.moved`, on the scene.
+- Once the visit is told, `game` sends the economy `RaidsTold`, and `CardsShown` for the cards on screen.
 - `story.steps.shown` takes a scene off `Story.unshown` when its last line has been on screen.
 
 ## Three traces
@@ -52,7 +56,8 @@ the image build.
 gives `Done`.
 
 **A card with a roll while the page is closed.** The trip has a `back_at`. `run` reaches it, `odds` and `roll` decide the
-outcome, and `Finished` goes to `card_done`. `advance` gives `Advanced`; nothing is said until the next `Visit`. A card that
+outcome, and `Finished` goes to `card_done` as a `Finish`, kept in `Story.owed`. `advance` gives `Advanced`; nothing is said
+until the next `Visit`, which tells it in `ended`. A card that
 hurts or kills sets `CardState.held` instead and waits for a visit (EN51).
 
 **A visit after ten days.** Ten dawns run. `arrive` gets `Arrival(away=10, just_back=True)` and plays, in order, coming
@@ -61,11 +66,23 @@ home, one scene, any `at_once` scenes, then talk.
 ## Rulings
 
 - **A closed page in the middle of a scene (SC7).** A scene's sets, gives and takes apply when the visit picks it. It is kept
-  in `Story.unshown` and replayed in the same versions. Its `seen` day is stamped by `shown`, once the last line has been on
-  screen. While anything is unshown, `view` holds back what the scene changed: new questions, stores and the goal show as
-  they were until the player reaches the end. An action that depends on them is refused until then.
-- **Scope and `of` words reach targets through data, not code.** Each phrase already has a target in the design session's
-  scope files (`scopes.jsonl`, with `scopes-final.jsonl` over it, the newer winning). Item L3 brings them into the repo.
+  in `Story.unshown` and replayed in the same versions. `seen:` holds as soon as the visit picks it, and `shown` stamps
+  its day again once the last line has been on screen. While anything is unshown, `view` holds back what the scene changed: new
+  questions, stores and the goal show as they were until the player reaches the end. `Scene.moved` says how much to hold back
+  in each store, and is what the end of the scene shows (SC14). An action that depends on them is refused until then.
+- **A scene opened by another in the same visit waits for the next, unless it is `at_once` (EN15, EN17).** `Progress` holds what
+  had been seen, and which scenes could play, as the visit began. It goes through `Told` and back into `arrive` and isn't saved.
+  The second set is needed because a scene can open another by setting a state, with no `seen:` in the follower's `when`: 199
+  scenes that land on a visit read a state that another scene sets, and name no `seen:`.
+- **One seed, in the save.** `run` and `dawn` are given it. A card's roll is made from the seed, the card and its try.
+- **An effect that fires on something the story does**, such as an answer or a scene, comes back in `Told.asks`. The economy
+  fires the rest itself.
+- **The sheets' `of`, `scope`, `for` and a crew's `per` words reach targets through data, not code.** Each phrase
+  already has a target in the design session's scope files (`scopes.jsonl`, with `scopes-final.jsonl` over it, the newer
+  winning). Item L3 brings them into the repo, with the word `face` that two crews' `per` has. Every word comes to one closed set, `design.effects.Target`. `of` and
+  `scope` are kept apart, as `reaches` and `within`, because some rates name one person in each.
+- **Hushes (EN12).** `StateDef.hushes` is the hushing state's stretch. The compile step joins "that state doesn't hold" to the
+  `when` of every scene and line of an earlier stretch, by `Stretch.order`, so nothing looks for it at run time.
 - **Dawn is fixed at `new_save`** from the player's time zone, then every 86,400 seconds. Clock changes and a move of time
   zone don't shift it.
 - **Amounts are exact.** `Fraction` in records, integer engine units in the save. The sheets are to write an exact third as a
@@ -77,13 +94,9 @@ home, one scene, any `at_once` scenes, then talk.
 
 ## Open
 
-- **A scene that follows another in one visit.** Many beats name `seen:` of an earlier beat. Under the SC7 ruling that is
-  not true until the page reports the end, so the follower is either picked by a later call or the picker counts unshown
-  scenes as seen. The item that builds scene picking needs an answer first.
-- **What holding back needs.** `Scene` keeps lines, not what its asks moved. A take stops at what is there, so `game` has to
-  record what `apply` did for `view` to show stores as they were.
-- **`per` on a crew.** Two cards give `slots` for each `face`. `ByCrew.per` carries the word; format.md doesn't define it,
-  and it needs a target as `of` and `scope` words do.
+- **A scene's own line that prints what the scene gave.** Its numbers are filled as the visit picks it, before anything has
+  moved. No type settles which comes first. Items L1 and G4 say whether such a line exists.
+- **`Sum.body`** is a placeholder until item L1.
 
 ## Where each requirement lives
 
