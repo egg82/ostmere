@@ -19,6 +19,8 @@ CARRIED = {"cards": {"id", "label_key", "stage_key", "upside_key", "work_s", "ca
            "subjects": {"id", "source", "first"}, "aims": {"id", "text_key", "after"}, "skills": {"id", "label_key", "opens"},
            "features": {"id"}}
 """The fields a sheet's record says. Any other field of a record has a row in owed.jsonl."""
+UNREAD = {"cards": {"only_player"}, "features": {"label_key"}}
+"""What the new page has no use for: only main's file checks read the first, and the page has its own word for the second."""
 
 NEEDS = {("chips", "cold", "effects"), ("chips", "hungry", "effects"), ("chips", "tired", "effects"), ("stores", "fullness", "initial_items"),
          ("stores", "energy", "initial_items"), ("cards", "rest", "makes"), ("cards", "make_stool", "modifiers"), ("cards", "roast_roots", "outcome"),
@@ -169,6 +171,18 @@ def said(where: str) -> list[str]:
     return [r["from"].removeprefix("old:") for r in here]
 
 
+def upsides() -> dict[str, str]:
+    """Those with a figure in them, which the page's own words hold."""
+    return {r["id"]: r["from"].partition("#")[2] for r in rows("ui-words") if r["kind"] == "upside"}
+
+
+def test_an_upside_with_a_figure_is_the_cards_own() -> None:
+    (weave,) = main()[2]["town_cards"]
+    of = {c["id"]: c["upside_key"] for c in old("cards") if "upside_key" in c} | {weave["id"].format(lane="n1"): weave["upside_key"]}
+    assert len(upsides()) == 8
+    assert upsides() == {i: of[i] for i in upsides()}
+
+
 def test_a_card_says_its_lines_in_order() -> None:
     for card in old("cards"):
         name = by_source("play", "source", "cards")[card["id"]]["id"]
@@ -176,7 +190,8 @@ def test_a_card_says_its_lines_in_order() -> None:
         if stages:
             stages[-1] += card.get("finished", {}).get("line_keys", [])
         assert [said(f"{name}@{n}") for n in range(1, len(stages) + 1)] == stages, card["id"]
-        label = [card[k] for k in ("label_key", "stage_key", "upside_key") if k in card and ("cards", card["id"], k) not in owed()]
+        label = [card[k] for k in ("label_key", "stage_key", "upside_key") if k in card and ("cards", card["id"], k) not in owed()
+                 and not (k == "upside_key" and card["id"] in upsides())]
         assert said(f"card:{name}") == label, card["id"]
 
 
@@ -371,7 +386,7 @@ def test_her_cards_are_hers_alone_from_the_day_she_stays() -> None:
 def test_no_field_is_left_out_unsaid(kind: str) -> None:
     assert old(kind) if kind != "skills" else main()[0][kind]
     missing = [(kind, r["id"], field) for r in old(kind) for field in r
-               if field not in CARRIED[kind] and (kind, r["id"], field) not in owed() | NEEDS]
+               if field not in CARRIED[kind] | UNREAD.get(kind, set()) and (kind, r["id"], field) not in owed() | NEEDS]
     assert not missing
 
 
