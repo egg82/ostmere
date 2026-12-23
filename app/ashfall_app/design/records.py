@@ -64,6 +64,8 @@ class StateDef:
     """The sheet it is in. "" for one the game gives (EN14), there from the first day."""
     level: Level | None = None
     """On a measured flag: the amount that sets it (economy/limits/levels.py)."""
+    mark_of: PersonId | None = None
+    """Whose lasting mark this flag is (EN107)."""
 
 
 @dataclass(frozen=True)

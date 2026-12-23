@@ -26,3 +26,4 @@
 {"id": "brought", "kind": "choice", "values": ["stone", "slate", "cup"], "about": "What the player carried out of the room behind the low door. It never changes again.", "read_later": ["iii-4", "iii-6", "iii-8", "iv-3", "the-close"]}
 {"id": "stores_long", "kind": "flag", "odd": true, "about": "What is in the stores would feed everybody for more than thirty days. The real game counts it.", "read_later": []}
 {"id": "taken_way", "kind": "choice", "values": ["light", "deep"], "about": "How much of him it took. light: he has his trade and his life from before, and knows nobody here. deep: he has his trade.", "read_later": ["iv-2", "iv-3", "iv-4", "iv-5", "iv-6", "iv-7", "v-1", "the-close"]}
+{"id": "stores_hold", "kind": "flag", "odd": true, "about": "At what the town eats and brings in now, its meals aren't going down. The real game counts it, as it counts the days in valley_night.9."}

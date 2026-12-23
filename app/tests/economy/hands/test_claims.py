@@ -8,8 +8,9 @@ import pytest
 from ashfall_app.design.cards import Card
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
-from ashfall_app.design.effects import After, CardTarget, CrewTarget, Do, Effect, On, Per, PersonTarget, Target
+from ashfall_app.design.effects import CardTarget, CrewTarget, Do, Effect, On, Per, PersonTarget, Target
 from ashfall_app.design.ids import PLAYER, EffectId, PersonId
+from ashfall_app.design.parts.after import After
 from ashfall_app.economy.changes import pay
 from ashfall_app.economy.hands.hours import cost_in_hours, hours
 from ashfall_app.economy.night import Dawned, passed

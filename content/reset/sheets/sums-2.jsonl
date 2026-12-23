@@ -403,9 +403,9 @@
 {"stretch": "iv-5", "from": "nights of charcoal in the town's woodshed", "source": "game:woodshed_nights"}
 {"stretch": "iv-5", "from": "nights the causeway and the walks would have burned the jars that were lost, at r_old_oil_burn, or at r_old_oil_burn_clear once the Still is over", "source": "game:jars_burned_nights"}
 {"stretch": "iv-5", "from": "nights the jars last, at r_old_oil_burn, or at r_old_oil_burn_clear out of the Still, with the word night or nights", "source": [{"when": "season=still", "source": "down(game:old_oil / rate:iv-5/r_old_oil_burn)"}, {"when": "always", "source": "down(game:old_oil / rate:iv-5/r_old_oil_burn_clear)"}], "as": "noun:night"}
-{"stretch": "iv-5", "from": "nights the store lasts with every face open", "source": "game:store_nights"}
+{"stretch": "iv-5", "from": "nights the store lasts with every face open, with the word night or nights", "source": "game:store_nights", "as": "noun:night"}
 {"stretch": "iv-5", "from": "nights the store lasts with old oil burning, with the word night or nights", "source": "game:store_nights_old_oil", "as": "noun:night"}
-{"stretch": "iv-5", "from": "nights the store lasts with one face shut at night", "source": "game:store_nights_one_face"}
+{"stretch": "iv-5", "from": "nights the store lasts with one face shut at night, with the word night or nights", "source": "game:store_nights_one_face", "as": "noun:night"}
 {"stretch": "iv-5", "from": "nights the store lasts without old oil, with the word night or nights", "source": "game:store_nights_no_old_oil", "as": "noun:night"}
 {"stretch": "iv-5", "from": "r_birth_dark", "source": "rate:iv-5/r_birth_dark"}
 {"stretch": "iv-5", "from": "r_birth_odds_both", "source": "rate:iv-5/r_birth_odds_both"}

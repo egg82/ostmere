@@ -11,11 +11,13 @@ from ashfall_app.design.cards import Card, Standing
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile import owed
 from ashfall_app.design.compile.census import census
+from ashfall_app.design.conditions import Atom, Fact
 from ashfall_app.design.effect_sheets import compile_effects
-from ashfall_app.design.effects import (After, CardTarget, Cause, Effect, Holder, Measured, On, PersonTarget, StateTarget,
+from ashfall_app.design.effects import (CardTarget, Cause, Effect, Holder, Measured, On, PersonTarget, StateTarget,
                                         StoreTarget)
 from ashfall_app.design.ids import PLAYER, EffectId, StateId
 from ashfall_app.design.parse import parse
+from ashfall_app.design.parts.after import After
 from ashfall_app.design.records import Answer, Blank, PieceTarget, Screen, StateDef, Stretch
 from ashfall_app.engine.core.ids import CardId, StoreId
 
@@ -96,6 +98,12 @@ def spots(there: Any) -> list[str]:
 def test_a_rate_names_who_has_to_be_on_the_trip(made: Catalogue) -> None:
     assert {e.id: e.person for e in made.effects.values() if e.person} == {EffectId("ii-7/r_strip_meat"): "john"}
     assert {e.id for e in made.effects.values() if e.as_they_leave} == {"ii-7/r_strip_meat", "iv-1/r_clerk_bread", "iv-2/r_cold_bread"}
+
+
+def test_one_season_waits_for_its_bill_and_the_wards_wait_for_a_build(made: Catalogue) -> None:
+    """Rulings 432 and 435."""
+    assert {b.id: b.bill_from for b in made.beats.values() if b.bill_from} == {"still_turn": Atom(Fact.SEEN, "lift_night")}
+    assert {b.id: b.after for b in made.bill if b.after} == dict.fromkeys(("ward_gate", "ward_post", "ward_walk"), ("wall_stakes",))
 
 
 def test_what_is_owed_is_there(made: Catalogue) -> None:

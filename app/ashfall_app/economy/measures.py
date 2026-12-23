@@ -226,6 +226,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
 }.items()} | {name: Row(lambda seen, name=name: seen.town.economy.tallies.get(name, 0)) for name in DAYS}
 
 OWED: Mapping[str, tuple[str, ...]] = {
+    "F1g": ("old_bed", "old_screen"),
     "E3": ("heap", "near_roots", "short_night", "jobs_over", "trade_most", "trade_least",
            "trade_tried_all", "vincent_high", "anne_high", "ursula_high", "oliver_high"),
     "E5": ("beds_more", "tahr_short", "party_out", "most_sent", "guard_hurt", "house_hurt", "house_mark_full",

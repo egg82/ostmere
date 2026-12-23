@@ -98,6 +98,11 @@ class Catalogue:
         return tuple(e for e in self.effects.values() if e.hurt)
 
     @cached_property
+    def marks(self) -> Mapping[StateId, PersonId]:
+        """Whose lasting mark each flag is (EN107)."""
+        return {s.id: s.mark_of for s in self.states.values() if s.mark_of is not None}
+
+    @cached_property
     def left_with(self) -> Mapping[StateId, PersonId]:
         """Whose a lesson is where the question that names its pupil was left: by the state that is its crew."""
         return {card.doer.crew.state: card.left for card in self.cards.values()
