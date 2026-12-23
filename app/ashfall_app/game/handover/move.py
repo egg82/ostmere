@@ -2,7 +2,7 @@
 name it gives, and the rest of what the economy held is gone. Days count from here (ruling 449).
 
 The needs end here too (ruling 453): they are part of the economy that `_economy` begins afresh."""
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Collection, Mapping
 from dataclasses import replace
 
 from ...design.parts.carried import Carry, Keeps
@@ -12,7 +12,7 @@ from ...design.ids import CrewId, PersonId, StateId
 from ...economy.cards import state_of
 from ...economy.skills.tops import lift_of, reach
 from ...economy.stages import price
-from ...economy.state import CardShare, CardState, Day, Economy, Learned, Mix, MixShare, Part
+from ...economy.state import CardShare, CardState, Day, Economy, Learned, Mix, MixRule, MixShare, Part
 from ...economy.steps import begin
 from ...economy.stores import Town, amount_in, cap, put
 from ...engine.core.ids import CardId, MixId, SkillId, StoreId
@@ -88,9 +88,15 @@ def _hands(old: Economy, rows: tuple[Carry, ...]) -> tuple[tuple[Mix, ...], Mapp
     empty = {mix.id for mix in mixes if not _works(mixes, mix.id, ())}
     days = dict[PersonId | CrewId, Day]()
     for who, day in old.days.items():
-        kept = [n for n, rule in enumerate(day.rules) if rule.mix not in empty]
+        kept = [n for n, rule in enumerate(day.rules) if _goes_on(rule, empty)]
         days[who] = Day(day.active, tuple(day.rules[n] for n in kept), tuple(new for new, n in enumerate(kept) if n in day.on))
     return mixes, days
+
+
+def _goes_on(rule: MixRule, empty: Collection[MixId]) -> bool:
+    """The one place that says which of the player's rules outlive the opening. A rule that taps a card belongs here once there are any
+    (ruling 462). Whatever else a Day or Orders holds of the opening is cleared, as both are made afresh."""
+    return rule.mix not in empty
 
 
 def _parts(parts: tuple[Part, ...], to: Mapping[CardId, CardId]) -> tuple[Part, ...]:
