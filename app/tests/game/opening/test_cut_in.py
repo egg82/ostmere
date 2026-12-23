@@ -139,8 +139,8 @@ def by_entry(s: Save) -> Save:
     return replace(s, economy=replace(s.economy, orders=replace(s.economy.orders, queue=(QueuedTap(SECOND, 1), QueuedTap(FIRST, 1)))))
 
 
-def by_rule(s: Save) -> Save:
-    return replace(s, economy=replace(s.economy, days={PLAYER: replace(s.economy.days[PLAYER], rules=(TapRule(ON, FIRST),), on=(0,))}))
+def by_rule(s: Save, card: CardId = FIRST) -> Save:
+    return replace(s, economy=replace(s.economy, days={PLAYER: replace(s.economy.days[PLAYER], rules=(TapRule(ON, card),), on=(0,))}))
 
 
 @pytest.mark.parametrize("own", [by_entry, by_rule])
@@ -148,6 +148,12 @@ def test_a_job_that_an_entry_or_a_rule_that_is_on_has_gets_no_entry_of_its_own(o
     catalogue = made()
     save = own(at_work(catalogue))
     assert tap(save, catalogue, MEAL, 2 * HOUR).economy.orders.queue == save.economy.orders.queue
+
+
+def test_a_rule_that_is_on_taps_its_card_before_the_job_comes_back() -> None:
+    catalogue = made()
+    save = advance(tap(by_rule(at_work(catalogue), SECOND), catalogue, MEAL, 2 * HOUR), catalogue, 3 * HOUR + 1).save
+    assert (has_hands(save), save.economy.cards[FIRST].stage, save.economy.orders.queue) == (SECOND, 0, (QueuedTap(FIRST, 1),))
 
 
 @pytest.mark.parametrize("first", STAGED)
