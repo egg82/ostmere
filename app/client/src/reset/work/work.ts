@@ -59,7 +59,7 @@ export function workPage(ctx: TabContext): Tab {
       place(g.list, mine.map((c) => rows.get(c.card)!.node));
     }
     for (const c of cards) rows.get(c.card)!.draw(c, view);
-    empty.textContent = cards.length + view.ended.length === 0 ? ctx.word("work_empty") : "";
+    empty.textContent = groups.every((g) => g.box.hidden) ? ctx.word("work_empty") : "";
     empty.hidden = empty.textContent === "";
     day.draw(view);
     drawStanding(ctx, view, standing, places);
