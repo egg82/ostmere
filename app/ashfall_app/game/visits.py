@@ -58,7 +58,7 @@ def taken_in(save: Save, catalogue: Catalogue, told: Told, seam: Seam) -> tuple[
     """The story's step kept, and what it asks applied by the economy. A scene is told with what of its gifts went into piles."""
     save = replace(save, story=told.story)
     if not told.asks:
-        return told, settled(save, catalogue, seam)
+        return told, save
     step = seam.apply(save.economy, catalogue, facts_of(save, catalogue, seam), tuple(_change(ask) for ask in told.asks))
     if told.scenes and step.piled:
         told = steps.piled(told, step.piled)
