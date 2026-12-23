@@ -150,7 +150,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 | `return` | the coming-home scene: an opener, what was finished while the player was away (`built:<card>`; nothing if nothing was), then what is waiting |
 
 For `goal` and `built:`, the latest stretch that has any line for the slot speaks and the earlier ones don't. `return` works by
-`seq`: 1 is the opener, 2 what was finished, 3 what is waiting, and a later stretch replaces only the ones it writes. A person's
+`seq`: 1 is the opener, 2 what was finished, 3 what is waiting (a line for 2 plays with `{built}` empty if nothing was, and isn't shown if that leaves it no words), and a later stretch replaces only the ones it writes. A person's
 records in `people.jsonl` fall back: the latest stretch's are looked at first, in file order, and the first whose `when` holds is the one used.
 If none of them holds, the stretch before's are looked at, and so on. Journal lines from earlier stretches can still play,
 and so can chatter from earlier stretches of the same act. An act's chatter stops when the next act opens.
