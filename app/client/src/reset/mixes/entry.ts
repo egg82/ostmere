@@ -18,7 +18,7 @@ export function dayEntry(ctx: ScreenContext, open: (owner: string) => void): { n
     node,
     draw: (view) => {
       const day = view.days[0];
-      node.hidden = !day || view.mixes.length === 0;
+      node.hidden = !day;
       if (!day) return;
       owner = day.owner;
       const mix = view.mixes.find((m) => m.mix === day.active);
@@ -28,7 +28,7 @@ export function dayEntry(ctx: ScreenContext, open: (owner: string) => void): { n
         seg.style.width = `${(p.share / WHOLE) * 100}%`;
         return seg;
       }));
-      node.replaceChildren(el("span", "to-day-name", ctx.word("your_day")), " ", el("span", "to-day-mix", mix?.name ?? ""), strip);
+      node.replaceChildren(el("span", "to-day-name", ctx.word("your_day")), " ", el("span", "to-day-mix", mix?.name ?? (view.mixes.length === 0 ? ctx.word("new_mix") : "")), strip);
     },
   };
 }

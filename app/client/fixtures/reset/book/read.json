@@ -1437,6 +1437,10 @@
     "text": "Delete {mix}? You can't get it back."
    },
    {
+    "word": "new_mix",
+    "text": "New mix"
+   },
+   {
     "word": "delete_mix_ruled",
     "text": "A rule runs {mix}. If you delete the mix, the rule goes too."
    },
