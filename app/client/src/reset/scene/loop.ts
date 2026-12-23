@@ -5,6 +5,8 @@ import { reducedMotion } from "../../ui/dom";
 
 type Piece = Pick<Wire["Piece"], "state" | "loop">;
 type Loop = NonNullable<Piece["loop"]>;
+/** What a loop needs of a frame, which is an image on the page. */
+type Frame = { readonly style: { visibility: string }; readonly isConnected: boolean };
 
 /** The files a piece is drawn with, in the order they show. None: nothing says which. */
 export function filesOf({ state, loop }: Piece, still: boolean): string[] {
@@ -25,7 +27,7 @@ export class Loops {
     return reducedMotion();
   }
 
-  show(running: { loop: Loop; frames: HTMLElement[] }[]): void {
+  show(running: { loop: Loop; frames: Frame[] }[]): void {
     this.timers.forEach((timer) => window.clearTimeout(timer));
     this.timers = running.map(() => 0);
     running.forEach(({ loop, frames }, i) => {
