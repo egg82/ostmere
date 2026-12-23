@@ -5,18 +5,19 @@ from ..design.conditions import Fact
 from ..design.records import HOME_SEQ, HomePart, Line, Slot
 from ..design.scenes.landing import last_stage
 from ..engine.core.ids import CardId, LineKey
-from .lines import fill, speaks
+from .lines import fill, speaks, versions
 from .reading import Working
 from .state import Said
 
 
 def coming_home(work: Working, last: int) -> tuple[Said, ...]:
-    """All three parts are picked before any is said. Only what finished after `last` is named."""
+    """All three parts are picked before any is said. Only what finished after `last` is named. A line left with no words isn't
+    shown (ruling 352)."""
     built = _built(work, last)
     opener = _part(work, HomePart.OPENER, but=work.story.last_return)
-    parts = (opener, _part(work, HomePart.FINISHED) if built else None, _part(work, HomePart.WAITING))
+    parts = (opener, _part(work, HomePart.FINISHED), _part(work, HomePart.WAITING))
     lines = tuple(line for line in parts if line is not None)
-    said = tuple(Said(line.id, fill(line, work.facts, {}, built), work.now.dawn) for line in lines if line.text)
+    said = tuple(Said(line.id, words, work.now.dawn) for line in lines if (words := fill(line, work.facts, {}, built)))
     work.change(replace(work.story, last_return=opener.id if opener is not None and opener.text else None))
     for line in lines:
         work.put(line.sets)
@@ -32,6 +33,6 @@ def _part(work: Working, part: HomePart, but: LineKey | None = None) -> Line | N
 
 
 def _built(work: Working, last: int) -> tuple[CardId, ...]:
-    """Cards finished since, oldest first, that have a name to be told by."""
+    """Cards finished since, oldest first, that have words to be told in."""
     done = (f.card for f in work.story.owed if f.at > last and last_stage(work.catalogue.cards[f.card], f.stage))
-    return tuple(dict.fromkeys(card for card in done if f"built:{card}" in work.catalogue.lines))
+    return tuple(dict.fromkeys(card for card in done if any(line.text for line in versions(work.catalogue, f"built:{card}", work.facts))))

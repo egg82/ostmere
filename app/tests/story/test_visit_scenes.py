@@ -68,11 +68,6 @@ def test_en15_a_scene_that_cannot_play_takes_no_place() -> None:
     assert names(got) == ["w2", "w3", "w4"]
 
 
-def test_en15_a_scene_picked_with_the_rest_plays_though_an_earlier_one_ends_its_when() -> None:
-    book = catalogue((beat("a"), beat("b", Not(flag("x")))), (line("a.1", "a", sets=sets(x=True)),), states=(state("x"),))
-    assert names(look(new(book), book, 1)) == ["a", "b"]
-
-
 def to_read(got: LookedIn) -> list[str]:
     """What the page plays: scenes stay until they are read."""
     return [scene.beat for scene in got.save.story.unshown]

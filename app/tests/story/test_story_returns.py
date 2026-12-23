@@ -1,6 +1,9 @@
 """EN24 to EN26 and EN12: what a visit after days away opens with."""
-from ashfall_app.design.conditions import Atom, Condition, Fact, Op
-from ashfall_app.design.records import Slot
+from dataclasses import replace
+
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Op
+from ashfall_app.design.ids import BUILT
+from ashfall_app.design.records import Blank, Slot
 from ashfall_app.game.visits import LookedIn
 from ashfall_app.game.save import Save
 from tests.story.small import TWO_ID, World, beat, both, card, catalogue, flag, line, look, names, new, owe, seen, state, with_states
@@ -37,7 +40,7 @@ def test_en24_the_one_is_a_cards_first() -> None:
 
 def test_en25_each_part_from_the_latest_stretch_that_wrote_it_and_away_picks_the_version() -> None:
     new_ones = (line("new60", HOME, 1, away(60), at=TWO_ID), line("new14", HOME, 1, away(14), at=TWO_ID), line("new", HOME, 1, at=TWO_ID))
-    old = (line("old", HOME, 1), line("built", HOME, 2), line("waits", HOME, 3), line("job.b", "built:job"))
+    old = (line("old", HOME, 1), replace(line("built", HOME, 2), text="{b}", blanks={"b": Blank((Case(ALWAYS, BUILT),), "")}), line("waits", HOME, 3), line("job.b", "built:job"))
     book = catalogue((beat("a"),), (*new_ones, *old), (card("job"),), second_opens=seen("a"))
     assert said(look(new(book), book, days=3)) == ["old", "waits"]
     opened = look(new(book), book).save
