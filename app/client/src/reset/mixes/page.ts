@@ -106,9 +106,10 @@ export class MixPage implements Screen {
     if (!this.now) return;
     const before = this.now.draft.now, parts = joined(before, r);
     this.gave = { parts, by: new Map(parts.map((p) => [keyOf(refOf(p)), Math.max(0, shareOf(before, refOf(p)) - p.share)])) };
+    this.now.showing = { kind: "mix" };   // first: the edit's redraw keeps the chosen tile only if it is among those shown
     this.chosen = r;
     this.edit((d) => stepped(d, parts, false));
-    this.look({ kind: "mix" });
+    this.grid.focus();
   }
 
   private restart(): void {

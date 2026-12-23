@@ -144,6 +144,7 @@ const before = shares(p);
 press(button(p, "Add"));
 press(all(p, ".mix-tile")[0]!);
 assert.equal(all(p, ".mix-tile").length, before.length + 1);
+assert.equal(all(p, ".mix-tile")[before.length]!.getAttribute("aria-checked"), "true", "the card added is the chosen one");
 assert.ok(all(p, ".tile-gave").length > 0 && all(p, ".tile-gave")[0]!.textContent.startsWith("\u2212"));
 press(button(p, "\u21b6"));
 assert.deepEqual([shares(p), all(p, ".tile-gave").length], [before, 0]);
