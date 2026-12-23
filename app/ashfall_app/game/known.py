@@ -9,6 +9,7 @@ from ..design.effects import Effect
 from ..design.ids import ConsumerId, PersonId, StateId
 from ..design.scenes.moves import Held
 from ..economy import steps as economy_steps
+from ..economy.cardlife.parties import busy_with
 from ..economy.state import CardState, Economy
 from ..economy.steps import Change, Dawn, Step
 from ..economy.stores import Town
@@ -94,8 +95,7 @@ class FromEconomy(NothingKnown):
         return answers.get(fact)
 
     def busy(self, person: PersonId) -> CardId | None:
-        return next((card for card, state in self.economy.cards.items()
-                     if state.trip and person in (*state.trip.people, *state.trip.along)), None)
+        return busy_with(self.economy, self.catalogue, person)
 
     def measured(self, facts: Facts) -> Mapping[StateId, Value]:
         return economy_steps.measure(self.economy, self.catalogue, facts)
