@@ -34,6 +34,6 @@ def test_a_stage_is_all_the_courses_so_far_with_the_fire_between_the_far_wall_an
     got = daythree_pieces.hearth(stages)
     seen = [got.getpixel((x, 0)) for x in range(8, 8 - len(names), -1)]
     assert seen == [tone[name] for name in names]
-    shows = [daythree_pieces.flames_in(stages).getpixel((x, 0)) for x in range(9)]
+    left = daythree_pieces.flames_in(stages)
     wall, wood = 9 - names.index("near 1"), 9 - names.index("flames")
-    assert [x for x, dot in enumerate(shows) if dot[3]] == [*range(wall, wood)] and shows[wall] == tone["flames"]
+    assert left.getbbox() == (wall, 0, wood, 1) and left.getpixel((wall, 0)) == tone["flames"]

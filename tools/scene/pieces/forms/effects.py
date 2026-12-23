@@ -21,7 +21,7 @@ from pieces.recipe import States
 
 def clean_ground_ring(_: Sequence[Image.Image]) -> States:
     bare = [INKS["brownstone2"], INKS["brownstone3"]]
-    return {"patch": patch(34, 20, bare, 120, 2), "ring": patch(56, 32, bare, 120, 3, 0.55)}
+    return {"patch": patch(56, 32, bare, 50, 3), "ring": patch(56, 32, bare, 120, 3, 0.55)}
 
 
 def wet_wood(_: Sequence[Image.Image]) -> States:

@@ -23,7 +23,7 @@
 {"record": "i-0/fire_light", "piece": "fire_light", "foot": [272, 349], "layer": "light", "day": [{"when": "done:build_fireback", "state": "backed"}, {"when": "always", "state": "fire"}], "night": [{"when": "done:build_fireback", "state": "evening_backed"}, {"when": "always", "state": "evening"}], "fit": "best", "wants": null}
 {"record": "i-0/worn_ground", "piece": "worn_ground", "foot": [476, 720], "layer": "ground", "day": "paths", "night": "paths", "fit": "best", "wants": null}
 {"record": "i-1/camp_fire", "piece": "opened_fire", "foot": [272, 261], "burns": [{"state": "lit", "flames": "flames"}], "day": [{"when": "stage:clay_hearth>=1", "state": null}, {"when": "always", "state": "lit"}], "night": [{"when": "stage:clay_hearth>=1", "state": null}, {"when": "always", "state": "lit"}], "fit": "near", "wants": "its place beside the hearth, and burning as a loop"}
-{"record": "i-1/warm_stone", "layer": "ground", "day": "ring", "night": "patch", "fit": "near", "wants": "the stone itself, dark at night"}
+{"record": "i-1/warm_stone", "layer": "ground", "day": "patch", "night": "patch", "fit": "near", "wants": "the stone itself, dark at night"}
 {"record": "i-1/track", "piece": "camp_track", "foot": [287, 148], "layer": "ground", "day": "line", "night": null, "fit": "best", "wants": null}
 {"record": "i-1/stream_picture", "day": "bank", "night": null, "fit": "near", "wants": "steam over the bank"}
 {"record": "i-1/dead_field", "piece": "far_field", "foot": [291, 102], "layer": "ground", "day": "furrows", "night": null, "fit": "best", "wants": null}
