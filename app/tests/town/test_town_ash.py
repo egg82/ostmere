@@ -13,6 +13,13 @@ def test_it_is_over_all_that_shows_until_the_story_ends_it() -> None:
     assert [s and s.ash for s in seen] == [(BoxView(0, 0, 480, 288),), (BoxView(0, 0, 576, 352),), ()]
 
 
+def test_it_is_over_the_parts_that_the_picture_names_and_no_others() -> None:
+    """Ruling 542a."""
+    made = town(states=["over"], pictures=[one("town") | {"ash": "!over", "ash_over": [[0, 0, 60, 40], [60, 20, 90, 40]]}])
+    seen, ended = look(made), look(made, state__over=True)
+    assert seen and ended and (seen.ash, ended.ash) == ((BoxView(0, 0, 60, 40), BoxView(60, 20, 90, 40)), ())
+
+
 def test_a_picture_without_the_field_has_none() -> None:
     seen = look(town(pictures=[one("town")]))
     assert seen is not None and seen.ash == ()
