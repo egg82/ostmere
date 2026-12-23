@@ -2,6 +2,7 @@
 // cards and the answers that can still be changed there. One that is finished says what it became and keeps what happened (SC33).
 import { el, keyed, place, rekey, setText } from "../../ui/dom";
 import { StoreGroup } from "../head/stores";
+import { dayName } from "../mixes/entry";
 import { changeableCard, changeableOn } from "../questions/changeable";
 import { Pictured } from "../scene/picture";
 import type { Screen, ScreenContext, View } from "../shell/screen";
@@ -92,7 +93,7 @@ class PlacePage implements Screen {
   private drawHead(view: View, at: Place | undefined): void {
     const { ctx, id, way, past } = this;
     setText(this.title, id === TOWN ? view.town : at?.name ?? "");
-    if (at && ctx.fresh.marked(id, at.new)) this.title.append(" ", el("span", "news", ctx.word("new")));
+    if (at && ctx.fresh.marked(id, at.new)) this.title.append(" ", el("span", "news", ctx.word("new_entry")));
     setText(this.became, at?.became ?? "");
     this.became.hidden = !at?.became;
     const drawn = id === TOWN ? view.picture : at?.picture ?? null;
@@ -122,7 +123,7 @@ class PlacePage implements Screen {
       button.addEventListener("click", () => { this.toDay?.(d.owner); });
       return { node: button };
     });
-    for (const d of others) setText(this.buttons.get(d.owner)!.node, this.ctx.word("day_of", { person: d.name }));
+    for (const d of others) setText(this.buttons.get(d.owner)!.node, dayName(this.ctx, d));
     this.days.hidden = others.length === 0;
   }
 

@@ -195,7 +195,7 @@
 {"id": "rate_of", "kind": "heading", "text": "What changes {store}", "where": "head and stores", "serves": "SC44 SC45 SC46", "from": "new"}
 {"id": "yours", "kind": "heading", "text": "Yours", "where": "head and stores", "serves": "SC44 SC45 SC46", "from": "today:app/ashfall_app/rules/opening.toml#ui.ledger.yours"}
 {"id": "book", "kind": "heading", "text": "Book", "where": "Book", "serves": "SC51 SC52", "from": "today:app/ashfall_app/rules/opening.toml#ui.tab.book"}
-{"id": "journal", "kind": "heading", "text": "Journal", "where": "Book", "serves": "SC51 SC52", "from": "new"}
+{"id": "journal_pages", "kind": "heading", "text": "Journal", "where": "Book", "serves": "SC51 SC52", "from": "new"}
 {"id": "people", "kind": "heading", "text": "People", "where": "Book", "serves": "SC51 SC52", "from": "new"}
 {"id": "happened", "kind": "heading", "text": "What happened", "where": "Book", "serves": "SC51 SC52", "from": "new"}
 {"id": "waiting", "kind": "heading", "text": "Waiting on you", "where": "Book", "serves": "SC51 SC52", "from": "sheet:ii-3/card_waiting.1"}
@@ -216,7 +216,7 @@
 {"id": "tab_town", "kind": "button", "text": "Town", "where": "tabs", "serves": "SC1 SC3", "from": "new"}
 {"id": "tab_map", "kind": "button", "text": "Map", "where": "tabs", "serves": "SC1 SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.book.map"}
 {"id": "tab_book", "kind": "button", "text": "Book", "where": "tabs", "serves": "SC1 SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.tab.book"}
-{"id": "rules", "kind": "button", "text": "Rules", "where": "tabs", "serves": "SC1 SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.chronicle.rules"}
+{"id": "rules", "kind": "button", "text": "Rules", "where": "mix bar", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.chronicle.rules"}
 {"id": "settings", "kind": "button", "text": "Settings", "where": "tabs", "serves": "SC1 SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.settings.heading"}
 {"id": "i-1/snd_howls", "kind": "caption", "text": "One wolf howls far off, and another nearer.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "i-2/snd_wolves", "kind": "caption", "text": "Something is breathing out there, on three sides.", "where": "under the picture", "serves": "SC64", "from": "new"}

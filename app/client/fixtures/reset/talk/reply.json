@@ -1283,7 +1283,7 @@
     "text": "Dismiss"
    },
    {
-    "word": "new",
+    "word": "new_entry",
     "text": "New"
    },
    {
@@ -1593,6 +1593,10 @@
    {
     "word": "day_of",
     "text": "{person}'s day"
+   },
+   {
+    "word": "day_of_crew",
+    "text": "The day for {crew}"
    },
    {
     "word": "claims",

@@ -11,6 +11,7 @@ import { shareDock } from "./dock";
 import { stepped, undone, type Draft, type Drafts } from "./drafts";
 import { Editing, type Shown } from "./editing";
 import { effects } from "./effect";
+import { dayName } from "./entry";
 import { nameOf } from "./facts";
 import { Forecast } from "./forecast";
 import { tileGrid } from "./grid";
@@ -202,7 +203,7 @@ export class MixPage implements Screen {
     const on = this.chosen, key = on && keyOf(on);
     const mine = day.owner === view.days[0]?.owner;
     const elsewhere = this.drafts.elsewhere(mix.mix, mix.parts);
-    this.title.textContent = mine ? ctx.word("your_day") : ctx.word("day_of", { person: day.name });
+    this.title.textContent = mine ? ctx.word("your_day") : dayName(ctx, day);
     this.head.draw({
       people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, mixes: this.mixes(now), mix: mix.mix, saving: this.saving,
       undo: draft.steps.length > 0, save: this.retry !== null || now.trying().length > 0 && kept(draft.now).length > 0 && !elsewhere,

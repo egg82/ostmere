@@ -34,7 +34,7 @@ export function placesTab(ctx: ScreenContext): Screen {
       const row = rows.get(p.place)!.node;
       const name = el("span", "place-name");
       setText(name, p.name);
-      if (ctx.fresh.marked(p.place, p.new)) name.append(" ", el("span", "news", ctx.word("new")));
+      if (ctx.fresh.marked(p.place, p.new)) name.append(" ", el("span", "news", ctx.word("new_entry")));
       row.replaceChildren(name, ...(p.became === null ? [] : [el("span", "place-became", p.became)]));
       row.classList.toggle("finished", p.became !== null);
       if (p.place === up?.id) row.setAttribute("aria-current", "true");

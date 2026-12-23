@@ -20,10 +20,6 @@
 {"name": "game:meals_eaten_day", "means": "meals eaten in a day"}
 {"name": "game:meals_made_day", "means": "meals made in a day"}
 {"name": "game:days_since_post_stage", "means": "days since the post's first stage stood"}
-{"name": "game:sorrel_question_player", "means": "a question the player was asked, repeated by Sorrel"}
-{"name": "game:sorrel_question_town", "means": "a question this town was asked, repeated by Sorrel"}
-{"name": "game:sorrel_answer", "means": "what the player or somebody answered to the question Sorrel repeats"}
-{"name": "game:sorrel_who_answered", "means": "the name of who answered Sorrel's question"}
 {"name": "game:rest_days_edith", "means": "days until Edith's weeks off the spear and loads are up"}
 {"name": "game:rest_days_martin", "means": "days until Martin's weeks on bench work are up"}
 {"name": "game:pack_size", "means": "wolves in the pack"}

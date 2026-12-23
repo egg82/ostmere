@@ -112,7 +112,7 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
       const opens = next.screens.find((s) => s.screen === t.row.id)?.new === true;
       if (t.row.id === on) ctx.fresh.open(t.row.id, opens);
       const first = ctx.fresh.marked(t.row.id, opens);
-      t.count.replaceChildren(...(n > 0 ? [String(n), el("span", "heard-only", ` ${ctx.word("new")}`)] : first ? [ctx.word("new")] : []));
+      t.count.replaceChildren(...(n > 0 ? [String(n), el("span", "heard-only", ` ${ctx.word("new_entry")}`)] : first ? [ctx.word("new_entry")] : []));
       t.count.hidden = n === 0 && !first;
     }
   }

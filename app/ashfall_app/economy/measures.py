@@ -4,7 +4,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 
 from ..design.catalogue import Catalogue
-from ..design.conditions import Fact, Value
+from ..design.conditions import Atom, Condition, Fact, Op, Value
 from ..design.ids import StateId
 from ..design.records import Question
 from ..engine.core.ids import StoreId
@@ -129,6 +129,10 @@ def _all(kind: str) -> Row:
     return Row(lambda seen: _kinds(seen.town, tuple(seen.town.plan.catalogue.questions.values()))[kind])
 
 
+DAYS: Mapping[StateId, Condition] = {StateId("grown_days"): Atom(Fact.STATE, "table_way", Op.IS, "grown")}
+"""Counts of the dawns that their condition holds at, which economy/night.py adds to. A tally of the state's own name."""
+
+
 ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "no_meal": Row(_no_meal), "wood_out": _out("dry_wood"), "charwood_out": _out("charwood"), "no_fat": _out("fat"),
     "no_pelts": _under("pelts", 1), "ash_short": _under("pale_ash", 10), "ash_some": _at_least("pale_ash", 1),
@@ -142,10 +146,9 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "plays_no": Row(_mostly("no")), "plays_left": Row(_mostly("left")), "tally_mixed": Row(_mixed),
     OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW),
     "asked_yes": _all("yes"), "asked_no": _all("no"), "asked_left": _all("left"),
-}.items()}
+}.items()} | {name: Row(lambda seen, name=name: seen.town.economy.tallies.get(name, 0)) for name in DAYS}
 
 OWED: Mapping[str, tuple[str, ...]] = {
-    "L3": ("game:sorrel_answer",),
     "E3": ("heap", "near_roots", "short_night", "bar_full", "jobs_over", "last_work", "trade_most", "trade_least",
            "trade_tried_all", "vincent_high", "anne_high", "ursula_high", "oliver_high"),
     "E4": ("cart_size", "larder_bare", "runs_down", "road_cleared"),

@@ -19,13 +19,15 @@ Pair = tuple[str, str]
 
 
 def asked(sheets: Path = SHEETS) -> set[Pair]:
-    """Every person and pose of the people records; a record with a `piece` is about those pieces."""
+    """Every person and pose of the people records; a record with a `piece` is about those pieces. Where `before` gives
+    the pose, it is another record's (format.md), and this one's words are only for a reader."""
     out: set[Pair] = set()
     for f in sorted(sheets.glob("*/people.jsonl")):
         for record in map(json.loads, f.read_text().splitlines()):
             piece = record.get("piece") or record["person"]
             for who in [piece] if isinstance(piece, str) else piece:
-                out |= {(who, record[t]["pose"]) for t in ("day", "night") if record[t]}
+                out |= {(who, record[t]["pose"]) for t in ("day", "night")
+                        if record[t] and "pose" not in (record[t].get("before") or {})}
     return out
 
 
@@ -86,6 +88,15 @@ def pose_problems(table: list[dict[str, Any]], wanted: set[Pair], states: Mappin
 def test_every_pose_asked_has_one_row_naming_a_state_that_is_made(states: dict[str, set[str]]):
     assert len(states) > 60 and len(asked()) > 1000
     assert pose_problems(rows(), asked(), states) == []
+
+
+def test_a_pose_taken_from_the_record_before_is_not_asked(tmp_path: Path):
+    side = {"pose": "sits"}
+    records = [{"person": "a", "day": side, "night": side | {"pose": "as before", "before": {"pose": "day"}}},
+               {"person": "a", "day": {"pose": "stands", "before": {"spot": "day"}}, "night": None}]
+    (tmp_path / "i-1").mkdir()
+    (tmp_path / "i-1/people.jsonl").write_text("".join(json.dumps(r) + "\n" for r in records))
+    assert asked(tmp_path) == {("a", "sits"), ("a", "stands")}
 
 
 def test_planted_faults_in_the_poses_are_caught():

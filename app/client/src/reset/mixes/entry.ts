@@ -4,6 +4,11 @@ import type { ScreenContext, View } from "../shell/screen";
 import { hueOf } from "./bar";
 import { WHOLE } from "./shares";
 
+/** Whose day it is, by the word for a person or for a crew. */
+export function dayName(ctx: ScreenContext, day: View["days"][number]): string {
+  return day.is_crew ? ctx.word("day_of_crew", { crew: day.name }) : ctx.word("day_of", { person: day.name });
+}
+
 export function dayEntry(ctx: ScreenContext, open: (owner: string) => void): { node: HTMLElement; draw(view: View): void } {
   const node = el("button", "to-day");
   node.type = "button";
