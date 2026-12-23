@@ -1,0 +1,119 @@
+# What people hold. `art` is a recipe's state, part 1 being the sheet of small icons; `grip` is its pixel that is in the hand;
+# `hand` is "one" (at the side) or "both" (before the body). Drawn as held by somebody facing left.
+
+[lamp]
+art = { rows = "..ooo.. .o...o. .oiiio. oefffeo oeffeeo oefffeo .oiiio. .ooooo.", o = "outline", i = "iron1", e = "glow", f = "white" }
+grip = [3, 0]
+
+[spade]
+art = "1 | sub 144 928 16 16 | swap purple+red wood"
+grip = [9, 6]
+hand = "both"
+
+[drain_spade]
+art = "1 | sub 160 928 16 16 | swap purple+red wood"
+grip = [9, 6]
+hand = "both"
+
+[rake]
+art = "1 | sub 96 928 16 16 | swap purple+red wood | swap blue+green iron | size 21 21"
+grip = [13, 8]
+hand = "both"
+
+[broom]
+art = "1 | sub 80 928 16 16 | swap purple+red+brown wood | swap yellow+brown thatch"
+grip = [10, 6]
+hand = "both"
+
+[axe]
+art = "1 | sub 64 448 16 16 | swap blue+green+grey iron | swap purple+red wood | flip"
+grip = [10, 9]
+
+[hammer]
+art = "1 | sub 0 928 16 16 | swap purple+red wood | flip"
+grip = [10, 8]
+
+[knife]
+art = "1 | sub 16 448 16 16 | sub 4 1 11 12 | flip | size 8 8"
+grip = [6, 7]
+
+[needle]
+art = ["rect 13 9 stonedark", "rect 13 1 stone", "rect 1 9 outline", "rect 1 9 outline | at 12 0", "rect 13 1 outline | at 0 8", "rect 1 1 pale | each 2,5 4,4 6,5 8,4 10,5"]
+grip = [6, 3]
+hand = "both"
+
+[book]
+art = { rows = ".oooo.oooo. oppppsppppo opllpspllpo oppppsppppo opllpsplppo ooooooooooo .bbbbbbbbb.", o = "outline", p = "pale", s = "linen1", l = "linen2", b = "tan1" }
+grip = [5, 4]
+hand = "both"
+
+[paper]
+art = { rows = "ooooooo opppppo opllppo opppppo oplllpo opppppo ooooooo", o = "outline", p = "pale", l = "linen1" }
+grip = [3, 4]
+hand = "both"
+
+[bowl]
+art = { rows = ".sssssss. obbbbbbbo owwwwwwwo .owwwwwo. ..ooooo..", o = "outline", b = "broth2", w = "wood", s = "woodlight" }
+grip = [4, 2]
+hand = "both"
+
+[spoon]
+art = { rows = "....ow. ....ow. ...ow.. ...ow.. ..ow... ..ow... .www... oww.... ow.....", o = "wooddark", w = "woodlight" }
+grip = [5, 1]
+
+[spear]
+art = { rows = ".s. sls sls osd .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w. .w.", s = "iron2", l = "iron3", d = "iron1", o = "outline", w = "wood" }
+grip = [1, 30]
+
+[stick]
+art = { rows = ".ww ww. .w. .w. .w. .w. .d. .w. .w. .w. .w. .w. .d. .w. .w. .w. .w. .w.", w = "wood", d = "wooddark" }
+grip = [1, 8]
+
+[wood]
+art = ["rect 17 2 wood | each 0,1 1,3 0,5", "rect 17 1 wooddark | each 0,3 1,5 0,7", "rect 2 2 woodlight | each 0,1 1,3 0,5", "rect 2 7 cord | at 11 1"]
+grip = [8, 4]
+hand = "both"
+
+[sack]
+art = "1 | sub 0 256 16 16 | swap purple+red+brown sacking | trim"
+grip = [5, 5]
+hand = "both"
+
+[box]
+art = "1 | sub 64 256 16 16 | swap purple+red+brown+green wood | trim"
+grip = [6, 7]
+hand = "both"
+
+[pail]
+art = { rows = "..ooo.. .o...o. o.....o ooooooo owwbbbo oiiiiio owwbbbo .obbbo. .ooooo.", o = "outline", w = "woodlight", b = "wood", i = "iron1" }
+grip = [3, 0]
+
+[net]
+art = "1 | sub 208 384 16 16 | swap any cord | trim"
+grip = [6, 4]
+hand = "both"
+
+[hide]
+art = ["rect 13 10 hide2", "rect 13 1 hide0", "rect 1 10 hide0", "rect 1 10 hide0 | at 12 0", "rect 11 1 hide3 | at 1 2", "rect 3 1 hide0 | each 0,9 5,9 10,9", "rect 2 1 hide1 | each 3,8 8,8"]
+grip = [6, 3]
+hand = "both"
+
+[stone]
+art = { rows = "..oooo.. .olllso. ollsssdo osssssdo .oddddo. ..oooo..", o = "outline", l = "stone3", s = "stone2", d = "stone1" }
+grip = [4, 3]
+hand = "both"
+
+[fiddle]
+art = "1 | sub 64 400 16 16 | swap purple+red+brown+yellow wood | flip"
+grip = [7, 8]
+hand = "both"
+
+[baby]
+art = { rows = ".oooooooo. oppfffpllo oppefeplpo oplfffllpo .oooooooo.", o = "outline", p = "linen3", l = "linen2", f = "hide3", e = "ink" }
+grip = [5, 2]
+hand = "both"
+
+[great_coat]
+art = ["rect 27 12 outline", "rect 25 10 stonedark | at 1 1", "rect 25 2 stone | at 1 1", "rect 1 8 outline | each 8,4 18,4", "rect 1 1 pale | each 3,7 5,7 7,7 10,6 12,6 14,6 16,6 20,7 22,7"]
+grip = [13, 4]
+hand = "both"
