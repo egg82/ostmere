@@ -1,8 +1,8 @@
 // In the opening the page draws only the parts that have opened, and one that opens moves nothing from under the player (View.opened).
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import type { FakeEl } from "../fake-dom";
-import { page, payload, type Page } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import { fakeDocument, type FakeEl } from "../../fake-dom";
+import { page, payload, type Page } from "../page";
 
 type View = Wire["View"];
 const base = payload<Wire["Shown"]>("first_day").view;
@@ -55,9 +55,10 @@ for (const [room, long] of [[1000, ""], [18, "842px"]] as const) {
   take(q, at([]));
   const moved: number[] = [];
   let scrolled = 0, opened = false;
-  const body = (document as unknown as { body: { style: { minHeight?: string } } }).body;
+  const { style } = fakeDocument.body;
+  style["minHeight"] = "";
   Object.assign(document, { documentElement: { scrollHeight: 800, style: { setProperty: () => undefined } } });
-  Object.assign(window, { scrollBy: (_: number, y: number) => { const by = Math.min(y, (body.style.minHeight ? 1000 : room) - scrolled); scrolled += by; moved.push(by); } });
+  Object.assign(window, { scrollBy: (_: number, y: number) => { const by = Math.min(y, (style["minHeight"] ? 1000 : room) - scrolled); scrolled += by; moved.push(by); } });
   const leaf = q.root.querySelectorAll(".work-card *").find((n: FakeEl) => n.children.length === 0)!;
   leaf.getBoundingClientRect = () => {
     const top = (opened ? 260 : 200) - scrolled;
@@ -66,7 +67,7 @@ for (const [room, long] of [[1000, ""], [18, "842px"]] as const) {
   };
   take(q, at(["mix"]));
   assert.equal(scrolled, 60);
-  assert.equal(body.style.minHeight ?? "", long);
+  assert.equal(style["minHeight"], long);
   const times = moved.length;
   take(q, at(["mix"]));
   assert.equal(moved.length, times, "nothing opened");
