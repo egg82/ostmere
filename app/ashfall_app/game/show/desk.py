@@ -40,7 +40,7 @@ class Words:
         self.causes: dict[str, list[tuple[Condition, str]]] = {}
         """A word that changes later has a row for each time, in the order they are written."""
         for s in catalogue.screens:
-            if s.kind == "ui-words" and s.fields["kind"] == "cause":
+            if s.kind == "ui-words" and s.id.startswith("cause:"):
                 self.causes.setdefault(s.id.partition(":")[2], []).append((s.when, str(s.fields["text"])))
         self.page = own_words(catalogue)
         self.people = catalogue.named
