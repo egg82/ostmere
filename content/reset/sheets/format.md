@@ -435,6 +435,7 @@ The first two days are the stretch `i-0`. The files and fields below, `second_da
 - A word that only the opening's `targets.jsonl` has can't be used by another stretch's rate.
 - `"lands": "now"` on a beat: the scene comes in the instant its `when` holds. It can't be `at_once` or `repeats`, and may have no words.
 - `"again": "tap"` on a card: each tap does it again.
+- `"glows": true` on a card: it glows until it is first done. Only one does at a time, the first in file order that can be started, and it goes on glowing while something else has the hands. A tap on it cuts in on a line that the queue or a rule runs.
 - `"passes": true` on a card: nobody does it, and its `work_hh`, which is over 0, goes by itself. It has no `who`, `crew`, `hours_out`, `at_share`, `kind`, `lands` or `at_once`, and takes no `own_days`. It may have no label.
 - `"skill": null` on a standing card: it trains nothing.
 - An offer may leave out `told` and `holds`.
