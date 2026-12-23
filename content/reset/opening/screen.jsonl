@@ -6,3 +6,5 @@
 {"id": "stool", "when": "done:make_stool", "lines": [], "why": "opening.toml features"}
 {"id": "fireback", "when": "done:build_fireback", "lines": [], "why": "opening.toml features"}
 {"id": "keeps_going", "when": "done:evening", "lines": [], "why": "opening.toml features"}
+{"id": "night", "when": "seen:t_nightfall", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "morning", "when": "seen:t_morning", "lines": [], "why": "days/week_one/day_one.toml features"}

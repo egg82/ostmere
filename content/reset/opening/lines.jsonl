@@ -36,6 +36,11 @@
 {"id": "l_fireback", "in": "build_fireback@1", "seq": 1, "who": "telling", "when": "always", "text": "stones stacked at the fire's back. its heat comes off them onto your face.", "from": "old:l_fireback"}
 {"id": "c_read_by_fire", "in": "card:read_by_fire", "seq": 1, "who": "telling", "when": "always", "text": "Read by the fire", "from": "old:c_read_by_fire"}
 {"id": "l_read", "in": "read_by_fire@1", "seq": 1, "who": "telling", "when": "always", "text": "by firelight, the first page after the torn ones isn't quite blank. something drawn on one of the lost pages has pressed through: circles, round a circle.", "from": "old:l_read"}
+{"id": "c_sit_up", "in": "card:sit_up", "seq": 1, "who": "telling", "when": "always", "text": "Sit up with the fire", "from": "old:c_sit_up"}
+{"id": "l_sit_up", "in": "sit_up@1", "seq": 1, "who": "telling", "when": "always", "text": "the ridge's light holds still. you keep your fire low.", "from": "old:l_sit_up"}
+{"id": "c_look_out", "in": "card:look_out", "seq": 1, "who": "telling", "when": "always", "text": "Look out past the gap", "from": "old:c_look_out"}
+{"id": "l_look_out_1", "in": "look_out@1", "seq": 1, "who": "telling", "when": "always", "text": "fog fills the valley below, steam rising through it. old fields, still in rows.", "from": "old:l_look_out_1"}
+{"id": "l_look_out_2", "in": "look_out@1", "seq": 2, "who": "telling", "when": "always", "text": "the ridge, where the light was: something dark and square.", "from": "old:l_look_out_2"}
 {"id": "c_cook_roots", "in": "card:cook_roots", "seq": 1, "who": "telling", "when": "always", "text": "Roast roots", "from": "old:c_roast_roots"}
 {"id": "up_cook_roots", "in": "card:cook_roots", "seq": 3, "who": "telling", "when": "always", "text": "a full belly for a while", "from": "old:up_cook_roots"}
 {"id": "c_weave_wattle", "in": "card:weave_wattle", "seq": 1, "who": "telling", "when": "always", "text": "Weave wattle", "from": "old:c_weave_wattle"}
@@ -58,8 +63,18 @@
 {"id": "l_stool_first", "in": "t_stool_first", "seq": 1, "who": "telling", "when": "always", "text": "you built the seat first. the open fire eats wood while you sit.", "from": "old:l_stool_first"}
 {"id": "l_fireback_first", "in": "t_fireback_first", "seq": 1, "who": "telling", "when": "always", "text": "the fire got a back to lean on before you got a stool. you read kneeling.", "from": "old:l_fireback_first"}
 {"id": "l_settled", "in": "t_settled", "seq": 1, "who": "telling", "when": "always", "text": "it's starting to look like somewhere to stay. you eat from the roots as you go, a little at a time.", "from": "old:l_settled"}
+{"id": "l_night_1", "in": "t_h1", "seq": 1, "who": "telling", "when": "always", "text": "no sound from the ridge. the light up there stays low.", "from": "old:l_night_1"}
+{"id": "l_night_2", "in": "t_h1", "seq": 2, "who": "telling", "when": "always", "text": "one howl, a long way off. the air is so still you hear it end.", "from": "old:l_night_2"}
+{"id": "l_morning", "in": "t_morning", "seq": 1, "who": "telling", "when": "always", "text": "morning. the light on the ridge is out. your fire lasted the night.", "from": "old:l_morning"}
+{"id": "l_wire_1", "in": "t_wire_1", "seq": 1, "who": "telling", "when": "always", "text": "wire from the ruins. it rings when you flick it.", "from": "old:l_wire_1"}
+{"id": "l_wire_2", "in": "t_wire_2", "seq": 1, "who": "telling", "when": "always", "text": "a second wire. you work the kinks out.", "from": "old:l_wire_2"}
+{"id": "l_wire_3", "in": "t_wire_3", "seq": 1, "who": "telling", "when": "always", "text": "more wire, stiff with rust at one end.", "from": "old:l_wire_3"}
+{"id": "l_wc_faster", "in": "t_wc_4", "seq": 1, "who": "telling", "when": "always", "text": "you stop fighting the grain. the wood comes quicker.", "from": "old:l_wc_faster"}
+{"id": "l_deadfall", "in": "t_deadfall", "seq": 1, "who": "telling", "when": "always", "text": "you cut into a birch long down. it's dry to the heart.", "from": "old:l_deadfall"}
 {"id": "l_camp_1", "in": "camp_1", "seq": 1, "who": "telling", "when": "always", "text": "you've stopped tripping on the rubble.", "from": "old:l_camp_1"}
 {"id": "l_camp_2", "in": "camp_2", "seq": 1, "who": "telling", "when": "always", "text": "you could find anything here in the dark. there isn't much to find.", "from": "old:l_camp_2"}
+{"id": "l_camp_3", "in": "camp_3", "seq": 1, "who": "telling", "when": "always", "text": "seven lengths of wet wood fit along the wall now. you know which seven.", "from": "old:l_camp_3"}
+{"id": "aim_food", "in": "goal", "seq": 1, "who": "telling", "when": "seen:t_morning", "text": "find food that isn't roots.", "from": "old:aim_food"}
 {"id": "aim_night", "in": "goal", "seq": 1, "who": "telling", "when": "done:evening", "text": "see the night out.", "from": "old:aim_night"}
 {"id": "aim_stay", "in": "goal", "seq": 1, "who": "telling", "when": "done:knap_edge", "text": "make this somewhere you could stay.", "from": "old:aim_stay"}
 {"id": "aim_alive", "in": "goal", "seq": 1, "who": "telling", "when": "done:strike_fire", "text": "keep the fire alive, and yourself.", "from": "old:aim_alive"}

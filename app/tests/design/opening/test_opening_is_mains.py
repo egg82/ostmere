@@ -1,4 +1,4 @@
-"""Up to H1, the opening's sheets against the three rule files of the old game: every word, cost and time, whole and in order."""
+"""Up to the first morning, the opening's sheets against the three rule files of the old game: every word, cost and time, whole and in order."""
 import json
 import tomllib
 from fractions import Fraction
@@ -11,9 +11,15 @@ from tests.design.opening.opening_sheets import OPENING, Row, rows
 
 RULES = Path(__file__).resolve().parents[3] / "ashfall_app" / "rules"
 FILES = ("opening.toml", "days/week_one/day_one.toml", "days/week_one/day_two.toml")
-BY_H1 = {"cards": {"cook_roots", "weave_wattle", "screen_fire"}, "triggers": {"t_cook", "t_night", "t_screen_open"},
-         "stores": {"wattle", "wire", "tinder_fungus", "night"}, "standing": {"night"}, "aims": {"aim_night"}}
-"""What day_one.toml opens no later than H1. The recorded play says so: tests/game/opening."""
+BY_MORNING = {
+    "cards": {"cook_roots", "weave_wattle", "screen_fire", "sit_up", "look_out"},
+    "triggers": {"t_cook", "t_night", "t_screen_open", "t_h1", "t_nightfall", "t_first_light_shown", "t_morning", "t_deadfall",
+                 *(f"t_wire_{n}" for n in (1, 2, 3)), *(f"t_wc_{n}" for n in range(4, 9))},
+    "stores": {"wattle", "wire", "tinder_fungus", "night"}, "standing": {"night"}, "aims": {"aim_night", "aim_food"},
+    "features": {"night", "morning"}}
+"""What day_one.toml opens no later than the first morning. The recorded play says so: tests/game/opening."""
+CAMP_LEVELS = 3
+"""How many levels of the camp have come by then."""
 CARRIED = {"cards": {"id", "label_key", "stage_key", "upside_key", "work_s", "cap", "inputs", "requires", "line_keys", "outcome",
                      "finished", "skill", "xp_per_hour"},
            "triggers": {"id", "when", "requires", "outcome"}, "chips": {"id", "when", "on_line_key"},
@@ -29,7 +35,7 @@ def main() -> tuple[dict[str, Any], ...]:
 
 
 def old(kind: str) -> list[Row]:
-    return [*main()[0][kind], *(r for r in main()[1].get(kind, ()) if r["id"] in BY_H1.get(kind, ()))]
+    return [*main()[0][kind], *(r for r in main()[1].get(kind, ()) if r["id"] in BY_MORNING.get(kind, ()))]
 
 
 def words() -> dict[str, str]:
@@ -77,12 +83,25 @@ def test_cards_stand_in_order_with_their_times_and_costs() -> None:
             assert last == cost, card["id"]
 
 
+def camp_levels() -> list[dict[str, Any]]:
+    """In order; a held level gives way to the later file's at the same mark."""
+    found = {n["at_items"]: n for d in main() for n in (*d.get("camp", {}).get("levels", ()), *d.get("camp_levels", ()))}
+    return [found[at] for at in sorted(found)][:CAMP_LEVELS]
+
+
 def test_what_a_level_of_the_camp_does_to_the_rack() -> None:
-    level, row = main()[0]["camp"]["levels"][0], by_source("play", "source", "cards")["lay_to_dry"]
-    assert [c["inputs"] for c in row["inputs"]] == [{"damp_wood": level["pays_to"]}, {"damp_wood": level["pays_from"]}]
-    assert [(p["what"], p["amount"]) for p in row["pays"]] == [("dry_wood", level["pays_to"]), ("dry_wood", level["pays_from"])]
+    row = by_source("play", "source", "cards")["lay_to_dry"]
+    levels = [(n, v) for n, v in enumerate(camp_levels(), 1) if {m["id"] for m in v["modifiers"]} == {"lay_to_dry"}]
+    (low, first), (high, second) = levels
+    top, middle = f"camp_level_{high}", f"camp_level_{low}"
+    amounts = [second["pays_to"], first["pays_to"], first["pays_from"]]
+    assert second["pays_from"] == first["pays_to"]
+    assert [(c["when"], c["inputs"]) for c in row["inputs"]] == [
+        (w, {"damp_wood": n}) for w, n in zip((top, middle, "always"), amounts, strict=True)]
+    assert [(p["when"], p["what"], p["amount"]) for p in row["pays"]] == [
+        (w, "dry_wood", n) for w, n in zip((top, f"{middle} & !{top}", f"!{middle}"), amounts, strict=True)]
     made = items(next(c for c in old("cards") if c["id"] == "lay_to_dry")["outcome"]["stores"])
-    assert made == {"dry_wood": level["pays_from"]}
+    assert made == {"dry_wood": first["pays_from"]}
 
 
 def camp_cap() -> int:
@@ -114,7 +133,8 @@ def test_clocks_take_mains_time() -> None:
 
 
 def test_a_level_of_a_skill_takes_mains_work() -> None:
-    curve, paces = main()[0]["curve_items"], {c["skill"]: c["xp_per_hour"] for c in old("cards") if "xp_per_hour" in c}
+    curve = [n for d in main()[:2] for n in d["curve_items"]]
+    paces = {c["skill"]: c["xp_per_hour"] for c in old("cards") if "xp_per_hour" in c}
     tops = [r for r in rows("rates") if r["acts"]["on"] == "top"]
     assert len(tops) == len(curve) * len(paces)
     for skill, pace in paces.items():
@@ -149,6 +169,47 @@ def test_a_trigger_gives_and_says_what_it_did() -> None:
         assert {g["what"]: g["amount"] for g in sheet[name].get("gives", ())} == items(outcome.get("stores", [])), name
         felt = [chips[trigger["when"]["id"]]] if trigger["when"]["id"] in chips else []
         assert said(name) == [*outcome.get("line_keys", ()), *felt], name
+        paid = [r["value"] for r in rows("owed") if (r["kind"], r["id"], r["field"]) == ("triggers", name, "modifiers")]
+        assert paid == outcome.get("modifiers", []), name
+
+
+def test_a_trigger_of_the_night_comes_when_mains_does() -> None:
+    """Each by its own level, or by the clock's own step."""
+    sheet, levels = by_source("beats", "serves", "triggers"), {r["state"]: r for r in rows("thresholds")}
+    late = [t for t in main()[1]["triggers"] if t["id"] in sheet and t["when"]["subject_kind"] in ("store", "skill_level")]
+    assert len(late) == 13
+    for trigger in late:
+        asked, when = trigger["when"], sheet[trigger["id"]]["when"]
+        assert asked["test"] == "at_least"
+        if asked["subject_kind"] == "store":
+            assert when == f"stage:{asked['id']}>={asked['value']}", trigger["id"]
+        else:
+            row = levels[when]
+            assert (row["measures"], row["of"], row["set"], row["level"]) == ("skill", asked["id"], "at_least", asked["value"])
+
+
+def test_a_card_opens_waits_and_shuts_with_mains_triggers() -> None:
+    """A card that a trigger retires with nothing in its place is no longer offered once that trigger has come."""
+    sheet, gone = by_source("play", "source", "cards"), 0
+    told = {f"seen:{t['id']}": t["outcome"].get("unlocks", []) for t in main()[1]["triggers"]}
+    for card in main()[1]["cards"]:
+        if card["id"] not in ("sit_up", "look_out"):
+            continue
+        row = sheet[card["id"]]
+        opens, _, shuts = row["when"].partition(" & !")
+        assert set(opens.split(" | ")) == {w for w, us in told.items() for u in us if (u["unlock_kind"], u["id"]) == ("card", card["id"])}
+        assert {shuts} - {""} == {w for w, us in told.items() for u in us if (u["unlock_kind"], u["id"]) == ("retired", card["id"])}
+        gone += bool(shuts)
+        waits = [f"stage:{r['id']}>={r['value']}" for r in card.get("requires", ())]
+        assert [n["until"] for n in row.get("needs", ())] == waits
+    assert gone == 1
+
+
+def test_the_page_and_the_goal_change_with_mains_triggers() -> None:
+    told = {u["id"]: f"seen:{t['id']}" for t in main()[1]["triggers"] for u in t["outcome"].get("unlocks", ()) if u["unlock_kind"] == "feature"}
+    page, goals = {r["id"]: r["when"] for r in rows("screen")}, [r for r in rows("lines") if r["in"] == "goal"]
+    assert [r["id"] for r in goals] == [a["text_key"] for a in reversed(old("aims"))]
+    assert (page["night"], page["morning"], goals[0]["when"]) == (told["night"], told["morning"], told["morning"])
 
 
 def test_levels_are_mains() -> None:
@@ -156,7 +217,8 @@ def test_levels_are_mains() -> None:
     for chip in main()[0]["chips"]:
         row, when = levels[chip["id"]], chip["when"]
         assert (row["of"], row["set"], row["level"], row["ends"]) == (when["id"], when["test"], when["value"], when["release"])
-    for n, level in enumerate(main()[0]["camp"]["levels"][:2], 1):
+    assert not [level for level in camp_levels() if level.get("held")]
+    for n, level in enumerate(camp_levels(), 1):
         assert levels[f"camp_level_{n}"]["level"] == level["at_items"]
         assert said(f"camp_{n}") == level["line_keys"]
     asked = [t for r in (*old("cards"), *old("triggers")) for t in (r.get("when"), *r.get("requires", ()))
