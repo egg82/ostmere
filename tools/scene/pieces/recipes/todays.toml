@@ -121,7 +121,6 @@ line = { today = "day_eight.dayeight_world.scored_line" }
 
 [wall_gate]
 shut = { today = "day_eight.dayeight_made.gate" }
-wide = ["shut | trim | size 56 44", "rect 5 44 woodlight | at 51 0", "rect 1 44 wood1 | at 51 0"]
 
 [road_smokes]
 smokes = { today = "day_eight.dayeight_world.road_smoke walls" }

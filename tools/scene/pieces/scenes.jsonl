@@ -561,7 +561,7 @@
 {"record": "iii-9/great_cart_out", "piece": "carts_and_sleds", "day": "loaded", "night": "loaded", "fit": "near", "wants": "iron tyres, and a load that sits in the cart"}
 {"record": "iii-9/two_new_carts", "piece": "carts_and_sleds", "day": "two_tyred", "night": "two_tyred", "fit": "near", "wants": "new iron tyres and clean oak sides"}
 {"record": "iii-9/rope_gate", "day": "gate_roped", "night": "gate_roped", "fit": "near", "wants": "the gap where one post is gone, and the lamp by night"}
-{"record": "iii-9/wide_gate", "piece": "wall_gate", "day": "wide", "night": "wide", "fit": "near", "wants": "a wider gate drawn as one, with its longer bar by night"}
+{"record": "iii-9/wide_gate", "piece": "larder_doors", "day": "wide_gate", "night": "wide_gate", "fit": "near", "wants": "a wider gate drawn as one, with its longer bar by night"}
 {"record": "iii-9/kates_row", "day": "table", "night": "table", "fit": "best", "wants": null}
 {"record": "iii-9/dig_hole", "day": [{"when": "stage:dig>=3", "state": "ladder_3"}, {"when": "stage:dig>=2", "state": "ladder_2"}, {"when": "always", "state": "ladder_1"}], "night": [{"when": "stage:dig>=3", "state": "ladder_3"}, {"when": "stage:dig>=2", "state": "ladder_2"}, {"when": "always", "state": "ladder_1"}], "fit": "near", "wants": "the props, and the ladder lying on the grass"}
 {"record": "iii-9/fallen_bank", "day": "bank", "night": "bank", "fit": "best", "wants": null}
