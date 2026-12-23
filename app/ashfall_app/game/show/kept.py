@@ -1,9 +1,11 @@
 """The words for why somebody, or a whole party, can't go, and for what a card of the opening waits for."""
 from collections.abc import Iterable, Mapping
 
+from ...design.cards import Card
 from ...design.conditions import Atom, Condition, Fact, Join, Op
+from ...design.effects import StoreTarget
 from ...design.ids import StateId
-from ...design.parts.levels import Measures
+from ...design.parts.levels import Level, Measures
 from ...economy.cards import state_of
 from ...economy.skills.tops import NEW, reach
 from ...economy.stores import amount_in
@@ -83,12 +85,49 @@ def _said(d: Desk, part: Condition) -> str | None:
     if level is None or level.at_most:
         return None
     if level.measures is Measures.SKILL:
-        there = reach(d.save.economy.skills.get(SkillId(level.of), NEW), d.catalogue.effects).level
-        return _worded(d, "skill", d.words.own.get(f"skill:{level.of}"), int(level.level), there)
+        return _skill(d, level)
+    if level.measures is Measures.STORE and (found := found_at(d, (StoreId(level.of),))):
+        return found
     if level.measures is Measures.STORE and StoreId(level.of) in d.stores:
         there = amount_in(d.save.economy, StoreId(level.of)) // QUANTITY_SCALE
         return _worded(d, "store", d.words.own.get(f"item:{level.of}"), int(level.level), there)
     return None
+
+
+def found_at(d: Desk, short: Iterable[StoreId]) -> str | None:
+    """The level that the next of the first of these comes with: the lowest that a scene not yet played waits for, of a skill
+    the player has opened, with all else it waits for holding. None where a card on screen makes the store."""
+    for store in short:
+        if any(_makes(d, card, store) for card in d.cards):
+            continue
+        waited = [level for beat in d.catalogue.beats.values()
+                  if beat.id not in d.save.story.seen and any(m.store == store and not m.takes and d.facts.holds(m.when) for m in beat.moves)
+                  and (level := _level_waited(d, beat.when))]
+        if waited:
+            return _skill(d, min(waited, key=lambda level: (level.level, level.of)))
+    return None
+
+
+def _makes(d: Desk, card: Card, store: StoreId) -> bool:
+    return (store in card.brings or card.standing is not None and any(s == store for s, _ in card.standing.makes)
+            or any(isinstance(t, StoreTarget) and t.store == store for pay, _ in card.pays if d.facts.holds(pay.when) for t in pay.reaches))
+
+
+def _level_waited(d: Desk, when: Condition) -> Level | None:
+    """The skill level that is all `when` still lacks."""
+    lacking = [part for part in _parts(when) if not d.facts.holds(part)]
+    if len(lacking) != 1 or not isinstance(part := lacking[0], Atom) or part.fact is not Fact.STATE:
+        return None
+    state = d.catalogue.states.get(StateId(part.name))
+    level = state.level if state else None
+    if level is None or level.at_most or level.measures is not Measures.SKILL or SkillId(level.of) not in d.save.economy.skills:
+        return None
+    return level
+
+
+def _skill(d: Desk, level: Level) -> str | None:
+    there = reach(d.save.economy.skills.get(SkillId(level.of), NEW), d.catalogue.effects).level
+    return _worded(d, "skill", d.words.own.get(f"skill:{level.of}"), int(level.level), there)
 
 
 def _worded(d: Desk, kind: str, name: str | None, n: int | None = None, have: int | None = None) -> str | None:
