@@ -25,9 +25,9 @@ from ...story.reading import Working
 from ..blanks import numbers
 from ..drawn import Picture
 from ..known import FromEconomy, Seam
-from ..met import met
 from ..save import Save
 from ..town import picture, town_light
+from ..town.met import met
 from ..town.now import now_of
 from .before import before, unread
 from .own import own_words

@@ -16,7 +16,7 @@ from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import new_save
 from ashfall_app.game.save import Save
 from tests.economy.small import HOUR, card, rate
-from tests.game.acquainted import knows
+from tests.game.shown.acquainted import knows
 from tests.story import small as story
 from tests.story.small import flag, sets
 

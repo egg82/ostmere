@@ -24,7 +24,7 @@ from ashfall_app.game.show.seen import card_looks
 from ashfall_app.game.work import CardChange, Matters, Named
 from ashfall_app.story.state import Asked, Finish, Result, Said, Scene, Since
 from tests.economy.small import line, rate
-from tests.game.acquainted import knows
+from tests.game.shown.acquainted import knows
 from tests.game.shown.leaks import leaks
 from tests.story import small
 

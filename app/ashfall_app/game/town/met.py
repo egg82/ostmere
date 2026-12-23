@@ -1,12 +1,12 @@
 """Whom the player has met (SC52): nobody else is named to them anywhere."""
 from collections.abc import Iterator, Set
 
-from ..design.catalogue import Catalogue
-from ..design.ids import PLAYER, PersonId
-from ..engine.core.ids import LineKey
-from ..story.state import Said, Story
-from .drawn import Picture
-from .page import Page
+from ...design.catalogue import Catalogue
+from ...design.ids import PLAYER, PersonId
+from ...engine.core.ids import LineKey
+from ...story.state import Said, Story
+from ..drawn import Picture
+from ..page import Page
 
 
 def met(story: Story, page: Page, was: Story, catalogue: Catalogue, town: Picture | None) -> frozenset[PersonId]:
