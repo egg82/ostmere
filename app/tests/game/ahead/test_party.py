@@ -59,6 +59,14 @@ def test_it_says_who_goes_who_else_could_and_who_cant() -> None:
     assert (r := others[C]) and isinstance(r, Refusal) and r.why is Why.LEFT_OUT
 
 
+def test_somebody_who_isnt_in_town_is_not_on_the_board_and_not_named() -> None:
+    game = made()
+    away = replace(game, people={p: cases for p, cases in game.people.items() if p != B})
+    here, got = asked(start(game, ore=9), game, A), asked(start(away, ore=9), away, A)
+    assert B in dict(here.others) and (Named.PERSON, B) in here.names
+    assert B not in dict(got.others) and (Named.PERSON, B) not in got.names
+
+
 def test_the_whole_party_waits_for_one_who_is_on_another_job_and_is_told_which() -> None:
     game = made()
     save = out(start(game, ore=9), game, OTHER, B)

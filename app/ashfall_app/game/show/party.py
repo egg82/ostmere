@@ -1,4 +1,5 @@
-"""One party on one card before anybody is sent (SC27): what the economy would do with it if it were sent now."""
+"""One party on one card before anybody is sent (SC27): what the economy would do with it if it were sent now. Of those who aren't in
+town only one that the card needs is named: the player may not have met the others."""
 from collections.abc import Mapping
 from dataclasses import replace
 
@@ -40,10 +41,10 @@ def party(save: Save, catalogue: Catalogue, card_id: CardId, people: tuple[Perso
     takes = asks(town, card, trip)
     on_top = {s: more for s, n in takes.items() if (more := n - asks(town, card, None).get(s, 0)) > 0}
     cant = {c.person: _cant(c) for c in now.cant}
-    others = tuple((p, cant.get(p)) for p in could if p not in now.people)
+    others = tuple((p, why) for p in could if p not in now.people and ((why := cant.get(p)) is None or why.why is not Why.GONE))
     return Party(
         people=now.people, odds=None, others=others, refusal=_refusal(town, card, now, takes), out=_out(town, card, trip), cold=(), coats=(),
-        food=on_top.get(MEALS, 0), fuel=tuple((s, n) for s, n in on_top.items() if s != MEALS), names=_names(d, card, could, now, takes))
+        food=on_top.get(MEALS, 0), fuel=tuple((s, n) for s, n in on_top.items() if s != MEALS), names=_names(d, card, (*now.people, *(p for p, _ in others)), now, takes))
 
 
 def _picked(town: Town, card: Card, people: tuple[PersonId, ...]) -> Town:

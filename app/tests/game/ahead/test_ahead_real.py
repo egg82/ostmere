@@ -1,6 +1,8 @@
 """Both, on the compiled sheets."""
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.ids import PLAYER
+from ashfall_app.economy.hands.people import in_town
 from ashfall_app.economy.steps import Forecast
 from ashfall_app.game.api import advance, forecast, new_save, party, visit
 from ashfall_app.game.screen import Party
@@ -28,8 +30,11 @@ def test_what_it_says_of_a_new_game_is_what_then_happens(made: Catalogue) -> Non
 
 def test_every_party_card_on_the_late_saves_screen_can_be_asked_about(made: Catalogue) -> None:
     save = late_save(Ids.of(made))
-    asked = [c for c in desk(save, made, Seam()).cards if isinstance(c.doer, ByParty) and not c.at_share][:6]
+    d = desk(save, made, Seam())
+    there = {PLAYER, *in_town(d.at.town)}
+    asked = [c for c in d.cards if isinstance(c.doer, ByParty) and not c.at_share][:6]
     assert asked
     for card in asked:
         got = party(save, made, card.id, ())
-        assert isinstance(got, Party) and {p for p, _ in got.others} | set(got.people) >= set(card.doer.come if isinstance(card.doer, ByParty) else ())
+        come = set(card.doer.come if isinstance(card.doer, ByParty) else ())
+        assert isinstance(got, Party) and come & there <= {p for p, _ in got.others} | set(got.people) <= there
