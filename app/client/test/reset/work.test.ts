@@ -127,6 +127,28 @@ assert.deepEqual(workersOf(nested, "c08"), []);
 
 assert.deepEqual([0, 90, 3599, 5400, 86_400, 172_800].map(span), ["1 minute", "2 minutes", "1 hour", "2 hours", "24 hours", "2 days"]);
 
+// refused, what is short is rounded up as on the button; and under a button that now says why, only what it doesn't say
+const UNIT = 3_600_000;
+const scant: Wire["Block"] = { reason: null, unmet: ["One."], short: [{ store: "s01", name: "red paint", units: 0.04 * UNIT }], waits_for: [] };
+for (const [more, under] of [[[], ""], [["Two."], "Two."]] as const) {
+  p = await page(["thirty_cards"], (s) => {
+    s.act = () => Promise.resolve({ kind: "refused", why: "greyed", blocked: { ...scant, unmet: [...scant.unmet, ...more] }, cannot_go: [],
+      view: { ...view0, actions: 313, cards: view0.cards.map((c) => (c.card === "c10" ? { ...c, blocked: scant, one_tap: null } : c)) } });
+  });
+  head(p, "c10").click();
+  start().click();
+  await wait(80);
+  assert.deepEqual(card(p, "c10").querySelector(".card-tap")!.querySelectorAll(".tap-why").map((line) => line.textContent), ["One.", "Not enough red paint: 0.1 more needed"]);
+  assert.equal(said(), under);
+}
+p = await page(["thirty_cards"], (s) => {
+  s.act = () => Promise.resolve({ kind: "refused", why: "greyed", blocked: scant, cannot_go: [], view: null });
+});
+head(p, "c10").click();
+start().click();
+await wait(80);
+assert.equal(said(), "One. Not enough red paint: 0.1 more needed.");
+
 // a card whose tap would be refused: its button says why, can be reached, and sends nothing; then the same card with nothing in the way
 const button = (q: Page, id: string): FakeEl => card(q, id).querySelector(".card-tap > button")!;
 p = await page(["first_day"], (server) => {
