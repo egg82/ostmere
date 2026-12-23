@@ -1,0 +1,59 @@
+"""Scenes that land on a card's stage: what stops the build (EN20) and whom such a scene doesn't wait for (EN19)."""
+from collections.abc import Iterator
+
+from ...engine.core.ids import CardId
+from ..cards import Card
+from ..catalogue import Catalogue
+from ..conditions import Condition, Fact, Facts, Name
+from ..evaluate import reads
+from ..ids import BeatId, StateId
+from ..records import Beat, OnStage
+
+
+def landing(catalogue: Catalogue, card: CardId, stage: int) -> tuple[Beat, ...]:
+    """The scenes on that stage, in story order."""
+    here = OnStage(card, stage)
+    return tuple(b for b in catalogue.beats.values() if b.lands == here)
+
+
+def stops(catalogue: Catalogue, card: Card, stage: int, facts: Facts) -> bool:
+    """With `stage` stages up, no more go up until every scene on this one has been seen. What is carried to it piles up beside
+    it. Nothing stops a card that is finished or that has no stages."""
+    return card.stages is not None and stage < card.stages and any(
+        not facts.value((Fact.SEEN, b.id)) for b in landing(catalogue, card.id, stage))
+
+
+def last_stage(card: Card, stage: int) -> bool:
+    """The card is finished with this one, as an unlimited card is each time."""
+    return card.stages is None or stage >= card.stages
+
+
+def reached(card: Card, stage: int, facts: Facts) -> bool:
+    if card.stages is None:
+        return facts.value((Fact.DAYS, card.id)) is not None
+    return int(str(facts.value((Fact.STAGE, card.id)) or 0)) >= stage
+
+
+def works_past(catalogue: Catalogue, beat: Beat, card: Card, facts: Facts) -> bool:
+    """Whoever is on `card` may be in `beat`: it lands there, or a stage still to come needs it to have been seen."""
+    if isinstance(beat.lands, OnStage) and beat.lands.card == card.id:
+        return True
+    return any(_needs_scene(catalogue, when, beat.id) for stage, when in card.needs.items() if not reached(card, stage, facts))
+
+
+def _needs_scene(catalogue: Catalogue, when: Condition, beat: BeatId) -> bool:
+    """`when` reads that the scene has been seen, by name or through the rule of a state it reads."""
+    found, todo = set[Name](), list(reads(when))
+    while todo:
+        name = todo.pop()
+        if name not in found:
+            found.add(name)
+            todo += _rule_reads(catalogue, name)
+    return (Fact.SEEN, beat) in found
+
+
+def _rule_reads(catalogue: Catalogue, name: Name) -> Iterator[Name]:
+    state = catalogue.states.get(StateId(name[1])) if name[0] is Fact.STATE else None
+    if state is not None:
+        for case in state.rule or ():
+            yield from reads(case.when)
