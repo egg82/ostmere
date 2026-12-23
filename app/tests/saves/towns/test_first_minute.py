@@ -57,3 +57,7 @@ def test_work_of_the_opening_is_new_until_it_is_looked_at_wherever_its_place_is(
         v = town.open(arriving=False)["view"]
     wood = next(c for c in v["cards"] if c["card"] == "gather_wood")
     assert (wood["group"], wood["changes"]) == (None, ["first_shown"])
+    looked = town.post("/look", {"card_ids": ["gather_wood", "scavenge_opening"], "question_ids": [], "page_ids": [], "note_ids": [], "other_ids": [], "talk_ids": []})
+    assert looked.status_code == 204, looked.text
+    v = town.open(arriving=False)["view"]
+    assert {c["card"]: c["changes"] for c in v["cards"]} == {"gather_wood": [], "scavenge_opening": []}

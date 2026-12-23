@@ -16,12 +16,12 @@ from .desk import desk
 
 
 def card_looks(save: Save, catalogue: Catalogue, cards: tuple[CardId, ...]) -> Mapping[CardId, CardLook]:
-    """Those of `cards` that are open. Any other id is left out."""
+    """Those of `cards` that are open, and the lines of a mix that are there to be used. Any other id is left out."""
     if not cards:
         return {}
     seam = Seam()
     town = seam.town(save.economy, catalogue, facts_of(save, catalogue, seam))
-    return {c: _look(town, catalogue.cards[c]) for c in cards if c in catalogue.cards and is_open(town, catalogue.cards[c])}
+    return {c: _look(town, card) for c in cards if (card := catalogue.cards.get(c)) and (is_open(town, card) or not goes(card) and town.facts.holds(card.when))}
 
 
 def pages_there(save: Save, catalogue: Catalogue, pages: tuple[str, ...]) -> frozenset[str]:
