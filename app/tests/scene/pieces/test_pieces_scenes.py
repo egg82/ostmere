@@ -17,7 +17,7 @@ from tests.scene.pieces.blank import SCENE, build, drawings
 SHEETS = build.ROOT / "content/reset/sheets"
 
 
-UNNAMED = {"after-the-ending": 10, "i-4": 7, "i-5": 3, "i-6": 2, "i-7": 1, "ii-1": 3, "ii-2": 4,
+UNNAMED = {"after-the-ending": 10, "i-5": 3, "i-6": 2, "i-7": 1, "ii-1": 3, "ii-2": 4,
            "ii-3": 6, "ii-4": 7, "ii-5": 9, "ii-6": 10, "ii-7": 13, "iii-1": 15, "iii-2": 6, "iii-3": 6, "iii-4": 8,
            "iii-5": 16, "iii-6": 11, "iii-7": 24, "iii-8": 14, "iii-9": 10, "iv-1": 14, "iv-2": 13, "iv-3": 24, "iv-4":
            17, "iv-5": 8, "iv-6": 9, "iv-7": 13, "v-1": 11, "v-2": 17, "v-5": 6, "v-6": 8}

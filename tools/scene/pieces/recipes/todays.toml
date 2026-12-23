@@ -61,3 +61,12 @@ shut = { today = "day_eight.dayeight_made.gate" }
 
 [road_smokes]
 smokes = { today = "day_eight.dayeight_world.road_smoke walls" }
+
+[stake_hut]
+hut = { today = "day_eleven.dayeleven_made.hut" }
+
+[tally_stump]
+one_cut = { today = "day_eleven.dayeleven_made.tally_board" }
+
+[leaning_spear]
+leaning = { today = "day_four.dayfour_made.spear_leaning" }

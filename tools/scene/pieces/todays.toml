@@ -31,6 +31,9 @@ night_eyes = "effect"
 scored_line = "effect"
 wall_gate = "building"
 road_smokes = "effect"
+stake_hut = "building"
+tally_stump = "prop"
+leaning_spear = "prop"
 
 # Who has no figure of their own and is another piece: the design says which.
 [uses]
