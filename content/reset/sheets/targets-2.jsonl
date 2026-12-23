@@ -100,8 +100,11 @@
 {"field": "scope", "phrase": "yard", "kind": "place", "ids": ["game:lift_yard"]}
 {"field": "cost", "phrase": "barley_seed", "as": "store", "kind": "store", "ids": ["barley_seed"]}
 {"field": "cost", "phrase": "beams", "as": "store", "kind": "store", "ids": ["beams"]}
+{"field": "cost", "phrase": "cart_days", "as": "store", "kind": "store", "ids": ["cart_days"]}
 {"field": "cost", "phrase": "chitin", "as": "store", "kind": "store", "ids": ["chitin"]}
 {"field": "cost", "phrase": "cord", "as": "store", "kind": "store", "ids": ["cord"]}
+{"field": "cost", "phrase": "crew_hours", "as": "hours", "unit": "hand_hours", "kind": "crew", "ids": ["stone"]}
+{"field": "cost", "phrase": "cut_stone", "as": "store", "kind": "store", "ids": ["cut_stone"]}
 {"field": "cost", "phrase": "dry_wood", "as": "store", "kind": "store", "ids": ["dry_wood"]}
 {"field": "cost", "phrase": "dust", "as": "store", "kind": "store", "ids": ["dust"]}
 {"field": "cost", "phrase": "fat", "as": "store", "kind": "store", "ids": ["fat"]}
@@ -109,6 +112,7 @@
 {"field": "cost", "phrase": "hours_of_your_work", "as": "hours", "unit": "hours", "kind": "person", "ids": ["player"]}
 {"field": "cost", "phrase": "iron", "as": "store", "kind": "store", "ids": ["iron"]}
 {"field": "cost", "phrase": "lamp_nights", "as": "store", "kind": "store", "ids": ["lamp_nights"]}
+{"field": "cost", "phrase": "long_poles", "as": "store", "kind": "store", "ids": ["long_poles"]}
 {"field": "cost", "phrase": "meals", "as": "store", "kind": "store", "ids": ["meals"]}
 {"field": "cost", "phrase": "morning_hours", "as": "hours", "unit": "hours", "kind": "crew", "ids": ["hearth"]}
 {"field": "cost", "phrase": "nights_of_wood", "as": "store", "kind": "store", "ids": ["nights_of_wood"]}
@@ -122,6 +126,7 @@
 {"field": "cost", "phrase": "silver", "as": "store", "kind": "store", "ids": ["silver"]}
 {"field": "cost", "phrase": "stones", "as": "store", "kind": "store", "ids": ["stones"]}
 {"field": "cost", "phrase": "timber", "as": "store", "kind": "store", "ids": ["timber"]}
+{"field": "cost", "phrase": "ursulas_days", "as": "hours", "unit": "days", "kind": "person", "ids": ["ursula"]}
 {"field": "cost", "phrase": "wolf_hair", "as": "store", "kind": "store", "ids": ["wolf_hair"]}
 {"field": "of", "phrase": "walk", "rates": ["iv-1/r_walk_mark", "iv-1/r_second_mark"], "kind": "crosses", "ids": ["rolled"]}
 {"field": "of", "phrase": "walk", "rates": ["ii-6/r_ward_walk"], "kind": "card", "ids": ["ii-6/hunt_rut"]}
@@ -130,8 +135,10 @@
 {"field": "skips", "phrase": "iv-4/r_still_lamps", "kind": "rate", "ids": ["iv-4/r_line_lamps_still", "iv-5/r_old_oil_burn", "iv-5/r_oil_legs_night", "iv-5/r_oil_ralph_night"]}
 {"field": "gift", "phrase": "smoked strips, as many as the cellar has room left for, 48 at most", "kind": "store", "ids": ["smoked_strips"], "upto": "room"}
 {"field": "gift", "phrase": "meals of roots, as many as the cellar has room left for, 48 at most", "kind": "store", "ids": ["meals"], "upto": "room"}
+{"field": "gift", "phrase": "meals, for each day table_way was grown, as r_grown_margin", "kind": "store", "ids": ["meals"]}
 {"field": "gift", "phrase": "smoked strips, as many as there are, up to this many", "kind": "store", "ids": ["smoked_strips"], "upto": "stock"}
 {"field": "gift", "phrase": "wraps cut to fit a six-year-old", "kind": "store", "ids": ["game:wraps"]}
+{"field": "gift", "phrase": "meals inside the larder", "kind": "store", "ids": ["game:larder_meals"]}
 {"field": "per", "phrase": "face", "kind": "place", "ids": ["game:face"]}
 {"field": "also", "phrase": "iv-3/ward_case", "kind": "card", "ids": ["iv-3/lift_long", "iv-3/lift_short"]}
 {"field": "also", "phrase": "iv-4/lens_case", "kind": "card", "ids": ["iv-4/lens_lift"]}
