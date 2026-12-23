@@ -229,11 +229,26 @@ class RaidState:
 
 
 @dataclass(frozen=True)
+class Learned:
+    """How far the player has come in one skill. The level is worked out (skills/tops.py)."""
+
+    work: Segment = Segment(0, 0, 0)
+    """Hand-seconds the player has put in. None are kept past the top."""
+    lifts: tuple[EffectId, ...] = ()
+    """What has lifted its top, in the order that it did."""
+    saved: int = 0
+    """Hand-seconds of lessons, for when the next part opens."""
+    ahead: int = 0
+    """Those of a part that has opened, which are being paid out."""
+    old: int = 0
+    """The level the player had as the sheets began."""
+
+
+@dataclass(frozen=True)
 class Economy:
     time: int
     stores: Mapping[StoreId, Segment]
-    skills: Mapping[SkillId, Segment]
-    """Experience. The level is worked out."""
+    skills: Mapping[SkillId, Learned]
     cards: Mapping[CardId, CardState]
     mixes: tuple[Mix, ...]
     days: Mapping[PersonId | CrewId, Day]

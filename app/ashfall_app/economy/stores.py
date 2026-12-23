@@ -17,6 +17,8 @@ from .cardlife.sick import nobody_left
 from .hands.gives import an_hour, shared
 from .limits.pools import pool_left
 from .plan import HOURS, Plan, shares_in, signed
+from .skills.pupils import LESSONS
+from .skills.tops import NEW, speed
 from .shares import NONE, WHOLE, Held, Source, Use, Worker
 from .stages import between, price
 from .state import CardState, Economy, Trip
@@ -183,8 +185,9 @@ def _worked(town: Town, card: Card, has_a_share: bool) -> Use | None:
         return None
     rates = tuple(e for e in town.plan.on_card.get(card.id, ()) if acts_now(town, e))
     made, given = an_hour(work, rates)
-    first = made[work.makes[0][0]] if work.makes else NONE
-    takes, makes = {s: n * pace * first for s, n in work.takes}, {s: n * pace for s, n in given.items() if n}
+    first_made = made[work.makes[0][0]] if work.makes else NONE
+    pace *= WHOLE if by_itself else faster(town, card)
+    takes, makes = {s: n * pace * first_made for s, n in work.takes}, {s: n * pace for s, n in given.items() if n}
     moves = {**takes, **makes}
     for effect in town.plan.with_use.get(card.id, ()):
         if acts(town, effect):
@@ -195,6 +198,12 @@ def _worked(town: Town, card: Card, has_a_share: bool) -> Use | None:
                     came = shared(store, n * count, rates) if n > 0 and effect.on is On.YIELD else abs(n) * count
                     side[store] = side.get(store, NONE) + came
     return Use(card.id, tuple(takes.items()), tuple(makes.items()), not by_itself)
+
+
+def faster(town: Town, card: Card) -> Fraction:
+    """What the level of the card's skill makes an hour on it worth (EN60). A lesson takes as long at any level."""
+    skill = None if card.id in LESSONS else first(card.skill, town.facts.holds)
+    return speed(town.economy.skills.get(skill, NEW), town.plan.catalogue.effects) if skill else WHOLE
 
 
 def cap(town: Town, store: StoreId) -> int:

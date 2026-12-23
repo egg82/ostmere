@@ -30,6 +30,7 @@ from .shares import NONE, Held, Table, Use, Worker
 from .state import CardState, Claim, Economy, Finished, Trip
 from .limits.floors import backings_now
 from .limits.pools import POOLED, pool_left
+from .skills.learning import lifted, practised, turns_at
 from .stores import (Backing, Town, amount_in, cap, how_held, is_out, lesser_heat_now, open_backings, put, uses, wanting)
 
 type Asked = tuple[tuple[Use, ...], tuple[Worker, ...], Mapping[StoreId, Held], Mapping[CardId, Fraction]]
@@ -161,7 +162,8 @@ class Loop:
             self.turned = any(self.live.counts[state] != value for state, value in before.items())
             if self.turned:
                 return None
-            if (paid := hurt_now(replace(at.town, economy=fired(at.town)))) != self.economy:
+            taught = lifted(replace(at.town, economy=fired(at.town)))
+            if (paid := hurt_now(replace(at.town, economy=taught))) != self.economy:
                 self.economy = paid
                 continue
             for change in (returned, taken_over, let_go):
@@ -217,6 +219,7 @@ def events(at: Instant) -> list[int]:
         more = left - amount_in(economy, store)
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
     out += [reaches(pace(hands), economy.time, left_of(economy.claims[n])) for n, hands in at.owed.items()]
+    out += [reaches(pace, economy.time, left) for pace, left in turns_at(at.town, at.table.each)]
     out += [case.ends for case in economy.cases]
     out += [since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL)]
     return [when for when in out if when is not None and when > economy.time]
@@ -247,6 +250,7 @@ def after(at: Instant, to: int) -> Economy:
     if to > economy.time and digging(at.town.plan, at.table):
         tallies[DUG] = economy.dusk
     return replace(economy, time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims,
+                   skills=practised(at.town, at.table.each, to),
                    tallies=tallies)
 
 
