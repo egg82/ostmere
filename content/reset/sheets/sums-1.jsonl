@@ -661,6 +661,7 @@
 {"stretch": "iii-5", "from": "the charcoal at home over r_post_burn_clear", "source": "down(store:charcoal / -rate:iii-5/r_post_burn_clear)", "as": "words"}
 {"stretch": "iii-5", "from": "the deer on the grass now", "source": "game:herd_deer", "as": "words"}
 {"stretch": "iii-5", "from": "the deer the next Clear would bring", "source": "round(game:herd_deer * rate:iii-5/r_melt_after)", "as": "words"}
+{"stretch": "iii-5", "from": "the deer the next Clear would bring if nobody hunts, by r_melt_next", "source": "round(game:herd_deer * rate:iii-5/r_melt_next)", "as": "words"}
 {"stretch": "iii-5", "from": "the fuel carts on the road", "source": "game:fuel_carts_road", "as": "noun:cart"}
 {"stretch": "iii-5", "from": "the hour a whole day after the tap", "source": "game:answer_hour"}
 {"stretch": "iii-5", "from": "the hour sit_last's card gave", "source": "game:sit_hour"}
