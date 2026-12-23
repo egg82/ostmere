@@ -153,6 +153,14 @@ def test_what_a_hurt_clears_ends_when_its_days_are_over_and_not_before(unit: str
     assert told(loop, hurt.work_until) == [{StateId("a_cant"): SetTo(None)}] and not loop.economy.hurts
 
 
+def test_what_a_hurt_clears_is_told_at_the_visit_that_gets_them_up_after_its_days_went_by() -> None:
+    made = small(days("down", 2), days("after", 3, CardTarget(WALK), clears="a_cant"), cards=(walk(),), counts=("a_cant",), mouths=2)
+    away = on(holding(), 9 * DAY, looks=False, made=made)
+    assert [h.up for h in away.hurts] == [False]
+    loop = town(seen(away, made), made, HURT)
+    assert told(loop, loop.economy.time) == [{StateId("a_cant"): SetTo(None)}] and not loop.economy.hurts
+
+
 def test_every_hurt_on_the_sheets_is_a_number_of_days_for_somebody(made: Catalogue) -> None:
     assert len(made.hurts) == 23
     for rate in made.hurts:
