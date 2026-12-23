@@ -10,6 +10,7 @@ from ashfall_app.design.saying.sums import Answer, NoNumber
 from ashfall_app.design.sum_language import Ref
 from ashfall_app.economy.state import CardState, Hurt
 from ashfall_app.engine.core.ids import CardId
+from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import new_save
 from ashfall_app.game.blanks import numbers
 from ashfall_app.game.joint import facts_of
@@ -87,3 +88,9 @@ def test_the_pool_has_what_it_holds_less_what_each_stage_of_fishing_took(made: C
     again = replace(worked(save, fish_all=2), economy=replace(save.economy, cards={
         CardId("fish_all"): CardState(stage=2), CardId("fish_some"): CardState(turns=1)}))
     assert asked(made, again, "beds_dead_pool") is None
+
+
+def test_the_loads_of_wood_near_the_camp_are_those_not_yet_cut(made: Catalogue) -> None:
+    save = begun(made)
+    cut = [replace(save, economy=replace(save.economy, tallies={**save.economy.tallies, "made:cut_wood": units(n)})) for n in (0, 23, 24, 1000, 1440, 9000)]
+    assert [asked(made, at, "near_trees_left") for at in cut] == [60, 60, 59, 19, 0, 0]
