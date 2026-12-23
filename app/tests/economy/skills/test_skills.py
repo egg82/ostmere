@@ -17,7 +17,7 @@ from ashfall_app.economy.skills.learning import A_LESSON, SkillNow, skills_now
 from ashfall_app.economy.state import CardShare, Day, Economy, Learned, Mix
 from ashfall_app.economy.steps import dawn
 from ashfall_app.engine.core.ids import CardId, MixId, SkillId
-from tests.economy.small import DAY, HOUR, OPEN, Played, card, line, small, there, through, went
+from tests.economy.small import DAY, HOUR, OPEN, Played, card, line, rate, small, there, through, went
 from tests.economy.towns import facts_of, holding
 
 CRAFT = SkillId("craft")
@@ -111,6 +111,8 @@ def test_a_lesson_goes_to_the_one_the_answer_names(answer: str, theirs: bool, to
     assert on_it == ({PLAYER} if theirs else {"nest"})
     busy = went(town(made, {LESSON: 1}, facts, who=PLAYER if theirs else "nest"), 12)
     assert (craft(busy).saved, craft(busy).work.start_value) == (A_LESSON if theirs else 0, 0)
+    helping = went(town(made, {LESSON: 1}, facts), 6)
+    assert craft(helping).saved == (A_LESSON // 2 if theirs else 0)
     after = town(made, {}, {**facts, (Fact.DONE, LESSON): True}, economy=busy.economy)
     after.run(after.economy.time + 1)
     assert now(after).top == tops
@@ -130,7 +132,7 @@ def test_a_head_start_is_capped_and_pays_as_twice_the_pace_when_the_next_part_op
 def test_one_mix_for_thirty_days_comes_to_the_same_with_one_visit_and_with_many() -> None:
     """The next part opens on the tenth day, and a lesson that goes on is in the mix all along."""
     going = replace(lesson(PersonTarget(PLAYER), 5), stages=None)
-    made = small(lift("a"), lift("b", seen("later"), 60), cards=(going, CARVE), stores=("spoons",))
+    made = small(lift("a"), lift("b", seen("later"), 60), rate("room", On.CAP, "spoons", 9_999, Per.STANDING), cards=(going, CARVE), stores=("spoons",))
 
     def played(looks: tuple[int, ...]) -> Economy:
         economy = holding()
@@ -140,6 +142,6 @@ def test_one_mix_for_thirty_days_comes_to_the_same_with_one_visit_and_with_many(
             economy = dawn(loop.economy, made, facts_of(made, facts), frozenset(), 1).economy if stop % DAY == 0 else loop.economy
         return economy
     once, often = played(()), played(tuple(range(7_001, 30 * DAY, 7_001)))
-    assert once.stores == often.stores and once.skills == often.skills
+    assert there(once, "spoons") > 200 and once.stores == often.stores and once.skills == often.skills
     learned = once.skills[CRAFT]
     assert len(learned.lifts) == 2 and learned.saved == A_LESSON and learned.ahead == 0 and learned.work.start_value > 40 * HOUR
