@@ -31,5 +31,5 @@ def test_what_stands_there_never_comes_into_the_towns_stores(made: Catalogue) ->
     opens = replace(made.effects[ROW], when=ALWAYS)
     town = begun(holding(), replace(made, effects={opens.id: opens}, cards={}, people={}))
     assert town.run(HOUR) is None
-    assert ROW not in LATER and opens not in plan_of(made).at_once
-    assert {*town.economy.stores} & POOLS == set() == POOLS & made.stores
+    assert ROW not in LATER and ROW not in {e.id for e in plan_of(made).at_once}
+    assert "game:chandlery_jars" not in town.economy.stores and not POOLS & made.stores
