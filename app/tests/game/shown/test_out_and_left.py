@@ -57,9 +57,9 @@ def out(made: Catalogue, save: Save, wood: int = 0) -> list[str]:
 def test_an_empty_store_says_what_went_out_in_the_order_it_went(made: Catalogue) -> None:
     dry = replace(made, cards={name: card for name, card in made.cards.items() if name != WALL})   # nothing brings any
     save = fires(dry)
-    assert out(dry, save) == ["the smoking rack", "the hearth", "the camp fire"]
+    assert out(dry, save) == ["the smoking rack", "most of the fire in the hearth", "the camp fire"]
     kept = replace(save, story=replace(save.story, states={**save.story.states, StateId("edward_work"): "fire"}))
-    assert out(dry, kept) == ["the smoking rack", "the camp fire", "the hearth"]
+    assert out(dry, kept) == ["the smoking rack", "the camp fire", "most of the fire in the hearth"]
     assert out(dry, save, QUANTITY_SCALE) == []
 
 
