@@ -38,7 +38,14 @@ def _places(sheet: Sheet, pages: set[str], pictures: set[str], spots: set[str]) 
         spot: str | list[Record] | None = side.get("spot")
         cases: list[str | None] = [c["spot"] for c in spot] if isinstance(spot, list) else [spot]
         yield from (f"{who}: no spot called {c}" for c in cases if c not in spots)
+    yield from (f"line {x['id']}: its tap needs a name and a spot in a picture" for x in sheet["lines"] if "tap" in x and not _tap(x["tap"], spots))
+    yield from (f"screen {s['id']}: a caption goes on a sound that plays, in words" for s in sheet["screen"]
+                if "caption" in s and ("sound" not in s or s.get("plays") not in ("once", "bed") or not str(s["caption"] or "").strip()))
     yield from (f"screen {s['id']}: a sound can't play as {s.get('plays')}" for s in sheet["screen"] if "sound" in s and s.get("plays") not in PLAYS)
+
+
+def _tap(tap: Record | bool, spots: set[str]) -> bool:
+    return isinstance(tap, dict) and set(tap) == {"name", "spot"} and bool(str(tap["name"]).strip()) and tap["spot"] in spots - {"follows", "work", "none"}
 
 
 def _acts(sheet: Sheet, words: dict[str, set[str | None]], rates: set[str]) -> Iterator[str]:

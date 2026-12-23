@@ -125,7 +125,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `when: always`, or `"silent": true` where nothing need be said. `silent` only means that no version has to hold: a line marked with it
   that has words still plays when its `when` holds.
 - `who` is a person, `telling` (the game's own voice, in second person and full sentences) or `journal` (the player).
-- A line with `"tap": true` waits until the player taps the thing it's about, which the scene's `picture` names. `play` doesn't wait: it shows the scene's lines in order.
+- A line with `tap` waits until the player taps the thing it's about. `"tap": {"name", "spot"}` gives the words on its button and the spot in the backdrop that is marked. The name never says what is found there. `play` doesn't wait: it shows the scene's lines in order.
 - `"struck": true` shows a line struck through, as words somebody wrote and crossed out. `play` prints it plain.
 - `from` is `path` (settled, copied exactly), `old:<key>` (from the old game, reworded) or `new`.
 - A `{blank}` is filled from the run. `fills` says with what: a state, `stage:<card>`, `input:<card>.<item>`,
