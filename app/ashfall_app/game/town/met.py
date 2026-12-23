@@ -1,5 +1,6 @@
 """Whom the player has met (SC52): nobody else is named to them anywhere."""
 from collections.abc import Iterator, Set
+from dataclasses import replace
 
 from ...design.catalogue import Catalogue
 from ...design.ids import PLAYER, PersonId
@@ -10,21 +11,34 @@ from ..page import Page
 
 
 def met(story: Story, page: Page, was: Story, catalogue: Catalogue, town: Picture | None) -> frozenset[PersonId]:
-    """By one of three ways (ruling 521): a scene they are in has been read, a line of theirs has been said, or the town's picture draws
-    them now or has been on screen drawing them. `was` is `story` before the scenes nobody has read, and `town` the picture then."""
+    """By one of four ways (rulings 521 and 549): a scene they are in has been read, a line of theirs has been said, a question of theirs
+    has been opened, or the town's picture draws them now or has been on screen drawing them. `was` is `story` before the scenes nobody has read, and `town` the picture then."""
     scenes = {who for beat in was.seen if beat in catalogue.beats for who in catalogue.beats[beat].who}
+    asked = {who for offer in page.looked.questions if offer in catalogue.questions for who in catalogue.questions[offer].who}
     drawn = {f.person for f in town.figures} if town else set[PersonId]()
-    return frozenset({PLAYER} | scenes | _speakers(catalogue, _heard(story, page)) | page.looked.people | drawn)
+    return frozenset({PLAYER} | scenes | asked | _speakers(catalogue, _heard(story, page)) | page.looked.people | drawn)
 
 
 def _heard(story: Story, page: Page) -> Set[LineKey]:
     """What has been said on screen. What comes with a scene nobody has read, or after it, hasn't been yet."""
-    last, waiting = page.last, story.unread
-    unread = {scene.beat for scene in waiting}
-    ended = [(e.result.after in unread, s) for e in last.ended for s in e.result.lines]
-    held = {s.line for scene in waiting for s in scene.lines} | {s.line for late, s in ended if late} | {s.line for s in last.talk if waiting}
-    told = (*last.coming_home, *(s for s in last.talk if not waiting), *(s for late, s in ended if not late), *_playing(story))
-    return story.said - held | {s.line for s in told}
+    last, told = page.last, _told(story, page)
+    behind = {s.line for s in (*last.talk, *(s for e in last.ended for s in e.result.lines))} - told
+    held = {s.line for scene in story.unread for s in scene.lines} | behind
+    return story.said - held | told | {s.line for s in _playing(story)}
+
+
+def _told(story: Story, page: Page) -> set[LineKey]:
+    """The last visit's words that no unread scene holds back."""
+    last, unread = page.last, {scene.beat for scene in story.unread}
+    ended = (s for e in last.ended if e.result.after not in unread for s in e.result.lines)
+    return {s.line for s in (*last.coming_home, *(() if unread else last.talk), *ended)}
+
+
+def remembered(story: Story, page: Page, catalogue: Catalogue) -> Page:
+    """`page` before a visit or a scene takes its words off the screen: whoever was met by them stays met (ruling 549). The story doesn't
+    keep a coming home, a job's end or a reply as said. A line that the page hasn't said it has shown meets nobody."""
+    spoke = _speakers(catalogue, _told(story, page) - page.unheard)
+    return replace(page, looked=replace(page.looked, people=page.looked.people | spoke))
 
 
 def _playing(story: Story) -> Iterator[Said]:

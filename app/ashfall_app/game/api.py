@@ -27,6 +27,7 @@ from .views.choices import Party
 from .show.ahead import ahead, runs_to, tried
 from .show.party import party as party_shown
 from .show.whole import shown
+from .town.met import remembered
 from .versions import SAVE_FORMAT
 from .work import GoalView
 
@@ -108,6 +109,7 @@ def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) 
 
 def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits.LookedIn:
     """With what it told kept for the page, which an action's own answer has no room for."""
+    save = replace(save, page=remembered(save.story, save.page, catalogue))
     seen = visits.visit(save, catalogue, now, asks, Seam())
     page = told(seen.save.page, seen.began, LastVisit(seen.home, _ended(seen), seen.lines), seen.notes)
     return replace(seen, save=here(replace(seen.save, page=page), catalogue, Seam()))
