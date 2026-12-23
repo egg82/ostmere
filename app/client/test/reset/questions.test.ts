@@ -28,6 +28,7 @@ one(p, '[data-question="q1"]').click();
 assert.equal(p.main().hidden, true);
 pick(p, "a1").click();
 pick(p, "a1").click();
+await wait(5);
 assert.equal(p.server.asked.length, 0);
 assert.equal(one(p, ".chosen").textContent, "Red Costs 4 buttons");
 p.main().click(); p.main().click();
