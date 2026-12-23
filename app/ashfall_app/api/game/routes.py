@@ -149,7 +149,7 @@ def _not_now(got: Behind | Refused, catalogue: Catalogue, account: int) -> answe
 
 def _refused(refusal: Refusal, v: View) -> answers.Refused:
     n = Names(v)
-    says = refusal.why is Why.SHORT or (refusal.why is Why.GREYED and refusal.line is not None)
+    says = refusal.why is Why.SHORT or (refusal.why is Why.GREYED and (refusal.line is not None or refusal.card is not None))
     return answers.Refused(
         kind="refused", why=refusal.why, blocked=block(n, refusal) if says else None,
         cannot_go=[work.Kept(person=who, name=n(Named.PERSON, who), because=n(Named.KEEPS, by)) for who, by in refusal.people],

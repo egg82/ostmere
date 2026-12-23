@@ -5,6 +5,7 @@ from ..actions import Refusal, Why
 from ..work import Named
 from .desk import Desk
 from .said import called
+from .waiting import waited_on
 
 CANT = "cant_now"
 """The page's word for a `why` that the sheets have no word of its own for."""
@@ -18,6 +19,8 @@ def kept_words(d: Desk, refusals: Iterable[Refusal], short_of: int | None = None
     for r in refusals:
         if r.line is None and r.why is not Why.SHORT:
             out[Named.KEEPS, r.why.value] = _word(d, r.why, short_of)
+        if r.card is not None and (said := waited_on(d, r.card)):
+            out[Named.NEED, r.card] = said
         for person, by in r.people:
             out[Named.PERSON, person] = called(d, person, d.facts)
             if by != r.why.value:

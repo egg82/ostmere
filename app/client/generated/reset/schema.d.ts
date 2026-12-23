@@ -247,7 +247,7 @@ export interface components {
             short: components["schemas"]["Amount"][];
             /**
              * Waits For
-             * @description What else a card of the opening waits for. `reason` is then only that it can't be done now: the sheets have no words for each.
+             * @description What else a card of the opening waits for. `reason` then says the first that has words, or else only that it can't be done now.
              */
             waits_for: components["schemas"]["Wait"][];
         };
