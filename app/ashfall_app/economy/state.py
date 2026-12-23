@@ -2,9 +2,10 @@
 so every number here is an int. Every segment starts at `time`."""
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from enum import Enum
 
 from ..design.conditions import Value
-from ..design.ids import BillId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId
+from ..design.ids import BillId, ConsumerId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId
 from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.state import Pause, StoreState
@@ -58,14 +59,48 @@ class CardState:
     """Times it has started afresh, so a retry rolls again (EN50)."""
     held: bool = False
     """Stopped one step short until a visit (EN51)."""
+    first_shown: int | None = None
+    """When a visit first had the card on screen. A danger's clock starts here (EN51)."""
+    next_party: tuple[PersonId, ...] = ()
+    """Who goes on the next trip of a card that goes again by itself, until the player changes them (EN89)."""
 
 
 @dataclass(frozen=True)
 class Hurt:
     person: PersonId
     cause: EffectId
+    since: int
     bed_until: int
     work_until: int
+
+
+class Ill(Enum):
+    GUMS = "gums"
+    FEVER = "fever"
+
+
+@dataclass(frozen=True)
+class Case:
+    """One of the sick (EN120)."""
+
+    kind: Ill
+    person: PersonId | None
+    """None for a case that is nobody the sheets name."""
+    ends: int
+    had_liver: bool = False
+
+
+@dataclass(frozen=True)
+class Claim:
+    """Hours owed with no card: a first job, an answer's cost, a bill's price (EN139). It is filled before any share."""
+
+    source: EffectId
+    who: PersonId | CrewId | None
+    """None is the town."""
+    work: Segment
+    """Hand-seconds put in, up to the claim's whole."""
+    done_at: int | None = None
+    """When it was worked off. It is kept after that only while a pay still waits on this."""
 
 
 @dataclass(frozen=True)
@@ -98,7 +133,7 @@ class Orders:
     carts: tuple[PlaceId, ...]
     bill: tuple[BillId, ...]
     parties: tuple[PartyRule, ...]
-    splits: Mapping[StoreId, Mapping[CardId, int]]
+    splits: Mapping[StoreId, Mapping[ConsumerId, int]]
     """Basis points of a shared store. Absent means equal parts (EN57)."""
 
 
@@ -108,7 +143,7 @@ class RaidState:
     """Millionths of a raid owed on each road."""
     spent_guards: frozenset[StateId]
     untold: tuple[tuple[PlaceId, StoreId | None, int], ...]
-    """Raids nobody has heard of: where, what went, how much."""
+    """Raids nobody has heard of, oldest first: where, what went, how much. A RaidsTold empties it."""
 
 
 @dataclass(frozen=True)
@@ -122,6 +157,9 @@ class Economy:
     days: Mapping[PersonId | CrewId, Day]
     pauses: tuple[Pause, ...]
     hurts: tuple[Hurt, ...]
+    cases: tuple[Case, ...]
+    claims: tuple[Claim, ...]
+    """In the order they are filled, so the last goes short first."""
     placed: Mapping[PersonId, CrewId]
     """Where the player last put somebody."""
     orders: Orders

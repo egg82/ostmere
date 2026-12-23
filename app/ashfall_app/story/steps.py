@@ -6,13 +6,14 @@ from ..design.cards import Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts, Name
 from ..design.effects import Effect
-from ..design.ids import BeatId, OutcomeId
+from ..design.ids import BeatId, PlaceId
 from ..design.records import Move
-from ..engine.core.ids import AnswerId, CardId, OfferId
-from .state import Said, Scene, Since, Story
+from ..engine.core.ids import AnswerId, CardId, OfferId, StoreId
+from .state import Finish, Progress, Result, Said, Scene, Since, Story
 
 type Ask = Effect | Move | CardId
-"""A cost or gift, a scene's gives and takes, or a finished card to reopen."""
+"""A cost or gift, a scene's gives and takes, or a finished card to reopen. An effect whose `each` is something the story does,
+a scene or an answer, is asked for as it happens."""
 
 
 @dataclass(frozen=True)
@@ -23,10 +24,14 @@ class Told:
     story: Story
     scenes: tuple[Scene, ...]
     lines: tuple[Said, ...]
-    """Results, replies, talk, notes and journal pages, in the order they play."""
+    """Replies, talk, notes and journal pages, in the order they play."""
     asks: tuple[Ask, ...]
     changed: frozenset[Name]
     more: bool = False
+    results: tuple[Result, ...] = ()
+    """Each plays after the scene its card brought (EN22)."""
+    progress: Progress | None = None
+    """From `arrive` alone: what the next call in this visit takes."""
 
 
 @dataclass(frozen=True)
@@ -37,15 +42,17 @@ class Arrival:
     away: int
     just_back: bool
     after_night: bool
+    raids: tuple[tuple[PlaceId, StoreId | None, int], ...]
+    """The economy's RaidState.untold, one line for each (EN68). `game` sends RaidsTold once `more` is False."""
 
 
 def begin(catalogue: Catalogue) -> Story:
     raise NotImplementedError
 
 
-def card_done(story: Story, catalogue: Catalogue, facts: Facts, card: CardId, stage: int, outcome: OutcomeId | None,
-              now: Since) -> Told:
-    """The outcome's sets, then the marks in order. Its scene and result line wait for somebody to look in."""
+def card_done(story: Story, catalogue: Catalogue, facts: Facts, finish: Finish, now: Since) -> Told:
+    """The outcome's sets, then the marks in order. `finish` joins `Story.owed`, and its scene and
+    result line wait for somebody to look in."""
     raise NotImplementedError
 
 
@@ -54,8 +61,10 @@ def turn(story: Story, catalogue: Catalogue, facts: Facts, now: Since) -> Told:
     raise NotImplementedError
 
 
-def arrive(story: Story, catalogue: Catalogue, facts: Facts, arrival: Arrival) -> Told:
-    """A visit's next step: what was left, coming home, scenes, `at_once` scenes, then talk and new questions."""
+def arrive(story: Story, catalogue: Catalogue, facts: Facts, arrival: Arrival,
+           progress: Progress | None) -> Told:
+    """A visit's next step, None being its first: what was left, coming home, scenes, `at_once` scenes, then talk
+    and new questions."""
     raise NotImplementedError
 
 
@@ -65,11 +74,11 @@ def answer(story: Story, catalogue: Catalogue, facts: Facts, question: OfferId, 
 
 
 def shown(story: Story, catalogue: Catalogue, facts: Facts, beat: BeatId, now: Since) -> Told:
-    """The scene's last line has been on screen: it leaves `unshown`, and `seen` takes this day (SC7). Its sets and its asks
-    went when the visit picked it."""
+    """The scene's last line has been on screen: it leaves `unshown`, and `seen` is stamped again with this day
+    (SC7). Its sets and its asks went when the visit picked it."""
     raise NotImplementedError
 
 
 def put(story: Story, catalogue: Catalogue, facts: Facts, sets: Sets) -> Told:
-    """States something outside the story set: a card's setting, or a measured state."""
+    """States something outside the story set: a card's setting, a payment's, or a measured state."""
     raise NotImplementedError

@@ -1,10 +1,10 @@
 """The economy's entry points, called by game/ alone. Each takes the economy and gives a new one."""
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 from fractions import Fraction
 
-from ..design.cards import Outcome
+from ..design.cards import Outcome, Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts, Name, Value
 from ..design.effects import Effect
@@ -19,8 +19,21 @@ class Reopen:
     card: CardId
 
 
-type Change = Effect | Move | Reopen
-"""All the story can do to the economy: a cost or gift, a scene's gives and takes, a finished card undone."""
+@dataclass(frozen=True)
+class CardsShown:
+    """A visit has these on screen."""
+
+    cards: tuple[CardId, ...]
+
+
+@dataclass(frozen=True)
+class RaidsTold:
+    """The visit has told every raid in RaidState.untold."""
+
+
+type Change = Effect | Move | Reopen | CardsShown | RaidsTold
+"""All that a visit can do to the economy: a cost or gift, a scene's gives and takes, a finished card undone, and what the
+player has now been shown."""
 
 
 @dataclass(frozen=True)
@@ -30,6 +43,11 @@ class Step:
     """Not None: it stopped at that instant, for the story to apply the marks before anything else moves."""
     changed: frozenset[Name]
     """Every name a condition could read that is different now. What re-tests conditions."""
+    sets: tuple[Sets, ...] = ()
+    """What the bill sets, a paid line's `sets` and an unpaid one's `unpaid_sets`, in the order it ran, for `game` to hand to
+    story.steps.put one by one."""
+    moved: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
+    """From `apply` alone: what went into each store in the end, below 0 for out of it, in engine units."""
 
 
 class Dawn(Enum):
@@ -46,10 +64,10 @@ def begin(catalogue: Catalogue) -> Economy:
     raise NotImplementedError
 
 
-def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int) -> Step:
+def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int) -> Step:
     """Event by event up to `to`, or to the first stage that finishes. Between events every rate is constant, so splitting a
     span anywhere gives the same economy. `to` is never past the next dawn. A store that empties and refills in a repeating
-    pattern is solved as a cycle, not stepped (EN79)."""
+    pattern is solved as a cycle, not stepped (EN79). `seed` is the save's, for the roll of a card that finishes."""
     raise NotImplementedError
 
 
@@ -84,7 +102,8 @@ def odds(economy: Economy, catalogue: Catalogue, facts: Facts, card: CardId, par
 
 
 def roll(seed: int, card: CardId, turn: int, chances: Odds, outcomes: tuple[Outcome, ...]) -> OutcomeId:
-    """Decided by the seed, the card and its turn alone, never by the clock or how often the game was opened (EN49)."""
+    """Decided by the save's seed, the card and its try (`turn` is CardState.turns) alone,
+    never by the clock or how often the game was opened (EN49)."""
     raise NotImplementedError
 
 
