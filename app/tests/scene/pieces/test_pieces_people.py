@@ -86,6 +86,15 @@ def test_a_person_has_every_common_pose_and_what_their_entry_asks(sheet: Image.I
     assert person["wears"][0] in build.people()["wear"]
 
 
+def test_what_a_sitter_holds_rests_on_the_ground_and_mirrors_with_them(sheet: Image.Image):
+    small = things.Thing(Image.new("RGBA", (4, 8), "blue"), (1, 0), "one")
+    body = figures.square()
+    low = {f: figures.held(body, small, f, figures.LOW["sitting"], rests=True).getchannel("A").getbbox() for f in ("left", "right")}
+    left, right = low["left"], low["right"]
+    assert left is not None and right is not None and left[3] - left[1] == 8, "part of it is cut off"
+    assert left[0] + right[2] == 2 * figures.FEET[0] - 1, "the right-facing one is not the left one's mirror"
+
+
 def test_the_feet_stay_in_the_middle(sheet: Image.Image):
     load = Image.new("RGBA", (26, 36))
     load.paste((0, 0, 255, 255), (20, 10, 26, 20))
