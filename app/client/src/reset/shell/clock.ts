@@ -16,3 +16,12 @@ export function span(seconds: number): string {
   if (hours < 48) return said(hours, "hour");
   return days(Math.round(seconds / 86_400));
 }
+
+/** A countdown as it ticks, its two largest units: "6m 58s", "1h 5m", and from two days "2d 3h". Rounded up, so it isn't nought before its moment. */
+export function ticking(seconds: number): string {
+  const s = Math.ceil(seconds), short = (n: number, unit: "second" | "minute" | "hour" | "day"): string => said(Math.floor(n), unit, "narrow");
+  if (s < 60) return short(s, "second");
+  if (s < 3600) return `${short(s / 60, "minute")} ${short(s % 60, "second")}`;
+  const long = s >= 172_800, whole = long ? Math.ceil(s / 3600) : Math.floor(s / 3600), rest = long ? whole % 24 : Math.floor((s % 3600) / 60);
+  return [long ? short(whole / 24, "day") : short(whole, "hour"), ...(rest > 0 ? [short(rest, long ? "hour" : "minute")] : [])].join(" ");
+}
