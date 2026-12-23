@@ -4,7 +4,7 @@
 {"id": "snd_children_run", "when": "seen:oil_race & !days:oil_race>=1", "sound": "two children running and shouting, going away towards water", "piece": "children_running", "asset": "children_running", "why": "oil_race", "plays": "once"}
 {"id": "snd_pens", "when": "seen:door_tray & !seen:street_cold", "sound": "a dozen pens on paper, quick and even, from a street away", "piece": "pens_far", "asset": "pens_far", "why": "door_tray and lid: heard whenever the warm street is on screen", "plays": "bed", "at": "watch"}
 {"id": "snd_pens_stop", "when": "seen:street_cold & !days:street_cold>=1", "sound": "the same pens, fewer and fewer, then one, then none", "piece": "pens", "asset": "pens", "why": "street_cold, once, and no music over it", "plays": "once"}
-{"id": "snd_lid_cracks", "when": "done:stamp_case & !days:street_cold>=1", "sound": "thick iron cracking once", "piece": "iron_crack", "why": "street_cold.1", "plays": "once"}
+{"id": "snd_lid_cracks", "when": "done:stamp_case & !days:street_cold>=1", "sound": "thick iron cracking once", "piece": "iron_crack", "asset": "iron_crack", "why": "street_cold.1", "plays": "once"}
 {"id": "snd_daybook", "when": "seen:B39 & !days:B39>=1", "sound": "one stiff page being turned, in a room with nobody else in it", "piece": "page_turn", "asset": "page_turn", "why": "B39, once, and no music under it", "plays": "once"}
 {"id": "snd_tear", "when": "seen:torn_page & !days:torn_page>=1", "sound": "one sheet of thick paper torn slowly against a ruler", "piece": "paper_tear", "asset": "paper_tear", "why": "torn_page.n4, once", "plays": "once"}
 {"id": "scr_street_thin", "when": "street_loads>=9", "lines": ["screen.street_thin"], "why": "answer 83: three loads or fewer left"}

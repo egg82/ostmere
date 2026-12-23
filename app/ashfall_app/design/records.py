@@ -8,7 +8,7 @@ from fractions import Fraction
 from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from .cards import Sets
 from .conditions import Cases, Condition, Value
-from .effects import Effect
+from .effects import Bound, Effect
 from .ids import BeatId, PersonId, PlaceId, StateId, StretchId, SumId
 
 
@@ -34,6 +34,8 @@ class StateDef:
     hushes: StretchId | None = None
     """The state's own stretch, if it hushes. While it holds, every line and scene of an earlier stretch waits (EN12)."""
     on_board: str | None = None
+    stretch: StretchId = StretchId("")
+    """The sheet it is in. "" for one the game gives (EN14), there from the first day."""
 
 
 @dataclass(frozen=True)
@@ -59,6 +61,10 @@ class Move:
     takes: bool
     part: bool = False
     leaves: Fraction = Fraction(0)
+    upto: Bound | None = None
+    """What an amount stops at: the room left in the store, or what is in it."""
+    each: StateId | None = None
+    """A count that `amount` is multiplied by, read as the scene plays."""
 
 
 @dataclass(frozen=True)
@@ -110,6 +116,14 @@ class Blank:
 
 
 @dataclass(frozen=True)
+class Tap:
+    """What the player taps before the line goes on. Both are None where the sheet says only that it waits."""
+
+    name: str | None = None
+    spot: str | None = None
+
+
+@dataclass(frozen=True)
 class Line:
     id: LineKey
     stretch: StretchId
@@ -122,7 +136,7 @@ class Line:
     blanks: Mapping[str, Blank]
     sets: Sets
     silent: bool = False
-    tap: bool = False
+    tap: Tap | None = None
     struck: bool = False
 
 
@@ -168,13 +182,26 @@ class Question:
 
 
 @dataclass(frozen=True)
+class Close:
+    """What a stretch shuts of the ones before it. The compile has already joined it to each record named (EN34)."""
+
+    when: Condition
+    questions: tuple[OfferId, ...]
+    cards: tuple[CardId, ...]
+    talk: tuple[StretchId, ...]
+
+
+@dataclass(frozen=True)
 class Stretch:
     id: StretchId
     order: int
     """Its place in the story. What makes one record's `stretch` earlier than another's."""
     act: int
     opens: Condition
+    """Tested until it first holds. After that the save answers `Fact.OPENED` for the stretch, whatever `opens` comes to."""
     ends: Condition
+    """As `opens`: once it has held, the stretch has ended for good."""
+    closes: tuple[Close, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -186,3 +213,5 @@ class Screen:
     id: str
     when: Condition
     fields: Mapping[str, object]
+    stretch: StretchId = StretchId("")
+    """"" for a file that serves them all."""

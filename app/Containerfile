@@ -1,3 +1,6 @@
+# Two contexts, app/ and the sheets. From the repository's root:
+#   podman build --build-context reset=content/reset -f app/Containerfile app
+#
 # The client (client/: TypeScript bundled by build.mjs). Its own stage so node and node_modules never reach the
 # app image; only the bundle is copied across.
 FROM docker.io/library/node:22-slim AS client
@@ -8,6 +11,17 @@ COPY client/build.mjs client/tsconfig.json ./
 COPY client/src ./src
 COPY client/generated ./generated
 RUN node build.mjs /built
+
+# The sheets, compiled to the one file of content the image holds. A sheet that doesn't compile fails the build.
+FROM docker.io/library/python:3.12-slim AS catalogue
+WORKDIR /app
+COPY ashfall_app/__init__.py ashfall_app/catalogue_file.py ./ashfall_app/
+COPY ashfall_app/engine ./ashfall_app/engine
+COPY ashfall_app/design ./ashfall_app/design
+COPY tools/compile_sheets.py ./tools/
+COPY --from=reset sheets /sheets
+COPY --from=reset released.jsonl /released.jsonl
+RUN python -m tools.compile_sheets /sheets /built/catalogue.jsonl
 
 FROM docker.io/library/python:3.12-slim
 
@@ -24,6 +38,7 @@ RUN python -m compileall -q "$(python -c 'import sysconfig; print(sysconfig.get_
 COPY ashfall_app ./ashfall_app
 COPY --from=client /built ./ashfall_app/build/client
 RUN python -m compileall -q ashfall_app
+COPY --from=catalogue /built/catalogue.jsonl ./ashfall_app/build/catalogue.jsonl
 # The commit this image is built from (CI passes it); /healthz reports it.
 ARG BUILD_VERSION=dev
 ENV BUILD_VERSION=$BUILD_VERSION

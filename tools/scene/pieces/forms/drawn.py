@@ -192,6 +192,53 @@ def dunes(w: int, h: int, humps: Sequence[tuple[int, int, int]], ramp: Sequence[
     return painted(w, h, dot)
 
 
+def ridges(w: int, h: int, crests: Sequence[tuple[int, int, int]], ramp: Sequence[Rgb], seed: int) -> Image.Image:
+    """Blown dunes, (where the crest is, how long, how high) each, the far ones first: a long slope up to a crest the wind has
+    sharpened, a short steep fall behind it in its own shade, and ripples. It meets itself at the sides."""
+    rng = random.Random(seed)
+    grain = [[rng.random() for _ in range(w)] for _ in range(h)]
+
+    def dot(x: int, y: int) -> tuple[Rgb, int] | None:
+        up, best = h - 1 - y, None
+        for crest, long, tall in crests:
+            off = (x - crest + w // 2) % w - w // 2
+            k = 1 + off / (0.68 * long) if off < 0 else 1 - off / (0.32 * long)
+            top = round(tall * (k * k * (3 - 2 * k) if off >= 0 else k ** 1.6)) if k > 0 else 0
+            if up >= top:
+                continue
+            down = top - 1 - up
+            shade = -down * 0.9 + 1.5 * math.sin(down * 0.8)
+            if off > shade:
+                tone = 1 if off > shade + 1 or grain[y][x] < 0.5 else 2
+            else:
+                tone = 3 if down == 0 or (down % 5 == 3 and grain[y][x] < 0.14) else 2
+            best = ramp[tone], 255
+        return best
+    return painted(w, h, dot)
+
+
+def trodden(w: int, h: int, wide: float, seed: int) -> Image.Image:
+    """A way worn in the mud that leaves a level line at one side, goes round under what is in the middle and comes back to
+    it: bare and dark down its middle, a pale lip of pushed-up ash, and footprints."""
+    rng, img = random.Random(seed), Image.new("RGBA", (w, h), CLEAR)
+    deep, mud = h - 2 * wide - 2, RAMPS["mud"]
+
+    def line(x: float) -> float:
+        k = min(max(min(x, w - 1 - x) / (w * 0.36), 0), 1)
+        return wide + deep * k * k * (3 - 2 * k) + 0.7 * math.sin(x / 7)
+    run = [(x / 2, line(x / 2)) for x in range(2 * w)]
+    for y in range(h):
+        for x in range(w):
+            d = min(math.hypot(x - a, (y - b) * 1.25) for a, b in run) + rng.uniform(-0.5, 0.5)
+            if d < wide + 1:
+                tone = RAMPS["ash"][1] if d >= wide else mud[3] if d > wide * 0.6 or rng.random() < 0.15 else mud[2]
+                img.putpixel((x, y), (*tone, 255 if d < wide else 130))
+    for i, x in enumerate(range(3, w - 3, 5)):
+        y = round(line(x)) + (1 if i % 2 else -1)
+        img.paste((*mud[1], 255), (x, y, x + 2, y + 1))
+    return img
+
+
 def marks(w: int, h: int, lines: Sequence[int], colours: tuple[str, str], broken: float, seed: int) -> Image.Image:
     """Lines along the ground, dark in the groove and light on the near lip, wandering a pixel."""
     rng, img = random.Random(seed), Image.new("RGBA", (w, h), CLEAR)
