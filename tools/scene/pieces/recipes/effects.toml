@@ -46,11 +46,11 @@ small_light = ["ring 7 7 ember1 | fade 0.6 | at 3 46", "rect 3 3 flame | at 5 48
 [steam]
 over_wet = ["oval 72 16 soot | fade 0.55", "oval 58 11 mud | speck soot 0.4 | at 7 3", "column_still | sub 0 24 16 56 | each 14,-48 34,-42 52,-50"]
 _mound = ["turned_beds.stage_1 | trim | sub 0 0 22 18 | at 0 9", "column_still | sub 0 48 16 32 | size 6 11 | at 8 0"]
-warm_1 = "_mound"
-warm_2 = "_mound | each 0,0 24,0"
-warm_3 = "_mound | each 0,0 24,0 48,0"
-warm_4 = "_mound | each 0,0 24,0 48,0 12,14"
-warm_5 = "_mound | each 0,0 24,0 48,0 12,14 36,14"
+warm_1 = ["_mound", "rect 1 1 ink | fade 0.004 | each 0,0 69,40"]
+warm_2 = ["_mound | each 0,0 24,0", "rect 1 1 ink | fade 0.004 | each 0,0 69,40"]
+warm_3 = ["_mound | each 0,0 24,0 48,0", "rect 1 1 ink | fade 0.004 | each 0,0 69,40"]
+warm_4 = ["_mound | each 0,0 24,0 48,0 12,14", "rect 1 1 ink | fade 0.004 | each 0,0 69,40"]
+warm_5 = ["_mound | each 0,0 24,0 48,0 12,14 36,14", "rect 1 1 ink | fade 0.004 | each 0,0 69,40"]
 
 [fog_layers]
 _low = "thin_still | sub 0 24 96 16"

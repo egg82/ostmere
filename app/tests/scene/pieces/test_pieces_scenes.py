@@ -1,6 +1,6 @@
 """tools/scene/pieces/scenes.jsonl says which state or loop of its piece each scene record shows by day and by night.
-No bought art is read: a state's name comes from the recipe or the function that makes it, so the pieces are made
-from blank parts with the painting left out."""
+A state's name comes from the recipe or the function that makes it, so for names the pieces are made from blank
+parts with the painting left out. Only the size of a stage is measured from the bought art."""
 import json
 from collections import Counter
 from collections.abc import Mapping
@@ -13,13 +13,14 @@ from ashfall_app.design import parse
 from ashfall_app.design.compile.checks_names import atoms
 from ashfall_app.design.conditions import Atom, Fact, Op
 from tests.scene.pieces.blank import SCENE, build, drawings
+from draw import kit   # tools/scene, on the path blank puts it on
 
 SHEETS = build.ROOT / "content/reset/sheets"
 
 
 UNNAMED = {"after-the-ending": 10, 
            
-           "iii-9": 2, "iv-1": 14, "iv-2": 13, "iv-3": 24, "iv-4":
+           "iv-2": 13, "iv-3": 24, "iv-4":
            17, "iv-5": 8, "iv-6": 9, "iv-7": 13, "v-1": 11, "v-2": 17, "v-5": 6, "v-6": 8}
 """How many records of each stretch name no piece, in the sheet or in a row of their own. It only shrinks; none for a
 stretch that isn't here."""
@@ -149,6 +150,36 @@ def test_a_piece_from_todays_scene_says_where_it_stands():
     today = build.todays()["scene"]
     assert sum(r.get("piece") in today for r in rows()) >= 19 and footless(rows(), today) == []
     assert footless([{"record": "a", "piece": "x"}, {"record": "b", "piece": "y", "foot": None}, {"record": "c", "piece": "y", "foot": [1, 2]}], {"x": "prop"}) == ["a", "b"]
+
+
+SLIDES = {"i-3/gap_wall", "i-3/stream_wall", "i-5/ruin_beams", "i-5/hall_up", "i-5/bed_edges", "ii-2/site_elk_stakes",
+          "ii-2/site_patch_stakes", "ii-3/walls_post", "ii-4/hall_frame", "ii-4/post_roofed", "ii-6/dug_hole", "ii-7/wall_up"}
+"""The staged records whose drawing still changes size, so slides sideways as it is built. It only shrinks."""
+
+
+def staged(table: list[dict[str, Any]], every: Mapping[str, dict[str, Any]]) -> dict[str, tuple[str, list[str]]]:
+    """The piece and states of every record whose states go by a stage or a count."""
+    there = asked(table, every)
+    out: dict[str, tuple[str, list[str]]] = {}
+    for r in table:
+        sides: list[Any] = [r["day"], r["night"]]
+        cases: list[dict[str, Any]] = [c for side in sides if not isinstance(side, str) for c in side or ()]
+        if any("stage:" in c["when"] or "laid_" in c["when"] for c in cases):
+            states: list[str] = [c["state"] for c in cases if c["state"]] + [s for s in sides if isinstance(s, str)]
+            states += [b["flames"] for b in r.get("burns", ())]
+            out[r["record"]] = (there[r["record"]]["piece"], list(dict.fromkeys(states)))
+    return out
+
+
+@pytest.mark.skipif(not kit.TF.is_dir(), reason="a stage's size is the bought art's")
+def test_every_stage_of_a_record_has_one_size_so_that_it_stands_still():
+    want, table, book = staged(rows(), records()), {r["id"]: r for r in build.rows()}, build.recipes()
+    done: dict[str, Any] = {}
+    for piece in build.in_order(sorted({p for p, _ in want.values()}), book):
+        done[piece] = build.make(table[piece], book, kit.TF, done)
+    slides = {key for key, (piece, states) in want.items()
+              if len({build.shown_as(table[piece], done[piece][s]).size for s in states}) > 1}
+    assert len(want) > 30 and slides == SLIDES
 
 
 def test_planted_faults_in_the_scenes_are_caught():

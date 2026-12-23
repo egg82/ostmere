@@ -14,6 +14,7 @@ upturned = "1 | sub 0 3 12 8 | upend | swap any wood"
 floor = ["1 | each 0,0 17,4", "upturned | at 9 11", "1 | at 27 13"]
 down = "upturned | each 0,0 15,0 30,0 7,8 22,8"
 spoon = ["oval 6 4 wood", "oval 4 2 wooddark | at 1 1", "line 5 2 13 4 woodlight", "line 5 3 13 5 bark"]
+down_stamped = ["down", "rect 2 2 red | each 5,2 20,2 35,2 12,10 27,10"]
 
 [mushrooms]
 _cap = "1 | sub 0 1 9 7 | ramp tallow"
@@ -72,6 +73,8 @@ _pole_dark = ["marker_stakes._bare | at 1 4", "dark"]
 _pole_lit = ["marker_stakes._bare | at 1 4", "lit", "woodlice.still | size 16 8 | at 0 24"]
 camp_unlit = "_pole_dark | each 0,0 30,0 60,0 90,0"
 camp_lit = "_pole_lit | each 0,0 30,0 60,0 90,0"
+post_dark = "_pole_dark"
+post_lit = ["marker_stakes._bare | at 1 4", "lit"]
 
 [water_butt]
 butt = "1"
