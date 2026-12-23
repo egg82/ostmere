@@ -35,7 +35,7 @@ export function workPage(ctx: TabContext): Tab {
 
   /** A card that is news this visit stays with the news until the player leaves the page. */
   const groupOf = (c: Card, view: View): Group =>
-    (looked.of(c.card).size > 0 ? "changed" : going(view, c) ? "under_way" : "could_start");
+    (looked.of(c.card).size > 0 ? "changed" : c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start");
 
   function draw(view: View): void {
     shown = view;
