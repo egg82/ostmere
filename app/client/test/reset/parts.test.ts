@@ -1,0 +1,64 @@
+// In the opening the page draws only the parts that have opened, and one that opens moves nothing from under the player (View.opened).
+import assert from "node:assert/strict";
+import type { Wire } from "../../src/api/reset";
+import type { FakeEl } from "../fake-dom";
+import { page, payload, type Page } from "./page";
+
+type View = Wire["View"];
+const base = payload<Wire["Shown"]>("first_day").view;
+const storeId = base.stores[0]!.store;
+const own = base.days[0]!;
+const other = { ...own, owner: "n43", name: "n43" };
+const goal = { text: base.goal!.text, links: [{ to: "store" as const, id: storeId, words: "w" }] };
+const note = { note: "nt1", line: "nt1", text: "t", links: [], beside: { to: "store" as const, id: storeId, words: "w" } };
+const held: View = { ...base, days: [own, other], goal, notes: [note], orders: [], mixes: [] };
+const at = (parts: string[] | null, more: Partial<View> = {}): View =>
+  ({ ...held, ...more, opened: parts && { open_parts: parts as ("mix" | "ledger" | "book")[], open_skills: [] } });
+
+const take = (p: Page, view: View): void => { p.held.take({ kind: "view", view }); };
+const up = (p: Page, s: string): boolean => p.root.querySelectorAll(s).some((n: FakeEl) => {
+  for (let x: FakeEl | null = n; x; x = x.parent) if (x.hidden) return false;
+  return true;
+});
+const seen = (p: Page) => ({
+  mix: up(p, ".to-day"), stores: up(p, '.head-tile[data-card="stores"]'), book: up(p, '.tab[data-tab="book"]'),
+  way: up(p, ".goal-line.goes"), note: up(p, '.note[data-note="nt1"]'),
+});
+
+const p = await page(["quiet"]);
+take(p, at([]));
+assert.deepEqual(seen(p), { mix: false, stores: false, book: false, way: false, note: true }, "nothing open");
+assert.ok(up(p, '.tab[data-tab="work"]') && up(p, '.tab[data-tab="town"]'));
+take(p, at(["mix"]));
+assert.deepEqual(seen(p), { mix: true, stores: false, book: false, way: false, note: true }, "the mix alone");
+take(p, at(["mix", "ledger"]));
+assert.deepEqual(seen(p), { mix: true, stores: true, book: false, way: true, note: true }, "the mix and the ledger");
+take(p, at(["mix", "ledger", "book"]));
+assert.ok(seen(p).book);
+take(p, at(null));
+assert.deepEqual(seen(p), { mix: true, stores: true, book: true, way: true, note: true }, "the opening is over");
+
+// as today's page: once there is a mix or a rule, the mix is in
+take(p, at([], { mixes: base.mixes }));
+assert.ok(seen(p).mix);
+
+// the others' days on the town's page come with the mix
+p.root.querySelector('.tab[data-tab="town"]')!.click();
+take(p, at([]));
+assert.ok(!up(p, ".to-person"));
+take(p, at(["mix"]));
+assert.ok(up(p, ".to-person"));
+
+// a part that opens above what is on screen: the page goes down by as much
+const moved: number[] = [];
+const q = await page(["quiet"]);
+take(q, at([]));
+Object.assign(window, { scrollBy: (_: number, y: number) => { moved.push(y); } });
+const leaf = q.root.querySelectorAll(".work-card *").find((n: FakeEl) => n.children.length === 0)!;
+let asked = 0;
+leaf.getBoundingClientRect = () => { const top = asked++ === 0 ? 200 : 260; return { left: 0, right: 10, width: 10, top, bottom: top + 20, height: 20 }; };
+take(q, at(["mix"]));
+assert.deepEqual(moved, [60]);
+asked = 0;
+take(q, at(["mix"]));
+assert.deepEqual(moved, [60], "nothing opened");

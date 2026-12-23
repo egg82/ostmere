@@ -1,6 +1,7 @@
 // Where a link in what the game says leads, for everything that shows one: a line, a note, the coming home (SC2, SC48, SC54).
 import type { Wire } from "../../api/reset";
 import { el, tapFeedback } from "../../ui/dom";
+import { storesShown } from "../shell/parts";
 import type { ScreenContext, View, Where } from "../shell/screen";
 
 type Link = Wire["Link"];
@@ -29,7 +30,7 @@ export function pageOf(view: View, link: Link): Where | null {
     case "card": return cardAt(view, link.id);
     case "person": return whereIs(view, link.id);
     case "road": return view.roads.some((r) => r.road === link.id) ? { page: "road", id: link.id } : null;
-    case "store": return view.stores.some((s) => s.store === link.id) ? { page: "store", id: link.id } : null;
+    case "store": return storesShown(view).some((s) => s.store === link.id) ? { page: "store", id: link.id } : null;
     default: return null;   // the pages of the Book and the rest aren't built
   }
 }

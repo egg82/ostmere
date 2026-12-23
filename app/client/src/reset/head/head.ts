@@ -77,6 +77,11 @@ export class Head {
     this.drawNotes();
   }
 
+  /** Where the goal, which stays at the top, ends on screen. */
+  goalBottom(): number {
+    return this.goal.node.getBoundingClientRect().bottom;
+  }
+
   /** Opens the stores at this one. */
   toStore(id: string): void {
     this.from ??= window.scrollY;

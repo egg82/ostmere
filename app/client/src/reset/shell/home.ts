@@ -10,6 +10,7 @@ import { placePage, TOWN } from "../places/page";
 import { putNotes } from "../talk/notes";
 import { Talk } from "../talk/talk";
 import { newCards, workPage } from "../work/work";
+import { partOpen } from "./parts";
 import type { Screen, ScreenContext, View, Where } from "./screen";
 import { trailBar } from "./trail";
 import type { WordId } from "./words";
@@ -115,7 +116,7 @@ export function homeScreen(ctx: ScreenContext): Screen {
   function draw(next: View): void {
     view = next;
     if (day.up) { day.draw(next); noteScreen(where()); return; }
-    const opened = tabs.filter((t) => next.screens.some((s) => s.screen === t.row.id));
+    const opened = tabs.filter((t) => next.screens.some((s) => s.screen === t.row.id) && (t.row.id !== "book" || partOpen(next, "book")));
     const usable = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
     const wanted = usable.find((t) => t.row.id === last.tab);   // another than `on` when Back has put it there
     if (!usable.some((t) => t.row.id === on) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }
