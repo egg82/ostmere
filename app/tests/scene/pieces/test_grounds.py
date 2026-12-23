@@ -28,7 +28,7 @@ def test_every_recipe_is_a_pictures_and_uses_known_things():
     assert BOOK and set(BOOK) <= set(SIZES)
     for recipe in BOOK.values():
         assert {recipe["floor"], *(s["of"] for s in recipe.get("shapes", []))} <= set(materials()) - {"things"}
-        assert set(recipe.get("things", {})) <= set(materials()["things"])
+        assert {*recipe.get("things", {}), *recipe.get("turned", {})} <= set(materials()["things"])
 
 
 @pytest.mark.parametrize("of, at, wrong", [

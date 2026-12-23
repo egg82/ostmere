@@ -1,0 +1,50 @@
+[trunks]
+floor = "ash"
+shapes = [
+  { of = "dark", area = [[0, 0], [480, 0], [480, 66], [360, 84], [230, 68], [110, 80], [0, 62]] },
+  { of = "trodden", line = [[-10, 244], [90, 232], [200, 206], [270, 150], [330, 126]], wide = 30 },
+  { of = "damp", oval = [24, 70, 176, 146] },
+  { of = "damp", oval = [226, 100, 362, 146] },
+]
+things = { tree = [[30, 74], [196, 92], [352, 100], [456, 86], [300, 72], [18, 200], [474, 194]], great_tree = [[262, 184]], snag = [[84, 44], [150, 52], [240, 48], [408, 56]], stump = [[150, 272]], log = [[380, 262]], stones = [[404, 230]] }
+turned = { tree = [[118, 66], [404, 78], [240, 60], [466, 286]], snag = [[56, 40], [324, 44], [444, 40]], stump = [[344, 246]] }
+
+[post]
+floor = "ash"
+far = 40
+along = 260
+shapes = [
+  { of = "trodden", line = [[-10, 270], [70, 262], [150, 240], [230, 190]], wide = 34 },
+  { of = "trodden", oval = [150, 130, 350, 222] },
+  { of = "trodden", line = [[80, 196], [180, 186]], wide = 18 },
+]
+things = { tree = [[30, 104], [440, 120]], stump = [[112, 92], [30, 232]], log = [[448, 204]], stones = [[232, 276]] }
+turned = { tree = [[402, 84]], stump = [[462, 262]] }
+
+[hill_house]
+floor = "ash"
+shapes = [
+  { of = "planks", box = [12, 60, 480, 206], built = true },
+  { of = "masonry", box = [0, 0, 480, 68], built = true },
+  { of = "flags", box = [292, 68, 398, 122], built = true },
+  { of = "masonry", box = [0, 0, 12, 206], built = true },
+  { of = "pit", box = [440, 100, 474, 164], built = true },
+  { of = "masonry", box = [0, 196, 120, 232], built = true },
+  { of = "masonry", box = [170, 196, 480, 232], built = true },
+  { of = "flags", box = [120, 196, 170, 232], built = true },
+  { of = "trodden", line = [[145, 236], [150, 258], [250, 300]], wide = 34 },
+]
+things = { stair = [[457, 164]], stones = [[420, 272]], stump = [[34, 284]] }
+
+[lift_head]
+floor = "ash"
+shapes = [
+  { of = "rock", area = [[0, 0], [480, 0], [480, 176], [276, 176], [262, 146], [130, 142], [92, 96], [0, 84]] },
+  { of = "flags", box = [262, 84, 470, 160], built = true },
+  { of = "masonry", box = [262, 34, 470, 92], built = true },
+  { of = "pit", box = [156, 74, 204, 142], built = true },
+  { of = "flags", box = [156, 138, 290, 160], built = true },
+  { of = "trodden", line = [[180, 160], [180, 200], [100, 226], [-10, 250]], wide = 34 },
+  { of = "trodden", oval = [60, 192, 340, 250] },
+]
+things = { stones = [[412, 226], [30, 280]], boulder = [[440, 262]], stump = [[374, 276]] }

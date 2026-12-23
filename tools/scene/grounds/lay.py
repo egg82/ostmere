@@ -84,20 +84,21 @@ def kinds(size: Size, recipe: Recipe) -> Image.Image:
 def fill(size: Size, name: str, seed: int, box: Sequence[int] | None = None) -> Image.Image:
     """A picture's worth of one material. A `box` material starts at the shape's own corner and is as high as it is."""
     m, rng = materials()[name], random.Random(seed)
-    sheet, img = kit.load(m["sheet"]), Image.new("RGBA", size)
+    sheet, img, k = kit.load(m["sheet"]), Image.new("RGBA", size), m.get("scale", 1)
     if "box" in m:
         x, y, w, h = m["box"]
-        block = sheet.crop((x, y, x + w, y + h))
+        block = kit.resize(sheet.crop((x, y, x + w, y + h)), (w * k, h * k))
+        w, h = block.size
         left, top = (box[0], box[1]) if box else (0, 0)
         if box and (high := box[3] - box[1]) < h:
             half = high // 2
+            foot = block.crop((0, h - high + half, w, h))
             block = block.crop((0, 0, w, high))
-            block.paste(sheet.crop((x, y + h - high + half, x + w, y + h)), (0, half))
+            block.paste(foot, (0, half))
         for ty in range(top, size[1], block.height):
             for tx in range(left, size[0], w):
                 img.paste(block, (tx, ty))
     else:
-        k = m.get("scale", 1)
         side = T // k
         tiles = [kit.resize(sheet.crop((c * side, r * side, (c + 1) * side, (r + 1) * side)), (T, T)) for c, r in m["cells"]]
         for ty in range(0, size[1], T):
@@ -153,16 +154,17 @@ def _bank(edge: list[int]) -> Image.Image:
     return out
 
 
-def far(img: Image.Image, foot: int, walls: bool) -> None:
-    """Today's low ground past the rim, its haze and its trees, with the rim at row `foot`; `walls` stands the ruin on it."""
+def far(img: Image.Image, foot: int, walls: bool, along: int) -> None:
+    """Today's low ground past the rim, its haze and its trees, with the rim at row `foot`; `walls` stands the ruin on it.
+    `along` is how far to the right the view starts, so that two places don't look out on the same trees."""
     rng, ruin = random.Random(SEED), parts.ruin() if walls else canvas()
     edge = rim.edge(ruin)
     low = valley.lowland(rng, edge)
     low.alpha_composite(valley.trees(rng))
     low.alpha_composite(parts.behind(valley.drop(rng, edge, ruin), ruin.getchannel("A")) if walls else _bank(edge))
     low.alpha_composite(ruin)
-    strip = _wide(low, img.width)
-    img.alpha_composite(strip.crop((0, max(0, int(LIP) - foot), img.width, strip.height)).crop((0, 0, img.width, img.height)))
+    strip = _wide(low, along + img.width)
+    img.alpha_composite(strip.crop((along, max(0, int(LIP) - foot), along + img.width, strip.height)))
 
 
 def thing(name: str) -> Image.Image:
@@ -176,11 +178,14 @@ def lay(size: Size, recipe: Recipe) -> Image.Image:
     for i, s in enumerate(recipe.get("shapes", [])):
         put(img, s, SEED + i)
     if "far" in recipe:
-        far(img, recipe["far"], recipe.get("ruin", False))
-    stood = sorted((y, x, name) for name, at in recipe.get("things", {}).items() for x, y in at)
-    for y, x, name in stood:
+        far(img, recipe["far"], recipe.get("ruin", False), recipe.get("along", 0))
+    stood = sorted((y, x, name, how == "turned") for how in ("things", "turned") for name, at in recipe.get(how, {}).items()
+                   for x, y in at)
+    for y, x, name, turned in stood:
         art = thing(name)
-        img.alpha_composite(art, (max(0, x - art.width // 2), max(0, y - art.height)))
+        left, top = x - art.width // 2, y - art.height
+        art = art.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if turned else art
+        img.alpha_composite(art.crop((max(0, -left), max(0, -top), art.width, art.height)), (max(0, left), max(0, top)))
     return img
 
 
