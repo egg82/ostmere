@@ -7,7 +7,6 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.effects import PlaceTarget, StoreTarget
 from ashfall_app.design.ids import BeatId, EffectId, PlaceId, StateId, StretchId
-from ashfall_app.economy.limits.inside import PARTS
 from ashfall_app.economy.state import CardState
 from ashfall_app.economy.stores import amount_in, put
 from ashfall_app.engine.core.ids import CardId, StoreId
@@ -25,7 +24,7 @@ from tests.story.conftest import made
 
 __all__ = ["made"]
 MEALS, FIRE = StoreId("meals"), BeatId("F3")
-NOT_BUILT = {("B35", "game:wraps"), ("dig", "game:chequer_tools"), ("older_dig", "game:chequer_tools")}
+NOT_BUILT = {("dig", "game:chequer_tools"), ("older_dig", "game:chequer_tools")}
 """What a scene, an answer or a card moves in a store that nothing reads yet. It only gets shorter."""
 
 
@@ -50,8 +49,8 @@ def burned(made: Catalogue, save: Save) -> tuple[Scene, Save]:
 
 
 @pytest.mark.parametrize(("meals", "carried", "lost", "saved"), [
-    (960, False, 480, "Four hundred and eighty"), (960, True, 240, "Two hundred and forty"), (200, False, 40, "One hundred and sixty"),
-    (150, False, 0, "One hundred and fifty"), (500, True, 90, "One hundred and sixty")])
+    (960, False, 480, "four hundred and eighty"), (960, True, 240, "two hundred and forty"), (200, False, 40, "one hundred and sixty"),
+    (150, False, 0, "one hundred and fifty"), (500, True, 125, "one hundred and twenty-five"), (200, True, 40, "sixty")])
 def test_half_of_what_is_inside_goes_and_the_line_says_what_is_left_of_it(made: Catalogue, meals: int, carried: bool, lost: int,
                                                                          saved: str) -> None:
     scene, after = burned(made, stocked(made, meals, carried))
@@ -59,7 +58,7 @@ def test_half_of_what_is_inside_goes_and_the_line_says_what_is_left_of_it(made: 
     assert amount_in(after.economy, MEALS) == units(meals - lost)
     assert dict(scene.moved) == {MEALS: -units(lost)}
     [told] = [said.text for said in scene.lines if said.line.startswith("F3.11")]
-    assert f" {saved} meals " in told
+    assert f", and {saved} more are out " in told
 
 
 def test_everything_moved_is_in_a_store_that_the_engine_knows(made: Catalogue) -> None:
@@ -69,7 +68,7 @@ def test_everything_moved_is_in_a_store_that_the_engine_knows(made: Catalogue) -
         moves += [(asked.id, move.store) for move in given]
     moves += [(card.id, t.store) for card in made.cards.values() for pay, _ in card.pays for t in pay.reaches if isinstance(t, StoreTarget)]
     assert len(moves) > 200
-    assert {(who, store) for who, store in moves if store not in made.stores and store not in PARTS} == NOT_BUILT
+    assert {(who, store) for who, store in moves if store not in made.stores} == NOT_BUILT
 
 
 def test_a_share_of_some_other_place_says_nothing_of_this_one(made: Catalogue) -> None:

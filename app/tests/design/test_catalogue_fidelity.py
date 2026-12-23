@@ -77,6 +77,7 @@ def with_stores(record: Said) -> Said:
     for key in ("gives", "takes"):
         for g in record.get(key, ()):
             g.pop("source", None)
+            g["what"] = g.get("part", {"of": g["what"]})["of"]
             row = target("gift", g["what"]) or target("of", g["what"]) or {"ids": [g["what"]]}
             g["what"], = row["ids"]
             g |= {"upto": row["upto"]} if "upto" in row else {}

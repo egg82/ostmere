@@ -115,7 +115,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - A scene waits while somebody who speaks in the version that would play is out on a job. Every scene the player is in waits too, while the player is out on a job. A scene that lands on a card's stage doesn't wait for the people out on that same card. Nor does a scene that a later stage of a card `needs`, by name or through a state's rule, for the people on that card: they stop where they are until it has played, so it has to be true there. (`sheets.py play` finishes every job by the next visit, so it never meets this.)
 - `waits_for` is a list of people in the beat's `who`. The scene waits while any of them is out on a job, though they don't speak in it.
 - `gives` and `takes` are what a scene puts in the stores or takes out: a list of `{"when", "what", "amount"}`, every one that holds,
-  with `"all"` for an emptied store or `"half"` for half of one, and `leaves` for the least that is always left. A number takes only what the store has.
+  with `"all"` for an emptied store or `"half"` for half of one, and `leaves` for the least that is always left. `part` says that it comes out of a part of a store: `of` is the store and `share` the rates whose amount, by whichever held as the scene began, is how much of it is in that part now. `leaves` always counts the whole store. A number takes only what the store has.
   An answer can have `gives` too. `reopens` is a list of `{"when", "card"}`: finished cards the
   scene undoes, which start again from nothing, with nobody sent.
 - When a scene plays, every line's version is picked, what those lines set is applied, and only then are `takes`, `gives` and `reopens` read. A state worked out from a store keeps the value it had when the scene began.
@@ -262,6 +262,11 @@ game:<name>                  anything else only the game knows
 - What hurts, marks or cracks is rolled once for each dawn after a day the player looked in, and never for days away.
 - `after` on a rate that pays once is `{"rate", "days"}`: it pays at that many dawns after the hours of the rate it names, one of the same sheet, are worked off.
 - `person` in a rate's `acts` is for one that acts only on a trip that person is on.
+- `but` on a rate lists whoever it leaves out, where its `of` is a word for several people.
+- A rate on the player's `share` or `hours` that is `per: each` is a claim of every day, its amount times the count, where `for` is something that stands or lasts, such as a lamp or a keeper. Where `for` is something that happens, such as a load, a run, a walk or a fresh hurt, it is owed once each time.
+  One that is `per: once` is owed once, as its `when` first holds, a percentage as that much of 24 hand-hours. A part of the day that is gone for good is `per: day`.
+- `cards` on a rate `for` a `fresh_hurt` lists the cards whose hurts count. The first in the game is owed when `o_fresh` is answered or left, and not at all if it was never asked. Any later one is owed as it happens.
+- A walk that `r_stay_go` counts is a trip on a card whose people are picked, with `hours_out`, whose `from` names the `stayer`. Nothing is owed for one the player is on.
 - `hurt` on a rate in days or weeks says that it is one: `bed` for the days off their feet, `work` for those off some work, which are counted from the end of the days in bed, though the player may not look in until later. It is `of` the person, or of a choice whose value is one, never of a flag. `clears` is the state it ends when its days are over. Days in bed that such a rate counts end at a visit. A state that counts with `days:` ends by itself, looked in on or not.
 - `head_start` on a rate that is `in` `learning` is the most hand-hours it holds. The player's own hours at that skill past its top fill it. Once the top lifts, each hour of learning at the faster pace uses one up, and the rate ends when none is left.
 - A cap that is lowered takes nothing out of the store: what is over it stays until it is used, and nothing more comes in till then.

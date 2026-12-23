@@ -19,6 +19,10 @@ from .said import called
 type Names = Mapping[tuple[Named, str], str]
 
 
+WORK = "hours"
+"""The item that an answer's hours of work are counted in."""
+
+
 def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, ...], stores: tuple[StoreView, ...], ended: tuple[EndedView, ...],
           days: tuple[DayView, ...], claims: tuple[ClaimView, ...], moved: Iterable[str], lines: Iterable[Spoken], greyed: Iterable[CardId],
           pages: Iterable[str], refusals: Sequence[Refusal], bill: BillView | None) -> Names:
@@ -41,6 +45,8 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
         out |= c.if_empty.names if c.if_empty else {}   # first, so that the view's own words stand
     out |= {(Named.CARD, c): _card(d, c) for c in of_cards}
     out |= {(Named.STORE, s): own.get(f"item:{s}", "") for s in of_stores}
+    if any(a.hours for q in questions for a in q.answers):
+        out[Named.STORE, WORK] = own.get(f"item:{WORK}", "")
     out |= {(Named.PERSON, p): called(d, p, d.facts) for p in people}
     out |= {(Named.PLACE, p): page_name(d, p) or "" for p in places}
     out |= {(Named.SOURCE, k): _card(d, CardId(k)) for s in stores for k, _ in s.sources if k}
