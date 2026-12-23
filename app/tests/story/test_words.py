@@ -4,11 +4,14 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue, Sum
+from ashfall_app.design.compile.source import Source
 from ashfall_app.design.compile.story import Lines
 from ashfall_app.design.conditions import ALWAYS, Case, Value
+from ashfall_app.design.effect_sheets import by_kind, known
 from ashfall_app.design.ids import PersonId, StretchId, SumId
 from ashfall_app.design.records import Blank, Screen, Slot
 from ashfall_app.design.sum_language import Say
+from ashfall_app.design.targets import Targets
 from ashfall_app.game.blanks import spoken
 from ashfall_app.game.api import new_save
 from ashfall_app.game.joint import facts_of
@@ -61,5 +64,6 @@ def test_en154_every_value_of_every_setting_on_the_sheets_has_words(made: Catalo
 
 
 def test_a_fills_zero_is_read_from_the_sheet() -> None:
-    lines = Lines(None, {("i-1", "f"): ((Case(ALWAYS, SumId("it")),), "")}, {})  # type: ignore[arg-type]  # a fill reads nothing of the source
+    unread = Source({"stretch": [], "states": []}, Targets((), known(by_kind({}))))
+    lines = Lines(unread, {("i-1", "f"): ((Case(ALWAYS, SumId("it")),), "")}, {})
     assert [lines.blank("i-1", fill).zero for fill in ({"from": "f", "zero": "none"}, {"from": "f"})] == ["none", ""]
