@@ -1,6 +1,6 @@
 """The economy's entry points, called by game/ alone. Each takes the economy and gives a new one."""
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import Enum
 from fractions import Fraction
 
@@ -11,8 +11,10 @@ from ..design.effects import Effect
 from ..design.ids import OutcomeId, PersonId, StateId
 from ..design.records import Move
 from ..engine.core.ids import CardId, SkillId, StoreId
+from .changes import move, pay, reopen, show, tell_raids
 from .loop import Loop
-from .state import Economy, Finished
+from .night import Dawned, passed
+from .state import Economy, Finished, Orders, RaidState
 
 
 @dataclass(frozen=True)
@@ -48,7 +50,8 @@ class Step:
     """What the bill sets, a paid line's `sets` and an unpaid one's `unpaid_sets`, in the order it ran, for `game` to hand to
     story.steps.put one by one."""
     moved: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
-    """From `apply` alone: what went into each store in the end, below 0 for out of it, in engine units."""
+    """From `apply` alone: what went into each store in the end, below 0 for out of it, in engine units. What went on to the open
+    builds' piles because the store was full is in it."""
 
 
 class Dawn(Enum):
@@ -61,8 +64,9 @@ class Dawn(Enum):
 
 
 def begin(catalogue: Catalogue) -> Economy:
-    """The economy at time 0."""
-    raise NotImplementedError
+    """The economy at time 0. What a store, a card or anybody's day isn't named for has never been touched."""
+    return Economy(0, {}, {}, {}, (), {}, (), (), (), (), {}, Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()),
+                   frozenset(), {}, {})
 
 
 def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int) -> Step:
@@ -72,19 +76,51 @@ def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int
     loop = Loop(economy, catalogue, facts)
     loop.now()
     before = dict(loop.live.counts)
-    finished = loop.run(to)
+    return _step(loop, before, facts, loop.run(to))
+
+
+def _step(loop: Loop, before: Mapping[StateId, Value], facts: Facts, finished: Finished | None = None,
+          changed: tuple[Name, ...] = (), moved: Mapping[StoreId, int] | None = None) -> Step:
+    """`changed` beside the counts that came out different."""
     names = {(Fact.STATE, str(s)) for s, v in loop.live.counts.items() if v != before[s] or v != facts.value((Fact.STATE, s))}
-    return Step(loop.economy, finished, frozenset(names))
+    return Step(loop.economy, finished, frozenset((*names, *changed)), moved=moved or {})
 
 
 def dawn(economy: Economy, catalogue: Catalogue, facts: Facts, due: frozenset[Dawn], seed: int) -> Step:
-    """What a night took and what this dawn brings: fuel, feeds, the bill, raids, heals and rolls."""
-    raise NotImplementedError
+    """What a night took and what this dawn brings: fuel, feeds, the bill, raids, heals and rolls. `run` has come to this instant."""
+    loop = Loop(economy, catalogue, facts)
+    town = loop.now().town
+    before = dict(loop.live.counts)
+    loop.economy = passed(Dawned(town, Dawn.TURN in due, Dawn.BILL in due, Dawn.VISITED in due, seed))
+    loop.now()
+    return _step(loop, before, facts)
 
 
 def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[Change, ...]) -> Step:
     """The story's changes, in order. A take stops at what is there."""
-    raise NotImplementedError
+    loop = Loop(economy, catalogue, facts)
+    town = loop.now().town
+    before, moved, names = dict(loop.live.counts), dict[StoreId, int](), list[Name]()
+    for change in changes:
+        went: Mapping[StoreId, int] = {}
+        match change:
+            case Move():
+                after, went = move(town, change)
+            case Effect():
+                after, went = pay(town, change)
+            case Reopen(card):
+                after = reopen(town.economy, card)
+                names += [(Fact.STAGE, card), (Fact.SENT, card)]
+            case CardsShown(cards):
+                after = show(town.economy, cards)
+            case RaidsTold():
+                after = tell_raids(town.economy)
+        town = replace(town, economy=after)
+        for store, n in went.items():
+            moved[store] = moved.get(store, 0) + n
+    loop.economy = town.economy
+    loop.now()
+    return _step(loop, before, facts, changed=tuple(names), moved=moved)
 
 
 def measure(economy: Economy, catalogue: Catalogue, facts: Facts) -> Mapping[StateId, Value]:

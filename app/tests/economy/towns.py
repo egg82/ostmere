@@ -5,7 +5,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Name, Value
 from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.ids import PersonId
-from ashfall_app.economy.loop import put
+from ashfall_app.economy.stores import put
 from ashfall_app.economy.state import Economy, Orders, RaidState
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units

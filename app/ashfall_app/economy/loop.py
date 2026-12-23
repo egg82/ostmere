@@ -8,15 +8,14 @@ from fractions import Fraction
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts
 from ..engine.core.ids import CardId, StoreId
-from ..engine.core.segments import Segment
-from ..engine.core.state import Pause, StoreState
+from ..engine.core.state import Pause
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from .live import LiveFacts
 from .measures import FULL, WEEK, Seen, counts, turns
 from .plan import plan_of
 from .shares import NONE, Table, table
 from .state import CardState, Economy, Finished
-from .stores import (Backing, Town, amount_in, backings_now, cap, hands_now, how_held, is_out, open_backings, uses, wanting)
+from .stores import (Backing, Town, amount_in, backings_now, cap, hands_now, how_held, is_out, open_backings, put, uses, wanting)
 
 ROUNDS = 8
 """A count can change a rate and the rate a count. Past this many turns at one instant the last answer stands."""
@@ -135,11 +134,6 @@ def after(at: Instant, to: int) -> Economy:
         more = min(at.wants[card, store], moved(rate, economy.time, to))
         cards[card] = replace(state, pile={**state.pile, store: state.pile.get(store, 0) + more})
     return replace(economy, time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards)
-
-
-def put(store: StoreId, amount: int, time: int) -> StoreState:
-    """The save keeps how much there is. How fast it changes is worked out, never saved."""
-    return StoreState(store, Segment(time, amount, 0))
 
 
 def _noted(at: Instant) -> Economy:
