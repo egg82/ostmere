@@ -1,19 +1,19 @@
 """The compiled file gives back the catalogue it was written from, and refuses any other file."""
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, make_dataclass, replace
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
 import pytest
-from test_compile_sheets import compiled
 from tools import compile_sheets as command
 
 from ashfall_app.catalogue_file import load_catalogue
 from ashfall_app.design import codec
 from ashfall_app.design.cards import BillLine, Due
 from ashfall_app.design.catalogue import Catalogue, CatalogueError
+from ashfall_app.design.compile.build import digest
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import BillId
 from ashfall_app.design.records import Screen
@@ -24,21 +24,21 @@ SMALL = Catalogue("sheets", (), {}, {}, {}, {}, (), {}, {}, (), {}, frozenset(),
 
 
 @pytest.fixture(scope="module")
-def written(tmp_path_factory: pytest.TempPathFactory) -> Path:
+def written(tmp_path_factory: pytest.TempPathFactory, made: Catalogue) -> Path:
     """The real sheets, by the command the image build runs."""
+    def compiled(files: Mapping[str, str]) -> Catalogue:
+        assert digest(files) == made.digest
+        return made
     out = tmp_path_factory.mktemp("codec") / "build" / "catalogue.jsonl"
-    assert command.main([str(command.SHEETS), str(out)]) == 0
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(command, "compile_sheets", compiled)
+        assert command.main([str(command.SHEETS), str(out)]) == 0
     return out
 
 
 @pytest.fixture(scope="module")
 def back(written: Path) -> Catalogue:
     return load_catalogue(written)
-
-
-@pytest.fixture(scope="module")
-def made() -> Catalogue:
-    return compiled()
 
 
 def test_the_loader_gives_back_what_the_sheets_compile_to(back: Catalogue, made: Catalogue) -> None:

@@ -29,8 +29,7 @@ def compiled() -> Catalogue:
     return compile_sheets(files())
 
 
-def test_counts_and_texts_are_the_sheets() -> None:
-    made = compiled()
+def test_counts_and_texts_are_the_sheets(made: Catalogue) -> None:
     sheets = sheet_model.load(SHEETS)
     raw = {kind: [r["id"] for s in sheets for r in s[kind]] for kind in ("states", "beats", "offers", "play")}
     got = {"states": made.states, "beats": made.beats, "offers": made.questions, "play": made.cards}
@@ -53,13 +52,13 @@ def test_a_new_field_is_on_neither_list() -> None:
 
 def test_a_second_record_with_an_id_is_a_fault() -> None:
     path = "i-1/states.jsonl"
-    first = files()[path].splitlines()[0]
+    unspoken = {p: "" if "/lines" in p else text for p, text in files().items()}
+    first = unspoken[path].splitlines()[0]
     name = json.loads(first)["id"]
-    assert any(p.startswith(f"i-1/{name}: a second states") for p in compile_found(files() | {path: files()[path] + "\n" + first})[1])
+    assert any(p.startswith(f"i-1/{name}: a second states") for p in compile_found(unspoken | {path: unspoken[path] + "\n" + first})[1])
 
 
-def test_every_card_and_scene_an_effect_names_is_a_record() -> None:
-    made = compiled()
+def test_every_card_and_scene_an_effect_names_is_a_record(made: Catalogue) -> None:
     cards, scenes = set[str](), set[str]()
     for e in made.effects.values():
         targets = (*e.reaches, *e.within, *e.each, *(e.instead.reaches if e.instead else ()))
@@ -76,8 +75,7 @@ def _opened(when: Condition) -> list[str]:
     return [p.name for p in parts if isinstance(p, Atom) and p.fact is Fact.OPENED]
 
 
-def test_a_record_reads_that_its_stretch_has_opened_and_never_how() -> None:
-    made = compiled()
+def test_a_record_reads_that_its_stretch_has_opened_and_never_how(made: Catalogue) -> None:
     gated = {f"{kind}/{r.id}": (r.stretch, r.when) for kind, rs in (("beat", made.beats), ("question", made.questions), ("card", made.cards))
              for r in rs.values()}
     gated |= {f"line/{r.id}": (r.stretch, r.when) for rs in made.lines.values() for r in rs if isinstance(r.where, Slot)}
