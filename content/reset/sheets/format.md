@@ -315,7 +315,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   `people.jsonl`, whoever is in the scene first, and when a picture's places are gone the rest aren't drawn. With no `day` or `night`, somebody isn't there.
 - `acts`, on a rate and on each entry of `pays`: `on` (what kind of thing), `of` (which one), `op` (`add`, `take`, `times`, `divide`, `set`), `per`, and `scope` where it
   isn't the whole town. `for` is what `"per": "each"` counts: a state or a thing there are so many of now, which multiplies it, or a card, a beat or a raid, and then it acts once each time that happens. A walker is each one who went on that card, the player included.
-  With `"per": "used"`, `for` is something that is used, made, moved or turned into something else, and the rate acts on each one as that happens, never times how many are in store. `amount` is never read with its sign turned. `said` means that something else does the work, and `shown` that a number is only shown.
+  With `"per": "used"`, `for` is something that is used, made, moved or turned into something else, and the rate acts on each one as that happens, never times how many are in store. It is also for what is true of each one by itself, such as how long a warm stone lasts. `amount` is never read with its sign turned. `said` means that something else does the work, and `shown` that a number is only shown.
   An `amount` of `game` comes from the thing `from` names, in words for the builder.
 - `takes_over` on a rate names the older rates it replaces while its `when` holds. On a scene record it names the older scene records that aren't drawn while its `when` holds.
 - `top` on a rate that lifts a skill's top says which: `old`, `second` or `story`.
