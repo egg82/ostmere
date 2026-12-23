@@ -27,9 +27,9 @@
 {"id": "o_stand", "kind": "choice", "values": ["stand", "push"], "about": "What the player did when the keepers turned on the others. Never left.", "read_later": ["the-close"]}
 {"id": "stand_way", "kind": "choice", "values": ["stand", "push"], "about": "stand: the player stood between them with the lamp. push: they went on for the far gallery.", "read_later": ["iii-2", "iv-1"]}
 {"id": "push_went", "kind": "choice", "values": ["far", "back"], "about": "What the push came to. far: they reached the far gallery. back: they were driven back with nothing.", "read_later": ["iv-1"]}
-{"id": "john_arm", "kind": "flag", "about": "John's right arm is stiff for good, after the keepers.", "read_later": ["iv-1", "the-close"]}
-{"id": "davy_limp", "kind": "flag", "about": "Davy limps for good, after the keepers.", "read_later": ["iii-2", "iv-1", "the-close"]}
-{"id": "oliver_knee", "kind": "flag", "about": "Oliver has a slow knee for good, after the keepers.", "read_later": ["iii-2", "iii-6", "iv-1", "v-1", "the-close"]}
-{"id": "baldwin_thumb", "kind": "flag", "about": "Baldwin's left thumb is crooked for good, and every notch he cuts leans.", "read_later": ["iii-2", "iv-1", "the-close"]}
+{"id": "john_arm", "kind": "flag", "mark_of": "john", "about": "John's right arm is stiff for good, after the keepers.", "read_later": ["iv-1", "the-close"]}
+{"id": "davy_limp", "kind": "flag", "mark_of": "davy", "about": "Davy limps for good, after the keepers.", "read_later": ["iii-2", "iv-1", "the-close"]}
+{"id": "oliver_knee", "kind": "flag", "mark_of": "oliver", "about": "Oliver has a slow knee for good, after the keepers.", "read_later": ["iii-2", "iii-6", "iv-1", "v-1", "the-close"]}
+{"id": "baldwin_thumb", "kind": "flag", "mark_of": "baldwin", "about": "Baldwin's left thumb is crooked for good, and every notch he cuts leans.", "read_later": ["iii-2", "iv-1", "the-close"]}
 {"id": "o_care", "kind": "choice", "values": ["hands", "broth", "left"], "about": "The first answer to how John is looked after. left: he heals by himself.", "read_later": ["iii-2", "the-close"]}
 {"id": "care_way", "kind": "choice", "values": ["hands", "broth", "alone"], "about": "How John is being looked after now.", "read_later": ["iii-2", "iii-3", "iv-1"]}

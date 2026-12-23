@@ -14,7 +14,7 @@ none of them met. Before that, a few players who always look in after the same g
 | File | One record is | Fields |
 |---|---|---|
 | `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust), `closes`, `visits`, `drops_waiting` |
-| `states.jsonl` | one thing the save remembers | `id`, `kind` (`flag`, `choice`, `count`), `values`, `start`, `about`; `rule` if it is worked out from other states, and `fixed` if it stops being; `odd`, `nightly`, `on_board`; `read_later` (stretch ids) |
+| `states.jsonl` | one thing the save remembers | `id`, `kind` (`flag`, `choice`, `count`), `values`, `start`, `about`; `rule` if it is worked out from other states, and `fixed` if it stops being; `odd`, `nightly`, `on_board`, `mark_of`; `read_later` (stretch ids) |
 | `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says`, `repeats`, `clears`, `bill_from` |
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `again`, `pick`, `serves` |
 | `play.jsonl` | one card | `id`, `who`, `when`, `stages`, `inputs`, `work_hh`, `skill`, `pays`, `outcomes`, `lands`, `again`, `takes_over`, `heat`, `crosses`, `street`, `hours_out`, `source` |
@@ -72,6 +72,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   a flag is on, and a choice has one of its values, after about one visit in ten; a count, like every state in `play`, stays at its `start`.
 - `"on_board"` is on the state of everybody whose death is one of the town's. When the state turns `dead`, by whatever sets it, the list of the town's dead gets one row: `named`, or `nameless` where nobody knew the name.
   The marks on Lucy's board are the rows, and the marks with names are the rows with one. No other death adds to it, nor does a mark cut for somebody alive.
+- `"mark_of": "<person>"` on a flag says whose lasting mark it is. `r_mark_odds` counts these and no other hurt, on every card with outcomes and a party, except where the card's own odds read the flag.
 - `"nightly": {"when", "stones"}` takes that many stones each night while its `when` holds, and the state is whether there were too few.
 - `sets` gives a state a value, and `"+1"` adds to a count. `null` leaves a flag or a choice with no value, as it was before anything set it.
 - `"hushes": true` is for a state that puts the player where the town's daily talk can't reach them. While it holds, no chatter, nag,
@@ -137,6 +138,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `cost:<offer>.<answer>.<item>`, or `{"from": "what is counted", "example": "six"}` for a number only the real game knows.
   `play` prints the example, except where `from` is `away`, which it counts itself.
   Every price in a line is a blank, so a changed cost never makes a line untrue. A plain number comes out as digits where the game's own voice says it on a card, a button, a goal or a `screen` note, and as words everywhere else: in a scene, in speech, in the journal, in chatter and coming home. At the start of a sentence it is always words. Zero in words is "no", or "none" where the fill says `"zero": "none"` because no noun follows.
+  A blank that counts how long a store lasts reckons with what is burned or eaten and what comes in over a whole day, the dark hours included, unless its `from` says it goes by what is in the store. Where the store isn't going down, the fill's `never` is printed in place of the number.
   A blank filled from a rate reads its amount whether or not its `when` holds, because a card shows a price before it's paid.
 - The journal has one page a day, headed `day_page`, its lines in the order they were written and that day's `screen` notes under them. It keeps the words and numbers it was written with, whatever changes later.
 
@@ -203,7 +205,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - What hurts, marks or cracks is rolled once for each dawn after a day the player looked in, and never for days away.
 - `after` on a rate that pays once is `{"rate", "days"}`: it pays at that many dawns after the hours of the rate it names, one of the same sheet, are worked off.
 - `person` in a rate's `acts` is for one that acts only on a trip that person is on.
-- `hurt` on a rate in days or weeks says that it is one: `bed` for the days off their feet, `work` for those off some work, which start when they are up. It is `of` the person, or of a choice whose value is one, never of a flag. `clears` is the state it ends when its days are over. Days in bed that such a rate counts end at a visit. A state that counts with `days:` ends by itself, looked in on or not.
+- `hurt` on a rate in days or weeks says that it is one: `bed` for the days off their feet, `work` for those off some work, which are counted from the end of the days in bed, though the player may not look in until later. It is `of` the person, or of a choice whose value is one, never of a flag. `clears` is the state it ends when its days are over. Days in bed that such a rate counts end at a visit. A state that counts with `days:` ends by itself, looked in on or not.
 - `head_start` on a rate that is `in` `learning` is the most hand-hours it holds. The player's own hours at that skill past its top fill it. Once the top lifts, each hour of learning at the faster pace uses one up, and the rate ends when none is left.
 - A cap that is lowered takes nothing out of the store: what is over it stays until it is used, and nothing more comes in till then.
 - `every` in a rate's `acts` is for one that comes round at more than a dawn: `"per": "day", "every": 2` acts at every second dawn. Marian's trips are counted from `seen:charcoal_down` whatever is answered later, and she makes them only while she is at the patch, in town or at the post.
@@ -273,10 +275,14 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `marks` is a list of `{"when", "sets"}`: what the save remembers once the card is done, such as who went and what they carried.
   A card with no stages does its marks each time.
   They are done in the order listed, and each sees what the ones before it set.
-- A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. Only a card with stages rolls them, when its last is done. `odds` is always a number, because the game has to roll it,
+- A risk has `outcomes`: `id`, `odds`, `sets`, `worst`, `harms`, and a line for each. Only a card with stages rolls them, when its last is done. `odds` is always a number, because the game has to roll it,
   or a list of `{"when", "odds"}` where the first that holds is used and the last is `always`.
   An outcome may have a `when`: one that can't happen this time is neither rolled nor shown, such as a hurt to somebody who isn't there.
-  At least one outcome must always be possible.
+  At least one outcome must always be possible. The odds are weights among those that are: scaled to a hundred, and only then changed by the rates that act on odds, all together.
+  `"worst": true` is on every outcome in which somebody is hurt or killed or, where a card has none, on the one in which the job fails. The first listed is the best and never has it. What `r_combat_level` takes comes off
+  the worst ones that can happen, in proportion, never leaves them less than 1 in a hundred together, and goes to the first listed that can happen. It counts each level above the one held at the hand-over.
+  `"harms": true` is on every outcome that hurts, lays up or kills somebody. A card that has one stops one step short of its end until the player looks in (EN51).
+  The odds are fixed as the party leaves, and are the ones its card showed.
   `odds_known` is the condition for showing it (leave it out if the town always knows). Until then the card says that nobody knows.
   Known odds are printed beside the outcome's `id`, so the `id` is a plain word for what happens.
   Where they hang on who goes, or how many, they are printed for each party that could go, before anybody is sent.
@@ -373,6 +379,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   With `"per": "used"`, `for` is something that is used, made, moved or turned into something else, and the rate acts on each one as that happens, never times how many are in store. It is also for what is true of each one by itself, such as how long a warm stone lasts. `amount` is never read with its sign turned. `said` means that something else does the work, and `shown` that a number is only shown.
   Several rates on one figure act in this order: `set` first, then `add` and `take` in whole units, then `times` and `divide`, and last the shares (`take` with `unit` `fraction`), each off what the one before it left. A `times` that is `per: used` changes what is made and not what it takes.
   An `amount` of `game` comes from the thing `from` names, in words for the builder.
+- `claim_as` on a rate that takes some of somebody's day is what the day bar calls it, an id of the kind `claim` in `ui-words.jsonl`. What a question's answer takes goes by the words on that answer's button.
 - `shown_as` on a rate is the name of its row where a store's rate is opened up: exactly one of `{"card"}` (its label), `{"person"}` (their name) and `{"word"}`, an id of the kind `cause` in `ui-words.jsonl`. Rates of one store with the same `shown_as` are one row, with their sum.
   It is on every rate `on` a `store`, or a `need` of one, that is `per` `hour`, `day`, `night` or `week`, and on no other. An item that `comes_by` a `claim` is no store, a need counted in `measures` is met by a working and not from a store, and a `times` or `divide` has no row but changes the ones it acts on.
   A `cause` has to be true of every rate that uses it.
