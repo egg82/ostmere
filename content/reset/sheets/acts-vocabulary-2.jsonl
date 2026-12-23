@@ -594,6 +594,7 @@
 {"field": "for", "value": "five loads", "what": "every five loads for the road"}
 {"field": "for", "value": "footing stone", "what": "each of the lamp-house's footing stones, as it goes up"}
 {"field": "for", "value": "four_loads", "what": "every four loads the road's party can carry"}
+{"field": "for", "value": "far_pair_dark", "what": "each time the two lamps furthest from the gate go dark: far_lamps comes to be dark"}
 {"field": "for", "value": "fresh_hurt", "what": "each time somebody is freshly hurt across the flats"}
 {"field": "for", "value": "guarded_place", "what": "each place with a guard on it"}
 {"field": "for", "value": "half_day_away", "what": "each half-day the player's hand is off the stone, while the game is open"}
