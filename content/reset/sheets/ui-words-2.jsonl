@@ -258,6 +258,7 @@
 {"id": "makes_none", "kind": "state", "text": "No card you have makes {store}.", "where": "mix editor", "serves": "SC40", "from": "new"}
 {"id": "your_day", "kind": "state", "text": "Your day", "where": "mix editor", "serves": "SC41", "from": "new"}
 {"id": "day_of", "kind": "state", "text": "{person}'s day", "where": "mix editor", "serves": "SC41", "from": "sheet:i-1/card_row_martin"}
+{"id": "day_of_crew", "kind": "state", "text": "{crew}: a day's work", "where": "mix editor", "serves": "SC41", "from": "new"}
 {"id": "claims", "kind": "state", "text": "Already spoken for: {n}% of your day", "where": "mix editor", "serves": "SC42", "from": "new"}
 {"id": "over", "kind": "state", "text": "{n}% over. {what} won't get done.", "where": "mix editor", "serves": "SC42", "from": "new"}
 {"id": "free_people", "kind": "state", "text": "People free: {n}", "where": "mix editor", "serves": "SC42", "from": "new"}
@@ -390,3 +391,60 @@
 {"id": "cart_size", "kind": "setting", "text": "Carts on the line", "where": "the line's page", "serves": "SC30", "from": "new"}
 {"id": "cart_size=big", "kind": "value", "text": "Big carts", "where": "the line's page", "serves": "SC30", "from": "new"}
 {"id": "cart_size=small", "kind": "value", "text": "Small carts", "where": "the line's page", "serves": "SC30", "from": "new"}
+{"id": "cause_camp_fire", "kind": "cause", "text": "The camp fire", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_clay_hearth", "kind": "cause", "text": "The clay hearth", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_gap_fire", "kind": "cause", "text": "The fire at the gap", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_wolves_took", "kind": "cause", "text": "Taken by the wolves", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_wolves_bait", "kind": "cause", "text": "Put out for the wolves", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_gate_lamps", "kind": "cause", "text": "Lamps on the gate", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_pot_fat", "kind": "cause", "text": "Into the pot", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_palisade", "kind": "cause", "text": "Fallen from the palisade", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_bed_covers", "kind": "cause", "text": "Covers for the beds", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_door_lamp", "kind": "cause", "text": "The lamp in the hall door", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_rack_missing", "kind": "cause", "text": "Missing from the rack", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_helping", "kind": "cause", "text": "A bigger helping", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_gone_bad", "kind": "cause", "text": "Food gone bad", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_haulers", "kind": "cause", "text": "Eaten by the haulers", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_boar", "kind": "cause", "text": "Dug up by the boar", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_weir_lost", "kind": "cause", "text": "Lost at the weir", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_open_cooking", "kind": "cause", "text": "Cooking in the open", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_boiling", "kind": "cause", "text": "Boiling the water", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_walk_caps", "kind": "cause", "text": "Ash-caps eaten on the walks", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_post_fire", "kind": "cause", "text": "The fire at the post", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_home_fires", "kind": "cause", "text": "The home fires", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_bend_lamp", "kind": "cause", "text": "The lamp at the bend", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_hill_house", "kind": "cause", "text": "The house on the hill", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_kitchen", "kind": "cause", "text": "The kitchen", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_salve", "kind": "cause", "text": "Salve", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_mine_lamps", "kind": "cause", "text": "Lamps below ground", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_yard_lamps", "kind": "cause", "text": "Lamps in the yard", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_woodlice", "kind": "cause", "text": "Woodlice", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_sacks", "kind": "cause", "text": "Sacks left at the spring", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_draught", "kind": "cause", "text": "The draught furnace", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_salamander", "kind": "cause", "text": "The salamander's hot stone", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_post_made", "kind": "cause", "text": "Made at the post", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_post_carts", "kind": "cause", "text": "Carts to the post", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_warm_beds", "kind": "cause", "text": "The warm beds", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_reading_lamps", "kind": "cause", "text": "Reading lamps", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_sick_fire", "kind": "cause", "text": "The sick-fire", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_near_runs", "kind": "cause", "text": "The near runs", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_children_oil", "kind": "cause", "text": "Oil for the children", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_eel_lamps", "kind": "cause", "text": "Lamps burning eel oil", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_eat_apart", "kind": "cause", "text": "The ones who eat apart", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_cellar", "kind": "cause", "text": "Food from the cellar", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_camp", "kind": "cause", "text": "The mining camp", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_camp_lamps", "kind": "cause", "text": "The camp's lamps", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_step_lamp", "kind": "cause", "text": "The lamp over the step", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_sinking", "kind": "cause", "text": "Sinking causeway stones", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_cat", "kind": "cause", "text": "The cat", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_town_lamps", "kind": "cause", "text": "Lamps in the town", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_causeway_lamps", "kind": "cause", "text": "Lamps on the causeway", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_city_lamps", "kind": "cause", "text": "Lamps on the city walks", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_your_light", "kind": "cause", "text": "The light in your hand", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_old_oil_lamps", "kind": "cause", "text": "Lamps burning old oil", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_road_lamps", "kind": "cause", "text": "Lamps on the road", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_setters_food", "kind": "cause", "text": "Food for the setters", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_oil_balance", "kind": "cause", "text": "Town and road lamps, less the oil made", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_house_lamp", "kind": "cause", "text": "The lamp in the lamp-house", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_hearth_waits", "kind": "cause", "text": "The Hearth's fire", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_weir_lamps", "kind": "cause", "text": "Lamps at the weir", "where": "stores", "serves": "SC46", "from": "new"}
