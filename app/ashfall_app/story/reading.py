@@ -19,6 +19,8 @@ from .state import Since, Story
 
 
 SEASON = StateId("season")
+READ = ("states", "fixed", "seen", "opened", "asked", "dropped", "since", "stages", "season")
+"""The parts of a story that a fact is read from. Two stories with the same ones answer every fact alike."""
 
 
 class Rest(Protocol):

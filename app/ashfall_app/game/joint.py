@@ -10,7 +10,7 @@ from ..economy import arcana
 from ..economy.state import Economy
 from ..economy.steps import Change, Reopen
 from ..story import steps
-from ..story.reading import Working
+from ..story.reading import READ, Working
 from ..story.scenes import Ask
 from ..story.state import Story
 from ..story.steps import Told
@@ -51,7 +51,8 @@ class _Measured:
     known: Callable[[Economy, Catalogue], Known]
 
     def _ids(self) -> tuple[int, ...]:
-        return id(self.economy), id(self.story), id(self.calendar), id(self.catalogue), id(self.known)
+        read = (getattr(self.story, part) for part in READ)
+        return id(self.economy), id(self.calendar), id(self.catalogue), id(self.known), *map(id, read)
 
     def __hash__(self) -> int:
         return hash(self._ids())

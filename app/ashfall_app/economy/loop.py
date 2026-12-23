@@ -27,9 +27,9 @@ from .hands.claims import left_of, on_owed, pace, worked
 from .hands.mixes import latched, order_now
 from .hands.people import hands_now, room_now
 from .plan import plan_of
-from .settling.balance import table
-from .settling.day import Asked, Day, a_day
+from .settling.day import Day, a_day
 from .settling.spans import moved, reaches
+from .settling.tables import settled_by
 from .shares import NONE, Table, Worker
 from .state import CardState, Economy, Finished, Trip
 from .bill.prices import at_once
@@ -41,7 +41,6 @@ from .limits.pools import pool_left, tallied
 from .skills.learning import lifted, practised, turns_at
 from .stores import (Backing, Town, amount_in, cap, is_out, lesser_heat_now, open_backings, put, uses, wanting)
 
-KEPT = 12
 ROUNDS = 8
 """A count can change a rate and the rate a count. Past this many turns at one instant the last answer stands."""
 
@@ -85,8 +84,6 @@ class Loop:
         self.asks, self.plan = asks, plan_of(catalogue)
         self.live = LiveFacts(self.plan, facts)
         self.economy = economy
-        self.settled: list[tuple[Asked, Table]] = []
-        """The last answers. Most events change nothing that the hands and stores settle by."""
         self.sets: tuple[Sets, ...] = ()
         """Settings that fell, for the story to put before anything else moves."""
         self.afresh: tuple[Name, ...] = ()
@@ -142,16 +139,8 @@ class Loop:
         full = frozenset(s for s, how in held.items() if how.full and not how.wanted_by)
         filled = frozenset(s for u in running for s, _ in u.makes)
         asked = running, workers, held, room_now(town, workers)
-        day = partial(a_day, town, asked, self._table)
-        return Instant(town, self._table(asked), caps, wants, full, filled, workers, on_owed(workers), day)
-
-    def _table(self, asked: Asked) -> Table:
-        for known, found in self.settled:
-            if known == asked:
-                return found
-        found = table(*asked)
-        self.settled = [(asked, found), *self.settled[:KEPT - 1]]
-        return found
+        day = partial(a_day, town, asked, settled_by)
+        return Instant(town, settled_by(asked), caps, wants, full, filled, workers, on_owed(workers), day)
 
     def run(self, to: int, watched: frozenset[StateId] | None = None, seen: Callable[[Instant], None] | None = None) -> Finished | None:
         """`watched` has the counts that the story settles by. With it given, the loop stops as one of them changes and as a party leaves,
