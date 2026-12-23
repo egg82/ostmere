@@ -1,4 +1,4 @@
-"""Start on a line of the mix while the hands are on something, as main has it: over a mix it goes at once, and a tapped card keeps the hands (main's invariant 20)."""
+"""A tap while the hands are on something, a line's run too, as main has it: over a mix it goes at once, and what was tapped keeps the hands (main's invariant 20)."""
 from dataclasses import replace
 from fractions import Fraction
 
@@ -9,9 +9,10 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.design.records import Screen
-from ashfall_app.economy.state import CardShare, QueuedRun, QueuedTap
-from ashfall_app.engine.core.ids import CardId, MixId
-from ashfall_app.game.actions import Action, Refusal, RunMix, SaveMix, Send, SetQueue, Why
+from ashfall_app.economy.state import CardShare, QueuedRun, QueuedTap, StoreLevel, TapRule
+from ashfall_app.engine.core.ids import CardId, MixId, StoreId
+from ashfall_app.engine.core.units import units
+from ashfall_app.game.actions import Action, Refusal, RunMix, SaveMix, Send, SetQueue, SetRules, Why
 from ashfall_app.game.api import Done, act, view, visit
 from ashfall_app.game.save import Save
 from tests.economy.small import HOUR, line
@@ -54,3 +55,22 @@ def test_while_a_tapped_card_has_the_hands_it_says_so(first: Action, has: CardId
     save = after(visit(start(catalogue), catalogue, HOUR, True).save, catalogue, first)
     assert save.economy.days[PLAYER].tap == has
     assert lacks(save, catalogue, LINE) == Refusal(Why.BUSY, card=has) and lacks(save, catalogue, has) is None
+
+
+ON = StoreLevel(StoreId("ore"), False, units(100), units(200))
+
+
+@pytest.mark.parametrize("runs", [SetQueue((QueuedRun(LINE),)), SetRules(PLAYER, (TapRule(ON, LINE),))])
+def test_a_job_is_refused_while_a_lines_run_has_the_hands_and_the_view_says_so(runs: Action) -> None:
+    catalogue = made()
+    save = after(visit(start(catalogue), catalogue, HOUR, True).save, catalogue, runs)
+    assert save.economy.days[PLAYER].tap == LINE
+    got = act(save, catalogue, HOUR, Send(JOB, ()), save.actions)
+    assert got == Refusal(Why.BUSY, card=LINE) == lacks(save, catalogue, JOB)
+
+
+def test_a_job_has_the_hands_at_once_over_a_mix() -> None:
+    catalogue = made()
+    save = after(visit(start(catalogue), catalogue, HOUR, True).save, catalogue, SaveMix(MixId("m"), (CardShare(OTHER, 10_000),), "m"), RunMix(PLAYER, MixId("m")))
+    assert lacks(save, catalogue, JOB) is None
+    assert after(save, catalogue, Send(JOB, ())).economy.days[PLAYER].tap == JOB

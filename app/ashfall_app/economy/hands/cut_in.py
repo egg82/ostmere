@@ -13,11 +13,9 @@ from .by_share import lent
 
 
 def busy_with(town: Town) -> CardId | None:
-    """The card that a tap has the hands on. A line that a rule or an entry runs gives them up to any tap, and its count is kept."""
+    """The card that has the hands: one that was tapped, or a line that a rule or an entry runs. A mix has them for nobody."""
     tap = town.economy.days.get(PLAYER, Day(None)).tap
-    if tap is None or town.plan.catalogue.cards[tap].standing:
-        return None
-    return tap if town.facts.holds(town.plan.catalogue.cards[tap].when) else None
+    return tap if tap is not None and town.facts.holds(town.plan.catalogue.cards[tap].when) else None
 
 
 def line_held(town: Town, card: Card) -> CardId | None:
@@ -43,9 +41,12 @@ def sent(town: Town, card: CardId, people: tuple[PersonId, ...]) -> Economy:
 
 
 def _cut(town: Town, by: CardId) -> Economy:
-    """The job that had the hands keeps what is done of it, and goes to the front of the queue unless a rule that is on or an entry has it."""
+    """The job that had the hands keeps what is done of it, and goes to the front of the queue unless a rule that is on or an entry has it.
+    A line's run has its count in its entry or in `Day.bars`, and gets no entry."""
     economy, day, busy = town.economy, town.economy.days[PLAYER], busy_with(town)
     assert busy is not None
+    if town.plan.catalogue.cards[busy].standing:
+        return replace(economy, days={**economy.days, PLAYER: replace(day, tap=by)})
     state = state_of(economy, busy)
     ruled = any(isinstance(rule, TapRule) and rule.card == busy and n in day.on for n, rule in enumerate(day.rules))
     queue = economy.orders.queue
