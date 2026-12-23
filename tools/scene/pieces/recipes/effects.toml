@@ -8,6 +8,11 @@ heap = "_tall"
 drift = ["_low", "_low | flip | at 20 2"]
 against_wall = "_low | sub 0 0 27 7 | row 4 21 0"
 
+[crows]
+_bird = "1 | sub 3 16 13 12 | ramp char | mul 0.8 0.8 0.88 | clear 7 1 6 4 | clear 8 5 5 1 | dots char0 7,2 7,3 7,4 | dots char1 7,1 | dots ash2 5,2"
+shut = "_bird | dots blackiron2 8,2 9,2 8,3 | dots blackiron1 9,3 10,3"
+open = "_bird | dots blackiron2 8,1 9,1 10,2 8,2 | dots blackiron1 8,4 9,4 | dots red1 8,3"
+
 [burning_stick]
 _stick = "1 | sub 0 5 11 11 | swap any wood"
 unlit = "_stick"
@@ -22,6 +27,9 @@ flame_8 = ["_stick | at 0 6", "_flame_8 | at 9 0"]
 flame_still = ["_stick | at 0 6", "_flame_still | at 9 0"]
 
 [row_from_behind]
-_one = "1 | trim | size 11 15 | ramp char"
-_lit = ["_one", "_one | sub 0 0 11 2 | ramp ash"]
-row = "_lit | row 7 13 0"
+# The back and the crown without the ears and the legs, so that each reads as somebody sitting.
+_back = "1 | trim | sub 0 4 21 24 | clear 0 0 6 8 | clear 15 0 6 8 | speck char2 1"
+_tall = ["_back | size 11 14 | rim char0 5 | clear 3 0 1 1 | clear 7 0 1 1 | clear 3 4 1 1 | clear 7 4 1 1", "rect 3 1 thatch3 | at 4 0", "rect 5 1 thatch2 | at 3 1", "rect 3 1 thatch2 | at 0 5", "rect 3 1 thatch2 | at 8 5"]
+_broad = ["_back | size 13 13 | rim char0 6 | clear 4 0 1 1 | clear 8 0 1 1 | clear 4 3 1 1 | clear 8 3 1 1", "rect 3 1 thatch3 | at 5 0", "rect 5 1 thatch2 | at 4 1", "rect 4 1 thatch2 | at 0 4", "rect 4 1 thatch2 | at 9 4"]
+_small = ["_back | size 8 9 | rim char0 7 | clear 2 0 1 1 | clear 5 0 1 1", "rect 2 1 thatch3 | at 3 0", "rect 4 1 thatch2 | at 2 1", "rect 2 1 thatch2 | at 0 3", "rect 2 1 thatch2 | at 6 3"]
+row = ["_tall | at 0 1", "_broad | at 13 2", "_small | at 28 6", "_tall | flip | at 37 1", "_tall | at 52 1", "_broad | flip | at 64 2", "_small | at 80 6", "_small | flip | at 90 6", "_tall | at 99 1", "_broad | at 114 2"]
