@@ -234,6 +234,11 @@ export interface components {
             picture: components["schemas"]["Picture"];
             reached_at: components["schemas"]["At"];
             until_at: components["schemas"]["At"];
+            /**
+             * Own Words
+             * @description What the page says meanwhile: there may be no view yet to have them from.
+             */
+            own_words: components["schemas"]["Word"][];
         };
         /** Chance */
         Chance: {

@@ -101,5 +101,11 @@
   }
  },
  "reached_at": 15552000,
- "until_at": 17280000
+ "until_at": 17280000,
+ "own_words": [
+  {
+   "word": "catching_up",
+   "text": "Catching up on the time away… {percent}%"
+  }
+ ]
 }

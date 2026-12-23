@@ -1520,6 +1520,10 @@
    {
     "word": "not_counted",
     "text": "Not counted yet"
+   },
+   {
+    "word": "catching_up",
+    "text": "Catching up on the time away… {percent}%"
    }
   ]
  }

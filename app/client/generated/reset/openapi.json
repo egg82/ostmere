@@ -677,6 +677,14 @@
           },
           "until_at": {
             "$ref": "#/components/schemas/At"
+          },
+          "own_words": {
+            "description": "What the page says meanwhile: there may be no view yet to have them from.",
+            "items": {
+              "$ref": "#/components/schemas/Word"
+            },
+            "title": "Own Words",
+            "type": "array"
           }
         },
         "required": [
@@ -684,7 +692,8 @@
           "town",
           "picture",
           "reached_at",
-          "until_at"
+          "until_at",
+          "own_words"
         ],
         "title": "CatchingUp",
         "type": "object"

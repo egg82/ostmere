@@ -13,7 +13,7 @@ from ashfall_app.game.drawn import Light, Plays
 from ashfall_app.game.told import BookPart, LinkTo, Voice
 from ashfall_app.game.work import CardChange, CardGroup, CardTap, Matters, ScreenKind
 from tests.api.reset.made_party import PARTIES
-from tests.api.reset import made_head as head
+from tests.api.reset import made_head as head, made_talk as talk
 from tests.api.reset.made_parts import (
     DAY, LONG, MILL, NOW, PEOPLE, Q, QUAY, STORES, TOWN, amount, answer, card, day, line, link, picture, price, stores,
 )
@@ -37,7 +37,7 @@ OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling
              "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
              "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no",
              "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open",
-             "rate_none", "not_counted",
+             "rate_none", "not_counted", "catching_up",
              )
 ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 
@@ -310,8 +310,16 @@ def close_end() -> r.Shown:
                 season=a.Season(name="The long evening", effects=["Nothing dries, and nothing needs to."], next=None, days_left=None))
 
 
-def catching_up() -> r.CatchingUp:
-    return r.CatchingUp(kind="catching_up", town=TOWN.name, picture=picture(), reached_at=NOW - 20 * DAY, until_at=NOW)
+def catching_up(days: int = 20) -> r.CatchingUp:
+    return r.CatchingUp(kind="catching_up", town=TOWN.name, picture=picture(), reached_at=NOW - days * DAY, until_at=NOW,
+                        own_words=[x for x in own_words() if x.word == "catching_up"])
+
+
+def thirty_and_asks() -> dict[str, object]:
+    """Everything the home screen can hold at once: thirty cards and three questions."""
+    full = thirty_cards().view
+    return {"cards": full.cards, "places": full.places, "days": full.days, "landings": full.landings, "questions": questions().view.questions,
+            "people": people(40)}
 
 
 def refused(why: Why, block: k.Block | None = None, kept: list[k.Kept] | None = None, now: View | None = None) -> r.Refused:
@@ -331,6 +339,11 @@ MADE: dict[str, Callable[[], Wire]] = {
         line(1, "Red, then. I'll want the big brush.", Voice.PERSON, ORLA)])),
     "asked/moved": lambda: refused(Why.STALE, now=questions(have=2.96).view),
     "asked/gone": lambda: refused(Why.GONE, now=without("q1")), "asked/three": three_ask,
+    "talk/hard": lambda: view(**{**thirty_and_asks(), **talk.hard()}), "talk/quiet": lambda: view(**talk.quiet_day()),
+    "talk/raid": lambda: view(**talk.raid()), "talk/reply": lambda: answered("q1", **talk.reply()),
+    "talk/hushed": lambda: view(home=talk.hushed()), "home/short": lambda: view(home=talk.home_short(), questions=questions().view.questions[2:]),
+    "home/hard": lambda: view(**{**thirty_and_asks(), "home": talk.home_hard(), "scene": home_after_60_days().view.scene}),
+    "catching/half": lambda: catching_up(8),
     "head/hard": lambda: view(**head.hard()), "head/last_day": lambda: view(**head.last_day()),
     "head/ends": lambda: view(**head.ends()), "head/bare": lambda: view(**head.bare()),
     "refused/stale": lambda: refused(Why.STALE, now=quiet().view),
