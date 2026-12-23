@@ -832,7 +832,8 @@ export interface components {
              * @enum {string}
              */
             kind: "mix";
-            mix: components["schemas"]["Thing"];
+            mix: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
             /** Until */
             until: components["schemas"]["StoreReached"] | components["schemas"]["ShareReached"] | components["schemas"]["SkillReached"];
         };
@@ -1294,8 +1295,9 @@ export interface components {
              * @enum {string}
              */
             kind: "run";
-            card: components["schemas"]["Thing"];
-            done: components["schemas"]["HandSeconds"];
+            card: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            done_work: components["schemas"]["HandSeconds"];
             /** @description The whole of the run. */
             work: components["schemas"]["HandSeconds"];
         };
@@ -1473,7 +1475,8 @@ export interface components {
              * @enum {string}
              */
             kind: "share";
-            store: components["schemas"]["Thing"];
+            store: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
             share: components["schemas"]["Share"];
         };
         /**
@@ -1519,7 +1522,8 @@ export interface components {
              * @enum {string}
              */
             kind: "skill";
-            skill: components["schemas"]["Thing"];
+            skill: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
             /** Level */
             level: number;
         };
@@ -1655,7 +1659,8 @@ export interface components {
              * @enum {string}
              */
             kind: "store";
-            store: components["schemas"]["Thing"];
+            store: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
             level_units: components["schemas"]["Units"];
         };
         /** StoreUntil */
@@ -1677,10 +1682,10 @@ export interface components {
             kind: "tap";
             card: components["schemas"]["Id"];
             /**
-             * Until
+             * Until Stages
              * @description Stages of the card done in all.
              */
-            until: number;
+            until_stages: number;
         };
         /**
          * TapOn
@@ -1700,12 +1705,13 @@ export interface components {
              * @enum {string}
              */
             kind: "tap";
-            card: components["schemas"]["Thing"];
+            card: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
             /**
-             * Until
+             * Until Stages
              * @description Stages of the card done in all.
              */
-            until: number;
+            until_stages: number;
         };
         /**
          * TapRule
@@ -1717,7 +1723,8 @@ export interface components {
              * @enum {string}
              */
             kind: "tap";
-            when: components["schemas"]["StoreLevel"];
+            /** @description A store's level. No other kind is taken. */
+            when: components["schemas"]["When"];
             card: components["schemas"]["Id"];
         };
         /**
@@ -1793,15 +1800,15 @@ export interface components {
             /** Mixes */
             mixes: components["schemas"]["Mix"][];
             /**
-             * Queue
+             * Queued
              * @description The player's queue in its order. An entry that names what isn't on screen is left out.
              */
-            queue: components["schemas"]["QueueRow"][];
+            queued: components["schemas"]["QueueRow"][];
             /**
-             * Queue On
-             * @description The place in `queue` of the entry that the hands are on. Null: on none.
+             * Queued On
+             * @description The place in `queued` of the entry that the hands are on. Null: on none.
              */
-            queue_on: number | null;
+            queued_on: number | null;
             /** Orders */
             orders: components["schemas"]["OrderRows"][];
             /** Party Order */

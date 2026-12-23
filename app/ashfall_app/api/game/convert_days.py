@@ -44,21 +44,21 @@ def _rule(r: Rule) -> days.MixRule | days.TapRule:
 def row(n: Names, r: QueueRow) -> days.TapRow | days.RunRow | days.MixRow:
     match r.entry:
         case QueuedTap(card, until):
-            return days.TapRow(kind="tap", card=n.thing(Named.CARD, card), until=until)
+            return days.TapRow(kind="tap", card=card, name=n(Named.CARD, card), until_stages=until)
         case QueuedRun(card, done):
-            return days.RunRow(kind="run", card=n.thing(Named.CARD, card), done=min(r.work, done // RATE_SCALE), work=r.work)
+            return days.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, done // RATE_SCALE), work=r.work)
         case QueuedMix(mix, until):
-            return days.MixRow(kind="mix", mix=n.thing(Named.MIX, mix), until=_reached(n, until))
+            return days.MixRow(kind="mix", mix=mix, name=n(Named.MIX, mix), until=_reached(n, until))
 
 
 def _reached(n: Names, u: Until) -> days.StoreReached | days.ShareReached | days.SkillReached:
     match u:
         case StoreAt(store, level):
-            return days.StoreReached(kind="store", store=n.thing(Named.STORE, store), level_units=level)
+            return days.StoreReached(kind="store", store=store, name=n(Named.STORE, store), level_units=level)
         case StoreShare(store, share_bp):
-            return days.ShareReached(kind="share", store=n.thing(Named.STORE, store), share=share_bp)
+            return days.ShareReached(kind="share", store=store, name=n(Named.STORE, store), share=share_bp)
         case SkillAt(skill, level):
-            return days.SkillReached(kind="skill", skill=n.thing(Named.SKILL, skill), level=level)
+            return days.SkillReached(kind="skill", skill=skill, name=n(Named.SKILL, skill), level=level)
 
 
 def day(n: Names, d: DayView) -> days.Day:

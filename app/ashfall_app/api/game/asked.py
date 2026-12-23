@@ -54,6 +54,7 @@ def _mixes(sent: r.SaveMix | r.DeleteMix | r.RunMix | r.SetRules | r.SetQueue) -
 def _rule(sent: days.MixRule | days.TapRule) -> Rule:
     if isinstance(sent, days.TapRule):
         w = sent.when
+        assert isinstance(w, days.StoreLevel), "the model takes no other"
         return TapRule(StoreLevel(StoreId(w.store), w.over, w.level_units, w.until_units), CardId(sent.card))
     return MixRule(_when(sent.when), MixId(sent.mix))
 
@@ -61,7 +62,7 @@ def _rule(sent: days.MixRule | days.TapRule) -> Rule:
 def _entry(sent: days.TapEntry | days.RunEntry | days.MixEntry) -> QueuedTap | QueuedRun | QueuedMix:
     match sent:
         case days.TapEntry():
-            return QueuedTap(CardId(sent.card), sent.until)
+            return QueuedTap(CardId(sent.card), sent.until_stages)
         case days.RunEntry():
             return QueuedRun(CardId(sent.card))
         case days.MixEntry():

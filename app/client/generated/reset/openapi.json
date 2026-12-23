@@ -2452,7 +2452,10 @@
             "type": "string"
           },
           "mix": {
-            "$ref": "#/components/schemas/Thing"
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
           },
           "until": {
             "discriminator": {
@@ -2480,6 +2483,7 @@
         "required": [
           "kind",
           "mix",
+          "name",
           "until"
         ],
         "title": "MixRow",
@@ -3813,9 +3817,12 @@
             "type": "string"
           },
           "card": {
-            "$ref": "#/components/schemas/Thing"
+            "$ref": "#/components/schemas/Id"
           },
-          "done": {
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "done_work": {
             "$ref": "#/components/schemas/HandSeconds"
           },
           "work": {
@@ -3826,7 +3833,8 @@
         "required": [
           "kind",
           "card",
-          "done",
+          "name",
+          "done_work",
           "work"
         ],
         "title": "RunRow",
@@ -4289,7 +4297,10 @@
             "type": "string"
           },
           "store": {
-            "$ref": "#/components/schemas/Thing"
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
           },
           "share": {
             "$ref": "#/components/schemas/Share"
@@ -4298,6 +4309,7 @@
         "required": [
           "kind",
           "store",
+          "name",
           "share"
         ],
         "title": "ShareReached",
@@ -4388,7 +4400,10 @@
             "type": "string"
           },
           "skill": {
-            "$ref": "#/components/schemas/Thing"
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
           },
           "level": {
             "title": "Level",
@@ -4398,6 +4413,7 @@
         "required": [
           "kind",
           "skill",
+          "name",
           "level"
         ],
         "title": "SkillReached",
@@ -4796,7 +4812,10 @@
             "type": "string"
           },
           "store": {
-            "$ref": "#/components/schemas/Thing"
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
           },
           "level_units": {
             "$ref": "#/components/schemas/Units"
@@ -4805,6 +4824,7 @@
         "required": [
           "kind",
           "store",
+          "name",
           "level_units"
         ],
         "title": "StoreReached",
@@ -4844,16 +4864,16 @@
           "card": {
             "$ref": "#/components/schemas/Id"
           },
-          "until": {
+          "until_stages": {
             "description": "Stages of the card done in all.",
-            "title": "Until",
+            "title": "Until Stages",
             "type": "integer"
           }
         },
         "required": [
           "kind",
           "card",
-          "until"
+          "until_stages"
         ],
         "title": "TapEntry",
         "type": "object"
@@ -4891,18 +4911,22 @@
             "type": "string"
           },
           "card": {
-            "$ref": "#/components/schemas/Thing"
+            "$ref": "#/components/schemas/Id"
           },
-          "until": {
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "until_stages": {
             "description": "Stages of the card done in all.",
-            "title": "Until",
+            "title": "Until Stages",
             "type": "integer"
           }
         },
         "required": [
           "kind",
           "card",
-          "until"
+          "name",
+          "until_stages"
         ],
         "title": "TapRow",
         "type": "object"
@@ -4917,7 +4941,8 @@
             "type": "string"
           },
           "when": {
-            "$ref": "#/components/schemas/StoreLevel"
+            "$ref": "#/components/schemas/When",
+            "description": "A store's level. No other kind is taken."
           },
           "card": {
             "$ref": "#/components/schemas/Id"
@@ -5104,15 +5129,15 @@
             "title": "Mixes",
             "type": "array"
           },
-          "queue": {
+          "queued": {
             "description": "The player's queue in its order. An entry that names what isn't on screen is left out.",
             "items": {
               "$ref": "#/components/schemas/QueueRow"
             },
-            "title": "Queue",
+            "title": "Queued",
             "type": "array"
           },
-          "queue_on": {
+          "queued_on": {
             "anyOf": [
               {
                 "type": "integer"
@@ -5121,8 +5146,8 @@
                 "type": "null"
               }
             ],
-            "description": "The place in `queue` of the entry that the hands are on. Null: on none.",
-            "title": "Queue On"
+            "description": "The place in `queued` of the entry that the hands are on. Null: on none.",
+            "title": "Queued On"
           },
           "orders": {
             "items": {
@@ -5276,8 +5301,8 @@
           "bar",
           "days",
           "mixes",
-          "queue",
-          "queue_on",
+          "queued",
+          "queued_on",
           "orders",
           "party_order",
           "bill",

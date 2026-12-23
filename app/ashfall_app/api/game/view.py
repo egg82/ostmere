@@ -47,10 +47,10 @@ class View(Wire):
     days: list[Day]
     """The player's first."""
     mixes: list[Mix]
-    queue: list[QueueRow]
+    queued: list[QueueRow]
     """The player's queue in its order. An entry that names what isn't on screen is left out."""
-    queue_on: int | None
-    """The place in `queue` of the entry that the hands are on. Null: on none."""
+    queued_on: int | None
+    """The place in `queued` of the entry that the hands are on. Null: on none."""
     orders: list[OrderRows]
     party_order: list[PartyChoice]
     bill: BillCard | None

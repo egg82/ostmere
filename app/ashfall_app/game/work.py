@@ -5,7 +5,6 @@ from enum import Enum
 from ..design.ids import PlaceId, StateId
 from ..economy.state import CardShare as CardShare
 from ..economy.state import Mix as Mix
-from ..economy.state import MixRule
 from ..economy.state import Queued, Rule
 from ..economy.state import Otherwise as Otherwise
 from ..economy.state import RuleKind as RuleKind

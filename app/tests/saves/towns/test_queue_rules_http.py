@@ -6,8 +6,10 @@ from typing import Any
 import pytest
 
 from ashfall_app.design.cards import Again, Card
+from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import OPENING
+from ashfall_app.design.effects import SkillTarget
 from ashfall_app.design.records import Screen
 from tests.economy.cardlife.test_odds_points import LIFT
 from tests.economy.small import line as line_of
@@ -23,21 +25,22 @@ def _tap_card(name: str, when: Any = ALWAYS) -> Card:
     return replace(job(name, 1, needs={"ore": 100}, passes=True, stages=None, again=Again.TAP, when=when), stretch=OPENING)
 
 
-def _queue_game() -> Any:
+SKILL = next(str(t.skill) for t in LIFT.reaches if isinstance(t, SkillTarget))
+
+
+def _queue_game() -> Catalogue:
     """The served game with an opening's card, a line, and one of each that the player can't see."""
     cards = (_tap_card("rack"), _tap_card("veil", flag("never")),
              replace(line_of("dig", {"stone": 1}), stretch=OPENING, work_hh=(Case(ALWAYS, Fraction(2)),)))
     words = tuple(line(f"name_{c.id}", f"card:{c.id}") for c in cards)
     where = {str(w.where): (w,) for w in words}
-    skill = next(t.skill for t in LIFT.reaches if hasattr(t, "skill"))
-    screen = Screen("ui-words", f"skill:{skill}", ALWAYS, {"kind": "skill", "text": f"the {skill}"})
+    screen = Screen("ui-words", f"skill:{SKILL}", ALWAYS, {"kind": "skill", "text": f"the {SKILL}"})
     return replace(GAME, cards={**GAME.cards, **{c.id: c for c in cards}}, lines={**GAME.lines, **where},
                    line_ids=GAME.line_ids | {w.id for w in words}, screens=(*GAME.screens, screen, Screen("ui-words", "item:stone", ALWAYS, {"kind": "item", "text": "the stone"})),
                    effects={**GAME.effects, LIFT.id: LIFT}, stores=GAME.stores | {"stone"})
 
 
 QUEUE_GAME = _queue_game()
-SKILL = next(t.skill for t in LIFT.reaches if hasattr(t, "skill"))
 
 
 class Page:
@@ -69,7 +72,7 @@ def _queue(*entries: dict[str, Any]) -> dict[str, Any]:
 
 
 def _tap(card: str, until: int) -> dict[str, Any]:
-    return {"kind": "tap", "card": card, "until": until}
+    return {"kind": "tap", "card": card, "until_stages": until}
 
 
 def test_a_rule_that_taps_is_sent_and_shown_beside_one_with_a_mix(town: Town) -> None:
@@ -93,44 +96,44 @@ def test_a_card_that_cant_be_seen_is_named_by_no_rule_and_no_entry_and_places_co
     page.done({"kind": "set_rules", "owner": "player", "rules": rules})
     view = page.done(_queue(_tap("veil", 1), _tap("rack", 1)))
     assert view["days"][0]["rules"] == rules[1:]
-    assert [e["card"]["id"] for e in view["queue"]] == ["rack"]
+    assert [e["card"] for e in view["queued"]] == ["rack"]
     assert "veil" not in str(view)
 
 
 def test_the_queue_is_sent_whole_and_shown_in_its_order_with_names(town: Town) -> None:
     page = Page(town)
-    sent = [{"kind": "run", "card": "dig"}, _tap("rack", 2),
+    sent: list[dict[str, Any]] = [{"kind": "run", "card": "dig"}, _tap("rack", 2),
             {"kind": "mix", "mix": "mine", "until": {"kind": "store", "store": "ore", "level_units": 90 * 10**9}},
             {"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": "ore", "share": 5000}},
             {"kind": "mix", "mix": "mine", "until": {"kind": "skill", "skill": SKILL, "level": 3}}]
     view = page.done(_mix("mine"), _queue(*sent))
-    ore, mine = {"id": "ore", "name": "the ore"}, {"id": "mine", "name": "Mine"}
-    assert view["queue"] == [
-        {"kind": "run", "card": {"id": "dig", "name": "name_dig"}, "done": 0, "work": 7200},
-        {"kind": "tap", "card": {"id": "rack", "name": "name_rack"}, "until": 2},
-        {"kind": "mix", "mix": mine, "until": {"kind": "store", "store": ore, "level_units": 90 * 10**9}},
-        {"kind": "mix", "mix": mine, "until": {"kind": "share", "store": ore, "share": 5000}},
-        {"kind": "mix", "mix": mine, "until": {"kind": "skill", "skill": {"id": SKILL, "name": f"the {SKILL}"}, "level": 3}}]
-    assert page.done(_queue())["queue"] == []
+    ore, mine = {"store": "ore", "name": "the ore"}, {"mix": "mine", "name": "Mine"}
+    assert view["queued"] == [
+        {"kind": "run", "card": "dig", "name": "name_dig", "done_work": 0, "work": 7200},
+        {"kind": "tap", "card": "rack", "name": "name_rack", "until_stages": 2},
+        {"kind": "mix", **mine, "until": {"kind": "store", **ore, "level_units": 90 * 10**9}},
+        {"kind": "mix", **mine, "until": {"kind": "share", **ore, "share": 5000}},
+        {"kind": "mix", **mine, "until": {"kind": "skill", "skill": SKILL, "name": f"the {SKILL}", "level": 3}}]
+    assert page.done(_queue())["queued"] == []
 
 
 def test_the_view_says_which_entry_the_hands_are_on_and_how_much_of_a_run_is_done(town: Town) -> None:
     page = Page(town)
     view = page.done(_mix("mine"), _queue({"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": "ore", "share": 10000}}))
-    assert view["queue_on"] == 0, "a mix at the head runs"
-    assert page.done(_queue())["queue_on"] is None
-    assert page.done(_queue({"kind": "run", "card": "dig"}))["queue_on"] == 0
+    assert view["queued_on"] == 0, "a mix at the head runs"
+    assert page.done(_queue())["queued_on"] is None
+    assert page.done(_queue({"kind": "run", "card": "dig"}))["queued_on"] == 0
     town.game.clock.tick(3600)
     page.view = town.open()["view"]
-    [run] = page.view["queue"]
-    assert (run["done"], run["work"], page.view["queue_on"]) == (3600, 7200, 0)
+    [run] = page.view["queued"]
+    assert (run["done_work"], run["work"], page.view["queued_on"]) == (3600, 7200, 0)
 
 
 def test_a_mix_under_a_rule_is_not_what_the_hands_are_on(town: Town) -> None:
     page = Page(town)
     view = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": [{"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]},
                      _queue({"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": "ore", "share": 10000}}))
-    assert len(view["queue"]) == 1 and view["queue_on"] is None
+    assert len(view["queued"]) == 1 and view["queued_on"] is None
 
 
 @pytest.mark.parametrize(("why", "action"), [
