@@ -39,6 +39,10 @@ button.goal-line, .goal-way, .head-tile, .store-rate { cursor: pointer; }
 
 .head-tiles > .head-back { flex: 0 0 auto; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .9rem; border: 0; border-left: 1px solid var(--rule); cursor: pointer; font: inherit; color: var(--ink-hi); background: var(--raise); }
 .head-back:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+/* on a phone Back has a row of its own, so that the tiles keep their width */
+@media (max-width: 30rem) {
+  .head-tiles > .head-back { flex: 1 0 100%; border-left: 0; border-top: 1px solid var(--rule); }
+}
 .stores-panel { container-type: inline-size; }
 .store-list, .rate-list { list-style: none; margin: 0; padding: 0; }
 .store-group > .group-title { padding-top: .9rem; }

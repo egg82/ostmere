@@ -9,7 +9,7 @@
 .place-person { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; padding: .4rem 1rem; border-top: 1px solid var(--rule); }
 .person-said { flex: 1 1 10rem; min-width: 0; }
 .person-name { font-weight: 500; color: var(--ink-hi); }
-.person-doing { color: var(--ink-dim); }
+.person-doing { display: block; color: var(--ink-dim); }
 .person-kept { display: block; font-size: var(--t-meta); color: var(--ink-hi); }
 .place-person > .changeable { flex: 1 0 100%; }
 .place-part.decided_here .changeable { padding: .5rem 1rem; border-top: 1px solid var(--rule); }

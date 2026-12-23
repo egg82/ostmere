@@ -1,10 +1,13 @@
 /* The tabs (shell/home.ts), the work page and its cards (work/). Everything sits on hairlines; an open card lifts onto --raise. */
 .home-screen { --bar-h: calc(3.75rem + env(safe-area-inset-bottom)); min-height: calc(100dvh - var(--head-h, 0px)); box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) var(--bar-h) env(safe-area-inset-left); }
 .tab-bar { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; height: var(--bar-h); box-sizing: border-box; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--bg); border-top: 1px solid var(--rule); }
-.tab { position: relative; flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.75rem; padding: 0 .5rem; border: 0; cursor: pointer; font: inherit; color: var(--ink-dim); background: transparent; }
+.tab { position: relative; flex: 1 1 0; display: flex; flex-wrap: wrap-reverse; align-content: center; align-items: center; justify-content: center; gap: 0 .4rem; min-width: 0; min-height: 2.75rem; padding: 0 .5rem; border: 0; cursor: pointer; font: inherit; font-size: min(var(--t-body), 6vw); color: var(--ink-dim); background: transparent; }
 .tab[aria-current] { color: var(--ink-hi); box-shadow: inset 0 3px 0 var(--ink-hi); }
 .tab-new, .news { flex: none; padding: 0 .4em; font-size: var(--t-meta); font-weight: 700; line-height: 1.35; border-radius: 2px; color: var(--bg); background: var(--ink-hi); }
 .tab-new { min-width: .7em; text-align: center; }
+/* a tab's name never breaks: large text stops growing at what fits four across, and the mark goes above the name */
+.tab-word, .tab-new { white-space: nowrap; }
+.tab > .tab-new { font-size: min(var(--t-meta), 4.5vw); }
 
 .work-page { padding: .25rem 0 1rem; overflow-anchor: none; }   /* work.ts holds the card in hand still by itself */
 .work-group + .work-group { margin-top: 1.25rem; }

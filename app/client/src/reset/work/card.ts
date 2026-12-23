@@ -45,9 +45,11 @@ export class CardRow {
     setText(this.name, card.name);
     const place = el("span", "card-place");
     if (changes.has("first_shown")) place.append(mark(ctx, "first_shown"));
-    const at = el("span");
-    at.append(named(ctx, view, "place", card.at_place.id, card.at_place.name, this.here));
-    place.append(at);
+    if (card.at_place.id !== this.here) {
+      const at = el("span");
+      at.append(named(ctx, view, "place", card.at_place.id, card.at_place.name));
+      place.append(at);
+    }
     if (changes.has("new_stage") && card.stages.length > 1) {
       place.append(el("span", "card-stage", ctx.word("stage_of", { n: String(card.stage), all: String(card.stages.length) })));
     }
