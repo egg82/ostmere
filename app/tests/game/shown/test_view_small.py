@@ -312,7 +312,7 @@ def test_the_book_has_a_page_a_day_with_its_notes_last_and_says_which_are_new():
     first = ("day_0_3", ["early", "late", "note"], True)
     assert pages(save) == [first]
     assert view(save, made).book[0].pages[0].title == "Leaf 2"
-    save = look(save, Look(read=frozenset({LineKey("day_0_3")})), frozenset())
+    save = look(save, Look(read=frozenset({"day_0_3"})), frozenset())
     after = pages(replace(save, story=replace(save.story, unshown=())))
     assert after == [(*first[:2], False), ("day_2_1", ["last"], True)]
     more = replace(save, story=replace(save.story, unshown=(), journal=(early, late, replace(early, line=LineKey("third")), last)))

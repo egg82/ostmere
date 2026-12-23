@@ -58,8 +58,8 @@ class Look:
     """Of the map."""
     stores: frozenset[StoreId] = frozenset()
     questions: frozenset[OfferId] = frozenset()
-    read: frozenset[LineKey] = frozenset()
-    """Lines of the Book. A page with a line that isn't here is new, so a page that changes is new again (SC51, SC52)."""
+    read: frozenset[str] = frozenset()
+    """Pages of the Book. A page's id changes when it gets a line, so a page that changes is new again (SC51, SC52)."""
     cards: Mapping[CardId, CardLook] = field(default_factory=dict[CardId, CardLook])
     """A card that isn't here has never been looked at."""
 

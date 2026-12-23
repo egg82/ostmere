@@ -61,12 +61,13 @@ class Tried:
 
 @dataclass(frozen=True)
 class Seen:
-    """What the page says the player has seen. The service says how each card stood."""
+    """What the page says the player has seen. The service says how each card stood, and which of the pages the Book has."""
 
     look: Look
     cards: tuple[CardId, ...] = ()
     dismissed: frozenset[LineKey] = frozenset()
     shown: frozenset[LineKey] = frozenset()
+    pages: tuple[str, ...] = ()
 
 
 class Towns(Protocol):
