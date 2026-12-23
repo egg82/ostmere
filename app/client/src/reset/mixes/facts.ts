@@ -58,19 +58,20 @@ export function goalLines(ctx: ScreenContext, view: View, after: Preview | null)
   });
 }
 
-export interface DayLines { claimed: number; claims: Wire["Claim"][]; words: string[]; over: boolean }
+export interface DayLines { claimed: number; claims: Wire["Claim"][]; words: { text: string; over: boolean }[]; over: boolean }
 
 /** What is spoken for before the player's own shares, and who is free. */
 export function dayLines(ctx: ScreenContext, bar: Wire["DayBar"]): DayLines {
   const claimed = bar.claims.reduce((sum, c) => sum + c.share, 0);
-  const fails = bar.claims.filter((c) => c.fails).map((c) => c.name);
+  // the last to be filled is the first to fail
+  const fails = bar.claims.filter((c) => c.fails).map((c) => c.name).filter((n) => n !== null).reverse();
   const over = claimed > WHOLE;
   return {
     claimed, claims: bar.claims, over,
     words: [
-      ...(claimed > 0 ? [ctx.word("claims", { n: percent(claimed) })] : []),
-      ...(over ? [ctx.word("over", { n: percent(claimed - WHOLE), what: fails.join(", ") })] : []),
-      ...(bar.hands ? [`${ctx.word("free_people", { n: String(bar.hands.free) })} \u00b7 ${ctx.word("jobs_waiting", { n: String(bar.hands.jobs) })}`] : []),
+      ...(claimed > 0 ? [{ text: ctx.word("claims", { n: percent(claimed) }), over: over && fails.length === 0 }] : []),
+      ...(over && fails.length > 0 ? [{ text: ctx.word("over", { n: percent(claimed - WHOLE), what: fails.join(", ") }), over: true }] : []),
+      ...(bar.hands ? [{ text: `${ctx.word("free_people", { n: String(bar.hands.free) })} \u00b7 ${ctx.word("jobs_waiting", { n: String(bar.hands.jobs) })}`, over: false }] : []),
     ],
   };
 }

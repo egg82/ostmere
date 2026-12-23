@@ -1420,7 +1420,15 @@
             "$ref": "#/components/schemas/Id"
           },
           "name": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: the sheets have no word for it."
           },
           "share": {
             "$ref": "#/components/schemas/Share"
