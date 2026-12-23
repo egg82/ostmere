@@ -62,6 +62,7 @@ holes = "oval 4 3 ink | each 0,8 5,4 11,2 18,1 25,2 31,4 36,8 3,13 9,16 16,17 23
 clamp = "1 | sub 0 0 80 44 | size 40 24 | ramp mud"
 opened = ["clamp", "oval 12 8 ink | at 14 15", "rect 2 1 flame | each 17,20 21,19"]
 burnt = "clamp | ramp char | clear 22 0 18 4 | clear 24 4 16 3 | clear 25 7 15 3 | clear 27 10 13 2 | clear 28 12 12 3 | clear 31 15 9 2 | clear 34 17 6 2"
+frosted = "clamp | ramp char | dust frost 6 | speck frost 0.04"
 
 [roofless_hall]
 _back = "1 | sub 0 0 126 30"
@@ -129,3 +130,8 @@ whole = ["walls | sub 2 8 72 30 | at 8 44", "stake_rings.store | sub 35 45 18 29
 _ash_hut = "whole | dust ash 14 | speck ash 0.25"
 ashed = ["_ash_hut", "charcoal_clamp.clamp | dust ash 5 | speck ash 0.2 | at 92 50"]
 swept = ["_ash_hut", "ring 52 18 mud | at 86 62", "charcoal_clamp.clamp | at 92 50", "line 131 44 123 66 wooddark", "line 132 44 124 66 wood", "rect 5 2 straw | at 121 66", "rect 7 6 thatch2 | at 120 68", "rect 1 5 thatch0 | each 122,69 124,69"]
+elk = ["whole", "deer_and_elk.elk_standing | at -26 22", "deer_and_elk.elk_standing | flip | at 66 26", "deer_and_elk.elk_standing | at 98 20", "oval 7 5 white | fade 0.6 | each -12,26 -8,19 -11,12 98,24 102,17 99,10 124,28 128,21 125,14"]
+elk_lying = ["whole", "deer_and_elk.elk_lying | at -30 24", "deer_and_elk.elk_lying | flip | at 64 26", "deer_and_elk.elk_lying | at 96 22", "oval 7 5 white | fade 0.6 | each -12,26 -8,19 -11,12 98,24 102,17 99,10 124,28 128,21 125,14"]
+_rimed = "whole | dust frost 3 | speck frost 0.12"
+tied = ["_rimed", "rect 13 28 wood | at 37 46", "rect 1 28 wooddark | each 41,46 45,46", "line 35 56 51 62 linen", "line 35 62 51 56 linen"]
+open_frost = ["_rimed", "rect 13 6 frost | at 37 68", "rect 1 1 frost | each 39,64 46,62 42,58 48,66"]

@@ -28,6 +28,9 @@ long = ["_cart | sub 0 0 20 24 | at 0 7", "_cart | sub 12 0 24 24 | at 12 3", "_
 roofed = ["_cart", "rect 24 3 wood | slope -7 | at 9 0", "rect 24 1 woodlight | slope -7 | at 9 0", "rect 24 1 bark | slope -7 | at 9 3"]
 _bed = "1 | sub 9 2 24 14 | clear 0 0 1 1"
 sled = ["line 0 22 26 14 cord", "line 0 25 28 17 cord", "_body | sub 8 0 28 21 | at 24 -4", "line 26 18 50 11 woodlight", "line 26 19 50 12 bark", "line 30 21 56 13 woodlight", "line 30 22 56 14 bark"]
+_sack = "sacks.stack | ramp char | size 14 18"
+loading = ["whole", "black_ash.heap | size 18 12 | at 8 -2", "_sack | at 36 4"]
+covered = ["whole", "shape_under_sacking.shape | size 32 13 | at 4 2", "rect 1 6 cord | each 10,13 30,9"]
 
 [iron_tools]
 _plank = "4 | halve"
