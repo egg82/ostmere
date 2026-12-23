@@ -6,11 +6,10 @@ from dataclasses import dataclass
 from ..design.conditions import Value
 from ..design.effects import Target
 from ..design.ids import BillId, ConsumerId, EffectId, PersonId, PlaceId, StateId
-from ..economy.state import Orders
+from ..economy.state import Mix, Orders
 from ..economy.steps import Landing, Odds
 from ..engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
 from ..engine.core.segments import Segment
-from ..engine.mixes.mixes import Mix
 from .actions import Refusal
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
 from .told import EndedView, EndView, Link, NoteView, PartView, SceneView, Spoken

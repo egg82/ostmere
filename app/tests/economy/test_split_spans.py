@@ -22,6 +22,10 @@ HANDS = {"cut_wood": Fraction(1, 3), "dig_roots": Fraction(2, 7), "walk_snares":
          "twist_cord": Fraction(5)}
 
 
+NIGHTS: dict[Name, Value] = {
+    **FACTS, (Fact.OPENED, "i-3"): True, (Fact.STATE, "bait_now"): "out", (Fact.OPENED, "iv-5"): True, (Fact.SEEN, "fog_turn"): True,
+    (Fact.STATE, "night_face"): "open"}
+"""With things that draw on the stores by night, one of them the lamps, whose oil is read at dusk."""
 DAWNS = (0, 86_400, 2 * 86_400)
 """Of a town that is at 1,234 seconds as it begins, so that the first is behind it."""
 
@@ -30,7 +34,7 @@ def played(made: Catalogue, stops: list[int]) -> Economy:
     """Up to each stop, and through every dawn on the way."""
     def hands(_: Town) -> dict[CardId, Fraction]:
         return {CardId(card): n for card, n in HANDS.items()}
-    economy, facts = holding(1234, dry_wood=9, damp_wood=5, roots=3, meat=1, meals=2, smoked_strips=20), facts_of(made, FACTS)
+    economy, facts = holding(1234, dry_wood=9, damp_wood=5, roots=3, meat=1, meals=2, smoked_strips=20, lamp_nights=20), facts_of(made, NIGHTS)
     for stop in sorted({*stops, *(d for d in DAWNS if 1234 < d <= stops[-1])}):
         loop = Loop(economy, made, facts, Asks(hands))
         assert loop.run(stop) is None
@@ -43,7 +47,8 @@ def test_a_span_cut_anywhere_ends_the_same(made: Catalogue, seed: int) -> None:
     rng, end = random.Random(seed), 2 * 86_400 + 6 * HOUR
     whole = played(made, [end])
     assert whole.pauses and any(name.startswith("full:") for name in whole.tallies)
-    assert played(made, [*sorted(rng.sample(range(1235, end), 12)), end]) == whole
+    assert whole.tallies["unlit:oil_out"] == 86_400 + 12 * HOUR
+    assert played(made, [*sorted(rng.sample(range(1235, end), 12)), 12 * HOUR, 36 * HOUR, end]) == whole
 
 
 def test_a_night_passes_on_the_way(made: Catalogue) -> None:

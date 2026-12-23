@@ -621,6 +621,7 @@
     "active": "m1",
     "running": "m1",
     "rules": [],
+    "passed": [],
     "full": [
      {
       "card": "c04",
@@ -637,6 +638,7 @@
     "active": "m2",
     "running": null,
     "rules": [],
+    "passed": [],
     "full": []
    }
   ],

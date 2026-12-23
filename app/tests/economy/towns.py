@@ -5,6 +5,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Name, Value
 from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.ids import PersonId
+from ashfall_app.economy.plan import NIGHTFALL
 from ashfall_app.economy.stores import put
 from ashfall_app.economy.state import Economy, Orders, RaidState
 from ashfall_app.engine.core.ids import CardId, StoreId
@@ -31,5 +32,7 @@ def facts_of(catalogue: Catalogue, facts: Mapping[Name, Value]) -> KeptFacts:
 
 
 def holding(time: int = 0, **stores: int) -> Economy:
-    return Economy(time, {StoreId(s): put(StoreId(s), units(n), time) for s, n in sorted(stores.items())}, {}, {}, (), {}, (), (), (),
-                   (), {}, Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()), frozenset(), {}, {})
+    """A town whose dawns are at every whole day."""
+    return Economy(time, {StoreId(s): put(units(n), time) for s, n in sorted(stores.items())}, {}, {}, (), {}, (), (), (),
+                   (), {}, Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()), frozenset(), {}, {},
+                   time // 86_400 * 86_400 + NIGHTFALL)
