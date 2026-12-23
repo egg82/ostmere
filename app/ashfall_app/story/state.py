@@ -155,6 +155,8 @@ class Story:
     answered: Mapping[OfferId, Answered]
     since: Mapping[str, Since]
     """First time for a question, last finish for a card, `start` and HANDED. A beat's is in `seen`."""
+    stages: Mapping[str, Since]
+    """When each stage in Catalogue.dated was last done, by design/scenes/landing.stage_name. story/steps.card_done alone writes it."""
     said: frozenset[LineKey]
     """Lines that play once a game."""
     journal: tuple[Said, ...]

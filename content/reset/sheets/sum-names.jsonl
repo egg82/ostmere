@@ -12,7 +12,7 @@
 {"name": "game:beds_dead_pool", "means": "fish in the pool now"}
 {"name": "game:meals_eaten_day", "means": "meals eaten in a day"}
 {"name": "game:meals_made_day", "means": "meals made in a day"}
-{"name": "game:days_since_post_stage", "means": "days since the post's first stage stood"}
+{"name": "game:days_since_post_stage", "means": "days since the post's first stage stood", "since": {"state": "site", "stage": 1, "cards": {"road": "post_road", "elk": "post_elk", "patch": "post_patch"}}}
 {"name": "game:rest_days_edith", "means": "days until Edith's weeks off the spear and loads are up"}
 {"name": "game:rest_days_martin", "means": "days until Martin's weeks on bench work are up"}
 {"name": "game:pack_size", "means": "wolves in the pack"}

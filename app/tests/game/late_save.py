@@ -141,7 +141,7 @@ def story(ids: Ids) -> Story:
         owed=(Finish(CardId(ids.cards[2]), 1, None, NOW),),
         asked={first: Asked(then), again: Asked(then, True, then)},
         answered={OfferId(q): Answered(AnswerId("room"), Reply.YES, then) for q in ids.answered},
-        since={**{card: then for card in ids.cards}, "start": Since(0, 0)},
+        stages={"c1@1": Since(3, 2)}, since={**{card: then for card in ids.cards}, "start": Since(0, 0)},
         said=frozenset(LineKey(f"l_said_once_{n}") for n in range(4_100)),
         journal=tuple(said(f"l_journal_{n}") for n in range(700)),
         season=SeasonClock(then, DAYS + 3, Season.COUNTING, 9, DAYS - 1),

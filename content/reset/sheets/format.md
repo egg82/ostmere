@@ -32,7 +32,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
 | `acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
 | `sums.jsonl` | how one blank is worked out, beside the stretches' folders | `stretch`, `from`, `source`, `as` |
-| `sum-names.jsonl` | one thing only the game knows that a sum may name | `name`, `means` |
+| `sum-names.jsonl` | one thing only the game knows that a sum may name | `name`, `means`, `since` |
 | `bill.jsonl` | one thing paid for each season, beside the stretches' folders | `id`, `price`, `joins`, `leaves`, `seasons`, `pays`, `order`, `unpaid`, `back`, `sets`, `after` |
 | `gaps.txt` | what the path leaves open | the question, the proposed answer, and what it touches |
 
@@ -206,6 +206,7 @@ game:<name>                  anything else only the game knows
 ```
 
 - Every `people:` and `game:` name is listed once in `sum-names.jsonl` with its meaning.
+- `since` on a name, `{"state", "stage", "cards"}`, says that it counts the days from when that stage was done: of the card that `cards` has for the state's value. The save keeps the day of those stages, and of no other but a card's last.
 - A blank that depends on something is a list of `{"when", "source"}`, first match first, the last `always`.
 - `say:<state>` prints a choice as its word in ui-words. It stands alone.
 - The sum is always the number the line says, not the rate's own: "a quarter faster" from a rate of 1.25 is `rate:... - 1`,

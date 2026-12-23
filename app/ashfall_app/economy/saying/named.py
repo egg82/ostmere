@@ -8,6 +8,7 @@ from ...design.effects import On, Per
 from ...design.ids import EffectId, StateId
 from ...design.saying.sums import Answer, NoNumber
 from ...design.saying.words import words
+from ...design.scenes.landing import stage_name
 from ...design.scenes.moves import Held, comes_to
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
@@ -64,8 +65,9 @@ def _off_work(person: str) -> Callable[[TownAsked], Answer]:
 
 def _post_stage(town: TownAsked) -> Answer:
     """Days since the first stage was done at the site in use."""
-    card = POSTS.get(town.facts.value((Fact.STATE, "site")))
-    days = town.facts.value((Fact.DAYS, card)) if card else None
+    since = town.catalogue.counted_from["game:days_since_post_stage"]
+    card = since.cards.get(str(town.facts.value((Fact.STATE, since.state))))
+    days = town.facts.value((Fact.DAYS, stage_name(card, since.stage))) if card else None
     if not isinstance(days, int):
         raise NoNumber("no stage of a post stands")
     return Fraction(days)
@@ -145,8 +147,6 @@ ROOTS_A_MEAL = 2
 """As cook_pot takes them (format.md, "Rates": the cellar's roots are two to a meal)."""
 NEAR_TREES = StateId("near_trees")
 HUNT, FISHING = "hunt_deer", ("fish_all", "fish_some")
-POSTS: Mapping[object, str] = {"road": "post_road", "elk": "post_elk", "patch": "post_patch"}
-"""The card of the post's first stage, by site."""
 BEDS, WORK_PAID = "beds", "value:work_paid="
 PAGES, PRICES = ("lost_supper", "lost_mark", "lost_bowl"), ("supper", "mark", "bowl")
 NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {

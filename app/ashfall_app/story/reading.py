@@ -70,7 +70,7 @@ class StorySource:
         return self._rest.value((Fact.STATE, name)) if state is None or state.measured else state.start
 
     def _since(self, fact: Fact, ident: str) -> int | None:
-        then = self.story.seen.get(BeatId(ident)) or self.story.since.get(ident)
+        then = self.story.seen.get(BeatId(ident)) or self.story.since.get(ident) or self.story.stages.get(ident)
         if then is None:
             return None
         return self._now.dawn - then.dawn if fact is Fact.DAYS else self._now.visited - then.visited
