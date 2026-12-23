@@ -88,7 +88,18 @@ built = { today = "day_one.dayone_pieces.shelter" }
 built = { today = "day_one.dayone_pieces.woodstack" }
 
 [opened_stones]
-few = { today = "day_one.dayone_pieces.stones" }
+one = { today = "draw.parts.stones_heap 0" }
+two = { today = "draw.parts.stones_heap 0 | draw.parts.stones_heap 1" }
+three = { today = "draw.parts.stones_heap 0 | draw.parts.stones_heap 1 | draw.parts.stones_heap 2" }
+
+[opened_damp]
+one = { today = "draw.parts.damp_heap 0" }
+two = { today = "draw.parts.damp_heap 0 | draw.parts.damp_heap 1" }
+three = { today = "draw.parts.damp_heap 0 | draw.parts.damp_heap 1 | draw.parts.damp_heap 2" }
+
+[opened_dry]
+one = { today = "draw.parts.dry_stack 0" }
+two = { today = "draw.parts.dry_stack 0 | draw.parts.dry_stack 1" }
 
 [scored_line]
 line = { today = "day_eight.dayeight_world.scored_line" }

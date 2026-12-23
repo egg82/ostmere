@@ -14,6 +14,12 @@
 {"state": "walk_ridge_running", "measures": "running", "of": "walk_ridge", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml cards walk_ridge"}
 {"state": "first_gather_wood", "measures": "store", "of": "damp_wood", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml triggers t_first_wood"}
 {"state": "first_scavenge_opening", "measures": "store", "of": "stones", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml triggers t_nail"}
+{"state": "stones_3", "measures": "store", "of": "stones", "set": "at_least", "level": 3, "ends": null, "source": "tools/scene/build.py layer stones_2"}
+{"state": "stones_6", "measures": "store", "of": "stones", "set": "at_least", "level": 6, "ends": null, "source": "tools/scene/build.py layer stones_3"}
+{"state": "damp_wood_4", "measures": "store", "of": "damp_wood", "set": "at_least", "level": 4, "ends": null, "source": "tools/scene/build.py layer damp_wood_2"}
+{"state": "damp_wood_8", "measures": "store", "of": "damp_wood", "set": "at_least", "level": 8, "ends": null, "source": "tools/scene/build.py layer damp_wood_3"}
+{"state": "dry_wood_1", "measures": "store", "of": "dry_wood", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/build.py layer dry_wood_1"}
+{"state": "dry_wood_4", "measures": "store", "of": "dry_wood", "set": "at_least", "level": 4, "ends": null, "source": "tools/scene/build.py layer dry_wood_2"}
 {"state": "scavenging_level_2", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 2, "ends": null, "source": "opening.toml triggers t_flint"}
 {"state": "scavenging_level_3", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 3, "ends": null, "source": "opening.toml triggers t_flint_2"}
 {"state": "first_woodcutting", "measures": "practice", "of": "woodcutting", "set": "at_least", "level": "1/900", "ends": null, "source": "opening.toml triggers t_stack"}
