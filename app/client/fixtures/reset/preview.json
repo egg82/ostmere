@@ -63,7 +63,42 @@
   }
  ],
  "bar": {
-  "claims": [],
-  "hands": null
- }
+  "claims": [
+   {
+    "source": "e2",
+    "name": "The first coat on the mill",
+    "share": 5000,
+    "fails": false
+   },
+   {
+    "source": "e3",
+    "name": "What you promised the bakery",
+    "share": 4000,
+    "fails": false
+   },
+   {
+    "source": "e4",
+    "name": "Carrying the ladder home",
+    "share": 2500,
+    "fails": true
+   }
+  ],
+  "hands": {
+   "free": 3,
+   "jobs": 5
+  }
+ },
+ "rows_full": [
+  {
+   "owner": "player",
+   "full": [
+    {
+     "card": "c04",
+     "store": "s04",
+     "name": "marbles",
+     "wasted": 1600
+    }
+   ]
+  }
+ ]
 }

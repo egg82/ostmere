@@ -36,10 +36,14 @@ class ChangeSetting:
 @dataclass(frozen=True)
 class SaveMix:
     mix: Mix
+    name: str | None = None
+    """What the player called it. None: it keeps the name it has."""
 
 
 @dataclass(frozen=True)
 class DeleteMix:
+    """Every rule that runs the mix goes with it, in the same action."""
+
     mix: MixId
 
 

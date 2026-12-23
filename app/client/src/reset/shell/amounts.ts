@@ -15,3 +15,7 @@ export function itemsHeld(units: number): string {
 export function itemsNeeded(units: number): string {
   return String(Math.ceil((units / UNITS_PER_ITEM) * 10) / 10);
 }
+
+const LIST = new Intl.ListFormat("en");
+/** Names joined with commas and an "and". */
+export const listed = (names: readonly string[]): string => LIST.format(names);
