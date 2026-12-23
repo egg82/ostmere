@@ -14,6 +14,8 @@ EffectId = NewType("EffectId", str)
 """Always `<stretch>/<rate id>`, because two stretches use one rate id for different things (EN4). An effect that comes from a
 card's `pays` is `<card>/pays/<n>`, and one from an answer's cost `<question>/<answer>/cost/<n>`."""
 SumId = NewType("SumId", str)
+BUILT = SumId("built")
+"""What was finished while the player was away, in their own lines. No sum in the sheets works it out: coming home does."""
 """One compiled `source` sum (content/reset/sheets, the language G4 brings in)."""
 
 ConsumerId = NewType("ConsumerId", str)
