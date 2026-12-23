@@ -17,7 +17,7 @@ from ashfall_app.game.page import Page
 from ashfall_app.game.save import Save
 from ashfall_app.game.visits import LookedIn
 from ashfall_app.story.state import Said
-from tests.design.design_sheets import SHEETS
+from tests.design.design_sheets import SHEETS, loaded
 from tests.story import reader_visits
 from tests.story.small import ONE_ID, TWO_ID, World, beat, card, catalogue, flag, line, look, new, owe, sets, sit, state, with_states
 
@@ -184,7 +184,7 @@ def test_en72_over_the_readers_visits_nobody_hears_a_line_twice_or_too_many(made
         return got
 
     monkeypatch.setattr(reader_visits, "visit", carried)
-    sheets = sheet_model.played(sheet_model.load(SHEETS))
+    sheets = sheet_model.played([*loaded()])
     upto = next(n for n, s in enumerate(sheets, 1) if s.id == stretch)
     reader_visits.compare(made, sheets[:upto], 1)
     all_told = [once[x] for visit_told in told for x in visit_told]

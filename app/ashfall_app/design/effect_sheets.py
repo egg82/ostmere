@@ -52,8 +52,11 @@ def known(sheets: Sheets) -> Known:
 
 
 def compile_effects(files: Mapping[str, str], parse: Parse) -> EffectSheets:
+    return effects_of(by_kind(files), parse)
+
+
+def effects_of(sheets: Sheets, parse: Parse) -> EffectSheets:
     """Every rate, `pays`, cost and gift, or a problem that names the record."""
-    sheets = by_kind(files)
     stretches: dict[str, tuple[str, ...]] = {}
     for stretch, r in sheets.get("rates", []):
         stretches[str(r["id"])] = (*stretches.get(str(r["id"]), ()), stretch)

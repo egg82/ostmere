@@ -4,6 +4,7 @@ of them, each with its second. A tap there isn't enough for is tried again until
 A line of the mix (`kind: standing`) has no tap here: for one the player runs a mix of it alone for as long as its bar takes."""
 from collections.abc import Iterator
 from dataclasses import dataclass, field
+from functools import cache
 from typing import Any
 
 from ashfall_app.design.catalogue import Catalogue
@@ -19,8 +20,8 @@ from ashfall_app.game.api import Done, act, advance, new_save, view, visit
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
+from tests.design.design_sheets import compiled_found
 from tests.design.opening.opening_sheets import NEW_NAMES, first_two
-from tests.design.test_compile_sheets import files
 from tests.economy.small import DAY, HOUR
 
 Row = dict[str, Any]
@@ -33,9 +34,10 @@ FELT = ("cold", "hungry", "tired")
 """The states that main shows as chips."""
 
 
+@cache
 def catalogue(whole: bool = False) -> tuple[Catalogue, tuple[str, ...]]:
     """With only the stretch after the opening, unless `whole`: a play then takes a tenth of the time, and comes to the same."""
-    return compile_found(files() if whole else first_two())
+    return compiled_found() if whole else compile_found(first_two())
 
 
 @dataclass

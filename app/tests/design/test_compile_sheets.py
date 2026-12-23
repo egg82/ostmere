@@ -5,8 +5,7 @@ from functools import cache
 from typing import Any
 
 import pytest
-import sheet_model
-from tests.design.design_sheets import SHEETS
+from tests.design.design_sheets import files, loaded
 from tests.design.sheet_said import Rows, rows
 
 from ashfall_app.design.cards import Again
@@ -24,13 +23,6 @@ from ashfall_app.design.parse import parse
 from ashfall_app.design.records import Slot
 from ashfall_app.design.targets import Targets
 from ashfall_app.engine.core.ids import CardId
-from tools.compile_sheets import POSES
-
-
-@cache
-def files() -> dict[str, str]:
-    sheets = {str(p.relative_to(SHEETS)): p.read_text(encoding="utf-8") for p in SHEETS.rglob("*.json*")}
-    return sheets | {"poses.jsonl": POSES.read_text(encoding="utf-8")}
 
 
 @cache
@@ -38,16 +30,8 @@ def raw() -> Rows:
     return rows(files())
 
 
-@cache
-def compiled() -> Catalogue:
-    """Every record compiled, without the requirements' checks: test_catalogue_checks.py runs each of those on its own."""
-    made, problems = compile_found(files())
-    assert not problems, "\n".join(problems)
-    return made
-
-
 def test_counts_and_texts_are_the_sheets(made: Catalogue) -> None:
-    sheets = sheet_model.load(SHEETS)
+    sheets = [*loaded()]
     raw = {kind: [r["id"] for s in sheets for r in s[kind]] for kind in ("states", "beats", "offers", "play")}
     got = {"states": made.states, "beats": made.beats, "offers": made.questions, "play": made.cards}
     counts = {kind: len(ids) for kind, ids in got.items()} | {"lines": len(made.line_ids), "sums": len(made.sums)}
@@ -68,11 +52,12 @@ def test_a_new_field_is_on_neither_list() -> None:
         assert list(census({kind: [(at, first | {"unheard_of": 1})]})), kind
 
 
-def test_the_order_the_files_come_in_makes_no_difference() -> None:
+def test_the_order_the_files_come_in_makes_no_difference(made: Catalogue) -> None:
     """A disk lists them in any order. Without the lines, most of the compile."""
-    unspoken = {p: "" if "/lines" in p else text for p, text in files().items()}
-    here = [list(compile_found({p: unspoken[p] for p in paths})[0].effects) for paths in (sorted(unspoken), sorted(unspoken, reverse=True))]
-    assert here[0] and here[0] == here[1]
+    unspoken = {p: "" if "/lines" in p else files()[p] for p in sorted(files(), reverse=True)}
+    assert list(unspoken) != list(files())
+    here = list(compile_found(unspoken)[0].effects)
+    assert here and here == list(made.effects)
 
 
 def test_a_second_record_with_an_id_is_a_fault() -> None:

@@ -6,9 +6,8 @@ from collections.abc import Iterable
 from functools import cache
 
 import pytest
-import sheet_model
-from design_sheets import SHEETS
-from test_compile_sheets import compiled, raw
+from test_compile_sheets import raw
+from tests.design.design_sheets import compiled, loaded
 
 from ashfall_app.design.sum_index import Index
 from ashfall_app.design.sum_language import Assume, Calc, Call, Count, Minus, Node, Num, Ref, Say, nodes, parse
@@ -18,7 +17,7 @@ pytestmark = pytest.mark.usefixtures("made")
 
 @cache
 def index() -> Index:
-    return Index(sheet_model.load(SHEETS), [r for _, r in raw()["ui-words"]], [r["name"] for _, r in raw()["sum-names"]],
+    return Index([*loaded()], [r for _, r in raw()["ui-words"]], [r["name"] for _, r in raw()["sum-names"]],
                  {r["person"] for _, r in raw()["people"]})
 
 

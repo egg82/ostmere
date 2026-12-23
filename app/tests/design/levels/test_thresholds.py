@@ -5,7 +5,8 @@ from functools import cache
 from typing import Any
 
 import pytest
-from test_compile_sheets import files, raw
+from test_compile_sheets import raw
+from tests.design.design_sheets import files
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found

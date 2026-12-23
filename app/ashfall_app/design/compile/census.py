@@ -1,5 +1,6 @@
 """Every field of every record is carried by a type or dropped for a reason. A field on neither list fails the compile."""
 from collections.abc import Iterator
+from functools import cache
 from typing import Any
 
 from .source import Json, Row, is_list, is_record
@@ -98,12 +99,17 @@ def census(rows: dict[str, list[Row]]) -> Iterator[str]:
                 yield from (f"{at}/{r['id']}: answer's field {p} is neither carried nor dropped" for p in _unknown("answer", answer))
 
 
+@cache
+def _known(kind: str) -> frozenset[str]:
+    return frozenset(CARRIED[kind].split()) | frozenset(DROPPED.get(kind, ()))
+
+
 def _unknown(kind: str, record: Json) -> list[str]:
-    known = set(CARRIED[kind].split()) | set(DROPPED.get(kind, ()))
+    known = _known(kind)
     return [p for p in dict.fromkeys(paths(record)) if p not in known and not any(
         k.endswith(".*") and p.startswith(k[:-1]) for k in known) and not _empty(p, known)]
 
 
-def _empty(path: str, known: set[str]) -> bool:
+def _empty(path: str, known: frozenset[str]) -> bool:
     """A null or an empty list where the field has parts: the parts are known."""
     return any(k.startswith((f"{path}.", f"{path}[].")) for k in known)

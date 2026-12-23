@@ -6,12 +6,12 @@ import sheet_model
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.game.calendar import LONG_AWAY
-from tests.design.design_sheets import SHEETS
+from tests.design.design_sheets import loaded
 from tests.story.reader_visits import VISITS, Compared, compare
 
 @cache
 def sheets() -> list[sheet_model.Sheet]:
-    return sheet_model.played(sheet_model.load(SHEETS))
+    return sheet_model.played([*loaded()])
 
 
 STRETCHES = tuple(sorted(s.id for s in sheets()))

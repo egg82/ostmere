@@ -3,8 +3,7 @@ import json
 from functools import cache
 from typing import Any
 
-from tests.design.design_sheets import SHEETS
-from tests.design.test_compile_sheets import files
+from tests.design.design_sheets import SHEETS, files
 
 OPENING = SHEETS / "i-0"
 OWED = SHEETS.parent / "opening"
