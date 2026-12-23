@@ -5,7 +5,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from ashfall_app.api.game import answers as r, around as a, days as d, picture as p, words as w, work as k
-from ashfall_app.api.game.base import Thing, Wire
+from ashfall_app.api.game.base import Motion, Thing, Wire
 from ashfall_app.api.game.view import View, Word
 from ashfall_app.game.actions import OrderList, Why
 from ashfall_app.game.drawn import Light, Plays
@@ -46,7 +46,7 @@ def view(**over: object) -> r.Shown:
         "goal": a.Goal(text="Paint the mill door before the rain comes.", links=[link(LinkTo.PLACE, MILL, "the mill door")]),
         "season": a.Season(name="The dry weeks", effects=["Paint dries in half the time."], next=None, days_left=None),
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
-        "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=stores()[0].now)],
+        "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q))],
         "bar": d.DayBar(claims=[], hands=None), "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None,
         "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN)], "map": [], "sounds": [],
         "book": [], "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)],
@@ -215,7 +215,7 @@ def largest_mix() -> r.Shown:
 def preview() -> r.Preview:
     return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=d.DayBar(claims=[], hands=None), stores_after=[
         r.StoreAfter(store=s.store, rate=s.now.rate + 150, fills_at=None if s.fills_at is None else s.fills_at - 900, empties_at=s.empties_at)
-        for s in stores()], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])])
+        for s in stores() if s.now], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])])
 
 
 def home_after_60_days() -> r.Shown:
