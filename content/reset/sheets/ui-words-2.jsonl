@@ -170,11 +170,13 @@
 {"id": "have", "kind": "state", "text": "You have {n}", "where": "questions", "serves": "SC17", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.have"}
 {"id": "short_of", "kind": "state", "text": "Not enough {item}: {n} more needed", "where": "answers and cards; {item} is the plural or the mass noun", "serves": "SC18", "from": "new"}
 {"id": "answered", "kind": "state", "text": "You chose: {answer}", "where": "place and person pages", "serves": "SC20", "from": "new"}
-{"id": "change_until", "kind": "state", "text": "You can change this until {when}.", "where": "where the sheet gives words for `until`", "serves": "SC20", "from": "new"}
+{"id": "change_for_now", "kind": "state", "text": "You can change this for now.", "where": "every answer with a `change`, while it can still be changed", "serves": "SC20", "from": "new"}
 {"id": "change_costs", "kind": "state", "text": "Changing it costs {cost}", "where": "questions", "serves": "SC20", "from": "new"}
 {"id": "change_free", "kind": "state", "text": "Changing it costs nothing", "where": "questions", "serves": "SC20", "from": "new"}
 {"id": "work_empty", "kind": "state", "text": "Nothing to do here right now.", "where": "work page", "serves": "SC22", "from": "new"}
 {"id": "changed", "kind": "state", "text": "Changed", "where": "cards", "serves": "SC22", "from": "new"}
+{"id": "need_met", "kind": "state", "text": "Can go on now", "where": "cards, where what a stage waited for has come", "serves": "SC22", "from": "new"}
+{"id": "stage_new", "kind": "state", "text": "New stage", "where": "cards", "serves": "SC22", "from": "new"}
 {"id": "ready_in", "kind": "state", "text": "About {t} left", "where": "cards", "serves": "SC23", "from": "new"}
 {"id": "waiting_for", "kind": "state", "text": "Waiting for {n} more {what}", "where": "cards", "serves": "SC23", "from": "sheet:i-1/card_waiting_for"}
 {"id": "waits_answer", "kind": "state", "text": "Waits on your answer: {ask}", "where": "cards", "serves": "SC25", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.held"}
@@ -233,6 +235,7 @@
 {"id": "over", "kind": "state", "text": "{n}% over. {what} won't get done.", "where": "mix editor", "serves": "SC42", "from": "new"}
 {"id": "free_people", "kind": "state", "text": "People free: {n}", "where": "mix editor", "serves": "SC42", "from": "new"}
 {"id": "jobs_waiting", "kind": "state", "text": "Jobs that need somebody: {n}", "where": "mix editor", "serves": "SC42", "from": "new"}
+{"id": "goes_on_here", "kind": "state", "text": "Work that goes on here: {n}", "where": "place pages, over the standing cards", "serves": "SC33", "from": "new"}
 {"id": "store_full", "kind": "state", "text": "Full: {item}", "where": "mix editor", "serves": "SC43", "from": "new"}
 {"id": "wasted", "kind": "state", "text": "{n} {item} an hour wasted", "where": "mix editor", "serves": "SC43", "from": "new"}
 {"id": "season_next", "kind": "state", "text": "{season} comes next, in {n} days at most.", "where": "head and stores", "serves": "SC45", "from": "new"}
@@ -254,6 +257,7 @@
 {"id": "all_read", "kind": "state", "text": "You've read every page.", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "waiting_empty", "kind": "state", "text": "Nobody is waiting on you.", "where": "Waiting on you", "serves": "SC16", "from": "new"}
 {"id": "asked_by", "kind": "state", "text": "{person} asks", "where": "questions", "serves": "SC16", "from": "new"}
+{"id": "asked_by_many", "kind": "state", "text": "{people} ask", "where": "questions that several people ask together; {people} is their names, joined with commas and an \"and\"", "serves": "SC16", "from": "new"}
 {"id": "journal_empty", "kind": "state", "text": "You haven't written anything yet.", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "people_empty", "kind": "state", "text": "You haven't met anybody yet.", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "happened_empty", "kind": "state", "text": "Nothing has happened yet.", "where": "Book", "serves": "SC51", "from": "new"}
@@ -261,6 +265,9 @@
 {"id": "page_lost", "kind": "state", "text": "Something you knew about {person} is gone from this page.", "where": "person's page", "serves": "SC52", "from": "new"}
 {"id": "catching_up", "kind": "state", "text": "Catching up on the time away… {percent}%", "where": "coming home", "serves": "SC55 SC56", "from": "today:app/ashfall_app/rules/opening.toml#ui.catching_up"}
 {"id": "no_answer", "kind": "state", "text": "The game didn't answer. What you did may not have been saved.", "where": "everywhere, when a tap gets no answer", "serves": "SC55", "from": "new"}
+{"id": "moved_on", "kind": "state", "text": "Something changed before that went through, so nothing was done. Here's how things stand now.", "where": "when an answer or a job is refused because the save had moved on", "serves": "SC17", "from": "new"}
+{"id": "ask_gone", "kind": "state", "text": "That question isn't open any more.", "where": "when the question on screen has closed", "serves": "SC17", "from": "new"}
+{"id": "cant_now", "kind": "state", "text": "That can't be done now.", "where": "a refusal that has no written reason", "serves": "SC18", "from": "new"}
 {"id": "try_again", "kind": "button", "text": "Try again", "where": "beside no_answer", "serves": "SC55", "from": "new"}
 {"id": "lost_line", "kind": "state", "text": "{n} {item}: {why}", "where": "coming home", "serves": "SC55 SC56", "from": "new"}
 {"id": "struck", "kind": "state", "text": "crossed out: {text}", "where": "screen reader", "serves": "SC9", "from": "new"}
