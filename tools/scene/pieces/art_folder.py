@@ -11,7 +11,7 @@ import shutil
 import sys
 from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -44,9 +44,9 @@ def asked() -> Asked:
     out: Asked = {(r["person"], r["state"]) for r in table("poses.jsonl") if r["state"]}
     for row in table("scenes.jsonl"):
         for side in (row["day"], row["night"]):
-            piece = row.get("piece") or piece_of[row["record"]]
+            piece: str | list[str] = row.get("piece") or piece_of[row["record"]]
             if isinstance(piece, list):   # a list of pieces has a list of states, one each
-                out |= {(str(p), str(s)) for p, s in zip(cast("list[str]", piece), side or (), strict=False) if s}
+                out |= {(str(p), str(s)) for p, s in zip(piece, side or (), strict=False) if s}
                 continue
             states = [side] if isinstance(side, str) else [case["state"] for case in side or ()]
             out |= {(str(piece), state) for state in (*states, *(b["flames"] for b in row.get("burns", ()))) if state}

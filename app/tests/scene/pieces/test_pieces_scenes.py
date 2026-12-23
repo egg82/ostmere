@@ -5,7 +5,7 @@ import json
 from collections import Counter
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 import pytest
 
@@ -115,9 +115,8 @@ def scene_problems(table: list[dict[str, Any]], records: Mapping[str, Mapping[st
         if key not in records:
             continue
         for side in ("day", "night"):
-            named = records[key]["piece"]
+            named: str | list[str] = records[key]["piece"]
             if isinstance(named, list):
-                named = cast("list[str]", named)
                 if r[side] is not None and len(r[side]) != len(named):
                     out.append(f"{key}: not one state for each piece by {side}")
                 out += [p for n, s in zip(named, r[side] or (), strict=False) for p in side_problems(key, s, states.get(n, set()), there)]
