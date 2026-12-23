@@ -47,6 +47,10 @@ class Per(Enum):
     SEASON = "season"
     VISIT = "visit"
     EACH = "each"
+    USED = "used"
+    """For each one of what `each` names as it is used, made, moved or turned into something else, as that happens, and never
+    times how many there are now, though `each` names a store or a state. It is also what is true of each one by itself, such
+    as how long a warm stone lasts."""
     ONCE = "once"
     STANDING = "standing"
     """The sheets' null: it changes a figure for as long as it holds, and nothing falls due."""
@@ -135,11 +139,11 @@ class ConsumerTarget:
 @dataclass(frozen=True)
 class Event:
     """Something that happens and has no record of its own: a hurt, a cart's trip, an answer. `name` must be one that
-    economy/loop.py or the story raises."""
+    economy/loop.py or the story raises. `game:up` happens once each time `of` goes up, for each step it goes."""
 
     name: str
     of: StateId | None = None
-    """The state whose change it is, for a question or a setting changed over."""
+    """The state whose change it is, for a question, a setting changed over or a state going up."""
 
 
 type Who = PersonTarget | CrewTarget | StateTarget
@@ -164,6 +168,44 @@ type Amount = Fraction | Measured
 
 
 @dataclass(frozen=True)
+class Most:
+    """On `card` alone, no more walkers count than `of` less `less` as it stood before that walk's own marks, never below
+    none."""
+
+    card: CardId
+    of: int
+    less: StateId
+
+
+@dataclass(frozen=True)
+class Walkers:
+    """`each` is walks, and the effect counts once for each walker who went on one, the player included, as the walk finishes,
+    not once for the walk. Who went is the card's own party."""
+
+    less: int = 0
+    """This many of the party don't count, and the count is never below none."""
+    most: Most | None = None
+
+
+@dataclass(frozen=True)
+class Floor:
+    """This effect sets no figure. In what it reaches, first add up the `of` effects that hold, raise the sum to `amount` if
+    it is under, and only then apply the `before` effects. Each share of a base among those is of the raised sum, and the
+    shares are added together, never compounded."""
+
+    of: tuple[EffectId, ...]
+    before: tuple[EffectId, ...]
+
+
+@dataclass(frozen=True)
+class Instead:
+    """While `when` holds, the effect reaches these in place of `reaches`, so never both."""
+
+    when: Condition
+    reaches: tuple[Target, ...]
+
+
+@dataclass(frozen=True)
 class Effect:
     id: EffectId
     on: On
@@ -178,7 +220,8 @@ class Effect:
     """What `of` comes to, any of them, never empty but for SHOWN."""
     within: tuple[Target, ...] = ()
     """What `scope` comes to: only what is `reaches` and also one of these. Empty is the whole town, or a scope that was a
-    condition and is joined to `when`. An Event here is the next one only."""
+    condition and is joined to `when`. An Event here is the next one only. With RAIDS in `each`, a place here means only a
+    raid that lands on it."""
     when: Condition = ALWAYS
     takes_over: tuple[EffectId, ...] = ()
     """These don't act while this one's `when` holds (EN5)."""
@@ -197,3 +240,10 @@ class Effect:
     a store, a store's name here is what it takes."""
     skips: tuple[EffectId, ...] = ()
     """Effects this one leaves alone though `reaches` has them (EN127)."""
+    walkers: Walkers | None = None
+    floor: Floor | None = None
+    instead: Instead | None = None
+    stages: tuple[int, ...] = ()
+    """On a card's TIME: only these stages change, and `amount` is shared out evenly over them (EN138)."""
+    change: StateId | None = None
+    """On a wait: `amount` is the wait of this state's change alone. Every other change of its kind waits as it did."""

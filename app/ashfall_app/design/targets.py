@@ -13,6 +13,9 @@ from .ids import BeatId, BillId, ConsumerId, CrewId, PersonId, PlaceId, StateId
 
 type Record = Mapping[str, Any]
 
+UP = "game:up:"
+"""The table's event for a state going up, ahead of the state's id."""
+
 
 class UnknownTarget(ValueError):
     """A word with no row, or a row with an id no sheet has."""
@@ -92,6 +95,10 @@ class Targets:
         return tuple(i for row in self.rows.get(("skips", rate), []) for i in names(row, "ids"))
 
     def target(self, kind: str, name: str) -> Target:
+        if kind == "event" and name.startswith(UP):
+            state = name.removeprefix(UP)
+            self.target("state", state)
+            return Event(UP.removesuffix(":"), StateId(state))
         known = self.known.ids.get(kind)
         if known is not None and name not in known and not name.startswith("game:"):
             raise UnknownTarget(f"no {kind} {name!r}")
