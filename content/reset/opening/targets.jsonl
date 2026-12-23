@@ -3,4 +3,6 @@
 {"field": "of", "phrase": "camp", "kind": "store", "ids": ["camp"]}
 {"field": "of", "phrase": "wire", "kind": "store", "ids": ["wire"]}
 {"field": "of", "phrase": "tinder_fungus", "kind": "store", "ids": ["tinder_fungus"]}
+{"field": "of", "phrase": "catch", "kind": "store", "ids": ["catch"]}
+{"field": "of", "phrase": "smoked", "kind": "store", "ids": ["smoked"]}
 {"field": "of", "phrase": "wattle", "kind": "store", "ids": ["wattle"]}
