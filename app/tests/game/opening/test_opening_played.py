@@ -12,7 +12,8 @@ from tests.game.opening.waits import WAITS
 UNTIL = 512
 OFF = {87: 3, 105: -1, 106: -1, 107: -1, 108: -1, 109: -1, 124: -2, 125: -2, 126: -1, 137: 1, 138: 1, 146: 2, 147: -1, 148: -1,
        151: -1, 152: -1, 153: -1, 155: -1, 156: -7, 161: -1, 162: -1, 165: -1}
-"""Seconds that a row comes late, by its number in the recording. Every other row comes at its own second."""
+"""Seconds that a row comes late, by its number in the recording. Every other row comes at its own second. The bar of 156 is full on main at
+508: it tells a finish of a card with no cap at its next event, here 512 (its loop/schedule.py, `_completion_events`)."""
 
 
 QUARTERS = (64, 160, 320, UNTIL)

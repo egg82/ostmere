@@ -59,6 +59,13 @@ def test_the_head_of_the_queue_and_a_rule_take_all_the_hands_for_it_too() -> Non
         assert on(through(loop, HOUR)) == {PLAYER: {"rest": 1}}
 
 
+def test_a_tap_goes_on_with_what_the_share_has_done_of_the_bar() -> None:
+    loop = through(halved(), HOUR)
+    loop.economy = send(loop.economy, SHARED, ())
+    ends = HOUR + 3 * HOUR // 2
+    assert stage(through(loop, ends - 1), "rest") == 0 and stage(through(loop, ends), "rest") == 1, "half an hour of the two is done"
+
+
 @pytest.mark.parametrize("cut", [1, HOUR, 4 * HOUR - 1, 4 * HOUR, 5 * HOUR + 1])
 def test_cut_anywhere_the_save_is_the_same(cut: int) -> None:
     whole, parts = through(halved(queue=(run("rest"),)), 9 * HOUR), through(through(halved(queue=(run("rest"),)), cut), 9 * HOUR)
