@@ -3,6 +3,7 @@ pays come from the story, which reads their `when` after the marks, and go throu
 from dataclasses import replace
 from fractions import Fraction
 
+from .hands.claims import owe
 from ..design.cards import Card
 from ..design.effects import Effect
 from ..engine.core.units import QUANTITY_SCALE
@@ -21,6 +22,10 @@ def fired(town: Town) -> Economy:
         if effect.id not in town.economy.spent and acts(town, effect):
             town = _by(town, effect)
             economy = town.economy
+            town = replace(town, economy=replace(economy, spent={**economy.spent, effect.id: 1}))
+    for effect in town.plan.owed_once:
+        if effect.id not in town.economy.spent and acts(town, effect):
+            economy = owe(town, effect)
             town = replace(town, economy=replace(economy, spent={**economy.spent, effect.id: 1}))
     for ident, state in tuple(town.economy.cards.items()):
         if state.owed:

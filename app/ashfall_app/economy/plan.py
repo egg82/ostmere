@@ -10,6 +10,7 @@ from ..design.effects import CardTarget, Do, Effect, Holder, Measured, On, Per, 
 from ..design.ids import EffectId, PlaceId, StateId
 from ..engine.core.ids import CardId, StoreId
 from .hands.gives import by_card, by_pay
+from .hands.hours import HAND_HOURS, by_awaited, held_daily, owed_once
 from .stages import goes
 
 HOURS = {Per.HOUR: 1, Per.DAY: 24, Per.WEEK: 168, Per.NIGHT: 12}
@@ -110,6 +111,21 @@ class Plan:
         return tuple(e for e in self._firing if e.per is Per.ONCE)
 
     @cached_property
+    def daily(self) -> tuple[Effect, ...]:
+        """Hours held out of every day, the oldest first."""
+        return tuple(e for e in self._brought if held_daily(e))
+
+    @cached_property
+    def owed_once(self) -> tuple[Effect, ...]:
+        passed_on = handed(self.catalogue)
+        return tuple(e for e in self._brought if owed_once(e) and e.id not in passed_on)
+
+    @cached_property
+    def awaiting(self) -> Mapping[EffectId, tuple[Effect, ...]]:
+        """What pays after the hours of a rate, by that rate."""
+        return by_awaited(self._brought)
+
+    @cached_property
     def with_card(self) -> Mapping[CardId, tuple[Effect, ...]]:
         """What fires each time a card finishes, by card."""
         out: dict[CardId, tuple[Effect, ...]] = {}
@@ -195,9 +211,8 @@ def handed(catalogue: Catalogue) -> set[EffectId]:
     return pays | {effect.id for a in answers for case in a.cost for effect in case.value}
 
 
-HAND_HOURS = StoreId("hand_hours")
 NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), StoreId("cart_days")}
-"""What a rate names like a store and is hours owed, or room on a cart. Items E3 and S1 bring those."""
+"""What a rate names like a store and is hours owed, or room on a cart. Claims (hands/claims.py) and item S1 bring those."""
 
 
 def fires(effect: Effect) -> bool:
