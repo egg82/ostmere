@@ -117,7 +117,7 @@ def on_owed(workers: tuple[Worker, ...]) -> Mapping[int, Fraction]:
 
 
 def pace(hands: Fraction) -> Fraction:
-    """Hand-seconds, as loop.moved reads a rate."""
+    """Hand-seconds, as spans.moved reads a rate."""
     return hands / RATE_SCALE
 
 

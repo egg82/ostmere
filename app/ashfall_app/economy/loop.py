@@ -16,7 +16,7 @@ from .again import left, returned, taken_over
 from .cardlife.away import let_go
 from .cardlife.hurts import hurt_now
 from .cardlife.parties import lasts_now, leaves_now
-from .cards import finish, paces, started, state_of, withdrawn
+from .cards import finish, held_up, paces, started, state_of, stops_short, withdrawn
 from .fires import fired
 from .live import LiveFacts
 from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, last_work, turns
@@ -26,6 +26,7 @@ from .hands.mixes import latched, marks, order_now
 from .hands.people import hands_now, room_now
 from .plan import plan_of
 from .settling.balance import table
+from .settling.spans import moved, reaches
 from .shares import NONE, Held, Table, Use, Worker
 from .state import CardState, Economy, Finished, Trip
 from .bill.prices import at_once
@@ -71,22 +72,6 @@ class Instant:
     workers: tuple[Worker, ...]
     owed: Mapping[int, Fraction]
     """Hands on each of Economy.claims that is being worked off."""
-
-
-def moved(rate: Fraction, since: int, to: int) -> int:
-    """Engine units at `rate` items an hour. Spans add up exactly wherever they are cut."""
-    return math.floor(rate * RATE_SCALE * to) - math.floor(rate * RATE_SCALE * since)
-
-
-def reaches(rate: Fraction, since: int, by: int) -> int | None:
-    """The first second at which `moved` is `by` or past it, None when the rate goes the other way."""
-    a_second = rate * RATE_SCALE
-    target = by + math.floor(a_second * since)
-    if rate > 0 and by > 0:
-        return math.ceil(target / a_second)
-    if rate < 0 and by < 0:
-        return math.floor((target + 1) / a_second) + 1
-    return None
 
 
 class Loop:
@@ -197,14 +182,19 @@ class Loop:
             until: int = min([to, *events(at), *([done[0]] if done else list[int]())])
             self.economy = after(at, until)
             if done and done[0] == until:
-                self.economy, told = finish(replace(at.town, economy=self.economy), self.plan.catalogue.cards[done[1]])
+                there, card = replace(at.town, economy=self.economy), self.plan.catalogue.cards[done[1]]
+                if stops_short(there, card):
+                    self.economy = held_up(self.economy, card.id)
+                    continue
+                self.economy, told = finish(there, card)
                 return told
 
 
 def next_finish(at: Instant) -> tuple[int, CardId] | None:
     """When the next stage finishes at these rates, and whose. `steps.run` rolls for what comes of it."""
     economy = at.town.economy
-    due = [(state.ends, card) for card, state in economy.cards.items() if state.ends is not None]
+    due = [(state.ends, card) for card, state in economy.cards.items() if state.ends is not None and not state.held]
+    due += [(economy.time, card) for card, state in economy.cards.items() if state.held and state.lit]
     for card, (hands, left) in paces(at.town, at.table.hands).items():
         when = reaches(hands / RATE_SCALE, economy.time, left) if left else economy.time
         due += [(when, card)] if when is not None else []
