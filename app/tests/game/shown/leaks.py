@@ -13,7 +13,7 @@ from ashfall_app.design.cards import Sets, SetTo
 from ashfall_app.design.conditions import Condition, Fact, Facts
 from ashfall_app.design.effects import On, StoreTarget
 from ashfall_app.design.evaluate import reads
-from ashfall_app.design.ids import EffectId, PlaceId, StateId
+from ashfall_app.design.ids import OPENING, EffectId, PlaceId, StateId
 from ashfall_app.design.records import Line, Slot
 from ashfall_app.economy.state import CardShare
 from ashfall_app.economy.loop import Loop
@@ -65,7 +65,13 @@ def may(save: Save, catalogue: Catalogue) -> May:
                       and (q.id in save.story.answered or save.story.states.get(StateId(q.id)) is not None)}
     stores = {*save.economy.stores, *(s for c in cards for case in catalogue.cards[CardId(c)].inputs for s in case.value)}
     bill = [b for b in catalogue.bill if facts.holds(b.joins) and not (b.leaves and facts.holds(b.leaves))]
-    if any(e.on in (On.SHARE, On.HOURS) for q in questions for a in catalogue.questions[OfferId(q)].answers for case in a.cost for e in case.value):
+    costs = [e for q in questions for a in (*catalogue.questions[OfferId(q)].answers, *catalogue.questions[OfferId(q)].changes)
+             for case in a.cost for e in case.value]
+    stores |= {t.store for e in costs for t in e.reaches if isinstance(t, StoreTarget)}
+    if save.story.opened == {OPENING}:   # there a store opens by its own record, held or not
+        then = facts_of(_was(save, catalogue), catalogue, Seam())
+        stores |= {s for s, when in catalogue.opens.stores.items() if then.holds(when)}
+    if any(e.on in (On.SHARE, On.HOURS) for e in costs):
         stores.add(StoreId("hours"))  # the word its button's hours of work are counted in
     stores |= {t.store for b in bill for i in b.price if (e := catalogue.effects.get(EffectId(i))) for t in e.reaches if isinstance(t, StoreTarget)}
     moved = {s for x in save.story.unshown for s in x.moved}
@@ -78,16 +84,22 @@ def may(save: Save, catalogue: Catalogue) -> May:
                frozenset(_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held)), frozenset(s.line for s in told), frozenset(b.id for b in bill))
 
 
-def _met(save: Save, catalogue: Catalogue, told: list[Said]) -> set[str]:
-    """Ruling 521: the people of each scene that has been read, whoever has said a line, and whom the town's picture draws or has been on
-    screen drawing. What an unread scene set is put back first, so that nobody it brings is drawn."""
+def _was(save: Save, catalogue: Catalogue) -> Save:
+    """What the unread scenes set is put back."""
     story, waiting = save.story, (*save.story.unshown, *save.story.landed)
     states, new = dict(story.states), {s.beat for s in waiting if s.first}
     for scene in reversed(waiting):
         states = {k: v for k, v in {**states, **scene.was}.items() if k not in scene.unset}
     seen = {b: at for b, at in story.seen.items() if b not in new}
-    was = replace(save, story=replace(story, states=states, seen=seen))
-    facts = facts_of(was, catalogue, Seam())
+    return replace(save, story=replace(story, states=states, seen=seen))
+
+
+def _met(save: Save, catalogue: Catalogue, told: list[Said]) -> set[str]:
+    """Ruling 521: the people of each scene that has been read, whoever has said a line, and whom the town's picture draws or has been on
+    screen drawing. What an unread scene set is put back first, so that nobody it brings is drawn."""
+    story, waiting = save.story, (*save.story.unshown, *save.story.landed)
+    was = _was(save, catalogue)
+    seen, facts = was.story.seen, facts_of(was, catalogue, Seam())
     at = now_of(catalogue, was.story, Loop(save.economy, catalogue, facts).now())
     drawn = picture(catalogue, facts, PlaceId("town"), town_light(catalogue, facts, save.calendar, save.economy.time), at)
     unread = {x.beat for x in waiting}
