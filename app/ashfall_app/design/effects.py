@@ -282,3 +282,5 @@ class Effect:
     """Whoever it leaves out, where `of` is a word for several people."""
     cards: tuple[CardId, ...] = ()
     """Whose hurts count, for what comes with a fresh hurt."""
+    in_place_of: StateId | None = None
+    """For each walk: the state that says whose place the player takes."""
