@@ -29,9 +29,9 @@ await until(() => asked > 1);
 assert.equal(asked, 2, "asked again once the task was due");
 
 const line = { ...view.cards[0]!, queue_as: "run" as const, one_tap: null, blocked: null };
-assert.deepEqual(runOnce(still(view), line), { kind: "set_queue", queue: [{ kind: "run", card: line.card }] });
+assert.deepEqual(runOnce(still(view), line), { kind: "set_queue", queue: [{ kind: "run", card: line.card }], tapped: true });
 assert.deepEqual(runOnce({ ...still(view), queued: [run] }, { ...line, card: "c02" }),
-  { kind: "set_queue", queue: [{ kind: "run", card: "c02" }, { kind: "run", card: "c01" }] }, "it goes before what waits, as a tap does");
+  { kind: "set_queue", queue: [{ kind: "run", card: "c02" }, { kind: "run", card: "c01" }], tapped: true }, "it goes before what waits, as a tap does");
 assert.equal(runOnce({ ...still(view), queued: [{ ...run, card: line.card }] }, line), null, "asked for already");
 assert.equal(runOnce(still(view), { ...line, queue_as: "tap" }), null);
 
@@ -48,4 +48,4 @@ const top = q.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] 
 top.click();
 top.closest(".work-card")!.querySelector(".card-tap .main-button")!.click();
 await until(() => sent.length > 0);
-assert.deepEqual(sent, [{ kind: "set_queue", queue: [{ kind: "run", card: id }] }]);
+assert.deepEqual(sent, [{ kind: "set_queue", queue: [{ kind: "run", card: id }], tapped: true }]);

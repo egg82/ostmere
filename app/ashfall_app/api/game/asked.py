@@ -48,7 +48,7 @@ def _mixes(sent: r.SaveMix | r.DeleteMix | r.RunMix | r.SetRules | r.SetQueue) -
         case r.SetRules():
             return a.SetRules(PersonId(sent.owner), tuple(_rule(x) for x in sent.rules))
         case r.SetQueue():
-            return a.SetQueue(tuple(_entry(x) for x in sent.queue))
+            return a.SetQueue(tuple(_entry(x) for x in sent.queue), sent.tapped)
 
 
 def _rule(sent: days.MixRule | days.TapRule) -> Rule:

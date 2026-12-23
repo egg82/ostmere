@@ -22,7 +22,7 @@ export function entryOf(row: Row): Entry {
   return { kind: "mix", mix: row.mix, until: untilOf(row.until) };
 }
 
-export const setQueue = (rows: readonly Entry[]): SetQueue => ({ kind: "set_queue", queue: [...rows] });
+export const setQueue = (rows: readonly Entry[], tapped = false): SetQueue => ({ kind: "set_queue", queue: [...rows], tapped });
 
 export const without = (rows: readonly Row[], at: number): SetQueue => setQueue(rows.filter((_, i) => i !== at).map(entryOf));
 

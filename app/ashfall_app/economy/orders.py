@@ -4,9 +4,10 @@ from dataclasses import dataclass, replace
 
 from ..design.ids import BillId, ConsumerId, CrewId, PersonId
 from ..engine.core.ids import MixId, StoreId
-from .hands.line_runs import sent_again
+from .hands.cut_in import queued
 from .hands.mixes import delete_mix
 from .state import Day, Economy, Mix, Queued, Rule
+from .stores import Town
 
 
 @dataclass(frozen=True)
@@ -55,12 +56,15 @@ class BillOrdered:
 @dataclass(frozen=True)
 class QueueSet:
     queue: tuple[Queued, ...]
+    starts: bool = False
+    """The first is a line that the player starts now."""
 
 
 type Order = MixSaved | MixDeleted | MixRun | RulesSet | Placed | StoreSplit | BillOrdered | QueueSet
 
 
-def ordered(economy: Economy, order: Order) -> Economy:
+def ordered(town: Town, order: Order) -> Economy:
+    economy = town.economy
     match order:
         case MixSaved(mix):
             had = any(m.id == mix.id for m in economy.mixes)
@@ -76,8 +80,8 @@ def ordered(economy: Economy, order: Order) -> Economy:
             return replace(economy, days={**economy.days, who: replace(day, rules=rules, on=on)})
         case Placed(person, crew):
             return replace(economy, placed={**economy.placed, person: crew})
-        case QueueSet(queue):
-            return replace(economy, orders=replace(economy.orders, queue=sent_again(economy.orders.queue, queue)))
+        case QueueSet(queue, starts):
+            return queued(town, queue, starts)
         case BillOrdered(lines):
             return replace(economy, orders=replace(economy.orders, bill=lines))
         case StoreSplit(store, parts):
