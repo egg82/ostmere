@@ -174,7 +174,6 @@
 {"kind": "cards", "id": "build_shelter", "field": "site", "value": {"layer": "n1_shelter"}, "part": "F1h"}
 {"kind": "cards", "id": "build_shelter", "field": "only_player", "value": "project", "part": "F1h"}
 {"kind": "cards", "id": "build_shelter", "field": "presentation", "value": "craft", "part": "F1h"}
-{"kind": "cards", "id": "build_shelter", "field": "modifiers", "value": {"target": "lane", "id": "n1", "kind": "mul_bp", "amount_bp": 12000, "source": "n1_shelter"}, "part": "F1t"}
 {"kind": "camp", "id": "build_woodstack", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "build_woodstack", "field": "upside_key", "value": "up_woodstack", "part": "F1h"}
 {"kind": "cards", "id": "build_woodstack", "field": "site", "value": {"layer": "woodstack"}, "part": "F1h"}

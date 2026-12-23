@@ -40,6 +40,7 @@
 {"id": "camp_give_stool", "when": "give_stool_running", "what": "camp: give_stool", "amount": 3600, "source": "opening.toml camp items_per_hour", "acts": {"on": "store", "of": "camp", "op": "add", "per": "hour"}}
 {"id": "camp_make_room", "when": "make_room_running", "what": "camp: make_room", "amount": 3600, "source": "opening.toml camp items_per_hour", "acts": {"on": "store", "of": "camp", "op": "add", "per": "hour"}}
 {"id": "camp_build_shelter", "when": "build_shelter_running", "what": "camp: build_shelter", "amount": 3600, "source": "opening.toml camp items_per_hour", "acts": {"on": "store", "of": "camp", "op": "add", "per": "hour"}}
+{"id": "build_shelter_n1", "when": "done:build_shelter", "what": "n1: hands", "amount": "6/5", "source": "days/week_one/day_two.toml cards build_shelter", "acts": {"on": "speed", "of": "n1", "op": "times", "per": null}}
 {"id": "camp_build_woodstack", "when": "build_woodstack_running", "what": "camp: build_woodstack", "amount": 3600, "source": "opening.toml camp items_per_hour", "acts": {"on": "store", "of": "camp", "op": "add", "per": "hour"}}
 {"id": "build_woodstack_dry_wood", "when": "done:build_woodstack", "what": "dry_wood: cap_items", "amount": 2.0, "source": "days/week_one/day_two.toml cards build_woodstack", "acts": {"on": "cap", "of": "dry_wood", "op": "times", "per": null}}
 {"id": "camp_raised_bed", "when": "raised_bed_running", "what": "camp: raised_bed", "amount": 3600, "source": "opening.toml camp items_per_hour", "acts": {"on": "store", "of": "camp", "op": "add", "per": "hour"}}

@@ -8,8 +8,9 @@ import pytest
 from ashfall_app.design.cards import ByCrew, ByParty, Card, Crew, Member
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Name, Op, Value
-from ashfall_app.design.effects import CrewTarget, PersonTarget
-from ashfall_app.design.ids import PLAYER, CrewId, PersonId, StretchId
+from ashfall_app.design.effects import CrewTarget, Do, Effect, On as Acts, Per, PersonTarget
+from ashfall_app.design.ids import PLAYER, CrewId, EffectId, PersonId, StretchId
+from ashfall_app.economy.hands.bar import bar_of
 from ashfall_app.economy.hands.mixes import runs
 from ashfall_app.economy.state import CardShare, CardState, Day, Economy, Mix, MixRule, MixShare, Otherwise, StoreLevel, Trip
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
@@ -109,6 +110,19 @@ def test_a_crew_works_alike_on_its_cards_and_a_job_away_has_it_whole() -> None:
     far = replace(of_crew(job("far"), WOOD), hours_out=(Case(ALWAYS, 9),))
     made = replace(made, cards={**made.cards, far.id: far})
     assert on(town(made, under_way=("beams", "far")))[ANN] == {"far": 1}
+
+
+def test_a_rate_on_a_crews_speed_quickens_its_people_and_nobody_else() -> None:
+    """Twelve tenths of an hour's work in an hour, of the one day that they have."""
+    told = Atom(Fact.SEEN, "roof", Op.TRUE)
+    quick = Effect(EffectId("quick"), Acts.SPEED, "wood", Do.TIMES, Fraction(6, 5), Per.STANDING, None, (CrewTarget(WOOD),), when=told)
+    made = crewed(small(quick, cards=(of_crew(CUT, WOOD), DIG), mouths=2), (WOOD, (ANN,)))
+    assert on(town(made)) == {"m0": {"cut": 1}, "m1": {"dig": 1}}
+    loop = town(made, facts={**OPEN, (Fact.SEEN, "roof"): True})
+    assert on(loop) == {"m0": {"cut": Fraction(6, 5)}, "m1": {"dig": 1}}
+    now = loop.now()
+    bar = bar_of(now.town, now.workers, now.table, ANN)
+    assert bar and (dict(bar.lines), bar.idle) == ({"cut": 1, "dig": 0}, 0)
 
 
 def test_somebody_in_two_crews_is_where_they_were_put_or_where_there_is_work() -> None:
