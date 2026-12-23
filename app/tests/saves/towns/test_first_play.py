@@ -7,8 +7,6 @@ from tests.saves.towns.conftest import Town
 from tests.story.conftest import made
 
 __all__ = ["made"]
-COMING = {"day_of_crew"}
-"""Words the sheets don't have yet (tests/api/reset/coming_words.jsonl)."""
 
 
 def test_a_new_game_is_played_to_its_first_answer_and_opened_again(town: Town, made: Catalogue):
@@ -16,7 +14,7 @@ def test_a_new_game_is_played_to_its_first_answer_and_opened_again(town: Town, m
     began = town.post("", {"second_of_day": 75600}).json()["view"]
     assert (began["scene"], began["questions"], began["actions"]) == (None, [], 0)
     assert began["town"] in {case.value for s in made.screens if s.kind == "pages" and s.id == "town" for case in words(s.fields["name"])}
-    assert {w["word"] for w in began["own_words"]} == set(OWN_WORDS) - COMING
+    assert {w["word"] for w in began["own_words"]} == set(OWN_WORDS)
     card = next(c["card"] for c in began["cards"] if c["one_tap"] == "start")
     v = town.act({"kind": "send", "card": card, "person_ids": []}, 0)["view"]
     played = list[str]()
