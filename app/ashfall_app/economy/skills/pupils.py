@@ -1,25 +1,28 @@
-"""Who a lesson is for. The sheets say these three things only in words, so each is a table until they have a field."""
+"""Who a lesson is for, and what makes a skill's levels come faster."""
 from collections.abc import Mapping
 
-from ...design.ids import PLAYER, EffectId, PersonId, StateId
-from ...engine.core.ids import CardId, SkillId
+from ...design.catalogue import Catalogue
+from ...design.effects import Effect, Meant, SkillTarget
+from ...design.ids import PLAYER, EffectId, StateId
+from ...engine.core.ids import SkillId
 
-LESSONS = frozenset(CardId(name) for name in (
-    "practice_combat", "practice_davy", "practice_building", "practice_wood", "practice_building_2", "practice_scav", "practice_craft",
-    "practice_wayfind", "practice_mine", "practice_smith", "lesson_smith", "practice_forage", "lesson_mine_2", "practice_scribe",
-    "practice_scavenge", "lesson_over"))
-THE_PLAYER = frozenset({"me", "self"})
-"""How a question's answers name the player."""
-LEFT: Mapping[StateId, PersonId] = {StateId(state): PersonId(who) for state, who in {
-    "o_build": "richard", "o_build_2": "richard", "o_wood": "lucy", "o_scav": "nest", "o_craft": "oliver", "o_wayfind": "john",
-    "o_smith": "martin", "o_mine_2": "ralph"}.items()}
-"""Who has the lesson where the question was left (each state's `about`)."""
-SHARPER: Mapping[SkillId, tuple[EffectId, ...]] = {SkillId("arcana"): (EffectId("iv-2/r_arcana_sharper"),)}
-"""What makes a skill rise faster. Other rates of the same shape make its work go faster."""
+UNMARKED = frozenset({EffectId("iv-2/r_arcana_sharper")})
+"""About levels, with no `in: learning` on the sheet yet. Without it a `speed` rate makes the work go faster."""
 
 
-def pupil(state: StateId, value: object) -> object:
+def sharper_of(made: Catalogue) -> Mapping[SkillId, tuple[Effect, ...]]:
+    """The rates that make each skill's levels come faster. One with a `head_start` waits for E3k."""
+    out: dict[SkillId, tuple[Effect, ...]] = {}
+    for effect in made.speeds:
+        if (effect.meant is Meant.LEARNING and effect.head_start is None) or effect.id in UNMARKED:
+            for target in effect.reaches:
+                if isinstance(target, SkillTarget):
+                    out[target.skill] = (*out.get(target.skill, ()), effect)
+    return out
+
+
+def pupil(made: Catalogue, state: StateId, value: object) -> object:
     """The person that a state's value names."""
-    if value in THE_PLAYER:
+    if value == "me":
         return PLAYER
-    return LEFT.get(state, value) if value == "left" else value
+    return made.left_with.get(state, value) if value == "left" else value

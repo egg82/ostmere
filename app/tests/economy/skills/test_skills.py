@@ -8,7 +8,7 @@ import pytest
 from ashfall_app.design.cards import ByCrew, Card
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Name, Value
-from ashfall_app.design.effects import Do, Effect, On, Per, PersonTarget, SkillTarget, StateTarget, Target, Top, Who
+from ashfall_app.design.effects import Do, Effect, Meant, On, Per, PersonTarget, SkillTarget, StateTarget, Target, Top, Who
 from ashfall_app.design.ids import PLAYER, EffectId, PersonId, StateId
 from ashfall_app.economy.hands.people import hands_now
 from ashfall_app.economy.loop import Asks
@@ -21,8 +21,7 @@ from tests.economy.small import DAY, HOUR, OPEN, Played, card, line, rate, small
 from tests.economy.towns import facts_of, holding
 
 CRAFT = SkillId("craft")
-LESSON = "practice_scav"
-"""The name of a real lesson, for the table of them goes by id."""
+LESSON = "a_lesson"
 
 
 def seen(name: str) -> Condition:
@@ -43,7 +42,7 @@ CARVE = skilled(line("carve", {"spoons": 1}))
 
 
 def lesson(who: Who, hours: int = 12) -> Card:
-    return replace(skilled(card(LESSON)), doer=ByCrew(who), work_hh=(Case(ALWAYS, Fraction(hours)),))
+    return replace(skilled(card(LESSON)), doer=ByCrew(who), work_hh=(Case(ALWAYS, Fraction(hours)),), lesson=True)
 
 
 def town(made: Catalogue, shares: Mapping[str, Fraction | int], facts: Mapping[Name, Value] = OPEN, who: str = PLAYER,
@@ -102,7 +101,7 @@ MIX = Mix(MixId("m"), "M", (CardShare(CardId(LESSON), 10_000),))
 def test_a_lesson_goes_to_the_one_the_answer_names(answer: str, theirs: bool, tops: int) -> None:
     """Everybody would work, the player with the lesson in their mix, and it gets only its pupil's hands. The player learns by it only
     where it is their own."""
-    made = small(lift("a"), lift("b", Atom(Fact.DONE, LESSON), within=(StateTarget(ASKED),)), cards=(lesson(StateTarget(ASKED)),))
+    made = small(lift("a"), lift("b", Atom(Fact.DONE, LESSON), within=(StateTarget(ASKED),)), cards=(replace(lesson(StateTarget(ASKED)), left=PersonId("nest")),))
     made = replace(made, people={PersonId(p): (Case(ALWAYS, True),) for p in ("nest", "piers")})
     facts: dict[Name, Value] = {**OPEN, (Fact.STATE, ASKED): answer}
     loop = Played(replace(holding(), mixes=(MIX,), days={PLAYER: Day(MIX.id)}), made, facts, Asks(hands_now))
@@ -116,6 +115,18 @@ def test_a_lesson_goes_to_the_one_the_answer_names(answer: str, theirs: bool, to
     after = town(made, {}, {**facts, (Fact.DONE, LESSON): True}, economy=busy.economy)
     after.run(after.economy.time + 1)
     assert now(after).top == tops
+
+
+def sharpens(meant: Meant | None, head_start: int | None = None) -> Effect:
+    return Effect(EffectId("sharp"), On.SPEED, "craft", Do.TIMES, Fraction(2), Per.STANDING, None, (SkillTarget(CRAFT),),
+                  meant=meant, head_start=head_start)
+
+
+@pytest.mark.parametrize(("meant", "head_start", "hours"), [(Meant.LEARNING, None, 8), (None, None, 4), (Meant.LEARNING, 24, 4)])
+def test_a_speed_rate_in_learning_makes_the_levels_come_faster(meant: Meant | None, head_start: int | None, hours: int) -> None:
+    """`in: learning` is about levels. Without it the rate is how fast the work goes, and one with a head start waits for E3k."""
+    made = small(lift("a"), sharpens(meant, head_start), cards=(CARVE,))
+    assert craft(went(town(made, {"carve": 1}), 4)).work.start_value == hours * HOUR
 
 
 def test_a_head_start_is_capped_and_pays_as_twice_the_pace_when_the_next_part_opens() -> None:

@@ -5,9 +5,9 @@ from functools import cached_property
 from itertools import groupby
 
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
-from .cards import BillLine, Card, Crew
+from .cards import BillLine, ByCrew, Card, Crew
 from .conditions import Cases, Condition, Fact, Join, Value
-from .effects import Effect
+from .effects import Effect, On, StateTarget
 from .ids import BeatId, EffectId, PersonId, StateId, SumId
 from .records import Beat, Line, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
@@ -68,6 +68,16 @@ class Catalogue:
     def rules(self) -> Mapping[str, Cases[Value]]:
         """Each worked-out state's rule."""
         return {str(s.id): s.rule for s in self.states.values() if s.rule is not None}
+
+    @cached_property
+    def speeds(self) -> tuple[Effect, ...]:
+        return tuple(e for e in self.effects.values() if e.on is On.SPEED)
+
+    @cached_property
+    def left_with(self) -> Mapping[StateId, PersonId]:
+        """Whose a lesson is where the question that names its pupil was left: by the state that is its crew."""
+        return {card.doer.crew.state: card.left for card in self.cards.values()
+                if card.left and isinstance(card.doer, ByCrew) and isinstance(card.doer.crew, StateTarget)}
 
     @cached_property
     def taken_by(self) -> Mapping[CardId, tuple[Condition, ...]]:
