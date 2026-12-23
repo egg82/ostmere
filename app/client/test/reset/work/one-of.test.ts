@@ -1,13 +1,13 @@
 // One of a thing is worded as one, on every line that puts a number before a thing's name, by the number as it is shown.
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import { givenNode } from "../../src/reset/questions/given";
-import { takes } from "../../src/reset/questions/says";
-import type { ScreenContext } from "../../src/reset/shell/screen";
-import { wordIn } from "../../src/reset/shell/words";
-import { amount, needed, priceText, wastedText, type Card } from "../../src/reset/work/facts";
-import type { FakeEl } from "../fake-dom";
-import { changed, page, payload, wait, type Page } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import { givenNode } from "../../../src/reset/questions/given";
+import { takes } from "../../../src/reset/questions/says";
+import type { ScreenContext } from "../../../src/reset/shell/screen";
+import { wordIn } from "../../../src/reset/shell/words";
+import { amount, needed, priceText, wastedText } from "../../../src/reset/work/facts";
+import type { FakeEl } from "../../fake-dom";
+import { changed, page, payload, wait, type Page } from "../page";
 
 const Q = 3_600_000;
 const thing = (units: number): Wire["Amount"] => ({ store: "s01", name: "pegs", one: "peg", units });
@@ -29,14 +29,15 @@ assert.deepEqual(await moved(thing(Q), thing(3 * Q), thing(1.5 * Q), thing(-0.5 
 
 // a card's price, a stage's, a guard's cost
 assert.deepEqual([amount(thing(Q)), amount(thing(1.5 * Q)), priceText([thing(Q), thing(3 * Q)])], ["1 peg", "2 pegs", "1 peg, 3 pegs"]);
-assert.equal(priceText(needed({ price: [price(Q)] } as unknown as Card)), "1 peg");
+assert.equal(priceText(needed({ ...payload<Wire["Shown"]>("scene_taps").view.cards[0]!, price: [price(Q)] })), "1 peg");
 
 // a question's cost, and what the answer just given took
-const answer = { button: "Yes", cost: [price(Q), price(3 * Q)], cost_work: 0, work_name: null } as unknown as Wire["Answer"];
+const asked = payload<Wire["Shown"]>("questions").view.questions[0]!.answers[0]!;
+const answer: Wire["Answer"] = { ...asked, cost: [price(Q), price(3 * Q)], cost_work: 0, work_name: null };
 assert.deepEqual(takes(answer), ["1 peg", "3 pegs"]);
 const words = payload<Wire["Shown"]>("scene_taps").view;
-const ctx = { word: (w: Parameters<typeof wordIn>[1], fills?: Record<string, string>) => wordIn(words, w, fills), asking: { gone: false, given: answer } } as unknown as ScreenContext;
-assert.deepEqual((givenNode(ctx)[0] as unknown as FakeEl).querySelectorAll("p").map((n) => n.textContent).slice(1), ["Out of the stores: 1 peg", "Out of the stores: 3 pegs"]);
+const ctx = { word: (w: Parameters<typeof wordIn>[1], fills?: Record<string, string>) => wordIn(words, w, fills), asking: { gone: false, given: answer } } as ScreenContext;
+assert.deepEqual(Array.from(givenNode(ctx)[0]!.querySelectorAll("p"), (n) => n.textContent).slice(1), ["Out of the stores: 1 peg", "Out of the stores: 3 pegs"]);
 
 // a full store's waste, by the rate as it is shown
 assert.equal(wastedText(ctx, { card: "c01", store: "s01", name: "pegs", one: "peg", wasted: Q / 3600 }), wordIn(words, "wasted", { n: "1", item: "peg" }));
