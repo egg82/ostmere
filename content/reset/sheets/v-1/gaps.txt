@@ -27,7 +27,7 @@ name | what they bring | what home goes without | can't go when (a grey line eac
 player | comes back from anything; leads | their own day | not in town
 john | finds the way back in grey light; the bread in his pocket | a hauler | not in town, laid up, frostbitten on the road (two days)
 sybil | knows the signs | the cold store, an hour a day of Ralph's or Mary's | dead (her name isn't on the card), not in town, frostbitten on the road
-giles | a guard | a guard on the carts | dead; hollowed deep; on the gate, with that reason (debt 9); at the watch; hurt for good (second_hurt); laid up; frostbitten
+giles | a guard | a guard on the carts | dead; hollowed deep; on the gate, with that reason (debt 9); at the watch; hurt; laid up; frostbitten
 hugh | reads stone | the face at the seam | hollowed deep; hurt for good; laid up; nobody has met him
 lewis | mends fittings where they stand | a hand at the forge | hollowed at all; hurt for good; laid up
 vincent | keeps the glass from cracking | his bench | hollowed at all; hurt for good; laid up

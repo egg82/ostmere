@@ -1,1 +1,2 @@
 {"crew": "keepers", "when": "keepers_way=work", "lead": null, "members": [], "size": "keepers_out", "hold": [], "source": "the size is keepers_out"}
+{"crew": "scribes", "when": "watch_by=denis", "lead": "kate", "members": ["kate", "prudence", "piers"], "size": 3, "hold": ["kate"], "source": "r_watch_denis: he keeps the watch"}

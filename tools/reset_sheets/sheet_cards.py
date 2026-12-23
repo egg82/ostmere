@@ -28,6 +28,7 @@ def problems(card: Record, wrong: Wrong, cards: set[str], crews: set[str]) -> It
         if "stage" in paid and not 1 <= paid["stage"] <= (card["stages"] or 0):
             yield f"pays at stage {paid['stage']}, which it hasn't got"
     party: Record = Record() if isinstance(card["who"], str) else card["who"]
+    yield from (f"goes on from no card: {c}" for c in party.get("party_of", []) if c not in cards)
     fill: str | None = party.get("fill")
     if fill is not None and fill not in crews:
         yield f"fills its places from no crew: {fill}"

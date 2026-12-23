@@ -1,6 +1,7 @@
 """What one visit's page says: which lines play now, with their blanks filled."""
 from __future__ import annotations
 
+from collections.abc import Collection
 from itertools import combinations
 
 from sheet_book import Book
@@ -51,6 +52,10 @@ class Page:
         """How many can go on a job now: one number, or the first of a list whose `when` holds."""
         slots: int | list[Record] = party["slots"]
         return next(s["slots"] for s in slots if holds(s["when"], self.run)) if isinstance(slots, list) else slots
+
+    def enough(self, party: Record, who: Collection[str]) -> bool:
+        """As many as `least`, or one person who may go `alone`."""
+        return len(who) >= party.get("least", 1) or len(who) == 1 and next(iter(who)) in party.get("alone", [])
 
     def values(self, setting: Record) -> list[str | int]:
         """What a card's setting can be now: one list, or the first of those whose `when` holds."""
@@ -151,7 +156,7 @@ class Page:
             return [tuple(self.run.sent.get(card["id"], []))]
         party: Record = card["who"]
         able = self.able(party)
-        return [who for n in range(party.get("least", 1), self.places(party) + 1) for who in combinations(able, n)]
+        return [who for n in range(self.places(party) + 1) for who in combinations(able, n) if self.enough(party, who)]
 
     def chances(self, card: Record, who: tuple[str, ...]) -> str:
         """The odds if these people go. An outcome can hang on who went, so they are worked out with the party sent."""

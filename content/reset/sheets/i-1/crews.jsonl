@@ -1,1 +1,2 @@
-{"crew": "hearth", "when": "always", "lead": "lucy", "members": ["lucy", "martin"], "size": 2, "hold": [], "source": "people.jsonl; r_hearth_crew"}
+{"crew": "hearth", "when": "martin_sleeps=fire & martin_is=town & !done:clay_hearth", "lead": "lucy", "members": ["lucy", "martin"], "size": 2, "hold": [], "source": "people.jsonl; r_hearth_crew"}
+{"crew": "hearth", "when": "always", "lead": "lucy", "members": ["lucy"], "size": 1, "hold": [], "source": "people.jsonl; card_stay_room: Martin helps only from the fire"}

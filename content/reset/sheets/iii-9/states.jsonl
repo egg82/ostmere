@@ -13,7 +13,7 @@
 {"id": "cart_way", "kind": "choice", "values": ["widen", "cut"], "about": "What is being done with the great cart now. Unset: it stands in the yard, or was never built.", "read_later": ["v-1"]}
 {"id": "gate_wide", "kind": "flag", "about": "The gate is wide enough for the great cart. It stays wide whatever becomes of the cart.", "rule": [{"when": "done:gate_wider", "value": true}], "read_later": ["iv-1", "v-1", "the-close"]}
 {"id": "great_cart", "kind": "flag", "about": "The great cart is whole and goes out through the gate.", "rule": [{"when": "done:gate_wider & cart_way=widen", "value": true}], "read_later": ["iv-1", "v-1"]}
-{"id": "shoes_due", "kind": "count", "start": 0, "about": "How many sections of piles stood when the Clear came, and so want new shoes.", "read_later": []}
+{"id": "shoes_due", "kind": "count", "start": 0, "about": "How many sections of piles want new shoes: laid_piles less fallen_n, counted when the Clear comes and again each time the bill's shoes line falls due.", "read_later": []}
 {"id": "pair_out", "kind": "flag", "about": "Isabella and Hugh weren't living in town on the morning the Clear came.", "read_later": []}
 {"id": "o_far_table", "kind": "choice", "values": ["broken", "reserve", "grown", "left"], "about": "The first answer about the far table's end. left: it grows, and Constance says so on the wedding morning.", "read_later": ["the-close"]}
 {"id": "table_way", "kind": "choice", "values": ["broken", "reserve", "grown"], "about": "How the far table stands now. broken: its food is in the pot. reserve: its food is the town's reserve and Constance keeps it. grown: it keeps its own door and store.", "read_later": ["iv-1", "iv-4", "v-1", "v-3", "the-close"]}

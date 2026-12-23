@@ -579,7 +579,8 @@
     "burn_1",
     "burn_2",
     "burn_3",
-    "roll_pages"
+    "roll_pages",
+    "near_street"
    ]
   },
   {
@@ -837,7 +838,8 @@
     "burn_1",
     "burn_2",
     "burn_3",
-    "roll_pages"
+    "roll_pages",
+    "near_street"
    ]
   }
  ]

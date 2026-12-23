@@ -143,7 +143,7 @@
 {"id": "card_push_2.15.v8", "in": "card:push_2", "seq": 15, "who": "telling", "when": "watch_by=giles", "text": "Giles can't go. He's keeping the watch across the flats.", "from": "new"}
 {"id": "card_push_2.15.v7", "in": "card:push_2", "seq": 15, "who": "telling", "when": "giles_is=hollowed & taken_way=deep", "text": "Giles can't go. The city took too much of him.", "from": "new"}
 {"id": "card_push_2.15.v6", "in": "card:push_2", "seq": 15, "who": "telling", "when": "giles_at=gate & (giles_is=town | giles_is=hollowed)", "text": "Giles can't go. He's on the gate.", "from": "new"}
-{"id": "card_push_2.15.v5", "in": "card:push_2", "seq": 15, "who": "telling", "when": "second_hurt=giles | giles_is=hurt", "text": "Giles can't go. He's hurt.", "from": "new"}
+{"id": "card_push_2.15.v5", "in": "card:push_2", "seq": 15, "who": "telling", "when": "second_off=giles | giles_is=hurt", "text": "Giles can't go. He's hurt.", "from": "new"}
 {"id": "card_push_2.15.v4", "in": "card:push_2", "seq": 15, "who": "telling", "when": "frost_down=giles", "text": "Giles can't go. He's laid up with frostbite.", "from": "new"}
 {"id": "card_push_2.15.v3", "in": "card:push_2", "seq": 15, "who": "telling", "when": "laid_up=giles", "text": "Giles can't go. He's laid up.", "from": "new"}
 {"id": "card_push_2.15.v2", "in": "card:push_2", "seq": 15, "who": "telling", "when": "giles_is=town | giles_is=hollowed", "text": "Giles will go. He's a guard, and the carts have one fewer while he's out. {n} nights.", "from": "new", "fills": {"n": {"from": "nights past the last cairn that this walker's coat is good for: night_pelts, night_oil or night_stones, the pelts handed out first", "example": "three"}}}
@@ -152,7 +152,7 @@
 {"id": "card_push_2.16.v7", "in": "card:push_2", "seq": 16, "who": "telling", "when": "!pair_at | hugh_is=dead", "silent": true, "from": "new", "text": ""}
 {"id": "card_push_2.16.v6", "in": "card:push_2", "seq": 16, "who": "telling", "when": "frost_3_down=hugh", "text": "Hugh can't go. He's still off his feet from the last walk.", "from": "new"}
 {"id": "card_push_2.16.v5", "in": "card:push_2", "seq": 16, "who": "telling", "when": "hugh_is=hollowed & taken_way=deep", "text": "Hugh can't go. The city took too much of him.", "from": "new"}
-{"id": "card_push_2.16.v4", "in": "card:push_2", "seq": 16, "who": "telling", "when": "second_hurt=hugh | hugh_is=hurt", "text": "Hugh can't go. He's hurt.", "from": "new"}
+{"id": "card_push_2.16.v4", "in": "card:push_2", "seq": 16, "who": "telling", "when": "second_off=hugh | hugh_is=hurt", "text": "Hugh can't go. He's hurt.", "from": "new"}
 {"id": "card_push_2.16.v3", "in": "card:push_2", "seq": 16, "who": "telling", "when": "laid_up=hugh", "text": "Hugh can't go. He's laid up.", "from": "new"}
 {"id": "card_push_2.16.v2", "in": "card:push_2", "seq": 16, "who": "telling", "when": "hugh_is=town | hugh_is=hollowed", "text": "Hugh will go. He knows stone. Nobody works the face at the seam while he's out. {n} nights.", "from": "new", "fills": {"n": {"from": "nights past the last cairn that this walker's coat is good for: night_pelts, night_oil or night_stones, the pelts handed out first", "example": "three"}}}
 {"id": "card_push_2.16", "in": "card:push_2", "seq": 16, "who": "telling", "when": "always", "text": "Hugh can't go. He isn't in town.", "from": "new"}
@@ -160,7 +160,7 @@
 {"id": "card_push_2.17.v7", "in": "card:push_2", "seq": 17, "who": "telling", "when": "lewis_is=dead", "silent": true, "from": "new", "text": ""}
 {"id": "card_push_2.17.v6", "in": "card:push_2", "seq": 17, "who": "telling", "when": "frost_3_down=lewis", "text": "Lewis can't go. He's still off his feet from the last walk.", "from": "new"}
 {"id": "card_push_2.17.v5", "in": "card:push_2", "seq": 17, "who": "telling", "when": "lewis_is=hollowed", "text": "Lewis can't go. He hasn't been himself since the city.", "from": "new"}
-{"id": "card_push_2.17.v4", "in": "card:push_2", "seq": 17, "who": "telling", "when": "second_hurt=lewis | lewis_is=hurt", "text": "Lewis can't go. He's hurt.", "from": "new"}
+{"id": "card_push_2.17.v4", "in": "card:push_2", "seq": 17, "who": "telling", "when": "second_off=lewis | lewis_is=hurt", "text": "Lewis can't go. He's hurt.", "from": "new"}
 {"id": "card_push_2.17.v3", "in": "card:push_2", "seq": 17, "who": "telling", "when": "laid_up=lewis", "text": "Lewis can't go. He's laid up.", "from": "new"}
 {"id": "card_push_2.17.v2", "in": "card:push_2", "seq": 17, "who": "telling", "when": "lewis_is=town", "text": "Lewis will go. He can mend a lamp fitting where it stands. The forge has one person fewer. {n} nights.", "from": "new", "fills": {"n": {"from": "nights past the last cairn that this walker's coat is good for: night_pelts, night_oil or night_stones, the pelts handed out first", "example": "three"}}}
 {"id": "card_push_2.17", "in": "card:push_2", "seq": 17, "who": "telling", "when": "always", "text": "Lewis can't go. He isn't in town.", "from": "new"}
@@ -168,7 +168,7 @@
 {"id": "card_push_2.18.v7", "in": "card:push_2", "seq": 18, "who": "telling", "when": "vincent_is=dead", "silent": true, "from": "new", "text": ""}
 {"id": "card_push_2.18.v6", "in": "card:push_2", "seq": 18, "who": "telling", "when": "frost_3_down=vincent", "text": "Vincent can't go. He's still off his feet from the last walk.", "from": "new"}
 {"id": "card_push_2.18.v5", "in": "card:push_2", "seq": 18, "who": "telling", "when": "vincent_is=hollowed", "text": "Vincent can't go. He hasn't been himself since the city.", "from": "new"}
-{"id": "card_push_2.18.v4", "in": "card:push_2", "seq": 18, "who": "telling", "when": "second_hurt=vincent | vincent_is=hurt", "text": "Vincent can't go. He's hurt.", "from": "new"}
+{"id": "card_push_2.18.v4", "in": "card:push_2", "seq": 18, "who": "telling", "when": "second_off=vincent | vincent_is=hurt", "text": "Vincent can't go. He's hurt.", "from": "new"}
 {"id": "card_push_2.18.v3", "in": "card:push_2", "seq": 18, "who": "telling", "when": "laid_up=vincent", "text": "Vincent can't go. He's laid up.", "from": "new"}
 {"id": "card_push_2.18.v2", "in": "card:push_2", "seq": 18, "who": "telling", "when": "vincent_is=town", "text": "Vincent will go. He can keep a lamp glass from cracking. Nobody's at his bench while he's out. {n} nights.", "from": "new", "fills": {"n": {"from": "nights past the last cairn that this walker's coat is good for: night_pelts, night_oil or night_stones, the pelts handed out first", "example": "three"}}}
 {"id": "card_push_2.18", "in": "card:push_2", "seq": 18, "who": "telling", "when": "always", "text": "Vincent can't go. He isn't in town.", "from": "new"}

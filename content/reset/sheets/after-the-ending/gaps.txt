@@ -108,7 +108,7 @@ GAPS
    Ruled (design session 55): yes.
 10. Dunes: breath by breath the camp's road, the watch's, the post's, the lamp-house's, then round again. A walled road is passed over, and the lamp-house's too while the cold road is lit. The order is proposed.
    Ruled (design session 55): yes.
-11. Cauk: single lamps can be bedded from the first morning (bed_lamp), and the far road is a card from the seventh breath, as the rulings' table has it. A player with cauk to spare waits for that. Proposed: leave it.
+11. Closed: one card, bed_lamp, beds all twelve lamps from the first morning. From the seventh breath it speaks of the far road, as the rulings' table has it. A player with cauk to spare needn't wait.
    Ruled (design session 55): yes: leave it.
 12. Twelve lamps to the last cairn and three more to the hollow is read out of "twelve or fifteen".
    Ruled (design session 55): yes.

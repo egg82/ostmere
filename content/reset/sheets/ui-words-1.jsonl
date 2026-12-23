@@ -52,7 +52,7 @@
 {"id": "lens", "kind": "item", "text": "lens", "plural": "lenses", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_road_1_text", "comes_by": "job"}
 {"id": "crates", "kind": "item", "text": "crate of lenses", "plural": "crates of lenses", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-4/card_lens_walk_text", "comes_by": "job"}
 {"id": "loads", "kind": "item", "text": "load", "plural": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/card_deep_haul_text", "comes_by": "claim"}
-{"id": "silver", "kind": "item", "text": "silver", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
+{"id": "silver", "kind": "item", "text": "silver", "unit": "pieces", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
 {"id": "ward_stones", "kind": "item", "text": "ward-stone", "plural": "ward-stones", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/card_deep_haul_text", "comes_by": "job"}
 {"id": "lead", "kind": "item", "text": "lead", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_road_1_text"}
 {"id": "oilcloth", "kind": "item", "text": "oilcloth", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}

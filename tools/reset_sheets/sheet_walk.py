@@ -29,7 +29,7 @@ USUAL, FEWEST = 100, 100
 """An act with a sheet that says its `visits` is walked by fewer players, for as many visits as RUNS players of the USUAL number would make,
 but never by fewer than FEWEST."""
 CACHE = Path.home() / ".cache/reset-sheets"
-CACHE_DAYS = 7
+CACHE_DAYS = 2
 JOBS = max(1, min(8, (os.cpu_count() or 2) // 2))
 """Processes a check walks with: half the machine at most, since several checks often run at once."""
 
@@ -114,7 +114,10 @@ def _send(table: Table, rng: random.Random, lazy: float) -> None:
             able, least = table.able(party), party.get("least", 1)
             if "waits" in party and rng.random() < lazy:
                 continue
-            if len(able) >= least:
+            alone = [p for p in able if p in party.get("alone", [])]
+            if alone and rng.random() < 0.25:
+                table.send(card["id"], alone[:1])
+            elif len(able) >= least:
                 table.send(card["id"], rng.sample(able, rng.randint(least, min(table.places(party), len(able)))))
 
 

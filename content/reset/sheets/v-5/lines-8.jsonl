@@ -199,9 +199,10 @@
 {"id": "who_stands.7.none", "in": "who_stands", "seq": 70, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "who_stands.8.clerk", "in": "who_stands", "seq": 80, "who": "bedesman", "when": "say_clerk", "text": "You let Lawrence write down the clerks in the water office. I've been over there and said every name he got to, all {n} of them, desk by desk. I'd like the light to go by that street.", "from": "new", "fills": {"n": {"from": "the names Lawrence wrote down", "example": "thirty-one"}}}
 {"id": "who_stands.8.none", "in": "who_stands", "seq": 80, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
-{"id": "who_stands.9.oil.hand", "in": "who_stands", "seq": 88, "who": "telling", "when": "say_oil & jars>=1", "text": "Anne goes along the lamp pegs and puts her thumb on some of them.", "from": "new"}
+{"id": "who_stands.9.oil.hand", "in": "who_stands", "seq": 88, "who": "telling", "when": "say_oil & jars>=1 & !old_oil_gone", "text": "Anne goes along the lamp pegs and puts her thumb on some of them.", "from": "new"}
 {"id": "who_stands.9.oil.hand.n", "in": "who_stands", "seq": 88, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
-{"id": "who_stands.9.oil", "in": "who_stands", "seq": 90, "who": "anne", "when": "say_oil & jars>=1", "text": "These are the ones with the old city's oil in. They smell of it. They'll stay up by themselves.", "from": "path"}
+{"id": "who_stands.9.oil", "in": "who_stands", "seq": 90, "who": "anne", "when": "say_oil & jars>=1 & !old_oil_gone", "text": "These are the ones with the old city's oil in. They smell of it. They'll stay up by themselves.", "from": "path"}
+{"id": "who_stands.9.gone", "in": "who_stands", "seq": 90, "who": "anne", "when": "say_oil & jars>=1 & old_oil_gone", "text": "We've burned all the oil that came home from the chandler's, so it's our own oil all the way up.", "from": "new"}
 {"id": "who_stands.9.cold", "in": "who_stands", "seq": 90, "who": "anne", "when": "say_oil & !row_way=break & !row_way=unpick", "text": "We never went back for the chandler's jars, so it's our own oil all the way up.", "from": "path"}
 {"id": "who_stands.9.none", "in": "who_stands", "seq": 90, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "who_stands.10", "in": "who_stands", "seq": 100, "who": "telling", "when": "always", "text": "Anne leaves the chalk on the ledge of the board, and people go back to their supper.", "from": "new"}
