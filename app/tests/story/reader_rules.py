@@ -5,7 +5,7 @@ from copy import deepcopy
 from functools import partial
 
 from sheet_memo import names
-from sheet_model import Record, Run, Sheet, Value
+from sheet_model import Record, Run, Sheet
 from sheet_play import Table
 
 STORY_ORDER, HUSHED, OUT, LAST_DAY = "EN15", "EN12", "EN19", "EN63"
