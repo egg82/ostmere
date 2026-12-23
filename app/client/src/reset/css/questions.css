@@ -76,10 +76,10 @@
 .waiting-list { display: grid; gap: .6rem; padding-bottom: 1rem; }
 .all-waiting { justify-self: start; }
 .all-waiting > b { margin-left: .3rem; }
-.given { margin-bottom: .6rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem .9rem; border-left: 3px solid var(--rule); }
-.given > div { flex: 1 1 10rem; }
+.given { position: relative; min-height: 44px; margin-bottom: .6rem; padding: .6rem .9rem; box-sizing: border-box; border-left: 3px solid var(--rule); }
+.given > div { display: flow-root; }
+.given > div::before { content: ""; float: right; width: calc(52px - .9rem); height: calc(44px - .6rem); }
 .given p { margin: 0; color: var(--ink-hi); }
-.given .quiet-button { flex: none; }
 .changeable { padding: .75rem 1rem; border-top: 1px solid var(--rule); }
 .changeable > p { margin: .4rem 0; }
 .changes { margin: .5rem 0; padding: 0; list-style: none; }

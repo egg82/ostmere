@@ -39,11 +39,8 @@ export class Notes {
   private node(ctx: ScreenContext, view: View, n: Note, next: () => HTMLElement[] = () => []): HTMLElement {
     const node = el("div", "note");
     const words = el("p", "note-words");
-    const off = el("button", "note-off", "\u2715");
     node.dataset["note"] = n.line;
-    off.type = "button";
-    off.setAttribute("aria-label", ctx.word("dismiss"));
-    off.addEventListener("click", () => {
+    const off = cross(ctx, () => {
       this.gone.add(n.line);
       ctx.actions.look({ note_ids: [n.line] }).catch(() => undefined);   // one that doesn't arrive is up again the next time
       leaveTo(node);
@@ -53,6 +50,15 @@ export class Notes {
     node.append(words, off);
     return node;
   }
+}
+
+/** The small Dismiss at the top right corner of what it takes away. */
+export function cross(ctx: ScreenContext, off: () => void): HTMLButtonElement {
+  const button = el("button", "cross", "\u2715");
+  button.type = "button";
+  button.setAttribute("aria-label", ctx.word("dismiss"));
+  button.addEventListener("click", off);
+  return button;
 }
 
 /** Puts `nodes` in `host`, unless the same notes are there: what is in focus stays so. */
