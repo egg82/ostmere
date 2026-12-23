@@ -42,3 +42,8 @@ def test_one_with_no_state_who_follows_is_where_the_one_they_follow_is() -> None
                  person("dan", follows("cat"))], SPOTS, pages=PAGES)
     assert where(made) == {"ann": (100, 100), "bob": (114, 100)}
     assert where(made, page="post") == {"cat": (50, 50), "dan": (64, 50)}
+
+
+def test_one_idle_has_no_place_at_a_full_spot() -> None:
+    made = town([person(n, side("work", idle="wall")) for n in ("ann", "bob", "cat")], SPOTS)
+    assert where(made) == {"ann": (300, 300), "bob": (330, 300)}
