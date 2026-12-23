@@ -120,6 +120,8 @@ class Why(Enum):
     NOT_OFFERED = "not_offered"
     BAD_SHAPE = "bad_shape"
     """A mix over the whole, a nesting circle, an order that isn't a reordering. The page can't make one."""
+    NOT_BUILT = "not_built"
+    """The part of the game that would do it isn't there yet. It goes before the release."""
 
 
 @dataclass(frozen=True)
