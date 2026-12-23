@@ -1,6 +1,7 @@
 // What a screen is, and what it is given.
 import type { Wire } from "../../api/reset";
 import type { Asking } from "../questions/asking";
+import type { Notes } from "../talk/notes";
 import type { Actions } from "./actions";
 import type { Art } from "./art";
 import type { Opened } from "./fresh";
@@ -9,7 +10,7 @@ import type { WordId } from "./words";
 export type View = Wire["View"];
 
 /** What a link on the page leads to. */
-export interface Where { readonly page: "card" | "place"; readonly id: string }
+export interface Where { readonly page: "card" | "place" | "store"; readonly id: string }
 
 export interface Screen {
   readonly node: HTMLElement;
@@ -32,11 +33,13 @@ export interface ScreenContext {
   readonly fresh: Opened;
   /** The place the player was last at, which the map's tab shows. */
   readonly visited: { place: string | null };
+  /** The notes to show beside a thing: ctx.notes.beside(ctx, view, "card", id). */
+  readonly notes: Notes;
   /** One of the page's own words, from the view on screen. */
   word(id: WordId, blanks?: Record<string, string>): string;
   /** The player has finished with what the screen was holding: show what the newest view calls for. */
   done(): void;
-  /** Closes what is over the town and goes to a card or a place. */
+  /** Closes what is over the town and goes to a card, a place or a store, once no scene is in front of it. */
   goTo(to: Where): void;
   /** The story's clock now, in seconds since the save began. */
   now(): number;

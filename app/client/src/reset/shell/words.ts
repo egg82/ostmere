@@ -12,7 +12,7 @@ export const WORDS = [
   "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
   "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
   "work_empty", "start", "stop", "hours", "many/hours",
-  "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open", "rate_none", "not_counted",
+  "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open", "rate_none", "not_counted", "catching_up",
   "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many",
   "heading/who_can_go", "send", "send_one", "go", "least_most", "need_more_people", "party_full", "nobody_going", "if_nobody",
   "waits_sent", "odds", "odds_unknown", "odds_none", "odds_sure", "party_cold", "result", "hurt", "many/meals",
@@ -20,12 +20,13 @@ export const WORDS = [
   "makes_none", "your_day", "day_of", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills", "empties", "steady",
   "store_empty", "full", "retired", "retired_mix", "heading/stores", "heading/people", "more", "less",
   "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
-  "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no",
+  "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no", "sound_on", "sound_off",
+  "heading/finished", "heading/still_waiting", "heading/lost",
 ] as const;
 export type WordId = (typeof WORDS)[number];
 
 /** The word, with each {blank} filled. One that is missing, or a blank with nothing for it, is a fault and says so. */
-export function wordIn(view: Wire["View"], id: WordId, blanks: Record<string, string> = {}): string {
+export function wordIn(view: Pick<Wire["View"], "own_words">, id: WordId, blanks: Record<string, string> = {}): string {
   const found = view.own_words.find((w) => w.word === id);
   if (!found) throw new Error(`the view has no word ${id}`);
   return found.text.replace(/\{(\w+)\}/g, (_, name: string) => {

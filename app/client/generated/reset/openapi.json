@@ -677,6 +677,14 @@
           },
           "until_at": {
             "$ref": "#/components/schemas/At"
+          },
+          "own_words": {
+            "description": "What the page says meanwhile: there may be no view yet to have them from.",
+            "items": {
+              "$ref": "#/components/schemas/Word"
+            },
+            "title": "Own Words",
+            "type": "array"
           }
         },
         "required": [
@@ -684,7 +692,8 @@
           "town",
           "picture",
           "reached_at",
-          "until_at"
+          "until_at",
+          "own_words"
         ],
         "title": "CatchingUp",
         "type": "object"
@@ -1174,6 +1183,105 @@
         ],
         "title": "Hands",
         "type": "object"
+      },
+      "HomeLine": {
+        "additionalProperties": false,
+        "description": "A line of the coming-home scene.",
+        "properties": {
+          "line": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "text": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "voice": {
+            "$ref": "#/components/schemas/Voice"
+          },
+          "person": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The speaker, for `person` alone."
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the speaker is called as this is said. It can change within a scene."
+          },
+          "face": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "struck": {
+            "description": "Drawn struck through, and a screen reader is told so.",
+            "title": "Struck",
+            "type": "boolean"
+          },
+          "tap": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TapOn"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: any tap goes on. \"Show the rest\" stops here otherwise."
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "title": "Links",
+            "type": "array"
+          },
+          "home_part": {
+            "$ref": "#/components/schemas/HomePart",
+            "description": "Which part of it the line is, for the heading over the part."
+          }
+        },
+        "required": [
+          "line",
+          "text",
+          "voice",
+          "person",
+          "name",
+          "face",
+          "struck",
+          "tap",
+          "links",
+          "home_part"
+        ],
+        "title": "HomeLine",
+        "type": "object"
+      },
+      "HomePart": {
+        "description": "The parts of the coming-home scene (SC54), in the order they are shown.",
+        "enum": [
+          "opener",
+          "finished",
+          "waiting",
+          "lost"
+        ],
+        "title": "HomePart",
+        "type": "string"
       },
       "Hurt": {
         "additionalProperties": false,
@@ -3602,9 +3710,9 @@
             "$ref": "#/components/schemas/Season"
           },
           "home": {
-            "description": "The coming-home scene, played before `scene`. Empty: there is none.",
+            "description": "The coming-home scene, played before `scene`, the lines of each part together and the parts in the order of `home_part`. Empty:\nthere is none.",
             "items": {
-              "$ref": "#/components/schemas/Line"
+              "$ref": "#/components/schemas/HomeLine"
             },
             "title": "Home",
             "type": "array"

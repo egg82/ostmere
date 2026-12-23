@@ -4,6 +4,7 @@ import { el } from "../../ui/dom";
 import { Layer } from "../../ui/back";
 import type { ScreenContext, View } from "../shell/screen";
 import { GoalLine } from "./goal";
+import { putNotes } from "../talk/notes";
 import { turned } from "./rates";
 import { seasonCard } from "./season";
 import { storesCard } from "./stores";
@@ -14,6 +15,8 @@ export interface Folded {
   draw(view: View): Node[] | null;
   /** The player has the panel open. */
   opened?(view: View): void;
+  /** Brings this one on screen. The panel is open. */
+  bring?(id: string): void;
 }
 
 const FOLDED: readonly { id: string; make(ctx: ScreenContext): Folded }[] = [{ id: "season", make: seasonCard }, { id: "stores", make: storesCard }];
@@ -23,10 +26,12 @@ export class Head {
   readonly node = el("div", "page-head");
   private readonly goal: GoalLine;
   private readonly tiles = el("div", "head-tiles");
+  /** The notes about a store stand under the tiles while the stores are folded away, and in their rows when they aren't. */
+  private readonly notes = el("div", "head-notes");
   private readonly cards;
   private readonly layer = new Layer(() => { this.unfold(null); });
   private open: string | null = null;
-  private shown: { view: View; whole: boolean } | null = null;
+  private shown: { view: View; whole: boolean; home: boolean } | null = null;
   private asked: View | null = null;
 
   constructor(private readonly ctx: ScreenContext) {
@@ -40,7 +45,7 @@ export class Head {
       return { id, card, tile };
     });
     this.tiles.append(...this.cards.map((c) => c.tile));
-    this.node.append(this.goal.node, this.tiles, ...this.cards.map((c) => c.card.panel));
+    this.node.append(this.goal.node, this.tiles, ...this.cards.map((c) => c.card.panel), this.notes);
     if (typeof ResizeObserver !== "undefined") {
       const watch = new ResizeObserver(() => { this.measure(); });
       watch.observe(this.goal.node);
@@ -50,12 +55,27 @@ export class Head {
     window.setTimeout(this.tick, TICK_MS);
   }
 
-  draw(view: View, whole: boolean): void {
-    this.shown = { view, whole };
+  /** `whole` but for a scene, which has the goal alone. `home`: nothing is open over the town. */
+  draw(view: View, whole: boolean, home: boolean): void {
+    this.shown = { view, whole, home };
     this.goal.draw(view, whole);
     this.tiles.hidden = !whole;
     if (!whole) this.unfold(null);
     this.drawCards(view);
+    this.drawNotes();
+  }
+
+  /** Opens the stores at this one. */
+  toStore(id: string): void {
+    this.unfold("stores");
+    this.cards.find((c) => c.id === "stores")?.card.bring?.(id);
+  }
+
+  private drawNotes(): void {
+    const { shown, ctx } = this;
+    const here = shown?.home && this.open !== "stores";
+    putNotes(this.notes, here ? ctx.notes.ofStores(ctx, shown.view) : []);
+    this.notes.hidden = !here;
   }
 
   private drawCards(view: View): void {
@@ -77,6 +97,7 @@ export class Head {
     this.layer.set(id !== null);
     const card = this.cards.find((c) => c.id === id)?.card;
     if (card?.opened && this.shown) { card.opened(this.shown.view); this.drawCards(this.shown.view); }
+    this.drawNotes();
   }
 
   /** The amounts move with the clock. Once a store has filled or run out, what the game says of it now is asked for. */

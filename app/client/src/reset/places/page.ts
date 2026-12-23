@@ -73,7 +73,7 @@ class PlacePage implements Screen {
     this.drawDays(view);
     this.drawPeople(view, at);
     const held = view.stores.filter((s) => (s.at_place?.id ?? TOWN) === id);
-    this.storeGroup.draw("", false, held);
+    this.storeGroup.draw("", false, held, view);
     this.part(this.stores, held.length > 0);
     this.counts.replaceChildren(...(at?.counts ?? []).map((t) => el("li", "", t)));
     this.counts.hidden = this.counts.childElementCount === 0;
