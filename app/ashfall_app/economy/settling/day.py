@@ -29,9 +29,13 @@ def a_day(town: Town, asked: Asked, settle: Callable[[Asked], Table], store: Sto
     if store in held:
         held = {**held, store: replace(held[store], full=False, eases=False, over=False)}
     draws, comes = NONE, brought(town).get(store, NONE)
-    for dusk in (town.economy.time + 1, town.economy.time):
-        then = replace(town, economy=replace(town.economy, dusk=dusk))
-        table = settle((uses(then, workers), workers, held, room))
+    now = town.economy.time
+    for dark in (False, True):
+        if dark is (now >= town.economy.dusk):
+            running = asked[0]
+        else:
+            running = uses(replace(town, economy=replace(town.economy, dusk=now if dark else now + 1)), workers)
+        table = settle((running, workers, held, room))
         draws += HALF * table.draws(store)
         comes += HALF * sum((line.gets for line in table.lines if line.store == store and line.want > 0), NONE)
     return Day(draws, comes)
