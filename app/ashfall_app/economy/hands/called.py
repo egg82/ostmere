@@ -2,10 +2,16 @@
 from dataclasses import replace
 
 from ...design.ids import PLAYER
-from ..cards import Wait, state_of, waits
+from ..cards import Wait, started, state_of, waits
 from ..state import Day, Economy, TapRule
 from ..stores import Town
 from .mixes import runs
+
+
+def begins(town: Town) -> Economy:
+    """Every stage that can start does, and once none can, a rule taps."""
+    economy = started(town)
+    return economy if economy != town.economy else called(town)
 
 
 def called(town: Town) -> Economy:

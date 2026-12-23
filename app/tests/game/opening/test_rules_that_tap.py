@@ -9,7 +9,7 @@ from ashfall_app.design.effects import PersonTarget
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.economy.state import Day, MixRule, Otherwise, Rule, StoreLevel, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
-from tests.economy.hands.test_hands import CUT, DIG, job, mix, on, town
+from tests.economy.hands.test_hands import CUT, DIG, POT, job, mix, on, town
 from tests.economy.small import HOUR, OPEN, Played, small, there, through
 from tests.economy.towns import units
 
@@ -56,6 +56,14 @@ def test_a_job_that_passes_is_tapped_and_the_hands_stay_with_the_mix() -> None:
     loop = through(ruled(MixRule(Otherwise(), mix("dig").id), tap("rack")), 4 * HOUR)
     assert there(loop.economy, "stone") == 4 and loop.economy.cards[CardId("rack")].stage == 1
     assert loop.economy.cards[CardId("rack")].work is not None and loop.economy.days[PLAYER].tap is None
+
+
+def test_a_store_that_falls_sets_a_rule_off_at_the_instant_it_is_at_the_level() -> None:
+    rule = TapRule(StoreLevel(StoreId("roots"), False, units(4), units(6)), CardId("rack"))
+    loop = town(small(cards=(POT, RACK)), mix("pot", pot=10_000), days={PLAYER: Day(mix("pot").id, (rule,))}, roots=8)
+    through(loop, 3 * HOUR)
+    work = loop.economy.cards[CardId("rack")].ends
+    assert work == 5 * HOUR, "two an hour from 8 are 4 at the second hour, and the rack takes three"
 
 
 def test_over_its_level_a_rule_taps_nothing() -> None:

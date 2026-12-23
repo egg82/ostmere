@@ -4,6 +4,7 @@ import math
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
+from functools import partial
 
 from ..design.cards import Card, Sets
 from ..design.catalogue import Catalogue
@@ -16,19 +17,20 @@ from .again import left, returned, taken_over
 from .cardlife.away import let_go
 from .cardlife.hurts import hurt_now
 from .cardlife.parties import lasts_now, leaves_now
-from .cards import finish, held_up, paces, started, state_of, stops_short, withdrawn
+from .cards import finish, held_up, paces, state_of, stops_short, withdrawn
 from .fires import fired
 from .live import LiveFacts
 from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, last_work, turns
 from .night import LIT, darkened, went_dark
-from .hands.called import called
+from .hands.called import begins
 from .hands.claims import left_of, on_owed, pace, worked
 from .hands.mixes import latched, marks, order_now
 from .hands.people import hands_now, room_now
 from .plan import plan_of
 from .settling.balance import table
+from .settling.day import Asked, Day, a_day
 from .settling.spans import moved, reaches
-from .shares import NONE, Held, Table, Use, Worker
+from .shares import NONE, Table, Worker
 from .state import CardState, Economy, Finished, Trip
 from .bill.prices import at_once
 from .limits.floors import backings_now
@@ -38,7 +40,6 @@ from .limits.pools import POOLED, pool_left
 from .skills.learning import lifted, practised, turns_at
 from .stores import (Backing, Town, amount_in, cap, is_out, lesser_heat_now, open_backings, put, uses, wanting)
 
-type Asked = tuple[tuple[Use, ...], tuple[Worker, ...], Mapping[StoreId, Held], Mapping[CardId, Fraction]]
 KEPT = 12
 ROUNDS = 8
 """A count can change a rate and the rate a count. Past this many turns at one instant the last answer stands."""
@@ -74,6 +75,8 @@ class Instant:
     workers: tuple[Worker, ...]
     owed: Mapping[int, Fraction]
     """Hands on each of Economy.claims that is being worked off."""
+    day: Callable[[StoreId], Day]
+    """What a store does over a whole day at this instant."""
 
 
 class Loop:
@@ -114,7 +117,7 @@ class Loop:
             return self._last[1]
         at = self._at()
         for _ in range(ROUNDS):
-            told = self.live.count(counts(Seen(at.town, at.table, at.full, at.workers)))
+            told = self.live.count(counts(Seen(at.town, at.table, at.full, at.workers, at.day)))
             noted = _noted(at)
             if not told and noted == self.economy:
                 self._last = self.live.stands, at
@@ -137,7 +140,9 @@ class Loop:
         held = how_held(town, wants, caps)
         full = frozenset(s for s, how in held.items() if how.full and not how.wanted_by)
         filled = frozenset(s for u in running for s, _ in u.makes)
-        return Instant(town, self._table((running, workers, held, room_now(town, workers))), caps, wants, full, filled, workers, on_owed(workers))
+        asked = running, workers, held, room_now(town, workers)
+        day = partial(a_day, town, asked, self._table)
+        return Instant(town, self._table(asked), caps, wants, full, filled, workers, on_owed(workers), day)
 
     def _table(self, asked: Asked) -> Table:
         for known, found in self.settled:
@@ -171,15 +176,12 @@ class Loop:
             self.economy, self.sets = withdrawn(at.town)
             if self.sets:
                 return None
-            if (begun := started(at.town)) != self.economy:
+            if (begun := begins(at.town)) != self.economy:
                 self._left(begun)
                 self.afresh = () if watched is None else left(self.economy, begun)
                 self.economy = begun
                 if self.afresh:
                     return None
-                continue
-            if (asked := called(at.town)) != self.economy:
-                self.economy = asked
                 continue
             done = next_finish(at)
             if self.economy.time == to and not (done and done[0] == to):
@@ -210,7 +212,7 @@ def events(at: Instant) -> list[int]:
     """Every instant at which a rate or a count could change."""
     economy = at.town.economy
     out: list[int | None] = [economy.dusk]
-    marked = [*turns(Seen(at.town, at.table, at.full, at.workers)), *marks(economy)]
+    marked = [*turns(Seen(at.town, at.table, at.full, at.workers, at.day)), *marks(economy)]
     for store, rate in at.table.rates.items():
         there = amount_in(economy, store)
         lines = [at.caps[store] + (there > at.caps[store]), *([at.caps[store] - _an_hour(at, store)] if store in economy.parted else []),

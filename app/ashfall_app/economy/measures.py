@@ -15,6 +15,7 @@ from ..engine.core.units import QUANTITY_SCALE
 from .hands.bar import is_full
 from .limits import levels
 from .plan import FOOD, Plan
+from .settling.day import Day
 from .shares import NONE, Table, Worker
 from .stores import DRY_WOOD, EMPTY, MEALS, POT_STANDS, Town, amount_in, is_out, tonight
 
@@ -43,6 +44,7 @@ class Seen:
     table: Table
     full: frozenset[StoreId]
     workers: tuple[Worker, ...]
+    day: Callable[[StoreId], Day]
 
     @cached_property
     def kinds(self) -> Mapping[str, int]:
@@ -132,6 +134,11 @@ def _lasts_long(seen: Seen) -> bool:
     return bool(seen.table.draws(MEALS)) and amount_in(seen.town.economy, MEALS) >= _long(seen)
 
 
+def _holds(seen: Seen) -> bool:
+    day = seen.day(MEALS)
+    return day.draws <= day.comes
+
+
 def _two_days(seen: Seen) -> int:
     """The same by day as by night."""
     nights = tonight(seen.town, DRY_WOOD)
@@ -206,7 +213,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "dust_full": _from("dust", 120 * QUANTITY_SCALE + 1),
     "wood_lean": Row(_lean, lambda seen: ((DRY_WOOD, _two_days(seen)),)),
     "stores_long": Row(_lasts_long, lambda seen: ((MEALS, _long(seen)),)),
-    "stores_hold": Row(lambda seen: seen.table.falls(MEALS) <= 0),
+    "stores_hold": Row(_holds),
     "stores_full": Row(lambda seen: seen.full.issuperset(FOOD)),
     "chitin_full": Row(lambda seen: _full_for_a_week(seen, CHITIN)), "other_full": Row(_other_full),
     "store_week": Row(lambda seen: any(_full_for_a_week(seen, s) for s in FOOD)),
