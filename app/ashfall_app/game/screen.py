@@ -182,7 +182,8 @@ class BillRow:
 
 @dataclass(frozen=True)
 class BillView:
-    due_at: int
+    due_at: int | None
+    """The next dawn that takes any of it. None: only a turn of the season does."""
     rows: tuple[BillRow, ...]
     """In the player's order."""
 
@@ -243,7 +244,7 @@ class View:
     orders: Orders
     """What SetOrder and SplitStore change, holding only what is on screen."""
     bill: BillView | None
-    """None before the first bill and after the last."""
+    """None before the season's bill begins, after the last, and while nothing is on it."""
     raids: tuple[RaidView, ...]
     needs: tuple[NeedView, ...]
     words: Mapping[str, str]

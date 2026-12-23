@@ -25,7 +25,7 @@ class Measures(Enum):
     SKILL = "skill"
     NEED = "need"
     RUNNING = "running"
-    """1 while the card has hands on it or somebody out, else 0."""
+    """1 while the card has hands on it, somebody out or a stage that passes by itself, else 0."""
 
 
 @dataclass(frozen=True)
@@ -129,6 +129,8 @@ class Beat:
     hush: Condition = ALWAYS
     """That no later stretch's `hushes` state holds (EN12). Apart from `when`, since a result still waits for a scene that is
     only hushed (EN22)."""
+    bill_from: Condition | None = None
+    """What the bill of the season that this scene turns waits for. None: it is taken at the turn."""
 
 
 class Slot(Enum):

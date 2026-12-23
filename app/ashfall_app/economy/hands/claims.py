@@ -102,8 +102,13 @@ def owe(town: Town, effect: Effect) -> Economy:
     """The last to be owed is the last to be worked off."""
     target = effect.reaches[0]
     who = target.person if isinstance(target, PersonTarget) else target.crew if isinstance(target, CrewTarget) else None
-    whole, economy = int(hours(effect) * number_of(town, effect.each) * HOUR), town.economy
+    whole, economy = owed_for(town, effect), town.economy
     return replace(economy, claims=(*economy.claims, Claim(effect.id, who, Segment(economy.time, 0, 0), whole))) if whole > 0 else economy
+
+
+def owed_for(town: Town, effect: Effect) -> int:
+    """Hand-seconds."""
+    return int(hours(effect) * number_of(town, effect.each) * HOUR)
 
 
 def on_owed(workers: tuple[Worker, ...]) -> Mapping[int, Fraction]:

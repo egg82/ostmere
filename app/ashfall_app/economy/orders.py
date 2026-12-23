@@ -2,7 +2,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
 
-from ..design.ids import ConsumerId, CrewId, PersonId
+from ..design.ids import BillId, ConsumerId, CrewId, PersonId
 from ..engine.core.ids import MixId, StoreId
 from .hands.mixes import delete_mix
 from .state import Day, Economy, Mix, MixRule
@@ -45,7 +45,13 @@ class StoreSplit:
     """Basis points. With none the store goes in equal parts again."""
 
 
-type Order = MixSaved | MixDeleted | MixRun | RulesSet | Placed | StoreSplit
+@dataclass(frozen=True)
+class BillOrdered:
+    lines: tuple[BillId, ...]
+    """Every line there is, whatever its season."""
+
+
+type Order = MixSaved | MixDeleted | MixRun | RulesSet | Placed | StoreSplit | BillOrdered
 
 
 def ordered(economy: Economy, order: Order) -> Economy:
@@ -64,6 +70,8 @@ def ordered(economy: Economy, order: Order) -> Economy:
             return replace(economy, days={**economy.days, who: replace(day, rules=rules, on=on)})
         case Placed(person, crew):
             return replace(economy, placed={**economy.placed, person: crew})
+        case BillOrdered(lines):
+            return replace(economy, orders=replace(economy.orders, bill=lines))
         case StoreSplit(store, parts):
             splits = {s: p for s, p in economy.orders.splits.items() if s != store}
             return replace(economy, orders=replace(economy.orders, splits={**splits, store: parts} if parts else splits))

@@ -18,7 +18,6 @@ from ashfall_app.game.api import advance, visit
 from ashfall_app.game.calendar import Calendar, paid_on
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
-from ashfall_app.story.state import Since
 from tests.economy.small import DAY
 from tests.game.joined import FIRST, book, job, start
 from tests.story import small as story
@@ -62,7 +61,7 @@ def falls_due(visited: tuple[int, ...], days: int = 24) -> dict[int, Dawn]:
     found = dict[int, Dawn]()
     for day in range(1, days):
         seen = tuple(d for d in (0, *visited) if d < day)
-        if what := paid_on(Calendar(FIRST, dawns=day, days=day, visited_days=seen), Since(0, 1)):
+        if what := paid_on(Calendar(FIRST, dawns=day, days=day, visited_days=seen), 0):
             found[day + 1] = what
     return found
 

@@ -11,8 +11,9 @@ from ashfall_app.design.evaluate import first as chosen
 from ashfall_app.design.sides import words
 from ashfall_app.design.cards import Sets, SetTo
 from ashfall_app.design.conditions import Condition, Fact, Facts
+from ashfall_app.design.effects import StoreTarget
 from ashfall_app.design.evaluate import reads
-from ashfall_app.design.ids import StateId
+from ashfall_app.design.ids import EffectId, StateId
 from ashfall_app.design.records import Line, Slot
 from ashfall_app.economy.state import CardShare
 from ashfall_app.engine.core.ids import CardId, LineKey, OfferId
@@ -43,6 +44,8 @@ class May:
     people: frozenset[str]
     texts: frozenset[str]
     lines: frozenset[str]
+    bill: frozenset[str]
+    """Lines of the season's bill that have joined it and not left."""
 
 
 def may(save: Save, catalogue: Catalogue) -> May:
@@ -58,6 +61,8 @@ def may(save: Save, catalogue: Catalogue) -> May:
         questions |= {q.id for q in catalogue.questions.values() if q.changes and facts.holds(q.until)
                       and (q.id in save.story.answered or save.story.states.get(StateId(q.id)) is not None)}
     stores = {*save.economy.stores, *(s for c in cards for case in catalogue.cards[CardId(c)].inputs for s in case.value)}
+    bill = [b for b in catalogue.bill if facts.holds(b.joins) and not (b.leaves and facts.holds(b.leaves))]
+    stores |= {t.store for b in bill for i in b.price if (e := catalogue.effects.get(EffectId(i))) for t in e.reaches if isinstance(t, StoreTarget)}
     moved = {s for x in save.story.unshown for s in x.moved}
     asks = {p for q in questions for p in catalogue.questions[OfferId(q)].who}
     lines = {line.id: line for each in catalogue.lines.values() for line in each}
@@ -66,7 +71,7 @@ def may(save: Save, catalogue: Catalogue) -> May:
     hurt = {h.person for e in save.page.last.ended for h in e.hurts}
     town = {str(p) for p, cases in catalogue.people.items() if next((c.value for c in cases if facts.holds(c.when)), False)}
     return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | asks | speakers | out | hurt | town),
-               frozenset(_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held)), frozenset(s.line for s in told))
+               frozenset(_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held)), frozenset(s.line for s in told), frozenset(b.id for b in bill))
 
 
 def _told(save: Save, held: bool) -> list[Said]:
@@ -172,7 +177,7 @@ def leaks(got: View, save: Save, catalogue: Catalogue) -> list[str]:
     for where, value in _strings(got):
         if where.rsplit(".", 1)[-1] in TEXTS and (said := " ".join(value.split())) not in texts and not filled.fullmatch(said):
             out.append(f"text at {where}")
-        if where.endswith(".line") and value not in ok.lines | set(got.words):
+        if where.endswith(".line") and value not in (ok.bill if where == "view.bill.rows.line" else ok.lines | set(got.words)):
             out.append(f"line {where} {value}")
     return out
 

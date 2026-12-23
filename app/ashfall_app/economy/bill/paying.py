@@ -1,14 +1,14 @@
 """The bill taken at its times (EN64). A line is paid whole or not at all, one that can't be paid is passed over for the next, and
 nobody owes. What a line sets goes back to `game`, for the story to put."""
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 
 from ...design.cards import BillLine, Due, Sets
-from ...design.conditions import Atom, Condition, Fact, Op, Value
+from ...design.conditions import Fact, Value
 from ...design.effects import Effect
-from ...design.ids import BillId, StateId
+from ...design.ids import BeatId, BillId, StateId
 from ...design.sets import applied
-from ...engine.core.ids import CardId, StoreId
+from ...engine.core.ids import StoreId
 from ..again import comes_due
 from ..cards import state_of
 from ..changes import shift
@@ -17,16 +17,13 @@ from ..limits.floors import spare
 from ..stages import finished
 from ..state import Economy
 from ..stores import Town, wanting
+from . import first_day
 from .lines import unpaid
-from .prices import ENDED, cards_of, in_order, joined, price, question_of
+from .prices import ENDED, Price, cards_of, in_order, joined, price, question_of
 
-ASKED, WAITS, FIRST = "bill:asked:", "bill:waits:", "bill:first_still"
-"""Tallies: a line whose card has started afresh and is looked at as its season ends; one passed over while its question was on
-screen; and 1 from the first Still's bill to the end of that Still, then 0."""
-LIFTED: Condition = Atom(Fact.SEEN, "lift_night", Op.TRUE)
-STILL: Condition = Atom(Fact.STATE, "season", Op.IS, "still")
-BEFORE_THE_BILL: Mapping[CardId, StoreId] = {CardId("wall_stakes"): StoreId("wolf_hair")}
-"""What an open build takes of a store before any line does. The sheets say it in words alone (format.md)."""
+ASKED, WAITS = "bill:asked:", "bill:waits:"
+"""Tallies: a line whose card has started afresh and is looked at as its season ends; and one passed over while its question was on
+screen."""
 
 
 @dataclass(frozen=True)
@@ -36,9 +33,16 @@ class Billed:
     """In the order the bill ran."""
 
 
+@dataclass(frozen=True)
+class Paid:
+    """The player pays a line that stands unpaid. There is enough for all of it."""
+
+    line: BillLine
+
+
 def take(town: Town, due: Due) -> Billed:
     """Every line that pays at this time, one after another. Each reads the last one's sets."""
-    if _first_still(town):
+    if first_day.held(town.economy):
         return Billed(town.economy)
     sets: tuple[Sets, ...] = ()
     for line in in_order(town):
@@ -58,7 +62,7 @@ def take(town: Town, due: Due) -> Billed:
 def pay(town: Town, line: BillLine) -> Billed:
     """One line now, if there is enough for all of it."""
     cost = price(town, line)
-    if any(n > spare(town, store) - _spoken_for(town, store) for store, n in cost.stores.items()):
+    if lacking(town, line, cost):
         return Billed(replace(town.economy, unpaid=town.economy.unpaid | {line.id}), (line.unpaid_sets,) if line.unpaid_sets else ())
     for store, n in cost.stores.items():
         town = replace(town, economy=shift(town, store, -n))
@@ -67,25 +71,29 @@ def pay(town: Town, line: BillLine) -> Billed:
     return Billed(replace(town.economy, unpaid=town.economy.unpaid - {line.id}), (line.sets,) if line.sets else ())
 
 
-def season_turned(town: Town, afresh: Callable[[Town], Economy]) -> Billed:
+def lacking(town: Town, line: BillLine, cost: Price) -> dict[StoreId, int]:
+    """What there isn't enough of, and by how much. What an open build still wants comes before a line that is `after` it."""
+    short: dict[StoreId, int] = {}
+    for store, n in cost.stores.items():
+        spoken_for = sum(wants for (card, of), wants in wanting(town).items() if of == store and card in line.after)
+        if (by := n - max(0, spare(town, store) - spoken_for)) > 0:
+            short[store] = by
+    return short
+
+
+def season_turned(town: Town, by: BeatId | None, afresh: Callable[[Town], Economy]) -> Billed:
     """What the old season's cards were left at, then the new season's cards by `afresh`, then the turn's bill."""
     left, sets = _left_undone(town)
-    tallies = left.tallies
-    if FIRST in tallies or town.facts.holds(LIFTED):
-        tallies = {**tallies, FIRST: 0}
-    town = _supposing(replace(town, economy=replace(left, tallies=tallies)), sets)
-    got = take(replace(town, economy=afresh(town)), Due.TURN)
+    town = _supposing(replace(town, economy=first_day.turned(left, town.plan.catalogue, by)), sets)
+    town = replace(town, economy=afresh(town))
+    got = take(replace(town, economy=first_day.begun(town) or town.economy), Due.TURN)
     return Billed(got.economy, (*sets, *got.sets))
 
 
 def looked_in(town: Town) -> Billed:
-    """As a visit begins, before its scenes. The first Still's bill is taken once, on the first visit after `lift_night`."""
-    if FIRST in town.economy.tallies or not town.facts.holds(LIFTED):
-        return Billed(town.economy)
-    still = town.facts.holds(STILL)
-    town = replace(town, economy=_noted(town.economy, FIRST, 0))
-    got = take(town, Due.TURN) if still else Billed(town.economy)
-    return Billed(_noted(got.economy, FIRST, int(still)), got.sets)
+    """As a visit begins, before its scenes: a bill that has waited since the turn is taken if this is its day 1."""
+    economy = first_day.begun(town)
+    return Billed(town.economy) if economy is None else take(replace(town, economy=economy), Due.TURN)
 
 
 def settle(town: Town) -> Billed:
@@ -115,11 +123,6 @@ def answered(town: Town, effect: Effect) -> Economy:
         if question and any(e.id == effect.id for a in (*question.answers, *question.changes) for c in a.cost for e in c.value):
             economy = _without(replace(economy, unpaid=economy.unpaid - {line.id}), WAITS + line.id)
     return economy
-
-
-def _first_still(town: Town) -> bool:
-    """Before its one bill, and from there to its end."""
-    return town.economy.tallies.get(FIRST) == 1 or FIRST not in town.economy.tallies and town.facts.holds(STILL)
 
 
 def _with(town: Town, line: BillLine, got: Billed) -> tuple[Town, tuple[Sets, ...]]:
@@ -159,11 +162,6 @@ def _left_undone(town: Town) -> tuple[Economy, tuple[Sets, ...]]:
 def _done(town: Town, line: BillLine) -> bool:
     cards = town.plan.catalogue.cards
     return all(finished(state_of(town.economy, card), cards[card]) for card in cards_of(town, line))
-
-
-def _spoken_for(town: Town, store: StoreId) -> int:
-    first = {(card, s) for card, s in BEFORE_THE_BILL.items() if s == store}
-    return sum(n for want, n in wanting(town).items() if want in first)
 
 
 def _over(town: Town, line: BillLine) -> bool:

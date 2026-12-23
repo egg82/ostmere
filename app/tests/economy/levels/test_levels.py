@@ -86,6 +86,7 @@ def thermostat(stops: tuple[int, ...]) -> tuple[Economy, list[int]]:
         while loop.economy.time < stop:
             assert loop.run(stop, frozenset({StateId("it")})) is None
             turns += [loop.economy.time] if loop.turned else []
+            assert len(turns) < 40, "it turns on and off each second"
     return loop.economy, turns
 
 
@@ -118,6 +119,14 @@ def test_a_card_runs_while_somebody_is_out_on_it() -> None:
     assert loop.run(HOUR, frozenset({StateId("it")})) is None and loop.afresh, "the story looks as a party leaves"
     assert loop.economy.time == 0 and counted(loop, "it") is True
     assert loop.run(13 * HOUR) is not None and loop.economy.time == 12 * HOUR and counted(loop, "it") is False
+
+
+def test_a_card_runs_while_its_stage_passes_by_itself() -> None:
+    made = leveled(small(cards=(job(passes=True, work=2),)), {"it": replace(RUNS, of="job")})
+    loop = begun(holding(), made)
+    assert turned(loop) == 0 and counted(loop, "it") is True
+    done = begun(loop.economy, made)
+    assert done.run(3 * HOUR) is not None and done.economy.time == 2 * HOUR and counted(done, "it") is False
 
 
 def test_nothing_measures_a_need_yet() -> None:
