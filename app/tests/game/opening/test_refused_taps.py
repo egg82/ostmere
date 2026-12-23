@@ -71,7 +71,7 @@ def test_one_that_waits_for_something_else_is_refused_with_the_wait() -> None:
     catalogue = replace(catalogue, cards={**catalogue.cards, RACK: card})
     save = there(catalogue, ore=200)
     got = act(save, catalogue, HOUR, Send(RACK, ()), save.actions)
-    assert got == Refusal(Why.GREYED, waits=(Wait.NEEDS,)) and shown(save, catalogue) == (None, got)
+    assert got == Refusal(Why.GREYED, waits=(Wait.NEEDS,), card=RACK) and shown(save, catalogue) == (None, got)
 
 
 def sent(save: Save, catalogue: Catalogue) -> Block | None:

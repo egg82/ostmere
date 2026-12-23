@@ -31,7 +31,8 @@ def block(n: Names, r: Refusal | None) -> work.Block | None:
     if r.line is not None:
         reason = n.words[r.line] or None
     else:
-        reason = None if r.why is Why.SHORT else n.maybe(Named.KEEPS, r.why.value)
+        need = n.maybe(Named.NEED, r.card) if r.card else None
+        reason = None if r.why is Why.SHORT else need or n.maybe(Named.KEEPS, r.why.value)
     return work.Block(reason=reason, short=n.amounts(r.short), waits_for=list(r.waits))
 
 

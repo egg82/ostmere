@@ -141,3 +141,5 @@ class Named(Enum):
     """An effect or card on a rate, or a claim on a day."""
     KEEPS = "keeps"
     """A job or state that keeps somebody, as the reason in words."""
+    NEED = "need"
+    """A card, as what it waits for in words."""
