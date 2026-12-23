@@ -9,7 +9,7 @@
 {"stretch": "i-1", "from": "dig_roots's makes, roots", "source": "makes:dig_roots.roots"}
 {"stretch": "i-1", "from": "dry wood in store, over what the fires burn in a night", "source": "down(store:dry_wood / game:fire_burn_night)"}
 {"stretch": "i-1", "from": "drying_wall's by_itself, after the live rates on it", "source": "by_itself:drying_wall"}
-{"stretch": "i-1", "from": "half of field_track's hours, walking and work", "source": "work:field_track"}
+{"stretch": "i-1", "from": "half of field_track's hours, walking and work", "source": "out:field_track / 2"}
 {"stretch": "i-1", "from": "meals one person eats in a day: 0.25 an hour", "source": "24 * 0.25"}
 {"stretch": "i-1", "from": "rate r_bank_hers_wood", "source": "rate:i-1/r_bank_hers_wood"}
 {"stretch": "i-1", "from": "rate r_bank_his_meals, in words", "source": "rate:i-1/r_bank_his_meals - 1", "as": "fraction"}
