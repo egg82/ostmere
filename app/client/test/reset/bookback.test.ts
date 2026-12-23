@@ -1,7 +1,7 @@
 // Back from what a page of the Book leads to (SC2): the same page or list, where it was.
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
-import type { FakeEl } from "../fake-dom";
+import { fakeDocument, type FakeEl } from "../fake-dom";
 import { page, payload, wait, type Page } from "./page";
 
 const seen = (n: FakeEl | null): boolean => n === null || (!n.hidden && seen(n.parent));
@@ -60,3 +60,26 @@ assert.equal(scrolled.at(-1), 140);
 await retreat();
 assert.equal(title(p), null);
 assert.equal(scrolled.at(-1), 300);
+
+// by keyboard: what a press or a Back takes away leaves the keyboard on what it came from
+const press = async (sel: string): Promise<void> => { one(p, sel).focus(); await open(p, sel); };
+const on = (): FakeEl => fakeDocument.activeElement!;
+await press('.book-part[data-part="people"]');
+assert.equal(on(), one(p, '.book-part[data-part="people"]'), "the parts are made again");
+await press('.book-row[data-page="f_p00"]');
+assert.equal(on().textContent, title(p));
+await press(".book-bar .quiet-button");
+assert.equal(on(), one(p, '.book-row[data-page="f_p00"]'));
+await press('.book-row[data-page="f_p00"]');
+const link = one(p, ".book-line .way");
+await press(".book-line .way");
+assert.ok(on().classList.contains("screen-title"), "a page come to starts at its title");
+await retreat();
+assert.equal(on(), link);
+await retreat();
+assert.equal(on(), one(p, '.book-row[data-page="f_p00"]'));
+await press('.book-part[data-part="waiting"]');
+await press('.waiting-list [data-question="q2"]');
+await retreat();
+assert.equal(on(), one(p, '.waiting-list [data-question="q2"]'));
+assert.ok(all(p, ".book-part .heard-only").length > 0, "a part's count is said to be of what is new");

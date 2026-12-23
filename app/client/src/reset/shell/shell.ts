@@ -9,6 +9,7 @@ import { AsItWas } from "./asitwas";
 import type { Art } from "./art";
 import { Opened } from "./fresh";
 import { storyNow } from "./clock";
+import { held as keyboard, toTitle } from "./focus";
 import type { Held, Sent } from "./held";
 import type { Screen, ScreenContext, ScreenRow, View, Where } from "./screen";
 import { screens } from "./screens";
@@ -33,6 +34,9 @@ export class Shell {
   /** The same by row, for a screen that is made again. */
   private readonly places = new Map<string, number>();
   private shownAt = 0;
+  /** Where the keyboard was on each screen that isn't in the page, by the row's key, or by the screen for one over a row. */
+  private readonly hands = new Map<string | Screen, (now: HTMLElement) => boolean>();
+  private mountedAt: string | Screen = "";
   /** Up while the server works through the time away. The screen that was up is hidden under it, and what is unsaved on it stays. */
   private asItWas: AsItWas | null = null;
   /** Where the player asked to go, while a scene is still in front of it. */
@@ -86,7 +90,7 @@ export class Shell {
     const { tab, day } = this.ctx.visited;
     const over = visits.all, questions = asking.ids, listed = asking.listed;
     if (!up || (tab === "work" && day === null && over.length === 0 && questions.length === 0 && !listed)) return;
-    const at = window.scrollY;
+    const at = window.scrollY, hand = keyboard(this.root);
     // The home screen's own, under what is over it.
     const home = up.row.id !== "home" ? this.places.get("home") ?? 0 : this.mounted === up.screen ? at : this.scrolls.get(up.screen) ?? 0;
     this.ctx.trail.push(() => {
@@ -99,6 +103,7 @@ export class Shell {
       this.ctx.visited.day = day;
       this.ctx.done();
       window.scrollTo(0, at);
+      if (hand && !hand(this.root) && this.mounted) toTitle(this.mounted.node);   // the goal's button is made again
     });
   }
 
@@ -117,12 +122,16 @@ export class Shell {
     this.visits.keep((o) => o === "home" || (o === "waiting" && this.asking.listed) || this.asking.has(o));
     const up = this.stand(row, row.id === "question" ? `question/${over}` : row.id);
     const screen = this.visits.top(over) ?? up.screen;
-    const moved = this.mount(screen);
+    const key = screen === up.screen ? up.key : screen;
+    const moved = this.mount(screen, key);
     this.head.draw(view, !row.goalOnly, row.id === "home" && screen === up.screen, screen.node);
     screen.draw(view);
     this.head.drawNotes();
     noteScreen(screen.where?.() ?? up.key);
     if (moved) window.scrollTo(0, this.scrolls.get(screen) ?? 0);
+    if (moved && !this.root.contains(document.activeElement)) {
+      if (!this.hands.get(key)?.(screen.node) && moved === "from the keyboard") toTitle(screen.node);
+    }
     if (!this.visits.any) this.letGo();
     this.arrive();
   }
@@ -147,14 +156,17 @@ export class Shell {
   }
 
   /** Puts this one in the page. False: it was there. */
-  private mount(screen: Screen): boolean {
-    const was = this.mounted;
+  private mount(screen: Screen, key: string | Screen): false | "moved" | "from the keyboard" {
+    const was = this.mounted, wasAt = this.mountedAt;
+    this.mountedAt = key;
     if (was === screen) return false;
     this.mounted = screen;
-    if (!was) { this.root.replaceChildren(this.head.node, screen.node); return true; }
+    if (!was) { this.root.replaceChildren(this.head.node, screen.node); return "moved"; }
     this.scrolls.set(was, window.scrollY);
+    const at = keyboard(was.node);
+    if (at) this.hands.set(wasAt, at);
     was.node.replaceWith(screen.node);   // the head stays, and what is in focus or open in it
-    return true;
+    return at ? "from the keyboard" : "moved";
   }
 
   private letGo(): void {

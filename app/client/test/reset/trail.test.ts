@@ -1,7 +1,7 @@
 // A link that leads to a card on the work page, and Back from it (SC2): the page that was up, as far down as it was.
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
-import type { FakeEl } from "../fake-dom";
+import { fakeDocument, type FakeEl } from "../fake-dom";
 import { page, payload, wait, type Page } from "./page";
 
 type Shown = Wire["Shown"];
@@ -105,3 +105,15 @@ await go();
 await button(p);
 assert.equal(all(p, ".waiting-screen").length, 1);
 assert.equal(scroll(), 70);
+
+// by keyboard, the goal's button is made again: Back puts the keyboard at the page's title
+await phoneBack();
+one(p, '.tab[data-tab="town"]').click();
+const link = one(p, ".goal-line");
+link.focus();
+await go();
+link.remove();
+const bar = one(p, ".trail-bar > button");
+bar.focus();
+await button(p);
+assert.ok(fakeDocument.activeElement!.classList.contains("screen-title"), "the keyboard is nowhere");

@@ -74,11 +74,16 @@ class BookTab implements Tab {
   }
 
   private close(): void {
-    if (this.kept.page === null) return;
+    const closed = this.kept.page;
+    if (closed === null) return;
+    const inHand = document.activeElement === document.body || this.node.contains(document.activeElement);
     this.kept.page = null;
     this.layer.set(false);
     this.render();
     window.scrollTo(0, this.kept.listAt);
+    // The keyboard goes back to the page's row, or to the part where the list has none for it.
+    const to = (name: string): HTMLElement | null => this.node.querySelector<HTMLElement>(name);
+    if (inHand) (to(`.book-row[data-page="${closed}"]`) ?? to(".book-part[aria-pressed=\"true\"]"))?.focus({ preventScroll: true });
     this.ctx.recount();
   }
 

@@ -2,6 +2,7 @@
 // built once for each form of the Book, however long it is.
 import { el, setText, tapFeedback } from "../../ui/dom";
 import { waitingList } from "../questions/waiting";
+import { held } from "../shell/focus";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Chapter, Kept, Part } from "./kept";
 import { faceOf } from "./leaf";
@@ -30,13 +31,13 @@ function button(cls: string, on: () => void): HTMLButtonElement {
 }
 
 /** One part's button: its name, and how many of its pages are new. */
-function partButton(chapter: Chapter, unread: ReadonlySet<string>, up: boolean, moves: Moves): HTMLButtonElement {
+function partButton(ctx: ScreenContext, chapter: Chapter, unread: ReadonlySet<string>, up: boolean, moves: Moves): HTMLButtonElement {
   const node = button("book-part", () => moves.part(chapter.part));
   const n = chapter.pages.filter((p) => unread.has(p.page)).length;
   node.dataset["part"] = chapter.part;
   node.setAttribute("aria-pressed", String(up));
   node.append(el("span", "part-name", chapter.title));
-  if (n > 0) node.append(" ", el("span", "book-count", String(n)));
+  if (n > 0) node.append(" ", el("span", "book-count", String(n)), el("span", "heard-only", ` ${ctx.word("new_entry")}`));
   return node;
 }
 
@@ -89,8 +90,9 @@ export function front(ctx: ScreenContext, kept: Kept, moves: Moves): Front {
       const key = JSON.stringify([kept.book.revision, chapter.part, unread]);
       if (key !== listed) {
         listed = key;
-        const fresh = new Set(unread);
-        parts.replaceChildren(...kept.book.chapters.map((c) => partButton(c, fresh, c === chapter, moves)));
+        const fresh = new Set(unread), hand = held(parts);
+        parts.replaceChildren(...kept.book.chapters.map((c) => partButton(ctx, c, fresh, c === chapter, moves)));
+        hand?.(parts);
         counts.replaceChildren(...tally(ctx, unread, moves));
         body.replaceChildren(chapter.part === "waiting" ? waiting.node : pageList(ctx, view, chapter, fresh, moves));
       }
