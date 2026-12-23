@@ -9,8 +9,8 @@ from ..catalogue import Catalogue, CatalogueError, Sum
 from ..compile_effects import cards as cards_of
 from ..conditions import Cases
 from ..effect_sheets import by_kind, compile_effects, known
-from ..effects import CardTarget, Effect, Target
-from ..ids import EffectId, SumId
+from ..effects import CardTarget, Effect, SceneTarget, Target
+from ..ids import BeatId, EffectId, SumId
 from ..sum_index import Bad, Index
 from ..sum_language import parse as parse_sum
 from ..targets import Targets
@@ -38,8 +38,9 @@ def digest(files: Mapping[str, str]) -> str:
 
 
 def _bare(targets: tuple[Target, ...]) -> tuple[Target, ...]:
-    """The table names a card as `<stretch>/<card>`. No two share an id, so everything else has it bare."""
-    return tuple(replace(t, card=CardId(t.card.rpartition("/")[2])) if isinstance(t, CardTarget) else t for t in targets)
+    """The table names a card and a scene as `<stretch>/<id>`. No two share an id, so everything else has it bare."""
+    return tuple(replace(t, card=CardId(t.card.rpartition("/")[2])) if isinstance(t, CardTarget)
+                 else SceneTarget(BeatId(t.beat.rpartition("/")[2])) if isinstance(t, SceneTarget) else t for t in targets)
 
 
 def _effects(src: Source, files: Mapping[str, str]) -> dict[EffectId, Effect]:

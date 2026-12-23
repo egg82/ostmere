@@ -2,17 +2,21 @@
 from collections import Counter
 from typing import Any
 
-from ..conditions import ALWAYS, Case, Cases, Condition
+from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Fact, Op
 from ..ids import PersonId
 from ..records import Screen
 from .census import DROPPED
-from .source import Json, Source, is_list, is_record
+from .source import Json, Source, both, is_list, is_record
 
 KEYS = {"people": "person", "pages": "place", "pictures": "picture", "handover": "name", "sum-names": "name"}
 KINDS = ("scene", "people", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names")
 WHENS = ("when", "opens")
 NAMES = {"screen": ("same_as", "ends", "keeps"), "scene": ("takes_over",)}
 """Fields that name records of the same kind."""
+WHERE = {"isabella": "pair_at"}
+"""Whoever's place is kept by a state that isn't `<person>_is`."""
+TOWN = frozenset({"town", "hall", "cellar"})
+"""The pictures that show the town, for anybody no state places."""
 
 
 class Pages:
@@ -68,7 +72,20 @@ class Pages:
         return sorted(self.src.rows["people"], key=lambda row: -self.src.stretches[row[0]].order)
 
     def roster(self) -> dict[PersonId, Cases[bool]]:
+        """Whether each is in town: what a state that places them says, else whether the first record that holds has them
+        by day at a spot in one of the town's pictures."""
+        states = {r["id"] for _, r in self.src.rows["states"]}
+        drawn = {r["id"]: r["picture"] in TOWN for _, r in self.src.rows["spots"]}
         out: dict[PersonId, list[Case[bool]]] = {PersonId(r["person"]): [] for _, r in self.src.rows["people"]}
+        for person, cases in out.items():
+            state = WHERE.get(person, f"{person}_is")
+            if state in states:
+                cases.append(Case(Atom(Fact.STATE, state, Op.IS, "town"), True))
+        placed = {person for person, cases in out.items() if cases}
         for at, r in self.latest():
-            out[PersonId(r["person"])].append(Case(self.src.opened(at, self.src.when(r["when"])), r["day"] is not None))
+            if r["person"] in placed:
+                continue
+            when = self.src.opened(at, self.src.when(r["when"]))
+            spots = self.src.cases(r["day"]["spot"], "spot", lambda s: drawn[s]) if r["day"] else ()
+            out[PersonId(r["person"])] += [*(Case(both(when, c.when), c.value) for c in spots), Case(when, False)]
         return {person: tuple(cases) for person, cases in out.items()}

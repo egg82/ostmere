@@ -42,8 +42,8 @@ class Catalogue:
     cards: Mapping[CardId, Card]
     crews: tuple[Crew, ...]
     people: Mapping[PersonId, Cases[bool]]
-    """The roster, in the order of people.jsonl that empty places are filled in. True while that person's record has them
-    in town, the latest stretch's record looked at first; with none that holds they aren't."""
+    """The roster, in the order of people.jsonl that empty places are filled in. True while they are in town: by the state
+    that says where they are, or else by their record, the latest stretch's looked at first. With none that holds they aren't."""
     effects: Mapping[EffectId, Effect]
     bill: tuple[BillLine, ...]
     lines: Mapping[Slot | str, tuple[Line, ...]]
