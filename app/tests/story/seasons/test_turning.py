@@ -5,7 +5,7 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Condition, Fact, Join, Op
-from ashfall_app.design.ids import StateId
+from ashfall_app.design.ids import BeatId, StateId
 from ashfall_app.design.records import StateKind
 from ashfall_app.game.calendar import DAY
 from ashfall_app.game.save import Save, encode
@@ -86,6 +86,17 @@ def test_the_clock_says_when_the_count_ends_then_that_it_sits_then_when_the_seas
     back = look(sat, made).save
     turned = look(moved(back, made, 1), made).save
     assert turned.story.season == SeasonClock(Since(6, 4), None, Season.HELD, 1, 5)
+
+
+def test_of_two_counts_the_first_to_run_out_shows() -> None:
+    assert signed(book(Join(False, (after(5), after(3))))).story.season.ends_dawn == 3
+
+
+def test_a_season_that_turned_on_the_day_of_its_sign_shows_no_count() -> None:
+    made = book(Join(False, (after(3), ALWAYS)))
+    made = replace(made, beats={n: replace(b, lands=made.beats[BeatId("old")].lands) for n, b in made.beats.items()})
+    save = look(look(signed(made), made).save, made).save
+    assert save.story.season == SeasonClock(Since(0, 1), None, Season.HELD, 1, 0)
 
 
 def test_a_way_cut_anywhere_gives_the_same_save() -> None:
