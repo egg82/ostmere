@@ -262,7 +262,7 @@ From the build reviews, ruled by design session 46.
 44. A mark (frost_4) keeps somebody off their feet for V-1's seven days (frost_4_down) and no longer. The footings have nothing to do with it, and the player is never laid up by it.
 45. r_site_walk, r_site_cauk and the six r_site_hold rates count from the evening the lamp-house is lit, so never in this stretch. V-3 has what switches them on. r_ring_nights and r_gully_cauk count from when the way is known.
 46. tahr_short is the real game's, by tahr_hunt's leaves_out: the hunt is grey while fewer than two can go.
-47. Three coats at most here: the wool this stretch can bring. V-3 adds the two a season off a herd that is followed. wool_coats, r_wool_coat, r_oil_ursula and r_draw_cold: sizes proposed by the design session, worked out by nobody.
+47. Three coats at most here: the wool this stretch can bring. V-3 adds the two a season off a herd that is followed. wool_coats, r_wool_coat and r_oil_ursula: sizes proposed by the design session, worked out by nobody.
 
 From the story tester and the cold readers, ruled by design session 46.
 48. At the watch the goals for the lost setter and for the turn come first, in versions of their own.
