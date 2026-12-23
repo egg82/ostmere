@@ -583,6 +583,17 @@
           "name": {
             "$ref": "#/components/schemas/Words"
           },
+          "one": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The store's name for one of it, where its word has a plural."
+          },
           "units": {
             "$ref": "#/components/schemas/Units",
             "description": "Below 0 only for what a scene took out."
@@ -591,6 +602,7 @@
         "required": [
           "store",
           "name",
+          "one",
           "units"
         ],
         "title": "Amount",
@@ -3762,6 +3774,17 @@
           "name": {
             "$ref": "#/components/schemas/Words"
           },
+          "one": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The store's name for one of it, where its word has a plural."
+          },
           "need_units": {
             "$ref": "#/components/schemas/Units"
           },
@@ -3775,25 +3798,14 @@
               }
             ],
             "description": "None: nobody has counted."
-          },
-          "one": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Words"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The store's name for one of it, where its word has a plural."
           }
         },
         "required": [
           "store",
           "name",
+          "one",
           "need_units",
-          "have_units",
-          "one"
+          "have_units"
         ],
         "title": "Price",
         "type": "object"
@@ -5794,23 +5806,35 @@
         "additionalProperties": false,
         "description": "A card in the running mix whose store is full.",
         "properties": {
-          "card": {
-            "$ref": "#/components/schemas/Id"
-          },
           "store": {
             "$ref": "#/components/schemas/Id"
           },
           "name": {
             "$ref": "#/components/schemas/Words"
           },
+          "one": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The store's name for one of it, where its word has a plural."
+          },
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
           "wasted": {
             "$ref": "#/components/schemas/Rate"
           }
         },
         "required": [
-          "card",
           "store",
           "name",
+          "one",
+          "card",
           "wasted"
         ],
         "title": "Waste",

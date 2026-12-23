@@ -237,9 +237,9 @@
        {
         "store": "s00",
         "name": "buttons",
+        "one": "button",
         "need_units": 7200000,
-        "have_units": 144000000,
-        "one": null
+        "have_units": 144000000
        }
       ],
       "cost_work": 0,
@@ -286,9 +286,9 @@
        {
         "store": "s00",
         "name": "buttons",
+        "one": "button",
         "need_units": 7200000,
-        "have_units": 144000000,
-        "one": null
+        "have_units": 144000000
        }
       ],
       "cost_work": 0,
@@ -323,6 +323,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -333,9 +334,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -382,6 +383,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -392,9 +394,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -441,6 +443,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -451,9 +454,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,

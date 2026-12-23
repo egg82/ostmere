@@ -67,7 +67,7 @@ def day(n: Names, d: DayView) -> days.Day:
     return days.Day(
         owner=d.who, name=n(Named.CREW if d.crew else Named.PERSON, d.who), is_crew=d.crew, active=d.active, running=d.running,
         rules=[_rule(n, r) for r in d.rules], passed=list(d.passed),
-        full=[days.Waste(card=c, store=s, name=n(Named.STORE, s), wasted=rate) for c, s, rate in d.full],
+        full=[days.Waste(card=c, store=s, name=n(Named.STORE, s), one=n.maybe(Named.ONE_OF, s), wasted=rate) for c, s, rate in d.full],
     )
 
 

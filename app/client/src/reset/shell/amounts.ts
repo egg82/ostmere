@@ -21,6 +21,9 @@ export const itemsHeld = (units: number): string => whole(units, Math.floor);
 /** What something takes or what is missing, never said to be less than it is: a short store is never short of 0. */
 export const itemsNeeded = (units: number): string => whole(units, Math.ceil);
 
+/** A thing's name beside a number, by the number as it is shown. */
+export const nameFor = (a: { name: string; one: string | null }, shown: string): string => (shown === "1" ? a.one ?? a.name : a.name);
+
 /** A rule's level, as the player set it: it is typed and read back, parts and all. */
 export const itemsSet = (units: number): string => String(Math.ceil((units / UNITS_PER_ITEM) * 10) / 10);
 

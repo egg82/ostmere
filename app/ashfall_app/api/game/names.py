@@ -47,7 +47,7 @@ class Names:
         return [self.thing(kind, i) for i in ids]
 
     def amounts(self, pairs: Iterable[tuple[str, int]]) -> list[Amount]:
-        return [Amount(store=s, name=self(Named.STORE, s), units=u) for s, u in pairs]
+        return [Amount(store=s, name=self(Named.STORE, s), one=self.maybe(Named.ONE_OF, s), units=u) for s, u in pairs]
 
     @staticmethod
     def motion(s: Segment) -> Motion:

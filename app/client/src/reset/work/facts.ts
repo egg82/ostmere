@@ -1,19 +1,23 @@
 // What a card says of itself, from the view alone. Nothing here touches the page.
 import type { Wire } from "../../api/reset";
-import { itemsHeld, itemsNeeded } from "../shell/amounts";
+import { itemsHeld, itemsNeeded, itemsRate, nameFor } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 
 export type Card = Wire["Card"];
 type Full = Wire["Waste"];
+const HOUR = 3600;
 
 /** One of a closed card's facts, and the shape drawn before it. */
 export interface Fact { text: string; shape: "going" | "waiting" | "full" | "open" }
 
 /** "6 red paint", with the store's name as the server has it. */
-export const amount = (a: { name: string; units: number }): string => `${itemsNeeded(a.units)} ${a.name}`;
+export const amount = (a: Wire["Amount"]): string => {
+  const n = itemsNeeded(a.units);
+  return `${n} ${nameFor(a, n)}`;
+};
 
-export const needed = (card: Card): Wire["Amount"][] => card.price.map((p) => ({ store: p.store, name: p.name, units: p.need_units }));
+export const needed = (card: Card): Wire["Amount"][] => card.price.map((p) => ({ store: p.store, name: p.name, one: p.one, units: p.need_units }));
 
 /** How much is missing, all of it where nobody has counted. */
 export const shortBy = (p: Wire["Price"]): number => Math.max(0, p.need_units - (p.have_units ?? 0));
@@ -31,6 +35,12 @@ export function fullOf(view: View, card: string): Full[] {
     by.set(f.store, { ...f, wasted: f.wasted + (by.get(f.store)?.wasted ?? 0) });
   }
   return Array.from(by.values());
+}
+
+/** How fast a full store wastes it. */
+export function wastedText(ctx: ScreenContext, waste: Full): string {
+  const n = itemsRate(waste.wasted * HOUR);
+  return ctx.word("wasted", { n, item: nameFor(waste, n) });
 }
 
 /** Everybody whose running mix has the card, by itself or inside another mix. */
@@ -80,7 +90,7 @@ export const held = (view: View, card: Card): boolean =>
 function shortText(ctx: ScreenContext, view: View, p: Wire["Price"]): string {
   if (view.opened !== null) return ctx.word("wait/store", { store: p.name, n: itemsNeeded(p.need_units) }) + (p.have_units === null ? "" : ctx.word("wait/have", { have: itemsHeld(p.have_units) }));
   const n = itemsNeeded(shortBy(p));
-  return ctx.word("waiting_for", { n, what: n === "1" ? p.one ?? p.name : p.name });
+  return ctx.word("waiting_for", { n, what: nameFor(p, n) });
 }
 
 /** The one thing a closed card says beyond its name and place (SC23). A full store goes before the rest: it is waste (SC43). */

@@ -51,9 +51,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -447,6 +447,7 @@
       {
        "store": "s01",
        "name": "red paint",
+       "one": null,
        "units": 72000000
       }
      ],
@@ -474,6 +475,7 @@
      {
       "store": "s07",
       "name": "biscuits",
+      "one": "biscuit",
       "units": 50400000
      }
     ],
@@ -486,6 +488,7 @@
        {
         "store": "s06",
         "name": "candles",
+        "one": "candle",
         "units": 7200000
        }
       ]
@@ -498,6 +501,7 @@
        {
         "store": "s07",
         "name": "biscuits",
+        "one": "biscuit",
         "units": 18000000
        }
       ]

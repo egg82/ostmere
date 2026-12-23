@@ -185,7 +185,7 @@ def thirty_cards() -> r.Shown:
     cards[28] = card(28, None, at_place=MILL, stages=[], price=[], matters=Matters.COUNT, count="14 doors painted")
     cards[29] = card(29, None, at_place=MILL, stages=[], price=[], matters=Matters.NOTHING, settings=setting)
     return view(cards=cards, places=[place(TOWN), place(MILL)],
-                days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", wasted=1600)])],
+                days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)])],
                 landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 3 * DAY, short_of=STORES[1])])
 
 
@@ -206,7 +206,7 @@ def largest_mix() -> r.Shown:
              d.TapRule(kind="tap", when=d.StoreLevel(kind="store", store="s01", over=False, level_units=2000, until_units=4000, name=STORES[1].name), card="c01", name=card(1).name)]
     queued = [d.TapRow(kind="tap", card="c01", name=card(1).name, until_stages=2), d.RunRow(kind="run", card="c02", name=card(2).name, done_work=3600, work=7200),
               d.MixRow(kind="mix", mix="m2", name="Sundays", until=d.StoreReached(kind="store", store="s01", name=STORES[1].name, level_units=40 * Q))]
-    waste = d.Waste(card="c04", store="s04", name="marbles", wasted=1600)
+    waste = d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)
     claims = [("e2", "The first coat on the mill", 5000, False), ("e3", "What you promised the bakery", 4000, False),
               ("e4", "Carrying the ladder home", 2500, True)]
     return view(
@@ -225,12 +225,12 @@ def small_mix(share: int = 5000) -> r.Shown:
                 parts=[d.CardPart(kind="card", card="c02", share=5000), d.CardPart(kind="card", card="c31", share=2500)])
     return view(
         cards=[card(i) for i in range(6)], mixes=[d.Mix(mix="m1", name="Weekdays", retired=None, parts=parts), old],
-        days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", wasted=1600)]), day(1, active="m2", running=None)],
+        days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)]), day(1, active="m2", running=None)],
         landings=largest_mix().view.landings[:1])
 
 
 def preview(bar: d.DayBar, wasted: int) -> r.Preview:
-    waste = d.Waste(card="c04", store="s04", name="marbles", wasted=wasted)
+    waste = d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=wasted)
     return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=bar, rows_full=[r.RowFull(owner=day(0).owner, full=[waste])], stores_after=[
         r.StoreAfter(store=s.store, rate=s.now.rate + 150, fills_at=None if s.fills_at is None else s.fills_at - 900, empties_at=s.empties_at)
         for s in stores() if s.now], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])], goals=mix_goals())

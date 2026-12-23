@@ -159,6 +159,8 @@ export interface components {
         Amount: {
             store: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
+            /** @description The store's name for one of it, where its word has a plural. */
+            one: components["schemas"]["Words"] | null;
             /** @description Below 0 only for what a scene took out. */
             units: components["schemas"]["Units"];
         };
@@ -1295,11 +1297,11 @@ export interface components {
         Price: {
             store: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
+            /** @description The store's name for one of it, where its word has a plural. */
+            one: components["schemas"]["Words"] | null;
             need_units: components["schemas"]["Units"];
             /** @description None: nobody has counted. */
             have_units: components["schemas"]["Units"] | null;
-            /** @description The store's name for one of it, where its word has a plural. */
-            one: components["schemas"]["Words"] | null;
         };
         /**
          * Problem
@@ -2041,9 +2043,11 @@ export interface components {
          * @description A card in the running mix whose store is full.
          */
         Waste: {
-            card: components["schemas"]["Id"];
             store: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
+            /** @description The store's name for one of it, where its word has a plural. */
+            one: components["schemas"]["Words"] | null;
+            card: components["schemas"]["Id"];
             wasted: components["schemas"]["Rate"];
         };
         When: components["schemas"]["StoreLevel"] | components["schemas"]["SeasonIs"] | components["schemas"]["Otherwise"];

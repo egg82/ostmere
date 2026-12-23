@@ -54,6 +54,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -64,9 +65,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -113,6 +114,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -123,9 +125,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -172,6 +174,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -182,9 +185,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -549,11 +552,13 @@
      {
       "store": "s07",
       "name": "biscuits",
+      "one": "biscuit",
       "units": 50400000
      },
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "units": 9000000
      }
     ],
@@ -589,6 +594,7 @@
      {
       "store": "s03",
       "name": "sheets of hand-pressed blotting paper",
+      "one": "sheet of hand-pressed blotting paper",
       "units": 432000000
      }
     ],

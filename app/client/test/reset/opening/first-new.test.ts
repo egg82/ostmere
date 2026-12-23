@@ -63,7 +63,7 @@ assert.deepEqual([start("x1").hidden, start("x1").getAttribute("aria-disabled"),
 start("x1").click();
 await wait();
 assert.equal(p.server.asked.length, 1);
-send(p, at([line, { ...line, blocked: { ...busy, short: [{ store: "s", name: "s", units: 1 }] } }], under));
+send(p, at([line, { ...line, blocked: { ...busy, short: [{ store: "s", name: "s", one: null, units: 1 }] } }], under));
 assert.equal(start("x1").hidden, true, "one that is short of something says that instead");
 p = await up(at([line, { ...line, group: "could_start", blocked: busy }], { ...under, opened: null }));
 assert.equal(start("x1").hidden, true, "after the opening the row is as it was");

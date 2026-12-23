@@ -34,23 +34,26 @@ class Thing(Wire):
     name: Words
 
 
-class Amount(Wire):
+class Counted(Wire):
+    """A store that a number is said beside."""
+
     store: Id
     name: Words
+    one: Words | None
+    """The store's name for one of it, where its word has a plural."""
+
+
+class Amount(Counted):
     units: Units
     """Below 0 only for what a scene took out."""
 
 
-class Price(Wire):
+class Price(Counted):
     """One line of a price: what it takes and what there is towards it."""
 
-    store: Id
-    name: Words
     need_units: Units
     have_units: Units | None
     """None: nobody has counted."""
-    one: Words | None
-    """The store's name for one of it, where its word has a plural."""
 
 
 class Motion(Wire):

@@ -129,7 +129,7 @@ assert.deepEqual([0, 90, 3599, 5400, 86_400, 172_800].map(span), ["1s", "2 minut
 
 // refused, what is short is rounded up as on the button; and under a button that now says why, only what it doesn't say
 const UNIT = 3_600_000;
-const scant: Wire["Block"] = { reason: null, unmet: ["One."], short: [{ store: "s01", name: "red paint", units: 0.04 * UNIT }], waits_for: [] };
+const scant: Wire["Block"] = { reason: null, unmet: ["One."], short: [{ store: "s01", name: "red paint", one: null, units: 0.04 * UNIT }], waits_for: [] };
 for (const [more, under] of [[[], ""], [["Two."], "Two."]] as const) {
   p = await page(["thirty_cards"], (s) => {
     s.act = () => Promise.resolve({ kind: "refused", why: "greyed", blocked: { ...scant, unmet: [...scant.unmet, ...more] }, cannot_go: [],

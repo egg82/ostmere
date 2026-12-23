@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 from pydantic import Field, field_validator
 
 from ...game.actions import OrderList
-from .base import Amount, At, HandSeconds, Id, Rate, Share, Thing, Units, Wire, Words
+from .base import Amount, At, Counted, HandSeconds, Id, Rate, Share, Thing, Units, Wire, Words
 
 
 class CardPart(Wire):
@@ -189,12 +189,10 @@ class MixGoal(Wire):
 type QueueRow = Annotated[TapRow | RunRow | MixRow, Field(discriminator="kind")]
 
 
-class Waste(Wire):
+class Waste(Counted):
     """A card in the running mix whose store is full."""
 
     card: Id
-    store: Id
-    name: Words
     wasted: Rate
 
 
