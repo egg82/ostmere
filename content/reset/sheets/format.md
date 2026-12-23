@@ -184,7 +184,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   hour more in somebody's day, a fire that saves wood, a pack that takes meat each night. `what` is plain words with the unit, and
   `amount` the number. A line or a card may say the number, but this is where the build reads it.
 - An answer whose effect isn't in `sets`, `cost`, a card's `pays` or a rate does nothing.
-- Everybody's day is 24 hand-hours, the player's too.
+- Everybody's day is 24 hand-hours, the player's too, and so is a day's work wherever a line counts work in days or in people for a day.
 - It is dark for twelve hours, the last twelve before dawn, in every season. A rate `for` `after_dark` acts in those hours and no others.
 - A daily claim in hand-hours is a line of its own in the mix, filled before the shares the player sets. If there aren't the hands for it, nothing happens and nothing is owed.
 - What burns, pays or makes runs every night. What hurts, marks or cracks is rolled once for each dawn after a day the player looked in, and never for days away.
