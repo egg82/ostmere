@@ -88,8 +88,8 @@ DUSKED = LIT | {"done__evening": True, "seen__t_settled": True}
     (DUSKED | {"seen__t_morning": True, "seen__t_dusk_2": True, "seen__t_night_2": True}, Light.NIGHT, False)])
 def test_the_light_on_the_ridge_is_there_from_the_first_dusk_until_its_morning(state: dict[str, Any], light: Light, there: bool,
                                                                                monkeypatch: pytest.MonkeyPatch) -> None:
-    """It is a light's own layer, so the night doesn't dim it."""
+    """It lies in the ground's light, under the wash, as today's grade lies over it."""
     monkeypatch.setattr(sheets, "STRETCHES", ("i-0",))
     seen = sheets.look(compiled(), light=light, state__player_is="town", **state)
     assert seen is not None
-    assert [p.layer for p in seen.pieces if p.piece == "ridge_light"] == ([Layer.LIGHT] if there else [])
+    assert [p.layer for p in seen.pieces if p.piece == "ridge_light"] == ([Layer.GROUND_LIGHT] if there else [])
