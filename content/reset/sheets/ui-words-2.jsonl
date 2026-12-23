@@ -242,7 +242,7 @@
 {"id": "nobody_here", "kind": "state", "text": "Nobody is here.", "where": "places", "serves": "SC32", "from": "new"}
 {"id": "place_finished", "kind": "state", "text": "Finished", "where": "places", "serves": "SC33", "from": "new"}
 {"id": "raid_where", "kind": "state", "text": "It would go for {place}.", "where": "places", "serves": "SC35", "from": "new"}
-{"id": "raid_takes", "kind": "state", "text": "It would take {n} {item}.", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_takes", "kind": "state", "text": "It would take {n} {item}.", "where": "places; {item} is the singular at 1", "serves": "SC35", "from": "new"}
 {"id": "raid_guard", "kind": "state", "text": "Guarded by {who}", "where": "places", "serves": "SC35", "from": "new"}
 {"id": "raid_unguarded", "kind": "state", "text": "Nobody is guarding it.", "where": "places", "serves": "SC35", "from": "new"}
 {"id": "raid_cost", "kind": "state", "text": "Guarding costs {cost}", "where": "places", "serves": "SC35", "from": "new"}
