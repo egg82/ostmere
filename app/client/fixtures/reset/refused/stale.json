@@ -1344,6 +1344,14 @@
    {
     "word": "catching_up",
     "text": "Catching up on the time away… {percent}%"
+   },
+   {
+    "word": "sound_on",
+    "text": "Sound on"
+   },
+   {
+    "word": "sound_off",
+    "text": "Sound off"
    }
   ]
  }
