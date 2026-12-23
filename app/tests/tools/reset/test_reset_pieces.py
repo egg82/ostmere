@@ -11,6 +11,8 @@ from sheet_model import Record, load, shared
 from sheets import ROOT
 
 SHEETS = load(ROOT)
+AT = [s.id for s in SHEETS].index("i-1")
+"""The stretch that the faults are planted in."""
 ROWS = shared(ROOT, "pieces")
 GONE: Record = {"id": "not_had_yet", "kind": "sound", "shows": "a hen", "from": "missing"}
 """Planted, because the sheets may have every piece they want."""
@@ -19,7 +21,7 @@ GONE: Record = {"id": "not_had_yet", "kind": "sound", "shows": "a hen", "from": 
 def found(monkeypatch: pytest.MonkeyPatch, rows: list[Record], records: dict[str, list[Record]] | None = None) -> list[str]:
     sheets = copy.deepcopy(SHEETS)
     for kind, more in (records or {}).items():
-        sheets[0].records[kind] += more
+        sheets[AT].records[kind] += more
 
     def instead(_root: Path, _kind: str) -> list[Record]:
         return rows
@@ -63,7 +65,7 @@ def test_a_row_declared_twice_or_wanted_by_none_is_found(monkeypatch: pytest.Mon
     assert found(monkeypatch, [*ROWS, ROWS[0], spare]) == [f"piece {ROWS[0]['id']} is declared 2 times", "piece spare: no record wants it"]
 
 
-LAST = SHEETS[0].id + "/x"
+LAST = SHEETS[AT].id + "/x"
 SOUND_PLANTS: dict[str, tuple[Record, str]] = {
     "nothing said": ({"plays": "once"}, "nothing says what plays: missing, a piece, same_as, a stop or a silence"),
     "missing and the same": ({"sound": "missing: a hen", "plays": "once", "same_as": "i-1/snd_howls"}, "it is a sound of its own and same_as"),
@@ -102,4 +104,4 @@ RECORD_PLANTS: dict[str, tuple[str, Record, str]] = {
 def test_a_record_at_odds_with_its_pieces_is_found(plant: str, monkeypatch: pytest.MonkeyPatch) -> None:
     kind, record, says = RECORD_PLANTS[plant]
     rows = [*ROWS, GONE] if GONE["id"] in record["piece"] else ROWS
-    assert found(monkeypatch, rows, {kind: [{"id": "x"} | record]}) == [f"{SHEETS[0].id}: {kind} x: {says}"]
+    assert found(monkeypatch, rows, {kind: [{"id": "x"} | record]}) == [f"{SHEETS[AT].id}: {kind} x: {says}"]

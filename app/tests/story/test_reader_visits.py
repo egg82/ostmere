@@ -14,7 +14,7 @@ STRETCHES = tuple(sorted(p.parent.name for p in SHEETS.glob("*/stretch.json")))
 
 @cache
 def sheets() -> list[sheet_model.Sheet]:
-    return sheet_model.load(SHEETS)
+    return sheet_model.played(sheet_model.load(SHEETS))
 
 
 def play(made: Catalogue, stretch: str, player: int) -> list[Compared]:

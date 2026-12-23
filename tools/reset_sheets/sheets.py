@@ -22,7 +22,7 @@ import sheet_check as check
 import sheet_fields as fields
 import sheet_regulars as regulars
 import sheet_walk as walk
-from sheet_model import ROOT, Run, Sheet, load
+from sheet_model import ROOT, Run, Sheet, load, played
 from sheet_play import Table
 from sheet_words import holds
 from sums.check import blanks
@@ -62,7 +62,7 @@ def main() -> int:
     if a.what == "play":
         if a.save is None:
             p.error("play needs a save file")
-        play(sheets, a)
+        play(played(sheets), a)
         return 0
     if a.what == "sums":
         wrong, needed = check.sum_problems(sheets, a.root), blanks(sheets)
@@ -71,8 +71,8 @@ def main() -> int:
     wrong = check.problems(sheets, a.root) + fields.problems(sheets, a.root) + bill.problems(sheets, a.root)
     print("\n".join(wrong) or f"nothing wrong in {len(sheets)} sheet(s), {sum(len(s['lines']) for s in sheets)} lines")
     if not wrong:
-        print("\n".join(regulars.report(sheets, walk.JOBS)), flush=True)
-        print("\n".join(walk.coverage(sheets, cache=walk.CACHE, jobs=walk.JOBS)))
+        print("\n".join(regulars.report(played(sheets), walk.JOBS)), flush=True)
+        print("\n".join(walk.coverage(played(sheets), cache=walk.CACHE, jobs=walk.JOBS)))
     return 1 if wrong else 0
 
 

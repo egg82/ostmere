@@ -11,6 +11,8 @@ from sheet_model import Record, load, shared
 from sheets import ROOT
 
 SHEETS = load(ROOT)
+AT = [s.id for s in SHEETS].index("i-1")
+"""The stretch that the faults are planted in."""
 
 
 @pytest.mark.parametrize(("change", "wrong"), [
@@ -25,26 +27,26 @@ SHEETS = load(ROOT)
     ({"spot": [{"when": "seen:no_such", "spot": "yard"}, {"when": "always", "spot": "yard"}]}, "no seen called 'no_such' in 'seen:no_such'"),
 ])
 def test_somebody_who_stands_nowhere_is_found(change: Record, wrong: str) -> None:
-    sheets = [copy.deepcopy(SHEETS[0]), *SHEETS[1:]]
-    person: Record = next(p for p in sheets[0]["people"] if p["person"] == "lucy" and p["day"])
+    sheets = [*SHEETS[:AT], copy.deepcopy(SHEETS[AT]), *SHEETS[AT + 1:]]
+    person: Record = next(p for p in sheets[AT]["people"] if p["person"] == "lucy" and p["day"])
     person["day"] = {"at": "the yard", "pose": "standing", **change}
     assert places.problems(SHEETS, ROOT) == []
-    assert places.problems(sheets, ROOT) == [f"{sheets[0].id}: lucy: {wrong}"]
+    assert places.problems(sheets, ROOT) == [f"{sheets[AT].id}: lucy: {wrong}"]
 
 
 @pytest.mark.parametrize("there", [{"person": "lucy"}, {"piece": "camp_fire"}, {"card": "clay_hearth"}])
 def test_somebody_can_go_with_a_person_a_thing_or_a_card(there: Record) -> None:
-    sheets = [copy.deepcopy(SHEETS[0]), *SHEETS[1:]]
-    sheets[0]["people"][0]["day"] = {"at": "beside it", "pose": "standing", "spot": "follows", "with": there}
+    sheets = [*SHEETS[:AT], copy.deepcopy(SHEETS[AT]), *SHEETS[AT + 1:]]
+    sheets[AT]["people"][0]["day"] = {"at": "beside it", "pose": "standing", "spot": "follows", "with": there}
     assert places.problems(sheets, ROOT) == []
 
 
 def test_a_thing_never_drawn_and_a_card_with_no_real_spot_are_found() -> None:
-    sheets = [copy.deepcopy(SHEETS[0]), *SHEETS[1:]]
-    thing, card = sheets[0]["scene"][0], sheets[0]["play"][0]
+    sheets = [*SHEETS[:AT], copy.deepcopy(SHEETS[AT]), *SHEETS[AT + 1:]]
+    thing, card = sheets[AT]["scene"][0], sheets[AT]["play"][0]
     thing["day"] = thing["night"] = None
     card["spot"] = "follows"
-    assert places.problems(sheets, ROOT) == [f"{sheets[0].id}: scene {thing['id']}: drawn neither by day nor by night", f"{sheets[0].id}: card {card['id']}: no spot called follows"]
+    assert places.problems(sheets, ROOT) == [f"{sheets[AT].id}: scene {thing['id']}: drawn neither by day nor by night", f"{sheets[AT].id}: card {card['id']}: no spot called follows"]
 
 
 @pytest.mark.parametrize(("stem", "change", "wrong"), [
