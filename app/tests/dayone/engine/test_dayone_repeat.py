@@ -1,4 +1,4 @@
-"""Her lane's task as a rate on day two's own content (engine design/orders/repeating-taps.txt, "REPEATING TAPS", invariants 75 and 76): from
+"""Her lane's task as a rate on the content (engine design/orders/repeating-taps.txt, "REPEATING TAPS", invariants 75 and 76): from
 a typical play's save at B3, hours with nobody deciding equal the per-landing engine's, with her always rule alone and
 with a rule over it that switches her task, and her lane lands only where her task changes. The per-landing engine is
 this one with retap.settle doing nothing, started from the same save with her tap bounded at its next completion, as
@@ -13,7 +13,7 @@ from ashfall_app.engine import (
 )
 from ashfall_app.engine.orders import retap
 from ashfall_app.engine.loop.schedule import events
-from tests.daytwo.play.player import DayTwoPlayer
+from tests.dayone.player.player import DayOnePlayer
 
 HER = LaneId("n1")
 ROOTS = StoreId("roots")
@@ -84,23 +84,25 @@ def compare(start: Save, r: Rules, span: int, monkeypatch: pytest.MonkeyPatch) -
     return switched, old_landed
 
 
-def b3_save(p: DayTwoPlayer) -> Save:
+def b3_save(p: DayOnePlayer) -> Save:
     return next(save for save, _ in p.history if her_card(save) is not None)
 
 
 @pytest.mark.playthrough
-@pytest.mark.parametrize("day2_route", [("typical", 0)], indirect=True, ids=["typical"])
-def test_six_hours_of_her_always_rule_equal_the_per_landing_engine(day2_route: DayTwoPlayer,
+@pytest.mark.timeout(PLAY_TIMEOUT_S)
+@pytest.mark.parametrize("day_route", [("typical", 0)], indirect=True, ids=["typical"])
+def test_six_hours_of_her_always_rule_equal_the_per_landing_engine(day_route: DayOnePlayer,
                                                                    monkeypatch: pytest.MonkeyPatch):
     span = 6 * 3_600
-    switched, old_landed = compare(b3_save(day2_route), day2_route.rules, span, monkeypatch)
+    switched, old_landed = compare(b3_save(day_route), day_route.rules, span, monkeypatch)
     assert switched == 0 and old_landed >= span // 120, "her forage repeated through the span, landing every 120 s"
 
 
 @pytest.mark.playthrough
-@pytest.mark.parametrize("day2_route", [("typical", 0)], indirect=True, ids=["typical"])
-def test_her_switching_rules_equal_the_per_landing_engine(day2_route: DayTwoPlayer, monkeypatch: pytest.MonkeyPatch):
-    r, start = day2_route.rules, b3_save(day2_route)
+@pytest.mark.timeout(PLAY_TIMEOUT_S)
+@pytest.mark.parametrize("day_route", [("typical", 0)], indirect=True, ids=["typical"])
+def test_her_switching_rules_equal_the_per_landing_engine(day_route: DayOnePlayer, monkeypatch: pytest.MonkeyPatch):
+    r, start = day_route.rules, b3_save(day_route)
     roots = next(st.segment.start_value for st in start.stores if st.store == ROOTS)
     rule = Order(AtLeast(StoreValue(ROOTS), roots + ROOTS_RULE_UP * Q, roots + ROOTS_RULE_DOWN * Q),
                  TapCard(CardId("n1_cut")))

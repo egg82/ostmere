@@ -75,7 +75,7 @@ def shown(save: Save) -> tuple[StoreId, ...]:
     return tuple(StoreId(u.id) for u in save.unlocked if u.kind is UnlockKind.STORE)
 
 
-@pytest.fixture(scope="module", params=["typical", "babysitter"])
+@pytest.fixture(scope="module", params=["typical", "whenever"])
 def checked(request: pytest.FixtureRequest) -> Checked:
     """(the real forecasts' problems, the same planted one second late, reuse mismatches), computed in setup: each
     check advances the play's saves several times over (docs/engineering.md, "Fast from the start")."""
@@ -120,7 +120,7 @@ def forecast_work() -> list[tuple[int, bool]]:
     `stop` hook the API passes, which the forecast asks once before each instant."""
     from ashfall_app.api.service import FORECAST_S
     work: list[tuple[int, bool]] = []
-    for name in ("typical", "babysitter"):
+    for name in ("typical", "whenever"):
         p = day(name)
         found = saves(p, every_s=1)
         for save in found[:: max(1, len(found) // 12)][:12]:

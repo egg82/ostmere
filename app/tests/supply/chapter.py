@@ -4,14 +4,12 @@ standing upkeep that draws the outpost's store and pauses dry, a trip and a stag
 standing fight whose losses take it, and two cards that hold the fight's side while they run. Each card shows at a time
 a trigger sets. Never a shipped chapter (CLAUDE.md, "Never spoil the owner")."""
 from dataclasses import replace
-from typing import TypedDict
 
 from ashfall_app.engine import (
-    BP, QUANTITY_SCALE as Q, ActionId, AfterTime, Amount, AtLeast, CardCount, CardDef, CardId, FightDef, Flow, LaneDef, LaneId, Outcome,
-    PacingCurve, Rules, SideDef, SideId, SkillDef, SkillId, StandingDef, StoreDef, StoreId, StoreValue, ThreatDef, ThreatId,
-    TriggerDef, TriggerId, Unlock, UnlockKind, WhileRunning, per_hour,
+    QUANTITY_SCALE as Q, ActionId, AfterTime, Amount, AtLeast, CardCount, CardDef, CardId, FightDef, Flow, LaneDef,
+    LaneId, Outcome, PacingCurve, Rules, SideDef, SideId, SkillDef, SkillId, StandingDef, StoreDef, StoreId,
+    StoreValue, ThreatDef, ThreatId, TriggerDef, TriggerId, Unlock, UnlockKind, WhileRunning, per_hour,
 )
-from tests.dayone.player.sinks import Chapter, Trip
 
 HOUR = 3600
 BIG = 10**9 * Q
@@ -22,18 +20,6 @@ HOLD_A, HOLD_B = CardId("hold_a"), CardId("hold_b")
 KEEP, RAID = ActionId("keep"), ActionId("raid")
 HAND, WOLF, TOWN_LANE = SideId("hand"), ThreatId("wolf"), LaneId("town")
 STAGES, STOCKED = 3, 6
-CHAPTER = Chapter((Trip(HAUL, TOWN), Trip(TRIP, POST, BP // 10)))
-"""What the whenever player does about the sinks: the filler and the trip mixed. The staged build's stages are queued in
-one move (play.py), since the sinks queue a comfort for its next completion only."""
-
-
-class Knobs(TypedDict, total=False):
-    upkeep: bool
-    fight: bool
-    shown_at: int
-    build_at: int
-
-
 def rules(*, upkeep: bool = True, fight: bool = True, shown_at: int = HOUR // 2, build_at: int | None = None) -> Rules:
     """The town store holds 4 items and the gatherer makes 2 an hour. The filler takes 2 from it per completion
     (an hour's work) and lands 4 in the post's store; the upkeep draws half an hour of the post's store, the trip 2 per

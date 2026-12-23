@@ -34,7 +34,7 @@ def naive_trigger_events(save: Save, rules: Rules) -> list[Event]:
 def trigger_diffs() -> tuple[int, int]:
     """(saves compared, saves where the fast path differs from rise_time), over two plays, in setup."""
     n = bad = 0
-    for name in ("typical", "babysitter"):
+    for name in ("typical", "whenever"):
         p = day(name)
         for save, _ in p.history[::9]:
             n += 1
