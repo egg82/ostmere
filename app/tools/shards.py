@@ -1,20 +1,24 @@
-"""The four shards of CI's `tests` job (docs/engineering.md, "Fast from the start").
+"""The five shards of CI's `tests` job (docs/engineering.md, "Fast from the start").
 
-Run from app/: python -m tools.shards a|b|c|d [pytest args]  runs one shard (what CI does);
+Run from app/: python -m tools.shards a|b|c|d|e [pytest args] runs one shard (what CI does);
                python -m tools.shards --check             exits 1 unless the shards together collect what one
                                                           unsharded run does (CI's `shards-cover` job).
-Shards A, C and D are named paths, dealt by measured time so each runs about the same; shard B is everything else, as an
+Shards A, C and D are named paths, dealt by measured time so each runs about the same, and E is the suites of the new game
+(issue 949), which grow with every item of its build; shard B is everything else, as an
 --ignore of those same paths, so a new test directory lands in B and nothing falls between the shards.
 """
 import os
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from itertools import combinations
 
+SHARDS = "abcde"
 A_PATHS = ("tests/saves", "tests/web")
 A_LEAVES = ("tests/saves/catching_up",)   # under A_PATHS but shard D's
 C_PATHS = ("tests/rules", "tests/harness", "tests/api/wire")
 D_PATHS = ("tests/saves/catching_up", "tests/api_contract", "tests/reminders", "tests/db", "tests/accounts")
+E_PATHS = ("tests/design", "tests/economy", "tests/story", "tests/game", "tests/api/reset")
 # What `tests` runs: the playthrough-marked tests have their own jobs.
 SELECT = ("-m", "not playthrough")
 
@@ -23,12 +27,14 @@ def shard_args(shard: str) -> list[str]:
     if shard == "a":
         return [*A_PATHS, *(f"--ignore={path}" for path in A_LEAVES)]
     if shard == "b":
-        return [f"--ignore={path}" for path in A_PATHS + C_PATHS + D_PATHS]
+        return [f"--ignore={path}" for path in A_PATHS + C_PATHS + D_PATHS + E_PATHS]
     if shard == "c":
         return list(C_PATHS)
     if shard == "d":
         return list(D_PATHS)
-    raise SystemExit(f"unknown shard {shard!r}: a, b, c or d")
+    if shard == "e":
+        return list(E_PATHS)
+    raise SystemExit(f"unknown shard {shard!r}: a, b, c, d or e")
 
 
 def collected(extra: list[str], select: tuple[str, ...] = SELECT, env: dict[str, str] | None = None) -> set[str]:
@@ -42,12 +48,12 @@ def collected(extra: list[str], select: tuple[str, ...] = SELECT, env: dict[str,
 
 
 def check() -> int:
-    with ThreadPoolExecutor(5) as pool:
-        whole, a, b, c, d = pool.map(collected, [[], *(shard_args(name) for name in "abcd")])
-    print(f"unsharded {len(whole)} tests; shard a {len(a)}, shard b {len(b)}, shard c {len(c)}, shard d {len(d)}")
-    both = (a & b) | (a & c) | (a & d) | (b & c) | (b & d) | (c & d)
-    missing, extra = whole - a - b - c - d, (a | b | c | d) - whole
-    for label, ids in (("in both shards", both), ("in neither shard", missing), ("only in a shard", extra)):
+    with ThreadPoolExecutor(1 + len(SHARDS)) as pool:
+        whole, *parts = pool.map(collected, [[], *(shard_args(name) for name in SHARDS)])
+    print(f"unsharded {len(whole)} tests; " + ", ".join(f"shard {name} {len(part)}" for name, part in zip(SHARDS, parts, strict=True)))
+    both = {node for one, other in combinations(parts, 2) for node in one & other}
+    missing, extra = whole.difference(*parts), set[str]().union(*parts) - whole
+    for label, ids in (("in two shards", both), ("in no shard", missing), ("only in a shard", extra)):
         for node in sorted(ids)[:10]:
             print(f"{label}: {node}")
     return 1 if both or missing or extra else 0
@@ -57,5 +63,5 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["--check"]:
         sys.exit(check())
     if len(sys.argv) < 2:
-        sys.exit("usage: python -m tools.shards a|b|c|d|--check [pytest args]")
+        sys.exit("usage: python -m tools.shards a|b|c|d|e|--check [pytest args]")
     os.execvp(sys.executable, [sys.executable, "-m", "pytest", *SELECT, *shard_args(sys.argv[1]), *sys.argv[2:]])
