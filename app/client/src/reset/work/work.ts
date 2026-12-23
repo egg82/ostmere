@@ -3,11 +3,13 @@
 import { el, keyed, place, rekey } from "../../ui/dom";
 import { dayEntry } from "../mixes/entry";
 import type { Tab, TabContext } from "../shell/home";
-import { goneNodes, saidNodes } from "../party/ended";
+import { goneNodes } from "../party/ended";
 import type { View } from "../shell/screen";
 import { CardRow } from "./card";
-import { endsOf, going, type Card } from "./facts";
+import { counter } from "./count";
+import { going, type Card } from "./facts";
 import { Looked } from "./looked";
+import { saidList } from "./said";
 import { queueList } from "../queue/list";
 
 type Group = NonNullable<Card["group"]>;
@@ -15,8 +17,6 @@ const GROUPS: readonly { group: Group; word: "heading/new" | "heading/under_way"
   { group: "changed", word: "heading/new" }, { group: "under_way", word: "heading/under_way" }, { group: "could_start", word: "heading/could_start" },
 ];
 const TICK_MS = 30_000;
-/** While something has under a minute to go, its seconds are counted. */
-const COUNT_MS = 1000;
 
 /** The cards the player hasn't looked at since they changed. */
 export const newCards = (view: View): number => view.cards.filter((c) => c.group === "changed").length;
@@ -36,9 +36,9 @@ export function workPage(ctx: TabContext): Tab {
   const standing = el("nav", "standing");
   const day = dayEntry(ctx, ctx.toDay);
   const queue = queueList(ctx);
-  const said = el("div", "work-said");
-  said.setAttribute("role", "status");
-  node.append(said, day.node, queue.node, ...groups.map((g) => g.box), empty, standing);
+  const said = saidList(ctx);
+  const count = counter(ctx, () => { if (node.isConnected && shown) draw(shown); });
+  node.append(said.node, day.node, queue.node, ...groups.map((g) => g.box), empty, standing);
   let rows = new Map<string, CardRow>();
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
@@ -51,7 +51,7 @@ export function workPage(ctx: TabContext): Tab {
     shown = sent;
     const view = ctx.last.of(sent, node.isConnected && document.visibilityState !== "hidden"), opening = view.opened !== null;
     looked.take(view.cards);
-    drawSaid(opening ? view : null);
+    said.draw(opening ? view : null);
     const cards = view.cards.filter((c) => opening || c.group !== null);
     const steady = keepStill(node, rows);
     const next = rekey(cards, (c) => c.card, rows, (c) => new CardRow(ctx, looked, c.card));
@@ -74,24 +74,7 @@ export function workPage(ctx: TabContext): Tab {
     if (opening && view.queued.every((q) => q.kind === "run" && rows.has(q.card))) queue.node.hidden = true;   // their cards say it
     drawStanding(ctx, view, standing, places);
     steady();
-    count();
-  }
-
-  let saying = "";
-  /** Drawn only when it says something else, so that it is read out once. */
-  function drawSaid(view: View | null): void {
-    const nodes = view ? saidNodes(ctx, view) : [], now = view ? JSON.stringify(view.ended) : "";
-    said.hidden = nodes.length === 0;
-    if (now === saying) return;
-    saying = now;
-    said.replaceChildren(...nodes);
-  }
-
-  let counting: number | undefined;
-  function count(): void {
-    window.clearTimeout(counting);
-    const soon = shown?.cards.some((c) => { const t = endsOf(shown!, c); return t !== null && t > ctx.now() && t - ctx.now() < 60; });
-    if (soon) counting = window.setTimeout(() => { if (node.isConnected && shown) draw(shown); }, COUNT_MS);
+    count(view);
   }
 
   const tick = (): void => {
