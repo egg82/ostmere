@@ -43,7 +43,7 @@ def at_dawn(economy: Economy, made: Catalogue, facts: Mapping[Name, Value], *due
 
 
 def test_a_first_stage_waits_too_and_one_under_way_isnt_stopped() -> None:
-    made = small(cards=(only := job(work=6, stages=2, needs={1: READY, 2: READY}),))
+    made = small(cards=(only := job(work=6, stages=2, needs={1: READY, 2: Atom(Fact.STATE, "later")}),))
     loop = begun(holding(), made, told(), {"job": 1})
     assert loop.run(DAY) is None and waits(loop.now().town, only) == (Wait.NEEDS,)
     going = begun(loop.economy, made, told(True), {"job": 1})
