@@ -1111,6 +1111,114 @@
     "counts": [],
     "became": null,
     "past": []
+   },
+   {
+    "place": "l1",
+    "name": "The mill at Farthing Bottom",
+    "new": false,
+    "picture": {
+     "drawing": "l1",
+     "shows": "A yard with three sheds and a painted door",
+     "width": 960,
+     "height": 832,
+     "light": "day",
+     "pieces": [
+      {
+       "piece": "shed_0",
+       "x": 90,
+       "y": 300
+      },
+      {
+       "piece": "shed_1",
+       "x": 300,
+       "y": 360
+      },
+      {
+       "piece": "shed_2",
+       "x": 510,
+       "y": 420
+      },
+      {
+       "piece": "shed_3",
+       "x": 720,
+       "y": 480
+      }
+     ],
+     "figures": [
+      {
+       "person": "p00",
+       "name": "Orla Attercliffe",
+       "sprite": "sprite_p00",
+       "pose": "standing",
+       "x": 100,
+       "y": 340
+      },
+      {
+       "person": "p01",
+       "name": "Bertrand Attercliffe",
+       "sprite": "sprite_p01",
+       "pose": "standing",
+       "x": 122,
+       "y": 340
+      },
+      {
+       "person": "p02",
+       "name": "Sunniva Attercliffe",
+       "sprite": "sprite_p02",
+       "pose": "standing",
+       "x": 144,
+       "y": 340
+      },
+      {
+       "person": "p03",
+       "name": "Pim Attercliffe",
+       "sprite": "sprite_p03",
+       "pose": "standing",
+       "x": 166,
+       "y": 340
+      },
+      {
+       "person": "p04",
+       "name": "Ghislaine Attercliffe",
+       "sprite": "sprite_p04",
+       "pose": "standing",
+       "x": 188,
+       "y": 340
+      },
+      {
+       "person": "p05",
+       "name": "Tobiah Attercliffe",
+       "sprite": "sprite_p05",
+       "pose": "standing",
+       "x": 210,
+       "y": 340
+      },
+      {
+       "person": "p06",
+       "name": "Wen Attercliffe",
+       "sprite": "sprite_p06",
+       "pose": "standing",
+       "x": 232,
+       "y": 340
+      },
+      {
+       "person": "p07",
+       "name": "Maximilienne Attercliffe",
+       "sprite": "sprite_p07",
+       "pose": "standing",
+       "x": 254,
+       "y": 340
+      }
+     ],
+     "focus": {
+      "x": 320,
+      "y": 360
+     }
+    },
+    "reached": null,
+    "counts": [],
+    "became": null,
+    "past": []
    }
   ],
   "map": [],

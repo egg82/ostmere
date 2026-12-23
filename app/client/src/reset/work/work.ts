@@ -99,7 +99,7 @@ function drawStanding(ctx: TabContext, view: View, nav: HTMLElement, made: Map<s
   const rows = keyed(nav, Array.from(at.values()), (p) => p.id, made, (p) => {
     const node = el("button", "to-place");
     node.type = "button";
-    node.addEventListener("click", () => { ctx.toPlace(p.id); });
+    node.addEventListener("click", () => { ctx.goTo({ page: "place", id: p.id }); });
     return { node };
   });
   made.clear();

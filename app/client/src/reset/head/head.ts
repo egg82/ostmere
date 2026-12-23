@@ -1,6 +1,6 @@
 // What stands above every screen: the goal, the season and the stores (SC44 to SC46). A scene has the goal alone. To add a
 // card, write a Folded and add its row to FOLDED; its tile stands beside the others and its panel opens under them.
-import { el } from "../../ui/dom";
+import { el, setText } from "../../ui/dom";
 import { Layer } from "../../ui/back";
 import type { ScreenContext, View } from "../shell/screen";
 import { GoalLine } from "./goal";
@@ -29,7 +29,10 @@ export class Head {
   /** The notes about a store stand under the tiles while the stores are folded away, and in their rows when they aren't. */
   private readonly notes = el("div", "head-notes");
   private readonly cards;
-  private readonly layer = new Layer(() => { this.unfold(null); });
+  private readonly layer = new Layer(() => { this.back(); });
+  /** Where the player was when a link opened the stores, to go back to. Null: no link did. */
+  private from: number | null = null;
+  private readonly return = el("button", "head-back");
   private open: string | null = null;
   private shown: { view: View; whole: boolean; home: boolean } | null = null;
   private asked: View | null = null;
@@ -44,7 +47,9 @@ export class Head {
       card.panel.classList.add("head-panel");
       return { id, card, tile };
     });
-    this.tiles.append(...this.cards.map((c) => c.tile));
+    this.return.type = "button";
+    this.return.addEventListener("click", () => { this.back(); });
+    this.tiles.append(...this.cards.map((c) => c.tile), this.return);
     this.node.append(this.goal.node, this.tiles, ...this.cards.map((c) => c.card.panel), this.notes);
     if (typeof ResizeObserver !== "undefined") {
       const watch = new ResizeObserver(() => { this.measure(); });
@@ -67,8 +72,15 @@ export class Head {
 
   /** Opens the stores at this one. */
   toStore(id: string): void {
+    this.from ??= window.scrollY;
     this.unfold("stores");
     this.cards.find((c) => c.id === "stores")?.card.bring?.(id);
+  }
+
+  private back(): void {
+    const { from } = this;
+    this.unfold(null);
+    if (from !== null) window.scrollTo(0, from);
   }
 
   private drawNotes(): void {
@@ -89,6 +101,9 @@ export class Head {
 
   private unfold(id: string | null): void {
     this.open = id;
+    if (id !== "stores") this.from = null;
+    this.return.hidden = this.from === null;
+    if (this.shown) setText(this.return, this.ctx.word("back"));
     this.tiles.classList.toggle("unfolded", id !== null);
     for (const c of this.cards) {
       c.tile.setAttribute("aria-expanded", String(c.id === id));

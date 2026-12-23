@@ -60,7 +60,7 @@ def view(**over: object) -> r.Shown:
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
         "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q))],
         "bar": d.DayBar(claims=[], hands=None), "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None,
-        "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN)], "map": [], "sounds": [],
+        "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN), place(MILL)], "map": [], "sounds": [],
         "book": [], "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)],
         "own_words": own_words(),
     }

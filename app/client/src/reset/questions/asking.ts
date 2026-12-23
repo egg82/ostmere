@@ -14,9 +14,9 @@ export class Asking {
   given: Wire["Answer"] | null = null;
   /** The question the player was on isn't open any more, until they dismiss that or open another. */
   gone = false;
-  private id: string | null = null;
+  /** The questions opened one over another, each with its own step back. */
+  private readonly stack: { id: string; layer: Layer }[] = [];
   private list = false;
-  private readonly question = new Layer(() => { this.id = null; this.redraw(); });
   private readonly waiting = new Layer(() => { this.list = false; this.redraw(); });
 
   constructor(private readonly redraw: () => void) {}
@@ -25,11 +25,23 @@ export class Asking {
     return this.list;
   }
 
+  /** The one on top. Null: none is open. */
+  get current(): string | null {
+    return this.stack.at(-1)?.id ?? null;
+  }
+
+  has(id: string): boolean {
+    return this.stack.some((q) => q.id === id);
+  }
+
   open(id: string): void {
-    this.id = id;
     this.given = null;
     this.gone = false;
-    this.question.set(true);
+    if (this.current !== id) {
+      const layer = new Layer(() => { this.drop(layer); this.redraw(); });
+      this.stack.push({ id, layer });
+      layer.set(true);
+    }
     this.redraw();
   }
 
@@ -45,23 +57,37 @@ export class Asking {
     this.redraw();
   }
 
-  /** Closes the question, `given` if it was answered. */
+  /** Closes the question on top, `given` if it was answered. */
   close(given: Wire["Answer"] | null = null): void {
-    this.id = null;
     this.given = given;
-    this.question.set(false);
+    const top = this.stack.at(-1);
+    if (top) this.drop(top.layer);
     this.redraw();
+  }
+
+  /** The player went to a card: nothing stays open over it. */
+  closeAll(): void {
+    for (const q of [...this.stack].reverse()) this.drop(q.layer);
+    this.list = false;
+    this.waiting.set(false);
   }
 
   /** The question that is open, as it is in this view. One that has gone from the view is closed. */
   asked(view: View): Asked | null {
-    if (this.id === null) return null;
-    const found = [...view.questions, ...view.changeable].find((q) => q.question === this.id) ?? null;
+    const top = this.stack.at(-1);
+    if (!top) return null;
+    const found = [...view.questions, ...view.changeable].find((q) => q.question === top.id) ?? null;
     if (!found) {
-      this.id = null;
       this.gone = true;
-      this.question.set(false);
+      this.drop(top.layer);
+      return this.asked(view);
     }
     return found;
+  }
+
+  private drop(layer: Layer): void {
+    const at = this.stack.findIndex((q) => q.layer === layer);
+    if (at >= 0) this.stack.splice(at, 1);
+    layer.set(false);
   }
 }

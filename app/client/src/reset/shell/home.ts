@@ -12,8 +12,6 @@ import type { Screen, ScreenContext, View, Where } from "./screen";
 import type { WordId } from "./words";
 
 export interface TabContext extends ScreenContext {
-  /** Goes to a place's own page. */
-  toPlace(place: string): void;
   /** Opens the mix page on this person's day, over the tab. */
   toDay(owner: string): void;
 }
@@ -61,7 +59,7 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
     button.addEventListener("click", () => { go(row.id); });
     return { row, button, word, count, tab: null as Tab | null };
   });
-  const tabCtx: TabContext = { ...ctx, toPlace: (place) => goTo({ page: "place", id: place }), toDay };
+  const tabCtx: TabContext = { ...ctx, toDay };
   nav.append(...tabs.map((t) => t.button));
   node.append(newest.node, notes, talk.node, page, nav);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
@@ -72,10 +70,11 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
     if (view) day.open(owner, view);
   }
 
+  /** Only a card: a place opens over the page, and a store above it. */
   function goTo(to: Where): void {
     day.close();
-    go(to.page === "card" ? "work" : "town");   // until a place's page opens over the tab (#1044)
-    if (to.page === "card") open()?.tab?.showCard?.(to.id);
+    go("work");
+    open()?.tab?.showCard?.(to.id);
   }
 
   function go(id: TabRow["id"]): void {

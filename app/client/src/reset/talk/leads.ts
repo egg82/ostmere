@@ -9,19 +9,23 @@ type Go = () => void;
 /** Where this person is. Null: away from every place with a page, or nobody the player has met. */
 export function whereIs(view: View, person: string): Where | null {
   const at = view.people.find((p) => p.person === person)?.at_place ?? null;
-  return at && { page: "place", id: at.id };
+  return at && placeAt(view, at.id);
+}
+
+function placeAt(view: View, id: string): Where | null {
+  return view.places.some((p) => p.place === id) ? { page: "place", id } : null;
 }
 
 /** Where a card is shown: on the work page, or at the place it stands at. */
 function cardAt(view: View, id: string): Where | null {
   const card = view.cards.find((c) => c.card === id);
   if (!card) return null;
-  return card.group === null ? { page: "place", id: card.at_place.id } : { page: "card", id };
+  return card.group === null ? placeAt(view, card.at_place.id) : { page: "card", id };
 }
 
 export function pageOf(view: View, link: Link): Where | null {
   switch (link.to) {
-    case "place": return { page: "place", id: link.id };
+    case "place": return placeAt(view, link.id);
     case "card": return cardAt(view, link.id);
     case "person": return whereIs(view, link.id);
     case "store": return view.stores.some((s) => s.store === link.id) ? { page: "store", id: link.id } : null;
