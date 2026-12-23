@@ -15,7 +15,7 @@ def tell(work: Working, after: BeatId | None = None) -> tuple[Result, ...]:
     if not ready:
         return ()
     work.change(replace(work.story, owed=tuple(f for f in work.story.owed if f not in ready)))
-    return tuple(_result(work, finish) for finish in ready)
+    return tuple(_result(work, finish, after) for finish in ready)
 
 
 def _waits(work: Working, finish: Finish, after: BeatId | None) -> bool:
@@ -26,7 +26,7 @@ def _to_come(work: Working, beat: Beat) -> bool:
     return (beat.repeats or beat.id not in work.story.seen) and work.facts.holds(beat.when)
 
 
-def _result(work: Working, finish: Finish) -> Result:
+def _result(work: Working, finish: Finish, after: BeatId | None) -> Result:
     """A stage's own lines play once a game, and an outcome's each time."""
     once = tuple(x for x in versions(work.catalogue, f"{finish.card}@{finish.stage}", work.facts) if x.id not in work.story.said)
     ended = versions(work.catalogue, f"{finish.card}={finish.outcome}", work.facts) if finish.outcome is not None else ()
@@ -35,7 +35,7 @@ def _result(work: Working, finish: Finish) -> Result:
         work.change(replace(work.story, said=work.story.said | {line.id for line in once}))
     for line in (*once, *ended):
         work.put(line.sets)
-    return Result(finish, said)
+    return Result(finish, said, after)
 
 
 def _said(work: Working, line: Line) -> Said:

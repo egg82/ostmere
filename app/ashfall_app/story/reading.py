@@ -71,8 +71,7 @@ class Working:
     def __init__(self, story: Story, catalogue: Catalogue, rest: Rest, now: Since) -> None:
         self.catalogue, self.now, self.rest = catalogue, now, rest
         self._source = StorySource(story, catalogue, now, rest)
-        self.facts = KeptFacts({str(s.id): s.rule for s in catalogue.states.values() if s.rule is not None},
-                               {str(b.id): b.when for b in catalogue.beats.values()}, self._source)
+        self.facts = KeptFacts(catalogue.rules, catalogue.whens, self._source)
         self.changed = frozenset[Name]()
 
     @property

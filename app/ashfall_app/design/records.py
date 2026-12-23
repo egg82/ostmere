@@ -7,7 +7,7 @@ from fractions import Fraction
 
 from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from .cards import Sets
-from .conditions import Cases, Condition, Value
+from .conditions import ALWAYS, Cases, Condition, Value
 from .effects import Bound, Effect
 from .ids import BeatId, PersonId, PlaceId, StateId, StretchId, SumId
 
@@ -32,7 +32,7 @@ class StateDef:
     nightly: tuple[Condition, Fraction] | None = None
     """The stones each night takes while the condition holds. The state is whether there were too few."""
     hushes: StretchId | None = None
-    """The state's own stretch, if it hushes. While it holds, every line and scene of an earlier stretch waits (EN12)."""
+    """The state's own stretch, if it hushes. While it holds, all daily talk waits, and every scene of an earlier stretch (EN12)."""
     on_board: str | None = None
 
 
@@ -90,6 +90,9 @@ class Beat:
     moves: tuple[Move, ...] = ()
     reopens: tuple[tuple[Condition, CardId], ...] = ()
     clears: tuple[Clear, ...] = ()
+    hush: Condition = ALWAYS
+    """That no later stretch's `hushes` state holds (EN12). Apart from `when`, since a result still waits for a scene that is
+    only hushed (EN22)."""
 
 
 class Slot(Enum):

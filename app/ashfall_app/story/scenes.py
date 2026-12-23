@@ -23,11 +23,12 @@ a scene or an answer, is asked for as it happens."""
 
 def picks(work: Working, after_night: bool, just_back: bool) -> tuple[BeatId, ...]:
     """What this visit plays, in story order: every scene a card brought and the first few that were waiting, or just back from
-    days away one of them all, a card's first. Waiting scenes that were picked and never read to the end take up the room."""
+    days away one of them all, a card's first. Scenes that were picked and never read to the end come before these and take up
+    the room."""
     ready = [b for b in work.catalogue.beats.values() if not b.at_once and _can_play(b, work, after_night)]
     brought = [b.id for b in ready if isinstance(b.lands, OnStage)]
-    waiting = [b.id for b in ready if not isinstance(b.lands, OnStage)][:max(0, WAITING_SCENES - _unread(work))]
-    plays = [*brought, *waiting][:1 if just_back else None]
+    waiting = [b.id for b in ready if not isinstance(b.lands, OnStage)][:max(0, WAITING_SCENES - _unread(work, waiting=True))]
+    plays = [*brought, *waiting][:max(0, 1 - _unread(work)) if just_back else None]
     return tuple(b.id for b in ready if b.id in plays)
 
 
@@ -38,7 +39,9 @@ def at_once(work: Working, after_night: bool, played: tuple[BeatId, ...]) -> Bea
 
 
 def kept_away(beat: Beat, work: Working) -> bool:
-    """Somebody the scene can't do without is out on a job (EN19)."""
+    """The town is hushed (EN12), or somebody the scene can't do without is out on a job (EN19)."""
+    if not work.facts.holds(beat.hush):
+        return True
     speakers = {PersonId(line.who) for line in _lines(beat, work)} & set(beat.who)
     needed = speakers | set(beat.waits_for) | ({PLAYER} & set(beat.who))
     jobs = {card for person in needed if (card := work.facts.busy(person)) is not None}
@@ -93,9 +96,10 @@ def _lines(beat: Beat, work: Working) -> tuple[Line, ...]:
     return () if where is None else versions(work.catalogue, str(where), work.facts)
 
 
-def _unread(work: Working) -> int:
+def _unread(work: Working, waiting: bool = False) -> int:
+    """`waiting` leaves out those a card brought."""
     beats = (work.catalogue.beats[scene.beat] for scene in work.story.unshown if scene.beat in work.catalogue.beats)
-    return sum(not b.at_once and not isinstance(b.lands, OnStage) for b in beats)
+    return sum(not b.at_once and not (waiting and isinstance(b.lands, OnStage)) for b in beats)
 
 
 def _count(work: Working, name: StateId) -> int:

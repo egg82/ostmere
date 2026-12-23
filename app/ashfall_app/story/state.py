@@ -98,6 +98,8 @@ class Result:
 
     finish: Finish
     lines: tuple[Said, ...]
+    after: BeatId | None = None
+    """The scene of this visit that it plays after. None is before them all, once coming home is done (EN22, EN24)."""
 
 
 @dataclass(frozen=True)

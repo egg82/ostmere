@@ -1,10 +1,11 @@
 """The catalogue: every record of content/reset/sheets, compiled, in one file in the image. Nothing else holds content."""
 from collections.abc import Mapping
 from dataclasses import dataclass
+from functools import cached_property
 
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
 from .cards import BillLine, Card, Crew
-from .conditions import Cases
+from .conditions import Cases, Condition, Join, Value
 from .effects import Effect
 from .ids import BeatId, EffectId, PersonId, StateId, SumId
 from .records import Beat, Line, Question, Screen, Slot, StateDef, Stretch
@@ -56,3 +57,12 @@ class Catalogue:
     reserved: frozenset[str]
     """Ids a release had and this one doesn't. The compile refuses to reuse one (EN77)."""
 
+    @cached_property
+    def rules(self) -> Mapping[str, Cases[Value]]:
+        """Each worked-out state's rule."""
+        return {str(s.id): s.rule for s in self.states.values() if s.rule is not None}
+
+    @cached_property
+    def whens(self) -> Mapping[str, Condition]:
+        """What has to hold for each scene to play, a hush included: what `waits:` reads."""
+        return {str(b.id): Join(True, (b.when, b.hush)) for b in self.beats.values()}
