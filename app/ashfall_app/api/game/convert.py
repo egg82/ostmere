@@ -30,6 +30,7 @@ def wire_view(v: View) -> view.View:
         picture=None if v.picture is None else picture(n, v.picture), people=people(n, v.people), places=places(n, v.places),
         map=[sheet(n, s) for s in v.map], rim_top=list(v.rim_top), rim_under=list(v.rim_under), book=book_marks(v.book), sounds=[sound(s) for s in v.sounds],
         screens=[around.Screen(screen=s.screen, new=s.new) for s in v.screens],
+        opened=None if v.opened is None else around.Opened(open_parts=list(v.opened.parts), open_skills=list(v.opened.skills)),
         own_words=[view.Word(word=k, text=t) for k, t in v.words.items()],
     )
 

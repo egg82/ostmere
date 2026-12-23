@@ -1,5 +1,6 @@
 """The goal, the season, stores, skills, roads and the season's bill."""
 from ...design.opening.needs import Tone
+from ...design.opening.opens import PagePart
 from ...game.work import ScreenKind
 from .base import Amount, At, Id, Motion, Rate, Share, Thing, Units, Wire, Words
 from .days import Bill
@@ -113,6 +114,13 @@ class Felt(Wire):
     costs_now: Words
     """What it costs while it is on, drawn beside the name."""
     tone: Tone
+
+
+class Opened(Wire):
+    """What of the page has opened, in the opening. A store that hasn't isn't sent at all."""
+
+    open_parts: list[PagePart]
+    open_skills: list[Id]
 
 
 class BillCard(Wire):

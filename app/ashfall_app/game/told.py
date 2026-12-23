@@ -2,9 +2,11 @@
 from dataclasses import dataclass
 from enum import Enum
 
-from ..design.ids import BeatId, OutcomeId, PersonId
+from ..design.ids import BeatId, OutcomeId, PersonId, StateId
+from ..design.opening.needs import Tone
+from ..design.opening.opens import PagePart
 from ..design.records import HomePart
-from ..engine.core.ids import CardId, LineKey, StoreId
+from ..engine.core.ids import CardId, LineKey, SkillId, StoreId
 from .drawn import Picture
 
 
@@ -145,3 +147,22 @@ class PartView:
     part: BookPart
     title: str
     pages: tuple[PageView, ...]
+
+
+@dataclass(frozen=True)
+class FeltView:
+    """A need of the player's own that is on (cold, hungry, tired)."""
+
+    state: StateId
+    name: str
+    cost: str
+    """What it costs while it is on, its number filled in."""
+    tone: Tone
+
+
+@dataclass(frozen=True)
+class OpenView:
+    """What of the page has opened."""
+
+    parts: tuple[PagePart, ...]
+    skills: tuple[SkillId, ...]

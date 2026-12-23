@@ -55,7 +55,8 @@ class Question(Wire):
     place: Id
     paragraphs: list[Words]
     answers: list[Answer]
-    told: Words
+    told: Words | None
+    """What follows from answering. Null: nothing is said of it."""
     asked_at: At
     new: bool
     again: bool
@@ -76,7 +77,7 @@ class Changeable(Wire):
     """On this person's page. Null: on the place's."""
     paragraphs: list[Words]
     answers: list[Answer]
-    told: Words
+    told: Words | None
 
 
 class Stage(Wire):

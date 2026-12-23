@@ -1,5 +1,5 @@
 """Everything on screen."""
-from .around import BillCard, Felt, Goal, Landing, NeedBar, Road, Screen, Season, Skill, Store
+from .around import BillCard, Felt, Goal, Landing, NeedBar, Opened, Road, Screen, Season, Skill, Store
 from .base import At, Id, Wire, Words
 from .days import Day, DayBar, Mix, OrderRows, PartyChoice
 from .picture import MapSheet, Person, Picture, Place, Sound
@@ -67,4 +67,6 @@ class View(Wire):
     book: BookMarks
     sounds: list[Sound]
     screens: list[Screen]
+    opened: Opened | None
+    """Null: the opening is over, and all of it is open."""
     own_words: list[Word]

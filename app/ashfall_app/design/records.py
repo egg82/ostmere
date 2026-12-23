@@ -210,7 +210,8 @@ class Question:
     when: Condition
     who: tuple[PersonId, ...]
     place: PlaceId
-    told: LineKey
+    told: LineKey | None
+    """What follows from answering. None: a question of the opening, which says nothing beside its own words."""
     answers: tuple[Answer, ...]
     left: Left | None
     holds: LineKey | None

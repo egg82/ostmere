@@ -476,7 +476,7 @@ export interface components {
             paragraphs: components["schemas"]["Words"][];
             /** Answers */
             answers: components["schemas"]["Answer"][];
-            told: components["schemas"]["Words"];
+            told: components["schemas"]["Words"] | null;
         };
         /**
          * Chapter
@@ -872,6 +872,16 @@ export interface components {
              */
             arriving: boolean;
         };
+        /**
+         * Opened
+         * @description What of the page has opened, in the opening. A store that hasn't isn't sent at all.
+         */
+        Opened: {
+            /** Open Parts */
+            open_parts: components["schemas"]["PagePart"][];
+            /** Open Skills */
+            open_skills: components["schemas"]["Id"][];
+        };
         /** Option */
         Option: {
             option: components["schemas"]["Id"];
@@ -904,6 +914,12 @@ export interface components {
              */
             kind: "otherwise";
         };
+        /**
+         * PagePart
+         * @description A part of the page, by the id of the opening's `screen` record that says when it opens.
+         * @enum {string}
+         */
+        PagePart: "book" | "mix" | "ring" | "ledger" | "craft";
         Part: components["schemas"]["CardPart"] | components["schemas"]["MixPart"];
         /**
          * Party
@@ -1141,7 +1157,8 @@ export interface components {
             paragraphs: components["schemas"]["Words"][];
             /** Answers */
             answers: components["schemas"]["Answer"][];
-            told: components["schemas"]["Words"];
+            /** @description What follows from answering. Null: nothing is said of it. */
+            told: components["schemas"]["Words"] | null;
             asked_at: components["schemas"]["At"];
             /** New */
             new: boolean;
@@ -1639,6 +1656,8 @@ export interface components {
             sounds: components["schemas"]["Sound"][];
             /** Screens */
             screens: components["schemas"]["Screen"][];
+            /** @description Null: the opening is over, and all of it is open. */
+            opened: components["schemas"]["Opened"] | null;
             /** Own Words */
             own_words: components["schemas"]["Word"][];
         };

@@ -27,12 +27,12 @@ def reasons(d: Desk, refusals: Iterable[Refusal]) -> dict[LineKey, str]:
 
 def _question(d: Desk, shown: Shown) -> QuestionView:
     q, on = shown.question, shown.asked
-    taken = {q.told, *((q.holds,) if q.holds else ()), *(k for a in (*q.answers, *q.changes) for k in a.card),
+    taken = {*((q.told,) if q.told else ()), *((q.holds,) if q.holds else ()), *(k for a in (*q.answers, *q.changes) for k in a.card),
              *(case.value for a in (*q.answers, *q.changes) for case in a.greys)}
     own = questions_lines(d, f"card:{q.id}", {d.words.seats[k] for k in taken if k in d.words.seats})
     first = on.first.dawn if on else d.save.story.answered[q.id].at.dawn if q.id in d.save.story.answered else 0
     return QuestionView(
-        question=q.id, lines=own, answers=tuple(_answer(d, c) for c in shown.choices), told=d.line(q.told), change=on is None,
+        question=q.id, lines=own, answers=tuple(_answer(d, c) for c in shown.choices), told=d.line(q.told) if q.told else None, change=on is None,
         asks=q.who, place=q.place, about=None, asked_at=max(0, d.save.calendar.first_dawn + (first - 1) * DAY),
         new=q.id not in d.real.page.looked.questions, again=on is not None and on.again, holds=d.line(q.holds) if q.holds else None,
         soon=q.left is not None and q.left.soon, links=())

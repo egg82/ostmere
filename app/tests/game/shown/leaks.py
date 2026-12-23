@@ -141,7 +141,7 @@ def _held(catalogue: Catalogue, facts: Facts, where: str, held: bool) -> Iterato
 
 def _answers(catalogue: Catalogue, facts: Facts, name: OfferId, held: bool) -> Iterator[str]:
     q = catalogue.questions[name]
-    keys = {q.told, *([q.holds] if q.holds else [])}
+    keys = {*([q.told] if q.told else []), *([q.holds] if q.holds else [])}
     for a in (*q.answers, *q.changes):
         greyed = next((c.value for c in a.greys if facts.holds(c.when)), None)
         if held or facts.holds(a.when) or greyed or _stands(facts, a.sets):

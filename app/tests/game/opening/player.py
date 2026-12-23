@@ -157,6 +157,8 @@ class Player:
     def opens(self, at: int) -> None:
         shown = view(self.save, self.made)
         now = {("card", str(c.card)) for c in shown.cards} | {("store", str(s.store)) for s in shown.stores}
+        if shown.opened:
+            now |= {("feature", p.value) for p in shown.opened.parts} | {("skill", str(s)) for s in shown.opened.skills}
         for what, name in sorted(now - self.open):
             self.note(at, "opens", name, what=what)
         self.open |= now

@@ -1407,7 +1407,14 @@
             "type": "array"
           },
           "told": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -2556,6 +2563,32 @@
         "title": "OpenRequest",
         "type": "object"
       },
+      "Opened": {
+        "additionalProperties": false,
+        "description": "What of the page has opened, in the opening. A store that hasn't isn't sent at all.",
+        "properties": {
+          "open_parts": {
+            "items": {
+              "$ref": "#/components/schemas/PagePart"
+            },
+            "title": "Open Parts",
+            "type": "array"
+          },
+          "open_skills": {
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Open Skills",
+            "type": "array"
+          }
+        },
+        "required": [
+          "open_parts",
+          "open_skills"
+        ],
+        "title": "Opened",
+        "type": "object"
+      },
       "Option": {
         "additionalProperties": false,
         "properties": {
@@ -2632,6 +2665,18 @@
         ],
         "title": "Otherwise",
         "type": "object"
+      },
+      "PagePart": {
+        "description": "A part of the page, by the id of the opening's `screen` record that says when it opens.",
+        "enum": [
+          "book",
+          "mix",
+          "ring",
+          "ledger",
+          "craft"
+        ],
+        "title": "PagePart",
+        "type": "string"
       },
       "Part": {
         "discriminator": {
@@ -3335,7 +3380,15 @@
             "type": "array"
           },
           "told": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What follows from answering. Null: nothing is said of it."
           },
           "asked_at": {
             "$ref": "#/components/schemas/At"
@@ -4721,6 +4774,17 @@
             "title": "Screens",
             "type": "array"
           },
+          "opened": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Opened"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: the opening is over, and all of it is open."
+          },
           "own_words": {
             "items": {
               "$ref": "#/components/schemas/Word"
@@ -4765,6 +4829,7 @@
           "book",
           "sounds",
           "screens",
+          "opened",
           "own_words"
         ],
         "title": "View",

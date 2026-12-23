@@ -13,7 +13,7 @@ from ashfall_app.engine.core.segments import Segment
 from ashfall_app.economy.state import CardState
 from ashfall_app.game.api import advance, view
 from ashfall_app.game.save import Save
-from ashfall_app.game.screen import FeltView
+from ashfall_app.game.told import FeltView
 from tests.api.reset.view_made import made_view
 from tests.game.joined import book, start
 from tests.game.opening.player import begun, catalogue
