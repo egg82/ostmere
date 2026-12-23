@@ -22,8 +22,9 @@ def main(args: list[str]) -> int:
     if not files:
         print(f"{sheets}: no sheets", file=sys.stderr)
         return 1
+    released = (sheets.parent / "released.jsonl").read_text(encoding="utf-8")
     try:
-        text = dump(compile_sheets(files))
+        text = dump(compile_sheets(files, released))
     except CatalogueError as fault:
         print(*fault.problems, f"{len(fault.problems)} faults, nothing written", sep="\n", file=sys.stderr)
         return 1

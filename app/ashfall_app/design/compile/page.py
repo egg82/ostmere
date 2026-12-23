@@ -2,8 +2,8 @@
 from collections import Counter
 from typing import Any
 
-from ..conditions import ALWAYS, Case, Cases, Condition
-from ..ids import PersonId
+from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Fact, Op
+from ..ids import PersonId, StretchId
 from ..records import Screen
 from .census import DROPPED
 from .source import Json, Source, is_list, is_record
@@ -13,6 +13,10 @@ KINDS = ("scene", "people", "screen", "spots", "pictures", "pieces", "ui-words",
 WHENS = ("when", "opens")
 NAMES = {"screen": ("same_as", "ends", "keeps"), "scene": ("takes_over",)}
 """Fields that name records of the same kind."""
+WHERE = {"isabella": "pair_at"}
+"""Whoever's place is kept by a state that isn't `<person>_is`."""
+TOWN = frozenset({"town", "hall", "cellar", "stream", "slope"})
+"""The pictures that show the town, for anybody no state places."""
 
 
 class Pages:
@@ -39,7 +43,7 @@ class Pages:
         when: Condition = ALWAYS if kind == "spots" else self.src.when(r.get("when", r.get("opens")))
         fields = {k: self.field(kind, at, k, v) for k, v in r.items() if k not in dropped}
         name = f"{r['kind']}:{r[key]}" if kind == "ui-words" else self.ident(kind, at, r[key])
-        return Screen(kind, name, self.src.opened(at, when) if at else when, fields)
+        return Screen(kind, name, self.src.opened(at, when) if at else when, fields, StretchId(at))
 
     def field(self, kind: str, at: str, key: str, value: Any) -> object:
         if key in NAMES.get(kind, ()):
@@ -68,7 +72,22 @@ class Pages:
         return sorted(self.src.rows["people"], key=lambda row: -self.src.stretches[row[0]].order)
 
     def roster(self) -> dict[PersonId, Cases[bool]]:
+        """Whether each is in town: what a state that places them says, else whether the first record that holds has them
+        by day at a spot in one of the town's pictures."""
+        states = {r["id"] for _, r in self.src.rows["states"]}
+        drawn = {r["id"]: r["picture"] in TOWN for _, r in self.src.rows["spots"]}
         out: dict[PersonId, list[Case[bool]]] = {PersonId(r["person"]): [] for _, r in self.src.rows["people"]}
+        first = {PersonId(r["person"]): at for at, r in self.latest()}
+        for person, cases in out.items():
+            state = WHERE.get(person, f"{person}_is")
+            if state in states:
+                cases.append(Case(self.src.opened(first[person], Atom(Fact.STATE, state, Op.IS, "town")), True))
+        placed = {person for person, cases in out.items() if cases}
         for at, r in self.latest():
-            out[PersonId(r["person"])].append(Case(self.src.opened(at, self.src.when(r["when"])), r["day"] is not None))
+            if r["person"] in placed:
+                continue
+            when = self.src.when(r["when"])
+            spots = self.src.cases(r["day"]["spot"], "spot", lambda s: drawn[s]) if r["day"] else ()
+            out[PersonId(r["person"])] += [*(Case(self.src.opened(at, when, c.when), c.value) for c in spots),
+                                           Case(self.src.opened(at, when), False)]
         return {person: tuple(cases) for person, cases in out.items()}

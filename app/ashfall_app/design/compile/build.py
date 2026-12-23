@@ -14,9 +14,10 @@ from ..ids import BeatId, EffectId, SumId
 from ..sum_index import Bad, Index
 from ..sum_language import parse as parse_sum
 from ..targets import Targets
-from . import story
+from . import checks, story
 from .cards import Cards
 from .census import census
+from .given import given
 from .page import Pages
 from .source import Json, Source, read
 
@@ -117,9 +118,13 @@ def _unique(src: Source, kind: str) -> Iterator[str]:
         seen.add(r["id"])
 
 
-def compile_sheets(files: Mapping[str, str]) -> Catalogue:
-    """The sheets, as path under content/reset/sheets to text. Raises CatalogueError with every fault found."""
+def compile_sheets(files: Mapping[str, str], released: str = "") -> Catalogue:
+    """The sheets, as path under content/reset/sheets to text, and the text of content/reset/released.jsonl. Raises
+    CatalogueError with every fault found. The checks run once every record compiles: one that is missing would trip them."""
     made, problems = compile_found(files)
+    ids = checks.read_released(released)
+    made = replace(made, reserved=frozenset(i for i, kept in ids.items() if not kept))
+    problems = problems or checks.problems(made, ids)
     if problems:
         raise CatalogueError(problems)
     return made
@@ -140,11 +145,12 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
     lines = [line for _, line in src.each("lines", texts.line)]
     order = src.stretches
     crews = [(order[at].order, crew) for at, r in rows["crews"] for _, crew in [("", cards.crew(at, r))]]
+    states = {s.id: s for _, s in src.each("states", lambda at, r: story.state(src, at, r))}
+    beats = {b.id: b for _, b in src.each("beats", lambda at, r: story.beat(src, at, r))}
+    questions = {q.id: q for _, q in src.each("offers", asked.question)}
     made = Catalogue(
-        digest(files), tuple(order.values()),
-        {s.id: s for _, s in src.each("states", lambda at, r: story.state(src, at, r))},
-        {b.id: b for _, b in src.each("beats", lambda at, r: story.beat(src, at, r))},
-        {q.id: q for _, q in src.each("offers", asked.question)}, {c.id: c for _, c in src.each("play", cards.card)},
+        digest(files), tuple(order.values()), states | given(questions.values()), beats, questions,
+        {c.id: c for _, c in src.each("play", cards.card)},
         tuple(crew for _, crew in sorted(crews, key=lambda c: -c[0])), pages.roster(), effects,
         tuple(b for _, b in src.each("bill", cards.bill)), story.by_place(src, lines), frozenset(line.id for line in lines),
         frozenset(StoreId(i) for i in src.targets.known.ids["store"]), sums.made, pages.all(), frozenset())
