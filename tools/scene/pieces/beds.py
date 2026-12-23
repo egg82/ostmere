@@ -53,7 +53,7 @@ def white() -> Image.Image:
     for row in range(1, sown.ROWS + 1):
         whole.alpha_composite(sown.turned(row))
     whole.alpha_composite(sown.beds(GREEN))
-    drawn = whole.getchannel("A").point(lambda a: 255 if a else 0)
+    drawn = kit.point(whole.getchannel("A"), lambda a: 255 if a else 0)
     box = drawn.getbbox()
     assert box is not None
     inside = drawn.filter(ImageFilter.MaxFilter(FAR)).filter(ImageFilter.MinFilter(FAR))
@@ -62,8 +62,9 @@ def white() -> Image.Image:
         ring = ImageChops.subtract(drawn.filter(ImageFilter.MaxFilter(width)), inside)
         ring.paste(0, (0, box[3], ring.width, ring.height))
         grain = Image.new("L", (ring.width // 2, ring.height // 2))
-        grain.putdata([alpha if rng.random() < thick else 0 for _ in range(grain.width * grain.height)])
+        for n in range(grain.width * grain.height):
+            grain.putpixel((n % grain.width, n // grain.width), alpha if rng.random() < thick else 0)
         frost = Image.new("RGBA", ring.size, (*FROST, 0))
-        frost.putalpha(ImageChops.multiply(ring, grain.resize(ring.size, Image.Resampling.NEAREST)))
+        frost.putalpha(ImageChops.multiply(ring, kit.resize(grain, ring.size)))
         out.alpha_composite(frost)
     return out

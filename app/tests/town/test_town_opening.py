@@ -28,7 +28,7 @@ def test_the_player_is_where_the_opening_has_them_by(state: dict[str, Any], stan
 def test_with_a_lean_to_they_sit_on_the_stool_by_day_and_lie_under_it_by_night(light: Light, stands: tuple[int, int],
                                                                                monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(sheets, "STRETCHES", ("i-0",))
-    built = LIT | {"done__make_stool": True, "stage__build_lean_to": 1, "done__build_lean_to": True}
+    built: dict[str, Any] = LIT | {"done__make_stool": True, "stage__build_lean_to": 1, "done__build_lean_to": True}
     seen = sheets.look(compiled(), light=light, state__player_is="town", **built)
     assert seen is not None
     assert [(f.x, f.y) for f in seen.figures if f.person == "player"] == [stands]
