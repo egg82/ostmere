@@ -11,7 +11,8 @@ CARRIED = {
     "stretch": "id opens ends closes[].when closes[].offers closes[].cards closes[].talk drops_waiting",
     "states": "id kind values start rule[].when rule[].value fixed odd hushes nightly.when nightly.stones on_board goes_out[].when goes_out[].rates",
     "thresholds": "state measures of set level ends",
-    "needs": "need fill.rate fill.card fill.amount fill.times[].when fill.times[].by slows.state slows.when slows.hands",
+    "needs": "need fill.rate fill.card fill.amount fill.times[].when fill.times[].by slows.state slows.when slows.hands "
+             "told.state told.opens told.tone told.rate",
     "beats": "id when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
              "takes[].when takes[].what takes[].each takes[].amount takes[].leaves says repeats at_once waits_for "
              "reopens[].when reopens[].card clears[].when clears[].scene clears[].states bill_from",

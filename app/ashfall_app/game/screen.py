@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from ..design.conditions import Value
 from ..design.effects import Target
 from ..design.ids import BillId, ConsumerId, EffectId, PersonId, PlaceId, StateId
+from ..design.opening.needs import Tone
 from ..economy.state import Mix, Orders
 from ..economy.steps import Forecast as Forecast
 from ..economy.steps import Landing, Odds
@@ -231,6 +232,17 @@ class NeedView:
 
 
 @dataclass(frozen=True)
+class FeltView:
+    """A need of the player's own that is on (cold, hungry, tired)."""
+
+    state: StateId
+    name: str
+    cost: str
+    """What it costs while it is on, its number filled in."""
+    tone: Tone
+
+
+@dataclass(frozen=True)
 class View:
     """What is on screen now, words filled in, and nothing more. No id, line or condition of a record that isn't on screen is
     in it."""
@@ -280,6 +292,8 @@ class View:
     """The player's first."""
     greyed_mixes: Mapping[MixId, CardId]
     """Each with the retired card it holds (SC43)."""
+    felt: tuple[FeltView, ...] = ()
+    """In the sheets' order. `needs` is what places need, and these are the player's own."""
     rim_top: tuple[str, ...] = ()
     """The Rim screen's own words, over its bars (SC36). They aren't also among `notes`."""
     rim_under: tuple[str, ...] = ()

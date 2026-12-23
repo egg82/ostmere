@@ -1,15 +1,3 @@
-{"kind": "chips", "id": "cold", "field": "label_key", "value": "chip_cold", "part": "F1h"}
-{"kind": "chips", "id": "cold", "field": "cost_key", "value": "chip_cold_cost", "part": "F1h"}
-{"kind": "chips", "id": "cold", "field": "tone", "value": "cold", "part": "F1h"}
-{"kind": "chips", "id": "cold", "field": "opens", "value": "done:strike_fire", "part": "F1h"}
-{"kind": "chips", "id": "hungry", "field": "label_key", "value": "chip_hungry", "part": "F1h"}
-{"kind": "chips", "id": "hungry", "field": "cost_key", "value": "chip_hungry_cost", "part": "F1h"}
-{"kind": "chips", "id": "hungry", "field": "tone", "value": "hungry", "part": "F1h"}
-{"kind": "chips", "id": "hungry", "field": "opens", "value": "always", "part": "F1h"}
-{"kind": "chips", "id": "tired", "field": "label_key", "value": "chip_tired", "part": "F1h"}
-{"kind": "chips", "id": "tired", "field": "cost_key", "value": "chip_tired_cost", "part": "F1h"}
-{"kind": "chips", "id": "tired", "field": "tone", "value": "tired", "part": "F1h"}
-{"kind": "chips", "id": "tired", "field": "opens", "value": "always", "part": "F1h"}
 {"kind": "stores", "id": "damp_wood", "field": "opens", "value": "seen:t_first_wood", "part": "F1h"}
 {"kind": "stores", "id": "dry_wood", "field": "opens", "value": "seen:t_wall", "part": "F1h"}
 {"kind": "stores", "id": "stones", "field": "opens", "value": "seen:t_nail", "part": "F1h"}

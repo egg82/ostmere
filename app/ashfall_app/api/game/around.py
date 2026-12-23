@@ -1,4 +1,5 @@
 """The goal, the season, stores, skills, roads and the season's bill."""
+from ...design.opening.needs import Tone
 from ...game.work import ScreenKind
 from .base import Amount, At, Id, Motion, Rate, Share, Thing, Units, Wire, Words
 from .days import Bill
@@ -102,6 +103,16 @@ class NeedBar(Wire):
     on_road_units: int
     short_at: At | None
     """Null: it doesn't go short. The lowest goes first."""
+
+
+class Felt(Wire):
+    """A need of the player's own that is on: a chip at the head of the page. One that is off or hasn't opened isn't sent."""
+
+    need: Id
+    name: Words
+    costs_now: Words
+    """What it costs while it is on, drawn beside the name."""
+    tone: Tone
 
 
 class BillCard(Wire):

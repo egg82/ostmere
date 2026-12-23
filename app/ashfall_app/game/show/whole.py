@@ -11,6 +11,7 @@ from .bill import bill
 from .book import book
 from .cards import cards
 from .desk import desk
+from .felt import felt
 from .names import names
 from .places import TOWN, page_name, places, screens
 
@@ -21,7 +22,7 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
     scene, home, ended, talk, greyed = said.scene(d), said.home(d), said.ended(d), said.talk(d), hands.greyed(d)
     lines = (*(scene.lines if scene else ()), *home, *talk, *(x for e in ended for x in e.lines))
     moved = [s for s, _ in scene.moved] if scene else []
-    refusals = [a.refusal for q in asked for a in q.answers if a.refusal] + ([refusal] if refusal else [])
+    refusals = [a.refusal for q in asked for a in q.answers if a.refusal] + [c.lacks for c in jobs if c.lacks] + ([refusal] if refusal else [])
     words: Mapping[str, str] = {**d.words.page, **questions.reasons(d, refusals)}
     there = places(d)
     town, costs = page_name(d, TOWN), bill(d)
@@ -31,4 +32,4 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
         questions=asked, day=bar, mixes=hands.mixes(d), orders=hands.orders(d), bill=costs, raids=(), needs=(), words=words,
         town=town, names=names(d, jobs, asked, stores, ended, days, bar.claims, moved, lines, greyed.values(), [p.place for p in there], refusals, costs),
         home=home, scene=scene, end=None, ended=ended, talk=talk, notes=said.notes(d), book=book(d), goal_links=(), landings=(),
-        picture=None, people=(), places=there, map=(), sounds=(), screens=screens(d), days=days, greyed_mixes=greyed)
+        picture=None, people=(), places=there, map=(), sounds=(), screens=screens(d), days=days, greyed_mixes=greyed, felt=felt(d))

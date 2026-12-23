@@ -793,11 +793,20 @@
             },
             "title": "Short",
             "type": "array"
+          },
+          "waits_for": {
+            "description": "What else a card of the opening waits for. `reason` is then only that it can't be done now: the sheets have no words for each.",
+            "items": {
+              "$ref": "#/components/schemas/Wait"
+            },
+            "title": "Waits For",
+            "type": "array"
           }
         },
         "required": [
           "reason",
-          "short"
+          "short",
+          "waits_for"
         ],
         "title": "Block",
         "type": "object"
@@ -1163,6 +1172,17 @@
               }
             ],
             "description": "What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked."
+          },
+          "blocked": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Block"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why a tap would be refused now, for a card of the opening: its button is grey, and `one_tap` is null. Null: nothing is in the way,\nor the card says so in `price` and `stages`."
           }
         },
         "required": [
@@ -1188,7 +1208,8 @@
           "count",
           "links",
           "work",
-          "one_tap"
+          "one_tap",
+          "blocked"
         ],
         "title": "Card",
         "type": "object"
@@ -1664,6 +1685,33 @@
         ],
         "title": "ErrorCode",
         "type": "string"
+      },
+      "Felt": {
+        "additionalProperties": false,
+        "description": "A need of the player's own that is on: a chip at the head of the page. One that is off or hasn't opened isn't sent.",
+        "properties": {
+          "need": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "costs_now": {
+            "$ref": "#/components/schemas/Words",
+            "description": "What it costs while it is on, drawn beside the name."
+          },
+          "tone": {
+            "$ref": "#/components/schemas/Tone"
+          }
+        },
+        "required": [
+          "need",
+          "name",
+          "costs_now",
+          "tone"
+        ],
+        "title": "Felt",
+        "type": "object"
       },
       "Figure": {
         "additionalProperties": false,
@@ -4400,6 +4448,16 @@
         "title": "Thing",
         "type": "object"
       },
+      "Tone": {
+        "description": "How the page colours a need.",
+        "enum": [
+          "cold",
+          "hungry",
+          "tired"
+        ],
+        "title": "Tone",
+        "type": "string"
+      },
       "Units": {
         "description": "An amount of a store in engine units: 3600000 to one item.",
         "type": "integer"
@@ -4576,7 +4634,16 @@
             "title": "Roads",
             "type": "array"
           },
+          "felt": {
+            "description": "The player's own needs, in the order to draw them. Empty: none is on.",
+            "items": {
+              "$ref": "#/components/schemas/Felt"
+            },
+            "title": "Felt",
+            "type": "array"
+          },
           "needs": {
+            "description": "What places need, for the Rim screen.",
             "items": {
               "$ref": "#/components/schemas/NeedBar"
             },
@@ -4681,6 +4748,7 @@
           "party_order",
           "bill",
           "roads",
+          "felt",
           "needs",
           "picture",
           "people",
@@ -4703,6 +4771,21 @@
           "journal"
         ],
         "title": "Voice",
+        "type": "string"
+      },
+      "Wait": {
+        "description": "Why a card's next stage hasn't started.",
+        "enum": [
+          "light",
+          "heat",
+          "needs",
+          "pile",
+          "tap",
+          "party",
+          "day",
+          "nothing"
+        ],
+        "title": "Wait",
         "type": "string"
       },
       "Waste": {

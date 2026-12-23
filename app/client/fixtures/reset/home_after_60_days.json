@@ -319,7 +319,8 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c01",
@@ -369,7 +370,8 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c02",
@@ -419,7 +421,8 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "one_tap": null,
+    "blocked": null
    }
   ],
   "stores": [
@@ -732,6 +735,7 @@
   "party_order": [],
   "bill": null,
   "roads": [],
+  "felt": [],
   "needs": [],
   "picture": {
    "drawing": "town",
