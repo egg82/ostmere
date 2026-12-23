@@ -25,6 +25,7 @@
 {"field": "per", "value": "night", "what": "every night"}
 {"field": "per", "value": "once", "what": "one time"}
 {"field": "per", "value": "season", "what": "once a season"}
+{"field": "per", "value": "used", "what": "for each one of what `for` says, as it is used, made, moved or turned into something else, never times how many there are"}
 {"field": "per", "value": "visit", "what": "every time it is visited"}
 {"field": "per", "value": "week", "what": "every seven days"}
 {"field": "unit", "value": "bad_nights", "what": "a count of bad nights"}

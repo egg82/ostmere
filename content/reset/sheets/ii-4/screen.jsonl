@@ -1,6 +1,6 @@
 {"id": "snd_drift", "when": "season=drift", "sound": "warm wind with grit in it", "piece": "gritty_wind", "asset": "gritty_wind", "why": "The Drift, all through", "plays": "bed"}
 {"id": "snd_hush", "when": "season=drift & !seen:fall", "sound": "no songs and no tools called to, only wind and shovels", "piece": ["gritty_wind", "spades", "spade_other"], "asset": ["gritty_wind", "spades", "spade_other"], "why": "The quiet day", "plays": "silence"}
-{"id": "snd_fall", "when": "seen:fall & !seen:fall_after", "sound": "poles cracking, a long fall, and then wind", "piece": "poles_fall", "why": "F2", "plays": "once"}
+{"id": "snd_fall", "when": "seen:fall & !seen:fall_after", "sound": "poles cracking, a long fall, and then wind", "piece": "poles_fall", "asset": "poles_fall", "why": "F2", "plays": "once"}
 {"id": "snd_fiddle", "when": "seen:open_supper & !seen:bucket", "sound": "one slow fiddle tune out of doors", "piece": "fiddle_phrase", "asset": "fiddle_phrase", "why": "SL37", "plays": "music"}
 {"id": "ash_hand", "when": "seen:bucket", "lines": ["card_ash_hand.1001"], "why": "Which ash is any use on a bed"}
 {"id": "standing_orders", "when": "seen:orders", "lines": ["card_orders.1002"], "why": "Standing orders, a feature of the party board"}
