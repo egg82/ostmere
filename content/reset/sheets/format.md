@@ -434,7 +434,8 @@ The first two days are the stretch `i-0`. The files and fields below, `second_da
   - `state`: it stays as it is set. `count`: it is set to `amount`.
   - `store`: what it holds goes into the store `to`. `share`: its share of every mix goes to the card `to`.
   - `card`: its finished stages stay. `build`: it ends, what it took of the stores in `back` is given back, and `leaves` is set if there was any.
-  - `outlives`: the card or rate goes on until `until`. `to` is the card that follows it, if one does.
+  - `outlives`: the card, rate or scene record goes on until `until`, which may name a later sheet's records. `to` is the card that follows it, if one does.
+    A scene record isn't drawn while its `until` holds, and is drawn again if it stops holding. `!always` is for one that stands for good.
 - A word that only the opening's `targets.jsonl` has can't be used by another stretch's rate.
 - `"lands": "now"` on a beat: the scene comes in the instant its `when` holds. It can't be `at_once` or `repeats`, and may have no words.
 - `"again": "tap"` on a card: each tap does it again.
