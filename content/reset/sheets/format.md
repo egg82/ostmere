@@ -194,6 +194,8 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - Dawn is at 05:00 on the player's own clock. It is dark for twelve hours, from 17:00 to dawn, in every season. A rate `for` `after_dark` acts in those hours and no others.
 - A daily claim in hand-hours is a line of its own in the mix, filled before the shares the player sets. If there aren't the hands for it, nothing happens and nothing is owed.
 - A rate `on` a `share` with `op` `set` is where a card's share starts, and no claim: each time its `when` comes to hold it raises the share to `amount`, or takes it back to nothing if that is 0, and the player can move it from there.
+  It comes out of idle time first and then out of the last line of the mix, and goes back to idle time. Somebody with no mix gets one with this line alone. If others run the same mix, the player gets a copy of it first, and theirs stays as it was.
+- A line whose card only the player can do counts for nobody else who runs the mix: their part of it goes to the rest.
 - What burns, pays or makes runs every night. A use that is `per: night` draws its amount evenly over the dark hours. Only a state's `nightly` stones, the feeds of a working and the season's bill are taken in one go. What comes in by the night arrives at dawn.
 - Spoiling is taken at dawn, from what the night's use has left and before the night's income arrives. Where two such rates act on the same food the larger is used, and they never add up. One that is `per: season` is taken once in each season its `when` names, at the first dawn it holds.
 - What hurts, marks or cracks is rolled once for each dawn after a day the player looked in, and never for days away.
