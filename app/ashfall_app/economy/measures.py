@@ -17,7 +17,8 @@ from .limits import levels
 from .plan import FOOD, Plan
 from .settling.day import Day
 from .shares import NONE, Table, Worker
-from .stores import DRY_WOOD, EMPTY, MEALS, POT_STANDS, Town, amount_in, is_out, tonight
+from .limits.held import EMPTY
+from .stores import DRY_WOOD, MEALS, POT_STANDS, Town, amount_in, is_out, tonight
 
 WEEK = 7 * 86_400
 CHITIN = StoreId("chitin")

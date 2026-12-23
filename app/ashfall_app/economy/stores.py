@@ -10,7 +10,7 @@ from ..design.conditions import Atom, Condition, Fact, Op
 from ..design.effects import CardTarget, CrewTarget, Do, Effect, On, Per, StateTarget, StoreTarget, Target
 from ..design.evaluate import first
 from ..design.facts import KeptFacts
-from ..design.ids import PLAYER, ConsumerId, EffectId, StateId
+from ..design.ids import PLAYER, ConsumerId, EffectId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
@@ -33,15 +33,10 @@ EATS = Fraction(1, 4)
 NO_CAP = 10 ** 18
 """In engine units. The cap of a store that has none: more than it can ever hold."""
 MOUTHS, MEALS, DRY_WOOD, LAMP_OIL = ConsumerId("game:mouths"), StoreId("meals"), StoreId("dry_wood"), StoreId("lamp_nights")
+SHARE_A_CELLAR = MEAT, STRIPS = StoreId("meat"), StoreId("smoked_strips")
+"""One for one, under the cellar's cap on the first (format.md, "Rates"). No field of the cap's record names the second."""
 POT_STANDS: Condition = Atom(Fact.STAGE, "cook_pot", Op.AT_LEAST, 1)
 """Nobody eats from the pot, and it can't be empty, before its first hand-hour (i-1, `no_meal`)."""
-EMPTY: Mapping[StoreId, StateId] = {DRY_WOOD: StateId("wood_out"), StoreId("charwood"): StateId("charwood_out"),
-                                    StoreId("fat"): StateId("no_fat")}
-"""The state that says each of these is empty. Its `goes_out` is what goes out, and in which order (EN56)."""
-FED_LAST: Mapping[StoreId, tuple[EffectId, ...]] = {LAMP_OIL: tuple(EffectId(name) for name in (
-    "iv-7/r_road_plain_oil", "iv-7/r_carry_oil", "iv-7/r_beacon_oil", "iv-7/r_lodge_plain_oil", "v-3/r_crew_lit_oil"))}
-"""What has only what all the others leave of an empty store: the lamps of the road north (EN129). No field in the sheets tells them
-from the town's."""
 
 
 @dataclass(frozen=True)
@@ -227,8 +222,19 @@ def cap(town: Town, store: StoreId) -> int:
     (format.md, "Rates"). All that the season's bill can take at once is one cost too."""
     if store in town.plan.uncapped:
         return NO_CAP
-    held = room_by(town, town.plan.caps.get(store, ()), OPENS_WITH) + room_by(town, town.plan.cellar.get(store, ()), NONE)
+    beside = [other for other in SHARE_A_CELLAR if other != store] if store in SHARE_A_CELLAR else []
+    taken = sum((max(NONE, Fraction(amount_in(town.economy, s), QUANTITY_SCALE) - own_room(town, s)) for s in beside), NONE)
+    held = own_room(town, store) + max(NONE, cellar_room(town, store) - taken)
     return int(max(held, town.asked.get(store, NONE)) * QUANTITY_SCALE)
+
+
+def own_room(town: Town, store: StoreId) -> Fraction:
+    return room_by(town, town.plan.caps.get(store, ()), OPENS_WITH)
+
+
+def cellar_room(town: Town, store: StoreId) -> Fraction:
+    """All that the cellar holds of it on top of the store's own, whatever is there now."""
+    return room_by(town, town.plan.cellar.get(SHARE_A_CELLAR[0] if store in SHARE_A_CELLAR else store, ()), NONE)
 
 
 def room_by(town: Town, caps: tuple[Effect, ...], opens: Fraction) -> Fraction:

@@ -1,6 +1,5 @@
 """EN73 on the real catalogue: names that are counted from what the save holds already."""
 from dataclasses import replace
-from fractions import Fraction
 
 import pytest
 from tests.story import small as story
@@ -128,13 +127,12 @@ def cellared(made: Catalogue, use: str) -> Save:
 
 def test_r478_the_cellars_room_for_roots_is_the_roots_that_still_fit_two_to_a_meal_and_none_over(made: Catalogue) -> None:
     save = cellared(made, "roots")
-    top = asked(made, stocked(save, roots=0), "cellar_room_roots")
-    assert isinstance(top, Fraction) and top >= 48
-    assert [asked(made, stocked(save, roots=2 * int(top) - n), "cellar_room_roots") for n in (0, 1, 2, 5)] == [0, 0, 1, 2]
-    assert asked(made, stocked(save, roots=2 * int(top) + 40), "cellar_room_roots") == 0
+    top = 36 + 96
+    assert [asked(made, stocked(save, roots=top - n), "cellar_room_roots") for n in (0, 1, 2, 5)] == [0, 0, 1, 2]
+    assert asked(made, stocked(save, roots=top + 40), "cellar_room_roots") == 0
 
 
-def test_r478_the_cellars_room_for_strips_is_its_cap_on_meat_less_the_meat_and_the_strips(made: Catalogue) -> None:
+def test_r478_the_cellars_room_for_strips_is_what_the_store_and_it_still_hold_up_to_its_cap(made: Catalogue) -> None:
     save = cellared(made, "cold")
-    held = [stocked(save, meat=meat, smoked_strips=strips) for meat, strips in ((0, 0), (10, 0), (0, 10), (10, 25), (30, 30))]
-    assert [asked(made, at, "cellar_room_strips") for at in held] == [48, 38, 38, 13, 0]
+    held = [stocked(save, meat=meat, smoked_strips=strips) for meat, strips in ((0, 0), (10, 0), (0, 40), (60, 36), (50, 50))]
+    assert [asked(made, at, "cellar_room_strips") for at in held] == [48, 48, 44, 24, 20]

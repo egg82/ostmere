@@ -1,0 +1,89 @@
+"""Raw meat and smoked strips over their own stores' room are in one cellar (`stores.cap`). While both are, one's rise is the
+other's loss, so what is left is watched as one number."""
+import math
+from collections.abc import Iterable, Mapping
+from fractions import Fraction
+
+from ...engine.core.ids import StoreId
+from ...engine.core.units import QUANTITY_SCALE
+from ..settling.spans import moved, reaches
+from ..shares import NONE, Table
+from ..stores import MEAT, STRIPS, Town, amount_in, cellar_room, own_room
+
+BOTH = (MEAT, STRIPS)
+
+
+def left(town: Town) -> int | None:
+    """What more the two can hold between them, below 0 for too much already. None while either is within its own store."""
+    over = [amount_in(town.economy, store) - _own(town, store) for store in BOTH]
+    return _room(town) - sum(over) if _room(town) and min(over) > 0 else None
+
+
+def packed(town: Town, store: StoreId) -> bool:
+    """Full, and still so until an hour's draw on the two has left it: they would else fill and stop each other each second."""
+    return store in BOTH and store in town.economy.parted and left(town) is not None
+
+
+def stays_packed(town: Town, table: Table, store: StoreId) -> bool | None:
+    """None where the store's own cap says it."""
+    if store not in BOTH or (more := left(town)) is None:
+        return None
+    return more <= 0 or store in town.economy.parted and more < _an_hour(town, table)
+
+
+def turns(town: Town, table: Table) -> Iterable[int | None]:
+    """When either passes its own store's room, and when what is left for both is gone, or is an hour's draw again."""
+    if not _room(town):
+        return
+    rates, now = [table.rates.get(store, NONE) for store in BOTH], town.economy.time
+    for store, rate in zip(BOTH, rates, strict=True):
+        by = _own(town, store) - amount_in(town.economy, store)
+        yield reaches(rate, now, by + (rate > 0))
+    if (more := left(town)) is not None:
+        yield _together(rates, now, more)
+        back = [-more, *([_an_hour(town, table) - more] if any(packed(town, store) for store in BOTH) else [])]
+        for by in back:
+            yield _together(rates, now, -by)
+
+
+def held_to(town: Town, was: Mapping[StoreId, int], now: dict[StoreId, int], caps: Mapping[StoreId, int]) -> None:
+    """Each at most at its cap, or where it was if that is more. Of the two, one's cap moves with the other, so they are held to the
+    cellar's room between them: what the last second brought past it comes off what rose."""
+    shared = BOTH if _room(town) else ()
+    for store in now:
+        top = max(caps[store], _own(town, store) + _room(town)) if store in shared else caps[store]
+        now[store] = max(0, min(now[store], max(was[store], top)))
+    past = _over(town, now) - max(_room(town), _over(town, was)) if shared else 0
+    for store in shared:
+        less = max(0, min(past, now.get(store, 0) - was.get(store, 0)))
+        if less:
+            now[store] -= less
+            past -= less
+
+
+def _over(town: Town, held: Mapping[StoreId, int]) -> int:
+    return sum(max(0, held.get(store, 0) - _own(town, store)) for store in BOTH)
+
+
+def _own(town: Town, store: StoreId) -> int:
+    return int(own_room(town, store) * QUANTITY_SCALE)
+
+
+def _room(town: Town) -> int:
+    return int(cellar_room(town, MEAT) * QUANTITY_SCALE)
+
+
+def _an_hour(town: Town, table: Table) -> int:
+    return min(_room(town), math.ceil(-sum((x.want for x in table.lines if x.store in BOTH and x.want < 0), NONE) * QUANTITY_SCALE))
+
+
+def _together(rates: list[Fraction], since: int, by: int) -> int | None:
+    """The first second at which the two have moved `by` between them. Each is rounded by itself, so the sum's own second is up to
+    two units early."""
+    whole, way = sum(rates, NONE), 1 if by > 0 else -1
+    if by == 0 or whole * way <= 0:
+        return None
+    at = max(since, (reaches(whole, since, by - 2 * way) or since) - 1)
+    while way * sum(moved(rate, since, at) for rate in rates) < way * by:
+        at += 1
+    return at
