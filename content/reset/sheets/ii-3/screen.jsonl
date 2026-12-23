@@ -1,4 +1,4 @@
 {"id": "waiting_page", "when": "seen:first_fire", "lines": ["card_waiting.1"], "why": "Waiting on you, one page in the Book (GA41)"}
 {"id": "share_bar", "when": "seen:first_list", "lines": ["card_share.1"], "why": "Board jobs, cards done alone and practice all take the player's own share"}
-{"id": "snd_thatch", "when": "drift_sign & season=still", "sound": "missing: dry thatch ticking", "why": "The sign of the Drift", "plays": "bed", "at": "town"}
-{"id": "snd_burning", "when": "seen:burning & !seen:names_after", "sound": "a fire, and nothing else", "why": "B21 is said into still air", "plays": "silence"}
+{"id": "snd_thatch", "when": "drift_sign & season=still", "sound": "dry thatch ticking", "piece": "straw_tick", "asset": "straw_tick", "why": "The sign of the Drift", "plays": "bed", "at": "town"}
+{"id": "snd_burning", "when": "seen:burning & !seen:names_after", "sound": "a fire, as i-4's snd_burning, and nothing else", "why": "B21 is said into still air", "plays": "silence", "same_as": "i-4/snd_burning"}

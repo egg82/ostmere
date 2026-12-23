@@ -28,13 +28,14 @@ none of them met. Before that, a few players who always look in after the same g
 | `pictures.jsonl` | one picture the game draws | `picture`, `shows`, `size`, `states`, `art` |
 | `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `when` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
+| `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
 | `acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
 | `bill.jsonl` | one thing paid for each season, beside the stretches' folders | `id`, `price`, `joins`, `leaves`, `seasons`, `pays`, `order`, `unpaid`, `back`, `sets` |
 | `gaps.txt` | what the path leaves open | the question, the proposed answer, and what it touches |
 
 `visits` is how many visits one of `check`'s random players has for the stretch, 30 where it is left out. Give it where that isn't enough to reach `ends`.
 
-The five from `pages.jsonl` to `acts-vocabulary.jsonl` stand beside the stretches' folders and serve them all, split as the lines files are when they grow long. `i-1/handover.jsonl` lists what the first two days leave behind.
+The six from `pages.jsonl` to `acts-vocabulary.jsonl` stand beside the stretches' folders and serve them all, split as the lines files are when they grow long. `i-1/handover.jsonl` lists what the first two days leave behind.
 
 A long file splits into `lines-1.jsonl`, `lines-2.jsonl` and so on; keep each under 100 KB. They are read in that
 order, so versions that have to be looked at before all the others go at the top of the first.
@@ -296,7 +297,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - One name for one thing: the stone heap holds stones, the scrap pile holds iron.
 - Every choice is read again after its first reply, in its own stretch. `check` lists the ones that aren't.
 - Every beat and offer names the beat or ruling it serves.
-- Paid art is named by pack and file and never copied. What we don't own is `missing: <what is needed>`.
+- Art and sound are named by `piece`, and only names and paths go in the repo: never a picture, a sound or anything cut from one, and nothing from a Mana Seed pack. What nobody has yet is `missing: <what is needed>`, with no `piece`.
 - Anything that would move the spine stops and goes to the design session.
 
 ## Fields the build reads
@@ -317,7 +318,14 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   A card with the player in `with`, where that entry's `when` holds, waits while they are away or off their feet, and its `least` is 0 where they may go alone.
 - `seq` may be a decimal, to put a line between two others.
 - `crew` on a card says who does it where nobody is picked. A card where somebody is picked has its `who` as an object, and `who_words` keeps the sentence.
-- `plays` on a sound: `once`, `bed` (while its `when` holds), `music`, `silence` (takes the others away while it holds), or `stop`, which ends the beds in its `ends`.
+- `piece` on a scene record, a person and a sound is the id of its row in `pieces.jsonl`, or a list of them; `art`, `sprite` and `sound` still say in words what is wanted.
+  A row's `from` is `owned` (used as it is), `made` (from owned pieces, as `how` says), `drawn` (by the game's own code, as `how` says) or `missing`, for one layer of a sound whose other layers are had.
+  `file` is the path inside `pack`, `box` is left, top, width and height in pixels, and `cut` is the start and end in seconds. In the pack `freesound`, `file` is the sound's number there. A piece made from several files has them in `parts`, which `how` calls part 1, part 2 and so on.
+- `asset` on a sound is what the owner picked by ear, one or more of its `piece`. A sound with a `piece` and no `asset` has candidates only, and plays as silence.
+- What a sound plays is said one way only: `missing: `, a `piece`, `same_as`, `"plays": "stop"`, or `"plays": "silence"` and none of the others.
+  `same_as` is an earlier sound, as "<stretch>/<id>", never one that has a `same_as` itself. Its `asset` is what plays, by this record's own `when` and `plays`. One recording wanted by two records at once plays once.
+  `keeps`, on a silence, lists the sounds it leaves playing. With none, it takes everything away.
+- `plays` on a sound: `once`, `bed` (while its `when` holds), `music`, `silence` (takes the others away while it holds, and may have a `piece` or `same_as` that plays instead), or `stop`, which ends the beds in its `ends` for as long as its `when` holds.
   At most two beds play at once, the latest stretch's first. `at` is the page a sound belongs to, if it is heard only there.
 
 ## What a story read can't judge

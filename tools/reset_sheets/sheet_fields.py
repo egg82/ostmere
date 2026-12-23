@@ -6,6 +6,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 from sheet_model import Record, Sheet, shared
+from sheet_pieces import problems as pieces
 from sheet_standing import problems as standing
 
 OPEN: dict[str, set[None]] = {"per": {None}, "scope": {None}}
@@ -25,7 +26,7 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
         out += [f"{sheet.id}: scene {s['id']} takes over {r}, which isn't an earlier one" for s in sheet["scene"] for r in s.get("takes_over", []) if r not in drawn]
         out += [f"{sheet.id}: {x}" for x in (*_places(sheet, pages, pictures, spots), *_acts(sheet, words, rates))]
     ui = shared(root, "ui-words")
-    return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"})
+    return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root)
 
 
 def _places(sheet: Sheet, pages: set[str], pictures: set[str], spots: set[str]) -> Iterator[str]:

@@ -5,7 +5,7 @@
 {"id": "scr_order", "when": "o_worst", "lines": ["screen_after.order"], "why": "Q85: the standing order stays on the party board and can be changed there"}
 {"id": "scr_roll", "when": "final_way=roll & o_go_on", "lines": ["screen_after.roll"], "why": "E-d: how long the roll is. Never whether it's enough"}
 {"id": "scr_out", "when": "rim_out & turns_read>=2", "lines": ["screen_after.out"], "why": "Sitting 23: a place left out is named in words once, and not only drawn on the map"}
-{"id": "snd_cockerel", "when": "seen:see_cockerel", "sound": "missing: a cockerel, some way off", "why": "Once each morning, and never on time", "plays": "once"}
-{"id": "snd_laugh", "when": "seen:see_laugh", "sound": "missing: a baby laughing", "why": "The scene's own, once", "plays": "once"}
-{"id": "snd_gap", "when": "o_roll_joan=not & walter_is=town & strings_now!=last | o_roll_joan=left & walter_is=town & strings_now!=last", "sound": "missing: a fiddle tune with a gap of one line", "why": "The tune with one line left out", "plays": "music"}
-{"id": "snd_case", "when": "o_roll_joan=not & walter_is=town & strings_now=last | o_roll_joan=left & walter_is=town & strings_now=last", "sound": "missing: fingers tapping on a wooden case, with a gap of one line", "why": "GB11: the same, tapped on the case", "plays": "music"}
+{"id": "snd_cockerel", "when": "seen:see_cockerel", "sound": "a cockerel, some way off", "piece": "cockerel", "asset": "cockerel", "why": "Once each morning, and never on time", "plays": "once"}
+{"id": "snd_laugh", "when": "seen:see_laugh", "sound": "a baby laughing", "piece": "baby_laugh", "asset": "baby_laugh", "why": "The scene's own, once", "plays": "once"}
+{"id": "snd_gap", "when": "o_roll_joan=not & walter_is=town & strings_now!=last | o_roll_joan=left & walter_is=town & strings_now!=last", "sound": "a fiddle tune with a gap of one line", "piece": "fiddle_changed", "why": "The tune with one line left out", "plays": "music"}
+{"id": "snd_case", "when": "o_roll_joan=not & walter_is=town & strings_now=last | o_roll_joan=left & walter_is=town & strings_now=last", "sound": "fingers tapping on a wooden case, with a gap of one line", "piece": "fingers_on_case", "why": "GB11: the same, tapped on the case", "plays": "music"}

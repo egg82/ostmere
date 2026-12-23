@@ -2,5 +2,5 @@
 {"id": "pair_row", "when": "seen:T9", "lines": ["card_row_pair.1"], "why": "Their row in the mix"}
 {"id": "spellcraft_opens", "when": "seen:B15", "lines": ["card_spellcraft.1", "card_spellcraft.2"], "why": "The new skill's page"}
 {"id": "ash_store", "when": "seen:SL27", "lines": ["card_ash_store.1", "card_ash_store.2"], "why": "Pale ash is a store that piles up without loss"}
-{"id": "snd_axe", "when": "seen:T9", "sound": "missing: one axe, a long way off, unhurried", "why": "Robert at the road's head by day", "plays": "bed", "at": "town"}
-{"id": "snd_gap", "when": "seen:song", "sound": "I-5's snd_song, with a small boy shouting in the empty line", "why": "With song", "plays": "once"}
+{"id": "snd_axe", "when": "seen:T9", "sound": "one axe, a long way off, unhurried", "piece": "far_axe", "why": "Robert at the road's head by day", "plays": "bed", "at": "town"}
+{"id": "snd_gap", "when": "seen:song", "sound": "missing: i-5's snd_song, with a small boy shouting in the empty line", "why": "With song", "plays": "once"}
