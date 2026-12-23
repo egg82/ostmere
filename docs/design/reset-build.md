@@ -107,6 +107,11 @@ Module names under a package are where the owning item puts the work; most don't
 |---|---|
 | design/compile | 1 2 4 6 14 34 36 77 106 154 |
 | design/conditions | 7 8 23 |
+| design/parse | 7 |
+| design/evaluate | 7 |
+| design/facts | 8 9 |
+| design/sets | 10 |
+| design/circles | 8 23 |
 | design/effects | 3 5 93 95 127 128 |
 | game/save | 76 78 |
 | game/calendar | 11 |
