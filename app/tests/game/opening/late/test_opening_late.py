@@ -1,7 +1,7 @@
-"""Rows of the recorded opening past the part that is played whole, each from a save kept shortly before it (`late.py`)."""
+"""Rows of the recorded opening past the part that is played whole, each from a save kept shortly before it (`stretches.py`)."""
 import pytest
 
-from tests.game.opening.late import STRETCHES, played
+from tests.game.opening.late.stretches import STRETCHES, played
 
 OFF = {9200: {309: -53, 310: -53}, 14900: {369: 29}, 19450: {411: 0}}
 """Seconds that a row comes late, by its number: the rows each stretch is played for."""

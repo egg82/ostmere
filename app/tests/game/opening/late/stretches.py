@@ -1,5 +1,5 @@
 """Short stretches of the recorded opening that lie past the part that is played whole. Each starts from a save the play itself came to,
-in `late.jsonl`. `python -m tests.game.opening.late`, from app/, plays `base` through and writes them again: about three minutes. Do so when
+in `late.jsonl`. `python -m tests.game.opening.late.stretches`, from app/, plays `base` through and writes them again: about three minutes. Do so when
 a change moves the play before one of them."""
 import json
 from pathlib import Path
