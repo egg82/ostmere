@@ -4,13 +4,14 @@ import json
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from fractions import Fraction
+from typing import Any, cast
 
 from ..engine.core.ids import CardId, SkillId, StoreId
 from .effects import (BillTarget, CardTarget, ConsumerTarget, CrewTarget, Event, Flow, Measured, PersonTarget, PlaceTarget,
                       SceneTarget, SkillTarget, StateTarget, StoreTarget, Target, Top)
 from .ids import BeatId, BillId, ConsumerId, CrewId, PersonId, PlaceId, StateId
 
-type Record = Mapping[str, object]
+type Record = Mapping[str, Any]
 
 
 class UnknownTarget(ValueError):
@@ -75,9 +76,10 @@ class Targets:
             ids = tuple(c for c in cards if "rolled" not in ids or c in self.known.rolled)
         elif kind == "tag":
             ids = tuple(card for tag in ids for card in names(self.row("tag", tag), "ids"))
+        crossing = kind == "crosses" and field == "for"
         if kind in ("crosses", "tag"):
             kind = "card"
-        if kind == "card":
+        if kind == "card" and not crossing:
             ids = tuple(dict.fromkeys(card for i in ids for card in (i, *self.also(i))))
         return Reach(tuple(self.target(kind, i) for i in ids), kind=kind)
 
@@ -120,8 +122,7 @@ def top_of(row: Record) -> Top | None:
 
 
 def names(row: Record, key: str) -> tuple[str, ...]:
-    found = row.get(key, ())
-    return tuple(str(x) for x in found) if isinstance(found, list | tuple) else ()
+    return tuple(str(x) for x in cast(list[object], row.get(key) or []))
 
 
 def read_rows(text: str) -> list[Record]:

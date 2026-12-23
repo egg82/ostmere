@@ -38,10 +38,11 @@ class EffectCompiler:
 
     def gift(self, source: str, n: int, record: Record, takes: bool = False) -> Effect:
         """One entry of `gives` or `takes` whose amount is a number. A part of a store is a records.Move."""
-        store = str(record.get("store", record["what"]))
+        store = str(record["what"])
+        row = self.targets.rows.get(("gift", store), [{"ids": [store]}])[0]
         return Effect(EffectId(f"{source}/{'takes' if takes else 'gives'}/{n}"), On.STORE, store, Do.TAKE if takes else Do.ADD,
-                      exact(record["amount"]), Per.ONCE, None, (self.targets.target("store", store),),
-                      when=self._when(record, ()))
+                      exact(record["amount"]), Per.ONCE, None, (self.targets.target("store", names(row, "ids")[0]),),
+                      when=self._when(record, ()), upto=_upto(row.get("upto")))
 
     def rate_id(self, stretch: str, name: str) -> EffectId:
         """A rate named by another record. A bare id is its own stretch's, or the only one there is."""
@@ -58,8 +59,7 @@ class EffectCompiler:
         return EffectId(f"{found[0]}/{name}")
 
     def _acts(self, at: str, record: Record) -> Effect | None:
-        acts = record["acts"]
-        assert isinstance(acts, Mapping)
+        acts: Record = record["acts"]
         if acts["on"] == "said":
             return None
         on, of = On(acts["on"]), str(acts["of"])
@@ -82,7 +82,7 @@ class EffectCompiler:
                       cart_days=_maybe(record.get("cart_days")), unit=unit,
                       skips=tuple(EffectId(i) for i in skips if "/" in i))
 
-    def _word(self, field: str, acts: Mapping[str, object], at: str) -> Reach:
+    def _word(self, field: str, acts: Record, at: str) -> Reach:
         word = acts.get(field)
         if word is None:
             return Reach()

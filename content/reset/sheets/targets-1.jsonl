@@ -177,7 +177,7 @@
 {"field": "for", "phrase": "ward", "kind": "event", "ids": ["game:ward_laid"]}
 {"field": "for", "phrase": "ward laid again, each season", "kind": "tag", "ids": ["ward_lay"]}
 {"field": "for", "phrase": "ward_stone", "kind": "store", "ids": ["ward_stones"]}
-{"field": "for", "phrase": "ward_stone_seated", "kind": "store", "ids": ["ward_stones"]}
+{"field": "for", "phrase": "ward_stone_seated", "kind": "event", "ids": ["game:stone_seated"]}
 {"field": "for", "phrase": "watch_crew", "kind": "measured", "ids": ["game:watch_crew"], "sure": "guess"}
 {"field": "for", "phrase": "week_hurt", "kind": "event", "ids": ["game:hurt"]}
 {"field": "for", "phrase": "working_keeper", "kind": "state", "ids": ["keepers_out"]}

@@ -2,7 +2,9 @@
 import re
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
+from typing import Any, cast
 
+from ..engine.core.ids import CardId
 from .compile_effects import EffectCompiler, Parse, cards, reaches_store
 from .effects import CardTarget, Effect, On
 from .ids import EffectId
@@ -98,19 +100,20 @@ def _answers(offer: Record) -> Iterator[Record]:
     yield from _list(offer.get("answers"))
     yield from (c | {"id": f"change/{c.get('id', n)}"} for n, c in enumerate(_list(offer.get("change"))))
     left = offer.get("left")
-    if isinstance(left, dict):
-        yield left
+    if left:
+        yield from _list([left])
 
 
 def _costs(cost: object) -> Iterator[tuple[str, object, str]]:
-    cases = _list(cost) if isinstance(cost, list) else [{"when": "always", "cost": cost or {}}]
+    cases: list[dict[str, Any]] = _list(cost) if isinstance(cost, list) else [{"when": "always", "cost": cost or {}}]
     for case in cases:
         for word, amount in case["cost"].items():
             yield word, amount, case["when"]
 
 
-def _list(value: object) -> list[dict]:
-    return [v for v in value if isinstance(v, dict)] if isinstance(value, list) else []
+def _list(value: object) -> list[dict[str, Any]]:
+    """The records of a list; a field that is words or missing has none."""
+    return [v for v in cast(list[Any], value) if isinstance(v, dict)] if isinstance(value, list) else []
 
 
 def circles(effects: Mapping[EffectId, Effect]) -> list[str]:
@@ -148,4 +151,4 @@ def multiplied(effects: Mapping[EffectId, Effect], by: EffectId, store: str) -> 
 def unpaired(effects: Mapping[EffectId, Effect], pairs: Mapping[str, tuple[str, ...]]) -> list[str]:
     """EN95: an effect on a case that misses a card which unpicks it."""
     return [f"{e.id}: reaches {case} and not {also}" for e in effects.values() for case, others in pairs.items()
-            for also in others if CardTarget(case) in e.reaches and CardTarget(also) not in e.reaches]
+            for also in others if CardTarget(CardId(case)) in e.reaches and CardTarget(CardId(also)) not in e.reaches]
