@@ -21,5 +21,6 @@
 {"id": "skill", "kind": "wait", "text": "{skill} level {n}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.needs_skill"}
 {"id": "store", "kind": "wait", "text": "{store} {n}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.needs"}
 {"id": "clock", "kind": "wait", "text": "Opens {when}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.opens"}
+{"id": "have", "kind": "wait", "text": " · have {have}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.have"}
 {"id": "night", "kind": "clock_end", "text": "at first light", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.when.night_end"}
 {"id": "night_2", "kind": "clock_end", "text": "at first light", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.when.night_end"}

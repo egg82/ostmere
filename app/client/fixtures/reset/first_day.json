@@ -136,6 +136,7 @@
     "one_tap": null,
     "blocked": {
      "reason": null,
+     "unmet": [],
      "short": [
       {
        "store": "s01",
@@ -197,7 +198,11 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": {
-     "reason": "Not now",
+     "reason": null,
+     "unmet": [
+      "Ladder level 3 · have 1",
+      "Mend the quay ×2 · have 0"
+     ],
      "short": [],
      "waits_for": [
       "needs"

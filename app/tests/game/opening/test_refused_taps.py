@@ -130,4 +130,4 @@ def test_every_card_of_the_real_opening_that_lacks_something_says_so_on_the_wire
     for name, lacks in lacking.items():
         blocked = sent[name].blocked
         assert blocked and sent[name].one_tap is None and blocked.waits_for == list(lacks.waits)
-        assert [(a.store, a.units) for a in blocked.short] == list(lacks.short) and (blocked.short or blocked.reason)
+        assert [(a.store, a.units) for a in blocked.short] == list(lacks.short) and (blocked.short or blocked.unmet or blocked.reason)

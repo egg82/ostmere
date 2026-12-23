@@ -3,6 +3,8 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import { span } from "../../src/reset/shell/clock";
+import { whyNot } from "../../src/reset/shell/refusal";
+import type { ScreenContext } from "../../src/reset/shell/screen";
 import { workersOf } from "../../src/reset/work/facts";
 import type { FakeEl } from "../fake-dom";
 import { changed, page, payload, wait, watching, type Page } from "./page";
@@ -137,7 +139,10 @@ p = await page(["first_day"], (server) => {
 });
 for (const id of ["c01", "c02", "c03"]) head(p, id).click();
 const short = button(p, "c02");
-assert.deepEqual(["c02", "c03"].map((id) => button(p, id).textContent), ["Not enough red paint: 4 more needed", "Not now"]);
+assert.deepEqual(["c02", "c03"].map((id) => button(p, id).textContent), ["Not enough red paint: 4 more needed", "Ladder level 3 · have 1 Mend the quay ×2 · have 0"]);
+assert.deepEqual(button(p, "c03").querySelectorAll(".tap-why").map((line) => line.textContent), ["Ladder level 3 · have 1", "Mend the quay ×2 · have 0"]);
+// the same lines when the tap is asked for and refused
+assert.equal(whyNot({} as ScreenContext, { why: "greyed", blocked: { reason: null, unmet: ["One.", "Two."], short: [], waits_for: [] }, cannot_go: [] } as unknown as Wire["Refused"]), "One. Two.");
 assert.ok(!short.hidden && !card(p, "c02").querySelector(".card-tap")!.hidden);
 assert.equal(short.getAttribute("aria-disabled"), "true");
 assert.equal(short.getAttribute("disabled"), null, "a disabled button can't be reached or read");

@@ -32,6 +32,13 @@ class Names:
         """For a word the sheets may not have."""
         return self._names.get((kind, id))
 
+    def listed(self, kind: Named, id: str) -> list[str]:
+        """Words sent as `id/0`, `id/1` and on."""
+        out = list[str]()
+        while (said := self.maybe(kind, f"{id}/{len(out)}")) is not None:
+            out.append(said)
+        return out
+
     def maybe_thing(self, kind: Named, id: str) -> Thing | None:
         name = self.maybe(kind, id)
         return None if name is None else Thing(id=id, name=name)

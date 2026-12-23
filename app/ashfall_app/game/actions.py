@@ -154,4 +154,4 @@ class Refusal:
     waits: tuple[Wait, ...] = ()
     """What else an opening's card waits for, for GREYED."""
     card: CardId | None = None
-    """The card that waits. Its need has words of its own under Named.NEED, when main has any."""
+    """The card that waits. Its needs have words of their own under Named.NEED, where main has any."""

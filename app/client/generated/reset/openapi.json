@@ -773,7 +773,7 @@
       },
       "Block": {
         "additionalProperties": false,
-        "description": "Why something can't be done now. At least one of the two is given, but on an answer that stands and has nothing to say why.",
+        "description": "Why something can't be done now. At least one of the three is given, but on an answer that stands and has nothing to say why.",
         "properties": {
           "reason": {
             "anyOf": [
@@ -786,6 +786,14 @@
             ],
             "description": "The written reason."
           },
+          "unmet": {
+            "description": "A line for each need a card of the opening still waits for, in the order to draw them. Else empty.",
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Unmet",
+            "type": "array"
+          },
           "short": {
             "description": "What is missing, and how much of it.",
             "items": {
@@ -795,7 +803,7 @@
             "type": "array"
           },
           "waits_for": {
-            "description": "What else a card of the opening waits for. `reason` then says the first that has words, or else only that it can't be done now.",
+            "description": "What else a card of the opening waits for. `unmet` says those that have words; where none has, `reason` says only that it can't\nbe done now.",
             "items": {
               "$ref": "#/components/schemas/Wait"
             },
@@ -805,6 +813,7 @@
         },
         "required": [
           "reason",
+          "unmet",
           "short",
           "waits_for"
         ],

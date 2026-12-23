@@ -235,11 +235,16 @@ export interface components {
         };
         /**
          * Block
-         * @description Why something can't be done now. At least one of the two is given, but on an answer that stands and has nothing to say why.
+         * @description Why something can't be done now. At least one of the three is given, but on an answer that stands and has nothing to say why.
          */
         Block: {
             /** @description The written reason. */
             reason: components["schemas"]["Words"] | null;
+            /**
+             * Unmet
+             * @description A line for each need a card of the opening still waits for, in the order to draw them. Else empty.
+             */
+            unmet: components["schemas"]["Words"][];
             /**
              * Short
              * @description What is missing, and how much of it.
@@ -247,7 +252,8 @@ export interface components {
             short: components["schemas"]["Amount"][];
             /**
              * Waits For
-             * @description What else a card of the opening waits for. `reason` then says the first that has words, or else only that it can't be done now.
+             * @description What else a card of the opening waits for. `unmet` says those that have words; where none has, `reason` says only that it can't
+             *     be done now.
              */
             waits_for: components["schemas"]["Wait"][];
         };

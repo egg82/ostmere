@@ -88,7 +88,7 @@ def sent(card: str, *done: str) -> tuple[str | None, list[str]]:
     why = Refusal(Why.GREYED, card=CardId(card))
     got = block(Names(view(save, made, why)), why)
     assert got
-    return got.reason, got.needs
+    return got.reason, got.unmet
 
 
 def test_the_wire_sends_the_lines_and_no_general_one_beside_them() -> None:
@@ -96,5 +96,5 @@ def test_the_wire_sends_the_lines_and_no_general_one_beside_them() -> None:
 
 
 def test_the_wire_sends_the_general_line_where_there_is_none() -> None:
-    reason, needs = sent("strike_fire", "ring_it")
-    assert needs == [] and reason
+    reason, unmet = sent("strike_fire", "ring_it")
+    assert unmet == [] and reason
