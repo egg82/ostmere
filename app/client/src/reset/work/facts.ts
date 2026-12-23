@@ -104,6 +104,7 @@ export function factOf(ctx: ScreenContext, view: View, card: Card): Fact {
       const cost = card.price.length === 0 ? ctx.word("answer_free") : `${ctx.word("answer_cost")} ${priceText(needed(card), 2)}`;
       return { text: cost, shape: moving ? "going" : "open" };
     }
+    case "need": return card.unmet_need === null ? state() : { text: card.unmet_need, shape: "waiting" };
     case "count": return card.count === null ? state() : { text: card.count, shape: moving ? "going" : "open" };
     case "nothing": return state();
   }

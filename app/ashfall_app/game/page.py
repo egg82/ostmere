@@ -63,7 +63,8 @@ class Look:
     cards: Mapping[CardId, CardLook] = field(default_factory=dict[CardId, CardLook])
     """A card that isn't here has never been looked at."""
     people: frozenset[PersonId] = frozenset()
-    """Whom the town's picture has drawn while it was on screen. They are met by that."""
+    """Whom the town's picture has drawn while it was on screen, and whoever spoke in a coming home, a job's end or a reply that was
+    shown. They are met by that, for good."""
 
 
 @dataclass(frozen=True)

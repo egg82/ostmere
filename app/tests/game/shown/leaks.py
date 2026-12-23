@@ -69,18 +69,17 @@ def may(save: Save, catalogue: Catalogue) -> May:
         stores.add(StoreId("hours"))  # the word its button's hours of work are counted in
     stores |= {t.store for b in bill for i in b.price if (e := catalogue.effects.get(EffectId(i))) for t in e.reaches if isinstance(t, StoreTarget)}
     moved = {s for x in save.story.unshown for s in x.moved}
-    asks = {p for q in questions for p in catalogue.questions[OfferId(q)].who}
     lines = {line.id: line for each in catalogue.lines.values() for line in each}
     speakers = {lines[s.line].who for s in told if s.line in lines}
     hurt = {h.person for e in save.page.last.ended for h in e.hurts}
     met = _met(save, catalogue, told)
-    return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | asks | speakers | hurt | met),
+    return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | speakers | hurt | met),
                frozenset(_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held)), frozenset(s.line for s in told), frozenset(b.id for b in bill))
 
 
 def _met(save: Save, catalogue: Catalogue, told: list[Said]) -> set[str]:
-    """Ruling 521: the people of each scene that has been read, whoever has said a line, and whom the town's picture draws or has been on
-    screen drawing. What an unread scene set is put back first, so that nobody it brings is drawn."""
+    """Rulings 521 and 549: the people of each scene that has been read, whoever has said a line, whoever asks a question that has been
+    opened, and whom the town's picture draws or has been on screen drawing. What an unread scene set is put back first, so that nobody it brings is drawn."""
     story, waiting = save.story, (*save.story.unshown, *save.story.landed)
     states, new = dict(story.states), {s.beat for s in waiting if s.first}
     for scene in reversed(waiting):
@@ -95,7 +94,8 @@ def _met(save: Save, catalogue: Catalogue, told: list[Said]) -> set[str]:
     held = {s.line for s in (*(s for x in waiting for s in x.lines), *late, *(save.page.last.talk if waiting else ()))}
     lines = story.said - held | {s.line for s in told}
     spoke = {x.who for each in catalogue.lines.values() for x in each if x.id in lines and x.text}
-    return {*(p for b in seen if b in catalogue.beats for p in catalogue.beats[b].who), *spoke, *save.page.looked.people,
+    asked = {p for q in save.page.looked.questions if q in catalogue.questions for p in catalogue.questions[q].who}
+    return asked | {*(p for b in seen if b in catalogue.beats for p in catalogue.beats[b].who), *spoke, *save.page.looked.people,
             *(f.person for f in (drawn.figures if drawn else ()))}
 
 
@@ -200,6 +200,7 @@ def leaks(got: View, save: Save, catalogue: Catalogue) -> list[str]:
     out = [f"name {k.value} {i}" for k, i in got.names if i not in kinds.get(k, {i})]
     out += [f"card {c.card}" for c in got.cards if c.card not in ok.cards]
     out += [f"question {q.question}" for q in got.questions if q.question not in ok.questions]
+    out += [f"asker of {q.question}: {p}" for q in got.questions for p in q.asks if p not in ok.people]
     out += [f"store {s.store}" for s in got.stores if s.store not in ok.stores]
     out += [f"store of {q.question}: {s}" for q in got.questions for a in q.answers for s, _, _ in a.cost if s not in catalogue.stores]
     for where, value in _strings(got):

@@ -8,6 +8,7 @@ from ashfall_app.api.game.convert_work import block
 from ashfall_app.api.game.names import Names
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
+from ashfall_app.design.ids import StretchId
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.segments import Segment
@@ -15,7 +16,8 @@ from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.actions import Refusal, Why
 from ashfall_app.game.api import view
 from ashfall_app.game.save import Save
-from ashfall_app.game.work import Named
+from ashfall_app.game.views.choices import CardView
+from ashfall_app.game.work import Matters, Named
 from tests.design.opening.test_opening_is_mains import old, words
 from tests.game.opening.player import begun, catalogue
 
@@ -98,3 +100,32 @@ def test_the_wire_sends_the_lines_and_no_general_one_beside_them() -> None:
 def test_the_wire_sends_the_general_line_where_there_is_none() -> None:
     reason, unmet = sent("strike_fire", "ring_it")
     assert unmet == [] and reason
+
+
+def closed(card: str, *done: str, later: bool = False, **held: int) -> CardView:
+    """The card's face. `later`: as a card of a stretch after the opening."""
+    made, save = real()
+    shown = replace(made.cards[CardId(card)], when=ALWAYS)
+    made = replace(made, cards={**made.cards, CardId(card): replace(shown, stretch=StretchId("later")) if later else shown})
+    finished = {CardId(c): CardState(stage=made.cards[CardId(c)].stages or 1) for c in done}
+    stocked = {StoreId(s): Segment(0, n * QUANTITY_SCALE, 0) for s, n in held.items()}
+    economy = replace(save.economy, cards={**save.economy.cards, **finished}, stores={**save.economy.stores, **stocked})
+    [got] = [c for c in view(replace(save, economy=economy), made).cards if c.card == card]
+    return got
+
+
+@pytest.mark.parametrize("later", [False, True])
+def test_a_closed_card_with_an_unmet_need_shows_it_and_not_its_price(later: bool) -> None:
+    got = closed("make_stool", later=later, dry_wood=12)
+    assert (got.matters, got.unmet_need) == (Matters.NEED, told("make_stool")[0])
+
+
+def test_a_need_goes_before_a_short_pile() -> None:
+    got = closed("make_stool", dry_wood=1)
+    assert any(have is not None and have < need for _, have, need in got.inputs), "the case is of a card short as well"
+    assert (got.matters, got.unmet_need) == (Matters.NEED, told("make_stool")[0])
+
+
+def test_a_need_with_no_words_leaves_the_price() -> None:
+    got = closed("strike_fire", "ring_it", dry_wood=12)
+    assert (got.matters, got.unmet_need) == (Matters.PRICE, None)
