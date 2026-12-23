@@ -1,0 +1,75 @@
+[steep_roofs]
+_gable = "2 | sub 0 0 111 96 | clear 96 0 15 17"
+_thatched = "_gable | swap grey+blue+green thatch"
+_plank = "2 | sub 40 78 32 16"
+_wall = "_plank | row 4 32 | sub 0 0 103 16 | each 0,0 0,14"
+_door = "1 | sub 92 48 24 30"
+_house = ["_wall | at 4 90", "_door | at 44 90", "1 | sub 2 80 10 28 | each 2,92 99,92"]
+camp_whole = ["_house", "_thatched"]
+plank_whole = ["_house", "_gable | swap grey+blue+green greywood"]
+_pole = "1 | sub 52 10 6 68"
+posts = ["_pole | at 52 0", "_pole | each 4,52 100,52", "_pole | at 52 52"]
+_beam = "rect 103 3 wood"
+frame = ["posts", "line 4 54 55 2 wood", "line 4 55 55 3 wooddark", "line 55 2 106 54 wood", "line 55 3 106 55 wooddark", "_beam | at 4 92"]
+walls = ["frame", "_house"]
+half_thatch = ["walls", "_thatched | sub 0 0 56 96"]
+half_plank = ["walls", "_gable | swap grey+blue+green greywood | sub 0 0 56 96"]
+low_whole = ["1 | sub 2 78 36 30 | at 0 58", "1 | sub 2 78 20 30 | flip | at 34 58", "1 | sub 2 14 46 64 | size 54 64"]
+
+[cellar]
+_earth = "1 | sub 48 40 32 24 | ramp earth"
+_wall = "1 | sub 0 146 128 26 | ramp earth"
+_floor = "_earth | grid 4 2 32 24"
+room = ["_floor | at 0 26", "_wall"]
+slab = "1 | sub 48 40 24 16 | ramp stone | rim stonedark"
+_pole = "2"
+slab_pole = ["slab", "_pole | at 8 -14"]
+board = ["rect 40 14 wood", "rect 40 1 woodlight", "rect 40 1 wooddark | at 0 13", "rect 1 5 ink | each 3,4 5,4 7,4 9,4", "line 2 8 10 4 ink", "rect 1 5 ink | each 14,4 16,4 18,4 20,4", "line 13 8 21 4 ink", "rect 1 5 ink | each 25,4 27,4 29,4 31,4", "ring 5 5 ink | at 34 4"]
+stool = "3 | sub 0 0 16 19"
+
+[hall_inside]
+_plank = "1 | halve | sub 5 6 20 14"
+_boards = ["rect 160 96 wooddark", "rect 160 1 bark | grid 1 12 1 8", "rect 1 8 bark | grid 5 6 33 16 9", "rect 1 8 bark | grid 5 6 33 16 0 | at 20 8"]
+_wall = ["rect 160 26 bark", "rect 160 1 wooddark | grid 1 5 1 6", "rect 160 2 wood | at 0 24"]
+_hearth = "2 | halve | sub 0 30 43 28"
+_table = "1 | halve | sub 48 0 32 34"
+table = ["_table | sub 0 0 16 34", "_table | sub 8 0 16 34 | row 4 16 | at 16 0", "_table | sub 16 0 16 34 | at 80 0"]
+bench = ["rect 50 4 wood", "rect 50 1 woodlight", "rect 50 1 bark | at 0 4", "rect 2 4 bark | each 3,5 45,5"]
+bench_tilted = "bench | slope 2"
+hearth = "_hearth"
+pegs = ["rect 60 1 wooddark", "rect 1 2 woodlight | row 6 11 | at 2 0", "pegged_pelts._hide | row 2 22 | at 4 3", "pegged_pelts._hide | ramp bear | at 45 3"]
+hall = ["_boards | at 0 26", "_wall", "hearth | at 59 12", "pegs | sub 0 0 50 18 | at 5 5", "pegs | flip | sub 0 0 50 18 | at 105 5", "bench | row 2 51 | at 29 54", "table | at 32 60", "bench | row 2 51 | at 29 96"]
+
+[stake_rings]
+_stake = "1 | sub 2 0 4 12"
+_back = "_stake | each 0,8 5,4 11,2 18,1 25,2 31,4 36,8"
+_front = "_stake | each 3,13 9,16 16,17 23,16 30,13"
+ring = ["_back", "_front"]
+ring_sack = ["_back", "2 | at 12 -1", "_front"]
+_pales = ["3 | sub 13 0 47 26", "3 | sub 13 54 47 12 | at 0 26"]
+wall_1 = "_pales | sub 0 0 16 38"
+wall_2 = "_pales"
+wall_3 = "_pales | row 2 46"
+_dome = "4 | sub 4 0 88 55 | clear 0 0 3 24 | clear 81 0 7 24"
+roof = "_dome"
+store = ["wall_3 | sub 2 8 72 30 | at 8 44", "4 | sub 21 55 18 29 | at 35 45", "_dome"]
+holes = "oval 4 3 ink | each 0,8 5,4 11,2 18,1 25,2 31,4 36,8 3,13 9,16 16,17 23,16 30,13"
+
+[charcoal_clamp]
+clamp = "1 | sub 0 0 80 44 | size 40 24 | ramp mud"
+opened = ["clamp", "oval 12 8 ink | at 14 15", "rect 2 1 flame | each 17,20 21,19"]
+
+[roofless_hall]
+_back = "1 | sub 0 0 126 30"
+_front = "1 | sub 0 64 126 28 | clear 30 0 36 28"
+_planks = "1 | sub 1 64 30 28"
+_beam = "ruin_beams._beam"
+hall = ["hall_inside._boards | sub 0 0 120 44 | at 3 28", "_back", "_beam | turn | sub 0 0 6 33 | size 6 50 | each 24,18 58,18 104,18", "_front | at 0 66", "_planks | at 31 66", "_planks | sub 0 0 12 28 | at 60 66"]
+
+[larder_doors]
+latched = "1"
+_plain = "1 | swap grey+blue+green wood"
+barred = ["_plain", "rect 30 4 wood | at -1 12", "rect 30 1 woodlight | at -1 12", "rect 30 1 bark | at -1 16", "rect 2 6 stonedark | each 2,11 24,11"]
+warded = ["1", "line 0 31 27 31 ink"]
+burned = ["rect 24 26 ink | at 2 2", "1 | ramp char | clear 9 4 5 17 | clear 18 13 5 13 | speck stonedark 0.05"]
+half_rebuilt = "2 | sub 13 10 26 16"
