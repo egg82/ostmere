@@ -31,7 +31,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:days_till_short_four game:days_courses_up
         game:nights_to_sixth""".split()),
     "E9": tuple("""
-        game:rope_people game:days_digging_ore game:iron_could_make game:shift_digging game:axe_users
+        game:rope_people game:days_digging_ore game:shift_digging game:axe_users
         game:panes_whole game:fathoms_pin_to_bottom game:fathoms_coil game:fathoms_top_to_pin game:made_today_player
         game:made_thing game:stair_steps game:days_count_today_nest game:days_count_today_came game:pot_portions
         game:deep_down_name game:candle_ends game:people_ridge game:people_from_post game:pins_box game:pins_today

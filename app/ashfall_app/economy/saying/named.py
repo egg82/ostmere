@@ -129,6 +129,13 @@ def _saved(town: TownAsked) -> Answer:
     return Fraction(there + comes_to(take, Held(there, None)), QUANTITY_SCALE)
 
 
+def _iron_would_make(town: TownAsked) -> Answer:
+    """Whole iron, by what the forge's line takes for each. It needs no forge at work, as a line can ask before there is one."""
+    forge = town.catalogue.cards[CardId(FORGE)].standing
+    assert forge is not None
+    return Fraction(min(amount_in(town.at.town.economy, store) // (n * QUANTITY_SCALE) for store, n in forge.takes))
+
+
 def _roots_fit(town: TownAsked) -> Answer:
     """In meals: the roots that the store and its cellar still have room for, and no part of a meal."""
     now = town.at.town
@@ -146,7 +153,7 @@ ROOTS, MEAT, STRIPS = StoreId("roots"), StoreId("meat"), StoreId("smoked_strips"
 ROOTS_A_MEAL = 2
 """As cook_pot takes them (format.md, "Rates": the cellar's roots are two to a meal)."""
 NEAR_TREES = StateId("near_trees")
-HUNT, FISHING = "hunt_deer", ("fish_all", "fish_some")
+HUNT, FISHING, FORGE = "hunt_deer", ("fish_all", "fish_some"), "make_iron"
 BEDS, WORK_PAID = "beds", "value:work_paid="
 PAGES, PRICES = ("lost_supper", "lost_mark", "lost_bowl"), ("supper", "mark", "bowl")
 NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
@@ -158,6 +165,6 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "pack_size": _pack, "map_sheets": _map_sheets,
     "herd_deer": lambda town: (_deer_back if town.facts.holds(Atom(Fact.SEEN, "X1")) else _deer_left)(town), "deer_now": _deer_back, "beds_dead_pool": _pool,
     "cellar_room_roots": _roots_fit, "cellar_room_strips": _strips_fit,
-    "near_trees_left": _trees, "fire_meals_saved": _saved,
+    "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
 }
 """One row for each `game:` name that the town works out."""
