@@ -84,6 +84,8 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "an outcome nobody tells": (lambda s: s["play"][0].update(outcomes=[{"id": "fell", "odds": 1, "sets": {}}]), "nobody tells fell"),
     "a best outcome that is a worst one": (lambda s: s["play"][0].update(outcomes=[{"id": "fell", "odds": 1, "sets": {}, "worst": True}]),
                                            "its first outcome is the best"),
+    "a worst outcome beside one that harms": (lambda s: s["play"][0].update(outcomes=[{"id": "won", "odds": 1, "sets": {}}, {"id": "lost", "odds": 1, "sets": {}, "worst": True},
+                                                                                    {"id": "fell", "odds": 1, "sets": {}, "harms": True}]), "hurts nobody isn't a worst one"),
     "an outcome with nothing to roll": (lambda s: s["play"][0].update(outcomes=[{"id": "fell", "odds": None, "sets": {}}]), "no odds to roll"),
     "odds that can run out": (lambda s: s["play"][0].update(outcomes=[{"id": "fell", "odds": [{"when": "seen:K1", "odds": 1}], "sets": {}}]),
                               "no odds that always fit"),

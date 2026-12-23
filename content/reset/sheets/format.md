@@ -137,6 +137,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `cost:<offer>.<answer>.<item>`, or `{"from": "what is counted", "example": "six"}` for a number only the real game knows.
   `play` prints the example, except where `from` is `away`, which it counts itself.
   Every price in a line is a blank, so a changed cost never makes a line untrue. A plain number comes out as digits where the game's own voice says it on a card, a button, a goal or a `screen` note, and as words everywhere else: in a scene, in speech, in the journal, in chatter and coming home. At the start of a sentence it is always words. Zero in words is "no", or "none" where the fill says `"zero": "none"` because no noun follows.
+  A blank that counts how long a store lasts reckons with what is burned or eaten and what comes in, unless its `from` says it goes by what is in the store. Where the store isn't going down, the fill's `never` is printed in place of the number.
   A blank filled from a rate reads its amount whether or not its `when` holds, because a card shows a price before it's paid.
 - The journal has one page a day, headed `day_page`, its lines in the order they were written and that day's `screen` notes under them. It keeps the words and numbers it was written with, whatever changes later.
 
@@ -273,12 +274,13 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `marks` is a list of `{"when", "sets"}`: what the save remembers once the card is done, such as who went and what they carried.
   A card with no stages does its marks each time.
   They are done in the order listed, and each sees what the ones before it set.
-- A risk has `outcomes`: `id`, `odds`, `sets`, `worst`, and a line for each. Only a card with stages rolls them, when its last is done. `odds` is always a number, because the game has to roll it,
+- A risk has `outcomes`: `id`, `odds`, `sets`, `worst`, `harms`, and a line for each. Only a card with stages rolls them, when its last is done. `odds` is always a number, because the game has to roll it,
   or a list of `{"when", "odds"}` where the first that holds is used and the last is `always`.
   An outcome may have a `when`: one that can't happen this time is neither rolled nor shown, such as a hurt to somebody who isn't there.
   At least one outcome must always be possible. The odds are weights among those that are: scaled to a hundred, and only then changed by the rates that act on odds, all together.
   `"worst": true` is on every outcome in which somebody is hurt or killed or, where a card has none, on the one in which the job fails. The first listed is the best and never has it. What `r_combat_level` takes comes off
   the worst ones that can happen, in proportion, never leaves them less than 1 in a hundred together, and goes to the first listed that can happen. It counts each level above the one held at the hand-over.
+  `"harms": true` is on every outcome that hurts, lays up or kills somebody. A card that has one stops one step short of its end until the player looks in (EN51).
   The odds are fixed as the party leaves, and are the ones its card showed.
   `odds_known` is the condition for showing it (leave it out if the town always knows). Until then the card says that nobody knows.
   Known odds are printed beside the outcome's `id`, so the `id` is a plain word for what happens.
