@@ -115,7 +115,7 @@ jobs:
   # (no artifact, no write) never turns the run red; the figures are also the run's `turn-figures` artifact and summary.
   turn-figures:
     needs: [full]
-    if: needs.full.result == 'success'
+    if: needs.full.result == 'success' && github.ref == 'refs/heads/main'
     continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 5
