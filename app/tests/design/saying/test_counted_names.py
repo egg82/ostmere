@@ -5,10 +5,11 @@ from tests.story import small as story
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.facts import KeptFacts
-from ashfall_app.design.ids import EffectId, PersonId, StateId
+from ashfall_app.design.ids import BeatId, EffectId, PersonId, StateId
 from ashfall_app.design.saying.sums import Answer, NoNumber
 from ashfall_app.design.sum_language import Ref
-from ashfall_app.economy.state import Hurt
+from ashfall_app.economy.state import CardState, Hurt
+from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import new_save
 from ashfall_app.game.blanks import numbers
 from ashfall_app.game.joint import facts_of
@@ -52,3 +53,19 @@ def test_the_days_since_the_posts_first_stage_count_from_the_site_that_stands(ma
         stood = replace(now, story=replace(now.story, since=done))
         assert asked(made, story.with_states(stood, site=site), "days_since_post_stage") == 20 - dawn
     assert asked(made, story.with_states(now, site="elk"), "days_since_post_stage") is None
+
+
+def test_the_pack_is_as_many_as_its_state_says_and_none_before_it_comes(made: Catalogue) -> None:
+    save = begun(made)
+    came = [story.with_states(replace(save, story=replace(save.story, seen={**save.story.seen, **{BeatId(b): Since(0, 0) for b in seen}})))
+            for seen in ((), ("wolves_1",), ("wolves_1", "count_1"), ("wolves_1", "count_1", "count_2", "count_3"))]
+    assert [asked(made, at, "pack_size") for at in came] == [None, 5, 7, 11]
+
+
+def test_the_sheets_of_the_map_are_the_first_nights_and_one_for_each_that_the_map_says(made: Catalogue) -> None:
+    assert asked(made, begun(made), "map_sheets") == 5
+
+
+def worked(save: Save, **stages: int) -> Save:
+    cards = {**save.economy.cards, **{CardId(card): CardState(stage=n) for card, n in stages.items()}}
+    return replace(save, economy=replace(save.economy, cards=cards))

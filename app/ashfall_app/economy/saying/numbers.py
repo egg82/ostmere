@@ -4,6 +4,7 @@ import math
 from collections.abc import Callable, Mapping
 from fractions import Fraction
 from functools import cached_property
+from typing import cast
 
 from ...design.cards import ByParty, Card, Standing
 from ...design.catalogue import Catalogue
@@ -216,6 +217,22 @@ def _post_stage(town: TownNumbers) -> Answer:
     return Fraction(days)
 
 
+def _pack(town: TownNumbers) -> Answer:
+    size = town.facts.value((Fact.STATE, "pack_size"))
+    if not isinstance(size, str):
+        raise NoNumber("no pack has come")
+    return Fraction(size)
+
+
+def _map_sheets(town: TownNumbers) -> Answer:
+    """Those of the first night, and one for each line the map's page has."""
+    first_night = _amount(town.catalogue.effects[EffectId("ii-6/r_one_sheet")])
+    lines = next((s.fields["lines"] for s in town.catalogue.screens if s.id == "map_sheets"), None)
+    if not isinstance(lines, tuple):
+        raise NoNumber("no page of the map")
+    return first_night + len(cast(tuple[str, ...], lines))
+
+
 POSTS: Mapping[object, str] = {"road": "post_road", "elk": "post_elk", "patch": "post_patch"}
 """The card of the post's first stage, by site."""
 BEDS, WORK_PAID = "beds", "value:work_paid="
@@ -226,6 +243,7 @@ NAMED: Mapping[str, Callable[[TownNumbers], Answer]] = {
     "meals_eaten_day": lambda town: mouths(town.at.town) * EATS * DAY,
     "meals_made_day": lambda town: town.at.day(MEALS).comes,
     "rest_days_edith": _off_work("edith"), "rest_days_martin": _off_work("martin"), "days_since_post_stage": _post_stage,
+    "pack_size": _pack, "map_sheets": _map_sheets,
 }
 """One row for each `game:` name that the town works out."""
 HEADS: Mapping[str, Callable[[TownNumbers], Answer]] = {
