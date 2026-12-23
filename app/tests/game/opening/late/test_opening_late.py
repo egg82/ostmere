@@ -3,7 +3,7 @@ import pytest
 
 from tests.game.opening.late.stretches import STRETCHES, played
 
-OFF = {9200: {309: -53, 310: -53}, 14480: {364: 0, 365: 0, 369: 29}, 19450: {411: 0}}
+OFF = {9200: {309: -53, 310: -53}, 14480: {364: 0, 365: 0}, 14900: {369: 29}, 19450: {411: 0}}
 """Seconds that a row comes late, by its number: the rows each stretch is played for."""
 
 

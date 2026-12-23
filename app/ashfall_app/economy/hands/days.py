@@ -141,11 +141,11 @@ class Day:
     rules: tuple[Rule, ...] = ()
     on: tuple[int, ...] = ()
     """The positions in `rules` of the StoreLevel rules that are latched on."""
-    made: tuple[int, ...] = ()
-    """The positions in `rules` of those the player made. Whatever else puts a rule in leaves it out of here."""
     tap: CardId | None = None
     """The opening's card that was tapped, or the line that a rule or an entry of the queue runs. It has all of the hands until its bar is full."""
     bars: Mapping[CardId, int] = field(default_factory=dict[CardId, int])
     """What is done of the bar of each line that a rule began and no entry of the queue counts, in thousandths of a hand-second."""
     slowed: tuple[CardId, frozenset[StateId]] | None = None
     """The tap, and the needs that slowed the hands as it began: it runs at that pace to its end, as on main."""
+    made: tuple[int, ...] = ()
+    """The positions in `rules` of those the player made. Whatever else puts a rule in leaves it out of here."""
