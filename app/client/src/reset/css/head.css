@@ -44,6 +44,8 @@ button.goal-line, .goal-way, .head-tile, .store-rate { cursor: pointer; }
 .store-name { grid-area: name; font-size: var(--t-body); font-weight: 500; color: var(--ink-hi); }
 .store-have { grid-area: have; color: var(--ink); }
 .store-lasts { grid-area: how; color: var(--ink-dim); }
+.store-row:has(> .store-rate[hidden]) { min-height: 3rem; }
+.store-have[hidden] + .store-lasts { grid-column: 1 / 3; }
 .store-lasts:is(.empty, .full, .falling) { color: var(--ink-hi); }
 /* the state's shape, as a card has it (css/work.css), and an arrow for the way a store is going */
 .lasts-words::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .4em; box-sizing: border-box; }
