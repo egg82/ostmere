@@ -92,7 +92,7 @@ function line(ctx: ScreenContext, ask: (action: Action | null) => void): Line {
       setText(out, ctx.word("queue_remove"));
       out.setAttribute("aria-label", `${ctx.word("queue_remove")}: ${said}`);
       tools.classList.toggle("alone", rows.length === 1);
-      for (const [b, word, end] of [[up, "queue_up", place === 0], [down, "queue_down", place === rows.length - 1]] as const) {
+      for (const [b, word, end] of [[up, "rule_up", place === 0], [down, "rule_down", place === rows.length - 1]] as const) {
         b.setAttribute("aria-label", `${ctx.word(word)}: ${said}`);
         b.setAttribute("aria-disabled", String(end));
         b.hidden = rows.length === 1;
