@@ -494,7 +494,7 @@
 {"id": "no_crew", "kind": "heading", "text": "In no crew", "where": "the town's list of people, over those in none", "serves": "SC72", "from": "new"}
 {"id": "out_rack", "kind": "state", "text": "the smoking rack", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
 {"id": "out_gap", "kind": "state", "text": "the fire at the gap", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
-{"id": "out_hearth", "kind": "state", "text": "the hearth", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
+{"id": "out_hearth", "kind": "state", "text": "most of the fire in the hearth", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
 {"id": "out_camp", "kind": "state", "text": "the camp fire", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
 {"id": "day_page", "kind": "heading", "text": "Day {n}", "where": "Book, over a page of the journal and of what happened, and in links to them; the day of the hand-over is 2, and each dawn after it adds one", "serves": "SC51 SC52", "from": "new"}
 {"id": "talked", "kind": "heading", "text": "Days you talked", "where": "Book, a person's page, over the links to the days they spoke", "serves": "SC52", "from": "new"}
