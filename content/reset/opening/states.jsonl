@@ -8,6 +8,7 @@
 {"id": "look_around_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml cards look_around"}
 {"id": "search_coat_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml cards search_coat"}
 {"id": "rest_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml cards rest"}
+{"id": "camp_level_7", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml camp_levels"}
 {"id": "camp_level_3", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_one.toml camp_levels"}
 {"id": "camp_level_1", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml camp levels"}
 {"id": "clear_spot_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml cards clear_spot"}
@@ -35,6 +36,11 @@
 {"id": "roots_12", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_one.toml cards take_stock"}
 {"id": "take_stock_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_one.toml cards take_stock"}
 {"id": "screen_fire_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_one.toml cards screen_fire"}
+{"id": "give_stool_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml cards give_stool"}
+{"id": "make_room_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml cards make_room"}
+{"id": "build_shelter_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml cards build_shelter"}
+{"id": "build_woodstack_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml cards build_woodstack"}
+{"id": "raised_bed_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml cards raised_bed"}
 {"id": "first_gather_wood", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml triggers t_first_wood"}
 {"id": "first_scavenge_opening", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml triggers t_nail"}
 {"id": "scavenging_level_2", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml triggers t_flint"}
@@ -100,6 +106,26 @@
 {"id": "cooking_level_4", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_one.toml triggers t_cook_4"}
 {"id": "cooking_level_5", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_one.toml triggers t_cook_5"}
 {"id": "cooking_level_6", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_one.toml triggers t_cook_6"}
+{"id": "n1_worked_1", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_her_first"}
+{"id": "foraging_level_21", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_wet_hollow"}
+{"id": "foraging_level_24", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_root_mat"}
+{"id": "scavenging_level_21", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_fallen_gable"}
+{"id": "scavenging_level_24", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_dressed_kerb"}
+{"id": "woodcutting_level_21", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_straight_poles"}
+{"id": "woodcutting_level_24", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_root_plate"}
+{"id": "cooking_level_8", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_tighter_rack"}
+{"id": "cooking_level_7", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_cook_7"}
+{"id": "cooking_level_9", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_cook_9"}
+{"id": "cooking_level_10", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_cook_10"}
+{"id": "scavenging_level_22", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_scav_22"}
+{"id": "scavenging_level_23", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_scav_23"}
+{"id": "scavenging_level_25", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_scav_25"}
+{"id": "woodcutting_level_22", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_wc_22"}
+{"id": "woodcutting_level_23", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_wc_23"}
+{"id": "woodcutting_level_25", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_wc_25"}
+{"id": "foraging_level_22", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_for_22"}
+{"id": "foraging_level_23", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_for_23"}
+{"id": "foraging_level_25", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_for_25"}
 {"id": "camp_level_2", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml camp levels"}
 {"id": "camp_level_4", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_one.toml camp_levels"}
 {"id": "camp_level_6", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_one.toml camp_levels"}

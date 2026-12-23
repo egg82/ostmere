@@ -5,6 +5,7 @@
 {"state": "look_around_running", "measures": "running", "of": "look_around", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards look_around"}
 {"state": "search_coat_running", "measures": "running", "of": "search_coat", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards search_coat"}
 {"state": "rest_running", "measures": "running", "of": "rest", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards rest"}
+{"state": "camp_level_7", "measures": "store", "of": "camp", "set": "at_least", "level": 90000, "ends": null, "source": "days/week_one/day_two.toml camp_levels"}
 {"state": "camp_level_3", "measures": "store", "of": "camp", "set": "at_least", "level": 1500, "ends": null, "source": "days/week_one/day_one.toml camp_levels"}
 {"state": "camp_level_1", "measures": "store", "of": "camp", "set": "at_least", "level": 150, "ends": null, "source": "opening.toml camp levels"}
 {"state": "clear_spot_running", "measures": "running", "of": "clear_spot", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards clear_spot"}
@@ -32,6 +33,11 @@
 {"state": "roots_12", "measures": "store", "of": "roots", "set": "at_least", "level": 12, "ends": null, "source": "days/week_one/day_one.toml cards take_stock"}
 {"state": "take_stock_running", "measures": "running", "of": "take_stock", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_one.toml cards take_stock"}
 {"state": "screen_fire_running", "measures": "running", "of": "screen_fire", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_one.toml cards screen_fire"}
+{"state": "give_stool_running", "measures": "running", "of": "give_stool", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml cards give_stool"}
+{"state": "make_room_running", "measures": "running", "of": "make_room", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml cards make_room"}
+{"state": "build_shelter_running", "measures": "running", "of": "build_shelter", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml cards build_shelter"}
+{"state": "build_woodstack_running", "measures": "running", "of": "build_woodstack", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml cards build_woodstack"}
+{"state": "raised_bed_running", "measures": "running", "of": "raised_bed", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml cards raised_bed"}
 {"state": "first_gather_wood", "measures": "store", "of": "damp_wood", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml triggers t_first_wood"}
 {"state": "first_scavenge_opening", "measures": "store", "of": "stones", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml triggers t_nail"}
 {"state": "scavenging_level_2", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 2, "ends": null, "source": "opening.toml triggers t_flint"}
@@ -97,6 +103,26 @@
 {"state": "cooking_level_4", "measures": "skill", "of": "cooking", "set": "at_least", "level": 4, "ends": null, "source": "days/week_one/day_one.toml triggers t_cook_4"}
 {"state": "cooking_level_5", "measures": "skill", "of": "cooking", "set": "at_least", "level": 5, "ends": null, "source": "days/week_one/day_one.toml triggers t_cook_5"}
 {"state": "cooking_level_6", "measures": "skill", "of": "cooking", "set": "at_least", "level": 6, "ends": null, "source": "days/week_one/day_one.toml triggers t_cook_6"}
+{"state": "n1_worked_1", "measures": "store", "of": "n1_worked", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml triggers t_her_first"}
+{"state": "foraging_level_21", "measures": "skill", "of": "foraging", "set": "at_least", "level": 21, "ends": null, "source": "days/week_one/day_two.toml triggers t_wet_hollow"}
+{"state": "foraging_level_24", "measures": "skill", "of": "foraging", "set": "at_least", "level": 24, "ends": null, "source": "days/week_one/day_two.toml triggers t_root_mat"}
+{"state": "scavenging_level_21", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 21, "ends": null, "source": "days/week_one/day_two.toml triggers t_fallen_gable"}
+{"state": "scavenging_level_24", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 24, "ends": null, "source": "days/week_one/day_two.toml triggers t_dressed_kerb"}
+{"state": "woodcutting_level_21", "measures": "skill", "of": "woodcutting", "set": "at_least", "level": 21, "ends": null, "source": "days/week_one/day_two.toml triggers t_straight_poles"}
+{"state": "woodcutting_level_24", "measures": "skill", "of": "woodcutting", "set": "at_least", "level": 24, "ends": null, "source": "days/week_one/day_two.toml triggers t_root_plate"}
+{"state": "cooking_level_8", "measures": "skill", "of": "cooking", "set": "at_least", "level": 8, "ends": null, "source": "days/week_one/day_two.toml triggers t_tighter_rack"}
+{"state": "cooking_level_7", "measures": "skill", "of": "cooking", "set": "at_least", "level": 7, "ends": null, "source": "days/week_one/day_two.toml triggers t_cook_7"}
+{"state": "cooking_level_9", "measures": "skill", "of": "cooking", "set": "at_least", "level": 9, "ends": null, "source": "days/week_one/day_two.toml triggers t_cook_9"}
+{"state": "cooking_level_10", "measures": "skill", "of": "cooking", "set": "at_least", "level": 10, "ends": null, "source": "days/week_one/day_two.toml triggers t_cook_10"}
+{"state": "scavenging_level_22", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 22, "ends": null, "source": "days/week_one/day_two.toml triggers t_scav_22"}
+{"state": "scavenging_level_23", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 23, "ends": null, "source": "days/week_one/day_two.toml triggers t_scav_23"}
+{"state": "scavenging_level_25", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 25, "ends": null, "source": "days/week_one/day_two.toml triggers t_scav_25"}
+{"state": "woodcutting_level_22", "measures": "skill", "of": "woodcutting", "set": "at_least", "level": 22, "ends": null, "source": "days/week_one/day_two.toml triggers t_wc_22"}
+{"state": "woodcutting_level_23", "measures": "skill", "of": "woodcutting", "set": "at_least", "level": 23, "ends": null, "source": "days/week_one/day_two.toml triggers t_wc_23"}
+{"state": "woodcutting_level_25", "measures": "skill", "of": "woodcutting", "set": "at_least", "level": 25, "ends": null, "source": "days/week_one/day_two.toml triggers t_wc_25"}
+{"state": "foraging_level_22", "measures": "skill", "of": "foraging", "set": "at_least", "level": 22, "ends": null, "source": "days/week_one/day_two.toml triggers t_for_22"}
+{"state": "foraging_level_23", "measures": "skill", "of": "foraging", "set": "at_least", "level": 23, "ends": null, "source": "days/week_one/day_two.toml triggers t_for_23"}
+{"state": "foraging_level_25", "measures": "skill", "of": "foraging", "set": "at_least", "level": 25, "ends": null, "source": "days/week_one/day_two.toml triggers t_for_25"}
 {"state": "camp_level_2", "measures": "store", "of": "camp", "set": "at_least", "level": 360, "ends": null, "source": "opening.toml camp levels"}
 {"state": "camp_level_4", "measures": "store", "of": "camp", "set": "at_least", "level": 10800, "ends": null, "source": "days/week_one/day_one.toml camp_levels"}
 {"state": "camp_level_6", "measures": "store", "of": "camp", "set": "at_least", "level": 54000, "ends": null, "source": "days/week_one/day_one.toml camp_levels"}
