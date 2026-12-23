@@ -6,7 +6,7 @@ from typing import Any
 import pytest
 from pydantic import BaseModel, TypeAdapter, ValidationError
 
-from ashfall_app.api.game.answers import CatchingUp, PartyReply, Preview, PreviewReply, Refused, Reply, Shown
+from ashfall_app.api.game.answers import BookReply, CatchingUp, PartyReply, Preview, PreviewReply, Refused, Reply, Shown
 from ashfall_app.api.game.spec import document
 from tests.api.reset import made
 from tests.api.reset.made import MADE, OUT, text
@@ -14,8 +14,8 @@ from tests.api.reset.made import MADE, OUT, text
 SPEC = Path(__file__).resolve().parents[3] / "client/generated/reset/openapi.json"
 REGEN = ("in app/: python -m ashfall_app.api.game.spec > client/generated/reset/openapi.json, then in client/: npm run types, then "
          "in app/: python -m tests.api.reset.made")
-REPLIES: tuple[TypeAdapter[Any], ...] = tuple(TypeAdapter(t) for t in (Reply, PartyReply, PreviewReply))
-BY_KIND = {"party": REPLIES[1], "preview": REPLIES[2]}
+REPLIES: tuple[TypeAdapter[Any], ...] = tuple(TypeAdapter(t) for t in (Reply, PartyReply, PreviewReply, BookReply))
+BY_KIND = {"party": REPLIES[1], "preview": REPLIES[2], "book": REPLIES[3]}
 type Json = dict[str, Json] | list[Json] | str | int | float | bool | None
 FILES = sorted(p.relative_to(OUT).with_suffix("").as_posix() for p in OUT.rglob("*.json"))
 

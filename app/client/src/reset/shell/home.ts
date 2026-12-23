@@ -1,6 +1,8 @@
 // The page when nothing plays: the newest question, the tabs, and the page of the one that is open. To add a tab, add its row to TABS.
 import { noteScreen } from "../../telemetry";
 import { el, setText } from "../../ui/dom";
+import { bookTab } from "../book/book";
+import { keptOf } from "../book/kept";
 import { dayOver } from "../mixes/over";
 import { Newest } from "../questions/newest";
 import { placesTab } from "../places/list";
@@ -8,13 +10,15 @@ import { placePage, TOWN } from "../places/page";
 import { putNotes } from "../talk/notes";
 import { Talk } from "../talk/talk";
 import { newCards, workPage } from "../work/work";
-import { bookScreen } from "./book";
 import type { Screen, ScreenContext, View, Where } from "./screen";
+import { trailBar } from "./trail";
 import type { WordId } from "./words";
 
 export interface TabContext extends ScreenContext {
   /** Opens the mix page on this person's day, over the tab. */
   toDay(owner: string): void;
+  /** The tab's screen has turned to another of its pages, or looked at something: its count and where the player is. */
+  recount(): void;
 }
 
 export interface Tab extends Screen {
@@ -22,6 +26,8 @@ export interface Tab extends Screen {
   fresh?(): number;
   /** Opens this card and brings it on screen. The tab is open. */
   showCard?(card: string): void;
+  /** The player tapped its button, whether or not it was up. */
+  tapped?(): void;
 }
 
 interface TabRow {
@@ -29,7 +35,7 @@ interface TabRow {
   readonly id: View["screens"][number]["screen"];
   readonly word: WordId;
   /** How many new things are on it. */
-  count(view: View): number;
+  count(view: View, ctx: ScreenContext): number;
   make(ctx: TabContext): Tab;
 }
 
@@ -37,7 +43,7 @@ const TABS: readonly TabRow[] = [
   { id: "work", word: "tab_work", count: newCards, make: workPage },
   { id: "town", word: "tab_town", count: () => 0, make: (ctx) => placePage(ctx, TOWN, ctx.toDay) },
   { id: "map", word: "tab_map", count: (view) => view.map.filter((s) => s.new).length, make: placesTab },
-  { id: "book", word: "tab_book", count: () => 0, make: bookScreen },
+  { id: "book", word: "tab_book", count: (v, ctx) => keptOf(ctx.actions).unread(v).length, make: bookTab },
 ];
 
 /** A tab's button: which is up, its name, and its count or New mark. */
@@ -53,11 +59,13 @@ function drawButton(ctx: ScreenContext, t: { row: TabRow; button: HTMLElement; w
 }
 
 /** Opens on the first tab there is, which is the work page. */
-export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][number]["screen"] | null }): Screen {
+export function homeScreen(ctx: ScreenContext): Screen {
   const node = el("div", "home-screen");
   const page = el("main", "tab-page");
   const nav = el("nav", "tab-bar");
   const newest = new Newest(ctx);
+  const back = trailBar(ctx);
+  const last = ctx.visited;
   const notes = el("div", "home-notes");
   const talk = new Talk(ctx);
   let view: View | null = null;
@@ -69,12 +77,12 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
     button.type = "button";
     button.dataset["tab"] = row.id;
     button.append(word, count);
-    button.addEventListener("click", () => { go(row.id); });
+    button.addEventListener("click", () => { if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); });
     return { row, button, word, count, tab: null as Tab | null };
   });
-  const tabCtx: TabContext = { ...ctx, toDay };
+  const tabCtx: TabContext = { ...ctx, toDay, recount };
   nav.append(...tabs.map((t) => t.button));
-  node.append(newest.node, notes, talk.node, page, nav);
+  node.append(newest.node, notes, talk.node, page, back.node, nav);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
   const day = dayOver(ctx, node, () => { if (view) draw(view); });
@@ -109,18 +117,22 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
     if (day.up) { day.draw(next); noteScreen(where()); return; }
     const opened = tabs.filter((t) => next.screens.some((s) => s.screen === t.row.id));
     const usable = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
-    if (!usable.some((t) => t.row.id === on)) { go((usable.find((t) => t.row.id === last.tab) ?? usable[0]!).row.id); return; }
+    const wanted = usable.find((t) => t.row.id === last.tab);   // another than `on` when Back has put it there
+    if (!usable.some((t) => t.row.id === on) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }
     newest.draw(next);
     putNotes(notes, ctx.notes.loose(ctx, next));
     talk.draw(next);
     open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
-    noteScreen(where());
     nav.hidden = usable.length < 2;
-    for (const t of tabs) {
-      const n = t.tab?.fresh?.() ?? t.row.count(next);
-      t.button.hidden = !usable.includes(t);
-      drawButton(ctx, t, next, t.row.id === on, n);
-    }
+    for (const t of tabs) t.button.hidden = !usable.includes(t);
+    recount();
+    back.draw();
+    if (last.day !== null) toDay(last.day);   // Back to a day that a link led away from
+  }
+  function recount(): void {
+    if (!view) return;
+    noteScreen(where());
+    for (const t of tabs) drawButton(ctx, t, view, t.row.id === on, t.tab?.fresh?.() ?? t.row.count(view, ctx));
   }
   function where(): string {
     return day.up ? "mixes" : open()?.tab?.where?.() ?? on!;

@@ -36,6 +36,14 @@ export class Actions {
     return got.kind === "preview" ? got : got.kind === "refused" ? this.late(got, after) : null;
   }
 
+  /** The Book's words. It changes nothing, so it doesn't wait its turn. */
+  async book(): Promise<Wire["BookShown"]> {
+    for (;;) {
+      const got = await this.server.book();
+      if (got.kind === "book") return got;
+    }
+  }
+
   /** What the player has opened or dismissed, so that its mark clears. */
   look(ids: Partial<Wire["LookRequest"]>): Promise<void> {
     return this.server.look({ card_ids: [], question_ids: [], page_ids: [], note_ids: [], other_ids: [], ...ids });

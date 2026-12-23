@@ -6,24 +6,26 @@ import { partyOf } from "./reset-party";
 
 const CATCHING_UP_MS = 4000;
 
-export type Payload = Reply | Wire["PartyShown"] | Wire["Preview"];
+export type Payload = Reply | Wire["PartyShown"] | Wire["Preview"] | Wire["BookShown"];
 
 export interface FixtureServer extends Server {
   /** Every action asked for, and the count it was made against. */
   readonly asked: { after: number; action: Action }[];
-  /** Every card, screen, place and store reported as looked at, and every note dismissed. */
+  /** The Book's words of each time it was asked for, by their revision. */
+  readonly books: string[];
+  /** Every card, screen, place, store and page of the Book reported as looked at, and every note dismissed. */
   readonly looked: string[];
 }
 
 /** Opens `payloads[0]`. Each scene reported, and each answer given, moves to the next of them, and after the last to `quiet`. A party
  * sent or a setting changed moves on too, while there is a next one. A refusal next in line
  * is the answer to whatever is asked, and its view is the save from then on. A payload that is a refusal, a party or a preview
- * is what is answered to one, over `quiet`. */
+ * is what is answered to one, over `quiet`. The Book's words are those of `payloads` with the view's revision, or an empty Book. */
 export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): FixtureServer {
   const asked: FixtureServer["asked"] = [];
-  const looked: string[] = [];
+  const looked: string[] = [], books: string[] = [];
   const first = payloads[0] ?? quiet;
-  const waiting = payloads.slice(1).filter((p) => p.kind !== "preview");
+  const waiting = payloads.slice(1).filter((p) => p.kind !== "preview" && p.kind !== "book");
   let now: Reply = first.kind === "view" || first.kind === "catching_up" ? first : quiet;
   let actions = now.kind === "view" ? now.view.actions : 0;
   /** The last answer was that it is still catching up: the next one takes its time, so that can be looked at. */
@@ -32,7 +34,7 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
   const refused = first.kind === "refused" ? first : null;
   const counted = (reply: Reply): Reply => (reply.kind === "view" ? { ...reply, view: { ...reply.view, actions } } : reply);
   return {
-    asked, looked,
+    asked, looked, books,
     open: () => {
       const got = counted(now);
       const wait = caughtUp ? CATCHING_UP_MS : 0;
@@ -66,7 +68,13 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
       return Promise.resolve({ kind: "party", party: partyOf(now.view, card, person_ids) });
     },
     preview: () => (forecast ? Promise.resolve(forecast) : Promise.reject(new Error("open preview.json, or name it in `then`, to be answered one"))),
-    look: (request) => { looked.push(...request.card_ids, ...request.other_ids, ...request.note_ids); return Promise.resolve(); },
+    book: () => {
+      const revision = now.kind === "view" ? now.view.book.revision : "";
+      books.push(revision);
+      const got = payloads.find((p) => p.kind === "book" && p.revision === revision);
+      return Promise.resolve(got?.kind === "book" ? got : { kind: "book", revision, chapters: [] });
+    },
+    look: (request) => { looked.push(...request.card_ids, ...request.other_ids, ...request.note_ids, ...request.page_ids); return Promise.resolve(); },
   };
 }
 
