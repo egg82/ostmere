@@ -1,4 +1,6 @@
 """Questions that are open and answers that can still be changed (SC17 to SC21)."""
+from fractions import Fraction
+
 from ...design.effects import Effect
 from ...economy.changes import claimed
 from ...engine.core.ids import LineKey, StoreId
@@ -24,26 +26,32 @@ def _question(d: Desk, shown: Shown) -> QuestionView:
     q, on = shown.question, shown.asked
     taken = {q.told, *((q.holds,) if q.holds else ()), *(k for a in (*q.answers, *q.changes) for k in a.card),
              *(case.value for a in (*q.answers, *q.changes) for case in a.greys)}
-    own = questions_lines(d, f"card:{q.id}", taken)
+    own = questions_lines(d, f"card:{q.id}", {d.words.seats[k] for k in taken if k in d.words.seats})
     first = on.first.dawn if on else d.save.story.answered[q.id].at.dawn if q.id in d.save.story.answered else 0
     return QuestionView(
-        question=q.id, lines=own, answers=tuple(a for a in (_answer(d, c) for c in shown.choices) if a.lines), told=d.line(q.told), change=on is None,
+        question=q.id, lines=own, answers=tuple(_answer(d, c) for c in shown.choices), told=d.line(q.told), change=on is None,
         asks=q.who, place=q.place, about=None, asked_at=max(0, d.save.calendar.first_dawn + (first - 1) * DAY),
         new=q.id not in d.real.page.looked.questions, again=on is not None and on.again, holds=d.line(q.holds) if q.holds else None,
         soon=q.left is not None and q.left.soon, links=())
 
 
-def questions_lines(d: Desk, where: str, taken: set[LineKey]) -> tuple[str, ...]:
-    return tuple(d.text(line) for line in questions.versions(d.catalogue, where, d.facts) if line.id not in taken and line.text)
+def questions_lines(d: Desk, where: str, taken: set[tuple[str, Fraction]]) -> tuple[str, ...]:
+    """What the card says besides its buttons and the lines that the record names."""
+    return tuple(d.text(line) for line in questions.versions(d.catalogue, where, d.facts) if (where, line.seq) not in taken and line.text)
 
 
 def _answer(d: Desk, choice: Choice) -> AnswerView:
-    """One whose lines all have a condition that fails has no button to put on screen, so `asked` leaves it out."""
-    keys = [d.words.lines[k] for k in choice.answer.card if k in d.words.lines]
-    lines = tuple(d.text(line) for line in keys if d.facts.holds(line.when))
+    lines = tuple(_worded(d, key) for key in choice.answer.card)
     due = d.known.due(choice.cost, d.facts)
     cost: tuple[tuple[StoreId, int, int], ...] = tuple((store, n, d.known.store(store, d.facts).stock) for store, n in due.items())
     return AnswerView(choice.answer.id, lines, refused(choice, d.known, d.facts), cost, _hours(d, choice.cost), tuple((None, x) for x in lines[1:]), choice.stands)
+
+
+def _worded(d: Desk, key: LineKey) -> str:
+    words = d.line(key)
+    if not words:
+        raise ValueError(f"no version of {key} holds, and a button and its text always have one")
+    return words
 
 
 def _hours(d: Desk, cost: tuple[Effect, ...]) -> int:

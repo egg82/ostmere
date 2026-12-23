@@ -1,6 +1,7 @@
 """What every part of a view reads: the save as it may be shown, its facts, the economy at this instant and the sheets' words."""
 from collections.abc import Mapping
 from dataclasses import dataclass
+from fractions import Fraction
 from functools import cached_property, lru_cache
 
 from ...design.cards import Card
@@ -28,6 +29,8 @@ class Words:
 
     def __init__(self, catalogue: Catalogue) -> None:
         self.lines: Mapping[LineKey, Line] = {line.id: line for lines in catalogue.lines.values() for line in lines}
+        self.seats: Mapping[LineKey, tuple[str, Fraction]] = {line.id: (where, line.seq) for where, lines in catalogue.lines.items() for line in lines}
+        """Where each line plays. All the lines of one seat are versions of one another."""
         self.own: Mapping[str, str] = {s.id: str(s.fields.get("plural") or s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words"}
         self.people: dict[str, list[Screen]] = {}
         order = {s.id: s.order for s in catalogue.stretches}
@@ -120,8 +123,12 @@ class Desk:
         return tuple(self.text(line) for line in versions(self.catalogue, where, self.facts) if line.text)
 
     def line(self, key: LineKey) -> str:
-        found = self.words.lines.get(key)
-        return self.text(found) if found is not None else ""
+        """A record names a line's first version (389). This is the one that holds. Empty: none does, or there is no such line."""
+        seat = self.words.seats.get(key)
+        if seat is None:
+            return ""
+        where, seq = seat
+        return next((self.text(line) for line in versions(self.catalogue, where, self.facts) if line.seq == seq), "")
 
 
 def desk(save: Save, catalogue: Catalogue, seam: Seam) -> Desk:

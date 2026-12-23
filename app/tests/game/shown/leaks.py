@@ -118,13 +118,13 @@ def _held(catalogue: Catalogue, facts: Facts, where: str, held: bool) -> Iterato
 
 
 def _answers(catalogue: Catalogue, facts: Facts, name: OfferId, held: bool) -> Iterator[str]:
-    q, of = catalogue.questions[name], _by_id(catalogue)
+    q = catalogue.questions[name]
     keys = {q.told, *([q.holds] if q.holds else [])}
     for a in (*q.answers, *q.changes):
         greyed = next((c.value for c in a.greys if facts.holds(c.when)), None)
         if held or facts.holds(a.when) or greyed or _stands(facts, a.sets):
             keys |= {*a.card, *([greyed] if greyed and not facts.holds(a.when) else [])}
-    yield from (of[k].text for k in keys if k in of)
+    yield from (text for k in keys for text in _versions(catalogue, facts, k, held))
 
 
 def _stands(facts: Facts, sets: Sets) -> bool:
@@ -133,11 +133,12 @@ def _stands(facts: Facts, sets: Sets) -> bool:
     return bool(plain) and all(facts.value((Fact.STATE, k)) == v for k, v in plain.items())
 
 
-_LINES: dict[int, dict[LineKey, Line]] = {}
-
-
-def _by_id(catalogue: Catalogue) -> dict[LineKey, Line]:
-    return _LINES.setdefault(id(catalogue), {x.id: x for each in catalogue.lines.values() for x in each})
+def _versions(catalogue: Catalogue, facts: Facts, key: LineKey, held: bool) -> list[str]:
+    """A record names a line's first version (389): what may be shown is the first at that place and seq whose `when` holds."""
+    there = next(([y for y in each if y.seq == x.seq] for each in catalogue.lines.values() for x in each if x.id == key), [])
+    if held:
+        return [x.text for x in there]
+    return [x.text for x in there if facts.holds(x.when) and facts.holds(x.hush)][:1]
 
 
 def leaks(got: View, save: Save, catalogue: Catalogue) -> list[str]:

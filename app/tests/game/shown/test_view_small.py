@@ -2,11 +2,14 @@
 from dataclasses import replace
 from fractions import Fraction
 
+import pytest
+
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
-from ashfall_app.design.ids import PLAYER, BeatId, OutcomeId, PersonId, PlaceId, StateId
+from ashfall_app.design.effects import Do, Effect, Flow, On, Per
+from ashfall_app.design.ids import PLAYER, BeatId, EffectId, OutcomeId, PersonId, PlaceId, StateId
 from ashfall_app.design.records import Answer, HomePart, Question, Screen, Slot
 from ashfall_app.economy.state import CardState, Trip
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
@@ -93,6 +96,48 @@ def test_an_answer_is_offered_greyed_with_its_line_or_not_there():
     assert [(a.answer, a.refusal and (a.refusal.why, a.refusal.line)) for a in question.answers] == [
         ("yes", None), ("no", (Why.GREYED, "why_no"))]
     assert got.words == {"why_no": "why_no"} and question.told == "told" and question.answers[0].lines[0] == "btn_yes"
+
+
+def test_an_answer_says_the_hours_that_giving_it_would_leave_owed():
+    dig = Effect(EffectId("o_ash/dig"), On.HOURS, "hand_hours", Do.TAKE, Fraction(3), Per.ONCE, None, (Flow.TOWN,), unit="hand_hours")
+    made = book()
+    question = made.questions[ASH]
+    yes, *rest = question.answers
+    made = replace(made, questions={ASH: replace(question, answers=(replace(yes, cost=(Case(ALWAYS, (dig,)),)), *rest))})
+    save = begun(made)
+    got = view(replace(save, story=replace(save.story, asked={ASH: Asked(Since(0, 1))})), made)
+    assert [(a.answer, a.hours) for a in got.questions[0].answers] == [("yes", 3 * 3600), ("no", 0)]
+
+
+def test_a_questions_words_are_the_version_that_holds_wherever_its_record_names_the_first():
+    """An answer's `card`, the question's `told` and `holds` and a grey reason name a line's first version (389)."""
+    met = small.flag("met")
+    seats = ("ask", "told", "btn", "text", "why", "no_btn", "no_text", "keeps")
+    lines = tuple(x for n, seat in enumerate(seats, 1) for x in (small.line(f"{seat}_then", "card:o_ash", n, met), small.line(seat, "card:o_ash", n)))
+    first = {seat: LineKey(f"{seat}_then") for seat in seats}
+    yes = Answer(AnswerId("yes"), (first["btn"], first["text"]), ALWAYS, (), (), (), {})
+    no = Answer(AnswerId("no"), (first["no_btn"], first["no_text"]), small.flag("never"), (Case(ALWAYS, first["why"]),), (), (), {})
+    question = Question(ASH, small.ONE_ID, ALWAYS, (PersonId("ann"),), PlaceId("p"), first["told"], (yes, no), None, first["keeps"], (), ALWAYS, None)
+    made = book()
+    made = replace(made, lines={**made.lines, "card:o_ash": lines}, questions={ASH: question},
+                   states={**made.states, **{s.id: s for s in (small.state("never"),)}})
+    save = begun(made)
+    for holds, end in ((True, "_then"), (False, "")):
+        states = {**save.story.states, StateId("met"): holds}
+        got = view(replace(save, story=replace(save.story, states=states, asked={ASH: Asked(Since(0, 1))})), made)
+        [shown] = got.questions
+        assert [a.lines for a in shown.answers] == [(f"btn{end}", f"text{end}"), (f"no_btn{end}", f"no_text{end}")]
+        assert (shown.lines, shown.told, shown.holds) == ((f"ask{end}",), f"told{end}", f"keeps{end}")
+        assert got.words == {"why_then": f"why{end}"}
+
+
+def test_an_answer_none_of_whose_button_lines_holds_is_an_error():
+    made = book()
+    lines = tuple(replace(x, when=small.flag("met")) if x.id == "btn_yes" else x for x in made.lines["card:o_ash"])
+    made = replace(made, lines={**made.lines, "card:o_ash": lines})
+    save = begun(made)
+    with pytest.raises(ValueError, match="btn_yes"):
+        view(replace(save, story=replace(save.story, asked={ASH: Asked(Since(0, 1))})), made)
 
 
 def test_the_party_board_opens_with_the_last_sent_who_can_still_go():

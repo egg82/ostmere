@@ -6,6 +6,7 @@ import pytest
 
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.game.api import view
 from tests.game.late_save import Ids, late_save
 from tests.game.shown.leaks import leaks
@@ -22,6 +23,16 @@ def test_a_view_holds_only_what_its_save_may_show(made: Catalogue, seed: int) ->
     assert len(got.cards) + len(got.questions) > 0 and got.ended and bool(got.scene) == (seed % 2 == 1)
     assert Counter(leaks(got, save, made)) == {}
     assert wire_view(got).at == save.economy.time
+
+
+def test_every_answers_button_and_text_has_a_line_whatever_holds(made: Catalogue) -> None:
+    seats = {line.id: (where, line.seq) for where, lines in made.lines.items() for line in lines}
+    always = {(where, line.seq) for where, lines in made.lines.items() for line in lines
+              if line.when == ALWAYS and line.hush == ALWAYS and line.text}
+    answers = [a for q in made.questions.values() for a in (*q.answers, *q.changes)]
+    assert len(answers) > 1_000
+    assert [(a.id, key) for a in answers for key in a.card if seats[key] not in always] == []
+    assert min(len(a.card) for a in answers) == 2
 
 
 def test_the_late_save_is_shown(made: Catalogue) -> None:
