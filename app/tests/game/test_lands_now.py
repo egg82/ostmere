@@ -80,7 +80,7 @@ def test_an_open_page_is_told_one_that_no_card_brought() -> None:
     made = book(beats=(lands("dark", flag("wood_out")),))
     save = visit(start(made), made, 3 * HOUR - 60, True).save
     got = visit(save, made, 3 * HOUR + 60, False)
-    assert not got.began and [s.beat for s in got.scenes] == ["dark"]
+    assert not got.opened and [s.beat for s in got.scenes] == ["dark"]
 
 
 def test_its_day_is_the_one_it_landed_on_though_it_is_read_later() -> None:
