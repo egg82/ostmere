@@ -1,0 +1,61 @@
+// One page of the Book: its title, its words with every name that leads somewhere, its sketch if it has one, whose it is
+// and what has gone from it (SC52, SC73).
+import { el } from "../../ui/dom";
+import { face } from "../scene/face";
+import type { ScreenContext, View } from "../shell/screen";
+import { linked, pageOf } from "../talk/leads";
+import type { BookPage, Part } from "./kept";
+
+type Line = BookPage["lines"][number];
+
+/** A person's face where the view has them. */
+export function faceOf(ctx: ScreenContext, view: View, person: string, name: string): HTMLElement {
+  return face(ctx.art, person, view.people.find((p) => p.person === person)?.face ?? null, name);
+}
+
+/** Changes when something drawn on the page would. */
+export function leafKey(view: View, page: BookPage): string {
+  const to = page.lines.flatMap((l) => l.links).map((l) => pageOf(view, l)?.id ?? (l.to === "question" ? view.questions.some((q) => q.question === l.id) : null));
+  return JSON.stringify([page, to]);
+}
+
+function written(ctx: ScreenContext, view: View, line: Line): HTMLElement {
+  const p = el("p", "book-line");
+  if (line.name !== null) p.append(el("span", "book-who", line.name), " ");
+  if (!line.struck) {
+    p.append(...linked(ctx, view, line.text, line.links));
+    return p;
+  }
+  const drawn = el("s", "", line.text);
+  drawn.setAttribute("aria-hidden", "true");
+  p.append(drawn, el("span", "heard-only", ctx.word("struck", { text: line.text })));
+  return p;
+}
+
+function sketched(ctx: ScreenContext, piece: string): HTMLElement {
+  const img = el("img", "book-sketch");
+  img.alt = "";
+  img.addEventListener("error", () => img.remove());
+  img.src = ctx.art.piece(piece);
+  return img;
+}
+
+/** `title` takes the focus, so a reader starts at the top of the page. */
+export function leaf(ctx: ScreenContext, view: View, part: Part, page: BookPage, fresh: boolean): { node: HTMLElement; title: HTMLElement } {
+  const node = el("article", part === "journal" ? "book-leaf hand" : "book-leaf");
+  const head = el("header", "leaf-head");
+  const title = el("h2", "leaf-title", page.title);
+  title.tabIndex = -1;
+  if (page.person !== null) head.append(faceOf(ctx, view, page.person, page.title));
+  head.append(title);
+  if (fresh) head.append(el("span", "book-new", ctx.word("new_entry")));
+  node.append(head);
+  if (page.sketch !== null) node.append(sketched(ctx, page.sketch));
+  node.append(...page.lines.map((l) => written(ctx, view, l)));
+  if (page.gone.length > 0) {
+    const gone = el("div", "book-gone");
+    gone.append(...page.gone.map((s) => el("p", "", s)));
+    node.append(gone);
+  }
+  return { node, title };
+}

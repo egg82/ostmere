@@ -93,17 +93,29 @@ export interface components {
              */
             short: components["schemas"]["Amount"][];
         };
+        /**
+         * BookMarks
+         * @description What the page holds of the Book without its words, which are a request of their own (BookShown).
+         */
+        BookMarks: {
+            /** @description Changes when anything in the Book's own words does, and not when a page is only read. Ask for the Book again when it differs. */
+            revision: components["schemas"]["Id"];
+            /**
+             * New Page Ids
+             * @description The pages not yet read, in the Book's order: part by part, each oldest first. The first is where the tab's mark leads.
+             *     A page is read by naming it in LookRequest.page_ids.
+             */
+            new_page_ids: components["schemas"]["Id"][];
+        };
         /** BookPage */
         BookPage: {
             page: components["schemas"]["Id"];
             title: components["schemas"]["Words"];
-            /** New */
-            new: boolean;
             /** Lines */
             lines: components["schemas"]["Line"][];
             /** @description Whose page it is. */
             person: components["schemas"]["Id"] | null;
-            /** @description Null: the page is finished without one. */
+            /** @description A piece's drawing. Null: the page is finished without one. */
             sketch: components["schemas"]["Id"] | null;
             /**
              * Gone
@@ -116,6 +128,25 @@ export interface components {
          * @enum {string}
          */
         BookPart: "journal" | "people" | "happened" | "waiting" | "long_work";
+        BookReply: components["schemas"]["BookShown"] | components["schemas"]["CatchingUp"];
+        /**
+         * BookShown
+         * @description The Book's words, whole. It has no request body and changes nothing.
+         */
+        BookShown: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "book";
+            /** @description View.book.revision of the save these words are from. */
+            revision: components["schemas"]["Id"];
+            /**
+             * Chapters
+             * @description The parts that have opened, in order.
+             */
+            chapters: components["schemas"]["Chapter"][];
+        };
         /**
          * Candidate
          * @description Somebody who isn't in the party.
@@ -280,13 +311,11 @@ export interface components {
         };
         /**
          * Chapter
-         * @description One part of the Book.
+         * @description One part of the Book that has opened.
          */
         Chapter: {
             part: components["schemas"]["BookPart"];
             title: components["schemas"]["Words"];
-            /** New Pages */
-            new_pages: number;
             /**
              * Pages
              * @description Oldest first. Empty for `waiting`, whose rows are the open questions.
@@ -620,7 +649,8 @@ export interface components {
         };
         /**
          * Note
-         * @description Stays until it is dismissed (LookRequest).
+         * @description Stays until it is dismissed (LookRequest). Its words are on a page of the Book from when it is first sent, where they are
+         *     read again once it is dismissed (SC53): a dismissal brings no new view, so the page doesn't ask for the Book again.
          */
         Note: {
             line: components["schemas"]["Id"];
@@ -1373,8 +1403,7 @@ export interface components {
              * @description And under them.
              */
             rim_under: components["schemas"]["Words"][];
-            /** Book */
-            book: components["schemas"]["Chapter"][];
+            book: components["schemas"]["BookMarks"];
             /** Sounds */
             sounds: components["schemas"]["Sound"][];
             /** Screens */

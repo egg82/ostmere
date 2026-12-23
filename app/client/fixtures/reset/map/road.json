@@ -1910,7 +1910,17 @@
   ],
   "rim_top": [],
   "rim_under": [],
-  "book": [],
+  "book": {
+   "revision": "0955f94a06709bf1",
+   "new_page_ids": [
+    "j3",
+    "j4",
+    "f_p00",
+    "f_p01",
+    "h2",
+    "w1"
+   ]
+  },
   "sounds": [],
   "screens": [
    {
@@ -2502,6 +2512,38 @@
    {
     "word": "heading/lost",
     "text": "Lost while you were away"
+   },
+   {
+    "word": "heading/book",
+    "text": "Book"
+   },
+   {
+    "word": "new_pages",
+    "text": "{n} new pages"
+   },
+   {
+    "word": "new_page",
+    "text": "1 new page"
+   },
+   {
+    "word": "all_read",
+    "text": "You've read every page."
+   },
+   {
+    "word": "first_new",
+    "text": "Read the first new page"
+   },
+   {
+    "word": "journal_empty",
+    "text": "You haven't written anything yet."
+   },
+   {
+    "word": "people_empty",
+    "text": "You haven't met anybody yet."
+   },
+   {
+    "word": "happened_empty",
+    "text": "Nothing has happened yet."
    },
    {
     "word": "heading/next_raid",
