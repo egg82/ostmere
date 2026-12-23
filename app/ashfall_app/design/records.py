@@ -199,6 +199,8 @@ class Answer:
     """The sheets' `counts: no`, or an id of `no`."""
     claimed_by: EffectId | None = None
     """The rate that takes `cost`, which is then shown and not charged."""
+    queues: tuple[CardId, ...] = ()
+    """They go to the front of the player's queue as it is given, in this order. The opening's alone (ruling 519)."""
 
 
 @dataclass(frozen=True)

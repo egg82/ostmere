@@ -127,8 +127,6 @@ class Player:
                     self.do(at, SetRules(CREW, tuple(self.rule(at, o) for o in hers)))
             case "answer":
                 self.do(at, GiveAnswer(OfferId(str(NEW_NAMES.get(r["id"], r["id"]))), AnswerId(r["answer"].removeprefix("o_cart_"))))
-                if r["answer"] == "o_cart_go":  # main sends the player at once: its answer queues the card, which content/reset/opening/owed.jsonl lists
-                    self.tapped(at, "walk_ridge", True)
             case other:
                 raise ValueError(other)
 

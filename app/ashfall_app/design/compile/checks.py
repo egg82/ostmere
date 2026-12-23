@@ -5,12 +5,12 @@ from fractions import Fraction
 from itertools import product
 
 from ...engine.core.ids import StoreId
-from ..cards import Card
+from ..cards import ByCrew, Card
 from ..catalogue import Catalogue
 from ..conditions import Atom, Condition, Fact, Name, Not, Value
-from ..effects import StateTarget
+from ..effects import PersonTarget, StateTarget
 from ..evaluate import first, holds
-from ..ids import StateId
+from ..ids import OPENING, PLAYER, StateId
 from ..records import StateKind
 from . import checks_names
 
@@ -20,7 +20,7 @@ RULED = {"iv-1 gap 49": "game:mark", "iii-6 gap 24": "game:furthest_paces"}
 
 def problems(made: Catalogue, released: Mapping[str, bool]) -> tuple[str, ...]:
     return (*checks_names.names(made), *checks_names.given(made), *checks_names.reached(made), *ruled(made), *counted(made), *hurt(made), *whole(made),
-            *kept(made, released), *worded(made))
+            *queued(made), *kept(made, released), *worded(made))
 
 
 def ruled(made: Catalogue) -> Iterator[str]:
@@ -52,6 +52,19 @@ def hurt(made: Catalogue) -> Iterator[str]:
     for rate in made.hurts:
         if any(isinstance(t, StateTarget) and made.states[t.state].kind is StateKind.FLAG for t in rate.reaches):
             yield f"{rate.id}: a hurt is of a person, not of a flag"
+
+
+def queued(made: Catalogue) -> Iterator[str]:
+    """Only the opening has a queue (463), and it holds the player's own cards."""
+    for q in made.questions.values():
+        for a in (*q.answers, *q.changes):
+            if a.queues and q.stretch != OPENING:
+                yield f"{q.stretch}/{q.id}: {a.id} queues a card, which only an answer of the opening can"
+            for name in a.queues:
+                card = made.cards.get(name)
+                mine = card is not None and isinstance(card.doer, ByCrew) and card.doer.crew == PersonTarget(PLAYER)
+                if card is None or card.stretch != OPENING or card.stages is None or not mine:
+                    yield f"{q.stretch}/{q.id}: {a.id} queues {name}, which is no card with stages for the player's hands in the opening"
 
 
 def whole(made: Catalogue) -> Iterator[str]:
