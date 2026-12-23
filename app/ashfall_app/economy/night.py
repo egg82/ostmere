@@ -13,7 +13,7 @@ from .measures import DAYS, OIL_LOW, OIL_OUT, UNLIT
 from .plan import NIGHTFALL, town_stores
 from .shares import NONE
 from .state import Economy
-from .stores import FED_LAST, LAMP_OIL, Town, acts, amount_in, amounts, tonight
+from .stores import FED_LAST, LAMP_OIL, Town, acts, amount_in, amounts, spare, tonight
 
 LIT = frozenset({OIL_OUT, OIL_LOW})
 """The states whose lamps are out, which a dusk reads as if none were."""
@@ -65,7 +65,7 @@ def mixed(dawned: Dawned) -> Economy:
         due = [e for e in waits if e.after and claim.done_at is not None and town.economy.time - claim.done_at > (e.after.days - 1) * A_DAY]
         for effect in due:
             for store, n in amounts(town, effect) if acts(town, effect) else ():
-                town = _by(town, store, int(n * QUANTITY_SCALE))
+                town = _by(town, store, int(n * QUANTITY_SCALE), effect.past_floor)
         if len(due) == len(waits) and due:
             town = replace(town, economy=replace(town.economy, claims=tuple(c for c in town.economy.claims if c != claim)))
     return town.economy
@@ -123,8 +123,9 @@ def _brought(town: Town) -> Town:
     return town
 
 
-def _by(town: Town, store: StoreId, by: int) -> Town:
+def _by(town: Town, store: StoreId, by: int, past_floor: bool = False) -> Town:
     room = held(town, store).room
+    by = by if past_floor else max(by, -spare(town, store))
     return replace(town, economy=shift(town, store, by if room is None else min(by, room)))
 
 

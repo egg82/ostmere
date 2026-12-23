@@ -281,6 +281,10 @@ class Effect:
     """The sheets' `from`: the store that `amount` comes out of."""
     pool: EffectId | None = None
     """The rate that says how much this one can move in all."""
+    no_cap: bool = False
+    """The store this rate opens has no cap, and so is never full."""
+    past_floor: bool = False
+    """Fired, it takes what is in the store, whatever the floor."""
     after: After | None = None
     person: PersonId | None = None
     """It acts only on a trip that this person is on."""

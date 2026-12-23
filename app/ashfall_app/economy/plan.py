@@ -58,7 +58,7 @@ NOT_THE_TOWNS: Mapping[str, tuple[str, ...]] = {
     "S5": ("iii-6/r_read_wrappers",),
 }
 """Rates that read as if they were a town store's, and are of something else: a load, a pool or the reserve, whose two stores
-have no cap rule yet, so that nothing fills them. Each with the item whose it is."""
+have no cap rule yet, so that nothing fills them. Each with the item whose it is. One whose stores all have `no_cap` acts."""
 LATER = frozenset(EffectId(name) for table in (OWED_RATES, NOT_THE_TOWNS) for names in table.values() for name in names)
 """None of these acts."""
 
@@ -90,8 +90,15 @@ class Plan:
         return tuple(e for e in self._flows if spoils(e))
 
     @cached_property
+    def uncapped(self) -> frozenset[StoreId]:
+        """The stores that have no cap."""
+        return frozenset(store for e in self.catalogue.effects.values() if e.no_cap for store in town_stores(e))
+
+    @cached_property
     def _brought(self) -> tuple[Effect, ...]:
-        return tuple(e for e in self.catalogue.effects.values() if e.id not in LATER)
+        waited = {EffectId(name) for names in NOT_THE_TOWNS.values() for name in names}
+        return tuple(e for e in self.catalogue.effects.values()
+                     if e.id not in LATER or e.id in waited and town_stores(e) and set(town_stores(e)) <= self.uncapped)
 
     @cached_property
     def _flows(self) -> tuple[Effect, ...]:

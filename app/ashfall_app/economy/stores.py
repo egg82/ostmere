@@ -26,6 +26,8 @@ EATS = Fraction(1, 4)
 """Meals an hour for each mouth (the same, "Standing cards")."""
 POOLED = "pool:"
 """A tally by rate: what it has moved of its `pool`."""
+NO_CAP = 10 ** 18
+"""In engine units. The cap of a store that has none: more than it can ever hold."""
 MOUTHS, MEALS, DRY_WOOD, LAMP_OIL = ConsumerId("game:mouths"), StoreId("meals"), StoreId("dry_wood"), StoreId("lamp_nights")
 POT_STANDS: Condition = Atom(Fact.STAGE, "cook_pot", Op.AT_LEAST, 1)
 """Nobody eats from the pot, and it can't be empty, before its first hand-hour (i-1, `no_meal`)."""
@@ -229,6 +231,8 @@ def _worked(town: Town, card: Card, has_a_share: bool) -> Use | None:
 def cap(town: Town, store: StoreId) -> int:
     """In engine units. The store's own room and the cellar's, and never less than the largest single cost asked of the store now
     (format.md, "Rates"). The season's bill is one cost too: item E10."""
+    if store in town.plan.uncapped:
+        return NO_CAP
     held = _room(town, town.plan.caps.get(store, ()), OPENS_WITH) + _room(town, town.plan.cellar.get(store, ()), NONE)
     return int(max(held, town.asked.get(store, NONE)) * QUANTITY_SCALE)
 

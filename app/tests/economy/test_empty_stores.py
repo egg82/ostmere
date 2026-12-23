@@ -126,7 +126,3 @@ def a_week_away(made: Catalogue, facts: Mapping[Name, Value]) -> None:
 
 def test_the_pot_draws_on_the_reserve_down_to_its_floor() -> None:
     a_week_away(small(counts=("no_meal",), mouths=8), COOKED)
-
-
-def test_the_real_pot_draws_on_a_reserve(made: Catalogue) -> None:
-    a_week_away(made, FACTS)

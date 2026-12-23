@@ -99,7 +99,8 @@ def effect(e: Effect) -> Said:
 
 def rate(e: Effect) -> Said:
     return effect(e) | {"id": e.id, "takes_over": list(e.takes_over), "days": e.days, "sized_hh": e.sized_hh,
-                        "cart_days": e.cart_days, "as_they_leave": e.as_they_leave, "from": e.out_of, "pool": e.pool, "goes_out_with": e.goes_out_with,
+                        "cart_days": e.cart_days, "as_they_leave": e.as_they_leave, "no_cap": e.no_cap,
+                        "past_floor": e.past_floor, "from": e.out_of, "pool": e.pool, "goes_out_with": e.goes_out_with,
                         "after": e.after and {"rate": e.after.rate, "days": e.after.days}, "upto": e.upto.value if isinstance(e.upto, Bound) else e.upto}
 
 
