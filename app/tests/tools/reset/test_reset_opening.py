@@ -11,10 +11,6 @@ import sheet_fields as fields
 from sheet_model import Record, load
 from sheets import ROOT
 
-OPENING = ROOT.parent / "opening"
-OWED = "owed.jsonl"
-"""Read by no compiler: what no sheet has a field for."""
-
 
 def rows(path: Path) -> list[Record]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -22,17 +18,14 @@ def rows(path: Path) -> list[Record]:
 
 @pytest.fixture
 def tree(tmp_path: Path) -> Path:
-    """The sheets as they will be: the opening is `i-0`, and i-1 opens as it ends. Only these two can be written to."""
+    """The sheets. Only `i-0` and `i-1` can be written to."""
     for path in ROOT.iterdir():
         if path.name not in ("i-0", "i-1"):
             (tmp_path / path.name).symlink_to(path)
-    for name, source in (("i-0", OPENING), ("i-1", ROOT / "i-1")):
+    for name in ("i-0", "i-1"):
         (tmp_path / name).mkdir()
-        for path in source.iterdir():
-            if path.name != OWED:
-                (tmp_path / name / path.name).write_bytes(path.read_bytes())
-    head = json.loads((tmp_path / "i-1/stretch.json").read_text(encoding="utf-8"))
-    (tmp_path / "i-1/stretch.json").write_text(json.dumps(head | {"opens": "cart_news"}), encoding="utf-8")
+        for path in (ROOT / name).iterdir():
+            (tmp_path / name / path.name).write_bytes(path.read_bytes())
     return tmp_path
 
 
@@ -48,15 +41,8 @@ def change(tree: Path, name: str, edit: Callable[[list[Record]], object]) -> Non
     path.write_text("".join(json.dumps(r) + "\n" for r in listed), encoding="utf-8")
 
 
-@pytest.mark.xfail(strict=True, reason="#1063: records of the opening still want a word, a name or a `silent` that the sheets ask of all")
 def test_the_opening_is_read_like_any_other(tree: Path) -> None:
     assert wrong(tree) == []
-
-
-def test_no_planted_fault_is_there_already(tree: Path) -> None:
-    found = wrong(tree)
-    assert found, "nothing was read"
-    assert [w for w in found if any(said in w for _, _, said in PLANTS.values())] == []
 
 
 def having(field: str) -> Callable[[list[Record]], Record]:
