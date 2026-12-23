@@ -1,11 +1,22 @@
 /* A place's page and the list of places (places/). The stores' rows are the head's (css/head.css) and the cards the work page's. */
 .place-page { padding: 0 0 1rem; }
-.place-page > .picture { height: 30dvh; }
+.looking-box { height: 30dvh; overflow: auto; background: var(--stage); cursor: grab; scrollbar-width: none; }
+.looking-art { position: relative; min-width: 100%; }
+/* a button over each person, their feet at its foot; it is seen only when it has the focus */
+.figure-tap { position: absolute; width: 44px; min-height: 44px; transform: translate(-50%, -100%); margin: 0; padding: 0; border: 0; border-radius: 4px; background: transparent; cursor: pointer; }
+.figure-tap:focus-visible { outline: 3px solid var(--ink-hi); box-shadow: 0 0 0 5px var(--bg); }
+.who-card { display: flex; flex-direction: column; gap: .5rem; padding: .6rem 1rem; border-bottom: 1px solid var(--rule); background: var(--raise); }
+.who-card > .who { display: flex; align-items: flex-start; gap: .6rem; margin: 0; font-size: var(--t-body); font-weight: 400; color: var(--ink); }
+.who-close { align-self: flex-end; }
 .place-became { margin: 0; padding: 0 1rem .6rem; color: var(--ink-hi); }
 .place-part > div > p, .place-counts { margin: 0; padding: 0 1rem .4rem; }
 .place-counts { list-style: none; padding-top: .6rem; font-variant-numeric: tabular-nums; }
 .place-days { display: flex; flex-wrap: wrap; gap: .5rem; padding: .6rem 1rem 0; }
 .place-people { list-style: none; margin: 0; padding: 0; }
+.people-search { display: block; width: calc(100% - 2rem); min-height: 2.75rem; margin: 0 1rem .4rem; padding: .4rem .7rem; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 2px; font: inherit; color: var(--ink-hi); background: var(--raise); }
+.crew-name { margin: 0; padding: .7rem 1rem .2rem; font: inherit; font-weight: 500; color: var(--ink-hi); }
+.pin { flex: none; margin-left: auto; min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font-size: var(--t-story); color: var(--ink-hi); background: transparent; }
+:is(.pin, .people-search):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .place-person { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; padding: .4rem 1rem; border-top: 1px solid var(--rule); }
 .person-said { flex: 1 1 10rem; min-width: 0; }
 .person-name { font-weight: 500; color: var(--ink-hi); }

@@ -13,6 +13,9 @@
 .picture-drawn > img { position: absolute; image-rendering: pixelated; }
 .picture-drawn > .ground { left: 0; top: 0; width: 100%; height: 100%; }
 .picture-drawn > .stood { transform: translate(-50%, -100%); }
+/* as far back to its own grey as tools/scene's `soften` takes today's sheets (0.55) */
+.picture-drawn > .toned { filter: saturate(.55); }
+.picture-drawn > .unseen { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 15px; font-weight: 500; color: var(--ink-hi); background: var(--raise); box-shadow: 0 0 0 2px var(--bg); }
 .wash { position: absolute; inset: 0; pointer-events: none; }
 .picture[data-light="night"] > .wash { background: rgba(16, 22, 44, .45); }
 .picture[data-light="morning"] > .wash { background: rgba(214, 190, 150, .14); }
