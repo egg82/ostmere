@@ -1,7 +1,14 @@
 // Why something that was asked for wasn't done, in one line, wherever it was asked.
 import type { Wire } from "../../api/reset";
+import { setText } from "../../ui/dom";
 import { items } from "./amounts";
 import type { ScreenContext } from "./screen";
+
+/** No answer came to what a button asked for: the line says so, and the button asks again. */
+export function noAnswer(ctx: ScreenContext, line: HTMLElement, button: HTMLElement): void {
+  setText(line, ctx.word("no_answer"));
+  setText(button, ctx.word("try_again"));
+}
 
 /** A save that had moved on; else the written reason, what is short and who can't go; else that it can't be done now. */
 export function whyNot(ctx: ScreenContext, got: Wire["Refused"]): string {

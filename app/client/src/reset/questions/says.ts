@@ -2,13 +2,12 @@
 import type { Wire } from "../../api/reset";
 import { el } from "../../ui/dom";
 import { face } from "../scene/face";
-import { itemsHeld, itemsNeeded } from "../shell/amounts";
+import { itemsHeld, itemsNeeded, listed } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
 
 type Answer = Wire["Answer"];
 const HOUR = 3600, DAY = 24 * HOUR;
 const AGO = new Intl.RelativeTimeFormat("en");
-const LIST = new Intl.ListFormat("en");
 
 export type Case = "open" | "greyed" | "hidden";
 
@@ -30,7 +29,7 @@ export function whoAsks(ctx: ScreenContext, q: Wire["Question"], view: View): HT
   const one = el("span", "asker");
   for (const who of q.asks) one.append(face(ctx.art, who.id, view.people.find((p) => p.person === who.id)?.face ?? null, who.name));
   const names = q.asks.map((who) => who.name);
-  one.append(el("span", "", names.length > 1 ? ctx.word("asked_by_many", { people: LIST.format(names) }) : ctx.word("asked_by", { person: names[0]! })));
+  one.append(el("span", "", names.length > 1 ? ctx.word("asked_by_many", { people: listed(names) }) : ctx.word("asked_by", { person: names[0]! })));
   node.append(one);
   const when = el("span", "since", since(q.asked_at, view.at));
   if (q.new) when.prepend(el("b", "", ctx.word("new")), " ");
@@ -49,7 +48,7 @@ export function takes(a: Answer): string[] {
 export function costLine(ctx: ScreenContext, a: Answer, change: boolean): string {
   const all = takes(a);
   if (all.length === 0) return ctx.word(change ? "change_free" : "answer_free");
-  return change ? ctx.word("change_costs", { cost: LIST.format(all) }) : `${ctx.word("answer_cost")} ${LIST.format(all)}`;
+  return change ? ctx.word("change_costs", { cost: listed(all) }) : `${ctx.word("answer_cost")} ${listed(all)}`;
 }
 
 /** The cost with what the player has of each thing beside it. */

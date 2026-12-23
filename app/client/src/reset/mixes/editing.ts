@@ -1,0 +1,87 @@
+// Whose day is open, which mix, and the draft of it: what the page draws and what it would send. Nothing here touches the page.
+import type { Wire } from "../../api/reset";
+import type { Action } from "../shell/actions";
+import type { View } from "../shell/screen";
+import { Drafts, edited, type Draft } from "./drafts";
+import { nameOf } from "./facts";
+import { partsShown, type Showing } from "./offered";
+import { kept, keyOf, refOf, shareOf, type Ref } from "./shares";
+
+type Mix = Wire["Mix"];
+type Day = Wire["Day"];
+const NONE: Mix = { mix: "", name: "", parts: [], retired: null };
+
+export interface Shown { ref: Ref; name: string; share: number; order: number | null; waste: Wire["Waste"] | null; gone: boolean }
+
+export class Editing {
+  owner = "";
+  showing: Showing = { kind: "mix" };
+  /** The mix picked for somebody and not saved yet. */
+  readonly picked = new Map<string, string>();
+
+  constructor(public view: View, readonly drafts: Drafts) {}
+
+  get day(): Day {
+    return this.view.days.find((d) => d.owner === this.owner) ?? this.view.days[0]!;
+  }
+
+  get mix(): Mix {
+    const id = this.picked.get(this.owner) ?? this.day.active;
+    return this.view.mixes.find((m) => m.mix === id) ?? this.view.mixes[0] ?? NONE;
+  }
+
+  get draft(): Draft {
+    return this.drafts.of(this.mix.mix, this.mix.parts);
+  }
+
+  /** The mix as edited still has the card that is gone, so it can't run. */
+  get stopped(): boolean {
+    const { retired } = this.mix;
+    const now = this.draft.now;
+    return retired !== null && (shareOf(now, { kind: "card", id: retired.id }) > 0 || now.some((p) => p.kind === "mix" && p.share > 0));
+  }
+
+  /** Who else has the mix the player runs, or has a rule for it, and the mixes that hold it. */
+  get users(): { people: string[]; mixes: string[]; ruled: boolean } {
+    const { view, mix, day } = this;
+    const ruled = (d: Day): boolean => d.rules.some((r) => r.mix === mix.mix);
+    const people = view.days.filter((d) => d.owner !== day.owner && (d.active === mix.mix || d.running === mix.mix || ruled(d))).map((d) => d.name);
+    const mixes = view.mixes.filter((m) => m.parts.some((p) => p.kind === "mix" && p.mix === mix.mix)).map((m) => m.name);
+    return { people, mixes, ruled: view.days.some(ruled) };
+  }
+
+  /** What saving would send, and what the forecast is asked about. */
+  trying(): Action[] {
+    const { mix, draft, day } = this;
+    if (this.stopped || mix.mix === "") return [];
+    return [
+      ...(edited(draft) ? [{ kind: "save_mix", mix: mix.mix, name: null, parts: kept(draft.now) } as const] : []),
+      ...(mix.mix !== "" && mix.mix !== day.active ? [{ kind: "run_mix", owner: day.owner, mix: mix.mix } as const] : []),
+    ];
+  }
+
+  tryingAsNew(name: string): Action[] {
+    const mix = freeId(this.view);
+    return [{ kind: "save_mix", mix, name, parts: kept(this.draft.now) }, { kind: "run_mix", owner: this.day.owner, mix }];
+  }
+
+  /** `after`: the server's word on the edit, whose waste then takes the place of today's. */
+  tiles(after: Wire["Preview"] | null): Shown[] {
+    const { view, mix, day } = this;
+    const parts = this.draft.now;
+    const runs = day.running === mix.mix || after !== null && mix.mix !== day.active && day.running === day.active;   // picked, and no rule over it
+    const full = !runs ? [] : after ? after.rows_full.find((r) => r.owner === day.owner)?.full ?? [] : day.full;
+    return partsShown(view, mix, parts, this.showing).map((ref) => {
+      const at = parts.findIndex((p) => keyOf(refOf(p)) === keyOf(ref));
+      const waste = ref.kind === "card" ? full.find((w) => w.card === ref.id) ?? null : null;
+      return { ref, name: nameOf(view, mix, ref), share: shareOf(parts, ref), order: at < 0 ? null : at, gone: mix.retired?.id === ref.id, waste };
+    });
+  }
+}
+
+/** The page's own id for a new mix, one that no mix has. */
+function freeId(view: View): string {
+  let n = view.mixes.length + 1;
+  while (view.mixes.some((m) => m.mix === `mix_${n}`)) n += 1;
+  return `mix_${n}`;
+}

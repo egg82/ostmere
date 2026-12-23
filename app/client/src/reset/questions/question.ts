@@ -2,7 +2,7 @@
 // paid. An answer that can still be changed is the same page. The reply is the scene that comes in the server's answer.
 import type { Wire } from "../../api/reset";
 import { el, setText, tapFeedback } from "../../ui/dom";
-import { whyNot } from "../shell/refusal";
+import { noAnswer, whyNot } from "../shell/refusal";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { answersOf, type Answers } from "./answers";
 import { isChange, type Asked } from "./asking";
@@ -114,8 +114,7 @@ class QuestionScreen implements Screen {
       if (refused && !refused.view) await ctx.actions.open();   // refused against this very count: what is on screen is old
     } catch {
       this.unanswered = true;
-      setText(this.moved, ctx.word("no_answer"));
-      setText(this.confirm, ctx.word("try_again"));
+      noAnswer(ctx, this.moved, this.confirm);
       return;
     } finally {
       this.sending = false;

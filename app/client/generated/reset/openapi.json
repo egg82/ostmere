@@ -933,6 +933,7 @@
       },
       "DeleteMix": {
         "additionalProperties": false,
+        "description": "Every rule that runs the mix is removed by the server in the same action.",
         "properties": {
           "kind": {
             "const": "delete_mix",
@@ -2318,6 +2319,14 @@
           },
           "bar": {
             "$ref": "#/components/schemas/DayBar"
+          },
+          "rows_full": {
+            "description": "What would be wasted, for every row that wastes anything. A row that isn't here wastes nothing.",
+            "items": {
+              "$ref": "#/components/schemas/RowFull"
+            },
+            "title": "Rows Full",
+            "type": "array"
           }
         },
         "required": [
@@ -2325,7 +2334,8 @@
           "until_at",
           "stores_after",
           "landings",
-          "bar"
+          "bar",
+          "rows_full"
         ],
         "title": "Preview",
         "type": "object"
@@ -2614,6 +2624,28 @@
         "title": "Road",
         "type": "object"
       },
+      "RowFull": {
+        "additionalProperties": false,
+        "description": "The cards of one row whose store would be full.",
+        "properties": {
+          "owner": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "full": {
+            "items": {
+              "$ref": "#/components/schemas/Waste"
+            },
+            "title": "Full",
+            "type": "array"
+          }
+        },
+        "required": [
+          "owner",
+          "full"
+        ],
+        "title": "RowFull",
+        "type": "object"
+      },
       "Rule": {
         "additionalProperties": false,
         "description": "While `when` holds and no `unless` does, `mix` runs. The first rule that is on wins.",
@@ -2675,6 +2707,17 @@
           "mix": {
             "$ref": "#/components/schemas/Id"
           },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the player called it. Null: it keeps the name it has."
+          },
           "parts": {
             "items": {
               "$ref": "#/components/schemas/Part"
@@ -2687,6 +2730,7 @@
         "required": [
           "kind",
           "mix",
+          "name",
           "parts"
         ],
         "title": "SaveMix",

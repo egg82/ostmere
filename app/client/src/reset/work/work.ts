@@ -1,6 +1,7 @@
 // The work page: what is new or changed, what is under way, what could be started (SC22), and a line to the cards that stand at
 // their places (SC24).
 import { el, keyed, place, rekey } from "../../ui/dom";
+import { dayEntry } from "../mixes/entry";
 import type { Tab, TabContext } from "../shell/home";
 import type { View } from "../shell/screen";
 import { CardRow } from "./card";
@@ -28,7 +29,8 @@ export function workPage(ctx: TabContext): Tab {
   });
   const empty = el("p", "work-empty");
   const standing = el("nav", "standing");
-  node.append(...groups.map((g) => g.box), empty, standing);
+  const day = dayEntry(ctx, ctx.toDay);
+  node.append(day.node, ...groups.map((g) => g.box), empty, standing);
   let rows = new Map<string, CardRow>();
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
@@ -55,6 +57,7 @@ export function workPage(ctx: TabContext): Tab {
     for (const c of cards) rows.get(c.card)!.draw(c, view);
     empty.textContent = cards.length === 0 ? ctx.word("work_empty") : "";
     empty.hidden = cards.length > 0;
+    day.draw(view);
     drawStanding(ctx, view, standing, places);
     steady();
   }
