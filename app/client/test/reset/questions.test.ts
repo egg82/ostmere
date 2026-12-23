@@ -37,7 +37,7 @@ assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "answer", questio
 assert.ok(p.root.querySelector(".question-screen") === null, "still on the question");
 
 // after it: the reply is a scene, and what it took is on the home screen
-p = await page(["questions", "question_reply", "question_answered"]);
+p = await page(["questions", "asked/reply", "asked/answered"]);
 one(p, ".all-waiting").click();
 one(p, '[data-question="q1"]').click();
 pick(p, "a1").click(); p.main().click();
@@ -51,7 +51,7 @@ one(p, ".foot-bar > .quiet-button").click();
 like(one(p, ".given").textContent, /You chose: Red.*Out of the stores: 4 buttons/);
 
 // the save moved on: nothing sent again, the same question with today's numbers, and a new pick to make
-p = await page(["questions", "refused_moved"]);
+p = await page(["questions", "asked/moved"]);
 one(p, ".all-waiting").click();
 one(p, '[data-question="q1"]').click();
 pick(p, "a1").click(); p.main().click();

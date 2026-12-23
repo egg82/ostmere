@@ -263,10 +263,10 @@ MADE: dict[str, Callable[[], Wire]] = {
     "scene_night": lambda: scene_light(Light.NIGHT), "scene_morning": lambda: scene_light(Light.MORNING),
     "scene_day": lambda: scene_light(Light.DAY), "catching_up": catching_up, "preview": preview,
     "party": lambda: r.PartyShown(kind="party", party=party()), "party_unknown_odds": lambda: r.PartyShown(kind="party", party=party(False)),
-    "question_soon": lambda: questions(soon=True), "question_answered": lambda: answered("q1"),
-    "question_reply": lambda: answered("q1", scene=w.Scene(scene_id="b5", picture=picture("street", Light.DAY, 3), moved=[], lines=[
+    "asked/soon": lambda: questions(soon=True), "asked/answered": lambda: answered("q1"),
+    "asked/reply": lambda: answered("q1", scene=w.Scene(scene_id="b5", picture=picture("street", Light.DAY, 3), moved=[], lines=[
         line(1, "Red, then. I'll want the big brush.", Voice.PERSON, ORLA)])),
-    "refused_moved": lambda: refused(Why.STALE, now=questions(have=2.96).view),
+    "asked/moved": lambda: refused(Why.STALE, now=questions(have=2.96).view),
     "refused_stale": lambda: refused(Why.STALE, now=quiet().view),
     "refused_short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)])),
     "refused_left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),
