@@ -6,9 +6,10 @@ from functools import cached_property, lru_cache
 
 from ..design.cards import Card
 from ..design.catalogue import Catalogue
-from ..design.effects import Do, Effect, Measured, On, Per, PlaceTarget, StoreTarget
+from ..design.effects import CardTarget, Do, Effect, Measured, On, Per, PlaceTarget, StoreTarget
 from ..design.ids import EffectId, PlaceId, StateId
-from ..engine.core.ids import StoreId
+from ..engine.core.ids import CardId, StoreId
+from .stages import goes
 
 HOURS = {Per.HOUR: 1, Per.DAY: 24, Per.WEEK: 168, Per.NIGHT: 12}
 """The `per` words that run evenly, and their hours. A NIGHT's are the dark ones, and what it brings comes at the dawn that ends it."""
@@ -62,6 +63,36 @@ class Plan:
                      and town_stores(e) and not isinstance(e.amount, Measured))
 
     @cached_property
+    def _firing(self) -> tuple[Effect, ...]:
+        """What a card pays and an answer costs is asked for by the story, and isn't here."""
+        passed_on = handed(self.catalogue)
+        return tuple(e for e in self._flows if e.unit is None and e.id not in passed_on and e.per not in HOURS and fires(e))
+
+    @cached_property
+    def at_once(self) -> tuple[Effect, ...]:
+        return tuple(e for e in self._firing if e.per is Per.ONCE)
+
+    @cached_property
+    def with_card(self) -> Mapping[CardId, tuple[Effect, ...]]:
+        """What fires each time a card finishes, by card."""
+        out: dict[CardId, tuple[Effect, ...]] = {}
+        for effect in self._firing:
+            for target in effect.each if effect.per is Per.EACH else ():
+                if isinstance(target, CardTarget):
+                    out[target.card] = (*out.get(target.card, ()), effect)
+        return out
+
+    @cached_property
+    def with_use(self) -> Mapping[CardId, tuple[Effect, ...]]:
+        """What comes with each thing a standing card uses or makes, by card."""
+        out: dict[CardId, tuple[Effect, ...]] = {}
+        for effect in self._firing:
+            for target in effect.within if effect.per is Per.USED else ():
+                if isinstance(target, CardTarget):
+                    out[target.card] = (*out.get(target.card, ()), effect)
+        return out
+
+    @cached_property
     def scaling(self) -> tuple[Effect, ...]:
         """What multiplies the needs of a store."""
         return tuple(e for e in self.catalogue.effects.values() if e.on is On.NEED and e.op is Do.TIMES and town_stores(e))
@@ -80,12 +111,44 @@ class Plan:
         return tuple(c for c in self.catalogue.cards.values() if c.standing is not None)
 
     @cached_property
+    def jobs(self) -> tuple[Card, ...]:
+        return tuple(c for c in self.catalogue.cards.values() if goes(c))
+
+    @cached_property
+    def settable(self) -> tuple[Card, ...]:
+        return tuple(c for c in self.catalogue.cards.values() if c.settings)
+
+    @cached_property
     def builds(self) -> tuple[Card, ...]:
         return tuple(c for c in self.catalogue.cards.values() if c.standing is None and any(case.value for case in c.inputs))
 
     @cached_property
     def measured(self) -> frozenset[StateId]:
         return frozenset(s.id for s in self.catalogue.states.values() if s.measured)
+
+
+def handed(catalogue: Catalogue) -> set[EffectId]:
+    """A card's pays and an answer's cost, which the story asks for."""
+    pays = {effect.id for card in catalogue.cards.values() for effect, _ in card.pays}
+    answers = [a for q in catalogue.questions.values() for a in (*q.answers, *q.changes, *((q.left,) if q.left else ()))]
+    return pays | {effect.id for a in answers for case in a.cost for effect in case.value}
+
+
+HAND_HOURS = StoreId("hand_hours")
+NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), StoreId("cart_days")}
+"""What a rate names like a store and is hours owed, or room on a cart. Items E3 and S1 bring those."""
+
+
+def fires(effect: Effect) -> bool:
+    """It is `once`, or `each` time a card finishes, or for each thing a standing card uses or makes. Any other waits for something
+    that no card does, such as a raid or a state's count going up."""
+    if set(town_stores(effect)) & NO_STORE:
+        return False
+    if effect.per is Per.ONCE:
+        return True
+    if effect.per is Per.EACH:
+        return bool(effect.each) and all(isinstance(t, CardTarget) for t in effect.each)
+    return effect.per is Per.USED and bool(effect.each) and all(isinstance(t, StoreTarget) for t in effect.each)
 
 
 def town_stores(effect: Effect) -> tuple[StoreId, ...]:

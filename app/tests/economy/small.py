@@ -1,15 +1,18 @@
 """Made-up catalogues, a few records each, for the economy's scenarios."""
 from collections.abc import Callable, Mapping
+from dataclasses import replace
 from fractions import Fraction
 
-from ashfall_app.design.cards import ByCrew, Card, Standing
+from ashfall_app.design.cards import ByCrew, Card, SetTo, Standing
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case, Condition, Fact, Name, Value
 from ashfall_app.design.effects import Do, Effect, On, Per, StoreTarget, Target
 from ashfall_app.design.ids import EffectId, PersonId, PlaceId, StateId, StretchId
 from ashfall_app.design.records import Answer, Question, StateDef, StateKind, Stretch
+from ashfall_app.economy.cards import set_now, state_of
 from ashfall_app.economy.loop import Asks, Loop
-from ashfall_app.economy.state import Economy
+from ashfall_app.economy.plan import plan_of
+from ashfall_app.economy.state import Economy, Trip
 from ashfall_app.economy.stores import Backing, Town
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
@@ -57,16 +60,35 @@ OPEN: dict[Name, Value] = {(Fact.OPENED, "one"): True}
 
 
 def begun(economy: Economy, made: Catalogue, facts: Mapping[Name, Value] = OPEN, hands: Mapping[str, Number] | None = None,
-          backings: Callable[[Town], tuple[Backing, ...]] = lambda _: ()) -> Loop:
+          backings: Callable[[Town], tuple[Backing, ...]] = lambda _: (), out: int | None = None) -> Loop:
+    """`out` is the hours every party is gone for a stage, and those picked go as soon as the card lets them."""
     working = {CardId(c): Fraction(n) for c, n in (hands or {}).items()}
-    return Loop(economy, made, facts_of(made, facts), Asks(lambda _: working, backings))
+    return Loop(economy, made, facts_of(made, facts), Asks(lambda _: working, backings, leaves,
+                                                             lambda _town, _card, _trip: None if out is None else out * HOUR))
+
+
+def leaves(town: Town, job: Card) -> Trip | None:
+    people, now = state_of(town.economy, job.id).next_party, town.economy.time
+    return Trip(people, (), now, now, set_now(job, town.facts)) if people else None
 
 
 def went(loop: Loop, hours: Number) -> Loop:
-    """The same town, so many hours on, with no stage finished."""
-    assert loop.run(loop.economy.time + int(Fraction(hours) * HOUR)) is None
+    """The same town, so many hours on, through every stage that finishes."""
+    through(loop, loop.economy.time + int(Fraction(hours) * HOUR))
     loop.now()
     return loop
+
+
+def through(loop: Loop, to: int) -> Loop:
+    """Up to `to`, past every stage that finishes. The facts stay as they are, but for a setting that falls: no mark is applied."""
+    while loop.run(to) is not None or loop.sets:
+        loop.live.count({state: put.value for sets in loop.sets for state, put in sets.items() if isinstance(put, SetTo)})
+    return loop
+
+
+def after_gifts(economy: Economy, made: Catalogue) -> Economy:
+    """What a stretch gives once, as it opens, was given long ago."""
+    return replace(economy, spent={**economy.spent, **{e.id: 1 for e in plan_of(made).at_once}})
 
 
 def there(economy: Economy, store: str) -> Fraction:
