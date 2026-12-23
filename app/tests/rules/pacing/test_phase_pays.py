@@ -13,7 +13,7 @@ from ashfall_app.rules.expand.phase_pays import (
     check_phase_pays, expanded, expanded_id, find_id, find_items, find_line, staying_stores,
 )
 from ashfall_app.rules.prestige import NodeEntry
-from ashfall_app.rules.schema import Opening, to_rules
+from ashfall_app.rules.schema import Opening
 
 PREFIXES = ("t_pp_", "t_pf_")
 

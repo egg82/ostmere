@@ -1,12 +1,8 @@
 """Every marker pays when its level lands (docs/decisions.md: a promise shown is kept). Static: read off the merged
 content and its rules, no play."""
-from dataclasses import replace
 from functools import cache
 
-from ashfall_app.engine import (
-    CardDef, CardId, FlowKind, Modifier, ModifierKind, Outcome, PacingCurve, RateRef, Rules, SkillDef, SkillId, SourceId,
-    TriggerDef, TriggerId, per_hour, units,
-)
+from ashfall_app.engine import Rules
 from ashfall_app.engine.orders.orders import AtLeast, SkillLevel
 from ashfall_app.rules.schema import Opening, load_opening, to_rules
 
