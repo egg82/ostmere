@@ -49,7 +49,7 @@ def drawn(save: Save, book: Catalogue, light: Light = Light.DAY) -> list[str]:
     return [p.piece for p in got.pieces]
 
 
-def put_so(save: Save, *seen: str, stages: Mapping[str, int] | None = None, states: Mapping[str, bool] | None = None) -> Save:
+def put_so(save: Save, *seen: str, stages: Mapping[str, int] | None = None, states: Mapping[str, bool | str] | None = None) -> Save:
     """The save with these scenes seen, stages finished and states set."""
     cards = {**save.economy.cards, **{CardId(c): CardState(stage=n) for c, n in (stages or {}).items()}}
     story = replace(save.story, seen={**save.story.seen, **{BeatId(b): Since(0, 1) for b in seen}},
@@ -101,10 +101,10 @@ def test_the_until_of_a_scene_records_row_may_read_a_later_stretch() -> None:
 
 
 BUILT = {"larder": "build_larder", "smoke_rack": "build_smoke_rack", "lean_to": "build_lean_to", "shelter": "build_shelter",
-         "woodstack": "build_woodstack", "fireback": "build_fireback"}
+         "woodstack": "build_woodstack", "fireback": "build_fireback", "stool": "make_stool"}
 """Each record that is carried, and the card that builds it."""
 PIECE = {"larder": "opened_larder", "smoke_rack": "opened_rack", "lean_to": "opened_lean_to", "shelter": "opened_shelter",
-         "woodstack": "opened_woodstack", "fireback": "opened_fireback"}
+         "woodstack": "opened_woodstack", "fireback": "opened_fireback", "stool": "opened_stool"}
 
 
 def ended(save: Save, name: str) -> Save | None:
@@ -115,6 +115,7 @@ def ended(save: Save, name: str) -> Save | None:
         case "lean_to": return put_so(save, "map_sheet")
         case "shelter": return put_so(save, "B16")
         case "fireback": return put_so(save, stages={"clay_hearth": 1})
+        case "stool": return put_so(save, states={"edward_is": "town"})
         case _: return None
 
 
