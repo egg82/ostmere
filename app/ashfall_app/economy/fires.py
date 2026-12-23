@@ -10,7 +10,8 @@ from ..design.effects import Effect
 from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift
 from .food import is_food
-from .plan import signed, starts, town_stores
+from .plan import starts, town_stores
+from .settling.signs import signed
 from .shares import WHOLE
 from .state import CardState, Economy, Trip
 from .limits.floors import spare
@@ -61,6 +62,9 @@ def taken_along(town: Town, card: Card, trip: Trip) -> Economy:
     for effect in town.plan.with_card.get(card.id, ()):
         if effect.as_they_leave and acts_on(leaving, effect, trip):
             town = _by(town, effect, walkers(effect, card.id, trip, {}))
+    for effect in town.plan.owed_leaving.get(card.id, ()):
+        if acts_on(leaving, effect, trip):
+            town = replace(town, economy=owe(town, replace(effect, each=())))
     return town.economy
 
 

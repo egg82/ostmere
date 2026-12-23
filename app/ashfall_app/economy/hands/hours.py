@@ -1,4 +1,4 @@
-"""Which rates and costs are hours of somebody's day: those held every day, those owed once, and what a pay waits on."""
+"""Which rates and costs are hours of somebody's day: those held every day, those owed as something happens, and what a pay waits on."""
 from collections.abc import Iterable, Mapping
 from fractions import Fraction
 
@@ -32,11 +32,27 @@ def _known(effect: Effect) -> bool:
 
 def held_daily(effect: Effect) -> bool:
     """A part of the day that is taken before any share. What gives somebody more or fewer hours to have is no claim, but item E5's."""
+    if effect.per is Per.EACH and effect.on is On.SHARE:
+        return _takes(effect) and bool(effect.each) and all(isinstance(t, StateTarget) for t in effect.each)
     if effect.per is not Per.DAY or not _known(effect):
         return False
     if effect.on is On.SHARE:
         return is_less(effect) and _on_somebody(effect)
     return effect.on is On.NEED and effect.op in (Do.SET, Do.ADD, Do.TAKE) and _on_the_town(effect)
+
+
+def _takes(effect: Effect) -> bool:
+    return effect.on in (On.SHARE, On.HOURS) and _known(effect) and is_less(effect) and effect.reaches == (PersonTarget(PLAYER),)
+
+
+def owed_each(effect: Effect) -> bool:
+    """A part of the player's day for each time a card's people set out."""
+    return effect.per is Per.EACH and _takes(effect) and bool(effect.each) and all(isinstance(t, CardTarget) for t in effect.each)
+
+
+def owed_season(effect: Effect) -> bool:
+    """A part of the player's day at the first dawn of a season that it holds at (484)."""
+    return effect.per is Per.SEASON and _takes(effect)
 
 
 def owed_once(effect: Effect) -> bool:
