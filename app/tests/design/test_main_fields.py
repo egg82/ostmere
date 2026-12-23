@@ -12,8 +12,9 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile import owed
 from ashfall_app.design.compile.census import census
 from ashfall_app.design.effect_sheets import compile_effects
-from ashfall_app.design.effects import (After, CardTarget, Cause, Effect, Holder, Measured, On, PersonTarget, StateTarget,
+from ashfall_app.design.effects import (After, CardTarget, Cause, Effect, Measured, On, PersonTarget, StateTarget,
                                         StoreTarget)
+from ashfall_app.design.parts.kept import Holder
 from ashfall_app.design.ids import PLAYER, EffectId, StateId
 from ashfall_app.design.parse import parse
 from ashfall_app.design.records import Answer, Blank, PieceTarget, Screen, StateDef, Stretch

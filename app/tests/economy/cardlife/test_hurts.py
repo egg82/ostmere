@@ -9,7 +9,8 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.checks import AWAITS_429
 from ashfall_app.design.compile.checks import hurt as hurt_problems
 from ashfall_app.design.conditions import Atom, Case, Fact, Name, Op, Value
-from ashfall_app.design.effects import CardTarget, Do, Effect, Laid, On, PersonTarget, Per, StateTarget
+from ashfall_app.design.effects import CardTarget, Do, Effect, On, PersonTarget, Per, StateTarget
+from ashfall_app.design.parts.kept import Laid
 from ashfall_app.design.ids import EffectId, StateId
 from ashfall_app.design.records import StateKind
 from ashfall_app.economy.cardlife.hurts import DOWN

@@ -7,7 +7,8 @@ from fractions import Fraction
 
 from ...design.cards import Sets, SetTo
 from ...design.conditions import Fact
-from ...design.effects import CardTarget, Do, Effect, Laid, PersonTarget, StateTarget
+from ...design.effects import CardTarget, Do, Effect, PersonTarget, StateTarget
+from ...design.parts.kept import Laid
 from ...design.ids import PLAYER, PersonId, StateId
 from ...engine.core.ids import CardId
 from ..plan import NIGHTFALL

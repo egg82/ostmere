@@ -5,8 +5,9 @@ from fractions import Fraction
 
 from ..engine.core.ids import CardId, StoreId
 from .conditions import ALWAYS, Condition, Join
-from .effects import (After, Bound, CardTarget, Cause, Do, Effect, Holder, Laid, Meant, Measured, On, Per, PersonTarget, ShownAs, SkillTarget,
+from .effects import (After, Bound, CardTarget, Cause, Do, Effect, Meant, Measured, On, Per, PersonTarget, ShownAs, SkillTarget,
                       StoreTarget)
+from .parts.kept import Holder, Laid
 from .ids import EffectId, PersonId, StateId
 from .targets import Reach, Record, Targets, UnknownTarget, exact, names, top_of
 
