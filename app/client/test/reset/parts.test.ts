@@ -49,16 +49,25 @@ assert.ok(!up(p, ".to-person"));
 take(p, at(["mix"]));
 assert.ok(up(p, ".to-person"));
 
-// a part that opens above what is on screen: the page goes down by as much
-const moved: number[] = [];
-const q = await page(["quiet"]);
-take(q, at([]));
-Object.assign(window, { scrollBy: (_: number, y: number) => { moved.push(y); } });
-const leaf = q.root.querySelectorAll(".work-card *").find((n: FakeEl) => n.children.length === 0)!;
-let asked = 0;
-leaf.getBoundingClientRect = () => { const top = asked++ === 0 ? 200 : 260; return { left: 0, right: 10, width: 10, top, bottom: top + 20, height: 20 }; };
-take(q, at(["mix"]));
-assert.deepEqual(moved, [60]);
-asked = 0;
-take(q, at(["mix"]));
-assert.deepEqual(moved, [60], "nothing opened");
+// a part that opens above what is on screen: the page goes down by as much, and is made longer where it is too short for that
+for (const [room, long] of [[1000, ""], [18, "842px"]] as const) {
+  const q = await page(["quiet"]);
+  take(q, at([]));
+  const moved: number[] = [];
+  let scrolled = 0, opened = false;
+  const body = (document as unknown as { body: { style: { minHeight?: string } } }).body;
+  Object.assign(document, { documentElement: { scrollHeight: 800, style: { setProperty: () => undefined } } });
+  Object.assign(window, { scrollBy: (_: number, y: number) => { const by = Math.min(y, (body.style.minHeight ? 1000 : room) - scrolled); scrolled += by; moved.push(by); } });
+  const leaf = q.root.querySelectorAll(".work-card *").find((n: FakeEl) => n.children.length === 0)!;
+  leaf.getBoundingClientRect = () => {
+    const top = (opened ? 260 : 200) - scrolled;
+    opened = true;
+    return { left: 0, right: 10, width: 10, top, bottom: top + 20, height: 20 };
+  };
+  take(q, at(["mix"]));
+  assert.equal(scrolled, 60);
+  assert.equal(body.style.minHeight ?? "", long);
+  const times = moved.length;
+  take(q, at(["mix"]));
+  assert.equal(moved.length, times, "nothing opened");
+}

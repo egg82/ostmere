@@ -21,7 +21,13 @@ export function keepReading(was: View | null, view: View, screen: HTMLElement, t
     .filter((s) => s.node.children.length === 0 && s.at.height > 0 && s.at.top >= top);
   return () => {
     const still = seen.find((s) => screen.contains(s.node) && s.node.getBoundingClientRect().height > 0);
-    const by = still ? still.node.getBoundingClientRect().top - still.at.top : 0;
-    if (by !== 0) window.scrollBy(0, by);
+    if (!still) return;
+    const off = (): number => still.node.getBoundingClientRect().top - still.at.top;
+    if (off() !== 0) window.scrollBy(0, off());
+    const short = off();
+    if (short <= 0) return;
+    // a page too short to scroll that far is made longer, under all there is on it
+    document.body.style.minHeight = `${document.documentElement.scrollHeight + short}px`;
+    window.scrollBy(0, short);
   };
 }
