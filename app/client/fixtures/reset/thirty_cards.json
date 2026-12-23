@@ -14,7 +14,17 @@
     }
    ]
   },
-  "landings": [],
+  "landings": [
+   {
+    "card": "c01",
+    "name": "Repaint the north shed (2)",
+    "lands_at": 17539200,
+    "short_of": {
+     "id": "s01",
+     "name": "red paint"
+    }
+   }
+  ],
   "season": {
    "name": "The dry weeks",
    "effects": [
@@ -79,7 +89,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c01",
@@ -212,7 +224,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c02",
@@ -259,7 +273,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c03",
@@ -306,7 +322,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c04",
@@ -320,22 +338,9 @@
     },
     "group": "under_way",
     "changes": [],
-    "matters": "time_left",
+    "matters": "nothing",
     "stage": 1,
-    "stages": [
-     {
-      "stage": 1,
-      "done": false,
-      "takes": [
-       {
-        "store": "s01",
-        "name": "red paint",
-        "units": 21600000
-       }
-      ],
-      "waits": []
-     }
-    ],
+    "stages": [],
     "price": [
      {
       "store": "s01",
@@ -345,7 +350,7 @@
      }
     ],
     "price_if_tapped": null,
-    "ready_at": 17300000,
+    "ready_at": null,
     "back_at": null,
     "out": [],
     "least": 0,
@@ -353,7 +358,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c05",
@@ -367,40 +374,31 @@
     },
     "group": "under_way",
     "changes": [],
-    "matters": "time_left",
+    "matters": "nothing",
     "stage": 1,
-    "stages": [
-     {
-      "stage": 1,
-      "done": false,
-      "takes": [
-       {
-        "store": "s01",
-        "name": "red paint",
-        "units": 21600000
-       }
-      ],
-      "waits": []
-     }
-    ],
-    "price": [
-     {
-      "store": "s01",
-      "name": "red paint",
-      "need_units": 21600000,
-      "have_units": 32400000
-     }
-    ],
+    "stages": [],
+    "price": [],
     "price_if_tapped": null,
-    "ready_at": 17305000,
+    "ready_at": null,
     "back_at": null,
-    "out": [],
-    "least": 0,
-    "most": 0,
+    "out": [
+     {
+      "id": "p00",
+      "name": "Orla Attercliffe"
+     },
+     {
+      "id": "p03",
+      "name": "Pim Attercliffe"
+     }
+    ],
+    "least": 1,
+    "most": 2,
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": "stop"
    },
    {
     "card": "c06",
@@ -447,7 +445,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c07",
@@ -494,7 +494,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c08",
@@ -541,7 +543,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c09",
@@ -593,7 +597,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c10",
@@ -640,7 +646,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": "start"
    },
    {
     "card": "c11",
@@ -687,7 +695,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": "start"
    },
    {
     "card": "c12",
@@ -734,7 +744,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": "start"
    },
    {
     "card": "c13",
@@ -781,7 +793,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": "start"
    },
    {
     "card": "c14",
@@ -790,12 +804,12 @@
      "Two coats, and a day to dry between them."
     ],
     "at_place": {
-     "id": "town",
-     "name": "Lower Example"
+     "id": "l1",
+     "name": "The mill at Farthing Bottom"
     },
     "group": "could_start",
     "changes": [],
-    "matters": "price",
+    "matters": "short",
     "stage": 1,
     "stages": [
      {
@@ -813,6 +827,12 @@
     ],
     "price": [
      {
+      "store": "s03",
+      "name": "sheets of hand-pressed blotting paper",
+      "need_units": 43200000,
+      "have_units": 0
+     },
+     {
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
@@ -828,7 +848,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c15",
@@ -858,14 +880,7 @@
       "waits": []
      }
     ],
-    "price": [
-     {
-      "store": "s01",
-      "name": "red paint",
-      "need_units": 21600000,
-      "have_units": 32400000
-     }
-    ],
+    "price": [],
     "price_if_tapped": null,
     "ready_at": null,
     "back_at": null,
@@ -875,7 +890,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": "start"
    },
    {
     "card": "c16",
@@ -922,7 +939,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c17",
@@ -969,7 +988,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c18",
@@ -1016,7 +1037,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c19",
@@ -1063,7 +1086,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c20",
@@ -1335,7 +1360,9 @@
       "id": "l1",
       "words": "The mill at Farthing Bottom"
      }
-    ]
+    ],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c21",
@@ -1382,7 +1409,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c22",
@@ -1429,7 +1458,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c23",
@@ -1476,7 +1507,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c24",
@@ -1523,7 +1556,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c25",
@@ -1570,7 +1605,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c26",
@@ -1617,7 +1654,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c27",
@@ -1664,7 +1703,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c28",
@@ -1691,7 +1732,9 @@
     "if_empty": null,
     "settings": [],
     "count": "14 doors painted",
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c29",
@@ -1763,7 +1806,9 @@
      }
     ],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    }
   ],
   "stores": [
@@ -2044,7 +2089,14 @@
     "active": "m1",
     "running": "m1",
     "rules": [],
-    "full": []
+    "full": [
+     {
+      "card": "c04",
+      "store": "s04",
+      "name": "marbles",
+      "wasted": 1600
+     }
+    ]
    }
   ],
   "mixes": [
@@ -2518,6 +2570,130 @@
    {
     "word": "dusk",
     "text": "dusk"
+   },
+   {
+    "word": "tab_work",
+    "text": "Work"
+   },
+   {
+    "word": "tab_town",
+    "text": "Town"
+   },
+   {
+    "word": "heading/new",
+    "text": "New or changed"
+   },
+   {
+    "word": "heading/under_way",
+    "text": "Under way"
+   },
+   {
+    "word": "heading/could_start",
+    "text": "Could be started"
+   },
+   {
+    "word": "heading/stages",
+    "text": "Stages"
+   },
+   {
+    "word": "new",
+    "text": "New"
+   },
+   {
+    "word": "changed",
+    "text": "Changed"
+   },
+   {
+    "word": "ready_in",
+    "text": "About {t} left"
+   },
+   {
+    "word": "out_until",
+    "text": "Back in {t}"
+   },
+   {
+    "word": "waiting_for",
+    "text": "Waiting for {n} more {what}"
+   },
+   {
+    "word": "short_of",
+    "text": "Not enough {item}: {n} more needed"
+   },
+   {
+    "word": "answer_cost",
+    "text": "Costs"
+   },
+   {
+    "word": "answer_free",
+    "text": "Costs nothing"
+   },
+   {
+    "word": "stage_of",
+    "text": "Stage {n} of {all}"
+   },
+   {
+    "word": "stage_done",
+    "text": "Built"
+   },
+   {
+    "word": "stage_next",
+    "text": "Next"
+   },
+   {
+    "word": "stage_later",
+    "text": "Later"
+   },
+   {
+    "word": "price_now",
+    "text": "Now {n}"
+   },
+   {
+    "word": "price_after",
+    "text": "Then {n}"
+   },
+   {
+    "word": "amount",
+    "text": "{n} / {cap}"
+   },
+   {
+    "word": "store_full",
+    "text": "Full: {item}"
+   },
+   {
+    "word": "wasted",
+    "text": "{n} {item} an hour wasted"
+   },
+   {
+    "word": "goal_in",
+    "text": "in {d}"
+   },
+   {
+    "word": "goal_never",
+    "text": "never"
+   },
+   {
+    "word": "goal_limited",
+    "text": "held back by {store} (you have {n})"
+   },
+   {
+    "word": "work_empty",
+    "text": "Nothing to do here right now."
+   },
+   {
+    "word": "start",
+    "text": "Start"
+   },
+   {
+    "word": "stop",
+    "text": "Stop"
+   },
+   {
+    "word": "hours",
+    "text": "hour of work"
+   },
+   {
+    "word": "many/hours",
+    "text": "hours of work"
    }
   ]
  }

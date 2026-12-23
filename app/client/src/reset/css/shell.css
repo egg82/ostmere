@@ -5,7 +5,7 @@ body { margin: 0; color: var(--ink); background: var(--bg); font: 400 var(--t-bo
 [hidden] { display: none !important; }
 .heard-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .screen-title { margin: 0; padding: .6rem 1rem; font: 400 var(--t-display)/1.2 "IM Fell English SC", Georgia, serif; letter-spacing: .02em; color: var(--ink-hi); }
-.town-screen { max-width: 46rem; margin: 0 auto; }
+.home-screen, .town-screen { max-width: 46rem; margin: 0 auto; }
 .town-screen > .picture { height: 45dvh; }
 
 /* The two kinds of button: what goes on, and what is beside it. Both are a thumb tall (44 px at the smallest text). */

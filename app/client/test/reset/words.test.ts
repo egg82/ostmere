@@ -7,11 +7,12 @@ import { payload } from "./page";
 
 const SHEETS = "../../content/reset/sheets";
 const rows = readdirSync(SHEETS).filter((f) => f.startsWith("ui-words-")).flatMap((f) => readFileSync(`${SHEETS}/${f}`, "utf8").trim().split("\n"))
-  .map((r) => JSON.parse(r) as { id: string; text: string });
+  .map((r) => JSON.parse(r) as { id: string; kind: string; text: string; plural?: string });
 assert.ok(rows.length > 300);
-assert.deepEqual(WORDS.filter((w) => !rows.some((r) => r.id === w)), []);
+const text = new Map(rows.flatMap((r): [string, string][] => [[r.kind === "heading" ? `heading/${r.id}` : r.id, r.text], ...(r.plural ? [[`many/${r.id}`, r.plural] as [string, string]] : [])]));
+assert.deepEqual(WORDS.filter((w) => !text.has(w)), []);
 const { view } = payload<Wire["Shown"]>("scene_taps");
-for (const w of WORDS) assert.ok(rows.some((r) => r.id === w && r.text === view.own_words.find((o) => o.word === w)?.text), w);
+for (const w of WORDS) assert.equal(view.own_words.find((o) => o.word === w)?.text, text.get(w), w);
 assert.equal(wordIn(view, "gained", { n: "2", item: "ropes" }), "Into the stores: 2 ropes");
 assert.throws(() => wordIn(view, "gained", { n: "2" }), /item/);
 assert.throws(() => wordIn({ ...view, own_words: [] }, "next"), /next/);

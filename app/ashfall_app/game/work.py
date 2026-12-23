@@ -32,6 +32,14 @@ class Matters(Enum):
     NOTHING = "nothing"
 
 
+class CardTap(Enum):
+    """What sending a card with nobody named does now."""
+
+    START = "start"
+    STOP = "stop"
+    """Its people come off it after this trip (EN38)."""
+
+
 @dataclass(frozen=True)
 class StageView:
     """`waits` is words that are already on the card, for the stage that is next (SC25)."""

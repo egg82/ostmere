@@ -16,7 +16,7 @@ REGEN = ("in app/: python -m ashfall_app.api.game.spec > client/generated/reset/
 REPLIES: tuple[TypeAdapter[Any], ...] = tuple(TypeAdapter(t) for t in (Reply, PartyReply, PreviewReply))
 BY_KIND = {"party": REPLIES[1], "preview": REPLIES[2]}
 type Json = dict[str, Json] | list[Json] | str | int | float | bool | None
-FILES = sorted(p.stem for p in OUT.glob("*.json"))
+FILES = sorted(p.relative_to(OUT).with_suffix("").as_posix() for p in OUT.rglob("*.json"))
 
 
 def loaded(name: str) -> dict[str, Any]:
@@ -95,7 +95,7 @@ def test_the_hard_cases_are_in_the_payloads():
     assert any(p.became for p in shown("places").view.places)
     assert len(shown("forty_people").view.people) == 40
     assert isinstance(read(loaded("catching_up")), CatchingUp) and isinstance(read(loaded("preview")), Preview)
-    stale = read(loaded("refused_stale"))
+    stale = read(loaded("refused/stale"))
     assert isinstance(stale, Refused) and stale.view is not None
 
 

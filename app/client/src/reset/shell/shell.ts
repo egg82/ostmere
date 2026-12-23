@@ -3,6 +3,7 @@ import { el, setText } from "../../ui/dom";
 import { Pictured } from "../scene/picture";
 import type { Actions } from "./actions";
 import type { Art } from "./art";
+import { storyNow } from "./clock";
 import type { Held, Sent } from "./held";
 import type { Screen, ScreenContext, View } from "./screen";
 import { screens } from "./screens";
@@ -14,6 +15,7 @@ export class Shell {
   private up: { id: string; screen: Screen } | null = null;
   /** The view on screen: older than the held one while a screen is holding. */
   private shown: View | null = null;
+  private shownAt = 0;
 
   constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, private readonly art: Art) {
     this.ctx = {
@@ -22,6 +24,7 @@ export class Shell {
         if (!this.shown) throw new Error("no view is on screen");
         return wordIn(this.shown, id, blanks);
       },
+      now: () => (this.shown ? storyNow(this.shown, performance.now() - this.shownAt) : 0),
       done: () => { if (this.held.view) this.show(this.held.view); },
     };
     held.onChange((sent) => this.changed(sent));
@@ -34,11 +37,13 @@ export class Shell {
   }
 
   private show(view: View): void {
+    if (this.shown !== view) this.shownAt = performance.now();
     this.shown = view;
     this.root.removeAttribute("aria-busy");
     const row = this.rows.find((r) => r.when(view));
     if (!row) throw new Error("no screen for this view");
     if (this.up?.id !== row.id) {
+      this.up?.screen.left?.();
       this.up = { id: row.id, screen: row.make(this.ctx) };
       this.root.replaceChildren(this.up.screen.node);
     }

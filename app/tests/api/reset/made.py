@@ -10,20 +10,25 @@ from ashfall_app.api.game.view import View, Word
 from ashfall_app.game.actions import OrderList, Why
 from ashfall_app.game.drawn import Light, Plays
 from ashfall_app.game.told import BookPart, LinkTo, Voice
-from ashfall_app.game.work import CardChange, CardGroup, Matters, ScreenKind
+from ashfall_app.game.work import CardChange, CardGroup, CardTap, Matters, ScreenKind
 from tests.api.reset.made_parts import (
     DAY, LONG, MILL, NOW, PEOPLE, Q, QUAY, STORES, TOWN, amount, answer, card, day, line, link, picture, price, stores,
 )
 
 OUT = Path(__file__).resolve().parents[3] / "client/fixtures/reset"
 SHEETS = Path(__file__).resolve().parents[4] / "content/reset/sheets"
-OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk")
+OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
+             "tab_work", "tab_town", "heading/new", "heading/under_way", "heading/could_start", "heading/stages", "new", "changed",
+             "ready_in", "out_until", "waiting_for", "short_of", "answer_cost", "answer_free", "stage_of", "stage_done", "stage_next",
+             "stage_later", "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
+             "work_empty", "start", "stop", "hours", "many/hours")
 ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 
 
 def own_words() -> list[Word]:
     rows = [json.loads(row) for f in sorted(SHEETS.glob("ui-words-*.jsonl")) for row in f.read_text(encoding="utf-8").splitlines()]
-    said = {row["id"]: row["text"] for row in rows if row["kind"] != "heading"}   # `journal` is a heading's id and a voice's
+    said = {f"heading/{row['id']}" if row["kind"] == "heading" else row["id"]: row["text"] for row in rows}
+    said |= {f"many/{row['id']}": row["plural"] for row in rows if row.get("plural")}
     return [Word(word=i, text=said[i]) for i in OWN_WORDS]
 
 
@@ -142,10 +147,26 @@ def thirty_cards() -> r.Shown:
     for i in range(2, 9):
         cards[i] = card(i, CardGroup.UNDER_WAY, matters=Matters.TIME_LEFT, ready_at=NOW + i * 5000)
     cards[9] = card(9, CardGroup.UNDER_WAY, matters=Matters.TIME_LEFT, back_at=NOW + DAY, out=[SUNNIVA], least=1, most=2)
+    cards[5] = card(5, CardGroup.UNDER_WAY, stages=[], price=[], matters=Matters.NOTHING, one_tap=CardTap.STOP, out=[ORLA, PIM], least=1, most=2)
+    cards[4] = card(4, CardGroup.UNDER_WAY, stages=[], matters=Matters.NOTHING)
+    for i in range(10, 14):
+        cards[i] = card(i, one_tap=CardTap.START)
+    cards[14] = card(14, at_place=MILL, matters=Matters.SHORT, price=[price(3, 12, 0), price(1, 6, 9)])
+    cards[15] = card(15, price=[], one_tap=CardTap.START)
     cards[20] = card(20, least=1, most=3, if_empty=party(), price_if_tapped=[amount(1, 9)], links=[link(LinkTo.PLACE, MILL)])
     cards[28] = card(28, None, at_place=MILL, stages=[], price=[], matters=Matters.COUNT, count="14 doors painted")
     cards[29] = card(29, None, at_place=MILL, stages=[], price=[], matters=Matters.NOTHING, settings=setting)
-    return view(cards=cards, places=[place(TOWN), place(MILL)])
+    return view(cards=cards, places=[place(TOWN), place(MILL)],
+                days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", wasted=1600)])],
+                landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 3 * DAY, short_of=STORES[1])])
+
+
+def one_new_card() -> r.Shown:
+    """The same visit with everything looked at but one card, which the server lists last."""
+    rest = [c.model_copy(update={"changes": [], "group": CardGroup.COULD_START if c.group is CardGroup.CHANGED else c.group})
+            for c in thirty_cards().view.cards]
+    return view(cards=[*rest, card(30, CardGroup.CHANGED, changes=[CardChange.FIRST_SHOWN], at_place=QUAY, one_tap=CardTap.START)],
+                places=[place(TOWN), place(MILL)])
 
 
 def largest_mix() -> r.Shown:
@@ -249,14 +270,14 @@ def refused(why: Why, block: k.Block | None = None, kept: list[k.Kept] | None = 
 
 MADE: dict[str, Callable[[], Wire]] = {
     "quiet": quiet, "scene_45_lines": scene_45_lines, "scene_taps": scene_taps,
-    "questions": questions, "thirty_cards": thirty_cards, "largest_mix": largest_mix,
+    "questions": questions, "thirty_cards": thirty_cards, "one_new_card": one_new_card, "largest_mix": largest_mix,
     "home_after_60_days": home_after_60_days, "places": places, "forty_people": forty_people, "close_end": close_end,
     "scene_night": lambda: scene_light(Light.NIGHT), "scene_morning": lambda: scene_light(Light.MORNING),
     "scene_day": lambda: scene_light(Light.DAY), "catching_up": catching_up, "preview": preview,
     "party": lambda: r.PartyShown(kind="party", party=party()), "party_unknown_odds": lambda: r.PartyShown(kind="party", party=party(False)),
-    "refused_stale": lambda: refused(Why.STALE, now=quiet().view),
-    "refused_short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)])),
-    "refused_left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),
+    "refused/stale": lambda: refused(Why.STALE, now=quiet().view),
+    "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)])),
+    "refused/left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),
 }
 
 

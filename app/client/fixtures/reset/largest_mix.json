@@ -96,7 +96,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c01",
@@ -143,7 +145,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c02",
@@ -190,7 +194,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c03",
@@ -237,7 +243,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c04",
@@ -284,7 +292,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c05",
@@ -331,7 +341,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c06",
@@ -378,7 +390,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c07",
@@ -425,7 +439,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c08",
@@ -472,7 +488,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c09",
@@ -519,7 +537,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c10",
@@ -566,7 +586,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c11",
@@ -613,7 +635,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c12",
@@ -660,7 +684,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c13",
@@ -707,7 +733,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c14",
@@ -754,7 +782,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c15",
@@ -801,7 +831,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c16",
@@ -848,7 +880,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c17",
@@ -895,7 +929,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c18",
@@ -942,7 +978,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c19",
@@ -989,7 +1027,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c20",
@@ -1036,7 +1076,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c21",
@@ -1083,7 +1125,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c22",
@@ -1130,7 +1174,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    },
    {
     "card": "c23",
@@ -1177,7 +1223,9 @@
     "if_empty": null,
     "settings": [],
     "count": null,
-    "links": []
+    "links": [],
+    "work": 21600,
+    "one_tap": null
    }
   ],
   "stores": [
@@ -2020,6 +2068,130 @@
    {
     "word": "dusk",
     "text": "dusk"
+   },
+   {
+    "word": "tab_work",
+    "text": "Work"
+   },
+   {
+    "word": "tab_town",
+    "text": "Town"
+   },
+   {
+    "word": "heading/new",
+    "text": "New or changed"
+   },
+   {
+    "word": "heading/under_way",
+    "text": "Under way"
+   },
+   {
+    "word": "heading/could_start",
+    "text": "Could be started"
+   },
+   {
+    "word": "heading/stages",
+    "text": "Stages"
+   },
+   {
+    "word": "new",
+    "text": "New"
+   },
+   {
+    "word": "changed",
+    "text": "Changed"
+   },
+   {
+    "word": "ready_in",
+    "text": "About {t} left"
+   },
+   {
+    "word": "out_until",
+    "text": "Back in {t}"
+   },
+   {
+    "word": "waiting_for",
+    "text": "Waiting for {n} more {what}"
+   },
+   {
+    "word": "short_of",
+    "text": "Not enough {item}: {n} more needed"
+   },
+   {
+    "word": "answer_cost",
+    "text": "Costs"
+   },
+   {
+    "word": "answer_free",
+    "text": "Costs nothing"
+   },
+   {
+    "word": "stage_of",
+    "text": "Stage {n} of {all}"
+   },
+   {
+    "word": "stage_done",
+    "text": "Built"
+   },
+   {
+    "word": "stage_next",
+    "text": "Next"
+   },
+   {
+    "word": "stage_later",
+    "text": "Later"
+   },
+   {
+    "word": "price_now",
+    "text": "Now {n}"
+   },
+   {
+    "word": "price_after",
+    "text": "Then {n}"
+   },
+   {
+    "word": "amount",
+    "text": "{n} / {cap}"
+   },
+   {
+    "word": "store_full",
+    "text": "Full: {item}"
+   },
+   {
+    "word": "wasted",
+    "text": "{n} {item} an hour wasted"
+   },
+   {
+    "word": "goal_in",
+    "text": "in {d}"
+   },
+   {
+    "word": "goal_never",
+    "text": "never"
+   },
+   {
+    "word": "goal_limited",
+    "text": "held back by {store} (you have {n})"
+   },
+   {
+    "word": "work_empty",
+    "text": "Nothing to do here right now."
+   },
+   {
+    "word": "start",
+    "text": "Start"
+   },
+   {
+    "word": "stop",
+    "text": "Stop"
+   },
+   {
+    "word": "hours",
+    "text": "hour of work"
+   },
+   {
+    "word": "many/hours",
+    "text": "hours of work"
    }
   ]
  }
