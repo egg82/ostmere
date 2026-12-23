@@ -5,11 +5,12 @@ from dataclasses import dataclass
 
 from ...economy.steps import Forecast
 from ...engine.core.units import RATE_SCALE
-from ...game.screen import Party, View
+from ...game.screen import GoalView, Party, View
+from ...economy.state import SkillAt
 from ...game.work import Named
-from . import answers, convert_work
+from . import answers, convert_work, days
 from .convert import landings
-from .convert_days import bar, day
+from .convert_days import bar, day, reached
 from .names import Names
 
 
@@ -23,7 +24,12 @@ def party_shown(card: str, p: Party) -> answers.PartyShown:
     return answers.PartyShown(kind="party", party=convert_work.party(Names(_Worded(p.names, {})), card, p))
 
 
-def preview(v: View, f: Forecast) -> answers.Preview:
+def _goal(g: GoalView) -> days.MixGoal:
+    of = (Named.SKILL, g.until.skill) if isinstance(g.until, SkillAt) else (Named.STORE, g.until.store)
+    return days.MixGoal(until=reached(Names(_Worded({of: g.name}, {})), g.until), lands_at=g.lands_at)
+
+
+def preview(v: View, f: Forecast, goals: tuple[GoalView, ...]) -> answers.Preview:
     """`v` is of the copy that the actions were tried on."""
     n = Names(v)
     return answers.Preview(
@@ -31,4 +37,5 @@ def preview(v: View, f: Forecast) -> answers.Preview:
         stores_after=[answers.StoreAfter(store=s.store, rate=math.floor(f.rates.get(s.store, 0) * RATE_SCALE), fills_at=f.fills.get(s.store),
                                          empties_at=f.empties.get(s.store)) for s in v.stores],
         landings=landings(n, f.landings),
-        bar=bar(n, v.day), rows_full=[answers.RowFull(owner=d.who, full=day(n, d).full) for d in v.days if d.full])
+        bar=bar(n, v.day), rows_full=[answers.RowFull(owner=d.who, full=day(n, d).full) for d in v.days if d.full],
+        goals=[_goal(g) for g in goals])

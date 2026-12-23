@@ -1,26 +1,33 @@
 """What comes if nobody looks in (EN54): the save moved forward by the game's own steps, and what is seen on the way."""
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from dataclasses import replace
 from fractions import Fraction
 
 from ...design.catalogue import Catalogue
 from ...design.conditions import Facts
-from ...design.ids import StateId
+from ...design.ids import OPENING, PLAYER, StateId
 from ...economy import steps
-from ...economy.cards import state_of
-from ...economy.limits.floors import spare
-from ...economy.loop import Instant
+from ...economy.cards import asks, state_of
+from ...economy.hands.mixes import shares_of
+from ...economy.hands.until import units
+from ...economy.limits.floors import floor, spare
+from ...economy.loop import Instant, Loop
+from ...economy.settling.spans import reaches
+from ...economy.skills.learning import rising
+from ...economy.skills.tops import reach
 from ...economy.stages import goes
-from ...economy.state import Economy
+from ...economy.state import Day, Economy, SkillAt, StoreAt, StoreShare
 from ...economy.steps import Forecast, Landing, Step, Stop
-from ...economy.stores import amount_in
+from ...economy.stores import NO_CAP, amount_in, cap
 from ...engine.core.ids import CardId, StoreId
+from ...engine.core.units import RATE_SCALE
 from ..actions import Action, GiveAnswer, Refusal, SceneShown, Why
 from ..doing import do
 from ..going import go, here
 from ..known import Seam
 from ..save import Save
-from .desk import desk
+from ..screen import GoalView
+from .desk import Desk, desk
 
 
 def tried(save: Save, catalogue: Catalogue, trying: Sequence[Action]) -> Save | Refusal:
@@ -84,3 +91,50 @@ class _Watch:
                 comes = at.table.rates.get(store, Fraction(0)) + at.table.piles.get((card, store), Fraction(0))
                 waits.setdefault(card, []).append((comes <= 0, more / comes if comes > 0 else Fraction(more), store))
         self.short |= {card: max(stores)[2] for card, stores in waits.items()}
+
+
+SHARES = (2_500, 5_000, 7_500, 10_000)
+"""Those that today's page names. Basis points."""
+
+
+def runs_to(save: Save, catalogue: Catalogue) -> tuple[GoalView, ...]:
+    """What the player's own mix would run to: each goal that lands while nothing is over it, by the rates it begins with. A mix is
+    queued with one of these to end it (SC22), since one that never lands would hold the queue for good.
+    The soonest level of each store on screen that a card on screen asks for, the store's shares under it, then each skill's next level."""
+    d = desk(save, catalogue, Seam())
+    active = d.save.economy.days.get(PLAYER, Day(None)).active
+    if any(catalogue.cards[card].stretch != OPENING for card in shares_of(d.at.town, active)):
+        return ()   # the queue takes no such mix
+    economy = replace(d.save.economy, orders=replace(d.save.economy.orders, queue=()), days={**d.save.economy.days, PLAYER: Day(active)})
+    at = Loop(economy, catalogue, d.facts).now()
+    return (*(goal for store in d.stores for goal in _of_store(d, at, store)), *_of_skills(d, at))
+
+
+def _of_store(d: Desk, at: Instant, store: StoreId) -> Iterator[GoalView]:
+    town, there = at.town, amount_in(at.town.economy, store)
+    room, name = cap(town, store), d.words.own.get(f"item:{store}", "")
+    asked = [n - state_of(town.economy, card.id).pile.get(store, 0) + floor(town, store) for card in d.cards
+             if (n := asks(town, card, None).get(store))]
+    levels = [StoreAt(store, min(open_))] if (open_ := [n for n in asked if there < n <= room]) else []
+    shares = [StoreShare(store, bp) for bp in SHARES] if room < NO_CAP else []
+    for until in (*levels, *shares):
+        lands = reaches(at.table.rates.get(store, Fraction(0)), town.economy.time, units(town, until) - there)
+        if lands is not None:
+            yield GoalView(until, name, lands)
+
+
+def _of_skills(d: Desk, at: Instant) -> Iterator[GoalView]:
+    town = at.town
+    for skill, rate in rising(town, at.table.each)[1].items():
+        learned, name = town.economy.skills.get(skill), d.words.own.get(f"skill:{skill}")
+        opens = d.catalogue.opens.skills.get(skill)
+        if learned is None or name is None or d.first_day and (opens is None or not d.facts.holds(opens)):
+            continue
+        stands = reach(learned, town.plan.catalogue.effects)
+        if stands.next is None:
+            continue
+        left = stands.next - learned.work.start_value
+        work = max(-(-left // 2), left - learned.ahead)   # what is ahead gives as much again
+        lands = reaches(rate, town.economy.time, work * RATE_SCALE - learned.part)
+        if lands is not None:
+            yield GoalView(SkillAt(skill, stands.level + 1), name, lands)

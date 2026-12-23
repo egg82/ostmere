@@ -50,10 +50,10 @@ def row(n: Names, r: QueueRow) -> days.TapRow | days.RunRow | days.MixRow:
         case QueuedRun(card, done):
             return days.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, done // RATE_SCALE), work=r.work)
         case QueuedMix(mix, until):
-            return days.MixRow(kind="mix", mix=mix, name=n(Named.MIX, mix), until=_reached(n, until))
+            return days.MixRow(kind="mix", mix=mix, name=n(Named.MIX, mix), until=reached(n, until))
 
 
-def _reached(n: Names, u: Until) -> days.StoreReached | days.ShareReached | days.SkillReached:
+def reached(n: Names, u: Until) -> days.StoreReached | days.ShareReached | days.SkillReached:
     match u:
         case StoreAt(store, level):
             return days.StoreReached(kind="store", store=store, name=n(Named.STORE, store), level_units=level)

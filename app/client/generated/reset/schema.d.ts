@@ -845,6 +845,15 @@ export interface components {
             /** Until */
             until: components["schemas"]["StoreUntil"] | components["schemas"]["ShareUntil"] | components["schemas"]["SkillUntil"];
         };
+        /**
+         * MixGoal
+         * @description What a mix in the queue could be ended by.
+         */
+        MixGoal: {
+            /** Until */
+            until: components["schemas"]["StoreReached"] | components["schemas"]["ShareReached"] | components["schemas"]["SkillReached"];
+            lands_at: components["schemas"]["At"];
+        };
         /** MixPart */
         MixPart: {
             /**
@@ -1179,6 +1188,11 @@ export interface components {
              * @description What would be wasted, for every row that wastes anything. A row that isn't here wastes nothing.
              */
             rows_full: components["schemas"]["RowFull"][];
+            /**
+             * Goals
+             * @description What the player's own mix comes to with no rule, tap or queue over it, at the rates it begins with. One that never lands isn't here.
+             */
+            goals: components["schemas"]["MixGoal"][];
         };
         PreviewReply: components["schemas"]["Preview"] | components["schemas"]["Refused"] | components["schemas"]["CatchingUp"];
         /**

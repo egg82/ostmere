@@ -78,5 +78,97 @@
     }
    ]
   }
+ ],
+ "goals": [
+  {
+   "until": {
+    "kind": "store",
+    "store": "s01",
+    "name": "red paint",
+    "level_units": 216000000
+   },
+   "lands_at": 17298600
+  },
+  {
+   "until": {
+    "kind": "share",
+    "store": "s01",
+    "name": "red paint",
+    "share": 2500
+   },
+   "lands_at": 17295000
+  },
+  {
+   "until": {
+    "kind": "share",
+    "store": "s01",
+    "name": "red paint",
+    "share": 5000
+   },
+   "lands_at": 17310000
+  },
+  {
+   "until": {
+    "kind": "share",
+    "store": "s01",
+    "name": "red paint",
+    "share": 7500
+   },
+   "lands_at": 17325000
+  },
+  {
+   "until": {
+    "kind": "share",
+    "store": "s01",
+    "name": "red paint",
+    "share": 10000
+   },
+   "lands_at": 17340000
+  },
+  {
+   "until": {
+    "kind": "share",
+    "store": "s03",
+    "name": "sheets of hand-pressed blotting paper",
+    "share": 2500
+   },
+   "lands_at": 17302500
+  },
+  {
+   "until": {
+    "kind": "share",
+    "store": "s03",
+    "name": "sheets of hand-pressed blotting paper",
+    "share": 5000
+   },
+   "lands_at": 17325000
+  },
+  {
+   "until": {
+    "kind": "share",
+    "store": "s03",
+    "name": "sheets of hand-pressed blotting paper",
+    "share": 7500
+   },
+   "lands_at": 17347500
+  },
+  {
+   "until": {
+    "kind": "share",
+    "store": "s03",
+    "name": "sheets of hand-pressed blotting paper",
+    "share": 10000
+   },
+   "lands_at": 17370000
+  },
+  {
+   "until": {
+    "kind": "skill",
+    "skill": "k1",
+    "name": "Painting",
+    "level": 5
+   },
+   "lands_at": 17452800
+  }
  ]
 }
