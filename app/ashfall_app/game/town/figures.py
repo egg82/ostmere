@@ -97,9 +97,9 @@ def grounds_of(spots: Sequence[Screen]) -> dict[str, tuple[int, int]]:
     return {s.id: ((left + right) // 2, bottom) for s in spots if s.fields.get("box") for left, _, right, bottom in [_corners(s.fields["box"])]}
 
 
-def layers_of(rows: Sequence[Screen]) -> dict[str, Layer]:
+def layers_of(rows: Sequence[Screen]) -> dict[str, tuple[Layer, ...]]:
     """What the rows of `scenes` lay their drawings with, where one doesn't stand."""
-    return {r.id: Layer(r.fields["layer"]) for r in rows if "layer" in r.fields}
+    return {r.id: tuple(Layer(layer) for layer in each(r.fields["layer"])) for r in rows if "layer" in r.fields}
 
 
 def burns_of(rows: Sequence[Screen]) -> dict[tuple[str, str], str]:

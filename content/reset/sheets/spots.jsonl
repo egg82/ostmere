@@ -215,7 +215,7 @@
 {"id": "work", "picture": null, "at": null, "for": "no place of its own", "holds": 0}
 {"id": "none", "picture": null, "at": null, "for": "no place of its own", "holds": 0}
 {"id": "stool", "picture": "town", "at": [331, 248], "for": "the player's first stool, at the right of the fire", "holds": 0, "footprint": {"w": 18, "h": 18}, "box": [331, 230, 349, 248], "during": "i-0 to i-1"}
-{"id": "seat", "picture": "town", "at": [358, 259], "for": "SEAT: whoever sits on that stool, their feet", "holds": 1, "during": "i-0 to i-1"}
+{"id": "seat", "picture": "town", "at": [364, 254], "for": "SEAT: whoever sits on that stool, their feet", "holds": 1, "during": "i-0 to i-1"}
 {"id": "roof_corner", "picture": "town", "at": [56, 152], "for": "LIE: on the ground under the ruin's roof, against the wall, before there is a lean-to", "holds": 1, "during": "i-0"}
 {"id": "damp_heap", "picture": "town", "at": [195, 173], "for": "the damp wood, by the end of the drying wall", "holds": 0, "footprint": {"w": 39, "h": 36}, "box": [195, 137, 234, 173], "during": "i-0"}
 {"id": "dry_stack", "picture": "town", "at": [4, 151], "for": "the dry wood, under the ruin's roof", "holds": 0, "footprint": {"w": 38, "h": 26}, "box": [4, 125, 42, 151], "during": "i-0"}
