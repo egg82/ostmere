@@ -250,7 +250,7 @@
 {"field": "of", "phrase": "chandlery", "kind": "place", "ids": ["game:chandlery"]}
 {"field": "of", "phrase": "charcoal", "kind": "store", "ids": ["charcoal"]}
 {"field": "of", "phrase": "charwood", "kind": "store", "ids": ["charwood"]}
-{"field": "of", "phrase": "chequer_tools", "kind": "store", "ids": ["game:chequer_tools"]}
+{"field": "of", "phrase": "chequer_tools", "kind": "store", "ids": ["chequer_tools"]}
 {"field": "of", "phrase": "chewed_paper", "kind": "store", "ids": ["chewed_paper"]}
 {"field": "of", "phrase": "chitin", "kind": "store", "ids": ["chitin"]}
 {"field": "of", "phrase": "choir_work", "kind": "state", "ids": ["choir_work"]}
@@ -710,7 +710,7 @@
 {"field": "scope", "phrase": "clerk", "kind": "person", "ids": ["clerk"]}
 {"field": "scope", "phrase": "clerk_walks", "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
 {"field": "scope", "phrase": "clerks_home", "kind": "card", "ids": ["iv-2/clerks_home"]}
-{"field": "scope", "phrase": "clockwork and lenses", "kind": "store", "ids": ["game:chequer_tools"]}
+{"field": "scope", "phrase": "clockwork and lenses", "kind": "store", "ids": ["chequer_tools"]}
 {"field": "scope", "phrase": "cold shelf", "kind": "when", "ids": ["newt_is=shelf"]}
 {"field": "scope", "phrase": "cold_store", "kind": "card", "ids": ["iii-1/cold_store"]}
 {"field": "scope", "phrase": "crafting", "kind": "skill", "ids": ["crafting"]}

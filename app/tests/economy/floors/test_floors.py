@@ -94,7 +94,7 @@ def test_without_the_field_the_store_has_the_cap_of_any_other() -> None:
     assert cap(loop.now().town, StoreId("set_by")) == units(36) and there(loop.economy, "set_by") == 36
 
 
-RESERVE, KEPT, DRAW = "game:reserve_meals", "iii-9/r_reserve_kept", "iii-9/r_reserve_draw"
+RESERVE, KEPT, DRAW = "reserve_meals", "iii-9/r_reserve_kept", "iii-9/r_reserve_draw"
 
 
 def the_reserve(made: Catalogue, crossed: bool) -> Catalogue:
