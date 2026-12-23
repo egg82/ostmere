@@ -1,0 +1,77 @@
+// The four tabs, each once its record opens it (SC3), one page for every place (SC32), a finished one (SC33) and a first showing.
+import assert from "node:assert/strict";
+import type { Wire } from "../../src/api/reset";
+import type { FakeEl } from "../fake-dom";
+import { page, payload, wait, type Page } from "./page";
+
+const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
+const tabs = (p: Page): string[] => all(p, ".tab").filter((t) => !t.hidden).map((t) => t.dataset["tab"]!);
+const tab = (p: Page, id: string): FakeEl => all(p, ".tab").find((t) => t.dataset["tab"] === id)!;
+const row = (p: Page, id: string): FakeEl => all(p, ".place-row").find((r) => r.dataset["place"] === id)!;
+const part = (p: Page, name: string): FakeEl => p.root.querySelector(`.place-part.${name}`)!;
+const hard = payload<Wire["Shown"]>("place/hard").view;
+const here = (id: string): string[] => hard.people.filter((x) => x.at_place?.id === id).map((x) => x.name);
+
+// one tab to begin with: nothing that isn't opened is offered, and a bar of one isn't drawn
+let p = await page(["place/early"]);
+assert.deepEqual(tabs(p), ["work"]);
+assert.equal(p.root.querySelector(".tab-bar")!.hidden, true);
+
+// each tab is there once its record holds, its first showing marked until it is opened, and the server told once
+p = await page(["place/hard"]);
+assert.deepEqual(tabs(p), ["work", "town", "map", "book"]);
+assert.equal(tab(p, "map").textContent, "MapNew");
+assert.deepEqual(p.server.looked, []);
+tab(p, "map").click();
+assert.equal(tab(p, "map").textContent, "Map");
+assert.ok(p.server.looked.includes("map"));
+tab(p, "town").click();
+tab(p, "map").click();
+assert.equal(p.server.looked.filter((x) => x === "map").length, 1);
+
+// the town's page: who is there, the town's stores, its cards and what can still be changed
+tab(p, "town").click();
+assert.deepEqual(all(p, ".person-name").map((n) => n.textContent), here("town"));
+assert.deepEqual(all(p, ".place-page .store-name").map((n) => n.textContent),
+  hard.stores.filter((s) => s.at_place === null).map((s) => s.name + (s.new ? " New" : "")));
+assert.equal(all(p, ".place-page .work-card").length, hard.cards.filter((c) => c.at_place.id === "town").length);
+assert.equal(all(p, ".decided_here .changeable").length, 1);
+assert.deepEqual(all(p, ".to-person").map((n) => n.dataset["owner"]), hard.days.slice(1).map((d) => d.owner));
+
+// the map's tab: every place, and another one's page under them
+tab(p, "map").click();
+assert.deepEqual(all(p, ".place-row").map((r) => r.dataset["place"]), hard.places.map((x) => x.place));
+assert.equal(row(p, "l1").querySelector(".news")!.textContent, "New");
+row(p, "l1").click();
+assert.ok(p.server.looked.includes("l1"));
+assert.equal(row(p, "l1").querySelector(".news"), null);
+assert.equal(p.root.querySelector(".screen-title")!.textContent, "The mill at Farthing Bottom");
+assert.equal(part(p, "way_there").querySelector("p")!.textContent, "The bridge road, by cart.");
+assert.deepEqual(all(p, ".person-name").map((n) => n.textContent), here("l1"));
+assert.equal(all(p, ".place-counts li").length, 1);
+assert.equal(all(p, ".place-page .store-row").length, hard.stores.filter((s) => s.at_place?.id === "l1").length);
+assert.deepEqual(all(p, ".place-page .card-head").map((h) => h.dataset["card"]), ["c02", "c03", "c04"]);
+assert.equal(part(p, "decided_here").querySelectorAll(".changeable").length, 1);
+assert.equal(all(p, ".place-person .changeable").length, 1, "a person's answer is by the person");
+
+// a finished place is one line in the list, and its page keeps what happened there
+const finished = hard.places.find((x) => x.became !== null)!;
+assert.equal(row(p, "l3").querySelector(".place-became")!.textContent, finished.became);
+row(p, "l3").click();
+assert.deepEqual(part(p, "past_here").querySelectorAll("p").map((n) => n.textContent), finished.past);
+assert.equal(part(p, "here").hidden, true);
+
+// the place the player was last at is up when they come back to the map
+tab(p, "work").click();
+tab(p, "map").click();
+assert.equal(row(p, "l3").getAttribute("aria-current"), "true");
+
+// a store's first showing marks the tile until the stores are opened
+p = await page(["place/hard"]);
+const stores = (): FakeEl => all(p, ".head-tile").find((t) => t.dataset["card"] === "stores")!;
+const opened = hard.stores.filter((s) => s.new).map((s) => s.store);
+assert.ok(opened.length > 0 && stores().querySelector(".news"));
+stores().click();
+await wait();
+assert.equal(stores().querySelector(".news"), null);
+assert.deepEqual(p.server.looked.filter((x) => opened.includes(x)), opened);

@@ -2,10 +2,11 @@
 import { el, setText } from "../../ui/dom";
 import { dayOver } from "../mixes/over";
 import { Newest } from "../questions/newest";
+import { placesTab } from "../places/list";
+import { placePage, TOWN } from "../places/page";
 import { newCards, workPage } from "../work/work";
 import { bookScreen } from "./book";
 import type { Screen, ScreenContext, View, Where } from "./screen";
-import { townScreen } from "./town";
 import type { WordId } from "./words";
 
 export interface TabContext extends ScreenContext {
@@ -20,8 +21,6 @@ export interface Tab extends Screen {
   fresh?(): number;
   /** Opens this card and brings it on screen. The tab is open. */
   showCard?(card: string): void;
-  /** Shows this place's page. The tab is open. */
-  showPlace?(place: string): void;
 }
 
 interface TabRow {
@@ -35,7 +34,8 @@ interface TabRow {
 
 const TABS: readonly TabRow[] = [
   { id: "work", word: "tab_work", count: newCards, make: workPage },
-  { id: "town", word: "tab_town", count: () => 0, make: townScreen },
+  { id: "town", word: "tab_town", count: () => 0, make: (ctx) => placePage(ctx, TOWN, ctx.toDay) },
+  { id: "map", word: "tab_map", count: () => 0, make: placesTab },
   { id: "book", word: "tab_book", count: () => 0, make: bookScreen },
 ];
 
@@ -70,9 +70,9 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
 
   function goTo(to: Where): void {
     day.close();
-    go(to.page === "card" ? "work" : "town");
-    if (to.page === "card") open()?.tab?.showCard?.(to.id);
-    else open()?.tab?.showPlace?.(to.id);
+    if (to.page !== "card") return;
+    go("work");
+    open()?.tab?.showCard?.(to.id);
   }
 
   function go(id: TabRow["id"]): void {

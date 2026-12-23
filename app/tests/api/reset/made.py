@@ -13,6 +13,7 @@ from ashfall_app.game.drawn import Light, Plays
 from ashfall_app.game.told import BookPart, LinkTo, Voice
 from ashfall_app.game.work import CardChange, CardGroup, CardTap, Matters, ScreenKind
 from tests.api.reset.made_party import PARTIES
+from tests.api.reset import made_places as at
 from tests.api.reset import made_head as head
 from tests.api.reset.made_parts import (
     DAY, LONG, MILL, NOW, PEOPLE, Q, QUAY, STORES, TOWN, amount, answer, card, day, line, link, picture, price, stores,
@@ -24,7 +25,8 @@ COMING = Path(__file__).with_name("coming_words.jsonl")
 OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
              "heading/waiting", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "answer_cost", "answer_free",
              "have", "short_of", "answered", "change_for_now", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new",
-             "tab_work", "tab_town", "tab_book", "heading/new", "heading/under_way", "heading/could_start", "heading/stages",
+             "tab_work", "tab_town", "tab_map", "tab_book", "heading/here", "heading/stores_here", "heading/work_here",
+             "heading/decided_here", "heading/way_there", "heading/past_here", "nobody_here", "heading/new", "heading/under_way", "heading/could_start", "heading/stages",
              "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
              "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
              "work_empty", "start", "stop", "hours", "many/hours",
@@ -79,7 +81,7 @@ def people(count: int) -> list[p.Person]:
 
 def place(t: Thing, **over: object) -> p.Place:
     return p.Place.model_validate({"place": t.id, "name": t.name, "new": False, "picture": picture(t.id), "reached": None, "counts": [],
-                                   "became": None, **over})
+                                   "became": None, "past": [], **over})
 
 
 def quiet() -> r.Shown:
@@ -334,6 +336,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "asked/gone": lambda: refused(Why.GONE, now=without("q1")), "asked/three": three_ask,
     "head/hard": lambda: view(**head.hard()), "head/last_day": lambda: view(**head.last_day()),
     "head/ends": lambda: view(**head.ends()), "head/bare": lambda: view(**head.bare()),
+    "place/hard": lambda: view(**at.hard()), "place/early": lambda: view(**at.early()),
     "refused/stale": lambda: refused(Why.STALE, now=quiet().view),
     "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)])),
     "refused/left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),

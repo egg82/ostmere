@@ -80,6 +80,8 @@ class PlaceView:
     counts: tuple[str, ...]
     became: str | None
     """One line, once it is finished (SC33)."""
+    past: tuple[str, ...]
+    """What happened there, oldest first, in words: the page keeps it once the place is finished (SC33)."""
 
 
 @dataclass(frozen=True)

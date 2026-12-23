@@ -776,6 +776,11 @@ export interface components {
             counts: components["schemas"]["Words"][];
             /** @description One line once it is finished: it is folded to this, and its page stays. */
             became: components["schemas"]["Words"] | null;
+            /**
+             * Past
+             * @description What happened there, oldest first.
+             */
+            past: components["schemas"]["Words"][];
         };
         /** PlacePerson */
         PlacePerson: {

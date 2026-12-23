@@ -10,12 +10,12 @@ const keyOf = (s: Store): string => `${s.at_place?.id ?? ""}/${s.store}`;
 
 export function storesCard(ctx: ScreenContext): Folded {
   const panel = el("div", "stores-panel");
-  let groups = new Map<string, Group>();
+  let groups = new Map<string, StoreGroup>();
   return {
     panel,
     draw(view) {
       const places = new Map(view.stores.map((s) => [s.at_place?.id ?? "", s.at_place?.name ?? view.town]));
-      const next = keyed(panel, Array.from(places), ([id]) => id, groups, () => new Group(ctx));
+      const next = keyed(panel, Array.from(places), ([id]) => id, groups, () => new StoreGroup(ctx));
       groups = next;
       for (const [id, name] of places) groups.get(id)!.draw(name, places.size > 1, view.stores.filter((s) => (s.at_place?.id ?? "") === id));
       if (view.stores.length === 0) return null;
@@ -36,7 +36,7 @@ function under(ctx: ScreenContext, view: View): HTMLElement {
   return node;
 }
 
-class Group {
+export class StoreGroup {
   readonly node = el("section", "store-group");
   private readonly title = el("h2", "group-title");
   private readonly list = el("ul", "store-list");

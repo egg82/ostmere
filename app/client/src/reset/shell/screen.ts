@@ -30,6 +30,8 @@ export interface ScreenContext {
   readonly asking: Asking;
   /** What has just opened and isn't looked at yet. */
   readonly fresh: Opened;
+  /** The place the player was last at, which the map's tab shows. */
+  readonly visited: { place: string | null };
   /** One of the page's own words, from the view on screen. */
   word(id: WordId, blanks?: Record<string, string>): string;
   /** The player has finished with what the screen was holding: show what the newest view calls for. */

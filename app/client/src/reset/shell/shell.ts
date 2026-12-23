@@ -28,7 +28,7 @@ export class Shell {
     const asking = new Asking(() => this.ctx.done());
     this.rows = screens(asking, pages);
     this.ctx = {
-      actions, art, asking, fresh: new Opened(actions),
+      actions, art, asking, fresh: new Opened(actions), visited: { place: null },
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");
         return wordIn(this.shown, id, blanks);

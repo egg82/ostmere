@@ -2277,6 +2277,14 @@
               }
             ],
             "description": "One line once it is finished: it is folded to this, and its page stays."
+          },
+          "past": {
+            "description": "What happened there, oldest first.",
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Past",
+            "type": "array"
           }
         },
         "required": [
@@ -2286,7 +2294,8 @@
           "picture",
           "reached",
           "counts",
-          "became"
+          "became",
+          "past"
         ],
         "title": "Place",
         "type": "object"
