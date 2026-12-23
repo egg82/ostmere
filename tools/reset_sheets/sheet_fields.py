@@ -5,8 +5,8 @@ from collections import defaultdict
 from collections.abc import Iterator
 from pathlib import Path
 
+from opening.check import problems as opening
 from sheet_model import OPENING, Record, Sheet, change_of, shared
-from sheet_opening import problems as opening
 from sheet_pieces import problems as pieces
 from sheet_places import problems as places
 from sheet_sources import problems as sources
