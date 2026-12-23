@@ -2,11 +2,17 @@
 // throws, which fails the run (an xfail one must throw). Usage: node test.mjs
 import { build } from 'esbuild';
 import { readdirSync } from 'node:fs';
+import { format } from 'node:util';
 
 const files = readdirSync('test', { recursive: true }).filter((f) => f.endsWith('.test.ts')).sort();
 if (files.length === 0) throw new Error('no tests found in test/');
 // A crash names its test and keeps the bundle out of the stack: node prints a data: URL whole, and CI's log cuts the
-// line, error and all.
+// line, error and all. So does an error that the code under test prints: seven lines of a megabyte once held a run up for minutes.
+const bare = (text) => text.replace(/data:text\/javascript;base64,[A-Za-z0-9+/=]+/g, '<bundle>');
+for (const how of ['warn', 'error']) {
+  const say = console[how];
+  console[how] = (...args) => say(bare(format(...args)));
+}
 let running = '(none)';
 // A file's timers end with it: one it left pending (an open editor's preview, an arrival queue's next pop) would run
 // during a later file, on that file's fake DOM, and crash there on a slow runner. Whatever a file awaits has already run.
@@ -20,7 +26,7 @@ globalThis.setTimeout = (fn, ms, ...args) => {
 };
 globalThis.clearTimeout = (handle) => { pending.delete(handle); realClear(handle); };
 const fail = (e) => {
-  console.error(`FAIL ${running} (crashed): ${String(e?.stack ?? e).replace(/data:text\/javascript;base64,[A-Za-z0-9+/=]+/g, '<bundle>')}`);
+  console.error(`FAIL ${running} (crashed): ${e?.stack ?? e}`);
   process.exit(1);
 };
 process.on('uncaughtException', fail);

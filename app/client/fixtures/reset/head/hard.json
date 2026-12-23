@@ -88,7 +88,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c01",
@@ -145,7 +146,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c02",
@@ -202,7 +204,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c03",
@@ -259,7 +262,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c04",
@@ -316,7 +320,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c05",
@@ -373,7 +378,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c06",
@@ -430,7 +436,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c07",
@@ -487,7 +494,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c08",
@@ -544,7 +552,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c09",
@@ -601,7 +610,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c10",
@@ -658,7 +668,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c11",
@@ -715,7 +726,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    }
   ],
   "stores": [
@@ -2375,6 +2387,10 @@
     "text": "Can work a full day in {t}"
    },
    {
+    "word": "meals",
+    "text": "meal"
+   },
+   {
     "word": "many/meals",
     "text": "meals"
    },
@@ -2545,6 +2561,10 @@
    {
     "word": "new_mix",
     "text": "New mix"
+   },
+   {
+    "word": "first_mix",
+    "text": "Main"
    },
    {
     "word": "delete_mix_ruled",

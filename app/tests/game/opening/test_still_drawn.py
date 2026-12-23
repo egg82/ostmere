@@ -111,7 +111,7 @@ def ended(save: Save, name: str) -> Save | None:
     """The save as ruling 527 says this one goes. None: it never does."""
     match name:
         case "larder": return put_so(save, states={"larder_burned": True})
-        case "smoke_rack": return put_so(save, "B7")
+        case "smoke_rack": return put_so(save, "B5")
         case "lean_to": return put_so(save, "map_sheet")
         case "shelter": return put_so(save, "B16")
         case "fireback": return put_so(save, stages={"clay_hearth": 1})
@@ -163,12 +163,13 @@ def test_nothing_is_drawn_twice_as_a_stretch_starts(stretch: str, side: str) -> 
     facts, at = facts_of(at_start(stretch), book, Seam()), defaultdict[str | None, set[str]](set)
     for name, record in shown(facts, side, drawn_as(by_kind["scene"], by_kind["scenes"])).items():
         at[spot_of(record, facts, None)].add(name)
-    assert set(BUILT) - {"smoke_rack"} <= set().union(*at.values())
+    assert set(BUILT) - ({"smoke_rack"} if stretch == "i-2" else set()) <= set().union(*at.values())
     assert {spot: names for spot, names in at.items() if len(names) > 1 and not names <= APART.get(str(spot), set())} == {}
 
 
 def test_there_is_one_rack_whatever_has_become_of_it() -> None:
-    """i-2's own rack is drawn whole, so it takes over the opening's poles."""
+    """i-2's own rack is drawn whole, so the opening's goes as i-2 opens (ruling 533)."""
     now = at_start("i-2")
-    for save in (at_start("i-1"), now, put_so(now, "B7"), put_so(now, "B7", stages={"fill_rack": 1})):
-        assert len([p for p in drawn(save, compiled()) if p in ("opened_rack", "smoking_rack")]) == 1
+    saves = (at_start("i-1"), now, put_so(now, "B7"), put_so(now, "B7", stages={"fill_rack": 1}))
+    racks = [[p for p in drawn(save, compiled()) if p in ("opened_rack", "smoking_rack")] for save in saves]
+    assert racks == [["opened_rack"], ["smoking_rack"], ["smoking_rack"], ["smoking_rack"]]

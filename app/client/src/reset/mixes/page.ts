@@ -86,7 +86,7 @@ export class MixPage implements Screen {
 
   draw(view: View): void {
     const news = this.now?.view.actions !== view.actions;
-    this.now ??= new Editing(view, this.drafts);
+    this.now ??= new Editing(view, this.drafts, this.ctx.word("first_mix"));
     this.now.view = view;
     if (!view.days.some((d) => d.owner === this.owner)) this.owner = view.days[0]?.owner ?? "";
     this.now.owner = this.owner;

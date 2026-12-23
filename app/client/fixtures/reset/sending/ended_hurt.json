@@ -851,7 +851,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c21",
@@ -889,7 +890,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c22",
@@ -927,7 +929,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c23",
@@ -966,7 +969,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c24",
@@ -1006,7 +1010,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c25",
@@ -1045,7 +1050,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c26",
@@ -1081,7 +1087,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    }
   ],
   "stores": [
@@ -2700,6 +2707,10 @@
     "text": "Can work a full day in {t}"
    },
    {
+    "word": "meals",
+    "text": "meal"
+   },
+   {
     "word": "many/meals",
     "text": "meals"
    },
@@ -2870,6 +2881,10 @@
    {
     "word": "new_mix",
     "text": "New mix"
+   },
+   {
+    "word": "first_mix",
+    "text": "Main"
    },
    {
     "word": "delete_mix_ruled",
