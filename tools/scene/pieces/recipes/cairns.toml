@@ -33,7 +33,7 @@ half = ["_ring_5", "_mask", "_flame | each 12,-1 25,2 38,0", "_ring_5 | sub 14 2
 alight = ["_ring_5", "oval 60 18 ember1 | at 2 2", "_flame | each 15,-6 26,-8 37,-6 8,-1 20,0 32,0 44,-1", "_ring_5 | sub 8 20 48 40 | at 8 20"]
 
 [flat_stone]
-stone = "1"
+stone = ["rect 7 7 stone0 | at 2 0", "rect 9 6 stone0 | at 1 1", "rect 10 4 stone0 | at 0 2", "rect 6 1 stone2 | at 2 1", "rect 8 2 stone2 | at 1 2", "rect 8 1 stone1 | at 1 4", "rect 7 1 stone1 | at 2 5", "rect 1 1 stone1 | each 6,2 7,3"]
 
 [polished_ice]
 _ice = "1 | halve | sub 80 0 16 7 | ramp ice"

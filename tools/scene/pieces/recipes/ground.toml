@@ -162,7 +162,7 @@ _lizard = { rows = "...hhhhhh... ..hkkyykkh.. .hykkkkkkyh. .hwwkkkkwwh. .hwikkkk
 bucket = ["_bucket", "_lizard | at 2 -5", "rect 1 1 frost | each 4,8 14,12 5,14 11,14"]
 jug = "3 | sub 0 0 16 13 | trim | ramp ice | rim frost 3"
 ring = ["ring 40 18 frost | speck ice2 0.3", "ring 36 15 frost | fade 0.5 | at 2 2"]
-shelf = ["flat_stone.stone | ramp stone | at 0 5", "_lizard | at 6 2", "ground_meat.meat | at 22 10"]
+shelf = ["flat_stone.stone | size 16 11 | ramp stone | at 0 5", "_lizard | at 6 2", "ground_meat.meat | at 22 10"]
 
 [frosted_post]
 post = ["1 | trim", "rect 4 1 frost", "rect 1 1 frost | each 0,1 3,1 0,2 3,3 1,5"]
