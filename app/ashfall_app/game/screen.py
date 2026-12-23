@@ -47,6 +47,8 @@ class StoreView:
     fills_at: int | None
     empties_at: int | None
     new: bool
+    camp: bool = False
+    """Drawn as the camp's bar (`View.camp`), and as no store."""
 
 
 @dataclass(frozen=True)

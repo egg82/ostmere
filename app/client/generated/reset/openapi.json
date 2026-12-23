@@ -974,11 +974,11 @@
           "now": {
             "$ref": "#/components/schemas/Motion"
           },
-          "since": {
+          "level_from": {
             "$ref": "#/components/schemas/Units",
             "description": "Where the bar starts: the amount at the level reached."
           },
-          "to": {
+          "level_to": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/Units"
@@ -1010,7 +1010,7 @@
             ],
             "description": "Where the store stops while the next level waits. Null: it doesn't wait."
           },
-          "waits": {
+          "held_says": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/Words"
@@ -1025,11 +1025,11 @@
         "required": [
           "title",
           "now",
-          "since",
-          "to",
+          "level_from",
+          "level_to",
           "next",
           "held_at",
-          "waits"
+          "held_says"
         ],
         "title": "Camp",
         "type": "object"

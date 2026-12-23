@@ -1,6 +1,7 @@
 """The head of the page: the goal, the season, the player's own needs and the stores (SC44 to SC46)."""
 import math
 from collections.abc import Iterator
+from dataclasses import replace
 from fractions import Fraction
 from typing import cast
 
@@ -14,7 +15,7 @@ from ...design.saying.words import digits
 from ...economy.settling.spans import reaches
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.segments import Segment
-from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE, units
+from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ...story.lines import speaks
 from ..blanks import season_left
 from ..told import CampView, FeltView
@@ -56,7 +57,7 @@ def change(times: Fraction) -> str:
 
 def stores(d: Desk) -> tuple[StoreView, ...]:
     camp = _camp_store(d)
-    return tuple(_store(d, store) for store in d.stores if store != camp)
+    return tuple(replace(_store(d, store), camp=store == camp) for store in d.stores)
 
 
 PAYS = "camp_pays:"
@@ -83,11 +84,11 @@ def camp(d: Desk) -> CampView | None:
         return None
     said = d.words.own
     title = f"{said[f'item:{store}']} {said['camp:camp_reached'].replace('{n}', str(reached))}"
-    since = int(units(levels[reached - 1][1].level))
+    since = int(levels[reached - 1][1].level * QUANTITY_SCALE)
     if reached == len(levels):
         return CampView(title, seen.now, since, None, None, None, None)
     state, level = levels[reached]
-    number, to = str(reached + 1), int(units(level.level))
+    number, to = str(reached + 1), int(level.level * QUANTITY_SCALE)
 
     def told(word: str, **blanks: str) -> str:
         out = said[f"camp:{word}"].replace("{level}", number)

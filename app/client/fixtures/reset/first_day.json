@@ -533,11 +533,11 @@
     "rate": 1000,
     "limit": null
    },
-   "since": 36000000,
-   "to": 72000000,
+   "level_from": 36000000,
+   "level_to": 72000000,
    "next": "level 2: the shelf holds 9 instead of 6",
    "held_at": null,
-   "waits": null
+   "held_says": null
   },
   "felt": [
    {

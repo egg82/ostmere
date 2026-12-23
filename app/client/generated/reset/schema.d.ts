@@ -319,14 +319,14 @@ export interface components {
             title: components["schemas"]["Words"];
             now: components["schemas"]["Motion"];
             /** @description Where the bar starts: the amount at the level reached. */
-            since: components["schemas"]["Units"];
+            level_from: components["schemas"]["Units"];
             /** @description The amount at the next level. Null: there is no next. */
-            to: components["schemas"]["Units"] | null;
+            level_to: components["schemas"]["Units"] | null;
             next: components["schemas"]["Words"] | null;
             /** @description Where the store stops while the next level waits. Null: it doesn't wait. */
             held_at: components["schemas"]["Units"] | null;
             /** @description What is said instead of `next` once the store is there. */
-            waits: components["schemas"]["Words"] | null;
+            held_says: components["schemas"]["Words"] | null;
         };
         /**
          * Candidate

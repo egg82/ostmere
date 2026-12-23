@@ -5,8 +5,8 @@ from pathlib import Path
 import tomllib
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact
-from ashfall_app.design.effects import Do, Effect, On, Per
+from ashfall_app.design.conditions import ALWAYS, Atom, Fact
+from ashfall_app.design.effects import Do, On, Per
 from ashfall_app.design.ids import StateId
 from ashfall_app.design.parts.levels import Level, Measures
 from ashfall_app.design.records import Screen
@@ -63,7 +63,7 @@ def shown(camp: int, wood: bool = True, done: bool = False) -> View:
 
 def test_nothing_is_said_of_the_camp_before_its_first_level() -> None:
     got = shown(9)
-    assert got.camp is None and CAMP not in {s.store for s in got.stores}
+    assert got.camp is None and CAMP not in {s.store for s in got.stores if not s.camp}
 
 
 def test_the_level_the_bar_and_what_the_next_brings() -> None:

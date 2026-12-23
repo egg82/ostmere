@@ -121,14 +121,14 @@ class Camp(Wire):
 
     title: Words
     now: Motion
-    since: Units
+    level_from: Units
     """Where the bar starts: the amount at the level reached."""
-    to: Units | None
+    level_to: Units | None
     """The amount at the next level. Null: there is no next."""
     next: Words | None
     held_at: Units | None
     """Where the store stops while the next level waits. Null: it doesn't wait."""
-    waits: Words | None
+    held_says: Words | None
     """What is said instead of `next` once the store is there."""
 
 
