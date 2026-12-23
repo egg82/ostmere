@@ -122,7 +122,7 @@ class Card:
     skill: Cases[SkillId | None]
     hours_out: Cases[int] | None
     needs: Mapping[int, Condition]
-    """By stage, counted from 1."""
+    """By stage, counted from 1. All the sheet has for one stage are joined."""
     pays: tuple[tuple[Effect, int | None], ...]
     """Each with the one stage that pays it, or None for the last."""
     brings: Mapping[StoreId, Fraction]
