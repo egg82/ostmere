@@ -8,7 +8,7 @@ from ..design.facts import KeptFacts
 from ..design.ids import PersonId, StateId
 from ..engine.core.ids import CardId
 from .state import CardState, Trip
-from .stores import Town
+from .stores import Town, acts
 
 
 class _Over:
@@ -44,6 +44,11 @@ def went(card: CardId, trip: Trip | None, settings: Mapping[StateId, Value]) -> 
 def as_it_went(town: Town, card: CardId, trip: Trip | None, settings: Mapping[StateId, Value]) -> Facts:
     """The same for the rates that fire with the card, after its marks."""
     return over(town, went(card, trip, settings))
+
+
+def acts_on(leaving: Town, effect: Effect, trip: Trip | None) -> bool:
+    """`leaving` has the facts as the party left. A rate with a person acts only on a trip that person is on."""
+    return acts(leaving, effect) and (effect.person is None or trip is not None and effect.person in (*trip.people, *trip.along))
 
 
 def walkers(effect: Effect, card: CardId, trip: Trip | None, before: Mapping[StateId, Value]) -> Fraction:
