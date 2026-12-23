@@ -128,7 +128,8 @@ def test_a_name_that_counts_its_days_from_what_is_not_there(change: dict[str, An
     row = next(s for s in screens if s.kind == "sum-names" and "since" in s.fields)
     real: Any = row.fields["since"]
     bad = replace(row, fields={**row.fields, "since": {**real, "cards": {"road": "post_road"}, **change}})
-    assert list(checks.counted(replace(compiled(), screens=tuple(bad if s is row else s for s in screens)))) == [f"{row.id}: {problem}"]
+    made = replace(compiled(), screens=tuple(bad if s is row else s for s in screens))
+    assert list(checks.counted(made)) == [f"{row.id}: {problem}"] and f"{row.id}: {problem}" in checks.problems(made, {})
 
 
 def test_parts_of_a_store_that_come_to_no_whole() -> None:
