@@ -75,7 +75,7 @@ export function workPage(ctx: TabContext): Tab {
   };
   window.setTimeout(tick, TICK_MS);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") looked.hidden(); });
-  return { node, draw, left: () => looked.left(), fresh: () => looked.fresh };
+  return { node, draw, showCard: (card) => rows.get(card)?.show(), left: () => looked.left(), fresh: () => looked.fresh };
 }
 
 /** Holds what the player is at where it is on screen while cards move from group to group around it. */

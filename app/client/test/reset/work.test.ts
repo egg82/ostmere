@@ -16,7 +16,7 @@ const tab = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".tab").fin
 let p = await page(["one_new_card"]);
 assert.equal(p.root.querySelector(".card-head")!.dataset["card"], "c30");
 assert.equal(p.root.querySelectorAll(".marked").length, 1);
-assert.deepEqual(p.root.querySelectorAll(".news").map((n) => n.textContent), ["New"]);
+assert.deepEqual(p.root.querySelectorAll(".work-page .news").map((n) => n.textContent), ["New"]);
 assert.ok(tab(p, "work").textContent.startsWith("Work1"));
 
 p = await page(["thirty_cards"]);

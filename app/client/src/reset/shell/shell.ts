@@ -1,5 +1,6 @@
 // Puts the screen that the view calls for in the page, and leaves it alone while the player isn't finished with it.
 import { el, setText } from "../../ui/dom";
+import { Head } from "../head/head";
 import { Asking } from "../questions/asking";
 import { Pictured } from "../scene/picture";
 import type { Actions } from "./actions";
@@ -13,6 +14,7 @@ import { wordIn } from "./words";
 export class Shell {
   private readonly rows: readonly ScreenRow[];
   private readonly ctx: ScreenContext;
+  private readonly head: Head;
   private up: { id: string; screen: Screen } | null = null;
   /** The view on screen: older than the held one while a screen is holding. */
   private shown: View | null = null;
@@ -32,7 +34,14 @@ export class Shell {
       },
       now: () => (this.shown ? storyNow(this.shown, performance.now() - this.shownAt) : 0),
       done: () => { if (this.held.view) this.show(this.held.view); },
+      goTo: (to) => {
+        if (!this.shown || this.up?.screen.holding?.()) return;
+        if (asking.asked(this.shown)) asking.close();
+        if (asking.listed) asking.closeList();
+        this.up?.screen.goTo?.(to);
+      },
     };
+    this.head = new Head(this.ctx);
     held.onChange((sent) => this.changed(sent));
   }
 
@@ -51,10 +60,13 @@ export class Shell {
     const fresh = this.up?.id !== row.id;
     if (fresh) {
       if (this.up) this.places.set(this.up.id, window.scrollY);
-      this.up?.screen.left?.();
+      const last = this.up?.screen;
+      last?.left?.();
       this.up = { id: row.id, screen: row.make(this.ctx) };
-      this.root.replaceChildren(this.up.screen.node);
+      if (last) last.node.replaceWith(this.up.screen.node);   // the head stays, and what is in focus or open in it
+      else this.root.replaceChildren(this.head.node, this.up.screen.node);
     }
+    this.head.draw(view, !row.goalOnly);
     this.up!.screen.draw(view);
     if (fresh) window.scrollTo(0, (row.keepsPlace && this.places.get(row.id)) || 0);
   }

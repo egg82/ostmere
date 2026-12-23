@@ -545,7 +545,7 @@
      "limit": 158400000
     },
     "cap": 158400000,
-    "fills_at": 17280000,
+    "fills_at": null,
     "empties_at": null,
     "sources": [
      {
@@ -1527,6 +1527,38 @@
    {
     "word": "delete_no",
     "text": "Keep it"
+   },
+   {
+    "word": "heading/goal",
+    "text": "Goal"
+   },
+   {
+    "word": "heading/season",
+    "text": "Season"
+   },
+   {
+    "word": "heading/rate_of",
+    "text": "What changes {store}"
+   },
+   {
+    "word": "season_next",
+    "text": "{season} comes next, in {n} days at most."
+   },
+   {
+    "word": "season_next_one",
+    "text": "{season} comes next, in a day at most."
+   },
+   {
+    "word": "season_open",
+    "text": "Nothing is counting down to the next season."
+   },
+   {
+    "word": "rate_none",
+    "text": "Nothing is changing it."
+   },
+   {
+    "word": "not_counted",
+    "text": "Not counted yet"
    }
   ]
  }

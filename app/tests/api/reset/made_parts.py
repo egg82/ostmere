@@ -50,21 +50,29 @@ def link(to: LinkTo, thing: Thing, words: str | None = None) -> w.Link:
     return w.Link(to=to, id=thing.id, words=words or thing.name)
 
 
+def store(thing: Thing, have: float, cap: int | None, sources: list[a.Source], **over: object) -> a.Store:
+    """The rate is what the sources come to, and the times follow from it, so neither can be written wrong."""
+    rate, units, most = sum(x.rate for x in sources), int(have * Q), None if cap is None else cap * Q
+    base = {
+        "store": thing.id, "name": thing.name, "at_place": None, "new": False, "cap": most, "sources": sources, "made_by": [], "split": [],
+        "now": Motion(since=NOW, value=units, rate=rate, limit=0 if rate < 0 else most),
+        "fills_at": NOW + (most - units) // rate if most is not None and rate > 0 and units < most else None,
+        "empties_at": NOW + units // -rate if rate < 0 and units > 0 else None,
+    }
+    return a.Store.model_validate({**base, **over})
+
+
+def source(i: int | str, name: str, rate: int) -> a.Source:
+    return a.Source(source=f"c{i:02}" if isinstance(i, int) else i, name=name, rate=rate)
+
+
 def stores() -> list[a.Store]:
-    out: list[a.Store] = []
-    for i, s in enumerate(STORES):
-        up, down = 1250 + 100 * i, -750 * (i % 3)
-        rate, falls, cap = up + down, up + down < 0, 44 if i == 4 else 200
-        out.append(a.Store(
-            store=s.id, name=s.name, at_place=MILL if i > 5 else None, new=i == 7,
-            now=Motion(since=NOW, value=(40 + i) * Q, rate=rate, limit=0 if falls else cap * Q), cap=cap * Q,
-            fills_at=None if falls else NOW + (cap - 40 - i) * Q // rate, empties_at=NOW + (40 + i) * Q // -rate if falls else None,
-            sources=[a.Source(source=f"c{i:02}", name=f"Sorting, row {i + 1}", rate=up)]
-            + ([a.Source(source="e1", name="The damp in the back shed", rate=down)] if down else []), made_by=[f"c{i:02}"],
-            split=[a.Split(consumer="u1", name="The front shed", share=6000), a.Split(consumer="u2", name="The back shed", share=4000)]
-            if i == 6 else [],
-        ))
-    return out
+    return [store(
+        s, 40 + i, 44 if i == 4 else 200,
+        [source(i, f"Sorting, row {i + 1}", 1250 + 100 * i)] + ([source("e1", "The damp in the back shed", -750 * (i % 3))] if i % 3 else []),
+        at_place=MILL if i > 5 else None, new=i == 7, made_by=[f"c{i:02}"],
+        split=[a.Split(consumer="u1", name="The front shed", share=6000), a.Split(consumer="u2", name="The back shed", share=4000)] if i == 6 else [],
+    ) for i, s in enumerate(STORES)]
 
 
 def card(i: int, group: CardGroup | None = CardGroup.COULD_START, **over: object) -> k.Card:

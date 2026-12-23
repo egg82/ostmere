@@ -3328,7 +3328,15 @@
             "type": "boolean"
           },
           "now": {
-            "$ref": "#/components/schemas/Motion"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Motion"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: nobody has counted it, and the page says that and no number."
           },
           "cap": {
             "anyOf": [
