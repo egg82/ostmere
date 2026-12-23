@@ -38,7 +38,7 @@ def made_view() -> View:
         asked_at=5, new=True, again=False, holds=None, soon=False, links=())
     names = {
         (Named.PERSON, ANN): "Ann", (Named.PERSON, BO): "Bo", (Named.PLACE, SHED): "The shed", (Named.CARD, CARD): "Paint the gate",
-        (Named.STORE, STORE): "paint", (Named.OUTCOME, "o1"): "Red", (Named.OUTCOME, "o2"): "Pink", (Named.MIX, "m1"): "Days",
+        (Named.STORE, STORE): "paint", (Named.OUTCOME, "o1"): "Red", (Named.OUTCOME, "o2"): "Pink", (Named.MIX, "m1"): "Days", (Named.SEASON, "wet"): "The wet weeks",
         (Named.SOURCE, "c1"): "Mixing", (Named.KEEPS, "secret_state"): "In bed.", (Named.CARD, "c9"): "secret_name",
     }
     return View(

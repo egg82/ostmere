@@ -47,6 +47,8 @@ class StoreLevel(Wire):
 class SeasonIs(Wire):
     kind: Literal["season"]
     season_id: Id
+    name: Words | None = None
+    """The season's, as a store's is: shown with the rule and never sent. Null when shown: the game has no word for it."""
 
 
 class Otherwise(Wire):

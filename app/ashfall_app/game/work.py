@@ -165,6 +165,7 @@ class Named(Enum):
     """What an id in View.names is an id of. Two kinds can use one id."""
 
     STORE = "store"
+    SEASON = "season"
     CARD = "card"
     PERSON = "person"
     CREW = "crew"

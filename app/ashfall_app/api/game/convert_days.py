@@ -32,7 +32,7 @@ def _when(n: Names, k: RuleKind) -> days.When:
         case StoreLevel():
             return _level(n, k)
         case SeasonIs(season):
-            return days.SeasonIs(kind="season", season_id=season)
+            return days.SeasonIs(kind="season", season_id=season, name=n.maybe(Named.SEASON, season))
         case Otherwise():
             return days.Otherwise(kind="otherwise")
 
