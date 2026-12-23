@@ -1,4 +1,4 @@
-# CI for Ostmere. Every pull request and push to main that changes code runs the per-PR set, inside the budget in
+# CI for Ostmere. Every pull request, and every push to main or `reset`, that changes code runs the per-PR set, inside the budget in
 # docs/engineering.md ("Scope and test budget"): the suite, pyright, the client, the engine and save checks, the app image,
 # the opening's smoke route, and a slice of the whole game: the chapters the change touches, each played from the base's
 # saved end of the chapter before it (`slice` decides, tools/pr_plan.py; `playthrough-slice` plays). A pull request that
@@ -7,7 +7,7 @@
 # dispatch. `publish-ends` caches the full run's saves on main, where the slices and later full runs restore them. On
 # main, once everything is green and the last nightly passed, `release` tags the
 # image already pushed by digest: `dev` and `main-<sha8>-<commit-timestamp>`, the tag Flux image automation sorts on.
-# Pull requests build the image and push nothing.
+# Pull requests, and pushes to `reset` (the branch the new game is built on, issue 949), build the image and push nothing.
 #
 # Images go to Docker Hub (`docker.io/<vars.DOCKERHUB_USERNAME>/ostmere`, logged in with `secrets.DOCKERHUB_TOKEN`) and
 # GHCR (`ghcr.io/<owner>/ostmere`, logged in with GITHUB_TOKEN).
@@ -20,6 +20,7 @@ on:
   push:
     branches:
       - main
+      - reset
   workflow_dispatch:
   workflow_call:
     inputs:
@@ -1887,7 +1888,7 @@ jobs:
 
   # The engine's speed gate (tools/bench_ab.py): this tree's `reading` and `steps` against the base's, timed in turn in
   # this one job, so the runner's CPU type and load cancel. The base is the merge-base with the target branch on a pull
-  # request, and the previous tip of main on a push. `steps` needs the Postgres.
+  # request, and the pushed branch's previous tip on a push. `steps` needs the Postgres.
   engine-bench:
     needs: changes
     if: needs.changes.outputs.code == 'true'
