@@ -1,6 +1,5 @@
 """Who stands where in a picture (SC59): each person's first record that holds, one side of it, and a seat at its spot."""
 from collections.abc import Collection, Mapping, Sequence
-from typing import cast
 from dataclasses import dataclass
 from enum import Enum
 from ...design.catalogue import Catalogue
@@ -87,7 +86,7 @@ def layers_of(rows: Sequence[Screen]) -> dict[str, Layer]:
 
 def burns_of(rows: Sequence[Screen]) -> dict[tuple[str, str], str]:
     """By a row of `scenes` and a state of its drawing: the state that has only what burns in it, which is drawn over it."""
-    return {(r.id, b["state"]): b["flames"] for r in rows for b in cast(tuple[Mapping[str, str], ...], listed(r.fields.get("burns")))}
+    return {(r.id, str(b["state"])): str(b["flames"]) for r in rows for b in map(parts, listed(r.fields.get("burns")))}
 
 
 def sprite(person: PersonId, record: Screen) -> str:
