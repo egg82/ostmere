@@ -129,12 +129,12 @@ CLOCK: dict[str, Any] = {"id": "a_clock", "who": None, "when": "always", "stages
 UNFIT: dict[str, dict[str, Any]] = {
     "who": {"who": "player"}, "crew": {"crew": {"kind": "anyone"}}, "skill": {"skill": "foraging"}, "hours_out": {"hours_out": 2},
     "at_share": {"at_share": True}, "kind": {"kind": "standing"}, "lands": {"lands": "light"}, "at_once": {"at_once": True},
-    "own_days": {"inputs": {"own_days": 1}}, "no_time": {"work_hh": 0}, "tap": {"again": "tap"}}
+    "own_days": {"inputs": {"own_days": 1}}, "no_time": {"work_hh": 0}}
 
 
 def test_a_card_that_passes_names_nobody_and_a_time() -> None:
     """In one compile: the card as it should be, one tapped again, and one for each thing that it can't have beside it."""
-    cards = [CLOCK, CLOCK | {"id": "tapped", "stages": None, "again": "tap"}, *(CLOCK | more | {"id": f"bad_{n}"} for n, more in UNFIT.items())]
+    cards = [CLOCK, CLOCK | {"id": "tapped", "stages": None, "again": "tap"}, CLOCK | {"id": "tapped_thrice", "stages": 3, "again": "tap"}, *(CLOCK | more | {"id": f"bad_{n}"} for n, more in UNFIT.items())]
     found = {p: "" if "/lines" in p else text for p, text in files().items()}
     found["i-1/play.jsonl"] += "\n" + "\n".join(map(json.dumps, cards))
     made, told = compile_found(found)
@@ -143,7 +143,9 @@ def test_a_card_that_passes_names_nobody_and_a_time() -> None:
     clock, tapped = made.cards[CardId("a_clock")], made.cards[CardId("tapped")]
     assert (clock.passes, clock.stages, clock.work_hh[0].value, clock.again) == (True, 3, Fraction(1, 80), None)
     assert (tapped.passes, tapped.again) == (True, Again.TAP)
-    assert not any(card.passes for name, card in made.cards.items() if name not in ("a_clock", "tapped"))
+    thrice = made.cards[CardId("tapped_thrice")]
+    assert (thrice.stages, thrice.again) == (3, Again.TAP)
+    assert not any(card.passes for name, card in made.cards.items() if name not in ("a_clock", "tapped", "tapped_thrice"))
 
 
 def test_a_person_is_only_for_what_comes_with_a_trip() -> None:
