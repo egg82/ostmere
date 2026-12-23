@@ -24,11 +24,14 @@ const fact = (p: Page, id: string): string => row(p, id).querySelector(".fact-wo
 
 assert.deepEqual([0, 1, 3, 59, 60, 90].map(span), ["1s", "1s", "3s", "59s", "1 minute", "2 minutes"]);
 
+let clock = 0;
+Object.defineProperty(performance, "now", { value: () => clock, configurable: true });   // other files leave it standing still
 let p = await up(at([{ matters: "time_left", ready_at: base.at + 3, one_tap: null, group: "under_way" }, {}]));
 assert.equal(fact(p, "x0"), "3s");
 assert.equal(row(p, "x0").querySelector(".card-bar")!.hidden, false);
 assert.equal(row(p, "x1").querySelector(".card-bar")!.hidden, true, "nothing is under way on it");
-await wait(1300);
+clock += 1100;
+await wait(1100);
 assert.equal(fact(p, "x0"), "2s", "the seconds go by without a new view");
 row(p, "x1").querySelector(".card-head")!.click();
 assert.equal(row(p, "x1").querySelector(".price-row.work")!.textContent, "3s", "not nought hours");
