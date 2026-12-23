@@ -1,0 +1,16 @@
+{"id": "cap_damp_wood", "when": "always", "what": "damp_wood: cap_items", "amount": 12, "source": "opening.toml stores damp_wood", "acts": {"on": "cap", "of": "damp_wood", "op": "set", "per": null}}
+{"id": "cap_dry_wood", "when": "always", "what": "dry_wood: cap_items", "amount": 12, "source": "opening.toml stores dry_wood", "acts": {"on": "cap", "of": "dry_wood", "op": "set", "per": null}}
+{"id": "cap_stones", "when": "always", "what": "stones: cap_items", "amount": 12, "source": "opening.toml stores stones", "acts": {"on": "cap", "of": "stones", "op": "set", "per": null}}
+{"id": "cap_nails", "when": "always", "what": "nails: cap_items", "amount": 1, "source": "opening.toml stores nails", "acts": {"on": "cap", "of": "nails", "op": "set", "per": null}}
+{"id": "cap_flint", "when": "always", "what": "flint: cap_items", "amount": 2, "source": "opening.toml stores flint", "acts": {"on": "cap", "of": "flint", "op": "set", "per": null}}
+{"id": "cap_roots", "when": "always", "what": "roots: cap_items", "amount": 8, "source": "opening.toml stores roots", "acts": {"on": "cap", "of": "roots", "op": "set", "per": null}}
+{"id": "cap_wire", "when": "always", "what": "wire: cap_items", "amount": 3, "source": "days/week_one/day_one.toml stores wire", "acts": {"on": "cap", "of": "wire", "op": "set", "per": null}}
+{"id": "cap_tinder_fungus", "when": "always", "what": "tinder_fungus: cap_items", "amount": 1, "source": "days/week_one/day_one.toml stores tinder_fungus", "acts": {"on": "cap", "of": "tinder_fungus", "op": "set", "per": null}}
+{"id": "cap_wattle", "when": "always", "what": "wattle: cap_items", "amount": 24, "source": "days/week_one/day_one.toml stores wattle", "acts": {"on": "cap", "of": "wattle", "op": "set", "per": null}}
+{"id": "fireback_fire", "when": "done:build_fireback", "what": "dry_wood: fire", "amount": "6667/10000", "source": "opening.toml cards build_fireback", "acts": {"on": "need", "of": "dry_wood", "op": "times", "per": null, "scope": "camp_fire"}}
+{"id": "need_fire", "when": "done:strike_fire", "what": "dry_wood: fire", "amount": 6, "source": "opening.toml standing fire", "shown_as": {"word": "action_fire"}, "acts": {"on": "need", "of": "dry_wood", "op": "add", "per": "hour", "scope": "camp_fire"}}
+{"id": "need_eating", "when": "seen:t_hungry", "what": "roots: eating", "amount": 2, "source": "opening.toml standing eating", "shown_as": {"word": "action_eating"}, "acts": {"on": "need", "of": "roots", "op": "add", "per": "hour"}}
+{"id": "camp_2_damp_wood", "when": "camp_level_2", "what": "damp_wood: cap_items", "amount": 1.5, "source": "opening.toml camp levels", "acts": {"on": "cap", "of": "damp_wood", "op": "times", "per": null}}
+{"id": "camp_2_dry_wood", "when": "camp_level_2", "what": "dry_wood: cap_items", "amount": 1.5, "source": "opening.toml camp levels", "acts": {"on": "cap", "of": "dry_wood", "op": "times", "per": null}}
+{"id": "camp_2_stones", "when": "camp_level_2", "what": "stones: cap_items", "amount": 1.5, "source": "opening.toml camp levels", "acts": {"on": "cap", "of": "stones", "op": "times", "per": null}}
+{"id": "camp_2_roots", "when": "camp_level_2", "what": "roots: cap_items", "amount": 1.5, "source": "opening.toml camp levels", "acts": {"on": "cap", "of": "roots", "op": "times", "per": null}}
