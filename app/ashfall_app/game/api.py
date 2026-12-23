@@ -84,7 +84,7 @@ def visit(save: Save, catalogue: Catalogue, now: int, opened: bool, stop: Stop |
 def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) -> Done | Refusal:
     """Visits, then applies `action` whole or not at all. The first action after a dawn begins a visit. `after` is the save's `actions`
     as the page last saw it; any other count is Refusal(STALE), but for the last action sent again, which is Done and changes
-    nothing (counts.py). A refusal keeps no change, the visit's included."""
+    nothing (counts.py). A refusal keeps no change, the visit's included. A card that the action finishes at once brings its scene with it."""
     match claim(save, action, after):
         case Claim.REPEAT:
             return Done(save, (), ())
@@ -97,7 +97,8 @@ def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) 
     if isinstance(given, Refusal):
         return given
     kept = replace(given.save, page=replied(given.save.page, given.lines))
-    return Done(counted(here(kept, catalogue, Seam()), action), seen.scenes, (*seen.lines, *given.lines))
+    brought = _looked_in(here(kept, catalogue, Seam()), catalogue, now, Asks.READS)
+    return Done(counted(brought.save, action), (*seen.scenes, *brought.scenes), (*seen.lines, *given.lines, *brought.lines))
 
 
 def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits.LookedIn:
