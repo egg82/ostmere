@@ -21,6 +21,7 @@ from .cards import chosen, let_on, light, send, set_now, state_of
 from .changes import held as held_in
 from .changes import in_piles, move, pay, show, tell_raids
 from .changes import price as price_of
+from .fires import Firing, fired
 from .hands.bar import DayBar, bar_of
 from .loop import Instant, Loop
 from .night import Dawned, passed
@@ -88,7 +89,7 @@ class VisitBegan:
 
 
 type Change = (Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen | LightCame | Watched | VisitBegan | SeasonTurned | paying.Paid
-               | Order)
+               | Firing | Order)
 """All that a visit or an action can do to the economy: a cost or gift, a scene's gives and takes, a finished card undone, what the
 player has now been shown, and what they have ordered."""
 
@@ -197,6 +198,8 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 after = up_again(looked_in(replace(town, economy=light(town))))
             case Watched():
                 after = let_on(town.economy)
+            case Firing():
+                after = fired(town)
             case CardsShown(cards):
                 after = show(town.economy, cards)
             case Sent(card, people):

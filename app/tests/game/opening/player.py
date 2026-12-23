@@ -10,6 +10,7 @@ from typing import Any
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found
+from ashfall_app.design.conditions import Atom, Fact
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.skills.tops import NEW, reach
 from ashfall_app.economy.state import CardShare
@@ -18,6 +19,8 @@ from ashfall_app.engine.core.ids import CardId, MixId, SkillId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.actions import Action, RunMix, SaveMix, SceneShown, Send
 from ashfall_app.game.api import Done, act, advance, new_save, view, visit
+from ashfall_app.game.joint import facts_of
+from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from tests.design.opening.opening_sheets import with_the_opening
 from tests.economy.small import DAY, HOUR
@@ -27,6 +30,8 @@ NEW_NAMES = {"scavenge": "scavenge_opening"}
 """Main's names that the sheets had to change."""
 HANDS = MixId("hands")
 SKILLS = ("scavenging", "woodcutting", "foraging")
+FELT = ("cold", "hungry", "tired")
+"""The states that main shows as chips."""
 
 
 def catalogue(whole: bool = False) -> tuple[Catalogue, tuple[str, ...]]:
@@ -116,12 +121,21 @@ class Player:
     def levels(self, save: Save) -> tuple[int, ...]:
         return tuple(reach(save.economy.skills.get(SkillId(s), NEW), self.made.effects).level for s in SKILLS)
 
+    def felt(self, save: Save) -> tuple[bool, ...]:
+        facts = facts_of(save, self.made, Seam())
+        return tuple(facts.holds(Atom(Fact.STATE, name)) for name in FELT)
+
+    def chips(self, at: int, was: tuple[bool, ...]) -> None:
+        for name, before, now in zip(FELT, was, self.felt(self.save), strict=True):
+            if now is not before:
+                self.note(at, "chip", name, on=now)
+
     def step(self, to: int) -> int:
         """On to `to`, or to the first second before it at which something happened."""
         def happened(at: int) -> bool:
             came = advance(self.save, self.made, at)
-            return bool(came.finished or came.save.story.landed) or self.levels(came.save) != was
-        now, was = self.save.economy.time, self.levels(self.save)
+            return bool(came.finished or came.save.story.landed) or self.levels(came.save) != was or self.felt(came.save) != felt
+        now, was, felt = self.save.economy.time, self.levels(self.save), self.felt(self.save)
         if happened(to):
             low, high = now, to
             while high - low > 1:
@@ -141,6 +155,7 @@ class Player:
         for skill, before, after in zip(SKILLS, was, self.levels(self.save), strict=True):
             if after > before:
                 self.note(to, "level", skill, level=after)
+        self.chips(to, felt)
         if self.tap and (to == self.until or any(done.card == self.tap for done in came.finished)):
             self.hands_back(to)
         self.rules(to)
@@ -171,6 +186,7 @@ def begun(made: Catalogue) -> Player:
     skills = {SkillId(s): replace(NEW, old=1) for s in SKILLS}
     player = Player(made, visit(replace(save, economy=replace(save.economy, skills=skills)), made, 0, True).save)
     player.opens(0)
+    player.chips(0, (False,) * len(FELT))
     return player
 
 

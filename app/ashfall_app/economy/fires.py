@@ -1,6 +1,6 @@
 """The rates that fire: `once` as its `when` first holds, and `each` as its card finishes, after its marks. A card's own
 pays come from the story, which reads their `when` after the marks, and go through changes.pay."""
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from fractions import Fraction
 
 from .hands.claims import owe
@@ -16,6 +16,11 @@ from .state import CardState, Economy, Trip
 from .limits.floors import spare
 from .stores import Town, acts, scaled
 from .went import acts_on, as_it_went, walkers
+
+
+@dataclass(frozen=True)
+class Firing:
+    """What fires at this instant does, with no time gone."""
 
 
 def fired(town: Town) -> Economy:
