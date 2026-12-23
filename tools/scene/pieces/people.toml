@@ -286,3 +286,10 @@ wears = ["grey", "greyer"]
 
 [people.elder]
 does = ["sitting bowl", "sitting wood"]
+
+[people.humphrey]
+does = ["bending axe", "bending spade", "sitting wood", "standing pail", "standing sack", "standing wood"]
+wears = ["blanket"]
+
+[people.alexander]
+does = ["standing lamp", "standing pail", "standing stone"]
