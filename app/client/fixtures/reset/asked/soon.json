@@ -1673,6 +1673,14 @@
    {
     "word": "not_counted",
     "text": "Not counted yet"
+   },
+   {
+    "word": "sound_on",
+    "text": "Sound on"
+   },
+   {
+    "word": "sound_off",
+    "text": "Sound off"
    }
   ]
  }
