@@ -18,6 +18,7 @@ from ...engine.core.units import RATE_SCALE
 from ...story.lines import word
 from ..page import CardLook
 from ..screen import CardView
+from .party import if_empty
 from .picked import comes_off, lacks, not_built
 from .seen import could_start
 from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView
@@ -52,7 +53,7 @@ def _card(d: Desk, card: Card, ready: int | None) -> CardView:
     return CardView(
         card=card.id, lines=d.texts(f"card:{card.id}")[1:], stage=min(state.stage + 1, card.stages or state.stage + 1), stages=card.stages,
         inputs=tuple((store, _towards(town, state, store), n) for store, n in wants.items()), least=party.least if party else 0,
-        most=(first(party.slots, d.facts.holds) or 0) if party else 0, if_empty=None, usual=_usual(d, card, party, state), settings=settings,
+        most=(first(party.slots, d.facts.holds) or 0) if party else 0, if_empty=if_empty(d, card), usual=_usual(d, card, party, state), settings=settings,
         back_at=trip.back_at if trip and trip.back_at > d.save.economy.time else None, place=card.place, group=_group(card, running, why, changes), changes=changes,
         matters=_matters(running, why, wants), ready_at=ready if running else None, out=trip.people if trip else (),
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),

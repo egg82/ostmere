@@ -88,9 +88,12 @@ def why_not(town: Town, card: Card, person: PersonId) -> Cant | None:
         return Cant(person, Why.LEFT_OUT)
     if person in in_bed(town) or card.id in off_work(town, person):
         return Cant(person, Why.HURT)
-    if person != PLAYER and not first(town.plan.catalogue.people.get(person, ()), town.facts.holds):
-        return Cant(person, Why.GONE)
-    return None
+    return Cant(person, Why.GONE) if away(town, person) else None
+
+
+def away(town: Town, person: PersonId) -> bool:
+    """Not in town."""
+    return person != PLAYER and not first(town.plan.catalogue.people.get(person, ()), town.facts.holds)
 
 
 def party_now(town: Town, card: Card) -> Party:

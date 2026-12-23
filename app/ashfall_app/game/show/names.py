@@ -35,6 +35,8 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
         s.person for s in lines if s.person} | {h.person for e in ended for h in e.hurts} | {d_.who for d_ in days if not d_.crew}
     places = {c.place for c in cards} | {q.place for q in questions} | set(pages)
     out: dict[tuple[Named, str], str] = {}
+    for c in cards:
+        out |= c.if_empty.names if c.if_empty else {}   # first, so that the view's own words stand
     out |= {(Named.CARD, c): _card(d, c) for c in of_cards}
     out |= {(Named.STORE, s): own.get(f"item:{s}", "") for s in of_stores}
     out |= {(Named.PERSON, p): called(d, p, d.facts) for p in people}
