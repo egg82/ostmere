@@ -8,7 +8,7 @@ from ashfall_app.design.cards import Again, ByCrew
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import PersonTarget
 from ashfall_app.design.ids import OPENING, PLAYER
-from ashfall_app.economy.state import CardState, Day, MixRule, Otherwise, Queued, QueuedMix, QueuedTap, Rule, StoreLevel, TapRule
+from ashfall_app.economy.state import CardState, Day, MixRule, Otherwise, Queued, QueuedMix, QueuedTap, Rule, StoreAt, StoreLevel, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from tests.economy.hands.test_hands import CUT, DIG, job, mix, on, town
 from tests.economy.small import HOUR, OPEN, Played, small, there, through
@@ -33,7 +33,7 @@ def run(card: str, until: int = 1) -> QueuedTap:
 
 
 def cutting(level: int) -> QueuedMix:
-    return QueuedMix(MixId("cut"), StoreId("wood"), units(level))
+    return QueuedMix(MixId("cut"), StoreAt(StoreId("wood"), units(level)))
 
 
 def test_the_head_has_all_the_hands_until_its_bar_is_full_and_then_the_mix_goes_on() -> None:

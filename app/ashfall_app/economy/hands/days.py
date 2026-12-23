@@ -1,7 +1,7 @@
 """How one person's or crew's time is saved: the mixes, the rules over them and the tap that has the hands."""
 from dataclasses import dataclass
 
-from ...engine.core.ids import CardId, MixId, StoreId
+from ...engine.core.ids import CardId, MixId, SkillId, StoreId
 
 
 @dataclass(frozen=True)
@@ -85,15 +85,50 @@ class QueuedTap:
 
 
 @dataclass(frozen=True)
-class QueuedMix:
-    """The mix runs over the player's own until the store is at `level`. Engine units."""
+class StoreAt:
+    """The store holds `level` or more. Engine units."""
 
-    mix: MixId
     store: StoreId
     level: int
 
 
-type Queued = QueuedTap | QueuedMix
+@dataclass(frozen=True)
+class StoreShare:
+    """The store holds that part of what it has room for now, in whole things. Basis points."""
+
+    store: StoreId
+    share_bp: int
+
+
+@dataclass(frozen=True)
+class SkillAt:
+    """The player's skill is at `level` or past it, as the screen counts levels."""
+
+    skill: SkillId
+    level: int
+
+
+type Until = StoreAt | StoreShare | SkillAt
+
+
+@dataclass(frozen=True)
+class QueuedMix:
+    """The mix runs over the player's own until `until` holds."""
+
+    mix: MixId
+    until: Until
+
+
+@dataclass(frozen=True)
+class QueuedRun:
+    """A line of the mix is run once: it has all of the hands until `done` comes to the card's `work_hh`."""
+
+    card: CardId
+    done: int = 0
+    """In thousandths of a hand-second. The game counts it, and what an action says of it is not read."""
+
+
+type Queued = QueuedTap | QueuedMix | QueuedRun
 
 
 @dataclass(frozen=True)
@@ -105,4 +140,4 @@ class Day:
     on: tuple[int, ...] = ()
     """The positions in `rules` of the StoreLevel rules that are latched on."""
     tap: CardId | None = None
-    """The opening's card that was tapped and has all of the hands until its bar is full."""
+    """The opening's card that was tapped, or the line that an entry of the queue runs. It has all of the hands until its bar is full."""
