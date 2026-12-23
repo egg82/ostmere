@@ -40,6 +40,18 @@ const TABS: readonly TabRow[] = [
   { id: "book", word: "tab_book", count: () => 0, make: bookScreen },
 ];
 
+/** A tab's button: which is up, its name, and its count or New mark. */
+function drawButton(ctx: ScreenContext, t: { row: TabRow; button: HTMLElement; word: HTMLElement; count: HTMLElement }, next: View, up: boolean, n: number): void {
+  if (up) t.button.setAttribute("aria-current", "page");
+  else t.button.removeAttribute("aria-current");
+  setText(t.word, ctx.word(t.row.word));
+  const opens = next.screens.find((s) => s.screen === t.row.id)?.new === true;
+  if (up) ctx.fresh.open(t.row.id, opens);
+  const first = ctx.fresh.marked(t.row.id, opens);
+  t.count.replaceChildren(...(n > 0 ? [String(n), el("span", "heard-only", ` ${ctx.word("new_entry")}`)] : first ? [ctx.word("new_entry")] : []));
+  t.count.hidden = n === 0 && !first;
+}
+
 /** Opens on the first tab there is, which is the work page. */
 export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][number]["screen"] | null }): Screen {
   const node = el("div", "home-screen");
@@ -89,6 +101,7 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
     page.replaceChildren(t.tab.node);
     window.scrollTo(0, 0);
     draw(view);
+    ctx.turned();
   }
 
   function draw(next: View): void {
@@ -106,14 +119,7 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
     for (const t of tabs) {
       const n = t.tab?.fresh?.() ?? t.row.count(next);
       t.button.hidden = !usable.includes(t);
-      if (t.row.id === on) t.button.setAttribute("aria-current", "page");
-      else t.button.removeAttribute("aria-current");
-      setText(t.word, ctx.word(t.row.word));
-      const opens = next.screens.find((s) => s.screen === t.row.id)?.new === true;
-      if (t.row.id === on) ctx.fresh.open(t.row.id, opens);
-      const first = ctx.fresh.marked(t.row.id, opens);
-      t.count.replaceChildren(...(n > 0 ? [String(n), el("span", "heard-only", ` ${ctx.word("new_entry")}`)] : first ? [ctx.word("new_entry")] : []));
-      t.count.hidden = n === 0 && !first;
+      drawButton(ctx, t, next, t.row.id === on, n);
     }
   }
   function where(): string {

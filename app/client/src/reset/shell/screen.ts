@@ -41,6 +41,8 @@ export interface ScreenContext {
   word(id: WordId, blanks?: Record<string, string>): string;
   /** The player has finished with what the screen was holding: show what the newest view calls for. */
   done(): void;
+  /** The screen has turned to another of its pages without a new view. */
+  turned(): void;
   /** Closes what is over the town and goes to a card, a place or a store, once no scene is in front of it. */
   goTo(to: Where): void;
   /** The story's clock now, in seconds since the save began. */

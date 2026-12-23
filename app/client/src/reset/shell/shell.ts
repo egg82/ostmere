@@ -49,6 +49,7 @@ export class Shell {
       },
       now: () => (this.shown ? storyNow(this.shown, performance.now() - this.shownAt) : 0),
       done: () => { if (this.held.latest) this.changed(this.held.latest); },
+      turned: () => { this.head.drawNotes(); },
       goTo: (to) => {
         if (!this.shown || this.up?.screen.holding?.()) return;
         this.going = to;
@@ -94,8 +95,9 @@ export class Shell {
     const up = this.stand(row, row.id === "question" ? `question/${over}` : row.id);
     const screen = this.visits.top(over) ?? up.screen;
     const moved = this.mount(screen);
-    this.head.draw(view, !row.goalOnly, row.id === "home" && screen === up.screen);
+    this.head.draw(view, !row.goalOnly, row.id === "home" && screen === up.screen, screen.node);
     screen.draw(view);
+    this.head.drawNotes();
     noteScreen(screen.where?.() ?? up.key);
     if (moved) window.scrollTo(0, this.scrolls.get(screen) ?? 0);
     if (!this.visits.any) this.letGo();

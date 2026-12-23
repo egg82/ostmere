@@ -12,22 +12,25 @@ export function placesTab(ctx: ScreenContext): Screen {
   let rows = new Map<string, { node: HTMLButtonElement }>();
   let up: { id: string; screen: Screen } | null = null;
   let shown: View | null = null;
+  /** The tab has been away, or a row was tapped: the page under the list is the place the player was last at. */
+  let stale = true;
   node.append(list, under);
 
   function draw(view: View): void {
     shown = view;
     const last = view.places.find((p) => p.place === ctx.visited.place) ?? view.places[0];
-    if (last && up?.id !== last.place) {
+    if (last && stale && up?.id !== last.place) {
       up?.screen.left?.();
       up = { id: last.place, screen: placePage(ctx, last.place) };
       under.replaceChildren(up.screen.node);
     }
+    stale = false;
     up?.screen.draw(view);
     rows = keyed(list, view.places, (p) => p.place, rows, (p) => {
       const button = el("button", "place-row");
       button.type = "button";
       button.dataset["place"] = p.place;
-      button.addEventListener("click", () => { ctx.visited.place = p.place; if (shown) draw(shown); noteScreen(where()); });
+      button.addEventListener("click", () => { ctx.visited.place = p.place; stale = true; if (shown) draw(shown); ctx.turned(); noteScreen(where()); });
       return { node: button };
     });
     for (const p of view.places) {
@@ -44,5 +47,5 @@ export function placesTab(ctx: ScreenContext): Screen {
   function where(): string {
     return up ? `map/${up.id}` : "map";
   }
-  return { node, draw, where, left: () => up?.screen.left?.() };
+  return { node, draw, where, left: () => { stale = true; up?.screen.left?.(); } };
 }

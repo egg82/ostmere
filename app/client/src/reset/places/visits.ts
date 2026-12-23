@@ -30,6 +30,7 @@ export class Visits {
   open(id: string, over: string): void {
     const last = this.stack.at(-1);
     if (last?.id === id && last.over === over) return;
+    this.ctx.visited.place = id;   // the map's tab has it a tap away (SC1)
     const layer = new Layer(() => { this.drop(layer); this.redraw(); });
     this.stack.push({ id, over, layer, screen: this.page(id, layer) });
     layer.set(true);

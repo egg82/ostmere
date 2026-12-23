@@ -37,7 +37,7 @@ export class Head {
   /** The screen an open panel stands over, as reported. Null: none is open. */
   private below: string | null = null;
   private open: string | null = null;
-  private shown: { view: View; whole: boolean; home: boolean } | null = null;
+  private shown: { view: View; whole: boolean; home: boolean; under: HTMLElement } | null = null;
   private asked: View | null = null;
 
   constructor(private readonly ctx: ScreenContext) {
@@ -63,9 +63,9 @@ export class Head {
     window.setTimeout(this.tick, TICK_MS);
   }
 
-  /** `whole` but for a scene, which has the goal alone. `home`: nothing is open over the town. */
-  draw(view: View, whole: boolean, home: boolean): void {
-    this.shown = { view, whole, home };
+  /** `whole` but for a scene, which has the goal alone. `home`: nothing is open over the town. `under`: the screen below. */
+  draw(view: View, whole: boolean, home: boolean, under: HTMLElement): void {
+    this.shown = { view, whole, home, under };
     this.goal.draw(view, whole);
     this.tiles.hidden = !whole;
     if (!whole) { this.below = null; this.unfold(null); }
@@ -92,10 +92,12 @@ export class Head {
     this.below = null;
   }
 
-  private drawNotes(): void {
+  /** A note about a store whose row the screen below draws is at the row alone. Asked again when that screen turns to another page. */
+  drawNotes(): void {
     const { shown, ctx } = this;
     const here = shown?.home && this.open !== "stores";
-    putNotes(this.notes, here ? ctx.notes.ofStores(ctx, shown.view) : []);
+    const rows = new Set(Array.from(shown?.under.querySelectorAll<HTMLElement>(".store-notes .note") ?? [], (n) => n.dataset["note"]));
+    putNotes(this.notes, here ? ctx.notes.ofStores(ctx, shown.view).filter((n) => !rows.has(n.dataset["note"])) : []);
     this.notes.hidden = !here;
   }
 
