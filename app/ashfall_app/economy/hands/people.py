@@ -99,7 +99,7 @@ class _Folk:
         if card.standing is not None:
             return not card.standing.by_itself and self.town.facts.holds(card.when) and not retired(self.town, card.id)
         state = state_of(self.town.economy, card.id)
-        if not under_way(state) or state.ends is not None or finished(state, card) or not is_open(self.town, card):
+        if not under_way(state) or state.ends is not None or state.held or finished(state, card) or not is_open(self.town, card):
             return False
         return not isinstance(card.doer, ByParty) or card.at_share
 
@@ -155,7 +155,7 @@ class _Folk:
     def day_of(self, who: PersonId) -> tuple[Shares, ...]:
         """What they do, first things first."""
         if who in self.away:
-            return ({self.away[who]: WHOLE},)
+            return () if state_of(self.town.economy, self.away[who]).held else ({self.away[who]: WHOLE},)
         if who == PLAYER and all_day(self.town):
             return ()
         crew, open_ = self.crew_of.get(who), (*self.for_all, *self.own(who))
