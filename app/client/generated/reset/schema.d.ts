@@ -1081,7 +1081,7 @@ export interface components {
              * Along
              * @description Those who go along with `going`, by name, each as said in the middle of a sentence.
              */
-            along: string[];
+            along: components["schemas"]["Words"][];
             /**
              * Unnamed
              * @description How many leave beside `going` and `along`. They are counted and not named.

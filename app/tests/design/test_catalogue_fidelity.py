@@ -283,7 +283,7 @@ def page(kind: str) -> Iterable[Pair]:
                 full_names = [i if i.rpartition("/")[2] in shared and "/" in i else
                               f"{at}/{i}" if i in shared else i.rpartition("/")[2] for i in listed]
                 want[field] = full_names if isinstance(want[field], list) else full_names[0]
-        name = f"{r['kind']}:{r[key]}" if kind == "ui-words" else f"{at}/{r[key]}" if r[key] in shared else r[key]
+        name = f"{r['kind']}:{r[key].removeprefix(r['kind'] + ':')}" if kind == "ui-words" else f"{at}/{r[key]}" if r[key] in shared else r[key]
         if kind == "scenes":
             bare_id = r[key].rpartition("/")[2]
             name = r[key] if sum(x["id"] == bare_id for _, x in raw()["scene"]) > 1 else bare_id

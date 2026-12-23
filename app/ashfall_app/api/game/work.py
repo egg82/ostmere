@@ -142,7 +142,7 @@ class Party(Wire):
 
     card: Id
     going: list[Thing]
-    along: list[str]
+    along: list[Words]
     """Those who go along with `going`, by name, each as said in the middle of a sentence."""
     unnamed: int
     """How many leave beside `going` and `along`. They are counted and not named."""
