@@ -7,6 +7,7 @@ from fractions import Fraction
 from ..engine.core.ids import CardId, SkillId, StoreId
 from .conditions import ALWAYS, Condition
 from .ids import BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, PlaceId, StateId
+from .parts.walkers import Floor, Walkers
 
 
 class On(Enum):
@@ -170,41 +171,21 @@ type Amount = Fraction | Measured
 
 
 @dataclass(frozen=True)
-class Most:
-    """On `card` alone, no more walkers count than `of` less `less` as it stood before that walk's own marks, never below
-    none."""
-
-    card: CardId
-    of: int
-    less: StateId
-
-
-@dataclass(frozen=True)
-class Walkers:
-    """`each` is walks, and the effect counts once for each walker who went on one, the player included, as the walk finishes,
-    not once for the walk. Who went is the card's own party."""
-
-    less: int = 0
-    """This many of the party don't count, and the count is never below none."""
-    most: Most | None = None
-
-
-@dataclass(frozen=True)
-class Floor:
-    """This effect sets no figure. In what it reaches, first add up the `of` effects that hold, raise the sum to `amount` if
-    it is under, and only then apply the `before` effects. Each share of a base among those is of the raised sum, a TIMES
-    one being its amount less one of it, and the shares are added together, never compounded."""
-
-    of: tuple[EffectId, ...]
-    before: tuple[EffectId, ...]
-
-
-@dataclass(frozen=True)
 class Instead:
     """While `when` holds, the effect reaches these in place of `reaches`, so never both."""
 
     when: Condition
     reaches: tuple[Target, ...]
+
+
+@dataclass(frozen=True)
+class Cause:
+    """A word of the page's own for what changes a store, of the kind `cause` in ui-words."""
+
+    word: str
+
+
+type ShownAs = CardTarget | PersonTarget | Cause
 
 
 class Holder(Enum):
@@ -218,6 +199,22 @@ class Holder(Enum):
     ROAD_END = "road_end"
     CELLAR = "cellar"
     """Room on top of the store's own."""
+
+
+class Laid(Enum):
+    """The days a rate counts are a hurt's: off their feet, or off some work once they are up."""
+
+    BED = "bed"
+    WORK = "work"
+
+
+class Meant(Enum):
+    """Which time, or which speed, a rate is about when that isn't a trip's own hours or how fast the work goes."""
+
+    BETWEEN = "between"
+    FLATS_AGAIN = "flats_again"
+    LATE = "late"
+    LEARNING = "learning"
 
 
 @dataclass(frozen=True)
@@ -275,6 +272,13 @@ class Effect:
     this it is counted as the card ends."""
     held_in: Holder | None = None
     """The sheets' `in`, on a CAP."""
+    meant: Meant | None = None
+    """The sheets' `in`, on a TIME or a SPEED."""
+    hurt: Laid | None = None
+    clears: StateId | None = None
+    """The state it ends when its days are over."""
+    head_start: int | None = None
+    """On LEARNING: the most hand-hours it holds."""
     every: int = 1
     """With DAY: it acts at every so many dawns, all of `amount` at once."""
     out_of: StoreId | None = None
@@ -290,3 +294,5 @@ class Effect:
     """It acts only on a trip that this person is on."""
     goes_out_with: EffectId | None = None
     """Where an empty store shuts what burns, this goes out beside that one (StateDef.goes_out)."""
+    shown_as: ShownAs | None = None
+    """The name of its row where a store's rate is opened up. Rates of one store with the same name are one row, with their sum."""

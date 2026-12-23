@@ -1,11 +1,13 @@
 """Which version of a line plays (EN71), and a line as the player sees it (EN73)."""
+import re
 from collections.abc import Callable, Mapping
 from fractions import Fraction
 from functools import partial
 from itertools import groupby
+from typing import Protocol
 
 from ..design.catalogue import Catalogue
-from ..design.conditions import Facts, Value
+from ..design.conditions import Condition, Facts, Value
 from ..design.evaluate import first
 from ..design.facts import KeptFacts
 from ..design.ids import BUILT, BeatId
@@ -17,11 +19,17 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .reading import Working
 
-CARD = "card:"
-"""What a card's own lines play in. A plain number is in digits there and on the page's labels, and in words anywhere else (EN74)."""
+CARD, TELLING = "card:", "telling"
+"""What a card's own lines play in, and the game's own voice."""
+FIGURED = (Slot.GOAL, Slot.SCREEN)
+"""With cards and their buttons, where a plain number that voice says is in digits. Everywhere else it is in words (EN74)."""
 
 
-def speaks(line: Line, facts: Facts) -> bool:
+class Holds(Protocol):
+    def holds(self, when: Condition) -> bool: ...
+
+
+def speaks(line: Line, facts: Holds) -> bool:
     """Its `when` holds, and nothing hushes it (EN12)."""
     return facts.holds(line.hush) and facts.holds(line.when)
 
@@ -33,6 +41,7 @@ def versions(catalogue: Catalogue, where: Slot | str, facts: Facts) -> tuple[Lin
     return tuple(line for line in held if line is not None)
 
 
+BLANK = re.compile(r"\{([^{}]*)\}")
 UNKNOWN = "[?]"
 """What a player sees where a run has no number for a blank: a mark, never a made-up number (EN73)."""
 
@@ -40,20 +49,27 @@ UNKNOWN = "[?]"
 def fill(work: Working, line: Line, moved: Mapping[StoreId, int] | None = None, built: tuple[CardId, ...] = ()) -> str:
     """The line as somebody says it now. `moved` is what its scene's gives and takes come to, in engine units, and `built` what
     coming home names."""
-    text = line.text
-    for name, blank in line.blanks.items():
-        text = text.replace(f"{{{name}}}", _said(work, line, blank, moved or {}, built))
-    return " ".join(text.split()) if line.blanks else text
+    if not line.blanks:
+        return line.text
+
+    def put(found: re.Match[str]) -> str:
+        if (blank := line.blanks.get(found[1])) is None:
+            return found[0]
+        around = found.string[:found.start()], found.string[found.end():]
+        return _said(work, line, blank, moved or {}, built, around)
+    return " ".join(BLANK.sub(put, line.text).split())
 
 
-def _said(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int], built: tuple[CardId, ...]) -> str:
+def _said(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int], built: tuple[CardId, ...],
+          around: tuple[str, str]) -> str:
     try:
-        return worth(work, line, blank, moved, built)
+        return worth(work, line, blank, moved, built, around)
     except NoNumber:
         return UNKNOWN
 
 
-def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int], built: tuple[CardId, ...]) -> str:
+def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int], built: tuple[CardId, ...],
+          around: tuple[str, str]) -> str:
     """Raises NoNumber."""
     which = first(blank.sum, work.facts.holds)
     if which is None:
@@ -64,8 +80,10 @@ def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int],
     def numbers(facts: KeptFacts) -> Callable[[Ref], Answer]:
         rest = work.numbers(facts)
         return lambda ref: _moves(work, line, ref, moved) if ref.kind in ("gives", "takes") else rest(ref)
-    plain = digits if line.where is Slot.SCREEN or str(line.where).startswith(CARD) else words
-    return said(comes_to(work.catalogue.sums[which].body, work.facts, numbers, partial(_word, work.catalogue)), blank.style, plain)
+    shown = line.where in FIGURED or str(line.where).startswith(CARD)
+    plain = digits if shown and line.who == TELLING else words
+    answer = comes_to(work.catalogue.sums[which].body, work.facts, numbers, partial(_word, work.catalogue))
+    return said(answer, blank.style, plain, *around)
 
 
 def _moves(work: Working, line: Line, ref: Ref, moved: Mapping[StoreId, int]) -> Answer:

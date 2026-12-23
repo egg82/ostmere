@@ -8,6 +8,7 @@ from pathlib import Path
 from sheet_model import Record, Sheet, change_of, shared
 from sheet_pieces import problems as pieces
 from sheet_places import problems as places
+from sheet_sources import problems as sources
 from sheet_standing import problems as standing
 
 OPEN: dict[str, set[None]] = {"per": {None}, "scope": {None}}
@@ -27,8 +28,8 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
         out += [f"{sheet.id}: {x}" for x in (*_sounds(sheet), *_acts(sheet, words, rates), *_named(sheet))]
     out += _before(sheets)
     ui = shared(root, "ui-words")
-    out += twice(ui)
-    return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root) + places(sheets, root)
+    out += [*twice(ui), *crews(sheets, ui)]
+    return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root) + places(sheets, root) + sources(sheets, ui)
 
 
 def twice(ui: list[Record]) -> Iterator[str]:
@@ -37,6 +38,13 @@ def twice(ui: list[Record]) -> Iterator[str]:
     for word in ui:
         kinds[word["id"]].append(word["kind"])
     yield from (f"ui-words: {i} is there more than once, as {', '.join(k)}" for i, k in kinds.items() if len(k) > 1 and sorted(k) != ["bill", "setting"])
+
+
+def crews(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
+    """Every crew with a day of its own has a name for its row, and no name is left over."""
+    want = {f"crew:{c['crew']}" for s in sheets for c in s["crews"]} - {"crew:party", "crew:water_office_clerks"}
+    have = {w["id"] for w in ui if w["kind"] == "crew"}
+    yield from (f"ui-words: {i} is {'missing' if i in want else 'the name of no crew with a row'}" for i in sorted(want ^ have))
 
 
 def _sounds(sheet: Sheet) -> Iterator[str]:

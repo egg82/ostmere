@@ -9,9 +9,10 @@ from ..design.catalogue import Catalogue
 from ..design.effects import CardTarget, Do, Effect, Flow, Holder, Measured, On, Per, PlaceTarget, StoreTarget
 from ..design.ids import EffectId, PlaceId, StateId
 from ..engine.core.ids import CardId, StoreId
-from .hands.gives import by_card, by_pay
+from .hands.gives import by_card, by_pay, handed
 from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_once
 from .limits.later import LATER, NOT_THE_TOWNS
+from .skills.tops import lift_of
 from .stages import goes
 
 HOURS = {Per.HOUR: 1, Per.DAY: 24, Per.WEEK: 168, Per.NIGHT: 12}
@@ -74,8 +75,8 @@ class Plan:
 
     @cached_property
     def _firing(self) -> tuple[Effect, ...]:
-        """What a card pays and an answer costs is asked for by the story, and isn't here."""
-        passed_on = handed(self.catalogue)
+        """What a card pays and an answer costs is asked for by the story, and isn't here, nor is what the season's bill takes."""
+        passed_on = handed(self.catalogue) | {name for line in self.catalogue.bill for name in line.price}
         return tuple(e for e in self._flows if e.unit is None and e.id not in passed_on and e.per not in HOURS and fires(e))
 
     @cached_property
@@ -95,6 +96,11 @@ class Plan:
     @cached_property
     def first_shares(self) -> tuple[Effect, ...]:
         return tuple(e for e in self._brought if first_share(e))
+
+    @cached_property
+    def lifts(self) -> tuple[Effect, ...]:
+        """What lifts the top of a skill, in story order."""
+        return tuple(e for e in self.catalogue.effects.values() if lift_of(e))
 
     @cached_property
     def awaiting(self) -> Mapping[EffectId, tuple[Effect, ...]]:
@@ -172,8 +178,10 @@ class Plan:
 
     @cached_property
     def scaling(self) -> tuple[Effect, ...]:
-        """What multiplies the needs of a store."""
-        return tuple(e for e in self._brought if e.on is On.NEED and e.op is Do.TIMES and town_stores(e))
+        """What multiplies the needs of a store, and the yields by the day that multiply what a rate brings in."""
+        needs = tuple(e for e in self._brought if e.on is On.NEED and e.op is Do.TIMES and town_stores(e))
+        return needs + tuple(e for e in self._brought if e.on is On.YIELD and e.op is Do.TIMES and e.per in HOURS and e.unit is None
+                             and any(shares_in(e, flow) for flow in self._flows))
 
     @cached_property
     def caps(self) -> Mapping[StoreId, tuple[Effect, ...]]:
@@ -220,13 +228,6 @@ class Plan:
         return frozenset(s.id for s in self.catalogue.states.values() if s.measured)
 
 
-def handed(catalogue: Catalogue) -> set[EffectId]:
-    """A card's pays and an answer's cost, which the story asks for."""
-    pays = {effect.id for card in catalogue.cards.values() for effect, _ in card.pays}
-    answers = [a for q in catalogue.questions.values() for a in (*q.answers, *q.changes, *((q.left,) if q.left else ()))]
-    return pays | {effect.id for a in answers for case in a.cost for effect in case.value}
-
-
 NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), StoreId("cart_days")}
 """What a rate names like a store and is hours owed, or room on a cart. Claims (hands/claims.py) and item S1 bring those."""
 
@@ -253,6 +254,12 @@ def town_stores(effect: Effect) -> tuple[StoreId, ...]:
     places = [w.place for w in effect.within if isinstance(w, PlaceTarget)]
     return tuple(t.store for t in effect.reaches if isinstance(t, StoreTarget)
                  and not any((place, t.store) in OWN_STORES for place in places))
+
+
+def shares_in(share: Effect, rate: Effect) -> bool:
+    """A yield by the day multiplies what a rate brings into a store that both reach, where both name the same scope."""
+    return (rate.on is On.STORE and rate.op is Do.ADD and bool(set(share.within) & set(rate.within))
+            and bool(set(town_stores(share)) & set(town_stores(rate))))
 
 
 def spoils(effect: Effect) -> bool:

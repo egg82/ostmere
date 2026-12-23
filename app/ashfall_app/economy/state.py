@@ -131,6 +131,8 @@ class CardState:
     """Since when a mark in progress has been losing work, with nobody at the stone (EN96). The hours the game was closed are left out."""
     away_takes: int = 0
     """Hand-seconds each half-day of that takes, as the rates that acted said."""
+    chances: tuple[tuple[OutcomeId, int], ...] = ()
+    """What could come of it as whoever does it set out, each as a part of their sum. It rolls by these."""
     turns: int = 0
     """Times it has started afresh, so a retry rolls again (EN50)."""
     held: bool = False
@@ -148,6 +150,10 @@ class Hurt:
     since: int
     bed_until: int
     work_until: int
+    work: EffectId | None = None
+    """The rate that names what they are kept off once they are up."""
+    up: bool = False
+    """They are out of bed, which waits for a visit."""
 
 
 class Ill(Enum):
@@ -225,11 +231,26 @@ class RaidState:
 
 
 @dataclass(frozen=True)
+class Learned:
+    """How far the player has come in one skill. The level is worked out (skills/tops.py)."""
+
+    work: Segment = Segment(0, 0, 0)
+    """Hand-seconds the player has put in. None are kept past the top."""
+    lifts: tuple[EffectId, ...] = ()
+    """What has lifted its top, in the order that it did."""
+    saved: int = 0
+    """Hand-seconds of lessons, for when the next part opens."""
+    ahead: int = 0
+    """Those of a part that has opened, which are being paid out."""
+    old: int = 0
+    """The level the player had as the sheets began."""
+
+
+@dataclass(frozen=True)
 class Economy:
     time: int
     stores: Mapping[StoreId, Segment]
-    skills: Mapping[SkillId, Segment]
-    """Experience. The level is worked out."""
+    skills: Mapping[SkillId, Learned]
     cards: Mapping[CardId, CardState]
     mixes: tuple[Mix, ...]
     days: Mapping[PersonId | CrewId, Day]
@@ -255,6 +276,8 @@ class Economy:
     parted: frozenset[StoreId] = frozenset()
     """Stores that cards still get only their part of though they are no longer empty, or no longer full: up to an hour's worth from there,
     or until they stop moving away from it (answer 359)."""
+    last_work: SkillId | None = None
+    """The skill of the last card the player's own hands worked on (EN155)."""
 
 
 @dataclass(frozen=True)

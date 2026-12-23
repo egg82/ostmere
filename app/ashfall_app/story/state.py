@@ -70,7 +70,10 @@ class SeasonClock:
     ends_dawn: int | None
     """The dawn a sign's count runs out, None before a sign."""
     phase: Season
+    """HELD with an `ends_dawn`: the count sits on its last day, for a scene of the old season or for the player."""
     turns: int
+    looked_in: int
+    """The last day before this one that somebody looked in on, by the count in `Since.dawn`."""
 
 
 @dataclass(frozen=True)
@@ -87,6 +90,11 @@ class Scene:
     piled: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
     """The part of `moved` that went on into the open builds' piles. The rest is what `view` holds back from the stores until the
     end of the scene (SC7)."""
+    was: Mapping[StateId, Value] = field(default_factory=dict[StateId, Value])
+    """What each state that the scene and its lines set was before them, if something had set it. `view` shows these until the end of
+    the scene (SC7)."""
+    unset: frozenset[StateId] = frozenset()
+    """Those they set that nothing had."""
 
 
 @dataclass(frozen=True)

@@ -9,6 +9,7 @@ from ..design.records import Beat, Line, Move, OnStage
 from ..design.scenes.landing import works_past
 from ..design.scenes.moves import Held, come_to
 from ..engine.core.ids import CardId, StoreId
+from . import seasons
 from .dropping import stage_done
 from .lines import fill, versions
 from .reading import Working
@@ -34,8 +35,8 @@ def picks(work: Working, after_night: bool, just_back: bool) -> tuple[BeatId, ..
 
 
 def brought_since(work: Working, last: int) -> tuple[BeatId, ...]:
-    """The scenes of what finished after `last`, in story order."""
-    done = {OnStage(f.card, f.stage) for f in work.story.owed if f.at > last}
+    """The scenes of what finished since `last`, in story order. What finished in that same second may be what the last request set going."""
+    done = {OnStage(f.card, f.stage) for f in work.story.owed if f.at >= last}
     return tuple(b.id for b in work.catalogue.beats.values() if not b.at_once and b.lands in done and _can_play(b, work, False))
 
 
@@ -69,7 +70,9 @@ def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Playe
         if before.facts.holds(clear.when):
             before.clear(clear)
     lines, first, work = _lines(beat, before), beat.id not in before.story.seen, before.copy()
-    for sets in (*(line.sets for line in lines), beat.sets):
+    applied, states = (*(line.sets for line in lines), beat.sets), work.story.states
+    named = frozenset(name for sets in applied for name in sets)
+    for sets in applied:
         work.put(sets)
     work.play(beat.id, first)
     work.undrop(beat.id)
@@ -77,7 +80,8 @@ def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Playe
     moved = come_to(moves, store, lambda count: _count(work, count))
     reopened = tuple(card for when, card in beat.reopens if work.facts.holds(when))
     said = tuple(Said(line.id, fill(before, line, moved), before.now.dawn) for line in lines if line.text)
-    scene = Scene(beat.id, said, moved, first)
+    was = {name: states[name] for name in sorted(named) if name in states}
+    scene = Scene(beat.id, said, moved, first, was=was, unset=named - states.keys())
     if said:
         work.change(replace(work.story, unshown=(*work.story.unshown, scene)))
     return Played(work, scene, (*moves, *reopened))
@@ -86,7 +90,7 @@ def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Playe
 def _can_play(beat: Beat, work: Working, after_night: bool) -> bool:
     if beat.id in work.story.dropped or beat.id in work.story.seen and not beat.repeats:
         return False
-    return _landed(beat, work, after_night) and work.facts.holds(beat.when) and not kept_away(beat, work)
+    return _landed(beat, work, after_night) and seasons.can_play(beat, work) and not kept_away(beat, work)
 
 
 def _landed(beat: Beat, work: Working, after_night: bool) -> bool:

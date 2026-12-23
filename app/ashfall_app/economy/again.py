@@ -25,23 +25,23 @@ def _again(state: CardState) -> CardState:
     return replace(afresh(state), pile=pile, given=state.given + (state.work.start_value if state.work else 0))
 
 
-def _due(state: CardState) -> CardState:
+def comes_due(state: CardState) -> CardState:
     """Its time has come. Whoever is out on it finishes first."""
     if state.trip or state.ends is not None:
         return replace(state, due=True)
     return _again(state) if state.stage or state.work else state
 
 
-def turned(town: Town, turn: bool) -> tuple[Economy, tuple[Name, ...]]:
-    """At a dawn: a card of the season that a turn brings, and one to be tried again each night."""
+def turned(town: Town, turn: bool, night: bool = True) -> tuple[Economy, tuple[Name, ...]]:
+    """A card of the season that a `turn` brings, and at a dawn, the end of a `night`, one to be tried again each night."""
     season = town.facts.value((Fact.STATE, "season"))
     new: dict[CardId, CardState] = {}
     for card in town.plan.returning:
         state = state_of(town.economy, card.id)
         if isinstance(card.again, EachSeason):
             if turn and card.again.season == season:
-                new[card.id] = _due(state)
-        elif card.again is Again.NIGHT:
+                new[card.id] = comes_due(state)
+        elif card.again is Again.NIGHT and night:
             if state.trip and state.trip.left_at < town.economy.time:
                 new[card.id] = replace(state, due=True)
             elif finished(state, card) and town.facts.holds(card.when):
@@ -59,7 +59,7 @@ def returned(town: Town) -> tuple[Economy, tuple[Name, ...]]:
             holding = town.facts.holds(card.again)
             if holding != state.holding:
                 state = replace(state, holding=holding)
-                state = _due(state) if holding else state
+                state = comes_due(state) if holding else state
         if state.due and state.work is None and state.trip is None:
             state = replace(state, due=False)
             if card.again is not Again.NIGHT or town.facts.holds(card.when):

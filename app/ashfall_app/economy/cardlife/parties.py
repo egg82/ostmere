@@ -6,14 +6,17 @@ from fractions import Fraction
 
 from ...design.cards import ByParty, Card
 from ...design.catalogue import Catalogue
+from ...design.conditions import Fact
 from ...design.effects import CardTarget, Do, Effect, Event, Flow, Measured, Per, PersonTarget, StateTarget
-from ...design.evaluate import first
+from ...design.conditions import Fact
+from ...design.evaluate import first, reads
 from ...design.ids import PLAYER, EffectId, PersonId
 from ...engine.core.ids import CardId
 from ..cards import base, leaves_out, set_now, state_of
 from ..stages import price
 from ..state import CardState, Economy, Trip
 from ..stores import Town, acts, number_of
+from .hurts import in_bed, off_work
 
 HOUR = 3600
 SECONDS = {"hours": HOUR, None: 24 * HOUR, "days": 24 * HOUR, "nights": 24 * HOUR}
@@ -25,6 +28,10 @@ NOT_ITS_HOURS = frozenset({EffectId("iii-8/r_run_days"), EffectId("iv-2/r_trip_s
 the fog costs a cart, not how long the cart is gone (item S1). No field in the sheets tells them from a rate on the hours of every trip."""
 
 
+LOST = frozenset({"dead", "hollowed", "gone"})
+"""What a person's own state says of somebody who isn't coming back."""
+
+
 class Why(Enum):
     """Why somebody can't go on a card now."""
 
@@ -32,6 +39,8 @@ class Why(Enum):
     LEFT_OUT = "left_out"
     GONE = "gone"
     """Not in town."""
+    HURT = "hurt"
+    """In bed, or up and still kept from this card."""
 
 
 @dataclass(frozen=True)
@@ -80,28 +89,37 @@ def why_not(town: Town, card: Card, person: PersonId) -> Cant | None:
         return Cant(person, Why.BUSY, job)
     if person in leaves_out(town, card):
         return Cant(person, Why.LEFT_OUT)
+    if person in in_bed(town) or card.id in off_work(town, person):
+        return Cant(person, Why.HURT)
     if person != PLAYER and not first(town.plan.catalogue.people.get(person, ()), town.facts.holds):
         return Cant(person, Why.GONE)
     return None
 
 
 def party_now(town: Town, card: Card) -> Party:
-    """Those the player picked, whole or not at all. With nobody picked, as many of the card's own as there are places for, once
+    """Those the player picked, whole or not at all, but for the dead and whoever has gone, whose places stand empty (answer 393). With nobody picked, as many of the card's own as there are places for, once
     nobody has to be sent."""
     doer, state = card.doer, state_of(town.economy, card.id)
     assert isinstance(doer, ByParty)
     places = first(doer.slots, town.facts.holds) or 0
     could = (*doer.come, *(p for p in doer.if_empty if p not in doer.come))
     cant = {c.person: c for p in could if (c := why_not(town, card, p))}
+    picked = tuple(p for p in state.next_party if not _lost(town, p))
     asked = [m.who.person for m in doer.along if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)]
     kept_from = [c for p in asked if (c := why_not(town, card, p))]
-    missing = [cant[p] for p in state.next_party if p in cant] + [c for c in kept_from if c.person == PLAYER]
+    missing = [cant[p] for p in picked if p in cant] + [c for c in kept_from if c.person == PLAYER]
     alone = doer.least == 0 and state.tapped
     by_itself = not state.next_party and not alone and not town.facts.holds(doer.waits)
-    people = state.next_party or (tuple(p for p in doer.if_empty if p not in cant)[:places] if by_itself else ())
+    people = picked or (tuple(p for p in doer.if_empty if p not in cant)[:places] if by_itself else ())
     least = 1 if len(people) == 1 and people[0] in doer.alone else doer.least
     along = tuple(p for p in asked if p not in people and all(c.person != p for c in kept_from))
-    return Party(people, along, least, places, tuple(cant.values()), not (state.next_party or alone or by_itself), tuple(missing))
+    return Party(people, along, least, places, tuple(cant.values()), not (picked or alone or by_itself), tuple(missing))
+
+
+def _lost(town: Town, person: PersonId) -> bool:
+    """Not somebody who comes back to wait for."""
+    states = {name for case in town.plan.catalogue.people.get(person, ()) for name in reads(case.when) if name[0] is Fact.STATE}
+    return any(town.facts.value(state) in LOST for state in states)
 
 
 def leaves_now(town: Town, card: Card) -> Trip | None:

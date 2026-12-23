@@ -14,7 +14,11 @@ def holds(when: Condition, value: Values) -> bool:
         return _meets(when, value((when.fact, when.name)))
     if isinstance(when, Not):
         return not holds(when.part, value)
-    return (all if when.every else any)(holds(part, value) for part in when.parts)
+    every = when.every
+    for part in when.parts:  # a loop, not all() over a generator: every visit reads thousands of these
+        if holds(part, value) is not every:
+            return not every
+    return every
 
 
 def _meets(atom: Atom, got: Value | frozenset[str]) -> bool:

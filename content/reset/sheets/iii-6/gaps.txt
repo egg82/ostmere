@@ -87,7 +87,7 @@
    Ruled (design session 27): yes. No version.
 
 OLDER RECORDS UNTRUE FROM HERE
-after post_relit: iii-5 r_home_poles, r_home_post_clamp; post_way=home no longer means empty. After water_clean: ii-4 r_boil_fuel, r_boil_share, r_hand_away, r_filter_coal, r_hand_share, r_hand_ash, r_sick_one, r_sick_two; o_flux's change should close.
+after post_relit: iii-5 r_home_poles, r_home_charwood, r_home_post_clamp; post_way=home no longer means empty. After water_clean: ii-4 r_boil_fuel, r_boil_share, r_hand_away, r_filter_coal, r_hand_share, r_hand_ash, r_sick_one, r_sick_two; o_flux's change should close.
 after thin_still: iii-5 fed_* and r_fed_* (gap 6). After marian_back: iii-5 marian_by. After kin_in: o_told_seam's change, by telling_closed.
 THE THIRD THING (chain.py; its answers for III-5's own lists match III-5's fed_* in 1428 of 1428 cases)
 list, third thing, place | still 0-3 | drift 0-3 | clear 0-3 | thin still 0-3   (each cell: the list in order; W whole, l lesser, c cold)

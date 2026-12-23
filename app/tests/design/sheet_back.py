@@ -7,7 +7,7 @@ from sheet_said import every, full
 
 from ashfall_app.design.cards import AddTo, BillLine, ByCrew, Card, Crew, Due, EachSeason, Member, Sets
 from ashfall_app.design.conditions import ALWAYS, Atom, Cases, Condition, Fact, Join, Not
-from ashfall_app.design.effects import (Bound, CardTarget, ConsumerTarget, CrewTarget, Effect, Measured, PersonTarget, PlaceTarget,
+from ashfall_app.design.effects import (Bound, CardTarget, Cause, ConsumerTarget, CrewTarget, Effect, Measured, PersonTarget, PlaceTarget,
                                         StateTarget)
 from ashfall_app.design.records import Answer, Beat, Blank, Line, Move, OnStage, PieceTarget, Question, Screen, Slot, StateDef
 
@@ -93,14 +93,20 @@ def question(q: Question) -> Said:
 
 def effect(e: Effect) -> Said:
     acts = {"on": e.on.value, "of": e.of, "op": e.op.value, "per": None if e.per.value == "standing" else e.per.value,
-            "scope": e.scope, "unit": e.unit, "in": e.held_in and e.held_in.value, "every": e.every if e.every != 1 else None, "person": e.person}
+            "scope": e.scope, "unit": e.unit, "in": (e.held_in and e.held_in.value) or (e.meant and e.meant.value), "every": e.every if e.every != 1 else None, "person": e.person}
     return {"when": when(e.when), "amount": "game" if isinstance(e.amount, Measured) else e.amount, "acts": acts}
+
+
+def shown_as(e: Effect) -> Said | None:
+    kind = {CardTarget: "card", PersonTarget: "person", Cause: "word"}
+    return {kind[type(e.shown_as)]: e.shown_as.word if isinstance(e.shown_as, Cause) else named(e.shown_as)} if e.shown_as else None
 
 
 def rate(e: Effect) -> Said:
     return effect(e) | {"id": e.id, "takes_over": list(e.takes_over), "days": e.days, "sized_hh": e.sized_hh,
                         "cart_days": e.cart_days, "as_they_leave": e.as_they_leave, "no_cap": e.no_cap,
-                        "past_floor": e.past_floor, "from": e.out_of, "pool": e.pool, "goes_out_with": e.goes_out_with,
+                        "past_floor": e.past_floor, "hurt": e.hurt and e.hurt.value, "clears": e.clears, "head_start": e.head_start,
+                        "from": e.out_of, "pool": e.pool, "goes_out_with": e.goes_out_with, "shown_as": shown_as(e),
                         "after": e.after and {"rate": e.after.rate, "days": e.after.days}, "upto": e.upto.value if isinstance(e.upto, Bound) else e.upto}
 
 
@@ -115,6 +121,10 @@ def _doer(card: Card) -> Said:
                     "waits": ("waits", when(d.waits)), "leaves_out": [member(m) for m in d.leaves_out],
                     "with": [member(m) for m in d.along], "alone": list(d.alone), "party_of": list(d.party_of),
                     "held": d.held and when(d.held), "fill": d.fill}}
+
+
+def _left(c: Card) -> Said:
+    return {"crew": {**_doer(c)["crew"], "left": c.left}} if c.left else {}
 
 
 def flow(items: tuple[tuple[str, Any], ...]) -> list[Said]:
@@ -145,7 +155,7 @@ def card(c: Card) -> Said:
         "again": again if isinstance(again, str | None) else when(again),
         "takes_over": [{"when": when(w), "card": i} for w, i in c.takes_over], "lands": "light" if c.at_dawn else None,
         "crosses": c.crosses, "street": c.street, "heat": "full" if c.full_heat else None, "at_once": c.at_once,
-        "spot": drawn(c.spot), **_doer(c)}
+        "spot": drawn(c.spot), "lesson": c.lesson, **_doer(c), **_left(c)}
 
 
 def crew(c: Crew) -> Said:

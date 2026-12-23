@@ -1,7 +1,6 @@
 """Facts over a save: states with a rule are worked out (EN8), and every worked-out answer is kept until a name it read
 changes. Nothing kept here is saved."""
-from collections import defaultdict
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Mapping
 from typing import Protocol
 
 from ..engine.core.ids import CardId
@@ -13,7 +12,7 @@ DAWNED: Name = (Fact.DAYS, "")
 """The change to report when a dawn has passed: every `days:` may differ."""
 LOOKED_IN: Name = (Fact.VISITED, "")
 """The change to report when the count of days visited has grown."""
-_SAME = {Fact.DONE: Fact.STAGE, Fact.PARTY: Fact.SENT, Fact.VISITED: Fact.DAYS}
+_SAME = {a: pair for pair in ((Fact.DONE, Fact.STAGE), (Fact.PARTY, Fact.SENT), (Fact.VISITED, Fact.DAYS)) for a in pair}
 """Kinds the save keeps in one place, so that a change to either is a change to both."""
 
 
@@ -45,13 +44,17 @@ class KeptFacts:
         """`rules` by state id, and each beat's `when` by beat id."""
         self._rules, self._whens, self._source = rules, whens, source
         self._answers: dict[_Key, Value] = {}
-        self._readers = defaultdict[Name, list[_Key]](list)
-        self._filed: dict[_Key, Condition | None] = {}
-        """Every key that has its readers filed, and the condition an int key is the `id` of, held so it stays that one."""
+        self._reads: dict[_Key, frozenset[Name]] = {}
+        """What each of those was read from."""
+        self._held: dict[_Key, Condition] = {}
+        """The condition that an int key is the `id` of, so that no other can take the id while there is an answer under it."""
         self.evaluations = 0
         """How many conditions, rules and waits have been worked out rather than remembered."""
 
     def value(self, name: Name) -> Value | frozenset[str]:
+        known = self._answers.get(name)
+        if known is not None:
+            return known
         fact, ident = name
         if fact is Fact.STATE:
             if ident in self._source.kept:
@@ -59,27 +62,28 @@ class KeptFacts:
             rule = self._rules.get(ident)
             if rule is not None:
                 return self._keep(name, lambda: first(rule, self.holds),
-                                  lambda: (n for case in rule for n in reads(case.when)))
+                                  lambda: frozenset(n for case in rule for n in reads(case.when)))
         if fact is Fact.WAITS:
             when, out = self._whens[ident], ((Fact.SEEN, ident), (Fact.DROPPED, ident))
             return self._keep(name, lambda: not any(self._source.value(n) for n in out) and self.holds(when),
-                              lambda: (*out, *reads(when)))
+                              lambda: reads(when).union(out))
         return self._source.value(name)
 
     def holds(self, when: Condition) -> bool:
         """Kept under the tree's `id`: hashing a long rule costs more than reading it."""
-        return bool(self._keep(id(when), lambda: holds(when, self.value), lambda: reads(when), when))
+        known = self._answers.get(id(when))   # nearly every call ends here, before the lambdas are made
+        if known is not None:
+            return bool(known)
+        self._held[id(when)] = when
+        return bool(self._keep(id(when), lambda: holds(when, self.value), lambda: reads(when)))
 
-    def _keep(self, key: _Key, work: Callable[[], Value], read: Callable[[], Iterable[Name]],
-              when: Condition | None = None) -> Value:
+    def _keep(self, key: _Key, work: Callable[[], Value], read: Callable[[], frozenset[Name]]) -> Value:
         if key in self._answers:
             return self._answers[key]
         answer = self._answers[key] = work()
         self.evaluations += 1
-        if key not in self._filed:
-            self._filed[key] = when
-            for name in {filed for n in read() for filed in _filed_under(n)}:
-                self._readers[name].append(key)
+        if key not in self._reads or isinstance(key, int):
+            self._reads[key] = read()
         return answer
 
     def busy(self, person: PersonId) -> CardId | None:
@@ -91,15 +95,16 @@ class KeptFacts:
 
     def changed(self, *names: Name) -> None:
         """Forget every answer read from these, and what was read from those."""
-        todo = [(_SAME.get(fact, fact), ident) if ident else (fact, ident) for fact, ident in names]
-        for name in todo:
+        for name in names:
             self._answers.pop(name, None)
-        while todo:
-            for key in self._readers.get(todo.pop(), ()):
-                if key in self._answers:
-                    del self._answers[key]
-                    if isinstance(key, tuple):
-                        todo.append(key)
+        kinds = {fact for fact, ident in names if not ident}
+        todo = {(same, ident) for fact, ident in names if ident for same in _SAME.get(fact, (fact,))}
+        while (todo or kinds) and self._answers:
+            gone = [key for key in self._answers if not todo.isdisjoint(read := self._reads[key])
+                    or kinds and any(fact in kinds for fact, _ in read)]
+            for key in gone:
+                del self._answers[key]
+            todo, kinds = {key for key in gone if isinstance(key, tuple)}, set[Fact]()
 
 
 class _Supposed:
@@ -116,9 +121,3 @@ class _Supposed:
 
     def busy(self, person: PersonId) -> CardId | None:
         return self._source.busy(person)
-
-
-def _filed_under(name: Name) -> tuple[Name, ...]:
-    fact, ident = name
-    own = (_SAME.get(fact, fact), ident)
-    return (own, (fact, "")) if fact in (Fact.DAYS, Fact.VISITED) else (own,)

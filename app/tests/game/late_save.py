@@ -9,6 +9,7 @@ from ashfall_app.economy.state import (
     CardState,
     Case,
     Claim,
+    Learned,
     Day,
     Economy,
     Hurt,
@@ -102,7 +103,7 @@ def economy(ids: Ids) -> Economy:
     return Economy(
         time=NOW,
         stores={StoreId(store): segment(n) for n, store in enumerate(ids.stores)},
-        skills={SkillId(f"skill_{n}"): segment(n) for n in range(12)},
+        skills={SkillId(f"skill_{n}"): Learned(segment(n), tuple(EffectId(f"i-1/lift_{n}_{m}") for m in range(6)), n, n, n) for n in range(12)},
         cards=cards,
         mixes=tuple(Mix(MixId(f"mix {n}"), f"Mix {n}",
                         (*(CardShare(card, 900) for card in names[:8]), MixShare(MixId("mix 0"), 7)))
@@ -143,7 +144,7 @@ def story(ids: Ids) -> Story:
         since={**{card: then for card in ids.cards}, "start": Since(0, 0)},
         said=frozenset(LineKey(f"l_said_once_{n}") for n in range(4_100)),
         journal=tuple(said(f"l_journal_{n}") for n in range(700)),
-        season=SeasonClock(then, DAYS + 3, Season.COUNTING, 9),
+        season=SeasonClock(then, DAYS + 3, Season.COUNTING, 9, DAYS - 1),
         last_return=LineKey("l_return_3"),
         opened=frozenset(StretchId(s) for s in ids.stretches),
         ended=frozenset({StretchId("iv-1")}),

@@ -65,6 +65,13 @@ def test_a_new_field_is_on_neither_list() -> None:
         assert list(census({kind: [(at, first | {"unheard_of": 1})]})), kind
 
 
+def test_the_order_the_files_come_in_makes_no_difference() -> None:
+    """A disk lists them in any order. Without the lines, most of the compile."""
+    unspoken = {p: "" if "/lines" in p else text for p, text in files().items()}
+    here = [list(compile_found({p: unspoken[p] for p in paths})[0].effects) for paths in (sorted(unspoken), sorted(unspoken, reverse=True))]
+    assert here[0] and here[0] == here[1]
+
+
 def test_a_second_record_with_an_id_is_a_fault() -> None:
     path = "i-1/states.jsonl"
     # Without the lines, most of the compile: a state read twice needs none.
@@ -72,6 +79,16 @@ def test_a_second_record_with_an_id_is_a_fault() -> None:
     first = unspoken[path].splitlines()[0]
     name = json.loads(first)["id"]
     assert any(p.startswith(f"i-1/{name}: a second states") for p in compile_found(unspoken | {path: unspoken[path] + "\n" + first})[1])
+
+
+@pytest.mark.parametrize("kind", ["card", "person", "word"])
+def test_a_rate_is_shown_as_one_thing_only(kind: str) -> None:
+    found = {p: "" if "/lines" in p else text for p, text in files().items()}
+    first, _, rest = found["i-1/rates.jsonl"].partition("\n")
+    record = json.loads(first)
+    shown = {kind: "a", "word" if kind != "word" else "card": "b"}
+    faulty = found | {"i-1/rates.jsonl": json.dumps(record | {"shown_as": shown}) + "\n" + rest}
+    assert any("can't be shown as" in p for p in compile_found(faulty)[1])
 
 
 def test_what_leaves_with_a_party_and_what_happens_at_once_are_read(made: Catalogue) -> None:

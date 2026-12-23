@@ -1,16 +1,20 @@
 """The two ends of a night. At dusk the lamps' oil is read. At the dawn, with the night's use over (it runs in the loop), some of what
 is left spoils and then what the night brought comes in."""
 import math
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
-from ..design.conditions import Fact
+from ..design.cards import Due
+from ..design.conditions import Fact, Facts
 from ..design.effects import On, Per
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
+from .bill.paying import Billed, take
+from .cardlife.hurts import healed
 from .changes import held, shift
-from .measures import DAYS, OIL_LOW, OIL_OUT, UNLIT
+from .live import LiveFacts
+from .measures import DAYS, DUG, OIL_LOW, OIL_OUT, PEN_UNFED, PENNED, UNLIT
 from .plan import NIGHTFALL, town_stores
 from .shares import NONE
 from .state import Economy
@@ -54,7 +58,8 @@ class Dawned:
 
     town: Town
     turn: bool
-    bill: bool
+    bill: Due | None
+    """What of the season's bill falls due."""
     visited: bool
     seed: int
 
@@ -75,18 +80,13 @@ def mixed(dawned: Dawned) -> Economy:
     return town.economy
 
 
-def healed(dawned: Dawned) -> Economy:
-    """Hurts, beds and the sick (item E5)."""
-    return dawned.town.economy
+def mended(dawned: Dawned) -> Economy:
+    """Whoever a hurt has kept off some work for long enough. Item E5 brings the beds, and S5 the sick."""
+    return healed(dawned.town.economy)
 
 
 def printed(dawned: Dawned) -> Economy:
     """What the lines count by the day (item E9)."""
-    return dawned.town.economy
-
-
-def billed(dawned: Dawned) -> Economy:
-    """The season's bill and what a turn brings (item E10). It will want to hand back `Step.sets` too."""
     return dawned.town.economy
 
 
@@ -95,17 +95,26 @@ def raided(dawned: Dawned) -> Economy:
     return dawned.town.economy
 
 
-SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, healed, printed, billed, raided)
+SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, printed)
 
 
-def passed(dawned: Dawned) -> Economy:
-    """What spoils of what the night left, then what it brought, then each item's own."""
+def passed(dawned: Dawned) -> Billed:
+    """What spoils of what the night left, then what it brought, then each item's own, the season's bill and the raids."""
     economy = dawned.town.economy
     counted = _days_counted(dawned.town)
-    town = _brought(_spoiled(replace(dawned.town, economy=replace(economy, tallies=counted, dusk=economy.time + NIGHTFALL))))
+    night = replace(economy, tallies=counted, dusk=economy.time + NIGHTFALL)
+    town = _brought(_spoiled(replace(dawned.town, economy=night, facts=_recounted(dawned.town, counted))))
     for seam in SEAMS:
         town = replace(town, economy=seam(replace(dawned, town=town)))
-    return town.economy
+    paid = take(town, dawned.bill) if dawned.bill else Billed(town.economy)
+    return Billed(raided(replace(dawned, town=replace(town, economy=paid.economy))), paid.sets)
+
+
+def _recounted(town: Town, tallies: Mapping[str, int]) -> Facts:
+    """The facts with `pen_unfed` as this dawn counted it, which what the night brought goes by."""
+    facts = LiveFacts(town.plan, town.facts)
+    facts.count({PEN_UNFED: PEN_UNFED in tallies})
+    return facts
 
 
 def _days_counted(town: Town) -> dict[str, int]:
@@ -113,6 +122,9 @@ def _days_counted(town: Town) -> dict[str, int]:
     for name, when in DAYS.items():
         if name in town.plan.catalogue.states and town.facts.holds(when):
             tallies[name] = tallies.get(name, 0) + 1
+    tallies.pop(PEN_UNFED, None)
+    if town.facts.holds(PENNED) and tallies.get(DUG) != town.economy.dusk:
+        tallies[PEN_UNFED] = town.economy.time
     return tallies
 
 

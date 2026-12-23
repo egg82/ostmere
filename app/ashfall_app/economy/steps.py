@@ -4,22 +4,25 @@ from dataclasses import dataclass, field, replace
 from enum import Enum
 from fractions import Fraction
 
-from ..design.cards import Outcome, Sets
+from ..design.cards import Due, Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import Effect
-from ..design.ids import ConsumerId, OutcomeId, PersonId, StateId
+from ..design.ids import ConsumerId, PersonId, StateId
 from ..design.records import Move
 from ..design.scenes.moves import Held
 from ..engine.core.ids import CardId, SkillId, StoreId
 from .again import afresh, turned
+from .bill import paying
 from .cardlife.away import looked_in, night_away
-from .cards import chosen, light, send, state_of
+from .cardlife.hurts import up_again
+from .cardlife.odds import Odds, odds_now, roll
+from .cards import chosen, light, send, set_now, state_of
 from .changes import held as held_in
 from .changes import in_piles, move, pay, show, tell_raids
 from .changes import price as price_of
 from .hands.bar import DayBar, bar_of
-from .loop import Loop
+from .loop import Instant, Loop
 from .night import Dawned, passed
 from .orders import Order, ordered
 from .plan import NIGHTFALL
@@ -66,7 +69,17 @@ class LightCame:
     before the visit's scenes are picked."""
 
 
-type Change = Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen | LightCame | Order
+@dataclass(frozen=True)
+class SeasonTurned:
+    """The story has turned the season, on the visit that is ending now. After every scene of the visit and the questions it asks."""
+
+
+@dataclass(frozen=True)
+class VisitBegan:
+    """A visit has begun, and none of its scenes has played."""
+
+
+type Change = Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen | LightCame | VisitBegan | SeasonTurned | Order
 """All that a visit or an action can do to the economy: a cost or gift, a scene's gives and takes, a finished card undone, what the
 player has now been shown, and what they have ordered."""
 
@@ -81,7 +94,7 @@ class Step:
     stopped: bool = False
     """From `run`: there may be more to do before `to`, or at it. Apply what is here to the story and call `run` again."""
     sets: tuple[Sets, ...] = ()
-    """From `run`: settings whose value was taken away (EN39). It stopped there, and goes on once they are put. From `dawn`: what
+    """From `run`: settings whose value was taken away (EN39). It stopped there, and goes on once they are put. From `dawn` and `apply`: what
     the bill sets, a paid line's `sets` and an unpaid one's `unpaid_sets`, in the order it ran, for `game` to hand to
     story.steps.put one by one."""
     moved: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
@@ -97,7 +110,13 @@ class Dawn(Enum):
     VISITED = "visited"
     """The player looked in the day before, so dangers may roll."""
     TURN = "turn"
-    BILL = "bill"
+    """After the ending. Before it a season turns on a visit: SeasonTurned."""
+    TENTH_DAY = "tenth_day"
+    WEEK = "week"
+    """Seven days after the season's tenth day, or after another of these. Neither comes for a week nobody looked in."""
+
+
+PAYS: Mapping[Dawn, Due] = {Dawn.TENTH_DAY: Due.DAY_10, Dawn.WEEK: Due.WEEKLY}
 
 
 def begin(catalogue: Catalogue, first_dawn: int) -> Economy:
@@ -106,15 +125,23 @@ def begin(catalogue: Catalogue, first_dawn: int) -> Economy:
                    frozenset(), {}, {}, first_dawn - NIGHTFALL)
 
 
-def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int, watched: frozenset[StateId] | None = None) -> Step:
+def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int, watched: frozenset[StateId] | None = None,
+        seen: Callable[[Instant], None] | None = None) -> Step:
     """Event by event up to `to`, or to the first stage that finishes, setting that falls, card that starts afresh, party that leaves
     or `watched` count that changes (`Step.stopped`).
     Between events every rate is constant, so splitting a span anywhere gives the same economy. `to` is never past the next dawn. A store that empties and refills in a repeating
-    pattern is solved as a cycle, not stepped (EN79). `seed` is the save's, for the roll of a card that finishes."""
+    pattern is solved as a cycle, not stepped (EN79). `seed` is the save's, for the roll of a card that finishes.
+    `seen` is shown every instant at which a rate or a count could change, and changes nothing."""
     loop = Loop(economy, catalogue, facts)
-    loop.now()
+    billed = paying.settle(loop.now().town)
     before = dict(loop.live.counts)
-    finished = loop.run(to, watched)
+    if billed.economy != loop.economy:
+        loop.economy = billed.economy
+        loop.now()
+        return replace(_step(loop, before, facts), sets=billed.sets, stopped=True)
+    finished = loop.run(to, watched, seen)
+    if finished and finished.last and (state := state_of(loop.economy, finished.card)).chances:
+        finished = replace(finished, outcome=roll(seed, finished.card, state.turns, state.chances))
     stopped = finished is not None or loop.turned or bool(loop.sets or loop.afresh)
     return replace(_step(loop, before, facts, finished, (*loop.afresh, *loop.left)), sets=loop.sets, stopped=stopped)
 
@@ -132,10 +159,12 @@ def dawn(economy: Economy, catalogue: Catalogue, facts: Facts, due: frozenset[Da
     town = loop.now().town
     before = dict(loop.live.counts)
     town = replace(town, economy=night_away(town, Dawn.VISITED in due))
-    loop.economy = passed(Dawned(town, Dawn.TURN in due, Dawn.BILL in due, Dawn.VISITED in due, seed))
+    pays = next((pays for what, pays in PAYS.items() if what in due), None)
+    billed = passed(Dawned(town, Dawn.TURN in due, pays, Dawn.VISITED in due, seed))
+    loop.economy = billed.economy
     loop.economy, back = turned(replace(town, economy=loop.economy), Dawn.TURN in due)
     loop.now()
-    return _step(loop, before, facts, changed=back)
+    return replace(_step(loop, before, facts, changed=back), sets=billed.sets)
 
 
 def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[Change, ...]) -> Step:
@@ -143,6 +172,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
     loop = Loop(economy, catalogue, facts)
     town = loop.now().town
     before, moved, piled, names = dict(loop.live.counts), dict[StoreId, int](), dict[StoreId, int](), list[Name]()
+    sets = list[Sets]()
     for change in changes:
         went: Mapping[StoreId, int] = {}
         match change:
@@ -150,17 +180,25 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 after, went = move(town, change)
             case Effect():
                 after, went = pay(town, change)
+                after = paying.answered(replace(town, economy=after), change)
             case Reopen(card):
                 after = replace(town.economy, cards={**town.economy.cards, card: afresh(state_of(town.economy, card))})
                 names += [(Fact.STAGE, card), (Fact.SENT, card)]
             case LightCame():
-                after = looked_in(replace(town, economy=light(town)))
+                after = up_again(looked_in(replace(town, economy=light(town))))
             case CardsShown(cards):
                 after = show(town.economy, cards)
             case Sent(card, people):
                 after = send(town.economy, card, people)
             case Chosen(card, setting):
                 after = chosen(town.economy, card, setting)
+            case SeasonTurned():
+                billed = paying.season_turned(town, lambda at: turned(at, True, night=False)[0])
+                after, sets = billed.economy, [*sets, *billed.sets]
+                names += turned(town, True, night=False)[1]
+            case VisitBegan():
+                billed = paying.looked_in(town)
+                after, sets = billed.economy, [*sets, *billed.sets]
             case RaidsTold():
                 after = tell_raids(town.economy)
             case _:
@@ -172,7 +210,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
         town = replace(town, economy=after)
     loop.economy = town.economy
     loop.now()
-    return _step(loop, before, facts, changed=tuple(names), moved=moved, piled=piled)
+    return replace(_step(loop, before, facts, changed=tuple(names), moved=moved, piled=piled), sets=tuple(sets))
 
 
 def held(economy: Economy, catalogue: Catalogue, facts: Facts, store: StoreId) -> Held:
@@ -209,25 +247,10 @@ def measure(economy: Economy, catalogue: Catalogue, facts: Facts) -> Mapping[Sta
     return dict(loop.live.counts)
 
 
-@dataclass(frozen=True)
-class Odds:
-    """What the card shows and what the roll uses: one value, from one function (EN48)."""
-
-    known: bool
-    """False: the screen says nobody knows, and gets no figures."""
-    chances: tuple[tuple[OutcomeId, Fraction], ...]
-    """Those that can happen to this party, adding up to exactly 1."""
-
-
 def odds(economy: Economy, catalogue: Catalogue, facts: Facts, card: CardId, party: tuple[PersonId, ...]) -> Odds:
     """Pure in its arguments, so a party nobody has sent can be asked about."""
-    raise NotImplementedError
-
-
-def roll(seed: int, card: CardId, turn: int, chances: Odds, outcomes: tuple[Outcome, ...]) -> OutcomeId:
-    """Decided by the save's seed, the card and its try (`turn` is CardState.turns) alone,
-    never by the clock or how often the game was opened (EN49)."""
-    raise NotImplementedError
+    there, asked = town(economy, catalogue, facts), catalogue.cards[card]
+    return odds_now(there, asked, party, set_now(asked, there.facts))
 
 
 @dataclass(frozen=True)
@@ -237,15 +260,23 @@ class Landing:
     card: CardId
     at: int | None
     short_of: StoreId | None
+    """The store that its next stage waits for longest. None: it waits for none."""
 
 
 @dataclass(frozen=True)
 class Forecast:
     until: int
+    """How far it looked, which can be short of what was asked. What isn't in it doesn't happen before this."""
     landings: tuple[Landing, ...]
+    """For every job on screen that isn't finished."""
+    rates: Mapping[StoreId, Fraction]
+    """Items an hour as it begins. One that nothing moves isn't in it."""
     fills: Mapping[StoreId, int]
+    """When a store that has room is first full."""
     empties: Mapping[StoreId, int]
+    """When a store that holds something is first out."""
     levels: Mapping[SkillId, tuple[int, ...]]
+    """Empty until item E3 has skills grow."""
 
 
 type Stop = Callable[[], bool]

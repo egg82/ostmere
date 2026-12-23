@@ -131,7 +131,9 @@ def compile_sheets(files: Mapping[str, str], released: str = "") -> Catalogue:
 
 
 def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]:
-    """What did compile, and every fault. A record with a fault is left out, so only a test may use a catalogue that has any."""
+    """What did compile, and every fault. A record with a fault is left out, so only a test may use a catalogue that has any.
+    The order the files come in makes no difference: records keep the order of their paths."""
+    files = {path: files[path] for path in sorted(files, key=lambda path: path.split("/"))}
     rows = read(files)
     sheets: Any = by_kind(files)
     src = Source(rows, Targets((r for _, r in rows["targets"]), known(sheets)))

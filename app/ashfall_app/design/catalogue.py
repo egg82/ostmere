@@ -2,10 +2,11 @@
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from functools import cached_property
+from itertools import groupby
 
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
 from .cards import BillLine, Card, Crew
-from .conditions import Cases, Condition, Fact, Join, Value
+from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value
 from .effects import Effect
 from .ids import BeatId, EffectId, PersonId, StateId, SumId
 from .records import Beat, Line, Question, Screen, Slot, StateDef, Stretch
@@ -58,9 +59,19 @@ class Catalogue:
     """Ids a release had and this one doesn't. The compile refuses to reuse one (EN77)."""
 
     @cached_property
+    def line_versions(self) -> Mapping[Slot, tuple[tuple[Line, ...], ...]]:
+        """Each slot's lines, the versions of one line together (EN71): those of one stretch with one `seq`."""
+        return {slot: tuple(tuple(group) for _, group in groupby(self.lines.get(slot, ()), key=lambda x: (x.stretch, x.seq)))
+                for slot in Slot}
+
+    @cached_property
     def rules(self) -> Mapping[str, Cases[Value]]:
-        """Each worked-out state's rule."""
-        return {str(s.id): s.rule for s in self.states.values() if s.rule is not None}
+        """Each worked-out state's rule, behind what makes it hold whatever that says: an unpaid line of the season's bill."""
+        held: dict[StateId, Cases[Value]] = {}
+        for line in self.bill:
+            for state in line.holds:
+                held[state] = (*held.get(state, ()), Case[Value](Atom(Fact.UNPAID, str(line.id), Op.TRUE), True))
+        return {str(s.id): (*held.get(s.id, ()), *s.rule) for s in self.states.values() if s.rule is not None}
 
     @cached_property
     def taken_by(self) -> Mapping[CardId, tuple[Condition, ...]]:

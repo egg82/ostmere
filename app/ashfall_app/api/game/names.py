@@ -1,16 +1,24 @@
 """The written name of each id that a view holds."""
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
+from typing import Protocol
 
 from ...engine.core.segments import Segment
-from ...game.screen import View
 from ...game.work import Named
 from .base import Amount, Motion, Thing
+
+
+class Worded(Protocol):
+    @property
+    def names(self) -> Mapping[tuple[Named, str], str]: ...
+
+    @property
+    def words(self) -> Mapping[str, str]: ...
 
 
 class Names:
     """Raises KeyError for an id with no name, because an id is never shown."""
 
-    def __init__(self, view: View) -> None:
+    def __init__(self, view: Worded) -> None:
         self._names = view.names
         self.words = view.words
 

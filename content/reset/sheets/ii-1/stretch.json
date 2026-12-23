@@ -5,6 +5,7 @@
   "ends": "seen:SL31",
   "hands_per_visit": 101,
   "hands_source": "I-7's 101, kept: thirteen people still do the work, and the two newcomers rest a day and then go to the racks or the walks (math/act-2.md II-1 has 3 people spare)",
+  "closes": [{"when": "seen:I1", "offers": ["o_deer"], "cards": ["hunt_deer"]}],
   "limit": "Walks eat food that has been smoked, and the Still's ash spoils it on the racks, so a quarter of the meat smoked no longer keeps up. Two thirds smoked, with the ash cured, does.",
   "tinker": "How much of the meat is smoked, what cures the ash on it, who goes on the walks, and what the fish are for.",
   "starts_with": "The end of I-7: the road is out past the first hill, the map's first sheet is on the wall, and thirteen people live in the Hollow."

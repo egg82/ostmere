@@ -23,6 +23,8 @@ from .known import Seam
 from .page import Ended, LastVisit, Look, looked, replied, told
 from .save import Save
 from .screen import Party, View
+from .show.ahead import ahead, tried
+from .show.party import party as party_shown
 from .show.whole import shown
 from .versions import SAVE_FORMAT
 
@@ -84,7 +86,7 @@ def visit(save: Save, catalogue: Catalogue, now: int, opened: bool, stop: Stop |
 def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) -> Done | Refusal:
     """Visits, then applies `action` whole or not at all. The first action after a dawn begins a visit. `after` is the save's `actions`
     as the page last saw it; any other count is Refusal(STALE), but for the last action sent again, which is Done and changes
-    nothing (counts.py). A refusal keeps no change, the visit's included."""
+    nothing (counts.py). A refusal keeps no change, the visit's included. A card that the action finishes at once brings its scene with it."""
     match claim(save, action, after):
         case Claim.REPEAT:
             return Done(save, (), ())
@@ -97,13 +99,15 @@ def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) 
     if isinstance(given, Refusal):
         return given
     kept = replace(given.save, page=replied(given.save.page, given.lines))
-    return Done(counted(here(kept, catalogue, Seam()), action), seen.scenes, (*seen.lines, *given.lines))
+    done = here(kept, catalogue, Seam())
+    brought = _looked_in(done, catalogue, now, Asks.READS) if done.story.owed else visits.LookedIn(done, False)
+    return Done(counted(brought.save, action), (*seen.scenes, *brought.scenes), (*seen.lines, *given.lines, *brought.lines))
 
 
 def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits.LookedIn:
     """With what it told kept for the page, which an action's own answer has no room for."""
     seen = visits.visit(save, catalogue, now, asks, Seam())
-    page = told(seen.save.page, seen.began, LastVisit(seen.home, _ended(seen), seen.lines))
+    page = told(seen.save.page, seen.began, LastVisit(seen.home, _ended(seen), seen.lines), seen.notes)
     return replace(seen, save=here(replace(seen.save, page=page), catalogue, Seam()))
 
 
@@ -125,11 +129,17 @@ def view(save: Save, catalogue: Catalogue, refusal: Refusal | None = None) -> Vi
 
 def party(save: Save, catalogue: Catalogue, card: CardId, people: tuple[PersonId, ...]) -> Party | Refusal:
     """For the party as it is picked now, before anybody is sent. A Refusal is for the card; one person's is in the Party."""
-    raise NotImplementedError
+    return party_shown(save, catalogue, card, people)
 
 
 def forecast(save: Save, catalogue: Catalogue, until: int, trying: tuple[Action, ...] = (),
              stop: Stop | None = None) -> Forecast | Refusal:
-    """When things land if nobody looks in, with `trying` applied first to a copy. It runs `advance` itself, so what it says
-    is what happens."""
-    raise NotImplementedError
+    """When things land if nobody looks in, with `trying` applied first to a copy. It moves time as `advance` does, by the same steps,
+    so what it says is what happens. It is slow on a full save: `stop` bounds the work, and Forecast.until says how far it got."""
+    copy = attempt(save, catalogue, trying)
+    return copy if isinstance(copy, Refusal) else ahead(copy, catalogue, until, stop)
+
+
+def attempt(save: Save, catalogue: Catalogue, trying: tuple[Action, ...]) -> Save | Refusal:
+    """A copy with the actions done, for a view of it. It counts none of them and begins no visit. An answer or a scene is refused."""
+    return tried(save, catalogue, trying)

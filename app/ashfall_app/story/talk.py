@@ -1,9 +1,99 @@
-"""The seam for item E9 (EN68, EN72, EN80): chatter, nags, journal pages, notes and raid lines. Until then nobody says any."""
-from ..design.ids import PlaceId
-from ..engine.core.ids import StoreId
+"""What is said besides scenes: chatter, nags and raid lines, and the journal pages and screen notes (EN12, EN68, EN72, EN80). A
+slot's lines are tried from the latest stretch back (design/compile/story.py `by_place`)."""
+from collections.abc import Iterator, Set
+from dataclasses import dataclass, replace
+from functools import cache
+from itertools import islice
+
+from ..design.conditions import Condition
+from ..design.evaluate import holds
+from ..design.ids import PlaceId, StretchId
+from ..design.records import Line, Slot
+from ..engine.core.ids import LineKey, StoreId
+from .lines import UNKNOWN, fill, speaks, versions
 from .reading import Working
+from .results import said
 from .state import Said
 
+CHATTER, NAGS = 2, 1
+"""The most of each in one visit (EN72)."""
 
-def talk(work: Working, raids: tuple[tuple[PlaceId, StoreId | None, int], ...]) -> tuple[Said, ...]:
-    return ()
+type Raid = tuple[PlaceId, StoreId | None, int]
+
+
+@dataclass(frozen=True)
+class Talked:
+    lines: tuple[Said, ...] = ()
+    """Chatter, then the nag, then a line for each raid."""
+    notes: tuple[Said, ...] = ()
+
+
+class _Pass:
+    """The facts for one pass over thousands of lines: each name is asked once, and no line's answer is kept, since filing it to
+    be forgotten costs more than reading it again."""
+
+    def __init__(self, work: Working) -> None:
+        self._value = cache(work.facts.value)
+
+    def holds(self, when: Condition) -> bool:
+        return holds(when, self._value)
+
+
+def talk(work: Working, raids: tuple[Raid, ...], began: bool) -> Talked:
+    """A visit that `began` has chatter, a nag and the raids. Pages and notes are written whenever the story moves."""
+    chatter = _say(work, list(islice(_fresh(work, Slot.CHATTER, _this_act(work)), CHATTER))) if began else ()
+    nags = _say(work, list(islice(_fresh(work, Slot.NAG, work.story.opened), NAGS))) if began else ()
+    pages = _say(work, _in_story_order(work, list(_fresh(work, Slot.JOURNAL, work.story.opened))))
+    notes = _say(work, _in_story_order(work, list(_fresh(work, Slot.SCREEN, work.story.opened))))
+    once = frozenset(x.line for x in (*chatter, *nags, *notes))
+    if once or pages:
+        work.change(replace(work.story, said=work.story.said | once, journal=(*work.story.journal, *pages)))
+    told = tuple(line for raid in raids for line in _say(work, _raid_line(_as_told(work, raid)))) if began else ()
+    return Talked((*chatter, *nags, *told), notes)
+
+
+def _fresh(work: Working, slot: Slot, stretches: Set[StretchId]) -> Iterator[Line]:
+    """Each line of a slot that holds, has words or sets something, and hasn't been said, from `stretches` alone. Once any version of a line has
+    been said, none plays. One with a number that nobody knows yet waits for it, and no other version takes its place (ruling 428)."""
+    heard: Set[LineKey] = work.story.said | {page.line for page in work.story.journal}
+    facts = _Pass(work)
+    for mine in work.catalogue.line_versions[slot]:
+        if mine[0].stretch not in stretches or any(line.id in heard for line in mine):
+            continue
+        line = next((line for line in mine if speaks(line, facts)), None)
+        if line is not None and (line.text or line.sets) and UNKNOWN not in fill(work, line):
+            yield line
+
+
+def _this_act(work: Working) -> frozenset[StretchId]:
+    """The opened stretches of the latest act to have opened: an act's chatter stops when the next act opens."""
+    opened = [s for s in work.catalogue.stretches if s.id in work.story.opened]
+    now = max((s.act for s in opened), default=0)
+    return frozenset(s.id for s in opened if s.act == now)
+
+
+def _in_story_order(work: Working, lines: list[Line]) -> list[Line]:
+    order = {s.id: s.order for s in work.catalogue.stretches}
+    return sorted(lines, key=lambda line: (order[line.stretch], line.seq))
+
+
+def _say(work: Working, lines: list[Line]) -> tuple[Said, ...]:
+    """Every one is filled before any of them sets anything. What is said is kept as filled here, a page for good (EN80). One with no
+    words shows nothing, but counts as said and does what it sets (ruling 427): iii-5 can't be reached without."""
+    spoken = tuple(said(work, line) for line in lines if line.text)
+    if silent := frozenset(line.id for line in lines if not line.text):
+        work.change(replace(work.story, said=work.story.said | silent))
+    for line in lines:
+        work.put(line.sets)
+    return spoken
+
+
+def _raid_line(work: Working) -> list[Line]:
+    """The latest stretch's that holds (EN68). It plays again for another raid."""
+    return [line for line in versions(work.catalogue, Slot.RAID, work.facts) if line.text][:1]
+
+
+def _as_told(work: Working, raid: Raid) -> Working:
+    """The save as one raid's line reads it: what that raid took, and from where. Item S1 sets it; until then it is the save as
+    it is, where nothing says what a raid took and so no raid line holds."""
+    return work

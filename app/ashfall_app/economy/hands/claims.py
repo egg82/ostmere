@@ -1,13 +1,13 @@
 """What goes before the shares of a day (EN110, EN139, answer 324): the standing claims, oldest first, and then the hours owed. A
 standing claim is held evenly all day. Hours owed take all that is left of the day of those who owe them until they are worked off, so what
 doesn't fit runs on into the next day by itself."""
-from collections.abc import Mapping, Set
+from collections.abc import Container, Mapping, Set
 from dataclasses import replace
 from fractions import Fraction
 
 from ...design.conditions import Fact
 from ...design.effects import CardTarget, CrewTarget, Do, Effect, On, PersonTarget, StateTarget, Target
-from ...design.ids import PLAYER, CrewId, PersonId
+from ...design.ids import PLAYER, CrewId, EffectId, PersonId
 from ...engine.core.ids import CardId
 from ...engine.core.segments import Segment
 from ...engine.core.units import RATE_SCALE
@@ -123,3 +123,13 @@ def pace(hands: Fraction) -> Fraction:
 
 def left_of(claim: Claim) -> int:
     return claim.whole - claim.work.start_value
+
+
+def worked(claim: Claim, hands: int, awaiting: Container[EffectId], to: int) -> Claim | None:
+    """The claim at `to`, with this much more worked off it. None once it is worked off and nothing waits on it."""
+    if claim.done_at is not None:
+        return claim
+    after = replace(claim, work=replace(claim.work, start_value=claim.work.start_value + min(left_of(claim), hands)))
+    if left_of(after):
+        return after
+    return replace(after, done_at=to) if claim.source in awaiting else None

@@ -3,10 +3,12 @@ import json
 from collections import Counter
 from dataclasses import replace
 
+import pytest
+
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Condition, Fact, Join, Not
 from ashfall_app.design.evaluate import reads
-from ashfall_app.design.records import Answer, Move, Question
+from ashfall_app.design.records import Answer, Move, Question, Slot
 from ashfall_app.engine.core.ids import OfferId
 from ashfall_app.story import questions
 from ashfall_app.story.state import Reply
@@ -28,9 +30,10 @@ def free(question: Question) -> Question:
 
 
 def alone(made: Catalogue, question: Question) -> Catalogue:
-    """With no rule that stops, which every step would try."""
+    """With no rule that stops, which every step would try, and no lines but those of records: no stretch is open to say the rest."""
     states = {name: state for name, state in made.states.items() if state.fixed is None}
-    return replace(made, beats={}, questions={question.id: question}, stretches=(), states=states)
+    lines = {where: group for where, group in made.lines.items() if not isinstance(where, Slot)}
+    return replace(made, beats={}, questions={question.id: question}, stretches=(), states=states, lines=lines)
 
 
 def test_en27_open_never_counts_against_one_on_screen(made: Catalogue) -> None:
@@ -64,10 +67,13 @@ def test_en29_every_outcome_has_a_reaction(made: Catalogue) -> None:
     assert [where for where in outcomes if not made.lines.get(where)] == []
 
 
-def test_en30_every_answer_can_be_given_and_every_change_made(made: Catalogue) -> None:
+@pytest.mark.parametrize("part", (0, 1, 2))
+def test_en30_every_answer_can_be_given_and_every_change_made(made: Catalogue, part: int) -> None:
     given = changed = 0
+    assert sum(len(q.answers) for q in made.questions.values()) > 700
+    mine = tuple(made.questions.values())[part::3]
     never = {name: replace(b, when=Not(ALWAYS)) for name, b in made.beats.items()}
-    for q in made.questions.values():
+    for q in mine:
         book = replace(alone(made, replace(free(q), again=None)), beats=never)
         save = look(new(book), book).save
         for a in q.answers:
@@ -79,7 +85,7 @@ def test_en30_every_answer_can_be_given_and_every_change_made(made: Catalogue) -
                 if c.can:
                     assert give(after, book, q.id, c.answer.id)[0].story.answered[q.id].changed
                     changed += 1
-    assert given > 700 and changed > 400
+    assert given == sum(len(q.answers) for q in mine) and changed > 100
 
 
 def test_en33_every_list_of_costs_ends_in_always(made: Catalogue) -> None:

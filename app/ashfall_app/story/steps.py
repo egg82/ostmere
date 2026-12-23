@@ -12,7 +12,7 @@ from ..design.saying.sums import Numbers, no_numbers
 from ..design.scenes.landing import last_stage
 from ..design.scenes.moves import Held
 from ..engine.core.ids import AnswerId, OfferId, StoreId
-from . import questions, results, returns, scenes, talk
+from . import questions, results, returns, scenes, seasons, talk
 from .marks import Went, done
 from .reading import Rest, Working
 from .scenes import Ask
@@ -27,7 +27,7 @@ class Told:
     story: Story
     scenes: tuple[Scene, ...]
     lines: tuple[Said, ...]
-    """Replies, talk, notes and journal pages, in the order they play."""
+    """Replies and talk, in the order they play. Journal pages are in the story's own journal."""
     asks: tuple[Ask, ...]
     changed: frozenset[Name]
     more: bool = False
@@ -37,6 +37,8 @@ class Told:
     """From `arrive` alone: what the next call in this visit takes."""
     home: tuple[Said, ...] = ()
     """The coming-home scene, before anything else (EN24)."""
+    notes: tuple[Said, ...] = ()
+    """Screen notes that came true, for the page to keep until dismissed."""
 
 
 @dataclass(frozen=True)
@@ -71,7 +73,7 @@ def begin(catalogue: Catalogue) -> Story:
     """`start` is before any day looked in, so the first day counts towards `visited:start`, as the sheets' reader has it."""
     start = Since(0, 0)
     story = Story(states={}, fixed={}, seen={}, unshown=(), owed=(), asked={}, answered={}, since={"start": start}, said=frozenset(),
-                  journal=(), season=SeasonClock(start, None, Season.HELD, 0), last_return=None)
+                  journal=(), season=SeasonClock(start, None, Season.HELD, 0, 0), last_return=None)
     work = Working(story, catalogue, _Nothing(), start)
     work.settle()
     return work.story
@@ -96,10 +98,10 @@ def card_done(story: Story, catalogue: Catalogue, facts: Facts, finish: Finish, 
     return replace(_told(work), asks=pays)
 
 
-def turn(story: Story, catalogue: Catalogue, facts: Facts, now: Since) -> Told:
-    """A dawn's share of the story: the season's count, and the turns after the ending. Neither yet: item E10 brings both, and will
-    want Dawned.visited. What a new day settles is settled."""
-    work = Working(story, catalogue, facts, now)
+def turn(story: Story, catalogue: Catalogue, facts: Facts, now: Since, visited: bool) -> Told:
+    """A dawn's share of the story: the day that has ended counts for the season if somebody `visited` on it, and what a new day settles
+    is settled. The turns after the ending are the calendar's."""
+    work = Working(seasons.looked_in(story, now) if visited else story, catalogue, facts, now)
     work.settle()
     return _told(work)
 
@@ -114,14 +116,14 @@ def arrive(story: Story, catalogue: Catalogue, facts: Facts, arrival: Arrival,
         return _opening(work, arrival)
     for n, name in enumerate(progress.picks):
         beat = catalogue.beats[name]
-        if name not in work.story.dropped and work.facts.holds(beat.when) and not scenes.kept_away(beat, work):
+        if name not in work.story.dropped and seasons.can_play(beat, work) and not scenes.kept_away(beat, work):
             return _scene(work, beat, store, Progress(progress.picks[n + 1:], (*progress.played, name), progress.said))
     opened = scenes.at_once(work, arrival.after_night, progress.played)
     if opened is not None:
         return _scene(work, opened, store, Progress((), (*progress.played, opened.id), progress.said))
-    said = talk.talk(work, arrival.raids) if arrival.began else ()
+    said = talk.talk(work, arrival.raids, arrival.began)
     questions.asked(work)
-    return replace(_told(work), lines=said)
+    return replace(_told(work), lines=said.lines, notes=said.notes)
 
 
 def _opening(work: Working, arrival: Arrival) -> Told:
@@ -150,7 +152,7 @@ def piled(told: Told, into: Mapping[StoreId, int]) -> Told:
 
 
 def _told(work: Working) -> Told:
-    return Told(work.story, (), (), (), work.changed)
+    return Told(seasons.clocked(work), (), (), (), work.changed)
 
 
 def answer(story: Story, catalogue: Catalogue, facts: Facts, question: OfferId, choice: AnswerId, now: Since,

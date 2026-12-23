@@ -14,7 +14,7 @@ from .plan import Plan
 @lru_cache(maxsize=8)
 def _moving(plan: "_Kept") -> Mapping[str, Cases[Value]]:
     """The rules that read a measured state or who is out on a card, themselves or through another rule."""
-    rules = {s.id: s.rule for s in plan.plan.catalogue.states.values() if s.rule is not None}
+    rules = plan.plan.catalogue.rules
     of = {name: {n for fact, n in (r for case in rule for r in reads(case.when)) if fact is Fact.STATE} for name, rule in rules.items()}
     moved: set[str] = {str(s) for s in plan.plan.measured}
     moved |= {name for name, rule in rules.items() if any(fact in (Fact.SENT, Fact.PARTY) for case in rule for fact, _ in reads(case.when))}
@@ -60,6 +60,8 @@ class LiveFacts(KeptFacts):
         rules = {name: rule for name, rule in _moving(_Kept(plan)).items()
                  if (fixed := states[StateId(name)].fixed) is None or not facts.holds(fixed)}
         self.counts: dict[StateId, Value] = {}
+        self.stands = object()
+        """Another one after every change. While it is the same, so is every answer."""
         self.under = _Under(facts, self.counts)
         super().__init__(rules, {b.id: b.when for b in plan.catalogue.beats.values()}, self.under)
 
@@ -70,10 +72,19 @@ class LiveFacts(KeptFacts):
         self.changed(*told)
         return tuple(told)
 
+    def changed(self, *names: Name) -> None:
+        if names:
+            self.stands = object()
+        super().changed(*names)
+
     def count(self, counts: Mapping[StateId, Value]) -> frozenset[Name]:
-        """Take these values. The names that came out different."""
-        moved = {s: v for s, v in counts.items() if s not in self.counts or self.counts[s] != v}
-        self.counts.update(moved)
-        names = frozenset((Fact.STATE, str(s)) for s in moved)
+        """Take these values. The names that read different now, from before the first count too."""
+        names = frozenset((Fact.STATE, str(s)) for s, v in counts.items() if _differ(self.under.value((Fact.STATE, str(s))), v))
+        self.counts.update(counts)
         self.changed(*names)
         return names
+
+
+def _differ(was: object, now: object) -> bool:
+    """A condition tells 0 from False."""
+    return was != now or type(was) is not type(now)

@@ -29,6 +29,12 @@ class Fact(Enum):
     DROPPED = "dropped"
     """That a scene was waiting as a stretch that `drops_waiting` opened, by the scene's id. The save keeps it. No sheet writes
     it: `waits:` reads it."""
+    UNPAID = "unpaid"
+    """That the line of the season's bill with that id stands unpaid. No sheet writes it: the catalogue joins it to the rule of
+    what the line `holds`."""
+
+    __hash__ = object.__hash__
+    """Enum's own is a call in Python for each name that is looked up."""
 
 
 class Op(Enum):

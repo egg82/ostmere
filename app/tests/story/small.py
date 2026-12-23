@@ -85,7 +85,8 @@ def catalogue(beats: tuple[Beat, ...] = (), lines: tuple[Line, ...] = (), cards:
     where: dict[Slot | str, tuple[Line, ...]] = {}
     for x in (*lines, *own):
         where[x.where] = (*where.get(x.where, ()), x)
-    where = {at: tuple(sorted(xs, key=lambda x: (x.seq, x.stretch == ONE_ID))) if at is Slot.RETURN else xs for at, xs in where.items()}
+    where = {at: tuple(sorted(xs, key=lambda x: (x.seq if at is Slot.RETURN else 0, x.stretch == ONE_ID, x.seq))) if isinstance(at, Slot) else xs
+             for at, xs in where.items()}
     stretches = (Stretch(ONE_ID, 0, 1, ALWAYS, seen("never")), Stretch(TWO_ID, 1, 1, second_opens, seen("never")))
     return Catalogue("", stretches, {s.id: s for s in states}, {b.id: b for b in beats}, {q.id: q for q in questions}, {c.id: c for c in (card("hunt", None), *cards)}, (), {}, {}, (),
                      where, frozenset(), frozenset(), {}, (), frozenset())

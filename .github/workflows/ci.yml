@@ -277,7 +277,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: test -s build/game.js && test -s build/game.css
+      - run: test -s build/game.js && test -s build/game.css && test -s build/new.js && test -s build/new.css
 
   # The app image, built beside the tests. On main it is pushed by digest alone, a tag Flux never sees; `release` names
   # it once everything is green.

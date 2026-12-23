@@ -62,7 +62,7 @@
 {"id": "carry_loads", "kind": "item", "text": "load to carry", "plural": "loads to carry", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_road_1_loads", "comes_by": "claim"}
 {"id": "clerks_at_home", "kind": "item", "text": "clerk at home", "plural": "clerks at home", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
 {"id": "names", "kind": "item", "text": "name", "plural": "names", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-3/card_clerk_name", "comes_by": "claim"}
-{"id": "lamp_nights", "kind": "item", "text": "lamp-night of oil", "plural": "lamp-nights of oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_cold_carry.third", "comes_by": "claim"}
+{"id": "lamp_nights", "kind": "item", "text": "lamp-night of oil", "plural": "lamp-nights of oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_cold_carry.third", "comes_by": "job"}
 {"id": "nights_of_wood", "kind": "item", "text": "night's wood", "plural": "nights' wood", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
 {"id": "cart_days", "kind": "item", "text": "cart-day", "plural": "cart-days", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-2/text_footings", "comes_by": "claim"}
 {"id": "walk_days", "kind": "item", "text": "day's walk", "plural": "days' walk", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}

@@ -8,6 +8,7 @@ from ...engine.core.ids import CardId, LineKey
 from ...game.actions import Action, Refusal
 from ...game.page import Look
 from ...game.save import Save
+from ...game.screen import Forecast
 
 RETRY_AFTER_S = 3
 
@@ -51,6 +52,14 @@ class Refused:
 
 
 @dataclass(frozen=True)
+class Tried:
+    """A copy with the actions in it, and what comes of it. None of it was stored."""
+
+    save: Save
+    forecast: Forecast
+
+
+@dataclass(frozen=True)
 class Seen:
     """What the page says the player has seen. The service says how each card stood."""
 
@@ -71,7 +80,19 @@ class Towns(Protocol):
 
     def act(self, account_id: int, action: Action, after: int) -> Now | Behind | Refused: ...
 
+    def stored(self, account_id: int) -> Save:
+        """As the last request left it. Time isn't moved, and nothing is written."""
+        ...
+
     def look(self, account_id: int, seen: Seen) -> None: ...
+
+    def read(self, account_id: int, after: int) -> Now | Behind | Refused:
+        """The save as it would be now, for a question about it. It stores nothing, not even what a `Behind` reached: `open` does that."""
+        ...
+
+    def attempt(self, account_id: int, trying: tuple[Action, ...], after: int) -> Tried | Behind | Refused:
+        """As `read`, with the actions done on a copy and looked ahead from."""
+        ...
 
 
 class NullTowns:
@@ -87,5 +108,14 @@ class NullTowns:
     def act(self, account_id: int, action: Action, after: int) -> Now | Behind | Refused:
         raise TownUnavailable("the new game isn't here")
 
+    def stored(self, account_id: int) -> Save:
+        raise TownUnavailable("the new game isn't here")
+
     def look(self, account_id: int, seen: Seen) -> None:
+        raise TownUnavailable("the new game isn't here")
+
+    def read(self, account_id: int, after: int) -> Now | Behind | Refused:
+        raise TownUnavailable("the new game isn't here")
+
+    def attempt(self, account_id: int, trying: tuple[Action, ...], after: int) -> Tried | Behind | Refused:
         raise TownUnavailable("the new game isn't here")

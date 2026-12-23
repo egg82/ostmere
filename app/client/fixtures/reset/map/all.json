@@ -2405,7 +2405,7 @@
    },
    {
     "word": "day_of_crew",
-    "text": "The day for {crew}"
+    "text": "{crew}: a day's work"
    },
    {
     "word": "claims",
@@ -2506,6 +2506,10 @@
    {
     "word": "delete_mix_sure",
     "text": "Delete {mix}? You can't get it back."
+   },
+   {
+    "word": "new_mix",
+    "text": "New mix"
    },
    {
     "word": "delete_mix_ruled",

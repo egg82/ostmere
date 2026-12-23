@@ -140,7 +140,7 @@ class Party(Wire):
     cannot_go: list[Kept]
     """Which of them can't go."""
     trip: Seconds
-    """From leaving to back."""
+    """From leaving to back. 0: it is worked by the hour, and nobody can say."""
     cold: list[Id]
     """The walkers that the night is too much for."""
     coats: list[Id]

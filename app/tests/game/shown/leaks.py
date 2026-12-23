@@ -70,12 +70,13 @@ def may(save: Save, catalogue: Catalogue) -> May:
 
 
 def _told(save: Save, held: bool) -> list[Said]:
-    """Every line that this visit says, and the notes. After an unread scene nothing of the visit's talk."""
+    """Every line that this visit says, and the Book: the journal and the notes. After an unread scene nothing of the visit's talk."""
     last, scene = save.page.last, next((s for s in save.story.unshown if s.lines), None)
     unread = {s.beat for s in save.story.unshown}
     ended = [s for e in last.ended if e.result.after not in unread for s in e.result.lines]
-    notes = [n.said for n in save.page.notes if not n.dismissed and not (held and n.said.dawn >= save.calendar.days)]
-    return [*(scene.lines if scene else ()), *last.coming_home, *ended, *(() if held else last.talk), *notes]
+    first = min((s.dawn for x in save.story.unshown for s in x.lines), default=save.calendar.days + 1)
+    book = [s for s in (*save.story.journal, *(n.said for n in save.page.notes)) if s.dawn < first]
+    return [*(scene.lines if scene else ()), *last.coming_home, *ended, *(() if held else last.talk), *book]
 
 
 def _card_on(save: Save, catalogue: Catalogue, facts: Facts, card: CardId) -> bool:
@@ -87,6 +88,7 @@ def _card_on(save: Save, catalogue: Catalogue, facts: Facts, card: CardId) -> bo
 def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], questions: Set[str], told: list[Said], held: bool) -> Iterator[str]:
     """Each line as it is written, its blanks in it."""
     yield from (s.text for s in told)
+    yield from (f"Day {s.dawn + 1}" for s in told)   # the title of its page in the Book
     yield from (m.name for m in save.economy.mixes)
     for s in catalogue.screens:
         if s.kind == "ui-words":
@@ -110,10 +112,11 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
 
 
 def _by_scenes(save: Save, catalogue: Catalogue) -> set[str]:
-    """What the unread scenes changed: a goal that is first now and reads any of it may be new."""
+    """What the unread scenes changed, and the questions that wait behind them: a goal that is first now and reads any of it may be new."""
     scenes = {s.beat for s in save.story.unshown}
     lines = [x.sets for b in scenes for x in catalogue.lines.get(str(b), ())]
-    return {str(b) for b in scenes} | {str(k) for sets in (*(catalogue.beats[b].sets for b in scenes), *lines) for k in sets}
+    asked = {str(q) for q, on in save.story.asked.items() if on.seen is None}
+    return {str(b) for b in scenes} | asked | {str(k) for sets in (*(catalogue.beats[b].sets for b in scenes), *lines) for k in sets}
 
 
 def _reads(catalogue: Catalogue, when: Condition) -> set[str]:

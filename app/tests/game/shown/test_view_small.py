@@ -7,14 +7,14 @@ import pytest
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Case
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact
 from ashfall_app.design.effects import Do, Effect, Flow, On, Per
 from ashfall_app.design.ids import PLAYER, BeatId, EffectId, OutcomeId, PersonId, PlaceId, StateId
 from ashfall_app.design.records import Answer, HomePart, Question, Screen, Slot
 from ashfall_app.economy.state import CardState, Trip
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from ashfall_app.engine.core.segments import Segment
-from ashfall_app.engine.core.units import units
+from ashfall_app.engine.core.units import RATE_SCALE, units
 from ashfall_app.game.actions import Why
 from ashfall_app.game.api import look, view
 from ashfall_app.game.page import Ended, LastVisit, Look, Note
@@ -22,6 +22,8 @@ from ashfall_app.game.save import Save
 from ashfall_app.game.show.seen import card_looks
 from ashfall_app.game.work import CardChange, Named
 from ashfall_app.story.state import Asked, Finish, Result, Said, Scene, Since
+from tests.economy.small import line, rate
+from tests.game.shown.leaks import leaks
 from tests.story import small
 
 WOOD, OIL, SHED, ASH = StoreId("wood"), StoreId("oil"), CardId("shed"), OfferId("o_ash")
@@ -63,7 +65,8 @@ def begun(made: Catalogue, unread: bool = False) -> Save:
     wood = {WOOD: Segment(0, 100, 0)}
     story = save.story
     if unread:
-        scene = Scene(BeatId("B1"), (Said(LineKey("scene_line"), "Hello.", 0),), {WOOD: 40}, piled={WOOD: 10})
+        scene = Scene(BeatId("B1"), (Said(LineKey("scene_line"), "Hello.", 0),), {WOOD: 40}, piled={WOOD: 10},
+                      unset=frozenset({StateId("met")}))
         story = replace(story, unshown=(scene,), states={**story.states, StateId("met"): True}, seen={BeatId("B1"): Since(0, 1)},
                         asked={ASH: Asked(Since(0, 1))})
     return replace(save, economy=replace(save.economy, stores=wood), story=story)
@@ -98,6 +101,17 @@ def test_an_unread_scene_holds_back_what_it_changed():
     assert read.names[Named.PERSON, "ann"] == "Ann the smith"
 
 
+def test_a_goal_waits_for_the_question_that_its_words_give_away():
+    made = book()
+    goals = (small.line("goal_asked", Slot.GOAL, when=Atom(Fact.OPEN, ASH)), small.line("goal_old", Slot.GOAL))
+    made = replace(made, lines={**made.lines, Slot.GOAL: goals})
+    held = begun(made, unread=True)
+    read, looked = (replace(held, story=replace(held.story, **more)) for more in (dict(unshown=()), dict(asked={ASH: Asked(Since(0, 1), seen=Since(0, 1))})))
+    assert [view(s, made).goal for s in (held, read, looked)] == ["goal_old", "goal_asked", "goal_asked"]
+    assert not leaks(view(held, made), held, made)
+    assert leaks(replace(view(held, made), goal="goal_asked"), held, made) == ["text at view.goal"]
+
+
 def test_a_store_that_nobody_has_counted_has_no_amount():
     made = book()
     save = begun(made)
@@ -105,6 +119,38 @@ def test_a_store_that_nobody_has_counted_has_no_amount():
     assert [(s.store, s.now) for s in empty.stores] == [(WOOD, None)], "the shed's card names it, and nothing names the oil"
     assert [(s.store, s.new) for s in view(replace(save, page=replace(save.page, looked=Look(stores=frozenset({WOOD})))), made).stores] == [
         (WOOD, False)]
+
+
+def test_what_the_named_sources_of_a_store_dont_account_for_is_one_row_with_no_name():
+    made, saw = book(), line("saw", {"wood": 2})
+    made = replace(made, cards={**made.cards, saw.id: saw}, lines={**made.lines, "card:saw": (small.line("name_saw", "card:saw"),)})
+    town = replace(made, effects={e.id: e for e in (rate("well", On.STORE, "wood", "1/7"), rate("drip", On.STORE, "wood", "1/7"))})
+    for catalogue, hourly, rows in ((made, Fraction(4), ["saw"]), (town, 4 + Fraction(2, 7), ["saw", None])):
+        got = view(begun(catalogue), catalogue)
+        [store] = [s for s in got.stores if s.store == WOOD]
+        assert store.now is not None and store.now.rate == int(hourly * RATE_SCALE)
+        assert [source for source, _ in store.sources] == rows
+        assert store.sources[0][1] == 4 * RATE_SCALE and sum(by for _, by in store.sources) == store.now.rate
+        assert [(r.source, r.name) for s in wire_view(got).stores if s.store == "wood" for r in s.sources] == [
+            (source, None if source is None else "name_saw") for source in rows]
+
+
+def test_what_rounding_alone_would_leave_of_a_stores_rate_is_no_row_of_its_own():
+    made, saws = book(), (line("saw", {"wood": "1/7"}), line("axe", {"wood": "1/7"}))
+    made = replace(made, cards={**made.cards, **{c.id: c for c in saws}},
+                   lines={**made.lines, **{f"card:{c.id}": (small.line(f"name_{c.id}", f"card:{c.id}"),) for c in saws}})
+    [store] = [s for s in view(begun(made), made).stores if s.store == WOOD]
+    assert store.now is not None and store.now.rate == RATE_SCALE * 2 // 7, "one unit more than the two rounded down come to"
+    assert sorted(by for _, by in store.sources) == [RATE_SCALE // 7, RATE_SCALE // 7 + 1]
+    assert {source for source, _ in store.sources} == {"saw", "axe"}
+
+
+def test_a_card_that_takes_a_store_and_makes_it_has_one_row_there():
+    made, saw = book(), line("saw", {"wood": 3}, {"wood": "1/2"})
+    made = replace(made, cards={**made.cards, saw.id: saw}, lines={**made.lines, "card:saw": (small.line("name_saw", "card:saw"),)})
+    got = view(begun(made), made)
+    [store] = [s for s in got.stores if s.store == WOOD]
+    assert store.now is not None and store.now.rate != 0 and store.sources == (("saw", store.now.rate),)
 
 
 def test_an_answer_is_offered_greyed_with_its_line_or_not_there():
@@ -171,6 +217,11 @@ def test_the_party_board_opens_with_the_last_sent_who_can_still_go():
     assert fresh.usual == ("bob",) and fresh.changes == (CardChange.FIRST_SHOWN,)
 
 
+def test_the_player_has_a_day_before_there_is_any_mix():
+    got = view(begun(book()), book())
+    assert [(d.who, d.active, d.running) for d in got.days] == [(PLAYER, None, None)] and got.mixes == ()
+
+
 def test_the_last_visits_words_are_there_with_their_part_and_speaker():
     made = book()
     save = begun(made)
@@ -189,7 +240,7 @@ def test_every_id_in_the_view_is_named_and_no_other():
     got = view(begun(made), made)
     assert got.names[Named.CARD, "shed"] == "name_shed" and got.names[Named.STORE, "wood"] == "the wood"
     assert {i for k, i in got.names if k is Named.CARD} == {c.card for c in got.cards} >= {"shed", "walk"} and (Named.STORE, "oil") not in got.names
-    assert (Named.PERSON, PLAYER) not in got.names, "nothing in this view names the player"
+    assert {i for k, i in got.names if k is Named.PERSON} == {PLAYER} | {p for c in got.cards for p in (*c.out, *c.usual)}, "whose day it is"
 
 
 def test_a_missing_word_is_none_and_the_wire_takes_it():
@@ -202,3 +253,28 @@ def test_a_missing_word_is_none_and_the_wire_takes_it():
     assert (wire.goal, wire.season.name, wire.picture, wire.scene and wire.scene.picture) == (None, None, None, None)
     cards = wire_view(view(begun(made), made)).cards
     assert cards and all(c.at_place is None for c in cards), "no page of their place has opened"
+
+
+def test_the_book_has_a_page_a_day_with_its_notes_last_and_says_which_are_new():
+    """SC51, SC53, EN80, ruling 420. What an unread scene may have brought waits until it is read, also when the scene is from the day before."""
+    made = book()
+    made = replace(made, screens=(*made.screens, word("person", "journal"), word("heading", "waiting"), word("light", "day")))
+    early, late, note, last = (Said(LineKey(name), f"{name}, 3 cords.", dawn) for name, dawn in (("early", 0), ("late", 0), ("note", 0), ("last", 2)))
+    save = begun(made, unread=True)
+    scene = replace(save.story.unshown[0], lines=(Said(LineKey("scene_line"), "Hello.", 2),))
+    save = replace(save, calendar=replace(save.calendar, days=3), story=replace(save.story, unshown=(scene,), journal=(early, late, last)),
+                   page=replace(save.page, notes=(Note(note, dismissed=True),)))
+
+    def pages(s: Save) -> list[tuple[str, list[str], bool]]:
+        journal, waiting = view(s, made).book
+        assert (journal.title, waiting.title, waiting.pages) == ("the journal", "the waiting", ())
+        return [(p.page, [line.line for line in p.lines], p.new) for p in journal.pages]
+
+    first = ("day_0_3", ["early", "late", "note"], True)
+    assert pages(save) == [first]
+    assert view(save, made).book[0].pages[0].title == "The day 1"
+    save = look(save, Look(read=frozenset({LineKey("day_0_3")})), frozenset())
+    after = pages(replace(save, story=replace(save.story, unshown=())))
+    assert after == [(*first[:2], False), ("day_2_1", ["last"], True)]
+    more = replace(save, story=replace(save.story, unshown=(), journal=(early, late, replace(early, line=LineKey("third")), last)))
+    assert [new for _, _, new in pages(more)] == [True, True]

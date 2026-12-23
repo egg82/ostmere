@@ -12,7 +12,7 @@ from sheet_walk import one_visit
 from sheet_words import holds
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import Name, Value
+from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.ids import BeatId, StateId
 from ashfall_app.design.records import OnStage
 from ashfall_app.engine.core.ids import CardId, LineKey, OfferId
@@ -20,7 +20,7 @@ from ashfall_app.game.calendar import DAY, Asks, Calendar
 from ashfall_app.game.save import Save
 from ashfall_app.game.visits import visit
 from ashfall_app.story.state import Asked, Finish, Since
-from tests.story.reader_rules import RULES, Ruled
+from tests.story.reader_rules import RULES, Ruled, last_look
 from tests.story.small import World, names, new
 
 LONG_AGO = 60
@@ -64,6 +64,8 @@ class Economy(World):
         self.run = run
 
     def value(self, name: Name) -> Value | frozenset[str]:
+        if name[0] is Fact.UNPAID:
+            return False   # the reader's players pay every bill
         got = self.run.value(name[0].value, name[1])
         return frozenset(got) if isinstance(got, list) else got
 
@@ -185,7 +187,7 @@ def _save(book: Catalogue, table: Watched) -> Save:
         save.story, states=_plain(states), fixed=_plain({StateId(k): v for k, v in run.kept.items()}),
         seen={BeatId(b): since[b] for b in run.seen}, since=since, owed=(*_untold(book, run, table.finished), *table.finished),
         asked={OfferId(o): Asked(since[o]) for o in run.asked}, said=frozenset(LineKey(x) for x in run.said),
-        opened=frozenset(s.id for s in book.stretches))
+        opened=frozenset(s.id for s in book.stretches), season=replace(save.story.season, looked_in=last_look(run)))
     return replace(save, calendar=calendar, story=story)
 
 

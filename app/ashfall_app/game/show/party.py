@@ -1,0 +1,79 @@
+"""One party on one card before anybody is sent (SC27): what the economy would do with it if it were sent now. Of those who aren't in
+town only one that the card needs is named: the player may not have met the others."""
+from collections.abc import Mapping
+from dataclasses import replace
+
+from ...design.cards import ByParty, Card
+from ...design.catalogue import Catalogue
+from ...design.ids import PersonId
+from ...economy.cardlife import parties
+from ...economy.cardlife.odds import odds_now
+from ...economy.cards import asks, set_now, state_of
+from ...economy.state import Trip
+from ...economy.stores import Town
+from ...engine.core.ids import CardId, StoreId
+from ..actions import Refusal, Why
+from ..known import Seam
+from ..save import Save
+from ..screen import Odds, Party
+from ..work import Named
+from .desk import Desk, desk
+from .kept import kept_words
+from .picked import WHY, Picked, could_go, keeps, picked, unmet
+from .said import called
+
+MEALS = StoreId("meals")
+
+
+def party(save: Save, catalogue: Catalogue, card_id: CardId, people: tuple[PersonId, ...]) -> Party | Refusal:
+    d, card = desk(save, catalogue, Seam()), catalogue.cards.get(card_id)
+    if card is None or card not in d.cards or not isinstance(card.doer, ByParty):
+        return Refusal(Why.GONE)
+    got = picked(d.at.town, card, people)
+    if isinstance(got, Refusal):
+        return got
+    now, takes = got.now, got.takes
+    on_top = {s: more for s, n in takes.items() if (more := n - asks(got.town, card, None).get(s, 0)) > 0}
+    cant = {c.person: Refusal(WHY[c.why], people=((c.person, keeps(c)),)) for c in now.cant}
+    away = {c.person for c in now.missing if c.why is parties.Why.GONE and unmet(d.at.town, c.person)}
+    others = tuple((p, why or _with(d.at.town, card, now, p)) for p in could_go(card.doer) if p not in now.people and ((why := cant.get(p)) is None or why.why is not Why.GONE))
+    return Party(
+        people=tuple(p for p in now.people if p not in away), odds=_odds(d.at.town, card, now.people), others=others, refusal=got.refusal, out=_out(got.town, card, got.trip), cold=(), coats=(),
+        food=on_top.get(MEALS, 0), fuel=tuple((s, n) for s, n in on_top.items() if s != MEALS), names=_names(d, got, others, away))
+
+
+def _odds(town: Town, card: Card, people: tuple[PersonId, ...]) -> Odds | None:
+    """The figures the roll goes by. None for a card with no outcomes, and while nobody is picked."""
+    if not card.outcomes or not people:
+        return None
+    odds = odds_now(town, card, people, set_now(card, town.facts))
+    return Odds(odds.known, odds.chances if odds.known else ())
+
+
+def _with(town: Town, card: Card, now: parties.Party, person: PersonId) -> Odds | None:
+    """With them along, or in the one's place on a card that takes one. None where there is no room."""
+    if now.places > 1 and len(now.people) >= now.places:
+        return None
+    return _odds(town, card, (person,) if now.places == 1 else (*now.people, person))
+
+
+def _out(town: Town, card: Card, trip: Trip) -> int | None:
+    """Every stage that is left, as the economy will time each. None: it is worked by the hour."""
+    state, seconds = state_of(town.economy, card.id), 0
+    for stage in range(state.stage, max(card.stages or 1, state.stage + 1)):
+        there = replace(town, economy=replace(town.economy, cards={**town.economy.cards, card.id: replace(state, stage=stage)}))
+        one = parties.lasts_now(there, card, trip)
+        if one is None:
+            return None
+        seconds += one
+    return seconds
+
+
+def _names(d: Desk, got: Picked, others: tuple[tuple[PersonId, Refusal | Odds | None], ...], unknown: set[PersonId]) -> Mapping[tuple[Named, str], str]:
+    """`unknown` are those picked whom the player hasn't met. They are counted and not named."""
+    people = (*(p for p in got.now.people if p not in unknown), *(p for p, _ in others))
+    out = {(Named.PERSON, str(p)): called(d, p, d.facts) for p in people}
+    out |= {(Named.STORE, str(s)): d.words.own.get(f"item:{s}", "") for s in got.takes}
+    short_of = len(unknown) or got.now.least - len(got.now.people)
+    out |= kept_words(d, (*(why for _, why in others if isinstance(why, Refusal)), *((got.refusal,) if got.refusal else ())), short_of)
+    return {key: word for key, word in out.items() if word}

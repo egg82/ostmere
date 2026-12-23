@@ -35,7 +35,7 @@
 {"stretch": "i-2", "from": "pelts for a won hunt", "source": "pays:hunt_wolf.pelts"}
 {"stretch": "i-2", "from": "rate r_edward_cord, or r_edward_cord_spike", "source": [{"when": "spear_iron=spike", "source": "rate:i-2/r_edward_cord_spike"}, {"when": "always", "source": "rate:i-2/r_edward_cord"}]}
 {"stretch": "i-2", "from": "rate r_edward_fire", "source": "rate:i-2/r_edward_fire"}
-{"stretch": "i-2", "from": "rate r_edward_hour, in words", "source": "rate:i-2/r_edward_hour", "as": "noun"}
+{"stretch": "i-2", "from": "rate r_edward_hour, in words", "source": "rate:i-2/r_edward_hour", "as": "noun:hour"}
 {"stretch": "i-2", "from": "rate r_mary_wall, in words", "source": "rate:i-2/r_mary_wall", "as": "fraction"}
 {"stretch": "i-2", "from": "rate r_rack_smoke", "source": "rate:i-2/r_rack_smoke"}
 {"stretch": "i-2", "from": "seed beds dug in this stage on o_mary=left, in words", "source": "game:bed_beds"}
@@ -51,7 +51,7 @@
 {"stretch": "i-3", "from": "cut_stakes's takes, damp_wood", "source": "uses:cut_stakes.damp_wood"}
 {"stretch": "i-3", "from": "days left on the sign; it stays at 1 while a scene it waits for hasn't played", "source": "game:sign_days"}
 {"stretch": "i-3", "from": "meals a load", "source": "pays:pick_bloom.meals"}
-{"stretch": "i-3", "from": "people at the gate", "source": "game:gate_people"}
+{"stretch": "i-3", "from": "people at the gate", "source": "5"}
 {"stretch": "i-3", "from": "pick_bloom's stages, in words", "source": "stages:pick_bloom"}
 {"stretch": "i-3", "from": "rate r_bait_meat", "source": "rate:i-3/r_bait_meat"}
 {"stretch": "i-3", "from": "rate r_caps_string", "source": "rate:i-3/r_caps_string"}
@@ -62,7 +62,7 @@
 {"stretch": "i-3", "from": "rate r_rack_smoke_on", "source": "rate:i-3/r_rack_smoke_on"}
 {"stretch": "i-3", "from": "rate r_roof_shovel", "source": "rate:i-3/r_roof_shovel"}
 {"stretch": "i-3", "from": "refill_rack's stages, in words", "source": "stages:refill_rack"}
-{"stretch": "i-3", "from": "roofs standing that aren't steep", "source": "game:steep_roofs_missing"}
+{"stretch": "i-3", "from": "roofs standing that aren't steep", "source": "stages:steep_roofs - stage:steep_roofs"}
 {"stretch": "i-3", "from": "smoke_meat's makes, smoked_strips", "source": "makes:smoke_meat.smoked_strips"}
 {"stretch": "i-3", "from": "stored meals and what the mix makes, against what everyone eats", "source": "game:meals_run_out"}
 {"stretch": "i-3", "from": "strips taken: 12, or all there are if that's fewer", "source": "takes:WA2.smoked_strips"}
@@ -136,7 +136,7 @@
 {"stretch": "ii-1", "from": "r_film_spoils", "source": "rate:ii-1/r_film_spoils", "as": "fraction"}
 {"stretch": "ii-1", "from": "r_film_wash", "source": "rate:ii-1/r_film_wash"}
 {"stretch": "ii-1", "from": "r_film_wash_smoke", "source": "rate:ii-1/r_film_wash_smoke"}
-{"stretch": "ii-1", "from": "r_lesson_edith_keeps", "source": "rate:ii-1/r_lesson_edith_keeps", "as": "noun"}
+{"stretch": "ii-1", "from": "r_lesson_edith_keeps", "source": "rate:ii-1/r_lesson_edith_keeps", "as": "noun:day"}
 {"stretch": "ii-1", "from": "r_mary_back", "source": "abs(rate:ii-1/r_mary_back)"}
 {"stretch": "ii-1", "from": "r_spellcraft_top", "source": "rate:ii-1/r_spellcraft_top"}
 {"stretch": "ii-1", "from": "r_warm_meals", "source": "4", "as": "ordinal"}
@@ -219,7 +219,7 @@
 {"stretch": "ii-4", "from": "B22 gives", "source": "gives:B22.meals"}
 {"stretch": "ii-4", "from": "days since the post's first stage", "source": "game:days_since_post_stage"}
 {"stretch": "ii-4", "from": "drag_fetch pays", "source": "pays:drag_fetch.meals"}
-{"stretch": "ii-4", "from": "fetch_charwood's makes, charwood", "source": "makes:fetch_charwood.charwood"}
+{"stretch": "ii-4", "from": "fetch_charwood's makes after the rates on it, charwood", "source": "now:fetch_charwood.charwood"}
 {"stretch": "ii-4", "from": "filter_bed's charcoal, both stages", "source": "input:filter_bed.charcoal*all"}
 {"stretch": "ii-4", "from": "filter_bed's sand, both stages", "source": "input:filter_bed.sand*all"}
 {"stretch": "ii-4", "from": "filter_bed's stones, both stages", "source": "input:filter_bed.stones*all"}
@@ -232,7 +232,7 @@
 {"stretch": "ii-4", "from": "input:hall_under.stones over all its stages", "source": "input:hall_under.stones*all"}
 {"stretch": "ii-4", "from": "input:shore_hall.long_poles", "source": "input:shore_hall.long_poles"}
 {"stretch": "ii-4", "from": "john_times, said as once or twice", "source": "john_times", "as": "times"}
-{"stretch": "ii-4", "from": "one over fell_long_poles's makes, long_poles", "source": "1 / makes:fell_long_poles.long_poles"}
+{"stretch": "ii-4", "from": "one over fell_long_poles's makes after the rates on it, long_poles", "source": "1 / now:fell_long_poles.long_poles"}
 {"stretch": "ii-4", "from": "r_boil_fuel", "source": "rate:ii-4/r_boil_fuel"}
 {"stretch": "ii-4", "from": "r_clamp_tally", "source": "rate:ii-4/r_clamp_tally"}
 {"stretch": "ii-4", "from": "r_clamp_tally_dear", "source": "rate:ii-4/r_clamp_tally_dear"}
@@ -307,7 +307,7 @@
 {"stretch": "ii-6", "from": "o_swarm.drop's moth dust", "source": "80"}
 {"stretch": "ii-6", "from": "pale ash in the store", "source": "store:pale_ash"}
 {"stretch": "ii-6", "from": "r_bend_lamp", "source": "abs(rate:ii-6/r_bend_lamp)"}
-{"stretch": "ii-6", "from": "r_bend_true", "source": "rate:ii-6/r_bend_true", "as": "noun"}
+{"stretch": "ii-6", "from": "r_bend_true", "source": "rate:ii-6/r_bend_true", "as": "noun:hour"}
 {"stretch": "ii-6", "from": "r_burned_film", "source": "rate:ii-6/r_burned_film", "as": "fraction"}
 {"stretch": "ii-6", "from": "r_burned_film, in a hundred", "source": "rate:ii-6/r_burned_film * 100"}
 {"stretch": "ii-6", "from": "r_cart_big", "source": "rate:ii-6/r_cart_big", "as": "fraction"}
@@ -326,7 +326,7 @@
 {"stretch": "ii-6", "from": "r_scav_top", "source": "rate:ii-6/r_scav_top"}
 {"stretch": "ii-6", "from": "r_swarm_dust", "source": "rate:ii-6/r_swarm_dust"}
 {"stretch": "ii-6", "from": "r_wake_hunt", "source": "rate:ii-6/r_wake_hunt"}
-{"stretch": "ii-6", "from": "r_ward_gate", "source": "rate:ii-6/r_ward_gate", "as": "noun"}
+{"stretch": "ii-6", "from": "r_ward_gate", "source": "rate:ii-6/r_ward_gate", "as": "noun:person"}
 {"stretch": "ii-6", "from": "r_ward_walk", "source": "rate:ii-6/r_ward_walk"}
 {"stretch": "ii-6", "from": "sheets of the map in all", "source": "game:map_sheets"}
 {"stretch": "ii-6", "from": "twice the deer that were left", "source": "game:deer_now"}
@@ -548,7 +548,7 @@
 {"stretch": "iii-4", "from": "r_moves", "source": "rate:iii-4/r_moves"}
 {"stretch": "iii-4", "from": "r_newt_shelf", "source": "abs(rate:iii-4/r_newt_shelf)"}
 {"stretch": "iii-4", "from": "r_paper_room", "source": "rate:iii-4/r_paper_room"}
-{"stretch": "iii-4", "from": "r_quick_wound", "source": "rate:iii-4/r_quick_wound", "as": "noun"}
+{"stretch": "iii-4", "from": "r_quick_wound", "source": "rate:iii-4/r_quick_wound", "as": "noun:day"}
 {"stretch": "iii-4", "from": "r_tired_ash", "source": "rate:iii-4/r_tired_ash"}
 {"stretch": "iii-4", "from": "the days in deep_down", "source": "2", "as": "words"}
 {"stretch": "iii-4", "from": "the days in r_house_leak", "source": "4", "as": "words"}
@@ -753,7 +753,7 @@
 {"stretch": "iii-7", "from": "eel_sign to III-8's Drift, at most", "source": "game:days_to_drift"}
 {"stretch": "iii-7", "from": "fed_sick with the sick's thing at this end", "source": "game:lesser_fed"}
 {"stretch": "iii-7", "from": "fresh_liver's pays", "source": "1", "as": "days"}
-{"stretch": "iii-7", "from": "input:fresh_liver.pelts", "source": "input:fresh_liver.pelts", "as": "noun"}
+{"stretch": "iii-7", "from": "input:fresh_liver.pelts", "source": "input:fresh_liver.pelts", "as": "noun:hide"}
 {"stretch": "iii-7", "from": "one over r_children_burnt", "source": "1 / rate:iii-7/r_children_burnt"}
 {"stretch": "iii-7", "from": "people ill when the player left who are up now", "source": "game:ill_recovered_away"}
 {"stretch": "iii-7", "from": "pool_fish's pays", "source": "pays:pool_fish.meals"}

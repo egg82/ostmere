@@ -10,8 +10,9 @@ import pytest
 
 from ashfall_app.design.conditions import Atom, Condition, Fact
 from ashfall_app.design.effect_sheets import acts_on_cards, compile_effects, multiplied, unpaired
-from ashfall_app.design.effects import CardTarget, Effect, Event, Most, On, PersonTarget
+from ashfall_app.design.effects import CardTarget, Effect, Event, On, PersonTarget
 from ashfall_app.design.ids import EffectId, PersonId, StateId
+from ashfall_app.design.parts.walkers import Most
 from ashfall_app.design.targets import exact
 from ashfall_app.engine.core.ids import CardId
 
