@@ -1,4 +1,4 @@
-"""A card as it stands now, to be kept as the player last saw it (SC22)."""
+"""What the page says was seen, as it stands now: a card, to be kept as the player last saw it (SC22), and the pages of the Book."""
 from collections.abc import Mapping
 
 from ...design.cards import Card
@@ -11,6 +11,8 @@ from ..joint import facts_of
 from ..known import Seam
 from ..page import CardLook
 from ..save import Save
+from .book import book
+from .desk import desk
 
 
 def card_looks(save: Save, catalogue: Catalogue, cards: tuple[CardId, ...]) -> Mapping[CardId, CardLook]:
@@ -20,6 +22,13 @@ def card_looks(save: Save, catalogue: Catalogue, cards: tuple[CardId, ...]) -> M
     seam = Seam()
     town = seam.town(save.economy, catalogue, facts_of(save, catalogue, seam))
     return {c: _look(town, catalogue.cards[c]) for c in cards if c in catalogue.cards and is_open(town, catalogue.cards[c])}
+
+
+def pages_there(save: Save, catalogue: Catalogue, pages: tuple[str, ...]) -> frozenset[str]:
+    """Those of `pages` that the Book has. Any other id is left out, so a page can't fill the save."""
+    if not pages:
+        return frozenset()
+    return frozenset(pages) & {there.page for part in book(desk(save, catalogue, Seam())) for there in part.pages}
 
 
 def _look(town: Town, card: Card) -> CardLook:

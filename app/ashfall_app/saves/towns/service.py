@@ -19,7 +19,7 @@ from ...design.catalogue import Catalogue
 from ...game import api, calendar
 from ...game.actions import Action, Refusal, Why
 from ...game.save import Save, SaveFormatError, decode, encode
-from ...game.show.seen import card_looks
+from ...game.show.seen import card_looks, pages_there
 from ..wall import game_now, wall_budget
 from .interface import ActionsLimited, Behind, NoTown, Now, Refused, Seen, Tried, TownUnavailable
 from .phases import log, phase, who
@@ -100,7 +100,8 @@ class PgTowns:
     def look(self, account_id: int, seen: Seen) -> None:
         def work(read: Read) -> Worked[None]:
             with phase("look", account_id, cards=len(seen.cards), dismissed=len(seen.dismissed), shown=len(seen.shown)):
-                look = replace(seen.look, cards=card_looks(read.save, self._catalogue, seen.cards))
+                look = replace(seen.look, cards=card_looks(read.save, self._catalogue, seen.cards),
+                               read=pages_there(read.save, self._catalogue, seen.pages))
                 after = api.look(read.save, look, seen.dismissed, seen.shown)
             return Worked(None, None if after == read.save else after)
 
