@@ -1,0 +1,67 @@
+// The day's rules changed in place (SC75): moved, taken out and their levels set, each by one action with the whole list and no name.
+import assert from "node:assert/strict";
+import type { Wire } from "../../../src/api/reset";
+import { FakeEvent, type FakeEl } from "../../fake-dom";
+import { changed, page, wait, type Page } from "../page";
+
+const Q = 3_600_000;
+const HELD: Wire["Day"]["rules"] = [
+  { kind: "mix", when: { kind: "store", store: "s01", over: false, level_units: 2 * Q, until_units: 4 * Q, name: "red paint" }, mix: "m2" },
+  { kind: "tap", when: { kind: "store", store: "s01", over: true, level_units: 9 * Q, until_units: 7 * Q, name: "red paint" }, card: "c00", name: "Paint" },
+  { kind: "mix", when: { kind: "season", season_id: "wet", name: "The long wet" }, mix: "m1" },
+  { kind: "mix", when: { kind: "otherwise" }, mix: "m1" },
+];
+/** As the page sends them: no name on a card, a store or a season. */
+const [low, high, wet, other] = HELD.map((r) => ({ ...r, ...(r.kind === "tap" ? { name: null } : {}), when: r.when.kind === "otherwise" ? r.when : { ...r.when, name: null } }));
+const bare = (when: Wire["Day"]["rules"][number]["when"], over: object): object => ({ ...when, ...over });
+
+const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); };
+const opened = async (): Promise<Page> => {
+  const p = await page(["largest_mix"], (server) => {
+    const open = server.open.bind(server);
+    server.open = async () => changed(await open(), (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, passed: [], rules: HELD })) }));
+    server.act = (body) => { server.asked.push(body); return open().then((got) => changed(got, (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, rules: HELD })) }))); };
+  });
+  press(p.root.querySelector(".to-day")!);
+  await wait();
+  return p;
+};
+const rows = (p: Page): FakeEl[] => p.root.querySelectorAll(".rule-row");
+const sent = async (p: Page, node: FakeEl, event = "click"): Promise<unknown> => {
+  const before = p.server.asked.length;
+  if (event === "click") press(node); else node.dispatchEvent(new FakeEvent(event));
+  await wait(20);
+  return p.server.asked.slice(before).map((a) => a.action);
+};
+const all = (rules: unknown[]): unknown => [{ kind: "set_rules", owner: "player", rules }];
+
+const p = await opened();
+const owner = p.held.view!.days[0]!.owner;
+assert.equal(owner, "player");
+const at = (row: number, selector: string): FakeEl => rows(p)[row]!.querySelector(selector)!;
+assert.deepEqual(await sent(p, at(0, ".rule-down")), all([high, low, wet, other]));
+assert.deepEqual(await sent(p, at(2, ".rule-up")), all([low, wet, high, other]));
+assert.deepEqual(await sent(p, at(1, ".rule-out")), all([low, wet, other]));
+assert.deepEqual(await sent(p, at(0, ".rule-up")), [], "the first has nowhere to go");
+assert.deepEqual([at(0, ".rule-up").getAttribute("aria-disabled"), at(3, ".rule-down").getAttribute("aria-disabled")], ["true", "true"]);
+assert.ok(at(1, ".rule-out").getAttribute("aria-label")!.startsWith("Delete rule: "));
+
+// the levels, in items; only a store's rule has them
+assert.deepEqual([2, 3].map((i) => rows(p)[i]!.querySelector(".rule-level")), [null, null]);
+assert.equal(Reflect.get(at(0, ".rule-level"), "value"), "2");
+const type = (row: number, selector: string, to: string): Promise<unknown> => {
+  Object.assign(at(row, selector), { value: to });
+  return sent(p, at(row, selector), "change");
+};
+assert.deepEqual(await type(0, ".rule-level", "3,5"), all([{ ...low, when: bare(low!.when, { level_units: 3.5 * Q }) }, high, wet, other]));
+assert.deepEqual(await type(1, ".rule-until", "1"), all([low, { ...high, when: bare(high!.when, { until_units: Q }) }, wet, other]));
+// where it lets go is never on the wrong side: the other level follows the one typed
+assert.deepEqual(await type(0, ".rule-level", "6"), all([{ ...low, when: bare(low!.when, { level_units: 6 * Q, until_units: 6 * Q }) }, high, wet, other]));
+assert.deepEqual(await type(1, ".rule-until", "11"), all([low, { ...high, when: bare(high!.when, { level_units: 11 * Q, until_units: 11 * Q }) }, wet, other]));
+assert.deepEqual(await type(0, ".rule-level", "lots"), []);
+assert.equal(Reflect.get(at(0, ".rule-level"), "value"), "2", "what isn't a number is put back");
+
+// no answer: the line says so
+p.server.act = () => Promise.reject(new Error("no network"));
+await sent(p, at(0, ".rule-down"));
+assert.equal(p.root.querySelector(".mix-rules > .refused")!.textContent, "The game didn't answer. What you did may not have been saved.");
