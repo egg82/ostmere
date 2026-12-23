@@ -56,6 +56,12 @@ eyes = { today = "day_four.dayfour_world.eyes" }
 [opened_ground]
 bare = { today = "day_one.dayone_pieces.cleared" }
 
+[fire_light]
+fire = { today = "draw.parts.firelight 0.55" }
+backed = { today = "draw.parts.firelight 0.55 | draw.parts.firelight 0.25" }
+evening = { today = "draw.parts.firelight 0.55 | draw.parts.firelight 0.7" }
+evening_backed = { today = "draw.parts.firelight 0.55 | draw.parts.firelight 0.25 | draw.parts.firelight 0.7" }
+
 [opened_fire]
 laid = { today = "day_one.dayone_pieces.camp_fire 0" }
 lit = { today = "day_one.dayone_pieces.camp_fire 1" }
