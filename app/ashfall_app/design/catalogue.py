@@ -14,7 +14,7 @@ from .opening.opens import Opens
 from .parts.carried import Carry, Keeps
 from .parts.counted import StageSince
 from .parts.levels import Level
-from .records import Beat, Line, OnInstant, Question, Screen, Slot, StateDef, Stretch
+from .records import Beat, Line, Move, OnInstant, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
 
 CATALOGUE_FORMAT = 1
@@ -175,6 +175,11 @@ class Catalogue:
     def levels(self) -> Mapping[StateId, Level]:
         """The states that an amount sets."""
         return {s.id: s.level for s in self.states.values() if s.level is not None}
+
+    @cached_property
+    def from_inside(self) -> Mapping[StoreId, Move]:
+        """The take of a scene from inside a part of each store that has one, with the rates that say how large the part is."""
+        return {m.store: m for beat in self.beats.values() for m in beat.moves if m.inside and m.takes and self.effects.keys() >= {*m.inside}}
 
     @cached_property
     def settles_by(self) -> frozenset[StateId]:

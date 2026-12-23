@@ -20,18 +20,8 @@
 {"name": "game:fire_meals_saved", "means": "meals carried out of the fire"}
 {"name": "game:map_sheets", "means": "sheets of the map in all"}
 {"name": "game:carts_robbed", "means": "carts robbed since carried_up"}
-{"name": "game:days_digging_ore", "means": "days it took to dig the ore in store"}
 {"name": "game:iron_could_make", "means": "iron that the ore and charcoal in store would make"}
-{"name": "game:shift_digging", "means": "people on the digging shift"}
-{"name": "game:axe_users", "means": "people whose work needs an axe, the road crew and wood cutters"}
-{"name": "game:panes_whole", "means": "whole panes in Vincent's crate"}
 {"name": "game:days_till_short_four", "means": "days until the stores can't fill the last four bowls"}
-{"name": "game:fathoms_pin_to_bottom", "means": "fathoms from the third pin to the bottom step"}
-{"name": "game:fathoms_coil", "means": "fathoms of rope left in the coil"}
-{"name": "game:fathoms_top_to_pin", "means": "fathoms of rope from the top of the stair to the third pin"}
-{"name": "game:made_today_player", "means": "how many the player made by hand today"}
-{"name": "game:made_thing", "means": "what the player made (the word)"}
-{"name": "game:stair_steps", "means": "steps from the first lamp up to the gallery, as the stair is drawn"}
 {"name": "game:days_count_today_nest", "means": "days since the count first gave today, capped at since she began chalking it"}
 {"name": "game:days_count_today_came", "means": "days since the count first gave today, capped at since she came"}
 {"name": "game:pot_portions", "means": "portions in the pot"}

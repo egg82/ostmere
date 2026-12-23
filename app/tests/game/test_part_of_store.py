@@ -1,12 +1,15 @@
 """A take from what is inside one place, which is a part of a store of the town's (EN21), on the real sheets."""
 from dataclasses import replace
+from fractions import Fraction
 
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS
+from ashfall_app.design.conditions import ALWAYS, Case, Fact
 from ashfall_app.design.effects import PlaceTarget, StoreTarget
+from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.ids import BeatId, EffectId, PlaceId, StateId, StretchId
+from ashfall_app.design.sum_language import Ref
 from ashfall_app.economy.state import CardState
 from ashfall_app.economy.stores import NO_CAP, amount_in, cap, put
 from ashfall_app.engine.core.ids import CardId, StoreId
@@ -50,7 +53,7 @@ def burned(made: Catalogue, save: Save) -> tuple[Scene, Save]:
 
 @pytest.mark.parametrize(("meals", "carried", "lost", "saved"), [
     (960, False, 480, "four hundred and eighty"), (960, True, 240, "two hundred and forty"), (200, False, 40, "one hundred and sixty"),
-    (150, False, 0, "one hundred and fifty"), (500, True, 125, "one hundred and twenty-five"), (200, True, 40, "sixty")])
+    (500, True, 125, "one hundred and twenty-five"), (200, True, 40, "sixty")])
 def test_half_of_what_is_inside_goes_and_the_line_says_what_is_left_of_it(made: Catalogue, meals: int, carried: bool, lost: int,
                                                                          saved: str) -> None:
     scene, after = burned(made, stocked(made, meals, carried))
@@ -59,6 +62,57 @@ def test_half_of_what_is_inside_goes_and_the_line_says_what_is_left_of_it(made: 
     assert dict(scene.moved) == {MEALS: -units(lost)}
     [told] = [said.text for said in scene.lines if said.line.startswith("F3.11")]
     assert f", and {saved} more are out " in told
+
+
+def crowded(made: Catalogue) -> Catalogue:
+    """Everybody there is, in town at once: then a day's food is more than what the fire has to leave."""
+    return replace(made, people={who: (Case(ALWAYS, True),) for who in made.people})
+
+
+def potted(save: Save) -> Save:
+    return replace(save, economy=replace(save.economy, cards={**save.economy.cards, CardId("cook_pot"): CardState(stage=1)}))
+
+
+def bare(made: Catalogue, save: Save) -> object:
+    return facts_of(save, made, Seam()).value((Fact.STATE, "larder_bare"))
+
+
+def eaten(made: Catalogue, save: Save) -> int:
+    facts = facts_of(save, made, Seam())
+    assert isinstance(facts, KeptFacts)
+    each = numbers(save, made, Seam())(facts)(Ref("game", ("meals_eaten_day",), "game:meals_eaten_day"))
+    assert isinstance(each, Fraction) and each.denominator == 1
+    return int(each)
+
+
+@pytest.mark.parametrize(("carried", "share"), [(False, 1), (True, 2)])
+def test_r504_a_larder_with_a_days_food_or_less_inside_is_bare(made: Catalogue, carried: bool, share: int) -> None:
+    town = crowded(made)
+    day = eaten(town, potted(stocked(town, 0, carried)))
+    assert day > 170, "else what the fire takes decides"
+    held = [potted(stocked(town, share * n, carried)) for n in (day - 1, day, day + 1)]
+    assert [bare(town, save) for save in held] == [True, True, False]
+
+
+@pytest.mark.parametrize("carried", [False, True])
+def test_r504_a_larder_that_the_fire_would_take_fewer_than_ten_meals_from_is_bare(made: Catalogue, carried: bool) -> None:
+    """It leaves 160 of all the town's."""
+    held = [stocked(made, n, carried) for n in (0, 160, 169, 170, 171)]
+    assert [bare(made, save) for save in held] == [True, True, True, False, False]
+    assert burned(made, held[3])[0].moved == {MEALS: -units(10)}
+
+
+@pytest.mark.parametrize(("meals", "said"), [(169, True), (170, False)])
+def test_r504_the_fire_is_told_as_the_larder_was_when_it_began_and_stays_so(made: Catalogue, meals: int, said: bool) -> None:
+    scene, after = burned(made, stocked(made, meals, False))
+    told = {line.line for line in scene.lines}
+    of_a_bare_one = {line.id for line in made.lines["F3"] if (Fact.STATE, "larder_bare") in line.when.reads and line.id in ("F3.1", "F3.4", "F3.5", "F3.11")}
+    assert len(of_a_bare_one) == 4
+    assert (of_a_bare_one <= told, bool(of_a_bare_one & told)) == (said, said)
+    assert amount_in(after.economy, MEALS) == units(meals if said else 160)
+    for later in (0, 900):
+        held = {**after.economy.stores, MEALS: put(units(later), after.economy.time)}
+        assert bare(made, replace(after, economy=replace(after.economy, stores=held))) is said
 
 
 def test_everything_moved_is_in_a_store_that_the_engine_knows(made: Catalogue) -> None:

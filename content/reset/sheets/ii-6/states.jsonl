@@ -1,4 +1,4 @@
-{"id": "larder_bare", "kind": "flag", "odd": true, "about": "There was a day's food or less inside the larder when it burned, so no food was lost. The real game counts it.", "read_later": []}
+{"id": "larder_bare", "kind": "flag", "odd": true, "about": "There was a day's food or less inside the larder when it burned, or what F3 takes would have come to fewer than 10 meals. No food was lost. The real game counts it.", "read_later": []}
 {"id": "o_larder", "kind": "choice", "values": ["iron", "ward", "dug", "left"], "about": "The first answer about what the larder is rebuilt as. left: Martin nails its door shut.", "read_later": ["the-close"]}
 {"id": "larder_kind", "kind": "choice", "values": ["iron", "ward", "dug", "nailed"], "about": "What the larder is being rebuilt as, or has been, as it stands now.", "read_later": ["ii-7", "the-close"]}
 {"id": "larder_safe", "kind": "flag", "rule": [{"when": "larder_kind=iron & done:latches | larder_kind=ward & done:larder_ward | larder_kind=dug & done:dig_store", "value": true}], "about": "The new larder is finished, so nothing gets at the food in it.", "read_later": ["ii-7"]}
