@@ -26,7 +26,7 @@ button.talk-line:hover { background: var(--raise); }
 .said > .goes:hover { background: var(--press); }
 .said > .goes::after { content: "\203A"; margin-left: auto; font-size: var(--t-story); line-height: 1; }
 
-.as-it-was > .catching-up { display: flex; align-items: center; min-height: 2.75rem; margin: 0; padding: .3rem 1rem; box-sizing: border-box; border-bottom: 1px solid var(--rule); line-height: 1.35; font-variant-numeric: tabular-nums; color: var(--ink-hi); }
+.as-it-was > .away-said { display: flex; align-items: center; min-height: 2.75rem; margin: 0; padding: .3rem 1rem; box-sizing: border-box; border-bottom: 1px solid var(--rule); line-height: 1.35; font-variant-numeric: tabular-nums; color: var(--ink-hi); }
 .town-screen.as-it-was > .picture { height: 38dvh; }
 :is(.talk-line, .way, .goes):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .way:focus-visible { outline-offset: 2px; }

@@ -11,7 +11,7 @@ export const SAID_AFTER_MS = 1200;
 
 export class AsItWas {
   readonly node = el("main", "town-screen as-it-was");
-  private readonly words = el("p", "catching-up");
+  private readonly words = el("p", "away-said");
   private readonly name = el("h1", "screen-title");
   private readonly picture: Pictured;
   private readonly from: number;
