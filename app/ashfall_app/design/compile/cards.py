@@ -52,7 +52,8 @@ class Cards:
             Again.NIGHT if again == "night" else EachSeason(season) if season
             else both(src.when(again), *src.shut.get(name, ())) if again else None,
             tuple((src.when(t["when"]), CardId(t["card"])) for t in r.get("takes_over", ())), r.get("lands") == "light",
-            r.get("crosses", False), r.get("street"), r.get("heat") == "full")
+            r.get("crosses", False), r.get("street"), r.get("heat") == "full", r.get("at_once", False),
+            r.get("at_share", False))
 
     def stores(self, raw: Json) -> Mapping[StoreId, Fraction]:
         """A card's own days and hours stand among its inputs under their item's name, as the sheets have them."""
@@ -65,7 +66,13 @@ class Cards:
         def flow(key: str) -> tuple[tuple[StoreId, Fraction], ...]:
             return tuple(item for m in r.get(key, ()) for item in self.stores({m["what"]: m["amount"]}).items())
         return Standing(flow("makes"), flow("takes"), None if r.get("by_itself") is None else exact(r["by_itself"]),
-                        self.src.when(r["retired_by"]) if "retired_by" in r else None, self.pool(r.get("pool")))
+                        self.src.when(r["retired_by"]) if "retired_by" in r else None, self.pool(r.get("pool")),
+                        self.src.cases(r["share_to"], "card", self.heir) if "share_to" in r else ())
+
+    def heir(self, name: str) -> CardId:
+        if all(name != r["id"] or r.get("kind") != "standing" for _, r in self.src.rows["play"]):
+            raise ValueError(f"its share can't go to {name}, which is no standing card")
+        return CardId(name)
 
     def pool(self, name: str | None) -> EffectId | None:
         if name is None:

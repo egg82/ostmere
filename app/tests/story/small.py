@@ -1,4 +1,5 @@
 """A small made-up catalogue and one save over it, moved once by a visit."""
+from collections import Counter
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
 from fractions import Fraction
@@ -6,8 +7,9 @@ from fractions import Fraction
 from ashfall_app.design.cards import ByCrew, Card, Outcome, Sets, SetTo
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Join, Name, Not, Value
+from ashfall_app.design.effects import Effect, On, StoreTarget
 from ashfall_app.design.ids import BeatId, OutcomeId, PersonId, PlaceId, StateId, StretchId
-from ashfall_app.design.records import Beat, Line, Move, OnStage, OnVisit, Slot, StateDef, StateKind, Stretch
+from ashfall_app.design.records import Beat, Line, Move, OnStage, OnVisit, Question, Slot, StateDef, StateKind, Stretch
 from ashfall_app.design.scenes.moves import Held, comes_to
 from ashfall_app.economy.plan import NIGHTFALL
 from ashfall_app.economy.state import Economy, Orders, RaidState
@@ -70,7 +72,8 @@ def state(name: str, kind: StateKind = StateKind.FLAG, rule: Condition | None = 
 
 
 def catalogue(beats: tuple[Beat, ...] = (), lines: tuple[Line, ...] = (), cards: tuple[Card, ...] = (),
-              states: tuple[StateDef, ...] = (), second_opens: Condition = Atom(Fact.SEEN, "never")) -> Catalogue:
+              states: tuple[StateDef, ...] = (), second_opens: Condition = Atom(Fact.SEEN, "never"),
+              questions: tuple[Question, ...] = ()) -> Catalogue:
     """Each beat with no line of its own is given one. A state that hushes is joined to the rest as the compile step does, and
     `hunt` is a job to be out on."""
     own = [line(f"{b.id}.1", b.id) for b in beats if b.says is None and not any(x.where == b.id for x in lines)]
@@ -84,7 +87,7 @@ def catalogue(beats: tuple[Beat, ...] = (), lines: tuple[Line, ...] = (), cards:
         where[x.where] = (*where.get(x.where, ()), x)
     where = {at: tuple(sorted(xs, key=lambda x: (x.seq, x.stretch == ONE_ID))) if at is Slot.RETURN else xs for at, xs in where.items()}
     stretches = (Stretch(ONE_ID, 0, 1, ALWAYS, seen("never")), Stretch(TWO_ID, 1, 1, second_opens, seen("never")))
-    return Catalogue("", stretches, {s.id: s for s in states}, {b.id: b for b in beats}, {}, {c.id: c for c in (card("hunt", None), *cards)}, (), {}, {}, (),
+    return Catalogue("", stretches, {s.id: s for s in states}, {b.id: b for b in beats}, {q.id: q for q in questions}, {c.id: c for c in (card("hunt", None), *cards)}, (), {}, {}, (),
                      where, frozenset(), frozenset(), {}, (), frozenset())
 
 
@@ -107,12 +110,23 @@ class World(NothingKnown):
         job = self.out.get(person)
         return None if job is None else CardId(job)
 
-    def store(self, store: StoreId) -> Held:
+    def store(self, store: StoreId, facts: object = None) -> Held:
         return self.stores.get(store, Held(0, None))
+
+    def due(self, cost: tuple[Effect, ...], facts: object = None) -> Mapping[StoreId, int]:
+        total = Counter[StoreId]()
+        for each in cost:
+            assert isinstance(each.amount, Fraction)
+            if each.on is On.STORE:
+                total.update({t.store: int(each.amount * ONE) for t in each.reaches if isinstance(t, StoreTarget)})
+        return total
 
     def seam(self) -> Seam:
         def apply(economy: Economy, catalogue: Catalogue, facts: object, changes: tuple[Change, ...]) -> Step:
             self.applied += changes
+            for store, due in (d for c in changes if isinstance(c, Effect) for d in self.due((c,)).items()):
+                now = self.store(store)
+                self.stores[store] = Held(max(0, now.stock - due), now.room)
             for move in (c for c in changes if isinstance(c, Move)):
                 now = self.store(move.store)
                 self.stores[move.store] = Held(now.stock + comes_to(move, now), now.room)
@@ -122,7 +136,7 @@ class World(NothingKnown):
 
 def economy() -> Economy:
     return Economy(0, {}, {}, {}, (), {}, (), (), (), (), {},
-                   Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()), frozenset(), {}, {}, NIGHTFALL)
+                   Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()), frozenset(), {}, {}, DAY - NIGHTFALL)
 
 
 def new(book: Catalogue) -> Save:

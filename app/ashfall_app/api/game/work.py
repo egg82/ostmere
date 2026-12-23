@@ -124,7 +124,7 @@ class Candidate(Wire):
     kept: Words | None
     """Why they can't go. Null: they can."""
     odds: Odds | None
-    """With them along. Null: they can't go, or the card has no odds."""
+    """With them along, or in the one's place on a card that takes one. Null: they can't go, there is no room, or the card has no odds."""
 
 
 class Party(Wire):
@@ -176,6 +176,8 @@ class Card(Wire):
     """People it takes. Both 0: nobody is picked for it."""
     if_empty: Party | None
     """Who goes if the player sends nobody. Null: nobody does."""
+    usual: list[Id]
+    """Who the party board opens with: those the player last sent on it, less whoever can't go now, or else `if_empty`'s. Empty: nobody."""
     settings: list[Setting]
     count: Words | None
     links: list[Link]

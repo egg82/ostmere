@@ -1,0 +1,57 @@
+"""Each field the sheets gained on main, seen in a compiled record of the real catalogue."""
+from dataclasses import fields
+from fractions import Fraction
+
+from ashfall_app.design.cards import Card, Standing
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.compile import owed
+from ashfall_app.design.effects import After, Effect, Holder, Measured, On, StateTarget, StoreTarget
+from ashfall_app.design.ids import EffectId, StateId
+from ashfall_app.design.records import Answer, StateDef, Stretch
+from ashfall_app.engine.core.ids import CardId, StoreId
+
+
+def rate(made: Catalogue, name: str) -> Effect:
+    return made.effects[EffectId(name)]
+
+
+def test_a_rates_new_fields(made: Catalogue) -> None:
+    meals, oil = StoreId("game:reserve_meals"), StoreId("game:reserve_oil")
+    assert {e.id for e in made.effects.values() if e.on is On.FLOOR} == {"iii-9/r_floor", "iii-9/r_floor_none", "ii-5/r_hair_hold"}
+    assert rate(made, "iii-9/r_floor").reaches == (StoreTarget(meals),)
+    assert rate(made, "iv-7/r_oil_floor").reaches == (StoreTarget(oil),)
+    assert rate(made, "iii-9/r_reserve_draw").out_of == meals
+    assert [rate(made, f"iv-7/{i}").out_of for i in ("r_floor_count", "r_floor_overrule")] == [oil, oil]
+    assert rate(made, "ii-1/r_walk_stew_raw").amount == Measured("ii-1/r_walk_stew_raw")
+    assert rate(made, "iii-7/r_hoard_draw").pool == "iii-7/r_hoard_most"
+    assert rate(made, "v-6/r_job_beds_pay").after == After(EffectId("v-6/r_job_beds"), 7)
+    assert rate(made, "iii-1/r_sack_hers").every == 2 and rate(made, "iii-1/r_sack_second").every == 4
+    assert rate(made, "i-3/r_rack_smoke_on").goes_out_with == "i-2/r_rack_smoke"
+    assert rate(made, "iii-9/r_reserve_grown").each == (StateTarget(StateId("grown_days")),)
+    assert rate(made, "v-4/r_case_again").each == (Measured("game:short_party"),)
+
+
+def test_every_holder_is_a_caps(made: Catalogue) -> None:
+    """The next rows of the vocabulary's `in` need a home too."""
+    assert {e.held_in for e in made.effects.values() if e.held_in} == set(Holder)
+    assert rate(made, "i-4/r_cellar_roots").held_in is Holder.CELLAR and rate(made, "i-4/r_cellar_roots").amount == Fraction(48)
+
+
+def test_a_states_a_cards_an_answers_and_a_stretchs_new_fields(made: Catalogue) -> None:
+    lists = made.states[StateId("wood_out")].goes_out
+    assert [c.value[-1] for c in lists] == ["i-1/r_hearth", "i-1/r_camp_fire"] and {len(c.value) for c in lists} == {4}
+    assert {c.id for c in made.cards.values() if c.at_once} == {"near_walk", "far_walk", "door_fight"}
+    assert {c.id for c in made.cards.values() if c.at_share} == {
+        "lift_long", "lift_short", "lens_lift", "row_lift", "copy_ewer", "copy_heron", "copy_fish", "copy_boy"}
+    heirs = {i: [case.value for case in c.standing.share_to] for i, c in made.cards.items() if c.standing and c.standing.share_to}
+    assert heirs == {CardId("cook_pot"): ["pot_smoke", "pot_stew", "pot_fat"], CardId("fell_timber"): ["fell_timber_iron"],
+                     CardId("dig_ore"): ["dig_ore_iron"], CardId("dress_stone"): ["cut_walls"]}
+    claimed = {(q.id, a.id, a.claimed_by) for q in made.questions.values() for a in (*q.answers, *q.changes) if a.claimed_by}
+    assert claimed == {("o_fog", "hand", "i-2/r_hand_share"), ("o_frost", "stones", "i-5/r_stones")}
+    assert [s.id for s in made.stretches if s.drops_waiting] == ["after-the-ending"]
+
+
+def test_what_is_owed_is_there(made: Catalogue) -> None:
+    kinds = (Card, Standing, Effect, StateDef, Stretch, Answer)
+    assert owed.FIELDS and all(kind in kinds and name in {f.name for f in fields(kind)} for kind, name in owed.FIELDS)
+    assert {Measured(name) for name in owed.COUNTED} <= {t for e in made.effects.values() for t in e.each}

@@ -149,7 +149,7 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
     beats = {b.id: b for _, b in src.each("beats", lambda at, r: story.beat(src, at, r))}
     questions = {q.id: q for _, q in src.each("offers", asked.question)}
     made = Catalogue(
-        digest(files), tuple(order.values()), states | given(questions.values()), beats, questions,
+        digest(files), tuple(order.values()), states | given(), beats, questions,
         {c.id: c for _, c in src.each("play", cards.card)},
         tuple(crew for _, crew in sorted(crews, key=lambda c: -c[0])), pages.roster(), effects,
         tuple(b for _, b in src.each("bill", cards.bill)), story.by_place(src, lines), frozenset(line.id for line in lines),

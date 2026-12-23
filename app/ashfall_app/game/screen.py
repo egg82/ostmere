@@ -12,7 +12,7 @@ from ..engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId
 from ..engine.core.segments import Segment
 from .actions import Refusal
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
-from .told import EndedView, EndView, Link, NoteView, PartView, SceneView, Spoken
+from .told import EndedView, EndView, HomeSpoken, Link, NoteView, PartView, SceneView, Spoken
 from .work import (
     CardChange,
     CardGroup, CardTap,
@@ -115,6 +115,8 @@ class CardView:
     """Both 0 for a card that nobody is picked for."""
     if_empty: Party | None
     """Who goes if the player sends nobody. None: nobody does."""
+    usual: tuple[PersonId, ...]
+    """Who the party board opens with: those the player last sent on it, less whoever can't go now, or else `if_empty`'s."""
     settings: Mapping[StateId, tuple[Value, ...]]
     back_at: int | None
     place: PlaceId
@@ -245,8 +247,8 @@ class View:
     """The name the story has given the town by now (SC71)."""
     names: Mapping[tuple[Named, str], str]
     """The written name of every id in the view, and of no other. Somebody who hasn't given a name has the sheets' `name` (SC11)."""
-    home: tuple[Spoken, ...]
-    """The coming-home scene, played before `scene`. Empty on a visit without one (SC54)."""
+    home: tuple[HomeSpoken, ...]
+    """The coming-home scene, played before `scene`, its parts in HomePart's order. Empty on a visit without one (SC54)."""
     scene: SceneView | None
     end: EndView | None
     ended: tuple[EndedView, ...]

@@ -3,7 +3,7 @@ from .around import BillCard, Goal, Landing, NeedBar, Road, Screen, Season, Skil
 from .base import At, Id, Wire, Words
 from .days import Day, DayBar, Mix, OrderRows, PartyChoice
 from .picture import MapSheet, Person, Picture, Place, Sound
-from .words import Chapter, End, Ended, Line, Note, Scene
+from .words import Chapter, End, Ended, HomeLine, Line, Note, Scene
 from .work import Card, Changeable, Question
 
 
@@ -27,8 +27,9 @@ class View(Wire):
     goal: Goal
     landings: list[Landing]
     season: Season
-    home: list[Line]
-    """The coming-home scene, played before `scene`. Empty: there is none."""
+    home: list[HomeLine]
+    """The coming-home scene, played before `scene`, the lines of each part together and the parts in the order of `home_part`. Empty:
+    there is none."""
     scene: Scene | None
     end: End | None
     ended: list[Ended]

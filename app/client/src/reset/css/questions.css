@@ -1,10 +1,11 @@
 /* Questions (questions/): the page of one, the list, the home screen's newest, and an answer that can still be changed. */
-.question-screen, .waiting-screen { display: flex; flex-direction: column; min-height: 100dvh; max-width: 46rem; margin: 0 auto; box-sizing: border-box; padding: env(safe-area-inset-top) 1rem 0; }
+.question-screen, .waiting-screen { display: flex; flex-direction: column; min-height: calc(100dvh - var(--head-h, 0px)); max-width: 46rem; margin: 0 auto; box-sizing: border-box; padding: env(safe-area-inset-top) 1rem 0; }
 .waiting-screen > .screen-title { padding-inline: 0; }
 :is(.question-text, .screen-title):focus { outline: none; }
 .question-text { padding: 1rem 0 .25rem; }
 .question-text > p { max-width: 40rem; margin: .75rem 0 0; font-size: var(--t-story); line-height: 1.4; color: var(--ink-hi); }
 .moved:empty { display: none; }
+.moved { max-height: 20dvh; overflow-y: auto; }
 .moved { flex: 1 0 100%; box-sizing: border-box; margin: 0; padding: .4rem .75rem; font-weight: 500; color: var(--ink-hi); border-left: 3px solid var(--ember); background: var(--ask-ground); }
 .asks { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
 .asker { display: flex; flex-wrap: wrap; min-width: 0; align-items: center; gap: .5rem; font-weight: 500; color: var(--ink-hi); }
@@ -47,7 +48,7 @@
 /* side by side: a phone reads one answer at a time, its button above it */
 .sides, .sides :is(tbody, tr, td, th) { display: block; }
 .sides { margin-top: 1rem; }
-.sides > thead { position: sticky; top: 0; z-index: 1; display: block; background: var(--bg); }
+.sides > thead { position: sticky; top: var(--goal-h, 0px); z-index: 1; display: block; background: var(--bg); }
 .sides > thead > tr { display: flex; flex-wrap: wrap; gap: .25rem; }
 .sides > thead th { flex: 1 1 5.5rem; min-width: min-content; overflow-wrap: normal; padding: 0 .4rem; background: var(--raise); border-bottom: 3px solid transparent; }
 .sides > thead th.on { background: var(--press); border-bottom-color: var(--ink-hi); }
@@ -58,19 +59,27 @@
 .sides .answer-text { margin: 0; line-height: 1.45; }
 
 .newest > .given { margin: 0; }
-.newest { display: grid; gap: .6rem; padding: 0 1rem 1rem; }
-.question-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; width: 100%; padding: .75rem .9rem; box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; color: var(--ink); background: var(--raise); border: 0; border-radius: 2px; box-shadow: var(--drop); }
+/* the paddings stop growing with the text where they would take the words' width */
+.newest { display: grid; gap: .6rem; padding: min(1rem, 5vw); }
+.newest:empty { display: none; }
+.question-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; width: 100%; padding: min(.75rem, 4vw) min(.9rem, 4.5vw); box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; color: var(--ink); background: var(--raise); border: 0; border-radius: 2px; box-shadow: var(--drop); }
 .question-row:hover { background: var(--press); }
 .question-row:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }
 .newest > .question-row { background: var(--ask-ground); box-shadow: inset 0 0 0 1px var(--ember-hot); }
+/* text large for the width: the name goes round the face, which is beside its first line only */
+.question-row { container-type: inline-size; }
+@container (max-width: 15em) {
+  .asker { display: block; }
+  .asker > .face { float: left; margin-right: .5rem; }
+}
 .row-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: var(--t-story); line-height: 1.3; color: var(--ink-hi); }
 .waiting-list { display: grid; gap: .6rem; padding-bottom: 1rem; }
 .all-waiting { justify-self: start; }
 .all-waiting > b { margin-left: .3rem; }
-.given { margin-bottom: .6rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem .9rem; border-left: 3px solid var(--rule); }
-.given > div { flex: 1 1 10rem; }
+.given { position: relative; min-height: 44px; margin-bottom: .6rem; padding: .6rem .9rem; box-sizing: border-box; border-left: 3px solid var(--rule); }
+.given > div { display: flow-root; }
+.given > div::before { content: ""; float: right; width: calc(52px - .9rem); height: calc(44px - .6rem); }
 .given p { margin: 0; color: var(--ink-hi); }
-.given .quiet-button { flex: none; }
 .changeable { padding: .75rem 1rem; border-top: 1px solid var(--rule); }
 .changeable > p { margin: .4rem 0; }
 .changes { margin: .5rem 0; padding: 0; list-style: none; }
@@ -80,7 +89,7 @@
 @media (min-width: 60rem) {
   /* the question on the left stays while its answers scroll */
   .question-screen:not(.wide) { display: grid; grid-template: "text side" 1fr "bar bar" / 1fr 1fr; column-gap: 2.5rem; max-width: 68rem; }
-  .question-screen:not(.wide) > .question-text { grid-area: text; position: sticky; top: 0; align-self: start; max-height: calc(100dvh - 5rem); overflow-y: auto; box-sizing: border-box; }
+  .question-screen:not(.wide) > .question-text { grid-area: text; position: sticky; top: var(--goal-h, 0px); align-self: start; max-height: calc(100dvh - 5rem); overflow-y: auto; box-sizing: border-box; }
   .question-screen:not(.wide) > .question-side { grid-area: side; }
   .question-screen:not(.wide) > .foot-bar { grid-area: bar; }
   .question-screen.wide { max-width: 80rem; }

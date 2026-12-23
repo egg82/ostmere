@@ -125,7 +125,7 @@ export interface components {
             name: components["schemas"]["Words"];
             /** @description Why they can't go. Null: they can. */
             kept: components["schemas"]["Words"] | null;
-            /** @description With them along. Null: they can't go, or the card has no odds. */
+            /** @description With them along, or in the one's place on a card that takes one. Null: they can't go, there is no room, or the card has no odds. */
             odds: components["schemas"]["Odds"] | null;
         };
         /** Card */
@@ -177,6 +177,11 @@ export interface components {
             most: number;
             /** @description Who goes if the player sends nobody. Null: nobody does. */
             if_empty: components["schemas"]["Party"] | null;
+            /**
+             * Usual
+             * @description Who the party board opens with: those the player last sent on it, less whoever can't go now, or else `if_empty`'s. Empty: nobody.
+             */
+            usual: components["schemas"]["Id"][];
             /** Settings */
             settings: components["schemas"]["Setting"][];
             count: components["schemas"]["Words"] | null;
@@ -229,6 +234,11 @@ export interface components {
             picture: components["schemas"]["Picture"];
             reached_at: components["schemas"]["At"];
             until_at: components["schemas"]["At"];
+            /**
+             * Own Words
+             * @description What the page says meanwhile: there may be no view yet to have them from.
+             */
+            own_words: components["schemas"]["Word"][];
         };
         /** Chance */
         Chance: {
@@ -405,6 +415,37 @@ export interface components {
              */
             jobs: number;
         };
+        /**
+         * HomeLine
+         * @description A line of the coming-home scene.
+         */
+        HomeLine: {
+            line: components["schemas"]["Id"];
+            text: components["schemas"]["Words"];
+            voice: components["schemas"]["Voice"];
+            /** @description The speaker, for `person` alone. */
+            person: components["schemas"]["Id"] | null;
+            /** @description What the speaker is called as this is said. It can change within a scene. */
+            name: components["schemas"]["Words"] | null;
+            face: components["schemas"]["Id"] | null;
+            /**
+             * Struck
+             * @description Drawn struck through, and a screen reader is told so.
+             */
+            struck: boolean;
+            /** @description Null: any tap goes on. "Show the rest" stops here otherwise. */
+            tap: components["schemas"]["TapOn"] | null;
+            /** Links */
+            links: components["schemas"]["Link"][];
+            /** @description Which part of it the line is, for the heading over the part. */
+            home_part: components["schemas"]["HomePart"];
+        };
+        /**
+         * HomePart
+         * @description The parts of the coming-home scene (SC54), in the order they are shown.
+         * @enum {string}
+         */
+        HomePart: "opener" | "finished" | "waiting" | "lost";
         /** Hurt */
         Hurt: {
             person: components["schemas"]["Id"];
@@ -1176,7 +1217,8 @@ export interface components {
             at_place: components["schemas"]["Thing"] | null;
             /** New */
             new: boolean;
-            now: components["schemas"]["Motion"];
+            /** @description Null: nobody has counted it, and the page says that and no number. */
+            now: components["schemas"]["Motion"] | null;
             /** @description Null: it has none. */
             cap: components["schemas"]["Units"] | null;
             fills_at: components["schemas"]["At"] | null;
@@ -1257,9 +1299,10 @@ export interface components {
             season: components["schemas"]["Season"];
             /**
              * Home
-             * @description The coming-home scene, played before `scene`. Empty: there is none.
+             * @description The coming-home scene, played before `scene`, the lines of each part together and the parts in the order of `home_part`. Empty:
+             *     there is none.
              */
-            home: components["schemas"]["Line"][];
+            home: components["schemas"]["HomeLine"][];
             scene: components["schemas"]["Scene"] | null;
             end: components["schemas"]["End"] | null;
             /** Ended */

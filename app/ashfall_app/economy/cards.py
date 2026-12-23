@@ -14,6 +14,7 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift
+from .fires import taken_along
 from .food import fed
 from .stages import between, finished, goes, needs_met, own_days, price
 from .state import CardState, Economy, Finished, Trip
@@ -59,15 +60,11 @@ def _short(town: Town, card: Card) -> bool:
     return any(n - pile.get(store, 0) > amount_in(town.economy, store) for store, n in asks(town, card, _goes_now(town, card)).items())
 
 
-AT_ONCE = frozenset(CardId(c) for c in ("near_walk", "far_walk", "door_fight"))
-"""Cards with outcomes that finish as soon as they open (EN109). No field in the sheets tells them apart."""
-
-
 def _taps(card: Card, facts: Facts) -> bool:
     """A card with stages that the player does, and one whose outcome a crew brings, wait to be sent (ruling 339). A party's own is
     whoever picks it."""
     mine = card.stages is not None and isinstance(card.doer, ByCrew) and card.doer.crew == PersonTarget(PLAYER)
-    rolls = bool(card.outcomes) and isinstance(card.doer, ByCrew) and card.id not in AT_ONCE
+    rolls = bool(card.outcomes) and isinstance(card.doer, ByCrew) and not card.at_once
     return not card.at_dawn and (mine or rolls or bool(own_days(card, facts)))
 
 
@@ -112,7 +109,10 @@ def started(town: Town) -> Economy:
     """Every stage that can start does, in the order they pay. Each sees what the ones before it took."""
     for card in town.order(town):
         if is_open(town, card) and between(state_of(town.economy, card.id), card) and not waits(town, card):
+            before = state_of(town.economy, card.id).trip
             town = replace(town, economy=_start(town, card))
+            if before is None and (trip := state_of(town.economy, card.id).trip):
+                town = replace(town, economy=taken_along(town, card, trip))
     return town.economy
 
 

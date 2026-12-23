@@ -1,9 +1,9 @@
 {"person": "alexander", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "alexander", "pose": "asleep in his coat", "state": "asleep", "fit": "best", "wants": null}
 {"person": "alexander", "pose": "carrying one end of a stone", "state": "standing_stone", "fit": "best", "wants": null}
-{"person": "alexander", "pose": "holding a chisel ready", "state": "standing", "fit": "best", "wants": null}
 {"person": "alexander", "pose": "sitting, with his face washed", "state": "sitting", "fit": "best", "wants": null}
 {"person": "alexander", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "alexander", "pose": "standing ready", "state": "standing", "fit": "best", "wants": null}
 {"person": "alexander", "pose": "walking behind Hugh with a can of oil", "state": "walking", "fit": "near", "wants": "walking_oilcan"}
 {"person": "alexander", "pose": "with his bad leg out", "state": "sitting", "fit": "near", "wants": "leg_out"}
 {"person": "alexander", "pose": "with one hand on Hugh's pack", "state": "standing", "fit": "best", "wants": null}
@@ -103,7 +103,6 @@
 {"person": "baldwin", "pose": "stacking poles by the shaft", "state": "bending_wood", "fit": "near", "wants": "bending_poles"}
 {"person": "baldwin", "pose": "thumb on a notch", "state": "standing", "fit": "best", "wants": null}
 {"person": "baldwin", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
-{"person": "bedesman", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "bedesman", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "bedesman", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
 {"person": "bedesman", "pose": "asleep sitting up", "state": "asleep_sitting", "fit": "best", "wants": null}
@@ -124,7 +123,7 @@
 {"person": "behind", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "behind", "pose": "covered with Lucy's blanket", "state": "covered", "fit": "best", "wants": null}
 {"person": "behind", "pose": "covered, a small fire beside him", "state": "covered", "fit": "best", "wants": null}
-{"person": "behind", "pose": "lying on his side, facing the wall", "state": "lying", "fit": "best", "wants": null}
+{"person": "behind", "pose": "lying on his side", "state": "lying", "fit": "best", "wants": null}
 {"person": "behind", "pose": "sitting", "state": "sitting", "fit": "best", "wants": null}
 {"person": "behind", "pose": "sitting against the outside of the wall", "state": "sitting", "fit": "best", "wants": null}
 {"person": "behind", "pose": "standing outside the gate", "state": "standing", "fit": "best", "wants": null}
@@ -133,7 +132,6 @@
 {"person": "blanche", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
 {"person": "blanche", "pose": "behind somebody who is sitting down", "state": "standing", "fit": "best", "wants": null}
 {"person": "blanche", "pose": "waiting, with everything they own", "state": "standing", "fit": "near", "wants": "standing_bundle"}
-{"person": "bridget", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "bridget", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "bridget", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
 {"person": "bridget", "pose": "asleep, with her stick beside her", "state": "asleep", "fit": "best", "wants": null}
@@ -177,8 +175,6 @@
 {"person": "clerk", "pose": "the same", "state": "standing", "fit": "near", "wants": "sitting_desk"}
 {"person": "clerk", "pose": "upright, stamping whatever is put in front of her", "state": "sitting", "fit": "near", "wants": "sitting_desk"}
 {"person": "constance", "pose": "adding up a column", "state": "standing", "fit": "near", "wants": "standing_paper"}
-{"person": "constance", "pose": "as before; at supper, eating with their back to the rest", "state": "sitting", "fit": "near", "wants": "sitting_bowl"}
-{"person": "constance", "pose": "as before; at supper, eating, and not looking at anybody's bowl", "state": "sitting", "fit": "near", "wants": "sitting_bowl"}
 {"person": "constance", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "constance", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
 {"person": "constance", "pose": "asleep on her back", "state": "asleep", "fit": "best", "wants": null}
@@ -253,7 +249,6 @@
 {"person": "davy", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
 {"person": "davy", "pose": "with a pack still on one shoulder", "state": "pack_standing", "fit": "best", "wants": null}
 {"person": "davy", "pose": "with his boots on", "state": "standing", "fit": "best", "wants": null}
-{"person": "denis", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "denis", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "denis", "pose": "asleep in his boots", "state": "asleep", "fit": "best", "wants": null}
 {"person": "denis", "pose": "asleep with his blanket over his head", "state": "covered", "fit": "best", "wants": null}
@@ -268,6 +263,7 @@
 {"person": "denis", "pose": "passing a stone down the row", "state": "standing_stone", "fit": "best", "wants": null}
 {"person": "denis", "pose": "roping a load down", "state": "bending", "fit": "near", "wants": "bending_load"}
 {"person": "denis", "pose": "sitting close in with the others", "state": "sitting", "fit": "best", "wants": null}
+{"person": "denis", "pose": "sitting on the end of the bench", "state": "sitting", "fit": "best", "wants": null}
 {"person": "denis", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
 {"person": "denis", "pose": "standing with a covered light, facing the way it will come", "state": "standing_covered_lamp", "fit": "best", "wants": null}
 {"person": "denis", "pose": "sweeping ash off the step", "state": "bending_broom", "fit": "best", "wants": null}
@@ -275,7 +271,6 @@
 {"person": "denis", "pose": "walking with a stone in his arms", "state": "walking", "fit": "near", "wants": "walking_stone"}
 {"person": "denis", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
 {"person": "door_reader", "pose": "reading the pegs aloud", "state": "standing_paper", "fit": "best", "wants": null}
-{"person": "edith", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "edith", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "edith", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
 {"person": "edith", "pose": "asleep until noon, then at the rack", "state": "asleep", "fit": "best", "wants": null}
@@ -332,10 +327,6 @@
 {"person": "elder", "pose": "sitting on a box, with a bowl in her lap", "state": "sitting_bowl", "fit": "best", "wants": null}
 {"person": "elder", "pose": "sitting, with her hands in her sleeves", "state": "sitting", "fit": "best", "wants": null}
 {"person": "elder", "pose": "sitting, with split sticks laid out in front of her", "state": "sitting_wood", "fit": "best", "wants": null}
-{"person": "elizabeth", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
-{"person": "elizabeth", "pose": "as before; at meals, at the far end, on the bench beside Constance", "state": "sitting_bowl", "fit": "best", "wants": null}
-{"person": "elizabeth", "pose": "as before; at supper, eating", "state": "sitting_bowl", "fit": "best", "wants": null}
-{"person": "elizabeth", "pose": "as before; at supper, eating with their back to the rest", "state": "sitting_bowl", "fit": "best", "wants": null}
 {"person": "elizabeth", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "elizabeth", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
 {"person": "elizabeth", "pose": "asleep, curled round it", "state": "asleep", "fit": "near", "wants": "asleep_curled"}
@@ -367,7 +358,6 @@
 {"person": "etheldreda", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
 {"person": "etheldreda", "pose": "at a loom", "state": "standing", "fit": "near", "wants": "standing_loom"}
 {"person": "etheldreda", "pose": "waiting, with everything they own", "state": "standing", "fit": "near", "wants": "standing_bundle"}
-{"person": "florence", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "florence", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "florence", "pose": "asleep in the ring of setters", "state": "asleep", "fit": "best", "wants": null}
 {"person": "florence", "pose": "asleep in the ring of setters, with one hand on the housing", "state": "asleep", "fit": "best", "wants": null}
@@ -393,7 +383,6 @@
 {"person": "florence", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
 {"person": "florence", "pose": "washing her hands", "state": "bending", "fit": "near", "wants": "washing"}
 {"person": "florence", "pose": "watching the colour of the fire", "state": "standing", "fit": "best", "wants": null}
-{"person": "francisca", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "francisca", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "francisca", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
 {"person": "francisca", "pose": "asleep, curled up", "state": "asleep", "fit": "near", "wants": "asleep_curled"}
@@ -410,7 +399,6 @@
 {"person": "francisca", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
 {"person": "francisca", "pose": "walking a few steps behind Giles", "state": "walking", "fit": "best", "wants": null}
 {"person": "francisca", "pose": "with a bowl in her lap", "state": "sitting", "fit": "near", "wants": "sitting_bowl"}
-{"person": "giles", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "giles", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "giles", "pose": "asleep in his coat, or at the gate", "state": "asleep", "fit": "best", "wants": null}
 {"person": "giles", "pose": "asleep in the ring of setters", "state": "asleep", "fit": "best", "wants": null}
@@ -532,7 +520,6 @@
 {"person": "isabella", "pose": "stirring something in a pan", "state": "bending_spoon", "fit": "best", "wants": null}
 {"person": "isabella", "pose": "waiting for Hugh, with a wide hat in her hand", "state": "standing", "fit": "near", "wants": "standing_hat"}
 {"person": "isabella", "pose": "weighing salt", "state": "standing", "fit": "near", "wants": "standing_scales"}
-{"person": "ivo", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "ivo", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "ivo", "pose": "asleep against Thomasina", "state": "asleep_sitting", "fit": "best", "wants": null}
 {"person": "ivo", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
@@ -580,8 +567,6 @@
 {"person": "joan", "pose": "sitting up, lips moving", "state": "sitting", "fit": "best", "wants": null}
 {"person": "joan", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
 {"person": "joan", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
-{"person": "john", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
-{"person": "john", "pose": "as before; at supper, with his bowl on his knee", "state": "sitting_bowl", "fit": "best", "wants": null}
 {"person": "john", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "john", "pose": "asleep in his clothes", "state": "asleep", "fit": "best", "wants": null}
 {"person": "john", "pose": "asleep in the ring of setters", "state": "asleep", "fit": "best", "wants": null}
@@ -781,7 +766,6 @@
 {"person": "magdalen", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
 {"person": "magdalen", "pose": "waiting, with everything they own", "state": "standing", "fit": "near", "wants": "standing_bundle"}
 {"person": "magdalen", "pose": "with a knotted string", "state": "standing", "fit": "near", "wants": "standing_cord"}
-{"person": "marian", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "marian", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "marian", "pose": "asleep in a row, in their boots", "state": "asleep", "fit": "best", "wants": null}
 {"person": "marian", "pose": "asleep in her boots", "state": "asleep", "fit": "best", "wants": null}
@@ -820,7 +804,6 @@
 {"person": "marian", "pose": "walking with a pack on; hood down after the third mark", "state": "pack_walking", "fit": "best", "wants": null}
 {"person": "marian", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
 {"person": "marian", "pose": "working", "state": "bending", "fit": "best", "wants": null}
-{"person": "martin", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "martin", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "martin", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
 {"person": "martin", "pose": "asleep sitting up against the bellows; with a blanket, and a bucket under the arm, if o_martin_home=left", "state": "asleep_sitting", "fit": "best", "wants": null}
@@ -878,7 +861,6 @@
 {"person": "martin", "pose": "with the seal in a rag", "state": "standing", "fit": "near", "wants": "standing_seal"}
 {"person": "martin", "pose": "working", "state": "bending", "fit": "best", "wants": null}
 {"person": "martin", "pose": "working, and looking up at Lewis when Lewis looks down", "state": "bending", "fit": "best", "wants": null}
-{"person": "mary", "pose": "as before, with a wet cloth folded on the shelf beside her", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "mary", "pose": "as that work's, or stirring", "state": "standing", "fit": "near", "wants": "as_card"}
 {"person": "mary", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "mary", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
@@ -941,7 +923,6 @@
 {"person": "nest", "pose": "unloading the cart", "state": "bending", "fit": "near", "wants": "bending_load"}
 {"person": "nest", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
 {"person": "nest", "pose": "with nothing in her hands", "state": "standing", "fit": "best", "wants": null}
-{"person": "nicholas", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "nicholas", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "nicholas", "pose": "asleep in a row, in their boots", "state": "asleep", "fit": "best", "wants": null}
 {"person": "nicholas", "pose": "asleep in the daytime, on his back", "state": "asleep", "fit": "best", "wants": null}
@@ -982,7 +963,6 @@
 {"person": "night_setter", "pose": "in a bunk, with one arm bound, while another minds the lamp", "state": "asleep", "fit": "near", "wants": "bound_arm"}
 {"person": "night_setter", "pose": "sitting up with the lamp", "state": "sitting", "fit": "near", "wants": "sitting_lamp"}
 {"person": "night_walker", "pose": "sitting up in a bunk", "state": "propped", "fit": "best", "wants": null}
-{"person": "oliver", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "oliver", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "oliver", "pose": "asleep beside his tools", "state": "asleep", "fit": "best", "wants": null}
 {"person": "oliver", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
@@ -1041,8 +1021,6 @@
 {"person": "piers", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
 {"person": "piers", "pose": "with a finger in a book", "state": "standing_book", "fit": "best", "wants": null}
 {"person": "piers", "pose": "working", "state": "bending", "fit": "best", "wants": null}
-{"person": "player", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
-{"person": "player", "pose": "as before, with the hood up", "state": "sitting", "fit": "best", "wants": null}
 {"person": "player", "pose": "as that card's", "state": "standing", "fit": "near", "wants": "as_card"}
 {"person": "player", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "player", "pose": "asleep in a blanket in the ring of setters", "state": "asleep", "fit": "best", "wants": null}
@@ -1067,6 +1045,7 @@
 {"person": "player", "pose": "standing just inside it, with a lamp", "state": "standing_lamp", "fit": "best", "wants": null}
 {"person": "player", "pose": "standing next to Anne when there's a peg to look at", "state": "standing", "fit": "best", "wants": null}
 {"person": "player", "pose": "standing, back to a tree or a stake", "state": "standing", "fit": "best", "wants": null}
+{"person": "player", "pose": "standing, with the hood up", "state": "standing", "fit": "best", "wants": null}
 {"person": "player", "pose": "the same", "state": "standing", "fit": "best", "wants": null}
 {"person": "player", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
 {"person": "player", "pose": "walking in front, with the lamp", "state": "lamp_walking", "fit": "best", "wants": null}
@@ -1097,7 +1076,6 @@
 {"person": "prudence", "pose": "waiting for the player's word", "state": "standing", "fit": "best", "wants": null}
 {"person": "prudence", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
 {"person": "prudence", "pose": "with the party", "state": "standing", "fit": "best", "wants": null}
-{"person": "ralph", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "ralph", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "ralph", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
 {"person": "ralph", "pose": "asleep under one blanket with their spade beside them", "state": "asleep", "fit": "best", "wants": null}
@@ -1124,7 +1102,6 @@
 {"person": "reginald", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
 {"person": "reginald", "pose": "waiting, with everything they own", "state": "standing", "fit": "near", "wants": "standing_bundle"}
 {"person": "reginald", "pose": "walking backwards", "state": "walking", "fit": "best", "wants": null}
-{"person": "richard", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "richard", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "richard", "pose": "asleep in the morning, then cutting poles", "state": "asleep", "fit": "best", "wants": null}
 {"person": "richard", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
@@ -1186,7 +1163,6 @@
 {"person": "robert", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
 {"person": "robert", "pose": "swinging an axe at a stump", "state": "standing_axe", "fit": "near", "wants": "bending_axe"}
 {"person": "robert", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
-{"person": "sorrel", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "sorrel", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "sorrel", "pose": "asleep against it", "state": "asleep_sitting", "fit": "best", "wants": null}
 {"person": "sorrel", "pose": "asleep under a town blanket", "state": "asleep", "fit": "best", "wants": null}
@@ -1283,11 +1259,10 @@
 {"person": "thomasina", "pose": "sitting, one hand on the cat", "state": "sitting", "fit": "near", "wants": "sitting_cat"}
 {"person": "thomasina", "pose": "standing outside the gate", "state": "standing", "fit": "best", "wants": null}
 {"person": "thomasina", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
-{"person": "thomasina", "pose": "with a hand on his shoulder; afterwards as before", "state": "standing", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "with a hand on his shoulder", "state": "standing", "fit": "best", "wants": null}
 {"person": "thomasina", "pose": "with one eye on Grace", "state": "standing", "fit": "best", "wants": null}
 {"person": "thomasina", "pose": "wringing out a cloth", "state": "sitting", "fit": "near", "wants": "sitting_cloth"}
 {"person": "thompson", "pose": "a step back from the stone", "state": "standing", "fit": "best", "wants": null}
-{"person": "thompson", "pose": "as before, with the daybook shut on his knee", "state": "sitting_book", "fit": "best", "wants": null}
 {"person": "thompson", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "thompson", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
 {"person": "thompson", "pose": "asleep, with his coat on", "state": "asleep", "fit": "best", "wants": null}
@@ -1329,9 +1304,6 @@
 {"person": "toby", "pose": "watching where the stone crew put their feet", "state": "standing", "fit": "best", "wants": null}
 {"person": "town_guard", "pose": "standing with a spear", "state": "standing_spear", "fit": "best", "wants": null}
 {"person": "town_guard", "pose": "the same, with a blanket on", "state": "blanket_standing", "fit": "near", "wants": "blanket_spear"}
-{"person": "ulric", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
-{"person": "ulric", "pose": "as before; at supper, eating with their back to the rest", "state": "sitting_bowl", "fit": "best", "wants": null}
-{"person": "ulric", "pose": "as before; at supper, on the bench beside Constance", "state": "sitting_bowl", "fit": "best", "wants": null}
 {"person": "ulric", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "ulric", "pose": "asleep in his coat", "state": "asleep", "fit": "best", "wants": null}
 {"person": "ulric", "pose": "asleep in it, with the door shut", "state": "asleep", "fit": "best", "wants": null}
@@ -1341,6 +1313,7 @@
 {"person": "ulric", "pose": "awake, next to the stack", "state": "sitting", "fit": "best", "wants": null}
 {"person": "ulric", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
 {"person": "ulric", "pose": "knocking a stake in", "state": "standing_hammer", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "loading a cart", "state": "bending", "fit": "near", "wants": "bending_load"}
 {"person": "ulric", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
 {"person": "ulric", "pose": "pointing stakes, his right foot out in front of him", "state": "bound_foot_sitting", "fit": "near", "wants": "sitting_knife"}
 {"person": "ulric", "pose": "putting a stake straight", "state": "bending", "fit": "near", "wants": "bending_stake"}
@@ -1365,7 +1338,6 @@
 {"person": "ursula", "pose": "mending a net hung on the rail", "state": "standing_net", "fit": "best", "wants": null}
 {"person": "ursula", "pose": "mending one", "state": "sitting_net", "fit": "best", "wants": null}
 {"person": "ursula", "pose": "sitting down, mending a net", "state": "sitting_net", "fit": "best", "wants": null}
-{"person": "vincent", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
 {"person": "vincent", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "vincent", "pose": "asleep in a chair", "state": "asleep_sitting", "fit": "best", "wants": null}
 {"person": "vincent", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}

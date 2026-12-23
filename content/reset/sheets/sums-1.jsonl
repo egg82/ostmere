@@ -262,8 +262,6 @@
 {"stretch": "ii-4", "from": "the meals Marian asks for a cart, as in r_hers_cart", "source": "24"}
 {"stretch": "ii-4", "from": "the meals stored in the hall, 100 or all of it if there is less", "source": "min(100, store:meals)"}
 {"stretch": "ii-4", "from": "what shore_hall pays, in long poles", "source": "pays:shore_hall.long_poles"}
-{"stretch": "ii-5", "from": "a question Sorrel asked the player", "source": "game:sorrel_question_player"}
-{"stretch": "ii-5", "from": "a question Sorrel asked this player's town", "source": "game:sorrel_question_town"}
 {"stretch": "ii-5", "from": "carry_half's hand-hours", "source": "work:carry_half"}
 {"stretch": "ii-5", "from": "days left on the season card", "source": "game:season_days_left"}
 {"stretch": "ii-5", "from": "days until Edith's three weeks are up", "source": "game:rest_days_edith"}
@@ -288,9 +286,6 @@
 {"stretch": "ii-5", "from": "unsinged pelts at eleven", "source": "gives:B23.wolf_pelts"}
 {"stretch": "ii-5", "from": "unsinged pelts from the yard", "source": "gives:B23.wolf_pelts"}
 {"stretch": "ii-5", "from": "weeks Lettice is off her feet", "source": "rate:ii-5/r_lettice_weeks"}
-{"stretch": "ii-5", "from": "what the player answered", "source": "game:sorrel_answer"}
-{"stretch": "ii-5", "from": "what they said", "source": "game:sorrel_answer"}
-{"stretch": "ii-5", "from": "who answered it", "source": "game:sorrel_who_answered"}
 {"stretch": "ii-5", "from": "wolf hair B23 takes", "source": "takes:B23.wolf_hair"}
 {"stretch": "ii-5", "from": "wolves a night's meat brings in", "source": "2"}
 {"stretch": "ii-5", "from": "wolves in the far pack", "source": "pays:far_pack.singed_coats"}

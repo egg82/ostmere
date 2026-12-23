@@ -35,14 +35,15 @@ def _parts(kind: type) -> tuple[str, ...]:
 
 
 def conditions(value: Any, *, later: bool = False) -> Iterator[tuple[Condition, bool]]:
-    """Each condition in a record, and whether it may name a later sheet's, as only `retired_by` may."""
+    """Each condition in a record, and whether it may name a later sheet's, as only `retired_by` may,
+    with the `share_to` that is read while it holds."""
     if isinstance(value, Atom | Not | Join):
         yield value, later
     elif is_dataclass(value):
         for name in _parts(type(value)):
             held = getattr(value, name)
             if held is not None and not isinstance(held, str | int | Fraction):
-                yield from conditions(held, later=isinstance(value, Standing) and name == "retired_by")
+                yield from conditions(held, later=later or isinstance(value, Standing) and name in ("retired_by", "share_to"))
     else:
         for inner in _held(value):
             yield from conditions(inner, later=later)

@@ -27,7 +27,7 @@ def made_view() -> View:
     party = Party((ANN,), odds, ((BO, kept),), None, 3600, (), (), 0, ())
     stages = tuple(StageView(i, i < 2, ((STORE, 5),), waits) for i, waits in ((1, ()), (2, ("Two dry days",)), (3, ("secret_wait",))))
     card = CardView(
-        card=CARD, lines=("Paint it.",), stage=2, stages=3, inputs=((STORE, 1, 5),), least=1, most=2, if_empty=party, settings={},
+        card=CARD, lines=("Paint it.",), stage=2, stages=3, inputs=((STORE, 1, 5),), least=1, most=2, if_empty=party, usual=(ANN,), settings={},
         back_at=None, place=SHED, group=CardGroup.CHANGED, changes=(), matters=Matters.PRICE, ready_at=None, out=(), stage_rows=stages,
         if_tapped=None, setting_rows=(), count=None, links=(), work=3600, one_tap=None)
     greyed = Refusal(Why.GREYED, line=LineKey("why_1"))

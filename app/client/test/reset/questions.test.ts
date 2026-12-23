@@ -95,7 +95,7 @@ pick(p, "a1").click(); p.main().click();
 await wait(5);
 assert.deepEqual(rows(p), ["q2", "q3"]);
 assert.equal(one(p, ".given p").textContent, "That question isn't open any more.");
-one(p, ".given .quiet-button").click();
+one(p, ".given .cross").click();
 assert.equal(p.root.querySelector(".given"), null);
 
 // three people ask it: one line for the question
@@ -159,3 +159,13 @@ const forNow = "You can change this for now.";
 const q4 = shown.view.changeable[0]!;
 const card = changeableCard({ word: (id: WordId, b?: Record<string, string>) => wordIn(shown.view, id, b) } as ScreenContext, q4);
 assert.equal(card.querySelector(".leave")?.textContent, forNow);
+
+// the message over a question's buttons says when it runs past what it shows
+p = await page(["questions"], (s) => { s.act = () => Promise.reject(new Error("offline")); });
+p.root.querySelector(".question-row")!.click();
+await wait();
+p.root.querySelectorAll(".pick").find((b) => b.getAttribute("aria-disabled") !== "true")!.click();
+Object.assign(p.root.querySelector(".moved")!, { scrollHeight: 300, clientHeight: 100, scrollTop: 0 });
+p.root.querySelector(".foot-bar")!.querySelector(".main-button")!.click();
+await wait();
+assert.equal(p.root.querySelector(".moved")!.classList.contains("more"), true);

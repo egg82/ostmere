@@ -1,0 +1,104 @@
+// The head above every screen: the goal line (SC44), the season's card (SC45), the stores and what changes each rate (SC46).
+import assert from "node:assert/strict";
+import type { Wire } from "../../src/api/reset";
+import { rateWriter } from "../../src/reset/head/rates";
+import { fakeDocument, type FakeEl } from "../fake-dom";
+import { filesIn, page, payload, wait, type Page } from "./page";
+
+const sized: (() => void)[] = [];
+Object.assign(globalThis, { ResizeObserver: class { constructor(tell: () => void) { sized.push(tell); } observe(): void { /* the test says when */ } } });
+const texts = (p: Page, s: string): string[] => p.root.querySelectorAll(s).map((n) => n.textContent);
+const one = (p: Page, s: string): FakeEl => { const n = p.root.querySelector(s); assert.ok(n, s); return n; };
+const tile = (p: Page, id: string): FakeEl => one(p, `.head-tile[data-card="${id}"]`);
+/** The goal has less room than it needs. */
+const narrow = (p: Page): void => {
+  Object.assign(document, { documentElement: { style: { setProperty: () => undefined } } });
+  Object.assign(one(p, ".goal-text"), { scrollWidth: 900, clientWidth: 300 }); for (const f of sized) f();
+};
+const view = (name: string): Wire["View"] => payload<Wire["Shown"]>(name).view;
+
+// a goal that fits and waits on a place: one tap goes there
+let p = await page(["quiet"]);
+assert.equal(one(p, ".goal-text").textContent, view("quiet").goal.text);
+assert.equal(p.root.querySelectorAll(".goal-way").length, 0);
+one(p, ".goal-line").click();
+assert.equal(one(p, ".tab[aria-current]").dataset["tab"], "town");
+
+// one that doesn't fit opens in full and closes, and has its way beside it
+p = await page(["head/hard"]);
+narrow(p);
+const line = one(p, ".goal-line");
+assert.equal(line.getAttribute("aria-expanded"), "false");
+line.click();
+assert.ok(one(p, ".goal-bar").classList.contains("open") && line.getAttribute("aria-expanded") === "true");
+line.click();
+assert.ok(!one(p, ".goal-bar").classList.contains("open"));
+one(p, ".goal-way").click();
+assert.equal(p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === "c01")!.getAttribute("aria-expanded"), "true");
+
+// one that fits and waits on nothing is no button, and one that leads out of a question closes it
+p = await page(["head/bare"]);
+assert.equal(one(p, ".goal-line").tagName.toLowerCase(), "p");
+p = await page(["questions"]);
+one(p, ".question-row").click();
+assert.equal(p.root.querySelectorAll(".question-screen").length, 1);
+one(p, ".goal-line").click();
+await wait(20);
+assert.equal(p.root.querySelectorAll(".question-screen").length, 0);
+assert.equal(one(p, ".tab[aria-current]").dataset["tab"], "town");
+
+// a scene has the goal alone, and it leads nowhere
+p = await page(["scene_taps"]);
+assert.ok(one(p, ".goal-text").textContent.length > 0 && one(p, ".head-tiles").hidden);
+assert.equal(one(p, ".goal-line").tagName.toLowerCase(), "p");
+const opening = page(["catching_up"]);
+await wait(40);
+assert.equal(fakeDocument.body.querySelectorAll(".as-it-was").length, 1);
+assert.equal(fakeDocument.body.querySelectorAll(".page-head").length, 0, "nothing in the head is known while it catches up");
+assert.equal((await opening).root.querySelectorAll(".page-head").length, 1);
+
+// the season: nothing counting, a sign, the last day
+p = await page(["quiet"]);
+assert.deepEqual(texts(p, ".season-panel > p"), ["Paint dries in half the time.", "Nothing is counting down to the next season."]);
+assert.ok(one(p, ".season-panel").hidden);
+tile(p, "season").click();
+assert.ok(!one(p, ".season-panel").hidden);
+p = await page(["head/hard"]);
+assert.equal(texts(p, ".season-panel > p").at(-1), "The long wet comes next, in 4 days at most.");
+assert.equal(one(p, ".tile-sign").textContent, "\u2192 The long wet\u2264 4 days");
+p = await page(["head/last_day"]);
+assert.equal(texts(p, ".season-panel > p").at(-1), "The long wet comes next, in a day at most.");
+
+// the stores: one card open at a time, a group for the town and each outpost, and the store that is out soonest on the tile
+p = await page(["head/hard"]);
+tile(p, "season").click();
+tile(p, "stores").click();
+assert.ok(one(p, ".season-panel").hidden && !one(p, ".stores-panel").hidden);
+assert.deepEqual(texts(p, ".store-group > .group-title"), ["Lower Example", "The mill at Farthing Bottom", "The quay"]);
+assert.deepEqual(p.root.querySelectorAll(".store-group").map((g) => g.querySelectorAll(".store-row").length), [15, 4, 4]);
+assert.equal(tile(p, "stores").querySelector(".tile-under")!.textContent, "red paint empty in 30 hours");
+assert.equal((await page(["head/bare"])).root.querySelector('.head-tile[data-card="stores"]')!.hidden, true);
+
+// each end a store can be at; one that nobody has counted has no number at all
+p = await page(["head/ends"]);
+const rows = p.root.querySelectorAll(".store-row");
+const part = (s: string): string[] => rows.map((r) => { const n = r.querySelector(s)!; return n.hidden ? "" : n.textContent; });
+assert.deepEqual(part(".store-lasts"), ["empty", "full", "", "", "", "empty in 63 days", "Not counted yet"]);
+assert.deepEqual(part(".rate-words").slice(0, 6), ["\u22120.5 an hour", "+1.3 an hour", "steady", "steady", "+5 an hour", "\u22120.004 an hour"]);
+assert.deepEqual(part(".store-have"), ["0 / 40", "40 / 40", "7 / 40", "9 / 40", "1204", "6 / 40", ""]);
+assert.ok([".store-have", ".store-rate", ".rate-list"].every((s) => rows[6]!.querySelector(s)!.hidden));
+assert.deepEqual(rows[2]!.querySelectorAll(".rate-list > li").map((n) => n.textContent), ["Nothing is changing it."]);
+
+// in every payload, what the list says adds up to what the rate says, as written
+const names = filesIn("fixtures/reset", ".json").map((f) => f.slice(0, -5));
+const number = (s: string): number => Math.round(Number(s.replace("\u2212", "-")) * 1000);
+let checked = 0;
+for (const name of names) {
+  const sent = payload<Wire["Shown"]>(name) as { view?: Wire["View"] | null };
+  for (const s of sent.view?.stores ?? []) {
+    const write = rateWriter(s);
+    assert.equal(s.sources.reduce((sum, x) => sum + number(write(x.rate)), 0), number(write(s.now?.rate ?? 0)), `${name}: ${s.name}`);
+    checked += 1;
+  }
+}
+assert.ok(names.length > 25 && checked > 150, `${names.length} payloads, ${checked} stores`);

@@ -1,0 +1,112 @@
+// The stores (SC46): the town's and each outpost's under their own names, and on a tap of a rate, everything that changes it.
+import { el, keyed, rekey, setText } from "../../ui/dom";
+import { heldAt, itemsHeld } from "../shell/amounts";
+import type { ScreenContext, View } from "../shell/screen";
+import { putNotes } from "../talk/notes";
+import type { Folded } from "./head";
+import { lasts, pressing, rateWriter, type Store } from "./rates";
+
+/** An outpost has stores of the town's names. */
+const keyOf = (s: Store): string => `${s.at_place?.id ?? ""}/${s.store}`;
+
+export function storesCard(ctx: ScreenContext): Folded {
+  const panel = el("div", "stores-panel");
+  let groups = new Map<string, Group>();
+  return {
+    panel,
+    draw(view) {
+      const places = new Map(view.stores.map((s) => [s.at_place?.id ?? "", s.at_place?.name ?? view.town]));
+      const next = keyed(panel, Array.from(places), ([id]) => id, groups, () => new Group(ctx));
+      groups = next;
+      for (const [id, name] of places) groups.get(id)!.draw(name, places.size > 1, view.stores.filter((s) => (s.at_place?.id ?? "") === id), view);
+      return view.stores.length === 0 ? null : [el("span", "tile-name", ctx.word("heading/stores")), under(ctx, view)];
+    },
+    bring: (id) => { panel.querySelector(`[data-store="${id}"]`)?.scrollIntoView({ block: "center" }); },
+  };
+}
+
+function under(ctx: ScreenContext, view: View): HTMLElement {
+  const node = el("span", "tile-under");
+  const store = pressing(ctx, view), how = store && lasts(ctx, store);
+  if (!store || !how) return node;
+  node.classList.add(how.shape);
+  node.append(el("span", "tile-may-cut", store.at_place ? `${store.name}, ${store.at_place.name}` : store.name), " ", el("span", "lasts-words", how.text));
+  return node;
+}
+
+class Group {
+  readonly node = el("section", "store-group");
+  private readonly title = el("h2", "group-title");
+  private readonly list = el("ul", "store-list");
+  private rows = new Map<string, StoreRow>();
+
+  constructor(private readonly ctx: ScreenContext) {
+    this.node.append(this.title, this.list);
+  }
+
+  draw(name: string, named: boolean, stores: Store[], view: View): void {
+    setText(this.title, name);
+    this.title.hidden = !named;
+    this.rows = keyed(this.list, stores, keyOf, this.rows, () => new StoreRow(this.ctx));
+    for (const s of stores) this.rows.get(keyOf(s))!.draw(s, view);
+  }
+}
+
+class StoreRow {
+  readonly node = el("li", "store-row");
+  private readonly name = el("span", "store-name");
+  private readonly how = el("span", "store-lasts");
+  private readonly have = el("span", "store-have");
+  private readonly rate = el("button", "store-rate");
+  private readonly written = el("span", "rate-words");
+  private readonly asks = el("span", "heard-only");
+  private readonly why = el("ul", "rate-list");
+  private readonly notes = el("div", "store-notes");
+  private sources = new Map<string, { node: HTMLElement }>();
+  private open = false;
+
+  constructor(private readonly ctx: ScreenContext) {
+    this.rate.type = "button";
+    this.rate.append(this.written, this.asks);
+    this.rate.addEventListener("click", () => { this.open = !this.open; this.fold(); });
+    this.node.append(this.name, " ", this.have, " ", this.how, " ", this.rate, this.why, this.notes);
+    this.fold();
+  }
+
+  private fold(): void {
+    this.rate.setAttribute("aria-expanded", String(this.open));
+    this.why.hidden = !this.open;
+  }
+
+  draw(store: Store, view: View): void {
+    this.node.dataset["store"] = store.store;
+    // an outpost's store has the same name: the note is on the town's, or on the only one there is
+    const first = view.stores.find((s) => s.store === store.store) === store;
+    putNotes(this.notes, first ? this.ctx.notes.beside(this.ctx, view, "store", store.store) : []);
+    const { ctx } = this, how = lasts(ctx, store), write = rateWriter(store);
+    this.name.replaceChildren(store.name, ...(store.new ? [" ", el("span", "news", ctx.word("new_entry"))] : []));
+    this.how.className = `store-lasts ${how?.shape ?? ""}`;
+    this.how.replaceChildren(...(how ? [el("span", "lasts-words", how.text)] : store.now ? [] : [ctx.word("not_counted")]));
+    this.have.hidden = this.rate.hidden = store.now === null;
+    if (store.now === null) { this.open = false; this.fold(); return; }
+    const n = itemsHeld(heldAt(store.now, ctx.now()));
+    setText(this.have, store.cap === null ? n : ctx.word("amount", { n, cap: itemsHeld(store.cap) }));
+    setText(this.written, store.now.rate === 0 ? ctx.word("steady") : ctx.word("per_hour", { n: write(store.now.rate) }));
+    setText(this.asks, `. ${ctx.word("heading/rate_of", { store: store.name })}`);
+    this.drawWhy(store, write);
+  }
+
+  private drawWhy(store: Store, write: (rate: number) => string): void {
+    if (store.sources.length === 0) {
+      this.sources.clear();
+      this.why.replaceChildren(el("li", "", this.ctx.word("rate_none")));
+      return;
+    }
+    this.sources = rekey(store.sources, (s) => s.source, this.sources, () => ({ node: el("li", "rate-source") }));
+    this.why.replaceChildren(...store.sources.map((s) => {
+      const { node } = this.sources.get(s.source)!;
+      node.replaceChildren(el("span", "", s.name), " ", el("span", "source-rate", write(s.rate)));
+      return node;
+    }));
+  }
+}

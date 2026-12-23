@@ -4,8 +4,10 @@ from dataclasses import replace
 from ashfall_app.design.cards import Again, ByParty, Card, EachSeason
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Fact
+from ashfall_app.design.effects import Do, On
 from ashfall_app.design.ids import EffectId, PersonId
 from ashfall_app.economy.cards import Wait, send, state_of, waits
+from ashfall_app.economy.plan import plan_of
 from ashfall_app.economy.state import CardState, Trip
 from ashfall_app.economy.steps import Dawn, LightCame, apply, dawn
 from ashfall_app.economy.went import as_it_went
@@ -114,6 +116,24 @@ def test_a_real_walk_takes_its_strips_as_it_leaves(made: Catalogue) -> None:
     for count, takes in ((1, 12), (2, 12), (3, 18), (4, 24)):
         loop = begun(send(holding(**stock), walk.id, walk.doer.come[:count]), only, out=12)
         assert loop.run(1) is None and there(loop.economy, "smoked_strips") == 200 - takes
+
+
+def test_what_a_real_party_takes_along_stops_nobody(made: Catalogue) -> None:
+    for name, walk, store in (("ii-7/r_strip_meat", "walk_2", "smoked_strips"), ("iv-1/r_clerk_bread", "city_walk", "meals")):
+        rate = replace(made.effects[EffectId(name)], when=ALWAYS)
+        only, (card,) = alone(made, walk)
+        only = replace(only, effects={rate.id: rate}, cards={card.id: replace(card, inputs=(), needs={})})
+        assert isinstance(card.doer, ByParty)
+        for stock, left in ((3, 2), (0, 0)):
+            loop = begun(send(holding(**{store: stock}), card.id, card.doer.come[:1]), only, out=12)
+            assert loop.run(1) is None and state_of(loop.economy, card.id).trip and there(loop.economy, store) == left
+
+
+def test_only_a_walk_in_the_open_has_its_food_set(made: Catalogue) -> None:
+    """Ruling 342: a rate that sets a need stands in for a card's price in that store."""
+    sets = {card for card, effects in plan_of(made).with_card.items() for e in effects if e.on is On.NEED and e.op is Do.SET}
+    walks = {"walk_1", "walk_2", "walk_3", "walk_4", "walk_5", "walk_6", "walk_far", "walk_steam"}
+    assert sets & walks and sets <= walks
 
 
 def test_each_burn_is_one_tap_and_two_days(made: Catalogue) -> None:

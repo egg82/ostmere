@@ -2,6 +2,7 @@
 // paid. An answer that can still be changed is the same page. The reply is the scene that comes in the server's answer.
 import type { Wire } from "../../api/reset";
 import { el, setText, tapFeedback } from "../../ui/dom";
+import { MoreCue } from "../../ui/morecue";
 import { noAnswer, whyNot } from "../shell/refusal";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { answersOf, type Answers } from "./answers";
@@ -19,6 +20,7 @@ class QuestionScreen implements Screen {
   private readonly text = el("div", "question-text");
   /** Says why the last confirm wasn't done. */
   private readonly moved = el("p", "moved");
+  private readonly movedCue = new MoreCue(this.moved, this.moved);
   private readonly side = el("div", "question-side");
   private readonly chosen = el("p", "chosen");
   private readonly back = el("button", "quiet-button");
@@ -64,7 +66,8 @@ class QuestionScreen implements Screen {
     }
     setText(this.back, this.ctx.word("back"));
     setText(this.find, this.ctx.word("answer"));
-    this.text.replaceChildren(...(isChange(asked) ? [] : [whoAsks(this.ctx, asked, view)]), ...asked.paragraphs.map((t) => el("p", "", t)));
+    this.text.replaceChildren(...(isChange(asked) ? [] : [whoAsks(this.ctx, asked, view)]), ...asked.paragraphs.map((t) => el("p", "", t)),
+      ...this.ctx.notes.beside(this.ctx, view, "question", asked.question));
     this.answers = answersOf(this.ctx, { answers: asked.answers, change: isChange(asked), pick: (a) => this.pick(a) });
     this.side.replaceChildren(this.answers.node, ...this.after(asked));
     this.node.classList.toggle("wide", this.answers.node.className === "sides");
@@ -115,6 +118,7 @@ class QuestionScreen implements Screen {
     } catch {
       this.unanswered = true;
       noAnswer(ctx, this.moved, this.confirm);
+      this.movedCue.update();
       return;
     } finally {
       this.sending = false;
@@ -122,6 +126,7 @@ class QuestionScreen implements Screen {
     }
     if (!refused) return ctx.asking.close(picked);
     setText(this.moved, whyNot(ctx, refused));
+    this.movedCue.update();
     ctx.done();
     this.node.querySelector<HTMLElement>(`[data-answer="${picked.answer}"]`)?.focus({ preventScroll: true });
   }
