@@ -183,3 +183,13 @@ def test_a_rule_and_a_dry_store_on_the_way_split_anywhere(cut: int) -> None:
     whole = played([end])
     assert whole.pauses and there(whole, "wood") >= 6
     assert played([*sorted(random.Random(cut).sample(range(1, end), 10)), end]) == whole
+
+
+def test_the_share_of_a_card_gone_for_good_goes_to_the_one_the_sheets_name() -> None:
+    old = gone("cut", "saw")
+    assert old.standing
+    old = replace(old, standing=replace(old.standing, share_to=(Case(ALWAYS, CardId("mill")),)))
+    made = small(cards=(DIG, old, line("mill", {"wood": 4})))
+    before, now = (town(made, mix("m", dig=5000, cut=5000), days={"player": "m"}, facts=facts).now().table.each[PLAYER]
+                   for facts in (OPEN, {**OPEN, (Fact.SEEN, "saw"): True}))
+    assert before == {"dig": Fraction(1, 2), "cut": Fraction(1, 2)} and now == {"dig": Fraction(1, 2), "mill": Fraction(1, 2)}
