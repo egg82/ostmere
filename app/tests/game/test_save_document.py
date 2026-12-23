@@ -79,10 +79,16 @@ def test_what_is_not_a_save_is_refused(path: tuple[str, ...], to: object, says: 
     assert says in str(e.value)
 
 
-@pytest.mark.parametrize("text", ["", "[]", "{", '{"format":1}', '{"format":1,"format":1}', "NaN"])
+@pytest.mark.parametrize("text", ["", "[]", "{", '{"format":1}', "NaN"])
 def test_text_that_is_no_save_is_refused(text: str):
     with pytest.raises(SaveFormatError):
         decode(text)
+
+
+def test_a_name_that_is_there_twice_is_refused():
+    text = encode(small_save())
+    with pytest.raises(SaveFormatError, match="twice"):
+        decode(text.replace('"actions":', '"actions":1,"actions":', 1))
 
 
 def test_a_missing_field_is_refused():

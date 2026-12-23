@@ -45,6 +45,13 @@ def on_day(day: int, hour: int = 1) -> int:
     return FIRST + (day - 1) * DAY + hour * 3_600
 
 
+@pytest.mark.parametrize(("second_of_day", "dawn_in"), [
+    (DAWN_HOUR * 3_600, DAY), (DAWN_HOUR * 3_600 - 1, 1), (0, DAWN_HOUR * 3_600), (DAY - 1, DAWN_HOUR * 3_600 + 1),
+])
+def test_a_save_that_begins_at_dawn_waits_a_day_for_its_first(second_of_day: int, dawn_in: int):
+    assert first_dawn(second_of_day) == dawn_in
+
+
 def test_ten_days_away_move_days_by_ten_and_visited_by_one():
     there = come(Calendar(FIRST), on_day(1)).calendar
     then = since(there)
