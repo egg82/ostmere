@@ -3,12 +3,13 @@ anything else moves."""
 from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
+from ..design.records import Beat
 from ..economy.state import Finished
 from ..economy.steps import Dawn, Step, Stop, Watched
 from ..economy.went import went
 from ..story import steps
 from ..story.state import Finish
-from . import calendar
+from . import blanks, calendar
 from .calendar import next_dawn, since
 from .joint import facts_of, settled, taken_in
 from .known import Seam
@@ -27,7 +28,7 @@ def go(save: Save, catalogue: Catalogue, to: int, seam: Seam, stop: Stop | None 
     """Up to `to` and through all that happens at it, a dawn included. At one instant it is what finishes, then the dawn, then what
     begins. A `to` before the save's own time is read as that. `stop` is asked after each step, so some of the way is always made."""
     to, finished = max(to, save.economy.time), list[Finished]()
-    save = settled(save, catalogue, seam)
+    save = landed(settled(save, catalogue, seam), catalogue, seam)
     while True:
         due = next_dawn(save.calendar)
         step = seam.run(save.economy, catalogue, facts_of(save, catalogue, seam), min(to, due), save.seed, catalogue.settles_by)
@@ -63,7 +64,24 @@ def kept(save: Save, catalogue: Catalogue, step: Step, seam: Seam) -> Save:
     for sets in step.sets:
         told = steps.put(save.story, catalogue, facts_of(save, catalogue, seam), sets, since(save.calendar))
         save = settled(replace(save, story=told.story), catalogue, seam)
-    return settled(save, catalogue, seam)
+    return landed(settled(save, catalogue, seam), catalogue, seam)
+
+
+def landed(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
+    """Every scene whose instant this is, played now with all it does (ruling 460), and those that these bring. `save` is settled."""
+    if not catalogue.lands_now:
+        return save
+    while beats := steps.landing(save.story, catalogue, facts_of(save, catalogue, seam), since(save.calendar)):
+        for beat in beats:
+            save = _landed(save, catalogue, beat, seam)
+    return save
+
+
+def _landed(save: Save, catalogue: Catalogue, beat: Beat, seam: Seam) -> Save:
+    known, facts = seam.known(save.economy, catalogue), facts_of(save, catalogue, seam)
+    told = steps.land(save.story, catalogue, facts, beat, since(save.calendar), lambda store: known.store(store, facts),
+                      blanks.numbers(save, catalogue, seam))
+    return settled(taken_in(save, catalogue, told, seam)[1], catalogue, seam)
 
 
 def _dawned(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
