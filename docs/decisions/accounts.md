@@ -20,6 +20,12 @@ devices. With the cookie on cross-site requests, writes are held to this site by
 Origin naming this host), never by SameSite. Safari refuses cookies in a cross-site frame, so the embedded game keeps
 no session there and cannot be played; those players play at the game's own address. No token-in-storage fallback.
 
+## One town an account, in the new game
+
+The new game (`docs/design/reset-build.md`) gives an account one town where today's gives several saves. Two accounts that
+each have a town can't be merged: the join is refused. An account whose town has had an action in it is never pruned as
+unused.
+
 ## Accounts, logs and reminders, as built
 
 How these stand today, moved from their rows in `systems.md`.
