@@ -58,7 +58,7 @@ def opening() -> Opening:
 @cache
 def day_one() -> Opening:
     """The opening and day one alone: the order cards this player and day one's take. Day two's player takes day two's
-    by its own policy (tests/daytwo/play/policy.py)."""
+    by its own policy."""
     return load_opening(chapters=(DAY_ONE,))
 
 
