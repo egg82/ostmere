@@ -69,6 +69,12 @@ class Town:
         """Every store's cap reads it, and it takes a look at every card."""
         return _asked(self)
 
+    @cached_property
+    def builds(self) -> tuple[Card, ...]:
+        """Builds on screen that are between stages. One that `needs` something else first still fills its pile (EN20)."""
+        return tuple(c for c in self.plan.builds if between(state := self.economy.cards.get(c.id, CardState()), c)
+                     and not shut(self, c) and (state.trip is not None or self.facts.holds(c.when)))
+
 
 def lesser_heat_now(town: Town) -> bool:
     """The held working gives the forge only its lesser need. Never yet: item S3 brings the working's feeds (EN58)."""
@@ -220,7 +226,7 @@ def _room(town: Town, caps: tuple[Effect, ...], opens: Fraction) -> Fraction:
 
 def _asked(town: Town) -> Mapping[StoreId, Fraction]:
     """The largest that one stage of an open build, or one answer to an open question, takes of each store."""
-    single = [price(card, town.facts) for card in open_builds(town)]
+    single = [price(card, town.facts) for card in town.builds]
     for question in town.plan.catalogue.questions.values():
         for answer in question.answers if town.facts.value((Fact.OPEN, question.id)) else ():
             cost: dict[StoreId, Fraction] = {}
@@ -236,16 +242,10 @@ def _asked(town: Town) -> Mapping[StoreId, Fraction]:
     return out
 
 
-def open_builds(town: Town) -> list[Card]:
-    """Builds on screen that are between stages. One that `needs` something else first still fills its pile (EN20)."""
-    return [c for c in town.plan.builds if between(state := town.economy.cards.get(c.id, CardState()), c)
-            and not shut(town, c) and (state.trip is not None or town.facts.holds(c.when))]
-
-
 def wanting(town: Town) -> Mapping[tuple[CardId, StoreId], int]:
     """What each open build's pile still wants of its next stage, in engine units."""
     out: dict[tuple[CardId, StoreId], int] = {}
-    for card in open_builds(town):
+    for card in town.builds:
         pile = town.economy.cards.get(card.id, CardState()).pile
         for store, n in price(card, town.facts).items():
             if (left := int(n * QUANTITY_SCALE) - pile.get(store, 0)) > 0:
