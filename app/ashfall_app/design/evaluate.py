@@ -1,5 +1,4 @@
 """What a condition tree holds, given each name's value, and the names it reads."""
-import operator
 from collections.abc import Callable
 
 from .conditions import Atom, Cases, Condition, Name, Not, Op, Value
@@ -7,7 +6,7 @@ from .conditions import Atom, Cases, Condition, Name, Not, Op, Value
 type Values = Callable[[Name], Value | frozenset[str]]
 
 _ORDER: dict[Op, Callable[[int, int], bool]] = {
-    Op.AT_LEAST: operator.ge, Op.AT_MOST: operator.le, Op.OVER: operator.gt, Op.UNDER: operator.lt}
+    Op.AT_LEAST: int.__ge__, Op.AT_MOST: int.__le__, Op.OVER: int.__gt__, Op.UNDER: int.__lt__}
 
 
 def holds(when: Condition, value: Values) -> bool:

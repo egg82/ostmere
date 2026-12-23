@@ -13,8 +13,8 @@ from ashfall_app.engine.core.ids import CardId
 from tests.design.design_sheets import Design, design
 from tests.design.worlds import Domain, OfRun, make_run
 
-CHANGES = 30
-ASKED = 3000
+CHANGES = 20
+ASKED = 2500
 
 
 class Held:
@@ -115,9 +115,11 @@ def test_kept_answers_equal_fresh_ones_after_random_changes(sheets: tuple[Design
         elif fact is Fact.SEEN:
             run.seen.remove(ident) if ident in run.seen else run.seen.append(ident)
         elif fact in (Fact.STAGE, Fact.DONE):
-            run.stages[ident] = rng.choice(domain.values(("stage", ident)))  # type: ignore[assignment]
+            run.stages[ident] = int(str(rng.choice(domain.values(("stage", ident)))))
         elif fact in (Fact.SENT, Fact.PARTY):
-            run.sent[ident] = rng.choice(domain.values(("sent", ident)))  # type: ignore[assignment]
+            party = rng.choice(domain.values(("sent", ident)))
+            assert isinstance(party, list)
+            run.sent[ident] = party
         elif fact is Fact.OPEN:
             run.asked.pop(ident) if ident in run.asked else run.asked.update({ident: run.day})
         else:

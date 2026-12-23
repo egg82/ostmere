@@ -8,7 +8,8 @@ import sheet_conditions as reader
 from sheet_model import Run, Value
 
 from ashfall_app.design.conditions import Fact, Name
-from ashfall_app.design.ids import PersonId
+from ashfall_app.design.conditions import Value as GameValue
+from ashfall_app.design.ids import PersonId, StateId
 from ashfall_app.design.records import StateKind
 from ashfall_app.engine.core.ids import CardId
 from tests.design.design_sheets import Design
@@ -25,9 +26,9 @@ class OfRun:
 
     def __init__(self, run: Run) -> None:
         self.run = run
-        self.kept: dict[str, Value] = {}
+        self.kept: dict[str, GameValue] = {}
 
-    def value(self, name: Name) -> str | int | bool | frozenset[str] | None:
+    def value(self, name: Name) -> GameValue | frozenset[str]:
         got = self.run.value(name[0].value, name[1])
         return frozenset(got) if isinstance(got, list) else got
 
@@ -68,7 +69,7 @@ class Domain:
     def _values(self, kind: str, name: str) -> list[Value]:
         top = self.top.get((kind, name), 0)
         if kind == "state":
-            state = self.design.states[name]  # type: ignore[index]
+            state = self.design.states[StateId(name)]
             if state.kind is StateKind.COUNT:
                 return list(range(top + 2))
             return [None, True, False] if state.kind is StateKind.FLAG else [None, *state.values]
@@ -107,9 +108,11 @@ def make_run(domain: Domain, rng: random.Random, names: Iterable[Name], limits: 
     parts: defaultdict[str, dict[str, Value]] = defaultdict(dict)
     for (kind, name), got in drawn.items():
         parts[kind][name] = got
-    at = {n: (NOW - d, domain.visits - int(str(parts["visited"][n] or 0)))
-          for n, d in parts["days"].items() if isinstance(d, int)}
+    at: dict[str, tuple[float, int]] = {n: (NOW - d, domain.visits - int(str(parts["visited"][n] or 0)))
+                                        for n, d in parts["days"].items() if isinstance(d, int)}
+    stages = {n: v for n, v in parts["stage"].items() if isinstance(v, int)}
+    sent = {n: v for n, v in parts["sent"].items() if isinstance(v, list)}
     base = built.reader
-    return Run(states=parts["state"], rules=base.rules, whens=base.whens, full=base.full, stages=parts["stage"],
-               sent=parts["sent"], asked={n: NOW for n, v in parts["open"].items() if v},
+    return Run(states=parts["state"], rules=base.rules, whens=base.whens, full=base.full, stages=stages,
+               sent=sent, asked={n: NOW for n, v in parts["open"].items() if v},
                seen=[n for n, v in parts["seen"].items() if v], at=at, day=NOW, visited=list(range(domain.visits)))

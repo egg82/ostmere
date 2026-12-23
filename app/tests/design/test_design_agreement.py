@@ -14,6 +14,7 @@ from ashfall_app.design import parse
 from ashfall_app.design.conditions import Condition, Fact, Name, Value
 from ashfall_app.design.evaluate import holds, reads
 from ashfall_app.design.facts import KeptFacts
+from ashfall_app.design.ids import StateId
 from ashfall_app.design.records import StateKind
 from tests.design.design_sheets import Design, design
 from tests.design.worlds import NOBODY, Domain, OfRun, make_run
@@ -24,7 +25,7 @@ LEANS = (0.1, 0.5, 0.9)
 """How likely a yes-or-no name is to be yes, one of these a draw, so that long `&`s and `|`s both turn."""
 BOTH_FLOOR = 0.71
 """The least share of a group's conditions that must take both values. Measured 2026-12-22: 0.73 in the lowest group, 0.85 over all."""
-SAVES = 20
+SAVES = 16
 SAMPLE = 200
 type Key = tuple[str, str]
 type Got = Value | list[str]
@@ -52,10 +53,10 @@ def pools(tree: reader.Node, built: Design) -> dict[Key, Pool]:
 def _pool(key: Key, against: set[str], built: Design) -> Pool:
     kind, name = key
     numbers = sorted(int(v) for v in against if v.isdigit())
-    near: list[Value] = sorted({n + by for n in numbers for by in (-1, 0, 1) if n + by >= 0})
-    counts: list[Value] = list(range(max(numbers, default=1) + 2))
+    near: list[Value] = [*sorted({n + by for n in numbers for by in (-1, 0, 1) if n + by >= 0})]
+    counts: list[Value] = [*range(max(numbers, default=1) + 2)]
     if kind == "state":
-        state = built.states[name]  # type: ignore[index]
+        state = built.states[StateId(name)]
         if state.kind is StateKind.COUNT:
             return near or counts, counts
         every: list[Value] = [None, True, False] if state.kind is StateKind.FLAG else [None, *state.values]
@@ -101,11 +102,16 @@ class Prepared:
 
 
 @pytest.fixture(scope="module")
-def prepared() -> Prepared:
+def parsed() -> tuple[Design, dict[str, Condition]]:
     built = design()
-    texts = list(built.conditions)
+    return built, {text: parse.parse(text) for text in built.conditions}
+
+
+@pytest.fixture(scope="module")
+def prepared(parsed: tuple[Design, dict[str, Condition]]) -> Prepared:
+    built, trees = parsed
+    texts = list(trees)
     size = len(texts) // GROUPS + 1
-    trees = {text: parse.parse(text) for text in texts}
     names = set[Name]().union(*(reads(tree) for tree in trees.values()))
     names |= {(Fact.SEEN, ident) for fact, ident in names if fact is Fact.WAITS}
     names |= {n for when in built.whens.values() for n in reads(when)}

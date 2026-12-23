@@ -3,7 +3,7 @@
 file is left out."""
 import json
 import re
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -23,6 +23,9 @@ AGAIN = re.compile(r"night|season:\w+")
 """A card's `again` may name a time of day or a season instead."""
 
 
+type Json = Mapping[str, Json] | list[Json] | str | int | float | None
+
+
 @dataclass
 class Design:
     sheets: list[sheet_model.Sheet]
@@ -35,8 +38,8 @@ class Design:
     states: dict[StateId, StateDef]
 
 
-def _texts(record: object) -> Iterator[str]:
-    if isinstance(record, dict):
+def _texts(record: Json) -> Iterator[str]:
+    if isinstance(record, Mapping):
         for key, value in record.items():
             if key in FIELDS and isinstance(value, str) and not (key == "again" and AGAIN.fullmatch(value)):
                 yield value
@@ -74,8 +77,8 @@ def design() -> Design:
     reader = sheet_model.Run()
     reader.add(sheets)
     states = {StateId(s["id"]): _state(s) for sheet in sheets for s in sheet["states"]}
-    for name, kind in (("away", StateKind.COUNT), ("just_back", StateKind.FLAG)):
-        states[StateId(name)] = StateDef(StateId(name), kind, (), reader.states[name], None)
+    for name, kind, start in (("away", StateKind.COUNT, 0), ("just_back", StateKind.FLAG, False)):
+        states[StateId(name)] = StateDef(StateId(name), kind, (), start, None)
     rules = {str(i): s.rule for i, s in states.items() if s.rule is not None}
     whens = {beat: parse.parse(when) for beat, when in reader.whens.items()}
     return Design(sheets, found, reader, rules, whens, states)

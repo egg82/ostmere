@@ -1,6 +1,6 @@
 """EN10: what `sets` compiles to, what a state's declaration refuses, and one pass over every `sets` in the sheets."""
 import json
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 
 import pytest
 from sheet_model import Run
@@ -10,7 +10,7 @@ from ashfall_app.design.conditions import Value
 from ashfall_app.design.ids import StateId
 from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.design.sets import applied, read_sets, set_problems
-from tests.design.design_sheets import Design, design
+from tests.design.design_sheets import Design, Json, design
 
 FLAG, CHOICE, COUNT = (StateId(n) for n in ("f", "c", "n"))
 STATES = {FLAG: StateDef(FLAG, StateKind.FLAG, (), None, None),
@@ -46,11 +46,13 @@ def test_applied_adds_to_the_value_now():
     assert applied(read_sets({"n": "+1"}), lambda _: None) == {COUNT: 1}
 
 
-def _sets(record: object) -> Iterator[dict[str, Value]]:
-    if isinstance(record, dict):
+def _sets(record: Json) -> Iterator[dict[str, Value]]:
+    if isinstance(record, Mapping):
         for key, value in record.items():
-            if key in ("sets", "unpaid_sets") and isinstance(value, dict):
-                yield value
+            if key in ("sets", "unpaid_sets") and isinstance(value, Mapping):
+                sets = {name: to for name, to in value.items() if to is None or isinstance(to, str | int)}
+                assert len(sets) == len(value), value
+                yield sets
             else:
                 yield from _sets(value)
     elif isinstance(record, list):
@@ -64,7 +66,9 @@ def built() -> Design:
 
 
 def test_every_sets_in_the_sheets_is_declared_and_applies_as_the_reader_does(built: Design):
-    found = {json.dumps(raw, sort_keys=True): raw for sheet in built.sheets for raw in _sets([sheet.head, sheet.records])}
+    found = {json.dumps(raw, sort_keys=True): raw for sheet in built.sheets
+             for record in [sheet.head, *(r for records in sheet.records.values() for r in records)]
+             for raw in _sets(record)}
     run = Run()
     run.add(built.sheets)
     start = dict(run.states)
@@ -73,7 +77,8 @@ def test_every_sets_in_the_sheets_is_declared_and_applies_as_the_reader_does(bui
         sets = read_sets(raw)
         wrong += [f"{p}: {text}" for p in set_problems(sets, built.states)]
         run.states.update(start)
-        given = applied(sets, run.states.get)
+        now = {StateId(k): v for k, v in run.states.items() if not isinstance(v, list)}
+        given = applied(sets, now.get)
         run.put(raw)
         assert {str(k): v for k, v in given.items()} == {k: run.states[k] for k in raw}, text
     assert len(found) > 100 and not wrong, wrong[:10]
