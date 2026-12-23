@@ -108,7 +108,7 @@ Serves: format.md, Cards ("a bet the player can see") and `needs`; `ii-7/play.js
 **SC26.** Every price is the one that will be charged. Where it depends on something, the card shows the one that holds now, and shows both when the player's next tap would change it.
 Serves: format.md, Cards (`inputs`); iv-6 gap 14. Carried by: Cards. Checked by: comparing price shown with price paid for every card a played save meets.
 
-**SC27.** A card that needs people lists everybody who could go. Somebody who can't is greyed with the reason, and the card says the least and most it takes, and who goes if the player sends nobody. Somebody the player hasn't met isn't listed, and is counted without a name among those who go by themselves.
+**SC27.** A card that needs people lists everybody who could go. Somebody who can't is greyed with the reason, and the card says the least and most it takes, and who goes if the player sends nobody. Somebody the player hasn't met isn't listed, and is counted without a name among those who go by themselves. Whoever goes along by the card's `with` is named among those too, after the ones who fill its places: people the player has met by name, a crew by its own name, and the player last, as "you".
 Serves: `iv-1/play.jsonl`, `city_walk`; format.md (`leaves_out`, `least`, `if_empty`). Carried by: new, the party board. Checked by: `city_walk` with one person hurt and one away.
 
 **SC28.** The odds shown are for the party as it's picked now. Beside each other name are the odds with that person along. All of it is on screen before anybody is sent.
