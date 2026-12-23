@@ -162,6 +162,21 @@ assert.deepEqual(foreseen.at(-1)!.map((a) => a.kind), ["save_mix", "run_mix"]);
 assert.ok(foreseen.at(-1)!.every((a) => a.kind !== "save_mix" || a.name), "the server refuses a new mix with no name");
 assert.equal(held(one(p, ".mix-head").querySelector(".main-button")!, "disabled"), false);
 
+// a store that fills or runs out past what the forecast looked at still says when, and one the forecast says won't, says nothing
+const beyond = async (rate: number, now: Partial<Wire["Motion"]>): Promise<string> => {
+  const shown = structuredClone(none);
+  shown.view.stores = [{ ...shown.view.stores[0]!, cap: 3_600_000_000, fills_at: null, empties_at: null, now: { since: shown.view.at, value: 0, rate: 40, limit: 3_600_000_000, ...now } }];
+  const got = { ...quicker, until_at: shown.view.at + 14 * 86_400, stores_after: [{ store: slow.store, rate, fills_at: null, empties_at: null }] };
+  const q = await opened(["quiet"], (server) => { server.open = () => Promise.resolve(shown); server.preview = () => Promise.resolve(got); });
+  press(button(q, "Add"));
+  press(one(q, ".mix-tile"));
+  await wait(200);
+  return one(q, ".store-until").textContent;
+};
+assert.equal(await beyond(1000, {}), "full in 42 days");
+assert.equal(await beyond(-1000, { value: 2_592_000_000 }), "empty in 30 days");
+assert.equal(await beyond(10_000, {}), "", "the forecast looked there and it didn't fill");
+
 // adding: the first share is an equal slice, out of the idle time and then from the others in proportion
 const card = (id: string): { kind: "card"; id: string } => ({ kind: "card", id });
 assert.deepEqual(joined([c("a", 5000), c("b", 5000)], card("z")), [c("a", 3333), c("b", 3334), c("z", 3333)]);

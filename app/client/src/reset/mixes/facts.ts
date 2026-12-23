@@ -14,11 +14,20 @@ export const percent = (bp: number): string => String(bp > 0 ? Math.max(0.1, Mat
 
 export interface StoreLine { id: string; name: string; now: string; after: string | null; way: "up" | "down" | "still" | "uncounted"; until: string; changed: boolean }
 
-function untilText(ctx: ScreenContext, s: Moving): string {
-  const at = s.fills_at ?? s.empties_at;
-  if (at === null) return s.rate === 0 ? ctx.word("steady") : "";
-  if (at <= ctx.now()) return ctx.word(s.fills_at !== null ? "full" : "store_empty");
-  return ctx.word(s.fills_at !== null ? "fills" : "empties", { d: span(at - ctx.now()) });
+/** When the store is full or out. A forecast looks only as far as `seen`: past that, the day is counted at the rate it starts with, as
+ * the view counts it for now. Nothing is said where that count lands inside what was looked at, which found no such day. */
+function untilText(ctx: ScreenContext, store: View["stores"][number], s: Moving, seen: number): string {
+  let at = s.fills_at ?? s.empties_at, full = s.fills_at !== null;
+  if (at === null) {
+    if (s.rate === 0) return ctx.word("steady");
+    full = s.rate > 0;
+    const end = full ? store.cap : 0;
+    if (end === null) return "";
+    at = ctx.now() + (end - heldAt(store.now!, ctx.now())) / s.rate;
+    if (at > ctx.now() && at <= seen) return "";
+  }
+  if (at <= ctx.now()) return ctx.word(full ? "full" : "store_empty");
+  return ctx.word(full ? "fills" : "empties", { d: span(at - ctx.now()) });
 }
 
 /** Every store, those that the edit changes first. */
@@ -29,7 +38,7 @@ export function storeLines(ctx: ScreenContext, view: View, after: Preview | null
     const was: Moving = { rate: s.now.rate, fills_at: s.fills_at, empties_at: s.empties_at };
     const as = then ?? was, hourly = rateWriter(s, as.rate);
     return {
-      id: s.store, name: s.name, now: hourly(was.rate), after: then ? hourly(then.rate) : null, until: untilText(ctx, as),
+      id: s.store, name: s.name, now: hourly(was.rate), after: then ? hourly(then.rate) : null, until: untilText(ctx, s, as, then ? after!.until_at : ctx.now()),
       way: as.rate > 0 ? "up" : as.rate < 0 ? "down" : "still", changed: then !== undefined && then.rate !== was.rate,
     };
   });
