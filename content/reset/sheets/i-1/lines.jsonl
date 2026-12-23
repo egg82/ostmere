@@ -120,7 +120,7 @@
 {"id": "return.3", "in": "return", "seq": 3, "who": "telling", "when": "martin_is=edge & !o_stay", "text": "Martin is still standing at the edge of the light. He's waiting to hear where he can sleep.", "from": "new"}
 {"id": "return.3.2", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_bank", "text": "We still don't know whose way to bank the hearth, so we've each been doing half.", "from": "new"}
 {"id": "return.3.3", "in": "return", "seq": 3, "who": "lucy", "when": "!seen:K1", "text": "Nobody's walked round the outside of this camp yet. We still don't know what's out there.", "from": "new"}
-{"id": "return.3.4", "in": "return", "seq": 3, "who": "lucy", "when": "!seen:K2", "text": "Nobody's followed that track yet. I'd like to know where it goes before something comes up it.", "from": "new"}
+{"id": "return.3.4", "in": "return", "seq": 3, "who": "lucy", "when": "!seen:K2", "text": "I'd like to know where that track goes, before something comes up it.", "from": "new"}
 {"id": "return.3.5", "in": "return", "seq": 3, "who": "lucy", "when": "!done:clay_hearth", "text": "Somebody has to finish the hearth, so we can leave a pot on.", "from": "path"}
 {"id": "return.3.6", "in": "return", "seq": 3, "who": "lucy", "when": "always", "text": "The hearth's finished, and we'll bank it tonight. Come and have your supper.", "from": "new"}
 {"id": "built_clay_hearth.1", "in": "built:clay_hearth", "seq": 1, "who": "lucy", "when": "always", "text": "The hearth's finished.", "from": "new"}
