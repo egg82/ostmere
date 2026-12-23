@@ -27,7 +27,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture` |
 | `pictures.jsonl` | one picture the game draws | `picture`, `shows`, `size`, `states`, `art` |
-| `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `when` |
+| `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `during` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
 | `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
 | `acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
@@ -243,7 +243,7 @@ game:<name>                  anything else only the game knows
 - A daily claim in hand-hours is a line of its own in the mix, filled before the shares the player sets. If there aren't the hands for it, nothing happens and nothing is owed.
 - What burns, pays or makes runs every night. What hurts, marks or cracks is rolled once for each dawn after a day the player looked in, and never for days away.
 - `days` is for how many days a rate acts from when its `when` first holds, once in the game. Days while the `when` doesn't hold aren't used up.
-- `cart_days` is the carts that a need ties up. `unit` is for the words only.
+- `cart_days` is the carts that a need ties up. `unit` is what `amount` is counted in, and it counts: 24 hand-hours are a day's work, and a percentage is of what the rate acts on.
 - A rate that is `per: season` on another rate's number acts at each turn after its `when` first held.
 - A number that is a fraction and no exact decimal is written as one, `"1/3"` or `"2/3"`, here and in a card's `work_hh` and `odds`, and is worked exactly. Every other number is exact as it stands.
 - A store opens with a cap of 36, and its cap is never less than the largest single cost asked of it while it is open. All that the season's bill can take from it at one time counts as a single cost.
@@ -364,10 +364,12 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 
 - `place` on a beat, an offer and a card is the page it belongs to. `backdrop` on a beat is the picture it plays in, and `picture` still says in words what is there.
 - `spot`, in a person's `day` and `night` and on a scene record, is where they stand. It may be a list of `{"when", "spot"}`, first match first.
+  `during` on a spot is a note for whoever draws the picture, and no condition: a spot can always be used, and a person's or a scene record's own `when` says who or what is there.
   `follows` means with whatever the words name, `work` means at the running card's spot, and `none` means nobody is drawn. A row fills in the order of
   `people.jsonl`, whoever is in the scene first, and when a picture's places are gone the rest aren't drawn. With no `day` or `night`, somebody isn't there.
 - `acts`, on a rate and on each entry of `pays`: `on` (what kind of thing), `of` (which one), `op` (`add`, `take`, `times`, `divide`, `set`), `per`, and `scope` where it
-  isn't the whole town. `for` is what `"per": "each"` counts: a state or a thing there are so many of now, which multiplies it, or a card, a beat or a raid, and then it acts once each time that happens. `amount` is never read with its sign turned. `said` means that something else does the work, and `shown` that a number is only shown.
+  isn't the whole town. `for` is what `"per": "each"` counts: a state or a thing there are so many of now, which multiplies it, or a card, a beat or a raid, and then it acts once each time that happens. A walker is each one who went on that card, the player included.
+  With `"per": "used"`, `for` is something that is used, made, moved or turned into something else, and the rate acts on each one as that happens, never times how many are in store. It is also for what is true of each one by itself, such as how long a warm stone lasts. `amount` is never read with its sign turned. `said` means that something else does the work, and `shown` that a number is only shown.
   An `amount` of `game` comes from the thing `from` names, in words for the builder.
 - `takes_over` on a rate names the older rates it replaces while its `when` holds. On a scene record it names the older scene records that aren't drawn while its `when` holds.
 - `top` on a rate that lifts a skill's top says which: `old`, `second` or `story`.
