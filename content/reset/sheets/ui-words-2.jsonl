@@ -233,8 +233,8 @@
 {"id": "rule_else", "kind": "state", "text": "Otherwise: {mix}", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_on", "kind": "state", "text": "on now", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_passed", "kind": "state", "text": "{mix} can't run, so this rule is passed over.", "where": "rules, opened from the mix bar", "serves": "SC43 SC75", "from": "new"}
-{"id": "rule_up", "kind": "button", "text": "Move up", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
-{"id": "rule_down", "kind": "button", "text": "Move down", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "rule_up", "kind": "button", "text": "Move up", "where": "rules, opened from the mix bar; the work page's list under Next", "serves": "SC75", "from": "new"}
+{"id": "rule_down", "kind": "button", "text": "Move down", "where": "rules, opened from the mix bar; the work page's list under Next", "serves": "SC75", "from": "new"}
 {"id": "delete_rule", "kind": "button", "text": "Delete rule", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rules_full", "kind": "state", "text": "There's no room for another rule.", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "nobody_here", "kind": "state", "text": "Nobody is here.", "where": "places", "serves": "SC32", "from": "new"}
