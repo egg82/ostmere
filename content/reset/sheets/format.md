@@ -313,7 +313,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - The bill ends at `o_go_on`. Its list goes from the screen with its order and its button, and so does any price in hand-hours still in the mix. Nothing falls due after that, and a guard or a ward that stands then stands for good, with its rates. The hair at the gate and the walkers' cord are no longer drawn (`wards_swept`), but what they saved is still saved.
   Rates that no line of the bill names, such as `r_sink` and the `r_tend_` rates, go on unchanged, and so does the number of raids a season.
   Every line whose `back` is `pay` counts as paid from then on, so what its `unpaid` turned off, held or cleared comes back. A guard that is `none` stays `none`, and piles that have fallen wait for `piles_again`. What `o_go_on` sets does the same for the near runs and the causeway.
-- A line's name in `ui-words.jsonl` has its `id` and the kind `bill`. A setting may have the same `id`; no other two rows do.
+- A line's name in `ui-words.jsonl` has its `id` and the kind `bill`. A setting may have the same `id`; no other two rows do. What a rate is `shown_as` has the kind `cause`.
 
 ## Rules for writers
 
@@ -358,6 +358,9 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   With `"per": "used"`, `for` is something that is used, made, moved or turned into something else, and the rate acts on each one as that happens, never times how many are in store. It is also for what is true of each one by itself, such as how long a warm stone lasts. `amount` is never read with its sign turned. `said` means that something else does the work, and `shown` that a number is only shown.
   Several rates on one figure act in this order: `set` first, then `add` and `take` in whole units, then `times` and `divide`, and last the shares (`take` with `unit` `fraction`), each off what the one before it left. A `times` that is `per: used` changes what is made and not what it takes.
   An `amount` of `game` comes from the thing `from` names, in words for the builder.
+- `shown_as` on a rate is the name of its row where a store's rate is opened up: exactly one of `{"card"}` (its label), `{"person"}` (their name) and `{"word"}`, an id of the kind `cause` in `ui-words.jsonl`. Rates of one store with the same `shown_as` are one row, with their sum.
+  It is on every rate `on` a `store`, or a `need` of one, that is `per` `hour`, `day`, `night` or `week`, and on no other. An item that `comes_by` a `claim` is no store, and a need counted in `measures` is met by a working and not from a store.
+  A `cause` has to be true of every rate that uses it.
 - `takes_over` on a rate names the older rates it replaces while its `when` holds. On a scene record it names the older scene records that aren't drawn while its `when` holds.
 - `top` on a rate that lifts a skill's top says which: `old`, `second` or `story`.
 - `sized_hh` on a skill's top is the work it takes to get there.
