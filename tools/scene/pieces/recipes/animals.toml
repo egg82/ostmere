@@ -24,3 +24,16 @@ deer_lying = ["oval 30 4 outline | at 12 37", "_doe | sub 14 26 27 9 | at 12 30"
 elk_lying = ["oval 46 5 outline | at 14 58", "_elk | sub 16 34 38 16 | at 14 43", "_elk | sub 18 50 36 12 | size 34 4 | at 17 57", "_elk | sub 0 0 32 46 | at -2 8"]
 elk_grazing = ["_elk | clear 0 0 32 33 | clear 0 30 16 12", "_elk | sub 0 20 24 20 | lean -3 | at -4 40", "_elk | sub 16 32 10 14 | at 12 34", "_elk | sub 5 2 27 22 | lean -8 | at -10 22"]
 locked = ["_elk | flip", "_elk | at 49 1"]
+
+[grey_cats]
+_cat = "1 | sub 8 17 12 18"
+cat = "_cat"
+big = "_cat | size 18 27"
+thin = "_cat | size 9 18"
+pelt = ["pegged_pelts._hide | size 11 16 | ramp wolf", "line 5 16 7 22 stonedark", "line 6 16 8 22 print"]
+
+[stone_keepers]
+_grey = "1 | ramp stone"
+standing = "_grey"
+lantern_head = ["_grey | clear 0 0 16 7", "2 | sub 3 9 10 10 | swap blue+green stone | at 1 -2"]
+sitting = ["_grey | sub 0 0 16 15 | at 0 4", "_grey | sub 0 19 16 6 | size 16 4 | at 0 18"]

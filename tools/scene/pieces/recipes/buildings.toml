@@ -39,3 +39,37 @@ bench_tilted = "bench | slope 2"
 hearth = "_hearth"
 pegs = ["rect 60 1 wooddark", "rect 1 2 woodlight | row 6 11 | at 2 0", "pegged_pelts._hide | row 2 22 | at 4 3", "pegged_pelts._hide | ramp bear | at 45 3"]
 hall = ["_boards | at 0 26", "_wall", "hearth | at 59 12", "pegs | sub 0 0 50 18 | at 5 5", "pegs | flip | sub 0 0 50 18 | at 105 5", "bench | row 2 51 | at 29 54", "table | at 32 60", "bench | row 2 51 | at 29 96"]
+
+[stake_rings]
+_stake = "1 | sub 2 0 4 12"
+_back = "_stake | each 0,8 5,4 11,2 18,1 25,2 31,4 36,8"
+_front = "_stake | each 3,13 9,16 16,17 23,16 30,13"
+ring = ["_back", "_front"]
+ring_sack = ["_back", "2 | at 12 -1", "_front"]
+_pales = ["3 | sub 13 0 47 26", "3 | sub 13 54 47 12 | at 0 26"]
+wall_1 = "_pales | sub 0 0 16 38"
+wall_2 = "_pales"
+wall_3 = "_pales | row 2 46"
+_dome = "4 | sub 4 0 88 55 | clear 0 0 3 24 | clear 81 0 7 24"
+roof = "_dome"
+store = ["wall_3 | sub 2 8 72 30 | at 8 44", "4 | sub 21 55 18 29 | at 35 45", "_dome"]
+holes = "oval 4 3 ink | each 0,8 5,4 11,2 18,1 25,2 31,4 36,8 3,13 9,16 16,17 23,16 30,13"
+
+[charcoal_clamp]
+clamp = "1 | sub 0 0 80 44 | size 40 24 | ramp mud"
+opened = ["clamp", "oval 12 8 ink | at 14 15", "rect 2 1 flame | each 17,20 21,19"]
+
+[roofless_hall]
+_back = "1 | sub 0 0 126 30"
+_front = "1 | sub 0 64 126 28 | clear 30 0 36 28"
+_planks = "1 | sub 1 64 30 28"
+_beam = "ruin_beams._beam"
+hall = ["hall_inside._boards | sub 0 0 120 44 | at 3 28", "_back", "_beam | turn | sub 0 0 6 33 | size 6 50 | each 24,18 58,18 104,18", "_front | at 0 66", "_planks | at 31 66", "_planks | sub 0 0 12 28 | at 60 66"]
+
+[larder_doors]
+latched = "1"
+_plain = "1 | swap grey+blue+green wood"
+barred = ["_plain", "rect 30 4 wood | at -1 12", "rect 30 1 woodlight | at -1 12", "rect 30 1 bark | at -1 16", "rect 2 6 stonedark | each 2,11 24,11"]
+warded = ["1", "line 0 31 27 31 ink"]
+burned = ["rect 24 26 ink | at 2 2", "1 | ramp char | clear 9 4 5 17 | clear 18 13 5 13 | speck stonedark 0.05"]
+half_rebuilt = "2 | sub 13 10 26 16"

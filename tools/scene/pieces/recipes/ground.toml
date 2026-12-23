@@ -53,3 +53,75 @@ wide = ["_wide | each 0,8 13,0 27,9 40,1 54,10", "line 62 2 76 9 wooddark", "lin
 _ounce = ["rect 3 2 print | at 1 3", "rect 1 2 print | each 0,1 2,0 4,1"]
 ounce = "_ounce | each 0,5 6,0 15,5 21,0 30,6 36,1 45,6"
 
+
+[antlers]
+_side = "1 | sub 5 3 26 21 | swap any tallow"
+_front = "2 | sub 14 3 38 20 | swap any tallow"
+ground = "_side | size 26 15"
+wall = ["rect 11 6 wood | at 13 18", "rect 11 1 woodlight | at 13 18", "_front"]
+burnt_ring = ["oval 46 22 soot", "oval 34 14 print | at 6 4", "ground | at 10 2", "rect 4 1 rust | each 8,16 24,18 33,12"]
+
+[antler_with_fungus]
+_antler = "1 | sub 18 3 13 19 | swap any tallow"
+antler = ["_antler", "2 | sub 0 1 9 5 | ramp clay | at -3 12"]
+
+[road_marker]
+_stone = "1 | halve | ramp brownstone"
+marker = ["_stone | sub 0 2 16 18 | at 0 2", "rect 12 3 stone | at 2 0", "rect 12 1 ash | at 2 0", "rect 8 9 stone | at 4 4", "rect 1 3 ink | each 5,5 7,5 9,5", "line 5 7 9 5 ink", "rect 1 3 ink | each 6,9 9,9", "rect 2 1 ink | at 7 9"]
+
+[sorrel_patch]
+_leaf = "1 | size 8 7 | mul 0.75 0.7 0.8"
+patch = "_leaf | each 6,0 17,2 28,0 0,5 11,6 23,7 34,5 6,11 18,12 29,11"
+
+[doorstone]
+bare = "1 | trim | size 34 10 | ramp stone"
+
+[marks]
+scratched = ["line 0 0 3 6 white", "line 4 0 2 5 white", "line 7 1 11 5 white", "line 11 1 8 6 white"]
+chalked = ["line 0 5 5 0 white", "line 5 0 10 5 white", "rect 1 3 white | at 5 3", "ring 4 4 white | at 13 1"]
+tallied = ["rect 1 5 soot | each 0,0 2,0 4,0 6,0", "line -1 4 7 0 soot", "rect 1 5 soot | each 11,0 13,0"]
+stamped = ["ring 9 9 red", "rect 1 5 red | at 4 2", "rect 5 1 red | at 2 4"]
+strange = ["ring 5 5 soot", "line 2 4 2 9 soot", "line 9 0 7 4 soot", "line 7 4 11 8 soot", "rect 1 1 soot | each 10,4 14,1", "line 14 8 17 3 soot", "line 17 3 20 8 soot"]
+
+[rooted_ground]
+_clod = "rect 3 2 earth"
+rooted = ["oval 44 18 earth | fade 0.8", "oval 20 9 mud | at 8 4", "oval 14 6 mud | at 25 8", "rect 3 1 clay | each 6,3 15,2 27,5 35,9 12,13 24,14", "rect 2 1 mud | each 4,8 21,3 38,7 31,13 17,15", "rect 2 2 wooddark | each 2,-1 19,-1 41,3 44,12 9,17"]
+
+[long_fire]
+_sticks = "1 | sub 14 12 24 24 | swap any wood"
+_ember = "_sticks | ramp char"
+laid = "_sticks | sub 0 6 24 12 | row 3 19"
+burnt = "laid | ramp char | speck flame 0.06 2"
+
+[filter_bed]
+_trough = "1 | swap blue sacking"
+bed = ["_trough", "rect 1 1 stone | each 5,3 9,4 14,3 18,4 21,3", "rect 1 1 ash | each 7,4 12,3 16,3"]
+
+[burned_bones]
+ground = ["oval 70 22 soot | at -3 0", "oval 40 10 ink | at 8 6", "1 | at 0 3", "rect 1 1 ash | each 5,16 22,3 44,17 58,8 30,18"]
+
+[hair_wards]
+line = ["line 0 0 26 2 ink", "line 26 2 60 0 ink"]
+cord = ["line 0 0 10 2 ink", "line 10 2 22 0 ink", "line 22 0 30 3 ink", "line 0 1 10 3 bark", "line 10 3 22 1 bark", "line 22 1 30 4 bark"]
+tuft = ["line 0 0 5 6 ink", "line 3 0 5 6 bark", "line 6 0 5 6 ink", "line 9 1 5 6 bark", "rect 3 1 cord | at 4 6"]
+comb = ["rect 10 3 bone", "rect 1 4 bone | each 0,3 2,3 4,3 6,3 9,3", "rect 10 1 straw | at 0 2"]
+
+[ore]
+_red = "1 | mul 0.95 0.72 0.72"
+small = "_red | sub 34 2 13 14"
+middle = "_red | sub 48 0 16 16"
+large = "middle | each 7,0 0,7 14,7"
+face = ["cellar._wall | sub 40 2 64 24 | ramp stone", "small | sub 0 0 13 11 | each 5,4 24,9 46,3", "middle | sub 0 0 16 13 | at 32 0"]
+
+[mud_footprints]
+prints = "1 | sub 0 4 48 20"
+
+[open_drain]
+_water = "1 | sub 0 0 72 9 | mul 1.2 1.3 1.4"
+drain = ["rect 72 15 earth", "rect 72 1 clay", "rect 72 2 mud | at 0 1", "_water | at 0 3", "rect 72 1 mud | at 0 12"]
+
+[peat]
+_turf = "1 | ramp earth"
+stack = "_turf | sub 19 3 31 21"
+tall_stack = "_turf | sub 50 0 16 28"
+bank = "2 | sub 16 56 32 24 | row 2 32 | ramp earth"

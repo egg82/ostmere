@@ -108,6 +108,8 @@ def test_planted_faults_in_a_recipe_are_caught():
     assert recipe_problems("p", {"s": "t", "t": "q.r"}, 0, False, {}) == ["p/s: t is not an earlier state", "p/t: no state q.r"]
     with pytest.raises(TypeError):
         recipe_problems("p", {"s": "1 | size 4"}, 1, False, {})
+    with pytest.raises(ValueError, match="nosuch"):
+        recipe_problems("p", {"s": "1 | swap red nosuch"}, 1, False, {})
 
 
 def test_the_builder_refuses_to_write_inside_the_repo(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):

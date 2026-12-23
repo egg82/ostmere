@@ -37,3 +37,27 @@ half = ["1 | sub 0 9 15 13 | at 0 4", "1 | sub 1 6 13 4 | upend | at 1 3"]
 small = "2 | swap yellow linen | size 11 11"
 stack = ["1 | at 8 -13", "1 | row 2 15 | at 0 0"]
 marked = ["1", "rect 11 1 bark | at 2 12"]
+
+[torn_sack]
+torn = ["1", "line 3 9 6 13 ink", "line 6 13 4 17 ink", "line 4 9 7 13 ink", "line 7 13 5 17 ink", "rect 2 1 straw | each 2,21 5,22 9,22 0,22 7,23"]
+
+[bundled_coats]
+_fold = "1 | sub 0 13 16 12"
+folded = "_fold | ramp bear"
+bundle = ["1 | sub 0 10 16 15 | turn | ramp sacking", "rect 1 15 bark | at 7 0"]
+pack = ["2", "rect 1 15 bark | each 4,6 10,6"]
+_coat = "3 | sub 4 4 9 16"
+hooks = ["rect 46 2 wood", "rect 46 1 bark | at 0 2", "_coat | ramp hide | at 4 3", "_coat | ramp bear | at 18 3", "_coat | ramp tan | at 32 3"]
+small_coat = ["_coat | size 9 10 | ramp hide", "rect 2 2 red | at 2 2", "rect 2 2 blue | at 5 3", "rect 2 2 green | at 2 6", "rect 2 2 straw | at 5 7", "rect 1 2 linen | at 4 5"]
+
+[covered_stores]
+_under = ["2 | row 3 14", "3 | row 2 14 | at 42 7"]
+covered = ["_under", "pegged_pelts._hide | size 20 15 | row 4 18 | at -2 -3", "line -2 8 71 8 cord", "rect 1 12 cord | each 12,-2 56,-2"]
+
+[fire_and_blankets]
+_ring = "long_fire._sticks | size 14 12"
+blankets = ["1 | ramp hide | at 0 0", "1 | ramp bear | at 44 0", "_ring | at 23 9"]
+
+[coat_pegs]
+_coat = "1 | sub 4 4 9 16"
+row = ["rect 60 1 wood", "rect 60 1 bark | at 0 1", "_coat | ramp hide | each 3,2 45,2", "_coat | ramp bear | at 17 2", "_coat | ramp tan | at 31 2"]

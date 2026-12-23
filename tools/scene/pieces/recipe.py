@@ -16,10 +16,12 @@ from collections.abc import Callable, Mapping, Sequence
 from PIL import Image, ImageDraw
 
 from pieces.ops import OPS, corner
-from pieces.palette import INKS
+from pieces.palette import INKS, RAMPS
 
 States = dict[str, Image.Image]
 Placed = tuple[Image.Image, int, int]
+NAMES = {"ink": INKS, "ramp": RAMPS}
+"""What an operation's word may be, by the name of its parameter."""
 SHAPES = ("rect", "oval", "ring", "line")
 
 
@@ -43,7 +45,9 @@ def shape(words: list[str]) -> Placed:
 def words_for(op: Callable[..., Image.Image], words: Sequence[str]) -> list[int | float | str]:
     """An operation's words as the types it declares; a wrong number of them is a TypeError."""
     signature = inspect.signature(op, eval_str=True)
-    signature.bind(None, *words)
+    for name, word in signature.bind(None, *words).arguments.items():
+        if name in NAMES and word not in NAMES[name]:
+            raise ValueError(f"{word} is not one of the colours {op.__name__} takes")
     types: list[object] = []
     for p in list(signature.parameters.values())[1:]:
         types += [p.annotation] * (len(words) if p.kind is p.VAR_POSITIONAL else 1)

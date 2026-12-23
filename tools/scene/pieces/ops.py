@@ -66,8 +66,9 @@ def swap(img: Image.Image, kinds: str, ramp: str) -> Image.Image:
     return remap(img, lambda x, y, p: (*shade_of(RAMPS[ramp], (light(p) - lo) / span), p[3]) if of(kinds, p) else p)
 
 
-def ramp(img: Image.Image, name: str) -> Image.Image:
-    return swap(img, "any", name)
+def recolour(img: Image.Image, ramp: str) -> Image.Image:
+    """All of it to one ramp, which recipes call `ramp`."""
+    return swap(img, "any", ramp)
 
 
 def drop(img: Image.Image, kinds: str) -> Image.Image:
@@ -198,5 +199,5 @@ def dots(img: Image.Image, ink: str, *at: str) -> Image.Image:
 
 
 OPS: dict[str, Callable[..., Image.Image]] = {f.__name__: f for f in (
-    swap, ramp, drop, mul, fade, sub, trim, clear, flip, upend, turn, size, halve, lean, slope, row, grid, each, speck,
-    dust, rim, dots)}
+    swap, drop, mul, fade, sub, trim, clear, flip, upend, turn, size, halve, lean, slope, row, grid, each, speck,
+    dust, rim, dots)} | {"ramp": recolour}
