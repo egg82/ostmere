@@ -1,6 +1,8 @@
 """Every name a record reads or reaches is there, and in its own or an earlier stretch (EN1)."""
 from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import fields, is_dataclass
+from fractions import Fraction
+from functools import cache
 from typing import Any, TypeGuard
 
 from ..cards import AddTo, SetTo, Standing
@@ -8,7 +10,7 @@ from ..catalogue import Catalogue
 from ..conditions import Atom, Condition, Fact, Join, Not, Op
 from ..effects import BillTarget, CardTarget, CrewTarget, PersonTarget, SceneTarget, StateTarget, StoreTarget
 from ..ids import StateId
-from ..records import Beat, Line, Slot, StateKind
+from ..records import Beat, Close, Line, Slot, StateKind
 from ..sets import set_problems
 from .source import is_record
 
@@ -26,13 +28,20 @@ def _held(value: Any) -> Iterable[Any]:
     return value.values() if is_record(value) else value if _is_tuple(value) else ()
 
 
+@cache
+def _parts(kind: type) -> tuple[str, ...]:
+    return tuple(f.name for f in fields(kind))
+
+
 def conditions(value: Any, *, later: bool = False) -> Iterator[tuple[Condition, bool]]:
     """Each condition in a record, and whether it may name a later sheet's, as only `retired_by` may."""
     if isinstance(value, Atom | Not | Join):
         yield value, later
     elif is_dataclass(value):
-        for f in fields(value):
-            yield from conditions(getattr(value, f.name), later=isinstance(value, Standing) and f.name == "retired_by")
+        for name in _parts(type(value)):
+            held = getattr(value, name)
+            if held is not None and not isinstance(held, str | int | Fraction):
+                yield from conditions(held, later=isinstance(value, Standing) and name == "retired_by")
     else:
         for inner in _held(value):
             yield from conditions(inner, later=later)
@@ -82,11 +91,12 @@ def _records(made: Catalogue) -> Iterator[tuple[str, int, Any]]:
     yield from ((f"bill/{b.id}", len(order), b) for b in made.bill)
 
 
-def _bars(made: Catalogue, hushes: list[tuple[int, Condition]], name: str, at: int, record: Any) -> list[Condition]:
+def _bars(closes: list[tuple[int, Close]], hushes: list[tuple[int, Condition]], name: str, at: int,
+          record: Any) -> list[Condition]:
     """What later stretches' `closes` and `hushes` put at the end of this record's conditions (EN12, EN34)."""
     talk = isinstance(record, Line) and record.where in (Slot.CHATTER, Slot.NAG, Slot.JOURNAL, Slot.SCREEN)
     hushed = talk or isinstance(record, Line) and record.where is Slot.RETURN or isinstance(record, Beat)
-    out: list[Condition] = [Not(c.when) for s in made.stretches[at + 1:] for c in s.closes
+    out: list[Condition] = [Not(c.when) for order, c in closes if order > at
                             if name in (*c.questions, *c.cards) or talk and record.stretch in c.talk]
     return out + [bar for order, bar in hushes if hushed and order > at]
 
@@ -103,9 +113,10 @@ def _own(when: Condition, bars: list[Condition]) -> Condition:
 def names(made: Catalogue) -> Iterator[str]:
     homes, seen = _homes(made), dict[tuple[int, int, bool], list[str]]()
     order = {s.id: s.order for s in made.stretches}
+    closes = [(s.order, c) for s in made.stretches for c in s.closes]
     hushes: list[tuple[int, Condition]] = [(order[s.hushes], Not(Atom(Fact.STATE, i))) for i, s in made.states.items() if s.hushes]
     for name, at, record in _records(made):
-        bars = _bars(made, hushes, name.rpartition("/")[2], at, record)
+        bars = _bars(closes, hushes, name.rpartition("/")[2], at, record)
         for when, later in conditions(record):
             own = _own(when, bars) if bars else when
             key = (id(own), at, later)
