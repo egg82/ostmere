@@ -1,12 +1,12 @@
 """Scenes that land on a card's stage: what stops the build (EN20) and whom such a scene doesn't wait for (EN19)."""
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 
 from ...engine.core.ids import CardId
 from ..cards import Card
 from ..catalogue import Catalogue
 from ..conditions import Condition, Fact, Facts, Name
 from ..evaluate import reads
-from ..ids import BeatId, StateId
+from ..ids import StateId
 from ..records import Beat, OnStage
 
 
@@ -39,18 +39,19 @@ def works_past(catalogue: Catalogue, beat: Beat, card: Card, facts: Facts) -> bo
     """Whoever is on `card` may be in `beat`: it lands there, or a stage still to come needs it to have been seen."""
     if isinstance(beat.lands, OnStage) and beat.lands.card == card.id:
         return True
-    return any(_needs_scene(catalogue, when, beat.id) for stage, when in card.needs.items() if not reached(card, stage, facts))
+    ahead = (when for stage, when in card.needs.items() if not reached(card, stage, facts))
+    return (Fact.SEEN, beat.id) in read_through(catalogue, ahead)
 
 
-def _needs_scene(catalogue: Catalogue, when: Condition, beat: BeatId) -> bool:
-    """`when` reads that the scene has been seen, by name or through the rule of a state it reads."""
-    found, todo = set[Name](), list(reads(when))
+def read_through(catalogue: Catalogue, whens: Iterable[Condition]) -> frozenset[Name]:
+    """Every name those read, by itself or through the rule of a state they read, however many states deep."""
+    found, todo = set[Name](), [name for when in whens for name in reads(when)]
     while todo:
         name = todo.pop()
         if name not in found:
             found.add(name)
             todo += _rule_reads(catalogue, name)
-    return (Fact.SEEN, beat) in found
+    return frozenset(found)
 
 
 def _rule_reads(catalogue: Catalogue, name: Name) -> Iterator[Name]:
