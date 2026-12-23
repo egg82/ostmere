@@ -40,16 +40,21 @@ export class Saying {
     if (amounts.length === 0) return;
     const list = el("ul", "moved");
     list.append(...amounts.map((a) => el("li", a.out ? "out" : "in", a.text)));
+    const more = this.moreBelow();   // lines still to be read: they stay where they are
     this.node.append(list);
-    this.node.scrollTop = this.node.scrollHeight;
+    if (!more) this.node.scrollTop = this.node.scrollHeight;
   }
 
   /** Scrolls on by most of a boxful if there is more below. False: the end is in view. */
   pageOn(): boolean {
     const { node } = this;
-    if (!(node.scrollHeight - node.scrollTop - node.clientHeight > 4)) return false;
+    if (!this.moreBelow()) return false;
     node.scrollTop += node.clientHeight * 0.8;
     return true;
+  }
+
+  private moreBelow(): boolean {
+    return this.node.scrollHeight - this.node.scrollTop - this.node.clientHeight > 4;
   }
 
   private put(nodes: HTMLElement[]): void {

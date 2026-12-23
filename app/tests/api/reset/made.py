@@ -23,7 +23,7 @@ ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 
 def own_words() -> list[Word]:
     rows = [json.loads(row) for f in sorted(SHEETS.glob("ui-words-*.jsonl")) for row in f.read_text(encoding="utf-8").splitlines()]
-    said = {row["id"]: row["text"] for row in rows}
+    said = {row["id"]: row["text"] for row in rows if row["kind"] != "heading"}   # `journal` is a heading's id and a voice's
     return [Word(word=i, text=said[i]) for i in OWN_WORDS]
 
 

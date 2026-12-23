@@ -16,7 +16,7 @@ body { margin: 0; color: var(--ink); background: var(--bg); font: 400 var(--t-bo
 .quiet-button:hover { background: var(--press); }
 .main-button:active, .quiet-button:active { transform: translateY(2px); transition-duration: var(--press-ms); }
 .main-button[aria-busy="true"] { opacity: .72; cursor: progress; }
-:is(.main-button, .quiet-button, .saying, .end-words):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }
+:is(.main-button, .quiet-button, .saying):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .main-button, .quiet-button { transition: none; }
 }

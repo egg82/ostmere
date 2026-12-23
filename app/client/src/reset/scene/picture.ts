@@ -71,8 +71,10 @@ export class Pictured {
     const at = cover([this.node.clientWidth, this.node.clientHeight], [picture.width, picture.height], [middle.x, middle.y]);
     this.drawn.style.transform = `translate(${at.left}px, ${at.top}px) scale(${at.scale})`;
     if (!spot) return;
-    this.mark.style.left = `${at.left + spot.x * at.scale}px`;
-    this.mark.style.top = `${at.top + spot.y * at.scale}px`;
+    const half = this.mark.offsetWidth / 2;   // the ring stays whole when its thing is at the edge
+    const within = (value: number, room: number): number => Math.max(half, Math.min(room - half, value));
+    this.mark.style.left = `${within(at.left + spot.x * at.scale, this.node.clientWidth)}px`;
+    this.mark.style.top = `${within(at.top + spot.y * at.scale, this.node.clientHeight)}px`;
   }
 }
 
