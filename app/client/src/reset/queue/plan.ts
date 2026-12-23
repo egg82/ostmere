@@ -28,8 +28,13 @@ export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: V
     step = to;
     forecast.try(to && to.mix ? [{ kind: "run_mix", owner: "player", mix: to.mix }] : []);
     redraw();
-    body.querySelector<HTMLElement>(to ? ".plan-mix, .plan-close" : ".plan-open")?.focus();
+    focusFirst(to ? ".plan-mix" : ".plan-open");
   };
+
+  /** The first of those there, or else the way out; the page stays where it is. */
+  function focusFirst(selector: string): void {
+    (body.querySelector<HTMLElement>(selector) ?? body.querySelector<HTMLElement>(".plan-close"))?.focus({ preventScroll: true });
+  }
 
   const pick = (mix: string, goal: Landing): void => {
     if (!view || doing.busy) return;
@@ -68,7 +73,7 @@ export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: V
       : [el("p", "plan-sub", ctx.word("stint_run")), ...mixes.map((m) => button("quiet-button plan-mix", m.name, () => { go({ mix: m.mix }); }))];
     const held = body.contains(document.activeElement);
     body.replaceChildren(head, ...rows);
-    if (held) body.querySelector<HTMLElement>(mix ? ".plan-goal, .plan-close" : ".plan-mix")?.focus({ preventScroll: true });
+    if (held) focusFirst(mix ? ".plan-goal, .plan-share" : ".plan-mix");
   }
 
   return {
@@ -107,7 +112,7 @@ function goalRows(ctx: ScreenContext, goals: readonly Landing[], times: readonly
     if (!row) {
       row = el("div", "plan-shares");
       const or = ctx.word("stint_or_until");
-      row.append(el("span", "plan-or", levelled.has(until.store) ? or : `${until.name} ${or}`));
+      row.append(levelled.has(until.store) ? el("span", "plan-or", or) : el("span", "plan-or named", `${until.name} ${or}`));
       shares.set(until.store, row);
       rows.push(row);
     }

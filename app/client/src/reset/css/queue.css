@@ -37,5 +37,6 @@
 .plan-time { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--ink); }
 .plan-shares { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .25rem; margin-top: .25rem; }
 .plan-or { font-size: var(--t-meta); color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
+.plan-or.named { flex-basis: 100%; text-align: right; }
 .plan-share { min-width: 2.75rem; }
 .plan > .refused:empty { display: none; }
