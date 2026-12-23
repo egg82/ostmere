@@ -125,30 +125,49 @@ def job() -> Beat:
 
 
 def built(book: Catalogue, world: World) -> list[str]:
-    """The stretch opens with the card as `world` has it, and then its first stage is done."""
-    first = look(gone(new(book)), book, world=world)
+    """What plays on the visit that opens the stretch, with the card's first stage done and its scene not told yet."""
     world.stages["dig"] = 1
-    world.values.clear()
-    return names(look(first.save, book, 1, world=world))
+    return names(look(gone(new(book)), book, world=world))
 
 
 def test_340_a_scene_on_a_stage_of_a_card_on_screen_is_not_dropped() -> None:
-    assert built(dropping(job(), cards=(DIG,)), World()) == ["job"]
+    assert built(dropping(job(), cards=(DIG,)), World()) == ["job", "own"]
 
 
 def test_340_a_card_that_isnt_on_screen_keeps_nothing() -> None:
     shut = replace(DIG, when=flag("never"))
-    assert built(dropping(job(), cards=(shut,)), World()) == []
+    assert built(dropping(job(), cards=(shut,)), World()) == ["own"]
 
 
 def test_340_a_card_somebody_is_out_on_is_still_on_screen() -> None:
     shut = replace(DIG, when=flag("never"))
-    assert built(dropping(job(), cards=(shut,)), World(values={(Fact.SENT, "dig"): frozenset({"ann"})})) == ["job"]
+    assert built(dropping(job(), cards=(shut,)), World(values={(Fact.SENT, "dig"): frozenset({"ann"})})) == ["job", "own"]
 
 
 def test_340_a_card_another_has_taken_over_isnt_on_screen() -> None:
     newer = replace(card("newer"), takes_over=((ALWAYS, CardId("dig")),))
-    assert built(dropping(job(), cards=(DIG, newer)), World()) == []
+    assert built(dropping(job(), cards=(DIG, newer)), World()) == ["own"]
+
+
+def test_380_a_scene_whose_stage_isnt_done_yet_isnt_waiting() -> None:
+    """Whether its card is on screen or opens later."""
+    world, book = World(), dropping(job(), cards=(replace(DIG, when=flag("later")),))
+    first = look(gone(new(book)), book, world=world)
+    world.stages["dig"] = 1
+    assert (names(first), names(look(first.save, book, 1, world=world))) == (["own"], ["job"])
+
+
+def test_380_a_scene_that_repeats_waits_only_for_a_stage_not_yet_told() -> None:
+    book = dropping(replace(job(), repeats=True), cards=(replace(DIG, when=flag("never")),))
+    world = World(stages={"dig": 1})
+    first = look(gone(new(book)), book, world=world)
+    assert (names(first), names(look(owe(first.save, "dig"), book, 1, world=world))) == (["own"], ["job"])
+
+
+def test_380_a_scene_kept_for_another_card_plays_though_its_own_is_finished() -> None:
+    needs_it = card("other", 2, needs={2: seen("job")})
+    world = World(stages={"dig": 1}, values={(Fact.DONE, "dig"): True})
+    assert names(look(gone(new(book := dropping(job(), cards=(card("dig"), needs_it)))), book, world=world)) == ["job", "own"]
 
 
 def test_340_a_finished_card_is_off_screen_and_its_result_is_told() -> None:
@@ -161,8 +180,9 @@ def test_340_a_finished_card_is_off_screen_and_its_result_is_told() -> None:
 
 def test_340_a_build_does_not_stop_at_a_mark_whose_scene_was_dropped() -> None:
     book = dropping(job(), cards=(replace(DIG, when=flag("never")),))
-    before, after = new(book), settled(gone(new(book)), book, World().seam())
-    at_mark = [stops(book, DIG, 1, facts_of(save, book, World().seam())) for save in (before, after)]
+    seam = World(stages={"dig": 1}).seam()
+    before, after = new(book), settled(gone(new(book)), book, seam)
+    at_mark = [stops(book, DIG, 1, facts_of(save, book, seam)) for save in (before, after)]
     assert at_mark == [True, False]
 
 
@@ -259,7 +279,7 @@ def opening_the_last(made: Catalogue, world: World) -> tuple[set[BeatId], set[Be
 
 def test_340_on_the_real_sheets_the_last_stretch_drops_what_waits(made: Catalogue) -> None:
     before, left, needed, opened = opening_the_last(made, World())
-    assert len(before) > 20 > len(left)
+    assert len(before) > 20 > sum(not isinstance(made.beats[b].lands, OnStage) for b in left)
     assert all(isinstance(made.beats[b].lands, OnStage) or b in needed for b in left)
     assert not set(names(look(opened, made, 1))) & (before - left)
 

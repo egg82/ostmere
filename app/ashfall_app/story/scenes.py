@@ -6,9 +6,10 @@ from ..design.conditions import Fact
 from ..design.effects import Effect
 from ..design.ids import PLAYER, BeatId, PersonId, StateId
 from ..design.records import Beat, Line, Move, OnStage
-from ..design.scenes.landing import reached, works_past
+from ..design.scenes.landing import works_past
 from ..design.scenes.moves import Held, come_to
 from ..engine.core.ids import CardId, StoreId
+from .dropping import stage_done
 from .lines import fill, versions
 from .reading import Working
 from .state import Said, Scene
@@ -89,12 +90,9 @@ def _can_play(beat: Beat, work: Working, after_night: bool) -> bool:
 
 
 def _landed(beat: Beat, work: Working, after_night: bool) -> bool:
-    """A scene on a card's stage is pending from when the stage is done, and one that repeats plays once each time it is."""
     if not isinstance(beat.lands, OnStage):
         return after_night or not beat.lands.light
-    if beat.repeats:
-        return any((f.card, f.stage) == (beat.lands.card, beat.lands.stage) for f in work.story.owed)
-    return reached(work.catalogue.cards[beat.lands.card], beat.lands.stage, work.facts)
+    return stage_done(work.catalogue, work.facts, work.story, beat)
 
 
 def _lines(beat: Beat, work: Working) -> tuple[Line, ...]:
