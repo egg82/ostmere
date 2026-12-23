@@ -32,6 +32,15 @@ small_lit = ["small_dark", "rect 10 10 glow | at 9 67", "rect 1 10 stonedark | a
 ashed = ["whole", "steep_roofs._gable | swap brown+red brownstone | ramp ash"]
 ashed_stained = ["ashed", "rect 9 22 mud | fade 0.6 | at 7 96", "rect 4 30 mud | fade 0.6 | at 9 96"]
 banked = ["whole", "black_ash.drift | ramp ash | mul 1.2 1.2 1.2 | each -28,110 80,110"]
+_rafters = ["rect 114 4 wood", "rect 114 1 woodlight", "rect 114 1 bark | at 0 3", "rect 3 4 woodlight | each 0,0 111,0"]
+_flatroof = "_rafters | each 4,0 2,4 0,8 2,12 0,16"
+_hung = ["rect 22 2 wooddark", "rect 18 24 hide2 | at 2 2", "rect 18 2 rust | at 2 8", "rect 18 2 rust | at 2 20", "rect 1 24 hide3 | each 5,2 14,2"]
+post_sleep = ["stage_3 | at 4 20", "_flatroof | at 0 4", "_hung | at 45 35"]
+post_sleep_smoke = ["straight_smoke.smoke_still | at 108 -20", "post_sleep"]
+_pane = ["rect 18 16 wooddark", "rect 14 12 ink | at 2 2", "rect 1 12 wood | at 8 2"]
+_board = "hall_inside.table | trim | size 42 14"
+post_read = ["stage_3 | at 4 20", "_flatroof | at 0 4", "_pane | at 80 32", "_board | at 12 50"]
+post_read_lamp = ["stage_3 | at 4 20", "_flatroof | at 0 4", "_pane | at 80 32", "leaded_lamp.lamp | size 10 13 | at 84 34", "_board | at 12 50"]
 
 [stone_rooms]
 _wall = "2 | sub 0 146 128 26 | ramp stone"

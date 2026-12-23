@@ -169,6 +169,7 @@ _barley = ["_soil", "sown_beds.green | trim | size 26 14 | at 3 -5"]
 barley_four = "_barley | each 0,0 36,0 0,20 36,20"
 _barley_covered = ["_barley", "_cover | at 6 2"]
 barley_covered = "_barley_covered | each 0,0 36,0 0,20 36,20"
+watch_bed = ["rect 66 26 bark", "rect 66 1 woodlight", "rect 60 20 wooddark | at 3 3", "row | sub 0 0 56 16 | at 5 2", "row | sub 18 0 56 16 | at 5 10"]
 
 [frost_things]
 _bucket = "2 | sub 0 0 18 17"
@@ -249,6 +250,10 @@ boy = ["full", "_plinth | at 18 18", "_boy | at 18 0"]
 boy_dry = ["dry", "_plinth | at 18 18", "_boy | at 18 0"]
 heron_halves = ["dry", "_plinth | at 18 18", "_heron | sub 0 13 19 13 | at 15 6", "_heron | sub 0 0 19 13 | turn | at 44 28"]
 heron_side = "_heron | turn"
+_door = "stone_and_iron_doors.black | at 30 -26"
+fish_halves = ["_door", "dry", "_plinth | at 18 18", "fish_things._fish | sub 0 0 17 22 | at 15 1", "fish_things._fish | sub 17 0 17 22 | turn | at 46 30"]
+ewer_halves = ["_door", "dry", "_plinth | at 18 18", "4 | sub 0 0 8 13 | ramp stone | at 16 6", "4 | sub 8 0 8 13 | turn | ramp stone | at 46 34"]
+boy_halves = ["_door", "dry", "_plinth | at 18 18", "_boy | sub 0 10 14 10 | at 18 10", "_boy | sub 0 0 14 10 | turn | at 45 34"]
 
 [wet_ground]
 warm_ring = ["ring 92 34 frost", "ring 90 32 frost | speck ice2 0.3 | at 1 1", "ring 86 29 frost | fade 0.6 | at 3 2", "patch | at 10 9"]
