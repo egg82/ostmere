@@ -31,7 +31,7 @@ may import, so no clock, disk or unseeded chance gets in.
 - `design.compile.build.compile_sheets`: the sheets' text to a `Catalogue`. Only `app/tools/compile_sheets.py` and tests call it.
 - `catalogue_file.load_catalogue`: the compiled file to a `Catalogue`. It stands outside the four packages because it reads the
   disk.
-- `game.api`: `new_save`, `advance`, `visit`, `act`, `view`, `forecast`, `party`. What `view` and `party` give is in
+- `game.api`: `new_save`, `advance`, `visit`, `act`, `look`, `view`, `forecast`, `party`. What `view` and `party` give is in
   `game.screen`.
 
 Nothing outside the four packages calls anything else in them.
@@ -99,6 +99,18 @@ home, one scene, any `at_once` scenes, then talk.
   keeps that it has. `closes` is read live.
 - **Dawn is fixed at `new_save`** from the player's time zone, then every 86,400 seconds. Clock changes and a move of time
   zone don't shift it.
+- **Two counts of days.** `Calendar.dawns` is the real one and says when the next dawn is and how long somebody was away.
+  `Calendar.days` is the story's: every `Since` and every `days:` uses it. They differ only after the ending, when `days` waits on
+  the day of a turn that nobody has looked in since (EN66, EN147).
+- **An open page isn't a visit.** After a dawn, a page that only reads the save begins none. The first action does.
+- **The save's text is written from its types**, every field each time, defaults too, and loading refuses a field that is missing or
+  unknown. After the release (`game/versions.py`, `RELEASED`) any change to those types needs a numbered step, a new field
+  with a default included, and `python -m tests.game.kept_saves --write` keeps a save and the shape of the new format. A default
+  that is left out of the text would change old saves when the default changes.
+- **An action sent twice is known by its count and a short mark of the last action**, so a page whose answer was lost can send
+  it again. It is `Done` and changes nothing. Any other old count is `STALE`, and the page draws the view that comes with it.
+- **What the page keeps is `Save.page`**: what was opened, read or dismissed, and the last visit's words. No rule reads it, it isn't
+  an action, and it only adds, so two devices can't undo each other's.
 - **Amounts are exact.** `Fraction` in records, integer engine units in the save. The sheets are to write an exact third as a
   string such as `"2/3"`, which `Fraction` parses; the compile step must take both that and a number.
 - **The economy hands back at every dawn and every finished stage.** Item E11 (issue 1058) measures it against EN79. It
@@ -125,13 +137,15 @@ Module names under a package are where the owning item puts the work; most don't
 | design/sets | 10 |
 | design/circles | 8 23 |
 | design/effects | 3 5 93 95 127 128 |
-| game/save | 76 78 |
-| game/calendar | 11 |
+| game/save, game/codec, game/versions | 76 |
+| game/counts | 78 |
+| game/calendar | 11 66 147 |
 | economy/loop | 51 79 |
 | economy/measures | 13 82 86 155 |
 | economy/stores | 35 55 56 57 112 115 116 124 125 |
 | economy/mixes | 52 53 81 97 110 136 139 |
-| economy/skills | 60 61 62 84 |
+| economy/skills | 60 61 62 |
+| economy/arcana | 84 |
 | economy/cards | 20 37 38 39 50 65 96 105 109 138 |
 | economy/people | 41 45 120 121 152 |
 | economy/parties | 42 43 44 46 91 92 98 101 102 103 104 |
@@ -143,7 +157,8 @@ Module names under a package are where the owning item puts the work; most don't
 | economy/bill | 64 83 |
 | economy/raids | 67 68 69 85 140 141 142 |
 | economy/forecast | 54 |
-| story/states | 9 10 40 |
+| story/fixed | 9 |
+| story/states | 10 40 |
 | story/scenes | 12 15 16 17 18 19 21 22 |
 | story/returns | 24 25 26 |
 | story/questions | 27 28 29 30 31 32 33 |
