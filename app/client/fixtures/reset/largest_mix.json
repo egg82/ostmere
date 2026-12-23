@@ -1601,6 +1601,7 @@
     "running": "m2",
     "rules": [
      {
+      "kind": "mix",
       "when": {
        "kind": "store",
        "store": "s01",
@@ -1611,6 +1612,7 @@
       "mix": "m2"
      },
      {
+      "kind": "mix",
       "when": {
        "kind": "season",
        "season_id": "wet"
@@ -1618,6 +1620,7 @@
       "mix": "m1"
      },
      {
+      "kind": "mix",
       "when": {
        "kind": "otherwise"
       },
@@ -1814,6 +1817,8 @@
     }
    }
   ],
+  "queue": [],
+  "queue_on": null,
   "orders": [],
   "party_order": [],
   "bill": null,

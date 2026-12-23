@@ -49,7 +49,7 @@ export class Editing {
   /** Who else has the mix the player runs, or has a rule for it, and the mixes that hold it. */
   get users(): { people: string[]; mixes: string[]; ruled: boolean } {
     const { view, mix, day } = this;
-    const ruled = (d: Day): boolean => d.rules.some((r) => r.mix === mix.mix);
+    const ruled = (d: Day): boolean => d.rules.some((r) => r.kind === "mix" && r.mix === mix.mix);
     const people = view.days.filter((d) => d.owner !== day.owner && (d.active === mix.mix || d.running === mix.mix || ruled(d))).map((d) => d.name);
     const mixes = view.mixes.filter((m) => m.parts.some((p) => p.kind === "mix" && p.mix === mix.mix)).map((m) => m.name);
     return { people, mixes, ruled: view.days.some(ruled) };

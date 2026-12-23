@@ -698,6 +698,8 @@
     }
    }
   ],
+  "queue": [],
+  "queue_on": null,
   "orders": [],
   "party_order": [],
   "bill": null,

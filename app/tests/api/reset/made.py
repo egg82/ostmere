@@ -40,7 +40,7 @@ def view(**over: object) -> r.Shown:
         "season": a.Season(name="The dry weeks", effects=["Paint dries in half the time."], next=None, days_left=None),
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
         "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q))],
-        "bar": d.DayBar(claims=[], hands=None), "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None, "felt": [],
+        "bar": d.DayBar(claims=[], hands=None), "queue": [], "queue_on": None, "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None, "felt": [],
         "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN), place(MILL)], "map": [], "rim_top": [], "rim_under": [], "sounds": [],
         "opened": None, "book": books.marks(books.few()), "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)],
         "own_words": own_words(),
@@ -194,8 +194,8 @@ def largest_mix() -> r.Shown:
     big = mix(24)
     nested = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
                    parts=[d.MixPart(kind="mix", mix="m1", share=5000), d.CardPart(kind="card", card="c31", share=2500)])
-    rules = [d.Rule(when=d.StoreLevel(kind="store", store="s01", over=False, level_units=2000, until_units=4000), mix="m2"),
-             d.Rule(when=d.SeasonIs(kind="season", season_id="wet"), mix="m1"), d.Rule(when=d.Otherwise(kind="otherwise"), mix="m1")]
+    rules = [d.MixRule(kind="mix", when=d.StoreLevel(kind="store", store="s01", over=False, level_units=2000, until_units=4000), mix="m2"),
+             d.MixRule(kind="mix", when=d.SeasonIs(kind="season", season_id="wet"), mix="m1"), d.MixRule(kind="mix", when=d.Otherwise(kind="otherwise"), mix="m1")]
     waste = d.Waste(card="c04", store="s04", name="marbles", wasted=1600)
     claims = [("e2", "The first coat on the mill", 5000, False), ("e3", "What you promised the bakery", 4000, False),
               ("e4", "Carrying the ladder home", 2500, True)]

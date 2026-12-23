@@ -378,6 +378,8 @@
     "retired": null
    }
   ],
+  "queue": [],
+  "queue_on": null,
   "orders": [
    {
     "which": "carts",
