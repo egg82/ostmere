@@ -5,8 +5,6 @@
 {"name": "game:full_store_hands", "means": "hands on the line shown for a full store"}
 {"name": "game:wood_out_list", "means": "the sentence naming what has stopped for want of wood, in the state wood_out's order"}
 {"name": "game:sign_days", "means": "days left on the season sign, held at 1 while a scene it waits for hasn't played"}
-{"name": "game:gate_people", "means": "people at the gate now"}
-{"name": "game:steep_roofs_missing", "means": "roofs standing that aren't steep"}
 {"name": "game:meals_run_out", "means": "when stored meals and today's mix stop covering what everyone eats (words)"}
 {"name": "game:laid_up_days", "means": "days the person hurt in this scene is laid up"}
 {"name": "game:season_days_left", "means": "days left in the season now running"}

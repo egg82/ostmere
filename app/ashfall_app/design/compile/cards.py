@@ -8,6 +8,7 @@ from ..conditions import ALWAYS, Condition, Not, Value
 from ..effects import CrewTarget, Effect, PersonTarget, StateTarget, Target, Who
 from ..ids import PLAYER, BillId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId, StretchId
 from ..sets import read_sets
+from ..sum_index import item_key
 from ..targets import exact
 from .source import Json, Source, both, is_record
 from .story import people
@@ -17,6 +18,13 @@ LAID_UP = ("stay_off", "laid_up", "second_hurt", "frost_3_down", "frost_4_down",
 """EN106's states. Each names whoever goes on no walk."""
 NEVER: Condition = Not(ALWAYS)
 STANDS_IN = {"second_hurt": "second_off"}
+
+
+def told(pays: list[Json]) -> Mapping[StoreId, Fraction]:
+    """By the item, the first word of `what`, of each `on: said` entry that names its number and is the item's only one."""
+    said = [(StoreId(item_key(p["what"].split(",")[0])), p["amount"]) for p in pays if p["acts"]["on"] == "said"]
+    items = [item for item, _ in said]
+    return {item: exact(n) for item, n in said if items.count(item) == 1 and isinstance(n, int | float)}
 
 
 def choices(values: list[Value]) -> tuple[Value, ...]:
@@ -54,7 +62,7 @@ class Cards:
             tuple((src.when(t["when"]), CardId(t["card"])) for t in r.get("takes_over", ())), r.get("lands") == "light",
             r.get("crosses", False), r.get("street"), r.get("heat") == "full", r.get("at_once", False),
             r.get("at_share", False), src.cases(r["spot"], "spot", src.spot) if "spot" in r else (), r.get("lesson", False),
-            self.left(r))
+            self.left(r), told(r["pays"]))
 
     def left(self, r: Json) -> PersonId | None:
         who = self.crew_of(r).get("left")

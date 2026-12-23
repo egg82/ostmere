@@ -131,7 +131,7 @@
 {"stretch": "iv-1", "from": "meals in city_walk's inputs, for each who goes", "source": "input:city_walk.meals@2 / 2"}
 {"stretch": "iv-1", "from": "meals in street_walk's inputs, for each who goes", "source": "input:street_walk.meals@2 / 2"}
 {"stretch": "iv-1", "from": "r_clerk_bowl", "source": "abs(rate:iv-1/r_clerk_bowl)"}
-{"stretch": "iv-1", "from": "r_clerk_bread", "source": "abs(rate:iv-1/r_clerk_bread)", "as": "noun"}
+{"stretch": "iv-1", "from": "r_clerk_bread", "source": "abs(rate:iv-1/r_clerk_bread)", "as": "noun:meal"}
 {"stretch": "iv-1", "from": "r_clerk_mind", "source": "abs(rate:iv-1/r_clerk_mind)", "as": "roughly"}
 {"stretch": "iv-1", "from": "r_deep_hugh", "source": "rate:iv-1/r_deep_hugh"}
 {"stretch": "iv-1", "from": "r_deep_hugh_picks", "source": "abs(rate:iv-1/r_deep_hugh_picks)"}
@@ -143,7 +143,7 @@
 {"stretch": "iv-1", "from": "r_relay_richard", "source": "abs(rate:iv-1/r_relay_richard)"}
 {"stretch": "iv-1", "from": "r_relay_sybil", "source": "abs(rate:iv-1/r_relay_sybil)"}
 {"stretch": "iv-1", "from": "r_second_days", "source": "rate:iv-1/r_second_days"}
-{"stretch": "iv-1", "from": "r_second_weeks", "source": "rate:iv-1/r_second_weeks", "as": "noun"}
+{"stretch": "iv-1", "from": "r_second_weeks", "source": "rate:iv-1/r_second_weeks", "as": "noun:season"}
 {"stretch": "iv-1", "from": "r_sink, times sinking", "source": "abs(rate:iv-1/r_sink) * sinking"}
 {"stretch": "iv-1", "from": "r_wasps_cut", "source": "rate:iv-1/r_wasps_cut"}
 {"stretch": "iv-1", "from": "r_wasps_late", "source": "rate:iv-1/r_wasps_late"}
@@ -318,7 +318,7 @@
 {"stretch": "iv-4", "from": "r_lens_days_carry, for the crates still there", "source": "rate:iv-4/r_lens_days_carry"}
 {"stretch": "iv-4", "from": "r_lens_days_search", "source": "rate:iv-4/r_lens_days_search"}
 {"stretch": "iv-4", "from": "r_lens_days_unpick", "source": "rate:iv-4/r_lens_days_unpick"}
-{"stretch": "iv-4", "from": "r_lens_vincent", "source": "abs(rate:iv-4/r_lens_vincent) / 24", "as": "noun"}
+{"stretch": "iv-4", "from": "r_lens_vincent", "source": "abs(rate:iv-4/r_lens_vincent) / 24", "as": "noun:day"}
 {"stretch": "iv-4", "from": "r_letter_space", "source": "abs(rate:iv-4/r_letter_space)"}
 {"stretch": "iv-4", "from": "r_line_escort", "source": "rate:iv-4/r_line_escort"}
 {"stretch": "iv-4", "from": "r_line_escort_drift", "source": "rate:iv-4/r_line_escort_drift"}
@@ -470,7 +470,7 @@
 {"stretch": "iv-6", "from": "crossing of oldest_strong, with every live rate on the crossing, in words with the unit", "source": "flats:oldest_strong / 24", "as": "days"}
 {"stretch": "iv-6", "from": "crossing of water_burning, with every live rate on the crossing, in words with the unit", "source": "flats:water_burning / 24", "as": "days"}
 {"stretch": "iv-6", "from": "crossing of water_strip_last, with every live rate on the crossing, in words with the unit", "source": "flats:water_strip_last / 24", "as": "days"}
-{"stretch": "iv-6", "from": "damp_wood of water_burning, in carts of 96", "source": "input:water_burning.damp_wood / 96", "as": "noun"}
+{"stretch": "iv-6", "from": "damp_wood of water_burning, in carts of 96", "source": "input:water_burning.damp_wood / 96", "as": "noun:cart"}
 {"stretch": "iv-6", "from": "days of r_pupil_time", "source": "4"}
 {"stretch": "iv-6", "from": "hours_out and crossing of oldest_desk as one sum, with every live rate on both, in words with the unit", "source": "out:oldest_desk / 24", "as": "days"}
 {"stretch": "iv-6", "from": "hours_out and crossing of oldest_hall as one sum, with every live rate on both, in words with the unit", "source": "out:oldest_hall / 24", "as": "days"}
@@ -499,7 +499,7 @@
 {"stretch": "iv-6", "from": "r_ash_round", "source": "rate:iv-6/r_ash_round", "as": "article"}
 {"stretch": "iv-6", "from": "r_clerks_bowl", "source": "abs(rate:iv-2/r_clerks_bowl)"}
 {"stretch": "iv-6", "from": "r_clerks_mind", "source": "abs(rate:iv-2/r_clerks_mind)", "as": "roughly"}
-{"stretch": "iv-6", "from": "r_cold_burn_wood, in carts of 96", "source": "abs(rate:iv-6/r_cold_burn_wood) / 96", "as": "noun"}
+{"stretch": "iv-6", "from": "r_cold_burn_wood, in carts of 96", "source": "abs(rate:iv-6/r_cold_burn_wood) / 96", "as": "noun:cart"}
 {"stretch": "iv-6", "from": "r_deep_reach", "source": "rate:iv-6/r_deep_reach"}
 {"stretch": "iv-6", "from": "r_fresh_down", "source": "rate:iv-6/r_fresh_down"}
 {"stretch": "iv-6", "from": "r_fresh_turn", "source": "abs(rate:iv-6/r_fresh_turn)"}

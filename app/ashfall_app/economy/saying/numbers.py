@@ -6,11 +6,12 @@ from functools import cached_property
 
 from ...design.cards import ByParty, Card, Standing
 from ...design.catalogue import Catalogue
-from ...design.conditions import Facts
-from ...design.effects import Effect, StoreTarget
+from ...design.conditions import Atom, Fact, Facts
+from ...design.effects import Effect, On, Per, StoreTarget
 from ...design.evaluate import first
 from ...design.ids import PLAYER, EffectId
 from ...design.saying.sums import Answer, NoNumber
+from ...design.saying.words import words
 from ...design.sum_index import item_key
 from ...design.sum_language import Ref
 from ...engine.core.ids import AnswerId, CardId, OfferId, StoreId
@@ -21,8 +22,9 @@ from ..changes import price as price_of
 from ..hands.gives import an_hour
 from ..loop import Instant, Loop
 from ..stages import OWN_DAYS, own_days, price
-from ..state import Economy
-from ..stores import acts_now, amount_in, cap, mouths
+from ..plan import HOURS
+from ..state import CardState, Economy
+from ..stores import DRY_WOOD, acts, acts_now, amount_in, amounts, cap, mouths
 
 HOUR, DAY = 3600, 24
 
@@ -87,9 +89,12 @@ def _cost(town: TownNumbers, ref: Ref) -> Answer:
 
 
 def _pays(town: TownNumbers, ref: Ref) -> Answer:
-    found = [e for e, _ in town.card(ref).pays if _of(e, ref.parts[1])]
+    card = town.card(ref)
+    found = [e for e, _ in card.pays if _of(e, ref.parts[1])]
     held = [e for e in found if town.facts.holds(e.when)] or found
     if not held:
+        if (told := card.said.get(StoreId(ref.parts[1]))) is not None:
+            return told
         raise NoNumber(ref.text)
     return _amount(held[0])
 
@@ -144,7 +149,48 @@ KINDS: Mapping[str, Callable[[TownNumbers, Ref], Answer]] = {
     "store": lambda town, ref: Fraction(amount_in(town.at.town.economy, StoreId(ref.parts[0])), QUANTITY_SCALE),
     "cap": lambda town, ref: Fraction(cap(town.at.town, StoreId(ref.parts[0])), QUANTITY_SCALE),
     "people": lambda town, ref: _there(HEADS.get(ref.parts[0]), ref)(town),
+    "game": lambda town, ref: _there(NAMED.get(ref.parts[0]), ref)(town),
 }
+def _fire_burn_night(town: TownNumbers) -> Answer:
+    """What the needs for dry wood that hold now come to over a day and its night."""
+    at = town.at.town
+    return sum((-n * (1 if e.per is Per.NIGHT else Fraction(DAY, HOURS[e.per]))
+                for e in (*at.plan.even, *at.plan.nightly) if e.on is On.NEED and acts(at, e)
+                for store, n in amounts(at, e) if store == DRY_WOOD), Fraction(0))
+
+
+def _bed_beds(town: TownNumbers) -> Answer:
+    """One stage's share of the beds a begun card pays. Of two pays that both hold, the later is the one kept."""
+    begun = [(card, [e for e, _ in card.pays if _of(e, BEDS) and town.facts.holds(e.when)])
+             for card in town.catalogue.cards.values() if card.stages and town.at.town.economy.cards.get(card.id, CardState()).stage]
+    found = [_amount(pays[-1]) / card.stages for card, pays in begun if pays and card.stages]
+    if not found:
+        raise NoNumber("no beds dug")
+    return found[-1]
+
+
+def _pages_gone(town: TownNumbers) -> Answer:
+    gone = sum(town.facts.holds(Atom(Fact.STATE, flag)) for flag in PAGES)
+    if not gone:
+        raise NoNumber("no page gone")
+    return f"{words(Fraction(gone))} {'page' if gone == 1 else 'pages'}"
+
+
+def _great_workings(town: TownNumbers) -> Answer:
+    rows = (s for s in town.catalogue.screens if s.kind == "ui-words" and s.id.startswith(WORK_PAID))
+    found = [str(s.fields["text"]) for s in rows if town.facts.value((Fact.STATE, s.id.removeprefix(WORK_PAID))) in PRICES]
+    if not found:
+        raise NoNumber("no working paid for")
+    return " and to ".join(found)
+
+
+BEDS, WORK_PAID = "beds", "value:work_paid="
+PAGES, PRICES = ("lost_supper", "lost_mark", "lost_bowl"), ("supper", "mark", "bowl")
+NAMED: Mapping[str, Callable[[TownNumbers], Answer]] = {
+    "fire_burn_night": _fire_burn_night, "bed_beds": _bed_beds, "pages_gone": _pages_gone, "great_workings": _great_workings,
+    "beds_planted": lambda town: Fraction(amount_in(town.at.town.economy, StoreId(BEDS)), QUANTITY_SCALE),
+}
+"""One row for each `game:` name that the town works out."""
 HEADS: Mapping[str, Callable[[TownNumbers], Answer]] = {
     "eating": lambda town: Fraction(mouths(town.at.town)),
     "town": lambda town: Fraction(sum(who == PLAYER or bool(first(cases, town.facts.holds)) for who, cases in town.catalogue.people.items())),

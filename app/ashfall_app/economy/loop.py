@@ -19,7 +19,7 @@ from .cardlife.parties import lasts_now, leaves_now
 from .cards import finish, paces, started, state_of, withdrawn
 from .fires import fired
 from .live import LiveFacts
-from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, turns
+from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, last_work, turns
 from .night import LIT, darkened, went_dark
 from .hands.claims import left_of, on_owed, pace, worked
 from .hands.mixes import latched, marks, order_now
@@ -255,8 +255,7 @@ def after(at: Instant, to: int) -> Economy:
     if to > economy.time and digging(at.town.plan, at.table):
         tallies[DUG] = economy.dusk
     return replace(economy, time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims,
-                   skills=practised(at.town, at.table.each, to),
-                   tallies=tallies)
+                   skills=practised(at.town, at.table.each, to), tallies=tallies, last_work=last_work(at, to))
 
 
 def _noted(at: Instant) -> Economy:
