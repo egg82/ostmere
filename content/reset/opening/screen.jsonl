@@ -1,0 +1,8 @@
+{"id": "book", "when": "done:search_coat", "lines": [], "why": "opening.toml features"}
+{"id": "mix", "when": "done:clear_spot", "lines": [], "why": "opening.toml features"}
+{"id": "ring", "when": "done:ring_it", "lines": [], "why": "opening.toml features"}
+{"id": "ledger", "when": "done:strike_fire", "lines": [], "why": "opening.toml features"}
+{"id": "craft", "when": "done:knap_edge", "lines": [], "why": "opening.toml features"}
+{"id": "stool", "when": "done:make_stool", "lines": [], "why": "opening.toml features"}
+{"id": "fireback", "when": "done:build_fireback", "lines": [], "why": "opening.toml features"}
+{"id": "keeps_going", "when": "done:evening", "lines": [], "why": "opening.toml features"}

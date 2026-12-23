@@ -64,7 +64,7 @@ export function costNode(ctx: ScreenContext, a: Answer): HTMLElement {
     const row = el("span", "price");
     row.append(el("b", "", text));
     const have = a.cost[i]?.have_units;
-    if (have !== undefined) row.append(" ", el("span", "have", ctx.word("have", { n: itemsHeld(have) })));
+    if (typeof have === "number") row.append(" ", el("span", "have", ctx.word("have", { n: itemsHeld(have) })));
     node.append(row);
   });
   return node;

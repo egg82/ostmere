@@ -2,7 +2,7 @@
 from collections.abc import Mapping
 from fractions import Fraction
 
-from ..design.cards import ByParty, Card
+from ..design.cards import Again, ByParty, Card
 from ..design.conditions import ALWAYS, Facts
 from ..design.evaluate import first
 from ..engine.core.ids import StoreId
@@ -41,6 +41,11 @@ def price(card: Card, facts: Facts) -> Mapping[StoreId, Fraction]:
 
 def own_days(card: Card, facts: Facts) -> Fraction:
     return (first(card.inputs, facts.holds) or {}).get(OWN_DAYS, Fraction(0))
+
+
+def unlisted(card: Card) -> bool:
+    """It passes by itself and waits for no tap, so there is nothing in it for the player to see or do."""
+    return card.passes and card.again is not Again.TAP
 
 
 def goes(card: Card) -> bool:

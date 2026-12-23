@@ -58,10 +58,14 @@ export class Editing {
   /** What saving would send, and what the forecast is asked about. */
   trying(): Action[] {
     const { mix, draft, day } = this;
-    if (this.stopped || mix.mix === "") return [];
+    if (this.first) {
+      const parts = kept(draft.now);   // the server takes no new mix without a name, and nobody has named this one yet
+      return parts[0] ? this.tryingAsNew(nameOf(this.view, mix, refOf(parts[0]))) : [];
+    }
+    if (this.stopped) return [];
     return [
       ...(edited(draft) ? [{ kind: "save_mix", mix: mix.mix, name: null, parts: kept(draft.now) } as const] : []),
-      ...(mix.mix !== "" && mix.mix !== day.active ? [{ kind: "run_mix", owner: day.owner, mix: mix.mix } as const] : []),
+      ...(mix.mix !== day.active ? [{ kind: "run_mix", owner: day.owner, mix: mix.mix } as const] : []),
     ];
   }
 

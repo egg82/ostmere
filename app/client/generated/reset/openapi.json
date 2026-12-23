@@ -3194,7 +3194,15 @@
             "$ref": "#/components/schemas/Units"
           },
           "have_units": {
-            "$ref": "#/components/schemas/Units"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Units"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None: nobody has counted."
           }
         },
         "required": [

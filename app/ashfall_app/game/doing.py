@@ -150,7 +150,7 @@ def _mix(catalogue: Catalogue, town: Town, action: SaveMix) -> Change | Refusal:
     for part in action.parts:
         if isinstance(part, CardShare) and part.card not in kept:
             card = catalogue.cards.get(part.card)
-            if card is None or finished(state_of(town.economy, card.id), card) or not town.facts.holds(card.when):
+            if card is None or card.passes or finished(state_of(town.economy, card.id), card) or not town.facts.holds(card.when):
                 return Refusal(Why.GONE)
     return orders.MixSaved(Mix(action.mix, name, action.parts))
 

@@ -88,6 +88,8 @@ class Setting:
 
 class Again(Enum):
     NIGHT = "night"
+    TAP = "tap"
+    """Never afresh: each time it is done it waits for the player's next tap, and its stage goes on counting."""
 
 
 @dataclass(frozen=True)
@@ -155,6 +157,8 @@ class Card:
     """Who its crew is where that is a state, and the question that sets it was left."""
     said: Mapping[StoreId, Fraction] = field(default_factory=dict[StoreId, Fraction])
     """What a `pays` with `on: said` hands over, which something else does: only a line reads it."""
+    passes: bool = False
+    """Its `work_hh` is hours of the clock and no hands: nobody is on it, and `doer` says nothing."""
 
 
 @dataclass(frozen=True)

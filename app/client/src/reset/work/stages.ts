@@ -1,10 +1,10 @@
 // An open card's stages in order, with what each takes, what is in the pile and what the next waits for (SC25, EN35, EN37), and the
 // price, now and after the next tap (SC26). A card with one stage or none has the price alone.
 import { el } from "../../ui/dom";
-import { items } from "../shell/amounts";
+import { items, itemsHeld } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
 import { named } from "../talk/leads";
-import { needed, priceText, type Card } from "./facts";
+import { needed, priceText, shortBy, type Card } from "./facts";
 import type { Change } from "./looked";
 import { markOf } from "./mark";
 import type { Part } from "./parts";
@@ -43,10 +43,10 @@ function price(ctx: ScreenContext, view: View, card: Card, changes: ReadonlySet<
   title.append(...markOf(ctx, changes, "price"));
   const rows = el("ul", "price");
   for (const p of card.price) {
-    const row = el("li", p.have_units < p.need_units ? "price-row short" : "price-row");
+    const row = el("li", shortBy(p) > 0 ? "price-row short" : "price-row");
     const bar = el("span", "pile");
-    bar.style.setProperty("--full", String(Math.min(1, p.need_units === 0 ? 1 : p.have_units / p.need_units)));
-    row.append(priceName(ctx, view, p), el("span", "price-n", ctx.word("amount", { n: items(p.have_units), cap: items(p.need_units) })), bar);
+    bar.style.setProperty("--full", String(Math.min(1, 1 - shortBy(p) / p.need_units)));
+    row.append(priceName(ctx, view, p), el("span", "price-n", p.have_units === null ? items(p.need_units) : ctx.word("amount", { n: itemsHeld(p.have_units), cap: items(p.need_units) })), bar);
     rows.append(row);
   }
   if (card.work > 0) {
