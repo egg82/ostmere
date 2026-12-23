@@ -106,13 +106,14 @@ def turn(story: Story, catalogue: Catalogue, facts: Facts, now: Since) -> Told:
 def arrive(story: Story, catalogue: Catalogue, facts: Facts, arrival: Arrival,
            progress: Progress | None, store: Callable[[StoreId], Held]) -> Told:
     """A visit's next step, None being its first: coming home with what was left and what is told without a scene, then a scene
-    a step, `at_once` scenes last, then talk and new questions. `store` is the stores as they are now."""
+    a step, `at_once` scenes last, then talk and new questions. A picked scene whose `when` has ended by its turn goes on waiting,
+    and nothing takes its place (ruling 319). `store` is the stores as they are now."""
     work = Working(story, catalogue, facts, arrival.now)
     if progress is None:
         return _opening(work, arrival)
     for n, name in enumerate(progress.picks):
         beat = catalogue.beats[name]
-        if not scenes.kept_away(beat, work):
+        if work.facts.holds(beat.when) and not scenes.kept_away(beat, work):
             return _scene(work, beat, store, Progress(progress.picks[n + 1:], (*progress.played, name), progress.said))
     opened = scenes.at_once(work, arrival.after_night, progress.played)
     if opened is not None:

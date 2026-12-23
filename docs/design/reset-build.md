@@ -84,6 +84,8 @@ home, one scene, any `at_once` scenes, then talk.
   had been seen, and which scenes could play, as the visit began. It goes through `Told` and back into `arrive` and isn't saved.
   The second set is needed because a scene can open another by setting a state, with no `seen:` in the follower's `when`: 199
   scenes that land on a visit read a state that another scene sets, and name no `seen:`.
+  A picked scene's `when` is read again as its turn comes. If it has ended, the scene isn't played and waits on, and nothing takes
+  its place (ruling 319). `lands` and the three aren't looked at again, and a scene in `Story.unshown` has happened already.
 - **One seed, in the save.** `run` and `dawn` are given it. A card's roll is made from the seed, the card and its try.
 - **An effect that fires on something the story does**, such as an answer or a scene, comes back in `Told.asks`. The economy
   fires the rest itself.
