@@ -610,15 +610,21 @@
 {"record": "iv-1/stone_by_gate", "day": "carved", "night": "carved", "fit": "near", "wants": "the papers tied in red tape on top of the stone"}
 {"record": "iv-1/mark_half", "piece": "tally_boards", "day": "mark_half", "night": "mark_half", "fit": "near", "wants": "the hearth board's own marks"}
 {"record": "iv-1/mark_whole", "piece": "tally_boards", "day": "mark_whole", "night": "mark_whole", "fit": "near", "wants": "the hearth board's own marks"}
+{"record": "iv-2/gate_job", "piece": "tally_boards", "day": [{"when": "seen:gate_waits", "state": "city_names"}, {"when": "always", "state": "city_list"}], "night": [{"when": "seen:gate_waits", "state": "city_names"}, {"when": "always", "state": "city_list"}], "fit": "near", "wants": "one more line, with a name beside it"}
 {"record": "iv-2/big_lens", "day": "lens", "night": "lens", "fit": "best", "wants": null}
 {"record": "iv-2/gatehouse", "day": "gatehouse", "night": "gatehouse", "fit": "best", "wants": null}
 {"record": "iv-2/iron_door", "day": "black", "night": "black", "fit": "near", "wants": "a thin line of light under the door at night"}
 {"record": "iv-2/paper_counter", "day": "counter", "night": "counter", "fit": "near", "wants": "a turnip on the sill"}
 {"record": "iv-2/door_tray_prop", "day": "tray", "night": "tray", "fit": "best", "wants": null}
+{"record": "iv-2/stamp_street_warm", "piece": "warm_street", "day": "offices", "night": "offices", "fit": "near", "wants": "wet cobbles and steam up both walls"}
 {"record": "iv-2/case_heaps", "day": "heap", "night": "heap", "fit": "near", "wants": "two heaps with a clean sheet between them, one going when read, and a lamp over them"}
 {"record": "iv-2/anchor_lid", "day": "lid", "night": "lid", "fit": "near", "wants": "paper slips round the lid"}
+{"record": "iv-2/gate_well_prop", "piece": "stone_well", "day": "well", "night": "well", "fit": "near", "wants": "a bucket"}
+{"record": "iv-2/gate_casks_prop", "piece": "tubs", "day": "cask_row", "night": "cask_row", "fit": "best", "wants": null}
 {"record": "iv-2/daybook_table", "day": "shut", "night": "shut", "fit": "near", "wants": "a lamp over the book at night"}
+{"record": "iv-2/daybook_shelf", "piece": "sealed_book", "day": "shut", "night": "shut", "fit": "near", "wants": "tied up with a loose page"}
 {"record": "iv-2/dead_book", "day": "book", "night": "book", "fit": "near", "wants": "the pen beside the book, and the book shut"}
+{"record": "iv-2/daybook_bed", "piece": "sealed_book", "day": "shut", "night": "shut", "fit": "best", "wants": null}
 {"record": "iv-3/fount_heron", "day": "heron", "night": "heron", "fit": "near", "wants": "the basin dry, and a faint warmth over it at night"}
 {"record": "iv-3/fount_ewer", "day": "ewer", "night": "ewer", "fit": "near", "wants": "the basin dry, and a faint warmth over it at night"}
 {"record": "iv-3/fount_fish", "day": "dry", "night": "dry", "fit": "near", "wants": "a stone fish in the basin, and a faint warmth over it at night"}
