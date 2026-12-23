@@ -14,6 +14,7 @@ import random
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from draw import kit
+from draw.place import RIDGE, H, W
 
 HALF = 2
 """Cracks are drawn at half size and scaled up with NEAREST, so a crack is as coarse as the art's own pixels."""
@@ -80,6 +81,11 @@ def crack_glow(size: tuple[int, int], centre: tuple[float, float], floor_y: floa
         layer.putalpha(kit.point(mask, lambda v, s=strength: int(v * s)))
         rgba.alpha_composite(layer)
     return rgba
+
+
+def ridge() -> Image.Image:
+    """The light on the ridge, where it stands in the scene."""
+    return ridge_light((W, H), RIDGE)
 
 
 def ridge_light(size: tuple[int, int], at: tuple[float, float]) -> Image.Image:

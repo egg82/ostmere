@@ -49,6 +49,9 @@ ring = { today = "day_four.dayfour_world.ring_prints" }
 stage_1 = { today = "day_four.dayfour_made.turned 1" }
 stage_2 = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3" }
 
+[ridge_light]
+lit = { today = "draw.night.ridge" }
+
 [ridge_shapes]
 row = { today = "day_four.dayfour_world.ridge_shapes walls" }
 
