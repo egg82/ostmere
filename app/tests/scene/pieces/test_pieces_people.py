@@ -3,11 +3,12 @@ import sys
 from pathlib import Path
 
 import pytest
-from PIL import Image, ImageDraw, ImageStat
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 
 SCENE = Path(__file__).resolve().parents[4] / "tools" / "scene"
 sys.path.insert(0, str(SCENE))
-from pieces import build, figures, things   # tools/scene, on the path from the line above
+from draw import props   # tools/scene, on the path from the line above
+from pieces import build, figures, things
 from pieces.forms import drawn, effects
 from pieces.palette import RAMPS
 from pieces.recipe import States, states
@@ -130,3 +131,49 @@ def test_a_wear_is_put_on_every_facing(sheet: Image.Image):
     dressed = figures.worn(figures.Figure(sheet), "hat", wears, {})
     assert all(dressed.frame(f).tobytes() != figures.Figure(sheet).frame(f).tobytes() for f in ("front", "left", "right", "back"))
     assert states({"a": "1 | soften 0"}, [sheet], {})["a"].size == sheet.size
+
+
+DARK_LINE = (22, 18, 20, 255)
+
+
+@pytest.fixture
+def dressed() -> Image.Image:
+    """Twelve figures as wide as their cell, striped in every family a wear may recolour."""
+    img = Image.new("RGBA", (78, 144))
+    draw = ImageDraw.Draw(img)
+    stripes = ((200, 40, 40), (230, 140, 40), (220, 210, 60), (60, 160, 60), (60, 90, 200), (160, 80, 200),
+               (120, 120, 125), (230, 230, 235), (120, 80, 50), (240, 200, 170))
+    for cell in range(12):
+        for x in range(26):
+            left, top, colour = cell % 3 * 26 + x, cell // 3 * 36 + 7, stripes[x % len(stripes)]
+            draw.line((left, top, left, top + 26), fill=(*colour, 255))
+    return img
+
+
+def lined_at_the_edge(img: Image.Image) -> int:
+    """How many pixels of the dark line's colour lie against clear ground."""
+    wide = Image.new("RGBA", (img.width + 2, img.height + 2))
+    wide.paste(img, (1, 1))
+    clear = wide.getchannel("A").point(lambda a: 255 if not a else 0).filter(ImageFilter.MaxFilter(3))
+    away = ImageChops.difference(wide.convert("RGB"), Image.new("RGB", wide.size, DARK_LINE[:3])).split()
+    same = ImageChops.lighter(ImageChops.lighter(away[0], away[1]), away[2]).point([255] + [0] * 255)
+    return ImageChops.darker(same, clear).histogram()[255]
+
+
+def test_nobody_has_a_dark_line_round_them_in_any_state(dressed: Image.Image):
+    table, states_seen = build.people(), 0
+    for name, person in table["people"].items():
+        made = figures.poses({"_sheet": dressed}, person, table["wear"])
+        for state, img in made.items():
+            assert not lined_at_the_edge(build.shown_as({"id": name, "kind": "person"}, img)), f"{name} {state}"
+            states_seen += 1
+    assert states_seen > 1000, "the people were not drawn"
+    boxed = dressed.crop((0, 0, figures.SIDE, figures.SIDE))
+    assert not lined_at_the_edge(build.shown_as({"id": build.LENS, "kind": "prop"}, boxed)), "the lens is on a person"
+    boxed.paste(DARK_LINE, (0, 0, 40, 1))
+    assert lined_at_the_edge(boxed), "the probe can see one"
+
+
+def test_the_shadow_under_a_sitter_is_the_soft_one(sheet: Image.Image):
+    img = figures.sitting(figures.Figure(sheet), "front")
+    assert img.getpixel((figures.FEET[0] - 7, figures.FEET[1] - 2)) == props.figure_shadow(20).resize((20, 4), Image.Resampling.BOX).getpixel((3, 2))

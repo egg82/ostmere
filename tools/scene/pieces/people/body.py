@@ -6,23 +6,21 @@ from dataclasses import dataclass, field
 
 from PIL import Image
 
+from draw.props import figure_shadow
 from pieces.dress import FACINGS, cell
 from pieces.ops import flip
-from pieces.palette import INKS
 
 SIDE = 72
 FEET = (36, 56)
+
+
 def square() -> Image.Image:
     return Image.new("RGBA", (SIDE, SIDE))
 
 
 def shadow(img: Image.Image, wide: int) -> None:
-    dark = Image.new("RGBA", (wide, 4), (*INKS["outline"], 255))
-    dark.paste((0, 0, 0, 0), (0, 0, 2, 1))
-    dark.paste((0, 0, 0, 0), (wide - 2, 0, wide, 1))
-    dark.paste((0, 0, 0, 0), (0, 3, 2, 4))
-    dark.paste((0, 0, 0, 0), (wide - 2, 3, wide, 4))
-    img.alpha_composite(dark, (FEET[0] - wide // 2, FEET[1] - 4))
+    """Today's soft oval, four rows of it at the packs' 1x."""
+    img.alpha_composite(figure_shadow(wide).resize((wide, 4), Image.Resampling.BOX), (FEET[0] - wide // 2, FEET[1] - 4))
 
 
 @dataclass(frozen=True)
