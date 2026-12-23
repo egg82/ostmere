@@ -73,7 +73,9 @@ def test_no_row_has_moved(beside: list[Row]) -> None:
 @in_parts
 @pytest.mark.timeout(60)
 def test_a_row_that_misses_for_a_known_reason_misses_by_as_much_as_it_says(beside: list[Row]) -> None:
-    assert {r["n"]: r["off"] for r in beside if r["n"] in MISSES} == {n: off for n, (off, _) in MISSES.items()}
+    """Those that were recorded by `UNTIL`."""
+    recorded = {r["n"] for r in plays.rows("base") if r["at"] <= UNTIL}
+    assert {r["n"]: r["off"] for r in beside if r["n"] in MISSES} == {n: off for n, (off, _) in MISSES.items() if n in recorded}
 
 
 @in_parts
