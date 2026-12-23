@@ -7,7 +7,7 @@ export const WORDS = [
   "next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
   "heading/waiting", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "answer_cost", "answer_free", "have",
   "short_of", "answered", "change_for_now", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new",
-  "tab_work", "tab_town", "heading/new", "heading/under_way", "heading/could_start", "heading/stages",
+  "tab_work", "tab_town", "tab_book", "heading/new", "heading/under_way", "heading/could_start", "heading/stages",
   "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
   "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
   "work_empty", "start", "stop", "hours", "many/hours",

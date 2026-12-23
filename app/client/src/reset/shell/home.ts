@@ -3,6 +3,7 @@ import { el, setText } from "../../ui/dom";
 import { dayOver } from "../mixes/over";
 import { Newest } from "../questions/newest";
 import { newCards, workPage } from "../work/work";
+import { bookScreen } from "./book";
 import type { Screen, ScreenContext, View, Where } from "./screen";
 import { townScreen } from "./town";
 import type { WordId } from "./words";
@@ -35,6 +36,7 @@ interface TabRow {
 const TABS: readonly TabRow[] = [
   { id: "work", word: "tab_work", count: newCards, make: workPage },
   { id: "town", word: "tab_town", count: () => 0, make: townScreen },
+  { id: "book", word: "tab_book", count: () => 0, make: bookScreen },
 ];
 
 /** Opens on the first tab there is, which is the work page. */
@@ -101,8 +103,11 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
       if (t.row.id === on) t.button.setAttribute("aria-current", "page");
       else t.button.removeAttribute("aria-current");
       setText(t.word, ctx.word(t.row.word));
-      t.count.replaceChildren(...(n > 0 ? [String(n), el("span", "heard-only", ` ${ctx.word("new")}`)] : []));
-      t.count.hidden = n === 0;
+      const opens = next.screens.find((s) => s.screen === t.row.id)?.new === true;
+      if (t.row.id === on) ctx.fresh.open(t.row.id, opens);
+      const first = ctx.fresh.marked(t.row.id, opens);
+      t.count.replaceChildren(...(n > 0 ? [String(n), el("span", "heard-only", ` ${ctx.word("new")}`)] : first ? [ctx.word("new")] : []));
+      t.count.hidden = n === 0 && !first;
     }
   }
   return { node, draw, goTo, left: () => { day.left(); open()?.tab?.left?.(); } };

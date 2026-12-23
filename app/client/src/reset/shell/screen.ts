@@ -3,6 +3,7 @@ import type { Wire } from "../../api/reset";
 import type { Asking } from "../questions/asking";
 import type { Actions } from "./actions";
 import type { Art } from "./art";
+import type { Opened } from "./fresh";
 import type { WordId } from "./words";
 
 export type View = Wire["View"];
@@ -27,6 +28,8 @@ export interface ScreenContext {
   readonly art: Art;
   /** Opens a question over whatever is up: ctx.asking.open(id). */
   readonly asking: Asking;
+  /** What has just opened and isn't looked at yet. */
+  readonly fresh: Opened;
   /** One of the page's own words, from the view on screen. */
   word(id: WordId, blanks?: Record<string, string>): string;
   /** The player has finished with what the screen was holding: show what the newest view calls for. */

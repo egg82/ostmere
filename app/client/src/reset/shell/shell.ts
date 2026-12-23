@@ -5,6 +5,7 @@ import { Asking } from "../questions/asking";
 import { Pictured } from "../scene/picture";
 import type { Actions } from "./actions";
 import type { Art } from "./art";
+import { Opened } from "./fresh";
 import { storyNow } from "./clock";
 import type { Held, Sent } from "./held";
 import type { Screen, ScreenContext, ScreenRow, View } from "./screen";
@@ -27,7 +28,7 @@ export class Shell {
     const asking = new Asking(() => this.ctx.done());
     this.rows = screens(asking, pages);
     this.ctx = {
-      actions, art, asking,
+      actions, art, asking, fresh: new Opened(actions),
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");
         return wordIn(this.shown, id, blanks);

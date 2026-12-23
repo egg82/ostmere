@@ -12,6 +12,8 @@ export interface Folded {
   readonly panel: HTMLElement;
   /** Puts the panel right, and answers what its tile says. Null: there is nothing to open. */
   draw(view: View): Node[] | null;
+  /** The player has the panel open. */
+  opened?(view: View): void;
 }
 
 const FOLDED: readonly { id: string; make(ctx: ScreenContext): Folded }[] = [{ id: "season", make: seasonCard }, { id: "stores", make: storesCard }];
@@ -73,6 +75,8 @@ export class Head {
       c.card.panel.hidden = c.id !== id;
     }
     this.layer.set(id !== null);
+    const card = this.cards.find((c) => c.id === id)?.card;
+    if (card?.opened && this.shown) { card.opened(this.shown.view); this.drawCards(this.shown.view); }
   }
 
   /** The amounts move with the clock. Once a store has filled or run out, what the game says of it now is asked for. */

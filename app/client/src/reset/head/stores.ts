@@ -18,8 +18,12 @@ export function storesCard(ctx: ScreenContext): Folded {
       const next = keyed(panel, Array.from(places), ([id]) => id, groups, () => new Group(ctx));
       groups = next;
       for (const [id, name] of places) groups.get(id)!.draw(name, places.size > 1, view.stores.filter((s) => (s.at_place?.id ?? "") === id));
-      return view.stores.length === 0 ? null : [el("span", "tile-name", ctx.word("heading/stores")), under(ctx, view)];
+      if (view.stores.length === 0) return null;
+      const name = el("span", "tile-name", ctx.word("heading/stores"));
+      if (view.stores.some((s) => ctx.fresh.marked(s.store, s.new))) name.append(" ", el("span", "news", ctx.word("new")));
+      return [name, under(ctx, view)];
     },
+    opened: (view) => { for (const s of view.stores) ctx.fresh.open(s.store, s.new); },
   };
 }
 
