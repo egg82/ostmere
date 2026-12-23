@@ -1,7 +1,7 @@
 {"id": "singers_rows", "when": "o_choir", "lines": ["card_row_singers.1"], "why": "Their row in the mix, under the crew they were sent to"}
 {"id": "herd_card", "when": "seen:T2", "lines": ["card_herd.1", "card_herd.2", "card_herd.3"], "why": "The herd is a count the player can see"}
 {"id": "table_demand", "when": "seen:B14", "lines": ["card_table.1", "card_table.2"], "why": "The table is a standing demand from here"}
-{"id": "snd_wind", "when": "seen:B13", "sound": "the ash wind stopping, and a moment with nothing", "piece": "wind_stops", "why": "With B13", "plays": "once"}
+{"id": "snd_wind", "when": "seen:B13", "sound": "the ash wind stopping, and a moment with nothing", "piece": "wind_stops", "asset": "wind_stops", "why": "With B13", "plays": "once"}
 {"id": "snd_song", "when": "seen:T7", "sound": "missing: three women singing, no instrument, the same empty line in each verse", "why": "With T7 and B14", "plays": "once"}
 {"id": "building_top", "when": "seen:hall_paced", "lines": ["screen.401"], "why": "Building's top lifts with the hall"}
 {"id": "cooking_top", "when": "seen:B14", "lines": ["screen.402"], "why": "Cooking's top lifts when the hall has a cook (N2)"}

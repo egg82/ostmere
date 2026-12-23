@@ -1,9 +1,9 @@
 {"id": "map_sheets", "when": "seen:B24", "lines": ["map_sheet.1202", "map_sheet.1203", "map_sheet.1204", "map_sheet.1205"], "why": "One sheet a day while the house is lit, five with the first night's (r_lit_sheets). The fourth is a setting on the map's page: where the lamp stands"}
 {"id": "town_on_line", "when": "seen:F1", "lines": ["map_sheet.1206"], "why": "palisade_gap: the town's stores are a place on the line until it's shut"}
 {"id": "snd_door", "when": "seen:B25 & !days:B25>=1", "sound": "heavy stone moving easily, and a draught of warm air", "piece": "stone_grind", "asset": "stone_grind", "why": "B25", "plays": "once"}
-{"id": "snd_drum", "when": "seen:X3 & !days:X3>=1", "sound": "a very low groan, all round, for as long as a breath", "piece": "low_groan", "why": "X3", "plays": "once"}
+{"id": "snd_drum", "when": "seen:X3 & !days:X3>=1", "sound": "a very low groan, all round, for as long as a breath", "piece": "low_groan", "asset": "low_groan", "why": "X3", "plays": "once"}
 {"id": "snd_palisade", "when": "seen:F1 & !days:F1>=1", "sound": "many stakes going over slowly", "piece": "stakes_going_over", "why": "F1", "plays": "once"}
 {"id": "snd_dog", "when": "dog_is=here", "sound": "brass feet on frozen ground, keeping pace with the player", "piece": "metal_feet", "why": "The dog, all the while it's here", "plays": "bed"}
 {"id": "snd_rope_road", "when": "seen:rope_laid & !days:rope_laid>=1", "sound": "a great many feet shuffling backwards, and one song", "piece": ["one_singer", "feet_shuffling"], "asset": "one_singer", "why": "rope_laid", "plays": "once"}
-{"id": "snd_cage", "when": "seen:B26 & !days:B26>=1", "sound": "a drum running out, and then nothing", "piece": "drum_turning", "why": "B26", "plays": "once"}
+{"id": "snd_cage", "when": "seen:B26 & !days:B26>=1", "sound": "a drum running out, and then nothing", "piece": "drum_runs_out", "asset": "drum_runs_out", "why": "B26", "plays": "once"}
 {"id": "snd_still_back", "when": "seen:still_turn & season=still", "sound": "as i-2's snd_fog: everything close and dull, and water dripping", "why": "The Still, all through", "plays": "bed", "same_as": "i-2/snd_fog"}
