@@ -3,6 +3,7 @@ of time says so and loses nothing."""
 import logging
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from threading import Barrier
 from typing import Any
 
@@ -12,7 +13,9 @@ from ashfall_app.engine.core.ids import AnswerId, LineKey, OfferId
 from ashfall_app.game import api
 from ashfall_app.game.save import encode
 from tests.economy.small import DAY
+from tests.game.test_act import MADE
 from tests.saves.towns.conftest import EVENING, NO, SHOWN, YES, Town
+from tests.story.small import line
 
 ASK = OfferId("ask")
 
@@ -128,10 +131,12 @@ def test_an_action_that_meets_a_town_far_behind_isnt_applied(town: Town):
 
 
 def test_a_reply_stays_through_a_reload_until_the_page_has_shown_it(town: Town):
+    said = line("no_said", "ask=no")
+    town.serve(catalogue=replace(MADE, lines={**MADE.lines, "ask=no": (said,)}, line_ids=MADE.line_ids | {said.id}))
     ready(town)
     town.act(NO, 1)
     held = town.save().page.unheard
-    assert held, "the answer has a reply"
+    assert held == {said.id}
     town.open()
     assert held <= {s.line for s in town.save().page.last.talk}
     empty: dict[str, list[str]] = {k: [] for k in ("card_ids", "question_ids", "page_ids", "note_ids", "other_ids")}
@@ -154,6 +159,7 @@ def test_what_was_looked_at_is_kept_and_an_id_that_isnt_in_the_game_is_not(town:
 
 def test_each_phase_is_logged_with_no_account_id_and_no_words(town: Town, caplog: pytest.LogCaptureFixture):
     ready(town)
+    caplog.clear()
     with caplog.at_level(logging.INFO, "ashfall.towns"):
         town.act(NO, 1)
     lines: list[dict[str, Any]] = [getattr(r, "fields") for r in caplog.records if r.message == "town.phase"]

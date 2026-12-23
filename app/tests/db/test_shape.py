@@ -52,13 +52,15 @@ SHAPE: dict[str, list[tuple[str, str, bool]]] = {
     "save_ahead": [("save_id", BIG, False), ("base", TEXT, False), ("rules_digest", TEXT, False), ("release", INT, False),
                    ("game_time", BIG, False), ("state", TEXT, False), ("lines", JSON, False), ("rule_runs", JSON, True),
                    ("written_at", WHEN, False)],
+    "towns": [("account_id", BIG, False), ("rev", BIG, False), ("actions", BIG, False), ("game_time", BIG, False),
+              ("state", TEXT, False), ("started_at", WHEN, False), ("written_at", WHEN, False)],
 }
 KEYS = {"accounts": ["id"], "sessions": ["id"], "saves": ["id"], "save_lines": ["save_id", "n"],
         "save_decisions": ["save_id", "n"], "save_snapshots": ["save_id", "day"],
         "save_manifests": ["rules_digest"], "save_journal": ["save_id", "day"], "tries": ["id"],
         "feedback": ["id"], "transfer_codes": ["id"], "reminder_devices": ["id"], "writer_day": ["day", "save_id"],
         "writer_draws": ["save_id", "kind"], "writer_jobs": ["id"], "writer_lines": ["save_id", "kind", "day"],
-        "save_ahead": ["save_id"]}
+        "save_ahead": ["save_id"], "towns": ["account_id"]}
 
 
 def columns(url: str) -> dict[str, list[tuple[str, str, bool]]]:
