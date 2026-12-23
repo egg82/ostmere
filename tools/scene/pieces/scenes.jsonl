@@ -657,10 +657,18 @@
 {"record": "iv-3/eel_cask", "piece": "tubs", "day": "eel_netted", "night": "eel_turned", "fit": "near", "wants": "a net that wraps the cask's round side"}
 {"record": "iv-3/steam_map", "piece": "maps", "day": "city_steam", "night": "city_steam", "fit": "near", "wants": "the city map's own streets, and chalk that looks like chalk"}
 {"record": "iv-3/heron_boards", "piece": "worn_posts", "day": "two_boards", "night": "two_boards_lamp", "fit": "near", "wants": "two boards of the post's fence"}
+{"record": "iv-3/kate_cart", "piece": "carts_and_sleds", "day": "papered", "night": "papered", "fit": "near", "wants": "a two-wheeled handcart, pulled by hand"}
 {"record": "iv-3/heron_split", "day": "heron_halves", "night": "heron_halves", "fit": "best", "wants": null}
 {"record": "iv-3/heron_spout", "day": "full", "night": "full", "fit": "near", "wants": "a spout running from the basin under a skin of ice"}
+{"record": "iv-3/water_dark", "piece": "warm_street", "day": "offices_empty", "night": "offices_empty_dark", "fit": "near", "wants": "the windows seen as the water office's own"}
+{"record": "iv-3/water_sitting", "piece": "warm_street", "day": "offices", "night": "offices", "fit": "near", "wants": "their hands laid flat on the desks"}
 {"record": "iv-3/ward_stone_heron", "day": "heron_side", "night": "heron_side", "fit": "near", "wants": "a small cat cut on the underneath"}
+{"record": "iv-3/hall_kettle", "piece": "crocks_and_pots", "day": "kettle_hung", "night": "kettle_hung_steam", "fit": "near", "wants": "a kettle with a spout and a handle"}
 {"record": "iv-3/registry_presses", "day": [{"when": "ward_is=broken", "state": "burned"}, {"when": "always", "state": "rows"}], "night": [{"when": "ward_is=broken", "state": "burned"}, {"when": "always", "state": "rows"}], "fit": "near", "wants": "frost on the handles, and only the nearest shelves burned through"}
+{"record": "iv-3/hollow_forms", "piece": "old_papers", "day": "forms_round", "night": "forms_round_lit", "fit": "near", "wants": "forms with ruled boxes, in squared piles"}
+{"record": "iv-3/chronicle_gap", "piece": "sealed_book", "day": "ruled_gap", "night": "closed", "fit": "near", "wants": "the chronicle's own binding"}
+{"record": "iv-3/board_top", "piece": "tally_boards", "day": "top_wiped", "night": "top_wiped", "fit": "near", "wants": "names written beside the jobs"}
+{"record": "iv-3/snare_lamp", "piece": "near_snares", "day": null, "night": "lamp_walk", "fit": "near", "wants": "the lamp seen to go from stake to stake"}
 {"record": "iv-4/keepers_sat", "day": "sitting", "night": "sitting", "fit": "near", "wants": "a slate on the floor by each keeper"}
 {"record": "iv-4/poles_stumps", "foot": [140, 204], "day": "sawn", "night": "sawn", "fit": "near", "wants": "poles up to the first stretch and then a line of stumps"}
 {"record": "iv-4/poles_iron", "foot": [140, 204], "day": "iron_bound", "night": "iron_bound", "fit": "near", "wants": "a lamp on every passing cart at night"}
