@@ -8,7 +8,7 @@ from ..design.effects import Target
 from ..design.ids import BillId, ConsumerId, EffectId, PersonId, PlaceId, StateId
 from ..economy.state import Mix, Orders
 from ..economy.steps import Landing, Odds
-from ..engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
+from ..engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .actions import Refusal
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
@@ -31,8 +31,8 @@ class StoreView:
     store: StoreId
     place: PlaceId | None
     """The outpost whose own store it is, None for the town's (SC46)."""
-    now: Segment
-    """The page samples it against the clock, and reads from it how long the store lasts."""
+    now: Segment | None
+    """The page samples it against the clock, and reads from it how long the store lasts. None: nobody has counted it yet."""
     cap: int | None
     sources: tuple[tuple[str, int], ...]
     """Every effect and card on the rate, adding up to it."""
@@ -198,7 +198,7 @@ class RaidView:
 class SeasonView:
     """SC45."""
 
-    name: str
+    name: str | None
     changes: tuple[str, ...]
     next: str | None
     """From the sign on."""
@@ -227,7 +227,7 @@ class View:
 
     at: int
     actions: int
-    goal: str
+    goal: str | None
     season: SeasonView
     stores: tuple[StoreView, ...]
     skills: tuple[SkillView, ...]
@@ -241,7 +241,7 @@ class View:
     """None before the first bill and after the last."""
     raids: tuple[RaidView, ...]
     needs: tuple[NeedView, ...]
-    words: Mapping[LineKey, str]
+    words: Mapping[str, str]
     """The page's own words that this view needs."""
     town: str
     """The name the story has given the town by now (SC71)."""
@@ -259,7 +259,7 @@ class View:
     goal_links: tuple[Link, ...]
     landings: tuple[Landing, ...]
     """For each open goal's card, if the player changes nothing (SC40)."""
-    picture: Picture
+    picture: Picture | None
     people: tuple[PersonView, ...]
     places: tuple[PlaceView, ...]
     map: tuple[SheetView, ...]

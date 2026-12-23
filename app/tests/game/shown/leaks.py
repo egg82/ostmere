@@ -1,0 +1,193 @@
+"""Whether a view holds anything that its save may not show. It reads the save's facts and the catalogue, and none of the code that
+fills a view (ashfall_app/game/show): what may be shown is worked out here a second time, from the requirements."""
+from collections.abc import Iterable, Iterator, Mapping, Set
+from dataclasses import dataclass, fields, is_dataclass
+from enum import Enum
+from typing import TypeGuard
+
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.evaluate import first as chosen
+from ashfall_app.design.sides import words
+from ashfall_app.design.cards import Sets, SetTo
+from ashfall_app.design.conditions import Condition, Fact, Facts
+from ashfall_app.design.evaluate import reads
+from ashfall_app.design.ids import StateId
+from ashfall_app.design.records import Line, Slot
+from ashfall_app.economy.state import CardShare
+from ashfall_app.engine.core.ids import CardId, LineKey, OfferId
+from ashfall_app.game.known import Seam
+from ashfall_app.game.save import Save
+from ashfall_app.game.screen import View
+from ashfall_app.game.visits import facts_of
+from ashfall_app.game.work import Named
+from ashfall_app.story.state import Said
+
+
+@dataclass(frozen=True)
+class May:
+    """What one save may show. While a scene is unread, only what was there before it: a card or question somebody has looked at."""
+
+    cards: frozenset[str]
+    questions: frozenset[str]
+    stores: frozenset[str]
+    people: frozenset[str]
+    texts: frozenset[str]
+    lines: frozenset[str]
+
+
+def may(save: Save, catalogue: Catalogue) -> May:
+    facts, held = facts_of(save, catalogue, Seam()), any(s.lines for s in save.story.unshown)
+    looked = save.page.looked
+    told = _told(save, held)
+    mixed = {p.card for m in save.economy.mixes for p in m.parts if isinstance(p, CardShare)}
+    ended = {e.result.finish.card for e in save.page.last.ended}
+    cards = {c.id for c in catalogue.cards.values() if (_card_on(save, catalogue, facts, c.id) or held and c.id in looked.cards)
+             and not (held and c.id not in looked.cards)}
+    questions = {q for q, a in save.story.asked.items() if not (held and a.seen is None)}
+    if not held:
+        questions |= {q.id for q in catalogue.questions.values() if q.changes and facts.holds(q.until)
+                      and (q.id in save.story.answered or save.story.states.get(StateId(q.id)) is not None)}
+    stores = {*save.economy.stores, *(s for c in cards for case in catalogue.cards[CardId(c)].inputs for s in case.value)}
+    moved = {s for x in save.story.unshown for s in x.moved}
+    asks = {p for q in questions for p in catalogue.questions[OfferId(q)].who}
+    lines = {line.id: line for each in catalogue.lines.values() for line in each}
+    speakers = {lines[s.line].who for s in told if s.line in lines}
+    out = {p for s in save.economy.cards.values() for t in (s.trip, s.last_trip) if t for p in t.people}
+    hurt = {h.person for e in save.page.last.ended for h in e.hurts}
+    town = {str(p) for p, cases in catalogue.people.items() if next((c.value for c in cases if facts.holds(c.when)), False)}
+    return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | asks | speakers | out | hurt | town),
+               frozenset(_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held)), frozenset(s.line for s in told))
+
+
+def _told(save: Save, held: bool) -> list[Said]:
+    """Every line that this visit says, and the notes. After an unread scene nothing of the visit's talk."""
+    last, scene = save.page.last, next((s for s in save.story.unshown if s.lines), None)
+    unread = {s.beat for s in save.story.unshown}
+    ended = [s for e in last.ended if e.result.after not in unread for s in e.result.lines]
+    notes = [n.said for n in save.page.notes if not n.dismissed and not (held and n.said.dawn >= save.calendar.days)]
+    return [*(scene.lines if scene else ()), *last.coming_home, *ended, *(() if held else last.talk), *notes]
+
+
+def _card_on(save: Save, catalogue: Catalogue, facts: Facts, card: CardId) -> bool:
+    record, state = catalogue.cards[card], save.economy.cards.get(card)
+    done = record.stages is not None and state is not None and state.stage >= record.stages
+    return not done and (facts.holds(record.when) or state is not None and state.trip is not None)
+
+
+def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], questions: Set[str], told: list[Said], held: bool) -> Iterator[str]:
+    """Each line is allowed as written. Nothing says yet that a blank is filled (E9)."""
+    yield from (s.text for s in told)
+    yield from (m.name for m in save.economy.mixes)
+    for s in catalogue.screens:
+        if s.kind == "ui-words":
+            yield from (str(s.fields[k]) for k in ("text", "plural") if k in s.fields)
+        elif s.kind in ("people", "pages") and "name" in s.fields and (held or facts.holds(s.when)):
+            cases = words(s.fields["name"])   # one name, or a list read first match first
+            now = chosen(cases, facts.holds)
+            yield from (case.value for case in cases) if held else (now,) if now else ()
+    for card in cards:
+        yield from _held(catalogue, facts, f"card:{card}", held)
+    for q in questions:
+        yield from _held(catalogue, facts, f"card:{q}", held)
+        asked = catalogue.questions[OfferId(q)]
+        yield from _answers(catalogue, facts, asked.id, held)
+    opened = {s.id: s.order for s in catalogue.stretches if s.id in save.story.opened}
+    goals = [x for x in catalogue.lines.get(Slot.GOAL, ()) if x.stretch in opened]
+    newest = max((opened[x.stretch] for x in goals), default=0)
+    first = next((x for x in goals if opened[x.stretch] == newest and facts.holds(x.when) and facts.holds(x.hush)), None)
+    changed = _by_scenes(save, catalogue) if held else set[str]()
+    yield from (x.text for x in goals if (x is first or held) and not (x is first and _reads(catalogue, x.when) & changed))
+
+
+def _by_scenes(save: Save, catalogue: Catalogue) -> set[str]:
+    """What the unread scenes changed: a goal that is first now and reads any of it may be new."""
+    scenes = {s.beat for s in save.story.unshown}
+    lines = [x.sets for b in scenes for x in catalogue.lines.get(str(b), ())]
+    return {str(b) for b in scenes} | {str(k) for sets in (*(catalogue.beats[b].sets for b in scenes), *lines) for k in sets}
+
+
+def _reads(catalogue: Catalogue, when: Condition) -> set[str]:
+    """Every name in it, and in the rules of the states it names."""
+    out, todo = set[str](), [n for _, n in reads(when)]
+    while todo:
+        name = todo.pop()
+        if name not in out:
+            out.add(name)
+            todo += [n for case in catalogue.rules.get(name, ()) for _, n in reads(case.when)]
+    return out
+
+
+def _held(catalogue: Catalogue, facts: Facts, where: str, held: bool) -> Iterator[str]:
+    yield from (x.text for x in catalogue.lines.get(where, ()) if held or facts.holds(x.when))
+
+
+def _answers(catalogue: Catalogue, facts: Facts, name: OfferId, held: bool) -> Iterator[str]:
+    q = catalogue.questions[name]
+    keys = {q.told, *([q.holds] if q.holds else [])}
+    for a in (*q.answers, *q.changes):
+        greyed = next((c.value for c in a.greys if facts.holds(c.when)), None)
+        if held or facts.holds(a.when) or greyed or _stands(facts, a.sets):
+            keys |= {*a.card, *([greyed] if greyed and not facts.holds(a.when) else [])}
+    yield from (text for k in keys for text in _versions(catalogue, facts, k, held))
+
+
+def _stands(facts: Facts, sets: Sets) -> bool:
+    """How things are now is on the page even where it can't be picked again."""
+    plain = {k: to.value for k, to in sets.items() if isinstance(to, SetTo)}
+    return bool(plain) and all(facts.value((Fact.STATE, k)) == v for k, v in plain.items())
+
+
+def _versions(catalogue: Catalogue, facts: Facts, key: LineKey, held: bool) -> list[str]:
+    """A record names a line's first version (389): what may be shown is the first at that place and seq whose `when` holds."""
+    there = next(([y for y in each if y.seq == x.seq] for each in catalogue.lines.values() for x in each if x.id == key), list[Line]())
+    if held:
+        return [x.text for x in there]
+    return [x.text for x in there if facts.holds(x.when) and facts.holds(x.hush)][:1]
+
+
+def leaks(got: View, save: Save, catalogue: Catalogue) -> list[str]:
+    """Each thing in the view that `may` doesn't have, as where it is and its id."""
+    ok = may(save, catalogue)
+    kinds: dict[Named, frozenset[str]] = {Named.CARD: ok.cards, Named.STORE: ok.stores, Named.PERSON: ok.people}
+    texts = {" ".join(t.split()) for t in ok.texts} | {""} | {p.capitalize() for p in ok.people}
+    out = [f"name {k.value} {i}" for k, i in got.names if i not in kinds.get(k, {i})]
+    out += [f"card {c.card}" for c in got.cards if c.card not in ok.cards]
+    out += [f"question {q.question}" for q in got.questions if q.question not in ok.questions]
+    out += [f"store {s.store}" for s in got.stores if s.store not in ok.stores]
+    out += [f"store of {q.question}: {s}" for q in got.questions for a in q.answers for s, _, _ in a.cost if s not in catalogue.stores]
+    for where, value in _strings(got):
+        if where.rsplit(".", 1)[-1] in TEXTS and " ".join(value.split()) not in texts:
+            out.append(f"text at {where}")
+        if where.endswith(".line") and value not in ok.lines | set(got.words):
+            out.append(f"line {where} {value}")
+    return out
+
+
+TEXTS = {"text", "goal", "lines", "told", "holds", "words", "name", "names", "town", "next", "changes", "sections", "waits", "doing",
+         "kept", "reached", "became", "past", "counts", "title", "count", "gone", "shows"}
+"""Fields of a view that hold words. Any other string in it is an id, which `names` has to hold as well."""
+
+
+def _is_map(x: object) -> TypeGuard[Mapping[object, object]]:
+    return isinstance(x, Mapping)
+
+
+def _is_row(x: object) -> TypeGuard[Iterable[object]]:
+    return isinstance(x, tuple | list)
+
+
+def _strings(x: object, where: str = "view") -> Iterator[tuple[str, str]]:
+    if isinstance(x, Enum) or x is None:
+        return
+    if isinstance(x, str):
+        yield where, x
+    elif is_dataclass(x) and not isinstance(x, type):
+        for f in fields(x):
+            yield from _strings(getattr(x, f.name), f"{where}.{f.name}")
+    elif _is_map(x):
+        for v in x.values():
+            yield from _strings(v, where)
+    elif _is_row(x):
+        for v in x:
+            yield from _strings(v, where)
+

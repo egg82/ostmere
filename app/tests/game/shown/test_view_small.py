@@ -1,0 +1,204 @@
+"""What `game.api.view` promises (the docstrings of game/screen.py and what it is made of), each on one small save."""
+from dataclasses import replace
+from fractions import Fraction
+
+import pytest
+
+from ashfall_app.api.game.convert import wire_view
+from ashfall_app.design.cards import ByParty
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS, Case
+from ashfall_app.design.effects import Do, Effect, Flow, On, Per
+from ashfall_app.design.ids import PLAYER, BeatId, EffectId, OutcomeId, PersonId, PlaceId, StateId
+from ashfall_app.design.records import Answer, HomePart, Question, Screen, Slot
+from ashfall_app.economy.state import CardState, Trip
+from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
+from ashfall_app.engine.core.segments import Segment
+from ashfall_app.engine.core.units import units
+from ashfall_app.game.actions import Why
+from ashfall_app.game.api import look, view
+from ashfall_app.game.page import Ended, LastVisit, Look, Note
+from ashfall_app.game.save import Save
+from ashfall_app.game.seen import card_looks
+from ashfall_app.game.work import CardChange, Named
+from ashfall_app.story.state import Asked, Finish, Result, Said, Scene, Since
+from tests.story import small
+
+WOOD, OIL, SHED, ASH = StoreId("wood"), StoreId("oil"), CardId("shed"), OfferId("o_ash")
+
+
+def word(kind: str, name: str) -> Screen:
+    return Screen("ui-words", f"{kind}:{name}", ALWAYS, {"kind": kind, "text": f"the {name}"})
+
+
+def asked(name: str) -> Question:
+    answers = (Answer(AnswerId("yes"), (LineKey("btn_yes"),), ALWAYS, (), (), (), {}),
+               Answer(AnswerId("no"), (LineKey("btn_no"),), small.flag("met"), (Case(ALWAYS, LineKey("why_no")),), (), (), {}),
+               Answer(AnswerId("hid"), (LineKey("btn_hid"),), small.flag("met"), (), (), (), {}))
+    return Question(OfferId(name), small.ONE_ID, ALWAYS, (PersonId("ann"),), PlaceId("p"), LineKey("told"), answers, None, None, (), ALWAYS, None)
+
+
+def book() -> Catalogue:
+    """A scene that sets `met`, on which a card, a goal line and a name wait."""
+    shed = replace(small.card("shed"), inputs=(Case(ALWAYS, {WOOD: Fraction(5)}),))
+    walk = replace(small.card("walk"), doer=ByParty((Case(ALWAYS, 2),), 1, (PersonId("ann"), PersonId("bob")), (PersonId("bob"),), ALWAYS, ()))
+    late = replace(small.card("late"), when=small.flag("met"))
+    lines = (
+        small.line("scene_line", "B1", who="ann"), small.line("goal_new", Slot.GOAL, when=small.flag("met")), small.line("goal_old", Slot.GOAL),
+        *(small.line(f"name_{c}", f"card:{c}") for c in ("shed", "walk", "late", "hunt")), small.line("shed_text", "card:shed", 2),
+        *(small.line(n, "card:o_ash", i) for i, n in enumerate(("ask", "told", "btn_yes", "btn_no", "btn_hid", "why_no"), 1)),
+        small.line("home_open", Slot.RETURN, 1), small.line("home_wait", Slot.RETURN, 3), small.line("chat", Slot.CHATTER, who="bob"),
+        small.line("note", Slot.SCREEN), small.line("res", "walk=won"))
+    made = small.catalogue(beats=(replace(small.beat("B1"), sets=small.sets(met=True)),), lines=lines, cards=(shed, walk, late),
+                           states=(small.state("met"),), questions=(asked("o_ash"),))
+    people = (Screen("people", "ann", small.flag("met"), {"name": "Ann the smith"}), Screen("people", "ann", ALWAYS, {"name": "a stranger"}))
+    words = (*(word("item", s) for s in ("wood", "oil")), word("outcome", "won"), word("person", "player"), word("season", "still"),
+             Screen("pages", "town", ALWAYS, {"name": "the town"}))
+    return replace(made, screens=(*people, *words), stores=frozenset({WOOD, OIL}),
+                   people={PersonId(p): (Case(ALWAYS, True),) for p in ("player", "ann", "bob")})
+
+
+def begun(made: Catalogue, unread: bool = False) -> Save:
+    save = small.new(made)
+    wood = {WOOD: Segment(0, 100, 0)}
+    story = save.story
+    if unread:
+        scene = Scene(BeatId("B1"), (Said(LineKey("scene_line"), "Hello.", 0),), {WOOD: 40}, piled={WOOD: 10})
+        story = replace(story, unshown=(scene,), states={**story.states, StateId("met"): True}, seen={BeatId("B1"): Since(0, 1)},
+                        asked={ASH: Asked(Since(0, 1))})
+    return replace(save, economy=replace(save.economy, stores=wood), story=story)
+
+
+@pytest.mark.parametrize(("then", "now", "work", "marks"), [
+    (0, 100, None, (CardChange.NEED_MET,)), (100, 100, None, ()), (0, 0, None, ()), (0, 100, Segment(0, 0, 0), ()),
+])
+def test_a_card_is_marked_once_what_it_was_short_of_is_there(then: int, now: int, work: Segment | None, marks: tuple[CardChange, ...]):
+    """Against the card as it was last looked at (SC22), which the same rule kept. One under way is waiting for nothing."""
+    made = book()
+
+    def holding(wood: int) -> Save:
+        save = begun(made)
+        return replace(save, economy=replace(save.economy, stores={WOOD: Segment(0, units(wood), 0)}))
+
+    save = holding(now)
+    save = look(save, Look(cards=card_looks(holding(then), made, (SHED,))), frozenset())
+    save = replace(save, economy=replace(save.economy, cards={SHED: CardState(work=work)}))
+    assert next(c for c in view(save, made).cards if c.card == SHED).changes == marks
+
+
+def test_an_unread_scene_holds_back_what_it_changed():
+    made = book()
+    held, read = view(begun(made, unread=True), made), view(replace(begun(made, True), story=replace(begun(made, True).story, unshown=())), made)
+    assert (held.goal, read.goal) == ("goal_old", "goal_new")
+    assert [s.now and s.now.start_value for v in (held, read) for s in v.stores if s.store == WOOD] == [70, 100]
+    assert ([q.question for q in held.questions], [q.question for q in read.questions]) == ([], [ASH])
+    assert "late" not in {c.card for c in held.cards} and "late" in {c.card for c in read.cards}
+    assert held.scene is not None and [x.text for x in held.scene.lines] == ["Hello."] and held.scene.moved == ((WOOD, 40),)
+    assert held.scene.lines[0].name == "a stranger" and read.scene is None
+    assert read.names[Named.PERSON, "ann"] == "Ann the smith"
+
+
+def test_a_store_that_nobody_has_counted_has_no_amount():
+    made = book()
+    save = begun(made)
+    empty = view(replace(save, economy=replace(save.economy, stores={})), made)
+    assert [(s.store, s.now) for s in empty.stores] == [(WOOD, None)], "the shed's card names it, and nothing names the oil"
+    assert [(s.store, s.new) for s in view(replace(save, page=replace(save.page, looked=Look(stores=frozenset({WOOD})))), made).stores] == [
+        (WOOD, False)]
+
+
+def test_an_answer_is_offered_greyed_with_its_line_or_not_there():
+    made = book()
+    save = begun(made)
+    got = view(replace(save, story=replace(save.story, asked={ASH: Asked(Since(0, 1))})), made)
+    [question] = got.questions
+    assert [(a.answer, a.refusal and (a.refusal.why, a.refusal.line)) for a in question.answers] == [
+        ("yes", None), ("no", (Why.GREYED, "why_no"))]
+    assert got.words == {"why_no": "why_no"} and question.told == "told" and question.answers[0].lines[0] == "btn_yes"
+
+
+def test_an_answer_says_the_hours_that_giving_it_would_leave_owed():
+    dig = Effect(EffectId("o_ash/dig"), On.HOURS, "hand_hours", Do.TAKE, Fraction(3), Per.ONCE, None, (Flow.TOWN,), unit="hand_hours")
+    made = book()
+    question = made.questions[ASH]
+    yes, *rest = question.answers
+    made = replace(made, questions={ASH: replace(question, answers=(replace(yes, cost=(Case(ALWAYS, (dig,)),)), *rest))})
+    save = begun(made)
+    got = view(replace(save, story=replace(save.story, asked={ASH: Asked(Since(0, 1))})), made)
+    assert [(a.answer, a.hours) for a in got.questions[0].answers] == [("yes", 3 * 3600), ("no", 0)]
+
+
+def test_a_questions_words_are_the_version_that_holds_wherever_its_record_names_the_first():
+    """An answer's `card`, the question's `told` and `holds` and a grey reason name a line's first version (389)."""
+    met = small.flag("met")
+    seats = ("ask", "told", "btn", "text", "why", "no_btn", "no_text", "keeps")
+    lines = tuple(x for n, seat in enumerate(seats, 1) for x in (small.line(f"{seat}_then", "card:o_ash", n, met), small.line(seat, "card:o_ash", n)))
+    first = {seat: LineKey(f"{seat}_then") for seat in seats}
+    yes = Answer(AnswerId("yes"), (first["btn"], first["text"]), ALWAYS, (), (), (), {})
+    no = Answer(AnswerId("no"), (first["no_btn"], first["no_text"]), small.flag("never"), (Case(ALWAYS, first["why"]),), (), (), {})
+    question = Question(ASH, small.ONE_ID, ALWAYS, (PersonId("ann"),), PlaceId("p"), first["told"], (yes, no), None, first["keeps"], (), ALWAYS, None)
+    made = book()
+    made = replace(made, lines={**made.lines, "card:o_ash": lines}, questions={ASH: question},
+                   states={**made.states, **{s.id: s for s in (small.state("never"),)}})
+    save = begun(made)
+    for holds, end in ((True, "_then"), (False, "")):
+        states = {**save.story.states, StateId("met"): holds}
+        got = view(replace(save, story=replace(save.story, states=states, asked={ASH: Asked(Since(0, 1))})), made)
+        [shown] = got.questions
+        assert [a.lines for a in shown.answers] == [(f"btn{end}", f"text{end}"), (f"no_btn{end}", f"no_text{end}")]
+        assert (shown.lines, shown.told, shown.holds) == ((f"ask{end}",), f"told{end}", f"keeps{end}")
+        assert got.words == {"why_then": f"why{end}"}
+
+
+def test_an_answer_none_of_whose_button_lines_holds_is_an_error():
+    made = book()
+    lines = tuple(replace(x, when=small.flag("met")) if x.id == "btn_yes" else x for x in made.lines["card:o_ash"])
+    made = replace(made, lines={**made.lines, "card:o_ash": lines})
+    save = begun(made)
+    with pytest.raises(ValueError, match="btn_yes"):
+        view(replace(save, story=replace(save.story, asked={ASH: Asked(Since(0, 1))})), made)
+
+
+def test_the_party_board_opens_with_the_last_sent_who_can_still_go():
+    made = book()
+    save = begun(made)
+    trip = Trip((PersonId("ann"), PersonId("bob")), (), 0, 0, {})
+    out = Trip((PersonId("bob"),), (), 0, 90, {})
+    cards = {CardId("walk"): CardState(last_trip=trip), SHED: CardState(trip=out, ends=90, work=Segment(0, 0, 0))}
+    walk = next(c for c in view(replace(save, economy=replace(save.economy, cards=cards)), made).cards if c.card == "walk")
+    assert walk.usual == ("ann",)
+    fresh = next(c for c in view(save, made).cards if c.card == "walk")
+    assert fresh.usual == ("bob",) and fresh.changes == (CardChange.FIRST_SHOWN,)
+
+
+def test_the_last_visits_words_are_there_with_their_part_and_speaker():
+    made = book()
+    save = begun(made)
+    result = Result(Finish(CardId("walk"), 1, OutcomeId("won"), 5), (Said(LineKey("res"), "Won.", 0),))
+    last = LastVisit((Said(LineKey("home_open"), "Back.", 0), Said(LineKey("home_wait"), "Waits.", 0)), (Ended(result, ()),),
+                     (Said(LineKey("chat"), "Hm.", 0),))
+    notes = (Note(Said(LineKey("note"), "See.", 0)), Note(Said(LineKey("note"), "Old.", 0), True))
+    got = view(replace(save, page=replace(save.page, last=last, notes=notes)), made)
+    assert [(h.text, h.home_part) for h in got.home] == [("Back.", HomePart.OPENER), ("Waits.", HomePart.WAITING)]
+    assert [(t.text, t.person) for t in got.talk] == [("Hm.", "bob")] and [n.text for n in got.notes] == ["See."]
+    assert [(e.card, e.outcome, [x.text for x in e.lines]) for e in got.ended] == [("walk", "won", ["Won."])]
+
+
+def test_every_id_in_the_view_is_named_and_no_other():
+    made = book()
+    got = view(begun(made), made)
+    assert got.names[Named.CARD, "shed"] == "name_shed" and got.names[Named.STORE, "wood"] == "the wood"
+    assert {i for k, i in got.names if k is Named.CARD} == {c.card for c in got.cards} >= {"shed", "walk"} and (Named.STORE, "oil") not in got.names
+    assert (Named.PERSON, PLAYER) not in got.names, "nothing in this view names the player"
+
+
+def test_a_missing_word_is_none_and_the_wire_takes_it():
+    made = book()
+    made = replace(made, lines={k: v for k, v in made.lines.items() if k != Slot.GOAL},
+                   screens=tuple(s for s in made.screens if s.id != "season:still"))
+    got = view(begun(made, unread=True), made)
+    assert (got.goal, got.season.name, got.picture, got.scene and got.scene.picture) == (None, None, None, None)
+    wire = wire_view(got)
+    assert (wire.goal, wire.season.name, wire.picture, wire.scene and wire.scene.picture) == (None, None, None, None)
+    cards = wire_view(view(begun(made), made)).cards
+    assert cards and all(c.at_place is None for c in cards), "no page of their place has opened"

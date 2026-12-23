@@ -15,7 +15,7 @@ def wire_view(v: View) -> view.View:
     """Everything of `v` that the page draws. `screen` isn't read: every record in it has a typed field."""
     n = Names(v)
     return view.View(
-        at=v.at, actions=v.actions, town=v.town, goal=around.Goal(text=v.goal, links=[link(k) for k in v.goal_links]),
+        at=v.at, actions=v.actions, town=v.town, goal=None if v.goal is None else around.Goal(text=v.goal, links=[link(k) for k in v.goal_links]),
         landings=landings(n, v), season=_season(v.season), home=[home_line(s) for s in v.home],
         scene=scene(n, v.scene) if v.scene else None,
         end=end(v.end) if v.end else None, ended=[ended(n, e) for e in v.ended], talk=[line(s) for s in v.talk],
@@ -23,7 +23,7 @@ def wire_view(v: View) -> view.View:
         cards=[card(n, c) for c in v.cards], stores=[_store(n, v, i) for i in range(len(v.stores))], skills=_skills(n, v),
         bar=bar(n, v.day), days=[day(n, d) for d in v.days], mixes=[mix(n, m, v.greyed_mixes.get(m.id)) for m in v.mixes],
         orders=_orders(n, v), party_order=_party_order(n, v), bill=bill(n, v.bill) if v.bill else None,
-        roads=_roads(n, v), needs=_needs(v), picture=picture(n, v.picture), people=people(n, v.people), places=places(n, v.places),
+        roads=_roads(n, v), needs=_needs(v), picture=None if v.picture is None else picture(n, v.picture), people=people(n, v.people), places=places(n, v.places),
         map=[sheet(n, s) for s in v.map], rim_top=list(v.rim_top), rim_under=list(v.rim_under), book=book_marks(v.book), sounds=[sound(s) for s in v.sounds],
         screens=[around.Screen(screen=s.screen, new=s.new) for s in v.screens],
         own_words=[view.Word(word=k, text=t) for k, t in v.words.items()],
@@ -68,7 +68,7 @@ def _store(n: Names, v: View, i: int) -> around.Store:
     s = v.stores[i]
     return around.Store(
         store=s.store, name=n(Named.STORE, s.store), at_place=None if s.place is None else n.thing(Named.PLACE, s.place),
-        new=s.new, now=n.motion(s.now), cap=s.cap, fills_at=s.fills_at, empties_at=s.empties_at,
+        new=s.new, now=None if s.now is None else n.motion(s.now), cap=s.cap, fills_at=s.fills_at, empties_at=s.empties_at,
         sources=[around.Source(source=k, name=n(Named.SOURCE, k), rate=r) for k, r in s.sources], made_by=list(s.made_by),
         split=[around.Split(consumer=k, name=n(Named.CONSUMER, k), share=bp) for k, bp in s.split],
     )

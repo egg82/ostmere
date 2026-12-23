@@ -45,7 +45,7 @@ export class CardRow {
     setText(this.name, card.name);
     const place = el("span", "card-place");
     if (changes.has("first_shown")) place.append(mark(ctx, "first_shown"));
-    if (card.at_place.id !== this.here) {
+    if (card.at_place && card.at_place.id !== this.here) {
       const at = el("span");
       at.append(named(ctx, view, "place", card.at_place.id, card.at_place.name));
       place.append(at);

@@ -34,7 +34,7 @@ class Choices {
       const button = el("button", "choice");
       button.type = "button";
       button.dataset["option"] = o.option;
-      button.append(el("span", "choice-name", o.name), ...(effects ? [" ", el("span", "choice-effect", o.effect)] : []));
+      button.append(el("span", "choice-name", o.name), ...(effects && o.effect !== null ? [" ", el("span", "choice-effect", o.effect)] : []));
       button.addEventListener("click", () => pick(o.option));
       this.buttons.set(o.option, button);
       this.node.append(button);
@@ -64,7 +64,7 @@ function boxes(all: Setting[], rows: Map<string, Choices>, wish: (s: Setting, op
       box.append(...(at ? [placed("p", first)] : []), one.node);
     } else {
       const told = el("dl", "effects");
-      for (const o of first.options) told.append(el("dt", "", o.name), el("dd", "", o.effect));
+      for (const o of first.options) if (o.effect !== null) told.append(el("dt", "", o.name), el("dd", "", o.effect));
       const places = el("ul", "setting-places");
       for (const s of group) {
         const row = el("li", "setting-row");
@@ -75,7 +75,7 @@ function boxes(all: Setting[], rows: Map<string, Choices>, wish: (s: Setting, op
       }
       box.append(told, places);
     }
-    box.append(el("p", "counts-from", first.counts_from));
+    if (first.counts_from !== null) box.append(el("p", "counts-from", first.counts_from));
     return box;
   });
 }

@@ -24,10 +24,12 @@ export class GoalLine {
 
   /** `leads`: the player can go to what it names from here. */
   draw(view: View, leads: boolean): void {
-    if (this.text.textContent !== view.goal.text) this.open = false;
+    this.node.hidden = view.goal === null;
+    const text = view.goal?.text ?? "";
+    if (this.text.textContent !== text) this.open = false;
     setText(this.label, `${this.ctx.word("heading/goal")}: `);
-    setText(this.text, view.goal.text);
-    this.to = leads ? view.goal.links.flatMap((l) => way(view, l)) : [];
+    setText(this.text, text);
+    this.to = leads && view.goal ? view.goal.links.flatMap((l) => way(view, l)) : [];
     this.fit();
   }
 
@@ -74,7 +76,7 @@ export class GoalLine {
 }
 
 /** A link to what isn't on any page leads nowhere. */
-function way(view: View, link: View["goal"]["links"][number]): Way[] {
+function way(view: View, link: NonNullable<View["goal"]>["links"][number]): Way[] {
   const to = pageOf(view, link);
   return to ? [{ to, words: link.words }] : [];
 }

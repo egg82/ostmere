@@ -22,7 +22,8 @@ class Landing(Wire):
 
 
 class Season(Wire):
-    name: Words
+    name: Words | None
+    """Null: the sheets have no word for it."""
     effects: list[Words]
     next: Words | None
     """Null before the sign."""

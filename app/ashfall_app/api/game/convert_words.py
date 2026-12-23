@@ -24,7 +24,7 @@ def home_line(s: told.HomeSpoken) -> words.HomeLine:
 
 
 def scene(n: Names, s: told.SceneView) -> words.Scene:
-    return words.Scene(scene_id=s.beat, lines=[line(x) for x in s.lines], picture=picture(n, s.picture), moved=n.amounts(s.moved))
+    return words.Scene(scene_id=s.beat, lines=[line(x) for x in s.lines], picture=None if s.picture is None else picture(n, s.picture), moved=n.amounts(s.moved))
 
 
 def end(e: told.EndView) -> words.End:
@@ -33,7 +33,7 @@ def end(e: told.EndView) -> words.End:
 
 def ended(n: Names, e: told.EndedView) -> words.Ended:
     return words.Ended(
-        card=e.card, name=n(Named.CARD, e.card), result=None if e.outcome is None else n.thing(Named.OUTCOME, e.outcome),
+        card=e.card, name=n(Named.CARD, e.card), result=None if e.outcome is None else n.maybe_thing(Named.OUTCOME, e.outcome),
         lines=[line(x) for x in e.lines],
         hurts=[words.Hurt(person=h.person, name=n(Named.PERSON, h.person), bed_until=h.bed_until, work_until=h.work_until)
                for h in e.hurts],

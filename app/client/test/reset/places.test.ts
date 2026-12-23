@@ -34,7 +34,7 @@ tab(p, "town").click();
 assert.deepEqual(all(p, ".person-name").map((n) => n.textContent), here("town"));
 assert.deepEqual(all(p, ".place-page .store-name").map((n) => n.textContent),
   hard.stores.filter((s) => s.at_place === null).map((s) => s.name + (s.new ? " New" : "")));
-assert.equal(all(p, ".place-page .work-card").length, hard.cards.filter((c) => c.at_place.id === "town").length);
+assert.equal(all(p, ".place-page .work-card").length, hard.cards.filter((c) => c.at_place!.id === "town").length);
 assert.equal(all(p, ".decided_here .changeable").length, 1);
 assert.deepEqual(all(p, ".to-person").map((n) => n.dataset["owner"]), hard.days.slice(1).map((d) => d.owner));
 

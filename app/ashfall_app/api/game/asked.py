@@ -1,0 +1,100 @@
+"""What the page asks, in the game's own values. An action's id that the catalogue lacks goes through as it came, and the game refuses it."""
+from ...design.catalogue import Catalogue
+from ...design.conditions import Value
+from ...design.ids import BeatId, BillId, ConsumerId, CrewId, PersonId, PlaceId, StateId
+from ...economy.state import CardShare, MixRule, MixShare, Otherwise, PartyRule, RuleKind, SeasonIs, StoreLevel
+from ...engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, StoreId
+from ...game import actions as a
+from ...game.page import Look
+from ...game.work import ScreenKind
+from ...saves.towns.interface import Seen
+from . import days
+from . import requests as r
+
+SCREENS = frozenset(s.value for s in ScreenKind)
+
+
+def action(sent: r.Action, catalogue: Catalogue) -> a.Action:
+    match sent:
+        case r.AnswerQuestion():
+            return a.GiveAnswer(OfferId(sent.question), AnswerId(sent.answer))
+        case r.Send():
+            return a.Send(CardId(sent.card), tuple(PersonId(p) for p in sent.person_ids))
+        case r.ChangeSetting():
+            return a.ChangeSetting(CardId(sent.card), StateId(sent.setting), _option(sent, catalogue))
+        case r.SceneShown():
+            return a.SceneShown(BeatId(sent.scene_id))
+        case r.PlacePerson():
+            return a.PlacePerson(PersonId(sent.person), CrewId(sent.crew))
+        case r.SetOrder():
+            return a.SetOrder(sent.which, _order(sent))
+        case r.SplitStore():
+            return a.SplitStore(StoreId(sent.store), tuple((ConsumerId(s.consumer), s.share) for s in sent.shares))
+        case r.PayBill():
+            return a.PayBill(BillId(sent.line))
+        case _:
+            return _mixes(sent)
+
+
+def _mixes(sent: r.SaveMix | r.DeleteMix | r.RunMix | r.SetRules) -> a.Action:
+    match sent:
+        case r.SaveMix():
+            return a.SaveMix(MixId(sent.mix), tuple(_part(p) for p in sent.parts), sent.name)
+        case r.DeleteMix():
+            return a.DeleteMix(MixId(sent.mix))
+        case r.RunMix():
+            return a.RunMix(PersonId(sent.owner), MixId(sent.mix))
+        case r.SetRules():
+            return a.SetRules(PersonId(sent.owner), tuple(MixRule(_when(x.when), MixId(x.mix)) for x in sent.rules))
+
+
+def _part(part: days.Part) -> CardShare | MixShare:
+    return CardShare(CardId(part.card), part.share) if isinstance(part, days.CardPart) else MixShare(MixId(part.mix), part.share)
+
+
+def _when(when: days.When) -> RuleKind:
+    match when:
+        case days.StoreLevel():
+            return StoreLevel(StoreId(when.store), when.over, when.level_units, when.until_units)
+        case days.SeasonIs():
+            return SeasonIs(when.season_id)
+        case days.Otherwise():
+            return Otherwise()
+
+
+def _order(sent: r.SetOrder) -> a.Ordered:
+    match sent.which:
+        case a.OrderList.CHAIN:
+            return tuple(StateId(i) for i in sent.ids)
+        case a.OrderList.CARTS:
+            return tuple(PlaceId(i) for i in sent.ids)
+        case a.OrderList.BILL:
+            return tuple(BillId(i) for i in sent.ids)
+        case a.OrderList.PARTIES:
+            return tuple(PartyRule(p.choice, None if p.card is None else CardId(p.card)) for p in sent.picks)
+
+
+def _option(sent: r.ChangeSetting, catalogue: Catalogue) -> Value:
+    """The setting's value that is written this way. A word the sheets don't have stays a word."""
+    card = catalogue.cards.get(CardId(sent.card))
+    values = (v for s in (card.settings if card else ()) if s.state == sent.setting for case in s.values for v in case.value)
+    return next((v for v in values if _written(v) == sent.option), sent.option)
+
+
+def _written(value: Value) -> str:
+    """As the view writes an option."""
+    return str(value).lower() if isinstance(value, bool) or value is None else str(value)
+
+
+def seen(sent: r.LookRequest, catalogue: Catalogue) -> Seen:
+    """Only what the catalogue has is kept, so a page can't fill the save."""
+    pages = {s.id for s in catalogue.screens}
+    other = frozenset(sent.other_ids)
+    look = Look(
+        screens=other & SCREENS, places=frozenset(PlaceId(i) for i in other & pages), sheets=other & pages,
+        stores=frozenset(StoreId(i) for i in other) & catalogue.stores,
+        questions=frozenset(q for i in sent.question_ids if (q := OfferId(i)) in catalogue.questions),
+        read=frozenset(LineKey(i) for i in sent.page_ids) & catalogue.line_ids,
+    )
+    return Seen(look, tuple(CardId(i) for i in sent.card_ids), frozenset(LineKey(i) for i in sent.note_ids),
+                frozenset(LineKey(i) for i in sent.talk_ids))

@@ -15,7 +15,7 @@ export type Case = "open" | "greyed" | "hidden";
 /** An answer that can't be picked says why, or it isn't on screen at all (SC18). */
 export function caseOf(a: Answer): Case {
   if (!a.blocked) return "open";
-  return a.blocked.reason !== null || a.blocked.short.length > 0 ? "greyed" : "hidden";
+  return a.stands || a.blocked.reason !== null || a.blocked.short.length > 0 ? "greyed" : "hidden";
 }
 
 export function since(at: number, now: number): string {

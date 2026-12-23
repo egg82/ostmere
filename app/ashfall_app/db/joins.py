@@ -6,7 +6,7 @@ from datetime import datetime
 
 from sqlalchemy import Connection, Row, delete, func, select, update
 
-from .tables import accounts, reminder_devices, saves, sessions
+from .tables import accounts, reminder_devices, saves, sessions, towns
 
 
 @dataclass(frozen=True)
@@ -28,11 +28,23 @@ def lock_accounts(conn: Connection, ids: set[int]) -> set[int]:
 
 
 def has_progress(conn: Connection, account_id: int) -> bool:
-    """Whether any save of the account, deleted or not, holds a decision; its saves are held, lowest id first, so a
-    decision landing meanwhile waits for the join and is then seen."""
+    """Whether any save of the account, deleted or not, holds a decision, or its town an action; they are held, saves
+    lowest id first and the town last, so a decision landing meanwhile waits for the join and is then seen."""
     rows = conn.execute(select(saves.c.decisions).where(saves.c.account_id == account_id).order_by(saves.c.id)
                         .with_for_update()).scalars()
-    return any(int(d) > 0 for d in rows)
+    decided = any(int(d) > 0 for d in rows)
+    acted = conn.execute(select(towns.c.actions).where(towns.c.account_id == account_id).with_for_update()).scalar_one_or_none()
+    return decided or bool(acted)
+
+
+def both_have_towns(conn: Connection, here: int, there: int) -> bool:
+    """An account has one town, so two that each have one can't be made one account."""
+    return len(conn.execute(select(towns.c.account_id).where(towns.c.account_id.in_((here, there)))).all()) == 2
+
+
+def move_town(conn: Connection, from_id: int, to_id: int) -> int:
+    """One account's town becomes the other's, which has none; how many moved."""
+    return conn.execute(update(towns).where(towns.c.account_id == from_id).values(account_id=to_id)).rowcount
 
 
 def holds(conn: Connection, here: int, there: int) -> Holds:

@@ -20,7 +20,7 @@ export function seasonCard(ctx: ScreenContext): Folded {
         short.append(el("span", "tile-may-cut", `\u2192 ${sign.next}`), el("span", "", `\u2264 ${days(sign.days_left)}`));
         under.append(short, el("span", "heard-only", said));
       } else under.append(el("span", "tile-may-cut", effects[0] ?? ""));
-      return [el("span", "heard-only", `${ctx.word("heading/season")}: `), el("span", "tile-name", name), under];
+      return [el("span", "heard-only", `${ctx.word("heading/season")}: `), ...(name === null ? [] : [el("span", "tile-name", name)]), under];
     },
   };
 }

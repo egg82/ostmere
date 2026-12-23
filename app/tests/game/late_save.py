@@ -65,6 +65,8 @@ class Ids:
     answered: tuple[str, ...] = tuple(f"o_question_{n}" for n in range(323))
     seen: tuple[str, ...] = tuple(f"B{n}" for n in range(1_096))
     stretches: tuple[str, ...] = tuple(f"iv-{n}" for n in range(40))
+    wood: tuple[str] = ("wood",)
+    """The one store that the piles, rules and loads are of."""
 
     @classmethod
     def of(cls, made: Catalogue) -> "Ids":
@@ -76,7 +78,8 @@ class Ids:
         return cls(tuple(made.people)[:len(most.people)], tuple(c.id for c in cards), tuple(c.stages or 0 for c in cards),
                    tuple(sorted(made.stores))[:len(most.stores)], (first, again),
                    tuple(made.questions)[:len(most.answered)], tuple(made.beats)[:len(most.seen)],
-                   tuple(s.id for s in made.stretches)[:len(most.stretches)])
+                   tuple(s.id for s in made.stretches)[:len(most.stretches)],
+                   (sorted(made.stores)[0],))
 
 
 def segment(n: int) -> Segment:
@@ -91,10 +94,10 @@ def economy(ids: Ids) -> Economy:
     people = [PersonId(p) for p in ids.people]
     names = [CardId(c) for c in ids.cards]
     trip = Trip(tuple(people[:5]), tuple(people[5:7]), NOW - 9_000, NOW + 9_000, {StateId("setting"): "deep", StateId("n"): 3})
-    cards = {card: CardState(stage=min(n % 6, ids.stages[n]), pile={StoreId("wood"): n * 10**6}, last_trip=trip, turns=n)
+    cards = {card: CardState(stage=min(n % 6, ids.stages[n]), pile={StoreId(ids.wood[0]): n * 10**6}, last_trip=trip, turns=n)
              for n, card in enumerate(names)}
     cards[names[1]] = CardState(work=segment(1), trip=trip, held=True, first_shown=NOW, next_party=tuple(people[:2]))
-    rules = (MixRule(StoreLevel(StoreId("wood"), False, 10**9, 2 * 10**9), MixId("evening")),
+    rules = (MixRule(StoreLevel(StoreId(ids.wood[0]), False, 10**9, 2 * 10**9), MixId("evening")),
              MixRule(SeasonIs("wet"), MixId("evening")), MixRule(Otherwise(), MixId("evening")))
     return Economy(
         time=NOW,
@@ -106,29 +109,29 @@ def economy(ids: Ids) -> Economy:
                     for n in range(24)),
         days={**{p: Day(MixId("evening"), rules, (0,)) for p in people},
               CrewId("crew"): Day(None)},
-        pauses=(Pause(names[1], StoreId("wood"), 10**9),),
+        pauses=(Pause(names[1], StoreId(ids.wood[0]), 10**9),),
         hurts=(Hurt(people[0], EffectId("i-1/r"), NOW - 5, NOW + 5, NOW + 10),),
         cases=(Case(Ill.FEVER, None, NOW + 7), Case(Ill.GUMS, people[2], NOW + 7, True)),
         claims=(Claim(EffectId("i-1/r"), people[3], segment(3), 3, NOW), Claim(EffectId("i-2/r"), None, segment(4), 5)),
         placed={p: CrewId("crew") for p in people},
         orders=Orders((StateId("fire"),), (StateId("fire"), StateId("lamp")), (PlaceId("post"),), (BillId("salt"),),
-                      (PartyRule("rested", None),), {StoreId("wood"): {ConsumerId("game:fire"): 2_500}}),
-        loads=(Load(PlaceId("post"), StoreId("wood"), 5, NOW - 1, NOW + 1),),
+                      (PartyRule("rested", None),), {StoreId(ids.wood[0]): {ConsumerId("game:fire"): 2_500}}),
+        loads=(Load(PlaceId("post"), StoreId(ids.wood[0]), 5, NOW - 1, NOW + 1),),
         raids=RaidState({PlaceId("post"): 999_999}, frozenset({StateId("guard")}),
-                        ((PlaceId("post"), StoreId("wood"), 7), (PlaceId("post"), None, 0))),
+                        ((PlaceId("post"), StoreId(ids.wood[0]), 7), (PlaceId("post"), None, 0))),
         unpaid=frozenset({BillId("salt"), BillId("cloth")}),
         spent={EffectId(f"iv-{n % 7}/r_effect_{n}"): n for n in range(500)},
         tallies={f"hours:{p}": 10**9 for p in people},
         dusk=NOW + 20_000,
         arcana_from=7,
-        parted=frozenset({StoreId("wood")}),
+        parted=frozenset({StoreId(ids.wood[0])}),
     )
 
 
 def story(ids: Ids) -> Story:
     then = Since(311, 290)
     first, again = (OfferId(q) for q in ids.open)
-    scene = Scene(BeatId(ids.seen[-1]), tuple(said(f"l_{n}") for n in range(30)), {StoreId("wood"): -5})
+    scene = Scene(BeatId(ids.seen[-1]), tuple(said(f"l_{n}") for n in range(30)), {StoreId(ids.wood[0]): -5})
     return Story(
         states={StateId(f"state_name_{n}"): (True, None, "some_value", n)[n % 4] for n in range(1_219)},
         fixed={StateId(f"fixed_{n}"): "drift" for n in range(65)},
@@ -150,9 +153,9 @@ def story(ids: Ids) -> Story:
 def page(ids: Ids) -> Page:
     finish = Finish(CardId(ids.cards[3]), 2, None, NOW)
     hurt = Hurt(PersonId(ids.people[1]), EffectId("i-1/r"), NOW, NOW + 5, NOW + 10)
-    look = Look(frozenset({"work", "book"}), frozenset({PlaceId("post")}), frozenset({"flats"}), frozenset({StoreId("wood")}),
+    look = Look(frozenset({"work", "book"}), frozenset({PlaceId("post")}), frozenset({"flats"}), frozenset({StoreId(ids.wood[0])}),
                 frozenset({OfferId(ids.open[0])}), frozenset(LineKey(f"l_journal_{n}") for n in range(700)),
-                {CardId(card): CardLook(n % 6, {StoreId("wood"): 10**9}, True) for n, card in enumerate(ids.cards)})
+                {CardId(card): CardLook(n % 6, {StoreId(ids.wood[0]): 10**9}, True) for n, card in enumerate(ids.cards)})
     return Page(look, tuple(Note(said(f"l_note_{n}"), True) for n in range(150)),
                 LastVisit((said("l_home"),), (Ended(Result(finish, (said("l_end"),)), (hurt,)),), (said("l_talk"),)))
 

@@ -5,6 +5,7 @@ from typing import Annotated, Literal
 from pydantic import Field
 
 from ...game.actions import OrderList
+from ...game.calendar import DAY
 from .base import Id, SceneId, Share, Wire, Words
 from .days import Part, Rule
 
@@ -116,6 +117,19 @@ type Action = Annotated[
 ]
 
 
+class BeginRequest(Wire):
+    """A new game, for a browser or an account that has none. One that has a game keeps it and opens it."""
+
+    second_of_day: Annotated[int, Field(ge=0, lt=DAY)]
+    """Seconds since midnight on the player's own clock. The game's dawns follow it."""
+
+
+class OpenRequest(Wire):
+    arriving: bool
+    """True when the page has just been opened, and again for as long as the answer is `catching_up`. False when a page that was open
+    already reads the game again: that begins no visit, so what the last one said is still there."""
+
+
 class ActRequest(Wire):
     after: int
     action: Action
@@ -146,5 +160,7 @@ class LookRequest(Wire):
     note_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)]
     other_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)]
     """Screens, places, map sheets and stores."""
+    talk_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)] = []
+    """Lines of View.talk that have been on screen. Until then an answer's reply comes again with every view, a reload included."""
 
 

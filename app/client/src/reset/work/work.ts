@@ -94,7 +94,7 @@ function keepStill(page: HTMLElement, rows: Map<string, CardRow>): () => void {
 function drawStanding(ctx: TabContext, view: View, nav: HTMLElement, made: Map<string, { node: HTMLElement }>): void {
   const at = new Map<string, { id: string; name: string; n: number }>();
   for (const c of view.cards.filter((x) => x.group === null)) {
-    at.set(c.at_place.id, { ...c.at_place, n: (at.get(c.at_place.id)?.n ?? 0) + 1 });
+    if (c.at_place) at.set(c.at_place.id, { ...c.at_place, n: (at.get(c.at_place.id)?.n ?? 0) + 1 });
   }
   const rows = keyed(nav, Array.from(at.values()), (p) => p.id, made, (p) => {
     const node = el("button", "to-place");

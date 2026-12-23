@@ -3,7 +3,88 @@
  * Do not make direct changes to the file.
  */
 
-export type paths = Record<string, never>;
+export interface paths {
+    "/api/town": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Begin
+         * @description A new game, opened. Makes the account and its cookie when this browser has none.
+         */
+        post: operations["begin_town"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/town/open": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open Town
+         * @description The game as it is now. `catching_up`: ask the same again at once.
+         */
+        post: operations["open_town"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/town/act": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Act
+         * @description Applies one action, whole or not at all. The last action sent again is answered as done and changes nothing.
+         */
+        post: operations["act_in_town"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/town/look": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Look
+         * @description What the player has opened, dismissed or been shown.
+         */
+        post: operations["look_in_town"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+}
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
@@ -58,6 +139,17 @@ export interface components {
         };
         /** @description A moment, in seconds since the save began. */
         At: number;
+        /**
+         * BeginRequest
+         * @description A new game, for a browser or an account that has none. One that has a game keeps it and opens it.
+         */
+        BeginRequest: {
+            /**
+             * Second Of Day
+             * @description Seconds since midnight on the player's own clock. The game's dawns follow it.
+             */
+            second_of_day: number;
+        };
         /** Bill */
         Bill: {
             line: components["schemas"]["Id"];
@@ -82,7 +174,7 @@ export interface components {
         };
         /**
          * Block
-         * @description Why something can't be done now. At least one of the two is given.
+         * @description Why something can't be done now. At least one of the two is given, but on an answer that stands and has nothing to say why.
          */
         Block: {
             /** @description The written reason. */
@@ -165,7 +257,8 @@ export interface components {
             name: components["schemas"]["Words"];
             /** Paragraphs */
             paragraphs: components["schemas"]["Words"][];
-            at_place: components["schemas"]["Thing"];
+            /** @description Null: its place has no page yet, so no name. */
+            at_place: components["schemas"]["Thing"] | null;
             /** @description Null: it is on its place's page alone. */
             group: components["schemas"]["CardGroup"] | null;
             /**
@@ -262,7 +355,8 @@ export interface components {
              */
             kind: "catching_up";
             town: components["schemas"]["Words"];
-            picture: components["schemas"]["Picture"];
+            /** @description Null: there is no drawing of it. */
+            picture: components["schemas"]["Picture"] | null;
             reached_at: components["schemas"]["At"];
             until_at: components["schemas"]["At"];
             /**
@@ -389,13 +483,18 @@ export interface components {
         Ended: {
             card: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
-            /** @description Null for a job with one way to end. */
+            /** @description Null for a job with one way to end, or where the sheets have no words for how it did. */
             result: components["schemas"]["Thing"] | null;
             /** Lines */
             lines: components["schemas"]["Line"][];
             /** Hurts */
             hurts: components["schemas"]["Hurt"][];
         };
+        /**
+         * ErrorCode
+         * @enum {string}
+         */
+        ErrorCode: "no_account" | "cross_site" | "not_found" | "no_such_code" | "stale" | "catching_up" | "confirm_merge" | "too_many_saves" | "last_save" | "not_json" | "too_large" | "invalid_decision" | "rate_limited" | "save_unavailable";
         /** Figure */
         Figure: {
             person: components["schemas"]["Id"];
@@ -568,6 +667,12 @@ export interface components {
              * @description Screens, places, map sheets and stores.
              */
             other_ids: components["schemas"]["Id"][];
+            /**
+             * Talk Ids
+             * @description Lines of View.talk that have been on screen. Until then an answer's reply comes again with every view, a reload included.
+             * @default []
+             */
+            talk_ids: components["schemas"]["Id"][];
         };
         /** MapMark */
         MapMark: {
@@ -668,12 +773,21 @@ export interface components {
             /** Chances */
             chances: components["schemas"]["Chance"][];
         };
+        /** OpenRequest */
+        OpenRequest: {
+            /**
+             * Arriving
+             * @description True when the page has just been opened, and again for as long as the answer is `catching_up`. False when a page that was open
+             *     already reads the game again: that begins no visit, so what the last one said is still there.
+             */
+            arriving: boolean;
+        };
         /** Option */
         Option: {
             option: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
-            /** @description What choosing it changes. */
-            effect: components["schemas"]["Words"];
+            /** @description What choosing it changes. Null: the sheets don't say. */
+            effect: components["schemas"]["Words"] | null;
         };
         /**
          * OrderList
@@ -908,6 +1022,14 @@ export interface components {
             have_units: components["schemas"]["Units"];
         };
         /**
+         * Problem
+         * @description The body of every status over 400: nothing was applied. The old game's page is sent more fields, which are null here.
+         */
+        Problem: {
+            code: components["schemas"]["ErrorCode"];
+            message: components["schemas"]["Words"];
+        };
+        /**
          * Question
          * @description Nothing is paid until the player confirms an answer.
          */
@@ -1032,7 +1154,8 @@ export interface components {
             scene_id: components["schemas"]["SceneId"];
             /** Lines */
             lines: components["schemas"]["Line"][];
-            picture: components["schemas"]["Picture"];
+            /** @description Null: there is no drawing of it. */
+            picture: components["schemas"]["Picture"] | null;
             /**
              * Moved
              * @description What it put in the stores or took out, shown at its end.
@@ -1069,7 +1192,8 @@ export interface components {
         ScreenKind: "work" | "town" | "map" | "book" | "mixes" | "rules" | "stores" | "skills" | "party" | "roads" | "needs" | "bill" | "orders";
         /** Season */
         Season: {
-            name: components["schemas"]["Words"];
+            /** @description Null: the sheets have no word for it. */
+            name: components["schemas"]["Words"] | null;
             /** Effects */
             effects: components["schemas"]["Words"][];
             /** @description Null before the sign. */
@@ -1149,7 +1273,8 @@ export interface components {
             option: components["schemas"]["Id"];
             /** Options */
             options: components["schemas"]["Option"][];
-            counts_from: components["schemas"]["Words"];
+            /** @description When a change takes hold. Null: the sheets don't say. */
+            counts_from: components["schemas"]["Words"] | null;
         };
         /** @description A part in basis points: 10000 is the whole. */
         Share: number;
@@ -1328,7 +1453,8 @@ export interface components {
             actions: number;
             /** @description The town's name as the story has it by now. */
             town: components["schemas"]["Words"];
-            goal: components["schemas"]["Goal"];
+            /** @description Null: none holds. */
+            goal: components["schemas"]["Goal"] | null;
             /** Landings */
             landings: components["schemas"]["Landing"][];
             season: components["schemas"]["Season"];
@@ -1379,8 +1505,8 @@ export interface components {
             roads: components["schemas"]["Road"][];
             /** Needs */
             needs: components["schemas"]["NeedBar"][];
-            /** @description The town. */
-            picture: components["schemas"]["Picture"];
+            /** @description The town. Null: there is no drawing of it. */
+            picture: components["schemas"]["Picture"] | null;
             /** People */
             people: components["schemas"]["Person"][];
             /** Places */
@@ -1446,4 +1572,243 @@ export interface components {
     pathItems: never;
 }
 export type $defs = Record<string, never>;
-export type operations = Record<string, never>;
+export interface operations {
+    begin_town: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BeginRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reply"];
+                };
+            };
+            /** @description invalid_decision: the request does not fit the models */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description rate_limited: too many new accounts just now */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description save_unavailable (Retry-After) */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    open_town: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reply"];
+                };
+            };
+            /** @description no_account */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description not_found: the account has no game yet */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description invalid_decision: the request does not fit the models */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description save_unavailable (Retry-After) */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    act_in_town: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reply"];
+                };
+            };
+            /** @description no_account */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description not_found: the account has no game yet */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description invalid_decision: the request does not fit the models */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description rate_limited (Retry-After): too many actions just now */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description save_unavailable (Retry-After) */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    look_in_town: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LookRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description no_account */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description not_found: the account has no game yet */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description invalid_decision: the request does not fit the models */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description save_unavailable (Retry-After) */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+}
