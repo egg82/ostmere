@@ -61,6 +61,7 @@ holes = "oval 4 3 ink | each 0,8 5,4 11,2 18,1 25,2 31,4 36,8 3,13 9,16 16,17 23
 [charcoal_clamp]
 clamp = "1 | sub 0 0 80 44 | size 40 24 | ramp mud"
 opened = ["clamp", "oval 12 8 ink | at 14 15", "rect 2 1 flame | each 17,20 21,19"]
+burnt = "clamp | ramp char | clear 22 0 18 4 | clear 24 4 16 3 | clear 25 7 15 3 | clear 27 10 13 2 | clear 28 12 12 3 | clear 31 15 9 2 | clear 34 17 6 2"
 
 [roofless_hall]
 _back = "1 | sub 0 0 126 30"
@@ -125,3 +126,6 @@ across = ["cage_and_drum.frame", "_board | sub 0 0 30 12 | row 2 30 | at 2 34"]
 _daub = "stake_rings.wall_3 | ramp ash"
 walls = ["_daub", "_daub | speck ash2 1.0 | fade 0.72 | clear 0 0 100 3", "rect 92 1 ash1 | at 0 35"]
 whole = ["walls | sub 2 8 72 30 | at 8 44", "stake_rings.store | sub 35 45 18 29 | at 35 45", "stake_rings.roof | sub 0 0 88 49"]
+_ash_hut = "whole | dust ash 14 | speck ash 0.25"
+ashed = ["_ash_hut", "charcoal_clamp.clamp | dust ash 5 | speck ash 0.2 | at 92 50"]
+swept = ["_ash_hut", "ring 52 18 mud | at 86 62", "charcoal_clamp.clamp | at 92 50", "line 131 44 123 66 wooddark", "line 132 44 124 66 wood", "rect 5 2 straw | at 121 66", "rect 7 6 thatch2 | at 120 68", "rect 1 5 thatch0 | each 122,69 124,69"]

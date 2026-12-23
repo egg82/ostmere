@@ -410,18 +410,26 @@
 {"record": "iii-4/cradle_frame", "day": [{"when": "cradle_kind=wedged", "state": "wedged"}, {"when": "always", "state": "half_done"}], "night": [{"when": "cradle_kind=wedged", "state": "wedged"}, {"when": "always", "state": "half_done"}], "fit": "best", "wants": null}
 {"record": "iii-4/cradle", "day": [{"when": "cradle_kind=rocks", "state": "rockers"}, {"when": "always", "state": "wedged"}], "night": [{"when": "cradle_kind=rocks", "state": "rockers"}, {"when": "always", "state": "wedged"}], "fit": "near", "wants": "the planed left side on the finished cradle"}
 {"record": "iii-4/cress_bank", "day": "cress", "night": "cress", "fit": "best", "wants": null}
+{"record": "iii-4/cress_bare", "piece": "greens", "day": "bare", "night": "bare", "fit": "best", "wants": null}
 {"record": "iii-4/barley_cloth", "day": "sprouts", "night": "sprouts", "fit": "best", "wants": null}
 {"record": "iii-4/newt_bucket_hall", "day": "bucket", "night": "bucket", "fit": "best", "wants": null}
 {"record": "iii-4/newt_jug", "day": "jug", "night": "jug", "fit": "best", "wants": null}
 {"record": "iii-4/newt_ring", "day": "ring", "night": "ring", "fit": "near", "wants": "the empty bucket with the ring"}
+{"record": "iii-4/newt_shelf", "piece": "frost_things", "day": "shelf", "night": "shelf", "fit": "near", "wants": "the salamander curled with its eyes shut"}
 {"record": "iii-4/post_moths", "day": null, "night": "swarm", "fit": "near", "wants": "pale dust on the hut, clamp and stakes by day"}
+{"record": "iii-4/post_ash", "piece": "daubed_post", "day": "ashed", "night": "ashed", "fit": "best", "wants": null}
+{"record": "iii-4/post_swept", "piece": "daubed_post", "day": "swept", "night": "swept", "fit": "near", "wants": "a broom of its own drawing, leaning on the clamp"}
 {"record": "iii-4/post_cord", "day": "coiled", "night": "strung", "fit": "best", "wants": null}
+{"record": "iii-4/clamp_burnt", "piece": "charcoal_clamp", "day": "burnt", "night": "burnt", "fit": "best", "wants": null}
 {"record": "iii-4/bar_wall", "day": "chalked", "night": "chalked", "fit": "near", "wants": "a row for each bar, in two hands"}
 {"record": "iii-4/bar_warm", "day": "half_glowing", "night": "glowing", "fit": "best", "wants": null}
 {"record": "iii-4/bar_collar", "day": "collar", "night": "collar", "fit": "near", "wants": "a thick collar with a crack that reads at this size"}
 {"record": "iii-4/anchor_stone", "day": [{"when": "brought=stone", "state": "carved"}, {"when": "always", "state": "in_floor"}], "night": [{"when": "brought=stone", "state": "carved"}, {"when": "always", "state": "in_floor"}], "fit": "near", "wants": "the iron collar round the stone, and the faint light at night"}
+{"record": "iii-4/house_ash", "piece": "stone_house", "day": [{"when": "days:nest_roof>=4", "state": "ashed_stained"}, {"when": "always", "state": "ashed"}], "night": [{"when": "days:nest_roof>=4", "state": "ashed_stained"}, {"when": "always", "state": "ashed"}], "fit": "best", "wants": null}
+{"record": "iii-4/house_swept", "piece": "stone_house", "day": "banked", "night": "banked", "fit": "best", "wants": null}
 {"record": "iii-4/low_door_struck", "day": null, "night": null, "fit": "none", "wants": "the low door with the row of shapes and the line cut through them"}
 {"record": "iii-4/ash_bin", "day": "shut", "night": "shut", "fit": "best", "wants": null}
+{"record": "iii-4/bowls_down", "piece": "wooden_bowls", "day": "down", "night": "down", "fit": "best", "wants": null}
 {"record": "iii-4/paper_heap", "day": "heap", "night": "heap", "fit": "best", "wants": null}
 {"record": "iii-5/wall_steam", "day": "logs", "night": "logs", "fit": "best", "wants": null}
 {"record": "iii-5/wall_socks", "day": "line", "night": "line", "fit": "best", "wants": null}

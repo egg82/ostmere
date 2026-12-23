@@ -132,6 +132,8 @@ _tuft = "1 | sub 20 0 28 16 | trim"
 _water = ["warm_stream._far | row 2 32", "rect 64 10 water | at 0 7", "rect 64 1 mud | at 0 7", "rect 12 1 frost | fade 0.5 | each 8,12 40,14"]
 cress = ["_water", "_tuft | row 3 17 | at 3 -3", "_tuft | flip | row 3 17 | at 7 1"]
 sprouts = ["seed_cloth.cloth", "1 | sub 0 0 9 12 | trim | each 5,3 14,5"]
+_knees = "oval 3 3 mud | each 0,0 4,0"
+bare = ["_water", "oval 62 11 wooddark | at 1 0", "_knees | each 7,3 18,1 30,4 41,2 50,4 13,6 24,6 36,7 46,6"]
 
 [frost_things]
 _bucket = "2 | sub 0 0 18 17"
@@ -139,6 +141,7 @@ _lizard = { rows = "...hhhhhh... ..hkkyykkh.. .hykkkkkkyh. .hwwkkkkwwh. .hwikkkk
 bucket = ["_bucket", "_lizard | at 2 -5", "rect 1 1 frost | each 4,8 14,12 5,14 11,14"]
 jug = "3 | sub 0 0 16 13 | trim | ramp ice | rim frost 3"
 ring = ["ring 40 18 frost | speck ice2 0.3", "ring 36 15 frost | fade 0.5 | at 2 2"]
+shelf = ["flat_stone.stone | ramp stone | at 0 5", "_lizard | at 6 2", "ground_meat.meat | at 22 10"]
 
 [frosted_post]
 post = ["1 | trim", "rect 4 1 frost", "rect 1 1 frost | each 0,1 3,1 0,2 3,3 1,5"]
