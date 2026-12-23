@@ -26,6 +26,9 @@ _low = ["_course | sub 0 0 64 12 | each 0,-18 0,-9 0,0", "_door | at 18 -20"]
 _roof = "steep_roofs._gable | swap brown+red brownstone | size 72 62"
 small_dark = ["_low", "_window | sub 0 0 14 14 | at 3 9", "_roof | at -4 -56"]
 small_lit = ["small_dark", "rect 10 10 glow | at 9 67", "rect 1 10 stonedark | at 13 67", "rect 10 1 stonedark | at 9 71"]
+ashed = ["whole", "steep_roofs._gable | swap brown+red brownstone | ramp ash"]
+ashed_stained = ["ashed", "rect 9 22 mud | fade 0.6 | at 7 96", "rect 4 30 mud | fade 0.6 | at 9 96"]
+banked = ["whole", "black_ash.drift | ramp ash | mul 1.2 1.2 1.2 | each -28,110 80,110"]
 
 [stone_rooms]
 _wall = "2 | sub 0 146 128 26 | ramp stone"
