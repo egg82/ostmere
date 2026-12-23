@@ -29,7 +29,10 @@ class StateDef:
     fixed: Condition | None = None
     measured: bool = False
     """The sheets' `odd` and `nightly`: the economy supplies it (economy/measures.py)."""
-    hushes: bool = False
+    nightly: tuple[Condition, Fraction] | None = None
+    """The stones each night takes while the condition holds. The state is whether there were too few."""
+    hushes: StretchId | None = None
+    """The state's own stretch, if it hushes. While it holds, every line and scene of an earlier stretch waits (EN12)."""
     on_board: str | None = None
 
 
@@ -167,6 +170,8 @@ class Question:
 @dataclass(frozen=True)
 class Stretch:
     id: StretchId
+    order: int
+    """Its place in the story. What makes one record's `stretch` earlier than another's."""
     act: int
     opens: Condition
     ends: Condition

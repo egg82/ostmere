@@ -4,8 +4,9 @@ from dataclasses import dataclass
 
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
 from .cards import BillLine, Card, Crew
+from .conditions import Cases
 from .effects import Effect
-from .ids import BeatId, EffectId, StateId, SumId
+from .ids import BeatId, EffectId, PersonId, StateId, SumId
 from .records import Beat, Line, Question, Screen, Slot, StateDef, Stretch
 
 CATALOGUE_FORMAT = 1
@@ -40,6 +41,9 @@ class Catalogue:
     questions: Mapping[OfferId, Question]
     cards: Mapping[CardId, Card]
     crews: tuple[Crew, ...]
+    people: Mapping[PersonId, Cases[bool]]
+    """The roster, in the order of people.jsonl that empty places are filled in. True while that person's record has them
+    in town, the latest stretch's record looked at first; with none that holds they aren't."""
     effects: Mapping[EffectId, Effect]
     bill: tuple[BillLine, ...]
     lines: Mapping[Slot | str, tuple[Line, ...]]

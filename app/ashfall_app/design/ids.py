@@ -12,8 +12,12 @@ OutcomeId = NewType("OutcomeId", str)
 BillId = NewType("BillId", str)
 EffectId = NewType("EffectId", str)
 """Always `<stretch>/<rate id>`, because two stretches use one rate id for different things (EN4). An effect that comes from a
-card's `pays` is `<card>/pays/<n>`."""
+card's `pays` is `<card>/pays/<n>`, and one from an answer's cost `<question>/<answer>/cost/<n>`."""
 SumId = NewType("SumId", str)
 """One compiled `source` sum (content/reset/sheets, the language G4 brings in)."""
+
+ConsumerId = NewType("ConsumerId", str)
+"""What draws on a store: a card's id, an effect's, or `game:<name>` for one that only the
+economy knows, such as the camp fire."""
 
 PLAYER = PersonId("player")

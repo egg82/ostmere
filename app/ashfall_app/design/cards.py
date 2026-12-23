@@ -7,7 +7,7 @@ from fractions import Fraction
 
 from ..engine.core.ids import CardId, OfferId, SkillId, StoreId
 from .conditions import Cases, Condition, Value
-from .effects import Effect
+from .effects import Effect, Target, Who
 from .ids import BillId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId, StretchId
 
 type Sets = Mapping[StateId, "SetTo | AddTo"]
@@ -26,7 +26,8 @@ class AddTo:
 
 @dataclass(frozen=True)
 class Member:
-    person: PersonId
+    who: Who | None
+    """None is anyone."""
     when: Condition
 
 
@@ -53,12 +54,12 @@ class ByParty:
 
 @dataclass(frozen=True)
 class ByCrew:
-    """A line in the mix. `crew` is a crew, a state that names who, PLAYER, or None for anyone."""
+    """A line in the mix. `crew` is None for anyone."""
 
-    crew: CrewId | StateId | PersonId | None
+    crew: Who | None
     slots: int | None = None
-    per: str | None = None
-    """The sheets' word for what each `slots` places belong to. None: the places are the card's."""
+    per: Target | None = None
+    """What each `slots` places belong to, so there are that many for each one. None: the places are the card's."""
     along: tuple[Member, ...] = ()
 
 

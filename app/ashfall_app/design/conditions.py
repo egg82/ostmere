@@ -4,6 +4,9 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Protocol
 
+from ..engine.core.ids import CardId
+from .ids import PersonId
+
 
 class Fact(Enum):
     """The kinds of thing a condition reads. The value is the word before the colon in the sheets."""
@@ -85,3 +88,8 @@ class Facts(Protocol):
         ...
 
     def holds(self, when: Condition) -> bool: ...
+
+    def busy(self, person: PersonId) -> CardId | None:
+        """The unfinished job that keeps this person: picked for it, along on it, or named for it by a setting. SENT counts
+        only those picked."""
+        ...
