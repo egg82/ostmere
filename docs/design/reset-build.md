@@ -142,7 +142,8 @@ Module names under a package are where the owning item puts the work; most don't
 | game/calendar | 11 66 147 |
 | economy/loop | 51 79 |
 | economy/measures | 13 82 86 155 |
-| economy/stores | 35 55 56 57 112 115 116 124 125 |
+| economy/stores | 35 56 112 115 116 124 125 |
+| economy/settling | 55 57 |
 | economy/mixes | 52 53 81 97 110 136 139 |
 | economy/skills | 60 61 62 |
 | economy/arcana | 84 |
