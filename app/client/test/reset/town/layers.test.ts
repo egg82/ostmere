@@ -1,0 +1,9 @@
+// What lies on the ground is drawn under all that stands on it, however low its foot is; light comes after both.
+import assert from "node:assert/strict";
+import { ordered } from "../../../src/reset/scene/layers";
+
+const at = (name: string, y: number, layer?: "ground" | "ground_light" | "standing" | "light") => ({ name, y, layer });
+const names = (things: { name: string }[]): string[] => things.map((t) => t.name);
+assert.deepEqual(names(ordered([at("tent", 90, "standing"), at("someone", 70), at("frost", 448, "ground"), at("red", 276, "ground_light")])),
+  ["frost", "red", "someone", "tent"], "the frost's foot is lowest, and it is still the first drawn");
+assert.deepEqual(names(ordered([at("glow", 10, "light"), at("tent", 90, "standing"), at("someone", 300)])), ["tent", "someone", "glow"], "light is over all of them");

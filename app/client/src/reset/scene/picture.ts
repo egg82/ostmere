@@ -5,6 +5,7 @@ import { lightFilter } from "../../scene/light";
 import { el } from "../../ui/dom";
 import type { Art } from "../shell/art";
 import { cover } from "./cover";
+import { ordered } from "./layers";
 import { filesOf, Loops } from "./loop";
 
 type Picture = Wire["Picture"];
@@ -46,10 +47,10 @@ export class Pictured {
     this.drawn.style.height = `${picture.height}px`;
     this.drawn.style.filter = lightFilter("none", DAYLIGHT[picture.light]);
     const still = this.loops.still();
-    const stood = [
-      ...picture.pieces.map((p) => ({ x: p.x, y: p.y, srcs: filesOf(p, still).map((file) => this.art.piece(p.piece, file)), loop: p.loop, who: null })),
-      ...picture.figures.map((f: Figure) => ({ x: f.x, y: f.y, srcs: [this.art.figure(f.sprite, f.pose)], loop: null, who: f })),
-    ].sort((a, b) => a.y - b.y).map((s) => {
+    const stood = ordered([
+      ...picture.pieces.map((p) => ({ x: p.x, y: p.y, layer: p.layer, srcs: filesOf(p, still).map((file) => this.art.piece(p.piece, file)), loop: p.loop, who: null })),
+      ...picture.figures.map((f: Figure) => ({ x: f.x, y: f.y, layer: undefined, srcs: [this.art.figure(f.sprite, f.pose)], loop: null, who: f })),
+    ]).map((s) => {
       const { who } = s;
       return { ...s, frames: s.srcs.map((src) => {
         const img = image(who?.toned ? "stood toned" : "stood", src, who ? () => initial(who, s) : undefined);

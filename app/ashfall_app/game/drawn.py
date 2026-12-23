@@ -13,6 +13,19 @@ class Light(Enum):
     DUSK = "dusk"
 
 
+class Layer(Enum):
+    """What a drawing is laid with. The order here is the order they are drawn in, and the foot only orders one with another in
+    the same layer (people are with STANDING)."""
+
+    GROUND = "ground"
+    """It lies flat."""
+    GROUND_LIGHT = "ground_light"
+    """Light in the ground, which brightens what it falls on."""
+    STANDING = "standing"
+    LIGHT = "light"
+    """Light over everything, which the night doesn't dim."""
+
+
 @dataclass(frozen=True)
 class Loop:
     """A drawing that moves: its frames are the file's name with _1, _2 and on, and with _still for one that doesn't."""
@@ -33,6 +46,7 @@ class PieceView:
     y: int
     """Its foot: a piece further down is drawn over one further up."""
     loop: Loop | None = None
+    layer: Layer = Layer.STANDING
 
 
 @dataclass(frozen=True)
