@@ -84,6 +84,15 @@ frosted_floor = "in_floor | dust frost 3 | speck frost 0.15"
 _blanket = ["rect 22 12 hide2", "rect 22 1 hide3", "rect 1 12 hide3 | each 6,0 15,0"]
 blanketed = ["in_floor", "_blanket | each 5,5 36,13"]
 blanketed_red = ["rect 66 33 ember1 | fade 0.7 | at -1 1", "blanketed"]
+long_pile = ["_row | each 0,0 40,0", "_row | at 20 -7"]
+_stock = ["rect 34 3 wood | each 0,0 4,5", "rect 34 1 woodlight | each 0,0 4,5", "rect 4 4 iron1 | each 40,3 46,3"]
+long_pile_stock = ["long_pile", "_stock | at 8 17"]
+long_pile_frost = "long_pile | speck frost 0.2"
+long_pile_stock_frost = "long_pile_stock | speck frost 0.2"
+robbed_pile = ["oval 36 12 earth | fade 0.6 | at 34 6", "_row | at 0 0", "_row | sub 0 0 31 13 | at 8 -7"]
+robbed_pile_frost = "robbed_pile | speck frost 0.2"
+clean_square = ["rect 56 28 earth | fade 0.7 | at 6 6", "oval 3 5 stonedark | each 8,0 24,1 40,0 56,2 0,10 1,24 64,9 63,23 14,36 32,35 50,37"]
+clean_square_frost = "clean_square | speck frost 0.2"
 
 [bare_line]
 line = "1 | turn | sub 3 0 40 16 | ramp earth | row 4 40"

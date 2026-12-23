@@ -189,6 +189,15 @@ flats_7 = ["_length | row 7 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
 flats_8 = ["_length | row 8 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
 turned = ["_length | row 1 33", "cut_stones.one | size 11 7 | at 10 7"]
 raced_one = "two_heights | sub 24 0 48 27"
+deep_1_stone = ["_length | at 0 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_1_fascines = ["brush | sub 0 0 32 16 | at 0 2", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_1_piles = ["timber | sub 0 0 32 40 | at 0 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_2_stone = ["_length | at 0 0", "_length | at 40 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_2_fascines = ["_length | at 0 0", "brush | sub 0 0 32 16 | at 40 2", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_2_piles = ["_length | at 0 0", "timber | sub 0 0 32 40 | at 40 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_3_stone = ["_length | at 0 0", "_length | at 40 0", "_length | at 80 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_3_fascines = ["_length | at 0 0", "_length | at 40 0", "brush | sub 0 0 32 16 | at 80 2", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_3_piles = ["_length | at 0 0", "_length | at 40 0", "timber | sub 0 0 32 40 | at 80 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
 
 [pulled_stakes]
 _mud = "2 | sub 0 5 48 19"
