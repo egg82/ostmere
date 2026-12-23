@@ -45,7 +45,7 @@ def test_with_nothing_in_hand_they_sit_on_the_stool_only_while_its_theirs(state:
 def test_by_night_they_sleep_under_the_ruins_roof_until_there_is_a_lean_to(state: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
     built = state | {"stage__build_lean_to": 1, "done__build_lean_to": True}
     assert [[(x, y) for _, x, y in player(s, Light.NIGHT, monkeypatch)] for s in (state, built)] == [[(56, 152)], [(38, 242)]]
-    assert {pose for s in (state, built) for pose, _, _ in player(s, Light.NIGHT, monkeypatch)} == {"asleep"}
+    assert [[pose for pose, _, _ in player(s, Light.NIGHT, monkeypatch)] for s in (state, built)] == [["lying"], ["asleep"]]
 
 
 @pytest.mark.parametrize(("after_dawn", "ordinary"), [(0, Light.DAY), (NIGHTFALL, Light.NIGHT)])
