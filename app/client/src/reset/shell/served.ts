@@ -1,0 +1,70 @@
+// The Server over HTTP: the new game's routes under /api/town (app/ashfall_app/api/game/routes.py).
+import { ApiFailure, request } from "../../api/api";
+import type { Wire } from "../../api/reset";
+import type { Reply, Server } from "./server";
+
+async function post(path: string, body: unknown): Promise<Response> {
+  return request(`/api/town${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+}
+
+async function ask<T>(path: string, body: unknown): Promise<T> {
+  return (await post(path, body)).json() as Promise<T>;
+}
+
+export class Served implements Server {
+  /** What has() or begin() was answered, which is the page's first open. */
+  private first: Reply | null = null;
+  /** The page has only just been opened: true until a view has come, so that one that is catching up still begins a visit. */
+  private arriving = true;
+
+  /** Whether this browser has a game. Asking makes none. Rejects when no answer came. */
+  async has(): Promise<boolean> {
+    try {
+      this.first = await this.arrive();
+      return true;
+    } catch (e) {
+      if (e instanceof ApiFailure && (e.code === "no_account" || e.code === "not_found")) return false;
+      throw e;
+    }
+  }
+
+  /** `now` gives the time on the player's own clock: the town's first dawn is reckoned from it. */
+  async begin(now: Date): Promise<void> {
+    this.first = this.came(await ask<Reply>("", { second_of_day: now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds() }));
+  }
+
+  async open(): Promise<Reply> {
+    const { first } = this;
+    this.first = null;
+    return first ?? this.arrive();
+  }
+
+  act(sent: Wire["ActRequest"]): Promise<Reply> {
+    return ask("/act", sent);
+  }
+
+  party(sent: Wire["PartyRequest"]): ReturnType<Server["party"]> {
+    return ask("/party", sent);
+  }
+
+  preview(sent: Wire["PreviewRequest"]): ReturnType<Server["preview"]> {
+    return ask("/preview", sent);
+  }
+
+  book(): ReturnType<Server["book"]> {
+    return ask("/book", {});
+  }
+
+  async look(sent: Wire["LookRequest"]): Promise<void> {
+    await post("/look", sent);
+  }
+
+  private async arrive(): Promise<Reply> {
+    return this.came(await ask<Reply>("/open", { arriving: this.arriving }));
+  }
+
+  private came(got: Reply): Reply {
+    if (got.kind === "view") this.arriving = false;
+    return got;
+  }
+}
