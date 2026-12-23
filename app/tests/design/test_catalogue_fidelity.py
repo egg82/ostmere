@@ -7,7 +7,8 @@ from typing import Any
 import pytest
 import sheet_back as back
 from sheet_said import condition, every, full, is_list, is_record, leaves, said, tally
-from test_compile_sheets import compiled, raw
+from test_compile_sheets import raw
+from tests.design.design_sheets import compiled
 
 from ashfall_app.design.effects import Effect
 from ashfall_app.design.ids import EffectId

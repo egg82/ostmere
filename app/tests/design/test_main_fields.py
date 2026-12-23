@@ -5,7 +5,7 @@ from dataclasses import fields
 from fractions import Fraction
 from typing import Any
 
-from test_compile_sheets import files
+from tests.design.design_sheets import files
 
 from ashfall_app.design.cards import Card, Standing
 from ashfall_app.design.catalogue import Catalogue

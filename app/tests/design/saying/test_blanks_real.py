@@ -4,6 +4,7 @@ from dataclasses import replace
 from fractions import Fraction
 from itertools import product
 
+import pytest
 from sums.values import value
 from test_catalogue_sums import index
 from tests.game.past_opening import past_opening
@@ -112,12 +113,15 @@ def test_en156_one_page_paid_with_a_supper_is_its_own_row(made: Catalogue) -> No
     assert [ask(Ref("game", (n,), f"game:{n}")) for n in ("pages_gone", "great_workings")] == ["one page", row.fields["text"]]
 
 
-def test_r439_however_the_workings_were_paid_the_pages_line_counts_by_the_three_flags(made: Catalogue) -> None:
+@pytest.mark.parametrize("first", range(4))
+def test_r439_however_the_workings_were_paid_the_pages_line_counts_by_the_three_flags(made: Catalogue, first: int) -> None:
+    """Every way to pay for the three, a part for each answer to the first."""
     line = next(x for each in made.lines.values() for x in each if x.id == "hand.price.page_before")
     ways = [[{s: to.value for s, to in a.sets.items() if isinstance(to, SetTo) and (s == o or s.startswith("lost_"))}
              for a in made.questions[OfferId(o)].answers] for o in ("o_page", "o_far", "o_cold_page")]
+    assert len(ways[0]) == 4
     paid, new = set[int](), new_save(made, 7, 20 * 3600)
-    for chosen in product(*ways):
+    for chosen in product(ways[0][first:first + 1], *ways[1:]):
         save = story.with_states(new, **{str(s): v for way in chosen for s, v in way.items()})
         facts = facts_of(save, made, Seam())
         assert isinstance(facts, KeptFacts)
@@ -129,7 +133,7 @@ def test_r439_however_the_workings_were_paid_the_pages_line_counts_by_the_three_
             assert (pages, works.count(" and to ") + 1) == (f"{words(Fraction(gone))} page{'s' * (gone > 1)}", len(
                 [way for way in chosen if any(str(s).startswith("lost_") for s in way)])), chosen
             paid.add(gone)
-    assert paid == {1, 2, 3}
+    assert paid == ({1, 2, 3} if any(str(s).startswith("lost_") for s in ways[0][first]) else {1, 2})
 
 
 def test_r456_the_days_that_go_by_what_is_in_the_store_reckon_nothing_coming_in(made: Catalogue) -> None:

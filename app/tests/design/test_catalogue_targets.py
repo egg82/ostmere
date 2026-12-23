@@ -6,7 +6,8 @@ from typing import Any
 
 import pytest
 from sheet_said import is_list
-from test_compile_sheets import compiled, raw
+from test_compile_sheets import raw
+from tests.design.design_sheets import compiled
 
 from ashfall_app.design.effects import (BillTarget, CardTarget, ConsumerTarget, CrewTarget, Effect, Event, Flow, Measured,
                                         PersonTarget, PlaceTarget, SceneTarget, SkillTarget, StateTarget, StoreTarget, Target)

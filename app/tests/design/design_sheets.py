@@ -12,15 +12,43 @@ from typing import Any
 import sheet_model
 
 from ashfall_app.design import parse
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.conditions import Cases, Case, Condition, Value
 from ashfall_app.design.ids import StateId
 from ashfall_app.design.records import StateDef, StateKind
+from tools.compile_sheets import POSES
 
 SHEETS = Path(__file__).resolve().parents[3] / "content" / "reset" / "sheets"
 FIELDS = ("when", "until", "opens", "ends", "fixed", "odds_known", "retired_by", "joins", "leaves", "held", "waits", "bill_from", "again")
 """The fields whose text is a condition."""
 AGAIN = re.compile(r"night|tap|season:\w+")
 """A card's `again` may name a time of day, a season or a tap instead."""
+
+
+@cache
+def files() -> dict[str, str]:
+    sheets = {str(p.relative_to(SHEETS)): p.read_text(encoding="utf-8") for p in SHEETS.rglob("*.json*")}
+    return sheets | {"poses.jsonl": POSES.read_text(encoding="utf-8")}
+
+
+@cache
+def loaded() -> tuple[sheet_model.Sheet, ...]:
+    """The same sheets as the sheet tools read them, once a process. Nobody changes them."""
+    return tuple(sheet_model.load(SHEETS))
+
+
+@cache
+def compiled_found() -> tuple[Catalogue, tuple[str, ...]]:
+    """The real sheets' one compile in a process, which every suite shares, and its faults."""
+    return compile_found(files())
+
+
+def compiled() -> Catalogue:
+    """Every record compiled, without the requirements' checks: test_catalogue_checks.py runs each of those on its own."""
+    made, problems = compiled_found()
+    assert not problems, "\n".join(problems)
+    return made
 
 
 type Json = Mapping[str, Json] | list[Json] | str | int | float | None
@@ -68,7 +96,7 @@ def _state(record: dict[str, Any]) -> StateDef:
 
 @cache
 def design() -> Design:
-    sheets = sheet_model.load(SHEETS)
+    sheets = [*loaded()]
     order = {sheet.id: n for n, sheet in enumerate(sheets)}
     found: dict[str, str] = {}
     for folder, record in sorted(_records(), key=lambda r: order.get(r[0], len(order))):
