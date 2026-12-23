@@ -95,6 +95,15 @@ def test_it_takes_the_hands_from_a_line_which_keeps_its_count_and_gets_no_entry(
     assert (after.economy.orders.queue, after.economy.days[PLAYER].bars) == (save.economy.orders.queue, save.economy.days[PLAYER].bars)
 
 
+@pytest.mark.parametrize("put", [by_entry, by_rule, rule_off])
+def test_a_line_that_waits_half_done_keeps_its_count_when_a_job_is_cut_in_on(put: Callable[[Save], Save]) -> None:
+    catalogue, half = made(), {CHOP: HOUR * 1000}
+    save = put(at_work(catalogue, fullness=9))
+    days = {PLAYER: replace(save.economy.days[PLAYER], bars=half)}
+    after = tap(replace(save, economy=replace(save.economy, days=days)), catalogue, RING, NOW)
+    assert (has_hands(after), after.economy.days[PLAYER].bars) == (RING, half)
+
+
 def test_it_does_not_take_them_from_a_card_that_the_player_tapped() -> None:
     catalogue = made()
     save = at_work(catalogue, fullness=9)
