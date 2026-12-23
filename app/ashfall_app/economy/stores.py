@@ -19,7 +19,8 @@ from .cardlife.sick import nobody_left
 from .hands.gives import an_hour, shared
 from .limits.pools import pool_left
 from .needs.felt import filling
-from .plan import HOURS, Plan, shares_in, signed
+from .plan import HOURS, Plan, shares_in
+from .settling.signs import signed
 from .skills.tops import faster
 from .shares import NONE, WHOLE, Source, Use, Worker
 from .stages import between, price
