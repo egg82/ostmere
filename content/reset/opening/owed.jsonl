@@ -108,6 +108,14 @@
 {"kind": "cards", "id": "read_by_fire", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
 {"kind": "cards", "id": "read_by_fire", "field": "only_player", "value": "alone", "part": "F1h"}
 {"kind": "cards", "id": "read_by_fire", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "camp", "id": "sit_up", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
+{"kind": "cards", "id": "sit_up", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
+{"kind": "cards", "id": "sit_up", "field": "only_player", "value": "alone", "part": "F1h"}
+{"kind": "cards", "id": "sit_up", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "camp", "id": "look_out", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
+{"kind": "cards", "id": "look_out", "field": "site", "value": {"no_site": "looked out through the gap in the ruin's wall, which is backdrop at this point and not a layer of its own"}, "part": "F1h"}
+{"kind": "cards", "id": "look_out", "field": "only_player", "value": "alone", "part": "F1h"}
+{"kind": "cards", "id": "look_out", "field": "presentation", "value": "narrative", "part": "F1h"}
 {"kind": "cards", "id": "cook_roots", "field": "outcome", "value": {"fullness": 7}, "part": "F1e"}
 {"kind": "camp", "id": "cook_roots", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "cook_roots", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
@@ -131,14 +139,24 @@
 {"kind": "standing", "id": "hunger", "field": "costs", "value": {"store": "fullness", "items_per_hour": 60}, "part": "F1e"}
 {"kind": "standing", "id": "evening", "field": "label_key", "value": "action_evening", "part": "F1h"}
 {"kind": "standing", "id": "night", "field": "label_key", "value": "action_night", "part": "F1h"}
+{"kind": "triggers", "id": "t_stack", "field": "when", "value": "the first bar of woodcutting: damp_wood was filled before it", "part": "F1e"}
+{"kind": "triggers", "id": "t_wc_4", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_4"}, "part": "F1e"}
+{"kind": "triggers", "id": "t_wc_5", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_5"}, "part": "F1e"}
+{"kind": "triggers", "id": "t_wc_6", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_6"}, "part": "F1e"}
+{"kind": "triggers", "id": "t_wc_7", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_7"}, "part": "F1e"}
+{"kind": "triggers", "id": "t_wc_8", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_8"}, "part": "F1e"}
 {"kind": "camp", "id": "camp_1", "field": "pays_key", "value": "camp_pays_1", "part": "F1h"}
 {"kind": "camp", "id": "camp_2", "field": "pays_key", "value": "camp_pays_2", "part": "F1h"}
+{"kind": "camp", "id": "camp_3", "field": "pays_key", "value": "camp_pays_1", "part": "F1h"}
 {"kind": "skills", "id": "scavenging", "field": "levels", "value": [{"level": 2, "pays_key": "pays_find"}, {"level": 3, "pays_key": "pays_find"}, {"level": 4, "pays_key": "pays_unknown"}], "part": "F1d"}
 {"kind": "skills", "id": "scavenging", "field": "opens", "value": "seen:t_nail", "part": "F1h"}
 {"kind": "skills", "id": "woodcutting", "field": "levels", "value": [{"level": 2, "pays_key": "pays_crafts"}, {"level": 3, "pays_key": "pays_unknown"}], "part": "F1d"}
 {"kind": "skills", "id": "woodcutting", "field": "opens", "value": "done:knap_edge", "part": "F1h"}
 {"kind": "skills", "id": "foraging", "field": "levels", "value": [{"level": 2, "pays_key": "pays_unknown"}], "part": "F1d"}
 {"kind": "skills", "id": "foraging", "field": "opens", "value": "seen:t_hungry", "part": "F1h"}
+{"kind": "skill_levels", "id": "scavenging", "field": "levels", "value": [{"level": 4, "pays_key": "pays_find"}, {"level": 5, "pays_key": "pays_find"}, {"level": 6, "pays_key": "pays_find"}, {"level": 7, "pays_key": "pays_scav_faster"}, {"level": 8, "pays_key": "pays_scav_faster"}, {"level": 9, "pays_key": "pays_roof_beam"}, {"level": 10, "pays_key": "pays_scav_faster"}, {"level": 11, "pays_key": "pays_lintel"}, {"level": 12, "pays_key": "pays_doorway"}, {"level": 13, "pays_key": "pays_scav_faster"}, {"level": 14, "pays_key": "pays_cut_stones"}, {"level": 15, "pays_key": "pays_chimney"}, {"level": 16, "pays_key": "pays_scav_faster"}, {"level": 17, "pays_key": "pays_scav_faster"}, {"level": 18, "pays_key": "pays_scav_faster"}, {"level": 19, "pays_key": "pays_scav_faster"}, {"level": 20, "pays_key": "pays_scav_faster"}], "part": "F1d"}
+{"kind": "skill_levels", "id": "woodcutting", "field": "levels", "value": [{"level": 3, "pays_key": "pays_builds"}, {"level": 4, "pays_key": "pays_wc_faster"}, {"level": 5, "pays_key": "pays_wc_faster"}, {"level": 6, "pays_key": "pays_deadfall"}, {"level": 7, "pays_key": "pays_wc_faster"}, {"level": 8, "pays_key": "pays_wc_faster"}, {"level": 9, "pays_key": "pays_tipped_birch"}, {"level": 10, "pays_key": "pays_wc_faster"}, {"level": 11, "pays_key": "pays_wc_faster"}, {"level": 12, "pays_key": "pays_green_birch"}, {"level": 13, "pays_key": "pays_hung_birch"}, {"level": 14, "pays_key": "pays_wc_faster"}, {"level": 15, "pays_key": "pays_clear_view"}, {"level": 16, "pays_key": "pays_wc_faster"}, {"level": 17, "pays_key": "pays_split_birch"}, {"level": 18, "pays_key": "pays_thick_birch"}, {"level": 19, "pays_key": "pays_wc_faster"}, {"level": 20, "pays_key": "pays_wc_faster"}], "part": "F1d"}
+{"kind": "skill_levels", "id": "foraging", "field": "levels", "value": [{"level": 2, "pays_key": "pays_find"}, {"level": 3, "pays_key": "pays_for_faster"}, {"level": 4, "pays_key": "pays_for_faster"}, {"level": 5, "pays_key": "pays_root_hollow"}, {"level": 6, "pays_key": "pays_furrow"}, {"level": 7, "pays_key": "pays_for_faster"}, {"level": 8, "pays_key": "pays_for_faster"}, {"level": 9, "pays_key": "pays_for_faster"}, {"level": 10, "pays_key": "pays_for_faster"}, {"level": 11, "pays_key": "pays_for_faster"}, {"level": 12, "pays_key": "pays_for_faster"}, {"level": 13, "pays_key": "pays_for_faster"}, {"level": 14, "pays_key": "pays_for_faster"}, {"level": 15, "pays_key": "pays_for_faster"}, {"level": 16, "pays_key": "pays_for_faster"}, {"level": 17, "pays_key": "pays_for_faster"}, {"level": 18, "pays_key": "pays_for_faster"}, {"level": 19, "pays_key": "pays_for_faster"}, {"level": 20, "pays_key": "pays_for_faster"}], "part": "F1d"}
 {"kind": "features", "id": "book", "field": "label_key", "value": "feature_book", "part": "F1h"}
 {"kind": "subjects", "id": "s_b2", "field": "kind", "value": "beat", "part": "F1h"}
 {"kind": "subjects", "id": "s_b2", "field": "mark", "value": "soot", "part": "F1h"}
