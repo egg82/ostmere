@@ -1,6 +1,7 @@
 """What is being said: the scene, coming home, results, talk and notes. What plays after an unread scene waits for its end."""
 from collections.abc import Iterable
 from fractions import Fraction
+from itertools import groupby
 
 from ...design.conditions import Facts
 from ...design.ids import PLAYER, PersonId
@@ -8,7 +9,7 @@ from ...design.records import HOME_SEQ, HomePart
 from ...design.sides import point
 from ...story.reading import Working
 from ...story.state import Said
-from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TapOn, Voice
+from ..told import BookPart, EndedView, HomeSpoken, HurtView, NoteView, PageView, PartView, SceneView, Spoken, TapOn, Voice
 from .desk import Desk
 
 VOICES = {"telling": Voice.TELLING, "journal": Voice.JOURNAL}
@@ -81,3 +82,16 @@ def notes(d: Desk) -> tuple[NoteView, ...]:
     today = d.real.calendar.days
     return tuple(NoteView(n.said.line, n.said.text, None, ()) for n in d.real.page.notes
                  if not n.dismissed and not (d.held and n.said.dawn >= today))
+
+
+def journal(d: Desk) -> tuple[PartView, ...]:
+    """The Book's journal, a page for each day something was written, in the words it was written with (EN80)."""
+    pages = list[PageView]()
+    today = d.real.calendar.days
+    written_by = (said for said in d.real.story.journal if not (d.held and said.dawn >= today))
+    for dawn, written in groupby(written_by, key=lambda said: said.dawn):
+        lines = all_spoken(d, written)
+        new = any(line.line not in d.real.page.looked.read for line in lines)
+        title = f"{d.words.own.get('day', '')} {dawn}".strip()
+        pages.append(PageView(f"journal_{dawn}", title, new, lines, None, None, ()))
+    return (PartView(BookPart.JOURNAL, d.words.own.get("journal", ""), tuple(pages)),) if pages else ()

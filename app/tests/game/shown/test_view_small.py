@@ -20,6 +20,7 @@ from ashfall_app.game.api import look, view
 from ashfall_app.game.page import Ended, LastVisit, Look, Note
 from ashfall_app.game.save import Save
 from ashfall_app.game.show.seen import card_looks
+from ashfall_app.game.told import BookPart
 from ashfall_app.game.work import CardChange, Named
 from ashfall_app.story.state import Asked, Finish, Result, Said, Scene, Since
 from tests.story import small
@@ -202,3 +203,13 @@ def test_a_missing_word_is_none_and_the_wire_takes_it():
     assert (wire.goal, wire.season.name, wire.picture, wire.scene and wire.scene.picture) == (None, None, None, None)
     cards = wire_view(view(begun(made), made)).cards
     assert cards and all(c.at_place is None for c in cards), "no page of their place has opened"
+
+
+def test_en80_the_book_shows_a_page_in_the_words_it_was_written_with():
+    made = book()
+    save = begun(made)
+    written = (Said(LineKey("page"), "We had three.", 0),)
+    got = view(replace(save, story=replace(save.story, journal=written)), made).book
+    assert [(part.part, [x.text for p in part.pages for x in p.lines], [p.new for p in part.pages]) for part in got] == [
+        (BookPart.JOURNAL, ["We had three."], [True])]
+    assert view(save, made).book == ()
