@@ -1,17 +1,18 @@
 // The page when nothing plays: the newest question, the tabs, and the page of the one that is open. To add a tab, add its row to TABS.
+import { noteScreen } from "../../telemetry";
 import { el, setText } from "../../ui/dom";
 import { dayOver } from "../mixes/over";
 import { Newest } from "../questions/newest";
+import { placesTab } from "../places/list";
+import { placePage, TOWN } from "../places/page";
 import { putNotes } from "../talk/notes";
 import { Talk } from "../talk/talk";
 import { newCards, workPage } from "../work/work";
+import { bookScreen } from "./book";
 import type { Screen, ScreenContext, View, Where } from "./screen";
-import { townScreen } from "./town";
 import type { WordId } from "./words";
 
 export interface TabContext extends ScreenContext {
-  /** Goes to a place's own page. */
-  toPlace(place: string): void;
   /** Opens the mix page on this person's day, over the tab. */
   toDay(owner: string): void;
 }
@@ -21,8 +22,6 @@ export interface Tab extends Screen {
   fresh?(): number;
   /** Opens this card and brings it on screen. The tab is open. */
   showCard?(card: string): void;
-  /** Shows this place's page. The tab is open. */
-  showPlace?(place: string): void;
 }
 
 interface TabRow {
@@ -36,8 +35,22 @@ interface TabRow {
 
 const TABS: readonly TabRow[] = [
   { id: "work", word: "tab_work", count: newCards, make: workPage },
-  { id: "town", word: "tab_town", count: () => 0, make: townScreen },
+  { id: "town", word: "tab_town", count: () => 0, make: (ctx) => placePage(ctx, TOWN, ctx.toDay) },
+  { id: "map", word: "tab_map", count: () => 0, make: placesTab },
+  { id: "book", word: "tab_book", count: () => 0, make: bookScreen },
 ];
+
+/** A tab's button: which is up, its name, and its count or New mark. */
+function drawButton(ctx: ScreenContext, t: { row: TabRow; button: HTMLElement; word: HTMLElement; count: HTMLElement }, next: View, up: boolean, n: number): void {
+  if (up) t.button.setAttribute("aria-current", "page");
+  else t.button.removeAttribute("aria-current");
+  setText(t.word, ctx.word(t.row.word));
+  const opens = next.screens.find((s) => s.screen === t.row.id)?.new === true;
+  if (up) ctx.fresh.open(t.row.id, opens);
+  const first = ctx.fresh.marked(t.row.id, opens);
+  t.count.replaceChildren(...(n > 0 ? [String(n), el("span", "heard-only", ` ${ctx.word("new_entry")}`)] : first ? [ctx.word("new_entry")] : []));
+  t.count.hidden = n === 0 && !first;
+}
 
 /** Opens on the first tab there is, which is the work page. */
 export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][number]["screen"] | null }): Screen {
@@ -59,7 +72,7 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
     button.addEventListener("click", () => { go(row.id); });
     return { row, button, word, count, tab: null as Tab | null };
   });
-  const tabCtx: TabContext = { ...ctx, toPlace: (place) => goTo({ page: "place", id: place }), toDay };
+  const tabCtx: TabContext = { ...ctx, toDay };
   nav.append(...tabs.map((t) => t.button));
   node.append(newest.node, notes, talk.node, page, nav);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
@@ -70,11 +83,11 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
     if (view) day.open(owner, view);
   }
 
+  /** Only a card: a place opens over the page, and a store above it. */
   function goTo(to: Where): void {
     day.close();
-    go(to.page === "card" ? "work" : "town");
-    if (to.page === "card") open()?.tab?.showCard?.(to.id);
-    else open()?.tab?.showPlace?.(to.id);
+    go("work");
+    open()?.tab?.showCard?.(to.id);
   }
 
   function go(id: TabRow["id"]): void {
@@ -88,11 +101,12 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
     page.replaceChildren(t.tab.node);
     window.scrollTo(0, 0);
     draw(view);
+    ctx.turned();
   }
 
   function draw(next: View): void {
     view = next;
-    if (day.up) { day.draw(next); return; }
+    if (day.up) { day.draw(next); noteScreen(where()); return; }
     const opened = tabs.filter((t) => next.screens.some((s) => s.screen === t.row.id));
     const usable = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
     if (!usable.some((t) => t.row.id === on)) { go((usable.find((t) => t.row.id === last.tab) ?? usable[0]!).row.id); return; }
@@ -100,16 +114,16 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
     putNotes(notes, ctx.notes.loose(ctx, next));
     talk.draw(next);
     open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
+    noteScreen(where());
     nav.hidden = usable.length < 2;
     for (const t of tabs) {
       const n = t.tab?.fresh?.() ?? t.row.count(next);
       t.button.hidden = !usable.includes(t);
-      if (t.row.id === on) t.button.setAttribute("aria-current", "page");
-      else t.button.removeAttribute("aria-current");
-      setText(t.word, ctx.word(t.row.word));
-      t.count.replaceChildren(...(n > 0 ? [String(n), el("span", "heard-only", ` ${ctx.word("new_entry")}`)] : []));
-      t.count.hidden = n === 0;
+      drawButton(ctx, t, next, t.row.id === on, n);
     }
   }
-  return { node, draw, goTo, left: () => { day.left(); open()?.tab?.left?.(); } };
+  function where(): string {
+    return day.up ? "mixes" : open()?.tab?.where?.() ?? on!;
+  }
+  return { node, draw, where, goTo, left: () => { day.left(); open()?.tab?.left?.(); } };
 }

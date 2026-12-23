@@ -2,7 +2,8 @@
 // price, now and after the next tap (SC26). A card with one stage or none has the price alone.
 import { el } from "../../ui/dom";
 import { items } from "../shell/amounts";
-import type { ScreenContext } from "../shell/screen";
+import type { ScreenContext, View } from "../shell/screen";
+import { named } from "../talk/leads";
 import { needed, priceText, type Card } from "./facts";
 import type { Change } from "./looked";
 import { markOf } from "./mark";
@@ -12,10 +13,10 @@ export function stagesPart(ctx: ScreenContext): Part {
   const node = el("section", "stages");
   return {
     node,
-    draw: ({ card, changes }) => {
+    draw: ({ card, changes, view }) => {
       const next = card.stages.find((s) => s.stage === card.stage && !s.done);
       const waits = next ? next.waits.map((w) => el("p", "waits", w)) : [];
-      if (card.stages.length < 2) { node.replaceChildren(...price(ctx, card, changes), ...waits); return; }
+      if (card.stages.length < 2) { node.replaceChildren(...price(ctx, view, card, changes), ...waits); return; }
       const list = el("ol", "stage-list");
       for (const s of card.stages) {
         const now = s === next;
@@ -23,7 +24,7 @@ export function stagesPart(ctx: ScreenContext): Part {
         const top = el("p", "stage-top");
         top.append(el("span", "stage-n", String(s.stage)), el("span", "stage-state", ctx.word(s.done ? "stage_done" : now ? "stage_next" : "stage_later")));
         if (now) { top.append(...markOf(ctx, changes, "new_stage", "need_met")); row.setAttribute("aria-current", "step"); }
-        row.append(top, ...(now ? [...waits, ...price(ctx, card, changes)] : [el("p", "takes", priceText(s.takes))]));
+        row.append(top, ...(now ? [...waits, ...price(ctx, view, card, changes)] : [el("p", "takes", priceText(s.takes))]));
         list.append(row);
       }
       node.replaceChildren(el("h4", "part-title", ctx.word("heading/stages")), list);
@@ -31,7 +32,13 @@ export function stagesPart(ctx: ScreenContext): Part {
   };
 }
 
-function price(ctx: ScreenContext, card: Card, changes: ReadonlySet<Change>): HTMLElement[] {
+function priceName(ctx: ScreenContext, view: View, p: Card["price"][number]): HTMLElement {
+  const node = el("span", "price-name");
+  node.append(named(ctx, view, "store", p.store, p.name));
+  return node;
+}
+
+function price(ctx: ScreenContext, view: View, card: Card, changes: ReadonlySet<Change>): HTMLElement[] {
   const title = el("p", "price-title", ctx.word(card.price.length === 0 && card.work === 0 ? "answer_free" : "answer_cost"));
   title.append(...markOf(ctx, changes, "price"));
   const rows = el("ul", "price");
@@ -39,7 +46,7 @@ function price(ctx: ScreenContext, card: Card, changes: ReadonlySet<Change>): HT
     const row = el("li", p.have_units < p.need_units ? "price-row short" : "price-row");
     const bar = el("span", "pile");
     bar.style.setProperty("--full", String(Math.min(1, p.need_units === 0 ? 1 : p.have_units / p.need_units)));
-    row.append(el("span", "price-name", p.name), el("span", "price-n", ctx.word("amount", { n: items(p.have_units), cap: items(p.need_units) })), bar);
+    row.append(priceName(ctx, view, p), el("span", "price-n", ctx.word("amount", { n: items(p.have_units), cap: items(p.need_units) })), bar);
     rows.append(row);
   }
   if (card.work > 0) {

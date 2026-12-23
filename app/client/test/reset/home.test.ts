@@ -21,7 +21,7 @@ const through = async (p: Page): Promise<void> => {
     p.main().click();
     await wait(5);
   }
-  assert.ok(p.root.querySelector(".home-screen"), "the scene never ended");
+  assert.ok(p.root.querySelector(".home-screen, .visit-page"), "the scene never ended");
 };
 
 // every line at once, each part under its heading in order, and none over the opener
@@ -40,7 +40,10 @@ link.click();
 await wait(80);
 assert.ok(p.root.querySelector(".scene-screen"), "the scene didn't come first");
 await through(p);
-assert.equal(tab(p), "town");
+assert.ok(one(p, ".visit-page .screen-title").textContent.length > 0);
+one(p, ".visit-page > .foot-bar > button").click();
+await wait(5);
+assert.equal(tab(p), "work", "back is on the page that was under it");
 
 // a link to what has no page is plain text, and one to what has a page is not
 const bookward: Shown = { ...home, view: { ...home.view, home: home.view.home.map((l) => (l.line === "xh3" ? { ...l, links: [{ to: "road" as const, id: "r1", words: "north shed" }] } : l)) } };

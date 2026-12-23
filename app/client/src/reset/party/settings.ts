@@ -5,6 +5,7 @@ import { el, setText, tapFeedback } from "../../ui/dom";
 import type { ScreenContext } from "../shell/screen";
 import { Doing } from "../work/doing";
 import type { Part } from "../work/parts";
+import { named } from "../talk/leads";
 
 type Setting = Wire["Setting"];
 
@@ -51,7 +52,7 @@ class Choices {
 }
 
 /** A box for each setting, or for each that several places have; `rows` is given its buttons. */
-function boxes(all: Setting[], rows: Map<string, Choices>, wish: (s: Setting, option: string) => void): HTMLElement[] {
+function boxes(all: Setting[], rows: Map<string, Choices>, wish: (s: Setting, option: string) => void, placed: (tag: "p" | "span", s: Setting) => HTMLElement): HTMLElement[] {
   return groupsOf(all).map((group) => {
     const first = group[0]!;
     const box = el("div", "setting");
@@ -60,7 +61,7 @@ function boxes(all: Setting[], rows: Map<string, Choices>, wish: (s: Setting, op
       const at = first.at_place;
       const one = new Choices(first, at ? `${first.name}: ${at.name}` : first.name, true, (o) => wish(first, o));
       rows.set(first.setting, one);
-      box.append(...(at ? [el("p", "setting-place", at.name)] : []), one.node);
+      box.append(...(at ? [placed("p", first)] : []), one.node);
     } else {
       const told = el("dl", "effects");
       for (const o of first.options) told.append(el("dt", "", o.name), el("dd", "", o.effect));
@@ -69,7 +70,7 @@ function boxes(all: Setting[], rows: Map<string, Choices>, wish: (s: Setting, op
         const row = el("li", "setting-row");
         const one = new Choices(s, `${s.name}: ${s.at_place!.name}`, false, (o) => wish(s, o));
         rows.set(s.setting, one);
-        row.append(el("span", "setting-place", s.at_place!.name), one.node);
+        row.append(placed("span", s), one.node);
         places.append(row);
       }
       box.append(told, places);
@@ -123,13 +124,17 @@ export function settingsPart(ctx: ScreenContext): Part {
 
   return {
     node,
-    draw: ({ card: now, view }) => {
+    draw: ({ card: now, view, here }) => {
       card = now.card;
       shown = now.settings;
       doing.draw(view);
       if (!doing.busy && !doing.unanswered) wishes.clear();
-      const shape = JSON.stringify(shown.map((s) => ({ ...s, option: "" })));
-      if (shape !== made) { made = shape; rows.clear(); list.replaceChildren(...boxes(shown, rows, wish)); }   // else the buttons stay, and focus with them
+      const shape = JSON.stringify([here, view.places.map((p) => p.place), shown.map((s) => ({ ...s, option: "" }))]);
+      if (shape !== made) { made = shape; rows.clear(); list.replaceChildren(...boxes(shown, rows, wish, (tag, s) => {
+        const node = el(tag, "setting-place");
+        node.append(named(ctx, view, "place", s.at_place!.id, s.at_place!.name, here));
+        return node;
+      })); }   // else the buttons stay, and focus with them
       node.hidden = shown.length === 0;
       show();
     },
