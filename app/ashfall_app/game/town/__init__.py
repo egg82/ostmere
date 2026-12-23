@@ -76,7 +76,7 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     size = _size(record, facts)
     if record is None or size is None:
         return None
-    side = "day" if light in (Light.MORNING, Light.DAY) else "night"
+    side = light.side.value
     spots = _of(catalogue, "spots")
     here = whereabouts(catalogue)
     spot_by = {person: work_spot(catalogue, facts, cards) for person, cards in now.running.items()}

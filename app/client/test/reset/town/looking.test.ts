@@ -20,7 +20,10 @@ assert.deepEqual(under(pair, 2, { x: figures[0]!.x * 2, y: figures[0]!.y * 2 - 2
 assert.deepEqual(under(pair, 1, { x: figures[0]!.x, y: figures[0]!.y + 5 }), []);
 
 const p = await page(["forty_people"]);
+const light = seen.light;
+assert.deepEqual(p.server.lights, [], "nobody is met by a picture that isn't on screen");
 all(p, ".tab").find((t) => t.dataset["tab"] === "town")!.click();
+assert.deepEqual(p.server.lights, [light]);
 
 // a button for each, named, in the order they are drawn
 const buttons = all(p, ".figure-tap");
@@ -40,6 +43,7 @@ const scale = 360 / 768;
 assert.equal(art.style["width"], `${seen.width * scale}px`);
 assert.equal(scrolled.scrollLeft, focus.x * scale - 180);
 assert.equal(scrolled.scrollTop, focus.y * scale - 111);
+assert.deepEqual(p.server.lights, [light], "a light is told once");
 // where the player dragged to is kept
 Object.assign(box, { scrollLeft: 400, scrollTop: 90 });
 box.dispatchEvent(new FakeEvent("scroll"));

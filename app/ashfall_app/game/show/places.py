@@ -1,7 +1,6 @@
 """Places with a page of their own, and what is new to the player (SC3, SC32)."""
-from dataclasses import replace
 
-from ...design.ids import PLAYER, PlaceId
+from ...design.ids import PlaceId
 from ..drawn import Picture, PlaceView
 from ...design.evaluate import first
 from ...design.sides import words
@@ -21,13 +20,9 @@ def places(d: Desk) -> tuple[PlaceView, ...]:
 
 
 def town_picture(d: Desk) -> Picture | None:
-    """The town as it was before any scene nobody has read, in the light of the story's clock, or the opening's first dark. Somebody whom the roster doesn't count in
-    town is left out, for the player may not have met them: that is also whoever works elsewhere by day and sleeps in town."""
-    got = picture(d.catalogue, d.facts, TOWN, town_light(d.catalogue, d.facts, d.save.calendar, d.save.economy.time), now_of(d.catalogue, d.save.story, d.at))
-    if got is None:
-        return None
-    here = {p for p, cases in d.catalogue.people.items() if p == PLAYER or first(cases, d.facts.holds)}
-    return replace(got, figures=tuple(f for f in got.figures if f.person in here))
+    """The town as it was before any scene nobody has read, in the light of the story's clock, or the opening's first dark. Whoever
+    it draws is met by that, and named: the roster isn't asked (ruling 521)."""
+    return picture(d.catalogue, d.facts, TOWN, town_light(d.catalogue, d.facts, d.save.calendar, d.save.economy.time), now_of(d.catalogue, d.save.story, d.at))
 
 
 def screens(d: Desk) -> tuple[ScreenView, ...]:

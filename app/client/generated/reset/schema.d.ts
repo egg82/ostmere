@@ -830,6 +830,12 @@ export interface components {
              */
             other_ids: components["schemas"]["Id"][];
             /**
+             * Town Lights
+             * @description What the town's picture has been on screen in. Whoever it draws on that light's side, day or night, has been met.
+             * @default []
+             */
+            town_lights: components["schemas"]["Light"][];
+            /**
              * Talk Ids
              * @description Lines of View.talk that have been on screen, and those of View.home once the player has gone on from them. Until then an
              *     answer's reply and the coming home come again with every view, a reload included.

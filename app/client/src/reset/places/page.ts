@@ -106,6 +106,7 @@ class PlacePage implements Screen {
     const drawn = id === TOWN ? view.picture : at?.picture ?? null;
     this.picture.node.hidden = drawn === null;
     if (drawn) this.picture.draw(view, drawn);
+    if (drawn && id === TOWN) ctx.fresh.town(drawn.light);
     way.body.replaceChildren(el("p", "", at?.reached ?? ""));
     this.part(way, !!at?.reached);
     past.body.replaceChildren(...(at?.past ?? []).map((t) => el("p", "", t)));

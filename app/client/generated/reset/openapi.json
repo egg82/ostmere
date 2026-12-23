@@ -2430,6 +2430,16 @@
             "title": "Other Ids",
             "type": "array"
           },
+          "town_lights": {
+            "default": [],
+            "description": "What the town's picture has been on screen in. Whoever it draws on that light's side, day or night, has been met.",
+            "items": {
+              "$ref": "#/components/schemas/Light"
+            },
+            "maxItems": 5,
+            "title": "Town Lights",
+            "type": "array"
+          },
           "talk_ids": {
             "default": [],
             "description": "Lines of View.talk that have been on screen, and those of View.home once the player has gone on from them. Until then an\nanswer's reply and the coming home come again with every view, a reload included.",

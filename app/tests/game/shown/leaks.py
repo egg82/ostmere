@@ -13,13 +13,17 @@ from ashfall_app.design.cards import Sets, SetTo
 from ashfall_app.design.conditions import Condition, Fact, Facts
 from ashfall_app.design.effects import On, StoreTarget
 from ashfall_app.design.evaluate import reads
-from ashfall_app.design.ids import EffectId, StateId
+from ashfall_app.design.ids import EffectId, PlaceId, StateId
 from ashfall_app.design.records import Line, Slot
 from ashfall_app.economy.state import CardShare
+from ashfall_app.economy.loop import Loop
 from ashfall_app.engine.core.ids import CardId, LineKey, OfferId, StoreId
+from ashfall_app.game.drawn import Light
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import View
+from ashfall_app.game.town import picture, town_light
+from ashfall_app.game.town.now import now_of
 from ashfall_app.game.visits import facts_of
 from ashfall_app.game.work import Named
 from ashfall_app.story.state import Said
@@ -72,8 +76,18 @@ def may(save: Save, catalogue: Catalogue) -> May:
     out = {p for s in save.economy.cards.values() for t in (s.trip, s.last_trip) if t for p in t.people}
     hurt = {h.person for e in save.page.last.ended for h in e.hurts}
     town = {str(p) for p, cases in catalogue.people.items() if next((c.value for c in cases if facts.holds(c.when)), False)}
-    return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | asks | speakers | out | hurt | town),
+    met = _met(save, catalogue, facts)
+    return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | asks | speakers | out | hurt | town | met),
                frozenset(_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held)), frozenset(s.line for s in told), frozenset(b.id for b in bill))
+
+
+def _met(save: Save, catalogue: Catalogue, facts: Facts) -> set[str]:
+    """Whoever the town's picture draws now, or draws on a side that has been on screen (ruling 521)."""
+    now = town_light(catalogue, facts, save.calendar, save.economy.time)
+    lights = [now, *(light for light in (Light.DAY, Light.NIGHT) if light.side.value in save.page.looked.town)]
+    at = now_of(catalogue, save.story, Loop(save.economy, catalogue, facts).now())
+    drawn = [picture(catalogue, facts, PlaceId("town"), light, at) for light in lights]
+    return {str(f.person) for p in drawn if p for f in p.figures}
 
 
 def _told(save: Save, held: bool) -> list[Said]:
