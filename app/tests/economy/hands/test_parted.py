@@ -87,12 +87,13 @@ def test_a_store_smaller_than_an_hours_draw_starts_its_cards_again_when_it_is_fu
 
 
 def test_a_full_store_smaller_than_an_hours_use_lets_its_maker_go_too() -> None:
-    """Answer 367a. The eating and the feast ask three an hour and the store holds one, so there is never an hour's use gone from it."""
+    """Answer 367a. The hands that the pot can't use go to a feast that eats more than the store holds in an hour."""
     made = small(rate("fits", On.CAP, "meals", 1, Per.STANDING, Do.SET), *POTS.effects.values(), cards=tuple(POTS.cards.values()))
-    loop = play(made, holding(meals=1, roots=30), "pot", "feast")
-    slow = loop.now().table.hands[CardId("pot")]
-    assert slow < Fraction(1, 2)
-    assert went(loop, 2).now().table.hands[CardId("pot")] == Fraction(1, 2)
+    ann = Worker(((PersonId("ann"), Fraction(1)),), ({CardId("pot"): Fraction(1)}, {CardId("feast"): Fraction(1)}))
+    loop = Played(holding(meals=1, roots=30), made, OPEN, Asks(lambda _: (ann,)))
+    assert loop.now().table.hands[CardId("pot")] == Fraction(1, 5)
+    assert went(loop, Fraction(1, 2)).economy.parted == {"meals"}
+    assert went(loop, Fraction(1, 4)).now().table.hands == {"pot": 1}
 
 
 def left_over(rest: int) -> Played:
