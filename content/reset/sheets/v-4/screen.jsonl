@@ -2,4 +2,4 @@
 {"id": "scr_drift_card", "when": "seen:drift_down", "lines": ["screen.v4.drift"], "why": "the season card: strays on the road, two on every guard, half yields at home"}
 {"id": "snd_wax", "when": "wax_way=read", "sound": "a wax seal cracking", "piece": "snap", "asset": "snap", "why": "o_pages", "plays": "once"}
 {"id": "snd_tub", "when": "waits:tub_full", "sound": "water running out of a wooden tub", "piece": "drain", "asset": "drain", "why": "the tub", "plays": "once"}
-{"id": "snd_cairn", "when": "cairn_is=broken", "sound": "a hammer on stone, once, a long way off", "piece": "picks_far", "why": "cairn_words", "plays": "once"}
+{"id": "snd_cairn", "when": "cairn_is=broken", "sound": "a hammer on stone, once, a long way off", "piece": "pick_once", "asset": "pick_once", "why": "cairn_words", "plays": "once"}

@@ -3,13 +3,13 @@
 {"id": "store_ore", "when": "done:first_face", "why": "A new store: ore, with the forge's plan counting it"}
 {"id": "store_chitin", "when": "done:bait_first", "lines": ["screen.1903"], "why": "A new store"}
 {"id": "store_peat", "when": "done:peat_cut", "lines": ["screen.1904"], "why": "A new store, beside the charcoal"}
-{"id": "snd_cage_slow", "when": "seen:first_shift & !days:first_shift>=1", "sound": "a drum turning slowly and a rope creaking", "piece": ["rope_creak", "drum_turning"], "asset": "rope_creak", "why": "first_shift", "plays": "once"}
+{"id": "snd_cage_slow", "when": "seen:first_shift & !days:first_shift>=1", "sound": "a drum turning slowly and a rope creaking", "piece": ["rope_creak", "drum_turning"], "asset": ["rope_creak", "drum_turning"], "why": "first_shift", "plays": "once"}
 {"id": "snd_rope_run", "when": "done:splice & !days:splice>=1", "sound": "a drum turning slowly and a rope creaking, as snd_cage_slow", "why": "The whole rope", "plays": "once", "same_as": "iii-1/snd_cage_slow"}
 {"id": "snd_woodlice", "when": "seen:crawlers & (open:o_colony | colony_way=lit)", "sound": "missing: a great many small hard feet on stone", "why": "The yard at night while it's lit", "plays": "bed", "at": "lift"}
 {"id": "snd_shells", "when": "seen:first_bait & !days:first_bait>=1", "sound": "missing: the feet stopping, and then a shell pulled loose", "why": "first_bait, after the heat has gone through", "plays": "once"}
-{"id": "snd_names", "when": "seen:B27", "sound": "one quiet voice that doesn't stop, too low to make out words, and water", "piece": ["water_channel", "quiet_voice"], "why": "At the spring, all the while anybody is there", "plays": "bed", "at": "lift"}
-{"id": "snd_picks", "when": "done:first_face", "sound": "two picks on rock, a long way down", "piece": "picks_far", "why": "The mine, by day; by night as well if colony_way=lit", "plays": "bed", "at": "lift"}
-{"id": "snd_drain", "when": "done:sump", "sound": "water running away in a channel", "piece": "channel_water", "why": "The bottom of the gallery", "plays": "bed", "at": "lift"}
+{"id": "snd_names", "when": "seen:B27", "sound": "one quiet voice that doesn't stop, too low to make out words, and water", "piece": ["water_channel", "quiet_voice"], "asset": "water_channel", "why": "At the spring, all the while anybody is there", "plays": "bed", "at": "lift"}
+{"id": "snd_picks", "when": "done:first_face", "sound": "two picks on rock, a long way down", "piece": "picks_far", "asset": "picks_far", "why": "The mine, by day; by night as well if colony_way=lit", "plays": "bed", "at": "lift"}
+{"id": "snd_drain", "when": "done:sump", "sound": "water running away in a channel", "piece": "channel_water", "asset": "channel_water", "why": "The bottom of the gallery", "plays": "bed", "at": "lift"}
 {"id": "snd_keeper", "when": "seen:first_keeper & !days:first_keeper>=1", "sound": "stone turning on stone, slowly", "piece": "stone_grind", "asset": "stone_grind", "why": "first_keeper", "plays": "once"}
 {"id": "snd_slate", "when": "seen:B28 & !days:B28>=1", "sound": "one scratch on slate", "piece": "chalk_b", "asset": "chalk_b", "why": "B28: each time it makes a mark", "plays": "once"}
 {"id": "snd_cage_up", "when": "seen:carried_up & !days:carried_up>=1", "sound": "a drum turning slowly and a rope creaking, as snd_cage_slow", "why": "carried_up", "plays": "once", "same_as": "iii-1/snd_cage_slow"}

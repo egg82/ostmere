@@ -4,11 +4,11 @@
 {"id": "count_row", "when": "count_way=wall", "lines": ["screen.2451"], "why": "The stores' page shows how many days each store will last"}
 {"id": "page_blank", "when": "seen:door_shut", "lines": ["screen.2304"], "why": "The journal leaves a blank under this page for whoever wants to write one. Nothing reads it (gap 24)"}
 {"id": "map_stair", "when": "stage:lampway>=1", "why": "The mine's page shows the deep stair, with one light for each lamp hung"}
-{"id": "snd_drum_hall", "when": "seen:bad_air & !seen:drift_turn", "sound": "a wooden drum turning, a long way off", "piece": "drum_turning", "why": "The lift's drum can be heard from the hall", "plays": "bed", "at": "town"}
-{"id": "snd_lamp_out", "when": "seen:bad_air & !days:bad_air>=1", "sound": "the cage bumping at the top of the shaft", "piece": "cage_bump", "why": "bad_air", "plays": "once"}
+{"id": "snd_drum_hall", "when": "seen:bad_air & !seen:drift_turn", "sound": "a wooden drum turning, a long way off", "piece": "drum_far", "asset": "drum_far", "why": "The lift's drum can be heard from the hall", "plays": "bed", "at": "town"}
+{"id": "snd_lamp_out", "when": "seen:bad_air & !days:bad_air>=1", "sound": "the cage bumping at the top of the shaft", "piece": "cage_bump", "asset": "cage_bump", "why": "bad_air", "plays": "once"}
 {"id": "snd_bowls_quiet", "when": "seen:valley_night & !days:valley_night>=1", "sound": "missing: the hall's supper sounds, stopping", "why": "valley_night, its last line: everybody stops eating", "plays": "once"}
 {"id": "snd_two_hammers", "when": "done:second_anvil & lewis_at=anvil", "sound": "two hammers on iron, never quite together", "piece": ["anvil_a", "anvil_b"], "asset": ["anvil_a", "anvil_b"], "why": "The forge by day", "plays": "bed", "at": "town"}
 {"id": "snd_game_again", "when": "seen:game_again & !days:game_again>=1", "sound": "people laughing in a small room, as ii-1's snd_laugh", "why": "game_again", "plays": "once", "same_as": "ii-1/snd_laugh"}
 {"id": "snd_draught", "when": "done:draught & air_way=furnace & !seen:drift_turn", "sound": "a low steady roar from a chimney", "piece": "chimney_roar", "asset": "chimney_roar", "why": "The lift head", "plays": "bed", "at": "lift"}
 {"id": "snd_rope", "when": "stage:lampway>=3 & !days:lampway>=3", "sound": "a rope pulled tight", "piece": "rope_creak", "asset": "rope_creak", "why": "The third lamp", "plays": "once"}
-{"id": "snd_files", "when": "done:low_door & seen:B30 & !days:door_shut>=1", "sound": "two files on stone, in time with each other", "piece": "two_files", "why": "door_shut: two keepers filing the edge of the door", "plays": "once"}
+{"id": "snd_files", "when": "done:low_door & seen:B30 & !days:door_shut>=1", "sound": "two files on stone, in time with each other", "piece": "two_files", "asset": "two_files", "why": "door_shut: two keepers filing the edge of the door", "plays": "once"}
