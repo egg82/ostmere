@@ -9,6 +9,7 @@ from test_compile_sheets import files
 from ashfall_app.design.cards import Card, Standing
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile import owed
+from ashfall_app.design.compile.census import census
 from ashfall_app.design.effect_sheets import compile_effects
 from ashfall_app.design.effects import After, Effect, Holder, Measured, On, PersonTarget, StateTarget, StoreTarget
 from ashfall_app.design.ids import PLAYER, EffectId, StateId
@@ -100,6 +101,7 @@ SHEET = "iii-9/rates.jsonl"
 def compiled_with(**fields: bool) -> Effect:
     rows = [json.loads(line) for line in files()[SHEET].splitlines()]
     planted = "\n".join(json.dumps(r | fields if r["id"] == "r_reserve_kept" else r) for r in rows)
+    assert not list(census({"rates": [(SHEET, r | fields) for r in rows]}))
     made = compile_effects(files() | {SHEET: planted}, parse)
     assert not made.problems, made.problems
     return made.effects[EffectId("iii-9/r_reserve_kept")]

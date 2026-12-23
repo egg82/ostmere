@@ -42,14 +42,21 @@ def test_the_real_hoard_goes_into_the_pot_and_stops_at_its_most(made: Catalogue)
 
 
 def test_what_finds_no_room_is_not_counted_as_moved(made: Catalogue) -> None:
-    economy = cut_at(hoard(made, 0), HOARD, (9 * DAY,))
-    kept = economy.stores[StoreId("meals")].start_value
-    assert 0 < kept < units(288) and 0 <= economy.tallies[POOLED + DRAW] - kept < units(1) // 1000, "within a second of it"
+    """One mouth eats less than it brings, so the store fills, and only what is eaten goes on being moved."""
+    economy = cut_at(hoard(made, 1), HOARD, (9 * DAY,))
+    kept, eaten = economy.stores[StoreId("meals")].start_value, units(9 * 24) // 4
+    assert 0 < kept < units(288) - eaten and abs(economy.tallies[POOLED + DRAW] - kept - eaten) < units(1) // 1000, "within a second of it"
 
 
 def pooled(name: str, amount: int, most: int) -> tuple[Effect, Effect]:
     held = rate(f"{name}_most", On.SHOWN, "meals", most, Per.ONCE)
     return replace(rate(name, On.STORE, "meals", amount), pool=held.id), held
+
+
+def test_a_pooled_rate_stops_the_moment_its_pool_is_spent() -> None:
+    made = small(*pooled("one", 3, 10))
+    whole = cut_at(made, OPEN, (10 * HOUR,))
+    assert there(whole, "meals") == 10 and whole.tallies[POOLED + "one"] == units(10)
 
 
 def test_two_pooled_rates_and_two_takers_on_one_store() -> None:
