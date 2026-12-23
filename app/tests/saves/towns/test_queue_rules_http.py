@@ -1,7 +1,7 @@
 """The rules that tap and the queue, sent and shown over the real endpoint (rulings 462 and 463)."""
 from dataclasses import replace
 from fractions import Fraction
-from typing import Any, cast
+from typing import Any
 
 import pytest
 from sqlalchemy import update
@@ -126,8 +126,8 @@ def test_a_rule_takes_no_name_of_a_card_or_a_store_and_one_that_taps_a_stores_le
 def _as_sent(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """What the page sends back of what it was shown: no names, and no count of work."""
     def bare(part: dict[str, Any]) -> dict[str, Any]:
-        return {k: bare(cast("dict[str, Any]", v)) if isinstance(v, dict) else v for k, v in part.items() if k not in ("name", "done_work", "work")}
-    return [bare(row) for row in rows]
+        return {k: v for k, v in part.items() if k not in ("name", "done_work", "work")}
+    return [{k: bare(v) if k in ("when", "until") else v for k, v in bare(row).items()} for row in rows]
 
 
 def test_every_row_the_player_made_is_shown_and_sending_back_what_is_shown_changes_nothing(town: Town) -> None:
