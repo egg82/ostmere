@@ -4,10 +4,11 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
+from ...design.effects import On
 from ...engine.core.ids import CardId, StoreId
 from ..plan import NIGHTFALL
 from ..shares import NONE, Held, Table, Use, Worker
-from ..stores import Town, brought, uses
+from ..stores import Town, acts, amounts, uses
 
 type Asked = tuple[tuple[Use, ...], tuple[Worker, ...], Mapping[StoreId, Held], Mapping[CardId, Fraction]]
 """What a table is settled from."""
@@ -21,6 +22,16 @@ class Day:
 
     draws: Fraction
     comes: Fraction
+
+
+def brought(town: Town) -> Mapping[StoreId, Fraction]:
+    """What a night brings in at the dawn that ends it."""
+    out: dict[StoreId, Fraction] = {}
+    for effect in town.plan.nightly:
+        for store, n in amounts(town, effect) if effect.on is not On.NEED and acts(town, effect) else ():
+            if n > 0:
+                out[store] = out.get(store, NONE) + n
+    return out
 
 
 def a_day(town: Town, asked: Asked, settle: Callable[[Asked], Table], store: StoreId) -> Day:

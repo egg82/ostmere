@@ -104,10 +104,16 @@
 {"id": "t_n1_cuts", "when": "done:take_stock", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_n1_cuts"}
 {"id": "t_her_first", "when": "n1_worked_1", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_her_first"}
 {"id": "t_n1_weaves", "when": "done:take_stock & done:evening", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_n1_weaves"}
-{"id": "t_dusk_2", "when": "stage:evening_2>=5", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_dusk_2"}
+{"id": "t_dusk_2", "when": "stage:evening_2>=5", "lands": "now", "light": "dusk", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_dusk_2"}
 {"id": "t_night_2", "when": "stage:night_2>=1", "lands": "now", "light": "night", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_night_2"}
 {"id": "t_morning_3", "when": "stage:night_2>=20", "lands": "now", "light": "morning", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_morning_3"}
 {"id": "t_bed_open", "when": "done:give_stool", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_bed_open"}
+{"id": "t_walk_out", "when": "stage:walk_out>=15", "lands": "now", "light": "day", "who": [], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_walk_out"}
+{"id": "t_walk_out_2", "when": "stage:walk_out>=35", "lands": "now", "light": "day", "who": [], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_walk_out_2"}
+{"id": "t_walk_out_3", "when": "stage:walk_out>=55", "lands": "now", "light": "day", "who": [], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_walk_out_3"}
+{"id": "t_walk_out_4", "when": "stage:walk_out>=75", "lands": "now", "light": "day", "who": [], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_walk_out_4"}
+{"id": "t_b4_went", "when": "(done:n1_walk_ridge | done:walk_ridge) & o_cart_opening=go", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {"cart_news": true}, "serves": "days/week_one/day_two.toml triggers t_b4_went"}
+{"id": "t_b4_she_went", "when": "(done:n1_walk_ridge | done:walk_ridge) & o_cart_opening=she_goes", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {"cart_news": true}, "serves": "days/week_one/day_two.toml triggers t_b4_she_went"}
 {"id": "t_seed_stand", "when": "foraging_level_9", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_seed_stand", "gives": [{"when": "always", "what": "roots", "amount": 5}]}
 {"id": "t_lichen", "when": "foraging_level_12", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_lichen", "gives": [{"when": "always", "what": "roots", "amount": 4}]}
 {"id": "t_clay_bank", "when": "foraging_level_15", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml triggers t_clay_bank", "gives": [{"when": "always", "what": "roots", "amount": 4}]}
@@ -147,4 +153,6 @@
 {"id": "camp_5", "when": "camp_level_5", "lands": "now", "light": "day", "who": [], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_one.toml camp_levels"}
 {"id": "camp_6", "when": "camp_level_6", "lands": "now", "light": "day", "who": [], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_one.toml camp_levels"}
 {"id": "camp_7", "when": "camp_level_7", "lands": "now", "light": "day", "who": [], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml camp_levels"}
-{"id": "H1", "when": "stage:evening>=1", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "H1"}
+{"id": "camp_8", "when": "camp_level_8", "lands": "now", "light": "day", "who": [], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml camp_levels"}
+{"id": "H1", "when": "stage:evening>=1", "lands": "now", "light": "dusk", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "H1"}
+{"id": "offer_o_cart", "when": "done:build_shelter", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml offers o_cart"}
