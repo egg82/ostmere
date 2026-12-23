@@ -42,8 +42,14 @@ def runs(town: Town, who: PersonId | CrewId) -> Runs:
             if not retired_in(town, rule.mix):
                 return Runs(rule.mix, tuple(passed))
             passed.append(n)
-    head = town.economy.orders.queue[0] if who == PLAYER and town.economy.orders.queue else None
-    return Runs(head.mix if isinstance(head, QueuedMix) else day.active, tuple(passed))
+    head = queued_mix(town.economy) if who == PLAYER else None
+    return Runs(head.mix if head else day.active, tuple(passed))
+
+
+def queued_mix(economy: Economy) -> QueuedMix | None:
+    """The queue's own mix, which controls from the front alone. No rate is asked (heads.controlling), since the rates come of it."""
+    head = next(iter(economy.orders.queue), None)
+    return head if isinstance(head, QueuedMix) else None
 
 
 def _holds(when: RuleKind, on: bool, facts: Facts) -> bool:

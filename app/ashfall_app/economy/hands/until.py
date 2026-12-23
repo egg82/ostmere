@@ -2,8 +2,9 @@
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..skills.tops import NEW, reach
-from ..state import QueuedMix, SkillAt, StoreAt, StoreShare
+from ..state import SkillAt, StoreAt, StoreShare
 from ..stores import Town, amount_in, cap
+from .mixes import queued_mix
 
 
 def is_there(town: Town, until: StoreAt | StoreShare | SkillAt) -> bool:
@@ -21,5 +22,5 @@ def _units(town: Town, until: StoreAt | StoreShare) -> int:
 
 def done_turns(town: Town) -> list[tuple[StoreId, int]]:
     """What a store crosses as the head of the queue is done, as measures.Turn. A skill's level is an event already (learning.turns_at)."""
-    return [(entry.until.store, _units(town, entry.until)) for entry in town.economy.orders.queue[:1]
-            if isinstance(entry, QueuedMix) and not isinstance(entry.until, SkillAt)]
+    return [(entry.until.store, _units(town, entry.until)) for entry in [queued_mix(town.economy)]
+            if entry and not isinstance(entry.until, SkillAt)]
