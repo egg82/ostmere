@@ -76,7 +76,8 @@ class Person(Wire):
     in_crew: Thing | None
     at_place: Thing | None
     """Null: away from every place with a page."""
-    doing: Words
+    doing: Words | None
+    """The whole sentence, shown in place of the name. Null: the name alone."""
     kept: Words | None
     """Why they can't be sent. Null: they can."""
 

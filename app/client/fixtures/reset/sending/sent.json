@@ -589,7 +589,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    },
    {
@@ -601,7 +601,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Bertrand Attercliffe: mixing red paint by the back shed",
     "kept": "In bed until Thursday, with a paint tin's dent in one foot."
    },
    {
@@ -613,7 +613,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Sunniva Attercliffe: mixing red paint by the back shed",
     "kept": null
    },
    {
@@ -625,7 +625,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    },
    {
@@ -637,7 +637,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Ghislaine Attercliffe: mixing red paint by the back shed",
     "kept": "Out at the quay until tomorrow."
    },
    {
@@ -649,7 +649,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Tobiah Attercliffe: mixing red paint by the back shed",
     "kept": null
    },
    {
@@ -661,7 +661,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    },
    {
@@ -673,7 +673,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Maximilienne Attercliffe: mixing red paint by the back shed",
     "kept": "Holding the ladder for somebody else."
    },
    {
@@ -685,7 +685,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Rufus Attercliffe: mixing red paint by the back shed",
     "kept": null
    },
    {
@@ -697,7 +697,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    },
    {
@@ -709,7 +709,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Orla Featherstonehaugh: mixing red paint by the back shed",
     "kept": "Won't go near the mill again."
    },
    {
@@ -721,7 +721,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Bertrand Featherstonehaugh: mixing red paint by the back shed",
     "kept": null
    },
    {
@@ -733,7 +733,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    },
    {
@@ -745,7 +745,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Pim Featherstonehaugh: mixing red paint by the back shed",
     "kept": "Standing at the paint shed's door."
    },
    {
@@ -757,7 +757,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Ghislaine Featherstonehaugh: mixing red paint by the back shed",
     "kept": null
    },
    {
@@ -769,7 +769,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    },
    {
@@ -781,7 +781,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Wen Featherstonehaugh: mixing red paint by the back shed",
     "kept": "In bed until Thursday, with a paint tin's dent in one foot."
    },
    {
@@ -793,7 +793,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Maximilienne Featherstonehaugh: mixing red paint by the back shed",
     "kept": null
    },
    {
@@ -805,7 +805,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    },
    {
@@ -817,7 +817,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Ilse Featherstonehaugh: mixing red paint by the back shed",
     "kept": "Out at the quay until tomorrow."
    },
    {
@@ -829,7 +829,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Orla Moss: mixing red paint by the back shed",
     "kept": null
    },
    {
@@ -841,7 +841,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    },
    {
@@ -853,7 +853,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Sunniva Moss: mixing red paint by the back shed",
     "kept": "Holding the ladder for somebody else."
    },
    {
@@ -865,7 +865,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Pim Moss: mixing red paint by the back shed",
     "kept": null
    },
    {
@@ -877,7 +877,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    },
    {
@@ -889,7 +889,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Tobiah Moss: mixing red paint by the back shed",
     "kept": "Won't go near the mill again."
    },
    {
@@ -901,7 +901,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Wen Moss: mixing red paint by the back shed",
     "kept": null
    },
    {
@@ -913,7 +913,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    },
    {
@@ -925,7 +925,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Rufus Moss: mixing red paint by the back shed",
     "kept": "Standing at the paint shed's door."
    },
    {
@@ -937,7 +937,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Ilse Moss: mixing red paint by the back shed",
     "kept": null
    },
    {
@@ -949,7 +949,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    },
    {
@@ -961,7 +961,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Bertrand Vandersteen: mixing red paint by the back shed",
     "kept": "In bed until Thursday, with a paint tin's dent in one foot."
    },
    {
@@ -973,7 +973,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Sunniva Vandersteen: mixing red paint by the back shed",
     "kept": null
    },
    {
@@ -985,7 +985,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    },
    {
@@ -997,7 +997,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Ghislaine Vandersteen: mixing red paint by the back shed",
     "kept": "Out at the quay until tomorrow."
    },
    {
@@ -1009,7 +1009,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Tobiah Vandersteen: mixing red paint by the back shed",
     "kept": null
    },
    {
@@ -1021,7 +1021,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    },
    {
@@ -1033,7 +1033,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Maximilienne Vandersteen: mixing red paint by the back shed",
     "kept": "Holding the ladder for somebody else."
    },
    {
@@ -1045,7 +1045,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Rufus Vandersteen: mixing red paint by the back shed",
     "kept": null
    },
    {
@@ -1057,7 +1057,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    }
   ],

@@ -57,7 +57,7 @@ def mix(parts: int, retired: Thing | None = None) -> d.Mix:
 def people(count: int) -> list[p.Person]:
     kept = {1: "In bed until Thursday, with a paint tin's dent in one foot.", 2: "Out at the quay until tomorrow."}
     return [p.Person(person=t.id, name=t.name, face=f"face_{t.id}", in_crew=Thing(id=f"g{i % 4}", name=f"Painters, table {i % 4 + 1}"),
-                     at_place=QUAY if i == 2 else TOWN, doing="Mixing red paint by the back shed", kept=kept.get(i))
+                     at_place=QUAY if i == 2 else TOWN, doing=None if i % 3 == 0 else f"{t.name}: mixing red paint by the back shed", kept=kept.get(i))
             for i, t in enumerate(PEOPLE[:count])]
 
 

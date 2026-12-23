@@ -7,7 +7,7 @@ import type { ScreenContext, View } from "../shell/screen";
 export function personRow(ctx: ScreenContext, view: View, p: View["people"][number]): HTMLElement {
   const row = el("li", "place-person");
   const said = el("div", "person-said");
-  said.append(el("span", "person-name", p.name), " ", el("span", "person-doing", p.doing));
+  said.append(el("span", "person-name", p.doing ?? p.name));
   if (p.kept !== null) said.append(el("span", "person-kept", p.kept));
   row.append(face(ctx.art, p.person, p.face, p.name), said, ...changeableOn(view, { person: p.person }).map((c) => changeableCard(ctx, c)));
   return row;

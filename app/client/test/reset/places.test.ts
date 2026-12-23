@@ -10,7 +10,7 @@ const tab = (p: Page, id: string): FakeEl => all(p, ".tab").find((t) => t.datase
 const row = (p: Page, id: string): FakeEl => all(p, ".place-row").find((r) => r.dataset["place"] === id)!;
 const part = (p: Page, name: string): FakeEl => p.root.querySelector(`.place-part.${name}`)!;
 const hard = payload<Wire["Shown"]>("place/hard").view;
-const here = (id: string): string[] => hard.people.filter((x) => x.at_place?.id === id).map((x) => x.name);
+const here = (id: string): string[] => hard.people.filter((x) => x.at_place?.id === id).map((x) => x.doing ?? x.name);
 
 // one tab to begin with: nothing that isn't opened is offered, and a bar of one isn't drawn
 let p = await page(["place/early"]);
