@@ -33,11 +33,13 @@ export interface components {
             /** Cost */
             cost: components["schemas"]["Price"][];
             cost_work: components["schemas"]["HandSeconds"];
+            /** @description What to call those hours, after their number. Null: it costs none. */
+            work_name: components["schemas"]["Words"] | null;
             /** @description Null: it can be picked. */
             blocked: components["schemas"]["Block"] | null;
             /**
              * Stands
-             * @description How things stand now, for a question that can be changed.
+             * @description How things stand now, for a question that can be changed or is asked again.
              */
             stands: boolean;
         };
@@ -263,8 +265,6 @@ export interface components {
             /** Answers */
             answers: components["schemas"]["Answer"][];
             told: components["schemas"]["Words"];
-            /** @description What ends the chance. */
-            until: components["schemas"]["Words"];
         };
         /**
          * Chapter
@@ -317,7 +317,10 @@ export interface components {
             /** @description Null until the game shows it. */
             hands: components["schemas"]["Hands"] | null;
         };
-        /** DeleteMix */
+        /**
+         * DeleteMix
+         * @description Every rule that runs the mix is removed by the server in the same action.
+         */
         DeleteMix: {
             /**
              * @description discriminator enum property added by openapi-typescript
@@ -785,6 +788,11 @@ export interface components {
             /** Landings */
             landings: components["schemas"]["Landing"][];
             bar: components["schemas"]["DayBar"];
+            /**
+             * Rows Full
+             * @description What would be wasted, for every row that wastes anything. A row that isn't here wastes nothing.
+             */
+            rows_full: components["schemas"]["RowFull"][];
         };
         PreviewReply: components["schemas"]["Preview"] | components["schemas"]["Refused"] | components["schemas"]["CatchingUp"];
         /**
@@ -834,6 +842,11 @@ export interface components {
             again: boolean;
             /** @description What waits on it. Null: it can be left, and the page says in its own words that going past it settles it. */
             holds: components["schemas"]["Words"] | null;
+            /**
+             * Soon
+             * @description Going past it settles it at once, not a day later. False where `holds` or `again` is given: those are never settled so.
+             */
+            soon: boolean;
             /** Links */
             links: components["schemas"]["Link"][];
         };
@@ -876,6 +889,15 @@ export interface components {
             guards: components["schemas"]["Guard"][];
         };
         /**
+         * RowFull
+         * @description The cards of one row whose store would be full.
+         */
+        RowFull: {
+            owner: components["schemas"]["Id"];
+            /** Full */
+            full: components["schemas"]["Waste"][];
+        };
+        /**
          * Rule
          * @description While `when` holds and no `unless` does, `mix` runs. The first rule that is on wins.
          */
@@ -906,6 +928,8 @@ export interface components {
              */
             kind: "save_mix";
             mix: components["schemas"]["Id"];
+            /** @description What the player called it. Null: it keeps the name it has. */
+            name: components["schemas"]["Words"] | null;
             /** Parts */
             parts: components["schemas"]["Part"][];
         };

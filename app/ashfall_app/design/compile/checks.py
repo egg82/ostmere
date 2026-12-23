@@ -1,0 +1,102 @@
+"""The static checks of the requirements, each a pass over the catalogue that names what is wrong. The compile runs them all."""
+import json
+from collections.abc import Iterator, Mapping
+from fractions import Fraction
+from itertools import product
+
+from ...engine.core.ids import StoreId
+from ..cards import Card
+from ..catalogue import Catalogue
+from ..conditions import Atom, Condition, Fact, Name, Not, Value
+from ..evaluate import first, holds
+from ..ids import StateId
+from . import checks_names
+
+RULED = {"iv-1 gap 49": "game:mark", "iii-6 gap 24": "game:furthest_paces", "ii-5 gap 25": "game:sorrel_answer"}
+"""EN14: what each gap ruled the game's to keep, and the state that keeps it."""
+
+
+def problems(made: Catalogue, released: Mapping[str, bool]) -> tuple[str, ...]:
+    return (*checks_names.names(made), *checks_names.given(made), *checks_names.reached(made), *ruled(made), *whole(made),
+            *kept(made, released), *worded(made))
+
+
+def ruled(made: Catalogue) -> Iterator[str]:
+    """EN14."""
+    for gap, name in RULED.items():
+        state = made.states.get(StateId(name))
+        if state is None or not state.measured:
+            yield f"{gap}: the game keeps {name}, and no state is there for it"
+
+
+def whole(made: Catalogue) -> Iterator[str]:
+    """EN36: what a card's stages take of a store comes to a whole amount, stage by stage, whatever else holds. Hours, places
+    and carts (`comes_by: claim`) are no store, and a part of one is a part of a day."""
+    claims = {s.id.removeprefix("item:") for s in made.screens if s.kind == "ui-words" and s.fields.get("comes_by") == "claim"}
+    for card in made.cards.values():
+        for item in sorted({i for c in card.inputs for i, n in c.value.items() if n.denominator != 1 and i not in claims}):
+            totals = {sum(stage.get(item, 0) for stage in run) for run in _runs(card)}
+            yield from (f"{card.stretch}/{card.id}: its stages take {t} {item} in all" for t in sorted(totals) if t % 1)
+
+
+def _runs(card: Card) -> Iterator[list[Mapping[StoreId, Fraction]]]:
+    """Each stage's inputs, for every way the other things they read can stand."""
+    mine: Name = (Fact.STAGE, card.id)
+    leaves = {a for c in card.inputs for a in checks_names.atoms(c.when) if (a.fact, a.name) != mine}
+    listed = sorted(leaves, key=repr)
+    for ways in product((True, False), repeat=len(listed)):
+        held = dict(zip(listed, ways, strict=True))
+        yield [_stage(card, n, held) for n in range(card.stages or 1)]
+
+
+def _stage(card: Card, done: int, held: Mapping[Atom, bool]) -> Mapping[StoreId, Fraction]:
+    def true(when: Condition) -> bool:
+        if isinstance(when, Atom):
+            return held[when] if when in held else holds(when, lambda _: done)
+        if isinstance(when, Not):
+            return not true(when.part)
+        return (all if when.every else any)(true(p) for p in when.parts)
+
+    return first(card.inputs, true) or {}
+
+
+def ids(made: Catalogue) -> frozenset[str]:
+    """Everything a save may hold by its id, as `<kind>/<id>`."""
+    kinds = {"state": made.states, "beat": made.beats, "question": made.questions, "card": made.cards, "line": made.line_ids,
+             "effect": made.effects, "store": made.stores, "person": made.people, "crew": {c.crew for c in made.crews},
+             "bill": {b.id for b in made.bill}, "answer": {f"{q.id}/{a.id}" for q in made.questions.values() for a in q.answers}}
+    return frozenset(f"{kind}/{i}" for kind, found in kinds.items() for i in found)
+
+
+def read_released(text: str) -> dict[str, bool]:
+    """content/reset/released.jsonl: `{"id": "<kind>/<id>"}` for each id a release had, with `"gone": true` once it is taken
+    out, which reserves it. The value is whether it should still be there."""
+    rows = [json.loads(line) for line in text.splitlines() if line.strip()]
+    return {r["id"]: not r.get("gone", False) for r in rows}
+
+
+def kept(made: Catalogue, released: Mapping[str, bool]) -> Iterator[str]:
+    """EN77."""
+    there = ids(made)
+    for name, stays in released.items():
+        if stays and name not in there:
+            yield f"{name}: a release had it, and it is neither here nor reserved"
+        elif not stays and name in there:
+            yield f"{name}: reserved, and used again"
+
+
+def worded(made: Catalogue) -> Iterator[str]:
+    """EN154."""
+    words = {s.id for s in made.screens if s.kind == "ui-words"}
+    for card in made.cards.values():
+        for setting in card.settings:
+            for value in dict.fromkeys(v for c in setting.values for v in c.value):
+                if not _words(setting.state, value, words, made):
+                    yield f"{card.stretch}/{card.id}: no words for {setting.state}={value}"
+
+
+def _words(state: str, value: Value, words: set[str], made: Catalogue) -> bool:
+    said = str(value).lower() if isinstance(value, bool) else str(value)
+    rows = (f"value:{state}={said}", f"value:{state.rpartition('_')[0]}={said}", f"value:*={said}")
+    return (any(row in words for row in rows) or said in made.people or f"skill:{said}" in words
+            or isinstance(value, int) and not isinstance(value, bool))

@@ -6,7 +6,7 @@ from pydantic import Field
 from ...game.actions import Why
 from .around import Landing
 from .base import At, Id, Rate, Wire, Words
-from .days import DayBar
+from .days import DayBar, Waste
 from .picture import Picture
 from .view import View
 from .work import Block, Kept, Party
@@ -55,6 +55,13 @@ class StoreAfter(Wire):
     empties_at: At | None
 
 
+class RowFull(Wire):
+    """The cards of one row whose store would be full."""
+
+    owner: Id
+    full: list[Waste]
+
+
 class Preview(Wire):
     """How things would stand. The stores are those in the view, in the same order."""
 
@@ -64,6 +71,8 @@ class Preview(Wire):
     stores_after: list[StoreAfter]
     landings: list[Landing]
     bar: DayBar
+    rows_full: list[RowFull]
+    """What would be wasted, for every row that wastes anything. A row that isn't here wastes nothing."""
 
 
 type Reply = Annotated[Shown | Refused | CatchingUp, Field(discriminator="kind")]

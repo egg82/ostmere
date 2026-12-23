@@ -51,6 +51,6 @@ def test_en12_a_hush_of_any_stretch_silences_all_daily_talk_and_the_older_scenes
     assert len(talk) > 500
     for state, at in hushes.items():
         name = (Fact.STATE, str(state))
-        assert not [x.id for x in talk if name not in set(reads(x.when))]
+        assert not [x.id for x in talk if name not in set(reads(x.hush))]
         assert {b.id for b in made.beats.values() if name in set(reads(b.hush))} == {
             b.id for b in made.beats.values() if order[b.stretch] < order[at]}

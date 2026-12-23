@@ -1,0 +1,173 @@
+"""Every state the game counts for itself (EN13, EN82): one row each, a function and what makes its answer change. An item that
+brings a count adds its row to ROWS and takes it off OWED. Where the sheets also set such a state, this count wins."""
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
+
+from ..design.catalogue import Catalogue
+from ..design.conditions import Fact, Value
+from ..design.ids import StateId
+from ..design.records import Question
+from ..engine.core.ids import StoreId
+from ..engine.core.units import QUANTITY_SCALE
+from .shares import NONE, Table
+from .stores import DRY_WOOD, MEALS, POT_STANDS, Town, amount_in, is_out
+
+WEEK = 7 * 86_400
+FOOD = (MEALS, StoreId("roots"), StoreId("meat"), StoreId("smoked_strips"))
+CHITIN = StoreId("chitin")
+LEAST_ANSWERS = 4
+"""Before a way of answering is one (EN82)."""
+FULL = "full:"
+"""A tally by store: when it last became full. Absent while it isn't."""
+
+
+@dataclass(frozen=True)
+class Seen:
+    """What a count is read from."""
+
+    town: Town
+    table: Table
+    full: frozenset[StoreId]
+
+
+type Turn = tuple[StoreId, int]
+"""A store, and the engine units from which up an answer is one thing, and below which it is another."""
+
+
+def _no_turns(_: Seen) -> tuple[Turn, ...]:
+    return ()
+
+
+@dataclass(frozen=True)
+class Row:
+    value: Callable[[Seen], Value]
+    turns: Callable[[Seen], tuple[Turn, ...]] = field(default=_no_turns)
+    """Beside a store's emptying, filling and a week of standing full, which the loop stops at for every count."""
+
+
+def _from(store: str, units: int, holds: bool = True) -> Row:
+    """Whether the store has this many engine units or more, or with `holds` False, fewer."""
+    turn = (StoreId(store), units)
+    return Row(lambda seen: (amount_in(seen.town.economy, turn[0]) >= units) is holds, lambda _: (turn,))
+
+
+def _at_least(store: str, whole: int) -> Row:
+    return _from(store, whole * QUANTITY_SCALE)
+
+
+def _under(store: str, whole: int) -> Row:
+    return _from(store, whole * QUANTITY_SCALE, False)
+
+
+def _out(store: str) -> Row:
+    return Row(lambda seen: is_out(seen.town, StoreId(store)))
+
+
+def _no_meal(seen: Seen) -> bool:
+    return seen.town.facts.holds(POT_STANDS) and is_out(seen.town, MEALS)
+
+
+def _two_days(seen: Seen) -> int:
+    burn = sum((-line.want for line in seen.table.lines if line.store == DRY_WOOD and line.want < 0), NONE)
+    return int(burn * 48 * QUANTITY_SCALE)
+
+
+def _lean(seen: Seen) -> bool:
+    return amount_in(seen.town.economy, DRY_WOOD) < _two_days(seen)
+
+
+def _full_for_a_week(seen: Seen, store: StoreId) -> bool:
+    since = seen.town.economy.tallies.get(FULL + store)
+    return since is not None and seen.town.economy.time - since >= WEEK
+
+
+def _other_full(seen: Seen) -> bool:
+    return any(_full_for_a_week(seen, s) for s in seen.town.plan.catalogue.stores if s != CHITIN)
+
+
+def _kinds(town: Town, asked: tuple[Question, ...]) -> dict[str, int]:
+    """Answers that stand, by kind."""
+    out = {"yes": 0, "no": 0, "left": 0}
+    for question in asked:
+        given = town.facts.value((Fact.STATE, question.id))
+        if given is not None:
+            refused = any(a.id == given and a.refuses for a in (*question.answers, *question.changes))
+            out["left" if given == "left" else "no" if refused else "yes"] += 1
+    return out
+
+
+def _of_this_act(town: Town) -> tuple[Question, ...]:
+    """The questions of every stretch of the act that is open."""
+    acts = {s.id: s.act for s in town.plan.catalogue.stretches}
+    now = max((act for name, act in acts.items() if town.facts.value((Fact.OPENED, name))), default=None)
+    return tuple(q for q in town.plan.catalogue.questions.values() if acts[q.stretch] == now)
+
+
+def _mostly(kind: str) -> Callable[[Seen], bool]:
+    def asked(seen: Seen) -> bool:
+        kinds = _kinds(seen.town, _of_this_act(seen.town))
+        return sum(kinds.values()) >= LEAST_ANSWERS and 2 * kinds[kind] > sum(kinds.values())
+    return asked
+
+
+def _mixed(seen: Seen) -> bool:
+    given = sum(_kinds(seen.town, _of_this_act(seen.town)).values())
+    return given >= LEAST_ANSWERS and not any(_mostly(kind)(seen) for kind in ("no", "left"))
+
+
+def _all(kind: str) -> Row:
+    return Row(lambda seen: _kinds(seen.town, tuple(seen.town.plan.catalogue.questions.values()))[kind])
+
+
+ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
+    "no_meal": Row(_no_meal), "wood_out": _out("dry_wood"), "charwood_out": _out("charwood"), "no_fat": _out("fat"),
+    "no_pelts": _under("pelts", 1), "ash_short": _under("pale_ash", 10), "ash_some": _at_least("pale_ash", 1),
+    "ash_forty": _at_least("pale_ash", 40), "ash_ready": _at_least("pale_ash", 300), "ash_ready_2": _at_least("pale_ash", 450),
+    "hair_six": _at_least("wolf_hair", 6), "poles_enough": _at_least("long_poles", 24), "cord_enough": _at_least("cord", 480),
+    "dust_full": _from("dust", 120 * QUANTITY_SCALE + 1),
+    "wood_lean": Row(_lean, lambda seen: ((DRY_WOOD, _two_days(seen)),)),
+    "stores_full": Row(lambda seen: seen.full.issuperset(FOOD)),
+    "chitin_full": Row(lambda seen: _full_for_a_week(seen, CHITIN)), "other_full": Row(_other_full),
+    "store_week": Row(lambda seen: any(_full_for_a_week(seen, s) for s in FOOD)),
+    "plays_no": Row(_mostly("no")), "plays_left": Row(_mostly("left")), "tally_mixed": Row(_mixed),
+    "asked_yes": _all("yes"), "asked_no": _all("no"), "asked_left": _all("left"),
+}.items()}
+
+OWED: Mapping[str, tuple[str, ...]] = {
+    "L3": ("game:sorrel_answer",),
+    "E3": ("heap", "near_roots", "short_night", "bar_full", "jobs_over", "last_work", "trade_most", "trade_least",
+           "trade_tried_all", "vincent_high", "anne_high", "ursula_high", "oliver_high"),
+    "E4": ("cart_size", "larder_bare", "runs_down", "road_cleared"),
+    "E5": ("stores_long", "beds_more", "tahr_short", "party_out", "most_sent", "guard_hurt", "house_hurt", "house_mark_full",
+           "game:mark"),
+    "E8": ("name_never",), "E9": ("page_unread",),
+    "E10": ("shelves_full", "oil_short", "oil_full", "relay_short"),
+    "S1": ("raid_took_pelts", "raid_took", "cart_lost", "cart_gone", "carts_gone", "poles_gone", "post_raided", "camp_raided",
+           "watch_raided", "house_raided"),
+    "S2": ("watch_full", "spare_kept", "order_short", "road_slack", "road_stretched", "causeway_dark"),
+    "S3": ("post_fuel", "old_oil_gone", "oil_out", "oil_low", "oil_nights", "lamps_bound", "lamps_plain"),
+    "S4": ("walked_out", "below_far", "pelts_short", "game:furthest_paces"), "S5": ("hand_past",), "S7": ("trouble_now", "trouble_who", "night_sleeper"),
+}
+"""The ONE list of counts that a later item brings, by that item (L3 takes its own out of the catalogue). It only gets shorter. The state keeps what the save has."""
+
+
+def check(catalogue: Catalogue) -> None:
+    """Raises for a count that nothing works out and no item owes, and for a name that is on the list for nothing."""
+    counted = {s.id for s in catalogue.states.values() if s.measured}
+    owed = [StateId(name) for names in OWED.values() for name in names]
+    if lost := counted - ROWS.keys() - set(owed):
+        raise ValueError(f"nothing counts {sorted(lost)}: give each a row in economy/measures.py")
+    if twice := {name for name in owed if name in ROWS or owed.count(name) > 1}:
+        raise ValueError(f"take {sorted(twice)} off OWED")
+
+
+def rows_of(catalogue: Catalogue) -> dict[StateId, Row]:
+    return {name: row for name, row in ROWS.items() if (state := catalogue.states.get(name)) and state.measured}
+
+
+def counts(seen: Seen) -> dict[StateId, Value]:
+    return {name: row.value(seen) for name, row in rows_of(seen.town.plan.catalogue).items()}
+
+
+def turns(seen: Seen) -> list[Turn]:
+    return [turn for row in rows_of(seen.town.plan.catalogue).values() for turn in row.turns(seen)]

@@ -79,7 +79,7 @@ def card(i: int, group: CardGroup | None = CardGroup.COULD_START, **over: object
 
 
 def answer(i: int, button: str, text: str, **over: object) -> k.Answer:
-    base = {"answer": f"a{i}", "button": button, "sections": [k.Section(heading=None, text=text)], "cost": [], "cost_work": 0,
+    base = {"answer": f"a{i}", "button": button, "sections": [k.Section(heading=None, text=text)], "cost": [], "cost_work": 0, "work_name": None,
             "blocked": None, "stands": False}
     return k.Answer.model_validate({**base, **over})
 

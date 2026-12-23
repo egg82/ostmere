@@ -902,6 +902,86 @@
     "text": "dusk"
    },
    {
+    "word": "heading/waiting",
+    "text": "Waiting on you"
+   },
+   {
+    "word": "asked_by",
+    "text": "{person} asks"
+   },
+   {
+    "word": "answer",
+    "text": "Answer"
+   },
+   {
+    "word": "confirm",
+    "text": "Confirm"
+   },
+   {
+    "word": "back",
+    "text": "Back"
+   },
+   {
+    "word": "change_answer",
+    "text": "Change"
+   },
+   {
+    "word": "can_leave",
+    "text": "If you leave this for more than a day, it's settled without you."
+   },
+   {
+    "word": "can_leave_soon",
+    "text": "Answer before you go, or it's settled without you."
+   },
+   {
+    "word": "answer_cost",
+    "text": "Costs"
+   },
+   {
+    "word": "answer_free",
+    "text": "Costs nothing"
+   },
+   {
+    "word": "have",
+    "text": "You have {n}"
+   },
+   {
+    "word": "short_of",
+    "text": "Not enough {item}: {n} more needed"
+   },
+   {
+    "word": "answered",
+    "text": "You chose: {answer}"
+   },
+   {
+    "word": "change_for_now",
+    "text": "You can change this for now."
+   },
+   {
+    "word": "change_costs",
+    "text": "Changing it costs {cost}"
+   },
+   {
+    "word": "change_free",
+    "text": "Changing it costs nothing"
+   },
+   {
+    "word": "waiting_empty",
+    "text": "Nobody is waiting on you."
+   },
+   {
+    "word": "changed",
+    "text": "Changed"
+   },
+   {
+    "word": "dismiss",
+    "text": "Dismiss"
+   },
+   {
+    "word": "new",
+    "text": "New"
+   },
+   {
     "word": "tab_work",
     "text": "Work"
    },
@@ -926,14 +1006,6 @@
     "text": "Stages"
    },
    {
-    "word": "new",
-    "text": "New"
-   },
-   {
-    "word": "changed",
-    "text": "Changed"
-   },
-   {
     "word": "ready_in",
     "text": "About {t} left"
    },
@@ -944,18 +1016,6 @@
    {
     "word": "waiting_for",
     "text": "Waiting for {n} more {what}"
-   },
-   {
-    "word": "short_of",
-    "text": "Not enough {item}: {n} more needed"
-   },
-   {
-    "word": "answer_cost",
-    "text": "Costs"
-   },
-   {
-    "word": "answer_free",
-    "text": "Costs nothing"
    },
    {
     "word": "stage_of",
@@ -1024,6 +1084,214 @@
    {
     "word": "many/hours",
     "text": "hours of work"
+   },
+   {
+    "word": "need_met",
+    "text": "Can go on now"
+   },
+   {
+    "word": "stage_new",
+    "text": "New stage"
+   },
+   {
+    "word": "moved_on",
+    "text": "Something changed before that went through, so nothing was done. Here's how things stand now."
+   },
+   {
+    "word": "ask_gone",
+    "text": "That question isn't open any more."
+   },
+   {
+    "word": "cant_now",
+    "text": "That can't be done now."
+   },
+   {
+    "word": "no_answer",
+    "text": "The game didn't answer. What you did may not have been saved."
+   },
+   {
+    "word": "try_again",
+    "text": "Try again"
+   },
+   {
+    "word": "goes_on_here",
+    "text": "Work that goes on here: {n}"
+   },
+   {
+    "word": "asked_by_many",
+    "text": "{people} ask"
+   },
+   {
+    "word": "save",
+    "text": "Save"
+   },
+   {
+    "word": "save_new",
+    "text": "Save as new"
+   },
+   {
+    "word": "add",
+    "text": "Add"
+   },
+   {
+    "word": "undo",
+    "text": "Undo"
+   },
+   {
+    "word": "less_share",
+    "text": "Less {card}"
+   },
+   {
+    "word": "more_share",
+    "text": "More {card}"
+   },
+   {
+    "word": "type_share",
+    "text": "Share of {card}"
+   },
+   {
+    "word": "draft",
+    "text": "Not saved yet"
+   },
+   {
+    "word": "idle",
+    "text": "idle"
+   },
+   {
+    "word": "now",
+    "text": "now"
+   },
+   {
+    "word": "after",
+    "text": "after"
+   },
+   {
+    "word": "makes",
+    "text": "Cards that make {store}"
+   },
+   {
+    "word": "makes_none",
+    "text": "No card you have makes {store}."
+   },
+   {
+    "word": "your_day",
+    "text": "Your day"
+   },
+   {
+    "word": "day_of",
+    "text": "{person}'s day"
+   },
+   {
+    "word": "claims",
+    "text": "Already spoken for: {n}% of your day"
+   },
+   {
+    "word": "over",
+    "text": "{n}% over. {what} won't get done."
+   },
+   {
+    "word": "free_people",
+    "text": "People free: {n}"
+   },
+   {
+    "word": "jobs_waiting",
+    "text": "Jobs that need somebody: {n}"
+   },
+   {
+    "word": "per_hour",
+    "text": "{n} an hour"
+   },
+   {
+    "word": "fills",
+    "text": "full in {d}"
+   },
+   {
+    "word": "empties",
+    "text": "empty in {d}"
+   },
+   {
+    "word": "steady",
+    "text": "steady"
+   },
+   {
+    "word": "store_empty",
+    "text": "empty"
+   },
+   {
+    "word": "full",
+    "text": "full"
+   },
+   {
+    "word": "retired",
+    "text": "No longer done"
+   },
+   {
+    "word": "retired_mix",
+    "text": "{card} is no longer done, so this mix can't run."
+   },
+   {
+    "word": "heading/stores",
+    "text": "Stores"
+   },
+   {
+    "word": "heading/people",
+    "text": "People"
+   },
+   {
+    "word": "more",
+    "text": "Show more"
+   },
+   {
+    "word": "less",
+    "text": "Show less"
+   },
+   {
+    "word": "mix_moved",
+    "text": "This mix was changed somewhere else while you were editing it."
+   },
+   {
+    "word": "keep_mine",
+    "text": "Keep mine"
+   },
+   {
+    "word": "use_saved",
+    "text": "Use the saved one"
+   },
+   {
+    "word": "mix_users",
+    "text": "Also used by {people}"
+   },
+   {
+    "word": "heading/an_hour",
+    "text": "an hour"
+   },
+   {
+    "word": "heading/which_mix",
+    "text": "Mix"
+   },
+   {
+    "word": "heading/name_mix",
+    "text": "Name this mix"
+   },
+   {
+    "word": "delete_mix",
+    "text": "Delete mix"
+   },
+   {
+    "word": "delete_mix_sure",
+    "text": "Delete {mix}? You can't get it back."
+   },
+   {
+    "word": "delete_mix_ruled",
+    "text": "A rule runs {mix}. If you delete the mix, the rule goes too."
+   },
+   {
+    "word": "delete_yes",
+    "text": "Delete"
+   },
+   {
+    "word": "delete_no",
+    "text": "Keep it"
    }
   ]
  }

@@ -131,6 +131,17 @@
           "cost_work": {
             "$ref": "#/components/schemas/HandSeconds"
           },
+          "work_name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What to call those hours, after their number. Null: it costs none."
+          },
           "blocked": {
             "anyOf": [
               {
@@ -143,7 +154,7 @@
             "description": "Null: it can be picked."
           },
           "stands": {
-            "description": "How things stand now, for a question that can be changed.",
+            "description": "How things stand now, for a question that can be changed or is asked again.",
             "title": "Stands",
             "type": "boolean"
           }
@@ -154,6 +165,7 @@
           "sections",
           "cost",
           "cost_work",
+          "work_name",
           "blocked",
           "stands"
         ],
@@ -755,10 +767,6 @@
           },
           "told": {
             "$ref": "#/components/schemas/Words"
-          },
-          "until": {
-            "$ref": "#/components/schemas/Words",
-            "description": "What ends the chance."
           }
         },
         "required": [
@@ -767,8 +775,7 @@
           "person",
           "paragraphs",
           "answers",
-          "told",
-          "until"
+          "told"
         ],
         "title": "Changeable",
         "type": "object"
@@ -926,6 +933,7 @@
       },
       "DeleteMix": {
         "additionalProperties": false,
+        "description": "Every rule that runs the mix is removed by the server in the same action.",
         "properties": {
           "kind": {
             "const": "delete_mix",
@@ -2311,6 +2319,14 @@
           },
           "bar": {
             "$ref": "#/components/schemas/DayBar"
+          },
+          "rows_full": {
+            "description": "What would be wasted, for every row that wastes anything. A row that isn't here wastes nothing.",
+            "items": {
+              "$ref": "#/components/schemas/RowFull"
+            },
+            "title": "Rows Full",
+            "type": "array"
           }
         },
         "required": [
@@ -2318,7 +2334,8 @@
           "until_at",
           "stores_after",
           "landings",
-          "bar"
+          "bar",
+          "rows_full"
         ],
         "title": "Preview",
         "type": "object"
@@ -2453,6 +2470,11 @@
             ],
             "description": "What waits on it. Null: it can be left, and the page says in its own words that going past it settles it."
           },
+          "soon": {
+            "description": "Going past it settles it at once, not a day later. False where `holds` or `again` is given: those are never settled so.",
+            "title": "Soon",
+            "type": "boolean"
+          },
           "links": {
             "items": {
               "$ref": "#/components/schemas/Link"
@@ -2472,6 +2494,7 @@
           "new",
           "again",
           "holds",
+          "soon",
           "links"
         ],
         "title": "Question",
@@ -2601,6 +2624,28 @@
         "title": "Road",
         "type": "object"
       },
+      "RowFull": {
+        "additionalProperties": false,
+        "description": "The cards of one row whose store would be full.",
+        "properties": {
+          "owner": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "full": {
+            "items": {
+              "$ref": "#/components/schemas/Waste"
+            },
+            "title": "Full",
+            "type": "array"
+          }
+        },
+        "required": [
+          "owner",
+          "full"
+        ],
+        "title": "RowFull",
+        "type": "object"
+      },
       "Rule": {
         "additionalProperties": false,
         "description": "While `when` holds and no `unless` does, `mix` runs. The first rule that is on wins.",
@@ -2662,6 +2707,17 @@
           "mix": {
             "$ref": "#/components/schemas/Id"
           },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the player called it. Null: it keeps the name it has."
+          },
           "parts": {
             "items": {
               "$ref": "#/components/schemas/Part"
@@ -2674,6 +2730,7 @@
         "required": [
           "kind",
           "mix",
+          "name",
           "parts"
         ],
         "title": "SaveMix",

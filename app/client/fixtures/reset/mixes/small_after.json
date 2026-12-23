@@ -1,0 +1,82 @@
+{
+ "kind": "preview",
+ "until_at": 18489600,
+ "stores_after": [
+  {
+   "store": "s00",
+   "rate": 1400,
+   "fills_at": 17739900,
+   "empties_at": null
+  },
+  {
+   "store": "s01",
+   "rate": 750,
+   "fills_at": 18233100,
+   "empties_at": null
+  },
+  {
+   "store": "s02",
+   "rate": 100,
+   "fills_at": null,
+   "empties_at": 20304000
+  },
+  {
+   "store": "s03",
+   "rate": 1700,
+   "fills_at": 17643745,
+   "empties_at": null
+  },
+  {
+   "store": "s04",
+   "rate": 1050,
+   "fills_at": 17279100,
+   "empties_at": null
+  },
+  {
+   "store": "s05",
+   "rate": 400,
+   "fills_at": 19511100,
+   "empties_at": null
+  },
+  {
+   "store": "s06",
+   "rate": 2000,
+   "fills_at": 17578775,
+   "empties_at": null
+  },
+  {
+   "store": "s07",
+   "rate": 1350,
+   "fills_at": 17738100,
+   "empties_at": null
+  }
+ ],
+ "landings": [
+  {
+   "card": "c01",
+   "name": "Repaint the north shed (2)",
+   "lands_at": 17452800,
+   "short_of": {
+    "id": "s01",
+    "name": "red paint"
+   }
+  }
+ ],
+ "bar": {
+  "claims": [],
+  "hands": null
+ },
+ "rows_full": [
+  {
+   "owner": "player",
+   "full": [
+    {
+     "card": "c04",
+     "store": "s04",
+     "name": "marbles",
+     "wasted": 900
+    }
+   ]
+  }
+ ]
+}
