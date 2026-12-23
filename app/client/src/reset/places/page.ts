@@ -147,7 +147,7 @@ class PlacePage implements Screen {
     for (const [key, row] of this.rows) if (!next.has(key)) looked.drop(row.top);
     for (const [key, row] of next) if (!this.rows.has(key)) looked.follow(row.top);
     this.rows = next;
-    looked.take(mine);
+    looked.take(mine, view.opened !== null);
     place(this.cardList, mine.map((c) => next.get(c.card)!.node));
     for (const c of mine) next.get(c.card)!.draw(c, view);
     this.part(this.cards, mine.length > 0);

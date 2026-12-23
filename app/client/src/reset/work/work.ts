@@ -50,7 +50,7 @@ export function workPage(ctx: TabContext): Tab {
   function draw(sent: View): void {
     shown = sent;
     const view = ctx.last.of(sent, node.isConnected && document.visibilityState !== "hidden"), opening = view.opened !== null;
-    looked.take(view.cards);
+    looked.take(view.cards, opening);
     said.draw(opening ? view : null);
     const cards = view.cards.filter((c) => opening || c.group !== null);
     const steady = keepStill(node, rows);

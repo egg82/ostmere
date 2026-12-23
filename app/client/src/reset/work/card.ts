@@ -41,7 +41,7 @@ export class CardRow {
     this.top.append(title, this.under);
     this.body.hidden = true;
     this.way = queueWay(ctx);
-    this.go = startWay(ctx);
+    this.go = startWay(ctx, (card) => { looked.opened(card); this.redraw(); });
     this.bar = timeBar(ctx);
     this.node.append(this.top, this.go.button, this.way.button, this.bar.node, this.go.said, this.way.said, this.notes, this.ended, this.body);
     this.head.addEventListener("click", () => { this.toggle(id); });
@@ -50,7 +50,7 @@ export class CardRow {
   draw(card: Card, view: View): void {
     this.shown = { card, view };
     const { ctx } = this;
-    const changes = this.looked.of(card.card);
+    const changes = this.looked.marked(card.card), opening = view.opened !== null;
     setText(this.name, card.name);
     const place = el("span", "card-place");
     if (changes.has("first_shown")) place.append(mark(ctx, "first_shown"));
@@ -59,7 +59,9 @@ export class CardRow {
       at.append(named(ctx, view, "place", card.at_place.id, card.at_place.name));
       place.append(at);
     }
-    if (changes.has("new_stage") && card.stages.length > 1) {
+    if (opening && card.stages.length > 1) {
+      place.append(el("span", "card-stage", ctx.word("amount", { n: String(card.stages.filter((s) => s.done).length), cap: String(card.stages.length) })));
+    } else if (changes.has("new_stage") && card.stages.length > 1) {
       place.append(el("span", "card-stage", ctx.word("stage_of", { n: String(card.stage), all: String(card.stages.length) })));
     }
     const fact = factOf(ctx, view, card);
@@ -67,7 +69,7 @@ export class CardRow {
     if (!changes.has("first_shown")) said.append(...markOf(ctx, changes, "new_stage", "need_met", "price"));
     this.way.draw(card, view);
     this.go.draw(card, view, this.open);
-    const plain = view.opened !== null && fact.shape === "open" && card.matters === "nothing";
+    const plain = opening && fact.shape === "open" && card.matters === "nothing";
     if (!plain || (this.go.button.hidden && this.way.button.hidden)) said.append(el("span", "fact-words", fact.text));   // the button beside it says as much
     this.under.replaceChildren(place, " ", said);
     this.bar.draw(card, view);
@@ -95,7 +97,11 @@ export class CardRow {
       this.parts = PARTS.map((make) => make(this.ctx));
       this.body.append(...this.parts.map((p) => p.node));
     }
-    this.draw(this.shown.card, this.shown.view);
     this.looked.opened(id);
+    this.redraw();
+  }
+
+  private redraw(): void {
+    if (this.shown) this.draw(this.shown.card, this.shown.view);
   }
 }
