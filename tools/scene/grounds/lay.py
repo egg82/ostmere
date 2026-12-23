@@ -184,10 +184,12 @@ def lost(img: Image.Image, foot: int) -> None:
     img.alpha_composite(veil)
 
 
-def lay(size: Size, recipe: Recipe) -> Image.Image:
+def lay(size: Size, recipe: Recipe, worn: bool = False) -> Image.Image:
+    """`worn`: with the shapes that the recipe marks `worn`, which are otherwise a piece of their own (worn.py)."""
     img = fill(size, recipe["floor"], SEED)
     for i, s in enumerate(recipe.get("shapes", [])):
-        put(img, s, SEED + i)
+        if worn or not s.get("worn"):
+            put(img, s, SEED + i)
     if "haze" in recipe:
         lost(img, recipe["haze"])
     if "far" in recipe:

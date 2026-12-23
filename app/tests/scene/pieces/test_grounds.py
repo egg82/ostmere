@@ -3,10 +3,11 @@ import sys
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 SCENE = Path(__file__).resolve().parents[4] / "tools" / "scene"
 sys.path.insert(0, str(SCENE))
-from grounds import build   # tools/scene, on the path from the line above
+from grounds import build, lay, worn   # tools/scene, on the path from the line above
 from grounds.lay import air, materials
 
 BOOK, SIZES, SPOTS = build.recipes(), build.sizes(), build.rows("spots.jsonl")
@@ -44,3 +45,25 @@ def test_a_place_is_judged_by_what_lies_under_it(of: str, at: list[int], wrong: 
 def test_the_ash_in_the_air_is_clear_between_its_specks():
     ash = air().getchannel("A").histogram()
     assert 0 < sum(ash[1:]) < ash[0] / 100
+
+
+def test_the_wear_is_not_in_the_ground_and_laid_on_it_is_the_ground_as_it_was(monkeypatch: pytest.MonkeyPatch):
+    tones = {"ash": (90, 90, 90, 255), "trodden": (60, 50, 40, 255), "water": (10, 20, 60, 255)}
+
+    def plain(size: lay.Size, name: str, seed: int, box: object = None) -> Image.Image:
+        return Image.new("RGBA", size, tones[name])
+    monkeypatch.setattr(lay, "fill", plain)
+    shapes = [{"of": "trodden", "worn": True, "box": [10, 10, 80, 40]}, {"of": "water", "box": [60, 0, 90, 100]}]
+    recipe = {"floor": "ash", "shapes": shapes}
+    fresh = lay.lay((100, 100), recipe)
+    assert fresh.tobytes() == lay.lay((100, 100), {"floor": "ash", "shapes": [{"of": "ash", "box": [0, 0, 2, 2]}, shapes[1]]}).tobytes()
+    wear = worn.over((100, 100), recipe)
+    clear = wear.getchannel("A")
+    assert wear.getpixel((20, 30)) == tones["trodden"] and clear.getpixel((70, 30)) == clear.getpixel((20, 60)) == 0
+    fresh.alpha_composite(wear)
+    assert fresh.tobytes() == lay.lay((100, 100), recipe, worn=True).tobytes()
+
+
+def test_the_towns_ground_is_the_one_with_wear_to_come():
+    assert {p for p, r in BOOK.items() if any(s.get("worn") for s in r.get("shapes", []))} == {"town"}
+    assert [s["of"] for s in BOOK["town"]["shapes"] if not s.get("worn")] == ["damp", "damp", "water", "water"]

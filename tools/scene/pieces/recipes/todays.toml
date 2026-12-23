@@ -53,6 +53,9 @@ row = { today = "day_four.dayfour_world.ridge_shapes walls" }
 [night_eyes]
 eyes = { today = "day_four.dayfour_world.eyes" }
 
+[worn_ground]
+paths = { today = "grounds.worn.paths town" }
+
 [opened_ground]
 bare = { today = "day_one.dayone_pieces.cleared" }
 

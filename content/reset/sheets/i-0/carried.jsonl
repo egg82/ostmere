@@ -24,6 +24,7 @@
 {"keeps": "share", "id": "n1_forage", "to": "dig_roots"}
 {"keeps": "share", "id": "n1_scavenge", "to": "scavenge"}
 {"keeps": "build", "id": "raised_bed", "back": ["damp_wood", "stones"], "leaves": "old_bed"}
+{"keeps": "outlives", "id": "worn_ground", "until": "!always"}
 {"keeps": "outlives", "id": "cook_roots", "to": "cook_pot", "until": "stage:cook_pot>=1"}
 {"keeps": "outlives", "id": "need_eating", "until": "stage:cook_pot>=1"}
 {"keeps": "card", "id": "build_fireback"}

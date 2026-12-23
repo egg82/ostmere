@@ -17,7 +17,7 @@ class Light(Enum):
 
 class Layer(Enum):
     """What a drawing is laid with. The order here is the order they are drawn in, and the foot only orders one with another in
-    the same layer (people are with STANDING)."""
+    the same layer (people are with STANDING). What lies in GROUND is in its records' order, the oldest lowest."""
 
     GROUND = "ground"
     """It lies flat."""

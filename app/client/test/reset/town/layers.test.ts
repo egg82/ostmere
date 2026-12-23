@@ -6,4 +6,5 @@ const at = (name: string, y: number, layer?: "ground" | "ground_light" | "standi
 const names = (things: { name: string }[]): string[] => things.map((t) => t.name);
 assert.deepEqual(names(ordered([at("tent", 90, "standing"), at("someone", 70), at("frost", 448, "ground"), at("red", 276, "ground_light")])),
   ["frost", "red", "someone", "tent"], "the frost's foot is lowest, and it is still the first drawn");
+assert.deepEqual(names(ordered([at("paths", 700, "ground"), at("frost", 448, "ground")])), ["paths", "frost"], "what lies flat lies as it came");
 assert.deepEqual(names(ordered([at("glow", 10, "light"), at("tent", 90, "standing"), at("someone", 300)])), ["tent", "someone", "glow"], "light is over all of them");

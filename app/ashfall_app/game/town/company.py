@@ -103,4 +103,4 @@ class Placed:
             state = None if cases is None else first(cases, self.facts.holds)
             if at is not None and (cases is None or state is not None):
                 out.append(PieceView(str(record.fields["piece"]), state, *self.feet.get(ident, at), layer=self.layers.get(ident, Layer.STANDING)))
-        return tuple(sorted(out, key=lambda p: (order.index(p.layer), p.y, p.x)))
+        return tuple(sorted(out, key=lambda p: (order.index(p.layer), *((0, 0) if p.layer is Layer.GROUND else (p.y, p.x)))))
