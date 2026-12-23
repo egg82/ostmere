@@ -88,6 +88,7 @@ def economy() -> Economy:
         unpaid=frozenset({BillId("salt"), BillId("cloth")}),
         spent={EffectId(f"iv-{n % 7}/r_effect_{n}"): n for n in range(500)},
         tallies={f"hours:{p}": 10**9 for p in people},
+        dusk=NOW + 20_000,
         arcana_from=7,
     )
 
