@@ -1,11 +1,13 @@
 """The player sets the opening's queue, and it goes on with the page closed (ruling 463)."""
 import pytest
 
-from ashfall_app.economy.state import Queued, QueuedMix, QueuedTap
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.ids import PLAYER
+from ashfall_app.economy.state import MixRule, Otherwise, Queued, QueuedMix, QueuedTap, StoreLevel, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
-from ashfall_app.game.actions import Refusal, SetQueue, Why
+from ashfall_app.game.actions import Action, DeleteMix, Refusal, SaveMix, SetQueue, SetRules, Why
 from ashfall_app.game.api import Done, act, advance
-from ashfall_app.game.save import decode, encode
+from ashfall_app.game.save import Save, decode, encode
 from tests.economy.small import HOUR
 from tests.game.opening.test_refused_taps import LONG, RACK, made, there
 
@@ -20,8 +22,8 @@ def test_a_queued_card_that_is_short_starts_once_the_store_is_there_with_the_pag
 
 
 @pytest.mark.parametrize(("queue", "why"), [
-    ((QueuedTap(CardId("nothing"), 1),), Why.GONE), ((QueuedMix(MixId("nothing"), StoreId("ore"), 1),), Why.GONE),
-    (tuple(QueuedTap(RACK, n) for n in range(1, 66)), Why.BAD_SHAPE)])
+    ((QueuedTap(CardId("nothing"), 1),), Why.UNKNOWN_CARD), ((QueuedMix(MixId("nothing"), StoreId("ore"), 1),), Why.GONE),
+    (tuple(QueuedTap(RACK, n) for n in range(1, 66)), Why.QUEUE_FULL)])
 def test_what_the_queue_does_not_take_is_refused(queue: tuple[Queued, ...], why: Why) -> None:
     catalogue = made(True)
     save = there(catalogue, ore=60)
@@ -31,5 +33,29 @@ def test_what_the_queue_does_not_take_is_refused(queue: tuple[Queued, ...], why:
 def test_a_card_that_is_not_the_openings_is_refused_and_64_entries_are_not() -> None:
     late, early = made(False), made(True)
     full = SetQueue(tuple(QueuedTap(RACK, n) for n in range(1, 65)))
-    assert act(there(late, ore=60), late, HOUR, full, there(late, ore=60).actions) == Refusal(Why.GONE)
+    assert act(there(late, ore=60), late, HOUR, full, there(late, ore=60).actions) == Refusal(Why.NOT_OPENING)
     assert isinstance(act(there(early, ore=60), early, HOUR, full, there(early, ore=60).actions), Done)
+
+
+def played(save: Save, catalogue: Catalogue, *actions: Action) -> Save:
+    for action in actions:
+        got = act(save, catalogue, HOUR, action, save.actions)
+        assert isinstance(got, Done), got
+        save = got.save
+    return save
+
+
+def test_a_rule_that_taps_is_refused_for_the_same_reasons() -> None:
+    low = StoreLevel(StoreId("ore"), False, 1, 2)
+    for catalogue, card, why in ((made(True), CardId("nothing"), Why.UNKNOWN_CARD), (made(False), RACK, Why.NOT_OPENING)):
+        save = there(catalogue, ore=60)
+        assert act(save, catalogue, HOUR, SetRules(PLAYER, (TapRule(low, card),)), save.actions) == Refusal(why)
+
+
+def test_a_mix_that_an_entry_names_is_not_deleted_and_one_that_only_a_rule_names_is() -> None:
+    catalogue, mine = made(True), MixId("mine")
+    until = QueuedMix(mine, StoreId("ore"), 90 * 10**9)
+    save = played(there(catalogue, ore=60), catalogue, SaveMix(mine, (), "mine"), SetRules(PLAYER, (MixRule(Otherwise(), mine),)), SetQueue((QueuedTap(RACK, 1), until)))
+    assert act(save, catalogue, HOUR, DeleteMix(mine), save.actions) == Refusal(Why.QUEUED)
+    freed = played(save, catalogue, SetQueue(()), DeleteMix(mine))
+    assert freed.economy.mixes == () and freed.economy.days[PLAYER].rules == ()
