@@ -1,7 +1,7 @@
 """EN42, EN46 and EN106 on the real sheets: every card that sends a party can send one, and it is gone as long as its sheet says."""
 import json
 from dataclasses import replace
-from typing import Any, cast
+from typing import Any
 
 import pytest
 
@@ -58,8 +58,7 @@ def test_every_party_can_go_and_is_gone_as_long_as_the_sheet_says(made: Catalogu
     assert len(cards) > 200 and sum(c.hours_out is not None for c in cards) > 130
     for card in cards[part::12]:
         told = sheets[card.id].get("hours_out")
-        cases = cast("list[dict[str, Any]]", told if isinstance(told, list) else [{"when": "always", "hours": told}])
-        plain: int | None = next(c["hours"] for c in cases if c["when"] == "always")
+        plain: int | None = told if told is None or isinstance(told, int) else next(c["hours"] for c in told if c["when"] == "always")
         gone = hours_gone(made, card)
         assert plain is None or gone == plain * HOUR, card.id
 
