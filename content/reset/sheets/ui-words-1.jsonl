@@ -43,7 +43,7 @@
 {"id": "ruddle", "kind": "item", "text": "ruddle", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-4/deep_walk_text", "comes_by": "job"}
 {"id": "old_paper", "kind": "item", "text": "old paper", "unit": "bundles", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-4/deep_walk_text", "comes_by": "job"}
 {"id": "chequer_tools", "kind": "item", "text": "clockwork and lenses", "where": "stores", "serves": "SC46", "from": "new", "comes_by": "job"}
-{"id": "reserve_meals", "kind": "item", "text": "meals in Constance's reserve", "where": "stores", "serves": "SC46", "from": "new", "comes_by": "scene"}
+{"id": "reserve_meals", "kind": "item", "text": "meal in Constance's reserve", "plural": "meals in Constance's reserve", "where": "stores", "serves": "SC46", "from": "new", "comes_by": "scene"}
 {"id": "reserve_oil", "kind": "item", "text": "oil in Constance's reserve", "where": "stores", "serves": "SC46", "from": "new", "comes_by": "scene"}
 {"id": "chewed_paper", "kind": "item", "text": "chewed paper", "unit": "bundles", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/nest_again_cut", "comes_by": "job"}
 {"id": "records", "kind": "item", "text": "records", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-5/card_hearth.stand", "comes_by": "job"}
