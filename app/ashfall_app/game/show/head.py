@@ -62,4 +62,4 @@ def _store(d: Desk, store: StoreId) -> StoreView:
     empties = None if rate >= 0 or there == 0 else reaches(rate, economy.time, -there)
     limit = None if not whole else max(cap, there) if whole > 0 and cap is not None else 0 if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), cap, named, makes, (),
-                     None if fills is None else economy.time + fills, None if empties is None else economy.time + empties, new)
+                     fills, empties, new)

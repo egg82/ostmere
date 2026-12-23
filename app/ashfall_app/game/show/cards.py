@@ -33,9 +33,9 @@ def cards(d: Desk) -> tuple[CardView, ...]:
 def _ready(d: Desk) -> Mapping[CardId, int]:
     now, out = d.save.economy.time, {c: s.ends for c, s in d.save.economy.cards.items() if s.ends is not None}
     for card, (hands, left) in paces(d.at.town, d.at.table.hands).items():
-        when = reaches(hands / RATE_SCALE, now, left) if left else 0
+        when = reaches(hands / RATE_SCALE, now, left) if left else now
         if when is not None:
-            out[card] = now + when
+            out[card] = when
     return out
 
 
