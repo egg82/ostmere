@@ -169,12 +169,18 @@ def _as_set(town: Town, state: CardState) -> Facts:
     return _over(town, {(Fact.STATE, s): v for s, v in state.settings.items()})
 
 
-def as_it_went(town: Town, card: CardId, trip: Trip | None, settings: Mapping[StateId, Value]) -> Facts:
-    """The facts a finished card's marks read: who went, and its settings as they were when it started (EN40)."""
+def went(card: CardId, trip: Trip | None, settings: Mapping[StateId, Value]) -> Mapping[Name, Value | frozenset[str]]:
+    """What a finished card's marks read in place of how things are: who went, and its settings as they were when it started
+    (EN40). story.steps.card_done takes it."""
     over: dict[Name, Value | frozenset[str]] = {(Fact.STATE, s): v for s, v in settings.items()}
     if trip:
         over |= {(Fact.SENT, card): frozenset(str(p) for p in trip.people), (Fact.PARTY, card): len(trip.people)}
-    return _over(town, over)
+    return over
+
+
+def as_it_went(town: Town, card: CardId, trip: Trip | None, settings: Mapping[StateId, Value]) -> Facts:
+    """The same for the rates that fire with the card, after its marks."""
+    return _over(town, went(card, trip, settings))
 
 
 def withdrawn(town: Town) -> tuple[Economy, tuple[Sets, ...]]:

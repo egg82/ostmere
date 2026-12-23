@@ -197,6 +197,6 @@ class Finished:
     trip: Trip | None
     outcome: OutcomeId | None
     settings: Mapping[StateId, Value] = field(default_factory=dict[StateId, Value])
-    """As the stage read them when it started. Marks read these and `trip`, through economy/cards.py's `as_it_went`."""
+    """As the stage read them when it started. Marks read these and `trip`, through economy/cards.py's `went`."""
     brought: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
     """What the card's `brings` came to. The economy has already put it in the stores."""

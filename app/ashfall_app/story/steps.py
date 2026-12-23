@@ -1,14 +1,16 @@
 """The story's entry points, called by game/ alone. Each gives a new story, what was said, and what it asks of the economy as
 `Ask` values, which game/ hands on. The story never moves a store itself."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from ..design.cards import Sets
 from ..design.catalogue import Catalogue
-from ..design.conditions import Facts, Name
+from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import Effect
-from ..design.ids import BeatId, PlaceId
+from ..design.ids import BeatId, PlaceId, StateId
 from ..design.records import Move
+from ..design.sets import applied
 from ..engine.core.ids import AnswerId, CardId, OfferId, StoreId
+from .marks import Went, done
 from .state import Finish, Progress, Result, Said, Scene, Since, Story
 
 type Ask = Effect | Move | CardId
@@ -50,10 +52,25 @@ def begin(catalogue: Catalogue) -> Story:
     raise NotImplementedError
 
 
-def card_done(story: Story, catalogue: Catalogue, facts: Facts, finish: Finish, now: Since) -> Told:
-    """The outcome's sets, then the marks in order. `finish` joins `Story.owed`, and its scene and
-    result line wait for somebody to look in."""
-    raise NotImplementedError
+def card_done(story: Story, catalogue: Catalogue, facts: Facts, finish: Finish, now: Since, went: Went) -> Told:
+    """The outcome's sets, then the marks in order, then the card's pays as `asks`. `finish` joins `Story.owed`, and its scene and
+    result line wait for somebody to look in. `facts` has the card's stage as done, and `went` is economy/cards.py's."""
+    card = catalogue.cards[finish.card]
+    brought = done(card, finish, catalogue, facts, went)
+    since = {**story.since, str(card.id): now} if brought.last else story.since
+    names = {(fact, str(card.id)) for fact in (Fact.STAGE, Fact.DONE, Fact.SENT, Fact.PARTY, Fact.DAYS, Fact.VISITED)}
+    states = dict(story.states)
+    for sets in brought.sets:
+        new = applied(sets, lambda state: states[state] if state in states else _value(facts, state))
+        states |= new
+        names |= {(Fact.STATE, str(state)) for state in new}
+    return Told(replace(story, states=states, since=since, owed=(*story.owed, finish)), (), (), brought.pays, frozenset(names))
+
+
+def _value(facts: Facts, state: StateId) -> Value:
+    value = facts.value((Fact.STATE, state))
+    assert not isinstance(value, frozenset)
+    return value
 
 
 def turn(story: Story, catalogue: Catalogue, facts: Facts, now: Since) -> Told:
