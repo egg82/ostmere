@@ -8,7 +8,8 @@ const said = (n: number, unit: "minute" | "hour" | "day"): string => new Intl.Nu
 
 /** One unit: minutes under an hour, hours under two days, then days. Never nought, because what is over isn't counted down. */
 export function span(seconds: number): string {
-  if (seconds < 3600) return said(Math.max(1, Math.round(seconds / 60)), "minute");
-  if (seconds < 172_800) return said(Math.round(seconds / 3600), "hour");
+  const minutes = Math.max(1, Math.round(seconds / 60)), hours = Math.round(seconds / 3600);
+  if (minutes < 60) return said(minutes, "minute");
+  if (hours < 48) return said(hours, "hour");
   return said(Math.round(seconds / 86_400), "day");
 }

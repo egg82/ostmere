@@ -21,7 +21,7 @@ export function tapPart(ctx: ScreenContext): Part {
     refused.textContent = "";
     try {
       const got = await ctx.actions.act({ kind: "send", card, person_ids: [] });
-      if (got) refused.textContent = whyNot(ctx, got);
+      if (got) { refused.textContent = whyNot(ctx, got); node.hidden = false; }
     } finally {
       button.removeAttribute("aria-busy");
     }
@@ -31,6 +31,7 @@ export function tapPart(ctx: ScreenContext): Part {
     draw: ({ card: now }) => {
       card = now.card;
       button.hidden = now.one_tap === null;
+      node.hidden = button.hidden && refused.textContent === "";
       button.className = now.one_tap === "stop" ? "quiet-button" : "main-button";
       if (now.one_tap !== null) setText(button, ctx.word(now.one_tap));
     },

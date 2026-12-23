@@ -35,7 +35,7 @@ assert.equal(p.main().textContent, "Go on");
 assert.equal(p.lines().length, 45, "the next view waits for the player");
 p.main().click();
 await wait();
-assert.ok(p.root.querySelector(".town-screen"));
+assert.ok(p.root.querySelector(".home-screen"));
 
 // "Show the rest": as far as each thing to tap in turn, then to the end; one press for each on the keyboard's button
 p = await page(["scene_taps", "scene_day", "close_end"]);
@@ -58,7 +58,7 @@ await wait();
 assert.ok(p.root.querySelector(".end-screen"), "and ends on its own screen");
 assert.deepEqual(p.server.asked.map((a) => a.after), [312, 313]);
 p.main().click();
-assert.ok(p.root.querySelector(".town-screen"));
+assert.ok(p.root.querySelector(".home-screen"));
 
 // an end that no answer came to is reported again before the page leaves it
 let cut = true;
@@ -73,4 +73,4 @@ cut = false;
 p.main().click();
 await wait();
 assert.equal(p.server.asked.length, 1);
-assert.ok(p.root.querySelector(".town-screen"));
+assert.ok(p.root.querySelector(".home-screen"));

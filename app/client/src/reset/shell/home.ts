@@ -11,6 +11,8 @@ export interface TabContext extends ScreenContext {
 }
 
 export interface Tab extends Screen {
+  /** How many new things are still to be looked at, once the page has been open. */
+  fresh?(): number;
   /** Shows this place's page. The tab is open. */
   showPlace?(place: string): void;
 }
@@ -68,9 +70,10 @@ export function homeScreen(ctx: ScreenContext): Screen {
     const opened = tabs.filter((t) => next.screens.some((s) => s.screen === t.row.id));
     const usable = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
     if (!usable.some((t) => t.row.id === on)) { go(usable[0]!.row.id); return; }
+    open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
     nav.hidden = usable.length < 2;
     for (const t of tabs) {
-      const n = t.row.count(next);
+      const n = t.tab?.fresh?.() ?? t.row.count(next);
       t.button.hidden = !usable.includes(t);
       if (t.row.id === on) t.button.setAttribute("aria-current", "page");
       else t.button.removeAttribute("aria-current");
@@ -78,7 +81,6 @@ export function homeScreen(ctx: ScreenContext): Screen {
       t.count.replaceChildren(...(n > 0 ? [String(n), el("span", "heard-only", ` ${ctx.word("new")}`)] : []));
       t.count.hidden = n === 0;
     }
-    open()?.tab?.draw(next);
   }
   return { node, draw, left: () => open()?.tab?.left?.() };
 }

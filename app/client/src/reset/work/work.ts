@@ -4,7 +4,7 @@ import { el, keyed, place, rekey } from "../../ui/dom";
 import type { Tab, TabContext } from "../shell/home";
 import type { View } from "../shell/screen";
 import { CardRow } from "./card";
-import type { Card } from "./facts";
+import { going, type Card } from "./facts";
 import { Looked } from "./looked";
 
 type Group = NonNullable<Card["group"]>;
@@ -34,7 +34,8 @@ export function workPage(ctx: TabContext): Tab {
   let shown: View | null = null;
 
   /** A card that is news this visit stays with the news until the player leaves the page. */
-  const groupOf = (c: Card): Group | null => (c.group !== null && looked.of(c.card).size > 0 ? "changed" : c.group);
+  const groupOf = (c: Card, view: View): Group =>
+    (looked.of(c.card).size > 0 ? "changed" : going(view, c) ? "under_way" : "could_start");
 
   function draw(view: View): void {
     shown = view;
@@ -46,7 +47,7 @@ export function workPage(ctx: TabContext): Tab {
     for (const [id, row] of next) if (!rows.has(id)) looked.follow(row.head);
     rows = next;
     for (const g of groups) {
-      const mine = cards.filter((c) => groupOf(c) === g.group);
+      const mine = cards.filter((c) => groupOf(c, view) === g.group);
       g.title.replaceChildren(ctx.word(g.word), " ", el("span", "group-n", String(mine.length)));
       g.box.hidden = mine.length === 0;
       place(g.list, mine.map((c) => rows.get(c.card)!.node));
@@ -59,19 +60,20 @@ export function workPage(ctx: TabContext): Tab {
   }
 
   const tick = (): void => {
+    window.setTimeout(tick, TICK_MS);
     if (!node.isConnected || !shown) return;
     const now = ctx.now();
     if (shown.cards.some((c) => [c.ready_at, c.back_at].some((t) => t !== null && t <= now))) void ctx.actions.open();
     else draw(shown);
   };
-  window.setInterval(tick, TICK_MS);
+  window.setTimeout(tick, TICK_MS);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") looked.hidden(); });
-  return { node, draw, left: () => looked.left() };
+  return { node, draw, left: () => looked.left(), fresh: () => looked.fresh };
 }
 
 /** Holds what the player is at where it is on screen while cards move from group to group around it. */
 function keepStill(page: HTMLElement, rows: Map<string, CardRow>): () => void {
-  const at = document.activeElement instanceof HTMLElement && page.contains(document.activeElement) ? document.activeElement : null;
+  const at = page.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
   const row = at && Array.from(rows.values()).find((r) => r.node.contains(at));
   if (!at || !row) return () => undefined;
   const was = row.node.getBoundingClientRect().top;

@@ -9,6 +9,7 @@ export class Looked {
   private readonly marks = new Map<string, Set<Change>>();
   private readonly seen = new Set<string>();
   private readonly told = new Set<string>();
+  private from: Card[] | null = null;
   private readonly watch: IntersectionObserver;
 
   constructor(private readonly ctx: ScreenContext) {
@@ -19,6 +20,8 @@ export class Looked {
 
   /** Every change since the player last left the page. A card that changes again is news again. */
   take(cards: Card[]): void {
+    if (cards === this.from) return;   // drawn again, not sent again
+    this.from = cards;
     for (const card of cards) {
       const had = this.marks.get(card.card) ?? new Set<Change>();
       if (card.changes.some((c) => !had.has(c))) { this.told.delete(card.card); this.seen.delete(card.card); }
@@ -29,6 +32,11 @@ export class Looked {
 
   of(card: string): ReadonlySet<Change> {
     return this.marks.get(card) ?? new Set();
+  }
+
+  /** How many are still to be looked at. */
+  get fresh(): number {
+    return Array.from(this.marks.keys()).filter((c) => !this.told.has(c)).length;
   }
 
   /** `head` is what has to be on screen, whole, for the card to have been seen. */
