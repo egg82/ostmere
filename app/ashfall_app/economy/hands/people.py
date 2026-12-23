@@ -203,3 +203,8 @@ def room_now(town: Town, workers: tuple[Worker, ...]) -> Mapping[CardId, Fractio
             opened = sum(finished(state_of(town.economy, c), town.plan.catalogue.cards[c]) for c in each) if each else 1
             out[card] = Fraction(doer.slots * opened)
     return out
+
+
+def crews_now(town: Town) -> Mapping[CrewId, tuple[PersonId, ...]]:
+    """Every crew there is now, with those here that its record names."""
+    return _Folk(town).named

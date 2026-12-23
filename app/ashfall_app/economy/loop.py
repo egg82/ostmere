@@ -8,10 +8,11 @@ from fractions import Fraction
 from ..design.cards import Card, Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts, Name
+from ..design.ids import StateId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.state import Pause
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
-from .again import returned, taken_over
+from .again import left, returned, taken_over
 from .cardlife.away import let_go
 from .cardlife.parties import lasts_now, leaves_now
 from .cards import finish, paces, started, state_of, withdrawn
@@ -91,7 +92,9 @@ class Loop:
         self.sets: tuple[Sets, ...] = ()
         """Settings that fell, for the story to put before anything else moves."""
         self.afresh: tuple[Name, ...] = ()
-        """What a card that started afresh, or went over to another, has changed. The facts must be read again."""
+        """What a card that started afresh, went over to another or sent its people out has changed. The facts must be read again."""
+        self.turned = False
+        """One of the `watched` counts has changed, for the story to see before anything else moves."""
         self.left: tuple[Name, ...] = ()
         """Who has gone out on what since the facts were read. The loop's own facts have it already."""
 
@@ -142,9 +145,16 @@ class Loop:
         self.settled = [(asked, found), *self.settled[:KEPT - 1]]
         return found
 
-    def run(self, to: int) -> Finished | None:
+    def run(self, to: int, watched: frozenset[StateId] | None = None) -> Finished | None:
+        """`watched` has the counts that the story settles by. With it given, the loop stops as one of them changes and as a party leaves,
+        for the story to look. Without, nobody is listening."""
+        self.now()
+        before = {state: self.live.counts[state] for state in (watched or frozenset()) & self.live.counts.keys()}
         while True:
             at = self.now()
+            self.turned = any(self.live.counts[state] != value for state, value in before.items())
+            if self.turned:
+                return None
             if (paid := fired(at.town)) != self.economy:
                 self.economy = paid
                 continue
@@ -158,7 +168,10 @@ class Loop:
                 return None
             if (begun := started(at.town)) != self.economy:
                 self._left(begun)
+                self.afresh = () if watched is None else left(self.economy, begun)
                 self.economy = begun
+                if self.afresh:
+                    return None
                 continue
             done = next_finish(at)
             if self.economy.time == to and not (done and done[0] == to):

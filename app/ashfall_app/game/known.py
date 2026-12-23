@@ -6,12 +6,13 @@ from typing import Protocol
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import Effect
-from ..design.ids import PersonId, StateId
+from ..design.ids import ConsumerId, PersonId, StateId
 from ..design.scenes.moves import Held
 from ..economy import steps as economy_steps
 from ..economy.cardlife.parties import busy_with
 from ..economy.state import CardState, Economy
-from ..economy.steps import Change, Step
+from ..economy.steps import Change, Dawn, Step
+from ..economy.stores import Town
 from ..engine.core.ids import CardId, StoreId
 from .calendar import Calendar
 
@@ -108,10 +109,14 @@ class FromEconomy(NothingKnown):
 
 @dataclass(frozen=True)
 class Seam:
-    """What a visit needs of the economy. Items E3, E4 and E5 fill the rest of `known`."""
+    """What the game needs of the economy. Items E3, E4 and E5 fill the rest of `known`."""
 
     known: Callable[[Economy, Catalogue], Known] = FromEconomy
     apply: Callable[[Economy, Catalogue, Facts, tuple[Change, ...]], Step] = economy_steps.apply
+    run: Callable[[Economy, Catalogue, Facts, int, int, frozenset[StateId] | None], Step] = economy_steps.run
+    dawn: Callable[[Economy, Catalogue, Facts, frozenset[Dawn], int], Step] = economy_steps.dawn
+    town: Callable[[Economy, Catalogue, Facts], Town] = economy_steps.town
+    users: Callable[[Economy, Catalogue, Facts, StoreId], frozenset[ConsumerId]] = economy_steps.users
 
 
 class Rest:

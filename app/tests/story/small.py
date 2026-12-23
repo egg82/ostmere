@@ -131,7 +131,10 @@ class World(NothingKnown):
                 now = self.store(move.store)
                 self.stores[move.store] = Held(now.stock + comes_to(move, now), now.room)
             return Step(economy, None, frozenset())
-        return Seam(lambda economy, catalogue: self, apply)
+
+        def still(economy: Economy, *_: object) -> Step:
+            return Step(economy, None, frozenset())
+        return Seam(lambda economy, catalogue: self, apply, still)
 
 
 def new(book: Catalogue) -> Save:
