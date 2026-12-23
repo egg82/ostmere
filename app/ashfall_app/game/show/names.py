@@ -8,6 +8,7 @@ from ..told import EndedView, Spoken
 from ..work import DayView, Named
 from ..actions import Refusal
 from .desk import Desk
+from .kept import kept_words
 from .places import page_name
 from .said import called
 
@@ -39,7 +40,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= {(Named.OUTCOME, e.outcome): own.get(f"outcome:{e.card}={e.outcome}", own.get(f"outcome:{e.outcome}", ""))
             for e in ended if e.outcome}
     out |= {(Named.SETTING, s.state): own[f"setting:{s.state}"] for c in cards for s in c.setting_rows}
-    out |= {(Named.KEEPS, r.why.value): own.get(f"state:{r.why.value}", "") for r in refusals if r.line is None}
+    out |= kept_words(d, refusals)
     return {key: word for key, word in out.items() if word}
 
 

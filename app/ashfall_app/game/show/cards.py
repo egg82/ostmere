@@ -11,10 +11,12 @@ from ...economy.hands.people import in_town
 from ...economy.loop import reaches
 from ...economy.stages import goes, under_way
 from ...economy.state import CardState
+from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..page import CardLook
 from ..screen import CardView
+from .picked import comes_off, not_built
 from .seen import could_start
 from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView
 from .desk import Desk
@@ -51,7 +53,15 @@ def _card(d: Desk, card: Card, ready: int | None) -> CardView:
         matters=_matters(running, why, takes), ready_at=ready if running else None, out=trip.people if trip else (),
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
-        work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=CardTap.START if Wait.TAP in why else None)
+        work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=_one_tap(town, card, why))
+
+
+def _one_tap(town: Town, card: Card, why: tuple[Wait, ...]) -> CardTap | None:
+    if not isinstance(card.doer, ByParty) or card.at_share:
+        return CardTap.START if Wait.TAP in why else None
+    if comes_off(town, card):
+        return CardTap.STOP
+    return CardTap.START if Wait.PARTY in why and not card.doer.least and not not_built(card) else None
 
 
 def _changes(state: CardState, takes: Mapping[StoreId, int], could: bool, looked: CardLook | None) -> tuple[CardChange, ...]:
