@@ -198,6 +198,8 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - Spoiling is taken at dawn, from what the night's use has left and before the night's income arrives. Where two such rates act on the same food the larger is used, and they never add up. One that is `per: season` is taken once in each season its `when` names, at the first dawn it holds.
 - What hurts, marks or cracks is rolled once for each dawn after a day the player looked in, and never for days away.
 - `after` on a rate that pays once is `{"rate", "days"}`: it pays at that many dawns after the hours of the rate it names, one of the same sheet, are worked off.
+- `person` in a rate's `acts` is for one that acts only on a trip that person is on.
+- A cap that is lowered takes nothing out of the store: what is over it stays until it is used, and nothing more comes in till then.
 - `every` in a rate's `acts` is for one that comes round at more than a dawn: `"per": "day", "every": 2` acts at every second dawn. Marian's trips are counted from `seen:charcoal_down` whatever is answered later, and she makes them only while she is at the patch, in town or at the post.
 - `days` is for how many days a rate acts from when its `when` first holds, once in the game. Days while the `when` doesn't hold aren't used up.
 - `from` on a rate names the store it comes out of, or what supplies an amount that is `game`. `pool` names the rate that says how much this one can move in all, as on a standing card.
