@@ -5,8 +5,9 @@ import pytest
 import sheet_model
 
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.game.calendar import LONG_AWAY
 from tests.design.design_sheets import SHEETS
-from tests.story.reader_visits import Compared, compare
+from tests.story.reader_visits import VISITS, Compared, compare
 
 STRETCHES = tuple(sorted(p.parent.name for p in SHEETS.glob("*/stretch.json")))
 
@@ -25,7 +26,16 @@ def play(made: Catalogue, stretch: str, player: int) -> list[Compared]:
 def test_the_reader_and_the_game_play_the_same_scenes(made: Catalogue, stretch: str) -> None:
     visits = play(made, stretch, 1)
     assert not [v for v in visits if "fault" in v.why()]
-    assert len(visits) == 8 and any(v.game for v in visits)
+    assert len(visits) == len(VISITS) and any(v.game for v in visits)
+    assert all(v.away >= LONG_AWAY or not v.home for v in visits)
+
+
+def test_en25_the_days_away_and_the_stretch_pick_what_is_said_on_coming_home(made: Catalogue) -> None:
+    """After 3, 14 and 60 days away, in the first stretch of each act."""
+    first = {s.act: s.id for s in reversed(made.stretches)}
+    openers = [tuple(v.home[0] for v in play(made, stretch, 1) if v.away in (3, 14, 60) and v.home) for stretch in first.values()]
+    assert all(len(said) == 3 for said in openers) and len(set(openers)) > 1
+    assert any(len(set(said)) == 3 for said in openers)
 
 
 @pytest.mark.parametrize(("why", "stretch", "player"), (("EN15", "ii-4", 0), ("319", "i-3", 7), ("EN12", "v-6", 1), ("EN19", "ii-2", 0)))

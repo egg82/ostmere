@@ -25,8 +25,8 @@ from tests.story.small import World, names, new
 
 LONG_AGO = 60
 """Days before the first visit compared when everything in the earlier stretches happened."""
-VISITS = (0, 0, 0, 3, 0, 0, 14, 0)
-"""Days away before each visit compared. The second return comes once `just_back` can hold again."""
+VISITS = (0, 0, 0, 3, 0, 0, 14, 0, 60)
+"""Days away before each visit compared. Each later return comes once `just_back` can hold again."""
 MISSED = 0.2
 CALENDAR = (StateId("away"), StateId("just_back"))
 
@@ -38,11 +38,15 @@ class Compared:
     """The reader's, then with each of reader_rules.RULES added to it."""
     game: tuple[str, ...]
     reader: tuple[str, ...] = ()
+    home: tuple[str, ...] = ()
+    """The game's coming-home lines, and the reader's (EN25)."""
+    reader_home: tuple[str, ...] = ()
 
     def why(self) -> list[str]:
         """The rules that change what the reader plays, and `fault` if the game's differs from the reader's with all of them."""
         changed = [rule for rule, before, after in zip(RULES, self.by_rules[:-1], self.by_rules[1:], strict=True) if before != after]
-        return [*changed, *(["fault"] if self.game != self.by_rules[-1] or self.reader != self.by_rules[0] else [])]
+        same = self.game == self.by_rules[-1] and self.reader == self.by_rules[0] and self.home == self.reader_home
+        return [*changed, *([] if same else ["fault"])]
 
 
 class Economy(World):
@@ -62,17 +66,17 @@ class Watched(Table):
 
     def __init__(self, sheets: list[Sheet], run: Run, game: Callable[["Watched"], Compared]) -> None:
         self.game, self.compared = game, list[Compared]()
-        self.finished, self.played = list[Finish](), list[str]()
+        self.finished, self.played, self.home = list[Finish](), list[str](), list[str]()
         self.away_before = self.away_now = 0
         self.copied: Compared | None = None
         super().__init__(sheets, run)
 
     def visit(self, order: list[str], away: int = 0) -> str:
-        self.finished, self.played, self.copied = [], list[str](), None
+        self.finished, self.played, self.home, self.copied = [], list[str](), list[str](), None
         self.away_before, self.away_now = int(str(self.run.states["away"])), away
         page = super().visit(order, away)
         assert self.copied is not None
-        self.compared.append(replace(self.copied, reader=tuple(self.played)))
+        self.compared.append(replace(self.copied, reader=tuple(self.played), reader_home=tuple(self.home)))
         return page
 
     def finish(self, card: Record, stage: int) -> None:
@@ -82,7 +86,13 @@ class Watched(Table):
     def say(self, where: str) -> None:
         if where == "return":
             self.copied = self.game(self)
+            self.home = [x["id"] for x in self.slot(where) if x["text"] and (x["seq"] != 2 or self._built())]
         super().say(where)
+
+    def _built(self) -> bool:
+        """Something was finished while the player was away that has a name to be told by. The reader says so either way."""
+        stages = {c["id"]: c["stages"] for s in self.sheets for c in s["play"]}
+        return any(f"built:{f.card}" in self.book.slots and f.stage >= (stages[f.card] or 1) for f in self.finished)
 
     def scenes(self) -> None:
         self.copied = self.copied or self.game(self)
@@ -135,7 +145,7 @@ def _upto(made: Catalogue, sheets: list[Sheet]) -> Catalogue:
 def _game(book: Catalogue, table: Watched, ruled: Ruled) -> Compared:
     jobs = {p: c["id"] for c in table.cards() if table.run.stages.get(c["id"], 0) < (c["stages"] or 1) for p in table.run.sent.get(c["id"], [])}
     got = visit(_save(book, table), book, _now(table.run), Asks.OPENS, Economy(table.run, jobs).seam())
-    return Compared(table.away_now, ruled.by_rules(table.run, jobs), tuple(names(got)))
+    return Compared(table.away_now, ruled.by_rules(table.run, jobs), tuple(names(got)), home=tuple(x.line for x in got.home))
 
 
 def _untold(book: Catalogue, run: Run, finished: list[Finish]) -> list[Finish]:
