@@ -19,7 +19,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.YIELD: {"times": 1, "hand_hours": 2, "percent": 2}},
     "L3": {On.FLOOR: {"floor": 3}},
     "E4": {On.STORE: {"every": 5}},
-    "E5": {On.CAP: {"people": 23, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 10},
+    "E5": {On.CAP: {"people": 23, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 8},
            On.STORE: {"counted": 14}, On.YIELD: {"fraction": 2}},
     "E10": {On.CAP: {"season": 12, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 11},
             On.STORE: {"loads": 3, "fires season": 8}, On.YIELD: {"fires season": 2, "times": 1, "fraction": 1}},
@@ -77,7 +77,7 @@ def kind(effect: Effect) -> str | None:
         return "elsewhere"
     if effect.out_of is not None:
         return "from"
-    if any(isinstance(t, CrewTarget | Measured) for t in effect.each):
+    if any(isinstance(t, Measured) or isinstance(t, CrewTarget) and effect.on is On.CAP for t in effect.each):
         return "counted"
     if effect.op in (Do.TIMES, Do.DIVIDE) and effect.on in (On.STORE, On.YIELD) or effect.op is Do.SET and effect.on is On.STORE:
         return "level" if effect.on is On.STORE else "times"
