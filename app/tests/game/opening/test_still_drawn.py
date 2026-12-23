@@ -15,7 +15,7 @@ from ashfall_app.design.ids import BeatId, PlaceId, StateId
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import advance
-from ashfall_app.game.drawn import Light
+from ashfall_app.game.drawn import Light, PieceView
 from ashfall_app.game.joint import facts_of, settled
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
@@ -57,6 +57,12 @@ def put_so(save: Save, *seen: str, stages: Mapping[str, int] | None = None, stat
     return replace(save, economy=replace(save.economy, cards=cards), story=story)
 
 
+def fire_lights(save: Save, light: Light) -> list[PieceView]:
+    got = picture(compiled(), facts_of(save, compiled(), Seam()), PlaceId("town"), light)
+    assert got is not None
+    return [p for p in got.pieces if p.piece == "fire_light"]
+
+
 @pytest.mark.parametrize("light", [Light.DAY, Light.NIGHT])
 def test_what_was_built_stands_over_the_hand_over_until_its_until_holds_and_again_if_that_stops(light: Light) -> None:
     book = with_larder()
@@ -83,6 +89,23 @@ def test_the_fire_is_the_same_over_the_hand_over(light: Light) -> None:
     seen = [picture(compiled(), facts_of(save, compiled(), Seam()), PlaceId("town"), light) for save in (was, over(was))]
     fires = [[p for p in got.pieces if p.piece == "opened_fire"] for got in seen if got is not None]
     assert fires[0] and fires[0] == fires[1]
+
+
+@pytest.mark.parametrize("backed", [0, 1])
+@pytest.mark.parametrize("light", [*Light])
+def test_the_fires_light_is_the_same_over_the_hand_over(light: Light, backed: int) -> None:
+    was = put_so(before("base"), stages={"ring_it": 1, "strike_fire": 1, "build_fireback": backed})
+    lights = [fire_lights(save, light) for save in (was, over(was))]
+    assert len(lights[0]) == 1 and lights[0] == lights[1]
+
+
+@pytest.mark.parametrize("light", [*Light])
+def test_the_light_has_the_firebacks_shadow_for_as_long_as_the_fireback_stands(light: Light) -> None:
+    lit = put_so(before("base"), stages={"ring_it": 1, "strike_fire": 1})
+    bare, backed = (over(put_so(lit, stages={"build_fireback": n})) for n in (0, 1))
+    assert fire_lights(bare, light) != fire_lights(backed, light)
+    hearths = [put_so(backed, stages={"clay_hearth": n}) for n in (1, 2, 3)]
+    assert [fire_lights(save, light) for save in hearths] == [fire_lights(bare, light)] * 3
 
 
 def test_a_scene_record_that_no_row_names_ends_with_the_opening() -> None:
@@ -153,7 +176,7 @@ def test_the_woodstack_never_goes() -> None:
     assert "opened_woodstack" in drawn(put_so(now, *compiled().beats), compiled())
 
 
-APART = {"clay_hearth": {"worn_ground", "fireback", "i-1/camp_fire", "i-1/ground_glow"}}
+APART = {"clay_hearth": {"worn_ground", "fireback", "i-1/camp_fire", "i-1/ground_glow", "hearth_light"}}
 """By spot, the records that are drawn at it together and are different things. Two at a spot that aren't here are one thing twice."""
 
 
