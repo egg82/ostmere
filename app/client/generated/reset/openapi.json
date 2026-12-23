@@ -2213,11 +2213,12 @@
         "type": "object"
       },
       "Layer": {
-        "description": "What a drawing is laid with. The order here is the order they are drawn in, and the foot only orders one with another in\nthe same layer (people are with STANDING).",
+        "description": "What a drawing is laid with. The order here is the order they are drawn in, and the foot only orders one with another in\nthe same layer (people are with STANDING). What lies in GROUND is in its records' order, the oldest lowest.",
         "enum": [
           "ground",
           "ground_light",
           "standing",
+          "flame",
           "light"
         ],
         "title": "Layer",
@@ -2225,6 +2226,7 @@
       },
       "Light": {
         "enum": [
+          "dark",
           "night",
           "morning",
           "day",
@@ -3418,7 +3420,7 @@
             "type": "integer"
           },
           "y": {
-            "description": "Its foot. A piece further down is drawn over one further up in the same layer.",
+            "description": "Its foot. A piece further down is drawn over one further up in the same layer, but the `ground` layer's are drawn in the order that they are listed in.",
             "title": "Y",
             "type": "integer"
           },

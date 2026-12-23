@@ -17,9 +17,13 @@
 .picture-drawn > .toned { filter: saturate(.55); }
 /* light brightens what it falls on, as today's scene blends it; a fire's is over the wash, so the night doesn't dim it */
 .picture-drawn > .glow, .picture-lit { mix-blend-mode: screen; }
-.picture-lit { pointer-events: none; }
+.picture-burning, .picture-lit { pointer-events: none; }
 .picture-drawn > .unseen { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 15px; font-weight: 500; color: var(--ink-hi); background: var(--raise); box-shadow: 0 0 0 2px var(--bg); }
 .wash { position: absolute; inset: 0; pointer-events: none; }
+/* one light goes over to the next as today's does (scene/manifest.ts, GRADE_S), while it is the same picture */
+.picture.eases > .picture-drawn { transition: filter 2.5s linear; }
+.picture.eases > .wash { transition: background-color 2.5s linear; }
+.picture[data-light="dark"] > .wash { background: rgba(12, 16, 30, .24); }
 .picture[data-light="night"] > .wash { background: rgba(16, 22, 44, .45); }
 .picture[data-light="morning"] > .wash { background: rgba(214, 190, 150, .14); }
 .picture[data-light="dusk"] > .wash { background: rgba(96, 44, 30, .3); }
@@ -77,6 +81,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .said, .tap-mark::before { animation: none; }
+  .picture.eases > .picture-drawn, .picture.eases > .wash { transition: none; }
   .here { animation: here-still .6s linear; }
 }
 @keyframes here-still { 0%, 90% { outline: 3px solid var(--ink-hi); outline-offset: 3px; } }

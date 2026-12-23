@@ -116,9 +116,9 @@ def counting(r: Said, at: str = "") -> Said:
 
 def stretches() -> Iterable[Pair]:
     for (_, r), s in zip(in_order("stretch"), compiled().stretches, strict=True):
-        plain = {k: v for k, v in said("stretch", r).items() if k != "closes"} | ({"second_day": condition(r["second_day"])} if "second_day" in r else {})
+        plain = {k: v for k, v in said("stretch", r).items() if k != "closes"} | {k: condition(r[k]) for k in ("second_day", "dark_until") if k in r}
         yield s.id, plain, full({"id": s.id, "opens": back.when(s.opens), "ends": back.when(s.ends), "drops_waiting": s.drops_waiting,
-                                 "second_day": s.second_day and back.when(s.second_day)})
+                                 "second_day": s.second_day and back.when(s.second_day), "dark_until": s.dark_until and back.when(s.dark_until)})
 
 
 def states() -> Iterable[Pair]:

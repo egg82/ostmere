@@ -15,13 +15,22 @@ type Figure = Picture["figures"][number] & { toned?: boolean };
 type Spot = { x: number; y: number };
 
 /** How much of the day's light there is, for the filter today's page uses. The wash over it is css/scene.css's. */
-const DAYLIGHT: Record<Picture["light"], number> = { night: 0, dusk: 0.45, morning: 0.8, day: 1 };
+const DAYLIGHT: Record<Exclude<Picture["light"], "dark">, number> = { night: 0, dusk: 0.45, morning: 0.8, day: 1 };
+
+/** Today's `dark` (tools/scene/frame/grades.py). */
+const DARK = "brightness(0.5) saturate(0.6) contrast(1.1)";
+
+export const filterFor = (light: Picture["light"]): string => light === "dark" ? DARK : lightFilter("none", DAYLIGHT[light]);
+
+/** The light's own word. The words have none for the opening's dark, which is read out as the night. */
+export const lightWord = (light: Picture["light"]): Exclude<Picture["light"], "dark"> => light === "dark" ? "night" : light;
 
 export class Pictured {
   readonly node = el("div", "picture");
   private readonly drawn = el("div", "picture-drawn");
   private readonly mark = el("button", "tap-mark");
   private readonly lit = el("div", "picture-drawn picture-lit");
+  private readonly burning = el("div", "picture-drawn picture-burning");
   private readonly loops = new Loops();
   private readonly lights = new Lights();
   private picture: Picture | null = null;
@@ -35,20 +44,21 @@ export class Pictured {
     this.mark.tabIndex = -1;   // the button with the thing's name does the same, and is the one that is read out
     this.mark.setAttribute("aria-hidden", "true");
     this.mark.addEventListener("click", () => this.onTap());
-    this.lit.setAttribute("aria-hidden", "true");
-    this.node.append(this.drawn, el("div", "wash"), this.lit, this.mark);
+    for (const part of [this.burning, this.lit]) part.setAttribute("aria-hidden", "true");
+    this.node.append(this.drawn, el("div", "wash"), this.burning, this.lit, this.mark);
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => this.fit()).observe(this.node);
   }
 
   /** `light` is the light's own word, for a screen reader. Null: there is none to say. No picture: nothing is shown. */
   draw(picture: Picture | null, light: string | null): void {
+    this.node.classList.toggle("eases", picture !== null && this.picture?.drawing === picture.drawing);
     this.picture = picture;
     this.node.hidden = picture === null;
     if (!picture) return;
     this.node.dataset.light = picture.light;
     this.drawn.setAttribute("aria-label", light === null ? picture.shows : `${picture.shows}, ${light}`);
-    for (const part of [this.drawn, this.lit]) Object.assign(part.style, { width: `${picture.width}px`, height: `${picture.height}px` });
-    this.drawn.style.filter = lightFilter("none", DAYLIGHT[picture.light]);
+    for (const part of [this.drawn, this.burning, this.lit]) Object.assign(part.style, { width: `${picture.width}px`, height: `${picture.height}px` });
+    this.drawn.style.filter = filterFor(picture.light);
     const still = this.loops.still();
     const stood = ordered([
       ...picture.pieces.map((p) => ({ x: p.x, y: p.y, layer: p.layer, srcs: filesOf(p, still).map((file) => this.art.piece(p.piece, file)), loop: p.loop, who: null })),
@@ -61,7 +71,8 @@ export class Pictured {
         return img;
       }) };
     });
-    this.drawn.replaceChildren(image("ground", this.art.drawing(picture.drawing)), ...stood.filter((s) => s.layer !== "light").flatMap((s) => s.frames));
+    this.drawn.replaceChildren(image("ground", this.art.drawing(picture.drawing)), ...stood.filter((s) => s.layer !== "flame" && s.layer !== "light").flatMap((s) => s.frames));
+    this.burning.replaceChildren(...stood.filter((s) => s.layer === "flame").flatMap((s) => s.frames));
     const lights = stood.filter((s) => s.layer === "light").flatMap((s) => s.frames);
     this.lit.replaceChildren(...lights);
     this.lights.show(lights);
@@ -87,7 +98,7 @@ export class Pictured {
     this.node.style.maxHeight = this.node.clientWidth > 0 ? `${picture.height * least(this.node.clientWidth, [picture.width, picture.height])}px` : "";   // no taller than its whole width allows: nothing at the sides is cut
     const middle = spot ?? picture.focus ?? { x: picture.width / 2, y: picture.height / 2 };
     const at = cover([this.node.clientWidth, this.node.clientHeight], [picture.width, picture.height], [middle.x, middle.y]);
-    this.drawn.style.transform = this.lit.style.transform = `translate(${at.left}px, ${at.top}px) scale(${at.scale})`;
+    this.drawn.style.transform = this.burning.style.transform = this.lit.style.transform = `translate(${at.left}px, ${at.top}px) scale(${at.scale})`;
     if (!spot) return;
     const half = this.mark.offsetWidth / 2;   // the ring stays whole when its thing is at the edge
     const within = (value: number, room: number): number => Math.max(half, Math.min(room - half, value));

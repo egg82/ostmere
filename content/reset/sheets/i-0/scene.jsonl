@@ -9,3 +9,4 @@
 {"id": "stones", "at": "RUBBLE", "when": "first_scavenge_opening", "day": "the first stones carried in", "night": "as by day", "art": "tools/scene, as today", "spot": "rubble"}
 {"id": "ground_glow", "at": "under the ash round the fire", "when": "seen:t_nightfall", "day": null, "night": "a dull red in the cracks", "art": "tools/scene, as today", "spot": "clay_hearth", "until": "seen:t_morning"}
 {"id": "fire_light", "at": "over everything round the fire", "when": "done:strike_fire", "day": "the fire's light on the ground", "night": "stronger, in the dark", "art": "tools/scene, as today", "spot": "clay_hearth"}
+{"id": "worn_ground", "at": "the ring round the fire and the ways out of it", "when": "cart_news", "day": "trodden paths", "night": "as by day", "art": "tools/scene/grounds, the shapes marked `worn`", "spot": "clay_hearth"}

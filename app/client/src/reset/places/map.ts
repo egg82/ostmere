@@ -2,7 +2,7 @@
 // with its name beside it to tap, where there is room for one; the list under the map has them all.
 import { crosses, type Box } from "../../game/book/maplayout";
 import { el, keyed, setText, tapFeedback } from "../../ui/dom";
-import { Pictured } from "../scene/picture";
+import { lightWord, Pictured } from "../scene/picture";
 import type { ScreenContext, View } from "../shell/screen";
 import { pageOf } from "../talk/leads";
 
@@ -89,7 +89,7 @@ export class DrawnMap {
     this.size = picture;
     this.said(this.title, sheet.title, this.ctx.fresh.marked(sheet.sheet, sheet.new));
     this.picture.node.style.aspectRatio = `${picture.width} / ${picture.height}`;
-    this.picture.draw(picture, this.ctx.word(picture.light));
+    this.picture.draw(picture, this.ctx.word(lightWord(picture.light)));
     // the order they are read in: from the top, then from the left
     this.marks = sheet.marks.filter((m) => pageOf(view, { to: "place", id: m.place, words: m.name }) ?? view.roads.some((r) => r.road === m.place))
       .sort((a, b) => a.y - b.y || a.x - b.x);

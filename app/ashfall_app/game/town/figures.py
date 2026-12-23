@@ -1,5 +1,6 @@
 """Who stands where in a picture (SC59): each person's first record that holds, one side of it, and a seat at its spot."""
 from collections.abc import Collection, Mapping, Sequence
+from typing import cast
 from dataclasses import dataclass
 from enum import Enum
 from ...design.catalogue import Catalogue
@@ -8,7 +9,7 @@ from ...design.conditions import ALWAYS, Case, Cases, Facts
 from ...design.evaluate import first
 from ...design.ids import PersonId, StateId
 from ...design.records import Company, Screen
-from ...design.sides import TOWN, parts, point, told, words
+from ...design.sides import TOWN, listed, parts, point, told, words
 from ..drawn import FigureView, Layer
 
 
@@ -82,6 +83,11 @@ def feet_of(rows: Sequence[Screen]) -> dict[str, tuple[int, int]]:
 def layers_of(rows: Sequence[Screen]) -> dict[str, Layer]:
     """What the rows of `scenes` lay their drawings with, where one doesn't stand."""
     return {r.id: Layer(r.fields["layer"]) for r in rows if "layer" in r.fields}
+
+
+def burns_of(rows: Sequence[Screen]) -> dict[tuple[str, str], str]:
+    """By a row of `scenes` and a state of its drawing: the state that has only what burns in it, which is drawn over it."""
+    return {(r.id, b["state"]): b["flames"] for r in rows for b in cast(tuple[Mapping[str, str], ...], listed(r.fields.get("burns")))}
 
 
 def sprite(person: PersonId, record: Screen) -> str:

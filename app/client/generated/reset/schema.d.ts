@@ -749,15 +749,15 @@ export interface components {
         /**
          * Layer
          * @description What a drawing is laid with. The order here is the order they are drawn in, and the foot only orders one with another in
-         *     the same layer (people are with STANDING).
+         *     the same layer (people are with STANDING). What lies in GROUND is in its records' order, the oldest lowest.
          * @enum {string}
          */
-        Layer: "ground" | "ground_light" | "standing" | "light";
+        Layer: "ground" | "ground_light" | "standing" | "flame" | "light";
         /**
          * Light
          * @enum {string}
          */
-        Light: "night" | "morning" | "day" | "dusk";
+        Light: "dark" | "night" | "morning" | "day" | "dusk";
         /**
          * Line
          * @description One line. A tap shows the next; nothing goes by itself.
@@ -1169,7 +1169,7 @@ export interface components {
             x: number;
             /**
              * Y
-             * @description Its foot. A piece further down is drawn over one further up in the same layer.
+             * @description Its foot. A piece further down is drawn over one further up in the same layer, but the `ground` layer's are drawn in the order that they are listed in.
              */
             y: number;
             /** @description The layers are drawn in the order that they are listed in. People stand. */

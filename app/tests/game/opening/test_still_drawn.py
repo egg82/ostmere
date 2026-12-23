@@ -69,6 +69,14 @@ def test_what_was_built_stands_over_the_hand_over_until_its_until_holds_and_agai
     assert "opened_larder" in drawn(put_so(built, stages={"clay_hearth": 0}), book, light)
 
 
+@pytest.mark.parametrize("light", [Light.DARK, Light.DAY, Light.NIGHT])
+def test_the_ground_is_worn_once_the_opening_has_ended_and_ever_after(light: Light) -> None:
+    was = before("base")
+    now = over(was)
+    later = put_so(now, "K3", "B5", "B16")
+    assert [("worn_ground" in drawn(save, compiled(), light)) for save in (was, now, later)] == [False, True, True]
+
+
 def test_a_scene_record_that_no_row_names_ends_with_the_opening() -> None:
     was = put_so(before("base"), stages={"ring_it": 1})
     fire = [r for r in with_larder().screens if r.kind == "scene" and r.id == "i-0/camp_fire"]
@@ -112,7 +120,7 @@ def ended(save: Save, name: str) -> Save | None:
 
 def test_the_rows_are_those_of_the_ruling() -> None:
     drawn_after = {r["id"] for r in rows("carried") if r["keeps"] == "outlives"} & {r["id"] for r in rows("scene")}
-    assert drawn_after == set(BUILT)
+    assert drawn_after == {*BUILT, "worn_ground"}
 
 
 @pytest.mark.parametrize("name", BUILT)
@@ -136,7 +144,7 @@ def test_the_woodstack_never_goes() -> None:
     assert "opened_woodstack" in drawn(put_so(now, *compiled().beats), compiled())
 
 
-APART = {"clay_hearth": {"fireback", "i-1/camp_fire", "i-1/ground_glow"}}
+APART = {"clay_hearth": {"worn_ground", "fireback", "i-1/camp_fire", "i-1/ground_glow"}}
 """By spot, the records that are drawn at it together and are different things. Two at a spot that aren't here are one thing twice."""
 
 

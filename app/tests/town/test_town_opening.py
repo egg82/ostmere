@@ -3,7 +3,10 @@ from typing import Any
 
 import pytest
 
+from ashfall_app.economy.plan import NIGHTFALL
+from ashfall_app.game.calendar import Calendar
 from ashfall_app.game.drawn import Light
+from ashfall_app.game.town import town_light
 from tests.design.design_sheets import compiled
 from tests.town import sheets
 
@@ -22,3 +25,13 @@ def test_the_player_is_where_the_opening_has_them_by(state: dict[str, Any], stan
     seen = sheets.look(compiled(), light=light, state__player_is="town", **state)
     assert seen is not None
     assert [(f.pose, f.x, f.y) for f in seen.figures if f.person == "player"] == [stands]
+
+
+@pytest.mark.parametrize(("after_dawn", "ordinary"), [(0, Light.DAY), (NIGHTFALL, Light.NIGHT)])
+@pytest.mark.parametrize(("state", "dark"), [({}, True), ({"done__look_around": True}, False), ({"cart_news": True}, False)])
+def test_it_is_dark_until_the_player_has_looked_round_whatever_the_hour_and_never_after_the_opening(
+        state: dict[str, Any], dark: bool, after_dawn: int, ordinary: Light) -> None:
+    made, dawn = compiled(), 50_000
+    known = {f"state__{k}" if k == "cart_news" else k: v for k, v in state.items()}
+    seen = town_light(made, sheets.facts(made, **known), Calendar(first_dawn=dawn, dawns=1), dawn + after_dawn)
+    assert seen is (Light.DARK if dark else ordinary)

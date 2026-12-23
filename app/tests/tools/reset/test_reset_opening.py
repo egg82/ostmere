@@ -104,8 +104,9 @@ def test_a_planted_fault_is_found(tree: Path, name: str) -> None:
     assert any(said in w for w in wrong(tree)), wrong(tree)[:5]
 
 
-@pytest.mark.parametrize(("stretch", "found"), [("i-0", "no state called 'gone'"), ("i-1", "`second_day` is for the opening alone")])
-def test_the_second_day(tree: Path, stretch: str, found: str) -> None:
+@pytest.mark.parametrize("field", ["second_day", "dark_until"])
+@pytest.mark.parametrize(("stretch", "found"), [("i-0", "{}: no state called 'gone'"), ("i-1", "`{}` is for the opening alone")])
+def test_a_condition_of_the_opening_alone(tree: Path, stretch: str, found: str, field: str) -> None:
     path = tree / stretch / "stretch.json"
-    path.write_text(json.dumps(json.loads(path.read_text(encoding="utf-8")) | {"second_day": "gone"}), encoding="utf-8")
-    assert any(found in w for w in wrong(tree))
+    path.write_text(json.dumps(json.loads(path.read_text(encoding="utf-8")) | {field: "gone"}), encoding="utf-8")
+    assert any(found.format(field) in w for w in wrong(tree))

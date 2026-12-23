@@ -17,6 +17,8 @@ FIELDS = {
              "told told.state told.opens told.tone told.rate",
     "carried": "keeps id to amount back leaves until",
 }
+WHENS = ("second_day", "dark_until")
+"""The conditions that stretch.json has for the opening alone."""
 PARTS = ("book", "mix", "ring", "ledger", "craft")
 """The parts of the page that open bit by bit, each with a `screen` record."""
 MEASURES = {"store": "store", "skill": "skill", "practice": "skill", "need": None, "running": "card"}
@@ -50,8 +52,7 @@ def problems(sheets: list[Sheet], ui: list[Record], targets: list[Record], root:
 def _elsewhere(sheet: Sheet, root: Path) -> Iterator[str]:
     there = {p.name for p in (root / sheet.id).glob("*.jsonl")}
     yield from (f"{kind}.jsonl is for the opening alone" for kind in (*OWN, *LENT) if f"{kind}.jsonl" in there)
-    if "second_day" in sheet.head:
-        yield "`second_day` is for the opening alone"
+    yield from (f"`{field}` is for the opening alone" for field in WHENS if field in sheet.head)
     for kind, field in (("play", "passes"), ("play", "glows"), ("rates", "same_pace")):
         yield from (f"{kind} {r['id']}: `{field}` is for the opening alone" for r in sheet[kind] if field in r)
 
@@ -59,7 +60,7 @@ def _elsewhere(sheet: Sheet, root: Path) -> Iterator[str]:
 def _opening(sheet: Sheet, names: Names, ids: Ids, root: Path) -> Iterator[str]:
     known = {f"{k}.jsonl" for k in (*FILES, *OWN, *LENT)}
     yield from (f"no such kind of file: {p.name}" for p in sorted((root / sheet.id).glob("*.jsonl")) if p.name not in known)
-    yield from (f"second_day: {w}" for w in names.wrong(sheet.head.get("second_day", "always")))
+    yield from (f"{field}: {w}" for field in WHENS for w in names.wrong(sheet.head.get(field, "always")))
     yield from (f"beat {b['id']} lands now, so it can't be at_once or repeat" for b in sheet["beats"] if b["lands"] == "now" and (b.get("at_once") or b.get("repeats")))
     for card in sheet["play"]:
         yield from (f"card {card['id']}: {w}" for w in _passes(card))
