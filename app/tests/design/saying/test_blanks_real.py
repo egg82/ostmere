@@ -1,15 +1,19 @@
 """EN73 on the real catalogue: every name a sum has is worked out or owed by a later item, and where no run can change a number the
 game and the sheets' own reader (tools/reset_sheets/sums/values.py) give the same one."""
+from dataclasses import replace
 from fractions import Fraction
 
 from sums.values import value
 from test_catalogue_sums import index
+from tests.story import small as story
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.facts import KeptFacts
-from ashfall_app.design.saying.sums import READ, NoNumber, comes_to
+from ashfall_app.design.saying.sums import READ, Answer, NoNumber, comes_to
 from ashfall_app.design.sum_language import Num, Ref, nodes
-from ashfall_app.economy.saying.numbers import HEADS, KINDS
+from ashfall_app.economy.saying.numbers import HEADS, KINDS, NAMED
+from ashfall_app.economy.state import CardState
+from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import new_save
 from ashfall_app.game.blanks import GAME, OWED, numbers, owed
 from ashfall_app.game.joint import facts_of
@@ -24,7 +28,7 @@ def refs(book: Catalogue) -> dict[str, Ref]:
 
 def sourced(ref: Ref) -> bool:
     if ref.kind in ("game", "people"):
-        return ref.parts[0] in (GAME if ref.kind == "game" else HEADS)
+        return ref.parts[0] in ({*GAME, *NAMED} if ref.kind == "game" else HEADS)
     return ref.kind in STORY or ref.kind in KINDS
 
 
@@ -62,3 +66,16 @@ def test_a_number_no_run_changes_is_the_one_the_sheets_reader_gives(made: Catalo
     assert seen > 500
     assert wrong == []
     assert comes_to(Num("0.5"), facts, ask, lambda state, value: "") == Fraction(1, 2)
+
+
+def test_the_towns_named_numbers_are_worked_out_from_the_real_sheets(made: Catalogue) -> None:
+    save = new_save(made, 7, 20 * 3600)
+
+    def asked(name: str, **states: str) -> Answer:
+        at = story.with_states(save, **states)
+        cards = {**at.economy.cards, CardId("seed_ground"): CardState(stage=1)}
+        at = replace(at, economy=replace(at.economy, cards=cards))
+        return numbers(at, made, Seam())(facts_of(at, made, Seam()))(Ref("game", (name,), f"game:{name}"))
+    assert [asked(n) for n in ("gate_people", "steep_roofs_missing", "beds_planted", "fire_burn_night")] == [5, 4, 0, 24]
+    assert [asked("bed_beds", mary_digs=way, o_mary=said) for way, said in (("stone", "stone"), ("stream", "stream"), ("stream", "left"))] == [
+        2, 3, 2]

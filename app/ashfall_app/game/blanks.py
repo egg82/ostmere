@@ -9,6 +9,7 @@ from ..design.saying.sums import Answer, NoNumber, Numbers
 from ..design.sum_language import Ref
 from ..story.lines import fill
 from ..story.reading import Working
+from ..story.state import Season
 from .calendar import Calendar, since
 from .joint import facts_of
 from .known import Seam
@@ -16,19 +17,20 @@ from .save import Save
 
 GAME: Mapping[str, Callable[[Save], Answer]] = {
     "days_played": lambda save: Fraction(_dawn(save.calendar)),
+    "season_days_left": lambda save: _number(season_left(save)),
 }
-"""One row for each `game:` name that is built."""
+"""One row for each `game:` name that is built from the calendar or the story. economy/saying/numbers.py's NAMED has the town's."""
 
 OWED: Mapping[str, tuple[str, ...]] = {
     "E6": tuple("""
         odds: game:odds_door""".split()),
     "E8": tuple("""
-        game:card_ready game:full_store game:meals_run_out game:days_till_short_four game:days_courses_up
+        game:card_ready game:full_store game:full_store_hands game:meals_run_out game:days_till_short_four game:days_courses_up
         game:nights_to_sixth""".split()),
     "E9": tuple("""
-        game:fire_burn_night game:near_trees_left game:short_of game:full_store_hands game:wood_out_list game:gate_people
-        game:steep_roofs_missing game:laid_up_days game:season_days_left game:bed_beds game:herd_deer game:cellar_room
-        game:beds_planted game:beds_dead_pool game:meals_eaten_day game:meals_made_day game:days_since_post_stage
+        game:near_trees_left game:short_of game:wood_out_list 
+        game:laid_up_days game:herd_deer game:cellar_room
+        game:beds_dead_pool game:meals_eaten_day game:meals_made_day game:days_since_post_stage
         game:rest_days_edith game:rest_days_martin game:pack_size game:days_to_clear_end game:fire_meals_saved game:map_sheets
         game:rope_people people:sleeping_loft game:days_digging_ore game:iron_could_make game:shift_digging game:axe_users
         game:panes_whole game:fathoms_pin_to_bottom game:fathoms_coil game:fathoms_top_to_pin game:made_today_player
@@ -74,6 +76,19 @@ OWED: Mapping[str, tuple[str, ...]] = {
 says one shows story/lines.py's UNKNOWN."""
 
 
+def season_left(save: Save) -> int | None:
+    """Days left in the season's count, None before its sign."""
+    clock = save.story.season
+    counting = clock.phase is Season.COUNTING and clock.ends_dawn is not None
+    return max(0, clock.ends_dawn - save.calendar.days) if counting and clock.ends_dawn is not None else None
+
+
+def _number(n: int | None) -> Fraction:
+    if n is None:
+        raise NoNumber("nothing counts it")
+    return Fraction(n)
+
+
 def _dawn(calendar: Calendar) -> int:
     return since(calendar).dawn
 
@@ -92,7 +107,7 @@ def numbers(save: Save, catalogue: Catalogue, seam: Seam) -> Numbers:
         def ask(ref: Ref) -> Answer:
             if (item := owed(ref)) is not None:
                 raise NoNumber(f"{ref.text} is owed by {item}")
-            return GAME[ref.parts[0]](save) if ref.kind == "game" else asked(ref)
+            return GAME[ref.parts[0]](save) if ref.kind == "game" and ref.parts[0] in GAME else asked(ref)
         return ask
     return read
 

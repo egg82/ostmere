@@ -7,9 +7,9 @@ from functools import cached_property
 from ...design.cards import ByParty, Card, Standing
 from ...design.catalogue import Catalogue
 from ...design.conditions import Facts
-from ...design.effects import Effect, StoreTarget
+from ...design.effects import Effect, On, Per, StoreTarget
 from ...design.evaluate import first
-from ...design.ids import PLAYER, EffectId
+from ...design.ids import PLAYER, EffectId, PersonId
 from ...design.saying.sums import Answer, NoNumber
 from ...design.sum_index import item_key
 from ...design.sum_language import Ref
@@ -21,8 +21,9 @@ from ..changes import price as price_of
 from ..hands.gives import an_hour
 from ..loop import Instant, Loop
 from ..stages import OWN_DAYS, own_days, price
-from ..state import Economy
-from ..stores import acts_now, amount_in, cap, mouths
+from ..plan import HOURS
+from ..state import CardState, Economy
+from ..stores import DRY_WOOD, acts, acts_now, amount_in, amounts, cap, mouths
 
 HOUR, DAY = 3600, 24
 
@@ -147,7 +148,44 @@ KINDS: Mapping[str, Callable[[TownNumbers, Ref], Answer]] = {
     "store": lambda town, ref: Fraction(amount_in(town.at.town.economy, StoreId(ref.parts[0])), QUANTITY_SCALE),
     "cap": lambda town, ref: Fraction(cap(town.at.town, StoreId(ref.parts[0])), QUANTITY_SCALE),
     "people": lambda town, ref: _there(HEADS.get(ref.parts[0]), ref)(town),
+    "game": lambda town, ref: _there(NAMED.get(ref.parts[0]), ref)(town),
 }
+def _fire_burn_night(town: TownNumbers) -> Answer:
+    """What the needs for dry wood that hold now come to over a day and its night."""
+    at = town.at.town
+    return sum((-n * (1 if e.per is Per.NIGHT else Fraction(DAY, HOURS[e.per]))
+                for e in (*at.plan.even, *at.plan.nightly) if e.on is On.NEED and acts(at, e)
+                for store, n in amounts(at, e) if store == DRY_WOOD), Fraction(0))
+
+
+def _bed_beds(town: TownNumbers) -> Answer:
+    """One stage's share of the beds a begun card pays. Of two pays that both hold, the later is the one kept."""
+    begun = [(card, [e for e, _ in card.pays if _of(e, BEDS) and town.facts.holds(e.when)])
+             for card in town.catalogue.cards.values() if card.stages and town.at.town.economy.cards.get(card.id, CardState()).stage]
+    found = [_amount(pays[-1]) / card.stages for card, pays in begun if pays and card.stages]
+    if not found:
+        raise NoNumber("no beds dug")
+    return found[-1]
+
+
+def _steep_roofs_missing(town: TownNumbers) -> Answer:
+    card = town.catalogue.cards[STEEP_ROOFS]
+    return Fraction((card.stages or 0) - town.at.town.economy.cards.get(card.id, CardState()).stage)
+
+
+def _gate_people(town: TownNumbers) -> Answer:
+    return Fraction(sum(not first(town.catalogue.people.get(who, ()), town.facts.holds) for who in AT_GATE))
+
+
+BEDS, STEEP_ROOFS = "beds", CardId("steep_roofs")
+AT_GATE = tuple(PersonId(who) for who in ("thomasina", "richard", "john", "ivo", "behind"))
+"""The sheets have no field for who stands at the gate, or for which build makes the roofs steep, so both are named here."""
+NAMED: Mapping[str, Callable[[TownNumbers], Answer]] = {
+    "fire_burn_night": _fire_burn_night, "bed_beds": _bed_beds, "steep_roofs_missing": _steep_roofs_missing,
+    "gate_people": _gate_people,
+    "beds_planted": lambda town: Fraction(amount_in(town.at.town.economy, StoreId(BEDS)), QUANTITY_SCALE),
+}
+"""One row for each `game:` name that the town works out."""
 HEADS: Mapping[str, Callable[[TownNumbers], Answer]] = {
     "eating": lambda town: Fraction(mouths(town.at.town)),
     "town": lambda town: Fraction(sum(who == PLAYER or bool(first(cases, town.facts.holds)) for who, cases in town.catalogue.people.items())),

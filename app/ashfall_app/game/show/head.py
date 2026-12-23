@@ -9,7 +9,7 @@ from ...engine.core.ids import StoreId
 from ...engine.core.segments import Segment
 from ...engine.core.units import RATE_SCALE
 from ...story.lines import speaks
-from ...story.state import Season
+from ..blanks import season_left
 from ..screen import SeasonView, StoreView
 from .desk import Desk
 
@@ -25,9 +25,8 @@ def goal(d: Desk) -> str | None:
 
 
 def season(d: Desk) -> SeasonView:
-    now, clock = d.facts.value((Fact.STATE, "season")), d.save.story.season
-    counting = clock.phase is Season.COUNTING and clock.ends_dawn is not None and not d.held
-    left = max(0, clock.ends_dawn - d.save.calendar.days) if counting and clock.ends_dawn is not None else None
+    now = d.facts.value((Fact.STATE, "season"))
+    left = None if d.held else season_left(d.save)
     return SeasonView(d.words.own.get(f"season:{now}"), (), None, left)
 
 

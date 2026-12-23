@@ -148,7 +148,7 @@ class Card:
     """The player alone works it at the share set for it, and isn't out meanwhile (EN97)."""
     spot: Cases[str] = ()
     """Where in the town its work is done. None for one done away from it, or by nobody."""
-    said: Mapping[StoreId, Fraction] = field(default_factory=dict)
+    said: Mapping[StoreId, Fraction] = field(default_factory=dict[StoreId, Fraction])
     """What a `pays` with `on: said` hands over, which something else does: only a line reads it."""
 
 
