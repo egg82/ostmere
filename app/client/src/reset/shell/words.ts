@@ -14,6 +14,11 @@ export const WORDS = [
   "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many",
   "heading/who_can_go", "send", "send_one", "go", "least_most", "need_more_people", "party_full", "nobody_going", "if_nobody",
   "waits_sent", "odds", "odds_unknown", "odds_none", "odds_sure", "party_cold", "result", "hurt", "many/meals",
+  "save", "save_new", "add", "undo", "less_share", "more_share", "type_share", "draft", "idle", "now", "after", "makes",
+  "makes_none", "your_day", "day_of", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills", "empties", "steady",
+  "store_empty", "full", "retired", "retired_mix", "heading/stores", "heading/people", "more", "less",
+  "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
+  "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no",
 ] as const;
 export type WordId = (typeof WORDS)[number];
 

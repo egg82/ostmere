@@ -29,7 +29,12 @@ OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling
              "work_empty", "start", "stop", "hours", "many/hours",
              "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many",
              "heading/who_can_go", "send", "send_one", "go", "least_most", "need_more_people", "party_full", "nobody_going", "if_nobody",
-             "waits_sent", "odds", "odds_unknown", "odds_none", "odds_sure", "party_cold", "result", "hurt", "many/meals")
+             "waits_sent", "odds", "odds_unknown", "odds_none", "odds_sure", "party_cold", "result", "hurt", "many/meals",
+             "save", "save_new", "add", "undo", "less_share", "more_share", "type_share", "draft", "idle", "now", "after", "makes",
+             "makes_none", "your_day", "day_of", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills", "empties", "steady",
+             "store_empty", "full", "retired", "retired_mix", "heading/stores", "heading/people", "more", "less",
+             "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
+             "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no")
 ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 
 
@@ -213,8 +218,21 @@ def largest_mix() -> r.Shown:
                   a.Landing(card="c02", name=card(2).name, lands_at=None, short_of=STORES[5])])
 
 
-def preview() -> r.Preview:
-    return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=d.DayBar(claims=[], hands=None), stores_after=[
+def small_mix(share: int = 5000) -> r.Shown:
+    """Three cards with room left, one of them with a full store, and a second mix that has a retired card."""
+    parts: list[d.Part] = [d.CardPart(kind="card", card="c00", share=share), d.CardPart(kind="card", card="c01", share=2000),
+             d.CardPart(kind="card", card="c04", share=1000)]
+    old = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
+                parts=[d.CardPart(kind="card", card="c02", share=5000), d.CardPart(kind="card", card="c31", share=2500)])
+    return view(
+        cards=[card(i) for i in range(6)], mixes=[d.Mix(mix="m1", name="Weekdays", retired=None, parts=parts), old],
+        days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", wasted=1600)]), day(1, active="m2", running=None)],
+        landings=largest_mix().view.landings[:1])
+
+
+def preview(bar: d.DayBar, wasted: int) -> r.Preview:
+    waste = d.Waste(card="c04", store="s04", name="marbles", wasted=wasted)
+    return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=bar, rows_full=[r.RowFull(owner=day(0).owner, full=[waste])], stores_after=[
         r.StoreAfter(store=s.store, rate=s.now.rate + 150, fills_at=None if s.fills_at is None else s.fills_at - 900, empties_at=s.empties_at)
         for s in stores()], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])])
 
@@ -301,7 +319,8 @@ MADE: dict[str, Callable[[], Wire]] = {
     "questions": questions, "thirty_cards": thirty_cards, "one_new_card": one_new_card, "largest_mix": largest_mix,
     "home_after_60_days": home_after_60_days, "places": places, "forty_people": forty_people, "close_end": close_end,
     "scene_night": lambda: scene_light(Light.NIGHT), "scene_morning": lambda: scene_light(Light.MORNING),
-    "scene_day": lambda: scene_light(Light.DAY), "catching_up": catching_up, "preview": preview,
+    "scene_day": lambda: scene_light(Light.DAY), "catching_up": catching_up, "preview": lambda: preview(largest_mix().view.bar, 1600), "mixes/small_after": lambda: preview(small_mix().view.bar, 900),
+    "mixes/small": small_mix, "mixes/small_changed": lambda: small_mix(4000),
     "party": lambda: r.PartyShown(kind="party", party=party()), "party_unknown_odds": lambda: r.PartyShown(kind="party", party=party(False)),
     "asked/soon": lambda: questions(soon=True), "asked/answered": lambda: answered("q1"),
     "asked/reply": lambda: answered("q1", scene=w.Scene(scene_id="b5", picture=picture("street", Light.DAY, 3), moved=[], lines=[

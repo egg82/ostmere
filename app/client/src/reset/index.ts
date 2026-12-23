@@ -16,6 +16,7 @@ import "./css/scene.css";
 import "./css/questions.css";
 import "./css/work.css";
 import "./css/party.css";
+import "./css/mixes.css";
 import { walkOffStale } from "../ui/back";
 import { Actions } from "./shell/actions";
 import type { Art } from "./shell/art";

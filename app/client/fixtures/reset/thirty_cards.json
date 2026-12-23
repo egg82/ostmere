@@ -2892,6 +2892,178 @@
    {
     "word": "many/meals",
     "text": "meals"
+   },
+   {
+    "word": "save",
+    "text": "Save"
+   },
+   {
+    "word": "save_new",
+    "text": "Save as new"
+   },
+   {
+    "word": "add",
+    "text": "Add"
+   },
+   {
+    "word": "undo",
+    "text": "Undo"
+   },
+   {
+    "word": "less_share",
+    "text": "Less {card}"
+   },
+   {
+    "word": "more_share",
+    "text": "More {card}"
+   },
+   {
+    "word": "type_share",
+    "text": "Share of {card}"
+   },
+   {
+    "word": "draft",
+    "text": "Not saved yet"
+   },
+   {
+    "word": "idle",
+    "text": "idle"
+   },
+   {
+    "word": "now",
+    "text": "now"
+   },
+   {
+    "word": "after",
+    "text": "after"
+   },
+   {
+    "word": "makes",
+    "text": "Cards that make {store}"
+   },
+   {
+    "word": "makes_none",
+    "text": "No card you have makes {store}."
+   },
+   {
+    "word": "your_day",
+    "text": "Your day"
+   },
+   {
+    "word": "day_of",
+    "text": "{person}'s day"
+   },
+   {
+    "word": "claims",
+    "text": "Already spoken for: {n}% of your day"
+   },
+   {
+    "word": "over",
+    "text": "{n}% over. {what} won't get done."
+   },
+   {
+    "word": "free_people",
+    "text": "People free: {n}"
+   },
+   {
+    "word": "jobs_waiting",
+    "text": "Jobs that need somebody: {n}"
+   },
+   {
+    "word": "per_hour",
+    "text": "{n} an hour"
+   },
+   {
+    "word": "fills",
+    "text": "full in {d}"
+   },
+   {
+    "word": "empties",
+    "text": "empty in {d}"
+   },
+   {
+    "word": "steady",
+    "text": "steady"
+   },
+   {
+    "word": "store_empty",
+    "text": "empty"
+   },
+   {
+    "word": "full",
+    "text": "full"
+   },
+   {
+    "word": "retired",
+    "text": "No longer done"
+   },
+   {
+    "word": "retired_mix",
+    "text": "{card} is no longer done, so this mix can't run."
+   },
+   {
+    "word": "heading/stores",
+    "text": "Stores"
+   },
+   {
+    "word": "heading/people",
+    "text": "People"
+   },
+   {
+    "word": "more",
+    "text": "Show more"
+   },
+   {
+    "word": "less",
+    "text": "Show less"
+   },
+   {
+    "word": "mix_moved",
+    "text": "This mix was changed somewhere else while you were editing it."
+   },
+   {
+    "word": "keep_mine",
+    "text": "Keep mine"
+   },
+   {
+    "word": "use_saved",
+    "text": "Use the saved one"
+   },
+   {
+    "word": "mix_users",
+    "text": "Also used by {people}"
+   },
+   {
+    "word": "heading/an_hour",
+    "text": "an hour"
+   },
+   {
+    "word": "heading/which_mix",
+    "text": "Mix"
+   },
+   {
+    "word": "heading/name_mix",
+    "text": "Name this mix"
+   },
+   {
+    "word": "delete_mix",
+    "text": "Delete mix"
+   },
+   {
+    "word": "delete_mix_sure",
+    "text": "Delete {mix}? You can't get it back."
+   },
+   {
+    "word": "delete_mix_ruled",
+    "text": "A rule runs {mix}. If you delete the mix, the rule goes too."
+   },
+   {
+    "word": "delete_yes",
+    "text": "Delete"
+   },
+   {
+    "word": "delete_no",
+    "text": "Keep it"
    }
   ]
  }
