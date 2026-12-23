@@ -41,5 +41,7 @@ def test_the_ground_round_them_is_white_only_by_night_once_the_frost_has_come(st
 
 @pytest.mark.parametrize(("digs", "at"), [("stone", (206, 290)), ("stream", (628, 348))])
 def test_every_part_of_them_is_where_she_digs(digs: str, at: tuple[int, int], monkeypatch: pytest.MonkeyPatch) -> None:
-    state = FROST | {"state__frost_took": "bed", "state__season": "clear", "state__mary_digs": digs}
-    assert [(x, y) for _, x, y in beds(state, Light.NIGHT, monkeypatch)] == [at] * 3
+    dug = {"state__mary_digs": digs}
+    frost = FROST | dug | {"state__frost_took": "bed", "state__season": "clear"}
+    for state, parts in ((SOWN | dug, 1), (frost, 3), (frost | {"visited__T4": 1}, 3)):
+        assert [(x, y) for _, x, y in beds(state, Light.NIGHT, monkeypatch)] == [at] * parts
