@@ -125,7 +125,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `when: always`, or `"silent": true` where nothing need be said. `silent` only means that no version has to hold: a line marked with it
   that has words still plays when its `when` holds.
 - `who` is a person, `telling` (the game's own voice, in second person and full sentences) or `journal` (the player).
-- A line with `"tap": true` waits until the player taps the thing it's about, which the scene's `picture` names. `play` doesn't wait: it shows the scene's lines in order.
+- A line with `tap` waits until the player taps the thing it's about. `"tap": {"name", "spot"}` gives the words on its button and the spot in the backdrop that is marked. The name never says what is found there. `play` doesn't wait: it shows the scene's lines in order.
 - `"struck": true` shows a line struck through, as words somebody wrote and crossed out. `play` prints it plain.
 - `from` is `path` (settled, copied exactly), `old:<key>` (from the old game, reworded) or `new`.
 - A `{blank}` is filled from the run. `fills` says with what: a state, `stage:<card>`, `input:<card>.<item>`,
@@ -331,6 +331,8 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - What a sound plays is said one way only: `missing: `, a `piece`, `same_as`, `"plays": "stop"`, or `"plays": "silence"` and none of the others.
   `same_as` is an earlier sound, as "<stretch>/<id>", never one that has a `same_as` itself. Its `asset` is what plays, by this record's own `when` and `plays`. One recording wanted by two records at once plays once.
   `keeps`, on a silence, lists the sounds it leaves playing. With none, it takes everything away.
+- `caption` on a sound says what is heard, for the few that tell the player something no line or picture says at the time. It shows once, as the sound starts, whether or not anything can be heard. It gives no more than the ear would, and never what it means.
+  It may be a list of `{"when", "caption"}`, first match first. A noise that tells nothing has none.
 - `plays` on a sound: `once`, `bed` (while its `when` holds), `music`, `silence` (takes the others away while it holds, and may have a `piece` or `same_as` that plays instead), or `stop`, which ends the beds in its `ends` for as long as its `when` holds.
   At most two beds play at once, the latest stretch's first. One piece of music plays at a time, that of the latest stretch whose `when` holds,
   and one with several in `asset` plays them in turn, each to its end. On any other sound several are parts of one sound. `at` is the page a sound belongs to, if it is heard only there.
