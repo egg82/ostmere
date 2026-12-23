@@ -470,7 +470,7 @@ export interface components {
             paragraphs: components["schemas"]["Words"][];
             /** Answers */
             answers: components["schemas"]["Answer"][];
-            told: components["schemas"]["Words"];
+            told: components["schemas"]["Words"] | null;
         };
         /**
          * Chapter
@@ -1151,7 +1151,8 @@ export interface components {
             paragraphs: components["schemas"]["Words"][];
             /** Answers */
             answers: components["schemas"]["Answer"][];
-            told: components["schemas"]["Words"];
+            /** @description What follows from answering. Null: nothing is said of it. */
+            told: components["schemas"]["Words"] | null;
             asked_at: components["schemas"]["At"];
             /** New */
             new: boolean;

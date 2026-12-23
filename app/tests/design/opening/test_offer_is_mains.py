@@ -34,7 +34,7 @@ def test_the_question_comes_with_mains_gate_and_words() -> None:
     scene = one("beats", "offer_o_cart")
     assert [scene["when"]] == opens and row["when"] == "seen:offer_o_cart"
     assert said("offer_o_cart") == offer["line_keys"]
-    assert (said(f"card:{row['id']}"), row["told"]) == ([offer["text_key"]], offer["text_key"])
+    assert said(f"card:{row['id']}") == [offer["text_key"]] and "told" not in row
     assert [f"o_cart_{a['id']}" for a in row["answers"]] == [a["id"] for a in offer["answers"]]
     assert row["left"] is None and "change" not in row and "again" not in row
 

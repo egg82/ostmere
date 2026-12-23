@@ -6,7 +6,7 @@ from typing import Any
 from ...engine.core.ids import AnswerId, CardId, LineKey, OfferId
 from ..conditions import ALWAYS, Case, Cases, Value
 from ..effects import Effect
-from ..ids import BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
+from ..ids import OPENING, BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
 from ..parts.levels import Level
 from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Line, OnInstant, OnStage, OnVisit, Question, Slot, StateDef, StateKind,
                        Tap)
@@ -76,7 +76,7 @@ class Questions:
         change: Json = r.get("change") or {"until": "always", "answers": []}
         return Question(
             OfferId(name), StretchId(at), src.opened(at, src.when(r["when"]), *bars), people(r, "who"), PlaceId(r["place"]),
-            LineKey(r["told"]), tuple(self.answer(at, name, a) for a in r["answers"]),
+            LineKey(r["told"]) if "told" in r or at != OPENING else None, tuple(self.answer(at, name, a) for a in r["answers"]),
             Left(read_sets(left["sets"]), left.get("soon", False), self.cost(f"{name}/left", left.get("cost")), src.moves(left))
             if left else None,
             LineKey(r["holds"]) if "holds" in r else None, tuple(self.answer(at, name, a, "change/") for a in change["answers"]),

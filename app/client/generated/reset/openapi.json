@@ -1401,7 +1401,14 @@
             "type": "array"
           },
           "told": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -3367,7 +3374,15 @@
             "type": "array"
           },
           "told": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What follows from answering. Null: nothing is said of it."
           },
           "asked_at": {
             "$ref": "#/components/schemas/At"

@@ -67,7 +67,7 @@ class QuestionView:
     question: OfferId
     lines: tuple[str, ...]
     answers: tuple[AnswerView, ...]
-    told: str
+    told: str | None
     change: bool
     asks: tuple[PersonId, ...]
     place: PlaceId
