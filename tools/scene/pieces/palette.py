@@ -50,6 +50,13 @@ RAMPS: dict[str, tuple[Rgb, ...]] = {name: _rgb(text) for name, text in {
     "hot": "601e1c a62c1e de5424 fa9c3e",
     "ice": "3f5d78 6d92ad a3c4d6 dceef4",
     "blue": "1f2a40 35486b 566f94 88a0b8",
+    "olive": "2a2a1c 4a4a2c 6e6c40 98955f",
+    "slate": "252b35 404a57 616e7e 8e9ba6",
+    "rust": "3a1a12 69301d 96492a bd7346",
+    "ginger": "54230f 8a4119 bb6a2c dc9c58",
+    "darkhair": "1e1716 3a2a24 5b4235 7d5f4b",
+    "plum": "2d2230 4c3a4f 6e5870 957d92",
+    "greyhair": "3c3f45 6a6f75 9a9fa3 c6c9c8",
 }.items()}
 
 INKS: dict[str, Rgb] = {name: _rgb(text)[0] for name, text in {
