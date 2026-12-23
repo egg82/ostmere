@@ -23,6 +23,7 @@
 {"id": "damp_wood_8", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/build.py layer damp_wood_3"}
 {"id": "dry_wood_1", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/build.py layer dry_wood_1"}
 {"id": "dry_wood_4", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/build.py layer dry_wood_2"}
+{"id": "lay_to_dry_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/build.py layer wood_drying"}
 {"id": "scavenging_level_2", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml triggers t_flint"}
 {"id": "scavenging_level_3", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml triggers t_flint_2"}
 {"id": "first_woodcutting", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. opening.toml triggers t_stack"}

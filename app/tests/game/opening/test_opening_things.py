@@ -3,8 +3,9 @@ from dataclasses import replace
 
 import pytest
 
+from ashfall_app.economy.state import CardState
 from ashfall_app.economy.stores import put
-from ashfall_app.engine.core.ids import StoreId
+from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.api import new_save
 from ashfall_app.game.drawn import Light
@@ -55,3 +56,15 @@ def test_a_heap_ends_with_the_opening(store: str) -> None:
     was = holding(before("base"), **{store: max(sizes)})
     assert piece in states_of(was)
     assert piece not in states_of(over(was))
+
+
+def at_card(save: Save, card: str, stage: int, working: bool = False) -> Save:
+    """The save with this card so often done, and at work or not."""
+    state = CardState(stage=stage, ends=save.economy.time + 1 if working else None)
+    return settled(replace(save, economy=replace(save.economy, cards={**save.economy.cards, CardId(card): state})), compiled(), Seam())
+
+
+def test_the_drying_rail_is_there_from_the_first_drying_and_holds_wood_while_it_runs() -> None:
+    start = new_save(compiled(), 1, FIRST)
+    saves = (start, at_card(start, "lay_to_dry", 0, working=True), at_card(start, "lay_to_dry", 1), at_card(start, "lay_to_dry", 1, working=True))
+    assert [states_of(save).get("opened_drying") for save in saves] == [None, "drying", "bare", "drying"]

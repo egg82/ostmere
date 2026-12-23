@@ -109,10 +109,10 @@ def test_the_until_of_a_scene_records_row_may_read_a_later_stretch() -> None:
 
 
 BUILT = {"larder": "build_larder", "smoke_rack": "build_smoke_rack", "lean_to": "build_lean_to", "shelter": "build_shelter",
-         "woodstack": "build_woodstack", "fireback": "build_fireback", "stool": "make_stool"}
+         "woodstack": "build_woodstack", "fireback": "build_fireback", "stool": "make_stool", "drying_rail": "lay_to_dry"}
 """Each record that is carried, and the card that builds it."""
 PIECE = {"larder": "opened_larder", "smoke_rack": "opened_rack", "lean_to": "opened_lean_to", "shelter": "opened_shelter",
-         "woodstack": "opened_woodstack", "fireback": "opened_fireback", "stool": "opened_stool"}
+         "woodstack": "opened_woodstack", "fireback": "opened_fireback", "stool": "opened_stool", "drying_rail": "opened_drying"}
 
 
 def ended(save: Save, name: str) -> Save | None:
@@ -124,6 +124,7 @@ def ended(save: Save, name: str) -> Save | None:
         case "shelter": return put_so(save, "B16")
         case "fireback": return put_so(save, stages={"clay_hearth": 1})
         case "stool": return put_so(save, states={"edward_is": "town"})
+        case "drying_rail": return put_so(save, "names_after")
         case _: return None
 
 

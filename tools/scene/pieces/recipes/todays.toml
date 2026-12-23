@@ -87,6 +87,10 @@ built = { today = "day_one.dayone_pieces.shelter" }
 [opened_woodstack]
 built = { today = "day_one.dayone_pieces.woodstack" }
 
+[opened_drying]
+bare = { today = "draw.parts.rack" }
+drying = { today = "draw.parts.wood_drying | draw.parts.rack" }
+
 [opened_stones]
 one = { today = "draw.parts.stones_heap 0" }
 two = { today = "draw.parts.stones_heap 0 | draw.parts.stones_heap 1" }

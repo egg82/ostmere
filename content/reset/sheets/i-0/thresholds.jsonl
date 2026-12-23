@@ -20,6 +20,7 @@
 {"state": "damp_wood_8", "measures": "store", "of": "damp_wood", "set": "at_least", "level": 8, "ends": null, "source": "tools/scene/build.py layer damp_wood_3"}
 {"state": "dry_wood_1", "measures": "store", "of": "dry_wood", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/build.py layer dry_wood_1"}
 {"state": "dry_wood_4", "measures": "store", "of": "dry_wood", "set": "at_least", "level": 4, "ends": null, "source": "tools/scene/build.py layer dry_wood_2"}
+{"state": "lay_to_dry_running", "measures": "running", "of": "lay_to_dry", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/build.py layer wood_drying"}
 {"state": "scavenging_level_2", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 2, "ends": null, "source": "opening.toml triggers t_flint"}
 {"state": "scavenging_level_3", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 3, "ends": null, "source": "opening.toml triggers t_flint_2"}
 {"state": "first_woodcutting", "measures": "practice", "of": "woodcutting", "set": "at_least", "level": "1/900", "ends": null, "source": "opening.toml triggers t_stack"}
