@@ -1,0 +1,223 @@
+{"name": "game:fire_burn_night", "means": "dry wood the fires burn in one night at today's fires"}
+{"name": "game:near_trees_left", "means": "loads of wood still standing near the camp"}
+{"name": "game:full_store", "means": "the item whose store is full, or takes longest to fill (the word)"}
+{"name": "game:short_of", "means": "how much of its inputs the next stage still lacks"}
+{"name": "game:full_store_hands", "means": "hands on the line shown for a full store"}
+{"name": "game:wood_out_list", "means": "the sentence naming what has stopped for want of wood, in the state wood_out's order"}
+{"name": "game:sign_days", "means": "days left on the season sign, held at 1 while a scene it waits for hasn't played"}
+{"name": "game:gate_people", "means": "people at the gate now"}
+{"name": "game:steep_roofs_missing", "means": "roofs standing that aren't steep"}
+{"name": "game:meals_run_out", "means": "when stored meals and today's mix stop covering what everyone eats (words)"}
+{"name": "game:laid_up_days", "means": "days the person hurt in this scene is laid up"}
+{"name": "game:season_days_left", "means": "days left in the season now running"}
+{"name": "game:bed_beds", "means": "seed beds dug in the stage just finished"}
+{"name": "game:herd_deer", "means": "deer left in the herd now"}
+{"name": "people:eating", "means": "how many eat from the pot"}
+{"name": "people:town", "means": "how many people live in the town"}
+{"name": "game:cellar_room", "means": "room left in the cellar"}
+{"name": "game:beds_planted", "means": "beds planted now"}
+{"name": "game:beds_dead_pool", "means": "fish in the pool now"}
+{"name": "game:meals_eaten_day", "means": "meals eaten in a day"}
+{"name": "game:meals_made_day", "means": "meals made in a day"}
+{"name": "game:days_since_post_stage", "means": "days since the post's first stage stood"}
+{"name": "game:sorrel_question_player", "means": "a question the player was asked, repeated by Sorrel"}
+{"name": "game:sorrel_question_town", "means": "a question this town was asked, repeated by Sorrel"}
+{"name": "game:sorrel_answer", "means": "what the player or somebody answered to the question Sorrel repeats"}
+{"name": "game:sorrel_who_answered", "means": "the name of who answered Sorrel's question"}
+{"name": "game:rest_days_edith", "means": "days until Edith's weeks off the spear and loads are up"}
+{"name": "game:rest_days_martin", "means": "days until Martin's weeks on bench work are up"}
+{"name": "game:pack_size", "means": "wolves in the pack"}
+{"name": "game:days_to_clear_end", "means": "days until the Clear ends"}
+{"name": "game:fire_meals_saved", "means": "meals carried out of the fire"}
+{"name": "game:map_sheets", "means": "sheets of the map in all"}
+{"name": "game:rope_people", "means": "people on the rope, the player among them"}
+{"name": "people:sleeping_loft", "means": "how many sleep in the loft"}
+{"name": "game:carts_robbed", "means": "carts robbed since carried_up"}
+{"name": "game:days_digging_ore", "means": "days it took to dig the ore in store"}
+{"name": "game:iron_could_make", "means": "iron that the ore and charcoal in store would make"}
+{"name": "game:shift_digging", "means": "people on the digging shift"}
+{"name": "game:axe_users", "means": "people whose work needs an axe, the road crew and wood cutters"}
+{"name": "game:panes_whole", "means": "whole panes in Vincent's crate"}
+{"name": "game:days_till_short_four", "means": "days until the stores can't fill the last four bowls"}
+{"name": "game:fathoms_pin_to_bottom", "means": "fathoms from the third pin to the bottom step"}
+{"name": "game:fathoms_coil", "means": "fathoms of rope left in the coil"}
+{"name": "game:fathoms_top_to_pin", "means": "fathoms of rope from the top of the stair to the third pin"}
+{"name": "game:made_today_player", "means": "how many the player made by hand today"}
+{"name": "game:made_thing", "means": "what the player made (the word)"}
+{"name": "game:stair_steps", "means": "steps from the first lamp up to the gallery, as the stair is drawn"}
+{"name": "game:days_count_today_nest", "means": "days since the count first gave today, capped at since she began chalking it"}
+{"name": "game:days_count_today_came", "means": "days since the count first gave today, capped at since she came"}
+{"name": "game:pot_portions", "means": "portions in the pot"}
+{"name": "game:deep_down_name", "means": "name of whoever is in deep_down"}
+{"name": "game:candle_ends", "means": "candle ends"}
+{"name": "game:nights_to_sixth", "means": "nights until the sixth after the hold"}
+{"name": "game:people_ridge", "means": "people on the ridge"}
+{"name": "game:people_from_post", "means": "people who came home from the post"}
+{"name": "game:pins_box", "means": "pins left in the box"}
+{"name": "game:pins_today", "means": "pins made today"}
+{"name": "game:meat_sides_before", "means": "sides of meat in the cold store before the loss"}
+{"name": "game:stones_martin_today", "means": "stones Martin has carried today"}
+{"name": "game:wake_hour", "means": "the hour the player wakes after a death (words)"}
+{"name": "game:answer_hour", "means": "when the answer reaches the player or a thing happens, as a time of day"}
+{"name": "game:sit_hour", "means": "the hour sit_last's card gave"}
+{"name": "game:shift_hours", "means": "hours of the two shifts together"}
+{"name": "game:deer_now", "means": "deer on the grass now"}
+{"name": "game:fuel_carts_road", "means": "fuel carts on the road"}
+{"name": "game:post_dwellers", "means": "which of Davy, Lettice, Baldwin and Nest live at the post (names)"}
+{"name": "game:working_moves", "means": "measures the working moves in a day at today's feeds, thinned as r_thin_* says"}
+{"name": "game:working_takes", "means": "measures the thing the working stands at takes today"}
+{"name": "game:days_to_drift", "means": "days from eel_sign to III-8's Drift"}
+{"name": "game:lesser_fed", "means": "what the sick are short of, the lesser amount (words)"}
+{"name": "game:ill_recovered_away", "means": "people ill when the player left who are up now"}
+{"name": "game:stones_laid_section", "means": "stones laid on this section, Sorrel's among them"}
+{"name": "game:section_left_before_last", "means": "sections section_due lets be laid before last_three"}
+{"name": "game:section_left", "means": "sections section_due lets be laid"}
+{"name": "game:run_price_after", "means": "what a run would cost in roots afterwards"}
+{"name": "game:run_price", "means": "what a run costs in roots now"}
+{"name": "game:short_on_list", "means": "what gets less than its whole need on the list today (names)"}
+{"name": "game:day_pole_note", "means": "what his day-pole has for that day (words)"}
+{"name": "game:day_left_pct", "means": "percent of the player's day left after the claims"}
+{"name": "game:day_left_first_pct", "means": "percent of the player's day left after the first claim"}
+{"name": "game:clay_worth_first", "means": "what the first load of clay is worth today, in roots"}
+{"name": "game:clay_worth_second", "means": "what the second load is worth today, in roots"}
+{"name": "game:days_run_west", "means": "days his run west takes, there and back"}
+{"name": "game:days_baldwin_came", "means": "days since Baldwin came, today's included"}
+{"name": "game:furthest_paces", "means": "furthest any walk below has got, in paces"}
+{"name": "game:near_runs", "means": "how many near runs"}
+{"name": "game:times_counted_food", "means": "how often the player has counted Elizabeth's food in front of people"}
+{"name": "game:far_table_give", "means": "the first of o_far_table.broken's gives, to the nearest ten"}
+{"name": "game:city_walkers_gone", "means": "how many went to the city"}
+{"name": "game:risky_jobs", "means": "how many times the player has been sent on a risky job"}
+{"name": "game:scribes_whole", "means": "whole scribes in town: Kate, Prudence, and Denis once he counts"}
+{"name": "game:beds_empty", "means": "beds in town with nobody in them"}
+{"name": "game:clerks_at_desks", "means": "clerks still at their desks in the stamp office street"}
+{"name": "game:daily_jobs", "means": "jobs that need somebody every day"}
+{"name": "game:people_free", "means": "people free to work"}
+{"name": "game:scribes_free", "means": "whole scribes with nobody sitting beside them"}
+{"name": "game:hoard_drawn", "means": "meals r_hoard_draw has moved so far"}
+{"name": "game:pot_meals_day", "means": "meals the pot makes in a day"}
+{"name": "game:trade_clay_sacks", "means": "sacks of clay in the trade_pay load"}
+{"name": "game:job_days_left", "means": "days left on the job at the share that is set, with the crossing"}
+{"name": "game:days_clear_began", "means": "days since the Clear began"}
+{"name": "game:days_order_changed", "means": "days since the board's order was changed"}
+{"name": "game:fingers_lost", "means": "fingers lawrence_hand has lost to the nights outside"}
+{"name": "game:nights_out_share", "means": "nights he would be out there at the share that is set"}
+{"name": "game:card_days_share", "means": "the card's work at the share that is set, with the crossing"}
+{"name": "game:card_days_kate", "means": "the card's work for Kate's crew"}
+{"name": "game:sheets_finished", "means": "sheets he had finished when the stone was cracked"}
+{"name": "game:answer_arrives", "means": "when the answer would reach the player, by where they are (words)"}
+{"name": "game:share_days_left", "means": "days left at the share that is set"}
+{"name": "game:days_denis_gate", "means": "days since Denis went over to hang the gatehouse door"}
+{"name": "game:days_last_still", "means": "days the last Still took"}
+{"name": "game:lamps_town", "means": "lamps in the town"}
+{"name": "game:boots_by_fire", "means": "pairs of boots by the fire"}
+{"name": "game:beside_name", "means": "name of whoever beside_is holds"}
+{"name": "game:bowls_tonight", "means": "bowls on the table tonight"}
+{"name": "game:days_light_work_left", "means": "days left of light_work"}
+{"name": "game:days_lying_in_left", "means": "days left of lying_in"}
+{"name": "game:jars_burned_nights", "means": "nights the causeway and walks would have burned the jars that were lost"}
+{"name": "game:store_nights", "means": "nights the store lasts, as the line supposes it (faces open, shut, old oil)"}
+{"name": "game:taken_name", "means": "name of whoever taken_is holds"}
+{"name": "game:season_card_count", "means": "the season card's count"}
+{"name": "game:clerk_names_left", "means": "names found for the water office's clerks who are still there"}
+{"name": "game:chandlery_walkers", "means": "the chandlery's clerks who still walk"}
+{"name": "game:lens_walkers", "means": "the lens office's clerks who still walk"}
+{"name": "game:party_water_burning", "means": "how many would go on water_burning"}
+{"name": "game:watson_time", "means": "Watson's time (words)"}
+{"name": "game:frost_down", "means": "how far frost_down counts"}
+{"name": "game:reserve_lamp_nights", "means": "lamp-nights in the reserve"}
+{"name": "game:road_burn_night", "means": "lamp-nights the road burns a night, by o_cold and spacing"}
+{"name": "game:days_lamps_out", "means": "days until the furthest lamps go out, from the oil store"}
+{"name": "game:hours_till_wake", "means": "hours until the player wakes, from the party's walk home"}
+{"name": "game:stretch_loads", "means": "loads on this stretch (iv-7 gaps.txt, gap 60)"}
+{"name": "game:party_loads_less_food", "means": "loads the party set can carry, less its food (iv-7 gaps.txt, gap 60)"}
+{"name": "game:lamp_stones_real", "means": "stones the lamp's place in the row really takes"}
+{"name": "game:road_burn_as_stands", "means": "what the road's lamps burn in a night as they stand"}
+{"name": "game:days_grace_born", "means": "days since Grace was born"}
+{"name": "game:watch_sacks_night", "means": "sacks of charcoal the watch burns a night"}
+{"name": "game:woodshed_nights", "means": "nights of charcoal in the town's woodshed"}
+{"name": "game:lenses_brought", "means": "lenses brought in off the road"}
+{"name": "game:coat_nights", "means": "nights past the last cairn this walker's coat is good for"}
+{"name": "game:beacon_share_total", "means": "the player's share for the lamps there are, with the second share if it holds"}
+{"name": "game:lodge_share_new", "means": "share for each new lamp, counted on from lamps_bound and lamps_plain"}
+{"name": "game:lodge_stones_total", "means": "stones counted on from lamps_bound"}
+{"name": "game:deaths_risen", "means": "times the player has died and got up again"}
+{"name": "game:william_away", "means": "days William is away"}
+{"name": "game:days_william_next", "means": "days until William's next run"}
+{"name": "game:store_food_nights", "means": "nights of food in the full store"}
+{"name": "game:last_lamp_filled", "means": "the last lamp on the road that was filled (ordinal)"}
+{"name": "game:herd_tahr", "means": "tahr in the herd now"}
+{"name": "game:others_on_job", "means": "everybody else on the job he is on (names)"}
+{"name": "game:cauk_dig", "means": "points of cauk a dig brings"}
+{"name": "game:cauk_dig_last", "means": "points of cauk a dig brings when it comes last"}
+{"name": "game:william_walk_days", "means": "days of William's walk west and back, on the party board"}
+{"name": "game:crack_walker", "means": "who went down the crack"}
+{"name": "game:carts_watch_week", "means": "carts that reached the watch in seven days"}
+{"name": "game:carts_town", "means": "carts the town has"}
+{"name": "game:days_courses_up", "means": "days until the five courses are up, every place fed"}
+{"name": "game:days_william_eve_left", "means": "days until william_eve is nine days gone"}
+{"name": "game:half_loads", "means": "half loads among them"}
+{"name": "game:bar_last_read", "means": "how this bar was last read (words)"}
+{"name": "game:loads_on_road", "means": "loads on the road to this place"}
+{"name": "game:loads_arrived_week", "means": "loads that reached this place in seven days"}
+{"name": "game:camp_people", "means": "people at the mining camp"}
+{"name": "game:short_bowls", "means": "people eating that night, less the bowls there are"}
+{"name": "game:names_written", "means": "the names Lawrence wrote down"}
+{"name": "game:stayer_name", "means": "the walker who took their name off"}
+{"name": "game:trade_least", "means": "the least trade (word)"}
+{"name": "game:trade_most", "means": "the most trade (word)"}
+{"name": "game:furthest_behind", "means": "which of the five materials is furthest behind"}
+{"name": "game:names_short", "means": "names short of what the Hearth draws each day"}
+{"name": "game:cheapest_warm", "means": "the cheapest thing not yet gone cold (words)"}
+{"name": "game:lamps_gate_watch", "means": "lamps between the gate and the watch"}
+{"name": "game:last_lamp_reach", "means": "the last lamp the light would reach (words)"}
+{"name": "game:far_cold_name", "means": "name of whoever stands on the far cold road"}
+{"name": "game:near_cold_name", "means": "name of whoever stands on the near cold road"}
+{"name": "game:dark_lamps_names", "means": "numbers or names of the dark lamps, in order"}
+{"name": "game:lamps_going_dark", "means": "numbers or names of the lamps that will go dark"}
+{"name": "game:odds_door", "means": "odds at the door, by who's on guard"}
+{"name": "game:answers_no", "means": "answers that stood at no"}
+{"name": "game:answers_yes", "means": "answers that stood at yes"}
+{"name": "game:clerks_home_count", "means": "clerks walked home from the city"}
+{"name": "game:days_played", "means": "days played from the first morning"}
+{"name": "game:great_workings", "means": "each great working a page paid for, joined by 'and to'"}
+{"name": "game:lucy_marks", "means": "marks on Lucy's board"}
+{"name": "game:lucy_marks_named", "means": "marks that have a name beside them"}
+{"name": "game:roll_names", "means": "names on the roll"}
+{"name": "game:pages_gone", "means": "pages gone from the journal"}
+{"name": "game:questions_passed", "means": "questions gone past"}
+{"name": "game:questions_put", "means": "questions put to the player, picks of a path left out"}
+{"name": "game:last_lamp_lit", "means": "the last lamp the light reached, by number or Maud's name"}
+{"name": "game:shed_nights", "means": "nights of charcoal Marian counted in the home shed"}
+{"name": "game:hand_share", "means": "share of the town's work the player did by hand, as a fraction"}
+{"name": "game:days_season_turned", "means": "days since the season turned, first as one"}
+{"name": "game:stores_list", "means": "everything in the stores, with counts"}
+{"name": "game:spoons_silver", "means": "spoons the silver left over would make"}
+{"name": "game:far_place_name", "means": "name of the place in far_place"}
+{"name": "game:short_bar_place", "means": "the place whose bar will be short, as its card names it"}
+{"name": "game:places_outside", "means": "the places standing outside the Rim, as their cards name them"}
+{"name": "game:player_name", "means": "the player's own name"}
+{"name": "game:page_first_name", "means": "whose page it is, the first of the two"}
+{"name": "game:page_second_name", "means": "whose page it is, the second of the two"}
+{"name": "game:card_ready", "means": "time to the next stage at this mix"}
+{"name": "game:forge_coal_more", "means": "baskets of charcoal a day more that the forge burns, now it gets less heat"}
+{"name": "game:onion_days_sooner", "means": "days sooner that the onions run out, with ten more at the pot"}
+{"name": "game:short_if_sick_first", "means": "went_cold with the sick's thing at this end"}
+{"name": "game:run_price_base", "means": "r_price_refused: an eighth of the price after the notches, in roots"}
+{"name": "game:clay_worth_next", "means": "r_run_ahead: what a load of clay will be worth one run on"}
+{"name": "game:lamps_before_fill_in", "means": "lamps on the road before fill_in"}
+{"name": "game:store_nights_one_face", "means": "nights the store lasts with one face shut at night"}
+{"name": "game:store_nights_old_oil", "means": "nights the store lasts with old oil burning"}
+{"name": "game:store_nights_no_old_oil", "means": "nights the store lasts without old oil"}
+{"name": "game:hearth_points_stone", "means": "points of stone in the Hearth or waiting beside it, with what stands in for it"}
+{"name": "game:hearth_points_charwood", "means": "points of charwood in the Hearth or waiting beside it, with what stands in for it"}
+{"name": "game:hearth_points_ruddle", "means": "points of ruddle in the Hearth or waiting beside it, with what stands in for it"}
+{"name": "game:hearth_points_records", "means": "points of records in the Hearth or waiting beside it, with what stands in for it"}
+{"name": "game:hearth_points_cauk", "means": "points of cauk in the Hearth or waiting beside it, with what stands in for it"}
+{"name": "game:lamps_back_beds", "means": "the lamps the beds give back"}
+{"name": "game:lamps_back_stones", "means": "the lamps the stones give back"}
+{"name": "game:lamps_back_working", "means": "the lamps the first thing gives back"}
+{"name": "game:retie_hours", "means": "retie_runs' work as it stands: more while runs_down"}
+{"name": "game:mine_lamp_oil", "means": "lamp-nights the mine burns in a night at today's rates"}
+{"name": "game:wards_paid", "means": "the wards this season's bill paid for, by name"}
+{"name": "game:old_oil", "means": "lamp-nights of old oil left to burn, out of every jar brought home"}

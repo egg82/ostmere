@@ -13,6 +13,7 @@ from sheet_memo import CLOCK, Listed, Memo, Name, Told, names
 
 Record = dict[str, Any]
 Value = str | int | bool | list[str] | None
+ROOT = Path(__file__).resolve().parents[2] / "content/reset/sheets"
 FILES = ("states", "beats", "offers", "play", "lines", "people", "scene", "screen", "rates", "crews")
 ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5}
 TALK = ("chatter", "nag", "journal", "screen")
