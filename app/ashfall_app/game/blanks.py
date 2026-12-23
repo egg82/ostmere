@@ -32,7 +32,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:nights_to_sixth""".split()),
     "E9": tuple("""
         game:near_trees_left game:short_of game:wood_out_list 
-        game:laid_up_days game:herd_deer game:cellar_room
+        game:herd_deer game:cellar_room
         game:beds_dead_pool game:days_since_post_stage
         game:rest_days_edith game:rest_days_martin game:pack_size game:fire_meals_saved game:map_sheets
         game:rope_people people:sleeping_loft game:days_digging_ore game:iron_could_make game:shift_digging game:axe_users
