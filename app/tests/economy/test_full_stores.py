@@ -13,8 +13,7 @@ from tests.economy.small import begun, card, line, rate, small, there, went
 from tests.economy.test_split_spans import FACTS
 from tests.economy.towns import holding
 
-FOUND: dict[Name, Value] = {**FACTS, (Fact.SEEN, "K1"): True, (Fact.SEEN, "K2"): True, (Fact.STATE, "heap"): 0,
-                            (Fact.OPENED, "i-2"): False, (Fact.STAGE, "clay_hearth"): 3}
+FOUND: dict[Name, Value] = {**FACTS, (Fact.SEEN, "K1"): True, (Fact.SEEN, "K2"): True, (Fact.STATE, "heap"): 0}
 
 
 def pile(economy: Economy, name: str, store: str = "stone") -> Fraction:
@@ -34,10 +33,11 @@ def test_a_pile_under_work_is_no_part_of_what_the_cap_counts() -> None:
     assert (pile(loop.economy, "wall"), there(loop.economy, "stone")) == (60, 36)
 
 
-def test_on_the_real_sheets_an_open_build_fills_its_pile_from_a_full_store(made: Catalogue) -> None:
-    facts = {name: value for name, value in FOUND.items() if name[1] != "clay_hearth"}
-    loop = went(begun(holding(stones=36), made, facts, {"stream_bed": 2}), 5)
-    assert (pile(loop.economy, "clay_hearth", "stones"), there(loop.economy, "stones")) == (30, 36)
+def test_on_the_real_sheets_open_builds_share_what_a_full_store_cant_hold(made: Catalogue) -> None:
+    """100 stones come in. The largest cost asked is the cap, and the smallest pile fills first."""
+    loop = went(begun(holding(stones=36), made, FOUND, {"stream_bed": 2}), 5)
+    assert there(loop.economy, "stones") == 48
+    assert [pile(loop.economy, name, "stones") for name in ("rack_roof", "clay_hearth", "larder_floor")] == [24, 30, 34]
 
 
 def test_a_full_store_loses_only_the_spare_and_says_how_many_hands_make_it() -> None:
@@ -66,4 +66,6 @@ def test_on_the_real_sheets_a_full_pot_cooks_what_is_eaten(made: Catalogue) -> N
 
 
 def test_on_the_real_sheets_hands_on_a_full_store_are_counted(made: Catalogue) -> None:
-    assert begun(holding(stones=36), made, FOUND, {"stream_bed": 2}).now().table.wasted == {CardId("stream_bed"): 2}
+    """Once every pile is full too."""
+    loop = went(begun(holding(stones=36), made, FOUND, {"stream_bed": 2}), 10)
+    assert loop.now().table.wasted == {CardId("stream_bed"): 2}
