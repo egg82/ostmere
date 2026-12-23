@@ -202,7 +202,7 @@ class Loop:
 
 
 def next_finish(at: Instant) -> tuple[int, CardId] | None:
-    """When the next stage finishes at these rates, and whose. Item E6 rolls for it where `cards.finish` leaves `outcome` None."""
+    """When the next stage finishes at these rates, and whose. `steps.run` rolls for what comes of it."""
     economy = at.town.economy
     due = [(state.ends, card) for card, state in economy.cards.items() if state.ends is not None]
     for card, (hands, left) in paces(at.town, at.table.hands).items():

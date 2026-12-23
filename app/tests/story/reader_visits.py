@@ -12,7 +12,7 @@ from sheet_walk import one_visit
 from sheet_words import holds
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import Name, Value
+from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.ids import BeatId, StateId
 from ashfall_app.design.records import OnStage
 from ashfall_app.engine.core.ids import CardId, LineKey, OfferId
@@ -64,6 +64,8 @@ class Economy(World):
         self.run = run
 
     def value(self, name: Name) -> Value | frozenset[str]:
+        if name[0] is Fact.UNPAID:
+            return False   # the reader's players pay every bill
         got = self.run.value(name[0].value, name[1])
         return frozenset(got) if isinstance(got, list) else got
 

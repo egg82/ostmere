@@ -53,10 +53,10 @@ def picked(town: Town, card: Card, people: tuple[PersonId, ...]) -> Picked | Ref
 
 
 def not_built(card: Card) -> bool:
-    """Its outcome waits for item E6, or the economy doesn't send a party on it yet: one that lands with the light, one whose places a
-    crew fills, and one that is held or made up of other parties."""
+    """The economy doesn't send anybody on it yet: a crew's card with outcomes, one that lands with the light, one whose places a crew
+    fills, and one that is held or made up of other parties."""
     doer = card.doer
-    return bool(card.outcomes) or card.at_dawn or isinstance(doer, ByParty) and bool(doer.party_of or doer.held or doer.fill)
+    return bool(card.outcomes) and not isinstance(doer, ByParty) or card.at_dawn or isinstance(doer, ByParty) and bool(doer.party_of or doer.held or doer.fill)
 
 
 def comes_off(town: Town, card: Card) -> bool:
