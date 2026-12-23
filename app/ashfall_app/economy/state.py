@@ -148,6 +148,10 @@ class Hurt:
     since: int
     bed_until: int
     work_until: int
+    work: EffectId | None = None
+    """The rate that names what they are kept off once they are up."""
+    up: bool = False
+    """They are out of bed, which waits for a visit."""
 
 
 class Ill(Enum):

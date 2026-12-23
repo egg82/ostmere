@@ -1,7 +1,7 @@
 """Whose hands there are, and what each pair does with its time (EN52, EN81, EN97). An hour of somebody's day goes first to a job
 they are out on, then to their crew's work, then to their own mix, and then to the town's cards. What one of those can't use falls
 to the next, but what a mix leaves idle stays idle, and the player's hours never go to the town's cards unasked."""
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Set
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import cached_property
@@ -12,6 +12,7 @@ from ...design.effects import CrewTarget, PersonTarget, PlaceTarget, Who
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId, PlaceId
 from ...engine.core.ids import CardId
+from ..cardlife.hurts import in_bed, off_work
 from ..cardlife.parties import on_it
 from ..cards import all_day, is_open, state_of
 from .claims import after_claims, parts_of
@@ -35,8 +36,8 @@ def in_town(town: Town) -> tuple[PersonId, ...]:
 
 
 def fit(town: Town, who: PersonId) -> Fraction:
-    """The hand-hours an hour somebody is good for. Item E5 lowers it for the hurt and the sick."""
-    return WHOLE
+    """The hand-hours an hour somebody is good for. Item S5 lowers it for the sick."""
+    return NONE if who in in_bed(town) else WHOLE
 
 
 @dataclass(frozen=True)
@@ -181,13 +182,24 @@ def _alike(cards: Iterable[CardId]) -> tuple[Shares, ...]:
     return ({card: Fraction(1, len(which)) for card in which},) if which else ()
 
 
+def _without(plans: tuple[Shares, ...], off: Set[CardId]) -> tuple[Shares, ...]:
+    """What a hurt keeps them from has its share go to the rest of the same mix."""
+    out: list[Shares] = []
+    for plan in plans:
+        kept = {card: share for card, share in plan.items() if card not in off}
+        if kept and (left := sum(kept.values(), NONE)):
+            out.append(plan if len(kept) == len(plan) else {card: share * sum(plan.values(), NONE) / left for card, share in kept.items()})
+    return tuple(out)
+
+
 def hands_now(town: Town) -> tuple[Worker, ...]:
     """Everybody who works, those who spend their time alike together."""
     folk = _Folk(town)
     out: dict[tuple[tuple[tuple[tuple[CardId, Fraction], ...], ...], tuple[Part, ...]], list[tuple[PersonId, Fraction]]] = {}
     for who in folk.here:
         claims = folk.claims_of(who)
-        plans = after_claims(folk.day_of(who), claims, folk.in_order(who)) if claims else folk.day_of(who)
+        day = _without(folk.day_of(who), off_work(town, who))
+        plans = after_claims(day, claims, folk.in_order(who)) if claims else day
         if (able := fit(town, who)) and (plans or claims):
             out.setdefault((tuple(tuple(plan.items()) for plan in plans), claims), []).append((who, able))
     return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims) for (plans, claims), people in out.items())
