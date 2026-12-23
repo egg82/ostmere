@@ -22,12 +22,12 @@ CARRIED = {
             "pays[].stage pays[].amount pays[].acts.* brings.* marks[].when marks[].sets.* outcomes[].id outcomes[].when "
             "outcomes[].odds outcomes[].odds[].when outcomes[].odds[].odds outcomes[].sets.* odds_known setting.* setting[].* "
             "makes[].what makes[].amount takes[].what takes[].amount by_itself retired_by pool until again lands crosses "
-            "street heat takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
+            "street heat at_once takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
             "crew.with[].person crew.with[].when who.slots who.slots[].when who.slots[].slots who.least who.from who.if_empty "
             "who.waits who.leaves_out[].person who.leaves_out[].when who.with who.with[].person who.with[].when who.alone "
             "who.party_of who.held who.fill at_once at_share share_to share_to[].when share_to[].card",
     "lines": "id in seq who when text sets.* silent tap tap.name tap.spot struck fills.*",
-    "rates": "id when amount takes_over cart_days sized_hh upto days acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
+    "rates": "id when amount takes_over cart_days sized_hh upto days as_they_leave acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
              "acts.in acts.every from pool after.rate after.days goes_out_with",
     "crews": "crew when lead members members[].person members[].when size hold",
     "people": "person when day.pose day.spot day.spot[].when day.spot[].spot night.pose night.spot night.spot[].when "

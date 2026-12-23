@@ -7,7 +7,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.effects import On
 from ashfall_app.economy.measures import FOOD
-from tests.economy.small import DAY, HOUR, OPEN, begun, counted, question, rate, small, there, went
+from tests.economy.small import DAY, HOUR, OPEN, begun, counted, question, rate, small, there, through, went
 from tests.economy.test_split_spans import FACTS
 from tests.economy.towns import holding
 
@@ -82,4 +82,4 @@ def test_the_real_wood_is_lean_and_the_real_ash_is_counted(made: Catalogue) -> N
     assert (counted(loop, "wood_lean"), counted(loop, "ash_some"), counted(loop, "ash_forty")) == (True, False, False)
     held = begun(holding(dry_wood=int(48 * burn), pale_ash=40), made, FACTS)
     assert (counted(held, "wood_lean"), counted(held, "ash_some"), counted(held, "ash_forty")) == (False, True, True)
-    assert held.run(HOUR) is None and counted(held, "wood_lean") is True
+    assert counted(through(held, HOUR), "wood_lean") is True

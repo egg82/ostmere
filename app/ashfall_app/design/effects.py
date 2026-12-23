@@ -270,6 +270,9 @@ class Effect:
     """On a card's TIME: only these stages change, and `amount` is shared out evenly over them (EN138)."""
     change: StateId | None = None
     """On a wait: `amount` is the wait of this state's change alone. Every other change of its kind waits as it did."""
+    as_they_leave: bool = False
+    """What a party takes along comes out of the store as it leaves, as far as there is any, and keeps nobody at home. Without
+    this it is counted as the card ends."""
     held_in: Holder | None = None
     """The sheets' `in`, on a CAP."""
     every: int = 1

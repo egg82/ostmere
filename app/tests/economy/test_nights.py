@@ -17,8 +17,10 @@ type Oils = tuple[Fraction, Fraction]
 
 def a_day(made: Catalogue, facts: Mapping[Name, Value], **stores: int) -> dict[str, Fraction]:
     """What is in each store after a day and the dawn that ends it."""
-    day = run(holding(**stores), made, facts_of(made, facts), DAY, 1)
-    economy = dawn(day.economy, made, facts_of(made, facts), frozenset(), 1).economy
+    economy = holding(**stores)
+    while economy.time < DAY:
+        economy = run(economy, made, facts_of(made, facts), DAY, 1).economy
+    economy = dawn(economy, made, facts_of(made, facts), frozenset(), 1).economy
     return {store: there(economy, store) for store in economy.stores}
 
 

@@ -1,0 +1,208 @@
+"""A card's life: it waits, a stage starts, is worked, finishes, and the next one waits. At one instant the order is: what fires
+with a finish, a setting whose value has gone, the stages that can start, and then the next finish."""
+from collections.abc import Callable, Mapping
+from dataclasses import replace
+from enum import Enum
+from fractions import Fraction
+
+from ..design.cards import ByCrew, ByParty, Card, Sets, SetTo
+from ..design.conditions import Fact, Facts, Value
+from ..design.evaluate import first
+from ..design.effects import PersonTarget
+from ..design.ids import PLAYER, PersonId, StateId
+from ..engine.core.ids import CardId, StoreId
+from ..engine.core.segments import Segment
+from ..engine.core.units import QUANTITY_SCALE
+from .changes import held, shift
+from .fires import taken_along
+from .food import fed
+from .stages import between, finished, goes, needs_met, own_days, price
+from .state import CardState, Economy, Finished, Trip
+from .stores import Town, amount_in, put, shut
+from .went import as_set, before_marks
+
+HOUR = 3600
+DAY = 24 * HOUR
+
+
+class Wait(Enum):
+    """Why a card's next stage hasn't started."""
+
+    LIGHT = "light"
+    HEAT = "heat"
+    """The forge has only its lesser need."""
+    NEEDS = "needs"
+    PILE = "pile"
+    TAP = "tap"
+    DAY = "day"
+    """The player's day is on another card."""
+
+
+def state_of(economy: Economy, card: CardId) -> CardState:
+    return economy.cards.get(card, CardState())
+
+
+def asks(town: Town, card: Card, trip: Trip | None) -> Mapping[StoreId, int]:
+    """What starting takes, from the pile and then the store: the stage's price, and food for those who leave with it."""
+    out = {store: int(n * QUANTITY_SCALE) for store, n in price(card, town.facts).items() if n}
+    if trip and state_of(town.economy, card.id).trip is None:
+        out = fed(town, card, trip, out)
+    return {store: n for store, n in out.items() if n}
+
+
+def _goes_now(town: Town, card: Card) -> Trip | None:
+    return state_of(town.economy, card.id).trip or (town.leaves(town, card) if isinstance(card.doer, ByParty) and not card.at_dawn else None)
+
+
+def _short(town: Town, card: Card) -> bool:
+    """The pile and what is in the store come to less than that. A store always has room for the largest single price."""
+    pile = state_of(town.economy, card.id).pile
+    return any(n - pile.get(store, 0) > amount_in(town.economy, store) for store, n in asks(town, card, _goes_now(town, card)).items())
+
+
+def _taps(card: Card, facts: Facts) -> bool:
+    """A card with stages that the player does, and one whose outcome a crew brings, wait to be sent (ruling 339). A party's own is
+    whoever picks it."""
+    mine = card.stages is not None and isinstance(card.doer, ByCrew) and card.doer.crew == PersonTarget(PLAYER)
+    rolls = bool(card.outcomes) and isinstance(card.doer, ByCrew) and not card.at_once
+    return not card.at_dawn and (mine or rolls or bool(own_days(card, facts)))
+
+
+def _untapped(town: Town, card: Card) -> bool:
+    return _taps(card, town.facts) and not state_of(town.economy, card.id).tapped
+
+
+def _day_taken(town: Town, card: Card) -> bool:
+    return bool(own_days(card, town.facts)) and bool(all_day(town))
+
+
+WAITS: tuple[tuple[Wait, Callable[[Town, Card], bool]], ...] = (
+    (Wait.LIGHT, lambda town, card: card.at_dawn and not state_of(town.economy, card.id).lit),
+    (Wait.HEAT, lambda town, card: card.full_heat and town.lesser_heat(town)),
+    (Wait.NEEDS, lambda town, card: not needs_met(state_of(town.economy, card.id), card, town.facts)),
+    (Wait.PILE, _short),
+    (Wait.TAP, _untapped),
+    (Wait.DAY, _day_taken),
+)
+"""The ONE list of what holds a stage back. The loop starts a stage when none of them holds, and the view prints those that do."""
+
+
+def waits(town: Town, card: Card) -> tuple[Wait, ...]:
+    """In the order of WAITS. Empty for a card that is closed, under way or finished, and for one that can start."""
+    if not is_open(town, card) or not between(state_of(town.economy, card.id), card):
+        return ()
+    return tuple(why for why, holds in WAITS if holds(town, card))
+
+
+def is_open(town: Town, card: Card) -> bool:
+    """A job somebody has gone on isn't closed when its `when` stops holding."""
+    state = state_of(town.economy, card.id)
+    return goes(card) and not finished(state, card) and not shut(town, card) and (state.trip is not None or town.facts.holds(card.when))
+
+
+def all_day(town: Town) -> tuple[CardId, ...]:
+    """Cards that have the player's whole share now (EN105). Item E3 leaves the player no hours for anything else."""
+    return tuple(c for c, s in town.economy.cards.items() if s.whole_day)
+
+
+def started(town: Town) -> Economy:
+    """Every stage that can start does, in the order they pay. Each sees what the ones before it took."""
+    for card in town.order(town):
+        if is_open(town, card) and between(state_of(town.economy, card.id), card) and not waits(town, card):
+            before = state_of(town.economy, card.id).trip
+            town = replace(town, economy=_start(town, card))
+            if before is None and (trip := state_of(town.economy, card.id).trip):
+                town = replace(town, economy=taken_along(town, card, trip))
+    return town.economy
+
+
+def _start(town: Town, card: Card) -> Economy:
+    economy, facts, state = town.economy, town.facts, state_of(town.economy, card.id)
+    trip = _goes_now(town, card)
+    if isinstance(card.doer, ByParty) and trip is None and not card.at_dawn:
+        return economy
+    settings = trip.settings if trip else set_now(card, facts)
+    took = asks(town, card, trip)
+    pile = {store: n - took.get(store, 0) for store, n in state.pile.items() if n > took.get(store, 0)}
+    days = own_days(card, facts)
+    lasts = int(days * DAY) if days else town.lasts(town, card, trip) if trip else None
+    once = card.stages is not None or not (took or lasts or first(card.work_hh, facts.holds))
+    started = replace(state, work=Segment(economy.time, state.given, 0), given=0, paid=took, ends=None if lasts is None else economy.time + lasts, trip=trip, pile=pile,
+                      settings=settings, whole_day=bool(days), next_party=() if once else state.next_party)
+    stores = dict(economy.stores)
+    for store, n in took.items():
+        if (left := n - state.pile.get(store, 0)) > 0:
+            stores[store] = put(amount_in(economy, store) - left, economy.time)
+    return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards={**economy.cards, card.id: started})
+
+
+def set_now(card: Card, facts: Facts) -> Mapping[StateId, Value]:
+    """The card's settings, as a job, a trip or a stage reads them when it starts."""
+    out: dict[StateId, Value] = {}
+    for setting in card.settings:
+        value = facts.value((Fact.STATE, setting.state))
+        assert not isinstance(value, frozenset)
+        out[setting.state] = value
+    return out
+
+
+def paces(town: Town) -> Mapping[CardId, tuple[Fraction, int]]:
+    """Hands on each stage under way that is worked by the hour, and the hand-seconds it still wants."""
+    hands = town.hands(town)
+    out: dict[CardId, tuple[Fraction, int]] = {}
+    for card, state in town.economy.cards.items():
+        if state.work is not None and state.ends is None and is_open(town, town.plan.catalogue.cards[card]):
+            whole = int((first(town.plan.catalogue.cards[card].work_hh, as_set(town, state).holds) or Fraction(0)) * HOUR)
+            out[card] = hands.get(card, Fraction(0)), max(0, whole - state.work.start_value)
+    return out
+
+
+def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
+    """The stage is done. What the card brings goes in at once. What else fires with it waits for the story's marks (`owed`)."""
+    economy, state = town.economy, state_of(town.economy, card.id)
+    last = card.stages is None or state.stage + 1 >= card.stages
+    trip = replace(state.trip, back_at=economy.time) if state.trip and last else state.trip
+    after = replace(state, stage=state.stage + 1, work=None, ends=None, whole_day=False, paid={}, lit=False, before=before_marks(town, card.id) if last else {}, trip=None if last else trip,
+                    last_trip=trip if last else state.last_trip, owed=last)
+    town = replace(town, economy=replace(economy, cards={**economy.cards, card.id: after}))
+    brought = {store: int(n * QUANTITY_SCALE) for store, n in card.brings.items()} if last else {}
+    for store, n in brought.items():
+        room = held(town, store).room
+        town = replace(town, economy=shift(town, store, n if room is None else min(n, room)))
+    return town.economy, Finished(card.id, state.stage + 1, economy.time, last, trip, None, state.settings, brought)
+
+
+def withdrawn(town: Town) -> tuple[Economy, tuple[Sets, ...]]:
+    """A setting whose value isn't offered now falls to the first that is, and the card says so until the player changes it (EN39)."""
+    economy, sets = town.economy, list[Sets]()
+    for card in town.plan.settable:
+        state = state_of(economy, card.id)
+        if finished(state, card) or not town.facts.holds(card.when):
+            continue
+        for setting in card.settings:
+            now, offered = town.facts.value((Fact.STATE, setting.state)), first(setting.values, town.facts.holds)
+            if now is not None and offered and now not in offered:
+                sets.append({setting.state: SetTo(offered[0])})
+                state = replace(state, fell=state.fell | {setting.state})
+                economy = replace(economy, cards={**economy.cards, card.id: state})
+    return economy, tuple(sets)
+
+
+def chosen(economy: Economy, card: CardId, setting: StateId) -> Economy:
+    """The player has set it, so it no longer stands where it fell."""
+    state = state_of(economy, card)
+    return replace(economy, cards={**economy.cards, card: replace(state, fell=state.fell - {setting})})
+
+
+def send(economy: Economy, card: CardId, people: tuple[PersonId, ...]) -> Economy:
+    """Who goes next. Nobody named takes off those who go again by themselves (EN38), or is the tap that starts a card."""
+    state = state_of(economy, card)
+    off = not people and (state.trip is not None or bool(state.next_party))
+    state = replace(state, next_party=people, tapped=state.tapped or not people and not off)
+    return replace(economy, cards={**economy.cards, card: state})
+
+
+def light(town: Town) -> Economy:
+    """The first visit after a night: every open card that waits for one is let go (`lands: light`)."""
+    lit = {c.id: replace(state_of(town.economy, c.id), lit=True) for c in town.plan.jobs if c.at_dawn and is_open(town, c)}
+    return replace(town.economy, cards={**town.economy.cards, **lit}) if lit else town.economy
