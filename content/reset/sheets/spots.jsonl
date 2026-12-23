@@ -223,5 +223,5 @@
 {"id": "fireback", "picture": "town", "at": [230, 190], "for": "the stones stacked behind the first fire", "holds": 0, "footprint": {"w": 88, "h": 34}, "box": [230, 156, 318, 190], "during": "i-0 to i-1"}
 {"id": "birch", "picture": "town", "at": [368, 210], "for": "the birch trunk on the ground and its stump", "holds": 0, "footprint": {"w": 90, "h": 26}, "box": [368, 184, 458, 210], "during": "i-0 to i-3"}
 {"id": "first_snares", "picture": "town", "at": [429, 286], "for": "the three snares, by the birch", "holds": 0, "footprint": {"w": 46, "h": 70}, "box": [429, 216, 475, 286], "during": "i-0 to i-2"}
-{"id": "rack_strips", "picture": "town", "at": [156, 256], "for": "the strips on the smoking rack's pole", "holds": 0, "footprint": {"w": 24, "h": 24}, "box": [156, 232, 180, 256], "during": "i-0 to i-1"}
+{"id": "rack_strips", "picture": "town", "at": [132, 270], "for": "the smoking rack with the strips on its pole", "holds": 0, "footprint": {"w": 72, "h": 38}, "box": [132, 232, 204, 270], "during": "i-0 to i-1"}
 {"id": "first_prints", "picture": "town", "at": [148, 196], "for": "one line of prints, from the gap to the larder", "holds": 0, "footprint": {"w": 156, "h": 56}, "box": [148, 140, 304, 196], "during": "i-0"}

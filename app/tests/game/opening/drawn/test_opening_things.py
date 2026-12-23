@@ -105,3 +105,14 @@ def test_the_prints_lie_in_the_ash_from_when_they_are_seen_to_the_openings_end()
     got = picture(compiled(), facts_of(was, compiled(), Seam()), PlaceId("town"), Light.DAY)
     assert got is not None
     assert [p.layer for p in got.pieces if p.piece == "opened_prints"] == [Layer.GROUND]
+
+
+@pytest.mark.parametrize(("under", "over_it"), [("opened_rack", "opened_strips"), ("opened_stones", "opened_birch")])
+def test_what_lies_on_another_is_drawn_after_it(under: str, over_it: str) -> None:
+    """As today's picture has it. The town's list is in the order it is drawn in."""
+    was = put_so(holding(before("base"), stones=6), "t_stack")
+    was = at_card(at_card(was, "build_smoke_rack", 1), "smoke_catch", 0, working=True)
+    got = picture(compiled(), facts_of(was, compiled(), Seam()), PlaceId("town"), Light.DAY)
+    assert got is not None
+    drawn = [p.piece for p in got.pieces]
+    assert drawn.index(under) < drawn.index(over_it)
