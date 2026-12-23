@@ -9,18 +9,18 @@ import pytest
 from ashfall_app.design.cards import ByCrew, ByParty
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Not, Op
-from ashfall_app.design.effects import Do, On, PersonTarget, Per
+from ashfall_app.design.effects import CardTarget, Do, Effect, On, PersonTarget, Per
 from ashfall_app.design.ids import PLAYER, BeatId, PersonId
-from ashfall_app.design.records import Beat, Move, OnInstant
+from ashfall_app.design.records import Beat, Level, Measures, Move, OnInstant
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import SceneShown, Send
-from ashfall_app.game.api import Done, act, advance, visit
+from ashfall_app.game.api import Done, act, advance, new_save, visit
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.show.before import before
-from tests.economy.small import HOUR, rate
+from tests.economy.small import DAY, HOUR, rate
 from tests.game.joined import book, job, start, stands
 from tests.story.small import beat, both, flag, seen, sets, state
 
@@ -193,3 +193,26 @@ def test_cutting_the_span_anywhere_gives_the_same_save(cuts: tuple[int, ...]) ->
     for cut in cuts:
         save = advance(save, made, cut).save
     assert advance(save, made, 30 * HOUR).save == advance(whole, made, 30 * HOUR).save
+
+
+LEAN = replace(state("lean"), measured=True, level=Level(Measures.STORE, "fat", True, Fraction(1), None))
+LEAN_NOW = Atom(Fact.STATE, "lean")
+
+
+def with_rates(made: Catalogue, *rates: Effect) -> Catalogue:
+    return replace(made, effects={**made.effects, **{r.id: r for r in rates}}, digest="gifts")
+
+
+def test_a_store_that_starts_with_something_was_never_empty_to_a_scene() -> None:
+    made = with_rates(book(beats=(lands("hungry", LEAN_NOW),), states=(LEAN,)), rate("larder", On.STORE, "fat", 5, Per.ONCE, Do.SET))
+    save = visit(new_save(made, 7, DAY), made, 0, True).save
+    assert (has(save, "fat"), happened(save)) == (units(5), [])
+
+
+@pytest.mark.parametrize(("pays", "lands_at"), [(5, []), (1, ["hungry"])])
+def test_what_a_finished_card_brings_comes_before_the_scenes_of_its_instant(pays: int, lands_at: list[str]) -> None:
+    brings = replace(rate("meal", On.STORE, "fat", pays, Per.EACH), each=(CardTarget(CardId("stroll")),))
+    made = with_rates(book(STROLL, beats=(lands("hungry", both(Atom(Fact.DONE, "stroll"), LEAN_NOW)),), states=(LEAN,)), brings)
+    save = act(start(made), made, 0, Send(CardId("stroll"), ()), 0)
+    assert isinstance(save, Done)
+    assert happened(advance(save.save, made, FIVE).save) == lands_at

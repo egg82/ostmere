@@ -5,6 +5,7 @@ from dataclasses import dataclass, replace
 from ..design.catalogue import Catalogue
 from ..design.records import Beat
 from ..economy.bill.first_day import began
+from ..economy.fires import Firing
 from ..economy.state import Finished
 from ..economy.steps import Dawn, Step, Stop, Watched
 from ..economy.went import went
@@ -69,13 +70,20 @@ def kept(save: Save, catalogue: Catalogue, step: Step, seam: Seam) -> Save:
 
 
 def landed(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
-    """Every scene whose instant this is, played now with all it does (ruling 460), and those that these bring. `save` is settled."""
-    if not catalogue.lands_now:
-        return save
-    while beats := steps.landing(save.story, catalogue, facts_of(save, catalogue, seam), since(save.calendar)):
+    """Every scene whose instant this is, played now with all it does (ruling 460), and those that these bring. `save` is settled.
+    What the town is given at this instant counts first: a scene for an empty store isn't for one about to be filled."""
+    while catalogue.lands_now and _landing(save, catalogue, seam):
+        step = seam.apply(save.economy, catalogue, facts_of(save, catalogue, seam), (Firing(),))
+        save = settled(replace(save, economy=step.economy), catalogue, seam)
+        if not (beats := _landing(save, catalogue, seam)):
+            break
         for beat in beats:
             save = _landed(save, catalogue, beat, seam)
     return save
+
+
+def _landing(save: Save, catalogue: Catalogue, seam: Seam) -> tuple[Beat, ...]:
+    return steps.landing(save.story, catalogue, facts_of(save, catalogue, seam), since(save.calendar))
 
 
 def _landed(save: Save, catalogue: Catalogue, beat: Beat, seam: Seam) -> Save:
