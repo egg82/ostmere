@@ -60,7 +60,7 @@ def stopped_short(save: Save) -> bool:
 def kept(save: Save, catalogue: Catalogue, step: Step, seam: Seam) -> Save:
     """What the economy stopped for, or a dawn or a visit brought, taken into the story."""
     if done := step.finished:
-        told = steps.card_done(save.story, catalogue, facts_of(save, catalogue, seam), Finish(done.card, done.stage, done.outcome, done.at),
+        told = steps.card_done(save.story, catalogue, facts_of(save, catalogue, seam), Finish(done.card, done.stage, done.outcome, done.at, done.pays),
                                since(save.calendar), went(done.card, done.trip, done.settings))
         save = taken_in(save, catalogue, told, seam)[1]
     for sets in step.sets:
