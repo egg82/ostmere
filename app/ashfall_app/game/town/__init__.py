@@ -14,6 +14,7 @@ from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
 from .company import Placed
 from .figures import Stand, seated, standing, states_of, whereabouts
+from .files import files_of
 from .now import Now, focus
 from .pieces import shown
 
@@ -71,8 +72,9 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
                     {**{p: got for p, got in everyone.items() if isinstance(got, Stand) and got.beside}, **there.crowded}, here,
                     {f.person: (f.x, f.y) for f in seats},
                     states_of(_of(catalogue, "scenes")), side, anybodys)
-    pieces = placed.pieces()
-    figures = tuple(sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)))
+    files = files_of(_of(catalogue, "files"))
+    pieces = tuple(files.piece(p) for p in placed.pieces())
+    figures = tuple(files.figure(f) for f in sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)))
     built = (first(catalogue.cards[card].spot, facts.holds) for card in now.built)
     return Picture(name, "" if page is None else _said(page.fields["name"], facts) or "", int(size[1]), int(size[2]), light,
                    pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at]))

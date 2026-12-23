@@ -2,22 +2,17 @@
 No bought art is read: a state's name comes from the recipe or the function that makes it, so the pieces are made
 from blank parts with the painting left out."""
 import json
-import sys
 from collections import Counter
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
 import pytest
-from PIL import Image
 
 from ashfall_app.design import parse
 from ashfall_app.design.compile.checks_names import atoms
 from ashfall_app.design.conditions import Atom, Fact, Op
-
-SCENE = Path(__file__).resolve().parents[4] / "tools" / "scene"
-sys.path.insert(0, str(SCENE))
-from pieces import build, figures, recipe, things   # tools/scene, on the path from the line above
+from tests.scene.pieces.blank import SCENE, build, drawings
 
 SHEETS = build.ROOT / "content/reset/sheets"
 
@@ -56,33 +51,8 @@ def wrong(atom: Atom, there: Names) -> str | None:
 @pytest.fixture
 def states(monkeypatch: pytest.MonkeyPatch) -> dict[str, set[str]]:
     """The states and loops the build makes for each piece a scene record names."""
-    blank = Image.new("RGBA", (78, 144), (40, 60, 200, 255))
-    held = things.Thing(Image.new("RGBA", (3, 9), "red"), (1, 4), "one")
-
-    def cut(part: build.Row, packs: Path) -> Image.Image:
-        _, _, width, height = part.get("box") or (0, 0, 256, 256)
-        return Image.new("RGBA", (width, height), (40, 60, 200, 255))
-
-    def painted(*asked: object) -> Image.Image:
-        return blank
-
-    def thing(name: str) -> things.Thing:
-        return held
-
-    def worn(who: figures.Figure, chain: str, *asked: object) -> figures.Figure:
-        return who
-    monkeypatch.setattr(build, "cut", cut)
-    for name in ("layer", "stack", "drawing"):
-        monkeypatch.setattr(recipe, name, painted)
-    monkeypatch.setattr(figures, "thing", thing)
-    monkeypatch.setattr(figures, "worn", worn)
-    book, table = build.recipes(), {r["id"]: r for r in build.rows()}
-    named = {r["piece"] for r in asked().values()} - set(build.not_made()["missing"])
-    done: dict[str, Any] = {}
-    for piece in build.in_order(sorted(named), book):
-        done[piece] = build.make(table[piece], book, Path("no-packs"), done)
-    out = {p: {n for n in done[p] if not n.startswith("_")} for p in named}
-    return {p: names | set(build.loops(names)) for p, names in out.items()}
+    made = drawings(monkeypatch, {r["piece"] for r in asked().values()})
+    return {p: names | set(build.loops(names)) for p, names in made.items()}
 
 
 def rows() -> list[dict[str, Any]]:

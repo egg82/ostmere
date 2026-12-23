@@ -22,7 +22,7 @@ type Pair = tuple[str, Said, Said]
 
 ACTS = ["i", "ii", "iii", "iv", "v"]
 TALK = {"chatter", "nag", "journal", "screen"}
-PAGE = ("scene", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names", "poses", "scenes")
+PAGE = ("scene", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names", "poses", "scenes", "files")
 
 
 @cache
@@ -270,7 +270,7 @@ def bill() -> Iterable[Pair]:
 
 
 def page(kind: str) -> Iterable[Pair]:
-    key = {"pages": "place", "pictures": "picture", "handover": "name", "sum-names": "name", "poses": "person", "scenes": "record"}.get(kind, "id")
+    key = {"pages": "place", "pictures": "picture", "handover": "name", "sum-names": "name", "poses": "person", "scenes": "record", "files": "piece"}.get(kind, "id")
     made = [s for s in compiled().screens if s.kind == kind]
     for (at, r), s in zip(in_order(kind), made, strict=True):
         want = said(kind, r)

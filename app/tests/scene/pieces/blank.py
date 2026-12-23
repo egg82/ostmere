@@ -1,0 +1,42 @@
+"""Every piece made from blank parts with the painting left out: what its drawings are called, without any bought art."""
+import sys
+from collections.abc import Iterable
+from pathlib import Path
+from typing import Any
+
+import pytest
+from PIL import Image
+
+SCENE = Path(__file__).resolve().parents[4] / "tools" / "scene"
+sys.path.insert(0, str(SCENE))
+from pieces import build, figures, recipe, things   # tools/scene, on the path from the line above
+
+
+def drawings(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str, set[str]]:
+    """The files the build writes for each of these pieces, without their `.png`."""
+    blank = Image.new("RGBA", (78, 144), (40, 60, 200, 255))
+    held = things.Thing(Image.new("RGBA", (3, 9), "red"), (1, 4), "one")
+
+    def cut(part: build.Row, packs: Path) -> Image.Image:
+        _, _, width, height = part.get("box") or (0, 0, 256, 256)
+        return Image.new("RGBA", (width, height), (40, 60, 200, 255))
+
+    def painted(*asked: object) -> Image.Image:
+        return blank
+
+    def thing(name: str) -> things.Thing:
+        return held
+
+    def worn(who: figures.Figure, chain: str, *asked: object) -> figures.Figure:
+        return who   # a wear changes pixels, not names
+    monkeypatch.setattr(build, "cut", cut)
+    for name in ("layer", "stack", "drawing"):
+        monkeypatch.setattr(recipe, name, painted)
+    monkeypatch.setattr(figures, "thing", thing)
+    monkeypatch.setattr(figures, "worn", worn)
+    book, table = build.recipes(), {r["id"]: r for r in build.rows()}
+    done: dict[str, Any] = {}
+    pieces = sorted(set(wanted) - set(build.not_made()["missing"]))
+    for piece in build.in_order(pieces, book):
+        done[piece] = build.make(table[piece], book, Path("no-packs"), done)
+    return {p: {n for n in done[p] if not n.startswith("_")} for p in pieces}

@@ -10,7 +10,8 @@ from .names import Names
 def picture(n: Names, p: drawn.Picture) -> wire.Picture:
     return wire.Picture(
         drawing=p.picture, shows=p.shows, width=p.width, height=p.height, light=p.light,
-        pieces=[wire.Piece(piece=x.piece, state=x.state, x=x.x, y=x.y) for x in p.pieces],
+        pieces=[wire.Piece(piece=x.piece, state=x.state, x=x.x, y=x.y, loop=None if x.loop is None else wire.Loop(frames=x.loop.frames, ms=x.loop.ms))
+                for x in p.pieces],
         figures=[wire.Figure(person=f.person, name=n(Named.PERSON, f.person), sprite=f.sprite, pose=f.pose, x=f.x, y=f.y)
                  for f in p.figures],
         focus=None if p.focus is None else wire.Focus(x=p.focus.x, y=p.focus.y),

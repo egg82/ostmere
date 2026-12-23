@@ -5,6 +5,7 @@ import { lightFilter } from "../../scene/light";
 import { el } from "../../ui/dom";
 import type { Art } from "../shell/art";
 import { cover } from "./cover";
+import { filesOf, Loops } from "./loop";
 
 type Picture = Wire["Picture"];
 /** `toned`: drawn with less colour than the rest, as today's game draws them. The wire has no such field yet. */
@@ -18,6 +19,7 @@ export class Pictured {
   readonly node = el("div", "picture");
   private readonly drawn = el("div", "picture-drawn");
   private readonly mark = el("button", "tap-mark");
+  private readonly loops = new Loops();
   private picture: Picture | null = null;
   private spot: Spot | null = null;
   private onTap: () => void = () => undefined;
@@ -43,16 +45,20 @@ export class Pictured {
     this.drawn.style.width = `${picture.width}px`;
     this.drawn.style.height = `${picture.height}px`;
     this.drawn.style.filter = lightFilter("none", DAYLIGHT[picture.light]);
+    const still = this.loops.still();
     const stood = [
-      ...picture.pieces.flatMap((p) => p.state === null ? [] : [{ x: p.x, y: p.y, src: this.art.piece(p.piece, p.state), who: null }]),
-      ...picture.figures.map((f: Figure) => ({ x: f.x, y: f.y, src: this.art.figure(f.sprite, f.pose), who: f })),
-    ].sort((a, b) => a.y - b.y);
-    this.drawn.replaceChildren(image("ground", this.art.drawing(picture.drawing)), ...stood.map((s) => {
+      ...picture.pieces.map((p) => ({ x: p.x, y: p.y, srcs: filesOf(p, still).map((file) => this.art.piece(p.piece, file)), loop: p.loop, who: null })),
+      ...picture.figures.map((f: Figure) => ({ x: f.x, y: f.y, srcs: [this.art.figure(f.sprite, f.pose)], loop: null, who: f })),
+    ].sort((a, b) => a.y - b.y).map((s) => {
       const { who } = s;
-      const img = image(who?.toned ? "stood toned" : "stood", s.src, who ? () => initial(who, s) : undefined);
-      put(img, s);
-      return img;
-    }));
+      return { ...s, frames: s.srcs.map((src) => {
+        const img = image(who?.toned ? "stood toned" : "stood", src, who ? () => initial(who, s) : undefined);
+        put(img, s);
+        return img;
+      }) };
+    });
+    this.drawn.replaceChildren(image("ground", this.art.drawing(picture.drawing)), ...stood.flatMap((s) => s.frames));
+    this.loops.show(stood.flatMap(({ loop, frames }) => loop && frames.length > 1 ? [{ loop, frames }] : []));
     this.fit();
   }
 

@@ -2,8 +2,8 @@
 
     python -m tools.compile_sheets [SHEETS] [OUT] [PIECES]   # from app/; content/reset/sheets to ashfall_app/build/catalogue.jsonl
 
-PIECES is the folder (tools/scene/pieces) of the art's tables of which state shows each pose and each scene record, packed in
-with the sheets.
+PIECES is the folder (tools/scene/pieces) of the art's tables, packed in with the sheets: which state shows each pose and each
+scene record, and which file shows a state.
 
 Exits 1 with every fault, and writes nothing, when the sheets don't compile.
 """
@@ -17,7 +17,7 @@ from ashfall_app.design.compile.build import compile_sheets
 
 SHEETS = Path(__file__).resolve().parents[2] / "content" / "reset" / "sheets"
 PIECES = Path(__file__).resolve().parents[2] / "tools" / "scene" / "pieces"
-TABLES = ("poses.jsonl", "scenes.jsonl")
+TABLES = ("poses.jsonl", "scenes.jsonl", "files.jsonl")
 
 
 def tables(pieces: Path = PIECES) -> dict[str, str]:
