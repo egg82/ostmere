@@ -2,6 +2,8 @@
 from typing import NewType
 
 StretchId = NewType("StretchId", str)
+OPENING = StretchId("i-0")
+"""The stretch before the hand-over. Its cards alone refuse a tap that can't start them (ruling 463)."""
 StateId = NewType("StateId", str)
 """One thing the save remembers. A question's own state has the question's id."""
 BeatId = NewType("BeatId", str)

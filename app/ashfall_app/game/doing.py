@@ -27,7 +27,7 @@ from .going import kept
 from .joint import facts_of, settled
 from .known import Seam
 from .save import Save
-from .show.picked import comes_off, picked
+from .show.picked import comes_off, lacks, picked
 
 WHOLE = 10_000
 SEASON = StateId("season")
@@ -132,7 +132,7 @@ def _sent(catalogue: Catalogue, town: Town, action: Send) -> Change | Refusal:
         return Refusal(Why.NOT_BUILT)
     if action.people:
         return Refusal(Why.BAD_SHAPE)
-    return Sent(card.id) if _can_tap(town, card) else Refusal(Why.GONE)
+    return (lacks(town, card) or Sent(card.id)) if _can_tap(town, card) else Refusal(Why.GONE)
 
 
 def _party(town: Town, card: Card, doer: ByParty, people: tuple[PersonId, ...]) -> Change | Refusal:

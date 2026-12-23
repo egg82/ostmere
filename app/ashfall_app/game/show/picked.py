@@ -3,7 +3,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, replace
 
 from ...design.cards import ByParty, Card
-from ...design.ids import PersonId, StateId
+from ...design.ids import OPENING, PersonId, StateId
 from ...economy.cardlife import parties
 from ...economy.cards import Wait, asks, base, is_open, send, set_now, state_of, waits
 from ...economy.limits.floors import spare
@@ -85,9 +85,21 @@ def _cant_go(town: Town, card: Card, now: parties.Party) -> Refusal | None:
     return None if now.goes else Refusal(Why.PARTY_SIZE)
 
 
-def _cant_start(town: Town, card: Card, takes: Mapping[StoreId, int]) -> Refusal | None:
+def lacks(town: Town, card: Card) -> Refusal | None:
+    """Why a tap of one of the opening's cards starts nothing. None too for a card of any later stretch, which keeps the tap."""
+    others = tuple(why for why in waits(town, card) if why is not Wait.TAP)
+    if card.stretch != OPENING or not others:
+        return None
+    return Refusal(Why.SHORT, short=_short_of(town, card, asks(town, card, None))) if Wait.PILE in others else Refusal(Why.GREYED, waits=others)
+
+
+def _short_of(town: Town, card: Card, takes: Mapping[StoreId, int]) -> tuple[tuple[StoreId, int], ...]:
     pile = state_of(town.economy, card.id).pile
-    short = tuple((s, less) for s, n in takes.items() if (less := n - pile.get(s, 0) - spare(town, s)) > 0)
+    return tuple((s, less) for s, n in takes.items() if (less := n - pile.get(s, 0) - spare(town, s)) > 0)
+
+
+def _cant_start(town: Town, card: Card, takes: Mapping[StoreId, int]) -> Refusal | None:
+    short = _short_of(town, card, takes)
     if short:
         return Refusal(Why.SHORT, short=short)
     return Refusal(Why.GREYED) if set(waits(town, card)) - {Wait.PARTY, Wait.PILE} else None
