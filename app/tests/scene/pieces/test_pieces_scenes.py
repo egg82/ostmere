@@ -140,7 +140,8 @@ def test_a_row_names_the_piece_of_a_record_that_has_none():
 
 
 def footless(table: list[dict[str, Any]], today: Mapping[str, Any]) -> list[str]:
-    """A drawing cut from today's scene says where its own foot is, or null where the sheet has moved the thing. No other has one."""
+    """A drawing cut from today's scene says where its own foot is, or null where the sheet has moved the thing. Another's row has a
+    foot only where the spot's ground isn't the place for it, and never null."""
     return [r["record"] for r in table if ("foot" not in r if r.get("piece") in today else "foot" in r and not r["foot"])]
 
 
