@@ -7,7 +7,7 @@ import pytest
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Case
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact
 from ashfall_app.design.effects import Do, Effect, Flow, On, Per
 from ashfall_app.design.ids import PLAYER, BeatId, EffectId, OutcomeId, PersonId, PlaceId, StateId
 from ashfall_app.design.records import Answer, HomePart, Question, Screen, Slot
@@ -22,6 +22,7 @@ from ashfall_app.game.save import Save
 from ashfall_app.game.show.seen import card_looks
 from ashfall_app.game.work import CardChange, Named
 from ashfall_app.story.state import Asked, Finish, Result, Said, Scene, Since
+from tests.game.shown.leaks import leaks
 from tests.story import small
 
 WOOD, OIL, SHED, ASH = StoreId("wood"), StoreId("oil"), CardId("shed"), OfferId("o_ash")
@@ -96,6 +97,17 @@ def test_an_unread_scene_holds_back_what_it_changed():
     assert held.scene is not None and [x.text for x in held.scene.lines] == ["Hello."] and held.scene.moved == ((WOOD, 40),)
     assert held.scene.lines[0].name == "a stranger" and read.scene is None
     assert read.names[Named.PERSON, "ann"] == "Ann the smith"
+
+
+def test_a_goal_waits_for_the_question_that_its_words_give_away():
+    made = book()
+    goals = (small.line("goal_asked", Slot.GOAL, when=Atom(Fact.OPEN, ASH)), small.line("goal_old", Slot.GOAL))
+    made = replace(made, lines={**made.lines, Slot.GOAL: goals})
+    held = begun(made, unread=True)
+    read, looked = (replace(held, story=replace(held.story, **more)) for more in (dict(unshown=()), dict(asked={ASH: Asked(Since(0, 1), seen=Since(0, 1))})))
+    assert [view(s, made).goal for s in (held, read, looked)] == ["goal_old", "goal_asked", "goal_asked"]
+    assert not leaks(view(held, made), held, made)
+    assert leaks(replace(view(held, made), goal="goal_asked"), held, made) == ["text at view.goal"]
 
 
 def test_a_store_that_nobody_has_counted_has_no_amount():

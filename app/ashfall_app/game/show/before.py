@@ -7,6 +7,7 @@ from ...design.conditions import Value
 from ...design.ids import StateId
 from ...economy.state import Economy
 from ...engine.core.segments import Segment
+from ...story.questions import held_back
 from ...story.reading import Working
 from ...story.state import Said, Story
 from ..known import Seam
@@ -49,7 +50,8 @@ def _story(story: Story, catalogue: Catalogue) -> Story:
             _undo(sets, states)
         if scene.first:
             seen.pop(beat.id, None)
-    return replace(story, states=states, seen=seen, answered=answered)
+    asked = {q: on for q, on in story.asked.items() if not held_back(story, q)}
+    return replace(story, states=states, seen=seen, answered=answered, asked=asked)
 
 
 def _undo(sets: Sets, states: dict[StateId, Value]) -> None:

@@ -111,10 +111,11 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
 
 
 def _by_scenes(save: Save, catalogue: Catalogue) -> set[str]:
-    """What the unread scenes changed: a goal that is first now and reads any of it may be new."""
+    """What the unread scenes changed, and the questions that wait behind them: a goal that is first now and reads any of it may be new."""
     scenes = {s.beat for s in save.story.unshown}
     lines = [x.sets for b in scenes for x in catalogue.lines.get(str(b), ())]
-    return {str(b) for b in scenes} | {str(k) for sets in (*(catalogue.beats[b].sets for b in scenes), *lines) for k in sets}
+    asked = {str(q) for q, on in save.story.asked.items() if on.seen is None}
+    return {str(b) for b in scenes} | asked | {str(k) for sets in (*(catalogue.beats[b].sets for b in scenes), *lines) for k in sets}
 
 
 def _reads(catalogue: Catalogue, when: Condition) -> set[str]:
