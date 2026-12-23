@@ -73,10 +73,10 @@
 {"stretch": "iii-9", "from": "days since turn_clear", "source": "days:turn_clear"}
 {"stretch": "iii-9", "from": "days:turn_clear, less one", "source": "days:turn_clear - 1"}
 {"stretch": "iii-9", "from": "deep_section's work_hh", "source": "work:deep_section"}
-{"stretch": "iii-9", "from": "dig, hand-hours a stage, in people for a day", "source": "work:dig / 12"}
+{"stretch": "iii-9", "from": "dig, hand-hours a stage, in people for a day", "source": "work:dig / 24"}
 {"stretch": "iii-9", "from": "faithful_n", "source": "faithful_n"}
 {"stretch": "iii-9", "from": "fallen_n", "source": "fallen_n"}
-{"stretch": "iii-9", "from": "gate_wider's work_hh, and r_two_carts: two people", "source": "work:gate_wider / 12"}
+{"stretch": "iii-9", "from": "gate_wider's work_hh, and r_two_carts: two people", "source": "work:gate_wider / 24"}
 {"stretch": "iii-9", "from": "how often the player has counted Elizabeth's food in front of people, two at least", "source": "game:times_counted_food"}
 {"stretch": "iii-9", "from": "iii-8 r_bundles_rot", "source": "rate:iii-8/r_bundles_rot"}
 {"stretch": "iii-9", "from": "iii-8 r_pile_shoes", "source": "rate:iii-8/r_pile_shoes"}
@@ -86,7 +86,7 @@
 {"stretch": "iii-9", "from": "measures your working moves today", "source": "game:working_moves", "as": "words"}
 {"stretch": "iii-9", "from": "o_far_table.broken, percent_of_your_day", "source": "cost:o_far_table.broken.percent_of_your_day / 100", "as": "fraction"}
 {"stretch": "iii-9", "from": "o_far_table.broken, the first of its gives, to the nearest ten", "source": "game:far_table_give"}
-{"stretch": "iii-9", "from": "older_dig, hand-hours, in people for a day", "source": "work:older_dig / 12"}
+{"stretch": "iii-9", "from": "older_dig, hand-hours, in people for a day", "source": "work:older_dig / 24"}
 {"stretch": "iii-9", "from": "path III-9, the usual crew", "source": "6", "as": "words"}
 {"stretch": "iii-9", "from": "path III-9, two crews: twelve people", "source": "2 * 6", "as": "words"}
 {"stretch": "iii-9", "from": "r_feast_food", "source": "abs(rate:iii-9/r_feast_food)"}

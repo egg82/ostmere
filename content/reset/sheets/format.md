@@ -238,13 +238,14 @@ game:<name>                  anything else only the game knows
   hour more in somebody's day, a fire that saves wood, a pack that takes meat each night. `what` is plain words with the unit, and
   `amount` the number. A line or a card may say the number, but this is where the build reads it.
 - An answer whose effect isn't in `sets`, `cost`, a card's `pays` or a rate does nothing.
-- Everybody's day is 24 hand-hours, the player's too.
+- Everybody's day is 24 hand-hours, the player's too, and so is a day's work wherever a line counts work in days or in people for a day.
 - It is dark for twelve hours, the last twelve before dawn, in every season. A rate `for` `after_dark` acts in those hours and no others.
 - A daily claim in hand-hours is a line of its own in the mix, filled before the shares the player sets. If there aren't the hands for it, nothing happens and nothing is owed.
 - What burns, pays or makes runs every night. What hurts, marks or cracks is rolled once for each dawn after a day the player looked in, and never for days away.
 - `days` is for how many days a rate acts from when its `when` first holds, once in the game. Days while the `when` doesn't hold aren't used up.
 - `cart_days` is the carts that a need ties up. `unit` is for the words only.
 - A rate that is `per: season` on another rate's number acts at each turn after its `when` first held.
+- A number that is a fraction and no exact decimal is written as one, `"1/3"` or `"2/3"`, here and in a card's `work_hh` and `odds`, and is worked exactly. Every other number is exact as it stands.
 - A store opens with a cap of 36, and its cap is never less than the largest single cost asked of it while it is open. All that the season's bill can take from it at one time counts as a single cost.
 
 ## Cards
