@@ -1,5 +1,5 @@
-"""An entry of the queue that runs a line of the mix once. The line has the hands as a tapped card has them, by `Day.tap`, and the
-entry counts what they do, since a line keeps no count of its own."""
+"""A line of the mix that is run once, by an entry of the queue or by a rule. The line has the hands as a tapped card has them, by
+`Day.tap`, and the entry counts what they do, or `Day.bars` for a rule, since a line keeps no count of its own."""
 import math
 from collections.abc import Mapping
 from dataclasses import replace
@@ -14,7 +14,7 @@ from ..limits.floors import spare
 from ..settling.spans import moved, reaches
 from ..shares import NONE
 from ..skills.tops import faster
-from ..state import Economy, Queued, QueuedRun
+from ..state import Day, Economy, Queued, QueuedRun
 from ..stores import Town, amount_in, line_use
 
 HOUR = 3600
@@ -30,7 +30,37 @@ def left(town: Town, entry: QueuedRun) -> int:
 def running(economy: Economy) -> tuple[int, QueuedRun] | None:
     """The entry the hands are on, and its place: the first of the line that has them."""
     day = economy.days.get(PLAYER)
+    if day and day.tap in day.bars:
+        return None
     return next(((n, entry) for n, entry in enumerate(economy.orders.queue) if day and isinstance(entry, QueuedRun) and entry.card == day.tap), None)
+
+
+def bar_now(economy: Economy) -> QueuedRun | None:
+    """The run the hands are on that no entry of the queue counts."""
+    day = economy.days.get(PLAYER)
+    return QueuedRun(day.tap, day.bars[day.tap]) if day and day.tap is not None and day.tap in day.bars else None
+
+
+def _run_now(economy: Economy) -> QueuedRun | None:
+    now = running(economy)
+    return now[1] if now else bar_now(economy)
+
+
+def tapped(economy: Economy, card: CardId) -> Economy:
+    """The line has the hands, and goes on from what is done of its bar. The first entry of the queue that runs it counts, if one does."""
+    day = economy.days.get(PLAYER, Day(None))
+    n = next((n for n, entry in enumerate(economy.orders.queue) if isinstance(entry, QueuedRun) and entry.card == card), None)
+    if n is None:
+        return replace(economy, days={**economy.days, PLAYER: replace(day, tap=card, bars={card: 0, **day.bars})})
+    queue = tuple(replace(entry, done=entry.done + day.bars.get(card, 0)) if at == n and isinstance(entry, QueuedRun) else entry
+                  for at, entry in enumerate(economy.orders.queue))
+    return replace(barless(economy, card, tap=card), orders=replace(economy.orders, queue=queue))
+
+
+def barless(economy: Economy, card: CardId, tap: CardId | None = None) -> Economy:
+    """Nothing is kept of the line's bar, and `tap` has the hands."""
+    day = economy.days.get(PLAYER, Day(None))
+    return replace(economy, days={**economy.days, PLAYER: replace(day, tap=tap, bars={c: n for c, n in day.bars.items() if c != card})})
 
 
 def _pace(town: Town, card: Card) -> Fraction:
@@ -41,19 +71,21 @@ def _rate(town: Town, each: Each, entry: QueuedRun) -> Fraction:
     return each.get(PLAYER, {}).get(entry.card, NONE) * _pace(town, town.plan.catalogue.cards[entry.card])
 
 
-def queue_at(town: Town, each: Each, to: int) -> tuple[Queued, ...]:
-    """The queue at `to`, with these hands on the cards since the economy's own time."""
-    queue = town.economy.orders.queue
-    if (now := running(town.economy)) is None:
-        return queue
-    n, entry = now
-    more = min(left(town, entry), moved(_rate(town, each, entry), town.economy.time, to))
-    return (*queue[:n], replace(entry, done=entry.done + more), *queue[n + 1:])
+def counted(town: Town, each: Each, to: int) -> Economy:
+    """With what these hands do of the run they are on from the economy's own time to `to`, and nothing else moved."""
+    economy, queue = town.economy, town.economy.orders.queue
+    if (entry := _run_now(economy)) is None:
+        return economy
+    done = entry.done + min(left(town, entry), moved(_rate(town, each, entry), economy.time, to))
+    if (now := running(economy)) is None:
+        day = economy.days[PLAYER]
+        return replace(economy, days={**economy.days, PLAYER: replace(day, bars={**day.bars, entry.card: done})})
+    return replace(economy, orders=replace(economy.orders, queue=(*queue[:now[0]], replace(entry, done=done), *queue[now[0] + 1:])))
 
 
 def full_at(town: Town, each: Each) -> int | None:
-    now = running(town.economy)
-    return None if now is None else reaches(_rate(town, each, now[1]), town.economy.time, left(town, now[1]))
+    now = _run_now(town.economy)
+    return None if now is None else reaches(_rate(town, each, now), town.economy.time, left(town, now))
 
 
 def needs_of(town: Town, entry: QueuedRun) -> Mapping[StoreId, int] | None:
@@ -74,6 +106,12 @@ def can_begin(town: Town, entry: QueuedRun) -> bool:
     return _open(town, entry) and all(spare(town, store) >= n for store, n in (needs_of(town, entry) or {}).items())
 
 
+def can_go_on(town: Town, card: CardId) -> bool:
+    """A rule can tap the line: it has a bar, and what it takes has not run out."""
+    entry = QueuedRun(card)
+    return left(town, entry) > 0 and _open(town, entry)
+
+
 def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
     """What each store crosses as an entry can begin, as measures.Turn."""
     return [(store, n + amount_in(town.economy, store) - spare(town, store)) for entry in town.economy.orders.queue
@@ -81,9 +119,9 @@ def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
 
 
 def let_go(town: Town) -> Economy:
-    """The hands leave a line that has run out of what it takes, or is closed. The entry keeps its count."""
-    now = running(town.economy)
-    return town.economy if now is None or _open(town, now[1]) else untapped(town.economy)
+    """The hands leave a line that has run out of what it takes, or is closed. Its count is kept."""
+    now = _run_now(town.economy)
+    return town.economy if now is None or _open(town, now) else untapped(town.economy)
 
 
 def untapped(economy: Economy) -> Economy:

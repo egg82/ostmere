@@ -122,9 +122,9 @@ def order_now(town: Town) -> tuple[Card, ...]:
 
 def latched(economy: Economy) -> Mapping[PersonId | CrewId, Day]:
     """Each day with the rules on that a store's level has set off and not yet let go, and with the tap whose bar is
-    still filling, or whose line an entry of the queue still runs."""
+    still filling, or whose line a rule or an entry of the queue still runs."""
     lines = {entry.card for entry in economy.orders.queue if isinstance(entry, QueuedRun)}
-    return {who: replace(day, tap=day.tap if day.tap is not None and (day.tap in lines or day.tap in economy.cards and under_way(economy.cards[day.tap])) else None,
+    return {who: replace(day, tap=day.tap if day.tap is not None and (day.tap in lines or day.tap in day.bars or day.tap in economy.cards and under_way(economy.cards[day.tap])) else None,
                          on=tuple(n for n, rule in enumerate(day.rules) if _on(economy, rule, n in day.on)))
             for who, day in economy.days.items()}
 
