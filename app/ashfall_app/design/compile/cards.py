@@ -18,7 +18,7 @@ LAID_UP = ("stay_off", "laid_up", "second_hurt", "frost_3_down", "frost_4_down",
 """EN106's states. Each names whoever goes on no walk."""
 NEVER: Condition = Not(ALWAYS)
 STANDS_IN = {"second_hurt": "second_off"}
-NOT_WITH_PASSES = ("who", "crew", "skill", "hours_out", "at_share", "kind", "lands", "at_once")
+NOT_WITH_PASSES = ("who", "crew", "hours_out", "at_share", "kind", "lands", "at_once")
 """What says who does a card, or when it is done in another way."""
 
 

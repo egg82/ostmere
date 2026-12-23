@@ -118,12 +118,10 @@
 {"kind": "cards", "id": "build_smoke_rack", "field": "site", "value": {"layer": "smoke_rack"}, "part": "F1h"}
 {"kind": "cards", "id": "build_smoke_rack", "field": "only_player", "value": "project", "part": "F1h"}
 {"kind": "cards", "id": "build_smoke_rack", "field": "presentation", "value": "craft", "part": "F1h"}
-{"kind": "cards", "id": "smoke_catch", "field": "skill", "value": {"skill": "cooking", "xp_per_hour": 18}, "part": "F1e"}
 {"kind": "cards", "id": "smoke_catch", "field": "site", "value": {"layer": "smoke_rack"}, "part": "F1h"}
 {"kind": "cards", "id": "smoke_catch", "field": "only_player", "value": "station", "part": "F1h"}
 {"kind": "cards", "id": "smoke_catch", "field": "presentation", "value": "action", "part": "F1h"}
 {"kind": "cards", "id": "smoke_catch", "field": "lane", "value": "smoke", "part": "F1c"}
-{"kind": "cards", "id": "smoke_roots", "field": "skill", "value": {"skill": "cooking", "xp_per_hour": 18}, "part": "F1e"}
 {"kind": "cards", "id": "smoke_roots", "field": "site", "value": {"layer": "smoke_rack"}, "part": "F1h"}
 {"kind": "cards", "id": "smoke_roots", "field": "only_player", "value": "station", "part": "F1h"}
 {"kind": "cards", "id": "smoke_roots", "field": "presentation", "value": "action", "part": "F1h"}
@@ -202,25 +200,9 @@
 {"kind": "standing", "id": "evening_2", "field": "label_key", "value": "action_evening_2", "part": "F1h"}
 {"kind": "standing", "id": "night_2", "field": "label_key", "value": "action_night_2", "part": "F1h"}
 {"kind": "standing", "id": "walk_out", "field": "label_key", "value": "action_walk_out", "part": "F1h"}
-{"kind": "triggers", "id": "t_cook_3", "field": "modifiers", "value": {"target": "work", "id": "smoke_catch", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_3"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_cook_3", "field": "modifiers", "value": {"target": "work", "id": "smoke_roots", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_3"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_cook_4", "field": "modifiers", "value": {"target": "work", "id": "smoke_catch", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_4"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_cook_4", "field": "modifiers", "value": {"target": "work", "id": "smoke_roots", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_4"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_cook_5", "field": "modifiers", "value": {"target": "work", "id": "smoke_catch", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_5"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_cook_5", "field": "modifiers", "value": {"target": "work", "id": "smoke_roots", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_5"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_cook_6", "field": "modifiers", "value": {"target": "work", "id": "smoke_catch", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_6"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_cook_6", "field": "modifiers", "value": {"target": "work", "id": "smoke_roots", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_6"}, "part": "F1e"}
 {"kind": "triggers", "id": "t_n1_works", "field": "orders", "value": [{"tap_card": "n1_forage"}], "part": "F1t"}
 {"kind": "triggers", "id": "t_her_rule", "field": "when", "value": {"test": "at_least", "subject_kind": "lane_rules", "id": "n1", "value": 1}, "part": "F1t"}
 {"kind": "triggers", "id": "t_her_rule", "field": "line_keys", "value": ["l_her_rule"], "part": "F1t"}
-{"kind": "triggers", "id": "t_cook_7", "field": "modifiers", "value": {"target": "work", "id": "smoke_catch", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_7"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_cook_7", "field": "modifiers", "value": {"target": "work", "id": "smoke_roots", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_7"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_cook_8", "field": "modifiers", "value": {"target": "work", "id": "smoke_catch", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_8"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_cook_8", "field": "modifiers", "value": {"target": "work", "id": "smoke_roots", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_8"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_cook_9", "field": "modifiers", "value": {"target": "work", "id": "smoke_catch", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_9"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_cook_9", "field": "modifiers", "value": {"target": "work", "id": "smoke_roots", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_9"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_cook_10", "field": "modifiers", "value": {"target": "work", "id": "smoke_catch", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_10"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_cook_10", "field": "modifiers", "value": {"target": "work", "id": "smoke_roots", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_10"}, "part": "F1e"}
 {"kind": "camp", "id": "camp_1", "field": "pays_key", "value": "camp_pays_1", "part": "F1h"}
 {"kind": "camp", "id": "camp_2", "field": "pays_key", "value": "camp_pays_2", "part": "F1h"}
 {"kind": "camp", "id": "camp_3", "field": "pays_key", "value": "camp_pays_1", "part": "F1h"}

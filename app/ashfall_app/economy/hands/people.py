@@ -100,7 +100,7 @@ class _Folk:
         if card.standing is not None:
             return not card.standing.by_itself and self.town.facts.holds(card.when) and not retired(self.town, card.id)
         state = state_of(self.town.economy, card.id)
-        if not under_way(state) or state.ends is not None or state.held or finished(state, card) or not is_open(self.town, card):
+        if card.passes or not under_way(state) or state.ends is not None or state.held or finished(state, card) or not is_open(self.town, card):
             return False
         return not isinstance(card.doer, ByParty) or card.at_share
 
