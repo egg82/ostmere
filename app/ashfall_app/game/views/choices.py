@@ -96,7 +96,7 @@ class CardView:
     changes: tuple[CardChange, ...]
     matters: Matters
     ready_at: int | None
-    """When the stage under way is done."""
+    """When the stage under way is done, or in the opening the round that the player's mix is on."""
     out: tuple[PersonId, ...]
     stage_rows: tuple[StageView, ...]
     if_tapped: tuple[tuple[StoreId, int], ...] | None
@@ -116,3 +116,5 @@ class CardView:
     glows: bool = False
     times: int | None = None
     """How often the player did it. None: it doesn't repeat by their hand."""
+    done_work: int | None = None
+    """Seconds of `work` done in the round that the player's mix is on. None: the mix isn't on it, or the opening is over."""

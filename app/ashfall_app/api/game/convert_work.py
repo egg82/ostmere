@@ -97,5 +97,5 @@ def card(n: Names, c: CardView) -> work.Card:
         usual=list(c.usual),
         settings=[_setting(n, s) for s in c.setting_rows], count=c.count, links=[link(k) for k in c.links],
         work=c.work, nobody_on=c.nobody_on, one_tap=c.one_tap, blocked=block(n, c.lacks), queue_as=c.queue_as, opens_at=c.opens_at, glows=c.glows,
-        times=c.times,
+        times=c.times, done_work=c.done_work,
     )

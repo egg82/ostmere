@@ -1,4 +1,4 @@
-// The first mix, as today's page has it: one Save names it by its cards and runs it. Leaving it unsaved keeps it, and the way in says so.
+// The first mix, as today's page has it: one Save names it as today's does and runs it. Leaving it unsaved keeps it, and the way in says so.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { FakeEvent, type FakeEl } from "../../fake-dom";
@@ -28,7 +28,7 @@ assert.deepEqual(all(p, ".mix-tile").map((n) => n.querySelector(".tile-name")!.t
 
 press(button(p, "Save"));
 await wait(20);
-assert.deepEqual(p.server.asked.map((a) => [a.action.kind, "name" in a.action ? a.action.name : null]), [["save_mix", names.join(" + ").slice(0, 40).trim()], ["run_mix", null]]);
+assert.deepEqual(p.server.asked.map((a) => [a.action.kind, "name" in a.action ? a.action.name : null]), [["save_mix", none.view.own_words.find((w) => w.word === "first_mix")!.text], ["run_mix", null]]);
 assert.ok(all(p, ".mix-ask").every((n) => n.hidden), "nothing is asked first");
 
 // a later one is offered its cards' names, and the player's own goes over them

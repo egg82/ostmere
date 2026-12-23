@@ -446,6 +446,8 @@ export interface components {
              * @description How often the player did it, however it was asked for. Null: it doesn't repeat by their hand.
              */
             times: number | null;
+            /** @description How much of `work` is done in the round that the player's mix is on, which ends at `ready_at`. Null: the mix isn't on it, or the opening is over. */
+            done_work: components["schemas"]["HandSeconds"] | null;
         };
         /**
          * CardChange

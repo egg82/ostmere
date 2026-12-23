@@ -25,13 +25,15 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       owner = day.owner;
       const mix = view.mixes.find((m) => m.mix === day.active);
       const name = mix?.name ?? (view.mixes.length === 0 ? ctx.word("new_mix") : "");
-      const said = [...(name ? [name] : []), ...(drafts.has(mix?.mix ?? "") ? [ctx.word("draft")] : [])].join(" \u00b7 ");
+      const waits = view.opened !== null && mix !== undefined && day.running === null;   // a tapped card has the hands, and the mix has them back after it
+      const said = [...(name ? [waits ? ctx.word("price_after", { n: name }) : name] : []), ...(drafts.has(mix?.mix ?? "") ? [ctx.word("draft")] : [])].join(" \u00b7 ");
       const strip = el("span", "twice-strip");
       strip.append(...(mix?.parts ?? []).map((p, i) => {
         const seg = el("span", `twice-seg ${hueOf(i)}`);
         seg.style.width = `${(p.share / WHOLE) * 100}%`;
         return seg;
       }));
+      node.classList.toggle("waits", waits);
       node.classList.toggle("first", view.opened !== null && view.mixes.length === 0);   // today's page has an amber button for it over the cards
       node.replaceChildren(el("span", "to-day-name", ctx.word("your_day")), " ", el("span", "to-day-mix", said), strip);
     },

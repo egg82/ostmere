@@ -9,7 +9,7 @@ from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.economy.cards import send
 from ashfall_app.economy.hands import line_runs
-from ashfall_app.economy.hands.times import times_done
+from ashfall_app.economy.hands.times import round_now, times_done
 from ashfall_app.economy.orders import QueueSet, ordered
 from ashfall_app.economy.state import Day, Queued, QueuedRun
 from ashfall_app.engine.core.ids import CardId
@@ -47,6 +47,25 @@ def test_a_run_of_the_queue_is_one_once_its_work_is_done() -> None:
 def test_a_share_of_the_mix_counts_by_the_work_it_puts_in() -> None:
     loop = through(begun(dig=5_000), 4 * HOUR - 1)
     assert times(loop) == 0 and times(through(loop, 4 * HOUR)) == 1 and times(through(loop, 13 * HOUR)) == 3
+
+
+def round_of(loop: Played) -> tuple[int, int] | None:
+    at = loop.now()
+    return round_now(at.town, at.table.each, MADE.cards[DUG])
+
+
+def test_a_share_is_part_way_through_a_round_that_ends_at_its_pace() -> None:
+    """Half the hands do a two-hour round in four, and then begin another."""
+    loop = through(begun(dig=5_000), HOUR)
+    assert round_of(loop) == (HOUR // 2, 4 * HOUR)
+    assert round_of(through(loop, 5 * HOUR)) == (HOUR // 2, 8 * HOUR)
+
+
+def test_a_line_with_no_share_and_one_that_waits_for_a_run_have_no_round() -> None:
+    assert round_of(begun()) is None
+    waits = through(begun(QueuedRun(CardId("cut")), dig=5_000), HOUR // 2)
+    assert round_of(waits) is None
+    assert round_of(through(waits, HOUR)) == (0, 5 * HOUR), "the mix has the hands again"
 
 
 def test_a_run_and_a_share_count_together() -> None:

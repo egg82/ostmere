@@ -30,6 +30,8 @@ assert.deepEqual([172_801, 172_799, 7_200, 3_660, 3_599, 60, 59, 1].map(at), ["2
 line.draw(view, false);
 assert.ok(line.node.hidden);
 line.draw({ ...view, coming: null }, true);
+assert.deepEqual([line.node.hidden, line.node.textContent], [false, "further on"], "in the opening more is to come, though nobody can say when");
+line.draw({ ...view, opened: null, coming: null }, true);
 assert.ok(line.node.hidden);
 
 const still = { ...view, stores: [], camp: null };
