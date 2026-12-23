@@ -77,7 +77,7 @@ def test_a_full_store_doesnt_keep_it_from_being_done() -> None:
     assert (there(loop.economy, "stone"), there(loop.economy, "wood")) == (1, 1) and loop.economy.orders.queue == ()
 
 
-@pytest.mark.parametrize("cut", [1, HOUR, 2 * HOUR - 1, 2 * HOUR, 4 * HOUR + 7, 6 * HOUR, 8 * HOUR + 1])
+@pytest.mark.parametrize("cut", [1, HOUR, 2 * HOUR - 1, 2 * HOUR, 3 * HOUR, 4 * HOUR + 7, 6 * HOUR, 8 * HOUR + 1])
 def test_cut_anywhere_the_save_is_the_same(cut: int) -> None:
     whole, parts = (through(lined(ONE, POTS, ONE, made=FED), at) for at in (12 * HOUR, cut))
     through(parts, 12 * HOUR)
@@ -89,4 +89,4 @@ def test_a_part_of_the_hands_counts_the_same_however_it_is_cut(cut: int) -> None
     """A seventh of the hands does no whole thousandth in a second."""
     town, each = lined(ONE).now().town, {PLAYER: {CardId("dig"): Fraction(1, 7)}}
     first = replace(town, economy=replace(town.economy, time=cut, orders=replace(town.economy.orders, queue=queue_at(town, each, cut))))
-    assert queue_at(first, each, 8) == queue_at(town, each, 8) == (replace(ONE, done=8000 // 7),)
+    assert queue_at(first, each, 6) == queue_at(town, each, 6) == (replace(ONE, done=6000 // 7),)
