@@ -66,7 +66,7 @@ def test_every_gift_is_an_effect_or_a_move(files: dict[str, str]) -> None:
     gifts = [g for record in records for part in parts(record) for key in ("gives", "takes") for g in entries(part, key)]
     made = compile_effects(files, parse)
     assert len(made.moves) == sum(g["amount"] in ("all", "half") for g in gifts) == 3
-    assert sum("/gives/" in i or "/takes/" in i for i in made.effects) == len(gifts) - 3
+    assert sum(("/gives/" in i or "/takes/" in i) and "/change/" not in i for i in made.effects) == len(gifts) - 3
 
 
 def entries(record: dict[str, Any], key: str) -> list[dict[str, Any]]:
@@ -219,7 +219,6 @@ def test_a_planted_fault_in_the_table_is_found(files: dict[str, str]) -> None:
     assert any("r_line_lamps_gone" in p for p in compile_effects({**files, "targets-2.jsonl": lost}, parse).problems)
 
 
-@pytest.mark.xfail(strict=True, reason="change.answers is a list the compile never reads, and six of its words have no target")
 def test_a_change_of_answer_compiles_its_costs_and_gifts(files: dict[str, str], effects: dict[EffectId, Effect]) -> None:
     offers: list[dict[str, Any]] = [json.loads(line) for p, t in files.items() if p.endswith("offers.jsonl")
                                     for line in t.splitlines()]

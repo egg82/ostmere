@@ -1,11 +1,18 @@
 """What a sum may name in the sheets, and whether one reference names something that is there."""
-from __future__ import annotations
-
 import re
-from collections.abc import Callable, Iterable
-from typing import ClassVar
+from collections.abc import Callable, Iterable, Sequence
+from typing import Any, ClassVar, Protocol
 
-from sheet_model import Record, Sheet, change_of
+Record = dict[str, Any]
+
+
+class Sheet(Protocol):
+    """One stretch's records by kind of file."""
+
+    @property
+    def id(self) -> str: ...
+
+    def __getitem__(self, kind: str, /) -> list[Record]: ...
 
 
 class Bad(ValueError):
@@ -36,11 +43,11 @@ def split_at(ref: str) -> tuple[str, list[str]]:
 
 
 def answers(offer: Record) -> list[Record]:
-    return [*offer["answers"], *change_of(offer)["answers"]]
+    return [*offer["answers"], *(offer.get("change") or {"answers": []})["answers"]]
 
 
 class Index:
-    def __init__(self, sheets: list[Sheet], words: list[Record], names: Iterable[str], people: set[str]) -> None:
+    def __init__(self, sheets: Sequence[Sheet], words: list[Record], names: Iterable[str], people: set[str]) -> None:
         self.names, self.people = set(names), people
         self.items = {w["id"] for w in words if w["kind"] == "item"}
         self.rates = {(s.id, r["id"]): r for s in sheets for r in s["rates"]}
@@ -177,7 +184,7 @@ class Index:
             raise Bad(f"{kind}:{arg} is not in sum-names.jsonl")
 
 
-    CHECKS: ClassVar[dict[str, Callable[[Index, str, str], None]]] = {
+    CHECKS: ClassVar[dict[str, "Callable[[Index, str, str], None]"]] = {
         "rate": _rate, "input": _input, "cost": _cost, "pays": _pays, "gives": _moved, "takes": _moved,
         "work": _card_only, "stages": _card_only, "stage": _card_only, "ready": _card_only, "by_itself": _card_only,
         "makes": _per_hour, "uses": _per_hour, "now": _per_hour, "out": _out, "there": _out, "flats": _out,

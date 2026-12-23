@@ -1,21 +1,91 @@
-"""The sum language a blank is worked out in (content/reset/sheets/format.md, "Sums"): a sum's text to a tree.
-
-A tree is ("num", n), ("ref", s), ("state", s), ("say", s), ("neg", x), ("op", o, a, b) or ("call", f, [args]).
-"""
-from __future__ import annotations
-
+"""The sum language a blank is worked out in (content/reset/sheets/format.md, "Sums"): a sum's text to a tree. The compile step
+and tools/reset_sheets both parse with this; the running game holds only trees."""
 import math
 import re
+from collections.abc import Callable
+from dataclasses import dataclass
 from typing import Any
 
-from sums.index import Bad, Index
+from .sum_index import Bad, Index, split_at
 
 TOKEN = re.compile(r"\s*(?:(?P<ref>[A-Za-z_]\w*:[A-Za-z0-9_][\w\-./]*(?:\*all)?(?:@!?\w+(?:=\w+)?)*)|(?P<num>\d+(?:\.\d+)?)"
                    r"|(?P<word>[A-Za-z_]\w*)|(?P<op>[-+*/(),]))")
-FUNCS: dict[str, Any] = {"min": min, "max": max, "round": round, "up": math.ceil, "down": math.floor, "abs": abs}
+FUNCS: dict[str, Callable[..., Any]] = {"min": min, "max": max, "round": round, "up": math.ceil, "down": math.floor, "abs": abs}
 OPS = (("+", "-"), ("*", "/"))
 
-Node = tuple[Any, ...]
+
+@dataclass(frozen=True)
+class Num:
+    text: str
+    """As written: `Fraction` reads it exactly."""
+
+
+@dataclass(frozen=True)
+class Assume:
+    """One `@`: `name` is None for a party of `value`, else a state, `stage` or `sent`."""
+
+    name: str | None
+    value: str | int | bool
+
+
+@dataclass(frozen=True)
+class Ref:
+    kind: str
+    parts: tuple[str, ...]
+    """What follows the colon: (stretch, rate), (card, item), (question, answer, item) or one name. None for `away`."""
+    text: str
+    """As written, for reports. Nothing at run time reads it."""
+    whole: bool = False
+    """`*all`: every stage together."""
+    assume: tuple[Assume, ...] = ()
+
+
+@dataclass(frozen=True)
+class Count:
+    state: str
+
+
+@dataclass(frozen=True)
+class Say:
+    """The state's value as its word in ui-words."""
+
+    state: str
+
+
+@dataclass(frozen=True)
+class Minus:
+    part: "Node"
+
+
+@dataclass(frozen=True)
+class Calc:
+    op: str
+    left: "Node"
+    right: "Node"
+
+
+@dataclass(frozen=True)
+class Call:
+    name: str
+    args: tuple["Node", ...]
+
+
+type Node = Num | Ref | Count | Say | Minus | Calc | Call
+
+
+def _ref(text: str) -> Ref:
+    bare, assumed = split_at(text)
+    kind, _, arg = bare.partition(":")
+    name = arg.removesuffix("*all")
+    return Ref(kind, tuple(name.split("/", 1) if kind == "rate" else name.split(".")) if name else (), text,
+               arg != name, tuple(_assume(a) for a in assumed))
+
+
+def _assume(text: str) -> Assume:
+    if text.isdigit():
+        return Assume(None, int(text))
+    name, _, value = text.lstrip("!").partition("=")
+    return Assume(name, int(value) if value.isdigit() else value or not text.startswith("!"))
 
 
 def _tokens(text: str) -> list[tuple[str, str]]:
@@ -52,15 +122,15 @@ class _Reader:
         node = self.expr(level + 1)
         while self.peek() in OPS[level]:
             op = self.take()[1]
-            node = ("op", op, node, self.expr(level + 1))
+            node = Calc(op, node, self.expr(level + 1))
         return node
 
     def factor(self) -> Node:
         kind, v = self.take()
         if kind == "num":
-            return "num", float(v)
+            return Num(v)
         if v == "-":
-            return "neg", self.factor()
+            return Minus(self.factor())
         if v == "(":
             node = self.expr()
             self.take(")")
@@ -74,13 +144,13 @@ class _Reader:
     def ref(self, v: str) -> Node:
         if not v.startswith("say:"):
             self.index.check(v)
-            return "ref", v
+            return _ref(v)
         state = v[4:]
         if state not in self.index.states or self.index.states[state]["kind"] != "choice":
             raise Bad(f"say: needs a choice, not {state}")
         if len(self.tokens) != 2:
             raise Bad("say: stands alone")
-        return "say", state
+        return Say(state)
 
     def call(self, name: str) -> Node:
         self.take("(")
@@ -91,16 +161,16 @@ class _Reader:
         self.take(")")
         if (name in ("min", "max")) != (len(args) > 1):
             raise Bad(f"{name} has the wrong number of arguments")
-        return "call", name, args
+        return Call(name, tuple(args))
 
     def name(self, v: str) -> Node:
         if v == "away":
-            return "ref", v
+            return _ref(v)
         if v not in self.index.states:
             raise Bad(f"unknown name {v}")
         if self.index.states[v]["kind"] != "count":
             raise Bad(f"{v} is not a count")
-        return "state", v
+        return Count(v)
 
 
 def parse(text: str, index: Index) -> Node:

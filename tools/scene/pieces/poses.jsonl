@@ -1,0 +1,1454 @@
+{"person": "alexander", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "alexander", "pose": "asleep in his coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "alexander", "pose": "carrying one end of a stone", "state": "standing_stone", "fit": "best", "wants": null}
+{"person": "alexander", "pose": "holding a chisel ready", "state": "standing", "fit": "best", "wants": null}
+{"person": "alexander", "pose": "sitting, with his face washed", "state": "sitting", "fit": "best", "wants": null}
+{"person": "alexander", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "alexander", "pose": "walking behind Hugh with a can of oil", "state": "walking", "fit": "near", "wants": "walking_oilcan"}
+{"person": "alexander", "pose": "with his bad leg out", "state": "sitting", "fit": "near", "wants": "leg_out"}
+{"person": "alexander", "pose": "with one hand on Hugh's pack", "state": "standing", "fit": "best", "wants": null}
+{"person": "alice", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "alice", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "alice", "pose": "asleep on her side, facing the other two", "state": "asleep_side", "fit": "best", "wants": null}
+{"person": "alice", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "alice", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "alice", "pose": "doing up Giles's top button", "state": "standing", "fit": "best", "wants": null}
+{"person": "alice", "pose": "filling a basket with stones", "state": "bending", "fit": "near", "wants": "bending_basket"}
+{"person": "alice", "pose": "folding, with nobody in them", "state": "standing", "fit": "near", "wants": "standing_cloth"}
+{"person": "alice", "pose": "hemming cloths", "state": "sitting", "fit": "near", "wants": "sitting_needle"}
+{"person": "alice", "pose": "hoeing", "state": "bending_rake", "fit": "near", "wants": "bending_hoe"}
+{"person": "alice", "pose": "looking people up and down", "state": "standing", "fit": "best", "wants": null}
+{"person": "alice", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "alice", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "alice", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "alice", "pose": "washing the pot out", "state": "bending", "fit": "near", "wants": "washing"}
+{"person": "alice_sewing", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "alice_sewing", "pose": "sewing a heavy coat", "state": "sitting_great_coat", "fit": "best", "wants": null}
+{"person": "ambrose", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "ambrose", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "ambrose", "pose": "asleep on one half of a blanket", "state": "asleep", "fit": "best", "wants": null}
+{"person": "ambrose", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "ambrose", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "ambrose", "pose": "leaning over to talk to somebody", "state": "bending", "fit": "best", "wants": null}
+{"person": "ambrose", "pose": "lying straight, a blanket over him", "state": "asleep", "fit": "best", "wants": null}
+{"person": "ambrose", "pose": "none", "state": null, "fit": "unseen", "wants": null}
+{"person": "ambrose", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "ambrose", "pose": "propped up, asleep or coughing", "state": "propped", "fit": "best", "wants": null}
+{"person": "ambrose", "pose": "sitting up against a heap of blankets", "state": "propped", "fit": "best", "wants": null}
+{"person": "ambrose", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "ambrose", "pose": "sitting, both hands on his stick", "state": "sitting_stick", "fit": "best", "wants": null}
+{"person": "ambrose", "pose": "talking to whoever sits down", "state": "sitting", "fit": "best", "wants": null}
+{"person": "ambrose", "pose": "the same", "state": "lying", "fit": "best", "wants": null}
+{"person": "ambrose", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "anne", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "anne", "pose": "asleep beside her lamp", "state": "asleep", "fit": "best", "wants": null}
+{"person": "anne", "pose": "asleep in the ring of setters", "state": "asleep", "fit": "best", "wants": null}
+{"person": "anne", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "anne", "pose": "asleep on a bench", "state": "asleep", "fit": "near", "wants": "asleep_bench"}
+{"person": "anne", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "anne", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "anne", "pose": "crouched over it", "state": "crouching", "fit": "best", "wants": null}
+{"person": "anne", "pose": "digging", "state": "bending_spade", "fit": "best", "wants": null}
+{"person": "anne", "pose": "digging, at the head of the road crew", "state": "bending_spade", "fit": "best", "wants": null}
+{"person": "anne", "pose": "digging; lighting the lamp at dusk", "state": "bending_spade", "fit": "best", "wants": null}
+{"person": "anne", "pose": "filling a lamp, with the next one at her feet", "state": "standing_lamp", "fit": "best", "wants": null}
+{"person": "anne", "pose": "filling it", "state": "standing_lamp", "fit": "best", "wants": null}
+{"person": "anne", "pose": "filling the last lamp, with her back to the dark", "state": "standing_lamp", "fit": "best", "wants": null}
+{"person": "anne", "pose": "holding a lamp, not lit", "state": "standing_lamp", "fit": "near", "wants": "standing_lamp_unlit"}
+{"person": "anne", "pose": "moving a small peg", "state": "standing", "fit": "best", "wants": null}
+{"person": "anne", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "anne", "pose": "one finger on a peg", "state": "standing", "fit": "best", "wants": null}
+{"person": "anne", "pose": "raking the edge straight", "state": "bending_rake", "fit": "best", "wants": null}
+{"person": "anne", "pose": "setting an edge stone in line with the last one", "state": "bending", "fit": "near", "wants": "bending_stone"}
+{"person": "anne", "pose": "sitting by the lamp, facing the far side", "state": "sitting", "fit": "best", "wants": null}
+{"person": "anne", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "anne", "pose": "sitting with both feet up and wrapped", "state": "bound_feet_sitting", "fit": "best", "wants": null}
+{"person": "anne", "pose": "sitting with one hand wrapped up to the wrist", "state": "bound_hand_sitting", "fit": "best", "wants": null}
+{"person": "anne", "pose": "standing, facing the far side", "state": "standing", "fit": "best", "wants": null}
+{"person": "anne", "pose": "standing, with a small peg between her fingers", "state": "standing", "fit": "best", "wants": null}
+{"person": "anne", "pose": "taking black threads off the pegs and winding them on her hand", "state": "standing", "fit": "near", "wants": "standing_cord"}
+{"person": "anne", "pose": "talking to a setter, with a lamp in her hand", "state": "standing_lamp", "fit": "best", "wants": null}
+{"person": "anne", "pose": "trimming a lamp", "state": "standing_lamp", "fit": "best", "wants": null}
+{"person": "anne", "pose": "trimming the lamp with her back to the dark", "state": "standing_lamp", "fit": "best", "wants": null}
+{"person": "anne", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "anne", "pose": "walking with a lamp, and looking back at the last one", "state": "lamp_walking", "fit": "best", "wants": null}
+{"person": "anne", "pose": "with a bit of chalk in her hand", "state": "standing", "fit": "near", "wants": "standing_chalk"}
+{"person": "baby", "pose": "asleep", "state": "lying", "fit": "near", "wants": "asleep"}
+{"person": "baby", "pose": "asleep in a blanket", "state": "lying", "fit": "near", "wants": "asleep"}
+{"person": "baby", "pose": "asleep on one side", "state": "lying", "fit": "near", "wants": "asleep"}
+{"person": "baby", "pose": "awake", "state": "lying", "fit": "best", "wants": null}
+{"person": "baby", "pose": "on her hands and knees", "state": "crawling", "fit": "best", "wants": null}
+{"person": "baby", "pose": "sitting up by herself", "state": "sitting", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "asleep in a row, in their boots", "state": "asleep", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "asleep, the knife in his boot", "state": "asleep", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "asleep, with the door left open a hand's width", "state": "asleep", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "at the new cart's shafts", "state": "standing", "fit": "near", "wants": "pulling_cart"}
+{"person": "baldwin", "pose": "breaking up a log with the side of an axe", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "cutting poles", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "cutting the day's notch", "state": "standing_knife", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "digging, with a short stick in his belt", "state": "bending_spade", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "feeding the fire", "state": "standing_wood", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "feeding the fire with one hand", "state": "standing_wood", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "in shirtsleeves", "state": "standing", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "pulling a loaded cart", "state": "standing", "fit": "near", "wants": "with_cart"}
+{"person": "baldwin", "pose": "sitting up with the day-pole across his knees", "state": "sitting_stick", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "sitting, one forearm bound", "state": "bound_arm_sitting", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "splitting wood", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "stacking poles by the shaft", "state": "bending_wood", "fit": "near", "wants": "bending_poles"}
+{"person": "baldwin", "pose": "thumb on a notch", "state": "standing", "fit": "best", "wants": null}
+{"person": "baldwin", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "bedesman", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "bedesman", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "bedesman", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "bedesman", "pose": "asleep sitting up", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "bedesman", "pose": "asleep sitting up, facing the embers", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "bedesman", "pose": "asleep, sitting up", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "bedesman", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "bedesman", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "bedesman", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "bedesman", "pose": "on their knees", "state": "crouching", "fit": "near", "wants": "kneeling"}
+{"person": "bedesman", "pose": "sitting on the step, with their hood back", "state": "sitting", "fit": "best", "wants": null}
+{"person": "bedesman", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "bedesman", "pose": "sitting, awake, with the hood still up", "state": "heavy_coat_hood_sitting", "fit": "best", "wants": null}
+{"person": "bedesman", "pose": "sitting, one leg out stiff", "state": "sitting", "fit": "near", "wants": "leg_out"}
+{"person": "bedesman", "pose": "standing, with their hood up", "state": "heavy_coat_hood_standing", "fit": "best", "wants": null}
+{"person": "bedesman", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "bedesman", "pose": "with a finger under a line", "state": "standing_paper", "fit": "best", "wants": null}
+{"person": "bedesman", "pose": "with a page held to the light", "state": "standing_paper", "fit": "best", "wants": null}
+{"person": "behind", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "behind", "pose": "covered with Lucy's blanket", "state": "covered", "fit": "best", "wants": null}
+{"person": "behind", "pose": "covered, a small fire beside him", "state": "covered", "fit": "best", "wants": null}
+{"person": "behind", "pose": "lying on his side, facing the wall", "state": "lying", "fit": "best", "wants": null}
+{"person": "behind", "pose": "sitting", "state": "sitting", "fit": "best", "wants": null}
+{"person": "behind", "pose": "sitting against the outside of the wall", "state": "sitting", "fit": "best", "wants": null}
+{"person": "behind", "pose": "standing outside the gate", "state": "standing", "fit": "best", "wants": null}
+{"person": "behind", "pose": "the same, awake", "state": "lying", "fit": "best", "wants": null}
+{"person": "blanche", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "blanche", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "blanche", "pose": "behind somebody who is sitting down", "state": "standing", "fit": "best", "wants": null}
+{"person": "blanche", "pose": "waiting, with everything they own", "state": "standing", "fit": "near", "wants": "standing_bundle"}
+{"person": "bridget", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "bridget", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "bridget", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "bridget", "pose": "asleep, with her stick beside her", "state": "asleep", "fit": "best", "wants": null}
+{"person": "bridget", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "bridget", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "bridget", "pose": "crouching at a stake, with her stick stuck in the ash beside her", "state": "crouching_stick", "fit": "best", "wants": null}
+{"person": "bridget", "pose": "crouching at a stake, with her stick stuck in the ground beside her", "state": "crouching_stick", "fit": "best", "wants": null}
+{"person": "bridget", "pose": "crouching at the end stake, tying a loop", "state": "crouching", "fit": "near", "wants": "crouching_cord"}
+{"person": "bridget", "pose": "crouching, with a stick across her knees", "state": "crouching_stick", "fit": "best", "wants": null}
+{"person": "bridget", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "bridget", "pose": "running a finger along the numbers", "state": "sitting_book", "fit": "best", "wants": null}
+{"person": "bridget", "pose": "sitting on the ground with her stick across her knees; at the runs, crouching at a stake", "state": "sitting_stick", "fit": "best", "wants": null}
+{"person": "bridget", "pose": "sitting on the ground with the book shut on her knees", "state": "sitting_book", "fit": "best", "wants": null}
+{"person": "bridget", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "bridget", "pose": "sitting with her back to a stake", "state": "sitting", "fit": "best", "wants": null}
+{"person": "bridget", "pose": "tying a snare", "state": "crouching", "fit": "near", "wants": "crouching_cord"}
+{"person": "bridget", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "bridget", "pose": "walking, with her shawl up", "state": "walking", "fit": "near", "wants": "walking_shawl"}
+{"person": "bridget", "pose": "with her hands in her lap", "state": "sitting", "fit": "best", "wants": null}
+{"person": "camp_hand", "pose": "shading a lamp with a hand", "state": "standing", "fit": "near", "wants": "standing_lamp"}
+{"person": "catherine", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "catherine", "pose": "awake, her back against the wall", "state": "sitting", "fit": "best", "wants": null}
+{"person": "catherine", "pose": "awake, with her boots off", "state": "sitting", "fit": "best", "wants": null}
+{"person": "catherine", "pose": "folding cloths into a pile", "state": "sitting", "fit": "near", "wants": "sitting_cloth"}
+{"person": "catherine", "pose": "going along the beds with a can of hot water", "state": "standing_pail", "fit": "best", "wants": null}
+{"person": "catherine", "pose": "looking at whoever is sitting there", "state": "standing", "fit": "best", "wants": null}
+{"person": "catherine", "pose": "on her knees, with a hand on somebody's forehead", "state": "crouching", "fit": "near", "wants": "kneeling"}
+{"person": "catherine", "pose": "shaking out a blanket nobody is under", "state": "standing", "fit": "near", "wants": "standing_cloth"}
+{"person": "catherine", "pose": "sitting on the floor by the coughing beds, with a lamp", "state": "sitting_lamp", "fit": "best", "wants": null}
+{"person": "catherine", "pose": "sitting up", "state": "sitting", "fit": "best", "wants": null}
+{"person": "catherine", "pose": "with a hand on somebody's forehead", "state": "crouching", "fit": "near", "wants": "kneeling"}
+{"person": "catherine", "pose": "wringing out a cloth", "state": "sitting", "fit": "near", "wants": "sitting_cloth"}
+{"person": "charles", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "charles", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "charles", "pose": "waiting, with everything they own", "state": "standing", "fit": "near", "wants": "standing_bundle"}
+{"person": "charles", "pose": "with one wet thumb held along a wall", "state": "standing", "fit": "near", "wants": "touching_wall"}
+{"person": "clerk", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "clerk", "pose": "at her desk, stamping blank paper", "state": "standing", "fit": "near", "wants": "sitting_desk"}
+{"person": "clerk", "pose": "at the end of Kate's table", "state": "standing", "fit": "best", "wants": null}
+{"person": "clerk", "pose": "on her back, with one hand closed as if round a stamp", "state": "asleep", "fit": "best", "wants": null}
+{"person": "clerk", "pose": "the same", "state": "standing", "fit": "near", "wants": "sitting_desk"}
+{"person": "clerk", "pose": "upright, stamping whatever is put in front of her", "state": "sitting", "fit": "near", "wants": "sitting_desk"}
+{"person": "constance", "pose": "adding up a column", "state": "standing", "fit": "near", "wants": "standing_paper"}
+{"person": "constance", "pose": "as before; at supper, eating with their back to the rest", "state": "sitting", "fit": "near", "wants": "sitting_bowl"}
+{"person": "constance", "pose": "as before; at supper, eating, and not looking at anybody's bowl", "state": "sitting", "fit": "near", "wants": "sitting_bowl"}
+{"person": "constance", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "constance", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "constance", "pose": "asleep on her back", "state": "asleep", "fit": "best", "wants": null}
+{"person": "constance", "pose": "asleep on her back; before that, at the count wall with a piece of chalk", "state": "asleep", "fit": "best", "wants": null}
+{"person": "constance", "pose": "asleep, with her lips moving", "state": "asleep", "fit": "best", "wants": null}
+{"person": "constance", "pose": "asleep, with one hand moving on the blanket", "state": "asleep", "fit": "best", "wants": null}
+{"person": "constance", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "constance", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "constance", "pose": "counting, with a tally stick", "state": "standing", "fit": "near", "wants": "standing_tally"}
+{"person": "constance", "pose": "going along the crocks with one finger out", "state": "standing", "fit": "best", "wants": null}
+{"person": "constance", "pose": "lying down, with a tally stick in her hand", "state": "asleep", "fit": "near", "wants": "lying_tally"}
+{"person": "constance", "pose": "lying down, with her face to the wall", "state": "lying", "fit": "near", "wants": "lying_side"}
+{"person": "constance", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "constance", "pose": "sitting close in with the others", "state": "sitting", "fit": "best", "wants": null}
+{"person": "constance", "pose": "sitting up with a blanket round them", "state": "propped", "fit": "best", "wants": null}
+{"person": "constance", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "constance", "pose": "standing with her hands behind her, looking along the crocks", "state": "standing", "fit": "near", "wants": "hands_behind"}
+{"person": "constance", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "constance", "pose": "walking with a pack on; hood down after the third mark", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "davy", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "davy", "pose": "asleep in a row, in their boots", "state": "asleep", "fit": "best", "wants": null}
+{"person": "davy", "pose": "asleep in his boots", "state": "asleep", "fit": "best", "wants": null}
+{"person": "davy", "pose": "asleep in the bed by the window", "state": "asleep", "fit": "best", "wants": null}
+{"person": "davy", "pose": "asleep in the ring of setters", "state": "asleep", "fit": "best", "wants": null}
+{"person": "davy", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "davy", "pose": "asleep on a bench", "state": "asleep", "fit": "near", "wants": "asleep_bench"}
+{"person": "davy", "pose": "asleep on a bench with his boots on", "state": "asleep", "fit": "near", "wants": "asleep_bench"}
+{"person": "davy", "pose": "asleep on the good side", "state": "asleep_side", "fit": "best", "wants": null}
+{"person": "davy", "pose": "asleep until noon, then standing about near the gate", "state": "asleep", "fit": "best", "wants": null}
+{"person": "davy", "pose": "asleep, with the door left open a hand's width", "state": "asleep", "fit": "best", "wants": null}
+{"person": "davy", "pose": "at its door", "state": "standing", "fit": "best", "wants": null}
+{"person": "davy", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "davy", "pose": "at the lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "davy", "pose": "at the open door with a spear, looking out", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "davy", "pose": "awake", "state": "sitting", "fit": "best", "wants": null}
+{"person": "davy", "pose": "breaking up a log with the side of an axe", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "davy", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "davy", "pose": "carrying oil cans", "state": "standing_pail", "fit": "near", "wants": "standing_oilcan"}
+{"person": "davy", "pose": "feeding the fire", "state": "standing_wood", "fit": "best", "wants": null}
+{"person": "davy", "pose": "in a bunk, with one arm bound", "state": "bound_arm_asleep", "fit": "best", "wants": null}
+{"person": "davy", "pose": "in shirtsleeves", "state": "standing", "fit": "best", "wants": null}
+{"person": "davy", "pose": "leaning on the bench to keep the weight off one leg, facing the wind", "state": "standing", "fit": "near", "wants": "leaning"}
+{"person": "davy", "pose": "loading a cart", "state": "bending", "fit": "near", "wants": "bending_load"}
+{"person": "davy", "pose": "looking along the causeway", "state": "standing", "fit": "best", "wants": null}
+{"person": "davy", "pose": "looking into the trees with a stick held like a spear", "state": "standing_spear", "fit": "near", "wants": "standing_stick"}
+{"person": "davy", "pose": "lying down, with a blanket", "state": "asleep", "fit": "best", "wants": null}
+{"person": "davy", "pose": "lying down, with one arm bound", "state": "bound_arm_lying", "fit": "best", "wants": null}
+{"person": "davy", "pose": "moving the oil cans from one side of the sled to the other", "state": "standing_pail", "fit": "near", "wants": "standing_oilcan"}
+{"person": "davy", "pose": "on a cot by the stove", "state": "lying", "fit": "best", "wants": null}
+{"person": "davy", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "davy", "pose": "pouring a housing, with wet hands", "state": "bending", "fit": "near", "wants": "bending_pour"}
+{"person": "davy", "pose": "propped up, with one arm tied across the chest", "state": "bound_arm_propped", "fit": "best", "wants": null}
+{"person": "davy", "pose": "running with a barrow", "state": "standing", "fit": "near", "wants": "with_barrow"}
+{"person": "davy", "pose": "sitting on an upturned basket, watching it", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "davy", "pose": "sitting up, one leg straight out in front of him", "state": "propped", "fit": "near", "wants": "leg_out"}
+{"person": "davy", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "davy", "pose": "sitting with both feet up and wrapped, trying to see out of the door", "state": "bound_feet_sitting", "fit": "best", "wants": null}
+{"person": "davy", "pose": "sitting with one hand wrapped up to the wrist", "state": "bound_hand_sitting", "fit": "best", "wants": null}
+{"person": "davy", "pose": "sitting with one leg straight out, mending something", "state": "bound_foot_sitting", "fit": "near", "wants": "leg_out"}
+{"person": "davy", "pose": "sitting, one forearm bound", "state": "bound_arm_sitting", "fit": "best", "wants": null}
+{"person": "davy", "pose": "stacking the empty oil cans on the sled", "state": "standing_pail", "fit": "near", "wants": "standing_oilcan"}
+{"person": "davy", "pose": "standing as near the cage as he's let", "state": "standing", "fit": "best", "wants": null}
+{"person": "davy", "pose": "standing as near the hearthstone as he's let", "state": "standing", "fit": "best", "wants": null}
+{"person": "davy", "pose": "standing between two lamps with a spear", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "davy", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "davy", "pose": "standing outside the door with a spear", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "davy", "pose": "standing very straight", "state": "standing", "fit": "best", "wants": null}
+{"person": "davy", "pose": "standing with a covered light, facing the way it will come", "state": "standing_covered_lamp", "fit": "best", "wants": null}
+{"person": "davy", "pose": "standing with the spear, facing out", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "davy", "pose": "standing, with the spear", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "davy", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "davy", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
+{"person": "davy", "pose": "with a pack still on one shoulder", "state": "pack_standing", "fit": "best", "wants": null}
+{"person": "davy", "pose": "with his boots on", "state": "standing", "fit": "best", "wants": null}
+{"person": "denis", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "denis", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "denis", "pose": "asleep in his boots", "state": "asleep", "fit": "best", "wants": null}
+{"person": "denis", "pose": "asleep with his blanket over his head", "state": "covered", "fit": "best", "wants": null}
+{"person": "denis", "pose": "at its door", "state": "standing", "fit": "best", "wants": null}
+{"person": "denis", "pose": "carrying something for somebody", "state": "standing_box", "fit": "best", "wants": null}
+{"person": "denis", "pose": "handing poles up, or lashing them where there's no Nest to do it", "state": "standing", "fit": "near", "wants": "standing_poles"}
+{"person": "denis", "pose": "listening for the next cart", "state": "standing", "fit": "best", "wants": null}
+{"person": "denis", "pose": "loading poles and cord for the gatehouse", "state": "bending", "fit": "near", "wants": "bending_poles"}
+{"person": "denis", "pose": "looking at where the water comes from; digging once stage:pit_well>=1; oiling the hinges once done:pit_well", "state": "standing", "fit": "best", "wants": null}
+{"person": "denis", "pose": "mending something on his knees", "state": "sitting", "fit": "near", "wants": "sitting_needle"}
+{"person": "denis", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "denis", "pose": "passing a stone down the row", "state": "standing_stone", "fit": "best", "wants": null}
+{"person": "denis", "pose": "roping a load down", "state": "bending", "fit": "near", "wants": "bending_load"}
+{"person": "denis", "pose": "sitting close in with the others", "state": "sitting", "fit": "best", "wants": null}
+{"person": "denis", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "denis", "pose": "standing with a covered light, facing the way it will come", "state": "standing_covered_lamp", "fit": "best", "wants": null}
+{"person": "denis", "pose": "sweeping ash off the step", "state": "bending_broom", "fit": "best", "wants": null}
+{"person": "denis", "pose": "walking with a pack on; hood down after the third mark", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "denis", "pose": "walking with a stone in his arms", "state": "walking", "fit": "near", "wants": "walking_stone"}
+{"person": "denis", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
+{"person": "door_reader", "pose": "reading the pegs aloud", "state": "standing_paper", "fit": "best", "wants": null}
+{"person": "edith", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "edith", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "edith", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "edith", "pose": "asleep until noon, then at the rack", "state": "asleep", "fit": "best", "wants": null}
+{"person": "edith", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "edith", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "edith", "pose": "checking the straps on a pack, Walter beside her", "state": "bending", "fit": "near", "wants": "bending_pack"}
+{"person": "edith", "pose": "hanging meat", "state": "standing_hide", "fit": "near", "wants": "standing_meat"}
+{"person": "edith", "pose": "hanging meat, a cloth over the rack", "state": "standing_hide", "fit": "near", "wants": "standing_meat"}
+{"person": "edith", "pose": "hanging strips", "state": "standing_hide", "fit": "near", "wants": "standing_meat"}
+{"person": "edith", "pose": "hanging strips on a pole", "state": "standing_hide", "fit": "near", "wants": "standing_meat"}
+{"person": "edith", "pose": "leaning on her spear", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "edith", "pose": "lying down, with a blanket", "state": "asleep", "fit": "best", "wants": null}
+{"person": "edith", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "edith", "pose": "propped up, with one foot bandaged", "state": "bound_foot_propped", "fit": "best", "wants": null}
+{"person": "edith", "pose": "putting an edge on a knife", "state": "standing_knife", "fit": "best", "wants": null}
+{"person": "edith", "pose": "sitting close in with the others", "state": "sitting", "fit": "best", "wants": null}
+{"person": "edith", "pose": "sitting up, one forearm bound, Walter beside her", "state": "bound_arm_propped", "fit": "best", "wants": null}
+{"person": "edith", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "edith", "pose": "standing very still, one hand out to the side", "state": "standing", "fit": "best", "wants": null}
+{"person": "edith", "pose": "standing with Davy's spear, facing out", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "edith", "pose": "standing with the spear, facing out", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "edith", "pose": "standing, with the spear", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "edith", "pose": "stirring, with her elbow out", "state": "bending_spoon", "fit": "best", "wants": null}
+{"person": "edith", "pose": "stirring, with her spear against the wall beside her", "state": "bending_spoon", "fit": "best", "wants": null}
+{"person": "edith", "pose": "talking with her hands", "state": "standing", "fit": "best", "wants": null}
+{"person": "edith", "pose": "telling Walter where to hang things", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "edith", "pose": "the same", "state": "standing", "fit": "best", "wants": null}
+{"person": "edith", "pose": "turning a skin over with one finger", "state": "standing_hide", "fit": "best", "wants": null}
+{"person": "edith", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "edith", "pose": "walking with a pack on", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "edith", "pose": "walking with a pack on; hood down after the third mark", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "edith", "pose": "working", "state": "bending", "fit": "best", "wants": null}
+{"person": "edward", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "edward", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "edward", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "edward", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "edward", "pose": "finishing the end of a thick cord", "state": "standing", "fit": "near", "wants": "standing_cord"}
+{"person": "edward", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "edward", "pose": "seated facing the fire, leg out", "state": "sitting", "fit": "best", "wants": null}
+{"person": "edward", "pose": "seated side on to the fire, leg out, a basket between his feet", "state": "sitting", "fit": "best", "wants": null}
+{"person": "edward", "pose": "seated, tying thorn with cord", "state": "sitting", "fit": "near", "wants": "sitting_cord"}
+{"person": "edward", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "edward", "pose": "sitting with a line in the water", "state": "sitting", "fit": "near", "wants": "sitting_rod"}
+{"person": "edward", "pose": "sitting with the end of the rope across his knees", "state": "sitting", "fit": "near", "wants": "sitting_rope"}
+{"person": "edward", "pose": "the rope over his knees, working a strand back in", "state": "sitting", "fit": "near", "wants": "sitting_rope"}
+{"person": "edward", "pose": "twisting cord", "state": "sitting", "fit": "near", "wants": "sitting_cord"}
+{"person": "edward", "pose": "twisting cord, with a heap of bark on one side and a heap of cord on the other", "state": "sitting", "fit": "near", "wants": "sitting_cord"}
+{"person": "edward", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "edward", "pose": "walking backward, laying a new cord", "state": "walking", "fit": "near", "wants": "walking_cord"}
+{"person": "edward", "pose": "walking backwards with a strand", "state": "walking", "fit": "near", "wants": "walking_cord"}
+{"person": "edward", "pose": "working a loose strand in with his thumb", "state": "sitting", "fit": "near", "wants": "sitting_cord"}
+{"person": "edward", "pose": "working along the rope with his hands", "state": "standing", "fit": "near", "wants": "standing_cord"}
+{"person": "edward", "pose": "working at a thick new cord", "state": "sitting", "fit": "near", "wants": "sitting_cord"}
+{"person": "elder", "pose": "sitting on a box, with a bowl in her lap", "state": "sitting_bowl", "fit": "best", "wants": null}
+{"person": "elder", "pose": "sitting, with her hands in her sleeves", "state": "sitting", "fit": "best", "wants": null}
+{"person": "elder", "pose": "sitting, with split sticks laid out in front of her", "state": "sitting_wood", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "elizabeth", "pose": "as before; at meals, at the far end, on the bench beside Constance", "state": "sitting_bowl", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "as before; at supper, eating", "state": "sitting_bowl", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "as before; at supper, eating with their back to the rest", "state": "sitting_bowl", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "asleep, curled round it", "state": "asleep", "fit": "near", "wants": "asleep_curled"}
+{"person": "elizabeth", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "curled round a lump in her blanket", "state": "asleep", "fit": "near", "wants": "asleep_curled"}
+{"person": "elizabeth", "pose": "drying her boots", "state": "sitting", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "feeding the fire with one hand", "state": "standing_wood", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "hoeing, looking up at anybody who passes with food", "state": "bending_rake", "fit": "near", "wants": "bending_hoe"}
+{"person": "elizabeth", "pose": "levering out a stump", "state": "bending", "fit": "near", "wants": "bending_lever"}
+{"person": "elizabeth", "pose": "lying down", "state": "lying", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "lying on her front, with one arm in under the bank", "state": "lying", "fit": "near", "wants": "lying_front"}
+{"person": "elizabeth", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "propped up, one arm across her ribs", "state": "propped", "fit": "near", "wants": "bound_ribs"}
+{"person": "elizabeth", "pose": "scraping roots", "state": "bending_knife", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "sitting on the stones, eating", "state": "sitting_bowl", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "sitting up with a blanket round them", "state": "propped", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "sitting, one arm held across her ribs, sorting stakes with the other hand", "state": "bound_arm_sitting", "fit": "near", "wants": "bound_ribs"}
+{"person": "elizabeth", "pose": "sitting, one forearm bound", "state": "bound_arm_sitting", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "standing at it, turning strips", "state": "standing", "fit": "near", "wants": "standing_meat"}
+{"person": "elizabeth", "pose": "standing close, watching the edge of the fog", "state": "standing", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "standing, with her hand on the bar; at supper, eating", "state": "standing", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "the same", "state": "standing", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "tying loads", "state": "bending", "fit": "near", "wants": "bending_load"}
+{"person": "elizabeth", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "elizabeth", "pose": "wringing something out", "state": "bending", "fit": "near", "wants": "bending_cloth"}
+{"person": "etheldreda", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "etheldreda", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "etheldreda", "pose": "at a loom", "state": "standing", "fit": "near", "wants": "standing_loom"}
+{"person": "etheldreda", "pose": "waiting, with everything they own", "state": "standing", "fit": "near", "wants": "standing_bundle"}
+{"person": "florence", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "florence", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "florence", "pose": "asleep in the ring of setters", "state": "asleep", "fit": "best", "wants": null}
+{"person": "florence", "pose": "asleep in the ring of setters, with one hand on the housing", "state": "asleep", "fit": "best", "wants": null}
+{"person": "florence", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "florence", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "florence", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "florence", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "florence", "pose": "pouring housings, with her face to the wind and the basin on the step", "state": "standing", "fit": "near", "wants": "pouring"}
+{"person": "florence", "pose": "pouring, with her face to the wind and the basin on the step", "state": "standing", "fit": "near", "wants": "pouring"}
+{"person": "florence", "pose": "seating a housing on a cairn", "state": "crouching", "fit": "near", "wants": "crouching_housing"}
+{"person": "florence", "pose": "sending somebody away with one hand; afterwards asleep", "state": "standing", "fit": "best", "wants": null}
+{"person": "florence", "pose": "sitting by the last housing with one hand on it", "state": "sitting", "fit": "best", "wants": null}
+{"person": "florence", "pose": "sitting on the sled with the last housing between her feet", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "florence", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "florence", "pose": "sitting with both feet up and wrapped", "state": "bound_feet_sitting", "fit": "best", "wants": null}
+{"person": "florence", "pose": "sitting with one hand wrapped up to the wrist", "state": "bound_hand_sitting", "fit": "best", "wants": null}
+{"person": "florence", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "florence", "pose": "standing by the moulds with her hands behind her, watching the apprentice pour", "state": "standing", "fit": "near", "wants": "hands_behind"}
+{"person": "florence", "pose": "standing next to the apprentice with a ladle, looking at their hands", "state": "standing_spoon", "fit": "best", "wants": null}
+{"person": "florence", "pose": "standing with a covered light, facing the way it will come", "state": "standing_covered_lamp", "fit": "best", "wants": null}
+{"person": "florence", "pose": "straightening a strip of lead, slowly, so that he can see", "state": "bending", "fit": "near", "wants": "bending_bench"}
+{"person": "florence", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "florence", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
+{"person": "florence", "pose": "washing her hands", "state": "bending", "fit": "near", "wants": "washing"}
+{"person": "florence", "pose": "watching the colour of the fire", "state": "standing", "fit": "best", "wants": null}
+{"person": "francisca", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "francisca", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "francisca", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "francisca", "pose": "asleep, curled up", "state": "asleep", "fit": "near", "wants": "asleep_curled"}
+{"person": "francisca", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "francisca", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "francisca", "pose": "curled up under somebody else's blanket", "state": "asleep", "fit": "near", "wants": "asleep_curled"}
+{"person": "francisca", "pose": "listening", "state": "standing", "fit": "best", "wants": null}
+{"person": "francisca", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "francisca", "pose": "sitting on an upturned bucket with her mending, one foot on the bellows", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "francisca", "pose": "sitting on it with her feet up", "state": "sitting", "fit": "best", "wants": null}
+{"person": "francisca", "pose": "sitting very straight, with her hands in her lap", "state": "sitting", "fit": "best", "wants": null}
+{"person": "francisca", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "francisca", "pose": "sitting with Sorrel; afterwards as before", "state": "sitting", "fit": "best", "wants": null}
+{"person": "francisca", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "francisca", "pose": "walking a few steps behind Giles", "state": "walking", "fit": "best", "wants": null}
+{"person": "francisca", "pose": "with a bowl in her lap", "state": "sitting", "fit": "near", "wants": "sitting_bowl"}
+{"person": "giles", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "giles", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "giles", "pose": "asleep in his coat, or at the gate", "state": "asleep", "fit": "best", "wants": null}
+{"person": "giles", "pose": "asleep in the ring of setters", "state": "asleep", "fit": "best", "wants": null}
+{"person": "giles", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "giles", "pose": "asleep on a bench", "state": "asleep", "fit": "near", "wants": "asleep_bench"}
+{"person": "giles", "pose": "asleep on the good side", "state": "asleep_side", "fit": "best", "wants": null}
+{"person": "giles", "pose": "asleep on the warm side, and the bedesman sitting up with his back to him", "state": "asleep", "fit": "best", "wants": null}
+{"person": "giles", "pose": "asleep with his boots on", "state": "asleep", "fit": "best", "wants": null}
+{"person": "giles", "pose": "asleep, until the afternoon", "state": "asleep", "fit": "best", "wants": null}
+{"person": "giles", "pose": "asleep, with his boots on", "state": "asleep", "fit": "best", "wants": null}
+{"person": "giles", "pose": "asleep, with somebody awake near him", "state": "asleep", "fit": "best", "wants": null}
+{"person": "giles", "pose": "asleep, with the bandaged foot outside the blanket", "state": "bound_foot_asleep", "fit": "best", "wants": null}
+{"person": "giles", "pose": "at its door", "state": "standing", "fit": "best", "wants": null}
+{"person": "giles", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "giles", "pose": "awake, with his back to the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "giles", "pose": "between the ropes, looking up the road", "state": "standing", "fit": "best", "wants": null}
+{"person": "giles", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "giles", "pose": "counting them, as a guard does in a place he has been hired to", "state": "standing", "fit": "best", "wants": null}
+{"person": "giles", "pose": "looking along the causeway", "state": "standing", "fit": "best", "wants": null}
+{"person": "giles", "pose": "looking back along the lamps", "state": "standing", "fit": "best", "wants": null}
+{"person": "giles", "pose": "lying down", "state": "lying", "fit": "best", "wants": null}
+{"person": "giles", "pose": "lying down, with a blanket", "state": "asleep", "fit": "best", "wants": null}
+{"person": "giles", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "giles", "pose": "propped up, with one arm tied across the chest", "state": "bound_arm_propped", "fit": "best", "wants": null}
+{"person": "giles", "pose": "propped up, with one foot bandaged", "state": "bound_foot_propped", "fit": "best", "wants": null}
+{"person": "giles", "pose": "sitting close in with the others", "state": "sitting", "fit": "best", "wants": null}
+{"person": "giles", "pose": "sitting close in with the others under the blankets", "state": "blanket_sitting", "fit": "best", "wants": null}
+{"person": "giles", "pose": "sitting up for the first watch, then asleep", "state": "sitting", "fit": "best", "wants": null}
+{"person": "giles", "pose": "sitting up, with a blanket", "state": "propped", "fit": "best", "wants": null}
+{"person": "giles", "pose": "sitting with both feet up and wrapped", "state": "bound_feet_sitting", "fit": "best", "wants": null}
+{"person": "giles", "pose": "sitting with one hand wrapped up to the wrist", "state": "bound_hand_sitting", "fit": "best", "wants": null}
+{"person": "giles", "pose": "sitting, one forearm bound", "state": "bound_arm_sitting", "fit": "best", "wants": null}
+{"person": "giles", "pose": "splitting wood", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "giles", "pose": "standing between two lamps with a spear", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "giles", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "giles", "pose": "standing outside the door with a spear", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "giles", "pose": "standing very straight", "state": "standing", "fit": "best", "wants": null}
+{"person": "giles", "pose": "standing with a covered light, facing the way it will come", "state": "standing_covered_lamp", "fit": "best", "wants": null}
+{"person": "giles", "pose": "standing with his hands empty", "state": "standing", "fit": "best", "wants": null}
+{"person": "giles", "pose": "standing, and counting the lamps behind him", "state": "standing", "fit": "best", "wants": null}
+{"person": "giles", "pose": "standing, and reporting it to whoever goes by", "state": "standing", "fit": "best", "wants": null}
+{"person": "giles", "pose": "standing, with the spear", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "giles", "pose": "standing; Alice comes for him on the hour", "state": "standing", "fit": "best", "wants": null}
+{"person": "giles", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "giles", "pose": "walking with a pack on", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "giles", "pose": "walking with a pack on, feet flat", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "giles", "pose": "walking with a pack on; hood down after the third mark", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "giles", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
+{"person": "giles", "pose": "with the party", "state": "standing", "fit": "best", "wants": null}
+{"person": "giles", "pose": "working", "state": "bending", "fit": "best", "wants": null}
+{"person": "grace", "pose": "asleep", "state": "lying", "fit": "near", "wants": "asleep"}
+{"person": "grace", "pose": "looking at everybody", "state": "carried", "fit": "best", "wants": null}
+{"person": "helen", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "helen", "pose": "bending down to talk to something", "state": "bending", "fit": "best", "wants": null}
+{"person": "helen", "pose": "crouched at the edge", "state": "crouching", "fit": "best", "wants": null}
+{"person": "helen", "pose": "with one sleeve rolled up", "state": "standing", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "asleep against the posts", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "asleep against the wall, as they sleep in the galleries", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "asleep on the good side", "state": "asleep_side", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "asleep on the warm side, and the bedesman sitting up with his back to him", "state": "asleep", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "asleep with his back to the rock", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "asleep, with somebody awake near him", "state": "asleep", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "asleep, with the bandaged foot outside the blanket", "state": "bound_foot_asleep", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "asleep; with stage:camp<1, under a blanket on a rope", "state": "asleep", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "at the new cart's shafts", "state": "standing", "fit": "near", "wants": "pulling_cart"}
+{"person": "hugh", "pose": "at the top of the lift, with Isabella", "state": "standing", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "beside Isabella", "state": "standing", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "carrying more than he can see over", "state": "standing_sack", "fit": "near", "wants": "standing_wood"}
+{"person": "hugh", "pose": "cutting, light to dark, without shading his eyes when he comes up", "state": "bending_axe", "fit": "near", "wants": "bending_pick"}
+{"person": "hugh", "pose": "feeling along the rock with one hand", "state": "standing", "fit": "near", "wants": "touching_wall"}
+{"person": "hugh", "pose": "lying down", "state": "lying", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "lying down, with a blanket", "state": "asleep", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "propped up, with one arm tied across the chest", "state": "bound_arm_propped", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "propped up, with one foot bandaged", "state": "bound_foot_propped", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "sitting against the posts with a blanket round both of them", "state": "blanket_sitting", "fit": "near", "wants": "shared_blanket"}
+{"person": "hugh", "pose": "sitting close in with the others", "state": "sitting", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "sitting close in with the others under the blankets", "state": "blanket_sitting", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "sitting up, with a blanket", "state": "propped", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "splitting wood", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "standing near Giles, if giles_is=town, and asking him something; otherwise near Isabella", "state": "standing", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "standing with a covered light, facing the way it will come", "state": "standing_covered_lamp", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "walking with a pack on", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "walking with a pack on, feet flat", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "walking with a pack on; hood down after the third mark", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "with the party", "state": "standing", "fit": "best", "wants": null}
+{"person": "hugh", "pose": "working", "state": "bending", "fit": "best", "wants": null}
+{"person": "humphrey", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "humphrey", "pose": "asleep in a row, in their boots", "state": "asleep", "fit": "best", "wants": null}
+{"person": "humphrey", "pose": "asleep, with the door left open a hand's width", "state": "asleep", "fit": "best", "wants": null}
+{"person": "humphrey", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "humphrey", "pose": "breaking up a log with the side of an axe", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "humphrey", "pose": "feeding it", "state": "standing_wood", "fit": "best", "wants": null}
+{"person": "humphrey", "pose": "feeding it with both hands", "state": "standing_wood", "fit": "best", "wants": null}
+{"person": "humphrey", "pose": "feeding the fire", "state": "standing_wood", "fit": "best", "wants": null}
+{"person": "humphrey", "pose": "feeding the fire one sack at a time", "state": "standing_sack", "fit": "best", "wants": null}
+{"person": "humphrey", "pose": "in shirtsleeves", "state": "standing", "fit": "best", "wants": null}
+{"person": "humphrey", "pose": "putting turf on it", "state": "bending", "fit": "near", "wants": "bending_turf"}
+{"person": "humphrey", "pose": "sitting on an upturned basket, watching it", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "humphrey", "pose": "sitting up with a log ready", "state": "sitting_wood", "fit": "best", "wants": null}
+{"person": "humphrey", "pose": "sitting up with it", "state": "sitting", "fit": "best", "wants": null}
+{"person": "humphrey", "pose": "splitting kindling", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "humphrey", "pose": "washing meat, with a bucket", "state": "bending", "fit": "near", "wants": "washing"}
+{"person": "humphrey", "pose": "working the bellows", "state": "standing", "fit": "near", "wants": "standing_bellows"}
+{"person": "isabella", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "isabella", "pose": "asleep against the posts", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "isabella", "pose": "asleep; with stage:camp<1, under a blanket on a rope", "state": "asleep", "fit": "best", "wants": null}
+{"person": "isabella", "pose": "at the top of the lift", "state": "standing", "fit": "best", "wants": null}
+{"person": "isabella", "pose": "scraping a salt pan, where Hugh can see her", "state": "bending_spoon", "fit": "near", "wants": "bending_scraper"}
+{"person": "isabella", "pose": "sitting against the posts with a blanket round both of them", "state": "blanket_sitting", "fit": "near", "wants": "shared_blanket"}
+{"person": "isabella", "pose": "skimming a pan with a flat spoon", "state": "bending_spoon", "fit": "best", "wants": null}
+{"person": "isabella", "pose": "stirring something in a pan", "state": "bending_spoon", "fit": "best", "wants": null}
+{"person": "isabella", "pose": "waiting for Hugh, with a wide hat in her hand", "state": "standing", "fit": "near", "wants": "standing_hat"}
+{"person": "isabella", "pose": "weighing salt", "state": "standing", "fit": "near", "wants": "standing_scales"}
+{"person": "ivo", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "ivo", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "asleep against Thomasina", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "asleep on his back, in everybody's way", "state": "asleep", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "asleep; coughing until hut_pelts is done", "state": "asleep", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "carrying something", "state": "standing_sack", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "counting crows, then running", "state": "standing", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "holding a small stone in both hands", "state": "standing_stone", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "holding the stool", "state": "standing", "fit": "near", "wants": "standing_stool"}
+{"person": "ivo", "pose": "in up to his knees, whistling", "state": "standing", "fit": "near", "wants": "standing_in_water"}
+{"person": "ivo", "pose": "lying along the bottom of it", "state": "lying", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "lying on his front in the road", "state": "lying", "fit": "near", "wants": "lying_front"}
+{"person": "ivo", "pose": "lying on his front, talking to something under the steps", "state": "lying", "fit": "near", "wants": "lying_front"}
+{"person": "ivo", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "sitting", "state": "sitting", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "sitting against the outside of the wall", "state": "sitting", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "sitting with Sorrel; afterwards as before", "state": "sitting", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "sitting with his feet out", "state": "sitting", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "standing outside the gate", "state": "standing", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "standing with his arms straight down by his sides; afterwards as before", "state": "standing", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "ivo", "pose": "whistling through the gap in his teeth", "state": "standing", "fit": "best", "wants": null}
+{"person": "jerome", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "jerome", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "jerome", "pose": "at a wheel, with wet hands", "state": "sitting", "fit": "near", "wants": "sitting_wheel"}
+{"person": "jerome", "pose": "waiting, with everything they own", "state": "standing", "fit": "near", "wants": "standing_bundle"}
+{"person": "joan", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "joan", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "joan", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "joan", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "joan", "pose": "carrying ash off the roofs", "state": "standing_sack", "fit": "near", "wants": "standing_basket"}
+{"person": "joan", "pose": "counting bowls", "state": "standing_bowl", "fit": "best", "wants": null}
+{"person": "joan", "pose": "counting the bowls in", "state": "standing_bowl", "fit": "best", "wants": null}
+{"person": "joan", "pose": "digging, with a lamp hung high behind her", "state": "bending_spade", "fit": "best", "wants": null}
+{"person": "joan", "pose": "hoeing in time", "state": "bending_rake", "fit": "near", "wants": "bending_hoe"}
+{"person": "joan", "pose": "holding the loose end of Edward's cord", "state": "standing", "fit": "near", "wants": "standing_cord"}
+{"person": "joan", "pose": "laying stones", "state": "bending", "fit": "near", "wants": "bending_stone"}
+{"person": "joan", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "joan", "pose": "singing with the others, then not", "state": "standing", "fit": "best", "wants": null}
+{"person": "joan", "pose": "sitting up with a lamp", "state": "sitting_lamp", "fit": "best", "wants": null}
+{"person": "joan", "pose": "sitting up with a lamp; or asleep", "state": "sitting_lamp", "fit": "best", "wants": null}
+{"person": "joan", "pose": "sitting up, lips moving", "state": "sitting", "fit": "best", "wants": null}
+{"person": "joan", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "joan", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "john", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "john", "pose": "as before; at supper, with his bowl on his knee", "state": "sitting_bowl", "fit": "best", "wants": null}
+{"person": "john", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "john", "pose": "asleep in his clothes", "state": "asleep", "fit": "best", "wants": null}
+{"person": "john", "pose": "asleep in the ring of setters", "state": "asleep", "fit": "best", "wants": null}
+{"person": "john", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "john", "pose": "asleep on his left side", "state": "asleep_side", "fit": "best", "wants": null}
+{"person": "john", "pose": "asleep on the good side", "state": "asleep_side", "fit": "best", "wants": null}
+{"person": "john", "pose": "asleep until the afternoon, then copying whoever is nearest", "state": "asleep", "fit": "best", "wants": null}
+{"person": "john", "pose": "asleep until the afternoon, then splitting wood in Martin's place", "state": "asleep", "fit": "best", "wants": null}
+{"person": "john", "pose": "asleep with his boots on", "state": "asleep", "fit": "best", "wants": null}
+{"person": "john", "pose": "asleep, with the bandaged foot outside the blanket", "state": "bound_foot_asleep", "fit": "best", "wants": null}
+{"person": "john", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "john", "pose": "awake, by a lamp", "state": "sitting", "fit": "best", "wants": null}
+{"person": "john", "pose": "awake, with a lamp lit", "state": "propped", "fit": "best", "wants": null}
+{"person": "john", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "john", "pose": "copying whoever is nearest", "state": "standing", "fit": "best", "wants": null}
+{"person": "john", "pose": "drawing on the inside of his wrist with charcoal", "state": "sitting", "fit": "best", "wants": null}
+{"person": "john", "pose": "lashing stakes to a pack", "state": "bending", "fit": "near", "wants": "bending_pack"}
+{"person": "john", "pose": "looking at the ground", "state": "standing", "fit": "best", "wants": null}
+{"person": "john", "pose": "looking at the ground outside it, one hand bandaged", "state": "bound_hand_standing", "fit": "best", "wants": null}
+{"person": "john", "pose": "looking at the next cairn", "state": "standing", "fit": "best", "wants": null}
+{"person": "john", "pose": "looking for the next cairn", "state": "standing", "fit": "best", "wants": null}
+{"person": "john", "pose": "lying down", "state": "lying", "fit": "best", "wants": null}
+{"person": "john", "pose": "lying down, drawing on a bit of bark; with a bandaged hand once caught=john", "state": "bound_hand_lying", "fit": "best", "wants": null}
+{"person": "john", "pose": "lying down, left leg bound", "state": "bound_foot_lying", "fit": "best", "wants": null}
+{"person": "john", "pose": "lying down, left leg bound, or the arm on search_hurt=john", "state": "bound_foot_lying", "fit": "best", "wants": null}
+{"person": "john", "pose": "lying down, with a blanket", "state": "asleep", "fit": "best", "wants": null}
+{"person": "john", "pose": "lying on his left side, his right shoulder bound, where he can see the door", "state": "bound_arm_lying", "fit": "near", "wants": "lying_side"}
+{"person": "john", "pose": "mending a snare, with one boot on the rocker", "state": "sitting", "fit": "near", "wants": "sitting_cord"}
+{"person": "john", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "john", "pose": "propped up, with one arm tied across the chest", "state": "bound_arm_propped", "fit": "best", "wants": null}
+{"person": "john", "pose": "propped up, with one foot bandaged", "state": "bound_foot_propped", "fit": "best", "wants": null}
+{"person": "john", "pose": "sitting", "state": "sitting", "fit": "best", "wants": null}
+{"person": "john", "pose": "sitting against the outside of the wall", "state": "sitting", "fit": "best", "wants": null}
+{"person": "john", "pose": "sitting close in with the others", "state": "sitting", "fit": "best", "wants": null}
+{"person": "john", "pose": "sitting close in with the others under the blankets", "state": "blanket_sitting", "fit": "best", "wants": null}
+{"person": "john", "pose": "sitting on a pack, facing the city", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "john", "pose": "sitting up, with a blanket", "state": "propped", "fit": "best", "wants": null}
+{"person": "john", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "john", "pose": "sitting with both feet up and wrapped", "state": "bound_feet_sitting", "fit": "best", "wants": null}
+{"person": "john", "pose": "sitting with his back against it", "state": "sitting", "fit": "best", "wants": null}
+{"person": "john", "pose": "sitting with one hand wrapped up to the wrist", "state": "bound_hand_sitting", "fit": "best", "wants": null}
+{"person": "john", "pose": "sitting, his right arm strapped across him, looking at the road", "state": "bound_arm_sitting", "fit": "best", "wants": null}
+{"person": "john", "pose": "sitting, one forearm bound", "state": "bound_arm_sitting", "fit": "best", "wants": null}
+{"person": "john", "pose": "splitting wood", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "john", "pose": "splitting wood in Martin's place", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "john", "pose": "standing at it, turning strips", "state": "standing_hide", "fit": "near", "wants": "standing_meat"}
+{"person": "john", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "john", "pose": "standing outside the gate", "state": "standing", "fit": "best", "wants": null}
+{"person": "john", "pose": "standing with a covered light, facing the way it will come", "state": "standing_covered_lamp", "fit": "best", "wants": null}
+{"person": "john", "pose": "standing with the spear, facing out", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "john", "pose": "standing, facing the fog with his hands open", "state": "standing", "fit": "best", "wants": null}
+{"person": "john", "pose": "the same", "state": "standing", "fit": "best", "wants": null}
+{"person": "john", "pose": "waiting for the player's word", "state": "standing", "fit": "best", "wants": null}
+{"person": "john", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "john", "pose": "walking with a pack on", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "john", "pose": "walking with a pack on, feet flat", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "john", "pose": "walking with a pack on; hood down after the third mark", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "john", "pose": "walking, looking at the ground", "state": "walking", "fit": "best", "wants": null}
+{"person": "john", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
+{"person": "john", "pose": "with the party", "state": "standing", "fit": "best", "wants": null}
+{"person": "john", "pose": "working", "state": "bending", "fit": "best", "wants": null}
+{"person": "kate", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "kate", "pose": "asleep on her arm", "state": "sitting", "fit": "near", "wants": "asleep_at_table"}
+{"person": "kate", "pose": "asleep on her arms", "state": "sitting", "fit": "near", "wants": "asleep_at_table"}
+{"person": "kate", "pose": "asleep with a page under her cheek", "state": "asleep", "fit": "best", "wants": null}
+{"person": "kate", "pose": "asleep, with a ward-stone on the papers next to her", "state": "asleep", "fit": "best", "wants": null}
+{"person": "kate", "pose": "bent over a pile of forms, with ink on her wrist", "state": "bending", "fit": "near", "wants": "bending_paper"}
+{"person": "kate", "pose": "copying", "state": "sitting_paper", "fit": "best", "wants": null}
+{"person": "kate", "pose": "copying from one sheet into a thick book", "state": "sitting", "fit": "near", "wants": "sitting_book"}
+{"person": "kate", "pose": "holding a ruled page flat against her coat", "state": "standing_paper", "fit": "best", "wants": null}
+{"person": "kate", "pose": "lifting one corner of a sheet with a spoon", "state": "bending_spoon", "fit": "best", "wants": null}
+{"person": "kate", "pose": "on the floor by a map of the Tallyhouse, with a book open on her knees", "state": "sitting", "fit": "near", "wants": "sitting_book"}
+{"person": "kate", "pose": "on the floor with a big book open across her knees", "state": "sitting", "fit": "near", "wants": "sitting_book"}
+{"person": "kate", "pose": "over a map of the Tallyhouse, with a book open on top of it", "state": "bending", "fit": "near", "wants": "bending_book"}
+{"person": "kate", "pose": "reading back over a page of names", "state": "standing_paper", "fit": "best", "wants": null}
+{"person": "kate", "pose": "reading over somebody's shoulder", "state": "standing", "fit": "best", "wants": null}
+{"person": "kate", "pose": "reading the labels along a row of presses", "state": "standing", "fit": "best", "wants": null}
+{"person": "kate", "pose": "reading, with the copied shelves in piles and a ward-stone on the nearest", "state": "standing_book", "fit": "best", "wants": null}
+{"person": "kate", "pose": "reading, with the page close to one eye", "state": "standing_paper", "fit": "best", "wants": null}
+{"person": "kate", "pose": "ruling a clean page, with the records under a cloth", "state": "sitting_paper", "fit": "best", "wants": null}
+{"person": "kate", "pose": "ruling lines", "state": "sitting_paper", "fit": "best", "wants": null}
+{"person": "kate", "pose": "sitting on her feet, talking", "state": "sitting", "fit": "best", "wants": null}
+{"person": "kate", "pose": "sitting with her boots on the wrong feet; afterwards as before", "state": "sitting", "fit": "best", "wants": null}
+{"person": "kate", "pose": "warming a bottle of ink", "state": "standing", "fit": "near", "wants": "standing_bottle"}
+{"person": "kate", "pose": "watching", "state": "standing", "fit": "best", "wants": null}
+{"person": "kate", "pose": "with the paper open in both hands", "state": "standing_paper", "fit": "best", "wants": null}
+{"person": "kate", "pose": "writing, with a ward-stone on her paper", "state": "sitting_paper", "fit": "best", "wants": null}
+{"person": "kate", "pose": "writing, with boxes of records round her feet", "state": "sitting_paper", "fit": "best", "wants": null}
+{"person": "kate", "pose": "writing, with her box shut next to her", "state": "sitting_paper", "fit": "best", "wants": null}
+{"person": "kate", "pose": "writing, with one sheet set to one side", "state": "sitting_paper", "fit": "best", "wants": null}
+{"person": "kate", "pose": "writing, with the parcel beside her on its board", "state": "sitting_paper", "fit": "best", "wants": null}
+{"person": "lawrence", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lawrence", "pose": "carrying the kettle", "state": "standing", "fit": "near", "wants": "standing_kettle"}
+{"person": "lawrence", "pose": "dead", "state": "lying", "fit": "near", "wants": "dead"}
+{"person": "lawrence", "pose": "on his back, with one wet sleeve", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lawrence", "pose": "reading a drawing of pipes", "state": "standing_paper", "fit": "best", "wants": null}
+{"person": "lawrence", "pose": "sitting up, asleep", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "lawrence", "pose": "sitting, with one hand bound", "state": "bound_hand_sitting", "fit": "best", "wants": null}
+{"person": "lawrence", "pose": "standing, with his pen ready", "state": "standing_paper", "fit": "near", "wants": "standing_pen"}
+{"person": "lawrence", "pose": "upright, with his hands on the desk", "state": "sitting", "fit": "near", "wants": "sitting_desk"}
+{"person": "lawrence", "pose": "writing, or standing with his pen ready", "state": "standing_paper", "fit": "best", "wants": null}
+{"person": "lawrence", "pose": "writing, with one hand bare", "state": "sitting_paper", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "asleep in a row, in their boots", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "asleep on a bench", "state": "asleep", "fit": "near", "wants": "asleep_bench"}
+{"person": "lettice", "pose": "asleep, one hand on the pot", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "asleep, with the door left open a hand's width", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "at the lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "at the open door, with the lamp behind her", "state": "standing", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "awake", "state": "sitting", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "breaking up a log with the side of an axe", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "chewing on one side", "state": "sitting", "fit": "near", "wants": "sitting_bowl"}
+{"person": "lettice", "pose": "cutting roots", "state": "standing_knife", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "feeding the fire", "state": "standing_wood", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "holding a bowl", "state": "standing_bowl", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "holding a bowl for them", "state": "standing_bowl", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "in a bunk, with one arm bound", "state": "bound_arm_asleep", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "in shirtsleeves", "state": "standing", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "lying down, her knees drawn up", "state": "lying", "fit": "near", "wants": "lying_curled"}
+{"person": "lettice", "pose": "lying down, with one arm bound", "state": "bound_arm_lying", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "shaking something out of a crock", "state": "standing_bowl", "fit": "near", "wants": "standing_crock"}
+{"person": "lettice", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "sniffing at a crust", "state": "standing", "fit": "near", "wants": "holding_crust"}
+{"person": "lettice", "pose": "stirring a pot", "state": "bending_spoon", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "turning what's on them", "state": "standing", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "lettice", "pose": "with a bowl she isn't eating from", "state": "standing_bowl", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "asleep in his apron", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "asleep on the good side", "state": "asleep_side", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "asleep on the warm side, and the bedesman sitting up with his back to him", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "asleep sitting up, with his hand shaped to a hammer", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "asleep, with somebody awake near him", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "asleep, with the bandaged foot outside the blanket", "state": "bound_foot_asleep", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "at the bellows", "state": "standing", "fit": "near", "wants": "standing_bellows"}
+{"person": "lewis", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "cutting ore", "state": "bending_axe", "fit": "near", "wants": "bending_pick"}
+{"person": "lewis", "pose": "hammering on half an anvil if lewis_at=half; filing a pin otherwise", "state": "standing_hammer", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "hammering with Martin's hammer", "state": "standing_hammer", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "hammering, with his back to nobody", "state": "standing_hammer", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "holding something iron up to the light", "state": "standing", "fit": "near", "wants": "standing_iron"}
+{"person": "lewis", "pose": "lying down", "state": "lying", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "lying down, with a blanket", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "making one nail after another, light to dark; a minder on an upturned bucket", "state": "standing_hammer", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "pouring a housing, with wet hands", "state": "bending", "fit": "near", "wants": "bending_pour"}
+{"person": "lewis", "pose": "propped up, with one arm tied across the chest", "state": "bound_arm_propped", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "propped up, with one foot bandaged", "state": "bound_foot_propped", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "sitting close in with the others", "state": "sitting", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "sitting close in with the others under the blankets", "state": "blanket_sitting", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "sitting up, with a blanket", "state": "propped", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "sitting, one forearm bound", "state": "bound_arm_sitting", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "splitting wood", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "standing with a covered light, facing the way it will come", "state": "standing_covered_lamp", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "standing with his sleeves rolled up, facing the wind", "state": "standing", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "walking with a pack on", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "walking with a pack on, feet flat", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "walking with a pack on; hood down after the third mark", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "with the party", "state": "standing", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "with the seal in a rag", "state": "standing", "fit": "near", "wants": "standing_seal"}
+{"person": "lewis", "pose": "working", "state": "bending", "fit": "best", "wants": null}
+{"person": "lewis", "pose": "working at his end of the bench, and looking round at the big man when he thinks nobody sees", "state": "bending", "fit": "near", "wants": "bending_bench"}
+{"person": "lucy", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "asleep facing the gap", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "asleep facing the gate", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "asleep in the ring of setters, next to the sled", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "asleep on her back, with one hand on the bag", "state": "asleep", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "cutting or setting stakes", "state": "bending", "fit": "near", "wants": "bending_stake"}
+{"person": "lucy", "pose": "hauling wood, with a small bag tied on under her shawl", "state": "standing_wood", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "holding the thorn up for the knots", "state": "standing", "fit": "near", "wants": "standing_thorn"}
+{"person": "lucy", "pose": "laying stones", "state": "bending_stone", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "looking up at the roofs", "state": "standing", "fit": "near", "wants": "looking_up"}
+{"person": "lucy", "pose": "pointing at where the next stone goes", "state": "standing", "fit": "near", "wants": "pointing"}
+{"person": "lucy", "pose": "reading the board and moving one name", "state": "standing", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "reading the list of setters", "state": "standing", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "sitting up by the small fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "sitting with her back to the camp", "state": "sitting", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "sitting with her back to the camp, looking up the track", "state": "sitting", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "stacking wood", "state": "bending_wood", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "standing next to Thompson with the big spoon", "state": "standing_spoon", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "standing, a blanket over her arm", "state": "standing", "fit": "near", "wants": "standing_cloth"}
+{"person": "lucy", "pose": "waiting like anybody else", "state": "standing", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "with her arms folded", "state": "standing", "fit": "near", "wants": "arms_folded"}
+{"person": "lucy", "pose": "working", "state": "bending", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "working or carrying", "state": "bending", "fit": "best", "wants": null}
+{"person": "lucy", "pose": "working or sitting, facing the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "magdalen", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "magdalen", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "magdalen", "pose": "waiting, with everything they own", "state": "standing", "fit": "near", "wants": "standing_bundle"}
+{"person": "magdalen", "pose": "with a knotted string", "state": "standing", "fit": "near", "wants": "standing_cord"}
+{"person": "marian", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "marian", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "marian", "pose": "asleep in a row, in their boots", "state": "asleep", "fit": "best", "wants": null}
+{"person": "marian", "pose": "asleep in her boots", "state": "asleep", "fit": "best", "wants": null}
+{"person": "marian", "pose": "asleep in their boots", "state": "asleep", "fit": "best", "wants": null}
+{"person": "marian", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "marian", "pose": "asleep sitting up, facing the clamp", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "marian", "pose": "asleep, with the door left open a hand's width", "state": "asleep", "fit": "best", "wants": null}
+{"person": "marian", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "marian", "pose": "breaking up a log with the side of an axe", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "marian", "pose": "by the cart, with her tally in her hand", "state": "standing", "fit": "near", "wants": "standing_tally"}
+{"person": "marian", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "marian", "pose": "by the sacks, with her tally in her hand", "state": "standing", "fit": "near", "wants": "standing_tally"}
+{"person": "marian", "pose": "counting turfs", "state": "standing", "fit": "best", "wants": null}
+{"person": "marian", "pose": "cutting a tally", "state": "standing_knife", "fit": "best", "wants": null}
+{"person": "marian", "pose": "feeding it one sack at a time", "state": "standing_wood", "fit": "near", "wants": "standing_sack"}
+{"person": "marian", "pose": "feeding the fire", "state": "standing_wood", "fit": "best", "wants": null}
+{"person": "marian", "pose": "in shirtsleeves", "state": "standing", "fit": "best", "wants": null}
+{"person": "marian", "pose": "knocking pale dust off her boots", "state": "standing", "fit": "best", "wants": null}
+{"person": "marian", "pose": "looking over somebody's stacking", "state": "standing", "fit": "best", "wants": null}
+{"person": "marian", "pose": "lying awake", "state": "lying", "fit": "best", "wants": null}
+{"person": "marian", "pose": "lying down, with a blanket", "state": "asleep", "fit": "best", "wants": null}
+{"person": "marian", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "marian", "pose": "propped up, with one foot bandaged", "state": "bound_foot_propped", "fit": "best", "wants": null}
+{"person": "marian", "pose": "raking turf back over a crack", "state": "bending", "fit": "near", "wants": "bending_rake"}
+{"person": "marian", "pose": "sitting close in with the others", "state": "sitting", "fit": "best", "wants": null}
+{"person": "marian", "pose": "sitting on the tail of the cart", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "marian", "pose": "sitting up with it, if nicholas_is=dead; asleep beside it if not", "state": "sitting", "fit": "best", "wants": null}
+{"person": "marian", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "marian", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "marian", "pose": "standing by the cart she came up with", "state": "standing", "fit": "best", "wants": null}
+{"person": "marian", "pose": "standing with a covered light, facing the way it will come", "state": "standing_covered_lamp", "fit": "best", "wants": null}
+{"person": "marian", "pose": "taking turf off it with her hands", "state": "bending", "fit": "near", "wants": "bending_turf"}
+{"person": "marian", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "marian", "pose": "walking round it with a stick", "state": "walking", "fit": "near", "wants": "walking_stick"}
+{"person": "marian", "pose": "walking with a pack on", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "marian", "pose": "walking with a pack on; hood down after the third mark", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "marian", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
+{"person": "marian", "pose": "working", "state": "bending", "fit": "best", "wants": null}
+{"person": "martin", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "martin", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "martin", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "martin", "pose": "asleep sitting up against the bellows; with a blanket, and a bucket under the arm, if o_martin_home=left", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "martin", "pose": "asleep under a blanket", "state": "asleep", "fit": "best", "wants": null}
+{"person": "martin", "pose": "asleep under one blanket, with the fire banked", "state": "asleep", "fit": "best", "wants": null}
+{"person": "martin", "pose": "asleep until noon, then at Edward's bench", "state": "asleep", "fit": "best", "wants": null}
+{"person": "martin", "pose": "asleep until the afternoon, then sitting up", "state": "asleep", "fit": "best", "wants": null}
+{"person": "martin", "pose": "at the anvil", "state": "standing_hammer", "fit": "best", "wants": null}
+{"person": "martin", "pose": "at the anvil until late, and then asleep beside it", "state": "standing_hammer", "fit": "best", "wants": null}
+{"person": "martin", "pose": "at the anvil, with two lamps", "state": "standing_hammer", "fit": "best", "wants": null}
+{"person": "martin", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "martin", "pose": "at the hearthstone, with a hammer", "state": "standing_hammer", "fit": "best", "wants": null}
+{"person": "martin", "pose": "bent down, looking at a bowl from the side", "state": "bending", "fit": "best", "wants": null}
+{"person": "martin", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "martin", "pose": "carrying", "state": "walking", "fit": "near", "wants": "walking_load"}
+{"person": "martin", "pose": "feeding the fire with one hand", "state": "standing_wood", "fit": "best", "wants": null}
+{"person": "martin", "pose": "hammering a strap of iron flat on a stone", "state": "standing_hammer", "fit": "best", "wants": null}
+{"person": "martin", "pose": "laying stones; the shaft leans on the wall", "state": "bending_stone", "fit": "best", "wants": null}
+{"person": "martin", "pose": "lying down", "state": "lying", "fit": "best", "wants": null}
+{"person": "martin", "pose": "lying down, left leg bound", "state": "bound_foot_lying", "fit": "best", "wants": null}
+{"person": "martin", "pose": "lying down, left leg bound, or the arm on search_hurt=martin", "state": "bound_foot_lying", "fit": "best", "wants": null}
+{"person": "martin", "pose": "lying down, one arm on a folded blanket", "state": "lying", "fit": "best", "wants": null}
+{"person": "martin", "pose": "lying down, one leg up on a sack once caught=martin", "state": "bound_foot_lying", "fit": "best", "wants": null}
+{"person": "martin", "pose": "measuring the shaft with a knotted cord", "state": "standing", "fit": "near", "wants": "standing_cord"}
+{"person": "martin", "pose": "mending a shovel", "state": "standing_spade", "fit": "best", "wants": null}
+{"person": "martin", "pose": "on one knee, looking along the line of the pipe", "state": "crouching", "fit": "near", "wants": "kneeling"}
+{"person": "martin", "pose": "on one knee, looking along the line of the pipe; working the bellows once done:forge", "state": "crouching", "fit": "near", "wants": "kneeling"}
+{"person": "martin", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "martin", "pose": "pointing at something with one hand", "state": "standing", "fit": "near", "wants": "pointing"}
+{"person": "martin", "pose": "pouring a housing, with wet hands", "state": "bending", "fit": "near", "wants": "bending_pour"}
+{"person": "martin", "pose": "setting a stone", "state": "bending_stone", "fit": "best", "wants": null}
+{"person": "martin", "pose": "shovelling, a cloth over his mouth", "state": "bending_spade", "fit": "near", "wants": "face_cloth"}
+{"person": "martin", "pose": "shovelling, a wet cloth over his mouth", "state": "bending_spade", "fit": "near", "wants": "face_cloth"}
+{"person": "martin", "pose": "sitting against the bellows", "state": "sitting", "fit": "best", "wants": null}
+{"person": "martin", "pose": "sitting at its mouth, looking out", "state": "sitting", "fit": "best", "wants": null}
+{"person": "martin", "pose": "sitting at its mouth, shaft across his knees, looking out", "state": "sitting_spear", "fit": "best", "wants": null}
+{"person": "martin", "pose": "sitting on an upturned bucket, watching a bar in the fire", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "martin", "pose": "sitting up, coughing", "state": "sitting", "fit": "best", "wants": null}
+{"person": "martin", "pose": "sitting, with a stake across his knees and a knife", "state": "sitting_knife", "fit": "best", "wants": null}
+{"person": "martin", "pose": "splitting a stump with wedges", "state": "bending_hammer", "fit": "best", "wants": null}
+{"person": "martin", "pose": "splitting wood", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "martin", "pose": "standing", "state": "standing", "fit": "best", "wants": null}
+{"person": "martin", "pose": "standing at it, turning strips", "state": "standing_hide", "fit": "near", "wants": "standing_meat"}
+{"person": "martin", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "martin", "pose": "standing with a covered light, facing the way it will come", "state": "standing_covered_lamp", "fit": "best", "wants": null}
+{"person": "martin", "pose": "standing with the spear, facing out", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "martin", "pose": "standing, headless shaft in hand, facing the pot", "state": "standing_stick", "fit": "best", "wants": null}
+{"person": "martin", "pose": "standing, looking north", "state": "standing", "fit": "best", "wants": null}
+{"person": "martin", "pose": "standing, one hand on the trunk", "state": "standing", "fit": "best", "wants": null}
+{"person": "martin", "pose": "standing, with the spear", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "martin", "pose": "the same", "state": "standing", "fit": "best", "wants": null}
+{"person": "martin", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "martin", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
+{"person": "martin", "pose": "weighing a pack in one hand", "state": "standing_sack", "fit": "near", "wants": "standing_pack"}
+{"person": "martin", "pose": "with the seal in a rag", "state": "standing", "fit": "near", "wants": "standing_seal"}
+{"person": "martin", "pose": "working", "state": "bending", "fit": "best", "wants": null}
+{"person": "martin", "pose": "working, and looking up at Lewis when Lewis looks down", "state": "bending", "fit": "best", "wants": null}
+{"person": "mary", "pose": "as before, with a wet cloth folded on the shelf beside her", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "mary", "pose": "as that work's, or stirring", "state": "standing", "fit": "near", "wants": "as_card"}
+{"person": "mary", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "mary", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "mary", "pose": "asleep, the empty seed cloth folded under her head", "state": "asleep", "fit": "best", "wants": null}
+{"person": "mary", "pose": "asleep, the seed bag under her head", "state": "asleep", "fit": "best", "wants": null}
+{"person": "mary", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "mary", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "mary", "pose": "crouched over the rows", "state": "crouching", "fit": "best", "wants": null}
+{"person": "mary", "pose": "crouched, digging", "state": "crouching", "fit": "best", "wants": null}
+{"person": "mary", "pose": "holding on to the shelf with one hand", "state": "standing", "fit": "best", "wants": null}
+{"person": "mary", "pose": "lifting one corner of a cover to get at a sack", "state": "bending", "fit": "near", "wants": "bending_cloth"}
+{"person": "mary", "pose": "looking down the steps with a lamp, and later asleep", "state": "standing_lamp", "fit": "best", "wants": null}
+{"person": "mary", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "mary", "pose": "sitting up against the wall, with a wooden spoon on the blanket", "state": "propped", "fit": "best", "wants": null}
+{"person": "mary", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "mary", "pose": "standing, the bag at her feet", "state": "standing", "fit": "best", "wants": null}
+{"person": "mary", "pose": "stirring", "state": "bending_spoon", "fit": "best", "wants": null}
+{"person": "mary", "pose": "stirring the big pot", "state": "bending_spoon", "fit": "best", "wants": null}
+{"person": "mary", "pose": "stirring the pot", "state": "bending_spoon", "fit": "best", "wants": null}
+{"person": "mary", "pose": "stirring, and looking at who hasn't come yet", "state": "bending_spoon", "fit": "best", "wants": null}
+{"person": "mary", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "mary", "pose": "with a ladle in her apron string", "state": "standing", "fit": "near", "wants": "standing_ladle"}
+{"person": "maud", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "maud", "pose": "beside the hen", "state": "standing", "fit": "best", "wants": null}
+{"person": "maud", "pose": "calling nine chicks by name", "state": "crouching", "fit": "best", "wants": null}
+{"person": "maud", "pose": "crouching beside it", "state": "crouching", "fit": "best", "wants": null}
+{"person": "maud", "pose": "crouching in front of a hen", "state": "crouching", "fit": "best", "wants": null}
+{"person": "maud", "pose": "feeling a stocking to see if it's dry", "state": "standing", "fit": "near", "wants": "standing_cloth"}
+{"person": "maud", "pose": "holding a bowl up to him", "state": "standing_bowl", "fit": "best", "wants": null}
+{"person": "maud", "pose": "holding the crock", "state": "standing_bowl", "fit": "near", "wants": "standing_crock"}
+{"person": "maud", "pose": "kneeling at the far end of it", "state": "crouching", "fit": "near", "wants": "kneeling"}
+{"person": "maud", "pose": "sitting beside the hen with a stick of charwood in her hand", "state": "sitting_stick", "fit": "best", "wants": null}
+{"person": "maud", "pose": "turning stones over with a stick", "state": "bending", "fit": "near", "wants": "bending_stick"}
+{"person": "nest", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "nest", "pose": "asleep in a row, in their boots", "state": "asleep", "fit": "best", "wants": null}
+{"person": "nest", "pose": "asleep in her coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "nest", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "nest", "pose": "asleep nearest the ladder", "state": "asleep", "fit": "best", "wants": null}
+{"person": "nest", "pose": "asleep on her side", "state": "asleep_side", "fit": "best", "wants": null}
+{"person": "nest", "pose": "asleep, with the door left open a hand's width", "state": "asleep", "fit": "best", "wants": null}
+{"person": "nest", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "nest", "pose": "at the new cart's shafts", "state": "standing", "fit": "near", "wants": "pulling_cart"}
+{"person": "nest", "pose": "breaking up a log with the side of an axe", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "nest", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "nest", "pose": "feeding the fire", "state": "standing_wood", "fit": "best", "wants": null}
+{"person": "nest", "pose": "in shirtsleeves", "state": "standing", "fit": "best", "wants": null}
+{"person": "nest", "pose": "laying poles, with cord in her teeth", "state": "bending", "fit": "near", "wants": "bending_poles"}
+{"person": "nest", "pose": "looking at somebody's thatch", "state": "standing", "fit": "best", "wants": null}
+{"person": "nest", "pose": "looking up", "state": "standing", "fit": "near", "wants": "looking_up"}
+{"person": "nest", "pose": "looking up at the lintel", "state": "standing", "fit": "near", "wants": "looking_up"}
+{"person": "nest", "pose": "looking up, one hand on a pole", "state": "standing", "fit": "near", "wants": "looking_up"}
+{"person": "nest", "pose": "on a ladder, with a bundle of thatch", "state": "standing", "fit": "near", "wants": "on_ladder"}
+{"person": "nest", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "nest", "pose": "pushing thatch back under with one hand", "state": "bending", "fit": "near", "wants": "on_ladder"}
+{"person": "nest", "pose": "pushing the cart from behind", "state": "standing", "fit": "near", "wants": "with_cart"}
+{"person": "nest", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "nest", "pose": "splitting cord, with one eye on her roofs", "state": "standing", "fit": "near", "wants": "standing_cord"}
+{"person": "nest", "pose": "tying bark onto a rail", "state": "standing", "fit": "near", "wants": "standing_cord"}
+{"person": "nest", "pose": "tying down thatch", "state": "bending", "fit": "near", "wants": "on_ladder"}
+{"person": "nest", "pose": "unloading the cart", "state": "bending", "fit": "near", "wants": "bending_load"}
+{"person": "nest", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "nest", "pose": "with nothing in her hands", "state": "standing", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "nicholas", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "asleep in a row, in their boots", "state": "asleep", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "asleep in the daytime, on his back", "state": "asleep", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "asleep on his back", "state": "asleep", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "asleep under a pile of sacking", "state": "asleep", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "asleep, or sitting up, in turn with whoever came", "state": "asleep", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "asleep, with a cord from his wrist to the cap of the clamp", "state": "asleep", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "asleep, with the door left open a hand's width", "state": "asleep", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "carrying", "state": "standing_sack", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "carrying a basket on each shoulder", "state": "standing_sack", "fit": "near", "wants": "walking_baskets"}
+{"person": "nicholas", "pose": "carrying poles from the cart to the shaft", "state": "standing", "fit": "near", "wants": "standing_poles"}
+{"person": "nicholas", "pose": "carrying turf round them", "state": "standing_sack", "fit": "near", "wants": "standing_turf"}
+{"person": "nicholas", "pose": "looking into the trees with his mouth open", "state": "standing", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "lying down under four blankets", "state": "asleep", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "putting turf on it", "state": "bending", "fit": "near", "wants": "bending_turf"}
+{"person": "nicholas", "pose": "sitting on a sack", "state": "sitting_sack", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "sitting on a sack with his coat open", "state": "sitting_sack", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "sitting on a sack, with sacking wrapped round the others", "state": "sitting_sack", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "sitting up, with the next log across his knees", "state": "sitting_wood", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "sitting with his chin on his knees", "state": "sitting", "fit": "near", "wants": "sitting_curled"}
+{"person": "nicholas", "pose": "stacking long poles", "state": "bending_wood", "fit": "near", "wants": "bending_poles"}
+{"person": "nicholas", "pose": "stacking what comes in, by size", "state": "bending_wood", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "sweeping out the empty store", "state": "bending_broom", "fit": "best", "wants": null}
+{"person": "nicholas", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "night_carter", "pose": "asleep under the cart's cover", "state": "asleep", "fit": "best", "wants": null}
+{"person": "night_carter", "pose": "leaning on the rail", "state": "standing", "fit": "near", "wants": "leaning"}
+{"person": "night_carter", "pose": "walking beside a cart", "state": "walking", "fit": "best", "wants": null}
+{"person": "night_clerk", "pose": "writing in a book", "state": "standing_book", "fit": "best", "wants": null}
+{"person": "night_setter", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "night_setter", "pose": "asleep on a bench", "state": "asleep", "fit": "near", "wants": "asleep_bench"}
+{"person": "night_setter", "pose": "beside a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "night_setter", "pose": "in a bunk, with one arm bound", "state": "asleep", "fit": "near", "wants": "bound_arm"}
+{"person": "night_setter", "pose": "in a bunk, with one arm bound, while another minds the lamp", "state": "asleep", "fit": "near", "wants": "bound_arm"}
+{"person": "night_setter", "pose": "sitting up with the lamp", "state": "sitting", "fit": "near", "wants": "sitting_lamp"}
+{"person": "night_walker", "pose": "sitting up in a bunk", "state": "propped", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "oliver", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "asleep beside his tools", "state": "asleep", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "asleep, with the bandaged foot outside the blanket", "state": "bound_foot_asleep", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "at the lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "awake", "state": "sitting", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "bent over a wheel", "state": "bending", "fit": "near", "wants": "bending_wheel"}
+{"person": "oliver", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "in a bunk, with one arm bound", "state": "bound_arm_asleep", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "lying down", "state": "lying", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "lying down, left arm bound across his chest", "state": "bound_arm_lying", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "lying down, with a blanket", "state": "asleep", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "lying down, with one arm bound", "state": "bound_arm_lying", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "on a cot by the stove", "state": "lying", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "planing a door", "state": "bending", "fit": "near", "wants": "bending_plane"}
+{"person": "oliver", "pose": "propped up, with one foot bandaged", "state": "bound_foot_propped", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "scraping a pelt over a beam, beside a tub", "state": "bending_hide", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "shaving a curved piece of elm", "state": "standing_knife", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "shaving a stave", "state": "standing_knife", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "shaving a stave with one hand, the stave under his knee", "state": "sitting_knife", "fit": "near", "wants": "kneeling"}
+{"person": "oliver", "pose": "sitting close in with the others", "state": "sitting", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "sitting close in with the others under the blankets", "state": "blanket_sitting", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "sitting on the edge of the bed, one knee bound", "state": "bound_knee_sitting", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "sitting up, a stave across his knees", "state": "sitting", "fit": "near", "wants": "sitting_stick"}
+{"person": "oliver", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "splitting wood", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "standing with a covered light, facing the way it will come", "state": "standing_covered_lamp", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "tapping a hoop down", "state": "standing_hammer", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "trimming the wick", "state": "standing_lamp", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "walking with a pack on", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "walking with a pack on, feet flat", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "walking with a pack on; hood down after the third mark", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "with a pack still on one shoulder", "state": "pack_standing", "fit": "best", "wants": null}
+{"person": "oliver", "pose": "working", "state": "bending", "fit": "best", "wants": null}
+{"person": "owen", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "owen", "pose": "asleep in his coat, behind the elder", "state": "asleep", "fit": "best", "wants": null}
+{"person": "owen", "pose": "eating, with the children round him", "state": "sitting", "fit": "near", "wants": "sitting_bowl"}
+{"person": "owen", "pose": "saying something very slowly, with the children round him", "state": "sitting", "fit": "best", "wants": null}
+{"person": "owen", "pose": "standing beside the elder", "state": "standing", "fit": "best", "wants": null}
+{"person": "piers", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "piers", "pose": "carrying a box with both arms", "state": "standing_box", "fit": "best", "wants": null}
+{"person": "piers", "pose": "holding something, one arm across his shirt", "state": "standing_book", "fit": "best", "wants": null}
+{"person": "piers", "pose": "lying down, with a blanket", "state": "asleep", "fit": "best", "wants": null}
+{"person": "piers", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "piers", "pose": "propped up, with one foot bandaged", "state": "bound_foot_propped", "fit": "best", "wants": null}
+{"person": "piers", "pose": "sitting close in with the others", "state": "sitting", "fit": "best", "wants": null}
+{"person": "piers", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "piers", "pose": "standing with a covered light, facing the way it will come", "state": "standing_covered_lamp", "fit": "best", "wants": null}
+{"person": "piers", "pose": "walking with a pack on", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "piers", "pose": "walking with a pack on; hood down after the third mark", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "piers", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
+{"person": "piers", "pose": "with a finger in a book", "state": "standing_book", "fit": "best", "wants": null}
+{"person": "piers", "pose": "working", "state": "bending", "fit": "best", "wants": null}
+{"person": "player", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "player", "pose": "as before, with the hood up", "state": "sitting", "fit": "best", "wants": null}
+{"person": "player", "pose": "as that card's", "state": "standing", "fit": "near", "wants": "as_card"}
+{"person": "player", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "player", "pose": "asleep in a blanket in the ring of setters", "state": "asleep", "fit": "best", "wants": null}
+{"person": "player", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "player", "pose": "asleep on a roll of blankets", "state": "asleep", "fit": "best", "wants": null}
+{"person": "player", "pose": "asleep, with a blanket over them", "state": "asleep", "fit": "best", "wants": null}
+{"person": "player", "pose": "asleep, with ink on one hand", "state": "asleep", "fit": "best", "wants": null}
+{"person": "player", "pose": "leaning on the wax worker's bench, both hands flat on the slab in it", "state": "standing", "fit": "near", "wants": "leaning"}
+{"person": "player", "pose": "lying down", "state": "lying", "fit": "best", "wants": null}
+{"person": "player", "pose": "lying down, left arm bound", "state": "bound_arm_lying", "fit": "best", "wants": null}
+{"person": "player", "pose": "lying down, left leg bound", "state": "bound_foot_lying", "fit": "best", "wants": null}
+{"person": "player", "pose": "lying down, with a blanket over them", "state": "asleep", "fit": "best", "wants": null}
+{"person": "player", "pose": "on their back", "state": "lying", "fit": "best", "wants": null}
+{"person": "player", "pose": "on your knees, both hands on a stone in the floor", "state": "crouching", "fit": "near", "wants": "kneeling"}
+{"person": "player", "pose": "sitting by the lamp", "state": "sitting", "fit": "best", "wants": null}
+{"person": "player", "pose": "sitting close in with the others", "state": "sitting", "fit": "best", "wants": null}
+{"person": "player", "pose": "sitting close in with the others under the blankets", "state": "blanket_sitting", "fit": "best", "wants": null}
+{"person": "player", "pose": "sitting on a pack, with a lit lamp", "state": "sitting_lamp", "fit": "best", "wants": null}
+{"person": "player", "pose": "sitting up by the small fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "player", "pose": "sitting, bent over a page, with a pile of clean paper on one side", "state": "sitting_paper", "fit": "best", "wants": null}
+{"person": "player", "pose": "standing", "state": "standing", "fit": "best", "wants": null}
+{"person": "player", "pose": "standing just inside it, with a lamp", "state": "standing_lamp", "fit": "best", "wants": null}
+{"person": "player", "pose": "standing next to Anne when there's a peg to look at", "state": "standing", "fit": "best", "wants": null}
+{"person": "player", "pose": "standing, back to a tree or a stake", "state": "standing", "fit": "best", "wants": null}
+{"person": "player", "pose": "the same", "state": "standing", "fit": "best", "wants": null}
+{"person": "player", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "player", "pose": "walking in front, with the lamp", "state": "lamp_walking", "fit": "best", "wants": null}
+{"person": "player", "pose": "walking with a pack on", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "player", "pose": "walking with the setters, hood up, a can in one hand", "state": "walking", "fit": "near", "wants": "walking_oilcan"}
+{"person": "player", "pose": "walking, with the lamp; hood down after the third mark", "state": "lamp_walking", "fit": "near", "wants": "hood_down"}
+{"person": "player", "pose": "with nothing in their hands", "state": "standing", "fit": "best", "wants": null}
+{"person": "player", "pose": "with the party", "state": "standing", "fit": "best", "wants": null}
+{"person": "player", "pose": "with the party, at the place the last scene left them", "state": "standing", "fit": "best", "wants": null}
+{"person": "player_older", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "player_older", "pose": "sitting down to do something that used to be done standing", "state": "sitting", "fit": "best", "wants": null}
+{"person": "player_older", "pose": "standing with one hand on the wall", "state": "standing", "fit": "best", "wants": null}
+{"person": "prudence", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "prudence", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "prudence", "pose": "asleep on the good side", "state": "asleep_side", "fit": "best", "wants": null}
+{"person": "prudence", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "prudence", "pose": "at the new cart's shafts", "state": "standing", "fit": "near", "wants": "pulling_cart"}
+{"person": "prudence", "pose": "awake, by a lamp", "state": "sitting", "fit": "best", "wants": null}
+{"person": "prudence", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "prudence", "pose": "lifting a wet page off the one under it", "state": "bending_paper", "fit": "best", "wants": null}
+{"person": "prudence", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "prudence", "pose": "propped up, with one arm tied across the chest", "state": "bound_arm_propped", "fit": "best", "wants": null}
+{"person": "prudence", "pose": "reading, with her finger under the line", "state": "standing_paper", "fit": "best", "wants": null}
+{"person": "prudence", "pose": "sitting on a pack, facing the city", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "prudence", "pose": "sitting up, with a blanket", "state": "propped", "fit": "best", "wants": null}
+{"person": "prudence", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "prudence", "pose": "sweeping nothing off it", "state": "bending_broom", "fit": "best", "wants": null}
+{"person": "prudence", "pose": "waiting for the player's word", "state": "standing", "fit": "best", "wants": null}
+{"person": "prudence", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "prudence", "pose": "with the party", "state": "standing", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "ralph", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "asleep under one blanket with their spade beside them", "state": "asleep", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "at the new cart's shafts", "state": "standing", "fit": "near", "wants": "pulling_cart"}
+{"person": "ralph", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "cutting a channel along the foot of the wall", "state": "bending", "fit": "near", "wants": "bending_pick"}
+{"person": "ralph", "pose": "feeling along the rock with one hand", "state": "standing", "fit": "near", "wants": "touching_wall"}
+{"person": "ralph", "pose": "knee deep, with a line of pegs behind him", "state": "standing", "fit": "near", "wants": "standing_in_water"}
+{"person": "ralph", "pose": "listening", "state": "standing", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "sitting, one forearm bound", "state": "bound_arm_sitting", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "standing with a covered light, facing the way it will come", "state": "standing_covered_lamp", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "standing with one hand on the gatepost", "state": "standing", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "standing, his hat in his hands", "state": "standing", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "working", "state": "bending", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "working with no lamp; on the first night, walking about", "state": "bending", "fit": "best", "wants": null}
+{"person": "ralph", "pose": "working without a light, one hand on the wall", "state": "bending", "fit": "best", "wants": null}
+{"person": "reginald", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "reginald", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "reginald", "pose": "waiting, with everything they own", "state": "standing", "fit": "near", "wants": "standing_bundle"}
+{"person": "reginald", "pose": "walking backwards", "state": "walking", "fit": "best", "wants": null}
+{"person": "richard", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "richard", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "richard", "pose": "asleep in the morning, then cutting poles", "state": "asleep", "fit": "best", "wants": null}
+{"person": "richard", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "richard", "pose": "asleep sitting up", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "richard", "pose": "asleep, a pace away from Thomasina", "state": "asleep", "fit": "best", "wants": null}
+{"person": "richard", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "richard", "pose": "at the new cart's shafts", "state": "standing", "fit": "near", "wants": "pulling_cart"}
+{"person": "richard", "pose": "awake, by a lamp", "state": "sitting", "fit": "best", "wants": null}
+{"person": "richard", "pose": "awake, leaning on a post", "state": "standing", "fit": "near", "wants": "leaning"}
+{"person": "richard", "pose": "bent over with a stone in both hands", "state": "bending_stone", "fit": "best", "wants": null}
+{"person": "richard", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "richard", "pose": "carrying stakes", "state": "standing_wood", "fit": "near", "wants": "standing_poles"}
+{"person": "richard", "pose": "crouching, one hand on the ground", "state": "crouching", "fit": "best", "wants": null}
+{"person": "richard", "pose": "cutting poles", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "richard", "pose": "digging, only his head and shoulders showing", "state": "bending_spade", "fit": "best", "wants": null}
+{"person": "richard", "pose": "driving stakes", "state": "bending_hammer", "fit": "best", "wants": null}
+{"person": "richard", "pose": "feeding the fire with one hand", "state": "standing_wood", "fit": "best", "wants": null}
+{"person": "richard", "pose": "handing down burned poles, or setting new ones", "state": "standing_wood", "fit": "near", "wants": "standing_poles"}
+{"person": "richard", "pose": "leaning on a frame to see if it moves", "state": "standing", "fit": "near", "wants": "leaning"}
+{"person": "richard", "pose": "listening to Ivo", "state": "standing", "fit": "best", "wants": null}
+{"person": "richard", "pose": "lying along it, asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "richard", "pose": "on his knees along a string, planting", "state": "crouching", "fit": "near", "wants": "kneeling"}
+{"person": "richard", "pose": "on one knee at the edge of it", "state": "crouching", "fit": "near", "wants": "kneeling"}
+{"person": "richard", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "richard", "pose": "one hand on the stakes", "state": "standing", "fit": "best", "wants": null}
+{"person": "richard", "pose": "one hand on the top of it", "state": "standing", "fit": "best", "wants": null}
+{"person": "richard", "pose": "pegging a frame together on the ground; leaning on one once stage:second_house>=1", "state": "bending_hammer", "fit": "best", "wants": null}
+{"person": "richard", "pose": "setting stones", "state": "bending_stone", "fit": "best", "wants": null}
+{"person": "richard", "pose": "shovelling in the afternoon, asleep before that", "state": "bending_spade", "fit": "best", "wants": null}
+{"person": "richard", "pose": "sitting", "state": "sitting", "fit": "best", "wants": null}
+{"person": "richard", "pose": "sitting against the outside of the wall", "state": "sitting", "fit": "best", "wants": null}
+{"person": "richard", "pose": "sitting on a box under the lamps", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "richard", "pose": "sitting on a box under the lamps; or asleep", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "richard", "pose": "sitting on a pack, facing the city", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "richard", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "richard", "pose": "stacking", "state": "bending_wood", "fit": "best", "wants": null}
+{"person": "richard", "pose": "stacking props", "state": "bending_wood", "fit": "near", "wants": "bending_poles"}
+{"person": "richard", "pose": "stacking props, after sleeping through the morning", "state": "bending_wood", "fit": "near", "wants": "bending_poles"}
+{"person": "richard", "pose": "standing", "state": "standing", "fit": "best", "wants": null}
+{"person": "richard", "pose": "standing outside the gate", "state": "standing", "fit": "best", "wants": null}
+{"person": "richard", "pose": "standing with Davy's spear, facing out", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "richard", "pose": "standing with his back to the post", "state": "standing", "fit": "best", "wants": null}
+{"person": "richard", "pose": "standing with the spear, facing out", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "richard", "pose": "standing, with the spear", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "richard", "pose": "stopping whoever comes in from the road", "state": "standing", "fit": "best", "wants": null}
+{"person": "richard", "pose": "turning a stone over", "state": "bending_stone", "fit": "best", "wants": null}
+{"person": "richard", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "richard", "pose": "weaving hazel", "state": "sitting", "fit": "near", "wants": "sitting_weaving"}
+{"person": "richard", "pose": "with a hand on the stones", "state": "standing", "fit": "best", "wants": null}
+{"person": "richard", "pose": "with a shovel over his shoulder and nothing on it", "state": "standing_spade", "fit": "near", "wants": "spade_over_shoulder"}
+{"person": "richard", "pose": "working", "state": "bending", "fit": "best", "wants": null}
+{"person": "robert", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "robert", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "robert", "pose": "asleep on his back, the axe under his hand", "state": "asleep", "fit": "best", "wants": null}
+{"person": "robert", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "robert", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "robert", "pose": "not seen from the camp", "state": null, "fit": "unseen", "wants": null}
+{"person": "robert", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "robert", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "robert", "pose": "swinging an axe at a stump", "state": "standing_axe", "fit": "near", "wants": "bending_axe"}
+{"person": "robert", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "sorrel", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "asleep against it", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "asleep under a town blanket", "state": "asleep", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "asleep under a town blanket, one hand on the book", "state": "asleep", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "asleep under a town blanket, sleeves over the hands", "state": "asleep", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "asleep with a hand out", "state": "asleep", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "carrying a pale stone in both hands", "state": "standing_stone", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "carrying dry wood, a bark book tied to the belt with cord", "state": "standing_wood", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "carrying dry wood, sleeves over the hands", "state": "standing_wood", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "holding their hands out to the fire", "state": "standing", "fit": "near", "wants": "warming_hands"}
+{"person": "sorrel", "pose": "looking at the first page of their book", "state": "standing_book", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "looking up", "state": "standing", "fit": "near", "wants": "looking_up"}
+{"person": "sorrel", "pose": "one hand on the stone", "state": "standing", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "sitting up straight, awake", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "sorrel", "pose": "sitting with their back to the door", "state": "sitting", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "sitting, and later asleep there", "state": "sitting", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "stacking dry wood", "state": "bending_wood", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "standing on the bare ground", "state": "standing", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "with a blanket round them; afterwards as before", "state": "blanket_sitting", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "with one hand near the stone", "state": "standing", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "with one hand on the stone", "state": "standing", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "writing a row of letters", "state": "sitting_paper", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "writing a row of letters; from the stream on, carrying a pale stone in both hands", "state": "sitting_paper", "fit": "best", "wants": null}
+{"person": "sorrel", "pose": "writing in the book on their knees", "state": "crouching_book", "fit": "near", "wants": "sitting_book"}
+{"person": "sorrel_five_colours", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "sorrel_five_colours", "pose": "sitting in the new coat", "state": "sitting", "fit": "near", "wants": "sitting_new_coat"}
+{"person": "sorrel_five_colours", "pose": "with one hand inside their coat, on the left", "state": "standing", "fit": "near", "wants": "hand_in_coat"}
+{"person": "stranger", "pose": "sitting with a full bowl, facing the player", "state": "sitting_bowl", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "asleep in the ring of setters", "state": "asleep", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "asleep under one blanket with their spade beside them", "state": "asleep", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "asleep, with the bandaged foot outside the blanket", "state": "bound_foot_asleep", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "awake, by a lamp", "state": "sitting", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "bent over with a stone in both hands", "state": "bending_stone", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "cutting peat; turning the stacks behind the wood store once done:peat_cut", "state": "bending_spade", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "digging", "state": "bending_spade", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "looking at the ground on the dark side of the lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "lying down", "state": "lying", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "lying down, with a blanket", "state": "asleep", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "one palm flat on the rock; digging until done:cold_store", "state": "standing", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "peeling turnips into a bucket", "state": "sitting", "fit": "near", "wants": "sitting_knife"}
+{"person": "sybil", "pose": "propped up, with one foot bandaged", "state": "bound_foot_propped", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "reading the roads", "state": "standing", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "scraping at the ash with her heel", "state": "standing", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "sitting close in with the others", "state": "sitting", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "sitting close in with the others under the blankets", "state": "blanket_sitting", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "sitting on a log, looking at the ground", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "sybil", "pose": "sitting on a pack, facing the city", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "sybil", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "sitting with both feet up and wrapped", "state": "bound_feet_sitting", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "sitting with one hand wrapped up to the wrist", "state": "bound_hand_sitting", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "splitting wood", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "standing by two sacks", "state": "standing", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "standing by two sacks on the ground", "state": "standing", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "standing with a covered light, facing the way it will come", "state": "standing_covered_lamp", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "trying the ground with a foot", "state": "standing", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "walking it, one foot on each side of a join", "state": "walking", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "walking with a pack on", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "walking with a pack on, feet flat", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "walking with a pack on; hood down after the third mark", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "working", "state": "bending", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "asleep behind the blanket, with Grace", "state": "asleep", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "asleep in her road coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "asleep in her road coat, Ivo beside her", "state": "asleep", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "asleep on her left side", "state": "asleep_side", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "asleep on her side", "state": "asleep_side", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "asleep, with Grace beside her", "state": "asleep", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "asleep, with one hand on the blanket next to her", "state": "asleep", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "asleep, with one hand out to the cradle", "state": "asleep", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "behind a hung blanket, with Grace", "state": "sitting_baby", "fit": "near", "wants": "behind_blanket"}
+{"person": "thomasina", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "carrying water", "state": "standing_pail", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "digging, road coat on", "state": "bending_spade", "fit": "near", "wants": "road_coat"}
+{"person": "thomasina", "pose": "holding a bowl", "state": "standing_bowl", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "propped up, with the baby against her", "state": "propped", "fit": "near", "wants": "propped_baby"}
+{"person": "thomasina", "pose": "propped up, with the baby or the cradle in reach", "state": "propped", "fit": "near", "wants": "propped_baby"}
+{"person": "thomasina", "pose": "sewing, or shelling something into a bowl", "state": "sitting_needle", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "sitting", "state": "sitting", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "sitting against the outside of the wall", "state": "sitting", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "sitting up with her sewing", "state": "propped", "fit": "near", "wants": "propped_sewing"}
+{"person": "thomasina", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "sitting with Grace on her lap", "state": "sitting_baby", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "sitting, one hand on the cat", "state": "sitting", "fit": "near", "wants": "sitting_cat"}
+{"person": "thomasina", "pose": "standing outside the gate", "state": "standing", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "with a hand on his shoulder; afterwards as before", "state": "standing", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "with one eye on Grace", "state": "standing", "fit": "best", "wants": null}
+{"person": "thomasina", "pose": "wringing out a cloth", "state": "sitting", "fit": "near", "wants": "sitting_cloth"}
+{"person": "thompson", "pose": "a step back from the stone", "state": "standing", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "as before, with the daybook shut on his knee", "state": "sitting_book", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "asleep, with his coat on", "state": "asleep", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "looking at the wall and not at anybody", "state": "standing", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "lying awake until late", "state": "lying", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "reading the daybook under a lamp", "state": "sitting_book", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "sitting beside the stone with his hands in his lap", "state": "sitting", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "sitting on an upturned bucket with a blanket over his knees", "state": "blanket_sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "thompson", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "sitting with a shut book on his knee", "state": "sitting_book", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "sitting, with a cut-down hoe handle beside him and his hands in his lap", "state": "sitting_rake", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "sitting, with his coat buttoned up", "state": "sitting", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "standing", "state": "standing", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "standing next to it, with the lid on", "state": "standing", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "standing, looking at it", "state": "standing", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "standing, with a bundle of pegs under his arm", "state": "standing", "fit": "near", "wants": "standing_pegs"}
+{"person": "thompson", "pose": "standing, with a lamp", "state": "standing_lamp", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "tapping along the new stones with a spoon handle", "state": "standing", "fit": "near", "wants": "standing_spoon"}
+{"person": "thompson", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "with his hands in his pockets", "state": "standing", "fit": "best", "wants": null}
+{"person": "thompson", "pose": "with his list book in his hand", "state": "standing_book", "fit": "best", "wants": null}
+{"person": "thompson_old", "pose": "asleep, with the stick where he can reach it", "state": "asleep", "fit": "best", "wants": null}
+{"person": "thompson_old", "pose": "sitting bent over his list book, the cut-down hoe handle against his knee", "state": "sitting_paper", "fit": "best", "wants": null}
+{"person": "toby", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "toby", "pose": "holding a pail under the bank", "state": "standing_pail", "fit": "best", "wants": null}
+{"person": "toby", "pose": "holding one end of the string", "state": "standing", "fit": "best", "wants": null}
+{"person": "toby", "pose": "holding the door open by a hand's width", "state": "standing", "fit": "best", "wants": null}
+{"person": "toby", "pose": "keeping people's feet away from one corner", "state": "standing", "fit": "best", "wants": null}
+{"person": "toby", "pose": "sitting on a barrel, with his feet not reaching", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "toby", "pose": "sitting up on the side of it", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "toby", "pose": "standing in front of whoever's setting out", "state": "standing", "fit": "best", "wants": null}
+{"person": "toby", "pose": "standing on a stool, stirring with both hands", "state": "standing", "fit": "near", "wants": "standing_spoon"}
+{"person": "toby", "pose": "telling Maud how to do it", "state": "standing", "fit": "best", "wants": null}
+{"person": "toby", "pose": "telling a cockerel what's allowed", "state": "standing", "fit": "best", "wants": null}
+{"person": "toby", "pose": "walking round it with his hands behind him", "state": "walking", "fit": "near", "wants": "hands_behind"}
+{"person": "toby", "pose": "watching where the stone crew put their feet", "state": "standing", "fit": "best", "wants": null}
+{"person": "town_guard", "pose": "standing with a spear", "state": "standing_spear", "fit": "best", "wants": null}
+{"person": "town_guard", "pose": "the same, with a blanket on", "state": "blanket_standing", "fit": "near", "wants": "blanket_spear"}
+{"person": "ulric", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "ulric", "pose": "as before; at supper, eating with their back to the rest", "state": "sitting_bowl", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "as before; at supper, on the bench beside Constance", "state": "sitting_bowl", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "asleep in his coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "asleep in it, with the door shut", "state": "asleep", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "asleep sitting up", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "awake, next to the stack", "state": "sitting", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "knocking a stake in", "state": "standing_hammer", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "pointing stakes, his right foot out in front of him", "state": "bound_foot_sitting", "fit": "near", "wants": "sitting_knife"}
+{"person": "ulric", "pose": "putting a stake straight", "state": "bending", "fit": "near", "wants": "bending_stake"}
+{"person": "ulric", "pose": "sitting up with a blanket round them", "state": "propped", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "sitting up, his arms folded", "state": "sitting", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "sitting up, his foot in a blanket", "state": "bound_foot_propped", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "sitting with his bowl, with his back to the town", "state": "sitting_bowl", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "sitting with one hand on the gatepost", "state": "sitting", "fit": "near", "wants": "sitting_on_seat"}
+{"person": "ulric", "pose": "stacking wood", "state": "bending_wood", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "standing with his arms folded", "state": "standing", "fit": "near", "wants": "arms_folded"}
+{"person": "ulric", "pose": "standing, and then asleep", "state": "standing", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "walking beside it", "state": "walking", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "walking, with one hand along the stakes", "state": "walking", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "with his adze", "state": "standing_axe", "fit": "best", "wants": null}
+{"person": "ulric", "pose": "working at a stave, with an adze in his left hand", "state": "standing_axe", "fit": "near", "wants": "bending_axe"}
+{"person": "ursula", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "ursula", "pose": "hauling on a wet rope", "state": "standing", "fit": "near", "wants": "pulling_rope"}
+{"person": "ursula", "pose": "mending", "state": "sitting_net", "fit": "best", "wants": null}
+{"person": "ursula", "pose": "mending a net across her knees", "state": "sitting_net", "fit": "best", "wants": null}
+{"person": "ursula", "pose": "mending a net hung on the rail", "state": "standing_net", "fit": "best", "wants": null}
+{"person": "ursula", "pose": "mending one", "state": "sitting_net", "fit": "best", "wants": null}
+{"person": "ursula", "pose": "sitting down, mending a net", "state": "sitting_net", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "as before", "state": "standing", "fit": "near", "wants": "as_before"}
+{"person": "vincent", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "asleep in a chair", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "asleep on his arms among the finished lenses", "state": "sitting", "fit": "near", "wants": "asleep_at_table"}
+{"person": "vincent", "pose": "asleep on the good side", "state": "asleep_side", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "asleep on the warm side, and the bedesman sitting up with his back to him", "state": "asleep", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "asleep, his coat folded under his head", "state": "asleep", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "asleep, with somebody awake near him", "state": "asleep", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "asleep, with the bandaged foot outside the blanket", "state": "bound_foot_asleep", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "bent over glass", "state": "bending", "fit": "near", "wants": "bending_lens"}
+{"person": "vincent", "pose": "bent over something under a cloth; afterwards asleep", "state": "bending", "fit": "near", "wants": "bending_cloth"}
+{"person": "vincent", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "grinding a lens", "state": "sitting", "fit": "near", "wants": "sitting_lens"}
+{"person": "vincent", "pose": "grinding a lens, light to dark, with his hands shaking where anybody can see", "state": "sitting", "fit": "near", "wants": "sitting_lens"}
+{"person": "vincent", "pose": "looking at the glass, and then at whoever is standing in the light of it", "state": "standing", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "lying down", "state": "lying", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "lying down, with a blanket", "state": "asleep", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "one hand flat on the glass", "state": "standing", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "packing a can and a cloth", "state": "bending", "fit": "near", "wants": "bending_pack"}
+{"person": "vincent", "pose": "propped up, with one arm tied across the chest", "state": "bound_arm_propped", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "propped up, with one foot bandaged", "state": "bound_foot_propped", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "sitting close in with the others", "state": "sitting", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "sitting close in with the others under the blankets", "state": "blanket_sitting", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "sitting up, with a blanket", "state": "propped", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "sorting broken glass into two heaps", "state": "bending", "fit": "near", "wants": "bending_sorting"}
+{"person": "vincent", "pose": "splitting wood", "state": "bending_axe", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "standing by a lamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "standing with a covered light, facing the way it will come", "state": "standing_covered_lamp", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "standing, his gloves in one hand", "state": "standing", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "walking with a pack on", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "walking with a pack on, feet flat", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "walking with a pack on; hood down after the third mark", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "walking, with a lit hand lamp", "state": "lamp_walking", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "wiping a pane with his sleeve", "state": "standing", "fit": "near", "wants": "standing_cloth"}
+{"person": "vincent", "pose": "with the party", "state": "standing", "fit": "best", "wants": null}
+{"person": "vincent", "pose": "working", "state": "bending", "fit": "best", "wants": null}
+{"person": "walter", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "walter", "pose": "asleep on his side", "state": "asleep_side", "fit": "best", "wants": null}
+{"person": "walter", "pose": "asleep with one arm over the bundle", "state": "asleep", "fit": "best", "wants": null}
+{"person": "walter", "pose": "asleep, the bundle beside him", "state": "asleep", "fit": "best", "wants": null}
+{"person": "walter", "pose": "mending bags", "state": "standing_sack", "fit": "best", "wants": null}
+{"person": "walter", "pose": "mixing mortar", "state": "bending", "fit": "near", "wants": "bending_trough"}
+{"person": "walter", "pose": "passing strips", "state": "standing", "fit": "near", "wants": "standing_meat"}
+{"person": "walter", "pose": "sitting with the fiddle case shut on his knees", "state": "sitting_fiddle", "fit": "best", "wants": null}
+{"person": "walter", "pose": "sitting, a long cloth bundle across his knees", "state": "sitting", "fit": "near", "wants": "sitting_bundle"}
+{"person": "walter", "pose": "with the fiddle case across his knees", "state": "sitting_fiddle", "fit": "best", "wants": null}
+{"person": "watson", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "watson", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "watson", "pose": "asleep on his back, his boots side by side", "state": "asleep", "fit": "best", "wants": null}
+{"person": "watson", "pose": "asleep with his register under his head", "state": "asleep", "fit": "best", "wants": null}
+{"person": "watson", "pose": "carrying a pail, with his register under the other arm", "state": "standing_pail", "fit": "best", "wants": null}
+{"person": "watson", "pose": "looking from the staff rolls to his register and back", "state": "sitting_book", "fit": "best", "wants": null}
+{"person": "watson", "pose": "on the step, a book under his arm", "state": "sitting_book", "fit": "best", "wants": null}
+{"person": "watson", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "watson", "pose": "reading down a list with a ruler", "state": "standing_paper", "fit": "best", "wants": null}
+{"person": "watson", "pose": "ruling columns", "state": "sitting_paper", "fit": "best", "wants": null}
+{"person": "watson", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "watson", "pose": "the same", "state": "sitting_book", "fit": "best", "wants": null}
+{"person": "watson", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "watson", "pose": "with two pails", "state": "standing_pail", "fit": "near", "wants": "standing_two_pails"}
+{"person": "watson", "pose": "writing by one lamp", "state": "sitting_book", "fit": "best", "wants": null}
+{"person": "watson", "pose": "writing in the register", "state": "sitting_book", "fit": "best", "wants": null}
+{"person": "william", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "william", "pose": "asleep in his coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "william", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "william", "pose": "asleep, his pack for a pillow", "state": "asleep", "fit": "best", "wants": null}
+{"person": "william", "pose": "asleep, with his hat on his chest", "state": "asleep", "fit": "best", "wants": null}
+{"person": "william", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
+{"person": "william", "pose": "by the fire", "state": "sitting", "fit": "best", "wants": null}
+{"person": "william", "pose": "on their back, with their boots off", "state": "lying", "fit": "best", "wants": null}
+{"person": "william", "pose": "seeing to a mule's feet", "state": "bending", "fit": "best", "wants": null}
+{"person": "william", "pose": "sitting where they were put", "state": "sitting", "fit": "best", "wants": null}
+{"person": "william", "pose": "sitting, the iron pot between his feet", "state": "sitting", "fit": "near", "wants": "sitting_pot"}
+{"person": "william", "pose": "talking, with his hands round a bowl", "state": "sitting", "fit": "near", "wants": "sitting_bowl"}
+{"person": "william", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
+{"person": "william", "pose": "walking, with the iron pot knocking on his pack", "state": "pack_walking", "fit": "best", "wants": null}
+{"person": "winifred", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
+{"person": "winifred", "pose": "asleep, sitting half up", "state": "asleep_sitting", "fit": "best", "wants": null}
+{"person": "winifred", "pose": "folding something of Kate's", "state": "sitting", "fit": "near", "wants": "sitting_cloth"}
+{"person": "winifred", "pose": "knitting in a chair", "state": "sitting", "fit": "near", "wants": "sitting_needle"}
+{"person": "winifred", "pose": "looking to see who hasn't eaten", "state": "standing", "fit": "best", "wants": null}
+{"person": "winifred", "pose": "lying down, propped up", "state": "propped", "fit": "best", "wants": null}
+{"person": "winifred", "pose": "sitting with nothing in her hands", "state": "sitting", "fit": "best", "wants": null}

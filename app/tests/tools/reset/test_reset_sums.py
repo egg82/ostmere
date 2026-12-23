@@ -8,8 +8,8 @@ import pytest
 import sheet_check as check
 from sheet_model import FILES, Record, Sheet
 
-from sums.index import Bad, Index
-from sums.language import parse
+from ashfall_app.design.sum_index import Bad, Index
+from ashfall_app.design.sum_language import parse
 from sums.values import value
 
 WORDS = [{"id": "nails", "kind": "item"}]

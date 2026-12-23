@@ -6,8 +6,8 @@ from typing import Any
 import sheet_conditions as conditions
 from sheet_model import Record
 
-from sums.index import Index, answers, item_key, per_hour, split_at
-from sums.language import FUNCS, Node
+from ashfall_app.design.sum_index import Index, answers, item_key, per_hour, split_at
+from ashfall_app.design.sum_language import FUNCS, Call, Count, Minus, Node, Num, Ref, Say
 
 
 def _tri(node: conditions.Node, card: str, assumed: list[str]) -> bool | None:
@@ -125,20 +125,19 @@ def _fixed(ref: str, index: Index) -> float | None:
 
 def value(node: Node, index: Index) -> float | None:
     """A parsed sum's number, or None where the run decides."""
-    tag = node[0]
-    if tag == "num":
-        return node[1]
-    if tag == "ref":
-        return _fixed(node[1], index)
-    if tag in ("state", "say"):
+    if isinstance(node, Num):
+        return float(node.text)
+    if isinstance(node, Ref):
+        return _fixed(node.text, index)
+    if isinstance(node, Count | Say):
         return None
-    if tag == "neg":
-        v = value(node[1], index)
+    if isinstance(node, Minus):
+        v = value(node.part, index)
         return None if v is None else -v
-    if tag == "call":
-        args = [value(a, index) for a in node[2]]
-        return None if None in args else FUNCS[node[1]](*args)
-    a, b = value(node[2], index), value(node[3], index)
-    if a is None or b is None or (node[1] == "/" and b == 0):
+    if isinstance(node, Call):
+        args = [value(a, index) for a in node.args]
+        return None if None in args else FUNCS[node.name](*args)
+    a, b = value(node.left, index), value(node.right, index)
+    if a is None or b is None or (node.op == "/" and b == 0):
         return None
-    return {"+": lambda: a + b, "-": lambda: a - b, "*": lambda: a * b, "/": lambda: a / b}[node[1]]()
+    return {"+": lambda: a + b, "-": lambda: a - b, "*": lambda: a * b, "/": lambda: a / b}[node.op]()
