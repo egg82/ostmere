@@ -80,7 +80,8 @@ def test_the_check_sees_a_loose_field():
 
 
 def test_lines_scenes_and_waits_are_only_where_they_are_safe(schemas: dict[str, dict[str, Any]]):
-    assert holders(schemas, "Line") == set(LINES)
+    assert holders(schemas, "Line") | holders(schemas, "HomeLine") == set(LINES)
+    assert holders(schemas, "HomeLine") == {"View.home"}
     assert holders(schemas, "SceneId") == {"Scene.scene_id"}
     assert holders(schemas, "Scene") == {"View.scene"}
     assert schemas["View"]["properties"]["scene"]["anyOf"][0] == {"$ref": "#/components/schemas/Scene"}, "one scene, not a list"

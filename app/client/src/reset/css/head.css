@@ -40,7 +40,7 @@ button.goal-line, .goal-way, .head-tile, .store-rate { cursor: pointer; }
 .stores-panel { container-type: inline-size; }
 .store-list, .rate-list { list-style: none; margin: 0; padding: 0; }
 .store-group > .group-title { padding-top: .9rem; }
-.store-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". . rate" "name name rate" "have how rate" ". . rate" "why why why"; align-items: baseline; column-gap: .6rem; padding-left: 1rem; border-top: 1px solid var(--rule); font-size: var(--t-meta); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.store-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". . rate" "name name rate" "have how rate" ". . rate" "why why why" "note note note"; align-items: baseline; column-gap: .6rem; padding-left: 1rem; border-top: 1px solid var(--rule); font-size: var(--t-meta); line-height: 1.3; font-variant-numeric: tabular-nums; }
 .store-name { grid-area: name; font-size: var(--t-body); font-weight: 500; color: var(--ink-hi); }
 .store-have { grid-area: have; color: var(--ink); }
 .store-lasts { grid-area: how; color: var(--ink-dim); }
@@ -64,7 +64,7 @@ button.goal-line, .goal-way, .head-tile, .store-rate { cursor: pointer; }
 
 /* twice the text on a phone: the rate goes under what it is the rate of */
 @container (max-width: 17rem) {
-  .store-row { grid-template-rows: auto; grid-template-areas: "name name name" "have have have" "how how how" "rate rate rate" "why why why"; padding-top: .5rem; }
+  .store-row { grid-template-rows: auto; grid-template-areas: "name name name" "have have have" "how how how" "rate rate rate" "why why why" "note note note"; padding-top: .5rem; }
   .store-rate { justify-content: flex-start; padding-left: 0; }
   .rate-source { flex-wrap: wrap; justify-content: flex-start; column-gap: .6rem; }
 }

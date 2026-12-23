@@ -17,6 +17,10 @@ def line(s: told.Spoken) -> words.Line:
     )
 
 
+def home_line(s: told.HomeSpoken) -> words.HomeLine:
+    return words.HomeLine(**dict(line(s)), home_part=s.home_part)
+
+
 def scene(n: Names, s: told.SceneView) -> words.Scene:
     return words.Scene(scene_id=s.beat, lines=[line(x) for x in s.lines], picture=picture(n, s.picture), moved=n.amounts(s.moved))
 

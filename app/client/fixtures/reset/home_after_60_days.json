@@ -33,7 +33,8 @@
     "face": null,
     "struck": false,
     "tap": null,
-    "links": []
+    "links": [],
+    "home_part": "opener"
    },
    {
     "line": "x2",
@@ -44,7 +45,8 @@
     "face": null,
     "struck": false,
     "tap": null,
-    "links": []
+    "links": [],
+    "home_part": "finished"
    },
    {
     "line": "x3",
@@ -61,7 +63,8 @@
       "id": "q3",
       "words": "something to ask you"
      }
-    ]
+    ],
+    "home_part": "waiting"
    },
    {
     "line": "x4",
@@ -72,7 +75,8 @@
     "face": null,
     "struck": false,
     "tap": null,
-    "links": []
+    "links": [],
+    "home_part": "lost"
    }
   ],
   "scene": {
@@ -1530,6 +1534,18 @@
     "text": "Keep it"
    },
    {
+    "word": "heading/finished",
+    "text": "Finished while you were away"
+   },
+   {
+    "word": "heading/still_waiting",
+    "text": "Waiting for you"
+   },
+   {
+    "word": "heading/lost",
+    "text": "Lost while you were away"
+   },
+   {
     "word": "heading/goal",
     "text": "Goal"
    },
@@ -1560,6 +1576,10 @@
    {
     "word": "not_counted",
     "text": "Not counted yet"
+   },
+   {
+    "word": "catching_up",
+    "text": "Catching up on the time away… {percent}%"
    },
    {
     "word": "sound_on",

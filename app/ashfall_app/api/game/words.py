@@ -1,5 +1,5 @@
 """Scenes, talk, notes, results and the Book: words that have been said or are being said."""
-from ...game.told import BookPart, LinkTo, Voice
+from ...game.told import BookPart, HomePart, LinkTo, Voice
 from .base import Amount, At, Id, SceneId, Thing, Wire, Words
 from .picture import Picture
 
@@ -37,6 +37,13 @@ class Line(Wire):
     tap: TapOn | None
     """Null: any tap goes on. "Show the rest" stops here otherwise."""
     links: list[Link]
+
+
+class HomeLine(Line):
+    """A line of the coming-home scene."""
+
+    home_part: HomePart
+    """Which part of it the line is, for the heading over the part."""
 
 
 class Scene(Wire):
