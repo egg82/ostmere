@@ -1,0 +1,7 @@
+{"id": "queue_plan", "kind": "button", "text": "Plan", "where": "work page, the plan that adds a mix to the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.queue.plan"}
+{"id": "stint_run", "kind": "state", "text": "Run until…", "where": "work page, the plan that adds a mix to the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.stint.run"}
+{"id": "stint_which", "kind": "state", "text": "{mix} until…", "where": "work page, the plan that adds a mix to the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.stint.which"}
+{"id": "stint_or_until", "kind": "state", "text": "or until", "where": "work page, the plan that adds a mix to the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.stint.or_until"}
+{"id": "mark_quarter", "kind": "button", "text": "¼", "where": "work page, the plan that adds a mix to the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.level.mark_quarter"}
+{"id": "mark_half", "kind": "button", "text": "½", "where": "work page, the plan that adds a mix to the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.level.mark_half"}
+{"id": "mark_three_quarters", "kind": "button", "text": "¾", "where": "work page, the plan that adds a mix to the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.level.mark_three_quarters"}

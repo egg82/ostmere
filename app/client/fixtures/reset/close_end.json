@@ -1721,6 +1721,38 @@
    {
     "word": "queued",
     "text": "in Next"
+   },
+   {
+    "word": "queue_plan",
+    "text": "Plan"
+   },
+   {
+    "word": "stint_run",
+    "text": "Run until…"
+   },
+   {
+    "word": "stint_which",
+    "text": "{mix} until…"
+   },
+   {
+    "word": "stint_or_until",
+    "text": "or until"
+   },
+   {
+    "word": "mark_quarter",
+    "text": "¼"
+   },
+   {
+    "word": "mark_half",
+    "text": "½"
+   },
+   {
+    "word": "mark_three_quarters",
+    "text": "¾"
+   },
+   {
+    "word": "close",
+    "text": "Close"
    }
   ]
  }

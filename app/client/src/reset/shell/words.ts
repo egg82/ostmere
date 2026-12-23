@@ -27,6 +27,7 @@ export const WORDS = [
   "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
   "rules", "rule_under", "rule_over", "rule_season", "rule_else", "rule_passed", "delete_rule", "heading/rule_when", "heading/rule_until",
   "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "queue_remove", "rule_up", "rule_down", "when_ready", "queued",
+  "queue_plan", "stint_run", "stint_which", "stint_or_until", "mark_quarter", "mark_half", "mark_three_quarters", "close",
 ] as const;
 export type WordId = (typeof WORDS)[number];
 

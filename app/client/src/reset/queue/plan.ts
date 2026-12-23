@@ -1,0 +1,119 @@
+// "+ Plan" under "Next": a mix picked, then what it could be ended by and when each lands, as the server foretells it run
+// from now; the goal picked puts it at the queue's end. It is there in the opening only, and needs no queue to be up.
+import type { Wire } from "../../api/reset";
+import { el, tapFeedback } from "../../ui/dom";
+import { span } from "../shell/clock";
+import { whyNot } from "../shell/refusal";
+import type { ScreenContext, View } from "../shell/screen";
+import { Forecast } from "../mixes/forecast";
+import { Doing } from "../work/doing";
+import { entryOf, goalWords, setQueue, untilOf } from "./entries";
+
+type Landing = Wire["Preview"]["goals"][number];
+const MARKS = { 2500: "mark_quarter", 5000: "mark_half", 7500: "mark_three_quarters", 10000: "full" } as const;
+
+export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: View): void } {
+  const node = el("section", "plan");
+  const body = el("div", "plan-body");
+  let view: View | null = null;
+  /** Null: the button is up. An empty mix: the mixes are. */
+  let step: { mix: string } | null = null;
+  let drawn = "";
+  const doing = new Doing(ctx, () => { body.setAttribute("aria-busy", String(doing.busy)); });
+  const forecast: Forecast = new Forecast(ctx.actions, () => { redraw(); });
+  node.append(body, doing.said);
+
+  const go = (to: typeof step): void => {
+    tapFeedback();
+    step = to;
+    forecast.try(to && to.mix ? [{ kind: "run_mix", owner: "player", mix: to.mix }] : []);
+    redraw();
+    body.querySelector<HTMLElement>(to ? ".plan-mix, .plan-close" : ".plan-open")?.focus();
+  };
+
+  const pick = (mix: string, goal: Landing): void => {
+    if (!view || doing.busy) return;
+    const action = setQueue([...view.queued.map(entryOf), { kind: "mix", mix, until: untilOf(goal.until) }]);
+    go(null);
+    void doing.ask(action);
+  };
+
+  function redraw(): void {
+    if (!view) return;
+    const mixes = view.mixes.filter((m) => m.retired === null);
+    node.hidden = view.opened === null || mixes.length === 0;
+    if (node.hidden) {
+      step = null;
+      drawn = "";
+      return;
+    }
+    const mix = mixes.find((m) => m.mix === step?.mix);
+    if (step?.mix && !mix) step = null;
+    const goals = mix ? forecast.after?.goals ?? [] : [];
+    const times = goals.map((g) => span(g.lands_at - ctx.now()));
+    const refused = mix && forecast.refused ? whyNot(ctx, forecast.refused) : "";
+    const what = JSON.stringify([step, mixes.map((m) => [m.mix, m.name]), goals.map((g) => g.until), times, refused]);
+    if (what === drawn) return;
+    drawn = what;
+    if (step === null) {
+      body.replaceChildren(button("quiet-button plan-open", `+ ${ctx.word("queue_plan")}`, () => { go({ mix: "" }); }));
+      return;
+    }
+    const head = el("div", "plan-head");
+    const close = button("quiet-button plan-close", "✕", () => { go(null); });
+    close.setAttribute("aria-label", ctx.word("close"));
+    head.append(el("h3", "plan-title", mix ? ctx.word("stint_which", { mix: mix.name }) : ctx.word("queue_plan")), close);
+    const rows = mix
+      ? [...goalRows(ctx, goals, times, (g) => { pick(mix.mix, g); }), ...(refused ? [el("p", "refused", refused)] : [])]
+      : [el("p", "plan-sub", ctx.word("stint_run")), ...mixes.map((m) => button("quiet-button plan-mix", m.name, () => { go({ mix: m.mix }); }))];
+    const held = body.contains(document.activeElement);
+    body.replaceChildren(head, ...rows);
+    if (held) body.querySelector<HTMLElement>(mix ? ".plan-goal, .plan-close" : ".plan-mix")?.focus({ preventScroll: true });
+  }
+
+  return {
+    node,
+    draw: (next) => {
+      view = next;
+      doing.draw(next);
+      redraw();
+    },
+  };
+}
+
+function button(className: string, text: string, press: () => void): HTMLButtonElement {
+  const b = el("button", className, text);
+  b.type = "button";
+  b.addEventListener("click", press);
+  return b;
+}
+
+/** The goals in the wire's order: a store's shares make one row of marks under its level, which names the store; a store
+ * with shares alone is named in the row. */
+function goalRows(ctx: ScreenContext, goals: readonly Landing[], times: readonly string[], pick: (goal: Landing) => void): HTMLElement[] {
+  const rows: HTMLElement[] = [];
+  const shares = new Map<string, HTMLElement>();
+  const levelled = new Set<string>();
+  goals.forEach((goal, at) => {
+    const { until } = goal;
+    if (until.kind !== "share") {
+      if (until.kind === "store") levelled.add(until.store);
+      const b = button("quiet-button plan-goal", "", () => { pick(goal); });
+      b.append(el("span", "plan-goal-name", goalWords(ctx, until)), " ", el("span", "plan-time", times[at]!));
+      rows.push(b);
+      return;
+    }
+    let row = shares.get(until.store);
+    if (!row) {
+      row = el("div", "plan-shares");
+      const or = ctx.word("stint_or_until");
+      row.append(el("span", "plan-or", levelled.has(until.store) ? or : `${until.name} ${or}`));
+      shares.set(until.store, row);
+      rows.push(row);
+    }
+    const mark = button("quiet-button plan-share", ctx.word(MARKS[until.share as keyof typeof MARKS]), () => { pick(goal); });
+    mark.setAttribute("aria-label", goalWords(ctx, until));
+    row.append(mark);
+  });
+  return rows;
+}
