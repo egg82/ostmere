@@ -51,6 +51,9 @@ low_3 = ["wall_3 | at 0 6", "rect 1 1 ink | fade 0.004 | each 0,0 43,22"]
 
 [warm_stones]
 warm = "1 | ramp brownstone | mul 1.12 1.0 0.9"
+_flat = "cut_stones.one | size 14 8"
+bed_stones_sacked = ["_flat | each 0,8 16,8 32,8 48,8", "shape_under_sacking.shape | size 50 14 | at 6 0"]
+bed_stones_apart = "_flat | each 0,8 28,8 56,8 84,8"
 
 [ashed_stone]
 stone = "1 | dust ash 3 | speck ash 0.12"
@@ -222,6 +225,10 @@ _post = "1 | sub 24 0 7 16 | trim"
 _worn = ["_post | size 5 18", "rect 1 14 greywood3 | at 0 2", "rect 1 12 greywood2 | at 1 3"]
 _mud = ["oval 11 5 mud0", "oval 9 3 mud2 | at 1 1"]
 posts = ["_mud | each 0,14 15,11 31,15 45,12", "_worn | each 3,-1 18,-4 34,0 48,-3", "rect 7 1 mud2 | each 2,17 17,14 33,18 47,15"]
+_board = ["rect 20 11 wooddark", "rect 18 9 wood | at 1 1", "rect 18 1 woodlight | at 1 1", "rect 2 2 ink | each 9,4"]
+_stem = "_post | size 6 40"
+two_boards = ["_stem | at 13 0", "_board | at 6 2", "_board | at 6 15"]
+two_boards_lamp = ["oval 40 36 glow | fade 0.3 | at -4 -4", "two_boards"]
 
 [salt_pan]
 _ring = "1 | drop green+yellow"

@@ -15,6 +15,7 @@ floor = ["1 | each 0,0 17,4", "upturned | at 9 11", "1 | at 27 13"]
 down = "upturned | each 0,0 15,0 30,0 7,8 22,8"
 spoon = ["oval 6 4 wood", "oval 4 2 wooddark | at 1 1", "line 5 2 13 4 woodlight", "line 5 3 13 5 bark"]
 down_stamped = ["down", "rect 2 2 red | each 5,2 20,2 35,2 12,10 27,10"]
+two = ["full", "one | at 15 0"]
 
 [mushrooms]
 _cap = "1 | sub 0 1 9 7 | ramp tallow"
@@ -45,6 +46,9 @@ wide = "_empty | size 26 16"
 leaking = ["wide", "oval 14 4 water | at 17 14", "rect 1 5 water | at 22 10"]
 sacked = "3 | swap yellow+light sacking"
 cask_row = "cask | each 0,0 17,0 34,0 51,0"
+_netting = ["line 0 0 14 17 cord", "line 7 0 16 11 cord", "line 0 7 9 17 cord", "line 16 0 2 17 cord", "line 9 0 0 11 cord", "line 16 7 7 17 cord"]
+eel_netted = ["cask | at 4 8", "_netting | at 4 9", "line 0 6 26 2 woodlight", "line 0 7 26 3 wooddark"]
+eel_turned = ["cask | upend | at 4 8", "_netting | at 4 9", "line 0 26 26 22 woodlight", "line 0 27 26 23 wooddark"]
 
 [crocks_and_pots]
 crock = "1"
@@ -84,6 +88,8 @@ post_lit = ["marker_stakes._bare | at 1 4", "lit"]
 _rail = ["rect 52 3 wooddark", "rect 52 1 wood", "rect 1 3 ink | each 7,3 25,3 43,3", "rect 2 30 wooddark | each 58,0", "rect 8 1 wooddark | at 60 9"]
 sorting_dark = ["_rail", "dark | each 3,5 21,5 39,5", "dark | at 64 10"]
 sorting_lit = ["_rail", "lit | mul 1.12 1.02 0.65 | each 3,5 21,5 39,5", "lit | mul 1.12 1.02 0.65 | at 64 10"]
+ashore_dark = "post_dark | each 0,0 22,5 44,10 66,15"
+ashore_lit = "post_lit | each 0,0 22,5 44,10 66,15"
 
 [water_butt]
 butt = "1"
@@ -137,6 +143,9 @@ _half = { o = "lead0", l = "lead1", h = "lead3", g = "tallow3", y = "glow", f = 
 lamp = ["_half", "_half | flip | at 8 0"]
 _green = { o = "lead0", l = "lead1", h = "lead3", g = "green2", y = "green3", f = "bone4", rows = ".....ooo .....ohl ......ol ....oooo ..oohhll .ohhllll oooooooo .olgygol .olgyyoy .ooooyyo .olgyyyo .olyyffo .olyyofo .oyyoyfo .ooyyyof .olgyyyo .olggygo oooooooo ohhhllll oooooooo" }
 lamp_green = ["_green", "_green | flip | at 8 0"]
+_table = "hall_inside.table | trim | size 46 16"
+table_unlit = ["_table | at 0 14", "lamp | mul 0.5 0.5 0.55 | at 15 0"]
+table_lit = ["_table | at 0 14", "oval 34 24 glow | fade 0.25 | at 6 -2", "lamp | at 15 0"]
 
 [lidded_tub]
 tub = ["1 | sub 0 12 16 16 | swap light wood", "oval 16 9 wood0 | at 0 -4", "oval 14 6 wood1 | at 1 -3", "oval 12 4 wood2 | at 2 -3", "rect 4 2 wood0 | at 6 -3"]
@@ -154,6 +163,7 @@ lens = ["oval 18 18 iron0", "oval 16 16 iron2 | at 1 1", "oval 12 12 iron0 | at 
 
 [stoppered_jar]
 jar = "1 | swap yellow+red+brown wood | swap blue+grey+green brownstone"
+shelf_seed = ["rect 40 3 wood | at 0 22", "rect 40 1 woodlight | at 0 22", "rect 2 5 wooddark | each 4,25 34,25", "jar | at 12 0", "rect 10 4 linen | at 17 3", "rect 10 1 cord | at 17 7"]
 
 [tanning_tub]
 tub = ["1 | sub 4 0 32 28", "2 | swap blue iron | at 33 5"]
