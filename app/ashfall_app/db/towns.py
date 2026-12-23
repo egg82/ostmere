@@ -33,8 +33,8 @@ def town(conn: Connection, account_id: int) -> TownRow | None:
 def begin(conn: Connection, account_id: int, new: Written, now: datetime) -> bool:
     """False: the account has a town already, and it is as it was."""
     made = conn.execute(insert(towns).values(account_id=account_id, rev=0, started_at=now, written_at=now, **vars(new))
-                        .on_conflict_do_nothing(index_elements=[towns.c.account_id]))
-    return made.rowcount == 1
+                        .on_conflict_do_nothing(index_elements=[towns.c.account_id]).returning(towns.c.account_id))
+    return made.first() is not None
 
 
 def replace(conn: Connection, account_id: int, rev: int, new: Written, now: datetime) -> bool:
