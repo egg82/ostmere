@@ -64,7 +64,7 @@ def _short(town: Town, card: Card) -> bool:
     return any(n - pile.get(store, 0) > spare(town, store) for store, n in asks(town, card, _goes_now(town, card)).items())
 
 
-def _taps(card: Card, facts: Facts) -> bool:
+def taps(card: Card, facts: Facts) -> bool:
     """A card with stages that the player does, and one whose outcome a crew brings, wait to be sent (ruling 339). A party's own is
     whoever picks it."""
     mine = card.stages is not None and isinstance(card.doer, ByCrew) and card.doer.crew == PersonTarget(PLAYER)
@@ -73,7 +73,7 @@ def _taps(card: Card, facts: Facts) -> bool:
 
 
 def _untapped(town: Town, card: Card) -> bool:
-    return _taps(card, town.facts) and not state_of(town.economy, card.id).tapped
+    return taps(card, town.facts) and not state_of(town.economy, card.id).tapped
 
 
 def _day_taken(town: Town, card: Card) -> bool:
