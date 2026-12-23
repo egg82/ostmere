@@ -53,6 +53,18 @@ assert.equal(p.root.querySelectorAll(".marked").length, 0);
 assert.equal(groups(p)[0], 0);
 assert.equal(tab(p, "work").textContent, "Work");
 
+// what is short is the first store that hasn't enough, by all of it where nobody has counted, and never by 0
+const priced = async (...have: (number | null)[]): Promise<string[]> => {
+  const shown = payload<Wire["Shown"]>("thirty_cards");
+  const c = shown.view.cards.find((x) => x.card === "c01")!;
+  Object.assign(c, { changes: [], matters: "short", price: have.map((units, i) => ({ ...c.price[0]!, name: `thing ${i}`, need_units: 18 * 3_600_000, have_units: units })) });
+  p = await page(["thirty_cards"], (server) => { server.open = () => Promise.resolve(shown); });
+  head(p, "c01").click();
+  return [fact("c01"), ...card(p, "c01").querySelectorAll(".price-n").map((n) => n.textContent)];
+};
+assert.deepEqual(await priced(18.1 * 3_600_000, null), ["Waiting for 18 more thing 1", "18.1 / 18", "18"]);
+assert.deepEqual(await priced(17.99 * 3_600_000), ["Waiting for 0.1 more thing 0", "17.9 / 18"]);
+
 // one tap: what is sent, and why not, at the card
 p = await page(["thirty_cards", "refused/short"]);
 head(p, "c10").click();

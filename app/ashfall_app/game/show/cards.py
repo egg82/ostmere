@@ -9,6 +9,7 @@ from ...design.ids import PersonId, StateId
 from ...design.saying.sums import NoNumber
 from ...economy.cards import Wait, asks, paces, state_of, waits
 from ...economy.hands.people import in_town
+from ...economy.limits.floors import spare
 from ...economy.settling.spans import reaches
 from ...economy.stages import goes, under_way
 from ...economy.state import CardState
@@ -49,13 +50,18 @@ def _card(d: Desk, card: Card, ready: int | None) -> CardView:
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
     return CardView(
         card=card.id, lines=d.texts(f"card:{card.id}")[1:], stage=min(state.stage + 1, card.stages or state.stage + 1), stages=card.stages,
-        inputs=tuple((store, state.pile.get(store, 0), n) for store, n in takes.items()), least=party.least if party else 0,
+        inputs=tuple((store, _towards(town, state, store), n) for store, n in takes.items()), least=party.least if party else 0,
         most=(first(party.slots, d.facts.holds) or 0) if party else 0, if_empty=None, usual=_usual(d, party, state), settings=settings,
-        back_at=trip.back_at if trip else None, place=card.place, group=_group(card, running, why, changes), changes=changes,
+        back_at=trip.back_at if trip and trip.back_at > d.save.economy.time else None, place=card.place, group=_group(card, running, why, changes), changes=changes,
         matters=_matters(running, why, takes), ready_at=ready if running else None, out=trip.people if trip else (),
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
         work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=_one_tap(town, card, why))
+
+
+def _towards(town: Town, state: CardState, store: StoreId) -> int | None:
+    pile = state.pile.get(store, 0)
+    return pile + spare(town, store) if pile or store in town.economy.stores else None
 
 
 def _one_tap(town: Town, card: Card, why: tuple[Wait, ...]) -> CardTap | None:

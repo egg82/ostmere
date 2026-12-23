@@ -1080,7 +1080,8 @@ export interface components {
             store: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
             need_units: components["schemas"]["Units"];
-            have_units: components["schemas"]["Units"];
+            /** @description None: nobody has counted. */
+            have_units: components["schemas"]["Units"] | null;
         };
         /**
          * Problem

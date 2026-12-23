@@ -1,6 +1,6 @@
 // What a card says of itself, from the view alone. Nothing here touches the page.
 import type { Wire } from "../../api/reset";
-import { items } from "../shell/amounts";
+import { items, itemsNeeded } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 
@@ -14,6 +14,9 @@ export interface Fact { text: string; shape: "going" | "waiting" | "full" | "ope
 export const amount = (a: { name: string; units: number }): string => `${items(a.units)} ${a.name}`;
 
 export const needed = (card: Card): Wire["Amount"][] => card.price.map((p) => ({ store: p.store, name: p.name, units: p.need_units }));
+
+/** How much is missing, all of it where nobody has counted. */
+export const shortBy = (p: Wire["Price"]): number => Math.max(0, p.need_units - (p.have_units ?? 0));
 
 /** The price in one line. `most` leaves out the rest and says how many it left. */
 export function priceText(price: Wire["Amount"][], most = price.length): string {
@@ -62,8 +65,8 @@ export function factOf(ctx: ScreenContext, view: View, card: Card): Fact {
       return when === null ? state() : { text: when, shape: "going" };
     }
     case "short": {
-      const short = card.price.find((p) => p.have_units < p.need_units);
-      return short ? { text: ctx.word("waiting_for", { n: items(short.need_units - short.have_units), what: short.name }), shape: "waiting" } : state();
+      const short = card.price.find((p) => shortBy(p) > 0);
+      return short ? { text: ctx.word("waiting_for", { n: itemsNeeded(shortBy(short)), what: short.name }), shape: "waiting" } : state();
     }
     case "price": {
       const cost = card.price.length === 0 ? ctx.word("answer_free") : `${ctx.word("answer_cost")} ${priceText(needed(card), 2)}`;

@@ -112,8 +112,8 @@ class CardView:
     lines: tuple[str, ...]
     stage: int
     stages: int | None
-    inputs: tuple[tuple[StoreId, int, int], ...]
-    """Each with what the pile has and what the stage takes."""
+    inputs: tuple[tuple[StoreId, int | None, int], ...]
+    """Each with what there is towards it, in the pile and the store together, and what the stage takes. None: nobody has counted."""
     least: int
     most: int
     """Both 0 for a card that nobody is picked for."""
@@ -123,6 +123,7 @@ class CardView:
     """Who the party board opens with: those the player last sent on it, less whoever can't go now, or else `if_empty`'s."""
     settings: Mapping[StateId, tuple[Value, ...]]
     back_at: int | None
+    """When those who are out come back. None: nobody is out, and a job in the town has nobody out."""
     place: PlaceId
     group: CardGroup | None
     """None: it is on its place's page and not on the work page (SC24)."""

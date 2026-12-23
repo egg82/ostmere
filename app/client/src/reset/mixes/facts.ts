@@ -1,5 +1,6 @@
 // What the mix page says of stores, goals and the day, from the payloads alone: what is now beside what the server says would be.
 import type { Wire } from "../../api/reset";
+import { rateWriter } from "../head/rates";
 import { heldAt, items } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
@@ -10,13 +11,6 @@ type Moving = { rate: number; fills_at: number | null; empties_at: number | null
 
 /** "4.2", never "0" for a share there is. */
 export const percent = (bp: number): string => String(bp > 0 ? Math.max(0.1, Math.round(bp / 10) / 10) : 0);
-
-const HOUR = 3600;
-/** "+1.4", "−0.3" or "0": items an hour. */
-export function hourly(rate: number): string {
-  const n = items(rate * HOUR);
-  return n === "0" ? n : `${rate < 0 ? "\u2212" : "+"}${n}`;
-}
 
 export interface StoreLine { id: string; name: string; now: string; after: string | null; way: "up" | "down" | "still" | "uncounted"; until: string; changed: boolean }
 
@@ -33,7 +27,7 @@ export function storeLines(ctx: ScreenContext, view: View, after: Preview | null
     if (!s.now) return { id: s.store, name: s.name, now: ctx.word("not_counted"), after: null, until: "", way: "uncounted", changed: false };
     const then = after?.stores_after.find((a) => a.store === s.store);
     const was: Moving = { rate: s.now.rate, fills_at: s.fills_at, empties_at: s.empties_at };
-    const as = then ?? was;
+    const as = then ?? was, hourly = rateWriter(s, as.rate);
     return {
       id: s.store, name: s.name, now: hourly(was.rate), after: then ? hourly(then.rate) : null, until: untilText(ctx, as),
       way: as.rate > 0 ? "up" : as.rate < 0 ? "down" : "still", changed: then !== undefined && then.rate !== was.rate,
