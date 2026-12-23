@@ -10,7 +10,7 @@ from ..catalogue import Catalogue
 from ..conditions import ALWAYS, Atom, Condition, Fact, Join, Name, Not, Op
 from ..effects import BillTarget, CardTarget, CrewTarget, PersonTarget, SceneTarget, StateTarget, StoreTarget
 from ..ids import EffectId, StateId, StretchId, SumId
-from ..records import Beat, Line, Slot, StateKind
+from ..records import Beat, Line, Screen, Slot, StateKind
 from ..sets import set_problems
 from ..sum_language import Ref, nodes
 from .source import is_record
@@ -123,7 +123,8 @@ class _Closes:
         if isinstance(record, Line) and record.where in (Slot.CHATTER, Slot.NAG, Slot.JOURNAL, Slot.SCREEN):
             shut = shut | self.talk.get(record.stretch, frozenset[int]())
         bars: list[Condition] = [bar for order, bar in map(self.all.__getitem__, sorted(shut)) if order > at]
-        return [*bars, Not(untils[name])] if name in untils else bars
+        row = f"{record.stretch}/{record.id.rpartition('/')[2]}" if isinstance(record, Screen) and record.kind == "scene" else name
+        return [*bars, Not(untils[row])] if row in untils else bars
 
 
 def _own(when: Condition, bars: list[Condition]) -> Condition:

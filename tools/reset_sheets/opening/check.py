@@ -24,7 +24,7 @@ MEASURES = {"store": "store", "skill": "skill", "practice": "skill", "need": Non
 TONES = ("cold", "hungry", "tired")
 KEEPS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "state": (("state",), ()), "count": (("state", "store"), ()), "store": (("store",), ("store",)), "card": (("card",), ()),
-    "share": (("card",), ("card",)), "build": (("card",), ()), "outlives": (("card", "rate"), ("card",)),
+    "share": (("card",), ("card",)), "build": (("card",), ()), "outlives": (("card", "rate", "scene"), ("card",)),
 }
 """What a carried `id` names, and what its `to` does."""
 NOT_WITH_PASSES = ("who", "crew", "hours_out", "at_share", "kind", "lands", "at_once")
@@ -37,6 +37,7 @@ def problems(sheets: list[Sheet], ui: list[Record], targets: list[Record], root:
     for sheet in sheets:
         names.add(sheet)
     ids: Ids = {"state": names.by["state"], "card": names.by["stage"], "rate": {r["id"] for s in sheets for r in s["rates"]},
+                "scene": {r["id"] for s in sheets if s.id == OPENING for r in s["scene"]},
                 "skill": {w["id"] for w in ui if w["kind"] == "skill"},
                 "store": {w["id"] for w in ui if w["kind"] == "item"} | {i for t in targets if t["kind"] == "store" for i in t["ids"]}}
     out = list[str]()
