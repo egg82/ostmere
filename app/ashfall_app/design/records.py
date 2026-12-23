@@ -133,6 +133,8 @@ class Blank:
     """The sheets' `as`: words, noun, fraction and so on."""
     zero: str = ""
     """"none" where no noun follows the blank, so a zero in words is not "no"."""
+    never: str = ""
+    """The words in place of the number where the store it counts isn't going down."""
 
 
 @dataclass(frozen=True)

@@ -12,7 +12,7 @@ from ..design.evaluate import first
 from ..design.facts import KeptFacts
 from ..design.ids import BUILT, PLAYER, BeatId, PersonId
 from ..design.records import Blank, Line, Screen, Slot
-from ..design.saying.sums import Answer, NoNumber, comes_to
+from ..design.saying.sums import Answer, NeverOut, NoNumber, comes_to
 from ..design.saying.words import digits, said, words
 from ..design.sum_language import Ref
 from ..engine.core.ids import CardId, StoreId
@@ -81,7 +81,12 @@ def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int],
         return lambda ref: _moves(work, line, ref, moved) if ref.kind in ("gives", "takes") else rest(ref)
     shown = line.where in FIGURED or str(line.where).startswith(CARD)
     plain = digits if shown and line.who == TELLING else words
-    answer = comes_to(work.catalogue.sums[which].body, work.facts, numbers, partial(word, work.catalogue, work.facts))
+    try:
+        answer = comes_to(work.catalogue.sums[which].body, work.facts, numbers, partial(word, work.catalogue, work.facts))
+    except NeverOut:
+        if not blank.never:
+            raise
+        return said(blank.never, "", plain, before)
     return said(answer, blank.style, plain, before, blank.zero)
 
 

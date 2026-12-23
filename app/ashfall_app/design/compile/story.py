@@ -103,7 +103,7 @@ class Lines:
         if isinstance(fill, str):
             return Blank((Case(ALWAYS, self.own[fill]),), "")
         cases, style = self.sums[at, fill["from"]]
-        return Blank(cases, style, fill.get("zero", ""))
+        return Blank(cases, style, fill.get("zero", ""), fill.get("never", ""))
 
 
 def by_place(src: Source, lines: list[Line]) -> dict[Slot | str, tuple[Line, ...]]:

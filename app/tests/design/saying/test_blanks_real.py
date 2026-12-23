@@ -17,7 +17,9 @@ from ashfall_app.design.saying.words import words
 from ashfall_app.design.sum_language import Num, Ref, nodes
 from ashfall_app.economy.saying.numbers import HEADS, KINDS, NAMED
 from ashfall_app.economy.state import CardState
-from ashfall_app.engine.core.ids import CardId, OfferId
+from ashfall_app.engine.core.ids import CardId, OfferId, StoreId
+from ashfall_app.engine.core.segments import Segment
+from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import new_save
 from ashfall_app.game.blanks import GAME, OWED, numbers, owed
 from ashfall_app.game.calendar import since
@@ -126,3 +128,18 @@ def test_r439_however_the_workings_were_paid_the_pages_line_counts_by_the_three_
                 [way for way in chosen if any(str(s).startswith("lost_") for s in way)])), chosen
             paid.add(gone)
     assert paid == {1, 2, 3}
+
+
+def test_r456_the_days_that_go_by_what_is_in_the_store_reckon_nothing_coming_in(made: Catalogue) -> None:
+    line = next(x for each in made.lines.values() for x in each if x.id == "valley_night.9.0")
+    save = new_save(made, 7, 20 * 3600)
+    cards = {**save.economy.cards, CardId("cook_pot"): CardState(stage=1)}
+    stores = {**save.economy.stores, StoreId("meals"): Segment(0, units(600), 0, None)}
+    save = replace(save, economy=replace(save.economy, cards=cards, stores=stores))
+    facts = facts_of(save, made, Seam())
+    assert isinstance(facts, KeptFacts)
+    ask = numbers(save, made, Seam())
+    eating = ask(facts)(Ref("people", ("eating",), "people:eating"))
+    assert isinstance(eating, Fraction) and eating > 0
+    said = worth(Working(save.story, made, facts, since(save.calendar), ask), line, line.blanks["a"], {}, (), "last us ")
+    assert said == words(Fraction(600 // (6 * eating)))
