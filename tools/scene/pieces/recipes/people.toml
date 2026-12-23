@@ -351,6 +351,7 @@ roasting_seated = { today = "pieces.player_work.drawn roasting_seated" }
 reading = { today = "pieces.player_work.drawn reading" }
 reading_seated = { today = "pieces.player_work.drawn reading_seated" }
 sitting_up = { today = "pieces.player_work.drawn sitting_up" }
+sitting_up_low = { today = "pieces.player_work.drawn sitting_up_low" }
 looking_out = { today = "pieces.player_work.drawn looking_out" }
 building = { today = "pieces.player_work.drawn building" }
 giving = { today = "pieces.player_work.drawn giving" }

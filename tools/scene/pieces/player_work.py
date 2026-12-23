@@ -30,6 +30,7 @@ LAYERS: dict[str, tuple[str, Feet]] = {
     "reading": ("figure_reading", BY_FIRE),
     "reading_seated": ("figure_reading_seated", SEAT),
     "sitting_up": ("figure_sitting_up", SEAT),
+    "sitting_up_low": ("figure_by_fire", BY_FIRE),
     "looking_out": ("figure_looking_out", dayone_poses.LOOKOUT),
     "building": ("figure_building_lean_to", dayone_poses.WORK["lean_to"]),
 }

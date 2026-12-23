@@ -1070,6 +1070,7 @@
 {"person": "player", "pose": "reading", "state": "reading", "fit": "best", "wants": null}
 {"person": "player", "pose": "reading on the stool", "state": "reading_seated", "fit": "best", "wants": null}
 {"person": "player", "pose": "sitting up late on the stool", "state": "sitting_up", "fit": "best", "wants": null}
+{"person": "player", "pose": "sitting up with no stool", "state": "sitting_up_low", "fit": "best", "wants": null}
 {"person": "player", "pose": "looking out at the ridge", "state": "looking_out", "fit": "best", "wants": null}
 {"person": "player", "pose": "building", "state": "building", "fit": "best", "wants": null}
 {"person": "player", "pose": "giving up the stool", "state": "giving", "fit": "best", "wants": null}
