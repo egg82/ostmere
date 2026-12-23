@@ -22,8 +22,11 @@
 {"state": "look_out_running", "measures": "running", "of": "look_out", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_one.toml cards look_out"}
 {"state": "cook_roots_running", "measures": "running", "of": "cook_roots", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_one.toml cards cook_roots"}
 {"state": "screen_fire_running", "measures": "running", "of": "screen_fire", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_one.toml cards screen_fire"}
+{"state": "first_gather_wood", "measures": "store", "of": "damp_wood", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml triggers t_first_wood"}
+{"state": "first_scavenge_opening", "measures": "store", "of": "stones", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml triggers t_nail"}
 {"state": "scavenging_level_2", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 2, "ends": null, "source": "opening.toml triggers t_flint"}
 {"state": "scavenging_level_3", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 3, "ends": null, "source": "opening.toml triggers t_flint_2"}
+{"state": "first_forage", "measures": "store", "of": "roots", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml triggers t_first_roots"}
 {"state": "scavenging_level_4", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 4, "ends": null, "source": "days/week_one/day_one.toml triggers t_wire_1"}
 {"state": "scavenging_level_5", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 5, "ends": null, "source": "days/week_one/day_one.toml triggers t_wire_2"}
 {"state": "scavenging_level_6", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 6, "ends": null, "source": "days/week_one/day_one.toml triggers t_wire_3"}

@@ -139,6 +139,7 @@
 {"kind": "standing", "id": "hunger", "field": "costs", "value": {"store": "fullness", "items_per_hour": 60}, "part": "F1e"}
 {"kind": "standing", "id": "evening", "field": "label_key", "value": "action_evening", "part": "F1h"}
 {"kind": "standing", "id": "night", "field": "label_key", "value": "action_night", "part": "F1h"}
+{"kind": "triggers", "id": "t_stack", "field": "when", "value": "the first bar of woodcutting: damp_wood was filled before it", "part": "F1e"}
 {"kind": "triggers", "id": "t_wc_4", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_4"}, "part": "F1e"}
 {"kind": "triggers", "id": "t_wc_5", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_5"}, "part": "F1e"}
 {"kind": "triggers", "id": "t_wc_6", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_6"}, "part": "F1e"}

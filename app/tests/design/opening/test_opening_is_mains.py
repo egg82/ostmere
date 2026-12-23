@@ -1,5 +1,6 @@
 """Up to the first morning, the opening's sheets against the three rule files of the old game: every word, cost and time, whole and in order."""
 import json
+import re
 import tomllib
 from fractions import Fraction
 from functools import cache
@@ -71,7 +72,7 @@ def test_cards_stand_in_order_with_their_times_and_costs() -> None:
         row = sheet[card["id"]]
         assert Fraction(row["work_hh"]) * 3600 == card["work_s"], card["id"]
         assert (row["stages"], row["skill"]) == (card.get("cap"), card.get("skill")), card["id"]
-        assert ("again" in row) == ("cap" not in card), card["id"]
+        assert row.get("again") == (None if card.get("cap") == 1 else "tap"), card["id"]
         cost = items(card.get("inputs", []))
         if row.get("kind") == "standing":
             assert {t["what"]: t["amount"] for t in row["takes"]} == cost, card["id"]
@@ -171,6 +172,31 @@ def test_a_trigger_gives_and_says_what_it_did() -> None:
         assert said(name) == [*outcome.get("line_keys", ()), *felt], name
         paid = [r["value"] for r in rows("owed") if (r["kind"], r["id"], r["field"]) == ("triggers", name, "modifiers")]
         assert paid == outcome.get("modifiers", []), name
+
+
+def test_a_first_finish_is_one_the_engine_can_see() -> None:
+    """A card with no last stage is never done, and one worked by shares counts no bars: a store that nothing filled before says it."""
+    sheet, beats = by_source("play", "source", "cards"), by_source("beats", "serves", "triggers")
+    levels, cards = {r["state"]: r for r in rows("thresholds")}, {c["id"]: c for c in old("cards")}
+    seen: dict[str, str] = {}
+    for trigger in old("triggers"):
+        asked = trigger["when"]
+        if trigger["id"] not in beats or asked["subject_kind"] != "card_count":
+            continue
+        row, when = sheet[asked["id"]], beats[trigger["id"]]["when"]
+        if row["stages"]:
+            assert when.split(" & ")[0] == f"done:{row['id']}", trigger["id"]
+        elif when in levels:
+            (made,) = cards[asked["id"]]["outcome"]["stores"]
+            assert (levels[when]["of"], levels[when]["set"], levels[when]["level"]) == (made["store"], "at_least", made["items"])
+            seen[trigger["id"]] = made["store"]
+        else:
+            assert when == f"stage:{row['id']}>=1", trigger["id"]
+            assert row.get("passes") or ("triggers", trigger["id"], "when") in owed(), trigger["id"]
+    assert seen == {"t_first_wood": "damp_wood", "t_nail": "stones", "t_first_roots": "roots"}
+    endless = {r["id"] for r in rows("play") if r["stages"] is None}
+    text = "".join((OPENING / f"{kind}.jsonl").read_text(encoding="utf-8") for kind in ("beats", "play", "lines", "rates", "screen", "states"))
+    assert not [i for i in endless if re.search(rf"\bdone:{i}\b", text)]
 
 
 def test_a_trigger_of_the_night_comes_when_mains_does() -> None:
