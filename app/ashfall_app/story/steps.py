@@ -110,7 +110,7 @@ def arrive(story: Story, catalogue: Catalogue, facts: Facts, arrival: Arrival,
         return _opening(work, arrival)
     for n, name in enumerate(progress.picks):
         beat = catalogue.beats[name]
-        if work.facts.holds(beat.when) and not scenes.kept_away(beat, work):
+        if name not in work.story.dropped and work.facts.holds(beat.when) and not scenes.kept_away(beat, work):
             return _scene(work, beat, store, Progress(progress.picks[n + 1:], (*progress.played, name), progress.said))
     opened = scenes.at_once(work, arrival.after_night, progress.played)
     if opened is not None:

@@ -1,11 +1,14 @@
-// The map's tab until the map is drawn: every place with a page, and under them the page of the one the player was last at, so
-// that one is a tap from anywhere and any other is two (SC1). A finished place is one line saying what it became (SC33).
+// The map's tab: the drawn map (map.ts), the ways to the Rim and to each road's page, then every place with a page, and under
+// them the page of the one the player was last at, so that one is a tap from anywhere and any other is two (SC1). A finished
+// place is one line saying what it became (SC33).
 import { noteScreen } from "../../telemetry";
 import { el, keyed, setText } from "../../ui/dom";
 import type { Screen, ScreenContext, View } from "../shell/screen";
+import { DrawnMap } from "./map";
 import { placePage } from "./page";
+import { Ways } from "./ways";
 
-export function placesTab(ctx: ScreenContext): Screen {
+export function placesTab(ctx: ScreenContext): Screen & { fresh(): number } {
   const node = el("div", "places-tab");
   const list = el("nav", "place-list");
   const under = el("div");
@@ -14,7 +17,9 @@ export function placesTab(ctx: ScreenContext): Screen {
   let shown: View | null = null;
   /** The tab has been away, or a row was tapped: the page under the list is the place the player was last at. */
   let stale = true;
-  node.append(list, under);
+  const map = new DrawnMap(ctx, () => { if (shown) { draw(shown); ctx.turned(); } });
+  const ways = new Ways(ctx);
+  node.append(map.node, ways.node, list, under);
 
   function draw(view: View): void {
     shown = view;
@@ -26,6 +31,8 @@ export function placesTab(ctx: ScreenContext): Screen {
     }
     stale = false;
     up?.screen.draw(view);
+    map.draw(view);
+    ways.draw(view);
     rows = keyed(list, view.places, (p) => p.place, rows, (p) => {
       const button = el("button", "place-row");
       button.type = "button";
@@ -47,5 +54,5 @@ export function placesTab(ctx: ScreenContext): Screen {
   function where(): string {
     return up ? `map/${up.id}` : "map";
   }
-  return { node, draw, where, left: () => { stale = true; up?.screen.left?.(); } };
+  return { node, draw, where, fresh: () => (shown ? map.fresh(shown) : 0), left: () => { stale = true; up?.screen.left?.(); } };
 }

@@ -71,6 +71,7 @@ def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Playe
     for sets in (*(line.sets for line in lines), beat.sets):
         work.put(sets)
     work.play(beat.id, first)
+    work.undrop(beat.id)
     moves = tuple(m for m in beat.moves if work.facts.holds(m.when))
     moved = come_to(moves, store, lambda count: _count(work, count))
     reopened = tuple(card for when, card in beat.reopens if work.facts.holds(when))
@@ -82,7 +83,7 @@ def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Playe
 
 
 def _can_play(beat: Beat, work: Working, after_night: bool) -> bool:
-    if beat.id in work.story.seen and not beat.repeats:
+    if beat.id in work.story.dropped or beat.id in work.story.seen and not beat.repeats:
         return False
     return _landed(beat, work, after_night) and work.facts.holds(beat.when) and not kept_away(beat, work)
 

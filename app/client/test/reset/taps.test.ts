@@ -1,5 +1,5 @@
 // Every row of the table of taps whose page is built (SC1), on the hardest payload, from the home screen. A tap is only made on
-// what is on screen. The drawn map isn't built. The count is the same on a phone and a desktop: one DOM.
+// what is on screen. The count is the same on a phone and a desktop: one DOM.
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import type { FakeEl } from "../fake-dom";
@@ -13,8 +13,8 @@ const nameOf = (id: string): string => (id === "town" ? hard.town : hard.places.
 const title = (p: Page, sel: string): string => shown(p, `${sel} .screen-title`).textContent.replace(/ New$/, "");
 
 /** A fresh home screen, a tap counter, and the check against the table. */
-async function from(row: string, most: number): Promise<{ p: Page; tap: (sel: string, words?: string) => void; done: () => void }> {
-  const p = await page(["place/hard"]);
+async function from(row: string, most: number, on = "place/hard"): Promise<{ p: Page; tap: (sel: string, words?: string) => void; done: () => void }> {
+  const p = await page([on]);
   let taps = 0;
   return {
     p,
@@ -96,6 +96,16 @@ for (const place of hard.places) {
   t.tap('.tab[data-tab="map"]');
   t.tap(`.place-row[data-place="${place.place}"]`);
   assert.equal(title(t.p, ".places-tab"), nameOf(place.place));
+  t.done();
+}
+
+// the drawn map: a place on it is as few taps as one in the list
+const drawn = payload<Wire["Shown"]>("map/one").view.map[0]!.marks;
+for (const mark of drawn) {
+  t = await from(`drawn map ${mark.place}`, 2, "map/one");
+  t.tap('.tab[data-tab="map"]');
+  t.tap(`.map-name[data-place="${mark.place}"]`);
+  assert.equal(title(t.p, ".visit-page"), mark.name);
   t.done();
 }
 

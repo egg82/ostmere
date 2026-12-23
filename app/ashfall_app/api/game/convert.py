@@ -24,7 +24,7 @@ def wire_view(v: View) -> view.View:
         bar=bar(n, v.day), days=[day(n, d) for d in v.days], mixes=[mix(n, m, v.greyed_mixes.get(m.id)) for m in v.mixes],
         orders=_orders(n, v), party_order=_party_order(n, v), bill=bill(n, v.bill) if v.bill else None,
         roads=_roads(n, v), needs=_needs(v), picture=picture(n, v.picture), people=people(n, v.people), places=places(n, v.places),
-        map=[sheet(n, s) for s in v.map], book=book_marks(v.book), sounds=[sound(s) for s in v.sounds],
+        map=[sheet(n, s) for s in v.map], rim_top=list(v.rim_top), rim_under=list(v.rim_under), book=book_marks(v.book), sounds=[sound(s) for s in v.sounds],
         screens=[around.Screen(screen=s.screen, new=s.new) for s in v.screens],
         own_words=[view.Word(word=k, text=t) for k, t in v.words.items()],
     )
