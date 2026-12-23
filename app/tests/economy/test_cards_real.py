@@ -1,16 +1,16 @@
 """EN37, EN38, EN39, EN40, EN65 and EN105 on the real sheets."""
 from dataclasses import replace
 
-from ashfall_app.design.cards import ByParty, Card, EachSeason
+from ashfall_app.design.cards import Again, ByParty, Card, EachSeason
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Fact
-from ashfall_app.design.ids import PersonId
+from ashfall_app.design.ids import EffectId, PersonId
 from ashfall_app.economy.cards import Wait, send, state_of, waits
-from ashfall_app.economy.state import CardState
-from ashfall_app.economy.steps import Dawn, dawn
+from ashfall_app.economy.state import CardState, Trip
+from ashfall_app.economy.steps import Dawn, LightCame, apply, dawn
 from ashfall_app.economy.went import as_it_went
 from ashfall_app.engine.core.ids import CardId
-from tests.economy.small import DAY, OPEN, begun
+from tests.economy.small import DAY, HOUR, OPEN, begun, there
 from tests.economy.towns import facts_of, holding
 
 
@@ -71,6 +71,49 @@ def test_every_card_a_season_brings_comes_back(made: Catalogue) -> None:
         economy, facts = replace(holding(), cards={card.id: done}), facts_of(made, {(Fact.STATE, "season"): card.again.season})
         assert state_of(dawn(economy, made, facts, frozenset({Dawn.TURN}), 1).economy, card.id).stage == 0
         assert state_of(dawn(economy, made, facts, frozenset(), 1).economy, card.id).stage == card.stages
+
+
+def test_every_hunt_of_the_night_can_be_tried_again(made: Catalogue) -> None:
+    hunts = [c for c in made.cards.values() if c.again is Again.NIGHT]
+    assert {c.id for c in hunts} == {"cat_hunt_3", "cat_alone", "hunt_rut", "dog_off_2", "dog_kill_2", "drive_elk"}
+    for hunt in hunts:
+        only, (card,) = alone(made, hunt.id)
+        done = replace(holding(), cards={card.id: CardState(stage=card.stages or 0)})
+        assert state_of(dawn(done, only, facts_of(only, OPEN), frozenset(), 1).economy, card.id) == CardState(turns=1)
+
+
+def test_the_older_card_closes_where_the_sheets_say_so(made: Catalogue) -> None:
+    only, (new, old) = alone(made, "cairn_case", "cairn_unpick")
+    facts = {**OPEN, (Fact.STATE, "cairn_way"): "break", (Fact.STAGE, "cairn_unpick"): 1}
+    people = (PersonId("a"),)
+    out = replace(holding(), cards={old.id: CardState(stage=1, trip=Trip(people, (), 0, 0, {}))})
+    loop = begun(out, only, facts, out=12)
+    assert loop.run(HOUR) is None and loop.afresh and state_of(loop.economy, old.id).trip is None
+    trip = state_of(loop.economy, new.id).trip
+    assert trip and trip.people == people
+
+
+def test_the_cards_of_first_light_and_of_the_forge(made: Catalogue) -> None:
+    dawns = [c.id for c in made.cards.values() if c.at_dawn]
+    assert len(dawns) == 3 and sum(c.full_heat for c in made.cards.values()) == 8
+    for name in dawns:
+        only, (card,) = alone(made, name)
+        loop = begun(holding(), only)
+        assert loop.run(DAY) is None and waits(loop.now().town, card) == (Wait.LIGHT,)
+        lit = begun(apply(loop.economy, only, loop.live, (LightCame(),)).economy, only)
+        done = lit.run(DAY)
+        assert done and done.card == name and lit.run(9 * DAY) is None
+
+
+def test_a_real_walk_takes_its_strips_as_it_leaves(made: Catalogue) -> None:
+    walk = replace(made.cards[CardId("walk_2")], when=ALWAYS)
+    eats = replace(made.effects[EffectId("ii-1/r_walk_eats")], when=ALWAYS)
+    assert isinstance(walk.doer, ByParty) and eats.walkers
+    only = replace(made, cards={walk.id: walk}, effects={eats.id: eats}, people={})
+    stock = {str(s): 200 for case in walk.inputs for s in case.value} | {"smoked_strips": 200}
+    for count, takes in ((1, 12), (2, 12), (3, 18), (4, 24)):
+        loop = begun(send(holding(**stock), walk.id, walk.doer.come[:count]), only, out=12)
+        assert loop.run(1) is None and there(loop.economy, "smoked_strips") == 200 - takes
 
 
 def test_each_burn_is_one_tap_and_two_days(made: Catalogue) -> None:

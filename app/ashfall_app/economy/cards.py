@@ -14,7 +14,7 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift
-from .food import food
+from .food import fed
 from .stages import between, finished, goes, needs_met, own_days, price
 from .state import CardState, Economy, Finished, Trip
 from .stores import Town, amount_in, put, shut
@@ -45,8 +45,7 @@ def asks(town: Town, card: Card, trip: Trip | None) -> Mapping[StoreId, int]:
     """What starting takes, from the pile and then the store: the stage's price, and food for those who leave with it."""
     out = {store: int(n * QUANTITY_SCALE) for store, n in price(card, town.facts).items() if n}
     if trip and state_of(town.economy, card.id).trip is None:
-        for store, n in food(town, card, trip).items():
-            out[store] = max(0, out.get(store, 0) + n)
+        out = fed(town, card, trip, out)
     return {store: n for store, n in out.items() if n}
 
 

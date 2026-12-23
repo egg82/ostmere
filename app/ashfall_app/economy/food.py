@@ -3,7 +3,7 @@ from collections.abc import Mapping
 from dataclasses import replace
 
 from ..design.cards import ByParty, Card
-from ..design.effects import Effect, On
+from ..design.effects import Do, Effect, On
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .plan import signed, town_stores
@@ -17,14 +17,19 @@ def is_food(card: Card, effect: Effect) -> bool:
     return effect.on is On.NEED and isinstance(card.doer, ByParty)
 
 
-def food(town: Town, card: Card, trip: Trip) -> Mapping[StoreId, int]:
-    """Engine units by store, below 0 for a rate that makes the price less."""
-    out: dict[StoreId, int] = {}
+def fed(town: Town, card: Card, trip: Trip, price: Mapping[StoreId, int]) -> Mapping[StoreId, int]:
+    """The price with the food in it, in engine units by store. A rate that sets a need stands in for the price in that store, and
+    the others add to it or make it less."""
+    out, added = dict(price), dict[StoreId, int]()
     if any(is_food(card, effect) for effect in town.plan.with_card.get(card.id, ())):
         leaving = replace(town, facts=as_it_went(town, card.id, trip, trip.settings))
         for effect in town.plan.with_card[card.id]:
             if is_food(card, effect) and acts(leaving, effect):
                 for store in town_stores(effect):
                     each = signed(effect) * scaled(leaving, effect, store) * walkers(effect, card.id, trip, {})
-                    out[store] = out.get(store, 0) - int(each * QUANTITY_SCALE)
-    return out
+                    more = -int(each * QUANTITY_SCALE)
+                    if effect.op is Do.SET:
+                        out[store] = more
+                    else:
+                        added[store] = added.get(store, 0) + more
+    return {store: max(0, out.get(store, 0) + added.get(store, 0)) for store in out.keys() | added.keys()}
