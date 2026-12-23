@@ -17,8 +17,7 @@ def book(d: Desk) -> tuple[PartView, ...]:
 
 def _pages(d: Desk) -> Iterator[PageView]:
     """One for each day that something was written or noted, in the words of that day (EN80): what was written first, then the notes.
-    The hand-over's
-    day is Day 2 (ruling 449). Its id counts its lines, so a page that gets one more is new again."""
+    The hand-over's day is Day 2 (ruling 449). Its id counts its lines, so a page that gets one more is new again."""
     journal, notes = d.real.story.journal, tuple(n.said for n in d.real.page.notes)
     for dawn in sorted({said.dawn for said in (*journal, *notes)}):
         lines = all_spoken(d, (s for s in (*journal, *notes) if s.dawn == dawn and not kept_back(d.real, s)))

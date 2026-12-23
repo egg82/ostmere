@@ -8,7 +8,7 @@ from ashfall_app.economy.cards import send
 from ashfall_app.economy.state import Day, Queued, Rule, StoreLevel, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from tests.economy.hands.test_hands import CUT, DIG, mix, on, town
-from tests.economy.hands.test_queue import RACK, REST, run
+from tests.economy.hands.test_hands_queue import RACK, REST, run
 from tests.economy.small import HOUR, OPEN, Played, small, there, through
 from tests.economy.towns import units
 
