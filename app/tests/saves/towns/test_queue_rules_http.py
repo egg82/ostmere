@@ -1,7 +1,7 @@
 """The rules that tap and the queue, sent and shown over the real endpoint (rulings 462 and 463)."""
 from dataclasses import replace
 from fractions import Fraction
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
@@ -30,8 +30,9 @@ SKILL = next(str(t.skill) for t in LIFT.reaches if isinstance(t, SkillTarget))
 
 def _queue_game() -> Catalogue:
     """The served game with an opening's card, a line, and one of each that the player can't see."""
-    cards = (_tap_card("rack"), _tap_card("veil", flag("never")),
-             replace(line_of("dig", {"stone": 1}), stretch=OPENING, work_hh=(Case(ALWAYS, Fraction(2)),)))
+    cards = (_tap_card("rack"), _tap_card("veil", flag("never")), replace(_tap_card("haul"), passes=False),
+             replace(line_of("dig", {"stone": 1}), stretch=OPENING, work_hh=(Case(ALWAYS, Fraction(2)),)),
+             replace(line_of("seam", {"stone": 1}), stretch=OPENING, when=flag("never")))
     words = tuple(line(f"name_{c.id}", f"card:{c.id}") for c in cards)
     where = {str(w.where): (w,) for w in words}
     screen = Screen("ui-words", f"skill:{SKILL}", ALWAYS, {"kind": "skill", "text": f"the {SKILL}"})
@@ -44,10 +45,10 @@ QUEUE_GAME = _queue_game()
 
 
 class Page:
-    def __init__(self, town: Town) -> None:
+    def __init__(self, town: Town, ore: int = 20) -> None:
         self.town = town
         town.serve(catalogue=QUEUE_GAME)
-        town.begin()
+        town.begin(ore)
         self.view = town.open()["view"]
 
     def send(self, action: dict[str, Any]) -> Any:
@@ -93,7 +94,7 @@ def test_a_rule_that_taps_takes_a_stores_level_only(town: Town) -> None:
 
 def _as_sent(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """What the page sends back of what it was shown: no names, and no count of work."""
-    return [{k: ({f: x for f, x in v.items() if f != "name"} if isinstance(v, dict) else v)
+    return [{k: ({f: x for f, x in cast("dict[str, Any]", v).items() if f != "name"} if isinstance(v, dict) else v)
              for k, v in row.items() if k not in ("name", "done_work", "work")} for row in rows]
 
 
@@ -163,3 +164,22 @@ def test_each_refusal_of_the_queue_comes_out_by_its_name(town: Town, why: str, a
     page.done(_mix("mine"), _queue({"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": "ore", "share": 10000}}))
     got = page.send(action)
     assert (got["kind"], got["why"]) == ("refused", why), got
+
+
+def test_a_card_says_how_it_can_be_queued(town: Town) -> None:
+    said = {c["card"]: c["queue_as"] for c in Page(town).view["cards"]}
+    assert (said["rack"], said["dig"], said["chore"]) == ("tap", "run", None)
+
+
+@pytest.mark.parametrize(("ore", "on"), [(20, None), (200, 0)])
+def test_a_tap_at_the_head_of_the_queue_has_the_hands_once_its_store_is_there(town: Town, ore: int, on: int | None) -> None:
+    """`haul` is worked by hand: one that passes by itself has no hands on it."""
+    assert Page(town, ore).done(_queue(_tap("haul", 1)))["queued_on"] == on
+
+
+def test_the_places_of_the_rules_passed_over_count_the_rules_that_tap(town: Town) -> None:
+    under = {**LOW, "level_units": 100 * 10**9, "until_units": 100 * 10**9}
+    rules = [{"kind": "tap", "when": LOW, "card": "rack"}, {"kind": "tap", "when": under, "card": "seam"},
+             {"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]
+    [day] = Page(town).done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})["days"][:1]
+    assert (day["passed"], day["running"]) == ([1], "mine")
