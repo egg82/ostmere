@@ -118,6 +118,7 @@ Code and docs cite a decision by its title, quoted after a mention of `decisions
 ## Accounts and sign-in
 
 - [A plain browser game: the account is the browser](decisions/accounts.md): an anonymous cookie account joined across devices by a code or recovery words, playable inside another site's frame.
+- [One town an account, in the new game](decisions/accounts.md): two accounts with a town each can't be joined, and a played town is never pruned.
 - [Accounts, logs and reminders, as built](decisions/accounts.md): devices and joins, owner-read tables pruned on insert, and why reminders are not a system yet.
 
 ## Feedback
