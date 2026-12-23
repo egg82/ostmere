@@ -202,6 +202,8 @@ class Card(Wire):
     blocked: Block | None
     """Why a tap would be refused now, for a card of the opening: its button is grey, and `one_tap` is null. Null: nothing is in the way,
     or the card says so in `price` and `stages`."""
+    unmet_need: Words | None
+    """The first unmet need of the next stage, for `matters` "need". Null: none, or none that has words."""
     queue_as: Queueing | None
     """What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither."""
     glows: bool
