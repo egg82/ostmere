@@ -28,6 +28,7 @@ import { walkOffStale } from "../ui/back";
 import { Actions } from "./shell/actions";
 import type { Art } from "./shell/art";
 import { Held } from "./shell/held";
+import { keepUp } from "./shell/keep";
 import type { ScreenRow } from "./shell/screen";
 import type { Server } from "./shell/server";
 import { Shell } from "./shell/shell";
@@ -42,5 +43,6 @@ export async function start(root: HTMLElement, server: Server, art: Art, pages?:
   const actions = new Actions(server, held);
   new Shell(root, held, actions, art, pages);
   pageSound(held);
+  keepUp(held, actions);
   await actions.open();
 }

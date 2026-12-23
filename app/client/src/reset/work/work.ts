@@ -69,9 +69,7 @@ export function workPage(ctx: TabContext): Tab {
   const tick = (): void => {
     window.setTimeout(tick, TICK_MS);
     if (!node.isConnected || !shown) return;
-    const now = ctx.now();
-    if (shown.cards.some((c) => [c.ready_at, c.back_at].some((t) => t !== null && t <= now))) void ctx.actions.open();
-    else draw(shown);
+    draw(shown);
   };
   window.setTimeout(tick, TICK_MS);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") looked.hidden(); });
