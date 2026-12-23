@@ -27,8 +27,9 @@
 .picture.eases > .picture-drawn { transition: filter 2.5s linear; }
 .picture.eases > .wash { transition: background-color 2.5s linear; }
 .picture[data-light="dark"] > .wash { background: rgba(12, 16, 30, .24); }
-.picture[data-light="night"] > .wash { background: rgba(16, 22, 44, .45); }
-.picture[data-light="morning"] > .wash { background: rgba(214, 190, 150, .14); }
+.picture[data-light="night"] > .wash { background: rgba(14, 18, 40, .28); }
+.picture[data-light="morning"] > .wash { background: rgba(255, 140, 60, .06); }
+.picture[data-light="day"] > .wash { background: rgba(255, 140, 60, .06); }
 .picture[data-light="dusk"] > .wash { background: rgba(34, 38, 84, .34); }
 
 /* the thing to tap: two rings, dark on light so one of them shows on any drawing, and a pointer over it */
