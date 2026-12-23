@@ -1,7 +1,7 @@
 """Where everything in one picture is: the things at their spots, the people at their seats, and then whoever and whatever is
 drawn next to one of those (format.md, `with`)."""
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 
 from ...design.cards import Card
@@ -32,8 +32,9 @@ class Placed:
     scene: Mapping[str, Screen]
     """The things that show, by record id."""
     people: Mapping[PersonId, Stand]
-    """Those who follow."""
-    roster: dict[PersonId, Cases[bool]]
+    """Those who follow, and those at work whose spot is full."""
+    here: dict[PersonId, Cases[bool]]
+    """`figures.whereabouts`."""
     seats: Mapping[PersonId, Point]
     """Those who have one."""
     work: str | None
@@ -45,9 +46,10 @@ class Placed:
         if person in self.seats:
             return self.seats[person]
         got = self.people.get(person)
-        if got is None or got.beside is None or away(self.roster, person, self.picture, self.facts):
+        if got is None or away(self.here, person, self.picture, self.facts):
             return None
-        return self._once(PersonTarget(person), got.beside, True)
+        beside = got.beside
+        return self._once(PersonTarget(person), lambda: self.at.get(got.spot) if beside is None else self._of(beside, True))
 
     def piece(self, ident: str) -> Point | None:
         record = self.scene.get(ident)
@@ -55,14 +57,14 @@ class Placed:
             return None
         spot = spot_of(record, self.facts, self.work)
         if spot == "follows":
-            return self._once(PieceTarget(ident), record.goes_with[""], False)
+            return self._once(PieceTarget(ident), lambda: self._of(record.goes_with[""], False))
         return self.at.get(spot or "")
 
-    def _once(self, own: Company, target: Company, walks: bool) -> Point | None:
+    def _once(self, own: Company, found: Callable[[], Point | None]) -> Point | None:
         """Those next to the same place take turns to the right and the left of it, further out each time."""
         if own not in self._found:
             self._found[own] = None
-            there = self._of(target, walks)
+            there = found()
             if there is not None:
                 n = self._beside[there]
                 self._beside[there] += 1
@@ -81,7 +83,7 @@ class Placed:
         return self.at.get(moved(spot, self.instead, self.facts) if walks else spot)
 
     def figures(self) -> tuple[FigureView, ...]:
-        """Those who follow."""
+        """Those who have no seat."""
         found = ((person, got, self.person(person)) for person, got in self.people.items())
         return tuple(FigureView(person, got.piece, got.pose, *at) for person, got, at in found if at is not None)
 

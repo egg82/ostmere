@@ -13,7 +13,7 @@ from ...engine.core.ids import CardId
 from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
 from .company import Placed
-from .figures import Stand, seated, standing
+from .figures import Stand, seated, standing, whereabouts
 from .now import Now, focus
 from .pieces import shown
 
@@ -44,7 +44,7 @@ def town_name(catalogue: Catalogue, facts: Facts) -> str:
 
 
 def work_spot(catalogue: Catalogue, facts: Facts, running: Collection[CardId]) -> str | None:
-    """The spot of the running card, the newest one that has one. The catalogue holds the cards oldest first."""
+    """The spot of the newest of these cards that has one. The catalogue holds the cards oldest first."""
     spots = (first(card.spot, facts.holds) for ident, card in reversed([*catalogue.cards.items()]) if ident in running)
     return next((spot for spot in spots if spot is not None), None)
 
@@ -57,16 +57,19 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
         return None
     side = "day" if light in (Light.MORNING, Light.DAY) else "night"
     spots = _of(catalogue, "spots")
-    roster = dict(catalogue.people)
-    work = work_spot(catalogue, facts, now.running)
-    everyone = standing(roster, facts, side, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work)
+    here = whereabouts(catalogue)
+    spot_by = {person: work_spot(catalogue, facts, cards) for person, cards in now.running.items()}
+    work = {person: spot for person, spot in spot_by.items() if spot is not None}
+    everyone = standing(here, facts, side, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work)
     page = next((p for p in _of(catalogue, "pages") if _said(p.fields["picture"], facts) == name), None)
-    seats = seated(everyone, name, now.scene, spots).figures
+    there = seated(everyone, name, now.scene, spots)
+    seats = there.figures
+    anybodys = work_spot(catalogue, facts, {card for cards in now.running.values() for card in cards})
     at = {spot.id: point(spot.fields["at"]) for spot in spots if spot.fields["picture"] == name}
     instead = {spot.id: spot.instead for spot in spots}
     placed = Placed(facts, name, at, instead, catalogue.cards, shown(facts, side, _of(catalogue, "scene")),
-                    {p: got for p, got in everyone.items() if isinstance(got, Stand) and got.beside}, roster,
-                    {f.person: (f.x, f.y) for f in seats}, work)
+                    {**{p: got for p, got in everyone.items() if isinstance(got, Stand) and got.beside}, **there.crowded}, here,
+                    {f.person: (f.x, f.y) for f in seats}, anybodys)
     pieces = placed.pieces()
     figures = tuple(sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)))
     built = (first(catalogue.cards[card].spot, facts.holds) for card in now.built)
