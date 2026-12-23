@@ -26,18 +26,32 @@
 {"record": "i-1/ploughshare", "day": "blade", "night": null, "fit": "near", "wants": "the wire and nails round the blade"}
 {"record": "i-1/frost", "piece": "ground_frost", "day": "white", "night": "white", "fit": "near", "wants": "the bare ring widened to the warm stone, and thin by day"}
 {"record": "i-1/ground_glow", "piece": "crack_glow", "day": null, "night": "red", "fit": "best", "wants": null}
+{"record": "i-2/fog", "piece": "fog_layers", "day": [{"when": "seen:CO2", "state": "thin"}, {"when": "always", "state": "thick"}], "night": [{"when": "seen:CO2", "state": "thin"}, {"when": "always", "state": "thick"}], "fit": "near", "wants": "thickest towards the gap, and the firelight stopping a few steps out at night"}
 {"record": "i-2/wet_wood", "day": "film", "night": "film", "fit": "near", "wants": "the sticks under the wet film"}
 {"record": "i-2/dry_wood_row", "day": "round_roof", "night": "round_roof", "fit": "near", "wants": "the pale dry row of wood under the roof"}
+{"record": "i-2/wood_cover", "piece": "pegged_pelts", "day": "pelt", "night": "pelt", "fit": "near", "wants": "two pelts laid over the wood, with stones on the corners"}
 {"record": "i-2/soft_wood", "day": "wet", "night": "wet", "fit": "near", "wants": "steam at night"}
+{"record": "i-2/deer_kill", "piece": "track_kill", "day": "kill", "night": null, "fit": "best", "wants": null}
+{"record": "i-2/ring_prints", "piece": "print_ring", "day": "ring", "night": null, "fit": "near", "wants": "the ring widened to go right round the camp"}
 {"record": "i-2/wet_stick", "day": null, "night": "unlit", "fit": "near", "wants": "the steam and then the small flame in turn"}
 {"record": "i-2/pale_ash", "day": "hand", "night": "hand", "fit": "near", "wants": "the small heap beside the hand shape"}
 {"record": "i-2/log_row", "day": "wet", "night": "wet", "fit": "near", "wants": "the pale dry logs by the stone among the dark ones"}
 {"record": "i-2/lucys_shovel", "day": "shovel", "night": "shovel", "fit": "best", "wants": null}
+{"record": "i-2/short_stool", "piece": "office_furniture", "day": "stool", "night": "stool", "fit": "best", "wants": null}
 {"record": "i-2/cot", "day": "bare", "night": "bare", "fit": "near", "wants": "the pelt only at its condition, and the sleeper on it"}
 {"record": "i-2/cord_basket", "day": "fill_1", "night": "fill_1", "fit": "near", "wants": "the amount of cord at which each fill shows"}
 {"record": "i-2/short_wall", "day": "short", "night": "short", "fit": "near", "wants": "the whole wall, for after a move"}
 {"record": "i-2/seed_cloth", "day": "seeded", "night": "cloth", "fit": "near", "wants": "the cloth tied up"}
+{"record": "i-2/beds_stone", "piece": "turned_beds", "day": [{"when": "stage:seed_ground>=2 | stage:seed_ground_again>=2", "state": "stage_2"}, {"when": "stage:seed_ground>=1 | stage:seed_ground_again>=1", "state": "stage_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:seed_ground>=2 | stage:seed_ground_again>=2", "state": "stage_2"}, {"when": "stage:seed_ground>=1 | stage:seed_ground_again>=1", "state": "stage_1"}, {"when": "always", "state": null}], "fit": "near", "wants": "stones edging the beds, two or three beds a stage"}
+{"record": "i-2/beds_stream", "piece": "turned_beds", "day": [{"when": "stage:seed_ground>=2 | stage:seed_ground_again>=2", "state": "stage_2"}, {"when": "stage:seed_ground>=1 | stage:seed_ground_again>=1", "state": "stage_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:seed_ground>=2 | stage:seed_ground_again>=2", "state": "stage_2"}, {"when": "stage:seed_ground>=1 | stage:seed_ground_again>=1", "state": "stage_1"}, {"when": "always", "state": null}], "fit": "near", "wants": "stones edging the beds, two or three beds a stage"}
+{"record": "i-2/bed_pelt", "piece": "pegged_pelts", "day": "pelt", "night": "pelt", "fit": "near", "wants": "the stones weighting it"}
+{"record": "i-2/pegged_pelt", "piece": "pegged_pelts", "day": "pelt", "night": "pelt", "fit": "best", "wants": null}
+{"record": "i-2/ridge_row", "piece": "ridge_shapes", "day": "row", "night": null, "fit": "near", "wants": "all but one of the shapes going while it is watched"}
+{"record": "i-2/ridge_wolf", "piece": "wolf_low", "day": "sitting", "night": null, "fit": "best", "wants": null}
+{"record": "i-2/smoking_rack", "piece": "smoking_rack", "day": "plain", "night": "plain", "fit": "near", "wants": "three rows that fill one at a time, with smoke under them, lit from under at night"}
+{"record": "i-2/bare_rack", "piece": "smoking_rack", "day": "plain", "night": "plain", "fit": "near", "wants": "one pole down, and prints behind it"}
 {"record": "i-2/spear_up", "day": "head", "night": "head", "fit": "near", "wants": "a whole spear leaning, with the broad head as well as the thin one"}
+{"record": "i-2/eyes", "piece": "night_eyes", "day": null, "night": "eyes", "fit": "near", "wants": "one pair fewer on hunt_went=won"}
 {"record": "i-2/sick_bowl", "day": "one", "night": "one", "fit": "best", "wants": null}
 {"record": "i-3/near_snares", "day": "knot_1", "night": null, "fit": "near", "wants": "bitten empty loops"}
 {"record": "i-3/steep_roofs_up", "day": "plank_whole", "night": "plank_whole", "fit": "near", "wants": "the ash banked beside the roof"}
