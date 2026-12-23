@@ -109,6 +109,7 @@ line = ["line 0 0 26 2 ink", "line 26 2 60 0 ink"]
 cord = ["line 0 0 10 2 ink", "line 10 2 22 0 ink", "line 22 0 30 3 ink", "line 0 1 10 3 bark", "line 10 3 22 1 bark", "line 22 1 30 4 bark"]
 tuft = ["line 0 0 5 6 ink", "line 3 0 5 6 bark", "line 6 0 5 6 ink", "line 9 1 5 6 bark", "rect 3 1 cord | at 4 6"]
 comb = ["rect 10 3 bone", "rect 1 4 bone | each 0,3 2,3 4,3 6,3 9,3", "rect 10 1 straw | at 0 2"]
+rope_hung = ["rect 2 22 bark | each 0,0 40,0", "line 1 2 20 8 cord", "line 20 8 41 2 cord", "line 1 3 20 9 wooddark", "line 20 9 41 3 wooddark", "line 8 6 8 16 cord", "line 9 6 9 16 wooddark", "rect 1 1 water | each 8,18 20,11 30,9"]
 
 [ore]
 _red = "1 | mul 0.95 0.72 0.72"
@@ -146,6 +147,14 @@ _cover = ["rect 20 7 hide2", "rect 20 1 hide3", "rect 1 7 hide3 | each 5,0 14,0"
 small_green_covered = ["small_green", "_cover | at 6 2"]
 small_bare_covered = ["small_bare", "_cover | at 6 2"]
 small_white_covered = ["small_white", "_cover | at 6 2"]
+_cut = ["small_green", "rect 8 7 wooddark | at 22 3", "rect 1 2 green | each 23,6 26,7 28,5"]
+four = "_cut | each 0,0 36,0 0,16 36,16"
+_cut_covered = ["_cut", "_cover | at 6 2"]
+four_covered = "_cut_covered | each 0,0 36,0 0,16 36,16"
+_barley = ["_soil", "sown_beds.green | trim | size 26 14 | at 3 -5"]
+barley_four = "_barley | each 0,0 36,0 0,20 36,20"
+_barley_covered = ["_barley", "_cover | at 6 2"]
+barley_covered = "_barley_covered | each 0,0 36,0 0,20 36,20"
 
 [frost_things]
 _bucket = "2 | sub 0 0 18 17"

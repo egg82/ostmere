@@ -37,6 +37,13 @@ half = ["1 | sub 0 9 15 13 | at 0 4", "1 | sub 1 6 13 4 | upend | at 1 3"]
 small = "2 | swap yellow linen | size 11 11"
 stack = ["1 | at 8 -13", "1 | row 2 15 | at 0 0"]
 marked = ["1", "rect 11 1 bark | at 2 12"]
+_one = "stack | size 11 13"
+n6 = "_one | each 0,0 12,0 24,0 36,0 48,0 60,0"
+n5 = "_one | each 0,0 12,0 24,0 36,0 48,0"
+n4 = "_one | each 0,0 12,0 24,0 36,0"
+n3 = "_one | each 0,0 12,0 24,0"
+n2 = "_one | each 0,0 12,0"
+n1 = "_one"
 
 [torn_sack]
 torn = ["1", "line 3 9 6 13 ink", "line 6 13 4 17 ink", "line 4 9 7 13 ink", "line 7 13 5 17 ink", "rect 2 1 straw | each 2,21 5,22 9,22 0,22 7,23"]

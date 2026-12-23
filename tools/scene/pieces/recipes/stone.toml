@@ -43,6 +43,13 @@ lit = ["bare", "oval 84 44 glow | fade 0.18 | at 22 6", "oval 48 26 flame | fade
 _stool = "office_furniture.stool | size 10 11"
 sickbed = ["cot", "_stool | at 46 3"]
 sickbed_lamp = ["sickbed", "lamp_rack.lamp | at 47 -3"]
+_head = ["oval 7 7 hide2 | at 3 0", "rect 11 8 linen | at 1 6"]
+_sleeper = ["oval 6 6 hide2 | at 4 3", "rect 26 5 hide3 | at 10 4"]
+_cot = "cot | size 40 12"
+sick_row = ["_cot | each 0,8 46,8 92,8", "_head | each 4,0 50,0 96,0"]
+sick_row_asleep = ["_cot | each 0,8 46,8 92,8", "_sleeper | each 0,4 46,4 92,4"]
+child_bed = "cot | size 30 11"
+child_bed_taken = ["child_bed", "_sleeper | size 24 6 | at 1 -1"]
 
 [stone_and_iron_doors]
 _rock = "2 | trim"
@@ -72,6 +79,9 @@ carved = ["_slab", "3 | sub 0 0 16 12 | trim | ramp stone | at 4 4"]
 papers = ["4 | each 0,2 13,0 7,8", "ring 34 28 red | at -2 -2"]
 dry = ["oval 100 70 earth | fade 0.8", "in_floor | at 18 12"]
 frosted_floor = "in_floor | dust frost 3 | speck frost 0.15"
+_blanket = ["rect 22 12 hide2", "rect 22 1 hide3", "rect 1 12 hide3 | each 6,0 15,0"]
+blanketed = ["in_floor", "_blanket | each 5,5 36,13"]
+blanketed_red = ["rect 66 33 ember1 | fade 0.7 | at -1 1", "blanketed"]
 
 [bare_line]
 line = "1 | turn | sub 3 0 40 16 | ramp earth | row 4 40"

@@ -78,6 +78,7 @@ barred = ["_plain", "rect 30 4 wood | at -1 12", "rect 30 1 woodlight | at -1 12
 warded = ["1", "line 0 31 27 31 ink"]
 burned = ["rect 24 26 ink | at 2 2", "1 | ramp char | clear 9 4 5 17 | clear 18 13 5 13 | speck stonedark 0.05"]
 half_rebuilt = "2 | sub 13 10 26 16"
+cellar_open = ["latched", "rect 18 24 ink | at 5 3", "rect 5 24 wooddark | at 1 3"]
 
 [small_huts]
 _roof = "1 | sub 0 0 92 54 | clear 0 0 8 24 | clear 85 0 7 24 | clear 0 47 92 7"

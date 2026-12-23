@@ -14,6 +14,22 @@ meat = "1"
 _stake = "1 | sub 2 0 4 12"
 knot_1 = ["_stake", "line 3 3 7 5 wire", "ring 9 8 wire | at 6 4", "rect 2 2 cord | at 2 3"]
 knot_2 = ["_stake", "line 3 3 7 5 wire", "ring 9 8 wire | at 6 4", "rect 2 1 cord | at 3 5", "rect 1 3 cord | at 2 3"]
+_grey = "knot_1 | ramp stone"
+_down = ["rect 11 2 stone2", "rect 11 1 stone3 | at 0 2"]
+_new = ["rect 11 2 woodlight", "rect 11 1 bark | at 0 2"]
+_mud = ["oval 15 6 mud", "_new | at 2 2"]
+_wire = "rect 50 1 white"
+old_three = ["_grey | each 0,0 19,3 38,1", "_down | at 54 11"]
+new_one = ["knot_1", "_grey | each 19,3 38,1"]
+new_two = ["knot_1 | each 0,0 19,3", "_grey | at 38 1"]
+new_three = "knot_1 | each 0,0 19,3 38,1"
+new_one_torn = ["new_one", "_mud | each 6,14 28,15"]
+new_two_torn = ["new_two", "_mud | each 6,14 28,15"]
+new_one_wire = ["new_one", "_wire | at 3 4"]
+new_two_wire = ["new_two", "_wire | at 3 4"]
+new_three_wire = ["new_three", "_wire | at 3 4"]
+new_one_torn_wire = ["new_one_torn", "_wire | at 3 4"]
+new_two_torn_wire = ["new_two_torn", "_wire | at 3 4"]
 
 [hand_quern]
 _slab = "1 | sub 0 0 16 16 | trim | size 18 9 | ramp stone"
@@ -32,6 +48,8 @@ _sack = "sacks.stack | ramp char | size 14 18"
 loading = ["whole", "black_ash.heap | size 18 12 | at 8 -2", "_sack | at 36 4"]
 covered = ["whole", "shape_under_sacking.shape | size 32 13 | at 4 2", "rect 1 6 cord | each 10,13 30,9"]
 tailboard_down = ["whole", "rect 5 9 wooddark | at 31 11", "rect 3 7 wood | at 32 12", "rect 3 1 woodlight | each 32,14 32,17"]
+_barrow = "one_wheel"
+barrow = ["_barrow", "cut_stones.small_heap | size 11 7 | at 14 5"]
 
 [iron_tools]
 _plank = "4 | halve"
