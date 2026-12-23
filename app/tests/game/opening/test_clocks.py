@@ -4,7 +4,7 @@ import random
 from dataclasses import replace
 from fractions import Fraction
 
-from ashfall_app.design.cards import Again
+from ashfall_app.design.cards import Again, Mark
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import BeatId
 from ashfall_app.design.records import Screen
@@ -14,8 +14,8 @@ from ashfall_app.game.actions import SaveMix, Send, Why
 from ashfall_app.game.api import Done, act, advance, view, visit
 from ashfall_app.game.save import Save
 from tests.economy.small import DAY, HOUR
-from tests.game.joined import book, job, start
-from tests.story.small import beat
+from tests.game.joined import book, job, stands, start
+from tests.story.small import beat, sets
 
 CLOCK, RACK = CardId("clock"), CardId("rack")
 MADE = replace(
@@ -71,3 +71,18 @@ def test_a_cut_anywhere_gives_the_same_save() -> None:
     for stop in sorted(random.Random(3).sample(range(1, end), 25)):
         save = advance(save, MADE, stop).save
     assert advance(save, MADE, end).save == whole
+
+
+def test_one_with_stages_is_listed_until_its_last_and_marks_only_then() -> None:
+    thrice = replace(MADE.cards[RACK], stages=3, marks=(Mark(ALWAYS, sets(built=True)),))
+    made = replace(MADE, cards={**MADE.cards, RACK: thrice})
+    save = visit(start(made), made, HOUR, True).save
+    for n in range(1, 4):
+        assert not stands(save, "built") and RACK in {card.card for card in view(save, made).cards}
+        got = act(save, made, HOUR + 100 * n, Send(RACK, ()), save.actions)
+        assert isinstance(got, Done)
+        save = visit(got.save, made, HOUR + 100 * n + 99, True).save
+        assert save.economy.cards[RACK].stage == n
+    assert stands(save, "built") and RACK not in {card.card for card in view(save, made).cards}
+    over = act(save, made, HOUR + 500, Send(RACK, ()), save.actions)
+    assert not isinstance(over, Done) and over.why is Why.GONE

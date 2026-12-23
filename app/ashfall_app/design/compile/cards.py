@@ -68,8 +68,6 @@ class Cards:
             self.left(r), told(r["pays"]), r.get("passes", False))
 
     def timed(self, r: Json) -> None:
-        if r.get("again") == "tap" and r["stages"] is not None:
-            raise ValueError("a card tapped again and again has no last stage: `stages` is null")
         if not r.get("passes"):
             return
         if named := [key for key in NOT_WITH_PASSES if r.get(key)]:
