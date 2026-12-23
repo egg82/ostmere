@@ -11,13 +11,13 @@ def needs_of(src: Source) -> tuple[Need, ...]:
     def need(at: str, r: Json) -> Need:
         fill, slows = r["fill"], r["slows"]
         return Need(StoreId(r["need"]), _fill(src, at, fill) if fill else None,
-                    NeedSlows(StateId(slows["state"]), src.when(slows["when"]), exact(slows["hands"])) if slows else None,
-                    _told(src, r))
+                    NeedSlows(StateId(slows["state"]), src.opened(at, src.when(slows["when"])), exact(slows["hands"])) if slows else None,
+                    _told(src, at, r))
 
     return tuple(n for _, n in src.each("needs", need))
 
 
-def _told(src: Source, r: Json) -> NeedTold:
+def _told(src: Source, at: str, r: Json) -> NeedTold:
     """The number is the slower hands' or a rate's, whichever the state changes."""
     told, slows = r["told"], r["slows"]
     if (told["rate"] is None) == (slows is None):
@@ -25,7 +25,7 @@ def _told(src: Source, r: Json) -> NeedTold:
     by = [slows["hands"]] if slows else [row["amount"] for _, row in src.rows["rates"] if row["id"] == told["rate"]]
     if len(by) != 1:
         raise ValueError(f"{told['rate']} names {len(by)} rates")
-    return NeedTold(StateId(told["state"]), src.when(told["opens"]), Tone(told["tone"]), exact(by[0]))
+    return NeedTold(StateId(told["state"]), src.opened(at, src.when(told["opens"])), Tone(told["tone"]), exact(by[0]))
 
 
 def _fill(src: Source, at: str, r: Json) -> NeedFill:
