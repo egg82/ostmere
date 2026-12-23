@@ -11,6 +11,8 @@ from ashfall_app.design.ids import PlaceId, StretchId, SumId
 from ashfall_app.design.records import Blank, Line, Slot, StateDef, StateKind
 from ashfall_app.design.sum_language import Count
 from ashfall_app.engine.core.ids import LineKey, StoreId
+from ashfall_app.game.calendar import Asks
+from ashfall_app.game.known import Seam
 from ashfall_app.game.page import Page
 from ashfall_app.game.save import Save
 from ashfall_app.game.visits import LookedIn
@@ -147,17 +149,16 @@ def test_en72_over_the_readers_visits_nobody_hears_a_line_twice_or_too_many(made
     assert stretch in STRETCHES
     once = {x.id: (x.stretch, x.seq, x.where) for where in (Slot.CHATTER, Slot.NAG, Slot.JOURNAL, Slot.SCREEN)
             for x in made.lines[where]}
-    heard: dict[str, object] = {"said": frozenset[LineKey](), "journal": tuple[Said, ...]()}
+    heard, journal = frozenset[LineKey](), tuple[Said, ...]()
     told: list[list[LineKey]] = []
     game = reader_visits.visit
 
-    def carried(save: Save, book: Catalogue, *rest: object) -> LookedIn:
-        story = save.story
-        story = replace(story, said=(story.said - once.keys()) | heard["said"], journal=heard["journal"])  # type: ignore[operator, arg-type]
-        got = game(replace(save, story=story, page=Page()), book, *rest)  # type: ignore[arg-type]
-        heard["said"] = got.save.story.said & once.keys()
-        pages = got.save.story.journal[len(story.journal):]
-        heard["journal"] = got.save.story.journal
+    def carried(save: Save, book: Catalogue, now: int, asks: Asks, seam: Seam) -> LookedIn:
+        nonlocal heard, journal
+        story = replace(save.story, said=(save.story.said - once.keys()) | heard, journal=journal)
+        got = game(replace(save, story=story, page=Page()), book, now, asks, seam)
+        heard, pages = got.save.story.said & once.keys(), got.save.story.journal[len(journal):]
+        journal = got.save.story.journal
         told.append([x.line for x in (*got.lines, *got.notes, *pages) if x.line in once])
         return got
 
