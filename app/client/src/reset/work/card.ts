@@ -1,6 +1,7 @@
 // One card: closed, its name, its place and the one thing that matters now (SC23); a tap opens it where it is.
 import { el, setText } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
+import { endedNodes } from "../party/ended";
 import { factOf, type Card } from "./facts";
 import type { Looked } from "./looked";
 import { mark, markOf } from "./mark";
@@ -11,6 +12,8 @@ export class CardRow {
   readonly head = el("button", "card-head");
   private readonly name = el("span", "card-name");
   private readonly under = el("span", "card-under");
+  /** How its last job ended, seen with the card closed too (SC31). */
+  private readonly ended = el("div", "card-ended");
   private readonly body = el("div", "card-body");
   private parts: Part[] = [];
   private shown: { card: Card; view: View } | null = null;
@@ -24,7 +27,7 @@ export class CardRow {
     this.head.append(this.name, this.under);
     title.append(this.head);
     this.body.hidden = true;
-    this.node.append(title, this.body);
+    this.node.append(title, this.ended, this.body);
     this.head.addEventListener("click", () => { this.toggle(id); });
   }
 
@@ -45,6 +48,8 @@ export class CardRow {
     said.append(el("span", "fact-words", fact.text));
     this.under.replaceChildren(place, " ", said);
     this.node.classList.toggle("marked", changes.size > 0);
+    this.ended.replaceChildren(...endedNodes(ctx, view, card.card));
+    this.ended.hidden = this.ended.childElementCount === 0;
     if (this.open) for (const p of this.parts) p.draw({ card, view, changes });
   }
 

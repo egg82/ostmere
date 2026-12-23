@@ -2,6 +2,8 @@
 // view, so one that holds a control keeps the control's node. To add one, write it in a file of its own and add its row to PARTS.
 import { el } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
+import { boardPart } from "../party/board";
+import { settingsPart } from "../party/settings";
 import type { Card } from "./facts";
 import type { Change } from "./looked";
 import { stagesPart } from "./stages";
@@ -20,5 +22,5 @@ function wordsPart(): Part {
   return { node, draw: ({ card }) => { node.replaceChildren(...card.paragraphs.map((p) => el("p", "", p))); } };
 }
 
-/** How a job ended goes first, settings and the party board before the button (SC27 to SC31). */
-export const PARTS: readonly ((ctx: ScreenContext) => Part)[] = [wordsPart, stagesPart, whoPart, tapPart];
+/** Settings and the party board go before the button (SC27 to SC30). */
+export const PARTS: readonly ((ctx: ScreenContext) => Part)[] = [wordsPart, stagesPart, whoPart, settingsPart, boardPart, tapPart];

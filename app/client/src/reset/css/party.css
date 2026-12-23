@@ -1,0 +1,87 @@
+/* Sending people, a card's settings, and how a job ended (party/). The people sit on hairlines, as the cards do. */
+.party-board { display: contents; }   /* so its foot stands at the foot of the screen for as long as any of the open card is on it */
+.party-board > * { margin-top: .35rem; }
+.party-board > .part-title { margin: 1.1rem 0 0; font-size: var(--t-story); color: var(--ink-hi); }
+.party-size { font-variant-numeric: tabular-nums; color: var(--ink-hi); }
+.could-go-list, .outcomes, .hurts, .setting-places { list-style: none; margin: 0; padding: 0; }
+.party-board > .could-go-list { margin: .6rem -1rem 0; border-top: 1px solid var(--rule); }
+.could-go { border-bottom: 1px solid var(--rule); }
+.person { display: flex; align-items: flex-start; gap: .6rem; width: 100%; min-height: 2.75rem; padding: .45rem 1rem; box-sizing: border-box; border: 0; cursor: pointer; text-align: left; font: inherit; line-height: 1.3; color: var(--ink); background: transparent; scroll-margin: 4rem 0 50dvh; }
+.person:hover { background: var(--press); }
+.person > .face { width: 2rem; height: 2rem; }
+.person-box { flex: none; position: relative; width: 1.15rem; height: 1.15rem; margin-top: .4rem; box-sizing: border-box; border: 2px solid var(--ink-dim); border-radius: 2px; }
+.person[aria-pressed="true"] { background: var(--press); box-shadow: inset 3px 0 0 var(--ember-hot); }
+.person[aria-pressed="true"] > .person-box { border-color: var(--ember-hot); background: var(--ember-hot); }
+.person[aria-pressed="true"] > .person-box::after { content: ""; position: absolute; left: .28rem; top: .05rem; width: .25rem; height: .5rem; border: solid var(--on-ember); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.person-words { flex: 1 1 0; min-width: 0; align-self: center; }
+.person-name { color: var(--ink-hi); font-weight: 500; }
+.person-under { display: block; font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
+.person[aria-disabled="true"] { cursor: default; }
+.person[aria-disabled="true"] > .person-box { border: 1px dashed var(--ink-dim); }
+.could-go.kept > .person[aria-disabled="true"] > .person-box { height: 0; margin-top: .95rem; border: 0; border-top: 2px solid var(--ink-dim); }
+.could-go.kept > .person[aria-disabled="true"] .person-name { font-weight: 400; color: var(--ink-dim); }
+.could-go.kept > .person[aria-disabled="true"] > .face { filter: grayscale(1); opacity: .55; }
+.why-kept { display: block; color: var(--ink); }
+.with-them { display: flex; flex-wrap: wrap; gap: .1rem .3rem; }
+.figure { display: inline-flex; align-items: center; gap: .3rem; min-width: 4rem; font-weight: 700; color: var(--ink-hi); }
+.figure.same { font-weight: 400; color: var(--ink-dim); }
+.letter { flex: none; display: inline-grid; place-items: center; min-width: 1.2em; height: 1.2em; box-sizing: border-box; border: 1px solid var(--ink-dim); border-radius: 2px; font-size: .75rem; font-weight: 400; line-height: 1; color: var(--ink); }
+.only-then { display: block; color: var(--ink-hi); }
+
+.party-foot { position: sticky; z-index: 2; bottom: var(--bar-h); margin: .9rem -1rem -1rem; padding: .6rem 1rem .75rem; background: var(--bg); border-top: 1px solid var(--ink-dim); }
+.party-board > .party-foot { margin-top: .9rem; }
+.outcomes { max-height: 28dvh; overflow-y: auto; }
+.outcome { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; column-gap: .5rem; padding: .1rem 0 .25rem; line-height: 1.25; }
+.outcome > .letter { align-self: start; margin-top: .15em; }
+.outcome-n { font-weight: 700; color: var(--ink-hi); font-variant-numeric: tabular-nums; }
+.chance { grid-column: 2 / 4; height: 4px; margin-top: .15rem; background: var(--track); position: relative; }
+.chance::before { content: ""; position: absolute; inset: 0; background: var(--ink-dim); transform: scaleX(var(--full)); transform-origin: 0 0; }
+.unknown { color: var(--ink-hi); font-style: italic; }
+.card-body .party-foot > p { margin-top: .3rem; }
+.party-trip { font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
+.party-note { font-weight: 500; color: var(--ink-hi); }
+.party-foot > .main-button { width: 100%; margin-top: .5rem; }
+.party-foot > .main-button[aria-disabled="true"] { cursor: default; color: var(--ink-dim); background: var(--raise); box-shadow: inset 0 0 0 1px var(--ink-dim); }
+
+.setting + .setting { margin-top: 1rem; }
+.setting-place { color: var(--ink-hi); font-weight: 500; }
+.choices { display: flex; flex-wrap: wrap; gap: .4rem; }
+.choices.told { display: grid; }
+.choice { position: relative; min-height: 2.75rem; min-width: 2.75rem; padding: .4rem .75rem .4rem 2rem; box-sizing: border-box; border: 0; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--ink-dim); cursor: pointer; text-align: left; font: inherit; line-height: 1.3; color: var(--ink); background: var(--bg); }
+.choice:hover { background: var(--press); }
+.choice::before { content: ""; position: absolute; left: .7rem; top: 1.05rem; width: .7rem; height: .7rem; box-sizing: border-box; border: 2px solid var(--ink-dim); border-radius: 50%; }
+.choice[aria-pressed="true"] { background: var(--press); box-shadow: inset 0 0 0 2px var(--ember-hot); }
+.choice[aria-pressed="true"]::before { border-color: var(--ember-hot); background: var(--ember-hot); box-shadow: inset 0 0 0 2px var(--press); }
+.choice[aria-busy="true"] { box-shadow: inset 0 0 0 2px var(--ink-dim); cursor: progress; }
+.choice-name { display: block; font-weight: 500; color: var(--ink-hi); }
+.choice-effect { display: block; font-size: var(--t-meta); }
+.effects { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .15rem .75rem; margin: 0; font-size: var(--t-meta); }
+.effects > dt { color: var(--ink-hi); font-weight: 500; }
+.effects > dd { margin: 0; }
+.setting-row { padding: .6rem 0; border-bottom: 1px solid var(--rule); }
+.setting-row > .choices { margin-top: .35rem; }
+.card-body .counts-from { margin-top: .5rem; font-size: var(--t-meta); }
+
+.card-ended { padding: 0 1rem .75rem; }
+.ended { padding: .6rem .8rem .7rem; border-left: 3px solid var(--ink-dim); background: var(--raise); }
+.ended + .ended { margin-top: .5rem; }
+.ended.hurt { border-left-color: var(--alarm); }
+.ended-title { margin: 0 0 .4rem; }
+.ended-title > .part-title { display: block; margin: 0; }
+.ended-as { font-size: var(--t-story); font-weight: 500; color: var(--ink-hi); }
+.ended > .said { animation: none; margin-top: .4rem; }
+.ended > .said > .words { font-size: var(--t-body); }
+.hurts { margin-top: .6rem; border-top: 1px solid var(--rule); }
+.hurt-one { display: flex; align-items: center; gap: .6rem; padding-top: .45rem; }
+.hurt-until { display: block; font-size: var(--t-meta); color: var(--ink-hi); }
+.hurt-until::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .45em; background: var(--alarm); clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
+.gone-name { margin: 0; padding: .5rem 1rem .35rem; }
+:is(.person, .choice):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+
+@media (min-width: 48rem) {
+  .could-go-list { display: grid; grid-template-columns: 1fr 1fr; }
+  .party-foot { bottom: 0; }
+  .party-foot > .main-button { width: auto; min-width: 12rem; }
+  .setting-row { display: grid; grid-template-columns: 14rem minmax(0, 1fr); align-items: center; column-gap: 1rem; }
+  .setting-row > .choices { margin-top: 0; }
+}

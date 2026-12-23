@@ -3,13 +3,18 @@ import type { Wire } from "../../api/reset";
 import { items } from "./amounts";
 import type { ScreenContext } from "./screen";
 
-/** A save that had moved on; else the written reason, what is short and who can't go; else that it can't be done now. */
-export function whyNot(ctx: ScreenContext, got: Wire["Refused"]): string {
-  if (got.why === "stale") return ctx.word("moved_on");
-  const said = [
+/** The written reason, what is short and who can't go, each by itself. */
+export function reasons(ctx: ScreenContext, got: Pick<Wire["Refused"], "blocked" | "cannot_go">): string[] {
+  return [
     ...(got.blocked?.reason ? [got.blocked.reason] : []),
     ...(got.blocked?.short ?? []).map((s) => `${ctx.word("short_of", { item: s.name, n: items(s.units) })}.`),
     ...got.cannot_go.map((k) => (k.because === null ? k.name : `${k.name}: ${k.because}`)),
   ];
+}
+
+/** A save that had moved on; else the written reason, what is short and who can't go; else that it can't be done now. */
+export function whyNot(ctx: ScreenContext, got: Wire["Refused"]): string {
+  if (got.why === "stale") return ctx.word("moved_on");
+  const said = reasons(ctx, got);
   return said.length > 0 ? said.join(" ") : ctx.word("cant_now");
 }

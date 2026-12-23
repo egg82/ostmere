@@ -2,6 +2,7 @@
 // their places (SC24).
 import { el, keyed, place, rekey } from "../../ui/dom";
 import type { Tab, TabContext } from "../shell/home";
+import { goneNodes } from "../party/ended";
 import type { View } from "../shell/screen";
 import { CardRow } from "./card";
 import { going, type Card } from "./facts";
@@ -23,8 +24,9 @@ export function workPage(ctx: TabContext): Tab {
     const box = el("section", `work-group ${group}`);
     const title = el("h2", "group-title");
     const list = el("ul", "card-list");
-    box.append(title, list);
-    return { group, word, box, title, list };
+    const gone = el("ul", "card-list gone");
+    box.append(title, gone, list);
+    return { group, word, box, title, gone, list };
   });
   const empty = el("p", "work-empty");
   const standing = el("nav", "standing");
@@ -33,9 +35,9 @@ export function workPage(ctx: TabContext): Tab {
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
 
-  /** A card that is news this visit stays with the news until the player leaves the page. */
+  /** A card that is news this visit, or whose job has just ended, stays with the news until the player leaves the page. */
   const groupOf = (c: Card, view: View): Group =>
-    (looked.of(c.card).size > 0 ? "changed" : c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start");
+    (looked.of(c.card).size > 0 || (view.ended.some((e) => e.card === c.card) && !going(view, c)) ? "changed" : c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start");
 
   function draw(view: View): void {
     shown = view;
@@ -48,13 +50,15 @@ export function workPage(ctx: TabContext): Tab {
     rows = next;
     for (const g of groups) {
       const mine = cards.filter((c) => groupOf(c, view) === g.group);
-      g.title.replaceChildren(ctx.word(g.word), " ", el("span", "group-n", String(mine.length)));
-      g.box.hidden = mine.length === 0;
+      g.gone.replaceChildren(...(g.group === "changed" ? goneNodes(ctx, view) : []));
+      const n = mine.length + g.gone.childElementCount;
+      g.title.replaceChildren(ctx.word(g.word), " ", el("span", "group-n", String(n)));
+      g.box.hidden = n === 0;
       place(g.list, mine.map((c) => rows.get(c.card)!.node));
     }
     for (const c of cards) rows.get(c.card)!.draw(c, view);
-    empty.textContent = cards.length === 0 ? ctx.word("work_empty") : "";
-    empty.hidden = cards.length > 0;
+    empty.textContent = cards.length + view.ended.length === 0 ? ctx.word("work_empty") : "";
+    empty.hidden = empty.textContent === "";
     drawStanding(ctx, view, standing, places);
     steady();
   }

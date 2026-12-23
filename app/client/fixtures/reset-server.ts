@@ -2,6 +2,7 @@
 import type { Action } from "../src/reset/shell/actions";
 import type { Reply, Server } from "../src/reset/shell/server";
 import type { Wire } from "../src/api/reset";
+import { partyOf } from "./reset-party";
 
 const CATCHING_UP_MS = 4000;
 
@@ -14,7 +15,8 @@ export interface FixtureServer extends Server {
   readonly looked: string[];
 }
 
-/** Opens `payloads[0]`. Each scene reported, and each answer given, moves to the next of them, and after the last to `quiet`. A refusal next in line
+/** Opens `payloads[0]`. Each scene reported, and each answer given, moves to the next of them, and after the last to `quiet`. A party
+ * sent or a setting changed moves on too, while there is a next one. A refusal next in line
  * is the answer to whatever is asked, and its view is the save from then on. A payload that is a refusal, a party or a preview
  * is what is answered to one, over `quiet`. */
 export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): FixtureServer {
@@ -50,10 +52,17 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
       if (request.action.kind === "scene_shown" || request.action.kind === "answer") {
         waiting.shift();
         now = next?.kind === "view" ? next : quiet;
+      } else if (next?.kind === "view" && (request.action.kind === "send" || request.action.kind === "change_setting")) {
+        waiting.shift();
+        now = next;
       }
       return Promise.resolve(counted(now));
     },
-    party: () => (first.kind === "party" ? Promise.resolve(first) : Promise.reject(new Error("open party.json to be answered one"))),
+    party: ({ card, person_ids }) => {
+      if (first.kind === "party") return Promise.resolve(first);
+      if (now.kind !== "view") return Promise.reject(new Error("there is no view to ask of"));
+      return Promise.resolve({ kind: "party", party: partyOf(now.view, card, person_ids) });
+    },
     preview: () => (first.kind === "preview" ? Promise.resolve(first) : Promise.reject(new Error("open preview.json to be answered one"))),
     look: (request) => { looked.push(...request.card_ids); return Promise.resolve(); },
   };
