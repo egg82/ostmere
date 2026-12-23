@@ -130,8 +130,7 @@ def test_what_isnt_there_is_gone(action: Action) -> None:
     assert why(done(opened(), SaveMix(MixId("kept"), (), "kept")), action) is Why.GONE
 
 
-@pytest.mark.parametrize("action", [Send(CardId("walk"), (PersonId("worker"),)), Send(CardId("walk"), ()), PayBill(BillId("line")),
-                                    *(SetOrder(which, ()) for which in OrderList)])
+@pytest.mark.parametrize("action", [PayBill(BillId("line")), *(SetOrder(which, ()) for which in OrderList)])
 def test_what_isnt_built_yet_is_refused_by_name(action: Action) -> None:
     assert why(opened(), action) is Why.NOT_BUILT
 

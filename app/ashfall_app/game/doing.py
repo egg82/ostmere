@@ -24,6 +24,7 @@ from .calendar import since
 from .joint import facts_of, settled
 from .known import Seam
 from .save import Save
+from .show.picked import comes_off, picked
 
 WHOLE = 10_000
 SEASON = StateId("season")
@@ -97,16 +98,29 @@ def _setting(save: Save, catalogue: Catalogue, action: ChangeSetting, seam: Seam
 
 
 def _sent(catalogue: Catalogue, town: Town, action: Send) -> Change | Refusal:
-    """Only the tap that starts a card is built. Nobody can be sent before item E5 has parties leave, nor a card be started whose outcome
-    item E6 is to roll."""
     card = catalogue.cards.get(action.card)
     if card is None or not is_open(town, card):
         return Refusal(Why.GONE)
-    if isinstance(card.doer, ByParty) and not card.at_share or card.outcomes:
+    if isinstance(card.doer, ByParty) and not card.at_share:
+        return _party(town, card, card.doer, action.people)
+    if card.outcomes:
         return Refusal(Why.NOT_BUILT)
     if action.people:
         return Refusal(Why.BAD_SHAPE)
     return Sent(card.id) if _can_tap(town, card) else Refusal(Why.GONE)
+
+
+def _party(town: Town, card: Card, doer: ByParty, people: tuple[PersonId, ...]) -> Change | Refusal:
+    if not people and comes_off(town, card):
+        return Sent(card.id)
+    got = picked(town, card, people)
+    if isinstance(got, Refusal):
+        return got
+    if not people and card.stages is None and state_of(town.economy, card.id).trip:
+        return Refusal(Why.GONE if got.now.unsent else Why.NOT_BUILT)   # its own people would go again: the economy keeps no stop for them
+    if got.refusal is None and not people and doer.least:
+        return Refusal(Why.PARTY_SIZE)
+    return got.refusal or Sent(card.id, people)
 
 
 def _can_tap(town: Town, card: Card) -> bool:
