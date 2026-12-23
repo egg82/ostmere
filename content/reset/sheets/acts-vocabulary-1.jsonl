@@ -537,6 +537,7 @@
 {"field": "of", "value": "cart_stop", "what": "the carts a stop in the galleries ties up"}
 {"field": "of", "value": "city_end_lamps", "what": "the lamps at the ends of the city's streets"}
 {"field": "of", "value": "city_job", "what": "any card with `crosses`"}
+{"field": "of", "value": "deer", "what": "only deer"}
 {"field": "of", "value": "pupil_is", "what": "whoever the pupil is, the states iv-6 id"}
 {"field": "op", "value": "divide", "what": "divided by the amount; no record uses it yet"}
 {"field": "of", "value": "road_stretch", "what": "road_1, road_2 and road_3"}
