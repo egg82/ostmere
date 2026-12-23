@@ -72,14 +72,16 @@ def test_en12_a_hushed_line_plays_later() -> None:
 
 def test_en72_a_journal_page_and_a_note_are_written_once_as_each_becomes_true() -> None:
     lines = (line("page", Slot.JOURNAL, when=flag("on")), replace(line("page.n", Slot.JOURNAL), text=""),
-             line("note", Slot.SCREEN, when=flag("on")))
-    made = catalogue(lines=lines, states=(state("on"),))
+             line("note", Slot.SCREEN, when=flag("on")), line("next", Slot.JOURNAL, 2, when=flag("later")))
+    made = catalogue(lines=lines, states=(state("on"), state("later")))
     before = look(new(made), made, 1)
     assert (before.save.story.journal, before.notes) == ((), ())
     due = look(with_states(before.save, on=True), made, 1)
     assert [x.line for x in due.save.story.journal] == ["page"] and [x.line for x in due.notes] == ["note"] and said(due) == []
     after = look(due.save, made, 1)
     assert (after.save.story.journal, after.notes) == (due.save.story.journal, ())
+    more = look(with_states(after.save, later=True), made, 1)
+    assert [x.line for x in more.save.story.journal] == ["page", "next"]
 
 
 def test_en72_a_page_and_a_note_that_come_true_while_the_page_is_open_are_written_then() -> None:
@@ -113,7 +115,7 @@ def raided(save: Save, *places: str) -> Save:
 
 
 def test_en68_a_raid_is_told_by_the_latest_stretchs_line_that_holds_one_for_each() -> None:
-    lines = (line("old", Slot.RAID), line("new", Slot.RAID, at=TWO_ID, when=flag("late")))
+    lines = (line("old", Slot.RAID), line("new", Slot.RAID, 2, when=flag("late"), at=TWO_ID))
     made = catalogue(lines=lines, states=(state("late"),), second_opens=flag("on"))
     save = with_states(new(made), on=True, late=False)
     assert said(look(raided(save, "road"), made, 2)) == ["old"]
