@@ -9,6 +9,7 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.compile.checks_names import names
+from ashfall_app.design.conditions import ALWAYS, Not
 from ashfall_app.design.ids import BeatId, PlaceId, StateId
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId
@@ -19,7 +20,8 @@ from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.town import picture
 from ashfall_app.story.state import Since
-from tests.design.opening.opening_sheets import first_two
+from tests.design.design_sheets import compiled
+from tests.design.opening.opening_sheets import first_two, rows
 from tests.game.opening.test_handover import before, made, over
 
 LARDER = {"keeps": "outlives", "id": "larder", "until": "stage:clay_hearth>=1"}
@@ -86,3 +88,47 @@ def test_a_row_whose_until_cant_be_read_is_refused() -> None:
 
 def test_the_until_of_a_scene_records_row_may_read_a_later_stretch() -> None:
     assert [p for p in names(with_larder()) if "larder" in p and "clay_hearth" in p] == []
+
+
+BUILT = {"larder": "build_larder", "smoke_rack": "build_smoke_rack", "lean_to": "build_lean_to", "shelter": "build_shelter",
+         "woodstack": "build_woodstack", "fireback": "build_fireback"}
+"""Each record that is carried, and the card that builds it."""
+PIECE = {"larder": "opened_larder", "smoke_rack": "opened_rack", "lean_to": "opened_lean_to", "shelter": "opened_shelter",
+         "woodstack": "opened_woodstack", "fireback": "opened_fireback"}
+
+
+def ended(save: Save, name: str) -> Save | None:
+    """The save as ruling 527 says this one goes. None: it never does."""
+    match name:
+        case "larder": return put_so(save, states={"larder_burned": True})
+        case "smoke_rack": return put_so(save, "B7")
+        case "lean_to": return put_so(save, "map_sheet")
+        case "shelter": return put_so(save, "B16")
+        case "fireback": return put_so(save, stages={"clay_hearth": 1})
+        case _: return None
+
+
+def test_the_rows_are_those_of_the_ruling() -> None:
+    drawn_after = {r["id"] for r in rows("carried") if r["keeps"] == "outlives"} & {r["id"] for r in rows("scene")}
+    assert drawn_after == set(BUILT)
+
+
+@pytest.mark.parametrize("name", BUILT)
+def test_each_stands_before_and_after_the_hand_over_and_goes_at_its_until(name: str) -> None:
+    book, was = compiled(), put_so(before("base"), stages={BUILT[name]: 1})
+    now = over(was)
+    assert PIECE[name] in drawn(was, book) and PIECE[name] in drawn(now, book)
+    gone = ended(now, name)
+    assert gone is None or PIECE[name] not in drawn(gone, book)
+
+
+@pytest.mark.parametrize("name", BUILT)
+def test_what_was_never_built_isnt_drawn_after_it(name: str) -> None:
+    assert PIECE[name] not in drawn(over(put_so(before("base"), stages={BUILT[name]: 0})), compiled())
+
+
+def test_the_woodstack_never_goes() -> None:
+    now = over(put_so(before("base"), stages={"build_woodstack": 1}))
+    row = next(r for r in compiled().carried if r.id == "woodstack")
+    assert row.until == Not(ALWAYS)
+    assert "opened_woodstack" in drawn(put_so(now, *compiled().beats), compiled())

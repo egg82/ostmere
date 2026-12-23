@@ -97,8 +97,6 @@ def _atom(word: str, op: str | None, val: str | None, text: str) -> Atom:
 @functools.lru_cache(maxsize=None)
 def parse(text: str) -> Node:
     """The condition as a tree. Raises BadCondition."""
-    if text.strip() == "always":
-        return ALWAYS
     tokens = _tokens(text)
     node, rest = _either(tokens, text)
     if rest:
@@ -129,7 +127,7 @@ def _one(tokens: list[str | Atom], text: str) -> tuple[Node, list[str | Atom]]:
         raise BadCondition(f"ends too soon: {text!r}")
     head, rest = tokens[0], tokens[1:]
     if isinstance(head, Atom):
-        return head, rest
+        return ALWAYS if head == Atom("state", "always") else head, rest
     if head == "!":
         node, rest = _one(rest, text)
         return Not(node), rest

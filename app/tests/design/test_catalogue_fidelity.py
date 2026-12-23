@@ -63,7 +63,7 @@ def over(at: str, name: str) -> list[Any]:
 
 def own(at: str, got: Any, bars: Iterable[Any], name: str = "") -> Any:
     """The record's own condition: the stretch's part in front, and behind it the later stretches' bars and what ends it, are checked and
-    taken off. `name` is a card's or a rate's."""
+    taken off. `name` is a card's, a rate's or a scene record's."""
     found, front, behind = (list(every(c)[1]) if every(c)[0] == "and" else [c] for c in (got, gate(at), every(*bars, *over(at, name))))
     assert found[:len(front)] == front and found[len(found) - len(behind):] == behind, at
     return every(*found[len(front):len(found) - len(behind)])
@@ -290,7 +290,7 @@ def page(kind: str) -> Iterable[Pair]:
         assert s.id == name
         opens = want.pop("opens", None)
         want |= {"when": want.pop("when", opens or every())}
-        yield name, full(want), full(back.screen(s) | {key: r[key], "when": own(at, back.when(s.when), ()) if at else back.when(s.when)})
+        yield name, full(want), full(back.screen(s) | {key: r[key], "when": own(at, back.when(s.when), (), r[key] if kind == "scene" else "") if at else back.when(s.when)})
 
 
 KINDS: dict[str, Callable[[], Iterable[Pair]]] = {
