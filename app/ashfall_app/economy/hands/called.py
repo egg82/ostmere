@@ -1,20 +1,25 @@
 """A rule or the head of the queue that taps a card, in the opening alone (rulings 462 and 463)."""
 from dataclasses import replace
+from functools import partial
 
 from ...design.cards import Card
 from ...design.ids import PLAYER
-from ...engine.core.ids import CardId
+from ...engine.core.ids import CardId, StoreId
 from ..cards import Wait, started, state_of, waits
+from ..shares import Table
 from ..stages import finished, under_way
-from ..state import Day, Economy, Queued, QueuedTap, TapRule
-from ..stores import Town, amount_in
+from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
+from ..stores import Town
 from .by_share import can_share, lent
-from .mixes import Runs, retired_in, runs
+from .heads import controlling
+from .line_runs import begin_turns, can_begin, full_at as full_at, left, let_go, queue_at as queue_at, running, untapped
+from .mixes import Runs, levels, queued_mix, retired, retired_in, runs, shares_of
+from .until import done_turns, is_there
 
 
-def begins(town: Town) -> Economy:
-    """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the head of the queue."""
-    for step in (_left, _handed, started, called, _next):
+def begins(town: Town, table: Table) -> Economy:
+    """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the queue."""
+    for step in (partial(_left, table=table), _handed_back, let_go, _handed, started, called, partial(_next, table=table)):
         if (economy := step(town)) != town.economy:
             return economy
     return town.economy
@@ -33,37 +38,69 @@ def _tappable(town: Town, card: Card) -> bool:
     return waits(town, card) == (Wait.TAP,) or lent(state_of(town.economy, card.id), card)
 
 
-def _left(town: Town) -> Economy:
-    """An entry whose card or mix is gone for good leaves from anywhere, and the head once it is done."""
-    if not town.economy.orders.queue:
-        return town.economy
-    queue = tuple(entry for entry in town.economy.orders.queue if not _gone(town, entry))
-    while queue and _done(town, queue[0]):
-        queue = queue[1:]
-    return replace(town.economy, orders=replace(town.economy.orders, queue=queue))
+def _left(town: Town, table: Table) -> Economy:
+    """An entry whose card or mix is gone for good leaves from anywhere, as does a run whose work is done, and the one that controls once
+    it is done.
+    The hands are free as a run leaves, so that a rule goes before the next."""
+    economy, now = town.economy, running(town.economy)
+    if not economy.orders.queue:
+        return economy
+    queue = tuple(entry for entry in economy.orders.queue if not _gone(town, entry))
+    while (head := controlling(_queued(town, queue), table)) and _done(town, head):
+        n = queue.index(head)
+        queue = (*queue[:n], *queue[n + 1:])
+    free = untapped(economy) if now and _gone(town, now[1]) else economy
+    return replace(free, orders=replace(economy.orders, queue=queue))
+
+
+def _handed_back(town: Town) -> Economy:
+    """The queue's mix leaves once a card that has a share in it, and that the player's own mix hasn't, has run out of what it takes."""
+    economy, now = town.economy, runs(town, PLAYER)
+    head = queued_mix(economy)
+    if head is None or now.mix != head.mix:
+        return economy
+    own = shares_of(town, economy.days.get(PLAYER, Day(None)).active)
+    dry = {pause.runner for pause in economy.pauses}
+    if not any(share > 0 and card in dry and card not in own for card, share in shares_of(town, head.mix).items()):
+        return economy
+    return replace(economy, orders=replace(economy.orders, queue=economy.orders.queue[1:]))
+
+
+def _queued(town: Town, queue: tuple[Queued, ...]) -> Town:
+    return replace(town, economy=replace(town.economy, orders=replace(town.economy.orders, queue=queue)))
 
 
 def _gone(town: Town, entry: Queued) -> bool:
     if isinstance(entry, QueuedTap):
         return finished(state_of(town.economy, entry.card), town.plan.catalogue.cards[entry.card])
+    if isinstance(entry, QueuedRun):
+        return retired(town, entry.card) or not left(town, entry)
     return bool(retired_in(town, entry.mix))
 
 
 def _done(town: Town, entry: Queued) -> bool:
     if isinstance(entry, QueuedTap):
         return state_of(town.economy, entry.card).stage >= entry.until
-    return amount_in(town.economy, entry.store) >= entry.level
+    return isinstance(entry, QueuedMix) and is_there(town, entry.until)
 
 
-def _next(town: Town) -> Economy:
-    """The head of the queue is tapped if only a tap holds it back. It waits while a rule's mix runs, and for hands if it needs them."""
-    head = next(iter(town.economy.orders.queue), None)
-    if not isinstance(head, QueuedTap):
+def _next(town: Town, table: Table) -> Economy:
+    """The entry that controls is tapped if only a tap holds it back. It waits while a rule's mix runs, and for hands if it needs them."""
+    head = controlling(town, table)
+    if head is None or isinstance(head, QueuedMix):
         return town.economy
     card, day = town.plan.catalogue.cards[head.card], town.economy.days.get(PLAYER, Day(None))
     now = _without_own(town, day)
-    ready = _tappable(town, card) and now.mix is None and (card.passes or now.card is None)
-    return _tapped(town, card.id) if ready else town.economy
+    if now.mix is not None or now.card is not None and not card.passes:
+        return town.economy
+    if isinstance(head, QueuedRun):
+        return replace(town.economy, days={**town.economy.days, PLAYER: replace(day, tap=card.id)}) if can_begin(town, head) else town.economy
+    return _tapped(town, card.id) if _tappable(town, card) else town.economy
+
+
+def marks(town: Town) -> list[tuple[StoreId, int]]:
+    """What a store crosses as a rule comes on or lets go, or an entry is done or can begin, as measures.Turn."""
+    return [*levels(town.economy), *done_turns(town), *begin_turns(town)]
 
 
 def called(town: Town) -> Economy:

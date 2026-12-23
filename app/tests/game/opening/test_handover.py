@@ -24,7 +24,7 @@ from ashfall_app.economy.hands.people import in_town
 from ashfall_app.economy.skills.tops import NEW, reach, speed
 from ashfall_app.economy.state import CardShare, CardState, Day, Learned, Mix, MixRule, Otherwise, QueuedTap, StoreLevel, TapRule
 from ashfall_app.economy.stores import amount_in, cap, put
-from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
+from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.api import advance, look, new_save, view, visit
 from ashfall_app.game.calendar import DAY
@@ -332,7 +332,7 @@ def day_number(play: str) -> None:
     read = {b.id: Since(0, 1) for b in made().beats.values() if b.stretch == "i-0" and b.id != "t_h1"}
     was = looked_in(replace(was, story=replace(was.story, seen={**was.story.seen, **read})))
     assert was.story.journal and [title for _, title, _ in pages(was)] == ["Day 1"]
-    was = look(was, Look(read=frozenset(LineKey(p) for p, _, _ in pages(was))), frozenset())
+    was = look(was, Look(read=frozenset(p for p, _, _ in pages(was))), frozenset())
     now = over(was)
     assert pages(now) == pages(was) and not pages(now)[0][2]
     now = looked_in(now)

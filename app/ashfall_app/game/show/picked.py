@@ -90,7 +90,8 @@ def lacks(town: Town, card: Card) -> Refusal | None:
     others = tuple(why for why in waits(town, card) if why is not Wait.TAP)
     if card.stretch != OPENING or not others:
         return None
-    return Refusal(Why.SHORT, short=_short_of(town, card, asks(town, card, None))) if Wait.PILE in others else Refusal(Why.GREYED, waits=others)
+    return Refusal(Why.SHORT, short=_short_of(town, card, asks(town, card, None))) if Wait.PILE in others else Refusal(
+        Why.GREYED, waits=others, card=card.id)
 
 
 def _short_of(town: Town, card: Card, takes: Mapping[StoreId, int]) -> tuple[tuple[StoreId, int], ...]:

@@ -154,7 +154,7 @@ export interface components {
             after: number;
             action: components["schemas"]["Action"];
         };
-        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["PlacePerson"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["PayBill"] | components["schemas"]["SceneShown"];
+        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePerson"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["PayBill"] | components["schemas"]["SceneShown"];
         /** Amount */
         Amount: {
             store: components["schemas"]["Id"];
@@ -235,11 +235,16 @@ export interface components {
         };
         /**
          * Block
-         * @description Why something can't be done now. At least one of the two is given, but on an answer that stands and has nothing to say why.
+         * @description Why something can't be done now. At least one of the three is given, but on an answer that stands and has nothing to say why.
          */
         Block: {
             /** @description The written reason. */
             reason: components["schemas"]["Words"] | null;
+            /**
+             * Unmet
+             * @description A line for each need a card of the opening still waits for, in the order to draw them. Else empty.
+             */
+            unmet: components["schemas"]["Words"][];
             /**
              * Short
              * @description What is missing, and how much of it.
@@ -247,7 +252,8 @@ export interface components {
             short: components["schemas"]["Amount"][];
             /**
              * Waits For
-             * @description What else a card of the opening waits for. `reason` is then only that it can't be done now: the sheets have no words for each.
+             * @description What else a card of the opening waits for. `unmet` says those that have words; where none has, `reason` says only that it can't
+             *     be done now.
              */
             waits_for: components["schemas"]["Wait"][];
         };
@@ -801,6 +807,20 @@ export interface components {
             /** @description A card in it that is gone: the mix is greyed and names it. */
             retired: components["schemas"]["Thing"] | null;
         };
+        /**
+         * MixEntry
+         * @description The mix runs until `until` holds.
+         */
+        MixEntry: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "mix";
+            mix: components["schemas"]["Id"];
+            /** Until */
+            until: components["schemas"]["StoreUntil"] | components["schemas"]["ShareUntil"] | components["schemas"]["SkillUntil"];
+        };
         /** MixPart */
         MixPart: {
             /**
@@ -810,6 +830,31 @@ export interface components {
             kind: "mix";
             mix: components["schemas"]["Id"];
             share: components["schemas"]["Share"];
+        };
+        /** MixRow */
+        MixRow: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "mix";
+            mix: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            /** Until */
+            until: components["schemas"]["StoreReached"] | components["schemas"]["ShareReached"] | components["schemas"]["SkillReached"];
+        };
+        /**
+         * MixRule
+         * @description While `when` holds, `mix` runs. The first rule that holds and whose mix can run wins.
+         */
+        MixRule: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "mix";
+            when: components["schemas"]["When"];
+            mix: components["schemas"]["Id"];
         };
         /**
          * Motion
@@ -1177,6 +1222,8 @@ export interface components {
             /** Links */
             links: components["schemas"]["Link"][];
         };
+        QueueRow: components["schemas"]["TapRow"] | components["schemas"]["RunRow"] | components["schemas"]["MixRow"];
+        Queued: components["schemas"]["TapEntry"] | components["schemas"]["RunEntry"] | components["schemas"]["MixEntry"];
         /** @description Engine units a second. Times 3600 and divided by 3600000, it is items an hour. */
         Rate: number;
         /**
@@ -1224,13 +1271,18 @@ export interface components {
             /** Full */
             full: components["schemas"]["Waste"][];
         };
+        Rule: components["schemas"]["MixRule"] | components["schemas"]["TapRule"];
         /**
-         * Rule
-         * @description While `when` holds, `mix` runs. The first rule that holds and whose mix can run wins.
+         * RunEntry
+         * @description A line of the mix, run once. The game keeps the count of what is done.
          */
-        Rule: {
-            when: components["schemas"]["When"];
-            mix: components["schemas"]["Id"];
+        RunEntry: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "run";
+            card: components["schemas"]["Id"];
         };
         /** RunMix */
         RunMix: {
@@ -1241,6 +1293,19 @@ export interface components {
             kind: "run_mix";
             owner: components["schemas"]["Id"];
             mix: components["schemas"]["Id"];
+        };
+        /** RunRow */
+        RunRow: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "run";
+            card: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            done_work: components["schemas"]["HandSeconds"];
+            /** @description The whole of the run. */
+            work: components["schemas"]["HandSeconds"];
         };
         /**
          * SaveMix
@@ -1365,6 +1430,19 @@ export interface components {
             /** Picks */
             picks: components["schemas"]["PartyPick"][];
         };
+        /**
+         * SetQueue
+         * @description The whole queue in its new order.
+         */
+        SetQueue: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "set_queue";
+            /** Queue */
+            queue: components["schemas"]["Queued"][];
+        };
         /** SetRules */
         SetRules: {
             /**
@@ -1396,6 +1474,30 @@ export interface components {
             consumer: components["schemas"]["Id"];
             share: components["schemas"]["Share"];
         };
+        /** ShareReached */
+        ShareReached: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "share";
+            store: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            share: components["schemas"]["Share"];
+        };
+        /**
+         * ShareUntil
+         * @description The store holds that part of what it has room for.
+         */
+        ShareUntil: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "share";
+            store: components["schemas"]["Id"];
+            share: components["schemas"]["Share"];
+        };
         /**
          * Shown
          * @description The save as it is now. After an action, with that action in it.
@@ -1418,6 +1520,29 @@ export interface components {
             top: number;
             /** @description Experience, in the same units as a store. */
             now: components["schemas"]["Motion"];
+        };
+        /** SkillReached */
+        SkillReached: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "skill";
+            skill: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            /** Level */
+            level: number;
+        };
+        /** SkillUntil */
+        SkillUntil: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "skill";
+            skill: components["schemas"]["Id"];
+            /** Level */
+            level: number;
         };
         /**
          * Sound
@@ -1533,6 +1658,41 @@ export interface components {
             level_units: components["schemas"]["Units"];
             until_units: components["schemas"]["Units"];
         };
+        /** StoreReached */
+        StoreReached: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "store";
+            store: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            level_units: components["schemas"]["Units"];
+        };
+        /** StoreUntil */
+        StoreUntil: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "store";
+            store: components["schemas"]["Id"];
+            level_units: components["schemas"]["Units"];
+        };
+        /** TapEntry */
+        TapEntry: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "tap";
+            card: components["schemas"]["Id"];
+            /**
+             * Until Stages
+             * @description Stages of the card done in all.
+             */
+            until_stages: number;
+        };
         /**
          * TapOn
          * @description What a line waits for: marked in the picture at x, y (pixels), with a button that has its name.
@@ -1543,6 +1703,35 @@ export interface components {
             x: number;
             /** Y */
             y: number;
+        };
+        /** TapRow */
+        TapRow: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "tap";
+            card: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            /**
+             * Until Stages
+             * @description Stages of the card done in all.
+             */
+            until_stages: number;
+        };
+        /**
+         * TapRule
+         * @description While `when` holds, the card is tapped each time it can start.
+         */
+        TapRule: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "tap";
+            /** @description A store's level. No other kind is taken. */
+            when: components["schemas"]["When"];
+            card: components["schemas"]["Id"];
         };
         /**
          * Thing
@@ -1616,6 +1805,16 @@ export interface components {
             days: components["schemas"]["Day"][];
             /** Mixes */
             mixes: components["schemas"]["Mix"][];
+            /**
+             * Queued
+             * @description The player's queue in its order. An entry that names what isn't on screen is left out.
+             */
+            queued: components["schemas"]["QueueRow"][];
+            /**
+             * Queued On
+             * @description The place in `queued` of the entry that the hands are on. Null: on none.
+             */
+            queued_on: number | null;
             /** Orders */
             orders: components["schemas"]["OrderRows"][];
             /** Party Order */

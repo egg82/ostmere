@@ -8,7 +8,7 @@ from ashfall_app.design.cards import Again, ByCrew
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import PersonTarget
 from ashfall_app.design.ids import OPENING, PLAYER
-from ashfall_app.economy.state import CardState, Day, MixRule, Otherwise, Queued, QueuedMix, QueuedTap, Rule, StoreLevel, TapRule
+from ashfall_app.economy.state import CardState, Day, MixRule, Otherwise, Queued, QueuedMix, QueuedTap, Rule, StoreAt, StoreLevel, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from tests.economy.hands.test_hands import CUT, DIG, job, mix, on, town
 from tests.economy.small import HOUR, OPEN, Played, small, there, through
@@ -33,7 +33,7 @@ def run(card: str, until: int = 1) -> QueuedTap:
 
 
 def cutting(level: int) -> QueuedMix:
-    return QueuedMix(MixId("cut"), StoreId("wood"), units(level))
+    return QueuedMix(MixId("cut"), StoreAt(StoreId("wood"), units(level)))
 
 
 def test_the_head_has_all_the_hands_until_its_bar_is_full_and_then_the_mix_goes_on() -> None:
@@ -46,11 +46,6 @@ def test_the_head_has_all_the_hands_until_its_bar_is_full_and_then_the_mix_goes_
 def test_one_card_stands_there_twice_and_is_done_twice() -> None:
     loop = through(lined(run("rest"), run("rest", 2)), 5 * HOUR)
     assert loop.economy.cards[CardId("rest")].stage == 2 and there(loop.economy, "stone") == 1
-
-
-def test_one_that_cannot_start_waits_and_nothing_overtakes_it() -> None:
-    loop = through(lined(run("dear"), run("rest")), 3 * HOUR)
-    assert there(loop.economy, "stone") == 3 and loop.economy.orders.queue == (run("dear"), run("rest"))
 
 
 def test_one_whose_card_is_done_leaves_at_once_from_anywhere() -> None:

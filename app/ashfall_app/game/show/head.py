@@ -39,12 +39,13 @@ def felt(d: Desk) -> tuple[FeltView, ...]:
 def _felt(d: Desk) -> Iterator[FeltView]:
     for told in (need.told for need in d.catalogue.needs):
         if told and d.facts.holds(told.opens) and d.facts.holds(Atom(Fact.STATE, told.state)):
-            cost = d.words.own[f"need_cost:{told.state}"].replace("{pct}", _change(told.times))
+            cost = d.words.own[f"need_cost:{told.state}"].replace("{pct}", change(told.times))
             yield FeltView(told.state, d.words.own[f"need:{told.state}"], cost, told.tone)
 
 
-def _change(times: Fraction) -> str:
-    return f"{round((times - 1) * 100):+d}%"
+def change(times: Fraction) -> str:
+    """As main writes it: cut to hundredths of a percent, without zeros at the end."""
+    return f"{math.trunc((times - 1) * 10000) / 100:+.2f}".rstrip("0").rstrip(".") + "%"
 
 
 def stores(d: Desk) -> tuple[StoreView, ...]:

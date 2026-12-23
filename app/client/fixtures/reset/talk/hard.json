@@ -173,6 +173,7 @@
       "work_name": null,
       "blocked": {
        "reason": null,
+       "unmet": [],
        "short": [
         {
          "store": "s01",
@@ -198,6 +199,7 @@
       "work_name": "hours of work",
       "blocked": {
        "reason": "Not while the ladder's at the quay.",
+       "unmet": [],
        "short": [],
        "waits_for": []
       },
@@ -2545,6 +2547,8 @@
     "retired": null
    }
   ],
+  "queued": [],
+  "queued_on": null,
   "orders": [],
   "party_order": [],
   "bill": null,

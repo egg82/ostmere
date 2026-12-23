@@ -188,12 +188,12 @@ def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
                            spares=effect.on is On.NEED))
     out += filling(town.plan.catalogue.needs, town.facts, {u.source for u in out}, town.economy.pauses)
     has_a_share = {card for worker in workers for plan in worker.plans for card in plan}
-    out += [use for card in town.plan.standing if (use := _worked(town, card, card.id in has_a_share))]
+    out += [use for card in town.plan.standing if (use := line_use(town, card, card.id in has_a_share))]
     eaten = mouths(town) * EATS
     return (*(u for u in out if u.takes or u.makes), *((Use(MOUTHS, ((MEALS, eaten),)),) if eaten else ()))
 
 
-def _worked(town: Town, card: Card, has_a_share: bool) -> Use | None:
+def line_use(town: Town, card: Card, has_a_share: bool) -> Use | None:
     """What one hand-hour does, or an hour of a card that works by itself, which is never given a share. `by_itself` is of the first
     thing it makes, and what else it makes comes with it. `takes` is for each of the first."""
     work = card.standing

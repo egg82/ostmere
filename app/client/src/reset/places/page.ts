@@ -3,6 +3,7 @@
 import { el, keyed, place, rekey, setText } from "../../ui/dom";
 import { StoreGroup } from "../head/stores";
 import { dayName } from "../mixes/entry";
+import { partOpen } from "../shell/parts";
 import { changeableCard, changeableOn } from "../questions/changeable";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { CardRow } from "../work/card";
@@ -127,7 +128,7 @@ class PlacePage implements Screen {
 
   /** The other people's days, a tap from the town (SC1). */
   private drawDays(view: View): void {
-    const others = this.toDay ? view.days.slice(1) : [];
+    const others = this.toDay && partOpen(view, "mix") ? view.days.slice(1) : [];
     this.buttons = keyed(this.days, others, (d) => d.owner, this.buttons, (d) => {
       const button = el("button", "quiet-button to-person");
       button.type = "button";

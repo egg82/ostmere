@@ -71,7 +71,7 @@ def test_one_that_waits_for_something_else_is_refused_with_the_wait() -> None:
     catalogue = replace(catalogue, cards={**catalogue.cards, RACK: card})
     save = there(catalogue, ore=200)
     got = act(save, catalogue, HOUR, Send(RACK, ()), save.actions)
-    assert got == Refusal(Why.GREYED, waits=(Wait.NEEDS,)) and shown(save, catalogue) == (None, got)
+    assert got == Refusal(Why.GREYED, waits=(Wait.NEEDS,), card=RACK) and shown(save, catalogue) == (None, got)
 
 
 def sent(save: Save, catalogue: Catalogue) -> Block | None:
@@ -130,4 +130,4 @@ def test_every_card_of_the_real_opening_that_lacks_something_says_so_on_the_wire
     for name, lacks in lacking.items():
         blocked = sent[name].blocked
         assert blocked and sent[name].one_tap is None and blocked.waits_for == list(lacks.waits)
-        assert [(a.store, a.units) for a in blocked.short] == list(lacks.short) and (blocked.short or blocked.reason)
+        assert [(a.store, a.units) for a in blocked.short] == list(lacks.short) and (blocked.short or blocked.unmet or blocked.reason)

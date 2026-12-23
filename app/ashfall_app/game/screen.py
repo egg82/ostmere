@@ -18,6 +18,7 @@ from .work import (
     CardChange,
     CardGroup, CardTap,
     DayView,
+    QueueView,
     GuardView,
     Matters,
     Named,
@@ -287,4 +288,5 @@ class View:
     """None: the opening is over, and every part of the page is open."""
     rim_top: tuple[str, ...] = ()
     """The Rim screen's own words, over its bars (SC36). They aren't also among `notes`."""
+    queue: QueueView = QueueView()
     rim_under: tuple[str, ...] = ()

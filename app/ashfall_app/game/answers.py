@@ -1,6 +1,6 @@
 """An answer to a question, or a change to one: whether it can be given, and giving it (EN30, EN32, EN33). The page shows what this
 module would say."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts
@@ -14,6 +14,7 @@ from .calendar import since
 from .known import Known, Seam
 from .save import Save
 from .joint import facts_of, taken_in
+from .show.desk import desk
 
 
 @dataclass(frozen=True)
@@ -34,7 +35,20 @@ def give(save: Save, catalogue: Catalogue, action: GiveAnswer, seam: Seam) -> Gi
         return refusal
     told = steps.answer(save.story, catalogue, facts, action.question, action.answer, since(save.calendar),
                         blanks.numbers(save, catalogue, seam))
-    return Given(taken_in(save, catalogue, told, seam)[1], told.lines)
+    assert choice is not None
+    after = taken_in(save, catalogue, told, seam)[1]
+    return Given(_named(after, save, catalogue, seam, choice), told.lines)
+
+
+def _named(after: Save, before: Save, catalogue: Catalogue, seam: Seam, choice: Choice) -> Save:
+    """What this answer has just left owed goes by its button as the page showed it (455). An earlier answer's claim has its words."""
+    taken = {effect.id for effect in choice.cost}
+    new = {c for c in after.economy.claims if c.source in taken and not c.words}
+    if not new:
+        return after
+    button = desk(before, catalogue, seam).line(choice.answer.card[0])
+    claims = tuple(replace(c, words=button) if c in new else c for c in after.economy.claims)
+    return replace(after, economy=replace(after.economy, claims=claims))
 
 
 def refused(choice: Choice, known: Known, facts: Facts) -> Refusal | None:

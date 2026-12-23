@@ -8,7 +8,7 @@ from functools import cached_property
 
 from ...design.cards import ByParty, Card, Crew
 from ...design.conditions import Fact
-from ...design.effects import CrewTarget, PersonTarget, PlaceTarget, Who
+from ...design.effects import CrewTarget, Do, PersonTarget, PlaceTarget, Who
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId, PlaceId
 from ...engine.core.ids import CardId
@@ -21,7 +21,7 @@ from ..needs.felt import pace
 from ..shares import NONE, WHOLE, Part, Worker
 from ..skills.pupils import pupil
 from ..stages import finished, under_way
-from ..stores import Town
+from ..stores import Town, acts
 
 FACES = {PlaceId("game:face"): (CardId("first_face"), CardId("sump"))}
 """The cards that each open one of what a crew's `per` counts. No field in the sheets says so."""
@@ -100,7 +100,7 @@ class _Folk:
         if card.standing is not None:
             return not card.standing.by_itself and self.town.facts.holds(card.when) and not retired(self.town, card.id)
         state = state_of(self.town.economy, card.id)
-        if not under_way(state) or state.ends is not None or state.held or finished(state, card) or not is_open(self.town, card):
+        if card.passes or not under_way(state) or state.ends is not None or state.held or finished(state, card) or not is_open(self.town, card):
             return False
         return not isinstance(card.doer, ByParty) or card.at_share
 
@@ -174,6 +174,16 @@ class _Folk:
         there = tuple(who for who in self.here if who not in self.away)
         return parts_of(self.town, there, self.named, {card.id for card in self.open})
 
+    def quick(self, who: PersonId) -> Fraction:
+        """What the rates on their crew's speed make an hour of theirs worth."""
+        crew, by = self.crew_of.get(who), WHOLE
+        if crew is None:
+            return by
+        for effect in self.town.plan.catalogue.speeds:
+            if effect.op is Do.TIMES and CrewTarget(crew) in effect.reaches and isinstance(effect.amount, Fraction) and acts(self.town, effect):
+                by *= effect.amount
+        return by
+
     def in_order(self, who: PersonId) -> bool:
         """What they do first is a mix that somebody has set, not equal parts."""
         crew = self.crew_of.get(who)
@@ -213,7 +223,7 @@ def hands_now(town: Town) -> tuple[Worker, ...]:
         claims = folk.claims_of(who)
         day = _without(folk.day_of(who), off_work(town, who))
         plans = after_claims(day, claims, folk.in_order(who)) if claims else day
-        if (able := fit(town, who)) and (plans or claims):
+        if (able := fit(town, who) * folk.quick(who)) and (plans or claims):
             out.setdefault((tuple(tuple(plan.items()) for plan in plans), claims), []).append((who, able))
     return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims) for (plans, claims), people in out.items())
 

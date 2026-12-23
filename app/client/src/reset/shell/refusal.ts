@@ -10,16 +10,17 @@ export function noAnswer(ctx: ScreenContext, line: HTMLElement, button: HTMLElem
   setText(button, ctx.word("try_again"));
 }
 
-/** Why a tap would be refused, said before it: the written reason, then each thing that is short and by how much. */
+/** Why a tap would be refused, said before it: the written reason or each need, then each thing that is short and by how much. */
 export function blockedLines(ctx: ScreenContext, block: Wire["Block"]): string[] {
   const short = block.short.map((s) => ctx.word("short_of", { item: s.name, n: itemsNeeded(s.units) }));
-  return [...(block.reason === null ? [] : [block.reason]), ...short];
+  return [...(block.reason === null ? [] : [block.reason]), ...block.unmet, ...short];
 }
 
 /** The written reason, what is short and who can't go, each by itself. */
 export function reasons(ctx: ScreenContext, got: Pick<Wire["Refused"], "blocked" | "cannot_go">): string[] {
   return [
     ...(got.blocked?.reason ? [got.blocked.reason] : []),
+    ...(got.blocked?.unmet ?? []),
     ...(got.blocked?.short ?? []).map((s) => `${ctx.word("short_of", { item: s.name, n: items(s.units) })}.`),
     ...got.cannot_go.map((k) => (k.because === null ? k.name : `${k.name}: ${k.because}`)),
   ];

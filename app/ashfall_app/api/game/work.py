@@ -20,14 +20,17 @@ class Section(Wire):
 
 
 class Block(Wire):
-    """Why something can't be done now. At least one of the two is given, but on an answer that stands and has nothing to say why."""
+    """Why something can't be done now. At least one of the three is given, but on an answer that stands and has nothing to say why."""
 
     reason: Words | None
     """The written reason."""
+    unmet: list[Words]
+    """A line for each need a card of the opening still waits for, in the order to draw them. Else empty."""
     short: list[Amount]
     """What is missing, and how much of it."""
     waits_for: list[Wait]
-    """What else a card of the opening waits for. `reason` is then only that it can't be done now: the sheets have no words for each."""
+    """What else a card of the opening waits for. `unmet` says those that have words; where none has, `reason` says only that it can't
+    be done now."""
 
 
 class Answer(Wire):

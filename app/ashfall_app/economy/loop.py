@@ -22,9 +22,9 @@ from .fires import fired
 from .live import LiveFacts
 from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, last_work, turns
 from .night import LIT, darkened, went_dark
-from .hands.called import begins
+from .hands.called import begins, full_at, marks, queue_at
 from .hands.claims import left_of, on_owed, pace, worked
-from .hands.mixes import latched, marks, order_now
+from .hands.mixes import latched, order_now
 from .hands.people import hands_now, room_now
 from .plan import plan_of
 from .settling.balance import table
@@ -176,7 +176,7 @@ class Loop:
             self.economy, self.sets = withdrawn(at.town)
             if self.sets:
                 return None
-            if (begun := begins(at.town)) != self.economy:
+            if (begun := begins(at.town, at.table)) != self.economy:
                 self._left(begun)
                 self.afresh = () if watched is None else left(self.economy, begun)
                 self.economy = begun
@@ -212,7 +212,7 @@ def events(at: Instant) -> list[int]:
     """Every instant at which a rate or a count could change."""
     economy = at.town.economy
     out: list[int | None] = [economy.dusk]
-    marked = [*turns(Seen(at.town, at.table, at.full, at.workers, at.day)), *marks(economy)]
+    marked = [*turns(Seen(at.town, at.table, at.full, at.workers, at.day)), *marks(at.town)]
     for store, rate in at.table.rates.items():
         there = amount_in(economy, store)
         lines = [at.caps[store] + (there > at.caps[store]), *([at.caps[store] - _an_hour(at, store)] if store in economy.parted else []),
@@ -227,7 +227,7 @@ def events(at: Instant) -> list[int]:
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
     out += [reaches(pace(hands), economy.time, left_of(economy.claims[n])) for n, hands in at.owed.items()]
     out += [reaches(pace, economy.time, left) for pace, left in turns_at(at.town, at.table.each)]
-    out += [case.ends for case in economy.cases]
+    out += [*(case.ends for case in economy.cases), full_at(at.town, at.table.each)]
     out += [since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL)]
     return [when for when in out if when is not None and when > economy.time]
 
@@ -256,7 +256,7 @@ def after(at: Instant, to: int) -> Economy:
     claims = tuple(c for n, claim in enumerate(economy.claims) if (c := worked(claim, moved(pace(at.owed.get(n, NONE)), economy.time, to), at.town.plan.awaiting, to)))
     if to > economy.time and digging(at.town.plan, at.table):
         tallies[DUG] = economy.dusk
-    return replace(economy, time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims,
+    return replace(economy, time=to, orders=replace(economy.orders, queue=queue_at(at.town, at.table.each, to)), stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims,
                    skills=practised(at.town, at.table.each, to), tallies=tallies, last_work=last_work(at, to))
 
 

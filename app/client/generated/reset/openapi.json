@@ -526,6 +526,7 @@
             "scene_shown": "#/components/schemas/SceneShown",
             "send": "#/components/schemas/Send",
             "set_order": "#/components/schemas/SetOrder",
+            "set_queue": "#/components/schemas/SetQueue",
             "set_rules": "#/components/schemas/SetRules",
             "split_store": "#/components/schemas/SplitStore"
           },
@@ -552,6 +553,9 @@
           },
           {
             "$ref": "#/components/schemas/SetRules"
+          },
+          {
+            "$ref": "#/components/schemas/SetQueue"
           },
           {
             "$ref": "#/components/schemas/PlacePerson"
@@ -773,7 +777,7 @@
       },
       "Block": {
         "additionalProperties": false,
-        "description": "Why something can't be done now. At least one of the two is given, but on an answer that stands and has nothing to say why.",
+        "description": "Why something can't be done now. At least one of the three is given, but on an answer that stands and has nothing to say why.",
         "properties": {
           "reason": {
             "anyOf": [
@@ -786,6 +790,14 @@
             ],
             "description": "The written reason."
           },
+          "unmet": {
+            "description": "A line for each need a card of the opening still waits for, in the order to draw them. Else empty.",
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Unmet",
+            "type": "array"
+          },
           "short": {
             "description": "What is missing, and how much of it.",
             "items": {
@@ -795,7 +807,7 @@
             "type": "array"
           },
           "waits_for": {
-            "description": "What else a card of the opening waits for. `reason` is then only that it can't be done now: the sheets have no words for each.",
+            "description": "What else a card of the opening waits for. `unmet` says those that have words; where none has, `reason` says only that it can't\nbe done now.",
             "items": {
               "$ref": "#/components/schemas/Wait"
             },
@@ -805,6 +817,7 @@
         },
         "required": [
           "reason",
+          "unmet",
           "short",
           "waits_for"
         ],
@@ -2373,6 +2386,49 @@
         "title": "Mix",
         "type": "object"
       },
+      "MixEntry": {
+        "additionalProperties": false,
+        "description": "The mix runs until `until` holds.",
+        "properties": {
+          "kind": {
+            "const": "mix",
+            "title": "Kind",
+            "type": "string"
+          },
+          "mix": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "until": {
+            "discriminator": {
+              "mapping": {
+                "share": "#/components/schemas/ShareUntil",
+                "skill": "#/components/schemas/SkillUntil",
+                "store": "#/components/schemas/StoreUntil"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoreUntil"
+              },
+              {
+                "$ref": "#/components/schemas/ShareUntil"
+              },
+              {
+                "$ref": "#/components/schemas/SkillUntil"
+              }
+            ],
+            "title": "Until"
+          }
+        },
+        "required": [
+          "kind",
+          "mix",
+          "until"
+        ],
+        "title": "MixEntry",
+        "type": "object"
+      },
       "MixPart": {
         "additionalProperties": false,
         "properties": {
@@ -2394,6 +2450,76 @@
           "share"
         ],
         "title": "MixPart",
+        "type": "object"
+      },
+      "MixRow": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "mix",
+            "title": "Kind",
+            "type": "string"
+          },
+          "mix": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "until": {
+            "discriminator": {
+              "mapping": {
+                "share": "#/components/schemas/ShareReached",
+                "skill": "#/components/schemas/SkillReached",
+                "store": "#/components/schemas/StoreReached"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoreReached"
+              },
+              {
+                "$ref": "#/components/schemas/ShareReached"
+              },
+              {
+                "$ref": "#/components/schemas/SkillReached"
+              }
+            ],
+            "title": "Until"
+          }
+        },
+        "required": [
+          "kind",
+          "mix",
+          "name",
+          "until"
+        ],
+        "title": "MixRow",
+        "type": "object"
+      },
+      "MixRule": {
+        "additionalProperties": false,
+        "description": "While `when` holds, `mix` runs. The first rule that holds and whose mix can run wins.",
+        "properties": {
+          "kind": {
+            "const": "mix",
+            "title": "Kind",
+            "type": "string"
+          },
+          "when": {
+            "$ref": "#/components/schemas/When"
+          },
+          "mix": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "kind",
+          "when",
+          "mix"
+        ],
+        "title": "MixRule",
         "type": "object"
       },
       "Motion": {
@@ -3443,6 +3569,48 @@
         "title": "Question",
         "type": "object"
       },
+      "QueueRow": {
+        "discriminator": {
+          "mapping": {
+            "mix": "#/components/schemas/MixRow",
+            "run": "#/components/schemas/RunRow",
+            "tap": "#/components/schemas/TapRow"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/TapRow"
+          },
+          {
+            "$ref": "#/components/schemas/RunRow"
+          },
+          {
+            "$ref": "#/components/schemas/MixRow"
+          }
+        ]
+      },
+      "Queued": {
+        "discriminator": {
+          "mapping": {
+            "mix": "#/components/schemas/MixEntry",
+            "run": "#/components/schemas/RunEntry",
+            "tap": "#/components/schemas/TapEntry"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/TapEntry"
+          },
+          {
+            "$ref": "#/components/schemas/RunEntry"
+          },
+          {
+            "$ref": "#/components/schemas/MixEntry"
+          }
+        ]
+      },
       "Rate": {
         "description": "Engine units a second. Times 3600 and divided by 3600000, it is items an hour.",
         "type": "integer"
@@ -3590,21 +3758,40 @@
         "type": "object"
       },
       "Rule": {
-        "additionalProperties": false,
-        "description": "While `when` holds, `mix` runs. The first rule that holds and whose mix can run wins.",
-        "properties": {
-          "when": {
-            "$ref": "#/components/schemas/When"
+        "discriminator": {
+          "mapping": {
+            "mix": "#/components/schemas/MixRule",
+            "tap": "#/components/schemas/TapRule"
           },
-          "mix": {
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MixRule"
+          },
+          {
+            "$ref": "#/components/schemas/TapRule"
+          }
+        ]
+      },
+      "RunEntry": {
+        "additionalProperties": false,
+        "description": "A line of the mix, run once. The game keeps the count of what is done.",
+        "properties": {
+          "kind": {
+            "const": "run",
+            "title": "Kind",
+            "type": "string"
+          },
+          "card": {
             "$ref": "#/components/schemas/Id"
           }
         },
         "required": [
-          "when",
-          "mix"
+          "kind",
+          "card"
         ],
-        "title": "Rule",
+        "title": "RunEntry",
         "type": "object"
       },
       "RunMix": {
@@ -3628,6 +3815,38 @@
           "mix"
         ],
         "title": "RunMix",
+        "type": "object"
+      },
+      "RunRow": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "run",
+            "title": "Kind",
+            "type": "string"
+          },
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "done_work": {
+            "$ref": "#/components/schemas/HandSeconds"
+          },
+          "work": {
+            "$ref": "#/components/schemas/HandSeconds",
+            "description": "The whole of the run."
+          }
+        },
+        "required": [
+          "kind",
+          "card",
+          "name",
+          "done_work",
+          "work"
+        ],
+        "title": "RunRow",
         "type": "object"
       },
       "SaveMix": {
@@ -3948,6 +4167,31 @@
         "title": "SetOrder",
         "type": "object"
       },
+      "SetQueue": {
+        "additionalProperties": false,
+        "description": "The whole queue in its new order.",
+        "properties": {
+          "kind": {
+            "const": "set_queue",
+            "title": "Kind",
+            "type": "string"
+          },
+          "queue": {
+            "items": {
+              "$ref": "#/components/schemas/Queued"
+            },
+            "maxItems": 200,
+            "title": "Queue",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "queue"
+        ],
+        "title": "SetQueue",
+        "type": "object"
+      },
       "SetRules": {
         "additionalProperties": false,
         "properties": {
@@ -4053,6 +4297,57 @@
         "title": "SharePart",
         "type": "object"
       },
+      "ShareReached": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "share",
+            "title": "Kind",
+            "type": "string"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "share": {
+            "$ref": "#/components/schemas/Share"
+          }
+        },
+        "required": [
+          "kind",
+          "store",
+          "name",
+          "share"
+        ],
+        "title": "ShareReached",
+        "type": "object"
+      },
+      "ShareUntil": {
+        "additionalProperties": false,
+        "description": "The store holds that part of what it has room for.",
+        "properties": {
+          "kind": {
+            "const": "share",
+            "title": "Kind",
+            "type": "string"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "share": {
+            "$ref": "#/components/schemas/Share"
+          }
+        },
+        "required": [
+          "kind",
+          "store",
+          "share"
+        ],
+        "title": "ShareUntil",
+        "type": "object"
+      },
       "Shown": {
         "additionalProperties": false,
         "description": "The save as it is now. After an action, with that action in it.",
@@ -4103,6 +4398,58 @@
           "now"
         ],
         "title": "Skill",
+        "type": "object"
+      },
+      "SkillReached": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "skill",
+            "title": "Kind",
+            "type": "string"
+          },
+          "skill": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "level": {
+            "title": "Level",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "skill",
+          "name",
+          "level"
+        ],
+        "title": "SkillReached",
+        "type": "object"
+      },
+      "SkillUntil": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "skill",
+            "title": "Kind",
+            "type": "string"
+          },
+          "skill": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "level": {
+            "title": "Level",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "skill",
+          "level"
+        ],
+        "title": "SkillUntil",
         "type": "object"
       },
       "Sound": {
@@ -4465,6 +4812,81 @@
         "title": "StoreLevel",
         "type": "object"
       },
+      "StoreReached": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "store",
+            "title": "Kind",
+            "type": "string"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "level_units": {
+            "$ref": "#/components/schemas/Units"
+          }
+        },
+        "required": [
+          "kind",
+          "store",
+          "name",
+          "level_units"
+        ],
+        "title": "StoreReached",
+        "type": "object"
+      },
+      "StoreUntil": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "store",
+            "title": "Kind",
+            "type": "string"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "level_units": {
+            "$ref": "#/components/schemas/Units"
+          }
+        },
+        "required": [
+          "kind",
+          "store",
+          "level_units"
+        ],
+        "title": "StoreUntil",
+        "type": "object"
+      },
+      "TapEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "tap",
+            "title": "Kind",
+            "type": "string"
+          },
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "until_stages": {
+            "description": "Stages of the card done in all.",
+            "title": "Until Stages",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "card",
+          "until_stages"
+        ],
+        "title": "TapEntry",
+        "type": "object"
+      },
       "TapOn": {
         "additionalProperties": false,
         "description": "What a line waits for: marked in the picture at x, y (pixels), with a button that has its name.",
@@ -4487,6 +4909,60 @@
           "y"
         ],
         "title": "TapOn",
+        "type": "object"
+      },
+      "TapRow": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "tap",
+            "title": "Kind",
+            "type": "string"
+          },
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "until_stages": {
+            "description": "Stages of the card done in all.",
+            "title": "Until Stages",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "card",
+          "name",
+          "until_stages"
+        ],
+        "title": "TapRow",
+        "type": "object"
+      },
+      "TapRule": {
+        "additionalProperties": false,
+        "description": "While `when` holds, the card is tapped each time it can start.",
+        "properties": {
+          "kind": {
+            "const": "tap",
+            "title": "Kind",
+            "type": "string"
+          },
+          "when": {
+            "$ref": "#/components/schemas/When",
+            "description": "A store's level. No other kind is taken."
+          },
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "kind",
+          "when",
+          "card"
+        ],
+        "title": "TapRule",
         "type": "object"
       },
       "Thing": {
@@ -4662,6 +5138,26 @@
             "title": "Mixes",
             "type": "array"
           },
+          "queued": {
+            "description": "The player's queue in its order. An entry that names what isn't on screen is left out.",
+            "items": {
+              "$ref": "#/components/schemas/QueueRow"
+            },
+            "title": "Queued",
+            "type": "array"
+          },
+          "queued_on": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The place in `queued` of the entry that the hands are on. Null: on none.",
+            "title": "Queued On"
+          },
           "orders": {
             "items": {
               "$ref": "#/components/schemas/OrderRows"
@@ -4814,6 +5310,8 @@
           "bar",
           "days",
           "mixes",
+          "queued",
+          "queued_on",
           "orders",
           "party_order",
           "bill",

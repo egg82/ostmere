@@ -17,3 +17,19 @@
 {"id": "hungry", "kind": "need_cost", "text": "{pct} energy drain", "where": "needs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#chip_hungry_cost"}
 {"id": "tired", "kind": "need", "text": "tired", "where": "needs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#chip_tired"}
 {"id": "tired", "kind": "need_cost", "text": "{pct} hands speed", "where": "needs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#chip_tired_cost"}
+{"id": "card", "kind": "wait", "text": "{card} ×{n}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.needs_step"}
+{"id": "skill", "kind": "wait", "text": "{skill} level {n}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.needs_skill"}
+{"id": "store", "kind": "wait", "text": "{store} {n}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.needs"}
+{"id": "clock", "kind": "wait", "text": "Opens {when}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.opens"}
+{"id": "have", "kind": "wait", "text": " · have {have}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.have"}
+{"id": "night", "kind": "clock_end", "text": "at first light", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.when.night_end"}
+{"id": "night_2", "kind": "clock_end", "text": "at first light", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.when.night_end"}
+{"id": "make_stool", "kind": "upside", "text": "{pct} rest recovery", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#up_stool"}
+{"id": "build_fireback", "kind": "upside", "text": "{pct} wood burned by the fire", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#up_fireback"}
+{"id": "build_larder", "kind": "upside", "text": "{pct} root capacity, {pct_b} smoked capacity", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#up_larder"}
+{"id": "weave_wattle", "kind": "upside", "text": "one wattle; the screen takes {cap}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#up_weave_wattle"}
+{"id": "screen_fire", "kind": "upside", "text": "{pct} warmth lost to the cold", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#up_screen_fire"}
+{"id": "build_shelter", "kind": "upside", "text": "{pct} Lucy's work speed", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_two.toml#up_shelter"}
+{"id": "build_woodstack", "kind": "upside", "text": "{pct} dry wood capacity", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_two.toml#up_woodstack"}
+{"id": "raised_bed", "kind": "upside", "text": "Rest {pct}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_two.toml#up_raised_bed"}
+{"id": "n1_weave_wattle", "kind": "upside", "text": "one wattle; the screen takes {cap}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#up_weave_wattle"}

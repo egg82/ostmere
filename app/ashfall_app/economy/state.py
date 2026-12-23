@@ -10,8 +10,10 @@ from ..engine.core.ids import CardId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.state import Pause
 from .hands.days import (CardShare as CardShare, Day as Day, Mix as Mix, MixRule as MixRule, MixShare as MixShare, Otherwise as Otherwise,
-                         Part as Part, Queued as Queued, QueuedMix as QueuedMix, QueuedTap as QueuedTap,
-                         Rule as Rule, RuleKind as RuleKind, SeasonIs as SeasonIs, StoreLevel as StoreLevel, TapRule as TapRule)
+                         Part as Part, Queued as Queued, QueuedMix as QueuedMix, QueuedRun as QueuedRun,
+                         QueuedTap as QueuedTap,
+                         Rule as Rule, RuleKind as RuleKind, SeasonIs as SeasonIs, SkillAt as SkillAt,
+                         StoreAt as StoreAt, StoreLevel as StoreLevel, StoreShare as StoreShare, TapRule as TapRule, Until as Until)
 
 
 @dataclass(frozen=True)
@@ -121,6 +123,8 @@ class Claim:
     """Hand-seconds it takes."""
     done_at: int | None = None
     """When it was worked off. It is kept after that only while a pay still waits on this."""
+    words: str = ""
+    """For what an answer takes, its button as the player saw it then. A rate's claim goes by the rate."""
 
 
 @dataclass(frozen=True)

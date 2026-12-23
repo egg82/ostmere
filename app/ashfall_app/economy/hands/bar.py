@@ -48,6 +48,7 @@ def bar_of(town: Town, workers: tuple[Worker, ...], table: Table, who: PersonId)
     if who not in in_town(town) or not (able := fit(town, who)):
         return None
     worker = next((w for w in workers if any(who == p for p, _ in w.people)), Worker((), ()))
+    able = dict(worker.people).get(who, able)
     lines = dict.fromkeys((c for plan in worker.plans for c in plan), NONE) | {c: n / able for c, n in table.each.get(who, {}).items()}
     claims = list[Claimed]()
     for part in worker.claims:

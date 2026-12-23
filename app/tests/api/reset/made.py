@@ -40,7 +40,7 @@ def view(**over: object) -> r.Shown:
         "season": a.Season(name="The dry weeks", effects=["Paint dries in half the time."], next=None, days_left=None),
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
         "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q))],
-        "bar": d.DayBar(claims=[], hands=None), "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None, "felt": [],
+        "bar": d.DayBar(claims=[], hands=None), "queued": [], "queued_on": None, "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None, "felt": [],
         "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN), place(MILL)], "map": [], "rim_top": [], "rim_under": [], "sounds": [],
         "opened": None, "book": books.marks(books.few()), "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)],
         "own_words": own_words(),
@@ -101,12 +101,12 @@ def scene_light(light: Light) -> r.Shown:
 
 def questions(have: float = 40, soon: bool = False) -> r.Shown:
     """`q1` has a fourth answer that isn't on screen, and the payload says nothing of it. `have` is what there is towards its first."""
-    short = k.Block(reason=None, short=[amount(1, 7)], waits_for=[])
-    greyed = k.Block(reason="Not while the ladder's at the quay.", short=[], waits_for=[])
+    short = k.Block(reason=None, short=[amount(1, 7)], unmet=[], waits_for=[])
+    greyed = k.Block(reason="Not while the ladder's at the quay.", short=[], unmet=[], waits_for=[])
     rows = [("Who holds the brush", "You do."), ("What it costs you", LONG), ("What it costs the town", "The kettle, most mornings.")]
     asked = [
         ("q1", [answer(1, "Red", "Two coats.", cost=[price(0, 4, have)],
-                       blocked=k.Block(reason=None, short=[amount(0, 4 - have)], waits_for=[]) if have < 4 else None), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
+                       blocked=k.Block(reason=None, short=[amount(0, 4 - have)], unmet=[], waits_for=[]) if have < 4 else None), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
                 answer(3, "Ask at the quay", "They have a man for it.", blocked=greyed, cost_work=6 * 3600, work_name="hours of work")], None, False),
         ("q2", [answer(i, f"Plan {i}", "x", sections=[k.Section(heading=h, text=t) for h, t in rows]) for i in (4, 5, 6)],
          "The mill can't open until this is settled.", False),
@@ -194,8 +194,8 @@ def largest_mix() -> r.Shown:
     big = mix(24)
     nested = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
                    parts=[d.MixPart(kind="mix", mix="m1", share=5000), d.CardPart(kind="card", card="c31", share=2500)])
-    rules = [d.Rule(when=d.StoreLevel(kind="store", store="s01", over=False, level_units=2000, until_units=4000), mix="m2"),
-             d.Rule(when=d.SeasonIs(kind="season", season_id="wet"), mix="m1"), d.Rule(when=d.Otherwise(kind="otherwise"), mix="m1")]
+    rules = [d.MixRule(kind="mix", when=d.StoreLevel(kind="store", store="s01", over=False, level_units=2000, until_units=4000), mix="m2"),
+             d.MixRule(kind="mix", when=d.SeasonIs(kind="season", season_id="wet"), mix="m1"), d.MixRule(kind="mix", when=d.Otherwise(kind="otherwise"), mix="m1")]
     waste = d.Waste(card="c04", store="s04", name="marbles", wasted=1600)
     claims = [("e2", "The first coat on the mill", 5000, False), ("e3", "What you promised the bakery", 4000, False),
               ("e4", "Carrying the ladder home", 2500, True)]
@@ -327,7 +327,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "place/hard": lambda: view(**at.hard()), "place/early": lambda: view(**at.early()),
     "refused/stale": lambda: refused(Why.STALE, now=quiet().view),
     "first_day": lambda: view(**early.first_day()),
-    "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)], waits_for=[])),
+    "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)], unmet=[], waits_for=[])),
     "refused/left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),
     **{name: partial(view, **over) for name, over in PARTIES.items()},
     **{name: lambda make=make: view(**make()) for name, make in drawn.MADE.items()},

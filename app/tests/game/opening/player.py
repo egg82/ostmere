@@ -51,6 +51,7 @@ class Player:
     until: int | None = None
     """When the bar of a line that was tapped is full."""
     open: set[tuple[str, str]] = field(default_factory=set[tuple[str, str]])
+    landed: set[str] = field(default_factory=set[str])
 
     def note(self, at: int, kind: str, id: str, **more: Any) -> None:
         self.seen.append({"at": at, "kind": kind, "id": id, **more})
@@ -65,6 +66,11 @@ class Player:
         return True
 
     def told(self, at: int, got: Any) -> None:
+        """A scene with no words is never shown, but what waits for it goes on."""
+        now = {str(beat) for beat in self.save.story.seen} | {str(scene.beat) for scene in got.scenes}
+        for beat in sorted(now - self.landed - {str(scene.beat) for scene in got.scenes}):
+            self.note(at, "scene", beat)
+        self.landed |= now
         for scene in got.scenes:
             self.note(at, "scene", str(scene.beat))
             for said in scene.lines:

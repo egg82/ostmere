@@ -1,0 +1,33 @@
+// The parts of the page that open one by one in the opening (View.opened; null once it is over). As on today's page, `mix` is in too once there is
+// a mix or a rule, `ledger` brings the stores, and `book` the Book.
+import type { Store } from "../head/rates";
+import type { View } from "./screen";
+
+const PARTS = ["mix", "ledger", "book"] as const;
+type Part = (typeof PARTS)[number];
+
+export function partOpen(view: View, part: Part): boolean {
+  if (view.opened === null || view.opened.open_parts.includes(part)) return true;
+  return part === "mix" && (view.mixes.length > 0 || view.orders.length > 0);
+}
+
+/** The stores that have a page. */
+export const storesShown = (view: View): Store[] => (partOpen(view, "ledger") ? view.stores : []);
+
+/** What is on screen under `screen`, below `top`, is where it was once the call that this answers is made, if a part opened in between. */
+export function keepReading(was: View | null, view: View, screen: HTMLElement, top: number): () => void {
+  if (!was || PARTS.every((p) => partOpen(was, p) || !partOpen(view, p))) return () => undefined;
+  const seen = Array.from(screen.querySelectorAll<HTMLElement>("*"), (node) => ({ node, at: node.getBoundingClientRect() }))
+    .filter((s) => s.node.children.length === 0 && s.at.height > 0 && s.at.top >= top);
+  return () => {
+    const still = seen.find((s) => screen.contains(s.node) && s.node.getBoundingClientRect().height > 0);
+    if (!still) return;
+    const off = (): number => still.node.getBoundingClientRect().top - still.at.top;
+    if (off() !== 0) window.scrollBy(0, off());
+    const short = off();
+    if (short <= 0) return;
+    // a page too short to scroll that far is made longer, under all there is on it
+    document.body.style.minHeight = `${document.documentElement.scrollHeight + short}px`;
+    window.scrollBy(0, short);
+  };
+}

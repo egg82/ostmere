@@ -153,3 +153,5 @@ class Refusal:
     """Who can't go, and the job or state that keeps them."""
     waits: tuple[Wait, ...] = ()
     """What else an opening's card waits for, for GREYED."""
+    card: CardId | None = None
+    """The card that waits. Its needs have words of their own under Named.NEED, where main has any."""

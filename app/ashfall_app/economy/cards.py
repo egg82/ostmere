@@ -20,7 +20,7 @@ from .fires import taken_along
 from .food import fed
 from .hands.by_share import by_share
 from .hands.mixes import has_share
-from .stages import between, finished, goes, needs_met, own_days, price
+from .stages import between, by_level, finished, goes, needs_met, own_days, price
 from .state import CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
 from .skills.learning import came_back
@@ -156,13 +156,13 @@ def _start(town: Town, card: Card) -> Economy:
     took = asks(town, card, trip)
     pile = {store: n - took.get(store, 0) for store, n in state.pile.items() if n > took.get(store, 0)}
     days = own_days(card, facts)
-    lasts = _passes_in(card, facts) if card.passes else int(days * DAY) if days else town.lasts(town, card, trip) if trip and not card.at_share else None
+    lasts = _passes_in(card, facts) if card.passes and not by_level(card) else int(days * DAY) if days else town.lasts(town, card, trip) if trip and not card.at_share else None
     once = card.stages is not None or not (took or lasts or first(card.work_hh, facts.holds))
     people = trip.people if trip else ()
     chances = state.chances if state.trip or not card.outcomes else parts(odds_now(town, card, people, settings))
     started = replace(state, chances=chances, work=Segment(economy.time, state.given, 0), given=0, paid=took, ends=None if lasts is None else economy.time + lasts, trip=trip, pile=pile,
                       settings=settings, whole_day=bool(days), next_party=() if once else state.next_party)
-    if lasts is None and card.stretch == OPENING and isinstance(card.doer, ByCrew) and taps(card, facts) and state.tapped:
+    if lasts is None and not card.passes and card.stretch == OPENING and isinstance(card.doer, ByCrew) and taps(card, facts) and state.tapped:
         economy = replace(economy, days={**economy.days, PLAYER: replace(economy.days.get(PLAYER, Day(None)), tap=card.id)})
     stores = dict(economy.stores)
     for store, n in took.items():
@@ -211,13 +211,14 @@ def base(card: Card, facts: Facts) -> int:
 
 
 def paces(town: Town, hands: Mapping[CardId, Fraction]) -> Mapping[CardId, tuple[Fraction, int]]:
-    """Hands on each stage under way that is worked by the hour, and the hand-seconds it still wants."""
+    """Hands on each stage under way that is worked by the hour, and the hand-seconds it still wants. One that passes at its skill's
+    pace goes on as if one pair of hands were on it."""
     out: dict[CardId, tuple[Fraction, int]] = {}
     for card, state in town.economy.cards.items():
         if state.work is not None and state.ends is None and not state.held and is_open(town, town.plan.catalogue.cards[card]):
             whole = int((first(town.plan.catalogue.cards[card].work_hh, as_set(town, state).holds) or Fraction(0)) * HOUR)
             quicker = faster(town.plan.catalogue.cards[card], town.facts, town.economy.skills, town.plan.catalogue.effects)
-            out[card] = hands.get(card, Fraction(0)) * quicker, max(0, whole - state.work.start_value)
+            out[card] = (Fraction(1) if by_level(town.plan.catalogue.cards[card]) else hands.get(card, Fraction(0))) * quicker, max(0, whole - state.work.start_value)
     return out
 
 

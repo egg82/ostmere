@@ -85,7 +85,7 @@ function mixed(view: Wire["View"], action: Action): Wire["View"] {
     const gone = (id: string | null): string | null => (id === action.mix ? null : id);
     return {
       ...view, mixes: view.mixes.filter((m) => m.mix !== action.mix),
-      days: view.days.map((d) => ({ ...d, active: gone(d.active), running: gone(d.running), rules: d.rules.filter((r) => r.mix !== action.mix) })),
+      days: view.days.map((d) => ({ ...d, active: gone(d.active), running: gone(d.running), rules: d.rules.filter((r) => r.kind === "tap" || r.mix !== action.mix) })),
     };
   }
   if (action.kind !== "save_mix") return view;

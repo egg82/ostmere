@@ -4,6 +4,7 @@ from dataclasses import dataclass, replace
 
 from ..design.ids import BillId, ConsumerId, CrewId, PersonId
 from ..engine.core.ids import MixId, StoreId
+from .hands.line_runs import sent_again
 from .hands.mixes import delete_mix
 from .state import Day, Economy, Mix, Queued, Rule
 
@@ -76,7 +77,7 @@ def ordered(economy: Economy, order: Order) -> Economy:
         case Placed(person, crew):
             return replace(economy, placed={**economy.placed, person: crew})
         case QueueSet(queue):
-            return replace(economy, orders=replace(economy.orders, queue=queue))
+            return replace(economy, orders=replace(economy.orders, queue=sent_again(economy.orders.queue, queue)))
         case BillOrdered(lines):
             return replace(economy, orders=replace(economy.orders, bill=lines))
         case StoreSplit(store, parts):
