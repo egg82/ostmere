@@ -3,6 +3,11 @@
 {"id": "camp", "kind": "item", "text": "Camp", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#store_camp"}
 {"id": "wire", "kind": "item", "text": "wire", "comes_by": "scene", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#store_wire"}
 {"id": "tinder_fungus", "kind": "item", "text": "tinder fungus", "comes_by": "scene", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#store_tinder_fungus"}
+{"id": "catch", "kind": "item", "text": "catch", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#store_catch"}
+{"id": "smoked", "kind": "item", "text": "smoked", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#store_smoked"}
 {"id": "wattle", "kind": "item", "text": "wattle", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#store_wattle"}
+{"id": "n1_worked", "kind": "item", "text": "work", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_two.toml#store_n1_worked"}
 {"id": "action_fire", "kind": "cause", "text": "The fire", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#action_fire"}
 {"id": "action_eating", "kind": "cause", "text": "Eating", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#action_eating"}
+{"id": "action_visitor", "kind": "cause", "text": "Losses", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#action_visitor"}
+{"id": "action_n1_eating", "kind": "cause", "text": "The woman's share", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#action_n1_eating"}

@@ -7,7 +7,7 @@ from fractions import Fraction
 
 from ..design.cards import Due
 from ..design.conditions import Fact, Facts
-from ..design.effects import On, Per
+from ..design.effects import Per
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .bill.paying import Billed, take
@@ -16,6 +16,7 @@ from .changes import held, shift
 from .live import LiveFacts
 from .measures import DAYS, DUG, OIL_LOW, OIL_OUT, PEN_UNFED, PENNED, UNLIT
 from .plan import NIGHTFALL, town_stores
+from .settling.day import brought
 from .shares import NONE
 from .state import Economy
 from .limits.floors import spare
@@ -129,12 +130,7 @@ def _days_counted(town: Town) -> dict[str, int]:
 
 
 def _brought(town: Town) -> Town:
-    gives: dict[StoreId, Fraction] = {}
-    for effect in town.plan.nightly:
-        for store, n in amounts(town, effect) if effect.on is not On.NEED and acts(town, effect) else ():
-            if n > 0:
-                gives[store] = gives.get(store, NONE) + n
-    for store, n in sorted(gives.items()):
+    for store, n in sorted(brought(town).items()):
         town = _by(town, store, int(n * QUANTITY_SCALE))
     return town
 

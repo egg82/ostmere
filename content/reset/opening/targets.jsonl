@@ -3,4 +3,12 @@
 {"field": "of", "phrase": "camp", "kind": "store", "ids": ["camp"]}
 {"field": "of", "phrase": "wire", "kind": "store", "ids": ["wire"]}
 {"field": "of", "phrase": "tinder_fungus", "kind": "store", "ids": ["tinder_fungus"]}
+{"field": "of", "phrase": "catch", "kind": "store", "ids": ["catch"]}
+{"field": "of", "phrase": "smoked", "kind": "store", "ids": ["smoked"]}
 {"field": "of", "phrase": "wattle", "kind": "store", "ids": ["wattle"]}
+{"field": "of", "phrase": "n1_worked", "kind": "store", "ids": ["n1_worked"]}
+{"field": "of", "phrase": "warmth", "kind": "store", "ids": ["warmth"]}
+{"field": "of", "phrase": "fullness", "kind": "store", "ids": ["fullness"]}
+{"field": "of", "phrase": "energy", "kind": "store", "ids": ["energy"]}
+{"field": "for", "phrase": "roast_roots", "kind": "card", "ids": ["i-0/roast_roots"]}
+{"field": "for", "phrase": "cook_roots", "kind": "card", "ids": ["i-0/cook_roots"]}

@@ -114,11 +114,12 @@ class Desk:
 
     @cached_property
     def stores(self) -> tuple[StoreId, ...]:
-        """What the town has ever held, and what a card on screen asks for. A scene's gift alone opens none before it is read."""
+        """What the town has ever held, and what a card on screen asks for. A scene's gift alone opens none before it is read. A need is told
+        by the states it brings, and is no store to the player."""
         there, looked = self.save.economy.stores, self.real.page.looked.stores
         asked = {store for card in self.cards for store in price(card, self.facts)}
         had = {s for s, seg in there.items() if not self.held or s in looked or seg.start_value}
-        return tuple(sorted((had | asked) & self.catalogue.stores))
+        return tuple(sorted((had | asked) & self.catalogue.stores - {need.store for need in self.catalogue.needs}))
 
     def text(self, line: Line) -> str:
         return fill(self.work, line)

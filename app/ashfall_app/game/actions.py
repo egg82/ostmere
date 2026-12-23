@@ -4,6 +4,7 @@ from enum import Enum
 
 from ..design.conditions import Value
 from ..design.ids import BeatId, BillId, ConsumerId, CrewId, PersonId, PlaceId, StateId
+from ..economy.cards import Wait
 from ..economy.state import MixRule, Part, PartyRule
 from ..engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, StoreId
 
@@ -116,6 +117,8 @@ class Why(Enum):
     SHORT = "short"
     BUSY = "busy"
     LEFT_OUT = "left_out"
+    HURT = "hurt"
+    """In bed, or up and still kept from this card."""
     PARTY_SIZE = "party_size"
     NOT_OFFERED = "not_offered"
     BAD_SHAPE = "bad_shape"
@@ -135,3 +138,5 @@ class Refusal:
     """What is missing and how much, in engine units."""
     people: tuple[tuple[PersonId, CardId | StateId], ...] = ()
     """Who can't go, and the job or state that keeps them."""
+    waits: tuple[Wait, ...] = ()
+    """What else an opening's card waits for, for GREYED."""

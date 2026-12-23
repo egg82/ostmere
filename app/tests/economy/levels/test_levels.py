@@ -15,7 +15,7 @@ from ashfall_app.economy.cards import send
 from ashfall_app.economy.state import Economy
 from tests.economy.cardlife.test_card_rules import A, JOB, PARTY, job
 from tests.economy.skills.test_skills import CARVE, lift, town
-from tests.economy.small import HOUR, Number, Played, begun, counted, line, rate, small, went
+from tests.economy.small import HOUR, Number, Played, begun, counted, line, rate, small
 from tests.economy.towns import holding
 
 COLD = Level(Measures.STORE, "heat", True, Fraction(3), Fraction(5))
@@ -129,9 +129,10 @@ def test_a_card_runs_while_its_stage_passes_by_itself() -> None:
     assert done.run(3 * HOUR) is not None and done.economy.time == 2 * HOUR and counted(done, "it") is False
 
 
-def test_nothing_measures_a_need_yet() -> None:
-    for at_most in (True, False):
-        assert counted(went(heated(Level(Measures.NEED, "heat", at_most, Fraction(3), Fraction(3)), 3), 1), "it") is False
+def test_a_need_is_read_as_a_store_is() -> None:
+    need = Level(Measures.NEED, "heat", True, Fraction(3), Fraction(5))
+    assert turned(heated(need, 4, FALLS)) == HOUR
+    assert turned(heated(need, 3, RISES)) == 2 * HOUR + 1
 
 
 def test_a_state_with_a_level_is_counted_and_by_that_alone() -> None:

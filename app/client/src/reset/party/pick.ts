@@ -33,13 +33,13 @@ export class Pick {
     let got: Awaited<ReturnType<ScreenContext["actions"]["party"]>>;
     try {
       got = await this.ctx.actions.party(card, [...ids]);
+      if (got === null && mine === this.turn) got = await this.ctx.actions.open();   // still catching up: the view that comes asks again
     } catch {
       if (mine === this.turn) this.fail({ text: this.ctx.word("no_answer"), again: true });
       return;
     }
-    if (mine !== this.turn) return;   // changed, or a new view asked again
-    if (got === null) void this.ctx.actions.open();   // still catching up: the view that comes asks again
-    else if ("why" in got) this.fail({ text: reasons(this.ctx, got).join(" ") || this.ctx.word("cant_now"), again: false });
+    if (mine !== this.turn || got === null) return;   // changed, or a new view asked again
+    if ("why" in got) this.fail({ text: reasons(this.ctx, got).join(" ") || this.ctx.word("cant_now"), again: false });
     else { this.party = got; this.changed(); }
   }
 

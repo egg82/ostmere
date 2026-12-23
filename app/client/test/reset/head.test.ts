@@ -91,6 +91,18 @@ assert.deepEqual(part(".store-have"), ["0 / 40", "40 / 40", "7 / 40", "9 / 40", 
 assert.ok([".store-have", ".store-rate", ".rate-list"].every((s) => rows[6]!.querySelector(s)!.hidden));
 assert.deepEqual(rows[2]!.querySelectorAll(".rate-list > li").map((n) => n.textContent), ["Nothing is changing it."]);
 
+// a full store that a mix still goes into is on the closed tile, though its rate is nought; one that nothing feeds isn't
+const under = async (fed: boolean): Promise<string | undefined> => {
+  const shown = payload<Wire["Shown"]>("head/ends");
+  const full = shown.view.stores[1]!;
+  shown.view.stores = [{ ...full, now: { ...full.now!, rate: 0 } }];
+  shown.view.days = [{ owner: "o", name: "O", is_crew: false, active: null, running: null, rules: [], passed: [], full: fed ? [{ card: "c", store: full.store, name: "C", wasted: 1 }] : [] }];
+  const q = await page(["head/ends"], (s) => { s.open = () => Promise.resolve(shown); });
+  return tile(q, "stores").querySelector(".tile-under")?.textContent;
+};
+assert.equal(await under(true), `${view("head/ends").stores[1]!.name} full`);
+assert.equal(await under(false), "", "a full store nothing goes into is no news");
+
 // what the named rows don't account for is a row with its figure and no name
 p = await page(["head/hard"]);
 tile(p, "stores").click();

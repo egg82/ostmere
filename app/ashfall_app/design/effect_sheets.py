@@ -41,7 +41,7 @@ def known(sheets: Sheets) -> Known:
 
     words = sheets.get("ui-words", [])
     play = [(f"{s}/{r['id']}", r) for s, r in sheets.get("play", [])]
-    return Known({"store": frozenset(str(r["id"]) for _, r in words if r["kind"] == "item"),
+    return Known({"store": frozenset(str(r["id"]) for _, r in words if r["kind"] == "item") | ids("needs", "need"),
                   "skill": frozenset(str(r["id"]) for _, r in words if r["kind"] == "skill"),
                   "card": frozenset(i for i, _ in play), "person": ids("people", "person"),
                   "crew": ids("crews", "crew"), "place": ids("pages", "place"), "state": ids("states"),

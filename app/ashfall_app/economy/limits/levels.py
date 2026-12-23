@@ -14,7 +14,7 @@ from ..shares import NONE, Table
 from ..skills.tops import NEW, reach
 from ..stores import Town, amount_in
 
-type Reading = Callable[[Town, Table, str], int | None]
+type Reading = Callable[[Town, Table, str], int]
 
 
 def _store(town: Town, _: Table, of: str) -> int:
@@ -30,13 +30,8 @@ def _running(town: Town, table: Table, of: str) -> int:
     return int(table.hands.get(CardId(of), NONE) > 0 or state is not None and (state.trip is not None or state.ends is not None))
 
 
-def _need(_town: Town, _table: Table, _of: str) -> None:
-    """The seam for item F1e. None: nothing measures it, and a state on it doesn't hold."""
-    return None
-
-
 READINGS: Mapping[Measures, tuple[Reading, int]] = {
-    Measures.STORE: (_store, QUANTITY_SCALE), Measures.SKILL: (_skill, 1), Measures.RUNNING: (_running, 1), Measures.NEED: (_need, 1)}
+    Measures.STORE: (_store, QUANTITY_SCALE), Measures.SKILL: (_skill, 1), Measures.RUNNING: (_running, 1), Measures.NEED: (_store, QUANTITY_SCALE)}
 """What each is read as, and how many of that make one of the sheets'."""
 
 
@@ -53,12 +48,12 @@ def _marks(level: Level) -> tuple[int, int]:
 
 def _holding(town: Town, table: Table) -> set[StateId]:
     """Many levels are of one skill or store, so each of those is read once."""
-    read, out = dict[tuple[Measures, str], int | None](), set[StateId]()
+    read, out = dict[tuple[Measures, str], int](), set[StateId]()
     for state, level in town.plan.catalogue.levels.items():
         of = (level.measures, level.of)
         there = read[of] if of in read else read.setdefault(of, READINGS[level.measures][0](town, table, level.of))
         mark = _marks(level)[1 if state in town.economy.tallies else 0]
-        if there is not None and (there < mark if level.at_most else there >= mark):
+        if there < mark if level.at_most else there >= mark:
             out.add(state)
     return out
 
@@ -76,4 +71,4 @@ def kept(town: Town, table: Table) -> dict[str, int]:
 
 def turns(catalogue: Catalogue) -> list[tuple[StoreId, int]]:
     """Every mark of a store. A skill's level and a card's hands change only at an event the loop has already."""
-    return [(StoreId(level.of), mark) for level in catalogue.levels.values() if level.measures is Measures.STORE for mark in _marks(level)]
+    return [(StoreId(level.of), mark) for level in catalogue.levels.values() if level.measures in (Measures.STORE, Measures.NEED) for mark in _marks(level)]

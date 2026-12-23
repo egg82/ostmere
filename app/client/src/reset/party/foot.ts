@@ -7,6 +7,7 @@ import { reasons } from "../shell/refusal";
 import type { ScreenContext } from "../shell/screen";
 import type { Card } from "../work/facts";
 import type { Doing } from "../work/doing";
+import { hurtOf } from "./hurt";
 import { oddsRows, outcomesOf } from "./odds";
 import type { Party, Pick } from "./pick";
 
@@ -43,7 +44,7 @@ export class Foot {
     return pick.party !== null && pick.party.blocked === null && pick.ids.length > 0 && pick.ids.length >= card.least && pick.ids.length <= card.most;
   }
 
-  draw(card: Card, pick: Pick, names: readonly string[]): void {
+  draw(card: Card, pick: Pick, names: readonly (string | null)[]): void {
     const { ctx } = this;
     const { party, trouble } = pick;
     if (party) this.last = party;
@@ -55,8 +56,7 @@ export class Foot {
     this.odds.hidden = this.odds.childElementCount === 0;
     setText(this.trip, party && pick.ids.length > 0 ? tripOf(ctx, party) : "");
     this.trip.hidden = this.trip.textContent === "";
-    setText(this.note, trouble ? trouble.text : sizeOf(ctx, card, pick) ?? [
-      ...(party ? reasons(ctx, party) : []), ...(card.most > 1 && pick.ids.length === card.most ? [ctx.word("party_full")] : [])].join(" "));
+    setText(this.note, trouble ? trouble.text : this.stops(card, pick));
     this.note.hidden = this.note.textContent === "";
     setText(this.button, ctx.word(...this.label(pick, names)));
     if (this.doing.busy) this.button.setAttribute("aria-busy", "true");
@@ -74,18 +74,23 @@ export class Foot {
     if (under > 0) window.scrollBy(0, under + 8);
   }
 
-  private label(pick: Pick, names: readonly string[]): Parameters<ScreenContext["word"]> {
+  /** What the server says stops these goes before the count: it may be about somebody the page doesn't know of. */
+  private stops(card: Card, { ids, party }: Pick): string {
+    const { ctx } = this;
+    const n = ids.length;
+    if (n === 0) return ctx.word("nobody_going");
+    if (n > card.most) return `${ctx.word("party_full")}: ${ctx.word("amount", { n: String(n), cap: String(card.most) })}`;
+    const said = party ? reasons(ctx, { ...party, cannot_go: party.cannot_go.map((k) => ({ ...k, because: hurtOf(ctx, party, k.person) ?? k.because })) }) : [];
+    if (said.length === 0 && n < card.least) return ctx.word("need_more_people", { n: String(card.least - n) });
+    return [...said, ...(card.most > 1 && n === card.most ? [ctx.word("party_full")] : [])].join(" ");
+  }
+
+  private label(pick: Pick, names: readonly (string | null)[]): Parameters<ScreenContext["word"]> {
     if (this.doing.unanswered || pick.trouble?.again) return ["try_again"];
     if (pick.ids.length !== 1) return ["send"];
-    return pick.ids[0] === PLAYER ? ["go"] : ["send_one", { person: names[0]! }];
+    if (pick.ids[0] === PLAYER) return ["go"];
+    return names[0] ? ["send_one", { person: names[0] }] : ["send"];   // no answer has named them yet
   }
-}
-
-function sizeOf(ctx: ScreenContext, card: Card, pick: Pick): string | null {
-  const n = pick.ids.length;
-  if (n === 0) return ctx.word("nobody_going");
-  if (n < card.least) return ctx.word("need_more_people", { n: String(card.least - n) });
-  return n > card.most ? `${ctx.word("party_full")}: ${ctx.word("amount", { n: String(n), cap: String(card.most) })}` : null;
 }
 
 /** When they would be back, what they take with them, and that the cold makes it longer. */

@@ -46,7 +46,7 @@ export function pressing(ctx: ScreenContext, view: View): Store | null {
   const at = (shape: Lasts["shape"]): Store[] => view.stores.filter((s) => lasts(ctx, s)?.shape === shape);
   return at("empty").find((s) => s.sources.some((x) => x.rate < 0))
     ?? at("falling").sort((a, b) => a.empties_at! - b.empties_at!)[0]
-    ?? at("full").find((s) => s.now!.rate > 0) ?? null;
+    ?? at("full").find((s) => view.days.some((d) => d.full.some((w) => w.store === s.store))) ?? null;
 }
 
 /** A store has filled or run out since the view was sent, so the rates in it may have changed. */
