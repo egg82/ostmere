@@ -102,7 +102,7 @@ def test_a_span_cut_anywhere_ends_the_same() -> None:
 
 
 def test_a_skill_comes_to_its_level_with_the_work() -> None:
-    made = leveled(small(lift("first"), cards=(CARVE,)), {"it": Level(Measures.SKILL, "craft", False, Fraction(2), None)})
+    made = leveled(small(lift("first"), cards=(CARVE,)), {"it": Level(Measures.SKILL, "craft", False, Fraction(3), None)})
     loop = town(made, {"carve": 1})
     assert counted(loop, "it") is False
     assert turned(loop, 12 * HOUR) == 10 * HOUR and counted(loop, "it") is True
@@ -136,7 +136,7 @@ def test_no_part_of_a_second_of_practice_is_lost_as_the_hands_change() -> None:
 
 
 def test_a_level_is_still_waited_for_once_the_practice_before_it_is_done() -> None:
-    made = leveled(small(lift("first"), cards=(CARVE,)), {"first": PRACTISED, "it": Level(Measures.SKILL, "craft", False, Fraction(1), None)})
+    made = leveled(small(lift("first"), cards=(CARVE,)), {"first": PRACTISED, "it": Level(Measures.SKILL, "craft", False, Fraction(2), None)})
     assert turned(town(made, {"carve": 1}), 12 * HOUR) == 4 * HOUR
 
 

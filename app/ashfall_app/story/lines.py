@@ -70,6 +70,11 @@ def _said(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int],
 def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int], built: tuple[CardId, ...],
           before: str) -> str:
     """`before` is the line up to the blank. Raises NoNumber."""
+    shown = line.where in FIGURED or str(line.where).startswith(CARD)
+    plain = digits if shown and line.who == TELLING else words
+    if blank.people:
+        there = sum(work.facts.holds(when) and work.facts.busy(person) is None for person, when in blank.people)
+        return said(Fraction(there), blank.style, plain, before, blank.zero)
     which = first(blank.sum, work.facts.holds)
     if which is None:
         raise NoNumber(f"{line.id}: none of its cases holds")
@@ -79,8 +84,6 @@ def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int],
     def numbers(facts: KeptFacts) -> Callable[[Ref], Answer]:
         rest = work.numbers(facts)
         return lambda ref: _moves(work, line, ref, moved) if ref.kind in ("gives", "takes") else rest(ref)
-    shown = line.where in FIGURED or str(line.where).startswith(CARD)
-    plain = digits if shown and line.who == TELLING else words
     try:
         answer = comes_to(work.catalogue.sums[which].body, work.facts, numbers, partial(word, work.catalogue, work.facts))
     except NeverOut:

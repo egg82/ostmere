@@ -196,7 +196,13 @@ def test_the_real_claims_and_costs_are_hours_of_somebodys_day(made: Catalogue) -
     assert hours(least) == Fraction(18, 5) and least.within == (CardTarget(CardId("warm_beds")),)
     assert {e.id: hours(e) for e in plan.owed_once} == {"ii-2/r_site_elk_track": 96, "v-6/r_job_roofs": 96, "v-6/r_job_beds": 168,
                                                       "v-6/r_job_ridge": 240, "ii-6/r_wake_again": 24, "iii-7/r_toby_rope": 9, "v-2/r_job_cans": 2,
-                                                      "v-5/r_light_day": 24}
+                                                      "v-5/r_light_day": 24, "i-6/r_martin_up": 8, "i-6/r_richard_away": 8, "iv-1/r_pile_left": 48,
+                                                      "iv-3/r_clerk_denis": 24, "iv-3/r_reader_prudence": 24, "iv-4/r_lens_vincent": 24,
+                                                      "ii-2/r_book_evening": 4, "ii-7/r_evening_late": 48, "iii-4/r_cradle_oliver": 12,
+                                                      "iii-5/r_shift_home": 12, "iii-9/r_race_once": 6, "iii-9/r_race_stop": 6,
+                                                      "iii-9/r_rope_watch": 12, "iv-5/r_marian_cart": 8, "iv-5/r_marian_driven": 0,
+                                                      "iv-7/r_dark_relight": 12, "v-3/r_crew_lit": 24, "v-3/r_crew_lit_all": 72,
+                                                      "v-5/r_hen_round": 48, "v-6/r_lost_stones": 72, "v-6/r_lost_binding": 96}
     assert [e.id for e in plan.awaiting[EffectId("v-6/r_job_beds")]] == ["v-6/r_job_beds_pay"]
     costs = [e for q in made.questions.values() for a in (*q.answers, *q.changes) for case in a.cost for e in case.value]
     assert len([e for e in costs if cost_in_hours(e)]) > 80

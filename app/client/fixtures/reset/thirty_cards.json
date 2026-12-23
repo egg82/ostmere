@@ -95,7 +95,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c01",
@@ -234,7 +235,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c02",
@@ -287,7 +289,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c03",
@@ -340,7 +343,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c04",
@@ -380,7 +384,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c05",
@@ -422,7 +427,8 @@
     "nobody_on": false,
     "one_tap": "stop",
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c06",
@@ -475,7 +481,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c07",
@@ -528,7 +535,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c08",
@@ -581,7 +589,8 @@
     "nobody_on": true,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c09",
@@ -639,7 +648,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c10",
@@ -692,7 +702,8 @@
     "nobody_on": false,
     "one_tap": "start",
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c11",
@@ -745,7 +756,8 @@
     "nobody_on": false,
     "one_tap": "start",
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c12",
@@ -798,7 +810,8 @@
     "nobody_on": false,
     "one_tap": "start",
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c13",
@@ -851,7 +864,8 @@
     "nobody_on": false,
     "one_tap": "start",
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c14",
@@ -910,7 +924,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c15",
@@ -956,7 +971,8 @@
     "nobody_on": false,
     "one_tap": "start",
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c16",
@@ -1009,7 +1025,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c17",
@@ -1062,7 +1079,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c18",
@@ -1115,7 +1133,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c19",
@@ -1168,7 +1187,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c20",
@@ -1447,7 +1467,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c21",
@@ -1500,7 +1521,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c22",
@@ -1553,7 +1575,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c23",
@@ -1606,7 +1629,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c24",
@@ -1659,7 +1683,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c25",
@@ -1712,7 +1737,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c26",
@@ -1765,7 +1791,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c27",
@@ -1818,7 +1845,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c28",
@@ -1851,7 +1879,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c29",
@@ -1929,7 +1958,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    }
   ],
   "stores": [
@@ -3341,6 +3371,18 @@
     "text": "{mix} can't run, so this rule is passed over."
    },
    {
+    "word": "delete_rule",
+    "text": "Delete rule"
+   },
+   {
+    "word": "heading/rule_when",
+    "text": "When"
+   },
+   {
+    "word": "heading/rule_until",
+    "text": "Until"
+   },
+   {
     "word": "heading/goal",
     "text": "Goal"
    },
@@ -3387,6 +3429,46 @@
    {
     "word": "nobody_on",
     "text": "Nobody is working on this. Give it a share of your mix."
+   },
+   {
+    "word": "heading/queue",
+    "text": "Next"
+   },
+   {
+    "word": "queue_until",
+    "text": "{mix} until {goal}"
+   },
+   {
+    "word": "queue_store",
+    "text": "{store} {n}"
+   },
+   {
+    "word": "queue_share",
+    "text": "{store} {n}% full"
+   },
+   {
+    "word": "queue_skill",
+    "text": "{skill} {n}"
+   },
+   {
+    "word": "queue_remove",
+    "text": "Remove"
+   },
+   {
+    "word": "rule_up",
+    "text": "Move up"
+   },
+   {
+    "word": "rule_down",
+    "text": "Move down"
+   },
+   {
+    "word": "when_ready",
+    "text": "When ready"
+   },
+   {
+    "word": "queued",
+    "text": "in Next"
    }
   ]
  }

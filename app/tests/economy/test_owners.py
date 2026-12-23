@@ -112,7 +112,7 @@ def test_each_rate_that_isnt_the_towns_would_act_on_it(made: Catalogue, monkeypa
 
 
 def test_what_fills_the_reserve_acts_since_its_stores_have_no_cap(made: Catalogue) -> None:
-    reserve = {StoreId("game:reserve_meals"), StoreId("game:reserve_oil")}
+    reserve = {StoreId("reserve_meals"), StoreId("reserve_oil")}
     into = {e.id for e in made.effects.values() if e.on is On.STORE and reserve & set(town_stores(e))}
     every = Plan(made)
     assert len(into) > 4

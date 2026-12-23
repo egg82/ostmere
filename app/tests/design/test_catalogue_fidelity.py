@@ -7,7 +7,8 @@ from typing import Any
 import pytest
 import sheet_back as back
 from sheet_said import condition, every, full, is_list, is_record, leaves, said, tally
-from test_compile_sheets import compiled, raw
+from test_compile_sheets import raw
+from tests.design.design_sheets import compiled
 
 from ashfall_app.design.effects import Effect
 from ashfall_app.design.ids import EffectId
@@ -194,6 +195,15 @@ def _laid_up(r: Said, who: Said) -> list[str]:
     return ["second_off" if s == "second_hurt" and reads_off else s for s in named_states()] if is_walk(r) else []
 
 
+def counted(people: Any) -> back.Said:
+    scene, but = people["scene"], people["but"]
+    who = next(r["who"] for _, r in raw()["beats"] if r["id"] == scene)
+    states = {r["id"] for _, r in raw()["states"]}
+    whens = {p: f"{p}_is=town | {p}_is=post" if f"{p}_is" in states else "always" for p in who if p not in but}
+    less = {b["person"]: b["when"] for b in but if is_record(b)}
+    return {"people": [[p, every(condition(w), condition(f"!{less[p]}")) if p in less else condition(w)] for p, w in whens.items()]}
+
+
 def lines() -> Iterable[Pair]:
     got = {n.id: n for group in compiled().lines.values() for n in group}
     kinds = {r["id"]: r["kind"] for _, r in raw()["states"]}
@@ -202,6 +212,9 @@ def lines() -> Iterable[Pair]:
     for at, r in raw()["lines"]:
         want, made = said("lines", r), back.line(got[r["id"]])
         for name, fill in r.get("fills", {}).items():
+            if isinstance(fill, dict) and "people" in fill:
+                want["fills"][name] = counted(fill["people"])
+                continue
             row = sums[at, fill["from"]] if isinstance(fill, dict) else {"source": f"say:{fill}" if kinds.get(fill) == "choice" else fill}
             want["fills"][name] = said("sums", {k: v for k, v in row.items() if k in ("source", "as")})
         talk = r["in"] in TALK

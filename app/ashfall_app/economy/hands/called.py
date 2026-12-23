@@ -12,15 +12,16 @@ from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRu
 from ..stores import Town
 from .by_share import lent
 from .heads import controlling
-from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, running,
-                        tapped, untapped)
+from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,
+                        running, tapped, untapped)
 from .mixes import Runs, levels, queued_mix, retired, retired_in, runs, shares_of
+from .tap_pace import paced
 from .until import done_turns, is_there
 
 
 def begins(town: Town, table: Table) -> Economy:
     """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the queue."""
-    for step in (partial(_left, table=table), _handed_back, _bar_full, let_go, _handed, started, called, partial(_next, table=table)):
+    for step in (paced, partial(_left, table=table), _handed_back, _bar_full, let_go, _handed, started, called, partial(_next, table=table)):
         if (economy := step(town)) != town.economy:
             return economy
     return town.economy
@@ -99,7 +100,7 @@ def _next(town: Town, table: Table) -> Economy:
         return town.economy
     card, day = town.plan.catalogue.cards[head.card], town.economy.days.get(PLAYER, Day(None))
     now = _without_own(town, day)
-    left_off = isinstance(head, QueuedTap) and lent(state_of(town.economy, card.id), card, town.facts)
+    left_off = lent(state_of(town.economy, card.id), card, town.facts) if isinstance(head, QueuedTap) else rest_of(town.economy, card.id).done > 0
     if now.mix is not None and not left_off or now.card is not None and not card.passes:
         return town.economy
     if isinstance(head, QueuedRun):

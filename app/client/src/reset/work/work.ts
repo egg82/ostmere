@@ -6,8 +6,11 @@ import type { Tab, TabContext } from "../shell/home";
 import { goneNodes } from "../party/ended";
 import type { View } from "../shell/screen";
 import { CardRow } from "./card";
+import { counter } from "./count";
 import { going, type Card } from "./facts";
 import { Looked } from "./looked";
+import { saidList } from "./said";
+import { queueList } from "../queue/list";
 
 type Group = NonNullable<Card["group"]>;
 const GROUPS: readonly { group: Group; word: "heading/new" | "heading/under_way" | "heading/could_start" }[] = [
@@ -32,19 +35,24 @@ export function workPage(ctx: TabContext): Tab {
   const empty = el("p", "work-empty");
   const standing = el("nav", "standing");
   const day = dayEntry(ctx, ctx.toDay);
-  node.append(day.node, ...groups.map((g) => g.box), empty, standing);
+  const queue = queueList(ctx);
+  const said = saidList(ctx);
+  const count = counter(ctx, () => { if (node.isConnected && shown) draw(shown); });
+  node.append(said.node, day.node, queue.node, ...groups.map((g) => g.box), empty, standing);
   let rows = new Map<string, CardRow>();
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
 
   /** A card that is news this visit, or whose job has just ended, stays with the news until the player leaves the page. */
   const groupOf = (c: Card, view: View): Group =>
-    (looked.of(c.card).size > 0 || (view.ended.some((e) => e.card === c.card) && !going(view, c)) ? "changed" : c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start");
+    (looked.of(c.card).size > 0 || (view.opened === null && view.ended.some((e) => e.card === c.card) && !going(view, c)) ? "changed" : c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start");
 
-  function draw(view: View): void {
-    shown = view;
+  function draw(sent: View): void {
+    shown = sent;
+    const view = ctx.last.of(sent, node.isConnected && document.visibilityState !== "hidden"), opening = view.opened !== null;
     looked.take(view.cards);
-    const cards = view.cards.filter((c) => c.group !== null);
+    said.draw(opening ? view : null);
+    const cards = view.cards.filter((c) => opening || c.group !== null);
     const steady = keepStill(node, rows);
     const next = rekey(cards, (c) => c.card, rows, (c) => new CardRow(ctx, looked, c.card));
     for (const [id, row] of rows) if (!next.has(id)) looked.drop(row.top);
@@ -52,7 +60,7 @@ export function workPage(ctx: TabContext): Tab {
     rows = next;
     for (const g of groups) {
       const mine = cards.filter((c) => groupOf(c, view) === g.group);
-      g.gone.replaceChildren(...(g.group === "changed" ? goneNodes(ctx, view) : []));
+      g.gone.replaceChildren(...(g.group === "changed" && !opening ? goneNodes(ctx, view) : []));
       const n = mine.length + g.gone.childElementCount;
       g.title.replaceChildren(ctx.word(g.word), " ", el("span", "group-n", String(n)));
       g.box.hidden = n === 0;
@@ -62,16 +70,17 @@ export function workPage(ctx: TabContext): Tab {
     empty.textContent = groups.every((g) => g.box.hidden) ? ctx.word("work_empty") : "";
     empty.hidden = empty.textContent === "";
     day.draw(view);
+    queue.draw(view);
+    if (opening && view.queued.every((q) => q.kind === "run" && rows.has(q.card))) queue.node.hidden = true;   // their cards say it
     drawStanding(ctx, view, standing, places);
     steady();
+    count(view);
   }
 
   const tick = (): void => {
     window.setTimeout(tick, TICK_MS);
     if (!node.isConnected || !shown) return;
-    const now = ctx.now();
-    if (shown.cards.some((c) => [c.ready_at, c.back_at].some((t) => t !== null && t <= now))) void ctx.actions.open();
-    else draw(shown);
+    draw(shown);
   };
   window.setTimeout(tick, TICK_MS);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") looked.hidden(); });
@@ -93,7 +102,7 @@ function keepStill(page: HTMLElement, rows: Map<string, CardRow>): () => void {
 
 function drawStanding(ctx: TabContext, view: View, nav: HTMLElement, made: Map<string, { node: HTMLElement }>): void {
   const at = new Map<string, { id: string; name: string; n: number }>();
-  for (const c of view.cards.filter((x) => x.group === null)) {
+  for (const c of view.cards.filter((x) => x.group === null && view.opened === null)) {
     if (c.at_place) at.set(c.at_place.id, { ...c.at_place, n: (at.get(c.at_place.id)?.n ?? 0) + 1 });
   }
   const rows = keyed(nav, Array.from(at.values()), (p) => p.id, made, (p) => {

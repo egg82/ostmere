@@ -1,0 +1,51 @@
+// The page reads the game again as the next thing in it ends, and a card of the mix can be started before there is a mix.
+import assert from "node:assert/strict";
+import type { Wire } from "../../../src/api/reset";
+import { keepUp, untilNext } from "../../../src/reset/keep";
+import { Actions } from "../../../src/reset/shell/actions";
+import { Held } from "../../../src/reset/shell/held";
+import { runOnce } from "../../../src/reset/work/run";
+import { changed, page, payload, until } from "../page";
+
+type View = Wire["View"];
+const view = payload<Wire["Shown"]>("thirty_cards").view;
+const still = (v: View): View => ({ ...v, queued: [], cards: v.cards.map((c) => ({ ...c, ready_at: null, back_at: null })) });
+const first = (v: View, change: Partial<Wire["Card"]>): View => ({ ...v, cards: v.cards.map((c, i) => (i === 0 ? { ...c, ...change } : c)) });
+
+assert.equal(untilNext(still(view)), 10_000, "nothing is due: the steady beat");
+assert.equal(untilNext(first(still(view), { ready_at: view.at + 3 })), 3000);
+assert.equal(untilNext(first(still(view), { back_at: view.at + 4 })), 4000);
+assert.equal(untilNext(first(still(view), { ready_at: view.at - 5 })), 1000, "what is late isn't asked for without a pause");
+const run = { kind: "run" as const, card: "c01", name: "the c01", done_work: 1, work: 6 };
+assert.equal(untilNext({ ...still(view), queued: [run] }), 5000);
+
+const p = await page(["thirty_cards"]);
+let asked = 0;
+const server = { ...p.server, open: () => { asked++; return Promise.resolve({ kind: "view" as const, view: asked === 1 ? first(still(view), { ready_at: view.at }) : still(view) }); } };
+const held = new Held(), actions = new Actions(server as never, held);
+keepUp(held, actions);
+await actions.open();
+await until(() => asked > 1);
+assert.equal(asked, 2, "asked again once the task was due");
+
+const line = { ...view.cards[0]!, queue_as: "run" as const, one_tap: null, blocked: null };
+assert.deepEqual(runOnce(still(view), line), { kind: "set_queue", queue: [{ kind: "run", card: line.card }], tapped: true });
+assert.deepEqual(runOnce({ ...still(view), queued: [run] }, { ...line, card: "c02" }),
+  { kind: "set_queue", queue: [{ kind: "run", card: "c02" }, { kind: "run", card: "c01" }], tapped: true }, "it goes before what waits, as a tap does");
+assert.equal(runOnce({ ...still(view), queued: [{ ...run, card: line.card }] }, line), null, "asked for already");
+assert.equal(runOnce(still(view), { ...line, queue_as: "tap" }), null);
+
+const sent: unknown[] = [];
+const q = await page(["thirty_cards"], (s) => {
+  const { open, act } = s;
+  Object.assign(s, {
+    open: async () => changed(await open.call(s), (v) => first(v, { queue_as: "run", one_tap: null, blocked: null })),
+    act: (r: Wire["ActRequest"]) => { sent.push(r.action); return act.call(s, r); },
+  });
+});
+const id = view.cards[0]!.card;
+const top = q.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === id)!;
+top.click();
+top.closest(".work-card")!.querySelector(".card-tap .main-button")!.click();
+await until(() => sent.length > 0);
+assert.deepEqual(sent, [{ kind: "set_queue", queue: [{ kind: "run", card: id }], tapped: true }]);

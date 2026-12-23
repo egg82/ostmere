@@ -6,7 +6,7 @@ from fractions import Fraction
 from typing import Any
 
 import pytest
-from test_compile_sheets import compiled
+from tests.design.design_sheets import compiled
 
 from ashfall_app.design.cards import SetTo
 from ashfall_app.design.catalogue import Catalogue

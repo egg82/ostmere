@@ -2,6 +2,7 @@
 import type { Wire } from "../../api/reset";
 import type { Asking } from "../questions/asking";
 import type { Notes } from "../talk/notes";
+import type { Last } from "../work/last";
 import type { Actions } from "./actions";
 import type { Art } from "./art";
 import type { Opened } from "./fresh";
@@ -34,6 +35,8 @@ export interface ScreenContext {
   readonly asking: Asking;
   /** What has just opened and isn't looked at yet. */
   readonly fresh: Opened;
+  /** Which ended jobs are still to be read. The work page is made again after every scene, so it is kept here. */
+  readonly last: Last;
   /** Where the player was last: the place, which the map's tab shows, the tab, and whose day was open over it. */
   readonly visited: { place: string | null; tab: View["screens"][number]["screen"] | null; day: string | null };
   /** The way back from a link that changed page. */

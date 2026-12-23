@@ -5,7 +5,7 @@ from ...design.effects import CardTarget
 from ...design.ids import EffectId
 from ...economy.hands.mixes import parts_in
 from ...economy.shares import WHOLE
-from ...economy.state import CardShare, Mix, QueuedMix, SkillAt, StoreLevel, TapRule
+from ...economy.state import CardShare, Mix, QueuedMix, SeasonIs, SkillAt, StoreLevel, TapRule
 from ...engine.core.ids import CardId
 from ..screen import BillView, CardView, ClaimView, QuestionView, StoreView
 from ..told import EndedView, Spoken
@@ -21,7 +21,7 @@ type Names = Mapping[tuple[Named, str], str]
 
 def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, ...], stores: tuple[StoreView, ...], ended: tuple[EndedView, ...],
           days: tuple[DayView, ...], claims: tuple[ClaimView, ...], moved: Iterable[str], lines: Iterable[Spoken], greyed: Iterable[CardId],
-          pages: Iterable[str], refusals: Sequence[Refusal], bill: BillView | None) -> Names:
+          pages: Iterable[str], refusals: Sequence[Refusal], bill: BillView | None, drawn: Iterable[str]) -> Names:
     own = d.words.own
     rows = bill.rows if bill else ()
     mixes = [m for m in d.save.economy.mixes]
@@ -35,13 +35,14 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
         r.when.store for day in days for r in day.rules if isinstance(r.when, StoreLevel)} | {s for row in rows for s, _ in row.price} | {
         e.until.store for e in d.save.economy.orders.queue if isinstance(e, QueuedMix) and not isinstance(e.until, SkillAt) and e.until.store in d.catalogue.stores}
     people = {p for c in cards for p in (*c.out, *c.usual)} | {p for q in questions for p in q.asks} | {
-        s.person for s in lines if s.person} | {h.person for e in ended for h in e.hurts} | {d_.who for d_ in days if not d_.crew}
+        s.person for s in lines if s.person} | {h.person for e in ended for h in e.hurts} | {d_.who for d_ in days if not d_.crew} | set(drawn)
     places = {c.place for c in cards} | {q.place for q in questions} | set(pages)
     out: dict[tuple[Named, str], str] = {}
     for c in cards:
         out |= c.if_empty.names if c.if_empty else {}   # first, so that the view's own words stand
     out |= {(Named.CARD, c): _card(d, c) for c in of_cards}
     out |= {(Named.STORE, s): own.get(f"item:{s}", "") for s in of_stores}
+    out |= {(Named.SEASON, r.when.season): own.get(f"season:{r.when.season}", "") for day in days for r in day.rules if isinstance(r.when, SeasonIs)}
     if any(a.hours for q in questions for a in q.answers):
         out[Named.STORE, WORK] = own.get(f"item:{WORK}", "")
     out |= {(Named.PERSON, p): called(d, p, d.facts) for p in people}

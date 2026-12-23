@@ -5,7 +5,7 @@ from dataclasses import fields
 from fractions import Fraction
 from typing import Any
 
-from test_compile_sheets import files
+from tests.design.design_sheets import files
 
 from ashfall_app.design.cards import Card, Standing
 from ashfall_app.design.catalogue import Catalogue
@@ -28,7 +28,7 @@ def rate(made: Catalogue, name: str) -> Effect:
 
 
 def test_a_rates_new_fields(made: Catalogue) -> None:
-    meals, oil = StoreId("game:reserve_meals"), StoreId("game:reserve_oil")
+    meals, oil = StoreId("reserve_meals"), StoreId("reserve_oil")
     assert {e.id for e in made.effects.values() if e.on is On.FLOOR} == {"iii-9/r_floor", "iii-9/r_floor_none", "ii-5/r_hair_hold"}
     assert rate(made, "iii-9/r_floor").reaches == (StoreTarget(meals),)
     assert rate(made, "iv-7/r_oil_floor").reaches == (StoreTarget(oil),)

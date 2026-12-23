@@ -27,7 +27,8 @@ class View(Wire):
     goal: Goal | None
     """Null: none holds."""
     landings: list[Landing]
-    season: Season
+    season: Season | None
+    """Null until the game shows it."""
     home: list[HomeLine]
     """The coming-home scene, played before `scene`, the lines of each part together and the parts in the order of `home_part`. Empty:
     there is none."""

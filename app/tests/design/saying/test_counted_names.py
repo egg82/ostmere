@@ -141,7 +141,7 @@ def test_r478_the_cellars_room_for_strips_is_what_the_store_and_it_still_hold_up
 
 
 def test_the_iron_in_the_ore_and_charcoal_in_store_is_said_as_the_forges_line_takes_them(made: Catalogue) -> None:
-    """o_iron.left's own example is forty iron: 160 ore and 80 charcoal, and what is over makes none."""
+    """Forty iron is 160 ore and 80 charcoal, and what is over makes none."""
     save = begun(made)
     now = save.economy.time
     stores = {**save.economy.stores, StoreId("ore"): put(units(163), now), StoreId("charcoal"): put(units(90), now)}

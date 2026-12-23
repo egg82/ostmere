@@ -13,6 +13,6 @@ const BASE = "/assets/art/";
 export const servedArt: Art = {
   drawing: (id) => `${BASE}drawings/${id}.png`,
   piece: (id) => `${BASE}pieces/${id}.png`,
-  figure: (sprite, pose) => `${BASE}people/${sprite}/${pose}.png`,
+  figure: (sprite, pose) => `${BASE}pieces/${sprite}/${pose}.png`,
   face: (id) => `${BASE}faces/${id}.png`,
 };

@@ -1,10 +1,9 @@
 """The opening compiles as the stretch before i-1."""
 import pytest
+from tests.design.design_sheets import compiled_found
 from tests.design.opening.opening_sheets import rows
-from tests.design.test_compile_sheets import files
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.compile.checks import problems
 from ashfall_app.design.conditions import Fact
 from ashfall_app.economy.measures import check
@@ -15,7 +14,7 @@ type Found = tuple[Catalogue, tuple[str, ...]]
 
 @pytest.fixture(scope="session")
 def opened() -> Found:
-    return compile_found(files())
+    return compiled_found()
 
 
 @pytest.fixture(scope="session")

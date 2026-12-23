@@ -152,6 +152,7 @@ class CardView:
     lacks: Refusal | None = None
     """What a tap would be refused with now, for a card of the opening that waits for one. None: the tap is taken, or there is none."""
     queue_as: Queueing | None = None
+    opens_at: int | None = None
 
 
 @dataclass(frozen=True)
@@ -244,7 +245,8 @@ class View:
     at: int
     actions: int
     goal: str | None
-    season: SeasonView
+    season: SeasonView | None
+    """None until `season_card` of the sheets shows it."""
     stores: tuple[StoreView, ...]
     skills: tuple[SkillView, ...]
     cards: tuple[CardView, ...]

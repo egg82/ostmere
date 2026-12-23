@@ -42,22 +42,39 @@ export function workersOf(view: View, card: string): Wire["Thing"][] {
   return view.days.filter((d) => has(d.running, [])).map((d) => ({ id: d.owner, name: d.name }));
 }
 
+/** The player's hands on this card, once: where they have got to. Null: they aren't on it. */
+export function runOf(view: View, card: Card): { work: number; done_work: number } | null {
+  const row = view.queued_on === null ? undefined : view.queued[view.queued_on];
+  return row?.kind === "run" && row.card === card.card ? row : null;
+}
+
+/** When what is under way on it ends, on the story's clock. */
+export function endsOf(view: View, card: Card): number | null {
+  const run = runOf(view, card);
+  return run ? view.at + run.work - run.done_work : card.ready_at;
+}
+
+/** Under a minute the seconds stand alone: they are counted, not guessed. */
+export const leftText = (ctx: ScreenContext, seconds: number): string => (seconds < 60 ? span(seconds) : ctx.word("ready_in", { t: span(seconds) }));
+
 /** When it ends or its people are back: the later news first, since a job that is out ends when they are back. */
 export function whenText(ctx: ScreenContext, card: Card): string | null {
   if (card.nobody_on) return ctx.word("nobody_on");
   if (card.back_at !== null) return ctx.word("out_until", { t: span(card.back_at - ctx.now()) });
-  if (card.ready_at !== null) return ctx.word("ready_in", { t: span(card.ready_at - ctx.now()) });
+  if (card.ready_at !== null) return leftText(ctx, card.ready_at - ctx.now());
   return null;
 }
 
 /** Whether it is under way, for a card whose group says only that it is news. */
 export const going = (view: View, card: Card): boolean =>
-  card.group === "under_way" || card.ready_at !== null || card.back_at !== null || card.out.length > 0 || workersOf(view, card.card).length > 0;
+  card.group === "under_way" || card.ready_at !== null || card.back_at !== null || card.out.length > 0 || runOf(view, card) !== null || workersOf(view, card.card).length > 0;
 
 /** The one thing a closed card says beyond its name and place (SC23). A full store goes before the rest: it is waste (SC43). */
 export function factOf(ctx: ScreenContext, view: View, card: Card): Fact {
   const full = fullOf(view, card.card)[0];
   if (full) return { text: ctx.word("store_full", { item: full.name }), shape: "full" };
+  const run = runOf(view, card);
+  if (run) return { text: leftText(ctx, view.at + run.work - run.done_work - ctx.now()), shape: "going" };
   const moving = going(view, card);
   const state = (): Fact => (moving ? { text: ctx.word("heading/under_way"), shape: "going" } : { text: ctx.word("heading/could_start"), shape: "open" });
   switch (card.matters) {

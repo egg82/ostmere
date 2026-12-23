@@ -16,12 +16,13 @@ from .again import afresh, turned
 from .bill import paying
 from .cardlife.away import looked_in, night_away
 from .cardlife.hurts import up_again
-from .cardlife.odds import Odds, odds_now, roll
+from .cardlife.odds import Odds, odds_now
 from .cards import chosen, let_on, light, set_now, state_of
 from .changes import held as held_in, in_piles, move, pay, price as price_of, show, tell_raids
 from .fires import Firing, fired
 from .hands.bar import DayBar, bar_of
 from .hands.cut_in import sent
+from .hands.fresh import rolled
 from .loop import Instant, Loop
 from .night import Dawned, passed
 from .orders import Order, ordered
@@ -150,7 +151,7 @@ def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int
         return replace(_step(loop, before, facts), sets=billed.sets, stopped=True)
     finished = loop.run(to, watched, seen)
     if finished and finished.last and (state := state_of(loop.economy, finished.card)).chances:
-        finished = replace(finished, outcome=roll(seed, finished.card, state.turns, state.chances))
+        loop.economy, finished = rolled(loop.economy, catalogue.cards[finished.card], state, finished, seed)
     stopped = finished is not None or loop.turned or bool(loop.sets or loop.afresh)
     return replace(_step(loop, before, facts, finished, (*loop.afresh, *loop.left)), sets=loop.sets, stopped=stopped)
 
@@ -218,7 +219,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
             case RaidsTold():
                 after = tell_raids(town.economy)
             case _:
-                after = ordered(town.economy, change)
+                after = ordered(town, change)
         for store, n in went.items():
             moved[store] = moved.get(store, 0) + n
             if more := in_piles(after, store) - in_piles(town.economy, store):

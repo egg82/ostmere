@@ -112,8 +112,8 @@ def test_cut_anywhere_the_save_is_the_same(made: Catalogue, cut: int) -> None:
 
 
 def test_a_need_of_a_skill_is_waited_for_while_the_hands_learn_it() -> None:
-    """The carving teaches it, the digging doesn't, and it can come to level 3."""
-    for level, mine, runs in ((3, "carve", "carve"), (3, "dig", "rest"), (4, "carve", "rest")):
+    """The carving teaches it, the digging doesn't, and it can come to level 4."""
+    for level, mine, runs in ((4, "carve", "carve"), (4, "dig", "rest"), (5, "carve", "rest")):
         made = leveled(small(TOP, cards=(*LINES, CARVE, REST, SKILLED)), {"craft_n": Level(Measures.SKILL, "craft", False, Fraction(level), None)})
         loop = town(made, mix(mine, **{mine: 10_000}), days={PLAYER: mine}, facts=OPEN)
         loop.economy = replace(loop.economy, orders=replace(loop.economy.orders, queue=(run("needy"), run("rest"))))

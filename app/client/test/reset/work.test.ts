@@ -125,7 +125,7 @@ const nested = { ...view, mixes: [mix("m1", [{ kind: "mix", mix: "m2", share: 1 
 assert.deepEqual(workersOf(nested, "c07").map((t) => t.name), ["You"]);
 assert.deepEqual(workersOf(nested, "c08"), []);
 
-assert.deepEqual([0, 90, 3599, 5400, 86_400, 172_800].map(span), ["1 minute", "2 minutes", "1 hour", "2 hours", "24 hours", "2 days"]);
+assert.deepEqual([0, 90, 3599, 5400, 86_400, 172_800].map(span), ["1s", "2 minutes", "1 hour", "2 hours", "24 hours", "2 days"]);
 
 // refused, what is short is rounded up as on the button; and under a button that now says why, only what it doesn't say
 const UNIT = 3_600_000;

@@ -13,6 +13,7 @@ from ..economy.bill.paying import Paid, lacking
 from ..economy.bill.prices import by_hand, on_list, price, reordered
 from ..economy.cards import is_open, state_of
 from ..economy.hands.by_share import lent
+from ..economy.hands.cut_in import line_held
 from ..economy.hands.mixes import retired_in, shares_of
 from ..economy.hands.people import crews_now, in_town
 from ..economy.skills.tops import lift_of
@@ -79,8 +80,8 @@ def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: S
             return Refusal(Why.GREYED) if retired_in(town, mix) else orders.MixRun(who, mix)
         case SetRules():
             return _rules(catalogue, town, action)
-        case SetQueue(queue):
-            return _queue(catalogue, town, queue)
+        case SetQueue():
+            return _queue(catalogue, town, action)
         case PlacePerson(person, crew):
             crews = crews_now(town)
             if person not in in_town(town) or crew not in crews:
@@ -220,7 +221,8 @@ def _rules(catalogue: Catalogue, town: Town, action: SetRules) -> Change | Refus
     return orders.RulesSet(action.who, action.rules)
 
 
-def _queue(catalogue: Catalogue, town: Town, queue: tuple[Queued, ...]) -> Change | Refusal:
+def _queue(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | Refusal:
+    queue = action.queue
     if len(queue) > MOST_QUEUED:
         return Refusal(Why.QUEUE_FULL)
     for entry in _added(map(_uncounted, queue), map(_uncounted, town.economy.orders.queue)):
@@ -235,7 +237,12 @@ def _queue(catalogue: Catalogue, town: Town, queue: tuple[Queued, ...]) -> Chang
             return Refusal(Why.NOT_OPENING)
         elif not _until_fits(town, entry.until):
             return Refusal(Why.BAD_SHAPE)
-    return orders.QueueSet(queue)
+    if not action.tapped:
+        return orders.QueueSet(queue)
+    if not queue or not isinstance(queue[0], QueuedRun):
+        return Refusal(Why.BAD_SHAPE)
+    held = line_held(town, catalogue.cards[queue[0].card])
+    return Refusal(Why.BUSY, card=held) if held else orders.QueueSet(queue, starts=True)
 
 
 def _until_fits(town: Town, until: Until) -> bool:

@@ -195,15 +195,15 @@ def largest_mix() -> r.Shown:
     nested = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
                    parts=[d.MixPart(kind="mix", mix="m1", share=5000), d.CardPart(kind="card", card="c31", share=2500)])
     rules = [d.MixRule(kind="mix", when=d.StoreLevel(kind="store", store="s01", over=False, level_units=2000, until_units=4000, name=STORES[1].name), mix="m2"),
-             d.MixRule(kind="mix", when=d.SeasonIs(kind="season", season_id="wet"), mix="m1"), d.MixRule(kind="mix", when=d.Otherwise(kind="otherwise"), mix="m1"),
+             d.MixRule(kind="mix", when=d.SeasonIs(kind="season", season_id="wet", name="The long wet"), mix="m1"), d.MixRule(kind="mix", when=d.Otherwise(kind="otherwise"), mix="m1"),
              d.TapRule(kind="tap", when=d.StoreLevel(kind="store", store="s01", over=False, level_units=2000, until_units=4000, name=STORES[1].name), card="c01", name=card(1).name)]
     queued = [d.TapRow(kind="tap", card="c01", name=card(1).name, until_stages=2), d.RunRow(kind="run", card="c02", name=card(2).name, done_work=3600, work=7200),
-              d.MixRow(kind="mix", mix="m2", name="Sundays", until=d.StoreReached(kind="store", store="s01", name=STORES[1].name, level_units=4000))]
+              d.MixRow(kind="mix", mix="m2", name="Sundays", until=d.StoreReached(kind="store", store="s01", name=STORES[1].name, level_units=40 * Q))]
     waste = d.Waste(card="c04", store="s04", name="marbles", wasted=1600)
     claims = [("e2", "The first coat on the mill", 5000, False), ("e3", "What you promised the bakery", 4000, False),
               ("e4", "Carrying the ladder home", 2500, True)]
     return view(
-        cards=[card(i, queue_as={1: "tap", 2: "run"}.get(i)) for i in range(24)], mixes=[big, nested], queued=queued, queued_on=1,
+        cards=[card(i, queue_as={1: "tap", 2: "run", 3: "tap", 4: "tap"}.get(i), opens_at=NOW + 5400 if i == 3 else None) for i in range(24)], mixes=[big, nested], queued=queued, queued_on=1,
         bar=d.DayBar(claims=[d.Claim(source=s, name=n, share=x, fails=f) for s, n, x, f in claims], hands=d.Hands(free=3, jobs=5)),
         days=[day(0, rules=rules, running="m2", full=[waste]), day(1), day(2), day(9, crew=True)],
         landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 3 * DAY, short_of=STORES[1]),
@@ -226,7 +226,15 @@ def preview(bar: d.DayBar, wasted: int) -> r.Preview:
     waste = d.Waste(card="c04", store="s04", name="marbles", wasted=wasted)
     return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=bar, rows_full=[r.RowFull(owner=day(0).owner, full=[waste])], stores_after=[
         r.StoreAfter(store=s.store, rate=s.now.rate + 150, fills_at=None if s.fills_at is None else s.fills_at - 900, empties_at=s.empties_at)
-        for s in stores() if s.now], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])])
+        for s in stores() if s.now], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])], goals=mix_goals())
+
+
+def mix_goals() -> list[d.MixGoal]:
+    paint, tins = STORES[1], STORES[3]
+    return [d.MixGoal(until=d.StoreReached(kind="store", store=paint.id, name=paint.name, level_units=60 * 3_600_000), lands_at=NOW + 5 * 3600 + 600),
+            *(d.MixGoal(until=d.ShareReached(kind="share", store=s.id, name=s.name, share=bp), lands_at=NOW + bp * n)
+              for s, n in ((paint, 6), (tins, 9)) for bp in (2500, 5000, 7500, 10_000)),
+            d.MixGoal(until=d.SkillReached(kind="skill", skill="k1", name="Painting", level=5), lands_at=NOW + 2 * DAY)]
 
 
 def home_after_60_days() -> r.Shown:
@@ -330,6 +338,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "place/hard": lambda: view(**at.hard()), "place/early": lambda: view(**at.early()),
     "refused/stale": lambda: refused(Why.STALE, now=quiet().view),
     "first_day": lambda: view(**early.first_day()),
+    **{f"head/{make.__name__}": lambda make=make: view(**make()) for make in (early.camp_held, early.camp_last, early.camp_unnamed, early.camp_reached, early.one_cause)},
     "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)], unmet=[], waits_for=[])),
     "refused/left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),
     **{name: partial(view, **over) for name, over in PARTIES.items()},

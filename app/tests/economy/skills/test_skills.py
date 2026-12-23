@@ -61,22 +61,22 @@ def craft(loop: Played) -> Learned:
     return loop.economy.skills[CRAFT]
 
 
-@pytest.mark.parametrize(("hours", "level"), [(3, 0), (4, 1), (9, 1), (10, 2), (18, 2), (19, 3), (40, 3)])
+@pytest.mark.parametrize(("hours", "level"), [(3, 1), (4, 2), (9, 2), (10, 3), (18, 3), (19, 4), (40, 4)])
 def test_a_skill_rises_to_its_top_and_no_further(hours: int, level: int) -> None:
     at = now(went(town(small(lift("a"), cards=(CARVE,)), {"carve": 1}), hours))
-    assert (at.level, at.top, at.work, at.whole) == (level, 3, min(hours, 19) * HOUR, 19 * HOUR)
-    assert (at.pace, at.next is None) == ((0, True) if level == 3 else (1, False))
+    assert (at.level, at.top, at.work, at.whole) == (level, 4, min(hours, 19) * HOUR, 19 * HOUR)
+    assert (at.pace, at.next is None) == ((0, True) if level == 4 else (1, False))
 
 
 def test_work_past_the_top_is_not_kept_for_the_next_part() -> None:
     made = small(lift("a"), lift("b", seen("later")), cards=(CARVE,))
     loop = went(town(made, {"carve": 1}), 100)
     later = went(town(made, {"carve": 1}, {**OPEN, (Fact.SEEN, "later"): True}, economy=loop.economy), 3)
-    assert (now(later).level, now(later).top, now(later).work) == (3, 6, 22 * HOUR)
+    assert (now(later).level, now(later).top, now(later).work) == (4, 7, 22 * HOUR)
 
 
 def test_nobody_elses_hours_raise_it() -> None:
-    assert now(went(town(small(lift("a"), cards=(CARVE,)), {"carve": 1}, who="m1"), 40)).level == 0
+    assert now(went(town(small(lift("a"), cards=(CARVE,)), {"carve": 1}, who="m1"), 40)).level == 1
 
 
 def test_a_level_that_keeps_the_pace_makes_no_card_faster() -> None:
@@ -112,7 +112,7 @@ ASKED = StateId("o_scav")
 MIX = Mix(MixId("m"), "M", (CardShare(CardId(LESSON), 10_000),))
 
 
-@pytest.mark.parametrize(("answer", "theirs", "tops"), [("me", True, 6), ("nest", False, 3), ("left", False, 3)])
+@pytest.mark.parametrize(("answer", "theirs", "tops"), [("me", True, 7), ("nest", False, 4), ("left", False, 4)])
 def test_a_lesson_goes_to_the_one_the_answer_names(answer: str, theirs: bool, tops: int) -> None:
     """Everybody would work, the player with the lesson in their mix, and it gets only its pupil's hands. The player learns by it only
     where it is their own."""
@@ -147,10 +147,10 @@ def test_a_speed_rate_in_learning_makes_the_levels_come_faster(meant: Meant | No
 def test_a_head_start_is_capped_and_pays_as_twice_the_pace_when_the_next_part_opens() -> None:
     made = small(lift("a"), lift("b", seen("later"), 38), cards=(lesson(PersonTarget(PLAYER), 20), CARVE))
     loop = went(town(made, {LESSON: 1}), 20)
-    assert (craft(loop).saved, now(loop).level) == (12 * HOUR, 0)
+    assert (craft(loop).saved, now(loop).level) == (12 * HOUR, 1)
     full = replace(loop.economy, skills={CRAFT: replace(craft(loop), work=replace(craft(loop).work, start_value=19 * HOUR))})
     opened = town(made, {"carve": 1}, {**OPEN, (Fact.SEEN, "later"): True}, economy=full)
-    assert went(opened, 1) and (now(opened).level, now(opened).pace, craft(opened).saved) == (3, 2, 0)
+    assert went(opened, 1) and (now(opened).level, now(opened).pace, craft(opened).saved) == (4, 2, 0)
     assert craft(went(opened, 11)).work.start_value == (19 + 24) * HOUR and now(opened).pace == 1
     assert craft(went(opened, 6)).work.start_value == (19 + 30) * HOUR
 

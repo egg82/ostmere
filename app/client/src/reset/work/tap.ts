@@ -2,8 +2,10 @@
 // refused says why instead: it can still be reached and read, and sends nothing.
 import { el, setText } from "../../ui/dom";
 import { blockedLines } from "../shell/refusal";
+import type { Action } from "../shell/actions";
 import type { ScreenContext } from "../shell/screen";
 import { Doing } from "./doing";
+import { runOnce } from "./run";
 import type { Part } from "./parts";
 
 export function tapPart(ctx: ScreenContext): Part {
@@ -12,6 +14,7 @@ export function tapPart(ctx: ScreenContext): Part {
   let card = "";
   let tap: "start" | "stop" | null = null;
   let why: string[] | null = null;
+  let run: Action | null = null;
   const show = (): void => {
     if (doing.busy) button.setAttribute("aria-busy", "true");
     else button.removeAttribute("aria-busy");
@@ -29,12 +32,13 @@ export function tapPart(ctx: ScreenContext): Part {
   const doing = new Doing(ctx, show, () => why ?? []);
   button.type = "button";
   node.append(button, doing.said);
-  button.addEventListener("click", () => { if (why === null) void doing.ask({ kind: "send", card, person_ids: [] }); });
+  button.addEventListener("click", () => { if (why === null) void doing.ask(run ?? { kind: "send", card, person_ids: [] }); });
   return {
     node,
     draw: (drawn) => {
       card = drawn.card.card;
-      tap = drawn.card.one_tap;
+      run = runOnce(drawn.view, drawn.card);
+      tap = run ? "start" : drawn.card.one_tap;
       why = drawn.card.blocked && blockedLines(ctx, drawn.card.blocked);
       doing.draw(drawn.view);
       show();

@@ -3,7 +3,7 @@ from functools import cache
 
 import pytest
 import sheet_model
-from tests.design.design_sheets import SHEETS
+from tests.design.design_sheets import loaded
 
 from ashfall_app.design.catalogue import Catalogue
 from tests.design.town.faults import Fault, Town
@@ -18,7 +18,7 @@ don't meet it."""
 
 @cache
 def sheets() -> list[sheet_model.Sheet]:
-    return sheet_model.closed(sheet_model.played(sheet_model.load(SHEETS)))
+    return sheet_model.closed(sheet_model.played([*loaded()]))
 
 
 def act_of(stretch: str) -> str:

@@ -70,7 +70,7 @@ def states_of(poses: Sequence[Screen]) -> dict[tuple[str, str], str | None]:
 
 
 def stands(person: PersonId, records: Sequence[Screen], side: str, facts: Facts, spots: Mapping[str, Screen],
-           states: Mapping[tuple[str, str], str | None], work: str | None) -> Stand | Lost | None:
+           instead: Mapping[str, Cases[str]], states: Mapping[tuple[str, str], str | None], work: str | None) -> Stand | Lost | None:
     """From their first record that holds. `work` is the spot of the card in their hands, None with none. None: that side draws
     nobody in any picture."""
     at = next((n for n, record in enumerate(records) if facts.holds(record.when)), None)
@@ -88,7 +88,7 @@ def stands(person: PersonId, records: Sequence[Screen], side: str, facts: Facts,
             spot, at_work = work or records[says].idle.get(its_side), work is not None
             if spot is None:
                 return None
-        spot = moved(spot, {name: record.instead for name, record in spots.items()}, facts)
+        spot = moved(spot, instead, facts)
         if spots[spot].fields["picture"] is None:
             return None
     pose = _read(records, at, side, "pose", facts)
@@ -121,10 +121,10 @@ def standing(here: dict[PersonId, Cases[bool]], facts: Facts, side: str, people:
     for record in people:
         theirs[PersonId(record.id)].append(record)
     places = {spot.id: spot for spot in spots}
-    states = states_of(poses)
+    instead, states = {name: spot.instead for name, spot in places.items()}, states_of(poses)
     out: dict[PersonId, Stand | Lost] = {}
     for person, records in theirs.items():
-        got = stands(person, records, side, facts, places, states, work.get(person))
+        got = stands(person, records, side, facts, places, instead, states, work.get(person))
         if got is None or (isinstance(got, Stand) and not got.beside
                            and away(here, person, places[got.spot].fields["picture"], facts)):
             continue

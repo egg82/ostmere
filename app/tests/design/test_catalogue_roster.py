@@ -3,7 +3,7 @@ import json
 from functools import cache
 
 import pytest
-from test_compile_sheets import files
+from tests.design.design_sheets import files
 
 from ashfall_app.design.compile.page import Pages
 from ashfall_app.design.compile.source import Row, Source, read

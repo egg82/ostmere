@@ -126,6 +126,7 @@
 42. The path says the real counts decide o_tools=left, "whichever is more". No state counts the asks for each tool.
    Proposed: it is always axes. {a} is everybody whose work needs an axe (the road crew and the wood cutters) and {p} is the digging shift, and there are always fewer of those. "Whichever is more" is dropped.
    Ruled (design session 20): yes.
+   Ruled (design session 73): the line counts nobody now: it says that anybody can use an axe and a face holds {p} with picks.
 43. The conditions have no word for a card that has been begun, so the order of the tools (and of the first iron) can change only until the first of them is finished.
    Proposed: a tool that is half made keeps its iron and its card, and can be finished later, so o_tools.to_axes and o_iron.to_pins say it can wait.
    Ruled (design session 20): yes.

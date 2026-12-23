@@ -45,6 +45,7 @@ class Words:
         self.page = own_words(catalogue)
         self.people = catalogue.named
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")
+        self.season_card = tuple(s for s in catalogue.screens if (s.kind, s.id) == ("screen", "season_card"))
 
 
 class _ById:

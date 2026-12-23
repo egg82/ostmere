@@ -83,7 +83,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c01",
@@ -136,7 +137,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    },
    {
     "card": "c02",
@@ -189,7 +191,8 @@
     "nobody_on": false,
     "one_tap": null,
     "blocked": null,
-    "queue_as": null
+    "queue_as": null,
+    "opens_at": null
    }
   ],
   "stores": [
@@ -2577,6 +2580,18 @@
     "text": "{mix} can't run, so this rule is passed over."
    },
    {
+    "word": "delete_rule",
+    "text": "Delete rule"
+   },
+   {
+    "word": "heading/rule_when",
+    "text": "When"
+   },
+   {
+    "word": "heading/rule_until",
+    "text": "Until"
+   },
+   {
     "word": "heading/goal",
     "text": "Goal"
    },
@@ -2623,6 +2638,46 @@
    {
     "word": "nobody_on",
     "text": "Nobody is working on this. Give it a share of your mix."
+   },
+   {
+    "word": "heading/queue",
+    "text": "Next"
+   },
+   {
+    "word": "queue_until",
+    "text": "{mix} until {goal}"
+   },
+   {
+    "word": "queue_store",
+    "text": "{store} {n}"
+   },
+   {
+    "word": "queue_share",
+    "text": "{store} {n}% full"
+   },
+   {
+    "word": "queue_skill",
+    "text": "{skill} {n}"
+   },
+   {
+    "word": "queue_remove",
+    "text": "Remove"
+   },
+   {
+    "word": "rule_up",
+    "text": "Move up"
+   },
+   {
+    "word": "rule_down",
+    "text": "Move down"
+   },
+   {
+    "word": "when_ready",
+    "text": "When ready"
+   },
+   {
+    "word": "queued",
+    "text": "in Next"
    }
   ]
  }

@@ -2,13 +2,12 @@
 import hashlib
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, replace
-from typing import Any
 
 from ...engine.core.ids import CardId, StoreId
 from ..catalogue import Catalogue, CatalogueError, Sum
 from ..compile_effects import cards as cards_of
 from ..conditions import Cases
-from ..effect_sheets import by_kind, compile_effects, known
+from ..effect_sheets import Sheets, by_kind, effects_of, known
 from ..effects import CardTarget, Effect, SceneTarget, Target
 from ..ids import BUILT, BeatId, EffectId, SumId
 from ..sum_index import Bad, Index
@@ -61,9 +60,9 @@ def _bared(e: Effect) -> Effect:
     return replace(e, reaches=_bare(e.reaches), within=_bare(e.within), each=_bare(e.each), walkers=walkers, instead=instead)
 
 
-def _effects(src: Source, files: Mapping[str, str]) -> dict[EffectId, Effect]:
+def _effects(src: Source, sheets: Sheets) -> dict[EffectId, Effect]:
     """Rates, pays and costs. What a scene or an answer gives is a Move, so no gift is here to be given twice."""
-    made = compile_effects(files, src.when)
+    made = effects_of(sheets, src.when)
     src.problems += made.problems
     rates = {f"{at}/{r['id']}": at for at, r in src.rows["rates"]}
     out: dict[EffectId, Effect] = {}
@@ -139,12 +138,12 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
     The order the files come in makes no difference: records keep the order of their paths."""
     files = {path: files[path] for path in sorted(files, key=lambda path: path.split("/"))}
     rows = read(files)
-    sheets: Any = by_kind(files)
+    sheets = by_kind(files)
     src = Source(rows, Targets((r for _, r in rows["targets"]), known(sheets)))
     src.problems += census(rows)
     for kind in ("states", "beats", "offers", "play", "lines"):
         src.problems += _unique(src, kind)
-    effects = _effects(src, files)
+    effects = _effects(src, sheets)
     sums, pages, cards = _Sums(src), Pages(src), Cards(src, effects)
     rowed = sums.rows()
     asked, texts = story.Questions(src, effects), story.Lines(src, rowed, _own(src, sums))

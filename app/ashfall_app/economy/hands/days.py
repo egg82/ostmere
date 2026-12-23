@@ -2,6 +2,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
+from ...design.ids import StateId
 from ...engine.core.ids import CardId, MixId, SkillId, StoreId
 
 
@@ -144,3 +145,5 @@ class Day:
     """The opening's card that was tapped, or the line that a rule or an entry of the queue runs. It has all of the hands until its bar is full."""
     bars: Mapping[CardId, int] = field(default_factory=dict[CardId, int])
     """What is done of the bar of each line that a rule began and no entry of the queue counts, in thousandths of a hand-second."""
+    slowed: tuple[CardId, frozenset[StateId]] | None = None
+    """The tap, and the needs that slowed the hands as it began: it runs at that pace to its end, as on main."""

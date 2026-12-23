@@ -1,5 +1,6 @@
 """The cards on screen, each at its place (SC22 to SC26, SC30)."""
 from collections.abc import Mapping
+from dataclasses import replace
 from fractions import Fraction
 
 from ...design.cards import ByParty, Card
@@ -12,10 +13,10 @@ from ...economy.cardlife.parties import why_not
 from ...economy.cards import Wait, asks, goes_now, paces, state_of, waits
 from ...economy.hands.by_share import lent
 from ...economy.hands.people import could_work
-from ...economy.limits.floors import spare
+from ...economy.limits.floors import floor, spare
 from ...economy.settling.spans import reaches
 from ...economy.stages import goes, under_way
-from ...economy.state import CardState
+from ...economy.state import CardState, Day, StoreLevel
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
@@ -25,7 +26,7 @@ from ..screen import CardView
 from .party import if_empty
 from .picked import comes_off, lacks, not_built
 from .seen import could_start
-from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView, queues_as
+from ..work import CardChange, CardGroup, CardTap, Matters, Queueing, SettingView, StageView, queues_as
 from .desk import Desk
 from .head import change
 
@@ -36,7 +37,7 @@ def cards(d: Desk) -> tuple[CardView, ...]:
     ready = _ready(d)
     mine = could_work(d.at.town, PLAYER)
     idle = {c for c, s in d.save.economy.cards.items() if under_way(s) and c in mine and not d.at.table.hands.get(c)}
-    return tuple(_card(d, card, ready.get(card.id), card.id in idle) for card in d.cards)
+    return tuple(replace(_card(d, card, ready.get(card.id), card.id in idle), opens_at=_opens_at(d, card, ready)) for card in d.cards)
 
 
 def _ready(d: Desk) -> Mapping[CardId, int]:
@@ -48,14 +49,44 @@ def _ready(d: Desk) -> Mapping[CardId, int]:
     return out
 
 
+def _opens_at(d: Desk, card: Card, ready: Mapping[CardId, int]) -> int | None:
+    """When a card of the opening that can't be tapped yet could be, as things go now: a card's "When ready" is offered on it (SC22).
+    None too for a line of the mix, for one that can be tapped now or is under way, and where nobody can say."""
+    town = d.at.town
+    if queues_as(card, d.facts) is not Queueing.TAP or under_way(state_of(town.economy, card.id)):
+        return None
+    lacking, others = lacks(town, card), set(waits(town, card)) - {Wait.TAP}
+    if lacking is None or others - {Wait.PILE}:
+        return None
+    if not others:
+        return ready.get(lacking.card) if lacking.card else None
+    pile = state_of(town.economy, card.id).pile
+    times = [_there(d, store, n - pile.get(store, 0)) for store, n in asks(town, card, None).items() if n - pile.get(store, 0) > spare(town, store)]
+    known = [t for t in times if t is not None]
+    return max(known) if known and len(known) == len(times) else None
+
+
+def _there(d: Desk, store: StoreId, takes: int) -> int | None:
+    """When the store can pay that. None: it doesn't rise, has no room for it, or a rule that is on lets go of it before then."""
+    town, cap = d.at.town, d.at.caps.get(store)
+    need = takes + floor(town, store)
+    if cap is not None and need > cap:
+        return None
+    day = town.economy.days.get(PLAYER, Day(None))
+    on = [rule.when for i, rule in enumerate(day.rules) if i in day.on]
+    if any(isinstance(w, StoreLevel) and w.store == store and not w.over and w.until < need for w in on):
+        return None
+    return reaches(d.at.table.rates.get(store, Fraction(0)), d.save.economy.time, takes - spare(town, store))
+
+
 def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
     state, town = state_of(d.save.economy, card.id), d.at.town
     why, takes = waits(town, card), asks(town, card, None)
     wants = asks(town, card, goes_now(town, card))
     running, trip = under_way(state) or state.trip is not None, state.trip
-    changes = _changes(state, takes, could_start(town, card), d.real.page.looked.cards.get(card.id)) if goes(card) else ()
+    changes = _changes(state, takes, could_start(town, card), d.real.page.looked.cards.get(card.id)) if goes(card) or d.first_day else ()
     party = card.doer if isinstance(card.doer, ByParty) else None
-    lacking = lacks(town, card) if Wait.TAP in why else None
+    lacking = lacks(town, card) if Wait.TAP in why or card.standing else None
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
     return CardView(
         card=card.id, lines=(*d.texts(f"card:{card.id}")[1:], *_upside(d, card)), stage=min(state.stage + 1, card.stages or state.stage + 1), stages=card.stages,

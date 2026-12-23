@@ -5,7 +5,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from test_compile_sheets import compiled, raw
+from test_compile_sheets import raw
+from tests.design.design_sheets import compiled
 
 from ashfall_app.design.cards import ByParty, Card
 from ashfall_app.design.conditions import ALWAYS

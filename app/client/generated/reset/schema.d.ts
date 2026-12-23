@@ -417,6 +417,11 @@ export interface components {
             blocked: components["schemas"]["Block"] | null;
             /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
             queue_as: components["schemas"]["Queueing"] | null;
+            /**
+             * @description When it could be tapped, for a card the queue takes as `tap` that can't be yet: its price is in the stores, or the task that has the
+             *     hands is done, as things go now. Null: it can be now, or nobody can say when.
+             */
+            opens_at: components["schemas"]["At"] | null;
         };
         /**
          * CardChange
@@ -840,6 +845,15 @@ export interface components {
             /** Until */
             until: components["schemas"]["StoreUntil"] | components["schemas"]["ShareUntil"] | components["schemas"]["SkillUntil"];
         };
+        /**
+         * MixGoal
+         * @description What a mix in the queue could be ended by.
+         */
+        MixGoal: {
+            /** Until */
+            until: components["schemas"]["StoreReached"] | components["schemas"]["ShareReached"] | components["schemas"]["SkillReached"];
+            lands_at: components["schemas"]["At"];
+        };
         /** MixPart */
         MixPart: {
             /**
@@ -1174,6 +1188,11 @@ export interface components {
              * @description What would be wasted, for every row that wastes anything. A row that isn't here wastes nothing.
              */
             rows_full: components["schemas"]["RowFull"][];
+            /**
+             * Goals
+             * @description What the player's own mix comes to with no rule, tap or queue over it, at the rates it begins with. One that never lands isn't here.
+             */
+            goals: components["schemas"]["MixGoal"][];
         };
         PreviewReply: components["schemas"]["Preview"] | components["schemas"]["Refused"] | components["schemas"]["CatchingUp"];
         /**
@@ -1415,6 +1434,11 @@ export interface components {
              */
             kind: "season";
             season_id: components["schemas"]["Id"];
+            /**
+             * @description The season's, as a store's is: shown with the rule and never sent. Null when shown: the game has no word for it.
+             * @default null
+             */
+            name: components["schemas"]["Words"] | null;
         };
         /** @description A length of time, in seconds. */
         Seconds: number;
@@ -1467,6 +1491,12 @@ export interface components {
             kind: "set_queue";
             /** Queue */
             queue: components["schemas"]["Queued"][];
+            /**
+             * Tapped
+             * @description The first is a line that the player starts now, as a tap starts a job, and not one that waits its turn.
+             * @default false
+             */
+            tapped: boolean;
         };
         /** SetRules */
         SetRules: {
@@ -1801,7 +1831,8 @@ export interface components {
             goal: components["schemas"]["Goal"] | null;
             /** Landings */
             landings: components["schemas"]["Landing"][];
-            season: components["schemas"]["Season"];
+            /** @description Null until the game shows it. */
+            season: components["schemas"]["Season"] | null;
             /**
              * Home
              * @description The coming-home scene, played before `scene`, the lines of each part together and the parts in the order of `home_part`. Empty:

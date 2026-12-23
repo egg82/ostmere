@@ -1282,6 +1282,17 @@
               }
             ],
             "description": "What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither."
+          },
+          "opens_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When it could be tapped, for a card the queue takes as `tap` that can't be yet: its price is in the stores, or the task that has the\nhands is done, as things go now. Null: it can be now, or nobody can say when."
           }
         },
         "required": [
@@ -1310,7 +1321,8 @@
           "nobody_on",
           "one_tap",
           "blocked",
-          "queue_as"
+          "queue_as",
+          "opens_at"
         ],
         "title": "Card",
         "type": "object"
@@ -2511,6 +2523,43 @@
         "title": "MixEntry",
         "type": "object"
       },
+      "MixGoal": {
+        "additionalProperties": false,
+        "description": "What a mix in the queue could be ended by.",
+        "properties": {
+          "until": {
+            "discriminator": {
+              "mapping": {
+                "share": "#/components/schemas/ShareReached",
+                "skill": "#/components/schemas/SkillReached",
+                "store": "#/components/schemas/StoreReached"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoreReached"
+              },
+              {
+                "$ref": "#/components/schemas/ShareReached"
+              },
+              {
+                "$ref": "#/components/schemas/SkillReached"
+              }
+            ],
+            "title": "Until"
+          },
+          "lands_at": {
+            "$ref": "#/components/schemas/At"
+          }
+        },
+        "required": [
+          "until",
+          "lands_at"
+        ],
+        "title": "MixGoal",
+        "type": "object"
+      },
       "MixPart": {
         "additionalProperties": false,
         "properties": {
@@ -3445,6 +3494,14 @@
             },
             "title": "Rows Full",
             "type": "array"
+          },
+          "goals": {
+            "description": "What the player's own mix comes to with no rule, tap or queue over it, at the rates it begins with. One that never lands isn't here.",
+            "items": {
+              "$ref": "#/components/schemas/MixGoal"
+            },
+            "title": "Goals",
+            "type": "array"
           }
         },
         "required": [
@@ -3453,7 +3510,8 @@
           "stores_after",
           "landings",
           "bar",
-          "rows_full"
+          "rows_full",
+          "goals"
         ],
         "title": "Preview",
         "type": "object"
@@ -4152,6 +4210,18 @@
           },
           "season_id": {
             "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The season's, as a store's is: shown with the rule and never sent. Null when shown: the game has no word for it."
           }
         },
         "required": [
@@ -4274,6 +4344,12 @@
             "maxItems": 200,
             "title": "Queue",
             "type": "array"
+          },
+          "tapped": {
+            "default": false,
+            "description": "The first is a line that the player starts now, as a tap starts a job, and not one that waits its turn.",
+            "title": "Tapped",
+            "type": "boolean"
           }
         },
         "required": [
@@ -5147,7 +5223,15 @@
             "type": "array"
           },
           "season": {
-            "$ref": "#/components/schemas/Season"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Season"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null until the game shows it."
           },
           "home": {
             "description": "The coming-home scene, played before `scene`, the lines of each part together and the parts in the order of `home_part`. Empty:\nthere is none.",

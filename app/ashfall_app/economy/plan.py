@@ -11,8 +11,9 @@ from ..design.parts.kept import Holder
 from ..design.ids import EffectId, PlaceId, StateId
 from ..engine.core.ids import CardId, StoreId
 from .hands.gives import by_card, by_pay, handed
-from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_each, owed_once, owed_season
-from .limits.later import LATER, NOT_THE_TOWNS
+from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_once, owed_season
+from .hands.leaving import owed_by_card
+from .limits.later import LATER, NOT_THE_TOWNS, POOLS
 from .skills.tops import lift_of
 from .stages import goes
 
@@ -89,14 +90,13 @@ class Plan:
 
     @cached_property
     def owed_once(self) -> tuple[Effect, ...]:
-        passed_on = handed(self.catalogue)
-        return tuple(e for e in self._brought if owed_once(e) and e.id not in passed_on)
+        passed_on, trips = handed(self.catalogue), {c.id for c in self.catalogue.cards.values() if c.hours_out is not None}
+        return tuple(e for e in self._brought if owed_once(e, trips) and e.id not in passed_on)
 
     @cached_property
     def owed_leaving(self) -> Mapping[CardId, tuple[Effect, ...]]:
         """Hours owed each time a card's party sets out, by card."""
-        rates = [(t.card, e) for e in self._brought if owed_each(e) for t in e.each if isinstance(t, CardTarget)]
-        return {card: tuple(e for c, e in rates if c == card) for card, _ in rates}
+        return owed_by_card(self.catalogue, self._brought)
 
     @cached_property
     def owed_season(self) -> tuple[Effect, ...]:
@@ -261,7 +261,7 @@ def starts(effect: Effect) -> bool:
 def town_stores(effect: Effect) -> tuple[StoreId, ...]:
     """The town's stores an effect reaches."""
     places = [w.place for w in effect.within if isinstance(w, PlaceTarget)]
-    return tuple(t.store for t in effect.reaches if isinstance(t, StoreTarget)
+    return tuple(t.store for t in effect.reaches if isinstance(t, StoreTarget) and t.store not in POOLS
                  and not any((place, t.store) in OWN_STORES for place in places))
 
 
