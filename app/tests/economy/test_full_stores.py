@@ -6,14 +6,14 @@ import pytest
 
 from ashfall_app.design.cards import Card
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Value
-from ashfall_app.design.effects import Holder, On, Per
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Op, Value
+from ashfall_app.design.effects import Do, Holder, On, Per
 from ashfall_app.economy.state import CardState, Economy
 from ashfall_app.economy.stores import OPENS_WITH
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
-from tests.economy.small import begun, card, line, question, rate, small, there, went
+from tests.economy.small import OPEN, begun, card, line, question, rate, small, there, went
 from tests.economy.test_split_spans import FACTS
 from tests.economy.towns import holding
 
@@ -33,6 +33,19 @@ def test_the_piles_of_open_builds_come_to_more_than_the_cap_and_the_store_keeps_
     made = small(rate("fall", On.STORE, "stone", 2), cards=(waiting("wall", 60), waiting("gate", 40)))
     loop = went(begun(holding(stone=60), made), 100)
     assert (pile(loop.economy, "wall"), pile(loop.economy, "gate"), there(loop.economy, "stone")) == (60, 40, 60)
+
+
+def test_the_largest_cost_asked_is_read_again_once_a_count_opens_a_build_and_a_question() -> None:
+    """A question's answer may take one store in two parts."""
+    some = Atom(Fact.STATE, "ash_some", Op.IS_NOT, "False")
+    cost = (Case(ALWAYS, (rate("one", On.STORE, "wood", 30, op=Do.TAKE), rate("two", On.STORE, "wood", 25, op=Do.TAKE))),)
+    asks = question("q")
+    asks = replace(asks, answers=(replace(asks.answers[0], cost=cost), asks.answers[1]))
+    made = small(cards=(replace(card("wall", {"stone": 60}), when=some), card("gate", {"stone": 40})), counts=("ash_some",), questions=(asks,))
+    for ash, stone in ((0, 40), (1, 60)):
+        for is_open, wood in ((False, 36), (True, 55)):
+            loop = begun(holding(pale_ash=ash, stone=0, wood=0), made, {**OPEN, (Fact.OPEN, "q"): is_open})
+            assert {s: loop.now().caps[StoreId(s)] for s in ("stone", "wood")} == {"stone": units(stone), "wood": units(wood)}
 
 
 def test_a_pile_under_work_is_no_part_of_what_the_cap_counts() -> None:

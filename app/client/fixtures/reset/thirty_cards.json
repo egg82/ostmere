@@ -2426,7 +2426,8 @@
     },
     "reached": null,
     "counts": [],
-    "became": null
+    "became": null,
+    "past": []
    },
    {
     "place": "l1",
@@ -2533,7 +2534,8 @@
     },
     "reached": null,
     "counts": [],
-    "became": null
+    "became": null,
+    "past": []
    }
   ],
   "map": [],
@@ -2689,6 +2691,42 @@
    {
     "word": "tab_town",
     "text": "Town"
+   },
+   {
+    "word": "tab_map",
+    "text": "Map"
+   },
+   {
+    "word": "tab_book",
+    "text": "Book"
+   },
+   {
+    "word": "heading/here",
+    "text": "Who's here"
+   },
+   {
+    "word": "heading/stores_here",
+    "text": "Stores"
+   },
+   {
+    "word": "heading/work_here",
+    "text": "Work here"
+   },
+   {
+    "word": "heading/decided_here",
+    "text": "What you've decided"
+   },
+   {
+    "word": "heading/way_there",
+    "text": "The way there"
+   },
+   {
+    "word": "heading/past_here",
+    "text": "What happened here"
+   },
+   {
+    "word": "nobody_here",
+    "text": "Nobody is here."
    },
    {
     "word": "heading/new",
@@ -2953,6 +2991,10 @@
    {
     "word": "day_of",
     "text": "{person}'s day"
+   },
+   {
+    "word": "day_of_crew",
+    "text": "The day for {crew}"
    },
    {
     "word": "claims",

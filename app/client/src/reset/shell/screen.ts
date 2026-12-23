@@ -4,6 +4,7 @@ import type { Asking } from "../questions/asking";
 import type { Notes } from "../talk/notes";
 import type { Actions } from "./actions";
 import type { Art } from "./art";
+import type { Opened } from "./fresh";
 import type { WordId } from "./words";
 
 export type View = Wire["View"];
@@ -17,6 +18,8 @@ export interface Screen {
   draw(view: View): void;
   /** The player hasn't finished with what is shown, so a new view waits until ctx.done(). */
   holding?(): boolean;
+  /** The id of what is on it, where that is more than its row's: a tab, or what is over one. */
+  where?(): string;
   /** Shows this card or place. The screen is up. */
   goTo?(to: Where): void;
   /** The player went to something else, and the node is out of the page or about to be. */
@@ -28,12 +31,18 @@ export interface ScreenContext {
   readonly art: Art;
   /** Opens a question over whatever is up: ctx.asking.open(id). */
   readonly asking: Asking;
+  /** What has just opened and isn't looked at yet. */
+  readonly fresh: Opened;
+  /** The place the player was last at, which the map's tab shows. */
+  readonly visited: { place: string | null };
   /** The notes to show beside a thing: ctx.notes.beside(ctx, view, "card", id). */
   readonly notes: Notes;
   /** One of the page's own words, from the view on screen. */
   word(id: WordId, blanks?: Record<string, string>): string;
   /** The player has finished with what the screen was holding: show what the newest view calls for. */
   done(): void;
+  /** The screen has turned to another of its pages without a new view. */
+  turned(): void;
   /** Closes what is over the town and goes to a card, a place or a store, once no scene is in front of it. */
   goTo(to: Where): void;
   /** The story's clock now, in seconds since the save began. */

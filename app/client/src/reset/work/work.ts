@@ -47,8 +47,8 @@ export function workPage(ctx: TabContext): Tab {
     const cards = view.cards.filter((c) => c.group !== null);
     const steady = keepStill(node, rows);
     const next = rekey(cards, (c) => c.card, rows, (c) => new CardRow(ctx, looked, c.card));
-    for (const [id, row] of rows) if (!next.has(id)) looked.drop(row.head);
-    for (const [id, row] of next) if (!rows.has(id)) looked.follow(row.head);
+    for (const [id, row] of rows) if (!next.has(id)) looked.drop(row.top);
+    for (const [id, row] of next) if (!rows.has(id)) looked.follow(row.top);
     rows = next;
     for (const g of groups) {
       const mine = cards.filter((c) => groupOf(c, view) === g.group);
@@ -99,7 +99,7 @@ function drawStanding(ctx: TabContext, view: View, nav: HTMLElement, made: Map<s
   const rows = keyed(nav, Array.from(at.values()), (p) => p.id, made, (p) => {
     const node = el("button", "to-place");
     node.type = "button";
-    node.addEventListener("click", () => { ctx.toPlace(p.id); });
+    node.addEventListener("click", () => { ctx.goTo({ page: "place", id: p.id }); });
     return { node };
   });
   made.clear();

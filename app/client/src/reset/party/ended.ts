@@ -23,7 +23,7 @@ function endedNode(ctx: ScreenContext, view: View, e: Ended): HTMLElement {
     row.append(face(ctx.art, h.person, view.people.find((p) => p.person === h.person)?.face ?? null, h.name), words);
     hurts.append(row);
   }
-  node.append(title, ...e.lines.map((l, i) => lineNode(ctx, l, sameVoice(l, e.lines[i - 1]))), ...(e.hurts.length > 0 ? [hurts] : []));
+  node.append(title, ...e.lines.map((l, i) => lineNode(ctx, l, sameVoice(l, e.lines[i - 1]), { view, went: (go) => { go(); } })), ...(e.hurts.length > 0 ? [hurts] : []));
   return node;
 }
 

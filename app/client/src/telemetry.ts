@@ -114,6 +114,15 @@ function event(name: string, data?: Record<string, unknown>): void {
   } catch { /* tracking never breaks the page */ }
 }
 
+let screenAt: string | null = null;
+
+/** A screen that has come up and the one it came from, as ids. Answers the one it came from. */
+export function noteScreen(screen: string): string | null {
+  const from = screenAt;
+  if (screen !== from) { screenAt = screen; event("screen", { screen, from }); }
+  return from;
+}
+
 export function noteBegin(): void {
   beganAt = performance.now();
   event("preview_begin");

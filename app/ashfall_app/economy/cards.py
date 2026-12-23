@@ -16,6 +16,7 @@ from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift
 from .fires import taken_along
 from .food import fed
+from .hands.mixes import has_share
 from .stages import between, finished, goes, needs_met, own_days, price
 from .state import CardState, Economy, Finished, Trip
 from .stores import Town, amount_in, put, shut, walked_now
@@ -51,7 +52,9 @@ def asks(town: Town, card: Card, trip: Trip | None) -> Mapping[StoreId, int]:
 
 
 def _goes_now(town: Town, card: Card) -> Trip | None:
-    return state_of(town.economy, card.id).trip or (town.leaves(town, card) if isinstance(card.doer, ByParty) and not card.at_dawn else None)
+    if (trip := state_of(town.economy, card.id).trip) or not isinstance(card.doer, ByParty) or card.at_dawn:
+        return trip
+    return _alone(town, card) if card.at_share else town.leaves(town, card)
 
 
 def _short(town: Town, card: Card) -> bool:
@@ -101,7 +104,7 @@ def is_open(town: Town, card: Card) -> bool:
 
 
 def all_day(town: Town) -> tuple[CardId, ...]:
-    """Cards that have the player's whole share now (EN105). Item E3 leaves the player no hours for anything else."""
+    """Cards that have the player's whole share now (EN105)."""
     return tuple(c for c, s in town.economy.cards.items() if s.whole_day)
 
 
@@ -125,7 +128,7 @@ def _start(town: Town, card: Card) -> Economy:
     took = asks(town, card, trip)
     pile = {store: n - took.get(store, 0) for store, n in state.pile.items() if n > took.get(store, 0)}
     days = own_days(card, facts)
-    lasts = int(days * DAY) if days else town.lasts(town, card, trip) if trip else None
+    lasts = int(days * DAY) if days else town.lasts(town, card, trip) if trip and not card.at_share else None
     once = card.stages is not None or not (took or lasts or first(card.work_hh, facts.holds))
     started = replace(state, work=Segment(economy.time, state.given, 0), given=0, paid=took, ends=None if lasts is None else economy.time + lasts, trip=trip, pile=pile,
                       settings=settings, whole_day=bool(days), next_party=() if once else state.next_party)
@@ -134,6 +137,19 @@ def _start(town: Town, card: Card) -> Economy:
         if (left := n - state.pile.get(store, 0)) > 0:
             stores[store] = put(amount_in(economy, store) - left, economy.time)
     return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards={**economy.cards, card.id: started})
+
+
+def left_out(town: Town, card: Card, people: tuple[PersonId, ...]) -> bool:
+    """The card leaves out every one of these now."""
+    assert isinstance(card.doer, ByParty)
+    out = {m.who.person for m in card.doer.leaves_out if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)}
+    return out.issuperset(people)
+
+
+def _alone(town: Town, card: Card) -> Trip | None:
+    """The player begins once it has a share. `sent:` and the marks read who it was, as of any party."""
+    now = town.economy.time
+    return Trip((PLAYER,), (), now, now, set_now(card, town.facts)) if has_share(town, PLAYER, card.id) and not left_out(town, card, (PLAYER,)) else None
 
 
 def set_now(card: Card, facts: Facts) -> Mapping[StateId, Value]:
@@ -146,9 +162,8 @@ def set_now(card: Card, facts: Facts) -> Mapping[StateId, Value]:
     return out
 
 
-def paces(town: Town) -> Mapping[CardId, tuple[Fraction, int]]:
+def paces(town: Town, hands: Mapping[CardId, Fraction]) -> Mapping[CardId, tuple[Fraction, int]]:
     """Hands on each stage under way that is worked by the hour, and the hand-seconds it still wants."""
-    hands = town.hands(town)
     out: dict[CardId, tuple[Fraction, int]] = {}
     for card, state in town.economy.cards.items():
         if state.work is not None and state.ends is None and is_open(town, town.plan.catalogue.cards[card]):

@@ -44,7 +44,7 @@ class SaveMix:
 
 @dataclass(frozen=True)
 class DeleteMix:
-    """Every rule that runs the mix goes with it, in the same action, and it leaves every mix that holds it (economy/mixes.py)."""
+    """Every rule that runs the mix goes with it, in the same action, and it leaves every mix that holds it (economy/hands/mixes.py)."""
 
     mix: MixId
 

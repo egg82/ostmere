@@ -10,9 +10,9 @@ from ashfall_app.design.effects import CardTarget, Effect, Event, On, Per, Perso
 from ashfall_app.design.ids import PLAYER, EffectId
 from ashfall_app.economy.cardlife.away import NAMING, takes
 from ashfall_app.economy.cards import send, state_of
-from ashfall_app.economy.state import CardState, Economy
+from ashfall_app.economy.state import CardShare, CardState, Day, Economy, Mix
 from ashfall_app.economy.steps import Dawn, LightCame, apply, dawn
-from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from tests.economy.small import DAY, HOUR, OPEN, Played, begun, card, rate, small, there
 from tests.economy.towns import facts_of, holding
 
@@ -21,9 +21,9 @@ UNPICK = Atom(Fact.STATE, "way", Op.IS, "unpick")
 WHO = ByParty((Case(ALWAYS, 1),), 1, (PLAYER,), (PLAYER,), Not(ALWAYS), (Member(PersonTarget(PLAYER), Not(STONE)),))
 
 
-def unpick(name: str) -> Card:
+def unpick(name: str, needs: bool = True) -> Card:
     return replace(card(name, {"meals": 6}), doer=WHO, stages=3, when=UNPICK, work_hh=(Case(ALWAYS, Fraction(12)),),
-                   needs={n: STONE for n in (1, 2, 3)}, at_share=True)
+                   needs={n: STONE for n in (1, 2, 3)} if needs else {}, at_share=True)
 
 
 def lost(name: str, hours: int = 12) -> Effect:
@@ -39,10 +39,11 @@ def facts(at_stone: bool, way: str = "unpick", naming: bool = False) -> dict[Nam
 class Play:
     """One unpick, with the player's whole hand on it whenever they are at the stone. Time 0 is a dawn."""
 
-    def __init__(self, name: str = "lift_long", hours: int = 12, loses: bool = True, also: tuple[Effect, ...] = ()) -> None:
+    def __init__(self, name: str = "lift_long", hours: int = 12, loses: bool = True, also: tuple[Effect, ...] = (), needs: bool = True) -> None:
         self.id = CardId(name)
-        self.made: Catalogue = small(*((lost(name, hours),) if loses else ()), *also, cards=(unpick(name),))
-        self.economy: Economy = holding(meals=30)
+        self.made: Catalogue = small(*((lost(name, hours),) if loses else ()), *also, cards=(unpick(name, needs),))
+        whole = Mix(MixId("own"), "own", (CardShare(self.id, 10_000),))
+        self.economy: Economy = replace(holding(meals=30), mixes=(whole,), days={PLAYER: Day(MixId("own"))})
         self.finished = 0
 
     def on(self, hours: int, now: Mapping[Name, Value], seen: bool = True) -> "Play":
@@ -160,6 +161,13 @@ def test_a_span_away_cut_anywhere_loses_the_same() -> None:
     for hours in (1, 7, 5, 3, 13, 1, 10):
         cut.on(hours, HOME)
     assert cut.economy == Play(hours=2).on(11, HERE).on(40, HOME).economy
+
+
+def test_a_card_that_leaves_the_player_out_isnt_begun_again() -> None:
+    """Nothing it needs holds it back here: only who it leaves out does."""
+    play = Play(loses=False, needs=False).on(8, HERE).on(100, HOME)
+    assert play.state.trip is None and play.state.work is None
+    assert play.on(4, HERE).finished == 1
 
 
 def test_the_real_unpicks_and_the_rate_that_takes(made: Catalogue) -> None:

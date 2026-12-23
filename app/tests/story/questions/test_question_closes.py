@@ -3,7 +3,7 @@ from ashfall_app.design.conditions import Not
 from ashfall_app.engine.core.ids import OfferId
 from ashfall_app.game.visits import settled
 from ashfall_app.story import questions
-from tests.story.asking import give, left, on_screen, picks, question, reading, reply, see
+from tests.story.questions.asking import give, left, on_screen, picks, question, reading, reply, see
 from tests.story.small import World, both, card, catalogue, flag, line, look, new, owe, sets, with_states
 
 OPEN = Not(flag("shut"))

@@ -3,15 +3,15 @@ finished stay in `stage`. The one in progress keeps its price and its work, less
 from collections.abc import Callable, Mapping
 from dataclasses import replace
 
-from ...design.cards import ByParty, Card
 from ...design.catalogue import Catalogue
 from ...design.conditions import Fact, Name
-from ...design.effects import CardTarget, Effect, Event, Measured, On, PersonTarget
+from ...design.effects import CardTarget, Effect, Event, Measured, On
 from ...design.ids import StateId
 from ...engine.core.ids import CardId
 from ..again import written
+from ..cards import left_out
 from ..plan import NIGHTFALL
-from ..state import CardState, Economy, Trip
+from ..state import CardState, Economy
 from ..stores import Town, acts
 
 HOUR = 3600
@@ -27,7 +27,7 @@ def let_go(town: Town) -> tuple[Economy, tuple[Name, ...]]:
     new: dict[CardId, CardState] = {}
     for ident in sorted(c for c in town.economy.cards if town.plan.catalogue.cards[c].at_share):
         card, state = town.plan.catalogue.cards[ident], town.economy.cards[ident]
-        if state.trip and (_left_out(town, card, state.trip) or not town.facts.holds(card.when)):
+        if state.trip and (left_out(town, card, state.trip.people) or not town.facts.holds(card.when)):
             state = _freed(state)
         loses = _losing(town, ident) if state.given and state.work is None else 0
         if loses != state.away_takes:
@@ -61,13 +61,6 @@ def _rates(catalogue: Catalogue, card: CardId) -> list[Effect]:
 def _losing(town: Town, card: CardId) -> int:
     """What a half-day takes as things stand, 0 for nothing."""
     return 0 if town.facts.value((Fact.STATE, NAMING)) is True else max(0, takes(town, card))
-
-
-def _left_out(town: Town, card: Card, trip: Trip) -> bool:
-    """The card leaves out everybody who is on it."""
-    assert isinstance(card.doer, ByParty)
-    out = {m.who.person for m in card.doer.leaves_out if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)}
-    return out.issuperset(trip.people)
 
 
 def _freed(state: CardState) -> CardState:

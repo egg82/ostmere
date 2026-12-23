@@ -9,19 +9,23 @@ type Go = () => void;
 /** Where this person is. Null: away from every place with a page, or nobody the player has met. */
 export function whereIs(view: View, person: string): Where | null {
   const at = view.people.find((p) => p.person === person)?.at_place ?? null;
-  return at && { page: "place", id: at.id };
+  return at && placeAt(view, at.id);
+}
+
+function placeAt(view: View, id: string): Where | null {
+  return view.places.some((p) => p.place === id) ? { page: "place", id } : null;
 }
 
 /** Where a card is shown: on the work page, or at the place it stands at. */
 function cardAt(view: View, id: string): Where | null {
   const card = view.cards.find((c) => c.card === id);
   if (!card) return null;
-  return card.group === null ? { page: "place", id: card.at_place.id } : { page: "card", id };
+  return card.group === null ? placeAt(view, card.at_place.id) : { page: "card", id };
 }
 
 export function pageOf(view: View, link: Link): Where | null {
   switch (link.to) {
-    case "place": return { page: "place", id: link.id };
+    case "place": return placeAt(view, link.id);
     case "card": return cardAt(view, link.id);
     case "person": return whereIs(view, link.id);
     case "store": return view.stores.some((s) => s.store === link.id) ? { page: "store", id: link.id } : null;
@@ -36,6 +40,37 @@ export function leads(ctx: ScreenContext, view: View, link: Link): Go | null {
   return to && (() => { ctx.goTo(to); });
 }
 
+/** Every name on the page that leads somewhere is made here. `here`: the place whose page it is written on, which it doesn't lead to. */
+function way(go: Go, words: string, went: (go: Go) => void): HTMLButtonElement {
+  const node = el("button", "way", words);
+  node.type = "button";
+  node.addEventListener("click", () => { tapFeedback(); went(go); });
+  return node;
+}
+
+function onIt(view: View, link: Link, here: string | null): boolean {
+  const to = here === null ? null : pageOf(view, link);
+  return to?.page === "place" && to.id === here;
+}
+
+/** A named thing as something to tap, or as plain words where it has no page. */
+export function named(ctx: ScreenContext, view: View, to: Link["to"], id: string, words: string, here: string | null = null): Node | string {
+  const link = { to, id, words }, go = onIt(view, link, here) ? null : leads(ctx, view, link);
+  return go ? way(go, words, (g) => { g(); }) : words;
+}
+
+/** Written paragraphs, each name in them to tap. One that none of them spells out is after the last. */
+export function prose(ctx: ScreenContext, view: View, texts: readonly string[], links: readonly Link[], here: string | null = null): HTMLElement[] {
+  let left = links.filter((l) => !onIt(view, l, here));
+  return texts.map((text, i) => {
+    const mine = left.filter((l) => i === texts.length - 1 || text.includes(l.words));
+    left = left.filter((l) => !mine.includes(l));
+    const p = el("p");
+    p.append(...linked(ctx, view, text, mine));
+    return p;
+  });
+}
+
 /** The text with each link in it to tap, in place. A link whose words aren't there is a button after them. */
 export function linked(ctx: ScreenContext, view: View, text: string, links: readonly Link[], went: (go: Go) => void = (go) => { go(); }): (Node | string)[] {
   const out: (Node | string)[] = [], after: (Node | string)[] = [];
@@ -43,9 +78,7 @@ export function linked(ctx: ScreenContext, view: View, text: string, links: read
   const found = links.map((l) => ({ l, go: leads(ctx, view, l), at: text.indexOf(l.words) })).sort((a, b) => a.at - b.at);
   for (const { l, go, at } of found) {
     if (!go) continue;
-    const node = el("button", "way", l.words);
-    node.type = "button";
-    node.addEventListener("click", () => { tapFeedback(); went(go); });
+    const node = way(go, l.words, went);
     const cut = at < 0 ? -1 : rest.indexOf(l.words);
     if (cut < 0) { after.push(" ", node); continue; }
     out.push(rest.slice(0, cut), node);
