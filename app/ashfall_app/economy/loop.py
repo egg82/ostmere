@@ -14,6 +14,7 @@ from ..engine.core.state import Pause
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from .again import left, returned, taken_over
 from .cardlife.away import let_go
+from .cardlife.hurts import hurt_now
 from .cardlife.parties import lasts_now, leaves_now
 from .cards import finish, paces, started, state_of, withdrawn
 from .fires import fired
@@ -156,7 +157,7 @@ class Loop:
             self.turned = any(self.live.counts[state] != value for state, value in before.items())
             if self.turned:
                 return None
-            if (paid := fired(at.town)) != self.economy:
+            if (paid := hurt_now(replace(at.town, economy=fired(at.town)))) != self.economy:
                 self.economy = paid
                 continue
             for change in (returned, taken_over, let_go):

@@ -9,6 +9,7 @@ from ..design.conditions import Fact
 from ..design.effects import On, Per
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
+from .cardlife.hurts import healed
 from .changes import held, shift
 from .measures import DAYS, OIL_LOW, OIL_OUT, UNLIT
 from .plan import NIGHTFALL, town_stores
@@ -75,9 +76,9 @@ def mixed(dawned: Dawned) -> Economy:
     return town.economy
 
 
-def healed(dawned: Dawned) -> Economy:
-    """Hurts, beds and the sick (item E5)."""
-    return dawned.town.economy
+def mended(dawned: Dawned) -> Economy:
+    """Whoever a hurt has kept off some work for long enough. Item E5 brings the beds, and S5 the sick."""
+    return healed(dawned.town.economy)
 
 
 def printed(dawned: Dawned) -> Economy:
@@ -95,7 +96,7 @@ def raided(dawned: Dawned) -> Economy:
     return dawned.town.economy
 
 
-SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, healed, printed, billed, raided)
+SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, printed, billed, raided)
 
 
 def passed(dawned: Dawned) -> Economy:
