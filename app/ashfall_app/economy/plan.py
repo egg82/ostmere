@@ -74,8 +74,8 @@ class Plan:
 
     @cached_property
     def _firing(self) -> tuple[Effect, ...]:
-        """What a card pays and an answer costs is asked for by the story, and isn't here."""
-        passed_on = handed(self.catalogue)
+        """What a card pays and an answer costs is asked for by the story, and isn't here, nor is what the season's bill takes."""
+        passed_on = handed(self.catalogue) | {name for line in self.catalogue.bill for name in line.price}
         return tuple(e for e in self._flows if e.unit is None and e.id not in passed_on and e.per not in HOURS and fires(e))
 
     @cached_property

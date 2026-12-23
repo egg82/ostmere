@@ -6,13 +6,15 @@ from fractions import Fraction
 from functools import cached_property
 
 from ..design.cards import Card
-from ..design.conditions import Atom, Condition, Fact, Facts, Op
+from ..design.conditions import Atom, Condition, Fact, Op
 from ..design.effects import CardTarget, CrewTarget, Do, Effect, On, Per, StateTarget, StoreTarget, Target
 from ..design.evaluate import first
+from ..design.facts import KeptFacts
 from ..design.ids import PLAYER, ConsumerId, EffectId, StateId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
+from .bill.lines import stopped
 from .cardlife.sick import nobody_left
 from .hands.gives import an_hour
 from .limits.pools import pool_left
@@ -55,18 +57,24 @@ class Town:
 
     economy: Economy
     plan: Plan
-    facts: Facts
+    facts: KeptFacts
     workers: Callable[["Town"], tuple[Worker, ...]]
     backings: Callable[["Town"], tuple[Backing, ...]]
     leaves: Callable[["Town", Card], Trip | None]
     lasts: Callable[["Town", Card, Trip], int | None]
     lesser_heat: Callable[["Town"], bool]
     order: Callable[["Town"], tuple[Card, ...]]
+    billed: Callable[["Town"], Mapping[StoreId, Fraction]]
 
     @cached_property
     def asked(self) -> Mapping[StoreId, Fraction]:
         """Every store's cap reads it, and it takes a look at every card."""
         return _asked(self)
+
+    @cached_property
+    def stopped(self) -> frozenset[str]:
+        """Rates and cards that an unpaid line of the season's bill keeps from counting."""
+        return stopped(self.economy.unpaid, self.plan.catalogue)
 
 
 def lesser_heat_now(town: Town) -> bool:
@@ -119,7 +127,11 @@ def mouths(town: Town) -> int:
 
 def acts(town: Town, effect: Effect) -> bool:
     """It holds, and nothing that holds has taken over (EN5)."""
-    return town.facts.holds(effect.when) and not any(town.facts.holds(e.when) for e in town.plan.overruled.get(effect.id, ()))
+    return _holds(town, effect) and not any(_holds(town, e) for e in town.plan.overruled.get(effect.id, ()))
+
+
+def _holds(town: Town, effect: Effect) -> bool:
+    return effect.id not in town.stopped and town.facts.holds(effect.when)
 
 
 def acts_now(town: Town, effect: Effect) -> bool:
@@ -195,7 +207,7 @@ def _worked(town: Town, card: Card, has_a_share: bool) -> Use | None:
 
 def cap(town: Town, store: StoreId) -> int:
     """In engine units. The store's own room and the cellar's, and never less than the largest single cost asked of the store now
-    (format.md, "Rates"). The season's bill is one cost too: item E10."""
+    (format.md, "Rates"). All that the season's bill can take at once is one cost too."""
     if store in town.plan.uncapped:
         return NO_CAP
     held = _room(town, town.plan.caps.get(store, ()), OPENS_WITH) + _room(town, town.plan.cellar.get(store, ()), NONE)
@@ -214,7 +226,7 @@ def _room(town: Town, caps: tuple[Effect, ...], opens: Fraction) -> Fraction:
 
 def _asked(town: Town) -> Mapping[StoreId, Fraction]:
     """The largest that one stage of an open build, or one answer to an open question, takes of each store."""
-    single = [price(card, town.facts) for card in open_builds(town)]
+    single = [price(card, town.facts) for card in open_builds(town)] + [town.billed(town)]
     for question in town.plan.catalogue.questions.values():
         for answer in question.answers if town.facts.value((Fact.OPEN, question.id)) else ():
             cost: dict[StoreId, Fraction] = {}

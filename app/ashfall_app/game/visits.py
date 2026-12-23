@@ -3,7 +3,7 @@ already been brought up to `now`."""
 from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
-from ..economy.steps import CardsShown, Change, LightCame, RaidsTold, SeasonTurned
+from ..economy.steps import CardsShown, Change, LightCame, RaidsTold, SeasonTurned, VisitBegan
 from ..story import steps
 from ..story.state import Progress, Result, Said, Scene
 from ..story.steps import Arrival, Told
@@ -39,6 +39,8 @@ def visit(save: Save, catalogue: Catalogue, now: int, asks: Asks, seam: Seam) ->
     save = settled(save, catalogue, seam)
     if look.after_night and any(card.at_dawn for card in catalogue.cards.values()):
         save = here(_applied(save, catalogue, (LightCame(),), seam), catalogue, seam)
+    if look.began and catalogue.bill:
+        save = _applied(save, catalogue, (VisitBegan(),), seam)
     told, progress, turns = list[Told](), None, save.story.season.turns
     while not told or told[-1].more:
         step, save = _step(save, catalogue, arrival, progress, seam)

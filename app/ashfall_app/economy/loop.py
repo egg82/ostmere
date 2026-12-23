@@ -27,6 +27,7 @@ from .plan import plan_of
 from .settling.balance import table
 from .shares import NONE, Held, Table, Use, Worker
 from .state import CardState, Claim, Economy, Finished, Trip
+from .bill.prices import at_once
 from .limits.floors import backings_now
 from .limits.pools import POOLED, pool_left
 from .stores import (Backing, Town, amount_in, cap, how_held, is_out, lesser_heat_now, open_backings, put, uses, wanting)
@@ -47,6 +48,7 @@ class Asks:
     lasts: Callable[[Town, Card, Trip], int | None] = lasts_now
     lesser_heat: Callable[[Town], bool] = lesser_heat_now
     order: Callable[[Town], tuple[Card, ...]] = order_now
+    billed: Callable[[Town], Mapping[StoreId, Fraction]] = at_once
 
 
 NOW = Asks()
@@ -131,7 +133,7 @@ class Loop:
 
     def _at(self) -> Instant:
         town = Town(self.economy, self.plan, self.live, self.asks.workers, self.asks.backings, self.asks.leaves, self.asks.lasts,
-                    self.asks.lesser_heat, self.asks.order)
+                    self.asks.lesser_heat, self.asks.order, self.asks.billed)
         workers = town.workers(town)
         running, wants = uses(town, workers), wanting(town)
         behind = {b.reserve for b in open_backings(town)}
