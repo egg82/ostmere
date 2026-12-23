@@ -2,7 +2,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
-from functools import cache
+from functools import cache, lru_cache
 from itertools import accumulate
 
 from ...design.cards import Card
@@ -57,8 +57,27 @@ def _parted(levels: int, sized_hh: Fraction) -> tuple[int, ...]:
     return tuple(b - a for a, b in zip(marks, marks[1:], strict=False))
 
 
+class _ById:
+    """A catalogue's effects never change, and are too many to compare."""
+
+    def __init__(self, effects: Mapping[EffectId, Effect]) -> None:
+        self.effects = effects
+
+    def __hash__(self) -> int:
+        return id(self.effects)
+
+    def __eq__(self, other: object) -> bool:
+        return isinstance(other, _ById) and other.effects is self.effects
+
+
+@lru_cache(maxsize=256)
+def _marks(of: _ById, lifts: tuple[EffectId, ...]) -> tuple[int, ...]:
+    """Hand-seconds in all at each level that the lifts opened."""
+    return tuple(accumulate(n for lift in lifts for n in steps(of.effects[lift])))
+
+
 def reach(learned: Learned, effects: Mapping[EffectId, Effect]) -> Reach:
-    marks = tuple(accumulate(n for lift in learned.lifts for n in steps(effects[lift])))
+    marks = _marks(_ById(effects), learned.lifts)
     risen = sum(mark <= learned.work.start_value for mark in marks)
     return Reach(learned.old + risen, learned.old + len(marks), marks[risen] if risen < len(marks) else None, marks[-1] if marks else 0)
 

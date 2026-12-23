@@ -14,7 +14,7 @@ BARS = {"t_flint": 12, "l_flint": 12, "t_flint_2": 12, "l_flint_2": 12, "t_woodc
 
 def key(r: Row) -> tuple[str, str, int]:
     kind = "scene" if r["kind"] in ("trigger", "beat") else r["kind"]
-    return kind, str(NEW_NAMES.get(r["id"], r["id"])), r.get("n_done", r.get("stage", r.get("level", 0)))
+    return kind, str(NEW_NAMES.get(r["id"], r["id"])), r.get("n_done", r.get("stage", r.get("level", int(r.get("on", 0)))))
 
 
 def compared(recorded: tuple[Row, ...], seen: list[Row], to: int) -> list[Row]:

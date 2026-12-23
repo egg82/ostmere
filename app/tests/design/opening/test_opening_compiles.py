@@ -55,3 +55,9 @@ def test_every_scene_comes_at_its_instant() -> None:
 
 def test_the_game_does_not_read_the_folder_yet() -> None:
     assert not (OPENING.parent / "sheets" / "i-0").exists()
+
+
+def test_what_fills_a_need_is_a_rate_or_a_card_of_the_catalogue(opened: Found) -> None:
+    fills = [need.fill for need in opened[0].needs if need.fill]
+    assert [bool(f.rate) for f in fills] == [True, False]
+    assert all(f.rate in opened[0].effects if f.rate else f.card in opened[0].cards for f in fills)
