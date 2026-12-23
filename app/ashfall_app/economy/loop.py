@@ -21,6 +21,7 @@ from .fires import fired
 from .live import LiveFacts
 from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, last_work, turns
 from .night import LIT, darkened, went_dark
+from .hands.called import called
 from .hands.claims import left_of, on_owed, pace, worked
 from .hands.mixes import latched, marks, order_now
 from .hands.people import hands_now, room_now
@@ -176,6 +177,9 @@ class Loop:
                 self.economy = begun
                 if self.afresh:
                     return None
+                continue
+            if (asked := called(at.town)) != self.economy:
+                self.economy = asked
                 continue
             done = next_finish(at)
             if self.economy.time == to and not (done and done[0] == to):

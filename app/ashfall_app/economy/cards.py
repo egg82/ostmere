@@ -9,7 +9,7 @@ from ..design.cards import Again, ByCrew, ByParty, Card, Sets, SetTo
 from ..design.conditions import Fact, Facts, Value
 from ..design.evaluate import first
 from ..design.effects import PersonTarget, StateTarget
-from ..design.ids import PLAYER, PersonId, StateId
+from ..design.ids import OPENING, PLAYER, PersonId, StateId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
@@ -20,7 +20,7 @@ from .fires import taken_along
 from .food import fed
 from .hands.mixes import has_share
 from .stages import between, finished, goes, needs_met, own_days, price
-from .state import CardState, Economy, Finished, Trip
+from .state import CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
 from .skills.learning import came_back
 from .skills.tops import faster
@@ -161,6 +161,8 @@ def _start(town: Town, card: Card) -> Economy:
     chances = state.chances if state.trip or not card.outcomes else parts(odds_now(town, card, people, settings))
     started = replace(state, chances=chances, work=Segment(economy.time, state.given, 0), given=0, paid=took, ends=None if lasts is None else economy.time + lasts, trip=trip, pile=pile,
                       settings=settings, whole_day=bool(days), next_party=() if once else state.next_party)
+    if lasts is None and card.stretch == OPENING and isinstance(card.doer, ByCrew) and taps(card, facts):
+        economy = replace(economy, days={**economy.days, PLAYER: replace(economy.days.get(PLAYER, Day(None)), tap=card.id)})
     stores = dict(economy.stores)
     for store, n in took.items():
         if (left := n - state.pile.get(store, 0)) > 0:

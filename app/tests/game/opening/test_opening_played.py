@@ -24,7 +24,7 @@ def early() -> Player:
 
 @pytest.fixture(scope="session")
 def seen(early: Player) -> list[Row]:
-    player = replace(early, seen=list(early.seen), refused=list(early.refused), filling=set(early.filling), open=set(early.open))
+    player = replace(early, seen=list(early.seen), refused=list(early.refused), open=set(early.open))
     stops(player, (r for r in ACTS if r["at"] > HALF), UNTIL)
     return player.seen
 

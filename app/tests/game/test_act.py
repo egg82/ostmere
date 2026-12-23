@@ -102,7 +102,7 @@ def test_a_mix_is_saved_run_ruled_and_deleted() -> None:
     save = done(save, SaveMix(B, (MixShare(A, 5_000),), "half"), SaveMix(A, ALL))
     assert [(m.id, m.name) for m in save.economy.mixes] == [("a", "first"), ("b", "half")]
     save = done(save, SetRules(PLAYER, (MixRule(StoreLevel(StoreId("ore"), False, 5, 9), A), MixRule(Otherwise(), B))), DeleteMix(A))
-    assert [r.mix for r in save.economy.days[PLAYER].rules] == ["b"] and save.economy.days[PLAYER].active is None
+    assert [r.mix for r in save.economy.days[PLAYER].rules if isinstance(r, MixRule)] == ["b"] and save.economy.days[PLAYER].active is None
     assert [(m.id, m.parts) for m in save.economy.mixes] == [("b", ())]
 
 

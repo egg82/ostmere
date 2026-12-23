@@ -1,9 +1,7 @@
 """Plays the `act` rows of a recording on the new engine, through the game's own actions at the recorded seconds, and lists what came
 of them, each with its second.
 
-On main a tap takes all of the player's hands until its bar is full, and then the mix goes on. Here a tap only starts the card, so
-the player also runs a mix of that card alone until the card is done. A line of the mix (`kind: standing`) has no tap: for one the
-player runs such a mix for as long as its bar takes."""
+A line of the mix (`kind: standing`) has no tap here: for one the player runs a mix of it alone for as long as its bar takes."""
 from collections.abc import Iterator
 from dataclasses import dataclass, field, replace
 from typing import Any
@@ -13,11 +11,10 @@ from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.conditions import Atom, Fact
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.skills.tops import NEW, reach
-from ashfall_app.economy.state import CardShare
-from ashfall_app.economy.stores import amount_in
+from ashfall_app.economy.state import CardShare, StoreLevel, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, SkillId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
-from ashfall_app.game.actions import Action, RunMix, SaveMix, SceneShown, Send
+from ashfall_app.game.actions import Action, RunMix, SaveMix, SceneShown, Send, SetRules
 from ashfall_app.game.api import Done, act, advance, new_save, view, visit
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
@@ -53,9 +50,6 @@ class Player:
     tap: CardId | None = None
     until: int | None = None
     """When the bar of a line that was tapped is full."""
-    keeps: dict[str, tuple[int, int]] = field(default_factory=dict[str, tuple[int, int]])
-    """The card that main's own rule taps, by the store it watches: at or under the first amount, until the second."""
-    filling: set[str] = field(default_factory=set[str])
     open: set[tuple[str, str]] = field(default_factory=set[tuple[str, str]])
 
     def note(self, at: int, kind: str, id: str, **more: Any) -> None:
@@ -97,9 +91,6 @@ class Player:
             self.until = at + int(card.work_hh[0].value * HOUR)
             return
         self.do(at, Send(card.id, ()))
-        state = self.save.economy.cards.get(card.id)
-        if state and state.work is not None and not card.passes:
-            self.hands_to(at, card.id)
 
     def row(self, r: Row) -> None:
         at = r["at"]
@@ -114,7 +105,9 @@ class Player:
                 if self.tap is None:
                     self.do(at, RunMix(PLAYER, self.mix))
             case "orders":
-                self.keeps = {o["then"]: (o["value"], o["release"]) for o in r["orders"] if o["then"] == "lay_to_dry"}
+                self.do(at, SetRules(PLAYER, tuple(
+                    TapRule(StoreLevel(StoreId(o["subject"]["store"]), False, o["value"] * QUANTITY_SCALE, o["release"] * QUANTITY_SCALE), CardId(o["then"]))
+                    for o in r["orders"] if o["when"] == "AtMost")))
             case other:
                 raise ValueError(other)
 
@@ -158,20 +151,8 @@ class Player:
         self.chips(to, felt)
         if self.tap and (to == self.until or any(done.card == self.tap for done in came.finished)):
             self.hands_back(to)
-        self.rules(to)
         self.opens(to)
         return to
-
-    def rules(self, at: int) -> None:
-        for name, (least, enough) in self.keeps.items():
-            amount = amount_in(self.save.economy, StoreId("dry_wood"))
-            if amount <= least * QUANTITY_SCALE:
-                self.filling.add(name)
-            elif amount >= enough * QUANTITY_SCALE:
-                self.filling.discard(name)
-            state = self.save.economy.cards.get(CardId(name))
-            if name in self.filling and not (state and state.tapped):
-                self.do(at, Send(CardId(name), ()))
 
     def opens(self, at: int) -> None:
         shown = view(self.save, self.made)
@@ -201,3 +182,10 @@ def stops(player: Player, acts: Iterator[Row], to: int) -> None:
         player.opens(r["at"])
     while player.save.economy.time < to:
         player.step(min(to, player.until or to))
+
+
+def play(acts: Iterator[Row], to: int) -> Player:
+    made, _ = catalogue()
+    player = begun(made)
+    stops(player, acts, to)
+    return player

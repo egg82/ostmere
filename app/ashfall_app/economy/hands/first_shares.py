@@ -8,7 +8,7 @@ from ...design.effects import CardTarget, Effect
 from ...design.ids import PLAYER
 from ...engine.core.ids import CardId, MixId
 from ..shares import NONE, WHOLE
-from ..state import CardShare, Day, Economy, Mix, MixShare, Part
+from ..state import CardShare, Day, Economy, Mix, MixShare, Part, TapRule
 from ..stores import Town
 from .mixes import parts_in
 
@@ -26,7 +26,7 @@ def start_with(town: Town, effect: Effect) -> Economy:
     active = own.of(day.active) if day.active is not None and day.active in own.mixes else None
     if active is None and least:
         active = own.new(target.card, "", (CardShare(target.card, least),))
-    rules = tuple(replace(rule, mix=own.of(rule.mix)) for rule in day.rules)
+    rules = tuple(rule if isinstance(rule, TapRule) else replace(rule, mix=own.of(rule.mix)) for rule in day.rules)
     days = economy.days if (active, rules) == (day.active, day.rules) else {**economy.days, PLAYER: replace(day, active=active, rules=rules)}
     others = {e.id for e in town.plan.first_shares if e.within == effect.within}
     spent = {**{e: n for e, n in economy.spent.items() if e not in others}, effect.id: 1}
@@ -109,4 +109,4 @@ class _Own:
 
 
 def _named(day: Day) -> tuple[MixId, ...]:
-    return (*([day.active] if day.active is not None else ()), *(rule.mix for rule in day.rules))
+    return (*([day.active] if day.active is not None else ()), *(rule.mix for rule in day.rules if not isinstance(rule, TapRule)))
