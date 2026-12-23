@@ -17,7 +17,7 @@ from ashfall_app.game.known import Seam
 from ashfall_app.game.save import decode, encode
 from ashfall_app.story.state import Finish
 from tests.economy.small import DAY, HOUR, there
-from tests.game.joined import FIRST, book, stands, start
+from tests.game.joined import FIRST, WALL, book, stands, start
 from tests.story.small import TWO_ID
 
 END = FIRST + 2 * DAY + 3 * HOUR
@@ -109,3 +109,12 @@ def test_after_the_ending_a_season_turns_once_and_holds() -> None:
 
     after = go(save, made, FIRST + 12 * DAY, Seam(dawn=dawn)).save
     assert turns == [FIRST + 6 * DAY] and (after.calendar.dawns, after.calendar.days) == (13, 7)
+
+
+def test_what_held_between_two_stops_has_been_seen() -> None:
+    """The wood is out from 3 hours to 5, and nothing finishes in between."""
+    made = book()
+    made = replace(made, cards={**made.cards, WALL.id: replace(WALL, stages=1)})
+    after = advance(start(made), made, 6 * HOUR)
+    assert [f.at for f in after.finished] == [5 * HOUR] and there(after.save.economy, "dry_wood") == 4
+    assert after.save.story.fixed == {StateId("was_out"): True}
