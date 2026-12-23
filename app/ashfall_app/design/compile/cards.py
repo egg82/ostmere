@@ -130,6 +130,8 @@ class Cards:
         return r.get("crew") or {"kind": "anyone"}
 
     def doer(self, r: Json) -> ByParty | ByCrew:
+        if r.get("passes"):
+            return ByCrew(None, None, None, ())
         who, crew = r["who"], self.crew_of(r)
         if is_record(who):
             return self.party(r, who)

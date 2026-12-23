@@ -1,4 +1,4 @@
-"""The opening compiles as the stretch before i-1, but for the two fields the engine is still to read."""
+"""The opening compiles as the stretch before i-1."""
 import pytest
 from tests.design.opening.opening_sheets import OPENING, rows, with_the_opening
 
@@ -7,21 +7,23 @@ from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.compile.checks import problems
 from ashfall_app.design.conditions import Fact
 
-type Found = tuple[Catalogue, tuple[str, ...], tuple[str, ...]]
-"""What compiled, the faults of compiling, and those of the checks that follow."""
+type Found = tuple[Catalogue, tuple[str, ...]]
+"""What compiled, and the faults of compiling."""
 
 
 @pytest.fixture(scope="session")
 def opened() -> Found:
-    made, faults = compile_found(with_the_opening())
-    return made, faults, problems(made, {})
+    return compile_found(with_the_opening())
 
 
-def test_only_the_new_fields_are_faults(opened: Found) -> None:
-    _, faults, wrong = opened
-    assert set(faults) <= {"i-0/play: field passes is neither carried nor dropped"}
-    tapped = {f"i-0/{r['id']}: reads state:tap, which isn't there" for r in rows("play") if r.get("again") == "tap"}
-    assert set(wrong) <= tapped
+@pytest.fixture(scope="session")
+def wrong(opened: Found) -> tuple[str, ...]:
+    """What the checks that follow find. Timed apart from the compiling."""
+    return problems(opened[0], {})
+
+
+def test_it_compiles_with_no_fault(opened: Found, wrong: tuple[str, ...]) -> None:
+    assert (opened[1], wrong) == ((), ())
 
 
 def test_it_is_the_first_stretch_and_the_next_opens_as_it_ends(opened: Found) -> None:
