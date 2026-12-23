@@ -1,9 +1,9 @@
 // The day's rules, first to last (SC75): when each holds, what it sets or taps, whether it is passed over, and the changes to the list.
-import type { Wire } from "../../api/reset";
-import { el, keyed } from "../../ui/dom";
-import { itemsNeeded } from "../shell/amounts";
-import type { ScreenContext, View } from "../shell/screen";
-import { Doing } from "../work/doing";
+import type { Wire } from "../../../api/reset";
+import { el, keyed } from "../../../ui/dom";
+import { itemsNeeded } from "../../shell/amounts";
+import type { ScreenContext, View } from "../../shell/screen";
+import { Doing } from "../../work/doing";
 import { canMake, newRule } from "./rulenew";
 import { ruleRow, type RuleRow } from "./rulerow";
 import { setRules, type Rule } from "./ruleset";

@@ -1,7 +1,7 @@
 // One rule of the list: its line, the two levels of a store's rule, and the buttons that move it and take it out.
-import { el, setText, tapFeedback } from "../../ui/dom";
-import { itemsNeeded } from "../shell/amounts";
-import type { ScreenContext } from "../shell/screen";
+import { el, setText, tapFeedback } from "../../../ui/dom";
+import { itemsNeeded } from "../../shell/amounts";
+import type { ScreenContext } from "../../shell/screen";
 import { leveled, moved, units, type Rule, type StoreRule } from "./ruleset";
 
 export interface RuleShown {

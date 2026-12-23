@@ -16,7 +16,7 @@ import { nameOf } from "./facts";
 import { Forecast } from "./forecast";
 import { tileGrid } from "./grid";
 import { mixHead } from "./head";
-import { ruleList } from "./rules";
+import { ruleList } from "./rules/rules";
 import type { Showing } from "./offered";
 import { idleOf, joined, kept, keyOf, refOf, shareOf, withShare, type Part, type Ref } from "./shares";
 import { mixTools } from "./tools";

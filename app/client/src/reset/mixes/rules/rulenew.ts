@@ -1,9 +1,9 @@
 // A new rule (SC75): a store, which side of a level, where it lets go, and what it does. It goes in before the first "otherwise" rule.
-import type { Wire } from "../../api/reset";
-import { el, keyed, setText, tapFeedback } from "../../ui/dom";
-import { itemsNeeded } from "../shell/amounts";
-import type { ScreenContext, View } from "../shell/screen";
-import type { WordId } from "../shell/words";
+import type { Wire } from "../../../api/reset";
+import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
+import { itemsNeeded } from "../../shell/amounts";
+import type { ScreenContext, View } from "../../shell/screen";
+import type { WordId } from "../../shell/words";
 import { leveled, units, type Rule, type StoreRule } from "./ruleset";
 
 /** api/game/requests.py, MOST_ROWS. */
