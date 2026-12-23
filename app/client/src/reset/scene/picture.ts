@@ -1,0 +1,85 @@
+// A Picture of the wire's, drawn: what it stands on, then its pieces and people by where their feet are, in its light. It fills
+// its box and keeps what matters in view. A thing to tap has a ring and a pointer over it.
+import type { Wire } from "../../api/reset";
+import { lightFilter } from "../../scene/light";
+import { el } from "../../ui/dom";
+import type { Art } from "../shell/art";
+import { cover } from "./cover";
+
+type Picture = Wire["Picture"];
+type Spot = { x: number; y: number };
+
+/** How much of the day's light there is, for the filter today's page uses. The wash over it is css/scene.css's. */
+const DAYLIGHT: Record<Picture["light"], number> = { night: 0, dusk: 0.45, morning: 0.8, day: 1 };
+
+export class Pictured {
+  readonly node = el("div", "picture");
+  private readonly drawn = el("div", "picture-drawn");
+  private readonly mark = el("button", "tap-mark");
+  private picture: Picture | null = null;
+  private spot: Spot | null = null;
+  private onTap: () => void = () => undefined;
+
+  constructor(private readonly art: Art) {
+    this.drawn.setAttribute("role", "img");
+    this.mark.type = "button";
+    this.mark.hidden = true;
+    this.mark.tabIndex = -1;   // the button with the thing's name does the same, and is the one that is read out
+    this.mark.setAttribute("aria-hidden", "true");
+    this.mark.addEventListener("click", () => this.onTap());
+    this.node.append(this.drawn, el("div", "wash"), this.mark);
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => this.fit()).observe(this.node);
+  }
+
+  /** `light` is the light's own word, for a screen reader. Null: there is none to say. */
+  draw(picture: Picture, light: string | null): void {
+    this.picture = picture;
+    this.node.dataset.light = picture.light;
+    this.drawn.setAttribute("aria-label", light === null ? picture.shows : `${picture.shows}, ${light}`);
+    this.drawn.style.width = `${picture.width}px`;
+    this.drawn.style.height = `${picture.height}px`;
+    this.drawn.style.filter = lightFilter("none", DAYLIGHT[picture.light]);
+    const stood = [
+      ...picture.pieces.map((p) => ({ x: p.x, y: p.y, src: this.art.piece(p.piece) })),
+      ...picture.figures.map((f) => ({ x: f.x, y: f.y, src: this.art.figure(f.sprite, f.pose) })),
+    ].sort((a, b) => a.y - b.y);
+    this.drawn.replaceChildren(image("ground", this.art.drawing(picture.drawing)), ...stood.map((s) => {
+      const img = image("stood", s.src);
+      img.style.left = `${s.x}px`;
+      img.style.top = `${s.y}px`;
+      return img;
+    }));
+    this.fit();
+  }
+
+  /** Marks the thing a line waits for, or nothing. */
+  point(spot: Spot | null, onTap: () => void = () => undefined): void {
+    this.spot = spot;
+    this.onTap = onTap;
+    this.mark.hidden = spot === null;
+    this.fit();
+  }
+
+  get marked(): HTMLElement {
+    return this.mark;
+  }
+
+  private fit(): void {
+    const { picture, spot } = this;
+    if (!picture) return;
+    const middle = spot ?? picture.focus ?? { x: picture.width / 2, y: picture.height / 2 };
+    const at = cover([this.node.clientWidth, this.node.clientHeight], [picture.width, picture.height], [middle.x, middle.y]);
+    this.drawn.style.transform = `translate(${at.left}px, ${at.top}px) scale(${at.scale})`;
+    if (!spot) return;
+    this.mark.style.left = `${at.left + spot.x * at.scale}px`;
+    this.mark.style.top = `${at.top + spot.y * at.scale}px`;
+  }
+}
+
+function image(className: string, src: string): HTMLImageElement {
+  const img = el("img", className);
+  img.alt = "";
+  img.addEventListener("error", () => img.remove());
+  img.src = src;
+  return img;
+}

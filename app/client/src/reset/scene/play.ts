@@ -1,0 +1,37 @@
+// What plays next, and how far one press takes it. Pure.
+import type { Wire } from "../../api/reset";
+
+type Line = Wire["Line"];
+
+export interface Play {
+  readonly key: string;
+  /** What its end is reported by. Null: the coming home, which isn't a scene of its own. */
+  readonly sceneId: string | null;
+  readonly lines: readonly Line[];
+  readonly picture: Wire["Picture"];
+  readonly moved: readonly Wire["Amount"][];
+}
+
+/** The coming home and then the scene, less what the player has gone past. A scene with no lines never opens. */
+export function playOf(view: Wire["View"], past: ReadonlySet<string>): Play | null {
+  const home = `home ${view.home.map((l) => l.line).join(" ")}`;
+  if (view.home.length > 0 && !past.has(home)) return { key: home, sceneId: null, lines: view.home, picture: view.picture, moved: [] };
+  const { scene } = view;
+  if (!scene || scene.lines.length === 0 || past.has(sceneKey(scene.scene_id))) return null;
+  return { key: sceneKey(scene.scene_id), sceneId: scene.scene_id, lines: scene.lines, picture: scene.picture, moved: scene.moved };
+}
+
+function sceneKey(id: string): string {
+  return `scene ${id}`;
+}
+
+/** How many lines are on screen after "Show the rest", from `shown` of them: all, or as far as the next line that waits. */
+export function restOf(lines: readonly Line[], shown: number): number {
+  const stop = lines.findIndex((l, i) => i >= shown && l.tap !== null);
+  return stop < 0 ? lines.length : stop + 1;
+}
+
+/** Whether `line` is said by whoever said `before`, under the same name: the name isn't drawn again. */
+export function sameVoice(line: Line, before: Line | undefined): boolean {
+  return before !== undefined && before.voice === line.voice && before.person === line.person && before.name === line.name;
+}

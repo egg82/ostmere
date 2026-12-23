@@ -1,0 +1,22 @@
+/* The new game's page: what every screen of it stands on. Tokens and hues are today's. */
+@import "../../css/tokens.css";
+html { background: var(--bg); }
+body { margin: 0; color: var(--ink); background: var(--bg); font: 400 var(--t-body)/1.45 "Alegreya Sans", system-ui, sans-serif; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+.heard-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.screen-title { margin: 0; padding: .6rem 1rem; font: 400 var(--t-display)/1.2 "IM Fell English SC", Georgia, serif; letter-spacing: .02em; color: var(--ink-hi); }
+.town-screen { max-width: 46rem; margin: 0 auto; }
+.town-screen > .picture { height: 45dvh; }
+
+/* The two kinds of button: what goes on, and what is beside it. Both are a thumb tall (44 px at the smallest text). */
+.main-button, .quiet-button { min-height: 2.75rem; padding: .5rem 1rem; box-sizing: border-box; cursor: pointer; border: 0; border-radius: 2px; box-shadow: var(--drop); font: inherit; font-size: var(--t-story); line-height: 1.2; transition: transform var(--settle-ms) var(--settle-ease); }
+.main-button { font-weight: 500; color: var(--on-ember); background: var(--ember); }
+.main-button:hover { background: var(--ember-hot); }
+.quiet-button { color: var(--ink-hi); background: var(--raise); }
+.quiet-button:hover { background: var(--press); }
+.main-button:active, .quiet-button:active { transform: translateY(2px); transition-duration: var(--press-ms); }
+.main-button[aria-busy="true"] { opacity: .72; cursor: progress; }
+:is(.main-button, .quiet-button, .saying, .end-words):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .main-button, .quiet-button { transition: none; }
+}
