@@ -61,17 +61,22 @@ def test_counts_by_kind_match_the_raw_files(files: dict[str, str], effects: dict
 
 
 def test_every_gift_is_an_effect_or_a_move(files: dict[str, str]) -> None:
-    gifts = [g for p, t in files.items() if p.split("/")[-1].startswith(("offers", "beats"))
-             for line in t.splitlines() for part in parts(json.loads(line))
-             for key in ("gives", "takes") for g in part.get(key) or [] if isinstance(g, dict)]
+    records: list[dict[str, Any]] = [json.loads(line) for p, t in files.items()
+                                     if p.split("/")[-1].startswith(("offers", "beats")) for line in t.splitlines()]
+    gifts = [g for record in records for part in parts(record) for key in ("gives", "takes") for g in entries(part, key)]
     made = compile_effects(files, parse)
     assert len(made.moves) == sum(g["amount"] in ("all", "half") for g in gifts) == 3
     assert sum("/gives/" in i or "/takes/" in i for i in made.effects) == len(gifts) - 3
 
 
+def entries(record: dict[str, Any], key: str) -> list[dict[str, Any]]:
+    found: list[Any] = record.get(key) or []
+    return [v for v in found if isinstance(v, dict)]
+
+
 def parts(record: dict[str, Any]) -> list[dict[str, Any]]:
     """A record, each answer under it and what it does if left. A change of answer has a test of its own."""
-    found = [record, *(record.get("answers") or []), record.get("left")]
+    found: list[Any] = [record, *(record.get("answers") or []), record.get("left")]
     return [p for p in found if isinstance(p, dict)]
 
 
@@ -216,11 +221,18 @@ def test_a_planted_fault_in_the_table_is_found(files: dict[str, str]) -> None:
 
 @pytest.mark.xfail(strict=True, reason="change.answers is a list the compile never reads, and six of its words have no target")
 def test_a_change_of_answer_compiles_its_costs_and_gifts(files: dict[str, str], effects: dict[EffectId, Effect]) -> None:
-    offers = [json.loads(line) for p, t in files.items() if p.endswith("offers.jsonl") for line in t.splitlines()]
-    changes = [a for o in offers for a in (o.get("change") or {}).get("answers", [])]
-    costs = [a.get("cost") or {} for a in changes]
-    want = sum(len(case["cost"]) for c in costs for case in (c if isinstance(c, list) else [{"cost": c}]))
-    want += sum(len(a.get(key) or []) for a in changes for key in ("gives", "takes"))
+    offers: list[dict[str, Any]] = [json.loads(line) for p, t in files.items() if p.endswith("offers.jsonl")
+                                    for line in t.splitlines()]
+    changes: list[dict[str, Any]] = []
+    for offer in offers:
+        change: dict[str, Any] = offer.get("change") or {}
+        changes += entries(change, "answers")
+    costs: list[Any] = [a.get("cost") or {} for a in changes]
+    cases: list[dict[str, Any]] = []
+    for cost in costs:
+        cases += cost if isinstance(cost, list) else [{"cost": cost}]
+    want = sum(len(case["cost"]) for case in cases)
+    want += sum(len(entries(a, key)) for a in changes for key in ("gives", "takes"))
     assert want > 50
     assert sum("/change/" in i for i in effects) == want
 

@@ -34,8 +34,9 @@ def add_fields(effects: dict[EffectId, Effect], sheets: Sheets, targets: Targets
 
 def _for_words(sheets: Sheets) -> list[tuple[EffectId, str]]:
     found = [(f"{s}/{r['id']}", r) for s, r in sheets.get("rates", [])]
-    found += [(f"{s}/{r['id']}/pays/{n}", p) for s, r in sheets.get("play", []) for n, p in enumerate(r.get("pays") or ())
-              if isinstance(p, dict)]
+    for s, r in sheets.get("play", []):
+        pays: list[Record] = r.get("pays") or []
+        found += [(f"{s}/{r['id']}/pays/{n}", p) for n, p in enumerate(pays)]
     return [(EffectId(at), str(r["acts"]["for"])) for at, r in found if "for" in r.get("acts", {})]
 
 
