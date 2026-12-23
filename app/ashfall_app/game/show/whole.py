@@ -11,7 +11,6 @@ from .bill import bill
 from .book import book
 from .cards import cards
 from .desk import desk
-from .felt import felt
 from .names import names
 from .places import TOWN, page_name, places, screens
 
@@ -32,4 +31,4 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
         questions=asked, day=bar, mixes=hands.mixes(d), orders=hands.orders(d), bill=costs, raids=(), needs=(), words=words,
         town=town, names=names(d, jobs, asked, stores, ended, days, bar.claims, moved, lines, greyed.values(), [p.place for p in there], refusals, costs),
         home=home, scene=scene, end=None, ended=ended, talk=talk, notes=said.notes(d), book=book(d), goal_links=(), landings=(),
-        picture=None, people=(), places=there, map=(), sounds=(), screens=screens(d), days=days, greyed_mixes=greyed, felt=felt(d))
+        picture=None, people=(), places=there, map=(), sounds=(), screens=screens(d), days=days, greyed_mixes=greyed, felt=head.felt(d))

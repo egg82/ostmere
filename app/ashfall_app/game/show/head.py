@@ -1,8 +1,9 @@
-"""The head of the page: the goal, the season and the stores (SC44 to SC46)."""
+"""The head of the page: the goal, the season, the player's own needs and the stores (SC44 to SC46)."""
 import math
+from collections.abc import Iterator
 from fractions import Fraction
 
-from ...design.conditions import Fact
+from ...design.conditions import Atom, Fact
 from ...design.records import Slot
 from ...economy.settling.spans import reaches
 from ...engine.core.ids import StoreId
@@ -10,7 +11,7 @@ from ...engine.core.segments import Segment
 from ...engine.core.units import RATE_SCALE
 from ...story.lines import speaks
 from ..blanks import season_left
-from ..screen import SeasonView, StoreView
+from ..screen import FeltView, SeasonView, StoreView
 from .desk import Desk
 
 
@@ -28,6 +29,21 @@ def season(d: Desk) -> SeasonView:
     now = d.facts.value((Fact.STATE, "season"))
     left = None if d.held else season_left(d.save)
     return SeasonView(d.words.own.get(f"season:{now}"), (), None, left)
+
+
+def felt(d: Desk) -> tuple[FeltView, ...]:
+    return tuple(_felt(d))
+
+
+def _felt(d: Desk) -> Iterator[FeltView]:
+    for told in (need.told for need in d.catalogue.needs):
+        if told and d.facts.holds(told.opens) and d.facts.holds(Atom(Fact.STATE, told.state)):
+            cost = d.words.own[f"need_cost:{told.state}"].replace("{pct}", _change(told.times))
+            yield FeltView(told.state, d.words.own[f"need:{told.state}"], cost, told.tone)
+
+
+def _change(times: Fraction) -> str:
+    return f"{round((times - 1) * 100):+d}%"
 
 
 def stores(d: Desk) -> tuple[StoreView, ...]:
