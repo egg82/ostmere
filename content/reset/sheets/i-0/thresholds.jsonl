@@ -112,3 +112,20 @@
 {"state": "smoke_catch_running", "measures": "running", "of": "smoke_catch", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/build.py layer meat_on_rack"}
 {"state": "smoke_roots_running", "measures": "running", "of": "smoke_roots", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/build.py layer meat_on_rack"}
 {"state": "n1_ruled", "measures": "rules", "of": "n1", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml triggers t_her_rule"}
+{"state": "gather_wood_running", "measures": "running", "of": "gather_wood", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}
+{"state": "woodcutting_running", "measures": "running", "of": "woodcutting", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}
+{"state": "scavenge_opening_running", "measures": "running", "of": "scavenge_opening", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}
+{"state": "forage_running", "measures": "running", "of": "forage", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}
+{"state": "rest_running", "measures": "running", "of": "rest", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}
+{"state": "clear_spot_running", "measures": "running", "of": "clear_spot", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}
+{"state": "knap_edge_running", "measures": "running", "of": "knap_edge", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}
+{"state": "roast_roots_running", "measures": "running", "of": "roast_roots", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}
+{"state": "sit_up_running", "measures": "running", "of": "sit_up", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}
+{"state": "look_out_running", "measures": "running", "of": "look_out", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}
+{"state": "set_snare_running", "measures": "running", "of": "set_snare", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}
+{"state": "build_lean_to_running", "measures": "running", "of": "build_lean_to", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}
+{"state": "build_larder_running", "measures": "running", "of": "build_larder", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}
+{"state": "build_smoke_rack_running", "measures": "running", "of": "build_smoke_rack", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}
+{"state": "give_stool_running", "measures": "running", "of": "give_stool", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}
+{"state": "build_shelter_running", "measures": "running", "of": "build_shelter", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}
+{"state": "build_woodstack_running", "measures": "running", "of": "build_woodstack", "set": "at_least", "level": 1, "ends": null, "source": "tools/scene/cast/player_layers.py, the player at the job"}

@@ -87,7 +87,7 @@ AT_WORK = [
     pytest.param(GIVEN, "roast_roots", ("roasting", 206, 235), id="roasting-once-the-stool-is-given"),
     pytest.param(LIT, "read_by_fire", ("reading", 206, 235), id="reading"),
     pytest.param(STOOL, "read_by_fire", ("reading_seated", 358, 259), id="reading-on-the-stool"),
-    pytest.param(LIT, "sit_up", ("sitting", 206, 235), id="sitting-up"),
+    pytest.param(LIT, "sit_up", ("sitting_front", 206, 235), id="sitting-up"),
     pytest.param(STOOL, "sit_up", ("sitting_up", 358, 259), id="sitting-up-on-the-stool"),
     pytest.param(LIT, "look_out", ("looking_out", 306, 157), id="looking-out"),
     pytest.param(LIT, "set_snare", ("snaring", 424, 246), id="snaring"),
@@ -104,7 +104,7 @@ AT_WORK = [
 @pytest.mark.parametrize(("state", "card", "there"), AT_WORK)
 def test_while_a_card_runs_the_player_is_at_the_work(state: dict[str, Any], card: str, there: tuple[str, int, int], light: Light,
                                                      monkeypatch: pytest.MonkeyPatch) -> None:
-    assert [(x, y) for _, x, y in player(state, light, monkeypatch, (card,))] == [there[1:]]
+    assert player(state, light, monkeypatch, (card,)) == [there]
 
 
 @pytest.mark.parametrize(("cards", "there"), [
@@ -113,7 +113,7 @@ def test_while_a_card_runs_the_player_is_at_the_work(state: dict[str, Any], card
     (("build_lean_to", "give_stool"), ("giving", 398, 265))])
 def test_of_two_cards_in_hand_the_pose_is_of_the_one_whose_spot_they_are_at(cards: tuple[str, ...], there: tuple[str, int, int],
                                                                             monkeypatch: pytest.MonkeyPatch) -> None:
-    assert [(x, y) for _, x, y in player(STOOL | {"done__make_room": True}, Light.DAY, monkeypatch, cards)] == [there[1:]]
+    assert player(STOOL | {"done__make_room": True}, Light.DAY, monkeypatch, cards) == [there]
 
 
 OPENED = {(Fact.DONE, "search_coat"): True, (Fact.DONE, "knap_edge"): True, (Fact.SEEN, "t_hungry"): True}
@@ -125,9 +125,9 @@ def test_a_card_on_its_mix_turn_takes_the_player_to_it(card: str, monkeypatch: p
     hands = (Worker(((PLAYER, Fraction(1)),), ({CardId(card): Fraction(1)},)),)
     loop = Played(holding(), made, {**FACTS, **OPENED}, Asks(lambda _: hands, backings_now, leaves))
     hands = now_of(made, begin(made), loop.now()).running[PLAYER]
-    assert card in hands
+    assert card in hands and counted(loop, f"{card}_running") is True
     at = {"gather_wood": ("carrying", 261, 171), "forage": ("picking", 384, 160), "woodcutting": ("carrying", 261, 171)}
-    assert [(x, y) for _, x, y in player(LIT, Light.DAY, monkeypatch, hands)] == [at[card][1:]]
+    assert player(LIT, Light.DAY, monkeypatch, hands) == [at[card]]
 
 
 NOON, NINE = 7 * 3_600, 16 * 3_600

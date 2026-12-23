@@ -338,3 +338,18 @@ _sheet = "1 | soften 0.55"
 
 [player]
 _sheet = "1 | weathered"
+carrying = { today = "pieces.player_work.drawn carrying" }
+picking = { today = "pieces.player_work.drawn picking" }
+against_wall = { today = "pieces.player_work.drawn against_wall" }
+kneeling_work = { today = "pieces.player_work.drawn kneeling_work" }
+snaring = { today = "pieces.player_work.drawn snaring" }
+knapping = { today = "pieces.player_work.drawn knapping" }
+knapping_seated = { today = "pieces.player_work.drawn knapping_seated" }
+roasting = { today = "pieces.player_work.drawn roasting" }
+roasting_seated = { today = "pieces.player_work.drawn roasting_seated" }
+reading = { today = "pieces.player_work.drawn reading" }
+reading_seated = { today = "pieces.player_work.drawn reading_seated" }
+sitting_up = { today = "pieces.player_work.drawn sitting_up" }
+looking_out = { today = "pieces.player_work.drawn looking_out" }
+building = { today = "pieces.player_work.drawn building" }
+giving = { today = "pieces.player_work.drawn giving" }
