@@ -123,7 +123,7 @@ class Player:
     decided: list[Save] = field(default_factory=lambda: [])
     """decided[i]: the save just after decisions[i] (`replay`)."""
     undecided: list[Save] = field(default_factory=lambda: [])
-    """undecided[i]: the save decisions[i] was made on (daythree/counters/visits.py reads a step's save before it here)."""
+    """undecided[i]: the save decisions[i] was made on."""
 
     def __post_init__(self) -> None:
         self.save = new_save(self.rules)

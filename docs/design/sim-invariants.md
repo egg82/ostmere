@@ -1,5 +1,8 @@
 # Simulator: invariants fail, taste reports
 
+The whole-game simulator was deleted with the reset (#1028). A check this names under `app/tests/dayone`, `daytwo`,
+`daythree`, `weekone` or `weektwo` does not run; the rule below still sorts any new check.
+
 Every check the pacing simulator makes, sorted by the rule of 2026-11-07, and what each now is. Ids, files and
 mechanics only: no content.
 
