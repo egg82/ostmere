@@ -29,6 +29,13 @@ def problems(card: Record, wrong: Wrong, cards: set[str], crews: set[str]) -> It
             yield f"pays at stage {paid['stage']}, which it hasn't got"
     party: Record = Record() if isinstance(card["who"], str) else card["who"]
     yield from (f"goes on from no card: {c}" for c in party.get("party_of", []) if c not in cards)
+    yield from wrong(party.get("held", "always"))
+    if "held" in party and not party.get("party_of"):
+        yield "holds an older card, and goes on from none"
+    along: list[str | Record] = party.get("with", [])
+    for person in along:
+        if not isinstance(person, str):
+            yield from wrong(person["when"])
     fill: str | None = party.get("fill")
     if fill is not None and fill not in crews:
         yield f"fills its places from no crew: {fill}"

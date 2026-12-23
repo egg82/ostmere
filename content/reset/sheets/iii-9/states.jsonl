@@ -6,7 +6,7 @@
 {"id": "o_dig", "kind": "choice", "values": ["close", "quarry", "deeper", "left"], "about": "The first answer about the dig after the oldest layer. left: closed, by the bedesman alone.", "read_later": ["the-close"]}
 {"id": "dig_way", "kind": "choice", "values": ["close", "quarry", "deeper"], "about": "How the dig stands now: closed, cut for its stone, or going deeper.", "read_later": ["iv-1", "the-close"]}
 {"id": "words_said", "kind": "flag", "about": "The bedesman has said the words over the dig. He doesn't say them twice.", "read_later": ["the-close"]}
-{"id": "dig_on", "kind": "flag", "about": "The dig has been worked since the oldest layer, so it has brought up the old towns' writing. It stays true if the dig is closed.", "read_later": []}
+{"id": "dig_on", "kind": "flag", "about": "The dig has been worked since the oldest layer, so it has brought up the old towns' writing. It stays true if the dig is closed.", "read_later": ["the-close"]}
 {"id": "bridget_at", "kind": "choice", "values": ["gone", "near", "far"], "about": "Where Bridget works. gone: she has stopped coming to the dig, and nobody says where she is. near: the near runs, by the player. far: the far runs. Unset: as III-8 left her.", "read_later": ["iv-1", "the-close"]}
 {"id": "faithful_n", "kind": "count", "about": "How many people won't work the quarry: the bedesman's Faithful, more of them if the player knelt at the ring.", "rule": [{"when": "o_ring=kneel", "value": 5}, {"when": "o_ring=left", "value": 4}, {"when": "always", "value": 3}], "read_later": []}
 {"id": "o_cart_size", "kind": "choice", "values": ["widen", "cut", "left"], "about": "The first answer about the cart that is wider than the gate. left: Oliver cut it in two three days later.", "read_later": ["the-close"]}
