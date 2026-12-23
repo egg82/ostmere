@@ -42,7 +42,7 @@ def total(forms: Iterable[Form]) -> Form:
             slopes[k] = slopes.get(k, ZERO) + v
     return Form(value, slopes)
 
-HALVES = 24
+HALVES = 2
 
 
 @dataclass(frozen=True)
@@ -63,8 +63,9 @@ class Unsettled(ValueError):
     """No start led to levels that fit."""
 
 
-STARTS: tuple[Fraction | None, ...] = (ZERO, Fraction(1, 10**6), None, Fraction(1), Fraction(1, 7), Fraction(5), Fraction(1, 90), Fraction(40))
-"""Nothing comes first: a ring of cards that each wait for the one before must not find itself running on nothing."""
+STARTS: tuple[Fraction | None, ...] = (ZERO, Fraction(1, 10**6), None, Fraction(1))
+"""Nothing comes first: a ring of cards that each wait for the one before must not find itself running on nothing. More starts, or
+more HALVES, find almost no more answers and make the towns that have none slow."""
 
 
 def levels(count: int, tried: Tried) -> Levels:

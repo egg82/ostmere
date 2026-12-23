@@ -3,7 +3,7 @@ part of what comes in, everything that takes something to fill a full one an equ
 as its part feeds. The hands it can't use go to the rest of their mix, which may fill or draw on those same stores. So each limited
 store has a level, the most that any one thing gets of it, and each card it limits has one, and all are found together (forms.py).
 
-Freed hands feed back both ways, so the search can fail to end. Then they stay idle, and as much runs as the stores can feed
+Freed hands feed back both ways, so the search can fail to end. Then they stay idle, and all that the stores can feed runs, alike
 (`_Problem.without`), for as long as the stores stand like that."""
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
@@ -174,8 +174,8 @@ class _Problem:
         return by_plan, {source: form.value for source, form in self.paces(at, _by_card(by_plan)).items()}
 
     def without(self) -> tuple[Hands, dict[Source, Fraction]]:
-        """Every pace with no hands handed on. The parts aren't equal here, but nothing is used that isn't there, and whatever is held
-        back is held by a store that comes out even (most.py)."""
+        """Every pace with no hands handed on. The equal parts here are of what each wants. Nothing is used that isn't there, and
+        whatever is held back is held by a store that comes out even (most.py)."""
         bound = [u for u in self.uses if any(u.source in g.weights for g in self.gates)]
         wants = {u.source: self.whole.get(CardId(u.source), NONE) if u.worked else WHOLE for u in self.uses}
         rows = [self._row(gate, bound, wants) for gate in self.gates if not gate.before]
