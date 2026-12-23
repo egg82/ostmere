@@ -89,7 +89,7 @@ class Setting:
 class Again(Enum):
     NIGHT = "night"
     TAP = "tap"
-    """Never afresh: each time it is done it waits for the player's next tap, and its stage goes on counting."""
+    """Never afresh: each stage waits for a tap of its own, and the last, where it has one, ends the card."""
 
 
 @dataclass(frozen=True)
