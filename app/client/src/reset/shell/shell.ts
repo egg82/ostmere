@@ -75,7 +75,7 @@ export class Shell {
     if (!going || !up || up.row.goalOnly || (going.page === "card" && !up.screen.goTo)) return;
     this.going = null;
     if (going.page === "store") this.head.toStore(going.id);
-    else if (going.page === "place") this.visits.open(going.id, this.over(up.row));
+    else if (going.page !== "card") this.visits.open({ page: going.page, id: going.id }, this.over(up.row));
     else up.screen.goTo!(going);
   }
 

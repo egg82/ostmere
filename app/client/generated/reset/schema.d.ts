@@ -1357,6 +1357,16 @@ export interface components {
             places: components["schemas"]["Place"][];
             /** Map */
             map: components["schemas"]["MapSheet"][];
+            /**
+             * Rim Top
+             * @description The Rim screen's own words, over its bars (SC36). They aren't also sent as notes.
+             */
+            rim_top: components["schemas"]["Words"][];
+            /**
+             * Rim Under
+             * @description And under them.
+             */
+            rim_under: components["schemas"]["Words"][];
             /** Book */
             book: components["schemas"]["Chapter"][];
             /** Sounds */

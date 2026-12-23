@@ -23,6 +23,8 @@ def _waits(work: Working, finish: Finish, after: BeatId | None) -> bool:
 
 
 def _to_come(work: Working, beat: Beat) -> bool:
+    if beat.id in work.story.dropped:
+        return False
     return (beat.repeats or beat.id not in work.story.seen) and work.facts.holds(beat.when)
 
 

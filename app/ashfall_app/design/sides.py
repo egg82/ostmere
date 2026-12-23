@@ -1,0 +1,56 @@
+"""What one side of somebody's record says for itself (format.md, `before`), which pictures are the town, and the reading of a
+passed-through record's fields. The compile step's roster and the town picture both come here."""
+from collections.abc import Mapping
+from typing import TypeGuard
+
+from .conditions import ALWAYS, Case, Cases
+from .records import Screen
+
+TOWN = frozenset({"town", "hall", "cellar", "stream", "slope"})
+"""The pictures that show the town."""
+NOBODY: Case[str | None] = Case(ALWAYS, None)
+
+
+def _is_map(value: object) -> TypeGuard[Mapping[str, object]]:
+    return isinstance(value, Mapping)
+
+
+def _is_tuple(value: object) -> TypeGuard[tuple[object, ...]]:
+    return isinstance(value, tuple)
+
+
+def _is_case(value: object) -> TypeGuard[Case[str]]:
+    return isinstance(value, Case)
+
+
+def parts(value: object) -> Mapping[str, object]:
+    """A field with fields of its own. One the sheets leave out or empty has none."""
+    return value if _is_map(value) else {}
+
+
+def listed(value: object) -> tuple[object, ...]:
+    return value if _is_tuple(value) else ()
+
+
+def words(value: object) -> Cases[str]:
+    """A word, or the list of them read first match first."""
+    if isinstance(value, str):
+        return (Case(ALWAYS, value),)
+    return tuple(case for case in listed(value) if _is_case(case))
+
+
+def point(value: object) -> tuple[int, int]:
+    """A pair of pixels; none is no movement."""
+    across, down = (int(str(n)) for n in listed(value) or (0, 0))
+    return across, down
+
+
+def told(record: Screen, side: str, field: str) -> tuple[str | None, Cases[str | None]]:
+    """The `spot` or `pose` of its `day` or `night`: the side to read in the next record down that holds, or else its own."""
+    says = parts(record.fields.get(side))
+    if not says:
+        return None, (NOBODY,)
+    below = parts(says.get("before")).get(field)
+    if below is not None:
+        return str(below), ()
+    return None, (*words(says[field]), NOBODY)
