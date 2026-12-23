@@ -583,19 +583,33 @@
 {"record": "iii-9/fiddle_strung", "day": "bare", "night": "bare", "fit": "near", "wants": "the case under the fiddle"}
 {"record": "iii-9/toll_string", "day": "string", "night": "crock", "fit": "near", "wants": "the crock beside the string by day"}
 {"record": "iv-1/bells_steam", "day": "tower_lit", "night": "tower", "fit": "near", "wants": "steam up the towers' sides and two bells in an open wall"}
+{"record": "iv-1/city_list", "piece": "tally_boards", "day": "city_list", "night": "city_list", "fit": "near", "wants": "the job board's own face with words on it"}
+{"record": "iv-1/road_lamp_post", "piece": "road_lamps", "day": "post_dark", "night": "post_lit", "fit": "near", "wants": "a lamp on a hook"}
 {"record": "iv-1/dead_fountains", "day": "dry", "night": "dry", "fit": "near", "wants": "six dry basins in three pairs"}
 {"record": "iv-1/ledge_cat", "day": "thin", "night": "thin", "fit": "best", "wants": null}
 {"record": "iv-1/two_desks", "day": "desk", "night": "desk", "fit": "near", "wants": "two desks against the side walls and the window with nails between them"}
 {"record": "iv-1/blank_piles", "day": "desk", "night": "desk", "fit": "near", "wants": "a pile of blank paper on each side of the desk"}
 {"record": "iv-1/paper_nest", "day": [{"when": "wasps_late", "state": "over_doorway"}, {"when": "always", "state": "cart_size"}], "night": [{"when": "wasps_late", "state": "over_doorway"}, {"when": "always", "state": "cart_size"}], "fit": "near", "wants": "the lines of writing round the nest"}
 {"record": "iv-1/wooden_boat", "day": "boat", "night": "boat", "fit": "best", "wants": null}
+{"record": "iv-1/road_pile_camp", "piece": "cut_stones", "day": [{"when": "sinking=0", "state": "long_pile_stock"}, {"when": "always", "state": "long_pile"}], "night": [{"when": "sinking=0", "state": "long_pile_stock_frost"}, {"when": "always", "state": "long_pile_frost"}], "fit": "near", "wants": "the iron drawn as shoes"}
+{"record": "iv-1/road_pile_camp_robbed", "piece": "cut_stones", "day": "robbed_pile", "night": "robbed_pile_frost", "fit": "near", "wants": "a clearer bare patch"}
+{"record": "iv-1/road_pile_camp_moved", "piece": "cut_stones", "layer": "ground", "day": "clean_square", "night": "clean_square_frost", "fit": "near", "wants": "footprints drawn as prints"}
+{"record": "iv-1/road_pile_town", "piece": "cut_stones", "day": [{"when": "sinking=0", "state": "long_pile_stock"}, {"when": "always", "state": "long_pile"}], "night": [{"when": "sinking=0", "state": "long_pile_stock_frost"}, {"when": "always", "state": "long_pile_frost"}], "fit": "near", "wants": "the iron drawn as shoes"}
+{"record": "iv-1/road_pile_town_robbed", "piece": "cut_stones", "day": "robbed_pile", "night": "robbed_pile_frost", "fit": "near", "wants": "a clearer bare patch"}
+{"record": "iv-1/road_pile_town_moved", "piece": "cut_stones", "layer": "ground", "day": "clean_square", "night": "clean_square_frost", "fit": "near", "wants": "footprints drawn as prints"}
+{"record": "iv-1/road_pile_new", "piece": "cut_stones", "day": [{"when": "sinking=0", "state": "long_pile_stock"}, {"when": "always", "state": "long_pile"}], "night": [{"when": "sinking=0", "state": "long_pile_stock_frost"}, {"when": "always", "state": "long_pile_frost"}], "fit": "near", "wants": "the iron drawn as shoes"}
+{"record": "iv-1/clerk_stool", "piece": "office_furniture", "day": [{"when": "oliver_is=town", "state": "high_stool"}, {"when": "always", "state": "bench_end"}], "night": [{"when": "oliver_is=town", "state": "high_stool"}, {"when": "always", "state": "bench_end"}], "fit": "near", "wants": "the town's own stool with longer legs"}
 {"record": "iv-1/stamped_table", "day": "stamped", "night": "stamped", "fit": "near", "wants": "two stamp marks, scrubbed pale"}
+{"record": "iv-1/bowls_down_4", "piece": "wooden_bowls", "day": [{"when": "clerk_is=home", "state": "down_stamped"}, {"when": "always", "state": "down"}], "night": [{"when": "clerk_is=home", "state": "down_stamped"}, {"when": "always", "state": "down"}], "fit": "near", "wants": "a stamp mark that reads as one"}
+{"record": "iv-1/city_names", "piece": "tally_boards", "day": "city_names", "night": "city_names", "fit": "near", "wants": "the job board's own face, with names in pencil"}
 {"record": "iv-1/warm_cobbles", "day": "offices", "night": "offices", "fit": "near", "wants": "wet steaming cobbles, eleven windows, frost on the roofs, and the windows without lamps at night"}
 {"record": "iv-1/archive_door_shut", "day": "stone_carved", "night": "stone_carved", "fit": "near", "wants": "the door half open with shelves of files behind it"}
 {"record": "iv-1/archive_door_cut", "day": "stone_shut", "night": "stone_shut", "fit": "near", "wants": "a square hole where the stone was"}
 {"record": "iv-1/street_figure", "day": "down_stand", "night": "down_stand", "fit": "near", "wants": "the air shaking round the figure"}
 {"record": "iv-1/mouth_steps", "day": "flight", "night": "flight", "fit": "near", "wants": "packs on the steps, and the lamp at night"}
 {"record": "iv-1/stone_by_gate", "day": "carved", "night": "carved", "fit": "near", "wants": "the papers tied in red tape on top of the stone"}
+{"record": "iv-1/mark_half", "piece": "tally_boards", "day": "mark_half", "night": "mark_half", "fit": "near", "wants": "the hearth board's own marks"}
+{"record": "iv-1/mark_whole", "piece": "tally_boards", "day": "mark_whole", "night": "mark_whole", "fit": "near", "wants": "the hearth board's own marks"}
 {"record": "iv-2/big_lens", "day": "lens", "night": "lens", "fit": "best", "wants": null}
 {"record": "iv-2/gatehouse", "day": "gatehouse", "night": "gatehouse", "fit": "best", "wants": null}
 {"record": "iv-2/iron_door", "day": "black", "night": "black", "fit": "near", "wants": "a thin line of light under the door at night"}
