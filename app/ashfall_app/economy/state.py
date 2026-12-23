@@ -255,6 +255,8 @@ class Economy:
     parted: frozenset[StoreId] = frozenset()
     """Stores that cards still get only their part of though they are no longer empty, or no longer full: up to an hour's worth from there,
     or until they stop moving away from it (answer 359)."""
+    last_work: SkillId | None = None
+    """The skill of the last card the player's own hands worked on (EN155)."""
 
 
 @dataclass(frozen=True)

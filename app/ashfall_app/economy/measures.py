@@ -2,12 +2,14 @@
 brings a count adds its row to ROWS and takes it off OWED. Where the sheets also set such a state, this count wins."""
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
+from typing import Protocol
 
 from ..design.catalogue import Catalogue
 from ..design.conditions import Atom, Condition, Fact, Op, Value
-from ..design.ids import StateId
+from ..design.evaluate import first
+from ..design.ids import PLAYER, StateId
 from ..design.records import Question
-from ..engine.core.ids import StoreId
+from ..engine.core.ids import SkillId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .hands.bar import is_full
 from .shares import NONE, Table, Worker
@@ -43,6 +45,30 @@ type Turn = tuple[StoreId, int]
 
 def _no_turns(_: Seen) -> tuple[Turn, ...]:
     return ()
+
+
+class At(Protocol):
+    @property
+    def town(self) -> Town: ...
+
+    @property
+    def table(self) -> Table: ...
+
+    @property
+    def workers(self) -> tuple[Worker, ...]: ...
+
+
+def last_work(at: At, to: int) -> SkillId | None:
+    """EN155, over the time from now to `to`: of the skilled cards the player's hands are on, the one with the most of them, and of
+    equal ones the earlier in their mix. Else as it was."""
+    town, hands = at.town, at.table.each.get(PLAYER, {})
+    if to == town.economy.time:
+        return town.economy.last_work
+    mix = dict.fromkeys(card for worker in at.workers if any(who == PLAYER for who, _ in worker.people)
+                        for plan in worker.plans for card in plan)
+    skilled = [(hands[card], skill) for card in mix
+               if hands.get(card, NONE) > 0 and (skill := first(town.plan.catalogue.cards[card].skill, town.facts.holds))]
+    return max(skilled, key=lambda found: found[0])[1] if skilled else town.economy.last_work
 
 
 @dataclass(frozen=True)
@@ -150,11 +176,12 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "plays_no": Row(_mostly("no")), "plays_left": Row(_mostly("left")), "tally_mixed": Row(_mixed),
     BAR_FULL: Row(lambda seen: BAR_FULL in seen.town.economy.tallies or is_full(seen.workers)),
     OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW),
+    "last_work": Row(lambda seen: str(seen.town.economy.last_work or "")),
     "asked_yes": _all("yes"), "asked_no": _all("no"), "asked_left": _all("left"),
 }.items()} | {name: Row(lambda seen, name=name: seen.town.economy.tallies.get(name, 0)) for name in DAYS}
 
 OWED: Mapping[str, tuple[str, ...]] = {
-    "E3": ("heap", "near_roots", "short_night", "jobs_over", "last_work", "trade_most", "trade_least",
+    "E3": ("heap", "near_roots", "short_night", "jobs_over", "trade_most", "trade_least",
            "trade_tried_all", "vincent_high", "anne_high", "ursula_high", "oliver_high"),
     "E5": ("stores_long", "beds_more", "tahr_short", "party_out", "most_sent", "guard_hurt", "house_hurt", "house_mark_full",
            "game:mark"),
