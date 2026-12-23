@@ -4,12 +4,13 @@ from dataclasses import replace
 
 import pytest
 
+from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.compile.checks import problems
 from ashfall_app.design.ids import PLAYER, BeatId
-from ashfall_app.economy.state import CardState, QueuedTap
-from ashfall_app.engine.core.ids import AnswerId, CardId, OfferId
-from ashfall_app.game.actions import GiveAnswer, Send, SetQueue
+from ashfall_app.economy.state import CardShare, CardState, MixRule, Otherwise, QueuedTap
+from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId
+from ashfall_app.game.actions import GiveAnswer, SaveMix, Send, SetQueue, SetRules
 from ashfall_app.game.api import advance
 from ashfall_app.story.state import Since
 from tests.design.opening.opening_sheets import first_two
@@ -17,13 +18,12 @@ from tests.economy.small import HOUR
 from tests.game.opening.player import CREW, Player, begun, catalogue
 
 ASKED, WALK, HERS, REST = OfferId("o_cart_opening"), CardId("walk_ridge"), CardId("n1_walk_ridge"), CardId("rest")
-DONE = (CardId("take_stock"), CardId("build_shelter"))
-SEEN = (BeatId("offer_o_cart"), BeatId("t_tired"))
+DONE = (CardId("search_coat"), CardId("knap_edge"), CardId("take_stock"), CardId("build_shelter"))
+SEEN = (BeatId("offer_o_cart"), BeatId("t_tired"), BeatId("t_hungry"))
 
 
-def asked() -> Player:
+def asked(made: Catalogue) -> Player:
     """The question on the page, and nothing else set or running."""
-    made = catalogue()[0]
     play = begun(made)
     now, told = play.save.economy, play.save.story
     play.save = replace(play.save, economy=replace(now, cards={**now.cards, **{card: CardState(stage=1) for card in DONE}}),
@@ -45,13 +45,13 @@ def finished(play: Player, to: int) -> dict[CardId, int]:
 
 
 def test_with_the_hands_free_the_card_starts_as_the_answer_is_given() -> None:
-    play = asked()
+    play = asked(catalogue()[0])
     at = answered(play, "go")
     assert finished(play, at + 4 * HOUR)[WALK] == at + 4 * HOUR
 
 
 def test_a_job_under_way_has_the_hands_to_its_end_and_the_card_is_next() -> None:
-    play = asked()
+    play = asked(catalogue()[0])
     assert play.do(play.save.economy.time, Send(REST, ())), play.refused
     at = answered(play, "go")
     assert play.save.economy.days[PLAYER].tap == REST and play.save.economy.orders.queue == (QueuedTap(WALK, 1),)
@@ -60,16 +60,22 @@ def test_a_job_under_way_has_the_hands_to_its_end_and_the_card_is_next() -> None
 
 
 def test_it_goes_before_what_was_queued_which_stays() -> None:
-    play = asked()
+    play = asked(catalogue()[0])
     now = play.save.economy.time
     assert play.do(now, Send(REST, ())) and play.do(now, SetQueue((QueuedTap(REST, 2),))), play.refused
     answered(play, "go")
     assert play.save.economy.orders.queue == (QueuedTap(WALK, 1), QueuedTap(REST, 2))
 
 
-def test_the_other_answer_leaves_the_players_queue_and_its_crew_sets_out_with_no_rule_set() -> None:
-    play = asked()
-    assert not play.save.economy.days.get(CREW) or not play.save.economy.days[CREW].rules
+@pytest.mark.parametrize("ruled", [False, True])
+def test_the_other_answer_leaves_the_players_queue_and_its_crew_sets_out_whatever_its_rules(ruled: bool) -> None:
+    """Main's answer puts a rule for the walk before her others. Here a card with stages goes before any rule by itself."""
+    play = asked(catalogue()[0])
+    now = play.save.economy.time
+    if ruled:
+        alone = MixId("forage")
+        assert play.do(now, SaveMix(alone, (CardShare(CardId("n1_forage"), 10_000),), "forage"))
+        assert play.do(now, SetRules(CREW, (MixRule(Otherwise(), alone),))), play.refused
     at = answered(play, "she_goes")
     assert play.save.economy.orders.queue == () and finished(play, at + 4 * HOUR)[HERS] == at + 4 * HOUR
 
