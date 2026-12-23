@@ -201,6 +201,7 @@ assert.deepEqual([shares(p), all(p, ".tile-gave").length], [before, 0]);
 const submit = (p: Page): void => { one(p, ".mix-ask").dispatchEvent(new FakeEvent("submit")); };
 p = await opened(SMALL);
 press(button(p, "Save as new"));
+set(p, ".ask-name", " ", "input");
 assert.equal(held(one(p, ".mix-ask > .main-button"), "disabled"), true);
 submit(p);
 set(p, ".ask-name", " Fridays ", "input");

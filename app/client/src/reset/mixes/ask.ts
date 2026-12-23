@@ -4,7 +4,7 @@ import { listed } from "../shell/amounts";
 import { noAnswer } from "../shell/refusal";
 import type { ScreenContext } from "../shell/screen";
 
-export type Asking = { kind: "name" } | { kind: "delete"; mix: string; ruled: boolean; users: string[] };
+export type Asking = { kind: "name"; given: string } | { kind: "delete"; mix: string; ruled: boolean; users: string[] };
 export interface Sheet {
   readonly node: HTMLElement;
   /** `unanswered`: what was asked for got no answer. `refused`: why it wasn't done, or nothing. */
@@ -41,7 +41,7 @@ export function askSheet(ctx: ScreenContext, on: { yes(name: string): void; no()
       shown = asking?.kind ?? null;
       node.hidden = asking === null;
       if (!asking) return;
-      if (opening) input.value = "";
+      if (opening) input.value = asking.kind === "name" ? asking.given : "";
       const naming = asking.kind === "name";
       field.hidden = !naming;
       title.hidden = naming;

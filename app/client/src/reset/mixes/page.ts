@@ -61,7 +61,7 @@ export class MixPage implements Screen {
     this.bar = dayBar(ctx);
     this.grid = tileGrid(ctx, (r) => { this.chosen = r; this.redraw(); }, (r) => { this.join(r); });
     this.tools = mixTools(ctx, { back: () => { this.look({ kind: "mix" }); }, add: () => { this.look({ kind: "add" }); },
-      saveNew: () => { this.ask({ kind: "name" }); }, drop: () => { this.askDelete(); } });
+      saveNew: () => { this.ask({ kind: "name", given: this.now?.given ?? "" }); }, drop: () => { this.askDelete(); } });
     this.sheet = askSheet(ctx, { yes: (name) => { void (this.asking?.kind === "delete" ? this.drop(this.asking.mix) : this.saveAs(name)); }, no: () => { this.ask(null); } });
     this.effect = effects(ctx, (store) => {
       const on = this.now?.showing;
@@ -154,7 +154,6 @@ export class MixPage implements Screen {
 
   private async save(): Promise<void> {
     if (!this.now) return;
-    if (this.now.first) { this.ask({ kind: "name" }); return; }
     const from = this.now.mix.mix, { owner } = this;
     await this.send(this.now.trying(), from, () => { this.now?.picked.delete(owner); }, () => this.save());
   }

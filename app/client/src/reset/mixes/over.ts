@@ -1,7 +1,7 @@
 // The mix page as a layer of the home screen: it stands where the screen's own parts stood, and back closes it.
 import { Layer } from "../../ui/back";
 import type { ScreenContext, View } from "../shell/screen";
-import { Drafts } from "./drafts";
+import type { Drafts } from "./drafts";
 import { MixPage } from "./page";
 
 export interface DayOver {
@@ -14,8 +14,8 @@ export interface DayOver {
 }
 
 /** `redraw` puts the home screen's own parts right once they are back. */
-export function dayOver(ctx: ScreenContext, node: HTMLElement, redraw: () => void): DayOver {
-  const days = new MixPage(ctx, new Drafts(browserStore()), () => { close(); });
+export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, redraw: () => void): DayOver {
+  const days = new MixPage(ctx, drafts, () => { close(); });
   const layer = new Layer(() => { close(); });
   let under: Node[] = [];
   let cameFrom = 0;
@@ -46,13 +46,4 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, redraw: () => voi
     draw: (view) => { days.draw(view); },
     left: () => { layer.set(false); ctx.visited.day = null; },
   };
-}
-
-/** Null where the browser refuses to keep anything. */
-function browserStore(): Storage | null {
-  try {
-    return window.localStorage ?? null;
-  } catch {
-    return null;
-  }
 }

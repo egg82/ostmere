@@ -35,7 +35,7 @@ export function workPage(ctx: TabContext): Tab {
   });
   const empty = el("p", "work-empty");
   const standing = el("nav", "standing");
-  const day = dayEntry(ctx, ctx.toDay);
+  const day = dayEntry(ctx, ctx.drafts, ctx.toDay);
   const queue = queueList(ctx);
   const plan = queuePlan(ctx);
   const said = saidList(ctx);
