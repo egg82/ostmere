@@ -12,6 +12,7 @@ from ..design.ids import OutcomeId, PersonId, StateId
 from ..design.records import Move
 from ..engine.core.ids import CardId, SkillId, StoreId
 from .again import afresh, turned
+from .cardlife.away import looked_in, night_away
 from .cards import chosen, light, send, state_of
 from .changes import move, pay, show, tell_raids
 from .loop import Loop
@@ -121,6 +122,7 @@ def dawn(economy: Economy, catalogue: Catalogue, facts: Facts, due: frozenset[Da
     loop = Loop(economy, catalogue, facts)
     town = loop.now().town
     before = dict(loop.live.counts)
+    town = replace(town, economy=night_away(town, Dawn.VISITED in due))
     loop.economy = passed(Dawned(town, Dawn.TURN in due, Dawn.BILL in due, Dawn.VISITED in due, seed))
     loop.economy, back = turned(replace(town, economy=loop.economy), Dawn.TURN in due)
     loop.now()
@@ -143,7 +145,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 after = replace(town.economy, cards={**town.economy.cards, card: afresh(state_of(town.economy, card))})
                 names += [(Fact.STAGE, card), (Fact.SENT, card)]
             case LightCame():
-                after = light(town)
+                after = looked_in(replace(town, economy=light(town)))
             case CardsShown(cards):
                 after = show(town.economy, cards)
             case Sent(card, people):

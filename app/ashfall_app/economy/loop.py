@@ -12,6 +12,7 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.state import Pause
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from .again import returned, taken_over
+from .cardlife.away import let_go
 from .cards import finish, paces, started, withdrawn
 from .fires import fired
 from .live import LiveFacts
@@ -117,7 +118,7 @@ class Loop:
             if (paid := fired(at.town)) != self.economy:
                 self.economy = paid
                 continue
-            for change in (returned, taken_over):
+            for change in (returned, taken_over, let_go):
                 self.economy, self.afresh = change(at.town)
                 if self.afresh:
                     return None
