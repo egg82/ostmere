@@ -1,0 +1,126 @@
+"""What the economy looks up again and again in a catalogue, worked out once."""
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
+from fractions import Fraction
+from functools import cached_property, lru_cache
+
+from ..design.cards import Card
+from ..design.catalogue import Catalogue
+from ..design.effects import Do, Effect, Measured, On, Per, PlaceTarget, StoreTarget
+from ..design.ids import EffectId, PlaceId, StateId
+from ..engine.core.ids import StoreId
+
+HOURS = {Per.HOUR: 1, Per.DAY: 24, Per.WEEK: 168}
+"""The `per` words that run evenly, and their hours. A NIGHT's amount goes in one piece at the dawn that ends it."""
+AMOUNTS = {On.STORE, On.NEED, On.YIELD}
+"""The kinds that put something in a store or take it out."""
+OUTGOING = {On.NEED}
+"""The kinds whose amount is written as what is taken."""
+OWN_STORES = {(PlaceId("post"), StoreId("charcoal")), (PlaceId("post"), StoreId("meals"))}
+"""A place and what it keeps in a store of its own. Item S3 gives them those stores (EN117); until then their flows and caps
+stand still, and never touch the town's."""
+OTHER_LIMITS = {EffectId(name): item for name, item in {
+    "ii-1/r_walk_caps": "S4", "i-7/r_stew_carry": "S4", "ii-1/r_pool_holds": "S5", "ii-2/r_cache_food": "S4", "ii-5/r_hair_hold": "S4",
+    "iii-9/r_floor": "the sheets' own floor", "iii-9/r_floor_none": "the sheets' own floor", "v-3/r_last_lamp_can": "S3",
+    "v-5/r_wait_stack": "S6", "iv-1/r_sink_cap": "S6"}.items()}
+"""Standing caps that name a store and hold something else: a load, a pool, a stack or a floor. Each with the item whose it
+is. No field in the sheets tells them apart."""
+
+
+@dataclass(frozen=True)
+class Plan:
+    catalogue: Catalogue
+
+    @cached_property
+    def overruled(self) -> Mapping[EffectId, tuple[Effect, ...]]:
+        """What takes over each effect while its `when` holds (EN5)."""
+        out: dict[EffectId, tuple[Effect, ...]] = {}
+        for effect in self.catalogue.effects.values():
+            for older in effect.takes_over:
+                out[older] = (*out.get(older, ()), effect)
+        return out
+
+    @cached_property
+    def even(self) -> tuple[Effect, ...]:
+        """Amounts that run by the hour, day or week."""
+        return tuple(e for e in self._flows if e.per in HOURS and e.unit is None)
+
+    @cached_property
+    def nightly(self) -> tuple[Effect, ...]:
+        return tuple(e for e in self._flows if e.per is Per.NIGHT and e.unit is None)
+
+    @cached_property
+    def spoiling(self) -> tuple[Effect, ...]:
+        """A part of what is there, lost by the day or night."""
+        return tuple(e for e in self._flows if e.unit == "fraction" and e.per in (Per.DAY, Per.NIGHT) and e.on is not On.YIELD)
+
+    @cached_property
+    def _flows(self) -> tuple[Effect, ...]:
+        """`times` changes others, and is in `scaling`."""
+        return tuple(e for e in self.catalogue.effects.values() if e.on in AMOUNTS and e.op in (Do.ADD, Do.TAKE, Do.SET)
+                     and town_stores(e) and not isinstance(e.amount, Measured))
+
+    @cached_property
+    def scaling(self) -> tuple[Effect, ...]:
+        """What multiplies the needs of a store."""
+        return tuple(e for e in self.catalogue.effects.values() if e.on is On.NEED and e.op is Do.TIMES and town_stores(e))
+
+    @cached_property
+    def caps(self) -> Mapping[StoreId, tuple[Effect, ...]]:
+        out: dict[StoreId, tuple[Effect, ...]] = {}
+        for e in self.catalogue.effects.values():
+            if e.on is On.CAP and e.per is Per.STANDING and e.unit is None and e.id not in OTHER_LIMITS:
+                for store in town_stores(e):
+                    out[store] = (*out.get(store, ()), e)
+        return out
+
+    @cached_property
+    def standing(self) -> tuple[Card, ...]:
+        return tuple(c for c in self.catalogue.cards.values() if c.standing is not None)
+
+    @cached_property
+    def builds(self) -> tuple[Card, ...]:
+        return tuple(c for c in self.catalogue.cards.values() if c.standing is None and any(case.value for case in c.inputs))
+
+    @cached_property
+    def measured(self) -> frozenset[StateId]:
+        return frozenset(s.id for s in self.catalogue.states.values() if s.measured)
+
+
+def town_stores(effect: Effect) -> tuple[StoreId, ...]:
+    """The town's stores an effect reaches."""
+    places = [w.place for w in effect.within if isinstance(w, PlaceTarget)]
+    return tuple(t.store for t in effect.reaches if isinstance(t, StoreTarget)
+                 and not any((place, t.store) in OWN_STORES for place in places))
+
+
+def signed(effect: Effect) -> Fraction:
+    """The amount as what goes into the store, below 0 for out of it."""
+    assert isinstance(effect.amount, Fraction)
+    return -effect.amount if (effect.op is Do.TAKE) != (effect.on in OUTGOING) else effect.amount
+
+
+class _ById:
+    """A catalogue can't be hashed, and one process has one or two."""
+
+    def __init__(self, catalogue: Catalogue) -> None:
+        self.catalogue = catalogue
+
+    def __hash__(self) -> int:
+        return id(self.catalogue)
+
+    def __eq__(self, other: object) -> bool:
+        return isinstance(other, _ById) and other.catalogue is self.catalogue
+
+
+@lru_cache(maxsize=8)
+def _plan(key: _ById) -> Plan:
+    return Plan(key.catalogue)
+
+
+def plan_of(catalogue: Catalogue) -> Plan:
+    return _plan(_ById(catalogue))
+
+
+def largest(amounts: Iterable[Fraction]) -> Fraction:
+    return max(amounts, default=Fraction(0))

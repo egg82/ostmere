@@ -1,0 +1,83 @@
+"""What a visit does to the economy, one change at a time: costs, gifts, scenes' gives and takes, and what the player has now been
+shown (EN21, EN35). What comes in fills the store, then the open builds' piles, and only what neither can hold is lost."""
+from collections.abc import Mapping
+from dataclasses import replace
+from fractions import Fraction
+
+from ..design.conditions import ALWAYS, Fact
+from ..design.effects import Effect, Per, StateTarget
+from ..design.records import Move
+from ..design.scenes.moves import Held, comes_to
+from ..engine.core.ids import CardId, StoreId
+from .owners import kind
+from .plan import AMOUNTS, town_stores
+from .shares import Source, parted
+from .state import CardState, Economy
+from .stores import Town, amount_in, amounts, cap, put, wanting
+
+type Moved = Mapping[StoreId, int]
+
+
+def held(town: Town, store: StoreId) -> Held:
+    """The room is the store's own and what the open builds' piles still want."""
+    there = amount_in(town.economy, store)
+    return Held(there, max(0, cap(town, store) - there) + sum(n for (_, s), n in wanting(town).items() if s == store))
+
+
+def shift(town: Town, store: StoreId, by: int) -> Economy:
+    """Below 0 for out of the store. Never more than `held` says there is, or is room for."""
+    economy, there = town.economy, amount_in(town.economy, store)
+    kept = max(there, min(there + by, cap(town, store))) if by > 0 else there + by
+    cards, over = dict(economy.cards), there + by - kept
+    wants: dict[Source, Fraction] = {card: Fraction(n) for (card, s), n in wanting(town).items() if s == store}
+    for source, share in parted(Fraction(over), wants, {}).items():
+        card, more = CardId(source), min(over, -(-share.numerator // share.denominator))
+        state = cards.get(card, CardState())
+        cards[card] = replace(state, pile={**state.pile, store: state.pile.get(store, 0) + more})
+        over -= more
+    stores = {**economy.stores, store: put(store, kept, economy.time)}
+    return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards=cards if by > 0 else economy.cards)
+
+
+def move(town: Town, change: Move) -> tuple[Economy, Moved]:
+    """Whoever asks for it has looked at its `when`."""
+    count = 1 if change.each is None else town.facts.value((Fact.STATE, change.each))
+    by = comes_to(change, held(town, change.store), count if isinstance(count, int) else 0)
+    return shift(town, change.store, by), {change.store: by}
+
+
+def pay(town: Town, effect: Effect) -> tuple[Economy, Moved]:
+    """One firing of a cost or a gift. One that economy/owners.py has an item for comes to nothing until then."""
+    if effect.on not in AMOUNTS or not town_stores(effect):
+        return claimed(town, effect), {}
+    if kind(effect):
+        return town.economy, {}
+    if effect.per in (Per.EACH, Per.USED):
+        counted = tuple(t for t in effect.each if isinstance(t, StateTarget)) if effect.per is Per.EACH else ()
+        effect = replace(effect, each=counted)
+    economy, moved = town.economy, dict[StoreId, int]()
+    for store, n in amounts(town, effect):
+        economy, went = move(replace(town, economy=economy), Move(ALWAYS, store, abs(n), n < 0))
+        moved |= went
+    return economy, moved
+
+
+def claimed(town: Town, effect: Effect) -> Economy:
+    """A cost or gift that is no amount in a store, such as hours owed (EN139). Nothing yet: item E3 brings the claims."""
+    return town.economy
+
+
+def reopen(economy: Economy, card: CardId) -> Economy:
+    """From the start, on its next try (EN50)."""
+    return replace(economy, cards={**economy.cards, card: CardState(turns=economy.cards.get(card, CardState()).turns + 1)})
+
+
+def show(economy: Economy, cards: tuple[CardId, ...]) -> Economy:
+    """The first visit to show a card is the one that counts (EN51)."""
+    states = {card: economy.cards.get(card, CardState()) for card in cards}
+    new = {card: replace(state, first_shown=economy.time) for card, state in states.items() if state.first_shown is None}
+    return replace(economy, cards={**economy.cards, **new})
+
+
+def tell_raids(economy: Economy) -> Economy:
+    return replace(economy, raids=replace(economy.raids, untold=()))
