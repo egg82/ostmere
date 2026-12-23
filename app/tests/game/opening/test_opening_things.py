@@ -3,9 +3,10 @@ from dataclasses import replace
 
 import pytest
 
-from ashfall_app.economy.state import CardState
+from ashfall_app.economy.skills.tops import HOUR
+from ashfall_app.economy.state import CardState, Learned
 from ashfall_app.economy.stores import put
-from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.engine.core.ids import CardId, SkillId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.api import new_save
 from ashfall_app.game.drawn import Light
@@ -68,3 +69,15 @@ def test_the_drying_rail_is_there_from_the_first_drying_and_holds_wood_while_it_
     start = new_save(compiled(), 1, FIRST)
     saves = (start, at_card(start, "lay_to_dry", 0, working=True), at_card(start, "lay_to_dry", 1), at_card(start, "lay_to_dry", 1, working=True))
     assert [states_of(save).get("opened_drying") for save in saves] == [None, "drying", "bare", "drying"]
+
+
+def test_the_birch_lies_felled_once_wood_has_been_cut() -> None:
+    start = new_save(compiled(), 1, FIRST)
+    skills = {**start.economy.skills, SkillId("woodcutting"): Learned(put(HOUR, start.economy.time))}
+    cut = settled(replace(start, economy=replace(start.economy, skills=skills)), compiled(), Seam())
+    assert [states_of(save).get("opened_birch") for save in (start, cut)] == [None, "felled"]
+
+
+def test_there_is_a_snare_for_each_that_has_been_set() -> None:
+    start = new_save(compiled(), 1, FIRST)
+    assert [states_of(at_card(start, "set_snare", n)).get("opened_snares") for n in range(4)] == [None, "one", "two", "three"]
