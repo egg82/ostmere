@@ -134,6 +134,15 @@ class Catalogue:
         return tuple(e for e in self.effects.values() if e.hurt)
 
     @cached_property
+    def by_hurt(self) -> Mapping[CardId, tuple[Effect, ...]]:
+        """What comes with a fresh hurt on each card."""
+        out: dict[CardId, tuple[Effect, ...]] = {}
+        for effect in self.effects.values():
+            for card in effect.cards:
+                out[card] = (*out.get(card, ()), effect)
+        return out
+
+    @cached_property
     def marks(self) -> Mapping[StateId, PersonId]:
         """Whose lasting mark each flag is (EN107)."""
         return {s.id: s.mark_of for s in self.states.values() if s.mark_of is not None}
