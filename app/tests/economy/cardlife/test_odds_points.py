@@ -86,6 +86,11 @@ def test_the_first_that_can_happen_gets_them_and_only_marked_ones_that_can_happe
     assert chances(made, risen=1) == {"won": Fraction(125, 2) + 3, "hurt": Fraction(75, 2) - 3}
 
 
+def test_an_outcome_with_no_chance_cannot_happen_so_it_gets_none_of_them() -> None:
+    made = game(risky(comes("nil", "0"), comes("won", "0.5"), comes("hurt", "0.5", True)), level(3))
+    assert chances(made, risen=1) == {"nil": 0, "won": 53, "hurt": 47}
+
+
 def test_each_marked_person_in_the_party_takes_from_the_good_outcome_for_the_others_in_proportion() -> None:
     made = game(risky(), MARKED)
     assert chances(made, (JOHN, A), 0, "john_arm", "davy_limp") == {"won": 40, "lost": 24, "hurt": 24, "dead": 12}
