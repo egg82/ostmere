@@ -104,6 +104,8 @@ class Loop:
         """One of the `watched` counts has changed, for the story to see before anything else moves."""
         self.left: tuple[Name, ...] = ()
         """Who has gone out on what since the facts were read. The loop's own facts have it already."""
+        self._last: tuple[object, Instant] | None = None
+        """The last instant that nothing more came of, and `live.stands` then. It holds for that very economy until a fact changes."""
 
     def _left(self, begun: Economy) -> None:
         for card, state in begun.cards.items():
@@ -121,11 +123,14 @@ class Loop:
 
     def _settled(self) -> Instant:
         """Settles the counts with the rates that read them, and writes down who has run short and what is full."""
+        if self._last and self._last[0] is self.live.stands and self._last[1].town.economy is self.economy:
+            return self._last[1]
         at = self._at()
         for _ in range(ROUNDS):
             told = self.live.count(counts(Seen(at.town, at.table, at.full, at.workers)))
             noted = _noted(at)
             if not told and noted == self.economy:
+                self._last = self.live.stands, at
                 break
             self.economy = noted
             at = self._at()
