@@ -1,0 +1,38 @@
+# What today's scene code draws (pieces/today.py). todays.toml, a folder up, says which pieces these are.
+[camp_fire]
+laid = { today = "draw.parts.camp_fire 0" }
+lit = { today = "draw.parts.camp_fire 1" }
+
+[camp_track]
+line = { today = "day_three.daythree_world.track walls" }
+
+[far_field]
+furrows = { today = "day_three.daythree_world.field walls" }
+
+[clay_hearth]
+stage_1 = { today = "day_three.daythree_fire.hearth 1 @0 | draw.parts.camp_fire 1 | day_three.daythree_fire.hearth 1 @1 | day_three.daythree_fire.pot" }
+stage_2 = { today = "day_three.daythree_fire.hearth 2 @0 | draw.parts.camp_fire 1 | day_three.daythree_fire.hearth 2 @1 | day_three.daythree_fire.pot" }
+stage_3 = { today = "day_three.daythree_fire.hearth 3 @0 | draw.parts.camp_fire 1 | day_three.daythree_fire.hearth 3 @1 | day_three.daythree_fire.pot" }
+
+[larder_flags]
+stage_1 = { today = "day_three.daythree_made.larder_floor 1" }
+stage_2 = { today = "day_three.daythree_made.larder_floor 1 | day_three.daythree_made.larder_floor 2" }
+stage_3 = { today = "day_three.daythree_made.larder_floor 1 | day_three.daythree_made.larder_floor 2 | day_three.daythree_made.larder_floor 3" }
+
+[pole_roof]
+stage_1 = { today = "day_three.daythree_made.rack_roof 1" }
+stage_2 = { today = "day_three.daythree_made.rack_roof 1 | day_three.daythree_made.rack_roof 2" }
+
+[ridge_watch]
+ring = { today = "day_three.daythree_fire.watch_ring" }
+laid = { today = "day_three.daythree_fire.watch_ring | day_three.daythree_fire.watch_laid" }
+lit = { today = "day_three.daythree_fire.watch_ring | day_three.daythree_fire.watch_lit" }
+
+[pole_bay]
+open = { today = "day_three.daythree_made.bay" }
+
+[ground_frost]
+white = { today = "day_three.daythree_world.frost walls" }
+
+[crack_glow]
+red = { today = "day_three.daythree_world.warm_glow 146" }
