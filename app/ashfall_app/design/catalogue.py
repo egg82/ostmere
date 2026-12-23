@@ -74,6 +74,20 @@ class Catalogue:
         return {str(s.id): (*held.get(s.id, ()), *s.rule) for s in self.states.values() if s.rule is not None}
 
     @cached_property
+    def called(self) -> Mapping[str, str]:
+        """What ui-words calls each thing, by id."""
+        return {s.id: str(s.fields["text"]) for s in self.screens if s.kind == "ui-words"}
+
+    @cached_property
+    def named(self) -> Mapping[str, tuple[Screen, ...]]:
+        """The rows that name each person, the latest stretch's first."""
+        order = {s.id: s.order for s in self.stretches}
+        found: dict[str, list[Screen]] = {}
+        for row in sorted((s for s in self.screens if s.kind == "people" and "name" in s.fields), key=lambda s: -order.get(s.stretch, 0)):
+            found.setdefault(row.id, []).append(row)
+        return {who: tuple(rows) for who, rows in found.items()}
+
+    @cached_property
     def speeds(self) -> tuple[Effect, ...]:
         return tuple(e for e in self.effects.values() if e.on is On.SPEED)
 

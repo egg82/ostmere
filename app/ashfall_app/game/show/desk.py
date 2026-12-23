@@ -19,7 +19,7 @@ from ...economy.loop import Instant, Loop
 from ...economy.stages import finished, goes, price
 from ...economy.stores import Town, shut
 from ...engine.core.ids import LineKey, StoreId
-from ...story.lines import fill, people_rows, versions
+from ...story.lines import fill, versions
 from ...story.reading import Working
 from ..blanks import numbers
 from ..known import FromEconomy, Seam
@@ -37,7 +37,7 @@ class Words:
         """Where each line plays. All the lines of one seat are versions of one another."""
         self.own: Mapping[str, str] = {s.id: str(s.fields.get("plural") or s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words"}
         self.page = own_words(catalogue)
-        self.people = people_rows(catalogue)
+        self.people = catalogue.named
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")
 
 

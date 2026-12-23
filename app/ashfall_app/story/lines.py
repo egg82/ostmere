@@ -96,15 +96,6 @@ def _moves(work: Working, line: Line, ref: Ref, moved: Mapping[StoreId, int]) ->
     return found[0].amount
 
 
-def people_rows(catalogue: Catalogue) -> Mapping[str, Sequence[Screen]]:
-    """The rows that name each person, the latest stretch's first."""
-    order = {s.id: s.order for s in catalogue.stretches}
-    found: dict[str, list[Screen]] = {}
-    for row in sorted((s for s in catalogue.screens if s.kind == "people" and "name" in s.fields), key=lambda s: -order.get(s.stretch, 0)):
-        found.setdefault(row.id, []).append(row)
-    return found
-
-
 def called(rows: Sequence[Screen], person: str, facts: Facts) -> str:
     """The sheets' `name` while one holds. Nobody else's id is a word to hide (sheet_page.py says so too)."""
     return next((str(s.fields["name"]) for s in rows if facts.holds(s.when)), person.capitalize())
@@ -113,14 +104,14 @@ def called(rows: Sequence[Screen], person: str, facts: Facts) -> str:
 def word(catalogue: Catalogue, facts: Facts, state: str, value: Value) -> Answer:
     """A state's value as the first of EN154's words that exists. Raises NoNumber."""
     name = str(value).lower() if isinstance(value, bool) else str(value)
-    rows = {s.id: str(s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words"}
+    rows = catalogue.called
     for row in (f"value:{state}={name}", f"value:{state.rpartition('_')[0]}={name}", f"value:*={name}"):
         if row in rows:
             return rows[row]
     if name == PLAYER and f"person:{name}" in rows:
         return rows[f"person:{name}"]
     if PersonId(name) in catalogue.people:
-        return called(people_rows(catalogue).get(name, ()), name, facts)
+        return called(catalogue.named.get(name, ()), name, facts)
     if f"skill:{name}" in rows:
         return rows[f"skill:{name}"]
     if name.isdecimal():
