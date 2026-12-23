@@ -408,6 +408,7 @@
 {"stretch": "iii-2", "from": "days it took to dig that ore, in words", "source": "game:days_digging_ore"}
 {"stretch": "iii-2", "from": "days since Martin's first night, in words", "source": "days:o_stay", "as": "words"}
 {"stretch": "iii-2", "from": "days since carried_up, in words", "source": "days:carried_up"}
+{"stretch": "iii-2", "from": "days since the first face was opened, in words", "source": "days:first_face"}
 {"stretch": "iii-2", "from": "dig_ore_iron's makes, ore, after the live rates on it", "source": "now:dig_ore_iron.ore"}
 {"stretch": "iii-2", "from": "dig_stone's makes, stones, or the rate that sets it now", "source": "now:dig_stone.stones"}
 {"stretch": "iii-2", "from": "fell_timber_iron's makes, timber", "source": "makes:fell_timber_iron.timber"}
@@ -442,6 +443,7 @@
 {"stretch": "iii-2", "from": "people whose work needs an axe, the road crew and the wood cutters, in words", "source": "game:axe_users"}
 {"stretch": "iii-2", "from": "r_axe_wood", "source": "rate:iii-2/r_axe_wood"}
 {"stretch": "iii-2", "from": "r_cage_chitin", "source": "rate:iii-2/r_cage_chitin"}
+{"stretch": "iii-2", "from": "r_face_hands, in words", "source": "rate:iii-1/r_face_hands"}
 {"stretch": "iii-2", "from": "r_cage_feed", "source": "abs(rate:iii-2/r_cage_feed)"}
 {"stretch": "iii-2", "from": "r_cage_unfed, as a share in words", "source": "rate:iii-2/r_cage_unfed"}
 {"stretch": "iii-2", "from": "r_crowd_sleep, in words", "source": "rate:iii-2/r_crowd_sleep"}

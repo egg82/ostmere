@@ -173,6 +173,14 @@
 {"id": "could_start", "kind": "heading", "text": "Could be started", "where": "work page", "serves": "SC22", "from": "new"}
 {"id": "stages", "kind": "heading", "text": "Stages", "where": "work page", "serves": "SC22", "from": "new"}
 {"id": "who_can_go", "kind": "heading", "text": "Who can go", "where": "work page", "serves": "SC22", "from": "new"}
+{"id": "queue", "kind": "heading", "text": "Next", "where": "work page, over the list of what the player's hands do next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.queue.heading"}
+{"id": "queue_until", "kind": "state", "text": "{mix} until {goal}", "where": "the work page's list of what the player's hands do next; {goal} is queue_store, queue_share or queue_skill", "serves": "SC22", "from": "new"}
+{"id": "queue_store", "kind": "state", "text": "{store} {n}", "where": "the work page's list of what the player's hands do next, what ends a mix", "serves": "SC22", "from": "new"}
+{"id": "queue_share", "kind": "state", "text": "{store} {n}% full", "where": "the work page's list of what the player's hands do next, what ends a mix", "serves": "SC22", "from": "new"}
+{"id": "queue_skill", "kind": "state", "text": "{skill} {n}", "where": "the work page's list of what the player's hands do next, what ends a mix", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.goal.level"}
+{"id": "queue_remove", "kind": "button", "text": "Remove", "where": "the work page's list of what the player's hands do next", "serves": "SC22", "from": "new"}
+{"id": "when_ready", "kind": "button", "text": "When ready", "where": "a card that can't be started yet: puts it in the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.queue.when_ready"}
+{"id": "queued", "kind": "state", "text": "in Next", "where": "a card that is in that list, in place of When ready", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.queue.queued"}
 {"id": "map", "kind": "heading", "text": "Map", "where": "places and map", "serves": "SC32 SC34", "from": "today:app/ashfall_app/rules/opening.toml#ui.book.map"}
 {"id": "here", "kind": "heading", "text": "Who's here", "where": "places and map", "serves": "SC32 SC34", "from": "new"}
 {"id": "stores_here", "kind": "heading", "text": "Stores", "where": "places and map", "serves": "SC32 SC34", "from": "new"}
