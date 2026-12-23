@@ -3,9 +3,10 @@ from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
+from ..design.cards import Card
 from ..design.conditions import Fact, Facts
 from ..design.evaluate import first
-from ..design.ids import CrewId, PersonId
+from ..design.ids import PLAYER, CrewId, PersonId
 from ..engine.core.ids import CardId, MixId, StoreId
 from .shares import NONE, WHOLE
 from .state import CardShare, Day, Economy, MixRule, MixShare, Otherwise, RuleKind, SeasonIs, StoreLevel
@@ -83,6 +84,13 @@ def _parts(mixes: Mapping[MixId, tuple[CardShare | MixShare, ...]], mix: MixId |
 
 def has_share(town: Town, who: PersonId | CrewId, card: CardId) -> bool:
     return shares_of(town, runs(town, who).mix).get(card, NONE) > 0
+
+
+def order_now(town: Town) -> tuple[Card, ...]:
+    """Which card pays first where two want one store: the one higher in the player's running mix (ruling 336). Those that aren't in it
+    come after, in the order of the story."""
+    place = {card: n for n, card in enumerate(shares_of(town, runs(town, PLAYER).mix))}
+    return tuple(sorted(town.plan.jobs, key=lambda card: place.get(card.id, len(place))))
 
 
 def latched(economy: Economy) -> Mapping[PersonId | CrewId, Day]:

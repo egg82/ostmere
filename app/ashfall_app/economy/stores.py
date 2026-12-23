@@ -70,12 +70,6 @@ class Town:
         return _asked(self)
 
 
-def order_now(town: Town) -> tuple[Card, ...]:
-    """Which card pays first where two want one store: the one higher in the mix (ruling 336). In the order of the story until
-    item E3 reads it from the running mix."""
-    return town.plan.jobs
-
-
 def lesser_heat_now(town: Town) -> bool:
     """The held working gives the forge only its lesser need. Never yet: item S3 brings the working's feeds (EN58)."""
     return False

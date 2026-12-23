@@ -17,14 +17,14 @@ from .fires import fired
 from .live import LiveFacts
 from .measures import FULL, WEEK, Seen, counts, turns
 from .night import LIT, darkened, went_dark
-from .mixes import latched, marks
+from .mixes import latched, marks, order_now
 from .people import hands_now, room_now
 from .plan import plan_of
 from .settling.balance import table
 from .shares import NONE, Held, Table, Use, Worker
 from .state import CardState, Economy, Finished, Trip
 from .stores import (Backing, Town, amount_in, backings_now, cap, how_held, is_out, lasts_now, leaves_now, lesser_heat_now, open_backings,
-                     order_now, put, uses, wanting)
+                     put, uses, wanting)
 
 type Asked = tuple[tuple[Use, ...], tuple[Worker, ...], Mapping[StoreId, Held], Mapping[CardId, Fraction]]
 KEPT = 12
@@ -174,7 +174,8 @@ def events(at: Instant) -> list[int]:
     marked = [*turns(Seen(at.town, at.table, at.full)), *marks(economy)]
     for store, rate in at.table.rates.items():
         there = amount_in(economy, store)
-        lines = [at.caps[store], *([at.caps[store] - _an_hour(at, store)] if store in economy.parted else []), *(p.resume_at for p in economy.pauses if p.store == store), *(m for s, m in marked if s == store),
+        lines = [at.caps[store], *([at.caps[store] - _an_hour(at, store)] if store in economy.parted else []),
+                 *(p.resume_at for p in economy.pauses if p.store == store), *(m for s, m in marked if s == store),
                  *(math.ceil(b.floor * QUANTITY_SCALE) + 1 for b in open_backings(at.town) if b.reserve == store)]
         out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in lines]
         out.append(reaches(rate, economy.time, -there))
@@ -227,7 +228,7 @@ def _parted(at: Instant, store: StoreId, dry: bool) -> bool:
     Whether what fills it happens to stand still is no reason: two stores could then stop and start each other each second."""
     rate, there, top = at.table.rates.get(store, NONE), amount_in(at.town.economy, store), at.caps[store]
     if store in at.town.economy.parted and 0 < there < top:
-        return store in at.filled if dry else there >= top - _an_hour(at, store)
+        return store in at.filled and (dry or there >= top - _an_hour(at, store))
     held = any(abs(x.gets) < abs(x.want) for x in at.table.lines if x.store == store)
     return held and (there == 0 and dry and rate > 0 or there >= top and rate < 0)
 

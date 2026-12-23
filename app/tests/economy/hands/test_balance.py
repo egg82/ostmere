@@ -221,8 +221,8 @@ def test_cut_anywhere_they_end_the_same(cut: int) -> None:
 def test_they_stay_as_they_are_for_an_hour_or_so() -> None:
     """No town goes to and fro between two answers in ever shorter steps."""
     for loop in (moves(STEEL, holding(charcoal=0), *halves("burn", "smelt")), feast()):
-        at = set[int]()
-        while loop.economy.time < 60 * HOUR:
-            at.add(loop.economy.time)
-            loop.economy = after(loop.now(), min([60 * HOUR, *events(loop.now())]))
-        assert len(at) < 60
+        turns = 0
+        while loop.economy.time < 60 * HOUR and turns < 60:
+            at, turns = loop.now(), turns + 1
+            loop.economy = after(at, min([60 * HOUR, *events(at)]))
+        assert turns < 60
