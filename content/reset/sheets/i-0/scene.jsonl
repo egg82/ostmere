@@ -1,4 +1,5 @@
 {"id": "cleared_ground", "at": "round the fire's place", "when": "stage:clear_spot>=2", "day": "bare earth, swept of ash", "night": "as by day", "art": "tools/scene, as today", "spot": "clay_hearth"}
+{"id": "warm_stone", "at": "the camp stone, beside the fire ring", "when": "done:clear_spot", "day": "a flat cut stone set in the ground, its edge showing", "night": "as by day", "art": "a flat cut stone set in the ground", "piece": "flat_stone", "spot": "warm_stone"}
 {"id": "camp_fire", "at": "FIRE (8.5, 6.95)", "when": "done:ring_it", "day": "a ring of stones with the wood laid in it, then burning", "night": "as by day", "art": "tools/scene, as today", "spot": "clay_hearth"}
 {"id": "fireback", "at": "behind the fire", "when": "done:build_fireback", "day": "stones piled in a low arc", "night": "as by day", "art": "tools/scene, as today", "spot": "fireback"}
 {"id": "lean_to", "at": "under the ruin wall", "when": "done:build_lean_to", "day": "the lean-to, its open side toward the gap", "night": "as by day", "art": "tools/scene, as today", "spot": "lean_to"}

@@ -10,6 +10,7 @@ from ...design.effects import CardTarget, PersonTarget
 from ...design.evaluate import first
 from ...design.ids import PersonId
 from ...design.records import Company, PieceTarget, Screen
+from ...design.sides import listed
 from ...engine.core.ids import CardId
 from ..drawn import FigureView, Layer, PieceView
 from .figures import Stand, States, away, moved
@@ -104,11 +105,16 @@ class Placed:
         order = [*Layer]
         out: list[PieceView] = []
         for ident, record in self.scene.items():
-            at, cases = self.piece(ident), self.states.get((ident, self.side))
-            state = None if cases is None else first(cases, self.facts.holds)
-            if at is not None and inside(*at) and (cases is None or state is not None):
-                foot = self.feet.get(ident) or self.grounds.get(spot_of(record, self.facts, self.work) or "", at)
-                seen = PieceView(str(record.fields["piece"]), state, *foot, layer=self.layers.get(ident, Layer.STANDING))
-                flames = None if state is None else self.burns.get((ident, state))
-                out += [seen] if flames is None else [seen, replace(seen, state=flames, layer=Layer.FLAME)]
+            at = self.piece(ident)
+            if at is None or not inside(*at):
+                continue
+            foot = self.feet.get(ident) or self.grounds.get(spot_of(record, self.facts, self.work) or "", at)
+            names = listed(record.fields["piece"]) or (record.fields["piece"],)
+            for n, name in reversed([*enumerate(names)]):   # the first named lies on top
+                cases = self.states.get((ident, f"{self.side}.{n}" if n else self.side))
+                state = None if cases is None else first(cases, self.facts.holds)
+                if cases is None or state is not None:
+                    seen = PieceView(str(name), state, *foot, layer=self.layers.get(ident, Layer.STANDING))
+                    flames = None if state is None else self.burns.get((ident, state))
+                    out += [seen] if flames is None else [seen, replace(seen, state=flames, layer=Layer.FLAME)]
         return tuple(sorted(out, key=lambda p: (order.index(p.layer), *((0, 0) if p.layer is Layer.GROUND else (p.y, p.x)))))

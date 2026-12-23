@@ -5,7 +5,7 @@ import json
 from collections import Counter
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
@@ -35,6 +35,10 @@ def asked(table: list[dict[str, Any]], every: Mapping[str, dict[str, Any]]) -> d
     """The records that name a piece, and those whose own row says which (null where nothing is made yet)."""
     own = {r["record"]: r["piece"] for r in table if "piece" in r}
     return {k: {**r, "piece": r.get("piece") or own[k]} for k, r in every.items() if r.get("piece") or k in own}
+
+
+def pieces(named: str | list[str] | None) -> list[str]:
+    return named if isinstance(named, list) else [named] if named else []
 
 
 def unnamed(table: list[dict[str, Any]], every: Mapping[str, dict[str, Any]]) -> dict[str, int]:
@@ -72,7 +76,7 @@ def wrong(atom: Atom, there: Names) -> str | None:
 @pytest.fixture
 def states(monkeypatch: pytest.MonkeyPatch) -> dict[str, set[str]]:
     """The states and loops the build makes for each piece a scene record names."""
-    made = drawings(monkeypatch, {r["piece"] for r in asked(rows(), records()).values() if r["piece"]})
+    made = drawings(monkeypatch, {p for r in asked(rows(), records()).values() for p in pieces(r["piece"])})
     return {p: names | set(build.loops(names)) for p, names in made.items()}
 
 
@@ -111,7 +115,14 @@ def scene_problems(table: list[dict[str, Any]], records: Mapping[str, Mapping[st
         if key not in records:
             continue
         for side in ("day", "night"):
-            out += side_problems(key, r[side], states.get(records[key]["piece"], set()), there)
+            named = records[key]["piece"]
+            if isinstance(named, list):
+                named = cast("list[str]", named)
+                if r[side] is not None and len(r[side]) != len(named):
+                    out.append(f"{key}: not one state for each piece by {side}")
+                out += [p for n, s in zip(named, r[side] or (), strict=False) for p in side_problems(key, s, states.get(n, set()), there)]
+            else:
+                out += side_problems(key, r[side], states.get(named, set()), there)
             if records[key][side] is None and r[side] is not None:
                 out.append(f"{key}: the record draws nothing by {side}")
         if fit not in ("best", "near", "none") or (fit == "best") == bool(r["wants"]):
@@ -160,6 +171,9 @@ def test_planted_faults_in_the_scenes_are_caught():
     def found(*table: dict[str, Any], **records: Any) -> list[str]:
         return scene_problems(list(table), records or {"i-1/a": record}, {"a": {"up"}}, there)
     assert found(row) == []
+    both = {"i-1/a": record | {"piece": ["a", "a"]}}
+    assert found(row | {"day": ["up", "up"]}, **both) == []
+    assert found(row | {"day": ["up"]}, **both) == ["i-1/a: not one state for each piece by day"]
     assert found() == ["no row: i-1/a"]
     assert found(row, row) == ["two rows: i-1/a"]
     assert found(row, other) == ["left over: i-1/b"]
