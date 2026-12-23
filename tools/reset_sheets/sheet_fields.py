@@ -5,7 +5,7 @@ from collections import defaultdict
 from collections.abc import Iterator
 from pathlib import Path
 
-from sheet_model import Record, Sheet, shared
+from sheet_model import Record, Sheet, change_of, shared
 from sheet_pieces import problems as pieces
 from sheet_standing import problems as standing
 
@@ -24,7 +24,7 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
         rates |= {f"{sheet.id}/{r['id']}" for r in sheet["rates"]}
         drawn |= {s["id"] for s in sheet["scene"]}
         out += [f"{sheet.id}: scene {s['id']} takes over {r}, which isn't an earlier one" for s in sheet["scene"] for r in s.get("takes_over", []) if r not in drawn]
-        out += [f"{sheet.id}: {x}" for x in (*_places(sheet, pages, pictures, spots), *_acts(sheet, words, rates))]
+        out += [f"{sheet.id}: {x}" for x in (*_places(sheet, pages, pictures, spots), *_acts(sheet, words, rates), *_named(sheet))]
     out += _before(sheets)
     ui = shared(root, "ui-words")
     out += twice(ui)
@@ -52,6 +52,15 @@ def _places(sheet: Sheet, pages: set[str], pictures: set[str], spots: set[str]) 
     yield from (f"screen {s['id']}: a caption goes on a sound that plays, in words" for s in sheet["screen"]
                 if "caption" in s and ("sound" not in s or s.get("plays") not in ("once", "bed") or not _said(s["caption"])))
     yield from (f"screen {s['id']}: a sound can't play as {s.get('plays')}" for s in sheet["screen"] if "sound" in s and s.get("plays") not in PLAYS)
+
+
+def _named(sheet: Sheet) -> Iterator[str]:
+    """A rate that pays after another's hours, and an answer whose cost a rate takes, each name one of their own sheet."""
+    own = {r["id"] for r in sheet["rates"]}
+    yield from (f"rate {r['id']}: it can't pay after {r['after']}" for r in sheet["rates"] if "after" in r and not (r["after"]["rate"] in own and r["after"]["days"] > 0))
+    for offer in sheet["offers"]:
+        answers: list[Record] = [*offer["answers"], *change_of(offer)["answers"]]
+        yield from (f"offer {offer['id']}: no rate here called {a['claimed_by']}" for a in answers if "claimed_by" in a and a["claimed_by"] not in own)
 
 
 def _said(caption: str | list[Record] | None) -> bool:

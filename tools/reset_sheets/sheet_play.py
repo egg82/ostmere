@@ -195,14 +195,15 @@ class Table(Questions):
     def scenes(self) -> None:
         """Every scene a card brought, and the first few that were waiting; just back from days away, only one of them all, a card's first (GA12).
         A scene opened by another waits a visit (GA1), unless it is `at_once`: those play after the rest, each looked for again
-        once the one before it has played."""
+        once the one before it has played. One whose `when` an earlier scene of the visit has ended doesn't play."""
         ready = [b for b in self.book.ordinary if self.lands(b)]
         brought = [b["id"] for b in ready if b["lands"].startswith("card:")]
         waiting = [b["id"] for b in ready if b["id"] not in brought][:SCENES]
         plays = [*brought, *waiting][:1 if self.run.states["just_back"] else None]
         order = ("night", "morning", "day", "dusk") if self.morning() else ("morning", "day", "dusk", "night")
         for beat in sorted((b for b in ready if b["id"] in plays), key=lambda b: order.index(b["light"])):
-            self.scene(beat)
+            if holds(beat["when"], self.run):
+                self.scene(beat)
         while opened := next((b for b in self.book.at_once if self.lands(b)), None):
             self.scene(opened)
 

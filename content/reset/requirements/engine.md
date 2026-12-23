@@ -36,7 +36,7 @@ screen are true, and the game opens quickly after time away.
 
 ## 3. Beats and scenes
 
-- **EN15. A visit plays every scene its finished cards brought, and up to three that were waiting, in story order.** A scene opened by another waits for the next visit. Serves: F "Beats". Carried by: Triggers, Story. Checked by: scenario, five waiting scenes give three, then two.
+- **EN15. A visit plays every scene its finished cards brought, and up to three that were waiting, in story order.** A scene opened by another waits for the next visit. A picked one whose `when` has ended by the time it would start doesn't play. Serves: F "Beats". Carried by: Triggers, Story. Checked by: scenario, five waiting scenes give three, then two; and one that ends another's `when`.
 - **EN16. A `light` scene plays on the first visit after a night has passed.** Serves: F "Beats". Carried by: Triggers. Checked by: scenario, two visits in one day and one the next.
 - **EN17. An `at_once` scene plays on the same visit as the scene that opens it, after the others, looking again after each.** It counts towards no limit. Serves: F "Beats", `way_1_count`. Carried by: Triggers. Checked by: scenario, a chain of two.
 - **EN18. A scene's versions are all picked before its first line, and `says` speaks the lines of a state's value as the scene starts.** With no value it is silent. Serves: F "Beats", "Lines", `heard_1`. Carried by: Story. Checked by: scenario, a line that sets what a later line reads.
@@ -221,7 +221,7 @@ The format also allows outcomes on an unlimited card, which no sheet uses.
 4. **How many scenes follow a return?** GA12 and the format say one. The reader plays one waiting scene and every scene a finished card brought. *Ruled:* one in all, a card's first, with `at_once` scenes on top. The reader is the one that is wrong.
 5. **Who writes the fields EN3, EN5 and EN23 ask for?** *Ruled:* the design session. They are in the sheets now.
 6. **Who does a card whose `who` is a phrase?** Many say "anyone", "a crew" or "whoever you picked, you or Richard", and EN41 can't check those. *Ruled:* each has named people, or a `crew`.
-7. **Is `percent_of_your_day` in a cost paid once or daily?** One answer to `o_fog` costs 17, and `r_hand_share` takes 17 while it stands. *Ruled:* where a rate makes the same claim, the card shows it and charges nothing extra. Where none does, it is that share of one day.
+7. **Is `percent_of_your_day` in a cost paid once or daily?** One answer to `o_fog` costs 17, and `r_hand_share` takes 17 while it stands. *Ruled:* where a rate makes the same claim, `claimed_by` on the answer names it, and the card shows the cost and charges nothing extra. Where none does, it is that share of one day.
 8. **How does a card's work join the mix?** The sheets give hand-hours, `units.md` gives shares, and nothing joins them. *Ruled:* a crew's card is a line in the mix that takes a share until its hours are spent. A party's card takes its people whole.
 9. **How fast do levels come, and what does one do?** The sheets lift tops and give no experience. The one effect I found is `r_arcana_sharper`. *Ruled:* a level makes its card a tenth faster, as in `units.md`, and a top is reached at about half the work its stretch asks of the skill (ARC "1. The arc in one page").
 10. **How big is the practice store, and what does it pay?** I found no rate that says. *Ruled:* it holds one lesson's 12 hand-hours, and the next part's first three levels come twice as fast. Both are guesses to tune in play.
