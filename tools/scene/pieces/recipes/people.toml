@@ -317,3 +317,24 @@ _sheet = "1 | dress yellow+green+brown darkhair 5 19 | dress red+skin+orange cla
 
 [behind]
 _sheet = "1 | dress green+blue+grey earth 19 33 | swap yellow wetwood | soften 0.8"
+
+[mary]
+_sheet = "1 | soften 0.55"
+
+[edward]
+_sheet = "1 | soften 0.55"
+
+[richard]
+_sheet = "1 | soften 0.55"
+
+[john]
+_sheet = "1 | soften 0.55"
+
+[lucy]
+_sheet = "1 | soften 0.55"
+
+[martin]
+_sheet = "1 | soften 0.55"
+
+[player]
+_sheet = "1 | soften 0.55"

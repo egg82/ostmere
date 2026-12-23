@@ -293,3 +293,24 @@ wears = ["blanket"]
 
 [people.alexander]
 does = ["standing lamp", "standing pail", "standing stone"]
+
+[people.john]
+does = ["bending axe", "sitting bowl", "standing hide", "standing lamp", "standing spear"]
+wears = ["blanket", "pack", "bound_arm", "bound_hand", "bound_foot", "bound_feet"]
+
+[people.lucy]
+does = ["bending stone", "bending wood", "standing spoon", "standing wood"]
+
+[people.martin]
+does = ["bending axe", "bending hammer", "bending spade", "bending stone", "sitting knife", "sitting spear", "standing hammer", "standing hide", "standing lamp", "standing sack", "standing spade", "standing spear", "standing stick", "standing wood"]
+wears = ["blanket", "bound_foot"]
+
+[people.mary]
+does = ["bending spoon", "standing lamp", "standing spoon"]
+
+[people.player]
+does = ["sitting lamp", "sitting paper", "standing lamp"]
+wears = ["blanket", "pack", "bound_arm", "bound_foot"]
+
+[people.richard]
+does = ["bending axe", "bending hammer", "bending spade", "bending stone", "bending wood", "standing spade", "standing spear", "standing wood"]
