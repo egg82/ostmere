@@ -3,12 +3,12 @@ from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
-from ...design.cards import BillLine
+from ...design.cards import BillLine, Due
 from ...design.conditions import Atom, Condition, Fact, Name, Op, Value
 from ...design.effects import Effect, Measured, On, StoreTarget
 from ...design.evaluate import first
 from ...design.facts import KeptFacts
-from ...design.ids import EffectId, StateId
+from ...design.ids import BillId, EffectId, StateId
 from ...design.records import Question
 from ...design.sets import applied
 from ...engine.core.ids import CardId, OfferId, StoreId
@@ -19,6 +19,7 @@ from ..plan import HAND_HOURS
 from ..shares import NONE
 from ..stages import finished
 from ..stores import Town, acts, amounts
+from .first_day import held
 from .lines import unpaid
 
 ENDED: Condition = Atom(Fact.STATE, "o_go_on", Op.TRUE)
@@ -56,9 +57,33 @@ def in_order(town: Town) -> tuple[BillLine, ...]:
     """The bill's lines this season. Those that the player has put in order come first, by their list."""
     if town.facts.holds(ENDED):
         return ()
-    season, listed = town.facts.value((Fact.STATE, "season")), town.economy.orders.bill
-    lines = sorted(town.plan.catalogue.bill, key=lambda b: (listed.index(b.id) if b.id in listed else len(listed), b.order))
-    return tuple(line for line in lines if season in line.seasons and joined(town, line))
+    season = town.facts.value((Fact.STATE, "season"))
+    return tuple(line for line in _lines(town) if season in line.seasons and joined(town, line))
+
+
+def on_list(town: Town) -> tuple[BillLine, ...]:
+    """What the player sees and puts in order: this season's lines, and those of another that can still be paid by hand. Nothing before the
+    season's bill begins."""
+    if town.facts.holds(ENDED) or held(town.economy):
+        return ()
+    now = in_order(town)
+    return tuple(line for line in _lines(town) if line in now or by_hand(town, line) and joined(town, line))
+
+
+def by_hand(town: Town, line: BillLine) -> bool:
+    """It stands unpaid, and `back` lets it be paid on any day."""
+    return line.id in town.economy.unpaid and line.back is Due.TURN
+
+
+def reordered(town: Town, given: tuple[BillLine, ...]) -> tuple[BillId, ...]:
+    """The whole bill, with the lines on the list in the places they had between them, as `given` has them. The others don't move."""
+    now, new = on_list(town), iter(given)
+    return tuple((next(new) if line in now else line).id for line in _lines(town))
+
+
+def _lines(town: Town) -> list[BillLine]:
+    listed = town.economy.orders.bill
+    return sorted(town.plan.catalogue.bill, key=lambda b: (listed.index(b.id) if b.id in listed else len(listed), b.order))
 
 
 def cards_of(town: Town, line: BillLine) -> tuple[CardId, ...]:

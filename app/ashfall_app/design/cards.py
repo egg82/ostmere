@@ -200,3 +200,5 @@ class BillLine:
     holds: tuple[StateId, ...]
     back: Due | OfferId | tuple[EffectId | CardId, ...] | None
     """TURN is the sheets' `pay`: the next payment, whenever that is."""
+    after: tuple[CardId, ...] = ()
+    """Builds with first call on what the line takes: while one is open, what its pile still wants of a store is set aside."""

@@ -745,7 +745,15 @@
         "additionalProperties": false,
         "properties": {
           "due_at": {
-            "$ref": "#/components/schemas/At"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: only a turn of the season takes any of it."
           },
           "rows": {
             "description": "In the player's order.",

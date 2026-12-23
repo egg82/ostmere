@@ -125,12 +125,12 @@ def test_a_circle_of_mixes_is_refused() -> None:
     RunMix(PersonId("nobody"), MixId("kept")), SaveMix(A, (CardShare(CardId("fork"), 10),), "a"), Send(CardId("wall"), ()),
     Send(CardId("nothing"), ()), ChangeSetting(CardId("fork"), WAY, "deep"), ChangeSetting(CardId("plot"), StateId("done"), True),
     SceneShown(BeatId("elsewhere")), SetRules(PLAYER, (MixRule(Otherwise(), A),)), SplitStore(StoreId("nothing"), ()),
-    PlacePerson(PersonId("nobody"), CrewId("crew"))])
+    PlacePerson(PersonId("nobody"), CrewId("crew")), PayBill(BillId("line")), SetOrder(OrderList.BILL, (BillId("line"),))])
 def test_what_isnt_there_is_gone(action: Action) -> None:
     assert why(done(opened(), SaveMix(MixId("kept"), (), "kept")), action) is Why.GONE
 
 
-@pytest.mark.parametrize("action", [PayBill(BillId("line")), *(SetOrder(which, ()) for which in OrderList)])
+@pytest.mark.parametrize("action", [SetOrder(which, ()) for which in OrderList if which is not OrderList.BILL])
 def test_what_isnt_built_yet_is_refused_by_name(action: Action) -> None:
     assert why(opened(), action) is Why.NOT_BUILT
 

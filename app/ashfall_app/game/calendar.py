@@ -105,13 +105,28 @@ def dawn(calendar: Calendar) -> Dawned:
     return Dawned(now, visited, gone is not None and not held and (gone + 1) % WEEK == 0)
 
 
-def paid_on(calendar: Calendar, turned: Since) -> Dawn | None:
-    """What of the season's bill falls due with the dawn that has just been counted (EN64). The day of the turn is the season's first.
+def bill_day(calendar: Calendar, turned: Since, began: int | None) -> int:
+    """The bill's day 1, as `days` counts: the day of the turn, or that of the instant it `began` where it has waited."""
+    if began is None:
+        return turned.dawn
+    dawns = 0 if began < calendar.first_dawn else (began - calendar.first_dawn) // DAY + 1
+    return calendar.days - (calendar.dawns - dawns)
+
+
+def paid_on(calendar: Calendar, first: int) -> Dawn | None:
+    """What of the season's bill falls due with the dawn that has just been counted (EN64), `first` being the bill's day 1.
     Nothing for a week that nobody looked in: the seven days that end with this dawn."""
-    past = calendar.days - turned.dawn - TENTH_DAY
+    past = calendar.days - first - TENTH_DAY
     if past < 0 or past % WEEK or calendar.visited_days[-1] < calendar.dawns - WEEK:
         return None
     return Dawn.WEEK if past else Dawn.TENTH_DAY
+
+
+def next_paid(calendar: Calendar, first: int) -> dict[Dawn, int]:
+    """When each of the bill's dawns next comes, as `paid_on` has it for somebody who looks in meanwhile."""
+    past = calendar.days - first - TENTH_DAY
+    ahead = {Dawn.TENTH_DAY: -past, Dawn.WEEK: WEEK - past} if past < 0 else {Dawn.WEEK: WEEK - past % WEEK}
+    return {what: next_dawn(calendar) + (days - 1) * DAY for what, days in ahead.items()}
 
 
 def resume(calendar: Calendar) -> Calendar:

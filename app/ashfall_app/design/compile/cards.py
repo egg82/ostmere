@@ -189,4 +189,4 @@ class Cards:
                         frozenset(r["seasons"]), frozenset(Due(p) for p in r["pays"]), r["order"], read_sets(r.get("sets", {})),
                         read_sets(unpaid.get("sets", {})), tuple(self.act(i) for i in off),
                         tuple(EffectId(self.named(i)) for i in on),
-                        tuple(StateId(s) for s in holds), again)
+                        tuple(StateId(s) for s in holds), again, tuple(CardId(self.named(i)) for i in r.get("after", ())))

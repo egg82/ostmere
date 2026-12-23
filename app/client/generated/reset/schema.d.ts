@@ -225,7 +225,8 @@ export interface components {
         };
         /** BillCard */
         BillCard: {
-            due_at: components["schemas"]["At"];
+            /** @description Null: only a turn of the season takes any of it. */
+            due_at: components["schemas"]["At"] | null;
             /**
              * Rows
              * @description In the player's order.

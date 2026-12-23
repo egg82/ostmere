@@ -8,7 +8,7 @@ from ..design.cards import Due, Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import Effect
-from ..design.ids import ConsumerId, PersonId, StateId
+from ..design.ids import BeatId, ConsumerId, PersonId, StateId
 from ..design.records import Move
 from ..design.scenes.moves import Held
 from ..engine.core.ids import CardId, SkillId, StoreId
@@ -78,13 +78,17 @@ class Watched:
 class SeasonTurned:
     """The story has turned the season, on the visit that is ending now. After every scene of the visit and the questions it asks."""
 
+    by: BeatId | None = None
+    """The scene that did."""
+
 
 @dataclass(frozen=True)
 class VisitBegan:
     """A visit has begun, and none of its scenes has played."""
 
 
-type Change = Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen | LightCame | Watched | VisitBegan | SeasonTurned | Order
+type Change = (Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen | LightCame | Watched | VisitBegan | SeasonTurned | paying.Paid
+               | Order)
 """All that a visit or an action can do to the economy: a cost or gift, a scene's gives and takes, a finished card undone, what the
 player has now been shown, and what they have ordered."""
 
@@ -199,12 +203,15 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 after = send(town.economy, card, people)
             case Chosen(card, setting):
                 after = chosen(town.economy, card, setting)
-            case SeasonTurned():
-                billed = paying.season_turned(town, lambda at: turned(at, True, night=False)[0])
+            case SeasonTurned(by):
+                billed = paying.season_turned(town, by, lambda at: turned(at, True, night=False)[0])
                 after, sets = billed.economy, [*sets, *billed.sets]
                 names += turned(town, True, night=False)[1]
             case VisitBegan():
                 billed = paying.looked_in(town)
+                after, sets = billed.economy, [*sets, *billed.sets]
+            case paying.Paid(name):
+                billed = paying.pay(town, name)
                 after, sets = billed.economy, [*sets, *billed.sets]
             case RaidsTold():
                 after = tell_raids(town.economy)
