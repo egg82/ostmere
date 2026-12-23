@@ -555,6 +555,7 @@
 {"record": "iii-9/raced_road", "day": "two_heights", "night": "two_heights", "fit": "best", "wants": null}
 {"record": "iii-9/raced_piece", "piece": "causeways", "layer": "ground", "day": "raced_one", "night": "raced_one", "fit": "best", "wants": null}
 {"record": "iii-9/raced_heaps", "day": "heap", "night": "heap", "fit": "near", "wants": "two heaps side by side, one higher"}
+{"record": "iii-9/end_lamp", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "best", "wants": null}
 {"record": "iii-9/under_sacking", "day": "shape", "night": "shape", "fit": "best", "wants": null}
 {"record": "iii-9/great_cart_yard", "day": "long", "night": "long", "fit": "near", "wants": "iron tyres, and the coats and blanket"}
 {"record": "iii-9/great_cart_out", "piece": "carts_and_sleds", "day": "loaded", "night": "loaded", "fit": "near", "wants": "iron tyres, and a load that sits in the cart"}
@@ -567,6 +568,7 @@
 {"record": "iii-9/dig_quarry", "day": "heap", "night": "heap", "fit": "near", "wants": "the barrow"}
 {"record": "iii-9/dig_tools", "day": "tool_board", "night": "tool_board", "fit": "best", "wants": null}
 {"record": "iii-9/key_nail", "day": "key", "night": "key", "fit": "near", "wants": "the chalked count beside the key"}
+{"record": "iii-9/far_door", "piece": "larder_doors", "day": "latched", "night": "latched", "fit": "near", "wants": "the man standing beside the door by day"}
 {"record": "iii-9/green_lamp_hung", "day": "lamp", "night": "lamp_green", "fit": "near", "wants": "the lamp unlit, blue outside, and lit only on those evenings"}
 {"record": "iii-9/lidded_tub", "day": "tub", "night": "tub", "fit": "best", "wants": null}
 {"record": "iii-9/wedding_benches", "piece": "door_bench", "day": "turned_round", "night": "turned_round", "fit": "near", "wants": "benches seen turned about"}
