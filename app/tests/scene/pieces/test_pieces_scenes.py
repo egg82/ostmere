@@ -141,13 +141,13 @@ def test_a_row_names_the_piece_of_a_record_that_has_none():
 
 def footless(table: list[dict[str, Any]], today: Mapping[str, Any]) -> list[str]:
     """A drawing cut from today's scene says where its own foot is, or null where the sheet has moved the thing. No other has one."""
-    return [r["record"] for r in table if ("foot" in r) != (r.get("piece") in today)]
+    return [r["record"] for r in table if ("foot" not in r if r.get("piece") in today else "foot" in r and not r["foot"])]
 
 
 def test_a_piece_from_todays_scene_says_where_it_stands():
     today = build.todays()["scene"]
     assert sum(r.get("piece") in today for r in rows()) >= 19 and footless(rows(), today) == []
-    assert footless([{"record": "a", "piece": "x"}, {"record": "b", "piece": "y", "foot": [1, 2]}], {"x": "prop"}) == ["a", "b"]
+    assert footless([{"record": "a", "piece": "x"}, {"record": "b", "piece": "y", "foot": None}, {"record": "c", "piece": "y", "foot": [1, 2]}], {"x": "prop"}) == ["a", "b"]
 
 
 def test_planted_faults_in_the_scenes_are_caught():

@@ -4,10 +4,13 @@ from typing import Any
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.evaluate import first
+from ashfall_app.design.sides import words
 from ashfall_app.game.calendar import Calendar
 from ashfall_app.game.drawn import Layer, Light, PieceView
 from ashfall_app.game.town import light_at, town_name
-from tests.town.sheets import Json, facts, look, one, shows, spot, thing, things, town
+from tests.design.design_sheets import compiled
+from tests.town.sheets import Json, facts, look, one, person, shows, side, spot, thing, things, town
 
 SPOTS = [spot("yard", 0, (100, 100), None), spot("hill", 3, (200, 50)), spot("gate", 0, (5, 5), None, "post")]
 
@@ -114,6 +117,19 @@ def test_a_row_with_a_foot_draws_its_piece_there_and_what_is_beside_it_keeps_to_
     assert {p.piece: (p.x, p.y) for p in seen.pieces} == before | {"well": (7, 9)}
 
 
+def test_a_thing_stands_at_the_bottom_middle_of_its_spots_ground_and_a_person_on_the_spot() -> None:
+    """Ruling 539: only where the spot says its ground and the row has no foot. What is beside it keeps to the spot."""
+    spots = [spot("follows", 0, row=None) | {"picture": None, "at": None}, spot("yard", 2, (100, 50)) | {"box": [100, 50, 181, 90]}, spot("door", 1, (30, 40))]
+    scene = [thing("well", "yard"), thing("sack", "yard"), thing("post", "door"), thing("pail", "follows", **{"with": {"piece": "well"}})]
+    rows = [shows("i-1/sack", "seen", "seen") | {"foot": [7, 9]}]
+    book = town([person("ann", side("yard"), side("yard"))], spots, scene, scenes=rows)
+    for light in (Light.DAY, Light.NIGHT):
+        seen = look(book, light=light)
+        assert seen is not None
+        assert {p.piece: (p.x, p.y) for p in seen.pieces} == {"well": (140, 90), "sack": (7, 9), "post": (30, 40), "pail": (114, 50)}
+        assert [(f.x, f.y) for f in seen.figures] == [(100, 50)]
+
+
 def test_what_lies_flat_is_under_all_that_stands_however_low_its_foot() -> None:
     scene = [thing("cairn", "hill"), thing("frost", "yard"), thing("glow", "yard"), thing("beam", "hill")]
     rows = [shows("i-1/cairn", "up"), shows("i-1/frost", "white") | {"layer": "ground"},
@@ -146,3 +162,13 @@ def test_it_is_day_from_a_dawn_to_nightfall_and_night_to_the_next() -> None:
     dawn = 50_000 + 86_400
     assert [light_at(calendar, t) for t in (dawn, dawn + 43_199, dawn + 43_200, dawn + 86_399)] == [
         Light.DAY, Light.DAY, Light.NIGHT, Light.NIGHT]
+
+
+@pytest.mark.parametrize("spot_name", ["ridge_wall", "stream_wall", "houses"])
+def test_what_shares_a_long_ground_has_a_foot_of_its_own(spot_name: str) -> None:
+    """Ruling 539: the bottom middle of such a ground is far from where these stand, and the houses would be one on another."""
+    screens = compiled().screens
+    feet = {r.id: r.fields.get("foot") for r in screens if r.kind == "scenes"}
+    there = [feet[r.id] for r in screens if r.kind == "scene" and (first(words(r.fields["spot"]), lambda _: True) == spot_name) and r.id in feet]
+    assert there and None not in there
+    assert spot_name != "houses" or len(set(there)) == len(there)

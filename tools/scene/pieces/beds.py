@@ -1,7 +1,6 @@
 """The sown beds in parts: what the frost took of them, and the frost on the ground round them. Today's scene has them only whole.
 
-A bed is a column of today's nine mounds, from the back to the front, and a row is one mound of it. The outer end is the
-right one, away from the camp."""
+They are today's nine mounds, three rows of three. The outer end is the right one, away from the camp."""
 from __future__ import annotations
 
 import random
@@ -18,8 +17,8 @@ type Mound = tuple[int, int]
 """Its row from the back, from 1, and its place in the row from the left, from 0."""
 ALL = frozenset((row, i) for row in range(1, sown.ROWS + 1) for i in range(sown.MOUNDS_ROW))
 TAKEN: dict[str, frozenset[Mound]] = {
-    "row": frozenset({(3, 2)}), "bed": frozenset(m for m in ALL if m[1] == 2), "two_beds": frozenset(m for m in ALL if m[1] >= 1)}
-"""By the word that `frost_took` has for it."""
+    "row": frozenset({(3, 2)}), "bed": frozenset({(2, 2), (3, 2)}), "two_beds": frozenset(m for m in ALL if m[1] == 2)}
+"""By the word that `frost_took` has for it (ruling 540): one, two and three mounds, from the front of the outer end."""
 GREEN = 2
 NEAR, FAR = 7, 15
 """The widths of the filters that lay the frost round the beds: thick close to them, in patches further out."""

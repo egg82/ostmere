@@ -41,6 +41,8 @@ class Placed:
     """`figures.states_of` the scene records."""
     feet: Mapping[str, Point]
     """`figures.feet_of` them. Whatever is beside a thing keeps to the thing's spot."""
+    grounds: Mapping[str, Point]
+    """`figures.grounds_of` the spots. A thing whose row has no foot stands on its spot's; a person never does."""
     layers: Mapping[str, Layer]
     """`figures.layers_of` them."""
     burns: Mapping[tuple[str, str], str]
@@ -104,7 +106,8 @@ class Placed:
             at, cases = self.piece(ident), self.states.get((ident, self.side))
             state = None if cases is None else first(cases, self.facts.holds)
             if at is not None and (cases is None or state is not None):
-                seen = PieceView(str(record.fields["piece"]), state, *self.feet.get(ident, at), layer=self.layers.get(ident, Layer.STANDING))
+                foot = self.feet.get(ident) or self.grounds.get(spot_of(record, self.facts, self.work) or "", at)
+                seen = PieceView(str(record.fields["piece"]), state, *foot, layer=self.layers.get(ident, Layer.STANDING))
                 flames = None if state is None else self.burns.get((ident, state))
                 out += [seen] if flames is None else [seen, replace(seen, state=flames, layer=Layer.FLAME)]
         return tuple(sorted(out, key=lambda p: (order.index(p.layer), *((0, 0) if p.layer is Layer.GROUND else (p.y, p.x)))))
