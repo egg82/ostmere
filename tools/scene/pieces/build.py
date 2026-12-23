@@ -38,9 +38,21 @@ LENS = "kates_lens"
 KINDS = ("building", "prop", "person", "effect")
 
 
+def todays() -> dict[str, Any]:
+    """todays.toml: `figures`, who is drawn as in today's game, and `uses`, who is another piece."""
+    return tomllib.loads((HERE / "todays.toml").read_text())
+
+
+def todays_row(who: str, sheet: str, n: int) -> Row:
+    """A piece row as the sheets write one: character `n` of a sheet."""
+    return {"id": who, "kind": "person", "from": "owned", "pack": "timefantasy_characters",
+            "file": f"timefantasy_characters/sheets/{sheet}.png", "box": [n % 4 * 78, n // 4 * 144, 78, 144]}
+
+
 def rows(sheets: Path = ROOT / "content/reset/sheets") -> list[Row]:
     lines = [line for f in sorted(sheets.glob("pieces-*.jsonl")) for line in f.read_text().splitlines()]
-    return [r for r in map(json.loads, lines) if r["kind"] in KINDS]
+    kept = [todays_row(who, *at) for who, at in todays()["figures"].items()]
+    return [r for r in map(json.loads, lines) if r["kind"] in KINDS] + kept
 
 
 def recipes(where: Path = HERE / "recipes") -> dict[str, Recipe]:

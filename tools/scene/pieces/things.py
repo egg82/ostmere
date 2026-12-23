@@ -20,12 +20,14 @@ class Thing:
     art: Image.Image
     grip: tuple[int, int]
     hand: str
+    seated: str = ""
 
 
 class Row(TypedDict, total=False):
     art: State
     grip: list[int]
     hand: str
+    seated: str
 
 
 @cache
@@ -38,4 +40,4 @@ def thing(name: str) -> Thing:
     row = table()[name]
     x, y = row.get("grip", [0, 0])
     made = states({"art": row.get("art", "")}, [kit.load(ICONS)], {})["art"]
-    return Thing(made, (x, y), row.get("hand", "one"))
+    return Thing(made, (x, y), row.get("hand", "one"), row.get("seated", ""))

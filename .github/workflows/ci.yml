@@ -327,6 +327,8 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: app
+          build-contexts: |
+            reset=content/reset
           file: app/Containerfile
           platforms: linux/amd64
           build-args: |

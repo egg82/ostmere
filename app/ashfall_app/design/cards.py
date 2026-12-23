@@ -10,7 +10,7 @@ from .conditions import Cases, Condition, Value
 from .effects import Effect, Target, Who
 from .ids import BillId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId, StretchId
 
-type Sets = Mapping[StateId, "SetTo | AddTo"]
+type Sets = Mapping[StateId, SetTo | AddTo]
 
 
 @dataclass(frozen=True)
@@ -112,7 +112,7 @@ class Card:
     stretch: StretchId
     place: PlaceId
     when: Condition
-    """With the stretch's `opens` and every later `closes` already joined to it (EN1, EN34)."""
+    """With the stretch having opened (`Fact.OPENED`) and every later `closes` already joined to it (EN1, EN34)."""
     doer: Doer
     stages: int | None
     """None can be done as often as the player likes, and is what a standing card has."""
@@ -122,7 +122,7 @@ class Card:
     skill: Cases[SkillId | None]
     hours_out: Cases[int] | None
     needs: Mapping[int, Condition]
-    """By stage, counted from 1."""
+    """By stage, counted from 1. All the sheet has for one stage are joined."""
     pays: tuple[tuple[Effect, int | None], ...]
     """Each with the one stage that pays it, or None for the last."""
     brings: Mapping[StoreId, Fraction]
@@ -152,6 +152,7 @@ class Crew:
     members: tuple[Member, ...]
     size: int | StateId | None
     hold: tuple[PersonId, ...]
+    stretch: StretchId
 
 
 class Due(Enum):

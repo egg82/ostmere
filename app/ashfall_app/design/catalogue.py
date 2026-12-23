@@ -8,8 +8,10 @@ from .conditions import Cases
 from .effects import Effect
 from .ids import BeatId, EffectId, PersonId, StateId, SumId
 from .records import Beat, Line, Question, Screen, Slot, StateDef, Stretch
+from .sum_language import Node
 
 CATALOGUE_FORMAT = 1
+"""Raised when a field comes to mean something else and its type stays the same. codec.py sees any change of type itself."""
 
 
 class CatalogueError(ValueError):
@@ -22,11 +24,10 @@ class CatalogueError(ValueError):
 
 @dataclass(frozen=True)
 class Sum:
-    """One number a line can say, as a tree the compile step parsed. L1 and G4 settle `body`, which must hold no text to
-    parse at run time."""
+    """One number a line can say, as a tree the compile step parsed."""
 
     id: SumId
-    body: object
+    body: Node
 
 
 @dataclass(frozen=True)
@@ -34,7 +35,7 @@ class Catalogue:
     """Mappings keep story order: stretch, then file, then line."""
 
     digest: str
-    """Of the file. Kept on a save for reports only: a save never needs the catalogue it was made under."""
+    """Of the sheets it was made from. Kept on a save for reports only: a save never needs the catalogue it was made under."""
     stretches: tuple[Stretch, ...]
     states: Mapping[StateId, StateDef]
     beats: Mapping[BeatId, Beat]
@@ -42,8 +43,8 @@ class Catalogue:
     cards: Mapping[CardId, Card]
     crews: tuple[Crew, ...]
     people: Mapping[PersonId, Cases[bool]]
-    """The roster, in the order of people.jsonl that empty places are filled in. True while that person's record has them
-    in town, the latest stretch's record looked at first; with none that holds they aren't."""
+    """The roster, in the order of people.jsonl that empty places are filled in. True while they are in town: by the state
+    that says where they are, or else by their record, the latest stretch's looked at first. With none that holds they aren't."""
     effects: Mapping[EffectId, Effect]
     bill: tuple[BillLine, ...]
     lines: Mapping[Slot | str, tuple[Line, ...]]
@@ -55,13 +56,3 @@ class Catalogue:
     reserved: frozenset[str]
     """Ids a release had and this one doesn't. The compile refuses to reuse one (EN77)."""
 
-
-def compile_sheets(files: Mapping[str, str]) -> bytes:
-    """The sheets, as path under content/reset/sheets to text, as the catalogue file. The same files give the same bytes.
-    Raises CatalogueError with every fault. The caller reads and writes the disk."""
-    raise NotImplementedError
-
-
-def load_catalogue(raw: bytes) -> Catalogue:
-    """The entry point: once, as the process starts. Raises CatalogueError on another CATALOGUE_FORMAT."""
-    raise NotImplementedError
