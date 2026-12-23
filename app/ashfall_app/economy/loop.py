@@ -260,7 +260,7 @@ def _noted(at: Instant) -> Economy:
     economy = at.town.economy
     short = [pause for store in at.caps if is_out(at.town, store) for pause in _paused(at, store)]
     parted = {store for store in at.caps if _parted(at, store, any(p.store == store for p in short))}
-    tallies = {n: t for n, t in economy.tallies.items() if not n.startswith(FULL) and n not in at.town.plan.levels}
+    tallies = {n: t for n, t in economy.tallies.items() if not n.startswith(FULL) and n not in at.town.plan.catalogue.levels}
     tallies |= {FULL + s: economy.tallies.get(FULL + s, economy.time) for s in sorted(at.full)}
     tallies |= kept(at.town, at.table)
     return replace(economy, pauses=tuple(short), tallies=tallies, days=latched(economy), parted=frozenset(parted))

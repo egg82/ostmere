@@ -4,7 +4,7 @@ from fractions import Fraction
 
 from ...design.conditions import Atom, Fact
 from ...design.facts import KeptFacts
-from ...design.needs import Need, NeedFill
+from ...design.opening.needs import Need, NeedFill
 from ...engine.core.state import Pause
 from ..shares import WHOLE, Source, Use
 

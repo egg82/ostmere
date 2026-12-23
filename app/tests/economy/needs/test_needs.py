@@ -9,7 +9,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact
 from ashfall_app.design.effects import Do, On, Per
 from ashfall_app.design.ids import PLAYER, EffectId, StateId
-from ashfall_app.design.needs import Need, NeedFill, NeedSlows
+from ashfall_app.design.opening.needs import Need, NeedFill, NeedSlows
 from ashfall_app.design.records import Level, Measures, StateDef, StateKind
 from ashfall_app.economy.hands.people import fit
 from ashfall_app.economy.stores import Town

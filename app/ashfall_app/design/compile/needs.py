@@ -2,7 +2,7 @@
 from ...engine.core.ids import CardId, StoreId
 from ..conditions import Case
 from ..ids import EffectId, StateId
-from ..needs import Need, NeedFill, NeedSlows
+from ..opening.needs import Need, NeedFill, NeedSlows
 from ..targets import exact
 from .source import Json, Source
 

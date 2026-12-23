@@ -3,9 +3,9 @@ those can't say."""
 from dataclasses import dataclass
 from fractions import Fraction
 
-from ..engine.core.ids import CardId, StoreId
-from .conditions import Cases, Condition
-from .ids import EffectId, StateId
+from ...engine.core.ids import CardId, StoreId
+from ..conditions import Cases, Condition
+from ..ids import EffectId, StateId
 
 
 @dataclass(frozen=True)
