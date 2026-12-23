@@ -6,7 +6,7 @@ import { queueWay } from "../queue/way";
 import { named } from "../talk/leads";
 import { putNotes } from "../talk/notes";
 import { timeBar } from "./bar";
-import { factOf, type Card } from "./facts";
+import { factOf, held, type Card } from "./facts";
 import { ring } from "./glow";
 import { startWay } from "./go";
 import type { Looked } from "./looked";
@@ -70,7 +70,7 @@ export class CardRow {
     if (!changes.has("first_shown")) said.append(...markOf(ctx, changes, "new_stage", "need_met", "price"));
     this.way.draw(card, view);
     this.go.draw(card, view, this.open);
-    const plain = opening && fact.shape === "open" && card.matters === "nothing";
+    const plain = opening && fact.shape === "open" && card.matters === "nothing" && !held(view, card);
     if (!plain || (this.go.button.hidden && this.way.button.hidden)) said.append(el("span", "fact-words", fact.text));   // the button beside it says as much
     this.under.replaceChildren(place, " ", said);
     this.bar.draw(card, view);

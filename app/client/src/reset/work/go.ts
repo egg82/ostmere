@@ -2,7 +2,7 @@
 import { el, setText, tapFeedback } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
-import { type Card, runOf } from "./facts";
+import { type Card, held, runOf } from "./facts";
 import { runOnce } from "./run";
 
 /** `button` stands beside the card's head and `said` under it. `open`: the card is open, and has its own.
@@ -21,7 +21,7 @@ export function startWay(ctx: ScreenContext, started: (card: string) => void): {
   };
   const doing = new Doing(ctx, show);
   button.addEventListener("click", () => {
-    if (!shown) return;
+    if (!shown || button.getAttribute("aria-disabled") === "true") return;
     tapFeedback();
     started(shown.card.card);
     void doing.ask(runOnce(shown.view, shown.card) ?? { kind: "send", card: shown.card.card, person_ids: [] });
@@ -32,8 +32,10 @@ export function startWay(ctx: ScreenContext, started: (card: string) => void): {
     draw: (card, view, open) => {
       shown = { card, view };
       doing.draw(view);
-      const could = card.one_tap === "start" || runOnce(view, card) !== null;
-      button.hidden = view.opened === null || open || !could || card.blocked !== null || card.settings.length > 0 || card.most > 0 || runOf(view, card) !== null;
+      const later = held(view, card) && card.opens_at === null;   // else "When ready" stands here
+      const could = card.blocked === null && (card.one_tap === "start" || runOnce(view, card) !== null);
+      button.setAttribute("aria-disabled", String(later));
+      button.hidden = view.opened === null || open || !(could || later) || card.settings.length > 0 || card.most > 0 || runOf(view, card) !== null;
       show();
     },
   };

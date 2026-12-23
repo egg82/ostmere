@@ -108,7 +108,7 @@ def bar(d: Desk) -> DayBar:
 def _full(d: Desk, who: PersonId) -> tuple[tuple[CardId, StoreId, int], ...]:
     """What this one's own work comes to that the full store has no room for. A need is no store to the player."""
     table, shown, out = d.at.table, {c.id for c in d.cards}, list[tuple[CardId, StoreId, int]]()
-    mine, full = table.each.get(who, {}), d.at.full - {need.store for need in d.catalogue.needs}
+    mine, full = table.each.get(who, {}), d.at.full & d.catalogue.shown_stores
     for line in table.lines:
         card = CardId(line.source)
         if card in shown and line.store in full and line.want > line.gets and mine.get(card) and table.wasted.get(card):
