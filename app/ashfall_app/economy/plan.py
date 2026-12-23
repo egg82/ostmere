@@ -12,6 +12,7 @@ from ..engine.core.ids import CardId, StoreId
 from .hands.gives import by_card, by_pay
 from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_once
 from .limits.later import LATER, NOT_THE_TOWNS
+from .skills.tops import lift_of
 from .stages import goes
 
 HOURS = {Per.HOUR: 1, Per.DAY: 24, Per.WEEK: 168, Per.NIGHT: 12}
@@ -95,6 +96,11 @@ class Plan:
     @cached_property
     def first_shares(self) -> tuple[Effect, ...]:
         return tuple(e for e in self._brought if first_share(e))
+
+    @cached_property
+    def lifts(self) -> tuple[Effect, ...]:
+        """What lifts the top of a skill, in story order."""
+        return tuple(e for e in self.catalogue.effects.values() if lift_of(e))
 
     @cached_property
     def awaiting(self) -> Mapping[EffectId, tuple[Effect, ...]]:

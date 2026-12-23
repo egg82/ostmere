@@ -1,0 +1,59 @@
+"""How far each skill can rise and how far it has (EN60): read from the lifts it has had and the hand-hours the player has put in."""
+from collections.abc import Mapping
+from dataclasses import dataclass
+from fractions import Fraction
+from itertools import accumulate
+
+from ...design.effects import Effect, On, SkillTarget, Top
+from ...design.ids import EffectId
+from ...engine.core.ids import SkillId
+from ..state import Learned
+
+HOUR = 3_600
+FASTER = Fraction(11, 10)
+"""What a level makes its card's work go by, one on top of the other (engine.md, section 13, 9; numbers/units.md)."""
+STEEPER = Fraction(3, 2)
+"""What each level of a part asks against the one before it: 1 to 1.5 to 2.25 (numbers/units.md, "A level")."""
+NEW = Learned()
+
+
+@dataclass(frozen=True)
+class Reach:
+    """Where a skill stands."""
+
+    level: int
+    top: int
+    next: int | None
+    """Hand-seconds in all at the next level, None at the top."""
+    whole: int
+    """Hand-seconds in all at the top."""
+
+
+def lift_of(effect: Effect) -> SkillId | None:
+    """The skill whose top it lifts."""
+    skills = [t.skill for t in effect.reaches if isinstance(t, SkillTarget)] if effect.on is On.TOP else []
+    return skills[0] if skills else None
+
+
+def is_second(effect: Effect) -> bool:
+    """Several rates may lift a skill's second top, each where the others can't. It is lifted once."""
+    return any(isinstance(t, SkillTarget) and t.top is Top.SECOND for t in effect.reaches)
+
+
+def steps(effect: Effect) -> tuple[int, ...]:
+    """Hand-seconds for each level of the part that a lift opens."""
+    assert isinstance(effect.amount, Fraction) and effect.sized_hh is not None
+    weights = [STEEPER ** n for n in range(int(effect.amount))]
+    marks = [0, *(int(effect.sized_hh * HOUR * w / sum(weights)) for w in accumulate(weights))]
+    return tuple(b - a for a, b in zip(marks, marks[1:], strict=False))
+
+
+def reach(learned: Learned, effects: Mapping[EffectId, Effect]) -> Reach:
+    marks = tuple(accumulate(n for lift in learned.lifts for n in steps(effects[lift])))
+    risen = sum(mark <= learned.work.start_value for mark in marks)
+    return Reach(learned.old + risen, learned.old + len(marks), marks[risen] if risen < len(marks) else None, marks[-1] if marks else 0)
+
+
+def speed(learned: Learned, effects: Mapping[EffectId, Effect]) -> Fraction:
+    """The sheets' figures are for the level the player had as they began, so only what has come since counts."""
+    return FASTER ** (reach(learned, effects).level - learned.old)

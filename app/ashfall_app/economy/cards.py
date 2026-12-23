@@ -20,7 +20,8 @@ from .hands.mixes import has_share
 from .stages import between, finished, goes, needs_met, own_days, price
 from .state import CardState, Economy, Finished, Trip
 from .limits.floors import spare
-from .stores import Town, amount_in, put, shut, walked_now
+from .skills.learning import came_back
+from .stores import Town, amount_in, faster, put, shut, walked_now
 from .went import as_set, before_marks
 
 HOUR = 3600
@@ -188,13 +189,14 @@ def paces(town: Town, hands: Mapping[CardId, Fraction]) -> Mapping[CardId, tuple
     for card, state in town.economy.cards.items():
         if state.work is not None and state.ends is None and is_open(town, town.plan.catalogue.cards[card]):
             whole = int((first(town.plan.catalogue.cards[card].work_hh, as_set(town, state).holds) or Fraction(0)) * HOUR)
-            out[card] = hands.get(card, Fraction(0)), max(0, whole - state.work.start_value)
+            out[card] = hands.get(card, Fraction(0)) * faster(town, town.plan.catalogue.cards[card]), max(0, whole - state.work.start_value)
     return out
 
 
 def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
     """The stage is done. What the card brings goes in at once. What else fires with it waits for the story's marks (`owed`)."""
-    economy, state = town.economy, state_of(town.economy, card.id)
+    state = state_of(town.economy, card.id)
+    economy = came_back(town, card, state.trip, first(card.work_hh, as_set(town, state).holds) or Fraction(0)) if state.ends is not None else town.economy
     last = card.stages is None or state.stage + 1 >= card.stages
     trip = replace(state.trip, back_at=economy.time) if state.trip and last else state.trip
     after = replace(state, stage=state.stage + 1, work=None, ends=None, whole_day=False, paid={}, lit=False, before=before_marks(town, card.id) if last else {}, trip=None if last else trip,

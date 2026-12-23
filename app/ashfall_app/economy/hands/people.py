@@ -17,6 +17,7 @@ from ..cards import all_day, is_open, state_of
 from .claims import after_claims, parts_of
 from .mixes import Shares, retired, runs, shares_of
 from ..shares import NONE, WHOLE, Part, Worker
+from ..skills.pupils import pupil
 from ..stages import finished, under_way
 from ..stores import Town
 
@@ -71,7 +72,7 @@ class _Folk:
         return isinstance(named, PersonTarget) and named.person == who or named is not None and who == self._state(named)
 
     def _state(self, named: Who) -> object:
-        return None if isinstance(named, PersonTarget | CrewTarget) else self.town.facts.value((Fact.STATE, named.state))
+        return None if isinstance(named, PersonTarget | CrewTarget) else pupil(named.state, self.town.facts.value((Fact.STATE, named.state)))
 
     @cached_property
     def crew_of(self) -> Mapping[PersonId, CrewId]:
