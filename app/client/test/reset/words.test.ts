@@ -6,10 +6,14 @@ import { WORDS, wordIn } from "../../src/reset/shell/words";
 import { payload } from "./page";
 
 const SHEETS = "../../content/reset/sheets";
-const rows = readdirSync(SHEETS).filter((f) => f.startsWith("ui-words-")).flatMap((f) => readFileSync(`${SHEETS}/${f}`, "utf8").trim().split("\n"))
-  .map((r) => JSON.parse(r) as { id: string; kind: string; text: string; plural?: string });
+type Row = { id: string; kind: string; text: string; plural?: string };
+const read = (file: string): Row[] => readFileSync(file, "utf8").trim().split("\n").filter(Boolean).map((r) => JSON.parse(r) as Row);
+const rows = readdirSync(SHEETS).filter((f) => f.startsWith("ui-words-")).flatMap((f) => read(`${SHEETS}/${f}`));
+// words whose sheet rows are still on their way: a row that has arrived says the same
+const coming = read("../tests/api/reset/coming_words.jsonl");
+assert.deepEqual(coming.filter((c) => rows.some((r) => r.id === c.id && r.kind === c.kind && r.text !== c.text)), []);
 assert.ok(rows.length > 300);
-const text = new Map(rows.flatMap((r): [string, string][] => [[r.kind === "heading" ? `heading/${r.id}` : r.id, r.text], ...(r.plural ? [[`many/${r.id}`, r.plural] as [string, string]] : [])]));
+const text = new Map([...rows, ...coming].flatMap((r): [string, string][] => [[r.kind === "heading" ? `heading/${r.id}` : r.id, r.text], ...(r.plural ? [[`many/${r.id}`, r.plural] as [string, string]] : [])]));
 assert.deepEqual(WORDS.filter((w) => !text.has(w)), []);
 const { view } = payload<Wire["Shown"]>("scene_taps");
 for (const w of WORDS) assert.equal(view.own_words.find((o) => o.word === w)?.text, text.get(w), w);

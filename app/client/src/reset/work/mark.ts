@@ -3,8 +3,10 @@ import { el } from "../../ui/dom";
 import type { ScreenContext } from "../shell/screen";
 import type { Change } from "./looked";
 
-export const mark = (ctx: ScreenContext, word: "new" | "changed"): HTMLElement => el("span", "news", ctx.word(word));
+const WORD = { first_shown: "new", new_stage: "stage_new", need_met: "need_met", price: "changed" } as const satisfies Record<Change, string>;
 
-/** The mark if one of `which` is among the changes. */
+export const mark = (ctx: ScreenContext, change: Change): HTMLElement => el("span", "news", ctx.word(WORD[change]));
+
+/** A mark for each of `which` that is among the changes. */
 export const markOf = (ctx: ScreenContext, changes: ReadonlySet<Change>, ...which: Change[]): HTMLElement[] =>
-  which.some((c) => changes.has(c)) ? [mark(ctx, "changed")] : [];
+  which.filter((c) => changes.has(c)).map((c) => mark(ctx, c));
