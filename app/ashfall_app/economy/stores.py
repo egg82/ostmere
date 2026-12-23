@@ -14,7 +14,7 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
 from .plan import HOURS, Plan, signed
-from .shares import NONE, WHOLE, Held, Source, Use
+from .shares import NONE, WHOLE, Held, Source, Use, Worker
 from .stages import between, price
 from .state import CardState, Economy, Trip
 
@@ -57,7 +57,7 @@ class Town:
     economy: Economy
     plan: Plan
     facts: Facts
-    hands: Callable[["Town"], Mapping[CardId, Fraction]]
+    workers: Callable[["Town"], tuple[Worker, ...]]
     backings: Callable[["Town"], tuple[Backing, ...]]
     leaves: Callable[["Town", Card], Trip | None]
     lasts: Callable[["Town", Card, Trip], int | None]
@@ -70,12 +70,6 @@ class Town:
         return _asked(self)
 
 
-def order_now(town: Town) -> tuple[Card, ...]:
-    """Which card pays first where two want one store: the one higher in the mix (ruling 336). In the order of the story until
-    item E3 reads it from the running mix."""
-    return town.plan.jobs
-
-
 def lesser_heat_now(town: Town) -> bool:
     """The held working gives the forge only its lesser need. Never yet: item S3 brings the working's feeds (EN58)."""
     return False
@@ -84,12 +78,6 @@ def lesser_heat_now(town: Town) -> bool:
 def shut(town: Town, card: Card) -> bool:
     """Another card has taken it over."""
     return any(town.facts.holds(when) for when in town.plan.taken_by.get(card.id, ()))
-
-
-def hands_now(town: Town) -> Mapping[CardId, Fraction]:
-    """Hand-hours an hour on each standing card and on each stage under way that is worked by the hour. Nobody works yet: item E3 fills this from the mixes, with a card's skill and
-    the YIELD rates in it, and gives the hands of a card that is slowed or stopped to the rest of the mix."""
-    return {}
 
 
 def leaves_now(town: Town, card: Card) -> Trip | None:
@@ -170,25 +158,26 @@ def tonight(town: Town, store: StoreId) -> dict[Source, Fraction]:
     return {e.id: -n for e in town.plan.nightly if acts(town, e) for s, n in by_night(town, e) if s == store}
 
 
-def uses(town: Town) -> tuple[Use, ...]:
+def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
     out: list[Use] = []
     for effect in (*town.plan.even, *(town.plan.nightly if town.economy.time >= town.economy.dusk else ())):
         if acts(town, effect):
             flows = by_night(town, effect) if effect.per is Per.NIGHT else amounts(town, effect)
             hourly = [(s, n / HOURS[effect.per]) for s, n in flows]
             out.append(Use(effect.id, tuple((s, -n) for s, n in hourly if n < 0), tuple((s, n) for s, n in hourly if n > 0)))
-    hands = town.hands(town)
-    out += [use for card in town.plan.standing if (use := _worked(town, card, hands.get(card.id, NONE)))]
+    has_a_share = {card for worker in workers for plan in worker.plans for card in plan}
+    out += [use for card in town.plan.standing if (use := _worked(town, card, card.id in has_a_share))]
     eaten = mouths(town) * EATS
     return (*(u for u in out if u.takes or u.makes), *((Use(MOUTHS, ((MEALS, eaten),)),) if eaten else ()))
 
 
-def _worked(town: Town, card: Card, hands: Fraction) -> Use | None:
-    """`by_itself` is of the first thing it makes, and what else it makes comes with it. `takes` is for each of the first."""
+def _worked(town: Town, card: Card, has_a_share: bool) -> Use | None:
+    """What one hand-hour does, or an hour of a card that works by itself, which is never given a share. `by_itself` is of the first
+    thing it makes, and what else it makes comes with it. `takes` is for each of the first."""
     work = card.standing
     assert work is not None
     by_itself = (work.by_itself or NONE) / work.makes[0][1] if work.makes else NONE
-    pace = hands + by_itself
+    pace = by_itself or (WHOLE if has_a_share else NONE)
     if not pace or not town.facts.holds(card.when) or work.retired_by is not None and town.facts.holds(work.retired_by):
         return None
     made = pace * work.makes[0][1]
@@ -201,7 +190,7 @@ def _worked(town: Town, card: Card, hands: Fraction) -> Use | None:
                 if n:
                     side = makes if n > 0 else takes
                     side[store] = side.get(store, NONE) + abs(n) * count
-    return Use(card.id, tuple(takes.items()), tuple(makes.items()), hands)
+    return Use(card.id, tuple(takes.items()), tuple(makes.items()), not by_itself)
 
 
 def cap(town: Town, store: StoreId) -> int:
@@ -279,9 +268,13 @@ def open_backings(town: Town) -> tuple[Backing, ...]:
 
 def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapping[StoreId, int]) -> dict[StoreId, Held]:
     behind: dict[StoreId, tuple[Source, StoreId]] = {b.store: (b.source, b.reserve) for b in open_backings(town)}
-    return {store: Held(amount_in(town.economy, store) >= top, amount_in(town.economy, store) == 0,
-                        tuple(card for card, s in wants if s == store), behind.get(store),
-                        town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ())) for store, top in caps.items()}
+    out: dict[StoreId, Held] = {}
+    for store, top in caps.items():
+        there, parted, dry = amount_in(town.economy, store), store in town.economy.parted, is_short(town.economy, store)
+        out[store] = Held(there >= top, there == 0 or parted and dry, there >= top or parted and not dry,
+                          tuple(card for card, s in wants if s == store), behind.get(store),
+                          town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()))
+    return out
 
 
 def first_out(town: Town, store: StoreId) -> tuple[str, ...]:

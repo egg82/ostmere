@@ -245,6 +245,9 @@ class Economy:
     """When it next gets dark, 12 hours before a dawn. Each dawn moves it on a day, so from this instant to that dawn it is night."""
     arcana_from: int | None = None
     """The player's Arcana level as the stretch in economy/arcana.py first opened (EN84). None before."""
+    parted: frozenset[StoreId] = frozenset()
+    """Stores that cards still get only their part of though they are no longer empty, or no longer full: up to an hour's worth from there,
+    or until they stop moving away from it (answer 359)."""
 
 
 @dataclass(frozen=True)

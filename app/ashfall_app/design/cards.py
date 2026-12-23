@@ -145,7 +145,7 @@ class Card:
     at_once: bool = False
     """Its people are there already: it finishes and rolls as soon as `when` holds, and nobody is sent."""
     at_share: bool = False
-    """It runs at its share of the player's day, and the player isn't out."""
+    """The player alone works it at the share set for it, and isn't out meanwhile (EN97)."""
 
 
 @dataclass(frozen=True)

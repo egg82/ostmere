@@ -2,7 +2,7 @@
 from dataclasses import replace
 
 from ashfall_app.design.ids import PersonId
-from ashfall_app.economy.mixes import delete_mix
+from ashfall_app.economy.hands.mixes import delete_mix
 from ashfall_app.economy.state import CardShare, Day, Mix, MixRule, MixShare, Otherwise, SeasonIs, StoreLevel
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from tests.economy.towns import holding
