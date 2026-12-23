@@ -86,7 +86,7 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
     running, trip = under_way(state) or state.trip is not None, state.trip
     changes = _changes(state, takes, could_start(town, card), d.real.page.looked.cards.get(card.id)) if goes(card) else ()
     party = card.doer if isinstance(card.doer, ByParty) else None
-    lacking = lacks(town, card) if Wait.TAP in why else None
+    lacking = lacks(town, card) if Wait.TAP in why or card.standing else None
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
     return CardView(
         card=card.id, lines=(*d.texts(f"card:{card.id}")[1:], *_upside(d, card)), stage=min(state.stage + 1, card.stages or state.stage + 1), stages=card.stages,
