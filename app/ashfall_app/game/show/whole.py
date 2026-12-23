@@ -12,6 +12,7 @@ from .bill import bill
 from .book import book
 from .cards import cards
 from .desk import TOWN, desk
+from .folk import townsfolk
 from .names import names
 from .places import opened, page_name, places, screens
 
@@ -25,11 +26,11 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
     refusals = [a.refusal for q in asked for a in q.answers if a.refusal] + [c.lacks for c in jobs if c.lacks] + ([refusal] if refusal else [])
     words: Mapping[str, str] = {**d.words.page, **questions.reasons(d, refusals)}
     there, drawn = places(d), d.town_picture
-    town, costs = page_name(d, TOWN), bill(d)
+    town, costs, folk = page_name(d, TOWN), bill(d), townsfolk(d)
     assert town is not None, "the town's page always holds"
     return View(
         at=save.economy.time, actions=save.actions, goal=head.goal(d), season=head.season(d), stores=stores, skills=(), cards=jobs,
         questions=asked, day=bar, mixes=hands.mixes(d), orders=hands.orders(d), bill=costs, raids=(), needs=(), words=words,
-        town=town, names=names(d, jobs, asked, stores, ended, days, bar.claims, moved, lines, greyed.values(), [p.place for p in there], refusals, costs, [f.person for f in drawn.figures] if drawn else ()),
+        town=town, names=names(d, jobs, asked, stores, ended, days, bar.claims, moved, lines, greyed.values(), [p.place for p in there], refusals, costs, [*(f.person for f in (drawn.figures if drawn else ())), *(p.person for p in folk)]),
         home=home, scene=scene, end=None, ended=ended, talk=talk, notes=said.notes(d), book=book(d), goal_links=(), landings=(),
-        picture=drawn, people=(), places=there, map=(), sounds=(), screens=screens(d), queue=hands.queue(d), days=days, greyed_mixes=greyed, felt=head.felt(d), opened=opened(d), camp=head.camp(d), coming=coming(d))
+        picture=drawn, people=folk, places=there, map=(), sounds=(), screens=screens(d), queue=hands.queue(d), days=days, greyed_mixes=greyed, felt=head.felt(d), opened=opened(d), camp=head.camp(d), coming=coming(d))

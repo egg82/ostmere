@@ -1,4 +1,4 @@
-// Faults seen on the pictures: a tab's name breaking, a doing run on from a name, a place's name under its own cards, the stores'
+// Faults seen on the pictures: a tab's name breaking, a place's name under its own cards, the stores'
 // tile squeezed by Back, a store's note twice, a crew's day called as a person's, and the mix page's slider under the screen's edge. The fake DOM lays nothing out, so what
 // only a layout shows is held to its rule in the stylesheet; the widths are measured in a browser.
 import assert from "node:assert/strict";
@@ -10,7 +10,6 @@ import { page, payload, type Page } from "./page";
 const css = (name: string): string => readFileSync(`src/reset/css/${name}.css`, "utf8");
 assert.ok(/^\.tab-word, \.tab-new \{ white-space: nowrap; \}$/m.test(css("work")));
 assert.ok(/^\.tab \{[^}]*flex-wrap: wrap-reverse;[^}]*font-size: min\(var\(--t-body\), 6vw\);/m.test(css("work")));
-assert.ok(/^\.person-doing \{ display: block;/m.test(css("places")));
 assert.ok(/^@media \(max-width: 30rem\) \{\n {2}\.head-tiles > \.head-back \{ flex: 1 0 100%;/m.test(css("head")));
 assert.ok(/^\.mix-page \{[^}]*height: calc\(100dvh - var\(--head-h, 0px\)\);/m.test(css("mixes")));
 assert.ok(/^ {2}\.roomy \.mix-tiles \{ grid-template-columns: repeat\(2, /m.test(css("mixes")), "few names on a wide page are written whole");

@@ -1158,7 +1158,8 @@ export interface components {
             in_crew: components["schemas"]["Thing"] | null;
             /** @description Null: away from every place with a page. */
             at_place: components["schemas"]["Thing"] | null;
-            doing: components["schemas"]["Words"];
+            /** @description The whole sentence, shown in place of the name. Null: the name alone. */
+            doing: components["schemas"]["Words"] | null;
             /** @description Why they can't be sent. Null: they can. */
             kept: components["schemas"]["Words"] | null;
         };

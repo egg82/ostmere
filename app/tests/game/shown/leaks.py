@@ -49,6 +49,8 @@ class May:
     lines: frozenset[str]
     bill: frozenset[str]
     """Lines of the season's bill that have joined it and not left."""
+    doing: Mapping[str, frozenset[str]]
+    """Who may be in the town's list of people, each with the sentences that may stand in place of their name."""
 
 
 def may(save: Save, catalogue: Catalogue) -> May:
@@ -74,8 +76,19 @@ def may(save: Save, catalogue: Catalogue) -> May:
     speakers = {lines[s.line].who for s in told if s.line in lines}
     hurt = {h.person for e in save.page.last.ended for h in e.hurts}
     met = _met(save, catalogue, told)
+    doing = _doing(save, catalogue, facts, cards, met - {"player"}, held)
     return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | asks | speakers | hurt | met),
-               frozenset(_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held)), frozenset(s.line for s in told), frozenset(b.id for b in bill))
+               frozenset({*_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held), *(t for each in doing.values() for t in each)}),
+               frozenset(s.line for s in told), frozenset(b.id for b in bill), doing)
+
+
+def _doing(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], met: Set[str], held: bool) -> dict[str, frozenset[str]]:
+    """Ruling 522. Each person's own names, and only the cards on screen."""
+    template = next((str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:doing")), "")
+    jobs = [job for c in cards for job in _held(catalogue, facts, f"card:{c}", held)]
+    names = {p: {case.value for s in catalogue.screens if (s.kind, s.id) == ("people", p) and "name" in s.fields and (held or facts.holds(s.when))
+                 for case in words(s.fields["name"])} or {p.capitalize()} for p in met}
+    return {p: frozenset(template.replace("{person}", n).replace("{job}", job) for n in names[p] for job in jobs if template) for p in met}
 
 
 def _met(save: Save, catalogue: Catalogue, told: list[Said]) -> set[str]:
@@ -198,6 +211,9 @@ def leaks(got: View, save: Save, catalogue: Catalogue) -> list[str]:
     texts = {" ".join(t.split()) for t in ok.texts} | {""} | {p.capitalize() for p in ok.people}
     filled = re.compile("|".join(BLANK.sub(".+", re.escape(t)) for t in texts if _has_words(t)) or "(?!)")
     out = [f"name {k.value} {i}" for k, i in got.names if i not in kinds.get(k, {i})]
+    out += [f"person {p.person}" for p in got.people if p.person not in ok.doing]
+    out += [f"doing of {p.person}" for p in got.people if p.doing is not None
+            and not any(re.fullmatch(BLANK.sub(".+", re.escape(t)), p.doing) for t in ok.doing.get(p.person, ()))]
     out += [f"card {c.card}" for c in got.cards if c.card not in ok.cards]
     out += [f"question {q.question}" for q in got.questions if q.question not in ok.questions]
     out += [f"store {s.store}" for s in got.stores if s.store not in ok.stores]

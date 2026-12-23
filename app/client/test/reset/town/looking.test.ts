@@ -56,8 +56,8 @@ assert.equal(card.hidden, true);
 all(p, ".figure-tap").find((b) => b.dataset["person"] === "p01")!.click();
 const bertrand = view.people.find((x) => x.person === "p01")!;
 assert.equal(card.hidden, false);
-assert.deepEqual(all(p, ".who-card .person-name").map((n) => n.textContent), [bertrand.name]);
-assert.equal(card.querySelector(".person-doing")!.textContent, bertrand.doing);
+assert.ok(bertrand.doing !== null && bertrand.doing.includes(bertrand.name));
+assert.deepEqual(all(p, ".who-card .person-name").map((n) => n.textContent), [bertrand.doing], "the sentence stands in place of the name");
 assert.equal(card.querySelector(".person-kept")!.textContent, bertrand.kept);
 one(p, ".who-close").click();
 assert.equal(card.hidden, true);
@@ -66,8 +66,10 @@ assert.equal(card.hidden, true);
 const two = all(p, ".figure-tap").find((b) => b.dataset["person"] === "p01")!;
 two.dispatchEvent(new FakeEvent("click", { detail: 1, clientX: figures[0]!.x * scale + 5, clientY: figures[0]!.y * scale - 20 }));
 const said = all(p, ".who-card .person-name").map((n) => n.textContent);
-assert.deepEqual(said, under(figures, scale, { x: figures[0]!.x * scale + 5, y: figures[0]!.y * scale - 20 }).map((f) => f.name));
-assert.ok(said.includes(figures[0]!.name) && said.includes(figures[1]!.name));
+assert.deepEqual(said, under(figures, scale, { x: figures[0]!.x * scale + 5, y: figures[0]!.y * scale - 20 })
+  .map((f) => view.people.find((x) => x.person === f.person)?.doing ?? f.name));
+assert.equal(view.people.find((x) => x.person === figures[0]!.person)!.doing, null, "one who is on no card goes by the name alone");
+assert.ok(said.includes(figures[0]!.name));
 
 const come = structuredClone(p.held.latest!) as Wire["Shown"];
 come.view.picture!.figures.push({ ...figures[0]!, person: "newcomer" });

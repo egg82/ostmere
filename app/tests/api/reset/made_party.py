@@ -15,7 +15,7 @@ type Over = dict[str, object]
 
 def everybody(count: int) -> list[p.Person]:
     """A third of them can't go, for five reasons."""
-    return [p.Person(person=t.id, name=t.name, face=f"face_{t.id}", in_crew=None, at_place=TOWN, doing="Mixing red paint by the back shed",
+    return [p.Person(person=t.id, name=t.name, face=f"face_{t.id}", in_crew=None, at_place=TOWN, doing=None if i % 3 == 0 else f"{t.name}: mixing red paint by the back shed",
                      kept=KEPT[i // 3 % 5] if i % 3 == 1 else None) for i, t in enumerate(PEOPLE[:count])]
 
 

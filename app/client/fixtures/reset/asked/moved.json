@@ -1045,7 +1045,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    },
    {
@@ -1060,7 +1060,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Bertrand Attercliffe: mixing red paint by the back shed",
     "kept": "In bed until Thursday, with a paint tin's dent in one foot."
    },
    {
@@ -1075,7 +1075,7 @@
      "id": "l2",
      "name": "The quay"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Sunniva Attercliffe: mixing red paint by the back shed",
     "kept": "Out at the quay until tomorrow."
    },
    {
@@ -1090,7 +1090,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    }
   ],

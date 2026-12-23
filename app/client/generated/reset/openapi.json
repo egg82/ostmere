@@ -3363,7 +3363,15 @@
             "description": "Null: away from every place with a page."
           },
           "doing": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The whole sentence, shown in place of the name. Null: the name alone."
           },
           "kept": {
             "anyOf": [
