@@ -19,6 +19,7 @@ LIT = frozenset({OIL_OUT, OIL_LOW})
 """The states whose lamps are out, which a dusk reads as if none were."""
 ROAD_NIGHTS = 3
 """Of the whole road, for its furthest lamps to be lit again (EN129)."""
+A_DAY = 86_400
 SPOILED = "spoiled:"
 """A tally by season and rate: when a rate that acts once a season did."""
 
@@ -57,8 +58,17 @@ class Dawned:
 
 
 def mixed(dawned: Dawned) -> Economy:
-    """Claims by the day, and what comes to rest (item E3)."""
-    return dawned.town.economy
+    """What pays so many dawns after hours were worked off. What else comes to rest at a dawn is item E3's."""
+    town = dawned.town
+    for claim in town.economy.claims:
+        waits = town.plan.awaiting.get(claim.source, ()) if claim.done_at is not None else ()
+        due = [e for e in waits if e.after and claim.done_at is not None and town.economy.time - claim.done_at > (e.after.days - 1) * A_DAY]
+        for effect in due:
+            for store, n in amounts(town, effect) if acts(town, effect) else ():
+                town = _by(town, store, int(n * QUANTITY_SCALE))
+        if len(due) == len(waits) and due:
+            town = replace(town, economy=replace(town.economy, claims=tuple(c for c in town.economy.claims if c != claim)))
+    return town.economy
 
 
 def healed(dawned: Dawned) -> Economy:

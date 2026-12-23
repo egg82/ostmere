@@ -57,6 +57,10 @@ class View(Wire):
     people: list[Person]
     places: list[Place]
     map: list[MapSheet]
+    rim_top: list[Words]
+    """The Rim screen's own words, over its bars (SC36). They aren't also sent as notes."""
+    rim_under: list[Words]
+    """And under them."""
     book: list[Chapter]
     sounds: list[Sound]
     screens: list[Screen]

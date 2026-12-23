@@ -10,11 +10,14 @@ from ..design.records import Move
 from ..design.scenes.moves import Held, comes_to
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
+from .cardlife.sick import for_one, given
+from .hands.claims import owe
+from .hands.hours import cost_in_hours
 from .owners import kind
 from .plan import AMOUNTS, town_stores
 from .shares import Source, parted
 from .state import CardState, Economy
-from .stores import Town, amount_in, amounts, cap, put, wanting
+from .stores import Town, acts, amount_in, amounts, cap, put, wanting
 
 type Moved = Mapping[StoreId, int]
 
@@ -69,7 +72,10 @@ def _firing(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
     if effect.per in (Per.EACH, Per.USED):
         counted = tuple(t for t in effect.each if isinstance(t, StateTarget)) if effect.per is Per.EACH else ()
         effect = replace(effect, each=counted)
-    return amounts(town, effect)
+    by = Fraction(1)
+    for other in town.plan.on_pay.get(effect.id, ()):
+        by *= other.amount if acts(town, other) and isinstance(other.amount, Fraction) else 1
+    return tuple((store, n * by) for store, n in amounts(town, effect))
 
 
 def price(town: Town, cost: tuple[Effect, ...]) -> Moved:
@@ -82,8 +88,11 @@ def price(town: Town, cost: tuple[Effect, ...]) -> Moved:
 
 
 def claimed(town: Town, effect: Effect) -> Economy:
-    """A cost or gift that is no amount in a store, such as hours owed (EN139). Nothing yet: item E3 brings the claims."""
-    return town.economy
+    """A cost or gift that is no amount in a store: hours owed from now (EN139), or days off somebody's sickness. Any other comes to
+    nothing yet."""
+    if cost_in_hours(effect):
+        return owe(town, effect)
+    return given(town.economy, effect) if for_one(effect) else town.economy
 
 
 def show(economy: Economy, cards: tuple[CardId, ...]) -> Economy:

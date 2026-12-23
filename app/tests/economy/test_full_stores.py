@@ -7,8 +7,9 @@ import pytest
 from ashfall_app.design.cards import Card
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Op, Value
-from ashfall_app.design.effects import Do, On, Per
+from ashfall_app.design.effects import Do, Holder, On, Per
 from ashfall_app.economy.state import CardState, Economy
+from ashfall_app.economy.stores import OPENS_WITH
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
@@ -102,3 +103,10 @@ def test_on_the_real_sheets_hands_on_a_full_store_are_counted(made: Catalogue) -
     """Once every pile is full too."""
     loop = went(begun(holding(stones=36), made, FOUND, {"stream_bed": 2}), 10)
     assert loop.now().table.wasted == {CardId("stream_bed"): 2}
+
+
+def test_the_cellars_room_comes_on_top_of_the_stores_own() -> None:
+    held = replace(rate("cellar", On.CAP, "roots", 48, Per.STANDING), held_in=Holder.CELLAR)
+    made = small(held, rate("fall", On.STORE, "roots", 2), rate("drop", On.STORE, "stone", 2))
+    loop = went(begun(holding(), made), 100)
+    assert (there(loop.economy, "roots"), there(loop.economy, "stone")) == (OPENS_WITH + 48, OPENS_WITH)

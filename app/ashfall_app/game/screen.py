@@ -270,3 +270,6 @@ class View:
     """The player's first."""
     greyed_mixes: Mapping[MixId, CardId]
     """Each with the retired card it holds (SC43)."""
+    rim_top: tuple[str, ...] = ()
+    """The Rim screen's own words, over its bars (SC36). They aren't also among `notes`."""
+    rim_under: tuple[str, ...] = ()

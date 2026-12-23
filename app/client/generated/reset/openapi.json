@@ -3938,6 +3938,22 @@
             "title": "Map",
             "type": "array"
           },
+          "rim_top": {
+            "description": "The Rim screen's own words, over its bars (SC36). They aren't also sent as notes.",
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Rim Top",
+            "type": "array"
+          },
+          "rim_under": {
+            "description": "And under them.",
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Rim Under",
+            "type": "array"
+          },
           "book": {
             "items": {
               "$ref": "#/components/schemas/Chapter"
@@ -3997,6 +4013,8 @@
           "people",
           "places",
           "map",
+          "rim_top",
+          "rim_under",
           "book",
           "sounds",
           "screens",
@@ -4071,7 +4089,8 @@
           "left_out",
           "party_size",
           "not_offered",
-          "bad_shape"
+          "bad_shape",
+          "not_built"
         ],
         "title": "Why",
         "type": "string"

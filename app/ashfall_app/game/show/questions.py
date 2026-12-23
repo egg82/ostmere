@@ -1,4 +1,6 @@
 """Questions that are open and answers that can still be changed (SC17 to SC21)."""
+from ...design.effects import Effect
+from ...economy.changes import claimed
 from ...engine.core.ids import LineKey, StoreId
 from ...story import questions
 from ...story.questions import Choice, Shown
@@ -41,4 +43,10 @@ def _answer(d: Desk, choice: Choice) -> AnswerView:
     lines = tuple(d.text(line) for line in keys if d.facts.holds(line.when))
     due = d.known.due(choice.cost, d.facts)
     cost: tuple[tuple[StoreId, int, int], ...] = tuple((store, n, d.known.store(store, d.facts).stock) for store, n in due.items())
-    return AnswerView(choice.answer.id, lines, refused(choice, d.known, d.facts), cost, 0, tuple((None, x) for x in lines[1:]), choice.stands)
+    return AnswerView(choice.answer.id, lines, refused(choice, d.known, d.facts), cost, _hours(d, choice.cost), tuple((None, x) for x in lines[1:]), choice.stands)
+
+
+def _hours(d: Desk, cost: tuple[Effect, ...]) -> int:
+    """What giving it would leave owed, as the economy would write it down."""
+    had = len(d.at.town.economy.claims)
+    return sum(owed.whole for effect in cost for owed in claimed(d.at.town, effect).claims[had:])

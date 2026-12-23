@@ -2,12 +2,13 @@
 from collections.abc import Mapping
 
 OWED: Mapping[str, tuple[str, ...]] = {
-    "E3": ("day.claims", "day.hands", "skills", "answers.hours"),
+    "E3": ("day.hands", "skills"),
+    "E3, and words the sheets lack": ("day.claims",),
     "E4": ("cards.count", "cards.if_tapped"),
     "E5": ("cards.if_empty", "cards.one_tap to stop a party", "days of a crew by its people"),
     "E9": ("goal_links", "season.changes", "season.next", "a line's blanks", "home's lost part", "bill"),
     "E9, E10": ("landings",),
-    "S": ("stores.place", "stores.split", "needs", "orders.chain", "orders.carts", "orders.bill", "orders.parties", "map"),
+    "S": ("stores.place", "stores.split", "needs", "orders.chain", "orders.carts", "orders.bill", "orders.parties", "map", "rim_top", "rim_under"),
     "S1": ("raids",),
     "P8": ("book",),
     "P9c": ("picture", "scene.picture", "people", "places.picture", "faces", "town"),

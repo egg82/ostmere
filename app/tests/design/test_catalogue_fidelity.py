@@ -20,7 +20,7 @@ type Pair = tuple[str, Said, Said]
 
 ACTS = ["i", "ii", "iii", "iv", "v"]
 TALK = {"chatter", "nag", "journal", "screen"}
-PAGE = ("scene", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names")
+PAGE = ("scene", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names", "poses")
 
 
 @cache
@@ -230,7 +230,7 @@ def people() -> Iterable[Pair]:
         want = said("people", r)
         for part in ("day", "night"):
             want.get(part, {}).pop("at", None)
-        yield f"{at}/{s.id}", want, back.fields(s.fields) | full({"person": s.id, "when": own(at, back.when(s.when), ())})
+        yield f"{at}/{s.id}", want, back.screen(s) | full({"person": s.id, "when": own(at, back.when(s.when), ())})
 
 
 def bill() -> Iterable[Pair]:
@@ -246,7 +246,7 @@ def bill() -> Iterable[Pair]:
 
 
 def page(kind: str) -> Iterable[Pair]:
-    key = {"pages": "place", "pictures": "picture", "handover": "name", "sum-names": "name"}.get(kind, "id")
+    key = {"pages": "place", "pictures": "picture", "handover": "name", "sum-names": "name", "poses": "person"}.get(kind, "id")
     made = [s for s in compiled().screens if s.kind == kind]
     for (at, r), s in zip(in_order(kind), made, strict=True):
         want = said(kind, r)
@@ -263,7 +263,7 @@ def page(kind: str) -> Iterable[Pair]:
         assert s.id == name
         opens = want.pop("opens", None)
         want |= {"when": want.pop("when", opens or every())}
-        yield name, full(want), full(back.fields(s.fields) | {key: r[key], "when": own(at, back.when(s.when), ()) if at else back.when(s.when)})
+        yield name, full(want), full(back.screen(s) | {key: r[key], "when": own(at, back.when(s.when), ()) if at else back.when(s.when)})
 
 
 KINDS: dict[str, Callable[[], Iterable[Pair]]] = {

@@ -1,7 +1,6 @@
 """What a rate that falls due once does to the town's stores: a gift adds, a start counts only where nothing has been counted, and
 what a later item brings leaves them alone until then."""
 from dataclasses import replace
-from fractions import Fraction
 
 import pytest
 
@@ -43,8 +42,10 @@ def test_the_lamps_oil_starts_where_nothing_has_counted_any(made: Catalogue) -> 
     assert there(fallen_due(made, "iv-5/r_oil_start", lamp_nights=0), "lamp_nights") == 0
 
 
-def test_what_is_dug_up_leaves_two_thirds(made: Catalogue) -> None:
-    assert there(fallen_due(made, "ii-6/r_dug_cellar", meat=30), "meat") == 20
+def test_the_sack_leaves_the_towns_meals_once_and_what_it_holds_is_only_shown(made: Catalogue) -> None:
+    for meals, left in ((100, 52), (30, 0)):
+        assert there(fallen_due(made, "iv-3/r_watch_sack_out", meals=meals), "meals") == left
+    assert there(fallen_due(made, "iv-3/r_watch_sack", meals=20), "meals") == 20
 
 
 def test_a_cap_raised_once_stays_up(made: Catalogue) -> None:
@@ -55,8 +56,7 @@ def test_a_cap_raised_once_stays_up(made: Catalogue) -> None:
     assert beds[1] - beds[0] == 4 * QUANTITY_SCALE
 
 
-def test_a_start_and_a_part_act_once() -> None:
-    made = small(rate("start", On.STORE, "fat", 9, Per.ONCE, Do.SET), rate("part", On.STORE, "roots", Fraction(1, 3), Per.ONCE, Do.TIMES))
-    loop = went(begun(holding(roots=9), made), 1)
-    assert (there(loop.economy, "fat"), there(loop.economy, "roots")) == (9, 3)
-    assert went(loop, 1).economy.stores[StoreId("roots")].start_value == 3 * QUANTITY_SCALE
+def test_a_start_acts_once() -> None:
+    made = small(rate("start", On.STORE, "fat", 9, Per.ONCE, Do.SET), rate("used", On.NEED, "fat", 1))
+    loop = went(begun(holding(), made), 1)
+    assert there(loop.economy, "fat") == 8 and there(went(loop, 1).economy, "fat") == 7

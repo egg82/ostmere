@@ -1363,6 +1363,16 @@ export interface components {
             places: components["schemas"]["Place"][];
             /** Map */
             map: components["schemas"]["MapSheet"][];
+            /**
+             * Rim Top
+             * @description The Rim screen's own words, over its bars (SC36). They aren't also sent as notes.
+             */
+            rim_top: components["schemas"]["Words"][];
+            /**
+             * Rim Under
+             * @description And under them.
+             */
+            rim_under: components["schemas"]["Words"][];
             /** Book */
             book: components["schemas"]["Chapter"][];
             /** Sounds */
@@ -1392,7 +1402,7 @@ export interface components {
          * Why
          * @enum {string}
          */
-        Why: "stale" | "gone" | "greyed" | "short" | "busy" | "left_out" | "party_size" | "not_offered" | "bad_shape";
+        Why: "stale" | "gone" | "greyed" | "short" | "busy" | "left_out" | "party_size" | "not_offered" | "bad_shape" | "not_built";
         /**
          * Word
          * @description One of the page's own words that this view needs, by its id in the sheets. A heading is `heading/<id>`, since

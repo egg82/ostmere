@@ -11,7 +11,7 @@ from ...story.reading import Working
 from ...story.state import Story
 from ..known import Seam
 from ..save import Save
-from ..visits import facts_of, working
+from ..joint import facts_of, working
 
 
 def unread(save: Save) -> bool:

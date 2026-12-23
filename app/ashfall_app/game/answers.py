@@ -12,7 +12,7 @@ from .actions import GiveAnswer, Refusal, Why
 from .calendar import since
 from .known import Known, Seam
 from .save import Save
-from .visits import facts_of, taken_in
+from .joint import facts_of, taken_in
 
 
 @dataclass(frozen=True)

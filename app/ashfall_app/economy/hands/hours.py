@@ -1,0 +1,64 @@
+"""Which rates and costs are hours of somebody's day: those held every day, those owed once, and what a pay waits on."""
+from collections.abc import Iterable, Mapping
+from fractions import Fraction
+
+from ...design.effects import CrewTarget, Do, Effect, Flow, Measured, On, PersonTarget, Per, StateTarget, StoreTarget
+from ...design.ids import EffectId
+from ...engine.core.ids import StoreId
+
+HAND_HOURS = StoreId("hand_hours")
+A_DAY = 24
+"""Hand-hours in everybody's day (format.md, "Rates")."""
+_IN_HOURS: Mapping[str | None, Fraction] = {"percent": Fraction(A_DAY, 100), "fraction": Fraction(A_DAY), "hand_hours": Fraction(1),
+                                           "hours": Fraction(1), "days": Fraction(A_DAY), "people": Fraction(A_DAY)}
+
+
+def _on_the_town(effect: Effect) -> bool:
+    return all(t == StoreTarget(HAND_HOURS) or t is Flow.TOWN for t in effect.reaches)
+
+
+def _on_somebody(effect: Effect) -> bool:
+    return all(t is Flow.TOWN or isinstance(t, PersonTarget | CrewTarget | StateTarget) for t in effect.reaches)
+
+
+def _is_less(effect: Effect) -> bool:
+    return isinstance(effect.amount, Fraction) and (effect.op is Do.TAKE and effect.amount >= 0 or effect.op is Do.ADD and effect.amount < 0)
+
+
+def _known(effect: Effect) -> bool:
+    return bool(effect.reaches) and effect.unit in _IN_HOURS and not isinstance(effect.amount, Measured) \
+        and not any(isinstance(t, CrewTarget | Measured) for t in effect.each)
+
+
+def held_daily(effect: Effect) -> bool:
+    """A part of the day that is taken before any share. What gives somebody more or fewer hours to have is no claim, but item E5's."""
+    if effect.per is not Per.DAY or not _known(effect):
+        return False
+    if effect.on is On.SHARE:
+        return _is_less(effect) and _on_somebody(effect)
+    return effect.on is On.NEED and effect.op in (Do.SET, Do.ADD, Do.TAKE) and _on_the_town(effect)
+
+
+def owed_once(effect: Effect) -> bool:
+    """A rate that asks for hours once, and no answer's cost."""
+    return effect.on is On.NEED and effect.per is Per.ONCE and effect.unit is None and effect.reaches == (StoreTarget(HAND_HOURS),)
+
+
+def cost_in_hours(effect: Effect) -> bool:
+    return effect.on in (On.SHARE, On.HOURS) and effect.per is Per.ONCE and _known(effect) and _is_less(effect) and _on_somebody(effect)
+
+
+def hours(effect: Effect) -> Fraction:
+    """As the hand-hours it takes, below none for one that spares some."""
+    assert isinstance(effect.amount, Fraction)
+    n = effect.amount * (_IN_HOURS[effect.unit] if effect.unit else 1)
+    return n if effect.on is On.NEED and effect.op is not Do.TAKE else -n if effect.on is On.NEED else abs(n)
+
+
+def by_awaited(effects: Iterable[Effect]) -> Mapping[EffectId, tuple[Effect, ...]]:
+    """What pays some dawns after a rate's hours are worked off, by that rate."""
+    out: dict[EffectId, tuple[Effect, ...]] = {}
+    for effect in effects:
+        if effect.after is not None:
+            out[effect.after.rate] = (*out.get(effect.after.rate, ()), effect)
+    return out

@@ -199,10 +199,12 @@ def over(store: StoreId, uses: Mapping[Source, Use], paces: Paces, full: bool) -
 
 
 def parts(uses: tuple[Use, ...], held: Mapping[StoreId, Held], wants: Paces) -> tuple[dict[Source, Fraction], frozenset[Source]]:
-    """The pace of each use, and those that a store holds back, or would if anybody were on them."""
+    """The pace of each use, and those that a store holds back, or would if anybody were on them. What takes something to fill a store
+    that is over its cap stands still, and leaves its part of every other store to the others."""
     known = {use.source: use for use in uses}
-    found = _Parts(known, held, wants)
+    still = {use.source for use in uses if use.takes and use.makes and (how := held.get(use.makes[0][0])) and how.over and not how.wanted_by}
+    found = _Parts(known, held, {**wants, **dict.fromkeys(still, NONE)})
     paces = found.found()
     back = {s for s, on in found.limits.items() if paces[s] < wants[s]
             or not wants[s] and any(over(found.gates[i].store, known, paces, found.gates[i].full) <= 0 for i in on)}
-    return paces, frozenset(back)
+    return paces, frozenset(back | still)
