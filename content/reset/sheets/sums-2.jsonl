@@ -260,7 +260,7 @@
 {"stretch": "iv-3", "from": "the slots of water_strip", "source": "slots:water_strip"}
 {"stretch": "iv-3", "from": "the stages of lift_long", "source": "stages:lift_long"}
 {"stretch": "iv-3", "from": "the stages of lift_short", "source": "stages:lift_short"}
-{"stretch": "iv-3", "from": "water_strip's loads, all kinds together", "source": "pays:water_strip_last.silver + pays:water_strip_last.old_paper + pays:water_strip_last.iron"}
+{"stretch": "iv-3", "from": "water_strip's loads, all kinds together", "source": "pays:water_strip.silver + pays:water_strip.old_paper + pays:water_strip.iron"}
 {"stretch": "iv-3", "from": "when the answer would reach the player, by where they are", "source": "game:answer_arrives"}
 {"stretch": "iv-3", "from": "work and crossing of break_boy as one sum", "source": "out:break_boy / 24"}
 {"stretch": "iv-3", "from": "work and crossing of break_ewer as one sum", "source": "out:break_ewer / 24"}
