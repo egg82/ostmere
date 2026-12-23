@@ -66,6 +66,7 @@ def costs(found: Cases[tuple[Effect, ...]]) -> list[Said]:
 def state(s: StateDef) -> Said:
     return {"id": s.id, "kind": s.kind.value, "values": list(s.values), "start": s.start, "fixed": s.fixed and when(s.fixed),
             "rule": cases(s.rule, "value") if s.rule is not None else None, "hushes": s.hushes is not None, "on_board": s.on_board,
+            "goes_out": cases(s.goes_out, "rates", list),
             "odd": s.measured and s.nightly is None,
             "nightly": {"when": when(s.nightly[0]), "stones": s.nightly[1]} if s.nightly else None}
 
@@ -80,7 +81,7 @@ def beat(b: Beat) -> Said:
 
 def answer(a: Answer) -> Said:
     return {"id": a.id, "card": list(a.card), "when": when(a.when), "grey": cases(a.greys, "line"), "cost": costs(a.cost),
-            "sets": sets(a.sets), "counts": "no" if a.refuses else None, **moves(a.gives)}
+            "sets": sets(a.sets), "counts": "no" if a.refuses else None, "claimed_by": a.claimed_by, **moves(a.gives)}
 
 
 def question(q: Question) -> Said:
@@ -92,13 +93,14 @@ def question(q: Question) -> Said:
 
 def effect(e: Effect) -> Said:
     acts = {"on": e.on.value, "of": e.of, "op": e.op.value, "per": None if e.per.value == "standing" else e.per.value,
-            "scope": e.scope, "unit": e.unit}
+            "scope": e.scope, "unit": e.unit, "in": e.held_in and e.held_in.value, "every": e.every if e.every != 1 else None}
     return {"when": when(e.when), "amount": "game" if isinstance(e.amount, Measured) else e.amount, "acts": acts}
 
 
 def rate(e: Effect) -> Said:
     return effect(e) | {"id": e.id, "takes_over": list(e.takes_over), "days": e.days, "sized_hh": e.sized_hh,
-                        "cart_days": e.cart_days, "as_they_leave": e.as_they_leave, "upto": e.upto.value if isinstance(e.upto, Bound) else e.upto}
+                        "cart_days": e.cart_days, "as_they_leave": e.as_they_leave, "from": e.out_of, "pool": e.pool, "goes_out_with": e.goes_out_with,
+                        "after": e.after and {"rate": e.after.rate, "days": e.after.days}, "upto": e.upto.value if isinstance(e.upto, Bound) else e.upto}
 
 
 def _doer(card: Card) -> Said:
@@ -132,7 +134,8 @@ def card(c: Card) -> Said:
         "odds_known": when(c.odds_known), "setting": [{"state": x.state, "values": cases(x.values, "values", list)} for x in c.settings],
         "kind": "standing" if s else None, "makes": flow(s.makes if s else ()), "takes": flow(s.takes if s else ()),
         "by_itself": s and s.by_itself, "retired_by": s and s.retired_by and when(s.retired_by),
-        "pool": s and s.pool, "until": c.until and when(c.until),
+        "pool": s and s.pool, "share_to": cases(s.share_to, "card") if s else None,
+        "at_once": c.at_once, "at_share": c.at_share, "until": c.until and when(c.until),
         "again": again if isinstance(again, str | None) else when(again),
         "takes_over": [{"when": when(w), "card": i} for w, i in c.takes_over], "lands": "light" if c.at_dawn else None,
         "crosses": c.crosses, "street": c.street, "heat": "full" if c.full_heat else None, "at_once": c.at_once, **_doer(c)}

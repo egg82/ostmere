@@ -12,7 +12,8 @@ from ashfall_app.design.effects import Do, Effect, On, Per
 from ashfall_app.design.ids import EffectId, StateId
 from ashfall_app.economy import plan
 from ashfall_app.economy.owners import OWED, lacking, owing
-from ashfall_app.economy.plan import NOT_THE_TOWNS, OWED_RATES, Plan, handed
+from ashfall_app.economy.plan import NOT_THE_TOWNS, OWED_RATES, Plan, handed, town_stores
+from ashfall_app.engine.core.ids import StoreId
 from tests.economy.small import rate, small
 
 
@@ -82,6 +83,15 @@ def test_each_rate_that_isnt_the_towns_would_act_on_it(made: Catalogue, monkeypa
     every = Plan(made)
     acting = {e.id for e in (*every.at_once, *(e for told in every.caps.values() for e in told))}
     assert [name for name in named(NOT_THE_TOWNS) if name not in acting] == []
+
+
+def test_nothing_fills_the_reserve_yet(made: Catalogue) -> None:
+    """Its two stores have no cap rule yet, so that they would hold what any store opens with."""
+    reserve = {StoreId("game:reserve_meals"), StoreId("game:reserve_oil")}
+    into = {e.id for e in made.effects.values() if e.on is On.STORE and reserve & set(town_stores(e))}
+    every = Plan(made)
+    assert len(into) > 4
+    assert into & {*handed(made), *(e.id for e in (*firing(every), *every.even, *every.nightly))} == set()
 
 
 def test_nothing_that_is_owed_fires(made: Catalogue) -> None:

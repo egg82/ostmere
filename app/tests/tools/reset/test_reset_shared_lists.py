@@ -21,7 +21,7 @@ def test_a_split_list_is_read_whole_and_in_order(tmp_path: Path) -> None:
         shared(tmp_path, "gone")
 
 
-@pytest.mark.parametrize("key", ["on", "op", "of", "per", "scope", "for"])
+@pytest.mark.parametrize("key", ["on", "op", "of", "per", "scope", "for", "in"])
 def test_a_rate_that_acts_on_something_unlisted_is_found(key: str) -> None:
     sheets = copy.deepcopy(SHEETS)
     rate: Record = sheets[0]["rates"][0]
@@ -54,3 +54,44 @@ def test_a_caption_with_no_sound_to_tell_of_is_found(change: Record) -> None:
     if change.get("sound", "") is None:
         del played["sound"]
     assert f"{sheets[0].id}: screen {played['id']}: a caption goes on a sound that plays, in words" in fields.problems(sheets, ROOT)
+
+
+def test_a_page_word_that_is_there_twice_is_found() -> None:
+    ui = shared(ROOT, "ui-words")
+    assert list(fields.twice(ui)) == []
+    again = next(w for w in ui if w["kind"] == "heading")
+    assert list(fields.twice([*ui, {**again, "kind": "state"}])) == [f"ui-words: {again['id']} is there more than once, as heading, state"]
+
+
+def test_a_person_left_as_before_with_nothing_before_is_found() -> None:
+    sheets = copy.deepcopy(SHEETS)
+    first: Record = next(p for p in reversed(sheets[0]["people"]) if p["day"])
+    for person in sheets[0]["people"]:
+        if person["person"] == first["person"] and person["day"]:
+            person["day"]["before"] = {"spot": "day"}
+    assert any(f"{first['person']}: no earlier day to read its spot from" in found for found in fields.problems(sheets, ROOT))
+
+
+def test_a_rate_or_an_answer_that_names_no_rate_of_its_own_sheet_is_found() -> None:
+    sheets = copy.deepcopy(SHEETS)
+    sheet = next(s for s in sheets if s["rates"] and s["offers"])
+    rate, offer = sheet["rates"][0], sheet["offers"][0]
+    rate["after"] = {"rate": rate["id"], "days": 0}
+    offer["answers"][0]["claimed_by"] = "no_such"
+    found = fields.problems(sheets, ROOT)
+    assert f"{sheet.id}: rate {rate['id']}: it can't pay after {rate['after']}" in found
+    assert f"{sheet.id}: offer {offer['id']}: no rate here called no_such" in found
+
+
+@pytest.mark.parametrize(("change", "wrong"), [
+    ({"share_to": "no_such"}, "its share can't go to no_such, which is no standing card"),
+    ({"share_to": "scavenge", "retired_by": None}, "its share can't go on, because nothing retires it"),
+    ({"share_to": [{"when": "seen:no_such", "card": "scavenge"}]}, "no_such"),
+])
+def test_a_share_that_goes_on_to_nothing_is_found(change: Record, wrong: str) -> None:
+    sheets = copy.deepcopy(SHEETS)
+    card: Record = next(c for c in sheets[0]["play"] if "share_to" in c)
+    card.update(change)
+    if change.get("retired_by", "") is None:
+        del card["retired_by"]
+    assert any(f"card {card['id']}: " in x and wrong in x for x in fields.problems(sheets, ROOT))

@@ -12,7 +12,7 @@ type Rows = dict[str, list[tuple[str, dict[str, Any]]]]
 
 ATOM = re.compile(r"[A-Za-z_][\w.\-]*(?::[\w.\-]+)?(?:\s*(?:!=|>=|<=|=|<|>)\s*[\w.\-]+)?")
 CONDITIONS = {"when", "until", "opens", "ends", "fixed", "odds_known", "retired_by", "joins", "leaves", "held", "waits"}
-CASES = {"inputs": "inputs", "work_hh": "work_hh", "skill": "skill", "hours_out": "hours", "odds": "odds", "slots": "slots",
+CASES = {"inputs": "inputs", "work_hh": "work_hh", "skill": "skill", "hours_out": "hours", "odds": "odds", "slots": "slots", "share_to": "card",
          "values": "values", "cost": "cost", "grey": "line", "source": "source"}
 """A field that may be a list of cases, and the key its value has in one."""
 DRAWN = {"spot": "spot", "caption": "caption"}
@@ -22,7 +22,7 @@ NUMBERS = {"amount", "work_hh", "hours", "odds", "slots", "seq", "stones", "days
 NOTES = {
     "stretch": "hands_per_visit hands_source visits limit tinker starts_with title",
     "states": "about read_later", "beats": "where picture serves", "offers": "where serves",
-    "play": "source who_words", "lines": "from", "rates": "what source from", "crews": "source", "people": "job sprite",
+    "play": "source who_words", "lines": "from", "rates": "what source", "crews": "source", "people": "job sprite",
     "scene": "at art", "screen": "why sound", "handover": "from", "pages": "why", "pictures": "shows art", "pieces": "shows how",
     "spots": "when during", "ui-words": "where serves from", "sum-names": "means", "bill": "", "sums": "",
 }

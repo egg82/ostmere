@@ -30,7 +30,7 @@ def store_of(made: Catalogue, name: str) -> str:
     return store
 
 
-@pytest.mark.parametrize("name", ["iii-9/r_reserve_kept", "iv-7/r_oil_floor", "iv-4/r_lens_crates", "iv-5/r_row_jars",
+@pytest.mark.parametrize("name", ["iii-9/r_reserve_kept", "iii-9/r_reserve_margin", "iii-9/r_reserve_grown", "iv-7/r_oil_floor", "iv-4/r_lens_crates", "iv-5/r_row_jars",
                                   "iv-5/r_oil_start", "iii-9/r_feast_reserve", "iv-7/r_oil_floor_raised"])
 def test_the_count_of_another_store_leaves_the_towns_alone(made: Catalogue, name: str) -> None:
     store = store_of(made, name)

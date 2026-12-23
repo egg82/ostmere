@@ -20,6 +20,8 @@ from .state import CardState, Economy, Trip
 
 OPENS_WITH = Fraction(36)
 """What a store holds before a rate says otherwise (content/reset/sheets/format.md, "Rates")."""
+A_MEAL = {StoreId("roots"): Fraction(2)}
+"""How much of a store makes one meal, where a rate counts it in meals (i-4/r_cellar_roots)."""
 EATS = Fraction(1, 4)
 """Meals an hour for each mouth (the same, "Standing cards")."""
 MOUTHS, MEALS, DRY_WOOD, LAMP_OIL = ConsumerId("game:mouths"), StoreId("meals"), StoreId("dry_wood"), StoreId("lamp_nights")
@@ -203,13 +205,16 @@ def _worked(town: Town, card: Card, hands: Fraction) -> Use | None:
 
 
 def cap(town: Town, store: StoreId) -> int:
-    """In engine units. The most that any rate sets, then what adds to it and multiplies it, and never less than the largest
+    """In engine units. The most that any rate sets, then what adds to it and multiplies it, then the cellar's room, and never less than the largest
     single cost asked of the store now (format.md, "Rates"). The season's bill is one cost too: item E10."""
     told = [e for e in town.plan.caps.get(store, ()) if acts(town, e)]
     of = {op: [e.amount for e in told if e.op is op and isinstance(e.amount, Fraction)] for op in Do}
     held = max(of[Do.SET], default=OPENS_WITH) + sum(of[Do.ADD], NONE) - sum(of[Do.TAKE], NONE)
     for by in of[Do.TIMES]:
         held *= by
+    for e in town.plan.cellar.get(store, ()):
+        if acts(town, e) and isinstance(e.amount, Fraction):
+            held += e.amount * (A_MEAL[store] if e.unit == "meals" else WHOLE)
     return int(max(held, town.asked.get(store, NONE)) * QUANTITY_SCALE)
 
 

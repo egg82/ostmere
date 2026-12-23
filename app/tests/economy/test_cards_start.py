@@ -151,7 +151,7 @@ def test_what_the_player_does_waits_for_the_tap_whatever_it_costs() -> None:
 
 def test_the_three_that_nobody_is_sent_on_finish_as_they_open_in_order() -> None:
     names = ("near_walk", "far_walk", "door_fight")
-    loop = begun(holding(), small(cards=tuple(job(name=n, outcomes=ROLLS) for n in names)))
+    loop = begun(holding(), small(cards=tuple(job(name=n, outcomes=ROLLS, at_once=True) for n in names)))
     assert {ends(loop, 1).card for _ in names} == set(names) and loop.economy.time == 0
 
 

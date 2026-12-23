@@ -27,6 +27,8 @@ class On(Enum):
     SPLIT = "split"
     TOP = "top"
     WORTH = "worth"
+    FLOOR = "floor"
+    """The least a store is drawn down to."""
     SHOWN = "shown"
     """Only printed. Kept because a line's sum may read its amount."""
 
@@ -205,6 +207,27 @@ class Instead:
     reaches: tuple[Target, ...]
 
 
+class Holder(Enum):
+    """What a cap is the cap of when that isn't the town's store. What such a thing holds is its own."""
+
+    WALK_BAG = "walk_bag"
+    POOL = "pool"
+    CACHE = "cache"
+    LAMP_CAN = "lamp_can"
+    HEARTH_STACK = "hearth_stack"
+    ROAD_END = "road_end"
+    CELLAR = "cellar"
+    """Room on top of the store's own."""
+
+
+@dataclass(frozen=True)
+class After:
+    """It pays at this many dawns after the hours of `rate` are worked off."""
+
+    rate: EffectId
+    days: int
+
+
 @dataclass(frozen=True)
 class Effect:
     id: EffectId
@@ -250,3 +273,14 @@ class Effect:
     as_they_leave: bool = False
     """What a party takes along comes out of the store as it leaves, as far as there is any, and keeps nobody at home. Without
     this it is counted as the card ends."""
+    held_in: Holder | None = None
+    """The sheets' `in`, on a CAP."""
+    every: int = 1
+    """With DAY: it acts at every so many dawns, all of `amount` at once."""
+    out_of: StoreId | None = None
+    """The sheets' `from`: the store that `amount` comes out of."""
+    pool: EffectId | None = None
+    """The rate that says how much this one can move in all."""
+    after: After | None = None
+    goes_out_with: EffectId | None = None
+    """Where an empty store shuts what burns, this goes out beside that one (StateDef.goes_out)."""

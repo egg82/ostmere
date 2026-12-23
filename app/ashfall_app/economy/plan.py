@@ -7,7 +7,7 @@ from functools import cached_property, lru_cache
 from ..design.cards import Card
 from ..design.catalogue import Catalogue
 from ..design.conditions import Condition
-from ..design.effects import CardTarget, Do, Effect, Measured, On, Per, PlaceTarget, StoreTarget
+from ..design.effects import CardTarget, Do, Effect, Holder, Measured, On, Per, PlaceTarget, StoreTarget
 from ..design.ids import EffectId, PlaceId, StateId
 from ..engine.core.ids import CardId, StoreId
 from .stages import goes
@@ -26,7 +26,7 @@ OWN_STORES = {(PlaceId("post"), StoreId("charcoal")), (PlaceId("post"), StoreId(
 """A place and what it keeps in a store of its own. Item S3 gives them those stores (EN117); until then their flows and caps
 stand still, and never touch the town's."""
 OWED_RATES: Mapping[str, tuple[str, ...]] = {
-    "L3c": ("iii-8/r_clay_load", "iii-9/r_reserve_kept", "iii-9/r_reserve_draw", "iv-7/r_oil_floor"),
+    "L3": ("iii-9/r_reserve_draw",),
     "E3": ("iv-3/r_unpick_arcana",),
     "E5": ("iv-2/r_clerks_bed", "iv-3/r_water_bed", "iv-3/r_bedstones_low", "iv-3/r_bedstones_full"),
     "E10": ("ii-2/r_site_elk_spoils", "i-6/r_ash_beds", "ii-6/r_frost_beds", "i-3/r_lye_cover", "iii-5/r_melt_small", "iii-5/r_melt_next",
@@ -40,26 +40,25 @@ OWED_RATES: Mapping[str, tuple[str, ...]] = {
            "ii-2/r_patch_used", "ii-4/first_cart/pays/0", "iii-6/carry_post/pays/0"),
     "S4": ("iii-4/r_deep_paper", "iii-5/r_sacks_saved", "iii-8/r_first_goods", "iii-8/r_run_oil", "iii-8/r_run_ruddle", "iii-8/r_haul_melt",
            "iii-8/r_haul_dig", "iii-8/r_fed_bed", "iii-8/r_fed_bed_low", "iii-8/r_fed_pans_low", "iv-1/r_sheet_load", "iv-1/r_clerk_load",
-           "iv-1/r_run_more", "iv-1/r_run_less", "iv-1/r_run_gut_more", "iv-1/r_run_gut_less", "iv-1/r_run_again", "iv-2/r_clerks_load",
+           "iv-1/r_run_more", "iv-1/r_run_less", "iv-1/r_run_gut_more", "iv-1/r_run_gut_less", "iv-1/r_run_again",
            "iv-3/r_water_load", "iv-4/r_letter_space", "iv-6/r_deep_trip", "iv-6/r_water_shut", "iv-6/r_cold_shut", "ii-5/r_hair_pelt",
            "ii-5/r_hair_ward", "ii-2/r_fog_food", "iv-1/price_run/pays/0"),
     "S5": ("iv-2/r_cold_paper", "iv-3/r_water_cold_paper", "ii-1/r_fish_back", "iv-4/r_lens_crates", "iv-4/r_lens_crate", "iv-5/r_row_jars",
            "iv-6/r_cold_burn_wood"),
-    "S6": ("iii-1/r_flats", "iii-8/r_bundles_rot", "v-2/r_gully_cauk", "v-3/r_lit_cauk", "v-5/r_house_far_cauk", "v-5/r_crock_keep",
+    "S6": ("iii-8/r_bundles_rot", "v-2/r_gully_cauk", "v-3/r_lit_cauk", "v-5/r_house_far_cauk", "v-5/r_crock_keep",
            "v-5/r_crock_gone"),
     "S7": ("after-the-ending/r_lead_roof", "after-the-ending/r_rim_half"),
 }
 """Rates that nothing does yet, by the item that brings each, beside those that economy/owners.py counts by kind. An item takes its
 own off as it builds them, and none is ever added."""
 NOT_THE_TOWNS: Mapping[str, tuple[str, ...]] = {
-    "the sheets' own floor": ("iii-9/r_floor", "iii-9/r_floor_none"),
-    "L3c": ("iii-7/r_hoard_most", "iii-9/r_feast_reserve", "iv-7/r_oil_floor_raised"),
+    "L3": ("iii-9/r_reserve_kept", "iii-9/r_reserve_margin", "iii-9/r_reserve_grown", "iii-9/r_feast_reserve",
+           "iv-7/r_oil_floor", "iv-7/r_oil_floor_raised"),
     "S3": ("iii-5/r_home_pool",),
-    "S4": ("i-7/r_stew_carry", "ii-2/r_cache_food", "ii-5/r_hair_hold"),
-    "S5": ("ii-1/r_pool_holds", "iii-6/r_read_wrappers"),
+    "S5": ("iii-6/r_read_wrappers",),
 }
-"""Rates that read as if they were a town store's, and are of something else: a load, a pool, a floor or the reserve. Each
-with the item whose it is. No field in the sheets tells them apart."""
+"""Rates that read as if they were a town store's, and are of something else: a load, a pool or the reserve, whose two stores
+have no cap rule yet, so that nothing fills them. Each with the item whose it is."""
 AS_THEY_LEAVE = frozenset(EffectId(name) for name in ("ii-7/r_strip_meat", "iv-1/r_clerk_bread", "iv-2/r_cold_bread"))
 """Rates that stand for `as_they_leave` until the sheets have that field."""
 LATER = frozenset(EffectId(name) for table in (OWED_RATES, NOT_THE_TOWNS) for names in table.values() for name in names)
@@ -82,7 +81,7 @@ class Plan:
     @cached_property
     def even(self) -> tuple[Effect, ...]:
         """Amounts that run by the hour, day or week."""
-        return tuple(e for e in self._flows if e.per in HOURS and e.per is not Per.NIGHT and e.unit is None)
+        return tuple(e for e in self._flows if e.per in HOURS and e.per is not Per.NIGHT and e.unit is None and e.every == 1)
 
     @cached_property
     def nightly(self) -> tuple[Effect, ...]:
@@ -141,10 +140,16 @@ class Plan:
     def caps(self) -> Mapping[StoreId, tuple[Effect, ...]]:
         out: dict[StoreId, tuple[Effect, ...]] = {}
         for e in self._brought:
-            if e.on is On.CAP and e.per in CAPS and e.unit is None:
+            if e.on is On.CAP and e.per in CAPS and e.unit is None and e.held_in is None:
                 for store in town_stores(e):
                     out[store] = (*out.get(store, ()), e)
         return out
+
+    @cached_property
+    def cellar(self) -> Mapping[StoreId, tuple[Effect, ...]]:
+        """What the cellar holds of each store, on top of the store's own cap."""
+        kept = [e for e in self._brought if e.on is On.CAP and e.held_in is Holder.CELLAR]
+        return {store: tuple(e for e in kept if store in town_stores(e)) for e in kept for store in town_stores(e)}
 
     @cached_property
     def standing(self) -> tuple[Card, ...]:
@@ -200,7 +205,7 @@ NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), StoreId("cart_
 def fires(effect: Effect) -> bool:
     """It is `once`, or `each` time a card finishes, or for each thing a standing card uses or makes. Any other waits for something
     that no card does, such as a raid or a state's count going up."""
-    if set(town_stores(effect)) & NO_STORE:
+    if set(town_stores(effect)) & NO_STORE or effect.out_of is not None or effect.after is not None:
         return False
     if effect.per is Per.ONCE:
         return True

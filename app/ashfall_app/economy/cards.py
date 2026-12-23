@@ -60,15 +60,11 @@ def _short(town: Town, card: Card) -> bool:
     return any(n - pile.get(store, 0) > amount_in(town.economy, store) for store, n in asks(town, card, _goes_now(town, card)).items())
 
 
-AT_ONCE = frozenset(CardId(c) for c in ("near_walk", "far_walk", "door_fight"))
-"""Cards that stand for `at_once` (EN109) until the sheets have that field."""
-
-
 def _taps(card: Card, facts: Facts) -> bool:
     """A card with stages that the player does, and one whose outcome a crew brings, wait to be sent (ruling 339). A party's own is
     whoever picks it."""
     mine = card.stages is not None and isinstance(card.doer, ByCrew) and card.doer.crew == PersonTarget(PLAYER)
-    rolls = bool(card.outcomes) and isinstance(card.doer, ByCrew) and not (card.at_once or card.id in AT_ONCE)
+    rolls = bool(card.outcomes) and isinstance(card.doer, ByCrew) and not card.at_once
     return not card.at_dawn and (mine or rolls or bool(own_days(card, facts)))
 
 
