@@ -14,14 +14,16 @@ frame = ["posts", "line 4 54 55 2 wood", "line 4 55 55 3 wooddark", "line 55 2 1
 walls = ["frame", "_house"]
 half_thatch = ["walls", "_thatched | sub 0 0 56 96"]
 half_plank = ["walls", "_gable | swap grey+blue+green greywood | sub 0 0 56 96"]
-low_whole = ["1 | sub 2 78 36 30 | at 0 58", "1 | sub 2 78 20 30 | flip | at 34 58", "1 | sub 2 14 46 64 | size 54 64"]
+_low_top = ["1 | sub 2 14 22 16 | at 0 55", "1 | sub 8 14 34 16 | row 2 34 | at 22 55", "1 | sub 24 14 22 16 | at 89 55"]
+_low_eave = ["1 | sub 2 54 22 25 | at 0 71", "1 | sub 8 54 34 25 | row 2 34 | at 22 71", "1 | sub 24 54 22 25 | at 89 71"]
+low_whole = ["_house", "_low_top", "_low_eave"]
 under_earth = "clay_heap.heap"
 loft_timber = ["pole_bridge.planks", "roof_props.prop | turn | each 2,-7 6,-3"]
 hall_posts = ["posts", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
 hall_frame = ["frame", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
 hall_walls = ["walls", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
 hall_half_thatch = ["half_thatch", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
-hall_low = ["low_whole | at 28 32", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
+hall_low = ["low_whole", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
 thatch_walls = ["walls", "rect 1 1 ink | fade 0.004 | each 0,0 108,119"]
 
 [cellar]
