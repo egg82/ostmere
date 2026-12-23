@@ -722,7 +722,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s01",
@@ -751,7 +753,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s02",
@@ -775,7 +779,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s03",
@@ -824,7 +830,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s04",
@@ -848,7 +856,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s05",
@@ -877,7 +887,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s06",
@@ -906,7 +918,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s07",
@@ -930,7 +944,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s08",
@@ -954,7 +970,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s09",
@@ -988,7 +1006,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s10",
@@ -1012,7 +1032,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s11",
@@ -1036,7 +1058,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s12",
@@ -1065,7 +1089,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s13",
@@ -1094,7 +1120,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s14",
@@ -1118,7 +1146,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s00",
@@ -1150,7 +1180,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s01",
@@ -1182,7 +1214,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s02",
@@ -1214,7 +1248,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s03",
@@ -1246,7 +1282,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s00",
@@ -1278,7 +1316,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s01",
@@ -1310,7 +1350,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s02",
@@ -1342,7 +1384,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s03",
@@ -1374,7 +1418,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    }
   ],
   "skills": [
@@ -2598,6 +2644,10 @@
    {
     "word": "rate_none",
     "text": "Nothing is changing it."
+   },
+   {
+    "word": "wood_out",
+    "text": "No dry wood. Out: {list}. It all lights again as soon as there's some to burn."
    },
    {
     "word": "not_counted",

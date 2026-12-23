@@ -1,4 +1,4 @@
-"""The rates that fire: `once` as its `when` first holds, and `each` as its card finishes, after its marks. A card's own
+"""The rates that fire: `once` as its `when` first holds, or each time that it comes to hold, and `each` as its card finishes, after its marks. A card's own
 pays come from the story, which reads their `when` after the marks, and go through changes.pay."""
 from dataclasses import dataclass, replace
 from fractions import Fraction
@@ -34,7 +34,11 @@ def fired(town: Town) -> Economy:
             town = _by(town, effect)
             economy = town.economy
             town = replace(town, economy=replace(economy, spent={**economy.spent, effect.id: 1}))
-    for effect in town.plan.owed_once:
+    for effect in town.plan.owed_anew:
+        if effect.id in town.economy.spent and not acts(town, effect):
+            spent = {e: n for e, n in town.economy.spent.items() if e != effect.id}
+            town = replace(town, economy=replace(town.economy, spent=spent))
+    for effect in (*town.plan.owed_once, *town.plan.owed_anew):
         if effect.id not in town.economy.spent and acts(town, effect):
             economy = owe(town, effect)
             town = replace(town, economy=replace(economy, spent={**economy.spent, effect.id: 1}))

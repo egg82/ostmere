@@ -153,6 +153,10 @@ class Event:
     """The state whose change it is, for a question, a setting changed over or a state going up."""
 
 
+COMES_TO_HOLD = Event("game:comes_to_hold")
+"""Each time the rate's own `when` comes to hold."""
+
+
 type Who = PersonTarget | CrewTarget | StateTarget
 """People a card names. A state is whoever its value names, and nobody while it has none."""
 

@@ -226,7 +226,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s01",
@@ -250,7 +252,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s02",
@@ -268,7 +272,9 @@
     "empties_at": null,
     "sources": [],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s03",
@@ -297,7 +303,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s04",
@@ -321,7 +329,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s05",
@@ -345,7 +355,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s06",
@@ -358,7 +370,53 @@
     "empties_at": null,
     "sources": [],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
+   },
+   {
+    "store": "s07",
+    "name": "biscuits",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 64800000,
+     "rate": 0,
+     "limit": null
+    },
+    "cap": null,
+    "fills_at": null,
+    "empties_at": null,
+    "sources": [],
+    "made_by": [],
+    "split": [],
+    "rated": false,
+    "went_out": []
+   },
+   {
+    "store": "s08",
+    "name": "lamp wicks",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 0,
+     "rate": 0,
+     "limit": 144000000
+    },
+    "cap": 144000000,
+    "fills_at": null,
+    "empties_at": null,
+    "sources": [],
+    "made_by": [],
+    "split": [],
+    "rated": true,
+    "went_out": [
+     "the porch lamp",
+     "the stove",
+     "the kiln"
+    ]
    }
   ],
   "skills": [
@@ -1582,6 +1640,10 @@
    {
     "word": "rate_none",
     "text": "Nothing is changing it."
+   },
+   {
+    "word": "wood_out",
+    "text": "No dry wood. Out: {list}. It all lights again as soon as there's some to burn."
    },
    {
     "word": "not_counted",

@@ -3,7 +3,8 @@ from collections.abc import Iterable
 
 from ...economy.steps import Landing
 from ...game.actions import OrderList
-from ...game.screen import SeasonView, View
+from ...game.screen import View
+from ...game.told import SeasonView
 from ...game.work import REST, Named
 from . import around, days, view, work
 from .answers import BookShown
@@ -80,7 +81,7 @@ def _store(n: Names, v: View, i: int) -> around.Store:
         store=s.store, name=n(Named.STORE, s.store), at_place=None if s.place is None else n.thing(Named.PLACE, s.place),
         new=s.new, now=None if s.now is None else n.motion(s.now), cap=s.cap, fills_at=s.fills_at, empties_at=s.empties_at,
         sources=[around.Source(source=k, name=n(Named.SOURCE, REST if k is None else k), rate=r) for k, r in s.sources], made_by=list(s.made_by),
-        split=[around.Split(consumer=k, name=n(Named.CONSUMER, k), share=bp) for k, bp in s.split],
+        split=[around.Split(consumer=k, name=n(Named.CONSUMER, k), share=bp) for k, bp in s.split], rated=s.rated, went_out=list(s.went_out),
     )
 
 

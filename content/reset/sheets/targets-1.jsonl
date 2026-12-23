@@ -51,6 +51,7 @@
 {"field": "for", "phrase": "dimmed_lamp", "kind": "measured", "ids": ["game:road_lamps_dimmed"]}
 {"field": "for", "phrase": "elk killed", "kind": "card", "ids": ["iii-5/drive_elk"]}
 {"field": "for", "phrase": "fallen_section", "kind": "state", "ids": ["fallen_n"]}
+{"field": "for", "phrase": "far_pair_dark", "kind": "event", "ids": ["game:comes_to_hold"]}
 {"field": "for", "phrase": "feed a day", "kind": "state", "ids": ["feeds"]}
 {"field": "for", "phrase": "first of book_fund, book_crew, book_survey", "kind": "card", "ids": ["v-4/book_fund", "v-4/book_crew", "v-4/book_survey"]}
 {"field": "for", "phrase": "five loads", "kind": "measured", "ids": ["game:five_road_loads"]}
@@ -434,8 +435,6 @@
 {"field": "of", "phrase": "loads", "kind": "store", "ids": ["loads"]}
 {"field": "of", "phrase": "long_poles", "kind": "store", "ids": ["long_poles"]}
 {"field": "of", "phrase": "loose_cauk", "kind": "card", "ids": ["v-2/loose_cauk"]}
-{"field": "of", "phrase": "lost_binding", "kind": "state", "ids": ["lost_binding"]}
-{"field": "of", "phrase": "lost_stones", "kind": "state", "ids": ["lost_stones"]}
 {"field": "of", "phrase": "lucy", "kind": "person", "ids": ["lucy"]}
 {"field": "of", "phrase": "marian", "kind": "person", "ids": ["marian"]}
 {"field": "of", "phrase": "mark", "kind": "measured", "ids": ["game:mark"]}
@@ -485,7 +484,6 @@
 {"field": "of", "phrase": "peat", "kind": "store", "ids": ["peat"]}
 {"field": "of", "phrase": "pelts", "kind": "store", "ids": ["pelts"]}
 {"field": "of", "phrase": "piece_home", "kind": "state", "ids": ["piece_home"]}
-{"field": "of", "phrase": "placed_home", "kind": "state", "ids": ["placed_home"]}
 {"field": "of", "phrase": "player", "kind": "person", "ids": ["player"]}
 {"field": "of", "phrase": "player_is", "kind": "state", "ids": ["player_is"]}
 {"field": "of", "phrase": "pool_fish", "kind": "card", "ids": ["iii-7/pool_fish"]}

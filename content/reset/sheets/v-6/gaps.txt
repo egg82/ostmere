@@ -22,7 +22,7 @@ Pick 3 is o_hand, pick 5 is road_hold. The lamps and the 96 are proposed; the 84
 taken off | lamps, pick 5 beacon | lamps, plain, carry or lodge | costs | there to take with
 the beds | 1 | 0 | a sowing: 84 meals | the first working on the beds, or pick 3 quick and still_barley
 the stones at the end | 2 | 0 | 72 hand-hours, a crew a day late | pick 3 ember, or a chain with the warm wall
-what it feeds first | 3 | 0 | 96 hand-hours, bound again | the first working at the forge, the gallery or the post
+what it feeds first | 3 | 0 | 24 of the player's hand-hours, bound again | the first working at the forge, the gallery or the post
 nothing (or stand) | 0 | 0 | whatever is last on the working at home goes unfed (night_last) | always
 pick 3 lamp: the last thing is the causeway's lamps, so standing costs nothing at home, and the lamps back can light the causeway on any pick 5.
 Does one win in every row? No. Beacon, one dark: the beds do it, or somebody on the far road does it for nothing. Beacon, five dark, somebody there: the first thing leaves two, both safe; the beds leave four, two of them on odds. Beacon, nobody there: only one dark can be cleared by the beds, and three need the dearest. Off a beacon road it changes no lamp on the cold road, only what goes cold at home, and there the beds are the cheapest wherever there are any.
@@ -92,6 +92,7 @@ GAPS
    Ruled (design session 53): yes.
 2. What an order taken off gives back in lamps has no source. Proposed: beds 1, stones 2, what it feeds first 3, and 96 hand-hours to bind that again.
    Ruled (design session 53): yes, with the 96. The real game's cards show the count of lamps before anything is picked.
+   Ruled (design session 73): binding again is a day of the player's, 24 hand-hours, in place of the 96.
 3. Which lamps come back first where a working lights both the causeway and the cold road? Proposed: the sheet counts them for both, since a dark causeway stops everything; the real game's order cards decide.
    Ruled (design session 53): yes.
 4. feed takes a second thing off, the cheapest that isn't lost already (feed_item). Proposed: yes, and the card names it before it's picked. With nothing left it's grey.
@@ -276,6 +277,7 @@ GAPS
    Ruled (design session 53): yes.
 24. r_stand_* are v-5's and never end by themselves. Proposed: r_home_again stands in place of them from placed_home. placed_out is left as it is, because the night's own states are worked out from it and the close reads them.
    Ruled (design session 53): yes.
+   Ruled (design session 73): the r_stand_ rates are only shown, since whoever is away is out of the town, so r_home_again is gone.
 25. FORMAT: every chosen fight's card must say what a death costs under Sorrel, and a later sheet can't add a line to an older card. Smallest change: a line slot `card:*`, with a `when`, that plays on every card whose outcome can kill the player. Until then the words are screen.v6.death.
    Ruled (design session 53): yes, in the game. The sheets keep screen.v6.death, and say in its `why` that it goes on every such card.
 26. Hugh carried home hurt while Alexander or Giles stood beside him: the second one comes in on the second day alone. Proposed: yes, and the line says who they were with.

@@ -1,7 +1,8 @@
 """The rates that don't act yet, each by id."""
 from collections.abc import Mapping
 
-from ...design.ids import EffectId
+from ...design.effects import Effect, PlaceTarget, StoreTarget
+from ...design.ids import EffectId, PlaceId
 from ...engine.core.ids import StoreId
 
 OWED_RATES: Mapping[str, tuple[str, ...]] = {
@@ -41,3 +42,13 @@ LATER = frozenset(EffectId(name) for table in (OWED_RATES, NOT_THE_TOWNS) for na
 """None of these acts."""
 POOLS = frozenset({StoreId("game:near_trees"), StoreId("game:chandlery_jars")})
 """What stands somewhere and is only ever carried off. Its rate says how many there were, and none of it is in the town's stores."""
+OWN_STORES = {(PlaceId("post"), StoreId("charcoal")), (PlaceId("post"), StoreId("meals"))}
+"""A place and what it keeps in a store of its own. Item S3 gives them those stores (EN117); until then their flows and caps
+stand still, and never touch the town's."""
+
+
+def town_stores(effect: Effect) -> tuple[StoreId, ...]:
+    """The town's stores an effect reaches."""
+    places = [w.place for w in effect.within if isinstance(w, PlaceTarget)]
+    return tuple(t.store for t in effect.reaches if isinstance(t, StoreTarget) and t.store not in POOLS
+                 and not any((place, t.store) in OWN_STORES for place in places))

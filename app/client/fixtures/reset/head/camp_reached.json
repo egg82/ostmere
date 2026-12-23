@@ -244,7 +244,9 @@
     "made_by": [
      "c00"
     ],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s01",
@@ -275,7 +277,9 @@
     "made_by": [
      "c01"
     ],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s02",
@@ -306,7 +310,9 @@
     "made_by": [
      "c02"
     ],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s03",
@@ -332,7 +338,9 @@
     "made_by": [
      "c03"
     ],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s04",
@@ -363,7 +371,9 @@
     "made_by": [
      "c04"
     ],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s05",
@@ -394,7 +404,9 @@
     "made_by": [
      "c05"
     ],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s06",
@@ -434,7 +446,9 @@
       "name": "The back shed",
       "share": 4000
      }
-    ]
+    ],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s07",
@@ -468,7 +482,9 @@
     "made_by": [
      "c07"
     ],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    }
   ],
   "skills": [
@@ -1732,6 +1748,10 @@
    {
     "word": "rate_none",
     "text": "Nothing is changing it."
+   },
+   {
+    "word": "wood_out",
+    "text": "No dry wood. Out: {list}. It all lights again as soon as there's some to burn."
    },
    {
     "word": "not_counted",

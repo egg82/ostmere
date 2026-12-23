@@ -215,7 +215,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    }
   ],
   "skills": [
@@ -1439,6 +1441,10 @@
    {
     "word": "rate_none",
     "text": "Nothing is changing it."
+   },
+   {
+    "word": "wood_out",
+    "text": "No dry wood. Out: {list}. It all lights again as soon as there's some to burn."
    },
    {
     "word": "not_counted",

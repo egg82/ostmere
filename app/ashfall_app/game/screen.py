@@ -13,7 +13,7 @@ from ..engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .actions import Refusal
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
-from .told import CampView, EndedView, EndView, FeltView, HomeSpoken, HurtView, Link, NoteView, OpenView, PartView, SceneView, Spoken
+from .told import CampView, EndedView, EndView, FeltView, HomeSpoken, HurtView, Link, NoteView, OpenView, PartView, SceneView, SeasonView, Spoken
 from .work import (
     CardChange,
     CardGroup, CardTap,
@@ -49,6 +49,10 @@ class StoreView:
     new: bool
     camp: bool = False
     """Drawn as the camp's bar (`View.camp`), and as no store."""
+    rated: bool = True
+    """False for hours and carts, which are no store to the player: only how much is left (525)."""
+    went_out: tuple[str, ...] = ()
+    """The words for what has gone out for want of it, in the order it went (477)."""
 
 
 @dataclass(frozen=True)
@@ -210,18 +214,6 @@ class RaidView:
     guards: tuple[StateId, ...]
     guard_rows: tuple[GuardView, ...]
     """Every guard the road can have, those in `guards` being on."""
-
-
-@dataclass(frozen=True)
-class SeasonView:
-    """SC45."""
-
-    name: str | None
-    changes: tuple[str, ...]
-    next: str | None
-    """From the sign on."""
-    days_left: int | None
-    """At most. None: nothing is counting, and the card says so."""
 
 
 @dataclass(frozen=True)

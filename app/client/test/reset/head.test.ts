@@ -87,9 +87,11 @@ assert.equal((await page(["head/bare"])).root.querySelector('.head-tile[data-car
 p = await page(["head/ends"]);
 const rows = p.root.querySelectorAll(".store-row");
 const part = (s: string): string[] => rows.map((r) => { const n = r.querySelector(s)!; return n.hidden ? "" : n.textContent; });
-assert.deepEqual(part(".store-lasts"), ["empty", "full", "", "", "", "empty in 63 days", "Not counted yet"]);
+assert.deepEqual(part(".store-lasts"), ["empty", "full", "", "", "", "empty in 63 days", "Not counted yet", "",
+  "No dry wood. Out: the porch lamp, the stove, and the kiln. It all lights again as soon as there's some to burn."]);
 assert.deepEqual(part(".rate-words").slice(0, 6), ["\u22120.5 an hour", "+1.3 an hour", "steady", "steady", "+5 an hour", "\u22120.004 an hour"]);
-assert.deepEqual(part(".store-have"), ["0 / 40", "40 / 40", "7 / 40", "9 / 40", "1204", "6 / 40", ""]);
+assert.deepEqual(part(".store-have"), ["0 / 40", "40 / 40", "7 / 40", "9 / 40", "1204", "6 / 40", "", "18", "0 / 40"]);
+assert.ok([".store-rate", ".rate-list"].every((s) => rows[7]!.querySelector(s)!.hidden), "hours and carts have no rate");
 assert.ok([".store-have", ".store-rate", ".rate-list"].every((s) => rows[6]!.querySelector(s)!.hidden));
 assert.deepEqual(rows[2]!.querySelectorAll(".rate-list > li").map((n) => n.textContent), ["Nothing is changing it."]);
 

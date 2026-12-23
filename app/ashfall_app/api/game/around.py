@@ -63,6 +63,10 @@ class Store(Wire):
     made_by: list[Id]
     """The cards on screen that make it."""
     split: list[Split]
+    rated: bool
+    """False: hours or carts, so the page says how much is left and no rate."""
+    went_out: list[Words]
+    """What has gone out for want of it, in the order it went."""
 
 
 class Skill(Wire):

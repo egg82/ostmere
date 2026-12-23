@@ -2,7 +2,7 @@
 from collections.abc import Iterable, Mapping, Set
 from fractions import Fraction
 
-from ...design.effects import CardTarget, CrewTarget, Do, Effect, Flow, Measured, On, PersonTarget, Per, StateTarget, StoreTarget
+from ...design.effects import COMES_TO_HOLD, CardTarget, CrewTarget, Do, Effect, Flow, Measured, On, PersonTarget, Per, StateTarget, StoreTarget
 from ...design.ids import PLAYER, EffectId
 from ...engine.core.ids import CardId, StoreId
 
@@ -12,10 +12,6 @@ A_DAY = 24
 _IN_HOURS: Mapping[str | None, Fraction] = {"percent": Fraction(A_DAY, 100), "fraction": Fraction(A_DAY), "hand_hours": Fraction(1),
                                            "hours": Fraction(1), "days": Fraction(A_DAY), "people": Fraction(A_DAY),
                                            "people_days": Fraction(A_DAY), "evenings": Fraction(6)}
-OWED_BY_NOBODY = frozenset(EffectId(name) for name in (
-    "v-4/r_william_away", "v-5/r_stand_causeway", "v-5/r_stand_near", "v-5/r_stand_second", "v-5/r_stand_far"))
-"""Those that say what an absence takes: hands/people.py leaves whoever is away out of the town for as long.
-The sheets have no field for it."""
 
 
 def _on_the_town(effect: Effect) -> bool:
@@ -76,8 +72,13 @@ def owed_once(effect: Effect, trips: Set[CardId]) -> bool:
     """A rate that asks for hours once, or takes hours or a part of the day once (487) of whomever it names, or else of the town, and no
     answer's cost. One within a card that is a trip is the hours that the trip takes already."""
     if cost_in_hours(effect):
-        return effect.id not in OWED_BY_NOBODY and not any(isinstance(t, CardTarget) and t.card in trips for t in effect.within)
+        return not any(isinstance(t, CardTarget) and t.card in trips for t in effect.within)
     return effect.on is On.NEED and effect.per is Per.ONCE and effect.unit is None and effect.reaches == (StoreTarget(HAND_HOURS),)
+
+
+def owed_anew(effect: Effect) -> bool:
+    """Hours of whomever it names, each time its own `when` comes to hold (516)."""
+    return effect.per is Per.EACH and effect.each == (COMES_TO_HOLD,) and _takes_of_somebody(effect)
 
 
 def first_share(effect: Effect) -> bool:
@@ -87,7 +88,11 @@ def first_share(effect: Effect) -> bool:
 
 
 def cost_in_hours(effect: Effect) -> bool:
-    return effect.on in (On.SHARE, On.HOURS) and effect.per is Per.ONCE and _known(effect) and is_less(effect) and _on_somebody(effect)
+    return effect.per is Per.ONCE and _takes_of_somebody(effect)
+
+
+def _takes_of_somebody(effect: Effect) -> bool:
+    return effect.on in (On.SHARE, On.HOURS) and _known(effect) and is_less(effect) and _on_somebody(effect)
 
 
 def hours(effect: Effect) -> Fraction:

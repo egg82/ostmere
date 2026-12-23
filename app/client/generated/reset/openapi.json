@@ -4933,6 +4933,19 @@
             },
             "title": "Split",
             "type": "array"
+          },
+          "rated": {
+            "description": "False: hours or carts, so the page says how much is left and no rate.",
+            "title": "Rated",
+            "type": "boolean"
+          },
+          "went_out": {
+            "description": "What has gone out for want of it, in the order it went.",
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Went Out",
+            "type": "array"
           }
         },
         "required": [
@@ -4946,7 +4959,9 @@
           "empties_at",
           "sources",
           "made_by",
-          "split"
+          "split",
+          "rated",
+          "went_out"
         ],
         "title": "Store",
         "type": "object"
