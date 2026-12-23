@@ -40,7 +40,8 @@ class Cards:
             src.opened(at, src.when(r["when"]), *src.shut.get(name, ())), self.doer(r), r["stages"],
             src.cases(r["inputs"], "inputs", self.stores), src.cases(r["work_hh"], "work_hh", exact), skill,
             src.cases(r["hours_out"], "hours", int) if "hours_out" in r else None,
-            {n["stage"]: src.when(n["until"]) for n in r.get("needs", ())},
+            {stage: both(*(src.when(n["until"]) for n in r["needs"] if n["stage"] == stage))
+             for stage in dict.fromkeys(n["stage"] for n in r.get("needs", ()))},
             tuple((effect, stage) for effect, stage in paid if effect is not None), self.stores(r.get("brings", {})),
             tuple(Mark(src.when(m["when"]), read_sets(m["sets"])) for m in r.get("marks", ())),
             tuple(Outcome(OutcomeId(o["id"]), src.when(o.get("when")), src.cases(o["odds"], "odds", exact), read_sets(o["sets"]))
@@ -117,7 +118,8 @@ class Cards:
     def crew(self, at: str, r: Json) -> Crew:
         size = r["size"]
         return Crew(CrewId(r["crew"]), self.src.opened(at, self.src.when(r["when"])), PersonId(r["lead"]) if r["lead"] else None,
-                    tuple(self.member(m) for m in r["members"]), StateId(size) if isinstance(size, str) else size, people(r, "hold"))
+                    tuple(self.member(m) for m in r["members"]), StateId(size) if isinstance(size, str) else size, people(r, "hold"),
+                    StretchId(at))
 
     def named(self, name: str) -> EffectId | CardId | OfferId:
         """A bill's `<stretch>/<id>`: an effect keeps its stretch, a card or a question has none."""
