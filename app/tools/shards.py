@@ -1,9 +1,9 @@
-"""The five shards of CI's `tests` job (docs/engineering.md, "Fast from the start").
+"""The six shards of CI's `tests` job (docs/engineering.md, "Fast from the start").
 
-Run from app/: python -m tools.shards a|b|c|d|e [pytest args] runs one shard (what CI does);
+Run from app/: python -m tools.shards a|b|c|d|e|f [pytest args] runs one shard (what CI does);
                python -m tools.shards --check             exits 1 unless the shards together collect what one
                                                           unsharded run does (CI's `shards-cover` job).
-Shards A, C and D are named paths, dealt by measured time so each runs about the same, and E is the suites of the new game
+Shards A, C and D are named paths, dealt by measured time so each runs about the same, and E and F are the suites of the new game
 (issue 949), which grow with every item of its build; shard B is everything else, as an
 --ignore of those same paths, so a new test directory lands in B and nothing falls between the shards.
 """
@@ -13,12 +13,13 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
 
-SHARDS = "abcde"
+SHARDS = "abcdef"
 A_PATHS = ("tests/saves", "tests/web")
 A_LEAVES = ("tests/saves/catching_up",)   # under A_PATHS but shard D's
 C_PATHS = ("tests/rules", "tests/harness", "tests/api/wire")
 D_PATHS = ("tests/saves/catching_up", "tests/api_contract", "tests/reminders", "tests/db", "tests/accounts")
-E_PATHS = ("tests/design", "tests/economy", "tests/story", "tests/game", "tests/api/reset")
+E_PATHS = ("tests/design", "tests/economy", "tests/story", "tests/api/reset")
+F_PATHS = ("tests/game",)
 # What `tests` runs: the playthrough-marked tests have their own jobs.
 SELECT = ("-m", "not playthrough")
 
@@ -27,14 +28,16 @@ def shard_args(shard: str) -> list[str]:
     if shard == "a":
         return [*A_PATHS, *(f"--ignore={path}" for path in A_LEAVES)]
     if shard == "b":
-        return [f"--ignore={path}" for path in A_PATHS + C_PATHS + D_PATHS + E_PATHS]
+        return [f"--ignore={path}" for path in A_PATHS + C_PATHS + D_PATHS + E_PATHS + F_PATHS]
     if shard == "c":
         return list(C_PATHS)
     if shard == "d":
         return list(D_PATHS)
     if shard == "e":
         return list(E_PATHS)
-    raise SystemExit(f"unknown shard {shard!r}: a, b, c, d or e")
+    if shard == "f":
+        return list(F_PATHS)
+    raise SystemExit(f"unknown shard {shard!r}: a, b, c, d, e or f")
 
 
 def collected(extra: list[str], select: tuple[str, ...] = SELECT, env: dict[str, str] | None = None) -> set[str]:
@@ -63,5 +66,5 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["--check"]:
         sys.exit(check())
     if len(sys.argv) < 2:
-        sys.exit("usage: python -m tools.shards a|b|c|d|e|--check [pytest args]")
+        sys.exit("usage: python -m tools.shards a|b|c|d|e|f|--check [pytest args]")
     os.execvp(sys.executable, [sys.executable, "-m", "pytest", *SELECT, *shard_args(sys.argv[1]), *sys.argv[2:]])
