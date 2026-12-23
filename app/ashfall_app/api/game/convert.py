@@ -3,7 +3,8 @@ from collections.abc import Iterable
 
 from ...economy.steps import Landing
 from ...game.actions import OrderList
-from ...game.screen import SeasonView, View
+from ...game.screen import View
+from ...game.told import SeasonView
 from ...game.work import REST, Named
 from . import around, days, view, work
 from .answers import BookShown
@@ -26,7 +27,7 @@ def wire_view(v: View) -> view.View:
         cards=[card(n, c) for c in v.cards], stores=[_store(n, v, i) for i, s in enumerate(v.stores) if not s.camp], skills=_skills(n, v),
         queued=[row(n, r) for r in v.queue.rows], queued_on=v.queue.on, bar=bar(n, v.day), days=[day(n, d) for d in v.days], mixes=[mix(n, m, v.greyed_mixes.get(m.id)) for m in v.mixes],
         orders=_orders(n, v), party_order=_party_order(n, v), bill=bill(n, v.bill) if v.bill else None,
-        roads=_roads(n, v), needs=_needs(v), camp=_camp(n, v), felt=[around.Felt(need=f.state, name=f.name, costs_now=f.cost, tone=f.tone) for f in v.felt],
+        roads=_roads(n, v), needs=_needs(v), camp=_camp(n, v), coming=None if v.coming is None else around.Coming(at=v.coming.at, later=v.coming.later), felt=[around.Felt(need=f.state, name=f.name, costs_now=f.cost, tone=f.tone) for f in v.felt],
         picture=None if v.picture is None else picture(n, v.picture), people=people(n, v.people), places=places(n, v.places),
         map=[sheet(n, s) for s in v.map], rim_top=list(v.rim_top), rim_under=list(v.rim_under), book=book_marks(v.book), sounds=[sound(s) for s in v.sounds],
         screens=[around.Screen(screen=s.screen, new=s.new) for s in v.screens],
@@ -80,7 +81,7 @@ def _store(n: Names, v: View, i: int) -> around.Store:
         store=s.store, name=n(Named.STORE, s.store), at_place=None if s.place is None else n.thing(Named.PLACE, s.place),
         new=s.new, now=None if s.now is None else n.motion(s.now), cap=s.cap, fills_at=s.fills_at, empties_at=s.empties_at,
         sources=[around.Source(source=k, name=n(Named.SOURCE, REST if k is None else k), rate=r) for k, r in s.sources], made_by=list(s.made_by),
-        split=[around.Split(consumer=k, name=n(Named.CONSUMER, k), share=bp) for k, bp in s.split],
+        split=[around.Split(consumer=k, name=n(Named.CONSUMER, k), share=bp) for k, bp in s.split], rated=s.rated, went_out=list(s.went_out),
     )
 
 

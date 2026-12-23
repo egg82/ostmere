@@ -1,5 +1,6 @@
 """The buildings, props and effects in a picture (SC57, SC58)."""
 from collections.abc import Sequence
+from dataclasses import replace
 from typing import TypeGuard
 
 from ...design.conditions import Atom, Condition, Facts, Join, Not
@@ -10,6 +11,12 @@ from ...design.sides import listed, words
 
 def _is_condition(value: object) -> TypeGuard[Condition]:
     return isinstance(value, (Atom, Not, Join))
+
+
+def drawn_as(scene: Sequence[Screen], rows: Sequence[Screen]) -> list[Screen]:
+    """The records, each that names no piece with the one that its row in the art's table names."""
+    own = {row.id: row.fields["piece"] for row in rows if row.fields.get("piece")}
+    return [r if r.fields.get("piece") or r.id not in own else replace(r, fields={**r.fields, "piece": own[r.id]}) for r in scene]
 
 
 def shown(facts: Facts, side: str, scene: Sequence[Screen]) -> dict[str, Screen]:

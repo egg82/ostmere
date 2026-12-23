@@ -7,7 +7,8 @@ from ...economy.hands.mixes import parts_in
 from ...economy.shares import WHOLE
 from ...economy.state import CardShare, Mix, QueuedMix, SeasonIs, SkillAt, StoreLevel, TapRule
 from ...engine.core.ids import CardId
-from ..screen import BillView, CardView, ClaimView, QuestionView, StoreView
+from ..screen import BillView, ClaimView, StoreView
+from ..views.choices import CardView, QuestionView
 from ..told import EndedView, Spoken
 from ..work import REST, WORK, DayView, Named
 from ..actions import Refusal

@@ -170,6 +170,15 @@ class CampView:
 
 
 @dataclass(frozen=True)
+class ComingView:
+    """When the next new thing comes if the player changes nothing, and never what it is."""
+
+    at: int
+    later: bool
+    """It is a day off or more, which is worded another way."""
+
+
+@dataclass(frozen=True)
 class FeltView:
     """A need of the player's own that is on (cold, hungry, tired)."""
 
@@ -186,3 +195,15 @@ class OpenView:
 
     parts: tuple[PagePart, ...]
     skills: tuple[SkillId, ...]
+
+
+@dataclass(frozen=True)
+class SeasonView:
+    """SC45."""
+
+    name: str | None
+    changes: tuple[str, ...]
+    next: str | None
+    """From the sign on."""
+    days_left: int | None
+    """At most. None: nothing is counting, and the card says so."""

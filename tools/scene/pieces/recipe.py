@@ -3,6 +3,8 @@
     "1 | sub 0 0 8 8 | ramp iron | at 4 2"
     { rows = ".oo. obbo", o = "outline", b = "hide2" }
 
+`{ today = "..." }` is what today's scene code draws (today.py).
+
 A drawing's rows are parted by spaces or line ends: a letter is a pixel of the ink the table gives it, a dot is clear.
 
 Positions count from the state's own corner, clear edges and all (a layer
@@ -18,6 +20,7 @@ from collections.abc import Callable, Mapping, Sequence
 
 from PIL import Image, ImageDraw
 
+from pieces import today
 from pieces.dress import OPS
 from pieces.ops import corner
 from pieces.palette import INKS, RAMPS
@@ -106,7 +109,7 @@ def states(recipe: Mapping[str, State], parts: Sequence[Image.Image], others: Ma
         return others[piece][state] if piece else done[name]
     for name, layers in recipe.items():
         if isinstance(layers, Mapping):
-            done[name] = drawing(layers)
+            done[name] = today.scene(layers["today"]) if "today" in layers else drawing(layers)
         else:
             done[name] = stack([layer(t, find) for t in ([layers] if isinstance(layers, str) else layers)])
     return done

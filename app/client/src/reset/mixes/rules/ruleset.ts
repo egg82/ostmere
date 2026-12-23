@@ -1,6 +1,6 @@
 // What set_rules is sent after a change to a day's rules (SC75): the whole list, in order, with no name on anything.
-import type { Wire } from "../../api/reset";
-import type { Action } from "../shell/actions";
+import type { Wire } from "../../../api/reset";
+import type { Action } from "../../shell/actions";
 
 export type Rule = Wire["Day"]["rules"][number];
 export type StoreRule = Extract<Rule["when"], { kind: "store" }>;

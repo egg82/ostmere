@@ -1602,6 +1602,26 @@
         "title": "Claim",
         "type": "object"
       },
+      "Coming": {
+        "additionalProperties": false,
+        "description": "The next new thing that comes by itself: when, and never what.",
+        "properties": {
+          "at": {
+            "$ref": "#/components/schemas/At"
+          },
+          "later": {
+            "description": "It is a day off or more: `coming_later` words it, and not `coming_new`.",
+            "title": "Later",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "at",
+          "later"
+        ],
+        "title": "Coming",
+        "type": "object"
+      },
       "Day": {
         "additionalProperties": false,
         "description": "One person's or crew's row.",
@@ -4933,6 +4953,19 @@
             },
             "title": "Split",
             "type": "array"
+          },
+          "rated": {
+            "description": "False: hours or carts, so the page says how much is left and no rate.",
+            "title": "Rated",
+            "type": "boolean"
+          },
+          "went_out": {
+            "description": "What has gone out for want of it, in the order it went.",
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Went Out",
+            "type": "array"
           }
         },
         "required": [
@@ -4946,7 +4979,9 @@
           "empties_at",
           "sources",
           "made_by",
-          "split"
+          "split",
+          "rated",
+          "went_out"
         ],
         "title": "Store",
         "type": "object"
@@ -5443,6 +5478,17 @@
             ],
             "description": "Null: nothing of the camp is shown yet."
           },
+          "coming": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Coming"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The countdown to the next new thing. Null: there is no line."
+          },
           "felt": {
             "description": "The player's own needs, in the order to draw them. Empty: none is on.",
             "items": {
@@ -5571,6 +5617,7 @@
           "bill",
           "roads",
           "camp",
+          "coming",
           "felt",
           "needs",
           "picture",

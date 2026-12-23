@@ -101,6 +101,14 @@ def at_fire(sprite: Image.Image, dx: float = 0, dy: float = 0) -> Image.Image:
     return img
 
 
+def camp_fire(lit: int) -> Image.Image:
+    """The ring with the wood laid in it, or burning, where it stands."""
+    ring, top = campfire_split("camp_campfire_lit" if lit else "camp_campfire_unlit")
+    out = at_fire(ring)
+    out.alpha_composite(at_fire(top))
+    return out
+
+
 def cleared(rng: random.Random) -> Image.Image:
     """Grey scraped back to stone: the stone tiles under the ring, cut to an oval with a dithered, ragged edge."""
     a5 = kit.load("tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png")

@@ -5,7 +5,7 @@ from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.hands.people import in_town
 from ashfall_app.economy.steps import Forecast
 from ashfall_app.game.api import advance, forecast, new_save, party, visit
-from ashfall_app.game.screen import Party
+from ashfall_app.game.views.choices import Party
 from ashfall_app.game.show.desk import desk
 from ashfall_app.game.known import Seam
 from tests.economy.small import HOUR

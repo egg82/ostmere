@@ -12,7 +12,8 @@ from ...engine.core.ids import CardId, SkillId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..shares import NONE, Table
 from ..skills.tops import HOUR, NEW, reach
-from ..stores import Town, amount_in
+from ..settling.spans import reaches
+from ..stores import Town, amount_in, cap
 
 type Reading = Callable[[Town, Table, str], int]
 
@@ -51,10 +52,10 @@ def _marks(level: Level) -> tuple[int, int]:
     return mark(level.level), mark(level.level if level.ends is None else level.ends)
 
 
-def _holding(town: Town, table: Table) -> set[StateId]:
+def _holding(town: Town, table: Table, levels: Mapping[StateId, Level]) -> set[StateId]:
     """Many levels are of one skill or store, so each of those is read once."""
     read, out = dict[tuple[Measures, str], int](), set[StateId]()
-    for state, level in town.plan.catalogue.levels.items():
+    for state, level in levels.items():
         of = (level.measures, level.of)
         there = read[of] if of in read else read.setdefault(of, READINGS[level.measures][0](town, table, level.of))
         mark = _marks(level)[1 if state in town.economy.tallies else 0]
@@ -64,14 +65,34 @@ def _holding(town: Town, table: Table) -> set[StateId]:
 
 
 def held(town: Town, table: Table) -> dict[StateId, bool]:
-    holding = _holding(town, table)
-    return {state: state in holding for state in town.plan.catalogue.levels}
+    levels = town.plan.catalogue.levels
+    holding = _holding(town, table, levels)
+    return {state: state in holding for state in levels}
 
 
 def kept(town: Town, table: Table) -> dict[str, int]:
     """A tally by the state's own name while it holds, for one whose end is not where it is set."""
-    levels, holding = town.plan.catalogue.levels, _holding(town, table)
-    return {state: 1 for state in levels if levels[state].ends is not None and state in holding}
+    levels = {state: level for state, level in town.plan.catalogue.levels.items() if level.ends is not None}
+    holding = _holding(town, table, levels)
+    return {state: 1 for state in levels if state in holding}
+
+
+def to_come(town: Town, table: Table) -> dict[StateId, tuple[int, bool]]:
+    """When each state that a store or a need sets is next set or ends, if every rate stays as it is, and which of the two. One that never is isn't there."""
+    out = dict[StateId, tuple[int, bool]]()
+    for state, level in town.plan.catalogue.levels.items():
+        store = StoreId(level.of)
+        rate = table.rates.get(store, NONE)
+        if level.measures not in (Measures.STORE, Measures.NEED) or not rate:
+            continue
+        there, mark = amount_in(town.economy, store), _marks(level)[1 if state in town.economy.tallies else 0]
+        under = there < mark
+        if under and mark > cap(town, store):
+            continue
+        at = reaches(rate, town.economy.time, (mark if under else mark - 1) - there)
+        if at is not None:
+            out[state] = at, under is not level.at_most
+    return out
 
 
 def turns(catalogue: Catalogue) -> list[tuple[StoreId, int]]:

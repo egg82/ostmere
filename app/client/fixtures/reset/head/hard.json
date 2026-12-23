@@ -722,7 +722,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s01",
@@ -751,7 +753,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s02",
@@ -775,7 +779,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s03",
@@ -824,7 +830,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s04",
@@ -848,7 +856,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s05",
@@ -877,7 +887,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s06",
@@ -906,7 +918,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s07",
@@ -930,7 +944,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s08",
@@ -954,7 +970,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s09",
@@ -988,7 +1006,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s10",
@@ -1012,7 +1032,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s11",
@@ -1036,7 +1058,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s12",
@@ -1065,7 +1089,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s13",
@@ -1094,7 +1120,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s14",
@@ -1118,7 +1146,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s00",
@@ -1150,7 +1180,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s01",
@@ -1182,7 +1214,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s02",
@@ -1214,7 +1248,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s03",
@@ -1246,7 +1282,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s00",
@@ -1278,7 +1316,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s01",
@@ -1310,7 +1350,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s02",
@@ -1342,7 +1384,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    },
    {
     "store": "s03",
@@ -1374,7 +1418,9 @@
      }
     ],
     "made_by": [],
-    "split": []
+    "split": [],
+    "rated": true,
+    "went_out": []
    }
   ],
   "skills": [
@@ -1438,6 +1484,7 @@
   "bill": null,
   "roads": [],
   "camp": null,
+  "coming": null,
   "felt": [],
   "needs": [],
   "picture": {
@@ -2564,12 +2611,44 @@
     "text": "Delete rule"
    },
    {
+    "word": "rule_reaches",
+    "text": "reaches"
+   },
+   {
+    "word": "rule_falls",
+    "text": "is under"
+   },
+   {
     "word": "heading/rule_when",
     "text": "When"
    },
    {
     "word": "heading/rule_until",
     "text": "Until"
+   },
+   {
+    "word": "new_rule",
+    "text": "New rule"
+   },
+   {
+    "word": "rules_how",
+    "text": "The first rule that holds sets your mix, and it goes on working while you're away."
+   },
+   {
+    "word": "rules_full",
+    "text": "There's no room for another rule."
+   },
+   {
+    "word": "heading/rule_run",
+    "text": "Use"
+   },
+   {
+    "word": "coming_new",
+    "text": "something new"
+   },
+   {
+    "word": "coming_later",
+    "text": "further on"
    },
    {
     "word": "heading/goal",
@@ -2598,6 +2677,10 @@
    {
     "word": "rate_none",
     "text": "Nothing is changing it."
+   },
+   {
+    "word": "wood_out",
+    "text": "No dry wood. Out: {list}. It all lights again as soon as there's some to burn."
    },
    {
     "word": "not_counted",
@@ -2658,6 +2741,38 @@
    {
     "word": "queued",
     "text": "in Next"
+   },
+   {
+    "word": "queue_plan",
+    "text": "Plan"
+   },
+   {
+    "word": "stint_run",
+    "text": "Run until…"
+   },
+   {
+    "word": "stint_which",
+    "text": "{mix} until…"
+   },
+   {
+    "word": "stint_or_until",
+    "text": "or until"
+   },
+   {
+    "word": "mark_quarter",
+    "text": "¼"
+   },
+   {
+    "word": "mark_half",
+    "text": "½"
+   },
+   {
+    "word": "mark_three_quarters",
+    "text": "¾"
+   },
+   {
+    "word": "close",
+    "text": "Close"
    }
   ]
  }

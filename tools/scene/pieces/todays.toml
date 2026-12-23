@@ -11,6 +11,39 @@ lucy = ["npc2", 1]
 martin = ["npc1", 3]
 player = ["chara2", 2]
 
+# What today's scene code draws, by the kind of piece it is. recipes/todays.toml has their states.
+[scene]
+camp_fire = "prop"
+camp_track = "prop"
+far_field = "prop"
+clay_hearth = "building"
+larder_flags = "building"
+pole_roof = "building"
+ridge_watch = "building"
+pole_bay = "building"
+ground_frost = "effect"
+crack_glow = "effect"
+track_kill = "prop"
+print_ring = "effect"
+turned_beds = "building"
+ridge_shapes = "effect"
+night_eyes = "effect"
+opened_ground = "effect"
+opened_fire = "prop"
+opened_fireback = "building"
+opened_lean_to = "building"
+opened_larder = "building"
+opened_rack = "building"
+opened_shelter = "building"
+opened_woodstack = "building"
+opened_stones = "prop"
+scored_line = "effect"
+wall_gate = "building"
+road_smokes = "effect"
+stake_hut = "building"
+tally_stump = "prop"
+leaning_spear = "prop"
+
 # Who has no figure of their own and is another piece: the design says which.
 [uses]
 grace = "baby"

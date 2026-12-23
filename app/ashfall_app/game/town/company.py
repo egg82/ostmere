@@ -39,6 +39,8 @@ class Placed:
     """Those who have one."""
     states: States
     """`figures.states_of` the scene records."""
+    feet: Mapping[str, Point]
+    """`figures.feet_of` them. Whatever is beside a thing keeps to the thing's spot."""
     side: str
     work: str | None
     _beside: Counter[Point] = field(default_factory=Counter[Point])
@@ -97,5 +99,5 @@ class Placed:
             at, cases = self.piece(ident), self.states.get((ident, self.side))
             state = None if cases is None else first(cases, self.facts.holds)
             if at is not None and (cases is None or state is not None):
-                out.append(PieceView(str(record.fields["piece"]), state, *at))
+                out.append(PieceView(str(record.fields["piece"]), state, *self.feet.get(ident, at)))
         return tuple(sorted(out, key=lambda p: (p.y, p.x)))

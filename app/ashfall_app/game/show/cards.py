@@ -7,7 +7,7 @@ from ...design.cards import ByParty, Card
 from ...design.conditions import Atom, Fact, Join, Value
 from ...design.evaluate import first
 from ...design.effects import Do
-from ...design.ids import PLAYER, PersonId, StateId
+from ...design.ids import PLAYER, BeatId, PersonId, StateId
 from ...design.saying.sums import NoNumber
 from ...economy.cardlife.parties import why_not
 from ...economy.cards import Wait, asks, goes_now, paces, state_of, waits
@@ -15,6 +15,7 @@ from ...economy.hands.by_share import lent
 from ...economy.hands.glow import glowing
 from ...economy.hands.people import could_work
 from ...economy.limits.floors import floor, spare
+from ...economy.limits.pools import left_standing
 from ...economy.settling.spans import reaches
 from ...economy.stages import goes, under_way
 from ...economy.state import CardState, Day, StoreLevel
@@ -23,7 +24,7 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ...story.lines import word
 from ..page import CardLook
-from ..screen import CardView
+from ..views.choices import CardView
 from .party import if_empty
 from .picked import comes_off, lacks, not_built
 from .seen import could_start
@@ -92,7 +93,7 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
     lacking = lacks(town, card) if Wait.TAP in why or card.standing else None
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
     return CardView(
-        card=card.id, lines=(*d.texts(f"card:{card.id}")[1:], *_upside(d, card)), stage=min(state.stage + 1, card.stages or state.stage + 1), stages=card.stages,
+        card=card.id, lines=(*d.texts(f"card:{card.id}")[1:], *_upside(d, card), *_left(d, card)), stage=min(state.stage + 1, card.stages or state.stage + 1), stages=card.stages,
         inputs=tuple((store, _towards(town, state, store), n) for store, n in wants.items()), least=party.least if party else 0,
         most=(first(party.slots, d.facts.holds) or 0) if party else 0, if_empty=if_empty(d, card), usual=_usual(d, card, party, state), settings=settings,
         back_at=trip.back_at if trip and trip.back_at > d.save.economy.time else None, place=card.place, group=_group(card, running, why, changes), changes=changes,
@@ -115,6 +116,18 @@ def _upside(d: Desk, card: Card) -> tuple[str, ...]:
     if caps and caps[0] is not None:
         said = said.replace("{cap}", str(caps[0] // QUANTITY_SCALE))
     return () if "{" in said else (said,)
+
+
+LEFT: Mapping[StateId, tuple[Atom, str]] = {StateId("near_trees"): (Atom(Fact.SEEN, BeatId("K1")), "state:trees_left")}
+"""When a card says how many are left of what it cuts down, and its word (477). The sheets have no field for either."""
+
+
+def _left(d: Desk, card: Card) -> tuple[str, ...]:
+    town, said = d.at.town, list[str]()
+    for name, _ in card.standing.thins if card.standing else ():
+        if name in LEFT and d.facts.holds(LEFT[name][0]) and (n := left_standing(town.plan, town.economy.tallies, name)):
+            said.append(d.words.own[LEFT[name][1]].replace("{n}", str(n)))
+    return tuple(said)
 
 
 def _done_times(d: Desk, card: CardId) -> tuple[Fraction, ...]:

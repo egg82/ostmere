@@ -11,6 +11,7 @@ import { going, type Card } from "./facts";
 import { Looked } from "./looked";
 import { saidList } from "./said";
 import { queueList } from "../queue/list";
+import { queuePlan } from "../queue/plan";
 
 type Group = NonNullable<Card["group"]>;
 const GROUPS: readonly { group: Group; word: "heading/new" | "heading/under_way" | "heading/could_start" }[] = [
@@ -36,12 +37,14 @@ export function workPage(ctx: TabContext): Tab {
   const standing = el("nav", "standing");
   const day = dayEntry(ctx, ctx.toDay);
   const queue = queueList(ctx);
+  const plan = queuePlan(ctx);
   const said = saidList(ctx);
   const count = counter(ctx, () => { if (node.isConnected && shown) draw(shown); });
-  node.append(said.node, day.node, queue.node, ...groups.map((g) => g.box), empty, standing);
+  node.append(said.node, day.node, queue.node, plan.node, ...groups.map((g) => g.box), empty, standing);
   let rows = new Map<string, CardRow>();
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
+  let under = false;
 
   /** A card that is news this visit, or whose job has just ended, stays with the news until the player leaves the page. */
   const groupOf = (c: Card, view: View): Group =>
@@ -50,7 +53,7 @@ export function workPage(ctx: TabContext): Tab {
   function draw(sent: View): void {
     shown = sent;
     const view = ctx.last.of(sent, node.isConnected && document.visibilityState !== "hidden"), opening = view.opened !== null;
-    looked.take(view.cards);
+    looked.take(view.cards, opening);
     said.draw(opening ? view : null);
     const cards = view.cards.filter((c) => opening || c.group !== null);
     const steady = keepStill(node, rows);
@@ -70,8 +73,12 @@ export function workPage(ctx: TabContext): Tab {
     empty.textContent = groups.every((g) => g.box.hidden) ? ctx.word("work_empty") : "";
     empty.hidden = empty.textContent === "";
     day.draw(view);
+    const first = opening && view.mixes.length === 0;   // an empty day is no news: the way to a first mix waits under the work
+    if (first !== under) node.insertBefore(day.node, first ? empty : queue.node);
+    under = first;
     queue.draw(view);
     if (opening && view.queued.every((q) => q.kind === "run" && rows.has(q.card))) queue.node.hidden = true;   // their cards say it
+    plan.draw(view);
     drawStanding(ctx, view, standing, places);
     steady();
     count(view);

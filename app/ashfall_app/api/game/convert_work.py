@@ -3,7 +3,8 @@ from collections.abc import Iterable
 from fractions import Fraction
 
 from ...game.actions import Refusal, Why
-from ...game.screen import AnswerView, CardView, Odds, Party, QuestionView
+from ...economy.steps import Odds
+from ...game.views.choices import AnswerView, CardView, Party, QuestionView
 from ...game.work import WORK, Named, SettingView
 from . import work
 from .convert_words import hurts, link

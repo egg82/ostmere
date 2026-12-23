@@ -63,6 +63,10 @@ class Store(Wire):
     made_by: list[Id]
     """The cards on screen that make it."""
     split: list[Split]
+    rated: bool
+    """False: hours or carts, so the page says how much is left and no rate."""
+    went_out: list[Words]
+    """What has gone out for want of it, in the order it went."""
 
 
 class Skill(Wire):
@@ -130,6 +134,14 @@ class Camp(Wire):
     """Where the store stops while the next level waits. Null: it doesn't wait."""
     held_says: Words | None
     """What is said instead of `next` once the store is there."""
+
+
+class Coming(Wire):
+    """The next new thing that comes by itself: when, and never what."""
+
+    at: At
+    later: bool
+    """It is a day off or more: `coming_later` words it, and not `coming_new`."""
 
 
 class Opened(Wire):

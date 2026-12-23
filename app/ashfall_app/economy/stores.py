@@ -183,10 +183,10 @@ def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
             out.append(Use(effect.id, tuple((s, -n) for s, n in hourly if n < 0), tuple((s, n) for s, n in hourly if n > 0),
                            spares=effect.on is On.NEED))
     out += filling(town.plan.catalogue.needs, town.facts, {u.source for u in out}, town.economy.pauses)
-    out = with_work(out, {card: made for card, rates in town.plan.catalogue.by_hand.items()
-                          if (made := tuple(flow for e in rates if acts(town, e) for flow in by_hand(e)))})
     has_a_share = {card for worker in workers for plan in worker.plans for card in plan}
     out += [use for card in town.plan.standing if (use := line_use(town, card, card.id in has_a_share))]
+    out = with_work(out, {card: made for card, rates in town.plan.catalogue.by_hand.items()
+                          if (made := by_hand(e for e in rates if acts(town, e)))}, {card.id for card in town.plan.standing})
     eaten = mouths(town) * EATS
     return (*(u for u in out if u.takes or u.makes), *((Use(MOUTHS, ((MEALS, eaten),)),) if eaten else ()))
 

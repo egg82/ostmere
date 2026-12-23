@@ -1,6 +1,6 @@
 """What the economy looks up again and again in a catalogue, worked out once."""
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from functools import cached_property, lru_cache
 
@@ -8,12 +8,13 @@ from ..design.cards import Again, Card
 from ..design.catalogue import Catalogue
 from ..design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per, PlaceTarget, StoreTarget
 from ..design.parts.kept import Holder
-from ..design.ids import EffectId, PlaceId, StateId
+from ..design.ids import EffectId, StateId
 from ..engine.core.ids import CardId, StoreId
 from .hands.gives import by_card, by_pay, handed
-from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_once, owed_season
+from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
-from .limits.later import LATER, NOT_THE_TOWNS, POOLS
+from .limits.later import LATER, NOT_THE_TOWNS
+from .limits.later import town_stores as town_stores
 from .skills.tops import lift_of
 from .stages import goes
 
@@ -27,9 +28,6 @@ AMOUNTS = {On.STORE, On.NEED, On.YIELD}
 """The kinds that put something in a store or take it out."""
 CAPS = {Per.STANDING, Per.ONCE}
 """A cap that is raised `once` stays up for as long as its `when` holds, as a standing one does."""
-OWN_STORES = {(PlaceId("post"), StoreId("charcoal")), (PlaceId("post"), StoreId("meals"))}
-"""A place and what it keeps in a store of its own. Item S3 gives them those stores (EN117); until then their flows and caps
-stand still, and never touch the town's."""
 @dataclass(frozen=True)
 class Plan:
     catalogue: Catalogue
@@ -92,6 +90,10 @@ class Plan:
     def owed_once(self) -> tuple[Effect, ...]:
         passed_on, trips = handed(self.catalogue), {c.id for c in self.catalogue.cards.values() if c.hours_out is not None}
         return tuple(e for e in self._brought if owed_once(e, trips) and e.id not in passed_on)
+
+    @cached_property
+    def owed_anew(self) -> tuple[Effect, ...]:
+        return tuple(replace(e, each=()) for e in self._brought if owed_anew(e))
 
     @cached_property
     def owed_leaving(self) -> Mapping[CardId, tuple[Effect, ...]]:
@@ -256,13 +258,6 @@ def fires(effect: Effect) -> bool:
 def starts(effect: Effect) -> bool:
     """What the town's store holds as its count begins. One with a scope is of some other place's store."""
     return effect.on is On.STORE and effect.op is Do.SET and effect.per is Per.ONCE and effect.scope is None and effect.unit is None
-
-
-def town_stores(effect: Effect) -> tuple[StoreId, ...]:
-    """The town's stores an effect reaches."""
-    places = [w.place for w in effect.within if isinstance(w, PlaceTarget)]
-    return tuple(t.store for t in effect.reaches if isinstance(t, StoreTarget) and t.store not in POOLS
-                 and not any((place, t.store) in OWN_STORES for place in places))
 
 
 def shares_in(share: Effect, rate: Effect) -> bool:

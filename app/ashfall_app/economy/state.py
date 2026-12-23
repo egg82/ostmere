@@ -214,7 +214,7 @@ class Economy:
     raids: RaidState
     unpaid: frozenset[BillId]
     spent: Mapping[EffectId, int]
-    """Seconds used of an effect with `days`, and firings of a ONCE effect."""
+    """Seconds used of an effect with `days`, and firings of a ONCE effect. One that is owed each time its `when` comes to hold is here while it holds."""
     tallies: Mapping[str, int]
     """Counts a measure needs and no other field gives, such as hand-hours by person (EN86). Names are measures.py's."""
     dusk: int

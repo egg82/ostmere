@@ -9,6 +9,9 @@ export class Looked {
   private readonly marks = new Map<string, Set<Change>>();
   private readonly seen = new Set<string>();
   private readonly told = new Set<string>();
+  /** Those opened or started since they changed. */
+  private readonly used = new Set<string>();
+  private opening = false;
   private from: Card[] | null = null;
   private readonly watch: IntersectionObserver;
 
@@ -18,20 +21,28 @@ export class Looked {
     }, { threshold: 1 });
   }
 
-  /** Every change since the player last left the page. A card that changes again is news again. */
-  take(cards: Card[]): void {
+  /** Every change since the player last left the page. A card that changes again is news again. In the opening its next stage is
+   *  no news, since the player has just done the one before, and the row counts them. */
+  take(cards: Card[], opening: boolean): void {
     if (cards === this.from) return;   // drawn again, not sent again
     this.from = cards;
+    this.opening = opening;
     for (const card of cards) {
+      const changes = card.changes.filter((c) => !opening || c !== "new_stage");
       const had = this.marks.get(card.card) ?? new Set<Change>();
-      if (card.changes.some((c) => !had.has(c))) { this.told.delete(card.card); this.seen.delete(card.card); }
-      for (const c of card.changes) had.add(c);
+      if (changes.some((c) => !had.has(c))) { this.told.delete(card.card); this.used.delete(card.card); this.seen.delete(card.card); }
+      for (const c of changes) had.add(c);
       if (had.size > 0) this.marks.set(card.card, had);
     }
   }
 
   of(card: string): ReadonlySet<Change> {
     return this.marks.get(card) ?? new Set();
+  }
+
+  /** The changes to mark on it. In the opening a card that was opened or started has none, and stays where it is. */
+  marked(card: string): ReadonlySet<Change> {
+    return this.opening && this.used.has(card) ? new Set() : this.of(card);
   }
 
   /** How many of the cards there are now are still to be looked at. */
@@ -43,7 +54,8 @@ export class Looked {
   follow(top: HTMLElement): void { this.watch.observe(top); }
   drop(top: HTMLElement): void { this.watch.unobserve(top); }
 
-  opened(card: string): void { this.tell([card]); }
+  /** It was opened, or started from its row. */
+  opened(card: string): void { this.used.add(card); this.tell([card]); }
 
   /** The page is out of sight: what was seen is reported. */
   hidden(): void { this.tell(Array.from(this.seen)); }
@@ -52,6 +64,7 @@ export class Looked {
   left(): void {
     this.hidden();
     for (const card of this.told) this.marks.delete(card);
+    this.used.clear();
     this.seen.clear();
   }
 

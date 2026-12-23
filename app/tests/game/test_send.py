@@ -15,7 +15,7 @@ from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import Refusal, Send, Why
 from ashfall_app.game.api import act, advance, party, view
 from ashfall_app.game.save import Save
-from ashfall_app.game.screen import Party
+from ashfall_app.game.views.choices import Party
 from ashfall_app.game.work import CardTap, Named
 from tests.economy.cardlife.test_parties import A, B, C, walk
 from tests.economy.small import DAY, HOUR
