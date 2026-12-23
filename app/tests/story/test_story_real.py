@@ -3,6 +3,8 @@ from dataclasses import replace
 from time import perf_counter
 
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import Fact
+from ashfall_app.design.evaluate import reads
 from ashfall_app.design.records import Slot
 from ashfall_app.game.save import Save
 from tests.story.small import World, look, names, new
@@ -38,3 +40,17 @@ def test_every_stretch_picks_within_the_limit_and_a_return_plays_one(made: Catal
             assert bool(got.home) == (days == 14 and stretch.id not in wordless)
             played += len(got.scenes)
     assert played > 30
+
+
+def test_en12_a_hush_of_any_stretch_silences_all_daily_talk_and_the_older_scenes(made: Catalogue) -> None:
+    hushes = {s.id: s.hushes for s in made.states.values() if s.hushes is not None}
+    order = {s.id: s.order for s in made.stretches}
+    assert len(hushes) > 5
+    talk = [x for slot in Slot if slot not in (Slot.GOAL, Slot.RAID) for x in made.lines.get(slot, ())
+            if slot is not Slot.RETURN or x.seq != 3]
+    assert len(talk) > 500
+    for state, at in hushes.items():
+        name = (Fact.STATE, str(state))
+        assert not [x.id for x in talk if name not in set(reads(x.when))]
+        assert {b.id for b in made.beats.values() if name in set(reads(b.hush))} == {
+            b.id for b in made.beats.values() if order[b.stretch] < order[at]}
