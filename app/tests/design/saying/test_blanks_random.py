@@ -16,13 +16,14 @@ from ashfall_app.engine.core.ids import CardId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import new_save
-from ashfall_app.game.blanks import numbers, owed, season_left
+from ashfall_app.game.blanks import numbers, owed
 from ashfall_app.game.calendar import since
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.story.lines import UNKNOWN, fill, versions, worth
 from ashfall_app.story.reading import Working
+from ashfall_app.story.state import Season
 
 PARTS = 2
 """One save says some 1,250 lines, and half of them at a time stay well under the ceiling on a slow runner (tests/time_gate.py)."""
@@ -35,10 +36,12 @@ def rolled(made: Catalogue, seed: int) -> Save:
     stores = {s: Segment(0, units(rng.randrange(0, 50)), 0, None) for s in sorted(made.stores)}
     cards = {c.id: CardState(stage=rng.randrange(0, c.stages + 1)) for c in made.cards.values() if c.stages}
     economy = replace(save.economy, stores=stores, cards=cards)
+    season = replace(save.story.season, phase=Season.COUNTING, ends_dawn=save.calendar.days + rng.randrange(2, 10))
+    save = replace(save, story=replace(save.story, season=season))
     return replace(save, story=replace(save.story, states={**save.story.states, **states}, opened=frozenset(s.id for s in made.stretches)), economy=economy)
 
 
-def excused(made: Catalogue, blank: Blank, facts: KeptFacts, save: Save) -> bool:
+def excused(made: Catalogue, blank: Blank, facts: KeptFacts) -> bool:
     """Its number is owed by a later item, or it asks what a save with no history has no answer to."""
     for node in (n for case in blank.sum if case.value in made.sums for n in nodes(made.sums[case.value].body)):
         match node:
@@ -48,7 +51,7 @@ def excused(made: Catalogue, blank: Blank, facts: KeptFacts, save: Save) -> bool
                 return True
             case Ref() if node.kind in READ and facts.value((READ[node.kind], node.parts[0])) is None:
                 return True
-            case Ref() if node.text == "game:season_days_left" and season_left(save) is None:
+            case Ref() if node.text == "game:days_to_clear_end" and facts.value((Fact.STATE, "season")) != "clear":
                 return True
             case _:
                 pass
@@ -71,7 +74,7 @@ def faults(made: Catalogue, part: int) -> tuple[int, list[str]]:
             try:
                 worth(work, line, blank, {}, (), "")
             except NoNumber as no:
-                if not excused(made, blank, work.facts, save):
+                if not excused(made, blank, work.facts):
                     found.append(f"{line.id}: {no}")
     return spoken, found
 
