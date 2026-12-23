@@ -112,3 +112,40 @@ assert.deepEqual(groups(p), first);
 tab(p, "town").click();
 tab(p, "work").click();
 assert.deepEqual(groups(p)[2], could.filter((id) => id !== could[2]));
+
+// a scrolled page: what is on screen stays where it is as one comes or goes
+p = await page(["thirty_cards"]);
+/** Lays the cards out 100 high in the order they are drawn, under the page's scroll. */
+const lay = (): void => {
+  p.root.querySelectorAll(".work-card").forEach((n) => {
+    n.getBoundingClientRect = () => {
+      const top = p.root.querySelectorAll(".work-card").indexOf(n) * 100 - window.scrollY;
+      return { top, bottom: top + 100 } as unknown as ReturnType<typeof n.getBoundingClientRect>;
+    };
+  });
+};
+let scrolled = 0;
+Object.assign(window, { innerHeight: 740, scrollBy: (_x: number, by: number) => { scrolled += by; Object.assign(window, { scrollY: window.scrollY + by }); } });
+/** How far down the screen the card stands. */
+const at = (id: string): number => card(p, id).getBoundingClientRect().top;
+lay();
+Object.assign(window, { scrollY: 0 });
+send(p, [...base.cards, news("n1")]);
+assert.equal(scrolled, 0, "at the top of the page, what comes in is seen");
+lay();
+Object.assign(window, { scrollY: 1250 });
+const seenAt = could[2]!;   // the first card in view
+const before = at(seenAt);
+send(p, [...base.cards, news("n1"), news("n2")]);
+assert.equal(at(seenAt), before, "one that comes in above leaves the screen as it was");
+lay();
+const next = at(seenAt);
+send(p, [...base.cards.filter((c) => c.card !== under[0]), news("n1"), news("n2")]);
+assert.equal(at(seenAt), next, "and so does one that goes");
+// the card in view is itself the one that goes: the one after it holds the screen
+const first_in_view = p.root.querySelectorAll(".work-card").find((n) => n.getBoundingClientRect().bottom > 0)!.querySelector(".card-head")!.dataset["card"]!;
+const ids = p.root.querySelectorAll(".card-head").map((h) => h.dataset["card"]!);
+const holds = ids[ids.indexOf(first_in_view) + 1]!;
+const stood = at(holds);
+send(p, [...base.cards.filter((c) => c.card !== under[0] && c.card !== first_in_view), news("n1"), news("n2")]);
+assert.equal(at(holds), stood);

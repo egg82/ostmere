@@ -69,11 +69,11 @@ export function workPage(ctx: TabContext): Tab {
     // one that has gone to its place stands here until the page is opened again
     const cards = view.cards.filter((c) => opening || c.group !== null || slots.has(c.card));
     const wanted = new Map(cards.map((c) => [c.card, groupOf(c, view)]));
-    const wait = ctx.press.wait();
+    const wait = ctx.press.wait(), opened = slots.open;
     const stand = slots.take(wanted, wait === 0);
     window.clearTimeout(late);
     if (slots.waits(wanted)) late = window.setTimeout(() => { if (node.isConnected && shown) { draw(shown); ctx.recount(); } }, wait);
-    const steady = keepStill(node, rows);
+    const steady = keepStill(node, rows, (id) => opened && slots.has(id));   // none as the page is opened
     const next = rekey(Array.from(stand.values()).flat(), (id) => id, rows, (id) => new CardRow(ctx, looked, id));
     for (const [id, row] of rows) if (!next.has(id)) looked.drop(row.top);
     for (const [id, row] of next) if (!rows.has(id)) looked.follow(row.top);
@@ -121,16 +121,21 @@ export function workPage(ctx: TabContext): Tab {
   return { node, draw, showCard: (card) => rows.get(card)?.show(), away: () => slots.forget(), left: () => { slots.forget(); looked.left(); }, fresh: () => looked.fresh((card) => !slots.open || slots.has(card)) };
 }
 
-/** Holds what the player is at where it is on screen while cards move from group to group around it. */
-function keepStill(page: HTMLElement, rows: Map<string, CardRow>): () => void {
+/** Holds what is on screen where it is while cards come and go: by the card with the focus, or, when none in view has it, on a
+ *  scrolled page by the first card in view that `stays`. The browser's own scroll anchoring is off (work.css). */
+function keepStill(page: HTMLElement, rows: Map<string, CardRow>, stays: (card: string) => boolean): () => void {
   const at = page.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
-  const row = at && Array.from(rows.values()).find((r) => r.node.contains(at));
-  if (!at || !row) return () => undefined;
-  const was = row.node.getBoundingClientRect().top;
+  const had = at ? Array.from(rows.values()).find((r) => r.node.contains(at)) : undefined;
+  const inView = (r: CardRow): boolean => {
+    const box = r.node.getBoundingClientRect();
+    return box.bottom > 0 && box.top < window.innerHeight;
+  };
+  const row = had && (window.scrollY === 0 || inView(had)) ? had
+    : window.scrollY > 0 ? Array.from(rows).find(([id, r]) => stays(id) && inView(r))?.[1] : undefined;
+  const was = row?.node.getBoundingClientRect().top ?? 0;
   return () => {
-    if (!row.node.isConnected) return;
-    if (document.activeElement !== at) at.focus({ preventScroll: true });
-    window.scrollBy(0, row.node.getBoundingClientRect().top - was);
+    if (had?.node.isConnected && at && document.activeElement !== at) at.focus({ preventScroll: true });
+    if (row?.node.isConnected) window.scrollBy(0, row.node.getBoundingClientRect().top - was);
   };
 }
 
