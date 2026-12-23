@@ -1,6 +1,6 @@
 // The drawn map (SC34): one sheet at a time of those that have opened, as the payload has it. Each place on it is a small mark
 // with its name beside it to tap, where there is room for one; the list under the map has them all.
-import { placeLabels, type Box } from "../../game/book/maplayout";
+import { crosses, type Box } from "../../game/book/maplayout";
 import { el, keyed, setText, tapFeedback } from "../../ui/dom";
 import { Pictured } from "../scene/picture";
 import type { ScreenContext, View } from "../shell/screen";
@@ -12,6 +12,16 @@ type Mark = Sheet["marks"][number];
 /** How far from its mark a name is tried, in pixels, nearest first. */
 const GAPS = [2, 16, 36];
 const DOT = 14;
+
+/** Where a name of this size may stand by its dot: right, left, below, above, then corner to corner, each pushed back onto the sheet. */
+function beside(dot: Box, w: number, h: number, sheet: { w: number; h: number }): Box[] {
+  const cx = dot.x + dot.w / 2, cy = dot.y + dot.h / 2;
+  return GAPS.flatMap((g) => {
+    const right = dot.x + dot.w + g, left = dot.x - g - w, below = dot.y + dot.h + g, above = dot.y - g - h, x = cx - w / 2, y = cy - h / 2;
+    return ([[right, y], [left, y], [x, below], [x, above], [right, below], [left, below], [right, above], [left, above]] as const)
+      .map(([bx, by]) => ({ x: Math.max(0, Math.min(sheet.w - w, bx)), y: Math.max(0, Math.min(sheet.h - h, by)), w, h }));
+  });
+}
 
 export class DrawnMap {
   readonly node = el("section", "drawn-map");
@@ -112,16 +122,18 @@ export class DrawnMap {
     if (!(w > 0) || !(h > 0)) return;
     const dots = new Map<string, Box>(this.marks.map((m) => [m.place,
       { x: (w * m.x) / this.size.width - DOT / 2, y: (h * m.y) / this.size.height - DOT / 2, w: DOT, h: DOT }]));
-    for (const m of this.marks) this.names.get(m.place)!.node.hidden = false;   // measured before it is placed
-    const wanted = this.marks.map((m) => {
+    for (const m of this.marks) {   // measured in the corner: by the far edge a name is squeezed as it is measured
       const node = this.names.get(m.place)!.node;
-      return { id: m.place, beside: dots.get(m.place)!, w: node.offsetWidth, h: node.offsetHeight };
-    });
-    const spots = placeLabels(wanted, [...dots.values()], w, h, GAPS);
+      node.hidden = false;
+      node.style.left = node.style.top = "0";
+    }
+    const taken: Box[] = [...dots.values()];
     for (const m of this.marks) {
-      const node = this.names.get(m.place)!.node, spot = spots.get(m.place);
+      const node = this.names.get(m.place)!.node;
+      const spot = beside(dots.get(m.place)!, node.offsetWidth, node.offsetHeight, { w, h }).find((s) => !taken.some((t) => crosses(s, t)));
       node.hidden = !spot;
       if (!spot) continue;
+      taken.push(spot);
       node.style.left = `${spot.x}px`;
       node.style.top = `${spot.y}px`;
     }
