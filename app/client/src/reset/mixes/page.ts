@@ -4,7 +4,7 @@ import type { Wire } from "../../api/reset";
 import { items } from "../shell/amounts";
 import type { Action } from "../shell/actions";
 import type { Screen, ScreenContext, View } from "../shell/screen";
-import { whyNot } from "../work/tap";
+import { whyNot } from "../shell/refusal";
 import { dayBar } from "./bar";
 import { shareDock } from "./dock";
 import { stepped, undone, type Draft, type Drafts } from "./drafts";

@@ -101,7 +101,7 @@ function drawStanding(ctx: TabContext, view: View, nav: HTMLElement, made: Map<s
   made.clear();
   for (const p of at.values()) {
     const row = rows.get(p.id)!;
-    row.node.replaceChildren(el("span", "", p.name), " ", el("span", "group-n", String(p.n)));
+    row.node.replaceChildren(el("span", "place-name", p.name), " ", el("span", "goes-on", ctx.word("goes_on_here", { n: String(p.n) })));
     made.set(p.id, row);
   }
   nav.hidden = at.size === 0;

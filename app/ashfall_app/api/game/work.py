@@ -35,10 +35,12 @@ class Answer(Wire):
     sections: list[Section]
     cost: list[Price]
     cost_work: HandSeconds
+    work_name: Words | None
+    """What to call those hours, after their number. Null: it costs none."""
     blocked: Block | None
     """Null: it can be picked."""
     stands: bool
-    """How things stand now, for a question that can be changed."""
+    """How things stand now, for a question that can be changed or is asked again."""
 
 
 class Question(Wire):
@@ -57,6 +59,8 @@ class Question(Wire):
     """It was answered once and is asked again."""
     holds: Words | None
     """What waits on it. Null: it can be left, and the page says in its own words that going past it settles it."""
+    soon: bool
+    """Going past it settles it at once, not a day later. False where `holds` or `again` is given: those are never settled so."""
     links: list[Link]
 
 
@@ -70,8 +74,6 @@ class Changeable(Wire):
     paragraphs: list[Words]
     answers: list[Answer]
     told: Words
-    until: Words
-    """What ends the chance."""
 
 
 class Stage(Wire):

@@ -34,7 +34,7 @@ export class CardRow {
     const changes = this.looked.of(card.card);
     setText(this.name, card.name);
     const place = el("span", "card-place");
-    if (changes.has("first_shown")) place.append(mark(ctx, "new"));
+    if (changes.has("first_shown")) place.append(mark(ctx, "first_shown"));
     place.append(el("span", "", card.at_place.name));
     if (changes.has("new_stage") && card.stages.length > 1) {
       place.append(el("span", "card-stage", ctx.word("stage_of", { n: String(card.stage), all: String(card.stages.length) })));

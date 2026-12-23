@@ -1020,6 +1020,86 @@
     "text": "dusk"
    },
    {
+    "word": "heading/waiting",
+    "text": "Waiting on you"
+   },
+   {
+    "word": "asked_by",
+    "text": "{person} asks"
+   },
+   {
+    "word": "answer",
+    "text": "Answer"
+   },
+   {
+    "word": "confirm",
+    "text": "Confirm"
+   },
+   {
+    "word": "back",
+    "text": "Back"
+   },
+   {
+    "word": "change_answer",
+    "text": "Change"
+   },
+   {
+    "word": "can_leave",
+    "text": "If you leave this for more than a day, it's settled without you."
+   },
+   {
+    "word": "can_leave_soon",
+    "text": "Answer before you go, or it's settled without you."
+   },
+   {
+    "word": "answer_cost",
+    "text": "Costs"
+   },
+   {
+    "word": "answer_free",
+    "text": "Costs nothing"
+   },
+   {
+    "word": "have",
+    "text": "You have {n}"
+   },
+   {
+    "word": "short_of",
+    "text": "Not enough {item}: {n} more needed"
+   },
+   {
+    "word": "answered",
+    "text": "You chose: {answer}"
+   },
+   {
+    "word": "change_for_now",
+    "text": "You can change this for now."
+   },
+   {
+    "word": "change_costs",
+    "text": "Changing it costs {cost}"
+   },
+   {
+    "word": "change_free",
+    "text": "Changing it costs nothing"
+   },
+   {
+    "word": "waiting_empty",
+    "text": "Nobody is waiting on you."
+   },
+   {
+    "word": "changed",
+    "text": "Changed"
+   },
+   {
+    "word": "dismiss",
+    "text": "Dismiss"
+   },
+   {
+    "word": "new",
+    "text": "New"
+   },
+   {
     "word": "tab_work",
     "text": "Work"
    },
@@ -1044,14 +1124,6 @@
     "text": "Stages"
    },
    {
-    "word": "new",
-    "text": "New"
-   },
-   {
-    "word": "changed",
-    "text": "Changed"
-   },
-   {
     "word": "ready_in",
     "text": "About {t} left"
    },
@@ -1062,18 +1134,6 @@
    {
     "word": "waiting_for",
     "text": "Waiting for {n} more {what}"
-   },
-   {
-    "word": "short_of",
-    "text": "Not enough {item}: {n} more needed"
-   },
-   {
-    "word": "answer_cost",
-    "text": "Costs"
-   },
-   {
-    "word": "answer_free",
-    "text": "Costs nothing"
    },
    {
     "word": "stage_of",
@@ -1144,8 +1204,40 @@
     "text": "hours of work"
    },
    {
-    "word": "back",
-    "text": "Back"
+    "word": "need_met",
+    "text": "Can go on now"
+   },
+   {
+    "word": "stage_new",
+    "text": "New stage"
+   },
+   {
+    "word": "moved_on",
+    "text": "Something changed before that went through, so nothing was done. Here's how things stand now."
+   },
+   {
+    "word": "ask_gone",
+    "text": "That question isn't open any more."
+   },
+   {
+    "word": "cant_now",
+    "text": "That can't be done now."
+   },
+   {
+    "word": "no_answer",
+    "text": "The game didn't answer. What you did may not have been saved."
+   },
+   {
+    "word": "try_again",
+    "text": "Try again"
+   },
+   {
+    "word": "goes_on_here",
+    "text": "Work that goes on here: {n}"
+   },
+   {
+    "word": "asked_by_many",
+    "text": "{people} ask"
    },
    {
     "word": "save",

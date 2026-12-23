@@ -13,20 +13,22 @@
 // 10. Test it in test/reset/ on the same payloads (test/reset/page.ts), and look at it at 360 px, in grey and at twice the text size.
 import "./css/shell.css";
 import "./css/scene.css";
+import "./css/questions.css";
 import "./css/work.css";
 import "./css/mixes.css";
 import { walkOffStale } from "../ui/back";
 import { Actions } from "./shell/actions";
 import type { Art } from "./shell/art";
 import { Held } from "./shell/held";
+import type { ScreenRow } from "./shell/screen";
 import type { Server } from "./shell/server";
 import { Shell } from "./shell/shell";
 
 /** Opens the save and shows it in `root`. */
-export async function start(root: HTMLElement, server: Server, art: Art): Promise<void> {
+export async function start(root: HTMLElement, server: Server, art: Art, pages?: readonly ScreenRow[]): Promise<void> {
   walkOffStale();
   const held = new Held();
   const actions = new Actions(server, held);
-  new Shell(root, held, actions, art);
+  new Shell(root, held, actions, art, pages);
   await actions.open();
 }
