@@ -328,7 +328,7 @@ jobs:
         with:
           context: app
           build-contexts: |
-            sheets=content/reset/sheets
+            reset=content/reset
           file: app/Containerfile
           platforms: linux/amd64
           build-args: |

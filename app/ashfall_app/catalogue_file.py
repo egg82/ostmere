@@ -4,10 +4,15 @@ from pathlib import Path
 
 from .design.catalogue import Catalogue
 from .design.codec import load
+from .economy import measures, owners
 
 CATALOGUE = Path(__file__).resolve().parent / "build" / "catalogue.jsonl"
 
 
 def load_catalogue(path: Path = CATALOGUE) -> Catalogue:
-    """Raises CatalogueError for a file this build's types didn't write."""
-    return load(path.read_text(encoding="utf-8"))
+    """Raises CatalogueError for a file this build's types didn't write, and ValueError for a count or a rate in it that nothing
+    works out and no later item owes."""
+    catalogue = load(path.read_text(encoding="utf-8"))
+    measures.check(catalogue)
+    owners.check(catalogue)
+    return catalogue

@@ -1,0 +1,128 @@
+// One question on a page of its own: who asks, what, the answers, and a bar at the foot that asks for the confirm before anything is
+// paid. An answer that can still be changed is the same page. The reply is the scene that comes in the server's answer.
+import type { Wire } from "../../api/reset";
+import { el, setText, tapFeedback } from "../../ui/dom";
+import { noAnswer, whyNot } from "../shell/refusal";
+import type { Screen, ScreenContext, View } from "../shell/screen";
+import { answersOf, type Answers } from "./answers";
+import { isChange, type Asked } from "./asking";
+import { costLine, whoAsks } from "./says";
+
+type Answer = Wire["Answer"];
+
+export function questionScreen(ctx: ScreenContext): Screen {
+  return new QuestionScreen(ctx);
+}
+
+class QuestionScreen implements Screen {
+  readonly node = el("main", "question-screen");
+  private readonly text = el("div", "question-text");
+  /** Says why the last confirm wasn't done. */
+  private readonly moved = el("p", "moved");
+  private readonly side = el("div", "question-side");
+  private readonly chosen = el("p", "chosen");
+  private readonly back = el("button", "quiet-button");
+  /** Goes to the answers while they are below the screen. */
+  private readonly find = el("button", "quiet-button find");
+  private readonly confirm = el("button", "main-button");
+  private asked: Asked | null = null;
+  private answers: Answers | null = null;
+  private picked: Answer | null = null;
+  private sending = false;
+  /** No answer came to the last confirm: the pick stands, and the button offers to try it again. */
+  private unanswered = false;
+
+  constructor(private readonly ctx: ScreenContext) {
+    const bar = el("div", "foot-bar");
+    this.back.type = this.find.type = this.confirm.type = "button";
+    this.moved.setAttribute("role", "status");
+    this.chosen.setAttribute("role", "status");
+    this.text.tabIndex = -1;
+    bar.append(this.moved, this.chosen, this.back, this.find, this.confirm);
+    this.node.append(this.text, this.side, bar);
+    this.back.addEventListener("click", () => ctx.asking.close());
+    this.find.addEventListener("click", () => this.toAnswers());
+    this.confirm.addEventListener("click", () => void this.send());
+    if (typeof IntersectionObserver !== "undefined") {
+      new IntersectionObserver((seen) => { this.find.hidden = seen.at(-1)!.isIntersecting; }, { rootMargin: "0px 0px -120px 0px" }).observe(this.side);
+    }
+  }
+
+  /** While the answer is on its way the page stays as it is, so nothing moves under the player. */
+  holding(): boolean {
+    return this.sending;
+  }
+
+  draw(view: View): void {
+    const asked = this.ctx.asking.asked(view);
+    if (!asked) return;
+    const first = this.asked?.question !== asked.question;
+    this.asked = asked;
+    if (first) {
+      setText(this.moved, "");
+      if (!isChange(asked)) void this.ctx.actions.look({ question_ids: [asked.question] }).catch(() => undefined);   // its mark stays till the next time
+    }
+    setText(this.back, this.ctx.word("back"));
+    setText(this.find, this.ctx.word("answer"));
+    this.text.replaceChildren(...(isChange(asked) ? [] : [whoAsks(this.ctx, asked, view)]), ...asked.paragraphs.map((t) => el("p", "", t)));
+    this.answers = answersOf(this.ctx, { answers: asked.answers, change: isChange(asked), pick: (a) => this.pick(a) });
+    this.side.replaceChildren(this.answers.node, ...this.after(asked));
+    this.node.classList.toggle("wide", this.answers.node.className === "sides");
+    this.pick(null);
+    if (first) this.text.focus({ preventScroll: true });
+  }
+
+  /** What follows from answering, and from not answering. */
+  private after(q: Asked): HTMLElement[] {
+    const out = [el("p", "told", q.told)];
+    if (isChange(q)) out.push(el("p", "leave", this.ctx.word("change_for_now")));
+    else if (q.holds !== null) out.push(el("p", "leave", q.holds));
+    else if (!q.again) out.push(el("p", "leave", this.ctx.word(q.soon ? "can_leave_soon" : "can_leave")));
+    return out;
+  }
+
+  private pick(a: Answer | null): void {
+    if (this.sending) return;
+    if (this.unanswered) setText(this.moved, "");
+    this.unanswered = false;
+    setText(this.confirm, this.ctx.word("confirm"));
+    this.picked = a;
+    this.answers?.mark(a?.answer ?? null);
+    this.chosen.replaceChildren();
+    if (a && this.asked) this.chosen.append(el("b", "", a.button), " ", el("span", "", costLine(this.ctx, a, isChange(this.asked))));
+    this.chosen.hidden = this.confirm.hidden = a === null;
+    this.node.classList.toggle("picked", a !== null);
+    if (a) tapFeedback();
+  }
+
+  private toAnswers(): void {
+    this.side.scrollIntoView({ block: "start" });
+    this.side.querySelector<HTMLElement>(".pick")?.focus({ preventScroll: true });
+  }
+
+  private async send(): Promise<void> {
+    const { asked, picked, ctx } = this;
+    if (!asked || !picked || this.sending) return;
+    tapFeedback();
+    this.sending = true;
+    this.unanswered = false;
+    setText(this.moved, "");
+    this.confirm.setAttribute("aria-busy", "true");
+    let refused;
+    try {
+      refused = await ctx.actions.act({ kind: "answer", question: asked.question, answer: picked.answer });
+      if (refused && !refused.view) await ctx.actions.open();   // refused against this very count: what is on screen is old
+    } catch {
+      this.unanswered = true;
+      noAnswer(ctx, this.moved, this.confirm);
+      return;
+    } finally {
+      this.sending = false;
+      this.confirm.removeAttribute("aria-busy");
+    }
+    if (!refused) return ctx.asking.close(picked);
+    setText(this.moved, whyNot(ctx, refused));
+    ctx.done();
+    this.node.querySelector<HTMLElement>(`[data-answer="${picked.answer}"]`)?.focus({ preventScroll: true });
+  }
+}

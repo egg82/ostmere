@@ -36,7 +36,7 @@ def made_view() -> View:
                     for a, r in (("a1", None), ("a2", greyed), ("a3", Refusal(Why.SHORT, short=((STORE, 4),)))))
     question = QuestionView(
         question=OfferId("q1"), lines=("Well?",), answers=answers, told="Noted.", change=False, asks=(ANN,), place=SHED, about=None,
-        asked_at=5, new=True, again=False, holds=None, until=None, links=())
+        asked_at=5, new=True, again=False, holds=None, soon=False, links=())
     names = {
         (Named.PERSON, ANN): "Ann", (Named.PERSON, BO): "Bo", (Named.PLACE, SHED): "The shed", (Named.CARD, CARD): "Paint the gate",
         (Named.STORE, STORE): "paint", (Named.OUTCOME, "o1"): "Red", (Named.OUTCOME, "o2"): "Pink", (Named.MIX, "m1"): "Days",

@@ -8,10 +8,15 @@ from ..design.records import Line, Slot
 from ..engine.core.ids import CardId, StoreId
 
 
+def speaks(line: Line, facts: Facts) -> bool:
+    """Its `when` holds, and nothing hushes it (EN12)."""
+    return facts.holds(line.hush) and facts.holds(line.when)
+
+
 def versions(catalogue: Catalogue, where: Slot | str, facts: Facts) -> tuple[Line, ...]:
     """For each `seq`, the first version that holds."""
     by_seq = groupby(catalogue.lines.get(where, ()), key=lambda line: line.seq)
-    held = (next((line for line in group if facts.holds(line.when)), None) for _, group in by_seq)
+    held = (next((line for line in group if speaks(line, facts)), None) for _, group in by_seq)
     return tuple(line for line in held if line is not None)
 
 

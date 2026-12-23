@@ -6,7 +6,7 @@ from ..design.conditions import Fact
 from ..design.records import Line, Slot
 from ..design.scenes.landing import last_stage
 from ..engine.core.ids import CardId, LineKey
-from .lines import fill
+from .lines import fill, speaks
 from .reading import Working
 from .state import Said
 
@@ -32,7 +32,7 @@ def _part(work: Working, seq: Fraction, but: LineKey | None = None) -> Line | No
     wrote = [line for line in work.catalogue.lines.get(Slot.RETURN, ())
              if line.seq == seq and work.facts.value((Fact.OPENED, line.stretch))]
     return next((line for line in wrote
-                 if line.stretch == wrote[0].stretch and line.id != but and work.facts.holds(line.when)), None)
+                 if line.stretch == wrote[0].stretch and line.id != but and speaks(line, work.facts)), None)
 
 
 def _built(work: Working, last: int) -> tuple[CardId, ...]:

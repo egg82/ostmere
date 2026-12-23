@@ -276,6 +276,7 @@ export function install(): void {
   };
   // getComputedStyle answers a node's own inline overflow-y: nothing cascades here
   const win = { addEventListener: (type: string, f: Listener) => { if (type === "popstate") popstate.push(f); }, matchMedia: () => ({ matches: false, addEventListener: () => {} }), setTimeout, clearTimeout,
+    scrollY: 0, scrollTo: (_x: number, y: number) => { win.scrollY = y; },
     getComputedStyle: (n: FakeEl) => ({ overflowY: n.style["overflowY"] ?? "" }) };
   Object.assign(globalThis, { document: fakeDocument, sessionStorage, location, history, window: win, Event: FakeEvent });   // a part's own events (dom.acted) go through the fake tree
 }

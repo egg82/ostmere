@@ -17,16 +17,25 @@ from tests.api.reset.made_parts import (
 
 OUT = Path(__file__).resolve().parents[3] / "client/fixtures/reset"
 SHEETS = Path(__file__).resolve().parents[4] / "content/reset/sheets"
+COMING = Path(__file__).with_name("coming_words.jsonl")
 OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
-             "tab_work", "tab_town", "heading/new", "heading/under_way", "heading/could_start", "heading/stages", "new", "changed",
-             "ready_in", "out_until", "waiting_for", "short_of", "answer_cost", "answer_free", "stage_of", "stage_done", "stage_next",
-             "stage_later", "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
-             "work_empty", "start", "stop", "hours", "many/hours")
+             "heading/waiting", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "answer_cost", "answer_free",
+             "have", "short_of", "answered", "change_for_now", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new",
+             "tab_work", "tab_town", "heading/new", "heading/under_way", "heading/could_start", "heading/stages",
+             "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
+             "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
+             "work_empty", "start", "stop", "hours", "many/hours",
+             "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many",
+             "save", "save_new", "add", "undo", "less_share", "more_share", "type_share", "draft", "idle", "now", "after", "makes",
+             "makes_none", "your_day", "day_of", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills", "empties", "steady",
+             "store_empty", "full", "retired", "retired_mix", "heading/stores", "heading/people", "more", "less",
+             "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
+             "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_mix_ruled", "delete_yes", "delete_no")
 ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 
 
 def own_words() -> list[Word]:
-    rows = [json.loads(row) for f in sorted(SHEETS.glob("ui-words-*.jsonl")) for row in f.read_text(encoding="utf-8").splitlines()]
+    rows = [json.loads(row) for f in [*sorted(SHEETS.glob("ui-words-*.jsonl")), COMING] for row in f.read_text(encoding="utf-8").splitlines()]
     said = {f"heading/{row['id']}" if row["kind"] == "heading" else row["id"]: row["text"] for row in rows}
     said |= {f"many/{row['id']}": row["plural"] for row in rows if row.get("plural")}
     return [Word(word=i, text=said[i]) for i in OWN_WORDS]
@@ -99,26 +108,46 @@ def scene_light(light: Light) -> r.Shown:
                 scene=w.Scene(scene_id="b2", lines=[line(1, "The door's still wet.")], picture=picture("street", light, 3), moved=[]))
 
 
-def questions() -> r.Shown:
-    """`q1` has a fourth answer that isn't on screen, and the payload says nothing of it."""
+def questions(have: float = 40, soon: bool = False) -> r.Shown:
+    """`q1` has a fourth answer that isn't on screen, and the payload says nothing of it. `have` is what there is towards its first."""
     short = k.Block(reason=None, short=[amount(1, 7)])
     greyed = k.Block(reason="Not while the ladder's at the quay.", short=[])
     rows = [("Who holds the brush", "You do."), ("What it costs you", LONG), ("What it costs the town", "The kettle, most mornings.")]
     asked = [
-        ("q1", [answer(1, "Red", "Two coats.", cost=[price(0, 4, 40)]), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
-                answer(3, "Ask at the quay", "They have a man for it.", blocked=greyed, cost_work=6 * 3600)], None, False),
+        ("q1", [answer(1, "Red", "Two coats.", cost=[price(0, 4, have)],
+                       blocked=k.Block(reason=None, short=[amount(0, 4 - have)]) if have < 4 else None), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
+                answer(3, "Ask at the quay", "They have a man for it.", blocked=greyed, cost_work=6 * 3600, work_name="hours of work")], None, False),
         ("q2", [answer(i, f"Plan {i}", "x", sections=[k.Section(heading=h, text=t) for h, t in rows]) for i in (4, 5, 6)],
          "The mill can't open until this is settled.", False),
-        ("q3", [answer(7, "Yes", "She can have the biscuits."), answer(8, "No", "They're for the painters.")], None, True)]
+        ("q3", [answer(7, "Yes", "She can have the biscuits.", stands=True), answer(8, "No", "They're for the painters.")], None, True)]
     return view(
         questions=[k.Question(question=q, asks=[PEOPLE[i]], place=TOWN.id, paragraphs=["What colour, then?", LONG] if i else ["What colour?"],
                               answers=given, told="Somebody will remember what you say.", asked_at=NOW - DAY * (3 - i), new=i == 2,
-                              again=again, holds=holds, links=[link(LinkTo.PLACE, MILL, "the mill")] if i else [])
+                              again=again, holds=holds, soon=soon and i == 0, links=[link(LinkTo.PLACE, MILL, "the mill")] if i else [])
                    for i, (q, given, holds, again) in enumerate(asked)],
         changeable=[k.Changeable(question="q4", place=MILL.id, person=who, paragraphs=["Who keeps the key to the paint shed?"],
                                  answers=[answer(9, "Orla", "She has it now.", stands=True),
                                           answer(10, "Nobody", "Leave it on the hook.", cost=[price(0, 2, 40)])],
-                                 told="She'll notice.", until="Until the shed is pulled down.") for who in (None, ORLA.id)])
+                                 told="She'll notice.") for who in (None, ORLA.id)])
+
+
+def without(q: str) -> View:
+    """The save after `q` closed by itself."""
+    view = questions().view
+    return view.model_copy(update={"questions": [x for x in view.questions if x.question != q]})
+
+
+def three_ask() -> r.Shown:
+    """The newest question is three people's."""
+    view = questions().view
+    newest = view.questions[-1].model_copy(update={"asks": [ORLA, BERTRAND, PIM]})
+    return r.Shown(kind="view", view=view.model_copy(update={"questions": [*view.questions[:-1], newest]}))
+
+
+def answered(q: str, **over: object) -> r.Shown:
+    """The save after `q` was answered."""
+    left = questions().view
+    return view(actions=313, questions=[x for x in left.questions if x.question != q], changeable=left.changeable, **over)
 
 
 def party(known: bool = True) -> k.Party:
@@ -185,8 +214,21 @@ def largest_mix() -> r.Shown:
                   a.Landing(card="c02", name=card(2).name, lands_at=None, short_of=STORES[5])])
 
 
-def preview() -> r.Preview:
-    return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=d.DayBar(claims=[], hands=None), stores_after=[
+def small_mix(share: int = 5000) -> r.Shown:
+    """Three cards with room left, one of them with a full store, and a second mix that has a retired card."""
+    parts: list[d.Part] = [d.CardPart(kind="card", card="c00", share=share), d.CardPart(kind="card", card="c01", share=2000),
+             d.CardPart(kind="card", card="c04", share=1000)]
+    old = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
+                parts=[d.CardPart(kind="card", card="c02", share=5000), d.CardPart(kind="card", card="c31", share=2500)])
+    return view(
+        cards=[card(i) for i in range(6)], mixes=[d.Mix(mix="m1", name="Weekdays", retired=None, parts=parts), old],
+        days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", wasted=1600)]), day(1, active="m2", running=None)],
+        landings=largest_mix().view.landings[:1])
+
+
+def preview(bar: d.DayBar, wasted: int) -> r.Preview:
+    waste = d.Waste(card="c04", store="s04", name="marbles", wasted=wasted)
+    return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=bar, rows_full=[r.RowFull(owner=day(0).owner, full=[waste])], stores_after=[
         r.StoreAfter(store=s.store, rate=s.now.rate + 150, fills_at=None if s.fills_at is None else s.fills_at - 900, empties_at=s.empties_at)
         for s in stores()], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])])
 
@@ -273,8 +315,14 @@ MADE: dict[str, Callable[[], Wire]] = {
     "questions": questions, "thirty_cards": thirty_cards, "one_new_card": one_new_card, "largest_mix": largest_mix,
     "home_after_60_days": home_after_60_days, "places": places, "forty_people": forty_people, "close_end": close_end,
     "scene_night": lambda: scene_light(Light.NIGHT), "scene_morning": lambda: scene_light(Light.MORNING),
-    "scene_day": lambda: scene_light(Light.DAY), "catching_up": catching_up, "preview": preview,
+    "scene_day": lambda: scene_light(Light.DAY), "catching_up": catching_up, "preview": lambda: preview(largest_mix().view.bar, 1600), "mixes/small_after": lambda: preview(small_mix().view.bar, 900),
+    "mixes/small": small_mix, "mixes/small_changed": lambda: small_mix(4000),
     "party": lambda: r.PartyShown(kind="party", party=party()), "party_unknown_odds": lambda: r.PartyShown(kind="party", party=party(False)),
+    "asked/soon": lambda: questions(soon=True), "asked/answered": lambda: answered("q1"),
+    "asked/reply": lambda: answered("q1", scene=w.Scene(scene_id="b5", picture=picture("street", Light.DAY, 3), moved=[], lines=[
+        line(1, "Red, then. I'll want the big brush.", Voice.PERSON, ORLA)])),
+    "asked/moved": lambda: refused(Why.STALE, now=questions(have=2.96).view),
+    "asked/gone": lambda: refused(Why.GONE, now=without("q1")), "asked/three": three_ask,
     "refused/stale": lambda: refused(Why.STALE, now=quiet().view),
     "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)])),
     "refused/left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),

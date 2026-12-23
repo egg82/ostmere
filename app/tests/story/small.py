@@ -24,6 +24,9 @@ from ashfall_app.story.steps import begin
 ONE_ID, TWO_ID = StretchId("one"), StretchId("two")
 
 
+TALK = (Slot.CHATTER, Slot.NAG, Slot.JOURNAL, Slot.SCREEN)
+
+
 def seen(beat: str) -> Condition:
     return Atom(Fact.SEEN, beat)
 
@@ -75,7 +78,8 @@ def catalogue(beats: tuple[Beat, ...] = (), lines: tuple[Line, ...] = (), cards:
     hushes = [(s.hushes, Not(Atom(Fact.STATE, s.id))) for s in states if s.hushes is not None]
     quiet = Join(True, tuple(bar for at, bar in hushes if at == TWO_ID))
     beats = tuple(replace(b, hush=quiet) if b.stretch == ONE_ID else b for b in beats)
-    lines = tuple(replace(x, when=both(x.when, *(bar for _, bar in hushes))) if isinstance(x.where, Slot) and x.seq != 3 else x for x in lines)
+    silence = Join(True, tuple(bar for _, bar in hushes))
+    lines = tuple(replace(x, hush=silence) if x.where in TALK or x.where is Slot.RETURN and x.seq != 3 else x for x in lines)
     where: dict[Slot | str, tuple[Line, ...]] = {}
     for x in (*lines, *own):
         where[x.where] = (*where.get(x.where, ()), x)

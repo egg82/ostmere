@@ -1,0 +1,35 @@
+"""A small save and the facts about it, for the economy's scenarios."""
+from collections.abc import Mapping
+
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import Name, Value
+from ashfall_app.design.facts import KeptFacts
+from ashfall_app.design.ids import PersonId
+from ashfall_app.economy.stores import put
+from ashfall_app.economy.state import Economy, Orders, RaidState
+from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.engine.core.units import units
+
+
+class Told:
+    """A save's own facts, as a test gives them."""
+
+    def __init__(self, facts: Mapping[Name, Value]) -> None:
+        self.facts = facts
+        self.kept: dict[str, Value] = {}
+
+    def value(self, name: Name) -> Value | frozenset[str]:
+        return self.facts.get(name)
+
+    def busy(self, person: PersonId) -> CardId | None:
+        return None
+
+
+def facts_of(catalogue: Catalogue, facts: Mapping[Name, Value]) -> KeptFacts:
+    rules = {str(s.id): s.rule for s in catalogue.states.values() if s.rule is not None}
+    return KeptFacts(rules, {b.id: b.when for b in catalogue.beats.values()}, Told(facts))
+
+
+def holding(time: int = 0, **stores: int) -> Economy:
+    return Economy(time, {StoreId(s): put(StoreId(s), units(n), time) for s, n in sorted(stores.items())}, {}, {}, (), {}, (), (), (),
+                   (), {}, Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()), frozenset(), {}, {})
