@@ -128,10 +128,9 @@
   B30 page is written in the player's own words if they choose to add one). Tops: Smithing's second top lifts with the
   forge's queue, and teaching opens: Martin, whose first lesson hands him part of the work (he makes heads and pins
   without the player, this act's release valve) and whose second, the rest; or Lewis (tools last twice as long) (M58). If nobody has been taught anything the first time a claim
-  fails because the share bar is full, Martin says: "You made four pins today, and
-  the town's smith stood by and watched you do it. That's two full portions eaten, yours and the smith's, and only yours
-  was worked for. The smith could be taught to make pins." (the real thing made and the real
-  count; GB11). The failure line on the card names him too: "Martin could be doing this." (GA47).
+  fails because the share bar is full, Martin says: "There's no more room in your day, and
+  the town's smith stood by and watched you fill it. That's two full portions eaten, yours and the smith's, and only yours
+  was worked for. The smith could be taught to make the heads and the pins." (GB11). The failure line on the card names him too: "Martin could be doing this." (GA47).
   Florence teaches nobody (L30; her apprentice is an Act IV offer, ruling r1-51).
 - **People:** the valley four arrive: Constance, Giles, Lewis and Francisca. Giles takes the gate spear, or leaves it
   with Davy or Edith (Q107, M46).

@@ -44,7 +44,7 @@
   other way.
 - **What the player works on:** the forge (stones, clay, timber, ore and the pipe), charcoal for it, the second house or
   the hall, the line while the tracker is down. If the forge stands unbuilt for a week of visits, Martin says: "There are forty loads of
-  ore in the yard. That's nine days' digging, and nobody has had a nail out of it." (the real counts; GA3).
+  ore in the yard. It's nine days since we started digging it, and nobody has had a nail out of it." (the real counts; GA3).
 - **What the player decides:**
   - **A second house or a crowded hall.** The hall is full. *Build the second house:* about 1,400 timber, which the
     gallery props and the forge want as well, and the card shows the forge lighting a day later for it,
@@ -76,13 +76,13 @@
     the nightly lamp, and the yard is safe. The penned crawlers eat the mine's spoil and the fungus glut, a feed share on
     the pen's card; unfed, they turn on each other and the yield falls (M16). The carts then hold on the guards left,
     re-planned at the next season turn. The chronicle names the answer. *Left:* Martin makes one pin and one hinge, to see
-    which gets asked about, and then makes pins: "That's twelve iron pins for the carts. There was iron for forty, and nobody said what to
+    which gets asked about, and then makes pins: "That's twelve iron pins for the carts. There was iron for twenty, and nobody said what to
     make with it." (the real count; GA2).
   - **What iron replaces first.** Each iron tool, once made, retires the stone or bone card it replaces (an iron axe
     retires the stone axe's card, iron picks the antler pick's), and greys the saved mixes that hold it. The player picks
     the order: axes (wood and charcoal up), picks (ore up), nails (the second house goes faster, or whatever else is being built if there isn't one), and every one costs
-    charcoal. Orders lead to different states because charcoal binds behind the first. Left, Martin goes by who has asked:
-    "Nine people want an axe and two want a pick, so it's axes." (the real counts, and whichever is more; GB11)
+    charcoal. Orders lead to different states because charcoal binds behind the first. Left, Martin makes the axes first:
+    "Anybody in town can use an axe. A face only holds two people with picks, so it's axes." (GB11)
     The day the first iron axe comes out, whenever that is, Martin holds it out to Anne (S23; the search at B17). If the
     player searched the dark, she gives him Robert's axe in exchange, and he looks at it and gives it back. "You went out in the dark and
     brought Robert's axe home to me," she tells the player, "and it's cut every length of road since. I'm going to hang it inside the hall

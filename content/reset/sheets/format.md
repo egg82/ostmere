@@ -13,7 +13,7 @@ none of them met. Before that, a few players who always look in after the same g
 
 | File | One record is | Fields |
 |---|---|---|
-| `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust), `closes`, `visits`, `drops_waiting` |
+| `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust), `closes`, `visits`, `drops_waiting`, `second_day` |
 | `states.jsonl` | one thing the save remembers | `id`, `kind` (`flag`, `choice`, `count`), `values`, `start`, `about`; `rule` if it is worked out from other states, and `fixed` if it stops being; `odd`, `nightly`, `on_board`, `mark_of`; `read_later` (stretch ids) |
 | `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says`, `repeats`, `clears`, `bill_from` |
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `again`, `pick`, `serves` |
@@ -84,6 +84,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - After the ending, when the town starts again at `o_go_on`, the clock waits for the player: `days:` counts dawns, but stops on the day of the first turn that nobody has looked in since, and goes on from the next visit.
   A turn comes every seven days of that clock, so an absence brings one at most, however long it was.
   `turn_n`, `turn_step` and `breath_n` are written out as far as the eleventh breath and go on past it the same way, with no end. A rule that names every fourth breath, as `dune_now` does, goes on too.
+- `second_day` is for the opening's `stretch.json` alone: the condition from which what is said is of Day 2. All before it is of Day 1, whatever the dawns, and the day of the hand-over is Day 2 as well. Each dawn after that adds one.
 - While the close plays, from `fin_rim` to `o_go_on`, the town stands still: no rate, feed, upkeep, hurt, raid or season runs. At `o_go_on` every earlier stretch's scene that is waiting is dropped,
   but not one that lands on a stage of a card still on screen, nor one that such a card `needs`, by name or through a state's rule. One that comes true later still plays.
   The stretch that opens then says so with `"drops_waiting": true`. A dropped scene never plays, even if its `when` ends and holds again. It isn't seen, and `waits:` no longer holds for it.
@@ -391,7 +392,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   A `cause` has to be true of every rate that uses it.
 - `takes_over` on a rate names the older rates it replaces while its `when` holds. On a scene record it names the older scene records that aren't drawn while its `when` holds.
 - `top` on a rate that lifts a skill's top says which: `old`, `second` or `story`.
-- `sized_hh` on a skill's top is the work it takes to get there.
+- `sized_hh` on a skill's top is the work it takes to get there. `same_pace: true` beside it says that the levels it opens make no work faster.
 - `with` on a crew or a party is who goes along and takes no place. They are out for as long as the job is, and `sent:`, `party:`, `slots` and `least` count only those picked. An entry may be `{"person", "when"}`, read as a crew's `members` are: they go along only if its `when` holds as the job starts.
   A card with the player in `with`, where that entry's `when` holds, waits while they are away or off their feet, and its `least` is 0 where they may go alone.
 - `seq` may be a decimal, to put a line between two others.
@@ -410,6 +411,35 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - `plays` on a sound: `once`, `bed` (while its `when` holds), `music`, `silence` (takes the others away while it holds, and may have a `piece` or `same_as` that plays instead), or `stop`, which ends the beds in its `ends` for as long as its `when` holds.
   At most two beds play at once, the latest stretch's first. One piece of music plays at a time, that of the latest stretch whose `when` holds,
   and one with several in `asset` plays them in turn, each to its end. On any other sound several are parts of one sound. `at` is the page a sound belongs to, if it is heard only there.
+
+## The opening's own files and fields
+
+The first two days are the stretch `i-0`. The files and fields below, `second_day` and `same_pace` are its alone: `check` refuses them in any other stretch.
+
+| File | One record is | Fields |
+|---|---|---|
+| `opens.jsonl` | when a store or a skill first shows | `id`, `kind` (`store`, `skill`), `when`, `source` |
+| `thresholds.jsonl` | the amount that sets a flag | `state`, `measures` (`store`, `skill`, `practice`, `need`, `running`), `of`, `set` (`at_most`, `at_least`), `level`, `ends`, `source` |
+| `needs.jsonl` | one thing the player's body needs | `need` (a store), `fill`, `slows`, `told`, `source` |
+| `carried.jsonl` | one thing that lasts past the opening | `keeps`, `id`, and what that kind of `keeps` asks for |
+| `ui-words.jsonl`, `sums.jsonl`, `targets.jsonl` | one row that the opening adds to the shared list of that name | as in the shared list |
+
+- A store or a skill with no record in `opens.jsonl` never shows while the opening lasts. The parts of the page (`book`, `mix`, `ring`, `ledger`, `craft`) open by the `when` of the `screen` record with that id, and each needs one.
+- A flag in `thresholds.jsonl` is marked `odd` and has one record. `practice` is the hand-hours the player has put into a skill. `running` is 1 while the card has hands on it, somebody out or a stage passing by itself. The flag is cleared once the amount is past `ends`, which is never on the side of `level` that sets it. Between the two it stays as it was. With `ends` null it is cleared as soon as `level` no longer holds.
+- In `needs.jsonl`, `fill` is what meets the need: a `rate` or a `card`, not both, with its `amount` and `times`, a list of `{"when", "by"}`. `slows` is `{"state", "when", "hands"}`. Either may be null. `told` is `{"state", "opens", "tone", "rate"}`, with a `tone` of `cold`, `hungry` or `tired`. The number shown is that rate's, or the slower hands' where there is a `slows`, and then `rate` is null.
+- What `carried.jsonl` doesn't list ends with the stretch. By what `keeps` says:
+  - `state`: it stays as it is set. `count`: it is set to `amount`.
+  - `store`: what it holds goes into the store `to`. `share`: its share of every mix goes to the card `to`.
+  - `card`: its finished stages stay. `build`: it ends, what it took of the stores in `back` is given back, and `leaves` is set if there was any.
+  - `outlives`: the card or rate goes on until `until`. `to` is the card that follows it, if one does.
+- A word that only the opening's `targets.jsonl` has can't be used by another stretch's rate.
+- `"lands": "now"` on a beat: the scene comes in the instant its `when` holds. It can't be `at_once` or `repeats`, and may have no words.
+- `"again": "tap"` on a card: each tap does it again.
+- `"passes": true` on a card: nobody does it, and its `work_hh`, which is over 0, goes by itself. It has no `who`, `crew`, `hours_out`, `at_share`, `kind`, `lands` or `at_once`, and takes no `own_days`. It may have no label.
+- `"skill": null` on a standing card: it trains nothing.
+- An offer may leave out `told` and `holds`.
+- `"per": "hand_hour"` in a rate's `acts`: once for each hand-hour put into the one card that `for` names. It is only for `add` on a `store`.
+- A crew with no word of its own has no row.
 
 ## What a story read can't judge
 
