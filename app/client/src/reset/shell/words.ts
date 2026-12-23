@@ -26,6 +26,7 @@ export const WORDS = [
   "heading/next_raid", "raid_where", "raid_takes", "raid_guard", "raid_unguarded", "raid_cost",
   "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
   "rules", "rule_under", "rule_over", "rule_season", "rule_else", "rule_passed",
+  "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "queue_remove", "rule_up", "rule_down", "when_ready", "queued",
 ] as const;
 export type WordId = (typeof WORDS)[number];
 

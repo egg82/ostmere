@@ -204,3 +204,6 @@ class Card(Wire):
     or the card says so in `price` and `stages`."""
     queue_as: Queueing | None
     """What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither."""
+    opens_at: At | None
+    """When it could be tapped, for a card the queue takes as `tap` that can't be yet: its price is in the stores, or the task that has the
+    hands is done, as things go now. Null: it can be now, or nobody can say when."""

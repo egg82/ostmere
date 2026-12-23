@@ -152,6 +152,7 @@ class CardView:
     lacks: Refusal | None = None
     """What a tap would be refused with now, for a card of the opening that waits for one. None: the tap is taken, or there is none."""
     queue_as: Queueing | None = None
+    opens_at: int | None = None
 
 
 @dataclass(frozen=True)
