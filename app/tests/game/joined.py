@@ -8,7 +8,7 @@ from ashfall_app.design.cards import Card, Mark
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case, Condition, Value
 from ashfall_app.design.effects import On, Per
-from ashfall_app.design.ids import PersonId, StateId
+from ashfall_app.design.ids import PLAYER, PersonId, StateId
 from ashfall_app.economy.state import CardShare, Day, Mix
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
@@ -55,7 +55,7 @@ def with_mix(save: Save, name: str, **shares: int) -> Save:
     """The player's running mix, in basis points."""
     mix = Mix(MixId(name), name, tuple(CardShare(CardId(c), n) for c, n in shares.items()))
     economy = save.economy
-    return replace(save, economy=replace(economy, mixes=(*economy.mixes, mix), days={**economy.days, PersonId("you"): Day(mix.id)}))
+    return replace(save, economy=replace(economy, mixes=(*economy.mixes, mix), days={**economy.days, PLAYER: Day(mix.id)}))
 
 
 def stands(save: Save, name: str) -> Value | None:
