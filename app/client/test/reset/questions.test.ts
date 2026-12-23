@@ -95,7 +95,7 @@ pick(p, "a1").click(); p.main().click();
 await wait(5);
 assert.deepEqual(rows(p), ["q2", "q3"]);
 assert.equal(one(p, ".given p").textContent, "That question isn't open any more.");
-one(p, ".given .quiet-button").click();
+one(p, ".given .cross").click();
 assert.equal(p.root.querySelector(".given"), null);
 
 // three people ask it: one line for the question

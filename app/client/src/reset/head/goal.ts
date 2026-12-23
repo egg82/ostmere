@@ -1,6 +1,7 @@
 // The goal: one line, opened in full on a tap if it doesn't fit, and the way to the place or card it waits on (SC44).
 import { el, setText } from "../../ui/dom";
 import type { ScreenContext, View, Where } from "../shell/screen";
+import { pageOf } from "../talk/leads";
 
 interface Way { to: Where; words: string }
 
@@ -72,10 +73,8 @@ export class GoalLine {
   }
 }
 
-/** A card that stands at its place is found there. A link to what isn't on the page leads nowhere. */
+/** A link to what isn't on any page leads nowhere. */
 function way(view: View, link: View["goal"]["links"][number]): Way[] {
-  if (link.to === "place") return [{ to: { page: "place", id: link.id }, words: link.words }];
-  const card = link.to === "card" && view.cards.find((c) => c.card === link.id);
-  if (!card) return [];
-  return [{ to: card.group === null ? { page: "place", id: card.at_place.id } : { page: "card", id: card.card }, words: link.words }];
+  const to = pageOf(view, link);
+  return to ? [{ to, words: link.words }] : [];
 }

@@ -1640,6 +1640,18 @@
     "text": "Keep it"
    },
    {
+    "word": "heading/finished",
+    "text": "Finished while you were away"
+   },
+   {
+    "word": "heading/still_waiting",
+    "text": "Waiting for you"
+   },
+   {
+    "word": "heading/lost",
+    "text": "Lost while you were away"
+   },
+   {
     "word": "heading/goal",
     "text": "Goal"
    },
@@ -1670,6 +1682,10 @@
    {
     "word": "not_counted",
     "text": "Not counted yet"
+   },
+   {
+    "word": "catching_up",
+    "text": "Catching up on the time away… {percent}%"
    },
    {
     "word": "sound_on",

@@ -2,6 +2,8 @@
 import { el, setText } from "../../ui/dom";
 import { dayOver } from "../mixes/over";
 import { Newest } from "../questions/newest";
+import { putNotes } from "../talk/notes";
+import { Talk } from "../talk/talk";
 import { newCards, workPage } from "../work/work";
 import type { Screen, ScreenContext, View, Where } from "./screen";
 import { townScreen } from "./town";
@@ -43,6 +45,8 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
   const page = el("main", "tab-page");
   const nav = el("nav", "tab-bar");
   const newest = new Newest(ctx);
+  const notes = el("div", "home-notes");
+  const talk = new Talk(ctx);
   let view: View | null = null;
   let on: TabRow["id"] | null = null;
   const tabs = TABS.map((row) => {
@@ -57,7 +61,7 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
   });
   const tabCtx: TabContext = { ...ctx, toPlace: (place) => goTo({ page: "place", id: place }), toDay };
   nav.append(...tabs.map((t) => t.button));
-  node.append(newest.node, page, nav);
+  node.append(newest.node, notes, talk.node, page, nav);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
   const day = dayOver(ctx, node, () => { if (view) draw(view); });
@@ -93,6 +97,8 @@ export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][numb
     const usable = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
     if (!usable.some((t) => t.row.id === on)) { go((usable.find((t) => t.row.id === last.tab) ?? usable[0]!).row.id); return; }
     newest.draw(next);
+    putNotes(notes, ctx.notes.loose(ctx, next));
+    talk.draw(next);
     open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
     nav.hidden = usable.length < 2;
     for (const t of tabs) {
