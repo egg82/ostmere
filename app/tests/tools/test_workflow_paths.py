@@ -15,22 +15,16 @@ MODULE = re.compile(r"(?<![\w./-])(?:tools|ashfall_app)(?:\.[A-Za-z_]\w*)+")
 PATH = re.compile(r"(?<![\w$/{}.-])(?:\./)?(?:app|tools|tests|generated|\.github)/[\w./*-]*")
 
 
-def strings(value: Any) -> list[str]:
-    if isinstance(value, dict):
-        return [s for v in value.values() for s in strings(v)]
-    if isinstance(value, list):
-        return [s for v in value for s in strings(v)]
-    return [value] if isinstance(value, str) else []
-
-
 def calls(workflow: dict[str, Any]) -> list[tuple[str, str, str]]:
     """(job, the working directory, what it names): `tools.x` modules and paths, from each job's `uses` and steps."""
     found: list[tuple[str, str, str]] = []
     for name, job in workflow["jobs"].items():
         default = job.get("defaults", {}).get("run", {}).get("working-directory", ".")
-        for step in [{"uses": job.get("uses", "")}, *job.get("steps", [])]:
+        steps: list[dict[str, Any]] = [{"uses": job.get("uses", "")}, *job.get("steps", [])]
+        for step in steps:
             cwd = step.get("working-directory", default if "run" in step else ".")
-            for text in strings([step.get("run"), step.get("with"), step.get("uses")]):
+            inputs: dict[str, Any] = step.get("with", {})
+            for text in map(str, [step.get("run", ""), step.get("uses", ""), *inputs.values()]):
                 found += [(name, cwd, what) for what in MODULE.findall(text) + PATH.findall(text)]
     return found
 
