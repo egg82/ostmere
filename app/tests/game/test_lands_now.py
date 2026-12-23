@@ -26,6 +26,7 @@ from tests.story.small import beat, both, flag, seen, sets, state
 
 FIVE, EIGHT = 5 * HOUR, 8 * HOUR
 STROLL = job("stroll", 0, doer=ByCrew(PersonTarget(PLAYER)), stages=1)
+WALK = job("walk", 6, doer=ByParty((Case(ALWAYS, 1),), 1, (PLAYER,), (), ALWAYS, ()), stages=1)
 
 
 def built(stage: int) -> Condition:
@@ -73,6 +74,13 @@ def test_the_next_request_tells_it_once(opened: bool) -> None:
     got = visit(save, FELL, FIVE + 60, opened)
     assert [(s.beat, dict(s.moved)) for s in got.scenes] == [("fell", {"fat": units(2)})]
     assert told(got.save, FELL, FIVE + 120, opened) == [] and has(got.save, "fat") == units(2)
+
+
+def test_an_open_page_is_told_one_that_no_card_brought() -> None:
+    made = book(beats=(lands("dark", flag("wood_out")),))
+    save = visit(start(made), made, 3 * HOUR - 60, True).save
+    got = visit(save, made, 3 * HOUR + 60, False)
+    assert not got.began and [s.beat for s in got.scenes] == ["dark"]
 
 
 def test_its_day_is_the_one_it_landed_on_though_it_is_read_later() -> None:
@@ -136,8 +144,7 @@ def test_what_it_took_is_never_shown_back_past_the_cap() -> None:
 
 
 def test_with_somebody_it_needs_away_only_the_telling_waits() -> None:
-    walk = job("walk", 6, doer=ByParty((Case(ALWAYS, 1),), 1, (PLAYER,), (), ALWAYS, ()), stages=1)
-    made = book(walk, beats=(lands("fell", built(1), who=(PLAYER,), moves=gives("fat", 2)), lands("alone", built(1), who=(PersonId("ann"),))))
+    made = book(WALK, beats=(lands("fell", built(1), who=(PLAYER,), moves=gives("fat", 2)), lands("alone", built(1), who=(PersonId("ann"),))))
     save = visit(start(made), made, HOUR, True).save
     sent = act(save, made, HOUR, Send(CardId("walk"), (PLAYER,)), save.actions)
     assert isinstance(sent, Done)
@@ -148,12 +155,12 @@ def test_with_somebody_it_needs_away_only_the_telling_waits() -> None:
 
 
 def test_it_takes_no_room_from_the_three_that_wait() -> None:
-    made = book(beats=(lands("l1", built(1)), lands("l2", built(2)), *(beat(f"w{n}") for n in range(4))))
+    made = book(beats=(lands("l1", built(1)), lands("l2", built(2)), *(beat(f"w{n}") for n in range(6))))
     got = visit(start(made), made, 9 * HOUR, True)
     assert [s.beat for s in got.scenes] == ["l1", "l2", "w0", "w1", "w2"]
     assert told(got.save, made, 11 * HOUR) == [], "three are unread"
     unread = replace(got.save, story=replace(got.save.story, unshown=got.scenes[:2]))
-    assert told(unread, made, 11 * HOUR) == ["w3"]
+    assert told(unread, made, 11 * HOUR) == ["w3", "w4", "w5"]
 
 
 def test_the_answer_to_a_tap_has_the_scene_it_brings() -> None:
@@ -161,6 +168,13 @@ def test_the_answer_to_a_tap_has_the_scene_it_brings() -> None:
     save = visit(start(made), made, HOUR, True).save
     got = act(save, made, HOUR, Send(CardId("stroll"), ()), save.actions)
     assert isinstance(got, Done) and [s.beat for s in got.scenes] == ["met"]
+
+
+def test_the_answer_to_a_tap_that_finishes_nothing_has_it_too() -> None:
+    made = book(WALK, beats=(lands("gone", Atom(Fact.PARTY, "walk", Op.AT_LEAST, 1), who=(PersonId("ann"),)),))
+    save = visit(start(made), made, HOUR, True).save
+    got = act(save, made, HOUR, Send(CardId("walk"), (PLAYER,)), save.actions)
+    assert isinstance(got, Done) and [s.beat for s in got.scenes] == ["gone"]
 
 
 def test_one_that_lands_as_a_stretch_drops_what_waits_isnt_dropped() -> None:
