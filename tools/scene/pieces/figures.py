@@ -6,37 +6,22 @@ down to do anything but walk) and `_under_...` (the same, behind them); a right-
 Every picture here is drawn on one square with the feet at FEET, and is written out with them still in its middle."""
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass, field
+from collections.abc import Callable, Mapping
 from typing import TypedDict
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageFilter
 
 from draw import kit
-from pieces.dress import FACINGS, cell
-from pieces.ops import flip, light, trim
-from pieces.palette import INKS, RAMPS
+from pieces.beds import asleep, covered, lying, on_side, propped
+from pieces.body import FEET, SIDE, Figure, moved, only_rows, shadow, square
+from pieces.dress import FACINGS
+from pieces.ops import flip, light
 from pieces.recipe import State, States, stack, states
 from pieces.things import Thing, thing
 
-SIDE = 72
-FEET = (36, 56)
 LINE = (22, 18, 20, 255)
 HANDS = {"one": ((6, 10), (-4, 10)), "both": ((0, 12), (-7, 12))}
 """Where the hand that holds a thing is, from the feet: across and up, seen from the front and from the left."""
-
-
-def square() -> Image.Image:
-    return Image.new("RGBA", (SIDE, SIDE))
-
-
-def shadow(img: Image.Image, wide: int) -> None:
-    dark = Image.new("RGBA", (wide, 4), (*INKS["outline"], 255))
-    dark.paste((0, 0, 0, 0), (0, 0, 2, 1))
-    dark.paste((0, 0, 0, 0), (wide - 2, 0, wide, 1))
-    dark.paste((0, 0, 0, 0), (0, 3, 2, 4))
-    dark.paste((0, 0, 0, 0), (wide - 2, 3, wide, 4))
-    img.alpha_composite(dark, (FEET[0] - wide // 2, FEET[1] - 4))
 
 
 class Person(TypedDict, total=False):
@@ -48,41 +33,6 @@ class Person(TypedDict, total=False):
     wears: list[str]
 
 
-@dataclass(frozen=True)
-class Figure:
-    sheet: Image.Image
-    worn: Mapping[str, Image.Image] = field(default_factory=dict[str, Image.Image])
-    foot_out: bool = False
-
-    @property
-    def child(self) -> bool:
-        return self.sheet.width < 60
-
-    def frame(self, facing: str, step: int = 1, loaded: bool = False) -> Image.Image:
-        """One cell with what is carried, on a square, the feet at FEET."""
-        w, h = cell(self.sheet)
-        y, out, body = FACINGS.index(facing) * h, square(), square()
-        body.paste(self.sheet.crop((step * w, y, step * w + w, y + h)), (FEET[0] - w // 2, FEET[1] - h))
-        bob = 0 if step == 1 else 1
-        for layer in ("under", "behind", "body", "over", "load") if loaded else ("behind", "body", "over"):
-            img = body if layer == "body" else self._carried(layer, facing)
-            if img is not None:
-                out.alpha_composite(img if layer == "body" else _moved(img, 0, bob))
-        return out
-
-    def _carried(self, layer: str, facing: str) -> Image.Image | None:
-        """What is worn or carried on this side, on a square as the body is."""
-        w, h = cell(self.sheet)
-        img, turned = self.worn.get(f"_{layer}_{facing}"), False
-        if img is None and facing == "right":
-            img, turned = self.worn.get(f"_{layer}_left"), True
-        if img is None:
-            return None
-        out = square()
-        out.alpha_composite(img, (FEET[0] - w // 2, FEET[1] - h))
-        return _moved(flip(out), -1, 0) if turned else out
-
-
 def held(img: Image.Image, thing: Thing, facing: str, dy: int = 0, dx: int = 0, rests: bool = False) -> Image.Image:
     """The figure with a thing in the hand: before them at the front and the sides, hidden behind them at the back."""
     side = facing in ("left", "right")
@@ -91,36 +41,22 @@ def held(img: Image.Image, thing: Thing, facing: str, dy: int = 0, dx: int = 0, 
     if rests:   # on the ground, not cut off by it
         y = min(y, FEET[1] - 1 - (thing.art.getbbox() or (0, 0, 0, 0))[3])
     art.alpha_composite(thing.art, (FEET[0] + x + dx - thing.grip[0], y))
-    art = _rows(_moved(flip(art), -1, 0) if facing == "right" else art, FEET[1], 1)
+    art = only_rows(moved(flip(art), -1, 0) if facing == "right" else art, FEET[1], 1)
     under, over = (art, img) if facing == "back" else (img, art)
     out = under.copy()
     out.alpha_composite(over)
     return out
 
 
-def _rows(img: Image.Image, top: int, bottom: int) -> Image.Image:
-    """Only these rows, counted up from the feet: from `top` above them down to `bottom`."""
-    out = square()
-    box = (0, FEET[1] - top, SIDE, FEET[1] - bottom)
-    out.paste(img.crop(box), box[:2])
-    return out
-
-
-def _moved(img: Image.Image, dx: int, dy: int) -> Image.Image:
-    out = square()
-    out.paste(img, (dx, dy))
-    return out
-
-
 def _leaning(img: Image.Image, n: int, hip: int) -> Image.Image:
     """The rows above the hip slid sideways, the top one n pixels, and let down as far as half that."""
-    out, top = _rows(img, hip, 0), square()
+    out, top = only_rows(img, hip, 0), square()
     for up in range(hip, 40):
         y = FEET[1] - up - 1
         top.paste(img.crop((0, y, SIDE, y + 1)), (round(n * (up - hip + 3) / (36 - hip)), y))
     base = square()
     base.alpha_composite(out)
-    base.alpha_composite(_moved(top, 0, abs(n) // 3))
+    base.alpha_composite(moved(top, 0, abs(n) // 3))
     return base
 
 
@@ -133,117 +69,26 @@ def sitting(who: Figure, facing: str) -> Image.Image:
     img, out = who.frame(facing), square()
     drop, boots = (5, 6) if who.child else (8, 8)
     shadow(out, 14 if who.child else 20)
-    body = _moved(_rows(img, 40, boots + 1), 0, drop)
-    feet = _rows(img, boots, 3)
+    body = moved(only_rows(img, 40, boots + 1), 0, drop)
+    feet = only_rows(img, boots, 3)
     ahead = {"front": (0, 1), "back": (0, 0), "left": (-4, 0), "right": (4, 0)}[facing]
     if facing != "back":
-        out.alpha_composite(_moved(feet, ahead[0], ahead[1]))
+        out.alpha_composite(moved(feet, ahead[0], ahead[1]))
     out.alpha_composite(body)
     if facing == "front":
-        out.alpha_composite(_moved(_rows(img, boots - 2, 3), 0, 2))
+        out.alpha_composite(moved(only_rows(img, boots - 2, 3), 0, 2))
     return out
 
 
 def crouching(who: Figure, facing: str) -> Image.Image:
     img, out, drop = who.frame(facing), square(), 4 if who.child else 6
     shadow(out, 14 if who.child else 20)
-    out.alpha_composite(_moved(_rows(img, 40, drop + 3), 0, drop))
+    out.alpha_composite(moved(only_rows(img, 40, drop + 3), 0, drop))
     return _leaning(out, {"left": -4, "right": 4}.get(facing, 0), 9)
 
 
 def bending(who: Figure, facing: str) -> Image.Image:
     return _leaning(who.frame(facing), {"left": -7, "right": 7}.get(facing, 0), 11)
-
-
-ROLL = tuple((*shade, 255) for shade in RAMPS["hide"])
-
-
-def _roll(long: int, deep: int, shades: Sequence[tuple[int, ...]], fold: int = 0) -> Image.Image:
-    """A length of cloth lying flat: lit along its far edge, dark along the near one, with folds across it."""
-    img = Image.new("RGBA", (long, deep), shades[2])
-    img.paste(shades[3], (1, 1, long - 1, 3))
-    img.paste(shades[1], (1, deep - 3, long - 1, deep - 1))
-    for x in range(fold, long - 2, fold or long):
-        img.paste(shades[1], (x, 3, x + 1, deep - 3))
-    img.paste(shades[0], (0, 0, long, 1))
-    img.paste(shades[0], (0, deep - 1, long, deep))
-    img.paste(shades[0], (0, 0, 1, deep))
-    img.paste(shades[0], (long - 1, 0, long, deep))
-    for corner in ((0, 0), (long - 1, 0), (0, deep - 1), (long - 1, deep - 1)):
-        img.putpixel(corner, (0, 0, 0, 0))
-    return img
-
-
-def _flat(who: Figure, facing: str, shut: bool) -> Image.Image:
-    """The figure on its back (or its front) along the ground, the head to the left, without the shadow it stood on."""
-    img = _rows(who.frame(facing), 40, 4)
-    if shut and not who.child:
-        lid = img.crop((FEET[0], FEET[1] - 19, FEET[0] + 1, FEET[1] - 18))
-        for x in (FEET[0] - 2, FEET[0] + 2):
-            img.paste(lid, (x, FEET[1] - 19))
-    return trim(img.transpose(Image.Transpose.ROTATE_90))
-
-
-def lying(who: Figure, facing: str = "front", shut: bool = False) -> Image.Image:
-    body, out = _flat(who, facing, shut), square()
-    shadow(out, body.width)
-    out.alpha_composite(body, (FEET[0] - body.width // 2, FEET[1] - body.height))
-    return out
-
-
-def _foot(img: Image.Image, x: int, up: int) -> None:
-    """A bandaged foot, left out on top of the blanket."""
-    img.paste((*INKS["outline"], 255), (x, FEET[1] - up, x + 8, FEET[1] - up + 6))
-    img.paste((*INKS["linen3"], 255), (x + 1, FEET[1] - up + 1, x + 7, FEET[1] - up + 5))
-    img.paste((*INKS["linen1"], 255), (x + 3, FEET[1] - up + 1, x + 4, FEET[1] - up + 5))
-
-
-def _bed(who: Figure, shut: bool, cover: str, up_to: int) -> Image.Image:
-    body, out = _flat(who, "front", shut), square()
-    long, deep = body.width + 5, max(body.height, 14) + 1
-    x, y = FEET[0] - long // 2, FEET[1] - deep
-    out.alpha_composite(_roll(long, deep, ROLL), (x, y))
-    out.alpha_composite(body, (x + 2, y + (deep - body.height) // 2))
-    blanket = _roll(long - up_to + 1, deep + 1, [(*s, 255) for s in RAMPS[cover]], 7)
-    out.alpha_composite(blanket, (x + up_to, y - 1))
-    if who.foot_out:
-        _foot(out, x + long - 7, 9)
-    return out
-
-
-def asleep(who: Figure, cover: str) -> Image.Image:
-    return _bed(who, True, cover, 12 if who.child else 15)
-
-
-def on_side(who: Figure, cover: str) -> Image.Image:
-    """Asleep on one side: the head seen in profile, the knees drawn up under the blanket."""
-    body, out = _flat(who, "left", True), square()
-    long, deep = body.width + 5, 17
-    x, y, up_to = FEET[0] - long // 2, FEET[1] - deep, 11 if who.child else 14
-    out.alpha_composite(_roll(long, deep, ROLL), (x, y))
-    out.alpha_composite(body, (x + 2, y + 2))
-    blanket = [(*s, 255) for s in RAMPS[cover]]
-    out.alpha_composite(_roll(long - up_to + 1, deep - 4, blanket, 7), (x + up_to, y + 4))
-    hip = ImageDraw.Draw(out)
-    hip.chord((x + up_to + 1, y + 2, x + up_to + 13, y + 10), 180, 360, fill=blanket[2], outline=blanket[0])
-    return out
-
-
-def covered(who: Figure, cover: str) -> Image.Image:
-    """The blanket right up over the head: only the top of the hair shows."""
-    return _bed(who, True, cover, 6)
-
-
-def propped(who: Figure, cover: str) -> Image.Image:
-    """Sitting up in a bed, the back against something and the blanket over the legs."""
-    out, up = square(), 13 if who.child else 11
-    img = _rows(who.frame("right"), 40, up)
-    out.alpha_composite(_roll(34, 10, ROLL), (FEET[0] - 17, FEET[1] - 10))
-    out.alpha_composite(_moved(img, -9, up - 5))
-    out.alpha_composite(_roll(24, 10, [(*s, 255) for s in RAMPS[cover]], 6), (FEET[0] - 7, FEET[1] - 11))
-    if who.foot_out:
-        _foot(out, FEET[0] + 10, 12)
-    return out
 
 
 BODY: dict[str, Callable[[Figure, str], Image.Image]] = {
@@ -255,8 +100,8 @@ AHEAD = {"standing": 0, "sitting": 0, "crouching": -3, "bending": -2}
 def _bowed(who: Figure, img: Image.Image, facing: str, down: int) -> Image.Image:
     """A sitting figure with the head let down that far, and forward or to one side by a pixel."""
     neck = 11 if who.child else 8
-    head, out = _rows(img, 40, neck), _rows(img, neck, 0)
-    out.alpha_composite(_moved(head, -1 if facing == "left" else 1, down))
+    head, out = only_rows(img, 40, neck), only_rows(img, neck, 0)
+    out.alpha_composite(moved(head, -1 if facing == "left" else 1, down))
     return out
 
 
