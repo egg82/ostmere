@@ -11,7 +11,8 @@ from ..design.parts.kept import Holder
 from ..design.ids import EffectId, PlaceId, StateId
 from ..engine.core.ids import CardId, StoreId
 from .hands.gives import by_card, by_pay, handed
-from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_each, owed_once, owed_season
+from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_once, owed_season
+from .hands.leaving import owed_by_card
 from .limits.later import LATER, NOT_THE_TOWNS
 from .skills.tops import lift_of
 from .stages import goes
@@ -95,8 +96,7 @@ class Plan:
     @cached_property
     def owed_leaving(self) -> Mapping[CardId, tuple[Effect, ...]]:
         """Hours owed each time a card's party sets out, by card."""
-        rates = [(t.card, e) for e in self._brought if owed_each(e) for t in e.each if isinstance(t, CardTarget)]
-        return {card: tuple(e for c, e in rates if c == card) for card, _ in rates}
+        return owed_by_card(self.catalogue, self._brought)
 
     @cached_property
     def owed_season(self) -> tuple[Effect, ...]:

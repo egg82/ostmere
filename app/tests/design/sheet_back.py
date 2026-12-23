@@ -178,6 +178,8 @@ def bill(b: BillLine) -> Said:
 
 
 def blank(b: Blank) -> Said:
+    if b.people:
+        return {"people": [[person, when(there)] for person, there in b.people]}
     return {"source": cases(b.sum, "source", str), "as": b.style or None}
 
 

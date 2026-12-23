@@ -4,7 +4,7 @@ from fractions import Fraction
 from typing import Any
 
 from ...engine.core.ids import AnswerId, CardId, LineKey, OfferId
-from ..conditions import ALWAYS, Case, Cases, Value
+from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Fact, Join, Not, Op, Value
 from ..effects import Effect
 from ..ids import OPENING, BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
 from ..parts.levels import Level
@@ -12,6 +12,7 @@ from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Lin
                        Tap)
 from ..sets import read_sets
 from ..targets import exact
+from .page import WHERE
 from .source import Json, Source, both
 
 TALK = (Slot.CHATTER, Slot.NAG, Slot.JOURNAL, Slot.SCREEN)
@@ -107,8 +108,24 @@ class Lines:
     def blank(self, at: str, fill: str | Json) -> Blank:
         if isinstance(fill, str):
             return Blank((Case(ALWAYS, self.own[fill]),), "")
+        if "people" in fill:
+            return Blank((), "", people=self.there(at, fill["people"]))
         cases, style = self.sums[at, fill["from"]]
         return Blank(cases, style, fill.get("zero", ""), fill.get("never", ""))
+
+    def there(self, at: str, counted: Json) -> tuple[tuple[PersonId, Condition], ...]:
+        """Those in the scene's `who`, in town or at the post, less its `but`. Somebody no state places is there."""
+        who: list[str] = [p for _, r in self.src.rows["beats"] if r["id"] == counted["scene"] for p in r["who"]]
+        states = {r["id"] for _, r in self.src.rows["states"]}
+        but = {b if isinstance(b, str) else b["person"]: ALWAYS if isinstance(b, str) else self.src.when(b["when"]) for b in counted.get("but", ())}
+        if not who or but.keys() - set(who):
+            self.src.problems.append(f"{at}: a fill counts people of {counted['scene']!r}: {sorted(but.keys() - set(who)) or 'nobody'} isn't in it")
+
+        def one(person: str) -> Condition:
+            state = WHERE.get(person, f"{person}_is")
+            here = Join(False, tuple(Atom(Fact.STATE, state, Op.IS, place) for place in ("town", "post"))) if state in states else ALWAYS
+            return both(here, Not(but[person])) if person in but else here
+        return tuple((PersonId(person), one(person)) for person in who if but.get(person) != ALWAYS)
 
 
 def by_place(src: Source, lines: list[Line]) -> dict[Slot | str, tuple[Line, ...]]:

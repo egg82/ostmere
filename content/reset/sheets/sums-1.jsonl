@@ -334,7 +334,6 @@
 {"stretch": "ii-7", "from": "half of the lift's cord", "source": "input:lift.cord@stage=2@rope_from=new / 2"}
 {"stretch": "ii-7", "from": "half of the lift's long poles", "source": "input:lift.long_poles@stage=1@wood_from=felled / 2"}
 {"stretch": "ii-7", "from": "long poles the lift takes", "source": "input:lift.long_poles*all"}
-{"stretch": "ii-7", "from": "people on the rope, the player among them", "source": "game:rope_people"}
 {"stretch": "ii-7", "from": "people who sleep in the loft", "source": "rate:ii-4/r_loft_beds"}
 {"stretch": "ii-7", "from": "people's days for the whole of wall_stone", "source": "work:wall_stone * stages:wall_stone / 24"}
 {"stretch": "ii-7", "from": "planks to lay the floor again", "source": "input:reline.planks"}

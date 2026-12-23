@@ -3,15 +3,15 @@ from dataclasses import replace
 from fractions import Fraction
 
 from ashfall_app.design.conditions import Atom, Fact, Name, Value
-from ashfall_app.design.effects import CardTarget, Effect, Per, StateTarget
+from ashfall_app.design.effects import CardTarget, Effect, Event, Per, StateTarget
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.ids import PLAYER, EffectId, StateId
+from ashfall_app.design.ids import PLAYER, EffectId, PersonId, StateId
 from ashfall_app.economy.hands.claims import parts_of
 from ashfall_app.economy.night import Dawned, passed
 from ashfall_app.economy.state import Economy
 from tests.economy.hands.test_claims import ME, takes
 from tests.economy.small import DAY, OPEN, Played, begun, small
-from tests.economy.test_cards_start import A, JOB, WALK, send
+from tests.economy.test_cards_start import A, B, JOB, PARTY, WALK, send
 from tests.economy.towns import holding
 
 SEASON: Name = (Fact.STATE, "season")
@@ -36,6 +36,37 @@ def test_a_run_is_owed_once_as_it_sets_out_and_the_first_is_not() -> None:
         loop = begun(send(holding(), JOB, (A,)), made, {**OPEN, (Fact.DONE, str(JOB)): done}, out=12)
         assert loop.run(1) is None and [c.whole for c in loop.economy.claims] == owed
         assert loop.run(2) is None and len(loop.economy.claims) == len(owed)
+
+
+IN_PLACE = replace(takes("stand", 1, "days", ME, Per.EACH), each=(Event("game:walk"),), when=Atom(Fact.STATE, "goes"))
+"""A day of the player's for each walk that n1 would have gone on."""
+
+
+def walked(people: tuple[PersonId, ...], stayer: str | None = "n1", goes: bool = True, **card: object) -> list[int]:
+    """What is owed two hours after a party sets out on a card whose places n1, the player, a and b could take."""
+    who = replace(PARTY, come=(PersonId("n1"), PLAYER, A, B))
+    made = small(IN_PLACE, cards=(replace(WALK, **{"doer": who, **card}),))
+    loop = begun(send(holding(), JOB, people), made, {**OPEN, (Fact.STATE, "stayer"): stayer, (Fact.STATE, "goes"): goes}, out=12)
+    assert loop.run(2) is None and loop.economy.cards[JOB].trip
+    return [c.whole for c in loop.economy.claims]
+
+
+def test_r489_a_walk_in_somebodys_place_owes_a_day_as_the_party_sets_out() -> None:
+    assert walked((A,)) == [DAY]
+    assert walked((A, B)) == [DAY], "one for the trip, not for each walker"
+    assert walked((A,), goes=False) == []
+
+
+def test_r489_a_walk_the_player_is_on_owes_nothing() -> None:
+    assert walked((A, PLAYER)) == []
+
+
+def test_r489_a_walk_that_whoever_stays_has_no_place_on_owes_nothing() -> None:
+    assert walked((A,), stayer="n9") == walked((A,), stayer=None) == []
+
+
+def test_r489_a_job_with_no_hours_out_is_no_walk() -> None:
+    assert walked((A,), hours_out=None) == []
 
 
 def dawned(economy: Economy, made: Catalogue, facts: dict[Name, Value]) -> Economy:
