@@ -1,0 +1,118 @@
+"""The new game's routes, under /api/town. Each asks the Towns system and answers with the view of the save it left. The view is made
+after the write is committed, so an answer that is lost, or a view that fails, never undoes what was asked: the same request again
+finds it done."""
+from collections.abc import Generator
+from contextlib import contextmanager
+
+from fastapi import APIRouter, Request
+
+from ... import services
+from ...accounts.interface import AccountsUnavailable, Limited
+from ...design.catalogue import Catalogue
+from ...game import api
+from ...game.actions import Refusal, Why
+from ...game.save import Save
+from ...game.screen import View
+from ...game.work import Named
+from ...saves.towns.interface import ActionsLimited, Behind, NoTown, Now, Refused, TownUnavailable
+from ...saves.towns.phases import phase
+from ..errors import not_found, rate_limited, unavailable
+from ..player import session
+from . import answers, asked, work
+from .convert import wire_view
+from .convert_work import block
+from .names import Names
+from .requests import ActRequest, BeginRequest, LookRequest, OpenRequest
+
+type _Errors = dict[int | str, dict[str, object]]
+_BEGIN: _Errors = {
+    422: {"model": answers.Problem, "description": "invalid_decision: the request does not fit the models"},
+    429: {"model": answers.Problem, "description": "rate_limited: too many new accounts just now"},
+    503: {"model": answers.Problem, "description": "save_unavailable (Retry-After)"},
+}
+_ERRORS: _Errors = {
+    401: {"model": answers.Problem, "description": "no_account"},
+    404: {"model": answers.Problem, "description": "not_found: the account has no game yet"},
+    422: _BEGIN[422],
+    503: _BEGIN[503],
+}
+_ACT: _Errors = {**_ERRORS, 429: {"model": answers.Problem, "description": "rate_limited (Retry-After): too many actions just now"}}
+
+
+@contextmanager
+def _answered() -> Generator[None]:
+    """A system's refusal as the contract's error."""
+    try:
+        yield
+    except NoTown as ex:
+        raise not_found("the account has no game yet") from ex
+    except (TownUnavailable, AccountsUnavailable) as ex:
+        raise unavailable(str(ex)) from ex
+    except Limited as ex:
+        raise rate_limited() from ex
+    except ActionsLimited as ex:
+        raise rate_limited("too many actions just now", ex.retry_after_s) from ex
+
+
+def add_town_routes(router: APIRouter) -> None:
+    @router.post("/town", response_model=answers.Reply, operation_id="begin_town", responses=_BEGIN)
+    def begin(request: Request, sent: BeginRequest) -> answers.Reply:
+        """A new game, opened. Makes the account and its cookie when this browser has none."""
+        s = services.of(request)
+        with _answered():
+            catalogue = s.towns.catalogue()   # raises before an account is made for a game that isn't there
+            account = session.who(request)
+            if account is None:
+                made = s.accounts.create(session.address(request), session.label(request))
+                session.sign_in(request, made.token)
+                account = made.account_id
+            return _reply(s.towns.begin(account, sent.second_of_day), catalogue, account)
+
+    @router.post("/town/open", response_model=answers.Reply, operation_id="open_town", responses=_ERRORS)
+    def open_town(request: Request, sent: OpenRequest) -> answers.Reply:
+        """The game as it is now. `catching_up`: ask the same again at once."""
+        account, towns = session.account(request), services.of(request).towns
+        with _answered():
+            return _reply(towns.open(account, sent.arriving), towns.catalogue(), account)
+
+    @router.post("/town/act", response_model=answers.Reply, operation_id="act_in_town", responses=_ACT)
+    def act(request: Request, sent: ActRequest) -> answers.Reply:
+        """Applies one action, whole or not at all. The last action sent again is answered as done and changes nothing."""
+        account, towns = session.account(request), services.of(request).towns
+        with _answered():
+            catalogue = towns.catalogue()
+            return _reply(towns.act(account, asked.action(sent.action, catalogue), sent.after), catalogue, account)
+
+    @router.post("/town/look", status_code=204, response_model=None, operation_id="look_in_town", responses=_ERRORS)
+    def look(request: Request, sent: LookRequest) -> None:
+        """What the player has opened, dismissed or been shown."""
+        account, towns = session.account(request), services.of(request).towns
+        with _answered():
+            towns.look(account, asked.seen(sent, towns.catalogue()))
+
+
+def _view(save: Save, catalogue: Catalogue, account: int) -> View:
+    with phase("view", account, actions=save.actions):
+        return api.view(save, catalogue)
+
+
+def _reply(got: Now | Behind | Refused, catalogue: Catalogue, account: int) -> answers.Reply:
+    match got:
+        case Now(save):
+            return answers.Shown(kind="view", view=wire_view(_view(save, catalogue, account)))
+        case Behind(was, reached_at, until_at):
+            v = wire_view(_view(was, catalogue, account))
+            return answers.CatchingUp(kind="catching_up", town=v.town, picture=v.picture, reached_at=reached_at, until_at=until_at,
+                                      own_words=v.own_words)
+        case Refused(refusal, save):
+            return _refused(refusal, _view(save, catalogue, account))
+
+
+def _refused(refusal: Refusal, v: View) -> answers.Refused:
+    n = Names(v)
+    says = refusal.why is Why.SHORT or (refusal.why is Why.GREYED and refusal.line is not None)
+    return answers.Refused(
+        kind="refused", why=refusal.why, blocked=block(n, refusal) if says else None,
+        cannot_go=[work.Kept(person=who, name=n(Named.PERSON, who), because=n(Named.KEEPS, by)) for who, by in refusal.people],
+        view=wire_view(v) if refusal.why is Why.STALE else None,
+    )

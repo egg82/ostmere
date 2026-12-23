@@ -1,0 +1,91 @@
+"""The Towns system: an account's one save of the new game, moved to now, acted on and looked at. An account with old games alone has no
+town: nothing of theirs is read here, carried over or deleted."""
+from dataclasses import dataclass
+from typing import Protocol
+
+from ...design.catalogue import Catalogue
+from ...engine.core.ids import CardId, LineKey
+from ...game.actions import Action, Refusal
+from ...game.page import Look
+from ...game.save import Save
+
+RETRY_AFTER_S = 3
+
+
+class NoTown(Exception):
+    """The account has none. It begins one."""
+
+
+class TownUnavailable(Exception):
+    """No database, no catalogue, a save of a later build, or a row that others kept writing. Ask again."""
+
+
+class ActionsLimited(Exception):
+    def __init__(self, retry_after_s: int | None) -> None:
+        super().__init__("too many actions just now")
+        self.retry_after_s = retry_after_s
+
+
+@dataclass(frozen=True)
+class Now:
+    """The save as it is now, and as it is stored but for time that an action sent twice found gone by."""
+
+    save: Save
+
+
+@dataclass(frozen=True)
+class Behind:
+    """Time ran out on the way to now. What was reached is stored, and nothing else of the request was done."""
+
+    was: Save
+    """As the request found it."""
+    reached_at: int
+    until_at: int
+
+
+@dataclass(frozen=True)
+class Refused:
+    refusal: Refusal
+    save: Save
+    """At the time of the request. None of it was stored."""
+
+
+@dataclass(frozen=True)
+class Seen:
+    """What the page says the player has seen. The service says how each card stood."""
+
+    look: Look
+    cards: tuple[CardId, ...] = ()
+    dismissed: frozenset[LineKey] = frozenset()
+    shown: frozenset[LineKey] = frozenset()
+
+
+class Towns(Protocol):
+    def catalogue(self) -> Catalogue: ...
+
+    def begin(self, account_id: int, second_of_day: int) -> Now | Behind:
+        """A new town for an account with none, then `open`. An account that has one keeps it, so a begin sent twice begins once."""
+        ...
+
+    def open(self, account_id: int, opened: bool) -> Now | Behind: ...
+
+    def act(self, account_id: int, action: Action, after: int) -> Now | Behind | Refused: ...
+
+    def look(self, account_id: int, seen: Seen) -> None: ...
+
+
+class NullTowns:
+    def catalogue(self) -> Catalogue:
+        raise TownUnavailable("the new game isn't here")
+
+    def begin(self, account_id: int, second_of_day: int) -> Now | Behind:
+        raise TownUnavailable("the new game isn't here")
+
+    def open(self, account_id: int, opened: bool) -> Now | Behind:
+        raise TownUnavailable("the new game isn't here")
+
+    def act(self, account_id: int, action: Action, after: int) -> Now | Behind | Refused:
+        raise TownUnavailable("the new game isn't here")
+
+    def look(self, account_id: int, seen: Seen) -> None:
+        raise TownUnavailable("the new game isn't here")

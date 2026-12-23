@@ -6,6 +6,7 @@ route class, so each request is logged once and every error is an ApiError."""
 from fastapi import APIRouter, Request, Response
 
 from .route import ErrorRoute
+from .game.routes import add_town_routes
 from .world.content_models import Content
 from .player.device_routes import add_device_routes
 from .player.games_routes import add_games_routes
@@ -34,4 +35,11 @@ def routes(game: Game, public_url: str = PUBLIC_URL) -> APIRouter:
     add_games_routes(router, game)
     add_device_routes(router, public_url)
     add_reminder_routes(router)
+    router.include_router(town_routes(), include_in_schema=False)   # the new game has a document of its own (api/game/spec.py)
+    return router
+
+
+def town_routes(prefix: str = "") -> APIRouter:
+    router = APIRouter(prefix=prefix, tags=["town"], route_class=ErrorRoute)
+    add_town_routes(router)
     return router

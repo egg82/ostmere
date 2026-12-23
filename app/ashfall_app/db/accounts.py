@@ -6,10 +6,10 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import CTE, ColumnElement, Connection, Row, and_, delete, exists, insert, select, update
+from sqlalchemy import CTE, ColumnElement, Connection, Row, and_, delete, exists, insert, or_, select, update
 from sqlalchemy.exc import IntegrityError
 
-from .tables import accounts, saves, sessions
+from .tables import accounts, saves, sessions, towns
 
 Json = dict[str, object]
 
@@ -31,7 +31,7 @@ class AccountRecord:
     """The lessons setting: on until the player turns lessons off."""
     has_words: bool
     has_progress: bool
-    """A decision on any save of the account."""
+    """A decision on any save of the account, or an action in its town."""
 
 
 def create_account(conn: Connection, now: datetime) -> int:
@@ -39,10 +39,14 @@ def create_account(conn: Connection, now: datetime) -> int:
                .scalar_one())
 
 
+def _progress() -> ColumnElement[bool]:
+    return or_(exists().where(saves.c.account_id == accounts.c.id, saves.c.decisions > 0),
+               exists().where(towns.c.account_id == accounts.c.id, towns.c.actions > 0))
+
+
 def _account_columns() -> list[ColumnElement[Any]]:
-    progress = exists().where(saves.c.account_id == accounts.c.id, saves.c.decisions > 0)
     return [accounts.c.id, accounts.c.created_at, accounts.c.last_seen_at, accounts.c.presentation, accounts.c.lessons,
-            accounts.c.words_hash.is_not(None).label("has_words"), progress.label("has_progress")]
+            accounts.c.words_hash.is_not(None).label("has_words"), _progress().label("has_progress")]
 
 
 def _account_record(row: Row[Any]) -> AccountRecord:
@@ -186,11 +190,11 @@ def touch(conn: Connection, session: SessionRecord, now: datetime) -> None:
 
 
 def delete_empty_accounts(conn: Connection, unused_since: datetime, limit: int) -> int:
-    """Deletes up to `limit` accounts unused since `unused_since` that hold no decision on any save, with their saves
-    (and the saves' lines and snapshots) and sessions; how many accounts went."""
+    """Deletes up to `limit` accounts unused since `unused_since` that hold no decision on any save and no action in a town, with
+    their saves (and the saves' lines and snapshots), town and sessions; how many accounts went."""
     # The NOT EXISTS scan looks indexable but isn't worth it: a partial index left the plan unchanged (~42 ms at 80k
     # accounts), and a flag column would take the save lock before the account lock, deadlocking against this prune.
-    progress = exists().where(saves.c.account_id == accounts.c.id, saves.c.decisions > 0)
+    progress = _progress()
     doomed = [int(i) for i in conn.execute(
         select(accounts.c.id).where(accounts.c.last_seen_at < unused_since, ~progress)
         .order_by(accounts.c.last_seen_at).limit(limit).with_for_update(skip_locked=True)).scalars()]

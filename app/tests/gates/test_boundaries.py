@@ -18,7 +18,7 @@ PKG = ROOT / "ashfall_app"
 # is engine_contract/invariants/test_purity.py, which this gate does not repeat.
 ALLOWED: dict[str, set[str]] = {
     "accounts": {"clock", "db", "logs"},
-    "api": {"accounts", "db", "engine", "game", "logs", "reminders", "rules", "saves", "services"},
+    "api": {"accounts", "db", "design", "economy", "engine", "game", "logs", "reminders", "rules", "saves", "services"},
     "catalogue_file": {"design", "economy"},
     "client_errors": {"logs"},
     "db": {"logs"},
@@ -28,13 +28,13 @@ ALLOWED: dict[str, set[str]] = {
     "game": {"design", "economy", "engine", "story"},
     "jobs": {"clock", "db", "logs", "reminders", "rules", "saves", "writer"},
     "main": {
-        "accounts", "api", "build_header", "client_errors", "clock", "db", "feedback", "head", "logs", "old_host",
+        "accounts", "api", "build_header", "catalogue_file", "client_errors", "clock", "db", "feedback", "head", "logs", "old_host",
         "page_config", "rules", "saves", "services", "web", "writer",
     },
     "page_config": {"reminders"},
     "reminders": {"clock", "db", "logs"},
     "rules": {"engine"},
-    "saves": {"accounts", "clock", "db", "engine", "logs", "rules"},
+    "saves": {"accounts", "clock", "db", "design", "engine", "game", "logs", "rules"},
     "services": {"accounts", "saves", "writer"},
     "story": {"design", "engine"},
     "writer": {"engine", "logs"},

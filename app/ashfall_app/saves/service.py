@@ -5,7 +5,7 @@ is stale: the save is advanced and written as a plain advance instead, and Stale
 seconds since the save began, never before the time it was last written at (a pod's clock behind another's). Making,
 deleting and restoring a save also hold the account (games.py).
 
-A request advances under a time budget (BUDGET_S of wall time from when it began; stop_for makes each request's
+A request advances under a time budget (wall.py's BUDGET_S of wall time from when it began; stop_for makes each request's
 stop), so a long absence is caught up in bounded slices, each written and committed, the page asking again until one
 reaches now (Played.catching_up_to). A decision whose advance stops short is written as that slice and refused
 (Behind). Each advance continues what the job kept ahead of the row while the player was away (ahead.py), so a return
@@ -39,22 +39,10 @@ from .interface import (
     TooManySaves,
 )
 from .builds.load import Loaded, load
+from .wall import game_now, wall_budget
 
 HISTORY = 200
-BUDGET_S = 3.0
-"""Wall seconds one request may spend advancing: well under the gateway's 30 s, and short enough not to hold other
-requests behind it in the pod's one process for long."""
 _log = logging.getLogger("ashfall.saves")
-
-
-def game_now(started_at: datetime, now: datetime, floor: int) -> int:
-    return max(floor, int((now - started_at).total_seconds()))
-
-
-def wall_budget() -> Callable[[], bool]:
-    """A stop that says True once BUDGET_S of wall time has passed since it was made."""
-    end = time.perf_counter() + BUDGET_S
-    return lambda: time.perf_counter() >= end
 
 
 class PgSaves:

@@ -1,9 +1,10 @@
 """What the server answers. `kind` says which."""
 from typing import Annotated, Literal
 
-from pydantic import Field
+from pydantic import BaseModel, Field
 
 from ...game.actions import Why
+from ..error_models import ErrorCode
 from .around import Landing
 from .base import At, Id, Rate, Wire, Words
 from .days import DayBar, Waste
@@ -43,6 +44,14 @@ class CatchingUp(Wire):
     until_at: At
     own_words: list[Word]
     """What the page says meanwhile: there may be no view yet to have them from."""
+
+
+class Problem(BaseModel):
+    """The body of every status over 400: nothing was applied. The old game's page is sent more fields, which are null here."""
+
+    code: ErrorCode
+    message: Words
+    """For a developer's console, never shown to the player."""
 
 
 class PartyShown(Wire):

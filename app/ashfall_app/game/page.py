@@ -70,19 +70,27 @@ class Page:
     notes: tuple[Note, ...] = ()
     """Oldest first."""
     last: LastVisit = field(default_factory=LastVisit)
+    unheard: frozenset[LineKey] = frozenset()
+    """The lines of `last.talk` that answered an action and that the page hasn't said it has shown. A new visit doesn't put them away."""
 
 
-def looked(page: Page, look: Look, dismissed: frozenset[LineKey] = frozenset()) -> Page:
+def looked(page: Page, look: Look, dismissed: frozenset[LineKey] = frozenset(), shown: frozenset[LineKey] = frozenset()) -> Page:
     """Only ever adds, so the same twice is the same as once and two devices can't undo each other's."""
     was = page.looked
     now = Look(was.screens | look.screens, was.places | look.places, was.sheets | look.sheets, was.stores | look.stores,
                was.questions | look.questions, was.read | look.read, {**was.cards, **look.cards})
-    return replace(page, looked=now, notes=tuple(
+    return replace(page, looked=now, unheard=page.unheard - shown, notes=tuple(
         replace(n, dismissed=True) if n.said.line in dismissed else n for n in page.notes))
 
 
 def told(page: Page, began: bool, more: LastVisit, notes: tuple[Said, ...] = ()) -> Page:
-    """After a visit has spoken. One that `began` puts the last one's words away; else a finished card has added to them."""
-    was = LastVisit() if began else page.last
+    """After a visit has spoken. One that `began` puts the last one's words away, but for a reply that was never shown; else a finished
+    card has added to them."""
+    was = LastVisit(talk=tuple(s for s in page.last.talk if s.line in page.unheard)) if began else page.last
     last = LastVisit(was.coming_home + more.coming_home, was.ended + more.ended, was.talk + more.talk)
     return replace(page, last=last, notes=page.notes + tuple(Note(n) for n in notes))
+
+
+def replied(page: Page, lines: tuple[Said, ...]) -> Page:
+    """After an action has been answered with `lines`. They stay until the page says it has shown them, since its answer can be lost."""
+    return replace(page, last=replace(page.last, talk=page.last.talk + lines), unheard=page.unheard | {s.line for s in lines})

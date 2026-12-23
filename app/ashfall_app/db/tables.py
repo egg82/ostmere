@@ -157,6 +157,19 @@ save_ahead = Table(
     _when("written_at"),
 )
 
+# The new game's save (saves/towns/), one for an account. `state` is its whole document; `rev` moves with every write and `actions` with
+# every action. An old game's rows in `saves` say nothing about it: nothing of theirs is carried over, and nothing of theirs goes.
+towns = Table(
+    "towns", metadata,
+    Column("account_id", BigInteger, ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True),
+    Column("rev", BigInteger, nullable=False),
+    Column("actions", BigInteger, nullable=False),
+    Column("game_time", BigInteger, nullable=False),
+    Column("state", Text, nullable=False),
+    _when("started_at"),
+    _when("written_at"),
+)
+
 # The journal's composed days (saves/journal.py): one per game day the save has begun, written or not, by the steps that
 # carried the save through it. `notes` is the day's notes in page order, each {subject, slot, key}; `gap` is why the day
 # broke off, null for a day written through or blank; `marks` the kinds of mark its page carries, in the order drawn;
