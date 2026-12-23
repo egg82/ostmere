@@ -285,6 +285,150 @@
           }
         }
       }
+    },
+    "/api/town/party": {
+      "post": {
+        "tags": [
+          "town"
+        ],
+        "summary": "Ask Party",
+        "description": "What the card would say of this party. Nothing is sent, stored or counted.",
+        "operationId": "ask_party",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartyReply"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "no_account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found: the account has no game yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "invalid_decision: the request does not fit the models",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "save_unavailable (Retry-After)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/town/preview": {
+      "post": {
+        "tags": [
+          "town"
+        ],
+        "summary": "Preview Town",
+        "description": "What the actions would do, on a copy. Nothing is stored or counted.",
+        "operationId": "preview_town",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewReply"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "no_account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found: the account has no game yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "invalid_decision: the request does not fit the models",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "save_unavailable (Retry-After)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2426,7 +2570,7 @@
           },
           "trip": {
             "$ref": "#/components/schemas/Seconds",
-            "description": "From leaving to back."
+            "description": "From leaving to back. 0: it is worked by the hour, and nobody can say."
           },
           "cold": {
             "description": "The walkers that the night is too much for.",

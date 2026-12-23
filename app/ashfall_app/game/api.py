@@ -23,6 +23,8 @@ from .known import Seam
 from .page import Ended, LastVisit, Look, looked, replied, told
 from .save import Save
 from .screen import Party, View
+from .show.ahead import ahead, tried
+from .show.party import party as party_shown
 from .show.whole import shown
 from .versions import SAVE_FORMAT
 
@@ -125,11 +127,17 @@ def view(save: Save, catalogue: Catalogue, refusal: Refusal | None = None) -> Vi
 
 def party(save: Save, catalogue: Catalogue, card: CardId, people: tuple[PersonId, ...]) -> Party | Refusal:
     """For the party as it is picked now, before anybody is sent. A Refusal is for the card; one person's is in the Party."""
-    raise NotImplementedError
+    return party_shown(save, catalogue, card, people)
 
 
 def forecast(save: Save, catalogue: Catalogue, until: int, trying: tuple[Action, ...] = (),
              stop: Stop | None = None) -> Forecast | Refusal:
-    """When things land if nobody looks in, with `trying` applied first to a copy. It runs `advance` itself, so what it says
-    is what happens."""
-    raise NotImplementedError
+    """When things land if nobody looks in, with `trying` applied first to a copy. It moves time as `advance` does, by the same steps,
+    so what it says is what happens. It is slow on a full save: `stop` bounds the work, and Forecast.until says how far it got."""
+    copy = attempt(save, catalogue, trying)
+    return copy if isinstance(copy, Refusal) else ahead(copy, catalogue, until, stop)
+
+
+def attempt(save: Save, catalogue: Catalogue, trying: tuple[Action, ...]) -> Save | Refusal:
+    """A copy with the actions done, for a view of it. It counts none of them and begins no visit. An answer or a scene is refused."""
+    return tried(save, catalogue, trying)

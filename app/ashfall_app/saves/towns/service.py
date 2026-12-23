@@ -17,15 +17,19 @@ from ...db import towns as rows
 from ...db import unit
 from ...design.catalogue import Catalogue
 from ...game import api, calendar
-from ...game.actions import Action, Refusal
+from ...game.actions import Action, Refusal, Why
 from ...game.save import Save, SaveFormatError, decode, encode
 from ...game.show.seen import card_looks
 from ..wall import game_now, wall_budget
-from .interface import ActionsLimited, Behind, NoTown, Now, Refused, Seen, TownUnavailable
+from .interface import ActionsLimited, Behind, NoTown, Now, Refused, Seen, Tried, TownUnavailable
 from .phases import log, phase, who
 
 TRIES = 6
 """Every try that loses is another request that landed. Two pages, each with an open, an act and a look under way, are six."""
+
+
+AHEAD = 14 * calendar.DAY
+"""How far a preview looks at most. A full save runs out of `stop_for` long before."""
 
 
 @dataclass(frozen=True)
@@ -98,6 +102,34 @@ class PgTowns:
             return Worked(None, None if after == read.save else after)
 
         self._landed(account_id, "look", work)
+
+    def read(self, account_id: int, after: int) -> Now | Behind | Refused:
+        return self._moved(account_id, after, self._stop_for())
+
+    def attempt(self, account_id: int, trying: tuple[Action, ...], after: int) -> Tried | Behind | Refused:
+        stop = self._stop_for()
+        now = self._moved(account_id, after, stop)
+        if not isinstance(now, Now):
+            return now
+        with phase("ahead", account_id, trying=len(trying)) as told:
+            copy = api.attempt(now.save, self._catalogue, trying)
+            if isinstance(copy, Refusal):
+                told["result"] = copy.why.value
+                return Refused(copy, now.save)
+            found = api.forecast(copy, self._catalogue, copy.economy.time + AHEAD, stop=stop)
+            assert not isinstance(found, Refusal), "nothing was tried in it"
+            told |= {"result": "done", "ahead_s": found.until - copy.economy.time, "landings": sum(x.at is not None for x in found.landings)}
+        return Tried(copy, found)
+
+    def _moved(self, account_id: int, after: int, stop: Callable[[], bool]) -> Now | Behind | Refused:
+        _, read = self._read(account_id)
+        unit.release()
+        with phase("forward", account_id, since_s=read.now - read.save.economy.time) as told:
+            came = api.advance(read.save, self._catalogue, read.now, stop)
+            told["caught_up"] = came.caught_up
+        if not came.caught_up:
+            return Behind(read.save, came.save.economy.time, read.now)
+        return Refused(Refusal(Why.STALE), came.save) if came.save.actions != after else Now(came.save)
 
     def _landed[T](self, account_id: int, asked: str, work: Callable[[Read], Worked[T]]) -> T:
         """`work` on the row as it is, and its save stored over that very row."""

@@ -36,7 +36,7 @@ def block(n: Names, r: Refusal | None) -> work.Block | None:
 
 
 def _kept(n: Names, r: Refusal) -> str:
-    return n(Named.KEEPS, r.people[0][1]) if r.people else n(Named.KEEPS, r.why.value)
+    return n(Named.KEEPS, r.people[0][1] if r.people else r.why.value)
 
 
 def answers(n: Names, q: QuestionView) -> list[work.Answer]:
@@ -74,9 +74,9 @@ def party(n: Names, card_id: str, p: Party) -> work.Party:
         others=[work.Candidate(person=who, name=n(Named.PERSON, who), kept=_kept(n, x) if isinstance(x, Refusal) else None,
                                odds=None if isinstance(x, Refusal) else _odds(n, x)) for who, x in p.others],
         blocked=block(n, p.refusal),
-        cannot_go=[work.Kept(person=who, name=n(Named.PERSON, who), because=n(Named.KEEPS, by))
+        cannot_go=[work.Kept(person=who, name=n(Named.PERSON, who), because=n.maybe(Named.KEEPS, by))
                    for who, by in (p.refusal.people if p.refusal else ())],
-        trip=p.out, cold=list(p.cold), coats=list(p.coats), food_units=p.food, fuel=n.amounts(p.fuel),
+        trip=p.out or 0, cold=list(p.cold), coats=list(p.coats), food_units=p.food, fuel=n.amounts(p.fuel),
     )
 
 

@@ -1,4 +1,7 @@
 """The view as the wire sends it. Pure: the same view gives the same payload."""
+from collections.abc import Iterable
+
+from ...economy.steps import Landing
 from ...game.actions import OrderList
 from ...game.screen import SeasonView, View
 from ...game.work import Named
@@ -16,7 +19,7 @@ def wire_view(v: View) -> view.View:
     n = Names(v)
     return view.View(
         at=v.at, actions=v.actions, town=v.town, goal=None if v.goal is None else around.Goal(text=v.goal, links=[link(k) for k in v.goal_links]),
-        landings=landings(n, v), season=_season(v.season), home=[home_line(s) for s in v.home],
+        landings=landings(n, v.landings), season=_season(v.season), home=[home_line(s) for s in v.home],
         scene=scene(n, v.scene) if v.scene else None,
         end=end(v.end) if v.end else None, ended=[ended(n, e) for e in v.ended], talk=[line(s) for s in v.talk],
         notes=[note(x) for x in v.notes], questions=_questions(n, v), changeable=_changeable(n, v),
@@ -40,9 +43,9 @@ def _season(s: SeasonView) -> around.Season:
     return around.Season(name=s.name, effects=list(s.changes), next=s.next, days_left=s.days_left)
 
 
-def landings(n: Names, v: View) -> list[around.Landing]:
+def landings(n: Names, rows: Iterable[Landing]) -> list[around.Landing]:
     return [around.Landing(card=x.card, name=n(Named.CARD, x.card), lands_at=x.at,
-                           short_of=None if x.short_of is None else n.thing(Named.STORE, x.short_of)) for x in v.landings]
+                           short_of=None if x.short_of is None else n.thing(Named.STORE, x.short_of)) for x in rows]
 
 
 def _questions(n: Names, v: View) -> list[work.Question]:
