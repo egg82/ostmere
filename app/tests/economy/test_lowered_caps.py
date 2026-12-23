@@ -56,6 +56,12 @@ def test_more_spared_than_is_asked_fills_nothing(stone: int) -> None:
     assert there(loop.economy, "stone") == stone
 
 
+def test_with_more_spared_than_is_asked_a_full_store_wastes_no_more_hands_than_there_are() -> None:
+    made = small(lowered(), used(1), used(-3, name="spared"), cards=(line("dig", {"stone": 2}),))
+    table = begun(holding(stone=10), made, hands={"dig": 1}).now().table
+    assert 0 < table.wasted[CardId("dig")] <= 1 and all(x.gets >= 0 for x in table.lines if x.source == "dig")
+
+
 def test_what_comes_in_goes_to_the_piles_that_want_it() -> None:
     made = small(lowered(), fall(2), used(3), cards=(waiting("wall", 10),))
     loop = went(begun(holding(stone=30), made), 3)
