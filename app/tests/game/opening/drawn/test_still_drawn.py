@@ -28,7 +28,7 @@ from tests.design.design_sheets import compiled
 from tests.design.opening.opening_sheets import first_two, rows
 from tests.game.opening.test_handover import before, made, over
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[5]
 LARDER = {"keeps": "outlives", "id": "larder", "until": "stage:clay_hearth>=1"}
 """The scenario's own row, in place of the sheet's: its `until` is one that this test can start and stop."""
 
