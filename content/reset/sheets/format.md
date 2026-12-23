@@ -190,7 +190,9 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - What burns, pays or makes runs every night. What hurts, marks or cracks is rolled once for each dawn after a day the player looked in, and never for days away.
 - `days` is for how many days a rate acts from when its `when` first holds, once in the game. Days while the `when` doesn't hold aren't used up.
 - `from` on a rate names the store it comes out of, or what supplies an amount that is `game`. `pool` names the rate that says how much this one can move in all, as on a standing card.
-- A `floor` is the least a store is drawn down to. Only `r_feast_reserve` may go under one.
+- A `floor` is the least a store is drawn down to. Only `r_feast_reserve` may go under one, and the working on the wolves under `r_hair_hold`.
+- `in` on a cap says what it is the cap of, when that isn't the town's store: `walk_bag`, `pool` and the rest of its rows in the vocabulary. What such a thing holds is its own, and the store's cap stays as it was.
+- `goes_out` on a store's empty state lists what burns from it, first to stop first: the first list whose `when` holds. `goes_out_with` on a later rate puts it beside the one it names.
 - A rate `for` a count, such as `grown_days`, acts once for each that it stands at. One `for` `short_party` acts only on such a job, once.
 - `cart_days` is the carts that a need ties up. `unit` is what `amount` is counted in, and it counts: 24 hand-hours are a day's work, and a percentage is of what the rate acts on.
 - A rate that is `per: season` on another rate's number acts at each turn after its `when` first held.
@@ -256,8 +258,8 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 
 - A share buys hand-hours: a tenth of one person's day is 2.4 of them. `makes` is what each hand-hour brings in, before the rates that act on it, and a rate that sets the same thing replaces it and is never a second income.
 - `takes` is per item made of the first thing in `makes`, not per hand-hour. What comes with it, such as the sand in the clay, takes nothing more.
-- A full store loses what won't fit, and a card that takes nothing goes on. What comes out of something that can run out, such as `heap` or `near_trees`, isn't lost: what won't fit is left where it was. A card that `takes` something never makes what won't fit: while the first thing in its `makes` is full, it makes only as much as is being used, takes only what that needs, and the rest of its share goes to the rest of the mix. A store isn't full while an open build still wants some of what it holds.
-- An empty input stops the card, its share goes to the rest of the mix, and it starts again by itself when there is an hour's worth for one pair of hands.
+- A full store loses what won't fit, and a card that takes nothing goes on. What comes out of something that can run out, such as `heap` or `near_trees`, isn't lost: what won't fit is left where it was. A card that `takes` something never makes what won't fit: while the first thing in its `makes` is full, it makes only as much as is being used, takes only what that needs, and the rest of its share goes to the rest of the mix. A store isn't full while an open build still wants some of what it holds: what comes in fills the store first, and what it can't hold goes to the piles of the builds that want it, in equal parts.
+- An empty input stops the card, its share goes to the rest of the mix, and it starts again by itself. While a store is empty, everything that draws on it lives off what comes in, in equal parts, and all go back to their whole draw when it holds an hour of them together.
 - Everybody eats 0.25 meals an hour, a child too, from the first hand-hour on `cook_pot`: from the town's store, or from an outpost's own where it has one. Somebody out on a job whose card takes food eats that. Every rate that gives a number of mouths is `shown`.
 - `by_itself` is how many it makes an hour with nobody on it, and such a card is never given a share.
 - `retired_by` is a condition, and the only one that may name a later sheet's records. While it holds the card isn't in the mix, and its share goes to the card that does the same work now, or is idle if there is none.
@@ -314,7 +316,9 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - `place` on a beat, an offer and a card is the page it belongs to. `backdrop` on a beat is the picture it plays in, and `picture` still says in words what is there.
 - `spot`, in a person's `day` and `night` and on a scene record, is where they stand. It may be a list of `{"when", "spot"}`, first match first.
   `during` on a spot is a note for whoever draws the picture, and no condition: a spot can always be used, and a person's or a scene record's own `when` says who or what is there.
-  `follows` means with whatever the words name, `work` means at the running card's spot, and `none` means nobody is drawn. A row fills in the order of
+  `before` on a `day` or a `night` is for what stays as it was: `{"spot": "night", "pose": "day"}`, either or both, says which side to read it from in the next of that person's records down whose `when` holds.
+  The rest of the same file comes first, then the stretches before, as when a record falls back. If that one has `before` too, look on down. Its words (`at`, `pose`) are then only for a reader. If none holds, or it has no such side, they aren't drawn.
+  A `pose` that names several is drawn as the first of them. `follows` means with whatever the words name, `work` means at the running card's spot, and `none` means nobody is drawn. A row fills in the order of
   `people.jsonl`, whoever is in the scene first, and when a picture's places are gone the rest aren't drawn. With no `day` or `night`, somebody isn't there.
 - `acts`, on a rate and on each entry of `pays`: `on` (what kind of thing), `of` (which one), `op` (`add`, `take`, `times`, `divide`, `set`), `per`, and `scope` where it
   isn't the whole town. `for` is what `"per": "each"` counts: a state or a thing there are so many of now, which multiplies it, or a card, a beat or a raid, and then it acts once each time that happens. A walker is each one who went on that card, the player included.

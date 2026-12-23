@@ -25,6 +25,7 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
         drawn |= {s["id"] for s in sheet["scene"]}
         out += [f"{sheet.id}: scene {s['id']} takes over {r}, which isn't an earlier one" for s in sheet["scene"] for r in s.get("takes_over", []) if r not in drawn]
         out += [f"{sheet.id}: {x}" for x in (*_places(sheet, pages, pictures, spots), *_acts(sheet, words, rates))]
+    out += _before(sheets)
     ui = shared(root, "ui-words")
     out += twice(ui)
     return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root)
@@ -60,6 +61,20 @@ def _said(caption: str | list[Record] | None) -> bool:
     return bool((caption or "").strip())
 
 
+def _before(sheets: list[Sheet]) -> Iterator[str]:
+    """What is read from a record further down needs one there that says it for itself."""
+    said: set[tuple[str, str, str]] = set()
+    for sheet in sheets:
+        for n, record in reversed(list(enumerate(sheet["people"], 1))):
+            who, own = record["person"], list[tuple[str, str, str]]()
+            for side in ("day", "night"):
+                here: Record = record[side] or Record()
+                before: dict[str, str] = here.get("before") or dict[str, str]()
+                yield from (f"{sheet.id}: people {n}, {who}: no earlier {there} to read its {part} from" for part, there in before.items() if (who, there, part) not in said)
+                own += [(who, side, part) for part in ("spot", "pose") if record[side] and part not in before]
+            said |= set(own)
+
+
 def _tap(tap: Record | bool, spots: set[str]) -> bool:
     return isinstance(tap, dict) and set(tap) == {"name", "spot"} and bool(str(tap["name"]).strip()) and tap["spot"] in spots - {"follows", "work", "none"}
 
@@ -69,7 +84,7 @@ def _acts(sheet: Sheet, words: dict[str, set[str | None]], rates: set[str]) -> I
     pays = [(name, p) for name, entries in paid for p in entries]
     for name, record in [*((f"rate {r['id']}", r) for r in sheet["rates"]), *pays]:
         acts: Record = record.get("acts") or Record()
-        for key in ("on", "op", "of", "per", "scope", "for"):
+        for key in ("on", "op", "of", "per", "scope", "for", "in"):
             if (key == "on" or key in acts) and acts.get(key) not in words[key] | OPEN.get(key, set()):
                 yield f"{name}: {key} {acts.get(key)} isn't in the vocabulary"
         yield from (f"{name}: takes over {r}, which isn't an earlier rate" for r in record.get("takes_over", list[str]()) if r not in rates)

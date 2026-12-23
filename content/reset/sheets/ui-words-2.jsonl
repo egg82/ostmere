@@ -208,6 +208,32 @@
 {"id": "result", "kind": "state", "text": "What happened", "where": "when a job ends", "serves": "SC31", "from": "new"}
 {"id": "retired", "kind": "state", "text": "No longer done", "where": "mix rows", "serves": "SC43", "from": "new"}
 {"id": "retired_mix", "kind": "state", "text": "{card} is no longer done, so this mix can't run.", "where": "cards", "serves": "SC43", "from": "new"}
+{"id": "mix_moved", "kind": "state", "text": "This mix was changed somewhere else while you were editing it.", "where": "mix editor", "serves": "SC39", "from": "new"}
+{"id": "keep_mine", "kind": "button", "text": "Keep mine", "where": "mix editor", "serves": "SC39", "from": "new"}
+{"id": "use_saved", "kind": "button", "text": "Use the saved one", "where": "mix editor", "serves": "SC39", "from": "new"}
+{"id": "mix_users", "kind": "state", "text": "Also used by {people}", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "an_hour", "kind": "heading", "text": "an hour", "where": "mix editor, over a column of rates", "serves": "SC39", "from": "new"}
+{"id": "which_mix", "kind": "heading", "text": "Mix", "where": "mix editor, beside the list of mixes", "serves": "SC37", "from": "new"}
+{"id": "name_mix", "kind": "heading", "text": "Name this mix", "where": "mix editor", "serves": "SC39", "from": "new"}
+{"id": "delete_mix_sure", "kind": "state", "text": "Delete {mix}? You can't get it back.", "where": "mix editor", "serves": "SC39", "from": "new"}
+{"id": "delete_mix_ruled", "kind": "state", "text": "A rule runs {mix}. If you delete the mix, the rule goes too.", "where": "mix editor", "serves": "SC39 SC75", "from": "new"}
+{"id": "delete_yes", "kind": "button", "text": "Delete", "where": "mix editor and rules", "serves": "SC39 SC75", "from": "new"}
+{"id": "delete_no", "kind": "button", "text": "Keep it", "where": "mix editor and rules", "serves": "SC39 SC75", "from": "new"}
+{"id": "rules_how", "kind": "state", "text": "The first rule that holds sets your mix, and it goes on working while you're away.", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "new_rule", "kind": "button", "text": "New rule", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "rule_when", "kind": "heading", "text": "When", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "rule_until", "kind": "heading", "text": "Until", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "rule_run", "kind": "heading", "text": "Use", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "rule_under", "kind": "state", "text": "When {store} is under {n}, until it's back to {m}: {mix}", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "rule_over", "kind": "state", "text": "When {store} reaches {n}, until it's down to {m}: {mix}", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "rule_season", "kind": "state", "text": "{season}: {mix}", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "rule_else", "kind": "state", "text": "Otherwise: {mix}", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "rule_on", "kind": "state", "text": "on now", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "rule_passed", "kind": "state", "text": "{mix} can't run, so this rule is passed over.", "where": "rules, opened from the mix bar", "serves": "SC43 SC75", "from": "new"}
+{"id": "rule_up", "kind": "button", "text": "Move up", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "rule_down", "kind": "button", "text": "Move down", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "delete_rule", "kind": "button", "text": "Delete rule", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "rules_full", "kind": "state", "text": "There's no room for another rule.", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "nobody_here", "kind": "state", "text": "Nobody is here.", "where": "places", "serves": "SC32", "from": "new"}
 {"id": "place_finished", "kind": "state", "text": "Finished", "where": "places", "serves": "SC33", "from": "new"}
 {"id": "raid_where", "kind": "state", "text": "It would go for {place}.", "where": "places", "serves": "SC35", "from": "new"}
