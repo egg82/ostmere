@@ -1,12 +1,15 @@
 """What fills a need along with a rate or a card, and how much slower a need that is low makes the player's hands."""
-from collections.abc import Iterable, Set
+from collections.abc import Iterable, Mapping, Set
+from dataclasses import replace
 from fractions import Fraction
 
 from ...design.conditions import Atom, Fact
+from ...design.effects import Effect, StoreTarget
 from ...design.facts import KeptFacts
 from ...design.opening.needs import Need, NeedFill
+from ...engine.core.ids import CardId
 from ...engine.core.state import Pause
-from ..shares import WHOLE, Source, Use
+from ..shares import WHOLE, Amounts, Source, Use
 
 
 def filling(needs: tuple[Need, ...], facts: KeptFacts, running: Set[Source], pauses: Iterable[Pause]) -> tuple[Use, ...]:
@@ -20,6 +23,19 @@ def filling(needs: tuple[Need, ...], facts: KeptFacts, running: Set[Source], pau
         elif fill and fill.rate is not None and fill.rate in running and str(fill.rate) not in waits:
             out.append(Use(fill.rate, makes=((need.store, _amount(fill, facts)),)))
     return tuple(out)
+
+
+def by_hand(effect: Effect) -> Amounts:
+    """What it makes in one hand-hour."""
+    assert isinstance(effect.amount, Fraction)
+    return tuple((t.store, effect.amount) for t in effect.reaches if isinstance(t, StoreTarget))
+
+
+def with_work(uses: Iterable[Use], made: Mapping[CardId, Amounts]) -> list[Use]:
+    """`made` comes with the need that the same work fills, where it fills one: a card is one use, whose hands are counted once."""
+    on_needs = tuple(replace(u, makes=(*u.makes, *made.get(CardId(u.source), ()))) if u.worked else u for u in uses)
+    alone = made.keys() - {u.source for u in on_needs}
+    return [*on_needs, *(Use(card, makes=more, worked=True) for card, more in made.items() if card in alone)]
 
 
 def _amount(fill: NeedFill, facts: KeptFacts) -> Fraction:
