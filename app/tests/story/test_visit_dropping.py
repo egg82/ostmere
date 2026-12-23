@@ -109,6 +109,13 @@ def test_340_the_scene_that_opens_the_stretch_is_not_waiting() -> None:
     assert names(look(first.save, book, 1)) == ["opener", "own"]
 
 
+def test_340_a_dropped_scene_never_plays_at_once_and_takes_no_room_in_a_visit() -> None:
+    old = (beat(f"old{n}", flag("w")) for n in range(3))
+    book = dropping(*old, beat("now", flag("w"), at_once=True), beat("late", flag("x")))
+    first = look(gone(with_states(new(book), w=True)), book)
+    assert names(look(with_states(first.save, x=True), book, 1)) == ["late"]
+
+
 def job() -> Beat:
     return beat("job", stage=("dig", 1))
 
