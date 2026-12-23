@@ -12,14 +12,15 @@ from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRu
 from ..stores import Town
 from .by_share import can_share, lent
 from .heads import controlling
-from .line_runs import begin_turns, can_begin, full_at as full_at, left, let_go, queue_at as queue_at, running, untapped
+from .line_runs import (bar_now, barless, begin_turns, can_begin, can_go_on, counted as counted, full_at as full_at, left, let_go, running,
+                        tapped, untapped)
 from .mixes import Runs, levels, queued_mix, retired, retired_in, runs, shares_of
 from .until import done_turns, is_there
 
 
 def begins(town: Town, table: Table) -> Economy:
     """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the queue."""
-    for step in (partial(_left, table=table), _handed_back, let_go, _handed, started, called, partial(_next, table=table)):
+    for step in (partial(_left, table=table), _handed_back, _bar_full, let_go, _handed, started, called, partial(_next, table=table)):
         if (economy := step(town)) != town.economy:
             return economy
     return town.economy
@@ -51,6 +52,12 @@ def _left(town: Town, table: Table) -> Economy:
         queue = (*queue[:n], *queue[n + 1:])
     free = untapped(economy) if now and _gone(town, now[1]) else economy
     return replace(free, orders=replace(economy.orders, queue=queue))
+
+
+def _bar_full(town: Town) -> Economy:
+    """The hands are free as a rule's run of a line is done, so that the rules are read again."""
+    now = bar_now(town.economy)
+    return town.economy if now is None or not _gone(town, now) else barless(town.economy, now.card)
 
 
 def _handed_back(town: Town) -> Economy:
@@ -94,7 +101,7 @@ def _next(town: Town, table: Table) -> Economy:
     if now.mix is not None or now.card is not None and not card.passes:
         return town.economy
     if isinstance(head, QueuedRun):
-        return replace(town.economy, days={**town.economy.days, PLAYER: replace(day, tap=card.id)}) if can_begin(town, head) else town.economy
+        return tapped(town.economy, card.id) if can_begin(town, head) else town.economy
     return _tapped(town, card.id) if _tappable(town, card) else town.economy
 
 
@@ -104,13 +111,15 @@ def marks(town: Town) -> list[tuple[StoreId, int]]:
 
 
 def called(town: Town) -> Economy:
-    """The first card that a rule asks for and only a tap holds back is tapped. One that needs hands waits for a tap that has them, and
+    """The first card that a rule asks for and only a tap holds back is tapped, or its line is run once. One that needs hands waits for a tap that has them, and
     for a rule before its own that has."""
     day = town.economy.days.get(PLAYER, Day(None))
     for n, rule in enumerate(day.rules):
         if not isinstance(rule, TapRule) or n not in day.on:
             continue
         card = town.plan.catalogue.cards[rule.card]
+        if card.standing and not retired(town, card.id) and can_go_on(town, card.id) and _free(town, day, n):
+            return tapped(town.economy, card.id)
         if _tappable(town, card) and (card.passes or _free(town, day, n)):
             return _tapped(town, card.id)
     return town.economy

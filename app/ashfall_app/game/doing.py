@@ -2,7 +2,7 @@
 table of who does which."""
 from dataclasses import replace
 
-from ..design.cards import ByCrew, ByParty, Card, SetTo
+from ..design.cards import ByParty, Card, SetTo
 from ..design.catalogue import Catalogue
 from ..design.evaluate import first
 from ..design.ids import OPENING, PLAYER, BillId, CrewId, PersonId, StateId
@@ -30,6 +30,7 @@ from .joint import facts_of, settled
 from .known import Seam
 from .save import Save
 from .show.picked import comes_off, lacks, picked
+from .work import Queueing, queues_as
 
 WHOLE = 10_000
 MOST_QUEUED = 64
@@ -47,7 +48,7 @@ def do(save: Save, catalogue: Catalogue, action: Action, seam: Seam) -> Given | 
         case ChangeSetting():
             return _setting(save, catalogue, action, seam)
         case _:
-            asked = _change(save, catalogue, seam.town(save.economy, catalogue, facts_of(save, catalogue, seam)), action, seam)
+            asked = change(save, catalogue, seam.town(save.economy, catalogue, facts_of(save, catalogue, seam)), action, seam)
             return asked if isinstance(asked, Refusal) else _applied(save, catalogue, asked, seam)
 
 
@@ -59,7 +60,8 @@ def _applied(save: Save, catalogue: Catalogue, change: Change, seam: Seam) -> Gi
 type _Order = Send | SaveMix | DeleteMix | RunMix | SetRules | SetQueue | PlacePerson | SplitStore | SetOrder | PayBill
 
 
-def _change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: Seam) -> Change | Refusal:
+def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: Seam) -> Change | Refusal:
+    """What the economy is to do for it, or why not. `town` is `save`'s."""
     match action:
         case Send():
             return _sent(catalogue, town, action)
@@ -210,7 +212,7 @@ def _queue(catalogue: Catalogue, town: Town, queue: tuple[Queued, ...]) -> Chang
         if isinstance(entry, QueuedTap | QueuedRun):
             if why := _shut(town, entry.card, PLAYER):
                 return Refusal(why)
-            if (catalogue.cards[entry.card].standing is None) is isinstance(entry, QueuedRun):
+            if queues_as(catalogue.cards[entry.card], town.facts) is not (Queueing.RUN if isinstance(entry, QueuedRun) else Queueing.TAP):
                 return Refusal(Why.BAD_SHAPE)
         elif not _has(town, entry.mix):
             return Refusal(Why.GONE)
@@ -232,13 +234,13 @@ def _until_fits(town: Town, until: Until) -> bool:
 
 
 def _shut(town: Town, name: CardId, who: PersonId | CrewId) -> Why | None:
-    """Why the queue or a rule can't tap that card. None: it is one of the opening's that the player can tap, or has in a mix."""
+    """Why the queue or a rule can't tap that card. None: it `queues_as` something, for the player."""
     card = town.plan.catalogue.cards.get(name)
     if card is None:
         return Why.UNKNOWN_CARD
     if card.stretch != OPENING:
         return Why.NOT_OPENING
-    return None if who == PLAYER and isinstance(card.doer, ByCrew) and (card.standing is not None or taps(card, town.facts)) else Why.GONE
+    return None if who == PLAYER and queues_as(card, town.facts) else Why.GONE
 
 
 def _rule_fits(catalogue: Catalogue, rule: Rule) -> bool:

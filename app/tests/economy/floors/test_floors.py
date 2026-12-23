@@ -10,7 +10,8 @@ from ashfall_app.design.ids import PersonId
 from ashfall_app.design.records import Move
 from ashfall_app.economy.cards import Wait, waits
 from ashfall_app.economy.changes import move, pay
-from ashfall_app.economy.plan import plan_of, signed, town_stores
+from ashfall_app.economy.plan import plan_of, town_stores
+from ashfall_app.economy.settling.signs import signed
 from ashfall_app.economy.stores import cap
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE, units

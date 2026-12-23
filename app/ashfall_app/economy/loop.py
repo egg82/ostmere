@@ -22,7 +22,7 @@ from .fires import fired
 from .live import LiveFacts
 from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, last_work, turns
 from .night import LIT, darkened, went_dark
-from .hands.called import begins, full_at, marks, queue_at
+from .hands.called import begins, counted, full_at, marks
 from .hands.claims import left_of, on_owed, pace, worked
 from .hands.mixes import latched, order_now
 from .hands.people import hands_now, room_now
@@ -36,7 +36,7 @@ from .bill.prices import at_once
 from .limits.floors import backings_now
 from .limits.held import how_held
 from .limits.levels import kept
-from .limits.pools import POOLED, pool_left
+from .limits.pools import pool_left, tallied
 from .skills.learning import lifted, practised, turns_at
 from .stores import (Backing, Town, amount_in, cap, is_out, lesser_heat_now, open_backings, put, uses, wanting)
 
@@ -239,10 +239,7 @@ def after(at: Instant, to: int) -> Economy:
         there = amount_in(economy, store)
         value = there + moved(at.table.rates.get(store, NONE), economy.time, to)
         stores[store] = put(max(0, min(value, max(there, at.caps[store]))), to)
-    tallies = dict(economy.tallies)
-    for line in at.table.lines:
-        if (left := pool_left(at.town.plan, economy.tallies, line.source)) and line.gets > 0:
-            tallies[POOLED + line.source] = tallies.get(POOLED + line.source, 0) + min(left, moved(line.gets, economy.time, to))
+    tallies = tallied(at.town.plan, economy.tallies, at.table.lines, economy.time, to)
     cards = dict(economy.cards)
     for (card, store), rate in at.table.piles.items():
         state = cards.get(card, CardState())
@@ -256,7 +253,7 @@ def after(at: Instant, to: int) -> Economy:
     claims = tuple(c for n, claim in enumerate(economy.claims) if (c := worked(claim, moved(pace(at.owed.get(n, NONE)), economy.time, to), at.town.plan.awaiting, to)))
     if to > economy.time and digging(at.town.plan, at.table):
         tallies[DUG] = economy.dusk
-    return replace(economy, time=to, orders=replace(economy.orders, queue=queue_at(at.town, at.table.each, to)), stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims,
+    return replace(counted(at.town, at.table.each, to), time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims,
                    skills=practised(at.town, at.table.each, to), tallies=tallies, last_work=last_work(at, to))
 
 

@@ -9,7 +9,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import Do, On, Per
 from ashfall_app.design.ids import OPENING, PLAYER
-from ashfall_app.economy.hands.line_runs import queue_at
+from ashfall_app.economy.hands.line_runs import counted
 from ashfall_app.economy.orders import QueueSet, ordered
 from ashfall_app.economy.state import Day, Queued, QueuedRun, Rule, StoreLevel, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
@@ -88,5 +88,5 @@ def test_cut_anywhere_the_save_is_the_same(cut: int) -> None:
 def test_a_part_of_the_hands_counts_the_same_however_it_is_cut(cut: int) -> None:
     """A seventh of the hands does no whole thousandth in a second."""
     town, each = lined(ONE).now().town, {PLAYER: {CardId("dig"): Fraction(1, 7)}}
-    first = replace(town, economy=replace(town.economy, time=cut, orders=replace(town.economy.orders, queue=queue_at(town, each, cut))))
-    assert queue_at(first, each, 6) == queue_at(town, each, 6) == (replace(ONE, done=6000 // 7),)
+    first = replace(town, economy=replace(counted(town, each, cut), time=cut))
+    assert counted(first, each, 6).orders.queue == counted(town, each, 6).orders.queue == (replace(ONE, done=6000 // 7),)

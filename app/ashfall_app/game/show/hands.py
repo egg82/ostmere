@@ -6,6 +6,7 @@ from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
 from ...economy.hands.bar import bar_of
+from ...economy.hands.heads import controlling
 from ...economy.hands.line_runs import running
 from ...economy.hands.mixes import retired_in, runs
 from ...economy.hands.people import in_town
@@ -45,38 +46,38 @@ def days(d: Desk) -> tuple[DayView, ...]:
 
 def _day(d: Desk, who: PersonId | CrewId, crew: bool) -> DayView:
     day, now, known = d.save.economy.days.get(who, Day(None)), runs(d.at.town, who), {m.id for m in d.save.economy.mixes}
-    shown = {c.id for c in d.cards}
-    kept = {n: rule for n, rule in enumerate(day.rules) if (rule.card in shown if isinstance(rule, TapRule) else rule.mix in known)}
+    kept = {n: rule for n, rule in enumerate(day.rules) if (rule.card in d.catalogue.cards if isinstance(rule, TapRule) else rule.mix in known)}
     place = {n: i for i, n in enumerate(kept)}
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
                    tuple(place[n] for n in now.passed if n in place), () if crew else _full(d, PersonId(who)))
 
 
 def queue(d: Desk) -> QueueView:
-    """An entry that names what isn't on screen is left out."""
-    entries, shown = d.save.economy.orders.queue, {c.id for c in d.cards}
-    kept = [n for n, entry in enumerate(entries) if _seen(d, entry, shown)]
+    """The player made each entry, so all are shown, on screen or not. Only what the catalogue no longer has is left out: a sent list
+    replaces the whole one."""
+    entries = d.save.economy.orders.queue
+    kept = [n for n, entry in enumerate(entries) if _has(d, entry)]
     on = _on(d)
     return QueueView(tuple(QueueRow(e, _work(d, e.card) if isinstance(e, QueuedRun) else 0) for e in (entries[n] for n in kept)),
                      kept.index(on) if on in kept else None)
 
 
-def _seen(d: Desk, entry: Queued, shown: set[CardId]) -> bool:
+def _has(d: Desk, entry: Queued) -> bool:
     if not isinstance(entry, QueuedMix):
-        return entry.card in shown
+        return entry.card in d.catalogue.cards
     if isinstance(entry.until, SkillAt):
         return f"skill:{entry.until.skill}" in d.words.own
-    return entry.until.store in d.stores
+    return entry.until.store in d.catalogue.stores
 
 
 def _on(d: Desk) -> int | None:
-    """A run that has the hands, or else the head: a mix that no tap or rule is over, or a card that hands are on."""
+    """A run that has the hands, or else the entry that controls: a mix that no tap or rule is over, or a card that hands are on."""
     if (now := running(d.at.town.economy)) is not None:
         return now[0]
-    head = next(iter(d.at.town.economy.orders.queue), None)
-    if isinstance(head, QueuedMix):
-        return None if _ruled(d) else 0
-    return 0 if isinstance(head, QueuedTap) and d.at.table.hands.get(head.card) else None
+    head = controlling(d.at.town, d.at.table)
+    if isinstance(head, QueuedMix) and not _ruled(d) or isinstance(head, QueuedTap) and d.at.table.hands.get(head.card):
+        return d.at.town.economy.orders.queue.index(head)
+    return None
 
 
 def _ruled(d: Desk) -> bool:

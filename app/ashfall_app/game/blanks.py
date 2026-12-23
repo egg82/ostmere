@@ -31,16 +31,13 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:card_ready game:full_store game:full_store_hands game:meals_run_out game:days_till_short_four game:days_courses_up
         game:nights_to_sixth""".split()),
     "E9": tuple("""
-        game:near_trees_left game:short_of game:wood_out_list 
-        game:laid_up_days game:herd_deer game:cellar_room
-        game:beds_dead_pool game:days_since_post_stage
-        game:rest_days_edith game:rest_days_martin game:pack_size game:fire_meals_saved game:map_sheets
+        game:short_of game:wood_out_list game:cellar_room
         game:rope_people people:sleeping_loft game:days_digging_ore game:iron_could_make game:shift_digging game:axe_users
         game:panes_whole game:fathoms_pin_to_bottom game:fathoms_coil game:fathoms_top_to_pin game:made_today_player
         game:made_thing game:stair_steps game:days_count_today_nest game:days_count_today_came game:pot_portions
         game:deep_down_name game:candle_ends game:people_ridge game:people_from_post game:pins_box game:pins_today
         game:meat_sides_before game:stones_martin_today game:wake_hour game:answer_hour game:sit_hour game:shift_hours
-        game:deer_now game:post_dwellers game:days_to_drift game:lesser_fed game:ill_recovered_away game:stones_laid_section
+        game:post_dwellers game:days_to_drift game:lesser_fed game:ill_recovered_away game:stones_laid_section
         game:section_left_before_last game:section_left game:run_price_after game:run_price game:short_on_list
         game:day_pole_note game:day_left_pct game:day_left_first_pct game:clay_worth_first game:clay_worth_second
         game:days_run_west game:days_baldwin_came game:furthest_paces game:near_runs game:times_counted_food

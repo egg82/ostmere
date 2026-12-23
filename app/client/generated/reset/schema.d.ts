@@ -398,6 +398,8 @@ export interface components {
              *     or the card says so in `price` and `stages`.
              */
             blocked: components["schemas"]["Block"] | null;
+            /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
+            queue_as: components["schemas"]["Queueing"] | null;
         };
         /**
          * CardChange
@@ -1224,6 +1226,12 @@ export interface components {
         };
         QueueRow: components["schemas"]["TapRow"] | components["schemas"]["RunRow"] | components["schemas"]["MixRow"];
         Queued: components["schemas"]["TapEntry"] | components["schemas"]["RunEntry"] | components["schemas"]["MixEntry"];
+        /**
+         * Queueing
+         * @description What the queue takes a card as. A rule that taps takes either.
+         * @enum {string}
+         */
+        Queueing: "tap" | "run";
         /** @description Engine units a second. Times 3600 and divided by 3600000, it is items an hour. */
         Rate: number;
         /**
@@ -1732,6 +1740,11 @@ export interface components {
             /** @description A store's level. No other kind is taken. */
             when: components["schemas"]["When"];
             card: components["schemas"]["Id"];
+            /**
+             * @description The card's, which may not be on screen. Every rule that is shown has it; one that is sent has none.
+             * @default null
+             */
+            name: components["schemas"]["Words"] | null;
         };
         /**
          * Thing

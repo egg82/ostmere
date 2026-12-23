@@ -99,5 +99,5 @@ def card(n: Names, c: CardView) -> work.Card:
         out=n.things(Named.PERSON, c.out), least=c.least, most=c.most, if_empty=party(n, c.card, c.if_empty) if c.if_empty else None,
         usual=list(c.usual),
         settings=[_setting(n, s) for s in c.setting_rows], count=c.count, links=[link(k) for k in c.links],
-        work=c.work, nobody_on=c.nobody_on, one_tap=c.one_tap, blocked=block(n, c.lacks),
+        work=c.work, nobody_on=c.nobody_on, one_tap=c.one_tap, blocked=block(n, c.lacks), queue_as=c.queue_as,
     )

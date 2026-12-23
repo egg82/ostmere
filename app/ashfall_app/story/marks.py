@@ -50,7 +50,8 @@ def done(work: Working, card: Card, finish: Finish, went: Went) -> tuple[Effect,
     for mark in card.marks if last else ():
         if then.holds(mark.when):
             then.put(mark.sets)
-    return tuple(e for e, stage in card.pays if _falls_due(card, e, stage, finish.stage, last) and then.holds(e.when))
+    return tuple(e for e, stage in card.pays if _falls_due(card, e, stage, finish.stage, last)
+                 and (then.holds(e.when) if finish.pays is None else e.id in finish.pays))
 
 
 def _falls_due(card: Card, effect: Effect, stage: int | None, at: int, last: bool) -> bool:

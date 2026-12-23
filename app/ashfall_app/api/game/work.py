@@ -1,6 +1,6 @@
 """Questions, the work page's cards, and the party board."""
 from ...economy.cards import Wait
-from ...game.work import CardChange, CardGroup, CardTap, Matters
+from ...game.work import CardChange, CardGroup, CardTap, Matters, Queueing
 from .base import Amount, At, HandSeconds, Id, Price, Seconds, Thing, Wire, Words
 from .words import Hurt, Link
 
@@ -202,3 +202,5 @@ class Card(Wire):
     blocked: Block | None
     """Why a tap would be refused now, for a card of the opening: its button is grey, and `one_tap` is null. Null: nothing is in the way,
     or the card says so in `price` and `stages`."""
+    queue_as: Queueing | None
+    """What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither."""

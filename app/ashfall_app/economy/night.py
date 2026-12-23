@@ -13,6 +13,7 @@ from ..engine.core.units import QUANTITY_SCALE
 from .bill.paying import Billed, take
 from .cardlife.hurts import healed
 from .changes import held, shift
+from .hands.claims import owe
 from .live import LiveFacts
 from .measures import DAYS, DUG, OIL_LOW, OIL_OUT, PEN_UNFED, PENNED, UNLIT
 from .plan import NIGHTFALL, town_stores
@@ -104,7 +105,7 @@ def passed(dawned: Dawned) -> Billed:
     economy = dawned.town.economy
     counted = _days_counted(dawned.town)
     night = replace(economy, tallies=counted, dusk=economy.time + NIGHTFALL)
-    town = _brought(_spoiled(replace(dawned.town, economy=night, facts=_recounted(dawned.town, counted))))
+    town = _brought(_owed(_spoiled(replace(dawned.town, economy=night, facts=_recounted(dawned.town, counted)))))
     for seam in SEAMS:
         town = replace(town, economy=seam(replace(dawned, town=town)))
     paid = take(town, dawned.bill) if dawned.bill else Billed(town.economy)
@@ -139,6 +140,16 @@ def _by(town: Town, store: StoreId, by: int, past_floor: bool = False) -> Town:
     room = held(town, store).room
     by = by if past_floor else max(by, -spare(town, store))
     return replace(town, economy=shift(town, store, by if room is None else min(by, room)))
+
+
+def _owed(town: Town) -> Town:
+    """What a season takes of somebody's day, at its first dawn that the rate holds at. `_spoiled` has let go of the last season's marks."""
+    for effect in town.plan.owed_season:
+        mark = f"{SPOILED}{town.facts.value((Fact.STATE, 'season'))}:{effect.id}"
+        if mark not in town.economy.tallies and acts(town, effect):
+            economy = owe(town, effect)
+            town = replace(town, economy=replace(economy, tallies={**economy.tallies, mark: economy.time}))
+    return town
 
 
 def _spoiled(town: Town) -> Town:

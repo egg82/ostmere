@@ -18,8 +18,9 @@ from .bill.lines import stopped
 from .cardlife.sick import nobody_left
 from .hands.gives import an_hour, shared
 from .limits.pools import pool_left
-from .needs.felt import filling
-from .plan import HOURS, Plan, shares_in, signed
+from .needs.felt import by_hand, filling, with_work
+from .plan import HOURS, Plan, shares_in
+from .settling.signs import signed
 from .skills.tops import faster
 from .shares import NONE, WHOLE, Source, Use, Worker
 from .stages import between, price
@@ -187,6 +188,8 @@ def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
             out.append(Use(effect.id, tuple((s, -n) for s, n in hourly if n < 0), tuple((s, n) for s, n in hourly if n > 0),
                            spares=effect.on is On.NEED))
     out += filling(town.plan.catalogue.needs, town.facts, {u.source for u in out}, town.economy.pauses)
+    out = with_work(out, {card: made for card, rates in town.plan.catalogue.by_hand.items()
+                          if (made := tuple(flow for e in rates if acts(town, e) for flow in by_hand(e)))})
     has_a_share = {card for worker in workers for plan in worker.plans for card in plan}
     out += [use for card in town.plan.standing if (use := line_use(town, card, card.id in has_a_share))]
     eaten = mouths(town) * EATS

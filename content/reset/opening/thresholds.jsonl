@@ -1,44 +1,16 @@
 {"state": "cold", "measures": "need", "of": "warmth", "set": "at_most", "level": 3, "ends": 5, "source": "opening.toml chips cold"}
 {"state": "hungry", "measures": "need", "of": "fullness", "set": "at_most", "level": 3, "ends": 6, "source": "opening.toml chips hungry"}
 {"state": "tired", "measures": "need", "of": "energy", "set": "at_most", "level": 3, "ends": 6, "source": "opening.toml chips tired"}
-{"state": "stand_up_running", "measures": "running", "of": "stand_up", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards stand_up"}
-{"state": "look_around_running", "measures": "running", "of": "look_around", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards look_around"}
-{"state": "search_coat_running", "measures": "running", "of": "search_coat", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards search_coat"}
-{"state": "rest_running", "measures": "running", "of": "rest", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards rest"}
 {"state": "camp_level_7", "measures": "store", "of": "camp", "set": "at_least", "level": 90000, "ends": null, "source": "days/week_one/day_two.toml camp_levels"}
 {"state": "camp_level_3", "measures": "store", "of": "camp", "set": "at_least", "level": 1500, "ends": null, "source": "days/week_one/day_one.toml camp_levels"}
 {"state": "camp_level_1", "measures": "store", "of": "camp", "set": "at_least", "level": 150, "ends": null, "source": "opening.toml camp levels"}
-{"state": "clear_spot_running", "measures": "running", "of": "clear_spot", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards clear_spot"}
-{"state": "ring_it_running", "measures": "running", "of": "ring_it", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards ring_it"}
 {"state": "flint_1", "measures": "store", "of": "flint", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards strike_fire"}
 {"state": "nails_1", "measures": "store", "of": "nails", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards strike_fire"}
-{"state": "strike_fire_running", "measures": "running", "of": "strike_fire", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards strike_fire"}
-{"state": "knap_edge_running", "measures": "running", "of": "knap_edge", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards knap_edge"}
-{"state": "roast_roots_running", "measures": "running", "of": "roast_roots", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards roast_roots"}
 {"state": "woodcutting_level_2", "measures": "skill", "of": "woodcutting", "set": "at_least", "level": 2, "ends": null, "source": "opening.toml cards make_stool"}
-{"state": "make_stool_running", "measures": "running", "of": "make_stool", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards make_stool"}
-{"state": "build_fireback_running", "measures": "running", "of": "build_fireback", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards build_fireback"}
-{"state": "read_by_fire_running", "measures": "running", "of": "read_by_fire", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml cards read_by_fire"}
-{"state": "sit_up_running", "measures": "running", "of": "sit_up", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_one.toml cards sit_up"}
-{"state": "look_out_running", "measures": "running", "of": "look_out", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_one.toml cards look_out"}
-{"state": "set_snare_running", "measures": "running", "of": "set_snare", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_one.toml cards set_snare"}
-{"state": "look_over_camp_running", "measures": "running", "of": "look_over_camp", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_one.toml cards look_over_camp"}
 {"state": "woodcutting_level_3", "measures": "skill", "of": "woodcutting", "set": "at_least", "level": 3, "ends": null, "source": "days/week_one/day_one.toml cards build_lean_to"}
-{"state": "build_lean_to_running", "measures": "running", "of": "build_lean_to", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_one.toml cards build_lean_to"}
-{"state": "build_larder_running", "measures": "running", "of": "build_larder", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_one.toml cards build_larder"}
-{"state": "build_smoke_rack_running", "measures": "running", "of": "build_smoke_rack", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_one.toml cards build_smoke_rack"}
 {"state": "camp_level_5", "measures": "store", "of": "camp", "set": "at_least", "level": 28800, "ends": null, "source": "days/week_one/day_one.toml camp_levels"}
-{"state": "cook_roots_running", "measures": "running", "of": "cook_roots", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_one.toml cards cook_roots"}
 {"state": "smoked_6", "measures": "store", "of": "smoked", "set": "at_least", "level": 6, "ends": null, "source": "days/week_one/day_one.toml cards take_stock"}
 {"state": "roots_12", "measures": "store", "of": "roots", "set": "at_least", "level": 12, "ends": null, "source": "days/week_one/day_one.toml cards take_stock"}
-{"state": "take_stock_running", "measures": "running", "of": "take_stock", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_one.toml cards take_stock"}
-{"state": "screen_fire_running", "measures": "running", "of": "screen_fire", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_one.toml cards screen_fire"}
-{"state": "n1_walk_ridge_running", "measures": "running", "of": "n1_walk_ridge", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml cards n1_walk_ridge"}
-{"state": "give_stool_running", "measures": "running", "of": "give_stool", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml cards give_stool"}
-{"state": "make_room_running", "measures": "running", "of": "make_room", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml cards make_room"}
-{"state": "build_shelter_running", "measures": "running", "of": "build_shelter", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml cards build_shelter"}
-{"state": "build_woodstack_running", "measures": "running", "of": "build_woodstack", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml cards build_woodstack"}
-{"state": "raised_bed_running", "measures": "running", "of": "raised_bed", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml cards raised_bed"}
 {"state": "walk_ridge_running", "measures": "running", "of": "walk_ridge", "set": "at_least", "level": 1, "ends": null, "source": "days/week_one/day_two.toml cards walk_ridge"}
 {"state": "first_gather_wood", "measures": "store", "of": "damp_wood", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml triggers t_first_wood"}
 {"state": "first_scavenge_opening", "measures": "store", "of": "stones", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml triggers t_nail"}
@@ -46,6 +18,7 @@
 {"state": "scavenging_level_3", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 3, "ends": null, "source": "opening.toml triggers t_flint_2"}
 {"state": "first_woodcutting", "measures": "practice", "of": "woodcutting", "set": "at_least", "level": "1/900", "ends": null, "source": "opening.toml triggers t_stack"}
 {"state": "first_forage", "measures": "store", "of": "roots", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml triggers t_first_roots"}
+{"state": "read_by_fire_running", "measures": "running", "of": "read_by_fire", "set": "at_least", "level": 1, "ends": null, "source": "opening.toml triggers t_stool_first"}
 {"state": "scavenging_level_4", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 4, "ends": null, "source": "days/week_one/day_one.toml triggers t_wire_1"}
 {"state": "scavenging_level_5", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 5, "ends": null, "source": "days/week_one/day_one.toml triggers t_wire_2"}
 {"state": "scavenging_level_6", "measures": "skill", "of": "scavenging", "set": "at_least", "level": 6, "ends": null, "source": "days/week_one/day_one.toml triggers t_wire_3"}

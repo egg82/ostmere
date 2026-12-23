@@ -11,7 +11,8 @@ from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.records import Blank, StateKind
 from ashfall_app.design.saying.sums import READ, NoNumber
 from ashfall_app.design.sum_language import Count, Ref, Say, nodes
-from ashfall_app.economy.state import CardState
+from ashfall_app.design.ids import BeatId, EffectId, PersonId
+from ashfall_app.economy.state import CardState, Hurt
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
@@ -36,9 +37,13 @@ def rolled(made: Catalogue, seed: int) -> Save:
               if not s.measured and s.rule is None and (s.values or s.kind is StateKind.FLAG)}
     stores = {s: Segment(0, units(rng.randrange(0, 50)), 0, None) for s in sorted(made.stores)}
     cards = {c.id: CardState(stage=rng.randrange(0, c.stages + 1)) for c in made.cards.values() if c.stages}
-    economy = replace(save.economy, stores=stores, cards=cards)
+    end = save.economy.time + 9 * 86_400
+    hurts = tuple(Hurt(PersonId(who), EffectId(f"ii-2/r_cant_{who}"), save.economy.time, end, end) for who in ("martin", "edith"))
+    economy = replace(save.economy, stores=stores, cards=cards, hurts=hurts)
     season = replace(save.story.season, phase=Season.COUNTING, ends_dawn=save.calendar.days + rng.randrange(2, 10))
-    save = replace(save, story=replace(save.story, season=season))
+    now = since(save.calendar)
+    save = replace(save, story=replace(save.story, season=season, seen={**save.story.seen, BeatId("wolves_1"): now},
+                                       since={**save.story.since, **{f"post_{site}": now for site in ("road", "elk", "patch")}}))
     return replace(save, story=replace(save.story, states={**save.story.states, **states}, opened=frozenset(s.id for s in made.stretches)), economy=economy)
 
 

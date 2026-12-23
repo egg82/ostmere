@@ -25,7 +25,7 @@ from ..screen import CardView
 from .party import if_empty
 from .picked import comes_off, lacks, not_built
 from .seen import could_start
-from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView
+from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView, queues_as
 from .desk import Desk
 from .head import change
 
@@ -65,7 +65,8 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         matters=_matters(running, why, wants), ready_at=ready if running else None, out=trip.people if trip else (),
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
-        work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on)
+        work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
+        queue_as=queues_as(card, d.facts))
 
 
 

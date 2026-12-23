@@ -2,7 +2,10 @@
 from dataclasses import dataclass
 from enum import Enum
 
-from ..design.ids import PlaceId, StateId
+from ..design.cards import ByCrew, Card
+from ..design.conditions import Facts
+from ..design.ids import OPENING, PlaceId, StateId
+from ..economy.cards import taps
 from ..economy.state import CardShare as CardShare
 from ..economy.state import Mix as Mix
 from ..economy.state import Queued, Rule
@@ -44,6 +47,24 @@ class CardTap(Enum):
     START = "start"
     STOP = "stop"
     """Its people come off it after this trip (EN38)."""
+
+
+class Queueing(Enum):
+    """What the queue takes a card as. A rule that taps takes either."""
+
+    TAP = "tap"
+    """It has a bar of its own, that the player can tap."""
+    RUN = "run"
+    """A line of the mix."""
+
+
+def queues_as(card: Card, facts: Facts) -> Queueing | None:
+    """For the view and for the refusals alike. None: neither."""
+    if card.stretch != OPENING or not isinstance(card.doer, ByCrew):
+        return None
+    if card.standing is not None:
+        return Queueing.RUN
+    return Queueing.TAP if taps(card, facts) else None
 
 
 @dataclass(frozen=True)
@@ -98,7 +119,7 @@ class DayView:
 
 @dataclass(frozen=True)
 class QueueRow:
-    """One entry of the queue, all of whose names are on screen."""
+    """One entry of the queue. Its names are sent whether or not they are on screen."""
 
     entry: Queued
     work: int = 0

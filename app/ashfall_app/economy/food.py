@@ -6,7 +6,8 @@ from ..design.cards import ByParty, Card
 from ..design.effects import Do, Effect, On
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
-from .plan import signed, town_stores
+from .plan import town_stores
+from .settling.signs import signed
 from .state import Trip
 from .stores import Town, scaled
 from .went import acts_on, as_it_went, walkers

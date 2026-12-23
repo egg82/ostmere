@@ -13,7 +13,7 @@ from .hands.gives import handed
 from .limits.later import LATER
 from .plan import AMOUNTS, CAPS, HAND_HOURS, HOURS, NO_STORE, fires, plan_of, spoils, starts, town_stores
 
-RUNS = {*HOURS}
+RUNS = {*HOURS, Per.HAND_HOUR}
 CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None): "cart"}
 """What the carts and the roads do."""
 

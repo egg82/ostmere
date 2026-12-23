@@ -26,7 +26,7 @@ export function tapPart(ctx: ScreenContext): Part {
       if (tap !== null) setText(button, ctx.word(doing.unanswered ? "try_again" : tap));
     }
   };
-  const doing = new Doing(ctx, show);
+  const doing = new Doing(ctx, show, () => why ?? []);
   button.type = "button";
   node.append(button, doing.said);
   button.addEventListener("click", () => { if (why === null) void doing.ask({ kind: "send", card, person_ids: [] }); });

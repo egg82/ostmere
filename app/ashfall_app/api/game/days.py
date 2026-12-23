@@ -71,6 +71,8 @@ class TapRule(Wire):
     when: When
     """A store's level. No other kind is taken."""
     card: Id
+    name: Words | None = None
+    """The card's, which may not be on screen. Every rule that is shown has it; one that is sent has none."""
 
     @field_validator("when")
     @classmethod
