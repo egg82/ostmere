@@ -5,6 +5,7 @@ from typing import Protocol
 
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name, Value
+from ..design.effects import Effect
 from ..design.ids import PersonId, StateId
 from ..design.scenes.moves import Held
 from ..economy import steps as economy_steps
@@ -36,6 +37,11 @@ class Known(Protocol):
         """Its `room` is the store's and what the open builds' piles still want, which is what a gift can fill."""
         ...
 
+    def due(self, cost: tuple[Effect, ...], facts: Facts) -> Mapping[StoreId, int]:
+        """What all of a cost comes to in each store, above 0 and in engine units, before what is there limits it. Hours come to
+        nothing here: they never stop an answer (format.md, Offers)."""
+        ...
+
     def arcana(self) -> int:
         """The player's Arcana level (EN84)."""
         ...
@@ -59,6 +65,9 @@ class NothingKnown:
 
     def store(self, store: StoreId, facts: Facts) -> Held:
         return Held(0, None)
+
+    def due(self, cost: tuple[Effect, ...], facts: Facts) -> Mapping[StoreId, int]:
+        return {}
 
     def arcana(self) -> int:
         return 0
@@ -92,6 +101,9 @@ class FromEconomy(NothingKnown):
 
     def store(self, store: StoreId, facts: Facts) -> Held:
         return economy_steps.held(self.economy, self.catalogue, facts, store)
+
+    def due(self, cost: tuple[Effect, ...], facts: Facts) -> Mapping[StoreId, int]:
+        return economy_steps.price(self.economy, self.catalogue, facts, cost)
 
 
 @dataclass(frozen=True)

@@ -1,6 +1,6 @@
 """The story's entry points, called by game/ alone. Each gives a new story, what was said, and what it asks of the economy as
 `Ask` values, which game/ hands on. The story never moves a store itself."""
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, replace
 
 from ..design.cards import Sets
@@ -130,9 +130,9 @@ def _opening(work: Working, arrival: Arrival) -> Told:
         return replace(_told(work), results=results.tell(work), more=True, progress=Progress(picks))
     picks = scenes.picks(work, arrival.after_night, arrival.just_back)
     home = returns.coming_home(work, arrival.last) if arrival.long_away else ()
-    questions.passed_over(work)
+    left = questions.passed_over(work, arrival.just_back)
     told = results.tell(work)
-    return replace(_told(work), home=home, results=told, more=True, progress=Progress(picks))
+    return replace(_told(work), home=home, lines=left.lines, asks=left.asks, results=told, more=True, progress=Progress(picks))
 
 
 def _scene(work: Working, beat: Beat, store: Callable[[StoreId], Held], progress: Progress) -> Told:
@@ -154,7 +154,9 @@ def _told(work: Working) -> Told:
 
 def answer(story: Story, catalogue: Catalogue, facts: Facts, question: OfferId, choice: AnswerId, now: Since) -> Told:
     """A first answer, a second asking's, or a change. game/ has already checked that it can be given and paid for."""
-    raise NotImplementedError
+    work = Working(story, catalogue, facts, now)
+    done = questions.answer(work, catalogue.questions[question], choice)
+    return replace(_told(work), lines=done.lines, asks=done.asks)
 
 
 def shown(story: Story, catalogue: Catalogue, facts: Facts, beat: BeatId, now: Since) -> Told:
@@ -166,6 +168,11 @@ def shown(story: Story, catalogue: Catalogue, facts: Facts, beat: BeatId, now: S
         work.change(replace(story, unshown=tuple(s for s in story.unshown if s is not scene)))
         work.play(beat, scene.first)
     return _told(work)
+
+
+def cards_seen(story: Story, asked: Iterable[OfferId], now: Since) -> Story:
+    """The page has shown these questions. No condition reads it, so nothing settles."""
+    return questions.seen(story, asked, now)
 
 
 def put(story: Story, catalogue: Catalogue, facts: Facts, sets: Sets, now: Since) -> Told:

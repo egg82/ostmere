@@ -9,6 +9,7 @@ from ..design.effects import Effect, Per, StateTarget
 from ..design.records import Move
 from ..design.scenes.moves import Held, comes_to
 from ..engine.core.ids import CardId, StoreId
+from ..engine.core.units import QUANTITY_SCALE
 from .owners import kind
 from .plan import AMOUNTS, town_stores
 from .shares import Source, parted
@@ -54,16 +55,30 @@ def pay(town: Town, effect: Effect) -> tuple[Economy, Moved]:
     """One firing of a cost or a gift. One that economy/owners.py has an item for comes to nothing until then."""
     if effect.on not in AMOUNTS or not town_stores(effect):
         return claimed(town, effect), {}
-    if kind(effect):
-        return town.economy, {}
-    if effect.per in (Per.EACH, Per.USED):
-        counted = tuple(t for t in effect.each if isinstance(t, StateTarget)) if effect.per is Per.EACH else ()
-        effect = replace(effect, each=counted)
     economy, moved = town.economy, dict[StoreId, int]()
-    for store, n in amounts(town, effect):
+    for store, n in _firing(town, effect):
         economy, went = move(replace(town, economy=economy), Move(ALWAYS, store, abs(n), n < 0))
         moved |= went
     return economy, moved
+
+
+def _firing(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
+    """What one firing comes to in each store, below 0 for out of it, before what is there or its room limits it."""
+    if effect.on not in AMOUNTS or not town_stores(effect) or kind(effect):
+        return ()
+    if effect.per in (Per.EACH, Per.USED):
+        counted = tuple(t for t in effect.each if isinstance(t, StateTarget)) if effect.per is Per.EACH else ()
+        effect = replace(effect, each=counted)
+    return amounts(town, effect)
+
+
+def price(town: Town, cost: tuple[Effect, ...]) -> Moved:
+    """What `pay` takes out of each store for all of these, where there is enough. Each is rounded by itself, as it is paid."""
+    total = dict[StoreId, int]()
+    for store, n in (one for effect in cost for one in _firing(town, effect)):
+        if n < 0:
+            total[store] = total.get(store, 0) + int(-n * QUANTITY_SCALE)
+    return total
 
 
 def claimed(town: Town, effect: Effect) -> Economy:
