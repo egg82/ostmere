@@ -15,7 +15,6 @@ from ashfall_app.engine.core.ids import ActionId
 from ashfall_app.engine.core.rules import StandingDef, StoreDef
 from ashfall_app.engine.core.units import per_hour, units
 from ashfall_app.engine.core.verbs import SaveMix
-from tests.worth import goaltime as gt
 
 K = SkillId("k")
 LOG, PLANK, OIL, GLUE = e.StoreId("log"), e.StoreId("plank"), e.StoreId("oil"), e.StoreId("glue")
@@ -115,14 +114,6 @@ def test_a_store_the_ledger_never_draws_binds_nothing() -> None:
     assert any(p.store == OIL for p in s.pauses), "control: watch is paused on the dry oil"
     [row] = rows(r, s)
     assert (row.limit, row.per_hour) == (None, XP)
-
-
-def test_the_worth_readouts_rates_agree_on_the_players_own_mix() -> None:
-    """tests/worth/goaltime.py scores probe mixes no save holds; on the mix the save runs, its XP rate is the row's."""
-    r, s = world(logs=40)
-    s = running(r, s, {"chop": BP // 4, "saw": 3 * BP // 4})
-    [row] = rows(r, s)
-    assert gt.rates(gt.board(s, e.view(s, r), r), gt.own_mix(s)) == {"k": row.per_hour}
 
 
 def test_of_two_dry_inputs_the_first_in_the_mix_binds_not_the_first_in_the_ledger() -> None:

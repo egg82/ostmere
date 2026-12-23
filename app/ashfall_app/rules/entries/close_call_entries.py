@@ -1,6 +1,5 @@
 """A close call: content puts a notable in mortal danger and spares them (docs/decisions/people.md, "Death is
-expected"). Authored here, never inferred from a line's words. Counting them and judging their spacing is a readout
-(tests/rules/play/readouts/close_calls_readout.py); the loader checks structure only (close_call_checks.py)."""
+expected"). Authored here, never inferred from a line's words. Counting them and judging their spacing is taste; the loader checks structure only (close_call_checks.py)."""
 from .entries import Entry
 
 
