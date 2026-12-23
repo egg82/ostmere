@@ -47,3 +47,13 @@ def test_a_new_save_begins_fed_and_rested_as_mains_does(town: Town, made: Catalo
         town.open(arriving=False)
         came[at] = sorted(town.save().story.seen)
     assert came == {0: [], 419: [], 420: ["t_hungry"], 451: ["t_hungry"], 452: ["t_hungry", "t_tired"]}
+
+
+def test_work_of_the_opening_is_new_until_it_is_looked_at_wherever_its_place_is(town: Town, made: Catalogue):
+    v = _begun(town, made)
+    for card, seconds in (("stand_up", 4), ("stand_up", 4), ("stand_up", 4), ("look_around", 5), ("search_coat", 4)):
+        town.act({"kind": "send", "card": card, "person_ids": []}, v["actions"])
+        town.game.clock.tick(seconds)
+        v = town.open(arriving=False)["view"]
+    wood = next(c for c in v["cards"] if c["card"] == "gather_wood")
+    assert (wood["group"], wood["changes"]) == (None, ["first_shown"])

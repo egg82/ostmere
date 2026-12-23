@@ -7,6 +7,7 @@ import { Notes } from "../talk/notes";
 import type { Actions } from "./actions";
 import { AsItWas } from "./asitwas";
 import type { Art } from "./art";
+import { Last } from "../work/last";
 import { Opened } from "./fresh";
 import { storyNow } from "./clock";
 import { held as keyboard, toTitle } from "./focus";
@@ -48,7 +49,7 @@ export class Shell {
     const asking = this.asking = new Asking(() => this.ctx.done());
     this.rows = screens(asking, pages);
     this.ctx = {
-      actions, art, asking, fresh: new Opened(actions), visited: { place: null, tab: null, day: null }, trail: new Trail(), notes: new Notes(),
+      actions, art, asking, fresh: new Opened(actions), last: new Last(), visited: { place: null, tab: null, day: null }, trail: new Trail(), notes: new Notes(),
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");
         return wordIn(this.shown, id, blanks);

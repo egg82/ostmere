@@ -34,9 +34,9 @@ export class Looked {
     return this.marks.get(card) ?? new Set();
   }
 
-  /** How many are still to be looked at. */
+  /** How many of the cards there are now are still to be looked at. */
   get fresh(): number {
-    return Array.from(this.marks.keys()).filter((c) => !this.told.has(c)).length;
+    return (this.from ?? []).filter((c) => this.marks.has(c.card) && !this.told.has(c.card)).length;
   }
 
   /** `top` is what has to be on screen, whole, for the card to have been seen. */

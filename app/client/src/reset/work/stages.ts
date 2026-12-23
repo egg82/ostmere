@@ -2,6 +2,7 @@
 // price, now and after the next tap (SC26). A card with one stage or none has the price alone.
 import { el } from "../../ui/dom";
 import { items, itemsHeld } from "../shell/amounts";
+import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { named } from "../talk/leads";
 import { needed, priceText, shortBy, type Card } from "./facts";
@@ -51,7 +52,7 @@ function price(ctx: ScreenContext, view: View, card: Card, changes: ReadonlySet<
   }
   if (card.work > 0) {
     const hours = Math.round(card.work / 360) / 10;
-    rows.append(el("li", "price-row work", `${hours} ${ctx.word(hours === 1 ? "hours" : "many/hours")}`));
+    rows.append(el("li", "price-row work", card.work < 360 ? span(card.work) : `${hours} ${ctx.word(hours === 1 ? "hours" : "many/hours")}`));
   }
   const then = card.price_if_tapped;
   const both = then === null ? [] : [el("p", "price-both", ctx.word("price_now", { n: priceText(needed(card)) })), el("p", "price-both then", ctx.word("price_after", { n: priceText(then) }))];
