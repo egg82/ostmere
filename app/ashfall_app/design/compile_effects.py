@@ -32,6 +32,7 @@ class EffectCompiler:
                        hurt=None if record.get("hurt") is None else Laid(record["hurt"]),
                        clears=None if record.get("clears") is None else StateId(str(record["clears"])),
                        out_as=None if record.get("out_as") is None else str(record["out_as"]),
+                       claim_as=None if record.get("claim_as") is None else str(record["claim_as"]),
                        head_start=_whole(record.get("head_start")),
                        after=None if after is None else After(self.rate_id(stretch, str(after["rate"])), int(exact(after["days"]))))
 

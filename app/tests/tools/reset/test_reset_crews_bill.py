@@ -53,6 +53,7 @@ def test_the_bill_is_sound() -> None:
     ({"sets": {"gone": True}}, "sets gone=True"),
     ({"unpaid": {"holds": ["gone"]}}, "no state called 'gone'"),
     ({"id": "gone"}, "no word for it"),
+    ({"after": ["ii-7/no_card"]}, "no rate, offer or card called ii-7/no_card"),
 ])
 def test_a_planted_fault_in_the_bill_is_found(change: Record, says: str) -> None:
     found = bill.check(SHEETS, [LINES[0] | change], WORDS)

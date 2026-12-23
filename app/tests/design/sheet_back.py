@@ -65,7 +65,7 @@ def costs(found: Cases[tuple[Effect, ...]]) -> list[Said]:
 
 def state(s: StateDef) -> Said:
     return {"id": s.id, "kind": s.kind.value, "values": list(s.values), "start": s.start, "fixed": s.fixed and when(s.fixed),
-            "rule": cases(s.rule, "value") if s.rule is not None else None, "hushes": s.hushes is not None, "on_board": s.on_board,
+            "rule": cases(s.rule, "value") if s.rule is not None else None, "hushes": s.hushes is not None, "on_board": s.on_board, "mark_of": s.mark_of,
             "goes_out": cases(s.goes_out, "rates", list),
             "odd": s.measured and s.nightly is None,
             "nightly": {"when": when(s.nightly[0]), "stones": s.nightly[1]} if s.nightly else None}
@@ -108,7 +108,7 @@ def rate(e: Effect) -> Said:
     return effect(e) | {"id": e.id, "takes_over": list(e.takes_over), "days": e.days, "sized_hh": e.sized_hh,
                         "cart_days": e.cart_days, "as_they_leave": e.as_they_leave, "no_cap": e.no_cap,
                         "past_floor": e.past_floor, "hurt": e.hurt and e.hurt.value, "clears": e.clears, "head_start": e.head_start,
-                        "from": e.out_of, "pool": e.pool, "goes_out_with": e.goes_out_with, "shown_as": shown_as(e), "out_as": e.out_as,
+                        "from": e.out_of, "pool": e.pool, "goes_out_with": e.goes_out_with, "shown_as": shown_as(e), "out_as": e.out_as, "claim_as": e.claim_as,
                         "after": e.after and {"rate": e.after.rate, "days": e.after.days}, "upto": e.upto.value if isinstance(e.upto, Bound) else e.upto}
 
 

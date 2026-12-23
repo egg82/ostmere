@@ -102,3 +102,18 @@ def test_a_share_that_goes_on_to_nothing_is_found(change: Record, wrong: str) ->
     if change.get("retired_by", "") is None:
         del card["retired_by"]
     assert any(f"card {card['id']}: " in x and wrong in x for x in fields.problems(sheets, ROOT))
+
+
+def test_a_hurt_that_names_a_flag_and_no_person_is_found() -> None:
+    sheets = copy.deepcopy(SHEETS)
+    flag = next(s["id"] for s in sheets[0]["states"] if s["kind"] == "flag")
+    rate = sheets[0]["rates"][0]
+    rate["hurt"], rate["acts"] = "work", rate["acts"] | {"of": flag}
+    assert f"{sheets[0].id}: rate {rate['id']}: a hurt is of a person, not of the flag {flag}" in fields.problems(sheets, ROOT)
+
+
+def test_a_claim_with_no_word_and_a_word_for_no_claim_are_found() -> None:
+    sheets = copy.deepcopy(SHEETS)
+    sheets[0]["rates"][0]["claim_as"] = "claim_nothing"
+    found = list(fields.claims(sheets, [{"id": "claim_left", "kind": "claim"}]))
+    assert "ui-words: claim_nothing is missing" in found and "ui-words: claim_left is the name of no claim" in found

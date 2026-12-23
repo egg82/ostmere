@@ -298,3 +298,5 @@ class Effect:
     """The name of its row where a store's rate is opened up. Rates of one store with the same name are one row, with their sum."""
     out_as: str | None = None
     """The id of its words in the list of what is out."""
+    claim_as: str | None = None
+    """The id of its words on the day bar, where it takes some of somebody's day."""

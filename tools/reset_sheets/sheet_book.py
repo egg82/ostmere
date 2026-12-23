@@ -9,6 +9,8 @@ from sheet_model import FILES, Record, Sheet, story_order
 
 Slot = list[list[Record]]
 """The lines of one place, a list of versions for each `seq` in order."""
+ONCE = ("chatter", "nag", "journal", "screen")
+"""The slots that say each of their lines once in a game. The same `seq` in two stretches is two lines there."""
 WAITING = 3
 """The `seq` of the coming-home scene that says what is waiting."""
 
@@ -27,6 +29,7 @@ class Book:
         self.named: dict[str, Record] = {}
         lines, latest = defaultdict[str, list[Record]](list), dict[str, list[Record]]()
         coming_home: dict[int, list[Record]] = {}
+        once: dict[str, Slot] = {where: [] for where in ONCE}
         for sheet in sheets:
             own = defaultdict[str, list[Record]](list)
             for line in sheet["lines"]:
@@ -36,8 +39,10 @@ class Book:
                 lines[where] += mine
                 if where == "goal" or where.startswith("built:"):
                     latest[where] = mine
+            for where in ONCE:
+                once[where] += _slot(own[where])
             coming_home |= {versions[0]["seq"]: versions for versions in _slot(own["return"])}
-        self.slots = {where: _slot(mine) for where, mine in (lines | latest).items()}
+        self.slots = {where: _slot(mine) for where, mine in (lines | latest).items()} | once
         self.slots["return"] = [coming_home[n] for n in sorted(coming_home)]
         """A later stretch takes over only the `seq` it has lines for, so the openers carry on."""
         self.waiting = [coming_home[n] for n in coming_home if n == WAITING]
