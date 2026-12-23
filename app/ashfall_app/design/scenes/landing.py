@@ -6,7 +6,7 @@ from ..cards import Card
 from ..catalogue import Catalogue
 from ..conditions import Condition, Fact, Facts, Name
 from ..evaluate import reads
-from ..ids import BeatId, StateId
+from ..ids import StateId
 from ..records import Beat, OnStage
 
 
