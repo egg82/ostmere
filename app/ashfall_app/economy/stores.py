@@ -83,7 +83,7 @@ def lesser_heat_now(town: Town) -> bool:
 
 def shut(town: Town, card: Card) -> bool:
     """Another card has taken it over."""
-    return any(town.facts.holds(when) for when in town.plan.taken_by.get(card.id, ()))
+    return any(town.facts.holds(when) for when in town.plan.catalogue.taken_by.get(card.id, ()))
 
 
 def hands_now(town: Town) -> Mapping[CardId, Fraction]:
