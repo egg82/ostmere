@@ -11,7 +11,7 @@ from ashfall_app.engine.core.ids import OfferId
 from ashfall_app.story import questions
 from ashfall_app.story.state import Reply
 from tests.design.design_sheets import SHEETS
-from tests.story.asking import give, gone_past, is_open, on_screen, reading, see
+from tests.story.questions.asking import give, gone_past, is_open, on_screen, reading, see
 from tests.story.small import look, new
 
 

@@ -34,8 +34,4 @@ def first[T](cases: Cases[T], holding: Callable[[Condition], bool]) -> T | None:
 
 
 def reads(when: Condition) -> frozenset[Name]:
-    if isinstance(when, Atom):
-        return frozenset({(when.fact, when.name)})
-    if isinstance(when, Not):
-        return reads(when.part)
-    return frozenset[Name]().union(*(reads(part) for part in when.parts))
+    return when.reads

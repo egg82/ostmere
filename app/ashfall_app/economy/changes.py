@@ -25,6 +25,10 @@ def held(town: Town, store: StoreId) -> Held:
     return Held(there, max(0, cap(town, store) - there) + sum(n for (_, s), n in wanting(town).items() if s == store))
 
 
+def in_piles(economy: Economy, store: StoreId) -> int:
+    return sum(state.pile.get(store, 0) for state in economy.cards.values())
+
+
 def shift(town: Town, store: StoreId, by: int) -> Economy:
     """Below 0 for out of the store. Never more than `held` says there is, or is room for."""
     economy, there = town.economy, amount_in(town.economy, store)
@@ -80,11 +84,6 @@ def price(town: Town, cost: tuple[Effect, ...]) -> Moved:
 def claimed(town: Town, effect: Effect) -> Economy:
     """A cost or gift that is no amount in a store, such as hours owed (EN139). Nothing yet: item E3 brings the claims."""
     return town.economy
-
-
-def reopen(economy: Economy, card: CardId) -> Economy:
-    """From the start, on its next try (EN50)."""
-    return replace(economy, cards={**economy.cards, card: CardState(turns=economy.cards.get(card, CardState()).turns + 1)})
 
 
 def show(economy: Economy, cards: tuple[CardId, ...]) -> Economy:

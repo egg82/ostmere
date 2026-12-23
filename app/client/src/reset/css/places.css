@@ -1,0 +1,26 @@
+/* A place's page and the list of places (places/). The stores' rows are the head's (css/head.css) and the cards the work page's. */
+.place-page { padding: 0 0 1rem; }
+.place-page > .picture { height: 30dvh; }
+.place-became { margin: 0; padding: 0 1rem .6rem; color: var(--ink-hi); }
+.place-part > div > p, .place-counts { margin: 0; padding: 0 1rem .4rem; }
+.place-counts { list-style: none; padding-top: .6rem; font-variant-numeric: tabular-nums; }
+.place-days { display: flex; flex-wrap: wrap; gap: .5rem; padding: .6rem 1rem 0; }
+.place-people { list-style: none; margin: 0; padding: 0; }
+.place-person { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; padding: .4rem 1rem; border-top: 1px solid var(--rule); }
+.person-said { flex: 1 1 10rem; min-width: 0; }
+.person-name { font-weight: 500; color: var(--ink-hi); }
+.person-doing { display: block; color: var(--ink-dim); }
+.person-kept { display: block; font-size: var(--t-meta); color: var(--ink-hi); }
+.place-person > .changeable { flex: 1 0 100%; }
+.place-part.decided_here .changeable { padding: .5rem 1rem; border-top: 1px solid var(--rule); }
+.changeable > p { margin: 0 0 .4rem; }
+.changes { list-style: none; margin: 0; padding: 0; }
+.place-list { display: flex; flex-wrap: wrap; gap: .4rem; padding: .6rem 1rem; border-bottom: 1px solid var(--rule); }
+.place-row { min-width: 2.75rem; min-height: 2.75rem; padding: .4rem .7rem; box-sizing: border-box; border: 0; border-radius: 2px; cursor: pointer; font: inherit; text-align: left; line-height: 1.3; color: var(--ink); background: var(--raise); }
+.place-row.finished { flex: 1 0 100%; }
+.place-row > .place-name { display: block; color: var(--ink-hi); }
+.place-row > .place-became { display: block; padding: 0; font-size: var(--t-meta); color: var(--ink-dim); }
+.place-row[aria-current] { box-shadow: inset 0 -3px 0 var(--ink-hi); }
+:is(.place-row, .to-person):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+.visit-page { display: flex; flex-direction: column; min-height: calc(100dvh - var(--head-h, 0px)); max-width: 46rem; margin: 0 auto; box-sizing: border-box; }
+.visit-page > .foot-bar { margin: auto 0 0; }

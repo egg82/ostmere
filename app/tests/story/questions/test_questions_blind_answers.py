@@ -13,7 +13,7 @@ from ashfall_app.engine.core.ids import LineKey, StoreId
 from ashfall_app.game.actions import Refusal, Why
 from ashfall_app.story.state import Reply
 
-from tests.story.blind import ASK, World, answer, ask, book_of, left, on_screen, opened, put, reply_of, state_of, takes, visits
+from tests.story.questions.blind import ASK, World, answer, ask, book_of, left, on_screen, opened, put, reply_of, state_of, takes, visits
 from tests.story.small import card, flag, held, line, owe, sets
 
 

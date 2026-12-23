@@ -66,6 +66,8 @@ class Place(Wire):
     counts: list[Words]
     became: Words | None
     """One line once it is finished: it is folded to this, and its page stays."""
+    past: list[Words]
+    """What happened there, oldest first."""
 
 
 class MapMark(Wire):

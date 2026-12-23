@@ -32,7 +32,7 @@ def give(save: Save, catalogue: Catalogue, action: GiveAnswer, seam: Seam) -> Gi
     if refusal is not None:
         return refusal
     told = steps.answer(save.story, catalogue, facts, action.question, action.answer, since(save.calendar))
-    return Given(taken_in(save, catalogue, told, seam), told.lines)
+    return Given(taken_in(save, catalogue, told, seam)[1], told.lines)
 
 
 def refused(choice: Choice, known: Known, facts: Facts) -> Refusal | None:

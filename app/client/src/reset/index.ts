@@ -18,8 +18,10 @@ import "./css/questions.css";
 import "./css/work.css";
 import "./css/party.css";
 import "./css/mixes.css";
+import "./css/places.css";
 import "./css/talk.css";
 import "./css/sound.css";
+import { initTelemetry } from "../telemetry";
 import { walkOffStale } from "../ui/back";
 import { Actions } from "./shell/actions";
 import type { Art } from "./shell/art";
@@ -31,7 +33,9 @@ import { pageSound } from "./sound/sound";
 
 /** Opens the save and shows it in `root`. */
 export async function start(root: HTMLElement, server: Server, art: Art, pages?: readonly ScreenRow[]): Promise<void> {
+  initTelemetry();   // the server's config turns Umami off, as on today's page
   walkOffStale();
+  history.scrollRestoration = "manual";   // each step back puts the page where it was itself
   const held = new Held();
   const actions = new Actions(server, held);
   new Shell(root, held, actions, art, pages);

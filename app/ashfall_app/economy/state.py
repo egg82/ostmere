@@ -98,10 +98,34 @@ class CardState:
     stage: int = 0
     pile: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
     work: Segment | None = None
-    """Hand-seconds put into the stage under way, None between stages."""
+    """Hand-seconds put into the stage under way, None between stages. It starts as the stage does."""
+    ends: int | None = None
+    """When the stage under way is done, for one that takes time and not hands: a trip, or a day of the player's own."""
+    whole_day: bool = False
+    """The stage under way has the player's whole share (EN105)."""
+    settings: Mapping[StateId, Value] = field(default_factory=dict[StateId, Value])
+    """The card's settings as the last stage to start read them."""
+    fell: frozenset[StateId] = frozenset()
+    """Settings whose value was taken away, until the player changes them (EN39)."""
+    tapped: bool = False
+    """The player has started a card that waits for it, and every stage of it goes on from that."""
+    owed: bool = False
+    """It has finished, and what fires with that waits until the story has applied its marks."""
     trip: Trip | None = None
     last_trip: Trip | None = None
     """What the card's own marks read, and `sent:` once it is done."""
+    paid: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
+    """What the stage under way took."""
+    given: int = 0
+    """Hand-seconds the next stage starts with, from one that was open as the card started afresh."""
+    before: Mapping[StateId, Value] = field(default_factory=dict[StateId, Value])
+    """States as they stood before the last finish's marks, for the rates that fire with it and read them so."""
+    due: bool = False
+    """It starts afresh once whoever is out on it is done."""
+    holding: bool = False
+    """The condition its `again` waits for held when last looked at, so only its coming to hold counts."""
+    lit: bool = False
+    """The first visit after a night has come, for a card that waits for that."""
     turns: int = 0
     """Times it has started afresh, so a retry rolls again (EN50)."""
     held: bool = False
@@ -221,6 +245,9 @@ class Economy:
     """When it next gets dark, 12 hours before a dawn. Each dawn moves it on a day, so from this instant to that dawn it is night."""
     arcana_from: int | None = None
     """The player's Arcana level as the stretch in economy/arcana.py first opened (EN84). None before."""
+    parted: frozenset[StoreId] = frozenset()
+    """Stores that cards still get only their part of though they are no longer empty, or no longer full: up to an hour's worth from there,
+    or until they stop moving away from it (answer 359)."""
 
 
 @dataclass(frozen=True)
@@ -233,3 +260,7 @@ class Finished:
     last: bool
     trip: Trip | None
     outcome: OutcomeId | None
+    settings: Mapping[StateId, Value] = field(default_factory=dict[StateId, Value])
+    """As the stage read them when it started. Marks read these and `trip`, through economy/cards.py's `went`."""
+    brought: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
+    """What the card's `brings` came to. The economy has already put it in the stores."""

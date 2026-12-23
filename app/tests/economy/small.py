@@ -1,15 +1,19 @@
 """Made-up catalogues, a few records each, for the economy's scenarios."""
 from collections.abc import Callable, Mapping
 from fractions import Fraction
+from typing import Any
 
-from ashfall_app.design.cards import ByCrew, Card, Standing
+from ashfall_app.design.cards import ByCrew, Card, SetTo, Standing
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case, Condition, Fact, Name, Value
 from ashfall_app.design.effects import Do, Effect, On, Per, StoreTarget, Target
 from ashfall_app.design.ids import EffectId, PersonId, PlaceId, StateId, StretchId
 from ashfall_app.design.records import Answer, Question, StateDef, StateKind, Stretch
-from ashfall_app.economy.loop import Asks, Loop
-from ashfall_app.economy.state import Economy
+from ashfall_app.economy.cards import set_now, state_of
+from ashfall_app.economy.live import LiveFacts
+from ashfall_app.economy.loop import NOW, Asks, Loop
+from ashfall_app.economy.shares import Worker
+from ashfall_app.economy.state import Economy, Trip
 from ashfall_app.economy.stores import Backing, Town
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
@@ -56,16 +60,48 @@ def small(*effects: Effect, cards: tuple[Card, ...] = (), counts: tuple[str, ...
 OPEN: dict[Name, Value] = {(Fact.OPENED, "one"): True}
 
 
+class Played(Loop):
+    """A town that is told `given`, and in which a setting that falls is set."""
+
+    def __init__(self, economy: Economy, made: Catalogue, given: Mapping[Name, Value], asks: Asks = NOW) -> None:
+        super().__init__(economy, made, facts_of(made, given), asks)
+        self.given = given
+
+    def put(self) -> None:
+        fell: dict[Name, Value] = {(Fact.STATE, s): to.value for sets in self.sets for s, to in sets.items() if isinstance(to, SetTo)}
+        self.given = {**self.given, **fell}
+        self.live = LiveFacts(self.plan, facts_of(self.plan.catalogue, self.given))
+
+
 def begun(economy: Economy, made: Catalogue, facts: Mapping[Name, Value] = OPEN, hands: Mapping[str, Number] | None = None,
-          backings: Callable[[Town], tuple[Backing, ...]] = lambda _: ()) -> Loop:
-    working = {CardId(c): Fraction(n) for c, n in (hands or {}).items()}
-    return Loop(economy, made, facts_of(made, facts), Asks(lambda _: working, backings))
+          backings: Callable[[Town], tuple[Backing, ...]] = lambda _: (), out: int | None = None, **more: Any) -> Played:
+    """`out` is the hours every party is gone for a stage, and those picked go as soon as the card lets them. `more` is the other seams."""
+    working = pinned(hands or {})
+    return Played(economy, made, facts, Asks(lambda _: working, backings, leaves,
+                                             lambda _town, _card, _trip: None if out is None else out * HOUR, **more))
 
 
-def went(loop: Loop, hours: Number) -> Loop:
-    """The same town, so many hours on, with no stage finished."""
-    assert loop.run(loop.economy.time + int(Fraction(hours) * HOUR)) is None
+def pinned(hands: Mapping[str, Number]) -> tuple[Worker, ...]:
+    """So many hands on each card, who do nothing else."""
+    return tuple(Worker(((PersonId(f"on_{c}"), Fraction(n)),), ({CardId(c): Fraction(1)},)) for c, n in hands.items())
+
+
+def leaves(town: Town, job: Card) -> Trip | None:
+    people, now = state_of(town.economy, job.id).next_party, town.economy.time
+    return Trip(people, (), now, now, set_now(job, town.facts)) if people else None
+
+
+def went(loop: Played, hours: Number) -> Played:
+    """The same town, so many hours on, through every stage that finishes."""
+    through(loop, loop.economy.time + int(Fraction(hours) * HOUR))
     loop.now()
+    return loop
+
+
+def through(loop: Played, to: int) -> Played:
+    """Up to `to`, past every stage that finishes and with every setting that falls. No mark is applied."""
+    while loop.run(to) is not None or loop.sets:
+        loop.put()
     return loop
 
 

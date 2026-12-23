@@ -182,3 +182,24 @@ def test_en11_days_counts_a_beat_from_its_first_time() -> None:
     first = look(new(book), book, 1)
     second = look(first.save, book, 1)
     assert (names(second), names(look(second.save, book, 1))) == ([], ["b"])
+
+
+def test_319_a_picked_scene_whose_when_an_earlier_one_ended_isnt_played_and_leaves_no_trace() -> None:
+    gift = Move(ALWAYS, StoreId("wood"), Fraction(3), takes=False)
+    book = catalogue((beat("a", sets=sets(gone=True)), beat("b", Not(flag("gone")), sets=sets(b_set=True), moves=(gift,)),
+                      beat("c"), beat("d"), beat("e")), states=(state("gone"), state("b_set")))
+    world = World()
+    got = look(new(book), book, world=world)
+    assert names(got) == ["a", "c"], "nothing takes its place"
+    assert "b" not in got.save.story.seen and "b_set" not in got.save.story.states and not world.applied
+    later = look(with_states(got.save, gone=False), book, days=1, world=world)
+    assert names(later) == ["b", "d", "e"], "it was still waiting"
+    assert later.save.story.states[StateId("b_set")] and len(world.applied) == 1
+
+
+def test_319_a_scene_left_unread_is_shown_though_its_when_has_ended_since() -> None:
+    book = catalogue((beat("a", Not(flag("gone")), sets=sets(gone=True)),), states=(state("gone"),))
+    left = look(new(book), book, read=False).save
+    again = look(left, book, days=1, read=False)
+    assert [s.beat for s in again.save.story.unshown] == ["a"] == [s.beat for s in left.story.unshown]
+    assert again.save.story.unshown == left.story.unshown and not again.scenes

@@ -5,17 +5,15 @@ from random import Random
 from sheet_model import Run, Sheet
 from sheet_play import Table
 from sheet_walk import one_visit
-from sheet_words import holds
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.ids import PersonId
 from ashfall_app.engine.core.ids import CardId
+from tests.story.reader_visits import LONG_AGO, lived
 
 VISITS = 3
-BEFORE = 60
-"""Days before the first visit at which everything in the earlier stretches happened."""
 
 
 class _OfRun:
@@ -35,28 +33,13 @@ class _OfRun:
         return next((CardId(card) for card, party in self.run.sent.items() if person in party), None)
 
 
-def _lived(run: Run, sheet: Sheet) -> None:
-    """Every scene seen, every question given the first answer there was, every card done."""
-    for beat in sheet["beats"]:
-        run.seen.append(beat["id"])
-        run.at[beat["id"]] = (0, 0)
-        run.put(beat["sets"])
-    for offer in sheet["offers"]:
-        able = [a for a in offer["answers"] if holds(a.get("when", "always"), run)]
-        run.at[offer["id"]] = (0, 0)
-        run.put((able or offer["answers"])[0]["sets"])
-    for card in sheet["play"]:
-        run.stages[card["id"]] = card["stages"] or 1
-        run.at[card["id"]] = (0, 0)
-
-
 def visits(made: Catalogue, upto: list[Sheet]) -> Iterator[KeptFacts]:
     """The first visits of the last stretch, by somebody who does every job. The facts are good until the next one."""
-    run = Run(day=BEFORE - 0.5, visited=list(range(BEFORE)))
+    run = Run(day=LONG_AGO - 0.5, visited=list(range(LONG_AGO)))
     run.at["start"] = (0, 0)
     table, rng = Table(upto, run), Random(f"0 {upto[-1].id}")
     for sheet in upto[:-1]:
-        _lived(run, sheet)
+        lived(run, sheet, [])
     order = [c["id"] for s in upto for c in s["play"]]
     opened = {s.id for s in upto}
     for _ in range(VISITS):
