@@ -275,9 +275,9 @@ MADE: dict[str, Callable[[], Wire]] = {
     "scene_night": lambda: scene_light(Light.NIGHT), "scene_morning": lambda: scene_light(Light.MORNING),
     "scene_day": lambda: scene_light(Light.DAY), "catching_up": catching_up, "preview": preview,
     "party": lambda: r.PartyShown(kind="party", party=party()), "party_unknown_odds": lambda: r.PartyShown(kind="party", party=party(False)),
-    "refused_stale": lambda: refused(Why.STALE, now=quiet().view),
-    "refused_short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)])),
-    "refused_left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),
+    "refused/stale": lambda: refused(Why.STALE, now=quiet().view),
+    "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)])),
+    "refused/left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),
 }
 
 

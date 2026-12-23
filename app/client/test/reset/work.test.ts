@@ -54,7 +54,7 @@ assert.equal(groups(p)[0], 0);
 assert.equal(tab(p, "work").textContent, "Work");
 
 // one tap: what is sent, and why not, at the card
-p = await page(["thirty_cards", "refused_short"]);
+p = await page(["thirty_cards", "refused/short"]);
 head(p, "c10").click();
 card(p, "c10").querySelector(".main-button")!.click();
 await wait();
