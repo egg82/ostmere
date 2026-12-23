@@ -29,6 +29,13 @@ _stones = "1 | sub 0 7 44 8 | ramp stone"
 short = "_stones | sub 0 0 22 8"
 long = "_stones | row 2 42"
 first = ["short", "rect 1 1 ink | fade 0.004 | each 0,0 85,7"]
+_side = "long | sub 0 0 44 8"
+_side_up = "_side | turn | sub 0 0 8 38"
+_pad = "rect 1 1 ink | fade 0.004 | each 0,0 43,37"
+foot_1 = ["_side", "_pad"]
+foot_2 = ["_side", "_side_up", "_pad"]
+foot_3 = ["_side", "_side_up", "_side_up | at 36 0", "_pad"]
+foot_4 = ["_side", "_side_up", "_side_up | at 36 0", "_side | at 0 30", "_pad"]
 
 [stone_wall_stages]
 _wall = "1 | ramp brownstone"

@@ -20,7 +20,7 @@ SHEETS = build.ROOT / "content/reset/sheets"
 
 UNNAMED = {"after-the-ending": 10, 
            
-           "iv-2": 7, "iv-3": 24, "iv-4":
+           "iv-3": 24, "iv-4":
            17, "iv-5": 8, "iv-6": 9, "iv-7": 13, "v-1": 11, "v-2": 17, "v-5": 6, "v-6": 8}
 """How many records of each stretch name no piece, in the sheet or in a row of their own. It only shrinks; none for a
 stretch that isn't here."""
@@ -171,12 +171,15 @@ def staged(table: list[dict[str, Any]], every: Mapping[str, dict[str, Any]]) -> 
     there = asked(table, every)
     out: dict[str, tuple[str, list[str]]] = {}
     for r in table:
-        sides: list[Any] = [r["day"], r["night"]]
-        cases: list[dict[str, Any]] = [c for side in sides if not isinstance(side, str) for c in side or () if isinstance(c, dict)]
-        if any("stage:" in c["when"] or "laid_" in c["when"] for c in cases):
-            states: list[str] = [c["state"] for c in cases if c["state"]] + [s for s in sides if isinstance(s, str)]
-            states += [b["flames"] for b in r.get("burns", ())] + [*r.get("unlit", {}).values()]
-            out[r["record"]] = (there[r["record"]]["piece"], list(dict.fromkeys(states)))
+        named: str | list[str] = there[r["record"]]["piece"]
+        several: list[tuple[str, Any, Any]] = list(zip(named, r["day"], r["night"], strict=True)) if isinstance(named, list) else [(named, r["day"], r["night"])]
+        for piece, *sides in several:
+            cases: list[dict[str, Any]] = [c for side in sides if not isinstance(side, str) for c in side or ()]
+            if any("stage:" in c["when"] or "laid_" in c["when"] for c in cases):
+                states: list[str] = [c["state"] for c in cases if c["state"]] + [s for s in sides if isinstance(s, str)]
+                states += [b["flames"] for b in r.get("burns", ())] + [*r.get("unlit", {}).values()]
+                key = f"{r['record']} {piece}" if isinstance(named, list) else r["record"]
+                out[key] = (piece, list(dict.fromkeys(states)))
     return out
 
 
