@@ -6,9 +6,9 @@ from collections.abc import Mapping
 from ..design.catalogue import Catalogue
 from ..design.effects import CrewTarget, Do, Effect, Measured, On, Per
 from ..design.ids import EffectId
-from .plan import AMOUNTS, HOURS, town_stores
+from .plan import AMOUNTS, HOURS, spoils, town_stores
 
-RUNS = {*HOURS, Per.NIGHT}
+RUNS = {*HOURS}
 
 _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"cards": 2, "cards_retired": 1, "kinds_of_work": 1, "solo_cards": 1, "entries": 1, "snares": 1, "pieces": 1},
@@ -58,11 +58,6 @@ def kind(effect: Effect) -> str | None:
         return "level" if effect.on is On.STORE else "times"
     wrong = effect.per is not Per.STANDING if effect.on is On.CAP else effect.per is Per.STANDING and effect.op is not Do.TIMES
     return effect.per.value if wrong else None
-
-
-def spoils(effect: Effect) -> bool:
-    """A part of what is there, lost by the day or night."""
-    return effect.unit == "fraction" and effect.per in (Per.DAY, Per.NIGHT) and effect.on in (On.STORE, On.NEED)
 
 
 def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:

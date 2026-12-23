@@ -12,6 +12,7 @@ from ..engine.core.state import Pause
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from .live import LiveFacts
 from .measures import FULL, WEEK, Seen, counts, turns
+from .night import LIT, darkened
 from .plan import plan_of
 from .shares import NONE, Table, table
 from .state import CardState, Economy, Finished
@@ -66,6 +67,15 @@ class Loop:
         self.economy = economy
 
     def now(self) -> Instant:
+        """At dusk the lamps' oil is read too, against every lamp that is set to burn."""
+        at = self._settled()
+        if self.economy.time == self.economy.dusk:
+            self.live.count({state: False for state in LIT & self.plan.measured})
+            self.economy = darkened(self._at().town)
+            at = self._settled()
+        return at
+
+    def _settled(self) -> Instant:
         """Settles the counts with the rates that read them, and writes down who has run short and what is full."""
         at = self._at()
         for _ in range(ROUNDS):
@@ -108,7 +118,7 @@ def next_finish(at: Instant) -> Finished | None:
 def events(at: Instant) -> list[int]:
     """Every instant at which a rate or a count could change."""
     economy = at.town.economy
-    out: list[int | None] = []
+    out: list[int | None] = [economy.dusk]
     marked = turns(Seen(at.town, at.table, at.full))
     for store, rate in at.table.rates.items():
         there = amount_in(economy, store)
@@ -127,7 +137,7 @@ def after(at: Instant, to: int) -> Economy:
     for store in {*stores, *at.table.rates}:
         there = amount_in(economy, store)
         value = there + moved(at.table.rates.get(store, NONE), economy.time, to)
-        stores[store] = put(store, max(0, min(value, max(there, at.caps[store]))), to)
+        stores[store] = put(max(0, min(value, max(there, at.caps[store]))), to)
     cards = dict(economy.cards)
     for (card, store), rate in at.table.piles.items():
         state = cards.get(card, CardState())

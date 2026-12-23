@@ -3,9 +3,7 @@ import json
 from dataclasses import dataclass, field
 from typing import NoReturn
 
-from ..economy.state import Economy
-from ..engine.mixes.mixes import CardShare, SubMix
-from ..engine.orders.orders import AfterTime, AtLeast, AtMost, CardCount, LaneRules, Running, SkillLevel, StoreValue, Unlocked
+from ..economy.state import CardShare, Economy, MixShare, Otherwise, SeasonIs, StoreLevel
 from ..story.state import Story
 from .calendar import Calendar
 from .codec import Codec, Json, ShapeError, codec
@@ -13,10 +11,8 @@ from .page import Page
 from .versions import SAVE_FORMAT, STEPS, upgraded
 
 TAGS = (
-    (CardShare, "card"), (SubMix, "mix"),
-    (AtLeast, "at_least"), (AtMost, "at_most"), (AfterTime, "after_time"),
-    (StoreValue, "store"), (SkillLevel, "level"), (CardCount, "count"), (Unlocked, "unlocked"), (Running, "running"),
-    (LaneRules, "lane_rules"),
+    (CardShare, "card"), (MixShare, "mix"),
+    (StoreLevel, "store"), (SeasonIs, "season"), (Otherwise, "otherwise"),
 )
 """The word a saved value of each class carries where it could be one of several. Released words stay."""
 

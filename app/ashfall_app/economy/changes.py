@@ -36,7 +36,7 @@ def shift(town: Town, store: StoreId, by: int) -> Economy:
         state = cards.get(card, CardState())
         cards[card] = replace(state, pile={**state.pile, store: state.pile.get(store, 0) + more})
         over -= more
-    stores = {**economy.stores, store: put(store, kept, economy.time)}
+    stores = {**economy.stores, store: put(kept, economy.time)}
     return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards=cards if by > 0 else economy.cards)
 
 

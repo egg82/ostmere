@@ -44,6 +44,8 @@ class Held:
     """The player's, in basis points. One that isn't named has an equal part of what the named ones leave."""
     first_out: tuple[str, ...] = ()
     """Sources that go without before the others do, in that order, those not named before them all (EN56)."""
+    fed_last: tuple[str, ...] = ()
+    """Sources that go without before any other, together."""
 
 
 @dataclass(frozen=True)
@@ -96,18 +98,18 @@ def _weights(sources: tuple[Source, ...], parts: Mapping[ConsumerId, int]) -> di
 
 
 def fed(there: Fraction, wants: Mapping[Source, Fraction], held: Held) -> dict[Source, Fraction]:
-    """What each gets of `there`: those that go out last first, and equal parts between those no order names."""
+    """What each gets of `there`: those that go out last first, and equal parts between those of one rank."""
     out: dict[Source, Fraction] = {}
-    for rank in range(len(held.first_out), -1, -1):
-        these = {s: w for s, w in wants.items() if _rank(s, held.first_out) == rank}
+    for rank in range(len(held.first_out), -2, -1):
+        these = {s: w for s, w in wants.items() if _rank(s, held) == rank}
         got = parted(there, these, held.parts)
         there -= sum(got.values(), NONE)
         out |= got
     return out
 
 
-def _rank(source: Source, first_out: tuple[str, ...]) -> int:
-    return first_out.index(source) + 1 if source in first_out else 0
+def _rank(source: Source, held: Held) -> int:
+    return -1 if source in held.fed_last else held.first_out.index(source) + 1 if source in held.first_out else 0
 
 
 @dataclass(frozen=True)
