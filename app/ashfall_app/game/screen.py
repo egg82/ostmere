@@ -31,8 +31,8 @@ class StoreView:
     store: StoreId
     place: PlaceId | None
     """The outpost whose own store it is, None for the town's (SC46)."""
-    now: Segment
-    """The page samples it against the clock, and reads from it how long the store lasts."""
+    now: Segment | None
+    """The page samples it against the clock, and reads from it how long the store lasts. None: nobody has counted it yet."""
     cap: int | None
     sources: tuple[tuple[str, int], ...]
     """Every effect and card on the rate, adding up to it."""

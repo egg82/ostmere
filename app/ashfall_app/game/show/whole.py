@@ -1,0 +1,29 @@
+"""The view: every part of it, joined."""
+from collections.abc import Mapping
+
+from ...design.catalogue import Catalogue
+from ...engine.core.ids import LineKey
+from ..known import Seam
+from ..save import Save
+from ..screen import DayBar, View
+from . import hands, head, questions, said
+from .cards import cards
+from .desk import desk
+from .names import names
+from .neutral import NO_PICTURE
+from .places import TOWN, page_name, places, screens
+
+
+def shown(save: Save, catalogue: Catalogue, seam: Seam) -> View:
+    d = desk(save, catalogue, seam)
+    asked, jobs, stores, days = questions.asked(d), cards(d), head.stores(d), hands.days(d)
+    scene, home, ended, talk, greyed = said.scene(d), said.home(d), said.ended(d), said.talk(d), hands.greyed(d)
+    lines = (*(scene.lines if scene else ()), *home, *talk, *(x for e in ended for x in e.lines))
+    moved = [s for s, _ in scene.moved] if scene else []
+    words: Mapping[LineKey, str] = questions.reasons(d, asked)
+    return View(
+        at=save.economy.time, actions=save.actions, goal=head.goal(d), season=head.season(d), stores=stores, skills=(), cards=jobs,
+        questions=asked, day=DayBar((), None), mixes=hands.mixes(d), orders=hands.orders(d), bill=None, raids=(), needs=(), words=words,
+        town=page_name(d, TOWN), names=names(d, jobs, asked, stores, ended, days, moved, lines, greyed.values()),
+        home=home, scene=scene, end=None, ended=ended, talk=talk, notes=said.notes(d), book=(), goal_links=(), landings=(),
+        picture=NO_PICTURE, people=(), places=places(d), map=(), sounds=(), screens=screens(d), days=days, greyed_mixes=greyed)

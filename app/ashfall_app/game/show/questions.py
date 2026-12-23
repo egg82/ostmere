@@ -1,0 +1,43 @@
+"""Questions that are open and answers that can still be changed (SC17 to SC21)."""
+from ...engine.core.ids import LineKey, StoreId
+from ...story import questions
+from ...story.questions import Choice, Shown
+from ..answers import refused
+from ..calendar import DAY
+from ..screen import AnswerView, QuestionView
+from .desk import Desk
+
+
+def asked(d: Desk) -> tuple[QuestionView, ...]:
+    """While a scene is unread, an answer that never was changeable before it can't be told from one that was, so none is shown."""
+    return tuple(_question(d, q) for q in questions.shown(d.work) if q.asked is not None or not d.held)
+
+
+def reasons(d: Desk, shown: tuple[QuestionView, ...]) -> dict[LineKey, str]:
+    lines = [a.refusal.line for q in shown for a in q.answers if a.refusal is not None and a.refusal.line is not None]
+    return {key: d.line(key) for key in lines}
+
+
+def _question(d: Desk, shown: Shown) -> QuestionView:
+    q, on = shown.question, shown.asked
+    taken = {q.told, *((q.holds,) if q.holds else ()), *(k for a in (*q.answers, *q.changes) for k in a.card),
+             *(case.value for a in (*q.answers, *q.changes) for case in a.greys)}
+    own = questions_lines(d, f"card:{q.id}", taken)
+    first = on.first.dawn if on else d.save.story.answered[q.id].at.dawn if q.id in d.save.story.answered else 0
+    return QuestionView(
+        question=q.id, lines=own, answers=tuple(_answer(d, c) for c in shown.choices), told=d.line(q.told), change=on is None,
+        asks=q.who, place=q.place, about=None, asked_at=max(0, d.save.calendar.first_dawn + (first - 1) * DAY),
+        new=q.id not in d.real.page.looked.questions, again=on is not None and on.again, holds=d.line(q.holds) if q.holds else None,
+        soon=q.left is not None and q.left.soon, links=())
+
+
+def questions_lines(d: Desk, where: str, taken: set[LineKey]) -> tuple[str, ...]:
+    return tuple(d.text(line) for line in questions.versions(d.catalogue, where, d.facts) if line.id not in taken and line.text)
+
+
+def _answer(d: Desk, choice: Choice) -> AnswerView:
+    keys = [d.words.lines[k] for k in choice.answer.card if k in d.words.lines]
+    lines = tuple(d.text(line) for line in keys if d.facts.holds(line.when))
+    due = d.known.due(choice.cost, d.facts)
+    cost: tuple[tuple[StoreId, int, int], ...] = tuple((store, n, d.known.store(store, d.facts).stock) for store, n in due.items())
+    return AnswerView(choice.answer.id, lines, refused(choice, d.known, d.facts), cost, 0, tuple((None, x) for x in lines[1:]), choice.stands)

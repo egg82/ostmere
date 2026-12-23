@@ -17,6 +17,7 @@ from .known import Seam
 from .page import Ended, Look, looked
 from .save import Save
 from .screen import Party, View
+from .show.whole import shown
 
 
 @dataclass(frozen=True)
@@ -87,7 +88,7 @@ def look(save: Save, look: Look, dismissed: frozenset[LineKey]) -> Save:
 
 def view(save: Save, catalogue: Catalogue) -> View:
     """Reads and changes nothing."""
-    raise NotImplementedError
+    return shown(save, catalogue, Seam())
 
 
 def party(save: Save, catalogue: Catalogue, card: CardId, people: tuple[PersonId, ...]) -> Party | Refusal:
