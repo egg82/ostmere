@@ -74,6 +74,9 @@ flames = { today = "day_one.dayone_pieces.flames" }
 [opened_fireback]
 stones = { today = "day_one.dayone_pieces.fireback" }
 
+[opened_stool]
+stands = { today = "draw.parts.stool" }
+
 [opened_lean_to]
 built = { today = "day_one.dayone_pieces.lean_to" }
 
