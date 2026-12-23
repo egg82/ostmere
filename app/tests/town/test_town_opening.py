@@ -5,7 +5,7 @@ import pytest
 
 from ashfall_app.economy.plan import NIGHTFALL
 from ashfall_app.game.calendar import Calendar
-from ashfall_app.game.drawn import Light
+from ashfall_app.game.drawn import Layer, Light
 from ashfall_app.game.town import town_light
 from tests.design.design_sheets import compiled
 from tests.town import sheets
@@ -34,7 +34,7 @@ GIVEN = STOOL | {"done__give_stool": True}
 
 @pytest.mark.parametrize("roof", [{}, {"stage__build_lean_to": 1, "done__build_lean_to": True}])
 @pytest.mark.parametrize(("state", "idle"), [
-    (LIT, ("crouching_right", 206, 235)), (STOOL, ("sitting_front", 358, 259)), (GIVEN, ("crouching_right", 230, 280))])
+    (LIT, ("crouching_right", 206, 235)), (STOOL, ("sitting_front", 364, 254)), (GIVEN, ("crouching_right", 230, 280))])
 def test_with_nothing_in_hand_they_sit_on_the_stool_only_while_its_theirs(state: dict[str, Any], idle: tuple[str, int, int],
                                                                           roof: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
     """Ruling 538: by the fire before there is one, and at the edge of the light once it is given away."""
@@ -77,3 +77,19 @@ def test_the_opening_is_lit_by_its_story_whatever_the_hour(begun: int) -> None:
 @pytest.mark.parametrize(("after_dawn", "clock"), [(0, Light.DAY), (NIGHTFALL, Light.NIGHT)])
 def test_after_the_opening_it_is_lit_by_the_clock(after_dawn: int, clock: Light) -> None:
     assert lit(after_dawn, state__cart_news=True) is clock
+
+
+DUSKED = LIT | {"done__evening": True, "seen__t_settled": True}
+
+
+@pytest.mark.parametrize(("state", "light", "there"), [
+    (LIT, Light.DAY, False), (DUSKED, Light.DUSK, True), (DUSKED | {"seen__t_nightfall": True}, Light.NIGHT, True),
+    (DUSKED | {"seen__t_nightfall": True, "seen__t_morning": True}, Light.MORNING, False),
+    (DUSKED | {"seen__t_morning": True, "seen__t_dusk_2": True, "seen__t_night_2": True}, Light.NIGHT, False)])
+def test_the_light_on_the_ridge_is_there_from_the_first_dusk_until_its_morning(state: dict[str, Any], light: Light, there: bool,
+                                                                               monkeypatch: pytest.MonkeyPatch) -> None:
+    """It is a light's own layer, so the night doesn't dim it."""
+    monkeypatch.setattr(sheets, "STRETCHES", ("i-0",))
+    seen = sheets.look(compiled(), light=light, state__player_is="town", **state)
+    assert seen is not None
+    assert [p.layer for p in seen.pieces if p.piece == "ridge_light"] == ([Layer.LIGHT] if there else [])

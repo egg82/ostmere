@@ -1,0 +1,26 @@
+"""What lies over what where the layers alone don't say it: one row's two pieces on two layers, as today's picture has them."""
+import pytest
+
+from ashfall_app.game.drawn import Layer, Light
+from tests.design.design_sheets import compiled
+from tests.town.sheets import look, shows, spot, thing, town
+
+SPOTS = [spot("yard", 0, (100, 100), None)]
+
+
+def test_a_row_of_several_pieces_may_lay_each_on_its_own_layer() -> None:
+    stone = thing("stone", "yard")
+    record = (stone[0], stone[1] | {"piece": ["flat_stone", "ground_ring"]})
+    rows = [shows("i-1/stone", ["set", "patch"]) | {"layer": ["standing", "ground"]}, shows("i-1/glow", "red") | {"layer": "ground_light"}]
+    seen = look(town(scene=[record, thing("glow", "yard")], spots=SPOTS, scenes=rows))
+    assert seen is not None
+    assert [(p.piece, p.layer) for p in seen.pieces] == [("ground_ring", Layer.GROUND), ("glow", Layer.GROUND_LIGHT), ("flat_stone", Layer.STANDING)]
+
+
+def test_the_cracks_run_under_the_flat_stone_and_over_the_ash_round_it(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("tests.town.sheets.STRETCHES", ("i-0", "i-1"))
+    seen = look(compiled(), light=Light.NIGHT, state__player_is="town", stage__stand_up=3, done__stand_up=True, done__clear_spot=True,
+                stage__clear_spot=2, done__strike_fire=True, seen__t_nightfall=True, state__cart_news=True, seen__B5=True)
+    assert seen is not None
+    drawn = [p.piece for p in seen.pieces]
+    assert drawn.index("clean_ground_ring") < drawn.index("crack_glow") < drawn.index("flat_stone")

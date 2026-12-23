@@ -49,6 +49,9 @@ ring = { today = "day_four.dayfour_world.ring_prints" }
 stage_1 = { today = "day_four.dayfour_made.turned 1" }
 stage_2 = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3" }
 
+[ridge_light]
+lit = { today = "draw.night.ridge" }
+
 [ridge_shapes]
 row = { today = "day_four.dayfour_world.ridge_shapes walls" }
 
@@ -108,7 +111,7 @@ three = { today = "day_one.dayone.snare 0 | day_one.dayone.snare 1 | day_one.day
 [opened_stones]
 one = { today = "draw.parts.stones_heap 0" }
 two = { today = "draw.parts.stones_heap 0 | draw.parts.stones_heap 1" }
-three = { today = "draw.parts.stones_heap 0 | draw.parts.stones_heap 1 | draw.parts.stones_heap 2" }
+third = { today = "draw.parts.stones_heap 2" }
 
 [opened_damp]
 one = { today = "draw.parts.damp_heap 0" }

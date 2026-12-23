@@ -44,7 +44,7 @@ class Placed:
     """`figures.feet_of` them. Whatever is beside a thing keeps to the thing's spot."""
     grounds: Mapping[str, Point]
     """`figures.grounds_of` the spots. A thing whose row has no foot stands on its spot's; a person never does."""
-    layers: Mapping[str, Layer]
+    layers: Mapping[str, tuple[Layer, ...]]
     """`figures.layers_of` them."""
     burns: Mapping[tuple[str, str], str]
     """`figures.burns_of` them."""
@@ -112,7 +112,8 @@ class Placed:
         for ident, record in self.scene.items():
             at = self.piece(ident)
             dark = ident in self.cold
-            if at is None or not inside(*at) or dark and self.layers.get(ident) in (Layer.LIGHT, Layer.GROUND_LIGHT):
+            laid = self.layers.get(ident, (Layer.STANDING,))
+            if at is None or not inside(*at) or dark and laid[0] in (Layer.LIGHT, Layer.GROUND_LIGHT):
                 continue
             foot = self.feet.get(ident) or self.grounds.get(spot_of(record, self.facts, self.work) or "", at)
             names = listed(record.fields["piece"]) or (record.fields["piece"],)
@@ -122,7 +123,7 @@ class Placed:
                 if dark and state is not None:
                     state = self.unlit.get((ident, state), state)
                 if cases is None or state is not None:
-                    seen = PieceView(str(name), state, *foot, layer=self.layers.get(ident, Layer.STANDING))
+                    seen = PieceView(str(name), state, *foot, layer=laid[min(n, len(laid) - 1)])
                     flames = None if state is None or dark else self.burns.get((ident, state))
                     out += [seen] if flames is None else [seen, replace(seen, state=flames, layer=Layer.FLAME)]
         return tuple(sorted(out, key=lambda p: (order.index(p.layer), *((0, 0) if p.layer is Layer.GROUND else (p.y, p.x)))))
