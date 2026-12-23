@@ -1640,7 +1640,8 @@
       "kind": "mix",
       "when": {
        "kind": "season",
-       "season_id": "wet"
+       "season_id": "wet",
+       "name": "The long wet"
       },
       "mix": "m1"
      },

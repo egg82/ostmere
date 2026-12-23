@@ -12,7 +12,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.design.effects import SkillTarget
-from ashfall_app.design.records import Screen
+from ashfall_app.design.records import Screen, StateKind
 from ashfall_app.economy.stages import OWN_DAYS
 from ashfall_app.economy.state import QueuedTap, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
@@ -21,7 +21,7 @@ from tests.economy.cardlife.test_odds_points import LIFT
 from tests.economy.small import line as line_of
 from tests.game.joined import job
 from tests.saves.towns.conftest import GAME, Town
-from tests.story.small import flag, line, with_states
+from tests.story.small import flag, line, state, with_states
 
 LOW = {"kind": "store", "store": "ore", "over": False, "level_units": 0, "until_units": 1}
 """Never holds, so the rules wait and nothing is tapped."""
@@ -116,8 +116,9 @@ def test_a_rule_that_taps_is_sent_and_shown_beside_one_with_a_mix(town: Town) ->
 @pytest.mark.parametrize("rule", [{"kind": "tap", "when": {"kind": "otherwise"}, "card": "rack"},
                                   {"kind": "tap", "when": LOW, "card": "rack", "name": "mine"},
                                   _named({"kind": "tap", "when": LOW, "card": "rack"}, "the ore"),
-                                  _named({"kind": "mix", "when": LOW, "mix": "mine"}, "the ore")])
-def test_a_rule_takes_no_name_of_a_card_or_a_store_and_one_that_taps_a_stores_level_only(town: Town, rule: dict[str, Any]) -> None:
+                                  _named({"kind": "mix", "when": LOW, "mix": "mine"}, "the ore"),
+                                  _named({"kind": "mix", "when": {"kind": "season", "season_id": "still"}, "mix": "mine"}, "the still")])
+def test_a_rule_takes_no_name_of_a_card_a_store_or_a_season_and_one_that_taps_a_stores_level_only(town: Town, rule: dict[str, Any]) -> None:
     page = Page(town)
     r = town.post("/act", {"after": page.view["actions"], "action": {"kind": "set_rules", "owner": "player", "rules": [rule]}})
     assert r.status_code == 422, r.text
@@ -154,6 +155,15 @@ def test_a_stores_level_names_its_store_on_either_rule_though_the_store_is_not_o
     rules = [{"kind": "mix", "when": over, "mix": "mine"}, {"kind": "tap", "when": over, "card": "rack"}]
     [day] = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})["days"][:1]
     assert [r["when"]["name"] for r in day["rules"]] == ["the gem", "the gem"]
+
+
+def test_a_season_is_named_on_its_rule_and_one_with_no_word_has_no_name(town: Town) -> None:
+    page = Page(town)
+    season = replace(state("season", StateKind.CHOICE), values=("still", "drift"))
+    town.serve(catalogue=replace(QUEUE_GAME, states={**QUEUE_GAME.states, season.id: season}))
+    rules = [{"kind": "mix", "when": {"kind": "season", "season_id": value}, "mix": "mine"} for value in season.values]
+    view = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})
+    assert [r["when"]["name"] for r in view["days"][0]["rules"]] == ["the still", None]
 
 
 def test_a_rule_on_a_store_the_game_no_longer_has_is_left_out(town: Town) -> None:

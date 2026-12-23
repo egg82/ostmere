@@ -1415,6 +1415,11 @@ export interface components {
              */
             kind: "season";
             season_id: components["schemas"]["Id"];
+            /**
+             * @description The season's, as a store's is: shown with the rule and never sent. Null when shown: the game has no word for it.
+             * @default null
+             */
+            name: components["schemas"]["Words"] | null;
         };
         /** @description A length of time, in seconds. */
         Seconds: number;

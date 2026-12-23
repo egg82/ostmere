@@ -16,5 +16,5 @@ def test_each_kind_of_rule_reaches_the_page():
     [sent] = wire_view(replace(view, days=(day,))).model_dump(mode="json")["days"]
     assert [r["when"] for r in sent["rules"]] == [
         {"kind": "store", "store": STORE, "over": True, "level_units": 9, "until_units": 7, "name": view.names[Named.STORE, STORE]},
-        {"kind": "season", "season_id": "wet"}, {"kind": "otherwise"}]
+        {"kind": "season", "season_id": "wet", "name": "The wet weeks"}, {"kind": "otherwise"}]
     assert sent["passed"] == [1]

@@ -8,7 +8,7 @@ type Rule = Wire["Day"]["rules"][number];
 
 function lineOf(ctx: ScreenContext, when: Rule["when"], mix: string): string {
   if (when.kind === "otherwise") return ctx.word("rule_else", { mix });
-  if (when.kind === "season") return ctx.word("rule_season", { season: "\u2014", mix });   // the wire gives a season no name
+  if (when.kind === "season") return ctx.word("rule_season", { season: when.name ?? "\u2014", mix });
   return ctx.word(when.over ? "rule_over" : "rule_under", { store: when.name ?? "", n: itemsNeeded(when.level_units), m: itemsNeeded(when.until_units), mix });
 }
 
