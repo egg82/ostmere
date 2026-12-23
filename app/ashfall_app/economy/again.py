@@ -27,7 +27,7 @@ def _again(state: CardState) -> CardState:
 
 def comes_due(state: CardState) -> CardState:
     """Its time has come. Whoever is out on it finishes first."""
-    if state.trip or state.ends is not None:
+    if state.trip or state.ends is not None or state.held:
         return replace(state, due=True)
     return _again(state) if state.stage or state.work else state
 
@@ -77,7 +77,7 @@ def taken_over(town: Town) -> tuple[Economy, tuple[Name, ...]]:
             if old.trip and not new.trip and not finished(new, card) and town.facts.holds(when):
                 went = replace(old.trip, left_at=town.economy.time, back_at=town.economy.time + base(card, town.facts), settings=set_now(card, town.facts))
                 return written(town.economy, {
-                    older: replace(old, work=None, ends=None, whole_day=False, trip=None, last_trip=old.trip),
+                    older: replace(old, work=None, ends=None, whole_day=False, held=False, lit=False, trip=None, last_trip=old.trip),
                     card.id: replace(new, trip=went)})
     return town.economy, ()
 

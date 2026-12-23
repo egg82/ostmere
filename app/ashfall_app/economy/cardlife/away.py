@@ -65,7 +65,7 @@ def _freed(state: CardState) -> CardState:
     pile = dict(state.pile)
     for store, n in state.paid.items():
         pile[store] = pile.get(store, 0) + n
-    return replace(state, trip=None, work=None, pile=pile, paid={}, given=state.work.start_value if state.work else state.given)
+    return replace(state, trip=None, work=None, held=False, lit=False, pile=pile, paid={}, given=state.work.start_value if state.work else state.given)
 
 
 def _settled(town: Town, state: CardState) -> CardState:

@@ -9,11 +9,11 @@ from .evaluate import first, holds, reads
 from .ids import PersonId
 
 DAWNED: Name = (Fact.DAYS, "")
-"""The change to report when a dawn has passed: every `days:` may differ."""
+"""The change to report when a dawn has passed: every `days:` and `sign:` may differ."""
 LOOKED_IN: Name = (Fact.VISITED, "")
-"""The change to report when the count of days visited has grown."""
-_SAME = {a: pair for pair in ((Fact.DONE, Fact.STAGE), (Fact.PARTY, Fact.SENT), (Fact.VISITED, Fact.DAYS)) for a in pair}
-"""Kinds the save keeps in one place, so that a change to either is a change to both."""
+"""The change to report when the count of days visited has grown: every `visited:` and `sign:` may differ."""
+_SAME = {a: pair for pair in ((Fact.DONE, Fact.STAGE), (Fact.PARTY, Fact.SENT), (Fact.VISITED, Fact.DAYS, Fact.SIGN)) for a in pair}
+"""Kinds the save keeps in one place, so that a change to one is a change to all."""
 
 
 type _Key = int | Name
@@ -98,6 +98,8 @@ class KeptFacts:
         for name in names:
             self._answers.pop(name, None)
         kinds = {fact for fact, ident in names if not ident}
+        if kinds:
+            kinds.add(Fact.SIGN)
         todo = {(same, ident) for fact, ident in names if ident for same in _SAME.get(fact, (fact,))}
         while (todo or kinds) and self._answers:
             gone = [key for key in self._answers if not todo.isdisjoint(read := self._reads[key])

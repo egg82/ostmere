@@ -2,10 +2,10 @@
 visit can be told apart from a fault."""
 from collections.abc import Mapping, Sequence
 from copy import deepcopy
+from functools import partial
 
-import sheet_conditions
 from sheet_memo import names
-from sheet_model import Record, Run, Sheet, Value
+from sheet_model import Record, Run, Sheet
 from sheet_play import Table
 
 STORY_ORDER, HUSHED, OUT, LAST_DAY = "EN15", "EN12", "EN19", "EN63"
@@ -17,18 +17,13 @@ def last_look(run: Run) -> int:
     return max((day for day in run.visited if day < int(run.day)), default=0)
 
 
-class Counted:
-    """The run as a scene that turns the season reads it: a sign's days go no further than the last of them looked in on."""
-
-    def __init__(self, run: Run, scenes: Mapping[str, Record]) -> None:
-        self._run, self._scenes = run, scenes
-
-    def value(self, kind: str, name: str) -> Value:
-        got = self._run.value(kind, name)
-        if kind != "days" or name not in self._scenes or got is None:
-            return got
-        assert isinstance(got, int)
-        return min(got, got - (int(self._run.day) - last_look(self._run)) + 1)
+def by_dawns(run: Run, scene: str) -> int | None:
+    """`sign:` as the game's save of this run has it. The reader counts a day from the time the sign came, and the day after the last look
+    from the sign's date, which after an afternoon's sign is a day further on."""
+    if scene not in run.at:
+        return None
+    days = int(run.day - run.at[scene][0])
+    return min(days, days - (int(run.day) - last_look(run)) + 1)
 
 
 class Ruled(Table):
@@ -49,6 +44,8 @@ class Ruled(Table):
 
     def _visit(self, run: Run, jobs: Mapping[str, str], rules: Sequence[str]) -> tuple[str, ...]:
         self.run, self.jobs, self.rules, self.played, self.page = deepcopy(run), jobs, tuple(rules), list[str](), []
+        if LAST_DAY in self.rules:
+            self.run.since_sign = partial(by_dawns, self.run)
         self.book.ordinary = [b | {"light": "day"} for b in self._ordinary] if STORY_ORDER in rules else self._ordinary
         self.scenes()
         return tuple(self.played)
@@ -65,10 +62,7 @@ class Ruled(Table):
         super().scene(beat)
 
     def _kept_away(self, beat: Record) -> bool:
-        return HUSHED in self.rules and self._hushed(beat) or OUT in self.rules and self._out(beat) or LAST_DAY in self.rules and self._too_soon(beat)
-
-    def _too_soon(self, beat: Record) -> bool:
-        return "season" in beat.get("sets", {}) and not sheet_conditions.parse(beat["when"]).holds(Counted(self.run, self._scenes))
+        return HUSHED in self.rules and self._hushed(beat) or OUT in self.rules and self._out(beat)
 
     def _hushed(self, beat: Record) -> bool:
         return any(self._at[s["id"]] > self._at[beat["id"]] for s in self.book.states("hushes") if self.run.value("state", s["id"]))

@@ -10,6 +10,7 @@ CASES = "when"
 CARRIED = {
     "stretch": "id opens ends closes[].when closes[].offers closes[].cards closes[].talk drops_waiting",
     "states": "id kind values start rule[].when rule[].value fixed odd hushes nightly.when nightly.stones on_board goes_out[].when goes_out[].rates",
+    "thresholds": "state measures of set level ends",
     "beats": "id when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
              "takes[].when takes[].what takes[].each takes[].amount takes[].leaves says repeats at_once waits_for "
              "reopens[].when reopens[].card clears[].when clears[].scene clears[].states",
@@ -21,7 +22,7 @@ CARRIED = {
             "skill[].when skill[].skill hours_out hours_out[].when hours_out[].hours needs[].stage needs[].until pays[].when "
             "pays[].stage pays[].amount pays[].acts.* brings.* marks[].when marks[].sets.* outcomes[].id outcomes[].when "
             "outcomes[].odds outcomes[].odds[].when outcomes[].odds[].odds outcomes[].sets.* odds_known setting.* setting[].* "
-            "makes[].what makes[].amount takes[].what takes[].amount by_itself retired_by pool until again lands crosses "
+            "makes[].what makes[].amount takes[].what takes[].amount by_itself thins.* retired_by pool until again lands crosses "
             "street heat at_once lesson crew.left passes takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
             "crew.with[].person crew.with[].when who.slots who.slots[].when who.slots[].slots who.least who.from who.if_empty "
             "who.waits who.leaves_out[].person who.leaves_out[].when who.with who.with[].person who.with[].when who.alone "
@@ -29,7 +30,7 @@ CARRIED = {
             "spot spot[].when spot[].spot",
     "lines": "id in seq who when text sets.* silent tap tap.name tap.spot struck fills.*",
     "rates": "id when amount takes_over cart_days sized_hh upto days as_they_leave no_cap past_floor hurt clears head_start acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
-             "acts.in acts.every acts.person from pool after.rate after.days goes_out_with shown_as.card shown_as.person shown_as.word",
+             "acts.in acts.every acts.person from pool after.rate after.days goes_out_with out_as shown_as.card shown_as.person shown_as.word",
     "crews": "crew when lead members members[].person members[].when size hold",
     "people": "person when day.pose day.spot day.spot[].when day.spot[].spot night.pose night.spot night.spot[].when "
               "night.spot[].spot day.before.spot day.before.pose "
@@ -48,6 +49,7 @@ DROPPED = {
     "stretch": {"title": NOTE, "hands_per_visit": "the sheet tools' walk", "hands_source": FROM, "visits": "the sheet tools' walk",
                 "limit": NOTE, "tinker": NOTE, "starts_with": NOTE},
     "states": {"about": NOTE, "read_later": "the sheet tools' check of unread states"},
+    "thresholds": {"source": FROM},
     "beats": {"where": NOTE, "picture": NOTE, "serves": FROM, "takes[].source": FROM},
     "offers": {"where": NOTE, "serves": FROM},
     "play": {"source": FROM, "who_words": NOTE, "pays[].what": "`acts` says it", "pays[].from": NOTE},

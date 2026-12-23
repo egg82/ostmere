@@ -18,6 +18,7 @@ from . import checks, story
 from .cards import Cards
 from .census import census
 from .given import given
+from .levels import levels_of
 from .page import Pages
 from .source import Json, Source, read
 
@@ -147,7 +148,8 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
     lines = [line for _, line in src.each("lines", texts.line)]
     order = src.stretches
     crews = [(order[at].order, crew) for at, r in rows["crews"] for _, crew in [("", cards.crew(at, r))]]
-    states = {s.id: s for _, s in src.each("states", lambda at, r: story.state(src, at, r))}
+    levels = levels_of(src)
+    states = {s.id: s for _, s in src.each("states", lambda at, r: story.state(src, at, r, levels))}
     beats = {b.id: b for _, b in src.each("beats", lambda at, r: story.beat(src, at, r))}
     questions = {q.id: q for _, q in src.each("offers", asked.question)}
     made = Catalogue(

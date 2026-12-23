@@ -59,9 +59,9 @@ def test_en74_a_stages_price_is_what_the_card_asks_and_a_card_shows_digits() -> 
     assert [priced(2, "talk"), priced(7, "talk"), priced(7, "card:wall")] == ["It is two.", "It is seven.", "It is 7."]
 
 
-def reads(text: str, n: str, where: Slot | str = "talk", who: str = "telling", style: str = "") -> str:
+def reads(text: str, n: str, where: Slot | str = "talk", who: str = "telling", style: str = "", zero: str = "") -> str:
     made = replace(book(), sums={SumId("it"): Sum(SumId("it"), Num(n))})
-    line = replace(story.line("l", where, who=who), text=text, blanks={"n": Blank((Case(ALWAYS, SumId("it")),), style)})
+    line = replace(story.line("l", where, who=who), text=text, blanks={"n": Blank((Case(ALWAYS, SumId("it")),), style, zero)})
     return spoken(start(made), made, line, Seam())
 
 
@@ -82,8 +82,9 @@ def test_a_number_after_a_comma_starts_no_sentence() -> None:
     assert reads("Wait, {n} left.", "14", "card:wall") == "Wait, 14 left."
 
 
-def test_zero_is_no_before_a_noun_and_none_elsewhere() -> None:
-    assert [reads(text, "0") for text in ("We have {n} meals.", "There are {n}.", "We want {n} of them.", "There are {n} today.")] == [
-        "We have no meals.", "There are none.", "We want none of them.", "There are none today."]
-    assert reads("{n} meals.", "0") == "No meals."
-    assert reads("Meals: {n}.", "0", "card:wall") == "Meals: 0."
+def test_zero_in_words_is_no_unless_the_fill_says_none() -> None:
+    assert [reads(text, "0") for text in ("We have {n} meals.", "There are {n}.", "{n} meals.")] == ["We have no meals.", "There are no.", "No meals."]
+    assert [reads(text, "0", zero="none") for text in ("There are {n}.", "We want {n} of them.", "{n} of them.")] == [
+        "There are none.", "We want none of them.", "None of them."]
+    assert reads("There are {n}.", "3", zero="none") == "There are three."
+    assert reads("Meals: {n}.", "0", "card:wall", zero="none") == "Meals: 0."

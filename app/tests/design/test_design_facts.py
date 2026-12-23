@@ -75,6 +75,16 @@ def test_kinds_the_save_keeps_together_change_together_and_dawns_and_visits_reac
     assert not facts.holds(visited)
 
 
+@pytest.mark.parametrize("report", [DAWNED, LOOKED_IN, (Fact.DAYS, "K1"), (Fact.SIGN, "K1")])
+def test_a_signs_count_is_read_again_after_a_dawn_a_look_in_or_its_own_scene(report: Name):
+    source, facts = made_up()
+    sign = parse.parse("sign:K1>=1")
+    assert not facts.holds(sign)
+    source.values[(Fact.SIGN, "K1")] = 1
+    facts.changed(report)
+    assert facts.holds(sign)
+
+
 def test_a_fixed_state_keeps_its_value_and_busy_is_the_saves():
     source, facts = made_up()
     assert facts.value(state("low")) == "one" and facts.value(state("high")) is False

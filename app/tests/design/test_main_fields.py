@@ -16,7 +16,7 @@ from ashfall_app.design.effects import (After, CardTarget, Cause, Effect, Holder
                                         StoreTarget)
 from ashfall_app.design.ids import PLAYER, EffectId, StateId
 from ashfall_app.design.parse import parse
-from ashfall_app.design.records import Answer, PieceTarget, Screen, StateDef, Stretch
+from ashfall_app.design.records import Answer, Blank, PieceTarget, Screen, StateDef, Stretch
 from ashfall_app.engine.core.ids import CardId, StoreId
 
 
@@ -99,7 +99,7 @@ def test_a_rate_names_who_has_to_be_on_the_trip(made: Catalogue) -> None:
 
 
 def test_what_is_owed_is_there(made: Catalogue) -> None:
-    kinds = (Card, Standing, Effect, StateDef, Stretch, Answer, Screen)
+    kinds = (Card, Standing, Effect, StateDef, Stretch, Answer, Screen, Blank)
     assert owed.FIELDS and all(kind in kinds and name in {f.name for f in fields(kind)} for kind, name in owed.FIELDS)
     assert owed.PASSED.keys() <= {(s.kind, name) for s in made.screens for name in s.fields}
     assert {Measured(name) for name in owed.COUNTED} <= {t for e in made.effects.values() for t in e.each}

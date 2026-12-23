@@ -108,6 +108,8 @@ class Standing:
     pool: EffectId | None
     share_to: Cases[CardId] = ()
     """Who gets its share once `retired_by` holds. With none, the share is idle."""
+    thins: tuple[tuple[StateId, int], ...] = ()
+    """What it counts down and never stops for: one of each for that many it makes, down to none."""
 
 
 @dataclass(frozen=True)

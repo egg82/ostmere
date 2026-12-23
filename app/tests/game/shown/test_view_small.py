@@ -258,7 +258,8 @@ def test_a_missing_word_is_none_and_the_wire_takes_it():
 def test_the_book_has_a_page_a_day_with_its_notes_last_and_says_which_are_new():
     """SC51, SC53, EN80, ruling 420. What an unread scene may have brought waits until it is read, also when the scene is from the day before."""
     made = book()
-    made = replace(made, screens=(*made.screens, word("person", "journal"), word("heading", "waiting"), word("light", "day")))
+    made = replace(made, screens=(*made.screens, word("person", "journal"), word("heading", "waiting"),
+                                  Screen("ui-words", "heading:day_page", ALWAYS, {"kind": "heading", "text": "Leaf {n}"})))
     early, late, note, last = (Said(LineKey(name), f"{name}, 3 cords.", dawn) for name, dawn in (("early", 0), ("late", 0), ("note", 0), ("last", 2)))
     save = begun(made, unread=True)
     scene = replace(save.story.unshown[0], lines=(Said(LineKey("scene_line"), "Hello.", 2),))
@@ -272,7 +273,7 @@ def test_the_book_has_a_page_a_day_with_its_notes_last_and_says_which_are_new():
 
     first = ("day_0_3", ["early", "late", "note"], True)
     assert pages(save) == [first]
-    assert view(save, made).book[0].pages[0].title == "The day 1"
+    assert view(save, made).book[0].pages[0].title == "Leaf 1"
     save = look(save, Look(read=frozenset({LineKey("day_0_3")})), frozenset())
     after = pages(replace(save, story=replace(save.story, unshown=())))
     assert after == [(*first[:2], False), ("day_2_1", ["last"], True)]

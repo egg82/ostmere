@@ -154,7 +154,7 @@
 {"id": "water_sits.3", "in": "water_sits", "seq": 3, "who": "denis", "when": "always", "text": "It's been getting colder in this street ever since you got the heron out. Should I light a lamp for them?", "from": "new"}
 {"id": "water_sits.4.v2", "in": "water_sits", "seq": 4, "who": "nest", "when": "nest_is=town", "text": "Not for them. Light one for us, on the step, so we can see to get back.", "from": "new"}
 {"id": "water_sits.4", "in": "water_sits", "seq": 4, "who": "kate", "when": "always", "text": "Put it on the step. I don't think they need it.", "from": "new"}
-{"id": "water_sits.5", "in": "water_sits", "seq": 5, "who": "telling", "when": "always", "text": "You stay until it's dark. Nobody gets up again. There are {n} of them, and they're dead, and they're all sitting straight.", "from": "new", "fills": {"n": {"from": "thirty-one less water_in", "example": "twenty-eight"}}}
+{"id": "water_sits.5", "in": "water_sits", "seq": 5, "who": "telling", "when": "always", "text": "You stay until it's dark. Nobody gets up again. There are {n} of them, and they're dead, and they're all sitting straight.", "from": "new", "fills": {"n": {"from": "thirty-one less water_in", "example": "twenty-eight", "zero": "none"}}}
 {"id": "water_sits.6.v2", "in": "water_sits", "seq": 6, "who": "telling", "when": "!at_watch", "text": "Denis carries the lamp in front of you, back across the square, and you go home on the last cart.", "from": "new"}
 {"id": "water_sits.6", "in": "water_sits", "seq": 6, "who": "telling", "when": "always", "text": "Denis carries the lamp in front of you, back across the square.", "from": "new"}
 {"id": "water_desks.1.v2", "in": "water_desks", "seq": 1, "who": "telling", "when": "at_watch", "text": "The bedesman comes over the causeway on the first cart. They've never crossed it before. They ask to be shown the water office.", "from": "new"}
@@ -176,7 +176,7 @@
 {"id": "water_fire.4", "in": "water_fire", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "water_fire.5.v2", "in": "water_fire", "seq": 5, "who": "ulric", "when": "ulric_is=town & player_is=town & !at_watch", "text": "How many of them were there?", "from": "new"}
 {"id": "water_fire.5", "in": "water_fire", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "water_fire.6.v2", "in": "water_fire", "seq": 6, "who": "telling", "when": "ulric_is=town & player_is=town & !at_watch", "text": "You tell him that there were {n}.", "from": "new", "fills": {"n": {"from": "thirty-one less water_in", "example": "twenty-eight"}}}
+{"id": "water_fire.6.v2", "in": "water_fire", "seq": 6, "who": "telling", "when": "ulric_is=town & player_is=town & !at_watch", "text": "You tell him that there were {n}.", "from": "new", "fills": {"n": {"from": "thirty-one less water_in", "example": "twenty-eight", "zero": "none"}}}
 {"id": "water_fire.6", "in": "water_fire", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "water_fire.7.v2", "in": "water_fire", "seq": 7, "who": "ulric", "when": "ulric_is=town & player_is=town & !at_watch & water_in<12", "text": "There aren't that many names on our own board.", "from": "new"}
 {"id": "water_fire.7", "in": "water_fire", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
