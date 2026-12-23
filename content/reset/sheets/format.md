@@ -13,7 +13,7 @@ none of them met. Before that, a few players who always look in after the same g
 
 | File | One record is | Fields |
 |---|---|---|
-| `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust), `closes`, `visits` |
+| `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust), `closes`, `visits`, `drops_waiting` |
 | `states.jsonl` | one thing the save remembers | `id`, `kind` (`flag`, `choice`, `count`), `values`, `start`, `about`; `rule` if it is worked out from other states, and `fixed` if it stops being; `odd`, `nightly`, `on_board`; `read_later` (stretch ids) |
 | `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says`, `repeats`, `clears` |
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `again`, `pick`, `serves` |
@@ -84,6 +84,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `turn_n`, `turn_step` and `breath_n` are written out as far as the eleventh breath and go on past it the same way, with no end. A rule that names every fourth breath, as `dune_now` does, goes on too.
 - While the close plays, from `fin_rim` to `o_go_on`, the town stands still: no rate, feed, upkeep, hurt, raid or season runs. At `o_go_on` every earlier stretch's scene that is waiting is dropped,
   but not one that lands on a stage of a card still on screen. One that comes true later still plays.
+  The stretch that opens then says so with `"drops_waiting": true`. A dropped scene never plays, even if its `when` ends and holds again. It isn't seen, and `waits:` no longer holds for it.
+  Of a scene that `repeats`, only the time that was waiting is dropped, and it plays the next time its `when` comes to hold.
 
 ## Beats
 
@@ -217,6 +219,10 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   first that holds is used and the last is `always`. `work_hh` and `skill` may be lists of `{"when", "work_hh"}` and `{"when", "skill"}`, read the same way, and a stage with no work and no price is done at once. `"stages": null` can be done as often as the player likes, and `brings` says what for. The player can take its people off it between one trip and the next.
 - Where two builds want the same store and it can't pay both, the one higher in the mix is paid first. They start in story order, and the player can move them.
 - What a party eats is part of the card's price, with whatever a rate adds to it. It is taken as they leave, by the settings of that moment, and a party that can't pay doesn't go.
+  A rate that sets what a walk needs from a store stands in place of the card's own price in that store, and rates that add to it come on top.
+  What a rate `on` a `store` takes for each walk or trip leaves with them too, as far as the store has it, but is no price and stops nobody. What is made, lost on the way or taken by the season's bill is counted when that happens.
+- `"at_share": true` on a card the player does alone: it runs at the share set for it on the player's bar, the player isn't out, and other one-place jobs over there can take what is left of the day.
+- `"at_once": true` on a card with `outcomes`: its people are there already, so nobody is sent. It finishes and rolls as soon as its `when` holds, in file order.
 - A card with stages whose `crew` is the player waits for their tap, even with no work and no price.
 - `needs` is a list of `{"stage", "until"}`: that stage doesn't start until its condition holds, such as a question being answered. The
   card stays on screen and says so.
@@ -274,6 +280,8 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - A full store loses what won't fit, and a card that takes nothing goes on. What comes out of something that can run out, such as `heap` or `near_trees`, isn't lost: what won't fit is left where it was. A card that `takes` something never makes what won't fit: while the first thing in its `makes` is full, it makes only as much as is being used, takes only what that needs, and the rest of its share goes to the rest of the mix. A store isn't full while an open build still wants some of what it holds: what comes in fills the store first, and what it can't hold goes to the piles of the builds that want it, in equal parts.
 - While a store is empty, everything that draws on it lives off what comes in, in equal parts, and what one can't use goes to the others. All go back to their whole draw when it holds an hour of them together.
   A card does only the work its part feeds, and the rest of its share goes to the rest of the mix. With nothing coming in it stops, and it starts again by itself.
+  A mix with nothing else in it stays the running mix. Its hands go to the town's cards, and the player's stay idle.
+- `slots` on a standing card's `crew` is the most people who can work on it at once, for each thing `per` names. The rest of their hands go to the rest of the mix.
 - Everybody eats 0.25 meals an hour, a child too, from the first hand-hour on `cook_pot`: from the town's store, or from an outpost's own where it has one. Somebody out on a job whose card takes food eats that. Every rate that gives a number of mouths is `shown`.
 - `by_itself` is how many it makes an hour with nobody on it, and such a card is never given a share.
 - `retired_by` is a condition, and the only one that may name a later sheet's records. While it holds the card isn't in the mix, and its share goes to the card that `share_to` names, or is idle if there is none. `share_to` is a card, or a list of `{"when", "card"}`, first match first. The new card takes the share of everybody who had one on the old, even if its `who` is one person: that is whose skill counts.
@@ -354,6 +362,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   `same_as` is an earlier sound, as "<stretch>/<id>", never one that has a `same_as` itself. Its `asset` is what plays, by this record's own `when` and `plays`. One recording wanted by two records at once plays once.
   `keeps`, on a silence, lists the sounds it leaves playing. With none, it takes everything away.
 - `caption` on a sound says what is heard, for the few that tell the player something no line or picture says at the time. It shows once, as the sound starts, whether or not anything can be heard. It gives no more than the ear would, and never what it means.
+  Of the `once` sounds that came to hold while the page was shut and still hold, only the last in the list is played. The others show their captions one after another, if they have one.
   It may be a list of `{"when", "caption"}`, first match first. A noise that tells nothing has none.
 - `plays` on a sound: `once`, `bed` (while its `when` holds), `music`, `silence` (takes the others away while it holds, and may have a `piece` or `same_as` that plays instead), or `stop`, which ends the beds in its `ends` for as long as its `when` holds.
   At most two beds play at once, the latest stretch's first. One piece of music plays at a time, that of the latest stretch whose `when` holds,
