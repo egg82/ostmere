@@ -1,0 +1,186 @@
+"""Who works on what (EN52, EN53, EN81, EN97), each on one small town read at one instant."""
+from collections.abc import Mapping
+from dataclasses import replace
+from fractions import Fraction
+
+import pytest
+
+from ashfall_app.design.cards import ByCrew, ByParty, Card, Crew, Member
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Name, Op, Value
+from ashfall_app.design.effects import CrewTarget, PersonTarget
+from ashfall_app.design.ids import PLAYER, CrewId, PersonId, StretchId
+from ashfall_app.economy.loop import Loop
+from ashfall_app.economy.mixes import runs
+from ashfall_app.economy.state import CardShare, CardState, Day, Economy, Mix, MixRule, MixShare, Otherwise, StoreLevel, Trip
+from ashfall_app.engine.core.ids import CardId, MixId, StoreId
+from ashfall_app.engine.core.segments import Segment
+from ashfall_app.engine.core.units import units
+from tests.economy.small import OPEN, card, line, small, there, through, went
+from tests.economy.towns import facts_of, holding
+
+ANN, BO = PersonId("m0"), PersonId("m1")
+WOOD, WALLS = CrewId("wood"), CrewId("walls")
+HOUR = 3600
+type On = dict[str, dict[str, Fraction | int]]
+
+
+def gone(name: str, fact: str) -> Card:
+    made = line(name, {"stone": 1})
+    assert made.standing
+    return replace(made, standing=replace(made.standing, retired_by=Atom(Fact.SEEN, fact, Op.TRUE)))
+
+
+def of_crew(made: Card, crew: CrewId, slots: int | None = None) -> Card:
+    return replace(made, doer=ByCrew(CrewTarget(crew), slots))
+
+
+def job(name: str, hours: int = 100) -> Card:
+    return replace(card(name), work_hh=(Case(ALWAYS, Fraction(hours)),))
+
+
+DIG, CUT, POT = line("dig", {"stone": 1}), line("cut", {"wood": 1}), line("pot", {"meals": 1}, {"roots": 2})
+
+
+def crewed(made: Catalogue, *crews: tuple[CrewId, tuple[PersonId, ...]]) -> Catalogue:
+    return replace(made, crews=tuple(
+        Crew(c, ALWAYS, None, tuple(Member(PersonTarget(who), ALWAYS) for who in people), None, (), StretchId("one")) for c, people in crews))
+
+
+def mix(name: str, **parts: int) -> Mix:
+    return Mix(MixId(name), name, tuple(CardShare(CardId(c), bp) for c, bp in parts.items()))
+
+
+def town(made: Catalogue, *mixes: Mix, days: Mapping[str, Day | str] | None = None, facts: Mapping[Name, Value] = OPEN,
+         under_way: tuple[str, ...] = (), **stores: int) -> Loop:
+    """Nobody is put to work by the test: who works is what the save says."""
+    given = {PersonId(who): day if isinstance(day, Day) else Day(MixId(day)) for who, day in (days or {}).items()}
+    cards = {CardId(c): CardState(work=Segment(0, 0, 0)) for c in under_way}
+    return Loop(replace(holding(**stores), mixes=mixes, days=given, cards=cards), made, facts_of(made, facts))
+
+
+def on(loop: Loop) -> On:
+    return {who: dict(cards) for who, cards in loop.now().table.each.items()}
+
+
+def test_the_hands_are_the_people_in_town() -> None:
+    """EN52. One of two has gone out on a job that takes time, and nobody has asked the player for anything."""
+    loop = town(small(cards=(DIG, card("walk")), mouths=2))
+    assert on(loop) == {"m0": {"dig": 1}, "m1": {"dig": 1}}
+    trip = Trip((BO,), (), 0, 0, {})
+    loop.economy = replace(loop.economy, cards={CardId("walk"): CardState(work=Segment(0, 0, 0), ends=9 * HOUR, trip=trip)})
+    assert on(loop) == {"m0": {"dig": 1}}
+
+
+def test_a_share_that_adds_up_to_less_than_the_whole_leaves_the_rest_idle() -> None:
+    """EN53, with a mix inside a mix. Half of `inner`'s time is idle."""
+    outer = Mix(MixId("outer"), "outer", (CardShare(CardId("dig"), 4000), MixShare(MixId("inner"), 5000)))
+    loop = town(small(cards=(DIG, CUT), mouths=1), outer, mix("inner", cut=5000), days={"m0": "outer", PLAYER: "inner"})
+    assert on(loop) == {"m0": {"dig": Fraction(2, 5), "cut": Fraction(1, 4)}, PLAYER: {"cut": Fraction(1, 2)}}
+
+
+def test_a_mix_inside_itself_ends() -> None:
+    looped = Mix(MixId("a"), "a", (CardShare(CardId("dig"), 5000), MixShare(MixId("a"), 5000)))
+    assert on(town(small(cards=(DIG,), mouths=1), looped, days={PLAYER: "a"}))[PLAYER] == {"dig": Fraction(1, 2)}
+
+
+def test_with_nothing_of_their_own_that_can_run_they_work_the_towns_cards() -> None:
+    """EN81. The card is shut, and opens again."""
+    shut: Condition = Atom(Fact.SEEN, "gate", Op.TRUE)
+    made = small(cards=(replace(DIG, when=shut), CUT, POT), mouths=1)
+    days = {"m0": "own", PLAYER: "own"}
+    assert on(town(made, mix("own", dig=10_000), days=days, roots=50)) == {"m0": {"cut": Fraction(1, 2), "pot": Fraction(1, 2)}}
+    opened = town(made, mix("own", dig=10_000), days=days, facts={**OPEN, (Fact.SEEN, "gate"): True}, roots=50)
+    assert on(opened) == {"m0": {"dig": 1}, PLAYER: {"dig": 1}}
+
+
+def test_a_dry_card_in_a_mix_gives_its_hands_to_the_town_but_the_players_stand_idle() -> None:
+    days = {"m0": "own", PLAYER: "own"}
+    assert on(town(small(cards=(DIG, POT), mouths=1), mix("own", pot=10_000), days=days, roots=0)) == {"m0": {"dig": 1}, PLAYER: {}}
+
+
+def test_the_share_of_a_card_that_waits_goes_to_the_others() -> None:
+    loop = town(small(cards=(DIG, CUT, job("hut"))), mix("own", dig=3000, cut=1000, hut=4000), days={PLAYER: "own"})
+    assert on(loop) == {PLAYER: {"dig": Fraction(3, 5), "cut": Fraction(1, 5)}}
+
+
+def test_a_crew_works_alike_on_its_cards_and_a_job_away_has_it_whole() -> None:
+    made = crewed(small(cards=(of_crew(CUT, WOOD), of_crew(job("beams"), WOOD), DIG), mouths=2), (WOOD, (ANN,)))
+    assert on(town(made, under_way=("beams",))) == {"m0": {"cut": Fraction(1, 2), "beams": Fraction(1, 2)}, "m1": {"dig": 1}}
+    far = replace(of_crew(job("far"), WOOD), hours_out=(Case(ALWAYS, 9),))
+    made = replace(made, cards={**made.cards, far.id: far})
+    assert on(town(made, under_way=("beams", "far")))["m0"] == {"far": 1}
+
+
+def test_somebody_in_two_crews_is_where_they_were_put_or_where_there_is_work() -> None:
+    made = crewed(small(cards=(of_crew(CUT, WOOD), of_crew(DIG, WALLS)), mouths=1), (CrewId("none"), (ANN,)), (WOOD, (ANN,)), (WALLS, (ANN,)))
+    assert on(town(made)) == {"m0": {"cut": 1}}
+    loop = town(made)
+    loop.economy = replace(loop.economy, placed={ANN: WALLS})
+    assert on(loop)["m0"] == {"dig": 1}
+
+
+def test_a_crew_card_has_so_many_places_and_the_other_hands_go_on_with_the_mix() -> None:
+    made = crewed(small(cards=(of_crew(CUT, WOOD, 1), of_crew(DIG, WOOD)), mouths=4), (WOOD, tuple(PersonId(f"m{n}") for n in range(4))))
+    assert town(made).now().table.hands == {"cut": 1, "dig": 3}
+
+
+LOW = StoreLevel(StoreId("wood"), False, units(3), units(6))
+
+
+def test_the_first_rule_that_holds_runs_and_one_with_a_retired_card_is_passed() -> None:
+    made = small(cards=(DIG, CUT, POT, gone("old", "forge")))
+    rules = tuple(MixRule(Otherwise(), MixId(name)) for name in ("old", "dry"))
+    mixes = (mix("old", old=5000, dig=5000), mix("dry", pot=10_000), mix("mine", cut=10_000))
+    late = town(made, *mixes, days={PLAYER: Day(MixId("mine"), rules)}, facts={**OPEN, (Fact.SEEN, "forge"): True}, roots=0)
+    ran = runs(late.now().town, PLAYER)
+    assert (ran.mix, ran.passed) == ("dry", (0,))
+    assert runs(town(made, *mixes, days={PLAYER: Day(MixId("mine"), rules)}).now().town, PLAYER).passed == ()
+    active = town(made, *mixes, days={PLAYER: "old"}, facts={**OPEN, (Fact.SEEN, "forge"): True})
+    assert on(active) == {PLAYER: {"dig": Fraction(1, 2)}}
+
+
+def test_a_rule_holds_from_its_level_until_the_store_is_back() -> None:
+    """One pair of hands cuts one an hour while the rule is on, and the town burns nothing."""
+    made = small(cards=(DIG, CUT))
+    loop = town(made, mix("cut", cut=10_000), mix("dig", dig=10_000), days={PLAYER: Day(MixId("dig"), (MixRule(LOW, MixId("cut")),))}, wood=2)
+    went(loop, 10)
+    assert (there(loop.economy, "wood"), there(loop.economy, "stone")) == (6, 6)
+    assert loop.economy.days[PLAYER].on == ()
+
+
+ALONE = replace(job("lift", 6), doer=ByParty((Case(ALWAYS, 1),), 1, (PLAYER,), (PLAYER,), ALWAYS, ()), at_share=True)
+
+
+def test_a_card_the_player_does_alone_runs_at_its_share() -> None:
+    """EN97. Half a day on it, a quarter on another thing, and the player is in town all the while."""
+    loop = town(small(cards=(ALONE, DIG), mouths=1), mix("own", lift=5000, dig=2500), days={PLAYER: "own"})
+    through(loop, 11 * HOUR)
+    assert on(loop)[PLAYER] == {"lift": Fraction(1, 2), "dig": Fraction(1, 4)}
+    through(loop, 12 * HOUR)
+    state = loop.economy.cards[CardId("lift")]
+    assert state.stage == 1 and state.last_trip and state.last_trip.people == (PLAYER,)
+
+
+def test_it_waits_for_a_share() -> None:
+    loop = town(small(cards=(ALONE, DIG)), mix("own", dig=10_000), days={PLAYER: "own"})
+    assert CardId("lift") not in through(loop, HOUR).economy.cards
+
+
+@pytest.mark.parametrize("cut", range(3))
+def test_a_rule_and_a_dry_store_on_the_way_split_anywhere(cut: int) -> None:
+    import random
+
+    made = small(cards=(DIG, CUT, POT, line("roots", {"roots": Fraction(1, 2)})), mouths=2)
+    mixes = (mix("cut", cut=10_000), mix("burn", pot=7000, dig=3000))
+
+    def played(stops: list[int]) -> Economy:
+        loop = town(made, *mixes, days={"m0": Day(MixId("burn"), (MixRule(LOW, MixId("cut")),)), PLAYER: "burn"}, wood=2, roots=5)
+        for stop in stops:
+            loop = Loop(through(loop, stop).economy, made, facts_of(made, OPEN))
+        return loop.economy
+
+    end = 12 * HOUR
+    whole = played([end])
+    assert whole.pauses and there(whole, "wood") >= 6
+    assert played([*sorted(random.Random(cut).sample(range(1, end), 10)), end]) == whole
