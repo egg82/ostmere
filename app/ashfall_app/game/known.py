@@ -1,10 +1,11 @@
 """What a save answers beyond its story: the calendar's own words, then the economy."""
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Protocol
 
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name, Value
+from ..design.effects import Effect
 from ..design.ids import PersonId
 from ..design.scenes.moves import Held
 from ..economy import steps as economy_steps
@@ -28,8 +29,13 @@ class Known(Protocol):
         """As `Facts.busy`."""
         ...
 
-    def store(self, store: StoreId) -> Held:
+    def store(self, store: StoreId, facts: Facts) -> Held:
         """Its `room` is the store's and what the open builds' piles still want, which is what a gift can fill."""
+        ...
+
+    def due(self, cost: tuple[Effect, ...], facts: Facts) -> Mapping[StoreId, int]:
+        """What all of a cost comes to in each store, above 0 and in engine units, before what is there limits it. Hours come to
+        nothing here: they never stop an answer (format.md, Offers)."""
         ...
 
     def arcana(self) -> int:
@@ -50,8 +56,11 @@ class NothingKnown:
     def busy(self, person: PersonId) -> CardId | None:
         return None
 
-    def store(self, store: StoreId) -> Held:
+    def store(self, store: StoreId, facts: Facts) -> Held:
         return Held(0, None)
+
+    def due(self, cost: tuple[Effect, ...], facts: Facts) -> Mapping[StoreId, int]:
+        return {}
 
     def arcana(self) -> int:
         return 0
@@ -60,15 +69,26 @@ class NothingKnown:
         return ()
 
 
-def _nothing_known(economy: Economy, catalogue: Catalogue) -> Known:
-    return NothingKnown()
+@dataclass(frozen=True)
+class FromEconomy(NothingKnown):
+    """The stores and what is paid from them. Cards and who is out on them (item E4), and what is on screen, are still the neutral
+    answer."""
+
+    economy: Economy
+    catalogue: Catalogue
+
+    def store(self, store: StoreId, facts: Facts) -> Held:
+        return economy_steps.held(self.economy, self.catalogue, facts, store)
+
+    def due(self, cost: tuple[Effect, ...], facts: Facts) -> Mapping[StoreId, int]:
+        return economy_steps.price(self.economy, self.catalogue, facts, cost)
 
 
 @dataclass(frozen=True)
 class Seam:
-    """What a visit needs of the economy. Items E2, E4 and E5 fill `known`, and E2 `apply`."""
+    """What a visit needs of the economy. Items E4 and E5 fill the rest of `known`."""
 
-    known: Callable[[Economy, Catalogue], Known] = _nothing_known
+    known: Callable[[Economy, Catalogue], Known] = FromEconomy
     apply: Callable[[Economy, Catalogue, Facts, tuple[Change, ...]], Step] = economy_steps.apply
 
 
