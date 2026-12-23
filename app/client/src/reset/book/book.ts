@@ -1,0 +1,104 @@
+// The Book's tab (SC51, SC52, SC73): the front with its parts, or one page over it, which back closes. The tab's mark leads
+// straight to the first new page.
+import { el } from "../../ui/dom";
+import { Layer } from "../../ui/back";
+import type { Tab, TabContext } from "../shell/home";
+import type { View } from "../shell/screen";
+import { front, type Front } from "./front";
+import { keptOf, type Kept } from "./kept";
+import { lost } from "./lost";
+import { over, type Over } from "./over";
+
+class BookTab implements Tab {
+  readonly node = el("div", "book-screen");
+  private view: View | null = null;
+  private readonly kept: Kept;
+  private readonly layer = new Layer(() => { this.close(); });
+  private readonly front: Front;
+  private readonly over: Over;
+  private readonly lost: ReturnType<typeof lost>;
+
+  constructor(private readonly ctx: TabContext) {
+    const kept = this.kept = keptOf(ctx.actions);
+    this.front = front(ctx, kept, { part: (part) => { kept.part = part; this.render(); ctx.recount(); }, open: (page) => { this.open(page); } });
+    this.over = over(ctx, kept, () => { this.close(); }, () => { if (this.view && kept.page !== null) this.open(kept.next(this.view, kept.page)); });
+    this.lost = lost(ctx, () => { kept.lost = false; if (this.view) this.draw(this.view); });
+    this.node.append(this.lost.node, this.front.node, this.over.node);
+  }
+
+  draw(view: View): void {
+    this.view = view;
+    const out = this.kept.fetch(view);
+    void out?.then(() => { if (this.view === view && this.node.isConnected) this.arrived(view); });
+    this.render();
+  }
+
+  /** The tab was tapped: to the first new page, and with none, out of the one that is open. */
+  tapped(): void {
+    if (!this.view) return;
+    const first = this.kept.unread(this.view)[0];
+    if (first === undefined) this.close();
+    else if (this.kept.find(first)) this.open(first);
+    else this.kept.wantsFirst = true;
+  }
+
+  where(): string {
+    return this.kept.page === null ? "book" : `book/${this.kept.page}`;
+  }
+
+  left(): void {
+    this.layer.set(false);
+  }
+
+  /** The words came, or didn't: what was waiting for them goes on. */
+  private arrived(view: View): void {
+    if (this.kept.wantsFirst && !this.kept.lost) {
+      this.kept.wantsFirst = false;
+      this.open(this.kept.unread(view)[0] ?? null);
+    }
+    this.render();
+    this.ctx.recount();
+  }
+
+  private open(page: string | null): void {
+    const found = page === null ? null : this.kept.find(page);
+    if (!found) return;
+    if (this.kept.page === null) this.kept.listAt = window.scrollY;
+    if (this.kept.part !== found.chapter.part) this.kept.listAt = 0;
+    this.kept.part = found.chapter.part;
+    this.kept.page = found.page.page;
+    this.render();
+    this.over.node.scrollIntoView({ block: "start" });   // the home screen's newest question and the rest stand above it
+    this.node.querySelector<HTMLElement>(".leaf-title")?.focus({ preventScroll: true });
+    this.ctx.recount();
+  }
+
+  private close(): void {
+    const closed = this.kept.page;
+    if (closed === null) return;
+    const inHand = document.activeElement === document.body || this.node.contains(document.activeElement);
+    this.kept.page = null;
+    this.layer.set(false);
+    this.render();
+    window.scrollTo(0, this.kept.listAt);
+    // The keyboard goes back to the page's row, or to the part where the list has none for it.
+    const to = (name: string): HTMLElement | null => this.node.querySelector<HTMLElement>(name);
+    if (inHand) (to(`.book-row[data-page="${closed}"]`) ?? to(".book-part[aria-pressed=\"true\"]"))?.focus({ preventScroll: true });
+    this.ctx.recount();
+  }
+
+  private render(): void {
+    const view = this.view;
+    if (!view) return;
+    this.lost.show(this.kept.lost);
+    const up = this.over.draw(view);
+    this.layer.set(up);
+    this.over.node.hidden = !up;
+    this.front.node.hidden = up;
+    if (!up) this.front.draw(view);
+  }
+}
+
+export function bookTab(ctx: TabContext): Tab {
+  return new BookTab(ctx);
+}

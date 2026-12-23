@@ -588,6 +588,30 @@
         "title": "Block",
         "type": "object"
       },
+      "BookMarks": {
+        "additionalProperties": false,
+        "description": "What the page holds of the Book without its words, which are a request of their own (BookShown).",
+        "properties": {
+          "revision": {
+            "$ref": "#/components/schemas/Id",
+            "description": "Changes when anything in the Book's own words does, and not when a page is only read. Ask for the Book again when it differs."
+          },
+          "new_page_ids": {
+            "description": "The pages not yet read, in the Book's order: part by part, each oldest first. The first is where the tab's mark leads.\nA page is read by naming it in LookRequest.page_ids.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "New Page Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "revision",
+          "new_page_ids"
+        ],
+        "title": "BookMarks",
+        "type": "object"
+      },
       "BookPage": {
         "additionalProperties": false,
         "properties": {
@@ -596,10 +620,6 @@
           },
           "title": {
             "$ref": "#/components/schemas/Words"
-          },
-          "new": {
-            "title": "New",
-            "type": "boolean"
           },
           "lines": {
             "items": {
@@ -628,7 +648,7 @@
                 "type": "null"
               }
             ],
-            "description": "Null: the page is finished without one."
+            "description": "A piece's drawing. Null: the page is finished without one."
           },
           "gone": {
             "description": "Sentences saying what has gone from the page.",
@@ -642,7 +662,6 @@
         "required": [
           "page",
           "title",
-          "new",
           "lines",
           "person",
           "sketch",
@@ -661,6 +680,53 @@
         ],
         "title": "BookPart",
         "type": "string"
+      },
+      "BookReply": {
+        "discriminator": {
+          "mapping": {
+            "book": "#/components/schemas/BookShown",
+            "catching_up": "#/components/schemas/CatchingUp"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/BookShown"
+          },
+          {
+            "$ref": "#/components/schemas/CatchingUp"
+          }
+        ]
+      },
+      "BookShown": {
+        "additionalProperties": false,
+        "description": "The Book's words, whole. It has no request body and changes nothing.",
+        "properties": {
+          "kind": {
+            "const": "book",
+            "title": "Kind",
+            "type": "string"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Id",
+            "description": "View.book.revision of the save these words are from."
+          },
+          "chapters": {
+            "description": "The parts that have opened, in order.",
+            "items": {
+              "$ref": "#/components/schemas/Chapter"
+            },
+            "title": "Chapters",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "revision",
+          "chapters"
+        ],
+        "title": "BookShown",
+        "type": "object"
       },
       "Candidate": {
         "additionalProperties": false,
@@ -1100,17 +1166,13 @@
       },
       "Chapter": {
         "additionalProperties": false,
-        "description": "One part of the Book.",
+        "description": "One part of the Book that has opened.",
         "properties": {
           "part": {
             "$ref": "#/components/schemas/BookPart"
           },
           "title": {
             "$ref": "#/components/schemas/Words"
-          },
-          "new_pages": {
-            "title": "New Pages",
-            "type": "integer"
           },
           "pages": {
             "description": "Oldest first. Empty for `waiting`, whose rows are the open questions.",
@@ -1124,7 +1186,6 @@
         "required": [
           "part",
           "title",
-          "new_pages",
           "pages"
         ],
         "title": "Chapter",
@@ -2129,7 +2190,7 @@
       },
       "Note": {
         "additionalProperties": false,
-        "description": "Stays until it is dismissed (LookRequest).",
+        "description": "Stays until it is dismissed (LookRequest). Its words are on a page of the Book from when it is first sent, where they are\nread again once it is dismissed (SC53): a dismissal brings no new view, so the page doesn't ask for the Book again.",
         "properties": {
           "line": {
             "$ref": "#/components/schemas/Id"
@@ -4255,11 +4316,7 @@
             "type": "array"
           },
           "book": {
-            "items": {
-              "$ref": "#/components/schemas/Chapter"
-            },
-            "title": "Book",
-            "type": "array"
+            "$ref": "#/components/schemas/BookMarks"
           },
           "sounds": {
             "items": {

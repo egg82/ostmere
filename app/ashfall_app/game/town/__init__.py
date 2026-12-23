@@ -5,14 +5,17 @@ from collections.abc import Collection
 from ...design.catalogue import Catalogue
 from ...design.conditions import Facts
 from ...design.evaluate import first
-from ...design.ids import PersonId, PlaceId
+from ...design.ids import PlaceId
 from ...design.records import Screen
-from ...design.sides import words
+from ...design.sides import point, words
 from ...economy.plan import NIGHTFALL
+from ...engine.core.ids import CardId
 from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
-from .figures import seated, standing
-from .pieces import pieces
+from .company import Placed
+from .figures import Stand, seated, standing
+from .now import Now, focus
+from .pieces import shown
 
 _SIZE = re.compile(r"(\d+) x (\d+)(;.*)?")
 """`size` in pictures.jsonl. The map's says it has none of its own."""
@@ -40,7 +43,13 @@ def town_name(catalogue: Catalogue, facts: Facts) -> str:
     return name
 
 
-def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, scene: Collection[PersonId] = ()) -> Picture | None:
+def work_spot(catalogue: Catalogue, facts: Facts, running: Collection[CardId]) -> str | None:
+    """The spot of the running card, the newest one that has one. The catalogue holds the cards oldest first."""
+    spots = (first(card.spot, facts.holds) for ident, card in reversed([*catalogue.cards.items()]) if ident in running)
+    return next((spot for spot in spots if spot is not None), None)
+
+
+def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now = Now()) -> Picture | None:
     """One picture by its own name, such as a scene's backdrop. None: the sheets give it no size in pixels, or don't have it."""
     record = next((p for p in _of(catalogue, "pictures") if p.id == name), None)
     size = _SIZE.fullmatch(str(record.fields["size"])) if record else None
@@ -48,19 +57,28 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, scene: Co
         return None
     side = "day" if light in (Light.MORNING, Light.DAY) else "night"
     spots = _of(catalogue, "spots")
-    everyone = standing(dict(catalogue.people), facts, side, _of(catalogue, "people"), spots, _of(catalogue, "poses"))
+    roster = dict(catalogue.people)
+    work = work_spot(catalogue, facts, now.running)
+    everyone = standing(roster, facts, side, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work)
     page = next((p for p in _of(catalogue, "pages") if _said(p.fields["picture"], facts) == name), None)
+    seats = seated(everyone, name, now.scene, spots).figures
+    at = {spot.id: point(spot.fields["at"]) for spot in spots if spot.fields["picture"] == name}
+    instead = {spot.id: spot.instead for spot in spots}
+    placed = Placed(facts, name, at, instead, catalogue.cards, shown(facts, side, _of(catalogue, "scene")),
+                    {p: got for p, got in everyone.items() if isinstance(got, Stand) and got.beside}, roster,
+                    {f.person: (f.x, f.y) for f in seats}, work)
+    pieces = placed.pieces()
+    figures = tuple(sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)))
+    built = (first(catalogue.cards[card].spot, facts.holds) for card in now.built)
     return Picture(name, "" if page is None else _said(page.fields["name"], facts) or "", int(size[1]), int(size[2]), light,
-                   pieces(facts, name, side, _of(catalogue, "scene"), spots),
-                   seated(everyone, name, scene, spots).figures, None)
+                   pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at]))
 
 
-def picture(catalogue: Catalogue, facts: Facts, page: PlaceId, light: Light,
-            scene: Collection[PersonId] = ()) -> Picture | None:
+def picture(catalogue: Catalogue, facts: Facts, page: PlaceId, light: Light, now: Now = Now()) -> Picture | None:
     """The picture of a place's page. None: there is no such page, or it hasn't opened. `light` is the playing scene's, or
-    else `light_at`'s; `scene` is who is in that scene."""
+    else `light_at`'s; `now` is `now_of` the save."""
     record = next((p for p in _of(catalogue, "pages") if p.id == page), None)
     if record is None or not facts.holds(record.when):
         return None
     name = _said(record.fields["picture"], facts)
-    return None if name is None else drawn(catalogue, facts, name, light, scene)
+    return None if name is None else drawn(catalogue, facts, name, light, now)

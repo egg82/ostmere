@@ -12,6 +12,7 @@ from ...design.effects import CrewTarget, PersonTarget, PlaceTarget, Who
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId, PlaceId
 from ...engine.core.ids import CardId
+from ..cardlife.parties import on_it
 from ..cards import all_day, is_open, state_of
 from .claims import after_claims, parts_of
 from .mixes import Shares, retired, runs, shares_of
@@ -24,9 +25,11 @@ FACES = {PlaceId("game:face"): (CardId("first_face"), CardId("sump"))}
 
 
 def in_town(town: Town) -> tuple[PersonId, ...]:
-    """The player first, then the roster's order, but for those out on a job that takes time and not hands."""
-    out = {who for state in town.economy.cards.values() if state.trip and state.ends is not None
-           for who in (*state.trip.people, *state.trip.along)}
+    """The player first, then the roster's order, but for those out on a job that takes time and not hands. They stay out while it
+    waits between two stages."""
+    cards = town.plan.catalogue.cards
+    out = {who for card, state in town.economy.cards.items() if state.trip and (state.ends is not None or cards[card].hours_out is not None)
+           for who in on_it(town.plan.catalogue, state)}
     here = (who for who, cases in town.plan.catalogue.people.items() if who != PLAYER and first(cases, town.facts.holds))
     return tuple(who for who in (PLAYER, *here) if who not in out)
 
@@ -51,7 +54,7 @@ class _Folk:
         """Those out on a job that is worked by the hour."""
         cards = self.town.plan.catalogue.cards
         return {who: card for card, state in self.town.economy.cards.items() if state.trip and under_way(state) and state.ends is None
-                and not cards[card].at_share for who in (*state.trip.people, *state.trip.along)}
+                and not cards[card].at_share for who in on_it(self.town.plan.catalogue, state)}
 
     @cached_property
     def named(self) -> Mapping[CrewId, tuple[PersonId, ...]]:

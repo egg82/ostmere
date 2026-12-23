@@ -5,6 +5,7 @@ import type { Notes } from "../talk/notes";
 import type { Actions } from "./actions";
 import type { Art } from "./art";
 import type { Opened } from "./fresh";
+import type { Trail } from "./trail";
 import type { WordId } from "./words";
 
 export type View = Wire["View"];
@@ -33,8 +34,10 @@ export interface ScreenContext {
   readonly asking: Asking;
   /** What has just opened and isn't looked at yet. */
   readonly fresh: Opened;
-  /** The place the player was last at, which the map's tab shows. */
-  readonly visited: { place: string | null };
+  /** Where the player was last: the place, which the map's tab shows, the tab, and whose day was open over it. */
+  readonly visited: { place: string | null; tab: View["screens"][number]["screen"] | null; day: string | null };
+  /** The way back from a link that changed page. */
+  readonly trail: Trail;
   /** The notes to show beside a thing: ctx.notes.beside(ctx, view, "card", id). */
   readonly notes: Notes;
   /** One of the page's own words, from the view on screen. */

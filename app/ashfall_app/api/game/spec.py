@@ -9,11 +9,11 @@ from pydantic import TypeAdapter
 from pydantic.json_schema import GenerateJsonSchema
 
 from ..routes import town_routes
-from .answers import PartyReply, PreviewReply, Problem, Reply
+from .answers import BookReply, PartyReply, PreviewReply, Problem, Reply
 from .requests import ActRequest, BeginRequest, LookRequest, OpenRequest, PartyRequest, PreviewRequest
 
 ROOTS: tuple[tuple[str, object], ...] = (
-    ("Reply", Reply), ("PartyReply", PartyReply), ("PreviewReply", PreviewReply),
+    ("Reply", Reply), ("PartyReply", PartyReply), ("PreviewReply", PreviewReply), ("BookReply", BookReply),
     ("ActRequest", ActRequest), ("PartyRequest", PartyRequest), ("PreviewRequest", PreviewRequest), ("LookRequest", LookRequest),
     ("BeginRequest", BeginRequest), ("OpenRequest", OpenRequest), ("Problem", Problem),
 )
