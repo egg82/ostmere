@@ -22,19 +22,19 @@ CARRIED = {
     "offers": "id when who place told holds pick again answers[].* change.until change.answers[].* left.sets.* left.soon "
               "left.cost.* left.gives[].when left.gives[].what left.gives[].each left.gives[].amount",
     "answer": "id card when counts sets.* cost.* cost[].when cost[].cost.* grey grey[].when grey[].line gives[].when "
-              "gives[].what gives[].each gives[].amount claimed_by",
+              "gives[].what gives[].each gives[].amount claimed_by queues",
     "play": "id when kind stages place inputs.* inputs[].when inputs[].inputs.* work_hh work_hh[].when work_hh[].work_hh skill "
             "skill[].when skill[].skill hours_out hours_out[].when hours_out[].hours needs[].stage needs[].until pays[].when "
             "pays[].stage pays[].amount pays[].acts.* brings.* marks[].when marks[].sets.* outcomes[].id outcomes[].when "
             "outcomes[].odds outcomes[].odds[].when outcomes[].odds[].odds outcomes[].sets.* outcomes[].worst outcomes[].harms odds_known setting.* setting[].* "
             "makes[].what makes[].amount takes[].what takes[].amount by_itself thins.* retired_by pool until again lands crosses "
-            "street heat at_once lesson crew.left passes takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
+            "street heat at_once lesson crew.left passes glows takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
             "crew.with[].person crew.with[].when who.slots who.slots[].when who.slots[].slots who.least who.from who.if_empty "
             "who.waits who.leaves_out[].person who.leaves_out[].when who.with who.with[].person who.with[].when who.alone "
             "who.party_of who.held who.fill at_once at_share share_to share_to[].when share_to[].card "
             "spot spot[].when spot[].spot",
     "lines": "id in seq who when text sets.* silent tap tap.name tap.spot struck fills.*",
-    "rates": "id when but cards amount takes_over cart_days sized_hh same_pace upto days as_they_leave no_cap past_floor hurt clears head_start acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
+    "rates": "id when but cards amount takes_over cart_days sized_hh same_pace upto days as_they_leave no_cap past_floor hurt clears head_start in_place_of first_waits_for acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
              "acts.in acts.every acts.person from pool after.rate after.days goes_out_with out_as claim_as shown_as.card shown_as.person shown_as.word",
     "crews": "crew when lead members members[].person members[].when size hold",
     "people": "person when day.pose day.spot day.spot[].when day.spot[].spot night.pose night.spot night.spot[].when "
@@ -47,6 +47,7 @@ CARRIED = {
     "pieces": "id kind from pack file box cut credit parts[].pack parts[].file parts[].box parts[].cut",
     "spots": "id picture at for holds footprint.w footprint.h box door row shares instead[].when instead[].spot", "sums": "stretch from source as source[].when "
     "source[].source", "sum-names": "name since.state since.stage since.cards.*", "ui-words": "id kind text plural comes_by unit when", "poses": "person pose state fit",
+    "scenes": "record day day[].when day[].state night night[].when night[].state fit", "files": "piece state file frames ms",
     "targets": "field phrase kind ids rates on as unit upto", "acts-vocabulary": "field value",
     "effect-fields": "word rates walkers_less walkers_at_most.* floor_of floor_before instead.* stages change",
 }
@@ -66,6 +67,7 @@ DROPPED = {
     "handover": {"from": FROM}, "pages": {"why": NOTE}, "pictures": {"shows": NOTE, "art": NOTE},
     "pieces": {"shows": NOTE, "how": "how the piece was made"}, "sum-names": {"means": NOTE},
     "poses": {"wants": "the drawing that would fit better, for the art tools"},
+    "scenes": {"wants": "the drawing that would fit better, for the art tools"},
     "spots": {"when": NOTE, "during": NOTE},
     "ui-words": {"where": NOTE, "serves": FROM, "from": FROM}, "targets": {"sure": "how sure the mapping was"},
     "acts-vocabulary": {"what": NOTE}, "effect-fields": {"why": NOTE},

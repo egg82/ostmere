@@ -47,7 +47,7 @@ def _served() -> Catalogue:
              line("late_first", "card:ask", 9, when=flag("never")), line("late_now", "card:ask", 9))
     where: dict[str, tuple[Line, ...]] = {k: tuple(x for x in lines if x.where == k) for k in {str(x.where) for x in lines}}
     pages = tuple(Screen("pages", p, ALWAYS, {"name": f"the {p}"}) for p in ("town", "p"))
-    words = (*(_word("item", s) for s in MADE.stores), _word("person", "worker"), _word("person", "player"), _word("season", "still"),
+    words = (*(_word("item", s) for s in MADE.stores), _word("person", "worker"), _word("person", "player"), _word("season", "still"), _word("state", "rate_rest"),
              *(_word("setting", s) for s in ("way",)))
     return replace(MADE, lines={**MADE.lines, **where}, line_ids=MADE.line_ids | {x.id for x in lines}, screens=(*MADE.screens, *pages, *words),
                    questions={**MADE.questions, ASK: replace(asked, answers=answers, told=LineKey("told"))})

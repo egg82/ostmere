@@ -21,7 +21,7 @@ def mark(t: Thing, x: int, y: int) -> p.MapMark:
 
 def sheet(i: int, new: bool = False, marks: tuple[tuple[Thing, int, int], ...] = SPOTS) -> p.MapSheet:
     drawn = p.Picture(drawing=f"map_{i + 1}", shows="A river, two bridges and the roofs along them, drawn from above", width=960,
-                      height=832, light=p.Light.DAY, pieces=[p.Piece(piece=f"map_road_{i + 1}", x=480, y=560)], figures=[], focus=None)
+                      height=832, light=p.Light.DAY, pieces=[p.Piece(piece=f"map_road_{i + 1}", state="whole", x=480, y=560, loop=None)], figures=[], focus=None)
     return p.MapSheet(sheet=f"n{i + 1}", title=TITLES[i], new=new, picture=drawn, marks=[mark(*m) for m in marks])
 
 

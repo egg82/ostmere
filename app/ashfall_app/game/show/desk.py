@@ -9,7 +9,7 @@ from ...design.catalogue import Catalogue
 from ...design.conditions import Condition, Facts
 from ...design.facts import KeptFacts
 from ...design.ids import OPENING
-from ...design.records import Line, Slot
+from ...design.records import Line, Screen, Slot
 from ...design.effects import Effect
 from ...design.saying.sums import Numbers
 from ...design.scenes.moves import Held
@@ -39,11 +39,23 @@ class Words:
         self.own: Mapping[str, str] = {s.id: str(s.fields.get("plural") or s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words"}
         self.causes: dict[str, list[tuple[Condition, str]]] = {}
         """A word that changes later has a row for each time, in the order they are written."""
+        self.lasting: dict[str, tuple[Condition, str]] = {}
+        """Each cause's first text once its stretch has ended, for a rate that goes on past it (524)."""
+        ends = {s.id: s.ends for s in catalogue.stretches}
         for s in catalogue.screens:
             if s.kind == "ui-words" and s.id.startswith("cause:"):
                 self.causes.setdefault(s.id.partition(":")[2], []).append((s.when, str(s.fields["text"])))
+                if s.stretch in ends:
+                    self.lasting.setdefault(s.id.partition(":")[2], (ends[s.stretch], str(s.fields["text"])))
+        self.claims = frozenset(s.id.removeprefix("item:") for s in catalogue.screens if s.kind == "ui-words" and s.fields.get("comes_by") == "claim")
+        """Hours, places and carts: they are no store to the player (525)."""
         self.page = own_words(catalogue)
         self.people = catalogue.named
+        self.looks: dict[str, list[Screen]] = {}
+        for s in catalogue.screens:
+            if s.kind == "people":
+                self.looks.setdefault(s.id, []).append(s)
+        self.drawn = frozenset(s.id for s in catalogue.screens if s.kind == "poses")
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")
         self.season_card = tuple(s for s in catalogue.screens if (s.kind, s.id) == ("screen", "season_card"))
 
@@ -137,6 +149,12 @@ class Desk:
 
     def text(self, line: Line) -> str:
         return fill(self.work, line)
+
+    def cause(self, name: str) -> str:
+        """The last of its texts that holds."""
+        text = next((text for when, text in reversed(self.words.causes.get(name, ())) if self.facts.holds(when)), "")
+        ended = self.words.lasting.get(name)
+        return text or (ended[1] if ended and self.facts.holds(ended[0]) else "")
 
     def texts(self, where: str) -> tuple[str, ...]:
         return tuple(self.text(line) for line in versions(self.catalogue, where, self.facts) if line.text)

@@ -84,6 +84,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -138,6 +139,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -192,6 +194,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    }
   ],
@@ -519,23 +522,34 @@
    "pieces": [
     {
      "piece": "shed_0",
+     "state": "whole",
      "x": 90,
-     "y": 300
+     "y": 300,
+     "loop": null
     },
     {
      "piece": "shed_1",
+     "state": "whole",
      "x": 300,
-     "y": 360
+     "y": 360,
+     "loop": null
     },
     {
      "piece": "shed_2",
+     "state": "whole",
      "x": 510,
-     "y": 420
+     "y": 420,
+     "loop": null
     },
     {
      "piece": "shed_3",
+     "state": "whole",
      "x": 720,
-     "y": 480
+     "y": 480,
+     "loop": {
+      "frames": 8,
+      "ms": 160
+     }
     }
    ],
    "figures": [
@@ -1105,23 +1119,34 @@
      "pieces": [
       {
        "piece": "shed_0",
+       "state": "whole",
        "x": 90,
-       "y": 300
+       "y": 300,
+       "loop": null
       },
       {
        "piece": "shed_1",
+       "state": "whole",
        "x": 300,
-       "y": 360
+       "y": 360,
+       "loop": null
       },
       {
        "piece": "shed_2",
+       "state": "whole",
        "x": 510,
-       "y": 420
+       "y": 420,
+       "loop": null
       },
       {
        "piece": "shed_3",
+       "state": "whole",
        "x": 720,
-       "y": 480
+       "y": 480,
+       "loop": {
+        "frames": 8,
+        "ms": 160
+       }
       }
      ],
      "figures": [
@@ -1213,23 +1238,34 @@
      "pieces": [
       {
        "piece": "shed_0",
+       "state": "whole",
        "x": 90,
-       "y": 300
+       "y": 300,
+       "loop": null
       },
       {
        "piece": "shed_1",
+       "state": "whole",
        "x": 300,
-       "y": 360
+       "y": 360,
+       "loop": null
       },
       {
        "piece": "shed_2",
+       "state": "whole",
        "x": 510,
-       "y": 420
+       "y": 420,
+       "loop": null
       },
       {
        "piece": "shed_3",
+       "state": "whole",
        "x": 720,
-       "y": 480
+       "y": 480,
+       "loop": {
+        "frames": 8,
+        "ms": 160
+       }
       }
      ],
      "figures": [
@@ -1321,23 +1357,34 @@
      "pieces": [
       {
        "piece": "shed_0",
+       "state": "whole",
        "x": 90,
-       "y": 300
+       "y": 300,
+       "loop": null
       },
       {
        "piece": "shed_1",
+       "state": "whole",
        "x": 300,
-       "y": 360
+       "y": 360,
+       "loop": null
       },
       {
        "piece": "shed_2",
+       "state": "whole",
        "x": 510,
-       "y": 420
+       "y": 420,
+       "loop": null
       },
       {
        "piece": "shed_3",
+       "state": "whole",
        "x": 720,
-       "y": 480
+       "y": 480,
+       "loop": {
+        "frames": 8,
+        "ms": 160
+       }
       }
      ],
      "figures": [
@@ -1429,23 +1476,34 @@
      "pieces": [
       {
        "piece": "shed_0",
+       "state": "whole",
        "x": 90,
-       "y": 300
+       "y": 300,
+       "loop": null
       },
       {
        "piece": "shed_1",
+       "state": "whole",
        "x": 300,
-       "y": 360
+       "y": 360,
+       "loop": null
       },
       {
        "piece": "shed_2",
+       "state": "whole",
        "x": 510,
-       "y": 420
+       "y": 420,
+       "loop": null
       },
       {
        "piece": "shed_3",
+       "state": "whole",
        "x": 720,
-       "y": 480
+       "y": 480,
+       "loop": {
+        "frames": 8,
+        "ms": 160
+       }
       }
      ],
      "figures": [
@@ -1537,23 +1595,34 @@
      "pieces": [
       {
        "piece": "shed_0",
+       "state": "whole",
        "x": 90,
-       "y": 300
+       "y": 300,
+       "loop": null
       },
       {
        "piece": "shed_1",
+       "state": "whole",
        "x": 300,
-       "y": 360
+       "y": 360,
+       "loop": null
       },
       {
        "piece": "shed_2",
+       "state": "whole",
        "x": 510,
-       "y": 420
+       "y": 420,
+       "loop": null
       },
       {
        "piece": "shed_3",
+       "state": "whole",
        "x": 720,
-       "y": 480
+       "y": 480,
+       "loop": {
+        "frames": 8,
+        "ms": 160
+       }
       }
      ],
      "figures": [
@@ -1645,23 +1714,34 @@
      "pieces": [
       {
        "piece": "shed_0",
+       "state": "whole",
        "x": 90,
-       "y": 300
+       "y": 300,
+       "loop": null
       },
       {
        "piece": "shed_1",
+       "state": "whole",
        "x": 300,
-       "y": 360
+       "y": 360,
+       "loop": null
       },
       {
        "piece": "shed_2",
+       "state": "whole",
        "x": 510,
-       "y": 420
+       "y": 420,
+       "loop": null
       },
       {
        "piece": "shed_3",
+       "state": "whole",
        "x": 720,
-       "y": 480
+       "y": 480,
+       "loop": {
+        "frames": 8,
+        "ms": 160
+       }
       }
      ],
      "figures": [
@@ -1755,8 +1835,10 @@
      "pieces": [
       {
        "piece": "map_road_1",
+       "state": "whole",
        "x": 480,
-       "y": 560
+       "y": 560,
+       "loop": null
       }
      ],
      "figures": [],
@@ -1814,8 +1896,10 @@
      "pieces": [
       {
        "piece": "map_road_2",
+       "state": "whole",
        "x": 480,
-       "y": 560
+       "y": 560,
+       "loop": null
       }
      ],
      "figures": [],
@@ -1849,8 +1933,10 @@
      "pieces": [
       {
        "piece": "map_road_3",
+       "state": "whole",
        "x": 480,
-       "y": 560
+       "y": 560,
+       "loop": null
       }
      ],
      "figures": [],
@@ -1884,8 +1970,10 @@
      "pieces": [
       {
        "piece": "map_road_4",
+       "state": "whole",
        "x": 480,
-       "y": 560
+       "y": 560,
+       "loop": null
       }
      ],
      "figures": [],
@@ -1919,8 +2007,10 @@
      "pieces": [
       {
        "piece": "map_road_5",
+       "state": "whole",
        "x": 480,
-       "y": 560
+       "y": 560,
+       "loop": null
       }
      ],
      "figures": [],

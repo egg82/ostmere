@@ -13,7 +13,7 @@ from tests.design.opening.opening_sheets import NEW_NAMES, OPENING, Row, rows
 RULES = Path(__file__).resolve().parents[3] / "ashfall_app" / "rules"
 FILES = ("opening.toml", "days/week_one/day_one.toml", "days/week_one/day_two.toml")
 CARRIED = {"cards": {"id", "label_key", "stage_key", "upside_key", "work_s", "cap", "inputs", "requires", "line_keys", "outcome",
-                     "finished", "skill", "xp_per_hour", "lane"},
+                     "finished", "skill", "xp_per_hour", "lane", "glows"},
            "triggers": {"id", "when", "requires", "outcome"}, "chips": {"id", "when", "on_line_key", "label_key", "cost_key", "tone"},
            "stores": {"id", "cap_items", "label_key", "clock", "opens"}, "standing": {"id", "costs", "makes", "label_key"},
            "subjects": {"id", "source", "first"}, "aims": {"id", "text_key", "after"}, "skills": {"id", "label_key", "opens"},
@@ -84,6 +84,12 @@ def test_cards_stand_in_order_with_their_times_and_costs() -> None:
             assert {m["what"]: Fraction(m["amount"]) * card["work_s"] / 3600 for m in row["makes"]} == made, card["id"]
         else:
             assert last == cost, card["id"]
+
+
+def test_the_cards_that_glow_are_mains() -> None:
+    marked = [c["id"] for c in old("cards") if c.get("glows")]
+    assert len(marked) == 3
+    assert [r["id"] for r in rows("play") if r.get("glows")] == marked
 
 
 def camp_levels() -> list[dict[str, Any]]:

@@ -169,7 +169,7 @@ class Source:
     def each[T](self, kind: str, make: Callable[[str, Json], T]) -> Iterator[tuple[str, T]]:
         """Every record of a kind made, or a problem that names it."""
         for at, r in self.rows.get(kind, ()):
-            name = str(r.get("id") or r.get("person") or r.get("crew") or r.get("place") or r.get("picture") or r.get("name") or r.get("state"))
+            name = str(r.get("id") or r.get("person") or r.get("crew") or r.get("place") or r.get("picture") or r.get("name") or r.get("state") or r.get("record"))
             try:
                 yield name, make(at, r)
             except (ValueError, KeyError, AssertionError, TypeError) as fault:

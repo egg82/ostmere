@@ -5,12 +5,13 @@ from dataclasses import replace
 from fractions import Fraction
 
 from ...design.conditions import Atom, Condition, Fact
-from ...design.effects import Cause, Do, On, StoreTarget
+from ...design.effects import CardTarget, Cause, Do, On, PersonTarget, StoreTarget
 from ...design.evaluate import holds
 from ...design.ids import EffectId, StateId
 from ...design.parts.levels import Level
 from ...design.records import Slot
 from ...design.saying.words import digits
+from ...economy.hands.people import in_town
 from ...economy.settling.spans import reaches
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.segments import Segment
@@ -20,6 +21,7 @@ from ..blanks import season_left
 from ..told import CampView, FeltView
 from ..screen import SeasonView, StoreView
 from .desk import Desk
+from .picked import unmet
 
 
 def goal(d: Desk) -> str | None:
@@ -147,33 +149,46 @@ def _pays(d: Desk, state: StateId, words: str) -> str | None:
 
 
 def _added_up(named: tuple[tuple[str | None, int], ...], whole: int) -> tuple[tuple[str | None, int], ...]:
-    """The rows with what they leave of the rate, so they add up to it. What rounding alone would leave goes on the largest."""
+    """What rounding leaves of the rate goes on the largest row, so that they add up to it."""
     rest = whole - sum(by for _, by in named)
-    if abs(rest) >= len(named):
-        return (*named, (None, rest)) if rest else named
+    if not named:
+        return named
     at = max(range(len(named)), key=lambda n: abs(named[n][1]))
     return tuple((source, by + rest if n == at else by) for n, (source, by) in enumerate(named))
 
 
 def _cause(d: Desk, source: str) -> str:
-    """The word a rate is shown as, so that the rates of one cause are one row."""
+    """What a rate is shown as, so that the rates of one cause are one row. None for a person the player hasn't met, or a card
+    they haven't seen."""
     effect = d.catalogue.effects.get(EffectId(source))
     named = effect.shown_as if effect else None
-    return named.word if isinstance(named, Cause) and any(d.facts.holds(when) for when, _ in d.words.causes.get(named.word, ())) else ""
+    match named:
+        case Cause(word):
+            return word if d.cause(word) else ""
+        case PersonTarget(person):
+            return person if person in in_town(d.at.town) or not unmet(d.at.town, person) else ""
+        case CardTarget(card=card):
+            seen = any(c.id == card for c in d.cards) or d.facts.holds(Atom(Fact.DONE, card))
+            return card if seen and d.texts(f"card:{card}") else ""
+        case None:
+            return ""
 
 
 def _store(d: Desk, store: StoreId) -> StoreView:
     economy, shown = d.save.economy, {c.id for c in d.cards}
     lines = [line for line in d.at.table.lines if line.store == store and line.gets]
-    of: dict[str, Fraction] = {}
+    of: dict[str | None, Fraction] = {}
     for line in lines:
-        if row := str(line.source) if line.source in shown else _cause(d, str(line.source)):
-            of[row] = of.get(row, Fraction(0)) + line.gets
-    named: tuple[tuple[str | None, int], ...] = tuple((source, math.floor(by * RATE_SCALE)) for source, by in of.items())
+        row = str(line.source) if line.source in shown else _cause(d, str(line.source)) or None
+        of[row] = of.get(row, Fraction(0)) + line.gets
+    rest = math.floor(of.pop(None, Fraction(0)) * RATE_SCALE)
+    named = (*((source, math.floor(by * RATE_SCALE)) for source, by in of.items()), *(((None, rest),) if rest else ()))
     makes = tuple(card.id for card in d.cards if card.standing and any(s == store for s, _ in card.standing.makes))
     seg, new = economy.stores.get(store), store not in d.real.page.looked.stores
     if seg is None:
         return StoreView(store, None, None, None, (), makes, (), None, None, new)
+    if store in d.words.claims:
+        return StoreView(store, None, Segment(economy.time, seg.start_value, 0, None), d.at.caps.get(store), (), makes, (), None, None, new)
     rate, cap = d.at.table.rates.get(store, Fraction(0)), d.at.caps.get(store)
     whole, there = math.floor(rate * RATE_SCALE), seg.start_value
     named = _added_up(named, whole)

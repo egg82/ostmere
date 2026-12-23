@@ -17,7 +17,7 @@ from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.conditions import Cases, Case, Condition, Value
 from ashfall_app.design.ids import StateId
 from ashfall_app.design.records import StateDef, StateKind
-from tools.compile_sheets import POSES
+from tools.compile_sheets import tables
 
 SHEETS = Path(__file__).resolve().parents[3] / "content" / "reset" / "sheets"
 FIELDS = ("when", "until", "opens", "ends", "fixed", "odds_known", "retired_by", "joins", "leaves", "held", "waits", "bill_from", "again")
@@ -29,7 +29,7 @@ AGAIN = re.compile(r"night|tap|season:\w+")
 @cache
 def files() -> dict[str, str]:
     sheets = {str(p.relative_to(SHEETS)): p.read_text(encoding="utf-8") for p in SHEETS.rglob("*.json*")}
-    return sheets | {"poses.jsonl": POSES.read_text(encoding="utf-8")}
+    return sheets | tables()
 
 
 @cache

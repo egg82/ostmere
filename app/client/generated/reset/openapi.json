@@ -1283,6 +1283,11 @@
             ],
             "description": "What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither."
           },
+          "glows": {
+            "description": "The page marks it as the next to tap: at most one card is, and none that was ever done.",
+            "title": "Glows",
+            "type": "boolean"
+          },
           "opens_at": {
             "anyOf": [
               {
@@ -1322,6 +1327,7 @@
           "one_tap",
           "blocked",
           "queue_as",
+          "glows",
           "opens_at"
         ],
         "title": "Card",
@@ -2369,6 +2375,27 @@
         "title": "LookRequest",
         "type": "object"
       },
+      "Loop": {
+        "additionalProperties": false,
+        "description": "A drawing that moves: frames `<state>_1` to `<state>_<frames>`, and `<state>_still` for a page that shows no movement.",
+        "properties": {
+          "frames": {
+            "title": "Frames",
+            "type": "integer"
+          },
+          "ms": {
+            "description": "How long each is shown.",
+            "title": "Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "frames",
+          "ms"
+        ],
+        "title": "Loop",
+        "type": "object"
+      },
       "MapMark": {
         "additionalProperties": false,
         "properties": {
@@ -3331,6 +3358,17 @@
           "piece": {
             "$ref": "#/components/schemas/Id"
           },
+          "state": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Which of the piece's drawings. None: nothing says yet, and it is left out."
+          },
           "x": {
             "title": "X",
             "type": "integer"
@@ -3339,12 +3377,25 @@
             "description": "Its foot. A piece further down is drawn over one further up.",
             "title": "Y",
             "type": "integer"
+          },
+          "loop": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Loop"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: it is one drawing."
           }
         },
         "required": [
           "piece",
+          "state",
           "x",
-          "y"
+          "y",
+          "loop"
         ],
         "title": "Piece",
         "type": "object"
@@ -4691,17 +4742,10 @@
                 "type": "null"
               }
             ],
-            "description": "Null, and the name with it: what the named rows don't account for."
+            "description": "Null: the last row, for what the named rows don't account for."
           },
           "name": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Words"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "$ref": "#/components/schemas/Words"
           },
           "rate": {
             "$ref": "#/components/schemas/Rate"

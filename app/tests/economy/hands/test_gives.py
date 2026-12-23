@@ -6,7 +6,7 @@ import pytest
 
 from ashfall_app.design.cards import Card
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Not
+from ashfall_app.design.conditions import ALWAYS, Fact, Not
 from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PlaceTarget, StoreTarget, Target
 from ashfall_app.design.ids import EffectId, PlaceId
 from ashfall_app.economy.hands.gives import on_a_card
@@ -163,7 +163,8 @@ REACHES = {
     "i-3/r_drift_dig": {"dig_roots"}, "i-4/r_fat_still": POTS, "ii-4/r_fat_over": POTS, "i-5/r_lamp_meals": POTS, "i-7/r_smoke_roots": {"pot_smoke"},
     "i-7/r_stew_meals": {"pot_stew"}, "i-7/r_stew_lamp": {"pot_stew"}, "i-7/r_fat_meat": {"pot_fat"}, "iii-1/r_pot_fat": POTS,
     "iii-7/r_children_burnt": POTS, "iii-7/r_table_meat": {"smoke_meat"}, "iii-7/r_table_no_meat": {"smoke_meat"}, "iii-1/r_ore_day": ORE, "iii-3/r_air_open": ORE, "iii-3/r_air_shut": ORE, "iii-3/r_air_hand_ore": ORE,
-    "iii-3/r_lewis_mine": ORE, "iii-5/r_gallery_low": ORE, "iv-4/r_down_ore": ORE, "iv-1/r_deep_lewis_forge": {"make_iron"}}
+    "iii-3/r_lewis_mine": ORE, "iii-5/r_gallery_low": ORE, "iv-4/r_down_ore": ORE, "iv-1/r_deep_lewis_forge": {"make_iron"},
+    "iii-9/r_drop_stone": {"dig_stone"}}
 """From the words of each rate."""
 
 
@@ -182,3 +183,14 @@ def test_the_real_walks_bring_less_where_a_rate_says_so(made: Catalogue) -> None
     walks = [pay.id for c in made.cards.values() if c.id.startswith("walk_") and c.standing is None for pay, _ in c.pays
              if StoreTarget(StoreId("charwood")) in pay.reaches]
     assert len(walks) == 7 and on_pay == {pay: ["ii-1/r_walk_stew"] for pay in walks}
+
+
+@pytest.mark.parametrize(("days", "brought"), [(None, 18), (0, 0), (1, 18)], ids=["before", "that day", "past the next dawn"])
+def test_the_real_quarry_brings_nothing_for_the_rest_of_one_day(made: Catalogue, days: int | None, brought: int) -> None:
+    """iii-9 line 6: "times the stones that the quarry brings in, until the next dawn" (513), and what is dressed goes on."""
+    fell = {} if days is None else {(Fact.SEEN, "bank_drops"): True, (Fact.DAYS, "bank_drops"): days}
+    facts = {**{(Fact.OPENED, stretch): True for stretch in ("i-1", "iii-2", "iii-4", "iii-9")}, (Fact.SEEN, "carried_up"): True,
+             (Fact.SEEN, "door_shut"): True, **fell}
+    start = holding(stones=30)
+    assert there(went(begun(start, made, facts, hands={"dig_stone": 1}), 1).economy, "stones") == 30 + brought
+    assert there(went(begun(start, made, facts, hands={"dress_stone": 1}), 1).economy, "cut_stone") == 6

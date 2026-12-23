@@ -14,13 +14,25 @@ class Light(Enum):
 
 
 @dataclass(frozen=True)
+class Loop:
+    """A drawing that moves: its frames are the file's name with _1, _2 and on, and with _still for one that doesn't."""
+
+    frames: int
+    ms: int
+    """How long each is shown."""
+
+
+@dataclass(frozen=True)
 class PieceView:
     """One drawing. The day's or the night's is already picked, and a build's is the stage it is at (SC57, SC58)."""
 
     piece: str
+    state: str | None
+    """The file of the piece that is shown. None: the art's table has no row for the record yet, and the page leaves it out."""
     x: int
     y: int
     """Its foot: a piece further down is drawn over one further up."""
+    loop: Loop | None = None
 
 
 @dataclass(frozen=True)

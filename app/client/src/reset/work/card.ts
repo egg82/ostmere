@@ -7,6 +7,7 @@ import { named } from "../talk/leads";
 import { putNotes } from "../talk/notes";
 import { timeBar } from "./bar";
 import { factOf, type Card } from "./facts";
+import { ring } from "./glow";
 import { startWay } from "./go";
 import type { Looked } from "./looked";
 import { mark, markOf } from "./mark";
@@ -72,6 +73,7 @@ export class CardRow {
     this.under.replaceChildren(place, " ", said);
     this.bar.draw(card, view);
     this.node.classList.toggle("marked", changes.size > 0);
+    ring(this.node, card, view);
     putNotes(this.notes, ctx.notes.beside(ctx, view, "card", card.card));
     this.ended.replaceChildren(...(view.opened === null ? endedNodes(ctx, view, card.card) : []));
     this.ended.hidden = this.ended.childElementCount === 0;

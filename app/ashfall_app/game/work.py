@@ -159,6 +159,8 @@ class ScreenView:
 
 WORK = "hours"
 """The sheets' id for an hour of work, beside the stores in a cost."""
+REST = "rate_rest"
+"""The name of the last row under a store's rate: what no other row there names (508)."""
 
 
 class Named(Enum):

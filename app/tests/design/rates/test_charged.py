@@ -22,7 +22,6 @@ NOT_OWED: Mapping[str, tuple[str, ...]] = {
     "they are on the road by a state, and have no day in town to give": ("v-4/r_william_away",),
     "they stand on a road from placed_out on, and have no day in town to give": (
         "v-5/r_stand_causeway", "v-5/r_stand_far", "v-5/r_stand_near", "v-5/r_stand_second"),
-    "a yield in the fourteenth sha (513)": ("iii-9/r_drop_stone",),
 }
 
 

@@ -418,6 +418,11 @@ export interface components {
             /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
             queue_as: components["schemas"]["Queueing"] | null;
             /**
+             * Glows
+             * @description The page marks it as the next to tap: at most one card is, and none that was ever done.
+             */
+            glows: boolean;
+            /**
              * @description When it could be tapped, for a card the queue takes as `tap` that can't be yet: its price is in the stores, or the task that has the
              *     hands is done, as things go now. Null: it can be now, or nobody can say when.
              */
@@ -794,6 +799,19 @@ export interface components {
              */
             talk_ids: components["schemas"]["Id"][];
         };
+        /**
+         * Loop
+         * @description A drawing that moves: frames `<state>_1` to `<state>_<frames>`, and `<state>_still` for a page that shows no movement.
+         */
+        Loop: {
+            /** Frames */
+            frames: number;
+            /**
+             * Ms
+             * @description How long each is shown.
+             */
+            ms: number;
+        };
         /** MapMark */
         MapMark: {
             place: components["schemas"]["Id"];
@@ -1121,6 +1139,8 @@ export interface components {
          */
         Piece: {
             piece: components["schemas"]["Id"];
+            /** @description Which of the piece's drawings. None: nothing says yet, and it is left out. */
+            state: components["schemas"]["Id"] | null;
             /** X */
             x: number;
             /**
@@ -1128,6 +1148,8 @@ export interface components {
              * @description Its foot. A piece further down is drawn over one further up.
              */
             y: number;
+            /** @description Null: it is one drawing. */
+            loop: components["schemas"]["Loop"] | null;
         };
         /**
          * Place
@@ -1624,9 +1646,9 @@ export interface components {
         };
         /** Source */
         Source: {
-            /** @description Null, and the name with it: what the named rows don't account for. */
+            /** @description Null: the last row, for what the named rows don't account for. */
             source: components["schemas"]["Id"] | null;
-            name: components["schemas"]["Words"] | null;
+            name: components["schemas"]["Words"];
             rate: components["schemas"]["Rate"];
         };
         /** Split */

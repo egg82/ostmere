@@ -4,6 +4,8 @@ from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts
+from ..economy.cards import state_of
+from ..economy.state import QueuedTap
 from ..story import questions, steps
 from ..story.questions import Choice
 from ..story.reading import Working
@@ -37,7 +39,14 @@ def give(save: Save, catalogue: Catalogue, action: GiveAnswer, seam: Seam) -> Gi
                         blanks.numbers(save, catalogue, seam))
     assert choice is not None
     after = taken_in(save, catalogue, told, seam)[1]
-    return Given(_named(after, save, catalogue, seam, choice), told.lines)
+    return Given(_queued(_named(after, save, catalogue, seam, choice), choice), told.lines)
+
+
+def _queued(save: Save, choice: Choice) -> Save:
+    """An entry that is there already stays where it is."""
+    economy, queue = save.economy, save.economy.orders.queue
+    first = tuple(e for card in choice.answer.queues if (e := QueuedTap(card, state_of(economy, card).stage + 1)) not in queue)
+    return replace(save, economy=replace(economy, orders=replace(economy.orders, queue=(*first, *queue)))) if first else save
 
 
 def _named(after: Save, before: Save, catalogue: Catalogue, seam: Seam, choice: Choice) -> Save:

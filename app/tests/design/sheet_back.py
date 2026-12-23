@@ -10,6 +10,7 @@ from ashfall_app.design.conditions import ALWAYS, Atom, Cases, Condition, Fact, 
 from ashfall_app.design.effects import (Bound, CardTarget, Cause, ConsumerTarget, CrewTarget, Effect, Measured, PersonTarget, PlaceTarget,
                                         StateTarget)
 from ashfall_app.design.records import Answer, Beat, Blank, Line, Move, OnInstant, OnStage, PieceTarget, Question, Screen, Slot, StateDef
+from ashfall_app.design.sides import words
 
 type Said = dict[str, Any]
 
@@ -84,7 +85,7 @@ def beat(b: Beat) -> Said:
 
 def answer(a: Answer) -> Said:
     return {"id": a.id, "card": list(a.card), "when": when(a.when), "grey": cases(a.greys, "line"), "cost": costs(a.cost),
-            "sets": sets(a.sets), "counts": "no" if a.refuses else None, "claimed_by": a.claimed_by, **moves(a.gives)}
+            "sets": sets(a.sets), "counts": "no" if a.refuses else None, "claimed_by": a.claimed_by, "queues": list(a.queues) or None, **moves(a.gives)}
 
 
 def question(q: Question) -> Said:
@@ -110,7 +111,7 @@ def rate(e: Effect) -> Said:
                         "cart_days": e.cart_days, "as_they_leave": e.as_they_leave, "no_cap": e.no_cap,
                         "past_floor": e.past_floor, "hurt": e.hurt and e.hurt.value, "clears": e.clears, "head_start": e.head_start, "same_pace": e.same_pace,
                         "from": e.out_of, "pool": e.pool, "goes_out_with": e.goes_out_with, "shown_as": shown_as(e), "out_as": e.out_as, "claim_as": e.claim_as,
-                        "but": list(e.but), "cards": list(e.cards),
+                        "but": list(e.but), "cards": list(e.cards), "in_place_of": e.in_place_of, "first_waits_for": e.first_waits_for,
                         "after": e.after and {"rate": e.after.rate, "days": e.after.days}, "upto": e.upto.value if isinstance(e.upto, Bound) else e.upto}
 
 
@@ -160,7 +161,7 @@ def card(c: Card) -> Said:
         "again": again if isinstance(again, str | None) else when(again),
         "takes_over": [{"when": when(w), "card": i} for w, i in c.takes_over], "lands": "light" if c.at_dawn else None,
         "crosses": c.crosses, "street": c.street, "heat": "full" if c.full_heat else None, "at_once": c.at_once,
-        "spot": drawn(c.spot), "lesson": c.lesson, "passes": c.passes, **_doer(c), **_left(c)}
+        "spot": drawn(c.spot), "lesson": c.lesson, "passes": c.passes, "glows": c.glows, **_doer(c), **_left(c)}
 
 
 def crew(c: Crew) -> Said:
@@ -216,6 +217,8 @@ def fields(found: Mapping[str, object]) -> Any:
 def screen(s: Screen) -> Any:
     """With what its typed fields hold put back beside the spot it belongs to."""
     out = fields(s.fields) | full({"instead": cases(s.instead, "spot")})
+    if s.kind == "scenes":
+        out |= {side: cases(words(s.fields[side]), "state") for side in ("day", "night") if isinstance(s.fields[side], tuple)}
     for side, to in s.goes_with.items():
         what, name = (("person", to.person) if isinstance(to, PersonTarget) else ("piece", to.piece) if isinstance(to, PieceTarget)
                       else ("card", to.card))

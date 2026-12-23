@@ -1,0 +1,55 @@
+[hall]
+floor = "planks"
+shapes = [
+  { of = "plank_wall", box = [0, 0, 480, 42], built = true },
+  { of = "flags", box = [396, 42, 480, 176], built = true },
+  { of = "plank_wall", box = [0, 274, 120, 288], built = true },
+  { of = "plank_wall", box = [184, 274, 480, 288], built = true },
+]
+
+[cellar]
+floor = "damp"
+shapes = [
+  { of = "stone_wall", box = [0, 0, 240, 64], built = true },
+  { of = "rock", box = [0, 64, 12, 144] },
+  { of = "rock", box = [228, 64, 240, 144] },
+]
+
+[stream]
+floor = "ash"
+shapes = [
+  { of = "rock", area = [[0, 0], [240, 0], [240, 34], [150, 46], [60, 40], [0, 52]] },
+  { of = "damp", area = [[0, 60], [240, 44], [240, 144], [0, 144]] },
+  { of = "water", line = [[-10, 128], [70, 124], [150, 130], [250, 116]], wide = 30 },
+]
+things = { stones = [[36, 76], [214, 70]] }
+
+[den]
+floor = "ash"
+shapes = [
+  { of = "rock", area = [[0, 0], [240, 0], [240, 70], [180, 86], [60, 86], [0, 66]] },
+  { of = "damp", oval = [70, 74, 190, 122] },
+  { of = "pit", oval = [98, 40, 162, 90] },
+]
+things = { stones = [[36, 124], [212, 130]] }
+
+[slope]
+floor = "ash"
+far = 34
+shapes = [
+  { of = "damp", oval = [296, 40, 470, 104] },
+  { of = "trodden", line = [[60, 108], [120, 172], [230, 180], [350, 168], [420, 100]], wide = 20 },
+]
+things = { stones = [[40, 220], [400, 250]], crag = [[32, 96]], tree = [[452, 236]], stump = [[90, 270]] }
+
+[road]
+floor = "ash"
+far = 50
+shapes = [
+  { of = "trodden", line = [[-10, 236], [100, 200], [250, 172], [400, 164], [500, 130]], wide = 58 },
+  { of = "trodden", line = [[250, 160], [290, 110], [280, 40]], wide = 26 },
+  { of = "damp", oval = [320, 220, 456, 270] },
+  { of = "damp", oval = [112, 218, 258, 274] },
+  { of = "water", oval = [128, 256, 244, 272] },
+]
+things = { boulder = [[440, 118]], stones = [[36, 110], [300, 280]], tree = [[180, 128]], stump = [[466, 226]] }

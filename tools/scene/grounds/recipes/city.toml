@@ -1,0 +1,64 @@
+[flats]
+floor = "damp"
+haze = 110
+shapes = [
+  { of = "ash", area = [[0, 90], [70, 104], [128, 140], [136, 200], [196, 226], [204, 256], [170, 288], [0, 288]] },
+  { of = "trodden", line = [[-10, 250], [90, 240], [150, 206]], wide = 28 },
+  { of = "rock", area = [[0, 96], [44, 108], [66, 126], [40, 138], [0, 136]] },
+  { of = "water", oval = [170, 104, 316, 140] },
+  { of = "water", oval = [344, 118, 470, 158] },
+  { of = "water", oval = [388, 222, 500, 262] },
+  { of = "water", oval = [204, 250, 290, 280] },
+]
+things = { stones = [[160, 274], [336, 236]], stump = [[24, 284]] }
+
+[square]
+floor = "cobbles"
+shapes = [
+  { of = "pit", box = [0, 0, 480, 40], built = true },
+  { of = "masonry", box = [0, 16, 318, 100], built = true },
+  { of = "masonry", box = [346, 24, 480, 108], built = true },
+  { of = "ash", area = [[82, 100], [318, 100], [318, 106], [270, 112], [220, 107], [160, 114], [110, 106]] },
+  { of = "paving", box = [84, 126, 336, 194], built = true },
+  { of = "paving", box = [318, 30, 346, 126], built = true },
+  { of = "paving", box = [336, 162, 480, 214], built = true },
+  { of = "ash", area = [[0, 236], [50, 250], [110, 262], [150, 288], [0, 288]] },
+  { of = "ash", area = [[480, 244], [430, 254], [380, 274], [350, 288], [480, 288]] },
+]
+things = { archway = [[46, 100], [411, 108]], window = [[116, 78], [164, 78], [212, 78], [260, 78], [300, 78], [362, 86], [462, 86]], stones = [[36, 280]] }
+
+[gatehouse]
+floor = "ash"
+shapes = [
+  { of = "flags", box = [0, 0, 480, 66], built = true },
+  { of = "masonry", box = [0, 60, 190, 112], built = true },
+  { of = "planks", box = [0, 112, 190, 150], built = true },
+  { of = "masonry", box = [0, 146, 196, 180], built = true },
+  { of = "masonry", box = [226, 24, 480, 104], built = true },
+  { of = "planks", box = [236, 104, 480, 212], built = true },
+  { of = "masonry", box = [226, 104, 240, 236], built = true },
+  { of = "masonry", box = [252, 208, 480, 236], built = true },
+  { of = "flags", box = [190, 66, 226, 180], built = true },
+  { of = "trodden", line = [[208, 186], [196, 236], [120, 262], [-10, 270]], wide = 34 },
+]
+things = { archway = [[211, 174]], window = [[270, 80], [330, 80]], stones = [[420, 274]] }
+
+[office]
+floor = "flags"
+shapes = [
+  { of = "masonry", box = [0, 0, 480, 64], built = true },
+  { of = "planks", box = [56, 96, 424, 164], built = true },
+  { of = "masonry", box = [0, 64, 12, 288], built = true },
+  { of = "masonry", box = [468, 64, 480, 288], built = true },
+  { of = "masonry", box = [0, 264, 480, 288], built = true },
+]
+
+[deep_stacks]
+floor = "crypt_floor"
+shapes = [
+  { of = "crypt_wall", box = [0, 0, 480, 84], built = true },
+  { of = "crypt_wall", box = [0, 84, 14, 288], built = true },
+  { of = "crypt_wall", box = [466, 84, 480, 288], built = true },
+  { of = "pit", box = [16, 168, 54, 250], built = true },
+]
+things = { stair = [[35, 250]] }

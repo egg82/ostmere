@@ -14,7 +14,7 @@ def first_day() -> dict[str, object]:
     felt = [a.Felt(need="n01", name="damp", costs_now="-15% brush speed", tone=Tone.COLD),
             a.Felt(need="n02", name="peckish", costs_now="+40% biscuits eaten", tone=Tone.HUNGRY),
             a.Felt(need="n03", name="yawning", costs_now="-35% brush speed", tone=Tone.TIRED)]
-    return {"camp": camp(), "felt": felt, "opened": a.Opened(open_parts=[PagePart.BOOK, PagePart.MIX], open_skills=["k1"]), "cards": [card(1, one_tap=CardTap.START), card(2, matters=Matters.SHORT, price=[price(1, 6, 2)], blocked=short),
+    return {"camp": camp(), "felt": felt, "opened": a.Opened(open_parts=[PagePart.BOOK, PagePart.MIX], open_skills=["k1"]), "cards": [card(1, one_tap=CardTap.START, glows=True), card(2, matters=Matters.SHORT, price=[price(1, 6, 2)], blocked=short),
                                     card(3, blocked=waiting)]}
 
 
@@ -46,4 +46,4 @@ def camp_reached() -> dict[str, object]:
 
 def one_cause() -> dict[str, object]:
     """Two rates of one cause are one row, under the cause's words."""
-    return {"camp": camp(), "stores": [store(STORES[0], 12, 40, [source(1, "Sorting, row 1", 1250), source("damp", "the damp", -1100), source(None, None, -40)])]}
+    return {"camp": camp(), "stores": [store(STORES[0], 12, 40, [source(1, "Sorting, row 1", 1250), source("damp", "the damp", -1100), source(None, "Other changes", -40)])]}

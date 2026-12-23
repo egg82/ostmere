@@ -49,8 +49,8 @@ def test_an_answer_says_and_opens_what_mains_does(answer: str) -> None:
     assert opened(answer, "card") == [WALKS[answer]] and opened(answer, "action") == ["walk_out"]
     assert one("play", WALKS[answer])["when"] == f"{row['id']}={answer}"
     assert f"{row['id']}={answer}" in one("play", "walk_out_opening")["when"].split(" | ")
-    waits = {r["field"]: r["value"] for r in rows("owed") if (r["kind"], r["id"]) == ("offers", wanted["id"])}
-    assert waits == {k: v for k, v in wanted["outcome"].items() if k == "queues"}, "only main's file checks read an answer's `promise`"
+    assert given.get("queues") == wanted["outcome"].get("queues")
+    assert not [r for r in rows("owed") if (r["kind"], r["id"]) == ("offers", wanted["id"])], "only main's file checks read an answer's `promise`"
 
 
 @pytest.mark.parametrize("answer", ANSWERS)

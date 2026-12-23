@@ -163,6 +163,8 @@ class Card:
     """What a `pays` with `on: said` hands over, which something else does: only a line reads it."""
     passes: bool = False
     """Its `work_hh` is hours of the clock and no hands: nobody is on it, and `doer` says nothing."""
+    glows: bool = False
+    """The page marks it until it was first done (economy/hands/glow.py)."""
 
 
 @dataclass(frozen=True)

@@ -58,7 +58,7 @@ def book() -> Catalogue:
     made = small.catalogue(beats=(replace(small.beat("B1"), sets=small.sets(met=True)),), lines=lines, cards=(shed, walk, late),
                            states=(small.state("met"),), questions=(asked("o_ash"),))
     people = (Screen("people", "ann", small.flag("met"), {"name": "Ann the smith"}), Screen("people", "ann", ALWAYS, {"name": "a stranger"}))
-    words = (*(word("item", s) for s in ("wood", "oil")), word("outcome", "won"), word("person", "player"), word("season", "still"), SEASON_CARD,
+    words = (*(word("item", s) for s in ("wood", "oil")), word("outcome", "won"), word("person", "player"), word("season", "still"), word("state", "rate_rest"), SEASON_CARD,
              Screen("pages", "town", ALWAYS, {"name": "the town"}))
     return replace(made, screens=(*people, *words), stores=frozenset({WOOD, OIL}),
                    people={PersonId(p): (Case(ALWAYS, True),) for p in ("player", "ann", "bob")})
@@ -162,7 +162,7 @@ def test_a_store_that_nobody_has_counted_has_no_amount():
         (WOOD, False)]
 
 
-def test_what_the_named_sources_of_a_store_dont_account_for_is_one_row_with_no_name():
+def test_what_the_named_sources_of_a_store_dont_account_for_is_one_row_under_its_own_name():
     made, saw = book(), line("saw", {"wood": 2})
     made = replace(made, cards={**made.cards, saw.id: saw}, lines={**made.lines, "card:saw": (small.line("name_saw", "card:saw"),)})
     town = replace(made, effects={e.id: e for e in (rate("well", On.STORE, "wood", "1/7"), rate("drip", On.STORE, "wood", "1/7"))})
@@ -173,7 +173,7 @@ def test_what_the_named_sources_of_a_store_dont_account_for_is_one_row_with_no_n
         assert [source for source, _ in store.sources] == rows
         assert store.sources[0][1] == 4 * RATE_SCALE and sum(by for _, by in store.sources) == store.now.rate
         assert [(r.source, r.name) for s in wire_view(got).stores if s.store == "wood" for r in s.sources] == [
-            (source, None if source is None else "name_saw") for source in rows]
+            (source, "the rate_rest" if source is None else "name_saw") for source in rows]
 
 
 def test_rates_of_one_cause_are_one_row_named_by_the_last_of_its_words_that_holds():
@@ -187,7 +187,7 @@ def test_rates_of_one_cause_are_one_row_named_by_the_last_of_its_words_that_hold
     assert [source for source, _ in store.sources] == ["draught", None]
     assert store.now is not None and sum(by for _, by in store.sources) == store.now.rate
     assert [(r.source, r.name) for s in wire_view(got).stores if s.store == "wood" for r in s.sources] == [
-        ("draught", "a stranger's draught"), (None, None)]
+        ("draught", "a stranger's draught"), (None, "the rate_rest")]
 
 
 def test_what_rounding_alone_would_leave_of_a_stores_rate_is_no_row_of_its_own():

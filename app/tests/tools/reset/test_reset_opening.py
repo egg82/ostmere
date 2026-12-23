@@ -61,6 +61,8 @@ PLANTS: dict[str, tuple[str, Callable[[list[Record]], object], str]] = {
     "a card with nobody": ("i-0/play.jsonl", lambda r: having("who")(r).pop("who"), "nobody does it"),
     "a question with no told elsewhere": ("i-1/offers.jsonl", lambda r: r[0].pop("told"), "no line None"),
     "a standing card with no skill elsewhere": ("i-1/play.jsonl", lambda r: having("makes")(r).update(skill=None), "no skill called None"),
+    "a card that glows elsewhere": ("i-1/play.jsonl", lambda r: r[0].update(glows=True), "`glows` is for the opening alone"),
+    "a card that is said not to glow": ("i-0/play.jsonl", lambda r: r[0].update(glows=False), "`glows` can only be true"),
     "the same pace elsewhere": ("i-1/rates.jsonl", lambda r: r[0].update(same_pace=True), "`same_pace` is for the opening alone"),
     "the same pace of no level": ("i-0/rates.jsonl", lambda r: next(x for x in r if x["acts"]["on"] == "store").update(same_pace=True), "only a level has the same pace"),
     "by the hand-hour elsewhere": ("i-1/rates.jsonl", lambda r: r[0]["acts"].update(per="hand_hour"), "per hand_hour isn't in the vocabulary"),

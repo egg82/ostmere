@@ -1,0 +1,42 @@
+// A drawing that moves (Piece.loop): its frames stand in one place and one shows at a time, by the clock, so that a picture
+// drawn again goes on where it was. For whoever wants no movement it is the one drawing that is made for them.
+import type { Wire } from "../../api/reset";
+import { reducedMotion } from "../../ui/dom";
+
+type Piece = Pick<Wire["Piece"], "state" | "loop">;
+type Loop = NonNullable<Piece["loop"]>;
+/** What a loop needs of a frame, which is an image on the page. */
+type Frame = { readonly style: { visibility: string }; readonly isConnected: boolean };
+
+/** The files a piece is drawn with, in the order they show. None: nothing says which. */
+export function filesOf({ state, loop }: Piece, still: boolean): string[] {
+  if (state === null) return [];
+  if (!loop) return [state];
+  return still ? [`${state}_still`] : Array.from({ length: loop.frames }, (_, n) => `${state}_${n + 1}`);
+}
+
+export function frameAt({ frames, ms }: Loop, now: number): number {
+  return Math.floor(now / ms) % frames;
+}
+
+/** The loops of one picture. `show` is given anew each time it is drawn, and a loop ends with the picture it was in. */
+export class Loops {
+  private timers: number[] = [];
+
+  still(): boolean {
+    return reducedMotion();
+  }
+
+  show(running: { loop: Loop; frames: Frame[] }[]): void {
+    this.timers.forEach((timer) => window.clearTimeout(timer));
+    this.timers = running.map(() => 0);
+    running.forEach(({ loop, frames }, i) => {
+      const turn = (): void => {
+        const at = frameAt(loop, Date.now());
+        frames.forEach((frame, n) => { frame.style.visibility = n === at ? "" : "hidden"; });
+        this.timers[i] = window.setTimeout(() => { if (frames[0]?.isConnected) turn(); }, loop.ms);
+      };
+      turn();
+    });
+  }
+}

@@ -1077,7 +1077,7 @@
 {"field": "scope", "phrase": "stockade", "kind": "card", "ids": ["iii-8/stockade"]}
 {"field": "scope", "phrase": "stone crew does no other work", "kind": "crew", "ids": ["stone"]}
 {"field": "scope", "phrase": "stone that comes in", "kind": "store", "ids": ["stones"]}
-{"field": "scope", "phrase": "stone_cutting", "kind": "card", "ids": ["iii-4/dress_stone"]}
+{"field": "scope", "phrase": "stone_cutting", "kind": "card", "ids": ["iii-2/dig_stone"]}
 {"field": "scope", "phrase": "stone_way", "kind": "state", "ids": ["stone_way"]}
 {"field": "scope", "phrase": "store", "kind": "store", "ids": ["pale_ash"]}
 {"field": "scope", "phrase": "story top", "kind": "top", "ids": ["story"]}
