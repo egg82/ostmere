@@ -71,7 +71,8 @@ class Page:
     """Oldest first."""
     last: LastVisit = field(default_factory=LastVisit)
     unheard: frozenset[LineKey] = frozenset()
-    """The lines of `last.talk` that answered an action and that the page hasn't said it has shown. A new visit doesn't put them away."""
+    """The lines of `last` that the page hasn't said it has shown: the coming home's, and those of `talk` that answered an action. A new
+    visit doesn't put them away."""
 
 
 def looked(page: Page, look: Look, dismissed: frozenset[LineKey] = frozenset(), shown: frozenset[LineKey] = frozenset()) -> Page:
@@ -83,12 +84,19 @@ def looked(page: Page, look: Look, dismissed: frozenset[LineKey] = frozenset(), 
         replace(n, dismissed=True) if n.said.line in dismissed else n for n in page.notes))
 
 
+def _unheard(page: Page, said: tuple[Said, ...]) -> tuple[Said, ...]:
+    return tuple(s for s in said if s.line in page.unheard)
+
+
 def told(page: Page, began: bool, more: LastVisit, notes: tuple[Said, ...] = ()) -> Page:
-    """After a visit has spoken. One that `began` puts the last one's words away, but for a reply that was never shown; else a finished
-    card has added to them."""
-    was = LastVisit(talk=tuple(s for s in page.last.talk if s.line in page.unheard)) if began else page.last
-    last = LastVisit(was.coming_home + more.coming_home, was.ended + more.ended, was.talk + more.talk)
-    return replace(page, last=last, notes=page.notes + tuple(Note(n) for n in notes))
+    """After a visit has spoken. One that `began` puts the last one's words away, but for a coming home or a reply that was never shown;
+    else a finished card has added to them. A new coming home takes the old one's place."""
+    was = LastVisit(_unheard(page, page.last.coming_home), talk=_unheard(page, page.last.talk)) if began else page.last
+    unheard = page.unheard
+    if more.coming_home:
+        unheard = unheard - {s.line for s in was.coming_home} | {s.line for s in more.coming_home}
+    last = LastVisit(more.coming_home or was.coming_home, was.ended + more.ended, was.talk + more.talk)
+    return replace(page, last=last, unheard=unheard, notes=page.notes + tuple(Note(n) for n in notes))
 
 
 def replied(page: Page, lines: tuple[Said, ...]) -> Page:
