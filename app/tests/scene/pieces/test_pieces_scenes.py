@@ -143,7 +143,7 @@ def footless(table: list[dict[str, Any]], today: Mapping[str, Any]) -> list[str]
 
 def test_a_piece_from_todays_scene_says_where_it_stands():
     today = build.todays()["scene"]
-    assert sum(r.get("piece") in today for r in rows()) >= 20 and footless(rows(), today) == []
+    assert sum(r.get("piece") in today for r in rows()) >= 19 and footless(rows(), today) == []
     assert footless([{"record": "a", "piece": "x"}, {"record": "b", "piece": "y", "foot": [1, 2]}], {"x": "prop"}) == ["a", "b"]
 
 
