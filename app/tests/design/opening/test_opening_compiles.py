@@ -45,5 +45,9 @@ def test_every_state_with_a_level_is_one_the_game_sets(opened: Found) -> None:
     assert read & set(levels)
 
 
+def test_every_scene_comes_at_its_instant() -> None:
+    assert not [r["id"] for r in rows("beats") if r["lands"] != "now" or "at_once" in r or "repeats" in r]
+
+
 def test_the_game_does_not_read_the_folder_yet() -> None:
     assert not (OPENING.parent / "sheets" / "i-0").exists()

@@ -55,13 +55,10 @@
 {"kind": "cards", "id": "gather_wood", "field": "presentation", "value": "action", "part": "F1h"}
 {"kind": "cards", "id": "scavenge", "field": "site", "value": {"no_site": "stones are picked from the rubble under the far wall stub, part of the ruin's backdrop and not a layer of its own"}, "part": "F1h"}
 {"kind": "cards", "id": "scavenge", "field": "presentation", "value": "action", "part": "F1h"}
-{"kind": "cards", "id": "scavenge", "field": "xp_per_hour", "value": 360, "part": "F1d"}
 {"kind": "cards", "id": "woodcutting", "field": "site", "value": {"layer": "birch_log"}, "part": "F1h"}
 {"kind": "cards", "id": "woodcutting", "field": "presentation", "value": "action", "part": "F1h"}
-{"kind": "cards", "id": "woodcutting", "field": "xp_per_hour", "value": 900, "part": "F1d"}
 {"kind": "cards", "id": "forage", "field": "site", "value": {"no_site": "foraged out in the ruin and past its walls, no one place in the scene"}, "part": "F1h"}
 {"kind": "cards", "id": "forage", "field": "presentation", "value": "action", "part": "F1h"}
-{"kind": "cards", "id": "forage", "field": "xp_per_hour", "value": 385, "part": "F1d"}
 {"kind": "cards", "id": "rest", "field": "site", "value": {"no_site": "rested against the wall of the ruin, which is backdrop and not a layer of its own"}, "part": "F1h"}
 {"kind": "cards", "id": "rest", "field": "only_player", "value": "self", "part": "F1h"}
 {"kind": "cards", "id": "rest", "field": "presentation", "value": "action", "part": "F1h"}
@@ -124,7 +121,6 @@
 {"kind": "camp", "id": "camp_1", "field": "pays_key", "value": "camp_pays_1", "part": "F1h"}
 {"kind": "camp", "id": "camp_2", "field": "pays_key", "value": "camp_pays_2", "part": "F1h"}
 {"kind": "camp", "id": "camp", "field": "items_per_hour", "value": 3600, "part": "F1d"}
-{"kind": "curve_items", "id": "curve_items", "field": "items", "value": [6, 10, 20, 36], "part": "F1d"}
 {"kind": "skills", "id": "scavenging", "field": "levels", "value": [{"level": 2, "pays_key": "pays_find"}, {"level": 3, "pays_key": "pays_find"}, {"level": 4, "pays_key": "pays_unknown"}], "part": "F1d"}
 {"kind": "skills", "id": "scavenging", "field": "opens", "value": "seen:t_nail", "part": "F1h"}
 {"kind": "skills", "id": "woodcutting", "field": "levels", "value": [{"level": 2, "pays_key": "pays_crafts"}, {"level": 3, "pays_key": "pays_unknown"}], "part": "F1d"}

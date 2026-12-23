@@ -1,4 +1,5 @@
 """Up to H1, the opening's sheets against the three rule files of the old game: every word, cost and time, whole and in order."""
+import json
 import tomllib
 from fractions import Fraction
 from functools import cache
@@ -6,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from tests.design.opening.opening_sheets import Row, rows
+from tests.design.opening.opening_sheets import OPENING, Row, rows
 
 RULES = Path(__file__).resolve().parents[3] / "ashfall_app" / "rules"
 FILES = ("opening.toml", "days/week_one/day_one.toml", "days/week_one/day_two.toml")
@@ -14,7 +15,7 @@ BY_H1 = {"cards": {"cook_roots", "weave_wattle", "screen_fire"}, "triggers": {"t
          "stores": {"wattle", "wire", "tinder_fungus", "night"}, "standing": {"night"}, "aims": {"aim_night"}}
 """What day_one.toml opens no later than H1. The recorded play says so: tests/game/opening."""
 CARRIED = {"cards": {"id", "label_key", "stage_key", "upside_key", "work_s", "cap", "inputs", "requires", "line_keys", "outcome",
-                     "finished", "skill"},
+                     "finished", "skill", "xp_per_hour"},
            "triggers": {"id", "when", "requires", "outcome"}, "chips": {"id", "when", "on_line_key"},
            "stores": {"id", "cap_items", "label_key", "clock"}, "standing": {"id", "costs", "makes", "label_key"},
            "subjects": {"id", "source", "first"}, "aims": {"id", "text_key", "after"}, "skills": {"id", "label_key"},
@@ -91,6 +92,15 @@ def test_clocks_take_mains_time() -> None:
     assert {i: (r["stages"], 1 / Fraction(r["work_hh"])) for i, r in clocks.items()} == {i: (caps[i], fills[i]) for i in caps}
 
 
+def test_a_level_of_a_skill_takes_mains_work() -> None:
+    curve, paces = main()[0]["curve_items"], {c["skill"]: c["xp_per_hour"] for c in old("cards") if "xp_per_hour" in c}
+    tops = [r for r in rows("rates") if r["acts"]["on"] == "top"]
+    assert len(tops) == len(curve) * len(paces)
+    for skill, pace in paces.items():
+        hours = [Fraction(r["sized_hh"]) for r in tops if r["acts"]["of"] == skill]
+        assert [sum(hours[:n + 1]) * pace for n in range(len(hours))] == curve, skill
+
+
 def said(where: str) -> list[str]:
     here = sorted((r for r in rows("lines") if r["in"] == where), key=lambda r: r["seq"])
     return [r["from"].removeprefix("old:") for r in here]
@@ -152,3 +162,7 @@ def test_no_field_is_left_out_unsaid(kind: str) -> None:
     missing = [(kind, r["id"], field) for r in old(kind) for field in r
                if field not in CARRIED[kind] and (kind, r["id"], field) not in owed()]
     assert not missing
+
+
+def test_it_ends_on_mains_last_record() -> None:
+    assert main()[2]["end_feature"] == json.loads((OPENING / "stretch.json").read_text(encoding="utf-8"))["ends"]
