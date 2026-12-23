@@ -7,7 +7,7 @@ import pytest
 SCENE = Path(__file__).resolve().parents[4] / "tools" / "scene"
 sys.path.insert(0, str(SCENE))
 from grounds import build   # tools/scene, on the path from the line above
-from grounds.lay import materials
+from grounds.lay import air, materials
 
 BOOK, SIZES, SPOTS = build.recipes(), build.sizes(), build.rows("spots.jsonl")
 SHEET_FAULT = pytest.mark.xfail(strict=True, reason="the sheet's row runs down out of the picture from its last line")
@@ -39,3 +39,8 @@ def test_a_place_is_judged_by_what_lies_under_it(of: str, at: list[int], wrong: 
     spot = {"id": "s", "picture": "p", "at": at, "holds": 1}
     said = build.badly_stood("p", (100, 100), recipe, [spot])
     assert (len(said) == 1 and wrong in said[0]) if wrong else said == []
+
+
+def test_the_ash_in_the_air_is_clear_between_its_specks():
+    ash = air().getchannel("A").histogram()
+    assert 0 < sum(ash[1:]) < ash[0] / 100

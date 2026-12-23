@@ -18,8 +18,9 @@ from draw.place import LIP
 HERE = Path(__file__).resolve().parent
 T = kit.T
 SEED = 1101
-SPECKS = 420 / (480 * 288)
-"""Ash in the air for each pixel: as many as today's first frame has."""
+AIR = (480, 288)
+SPECKS = 420
+"""How many specks of ash the air's own tile has: as many as today's first frame."""
 SPECK = (196, 188, 176)
 
 Shape = dict[str, Any]
@@ -169,6 +170,9 @@ def lay(size: Size, recipe: Recipe) -> Image.Image:
     for y, x, name in stood:
         art = thing(name)
         img.alpha_composite(art, (max(0, x - art.width // 2), max(0, y - art.height)))
-    if not recipe.get("inside"):
-        img.alpha_composite(kit.ash(size, round(size[0] * size[1] * SPECKS), SPECK, SEED))
     return img
+
+
+def air() -> Image.Image:
+    """The ash in the air, clear between its specks: a tile the page repeats over a ground that is out of doors."""
+    return kit.ash(AIR, SPECKS, SPECK, SEED)
