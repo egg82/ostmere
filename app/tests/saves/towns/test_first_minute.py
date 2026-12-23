@@ -1,6 +1,8 @@
 """The first minute of a real new save over HTTP and a real Postgres, on the real sheets: what is up, and that what ends is told once."""
 from typing import Any
 
+import pytest
+
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import OPENING
 from tests.saves.towns.conftest import Town
@@ -78,16 +80,21 @@ def test_the_page_is_sent_through_a_rest_that_fills_the_need_before_it_ends(town
     assert ends > v["at"] and all(d["full"] == [] for d in v["days"])
 
 
-def test_a_needs_own_level_is_nothing_a_rule_or_a_mix_can_wait_on(town: Town, made: Catalogue):
+def _waits_on(shape: str, store: str) -> dict[str, Any]:
+    if shape == "rule":
+        level = {"kind": "store", "store": store, "over": False, "level_units": 1, "until_units": 2}
+        return {"kind": "set_rules", "owner": "player", "rules": [{"kind": "mix", "when": level, "mix": "mine"}]}
+    until = {"kind": "store", "store": store, "level_units": 1} if shape == "level" else {"kind": "share", "store": store, "share": 5000}
+    return {"kind": "set_queue", "queue": [{"kind": "mix", "mix": "mine", "until": until}]}
+
+
+@pytest.mark.parametrize("shape", ["rule", "level", "share"])
+def test_a_needs_own_level_is_nothing_a_rule_or_a_mix_can_wait_on(town: Town, made: Catalogue, shape: str):
     """Only a store on screen can be picked (SC75), and a need is no store to the player: the view would have no name for it."""
     v = _begun(town, made)
     v = town.act({"kind": "save_mix", "mix": "mine", "name": "Mine", "parts": []}, v["actions"])["view"]
     assert made.needs
     for need in made.needs:
-        level = {"kind": "store", "store": need.store, "over": False, "level_units": 1, "until_units": 2}
-        for action in ({"kind": "set_rules", "owner": "player", "rules": [{"kind": "mix", "when": level, "mix": "mine"}]},
-                       {"kind": "set_queue", "queue": [{"kind": "mix", "mix": "mine", "until": {"kind": "store", "store": need.store, "level_units": 1}}]},
-                       {"kind": "set_queue", "queue": [{"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": need.store, "share": 5000}}]}):
-            r = town.post("/act", {"after": v["actions"], "action": action})
-            assert (r.status_code, r.json().get("kind"), r.json().get("why")) == (200, "refused", "bad_shape"), (need.store, action["kind"], r.text[:300])
+        r = town.post("/act", {"after": v["actions"], "action": _waits_on(shape, need.store)})
+        assert (r.status_code, r.json().get("kind"), r.json().get("why")) == (200, "refused", "bad_shape"), (need.store, shape, r.text[:300])
     assert town.open(arriving=False)["view"]["days"][0]["rules"] == []
