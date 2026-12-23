@@ -331,10 +331,10 @@ _sheet = "1 | soften 0.55"
 _sheet = "1 | soften 0.55"
 
 [lucy]
-_sheet = "1 | soften 0.55"
+_sheet = "1 | weathered | soften 0.55"
 
 [martin]
 _sheet = "1 | soften 0.55"
 
 [player]
-_sheet = "1 | soften 0.55"
+_sheet = "1 | weathered"
