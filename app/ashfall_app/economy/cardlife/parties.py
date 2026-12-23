@@ -10,7 +10,7 @@ from ...design.conditions import Fact
 from ...design.effects import CardTarget, Do, Effect, Event, Flow, Measured, Per, PersonTarget, StateTarget
 from ...design.conditions import Fact
 from ...design.evaluate import first, reads
-from ...design.ids import PLAYER, EffectId, PersonId
+from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId
 from ..cards import base, leaves_out, set_now, state_of
 from ..stages import price
@@ -23,9 +23,6 @@ SECONDS = {"hours": HOUR, None: 24 * HOUR, "days": 24 * HOUR, "nights": 24 * HOU
 """What a rate on a walk's time counts in. One with no unit is in days (format.md, "Rates")."""
 BOTH_WAYS: Mapping[Event, int] = {Event("game:crossing_one_way"): 2}
 """What happens so many times on one crossing, over the flats and back."""
-NOT_ITS_HOURS = frozenset({EffectId("iii-8/r_run_days"), EffectId("iv-2/r_trip_second"), EffectId("ii-6/r_bend_found")})
-"""The days between two runs, and the crossing that a second job in one stay is spared: item S4 brings both (EN90, EN92). The last is what
-the fog costs a cart, not how long the cart is gone (item S1). No field in the sheets tells them from a rate on the hours of every trip."""
 
 
 LOST = frozenset({"dead", "hollowed", "gone"})
@@ -164,7 +161,7 @@ def hours_of(town: Town, card: Card, seconds: int) -> tuple[Fraction, Fraction]:
 
 def _reaches(card: Card, effect: Effect) -> bool:
     at = CardTarget(card.id)
-    if effect.id in NOT_ITS_HOURS or effect.unit not in SECONDS or effect.within and any(isinstance(w, CardTarget) for w in effect.within) and at not in effect.within:
+    if effect.meant is not None or effect.unit not in SECONDS or effect.within and any(isinstance(w, CardTarget) for w in effect.within) and at not in effect.within:
         return False
     counted = [t for t in effect.each if isinstance(t, CardTarget)]
     if effect.per not in (Per.EACH, Per.STANDING) or counted and at not in counted:

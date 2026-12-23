@@ -3,10 +3,12 @@ from dataclasses import replace
 from fractions import Fraction
 from typing import Any
 
+import pytest
+
 from ashfall_app.design.cards import ByParty, Card, Member, Setting
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Not, Op, Value
-from ashfall_app.design.effects import CardTarget, Do, Effect, Flow, On, PersonTarget, Per, StateTarget
+from ashfall_app.design.effects import CardTarget, Do, Effect, Flow, Meant, On, PersonTarget, Per, StateTarget
 from ashfall_app.design.ids import PLAYER, EffectId, PersonId, StateId
 from ashfall_app.economy.cardlife.parties import Cant, Why, busy_with, party_now
 from ashfall_app.economy.cards import Wait, send, state_of, waits
@@ -151,6 +153,13 @@ def test_the_rates_on_a_walks_time_add_to_it() -> None:
         made = small(*effects, cards=(walk(crosses=crosses),), mouths=1)
         done = sent(made, A, facts={**OPEN, (Fact.STATE, "n"): 3}).run(9 * DAY)
         assert done and done.at == hours * HOUR, effects
+
+
+@pytest.mark.parametrize("meant", [Meant.BETWEEN, Meant.FLATS_AGAIN, Meant.LATE])
+def test_a_rate_that_says_which_time_it_means_leaves_the_trips_own_hours(meant: Meant) -> None:
+    rate = replace(longer("six", Do.ADD, 6, "hours", CardTarget(WALK), (CardTarget(WALK),)), meant=meant)
+    done = sent(small(rate, cards=(walk(),), mouths=1), A).run(9 * DAY)
+    assert done and done.at == 24 * HOUR
 
 
 def test_who_takes_food_along_doesnt_eat_from_the_pot() -> None:
