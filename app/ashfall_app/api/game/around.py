@@ -116,6 +116,22 @@ class Felt(Wire):
     tone: Tone
 
 
+class Camp(Wire):
+    """The camp's level, from the first one reached. It isn't among `stores`."""
+
+    title: Words
+    now: Motion
+    since: Units
+    """Where the bar starts: the amount at the level reached."""
+    to: Units | None
+    """The amount at the next level. Null: there is no next."""
+    next: Words | None
+    held_at: Units | None
+    """Where the store stops while the next level waits. Null: it doesn't wait."""
+    waits: Words | None
+    """What is said instead of `next` once the store is there."""
+
+
 class Opened(Wire):
     """What of the page has opened, in the opening. A store that hasn't isn't sent at all."""
 

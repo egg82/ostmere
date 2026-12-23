@@ -3,10 +3,11 @@
 import type { Store } from "../head/rates";
 import type { View } from "./screen";
 
-const PARTS = ["mix", "ledger", "book"] as const;
+const PARTS = ["mix", "ledger", "book", "camp"] as const;
 type Part = (typeof PARTS)[number];
 
 export function partOpen(view: View, part: Part): boolean {
+  if (part === "camp") return view.camp !== null;   // the server says when
   if (view.opened === null || view.opened.open_parts.includes(part)) return true;
   return part === "mix" && (view.mixes.length > 0 || view.orders.length > 0);
 }

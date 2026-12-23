@@ -964,6 +964,76 @@
         "title": "BookShown",
         "type": "object"
       },
+      "Camp": {
+        "additionalProperties": false,
+        "description": "The camp's level, from the first one reached. It isn't among `stores`.",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "now": {
+            "$ref": "#/components/schemas/Motion"
+          },
+          "since": {
+            "$ref": "#/components/schemas/Units",
+            "description": "Where the bar starts: the amount at the level reached."
+          },
+          "to": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Units"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The amount at the next level. Null: there is no next."
+          },
+          "next": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "held_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Units"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the store stops while the next level waits. Null: it doesn't wait."
+          },
+          "waits": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What is said instead of `next` once the store is there."
+          }
+        },
+        "required": [
+          "title",
+          "now",
+          "since",
+          "to",
+          "next",
+          "held_at",
+          "waits"
+        ],
+        "title": "Camp",
+        "type": "object"
+      },
       "Candidate": {
         "additionalProperties": false,
         "description": "Somebody who isn't in the party.",
@@ -5222,6 +5292,17 @@
             "title": "Roads",
             "type": "array"
           },
+          "camp": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Camp"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: nothing of the camp is shown yet."
+          },
           "felt": {
             "description": "The player's own needs, in the order to draw them. Empty: none is on.",
             "items": {
@@ -5349,6 +5430,7 @@
           "party_order",
           "bill",
           "roads",
+          "camp",
           "felt",
           "needs",
           "picture",

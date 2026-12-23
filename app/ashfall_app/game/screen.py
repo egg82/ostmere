@@ -13,7 +13,7 @@ from ..engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .actions import Refusal
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
-from .told import EndedView, EndView, FeltView, HomeSpoken, HurtView, Link, NoteView, OpenView, PartView, SceneView, Spoken
+from .told import CampView, EndedView, EndView, FeltView, HomeSpoken, HurtView, Link, NoteView, OpenView, PartView, SceneView, Spoken
 from .work import (
     CardChange,
     CardGroup, CardTap,
@@ -285,6 +285,7 @@ class View:
     greyed_mixes: Mapping[MixId, CardId]
     """Each with the retired card it holds (SC43)."""
     felt: tuple[FeltView, ...] = ()
+    camp: CampView | None = None
     """In the sheets' order. `needs` is what places need, and these are the player's own."""
     opened: OpenView | None = None
     """None: the opening is over, and every part of the page is open."""

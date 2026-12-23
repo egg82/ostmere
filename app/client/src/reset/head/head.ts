@@ -4,6 +4,7 @@ import { el, setText } from "../../ui/dom";
 import { noteScreen } from "../../telemetry";
 import { Layer } from "../../ui/back";
 import type { ScreenContext, View } from "../shell/screen";
+import { CampBar } from "./camp";
 import { FeltRow } from "./felt";
 import { GoalLine } from "./goal";
 import { putNotes } from "../talk/notes";
@@ -28,6 +29,7 @@ export class Head {
   readonly node = el("div", "page-head");
   private readonly goal: GoalLine;
   private readonly felt = new FeltRow();
+  private readonly camp = new CampBar();
   private readonly tiles = el("div", "head-tiles");
   /** The notes about a store stand under the tiles while the stores are folded away, and in their rows when they aren't. */
   private readonly notes = el("div", "head-notes");
@@ -55,11 +57,12 @@ export class Head {
     this.return.type = "button";
     this.return.addEventListener("click", () => { this.back(); });
     this.tiles.append(...this.cards.map((c) => c.tile), this.return);
-    this.node.append(this.goal.node, this.felt.node, this.tiles, ...this.cards.map((c) => c.card.panel), this.notes);
+    this.node.append(this.goal.node, this.felt.node, this.camp.node, this.tiles, ...this.cards.map((c) => c.card.panel), this.notes);
     if (typeof ResizeObserver !== "undefined") {
       const watch = new ResizeObserver(() => { this.measure(); });
       watch.observe(this.goal.node);
       watch.observe(this.felt.node);
+      watch.observe(this.camp.node);
       watch.observe(this.tiles);
     }
     this.unfold(null);
@@ -71,6 +74,7 @@ export class Head {
     this.shown = { view, whole, home, under };
     this.goal.draw(view, whole);
     this.felt.draw(view, whole);
+    this.camp.draw(view, whole, this.ctx.now());
     this.tiles.hidden = !whole;
     if (!whole) { this.below = null; this.unfold(null); }
     this.drawCards(view);
@@ -142,13 +146,13 @@ export class Head {
     if (!this.node.isConnected || !this.shown?.whole) return;
     const { view } = this.shown;
     if (this.asked !== view && turned(view, this.ctx.now())) { this.asked = view; void this.ctx.actions.open(); }
-    else this.drawCards(view);
+    else { this.camp.draw(view, true, this.ctx.now()); this.drawCards(view); }
   };
 
   /** The screens under it are as tall as what it leaves (css/head.css). */
   private measure(): void {
     const tall = (node: HTMLElement): number => node.getBoundingClientRect().height, style = document.documentElement.style;
     style.setProperty("--goal-h", `${tall(this.goal.node)}px`);
-    style.setProperty("--head-h", `${tall(this.goal.node) + tall(this.felt.node) + tall(this.tiles)}px`);
+    style.setProperty("--head-h", `${tall(this.goal.node) + tall(this.felt.node) + tall(this.camp.node) + tall(this.tiles)}px`);
   }
 }

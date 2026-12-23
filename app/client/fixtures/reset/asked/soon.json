@@ -856,6 +856,7 @@
   "party_order": [],
   "bill": null,
   "roads": [],
+  "camp": null,
   "felt": [],
   "needs": [],
   "picture": {
