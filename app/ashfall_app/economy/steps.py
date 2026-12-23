@@ -8,7 +8,7 @@ from ..design.cards import Due, Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import Effect
-from ..design.ids import ConsumerId, PersonId, StateId
+from ..design.ids import BeatId, ConsumerId, PersonId, StateId
 from ..design.records import Move
 from ..design.scenes.moves import Held
 from ..engine.core.ids import CardId, SkillId, StoreId
@@ -77,6 +77,9 @@ class Watched:
 @dataclass(frozen=True)
 class SeasonTurned:
     """The story has turned the season, on the visit that is ending now. After every scene of the visit and the questions it asks."""
+
+    by: BeatId | None = None
+    """The scene that did."""
 
 
 @dataclass(frozen=True)
@@ -199,8 +202,8 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 after = send(town.economy, card, people)
             case Chosen(card, setting):
                 after = chosen(town.economy, card, setting)
-            case SeasonTurned():
-                billed = paying.season_turned(town, lambda at: turned(at, True, night=False)[0])
+            case SeasonTurned(by):
+                billed = paying.season_turned(town, by, lambda at: turned(at, True, night=False)[0])
                 after, sets = billed.economy, [*sets, *billed.sets]
                 names += turned(town, True, night=False)[1]
             case VisitBegan():

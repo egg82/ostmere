@@ -3,6 +3,7 @@ anything else moves."""
 from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
+from ..economy.bill.first_day import began
 from ..economy.state import Finished
 from ..economy.steps import Dawn, Step, Stop, Watched
 from ..economy.went import went
@@ -72,7 +73,7 @@ def _dawned(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
     save = replace(save, calendar=day.calendar)
     told = steps.turn(save.story, catalogue, facts_of(save, catalogue, seam), since(save.calendar), day.visited)
     save = settled(taken_in(save, catalogue, told, seam)[1], catalogue, seam)
-    paid = calendar.paid_on(day.calendar, save.story.season.turned)
+    paid = calendar.paid_on(day.calendar, calendar.bill_day(day.calendar, save.story.season.turned, began(save.economy)))
     due = frozenset(what for what, is_so in ((Dawn.VISITED, day.visited), (Dawn.TURN, day.turn), (paid, True)) if what and is_so)
     step = seam.dawn(save.economy, catalogue, facts_of(save, catalogue, seam), due, save.seed)
     return kept(replace(save, economy=step.economy), catalogue, step, seam)

@@ -238,7 +238,7 @@ def bill() -> Iterable[Pair]:
     for (_, r), b in zip(raw()["bill"], compiled().bill, strict=True):
         want = said("bill", r)
         bare: Callable[[list[str]], list[str]] = lambda ids: [named.get(i, i) for i in ids]
-        want |= {"price": bare(r["price"]), "seasons": sorted(r["seasons"]), "pays": sorted(r["pays"])}
+        want |= {"price": bare(r["price"]), "after": bare(r.get("after", [])), "seasons": sorted(r["seasons"]), "pays": sorted(r["pays"])}
         want["unpaid"] = want.get("unpaid", {}) | {k: bare(want["unpaid"][k]) for k in ("off", "on") if k in want.get("unpaid", {})}
         if is_list(r["back"]):
             want["back"] = bare(r["back"])

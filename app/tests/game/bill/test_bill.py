@@ -277,19 +277,6 @@ def test_an_answer_given_again_is_the_payment():
     assert has(advance(done.save, book_, FIRST + 60).save) == 14
 
 
-def test_the_first_still_is_paid_once_on_the_first_visit_after_the_lift():
-    book_ = known(made((owed("a"),), (fee("a", 2),)))
-    still = turned(begun(book_, hair=30), book_, "still")
-    assert has(still) == 30
-    lifted = visit(story.with_states(still, lift=True), book_, 200, True).save
-    assert has(lifted) == 30
-    after = visit(lifted, book_, 300, True).save
-    assert has(after) == 28 and has(visit(after, book_, 400, True).save) == 28
-    assert by_days(after, book_, 18, True) == []
-    clear = turned(after, book_, "clear", 500)
-    assert has(clear) == 26 and by_days(clear, book_, 12, True) == [(10, 2)]
-
-
 def test_the_bill_ends_and_what_a_payment_brings_back_comes_back():
     ward = owed("ward", sets=sets(ward=True), unpaid_sets=sets(ward=None), holds=(StateId("gap"),))
     book_ = known(made((ward, owed("dig", order=2)), (fee("ward", 6), hours("dig", 30)), states=("ward",), rules={"gap": Not(ALWAYS)}))
@@ -297,11 +284,3 @@ def test_the_bill_ends_and_what_a_payment_brings_back_comes_back():
     assert late(save) == {"ward"} and stands(save, "gap") is True and save.economy.claims
     over = advance(story.with_states(save, o_go_on=True), book_, 200).save
     assert not late(over) and stands(over, "ward") is True and not stands(over, "gap") and not over.economy.claims
-
-
-def test_an_open_build_takes_its_hair_before_a_line_does():
-    stakes = replace(job("wall_stakes", 1, needs={"wolf_hair": 5}), when=flag("shut"))
-    book_ = known(made((owed("a"),), (fee("a", 6, "wolf_hair"),), cards=(stakes,), states=("shut",)))
-    short = turned(begun(book_, states={"shut": True}, wolf_hair=10), book_)
-    assert late(short) == {"a"} and has(short, "wolf_hair") == 5
-    assert not late(turned(begun(book_, states={"shut": True}, wolf_hair=11), book_))

@@ -5,6 +5,7 @@ from dataclasses import dataclass, replace
 from ..design.catalogue import Catalogue
 from ..economy.steps import CardsShown, Change, LightCame, RaidsTold, SeasonTurned, VisitBegan
 from ..story import steps
+from ..story.reading import SEASON
 from ..story.state import Progress, Result, Said, Scene
 from ..story.steps import Arrival, Told
 from . import blanks
@@ -50,7 +51,8 @@ def visit(save: Save, catalogue: Catalogue, now: int, asks: Asks, seam: Seam) ->
         told.append(step)
         progress = step.progress
     if save.story.season.turns != turns:
-        save = _applied(save, catalogue, (SeasonTurned(),), seam)
+        by = next((s.beat for t in reversed(told) for s in t.scenes if SEASON in catalogue.beats[s.beat].sets), None)
+        save = _applied(save, catalogue, (SeasonTurned(by),), seam)
     save = _shown(save, catalogue, look.began, seam)
     return LookedIn(save, look.began, calendar.away, told[0].home, tuple(s for t in told for s in t.scenes),
                     tuple(r for t in told for r in t.results), tuple(line for t in told for line in t.lines),

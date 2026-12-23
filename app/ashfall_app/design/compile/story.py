@@ -40,7 +40,8 @@ def beat(src: Source, at: str, r: Json) -> Beat:
                 r.get("repeats", False), StateId(r["says"]) if "says" in r else None, people(r, "waits_for"), src.moves(r),
                 tuple((src.when(c["when"]), CardId(c["card"])) for c in r.get("reopens", ())),
                 tuple(Clear(src.when(c["when"]), BeatId(c["scene"]), tuple(StateId(s) for s in c["states"]))
-                      for c in r.get("clears", ())), both(*src.hushed.get(at, ())))
+                      for c in r.get("clears", ())), both(*src.hushed.get(at, ())),
+                src.when(r["bill_from"]) if "bill_from" in r else None)
 
 
 class Questions:

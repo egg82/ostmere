@@ -97,6 +97,8 @@ class Beat:
     hush: Condition = ALWAYS
     """That no later stretch's `hushes` state holds (EN12). Apart from `when`, since a result still waits for a scene that is
     only hushed (EN22)."""
+    bill_from: Condition | None = None
+    """What the bill of the season that this scene turns waits for. None: it is taken at the turn."""
 
 
 class Slot(Enum):

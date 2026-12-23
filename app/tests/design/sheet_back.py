@@ -76,7 +76,8 @@ def beat(b: Beat) -> Said:
     return {"id": b.id, "when": when(b.when), "hush": when(b.hush), "lands": lands, "light": b.light, "who": list(b.who), "place": b.place,
             "backdrop": b.backdrop, "sets": sets(b.sets), "at_once": b.at_once, "repeats": b.repeats, "says": b.says,
             "waits_for": list(b.waits_for), "reopens": [{"when": when(w), "card": c} for w, c in b.reopens],
-            "clears": [{"when": when(c.when), "scene": c.scene, "states": list(c.states)} for c in b.clears], **moves(b.moves)}
+            "clears": [{"when": when(c.when), "scene": c.scene, "states": list(c.states)} for c in b.clears],
+            "bill_from": b.bill_from and when(b.bill_from), **moves(b.moves)}
 
 
 def answer(a: Answer) -> Said:
@@ -169,7 +170,7 @@ def bill(b: BillLine) -> Said:
     unpaid = {"sets": sets(b.unpaid_sets), "off": list(b.off), "on": list(b.on), "holds": list(b.holds)}
     return {"id": b.id, "price": list(b.price), "joins": when(b.joins), "leaves": b.leaves and when(b.leaves),
             "seasons": sorted(b.seasons), "pays": sorted(p.value for p in b.pays), "order": b.order, "unpaid": unpaid, "back": back,
-            "sets": sets(b.sets)}
+            "sets": sets(b.sets), "after": list(b.after)}
 
 
 def blank(b: Blank) -> Said:
