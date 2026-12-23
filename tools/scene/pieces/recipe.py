@@ -1,6 +1,9 @@
-"""Recipes as data. A piece is a table of states, and a state is its layers from the back to the front:
+"""Recipes as data. A piece is a table of states, and a state is its layers from the back to the front, or a drawing.
 
     "1 | sub 0 0 8 8 | ramp iron | at 4 2"
+    { rows = ".oo. obbo", o = "outline", b = "hide2" }
+
+A drawing's rows are parted by spaces or line ends: a letter is a pixel of the ink the table gives it, a dot is clear.
 
 Positions count from the state's own corner, clear edges and all (a layer
 placed left of it or above it moves the corner); only what is written out is trimmed.
@@ -19,6 +22,7 @@ from pieces.ops import OPS, corner
 from pieces.palette import INKS, RAMPS
 
 States = dict[str, Image.Image]
+State = str | Sequence[str] | Mapping[str, str]
 Placed = tuple[Image.Image, int, int]
 NAMES = {"ink": INKS, "ramp": RAMPS}
 """What an operation's word may be, by the name of its parameter."""
@@ -40,6 +44,19 @@ def shape(words: list[str]) -> Placed:
     else:
         draw.ellipse(box, fill=ink if kind == "oval" else None, outline=ink)
     return img, 0, 0
+
+
+def drawing(table: Mapping[str, str]) -> Image.Image:
+    """A small picture set down pixel by pixel."""
+    lines = table["rows"].split()
+    if len({len(line) for line in lines}) != 1:
+        raise ValueError(f"a drawing's rows differ in length: {[len(line) for line in lines]}")
+    img = Image.new("RGBA", (len(lines[0]), len(lines)))
+    for y, line in enumerate(lines):
+        for x, letter in enumerate(line):
+            if letter != ".":
+                img.putpixel((x, y), (*INKS[table[letter]], 255))
+    return img
 
 
 def words_for(op: Callable[..., Image.Image], words: Sequence[str]) -> list[int | float | str]:
@@ -76,7 +93,7 @@ def stack(layers: Sequence[Placed]) -> Image.Image:
     return out
 
 
-def states(recipe: Mapping[str, str | Sequence[str]], parts: Sequence[Image.Image], others: Mapping[str, States],
+def states(recipe: Mapping[str, State], parts: Sequence[Image.Image], others: Mapping[str, States],
            drawn: States | None = None) -> States:
     """Every state of a piece, its steps too. `drawn` are the ones a function has made already."""
     done: States = dict(drawn or {})
@@ -87,5 +104,8 @@ def states(recipe: Mapping[str, str | Sequence[str]], parts: Sequence[Image.Imag
         piece, _, state = name.rpartition(".")
         return others[piece][state] if piece else done[name]
     for name, layers in recipe.items():
-        done[name] = stack([layer(t, find) for t in ([layers] if isinstance(layers, str) else layers)])
+        if isinstance(layers, Mapping):
+            done[name] = drawing(layers)
+        else:
+            done[name] = stack([layer(t, find) for t in ([layers] if isinstance(layers, str) else layers)])
     return done

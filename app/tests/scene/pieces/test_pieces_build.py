@@ -12,7 +12,8 @@ sys.path.insert(0, str(SCENE))
 from pieces import build   # tools/scene, on the path from the line above
 from pieces.forms import FORMS
 from pieces.ops import OPS
-from pieces.recipe import SHAPES, layer, states, words_for
+from pieces.palette import INKS
+from pieces.recipe import SHAPES, drawing, layer, states, words_for
 
 RED, BLUE = (200, 20, 20, 255), (20, 20, 200, 255)
 
@@ -63,11 +64,22 @@ def test_a_layer_placed_past_the_corner_moves_it(packs: Path):
     assert made.size == (4, 2) and made.getpixel((2, 0)) == RED
 
 
+def test_a_drawing_is_its_letters_and_must_be_square_cornered():
+    img = drawing({"rows": "a. .b", "a": "black", "b": "white"})
+    assert [img.getpixel((x, y)) for x, y in ((0, 0), (1, 0), (1, 1))] == [(*INKS["black"], 255), (0, 0, 0, 0), (*INKS["white"], 255)]
+    with pytest.raises(ValueError, match="differ in length"):
+        drawing({"rows": "a ab", "a": "black", "b": "white"})
+
+
 def recipe_problems(piece: str, recipe: build.Recipe, n_parts: int, drawn: bool, book: dict[str, build.Recipe]) -> list[str]:
     """What is wrong in a recipe that can be told without the art: what a layer starts from, and its operations' words."""
     out: list[str] = []
     seen: set[str] = set()
     for name, layers in recipe.items():
+        if isinstance(layers, dict):
+            drawing(layers)
+            seen.add(name)
+            continue
         for text in [layers] if isinstance(layers, str) else layers:
             first, *steps = [s.split() for s in text.split("|")]
             other, _, state = first[0].rpartition(".")
