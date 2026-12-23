@@ -65,10 +65,12 @@ export class Editing {
     return [{ kind: "save_mix", mix, name, parts: kept(this.draft.now) }, { kind: "run_mix", owner: this.day.owner, mix }];
   }
 
-  tiles(): Shown[] {
+  /** `after`: the server's word on the edit, whose waste then takes the place of today's. */
+  tiles(after: Wire["Preview"] | null): Shown[] {
     const { view, mix, day } = this;
     const parts = this.draft.now;
-    const full = day.running === mix.mix ? day.full : [];
+    const runs = day.running === mix.mix || after !== null && mix.mix !== day.active && day.running === day.active;   // picked, and no rule over it
+    const full = !runs ? [] : after ? after.rows_full.find((r) => r.owner === day.owner)?.full ?? [] : day.full;
     return partsShown(view, mix, parts, this.showing).map((ref) => {
       const at = parts.findIndex((p) => keyOf(refOf(p)) === keyOf(ref));
       const waste = ref.kind === "card" ? full.find((w) => w.card === ref.id) ?? null : null;

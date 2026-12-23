@@ -65,5 +65,18 @@
  "bar": {
   "claims": [],
   "hands": null
- }
+ },
+ "rows_full": [
+  {
+   "owner": "player",
+   "full": [
+    {
+     "card": "c04",
+     "store": "s04",
+     "name": "marbles",
+     "wasted": 900
+    }
+   ]
+  }
+ ]
 }

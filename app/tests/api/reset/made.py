@@ -226,8 +226,9 @@ def small_mix(share: int = 5000) -> r.Shown:
         landings=largest_mix().view.landings[:1])
 
 
-def preview(bar: d.DayBar) -> r.Preview:
-    return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=bar, stores_after=[
+def preview(bar: d.DayBar, wasted: int) -> r.Preview:
+    waste = d.Waste(card="c04", store="s04", name="marbles", wasted=wasted)
+    return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=bar, rows_full=[r.RowFull(owner=day(0).owner, full=[waste])], stores_after=[
         r.StoreAfter(store=s.store, rate=s.now.rate + 150, fills_at=None if s.fills_at is None else s.fills_at - 900, empties_at=s.empties_at)
         for s in stores()], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])])
 
@@ -314,7 +315,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "questions": questions, "thirty_cards": thirty_cards, "one_new_card": one_new_card, "largest_mix": largest_mix,
     "home_after_60_days": home_after_60_days, "places": places, "forty_people": forty_people, "close_end": close_end,
     "scene_night": lambda: scene_light(Light.NIGHT), "scene_morning": lambda: scene_light(Light.MORNING),
-    "scene_day": lambda: scene_light(Light.DAY), "catching_up": catching_up, "preview": lambda: preview(largest_mix().view.bar), "mixes/small_after": lambda: preview(small_mix().view.bar),
+    "scene_day": lambda: scene_light(Light.DAY), "catching_up": catching_up, "preview": lambda: preview(largest_mix().view.bar, 1600), "mixes/small_after": lambda: preview(small_mix().view.bar, 900),
     "mixes/small": small_mix, "mixes/small_changed": lambda: small_mix(4000),
     "party": lambda: r.PartyShown(kind="party", party=party()), "party_unknown_odds": lambda: r.PartyShown(kind="party", party=party(False)),
     "asked/soon": lambda: questions(soon=True), "asked/answered": lambda: answered("q1"),

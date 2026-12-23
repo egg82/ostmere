@@ -67,7 +67,7 @@ assert.equal(shares(p)[2], "7.3%", "a drag is undone whole");
 await wait(200);
 assert.equal(p.server.asked.length, 0, "nothing is saved while editing");
 assert.equal(one(p, ".goal-name").parentElement!.querySelector(".change")!.textContent, "now in 3 days \u2192  after in 2 days");
-assert.ok(one(p, ".effect-full").textContent.includes("Full: marbles, 1.6 marbles an hour wasted"));
+assert.ok(one(p, ".effect-full").textContent.includes("Full: marbles, 0.9 marbles an hour wasted"), "the waste is the edit's, not today's");
 
 // leaving keeps the draft; saving sends it once, and there is nothing left to save
 press(button(p, "\u2039"));

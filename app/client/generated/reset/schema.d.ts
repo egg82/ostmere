@@ -788,6 +788,11 @@ export interface components {
             /** Landings */
             landings: components["schemas"]["Landing"][];
             bar: components["schemas"]["DayBar"];
+            /**
+             * Rows Full
+             * @description What would be wasted, for every row that wastes anything. A row that isn't here wastes nothing.
+             */
+            rows_full: components["schemas"]["RowFull"][];
         };
         PreviewReply: components["schemas"]["Preview"] | components["schemas"]["Refused"] | components["schemas"]["CatchingUp"];
         /**
@@ -882,6 +887,15 @@ export interface components {
             loses: components["schemas"]["Amount"][];
             /** Guards */
             guards: components["schemas"]["Guard"][];
+        };
+        /**
+         * RowFull
+         * @description The cards of one row whose store would be full.
+         */
+        RowFull: {
+            owner: components["schemas"]["Id"];
+            /** Full */
+            full: components["schemas"]["Waste"][];
         };
         /**
          * Rule

@@ -195,7 +195,7 @@ export class MixPage implements Screen {
     if (!now) return;
     const { view, mix, day, draft } = now;
     const { after } = this.forecast;
-    const tiles = now.tiles();
+    const tiles = now.tiles(after);
     if (!tiles.some((t) => this.chosen && keyOf(t.ref) === keyOf(this.chosen))) this.chosen = tiles[0]?.ref ?? null;
     const on = this.chosen, key = on && keyOf(on);
     const mine = day.owner === view.days[0]?.owner;
