@@ -18,12 +18,15 @@ from .plan import FOOD, Plan
 from .settling.day import Day
 from .shares import NONE, Table, Worker
 from .limits.held import EMPTY
-from .stores import DRY_WOOD, MEALS, POT_STANDS, Town, amount_in, is_out, tonight
+from .limits.inside import inside
+from .stores import DRY_WOOD, EATS, MEALS, POT_STANDS, Town, amount_in, is_out, mouths, tonight
 
 WEEK = 7 * 86_400
 CHITIN = StoreId("chitin")
 LEAST_ANSWERS = 4
 """Before a way of answering is one (EN82)."""
+LEAST_BURNED = 10
+"""Meals (ruling 504)."""
 FULL = "full:"
 """A tally by store: when it last became full. Absent while it isn't."""
 UNLIT = "unlit:"
@@ -151,6 +154,13 @@ def _lean(seen: Seen) -> bool:
     return amount_in(seen.town.economy, DRY_WOOD) < _two_days(seen)
 
 
+def _bare(seen: Seen) -> bool:
+    """Ruling 504: a day's food or less inside, or a fire there would take fewer than LEAST_BURNED meals. Only a scene that a visit
+    brings reads it, and a visit works every count out afresh, so it has no turns."""
+    found = inside(seen.town, MEALS)
+    return found is None or found.there <= mouths(seen.town) * EATS * 24 * QUANTITY_SCALE or found.goes < LEAST_BURNED * QUANTITY_SCALE
+
+
 def _full_for_a_week(seen: Seen, store: StoreId) -> bool:
     since = seen.town.economy.tallies.get(FULL + store)
     return since is not None and seen.town.economy.time - since >= WEEK
@@ -221,6 +231,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "stores_hold": Row(_holds),
     "stores_full": Row(lambda seen: seen.full.issuperset(FOOD)),
     "chitin_full": Row(lambda seen: _full_for_a_week(seen, CHITIN)), "other_full": Row(_other_full),
+    "larder_bare": Row(_bare),
     "store_week": Row(lambda seen: any(_full_for_a_week(seen, s) for s in FOOD)),
     "plays_no": Row(_mostly("no")), "plays_left": Row(_mostly("left")), "tally_mixed": Row(_mixed),
     BAR_FULL: Row(lambda seen: BAR_FULL in seen.town.economy.tallies or is_full(seen.workers)),
@@ -240,7 +251,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E10": ("shelves_full", "oil_short", "oil_full", "relay_short", "runs_down"),
     "S1": ("raid_took_pelts", "raid_took", "cart_lost", "cart_gone", "carts_gone", "poles_gone", "post_raided", "camp_raided",
            "watch_raided", "house_raided", "cart_size"),
-    "S2": ("watch_full", "spare_kept", "order_short", "road_slack", "road_stretched", "causeway_dark", "larder_bare"),
+    "S2": ("watch_full", "spare_kept", "order_short", "road_slack", "road_stretched", "causeway_dark"),
     "S3": ("post_fuel", "old_oil_gone", "oil_nights", "lamps_bound", "lamps_plain"),
     "S4": ("walked_out", "below_far", "pelts_short", "game:furthest_paces"), "S5": ("hand_past",),
     "S7": ("trouble_now", "trouble_who", "night_sleeper", "road_cleared"),

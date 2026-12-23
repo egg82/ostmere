@@ -172,6 +172,12 @@ class Working:
                 story = replace(story, season=replace(story.season, turned=self.now, turns=story.season.turns + 1))
             self.change(replace(story, states={**story.states, **new}), (*names, *((Fact.STATE, name) for name in new)))
 
+    def keep(self, names: Iterable[StateId]) -> None:
+        """Those states stay for good as they are now, as if a rule of theirs had stopped (EN9)."""
+        new = {name: self._now_is(name) for name in names if name not in self.story.fixed}
+        if new:
+            self.change(replace(self.story, fixed={**self.story.fixed, **new}), ((Fact.STATE, name) for name in new))
+
     def play(self, beat: BeatId, stamp: bool) -> None:
         """The scene counts as seen, from today if `stamp`."""
         if stamp:

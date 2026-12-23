@@ -9,9 +9,9 @@ from ...design.ids import EffectId, StateId
 from ...design.saying.sums import Answer, NoNumber
 from ...design.saying.words import words
 from ...design.scenes.landing import stage_name
-from ...design.scenes.moves import Held, comes_to, in_part
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
+from ..limits.inside import inside
 from ..limits.pools import left_standing
 from ..plan import HOURS
 from ..state import CardState
@@ -121,12 +121,9 @@ def _trees(town: TownAsked) -> Answer:
 
 def _saved(town: TownAsked) -> Answer:
     """What the scene that takes from inside a part of the food leaves of what is there."""
-    held = Held(amount_in(town.at.town.economy, MEALS), None)
-    take = next((m for beat in town.catalogue.beats.values() for m in beat.moves if m.inside and m.store == MEALS), None)
-    there = None if take is None else in_part(take, held, town.catalogue.effects, town.facts)
-    if there is None or take is None:
+    if (found := inside(town.at.town, MEALS)) is None:
         raise NoNumber("nothing says what is inside")
-    return Fraction(there + comes_to(take, held, inside=there), QUANTITY_SCALE)
+    return Fraction(found.there - found.goes, QUANTITY_SCALE)
 
 
 def _iron_would_make(town: TownAsked) -> Answer:

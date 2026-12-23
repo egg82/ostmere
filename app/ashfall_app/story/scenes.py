@@ -98,6 +98,7 @@ def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Playe
     lines, first, work = _lines(beat, before), beat.id not in before.story.seen, before.copy()
     applied, states = (*(line.sets for line in lines), beat.sets), work.story.states
     named = frozenset(name for sets in applied for name in sets)
+    work.keep(_counts_of_a_place(beat, before))
     for sets in applied:
         work.put(sets)
     work.play(beat.id, first)
@@ -112,6 +113,13 @@ def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Playe
         story, now = work.story, isinstance(beat.lands, OnInstant)
         work.change(replace(story, landed=(*story.landed, scene)) if now else replace(story, unshown=(*story.unshown, scene)))
     return Played(work, scene, (*moves, *reopened))
+
+
+def _counts_of_a_place(beat: Beat, work: Working) -> list[StateId]:
+    """What the game counts that a take from inside a place goes by. Both the take and what the scene sets can end the place, so a
+    later line could no longer tell what it was."""
+    return [state for move in beat.moves if move.inside for fact, name in sorted(move.when.reads)
+            if fact is Fact.STATE and work.catalogue.states[state := StateId(name)].measured]
 
 
 def _can_play(beat: Beat, work: Working, after_night: bool) -> bool:
