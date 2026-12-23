@@ -52,12 +52,16 @@ def retired_in(town: Town, mix: MixId) -> tuple[CardId, ...]:
 
 
 def retired(town: Town, card: CardId) -> bool:
+    if card in town.plan.heirs:
+        return town.facts.holds(town.plan.heirs[card][0])
     work = town.plan.catalogue.cards[card].standing
     return work is not None and work.retired_by is not None and town.facts.holds(work.retired_by)
 
 
 def share_to(town: Town, card: CardId) -> CardId | None:
     """The card that has the share of one that is retired, None where the share stands idle."""
+    if card in town.plan.heirs:
+        return town.plan.heirs[card][1]
     work = town.plan.catalogue.cards[card].standing
     return first(work.share_to, town.facts.holds) if work else None
 

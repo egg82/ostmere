@@ -6,8 +6,10 @@ from functools import cached_property, lru_cache
 
 from ..design.cards import Again, Card
 from ..design.catalogue import Catalogue
+from ..design.conditions import Condition
 from ..design.effects import CardTarget, Do, Effect, Flow, Holder, Measured, On, Per, PlaceTarget, StoreTarget
 from ..design.ids import EffectId, PlaceId, StateId
+from ..design.parts.carried import Keeps
 from ..engine.core.ids import CardId, StoreId
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_once
@@ -42,6 +44,11 @@ class Plan:
             for older in effect.takes_over:
                 out[older] = (*out.get(older, ()), effect)
         return out
+
+    @cached_property
+    def heirs(self) -> Mapping[CardId, tuple[Condition, CardId]]:
+        """Who gets the share of a card that outlives its stretch, and from when."""
+        return {CardId(r.id): (r.until, CardId(r.to)) for r in self.catalogue.carried if r.keeps is Keeps.OUTLIVES and r.to and r.until}
 
     @cached_property
     def even(self) -> tuple[Effect, ...]:

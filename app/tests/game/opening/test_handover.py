@@ -10,7 +10,8 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found
-from ashfall_app.design.compile.carried import carries, carry, unknown
+from ashfall_app.design.compile.carried import carries
+from ashfall_app.design.compile.checks_names import names
 from ashfall_app.design.compile.source import Source, read
 from ashfall_app.design.conditions import ALWAYS, Not
 from ashfall_app.design.effects import SkillTarget
@@ -19,6 +20,7 @@ from ashfall_app.design.evaluate import first
 from ashfall_app.design.ids import PLAYER, BeatId, CrewId, EffectId, PersonId, StateId, StretchId
 from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.design.targets import Targets
+from ashfall_app.economy.hands.mixes import shares_of
 from ashfall_app.economy.hands.people import in_town
 from ashfall_app.economy.skills.tops import NEW, reach, speed
 from ashfall_app.economy.state import CardShare, CardState, Day, Learned, Mix, MixRule, Otherwise, StoreLevel
@@ -32,8 +34,8 @@ from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.story.state import Answered, Reply, Since
 from tests.design.design_sheets import SHEETS
-from tests.design.opening.opening_sheets import OPENING, with_the_opening
-from tests.game.opening import plays, player
+from tests.design.opening.opening_sheets import with_the_opening
+from tests.game.opening import plays
 
 SRC = Source({"stretch": [], "states": []}, Targets((), known({})))
 SKILLS = {SkillId(s) for s in ("crafting", "building", "combat", "arcana")}
@@ -45,18 +47,18 @@ ASKED = OfferId("o_cart_opening")
 FIRST = 40_000
 """The first dawn: before the end of one play and after that of the others."""
 PLAYS = tuple(plays.heads())
-OWED_ROWS = tuple(json.loads(line) for line in (OPENING / "carried-owed.jsonl").read_text().splitlines())
-OUTLIVES = tuple(r for r in OWED_ROWS if r["keeps"] == "outlives")
-"""These name what is there, but the check of names lets no record read a later stretch, and each does in its `until`."""
 MAINS: dict[str, str] = {"scavenge": "scavenge_opening"}
 BUILT = ("build_shelter", "build_woodstack", "build_lean_to", "build_larder", "build_smoke_rack", "give_stool", "set_snare")
 
 
 @cache
 def made() -> Catalogue:
-    """The opening as far as its sheets go, with the two flags of the fifth sha."""
+    """The opening as far as its sheets go, with the two flags of the fifth sha, and cook_pot without the later cards that
+    take its share."""
     found = {path: text for path, text in with_the_opening().items() if "/" not in path or path.split("/")[0] in ("i-0", "i-1")}
-    found["i-0/carried.jsonl"] += "".join(json.dumps(r) + "\n" for r in OUTLIVES)
+    play = [json.loads(line) for line in found["i-1/play.jsonl"].splitlines()]
+    pot = {"retired_by", "share_to"}
+    found["i-1/play.jsonl"] = "\n".join(json.dumps({k: v for k, v in r.items() if r["id"] != "cook_pot" or k not in pot}) for r in play)
     got, _ = compile_found(found)
     flags = {StateId(s): StateDef(StateId(s), StateKind.FLAG, (), None, None) for s in ("old_bed", "old_screen")}
     top = got.effects[EffectId("i-0/scavenging_top_2")]
@@ -192,6 +194,13 @@ def acts(name: str) -> Callable[[str], None]:
     return check
 
 
+def fire(play: str) -> None:
+    """The one rate until the hand-over, the other from it."""
+    was, now = (facts_of(save, made(), Seam()) for save in pair(play))
+    old, new = (made().effects[EffectId(name)].when for name in ("i-0/need_fire", "i-1/r_camp_fire"))
+    assert (was.holds(old), was.holds(new), now.holds(old), now.holds(new)) == (True, False, False, True)
+
+
 def news(play: str) -> None:
     was, now = pair(play)
     assert now.story.states[StateId("cart_news")] is True
@@ -265,7 +274,7 @@ CHECKS: dict[str, Callable[[str], None]] = {
     "clay, pelts, poles, stakes, pale_ash, fat": never_touched("clay", "pelts", "poles", "stakes", "pale_ash", "fat"),
     "scavenging, woodcutting, foraging, cooking": levels,
     "crafting, building, combat, arcana": never_touched("crafting", "building", "combat", "arcana"),
-    "gathering speed": as_the_sheets_say, "what the fire burns": acts("i-0/need_fire"),
+    "gathering speed": as_the_sheets_say, "what the fire burns": fire,
     "what people eat": acts("i-0/need_eating"), "mix and standing orders": rules,
     "cold, hungry and tired": absent("hungry", "warmth", "fullness", "energy"), "night clocks": absent("evening", "night", "evening_2", "night_2"),
     "woodcutting, gather_wood": is_same_share(("gather_wood", "woodcutting", "n1_cut", "n1_gather"), "cut_wood"),
@@ -345,11 +354,25 @@ def test_two_cards_that_become_one_bring_both_shares_and_cook_roots_keeps_its_ow
     assert shares(now, "two") == {"cut_wood": 5_000, "cook_roots": 1_000}
 
 
-def test_a_row_that_waits_names_what_the_opening_has_not_got() -> None:
-    """As its record comes, a row moves to carried.jsonl."""
-    got, _ = player.catalogue()
-    ids = {"state": got.states, "store": got.stores, "card": got.cards, "rate": {e.rpartition("/")[2] for e in got.effects}}
-    assert OWED_ROWS and [r["id"] for r in OWED_ROWS if r not in OUTLIVES and not unknown(carry(SRC, "i-0", r), ids)] == []
+def test_the_pot_takes_the_share_of_cook_roots_once_it_stands() -> None:
+    """The two go on until then, and what they wait for is a later stretch's (cook_roots, n1_eating)."""
+    was = before("base")
+    now = over(replace(was, economy=replace(was.economy, mixes=(Mix(MixId("both"), "both", (
+        CardShare(CardId("cook_roots"), 2_500), CardShare(CardId("woodcutting"), 7_500))),))))
+    mix = MixId("both")
+    for stage, card in ((0, "cook_roots"), (1, "cook_pot")):
+        economy = replace(now.economy, cards={**now.economy.cards, CardId("cook_pot"): CardState(stage=stage)})
+        town = Seam().town(economy, made(), facts_of(replace(now, economy=economy), made(), Seam()))
+        assert shares_of(town, mix)[CardId(card)] == Fraction(1, 4) and len(shares_of(town, mix)) == 2
+
+
+def test_only_a_carried_until_may_read_a_later_stretch_and_it_must_be_there() -> None:
+    assert [p for p in names(made()) if "cook_pot" in p] == []
+    (row,) = (r for r in made().carried if r.id == "need_eating")
+    other = replace(made(), carried=tuple(r for r in made().carried if r is not row))
+    assert [p for p in names(other) if "cook_pot" in p] == ["i-0/need_eating: reads stage:cook_pot, which a later stretch has"]
+    lost = replace(made(), carried=(*made().carried, replace(row, id="cook_roots", until=SRC.when("stage:nothing>=1"))))
+    assert "i-0/carried/cook_roots: reads stage:nothing, which isn't there" in list(names(lost))
 
 
 def test_the_compiler_refuses_a_row_that_names_nothing() -> None:

@@ -21,7 +21,7 @@ def unknown(row: Carry, ids: Mapping[str, Collection[str]]) -> tuple[str, ...]:
         Keeps.STORE: [(row.id, ("store",)), (row.to or "", ("store",))], Keeps.CARD: [(row.id, ("card",))],
         Keeps.SHARE: [(row.id, ("card",)), (row.to or "", ("card",))],
         Keeps.BUILD: [(row.id, ("card",)), *((s, ("store",)) for s in row.back)],
-        Keeps.OUTLIVES: [(row.id, ("card", "rate"))],
+        Keeps.OUTLIVES: [(row.id, ("card", "rate")), *(((row.to, ("card",)),) if row.to else ())],
     }
     return tuple(name for name, kinds in asked[row.keeps] if all(name not in ids[kind] for kind in kinds))
 

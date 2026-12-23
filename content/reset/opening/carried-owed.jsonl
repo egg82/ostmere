@@ -1,2 +1,0 @@
-{"keeps": "outlives", "id": "cook_roots", "until": "stage:cook_pot>=1"}
-{"keeps": "outlives", "id": "need_eating", "until": "stage:cook_pot>=1"}

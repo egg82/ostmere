@@ -7,8 +7,8 @@ from tests.design.design_sheets import SHEETS
 from tests.design.test_compile_sheets import files
 
 OPENING = SHEETS.parent / "opening"
-OWED = ("owed.jsonl", "carried-owed.jsonl")
-"""Read by no compiler: what no sheet has a field for, and rows of carried.jsonl that name what the opening hasn't got yet."""
+OWED = ("owed.jsonl",)
+"""Read by no compiler: what no sheet has a field for."""
 type Row = dict[str, Any]
 
 
