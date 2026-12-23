@@ -1,0 +1,37 @@
+"""Compile the sheets to the one file the game loads (ashfall_app/catalogue_file.py). Needs only the standard library.
+
+    python -m tools.compile_sheets [SHEETS] [OUT]      # from app/; content/reset/sheets to ashfall_app/build/catalogue.jsonl
+
+Exits 1 with every fault, and writes nothing, when the sheets don't compile.
+"""
+import sys
+from pathlib import Path
+
+from ashfall_app.catalogue_file import CATALOGUE
+from ashfall_app.design.catalogue import CatalogueError
+from ashfall_app.design.codec import dump
+from ashfall_app.design.compile.build import compile_sheets
+
+SHEETS = Path(__file__).resolve().parents[2] / "content" / "reset" / "sheets"
+
+
+def main(args: list[str]) -> int:
+    sheets = Path(args[0]) if args else SHEETS
+    out = Path(args[1]) if len(args) > 1 else CATALOGUE
+    files = {str(p.relative_to(sheets)): p.read_text(encoding="utf-8") for p in sorted(sheets.rglob("*.json*"))}
+    if not files:
+        print(f"{sheets}: no sheets", file=sys.stderr)
+        return 1
+    try:
+        text = dump(compile_sheets(files))
+    except CatalogueError as fault:
+        print(*fault.problems, f"{len(fault.problems)} faults, nothing written", sep="\n", file=sys.stderr)
+        return 1
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text, encoding="utf-8")
+    print(f"{len(files)} files compiled to {out}, {len(text.encode()) / 1e6:.1f} MB")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -8,8 +8,8 @@ from typing import TYPE_CHECKING
 
 from sheet_model import Record, Sheet, shared
 
-from sums.index import Bad, Index
-from sums.language import parse
+from ashfall_app.design.sum_index import Bad, Index
+from ashfall_app.design.sum_language import parse
 
 if TYPE_CHECKING:
     from sheet_check import Names
