@@ -61,7 +61,7 @@ def _pool(key: Key, against: set[str], built: Design) -> Pool:
             return near or counts, counts
         every: list[Value] = [None, True, False] if state.kind is StateKind.FLAG else [None, *state.values]
         return ([None, *sorted(against)] if state.kind is StateKind.CHOICE and against else every), every
-    if kind in ("days", "visited"):
+    if kind in ("days", "visited", "sign"):
         return [None, *near], [None, *counts]
     if kind in ("stage", "party"):
         return near or counts, counts

@@ -18,6 +18,10 @@ NOT_YET = both(seen("sign"), Atom(Fact.STATE, "season", Op.IS_NOT, "winter"))
 
 
 def after(days: int) -> Condition:
+    return Atom(Fact.SIGN, "sign", Op.AT_LEAST, days)
+
+
+def plain(days: int) -> Condition:
     return Atom(Fact.DAYS, "sign", Op.AT_LEAST, days)
 
 
@@ -62,6 +66,27 @@ def test_a_count_that_runs_out_while_the_player_is_away_waits_for_a_visit_on_its
 def test_a_visit_on_the_last_day_is_enough_whatever_was_missed_before_and_after() -> None:
     made = book()
     assert went(signed(made), made, 1, 1, 9) == [["old"], [], ["turning"]]
+
+
+@pytest.mark.parametrize(("gaps", "turns_on"), [((1, 1, 1, 1), 3), ((2, 3, 1), 5), ((2, 1, 5), 3), ((5, 1), 6), ((5, 5), 10), ((1, 1, 40), 42)])
+def test_it_turns_on_the_day_the_sheets_reader_turns_it(gaps: tuple[int, ...], turns_on: int) -> None:
+    """The days and answers of the reader's own table, tests/tools/reset/test_reset_sheets_pace.py."""
+    made = book()
+    played = went(signed(made), made, *gaps)
+    assert [sum(gaps[:n + 1]) for n, got in enumerate(played) if "turning" in got] == [turns_on]
+
+
+def test_days_is_plain_in_a_scene_that_turns_the_season() -> None:
+    """Three days have passed, however few of them the player saw."""
+    made = book(plain(3))
+    assert went(signed(made), made, 1, 4) == [["old"], ["turning"]]
+    assert signed(made).story.season.ends_dawn is None
+
+
+def test_a_states_rule_may_count_by_a_sign() -> None:
+    made = catalogue((beat("sign"), beat("told", flag("due"), light=True)),
+                     states=(state("due", rule=after(3)),))
+    assert went(signed(made), made, 1, 4, 0, 1) == [[], [], [], ["told"]]
 
 
 def test_the_count_sits_until_the_old_seasons_scene_has_played() -> None:
