@@ -2969,6 +2969,14 @@
     "text": "Delete rule"
    },
    {
+    "word": "rule_reaches",
+    "text": "reaches"
+   },
+   {
+    "word": "rule_falls",
+    "text": "is under"
+   },
+   {
     "word": "heading/rule_when",
     "text": "When"
    },
@@ -3085,12 +3093,36 @@
     "text": "in Next"
    },
    {
-    "word": "rule_reaches",
-    "text": "reaches"
+    "word": "queue_plan",
+    "text": "Plan"
    },
    {
-    "word": "rule_falls",
-    "text": "is under"
+    "word": "stint_run",
+    "text": "Run until…"
+   },
+   {
+    "word": "stint_which",
+    "text": "{mix} until…"
+   },
+   {
+    "word": "stint_or_until",
+    "text": "or until"
+   },
+   {
+    "word": "mark_quarter",
+    "text": "¼"
+   },
+   {
+    "word": "mark_half",
+    "text": "½"
+   },
+   {
+    "word": "mark_three_quarters",
+    "text": "¾"
+   },
+   {
+    "word": "close",
+    "text": "Close"
    }
   ]
  }

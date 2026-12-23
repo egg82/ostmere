@@ -11,6 +11,7 @@ import { going, type Card } from "./facts";
 import { Looked } from "./looked";
 import { saidList } from "./said";
 import { queueList } from "../queue/list";
+import { queuePlan } from "../queue/plan";
 
 type Group = NonNullable<Card["group"]>;
 const GROUPS: readonly { group: Group; word: "heading/new" | "heading/under_way" | "heading/could_start" }[] = [
@@ -36,9 +37,10 @@ export function workPage(ctx: TabContext): Tab {
   const standing = el("nav", "standing");
   const day = dayEntry(ctx, ctx.toDay);
   const queue = queueList(ctx);
+  const plan = queuePlan(ctx);
   const said = saidList(ctx);
   const count = counter(ctx, () => { if (node.isConnected && shown) draw(shown); });
-  node.append(said.node, day.node, queue.node, ...groups.map((g) => g.box), empty, standing);
+  node.append(said.node, day.node, queue.node, plan.node, ...groups.map((g) => g.box), empty, standing);
   let rows = new Map<string, CardRow>();
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
@@ -76,6 +78,7 @@ export function workPage(ctx: TabContext): Tab {
     under = first;
     queue.draw(view);
     if (opening && view.queued.every((q) => q.kind === "run" && rows.has(q.card))) queue.node.hidden = true;   // their cards say it
+    plan.draw(view);
     drawStanding(ctx, view, standing, places);
     steady();
     count(view);

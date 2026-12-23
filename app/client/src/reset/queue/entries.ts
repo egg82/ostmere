@@ -8,9 +8,9 @@ export type Row = View["queued"][number];
 type SetQueue = Extract<Action, { kind: "set_queue" }>;
 export type Entry = SetQueue["queue"][number];
 type Until = Extract<Entry, { kind: "mix" }>["until"];
-type Goal = Extract<Row, { kind: "mix" }>["until"];
+export type Goal = Extract<Row, { kind: "mix" }>["until"];
 
-function untilOf(goal: Goal): Until {
+export function untilOf(goal: Goal): Until {
   if (goal.kind === "store") return { kind: "store", store: goal.store, level_units: goal.level_units };
   if (goal.kind === "share") return { kind: "share", store: goal.store, share: goal.share };
   return { kind: "skill", skill: goal.skill, level: goal.level };
@@ -44,7 +44,7 @@ export function withCard(view: View, card: Wire["Card"], underWay: boolean): Set
   return setQueue([...rows, { kind: "tap", card: card.card, until_stages: Math.max(card.stage - 1 + (underWay ? 1 : 0), ...before) + 1 }]);
 }
 
-function goalWords(ctx: ScreenContext, goal: Goal): string {
+export function goalWords(ctx: ScreenContext, goal: Goal): string {
   if (goal.kind === "store") return ctx.word("queue_store", { store: goal.name, n: itemsNeeded(goal.level_units) });
   if (goal.kind === "share") return ctx.word("queue_share", { store: goal.name, n: String(goal.share / 100) });
   return ctx.word("queue_skill", { skill: goal.name, n: String(goal.level) });

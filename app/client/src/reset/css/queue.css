@@ -25,3 +25,18 @@
 .card-queue[aria-disabled="true"] { color: var(--ink-dim); background: none; box-shadow: none; cursor: default; }
 .work-card > .refused:empty { display: none; }
 .work-card > .refused { margin: 0; padding: 0 1rem .5rem; }
+/* "+ Plan" (queue/plan.ts): under the list, or alone while nothing is in it. */
+.plan { padding: 0 1rem 1.25rem; }
+.queue:not([hidden]) + .plan { margin-top: -.5rem; }
+.plan-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.plan-head > * { margin: 0; }
+.plan-title { font-size: var(--t-body); font-weight: 500; overflow-wrap: anywhere; min-width: 0; }
+.plan-close { flex: none; min-width: 2.75rem; }
+.plan-sub { margin: .25rem 0; font-size: var(--t-meta); color: var(--ink); }
+.plan-mix, .plan-goal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 .75rem; width: 100%; margin-top: .25rem; text-align: left; overflow-wrap: anywhere; }
+.plan-time { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--ink); }
+.plan-shares { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .25rem; margin-top: .25rem; }
+.plan-or { font-size: var(--t-meta); color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
+.plan-or.named { flex-basis: 100%; text-align: right; }
+.plan-share { min-width: 2.75rem; }
+.plan > .refused:empty { display: none; }
