@@ -17,6 +17,7 @@ export const wait = (ms = 0): Promise<void> => new Promise((done) => { setTimeou
 export interface Page {
   root: FakeEl;
   server: FixtureServer;
+  held: Held;
   main(): FakeEl;
   rest(): FakeEl;
   lines(): FakeEl[];
@@ -51,5 +52,5 @@ export async function page(names: string[], change: (server: FixtureServer) => v
     if (!found) throw new Error(`nothing on screen is ${selector}`);
     return found;
   };
-  return { root, server, main: () => one(".main-button"), rest: () => one(".quiet-button"), lines: () => root.querySelectorAll(".said") };
+  return { root, server, held, main: () => one(".main-button"), rest: () => one(".quiet-button"), lines: () => root.querySelectorAll(".said") };
 }

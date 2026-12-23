@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from enum import Enum
 
 from ..design.ids import BeatId, OutcomeId, PersonId
+from ..design.records import HomePart
 from ..engine.core.ids import CardId, LineKey, StoreId
 from .drawn import Picture
 
@@ -58,6 +59,13 @@ class Spoken:
     struck: bool
     tap: TapOn | None
     links: tuple[Link, ...]
+
+
+@dataclass(frozen=True)
+class HomeSpoken(Spoken):
+    """A line of the coming-home scene."""
+
+    home_part: HomePart
 
 
 @dataclass(frozen=True)
