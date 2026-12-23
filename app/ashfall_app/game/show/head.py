@@ -3,7 +3,6 @@ import math
 from collections.abc import Iterator
 from dataclasses import replace
 from fractions import Fraction
-from typing import cast
 
 from ...design.conditions import Atom, Condition, Fact
 from ...design.effects import Cause, Do, On, StoreTarget
@@ -137,9 +136,9 @@ def _pays(d: Desk, state: StateId, words: str) -> str | None:
         card, one = paid
         if not d.facts.holds(card.when):
             return None
-        alike = [pay for pay, _ in card.pays if pay.reaches == one.reaches and isinstance(pay.amount, Fraction)]
-        figures = {"{from}": digits(sum((cast(Fraction, p.amount) for p in alike if d.facts.holds(p.when)), Fraction(0))),
-                   "{to}": digits(sum((cast(Fraction, p.amount) for p in alike if with_it(p.when)), Fraction(0)))}
+        alike = [(pay.amount, pay.when) for pay, _ in card.pays if pay.reaches == one.reaches and isinstance(pay.amount, Fraction)]
+        figures = {"{from}": digits(sum((by for by, when in alike if d.facts.holds(when)), Fraction(0))),
+                   "{to}": digits(sum((by for by, when in alike if with_it(when)), Fraction(0)))}
     for mark, figure in figures.items():
         words = words.replace(mark, figure)
     return None if "{" in words else words
