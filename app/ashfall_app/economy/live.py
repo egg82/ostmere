@@ -14,7 +14,7 @@ from .plan import Plan
 @lru_cache(maxsize=8)
 def _moving(plan: "_Kept") -> Mapping[str, Cases[Value]]:
     """The rules that read a measured state or who is out on a card, themselves or through another rule."""
-    rules = {s.id: s.rule for s in plan.plan.catalogue.states.values() if s.rule is not None}
+    rules = plan.plan.catalogue.rules
     of = {name: {n for fact, n in (r for case in rule for r in reads(case.when)) if fact is Fact.STATE} for name, rule in rules.items()}
     moved: set[str] = {str(s) for s in plan.plan.measured}
     moved |= {name for name, rule in rules.items() if any(fact in (Fact.SENT, Fact.PARTY) for case in rule for fact, _ in reads(case.when))}

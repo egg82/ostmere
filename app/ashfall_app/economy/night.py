@@ -5,10 +5,12 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
+from ..design.cards import Due
 from ..design.conditions import Fact, Facts
 from ..design.effects import On, Per
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
+from .bill.paying import Billed, take
 from .cardlife.hurts import healed
 from .changes import held, shift
 from .live import LiveFacts
@@ -56,7 +58,8 @@ class Dawned:
 
     town: Town
     turn: bool
-    bill: bool
+    bill: Due | None
+    """What of the season's bill falls due."""
     visited: bool
     seed: int
 
@@ -87,28 +90,24 @@ def printed(dawned: Dawned) -> Economy:
     return dawned.town.economy
 
 
-def billed(dawned: Dawned) -> Economy:
-    """The season's bill and what a turn brings (item E10). It will want to hand back `Step.sets` too."""
-    return dawned.town.economy
-
-
 def raided(dawned: Dawned) -> Economy:
     """Raids, guards and what is on the road (item S1)."""
     return dawned.town.economy
 
 
-SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, printed, billed, raided)
+SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, printed)
 
 
-def passed(dawned: Dawned) -> Economy:
-    """What spoils of what the night left, then what it brought, then each item's own."""
+def passed(dawned: Dawned) -> Billed:
+    """What spoils of what the night left, then what it brought, then each item's own, the season's bill and the raids."""
     economy = dawned.town.economy
     counted = _days_counted(dawned.town)
     night = replace(economy, tallies=counted, dusk=economy.time + NIGHTFALL)
     town = _brought(_spoiled(replace(dawned.town, economy=night, facts=_recounted(dawned.town, counted))))
     for seam in SEAMS:
         town = replace(town, economy=seam(replace(dawned, town=town)))
-    return town.economy
+    paid = take(town, dawned.bill) if dawned.bill else Billed(town.economy)
+    return Billed(raided(replace(dawned, town=replace(town, economy=paid.economy))), paid.sets)
 
 
 def _recounted(town: Town, tallies: Mapping[str, int]) -> Facts:

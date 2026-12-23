@@ -118,7 +118,7 @@ def test_a_first_job_is_owed_once_and_pays_at_the_seventh_dawn_after_it() -> Non
     assert loop.economy.claims[0].done_at == DAY and there(loop.economy, "wood") == 1
 
     def dawn(at: int) -> Economy:
-        return passed(Dawned(replace(loop.now().town, economy=replace(loop.economy, time=at)), False, False, False, 1))
+        return passed(Dawned(replace(loop.now().town, economy=replace(loop.economy, time=at)), False, None, False, 1)).economy
     assert there(dawn(7 * DAY), "meals") == 0
     after = dawn(8 * DAY)
     assert there(after, "meals") == 84 and not after.claims
@@ -132,7 +132,7 @@ def test_two_pays_for_the_same_hours_each_come_once() -> None:
     got = list[tuple[Fraction, Fraction]]()
     for n in range(1, 10):
         at = replace(loop.now().town, economy=replace(loop.economy, time=loop.economy.time + (DAY if n > 1 else 0)))
-        loop.economy = passed(Dawned(at, False, False, False, 1))
+        loop.economy = passed(Dawned(at, False, None, False, 1)).economy
         got.append((there(loop.economy, "wood"), there(loop.economy, "meals")))
     assert got == [(0, 0)] * 3 + [(5, 0)] * 4 + [(5, 5)] * 2 and not loop.economy.claims
 
@@ -182,7 +182,7 @@ def test_a_claim_and_owed_hours_over_a_dawn_come_to_the_same_wherever_the_span_i
             through(loop, at)
             if at == dawn:
                 assert len(loop.economy.claims) == 2
-                loop.economy = passed(Dawned(loop.now().town, False, False, False, 1))
+                loop.economy = passed(Dawned(loop.now().town, False, None, False, 1)).economy
         assert not loop.economy.claims
         return loop.economy
     assert end(cuts) == end(())

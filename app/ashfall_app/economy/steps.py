@@ -4,7 +4,7 @@ from dataclasses import dataclass, field, replace
 from enum import Enum
 from fractions import Fraction
 
-from ..design.cards import Outcome, Sets
+from ..design.cards import Due, Outcome, Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import Effect
@@ -13,6 +13,7 @@ from ..design.records import Move
 from ..design.scenes.moves import Held
 from ..engine.core.ids import CardId, SkillId, StoreId
 from .again import afresh, turned
+from .bill import paying
 from .cardlife.away import looked_in, night_away
 from .cardlife.hurts import up_again
 from .cards import chosen, light, send, state_of
@@ -67,7 +68,17 @@ class LightCame:
     before the visit's scenes are picked."""
 
 
-type Change = Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen | LightCame | Order
+@dataclass(frozen=True)
+class SeasonTurned:
+    """The story has turned the season, on the visit that is ending now. After every scene of the visit and the questions it asks."""
+
+
+@dataclass(frozen=True)
+class VisitBegan:
+    """A visit has begun, and none of its scenes has played."""
+
+
+type Change = Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen | LightCame | VisitBegan | SeasonTurned | Order
 """All that a visit or an action can do to the economy: a cost or gift, a scene's gives and takes, a finished card undone, what the
 player has now been shown, and what they have ordered."""
 
@@ -82,7 +93,7 @@ class Step:
     stopped: bool = False
     """From `run`: there may be more to do before `to`, or at it. Apply what is here to the story and call `run` again."""
     sets: tuple[Sets, ...] = ()
-    """From `run`: settings whose value was taken away (EN39). It stopped there, and goes on once they are put. From `dawn`: what
+    """From `run`: settings whose value was taken away (EN39). It stopped there, and goes on once they are put. From `dawn` and `apply`: what
     the bill sets, a paid line's `sets` and an unpaid one's `unpaid_sets`, in the order it ran, for `game` to hand to
     story.steps.put one by one."""
     moved: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
@@ -98,7 +109,13 @@ class Dawn(Enum):
     VISITED = "visited"
     """The player looked in the day before, so dangers may roll."""
     TURN = "turn"
-    BILL = "bill"
+    """After the ending. Before it a season turns on a visit: SeasonTurned."""
+    TENTH_DAY = "tenth_day"
+    WEEK = "week"
+    """Seven days after the season's tenth day, or after another of these. Neither comes for a week nobody looked in."""
+
+
+PAYS: Mapping[Dawn, Due] = {Dawn.TENTH_DAY: Due.DAY_10, Dawn.WEEK: Due.WEEKLY}
 
 
 def begin(catalogue: Catalogue, first_dawn: int) -> Economy:
@@ -115,8 +132,12 @@ def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int
     pattern is solved as a cycle, not stepped (EN79). `seed` is the save's, for the roll of a card that finishes.
     `seen` is shown every instant at which a rate or a count could change, and changes nothing."""
     loop = Loop(economy, catalogue, facts)
-    loop.now()
+    billed = paying.settle(loop.now().town)
     before = dict(loop.live.counts)
+    if billed.economy != loop.economy:
+        loop.economy = billed.economy
+        loop.now()
+        return replace(_step(loop, before, facts), sets=billed.sets, stopped=True)
     finished = loop.run(to, watched, seen)
     stopped = finished is not None or loop.turned or bool(loop.sets or loop.afresh)
     return replace(_step(loop, before, facts, finished, (*loop.afresh, *loop.left)), sets=loop.sets, stopped=stopped)
@@ -135,10 +156,12 @@ def dawn(economy: Economy, catalogue: Catalogue, facts: Facts, due: frozenset[Da
     town = loop.now().town
     before = dict(loop.live.counts)
     town = replace(town, economy=night_away(town, Dawn.VISITED in due))
-    loop.economy = passed(Dawned(town, Dawn.TURN in due, Dawn.BILL in due, Dawn.VISITED in due, seed))
+    pays = next((pays for what, pays in PAYS.items() if what in due), None)
+    billed = passed(Dawned(town, Dawn.TURN in due, pays, Dawn.VISITED in due, seed))
+    loop.economy = billed.economy
     loop.economy, back = turned(replace(town, economy=loop.economy), Dawn.TURN in due)
     loop.now()
-    return _step(loop, before, facts, changed=back)
+    return replace(_step(loop, before, facts, changed=back), sets=billed.sets)
 
 
 def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[Change, ...]) -> Step:
@@ -146,6 +169,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
     loop = Loop(economy, catalogue, facts)
     town = loop.now().town
     before, moved, piled, names = dict(loop.live.counts), dict[StoreId, int](), dict[StoreId, int](), list[Name]()
+    sets = list[Sets]()
     for change in changes:
         went: Mapping[StoreId, int] = {}
         match change:
@@ -153,6 +177,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 after, went = move(town, change)
             case Effect():
                 after, went = pay(town, change)
+                after = paying.answered(replace(town, economy=after), change)
             case Reopen(card):
                 after = replace(town.economy, cards={**town.economy.cards, card: afresh(state_of(town.economy, card))})
                 names += [(Fact.STAGE, card), (Fact.SENT, card)]
@@ -164,6 +189,13 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 after = send(town.economy, card, people)
             case Chosen(card, setting):
                 after = chosen(town.economy, card, setting)
+            case SeasonTurned():
+                billed = paying.season_turned(town, lambda at: turned(at, True, night=False)[0])
+                after, sets = billed.economy, [*sets, *billed.sets]
+                names += turned(town, True, night=False)[1]
+            case VisitBegan():
+                billed = paying.looked_in(town)
+                after, sets = billed.economy, [*sets, *billed.sets]
             case RaidsTold():
                 after = tell_raids(town.economy)
             case _:
@@ -175,7 +207,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
         town = replace(town, economy=after)
     loop.economy = town.economy
     loop.now()
-    return _step(loop, before, facts, changed=tuple(names), moved=moved, piled=piled)
+    return replace(_step(loop, before, facts, changed=tuple(names), moved=moved, piled=piled), sets=tuple(sets))
 
 
 def held(economy: Economy, catalogue: Catalogue, facts: Facts, store: StoreId) -> Held:
