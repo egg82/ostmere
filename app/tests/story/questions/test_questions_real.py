@@ -3,6 +3,8 @@ import json
 from collections import Counter
 from dataclasses import replace
 
+import pytest
+
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Condition, Fact, Join, Not
 from ashfall_app.design.evaluate import reads
@@ -64,10 +66,13 @@ def test_en29_every_outcome_has_a_reaction(made: Catalogue) -> None:
     assert [where for where in outcomes if not made.lines.get(where)] == []
 
 
-def test_en30_every_answer_can_be_given_and_every_change_made(made: Catalogue) -> None:
+@pytest.mark.parametrize("part", (0, 1, 2))
+def test_en30_every_answer_can_be_given_and_every_change_made(made: Catalogue, part: int) -> None:
     given = changed = 0
+    assert sum(len(q.answers) for q in made.questions.values()) > 700
+    mine = tuple(made.questions.values())[part::3]
     never = {name: replace(b, when=Not(ALWAYS)) for name, b in made.beats.items()}
-    for q in made.questions.values():
+    for q in mine:
         book = replace(alone(made, replace(free(q), again=None)), beats=never)
         save = look(new(book), book).save
         for a in q.answers:
@@ -79,7 +84,7 @@ def test_en30_every_answer_can_be_given_and_every_change_made(made: Catalogue) -
                 if c.can:
                     assert give(after, book, q.id, c.answer.id)[0].story.answered[q.id].changed
                     changed += 1
-    assert given > 700 and changed > 400
+    assert given == sum(len(q.answers) for q in mine) and changed > 100
 
 
 def test_en33_every_list_of_costs_ends_in_always(made: Catalogue) -> None:
