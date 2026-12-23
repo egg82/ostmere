@@ -1,7 +1,7 @@
 """A made-up save from late in the game, as full as the sheets allow: counts are those of content/reset/sheets in December 2026."""
 from dataclasses import replace
 
-from ashfall_app.design.ids import BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, PlaceId, StateId
+from ashfall_app.design.ids import BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, PlaceId, StateId, StretchId
 from ashfall_app.economy.state import (
     CardState,
     Case,
@@ -98,11 +98,13 @@ def story() -> Story:
         owed=(Finish(CardId("card_number_2"), 1, None, NOW),),
         asked={OfferId("o_new"): Asked(then), OfferId("o_old"): Asked(then, True, True)},
         answered={OfferId(f"o_question_{n}"): Answered(AnswerId("room"), Reply.YES, then) for n in range(323)},
-        since={**{f"B{n}": then for n in range(1_096)}, **{f"card_number_{n}": then for n in range(400)}, "start": Since(0, 1)},
+        since={**{f"card_number_{n}": then for n in range(400)}, "start": Since(0, 0)},
         said=frozenset(LineKey(f"l_said_once_{n}") for n in range(4_100)),
         journal=tuple(said(f"l_journal_{n}") for n in range(700)),
         season=SeasonClock(then, DAYS + 3, Season.COUNTING, 9),
         last_return=LineKey("l_return_3"),
+        opened=frozenset(StretchId(f"iv-{n}") for n in range(40)),
+        ended=frozenset({StretchId("iv-1")}),
     )
 
 

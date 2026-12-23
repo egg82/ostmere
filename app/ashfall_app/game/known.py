@@ -1,0 +1,86 @@
+"""What a save answers beyond its story: the calendar's own words, then the economy."""
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Protocol
+
+from ..design.catalogue import Catalogue
+from ..design.conditions import Fact, Facts, Name, Value
+from ..design.ids import PersonId
+from ..design.scenes.moves import Held
+from ..economy import steps as economy_steps
+from ..economy.state import Economy
+from ..economy.steps import Change, Step
+from ..engine.core.ids import CardId, StoreId
+from .calendar import Calendar
+
+AWAY: Name = (Fact.STATE, "away")
+JUST_BACK: Name = (Fact.STATE, "just_back")
+
+
+class Known(Protocol):
+    """What the economy knows, for conditions and for what a scene moves."""
+
+    def value(self, name: Name) -> Value | frozenset[str]:
+        """STAGE, DONE, SENT and PARTY, and every state with `measured`."""
+        ...
+
+    def busy(self, person: PersonId) -> CardId | None:
+        """As `Facts.busy`."""
+        ...
+
+    def store(self, store: StoreId) -> Held:
+        """Its `room` is the store's and what the open builds' piles still want, which is what a gift can fill."""
+        ...
+
+    def arcana(self) -> int:
+        """The player's Arcana level (EN84)."""
+        ...
+
+    def on_screen(self, facts: Facts) -> tuple[CardId, ...]:
+        """The cards the page shows now (EN51)."""
+        ...
+
+
+class NothingKnown:
+    """The neutral answer: no card touched, nobody out, every store empty and with no cap."""
+
+    def value(self, name: Name) -> Value | frozenset[str]:
+        return {Fact.STAGE: 0, Fact.DONE: False, Fact.PARTY: 0, Fact.SENT: frozenset[str]()}.get(name[0])
+
+    def busy(self, person: PersonId) -> CardId | None:
+        return None
+
+    def store(self, store: StoreId) -> Held:
+        return Held(0, None)
+
+    def arcana(self) -> int:
+        return 0
+
+    def on_screen(self, facts: Facts) -> tuple[CardId, ...]:
+        return ()
+
+
+def _nothing_known(economy: Economy, catalogue: Catalogue) -> Known:
+    return NothingKnown()
+
+
+@dataclass(frozen=True)
+class Seam:
+    """What a visit needs of the economy. Items E2, E4 and E5 fill `known`, and E2 `apply`."""
+
+    known: Callable[[Economy, Catalogue], Known] = _nothing_known
+    apply: Callable[[Economy, Catalogue, Facts, tuple[Change, ...]], Step] = economy_steps.apply
+
+
+class Rest:
+    """The calendar's words, and the economy for everything else."""
+
+    def __init__(self, calendar: Calendar, known: Known) -> None:
+        self._known = known
+        self._words: dict[Name, Value] = {AWAY: calendar.away, JUST_BACK: calendar.just_back}
+
+    def value(self, name: Name) -> Value | frozenset[str]:
+        return self._words[name] if name in self._words else self._known.value(name)
+
+    def busy(self, person: PersonId) -> CardId | None:
+        return self._known.busy(person)

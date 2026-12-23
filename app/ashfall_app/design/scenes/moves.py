@@ -16,7 +16,8 @@ class Held:
 
     stock: int
     room: int | None
-    """What it would still take in. None is a store with no cap."""
+    """What it would still take in, as whoever calls has worked it out: the store's own room and, for a gift, what the open builds'
+    piles still want of it as well. None is a store with no cap."""
 
 
 def comes_to(move: Move, held: Held, count: int = 1) -> int:

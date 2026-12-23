@@ -70,7 +70,9 @@ class Source:
     quiet: dict[str, list[Condition]] = field(default_factory=dict[str, list[Condition]])
     """The same for a stretch's daily talk."""
     hushed: dict[str, list[Condition]] = field(default_factory=dict[str, list[Condition]])
-    """That no later stretch's `hushes` state holds (EN12)."""
+    """That no later stretch's `hushes` state holds, for a stretch's scenes (EN12)."""
+    silence: list[Condition] = field(default_factory=list[Condition])
+    """That no stretch's does, for the town's daily talk (EN12)."""
     kinds: dict[str, str] = field(default_factory=dict[str, str])
     """Each state's kind."""
 
@@ -87,9 +89,11 @@ class Source:
         self.kinds = {r["id"]: r["kind"] for _, r in self.rows["states"]}
         for at, r in self.rows["states"]:
             if r.get("hushes"):
+                quiet = Not(Atom(*(self._state(r["id"]))))
+                self.silence.append(quiet)
                 for older in self.stretches.values():
                     if older.order < self.stretches[at].order:
-                        self.hushed.setdefault(older.id, []).append(Not(Atom(*(self._state(r["id"])))))
+                        self.hushed.setdefault(older.id, []).append(quiet)
 
     def _close(self, entry: Json) -> Close:
         return Close(self.when(entry["when"]), tuple(OfferId(i) for i in entry.get("offers", ())),

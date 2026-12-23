@@ -7,7 +7,7 @@ from typing import Any, TypeGuard
 
 from ..cards import AddTo, SetTo, Standing
 from ..catalogue import Catalogue
-from ..conditions import Atom, Condition, Fact, Join, Name, Not, Op
+from ..conditions import ALWAYS, Atom, Condition, Fact, Join, Name, Not, Op
 from ..effects import BillTarget, CardTarget, CrewTarget, PersonTarget, SceneTarget, StateTarget, StoreTarget
 from ..ids import EffectId, StateId, StretchId, SumId
 from ..records import Beat, Close, Line, Slot, StateKind
@@ -93,14 +93,11 @@ def _records(made: Catalogue) -> Iterator[tuple[str, int, Any]]:
     yield from ((f"bill/{b.id}", len(order), b) for b in made.bill)
 
 
-def _bars(closes: list[tuple[int, Close]], hushes: list[tuple[int, Condition]], name: str, at: int,
-          record: Any) -> list[Condition]:
-    """What later stretches' `closes` and `hushes` put at the end of this record's conditions (EN12, EN34)."""
+def _bars(closes: list[tuple[int, Close]], name: str, at: int, record: Any) -> list[Condition]:
+    """What later stretches' `closes` put at the end of this record's conditions (EN34)."""
     talk = isinstance(record, Line) and record.where in (Slot.CHATTER, Slot.NAG, Slot.JOURNAL, Slot.SCREEN)
-    hushed = talk or isinstance(record, Line) and record.where is Slot.RETURN or isinstance(record, Beat)
-    out: list[Condition] = [Not(c.when) for order, c in closes if order > at
-                            if name in (*c.questions, *c.cards) or talk and record.stretch in c.talk]
-    return out + [bar for order, bar in hushes if hushed and order > at]
+    return [Not(c.when) for order, c in closes if order > at
+            if name in (*c.questions, *c.cards) or talk and record.stretch in c.talk]
 
 
 def _own(when: Condition, bars: list[Condition]) -> Condition:
@@ -110,6 +107,14 @@ def _own(when: Condition, bars: list[Condition]) -> Condition:
         left.remove(parts[-1])
         parts = parts[:-1]
     return Join(True, parts)
+
+
+def _hushers(made: Catalogue, hush: Condition) -> Iterator[str]:
+    """A hush reads states that hush, of any stretch (EN12)."""
+    for atom in atoms(hush):
+        state = made.states.get(StateId(atom.name)) if atom.fact is Fact.STATE else None
+        if state is None or state.hushes is None:
+            yield f"is hushed by {atom.fact.value}:{atom.name}, which is no state that hushes"
 
 
 def _rates(made: Catalogue, name: SumId) -> set[EffectId]:
@@ -137,9 +142,11 @@ def names(made: Catalogue) -> Iterator[str]:
     homes, seen = _homes(made), dict[tuple[int, int, bool], list[str]]()
     order = {s.id: s.order for s in made.stretches}
     closes = [(s.order, c) for s in made.stretches for c in s.closes]
-    hushes: list[tuple[int, Condition]] = [(order[s.hushes], Not(Atom(Fact.STATE, i))) for i, s in made.states.items() if s.hushes]
     for name, at, record in _records(made):
-        bars = _bars(closes, hushes, name.rpartition("/")[2], at, record)
+        bars = _bars(closes, name.rpartition("/")[2], at, record)
+        if isinstance(record, Beat | Line):
+            yield from (f"{name}: {p}" for p in _hushers(made, record.hush))
+            record = replace(record, hush=ALWAYS)
         if isinstance(record, Line) and record.blanks:
             for when, may, wrong in _blank_cases(made, order, record, at):
                 last = len(made.stretches)
