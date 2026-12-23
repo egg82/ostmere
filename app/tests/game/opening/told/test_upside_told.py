@@ -11,18 +11,18 @@ from tests.design.opening.opening_sheets import rows
 from tests.design.opening.test_opening_is_mains import main, old, words
 from tests.game.opening.player import begun, catalogue
 
-FIGURES = {"make_stool": ["+50%"], "build_fireback": ["-33.33%"], "build_larder": ["+100%", "+200%"], "screen_fire": ["-25%"],
+FIGURES = {"make_stool": ["+50%"], "build_fireback": ["-33.33%"], "build_lean_to": ["-25%"], "build_larder": ["+100%", "+200%"], "screen_fire": ["-25%"],
            "build_woodstack": ["+100%"], "build_shelter": ["+20%"], "raised_bed": ["+30%"]}
-WAITS = {"build_lean_to"}
-"""Its effect isn't in the sheets yet: owed.jsonl has it."""
+BARE = "look_over_camp"
+"""A card that changes no figure, given words here that ask for one."""
 
 
 @cache
 def told() -> dict[str, tuple[str, ...]]:
     made = catalogue()[0]
-    opened = replace(made, cards={i: replace(c, when=ALWAYS) if i in {*FIGURES, *WAITS, "weave_wattle", "n1_weave_wattle"} else c
+    opened = replace(made, cards={i: replace(c, when=ALWAYS) if i in {*FIGURES, BARE, "weave_wattle", "n1_weave_wattle"} else c
                                   for i, c in made.cards.items()},
-                     screens=(*made.screens, *(Screen("ui-words", f"upside:{i}", ALWAYS, {"text": "{pct} more"}) for i in sorted(WAITS))))
+                     screens=(*made.screens, Screen("ui-words", f"upside:{BARE}", ALWAYS, {"text": "{pct} more"})))
     return {str(c.card): c.lines for c in view(begun(opened).save, opened).cards}
 
 
@@ -43,7 +43,6 @@ def test_one_that_names_what_a_store_holds_has_its_cap(card: str) -> None:
     assert told()[card][-1] == words()[main()[2]["town_cards"][0]["upside_key"]].replace("{cap}", str(store["cap_items"]))
 
 
-def test_one_whose_effect_is_not_built_says_nothing() -> None:
-    left = {r["id"] for r in rows("owed") if r["field"] == "upside_key"}
-    assert left == WAITS
-    assert all(told()[card] == () for card in WAITS)
+def test_one_that_changes_no_figure_says_nothing() -> None:
+    assert told()[BARE] == ()
+    assert not [r["id"] for r in rows("owed") if r["field"] == "upside_key"]

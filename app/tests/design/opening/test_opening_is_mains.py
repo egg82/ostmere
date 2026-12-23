@@ -25,7 +25,7 @@ UNREAD = {"cards": {"only_player"}, "features": {"label_key"}}
 NEEDS = {("chips", "cold", "effects"), ("chips", "hungry", "effects"), ("chips", "tired", "effects"), ("stores", "fullness", "initial_items"),
          ("stores", "energy", "initial_items"), ("cards", "rest", "makes"), ("cards", "make_stool", "modifiers"), ("cards", "roast_roots", "outcome"),
          ("cards", "roast_roots", "modifiers"), ("cards", "cook_roots", "outcome"), ("cards", "screen_fire", "modifiers"),
-         ("cards", "raised_bed", "modifiers")}
+         ("cards", "raised_bed", "modifiers"), ("cards", "build_lean_to", "modifiers")}
 """What the needs' records say, which test_needs_are_mains.py holds to main's."""
 
 
@@ -189,7 +189,7 @@ def upsides() -> dict[str, str]:
 def test_an_upside_with_a_figure_is_the_cards_own() -> None:
     (weave,) = main()[2]["town_cards"]
     of = {c["id"]: c["upside_key"] for c in old("cards") if "upside_key" in c} | {weave["id"].format(lane="n1"): weave["upside_key"]}
-    assert len(upsides()) == 9
+    assert len(upsides()) == 10
     assert upsides() == {i: of[i] for i in upsides()}
 
 
