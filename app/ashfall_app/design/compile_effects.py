@@ -8,6 +8,7 @@ from .conditions import ALWAYS, Condition, Join
 from .effects import (Bound, CardTarget, Cause, Do, Effect, Holder, Laid, Meant, Measured, On, Per, PersonTarget, ShownAs, SkillTarget,
                       StoreTarget)
 from .ids import EffectId, PersonId, StateId
+from .parts.after import After
 from .targets import Reach, Record, Targets, UnknownTarget, exact, names, top_of
 
 type Parse = Callable[[str], Condition]
