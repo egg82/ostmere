@@ -1,14 +1,20 @@
-"""Everybody's day: mixes, rules and what a full store wastes (SC41, SC43)."""
+"""Everybody's day: mixes, rules, claims and what a full store wastes (SC41 to SC43)."""
 import math
 
 from ...design.ids import PLAYER, CrewId, PersonId
+from ...economy.hands.bar import bar_of
 from ...economy.hands.mixes import retired_in, runs
 from ...economy.hands.people import in_town
+from ...economy.shares import NONE
 from ...economy.state import CardShare, Day, Mix, Orders
 from ...engine.core.ids import CardId, MixId, StoreId
 from ...engine.core.units import RATE_SCALE
+from ..screen import ClaimView, DayBar
 from ..work import DayView
 from .desk import Desk
+
+ALL = 10_000
+"""A whole day, in basis points."""
 
 
 def mixes(d: Desk) -> tuple[Mix, ...]:
@@ -38,6 +44,16 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool) -> DayView:
     place = {n: i for i, n in enumerate(kept)}
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
                    tuple(place[n] for n in now.passed if n in place), () if crew else _full(d, PersonId(who)))
+
+
+def bar(d: Desk) -> DayBar:
+    """What each claim asks of the player's day. The parts are rounded so that their sum is the sum of the claims, rounded once."""
+    of, out, asked, told = bar_of(d.at.town, d.at.workers, d.at.table, PLAYER), list[ClaimView](), NONE, 0
+    for claim in of.claims if of else ():
+        asked += claim.gets + claim.short
+        out.append(ClaimView(claim.source, round(asked * ALL) - told, claim.short > 0))
+        told = round(asked * ALL)
+    return DayBar(tuple(out), None)
 
 
 def _full(d: Desk, who: PersonId) -> tuple[tuple[CardId, StoreId, int], ...]:

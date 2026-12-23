@@ -27,13 +27,16 @@ function endedNode(ctx: ScreenContext, view: View, e: Ended): HTMLElement {
   return node;
 }
 
+/** The jobs that ended with something to tell. One that a tap finished has had its scene, and nothing more. */
+const told = (view: View): Ended[] => view.ended.filter((e) => e.result !== null || e.lines.length + e.hurts.length > 0);
+
 /** How this card's jobs ended. */
 export const endedNodes = (ctx: ScreenContext, view: View, card: string): HTMLElement[] =>
-  view.ended.filter((e) => e.card === card).map((e) => endedNode(ctx, view, e));
+  told(view).filter((e) => e.card === card).map((e) => endedNode(ctx, view, e));
 
 /** The jobs that ended and took their card with them. */
 export function goneNodes(ctx: ScreenContext, view: View): HTMLElement[] {
-  return view.ended.filter((e) => !view.cards.some((c) => c.card === e.card && c.group !== null)).map((e) => {
+  return told(view).filter((e) => !view.cards.some((c) => c.card === e.card && c.group !== null)).map((e) => {
     const row = el("li", "work-card marked");
     const box = el("div", "card-ended");
     box.append(endedNode(ctx, view, e));

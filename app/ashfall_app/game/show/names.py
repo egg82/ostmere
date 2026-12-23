@@ -1,9 +1,13 @@
 """The written name of every id in a view, and of no other (SC11). An id that has no word now isn't in it."""
 from collections.abc import Iterable, Mapping, Sequence
 
-from ...economy.state import CardShare
+from ...design.effects import CardTarget
+from ...design.ids import EffectId
+from ...economy.hands.mixes import parts_in
+from ...economy.shares import WHOLE
+from ...economy.state import CardShare, Mix
 from ...engine.core.ids import CardId
-from ..screen import CardView, QuestionView, StoreView
+from ..screen import CardView, ClaimView, QuestionView, StoreView
 from ..told import EndedView, Spoken
 from ..work import DayView, Named
 from ..actions import Refusal
@@ -16,7 +20,7 @@ type Names = Mapping[tuple[Named, str], str]
 
 
 def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, ...], stores: tuple[StoreView, ...], ended: tuple[EndedView, ...],
-          days: tuple[DayView, ...], moved: Iterable[str], lines: Iterable[Spoken], greyed: Iterable[CardId],
+          days: tuple[DayView, ...], claims: tuple[ClaimView, ...], moved: Iterable[str], lines: Iterable[Spoken], greyed: Iterable[CardId],
           pages: Iterable[str], refusals: Sequence[Refusal]) -> Names:
     own = d.words.own
     mixes = [m for m in d.save.economy.mixes]
@@ -35,13 +39,27 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= {(Named.PERSON, p): called(d, p, d.facts) for p in people}
     out |= {(Named.PLACE, p): page_name(d, p) or "" for p in places}
     out |= {(Named.SOURCE, k): _card(d, CardId(k)) for s in stores for k, _ in s.sources if k}
-    out |= {(Named.MIX, m.id): m.name for m in mixes}
+    out |= {(Named.SOURCE, c.source): _claim(d, c) for c in claims}
+    out |= {(Named.MIX, m.id): m.name or _made(d, m) for m in mixes}
     out |= {(Named.CREW, x.who): own.get(f"crew:{x.who}", "") for x in days if x.crew}
     out |= {(Named.OUTCOME, e.outcome): own.get(f"outcome:{e.card}={e.outcome}", own.get(f"outcome:{e.outcome}", ""))
             for e in ended if e.outcome}
     out |= {(Named.SETTING, s.state): own[f"setting:{s.state}"] for c in cards for s in c.setting_rows}
     out |= kept_words(d, refusals)
     return {key: word for key, word in out.items() if word}
+
+
+def _claim(d: Desk, claim: ClaimView) -> str:
+    """The card on screen that it is worked on. The sheets have no word for any other claim."""
+    shown = {c.id for c in d.cards}
+    effect = d.catalogue.effects.get(EffectId(claim.source))
+    return next((_card(d, t.card) for t in (effect.within if effect else ()) if isinstance(t, CardTarget) and t.card in shown), "")
+
+
+def _made(d: Desk, mix: Mix) -> str:
+    """A mix the game made has the name of its first card, or of idle time when no card is left in it."""
+    inner = parts_in({m.id: m.parts for m in d.save.economy.mixes}, mix.id, WHOLE, ())
+    return next((word for card, _ in inner if card in d.catalogue.cards and (word := _card(d, card))), d.words.page.get("idle", ""))
 
 
 def _card(d: Desk, card: CardId) -> str:

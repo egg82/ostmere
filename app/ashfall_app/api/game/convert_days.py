@@ -8,7 +8,7 @@ from .names import Names
 
 def bar(n: Names, d: DayBar) -> days.DayBar:
     return days.DayBar(
-        claims=[days.Claim(source=c.source, name=n(Named.SOURCE, c.source), share=c.share_bp, fails=c.fails) for c in d.claims],
+        claims=[days.Claim(source=c.source, name=n.maybe(Named.SOURCE, c.source), share=c.share_bp, fails=c.fails) for c in d.claims],
         hands=None if d.hands is None else days.Hands(free=d.hands[0], jobs=d.hands[1]),
     )
 

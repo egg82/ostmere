@@ -5,7 +5,7 @@ from ...design.catalogue import Catalogue
 from ..actions import Refusal
 from ..known import Seam
 from ..save import Save
-from ..screen import DayBar, View
+from ..screen import View
 from . import hands, head, questions, said
 from .book import book
 from .cards import cards
@@ -16,7 +16,7 @@ from .places import TOWN, page_name, places, screens
 
 def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None = None) -> View:
     d = desk(save, catalogue, seam)
-    asked, jobs, stores, days = questions.asked(d), cards(d), head.stores(d), hands.days(d)
+    asked, jobs, stores, days, bar = questions.asked(d), cards(d), head.stores(d), hands.days(d), hands.bar(d)
     scene, home, ended, talk, greyed = said.scene(d), said.home(d), said.ended(d), said.talk(d), hands.greyed(d)
     lines = (*(scene.lines if scene else ()), *home, *talk, *(x for e in ended for x in e.lines))
     moved = [s for s, _ in scene.moved] if scene else []
@@ -27,7 +27,7 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
     assert town is not None, "the town's page always holds"
     return View(
         at=save.economy.time, actions=save.actions, goal=head.goal(d), season=head.season(d), stores=stores, skills=(), cards=jobs,
-        questions=asked, day=DayBar((), None), mixes=hands.mixes(d), orders=hands.orders(d), bill=None, raids=(), needs=(), words=words,
-        town=town, names=names(d, jobs, asked, stores, ended, days, moved, lines, greyed.values(), [p.place for p in there], refusals),
+        questions=asked, day=bar, mixes=hands.mixes(d), orders=hands.orders(d), bill=None, raids=(), needs=(), words=words,
+        town=town, names=names(d, jobs, asked, stores, ended, days, bar.claims, moved, lines, greyed.values(), [p.place for p in there], refusals),
         home=home, scene=scene, end=None, ended=ended, talk=talk, notes=said.notes(d), book=book(d), goal_links=(), landings=(),
         picture=None, people=(), places=there, map=(), sounds=(), screens=screens(d), days=days, greyed_mixes=greyed)

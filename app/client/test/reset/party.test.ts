@@ -1,8 +1,9 @@
 // Sending people (SC27 to SC29), a card's settings (SC30) and how a job ended (SC31), on the payloads of fixtures/reset/sending.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import type { Wire } from "../../src/api/reset";
 import type { FakeEl } from "../fake-dom";
-import { page, wait, type Page } from "./page";
+import { page, payload, wait, type Page } from "./page";
 
 const card = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === id)!.closest(".work-card")!;
 const open = async (p: Page, id: string): Promise<FakeEl> => { const c = card(p, id); c.querySelector(".card-head")!.click(); await wait(); return c; };
@@ -98,6 +99,10 @@ assert.deepEqual(card(p, "c20").querySelectorAll(".hurt-until").map((n) => n.tex
 assert.equal(card(p, "c20").querySelector(".ended-as")!.textContent, "The ladder goes");
 p = await page(["sending/ended_well"]);
 assert.deepEqual(p.root.querySelectorAll(".gone-name").map((n) => n.textContent), ["Wash the brushes"]);
+const silent = payload<Wire["Shown"]>("sending/ended_well");
+silent.view.ended = silent.view.ended.map((e) => ({ ...e, result: null, lines: [], hurts: [] }));
+p = await page([], (server) => { server.open = () => Promise.resolve(silent); });
+assert.equal(p.root.querySelectorAll(".gone-name, .ended").length, 0, "nothing is told, so there is no box");
 
 // a part of the foot that runs past what it shows says so, and after a Send that wasn't done the button is brought back on screen
 for (const then of [["refused/left_out"], []]) {
