@@ -74,6 +74,13 @@ def test_the_steps_come_in_the_sheets_order(turned: bool) -> None:
     assert an_hour_of(MINE, *(reversed(rates) if turned else rates))["ore"] == Fraction(27, 2)
 
 
+def test_what_each_thing_used_adds_goes_in_before_what_multiplies() -> None:
+    """i-7/r_fat_made's kind, under a rate that multiplies and a share: half a fat and a quarter for each of 12 roots."""
+    added = replace(on("made", "fat", "1/4", Do.ADD, Per.USED, within=(CardTarget(CardId("pot")),)), each=(StoreTarget(StoreId("roots")),))
+    got = an_hour_of(POT, added, on("a", "fat", 3), on("b", "fat", "1/10", Do.TAKE, unit="fraction"))
+    assert got["fat"] == Fraction(189, 20)
+
+
 def test_a_share_that_is_used_goes_all_day_and_leaves_what_the_card_takes() -> None:
     burnt = on("a", "meals", "1/10", Do.TAKE, Per.USED, "fraction", used="meals")
     for start in (0, 12 * HOUR):

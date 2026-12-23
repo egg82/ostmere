@@ -67,10 +67,16 @@ def an_hour(work: Standing, rates: tuple[Effect, ...]) -> tuple[Figures, Figures
 
 def _figure(store: StoreId, record: Fraction, rates: Iterable[Effect]) -> Fraction:
     """Where several set it, the latest in the story does. An hour never makes less than none."""
+    rates = tuple(rates)
     on = [(e.op, e.unit, e.amount) for e in rates if StoreTarget(store) in e.reaches and isinstance(e.amount, Fraction)]
     n = next((amount for op, _, amount in reversed(on) if op is Do.SET), record)
     n += sum((amount if op is Do.ADD else -amount for op, unit, amount in on if unit is None and op in (Do.ADD, Do.TAKE)), Fraction(0))
-    n = max(n, Fraction(0))
+    return shared(store, max(n, Fraction(0)), rates)
+
+
+def shared(store: StoreId, n: Fraction, rates: Iterable[Effect]) -> Fraction:
+    """What multiplies or divides a figure, then the shares. What comes with each thing used is in `n` by now."""
+    on = [(e.op, e.unit, e.amount) for e in rates if StoreTarget(store) in e.reaches and isinstance(e.amount, Fraction)]
     for op, _, amount in on:
         n = n * amount if op is Do.TIMES else n / amount if op is Do.DIVIDE else n
     for _, unit, amount in on:

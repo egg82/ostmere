@@ -14,7 +14,7 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
 from .cardlife.sick import nobody_left
-from .hands.gives import an_hour
+from .hands.gives import an_hour, shared
 from .plan import HOURS, Plan, shares_in, signed
 from .shares import NONE, WHOLE, Held, Source, Use, Worker
 from .stages import between, price
@@ -195,7 +195,8 @@ def _worked(town: Town, card: Card, has_a_share: bool) -> Use | None:
     pace = by_itself or (WHOLE if has_a_share else NONE)
     if not pace or not town.facts.holds(card.when) or work.retired_by is not None and town.facts.holds(work.retired_by):
         return None
-    made, given = an_hour(work, tuple(e for e in town.plan.on_card.get(card.id, ()) if acts_now(town, e)))
+    rates = tuple(e for e in town.plan.on_card.get(card.id, ()) if acts_now(town, e))
+    made, given = an_hour(work, rates)
     first = made[work.makes[0][0]] if work.makes else NONE
     takes, makes = {s: n * pace * first for s, n in work.takes}, {s: n * pace for s, n in given.items() if n}
     moves = {**takes, **makes}
@@ -205,7 +206,8 @@ def _worked(town: Town, card: Card, has_a_share: bool) -> Use | None:
             for store, n in amounts(town, replace(effect, each=())):
                 if n:
                     side = makes if n > 0 else takes
-                    side[store] = side.get(store, NONE) + abs(n) * count
+                    came = shared(store, n * count, rates) if n > 0 and effect.on is On.YIELD else abs(n) * count
+                    side[store] = side.get(store, NONE) + came
     return Use(card.id, tuple(takes.items()), tuple(makes.items()), not by_itself)
 
 
