@@ -15,7 +15,8 @@ from ...engine.core.segments import Segment
 from ...engine.core.units import RATE_SCALE
 from ..limits.levels import practice
 from ..settling.spans import moved
-from ..shares import NONE
+from ..shares import NONE, WHOLE
+from ..stages import by_level, under_way
 from ..state import Economy, Learned, Trip
 from ..stores import Town, acts
 from .pupils import pupil, sharper_of
@@ -92,7 +93,8 @@ def _with(economy: Economy, changed: Mapping[SkillId, Learned]) -> Economy:
 
 
 def rising(town: Town, each: Mapping[PersonId, Hands]) -> tuple[Hands, Mapping[SkillId, Fraction]]:
-    """The player's hands on their own lessons, and hand-hours an hour towards each skill before any head start."""
+    """The player's hands on their own lessons, and hand-hours an hour towards each skill before any head start. A card that passes
+    by itself teaches for as long as it runs."""
     lessons, out = dict[CardId, Fraction](), dict[SkillId, Fraction]()
     for ident, hands in each.get(PLAYER, {}).items():
         card = town.plan.catalogue.cards[ident]
@@ -102,6 +104,10 @@ def rising(town: Town, each: Mapping[PersonId, Hands]) -> tuple[Hands, Mapping[S
             out[skill] = out.get(skill, NONE) + hands
         elif _taught(town, card, state.trip if (state := town.economy.cards.get(ident)) else None):
             lessons[ident] = hands
+    for ident, state in town.economy.cards.items():
+        card = town.plan.catalogue.cards[ident]
+        if by_level(card) and under_way(state) and not state.held and (skill := skill_of(card, town.facts)):
+            out[skill] = out.get(skill, NONE) + WHOLE
     return lessons, {skill: n * _sharper(town, skill) for skill, n in out.items()}
 
 

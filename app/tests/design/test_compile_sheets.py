@@ -141,7 +141,7 @@ def test_a_place_or_a_companion_that_isnt_there_is_a_fault() -> None:
 CLOCK: dict[str, Any] = {"id": "a_clock", "who": None, "when": "always", "stages": 3, "inputs": {}, "work_hh": "1/80", "skill": None, "pays": [],
          "source": "test", "place": "town", "passes": True}
 UNFIT: dict[str, dict[str, Any]] = {
-    "who": {"who": "player"}, "crew": {"crew": {"kind": "anyone"}}, "skill": {"skill": "foraging"}, "hours_out": {"hours_out": 2},
+    "who": {"who": "player"}, "crew": {"crew": {"kind": "anyone"}}, "hours_out": {"hours_out": 2},
     "at_share": {"at_share": True}, "kind": {"kind": "standing"}, "lands": {"lands": "light"}, "at_once": {"at_once": True},
     "own_days": {"inputs": {"own_days": 1}}, "no_time": {"work_hh": 0}}
 

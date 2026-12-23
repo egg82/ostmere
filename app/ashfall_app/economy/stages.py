@@ -48,6 +48,11 @@ def unlisted(card: Card) -> bool:
     return card.passes and card.again is not Again.TAP
 
 
+def by_level(card: Card) -> bool:
+    """It passes by itself, and teaches the player a skill whose level makes it faster, so its end isn't known as it starts."""
+    return card.passes and any(case.value for case in card.skill)
+
+
 def goes(card: Card) -> bool:
     """False for a card with no end that asks for nobody, no work and no price. It is only there to be read and set."""
     asks = any(case.value for case in card.inputs) or any(case.value for case in card.work_hh) or card.hours_out is not None
