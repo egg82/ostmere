@@ -15,7 +15,7 @@ async function fetchRecording(recording: string): Promise<ArrayBuffer> {
 
 export function pageSound(held: Held): void {
   const mute = browserSoundSwitch();
-  const speaker = webSpeaker({ makeContext: () => new AudioContext({ latencyHint: "interactive" }) as unknown as SpeakerContext, fetchBytes: fetchRecording, page: document, mute });
+  const speaker = webSpeaker({ makeContext: () => new AudioContext({ latencyHint: "interactive" }) as SpeakerContext, fetchBytes: fetchRecording, page: document, mute });
   const said = captions();
   const playing = new Playing({ speaker, mute, page: document, place: placeOnScreen, storage: () => localStorage, caption: (words) => said.show(words) });
   const button = muteButton(mute, () => playing.changed());

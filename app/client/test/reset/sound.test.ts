@@ -223,7 +223,7 @@ for (const muted of [true, false]) {
 {
   let suspended = 0;
   const speaker = webSpeaker({
-    makeContext: () => ({ state: "running", suspend: async () => { suspended++; }, resume: async () => undefined }) as unknown as SpeakerContext,
+    makeContext: () => ({ state: "running", suspend: async () => { suspended++; }, resume: async () => undefined }) as SpeakerContext,
     fetchBytes: async () => new ArrayBuffer(1), page: { hidden: false, addEventListener: () => undefined }, mute: { get: () => false, set: () => undefined },
   });
   speaker.unlock();
