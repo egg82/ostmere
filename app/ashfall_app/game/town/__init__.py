@@ -61,7 +61,7 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     spot_by = {person: work_spot(catalogue, facts, cards) for person, cards in now.running.items()}
     work = {person: spot for person, spot in spot_by.items() if spot is not None}
     everyone = standing(here, facts, side, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work)
-    page = next((p for p in _of(catalogue, "pages") if _said(p.fields["picture"], facts) == name), None)
+    page = next((p for p in _of(catalogue, "pages") if _said(p.fields.get("picture"), facts) == name), None)
     there = seated(everyone, name, now.scene, spots)
     seats = there.figures
     anybodys = work_spot(catalogue, facts, {card for cards in now.running.values() for card in cards})
@@ -83,5 +83,5 @@ def picture(catalogue: Catalogue, facts: Facts, page: PlaceId, light: Light, now
     record = next((p for p in _of(catalogue, "pages") if p.id == page), None)
     if record is None or not facts.holds(record.when):
         return None
-    name = _said(record.fields["picture"], facts)
+    name = _said(record.fields.get("picture"), facts)
     return None if name is None else drawn(catalogue, facts, name, light, now)
