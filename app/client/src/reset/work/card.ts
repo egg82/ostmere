@@ -5,7 +5,9 @@ import { endedNodes } from "../party/ended";
 import { queueWay } from "../queue/way";
 import { named } from "../talk/leads";
 import { putNotes } from "../talk/notes";
+import { timeBar } from "./bar";
 import { factOf, type Card } from "./facts";
+import { startWay } from "./go";
 import type { Looked } from "./looked";
 import { mark, markOf } from "./mark";
 import { PARTS, type Part } from "./parts";
@@ -22,6 +24,8 @@ export class CardRow {
   private readonly notes = el("div", "card-notes");
   private readonly body = el("div", "card-body");
   private readonly way;
+  private readonly go;
+  private readonly bar;
   private parts: Part[] = [];
   private shown: { card: Card; view: View } | null = null;
   private open = false;
@@ -37,7 +41,9 @@ export class CardRow {
     this.top.append(title, this.under);
     this.body.hidden = true;
     this.way = queueWay(ctx);
-    this.node.append(this.top, this.way.button, this.way.said, this.notes, this.ended, this.body);
+    this.go = startWay(ctx);
+    this.bar = timeBar(ctx);
+    this.node.append(this.top, this.go.button, this.way.button, this.bar.node, this.go.said, this.way.said, this.notes, this.ended, this.body);
     this.head.addEventListener("click", () => { this.toggle(id); });
   }
 
@@ -62,9 +68,11 @@ export class CardRow {
     said.append(el("span", "fact-words", fact.text));
     this.under.replaceChildren(place, " ", said);
     this.way.draw(card, view);
+    this.go.draw(card, view, this.open);
+    this.bar.draw(card, view);
     this.node.classList.toggle("marked", changes.size > 0);
     putNotes(this.notes, ctx.notes.beside(ctx, view, "card", card.card));
-    this.ended.replaceChildren(...endedNodes(ctx, view, card.card));
+    this.ended.replaceChildren(...(view.opened === null ? endedNodes(ctx, view, card.card) : []));
     this.ended.hidden = this.ended.childElementCount === 0;
     if (this.open) for (const p of this.parts) p.draw({ card, view, changes, here: this.here });
   }
@@ -80,7 +88,8 @@ export class CardRow {
     this.open = !this.open;
     this.head.setAttribute("aria-expanded", String(this.open));
     this.body.hidden = !this.open;
-    if (!this.open || !this.shown) return;
+    if (!this.shown) return;
+    if (!this.open) { this.go.draw(this.shown.card, this.shown.view, false); return; }
     if (this.parts.length === 0) {
       this.parts = PARTS.map((make) => make(this.ctx));
       this.body.append(...this.parts.map((p) => p.node));

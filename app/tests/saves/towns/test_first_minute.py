@@ -36,3 +36,13 @@ def test_a_job_that_ends_while_the_page_is_open_is_told_once_however_often_it_re
             v = town.open(arriving=False)["view"]
             assert [e["card"] for e in v["ended"]] == ["stand_up"] * stage
             assert [x["line"] for e in v["ended"] for x in e["lines"]] == ["l_up_1", "l_up_2"][:stage]
+
+
+def test_work_of_the_opening_is_new_until_it_is_looked_at_wherever_its_place_is(town: Town, made: Catalogue):
+    v = _begun(town, made)
+    for card, seconds in (("stand_up", 4), ("stand_up", 4), ("stand_up", 4), ("look_around", 5), ("search_coat", 4)):
+        town.act({"kind": "send", "card": card, "person_ids": []}, v["actions"])
+        town.game.clock.tick(seconds)
+        v = town.open(arriving=False)["view"]
+    wood = next(c for c in v["cards"] if c["card"] == "gather_wood")
+    assert (wood["group"], wood["changes"]) == (None, ["first_shown"])

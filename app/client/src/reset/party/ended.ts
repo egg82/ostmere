@@ -34,6 +34,11 @@ const told = (view: View): Ended[] => view.ended.filter((e) => e.result !== null
 export const endedNodes = (ctx: ScreenContext, view: View, card: string): HTMLElement[] =>
   told(view).filter((e) => e.card === card).map((e) => endedNode(ctx, view, e));
 
+/** What the jobs of the opening said, by itself: the card's name and "What happened" stand over one with more to tell. */
+export const saidNodes = (ctx: ScreenContext, view: View): HTMLElement[] =>
+  told(view).flatMap((e) => (e.result === null && e.hurts.length === 0
+    ? e.lines.map((l, i) => lineNode(ctx, l, sameVoice(l, e.lines[i - 1]), { view, went: (go) => { go(); } })) : [endedNode(ctx, view, e)]));
+
 /** The jobs that ended and took their card with them. */
 export function goneNodes(ctx: ScreenContext, view: View): HTMLElement[] {
   return told(view).filter((e) => !view.cards.some((c) => c.card === e.card && c.group !== null)).map((e) => {
