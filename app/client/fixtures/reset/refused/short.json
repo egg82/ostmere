@@ -14,7 +14,8 @@
     "name": "rope",
     "units": 7200000
    }
-  ]
+  ],
+  "waits_for": []
  },
  "cannot_go": [],
  "view": null

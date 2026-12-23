@@ -245,6 +245,11 @@ export interface components {
              * @description What is missing, and how much of it.
              */
             short: components["schemas"]["Amount"][];
+            /**
+             * Waits For
+             * @description What else a card of the opening waits for. `reason` is then only that it can't be done now: the sheets have no words for each.
+             */
+            waits_for: components["schemas"]["Wait"][];
         };
         /**
          * BookMarks
@@ -376,6 +381,11 @@ export interface components {
             work: components["schemas"]["HandSeconds"];
             /** @description What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked. */
             one_tap: components["schemas"]["CardTap"] | null;
+            /**
+             * @description Why a tap would be refused now, for a card of the opening: its button is grey, and `one_tap` is null. Null: nothing is in the way,
+             *     or the card says so in `price` and `stages`.
+             */
+            blocked: components["schemas"]["Block"] | null;
         };
         /**
          * CardChange
@@ -557,6 +567,17 @@ export interface components {
          * @enum {string}
          */
         ErrorCode: "no_account" | "cross_site" | "not_found" | "no_such_code" | "stale" | "catching_up" | "confirm_merge" | "too_many_saves" | "last_save" | "not_json" | "too_large" | "invalid_decision" | "rate_limited" | "save_unavailable";
+        /**
+         * Felt
+         * @description A need of the player's own that is on: a chip at the head of the page. One that is off or hasn't opened isn't sent.
+         */
+        Felt: {
+            need: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            /** @description What it costs while it is on, drawn beside the name. */
+            costs_now: components["schemas"]["Words"];
+            tone: components["schemas"]["Tone"];
+        };
         /** Figure */
         Figure: {
             person: components["schemas"]["Id"];
@@ -1508,6 +1529,12 @@ export interface components {
             id: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
         };
+        /**
+         * Tone
+         * @description How the page colours a need.
+         * @enum {string}
+         */
+        Tone: "cold" | "hungry" | "tired";
         /** @description An amount of a store in engine units: 3600000 to one item. */
         Units: number;
         /**
@@ -1573,7 +1600,15 @@ export interface components {
             bill: components["schemas"]["BillCard"] | null;
             /** Roads */
             roads: components["schemas"]["Road"][];
-            /** Needs */
+            /**
+             * Felt
+             * @description The player's own needs, in the order to draw them. Empty: none is on.
+             */
+            felt: components["schemas"]["Felt"][];
+            /**
+             * Needs
+             * @description What places need, for the Rim screen.
+             */
             needs: components["schemas"]["NeedBar"][];
             /** @description The town. Null: there is no drawing of it. */
             picture: components["schemas"]["Picture"] | null;
@@ -1606,6 +1641,12 @@ export interface components {
          * @enum {string}
          */
         Voice: "person" | "telling" | "journal";
+        /**
+         * Wait
+         * @description Why a card's next stage hasn't started.
+         * @enum {string}
+         */
+        Wait: "light" | "heat" | "needs" | "pile" | "tap" | "party" | "day" | "nothing";
         /**
          * Waste
          * @description A card in the running mix whose store is full.

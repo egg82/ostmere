@@ -32,7 +32,7 @@ def block(n: Names, r: Refusal | None) -> work.Block | None:
         reason = n.words[r.line] or None
     else:
         reason = None if r.why is Why.SHORT else n.maybe(Named.KEEPS, r.why.value)
-    return work.Block(reason=reason, short=n.amounts(r.short))
+    return work.Block(reason=reason, short=n.amounts(r.short), waits_for=list(r.waits))
 
 
 def _kept(n: Names, r: Refusal) -> str:
@@ -98,5 +98,5 @@ def card(n: Names, c: CardView) -> work.Card:
         out=n.things(Named.PERSON, c.out), least=c.least, most=c.most, if_empty=party(n, c.card, c.if_empty) if c.if_empty else None,
         usual=list(c.usual),
         settings=[_setting(n, s) for s in c.setting_rows], count=c.count, links=[link(k) for k in c.links],
-        work=c.work, one_tap=c.one_tap,
+        work=c.work, one_tap=c.one_tap, blocked=block(n, c.lacks),
     )

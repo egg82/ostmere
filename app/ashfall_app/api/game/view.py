@@ -1,5 +1,5 @@
 """Everything on screen."""
-from .around import BillCard, Goal, Landing, NeedBar, Road, Screen, Season, Skill, Store
+from .around import BillCard, Felt, Goal, Landing, NeedBar, Road, Screen, Season, Skill, Store
 from .base import At, Id, Wire, Words
 from .days import Day, DayBar, Mix, OrderRows, PartyChoice
 from .picture import MapSheet, Person, Picture, Place, Sound
@@ -51,7 +51,10 @@ class View(Wire):
     party_order: list[PartyChoice]
     bill: BillCard | None
     roads: list[Road]
+    felt: list[Felt]
+    """The player's own needs, in the order to draw them. Empty: none is on."""
     needs: list[NeedBar]
+    """What places need, for the Rim screen."""
     picture: Picture | None
     """The town. Null: there is no drawing of it."""
     people: list[Person]
