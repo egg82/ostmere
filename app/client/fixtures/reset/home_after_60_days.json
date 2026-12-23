@@ -734,6 +734,8 @@
     "retired": null
    }
   ],
+  "queued": [],
+  "queued_on": null,
   "orders": [],
   "party_order": [],
   "bill": null,
