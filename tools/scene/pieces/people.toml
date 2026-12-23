@@ -3,7 +3,7 @@
 # {scarf} are the person's own. In `people`, `does` is "<how> <thing>", and `wears` joins wears that are put on together by "+".
 
 [wear.heavy_coat]
-sheet = "cloth {coat} 20 31 hands | ink front {scarf}2 9,19,9,2 | ink left {scarf}2 9,19,8,2 | ink right {scarf}2 10,19,8,2 | ink back {scarf}2 9,19,9,2 | ink front outline 13,22,1,9"
+sheet = "cloth {coat} 20 31 hands | ink front {scarf}2 9,19,9,2 | ink left {scarf}2 9,19,8,2 | ink right {scarf}2 9,19,8,2 | ink back {scarf}2 9,19,9,2 | ink front outline 13,22,1,9"
 
 [wear.hood]
 sheet = "cloth {coat} 5 18 face"
@@ -19,10 +19,10 @@ over_left = "_pack | size 9 11 | at 14 18"
 over_back = "_pack | at 7 18"
 
 [wear.bound_arm]
-sheet = "ink front linen3 18,23,4,3 | ink front linen1 18,24,4,1 | ink left linen3 9,23,4,3 | ink left linen1 9,24,4,1 | ink right linen3 14,23,4,3 | ink right linen1 14,24,4,1 | ink back linen3 5,23,3,3 | ink back linen1 5,24,3,1"
+sheet = "ink front linen3 18,23,4,3 | ink front linen1 18,24,4,1 | ink left linen3 9,23,4,3 | ink left linen1 9,24,4,1 | ink right linen3 12,23,4,3 | ink right linen1 12,24,4,1 | ink back linen3 5,23,3,3 | ink back linen1 5,24,3,1"
 
 [wear.bound_hand]
-sheet = "ink front linen3 18,25,4,3 | ink left linen3 9,25,4,3 | ink right linen3 14,25,4,3 | ink back linen3 5,25,3,3"
+sheet = "ink front linen3 18,25,4,3 | ink left linen3 9,25,4,3 | ink right linen3 12,25,4,3 | ink back linen3 5,25,3,3"
 
 [wear.sling]
 _front = { rows = "p......... .p........ ..p....... .pppppppp. opppppphho .oplllpoo. ..ooooo...", p = "linen3", l = "linen2", h = "hide3", o = "outline" }
@@ -33,17 +33,17 @@ over_back = "line 9 20 16 26 linen3"
 
 [wear.bound_foot]
 foot_out = true
-sheet = "ink front linen3 14,31,5,3 | ink front linen1 14,32,5,1 | ink left linen3 8,31,7,3 | ink left linen1 8,32,7,1 | ink right linen3 12,31,7,3 | ink right linen1 12,32,7,1 | ink back linen3 8,31,5,3"
+sheet = "ink front linen3 14,31,5,3 | ink front linen1 14,32,5,1 | ink left linen3 8,31,7,3 | ink left linen1 8,32,7,1 | ink right linen3 10,31,7,3 | ink right linen1 10,32,7,1 | ink back linen3 8,31,5,3"
 
 [wear.bound_feet]
 foot_out = true
-sheet = "ink front linen3 8,31,11,3 | ink front linen1 8,32,11,1 | ink left linen3 8,31,10,3 | ink left linen1 8,32,10,1 | ink right linen3 9,31,10,3 | ink right linen1 9,32,10,1 | ink back linen3 8,31,11,3"
+sheet = "ink front linen3 8,31,11,3 | ink front linen1 8,32,11,1 | ink left linen3 8,31,10,3 | ink left linen1 8,32,10,1 | ink right linen3 7,31,10,3 | ink right linen1 7,32,10,1 | ink back linen3 8,31,11,3"
 
 [wear.bound_knee]
-sheet = "ink front linen3 14,28,4,3 | ink left linen3 9,28,6,3 | ink right linen3 12,28,6,3 | ink back linen3 8,28,4,3"
+sheet = "ink front linen3 14,28,4,3 | ink left linen3 9,28,6,3 | ink right linen3 10,28,6,3 | ink back linen3 8,28,4,3"
 
 [wear.bound_head]
-sheet = "ink front linen3 7,11,13,3 | ink front linen1 7,13,13,1 | ink left linen3 7,11,12,3 | ink left linen1 7,13,12,1 | ink right linen3 8,11,12,3 | ink right linen1 8,13,12,1 | ink back linen3 7,11,13,3 | ink back linen1 7,13,13,1"
+sheet = "ink front linen3 7,11,13,3 | ink front linen1 7,13,13,1 | ink left linen3 7,11,12,3 | ink left linen1 7,13,12,1 | ink right linen3 6,11,12,3 | ink right linen1 6,13,12,1 | ink back linen3 7,11,13,3 | ink back linen1 7,13,13,1"
 
 [wear.road_coat]
 sheet = "dress grey+pale+green deer 19 31 0 9 | dress grey+pale+green deer 19 31 17 25 | cloth deer 20 31 hands"
@@ -286,3 +286,10 @@ wears = ["grey", "greyer"]
 
 [people.elder]
 does = ["sitting bowl", "sitting wood"]
+
+[people.humphrey]
+does = ["bending axe", "bending spade", "sitting wood", "standing pail", "standing sack", "standing wood"]
+wears = ["blanket"]
+
+[people.alexander]
+does = ["standing lamp", "standing pail", "standing stone"]

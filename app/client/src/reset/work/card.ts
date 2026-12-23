@@ -1,0 +1,63 @@
+// One card: closed, its name, its place and the one thing that matters now (SC23); a tap opens it where it is.
+import { el, setText } from "../../ui/dom";
+import type { ScreenContext, View } from "../shell/screen";
+import { factOf, type Card } from "./facts";
+import type { Looked } from "./looked";
+import { mark, markOf } from "./mark";
+import { PARTS, type Part } from "./parts";
+
+export class CardRow {
+  readonly node = el("li", "work-card");
+  readonly head = el("button", "card-head");
+  private readonly name = el("span", "card-name");
+  private readonly under = el("span", "card-under");
+  private readonly body = el("div", "card-body");
+  private parts: Part[] = [];
+  private shown: { card: Card; view: View } | null = null;
+  private open = false;
+
+  constructor(private readonly ctx: ScreenContext, private readonly looked: Looked, id: string) {
+    const title = el("h3", "card-title");
+    this.head.type = "button";
+    this.head.dataset["card"] = id;
+    this.head.setAttribute("aria-expanded", "false");
+    this.head.append(this.name, this.under);
+    title.append(this.head);
+    this.body.hidden = true;
+    this.node.append(title, this.body);
+    this.head.addEventListener("click", () => { this.toggle(id); });
+  }
+
+  draw(card: Card, view: View): void {
+    this.shown = { card, view };
+    const { ctx } = this;
+    const changes = this.looked.of(card.card);
+    setText(this.name, card.name);
+    const place = el("span", "card-place");
+    if (changes.has("first_shown")) place.append(mark(ctx, "new"));
+    place.append(el("span", "", card.at_place.name));
+    if (changes.has("new_stage") && card.stages.length > 1) {
+      place.append(el("span", "card-stage", ctx.word("stage_of", { n: String(card.stage), all: String(card.stages.length) })));
+    }
+    const fact = factOf(ctx, view, card);
+    const said = el("span", `card-fact ${fact.shape}`);
+    if (!changes.has("first_shown")) said.append(...markOf(ctx, changes, "new_stage", "need_met", "price"));
+    said.append(el("span", "fact-words", fact.text));
+    this.under.replaceChildren(place, " ", said);
+    this.node.classList.toggle("marked", changes.size > 0);
+    if (this.open) for (const p of this.parts) p.draw({ card, view, changes });
+  }
+
+  private toggle(id: string): void {
+    this.open = !this.open;
+    this.head.setAttribute("aria-expanded", String(this.open));
+    this.body.hidden = !this.open;
+    if (!this.open || !this.shown) return;
+    if (this.parts.length === 0) {
+      this.parts = PARTS.map((make) => make(this.ctx));
+      this.body.append(...this.parts.map((p) => p.node));
+    }
+    this.draw(this.shown.card, this.shown.view);
+    this.looked.opened(id);
+  }
+}

@@ -83,13 +83,15 @@ class Figure:
         return _moved(flip(out), -1, 0) if turned else out
 
 
-def held(img: Image.Image, thing: Thing, facing: str, dy: int = 0, dx: int = 0) -> Image.Image:
+def held(img: Image.Image, thing: Thing, facing: str, dy: int = 0, dx: int = 0, rests: bool = False) -> Image.Image:
     """The figure with a thing in the hand: before them at the front and the sides, hidden behind them at the back."""
     side = facing in ("left", "right")
     x, up = HANDS[thing.hand][side]
-    art = square()
-    art.alpha_composite(thing.art, (FEET[0] + x + dx - thing.grip[0], FEET[1] - up + dy - thing.grip[1]))
-    art = _rows(flip(art) if facing == "right" else art, FEET[1], 1)
+    art, y = square(), FEET[1] - up + dy - thing.grip[1]
+    if rests:   # on the ground, not cut off by it
+        y = min(y, FEET[1] - 1 - (thing.art.getbbox() or (0, 0, 0, 0))[3])
+    art.alpha_composite(thing.art, (FEET[0] + x + dx - thing.grip[0], y))
+    art = _rows(_moved(flip(art), -1, 0) if facing == "right" else art, FEET[1], 1)
     under, over = (art, img) if facing == "back" else (img, art)
     out = under.copy()
     out.alpha_composite(over)
@@ -233,13 +235,13 @@ def propped(who: Figure, cover: str) -> Image.Image:
 BODY: dict[str, Callable[[Figure, str], Image.Image]] = {
     "standing": standing, "sitting": sitting, "crouching": crouching, "bending": bending}
 LOW = {"standing": 0, "sitting": 7, "crouching": 6, "bending": 3}
-AHEAD = {"standing": 0, "sitting": 0, "crouching": -3, "bending": -5}
+AHEAD = {"standing": 0, "sitting": 0, "crouching": -3, "bending": -2}
 
 
 def doing(who: Figure, how: str, what: str) -> States:
     """The body in one way of holding itself, with a thing in hand, for the facings it can be seen from."""
     seen = ("front", "left", "right", "back") if how in ("standing", "sitting") else ("left", "right")
-    return {f"{how}_{what}_{f}": held(BODY[how](who, f), thing(what), f, LOW[how], AHEAD[how] if f in ("left", "right") else 0)
+    return {f"{how}_{what}_{f}": held(BODY[how](who, f), thing(what), f, LOW[how], AHEAD[how] if f in ("left", "right") else 0, how == "sitting")
             for f in seen}
 
 

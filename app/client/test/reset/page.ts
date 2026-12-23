@@ -19,9 +19,19 @@ export interface Page {
   lines(): FakeEl[];
 }
 
+/** What of a card's head is on screen is the test's to say. */
+export const watching: { sees(head: FakeEl): void }[] = [];
+class Watch {
+  constructor(tell: (entries: { isIntersecting: boolean; target: FakeEl }[]) => void) { watching.push({ sees: (target) => { tell([{ isIntersecting: true, target }]); } }); }
+  observe(): void { /* the test calls sees() */ }
+  unobserve(): void { /* nothing is kept */ }
+}
+
 /** The page once its first line is up. `change` may break the server first. */
 export async function page(names: string[], change: (server: FixtureServer) => void = () => undefined): Promise<Page> {
   install();
+  Object.assign(globalThis, { IntersectionObserver: Watch });
+  Object.assign(window, { scrollTo: () => undefined, scrollBy: () => undefined });
   fakeDocument.body.replaceChildren();
   const made = document.createElement("div");
   document.body.append(made);
