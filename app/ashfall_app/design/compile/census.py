@@ -39,6 +39,7 @@ CARRIED = {
     "spots": "id picture at for holds footprint.w footprint.h box door row shares", "sums": "stretch from source as source[].when "
     "source[].source", "sum-names": "name", "ui-words": "id kind text plural comes_by unit",
     "targets": "field phrase kind ids rates on as unit upto", "acts-vocabulary": "field value",
+    "effect-fields": "word rates walkers_less walkers_at_most.* floor_of floor_before instead.* stages change",
 }
 DROPPED = {
     "stretch": {"title": NOTE, "hands_per_visit": "the sheet tools' walk", "hands_source": FROM, "visits": "the sheet tools' walk",
@@ -54,7 +55,7 @@ DROPPED = {
     "pieces": {"shows": NOTE, "how": "how the piece was made"}, "sum-names": {"means": NOTE},
     "spots": {"when": NOTE, "during": NOTE},
     "ui-words": {"where": NOTE, "serves": FROM, "from": FROM}, "targets": {"sure": "how sure the mapping was"},
-    "acts-vocabulary": {"what": NOTE},
+    "acts-vocabulary": {"what": NOTE}, "effect-fields": {"why": NOTE},
 }
 
 

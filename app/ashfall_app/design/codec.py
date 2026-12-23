@@ -103,7 +103,7 @@ class _Writer:
         if kind is tuple or kind is list:
             return [TUPLE if kind is tuple else LIST, *self.all(value)]
         if kind is frozenset:
-            return [SET, *sorted(self.all(value), key=ENCODE)]
+            return [SET, *self.all(sorted(value, key=repr))]
         if kind is dict:
             return [MAP, *self.all([part for pair in value.items() for part in pair])]
         raise TypeError(f"no catalogue type holds a {name}")

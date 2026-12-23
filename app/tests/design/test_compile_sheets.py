@@ -9,6 +9,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found, compile_sheets
 from ashfall_app.design.compile.census import census
 from ashfall_app.design.compile.source import read
+from ashfall_app.design.effects import CardTarget, SceneTarget
 from ashfall_app.design.records import Slot
 
 
@@ -49,3 +50,15 @@ def test_a_second_record_with_an_id_is_a_fault() -> None:
     first = files()[path].splitlines()[0]
     name = json.loads(first)["id"]
     assert any(p.startswith(f"i-1/{name}: a second states") for p in compile_found(files() | {path: files()[path] + "\n" + first})[1])
+
+
+def test_every_card_and_scene_an_effect_names_is_a_record() -> None:
+    made = compiled()
+    cards, scenes = set[str](), set[str]()
+    for e in made.effects.values():
+        targets = (*e.reaches, *e.within, *e.each, *(e.instead.reaches if e.instead else ()))
+        cards |= {t.card for t in targets if isinstance(t, CardTarget)}
+        cards |= {e.walkers.most.card} if e.walkers and e.walkers.most else set()
+        scenes |= {t.beat for t in targets if isinstance(t, SceneTarget)}
+    assert cards and cards <= made.cards.keys()
+    assert scenes and scenes <= made.beats.keys()

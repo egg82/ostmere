@@ -12,9 +12,12 @@ from tools import compile_sheets as command
 
 from ashfall_app.catalogue_file import load_catalogue
 from ashfall_app.design import codec
+from ashfall_app.design.cards import BillLine, Due
 from ashfall_app.design.catalogue import Catalogue, CatalogueError
 from ashfall_app.design.conditions import ALWAYS
+from ashfall_app.design.ids import BillId
 from ashfall_app.design.records import Screen
+from ashfall_app.engine.core.ids import LineKey
 
 
 SMALL = Catalogue("sheets", (), {}, {}, {}, {}, (), {}, {}, (), {}, frozenset(), frozenset(), {}, (), frozenset())
@@ -59,6 +62,14 @@ def test_the_command_fails_and_writes_nothing_for_sheets_with_a_fault(
     assert command.main([str(tmp_path), str(out)]) == 1
     assert "the first fault\nthe second fault\n2 faults" in capsys.readouterr().err
     assert not out.exists()
+
+
+def test_a_set_is_written_in_one_order_whatever_the_process() -> None:
+    ids = [LineKey(name) for name in ("c", "a", "b")]
+    assert '["{}","a","b","c"]' in codec.dump(replace(SMALL, line_ids=frozenset(ids))).split("\n")
+    line = BillLine(BillId("x"), (), ALWAYS, None, frozenset(), frozenset(Due), 1, {}, {}, (), (), (), None)
+    rows = codec.dump(replace(SMALL, bill=(line,))).split("\n")
+    assert [row for row in rows if row.startswith('["Due"')] == ['["Due","DAY_10"]', '["Due","TURN"]', '["Due","WEEKLY"]']
 
 
 def test_values_that_are_equal_and_not_the_same_stay_apart() -> None:
