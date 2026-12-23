@@ -329,7 +329,8 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   `same_as` is an earlier sound, as "<stretch>/<id>", never one that has a `same_as` itself. Its `asset` is what plays, by this record's own `when` and `plays`. One recording wanted by two records at once plays once.
   `keeps`, on a silence, lists the sounds it leaves playing. With none, it takes everything away.
 - `plays` on a sound: `once`, `bed` (while its `when` holds), `music`, `silence` (takes the others away while it holds, and may have a `piece` or `same_as` that plays instead), or `stop`, which ends the beds in its `ends` for as long as its `when` holds.
-  At most two beds play at once, the latest stretch's first. `at` is the page a sound belongs to, if it is heard only there.
+  At most two beds play at once, the latest stretch's first. One piece of music plays at a time, that of the latest stretch whose `when` holds,
+  and one with several in `asset` plays them in turn, each to its end. On any other sound several are parts of one sound. `at` is the page a sound belongs to, if it is heard only there.
 
 ## What a story read can't judge
 

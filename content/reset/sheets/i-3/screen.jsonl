@@ -5,3 +5,4 @@
 {"id": "snd_howls", "when": "seen:U1", "sound": "howls from three places, one at a time", "piece": "wolf_howl", "asset": "wolf_howl", "why": "With U1", "plays": "once"}
 {"id": "snd_knock", "when": "seen:at_gate", "sound": "knocking on stakes", "piece": "knocking_on_stakes", "asset": "knocking_on_stakes", "why": "With at_gate", "plays": "once"}
 {"id": "music_drift", "when": "season=drift", "sound": "the Drift's own mood", "piece": "drift_mood", "asset": "drift_mood", "why": "The first season turn", "plays": "music"}
+{"id": "music_back", "when": "season=still & seen:B8", "sound": "the Still's first mood again, as i-1's music", "why": "The second lower mood was only until the season first turned", "plays": "music", "same_as": "i-1/music"}

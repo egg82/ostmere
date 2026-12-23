@@ -10,4 +10,4 @@
 {"id": "snd_fog", "when": "seen:FO1 & season=still", "sound": "slow dripping, and everything else a little muffled, until the season turns", "piece": "drip", "asset": "drip", "why": "With FO1", "plays": "bed"}
 {"id": "snd_catch", "when": "seen:B6", "sound": "the coals hissing out, a silence, then one stick catching", "piece": ["steam_hiss", "twigs_catch"], "asset": ["steam_hiss", "twigs_catch"], "why": "With B6", "plays": "once"}
 {"id": "snd_wolves", "when": "seen:wolves_near", "sound": "no howl; breathing and paws in ash, on three sides", "piece": ["animal_breath_paws", "paws_in_ash"], "asset": "animal_breath_paws", "why": "With wolves_near", "plays": "once"}
-{"id": "music_b7", "when": "seen:wolves_near", "sound": "a second, lower mood for the Still, until the season turns", "piece": "still_second_mood", "why": "I-1 gives the Still one mood until B7", "plays": "music"}
+{"id": "music_b7", "when": "seen:wolves_near", "sound": "a second, lower mood for the Still, until the season turns", "piece": "still_second_mood", "asset": "still_second_mood", "why": "I-1 gives the Still one mood until B7", "plays": "music"}
