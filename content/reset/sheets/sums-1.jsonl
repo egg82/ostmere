@@ -405,7 +405,6 @@
 {"stretch": "iii-2", "from": "carts robbed since carried_up, in words", "source": "game:carts_robbed"}
 {"stretch": "iii-2", "from": "charcoal in store, less what this takes", "source": "max(0, store:charcoal + input:iron_axes.iron * rate:iii-2/r_iron_charcoal)"}
 {"stretch": "iii-2", "from": "clay a hand-hour: math/act-3.md, Units", "source": "rate:iii-2/r_clay_dig"}
-{"stretch": "iii-2", "from": "days it took to dig that ore, in words", "source": "game:days_digging_ore"}
 {"stretch": "iii-2", "from": "days since Martin's first night, in words", "source": "days:o_stay", "as": "words"}
 {"stretch": "iii-2", "from": "days since carried_up, in words", "source": "days:carried_up"}
 {"stretch": "iii-2", "from": "days since the first face was opened, in words", "source": "days:first_face"}
@@ -439,8 +438,6 @@
 {"stretch": "iii-2", "from": "make_iron's makes, iron", "source": "makes:make_iron.iron"}
 {"stretch": "iii-2", "from": "make_iron's takes, charcoal, after the live rates on it", "source": "uses:make_iron.charcoal"}
 {"stretch": "iii-2", "from": "make_iron's takes, ore", "source": "uses:make_iron.ore"}
-{"stretch": "iii-2", "from": "people on the digging shift, in words", "source": "game:shift_digging"}
-{"stretch": "iii-2", "from": "people whose work needs an axe, the road crew and the wood cutters, in words", "source": "game:axe_users"}
 {"stretch": "iii-2", "from": "r_axe_wood", "source": "rate:iii-2/r_axe_wood"}
 {"stretch": "iii-2", "from": "r_cage_chitin", "source": "rate:iii-2/r_cage_chitin"}
 {"stretch": "iii-2", "from": "r_face_hands, in words", "source": "rate:iii-1/r_face_hands"}
@@ -459,7 +456,6 @@
 {"stretch": "iii-2", "from": "shape_frames's makes, frames", "source": "makes:shape_frames.frames"}
 {"stretch": "iii-2", "from": "shape_frames's takes, timber", "source": "uses:shape_frames.timber"}
 {"stretch": "iii-2", "from": "timber a hand-hour with a stone axe: math/act-3.md, Units", "source": "24"}
-{"stretch": "iii-2", "from": "whole panes in Vincent's crate, in words", "source": "game:panes_whole"}
 {"stretch": "iii-2", "from": "work_hh of meet_walk, in days", "source": "work:meet_walk / 24"}
 {"stretch": "iii-3", "from": "days since bowl_sign, in words; with one, 'a day'", "source": "days:bowl_sign"}
 {"stretch": "iii-3", "from": "days until the stores are eaten, by what is in them now", "source": "down(stock_lasts:meals)", "as": "words"}
@@ -469,11 +465,7 @@
 {"stretch": "iii-3", "from": "days until they can't fill the last four", "source": "game:days_till_short_four"}
 {"stretch": "iii-3", "from": "days:bowl_sign to drift_turn: beats.jsonl", "source": "max(1, 3 - days:bowl_sign)", "as": "words"}
 {"stretch": "iii-3", "from": "everybody who eats, with r_mouths_four", "source": "people:eating"}
-{"stretch": "iii-3", "from": "fathoms from the third pin to the bottom step, in words; fewer than are left", "source": "game:fathoms_pin_to_bottom"}
-{"stretch": "iii-3", "from": "fathoms left in the coil, in words", "source": "game:fathoms_coil"}
-{"stretch": "iii-3", "from": "fathoms of rope from the top of the stair to the third pin, in words", "source": "game:fathoms_top_to_pin"}
 {"stretch": "iii-3", "from": "hours until the player wakes after a death below, as r_wake_cage", "source": "rate:ii-7/r_wake_cage"}
-{"stretch": "iii-3", "from": "how many the player made by hand today", "source": "game:made_today_player"}
 {"stretch": "iii-3", "from": "input:hall_loft_2.cord over all its stages", "source": "input:hall_loft_2.cord*all"}
 {"stretch": "iii-3", "from": "input:hall_loft_2.long_poles over all its stages", "source": "input:hall_loft_2.long_poles*all"}
 {"stretch": "iii-3", "from": "input:hall_loft_2.planks over all its stages", "source": "input:hall_loft_2.planks*all"}
@@ -504,9 +496,7 @@
 {"stretch": "iii-3", "from": "r_roofs_hall", "source": "rate:ii-4/r_roofs_hall"}
 {"stretch": "iii-3", "from": "r_smith_lewis", "source": "rate:iii-3/r_smith_lewis", "as": "times"}
 {"stretch": "iii-3", "from": "r_under_room", "source": "rate:ii-4/r_under_room"}
-{"stretch": "iii-3", "from": "steps from the first lamp up to the gallery, as the stair is drawn, in words", "source": "game:stair_steps"}
 {"stretch": "iii-3", "from": "the meals stored in the hall, 100 or all of it if there is less", "source": "min(100, store:meals)"}
-{"stretch": "iii-3", "from": "what the player made", "source": "game:made_thing"}
 {"stretch": "iii-3", "from": "work_hh of lesson_smith", "source": "work:lesson_smith"}
 {"stretch": "iii-4", "from": "anchor_at, in words", "source": "say:anchor_at"}
 {"stretch": "iii-4", "from": "bar_way_1, as bar_1.3 writes it", "source": "say:bar_way_1"}
