@@ -79,8 +79,9 @@ def test_a_rule_that_taps_is_sent_and_shown_beside_one_with_a_mix(town: Town) ->
     page = Page(town)
     rules = [{"kind": "tap", "when": LOW, "card": "rack"}, {"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]
     view = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})
-    assert view["days"][0]["rules"] == rules
-    assert page.done(_queue())["days"][0]["rules"] == rules, "and it is still there when the view is read again"
+    shown = [{**rules[0], "name": "name_rack"}, rules[1]]
+    assert view["days"][0]["rules"] == shown
+    assert page.done(_queue())["days"][0]["rules"] == shown, "and it is still there when the view is read again"
 
 
 def test_a_rule_that_taps_takes_a_stores_level_only(town: Town) -> None:
@@ -90,14 +91,27 @@ def test_a_rule_that_taps_takes_a_stores_level_only(town: Town) -> None:
     assert r.status_code == 422, r.text
 
 
-def test_a_card_that_cant_be_seen_is_named_by_no_rule_and_no_entry_and_places_count_what_is_shown(town: Town) -> None:
+def _as_sent(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """What the page sends back of what it was shown: no names, and no count of work."""
+    return [{k: ({f: x for f, x in v.items() if f != "name"} if isinstance(v, dict) else v)
+             for k, v in row.items() if k not in ("name", "done_work", "work")} for row in rows]
+
+
+def test_every_row_the_player_made_is_shown_and_sending_back_what_is_shown_changes_nothing(town: Town) -> None:
     page = Page(town)
+    unseen = page.view
+    assert "veil" not in str(unseen), "what the player hasn't named stays unseen"
     rules = [{"kind": "tap", "when": LOW, "card": "veil"}, {"kind": "tap", "when": LOW, "card": "rack"}]
     page.done({"kind": "set_rules", "owner": "player", "rules": rules})
     view = page.done(_queue(_tap("veil", 1), _tap("rack", 1)))
-    assert view["days"][0]["rules"] == rules[1:]
-    assert [e["card"] for e in view["queued"]] == ["rack"]
-    assert "veil" not in str(view)
+    assert "veil" not in [c["card"] for c in view["cards"]]
+    assert view["days"][0]["rules"] == [{**rules[0], "name": "name_veil"}, {**rules[1], "name": "name_rack"}]
+    assert [(e["card"], e["name"]) for e in view["queued"]] == [("veil", "name_veil"), ("rack", "name_rack")]
+    before = town.save().economy
+    after = page.done({"kind": "set_rules", "owner": "player", "rules": _as_sent(view["days"][0]["rules"])},
+                      _queue(*_as_sent(view["queued"])))
+    now = town.save().economy
+    assert (now.days, now.orders, after["queued"]) == (before.days, before.orders, view["queued"])
 
 
 def test_the_queue_is_sent_whole_and_shown_in_its_order_with_names(town: Town) -> None:

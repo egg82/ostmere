@@ -98,7 +98,7 @@ class DayView:
 
 @dataclass(frozen=True)
 class QueueRow:
-    """One entry of the queue, all of whose names are on screen."""
+    """One entry of the queue. Its names are sent whether or not they are on screen."""
 
     entry: Queued
     work: int = 0
