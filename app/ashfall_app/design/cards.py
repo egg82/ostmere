@@ -152,6 +152,7 @@ class Crew:
     members: tuple[Member, ...]
     size: int | StateId | None
     hold: tuple[PersonId, ...]
+    stretch: StretchId
 
 
 class Due(Enum):

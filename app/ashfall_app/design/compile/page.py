@@ -3,7 +3,7 @@ from collections import Counter
 from typing import Any
 
 from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Fact, Op
-from ..ids import PersonId
+from ..ids import PersonId, StretchId
 from ..records import Screen
 from .census import DROPPED
 from .source import Json, Source, both, is_list, is_record
@@ -43,7 +43,7 @@ class Pages:
         when: Condition = ALWAYS if kind == "spots" else self.src.when(r.get("when", r.get("opens")))
         fields = {k: self.field(kind, at, k, v) for k, v in r.items() if k not in dropped}
         name = f"{r['kind']}:{r[key]}" if kind == "ui-words" else self.ident(kind, at, r[key])
-        return Screen(kind, name, self.src.opened(at, when) if at else when, fields)
+        return Screen(kind, name, self.src.opened(at, when) if at else when, fields, StretchId(at))
 
     def field(self, kind: str, at: str, key: str, value: Any) -> object:
         if key in NAMES.get(kind, ()):

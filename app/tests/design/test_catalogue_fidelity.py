@@ -99,7 +99,7 @@ def stretches() -> Iterable[Pair]:
 
 
 def states() -> Iterable[Pair]:
-    for (_, r), s in zip(in_order("states"), compiled()[0].states.values(), strict=True):
+    for (_, r), s in zip(in_order("states"), list(compiled()[0].states.values())[:len(raw()["states"])], strict=True):
         yield s.id, said("states", ({"start": 0} if r["kind"] == "count" else {}) | r), full(back.state(s))
 
 

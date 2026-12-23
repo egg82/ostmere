@@ -5,7 +5,7 @@ from typing import Any
 
 from sheet_said import every, full
 
-from ashfall_app.design.cards import AddTo, BillLine, ByCrew, ByParty, Card, Crew, Due, EachSeason, Member, Sets
+from ashfall_app.design.cards import AddTo, BillLine, ByCrew, Card, Crew, Due, EachSeason, Member, Sets
 from ashfall_app.design.conditions import ALWAYS, Atom, Cases, Condition, Fact, Join, Not
 from ashfall_app.design.effects import (Bound, CardTarget, ConsumerTarget, CrewTarget, Effect, Measured, PersonTarget, PlaceTarget,
                                         StateTarget)
@@ -113,9 +113,12 @@ def _doer(card: Card) -> Said:
                     "held": d.held and when(d.held), "fill": d.fill}}
 
 
+def flow(items: tuple[tuple[str, Any], ...]) -> list[Said]:
+    return [{"what": str(i), "amount": n} for i, n in items]
+
+
 def card(c: Card) -> Said:
     s = c.standing
-    flow = lambda items: [{"what": str(i), "amount": n} for i, n in items]  # noqa: E731
     again = c.again if c.again is None or isinstance(c.again, Atom | Not | Join) else (
         f"season:{c.again.season}" if isinstance(c.again, EachSeason) else c.again.value)
     return {
@@ -126,7 +129,7 @@ def card(c: Card) -> Said:
         "pays": [effect(e) | {"stage": n} for e, n in c.pays], "marks": [{"when": when(m.when), "sets": sets(m.sets)} for m in c.marks],
         "outcomes": [{"id": o.id, "when": when(o.when), "odds": cases(o.odds, "odds"), "sets": sets(o.sets)} for o in c.outcomes],
         "odds_known": when(c.odds_known), "setting": [{"state": x.state, "values": cases(x.values, "values", list)} for x in c.settings],
-        "kind": "standing" if s else None, "makes": flow(s.makes) if s else None, "takes": flow(s.takes) if s else None,
+        "kind": "standing" if s else None, "makes": flow(s.makes if s else ()), "takes": flow(s.takes if s else ()),
         "by_itself": s and s.by_itself, "retired_by": s and s.retired_by and when(s.retired_by),
         "pool": s and s.pool, "until": c.until and when(c.until),
         "again": again if isinstance(again, str | None) else when(again),

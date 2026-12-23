@@ -8,6 +8,7 @@ from design_sheets import SHEETS
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.compile.census import census
+from ashfall_app.design.compile.given import GIVEN
 from ashfall_app.design.compile.source import read
 from ashfall_app.design.records import Slot
 
@@ -33,6 +34,7 @@ def test_counts_and_texts_are_the_sheets() -> None:
     got = {"states": made.states, "beats": made.beats, "offers": made.questions, "play": made.cards}
     counts = {kind: len(ids) for kind, ids in got.items()} | {"lines": len(made.line_ids), "sums": len(made.sums)}
     print(counts)
+    raw["states"] += GIVEN
     for kind, ids in raw.items():
         assert ids and list(got[kind]) == ids, kind
     texts = {r["id"]: (r["text"], float(r["seq"]), r["in"]) for s in sheets for r in s["lines"]}
