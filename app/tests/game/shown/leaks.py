@@ -68,7 +68,7 @@ def may(save: Save, catalogue: Catalogue) -> May:
     costs = [e for q in questions for a in (*catalogue.questions[OfferId(q)].answers, *catalogue.questions[OfferId(q)].changes)
              for case in a.cost for e in case.value]
     stores |= {t.store for e in costs for t in e.reaches if isinstance(t, StoreTarget)}
-    if save.story.opened == {OPENING}:   # there a store opens by its own record, held or not
+    if save.story.opened == frozenset({OPENING}):   # there a store opens by its own record, held or not
         then = facts_of(_was(save, catalogue), catalogue, Seam())
         stores |= {s for s, when in catalogue.opens.stores.items() if then.holds(when)}
     if any(e.on in (On.SHARE, On.HOURS) for e in costs):
