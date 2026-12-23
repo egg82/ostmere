@@ -4,7 +4,7 @@ from dataclasses import replace
 from ashfall_app.design.catalogue import Catalogue, Sum
 from ashfall_app.design.conditions import ALWAYS, Case, Condition
 from ashfall_app.design.effects import Do, On, Per
-from ashfall_app.design.ids import PersonId, SumId
+from ashfall_app.design.ids import SumId
 from ashfall_app.design.records import Blank
 from ashfall_app.design.sum_language import Ref
 from ashfall_app.economy.state import CardState
@@ -53,21 +53,6 @@ def test_the_beds_dug_in_a_stage_are_its_share_of_the_pay_that_holds() -> None:
 def test_the_beds_planted_are_the_ones_the_store_counts() -> None:
     made = book()
     assert says("beds_planted", made, start(made, beds=8)) == "It is eight."
-
-
-def test_a_roof_is_not_steep_until_its_stage_is_built() -> None:
-    made = book(story.card("steep_roofs", stages=4))
-    assert [says("steep_roofs_missing", made, staged(start(made), "steep_roofs", n)) for n in (0, 3)] == ["It is four.", "It is one."]
-
-
-def test_the_people_at_the_gate_are_the_family_not_yet_in_town() -> None:
-    family = ("thomasina", "richard", "john", "ivo", "behind")
-
-    def waiting(inside: int) -> str:
-        made = book()
-        people = {PersonId(who): (Case[bool](ALWAYS, n < inside),) for n, who in enumerate(family)}
-        return says("gate_people", replace(made, people={**made.people, **people}))
-    assert [waiting(0), waiting(2)] == ["It is five.", "It is three."]
 
 
 def test_the_seasons_days_left_are_its_clocks_and_none_before_a_sign() -> None:

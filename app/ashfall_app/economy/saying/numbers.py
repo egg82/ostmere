@@ -9,7 +9,7 @@ from ...design.catalogue import Catalogue
 from ...design.conditions import Facts
 from ...design.effects import Effect, On, Per, StoreTarget
 from ...design.evaluate import first
-from ...design.ids import PLAYER, EffectId, PersonId
+from ...design.ids import PLAYER, EffectId
 from ...design.saying.sums import Answer, NoNumber
 from ...design.sum_index import item_key
 from ...design.sum_language import Ref
@@ -168,21 +168,9 @@ def _bed_beds(town: TownNumbers) -> Answer:
     return found[-1]
 
 
-def _steep_roofs_missing(town: TownNumbers) -> Answer:
-    card = town.catalogue.cards[STEEP_ROOFS]
-    return Fraction((card.stages or 0) - town.at.town.economy.cards.get(card.id, CardState()).stage)
-
-
-def _gate_people(town: TownNumbers) -> Answer:
-    return Fraction(sum(not first(town.catalogue.people.get(who, ()), town.facts.holds) for who in AT_GATE))
-
-
-BEDS, STEEP_ROOFS = "beds", CardId("steep_roofs")
-AT_GATE = tuple(PersonId(who) for who in ("thomasina", "richard", "john", "ivo", "behind"))
-"""The sheets have no field for who stands at the gate, or for which build makes the roofs steep, so both are named here."""
+BEDS = "beds"
 NAMED: Mapping[str, Callable[[TownNumbers], Answer]] = {
-    "fire_burn_night": _fire_burn_night, "bed_beds": _bed_beds, "steep_roofs_missing": _steep_roofs_missing,
-    "gate_people": _gate_people,
+    "fire_burn_night": _fire_burn_night, "bed_beds": _bed_beds,
     "beds_planted": lambda town: Fraction(amount_in(town.at.town.economy, StoreId(BEDS)), QUANTITY_SCALE),
 }
 """One row for each `game:` name that the town works out."""

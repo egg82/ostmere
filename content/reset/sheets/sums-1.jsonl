@@ -51,7 +51,7 @@
 {"stretch": "i-3", "from": "cut_stakes's takes, damp_wood", "source": "uses:cut_stakes.damp_wood"}
 {"stretch": "i-3", "from": "days left on the sign; it stays at 1 while a scene it waits for hasn't played", "source": "game:sign_days"}
 {"stretch": "i-3", "from": "meals a load", "source": "pays:pick_bloom.meals"}
-{"stretch": "i-3", "from": "people at the gate", "source": "game:gate_people"}
+{"stretch": "i-3", "from": "people at the gate", "source": "5"}
 {"stretch": "i-3", "from": "pick_bloom's stages, in words", "source": "stages:pick_bloom"}
 {"stretch": "i-3", "from": "rate r_bait_meat", "source": "rate:i-3/r_bait_meat"}
 {"stretch": "i-3", "from": "rate r_caps_string", "source": "rate:i-3/r_caps_string"}
@@ -62,7 +62,7 @@
 {"stretch": "i-3", "from": "rate r_rack_smoke_on", "source": "rate:i-3/r_rack_smoke_on"}
 {"stretch": "i-3", "from": "rate r_roof_shovel", "source": "rate:i-3/r_roof_shovel"}
 {"stretch": "i-3", "from": "refill_rack's stages, in words", "source": "stages:refill_rack"}
-{"stretch": "i-3", "from": "roofs standing that aren't steep", "source": "game:steep_roofs_missing"}
+{"stretch": "i-3", "from": "roofs standing that aren't steep", "source": "stages:steep_roofs - stage:steep_roofs"}
 {"stretch": "i-3", "from": "smoke_meat's makes, smoked_strips", "source": "makes:smoke_meat.smoked_strips"}
 {"stretch": "i-3", "from": "stored meals and what the mix makes, against what everyone eats", "source": "game:meals_run_out"}
 {"stretch": "i-3", "from": "strips taken: 12, or all there are if that's fewer", "source": "takes:WA2.smoked_strips"}

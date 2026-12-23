@@ -75,7 +75,18 @@ def test_the_towns_named_numbers_are_worked_out_from_the_real_sheets(made: Catal
         at = story.with_states(save, **states)
         cards = {**at.economy.cards, CardId("seed_ground"): CardState(stage=1)}
         at = replace(at, economy=replace(at.economy, cards=cards))
-        return numbers(at, made, Seam())(facts_of(at, made, Seam()))(Ref("game", (name,), f"game:{name}"))
-    assert [asked(n) for n in ("gate_people", "steep_roofs_missing", "beds_planted", "fire_burn_night")] == [5, 4, 0, 24]
+        kept = facts_of(at, made, Seam())
+        assert isinstance(kept, KeptFacts)
+        return numbers(at, made, Seam())(kept)(Ref("game", (name,), f"game:{name}"))
+    assert [asked(n) for n in ("beds_planted", "fire_burn_night")] == [0, 24]
     assert [asked("bed_beds", mary_digs=way, o_mary=said) for way, said in (("stone", "stone"), ("stream", "stream"), ("stream", "left"))] == [
         2, 3, 2]
+
+
+def test_the_roofs_still_to_steepen_are_all_of_the_stages_before_any_is_built(made: Catalogue) -> None:
+    save = new_save(made, 7, 20 * 3600)
+    facts = facts_of(save, made, Seam())
+    assert isinstance(facts, KeptFacts)
+    found = [s.body for s in made.sums.values() if {n.text for n in nodes(s.body) if isinstance(n, Ref)} == {
+        "stages:steep_roofs", "stage:steep_roofs"}]
+    assert [comes_to(body, facts, numbers(save, made, Seam()), lambda state, value: "") for body in found] == [4]
