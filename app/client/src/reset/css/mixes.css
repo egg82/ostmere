@@ -7,7 +7,7 @@
 .mix-page :is(button, select, input):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .mix-page button:disabled { color: var(--ink-dim); background: none; box-shadow: none; cursor: default; }
 
-.mix-head { display: flex; flex-wrap: wrap; gap: 2px; }
+.mix-head { display: flex; flex-wrap: wrap; gap: 2px; padding: 0 .25rem; }
 .mix-head > .head-sign { width: 2.75rem; padding: 0; font-size: var(--t-display); line-height: 1; }
 .mix-head > .main-button { padding: 0 .8rem; font-size: var(--t-body); }
 .head-pick { flex: 1 1 4rem; min-width: 0; min-height: 2.75rem; padding: 0 1.1rem 0 .5rem; border: 0; border-radius: 2px; appearance: none; cursor: pointer; font: inherit; font-size: var(--t-body); color: var(--ink-hi); text-overflow: ellipsis; background: linear-gradient(45deg, transparent 50%, var(--ink-dim) 50%) right .65rem center / .3rem .3rem no-repeat, linear-gradient(-45deg, transparent 50%, var(--ink-dim) 50%) right .35rem center / .3rem .3rem no-repeat, var(--raise); }
