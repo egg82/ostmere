@@ -14,9 +14,10 @@ def problems(sheets: list[Sheet], words: list[Record], skills: set[str]) -> list
     for sheet in sheets:
         names.add(sheet)
     rates = {f"{s.id}/{r['id']}" for s in sheets for r in s["rates"]}
+    says = {w["id"] for w in words if w["kind"] == "state"}
     cards = [(s.id, c) for s in sheets for c in s["play"]]
     for stretch, card in cards:
-        out += [f"{stretch}: card {card['id']}: {x}" for x in _card(card, set(items), skills, rates, names)]
+        out += [f"{stretch}: card {card['id']}: {x}" for x in (*_card(card, set(items), skills, rates, names), *_left(card, says, names))]
     out += _heirs([c for _, c in cards], names)
     made = {m["what"] for _, c in cards for m in c.get("makes", [])}
     return out + list(_stores(items, made))
@@ -42,6 +43,17 @@ def _card(card: Record, items: set[str], skills: set[str], rates: set[str], name
     if "pool" in card and card["pool"] not in rates:
         yield f"no rate called {card['pool']}"
     yield from names.wrong(card.get("retired_by", "always"))
+
+
+def _left(card: Record, says: set[str], names: Names) -> Iterator[str]:
+    """What a card says is left is of something it thins, in a word of the page's own."""
+    if "says_left" not in card:
+        return
+    if "thins" not in card:
+        yield "it says what is left, and thins nothing"
+    if card["says_left"]["word"] not in says:
+        yield f"no word called {card['says_left']['word']}"
+    yield from names.wrong(card["says_left"]["when"])
 
 
 def _heirs(cards: list[Record], names: Names) -> Iterator[str]:
