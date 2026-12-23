@@ -39,6 +39,15 @@ def words(value: object) -> Cases[str]:
     return tuple(case for case in listed(value) if _is_case(case))
 
 
+def _is_any_case(value: object) -> TypeGuard[Case[object]]:
+    return isinstance(value, Case)
+
+
+def cases(value: object) -> Cases[object]:
+    """A list read first match first, whatever it says."""
+    return tuple(case for case in listed(value) if _is_any_case(case))
+
+
 def point(value: object) -> tuple[int, int]:
     """A pair of pixels; none is no movement."""
     across, down = (int(str(n)) for n in listed(value) or (0, 0))

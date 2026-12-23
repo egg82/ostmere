@@ -4,7 +4,7 @@ import type { Wire } from "../../api/reset";
 import { lightFilter } from "../../scene/light";
 import { el } from "../../ui/dom";
 import type { Art } from "../shell/art";
-import { cover } from "./cover";
+import { cover, least } from "./cover";
 import { ordered } from "./layers";
 import { Lights } from "./lights";
 import { filesOf, Loops } from "./loop";
@@ -84,6 +84,7 @@ export class Pictured {
   private fit(): void {
     const { picture, spot } = this;
     if (!picture) return;
+    this.node.style.maxHeight = this.node.clientWidth > 0 ? `${picture.height * least(this.node.clientWidth, [picture.width, picture.height])}px` : "";   // no taller than its whole width allows: nothing at the sides is cut
     const middle = spot ?? picture.focus ?? { x: picture.width / 2, y: picture.height / 2 };
     const at = cover([this.node.clientWidth, this.node.clientHeight], [picture.width, picture.height], [middle.x, middle.y]);
     this.drawn.style.transform = this.lit.style.transform = `translate(${at.left}px, ${at.top}px) scale(${at.scale})`;

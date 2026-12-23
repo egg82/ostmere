@@ -1,8 +1,9 @@
-// A place's picture to look about in (SC61) and to tap people in (SC60): drawn no smaller than its own pixels, so on a phone it
-// shows the part where something is happening and is dragged to the rest. A tap says who is there, by the button of each.
+// A place's picture to look about in (SC61) and to tap people in (SC60): a phone shows all of an early town, as wide
+// as today's page does, and of a later one the part where something is happening, dragged to the rest. A tap says who is there, by the button of each.
 import type { Wire } from "../../api/reset";
 import { el, keyed, setText } from "../../ui/dom";
 import { face } from "../scene/face";
+import { least } from "../scene/cover";
 import { Pictured } from "../scene/picture";
 import type { ScreenContext, View } from "../shell/screen";
 
@@ -78,9 +79,11 @@ export class Looking {
 
   private fit(): void {
     const picture = this.drawn;
-    const w = this.box.clientWidth, h = this.box.clientHeight;
+    const w = this.box.clientWidth;
     if (!picture || !(w > 0)) return;
-    this.scale = Math.max(1, w / picture.width, h / picture.height);
+    this.scale = least(w, [picture.width, picture.height]);
+    this.box.style.maxHeight = `${picture.height * this.scale}px`;
+    const h = this.box.clientHeight;
     const { scale } = this;
     for (const node of [this.art, this.picture.node]) {
       node.style.width = `${picture.width * scale}px`;
