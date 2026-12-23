@@ -15,12 +15,13 @@ from .heads import controlling
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, running,
                         tapped, untapped)
 from .mixes import Runs, levels, queued_mix, retired, retired_in, runs, shares_of
+from .tap_pace import paced
 from .until import done_turns, is_there
 
 
 def begins(town: Town, table: Table) -> Economy:
     """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the queue."""
-    for step in (partial(_left, table=table), _handed_back, _bar_full, let_go, _handed, started, called, partial(_next, table=table)):
+    for step in (paced, partial(_left, table=table), _handed_back, _bar_full, let_go, _handed, started, called, partial(_next, table=table)):
         if (economy := step(town)) != town.economy:
             return economy
     return town.economy

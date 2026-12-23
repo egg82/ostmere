@@ -6,6 +6,7 @@ from fractions import Fraction
 from ...design.conditions import Atom, Fact
 from ...design.effects import Effect, StoreTarget
 from ...design.facts import KeptFacts
+from ...design.ids import StateId
 from ...design.opening.needs import Need, NeedFill
 from ...engine.core.ids import CardId
 from ...engine.core.state import Pause
@@ -45,10 +46,14 @@ def _amount(fill: NeedFill, facts: KeptFacts) -> Fraction:
     return by
 
 
-def pace(needs: tuple[Need, ...], facts: KeptFacts) -> Fraction:
-    """Of the player's hands."""
+def slowing(needs: tuple[Need, ...], facts: KeptFacts) -> frozenset[StateId]:
+    return frozenset(slow.state for need in needs if (slow := need.slows) and facts.holds(Atom(Fact.STATE, slow.state)))
+
+
+def pace(needs: tuple[Need, ...], facts: KeptFacts, slowed: Set[StateId]) -> Fraction:
+    """Of the player's hands, slowed by those needs. None of them slows any once the opening is over."""
     by = WHOLE
     for need in needs:
-        if (slow := need.slows) and facts.holds(Atom(Fact.STATE, slow.state)) and facts.holds(slow.when):
+        if (slow := need.slows) and slow.state in slowed and facts.holds(slow.when):
             by *= slow.hands
     return by
