@@ -11,7 +11,7 @@ from ...design.sides import words
 from ...economy.plan import NIGHTFALL
 from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
-from .figures import seated
+from .figures import seated, standing
 from .pieces import pieces
 
 _SIZE = re.compile(r"(\d+) x (\d+)(;.*)?")
@@ -48,10 +48,11 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, scene: Co
         return None
     side = "day" if light in (Light.MORNING, Light.DAY) else "night"
     spots = _of(catalogue, "spots")
-    people = seated(dict(catalogue.people), facts, name, side, scene, _of(catalogue, "people"), spots, _of(catalogue, "poses"))
+    everyone = standing(dict(catalogue.people), facts, side, _of(catalogue, "people"), spots, _of(catalogue, "poses"))
     page = next((p for p in _of(catalogue, "pages") if _said(p.fields["picture"], facts) == name), None)
     return Picture(name, "" if page is None else _said(page.fields["name"], facts) or "", int(size[1]), int(size[2]), light,
-                   pieces(facts, name, side, _of(catalogue, "scene"), spots), people.figures, None)
+                   pieces(facts, name, side, _of(catalogue, "scene"), spots),
+                   seated(everyone, name, scene, spots).figures, None)
 
 
 def picture(catalogue: Catalogue, facts: Facts, page: PlaceId, light: Light,
