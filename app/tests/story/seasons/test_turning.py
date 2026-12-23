@@ -71,7 +71,8 @@ def test_a_visit_on_the_last_day_is_enough_whatever_was_missed_before_and_after(
 @pytest.mark.parametrize(("gaps", "turns_on"), [((1, 1, 1, 1), 3), ((2, 3, 1), 5), ((2, 1, 5), 3), ((5, 1), 6), ((5, 5), 10), ((1, 1, 40), 42)])
 def test_it_turns_on_the_day_the_sheets_reader_turns_it(gaps: tuple[int, ...], turns_on: int) -> None:
     """The days and answers of the reader's own table, tests/tools/reset/test_reset_sheets_pace.py."""
-    made = book()
+    made = catalogue((beat("sign"), beat("turning", both(after(3), NOT_YET), light=True, sets=sets(season="winter"))),
+                     states=(state("season", StateKind.CHOICE),))
     played = went(signed(made), made, *gaps)
     assert [sum(gaps[:n + 1]) for n, got in enumerate(played) if "turning" in got] == [turns_on]
 
