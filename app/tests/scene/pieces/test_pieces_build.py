@@ -2,6 +2,7 @@
 No bought art is needed or read."""
 import importlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -85,7 +86,7 @@ def recipe_problems(piece: str, recipe: build.Recipe, n_parts: int, drawn: bool,
     for name, layers in recipe.items():
         if isinstance(layers, dict):
             if "today" in layers:
-                out += [f"{piece}/{name}: today's code has no {t.split()[0]}" for t in layers["today"].split("|") if not there(t.split()[0])]
+                out += [f"{piece}/{name}: today's code has no {t.split()[0]}" for t in re.split(r"[|+]", layers["today"]) if not there(t.split()[0])]
             else:
                 drawing(layers)
             seen.add(name)
