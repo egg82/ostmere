@@ -17,6 +17,7 @@ from .owners import kind
 from .plan import AMOUNTS, town_stores
 from .shares import Source, parted
 from .state import CardState, Economy
+from .limits.floors import spare
 from .stores import Town, acts, amount_in, amounts, cap, put, wanting
 
 type Moved = Mapping[StoreId, int]
@@ -60,7 +61,9 @@ def pay(town: Town, effect: Effect) -> tuple[Economy, Moved]:
         return claimed(town, effect), {}
     economy, moved = town.economy, dict[StoreId, int]()
     for store, n in _firing(town, effect):
-        economy, went = move(replace(town, economy=economy), Move(ALWAYS, store, abs(n), n < 0))
+        now = replace(town, economy=economy)
+        size = n if n > 0 else min(-n, Fraction(spare(now, store), QUANTITY_SCALE))
+        economy, went = move(now, Move(ALWAYS, store, size, n < 0))
         moved |= went
     return economy, moved
 

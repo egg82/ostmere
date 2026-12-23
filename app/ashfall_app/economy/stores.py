@@ -6,15 +6,16 @@ from fractions import Fraction
 from functools import cached_property
 
 from ..design.cards import Card
-from ..design.conditions import Atom, Condition, Fact, Facts, Not, Op
+from ..design.conditions import Atom, Condition, Fact, Facts, Op
 from ..design.effects import CardTarget, CrewTarget, Do, Effect, On, Per, StateTarget, StoreTarget, Target
 from ..design.evaluate import first
-from ..design.ids import PLAYER, ConsumerId, EffectId
+from ..design.ids import PLAYER, ConsumerId, EffectId, StateId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
 from .cardlife.sick import nobody_left
 from .hands.gives import an_hour
+from .limits.pools import pool_left
 from .plan import HOURS, Plan, signed
 from .shares import NONE, WHOLE, Held, Source, Use, Worker
 from .stages import between, price
@@ -24,16 +25,14 @@ OPENS_WITH = Fraction(36)
 """What a store holds before a rate says otherwise (content/reset/sheets/format.md, "Rates")."""
 EATS = Fraction(1, 4)
 """Meals an hour for each mouth (the same, "Standing cards")."""
+NO_CAP = 10 ** 18
+"""In engine units. The cap of a store that has none: more than it can ever hold."""
 MOUTHS, MEALS, DRY_WOOD, LAMP_OIL = ConsumerId("game:mouths"), StoreId("meals"), StoreId("dry_wood"), StoreId("lamp_nights")
 POT_STANDS: Condition = Atom(Fact.STAGE, "cook_pot", Op.AT_LEAST, 1)
 """Nobody eats from the pot, and it can't be empty, before its first hand-hour (i-1, `no_meal`)."""
-HEARTH = EffectId("i-1/r_hearth")
-_RACK_AND_GAP = (EffectId("i-2/r_rack_smoke"), EffectId("i-3/r_rack_smoke_on"), EffectId("i-1/r_watch_fire"))
-_CAMP = EffectId("i-1/r_camp_fire")
-_HEARTH_LAST: Condition = Atom(Fact.STATE, "edward_work", Op.IS, "fire")
-SHUTS: Mapping[StoreId, tuple[tuple[Condition, tuple[EffectId, ...]], ...]] = {
-    DRY_WOOD: ((_HEARTH_LAST, (*_RACK_AND_GAP, _CAMP, HEARTH)), (Not(_HEARTH_LAST), (*_RACK_AND_GAP, HEARTH, _CAMP)))}
-"""Which fires go out first when a store is empty (EN56), as i-2's `wood_out` says it in words."""
+EMPTY: Mapping[StoreId, StateId] = {DRY_WOOD: StateId("wood_out"), StoreId("charwood"): StateId("charwood_out"),
+                                    StoreId("fat"): StateId("no_fat")}
+"""The state that says each of these is empty. Its `goes_out` is what goes out, and in which order (EN56)."""
 FED_LAST: Mapping[StoreId, tuple[EffectId, ...]] = {LAMP_OIL: tuple(EffectId(name) for name in (
     "iv-7/r_road_plain_oil", "iv-7/r_carry_oil", "iv-7/r_beacon_oil", "iv-7/r_lodge_plain_oil", "v-3/r_crew_lit_oil"))}
 """What has only what all the others leave of an empty store: the lamps of the road north (EN129). No field in the sheets tells them
@@ -85,12 +84,6 @@ def walked_now(town: Town, card: Card, food: Mapping[StoreId, int]) -> Mapping[S
     would have taken of plain ones, and where fewer are left, those and plain strips for the rest. It still counts as a walk on
     walked meat. As it is for now: item S4 brings the walked strips."""
     return food
-
-
-def backings_now(town: Town) -> tuple[Backing, ...]:
-    """The reserve behind the pot. None yet: the sheets are changing the reserve's rates (iii-9), and whoever brings its store
-    and floor into the catalogue reads them here."""
-    return ()
 
 
 def number_of(town: Town, each: tuple[Target, ...]) -> Fraction:
@@ -166,7 +159,7 @@ def tonight(town: Town, store: StoreId) -> dict[Source, Fraction]:
 def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
     out: list[Use] = []
     for effect in (*town.plan.even, *(town.plan.nightly if town.economy.time >= town.economy.dusk else ())):
-        if acts(town, effect):
+        if acts(town, effect) and pool_left(town.plan, town.economy.tallies, effect.id) != 0:
             flows = by_night(town, effect) if effect.per is Per.NIGHT else amounts(town, effect)
             hourly = [(s, n / HOURS[effect.per]) for s, n in flows]
             out.append(Use(effect.id, tuple((s, -n) for s, n in hourly if n < 0), tuple((s, n) for s, n in hourly if n > 0),
@@ -203,6 +196,8 @@ def _worked(town: Town, card: Card, has_a_share: bool) -> Use | None:
 def cap(town: Town, store: StoreId) -> int:
     """In engine units. The store's own room and the cellar's, and never less than the largest single cost asked of the store now
     (format.md, "Rates"). The season's bill is one cost too: item E10."""
+    if store in town.plan.uncapped:
+        return NO_CAP
     held = _room(town, town.plan.caps.get(store, ()), OPENS_WITH) + _room(town, town.plan.cellar.get(store, ()), NONE)
     return int(max(held, town.asked.get(store, NONE)) * QUANTITY_SCALE)
 
@@ -288,4 +283,6 @@ def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapp
 
 
 def first_out(town: Town, store: StoreId) -> tuple[str, ...]:
-    return next((order for when, order in SHUTS.get(store, ()) if town.facts.holds(when)), ())
+    state = town.plan.catalogue.states.get(EMPTY[store]) if store in EMPTY else None
+    listed = first(state.goes_out, town.facts.holds) if state else None
+    return tuple(one for named in listed or () for one in (named, *town.plan.beside.get(named, ())))

@@ -19,6 +19,7 @@ from .food import fed
 from .hands.mixes import has_share
 from .stages import between, finished, goes, needs_met, own_days, price
 from .state import CardState, Economy, Finished, Trip
+from .limits.floors import spare
 from .stores import Town, amount_in, put, shut, walked_now
 from .went import as_set, before_marks
 
@@ -62,7 +63,7 @@ def _goes_now(town: Town, card: Card) -> Trip | None:
 def _short(town: Town, card: Card) -> bool:
     """The pile and what is in the store come to less than that. A store always has room for the largest single price."""
     pile = state_of(town.economy, card.id).pile
-    return any(n - pile.get(store, 0) > amount_in(town.economy, store) for store, n in asks(town, card, _goes_now(town, card)).items())
+    return any(n - pile.get(store, 0) > spare(town, store) for store, n in asks(town, card, _goes_now(town, card)).items())
 
 
 def taps(card: Card, facts: Facts) -> bool:

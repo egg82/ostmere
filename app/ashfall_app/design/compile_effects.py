@@ -26,6 +26,7 @@ class EffectCompiler:
         pool, beside = (None if record.get(key) is None else self.rate_id(stretch, str(record[key])) for key in ("pool", "goes_out_with"))
         return replace(made, takes_over=tuple(self.rate_id(stretch, i) for i in names(record, "takes_over")),
                        out_of=self._out_of(record), pool=pool, goes_out_with=beside,
+                       no_cap=bool(record.get("no_cap", False)), past_floor=bool(record.get("past_floor", False)),
                        after=None if after is None else After(self.rate_id(stretch, str(after["rate"])), int(exact(after["days"]))))
 
     def _out_of(self, record: Record) -> StoreId | None:

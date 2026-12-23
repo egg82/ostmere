@@ -1,13 +1,19 @@
 """Each field the sheets gained on main, seen in a compiled record of the real catalogue."""
+import json
 from dataclasses import fields
 from fractions import Fraction
 from typing import Any
 
+from test_compile_sheets import files
+
 from ashfall_app.design.cards import Card, Standing
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile import owed
+from ashfall_app.design.compile.census import census
+from ashfall_app.design.effect_sheets import compile_effects
 from ashfall_app.design.effects import After, Effect, Holder, Measured, On, PersonTarget, StateTarget, StoreTarget
 from ashfall_app.design.ids import PLAYER, EffectId, StateId
+from ashfall_app.design.parse import parse
 from ashfall_app.design.records import Answer, PieceTarget, Screen, StateDef, Stretch
 from ashfall_app.engine.core.ids import CardId, StoreId
 
@@ -87,3 +93,21 @@ def test_what_is_owed_is_there(made: Catalogue) -> None:
     assert owed.FIELDS and all(kind in kinds and name in {f.name for f in fields(kind)} for kind, name in owed.FIELDS)
     assert owed.PASSED.keys() <= {(s.kind, name) for s in made.screens for name in s.fields}
     assert {Measured(name) for name in owed.COUNTED} <= {t for e in made.effects.values() for t in e.each}
+
+
+SHEET = "iii-9/rates.jsonl"
+
+
+def compiled_with(**fields: bool) -> Effect:
+    rows = [json.loads(line) for line in files()[SHEET].splitlines()]
+    planted = "\n".join(json.dumps(r | fields if r["id"] == "r_reserve_kept" else r) for r in rows)
+    assert not list(census({"rates": [(SHEET, r | fields) for r in rows]}))
+    made = compile_effects(files() | {SHEET: planted}, parse)
+    assert not made.problems, made.problems
+    return made.effects[EffectId("iii-9/r_reserve_kept")]
+
+
+def test_a_rate_may_say_no_cap_and_past_floor() -> None:
+    assert (compiled_with(no_cap=True).no_cap, compiled_with(past_floor=True).past_floor) == (True, True)
+    bare = compiled_with()
+    assert not bare.no_cap and not bare.past_floor
