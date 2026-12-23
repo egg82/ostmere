@@ -299,7 +299,7 @@
 {"record": "iii-5/burnt_moss", "day": "mark", "night": "mark", "fit": "best", "wants": null}
 {"record": "iii-5/crack_open", "day": "lit", "night": "lit", "fit": "near", "wants": "the walls lit from below at night"}
 {"record": "iii-5/crack_shut", "day": "shut", "night": "shut", "fit": "best", "wants": null}
-{"record": "iii-5/crack_burst", "day": "burst", "night": "burst_dull", "fit": "near", "wants": "the night without the red after the third day"}
+{"record": "iii-5/crack_burst", "day": "burst", "night": [{"when": "days:burst>=3 | days:burst_left>=3", "state": "burst"}, {"when": "always", "state": "burst_dull"}], "fit": "best", "wants": null}
 {"record": "iii-5/seam_line", "day": "line_alive", "night": "line_alive", "fit": "near", "wants": "a bright line on the ground itself, not on a sheet"}
 {"record": "iii-5/seam_line_dead", "day": "line_dead", "night": "line_dead", "fit": "near", "wants": "a grey line on the ground itself, not on a sheet"}
 {"record": "iii-5/forge_down", "day": "fallen", "night": "fallen", "fit": "near", "wants": "the bellows with the wall and anvil"}
