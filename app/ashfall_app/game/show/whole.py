@@ -7,6 +7,7 @@ from ..known import Seam
 from ..save import Save
 from ..screen import DayBar, View
 from . import hands, head, questions, said
+from .book import book
 from .cards import cards
 from .desk import desk
 from .names import names
@@ -28,5 +29,5 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
         at=save.economy.time, actions=save.actions, goal=head.goal(d), season=head.season(d), stores=stores, skills=(), cards=jobs,
         questions=asked, day=DayBar((), None), mixes=hands.mixes(d), orders=hands.orders(d), bill=None, raids=(), needs=(), words=words,
         town=town, names=names(d, jobs, asked, stores, ended, days, moved, lines, greyed.values(), [p.place for p in there], refusals),
-        home=home, scene=scene, end=None, ended=ended, talk=talk, notes=said.notes(d), book=(), goal_links=(), landings=(),
+        home=home, scene=scene, end=None, ended=ended, talk=talk, notes=said.notes(d), book=book(d), goal_links=(), landings=(),
         picture=None, people=(), places=there, map=(), sounds=(), screens=screens(d), days=days, greyed_mixes=greyed)

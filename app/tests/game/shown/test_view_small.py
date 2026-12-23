@@ -202,3 +202,22 @@ def test_a_missing_word_is_none_and_the_wire_takes_it():
     assert (wire.goal, wire.season.name, wire.picture, wire.scene and wire.scene.picture) == (None, None, None, None)
     cards = wire_view(view(begun(made), made)).cards
     assert cards and all(c.at_place is None for c in cards), "no page of their place has opened"
+
+
+def test_the_book_holds_the_journal_and_the_notes_and_says_which_are_new():
+    """SC51, SC53. What today's scene may have brought waits until it is read."""
+    made = book()
+    made = replace(made, screens=(*made.screens, word("person", "journal"), word("heading", "waiting")))
+    said = [Said(LineKey(name), f"{name}, 3 cords.", dawn) for name, dawn in (("early", 0), ("note", 1), ("late", 2))]
+    save = begun(made, unread=True)
+    save = replace(save, calendar=replace(save.calendar, days=2), story=replace(save.story, journal=(said[0], said[2])),
+                   page=replace(save.page, notes=(Note(said[1], dismissed=True),), looked=Look(read=frozenset({LineKey("early")}))))
+
+    def pages(s: Save) -> list[tuple[str, str, bool]]:
+        journal, waiting = view(s, made).book
+        assert (journal.title, waiting.title, waiting.pages) == ("the journal", "the waiting", ())
+        return [(p.page, p.lines[0].text, p.new) for p in journal.pages]
+
+    first = [("early", "early, 3 cords.", False), ("note", "note, 3 cords.", True)]
+    assert pages(save) == first
+    assert pages(replace(save, story=replace(save.story, unshown=()))) == [*first, ("late", "late, 3 cords.", True)]

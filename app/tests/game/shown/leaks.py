@@ -70,12 +70,12 @@ def may(save: Save, catalogue: Catalogue) -> May:
 
 
 def _told(save: Save, held: bool) -> list[Said]:
-    """Every line that this visit says, and the notes. After an unread scene nothing of the visit's talk."""
+    """Every line that this visit says, and the Book: the journal and the notes. After an unread scene nothing of the visit's talk."""
     last, scene = save.page.last, next((s for s in save.story.unshown if s.lines), None)
     unread = {s.beat for s in save.story.unshown}
     ended = [s for e in last.ended if e.result.after not in unread for s in e.result.lines]
-    notes = [n.said for n in save.page.notes if not n.dismissed and not (held and n.said.dawn >= save.calendar.days)]
-    return [*(scene.lines if scene else ()), *last.coming_home, *ended, *(() if held else last.talk), *notes]
+    book = [s for s in (*save.story.journal, *(n.said for n in save.page.notes)) if not (held and s.dawn >= save.calendar.days)]
+    return [*(scene.lines if scene else ()), *last.coming_home, *ended, *(() if held else last.talk), *book]
 
 
 def _card_on(save: Save, catalogue: Catalogue, facts: Facts, card: CardId) -> bool:

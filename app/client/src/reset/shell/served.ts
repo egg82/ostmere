@@ -52,7 +52,7 @@ export class Served implements Server {
   }
 
   book(): ReturnType<Server["book"]> {
-    return ask("/book", {});
+    return ask("/book", undefined);
   }
 
   async look(sent: Wire["LookRequest"]): Promise<void> {

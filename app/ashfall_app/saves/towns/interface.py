@@ -71,6 +71,10 @@ class Towns(Protocol):
 
     def act(self, account_id: int, action: Action, after: int) -> Now | Behind | Refused: ...
 
+    def stored(self, account_id: int) -> Save:
+        """As the last request left it. Time isn't moved, and nothing is written."""
+        ...
+
     def look(self, account_id: int, seen: Seen) -> None: ...
 
 
@@ -85,6 +89,9 @@ class NullTowns:
         raise TownUnavailable("the new game isn't here")
 
     def act(self, account_id: int, action: Action, after: int) -> Now | Behind | Refused:
+        raise TownUnavailable("the new game isn't here")
+
+    def stored(self, account_id: int) -> Save:
         raise TownUnavailable("the new game isn't here")
 
     def look(self, account_id: int, seen: Seen) -> None:

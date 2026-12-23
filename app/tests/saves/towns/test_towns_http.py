@@ -177,3 +177,14 @@ def test_each_phase_is_logged_with_no_account_id_and_no_words(town: Town, caplog
     lines: list[dict[str, Any]] = [getattr(r, "fields") for r in caplog.records if r.message == "town.phase"]
     assert [f["phase"] for f in lines] == ["load", "forward", "act", "save", "view"]
     assert all(len(f["account"]) == 8 and f["ms"] >= 0 for f in lines)
+
+
+def test_the_book_is_that_of_the_view_the_page_holds_and_moves_nothing(town: Town):
+    assert town.post("/book", {}).status_code == 401
+    ready(town)
+    held = town.open()["view"]
+    before = town.row()
+    town.game.clock.tick(3 * DAY)
+    got = town.post("/book", {}).json()
+    assert (got["kind"], got["revision"]) == ("book", held["book"]["revision"])
+    assert town.row() == before
