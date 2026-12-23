@@ -26,7 +26,7 @@ let cards = set(base.cards, could[3]!, { group: "changed", changes: ["need_met"]
 cards = set(cards, could[4]!, { group: "under_way" });
 cards = set(cards, under[2]!, { group: "could_start" });
 cards = [...cards].reverse();   // and the server's order is another
-send(p, cards, { ended: [{ card: under[3]!, name: "a job", result: null, lines: [], hurts: [] } as Wire["Ended"]] });
+send(p, cards, { ended: [{ card: under[3]!, name: "a job", result: null, lines: [], hurts: [], replaced: false } as Wire["Ended"]] });
 assert.deepEqual(groups(p), first, "no card changes group or order while the page stays open");
 assert.ok(card(p, could[3]!).textContent.includes("Can go on now"), "what changed is marked where the card stands");
 assert.deepEqual(counts(p), first.map((g) => String(g.length)));

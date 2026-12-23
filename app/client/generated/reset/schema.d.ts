@@ -641,6 +641,11 @@ export interface components {
             lines: components["schemas"]["Line"][];
             /** Hurts */
             hurts: components["schemas"]["Hurt"][];
+            /**
+             * Replaced
+             * @description No longer at the top of the work page: a scene's line or a later job's words have its place. Its card still tells it.
+             */
+            replaced: boolean;
         };
         /**
          * ErrorCode
@@ -1952,6 +1957,8 @@ export interface components {
             end: components["schemas"]["End"] | null;
             /** Ended */
             ended: components["schemas"]["Ended"][];
+            /** @description The last scene's last line, while it came after every job's words. The opening's work page shows it in their place. */
+            top_line: components["schemas"]["Line"] | null;
             /**
              * Talk
              * @description Two at most and a nag or a raid line, all drawn alike and never in front of a scene or a question.

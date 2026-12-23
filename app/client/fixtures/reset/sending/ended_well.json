@@ -58,7 +58,8 @@
       "links": []
      }
     ],
-    "hurts": []
+    "hurts": [],
+    "replaced": false
    },
    {
     "card": "c40",
@@ -77,9 +78,11 @@
       "links": []
      }
     ],
-    "hurts": []
+    "hurts": [],
+    "replaced": false
    }
   ],
+  "top_line": null,
   "talk": [],
   "notes": [],
   "questions": [],
