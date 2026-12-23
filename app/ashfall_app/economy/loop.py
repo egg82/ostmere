@@ -13,7 +13,8 @@ from ..engine.core.state import Pause
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from .again import returned, taken_over
 from .cardlife.away import let_go
-from .cards import finish, paces, started, withdrawn
+from .cardlife.parties import lasts_now, leaves_now
+from .cards import finish, paces, started, state_of, withdrawn
 from .fires import fired
 from .live import LiveFacts
 from .measures import FULL, WEEK, Seen, counts, turns
@@ -25,7 +26,7 @@ from .plan import plan_of
 from .settling.balance import table
 from .shares import NONE, Held, Table, Use, Worker
 from .state import CardState, Claim, Economy, Finished, Trip
-from .stores import (Backing, Town, amount_in, backings_now, cap, how_held, is_out, lasts_now, leaves_now, lesser_heat_now, open_backings,
+from .stores import (Backing, Town, amount_in, backings_now, cap, how_held, is_out, lesser_heat_now, open_backings,
                      put, uses, wanting)
 
 type Asked = tuple[tuple[Use, ...], tuple[Worker, ...], Mapping[StoreId, Held], Mapping[CardId, Fraction]]
@@ -91,6 +92,13 @@ class Loop:
         """Settings that fell, for the story to put before anything else moves."""
         self.afresh: tuple[Name, ...] = ()
         """What a card that started afresh, or went over to another, has changed. The facts must be read again."""
+        self.left: tuple[Name, ...] = ()
+        """Who has gone out on what since the facts were read. The loop's own facts have it already."""
+
+    def _left(self, begun: Economy) -> None:
+        for card, state in begun.cards.items():
+            if state.trip and state_of(self.economy, card).trip is None:
+                self.left += self.live.gone(card, state.trip.people)
 
     def now(self) -> Instant:
         """At dusk the lamps' oil is read too, against every lamp that is set to burn."""
@@ -149,6 +157,7 @@ class Loop:
             if self.sets:
                 return None
             if (begun := started(at.town)) != self.economy:
+                self._left(begun)
                 self.economy = begun
                 continue
             done = next_finish(at)

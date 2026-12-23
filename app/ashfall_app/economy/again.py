@@ -6,7 +6,7 @@ from dataclasses import replace
 from ..design.cards import Again, EachSeason
 from ..design.conditions import Fact, Name
 from ..engine.core.ids import CardId, StoreId
-from .cards import set_now, state_of
+from .cards import base, set_now, state_of
 from .stages import finished
 from .state import CardState, Economy
 from .stores import Town
@@ -75,7 +75,7 @@ def taken_over(town: Town) -> tuple[Economy, tuple[Name, ...]]:
         for when, older in card.takes_over:
             old, new = state_of(town.economy, older), state_of(town.economy, card.id)
             if old.trip and not new.trip and not finished(new, card) and town.facts.holds(when):
-                went = replace(old.trip, left_at=town.economy.time, back_at=town.economy.time, settings=set_now(card, town.facts))
+                went = replace(old.trip, left_at=town.economy.time, back_at=town.economy.time + base(card, town.facts), settings=set_now(card, town.facts))
                 return written(town.economy, {
                     older: replace(old, work=None, ends=None, whole_day=False, trip=None, last_trip=old.trip),
                     card.id: replace(new, trip=went)})

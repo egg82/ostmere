@@ -1,0 +1,158 @@
+"""Who goes out on a card, who can't and why, and how long they are gone (EN41, EN42, EN43, EN46, EN106)."""
+from collections.abc import Mapping
+from dataclasses import dataclass
+from enum import Enum
+from fractions import Fraction
+
+from ...design.cards import ByParty, Card
+from ...design.catalogue import Catalogue
+from ...design.effects import CardTarget, Do, Effect, Event, Flow, Measured, Per, PersonTarget, StateTarget
+from ...design.evaluate import first
+from ...design.ids import PLAYER, EffectId, PersonId
+from ...engine.core.ids import CardId
+from ..cards import base, leaves_out, set_now, state_of
+from ..stages import price
+from ..state import CardState, Economy, Trip
+from ..stores import Town, acts, number_of
+
+HOUR = 3600
+SECONDS = {"hours": HOUR, None: 24 * HOUR, "days": 24 * HOUR, "nights": 24 * HOUR}
+"""What a rate on a walk's time counts in. One with no unit is in days (format.md, "Rates")."""
+BOTH_WAYS: Mapping[Event, int] = {Event("game:crossing_one_way"): 2}
+"""What happens so many times on one crossing, over the flats and back."""
+NOT_ITS_HOURS = frozenset({EffectId("iii-8/r_run_days"), EffectId("iv-2/r_trip_second")})
+"""The days between two runs, and the crossing that a second job in one stay is spared: item S4 brings both (EN90, EN92). No field in
+the sheets tells them from a rate on the hours of every trip."""
+
+
+class Why(Enum):
+    """Why somebody can't go on a card now."""
+
+    BUSY = "busy"
+    LEFT_OUT = "left_out"
+    GONE = "gone"
+    """Not in town."""
+
+
+@dataclass(frozen=True)
+class Cant:
+    person: PersonId
+    why: Why
+    card: CardId | None = None
+    """The job that keeps them, for BUSY."""
+
+
+@dataclass(frozen=True)
+class Party:
+    """Who would go on a card at this instant, and what is wrong with that."""
+
+    people: tuple[PersonId, ...]
+    along: tuple[PersonId, ...]
+    least: int
+    places: int
+    cant: tuple[Cant, ...]
+    """Everybody the card could take who can't go, whether or not anybody has asked for them."""
+    unsent: bool
+    """It waits for the player to send somebody."""
+    missing: tuple[Cant, ...]
+    """Those it can't leave without."""
+
+    @property
+    def goes(self) -> bool:
+        return not self.unsent and not self.missing and self.least <= len(self.people) <= self.places
+
+
+def on_it(catalogue: Catalogue, state: CardState) -> tuple[PersonId, ...]:
+    """Everybody a card's trip keeps: those picked, those along, and whoever one of its settings names."""
+    if state.trip is None:
+        return ()
+    named = (PersonId(str(v)) for v in state.trip.settings.values() if isinstance(v, str) and v in catalogue.people)
+    return tuple(dict.fromkeys((*state.trip.people, *state.trip.along, *named)))
+
+
+def busy_with(economy: Economy, catalogue: Catalogue, person: PersonId) -> CardId | None:
+    return next((card for card, state in economy.cards.items() if state.trip and person in on_it(catalogue, state)), None)
+
+
+def why_not(town: Town, card: Card, person: PersonId) -> Cant | None:
+    """None for somebody who can go."""
+    if job := busy_with(town.economy, town.plan.catalogue, person):
+        return Cant(person, Why.BUSY, job)
+    if person in leaves_out(town, card):
+        return Cant(person, Why.LEFT_OUT)
+    if person != PLAYER and not first(town.plan.catalogue.people.get(person, ()), town.facts.holds):
+        return Cant(person, Why.GONE)
+    return None
+
+
+def party_now(town: Town, card: Card) -> Party:
+    """Those the player picked, whole or not at all. With nobody picked, as many of the card's own as there are places for, once
+    nobody has to be sent."""
+    doer, state = card.doer, state_of(town.economy, card.id)
+    assert isinstance(doer, ByParty)
+    places = first(doer.slots, town.facts.holds) or 0
+    could = (*doer.come, *(p for p in doer.if_empty if p not in doer.come))
+    cant = {c.person: c for p in could if (c := why_not(town, card, p))}
+    asked = [m.who.person for m in doer.along if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)]
+    kept_from = [c for p in asked if (c := why_not(town, card, p))]
+    missing = [cant[p] for p in state.next_party if p in cant] + [c for c in kept_from if c.person == PLAYER]
+    alone = doer.least == 0 and state.tapped
+    by_itself = not state.next_party and not alone and not town.facts.holds(doer.waits)
+    people = state.next_party or (tuple(p for p in doer.if_empty if p not in cant)[:places] if by_itself else ())
+    least = 1 if len(people) == 1 and people[0] in doer.alone else doer.least
+    along = tuple(p for p in asked if p not in people and all(c.person != p for c in kept_from))
+    return Party(people, along, least, places, tuple(cant.values()), not (state.next_party or alone or by_itself), tuple(missing))
+
+
+def leaves_now(town: Town, card: Card) -> Trip | None:
+    """The party that goes out on a card as its stage could start, None while nobody does."""
+    party, now = party_now(town, card), town.economy.time
+    return Trip(party.people, party.along, now, now + base(card, town.facts), set_now(card, town.facts)) if party.goes else None
+
+
+def lasts_now(town: Town, card: Card, trip: Trip) -> int | None:
+    """Seconds the next stage takes a party that is out, None when it is worked by the hour. `hours_out` stays as the party left
+    with it, and the rates on that time are read at each stage."""
+    if card.hours_out is None:
+        return None
+    stages, stage = card.stages or 1, state_of(town.economy, card.id).stage
+    if stages > 1 and not first(card.work_hh, town.facts.holds) and not any(price(card, town.facts).values()):
+        return 0
+    whole = with_rates(town, card, trip.back_at - trip.left_at)
+    return whole * (stage + 1) // stages - whole * stage // stages
+
+
+def with_rates(town: Town, card: Card, seconds: int) -> int:
+    """A rate that sets the time stands in for the base, those that add to it come on top, and then those that multiply it."""
+    crossing, own = Fraction(0), Fraction(seconds)
+    acting = [e for e in town.plan.on_time if _reaches(card, e) and acts(town, e)]
+    for effect in sorted(acting, key=lambda e: (Do.SET, Do.ADD, Do.TAKE, Do.TIMES, Do.DIVIDE).index(e.op)):
+        assert isinstance(effect.amount, Fraction)
+        if effect.op is Do.TIMES or effect.op is Do.DIVIDE:
+            own = own * effect.amount if effect.op is Do.TIMES else own / effect.amount
+            continue
+        by = effect.amount * SECONDS[effect.unit] * _times(town, effect)
+        if Flow.CROSSING in effect.reaches:
+            crossing += -by if effect.op is Do.TAKE else by
+        else:
+            own = by if effect.op is Do.SET else own - by if effect.op is Do.TAKE else own + by
+    return int(max(Fraction(0), own) + max(Fraction(0), crossing))
+
+
+def _reaches(card: Card, effect: Effect) -> bool:
+    at = CardTarget(card.id)
+    if effect.id in NOT_ITS_HOURS or effect.unit not in SECONDS or effect.within and any(isinstance(w, CardTarget) for w in effect.within) and at not in effect.within:
+        return False
+    counted = [t for t in effect.each if isinstance(t, CardTarget)]
+    if effect.per not in (Per.EACH, Per.STANDING) or counted and at not in counted:
+        return False
+    if any(isinstance(t, Event) and t not in BOTH_WAYS or isinstance(t, Measured) for t in effect.each):
+        return False
+    return at in effect.reaches or card.crosses and Flow.CROSSING in effect.reaches
+
+
+def _times(town: Town, effect: Effect) -> Fraction:
+    """Once for the trip, or once for each of what a state counts."""
+    if any(isinstance(t, StateTarget) for t in effect.each):
+        return number_of(town, effect.each)
+    return Fraction(max((BOTH_WAYS[t] for t in effect.each if isinstance(t, Event)), default=1))

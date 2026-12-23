@@ -8,7 +8,7 @@ from fractions import Fraction
 from ..design.cards import ByCrew, ByParty, Card, Sets, SetTo
 from ..design.conditions import Fact, Facts, Value
 from ..design.evaluate import first
-from ..design.effects import PersonTarget
+from ..design.effects import PersonTarget, StateTarget
 from ..design.ids import PLAYER, PersonId, StateId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
@@ -35,6 +35,8 @@ class Wait(Enum):
     NEEDS = "needs"
     PILE = "pile"
     TAP = "tap"
+    PARTY = "party"
+    """Nobody has been sent, too few can go, or somebody picked can't (cardlife/parties.py, `party_now`)."""
     DAY = "day"
     """The player's day is on another card."""
 
@@ -79,12 +81,17 @@ def _day_taken(town: Town, card: Card) -> bool:
     return bool(own_days(card, town.facts)) and bool(all_day(town))
 
 
+def _nobody_goes(town: Town, card: Card) -> bool:
+    return isinstance(card.doer, ByParty) and not card.at_dawn and not card.at_share and _goes_now(town, card) is None
+
+
 WAITS: tuple[tuple[Wait, Callable[[Town, Card], bool]], ...] = (
     (Wait.LIGHT, lambda town, card: card.at_dawn and not state_of(town.economy, card.id).lit),
     (Wait.HEAT, lambda town, card: card.full_heat and town.lesser_heat(town)),
     (Wait.NEEDS, lambda town, card: not needs_met(state_of(town.economy, card.id), card, town.facts)),
     (Wait.PILE, _short),
     (Wait.TAP, _untapped),
+    (Wait.PARTY, _nobody_goes),
     (Wait.DAY, _day_taken),
 )
 """The ONE list of what holds a stage back. The loop starts a stage when none of them holds, and the view prints those that do."""
@@ -142,8 +149,15 @@ def _start(town: Town, card: Card) -> Economy:
 def left_out(town: Town, card: Card, people: tuple[PersonId, ...]) -> bool:
     """The card leaves out every one of these now."""
     assert isinstance(card.doer, ByParty)
-    out = {m.who.person for m in card.doer.leaves_out if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)}
-    return out.issuperset(people)
+    return leaves_out(town, card).issuperset(people)
+
+
+def leaves_out(town: Town, card: Card) -> frozenset[PersonId]:
+    """Whoever the card or a state that keeps people off every walk names now (EN106)."""
+    assert isinstance(card.doer, ByParty)
+    holding = [m.who for m in card.doer.leaves_out if town.facts.holds(m.when)]
+    named = [w.person if isinstance(w, PersonTarget) else town.facts.value((Fact.STATE, w.state)) for w in holding if isinstance(w, PersonTarget | StateTarget)]
+    return frozenset(PersonId(p) for p in named if isinstance(p, str))
 
 
 def _alone(town: Town, card: Card) -> Trip | None:
@@ -160,6 +174,11 @@ def set_now(card: Card, facts: Facts) -> Mapping[StateId, Value]:
         assert not isinstance(value, frozenset)
         out[setting.state] = value
     return out
+
+
+def base(card: Card, facts: Facts) -> int:
+    """Seconds the whole card takes by its `hours_out`, before any rate on that time."""
+    return (first(card.hours_out or (), facts.holds) or 0) * HOUR
 
 
 def paces(town: Town, hands: Mapping[CardId, Fraction]) -> Mapping[CardId, tuple[Fraction, int]]:
