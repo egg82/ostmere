@@ -73,3 +73,12 @@ function read(store: Store | null): [string, Draft][] {
     return [];
   }
 }
+
+/** Null where the browser refuses to keep anything. */
+export function browserStore(): Storage | null {
+  try {
+    return window.localStorage ?? null;
+  } catch {
+    return null;
+  }
+}

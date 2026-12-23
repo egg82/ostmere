@@ -9,6 +9,7 @@ import { kept, keyOf, refOf, shareOf, type Ref } from "./shares";
 
 type Mix = Wire["Mix"];
 type Day = Wire["Day"];
+const LONGEST_NAME = 40;
 const NONE: Mix = { mix: "", name: "", parts: [], retired: null };
 
 export interface Shown { ref: Ref; name: string; share: number; order: number | null; waste: Wire["Waste"] | null; gone: boolean }
@@ -30,7 +31,7 @@ export class Editing {
     return this.view.mixes.find((m) => m.mix === id) ?? this.view.mixes[0] ?? NONE;
   }
 
-  /** There is no mix yet, and saving names this one. */
+  /** There is no mix yet. */
   get first(): boolean {
     return this.mix === NONE;
   }
@@ -59,14 +60,23 @@ export class Editing {
   trying(): Action[] {
     const { mix, draft, day } = this;
     if (this.first) {
-      const parts = kept(draft.now);   // the server takes no new mix without a name, and nobody has named this one yet
-      return parts[0] ? this.tryingAsNew(nameOf(this.view, mix, refOf(parts[0]))) : [];
+      return kept(draft.now).length > 0 ? this.tryingAsNew(this.given) : [];
     }
     if (this.stopped) return [];
     return [
       ...(edited(draft) ? [{ kind: "save_mix", mix: mix.mix, name: null, parts: kept(draft.now) } as const] : []),
       ...(mix.mix !== day.active ? [{ kind: "run_mix", owner: day.owner, mix: mix.mix } as const] : []),
     ];
+  }
+
+  /** What a new mix is called until the player names it: its cards in order, and a number where another has that name. */
+  get given(): string {
+    const { view, mix } = this;
+    const name = kept(this.draft.now).map((p) => nameOf(view, mix, refOf(p))).join(" + ").slice(0, LONGEST_NAME).trim();
+    let n = 1;
+    const said = (): string => (n === 1 ? name : `${name} ${n}`);
+    while (view.mixes.some((m) => m.name === said())) n += 1;
+    return said();
   }
 
   tryingAsNew(name: string): Action[] {

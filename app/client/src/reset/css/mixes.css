@@ -121,6 +121,9 @@
 .to-day:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .to-day-name { color: var(--ink-hi); font-weight: 500; }
 .to-day-mix { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: right; font-size: var(--t-meta); color: var(--ink-dim); }
+.to-day.first { align-items: center; border-bottom: 1px solid var(--rule); }
+.to-day.first > .to-day-mix { justify-self: end; padding: .6rem 1rem; font-size: inherit; font-weight: 500; color: var(--on-ember); background: var(--ember); }
+.to-day.first > .twice-strip { display: none; }
 .to-day > .twice-strip { grid-column: 1 / -1; height: 10px; }
 
 @media (min-width: 48rem) {

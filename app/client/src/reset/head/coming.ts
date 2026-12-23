@@ -1,6 +1,6 @@
 // The countdown to the next new thing: when it comes and never what it is. Plain text, as today's page has it, with nothing to tap.
 import { el, setText } from "../../ui/dom";
-import { span } from "../shell/clock";
+import { ticking } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 
 export class ComingLine {
@@ -15,6 +15,6 @@ export class ComingLine {
     const { coming } = view, { ctx } = this;
     this.node.hidden = !whole || coming === null;
     if (this.node.hidden || coming === null) return;
-    setText(this.node, `${ctx.word(coming.later ? "coming_later" : "coming_new")} · ${ctx.word("goal_in", { d: span(Math.max(0, coming.at - ctx.now())) })}`);
+    setText(this.node, `${ctx.word(coming.later ? "coming_later" : "coming_new")} · ${ctx.word("goal_in", { d: ticking(Math.max(0, coming.at - ctx.now())) })}`);
   }
 }
