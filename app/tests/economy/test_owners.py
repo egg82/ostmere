@@ -9,9 +9,10 @@ import pytest
 from ashfall_app import catalogue_file
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.codec import dump
-from ashfall_app.design.effects import Do, Effect, Holder, On, Per
-from ashfall_app.design.ids import EffectId, StateId
+from ashfall_app.design.effects import Do, Effect, Holder, On, Per, PersonTarget
+from ashfall_app.design.ids import EffectId, PersonId, StateId
 from ashfall_app.economy import plan
+from ashfall_app.economy.hands.hours import cost_in_hours
 from ashfall_app.economy.owners import OWED, lacking, owing
 from ashfall_app.economy.limits.later import NOT_THE_TOWNS, OWED_RATES
 from ashfall_app.economy.plan import Plan, handed, town_stores
@@ -63,6 +64,26 @@ def test_one_with_nobody_is_refused_as_the_game_loads_it(loaded: Catalogue, tmp_
     monkeypatch.setattr(catalogue_file, "load", load)
     with pytest.raises(ValueError, match=says):
         catalogue_file.load_catalogue(tmp_path / "it.jsonl")
+
+
+def of_a_day(amount: int, per: Per, unit: str | None = None, op: Do = Do.ADD) -> Effect:
+    return replace(rate("h", On.HOURS, "x", amount, per, op, unit=unit), reaches=(PersonTarget(PersonId("ann")),))
+
+
+@pytest.mark.parametrize(("new", "what"), [
+    (of_a_day(-2, Per.DAY), "claim"), (of_a_day(2, Per.ONCE, "days", Do.TAKE), "claim"), (of_a_day(2, Per.DAY), "to have"),
+    (of_a_day(0, Per.DAY, op=Do.SET), "to have"), (of_a_day(-1, Per.DAY, "people"), "people"), (of_a_day(-1, Per.SEASON, "days"), "season"),
+    (of_a_day(1, Per.VISIT, "hand_hours"), "visit")])
+def test_hours_of_somebodys_day_that_nobody_brings_are_owed_and_an_answers_are_not(new: Effect, what: str) -> None:
+    assert lacking(new, frozenset()) == what
+    cost = of_a_day(2, Per.ONCE, "days", Do.TAKE)
+    assert lacking(cost, {cost.id}) is None
+
+
+def test_every_real_rate_of_hours_is_an_answers_cost_or_owed(made: Catalogue) -> None:
+    hours, passed_on = [e for e in made.effects.values() if e.on is On.HOURS], handed(made)
+    costs = [e for e in hours if e.id in passed_on and cost_in_hours(e)]
+    assert len(costs) > 30 and sum(n for (on, _), n in owing(made).items() if on is On.HOURS) == len(hours) - len(costs)
 
 
 def named(table: Mapping[str, tuple[str, ...]]) -> list[EffectId]:

@@ -5,7 +5,9 @@ from fractions import Fraction
 
 import pytest
 
+from ashfall_app.design.cards import Card
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import After, CardTarget, CrewTarget, Do, Effect, On, Per, PersonTarget, Target
 from ashfall_app.design.ids import PLAYER, EffectId, PersonId
 from ashfall_app.economy.changes import pay
@@ -13,9 +15,9 @@ from ashfall_app.economy.hands.hours import cost_in_hours, hours
 from ashfall_app.economy.night import Dawned, passed
 from ashfall_app.economy.plan import NIGHTFALL, plan_of
 from ashfall_app.economy.state import CardShare, Day, Economy, Mix
-from ashfall_app.engine.core.ids import CardId, MixId
+from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from tests.economy.hands.test_hands import WALLS, crewed
-from tests.economy.small import DAY, HOUR, OPEN, Number, Played, line, rate, small, there, through, went
+from tests.economy.small import DAY, HOUR, OPEN, Number, Played, card, line, rate, small, there, through, went
 from tests.economy.towns import holding
 
 ANN, BO = PersonId("m0"), PersonId("m1")
@@ -120,6 +122,53 @@ def test_a_first_job_is_owed_once_and_pays_at_the_seventh_dawn_after_it() -> Non
     assert there(dawn(7 * DAY), "meals") == 0
     after = dawn(8 * DAY)
     assert there(after, "meals") == 84 and not after.claims
+
+
+def test_two_pays_for_the_same_hours_each_come_once() -> None:
+    """The third and the seventh dawn after them."""
+    pays = [replace(rate(n, On.STORE, n, 5, Per.ONCE), after=After(EffectId("job"), days)) for n, days in (("wood", 3), ("meals", 7))]
+    loop = went(set_to(town(owed("job", 24), *pays, mouths=1)), 24)
+    loop.economy = replace(loop.economy, stores=holding(wood=0, meals=0).stores)
+    got = list[tuple[Fraction, Fraction]]()
+    for n in range(1, 10):
+        at = replace(loop.now().town, economy=replace(loop.economy, time=loop.economy.time + (DAY if n > 1 else 0)))
+        loop.economy = passed(Dawned(at, False, False, False, 1))
+        got.append((there(loop.economy, "wood"), there(loop.economy, "meals")))
+    assert got == [(0, 0)] * 3 + [(5, 0)] * 4 + [(5, 5)] * 2 and not loop.economy.claims
+
+
+def again_and_again(name: str, brings: str, hours: Number) -> Card:
+    """A card with no stages, done as often as there are hours for it."""
+    return replace(card(name), stages=None, work_hh=(Case(ALWAYS, Fraction(hours)),), brings={StoreId(brings): Fraction(18)})
+
+
+@pytest.mark.parametrize("beds", [again_and_again("beds", "ash", "3.6"), line("beds", {"ash": 5})])
+def test_a_card_that_takes_nothing_works_its_claim_and_its_share_on_at_a_full_store(beds: Card) -> None:
+    """What won't fit is lost (format.md, "Standing cards"; ruling 382)."""
+    made = small(takes("c", 15, "percent", ME, within=(CardTarget(beds.id),)), *CAPS, cards=(beds, DIG), stores=("ash", "stone"))
+    for share, comes in ((0, Fraction(3, 20)), (4000, Fraction(2, 5))):
+        loop = set_to(made, beds=share, dig=10_000 - share)
+        loop.economy = replace(loop.economy, stores=holding(ash=36, stone=0).stores)
+        assert on(went(loop, 0)) == {"beds": comes, "dig": 1 - comes}
+        went(loop, 48)
+        assert (there(loop.economy, "ash"), there(loop.economy, "stone")) == (36, 48 * (1 - comes)) and on(loop)[beds.id] == comes
+
+
+def test_a_claim_on_a_card_done_again_and_again_makes_what_the_card_does() -> None:
+    """EN110: 3.6 hours a day is one time a day."""
+    beds = again_and_again("beds", "ash", "3.6")
+    made = small(takes("c", 15, "percent", ME, within=(CardTarget(beds.id),)), *CAPS, cards=(beds, DIG), stores=("ash", "stone"))
+    loop = set_to(made, dig=10_000)
+    loop.economy = replace(loop.economy, stores=holding(ash=0, stone=0).stores)
+    assert there(went(loop, 24).economy, "ash") == 18
+
+
+def test_a_card_that_takes_something_hands_its_claim_on_at_a_full_store() -> None:
+    saw = line("saw", {"plank": 2}, {"wood": 1})
+    made = small(takes("c", 25, "percent", ME, within=(CardTarget(saw.id),)), *CAPS, cards=(saw, DIG), stores=("wood", "stone", "plank"))
+    loop = set_to(made, dig=10_000)
+    loop.economy = replace(loop.economy, stores=holding(wood=9, stone=0, plank=36).stores)
+    assert on(loop) == {"dig": 1}
 
 
 @pytest.mark.parametrize("cuts", [(7,), (1, 1, 20, 2), (11, 13)])

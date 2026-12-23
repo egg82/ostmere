@@ -6,16 +6,18 @@ from functools import cached_property, lru_cache
 
 from ..design.cards import Card
 from ..design.catalogue import Catalogue
-from ..design.effects import CardTarget, Do, Effect, Holder, Measured, On, Per, PlaceTarget, StoreTarget
+from ..design.effects import CardTarget, Do, Effect, Flow, Holder, Measured, On, Per, PlaceTarget, StoreTarget
 from ..design.ids import EffectId, PlaceId, StateId
 from ..engine.core.ids import CardId, StoreId
 from .hands.gives import by_card, by_pay
-from .hands.hours import HAND_HOURS, by_awaited, held_daily, owed_once
+from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_once
 from .limits.later import LATER, NOT_THE_TOWNS
 from .stages import goes
 
 HOURS = {Per.HOUR: 1, Per.DAY: 24, Per.WEEK: 168, Per.NIGHT: 12}
 """The `per` words that run evenly, and their hours. A NIGHT's are the dark ones, and what it brings comes at the dawn that ends it."""
+FOOD = frozenset(StoreId(s) for s in ("meals", "roots", "meat", "smoked_strips"))
+"""What people live on."""
 NIGHTFALL = 12 * 3_600
 """Seconds from a dawn to the dusk after it, and from that to the next dawn (format.md, "Rates")."""
 AMOUNTS = {On.STORE, On.NEED, On.YIELD}
@@ -91,6 +93,10 @@ class Plan:
         return tuple(e for e in self._brought if owed_once(e) and e.id not in passed_on)
 
     @cached_property
+    def first_shares(self) -> tuple[Effect, ...]:
+        return tuple(e for e in self._brought if first_share(e))
+
+    @cached_property
     def awaiting(self) -> Mapping[EffectId, tuple[Effect, ...]]:
         """What pays after the hours of a rate, by that rate."""
         return by_awaited(self._brought)
@@ -104,6 +110,18 @@ class Plan:
                 if isinstance(target, CardTarget):
                     out[target.card] = (*out.get(target.card, ()), effect)
         return out
+
+    @cached_property
+    def feeding(self) -> frozenset[CardId]:
+        """Jobs that people take food along to, as a price or as a need. They don't eat from the pot meanwhile."""
+        priced = {c.id for c in self.jobs if any(FOOD.intersection(case.value) for case in c.inputs)}
+        return frozenset(priced | {card for card, rates in self.with_card.items() for e in rates if e.on is On.NEED and FOOD.intersection(town_stores(e))})
+
+    @cached_property
+    def on_time(self) -> tuple[Effect, ...]:
+        """What changes how long a job takes its people, by a fixed amount."""
+        return tuple(e for e in self._brought if e.on is On.TIME and isinstance(e.amount, Fraction)
+                     and (Flow.CROSSING in e.reaches or any(isinstance(t, CardTarget) for t in e.reaches)))
 
     @cached_property
     def with_use(self) -> Mapping[CardId, tuple[Effect, ...]]:

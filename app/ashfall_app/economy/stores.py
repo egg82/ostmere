@@ -7,7 +7,7 @@ from functools import cached_property
 
 from ..design.cards import Card
 from ..design.conditions import Atom, Condition, Fact, Facts, Op
-from ..design.effects import CardTarget, Do, Effect, On, Per, StateTarget, StoreTarget, Target
+from ..design.effects import CardTarget, CrewTarget, Do, Effect, On, Per, StateTarget, StoreTarget, Target
 from ..design.evaluate import first
 from ..design.ids import PLAYER, ConsumerId, EffectId, StateId
 from ..engine.core.ids import CardId, StoreId
@@ -79,19 +79,6 @@ def shut(town: Town, card: Card) -> bool:
     return nobody_left(town.economy, card) or any(town.facts.holds(when) for when in town.plan.catalogue.taken_by.get(card.id, ()))
 
 
-def leaves_now(town: Town, card: Card) -> Trip | None:
-    """The party that goes out on a card as its stage could start, None while nobody does. Nobody goes yet: item E5 picks them
-    from the card's `next_party`, or `if_empty` where nobody has to be sent, with the settings as they are now
-    (economy/cards.py, `set_now`)."""
-    return None
-
-
-def lasts_now(town: Town, card: Card, trip: Trip) -> int | None:
-    """Seconds the next stage takes a party that is out, None when it is worked by the hour. None yet: item E5 shares
-    `hours_out` over the stages."""
-    return None
-
-
 def walked_now(town: Town, card: Card, food: Mapping[StoreId, int]) -> Mapping[StoreId, int]:
     """What a party takes as it leaves, in engine units by store, once walked strips stand in for plain ones (EN111): as many as it
     would have taken of plain ones, and where fewer are left, those and plain strips for the rest. It still counts as a walk on
@@ -100,8 +87,8 @@ def walked_now(town: Town, card: Card, food: Mapping[StoreId, int]) -> Mapping[S
 
 
 def number_of(town: Town, each: tuple[Target, ...]) -> Fraction:
-    """How many there are now of what a rate counts. Crews (item E5), and what only the game counts (`Measured`, with the item
-    that owes each), come to none, so their rates stand still until then."""
+    """How many there are now of what a rate counts. A crew is as many as its record's `size` says. What only the game counts
+    (`Measured`, with the item that owes each) comes to none, so its rates stand still until then."""
     if not each:
         return WHOLE
     count = NONE
@@ -110,6 +97,9 @@ def number_of(town: Town, each: tuple[Target, ...]) -> Fraction:
             count += _whole(town.facts.value((Fact.STATE, target.state)))
         elif isinstance(target, CardTarget):
             count += _whole(town.facts.value((Fact.STAGE, target.card)))
+        elif isinstance(target, CrewTarget):
+            size = next((c.size for c in town.plan.catalogue.crews if c.crew == target.crew and town.facts.holds(c.when)), None)
+            count += _whole(town.facts.value((Fact.STATE, size)) if isinstance(size, str) else size)
     return count
 
 
@@ -118,10 +108,13 @@ def _whole(value: object) -> int:
 
 
 def mouths(town: Town) -> int:
-    """Everybody in town. Item E5 takes off those out on a job that feeds them, and adds the crews nobody names."""
+    """Everybody in town, less those out on a job that feeds them. A crew's places that nobody is named for add no one: the sheets
+    fill them from the roster."""
     if not town.facts.holds(POT_STANDS):
         return 0
-    return sum(person == PLAYER or bool(first(cases, town.facts.holds)) for person, cases in town.plan.catalogue.people.items())
+    fed = {who for card, state in town.economy.cards.items() if state.trip and card in town.plan.feeding for who in (*state.trip.people, *state.trip.along)}
+    return sum(person not in fed and (person == PLAYER or bool(first(cases, town.facts.holds)))
+               for person, cases in town.plan.catalogue.people.items())
 
 
 def acts(town: Town, effect: Effect) -> bool:

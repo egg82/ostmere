@@ -3,15 +3,19 @@ from dataclasses import replace
 from fractions import Fraction
 from pathlib import Path
 
+import pytest
+
 import ashfall_app
+from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import Fact, Name, Value
-from ashfall_app.design.ids import PLAYER, PersonId
+from ashfall_app.design.conditions import ALWAYS, Fact, Name, Value
+from ashfall_app.design.ids import PLAYER, EffectId, PersonId
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.hands.people import in_town, room_now
 from ashfall_app.economy.shares import Worker
 from ashfall_app.economy.state import CardShare, CardState, Day, Mix
 from ashfall_app.engine.core.ids import CardId, MixId
+from tests.economy.small import Played, begun, there, went
 from tests.economy.towns import facts_of, holding
 
 FACTS: dict[Name, Value] = {(Fact.OPENED, "i-1"): True, (Fact.STAGE, "clay_hearth"): 1, (Fact.STAGE, "cook_pot"): 1,
@@ -43,6 +47,32 @@ def test_the_cards_that_run_at_a_share_are_the_players_alone(made: Catalogue) ->
     """EN97."""
     alone = [card for card in made.cards.values() if card.at_share]
     assert len(alone) == 8 and all(getattr(card.doer, "come", None) == (PLAYER,) and card.hours_out is None for card in alone)
+
+
+@pytest.mark.parametrize("full", [False, True])
+def test_only_a_card_that_takes_something_lets_go_of_its_hands_at_a_full_store(made: Catalogue, full: bool) -> None:
+    """format.md, "Standing cards" (ruling 382), for every line of the mix, each alone in a town where nothing is used."""
+    lines = {c.id: replace(c, when=ALWAYS, doer=ByCrew(None)) for c in made.cards.values() if c.standing and not c.standing.by_itself}
+    kept = dict[CardId, Fraction]()
+    for card in lines.values():
+        assert card.standing
+        alone = replace(made, cards={card.id: card}, people={}, effects={}, questions={}, crews=())
+        stores = {s: 36 for s, _ in card.standing.takes} | ({s: 36 for s, _ in card.standing.makes} if full else {})
+        kept[card.id] = begun(holding(**stores), alone, hands={card.id: 1}).now().table.hands.get(card.id, Fraction(0))
+    assert len(lines) > 25 and kept == {c.id: 0 if full and c.standing and c.standing.takes else 1 for c in lines.values()}
+
+
+def test_the_claim_on_the_beds_works_them_at_a_full_store_too(made: Catalogue) -> None:
+    """EN110, r_working and warm_beds."""
+    beds, dig = CardId("warm_beds"), CardId("dig_clay")
+    claim = made.effects[EffectId("i-6/r_working")]
+    small = replace(made, cards={c: replace(made.cards[c], when=ALWAYS) for c in (beds, dig)}, people={}, questions={}, crews=(),
+                    effects={claim.id: replace(claim, when=ALWAYS)})
+    for share in (0, 5000):
+        mix = Mix(MixId("own"), "own", (CardShare(beds, share), CardShare(dig, 10_000 - share)))
+        loop = Played(replace(holding(pale_ash=36), mixes=(mix,), days={PLAYER: Day(mix.id)}), small, FACTS)
+        assert went(loop, 0).now().table.each[PLAYER].get(beds) == (Fraction(1, 2) if share else Fraction(3, 20))
+        assert there(went(loop, 24).economy, "pale_ash") == 36 and loop.economy.cards[beds].stage == (3 if share else 1)
 
 
 def test_a_face_holds_two(made: Catalogue) -> None:

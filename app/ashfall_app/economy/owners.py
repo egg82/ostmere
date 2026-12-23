@@ -1,4 +1,4 @@
-"""Who brings each rate on a store, a need, a yield or a cap that nothing in the economy does yet. Every other such rate has its
+"""Who brings each rate on a store, a need, a yield, a cap or the hours of a day that nothing in the economy does yet. Every other such rate has its
 place in plan.py, or is a cost or a pay that changes.py takes."""
 from collections import Counter
 from collections.abc import Mapping, Set
@@ -6,6 +6,7 @@ from collections.abc import Mapping, Set
 from ..design.catalogue import Catalogue
 from ..design.effects import CrewTarget, Do, Effect, Event, Flow, Holder, Measured, On, Per, StateTarget, Target
 from ..design.ids import EffectId
+from .hands.hours import cost_in_hours, is_less
 from .limits.later import LATER
 from .plan import AMOUNTS, CAPS, HAND_HOURS, HOURS, NO_STORE, fires, handed, plan_of, spoils, starts, town_stores
 
@@ -17,12 +18,13 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "solo_cards": 1, "entries": 1, "snares": 1, "pieces": 1},
            On.NEED: {"hand_hours": 5, "people_days": 2, "days": 7, "people": 12, "percent": 4},
            # iii-2/r_cage_unfed, two skills' practice, and a cost that i-2/r_mary_wall takes already.
-           On.YIELD: {"times": 1, "hand_hours": 2, "percent": 2}},
+           On.YIELD: {"times": 1, "hand_hours": 2, "percent": 2}, On.HOURS: {"claim": 81, "visit": 9}},
     "E4": {On.STORE: {"every": 5}},
-    "E5": {On.CAP: {"people": 23, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 10},
-           On.STORE: {"counted": 14}, On.YIELD: {"fraction": 2}},
+    "E5": {On.CAP: {"people": 23, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 8},
+           On.STORE: {"counted": 14}, On.YIELD: {"fraction": 2}, On.HOURS: {"to have": 33, "people": 37}},
     "E10": {On.CAP: {"season": 12, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 11},
-            On.STORE: {"loads": 3, "fires season": 8}, On.YIELD: {"fires season": 2, "times": 1, "fraction": 1}},
+            On.STORE: {"loads": 3, "fires season": 8}, On.YIELD: {"fires season": 2, "times": 1, "fraction": 1},
+            On.HOURS: {"season": 55, "week": 2}},
     "S1": {On.CAP: {"carts": 4, "loads": 5, "fraction_of_load": 3, "percent": 4, "fraction": 5, "sacks": 1, "legs_guarded": 1,
                     "flag": 1, "teams": 1},
            On.NEED: {"fires each raid": 6, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
@@ -33,7 +35,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "S2": {On.YIELD: {"times": 7, "fraction": 4}},
     "S3": {On.CAP: {"measures": 2, "lamps": 2, "elsewhere": 8, "lamp_can": 1},
            On.NEED: {"measures": 66, "lamp_nights": 3, "nights_of_the_road": 1, "housings": 1, "elsewhere": 15},
-           On.STORE: {"elsewhere": 20, "from": 2}, On.YIELD: {"measures": 4}},
+           On.STORE: {"elsewhere": 20, "from": 2}, On.YIELD: {"measures": 4}, On.HOURS: {"visit": 1}},
     "S4": {On.CAP: {"nights": 6, "half_nights": 4, "steps": 3, "runs": 2, "loads_a_stay": 1, "walk_bag": 2, "cache": 1},
            On.NEED: {"game": 1},
            On.STORE: {"packs": 1}, On.YIELD: {"crates": 1, "loads": 10, "map_sheets": 2, "runs": 1, "packs_of_two_pelts": 1}},
@@ -75,7 +77,7 @@ def kind(effect: Effect) -> str | None:
         return "elsewhere"
     if effect.out_of is not None:
         return "from"
-    if any(isinstance(t, CrewTarget | Measured) for t in effect.each):
+    if any(isinstance(t, Measured) or isinstance(t, CrewTarget) and effect.on is On.CAP for t in effect.each):
         return "counted"
     if effect.op in (Do.TIMES, Do.DIVIDE) and effect.on in (On.STORE, On.YIELD) or effect.op is Do.SET and effect.on is On.STORE:
         return "level" if effect.on is On.STORE else "times"
@@ -91,9 +93,23 @@ def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
     return Counter((on, what) for on, what in left if what)
 
 
+_BY_THE_TIME = (Per.SEASON, Per.WEEK, Per.VISIT)
+_HEADS = frozenset({"people", "guards", "crews", "shifts"})
+
+
+def of_a_day(effect: Effect) -> str:
+    """What a rate on hours is, when it is no answer's cost: hours it takes of somebody's day, hours it gives them to have, or how many
+    people there are for something."""
+    if effect.per in _BY_THE_TIME:
+        return effect.per.value
+    return "people" if effect.unit in _HEADS else "claim" if is_less(effect) else "to have"
+
+
 def lacking(effect: Effect, passed_on: Set[EffectId]) -> str | None:
     """What the economy can't do of a rate. A start is done as it falls due (economy/fires.py), and never as a pay. One that falls due
     as something happens, and is no card's pay and no answer's cost, needs somebody to say when."""
+    if effect.on is On.HOURS:
+        return None if effect.id in passed_on and cost_in_hours(effect) else of_a_day(effect)
     if effect.id not in passed_on and town_stores(effect) and starts(effect):
         return None
     if what := kind(effect):
