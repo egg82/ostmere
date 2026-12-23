@@ -1134,7 +1134,8 @@ export interface components {
             at_place: components["schemas"]["Thing"] | null;
             /** New */
             new: boolean;
-            now: components["schemas"]["Motion"];
+            /** @description Null: nobody has counted it, and the page says that and no number. */
+            now: components["schemas"]["Motion"] | null;
             /** @description Null: it has none. */
             cap: components["schemas"]["Units"] | null;
             fills_at: components["schemas"]["At"] | null;

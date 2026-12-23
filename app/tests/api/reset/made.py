@@ -11,6 +11,7 @@ from ashfall_app.game.actions import OrderList, Why
 from ashfall_app.game.drawn import Light, Plays
 from ashfall_app.game.told import BookPart, LinkTo, Voice
 from ashfall_app.game.work import CardChange, CardGroup, CardTap, Matters, ScreenKind
+from tests.api.reset import made_head as head
 from tests.api.reset.made_parts import (
     DAY, LONG, MILL, NOW, PEOPLE, Q, QUAY, STORES, TOWN, amount, answer, card, day, line, link, picture, price, stores,
 )
@@ -25,6 +26,8 @@ OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling
              "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
              "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
              "work_empty", "start", "stop", "hours", "many/hours",
+             "heading/goal", "heading/season", "heading/stores", "heading/rate_of", "season_next", "season_next_one", "season_open", "empties", "fills",
+             "steady", "store_empty", "full", "per_hour", "rate_none", "not_counted",
              "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many")
 ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 
@@ -304,16 +307,28 @@ MADE: dict[str, Callable[[], Wire]] = {
         line(1, "Red, then. I'll want the big brush.", Voice.PERSON, ORLA)])),
     "asked/moved": lambda: refused(Why.STALE, now=questions(have=2.96).view),
     "asked/gone": lambda: refused(Why.GONE, now=without("q1")), "asked/three": three_ask,
+    "head/hard": lambda: view(**head.hard()), "head/last_day": lambda: view(**head.last_day()),
+    "head/ends": lambda: view(**head.ends()), "head/bare": lambda: view(**head.bare()),
     "refused/stale": lambda: refused(Why.STALE, now=quiet().view),
     "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)])),
     "refused/left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),
 }
 
 
+def off(stores: list[a.Store]) -> list[str]:
+    """The stores whose sources don't add up to the rate."""
+    return [s.name for s in stores if sum(x.rate for x in s.sources) != (s.now.rate if s.now else 0)]
+
+
 def text(name: str) -> str:
-    return json.dumps(MADE[name]().model_dump(mode="json"), indent=1, ensure_ascii=False) + "\n"
+    made = MADE[name]()
+    shown = getattr(made, "view", None)
+    if isinstance(shown, View) and off(shown.stores):
+        raise ValueError(f"{name}: what changes {off(shown.stores)} doesn't add up to the rate")
+    return json.dumps(made.model_dump(mode="json"), indent=1, ensure_ascii=False) + "\n"
 
 
 if __name__ == "__main__":
     for made in MADE:
+        (OUT / made).parent.mkdir(exist_ok=True)
         (OUT / f"{made}.json").write_text(text(made), encoding="utf-8")
