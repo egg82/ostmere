@@ -1,6 +1,5 @@
 [hall]
 floor = "planks"
-inside = true
 shapes = [
   { of = "plank_wall", box = [0, 0, 480, 42], built = true },
   { of = "flags", box = [396, 42, 480, 176], built = true },
@@ -10,7 +9,6 @@ shapes = [
 
 [cellar]
 floor = "damp"
-inside = true
 shapes = [
   { of = "stone_wall", box = [0, 0, 240, 64], built = true },
   { of = "rock", box = [0, 64, 12, 144] },
@@ -42,7 +40,7 @@ shapes = [
   { of = "damp", oval = [296, 40, 470, 104] },
   { of = "trodden", line = [[60, 108], [120, 172], [230, 180], [350, 168], [420, 100]], wide = 20 },
 ]
-things = { stones = [[40, 220], [400, 250]], crag = [[24, 96]], tree = [[452, 236]], stump = [[90, 270]] }
+things = { stones = [[40, 220], [400, 250]], crag = [[32, 96]], tree = [[452, 236]], stump = [[90, 270]] }
 
 [road]
 floor = "ash"

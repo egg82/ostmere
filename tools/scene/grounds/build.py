@@ -2,8 +2,8 @@
 
     python tools/scene/grounds/build.py [OUT] [--only ID ...]     # OUT defaults to $ASHFALL_ASSETS/art/drawings
 
-Writes OUT/<picture>.png. Needs Pillow and the packs (~/src/time-fantasy, or TIME_FANTASY=...). The output is bought art: OUT
-is never inside the repo.
+Writes OUT/<picture>.png, and OUT/ash.png: the ash in the air, which no ground has in it. Needs Pillow and the packs
+(~/src/time-fantasy, or TIME_FANTASY=...). The output is bought art: OUT is never inside the repo.
 """
 from __future__ import annotations
 
@@ -88,6 +88,7 @@ def main() -> int:
     wrong = [w for p in wanted for w in badly_stood(p, size[p], book[p], spots)]
     for w in wrong:
         print(f"event=badly_stood where={w!r}")
+    lay.air().save(out / "ash.png")
     for picture in wanted:
         lay.lay(size[picture], book[picture]).convert("RGB").save(out / f"{picture}.png")
     print(f"event=grounds_built grounds={len(wanted)} badly_stood={len(wrong)} seconds={time.monotonic() - began:.1f}")
