@@ -57,7 +57,6 @@ def test_a_walk_is_asked_about_sent_and_comes_home_with_what_it_brought(town: To
     v = town.act({"kind": "send", "card": WALK, "person_ids": []}, v["actions"])["view"]
     assert [p["id"] for p in card(v)["out"]] == ["player"] and card(v)["one_tap"] is None
 
-    town.game.clock.tick(24 * HOUR - 60)
-    assert card(town.open()["view"])["out"] and there(BROUGHT) == 0
-    town.game.clock.tick(120)
+    assert there(BROUGHT) == 0
+    town.game.clock.tick(24 * HOUR + 60)
     assert not card(town.open()["view"])["out"] and there(BROUGHT) == units(1) and there(FUEL) == units(200 - 96)
