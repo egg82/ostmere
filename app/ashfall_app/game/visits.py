@@ -49,8 +49,8 @@ def visit(save: Save, catalogue: Catalogue, now: int, asks: Asks, seam: Seam) ->
 
 
 def _step(save: Save, catalogue: Catalogue, arrival: Arrival, progress: Progress | None, seam: Seam) -> tuple[Told, Save]:
-    store = seam.known(save.economy, catalogue).store
-    told = steps.arrive(save.story, catalogue, facts_of(save, catalogue, seam), arrival, progress, store)
+    known, facts = seam.known(save.economy, catalogue), facts_of(save, catalogue, seam)
+    told = steps.arrive(save.story, catalogue, facts, arrival, progress, lambda store: known.store(store, facts))
     return told, taken_in(save, catalogue, told, seam)
 
 

@@ -1,4 +1,5 @@
 """A small made-up catalogue and one save over it, moved once by a visit."""
+from collections import Counter
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
 from fractions import Fraction
@@ -108,17 +109,21 @@ class World(NothingKnown):
         job = self.out.get(person)
         return None if job is None else CardId(job)
 
-    def store(self, store: StoreId) -> Held:
+    def store(self, store: StoreId, facts: object = None) -> Held:
         return self.stores.get(store, Held(0, None))
 
-    def due(self, cost: Effect) -> Mapping[StoreId, int]:
-        assert isinstance(cost.amount, Fraction)
-        return {t.store: int(cost.amount * ONE) for t in cost.reaches if isinstance(t, StoreTarget)} if cost.on is On.STORE else {}
+    def due(self, cost: tuple[Effect, ...], facts: object = None) -> Mapping[StoreId, int]:
+        total = Counter[StoreId]()
+        for each in cost:
+            assert isinstance(each.amount, Fraction)
+            if each.on is On.STORE:
+                total.update({t.store: int(each.amount * ONE) for t in each.reaches if isinstance(t, StoreTarget)})
+        return total
 
     def seam(self) -> Seam:
         def apply(economy: Economy, catalogue: Catalogue, facts: object, changes: tuple[Change, ...]) -> Step:
             self.applied += changes
-            for store, due in (d for c in changes if isinstance(c, Effect) for d in self.due(c).items()):
+            for store, due in (d for c in changes if isinstance(c, Effect) for d in self.due((c,)).items()):
                 now = self.store(store)
                 self.stores[store] = Held(max(0, now.stock - due), now.room)
             for move in (c for c in changes if isinstance(c, Move)):

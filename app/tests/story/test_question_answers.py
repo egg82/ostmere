@@ -133,8 +133,8 @@ def test_en30_versions_of_one_change_are_one_choice_the_first_that_holds() -> No
     for built, wood in ((False, 0), (True, 2)):
         now = with_states(save, built=built)
         found = {c.answer.id: (c.can, sum(int(str(e.amount)) for e in c.cost)) for c in questions.choices(reading(now, book), book.questions[Q])}
-        assert picks(now, book, "q", lambda c: True) == ["open", "shut"] and found["open"] == (True, wood)
-        assert not found["shut"][0]
+        assert picks(now, book, "q", lambda c: True) == ["open", "shut"] and found[AnswerId("open")] == (True, wood)
+        assert not found[AnswerId("shut")][0]
 
 
 def test_en30_another_change_that_comes_to_what_already_is_so_is_not_offered() -> None:
