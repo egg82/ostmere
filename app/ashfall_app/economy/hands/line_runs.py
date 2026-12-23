@@ -56,7 +56,7 @@ def full_at(town: Town, each: Each) -> int | None:
     return None if now is None else reaches(_rate(town, each, now[1]), town.economy.time, left(town, now[1]))
 
 
-def _needs(town: Town, entry: QueuedRun) -> Mapping[StoreId, int] | None:
+def needs_of(town: Town, entry: QueuedRun) -> Mapping[StoreId, int] | None:
     """What the rest of it takes, in engine units. None while the line is closed."""
     card = town.plan.catalogue.cards[entry.card]
     use = line_use(town, card, True)
@@ -65,19 +65,19 @@ def _needs(town: Town, entry: QueuedRun) -> Mapping[StoreId, int] | None:
 
 def _open(town: Town, entry: QueuedRun) -> bool:
     """The line can be worked, and nothing it takes has run out and waits to fill."""
-    needs = _needs(town, entry)
+    needs = needs_of(town, entry)
     return needs is not None and not any(pause.store in needs for pause in town.economy.pauses)
 
 
 def can_begin(town: Town, entry: QueuedRun) -> bool:
     """The stores hold all that it takes, as they must for a card's price."""
-    return _open(town, entry) and all(spare(town, store) >= n for store, n in (_needs(town, entry) or {}).items())
+    return _open(town, entry) and all(spare(town, store) >= n for store, n in (needs_of(town, entry) or {}).items())
 
 
 def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
     """What each store crosses as an entry can begin, as measures.Turn."""
     return [(store, n + amount_in(town.economy, store) - spare(town, store)) for entry in town.economy.orders.queue
-            if isinstance(entry, QueuedRun) for store, n in (_needs(town, entry) or {}).items()]
+            if isinstance(entry, QueuedRun) for store, n in (needs_of(town, entry) or {}).items()]
 
 
 def let_go(town: Town) -> Economy:

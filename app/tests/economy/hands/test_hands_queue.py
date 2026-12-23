@@ -48,11 +48,6 @@ def test_one_card_stands_there_twice_and_is_done_twice() -> None:
     assert loop.economy.cards[CardId("rest")].stage == 2 and there(loop.economy, "stone") == 1
 
 
-def test_one_that_cannot_start_waits_and_nothing_overtakes_it() -> None:
-    loop = through(lined(run("dear"), run("rest")), 3 * HOUR)
-    assert there(loop.economy, "stone") == 3 and loop.economy.orders.queue == (run("dear"), run("rest"))
-
-
 def test_one_whose_card_is_done_leaves_at_once_from_anywhere() -> None:
     loop = lined(run("dear"), run("once"))
     loop.economy = replace(loop.economy, cards={CardId("once"): CardState(stage=1)})

@@ -176,7 +176,7 @@ class Loop:
             self.economy, self.sets = withdrawn(at.town)
             if self.sets:
                 return None
-            if (begun := begins(at.town)) != self.economy:
+            if (begun := begins(at.town, at.table)) != self.economy:
                 self._left(begun)
                 self.afresh = () if watched is None else left(self.economy, begun)
                 self.economy = begun
