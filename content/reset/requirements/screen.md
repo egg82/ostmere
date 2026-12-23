@@ -282,7 +282,7 @@ Serves: a story told in this many words. Carried by: the root text size in `css/
 5. **What do the many silent lines with text mean?** Thousands of lines have both `"silent": true` and words.
    Ruled: they play when their `when` holds, as the reader plays them now, and `silent` only means that no other version is needed (`tools/reset_sheets/sheet_check.py:118`). format.md should say so, because it reads as though they never speak.
 6. **Which light is the town in between scenes?** Scenes have four lights; people and buildings have day and night.
-   Ruled: the town follows the story's clock. Morning and day use the day records, dusk and night use the night ones, and only the grade differs between the two in each pair.
+   Ruled: the town follows the story's clock. Morning and day use the day records, dusk and night use the night ones, and only the grade differs between the two in each pair. In the opening, people at dusk use the day ones: nobody has gone to bed yet.
 7. **Does "Show the rest" (SC6) spoil the scenes that depend on a pause?** Ruled: no. It is the player's choice, and it stops at each thing to tap.
 8. **Do Rules keep a tab of their own on the phone?** With a mix bar pinned and the stores one tap away, the bottom bar is full.
    Ruled: the tabs are Work, Town, Map and Book. Rules open from the mix bar, beside the mixes they switch.
