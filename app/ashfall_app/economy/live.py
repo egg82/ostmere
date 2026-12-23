@@ -60,8 +60,8 @@ class LiveFacts(KeptFacts):
         rules = {name: rule for name, rule in _moving(_Kept(plan)).items()
                  if (fixed := states[StateId(name)].fixed) is None or not facts.holds(fixed)}
         self.counts: dict[StateId, Value] = {}
-        self.changes = 0
-        """How often something here has changed. While it stands, every answer does."""
+        self.stands = object()
+        """Another one after every change. While it is the same, so is every answer."""
         self.under = _Under(facts, self.counts)
         super().__init__(rules, {b.id: b.when for b in plan.catalogue.beats.values()}, self.under)
 
@@ -73,7 +73,8 @@ class LiveFacts(KeptFacts):
         return tuple(told)
 
     def changed(self, *names: Name) -> None:
-        self.changes += bool(names)
+        if names:
+            self.stands = object()
         super().changed(*names)
 
     def count(self, counts: Mapping[StateId, Value]) -> frozenset[Name]:
