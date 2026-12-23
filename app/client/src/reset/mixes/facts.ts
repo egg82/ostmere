@@ -1,6 +1,6 @@
 // What the mix page says of stores, goals and the day, from the payloads alone: what is now beside what the server says would be.
 import type { Wire } from "../../api/reset";
-import { items } from "../shell/amounts";
+import { heldAt, items } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { idleOf, keyOf, refOf, WHOLE, type Part, type Ref } from "./shares";
@@ -18,7 +18,7 @@ export function hourly(rate: number): string {
   return n === "0" ? n : `${rate < 0 ? "\u2212" : "+"}${n}`;
 }
 
-export interface StoreLine { id: string; name: string; now: string; after: string | null; way: "up" | "down" | "still"; until: string; changed: boolean }
+export interface StoreLine { id: string; name: string; now: string; after: string | null; way: "up" | "down" | "still" | "uncounted"; until: string; changed: boolean }
 
 function untilText(ctx: ScreenContext, s: Moving): string {
   const at = s.fills_at ?? s.empties_at;
@@ -30,6 +30,7 @@ function untilText(ctx: ScreenContext, s: Moving): string {
 /** Every store, those that the edit changes first. */
 export function storeLines(ctx: ScreenContext, view: View, after: Preview | null): StoreLine[] {
   const lines = view.stores.map((s): StoreLine => {
+    if (!s.now) return { id: s.store, name: s.name, now: ctx.word("not_counted"), after: null, until: "", way: "uncounted", changed: false };
     const then = after?.stores_after.find((a) => a.store === s.store);
     const was: Moving = { rate: s.now.rate, fills_at: s.fills_at, empties_at: s.empties_at };
     const as = then ?? was;
@@ -52,16 +53,9 @@ export function goalLines(ctx: ScreenContext, view: View, after: Preview | null)
     const store = view.stores.find((s) => s.store === limit?.id);
     return {
       card: l.card, name: l.name, now: when(l), after: then ? when(then) : null, limit,
-      limited: store ? ctx.word("goal_limited", { store: store.name, n: items(held(store.now, ctx.now())) }) : limit?.name ?? "",
+      limited: store?.now ? ctx.word("goal_limited", { store: store.name, n: items(heldAt(store.now, ctx.now())) }) : limit?.name ?? "",
     };
   });
-}
-
-/** An amount that moves, as it is now. */
-function held(m: Wire["Motion"], now: number): number {
-  const moved = m.value + m.rate * (now - m.since);
-  if (m.limit === null) return moved;
-  return m.rate < 0 ? Math.max(m.limit, moved) : Math.min(m.limit, moved);
 }
 
 export interface DayLines { claimed: number; claims: Wire["Claim"][]; words: string[]; over: boolean }

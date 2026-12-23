@@ -103,6 +103,11 @@ export class FakeEl {
   before(...k: FakeEl[]): void {
     for (const x of k) this.parent?.insertBefore(x, this);
   }
+  replaceWith(...k: FakeEl[]): void {
+    if (!this.parent) return;
+    this.before(...k);
+    this.remove();
+  }
   after(...k: FakeEl[]): void {
     const parent = this.parent;
     if (!parent) return;
@@ -198,6 +203,7 @@ export class FakeEl {
 /** One compound selector: tag, .classes, [attr] / [attr="v"], :scope, :checked. */
 function matchCompound(n: FakeEl, sel: string, scope?: FakeEl): boolean {
   if (sel === ":scope") return n === scope;
+  if (sel === "*") return true;
   const m = /^([a-z][\w-]*)?((?:\.[\w-]+|\[[^\]]+\]|:scope|:checked)*)$/i.exec(sel);
   if (!m) throw new Error(`fake-dom: selector not understood: ${sel}`);
   if (m[1] && n.tagName !== m[1]) return false;

@@ -21,6 +21,14 @@ const server = fixtureServer(await Promise.all(names.map((n) => load(n))), await
 let drop = Number(hash.get("drop") ?? 0);
 const act = server.act;
 server.act = (request) => (drop-- > 0 ? Promise.reject(new Error("no answer")) : act(request));
+// `slow=800` makes each party's odds take that long, and `lost=1` leaves the first of them unanswered
+const slow = Number(hash.get("slow") ?? 0);
+let lost = Number(hash.get("lost") ?? 0);
+const party = server.party;
+server.party = async (request) => {
+  await new Promise((done) => { setTimeout(done, slow); });
+  return lost-- > 0 ? Promise.reject(new Error("no answer")) : party(request);
+};
 Object.assign(window, { asked: server.asked });   // for a script that drives the page
 const root = document.getElementById("page");
 if (!root) throw new Error("reset.html has no #page");
