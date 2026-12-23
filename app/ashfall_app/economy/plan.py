@@ -10,6 +10,7 @@ from ..design.conditions import Condition
 from ..design.effects import CardTarget, Do, Effect, Holder, Measured, On, Per, PlaceTarget, StoreTarget
 from ..design.ids import EffectId, PlaceId, StateId
 from ..engine.core.ids import CardId, StoreId
+from .hands.gives import by_card, by_pay
 from .stages import goes
 
 HOURS = {Per.HOUR: 1, Per.DAY: 24, Per.WEEK: 168, Per.NIGHT: 12}
@@ -128,6 +129,15 @@ class Plan:
                 if isinstance(target, CardTarget):
                     out[target.card] = (*out.get(target.card, ()), effect)
         return out
+
+    @cached_property
+    def on_card(self) -> Mapping[CardId, tuple[Effect, ...]]:
+        """What changes what a hand-hour gives, by card."""
+        return by_card(self._brought, self.standing)
+
+    @cached_property
+    def on_pay(self) -> Mapping[EffectId, tuple[Effect, ...]]:
+        return by_pay(self._brought, self.catalogue.cards.values())
 
     @cached_property
     def scaling(self) -> tuple[Effect, ...]:

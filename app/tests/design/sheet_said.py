@@ -24,7 +24,7 @@ NOTES = {
     "states": "about read_later", "beats": "where picture serves", "offers": "where serves",
     "play": "source who_words", "lines": "from", "rates": "what source", "crews": "source", "people": "job sprite",
     "scene": "at art", "screen": "why sound", "handover": "from", "pages": "why", "pictures": "shows art", "pieces": "shows how",
-    "spots": "when during", "ui-words": "where serves from", "sum-names": "means", "bill": "", "sums": "",
+    "spots": "when during", "ui-words": "where serves from", "sum-names": "means", "bill": "", "sums": "", "poses": "wants",
 }
 """Words for people and where a thing came from, which format.md gives no part in the game."""
 

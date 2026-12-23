@@ -21,11 +21,13 @@ from ashfall_app.design.parse import parse
 from ashfall_app.design.records import Slot
 from ashfall_app.design.targets import Targets
 from ashfall_app.engine.core.ids import CardId
+from tools.compile_sheets import POSES
 
 
 @cache
 def files() -> dict[str, str]:
-    return {str(p.relative_to(SHEETS)): p.read_text(encoding="utf-8") for p in SHEETS.rglob("*.json*")}
+    sheets = {str(p.relative_to(SHEETS)): p.read_text(encoding="utf-8") for p in SHEETS.rglob("*.json*")}
+    return sheets | {"poses.jsonl": POSES.read_text(encoding="utf-8")}
 
 
 @cache

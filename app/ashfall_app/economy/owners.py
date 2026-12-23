@@ -6,7 +6,7 @@ from collections.abc import Mapping, Set
 from ..design.catalogue import Catalogue
 from ..design.effects import CrewTarget, Do, Effect, Event, Flow, Holder, Measured, On, Per, StateTarget, Target
 from ..design.ids import EffectId
-from .plan import AMOUNTS, CAPS, HAND_HOURS, HOURS, LATER, NO_STORE, fires, handed, spoils, starts, town_stores
+from .plan import AMOUNTS, CAPS, HAND_HOURS, HOURS, LATER, NO_STORE, fires, handed, plan_of, spoils, starts, town_stores
 
 RUNS = {*HOURS}
 CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None): "cart"}
@@ -15,19 +15,22 @@ CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None
 _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "solo_cards": 1, "entries": 1, "snares": 1, "pieces": 1},
            On.NEED: {"fires once hours": 4, "hand_hours": 5, "people_days": 2, "days": 7, "people": 21, "percent": 4},
-           On.YIELD: {"times": 29, "fraction": 10, "hand_hours": 2, "percent": 2, "standing": 1}},
+           # iii-2/r_cage_unfed, two skills' practice, and a cost that i-2/r_mary_wall takes already.
+           On.YIELD: {"times": 1, "hand_hours": 2, "percent": 2}},
     "L3": {On.FLOOR: {"floor": 3}},
     "E4": {On.STORE: {"every": 5, "after": 1}},
     "E5": {On.CAP: {"people": 23, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 10},
-           On.STORE: {"counted": 14}},
+           On.STORE: {"counted": 14}, On.YIELD: {"fraction": 2}},
     "E10": {On.CAP: {"season": 12, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 11},
-            On.STORE: {"loads": 3, "fires season": 8}, On.YIELD: {"fires season": 2}},
+            On.STORE: {"loads": 3, "fires season": 8}, On.YIELD: {"fires season": 2, "times": 1, "fraction": 1}},
     "S1": {On.CAP: {"carts": 4, "loads": 5, "fraction_of_load": 3, "percent": 4, "fraction": 5, "sacks": 1, "legs_guarded": 1,
                     "flag": 1, "teams": 1},
            On.NEED: {"fires each raid": 6, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
            # Raids' visits: r_ounce_cans, r_ounce_cart, r_house_load.
            On.STORE: {"fires each raid": 2, "fires each cart": 1, "fires once load": 1, "fires visit": 3},
-           On.YIELD: {"fires each load": 1}},
+           On.YIELD: {"fires each load": 1, "times": 1}},
+    # What the beds bear (EN115).
+    "S2": {On.YIELD: {"times": 7, "fraction": 4}},
     "S3": {On.CAP: {"measures": 2, "lamps": 2, "elsewhere": 8, "lamp_can": 1},
            On.NEED: {"measures": 66, "lamp_nights": 3, "nights_of_the_road": 1, "housings": 1, "elsewhere": 15},
            On.STORE: {"elsewhere": 20, "from": 2}, On.YIELD: {"measures": 4}},
@@ -35,7 +38,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.NEED: {"game": 1},
            On.STORE: {"packs": 1}, On.YIELD: {"crates": 1, "loads": 10, "map_sheets": 2, "runs": 1, "packs_of_two_pelts": 1}},
     "S5": {On.CAP: {"pool": 1}, On.YIELD: {"sheets": 1}},
-    "S6": {On.CAP: {"road_end": 1, "hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3}},
+    "S6": {On.CAP: {"road_end": 1, "hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
 }
 """The rates that a later item brings and that go by kind: by that item, then by what `kind` or `owing` calls them, and how many.
 Those that go one by one are in plan.OWED_RATES. An item that brings some lowers their count or takes the entry off. No count is ever raised."""
@@ -84,8 +87,9 @@ def kind(effect: Effect) -> str | None:
 
 def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
     """How many there are of each, but for those that plan.py names one by one."""
-    passed_on = handed(catalogue)
-    left = ((e.on, lacking(e, passed_on)) for e in catalogue.effects.values() if e.id not in LATER)
+    passed_on, plan = handed(catalogue), plan_of(catalogue)
+    done = {e.id for by in (plan.on_card, plan.on_pay) for rates in by.values() for e in rates}
+    left = ((e.on, lacking(e, passed_on)) for e in catalogue.effects.values() if e.id not in LATER and e.id not in done)
     return Counter((on, what) for on, what in left if what)
 
 
