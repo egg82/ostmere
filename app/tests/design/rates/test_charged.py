@@ -12,7 +12,7 @@ UNCHARGED: Mapping[str, tuple[str, ...]] = {
     "left without words on purpose (476)": ("ii-4/r_run_share", "iv-7/r_lodge_share", "iv-7/r_seat_stone", "iv-7/r_bind_cairn"),
     "nothing counts what it names yet": ("iv-7/r_road_plain_share", "iv-7/r_beacon_share", "iv-7/r_lodge_plain_share", "iv-7/r_lodge_drift",
                                          "v-1/r_stones_share"),
-    "nothing in the economy says when it happens yet": ("ii-7/r_room_share", "iv-6/r_fresh_turn", "v-3/r_stay_go"),
+    "nothing in the economy says when it happens yet": ("ii-7/r_room_share", "iv-6/r_fresh_turn"),
 }
 
 

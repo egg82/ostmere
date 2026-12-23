@@ -47,7 +47,11 @@ def _takes(effect: Effect) -> bool:
 
 def owed_each(effect: Effect) -> bool:
     """A part of the player's day for each time a card's people set out."""
-    return effect.per is Per.EACH and _takes(effect) and bool(effect.each) and all(isinstance(t, CardTarget) for t in effect.each)
+    return takes_each(effect) and bool(effect.each) and all(isinstance(t, CardTarget) for t in effect.each)
+
+
+def takes_each(effect: Effect) -> bool:
+    return effect.per is Per.EACH and _takes(effect)
 
 
 def owed_season(effect: Effect) -> bool:
