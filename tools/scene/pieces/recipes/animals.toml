@@ -1,0 +1,39 @@
+[wolf_low]
+_grey = "1 | ramp wolf"
+_shadow = "rect 44 3 outline"
+lying = ["oval 46 6 outline | at 6 47", "_grey | sub 0 49 52 13 | size 52 4 | at 0 46", "_grey | sub 0 28 52 22 | clear 0 0 17 22 | at 0 25", "_grey | sub 0 28 21 22 | at -1 29"]
+sitting = ["oval 34 5 outline | at 14 59", "_grey | sub 26 38 24 13 | slope 9 | at 24 38", "_grey | sub 38 48 12 14 | size 13 9 | at 32 53", "_grey | sub 0 28 26 34 | at 0 28"]
+lying_ash = "lying | dust ash 3 | speck ash 0.08"
+lying_frost = "lying | dust frost 2 | speck frost 0.10 5"
+sitting_ash = "sitting | dust ash 3 | speck ash 0.08"
+_pad = ["rect 3 2 print | at 0 1", "rect 1 1 print | each 0,0 2,0"]
+prints = "_pad | each 0,5 6,0 15,6 21,1 30,5 36,0 45,6"
+path = ["oval 70 9 print | fade 0.45", "_pad | each 5,2 14,5 24,1 33,5 44,2 55,5 62,3"]
+pressed_ash = ["oval 48 14 print | fade 0.5", "oval 38 9 print | fade 0.4 | at 5 2"]
+
+[deer_and_elk]
+_elk = "1 | swap yellow+brown+red deer"
+elk_standing = "_elk"
+_doe = "2 | sub 0 0 50 46"
+deer_standing = "_doe"
+deer_walk_1 = "_doe"
+deer_walk_2 = "2 | sub 50 0 50 46"
+deer_walk_3 = "2 | sub 100 0 50 46"
+deer_grazing = ["_doe | clear 0 0 19 28 | clear 19 0 5 26", "_doe | sub 14 24 8 10 | at 13 27", "_doe | sub 8 15 14 12 | at 4 32"]
+deer_lying = ["oval 30 4 outline | at 12 37", "_doe | sub 14 26 27 9 | at 12 30", "_doe | sub 18 35 22 9 | size 22 3 | at 15 37", "_doe | sub 8 15 14 16 | at 6 20"]
+elk_lying = ["oval 46 5 outline | at 14 58", "_elk | sub 16 34 38 16 | at 14 43", "_elk | sub 18 50 36 12 | size 34 4 | at 17 57", "_elk | sub 0 0 32 46 | at -2 8"]
+elk_grazing = ["_elk | clear 0 0 32 33 | clear 0 30 16 12", "_elk | sub 0 20 24 20 | lean -3 | at -4 40", "_elk | sub 16 32 10 14 | at 12 34", "_elk | sub 5 2 27 22 | lean -8 | at -10 22"]
+locked = ["_elk | flip", "_elk | at 49 1"]
+
+[grey_cats]
+_cat = "1 | sub 8 17 12 18"
+cat = "_cat"
+big = "_cat | size 18 27"
+thin = "_cat | size 9 18"
+pelt = ["pegged_pelts._hide | size 11 16 | ramp wolf", "line 5 16 7 22 stonedark", "line 6 16 8 22 print"]
+
+[stone_keepers]
+_grey = "1 | ramp stone"
+standing = "_grey"
+lantern_head = ["_grey | clear 0 0 16 7", "2 | sub 3 9 10 10 | swap blue+green stone | at 1 -2"]
+sitting = ["_grey | sub 0 0 16 15 | at 0 4", "_grey | sub 0 19 16 6 | size 16 4 | at 0 18"]

@@ -21,7 +21,10 @@ ALLOWED: dict[str, set[str]] = {
     "api": {"accounts", "db", "engine", "logs", "reminders", "rules", "saves", "services"},
     "client_errors": {"logs"},
     "db": {"logs"},
+    "design": {"engine"},
+    "economy": {"design", "engine"},
     "feedback": {"accounts", "api", "clock", "db", "logs"},
+    "game": {"design", "economy", "engine", "story"},
     "jobs": {"clock", "db", "logs", "reminders", "rules", "saves", "writer"},
     "main": {
         "accounts", "api", "build_header", "client_errors", "clock", "db", "feedback", "head", "logs", "old_host",
@@ -32,9 +35,15 @@ ALLOWED: dict[str, set[str]] = {
     "rules": {"engine"},
     "saves": {"accounts", "clock", "db", "engine", "logs", "rules"},
     "services": {"accounts", "saves", "writer"},
+    "story": {"design", "engine"},
     "writer": {"engine", "logs"},
     "web": {"build_header", "head", "logs", "old_host"},
 }
+
+# The reset's packages are pure as the engine is (docs/design/reset-build.md): these are the only modules of the stdlib they
+# may import, so a clock, a disk or chance that isn't the save's seed can't get in.
+PURE = {"design", "economy", "story", "game"}
+PURE_STDLIB = {"bisect", "collections", "dataclasses", "enum", "fractions", "functools", "hashlib", "itertools", "json", "math", "re", "typing"}
 
 # Each import cycle ALLOWED contains, as the set of its modules. Only shrinks; adding
 # the edge that closes a new cycle fails even after ALLOWED takes it.
@@ -77,6 +86,17 @@ def edges_of(source: str, module: str, is_package: bool = False) -> set[str]:
                 continue
             out |= {target[1]} if len(target) > 1 else {a.name for a in n.names}
     return out - {own, "__init__"}
+
+
+def impure(source: str) -> set[str]:
+    """The top-level modules a pure package's file imports from outside the app and PURE_STDLIB."""
+    out: set[str] = set()
+    for n in ast.walk(ast.parse(source)):
+        if isinstance(n, ast.Import):
+            out |= {a.name.split(".")[0] for a in n.names}
+        elif isinstance(n, ast.ImportFrom) and not n.level and n.module:
+            out.add(n.module.split(".")[0])
+    return out - PURE_STDLIB - {PKG.name}
 
 
 def dotted(path: Path) -> str:
@@ -165,7 +185,16 @@ def test_every_allowed_edge_is_used():
     assert not stale, "ALLOWED edges nothing uses (remove them):\n" + "\n".join(stale)
 
 
+def test_the_reset_packages_are_pure():
+    files = [p for p in sorted(PKG.rglob("*.py")) if top(p) in PURE]
+    assert {top(p) for p in files} == PURE, "a pure package is gone: the check would see nothing of it"
+    found = [f"{p.relative_to(PKG)}: {m}" for p in files for m in sorted(impure(p.read_text(encoding="utf-8")))]
+    assert not found, "imports a pure package may not make:\n" + "\n".join(found)
+
+
 def test_this_test_can_fail():
+    assert impure("import random\nfrom datetime import datetime\nfrom fractions import Fraction\n") == {"random", "datetime"}
+    assert impure("from ..engine.core import ids\nimport ashfall_app.design\n") == set()
     assert edges_of("from pkg.db import x\n", "pkg.api") == {"db"}
     assert edges_of("def f():\n    import pkg.views.page\n", "pkg.api") == {"views"}
     assert edges_of("from . import db, logs\n", "pkg.api") == {"db", "logs"}

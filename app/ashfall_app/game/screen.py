@@ -1,0 +1,194 @@
+"""What a visit's page is given to draw, worked out from a save by `game.api.view`. Amounts are engine units and times are
+seconds since the save began, unless a field says otherwise."""
+from collections.abc import Mapping
+from dataclasses import dataclass
+
+from ..design.conditions import Value
+from ..design.effects import Target
+from ..design.ids import BillId, ConsumerId, EffectId, PersonId, PlaceId, StateId
+from ..economy.state import Orders
+from ..economy.steps import Odds
+from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, SkillId, StoreId
+from ..engine.core.segments import Segment
+from ..engine.mixes.mixes import Mix
+from ..story.state import Said
+from .actions import Refusal
+
+
+@dataclass(frozen=True)
+class StoreView:
+    store: StoreId
+    place: PlaceId | None
+    """The outpost whose own store it is, None for the town's (SC46)."""
+    now: Segment
+    """The page samples it against the clock, and reads from it how long the store lasts."""
+    cap: int | None
+    sources: tuple[tuple[str, int], ...]
+    """Every effect and card on the rate, adding up to it."""
+    made_by: tuple[CardId, ...]
+    """The cards on screen that make it (SC40)."""
+    split: tuple[tuple[ConsumerId, int], ...]
+    """Who shares it and each one's basis points, empty for a store that nothing shares."""
+
+
+@dataclass(frozen=True)
+class AnswerView:
+    answer: AnswerId
+    lines: tuple[str, ...]
+    refusal: Refusal | None
+    cost: tuple[tuple[StoreId, int, int], ...]
+    """Each with what it costs and what the player has (SC17)."""
+    hours: int
+    """Hand-seconds of the player's or the town's that it costs."""
+
+
+@dataclass(frozen=True)
+class QuestionView:
+    question: OfferId
+    lines: tuple[str, ...]
+    answers: tuple[AnswerView, ...]
+    told: str
+    change: bool
+
+
+@dataclass(frozen=True)
+class Party:
+    """One party on one card, before anybody is sent: all that the card has to say of it (SC27, SC28, EN101)."""
+
+    people: tuple[PersonId, ...]
+    odds: Odds | None
+    """None for a card with no outcomes."""
+    others: tuple[tuple[PersonId, Refusal | Odds | None], ...]
+    """Everybody else who could go: why they can't, or the odds with them along."""
+    refusal: Refusal | None
+    """Why this party can't be sent as it is."""
+    out: int
+    """Seconds from leaving to back, the cold's extra day in it."""
+    cold: tuple[PersonId, ...]
+    """Walkers the night is too much for. Any at all makes the walk a day longer."""
+    coats: tuple[PersonId, ...]
+    """Who gets the coats there are."""
+    food: int
+    fuel: tuple[tuple[StoreId, int], ...]
+
+
+@dataclass(frozen=True)
+class CardView:
+    card: CardId
+    lines: tuple[str, ...]
+    stage: int
+    stages: int | None
+    inputs: tuple[tuple[StoreId, int, int], ...]
+    """Each with what the pile has and what the stage takes."""
+    least: int
+    most: int
+    """Both 0 for a card that nobody is picked for."""
+    if_empty: Party | None
+    """Who goes if the player sends nobody. None: nobody does."""
+    settings: Mapping[StateId, tuple[Value, ...]]
+    back_at: int | None
+
+
+@dataclass(frozen=True)
+class SkillView:
+    skill: SkillId
+    level: int
+    top: int
+    now: Segment
+    """Experience, stopping at the top."""
+
+
+@dataclass(frozen=True)
+class ClaimView:
+    source: EffectId | CardId
+    share_bp: int
+    fails: bool
+
+
+@dataclass(frozen=True)
+class DayBar:
+    """The player's day (EN53, SC42)."""
+
+    claims: tuple[ClaimView, ...]
+    """In the order they are filled. Over the whole, the last fails first."""
+    hands: tuple[int, int] | None
+    """People free, and jobs that need somebody. None before the sheets show it."""
+
+
+@dataclass(frozen=True)
+class BillRow:
+    line: BillId
+    price: tuple[tuple[StoreId, int], ...]
+    hours: int
+    """Hand-seconds, for a price in hours."""
+    unpaid: bool
+    """It can be paid from the list on any day."""
+
+
+@dataclass(frozen=True)
+class BillView:
+    due_at: int
+    rows: tuple[BillRow, ...]
+    """In the player's order."""
+
+
+@dataclass(frozen=True)
+class RaidView:
+    """Where the next raid on one road would go, and never what the place is worth to it (EN67)."""
+
+    road: PlaceId
+    place: PlaceId | None
+    loses: tuple[tuple[StoreId, int], ...]
+    guards: tuple[StateId, ...]
+
+
+@dataclass(frozen=True)
+class SeasonView:
+    """SC45."""
+
+    name: str
+    changes: tuple[str, ...]
+    next: str | None
+    """From the sign on."""
+    days_left: int | None
+    """At most. None: nothing is counting, and the card says so."""
+
+
+@dataclass(frozen=True)
+class NeedView:
+    """What one place or thing is filled with against what it needs: a bar on the Rim screen (SC36), or a thing a working feeds."""
+
+    who: Target
+    needs: int
+    arrived: int
+    on_road: int
+    short_at: int | None
+    """When it goes short. The lowest goes first."""
+
+
+@dataclass(frozen=True)
+class View:
+    """What is on screen now, words filled in, and nothing more. No id, line or condition of a record that isn't on screen is
+    in it."""
+
+    at: int
+    actions: int
+    goal: str
+    season: SeasonView
+    stores: tuple[StoreView, ...]
+    skills: tuple[SkillView, ...]
+    cards: tuple[CardView, ...]
+    questions: tuple[QuestionView, ...]
+    journal: tuple[Said, ...]
+    day: DayBar
+    mixes: tuple[Mix, ...]
+    orders: Orders
+    """What SetOrder and SplitStore change, holding only what is on screen."""
+    bill: BillView | None
+    """None before the first bill and after the last."""
+    raids: tuple[RaidView, ...]
+    needs: tuple[NeedView, ...]
+    screen: tuple[Mapping[str, object], ...]
+    """The page's records that hold: people at their spots, scenery, sounds, tabs."""
+    words: Mapping[LineKey, str]
+    """The page's own words that this view needs."""

@@ -1,0 +1,188 @@
+"""The story's records as the catalogue holds them. A field's meaning is the one in content/reset/sheets/format.md; only what
+the compiled form changes is said here."""
+from collections.abc import Mapping
+from dataclasses import dataclass
+from enum import Enum
+from fractions import Fraction
+
+from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
+from .cards import Sets
+from .conditions import Cases, Condition, Value
+from .effects import Effect
+from .ids import BeatId, PersonId, PlaceId, StateId, StretchId, SumId
+
+
+class StateKind(Enum):
+    FLAG = "flag"
+    CHOICE = "choice"
+    COUNT = "count"
+
+
+@dataclass(frozen=True)
+class StateDef:
+    id: StateId
+    kind: StateKind
+    values: tuple[str, ...]
+    start: Value
+    rule: Cases[Value] | None
+    """Worked out when read, never saved (EN8), until `fixed` holds. None for a state something sets."""
+    fixed: Condition | None = None
+    measured: bool = False
+    """The sheets' `odd` and `nightly`: the economy supplies it (economy/measures.py)."""
+    nightly: tuple[Condition, Fraction] | None = None
+    """The stones each night takes while the condition holds. The state is whether there were too few."""
+    hushes: StretchId | None = None
+    """The state's own stretch, if it hushes. While it holds, every line and scene of an earlier stretch waits (EN12)."""
+    on_board: str | None = None
+
+
+@dataclass(frozen=True)
+class OnVisit:
+    light: bool
+    """Only on the first visit after a night."""
+
+
+@dataclass(frozen=True)
+class OnStage:
+    card: CardId
+    stage: int
+
+
+@dataclass(frozen=True)
+class Move:
+    """What a scene puts in a store or takes out. It takes only what is there (EN21)."""
+
+    when: Condition
+    store: StoreId
+    amount: Fraction
+    """Never negative. For `part` it is the part: 1 for `all`, 1/2 for `half`."""
+    takes: bool
+    part: bool = False
+    leaves: Fraction = Fraction(0)
+
+
+@dataclass(frozen=True)
+class Clear:
+    when: Condition
+    scene: BeatId
+    states: tuple[StateId, ...]
+
+
+@dataclass(frozen=True)
+class Beat:
+    id: BeatId
+    stretch: StretchId
+    when: Condition
+    lands: OnVisit | OnStage
+    light: str
+    who: tuple[PersonId, ...]
+    place: PlaceId
+    backdrop: str
+    sets: Sets
+    at_once: bool = False
+    repeats: bool = False
+    says: StateId | None = None
+    waits_for: tuple[PersonId, ...] = ()
+    moves: tuple[Move, ...] = ()
+    reopens: tuple[tuple[Condition, CardId], ...] = ()
+    clears: tuple[Clear, ...] = ()
+
+
+class Slot(Enum):
+    """Where a line plays that belongs to no record."""
+
+    GOAL = "goal"
+    CHATTER = "chatter"
+    NAG = "nag"
+    JOURNAL = "journal"
+    SCREEN = "screen"
+    RAID = "raid"
+    RETURN = "return"
+
+
+@dataclass(frozen=True)
+class Blank:
+    """How one `{blank}` is filled. The sheets' example isn't compiled, so it can't reach a player (EN73)."""
+
+    sum: Cases[SumId]
+    style: str
+    """The sheets' `as`: words, noun, fraction and so on."""
+
+
+@dataclass(frozen=True)
+class Line:
+    id: LineKey
+    stretch: StretchId
+    where: Slot | str
+    """A slot, or the sheets' `in` for a line that belongs to a record."""
+    seq: Fraction
+    who: str
+    when: Condition
+    text: str
+    blanks: Mapping[str, Blank]
+    sets: Sets
+    silent: bool = False
+    tap: bool = False
+    struck: bool = False
+
+
+@dataclass(frozen=True)
+class Answer:
+    id: AnswerId
+    card: tuple[LineKey, ...]
+    when: Condition
+    greys: Cases[LineKey]
+    """Why it can't be picked. With none that holds, it isn't on screen at all (EN32)."""
+    cost: Cases[tuple[Effect, ...]]
+    """Paid once. A cost in hours is an effect on HOURS or SHARE, and greys nothing."""
+    gives: tuple[Move, ...]
+    sets: Sets
+    refuses: bool = False
+    """The sheets' `counts: no`, or an id of `no`."""
+
+
+@dataclass(frozen=True)
+class Left:
+    sets: Sets
+    soon: bool
+    cost: Cases[tuple[Effect, ...]]
+    gives: tuple[Move, ...]
+
+
+@dataclass(frozen=True)
+class Question:
+    id: OfferId
+    stretch: StretchId
+    when: Condition
+    who: tuple[PersonId, ...]
+    place: PlaceId
+    told: LineKey
+    answers: tuple[Answer, ...]
+    left: Left | None
+    holds: LineKey | None
+    changes: tuple[Answer, ...]
+    until: Condition
+    """While it holds, an answer can be changed to one of `changes`."""
+    again: Condition | None
+    pick: bool = False
+
+
+@dataclass(frozen=True)
+class Stretch:
+    id: StretchId
+    order: int
+    """Its place in the story. What makes one record's `stretch` earlier than another's."""
+    act: int
+    opens: Condition
+    ends: Condition
+
+
+@dataclass(frozen=True)
+class Screen:
+    """A record the page alone uses, passed through: scene, people, screen, spots, pictures, pieces, words, pages. `fields` is
+    what the page reads once `when` holds."""
+
+    kind: str
+    id: str
+    when: Condition
+    fields: Mapping[str, object]
