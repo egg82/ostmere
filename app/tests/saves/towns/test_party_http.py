@@ -16,11 +16,12 @@ WALK = CardId("walk")
 
 
 def served(town: Town, **more: Any) -> Any:
-    """The made-up game with one job for a party, begun and its scene read. The view."""
+    """The made-up game with one job for a party, begun and its scene read, which all three are in. The view."""
     card = walk(odds_known=ALWAYS, outcomes=(Outcome(OutcomeId("won"), ALWAYS, (Case(ALWAYS, Fraction(1)),), {}),), **more)
     names = (*(Screen("people", p, ALWAYS, {"name": f"the {p}"}) for p in (A, B, C)),
              Screen("ui-words", "outcome:won", ALWAYS, {"kind": "outcome", "text": "it is won"}))
-    game = replace(GAME, cards={**GAME.cards, WALK: card}, screens=(*GAME.screens, *names),
+    beats = {name: replace(beat, who=(*beat.who, A, B, C)) for name, beat in GAME.beats.items()}
+    game = replace(GAME, beats=beats, cards={**GAME.cards, WALK: card}, screens=(*GAME.screens, *names),
                    people={**GAME.people, **{p: (Case[bool](ALWAYS, True),) for p in (A, B, C)}},
                    lines={**GAME.lines, "card:walk": (line("name_walk", "card:walk"),)})
     town.serve(catalogue=game)
