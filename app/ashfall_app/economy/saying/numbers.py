@@ -11,6 +11,7 @@ from ...design.conditions import Atom, Fact, Facts
 from ...design.effects import Effect, On, Per, StoreTarget
 from ...design.evaluate import first
 from ...design.ids import PLAYER, EffectId, StateId
+from ...design.scenes.moves import Held, comes_to
 from ...design.saying.sums import Answer, NeverOut, NoNumber
 from ...design.saying.words import words
 from ...design.sum_index import item_key
@@ -21,6 +22,7 @@ from ..cardlife.parties import hours_of, with_rates
 from ..cards import base
 from ..changes import price as price_of
 from ..hands.gives import an_hour
+from ..limits.inside import LARDER_MEALS, inside
 from ..limits.pools import left_standing
 from ..loop import Instant, Loop
 from ..stages import OWN_DAYS, own_days, price
@@ -264,6 +266,15 @@ def _trees(town: TownNumbers) -> Answer:
     return Fraction(left)
 
 
+def _saved(town: TownNumbers) -> Answer:
+    """What the scene that takes from inside the larder leaves of what is there."""
+    there = inside(town.at.town, LARDER_MEALS)
+    take = next((m for beat in town.catalogue.beats.values() for m in beat.moves if m.takes and m.store == LARDER_MEALS), None)
+    if there is None or take is None:
+        raise NoNumber("nothing says what is inside")
+    return Fraction(there + comes_to(take, Held(there, None)), QUANTITY_SCALE)
+
+
 NEAR_TREES = StateId("near_trees")
 HUNT, FISHING = "hunt_deer", ("fish_all", "fish_some")
 POSTS: Mapping[object, str] = {"road": "post_road", "elk": "post_elk", "patch": "post_patch"}
@@ -278,7 +289,7 @@ NAMED: Mapping[str, Callable[[TownNumbers], Answer]] = {
     "rest_days_edith": _off_work("edith"), "rest_days_martin": _off_work("martin"), "days_since_post_stage": _post_stage,
     "pack_size": _pack, "map_sheets": _map_sheets,
     "herd_deer": lambda town: (_deer_back if town.facts.holds(Atom(Fact.SEEN, "X1")) else _deer_left)(town), "deer_now": _deer_back, "beds_dead_pool": _pool,
-    "near_trees_left": _trees,
+    "near_trees_left": _trees, "fire_meals_saved": _saved,
 }
 """One row for each `game:` name that the town works out."""
 HEADS: Mapping[str, Callable[[TownNumbers], Answer]] = {
