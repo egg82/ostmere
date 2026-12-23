@@ -135,7 +135,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - A `{blank}` is filled from the run. `fills` says with what: a state, `stage:<card>`, `input:<card>.<item>`,
   `cost:<offer>.<answer>.<item>`, or `{"from": "what is counted", "example": "six"}` for a number only the real game knows.
   `play` prints the example, except where `from` is `away`, which it counts itself.
-  Every price in a line is a blank, so a changed cost never makes a line untrue. Numbers in speech and in the journal come out as words.
+  Every price in a line is a blank, so a changed cost never makes a line untrue. A plain number comes out as digits on a card or a button when the game's own voice says it, and as words everywhere else: in a scene, in speech, in the journal and in a note. At the start of a sentence it is always words. None is "no" before a noun and "none" elsewhere.
   A blank filled from a rate reads its amount whether or not its `when` holds, because a card shows a price before it's paid.
 - A journal page keeps the words and numbers it was written with, whatever changes later.
 
@@ -201,13 +201,15 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - What hurts, marks or cracks is rolled once for each dawn after a day the player looked in, and never for days away.
 - `after` on a rate that pays once is `{"rate", "days"}`: it pays at that many dawns after the hours of the rate it names, one of the same sheet, are worked off.
 - `person` in a rate's `acts` is for one that acts only on a trip that person is on.
+- `hurt` on a rate in days or weeks says that it is one: `bed` for the days off their feet, `work` for those off some work, which start when they are up. `clears` is the state it ends when its days are over. Days in bed that such a rate counts end at a visit. A state that counts with `days:` ends by itself, looked in on or not.
+- `head_start` on a rate that is `in` `learning` is the most hand-hours it holds. The player's own hours at that skill past its top fill it. Once the top lifts, each hour of learning at the faster pace uses one up, and the rate ends when none is left.
 - A cap that is lowered takes nothing out of the store: what is over it stays until it is used, and nothing more comes in till then.
 - `every` in a rate's `acts` is for one that comes round at more than a dawn: `"per": "day", "every": 2` acts at every second dawn. Marian's trips are counted from `seen:charcoal_down` whatever is answered later, and she makes them only while she is at the patch, in town or at the post.
 - `days` is for how many days a rate acts from when its `when` first holds, once in the game. Days while the `when` doesn't hold aren't used up.
 - `from` on a rate names the store it comes out of, or what supplies an amount that is `game`. `pool` names the rate that says how much this one can move in all, as on a standing card.
 - A `floor` is the least a store is drawn down to, by costs, cards, rates and the bill. What a scene `takes` goes under it, and so does a rate with `"past_floor": true`. The working on the wolves is a scene.
 - `in` on a cap says what it is the cap of, when that isn't the town's store: `walk_bag`, `pool` and the rest of its rows in the vocabulary. What such a thing holds is its own, and the store's cap stays as it was.
-  On a `time` it says which time is meant, when that isn't the trip's own hours: `between`, `flats_again` or `late`.
+  On a `time` it says which time is meant, when that isn't the trip's own hours: `between`, `flats_again` or `late`. On a `speed` it is `learning` where the levels come faster and not the work.
 - `goes_out` on a store's empty state lists what burns from it, first to stop first: the first list whose `when` holds. `goes_out_with` on a later rate puts it beside the one it names.
 - A rate `for` a count, such as `grown_days`, acts once for each that it stands at. One `for` `short_party` acts only on such a job, once.
 - `cart_days` is the carts that a need ties up. `unit` is what `amount` is counted in, and it counts: 24 hand-hours are a day's work, and a percentage is of what the rate acts on.
@@ -375,6 +377,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - `with` on a crew or a party is who goes along and takes no place. They are out for as long as the job is, and `sent:`, `party:`, `slots` and `least` count only those picked. An entry may be `{"person", "when"}`, read as a crew's `members` are: they go along only if its `when` holds as the job starts.
   A card with the player in `with`, where that entry's `when` holds, waits while they are away or off their feet, and its `least` is 0 where they may go alone.
 - `seq` may be a decimal, to put a line between two others.
+- `"lesson": true` marks a card that is a lesson. Where its `crew` is a state, the answer names the pupil, `me` is the player, and `left` in the crew is who it is if the question was left.
 - `crew` on a card says who does it where nobody is picked. A card where somebody is picked has its `who` as an object, and `who_words` keeps the sentence.
 - `piece` on a scene record, a person and a sound is the id of its row in `pieces.jsonl`, or a list of them; `art`, `sprite` and `sound` still say in words what is wanted.
   A row's `from` is `owned` (used as it is), `made` (from owned pieces, as `how` says), `drawn` (by the game's own code, as `how` says) or `missing`, for one layer of a sound whose other layers are had.
