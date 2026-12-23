@@ -2,10 +2,8 @@
 from collections.abc import Iterable
 from dataclasses import replace
 
-import pytest
-
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Condition, Fact, Name, Value
+from ashfall_app.design.conditions import ALWAYS, Fact, Name, Value
 from ashfall_app.design.evaluate import reads
 from ashfall_app.design.ids import PLAYER, BeatId, OutcomeId, PersonId, StateId
 from ashfall_app.design.records import Beat, OnStage, OnVisit, Slot

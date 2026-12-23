@@ -107,7 +107,7 @@ class World(NothingKnown):
         job = self.out.get(person)
         return None if job is None else CardId(job)
 
-    def store(self, store: StoreId) -> Held:
+    def store(self, store: StoreId, facts: object = None) -> Held:
         return self.stores.get(store, Held(0, None))
 
     def seam(self) -> Seam:

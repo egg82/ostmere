@@ -1,14 +1,14 @@
 """What a save answers beyond its story: the calendar's own words, then the economy."""
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Protocol
 
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name, Value
-from ..design.ids import PersonId
+from ..design.ids import PersonId, StateId
 from ..design.scenes.moves import Held
 from ..economy import steps as economy_steps
-from ..economy.state import Economy
+from ..economy.state import CardState, Economy
 from ..economy.steps import Change, Step
 from ..engine.core.ids import CardId, StoreId
 from .calendar import Calendar
@@ -21,14 +21,18 @@ class Known(Protocol):
     """What the economy knows, for conditions and for what a scene moves."""
 
     def value(self, name: Name) -> Value | frozenset[str]:
-        """STAGE, DONE, SENT and PARTY, and every state with `measured`."""
+        """STAGE, DONE, SENT and PARTY. None for anything else."""
         ...
 
     def busy(self, person: PersonId) -> CardId | None:
         """As `Facts.busy`."""
         ...
 
-    def store(self, store: StoreId) -> Held:
+    def measured(self, facts: Facts) -> Mapping[StateId, Value]:
+        """Every state that the game counts for itself and that something works out yet. `facts` needn't have them."""
+        ...
+
+    def store(self, store: StoreId, facts: Facts) -> Held:
         """Its `room` is the store's and what the open builds' piles still want, which is what a gift can fill."""
         ...
 
@@ -50,7 +54,10 @@ class NothingKnown:
     def busy(self, person: PersonId) -> CardId | None:
         return None
 
-    def store(self, store: StoreId) -> Held:
+    def measured(self, facts: Facts) -> Mapping[StateId, Value]:
+        return {}
+
+    def store(self, store: StoreId, facts: Facts) -> Held:
         return Held(0, None)
 
     def arcana(self) -> int:
@@ -60,24 +67,48 @@ class NothingKnown:
         return ()
 
 
-def _nothing_known(economy: Economy, catalogue: Catalogue) -> Known:
-    return NothingKnown()
+@dataclass(frozen=True)
+class FromEconomy(NothingKnown):
+    """What is on screen (item E4) and the player's levels (item E3) are still the neutral answer."""
+
+    economy: Economy
+    catalogue: Catalogue
+
+    def value(self, name: Name) -> Value | frozenset[str]:
+        fact, card = name[0], CardId(name[1])
+        state, stages = self.economy.cards.get(card, CardState()), self.catalogue.cards[card].stages if card in self.catalogue.cards else None
+        done = stages is not None and state.stage >= stages
+        trip = state.trip or (state.last_trip if done else None)
+        people = frozenset(str(p) for p in trip.people) if trip else frozenset[str]()
+        answers = {Fact.STAGE: state.stage, Fact.DONE: done, Fact.SENT: people, Fact.PARTY: len(people)}
+        return answers.get(fact)
+
+    def busy(self, person: PersonId) -> CardId | None:
+        return next((card for card, state in self.economy.cards.items()
+                     if state.trip and person in (*state.trip.people, *state.trip.along)), None)
+
+    def measured(self, facts: Facts) -> Mapping[StateId, Value]:
+        return economy_steps.measure(self.economy, self.catalogue, facts)
+
+    def store(self, store: StoreId, facts: Facts) -> Held:
+        return economy_steps.held(self.economy, self.catalogue, facts, store)
 
 
 @dataclass(frozen=True)
 class Seam:
-    """What a visit needs of the economy. Items E2, E4 and E5 fill `known`, and E2 `apply`."""
+    """What a visit needs of the economy. Items E3, E4 and E5 fill the rest of `known`."""
 
-    known: Callable[[Economy, Catalogue], Known] = _nothing_known
+    known: Callable[[Economy, Catalogue], Known] = FromEconomy
     apply: Callable[[Economy, Catalogue, Facts, tuple[Change, ...]], Step] = economy_steps.apply
 
 
 class Rest:
-    """The calendar's words, and the economy for everything else."""
+    """The calendar's words, and the economy for everything else. `counts` is what `known` measured."""
 
-    def __init__(self, calendar: Calendar, known: Known) -> None:
+    def __init__(self, calendar: Calendar, known: Known, counts: Mapping[StateId, Value] | None = None) -> None:
         self._known = known
-        self._words: dict[Name, Value] = {AWAY: calendar.away, JUST_BACK: calendar.just_back}
+        self._words: dict[Name, Value] = {(Fact.STATE, str(s)): v for s, v in (counts or {}).items()}
+        self._words |= {AWAY: calendar.away, JUST_BACK: calendar.just_back}
 
     def value(self, name: Name) -> Value | frozenset[str]:
         return self._words[name] if name in self._words else self._known.value(name)

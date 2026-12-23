@@ -49,29 +49,41 @@ def visit(save: Save, catalogue: Catalogue, now: int, asks: Asks, seam: Seam) ->
 
 
 def _step(save: Save, catalogue: Catalogue, arrival: Arrival, progress: Progress | None, seam: Seam) -> tuple[Told, Save]:
-    store = seam.known(save.economy, catalogue).store
-    told = steps.arrive(save.story, catalogue, _facts(save, catalogue, seam), arrival, progress, store)
+    known, facts = seam.known(save.economy, catalogue), facts_of(save, catalogue, seam)
+    told = steps.arrive(save.story, catalogue, facts, arrival, progress, lambda store: known.store(store, facts))
+    return taken_in(save, catalogue, told, seam)
+
+
+def taken_in(save: Save, catalogue: Catalogue, told: Told, seam: Seam) -> tuple[Told, Save]:
+    """The story's step kept, and what it asks applied by the economy. A scene is told with what of its gifts went into piles."""
     save = replace(save, story=told.story)
     if not told.asks:
-        return told, save
-    return told, _apply(save, catalogue, tuple(_change(ask) for ask in told.asks), seam)
+        return told, settled(save, catalogue, seam)
+    step = seam.apply(save.economy, catalogue, facts_of(save, catalogue, seam), tuple(_change(ask) for ask in told.asks))
+    if told.scenes and step.piled:
+        told = steps.piled(told, step.piled)
+    return told, settled(replace(save, economy=step.economy, story=told.story), catalogue, seam)
 
 
 def _shown(save: Save, catalogue: Catalogue, began: bool, seam: Seam) -> Save:
     """What the economy learns the player has now been told and shown."""
-    cards = seam.known(save.economy, catalogue).on_screen(_facts(save, catalogue, seam))
+    cards = seam.known(save.economy, catalogue).on_screen(facts_of(save, catalogue, seam))
     changes: tuple[Change, ...] = (*((RaidsTold(),) if began and save.economy.raids.untold else ()), *((CardsShown(cards),) if cards else ()))
-    return _apply(save, catalogue, changes, seam) if changes else save
-
-
-def _apply(save: Save, catalogue: Catalogue, changes: tuple[Change, ...], seam: Seam) -> Save:
-    step = seam.apply(save.economy, catalogue, _facts(save, catalogue, seam), changes)
+    if not changes:
+        return save
+    step = seam.apply(save.economy, catalogue, facts_of(save, catalogue, seam), changes)
     return settled(replace(save, economy=step.economy), catalogue, seam)
 
 
-def _facts(save: Save, catalogue: Catalogue, seam: Seam) -> Facts:
-    rest = Rest(save.calendar, seam.known(save.economy, catalogue))
-    return Working(save.story, catalogue, rest, since(save.calendar)).facts
+def facts_of(save: Save, catalogue: Catalogue, seam: Seam) -> Facts:
+    return Working(save.story, catalogue, _rest(save, catalogue, seam), since(save.calendar)).facts
+
+
+def _rest(save: Save, catalogue: Catalogue, seam: Seam) -> Rest:
+    """What is counted is worked out from facts without any counts: the rules that read one are the economy's to answer meanwhile."""
+    known = seam.known(save.economy, catalogue)
+    bare = Working(save.story, catalogue, Rest(save.calendar, known), since(save.calendar)).facts
+    return Rest(save.calendar, known, known.measured(bare))
 
 
 def _change(ask: Ask) -> Change:
@@ -81,6 +93,10 @@ def _change(ask: Ask) -> Change:
 def settled(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
     """What a change to the calendar or the economy settles in the story, and the level kept as a stretch opens (EN84). To be
     called after every such change, and once as a save is loaded, before time moves."""
-    known = seam.known(save.economy, catalogue)
-    story = steps.settle(save.story, catalogue, Rest(save.calendar, known), since(save.calendar)).story
-    return replace(save, story=story, economy=arcana.keep_level(save.economy, arcana.COUNTS_FROM in story.opened, known.arcana()))
+    while True:
+        story = steps.settle(save.story, catalogue, _rest(save, catalogue, seam), since(save.calendar)).story
+        if story is save.story:
+            break
+        save = replace(save, story=story)
+    level = seam.known(save.economy, catalogue).arcana()
+    return replace(save, economy=arcana.keep_level(save.economy, arcana.COUNTS_FROM in story.opened, level))

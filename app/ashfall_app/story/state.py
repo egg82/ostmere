@@ -75,10 +75,12 @@ class Scene:
     lines: tuple[Said, ...]
     moved: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
     """What its gives and takes come to in each store, below 0 for out of it, in engine units, by design/scenes/moves.py, which the
-    economy uses too. It is what the end of the scene shows, what a `gives:` or `takes:` sum prints, and what `view` holds back
-    until then."""
+    economy uses too. It is what the end of the scene shows and what a `gives:` or `takes:` sum prints."""
     first: bool = True
     """It hadn't played before, so the day it is read is the day `days:` counts from."""
+    piled: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
+    """The part of `moved` that went on into the open builds' piles. The rest is what `view` holds back from the stores until the
+    end of the scene (SC7)."""
 
 
 @dataclass(frozen=True)

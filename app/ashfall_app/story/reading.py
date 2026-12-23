@@ -53,9 +53,11 @@ class StorySource:
         return self._rest.value(name)
 
     def _state(self, name: StateId) -> Value | frozenset[str]:
+        state = self._catalogue.states.get(name)
+        if state is not None and state.measured and (count := self._rest.value((Fact.STATE, name))) is not None:
+            return count
         if name in self.story.states:
             return self.story.states[name]
-        state = self._catalogue.states.get(name)
         return self._rest.value((Fact.STATE, name)) if state is None or state.measured else state.start
 
     def _since(self, fact: Fact, ident: str) -> int | None:

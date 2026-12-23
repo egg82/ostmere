@@ -10,8 +10,10 @@ from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import Effect
 from ..design.ids import OutcomeId, PersonId, StateId
 from ..design.records import Move
+from ..design.scenes.moves import Held
 from ..engine.core.ids import CardId, SkillId, StoreId
-from .changes import move, pay, reopen, show, tell_raids
+from .changes import held as held_in
+from .changes import in_piles, move, pay, reopen, show, tell_raids
 from .loop import Loop
 from .night import Dawned, passed
 from .plan import NIGHTFALL
@@ -51,8 +53,10 @@ class Step:
     """What the bill sets, a paid line's `sets` and an unpaid one's `unpaid_sets`, in the order it ran, for `game` to hand to
     story.steps.put one by one."""
     moved: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
-    """From `apply` alone: what went into each store in the end, below 0 for out of it, in engine units. What went on to the open
-    builds' piles because the store was full is in it."""
+    """From `apply` alone: all that a store's gifts and takes came to, below 0 for out of it, in engine units. What went on to the
+    open builds' piles because the store was full is in it."""
+    piled: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
+    """The part of `moved` that went into those piles. Never below 0, and absent for none."""
 
 
 class Dawn(Enum):
@@ -81,10 +85,10 @@ def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int
 
 
 def _step(loop: Loop, before: Mapping[StateId, Value], facts: Facts, finished: Finished | None = None,
-          changed: tuple[Name, ...] = (), moved: Mapping[StoreId, int] | None = None) -> Step:
+          changed: tuple[Name, ...] = (), moved: Mapping[StoreId, int] | None = None, piled: Mapping[StoreId, int] | None = None) -> Step:
     """`changed` beside the counts that came out different."""
     names = {(Fact.STATE, str(s)) for s, v in loop.live.counts.items() if v != before[s] or v != facts.value((Fact.STATE, s))}
-    return Step(loop.economy, finished, frozenset((*names, *changed)), moved=moved or {})
+    return Step(loop.economy, finished, frozenset((*names, *changed)), moved=moved or {}, piled=piled or {})
 
 
 def dawn(economy: Economy, catalogue: Catalogue, facts: Facts, due: frozenset[Dawn], seed: int) -> Step:
@@ -101,7 +105,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
     """The story's changes, in order. A take stops at what is there."""
     loop = Loop(economy, catalogue, facts)
     town = loop.now().town
-    before, moved, names = dict(loop.live.counts), dict[StoreId, int](), list[Name]()
+    before, moved, piled, names = dict(loop.live.counts), dict[StoreId, int](), dict[StoreId, int](), list[Name]()
     for change in changes:
         went: Mapping[StoreId, int] = {}
         match change:
@@ -116,12 +120,19 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 after = show(town.economy, cards)
             case RaidsTold():
                 after = tell_raids(town.economy)
-        town = replace(town, economy=after)
         for store, n in went.items():
             moved[store] = moved.get(store, 0) + n
+            if more := in_piles(after, store) - in_piles(town.economy, store):
+                piled[store] = piled.get(store, 0) + more
+        town = replace(town, economy=after)
     loop.economy = town.economy
     loop.now()
-    return _step(loop, before, facts, changed=tuple(names), moved=moved)
+    return _step(loop, before, facts, changed=tuple(names), moved=moved, piled=piled)
+
+
+def held(economy: Economy, catalogue: Catalogue, facts: Facts, store: StoreId) -> Held:
+    """What is there, and the room a gift can fill: the store's and what the open builds' piles still want."""
+    return held_in(Loop(economy, catalogue, facts).now().town, store)
 
 
 def measure(economy: Economy, catalogue: Catalogue, facts: Facts) -> Mapping[StateId, Value]:

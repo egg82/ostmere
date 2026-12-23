@@ -30,12 +30,12 @@ def test_the_reader_and_the_game_play_the_same_scenes(made: Catalogue, stretch: 
     assert all(v.away >= LONG_AWAY or not v.home for v in visits)
 
 
-def test_en25_the_days_away_and_the_stretch_pick_what_is_said_on_coming_home(made: Catalogue) -> None:
-    """After 3, 14 and 60 days away, in the first stretch of each act."""
-    first = {s.act: s.id for s in reversed(made.stretches)}
-    openers = [tuple(v.home[0] for v in play(made, stretch, 1) if v.away in (3, 14, 60) and v.home) for stretch in first.values()]
-    assert all(len(said) == 3 for said in openers) and len(set(openers)) > 1
-    assert any(len(set(said)) == 3 for said in openers)
+@pytest.mark.parametrize("act", (1, 2, 3, 4, 5))
+def test_en25_the_days_away_pick_what_is_said_on_coming_home_in_the_first_stretch_of_an_act(made: Catalogue, act: int) -> None:
+    """After 3, 14 and 60 days away."""
+    first = next(s.id for s in made.stretches if s.act == act)
+    openers = [v.home[0] for v in play(made, first, 1) if v.home]
+    assert len(openers) == 3 and len(set(openers)) > 1
 
 
 @pytest.mark.parametrize(("why", "stretch", "player"), (("EN15", "ii-4", 0), ("319", "i-3", 7), ("EN12", "v-6", 1), ("EN19", "ii-2", 0)))

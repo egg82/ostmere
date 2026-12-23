@@ -1,6 +1,6 @@
 """The story's entry points, called by game/ alone. Each gives a new story, what was said, and what it asks of the economy as
 `Ask` values, which game/ hands on. The story never moves a store itself."""
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 
 from ..design.cards import Sets
@@ -139,6 +139,13 @@ def _scene(work: Working, beat: Beat, store: Callable[[StoreId], Held], progress
     played = scenes.play(work, beat, store)
     told = results.tell(played.work, beat.id)
     return replace(_told(played.work), scenes=(played.scene,), asks=played.asks, results=told, more=True, progress=progress)
+
+
+def piled(told: Told, into: Mapping[StoreId, int]) -> Told:
+    """The scene of this step, with the part of its gifts that the economy put into the open builds' piles."""
+    scene = replace(told.scenes[0], piled=into)
+    unshown = tuple(scene if s is told.scenes[0] else s for s in told.story.unshown)
+    return replace(told, scenes=(scene,), story=replace(told.story, unshown=unshown))
 
 
 def _told(work: Working) -> Told:

@@ -194,7 +194,7 @@ def test_319_a_picked_scene_whose_when_an_earlier_one_ended_isnt_played_and_leav
     assert "b" not in got.save.story.seen and "b_set" not in got.save.story.states and not world.applied
     later = look(with_states(got.save, gone=False), book, days=1, world=world)
     assert names(later) == ["b", "d", "e"], "it was still waiting"
-    assert later.save.story.states["b_set"] and len(world.applied) == 1
+    assert later.save.story.states[StateId("b_set")] and len(world.applied) == 1
 
 
 def test_319_a_scene_left_unread_is_shown_though_its_when_has_ended_since() -> None:
