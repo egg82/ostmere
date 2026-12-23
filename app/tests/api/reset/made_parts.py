@@ -15,6 +15,7 @@ PEOPLE = [Thing(id=f"p{i:02}", name=f"{NAMES[i % 10]} {SURNAMES[i // 10]}") for 
 TOWN, MILL, QUAY = Thing(id="town", name="Lower Example"), Thing(id="l1", name="The mill at Farthing Bottom"), Thing(id="l2", name="The quay")
 STORES = [Thing(id=f"s{i:02}", name=x) for i, x in enumerate((
     "buttons", "red paint", "tin kettles", "sheets of hand-pressed blotting paper", "marbles", "rope", "candles", "biscuits"))]
+ONE = {"s00": "button", "s02": "tin kettle", "s03": "sheet of hand-pressed blotting paper", "s04": "marble", "s06": "candle", "s07": "biscuit"}
 LONG = ("The kettle has been on since before anybody was up, and the painter is still explaining why the green door has to be red. He "
         "says a green door looks shut even when it's open. She says it looked open enough to him on Tuesday, when he walked through it "
         "with both hands full of her best biscuits and said nothing about the paint at all. Somebody at the back asks whether there are "
@@ -41,11 +42,11 @@ def picture(drawing: str = "town", light: Light = Light.DAY, figures: int = 8) -
 
 
 def amount(store: int, items: float) -> Amount:
-    return Amount(store=STORES[store].id, name=STORES[store].name, units=int(items * Q))
+    return Amount(store=STORES[store].id, name=STORES[store].name, one=ONE.get(STORES[store].id), units=int(items * Q))
 
 
 def price(store: int, need: float, have: float) -> Price:
-    return Price(store=STORES[store].id, name=STORES[store].name, need_units=int(need * Q), have_units=int(have * Q), one=None)
+    return Price(store=STORES[store].id, name=STORES[store].name, need_units=int(need * Q), have_units=int(have * Q), one=ONE.get(STORES[store].id))
 
 
 def link(to: LinkTo, thing: Thing, words: str | None = None) -> w.Link:
@@ -89,7 +90,7 @@ def card(i: int, group: CardGroup | None = CardGroup.COULD_START, **over: object
 
 
 def answer(i: int, button: str, text: str, **over: object) -> k.Answer:
-    base = {"answer": f"a{i}", "button": button, "sections": [k.Section(heading=None, text=text)], "cost": [], "cost_work": 0, "work_name": None,
+    base = {"answer": f"a{i}", "button": button, "sections": [k.Section(heading=None, text=text)], "cost": [], "cost_work": 0, "work_name": None, "work_one": None,
             "blocked": None, "stands": False}
     return k.Answer.model_validate({**base, **over})
 

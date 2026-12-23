@@ -3,7 +3,7 @@
 import { el, setText } from "../../ui/dom";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { linked } from "../talk/leads";
-import { itemsNeeded } from "../shell/amounts";
+import { itemsNeeded, nameFor } from "../shell/amounts";
 import { priceText } from "../work/facts";
 
 type Road = View["roads"][number];
@@ -21,7 +21,10 @@ function forecast(ctx: ScreenContext, view: View, road: Road): HTMLElement[] {
   if (raids) {
     const where = el("p", "raid-where");
     where.append(...linked(ctx, view, ctx.word("raid_where", { place: raids.name }), [{ to: "place", id: raids.id, words: raids.name }]));
-    out.push(where, ...road.loses.map((a) => el("p", "raid-takes", ctx.word("raid_takes", { n: itemsNeeded(a.units), item: a.name }))));
+    out.push(where, ...road.loses.map((a) => {
+      const n = itemsNeeded(a.units);
+      return el("p", "raid-takes", ctx.word("raid_takes", { n, item: nameFor(a, n) }));
+    }));
   }
   if (!road.guards.some((g) => g.on)) out.push(el("p", "raid-unguarded", ctx.word("raid_unguarded")));
   const guards = el("ul", "road-guards");

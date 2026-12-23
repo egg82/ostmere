@@ -1,7 +1,7 @@
 """Where everything in one picture is: the things at their spots, the people at their seats, and then whoever and whatever is
 drawn next to one of those (format.md, `with`)."""
 from collections import Counter
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass, field, replace
 
 from ...design.cards import Card
@@ -10,6 +10,7 @@ from ...design.effects import CardTarget, PersonTarget
 from ...design.evaluate import first
 from ...design.ids import PersonId
 from ...design.records import Company, PieceTarget, Screen
+from ...design.sides import listed
 from ...engine.core.ids import CardId
 from ..drawn import FigureView, Layer, PieceView
 from .figures import Stand, States, away, moved
@@ -49,6 +50,10 @@ class Placed:
     """`figures.burns_of` them."""
     side: str
     work: str | None
+    cold: Collection[str]
+    """The things whose fire is out (`pieces.Fire`)."""
+    unlit: Mapping[tuple[str, str], str]
+    """`figures.unlit_of` them."""
     _beside: Counter[Point] = field(default_factory=Counter[Point])
     _found: dict[Company, Point | None] = field(default_factory=dict[Company, Point | None])
     """By whom or what: a person or a piece. None: it isn't in this picture, or goes with itself."""
@@ -100,15 +105,24 @@ class Placed:
 
     def pieces(self, inside: Callable[[int, int], bool]) -> tuple[PieceView, ...]:
         """One whose row shows nothing now isn't drawn, but what goes with it still has its place. `inside` is asked of where a thing
-        stands: a drawing may hang over the edge."""
+        stands: a drawing may hang over the edge. One whose fire is out shows its unlit state and no flames, and one that is only a light
+        isn't drawn."""
         order = [*Layer]
         out: list[PieceView] = []
         for ident, record in self.scene.items():
-            at, cases = self.piece(ident), self.states.get((ident, self.side))
-            state = None if cases is None else first(cases, self.facts.holds)
-            if at is not None and inside(*at) and (cases is None or state is not None):
-                foot = self.feet.get(ident) or self.grounds.get(spot_of(record, self.facts, self.work) or "", at)
-                seen = PieceView(str(record.fields["piece"]), state, *foot, layer=self.layers.get(ident, Layer.STANDING))
-                flames = None if state is None else self.burns.get((ident, state))
-                out += [seen] if flames is None else [seen, replace(seen, state=flames, layer=Layer.FLAME)]
+            at = self.piece(ident)
+            dark = ident in self.cold
+            if at is None or not inside(*at) or dark and self.layers.get(ident) in (Layer.LIGHT, Layer.GROUND_LIGHT):
+                continue
+            foot = self.feet.get(ident) or self.grounds.get(spot_of(record, self.facts, self.work) or "", at)
+            names = listed(record.fields["piece"]) or (record.fields["piece"],)
+            for n, name in reversed([*enumerate(names)]):   # the first named lies on top
+                cases = self.states.get((ident, f"{self.side}.{n}" if n else self.side))
+                state = None if cases is None else first(cases, self.facts.holds)
+                if dark and state is not None:
+                    state = self.unlit.get((ident, state), state)
+                if cases is None or state is not None:
+                    seen = PieceView(str(name), state, *foot, layer=self.layers.get(ident, Layer.STANDING))
+                    flames = None if state is None or dark else self.burns.get((ident, state))
+                    out += [seen] if flames is None else [seen, replace(seen, state=flames, layer=Layer.FLAME)]
         return tuple(sorted(out, key=lambda p: (order.index(p.layer), *((0, 0) if p.layer is Layer.GROUND else (p.y, p.x)))))

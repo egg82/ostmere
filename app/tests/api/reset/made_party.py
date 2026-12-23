@@ -15,7 +15,7 @@ type Over = dict[str, object]
 
 def everybody(count: int) -> list[p.Person]:
     """A third of them can't go, for five reasons."""
-    return [p.Person(person=t.id, name=t.name, face=f"face_{t.id}", in_crew=None, at_place=TOWN, doing="Mixing red paint by the back shed",
+    return [p.Person(person=t.id, name=t.name, face=f"face_{t.id}", in_crew=None, at_place=TOWN, doing=None if i % 3 == 0 else f"{t.name}: mixing red paint by the back shed",
                      kept=KEPT[i // 3 % 5] if i % 3 == 1 else None) for i, t in enumerate(PEOPLE[:count])]
 
 
@@ -33,7 +33,7 @@ def odds(red: int) -> k.Odds:
 def usual_party(count: int = 40) -> k.Party:
     going = [ORLA, SUNNIVA, PIM]
     return k.Party(
-        card="c20", going=going, odds=odds(62), blocked=None, cannot_go=[], trip=2 * DAY, cold=[], coats=[ORLA.id], food_units=12 * Q,
+        card="c20", going=going, unnamed=0, odds=odds(62), blocked=None, cannot_go=[], trip=2 * DAY, cold=[], coats=[ORLA.id], food_units=12 * Q,
         fuel=[amount(6, 3)], hurts=hurts(), others=[k.Candidate(person=t.person, name=t.name, kept=t.kept, odds=None if t.kept else odds(62 + i % 4))
                                      for i, t in enumerate(everybody(count)) if t.person not in {g.id for g in going}])
 

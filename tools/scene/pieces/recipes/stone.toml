@@ -5,11 +5,13 @@ _heap = "2 | sub 15 0 12 9 | ramp earth | size 18 12"
 hole = ["_hole", "_heap | at 27 4"]
 trench = ["rect 68 14 wood0", "rect 66 12 earth2 | at 1 1", "rect 64 10 ink | at 2 2", "rect 64 3 earth0 | at 2 2", "_heap | each 4,-10 20,-8 38,-10"]
 _ladder = "3"
-ladder_1 = ["_hole", "_ladder | sub 0 0 15 26 | at 5 -14"]
-ladder_2 = ["_hole", "_ladder | sub 0 0 15 19 | at 5 -7"]
-ladder_3 = ["_hole", "_ladder | sub 0 0 15 13 | at 5 -1"]
+ladder_1 = ["_hole", "_ladder | sub 0 0 15 26 | at 5 -14", "rect 1 1 ink | fade 0.004 | each 0,-14 23,15"]
+ladder_2 = ["_hole", "_ladder | sub 0 0 15 19 | at 5 -7", "rect 1 1 ink | fade 0.004 | each 0,-14 23,15"]
+ladder_3 = ["_hole", "_ladder | sub 0 0 15 13 | at 5 -1", "rect 1 1 ink | fade 0.004 | each 0,-14 23,15"]
 slab = ["rect 26 16 stonedark", "rect 24 13 stone | at 1 1", "rect 24 1 stone3 | at 1 1", "rect 1 1 stonedark | each 6,5 17,8 9,11 20,4"]
 boarded = ["rect 30 20 soot", "rect 26 16 ink | at 2 2", "rect 36 6 wood | at -3 7", "rect 36 1 woodlight | at -3 7", "rect 36 1 wooddark | at -3 12", "rect 1 1 ink | each -1,9 30,9"]
+dig_hole = ["hole | at 2 6", "rect 1 1 ink | fade 0.004 | each -16,0 43,21"]
+dig_walled = ["walled", "rect 1 1 ink | fade 0.004 | each -16,0 43,21"]
 
 [stone_house]
 _stone = "1 | ramp stone"
@@ -74,6 +76,7 @@ _pile = "2 | ramp white"
 _low = "_pile | sub 0 32 48 32"
 heap = ["_row | sub 0 0 31 13 | each 15,0 46,3", "_row | sub 0 0 31 13 | at 8 9", "_row | at 38 12", "_row | at 0 19", "_row | at 45 22"]
 small_heap = ["one | at 15 0", "_row | sub 0 0 31 13 | at 8 9", "_row | at 0 18"]
+heap_left = ["one | at 15 0 | at 0 4", "_row | sub 0 0 31 13 | at 8 9 | at 0 4", "_row | at 0 18 | at 0 4", "rect 1 1 ink | fade 0.004 | each 0,0 90,31"]
 _slab = ["rect 22 16 stone0", "rect 20 14 stone1 | at 1 1", "rect 19 12 stone2 | speck stone1 0.05 | speck stone3 0.05 2 | at 1 1", "rect 20 1 stone3 | at 1 1"]
 in_floor = ["_slab | grid 3 2 21 15", "one | size 18 12 | at 23 17"]
 carved = ["_slab", "3 | sub 0 0 16 12 | trim | ramp stone | at 4 4"]
@@ -83,6 +86,15 @@ frosted_floor = "in_floor | dust frost 3 | speck frost 0.15"
 _blanket = ["rect 22 12 hide2", "rect 22 1 hide3", "rect 1 12 hide3 | each 6,0 15,0"]
 blanketed = ["in_floor", "_blanket | each 5,5 36,13"]
 blanketed_red = ["rect 66 33 ember1 | fade 0.7 | at -1 1", "blanketed"]
+long_pile = ["_row | each 0,0 40,0", "_row | at 20 -7"]
+_stock = ["rect 34 3 wood | each 0,0 4,5", "rect 34 1 woodlight | each 0,0 4,5", "rect 4 4 iron1 | each 40,3 46,3"]
+long_pile_stock = ["long_pile", "_stock | at 8 17"]
+long_pile_frost = "long_pile | speck frost 0.2"
+long_pile_stock_frost = "long_pile_stock | speck frost 0.2"
+robbed_pile = ["oval 36 12 earth | fade 0.6 | at 34 6", "_row | at 0 0", "_row | sub 0 0 31 13 | at 8 -7"]
+robbed_pile_frost = "robbed_pile | speck frost 0.2"
+clean_square = ["rect 56 28 earth | fade 0.7 | at 6 6", "oval 3 5 stonedark | each 8,0 24,1 40,0 56,2 0,10 1,24 64,9 63,23 14,36 32,35 50,37"]
+clean_square_frost = "clean_square | speck frost 0.2"
 
 [bare_line]
 line = "1 | turn | sub 3 0 40 16 | ramp earth | row 4 40"
@@ -95,13 +107,13 @@ taken_apart = "2 | clear 8 12 26 19 | clear 11 8 20 5 | ramp clay"
 
 [reading_room]
 _wall = ["1 | sub 0 0 40 29", "1 | sub 98 0 32 29 | at 40 0", "1 | sub 98 0 32 29 | at 72 0", "1 | sub 40 0 14 29 | at 98 0"]
-footing = "_wall | sub 0 21 112 8"
-courses = "_wall | sub 0 12 112 17"
+footing = ["_wall | sub 0 21 112 8 | at 0 97", "rect 1 1 ink | fade 0.004 | each 0,0 111,104"]
+courses = ["_wall | sub 0 12 112 17 | at 0 88", "rect 1 1 ink | fade 0.004 | each 0,0 111,104"]
 _post = "steep_roofs._pole | sub 0 38 6 30"
 _posts = "_post | each 0,0 38,0 70,0 106,0"
-posts = ["courses | at 0 13", "_posts"]
+posts = ["_wall | sub 0 12 112 17 | at 0 13 | at 0 75", "_posts | at 0 75", "rect 1 1 ink | fade 0.004 | each 0,0 111,104"]
 _roof = "2 | sub 0 0 112 79"
-frame = ["line 3 28 53 1 wood", "line 3 29 53 2 wooddark", "line 58 1 108 28 wood", "line 58 2 108 29 wooddark", "line 19 72 40 9 wood", "line 92 72 71 9 wood", "_wall | at 0 76", "_roof | drop blue+grey+green"]
+frame = ["line 3 28 53 1 wood", "line 3 29 53 2 wooddark", "line 58 1 108 28 wood", "line 58 2 108 29 wooddark", "line 19 72 40 9 wood", "line 92 72 71 9 wood", "_wall | at 0 76", "_roof | drop blue+grey+green", "rect 1 1 ink | fade 0.004 | each 0,0 111,104"]
 whole = ["_wall | at 0 76", "_roof"]
 
 [towers_and_gatehouse]

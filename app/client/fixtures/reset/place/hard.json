@@ -55,6 +55,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      },
@@ -70,6 +71,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      }
@@ -110,6 +112,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": true
      },
@@ -126,13 +129,14 @@
        {
         "store": "s00",
         "name": "buttons",
+        "one": "button",
         "need_units": 7200000,
-        "have_units": 144000000,
-        "one": null
+        "have_units": 144000000
        }
       ],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      }
@@ -159,6 +163,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": true
      },
@@ -175,13 +180,14 @@
        {
         "store": "s00",
         "name": "buttons",
+        "one": "button",
         "need_units": 7200000,
-        "have_units": 144000000,
-        "one": null
+        "have_units": 144000000
        }
       ],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      }
@@ -208,6 +214,7 @@
       "cost": [],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": true
      },
@@ -224,13 +231,14 @@
        {
         "store": "s00",
         "name": "buttons",
+        "one": "button",
         "need_units": 7200000,
-        "have_units": 144000000,
-        "one": null
+        "have_units": 144000000
        }
       ],
       "cost_work": 0,
       "work_name": null,
+      "work_one": null,
       "blocked": null,
       "stands": false
      }
@@ -261,6 +269,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -271,9 +280,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -320,6 +329,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -330,9 +340,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -379,6 +389,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -389,9 +400,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -444,6 +455,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -454,9 +466,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -546,6 +558,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -556,9 +569,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -611,6 +624,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -621,9 +635,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -670,6 +684,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -680,9 +695,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -729,6 +744,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -739,9 +755,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -788,6 +804,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -798,9 +815,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -847,6 +864,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -857,9 +875,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -906,6 +924,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -916,9 +935,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -965,6 +984,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -975,9 +995,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1024,6 +1044,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1034,9 +1055,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1083,6 +1104,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1093,9 +1115,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1142,6 +1164,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1152,9 +1175,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1201,6 +1224,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1211,9 +1235,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1260,6 +1284,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1270,9 +1295,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1319,6 +1344,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1329,9 +1355,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1378,6 +1404,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1388,9 +1415,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1437,6 +1464,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1447,9 +1475,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1496,6 +1524,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1506,9 +1535,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1555,6 +1584,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1565,9 +1595,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1614,6 +1644,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1624,9 +1655,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1673,6 +1704,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1683,9 +1715,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1732,6 +1764,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1742,9 +1775,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1791,6 +1824,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1801,9 +1835,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1850,6 +1884,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1860,9 +1895,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1909,6 +1944,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1919,9 +1955,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -1968,6 +2004,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -1978,9 +2015,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -2501,7 +2538,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": null,
     "kept": null
    },
    {
@@ -2513,7 +2550,7 @@
      "id": "l1",
      "name": "The mill at Farthing Bottom"
     },
-    "doing": "Mixing red paint",
+    "doing": "Bertrand Attercliffe: mixing red paint",
     "kept": null
    },
    {
@@ -2525,7 +2562,7 @@
      "id": "l1",
      "name": "The mill at Farthing Bottom"
     },
-    "doing": "Mixing red paint",
+    "doing": "Sunniva Attercliffe: mixing red paint",
     "kept": "In bed until Thursday."
    },
    {
@@ -2537,7 +2574,7 @@
      "id": "l1",
      "name": "The mill at Farthing Bottom"
     },
-    "doing": "Mixing red paint",
+    "doing": null,
     "kept": null
    },
    {
@@ -2549,7 +2586,7 @@
      "id": "l2",
      "name": "The quay"
     },
-    "doing": "Mixing red paint",
+    "doing": "Ghislaine Attercliffe: mixing red paint",
     "kept": null
    },
    {
@@ -2561,7 +2598,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Tobiah Attercliffe: mixing red paint",
     "kept": null
    },
    {
@@ -2573,7 +2610,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": null,
     "kept": null
    },
    {
@@ -2585,7 +2622,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Maximilienne Attercliffe: mixing red paint",
     "kept": null
    },
    {
@@ -2597,7 +2634,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Rufus Attercliffe: mixing red paint",
     "kept": null
    },
    {
@@ -2609,7 +2646,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": null,
     "kept": null
    },
    {
@@ -2621,7 +2658,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Orla Featherstonehaugh: mixing red paint",
     "kept": null
    },
    {
@@ -2633,7 +2670,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Bertrand Featherstonehaugh: mixing red paint",
     "kept": null
    },
    {
@@ -2645,7 +2682,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": null,
     "kept": null
    },
    {
@@ -2657,7 +2694,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Pim Featherstonehaugh: mixing red paint",
     "kept": null
    },
    {
@@ -2669,7 +2706,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Ghislaine Featherstonehaugh: mixing red paint",
     "kept": null
    },
    {
@@ -2681,7 +2718,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": null,
     "kept": null
    },
    {
@@ -2693,7 +2730,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Wen Featherstonehaugh: mixing red paint",
     "kept": null
    },
    {
@@ -2705,7 +2742,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Maximilienne Featherstonehaugh: mixing red paint",
     "kept": null
    },
    {
@@ -2717,7 +2754,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": null,
     "kept": null
    },
    {
@@ -2729,7 +2766,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Ilse Featherstonehaugh: mixing red paint",
     "kept": null
    },
    {
@@ -2741,7 +2778,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Orla Moss: mixing red paint",
     "kept": null
    },
    {
@@ -2753,7 +2790,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": null,
     "kept": null
    },
    {
@@ -2765,7 +2802,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Sunniva Moss: mixing red paint",
     "kept": null
    },
    {
@@ -2777,7 +2814,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Pim Moss: mixing red paint",
     "kept": null
    },
    {
@@ -2789,7 +2826,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": null,
     "kept": null
    },
    {
@@ -2801,7 +2838,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Tobiah Moss: mixing red paint",
     "kept": null
    },
    {
@@ -2813,7 +2850,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Wen Moss: mixing red paint",
     "kept": null
    },
    {
@@ -2825,7 +2862,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": null,
     "kept": null
    },
    {
@@ -2837,7 +2874,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Rufus Moss: mixing red paint",
     "kept": null
    },
    {
@@ -2849,7 +2886,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Ilse Moss: mixing red paint",
     "kept": null
    },
    {
@@ -2861,7 +2898,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": null,
     "kept": null
    },
    {
@@ -2873,7 +2910,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Bertrand Vandersteen: mixing red paint",
     "kept": null
    },
    {
@@ -2885,7 +2922,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Sunniva Vandersteen: mixing red paint",
     "kept": null
    },
    {
@@ -2897,7 +2934,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": null,
     "kept": null
    },
    {
@@ -2909,7 +2946,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Ghislaine Vandersteen: mixing red paint",
     "kept": null
    },
    {
@@ -2921,7 +2958,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Tobiah Vandersteen: mixing red paint",
     "kept": null
    },
    {
@@ -2933,7 +2970,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": null,
     "kept": null
    },
    {
@@ -2945,7 +2982,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Maximilienne Vandersteen: mixing red paint",
     "kept": null
    },
    {
@@ -2957,7 +2994,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": "Rufus Vandersteen: mixing red paint",
     "kept": null
    },
    {
@@ -2969,7 +3006,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint",
+    "doing": null,
     "kept": null
    }
   ],
@@ -4034,6 +4071,22 @@
    {
     "word": "if_nobody",
     "text": "If you send nobody, {people} will go."
+   },
+   {
+    "word": "and_others",
+    "text": "{people} and {n} others"
+   },
+   {
+    "word": "and_others_one",
+    "text": "{people} and 1 other"
+   },
+   {
+    "word": "only_others",
+    "text": "{n} people"
+   },
+   {
+    "word": "only_others_one",
+    "text": "1 person"
    },
    {
     "word": "waits_sent",

@@ -14,10 +14,10 @@ from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
 from .ash import ash_in
 from .company import Placed
-from .figures import Stand, burns_of, feet_of, grounds_of, layers_of, seated, standing, states_of, whereabouts
+from .figures import Stand, burns_of, feet_of, grounds_of, layers_of, seated, standing, states_of, unlit_of, whereabouts
 from .files import files_of
 from .now import Now, focus
-from .pieces import drawn_as, shown
+from .pieces import drawn_as, fire_of, shown
 
 _SIZE = re.compile(r"(\d+) x (\d+)(;.*)?")
 """`size` in pictures.jsonl. The map's says it has none of its own."""
@@ -78,6 +78,14 @@ def _size(record: Screen | None, facts: Facts) -> tuple[int, int] | None:
     return (int(size[1]), int(size[2])) if not views else point(first(views, facts.holds))
 
 
+def _shows(catalogue: Catalogue, facts: Facts, record: Screen, page: Screen | None) -> str:
+    """Words for what a picture shows (ruling 523): the name of the page that has it now, or else its own, or else, for a record with none, that
+    of a page that has it at another time."""
+    listing = (p for p in _of(catalogue, "pages") if "picture" in p.fields and record.id in (c.value for c in words(p.fields["picture"])))
+    named = page or (record if "name" in record.fields else next(listing, record))
+    return _said(named.fields.get("name"), facts) or ""
+
+
 def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now = Now()) -> Picture | None:
     """One picture by its own name, such as a scene's backdrop. Things are on their night side in the dark and at dusk too, and people
     only by night (ruling 547a). None: the sheets give it no size in pixels, or don't have it."""
@@ -98,11 +106,14 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     anybodys = work_spot(catalogue, facts, {card for cards in now.running.values() for card in cards})
     at = {spot.id: point(spot.fields["at"]) for spot in spots if spot.fields["picture"] == name}
     instead = {spot.id: spot.instead for spot in spots}
-    placed = Placed(facts, name, at, instead, catalogue.cards, shown(facts, side, drawn_as(_of(catalogue, "scene"), _of(catalogue, "scenes"))),
+    things = shown(facts, side, drawn_as(_of(catalogue, "scene"), _of(catalogue, "scenes")))
+    cold = {ident for ident, thing in things.items() if (fire := fire_of(thing)) and fire.is_out(facts, catalogue.effects, now.out)}
+    placed = Placed(facts, name, at, instead, catalogue.cards, things,
                     {**{p: got for p, got in everyone.items() if isinstance(got, Stand) and got.beside}, **there.crowded}, here,
                     {f.person: (f.x, f.y) for f in seats},
                     states_of(_of(catalogue, "scenes")), feet_of(_of(catalogue, "scenes")), grounds_of(spots), layers_of(_of(catalogue, "scenes")),
-                    burns_of(_of(catalogue, "scenes")), side, anybodys)
+                    burns_of(_of(catalogue, "scenes")), side, anybodys, cold,
+                    unlit_of(_of(catalogue, "scenes")))
     files = files_of(_of(catalogue, "files"))
 
     def inside(x: int, y: int) -> bool:
@@ -111,7 +122,7 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     pieces = tuple(files.piece(p) for p in placed.pieces(inside))
     figures = tuple(files.figure(f) for f in sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)) if inside(f.x, f.y))
     built = (first(catalogue.cards[card].spot, facts.holds) for card in now.built)
-    return Picture(name, "" if page is None else _said(page.fields["name"], facts) or "", *size, light,
+    return Picture(name, _shows(catalogue, facts, record, page), *size, light,
                    pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at and inside(*at[spot])]), *ash_in(record, facts, size, catalogue.states.values()))
 
 

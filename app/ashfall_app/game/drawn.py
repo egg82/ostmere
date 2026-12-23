@@ -107,7 +107,8 @@ class PersonView:
     crew: CrewId | None
     place: PlaceId | None
     """Where they are now. None: away from every place with a page."""
-    doing: str
+    doing: str | None
+    """The whole sentence, their name in it. None: on no card that is on screen."""
     kept: str | None
     """Why they can't be sent, in words. None: they can."""
 

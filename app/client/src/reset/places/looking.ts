@@ -153,8 +153,7 @@ export class Looking {
       const p = view.people.find((q) => q.person === f.person);
       const row = el("div", "who");
       const said = el("div", "person-said");
-      said.append(el("span", "person-name", f.name));
-      if (p) said.append(el("span", "person-doing", p.doing));
+      said.append(el("span", "person-name", p?.doing ?? f.name));
       if (p && p.kept !== null) said.append(el("span", "person-kept", p.kept));
       row.append(face(ctx.art, f.person, p?.face ?? null, f.name), said);
       return row;

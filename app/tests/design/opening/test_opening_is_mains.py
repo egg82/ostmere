@@ -61,7 +61,8 @@ def test_every_line_has_mains_words() -> None:
     for line in rows("lines"):
         assert line["text"] == texts[line["from"].removeprefix("old:")], line["id"]
     for word in rows("ui-words"):
-        assert word["text"] == texts[word["from"].partition("#")[2]], word["id"]
+        many = word.get("plural", word["text"])   # main's word is the one said of any number but one
+        assert many == texts[word["from"].partition("#")[2]], word["id"]
 
 
 def test_cards_stand_in_order_with_their_times_and_costs() -> None:
@@ -224,8 +225,7 @@ def test_a_trigger_gives_and_says_what_it_did() -> None:
     chips = {c["when"]["id"]: c["on_line_key"] for c in main()[0]["chips"] if "on_line_key" in c}
     spoken = [t for t in old("triggers") if t["id"] in sheet]
     assert list(sheet) == [t["id"] for t in spoken]
-    assert {t["id"] for t in old("triggers")} - set(sheet) == {"t_evening", "t_night", "t_screen_open", "t_her_rule"}
-    assert {("triggers", "t_her_rule", "when"), ("triggers", "t_her_rule", "line_keys")} <= owed()
+    assert {t["id"] for t in old("triggers")} - set(sheet) == {"t_evening", "t_night", "t_screen_open"}
     for trigger in spoken:
         outcome, name = trigger["outcome"], trigger["id"]
         assert {g["what"]: g["amount"] for g in sheet[name].get("gives", ())} == items(outcome.get("stores", [])), name

@@ -7,8 +7,9 @@ from typing import Any
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.page import KINDS, Pages
 from ashfall_app.design.compile.source import Json, Source
-from ashfall_app.design.conditions import ALWAYS, Case, Fact, Name, Value
+from ashfall_app.design.conditions import ALWAYS, Case, Condition, Fact, Name, Value
 from ashfall_app.design.effect_sheets import by_kind, known
+from ashfall_app.design.effects import On
 from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.ids import PersonId, PlaceId, StateId
 from ashfall_app.design.records import StateDef, StateKind
@@ -17,7 +18,7 @@ from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.drawn import Light, Picture
 from ashfall_app.game.town import picture
 from ashfall_app.game.town.now import Now
-from tests.economy.small import card, small
+from tests.economy.small import card, rate, small
 from tests.economy.towns import facts_of
 
 STRETCHES = ("i-1", "i-2", "i-3")
@@ -42,7 +43,7 @@ def thing(name: str, at: str | list[Json], when: str = "always", piece: str | No
     return stretch, {"id": name, "spot": at, "when": when, "day": day, "night": night, "piece": piece or name, "art": "", **more}
 
 
-def shows(record: str, day: str | list[Json] | None, night: str | list[Json] | None = None) -> Json:
+def shows(record: str, day: str | list[str] | list[Json] | None, night: str | list[str] | list[Json] | None = None) -> Json:
     """A row of scenes.jsonl: `record` is `<stretch>/<id>`."""
     return {"record": record, "day": day, "night": night, "fit": "best", "wants": None}
 
@@ -56,9 +57,16 @@ def one(name: str, size: str = "960 x 832; the views below are its top left corn
     return {"picture": name, "shows": "words for people", "size": size, "states": []}
 
 
+def rate_row(name: str) -> tuple[str, Json]:
+    """A row of rates.jsonl, as far as a record that names it asks."""
+    stretch, _, ident = name.partition("/")
+    return stretch, {"id": ident}
+
+
 def town(people: Rows = [], spots: list[Json] = [], scene: Rows = [], pages: list[Json] | None = None,
          poses: list[Json] | None = None, scenes: list[Json] = [], states: list[str] = [],
-         pictures: list[Json] | None = None, jobs: Mapping[str, str | None] = {}, files: list[Json] = []) -> Catalogue:
+         pictures: list[Json] | None = None, jobs: Mapping[str, str | None] = {}, files: list[Json] = [],
+         rates: Mapping[str, Condition] = {}) -> Catalogue:
     """The catalogue: everybody's `stands` is shown by the state `standing`, unless `poses` says otherwise. A pose's row is
     the piece's where the record has one. `jobs` are cards, oldest first, each with its spot."""
     if poses is None:
@@ -66,7 +74,7 @@ def town(people: Rows = [], spots: list[Json] = [], scene: Rows = [], pages: lis
                  for _, r in people for s in (r["day"], r["night"]) if s]
     pages = pages if pages is not None else [{"place": "town", "name": "Town", "opens": "always", "picture": "town"}]
     rows: dict[str, Rows] = {kind: [] for kind in KINDS}
-    rows |= {"play": [("i-1", {"id": name}) for name in jobs]}
+    rows |= {"play": [("i-1", {"id": name}) for name in jobs], "rates": [rate_row(name) for name in rates]}
     rows |= {
         "stretch": [(s, {"id": s, "opens": "always", "ends": "always"}) for s in STRETCHES],
         "states": [("i-1", {"id": s, "kind": "choice", "values": [], "about": ""}) for s in states],
@@ -80,7 +88,8 @@ def town(people: Rows = [], spots: list[Json] = [], scene: Rows = [], pages: lis
     assert not source.problems, source.problems
     cards = {CardId(n): replace(card(n), spot=(Case(ALWAYS, at),) if at else ()) for n, at in jobs.items()}
     kept = {StateId(s): StateDef(StateId(s), StateKind.CHOICE, (), None, None) for s in states}
-    return replace(small(), screens=screens, people=roster, cards=cards, states={**small().states, **kept})
+    burn = [rate(name, On.NEED, "dry_wood", 1, when=when) for name, when in rates.items()]
+    return replace(small(*burn), screens=screens, people=roster, cards=cards, states={**small().states, **kept})
 
 
 def facts(made: Catalogue, **state: Value) -> KeptFacts:

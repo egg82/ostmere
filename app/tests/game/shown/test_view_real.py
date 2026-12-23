@@ -23,7 +23,7 @@ def off(got: View) -> list[tuple[str, int, int]]:
             if s.now is not None and sum(by for _, by in s.sources) != s.now.rate]
 
 
-@pytest.mark.parametrize("seed", range(8))
+@pytest.mark.parametrize("seed", range(60))
 def test_a_view_holds_only_what_its_save_may_show(made: Catalogue, seed: int) -> None:
     save = random_save(made, seed, unread=seed % 2 == 1)
     got = view(save, made)

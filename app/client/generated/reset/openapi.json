@@ -583,6 +583,17 @@
           "name": {
             "$ref": "#/components/schemas/Words"
           },
+          "one": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The store's name for one of it, where its word has a plural."
+          },
           "units": {
             "$ref": "#/components/schemas/Units",
             "description": "Below 0 only for what a scene took out."
@@ -591,6 +602,7 @@
         "required": [
           "store",
           "name",
+          "one",
           "units"
         ],
         "title": "Amount",
@@ -634,6 +646,17 @@
             ],
             "description": "What to call those hours, after their number. Null: it costs none."
           },
+          "work_one": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`work_name` after a number that reads 1. Null as `work_name` is, or with no word of its own."
+          },
           "blocked": {
             "anyOf": [
               {
@@ -658,6 +681,7 @@
           "cost",
           "cost_work",
           "work_name",
+          "work_one",
           "blocked",
           "stands"
         ],
@@ -3104,6 +3128,11 @@
             "title": "Going",
             "type": "array"
           },
+          "unnamed": {
+            "description": "How many leave beside `going`. They are counted and not named.",
+            "title": "Unnamed",
+            "type": "integer"
+          },
           "odds": {
             "anyOf": [
               {
@@ -3184,6 +3213,7 @@
         "required": [
           "card",
           "going",
+          "unnamed",
           "odds",
           "others",
           "blocked",
@@ -3376,7 +3406,15 @@
             "description": "Null: away from every place with a page."
           },
           "doing": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The whole sentence, shown in place of the name. Null: the name alone."
           },
           "kept": {
             "anyOf": [
@@ -3754,6 +3792,17 @@
           "name": {
             "$ref": "#/components/schemas/Words"
           },
+          "one": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The store's name for one of it, where its word has a plural."
+          },
           "need_units": {
             "$ref": "#/components/schemas/Units"
           },
@@ -3767,25 +3816,14 @@
               }
             ],
             "description": "None: nobody has counted."
-          },
-          "one": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Words"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The store's name for one of it, where its word has a plural."
           }
         },
         "required": [
           "store",
           "name",
+          "one",
           "need_units",
-          "have_units",
-          "one"
+          "have_units"
         ],
         "title": "Price",
         "type": "object"
@@ -5786,23 +5824,35 @@
         "additionalProperties": false,
         "description": "A card in the running mix whose store is full.",
         "properties": {
-          "card": {
-            "$ref": "#/components/schemas/Id"
-          },
           "store": {
             "$ref": "#/components/schemas/Id"
           },
           "name": {
             "$ref": "#/components/schemas/Words"
           },
+          "one": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The store's name for one of it, where its word has a plural."
+          },
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
           "wasted": {
             "$ref": "#/components/schemas/Rate"
           }
         },
         "required": [
-          "card",
           "store",
           "name",
+          "one",
+          "card",
           "wasted"
         ],
         "title": "Waste",

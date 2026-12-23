@@ -57,7 +57,7 @@ def mix(parts: int, retired: Thing | None = None) -> d.Mix:
 def people(count: int) -> list[p.Person]:
     kept = {1: "In bed until Thursday, with a paint tin's dent in one foot.", 2: "Out at the quay until tomorrow."}
     return [p.Person(person=t.id, name=t.name, face=f"face_{t.id}", in_crew=Thing(id=f"g{i % 4}", name=f"Painters, table {i % 4 + 1}"),
-                     at_place=QUAY if i == 2 else TOWN, doing="Mixing red paint by the back shed", kept=kept.get(i))
+                     at_place=QUAY if i == 2 else TOWN, doing=None if i % 3 == 0 else f"{t.name}: mixing red paint by the back shed", kept=kept.get(i))
             for i, t in enumerate(PEOPLE[:count])]
 
 
@@ -108,7 +108,7 @@ def questions(have: float = 40, soon: bool = False) -> r.Shown:
     asked = [
         ("q1", [answer(1, "Red", "Two coats.", cost=[price(0, 4, have)],
                        blocked=k.Block(reason=None, short=[amount(0, 4 - have)], unmet=[], waits_for=[]) if have < 4 else None), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
-                answer(3, "Ask at the quay", "They have a man for it.", blocked=greyed, cost_work=6 * 3600, work_name="hours of work")], None, False),
+                answer(3, "Ask at the quay", "They have a man for it.", blocked=greyed, cost_work=6 * 3600, work_name="hours of work", work_one="hour of work")], None, False),
         ("q2", [answer(i, f"Plan {i}", "x", sections=[k.Section(heading=h, text=t) for h, t in rows]) for i in (4, 5, 6)],
          "The mill can't open until this is settled.", False),
         ("q3", [answer(7, "Yes", "She can have the biscuits.", stands=True), answer(8, "No", "They're for the painters.")], None, True)]
@@ -155,7 +155,7 @@ def party(known: bool = True) -> k.Party:
 
     rows = people(10)
     return k.Party(
-        card="c20", going=[ORLA, PIM], odds=odds(62), blocked=None, cannot_go=[], trip=2 * DAY, cold=[PIM.id], coats=[ORLA.id],
+        card="c20", going=[ORLA, PIM], unnamed=0, odds=odds(62), blocked=None, cannot_go=[], trip=2 * DAY, cold=[PIM.id], coats=[ORLA.id],
         others=[k.Candidate(person=t.person, name=t.name, kept=t.kept, odds=None if t.kept else odds(64 + i))
                 for i, t in enumerate(rows) if t.person not in (ORLA.id, PIM.id)], food_units=12 * Q, fuel=[amount(6, 3)], hurts=[])
 
@@ -185,7 +185,7 @@ def thirty_cards() -> r.Shown:
     cards[28] = card(28, None, at_place=MILL, stages=[], price=[], matters=Matters.COUNT, count="14 doors painted")
     cards[29] = card(29, None, at_place=MILL, stages=[], price=[], matters=Matters.NOTHING, settings=setting)
     return view(cards=cards, places=[place(TOWN), place(MILL)],
-                days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", wasted=1600)])],
+                days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)])],
                 landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 3 * DAY, short_of=STORES[1])])
 
 
@@ -206,7 +206,7 @@ def largest_mix() -> r.Shown:
              d.TapRule(kind="tap", when=d.StoreLevel(kind="store", store="s01", over=False, level_units=2000, until_units=4000, name=STORES[1].name), card="c01", name=card(1).name)]
     queued = [d.TapRow(kind="tap", card="c01", name=card(1).name, until_stages=2), d.RunRow(kind="run", card="c02", name=card(2).name, done_work=3600, work=7200),
               d.MixRow(kind="mix", mix="m2", name="Sundays", until=d.StoreReached(kind="store", store="s01", name=STORES[1].name, level_units=40 * Q))]
-    waste = d.Waste(card="c04", store="s04", name="marbles", wasted=1600)
+    waste = d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)
     claims = [("e2", "The first coat on the mill", 5000, False), ("e3", "What you promised the bakery", 4000, False),
               ("e4", "Carrying the ladder home", 2500, True)]
     return view(
@@ -225,12 +225,12 @@ def small_mix(share: int = 5000) -> r.Shown:
                 parts=[d.CardPart(kind="card", card="c02", share=5000), d.CardPart(kind="card", card="c31", share=2500)])
     return view(
         cards=[card(i) for i in range(6)], mixes=[d.Mix(mix="m1", name="Weekdays", retired=None, parts=parts), old],
-        days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", wasted=1600)]), day(1, active="m2", running=None)],
+        days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)]), day(1, active="m2", running=None)],
         landings=largest_mix().view.landings[:1])
 
 
 def preview(bar: d.DayBar, wasted: int) -> r.Preview:
-    waste = d.Waste(card="c04", store="s04", name="marbles", wasted=wasted)
+    waste = d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=wasted)
     return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=bar, rows_full=[r.RowFull(owner=day(0).owner, full=[waste])], stores_after=[
         r.StoreAfter(store=s.store, rate=s.now.rate + 150, fills_at=None if s.fills_at is None else s.fills_at - 900, empties_at=s.empties_at)
         for s in stores() if s.now], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])], goals=mix_goals())

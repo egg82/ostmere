@@ -18,6 +18,15 @@ export const boardPart = (ctx: ScreenContext): Part => new Board(ctx);
 
 const sameOnes = (a: readonly string[], b: readonly string[]): boolean => a.length === b.length && a.every((x) => b.includes(x));
 
+/** Everybody who goes: the names, and how many go beside them. */
+function whoGoes(ctx: ScreenContext, { going, unnamed }: Wire["Party"]): string {
+  const names = going.map((t) => t.name);
+  if (unnamed === 0) return LIST.format(names);
+  const n = String(unnamed);
+  if (names.length === 0) return ctx.word(unnamed === 1 ? "only_others_one" : "only_others", { n });
+  return ctx.word(unnamed === 1 ? "and_others_one" : "and_others", { people: names.join(", "), n });
+}
+
 class Board implements Part {
   readonly node = el("section", "party-board");
   private readonly title = el("h4", "part-title");
@@ -70,7 +79,7 @@ class Board implements Part {
     if (last) this.doing.retell((person) => hurtOf(ctx, last, person));
     setText(this.title, ctx.word("heading/who_can_go"));
     setText(this.size, ctx.word("least_most", { n: String(card.least), m: String(card.most) }));
-    setText(this.empty, card.if_empty ? ctx.word("if_nobody", { people: LIST.format(card.if_empty.going.map((t) => t.name)) }) : ctx.word("waits_sent"));
+    setText(this.empty, card.if_empty ? ctx.word("if_nobody", { people: whoGoes(ctx, card.if_empty) }) : ctx.word("waits_sent"));
     for (const t of this.people) this.row(t, card);
     this.foot.draw(card, pick, pick.ids.map((id) => this.people.find((t) => t.id === id)?.name ?? null));
   }

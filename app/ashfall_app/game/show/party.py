@@ -61,8 +61,10 @@ def _asked(d: Desk, card_id: CardId, people: tuple[PersonId, ...]) -> Party | Re
     cant = {c.person: Refusal(WHY[c.why], people=((c.person, keeps(c)),)) for c in now.cant}
     unknown = {c.person for c in now.missing if c.person not in d.met}
     others = tuple((p, cant.get(p) or _with(d.at.town, card, now, p)) for p in could_go(card.doer) if p in d.met and p not in now.people and not parties.away(d.at.town, p))
+    named = tuple(p for p in now.people if p in d.met)
+    leaving = parties.on_it(d.catalogue, replace(state_of(got.town.economy, card.id), trip=got.trip))
     return Party(
-        people=tuple(p for p in now.people if p in d.met), odds=_odds(d.at.town, card, now.people), others=others, refusal=unnamed(got.refusal, d.met) if got.refusal else None, out=_out(got.town, card, got.trip), cold=(), coats=(),
+        people=named, unnamed=len(leaving) - len(named), odds=_odds(d.at.town, card, now.people), others=others, refusal=unnamed(got.refusal, d.met) if got.refusal else None, out=_out(got.town, card, got.trip), cold=(), coats=(),
         food=on_top.get(MEALS, 0), fuel=tuple((s, n) for s, n in on_top.items() if s != MEALS), hurts=tuple(h for h in _hurts(d.at.town, now) if h.person in d.met), names=_names(d, got, card, others, unknown))
 
 

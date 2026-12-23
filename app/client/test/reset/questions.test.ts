@@ -130,7 +130,7 @@ const red = shown.view.questions[0]!.answers[0]!;
 const table: [string, Answer["blocked"], ReturnType<typeof caseOf>, string][] = [
   ["Red", null, "open", ""],
   ["The quay", { reason: "Not while the ladder's at the quay.", short: [], unmet: [], waits_for: [] }, "greyed", "Not while the ladder's at the quay."],
-  ["Green", { reason: null, short: [{ store: "s01", name: "red paint", units: 1 }], unmet: [], waits_for: [] }, "greyed", "Not enough red paint: 1 more needed"],
+  ["Green", { reason: null, short: [{ store: "s01", name: "red paint", one: null, units: 1 }], unmet: [], waits_for: [] }, "greyed", "Not enough red paint: 1 more needed"],
   [HIDDEN, { reason: null, short: [], unmet: [], waits_for: [] }, "hidden", ""],
 ];
 const answers = table.map(([button, blocked], i) => ({ ...red, answer: `t${i}`, button, blocked }));

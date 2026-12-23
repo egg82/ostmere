@@ -3,7 +3,7 @@ import type { Wire } from "../../api/reset";
 import { el } from "../../ui/dom";
 import { face } from "../scene/face";
 import { blockedLines } from "../shell/refusal";
-import { listed, itemsHeld, itemsNeeded } from "../shell/amounts";
+import { listed, itemsHeld, itemsNeeded, nameFor } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
 import { linked } from "../talk/leads";
 
@@ -47,8 +47,14 @@ export function whoAsks(ctx: ScreenContext, q: Wire["Question"], view: View, tap
 
 /** What it takes, one entry for each store and one for the work. */
 export function takes(a: Answer): string[] {
-  const out = a.cost.map((p) => `${itemsNeeded(p.need_units)} ${p.name}`);
-  if (a.work_name !== null) out.push(`${Math.ceil((a.cost_work / HOUR) * 10) / 10} ${a.work_name}`);
+  const out = a.cost.map((p) => {
+    const n = itemsNeeded(p.need_units);
+    return `${n} ${nameFor(p, n)}`;
+  });
+  if (a.work_name !== null) {
+    const n = String(Math.ceil((a.cost_work / HOUR) * 10) / 10);
+    out.push(`${n} ${nameFor({ name: a.work_name, one: a.work_one }, n)}`);
+  }
   return out;
 }
 

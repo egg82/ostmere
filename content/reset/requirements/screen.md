@@ -108,7 +108,7 @@ Serves: format.md, Cards ("a bet the player can see") and `needs`; `ii-7/play.js
 **SC26.** Every price is the one that will be charged. Where it depends on something, the card shows the one that holds now, and shows both when the player's next tap would change it.
 Serves: format.md, Cards (`inputs`); iv-6 gap 14. Carried by: Cards. Checked by: comparing price shown with price paid for every card a played save meets.
 
-**SC27.** A card that needs people lists everybody who could go. Somebody who can't is greyed with the reason, and the card says the least and most it takes, and who goes if the player sends nobody.
+**SC27.** A card that needs people lists everybody who could go. Somebody who can't is greyed with the reason, and the card says the least and most it takes, and who goes if the player sends nobody. Somebody the player hasn't met isn't listed, and is counted without a name among those who go by themselves.
 Serves: `iv-1/play.jsonl`, `city_walk`; format.md (`leaves_out`, `least`, `if_empty`). Carried by: new, the party board. Checked by: `city_walk` with one person hurt and one away.
 
 **SC28.** The odds shown are for the party as it's picked now. Beside each other name are the odds with that person along. All of it is on screen before anybody is sent.
@@ -163,7 +163,7 @@ Serves: `ii-3/screen.jsonl`, `share_bar`, `iii-4/screen.jsonl`, `claim_bar`, `iv
 **SC43.** A row whose store is full says so and says what is being wasted. A mix holding a retired card is greyed and names the card.
 Serves: the words `store_full` and `wasted` (GA8); S5. Carried by: `game/cards/wasted.ts`, `ui/hands/hands.ts`. Checked by: a look at both.
 
-**SC75.** Rules open from the mix bar. A rule is one line that says when it holds and which mix it sets, and the first in the list that holds is the one that runs, here or away. A rule can wait on two things: how much a store holds, with a second level where it lets go, or the season. Under them all is the mix for otherwise. Only stores on screen and seasons the player has lived through can be picked. The game never makes a rule, offers one or changes the order. A rule whose mix can't run is passed over and says so.
+**SC75.** Rules open from the mix bar. A rule is one line that says when it holds and which mix it sets, and the first in the list that holds is the one that runs, here or away. A rule can wait on two things: how much a store holds, with a second level where it lets go, or the season. Under them all is the mix for otherwise. Only stores on screen and seasons the player has lived through can be picked. The game never makes a rule, offers one or changes the order. A rule whose mix can't run is passed over and says so. One that comes to hold takes over at once, in the middle of a card's work too, and what that card has been given and what is done of it are kept.
 Serves: issue 949, playing at the player's own pace; EN79. Carried by: the rules page. Checked by: a week away over a store that empties and fills, which changes mix at the two levels and nowhere else.
 
 ## The goal, the season and the stores
@@ -194,7 +194,7 @@ Serves: format.md, States (`hushes`). Carried by: Gates. Checked by: a visit dur
 **SC51.** The Book marks every new page by name and says how many there are. The mark on the tab leads straight to the first one, each clears when it has been shown, and when all are read the Book says so.
 Serves: Issue UI ("The Book doesn't mark new pages well"). Carried by: `ui/book/book.ts`, `ui/book/journalnav.ts`. Checked by: a visit that brings two journal pages, a person's page and a question.
 
-**SC52.** The Book holds the journal, the people, what happened, "Waiting on you" and, from B33, the town's long work. A person's page changes when the story changes what is known of them, and says when something has gone from it. It opens once the player has met them: a scene they are in has been seen, a line of theirs has been said, or the town's picture has shown them. Nobody is named anywhere before that. It holds what is known of them, the questions they asked with what was answered, and links to the days they spoke. What happened has a page a day: everything said on screen that day but the journal and notes, as it was said. Its pages are never marked new.
+**SC52.** The Book holds the journal, the people, what happened, "Waiting on you" and, from B33, the town's long work. A person's page changes when the story changes what is known of them, and says when something has gone from it. It opens once the player has met them: a scene they are in has been seen, a line of theirs has been said, the player has opened a question they ask, or the town's picture has shown them. Once met, they stay met. Nobody is named anywhere before that. It holds what is known of them, the questions they asked with what was answered, and links to the days they spoke. What happened has a page a day: everything said on screen that day but the journal and notes, as it was said. Its pages are never marked new.
 Serves: `ii-3/screen.jsonl`, `waiting_page`, `iii-6/lines-3.jsonl`, `B33.8`, `after-the-ending/screen.jsonl`, `scr_fade`. Carried by: Knowledge; Chronicle and unwrap. Checked by: a look at each page in the late save.
 
 **SC53.** A note on screen shows once, beside the thing it's about where that thing is on screen, and stays until the player dismisses it. It can be read again in the Book.
@@ -282,7 +282,7 @@ Serves: a story told in this many words. Carried by: the root text size in `css/
 5. **What do the many silent lines with text mean?** Thousands of lines have both `"silent": true` and words.
    Ruled: they play when their `when` holds, as the reader plays them now, and `silent` only means that no other version is needed (`tools/reset_sheets/sheet_check.py:118`). format.md should say so, because it reads as though they never speak.
 6. **Which light is the town in between scenes?** Scenes have four lights; people and buildings have day and night.
-   Ruled: the town follows the story's clock. Morning and day use the day records, dusk and night use the night ones, and only the grade differs between the two in each pair.
+   Ruled: the town follows the story's clock. Morning and day use the day records, dusk and night use the night ones, and only the grade differs between the two in each pair. In the opening, people at dusk use the day ones: nobody has gone to bed yet.
 7. **Does "Show the rest" (SC6) spoil the scenes that depend on a pause?** Ruled: no. It is the player's choice, and it stops at each thing to tap.
 8. **Do Rules keep a tab of their own on the phone?** With a mix bar pinned and the stores one tap away, the bottom bar is full.
    Ruled: the tabs are Work, Town, Map and Book. Rules open from the mix bar, beside the mixes they switch.

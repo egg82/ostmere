@@ -1,6 +1,6 @@
 """tools/scene/pieces/scenes.jsonl says which state or loop of its piece each scene record shows by day and by night.
-No bought art is read: a state's name comes from the recipe or the function that makes it, so the pieces are made
-from blank parts with the painting left out."""
+A state's name comes from the recipe or the function that makes it, so for names the pieces are made from blank
+parts with the painting left out. Only the size of a stage is measured from the bought art."""
 import json
 from collections import Counter
 from collections.abc import Mapping
@@ -13,13 +13,14 @@ from ashfall_app.design import parse
 from ashfall_app.design.compile.checks_names import atoms
 from ashfall_app.design.conditions import Atom, Fact, Op
 from tests.scene.pieces.blank import SCENE, build, drawings
+from draw import kit   # tools/scene, on the path blank puts it on
 
 SHEETS = build.ROOT / "content/reset/sheets"
 
 
 UNNAMED = {"after-the-ending": 10, 
            
-           "iii-9": 2, "iv-1": 14, "iv-2": 13, "iv-3": 24, "iv-4":
+           "iv-3": 24, "iv-4":
            17, "iv-5": 8, "iv-6": 9, "iv-7": 13, "v-1": 11, "v-2": 17, "v-5": 6, "v-6": 8}
 """How many records of each stretch name no piece, in the sheet or in a row of their own. It only shrinks; none for a
 stretch that isn't here."""
@@ -35,6 +36,10 @@ def asked(table: list[dict[str, Any]], every: Mapping[str, dict[str, Any]]) -> d
     """The records that name a piece, and those whose own row says which (null where nothing is made yet)."""
     own = {r["record"]: r["piece"] for r in table if "piece" in r}
     return {k: {**r, "piece": r.get("piece") or own[k]} for k, r in every.items() if r.get("piece") or k in own}
+
+
+def pieces(named: str | list[str] | None) -> list[str]:
+    return named if isinstance(named, list) else [named] if named else []
 
 
 def unnamed(table: list[dict[str, Any]], every: Mapping[str, dict[str, Any]]) -> dict[str, int]:
@@ -72,7 +77,7 @@ def wrong(atom: Atom, there: Names) -> str | None:
 @pytest.fixture
 def states(monkeypatch: pytest.MonkeyPatch) -> dict[str, set[str]]:
     """The states and loops the build makes for each piece a scene record names."""
-    made = drawings(monkeypatch, {r["piece"] for r in asked(rows(), records()).values() if r["piece"]})
+    made = drawings(monkeypatch, {p for r in asked(rows(), records()).values() for p in pieces(r["piece"])})
     return {p: names | set(build.loops(names)) for p, names in made.items()}
 
 
@@ -111,7 +116,13 @@ def scene_problems(table: list[dict[str, Any]], records: Mapping[str, Mapping[st
         if key not in records:
             continue
         for side in ("day", "night"):
-            out += side_problems(key, r[side], states.get(records[key]["piece"], set()), there)
+            named: str | list[str] = records[key]["piece"]
+            if isinstance(named, list):
+                if r[side] is not None and len(r[side]) != len(named):
+                    out.append(f"{key}: not one state for each piece by {side}")
+                out += [p for n, s in zip(named, r[side] or (), strict=False) for p in side_problems(key, s, states.get(n, set()), there)]
+            else:
+                out += side_problems(key, r[side], states.get(named, set()), there)
             if records[key][side] is None and r[side] is not None:
                 out.append(f"{key}: the record draws nothing by {side}")
         if fit not in ("best", "near", "none") or (fit == "best") == bool(r["wants"]):
@@ -151,6 +162,38 @@ def test_a_piece_from_todays_scene_says_where_it_stands():
     assert footless([{"record": "a", "piece": "x"}, {"record": "b", "piece": "y", "foot": None}, {"record": "c", "piece": "y", "foot": [1, 2]}], {"x": "prop"}) == ["a", "b"]
 
 
+SLIDES: set[str] = set()
+"""The staged records whose drawing still changes size, so slides sideways as it is built. It only shrinks."""
+
+
+def staged(table: list[dict[str, Any]], every: Mapping[str, dict[str, Any]]) -> dict[str, tuple[str, list[str]]]:
+    """The piece and states of every record whose states go by a stage or a count."""
+    there = asked(table, every)
+    out: dict[str, tuple[str, list[str]]] = {}
+    for r in table:
+        named: str | list[str] = there[r["record"]]["piece"]
+        several: list[tuple[str, Any, Any]] = list(zip(named, r["day"], r["night"], strict=True)) if isinstance(named, list) else [(named, r["day"], r["night"])]
+        for piece, *sides in several:
+            cases: list[dict[str, Any]] = [c for side in sides if not isinstance(side, str) for c in side or ()]
+            if any("stage:" in c["when"] or "laid_" in c["when"] for c in cases):
+                states: list[str] = [c["state"] for c in cases if c["state"]] + [s for s in sides if isinstance(s, str)]
+                states += [b["flames"] for b in r.get("burns", ())] + [*r.get("unlit", {}).values()]
+                key = f"{r['record']} {piece}" if isinstance(named, list) else r["record"]
+                out[key] = (piece, list(dict.fromkeys(states)))
+    return out
+
+
+@pytest.mark.skipif(not kit.TF.is_dir(), reason="a stage's size is the bought art's")
+def test_every_stage_of_a_record_has_one_size_so_that_it_stands_still():
+    want, table, book = staged(rows(), records()), {r["id"]: r for r in build.rows()}, build.recipes()
+    done: dict[str, Any] = {}
+    for piece in build.in_order(sorted({p for p, _ in want.values()}), book):
+        done[piece] = build.make(table[piece], book, kit.TF, done)
+    slides = {key for key, (piece, states) in want.items()
+              if len({build.shown_as(table[piece], done[piece][s]).size for s in states}) > 1}
+    assert len(want) > 30 and slides == SLIDES
+
+
 def test_planted_faults_in_the_scenes_are_caught():
     there: Names = {"states": {"way": ("on", "off")}, "beats": {}, "play": {}, "days": {"b": ()}}
     record = {"piece": "a", "day": "a thing", "night": None}
@@ -160,6 +203,9 @@ def test_planted_faults_in_the_scenes_are_caught():
     def found(*table: dict[str, Any], **records: Any) -> list[str]:
         return scene_problems(list(table), records or {"i-1/a": record}, {"a": {"up"}}, there)
     assert found(row) == []
+    both = {"i-1/a": record | {"piece": ["a", "a"]}}
+    assert found(row | {"day": ["up", "up"]}, **both) == []
+    assert found(row | {"day": ["up"]}, **both) == ["i-1/a: not one state for each piece by day"]
     assert found() == ["no row: i-1/a"]
     assert found(row, row) == ["two rows: i-1/a"]
     assert found(row, other) == ["left over: i-1/b"]

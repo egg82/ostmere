@@ -1,6 +1,7 @@
 """Two words beside a count (477): what has gone out for want of a store, and what is still standing of what a card cuts down. And a
 store that comes by a claim has no rate for the page to write (525)."""
 from dataclasses import replace
+from fractions import Fraction
 
 import pytest
 
@@ -8,22 +9,42 @@ from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import SaysLeft
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Condition, Not
-from ashfall_app.design.ids import BeatId, StateId
+from ashfall_app.design.ids import BeatId, StateId, StretchId
 from ashfall_app.economy.limits.pools import MADE
+from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.api import view
+from ashfall_app.game.joint import settled
+from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from tests.game.late_save import Ids, late_save
+from tests.game.past_opening import past_opening
 from tests.game.shown.random_saves import random_save
+from tests.story import small
 from tests.story.conftest import made
 
 __all__ = ["made"]
 
-WOOD = StoreId("dry_wood")
-UNFED = 8
-"""A random save in which three fires want dry wood and nothing brings any."""
+WOOD, DAMP, WALL = StoreId("dry_wood"), StoreId("damp_wood"), CardId("drying_wall")
+
+
+def fires(made: Catalogue, damp_wood: int = 0) -> Save:
+    """Three fires want dry wood: the camp fire, the hearth and the smoking rack."""
+    save = past_opening(small.new(made), made)
+    opened = frozenset(StretchId(s) for s in ("i-0", "i-1", "i-2"))
+    save = replace(save, story=replace(save.story, opened=opened))
+    damp = Segment(save.economy.time, damp_wood * QUANTITY_SCALE, 0)
+    economy = replace(save.economy, cards={**save.economy.cards, CardId("clay_hearth"): CardState(1)}, stores={**save.economy.stores, DAMP: damp})
+    return settled(replace(save, economy=economy), made, Seam())
+
+
+def wall_dries(made: Catalogue, an_hour: int) -> Catalogue:
+    """The drying wall, which brings the dry wood here, at a rate of the test's own."""
+    wall = made.cards[WALL]
+    assert wall.standing
+    return replace(made, cards={**made.cards, WALL: replace(wall, standing=replace(wall.standing, by_itself=Fraction(an_hour)))})
 
 
 def out(made: Catalogue, save: Save, wood: int = 0) -> list[str]:
@@ -34,16 +55,18 @@ def out(made: Catalogue, save: Save, wood: int = 0) -> list[str]:
 
 
 def test_an_empty_store_says_what_went_out_in_the_order_it_went(made: Catalogue) -> None:
-    save = random_save(made, UNFED, False)
-    assert out(made, save) == ["the smoking rack", "the hearth", "the camp fire"]
+    dry = replace(made, cards={name: card for name, card in made.cards.items() if name != WALL})   # nothing brings any
+    save = fires(dry)
+    assert out(dry, save) == ["the smoking rack", "the hearth", "the camp fire"]
     kept = replace(save, story=replace(save.story, states={**save.story.states, StateId("edward_work"): "fire"}))
-    assert out(made, kept) == ["the smoking rack", "the camp fire", "the hearth"]
-    assert out(made, save, QUANTITY_SCALE) == []
+    assert out(dry, kept) == ["the smoking rack", "the camp fire", "the hearth"]
+    assert out(dry, save, QUANTITY_SCALE) == []
 
 
 def test_a_fire_that_still_gets_wood_from_an_empty_store_is_not_out(made: Catalogue) -> None:
-    assert out(made, random_save(made, 2, False)) == ["the smoking rack"]
-    assert out(made, random_save(made, 1, False)) == []
+    save = fires(made, 100)
+    assert out(wall_dries(made, 3), save) == ["the smoking rack"]
+    assert out(wall_dries(made, 6), save) == []
 
 
 @pytest.mark.parametrize(("cut", "said"), [(0, "About 60 "), (59, "About 58 "), (48 * 30, None)])

@@ -28,6 +28,14 @@ bog = ["_pool", "_reeds | sub 0 0 16 15 | each 4,-9 60,-4 30,-11", "_reeds | sub
 _stones = "1 | sub 0 7 44 8 | ramp stone"
 short = "_stones | sub 0 0 22 8"
 long = "_stones | row 2 42"
+first = ["short", "rect 1 1 ink | fade 0.004 | each 0,0 85,7"]
+_side = "long | sub 0 0 44 8"
+_side_up = "_side | turn | sub 0 0 8 38"
+_pad = "rect 1 1 ink | fade 0.004 | each 0,0 43,37"
+foot_1 = ["_side", "_pad"]
+foot_2 = ["_side", "_side_up", "_pad"]
+foot_3 = ["_side", "_side_up", "_side_up | at 36 0", "_pad"]
+foot_4 = ["_side", "_side_up", "_side_up | at 36 0", "_side | at 0 30", "_pad"]
 
 [stone_wall_stages]
 _wall = "1 | ramp brownstone"
@@ -37,6 +45,9 @@ wall_2 = ["_course | sub 3 0 38 6 | at 3 -5", "_course"]
 wall_3 = ["_course | sub 3 0 38 6 | at 3 -10", "_course | at 0 -5", "_course"]
 wall_4 = ["_wall | at 0 -16", "_course | at 0 -5", "_course"]
 lit_lines = ["wall_4", "line 5 6 14 8 glow", "line 14 8 17 14 flame", "line 24 5 32 9 glow", "line 32 9 39 7 flame", "line 8 17 20 19 flame", "line 27 16 36 18 glow"]
+low_1 = ["wall_1 | at 0 16", "rect 1 1 ink | fade 0.004 | each 0,0 43,22"]
+low_2 = ["wall_2 | at 0 11", "rect 1 1 ink | fade 0.004 | each 0,0 43,22"]
+low_3 = ["wall_3 | at 0 6", "rect 1 1 ink | fade 0.004 | each 0,0 43,22"]
 
 [warm_stones]
 warm = "1 | ramp brownstone | mul 1.12 1.0 0.9"
@@ -165,7 +176,7 @@ _lizard = { rows = "...hhhhhh... ..hkkyykkh.. .hykkkkkkyh. .hwwkkkkwwh. .hwikkkk
 bucket = ["_bucket", "_lizard | at 2 -5", "rect 1 1 frost | each 4,8 14,12 5,14 11,14"]
 jug = "3 | sub 0 0 16 13 | trim | ramp ice | rim frost 3"
 ring = ["ring 40 18 frost | speck ice2 0.3", "ring 36 15 frost | fade 0.5 | at 2 2"]
-shelf = ["flat_stone.stone | ramp stone | at 0 5", "_lizard | at 6 2", "ground_meat.meat | at 22 10"]
+shelf = ["flat_stone.stone | size 16 11 | ramp stone | at 0 5", "_lizard | at 6 2", "ground_meat.meat | at 22 10"]
 
 [frosted_post]
 post = ["1 | trim", "rect 4 1 frost", "rect 1 1 frost | each 0,1 3,1 0,2 3,3 1,5"]
@@ -179,16 +190,25 @@ two_heights = ["_paving | sub 0 0 48 21 | at 48 0", "rect 48 6 stone1 | at 48 21
 _bundle = "3 | sub 0 1 14 14"
 brush = ["_bundle | row 7 13", "rect 92 1 cord2 | at 0 8", "rect 92 1 cord0 | at 0 9"]
 _length = "_paving | sub 0 0 32 21"
-flats_1 = "_length | row 1 33"
-flats_2 = "_length | row 2 33"
-flats_3 = "_length | row 3 33"
-flats_4 = "_length | row 4 33"
-flats_5 = "_length | row 5 33"
-flats_6 = "_length | row 6 33"
-flats_7 = "_length | row 7 33"
-flats_8 = "_length | row 8 33"
-turned = ["flats_1", "cut_stones.one | size 11 7 | at 10 7"]
+flats_1 = ["_length | row 1 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_2 = ["_length | row 2 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_3 = ["_length | row 3 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_4 = ["_length | row 4 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_5 = ["_length | row 5 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_6 = ["_length | row 6 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_7 = ["_length | row 7 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_8 = ["_length | row 8 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+turned = ["_length | row 1 33", "cut_stones.one | size 11 7 | at 10 7"]
 raced_one = "two_heights | sub 24 0 48 27"
+deep_1_stone = ["_length | at 0 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_1_fascines = ["brush | sub 0 0 32 16 | at 0 2", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_1_piles = ["timber | sub 0 0 32 40 | at 0 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_2_stone = ["_length | at 0 0", "_length | at 40 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_2_fascines = ["_length | at 0 0", "brush | sub 0 0 32 16 | at 40 2", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_2_piles = ["_length | at 0 0", "timber | sub 0 0 32 40 | at 40 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_3_stone = ["_length | at 0 0", "_length | at 40 0", "_length | at 80 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_3_fascines = ["_length | at 0 0", "_length | at 40 0", "brush | sub 0 0 32 16 | at 80 2", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_3_piles = ["_length | at 0 0", "_length | at 40 0", "timber | sub 0 0 32 40 | at 80 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
 
 [pulled_stakes]
 _mud = "2 | sub 0 5 48 19"

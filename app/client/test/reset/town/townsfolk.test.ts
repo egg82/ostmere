@@ -7,6 +7,7 @@ import { page, payload, type Page } from "../page";
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
 const names = (p: Page): string[] => all(p, ".townsfolk .person-name").map((n) => n.textContent);
 const view = payload<Wire["Shown"]>("forty_people").view;
+const said = (x: { name: string; doing: string | null }): string => x.doing ?? x.name;
 const inTown = view.people.filter((x) => x.at_place?.id === "town");
 const away = view.people.find((x) => x.at_place?.id !== "town")!;
 
@@ -20,7 +21,7 @@ const town = async (): Promise<Page> => {
 let p = await town();
 
 // everybody in town, each under their crew's name
-assert.deepEqual([...names(p)].sort(), inTown.map((x) => x.name).sort());
+assert.deepEqual([...names(p)].sort(), inTown.map(said).sort());
 const crews = [...new Set(inTown.flatMap((x) => (x.in_crew ? [x.in_crew.name] : [])))];
 assert.deepEqual(all(p, ".crew-name").map((n) => n.textContent), crews);
 
@@ -28,7 +29,7 @@ assert.deepEqual(all(p, ".crew-name").map((n) => n.textContent), crews);
 const search = p.root.querySelector(".people-search")! as FakeEl & { value: string };
 const type = (text: string): void => { search.value = text; search.dispatchEvent(new FakeEvent("input")); };
 type(away.name.toUpperCase());
-assert.deepEqual(names(p), [away.name]);
+assert.deepEqual(names(p), [said(away)]);
 type("zzz");
 assert.deepEqual(names(p), []);
 assert.ok(p.root.querySelector(".townsfolk .nobody"));
@@ -37,10 +38,10 @@ assert.ok(p.root.querySelector(".townsfolk .nobody"));
 type(away.name);
 all(p, ".pin")[0]!.click();
 type("");
-assert.equal(names(p)[0], away.name);
+assert.equal(names(p)[0], said(away));
 assert.equal(all(p, ".pin")[0]!.getAttribute("aria-pressed"), "true");
 p = await town();
-assert.equal(names(p)[0], away.name);
+assert.equal(names(p)[0], said(away));
 all(p, ".pin")[0]!.click();
-assert.ok(!names(p).includes(away.name));
+assert.ok(!names(p).includes(said(away)));
 assert.equal(stored.get("ostmere.reset.pins"), "[]");

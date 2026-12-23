@@ -21,11 +21,11 @@ _floor = ["rect 26 3 earth2 | at 2 39", "rect 22 3 earth1 | at 4 36", "rect 18 3
 way_in_3 = ["broken", "rect 30 42 ink | at 60 36", "_floor | at 60 36", "rect 4 42 wood | each 58,36 88,36", "rect 1 42 wooddark | each 61,36 91,36", "rect 38 5 wood | at 56 33", "rect 38 1 woodlight | at 56 33", "rect 38 1 wooddark | at 56 37", "_pile | each 30,65 38,59 94,65", "_one | each 116,71 23,72"]
 
 [round_hearth]
-stage_1 = ["oval 72 30 mud1 | at -4 -1", "oval 66 25 ink | at -1 1", "_ring_1"]
-stage_2 = "_ring_2"
-stage_3 = "_ring_3"
-stage_4 = "_ring_4"
-stage_5 = "_ring_5"
+stage_1 = ["oval 72 30 mud1 | at -4 -1 | at 0 35", "oval 66 25 ink | at -1 1 | at 0 35", "_ring_1 | at 0 35", "rect 1 1 ink | fade 0.004 | each -4,0 67,63"]
+stage_2 = ["_ring_2 | at 0 29", "rect 1 1 ink | fade 0.004 | each -4,0 67,63"]
+stage_3 = ["_ring_3 | at 0 20", "rect 1 1 ink | fade 0.004 | each -4,0 67,63"]
+stage_4 = ["_ring_4 | at 0 10", "rect 1 1 ink | fade 0.004 | each -4,0 67,63"]
+stage_5 = ["_ring_5", "rect 1 1 ink | fade 0.004 | each -4,0 67,63"]
 _flame = "2 | trim"
 _lip = "_ring_5 | sub 0 11 64 53 | clear 0 0 64 1"
 _mask = "oval 60 18 ember0 | at 2 2"
@@ -33,7 +33,7 @@ half = ["_ring_5", "_mask", "_flame | each 12,-1 25,2 38,0", "_ring_5 | sub 14 2
 alight = ["_ring_5", "oval 60 18 ember1 | at 2 2", "_flame | each 15,-6 26,-8 37,-6 8,-1 20,0 32,0 44,-1", "_ring_5 | sub 8 20 48 40 | at 8 20"]
 
 [flat_stone]
-stone = "1"
+stone = ["rect 7 7 stone0 | at 2 0", "rect 9 6 stone0 | at 1 1", "rect 10 4 stone0 | at 0 2", "rect 6 1 stone2 | at 2 1", "rect 8 2 stone2 | at 1 2", "rect 8 1 stone1 | at 1 4", "rect 7 1 stone1 | at 2 5", "rect 1 1 stone1 | each 6,2 7,3"]
 
 [polished_ice]
 _ice = "1 | halve | sub 80 0 16 7 | ramp ice"

@@ -115,3 +115,4 @@
 {"id": "o_cart_opening", "kind": "choice", "values": ["go", "she_goes"], "about": "days/week_one/day_two.toml offers o_cart"}
 {"id": "smoke_catch_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/build.py layer meat_on_rack"}
 {"id": "smoke_roots_running", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. tools/scene/build.py layer meat_on_rack"}
+{"id": "n1_ruled", "kind": "flag", "odd": true, "about": "thresholds.jsonl has its level. days/week_one/day_two.toml triggers t_her_rule"}

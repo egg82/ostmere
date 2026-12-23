@@ -14,6 +14,7 @@ upturned = "1 | sub 0 3 12 8 | upend | swap any wood"
 floor = ["1 | each 0,0 17,4", "upturned | at 9 11", "1 | at 27 13"]
 down = "upturned | each 0,0 15,0 30,0 7,8 22,8"
 spoon = ["oval 6 4 wood", "oval 4 2 wooddark | at 1 1", "line 5 2 13 4 woodlight", "line 5 3 13 5 bark"]
+down_stamped = ["down", "rect 2 2 red | each 5,2 20,2 35,2 12,10 27,10"]
 
 [mushrooms]
 _cap = "1 | sub 0 1 9 7 | ramp tallow"
@@ -43,6 +44,7 @@ cask_banded = "2 | halve | sub 32 0 16 20 | swap grey+blue blackiron"
 wide = "_empty | size 26 16"
 leaking = ["wide", "oval 14 4 water | at 17 14", "rect 1 5 water | at 22 10"]
 sacked = "3 | swap yellow+light sacking"
+cask_row = "cask | each 0,0 17,0 34,0 51,0"
 
 [crocks_and_pots]
 crock = "1"
@@ -51,6 +53,11 @@ lid = "3 | sub 0 0 14 8 | ramp clay"
 big_pot = "4 | size 26 24 | ramp blackiron"
 pan = "4 | sub 0 0 13 7 | ramp blackiron"
 plated = ["crock | at 0 3", "oval 14 6 stone2 | at 1 1", "oval 10 3 stone3 | at 3 2"]
+_pebble = "bed_edges.first | sub 0 0 7 7"
+_far = "_pebble | each 6,8 12,5 19,4 26,5 32,8"
+_near = "_pebble | each 3,13 9,17 19,19 29,17 35,13"
+kettle = ["_far", "big_pot | size 18 16 | at 13 4", "_near"]
+kettle_fire = ["_far", "big_pot | size 18 16 | at 13 0", "opened_fire.flames | trim | size 14 9 | at 15 12", "_near"]
 
 [cellar_stores]
 _sack = "1"
@@ -72,6 +79,11 @@ _pole_dark = ["marker_stakes._bare | at 1 4", "dark"]
 _pole_lit = ["marker_stakes._bare | at 1 4", "lit", "woodlice.still | size 16 8 | at 0 24"]
 camp_unlit = "_pole_dark | each 0,0 30,0 60,0 90,0"
 camp_lit = "_pole_lit | each 0,0 30,0 60,0 90,0"
+post_dark = "_pole_dark"
+post_lit = ["marker_stakes._bare | at 1 4", "lit"]
+_rail = ["rect 52 3 wooddark", "rect 52 1 wood", "rect 1 3 ink | each 7,3 25,3 43,3", "rect 2 30 wooddark | each 58,0", "rect 8 1 wooddark | at 60 9"]
+sorting_dark = ["_rail", "dark | each 3,5 21,5 39,5", "dark | at 64 10"]
+sorting_lit = ["_rail", "lit | mul 1.12 1.02 0.65 | each 3,5 21,5 39,5", "lit | mul 1.12 1.02 0.65 | at 64 10"]
 
 [water_butt]
 butt = "1"

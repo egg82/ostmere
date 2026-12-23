@@ -93,9 +93,10 @@
    "owner": "player",
    "full": [
     {
-     "card": "c04",
      "store": "s04",
      "name": "marbles",
+     "one": "marble",
+     "card": "c04",
      "wasted": 1600
     }
    ]

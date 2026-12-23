@@ -48,6 +48,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -58,9 +59,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -107,6 +108,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -117,9 +119,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -166,6 +168,7 @@
        {
         "store": "s01",
         "name": "red paint",
+        "one": null,
         "units": 21600000
        }
       ],
@@ -176,9 +179,9 @@
      {
       "store": "s01",
       "name": "red paint",
+      "one": null,
       "need_units": 21600000,
-      "have_units": 32400000,
-      "one": null
+      "have_units": 32400000
      }
     ],
     "price_if_tapped": null,
@@ -432,7 +435,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    },
    {
@@ -447,7 +450,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Bertrand Attercliffe: mixing red paint by the back shed",
     "kept": "In bed until Thursday, with a paint tin's dent in one foot."
    },
    {
@@ -462,7 +465,7 @@
      "id": "l2",
      "name": "The quay"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": "Sunniva Attercliffe: mixing red paint by the back shed",
     "kept": "Out at the quay until tomorrow."
    },
    {
@@ -477,7 +480,7 @@
      "id": "town",
      "name": "Lower Example"
     },
-    "doing": "Mixing red paint by the back shed",
+    "doing": null,
     "kept": null
    }
   ],
@@ -1125,6 +1128,22 @@
    {
     "word": "if_nobody",
     "text": "If you send nobody, {people} will go."
+   },
+   {
+    "word": "and_others",
+    "text": "{people} and {n} others"
+   },
+   {
+    "word": "and_others_one",
+    "text": "{people} and 1 other"
+   },
+   {
+    "word": "only_others",
+    "text": "{n} people"
+   },
+   {
+    "word": "only_others_one",
+    "text": "1 person"
    },
    {
     "word": "waits_sent",

@@ -159,6 +159,8 @@ export interface components {
         Amount: {
             store: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
+            /** @description The store's name for one of it, where its word has a plural. */
+            one: components["schemas"]["Words"] | null;
             /** @description Below 0 only for what a scene took out. */
             units: components["schemas"]["Units"];
         };
@@ -176,6 +178,8 @@ export interface components {
             cost_work: components["schemas"]["HandSeconds"];
             /** @description What to call those hours, after their number. Null: it costs none. */
             work_name: components["schemas"]["Words"] | null;
+            /** @description `work_name` after a number that reads 1. Null as `work_name` is, or with no word of its own. */
+            work_one: components["schemas"]["Words"] | null;
             /** @description Null: it can be picked. */
             blocked: components["schemas"]["Block"] | null;
             /**
@@ -1073,6 +1077,11 @@ export interface components {
             card: components["schemas"]["Id"];
             /** Going */
             going: components["schemas"]["Thing"][];
+            /**
+             * Unnamed
+             * @description How many leave beside `going`. They are counted and not named.
+             */
+            unnamed: number;
             odds: components["schemas"]["Odds"] | null;
             /** Others */
             others: components["schemas"]["Candidate"][];
@@ -1160,7 +1169,8 @@ export interface components {
             in_crew: components["schemas"]["Thing"] | null;
             /** @description Null: away from every place with a page. */
             at_place: components["schemas"]["Thing"] | null;
-            doing: components["schemas"]["Words"];
+            /** @description The whole sentence, shown in place of the name. Null: the name alone. */
+            doing: components["schemas"]["Words"] | null;
             /** @description Why they can't be sent. Null: they can. */
             kept: components["schemas"]["Words"] | null;
         };
@@ -1294,11 +1304,11 @@ export interface components {
         Price: {
             store: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
+            /** @description The store's name for one of it, where its word has a plural. */
+            one: components["schemas"]["Words"] | null;
             need_units: components["schemas"]["Units"];
             /** @description None: nobody has counted. */
             have_units: components["schemas"]["Units"] | null;
-            /** @description The store's name for one of it, where its word has a plural. */
-            one: components["schemas"]["Words"] | null;
         };
         /**
          * Problem
@@ -2040,9 +2050,11 @@ export interface components {
          * @description A card in the running mix whose store is full.
          */
         Waste: {
-            card: components["schemas"]["Id"];
             store: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
+            /** @description The store's name for one of it, where its word has a plural. */
+            one: components["schemas"]["Words"] | null;
+            card: components["schemas"]["Id"];
             wasted: components["schemas"]["Rate"];
         };
         When: components["schemas"]["StoreLevel"] | components["schemas"]["SeasonIs"] | components["schemas"]["Otherwise"];

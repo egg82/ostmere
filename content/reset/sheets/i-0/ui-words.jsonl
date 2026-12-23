@@ -1,4 +1,4 @@
-{"id": "nails", "kind": "item", "text": "nails", "comes_by": "scene", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#store_nails"}
+{"id": "nails", "kind": "item", "text": "nail", "plural": "nails", "comes_by": "scene", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#store_nails"}
 {"id": "flint", "kind": "item", "text": "flint", "comes_by": "scene", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#store_flint"}
 {"id": "camp", "kind": "item", "text": "Camp", "comes_by": "job", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#store_camp"}
 {"id": "wire", "kind": "item", "text": "wire", "comes_by": "scene", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#store_wire"}
