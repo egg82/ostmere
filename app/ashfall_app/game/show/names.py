@@ -9,7 +9,7 @@ from ...economy.state import CardShare, Mix, QueuedMix, SeasonIs, SkillAt, Store
 from ...engine.core.ids import CardId
 from ..screen import BillView, CardView, ClaimView, QuestionView, StoreView
 from ..told import EndedView, Spoken
-from ..work import WORK, DayView, Named
+from ..work import REST, WORK, DayView, Named
 from ..actions import Refusal
 from .desk import Desk
 from .kept import kept_words
@@ -49,6 +49,8 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= {(Named.PLACE, p): page_name(d, p) or "" for p in places}
     out |= {(Named.SOURCE, k): _card(d, CardId(k)) for s in stores for k, _ in s.sources if k}
     out |= {(Named.SOURCE, k): _said(d, k) for s in stores for k, _ in s.sources if k in d.words.causes}
+    if any(k is None for s in stores for k, _ in s.sources):
+        out[Named.SOURCE, REST] = own.get(f"state:{REST}", "")
     out |= {(Named.SOURCE, c.source): _claim(d, c) for c in claims}
     out |= {(Named.MIX, m.id): m.name or _made(d, m) for m in mixes}
     out |= {(Named.CREW, x.who): own.get(f"crew:{x.who}", "") for x in days if x.crew}

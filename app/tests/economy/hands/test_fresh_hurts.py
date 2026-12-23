@@ -8,12 +8,13 @@ import pytest
 from ashfall_app.design.cards import Outcome
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Value
-from ashfall_app.design.effects import Event, Per
-from ashfall_app.design.ids import EffectId, OutcomeId, PersonId, StateId
+from ashfall_app.design.effects import Do, Effect, Event, On, Per, PersonTarget
+from ashfall_app.design.ids import EffectId, OutcomeId, PersonId
+from ashfall_app.design.parts.kept import Laid
 from ashfall_app.economy import steps
 from ashfall_app.economy.hands.fresh import owed_by_hurt
 from ashfall_app.economy.state import Economy
-from ashfall_app.engine.core.ids import CardId
+from ashfall_app.engine.core.ids import CardId, OfferId
 from tests.economy.hands.test_claims import ME, takes
 from tests.economy.small import DAY, OPEN, small
 from tests.economy.test_cards_start import JOB, PARTY, WALK, send
@@ -22,13 +23,13 @@ from tests.economy.towns import facts_of, holding
 HOUR = 3600
 WALKERS = (PersonId("m0"), PersonId("m1"))
 NEXT, SAFE = CardId("next"), CardId("safe")
-WOUND = replace(takes("wound", Fraction(1, 2), "days", ME, Per.EACH), each=(Event("game:hurt"),), cards=(JOB, NEXT),
+WOUND = replace(takes("wound", Fraction(1, 2), "days", ME, Per.EACH), each=(Event("game:hurt"),), cards=(JOB, NEXT), first_waits_for=OfferId("o_wound"),
                 when=Atom(Fact.STATE, "way_is_turn"))
 ANSWERS: dict[str | None, dict[Name, Value]] = {
     None: {(Fact.STATE, "way_is_turn"): True},
-    "turn": {(Fact.STATE, "o_fresh"): "turn", (Fact.STATE, "way_is_turn"): True},
-    "left": {(Fact.STATE, "o_fresh"): "left", (Fact.STATE, "way_is_turn"): True},
-    "finish": {(Fact.STATE, "o_fresh"): "finish", (Fact.STATE, "way_is_turn"): False}}
+    "turn": {(Fact.STATE, "o_wound"): "turn", (Fact.STATE, "way_is_turn"): True},
+    "left": {(Fact.STATE, "o_wound"): "left", (Fact.STATE, "way_is_turn"): True},
+    "finish": {(Fact.STATE, "o_wound"): "finish", (Fact.STATE, "way_is_turn"): False}}
 
 
 def town(harms: bool = True) -> Catalogue:
@@ -104,9 +105,24 @@ def test_the_page_open_or_closed_gives_the_same_save() -> None:
     assert on(asked, made, ANSWERS["turn"], 6) == on(asked, made, ANSWERS["turn"], 6, cuts=range(1, 6))
 
 
+def test_r510_a_second_hurt_while_the_first_still_waits_is_owed_at_once_and_the_first_as_it_is_answered() -> None:
+    second = on(send(fallen(), NEXT, WALKERS), town(), ANSWERS[None], 4)
+    assert owed(second) == ONCE
+    assert len(owed(on(second, town(), ANSWERS["turn"], 1))) == 2
+
+
+def test_r510_a_trip_that_hurts_two_at_once_is_one_hurt() -> None:
+    down = tuple(Effect(EffectId(f"down_{who}"), On.TIME, who, Do.SET, Fraction(2), Per.ONCE, None, (PersonTarget(who),), unit="days",
+                        when=Atom(Fact.STATE, "fell"), hurt=Laid.BED) for who in WALKERS)
+    made = town()
+    made = replace(made, effects={**made.effects, **{e.id: e for e in down}})
+    after = on(on(send(holding(), JOB, WALKERS), made, ANSWERS[None], 4), made, {**ANSWERS["turn"], (Fact.STATE, "fell"): True}, 1)
+    assert {h.person for h in after.hurts} == set(WALKERS) and owed(after) == ONCE
+
+
 def test_the_real_rate_counts_the_hurts_of_both_its_cards(made: Catalogue) -> None:
     rates = owed_by_hurt(made)
     assert {card: [e.id for e in found] for card, found in rates.items()} == {
         card: [EffectId("iv-6/r_fresh_turn")] for card in made.effects[EffectId("iv-6/r_fresh_turn")].cards}
-    assert len(rates) == 2 and StateId("o_fresh") in made.states
+    assert len(rates) == 2 and made.effects[EffectId("iv-6/r_fresh_turn")].first_waits_for == "o_fresh"
     assert all(any(o.harms for o in made.cards[card].outcomes) for card in rates)

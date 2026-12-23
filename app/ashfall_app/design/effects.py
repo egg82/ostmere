@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from enum import Enum
 from fractions import Fraction
 
-from ..engine.core.ids import CardId, SkillId, StoreId
+from ..engine.core.ids import CardId, OfferId, SkillId, StoreId
 from .conditions import ALWAYS, Condition
 from .ids import BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, PlaceId, StateId
 from .parts.after import After
@@ -284,3 +284,5 @@ class Effect:
     """Whose hurts count, for what comes with a fresh hurt."""
     in_place_of: StateId | None = None
     """For each walk: the state that says whose place the player takes."""
+    first_waits_for: OfferId | None = None
+    """For each fresh hurt: the question that the first in the game waits for. Its answer is the state of the same name."""

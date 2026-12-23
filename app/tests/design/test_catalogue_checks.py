@@ -103,7 +103,7 @@ def test_an_effect_on_what_is_not_there() -> None:
     assert found(checks_names.reached, replace(made, effects={effect.id: bad}), effect.id)
 
 
-@pytest.mark.parametrize("field", ["in_place_of"])
+@pytest.mark.parametrize("field", ["in_place_of", "first_waits_for"])
 def test_a_rate_that_goes_by_a_state_that_is_not_there(field: str) -> None:
     made = compiled()
     effect = next(iter(made.effects.values()))

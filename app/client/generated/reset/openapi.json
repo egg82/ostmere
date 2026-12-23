@@ -4685,17 +4685,10 @@
                 "type": "null"
               }
             ],
-            "description": "Null, and the name with it: what the named rows don't account for."
+            "description": "Null: the last row, for what the named rows don't account for."
           },
           "name": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Words"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "$ref": "#/components/schemas/Words"
           },
           "rate": {
             "$ref": "#/components/schemas/Rate"

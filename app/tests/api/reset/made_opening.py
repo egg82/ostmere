@@ -46,4 +46,4 @@ def camp_reached() -> dict[str, object]:
 
 def one_cause() -> dict[str, object]:
     """Two rates of one cause are one row, under the cause's words."""
-    return {"camp": camp(), "stores": [store(STORES[0], 12, 40, [source(1, "Sorting, row 1", 1250), source("damp", "the damp", -1100), source(None, None, -40)])]}
+    return {"camp": camp(), "stores": [store(STORES[0], 12, 40, [source(1, "Sorting, row 1", 1250), source("damp", "the damp", -1100), source(None, "Other changes", -40)])]}

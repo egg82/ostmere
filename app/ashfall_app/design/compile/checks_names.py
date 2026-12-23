@@ -229,7 +229,7 @@ def reached(made: Catalogue) -> Iterator[str]:
     """Everything an effect names is a record. What starts with `game:` belongs to the economy."""
     crews, bills = {c.crew for c in made.crews}, {b.id for b in made.bill}
     for e in made.effects.values():
-        for state in (e.in_place_of,):
+        for state in (e.in_place_of, e.first_waits_for):
             if state and state not in made.states:
                 yield f"{e.id}: names state {state}, which isn't there"
         for t in (*e.reaches, *e.within, *e.each):
