@@ -220,7 +220,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - Where two builds want the same store and it can't pay both, the one higher in the mix is paid first. They start in story order, and the player can move them.
 - What a party eats is part of the card's price, with whatever a rate adds to it. It is taken as they leave, by the settings of that moment, and a party that can't pay doesn't go.
   A rate that sets what a walk needs from a store stands in place of the card's own price in that store, and rates that add to it come on top.
-  What a rate `on` a `store` takes for each walk or trip leaves with them too, as far as the store has it, but is no price and stops nobody. What is made, lost on the way or taken by the season's bill is counted when that happens.
+  A rate with `"as_they_leave": true` takes from its store as the party leaves too, as far as the store has it, but is no price and stops nobody. Any other rate on a store is counted when the thing it is `for` happens.
 - `"at_share": true` on a card the player does alone: it runs at the share set for it on the player's bar, the player isn't out, and other one-place jobs over there can take what is left of the day.
 - `"at_once": true` on a card with `outcomes`: its people are there already, so nobody is sent. It finishes and rolls as soon as its `when` holds, in file order.
 - A card with stages whose `crew` is the player waits for their tap, even with no work and no price.
