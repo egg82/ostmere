@@ -1,0 +1,174 @@
+"""How a ground is laid from its recipe: which part of it is what (`shape`, `kinds`), and the pixels (`lay`).
+
+The shapes need no art, so the check on where people stand reads the same edges that are drawn."""
+from __future__ import annotations
+
+import random
+import tomllib
+from collections.abc import Sequence
+from functools import cache
+from pathlib import Path
+from typing import Any
+
+from PIL import Image, ImageChops, ImageDraw
+
+from draw import kit, parts, rim, valley
+from draw.place import LIP
+
+HERE = Path(__file__).resolve().parent
+T = kit.T
+SEED = 1101
+SPECKS = 420 / (480 * 288)
+"""Ash in the air for each pixel: as many as today's first frame has."""
+SPECK = (196, 188, 176)
+
+Shape = dict[str, Any]
+Recipe = dict[str, Any]
+Size = tuple[int, int]
+
+
+@cache
+def materials() -> dict[str, Any]:
+    return tomllib.loads((HERE / "materials.toml").read_text())
+
+
+def _ragged(mask: Image.Image, rng: random.Random) -> Image.Image:
+    """The mask with every row and column slid by a slow random walk of up to two of its pixels."""
+    def walk(n: int) -> list[int]:
+        at = 0
+        out: list[int] = []
+        for _ in range(n):
+            at = max(-2, min(2, at + rng.choice((-1, 0, 0, 0, 1))))
+            out.append(at)
+        return out
+    w, h = mask.size
+    rows = Image.new("L", mask.size)
+    for y, d in enumerate(walk(h)):
+        rows.paste(mask.crop((0, y, w, y + 1)), (d, y))
+    out = Image.new("L", mask.size)
+    for x, d in enumerate(walk(w)):
+        out.paste(rows.crop((x, 0, x + 1, h)), (x, d))
+    return out
+
+
+def shape(size: Size, s: Shape, seed: int) -> Image.Image:
+    """Where a shape is: `box`, an `oval` in a box, a `line` with its `wide`, or an area by its corners (`area`). Natural edges
+    are ragged; `built` ones are straight. Worked at the packs' 1x."""
+    small = Image.new("L", (size[0] // 2, size[1] // 2))
+    d = ImageDraw.Draw(small)
+    if "box" in s:
+        x0, y0, x1, y1 = (v // 2 for v in s["box"])
+        d.rectangle((x0, y0, x1 - 1, y1 - 1), fill=255)
+    elif "oval" in s:
+        d.ellipse([v // 2 for v in s["oval"]], fill=255)
+    elif "line" in s:
+        at, wide = [(x // 2, y // 2) for x, y in s["line"]], s["wide"] // 2
+        d.line(at, fill=255, width=wide)
+        for x, y in at:
+            d.ellipse((x - wide // 2, y - wide // 2, x + wide // 2, y + wide // 2), fill=255)
+    else:
+        d.polygon([(x // 2, y // 2) for x, y in s["area"]], fill=255)
+    return kit.resize(small if s.get("built") else _ragged(small, random.Random(seed)), size)
+
+
+def kinds(size: Size, recipe: Recipe) -> Image.Image:
+    """The ground as the check sees it: 255 where nobody can stand, 0 elsewhere. A later shape covers an earlier one."""
+    table = materials()
+    out = Image.new("L", size)
+    for i, s in enumerate(recipe.get("shapes", [])):
+        out.paste(255 if table[s["of"]]["kind"] in ("water", "wall") else 0, (0, 0), shape(size, s, SEED + i))
+    return out
+
+
+def fill(size: Size, name: str, seed: int, box: Sequence[int] | None = None) -> Image.Image:
+    """A picture's worth of one material. A `box` material starts at the shape's own corner and is as high as it is."""
+    m, rng = materials()[name], random.Random(seed)
+    sheet, img = kit.load(m["sheet"]), Image.new("RGBA", size)
+    if "box" in m:
+        x, y, w, h = m["box"]
+        block = sheet.crop((x, y, x + w, y + h))
+        left, top = (box[0], box[1]) if box else (0, 0)
+        if box and (high := box[3] - box[1]) < h:
+            half = high // 2
+            block = block.crop((0, 0, w, high))
+            block.paste(sheet.crop((x, y + h - high + half, x + w, y + h)), (0, half))
+        for ty in range(top, size[1], block.height):
+            for tx in range(left, size[0], w):
+                img.paste(block, (tx, ty))
+    else:
+        k = m.get("scale", 1)
+        side = T // k
+        tiles = [kit.resize(sheet.crop((c * side, r * side, (c + 1) * side, (r + 1) * side)), (T, T)) for c, r in m["cells"]]
+        for ty in range(0, size[1], T):
+            for tx in range(0, size[0], T):
+                img.paste(rng.choice(tiles), (tx, ty))
+    if "calm" in m:
+        img = kit.calm(img, m["calm"])
+    g = m["grade"]
+    return kit.grade(img, g["sat"], tuple(g["mul"]), g["bright"], g["contrast"])
+
+
+def _slid(mask: Image.Image, dx: int, dy: int) -> Image.Image:
+    out = Image.new("L", mask.size)
+    out.paste(mask, (dx, dy))
+    return out
+
+
+def _dim(img: Image.Image, where: Image.Image, k: float) -> None:
+    img.paste(Image.new("RGBA", img.size, (14, 14, 18, 255)), (0, 0), kit.point(where, lambda v: v * k))
+
+
+def put(img: Image.Image, s: Shape, seed: int) -> None:
+    m, mask = materials()[s["of"]], shape(img.size, s, seed)
+    img.paste(fill(img.size, s["of"], seed, s.get("box")), (0, 0), mask)
+    if "lip" in m:
+        _dim(img, ImageChops.subtract(mask, _slid(mask, 0, m["lip"])), 0.35)
+    if "edge" in m:
+        inner = mask
+        for dx, dy in ((2, 0), (-2, 0), (0, 2), (0, -2)):
+            inner = ImageChops.darker(inner, _slid(mask, dx, dy))
+        _dim(img, ImageChops.subtract(mask, inner), m["edge"])
+
+
+def _wide(strip: Image.Image, width: int) -> Image.Image:
+    """A strip carried on to the right by its own mirror, so its crest and its rim run on without a seam."""
+    out = Image.new("RGBA", (width, strip.height))
+    out.paste(strip, (0, 0))
+    if width > strip.width:
+        out.paste(strip.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (strip.width, 0))
+    return out
+
+
+def far(img: Image.Image, foot: int, walls: bool) -> None:
+    """Today's low ground past the rim, its haze and its trees, with the rim at row `foot`; `walls` stands the ruin on it."""
+    rng, ruin = random.Random(SEED), parts.ruin()
+    if not walls:
+        ruin = Image.new("RGBA", ruin.size)
+    edge = rim.edge(ruin)
+    low = valley.lowland(rng, edge)
+    low.alpha_composite(valley.trees(rng))
+    low.alpha_composite(parts.behind(valley.drop(rng, edge, ruin), ruin.getchannel("A")))
+    low.alpha_composite(ruin)
+    strip = _wide(low, img.width)
+    img.alpha_composite(strip.crop((0, max(0, int(LIP) - foot), img.width, strip.height)).crop((0, 0, img.width, img.height)))
+
+
+def thing(name: str) -> Image.Image:
+    """A loose thing of the ground's own, from `things` in materials.toml: a stone, a dead tree."""
+    t = materials()["things"][name]
+    return kit.grade(kit.load(t["sheet"]).crop(tuple(t["box"])), 0.35, (0.93, 1.0, 1.1), 0.85, 0.8)
+
+
+def lay(size: Size, recipe: Recipe) -> Image.Image:
+    img = fill(size, recipe["floor"], SEED)
+    for i, s in enumerate(recipe.get("shapes", [])):
+        put(img, s, SEED + i)
+    if "far" in recipe:
+        far(img, recipe["far"], recipe.get("ruin", False))
+    stood = sorted((y, x, name) for name, at in recipe.get("things", {}).items() for x, y in at)
+    for y, x, name in stood:
+        art = thing(name)
+        img.alpha_composite(art, (max(0, x - art.width // 2), max(0, y - art.height)))
+    if not recipe.get("inside"):
+        img.alpha_composite(kit.ash(size, round(size[0] * size[1] * SPECKS), SPECK, SEED))
+    return img
