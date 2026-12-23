@@ -14,7 +14,8 @@ from ashfall_app.game.api import new_save, view
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.show import party
-from ashfall_app.game.show.desk import desk
+from ashfall_app.game.screen import View
+from ashfall_app.game.show.desk import Desk, desk
 from ashfall_app.saves.towns.service import Now
 from tests.economy.small import HOUR
 from tests.saves.towns.conftest import EVENING, Town
@@ -44,9 +45,16 @@ def test_every_card_with_a_party_answers_for_its_usual_party_and_for_nobody(town
     assert town.post("", EVENING).status_code == 200
     town.game.app.state.services = replace(town.game.app.state.services, towns=Still(save, game))
     once = desk(save, game, Seam())
-    monkeypatch.setattr(party, "desk", lambda *_: once)   # one town for all the asking, so it is worked out once
+    def the_desk(*_: object) -> Desk:
+        return once
+
+    monkeypatch.setattr(party, "desk", the_desk)   # one town for all the asking, so it is worked out once
     shown = view(save, game)
-    monkeypatch.setattr(routes, "_view", lambda *_: shown)   # and one view for every refusal, which carries it
+
+    def the_view(*_: object) -> View:
+        return shown
+
+    monkeypatch.setattr(routes, "_view", the_view)   # and one view for every refusal, which carries it
     usual = {c.card: c.usual for c in wire_view(shown).cards}
     answered, odds = {c.id for c in cards.values() if goes(c) and not c.at_share}, 0   # the rest take nobody who is picked
     for card in cards.values():
