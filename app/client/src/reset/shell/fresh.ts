@@ -9,6 +9,7 @@ export class Opened {
 
   /** Still to be marked. `isNew` is what the view says of it. */
   marked(id: string, isNew: boolean): boolean {
+    if (!isNew) this.done.delete(id);   // what has grown since it was looked at is new again (SC34)
     return isNew && !this.done.has(id);
   }
 

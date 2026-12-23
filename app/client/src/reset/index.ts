@@ -19,6 +19,7 @@ import "./css/work.css";
 import "./css/party.css";
 import "./css/mixes.css";
 import "./css/places.css";
+import "./css/map.css";
 import "./css/talk.css";
 import "./css/sound.css";
 import { initTelemetry } from "../telemetry";
