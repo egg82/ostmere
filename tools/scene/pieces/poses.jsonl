@@ -1028,6 +1028,7 @@
 {"person": "player", "pose": "asleep on a roll of blankets", "state": "asleep", "fit": "best", "wants": null}
 {"person": "player", "pose": "asleep, with a blanket over them", "state": "asleep", "fit": "best", "wants": null}
 {"person": "player", "pose": "asleep, with ink on one hand", "state": "asleep", "fit": "best", "wants": null}
+{"person": "player", "pose": "kneeling by the fire", "state": "crouching", "fit": "near", "wants": "kneeling"}
 {"person": "player", "pose": "leaning on the wax worker's bench, both hands flat on the slab in it", "state": "standing", "fit": "near", "wants": "leaning"}
 {"person": "player", "pose": "lying down", "state": "lying", "fit": "best", "wants": null}
 {"person": "player", "pose": "lying down, left arm bound", "state": "bound_arm_lying", "fit": "best", "wants": null}
@@ -1035,6 +1036,7 @@
 {"person": "player", "pose": "lying down, with a blanket over them", "state": "asleep", "fit": "best", "wants": null}
 {"person": "player", "pose": "on their back", "state": "lying", "fit": "best", "wants": null}
 {"person": "player", "pose": "on your knees, both hands on a stone in the floor", "state": "crouching", "fit": "near", "wants": "kneeling"}
+{"person": "player", "pose": "sitting by the fire", "state": "sitting", "fit": "near", "wants": "sitting, turned to the fire"}
 {"person": "player", "pose": "sitting by the lamp", "state": "sitting", "fit": "best", "wants": null}
 {"person": "player", "pose": "sitting close in with the others", "state": "sitting", "fit": "best", "wants": null}
 {"person": "player", "pose": "sitting close in with the others under the blankets", "state": "blanket_sitting", "fit": "best", "wants": null}
