@@ -29,9 +29,13 @@ def test_a_view_holds_only_what_its_save_may_show(made: Catalogue, seed: int) ->
     got = view(save, made)
     assert len(got.cards) + len(got.questions) > 0 and got.ended and bool(got.scene) == (seed % 2 == 1)
     assert Counter(leaks(got, save, made)) == {}
-    causes = {s.id.partition(":")[2] for s in made.screens if s.id.startswith("cause:")}
-    assert off(got) == [] and any(source is None or source in causes for s in got.stores for source, _ in s.sources), "what no card makes has a row"
+    assert off(got) == []
     assert wire_view(got).at == save.economy.time
+
+
+def test_what_no_card_makes_has_a_row(made: Catalogue) -> None:
+    causes = {s.id.partition(":")[2] for s in made.screens if s.id.startswith("cause:")}
+    assert any(source in causes for s in view(random_save(made, 4, False), made).stores for source, _ in s.sources)
 
 
 def test_every_answers_button_and_text_has_a_line_whatever_holds(made: Catalogue) -> None:

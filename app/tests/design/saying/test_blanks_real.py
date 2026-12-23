@@ -6,6 +6,7 @@ from itertools import product
 
 from sums.values import value
 from test_catalogue_sums import index
+from tests.game.past_opening import past_opening
 from tests.story import small as story
 
 from ashfall_app.design.cards import SetTo
@@ -79,7 +80,7 @@ def test_a_number_no_run_changes_is_the_one_the_sheets_reader_gives(made: Catalo
 
 
 def test_the_towns_named_numbers_are_worked_out_from_the_real_sheets(made: Catalogue) -> None:
-    save = new_save(made, 7, 20 * 3600)
+    save = past_opening(new_save(made, 7, 20 * 3600), made)
 
     def asked(name: str, **states: str) -> Answer:
         at = story.with_states(save, **states)

@@ -5,7 +5,7 @@ from functools import cache
 from typing import Any
 
 import pytest
-from test_compile_sheets import files
+from test_compile_sheets import files, raw
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found
@@ -59,7 +59,8 @@ def leveled() -> tuple[Catalogue, tuple[str, ...]]:
 def test_every_shape_is_read() -> None:
     made, told = leveled()
     assert not [p for p in told if "/t_" in p or "thresholds" in p]
-    assert {s.id: s.level for s in made.states.values() if s.level} == {StateId(r["state"]): level for r, level in CASES}
+    own = {r["state"] for _, r in raw()["thresholds"]}
+    assert own and {s.id: s.level for s in made.states.values() if s.level and s.id not in own} == {StateId(r["state"]): level for r, level in CASES}
 
 
 def test_the_real_town_counts_them() -> None:

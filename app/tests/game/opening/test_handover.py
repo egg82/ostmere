@@ -34,7 +34,7 @@ from ashfall_app.game.page import Look
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.story.state import Answered, Reply, Since
 from tests.design.design_sheets import SHEETS
-from tests.design.opening.opening_sheets import with_the_opening
+from tests.design.opening.opening_sheets import NEW_NAMES, first_two
 from tests.game.opening import plays
 
 SRC = Source({"stretch": [], "states": []}, Targets((), known({})))
@@ -47,7 +47,6 @@ ASKED = OfferId("o_cart_opening")
 FIRST = 40_000
 """The first dawn: before the end of one play and after that of the others."""
 PLAYS = tuple(plays.heads())
-MAINS: dict[str, str] = {"scavenge": "scavenge_opening"}
 BUILT = ("build_shelter", "build_woodstack", "build_lean_to", "build_larder", "build_smoke_rack", "give_stool", "set_snare")
 
 
@@ -55,7 +54,7 @@ BUILT = ("build_shelter", "build_woodstack", "build_lean_to", "build_larder", "b
 def made() -> Catalogue:
     """The opening as far as its sheets go, and cook_pot without the later cards that
     take its share."""
-    found = {path: text for path, text in with_the_opening().items() if "/" not in path or path.split("/")[0] in ("i-0", "i-1")}
+    found = first_two()
     play = [json.loads(line) for line in found["i-1/play.jsonl"].splitlines()]
     pot = {"retired_by", "share_to"}
     found["i-1/play.jsonl"] = "\n".join(json.dumps({k: v for k, v in r.items() if r["id"] != "cook_pot" or k not in pot}) for r in play)
@@ -66,7 +65,7 @@ def made() -> Catalogue:
 
 
 def main_card(name: str) -> CardId:
-    return CardId(MAINS.get(name, name))
+    return CardId(NEW_NAMES.get(name, name))
 
 
 def at_most(store: str, level: int, until: int) -> StoreLevel:

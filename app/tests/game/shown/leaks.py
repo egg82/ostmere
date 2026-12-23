@@ -106,6 +106,9 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
             yield from (case.value for case in cases) if held else (now,) if now else ()
     for card in cards:
         yield from _held(catalogue, facts, f"card:{card}", held)
+        for fact, step in {name for when in catalogue.cards[CardId(card)].needs.values() for name in reads(when)}:
+            if fact is Fact.DONE:   # what the card waits for is named as the old game has it, on screen or not
+                yield from (f"{name} ×{{n}} · have {{have}}" for name in _held(catalogue, facts, f"card:{step}", held))
     for q in questions:
         yield from _held(catalogue, facts, f"card:{q}", held)
         asked = catalogue.questions[OfferId(q)]

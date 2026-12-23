@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from tests.design.opening.opening_sheets import OPENING, Row, rows
+from tests.design.opening.opening_sheets import NEW_NAMES, OPENING, Row, rows
 
 RULES = Path(__file__).resolve().parents[3] / "ashfall_app" / "rules"
 FILES = ("opening.toml", "days/week_one/day_one.toml", "days/week_one/day_two.toml")
@@ -151,7 +151,7 @@ def test_clocks_take_mains_time() -> None:
     assert len(falls) == 1
     caps |= falls
     fills |= {c["store"]: c["items_per_hour"] for r in old("standing") for c in r.get("costs", ()) if c["store"] in falls}
-    assert {i: (r["stages"], 1 / Fraction(r["work_hh"])) for i, r in clocks.items()} == {i: (caps[i], fills[i]) for i in caps}
+    assert {i: (r["stages"], 1 / Fraction(r["work_hh"])) for i, r in clocks.items()} == {NEW_NAMES.get(i, i): (caps[i], fills[i]) for i in caps}
 
 
 def test_a_level_of_a_skill_takes_mains_work() -> None:
@@ -296,7 +296,7 @@ def test_a_trigger_of_the_night_comes_when_mains_does() -> None:
         asked, when = trigger["when"], sheet[trigger["id"]]["when"]
         assert asked["test"] == "at_least"
         if asked["subject_kind"] == "store":
-            assert when == f"stage:{asked['id']}>={asked['value']}", trigger["id"]
+            assert when == f"stage:{NEW_NAMES.get(asked['id'], asked['id'])}>={asked['value']}", trigger["id"]
         else:
             row = levels[when]
             assert (row["measures"], row["of"], row["set"], row["level"]) == ("skill", asked["id"], "at_least", asked["value"])

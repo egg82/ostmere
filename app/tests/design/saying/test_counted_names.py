@@ -20,6 +20,7 @@ from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.story.state import Since
+from tests.game.past_opening import past_opening
 
 HOUR = 3600
 DAY = 24 * HOUR
@@ -122,7 +123,7 @@ def stocked(save: Save, **stores: int) -> Save:
 
 
 def cellared(made: Catalogue, use: str) -> Save:
-    save = story.with_states(begun(made), cellar_use=use)
+    save = story.with_states(past_opening(begun(made), made), cellar_use=use)
     return replace(save, story=replace(save.story, opened=save.story.opened | {StretchId("i-4")}))
 
 

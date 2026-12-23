@@ -7,7 +7,7 @@ import pytest
 from tests.design.opening.opening_sheets import Row, rows
 from tests.design.opening.test_opening_is_mains import OPENING, camp_levels, main, old, said, words
 
-sys.path.insert(0, str(OPENING.parents[2] / "tools" / "scene"))
+sys.path.insert(0, str(OPENING.parents[3] / "tools" / "scene"))
 from frame.grades import GRADES   # tools/scene, on the path from the line above
 
 ANSWERS = ("go", "she_goes")
@@ -48,7 +48,7 @@ def test_an_answer_says_and_opens_what_mains_does(answer: str) -> None:
     assert said(f"{row['id']}={answer}") == wanted["outcome"]["line_keys"]
     assert opened(answer, "card") == [WALKS[answer]] and opened(answer, "action") == ["walk_out"]
     assert one("play", WALKS[answer])["when"] == f"{row['id']}={answer}"
-    assert f"{row['id']}={answer}" in one("play", "walk_out")["when"].split(" | ")
+    assert f"{row['id']}={answer}" in one("play", "walk_out_opening")["when"].split(" | ")
     waits = {r["field"]: r["value"] for r in rows("owed") if (r["kind"], r["id"]) == ("offers", wanted["id"])}
     assert waits == {k: v for k, v in wanted["outcome"].items() if k == "queues"}, "only main's file checks read an answer's `promise`"
 

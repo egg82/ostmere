@@ -25,7 +25,7 @@ STATES = ("stay_off", "laid_up", "frost_3_down", "frost_4_down", "frost_5_down",
 
 def sheet_cards() -> dict[str, Any]:
     rows = (json.loads(line) for path in SHEETS.rglob("play.jsonl") for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
-    return {r["id"]: r for r in rows if isinstance(r["who"], dict)}
+    return {r["id"]: r for r in rows if isinstance(r.get("who"), dict)}
 
 
 def parties(made: Catalogue) -> list[Card]:
