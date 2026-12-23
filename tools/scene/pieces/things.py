@@ -5,11 +5,12 @@ import tomllib
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
+from typing import TypedDict
 
 from PIL import Image
 
 from draw import kit
-from pieces.recipe import states
+from pieces.recipe import State, states
 
 ICONS = "icons_8.13.20/tfcolor/tficons_limited_16.png"
 
@@ -21,15 +22,20 @@ class Thing:
     hand: str
 
 
+class Row(TypedDict, total=False):
+    art: State
+    grip: list[int]
+    hand: str
+
+
 @cache
-def table() -> dict[str, dict[str, object]]:
+def table() -> dict[str, Row]:
     return tomllib.loads((Path(__file__).parent / "things.toml").read_text())
 
 
 @cache
 def thing(name: str) -> Thing:
     row = table()[name]
-    grip, art = row["grip"], row["art"]
-    assert isinstance(grip, list) and isinstance(art, (str, list, dict))
-    made = states({"art": art}, [kit.load(ICONS)], {})["art"]
-    return Thing(made, (int(grip[0]), int(grip[1])), str(row.get("hand", "one")))
+    x, y = row.get("grip", [0, 0])
+    made = states({"art": row.get("art", "")}, [kit.load(ICONS)], {})["art"]
+    return Thing(made, (x, y), row.get("hand", "one"))

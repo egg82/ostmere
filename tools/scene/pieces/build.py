@@ -27,11 +27,14 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent))
 from draw import kit   # tools/scene, on the path from the line above
 from pieces import figures, forms
+from pieces.forms import effects
 from pieces.ops import trim
 from pieces.recipe import SHAPES, States, states
 
 Row = dict[str, Any]
 Recipe = dict[str, str | list[str] | dict[str, str]]
+LENS = "kates_lens"
+"""A prop that is only ever on somebody's face, so it is made as a person is."""
 KINDS = ("building", "prop", "person", "effect")
 
 
@@ -63,7 +66,10 @@ def people() -> dict[str, Any]:
 
 
 def shown_as(row: Row, img: Image.Image) -> Image.Image:
-    return figures.finish(img) if row["kind"] == "person" and img.width == figures.SIDE else kit.up(trim(img))
+    """At the scene's scale. An effect keeps its whole canvas, so that a loop's frames stay in register."""
+    if row["kind"] == "effect":
+        return kit.up(img)
+    return figures.finish(img) if (row["kind"] == "person" or row["id"] == LENS) and img.size == (figures.SIDE, figures.SIDE) else kit.up(trim(img))
 
 
 def parts(row: Row) -> list[Row]:
@@ -111,6 +117,12 @@ def make(row: Row, book: Mapping[str, Recipe], packs: Path, done: Mapping[str, S
     return made | figures.poses(made, table["people"].get(row["id"], {}), table["wear"])
 
 
+def loops(names: Iterable[str]) -> dict[str, dict[str, int]]:
+    """The states that are frames of a loop: those of each `<name>_still`."""
+    have = set(names)
+    return {n.removesuffix("_still"): {"frames": effects.FRAMES, "ms": effects.MS} for n in sorted(have) if n.endswith("_still")}
+
+
 def digest(row: Row, made: States, packs: Path) -> str:
     """Of the row, the files it was cut from and the pixels that came out."""
     h = hashlib.sha256(json.dumps(row, sort_keys=True).encode())
@@ -134,6 +146,7 @@ def write(out: Path, table: Mapping[str, Row], order: Iterable[str], book: Mappi
         for name, img in shown.items():
             img.save(folder / f"{name}.png")
         manifest[piece] = {"id": piece, "kind": table[piece]["kind"], "digest": digest(table[piece], done[piece], packs),
+                           "loops": loops(shown),
                            "states": {n: {"file": f"{piece}/{n}.png", "size": list(i.size)} for n, i in shown.items()}}
     return manifest
 

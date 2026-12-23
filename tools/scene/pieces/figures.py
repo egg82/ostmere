@@ -51,7 +51,7 @@ class Person(TypedDict, total=False):
 @dataclass(frozen=True)
 class Figure:
     sheet: Image.Image
-    worn: Mapping[str, Image.Image] = field(default_factory=dict)
+    worn: Mapping[str, Image.Image] = field(default_factory=dict[str, Image.Image])
     foot_out: bool = False
 
     @property

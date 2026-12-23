@@ -303,3 +303,8 @@ carried = ["_bundle", "rect 3 1 hide1 | at 5 5"]
 sitting = { rows = "..ooooo.. .opppppo. .opfffpo. .opefepo. .opfffpo. opppppplo oplpppplo opplllppo .ooooooo.", o = "outline", f = "hide3", e = "ink", p = "linen3", l = "linen2" }
 crawling_1 = { rows = ".ooo....... offfoooooo. fefeppppplo offfpplplpo .ooppplpppo ..oho.oohoo", o = "outline", f = "hide3", e = "ink", p = "linen3", l = "linen2", h = "hide3" }
 crawling_2 = { rows = ".ooo....... offfoooooo. fefeppppplo offfpplplpo .ooppplpppo .oho...ooho", o = "outline", f = "hide3", e = "ink", p = "linen3", l = "linen2", h = "hide3" }
+
+[kates_lens]
+_sheet = "kate._sheet"
+_over_front = ["rect 2 2 frost | at 14 17", "ring 4 4 brass4 | at 13 16"]
+_over_left = ["rect 1 2 frost | at 8 17", "ring 3 4 brass4 | at 7 16"]
