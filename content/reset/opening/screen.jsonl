@@ -22,3 +22,4 @@
 {"id": "morning_3", "when": "seen:t_morning_3", "lines": [], "why": "days/week_one/day_two.toml features"}
 {"id": "n1_shelter", "when": "done:build_shelter", "lines": [], "why": "days/week_one/day_two.toml features"}
 {"id": "woodstack", "when": "done:build_woodstack", "lines": [], "why": "days/week_one/day_two.toml features"}
+{"id": "cart_news", "when": "seen:t_b4_went | seen:t_b4_she_went", "lines": [], "why": "days/week_one/day_two.toml features"}

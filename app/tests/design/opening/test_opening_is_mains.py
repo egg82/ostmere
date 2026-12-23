@@ -1,4 +1,4 @@
-"""To the offer at the end of day_two.toml, the opening's sheets against the three rule files of the old game: every word, cost and time, whole and in order."""
+"""The opening's sheets against the three rule files of the old game: every word, cost and time, whole and in order."""
 import json
 import re
 import tomllib
@@ -12,9 +12,6 @@ from tests.design.opening.opening_sheets import OPENING, Row, rows
 
 RULES = Path(__file__).resolve().parents[3] / "ashfall_app" / "rules"
 FILES = ("opening.toml", "days/week_one/day_one.toml", "days/week_one/day_two.toml")
-NOT_YET = {"walk_ridge", "n1_walk_ridge", "t_walk_out", "t_walk_out_2", "t_walk_out_3", "t_walk_out_4", "t_b4_went", "t_b4_she_went",
-           "walk", "walk_out", "s_b4_went", "s_b4_she_went", "aim_after", "cart_news"}
-"""What only the offer at the end of day two opens."""
 CARRIED = {"cards": {"id", "label_key", "stage_key", "upside_key", "work_s", "cap", "inputs", "requires", "line_keys", "outcome",
                      "finished", "skill", "xp_per_hour", "lane"},
            "triggers": {"id", "when", "requires", "outcome"}, "chips": {"id", "when", "on_line_key"},
@@ -36,7 +33,7 @@ def main() -> tuple[dict[str, Any], ...]:
 
 
 def old(kind: str) -> list[Row]:
-    return [r for d in main() for r in d.get(kind, ()) if r["id"] not in NOT_YET]
+    return [r for d in main() for r in d.get(kind, ())]
 
 
 def words() -> dict[str, str]:
@@ -70,7 +67,9 @@ def test_cards_stand_in_order_with_their_times_and_costs() -> None:
     assert list(sheet) == [c["id"] for c in old("cards")]
     for card in old("cards"):
         row = sheet[card["id"]]
-        assert Fraction(row["work_hh"]) * 3600 == card["work_s"], card["id"]
+        last: dict[str, Any] = dict(row["inputs"][-1]["inputs"] if card["id"] == "lay_to_dry" else row["inputs"])
+        whole_day = Fraction(last.pop("own_days", 0))
+        assert (Fraction(row["work_hh"]) + 24 * whole_day) * 3600 == card["work_s"], card["id"]
         by_itself = ("cards", card["id"], "skill") in owed()
         assert (row["stages"], row["skill"]) == (card.get("cap"), None if by_itself else card.get("skill")), card["id"]
         assert row.get("again") == (None if card.get("cap") == 1 else "tap"), card["id"]
@@ -82,14 +81,13 @@ def test_cards_stand_in_order_with_their_times_and_costs() -> None:
             assert row["brings"] == made
             assert {m["what"]: Fraction(m["amount"]) * card["work_s"] / 3600 for m in row["makes"]} == made, card["id"]
         else:
-            last: dict[str, int] = row["inputs"][-1]["inputs"] if card["id"] == "lay_to_dry" else row["inputs"]
             assert last == cost, card["id"]
 
 
 def camp_levels() -> list[dict[str, Any]]:
     """In order; a held level gives way to the later file's at the same mark."""
     found = {n["at_items"]: n for d in main() for n in (*d.get("camp", {}).get("levels", ()), *d.get("camp_levels", ()))}
-    return [n for _, n in sorted(found.items()) if not {"walk_ridge"} & set(n.get("lifted_by", ()))]
+    return [n for _, n in sorted(found.items())]
 
 
 def test_what_a_level_of_the_camp_does_to_the_rack() -> None:
@@ -130,9 +128,16 @@ def test_each_second_of_work_by_hand_fills_the_camp_by_one() -> None:
     assert all(next(iter(m)) != "camp" for m in shared.values()), "a full first store stops a card that takes something"
 
 
+def clock_stores() -> dict[str, int]:
+    """Main marks some as clocks. The others are filled by an action of the same name."""
+    by_itself = {r["id"] for r in old("standing") if [m["store"] for m in r.get("makes", ())] == [r["id"]]}
+    return {s["id"]: s["cap_items"] for s in old("stores") if "clock" in s or s["id"] in by_itself}
+
+
 def test_clocks_take_mains_time() -> None:
     clocks = {r["id"]: r for r in rows("play") if r.get("passes") and "again" not in r}
-    caps = {s["id"]: s["cap_items"] for s in old("stores") if "clock" in s}
+    caps = clock_stores()
+    assert len(caps) == 5
     fills = {r["id"]: r["makes"][0]["items_per_hour"] for r in old("standing") if r["id"] in caps}
     falls = {s["id"]: s["initial_items"] for s in old("stores") if "initial_items" in s and s["id"] in clocks}
     assert len(falls) == 1
@@ -250,7 +255,7 @@ def test_a_trigger_of_the_night_comes_when_mains_does() -> None:
     """Each by its own level, or by the clock's own step."""
     sheet, levels = by_source("beats", "serves", "triggers"), {r["state"]: r for r in rows("thresholds")}
     late = [t for d in main()[1:] for t in d["triggers"] if t["id"] in sheet and (
-        t["when"]["subject_kind"] == "skill_level" or t["when"]["id"] in {s["id"] for s in old("stores") if "clock" in s})]
+        t["when"]["subject_kind"] == "skill_level" or t["when"]["id"] in clock_stores())]
     assert len(late) > 80
     for trigger in late:
         asked, when = trigger["when"], sheet[trigger["id"]]["when"]
@@ -295,14 +300,18 @@ def test_a_card_opens_waits_and_shuts_with_mains_triggers() -> None:
 
 
 def test_the_page_and_the_goal_change_with_mains_triggers() -> None:
-    told = {u["id"]: f"seen:{t['id']}" for t in old("triggers")[len(main()[0]["triggers"]):] for u in t["outcome"].get("unlocks", ()) if u["unlock_kind"] == "feature"}
+    told: dict[str, str] = {}
+    for t in old("triggers")[len(main()[0]["triggers"]):]:
+        for u in t["outcome"].get("unlocks", ()):
+            if u["unlock_kind"] == "feature":
+                told[u["id"]] = " | ".join([*([told[u["id"]]] if u["id"] in told else []), f"seen:{t['id']}"])
     page, goals = {r["id"]: r["when"] for r in rows("screen")}, [r for r in rows("lines") if r["in"] == "goal"]
     assert [r["id"] for r in goals] == [a["text_key"] for a in reversed(old("aims"))]
     told |= {u["id"]: f"done:{c['id']}" for c in old("cards")[len(main()[0]["cards"]):] for u in c.get("finished", {}).get("unlocks", ()) if u["unlock_kind"] == "feature"}
-    assert len(told) == 16 and {i: page[i] for i in told} == told
+    assert len(told) == 17 and {i: page[i] for i in told} == told
     after = {a["text_key"]: a["after"] for a in old("aims")[len(main()[0]["aims"]):]}
     named = [r for r in goals if r["id"] in after and after[r["id"]]["id"] in told]
-    assert len(named) == 6 and all(r["when"] == told[after[r["id"]]["id"]] for r in named)
+    assert len(named) == 7 and all(r["when"] == told[after[r["id"]]["id"]] for r in named)
 
 
 def test_levels_are_mains() -> None:
@@ -333,7 +342,8 @@ def test_stores_and_what_burns() -> None:
     lifts = [(r["when"], r["amount"]) for r in rows("rates") if r["acts"]["on"] == "cap" and r["acts"]["op"] == "add"]
     marks = sorted(n["at_items"] for d in main() for n in d.get("camp_levels", ()))
     six, seven, eight = [m for m in marks if m > camp_cap()]
-    assert lifts == [("done:take_stock", 1), ("camp_level_6", seven - six), ("camp_level_7", eight - 1 - seven)]
+    assert lifts == [("done:take_stock", 1), ("camp_level_6", seven - six), ("camp_level_7", eight - 1 - seven), ("done:walk_ridge | done:n1_walk_ridge", 1)]
+    assert next(n for n in camp_levels() if n["at_items"] == eight)["lifted_by"] == ["walk_ridge", "n1_walk_ridge"]
     burnt = {(r["acts"]["of"], r["amount"]) for r in rows("rates") if r["acts"]["on"] == "need" and r["acts"]["op"] == "add"}
     assert burnt == {(c["store"], c["items_per_hour"]) for r in old("standing") for c in r.get("costs", ()) if c["store"] in caps}
 
