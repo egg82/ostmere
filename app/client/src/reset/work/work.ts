@@ -10,6 +10,7 @@ import { counter } from "./count";
 import { going, type Card } from "./facts";
 import { Looked } from "./looked";
 import { saidList } from "./said";
+import { Slots } from "./slots";
 import { queueList } from "../queue/list";
 import { queuePlan } from "../queue/plan";
 
@@ -42,10 +43,11 @@ export function workPage(ctx: TabContext): Tab {
   const count = counter(ctx, () => { if (node.isConnected && shown) draw(shown); });
   node.append(said.node, day.node, queue.node, plan.node, ...groups.map((g) => g.box), empty, standing);
   let rows = new Map<string, CardRow>();
+  const slots = new Slots(GROUPS.map((g) => g.group));
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
 
-  /** A card that is news this visit, or whose job has just ended, stays with the news until the player leaves the page.
+  /** Where a card goes as the page is opened: one that is news this visit, or whose job has just ended, with the news.
    *  In the opening the rest stand still, whatever is under way: a card done over and over would change groups at every tap. */
   const groupOf = (c: Card, view: View): Group =>
     (looked.of(c.card).size > 0 || (view.opened === null && view.ended.some((e) => e.card === c.card) && !going(view, c)) ? "changed" : view.opened !== null ? "could_start" : c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start");
@@ -55,22 +57,25 @@ export function workPage(ctx: TabContext): Tab {
     const view = ctx.last.of(sent, node.isConnected && document.visibilityState !== "hidden"), opening = view.opened !== null;
     looked.take(view.cards, opening);
     said.draw(opening ? view : null);
-    const cards = view.cards.filter((c) => opening || c.group !== null);
+    const there = new Map(view.cards.map((c) => [c.card, c]));
+    // one that has gone to its place stands here until the page is opened again
+    const cards = view.cards.filter((c) => opening || c.group !== null || rows.has(c.card));
+    const stand = slots.take(new Map(cards.map((c) => [c.card, groupOf(c, view)])));
     const steady = keepStill(node, rows);
-    const next = rekey(cards, (c) => c.card, rows, (c) => new CardRow(ctx, looked, c.card));
+    const next = rekey(Array.from(stand.values()).flat(), (id) => id, rows, (id) => new CardRow(ctx, looked, id));
     for (const [id, row] of rows) if (!next.has(id)) looked.drop(row.top);
     for (const [id, row] of next) if (!rows.has(id)) looked.follow(row.top);
     rows = next;
     for (const g of groups) {
-      const mine = cards.filter((c) => groupOf(c, view) === g.group);
+      const mine = stand.get(g.group)!;
       g.gone.replaceChildren(...(g.group === "changed" && !opening ? goneNodes(ctx, view) : []));
       const n = mine.length + g.gone.childElementCount;
       g.title.replaceChildren(ctx.word(g.word), " ", el("span", "group-n", String(n)));
       g.title.hidden = opening && g.group === "could_start";
       g.box.hidden = n === 0;
-      place(g.list, mine.map((c) => rows.get(c.card)!.node));
+      place(g.list, mine.map((id) => rows.get(id)!.node));
     }
-    for (const c of cards) rows.get(c.card)!.draw(c, view);
+    for (const [id, row] of rows) row.draw(there.get(id)!, view);
     empty.textContent = groups.every((g) => g.box.hidden) ? ctx.word("work_empty") : "";
     empty.hidden = empty.textContent === "";
     day.draw(view);
@@ -89,7 +94,7 @@ export function workPage(ctx: TabContext): Tab {
   };
   window.setTimeout(tick, TICK_MS);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") looked.hidden(); });
-  return { node, draw, showCard: (card) => rows.get(card)?.show(), left: () => looked.left(), fresh: () => looked.fresh };
+  return { node, draw, showCard: (card) => rows.get(card)?.show(), left: () => { slots.forget(); looked.left(); }, fresh: () => looked.fresh };
 }
 
 /** Holds what the player is at where it is on screen while cards move from group to group around it. */
