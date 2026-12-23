@@ -178,16 +178,6 @@ def tonight(town: Town, store: StoreId) -> dict[Source, Fraction]:
     return {e.id: -n for e in town.plan.nightly if acts(town, e) for s, n in by_night(town, e) if s == store}
 
 
-def brought(town: Town) -> Mapping[StoreId, Fraction]:
-    """What a night brings in at the dawn that ends it."""
-    out: dict[StoreId, Fraction] = {}
-    for effect in town.plan.nightly:
-        for store, n in amounts(town, effect) if effect.on is not On.NEED and acts(town, effect) else ():
-            if n > 0:
-                out[store] = out.get(store, NONE) + n
-    return out
-
-
 def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
     out: list[Use] = []
     for effect in (*town.plan.even, *(town.plan.nightly if town.economy.time >= town.economy.dusk else ())):

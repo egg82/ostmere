@@ -16,10 +16,11 @@ from .changes import held, shift
 from .live import LiveFacts
 from .measures import DAYS, DUG, OIL_LOW, OIL_OUT, PEN_UNFED, PENNED, UNLIT
 from .plan import NIGHTFALL, town_stores
+from .settling.day import brought
 from .shares import NONE
 from .state import Economy
 from .limits.floors import spare
-from .stores import FED_LAST, LAMP_OIL, Town, acts, amount_in, amounts, brought, tonight
+from .stores import FED_LAST, LAMP_OIL, Town, acts, amount_in, amounts, tonight
 
 LIT = frozenset({OIL_OUT, OIL_LOW})
 """The states whose lamps are out, which a dusk reads as if none were."""
