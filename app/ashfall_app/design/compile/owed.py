@@ -8,7 +8,7 @@ from ..records import Answer, Screen, StateDef
 
 FIELDS: Mapping[tuple[type, str], str] = {
     (Answer, "claimed_by"): "E8",
-    (Effect, "pool"): "L3",
+   
     (Card, "spot"): "P9", (Screen, "goes_with"): "P9", (Screen, "idle"): "P9", (Screen, "instead"): "P9"}
 PASSED: Mapping[tuple[str, str], str] = {("pages", "name"): "P9", ("pages", "picture"): "P9"}
 """The same for what a page's record passes through in `Screen.fields`, by kind and field: here a list by `when`."""

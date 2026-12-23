@@ -25,7 +25,7 @@ from .plan import plan_of
 from .settling.balance import table
 from .shares import NONE, Held, Table, Use, Worker
 from .state import CardState, Claim, Economy, Finished, Trip
-from .stores import (Backing, Town, amount_in, backings_now, cap, how_held, is_out, lasts_now, leaves_now, lesser_heat_now, open_backings,
+from .stores import (POOLED, Backing, Town, amount_in, backings_now, cap, how_held, is_out, lasts_now, leaves_now, lesser_heat_now, open_backings, pool_left,
                      put, uses, wanting)
 
 type Asked = tuple[tuple[Use, ...], tuple[Worker, ...], Mapping[StoreId, Held], Mapping[CardId, Fraction]]
@@ -184,6 +184,7 @@ def events(at: Instant) -> list[int]:
         out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in lines]
         out.append(reaches(rate, economy.time, -there))
     out += [reaches(rate, economy.time, at.wants[key]) for key, rate in at.table.piles.items()]
+    out += [reaches(x.gets, economy.time, left) for x in at.table.lines if (left := pool_left(at.town, x.source)) and x.gets > 0]
     for (card, store), left in at.wants.items():
         more = left - amount_in(economy, store)
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
@@ -200,6 +201,10 @@ def after(at: Instant, to: int) -> Economy:
         there = amount_in(economy, store)
         value = there + moved(at.table.rates.get(store, NONE), economy.time, to)
         stores[store] = put(max(0, min(value, max(there, at.caps[store]))), to)
+    tallies = dict(economy.tallies)
+    for line in at.table.lines:
+        if (left := pool_left(at.town, line.source)) and line.gets > 0:
+            tallies[POOLED + line.source] = tallies.get(POOLED + line.source, 0) + min(left, moved(line.gets, economy.time, to))
     cards = dict(economy.cards)
     for (card, store), rate in at.table.piles.items():
         state = cards.get(card, CardState())
@@ -211,7 +216,8 @@ def after(at: Instant, to: int) -> Economy:
         done = min(left, moved(hands / RATE_SCALE, economy.time, to))
         cards[card] = replace(state, work=replace(state.work, start_value=state.work.start_value + done))
     claims = tuple(c for n, claim in enumerate(economy.claims) if (c := _worked(at, n, claim, to)))
-    return replace(economy, time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims)
+    return replace(economy, time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims,
+                   tallies=tallies)
 
 
 def _worked(at: Instant, place: int, claim: Claim, to: int) -> Claim | None:

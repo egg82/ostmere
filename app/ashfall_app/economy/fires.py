@@ -12,7 +12,7 @@ from .food import is_food
 from .plan import signed, starts, town_stores
 from .shares import WHOLE
 from .state import CardState, Economy, Trip
-from .stores import Town, acts, scaled
+from .stores import Town, acts, scaled, spare
 from .went import acts_on, as_it_went, walkers
 
 
@@ -60,6 +60,7 @@ def _by(town: Town, effect: Effect, times: Fraction = WHOLE) -> Town:
         if starts(effect) and store in town.economy.stores:
             continue
         by = int(times * signed(effect) * scaled(town, effect, store) * QUANTITY_SCALE)
-        by = max(by, -there.stock) if there.room is None else max(-there.stock, min(by, there.room))
+        least = -spare(town, store)
+        by = max(by, least) if there.room is None else max(least, min(by, there.room))
         town = replace(town, economy=shift(town, store, by))
     return town

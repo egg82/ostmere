@@ -27,7 +27,6 @@ OWN_STORES = {(PlaceId("post"), StoreId("charcoal")), (PlaceId("post"), StoreId(
 """A place and what it keeps in a store of its own. Item S3 gives them those stores (EN117); until then their flows and caps
 stand still, and never touch the town's."""
 OWED_RATES: Mapping[str, tuple[str, ...]] = {
-    "L3": ("iii-9/r_reserve_draw",),
     "E3": ("iv-3/r_unpick_arcana",),
     "E5": ("iv-2/r_clerks_bed", "iv-3/r_water_bed", "iv-3/r_bedstones_low", "iv-3/r_bedstones_full"),
     "E10": ("ii-2/r_site_elk_spoils", "i-6/r_ash_beds", "ii-6/r_frost_beds", "i-3/r_lye_cover", "iii-5/r_melt_small", "iii-5/r_melt_next",
@@ -153,6 +152,25 @@ class Plan:
     @cached_property
     def on_pay(self) -> Mapping[EffectId, tuple[Effect, ...]]:
         return by_pay(self._brought, self.catalogue.cards.values())
+
+    @cached_property
+    def draws(self) -> tuple[Effect, ...]:
+        """What makes up an empty store out of a reserve, as much as the game works out (EN124)."""
+        return tuple(e for e in self._brought if e.on is On.STORE and e.out_of is not None and e.per is Per.HOUR
+                     and isinstance(e.amount, Measured))
+
+    @cached_property
+    def floors(self) -> Mapping[StoreId, tuple[Effect, ...]]:
+        out: dict[StoreId, tuple[Effect, ...]] = {}
+        for e in self._brought:
+            for store in town_stores(e) if e.on is On.FLOOR else ():
+                out[store] = (*out.get(store, ()), e)
+        return out
+
+    @cached_property
+    def pooled(self) -> Mapping[EffectId, Effect]:
+        """What can move only so much in all."""
+        return {e.id: e for e in self._brought if e.pool is not None}
 
     @cached_property
     def beside(self) -> Mapping[EffectId, tuple[EffectId, ...]]:

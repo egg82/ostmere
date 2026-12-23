@@ -15,7 +15,7 @@ from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
 from .cardlife.sick import nobody_left
 from .hands.gives import an_hour
-from .plan import HOURS, Plan, signed
+from .plan import HOURS, Plan, signed, town_stores
 from .shares import NONE, WHOLE, Held, Source, Use, Worker
 from .stages import between, price
 from .state import CardState, Economy, Trip
@@ -24,6 +24,8 @@ OPENS_WITH = Fraction(36)
 """What a store holds before a rate says otherwise (content/reset/sheets/format.md, "Rates")."""
 EATS = Fraction(1, 4)
 """Meals an hour for each mouth (the same, "Standing cards")."""
+POOLED = "pool:"
+"""A tally by rate: what it has moved of its `pool`."""
 MOUTHS, MEALS, DRY_WOOD, LAMP_OIL = ConsumerId("game:mouths"), StoreId("meals"), StoreId("dry_wood"), StoreId("lamp_nights")
 POT_STANDS: Condition = Atom(Fact.STAGE, "cook_pot", Op.AT_LEAST, 1)
 """Nobody eats from the pot, and it can't be empty, before its first hand-hour (i-1, `no_meal`)."""
@@ -97,9 +99,30 @@ def walked_now(town: Town, card: Card, food: Mapping[StoreId, int]) -> Mapping[S
 
 
 def backings_now(town: Town) -> tuple[Backing, ...]:
-    """The reserve behind the pot. None yet: the sheets are changing the reserve's rates (iii-9), and whoever brings its store
-    and floor into the catalogue reads them here."""
-    return ()
+    """The reserve behind the pot (EN124)."""
+    return tuple(Backing(e.id, store, e.out_of, Fraction(floor(town, e.out_of), QUANTITY_SCALE))
+                 for e in town.plan.draws if e.out_of and acts(town, e) for store in town_stores(e))
+
+
+def floor(town: Town, store: StoreId) -> int:
+    """In engine units. The least a store is drawn down to (format.md, "Rates")."""
+    return max((int(e.amount * QUANTITY_SCALE) for e in town.plan.floors.get(store, ()) if isinstance(e.amount, Fraction) and acts(town, e)),
+               default=0)
+
+
+def spare(town: Town, store: StoreId) -> int:
+    """What a cost or a need can take. A scene's takes go by what is there: the working on the wolves is one, and may go under."""
+    return max(0, amount_in(town.economy, store) - floor(town, store))
+
+
+def pool_left(town: Town, source: Source) -> int | None:
+    """What a rate with a `pool` can still move, in engine units. None for one without."""
+    if (effect := town.plan.pooled.get(EffectId(source))) is None:
+        return None
+    assert effect.pool is not None
+    most = town.plan.catalogue.effects[effect.pool].amount
+    assert isinstance(most, Fraction)
+    return max(0, int(most * QUANTITY_SCALE) - town.economy.tallies.get(POOLED + source, 0))
 
 
 def number_of(town: Town, each: tuple[Target, ...]) -> Fraction:
@@ -169,7 +192,7 @@ def tonight(town: Town, store: StoreId) -> dict[Source, Fraction]:
 def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
     out: list[Use] = []
     for effect in (*town.plan.even, *(town.plan.nightly if town.economy.time >= town.economy.dusk else ())):
-        if acts(town, effect):
+        if acts(town, effect) and pool_left(town, effect.id) != 0:
             flows = by_night(town, effect) if effect.per is Per.NIGHT else amounts(town, effect)
             hourly = [(s, n / HOURS[effect.per]) for s, n in flows]
             out.append(Use(effect.id, tuple((s, -n) for s, n in hourly if n < 0), tuple((s, n) for s, n in hourly if n > 0),
