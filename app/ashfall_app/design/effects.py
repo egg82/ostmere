@@ -7,6 +7,7 @@ from fractions import Fraction
 from ..engine.core.ids import CardId, SkillId, StoreId
 from .conditions import ALWAYS, Condition
 from .ids import BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, PlaceId, StateId
+from .parts.after import After
 from .parts.walkers import Floor, Walkers
 
 
@@ -215,14 +216,6 @@ class Meant(Enum):
     FLATS_AGAIN = "flats_again"
     LATE = "late"
     LEARNING = "learning"
-
-
-@dataclass(frozen=True)
-class After:
-    """It pays at this many dawns after the hours of `rate` are worked off."""
-
-    rate: EffectId
-    days: int
 
 
 @dataclass(frozen=True)
