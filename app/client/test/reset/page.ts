@@ -40,7 +40,7 @@ class Watch {
 }
 
 /** The page once its first line is up. `change` may break the server first. */
-export async function page(names: string[], change: (server: FixtureServer) => void = () => undefined): Promise<Page> {
+export async function page(names: string[], change: (server: FixtureServer) => void = () => undefined, clock?: () => number): Promise<Page> {
   install();
   Object.assign(globalThis, { IntersectionObserver: Watch, getComputedStyle: () => ({ bottom: "0px" }) });
   Object.assign(window, { scrollTo: () => undefined, scrollBy: () => undefined });
@@ -52,7 +52,7 @@ export async function page(names: string[], change: (server: FixtureServer) => v
   change(server);
   const held = new Held();
   const actions = new Actions(server, held);
-  new Shell(made, held, actions, fixtureArt);
+  new Shell(made, held, actions, fixtureArt, [], clock);
   await actions.open();
   await wait(80);
   const one = (selector: string): FakeEl => {

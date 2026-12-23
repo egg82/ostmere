@@ -45,9 +45,9 @@ export class Looked {
     return this.opening && this.used.has(card) ? new Set() : this.of(card);
   }
 
-  /** How many of the cards there are now are still to be looked at. */
-  get fresh(): number {
-    return (this.from ?? []).filter((c) => this.marks.has(c.card) && !this.told.has(c.card)).length;
+  /** How many of the cards there are now, on the page as `shows` has it, are still to be looked at. */
+  fresh(shows: (card: string) => boolean = () => true): number {
+    return (this.from ?? []).filter((c) => this.marks.has(c.card) && !this.told.has(c.card) && shows(c.card)).length;
   }
 
   /** `top` is what has to be on screen, whole, for the card to have been seen. */

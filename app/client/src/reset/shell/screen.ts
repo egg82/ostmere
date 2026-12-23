@@ -6,6 +6,7 @@ import type { Last } from "../work/last";
 import type { Actions } from "./actions";
 import type { Art } from "./art";
 import type { Opened } from "./fresh";
+import type { Press } from "./press";
 import type { Trail } from "./trail";
 import type { WordId } from "./words";
 
@@ -41,6 +42,8 @@ export interface ScreenContext {
   readonly last: Last;
   /** Where the player was last: the place, which the map's tab shows, the tab, and whose day was open over it. */
   readonly visited: { place: string | null; tab: View["screens"][number]["screen"] | null; day: string | null };
+  /** Whether a finger is at the page. */
+  readonly press: Press;
   /** The way back from a link that changed page. */
   readonly trail: Trail;
   /** The notes to show beside a thing: ctx.notes.beside(ctx, view, "card", id). */

@@ -2,6 +2,7 @@
 // come back to; a card comes or goes only with no finger down and 1.5 seconds after the last press.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
+import { FakeEvent } from "../../fake-dom";
 import { page, payload, wait, type Page } from "../page";
 
 type Card = Wire["Card"];
@@ -74,3 +75,40 @@ p = await page(["thirty_cards"]);
 p.held.take(payload<Wire["CatchingUp"]>("catching_up"));
 send(p, met);
 assert.deepEqual(groups(p), want(), "a new visit after time away opens it afresh");
+
+// one comes or goes only with no finger down and 1.5 seconds after the last press; what comes in the meantime comes in together
+let ms = 0;
+p = await page(["thirty_cards"], () => undefined, () => ms);
+const timers: { f: () => void; ms: number }[] = [];
+Object.assign(window, { setTimeout: (f: () => void, after: number) => timers.push({ f, ms: after }), clearTimeout: () => undefined });
+/** The clock goes on, and whatever was to be done 1.5 seconds or less from then is done. */
+const pass = (by: number): void => { ms += by; for (const t of timers.splice(0)) if (t.ms <= 1500) t.f(); else timers.push(t); };
+const finger = (type: string): void => { p.root.querySelector(".work-page")!.dispatchEvent(new FakeEvent(type)); };
+const news = (id: string): Card => ({ ...base.cards.find((c) => c.card === could[0])!, card: id, group: "changed", changes: ["first_shown"] });
+const over = base.cards.filter((c) => c.card !== under[1]);
+const came = [["n1", "n2", ...first[0]!], under.filter((id) => id !== under[1]), could];
+
+assert.ok(tab(p, "work").textContent.startsWith("Work2"));
+finger("pointerdown");
+send(p, [...over, news("n1")]);
+assert.deepEqual(groups(p), first, "nothing comes or goes while a finger is down");
+pass(5000);
+assert.deepEqual(groups(p), first, "however long it is down");
+finger("pointerup");
+pass(1499);
+send(p, [...over, news("n1"), news("n2")]);
+assert.deepEqual(groups(p), first, "nor within 1.5 seconds of the press");
+assert.deepEqual(counts(p), first.map((g) => String(g.length)), "a heading counts what stands under it");
+assert.ok(tab(p, "work").textContent.startsWith("Work2"), "and so does the tab: what waits isn't counted");
+assert.ok(card(p, under[1]!).classList.contains("over") && card(p, under[1]!).getAttribute("inert") === "", "one that is over can't be tapped");
+pass(1);
+assert.deepEqual(groups(p), came, "then they come in together, at the top, and the one that is over goes");
+assert.ok(tab(p, "work").textContent.startsWith("Work4"));
+
+// one that has gone to its place isn't over: it stands until the page is opened again
+p = await page(["thirty_cards"]);
+send(p, set(base.cards, could[2]!, { group: null }));
+assert.deepEqual(groups(p), first);
+tab(p, "town").click();
+tab(p, "work").click();
+assert.deepEqual(groups(p)[2], could.filter((id) => id !== could[2]));

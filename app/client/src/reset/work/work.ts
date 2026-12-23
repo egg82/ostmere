@@ -53,18 +53,26 @@ export function workPage(ctx: TabContext): Tab {
     (looked.of(c.card).size > 0 || (view.opened === null && view.ended.some((e) => e.card === c.card) && !going(view, c)) ? "changed" : view.opened !== null ? "could_start" : c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start");
 
   /** The view on screen as the browser came back: what the server says next is still part of coming back. */
-  let back: View | null = null;
+  let back: { view: View; presses: number } | null = null;
+  let late: number | undefined;
 
   function draw(sent: View): void {
-    if (back && sent !== back) { back = null; slots.forget(); }
+    if (back && sent !== back.view) {
+      if (ctx.press.count === back.presses) slots.forget();
+      back = null;
+    }
     shown = sent;
     const view = ctx.last.of(sent, node.isConnected && document.visibilityState !== "hidden"), opening = view.opened !== null;
     looked.take(view.cards, opening);
     said.draw(opening ? view : null);
     const there = new Map(view.cards.map((c) => [c.card, c]));
     // one that has gone to its place stands here until the page is opened again
-    const cards = view.cards.filter((c) => opening || c.group !== null || rows.has(c.card));
-    const stand = slots.take(new Map(cards.map((c) => [c.card, groupOf(c, view)])));
+    const cards = view.cards.filter((c) => opening || c.group !== null || slots.has(c.card));
+    const wanted = new Map(cards.map((c) => [c.card, groupOf(c, view)]));
+    const wait = ctx.press.wait();
+    const stand = slots.take(wanted, wait === 0);
+    window.clearTimeout(late);
+    if (slots.waits(wanted)) late = window.setTimeout(() => { if (node.isConnected && shown) { draw(shown); ctx.recount(); } }, wait);
     const steady = keepStill(node, rows);
     const next = rekey(Array.from(stand.values()).flat(), (id) => id, rows, (id) => new CardRow(ctx, looked, id));
     for (const [id, row] of rows) if (!next.has(id)) looked.drop(row.top);
@@ -72,14 +80,19 @@ export function workPage(ctx: TabContext): Tab {
     rows = next;
     for (const g of groups) {
       const mine = stand.get(g.group)!;
-      g.gone.replaceChildren(...(g.group === "changed" && !opening ? goneNodes(ctx, view) : []));
+      g.gone.replaceChildren(...(g.group === "changed" && !opening ? goneNodes(ctx, { ...view, ended: view.ended.filter((e) => !rows.has(e.card)) }) : []));
       const n = mine.length + g.gone.childElementCount;
       g.title.replaceChildren(ctx.word(g.word), " ", el("span", "group-n", String(n)));
       g.title.hidden = opening && g.group === "could_start";
       g.box.hidden = n === 0;
       place(g.list, mine.map((id) => rows.get(id)!.node));
     }
-    for (const [id, row] of rows) row.draw(there.get(id)!, view);
+    for (const [id, row] of rows) {
+      const c = there.get(id);
+      // one that is over stands as it was until it may go, and can't be tapped
+      row.node.classList.toggle("over", !c);
+      if (c) { row.node.removeAttribute("inert"); row.draw(c, view); } else row.node.setAttribute("inert", "");
+    }
     empty.textContent = groups.every((g) => g.box.hidden) ? ctx.word("work_empty") : "";
     empty.hidden = empty.textContent === "";
     day.draw(view);
@@ -100,12 +113,12 @@ export function workPage(ctx: TabContext): Tab {
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") { looked.hidden(); return; }
     if (!node.isConnected || !shown) return;
-    back = shown;
+    back = { view: shown, presses: ctx.press.count };
     slots.forget();
     draw(shown);
     ctx.recount();
   });
-  return { node, draw, showCard: (card) => rows.get(card)?.show(), away: () => slots.forget(), left: () => { slots.forget(); looked.left(); }, fresh: () => looked.fresh };
+  return { node, draw, showCard: (card) => rows.get(card)?.show(), away: () => slots.forget(), left: () => { slots.forget(); looked.left(); }, fresh: () => looked.fresh((card) => !slots.open || slots.has(card)) };
 }
 
 /** Holds what the player is at where it is on screen while cards move from group to group around it. */

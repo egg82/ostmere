@@ -9,6 +9,7 @@ import { AsItWas } from "./asitwas";
 import type { Art } from "./art";
 import { Last } from "../work/last";
 import { Opened } from "./fresh";
+import { Press } from "./press";
 import { storyNow } from "./clock";
 import { held as keyboard, toTitle } from "./focus";
 import type { Held, Sent } from "./held";
@@ -45,11 +46,11 @@ export class Shell {
   private going: Where | null = null;
 
   constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, private readonly art: Art,
-    pages: readonly ScreenRow[] = []) {
+    pages: readonly ScreenRow[] = [], clock: () => number = () => performance.now()) {
     const asking = this.asking = new Asking(() => this.ctx.done());
     this.rows = screens(asking, pages);
     this.ctx = {
-      actions, art, asking, fresh: new Opened(actions), last: new Last(), visited: { place: null, tab: null, day: null }, trail: new Trail(), notes: new Notes(),
+      actions, art, asking, fresh: new Opened(actions), last: new Last(), visited: { place: null, tab: null, day: null }, trail: new Trail(), notes: new Notes(), press: new Press(clock),
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");
         return wordIn(this.shown, id, blanks);

@@ -6,11 +6,25 @@ export class Slots<G extends string> {
   /** `groups` from the top of the page down. */
   constructor(private readonly groups: readonly G[]) {}
 
+  /** The page has been opened, and not left. */
+  get open(): boolean { return this.held !== null; }
+
+  /** Whether it stands on the page as it was last opened. */
+  has(card: string): boolean { return Array.from(this.held?.values() ?? []).some((ids) => ids.includes(card)); }
+
+  /** Whether any of these is still to come in, or one that stands is not among them. */
+  waits(wanted: ReadonlyMap<string, G>): boolean {
+    const stand = Array.from(this.held?.values() ?? []).flat();
+    return stand.length !== wanted.size || stand.some((id) => !wanted.has(id));
+  }
+
   /** The next take is an opening of the page. */
   forget(): void { this.held = null; }
 
-  /** `wanted`: the cards there are now, in the server's order, each with the group it would open in. Answers who stands where. */
-  take(wanted: ReadonlyMap<string, G>): ReadonlyMap<G, readonly string[]> {
+  /** `wanted`: the cards there are now, in the server's order, each with the group it would open in. Answers who stands where.
+   *  Unless `free`, none comes or goes: those that would wait, and come in together. */
+  take(wanted: ReadonlyMap<string, G>, free: boolean): ReadonlyMap<G, readonly string[]> {
+    if (this.held && !free) return this.held;
     const standing = new Set(Array.from(this.held?.values() ?? []).flat());
     const come = Array.from(wanted.keys()).filter((id) => !standing.has(id));
     this.held = new Map(this.groups.map((g) => [g, [
