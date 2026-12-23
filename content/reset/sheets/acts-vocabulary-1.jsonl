@@ -207,11 +207,11 @@
 {"field": "of", "value": "dune", "what": "the dune crew"}
 {"field": "of", "value": "dust", "what": "the item in ui-words"}
 {"field": "of", "value": "edge_is", "what": "the states iv-7 id"}
-{"field": "of", "value": "edith_cant", "what": "the states ii-2 id"}
+{"field": "of", "value": "edith", "what": "the people ii-1 id"}
 {"field": "of", "value": "edith_is", "what": "the states ii-1 id"}
 {"field": "of", "value": "edward", "what": "the people i-2 id"}
 {"field": "of", "value": "eel_oil", "what": "the item in ui-words"}
-{"field": "of", "value": "elizabeth_cant", "what": "the states ii-2 id"}
+{"field": "of", "value": "elizabeth", "what": "the people i-5 id"}
 {"field": "of", "value": "elizabeth_is", "what": "the states i-5 id"}
 {"field": "of", "value": "facts", "what": "the facts the Book holds"}
 {"field": "of", "value": "far_anchor", "what": "the play iii-5 id"}
@@ -294,7 +294,6 @@
 {"field": "of", "value": "jar_lamps", "what": "the states v-5 id"}
 {"field": "of", "value": "jars", "what": "the item in ui-words"}
 {"field": "of", "value": "john", "what": "the people i-3 id"}
-{"field": "of", "value": "john_cant", "what": "the states ii-2 id"}
 {"field": "of", "value": "john_is", "what": "the states i-3 id"}
 {"field": "of", "value": "kate", "what": "the people iii-6 id"}
 {"field": "of", "value": "keepers", "what": "the stone keepers"}
@@ -339,7 +338,6 @@
 {"field": "of", "value": "marian", "what": "the people ii-2 id"}
 {"field": "of", "value": "mark", "what": "the meter on a walker"}
 {"field": "of", "value": "martin", "what": "the people i-1 id"}
-{"field": "of", "value": "martin_cant", "what": "the states ii-2 id"}
 {"field": "of", "value": "martin_is", "what": "the states i-1 id"}
 {"field": "of", "value": "mary", "what": "Mary, or Mary's crew"}
 {"field": "of", "value": "meals", "what": "the item in ui-words"}
@@ -373,7 +371,6 @@
 {"field": "of", "value": "oldest_case", "what": "the play iv-6 id"}
 {"field": "of", "value": "oldest_is", "what": "the states iv-6 id"}
 {"field": "of", "value": "oliver", "what": "the people ii-3 id"}
-{"field": "of", "value": "oliver_cant", "what": "the states ii-4 id"}
 {"field": "of", "value": "oliver_is", "what": "the states ii-3 id"}
 {"field": "of", "value": "ore", "what": "the item in ui-words"}
 {"field": "of", "value": "ore_cart", "what": "the play iii-1 id"}
@@ -476,7 +473,6 @@
 {"field": "of", "value": "trade_bed", "what": "the play iii-8 id"}
 {"field": "of", "value": "trade_run", "what": "the play iii-8 id"}
 {"field": "of", "value": "ulric", "what": "the people ii-3 id"}
-{"field": "of", "value": "ulric_cant", "what": "the states ii-4 id"}
 {"field": "of", "value": "ulric_is", "what": "the states ii-3 id"}
 {"field": "of", "value": "vincent", "what": "the people iii-2 id"}
 {"field": "of", "value": "walk", "what": "every walk card"}

@@ -54,8 +54,9 @@ def _sounds(sheet: Sheet) -> Iterator[str]:
 
 
 def _named(sheet: Sheet) -> Iterator[str]:
-    """A rate that pays after another's hours, and an answer whose cost a rate takes, each name one of their own sheet."""
-    own = {r["id"] for r in sheet["rates"]}
+    """A rate that pays after another's hours, and an answer whose cost a rate takes, each name one of their own sheet. A hurt names who has it."""
+    own, flags = {r["id"] for r in sheet["rates"]}, {s["id"] for s in sheet["states"] if s["kind"] == "flag"}
+    yield from (f"rate {r['id']}: a hurt is of a person, not of the flag {r['acts']['of']}" for r in sheet["rates"] if "hurt" in r and r["acts"]["of"] in flags)
     yield from (f"rate {r['id']}: it can't pay after {r['after']}" for r in sheet["rates"] if "after" in r and not (r["after"]["rate"] in own and r["after"]["days"] > 0))
     for offer in sheet["offers"]:
         answers: list[Record] = [*offer["answers"], *change_of(offer)["answers"]]

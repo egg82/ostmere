@@ -41,5 +41,5 @@ def _line(line: Record, names: Names, ids: set[str]) -> Iterator[str]:
     if isinstance(back, str) and back not in ("pay", "answer"):
         yield f"nothing comes back by {back}"
     price: list[str] = line["price"]
-    named = [*price, *unpaid.get("off", []), *unpaid.get("on", []), *(back if isinstance(back, list) else [])]
+    named = [*price, *line.get("after", []), *unpaid.get("off", []), *unpaid.get("on", []), *(back if isinstance(back, list) else [])]
     yield from (f"no rate, offer or card called {i}" for i in named if i not in ids)

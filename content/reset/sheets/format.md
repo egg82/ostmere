@@ -15,7 +15,7 @@ none of them met. Before that, a few players who always look in after the same g
 |---|---|---|
 | `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust), `closes`, `visits`, `drops_waiting` |
 | `states.jsonl` | one thing the save remembers | `id`, `kind` (`flag`, `choice`, `count`), `values`, `start`, `about`; `rule` if it is worked out from other states, and `fixed` if it stops being; `odd`, `nightly`, `on_board`; `read_later` (stretch ids) |
-| `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says`, `repeats`, `clears` |
+| `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says`, `repeats`, `clears`, `bill_from` |
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `again`, `pick`, `serves` |
 | `play.jsonl` | one card | `id`, `who`, `when`, `stages`, `inputs`, `work_hh`, `skill`, `pays`, `outcomes`, `lands`, `again`, `takes_over`, `heat`, `crosses`, `street`, `hours_out`, `source` |
 | `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets`, `tap`, `struck` |
@@ -30,7 +30,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
 | `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
 | `acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
-| `bill.jsonl` | one thing paid for each season, beside the stretches' folders | `id`, `price`, `joins`, `leaves`, `seasons`, `pays`, `order`, `unpaid`, `back`, `sets` |
+| `bill.jsonl` | one thing paid for each season, beside the stretches' folders | `id`, `price`, `joins`, `leaves`, `seasons`, `pays`, `order`, `unpaid`, `back`, `sets`, `after` |
 | `gaps.txt` | what the path leaves open | the question, the proposed answer, and what it touches |
 
 `visits` is how many visits one of `check`'s random players has for the stretch, 30 where it is left out. Give it where that isn't enough to reach `ends`.
@@ -150,6 +150,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 | `raid` | one a raid on the road, when somebody next looks in, from the latest stretch with one that holds. Only the real game has raids, so `play` never speaks these |
 | `return` | the coming-home scene: an opener, what was finished while the player was away (`built:<card>`; nothing if nothing was), then what is waiting |
 
+In `chatter`, `nag`, `journal` and `screen` a line is said once whichever of its versions it was, and the same `seq` in two stretches is two lines. A version with no words doesn't count as said, unless it `sets` something: then it does that, shows nothing and is said. If the version picked has a number the game doesn't know yet, the line isn't said that day, and no other version is tried in its place: it is looked at again the next day.
 For `goal` and `built:`, the latest stretch that has any line for the slot speaks and the earlier ones don't. `return` works by
 `seq`: 1 is the opener, 2 what was finished, 3 what is waiting (a line for 2 plays with `{built}` empty if nothing was, and isn't shown if that leaves it no words), and a later stretch replaces only the ones it writes. A person's
 records in `people.jsonl` fall back: the latest stretch's are looked at first, in file order, and the first whose `when` holds is the one used.
@@ -202,7 +203,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - What hurts, marks or cracks is rolled once for each dawn after a day the player looked in, and never for days away.
 - `after` on a rate that pays once is `{"rate", "days"}`: it pays at that many dawns after the hours of the rate it names, one of the same sheet, are worked off.
 - `person` in a rate's `acts` is for one that acts only on a trip that person is on.
-- `hurt` on a rate in days or weeks says that it is one: `bed` for the days off their feet, `work` for those off some work, which start when they are up. `clears` is the state it ends when its days are over. Days in bed that such a rate counts end at a visit. A state that counts with `days:` ends by itself, looked in on or not.
+- `hurt` on a rate in days or weeks says that it is one: `bed` for the days off their feet, `work` for those off some work, which start when they are up. It is `of` the person, or of a choice whose value is one, never of a flag. `clears` is the state it ends when its days are over. Days in bed that such a rate counts end at a visit. A state that counts with `days:` ends by itself, looked in on or not.
 - `head_start` on a rate that is `in` `learning` is the most hand-hours it holds. The player's own hours at that skill past its top fill it. Once the top lifts, each hour of learning at the faster pace uses one up, and the rate ends when none is left.
 - A cap that is lowered takes nothing out of the store: what is over it stays until it is used, and nothing more comes in till then.
 - `every` in a rate's `acts` is for one that comes round at more than a dawn: `"per": "day", "every": 2` acts at every second dawn. Marian's trips are counted from `seen:charcoal_down` whatever is answered later, and she makes them only while she is at the patch, in town or at the post.
@@ -313,12 +314,14 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - A crew whose mix the player hasn't set gives equal parts to its standing cards and open builds that can run. Somebody with no mix and no crew at work does the same with the town's cards. Only the player's own spare time stays idle.
 - A crew has work while a standing card or a build of its own can run. `scribes` have it while there is anything to read, and `causeway` always. A crew with none takes no hours, and its people work the cards for anyone, by their own shares.
 - `crew_last=hides` is the `racks` crew, and `crew_last=readers` is `scribes`.
-- The bill is taken at the times in `pays`: `turn`, `day_10`, and `weekly` after that, for weeks the player visited. It runs in `order`, which the player can change. A line is paid
+- The bill is taken at the times in `pays`: `turn`, `day_10`, and `weekly` after that. The day of the turn is day 1, so `day_10` is nine dawns later, and `weekly` is every seven dawns from there. `day_10` and `weekly` are taken only if the player has looked in during the seven days before, and one that isn't taken is never owed. It runs in `order`, which the player can change. A line is paid
   whole or not at all, one that can't be paid is passed over for the next, and nobody owes. A price in hand-hours is a line in the mix until it is worked off.
 - `price` names the rates, card or question the amount is read from; a question's is the cost of the answer that would set the state the line is named for to what it is now, read as things are when the bill is taken. So a guard that was moved, or that John set, is charged at the price in the question for the road it's on now. Where that cost counts a guard on another line, it counts only one that comes earlier in the order. A rate named there is charged by the bill and by nothing else. A card named there is itself the payment: the line takes nothing, the card starts afresh at each time in the line's `pays`, and what `unpaid` says comes only if the line's season ends with the card not done. While a question named there is on screen to be asked again, the bill passes its line over: the answer's cost is the payment, and if the question is left, the bill takes the line then. `joins` and `leaves` are conditions.
 - `sets` is what paying sets. `unpaid` lasts until the line is paid: `sets`, `off` (rates and cards that stop counting), `on` (rates that start) or `holds` (states that hold whatever
   their rule says). `null` means nothing is lost. `back` is `pay` (the next payment, or paid from the list on any day), `answer` (asked again), the cards and rates that build it again, or `null`.
-- The first Still's bill is taken once, on the first visit after `seen:lift_night`; until then guards stand unpaid and wolf-wards are down. An open `wall_stakes` takes its hair before any ward does.
+- `bill_from` on a scene that turns the season is a condition: that season's bill waits for it, and the first visit it holds on is day 1 for the bill, with `day_10` and `weekly` counted from there. Until then guards stand unpaid and wolf-wards are down. Only `still_turn` has it.
+- `after` on a line names cards that come first: while one is open, what it still wants of a store is set aside before the line is paid.
+- What `on` starts acts only while the line is unpaid. Where a price has an `each` that counts several things and each has a line of its own, as the wolf-wards have, a line pays for its own one.
 - The bill ends at `o_go_on`. Its list goes from the screen with its order and its button, and so does any price in hand-hours still in the mix. Nothing falls due after that, and a guard or a ward that stands then stands for good, with its rates. The hair at the gate and the walkers' cord are no longer drawn (`wards_swept`), but what they saved is still saved.
   Rates that no line of the bill names, such as `r_sink` and the `r_tend_` rates, go on unchanged, and so does the number of raids a season.
   Every line whose `back` is `pay` counts as paid from then on, so what its `unpaid` turned off, held or cleared comes back. A guard that is `none` stays `none`, and piles that have fallen wait for `piles_again`. What `o_go_on` sets does the same for the near runs and the causeway.

@@ -54,6 +54,7 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "two records with one id": (lambda s: s["beats"].append(s["beats"][0]), "declared 2 times"),
     "a scene with no words": (lambda s: without(s, "SL1"), "has no words"),
     "a scene that undoes no card": (lambda s: s["beats"][0].update(reopens=[{"when": "always", "card": "barn"}]), "reopens no card: barn"),
+    "a bill that waits for nothing real": (lambda s: s["beats"][0].update(bill_from="seen:K99"), "no seen called 'K99'"),
     "a scene that waits for nobody real": (lambda s: s["beats"][0].update(waits_for=["nobody"]), "waits for nobody, who isn't in that scene"),
     "a rate that reads nothing": (lambda s: s["rates"].append({"id": "r", "when": "gone", "what": "x", "amount": 1}), "no state called 'gone'"),
     "a stage that needs nothing real": (lambda s: s["play"][0].update(needs=[{"stage": 1, "until": "gone"}]), "no state called 'gone'"),
