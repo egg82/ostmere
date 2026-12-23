@@ -2,6 +2,8 @@
 from dataclasses import replace
 from fractions import Fraction
 
+import pytest
+
 from ashfall_app.design.catalogue import Catalogue, Sum
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import On, Per
@@ -55,3 +57,32 @@ def test_en74_a_stages_price_is_what_the_card_asks_and_a_card_shows_digits() -> 
         made = book()
         return says(ref("input:wall.ore"), replace(made, cards={**made.cards, WALL.id: dear}), where=where)
     assert [priced(2, "talk"), priced(7, "talk"), priced(7, "card:wall")] == ["It is two.", "It is seven.", "It is 7."]
+
+
+def reads(text: str, n: str, where: Slot | str = "talk", who: str = "telling", style: str = "") -> str:
+    made = replace(book(), sums={SumId("it"): Sum(SumId("it"), Num(n))})
+    line = replace(story.line("l", where, who=who), text=text, blanks={"n": Blank((Case(ALWAYS, SumId("it")),), style)})
+    return spoken(start(made), made, line, Seam())
+
+
+def test_a_plain_number_is_in_digits_only_on_what_the_game_says_on_a_card() -> None:
+    said = [reads("It is {n}.", "14", where, who) for where, who in (
+        ("card:wall", "telling"), ("card:o_way=left", "telling"), ("card:wall", "martin"), (Slot.SCREEN, "telling"), ("talk", "telling"))]
+    assert said == ["It is 14.", "It is 14.", "It is fourteen.", "It is fourteen.", "It is fourteen."]
+    assert reads("It is {n}.", "14", "card:wall", style="words") == "It is fourteen."
+
+
+@pytest.mark.parametrize("text", ["{n} left.", "Wait. {n} left.", "Why? {n} left.", "\u201c{n} left.\u201d"])
+def test_a_number_that_starts_a_sentence_is_a_word_with_a_capital_even_on_a_card(text: str) -> None:
+    assert reads(text, "14", "card:wall") == text.replace("{n}", "Fourteen")
+
+
+def test_a_number_after_a_comma_starts_no_sentence() -> None:
+    assert reads("Wait, {n} left.", "14", "card:wall") == "Wait, 14 left."
+
+
+def test_zero_is_no_before_a_noun_and_none_elsewhere() -> None:
+    assert [reads(text, "0") for text in ("We have {n} meals.", "There are {n}.", "We want {n} of them.", "There are {n} today.")] == [
+        "We have no meals.", "There are none.", "We want none of them.", "There are none today."]
+    assert reads("{n} meals.", "0") == "No meals."
+    assert reads("Meals: {n}.", "0", "card:wall") == "Meals: 0."

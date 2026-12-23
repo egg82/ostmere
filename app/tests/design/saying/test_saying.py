@@ -15,14 +15,15 @@ EXAMPLES = (
     ("times", "2", "twice"), ("again", "0.25", "a quarter again"), ("again", "0.5", "half as much again"),
     ("in every", "0.4", "two in every five"), ("in every", "1/3", "one in every three"), ("share", "1", "all"), ("ordinal", "4", "fourth"),
     ("ordinal", "21", "twenty-first"), ("ordinal", "20", "twentieth"), ("noun:load", "0.5", "half a load"), ("noun:night", "2", "two nights"),
-    ("noun:cart", "1.5", "a cart and a half"), ("noun:person", "3", "three people"), ("", "0.1", "a tenth"), ("", "2.5", "two and a half"),
+    ("noun:cart", "1.5", "one and a half carts"), ("noun:person", "3", "three people"),
+    ("noun:hour", "1", "an hour"), ("noun:day", "1", "a day"), ("noun:hide", "1", "a hide"), ("", "0.1", "a tenth"), ("", "2.5", "two and a half"),
 )
 
 
 @pytest.mark.parametrize(("style", "number", "want"), EXAMPLES)
 def test_a_number_is_said_as_the_sheets_say_it(style: str, number: str, want: str) -> None:
-    assert said(Fraction(number), style, words) == want
+    assert said(Fraction(number), style, words, "It is ", ".") == want
 
 
 def test_a_cards_plain_number_is_in_digits() -> None:
-    assert [said(Fraction(n), "", digits) for n in ("12", "0.75", "100", "1/3")] == ["12", "0.75", "100", "0.33"]
+    assert [said(Fraction(n), "", digits, "It is ", ".") for n in ("12", "0.75", "100", "1/3")] == ["12", "0.75", "100", "0.33"]

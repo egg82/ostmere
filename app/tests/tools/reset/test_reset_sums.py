@@ -80,6 +80,11 @@ def found(root: Path, rows: list[Record], fill: str | Record | None = None) -> l
     return check.sum_problems([sheet], root)
 
 
+def test_a_noun_with_no_noun_named_is_refused(tmp_path: Path) -> None:
+    assert found(tmp_path, [ROW | {"as": "noun:nail"}]) == []
+    assert found(tmp_path, [ROW | {"as": "noun"}]) == ["i-1: sum 'nails for the shed' (line l1): `noun` names no noun: write noun:<word>"]
+
+
 def test_a_blank_with_its_sum_is_passed(tmp_path: Path) -> None:
     assert found(tmp_path, [ROW]) == []
     assert found(tmp_path, [], "input:shed.nails") == []

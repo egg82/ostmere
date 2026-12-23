@@ -5,6 +5,7 @@
   those both ("three or four").
 - Everything else is exact down to halves, thirds and quarters, and past that the nearest whole number.
 """
+import re
 from collections.abc import Callable
 from fractions import Fraction
 from math import floor
@@ -18,6 +19,11 @@ ORDINALS = {"one": "first", "two": "second", "three": "third", "five": "fifth", 
 NAMED = {2: "half", 3: "third", 4: "quarter", 5: "fifth", 8: "eighth", 10: "tenth", 12: "twelfth", 20: "twentieth"}
 PARTS = sorted({Fraction(n, d) for d in NAMED for n in range(1, d) if n == 1 or d in (3, 4, 5, 10)}, key=lambda p: p.denominator)
 PLURALS = {"person": "people", "loaf": "loaves"}
+AN = ("a", "e", "i", "o", "u", "hour")
+STARTS = re.compile(r"(^|[.!?…])[\s\"'“”‘’(]*$")
+NO_NOUN = frozenset("""of in to for at on by from with today tonight now is are has have goes stays and or if that will would until
+    as without later again still left back says""".split())
+"""The words that can follow a number where no noun does, so that nothing there is "none" and not "no"."""
 HALF, THIRD = Fraction(1, 2), Fraction(1, 3)
 
 
@@ -105,12 +111,12 @@ def _ordinal(n: Fraction) -> str:
 
 
 def _noun(n: Fraction, noun: str) -> str:
-    one = f"{'an' if noun[0] in 'aeiou' else 'a'} {noun}"
+    one = f"{'an' if noun.startswith(AN) else 'a'} {noun}"
     if n == 1:
         return one
     if n == HALF:
         return f"half {one}"
-    return f"{one} and a half" if n == 1 + HALF else f"{words(n)} {PLURALS.get(noun, f'{noun}s')}"
+    return f"{words(n)} {PLURALS.get(noun, f'{noun}s')}"
 
 
 SAID: dict[str, Callable[[Fraction], str]] = {
@@ -119,8 +125,16 @@ SAID: dict[str, Callable[[Fraction], str]] = {
     "share": lambda n: "all" if n == 1 else fraction(n), "article": lambda n: "a" if n == 1 else words(n)}
 
 
-def said(answer: Answer, style: str, plain: Callable[[Fraction], str]) -> str:
-    """`plain` is how one with no `as` is said where the line plays. Raises NoNumber for a `noun` that the sheet doesn't name."""
+def _before_a_noun(right: str) -> bool:
+    found = re.match(r"\s+([A-Za-z][A-Za-z'-]*)", right)
+    return found is not None and found[1].lower() not in NO_NOUN
+
+
+def said(answer: Answer, style: str, plain: Callable[[Fraction], str], left: str, right: str) -> str:
+    """`plain` is how one with no `as` is said where the line plays, `left` and `right` the line on each side of the blank. At the
+    start of a sentence it is in words with a capital wherever it stands. Raises NoNumber for a `noun` that the sheet doesn't name."""
+    starts = STARTS.search(left) is not None
+    plain = words if starts else plain
     if isinstance(answer, str):
         out = answer
     elif style.startswith("noun"):
@@ -130,4 +144,6 @@ def said(answer: Answer, style: str, plain: Callable[[Fraction], str]) -> str:
         out = _noun(answer, noun)
     else:
         out = SAID[style](answer) if style else plain(answer)
-    return out[:1].upper() + out[1:] if style == "capital" else out
+    if out == "no" and not _before_a_noun(right):
+        out = "none"
+    return out[:1].upper() + out[1:] if starts or style == "capital" else out

@@ -35,7 +35,7 @@
 {"stretch": "i-2", "from": "pelts for a won hunt", "source": "pays:hunt_wolf.pelts"}
 {"stretch": "i-2", "from": "rate r_edward_cord, or r_edward_cord_spike", "source": [{"when": "spear_iron=spike", "source": "rate:i-2/r_edward_cord_spike"}, {"when": "always", "source": "rate:i-2/r_edward_cord"}]}
 {"stretch": "i-2", "from": "rate r_edward_fire", "source": "rate:i-2/r_edward_fire"}
-{"stretch": "i-2", "from": "rate r_edward_hour, in words", "source": "rate:i-2/r_edward_hour", "as": "noun"}
+{"stretch": "i-2", "from": "rate r_edward_hour, in words", "source": "rate:i-2/r_edward_hour", "as": "noun:hour"}
 {"stretch": "i-2", "from": "rate r_mary_wall, in words", "source": "rate:i-2/r_mary_wall", "as": "fraction"}
 {"stretch": "i-2", "from": "rate r_rack_smoke", "source": "rate:i-2/r_rack_smoke"}
 {"stretch": "i-2", "from": "seed beds dug in this stage on o_mary=left, in words", "source": "game:bed_beds"}
@@ -136,7 +136,7 @@
 {"stretch": "ii-1", "from": "r_film_spoils", "source": "rate:ii-1/r_film_spoils", "as": "fraction"}
 {"stretch": "ii-1", "from": "r_film_wash", "source": "rate:ii-1/r_film_wash"}
 {"stretch": "ii-1", "from": "r_film_wash_smoke", "source": "rate:ii-1/r_film_wash_smoke"}
-{"stretch": "ii-1", "from": "r_lesson_edith_keeps", "source": "rate:ii-1/r_lesson_edith_keeps", "as": "noun"}
+{"stretch": "ii-1", "from": "r_lesson_edith_keeps", "source": "rate:ii-1/r_lesson_edith_keeps", "as": "noun:day"}
 {"stretch": "ii-1", "from": "r_mary_back", "source": "abs(rate:ii-1/r_mary_back)"}
 {"stretch": "ii-1", "from": "r_spellcraft_top", "source": "rate:ii-1/r_spellcraft_top"}
 {"stretch": "ii-1", "from": "r_warm_meals", "source": "4", "as": "ordinal"}
@@ -307,7 +307,7 @@
 {"stretch": "ii-6", "from": "o_swarm.drop's moth dust", "source": "80"}
 {"stretch": "ii-6", "from": "pale ash in the store", "source": "store:pale_ash"}
 {"stretch": "ii-6", "from": "r_bend_lamp", "source": "abs(rate:ii-6/r_bend_lamp)"}
-{"stretch": "ii-6", "from": "r_bend_true", "source": "rate:ii-6/r_bend_true", "as": "noun"}
+{"stretch": "ii-6", "from": "r_bend_true", "source": "rate:ii-6/r_bend_true", "as": "noun:hour"}
 {"stretch": "ii-6", "from": "r_burned_film", "source": "rate:ii-6/r_burned_film", "as": "fraction"}
 {"stretch": "ii-6", "from": "r_burned_film, in a hundred", "source": "rate:ii-6/r_burned_film * 100"}
 {"stretch": "ii-6", "from": "r_cart_big", "source": "rate:ii-6/r_cart_big", "as": "fraction"}
@@ -326,7 +326,7 @@
 {"stretch": "ii-6", "from": "r_scav_top", "source": "rate:ii-6/r_scav_top"}
 {"stretch": "ii-6", "from": "r_swarm_dust", "source": "rate:ii-6/r_swarm_dust"}
 {"stretch": "ii-6", "from": "r_wake_hunt", "source": "rate:ii-6/r_wake_hunt"}
-{"stretch": "ii-6", "from": "r_ward_gate", "source": "rate:ii-6/r_ward_gate", "as": "noun"}
+{"stretch": "ii-6", "from": "r_ward_gate", "source": "rate:ii-6/r_ward_gate", "as": "noun:person"}
 {"stretch": "ii-6", "from": "r_ward_walk", "source": "rate:ii-6/r_ward_walk"}
 {"stretch": "ii-6", "from": "sheets of the map in all", "source": "game:map_sheets"}
 {"stretch": "ii-6", "from": "twice the deer that were left", "source": "game:deer_now"}
@@ -548,7 +548,7 @@
 {"stretch": "iii-4", "from": "r_moves", "source": "rate:iii-4/r_moves"}
 {"stretch": "iii-4", "from": "r_newt_shelf", "source": "abs(rate:iii-4/r_newt_shelf)"}
 {"stretch": "iii-4", "from": "r_paper_room", "source": "rate:iii-4/r_paper_room"}
-{"stretch": "iii-4", "from": "r_quick_wound", "source": "rate:iii-4/r_quick_wound", "as": "noun"}
+{"stretch": "iii-4", "from": "r_quick_wound", "source": "rate:iii-4/r_quick_wound", "as": "noun:day"}
 {"stretch": "iii-4", "from": "r_tired_ash", "source": "rate:iii-4/r_tired_ash"}
 {"stretch": "iii-4", "from": "the days in deep_down", "source": "2", "as": "words"}
 {"stretch": "iii-4", "from": "the days in r_house_leak", "source": "4", "as": "words"}
@@ -753,7 +753,7 @@
 {"stretch": "iii-7", "from": "eel_sign to III-8's Drift, at most", "source": "game:days_to_drift"}
 {"stretch": "iii-7", "from": "fed_sick with the sick's thing at this end", "source": "game:lesser_fed"}
 {"stretch": "iii-7", "from": "fresh_liver's pays", "source": "1", "as": "days"}
-{"stretch": "iii-7", "from": "input:fresh_liver.pelts", "source": "input:fresh_liver.pelts", "as": "noun"}
+{"stretch": "iii-7", "from": "input:fresh_liver.pelts", "source": "input:fresh_liver.pelts", "as": "noun:hide"}
 {"stretch": "iii-7", "from": "one over r_children_burnt", "source": "1 / rate:iii-7/r_children_burnt"}
 {"stretch": "iii-7", "from": "people ill when the player left who are up now", "source": "game:ill_recovered_away"}
 {"stretch": "iii-7", "from": "pool_fish's pays", "source": "pays:pool_fish.meals"}

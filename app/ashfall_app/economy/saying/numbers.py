@@ -87,9 +87,12 @@ def _cost(town: TownNumbers, ref: Ref) -> Answer:
 
 
 def _pays(town: TownNumbers, ref: Ref) -> Answer:
-    found = [e for e, _ in town.card(ref).pays if _of(e, ref.parts[1])]
+    card = town.card(ref)
+    found = [e for e, _ in card.pays if _of(e, ref.parts[1])]
     held = [e for e in found if town.facts.holds(e.when)] or found
     if not held:
+        if (told := card.said.get(StoreId(ref.parts[1]))) is not None:
+            return told
         raise NoNumber(ref.text)
     return _amount(held[0])
 

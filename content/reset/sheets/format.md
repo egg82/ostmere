@@ -206,7 +206,7 @@ game:<name>                  anything else only the game knows
   "a third less" from 0.67 is `1 - rate:...`, "a tenth" from 10 percent is `rate:... / 100`, "half a day" from 12 hours is `rate:... / 24`.
 - `as` is how the number is said, and is optional: `words` where the text wants it written out, `noun:night` where it needs its noun with it
   (one night, two nights). It also takes `fraction` (a third), `in every` (two in every five), `times` (twice), `again` (half as much
-  again), `share` (all of it), `days` (half a day), `article` (a, an), `roughly` (nearly eight), `noun` (one hide), `ordinal` and `capital`.
+  again), `share` (all of it), `days` (half a day), `article` (a, an), `roughly` (nearly eight), `noun:<word>` (one hide), `ordinal` and `capital`.
 - A fill that isn't `{"from", "example"}` is its own sum: a state, `stage:`, `input:`, `cost:`, or `built`, which lists what was finished.
 
 ## Offers

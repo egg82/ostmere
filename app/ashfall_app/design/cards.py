@@ -1,7 +1,7 @@
 """Cards as the catalogue holds them. A field's meaning is the one in content/reset/sheets/format.md, "Cards" and "Crews and
 the season's bill"; only what the compiled form changes is said here."""
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 from fractions import Fraction
 
@@ -148,6 +148,8 @@ class Card:
     """The player alone works it at the share set for it, and isn't out meanwhile (EN97)."""
     spot: Cases[str] = ()
     """Where in the town its work is done. None for one done away from it, or by nobody."""
+    said: Mapping[StoreId, Fraction] = field(default_factory=dict)
+    """What a `pays` with `on: said` hands over, which something else does: only a line reads it."""
 
 
 @dataclass(frozen=True)

@@ -26,7 +26,6 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:card_ready game:full_store game:meals_run_out game:days_till_short_four game:days_courses_up
         game:nights_to_sixth""".split()),
     "E9": tuple("""
-        pays:shore_hall.long_poles
         game:fire_burn_night game:near_trees_left game:short_of game:full_store_hands game:wood_out_list game:gate_people
         game:steep_roofs_missing game:laid_up_days game:season_days_left game:bed_beds game:herd_deer game:cellar_room
         game:beds_planted game:beds_dead_pool game:meals_eaten_day game:meals_made_day game:days_since_post_stage

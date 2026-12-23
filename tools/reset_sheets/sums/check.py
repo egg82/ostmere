@@ -52,6 +52,8 @@ def problems(sheets: list[Sheet], names: Names, root: Path) -> list[str]:
         if not ids:
             out.append(f"{where}: no line has that blank")
         out += [f"{where}: {x}" for x in _sum(row.get("source"), index, names)]
+        if row.get("as") == "noun":
+            out.append(f"{where}: `noun` names no noun: write noun:<word>")
     for sheet in sheets:
         for line in sheet["lines"]:
             for blank, fill in _fills(line).items():
