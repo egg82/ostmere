@@ -28,7 +28,7 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
         out += [f"{sheet.id}: {x}" for x in (*_sounds(sheet), *_acts(sheet, words, rates), *_named(sheet))]
     out += _before(sheets)
     ui = shared(root, "ui-words")
-    out += [*twice(ui), *crews(sheets, ui)]
+    out += [*twice(ui), *crews(sheets, ui), *claims(sheets, ui)]
     return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root) + places(sheets, root) + sources(sheets, ui)
 
 
@@ -45,6 +45,12 @@ def crews(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
     want = {f"crew:{c['crew']}" for s in sheets for c in s["crews"]} - {"crew:party", "crew:water_office_clerks"}
     have = {w["id"] for w in ui if w["kind"] == "crew"}
     yield from (f"ui-words: {i} is {'missing' if i in want else 'the name of no crew with a row'}" for i in sorted(want ^ have))
+
+
+def claims(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
+    """What the day bar calls each claim on a day is there, and no word is left over."""
+    want, have = {r["claim_as"] for s in sheets for r in s["rates"] if "claim_as" in r}, {w["id"] for w in ui if w["kind"] == "claim"}
+    yield from (f"ui-words: {i} is {'missing' if i in want else 'the name of no claim'}" for i in sorted(want ^ have))
 
 
 def _sounds(sheet: Sheet) -> Iterator[str]:

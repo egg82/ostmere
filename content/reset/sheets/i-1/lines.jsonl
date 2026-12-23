@@ -199,3 +199,6 @@
 {"id": "card_cut_poles.1", "in": "card:cut_poles", "seq": 1, "who": "telling", "when": "always", "text": "Cut poles", "from": "new"}
 {"id": "card_cut_poles.2", "in": "card:cut_poles", "seq": 2, "who": "telling", "when": "always", "text": "Young trees, cut and trimmed. Each pair of hands cuts {m_poles} an hour.", "from": "new", "fills": {"m_poles": {"from": "cut_poles's makes, poles", "example": "12"}}}
 {"id": "screen_cut_poles", "in": "screen", "seq": 7, "who": "telling", "when": "seen:K1", "text": "You can cut young trees for poles now.", "from": "new", "silent": true}
+{"id": "screen_apart", "in": "screen", "seq": 8, "who": "telling", "when": "old_bed & old_screen", "text": "The bed and the screen round the fire have been taken apart. Their wood and stones are back in the stores, as far as there was room.", "from": "new", "silent": true}
+{"id": "screen_apart.bed", "in": "screen", "seq": 8, "who": "telling", "when": "old_bed", "text": "The bed has been taken apart. Its wood and stones are back in the stores, as far as there was room.", "from": "new", "silent": true}
+{"id": "screen_apart.screen", "in": "screen", "seq": 8, "who": "telling", "when": "old_screen", "text": "The screen round the fire has been taken apart. Its stones are back in the stores, as far as there was room.", "from": "new", "silent": true}

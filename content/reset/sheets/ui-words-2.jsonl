@@ -481,7 +481,30 @@
 {"id": "out_gap", "kind": "state", "text": "the fire at the gap", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
 {"id": "out_hearth", "kind": "state", "text": "the hearth", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
 {"id": "out_camp", "kind": "state", "text": "the camp fire", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
-{"id": "day_page", "kind": "heading", "text": "Day {n}", "where": "Book, over a page of the journal and of what happened, and in links to them; the first day is 1", "serves": "SC51 SC52", "from": "new"}
+{"id": "day_page", "kind": "heading", "text": "Day {n}", "where": "Book, over a page of the journal and of what happened, and in links to them; the day of the hand-over is 2, and each dawn after it adds one", "serves": "SC51 SC52", "from": "new"}
 {"id": "talked", "kind": "heading", "text": "Days you talked", "where": "Book, a person's page, over the links to the days they spoke", "serves": "SC52", "from": "new"}
 {"id": "cant_go_this", "kind": "state", "text": "Can't go on this one", "where": "party board, somebody the card leaves out", "serves": "SC27", "from": "new"}
 {"id": "not_in_town", "kind": "state", "text": "Not in town", "where": "party board, somebody the card needs who isn't there", "serves": "SC27", "from": "new"}
+{"id": "claim_older", "kind": "claim", "text": "Getting older", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_lighting_after", "kind": "claim", "text": "What the lighting left you with", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_guard", "kind": "claim", "text": "Sleeping after a night on guard", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_stones", "kind": "claim", "text": "Carrying warm stones", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_ash_beds", "kind": "claim", "text": "Carrying ash to the beds", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_film_air", "kind": "claim", "text": "Moving the air over the racks", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_water", "kind": "claim", "text": "Cleaning the water by hand", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_new_beds", "kind": "claim", "text": "Keeping the frost off the new beds", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_wake_hearth", "kind": "claim", "text": "Waking the hearth again", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_air_below", "kind": "claim", "text": "Moving the air below", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_working", "kind": "claim", "text": "The working you're holding", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_reach", "kind": "claim", "text": "Stretching it to the Ashwood post", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_woke_home", "kind": "claim", "text": "Waking at home", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_toby", "kind": "claim", "text": "Going out for Toby", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_far_lamps", "kind": "claim", "text": "Warming the far lamps", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_lucy_job", "kind": "claim", "text": "Lucy's job", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_hearth", "kind": "claim", "text": "Holding the Hearth", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_light_day", "kind": "claim", "text": "The day of the lighting", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_causeway", "kind": "claim", "text": "Standing on the causeway", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_near_road", "kind": "claim", "text": "Standing on the near cold road", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_far_road", "kind": "claim", "text": "Standing on the far cold road", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_lost_stones", "kind": "claim", "text": "Warming the stones again", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_lost_binding", "kind": "claim", "text": "Binding the stones again", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
