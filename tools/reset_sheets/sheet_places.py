@@ -1,0 +1,78 @@
+"""Check where everybody and everything stands: the spots, what somebody goes with, and a page's name and picture."""
+from __future__ import annotations
+
+from collections.abc import Iterator
+from pathlib import Path
+
+from sheet_check import Names
+from sheet_model import Record, Sheet, shared
+
+UNMARKED = {"follows", "work", "none"}
+"""Spots that are no place in a picture."""
+
+
+def problems(sheets: list[Sheet], root: Path) -> list[str]:
+    pages, pictures, spots = shared(root, "pages"), {p["picture"] for p in shared(root, "pictures")}, shared(root, "spots")
+    names, out, drawn = Names(), list[str](), set[str]()
+    places, ids = {p["place"] for p in pages}, {s["id"] for s in spots}
+    for sheet in sheets:
+        names.add(sheet)
+        drawn |= {s["id"] for s in sheet["scene"]}
+        out += [f"{sheet.id}: {x}" for x in (*_pages(sheet, places, pictures), *_stands(sheet, ids, drawn, names))]
+    for page in pages:
+        out += [f"page {page['place']}: {w}" for key, listed in (("name", None), ("picture", pictures)) for w in _cases(page[key], key, listed, names)]
+    for spot in spots:
+        out += [f"spot {spot['id']}: {w}" for c in spot.get("instead", []) for w in (*names.wrong(c["when"]), *_listed(c["spot"], "spot", ids - UNMARKED - {spot["id"]}))]
+    return out
+
+
+def tap(there: Record | bool, spots: set[str]) -> bool:
+    return isinstance(there, dict) and set(there) == {"name", "spot"} and bool(str(there["name"]).strip()) and there["spot"] in spots - UNMARKED
+
+
+def _pages(sheet: Sheet, places: set[str], pictures: set[str]) -> Iterator[str]:
+    for kind in ("beats", "offers", "play"):
+        yield from (f"{kind} {r['id']}: no page called {r.get('place')}" for r in sheet[kind] if r.get("place") not in places)
+    yield from (f"beats {b['id']}: no picture called {b.get('backdrop')}" for b in sheet["beats"] if b.get("backdrop") not in pictures)
+
+
+def _stands(sheet: Sheet, spots: set[str], drawn: set[str], names: Names) -> Iterator[str]:
+    sides = [(p["person"], p[side]) for p in sheet["people"] for side in ("day", "night") if p[side]]
+    for who, side in [*sides, *((s["id"], s) for s in sheet["scene"])]:
+        yield from (f"{who}: {w}" for w in _cases(side.get("spot"), "spot", spots, names))
+        if "spot" not in side.get("before", {}):
+            yield from (f"{who}: {w}" for w in _goes(side, spots, drawn, names))
+    yield from (f"scene {s['id']}: drawn neither by day nor by night" for s in sheet["scene"] if not s["day"] and not s["night"])
+    yield from (f"card {c['id']}: {w}" for c in sheet["play"] if "spot" in c for w in _cases(c["spot"], "spot", spots - UNMARKED, names))
+    yield from (f"line {x['id']}: its tap needs a name and a spot in a picture" for x in sheet["lines"] if "tap" in x and not tap(x["tap"], spots))
+
+
+def _goes(side: Record, spots: set[str], drawn: set[str], names: Names) -> Iterator[str]:
+    """`follows` says what with, and `work` where to be when there is none."""
+    spot: str | list[Record] = side["spot"]
+    said = {c["spot"] for c in spot} if isinstance(spot, list) else {spot}
+    there: Record = side.get("with") or Record()
+    known = {"person": names.people, "piece": drawn, "card": names.by["stage"]}
+    if ("follows" in said) != ("with" in side):
+        yield "`follows` and `with` go together"
+    elif "with" in side and (len(there) != 1 or any(k not in known or v not in known[k] for k, v in there.items())):
+        yield f"it can't go with {there}"
+    if ("work" in said) != ("idle" in side):
+        yield "`work` and `idle` go together"
+    elif "idle" in side:
+        yield from _listed(side["idle"], "spot", spots - UNMARKED)
+
+
+def _cases(value: str | list[Record] | None, key: str, listed: set[str] | None, names: Names) -> Iterator[str]:
+    """One name, or a list of {"when", key} whose last always holds."""
+    cases: list[Record] = value if isinstance(value, list) else [{"when": "always", key: value}]
+    for case in cases:
+        yield from names.wrong(case["when"])
+        yield from _listed(case[key], key, listed)
+    if not cases or cases[-1]["when"] != "always":
+        yield f"no {key} that always holds"
+
+
+def _listed(value: str | None, key: str, listed: set[str] | None) -> Iterator[str]:
+    if not value or listed is not None and value not in listed:
+        yield f"no {key} called {value}"
