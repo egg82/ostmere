@@ -1,6 +1,7 @@
 """What a line may say of the town (EN73, EN74): one row for each kind of name in a sum, each asking the rule that charges or moves
 the thing itself. A card is read as if it were open, so a price is the same before its `when` holds."""
-from collections.abc import Callable, Mapping
+import math
+from collections.abc import Callable, Mapping, Sized
 from fractions import Fraction
 from functools import cached_property
 
@@ -195,6 +196,69 @@ def _great_workings(town: TownNumbers) -> Answer:
     return " and to ".join(found)
 
 
+def _off_work(person: str) -> Callable[[TownNumbers], Answer]:
+    """Dawns until a hurt no longer keeps them off any work. Its days end at a dawn."""
+    def days(town: TownNumbers) -> Answer:
+        economy = town.at.town.economy
+        ends = next((h.work_until for h in economy.hurts if h.person == person), None)
+        if ends is None:
+            raise NoNumber(f"{person} has no hurt")
+        return Fraction(max(0, math.ceil(Fraction(ends - economy.time, DAY * HOUR))))
+    return days
+
+
+def _post_stage(town: TownNumbers) -> Answer:
+    """Days since the first stage was done at the site in use."""
+    card = POSTS.get(town.facts.value((Fact.STATE, "site")))
+    days = town.facts.value((Fact.DAYS, card)) if card else None
+    if not isinstance(days, int):
+        raise NoNumber("no stage of a post stands")
+    return Fraction(days)
+
+
+def _pack(town: TownNumbers) -> Answer:
+    size = town.facts.value((Fact.STATE, "pack_size"))
+    if not isinstance(size, str):
+        raise NoNumber("no pack has come")
+    return Fraction(size)
+
+
+def _map_sheets(town: TownNumbers) -> Answer:
+    """Those of the first night, and one for each line the map's page has."""
+    first_night = _amount(town.catalogue.effects[EffectId("ii-6/r_one_sheet")])
+    lines = next((s.fields["lines"] for s in town.catalogue.screens if s.id == "map_sheets"), None)
+    if not isinstance(lines, Sized):
+        raise NoNumber("no page of the map")
+    return first_night + len(lines)
+
+
+def _state_of(town: TownNumbers, card: str) -> CardState:
+    return town.at.town.economy.cards.get(CardId(card), CardState())
+
+
+def _deer_left(town: TownNumbers) -> Fraction:
+    """One for each stage of the hunt not done."""
+    return Fraction((town.catalogue.cards[CardId(HUNT)].stages or 0) - _state_of(town, HUNT).stage)
+
+
+def _deer_back(town: TownNumbers) -> Fraction:
+    """As the next Clear's first scene puts them on the grass."""
+    return _deer_left(town) * _amount(town.catalogue.effects[EffectId("i-5/r_herd")])
+
+
+def _pool(town: TownNumbers) -> Answer:
+    """What the pool holds, less what each stage of fishing took. It is full again as the smaller fishing starts afresh, and stages
+    of the other from before that can't be told from later ones."""
+    if _state_of(town, FISHING[1]).turns and _state_of(town, FISHING[0]).stage:
+        raise NoNumber("nothing says when the fish were taken")
+    taken = sum((_state_of(town, name).stage * _amount(pay) for name in FISHING
+                 for pay, _ in town.catalogue.cards[CardId(name)].pays if _of(pay, "fish")), Fraction(0))
+    return max(Fraction(0), _amount(town.catalogue.effects[EffectId("ii-1/r_pool_holds")]) - taken)
+
+
+HUNT, FISHING = "hunt_deer", ("fish_all", "fish_some")
+POSTS: Mapping[object, str] = {"road": "post_road", "elk": "post_elk", "patch": "post_patch"}
+"""The card of the post's first stage, by site."""
 BEDS, WORK_PAID = "beds", "value:work_paid="
 PAGES, PRICES = ("lost_supper", "lost_mark", "lost_bowl"), ("supper", "mark", "bowl")
 NAMED: Mapping[str, Callable[[TownNumbers], Answer]] = {
@@ -202,6 +266,9 @@ NAMED: Mapping[str, Callable[[TownNumbers], Answer]] = {
     "beds_planted": lambda town: Fraction(amount_in(town.at.town.economy, StoreId(BEDS)), QUANTITY_SCALE),
     "meals_eaten_day": lambda town: mouths(town.at.town) * EATS * DAY,
     "meals_made_day": lambda town: town.at.day(MEALS).comes,
+    "rest_days_edith": _off_work("edith"), "rest_days_martin": _off_work("martin"), "days_since_post_stage": _post_stage,
+    "pack_size": _pack, "map_sheets": _map_sheets,
+    "herd_deer": lambda town: (_deer_back if town.facts.holds(Atom(Fact.SEEN, "X1")) else _deer_left)(town), "deer_now": _deer_back, "beds_dead_pool": _pool,
 }
 """One row for each `game:` name that the town works out."""
 HEADS: Mapping[str, Callable[[TownNumbers], Answer]] = {
