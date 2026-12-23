@@ -134,16 +134,15 @@ def standing(here: dict[PersonId, Cases[bool]], facts: Facts, side: str, people:
 
 def seated(everyone: Mapping[PersonId, Stand | Lost], picture: str, scene: Collection[PersonId],
            spots: Sequence[Screen]) -> Seated:
-    """Whoever is in the scene is seated first, then the rest in the order given. A seat is taken once, so a row counted
-    from another's other end gets what that one has left."""
+    """Whoever is in the scene is seated first, then those not at work there, then those at work, each in the order given. A
+    seat is taken once, so a row counted from another's other end gets what that one has left."""
     places = {spot.id: _seats(spot) for spot in spots if spot.fields["picture"] == picture}
     taken: set[tuple[int, int]] = set()
     figures: list[FigureView] = []
     unseated: list[tuple[PersonId, str]] = []
     crowded: dict[PersonId, Stand] = {}
-    for person, got in sorted(everyone.items(), key=lambda one: one[0] not in scene):
-        if not isinstance(got, Stand) or got.spot not in places:
-            continue
+    there = [(person, got) for person, got in everyone.items() if isinstance(got, Stand) and got.spot in places]
+    for person, got in sorted(there, key=lambda one: (one[0] not in scene, one[1].at_work)):
         seat = next((s for s in places[got.spot] if s not in taken), None)
         if seat is None:
             if got.at_work:

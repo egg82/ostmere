@@ -13,8 +13,6 @@ ACTS = ("i", "ii", "iii", "iv", "v", "after the acts")
 
 SEATS = "Does the spot hold one more, or does this person stand somewhere else? (asked with #1037)"
 KNOWN: dict[Fault, tuple[tuple[str, ...], str]] = {
-    ("full", "elizabeth", "beds"): (("i",), SEATS),
-    ("full", "joan", "beds"): (("i",), SEATS),
     ("full", "mary", "fire_left_front"): (("i",), SEATS),
     ("full", "edward", "fire_right_front"): (("i", "ii", "iii", "iv", "v"), SEATS),
     ("full", "richard", "hearth_right"): (("i",), SEATS),
@@ -24,9 +22,7 @@ KNOWN: dict[Fault, tuple[tuple[str, ...], str]] = {
     ("full", "humphrey", "post_store"): (("iii",), SEATS),
     ("full", "lettice", "post_store"): (("iii", "iv", "v", "after the acts"), SEATS),
     ("full", "hugh", "woodstack"): (("iii",), SEATS),
-    ("full", "lewis", "forge"): (("iv", "v"), SEATS),
     ("full", "helen", "stream"): (("iv", "v"), SEATS),
-    ("full", "maud", "stream"): (("iv", "v"), SEATS),
 }
 """The sheets' own faults: the acts whose players meet each, and what was asked of the design. A row goes as soon as they
 don't meet it."""

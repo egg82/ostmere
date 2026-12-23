@@ -65,3 +65,10 @@ def test_one_whose_own_state_says_away_is_not_drawn_in_the_town(name: str, state
     made = town([person(name, side("fire"))], SPOTS, states=[state])
     assert where(made, **{f"state__{state}": "road"}) == {}
     assert where(made, **{f"state__{state}": "town"}) == {name: (100, 100)}
+
+
+def test_at_a_spot_with_too_few_seats_those_not_at_work_there_are_seated_first_after_the_playing_scene() -> None:
+    made = town([person("ann", WORKS), person("bob", WORKS), person("cat", side("wall"))], SPOTS, jobs=JOBS)
+    working = {n: ("dig",) for n in ("ann", "bob")}
+    assert where(made, running=working) == {"cat": (300, 300), "ann": (330, 300), "bob": (314, 300)}
+    assert where(made, running=working, scene=("bob",)) == {"bob": (300, 300), "cat": (330, 300), "ann": (314, 300)}
