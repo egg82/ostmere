@@ -156,8 +156,10 @@ class Plan:
 
     @cached_property
     def scaling(self) -> tuple[Effect, ...]:
-        """What multiplies the needs of a store."""
-        return tuple(e for e in self._brought if e.on is On.NEED and e.op is Do.TIMES and town_stores(e))
+        """What multiplies the needs of a store, and the yields by the day that multiply what a rate brings in."""
+        needs = tuple(e for e in self._brought if e.on is On.NEED and e.op is Do.TIMES and town_stores(e))
+        return needs + tuple(e for e in self._brought if e.on is On.YIELD and e.op is Do.TIMES and e.per in HOURS and e.unit is None
+                             and any(shares_in(e, flow) for flow in self._flows))
 
     @cached_property
     def caps(self) -> Mapping[StoreId, tuple[Effect, ...]]:
@@ -237,6 +239,12 @@ def town_stores(effect: Effect) -> tuple[StoreId, ...]:
     places = [w.place for w in effect.within if isinstance(w, PlaceTarget)]
     return tuple(t.store for t in effect.reaches if isinstance(t, StoreTarget)
                  and not any((place, t.store) in OWN_STORES for place in places))
+
+
+def shares_in(share: Effect, rate: Effect) -> bool:
+    """A yield by the day multiplies what a rate brings into a store that both reach, where both name the same scope."""
+    return (rate.on is On.STORE and rate.op is Do.ADD and bool(set(share.within) & set(rate.within))
+            and bool(set(town_stores(share)) & set(town_stores(rate))))
 
 
 def spoils(effect: Effect) -> bool:

@@ -1,14 +1,15 @@
 """The two ends of a night. At dusk the lamps' oil is read. At the dawn, with the night's use over (it runs in the loop), some of what
 is left spoils and then what the night brought comes in."""
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
-from ..design.conditions import Fact
+from ..design.conditions import Fact, Facts
 from ..design.effects import On, Per
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift
+from .live import LiveFacts
 from .measures import DAYS, DUG, OIL_LOW, OIL_OUT, PEN_UNFED, PENNED, UNLIT
 from .plan import NIGHTFALL, town_stores
 from .shares import NONE
@@ -98,10 +99,18 @@ def passed(dawned: Dawned) -> Economy:
     """What spoils of what the night left, then what it brought, then each item's own."""
     economy = dawned.town.economy
     counted = _days_counted(dawned.town)
-    town = _brought(_spoiled(replace(dawned.town, economy=replace(economy, tallies=counted, dusk=economy.time + NIGHTFALL))))
+    night = replace(economy, tallies=counted, dusk=economy.time + NIGHTFALL)
+    town = _brought(_spoiled(replace(dawned.town, economy=night, facts=_recounted(dawned.town, counted))))
     for seam in SEAMS:
         town = replace(town, economy=seam(replace(dawned, town=town)))
     return town.economy
+
+
+def _recounted(town: Town, tallies: Mapping[str, int]) -> Facts:
+    """The facts with `pen_unfed` as this dawn counted it, which what the night brought goes by."""
+    facts = LiveFacts(town.plan, town.facts)
+    facts.count({PEN_UNFED: PEN_UNFED in tallies})
+    return facts
 
 
 def _days_counted(town: Town) -> dict[str, int]:

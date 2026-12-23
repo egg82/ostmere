@@ -15,7 +15,7 @@ from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
 from .cardlife.sick import nobody_left
 from .hands.gives import an_hour
-from .plan import HOURS, Plan, signed
+from .plan import HOURS, Plan, shares_in, signed
 from .shares import NONE, WHOLE, Held, Source, Use, Worker
 from .stages import between, price
 from .state import CardState, Economy, Trip
@@ -143,14 +143,16 @@ def acts_now(town: Town, effect: Effect) -> bool:
 
 def scaled(town: Town, effect: Effect, store: StoreId) -> Fraction:
     """What multiplies a need: every rate that reaches the store, but for one with a scope the need isn't in, and one that
-    leaves it alone (EN127)."""
+    leaves it alone (EN127). What a rate brings in is multiplied by the yields that share its scope (iii-2/r_cage_unfed)."""
     by = WHOLE
-    if effect.on is On.NEED:
-        for other in town.plan.scaling:
-            reaches = StoreTarget(store) in other.reaches and effect.id not in other.skips
-            if reaches and (not other.within or set(other.within) & set(effect.within)) and acts(town, other):
-                assert isinstance(other.amount, Fraction)
-                by *= other.amount
+    for other in town.plan.scaling:
+        if other.on is On.NEED:
+            fits = effect.on is On.NEED and (not other.within or bool(set(other.within) & set(effect.within)))
+        else:
+            fits = shares_in(other, effect)
+        if fits and StoreTarget(store) in other.reaches and effect.id not in other.skips and acts(town, other):
+            assert isinstance(other.amount, Fraction)
+            by *= other.amount
     return by
 
 
