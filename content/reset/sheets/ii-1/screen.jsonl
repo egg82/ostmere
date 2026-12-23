@@ -2,5 +2,5 @@
 {"id": "elk_card", "when": "elk_seen", "lines": ["card_elk.1", "card_elk.2"], "why": "The first card says what a walked elk is, whichever way it was met"}
 {"id": "stir_air", "when": "seen:SL32", "lines": ["card_stir.1", "card_stir.2"], "why": "Spellcraft's second card and its higher top"}
 {"id": "snd_still", "when": "season=still & seen:I1", "sound": "small sounds carried close, over i-2's snd_fog: the stream, an axe", "piece": ["water_channel", "far_axe"], "why": "Sound carries in the Still", "plays": "bed"}
-{"id": "snd_laugh", "when": "seen:I5", "sound": "missing: a table of people laughing, that stops", "why": "The first laugh since B17", "plays": "once"}
+{"id": "snd_laugh", "when": "seen:I5", "sound": "a table of people laughing, that stops", "piece": "table_laugh", "asset": "table_laugh", "why": "The first laugh since B17", "plays": "once"}
 {"id": "scr_walked_out", "when": "walked_out", "lines": ["screen.walked_out"], "why": "answer 28: the walked strips run out once"}
