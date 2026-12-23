@@ -1,9 +1,9 @@
 // The mix page (SC37 to SC43): one person's day, the cards in their mix, and what an edit does, on one phone screen.
 import { el } from "../../ui/dom";
 import type { Wire } from "../../api/reset";
-import { itemsRate } from "../shell/amounts";
 import type { Action } from "../shell/actions";
 import type { Screen, ScreenContext, View } from "../shell/screen";
+import { wastedText } from "../work/facts";
 import { noAnswer, whyNot } from "../shell/refusal";
 import { askSheet, type Asking } from "./ask";
 import { dayBar } from "./bar";
@@ -22,7 +22,6 @@ import { idleOf, joined, kept, keyOf, refOf, shareOf, withShare, type Part, type
 import { mixTools } from "./tools";
 import { conflict } from "./twice";
 
-const HOUR = 3600;
 /** With no more tiles than this the page has room for two wide columns and the stores' times. */
 const FEW = 12;
 
@@ -236,7 +235,7 @@ export class MixPage implements Screen {
 
   private wasted({ waste }: Shown): string | null {
     if (!waste) return null;
-    return `${this.ctx.word("store_full", { item: waste.name })}, ${this.ctx.word("wasted", { n: itemsRate(waste.wasted * HOUR), item: waste.name })}`;
+    return `${this.ctx.word("store_full", { item: waste.name })}, ${wastedText(this.ctx, waste)}`;
   }
 
   /** What the tiles are. */

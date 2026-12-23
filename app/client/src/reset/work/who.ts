@@ -1,14 +1,13 @@
 // Who is on an open card, when it ends or lands, and what a full store wastes on it.
 import { el } from "../../ui/dom";
 import { face } from "../scene/face";
-import { heldAt, itemsHeld, itemsRate } from "../shell/amounts";
+import { heldAt, itemsHeld } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { named } from "../talk/leads";
-import { fullOf, whenText, workersOf, type Card } from "./facts";
+import { fullOf, wastedText, whenText, workersOf, type Card } from "./facts";
 import type { Part } from "./parts";
 
-const HOUR = 3600;
 
 export function whoPart(ctx: ScreenContext): Part {
   const node = el("section", "who-when");
@@ -25,7 +24,7 @@ export function whoPart(ctx: ScreenContext): Part {
         people.append(row);
       }
       const facts = [whenText(ctx, card), ...landing(ctx, view, card), ...fullOf(view, card.card).flatMap((f) => [
-        ctx.word("store_full", { item: f.name }), ctx.word("wasted", { n: itemsRate(f.wasted * HOUR), item: f.name })])];
+        ctx.word("store_full", { item: f.name }), wastedText(ctx, f)])];
       node.replaceChildren(...(on.length > 0 ? [people] : []), ...facts.filter((f) => f !== null).map((f) => el("p", "when", f)));
       node.hidden = node.childElementCount === 0;
     },

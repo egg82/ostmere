@@ -835,6 +835,7 @@
       {
        "store": "s06",
        "name": "candles",
+       "one": "candle",
        "units": 10800000
       }
      ],

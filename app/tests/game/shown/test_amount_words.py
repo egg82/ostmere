@@ -1,13 +1,16 @@
 """The words an amount is said with: the card's row in the opening is today's (SC23), and one of a thing is named in its singular."""
 import tomllib
-from dataclasses import replace
+from collections.abc import Mapping
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from pathlib import Path
 
 from ashfall_app.api.game.convert import wire_view
+from ashfall_app.api.game.names import Names
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.records import Screen
 from ashfall_app.game.known import Seam
+from ashfall_app.game.work import Named
 from ashfall_app.game.show.desk import Words
 from ashfall_app.game.show.own import own_words
 from ashfall_app.game.show.whole import shown
@@ -40,3 +43,20 @@ def test_one_meal_of_the_reserve_is_said_in_the_singular() -> None:
     words = Words(compiled())
     assert words.one_of["reserve_meals"].startswith("meal in ")
     assert words.own["item:reserve_meals"] == words.one_of["reserve_meals"].replace("meal", "meals", 1)
+
+
+@dataclass(frozen=True)
+class Said:
+    names: Mapping[tuple[Named, str], str]
+    words: Mapping[str, str]
+
+
+def test_an_amount_has_the_singular_that_a_price_has() -> None:
+    """The search's line, a raid's loss and a full store's waste put a number before the name too."""
+    n = Names(Said({(Named.STORE, "wood"): "planks", (Named.ONE_OF, "wood"): "plank", (Named.STORE, "oil"): "the oil"}, {}))
+    assert [(a.name, a.one) for a in n.amounts([("wood", 1), ("oil", 1)])] == [("planks", "plank"), ("the oil", None)]
+
+
+def test_one_nail_is_worded_as_one() -> None:
+    words = Words(compiled())
+    assert (words.one_of["nails"], words.own["item:nails"]) == ("nail", "nails")

@@ -8,11 +8,13 @@
    {
     "store": "s01",
     "name": "red paint",
+    "one": null,
     "units": 25200000
    },
    {
     "store": "s05",
     "name": "rope",
+    "one": null,
     "units": 7200000
    }
   ],

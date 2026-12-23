@@ -61,7 +61,8 @@ def test_every_line_has_mains_words() -> None:
     for line in rows("lines"):
         assert line["text"] == texts[line["from"].removeprefix("old:")], line["id"]
     for word in rows("ui-words"):
-        assert word["text"] == texts[word["from"].partition("#")[2]], word["id"]
+        many = word.get("plural", word["text"])   # main's word is the one said of any number but one
+        assert many == texts[word["from"].partition("#")[2]], word["id"]
 
 
 def test_cards_stand_in_order_with_their_times_and_costs() -> None:

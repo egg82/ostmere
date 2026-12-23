@@ -44,7 +44,7 @@ export function partyOf(view: View, card: string, ids: readonly string[]): Wire[
     others: view.people.filter((p) => !ids.includes(p.person)).map((p) => ({
       person: p.person, name: p.name, kept: p.kept, odds: p.kept === null && room ? oddsOf(card, along(p.person)) : null })),
     trip: (ids.includes("p05") ? 3 : 2) * DAY, cold: ids.includes("p05") ? ["p05"] : [], coats: [], food_units: 4 * ids.length * Q,
-    fuel: [{ store: "s06", name: "candles", units: 3 * Q }],
+    fuel: [{ store: "s06", name: "candles", one: "candle", units: 3 * Q }],
     hurts: view.people.flatMap((p) => (HURT[p.person] ?? []).map(([bed, work]) => ({ person: p.person, name: p.name, bed_until: view.at + bed * DAY, work_until: view.at + work * DAY }))),
   };
 }
