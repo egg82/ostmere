@@ -30,4 +30,4 @@ def test_one_picture_lights_the_ground_as_its_lights_do_in_turn(state: str, grou
     for strength in STRENGTHS[state]:
         in_turn = screen(in_turn, today.layer(f"draw.parts.firelight {strength}"))
     off = ImageChops.difference(screen(under, one).convert("RGB"), in_turn.convert("RGB"))
-    assert max(high for _, high in off.getextrema()) <= 2   # two rounds in 8 bits
+    assert max(off.tobytes()) <= 2   # two rounds in 8 bits
