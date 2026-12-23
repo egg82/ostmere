@@ -42,12 +42,18 @@ def thing(name: str, at: str | list[Json], when: str = "always", piece: str | No
     return stretch, {"id": name, "spot": at, "when": when, "day": day, "night": night, "piece": piece or name, "art": "", **more}
 
 
+def shows(record: str, day: str | list[Json] | None, night: str | list[Json] | None = None) -> Json:
+    """A row of scenes.jsonl: `record` is `<stretch>/<id>`."""
+    return {"record": record, "day": day, "night": night, "fit": "best", "wants": None}
+
+
 def one(name: str, size: str = "960 x 832; the views below are its top left corner") -> Json:
     return {"picture": name, "shows": "words for people", "size": size, "states": []}
 
 
 def town(people: Rows = [], spots: list[Json] = [], scene: Rows = [], pages: list[Json] | None = None,
-         poses: list[Json] | None = None, states: list[str] = [], pictures: list[Json] | None = None, jobs: Mapping[str, str | None] = {}) -> Catalogue:
+         poses: list[Json] | None = None, scenes: list[Json] = [], states: list[str] = [],
+         pictures: list[Json] | None = None, jobs: Mapping[str, str | None] = {}) -> Catalogue:
     """The catalogue: everybody's `stands` is shown by the state `standing`, unless `poses` says otherwise. A pose's row is
     the piece's where the record has one. `jobs` are cards, oldest first, each with its spot."""
     if poses is None:
@@ -61,7 +67,7 @@ def town(people: Rows = [], spots: list[Json] = [], scene: Rows = [], pages: lis
         "states": [("i-1", {"id": s, "kind": "choice", "values": [], "about": ""}) for s in states],
         "people": people, "scene": scene, "spots": [("", s) for s in spots], "pages": [("", p) for p in pages],
         "pictures": [("", p) for p in (pictures if pictures is not None else [one("town"), one("post", "480 x 288")])],
-        "poses": [("", p) for p in poses],
+        "poses": [("", p) for p in poses], "scenes": [("", s) for s in scenes],
     }
     source = Source(rows, Targets((), known(by_kind({}))))
     book = Pages(source)

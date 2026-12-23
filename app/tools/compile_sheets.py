@@ -1,8 +1,9 @@
 """Compile the sheets to the one file the game loads (ashfall_app/catalogue_file.py). Needs only the standard library.
 
-    python -m tools.compile_sheets [SHEETS] [OUT] [POSES]   # from app/; content/reset/sheets to ashfall_app/build/catalogue.jsonl
+    python -m tools.compile_sheets [SHEETS] [OUT] [PIECES]   # from app/; content/reset/sheets to ashfall_app/build/catalogue.jsonl
 
-POSES is the art's table of which state shows each pose (tools/scene/pieces/poses.jsonl), packed in with the sheets.
+PIECES is the folder (tools/scene/pieces) of the art's tables of which state shows each pose and each scene record, packed in
+with the sheets.
 
 Exits 1 with every fault, and writes nothing, when the sheets don't compile.
 """
@@ -15,7 +16,12 @@ from ashfall_app.design.codec import dump
 from ashfall_app.design.compile.build import compile_sheets
 
 SHEETS = Path(__file__).resolve().parents[2] / "content" / "reset" / "sheets"
-POSES = Path(__file__).resolve().parents[2] / "tools" / "scene" / "pieces" / "poses.jsonl"
+PIECES = Path(__file__).resolve().parents[2] / "tools" / "scene" / "pieces"
+TABLES = ("poses.jsonl", "scenes.jsonl")
+
+
+def tables(pieces: Path = PIECES) -> dict[str, str]:
+    return {name: (pieces / name).read_text(encoding="utf-8") for name in TABLES}
 
 
 def main(args: list[str]) -> int:
@@ -25,7 +31,7 @@ def main(args: list[str]) -> int:
     if not files:
         print(f"{sheets}: no sheets", file=sys.stderr)
         return 1
-    files["poses.jsonl"] = (Path(args[2]) if len(args) > 2 else POSES).read_text(encoding="utf-8")
+    files |= tables(Path(args[2]) if len(args) > 2 else PIECES)
     released = (sheets.parent / "released.jsonl").read_text(encoding="utf-8")
     try:
         text = dump(compile_sheets(files, released))

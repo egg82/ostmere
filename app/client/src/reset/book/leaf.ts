@@ -36,7 +36,7 @@ function sketched(ctx: ScreenContext, piece: string): HTMLElement {
   const img = el("img", "book-sketch");
   img.alt = "";
   img.addEventListener("error", () => img.remove());
-  img.src = ctx.art.piece(piece);
+  img.src = ctx.art.sketch(piece);
   return img;
 }
 

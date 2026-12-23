@@ -8,8 +8,11 @@ from ...design.conditions import ALWAYS, Case, Cases, Facts
 from ...design.evaluate import first
 from ...design.ids import PersonId, StateId
 from ...design.records import Company, Screen
-from ...design.sides import TOWN, parts, point, told
+from ...design.sides import TOWN, parts, point, told, words
 from ..drawn import FigureView
+
+
+type States = Mapping[tuple[str, str], Cases[str]]
 
 
 class Lost(Enum):
@@ -64,13 +67,15 @@ def _seats(spot: Screen) -> tuple[tuple[int, int], ...]:
     return tuple((x + n * dx, y + n * dy) for n in range(int(str(spot.fields["holds"]))))
 
 
-def states_of(poses: Sequence[Screen]) -> dict[tuple[str, str], str | None]:
-    """The state that shows each piece's pose. None: a pose nobody is drawn in."""
-    return {(p.id, str(p.fields["pose"])): None if p.fields["fit"] == "unseen" else str(p.fields["state"]) for p in poses}
+def states_of(rows: Sequence[Screen]) -> States:
+    """The art's two tables, read one way: the state for each piece's pose (`poses`), and for each side of a scene record
+    (`scenes`). No case that holds: nothing is drawn."""
+    return {(r.id, str(r.fields["pose"])): words(r.fields["state"]) for r in rows if r.kind == "poses"} | {
+        (r.id, side): words(r.fields[side]) for r in rows if r.kind == "scenes" for side in ("day", "night")}
 
 
 def stands(person: PersonId, records: Sequence[Screen], side: str, facts: Facts, spots: Mapping[str, Screen],
-           instead: Mapping[str, Cases[str]], states: Mapping[tuple[str, str], str | None], work: str | None) -> Stand | Lost | None:
+           instead: Mapping[str, Cases[str]], states: States, work: str | None) -> Stand | Lost | None:
     """From their first record that holds. `work` is the spot of the card in their hands, None with none. None: that side draws
     nobody in any picture."""
     at = next((n for n, record in enumerate(records) if facts.holds(record.when)), None)
@@ -97,7 +102,7 @@ def stands(person: PersonId, records: Sequence[Screen], side: str, facts: Facts,
     piece = str(records[at].fields.get("piece") or person)
     if (piece, pose[0]) not in states:
         return Lost.NO_ROW
-    state = states[(piece, pose[0])]
+    state = first(states[(piece, pose[0])], facts.holds)
     return None if state is None else Stand(spot, piece, state, beside, at_work)
 
 

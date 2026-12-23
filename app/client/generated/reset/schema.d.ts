@@ -1121,6 +1121,8 @@ export interface components {
          */
         Piece: {
             piece: components["schemas"]["Id"];
+            /** @description Which of the piece's drawings. None: nothing says yet, and it is left out. */
+            state: components["schemas"]["Id"] | null;
             /** X */
             x: number;
             /**

@@ -47,6 +47,7 @@ CARRIED = {
     "pieces": "id kind from pack file box cut credit parts[].pack parts[].file parts[].box parts[].cut",
     "spots": "id picture at for holds footprint.w footprint.h box door row shares instead[].when instead[].spot", "sums": "stretch from source as source[].when "
     "source[].source", "sum-names": "name since.state since.stage since.cards.*", "ui-words": "id kind text plural comes_by unit when", "poses": "person pose state fit",
+    "scenes": "record day day[].when day[].state night night[].when night[].state fit",
     "targets": "field phrase kind ids rates on as unit upto", "acts-vocabulary": "field value",
     "effect-fields": "word rates walkers_less walkers_at_most.* floor_of floor_before instead.* stages change",
 }
@@ -66,6 +67,7 @@ DROPPED = {
     "handover": {"from": FROM}, "pages": {"why": NOTE}, "pictures": {"shows": NOTE, "art": NOTE},
     "pieces": {"shows": NOTE, "how": "how the piece was made"}, "sum-names": {"means": NOTE},
     "poses": {"wants": "the drawing that would fit better, for the art tools"},
+    "scenes": {"wants": "the drawing that would fit better, for the art tools"},
     "spots": {"when": NOTE, "during": NOTE},
     "ui-words": {"where": NOTE, "serves": FROM, "from": FROM}, "targets": {"sure": "how sure the mapping was"},
     "acts-vocabulary": {"what": NOTE}, "effect-fields": {"why": NOTE},

@@ -10,6 +10,7 @@ from ashfall_app.design.conditions import ALWAYS, Atom, Cases, Condition, Fact, 
 from ashfall_app.design.effects import (Bound, CardTarget, Cause, ConsumerTarget, CrewTarget, Effect, Measured, PersonTarget, PlaceTarget,
                                         StateTarget)
 from ashfall_app.design.records import Answer, Beat, Blank, Line, Move, OnInstant, OnStage, PieceTarget, Question, Screen, Slot, StateDef
+from ashfall_app.design.sides import words
 
 type Said = dict[str, Any]
 
@@ -216,6 +217,8 @@ def fields(found: Mapping[str, object]) -> Any:
 def screen(s: Screen) -> Any:
     """With what its typed fields hold put back beside the spot it belongs to."""
     out = fields(s.fields) | full({"instead": cases(s.instead, "spot")})
+    if s.kind == "scenes":
+        out |= {side: cases(words(s.fields[side]), "state") for side in ("day", "night") if isinstance(s.fields[side], tuple)}
     for side, to in s.goes_with.items():
         what, name = (("person", to.person) if isinstance(to, PersonTarget) else ("piece", to.piece) if isinstance(to, PieceTarget)
                       else ("card", to.card))

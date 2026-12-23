@@ -44,7 +44,7 @@ export class Pictured {
     this.drawn.style.height = `${picture.height}px`;
     this.drawn.style.filter = lightFilter("none", DAYLIGHT[picture.light]);
     const stood = [
-      ...picture.pieces.map((p) => ({ x: p.x, y: p.y, src: this.art.piece(p.piece), who: null })),
+      ...picture.pieces.flatMap((p) => p.state === null ? [] : [{ x: p.x, y: p.y, src: this.art.piece(p.piece, p.state), who: null }]),
       ...picture.figures.map((f: Figure) => ({ x: f.x, y: f.y, src: this.art.figure(f.sprite, f.pose), who: f })),
     ].sort((a, b) => a.y - b.y);
     this.drawn.replaceChildren(image("ground", this.art.drawing(picture.drawing)), ...stood.map((s) => {

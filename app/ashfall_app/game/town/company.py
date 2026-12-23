@@ -12,7 +12,7 @@ from ...design.ids import PersonId
 from ...design.records import Company, PieceTarget, Screen
 from ...engine.core.ids import CardId
 from ..drawn import FigureView, PieceView
-from .figures import Stand, away, moved
+from .figures import Stand, States, away, moved
 from .pieces import spot_of
 
 STEP = 14
@@ -37,6 +37,9 @@ class Placed:
     """`figures.whereabouts`."""
     seats: Mapping[PersonId, Point]
     """Those who have one."""
+    states: States
+    """`figures.states_of` the scene records."""
+    side: str
     work: str | None
     _beside: Counter[Point] = field(default_factory=Counter[Point])
     _found: dict[Company, Point | None] = field(default_factory=dict[Company, Point | None])
@@ -88,6 +91,11 @@ class Placed:
         return tuple(FigureView(person, got.piece, got.pose, *at) for person, got, at in found if at is not None)
 
     def pieces(self) -> tuple[PieceView, ...]:
-        found = ((record, self.piece(ident)) for ident, record in self.scene.items())
-        return tuple(sorted((PieceView(str(record.fields["piece"]), *at) for record, at in found if at is not None),
-                            key=lambda p: (p.y, p.x)))
+        """One whose row shows nothing now isn't drawn, but what goes with it still has its place."""
+        out: list[PieceView] = []
+        for ident, record in self.scene.items():
+            at, cases = self.piece(ident), self.states.get((ident, self.side))
+            state = None if cases is None else first(cases, self.facts.holds)
+            if at is not None and (cases is None or state is not None):
+                out.append(PieceView(str(record.fields["piece"]), state, *at))
+        return tuple(sorted(out, key=lambda p: (p.y, p.x)))
