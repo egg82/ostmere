@@ -328,7 +328,9 @@ def pages(save: Save) -> list[tuple[str, str, bool]]:
 
 def day_number(play: str) -> None:
     """Record 40. A dawn in the opening counts for nothing, and a page keeps its title, its id and its mark over the move."""
-    was = looked_in(before(play))
+    was = before(play)
+    read = {b.id: Since(0, 1) for b in made().beats.values() if b.stretch == "i-0" and b.id != "t_h1"}
+    was = looked_in(replace(was, story=replace(was.story, seen={**was.story.seen, **read})))
     assert was.story.journal and [title for _, title, _ in pages(was)] == ["Day 1"]
     was = look(was, Look(read=frozenset(LineKey(p) for p, _, _ in pages(was))), frozenset())
     now = over(was)
