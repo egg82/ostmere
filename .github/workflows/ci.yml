@@ -2,8 +2,9 @@
 # budget in docs/engineering.md ("Scope and test budget"): the suite, pyright, the client, the engine checks, the app
 # image and the opening's smoke route. A pull request that changes only docs runs `docs`, the tests that read them. On
 # main, once everything is green and the last nightly passed, `release` tags the image already pushed by digest: `dev`
-# and `main-<sha8>-<commit-timestamp>`, the tag Flux image automation sorts on. Pull requests, and pushes to `reset` (the
-# branch the new game is built on, issue 949), build the image and push nothing.
+# and `main-<sha8>-<commit-timestamp>`, the tag Flux image automation sorts on. A push to `reset` (the branch the new game is
+# built on, issue 949) that is green pushes `reset-<sha8>-<commit-timestamp>` to GHCR alone, for a test site of its own. Pull
+# requests build the image and push nothing.
 #
 # Images go to Docker Hub (`docker.io/<vars.DOCKERHUB_USERNAME>/ostmere`, logged in with `secrets.DOCKERHUB_TOKEN`) and
 # GHCR (`ghcr.io/<owner>/ostmere`, logged in with GITHUB_TOKEN).
@@ -464,6 +465,50 @@ jobs:
             docker buildx imagetools create -t "$repo:dev" -t "$repo:$TAG" "$repo@$DIGEST"
           done
           echo "released $TAG"
+
+  # The new game's image, for its own test site only: `reset-<sha8>-<commit-timestamp>` on GHCR. The live site's Flux policy takes
+  # only `^main-[0-9a-f]+-(?P<ts>\d+)$`, and this job never writes `dev` or `main-`. The layers come from app-image's cache.
+  reset-image:
+    if: >-
+      always() && github.event_name == 'push' && github.ref == 'refs/heads/reset'
+      && needs.ci-ok.result == 'success' && needs.app-image.result == 'success'
+    needs: [ci-ok, app-image]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 7
+      - name: Name the tag and write the dev log
+        id: tag
+        run: |
+          echo "short=${GITHUB_SHA::8}" >> "$GITHUB_OUTPUT"
+          echo "tag=reset-${GITHUB_SHA::8}-$(git show -s --format=%ct HEAD)" >> "$GITHUB_OUTPUT"
+          mkdir -p app/ashfall_app/build
+          git log -6 --format='%cs %s' > app/ashfall_app/build/changes.txt
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: app
+          build-contexts: |
+            reset=content/reset
+            pieces=tools/scene/pieces
+          file: app/Containerfile
+          platforms: linux/amd64
+          build-args: |
+            BUILD_VERSION=${{ steps.tag.outputs.short }}
+            BUILD_RELEASE=${{ github.run_number }}
+          push: true
+          tags: ${{ env.GHCR_REPO }}:${{ steps.tag.outputs.tag }}
+          cache-from: type=gha
 
   # After a push to main releases: is the scene art served live the art this sha's generator builds? Art is seeded by
   # hand (app/tools/seed_assets.sh), so a merge that changes tools/scene changes nothing live until someone reseeds. The
