@@ -8,12 +8,13 @@ from ashfall_app.economy.cards import send
 from ashfall_app.economy.state import Day, Queued, Rule, StoreLevel, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from tests.economy.hands.test_hands import CUT, DIG, mix, on, town
-from tests.economy.hands.test_queue import ONCE, RACK, REST, run
+from tests.economy.hands.test_queue import RACK, REST, run
 from tests.economy.small import HOUR, OPEN, Played, small, there, through
 from tests.economy.towns import units
 
+THRICE = replace(REST, id=CardId("thrice"), stages=3)
 LATER = replace(REST, id=CardId("later"), stretch=DIG.stretch)
-MADE = small(cards=(DIG, CUT, REST, RACK, ONCE, LATER))
+MADE = small(cards=(DIG, CUT, REST, RACK, THRICE, LATER))
 SHARED = CardId("rest")
 
 
@@ -34,7 +35,7 @@ def test_its_share_works_its_bar_with_no_tap_and_starts_the_next() -> None:
     assert (stage(loop, "rest"), there(loop.economy, "stone") * 2) == (2, 9), "a bar of two hours takes four at half of the hands"
 
 
-@pytest.mark.parametrize("card", ["once", "later"])
+@pytest.mark.parametrize("card", ["thrice", "later"])
 def test_a_card_with_a_count_and_one_after_the_opening_wait_for_a_tap(card: str) -> None:
     assert stage(through(halved(card), 9 * HOUR), card) == 0
 
