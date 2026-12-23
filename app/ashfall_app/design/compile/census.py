@@ -22,7 +22,7 @@ CARRIED = {
     "offers": "id when who place told holds pick again answers[].* change.until change.answers[].* left.sets.* left.soon "
               "left.cost.* left.gives[].when left.gives[].what left.gives[].each left.gives[].amount",
     "answer": "id card when counts sets.* cost.* cost[].when cost[].cost.* grey grey[].when grey[].line gives[].when "
-              "gives[].what gives[].each gives[].amount claimed_by",
+              "gives[].what gives[].each gives[].amount claimed_by queues",
     "play": "id when kind stages place inputs.* inputs[].when inputs[].inputs.* work_hh work_hh[].when work_hh[].work_hh skill "
             "skill[].when skill[].skill hours_out hours_out[].when hours_out[].hours needs[].stage needs[].until pays[].when "
             "pays[].stage pays[].amount pays[].acts.* brings.* marks[].when marks[].sets.* outcomes[].id outcomes[].when "

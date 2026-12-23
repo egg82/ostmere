@@ -69,7 +69,7 @@ class Questions:
         return Answer(AnswerId(r["id"]), tuple(LineKey(i) for i in r["card"]), self.src.when(r.get("when")), greys,
                       self.cost(f"{question}/{prefix}{r['id']}", r.get("cost")), self.src.moves(r), read_sets(r["sets"]),
                       r.get("counts") == "no" or r["id"] == "no",
-                      self.src.rate(at, r["claimed_by"]) if "claimed_by" in r else None)
+                      self.src.rate(at, r["claimed_by"]) if "claimed_by" in r else None, tuple(CardId(c) for c in r.get("queues", ())))
 
     def question(self, at: str, r: Json) -> Question:
         src, name, left = self.src, r["id"], r["left"]
