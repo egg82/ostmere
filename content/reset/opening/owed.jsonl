@@ -25,7 +25,6 @@
 {"kind": "stores", "id": "walk_out", "field": "cap_items", "value": 75, "part": "F1d"}
 {"kind": "cards", "id": "stand_up", "field": "site", "value": {"no_site": "the player stands up, looks round and searches a coat where they lay in the ruin, before any camp is built; no layer marks the spot"}, "part": "F1h"}
 {"kind": "cards", "id": "stand_up", "field": "presentation", "value": "narrative", "part": "F1h"}
-{"kind": "cards", "id": "stand_up", "field": "glows", "value": true, "part": "F1h"}
 {"kind": "cards", "id": "look_around", "field": "site", "value": {"no_site": "the player stands up, looks round and searches a coat where they lay in the ruin, before any camp is built; no layer marks the spot"}, "part": "F1h"}
 {"kind": "cards", "id": "look_around", "field": "presentation", "value": "narrative", "part": "F1h"}
 {"kind": "cards", "id": "search_coat", "field": "site", "value": {"no_site": "the player stands up, looks round and searches a coat where they lay in the ruin, before any camp is built; no layer marks the spot"}, "part": "F1h"}
@@ -49,7 +48,6 @@
 {"kind": "cards", "id": "ring_it", "field": "presentation", "value": "narrative", "part": "F1h"}
 {"kind": "cards", "id": "strike_fire", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
 {"kind": "cards", "id": "strike_fire", "field": "presentation", "value": "narrative", "part": "F1h"}
-{"kind": "cards", "id": "strike_fire", "field": "glows", "value": true, "part": "F1h"}
 {"kind": "cards", "id": "knap_edge", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
 {"kind": "cards", "id": "knap_edge", "field": "presentation", "value": "narrative", "part": "F1h"}
 {"kind": "cards", "id": "roast_roots", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
@@ -107,7 +105,6 @@
 {"kind": "cards", "id": "n1_walk_ridge", "field": "twin_of", "value": "walk_ridge", "part": "F1g"}
 {"kind": "cards", "id": "give_stool", "field": "site", "value": {"layer": "stool"}, "part": "F1h"}
 {"kind": "cards", "id": "give_stool", "field": "presentation", "value": "narrative", "part": "F1h"}
-{"kind": "cards", "id": "give_stool", "field": "glows", "value": true, "part": "F1h"}
 {"kind": "cards", "id": "make_room", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
 {"kind": "cards", "id": "make_room", "field": "presentation", "value": "narrative", "part": "F1h"}
 {"kind": "cards", "id": "build_shelter", "field": "site", "value": {"layer": "n1_shelter"}, "part": "F1h"}

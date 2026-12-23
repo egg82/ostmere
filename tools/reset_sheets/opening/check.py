@@ -51,7 +51,7 @@ def _elsewhere(sheet: Sheet, root: Path) -> Iterator[str]:
     yield from (f"{kind}.jsonl is for the opening alone" for kind in (*OWN, *LENT) if f"{kind}.jsonl" in there)
     if "second_day" in sheet.head:
         yield "`second_day` is for the opening alone"
-    for kind, field in (("play", "passes"), ("rates", "same_pace")):
+    for kind, field in (("play", "passes"), ("play", "glows"), ("rates", "same_pace")):
         yield from (f"{kind} {r['id']}: `{field}` is for the opening alone" for r in sheet[kind] if field in r)
 
 
@@ -62,6 +62,8 @@ def _opening(sheet: Sheet, names: Names, ids: Ids, root: Path) -> Iterator[str]:
     yield from (f"beat {b['id']} lands now, so it can't be at_once or repeat" for b in sheet["beats"] if b["lands"] == "now" and (b.get("at_once") or b.get("repeats")))
     for card in sheet["play"]:
         yield from (f"card {card['id']}: {w}" for w in _passes(card))
+        if card.get("glows", True) is not True:
+            yield f"card {card['id']}: `glows` can only be true"
     for rate in sheet["rates"]:
         yield from (f"rate {rate['id']}: {w}" for w in _rate(rate, ids))
     for kind, name, check in (("opens", "id", _opens), ("thresholds", "state", _level), ("needs", "need", _need), ("carried", "id", _carried)):

@@ -84,6 +84,7 @@
     "one_tap": "start",
     "blocked": null,
     "queue_as": null,
+    "glows": true,
     "opens_at": null
    },
    {
@@ -149,6 +150,7 @@
      "waits_for": []
     },
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -213,6 +215,7 @@
      ]
     },
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    }
   ],

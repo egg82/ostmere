@@ -160,7 +160,7 @@ def card(c: Card) -> Said:
         "again": again if isinstance(again, str | None) else when(again),
         "takes_over": [{"when": when(w), "card": i} for w, i in c.takes_over], "lands": "light" if c.at_dawn else None,
         "crosses": c.crosses, "street": c.street, "heat": "full" if c.full_heat else None, "at_once": c.at_once,
-        "spot": drawn(c.spot), "lesson": c.lesson, "passes": c.passes, **_doer(c), **_left(c)}
+        "spot": drawn(c.spot), "lesson": c.lesson, "passes": c.passes, "glows": c.glows, **_doer(c), **_left(c)}
 
 
 def crew(c: Crew) -> Said:

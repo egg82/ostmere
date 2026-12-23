@@ -849,6 +849,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -885,6 +886,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -921,6 +923,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -958,6 +961,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -996,6 +1000,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -1033,6 +1038,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -1067,6 +1073,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    }
   ],

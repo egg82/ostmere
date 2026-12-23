@@ -103,6 +103,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -157,6 +158,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": "tap",
+    "glows": false,
     "opens_at": null
    },
    {
@@ -211,6 +213,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": "run",
+    "glows": false,
     "opens_at": null
    },
    {
@@ -265,6 +268,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": "tap",
+    "glows": false,
     "opens_at": 17285400
    },
    {
@@ -319,6 +323,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": "tap",
+    "glows": false,
     "opens_at": null
    },
    {
@@ -373,6 +378,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -427,6 +433,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -481,6 +488,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -535,6 +543,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -589,6 +598,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -643,6 +653,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -697,6 +708,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -751,6 +763,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -805,6 +818,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -859,6 +873,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -913,6 +928,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -967,6 +983,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -1021,6 +1038,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -1075,6 +1093,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -1129,6 +1148,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -1183,6 +1203,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -1237,6 +1258,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -1291,6 +1313,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    },
    {
@@ -1345,6 +1368,7 @@
     "one_tap": null,
     "blocked": null,
     "queue_as": null,
+    "glows": false,
     "opens_at": null
    }
   ],

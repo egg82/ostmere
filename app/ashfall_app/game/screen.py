@@ -153,6 +153,8 @@ class CardView:
     """What a tap would be refused with now, for a card of the opening that waits for one. None: the tap is taken, or there is none."""
     queue_as: Queueing | None = None
     opens_at: int | None = None
+    glows: bool = False
+    """It is the one card that the page marks as the next to tap."""
 
 
 @dataclass(frozen=True)

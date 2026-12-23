@@ -28,12 +28,12 @@ def line_held(town: Town, card: Card) -> CardId | None:
 def cuts_in(town: Town, card: Card) -> bool:
     """A tap of it takes the hands from the card that has them. A card that glows is to cut in here too, once a card can glow (F1h)."""
     busy = busy_with(town)
-    if busy is None or busy == card.id or not _ready(town, card):
+    if busy is None or busy == card.id or not ready(town, card):
         return False
     return cures_shown(town, card) and not cures_shown(town, town.plan.catalogue.cards[busy])
 
 
-def _ready(town: Town, card: Card) -> bool:
+def ready(town: Town, card: Card) -> bool:
     """A tap of it would have the hands, were they free."""
     if card.standing:
         return can_begin(town, card.id)
