@@ -18,7 +18,7 @@ def gated(at: str, rows: Rows, text: str) -> Any:
     return every(("atom", f"opened:{at}"), condition(text), ("not", condition(ends)))
 
 
-def carried(rows: Rows, made: Catalogue, _: Rows) -> Iterable[Pair]:
+def carried(rows: Rows, made: Catalogue, _stretches: Rows) -> Iterable[Pair]:
     for (at, r), c in zip(rows, made.carried, strict=True):
         got = {"stretch": c.stretch, "keeps": c.keeps.value, "id": c.id, "to": c.to, "amount": c.amount, "back": list(c.back), "leaves": c.leaves,
                "until": c.until and back.when(c.until)}
@@ -26,7 +26,7 @@ def carried(rows: Rows, made: Catalogue, _: Rows) -> Iterable[Pair]:
         yield f"{at}/{c.id}", full(want), full(got)
 
 
-def thresholds(rows: Rows, made: Catalogue, _: Rows) -> Iterable[Pair]:
+def thresholds(rows: Rows, made: Catalogue, _stretches: Rows) -> Iterable[Pair]:
     assert len(rows) == len(made.levels)
     for _, r in rows:
         level = made.levels[StateId(r["state"])]
@@ -35,7 +35,7 @@ def thresholds(rows: Rows, made: Catalogue, _: Rows) -> Iterable[Pair]:
         yield r["state"], said("thresholds", r), full(got)
 
 
-def opens(rows: Rows, made: Catalogue, _: Rows) -> Iterable[Pair]:
+def opens(rows: Rows, made: Catalogue, _stretches: Rows) -> Iterable[Pair]:
     found = [("store", i, when) for i, when in made.opens.stores.items()] + [("skill", i, when) for i, when in made.opens.skills.items()]
     for (_, r), (kind, name, when) in zip(rows, found, strict=True):
         yield name, said("opens", r), full({"id": name, "kind": kind, "when": back.when(when)})
