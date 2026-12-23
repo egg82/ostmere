@@ -68,8 +68,6 @@ def kind(effect: Effect) -> str | None:
         return "after"
     if effect.unit is not None and not spoils(effect):
         return effect.unit
-    if effect.person is not None and effect.per is not Per.EACH:
-        return "person"
     if effect.held_in is Holder.CELLAR:
         return None
     if not town_stores(effect):

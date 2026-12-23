@@ -10,7 +10,7 @@ from ashfall_app import catalogue_file
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.codec import dump
 from ashfall_app.design.effects import Do, Effect, Holder, On, Per
-from ashfall_app.design.ids import EffectId, PersonId, StateId
+from ashfall_app.design.ids import EffectId, StateId
 from ashfall_app.economy import plan
 from ashfall_app.economy.owners import OWED, lacking, owing
 from ashfall_app.economy.plan import NOT_THE_TOWNS, OWED_RATES, Plan, handed, town_stores
@@ -103,10 +103,9 @@ def test_nothing_that_is_owed_fires(made: Catalogue) -> None:
 
 @pytest.mark.parametrize(("of", "says"), [
     (replace(rate("a", On.CAP, "fat", 9, Per.STANDING, unit="meals"), held_in=Holder.CELLAR), "meals"),
-    (rate("a", On.STORE, "fat", Fraction(1, 2), Per.ONCE, Do.TIMES), "level"),
-    (replace(rate("a", On.STORE, "fat", 1), person=PersonId("a")), "person")])
+    (rate("a", On.STORE, "fat", Fraction(1, 2), Per.ONCE, Do.TIMES), "level")])
 def test_a_rate_that_would_be_read_as_another_is_owed(of: Effect, says: str) -> None:
-    """A cellar's room in meals would be read as items, a part of a store as items, and one person's rate as everybody's."""
+    """A cellar's room in meals would be read as items, and so would a part of a store."""
     assert dict(owing(small(of))) == {(of.on, says): 1}
 
 
