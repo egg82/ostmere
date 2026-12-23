@@ -4,6 +4,7 @@ import { el, keyed } from "../../ui/dom";
 import { itemsNeeded } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "../work/doing";
+import { canMake, newRule } from "./rulenew";
 import { ruleRow, type RuleRow } from "./rulerow";
 import { setRules, type Rule } from "./ruleset";
 
@@ -33,16 +34,18 @@ export function ruleList(ctx: ScreenContext): { node: HTMLElement; draw(view: Vi
   let rows = new Map<string, RuleRow>();
   let owner = "";
   const send = (rules: Rule[]): void => { void doing.ask(setRules(owner, rules)); };
-  node.append(title, list, doing.said);
+  const make = newRule(ctx, send);
+  node.append(title, list, make.node, doing.said);
   return {
     node,
     draw: (view, day) => {
       doing.draw(view);
-      if (owner !== day.owner) doing.forget();
+      if (owner !== day.owner) { doing.forget(); make.close(); }
       owner = day.owner;
-      node.hidden = day.rules.length === 0;
+      node.hidden = day.rules.length === 0 && !canMake(view, day);
       if (node.hidden) return;
       title.textContent = ctx.word("rules");
+      make.draw(view, day);
       const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
       const keys = keysOf(day.rules);
       rows = keyed(list, day.rules.map((rule, at) => ({ rule, at })), ({ at }) => `${owner} ${keys[at]!}`, rows, () => ruleRow(ctx, send));
