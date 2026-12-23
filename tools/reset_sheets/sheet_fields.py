@@ -8,6 +8,7 @@ from pathlib import Path
 from sheet_model import Record, Sheet, change_of, shared
 from sheet_pieces import problems as pieces
 from sheet_places import problems as places
+from sheet_sources import problems as sources
 from sheet_standing import problems as standing
 
 OPEN: dict[str, set[None]] = {"per": {None}, "scope": {None}}
@@ -28,7 +29,7 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
     out += _before(sheets)
     ui = shared(root, "ui-words")
     out += twice(ui)
-    return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root) + places(sheets, root)
+    return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root) + places(sheets, root) + sources(sheets, ui)
 
 
 def twice(ui: list[Record]) -> Iterator[str]:
