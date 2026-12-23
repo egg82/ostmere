@@ -159,8 +159,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   `when`, with `grey` naming the line shown while it can't be picked, or a list of `{"when", "line"}`: the first that holds is
   shown, and with none the answer isn't on screen at all. The game greys an answer the player can't pay for by itself.
 - `who` is who asks the question, not everybody who speaks in the replies.
-- `left` is what happens if the player goes past it a day after its card was on screen (GA2), and it has its own
-  reaction. `"left": null` is for the few that are never left, and then `holds` names the line that says what waits.
+- `left` is what happens if the player goes past it (GA2), and it has its own reaction. It counts from the first time the question was opened. A visit a day or more later still shows it, and if that visit ends with no answer it is left as the next one opens. A visit that is `just_back` doesn't count as going past it, and a question never opened is never left. `"left": null` is for the few that are never left, and then `holds` names the line that says what waits.
   One of these goes from the screen unanswered if its `when` stops holding, as the deer do when the season turns.
 - A question whose `when` stops holding leaves the screen unanswered, and its day for `left` starts again when it comes back.
   Another question opening never takes it off: once it's on screen, `open:` in its `when` (or in a state its `when` reads) counts as no.
@@ -173,11 +172,12 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `"soon": true` on `left`: left as soon as the player has looked in and gone past it, not a day later. For a question that can't wait for morning.
 - `told` is the line that says something follows (S23). It never says what.
 - `change` lists what the answer can be changed to, in the same shape and with its own `cost`, and `until` is the condition under which it still can be, once the question is answered (GB12): it means *while*. Somebody remarks the first time.
+  A change to what already stands is refused: one whose every plain value in `sets` is so now, with no `"+1"` compared.
 - A later stretch shuts an older one's questions and cards with `closes` in its `stretch.json`: a list of `{"when", "offers", "cards", "talk"}`. While
   the `when` holds, those questions aren't asked and their answers can't be changed, and those cards aren't on screen. Whoever is already out on one finishes it, and a card with no stages ends after that trip. Never the older sheet's own `until`, which can't name a later one.
   `talk` is a list of earlier stretches, and none of their chatter, nags, journal pages or screen notes plays while the `when` holds. Use it when a
   season comes round again, or the older talk is no longer true.
-- `again` is a condition that asks an answered question once more, with the same answers. The first answer stands until a new one
+- `again` is a condition that asks an answered question once more, with the same answers. If it stops holding first, the question goes from the screen as any other does. The first answer stands until a new one
   is given, and going past the second asking changes nothing.
 - `"counts": "no"` marks an answer that turns down what somebody asked for or offered. An answer whose id is `no` counts as one without it, `left` is left, and every other answer is a yes.
 - `"pick": true` marks a question that only picks a path. The close's count of answers leaves it out. Each other question counts once, by its last answer.
@@ -196,6 +196,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - Spoiling is taken at dawn, from what the night's use has left and before the night's income arrives. Where two such rates act on the same food the larger is used, and they never add up. One that is `per: season` is taken once in each season its `when` names, at the first dawn it holds.
 - What hurts, marks or cracks is rolled once for each dawn after a day the player looked in, and never for days away.
 - `after` on a rate that pays once is `{"rate", "days"}`: it pays at that many dawns after the hours of the rate it names, one of the same sheet, are worked off.
+- `every` in a rate's `acts` is for one that comes round at more than a dawn: `"per": "day", "every": 2` acts at every second dawn. Marian's trips are counted from `seen:charcoal_down` whatever is answered later, and she makes them only while she is at the patch, in town or at the post.
 - `days` is for how many days a rate acts from when its `when` first holds, once in the game. Days while the `when` doesn't hold aren't used up.
 - `from` on a rate names the store it comes out of, or what supplies an amount that is `game`. `pool` names the rate that says how much this one can move in all, as on a standing card.
 - A `floor` is the least a store is drawn down to. Only `r_feast_reserve` may go under one, and the working on the wolves under `r_hair_hold`.
@@ -214,6 +215,9 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `inputs` is what each stage takes and `work_hh` the building itself, in hand-hours a stage. Gathering is worked out from the
   inputs at the rates in `numbers/units.md`. Where the price depends on something, `inputs` is a list of `{"when", "inputs"}`: the
   first that holds is used and the last is `always`. `work_hh` and `skill` may be lists of `{"when", "work_hh"}` and `{"when", "skill"}`, read the same way, and a stage with no work and no price is done at once. `"stages": null` can be done as often as the player likes, and `brings` says what for. The player can take its people off it between one trip and the next.
+- Where two builds want the same store and it can't pay both, the one higher in the mix is paid first. They start in story order, and the player can move them.
+- What a party eats is part of the card's price, with whatever a rate adds to it. It is taken as they leave, by the settings of that moment, and a party that can't pay doesn't go.
+- A card with stages whose `crew` is the player waits for their tap, even with no work and no price.
 - `needs` is a list of `{"stage", "until"}`: that stage doesn't start until its condition holds, such as a question being answered. The
   card stays on screen and says so.
 - `pays` is a list of `{"what", "amount"}`. An amount nobody has worked out is `null`, with a gap, never a guess.
@@ -221,6 +225,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `lands: "light"` on a card: nobody works on it. It is done, once, as the first visit after a night has passed opens, after what was left is settled and before that visit's scenes are picked, and reads everything as it stands then.
 - `again` on a card is what starts it afresh: `night`, `season:<name>` (each turn into that season), or a condition (each time it comes to hold). Its stages go back to nothing and so do `done:` and `sent:`, but `days:` still counts from the last time it was finished. `night` is one try a night: once the card is done and a dawn has come since somebody was sent, it starts afresh if its `when` holds. If it doesn't, the card stays done and is looked at again at every dawn after, so a hunt that waits for an arm to heal comes back.
   What its marks and outcomes set stays. (`play` does such a card once.)
+  A card that is unfinished when its season comes round starts afresh too. What its open stage had been given, goods and hours, counts toward the first stage, and anybody out on it finishes that trip first.
 - `takes_over` on a card is a list of `{"when", "card"}`: while the `when` holds, this card closes the older one where it stands, and the same people go on with it at once, with nobody picked.
 - `"heat": "full"` marks a smithing card that makes something out of iron. While the working gives the forge only its lesser need, the card doesn't start its next stage, and says why. A stage under way is finished. (`play` doesn't enforce this.)
 - `"crosses": true` is on every card whose people go over the flats and back. A walk, a crossing and a job over there all mean a card that has it. Its `hours_out` is only the time over there, and the rates on the crossing add the flats, once for the card. Two walks in IV-1, `city_walk` and `street_walk`, come before iv-2's `r_trip` and hold their own crossing: each has the 12 hours over, and the 12 home are in `city_day` and `street_back`. Either walk is 48 in all. A card for people who are over there already, such as `gate_day`, `nest_again` or an unpicking, doesn't have it. `street` is the warm street that a card's work is in,
