@@ -12,5 +12,5 @@
 {"id": "snd_dance_bare", "when": "seen:last_dance & walter_is!=town", "sound": "singers and feet on boards", "piece": "women_singing", "asset": "women_singing", "why": "last_dance", "plays": "once"}
 {"id": "snd_string", "when": "string_broke", "sound": "a fiddle string breaking", "piece": "string_break", "asset": "string_break", "why": "last_dance", "plays": "once"}
 {"id": "snd_board", "when": "seen:who_stands", "sound": "a board taken down, and chalk", "piece": "board_and_chalk", "asset": "board_and_chalk", "why": "who_stands", "plays": "once"}
-{"id": "snd_gate_early", "when": "seen:walk_out", "sound": "a wooden gate opening, and feet on ash; only the gate where nobody was placed", "piece": ["gate_open_feet", "feet_on_ash"], "asset": "gate_open_feet", "why": "walk_out", "plays": "once"}
+{"id": "snd_gate_early", "when": "seen:walk_out", "sound": "a wooden gate opening, and feet on ash; only the gate where nobody was placed", "piece": ["gate_open_feet", "feet_on_ash"], "asset": ["gate_open_feet", "feet_on_ash"], "why": "walk_out", "plays": "once"}
 {"id": "snd_broom", "when": "seen:light_eve", "sound": "a broom on a yard", "piece": "broom", "asset": "broom", "why": "light_eve", "plays": "once"}
