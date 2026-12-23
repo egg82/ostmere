@@ -82,6 +82,8 @@ class Ended(Wire):
     """Null for a job with one way to end, or where the sheets have no words for how it did."""
     lines: list[Line]
     hurts: list[Hurt]
+    replaced: bool
+    """No longer at the top of the work page: a scene's line or a later job's words have its place. Its card still tells it."""
 
 
 class Note(Wire):

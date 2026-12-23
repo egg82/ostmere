@@ -145,6 +145,8 @@ class View:
     scene: SceneView | None
     end: EndView | None
     ended: tuple[EndedView, ...]
+    top_line: Spoken | None
+    """The last scene's last line, while it came after every card's words: the top of the opening's work page."""
     talk: tuple[Spoken, ...]
     """This visit's talk, nag and raid lines. Nothing says which is which, because they look the same (SC49)."""
     notes: tuple[NoteView, ...]

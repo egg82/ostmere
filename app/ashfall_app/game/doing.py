@@ -31,6 +31,7 @@ from .calendar import since
 from .going import kept
 from .joint import facts_of, settled
 from .known import Seam
+from .page import read
 from .save import Save
 from .show.desk import desk
 from .show.party import unnamed
@@ -120,10 +121,12 @@ def _paid(town: Town, name: BillId) -> Change | Refusal:
 
 
 def _shown(save: Save, catalogue: Catalogue, action: SceneShown, seam: Seam) -> Given | Refusal:
-    if all(scene.beat != action.beat for scene in save.story.unshown):
+    scene = next((s for s in save.story.unshown if s.beat == action.beat), None)
+    if scene is None:
         return Refusal(Why.GONE)
     told = steps.shown(save.story, catalogue, facts_of(save, catalogue, seam), action.beat, since(save.calendar))
-    return Given(settled(replace(save, story=told.story), catalogue, seam), told.lines)
+    page = read(save.page, scene.beat, scene.lines, {s.beat for s in told.story.unshown})
+    return Given(settled(replace(save, story=told.story, page=page), catalogue, seam), told.lines)
 
 
 def _setting(save: Save, catalogue: Catalogue, action: ChangeSetting, seam: Seam) -> Given | Refusal:

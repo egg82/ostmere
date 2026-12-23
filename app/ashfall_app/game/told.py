@@ -108,6 +108,8 @@ class EndedView:
     outcome: OutcomeId | None
     lines: tuple[Spoken, ...]
     hurts: tuple[HurtView, ...]
+    replaced: bool = False
+    """It is no longer at the top of the work page (ruling 559). Its card still tells it."""
 
 
 @dataclass(frozen=True)

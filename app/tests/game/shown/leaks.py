@@ -132,7 +132,8 @@ def _told(save: Save, held: bool) -> list[Said]:
     ended = [s for e in last.ended if e.result.after not in unread for s in e.result.lines]
     first = min((s.dawn for x in save.story.unshown for s in x.lines), default=save.calendar.days + 1)
     book = [s for s in (*save.story.journal, *(n.said for n in save.page.notes)) if s.dawn < first]
-    return [*(scene.lines if scene else ()), *last.coming_home, *ended, *(() if held else last.talk), *book]
+    top = (save.page.top_line,) if save.page.top_line else ()
+    return [*(scene.lines if scene else ()), *last.coming_home, *ended, *top, *(() if held else last.talk), *book]
 
 
 def _card_on(save: Save, catalogue: Catalogue, facts: Facts, card: CardId) -> bool:

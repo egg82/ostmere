@@ -1,10 +1,10 @@
 """What the save keeps for the page alone, so that a reload shows it again: what the player has opened, read or dismissed, and what
 the last visit told. No rule reads it, and changing it isn't an action: it doesn't move Save.actions (EN78). A scene that was
 picked and not yet read to its end is in Story.unshown."""
-from collections.abc import Mapping
+from collections.abc import Mapping, Set
 from dataclasses import dataclass, field, replace
 
-from ..design.ids import PersonId, PlaceId
+from ..design.ids import BeatId, PersonId, PlaceId
 from ..economy.state import Hurt
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
 from ..story.state import Result, Said
@@ -17,6 +17,8 @@ class Ended:
     result: Result
     hurts: tuple[Hurt, ...]
     """Who was hurt as it ended, and until when."""
+    replaced: bool = False
+    """A scene's line or a later card's words have taken its place at the top of the work page (ruling 559)."""
 
 
 @dataclass(frozen=True)
@@ -76,6 +78,8 @@ class Page:
     unheard: frozenset[LineKey] = frozenset()
     """The lines of `last` that the page hasn't said it has shown: the coming home's, and those of `talk` that answered an action. A new
     visit doesn't put them away."""
+    top_line: Said | None = None
+    """The last line of the newest scene read, while no card has finished with words since. A new visit doesn't put it away."""
 
 
 def looked(page: Page, look: Look, dismissed: frozenset[LineKey] = frozenset(), shown: frozenset[LineKey] = frozenset()) -> Page:
@@ -98,8 +102,26 @@ def told(page: Page, began: bool, more: LastVisit, notes: tuple[Said, ...] = ())
     unheard = page.unheard
     if more.coming_home:
         unheard = unheard - {s.line for s in was.coming_home} | {s.line for s in more.coming_home}
-    last = LastVisit(more.coming_home or was.coming_home, was.ended + more.ended, was.talk + more.talk)
-    return replace(page, last=last, unheard=unheard, notes=page.notes + tuple(Note(n) for n in notes))
+    ended, top = was.ended, page.top_line
+    if any(_worded(e) for e in more.ended):
+        ended, top = tuple(replace(e, replaced=True) for e in ended), None
+    last = LastVisit(more.coming_home or was.coming_home, ended + more.ended, was.talk + more.talk)
+    return replace(page, last=last, top_line=top, unheard=unheard, notes=page.notes + tuple(Note(n) for n in notes))
+
+
+def _worded(ended: Ended) -> bool:
+    return any(s.text for s in ended.result.lines)
+
+
+def read(page: Page, beat: BeatId, lines: tuple[Said, ...], unread: Set[BeatId]) -> Page:
+    """A scene's last line has been on screen. What cards said before it is replaced; what is told after it, and so came later, is not.
+    `unread` are the scenes still to be read."""
+    line = next((s for s in reversed(lines) if s.text), None)
+    if line is None:
+        return page
+    later = any(e.result.after == beat and _worded(e) for e in page.last.ended)
+    ended = tuple(e if e.result.after in unread else replace(e, replaced=e.result.after != beat) for e in page.last.ended)
+    return replace(page, last=replace(page.last, ended=ended), top_line=None if later else line)
 
 
 def replied(page: Page, lines: tuple[Said, ...]) -> Page:

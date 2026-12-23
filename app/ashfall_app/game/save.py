@@ -8,7 +8,7 @@ from ..story.state import Story
 from .calendar import Calendar
 from .codec import Codec, Json, ShapeError, codec
 from .page import Page
-from .versions import SAVE_FORMAT, STEPS, upgraded
+from .versions import SAVE_FORMAT, STEPS, defaulted, upgraded
 
 TAGS = (
     (CardShare, "card"), (MixShare, "mix"),
@@ -54,7 +54,7 @@ def encode(save: Save) -> str:
 def decode(text: str) -> Save:
     """Raises SaveFormatError. An id the catalogue has lost is kept as it is, and nothing reads it."""
     try:
-        return save_codec().read(upgraded(document(text), STEPS, SAVE_FORMAT), "save")
+        return save_codec().read(defaulted(upgraded(document(text), STEPS, SAVE_FORMAT)), "save")
     except ShapeError as e:
         raise SaveFormatError(str(e)) from e
 
