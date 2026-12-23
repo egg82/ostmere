@@ -1,6 +1,6 @@
 {"id": "nails", "kind": "item", "text": "nails", "comes_by": "scene", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#store_nails"}
 {"id": "flint", "kind": "item", "text": "flint", "comes_by": "scene", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#store_flint"}
-{"id": "camp", "kind": "item", "text": "Camp", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#store_camp"}
+{"id": "camp", "kind": "item", "text": "Camp", "comes_by": "job", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#store_camp"}
 {"id": "wire", "kind": "item", "text": "wire", "comes_by": "scene", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#store_wire"}
 {"id": "tinder_fungus", "kind": "item", "text": "tinder fungus", "comes_by": "scene", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#store_tinder_fungus"}
 {"id": "catch", "kind": "item", "text": "catch", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#store_catch", "comes_by": "job"}
