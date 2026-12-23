@@ -70,7 +70,10 @@ class SeasonClock:
     ends_dawn: int | None
     """The dawn a sign's count runs out, None before a sign."""
     phase: Season
+    """HELD with an `ends_dawn`: the count sits on its last day, for a scene of the old season or for the player."""
     turns: int
+    looked_in: int
+    """The last day before this one that somebody looked in on, by the count in `Since.dawn`."""
 
 
 @dataclass(frozen=True)
