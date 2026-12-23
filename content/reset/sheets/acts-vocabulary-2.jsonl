@@ -101,7 +101,6 @@
 {"field": "scope", "value": "door_lamp", "what": "the states i-5 id"}
 {"field": "scope", "value": "door_way", "what": "the states ii-7 id"}
 {"field": "scope", "value": "draught", "what": "the play iii-3 id"}
-{"field": "scope", "value": "drawn from the cellar in all", "what": "only drawn from the cellar in all"}
 {"field": "scope", "value": "drift", "what": "the season in ui-words"}
 {"field": "scope", "value": "dry_rooms", "what": "only dry rooms"}
 {"field": "scope", "value": "drying wall", "what": "only drying wall"}
@@ -130,7 +129,6 @@
 {"field": "scope", "value": "far road", "what": "only far road"}
 {"field": "scope", "value": "far table", "what": "only far table"}
 {"field": "scope", "value": "far table's hoard growth", "what": "only far table's hoard growth"}
-{"field": "scope", "value": "far table's margin", "what": "only far table's margin"}
 {"field": "scope", "value": "far_lamps", "what": "the states iv-7 id"}
 {"field": "scope", "value": "far_table", "what": "the states iii-7 id"}
 {"field": "scope", "value": "feeding a place that is outside", "what": "only feeding a place that is outside"}
@@ -363,7 +361,6 @@
 {"field": "scope", "value": "ralph", "what": "the people iii-1 id"}
 {"field": "scope", "value": "reading_lamp", "what": "only reading lamp"}
 {"field": "scope", "value": "reading_room", "what": "the reading room"}
-{"field": "scope", "value": "reserve", "what": "only reserve"}
 {"field": "scope", "value": "retie_runs", "what": "the play iii-8 id"}
 {"field": "scope", "value": "ring_cache", "what": "the play ii-2 id"}
 {"field": "scope", "value": "road", "what": "the road crew, or the road"}
@@ -673,6 +670,7 @@
 {"field": "for", "value": "section laid now", "what": "each section laid while the rate holds"}
 {"field": "for", "value": "section of piles, each Clear", "what": "each section of piles standing as the shoes fall due in a Clear, shoes_due of them"}
 {"field": "for", "value": "section of piles, once", "what": "each section of piles standing, once and not at every Clear"}
+{"field": "for", "value": "short_party", "what": "a job whose coldest walker can't stand all the nights the card asks for, and whose party hasn't got the warm shell. It acts on no other job"}
 {"field": "for", "value": "setter", "what": "each setter"}
 {"field": "for", "value": "shelf", "what": "each shelf of the ledger copied"}
 {"field": "for", "value": "sinking_section", "what": "each stone section still sinking, `sinking` of them"}
@@ -720,7 +718,6 @@
 {"field": "for", "value": "watch_crew", "what": "each of the crew living at the gatehouse, the player left out"}
 {"field": "for", "value": "week_hurt", "what": "each week that somebody is laid up"}
 {"field": "for", "value": "working_keeper", "what": "each stone keeper at work, keepers_out of them unless `what` leaves some out"}
-{"field": "scope", "value": "a party on cairn_low, cairn_leaning, cairn_split, cairn_tall, cairn_capped, cairn_unpick or cairn_case that is short of nights", "what": "only a party on one of these cards whose coldest walker can't stand all the nights the card asks for, and which hasn't got the warm shell"}
 {"field": "scope", "value": "dig_ore", "what": "the play iii-1 id"}
 {"field": "scope", "value": "every walk in V-4: the five searches and cairn_unpick", "what": "only the five cairn searches and cairn_unpick"}
 {"field": "scope", "value": "fat", "what": "the item in ui-words"}

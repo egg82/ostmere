@@ -17,13 +17,14 @@ def problems(sheets: list[Sheet], words: list[Record], skills: set[str]) -> list
     cards = [(s.id, c) for s in sheets for c in s["play"]]
     for stretch, card in cards:
         out += [f"{stretch}: card {card['id']}: {x}" for x in _card(card, set(items), skills, rates, names)]
+    out += _heirs([c for _, c in cards], names)
     made = {m["what"] for _, c in cards for m in c.get("makes", [])}
     return out + list(_stores(items, made))
 
 
 def _card(card: Record, items: set[str], skills: set[str], rates: set[str], names: Names) -> Iterator[str]:
     if "kind" not in card:
-        yield from (f"{key} is only for a standing card" for key in ("takes", "makes", "retired_by", "by_itself", "pool") if key in card)
+        yield from (f"{key} is only for a standing card" for key in ("takes", "makes", "retired_by", "share_to", "by_itself", "pool") if key in card)
         return
     if card["kind"] != "standing":
         yield f"no kind of card called {card['kind']}"
@@ -41,6 +42,18 @@ def _card(card: Record, items: set[str], skills: set[str], rates: set[str], name
     if "pool" in card and card["pool"] not in rates:
         yield f"no rate called {card['pool']}"
     yield from names.wrong(card.get("retired_by", "always"))
+
+
+def _heirs(cards: list[Record], names: Names) -> Iterator[str]:
+    """A share goes on to a standing card, and only from one that can leave the mix."""
+    kinds = {c["id"]: c.get("kind") for c in cards}
+    for card in (c for c in cards if "share_to" in c):
+        to: str | list[Record] = card["share_to"]
+        cases: list[Record] = to if isinstance(to, list) else [{"when": "always", "card": to}]
+        if "retired_by" not in card:
+            yield f"card {card['id']}: its share can't go on, because nothing retires it"
+        yield from (f"card {card['id']}: its share can't go to {c['card']}, which is no standing card" for c in cases if kinds.get(c["card"]) != "standing")
+        yield from (f"card {card['id']}: {w}" for c in cases for w in names.wrong(c["when"]))
 
 
 def _stores(items: dict[str, Record], made: set[str]) -> Iterator[str]:
