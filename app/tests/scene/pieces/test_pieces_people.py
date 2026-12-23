@@ -107,7 +107,7 @@ def people_problems(people: dict[str, figures.Person], wears: set[str], known: s
     out = [f"{i}: has no sheet" for i in people if i not in known]
     for i, person in people.items():
         for how, what in (d.split() for d in person.get("does", [])):
-            out += [] if how in figures.BODY and what in things.table() else [f"{i}: {how} {what}"]
+            out += [] if how in (*figures.BODY, "walking") and what in things.table() else [f"{i}: {how} {what}"]
         out += [f"{i}: no wear {w}" for c in person.get("wears", []) for w in c.split("+") if w not in wears]
         colours = (person.get("coat", "bear"), person.get("scarf", "hide"), person.get("cover", "linen"))
         out += [f"{i}: no ramp {ramp}" for ramp in colours if ramp not in RAMPS]

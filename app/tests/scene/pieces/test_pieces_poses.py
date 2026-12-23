@@ -43,7 +43,7 @@ def made_states() -> dict[str, set[str]]:
         if "_sheet" in recipe:
             names |= set(figures.poses({"_sheet": sheet}, table["people"].get(row["id"], {}), table["wear"]))
         out[row["id"]] = {poses.state_of(n) for n in names}
-    return out
+    return out | {who: out[piece] for who, piece in build.todays()["uses"].items()}
 
 
 @pytest.fixture
@@ -65,7 +65,7 @@ def rows() -> list[dict[str, Any]]:
 
 
 def pose_problems(table: list[dict[str, Any]], wanted: set[Pair], states: Mapping[str, set[str]]) -> list[str]:
-    """`none` is a person with no piece yet, `unseen` a pose that nobody is drawn in; both name no state."""
+    """`unseen` is a pose that nobody is drawn in, and the only one that names no state."""
     have = Counter((r["person"], r["pose"]) for r in table)
     out = [f"no row: {p}: {pose}" for p, pose in wanted - set(have)]
     out += [f"left over: {p}: {pose}" for p, pose in set(have) - wanted]
@@ -73,7 +73,7 @@ def pose_problems(table: list[dict[str, Any]], wanted: set[Pair], states: Mappin
     for r in table:
         person, state, fit = r["person"], r["state"], r["fit"]
         if state is None:
-            sound = fit == "unseen" or (fit == "none" and person not in states)
+            sound = fit == "unseen"
         else:
             sound = fit in ("best", "near") and state in states.get(person, set())
         if not sound:
