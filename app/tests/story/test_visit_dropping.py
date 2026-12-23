@@ -2,8 +2,8 @@
 from dataclasses import replace
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Atom, Fact
-from ashfall_app.design.cards import Card
+from ashfall_app.design.conditions import ALWAYS, Atom, Condition, Fact
+from ashfall_app.design.cards import Card, Mark
 from ashfall_app.design.ids import BeatId
 from ashfall_app.design.records import Beat, Line, OnStage, StateDef
 from ashfall_app.design.scenes.landing import stops
@@ -16,6 +16,7 @@ from tests.story.small import (
     TWO_ID,
     World,
     beat,
+    both,
     card,
     catalogue,
     flag,
@@ -23,7 +24,9 @@ from tests.story.small import (
     look,
     names,
     new,
+    outcome,
     owe,
+    seen,
     sets,
     state,
     with_states,
@@ -160,6 +163,63 @@ def test_340_a_build_does_not_stop_at_a_mark_whose_scene_was_dropped() -> None:
     before, after = new(book), settled(gone(new(book)), book, World().seam())
     at_mark = [stops(book, DIG, 1, facts_of(save, book, World().seam())) for save in (before, after)]
     assert at_mark == [True, False]
+
+
+def needing(what: Condition, **more: object) -> Card:
+    """A card whose second stage needs `what`."""
+    return replace(card("dig", 2, needs={2: what}), **more)
+
+
+def first_heard(*cards: Card, states: tuple[StateDef, ...] = (), world: World | None = None) -> list[str]:
+    """What plays on the visit that opens the stretch, with `old` waiting."""
+    book = dropping(beat("old"), cards=cards, states=states)
+    return names(look(gone(new(book)), book, world=world))
+
+
+THROUGH_ONE = (state("near", rule=seen("old")),)
+THROUGH_TWO = (state("far", rule=flag("near")), *THROUGH_ONE)
+
+
+def test_378_a_scene_that_a_card_on_screen_needs_is_not_dropped() -> None:
+    assert first_heard(needing(seen("old"))) == ["old", "own"]
+
+
+def test_378_a_need_read_through_a_states_rule_keeps_the_scene() -> None:
+    assert first_heard(needing(flag("near")), states=THROUGH_ONE) == ["old", "own"]
+
+
+def test_378_a_need_read_through_a_state_that_reads_a_state_keeps_the_scene() -> None:
+    assert first_heard(needing(both(flag("x"), flag("far"))), states=THROUGH_TWO) == ["old", "own"]
+
+
+def test_378_a_card_that_isnt_open_needs_nothing() -> None:
+    assert first_heard(needing(seen("old"), when=flag("never"))) == ["own"]
+
+
+def test_378_a_card_somebody_is_out_on_still_needs_its_scene() -> None:
+    out = World(values={(Fact.SENT, "dig"): frozenset({"ann"})})
+    assert first_heard(needing(seen("old"), when=flag("never")), world=out) == ["old", "own"]
+
+
+def test_378_a_finished_card_needs_nothing() -> None:
+    assert first_heard(needing(seen("old")), world=World(values={(Fact.DONE, "dig"): True})) == ["own"]
+
+
+def test_378_a_card_another_has_taken_over_needs_nothing() -> None:
+    newer = replace(card("newer"), takes_over=((ALWAYS, CardId("dig")),))
+    assert first_heard(needing(seen("old")), newer) == ["own"]
+
+
+def test_378_only_what_a_card_needs_keeps_a_scene() -> None:
+    reads_it = flag("near")
+    other = needing(flag("x"), odds_known=reads_it, marks=(Mark(reads_it, {}),),
+                    outcomes=(replace(outcome("won"), when=reads_it),))
+    assert first_heard(other, states=THROUGH_ONE) == ["own"]
+
+
+def test_378_states_that_read_each_other_dont_hang_the_opening() -> None:
+    round_about = (state("near", rule=both(flag("far"), seen("old"))), state("far", rule=flag("near")))
+    assert first_heard(needing(flag("far")), states=round_about) == ["old", "own"]
 
 
 def test_340_on_the_real_sheets_the_last_stretch_drops_what_waits(made: Catalogue) -> None:
