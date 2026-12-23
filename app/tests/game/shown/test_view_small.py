@@ -124,4 +124,4 @@ def test_every_id_in_the_view_is_named_and_no_other():
     got = view(begun(made), made)
     assert got.names[Named.CARD, "shed"] == "name_shed" and got.names[Named.STORE, "wood"] == "the wood"
     assert {i for k, i in got.names if k is Named.CARD} == {c.card for c in got.cards} >= {"shed", "walk"} and (Named.STORE, "oil") not in got.names
-    assert (Named.PERSON, PLAYER) in got.names
+    assert (Named.PERSON, PLAYER) not in got.names, "nothing in this view names the player"
