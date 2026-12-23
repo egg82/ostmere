@@ -42,6 +42,8 @@ class Words:
         for s in catalogue.screens:
             if s.kind == "ui-words" and s.id.startswith("cause:"):
                 self.causes.setdefault(s.id.partition(":")[2], []).append((s.when, str(s.fields["text"])))
+        self.claims = frozenset(s.id.removeprefix("item:") for s in catalogue.screens if s.kind == "ui-words" and s.fields.get("comes_by") == "claim")
+        """Hours, places and carts: they are no store to the player (525)."""
         self.page = own_words(catalogue)
         self.people = catalogue.named
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")

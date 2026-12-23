@@ -65,7 +65,7 @@ class Pages:
         fields = {k: self.field(kind, at, k, v) for k, v in r.items() if k not in dropped}
         name = f"{r['kind']}:{r[key]}" if kind == "ui-words" else self.ident(kind, at, r[key])
         sides: dict[str, Json] = {"": r} if kind == "scene" else {s: r[s] for s in ("day", "night") if r[s]} if kind == "people" else {}
-        return Screen(kind, name, self.src.opened(at, when) if at else when, fields, StretchId(at),
+        return Screen(kind, name, self.src.opened(at, when, name=name if kind == "ui-words" else "") if at else when, fields, StretchId(at),
                       {s: self.company(at, there["with"]) for s, there in sides.items() if "with" in there},
                       {s: self.src.spot(there["idle"]) for s, there in sides.items() if "idle" in there},
                       self.src.cases(r["instead"], "spot", self.src.spot) if "instead" in r else ())
