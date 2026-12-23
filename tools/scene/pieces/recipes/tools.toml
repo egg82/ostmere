@@ -30,6 +30,7 @@ new_two_wire = ["new_two", "_wire | at 3 4"]
 new_three_wire = ["new_three", "_wire | at 3 4"]
 new_one_torn_wire = ["new_one_torn", "_wire | at 3 4"]
 new_two_torn_wire = ["new_two_torn", "_wire | at 3 4"]
+lamp_walk = ["new_three", "oval 26 18 glow | fade 0.3 | at 12 -8", "lamp_rack.lamp | at 20 -5"]
 
 [hand_quern]
 _slab = "1 | sub 0 0 16 16 | trim | size 18 9 | ramp stone"
@@ -52,6 +53,7 @@ _barrow = "one_wheel"
 barrow = ["_barrow", "cut_stones.small_heap | size 11 7 | at 14 5"]
 loaded = ["long", "cut_stones.small_heap | size 22 13 | at 12 4"]
 two_tyred = "whole | each 0,0 40,0"
+papered = ["covered", "old_papers.sheets | size 14 8 | at 18 10"]
 
 [iron_tools]
 _plank = "4 | halve"
@@ -72,6 +74,7 @@ city_list = "_city"
 city_names = ["_city", "rect 10 1 stonedark | each 4,13 4,15 4,17"]
 mark_half = ["_board", "ring 7 7 white | sub 0 0 7 4 | at 20 2"]
 mark_whole = ["_board", "ring 7 7 white | at 20 2", "line 20 8 26 2 white"]
+top_wiped = ["city_names", "rect 24 7 bone | at 2 1", "rect 16 1 straw | at 5 3", "rect 10 1 straw | at 9 5"]
 
 [maps]
 _paper = ["rect 28 24 linen", "rect 26 22 bone | at 1 1", "rect 28 1 straw | at 0 23", "rect 2 2 straw | each 0,0 26,0"]
@@ -80,6 +83,9 @@ sheet = "_paper"
 line_alive = ["_paper", "_way"]
 line_dead = ["_paper", "rect 1 1 stonedark | each 4,19 7,16 10,13 14,14 17,15 19,11 21,8 23,5"]
 pebble = ["line_alive", "oval 4 3 stone | at 15 13", "rect 2 1 ash | at 16 13"]
+ward_tag = ["rect 52 40 straw", "rect 50 38 bone | at 1 1", "marks.strange | mul 0.3 0.25 0.25 | at 4 4", "marks.tallied | mul 0.5 0.4 0.35 | at 33 5", "marks.scratched | mul 0.3 0.25 0.25 | at 6 29", "marks.chalked | mul 0.3 0.25 0.25 | at 31 29", "line 27 17 37 13 ink", "oval 13 13 wooddark | at 19 13", "oval 11 11 straw | at 20 14", "rect 2 2 ink | at 26 16"]
+ward_tag_lamp = ["ward_tag", "lamp_rack.lamp | at 50 24"]
+city_steam = ["rect 52 40 straw", "rect 50 38 bone | at 1 1", "rect 30 1 ink | each 6,10 6,20 6,30", "rect 1 28 ink | each 14,6 24,6 34,6", "oval 16 12 red | fade 0.7 | at 12 13", "oval 8 7 red | fade 0.7 | at 24 18", "rect 2 2 red | each 32,8 37,10 41,14 43,19 42,25 38,30 32,33"]
 
 [cords]
 coiled = "1"
@@ -110,6 +116,11 @@ sealed = "3"
 heap = ["_scrap | each 0,8 16,9", "_book | at 5 5", "_book | at 7 0", "_scrap | at 14 3"]
 bank = ["4 | drop green | swap red+brown+purple earth", "_scrap | each 9,8 13,12"]
 ruddle = ["rect 3 1 rust | at 0 1", "rect 2 1 clay"]
+_table = "hall_inside.table | trim | size 60 22"
+_pile = "sheets | size 14 8"
+_forms = ["_table | at 0 14", "_pile | each 3,16 3,13 3,10", "_pile | each 19,19 19,16", "_pile | each 18,9 18,6", "written_sheet.sheet | trim | size 8 10 | at 48 20"]
+forms_round = ["_forms", "leaded_lamp.lamp | mul 0.5 0.5 0.55 | size 11 14 | at 30 8"]
+forms_round_lit = ["_forms", "oval 34 24 glow | fade 0.25 | at 19 3", "leaded_lamp.lamp | size 11 14 | at 30 8"]
 
 [fish_things]
 _basket = "2"
@@ -121,6 +132,7 @@ pool_3 = ["_pool", "ring 26 12 frost | at 10 5", "3 | sub 32 16 16 16 | at 14 0"
 _mesh = ["line 0 0 24 12 cord", "line 6 0 28 11 cord", "line 14 0 28 7 cord", "line 0 6 14 13 cord", "line 28 0 4 12 cord", "line 20 0 0 10 cord", "line 28 6 14 13 cord", "line 10 0 0 5 cord"]
 net = ["_mesh | at 2 4", "rect 2 18 wood | each 0,1 31,1", "rect 1 18 bark | each 2,1 33,1"]
 eel_trap = ["oval 24 9 wood", "oval 22 7 woodlight | at 1 1", "line 6 0 6 8 bark", "line 11 0 11 8 bark", "line 16 0 16 8 bark", "line 1 4 22 4 bark", "oval 6 7 ink | at 0 1"]
+_fish = "3 | sub 0 16 16 16 | trim | size 34 22 | ramp stone"
 
 [cord_heaps]
 small = "1 | sub 0 0 19 16"

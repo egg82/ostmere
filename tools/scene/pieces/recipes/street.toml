@@ -53,6 +53,8 @@ _steps = ["rect 30 14 stone0", "rect 26 12 ink | at 2 2", "rect 26 2 stone2 | at
 stores_burned = ["_quay | at 0 32", "_road | speck frost 0.1 4 | sub 0 0 150 9 | at 0 32", "_ruin | sub 0 0 150 32", "_steps | at 54 26"]
 offices_cold = ["_road_cold | at 0 78", "_front", "_holes", "_desks"]
 offices_cold_dark = "offices_cold | mul 0.5 0.52 0.62"
+offices_empty = ["_road | at 0 78", "_front", "_holes", "_desks"]
+offices_empty_dark = "offices_empty | mul 0.5 0.52 0.62"
 
 [shut_road_lamps]
 unlit = ["1", "1 | sub 5 7 4 4 | ramp blackiron | at 5 7"]
