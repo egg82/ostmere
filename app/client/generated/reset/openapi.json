@@ -2225,6 +2225,7 @@
       },
       "Light": {
         "enum": [
+          "dark",
           "night",
           "morning",
           "day",

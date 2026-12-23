@@ -3,7 +3,7 @@
 import { el, pulse, setText, tapFeedback } from "../../ui/dom";
 import { items } from "../shell/amounts";
 import type { Screen, ScreenContext, View } from "../shell/screen";
-import { Pictured } from "./picture";
+import { lightWord, Pictured } from "./picture";
 import { playOf, restOf, type Play } from "./play";
 import { Saying } from "./saying";
 
@@ -60,7 +60,7 @@ class SceneScreen implements Screen {
     this.reported = null;
     this.saying.clear();
     this.picture.point(null);
-    this.picture.draw(play.picture, play.picture && this.ctx.word(play.picture.light));
+    this.picture.draw(play.picture, play.picture && this.ctx.word(lightWord(play.picture.light)));
     setText(this.rest, this.ctx.word("show_rest"));
     this.buttons();
     this.main.focus({ preventScroll: true });

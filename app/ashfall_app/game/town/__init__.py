@@ -27,6 +27,12 @@ def light_at(calendar: Calendar, at: int) -> Light:
     return Light.DAY if (at - next_dawn(calendar)) % DAY < NIGHTFALL else Light.NIGHT
 
 
+def town_light(catalogue: Catalogue, facts: Facts, calendar: Calendar, at: int) -> Light:
+    """`light_at`'s, but dark in the opening until its `dark_until` holds (ruling 534)."""
+    dark = any(s.dark_until is not None and not facts.holds(s.dark_until) and not facts.holds(s.ends) for s in catalogue.stretches)
+    return Light.DARK if dark else light_at(calendar, at)
+
+
 def _said(value: object, facts: Facts) -> str | None:
     """A word of a page, which may be a list read first match first."""
     return first(words(value), facts.holds)
@@ -82,7 +88,7 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
 
 def picture(catalogue: Catalogue, facts: Facts, page: PlaceId, light: Light, now: Now = Now()) -> Picture | None:
     """The picture of a place's page. None: there is no such page, or it hasn't opened. `light` is the playing scene's, or
-    else `light_at`'s; `now` is `now_of` the save."""
+    else `town_light`'s; `now` is `now_of` the save."""
     record = next((p for p in _of(catalogue, "pages") if p.id == page), None)
     if record is None or not facts.holds(record.when):
         return None

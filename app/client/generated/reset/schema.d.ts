@@ -757,7 +757,7 @@ export interface components {
          * Light
          * @enum {string}
          */
-        Light: "night" | "morning" | "day" | "dusk";
+        Light: "dark" | "night" | "morning" | "day" | "dusk";
         /**
          * Line
          * @description One line. A tap shows the next; nothing goes by itself.

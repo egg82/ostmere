@@ -3,7 +3,7 @@
 import type { Wire } from "../../api/reset";
 import { el, keyed, setText } from "../../ui/dom";
 import { face } from "../scene/face";
-import { Pictured } from "../scene/picture";
+import { lightWord, Pictured } from "../scene/picture";
 import type { ScreenContext, View } from "../shell/screen";
 
 type Picture = Wire["Picture"];
@@ -62,7 +62,7 @@ export class Looking {
     const focus = `${picture.drawing}/${picture.focus?.x},${picture.focus?.y}`;
     if (focus !== this.focus) this.at = null;
     this.focus = focus;
-    this.picture.draw(picture, this.ctx.word(picture.light));
+    this.picture.draw(picture, this.ctx.word(lightWord(picture.light)));
     const figures = [...picture.figures].sort((a, b) => a.y - b.y || a.x - b.x);   // the order they are drawn and reached in
     this.buttons = keyed(this.taps, figures, (f) => f.person, this.buttons, (f) => {
       const button = el("button", "figure-tap");

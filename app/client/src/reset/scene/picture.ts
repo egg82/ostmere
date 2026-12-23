@@ -15,7 +15,15 @@ type Figure = Picture["figures"][number] & { toned?: boolean };
 type Spot = { x: number; y: number };
 
 /** How much of the day's light there is, for the filter today's page uses. The wash over it is css/scene.css's. */
-const DAYLIGHT: Record<Picture["light"], number> = { night: 0, dusk: 0.45, morning: 0.8, day: 1 };
+const DAYLIGHT: Record<Exclude<Picture["light"], "dark">, number> = { night: 0, dusk: 0.45, morning: 0.8, day: 1 };
+
+/** Today's `dark` (tools/scene/frame/grades.py). */
+const DARK = "brightness(0.5) saturate(0.6) contrast(1.1)";
+
+export const filterFor = (light: Picture["light"]): string => light === "dark" ? DARK : lightFilter("none", DAYLIGHT[light]);
+
+/** The light's own word. The words have none for the opening's dark, which is read out as the night. */
+export const lightWord = (light: Picture["light"]): Exclude<Picture["light"], "dark"> => light === "dark" ? "night" : light;
 
 export class Pictured {
   readonly node = el("div", "picture");
@@ -42,13 +50,14 @@ export class Pictured {
 
   /** `light` is the light's own word, for a screen reader. Null: there is none to say. No picture: nothing is shown. */
   draw(picture: Picture | null, light: string | null): void {
+    this.node.classList.toggle("eases", picture !== null && this.picture?.drawing === picture.drawing);
     this.picture = picture;
     this.node.hidden = picture === null;
     if (!picture) return;
     this.node.dataset.light = picture.light;
     this.drawn.setAttribute("aria-label", light === null ? picture.shows : `${picture.shows}, ${light}`);
     for (const part of [this.drawn, this.lit]) Object.assign(part.style, { width: `${picture.width}px`, height: `${picture.height}px` });
-    this.drawn.style.filter = lightFilter("none", DAYLIGHT[picture.light]);
+    this.drawn.style.filter = filterFor(picture.light);
     const still = this.loops.still();
     const stood = ordered([
       ...picture.pieces.map((p) => ({ x: p.x, y: p.y, layer: p.layer, srcs: filesOf(p, still).map((file) => this.art.piece(p.piece, file)), loop: p.loop, who: null })),

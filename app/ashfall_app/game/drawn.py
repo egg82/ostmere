@@ -7,6 +7,8 @@ from ..design.ids import CrewId, PersonId, PlaceId
 
 
 class Light(Enum):
+    DARK = "dark"
+    """The dark that the player first wakes in, whatever the hour."""
     NIGHT = "night"
     MORNING = "morning"
     DAY = "day"

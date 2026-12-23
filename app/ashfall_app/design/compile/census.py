@@ -9,7 +9,7 @@ NOTE = "words for people"
 FROM = "where the design took it from"
 CASES = "when"
 CARRIED = {
-    "stretch": "id opens ends closes[].when closes[].offers closes[].cards closes[].talk drops_waiting second_day",
+    "stretch": "id opens ends closes[].when closes[].offers closes[].cards closes[].talk drops_waiting second_day dark_until",
     "states": "id kind values start rule[].when rule[].value fixed odd hushes nightly.when nightly.stones on_board mark_of goes_out[].when goes_out[].rates",
     "thresholds": "state measures of set level ends",
     "needs": "need fill.rate fill.card fill.amount fill.times[].when fill.times[].by slows.state slows.when slows.hands "

@@ -6,7 +6,7 @@ from ..drawn import Picture, PlaceView
 from ...design.evaluate import first
 from ...design.sides import words
 from ..told import OpenView
-from ..town import light_at, picture
+from ..town import picture, town_light
 from ..town.now import now_of
 from ..work import ScreenKind, ScreenView
 from .desk import Desk
@@ -21,9 +21,9 @@ def places(d: Desk) -> tuple[PlaceView, ...]:
 
 
 def town_picture(d: Desk) -> Picture | None:
-    """The town as it was before any scene nobody has read, in the light of the story's clock. Somebody whom the roster doesn't count in
+    """The town as it was before any scene nobody has read, in the light of the story's clock, or the opening's first dark. Somebody whom the roster doesn't count in
     town is left out, for the player may not have met them: that is also whoever works elsewhere by day and sleeps in town."""
-    got = picture(d.catalogue, d.facts, TOWN, light_at(d.save.calendar, d.save.economy.time), now_of(d.catalogue, d.save.story, d.at))
+    got = picture(d.catalogue, d.facts, TOWN, town_light(d.catalogue, d.facts, d.save.calendar, d.save.economy.time), now_of(d.catalogue, d.save.story, d.at))
     if got is None:
         return None
     here = {p for p, cases in d.catalogue.people.items() if p == PLAYER or first(cases, d.facts.holds)}
