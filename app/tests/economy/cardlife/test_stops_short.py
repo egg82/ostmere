@@ -122,6 +122,13 @@ NEVER_HURT = {"hunt_lone", "walk_1", "hunt_boar", "first_cart", "hunt_rut", "pus
 """Read one by one in the sheets. A card that is new here is read, then named here or its state in odds.HARM."""
 
 
+def test_what_can_hurt_is_what_the_outcome_says_and_a_worst_one_need_not() -> None:
+    made = game_of(risky())
+    said = walk(outcomes=(comes("won", "1"), replace(comes("lost", "1"), harms=True), replace(comes("hurt", "1"), worst=True)))
+    assert can_hurt(made, said, ((OutcomeId("lost"), 1),))
+    assert not can_hurt(made, said, ((OutcomeId("lost"), 0), (OutcomeId("hurt"), 1), (OutcomeId("won"), 1)))
+
+
 def test_every_real_card_that_can_hurt_somebody_is_known_to(made: Catalogue) -> None:
     cards = [card for card in made.cards.values() if card.outcomes]
     calm = {str(c.id) for c in cards if not can_hurt(made, c, tuple((o.id, 1) for o in c.outcomes))}

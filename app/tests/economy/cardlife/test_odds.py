@@ -9,15 +9,12 @@ import pytest
 
 from ashfall_app.design.cards import ByParty, Card, Outcome
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Case, Fact
-from ashfall_app.design.ids import EffectId, OutcomeId, PersonId
+from ashfall_app.design.conditions import ALWAYS, Case
+from ashfall_app.design.ids import OutcomeId, PersonId
 from ashfall_app.economy.cardlife.odds import roll
 from ashfall_app.economy.cards import state_of
-from ashfall_app.economy.skills.tops import steps as levels
-from ashfall_app.economy.state import Learned
 from ashfall_app.economy.steps import begin, odds
-from ashfall_app.engine.core.ids import CardId, SkillId
-from ashfall_app.engine.core.segments import Segment
+from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import advance, party
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import Odds, Party
@@ -29,7 +26,6 @@ from tests.game.test_send import WALK, made as game_of, sent
 
 THIRDS = tuple(Outcome(OutcomeId(n), ALWAYS, (Case(ALWAYS, Fraction(odds)),), {}) for n, odds in (("won", "0.5"), ("lost", "0.3"), ("hurt", "0.2")))
 FIRST_HOURS = ("hunt_wolf", "stand_wolves", "stand_open", "stand_last", "hunt_lone", "hunt_bear", "search_dark")
-LIFT = EffectId("i-4/r_combat_top_i4")
 
 
 def shown(save: Save, game: Catalogue, *people: PersonId) -> Odds:
@@ -85,14 +81,3 @@ def test_every_party_of_the_first_act_has_something_come_of_it(made: Catalogue, 
     for who in able(card):
         chances = odds(begin(made, 20 * HOUR), made, facts_of(made, {}), card.id, who).chances
         assert sum(n for _, n in chances) == 1 and all(n >= 0 for _, n in chances)
-
-
-@pytest.mark.parametrize(("name", "worst"), [("hunt_wolf", "knocked_down"), ("hunt_bear", "one_hurt")])
-def test_a_level_takes_a_point_off_the_outcome_that_hurts_for_a_party_with_the_player(made: Catalogue, name: str, worst: str) -> None:
-    lift = made.effects[LIFT]
-    economy = begin(made, 20 * HOUR)
-    better = replace(economy, skills={SkillId("combat"): Learned(Segment(0, levels(lift)[0], 0), (LIFT,))})
-    card, facts = CardId(name), facts_of(made, {(Fact.OPENED, "i-2"): True})
-    for who in able(made.cards[card]):
-        was, now = (dict(odds(e, made, facts, card, who).chances) for e in (economy, better))
-        assert was[OutcomeId(worst)] - now[OutcomeId(worst)] == (Fraction(1, 100) if "player" in who else 0)

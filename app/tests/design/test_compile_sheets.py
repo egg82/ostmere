@@ -81,6 +81,19 @@ def test_a_second_record_with_an_id_is_a_fault() -> None:
     assert any(p.startswith(f"i-1/{name}: a second states") for p in compile_found(unspoken | {path: unspoken[path] + "\n" + first})[1])
 
 
+def test_an_outcome_says_that_it_is_the_worst_and_that_it_harms() -> None:
+    """Rulings 442 and 457: two fields, each off unless the sheet says so."""
+    path = "i-2/play.jsonl"
+    # Without the lines, most of the compile.
+    unspoken = {p: "" if "/lines" in p else text for p, text in files().items()}
+    records = [json.loads(line) for line in unspoken[path].splitlines()]
+    card = next(r for r in records if r["id"] == "hunt_wolf")
+    card["outcomes"][1]["worst"], card["outcomes"][-1]["harms"] = True, True
+    made = compile_found(unspoken | {path: "\n".join(map(json.dumps, records))})[0]
+    said = [(o.worst, o.harms) for o in made.cards[CardId("hunt_wolf")].outcomes]
+    assert len(said) > 2 and said == [(n == 1, n == len(said) - 1) for n in range(len(said))]
+
+
 @pytest.mark.parametrize("kind", ["card", "person", "word"])
 def test_a_rate_is_shown_as_one_thing_only(kind: str) -> None:
     found = {p: "" if "/lines" in p else text for p, text in files().items()}
