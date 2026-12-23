@@ -337,7 +337,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - The bill ends at `o_go_on`. Its list goes from the screen with its order and its button, and so does any price in hand-hours still in the mix. Nothing falls due after that, and a guard or a ward that stands then stands for good, with its rates. The hair at the gate and the walkers' cord are no longer drawn (`wards_swept`), but what they saved is still saved.
   Rates that no line of the bill names, such as `r_sink` and the `r_tend_` rates, go on unchanged, and so does the number of raids a season.
   Every line whose `back` is `pay` counts as paid from then on, so what its `unpaid` turned off, held or cleared comes back. A guard that is `none` stays `none`, and piles that have fallen wait for `piles_again`. What `o_go_on` sets does the same for the near runs and the causeway.
-- A line's name in `ui-words.jsonl` has its `id` and the kind `bill`. A setting may have the same `id`; no other two rows do. What a rate is `shown_as` has the kind `cause`.
+- A line's name in `ui-words.jsonl` has its `id` and the kind `bill`. A setting may have the same `id`, and a cause whose word changes later has a row for each word, each later one with a `when` of its own, of which the last that holds is shown. No other two rows do. What a rate is `shown_as` has the kind `cause`.
   A crew's name is `crew:<id>`, of the kind `crew`. The two with none, `party` and `water_office_clerks`, have no row in the list of days.
 
 ## Rules for writers
