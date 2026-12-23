@@ -19,9 +19,9 @@ button.goal-line, .goal-way, .head-tile, .store-rate { cursor: pointer; }
 .goal-way { flex: 1; }
 .goal-way::after, .goal-line.goes::after { content: "\203A"; margin-left: auto; padding-left: .5rem; font-size: var(--t-story); font-style: normal; line-height: 1; }
 
-.head-tiles { display: flex; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.head-tiles { display: flex; flex-wrap: wrap; background: var(--bg); border-bottom: 1px solid var(--rule); }
 .head-tiles.unfolded { position: sticky; z-index: 4; top: var(--goal-h, 0px); }
-.head-tile { display: block; flex: 1 1 0; min-width: 0; min-height: 2.75rem; padding: .4rem 1rem; box-sizing: border-box; border: 0; text-align: left; font: inherit; line-height: 1.3; color: var(--ink); background: transparent; }
+.head-tile { display: block; flex: 1 1 9rem; min-width: 0; min-height: 2.75rem; padding: .4rem 1rem; box-sizing: border-box; border: 0; text-align: left; font: inherit; line-height: 1.3; color: var(--ink); background: transparent; }
 .head-tile[data-card="stores"] { flex-grow: 1.3; }
 .head-tile + .head-tile { border-left: 1px solid var(--rule); }
 .head-tile[aria-expanded="true"] { background: var(--raise); box-shadow: inset 0 -3px 0 var(--ink-hi); }
@@ -37,6 +37,7 @@ button.goal-line, .goal-way, .head-tile, .store-rate { cursor: pointer; }
 .season-panel > .sign { font-weight: 500; color: var(--ink-hi); }
 .season-panel > .no-sign { color: var(--ink-dim); }
 
+.stores-panel { container-type: inline-size; }
 .store-list, .rate-list { list-style: none; margin: 0; padding: 0; }
 .store-group > .group-title { padding-top: .9rem; }
 .store-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". . rate" "name name rate" "have how rate" ". . rate" "why why why"; align-items: baseline; column-gap: .6rem; padding-left: 1rem; border-top: 1px solid var(--rule); font-size: var(--t-meta); line-height: 1.3; font-variant-numeric: tabular-nums; }
@@ -59,6 +60,12 @@ button.goal-line, .goal-way, .head-tile, .store-rate { cursor: pointer; }
 .source-rate { flex: none; color: var(--ink-hi); }
 :is(.goal-line, .goal-way, .head-tile, .store-rate):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
+/* twice the text on a phone: the rate goes under what it is the rate of */
+@container (max-width: 17rem) {
+  .store-row { grid-template-rows: auto; grid-template-areas: "name name name" "have have have" "how how how" "rate rate rate" "why why why"; padding-top: .5rem; }
+  .store-rate { justify-content: flex-start; padding-left: 0; }
+  .rate-source { flex-wrap: wrap; justify-content: flex-start; column-gap: .6rem; }
+}
 @media (min-width: 48rem) {
   .store-list { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
   .store-row:nth-child(even) { border-left: 1px solid var(--rule); }
