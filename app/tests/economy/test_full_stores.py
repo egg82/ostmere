@@ -2,15 +2,17 @@
 from dataclasses import replace
 from fractions import Fraction
 
+import pytest
+
 from ashfall_app.design.cards import Card
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Value
-from ashfall_app.design.effects import On
+from ashfall_app.design.effects import On, Per
 from ashfall_app.economy.state import CardState, Economy
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
-from tests.economy.small import begun, card, line, rate, small, there, went
+from tests.economy.small import begun, card, line, question, rate, small, there, went
 from tests.economy.test_split_spans import FACTS
 from tests.economy.towns import holding
 
@@ -37,6 +39,16 @@ def test_a_pile_under_work_is_no_part_of_what_the_cap_counts() -> None:
     under_way = CardState(pile={StoreId("stone"): units(60)}, work=Segment(0, 0, 0))
     loop = went(begun(replace(holding(stone=30), cards={CardId("wall"): under_way}), made), 10)
     assert (pile(loop.economy, "wall"), there(loop.economy, "stone")) == (60, 36)
+
+
+@pytest.mark.parametrize(("open_", "holds"), [(True, 60), (False, 36)])
+def test_a_store_has_room_for_an_answer_only_while_its_question_is_open(open_: bool, holds: int) -> None:
+    """100 stone falls in. The cap is never less than the largest single cost asked of the store while it is open."""
+    costs = tuple(replace(question("o_ask").answers[0], cost=(Case(ALWAYS, (rate(f"price{n}", On.NEED, "stone", n, Per.ONCE),)),))
+                  for n in (40, 60))
+    made = small(rate("fall", On.STORE, "stone", 2), questions=(replace(question("o_ask"), answers=costs),))
+    loop = went(begun(holding(stone=30), made, {(Fact.OPEN, "o_ask"): open_}), 50)
+    assert there(loop.economy, "stone") == holds
 
 
 def test_on_the_real_sheets_open_builds_share_what_a_full_store_cant_hold(made: Catalogue) -> None:
