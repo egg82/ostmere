@@ -86,11 +86,6 @@ def claimed(town: Town, effect: Effect) -> Economy:
     return town.economy
 
 
-def reopen(economy: Economy, card: CardId) -> Economy:
-    """From the start, on its next try (EN50)."""
-    return replace(economy, cards={**economy.cards, card: CardState(turns=economy.cards.get(card, CardState()).turns + 1)})
-
-
 def show(economy: Economy, cards: tuple[CardId, ...]) -> Economy:
     """The first visit to show a card is the one that counts (EN51)."""
     states = {card: economy.cards.get(card, CardState()) for card in cards}

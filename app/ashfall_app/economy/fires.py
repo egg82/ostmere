@@ -1,0 +1,61 @@
+"""The rates that fire: `once` as its `when` first holds, and `each` as its card finishes, after its marks. A card's own
+pays come from the story, which reads their `when` after the marks, and go through changes.pay."""
+from dataclasses import replace
+from fractions import Fraction
+
+from ..design.cards import Card
+from ..design.effects import Effect
+from ..engine.core.units import QUANTITY_SCALE
+from .changes import held, shift
+from .food import is_food
+from .plan import goes_with_them, leaves_a_part, signed, starts, town_stores
+from .shares import WHOLE
+from .state import CardState, Economy, Trip
+from .stores import Town, acts, scaled
+from .went import as_it_went, walkers
+
+
+def fired(town: Town) -> Economy:
+    """All that is due now. A take stops at what is there, and a gift at the room there is."""
+    for effect in town.plan.at_once:
+        if effect.id not in town.economy.spent and acts(town, effect):
+            town = _by(town, effect)
+            economy = town.economy
+            town = replace(town, economy=replace(economy, spent={**economy.spent, effect.id: 1}))
+    for ident, state in tuple(town.economy.cards.items()):
+        if state.owed:
+            town = _with(town, town.plan.catalogue.cards[ident], state)
+            economy = town.economy
+            cards = {**economy.cards, ident: replace(economy.cards[ident], owed=False)}
+            town = replace(town, economy=replace(economy, cards=cards))
+    return town.economy
+
+
+def _with(town: Town, card: Card, state: CardState) -> Town:
+    went = replace(town, facts=as_it_went(town, card.id, state.last_trip, state.settings))
+    for effect in town.plan.with_card.get(card.id, ()):
+        gone = state.last_trip is not None and goes_with_them(effect)
+        if not gone and not is_food(card, effect) and acts(went, effect):
+            town = _by(town, effect, walkers(effect, card.id, state.last_trip, state.before))
+    return town
+
+
+def taken_along(town: Town, card: Card, trip: Trip) -> Economy:
+    """What goes with a party that has just left and paid."""
+    leaving = replace(town, facts=as_it_went(town, card.id, trip, trip.settings))
+    for effect in town.plan.with_card.get(card.id, ()):
+        if goes_with_them(effect) and acts(leaving, effect):
+            town = _by(town, effect, walkers(effect, card.id, trip, {}))
+    return town.economy
+
+
+def _by(town: Town, effect: Effect, times: Fraction = WHOLE) -> Town:
+    for store in town_stores(effect):
+        there = held(town, store)
+        if starts(effect) and store in town.economy.stores:
+            continue
+        by = (int(there.stock * signed(effect)) - there.stock if leaves_a_part(effect)
+              else int(times * signed(effect) * scaled(town, effect, store) * QUANTITY_SCALE))
+        by = max(by, -there.stock) if there.room is None else max(-there.stock, min(by, there.room))
+        town = replace(town, economy=shift(town, store, by))
+    return town

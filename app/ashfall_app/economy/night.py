@@ -23,6 +23,11 @@ SPOILED = "spoiled:"
 """A tally by season and rate: when a rate that acts once a season did."""
 
 
+def went_dark(economy: Economy) -> bool:
+    """This dusk's lamps have been read and found short. A setting that falls for it doesn't light them again."""
+    return any(economy.tallies.get(UNLIT + state) == economy.dusk for state in LIT)
+
+
 def darkened(town: Town) -> Economy:
     """What the store holds at dusk against the whole of tonight's need, the town's lamps first and then the road's. Item S3 brings how
     many lamps the road has, the far pair's own tank (EN130), the setter's hours, and what `oil_low` means after `where_house`."""

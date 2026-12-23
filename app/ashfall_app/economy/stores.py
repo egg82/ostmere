@@ -1,7 +1,7 @@
 """What holds of the stores now: what fills and draws on them, their caps, the piles that open builds hold (EN35) and which of
 them live off what comes in (EN56)."""
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from functools import cached_property
 
@@ -15,7 +15,8 @@ from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
 from .plan import HOURS, Plan, signed
 from .shares import NONE, WHOLE, Held, Source, Use
-from .state import CardState, Economy
+from .stages import between, price
+from .state import CardState, Economy, Trip
 
 OPENS_WITH = Fraction(36)
 """What a store holds before a rate says otherwise (content/reset/sheets/format.md, "Rates")."""
@@ -58,6 +59,10 @@ class Town:
     facts: Facts
     hands: Callable[["Town"], Mapping[CardId, Fraction]]
     backings: Callable[["Town"], tuple[Backing, ...]]
+    leaves: Callable[["Town", Card], Trip | None]
+    lasts: Callable[["Town", Card, Trip], int | None]
+    lesser_heat: Callable[["Town"], bool]
+    order: Callable[["Town"], tuple[Card, ...]]
 
     @cached_property
     def asked(self) -> Mapping[StoreId, Fraction]:
@@ -65,10 +70,39 @@ class Town:
         return _asked(self)
 
 
+def order_now(town: Town) -> tuple[Card, ...]:
+    """Which card pays first where two want one store: the one higher in the mix (ruling 336). In the order of the story until
+    item E3 reads it from the running mix."""
+    return town.plan.jobs
+
+
+def lesser_heat_now(town: Town) -> bool:
+    """The held working gives the forge only its lesser need. Never yet: item S3 brings the working's feeds (EN58)."""
+    return False
+
+
+def shut(town: Town, card: Card) -> bool:
+    """Another card has taken it over."""
+    return any(town.facts.holds(when) for when in town.plan.taken_by.get(card.id, ()))
+
+
 def hands_now(town: Town) -> Mapping[CardId, Fraction]:
-    """Hand-hours an hour on each standing card. Nobody works yet: item E3 fills this from the mixes, with a card's skill and
+    """Hand-hours an hour on each standing card and on each stage under way that is worked by the hour. Nobody works yet: item E3 fills this from the mixes, with a card's skill and
     the YIELD rates in it, and gives the hands of a card that is slowed or stopped to the rest of the mix."""
     return {}
+
+
+def leaves_now(town: Town, card: Card) -> Trip | None:
+    """The party that goes out on a card as its stage could start, None while nobody does. Nobody goes yet: item E5 picks them
+    from the card's `next_party`, or `if_empty` where nobody has to be sent, with the settings as they are now
+    (economy/cards.py, `set_now`)."""
+    return None
+
+
+def lasts_now(town: Town, card: Card, trip: Trip) -> int | None:
+    """Seconds the next stage takes a party that is out, None when it is worked by the hour. None yet: item E5 shares
+    `hours_out` over the stages."""
+    return None
 
 
 def backings_now(town: Town) -> tuple[Backing, ...]:
@@ -158,7 +192,16 @@ def _worked(town: Town, card: Card, hands: Fraction) -> Use | None:
     if not pace or not town.facts.holds(card.when) or work.retired_by is not None and town.facts.holds(work.retired_by):
         return None
     made = pace * work.makes[0][1]
-    return Use(card.id, tuple((s, n * made) for s, n in work.takes), tuple((s, n * pace) for s, n in work.makes), hands)
+    moves = {**{s: n * made for s, n in work.takes}, **{s: n * pace for s, n in work.makes}}
+    takes, makes = {s: n * made for s, n in work.takes}, {s: n * pace for s, n in work.makes}
+    for effect in town.plan.with_use.get(card.id, ()):
+        if acts(town, effect):
+            count = sum((moves.get(t.store, NONE) for t in effect.each if isinstance(t, StoreTarget)), NONE)
+            for store, n in amounts(town, replace(effect, each=())):
+                if n:
+                    side = makes if n > 0 else takes
+                    side[store] = side.get(store, NONE) + abs(n) * count
+    return Use(card.id, tuple(takes.items()), tuple(makes.items()), hands)
 
 
 def cap(town: Town, store: StoreId) -> int:
@@ -177,7 +220,7 @@ def cap(town: Town, store: StoreId) -> int:
 
 def _asked(town: Town) -> Mapping[StoreId, Fraction]:
     """The largest that one stage of an open build, or one answer to an open question, takes of each store."""
-    single = [first(card.inputs, town.facts.holds) or {} for card in open_builds(town)]
+    single = [price(card, town.facts) for card in open_builds(town)]
     for question in town.plan.catalogue.questions.values():
         for answer in question.answers if town.facts.value((Fact.OPEN, question.id)) else ():
             cost: dict[StoreId, Fraction] = {}
@@ -194,12 +237,9 @@ def _asked(town: Town) -> Mapping[StoreId, Fraction]:
 
 
 def open_builds(town: Town) -> list[Card]:
-    """Builds on screen that are between stages. Item E4 leaves out one whose next stage `needs` something else first."""
-    return [c for c in town.plan.builds if _between(town.economy.cards.get(c.id, CardState()), c) and town.facts.holds(c.when)]
-
-
-def _between(state: CardState, card: Card) -> bool:
-    return state.work is None and state.trip is None and (card.stages is None or state.stage < card.stages)
+    """Builds on screen that are between stages. One that `needs` something else first still fills its pile (EN20)."""
+    return [c for c in town.plan.builds if between(state := town.economy.cards.get(c.id, CardState()), c)
+            and not shut(town, c) and (state.trip is not None or town.facts.holds(c.when))]
 
 
 def wanting(town: Town) -> Mapping[tuple[CardId, StoreId], int]:
@@ -207,7 +247,7 @@ def wanting(town: Town) -> Mapping[tuple[CardId, StoreId], int]:
     out: dict[tuple[CardId, StoreId], int] = {}
     for card in open_builds(town):
         pile = town.economy.cards.get(card.id, CardState()).pile
-        for store, n in (first(card.inputs, town.facts.holds) or {}).items():
+        for store, n in price(card, town.facts).items():
             if (left := int(n * QUANTITY_SCALE) - pile.get(store, 0)) > 0:
                 out[card.id, store] = left
     return out

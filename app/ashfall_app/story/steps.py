@@ -12,9 +12,11 @@ from ..design.scenes.landing import last_stage
 from ..design.scenes.moves import Held
 from ..engine.core.ids import AnswerId, OfferId, StoreId
 from . import questions, results, returns, scenes, talk
+from .marks import Went, done
 from .reading import Rest, Working
 from .scenes import Ask
 from .state import Finish, Progress, Result, Said, Scene, Season, SeasonClock, Since, Story
+
 
 @dataclass(frozen=True)
 class Told:
@@ -81,21 +83,16 @@ def settle(story: Story, catalogue: Catalogue, rest: Rest, now: Since) -> Told:
     return _told(work)
 
 
-def card_done(story: Story, catalogue: Catalogue, facts: Facts, finish: Finish, now: Since) -> Told:
-    """The outcome's sets, then the marks in order. `finish` joins `Story.owed`, and its scene and
-    result line wait for somebody to look in."""
+def card_done(story: Story, catalogue: Catalogue, facts: Facts, finish: Finish, now: Since, went: Went) -> Told:
+    """The outcome's sets, then the marks in order, then the card's pays as `asks`. `finish` joins `Story.owed`, and its scene and
+    result line wait for somebody to look in. `facts` has the card's stage as done, and `went` is economy/went.py's."""
     card, work = catalogue.cards[finish.card], Working(story, catalogue, facts, now)
     owed = tuple(f for f in story.owed if card.stages is not None or f.card != card.id or f.outcome != finish.outcome)
     since = {**story.since, card.id: now} if last_stage(card, finish.stage) else story.since
     work.change(replace(story, owed=(*owed, finish), since=since),
-                ((Fact.STAGE, card.id), (Fact.DAYS, card.id), (Fact.SENT, card.id)))
-    for outcome in card.outcomes:
-        if outcome.id == finish.outcome:
-            work.put(outcome.sets)
-    for mark in card.marks if last_stage(card, finish.stage) else ():
-        if work.facts.holds(mark.when):
-            work.put(mark.sets)
-    return _told(work)
+                ((fact, card.id) for fact in (Fact.STAGE, Fact.DONE, Fact.SENT, Fact.PARTY, Fact.DAYS, Fact.VISITED)))
+    pays = done(work, card, finish, went)
+    return replace(_told(work), asks=pays)
 
 
 def turn(story: Story, catalogue: Catalogue, facts: Facts, now: Since) -> Told:

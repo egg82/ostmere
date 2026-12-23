@@ -67,7 +67,7 @@ def test_the_real_foods_spoil_each_at_its_own_rate(made: Catalogue) -> None:
 def test_the_real_once_a_season_goes_with_the_film(made: Catalogue) -> None:
     """Both are of the post's own meals, which item S3 gives a store. Until then they are tried here on the town's."""
     names = [EffectId("ii-2/r_site_elk_spoils"), EffectId("iii-1/r_post_film")]
-    ours = small(*(replace(made.effects[name], within=()) for name in names))
+    ours = small(*(replace(made.effects[name], id=EffectId(f"{name} here"), within=()) for name in names))
     site: dict[Name, Value] = {
         (Fact.OPENED, "ii-2"): True, (Fact.OPENED, "iii-1"): True, (Fact.STATE, "site"): "elk", (Fact.STATE, "post_up"): True,
         (Fact.STATE, "season"): "still"}
