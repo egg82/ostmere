@@ -2,9 +2,11 @@
 from collections import Counter
 from typing import Any
 
+from ...engine.core.ids import CardId
 from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Fact, Op
+from ..effects import CardTarget, PersonTarget
 from ..ids import PersonId, StretchId
-from ..records import Screen
+from ..records import Company, PieceTarget, Screen
 from .census import DROPPED
 from .source import Json, Source, is_list, is_record
 
@@ -13,6 +15,8 @@ KINDS = ("scene", "people", "screen", "spots", "pictures", "pieces", "ui-words",
 WHENS = ("when", "opens")
 NAMES = {"screen": ("same_as", "ends", "keeps"), "scene": ("takes_over",)}
 """Fields that name records of the same kind."""
+STANDS = {"people": ("day.with", "day.idle", "night.with", "night.idle"), "scene": ("with", "idle"), "spots": ("instead",)}
+"""Fields that Screen has a typed field for."""
 WHERE = {"isabella": "pair_at"}
 """Whoever's place is kept by a state that isn't `<person>_is`."""
 TOWN = frozenset({"town", "hall", "cellar", "stream", "slope"})
@@ -39,11 +43,25 @@ class Pages:
 
     def screen(self, kind: str, at: str, r: Json) -> Screen:
         key = KEYS.get(kind, "id")
-        dropped = {p.split(".")[0] for p in DROPPED.get(kind, {}) if "." not in p} | {key, *WHENS}
+        dropped = {p for p in (*DROPPED.get(kind, {}), *STANDS.get(kind, ())) if "." not in p} | {key, *WHENS}
         when: Condition = ALWAYS if kind == "spots" else self.src.when(r.get("when", r.get("opens")))
         fields = {k: self.field(kind, at, k, v) for k, v in r.items() if k not in dropped}
         name = f"{r['kind']}:{r[key]}" if kind == "ui-words" else self.ident(kind, at, r[key])
-        return Screen(kind, name, self.src.opened(at, when) if at else when, fields, StretchId(at))
+        sides: dict[str, Json] = {"": r} if kind == "scene" else {s: r[s] for s in ("day", "night") if r[s]} if kind == "people" else {}
+        return Screen(kind, name, self.src.opened(at, when) if at else when, fields, StretchId(at),
+                      {s: self.company(at, there["with"]) for s, there in sides.items() if "with" in there},
+                      {s: self.src.spot(there["idle"]) for s, there in sides.items() if "idle" in there},
+                      self.src.cases(r["instead"], "spot", self.src.spot) if "instead" in r else ())
+
+    def company(self, at: str, there: Json) -> Company:
+        """`with` names exactly one."""
+        (what, name), = there.items()
+        if what == "piece":
+            return PieceTarget(self.names("scene", at, name))
+        kind, key = {"person": ("people", "person"), "card": ("play", "id")}[what]
+        if all(name != r[key] for _, r in self.src.rows[kind]):
+            raise ValueError(f"it can't go with {there}")
+        return PersonTarget(PersonId(name)) if what == "person" else CardTarget(CardId(name))
 
     def field(self, kind: str, at: str, key: str, value: Any) -> object:
         if key in NAMES.get(kind, ()):
@@ -55,7 +73,7 @@ class Pages:
     def plain(self, kind: str, key: str, value: Any) -> object:
         """Lists as tuples, and a list of {"when", key} as cases."""
         if is_record(value):
-            return {k: self.plain(kind, k, v) for k, v in value.items() if f"{key}.{k}" not in DROPPED.get(kind, {})}
+            return {k: self.plain(kind, k, v) for k, v in value.items() if f"{key}.{k}" not in (*DROPPED.get(kind, {}), *STANDS.get(kind, ()))}
         if is_list(value):
             if value and is_record(value[0]) and "when" in value[0]:
                 return self.src.cases(value, key, lambda v: v)

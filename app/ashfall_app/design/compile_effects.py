@@ -5,7 +5,7 @@ from fractions import Fraction
 
 from ..engine.core.ids import CardId, StoreId
 from .conditions import ALWAYS, Condition, Join
-from .effects import After, Bound, CardTarget, Do, Effect, Holder, Measured, On, Per, SkillTarget, StoreTarget
+from .effects import After, Bound, CardTarget, Do, Effect, Holder, Measured, On, Per, PersonTarget, SkillTarget, StoreTarget
 from .ids import EffectId
 from .targets import Reach, Record, Targets, UnknownTarget, exact, names, top_of
 
@@ -99,12 +99,16 @@ class EffectCompiler:
         skips = self.targets.skips(at)
         if "in" in acts and on is not On.CAP or "every" in acts and per is not Per.DAY:
             raise ValueError("`in` is only for a cap, and `every` only for what comes by the day")
+        person = None if acts.get("person") is None else self.targets.target("person", str(acts["person"]))
+        if person and not (each.targets and all(isinstance(t, CardTarget) for t in each.targets) and per is Per.EACH):
+            raise ValueError("`person` is only for what comes with a trip")
         return Effect(EffectId(at), on, of, op, self._amount(at, record), per, acts.get("scope"), reaches, scope.targets,
                       self._when(record, (scope, each)), each=each.targets if "for" in acts or per is not Per.EACH else reaches, days=_whole(record.get("days")),
                       upto=_upto(record.get("upto")), sized_hh=_maybe(record.get("sized_hh")),
                       cart_days=_maybe(record.get("cart_days")), unit=unit,
                       skips=tuple(EffectId(i) for i in skips if "/" in i), as_they_leave=bool(record.get("as_they_leave", False)),
-                      held_in=Holder(acts["in"]) if "in" in acts else None, every=int(exact(acts.get("every", 1))))
+                      held_in=Holder(acts["in"]) if "in" in acts else None, every=int(exact(acts.get("every", 1))),
+                      person=person.person if isinstance(person, PersonTarget) else None)
 
     def _word(self, field: str, acts: Record, at: str) -> Reach:
         word = acts.get(field)
