@@ -4,6 +4,7 @@ import { face } from "../scene/face";
 import { heldAt, items } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
+import { named } from "../talk/leads";
 import { fullOf, whenText, workersOf, type Card } from "./facts";
 import type { Part } from "./parts";
 
@@ -13,13 +14,14 @@ export function whoPart(ctx: ScreenContext): Part {
   const node = el("section", "who-when");
   return {
     node,
-    draw: ({ card, view }) => {
+    draw: ({ card, view, here }) => {
       const on = card.out.length > 0 ? card.out : workersOf(view, card.card);
       const people = el("ul", "on-it");
       for (const t of on) {
         const row = el("li", "one-on-it");
         const drawn = view.people.find((p) => p.person === t.id)?.face ?? null;
-        row.append(face(ctx.art, t.id, drawn, t.name), el("span", "", t.name));
+        row.append(face(ctx.art, t.id, drawn, t.name), el("span", "", ""));
+        row.lastElementChild!.append(named(ctx, view, "person", t.id, t.name, here));
         people.append(row);
       }
       const facts = [whenText(ctx, card), ...landing(ctx, view, card), ...fullOf(view, card.card).flatMap((f) => [

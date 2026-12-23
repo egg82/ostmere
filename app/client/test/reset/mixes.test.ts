@@ -196,11 +196,13 @@ await wait(20);
 assert.equal(p.server.asked[0]!.action.kind, "save_mix");
 assert.equal(one(p, ".mix-page > .refused").hidden, true);
 
-// a link in the head leaves the mix page for what it names
+// a place named in the head opens over the mix page, and Back is the mix page again
 p = await opened(SMALL);
 press(one(p, ".goal-line"));
 assert.equal(p.root.querySelector(".mix-page"), null);
-assert.equal(one(p, ".tab[aria-current]").dataset["tab"], "town");
+press(one(p, ".visit-page > .foot-bar > button"));
+await wait(5);
+assert.ok(one(p, ".mix-page"));
 
 // a store nobody has counted says so, with no number, on its row and under the goal it holds back
 const unsure = structuredClone(payload<Wire["Shown"]>("mixes/small"));

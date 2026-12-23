@@ -42,7 +42,7 @@ for (const name of ["talk/hard", "talk/raid"]) {
   const line = one(p, ".talk-line");
   assert.equal(line.tagName.toLowerCase(), "button", `${name}: the line can't be tapped`);
   line.click();
-  assert.equal(tab(p), "town", `${name}: the tap went nowhere`);
+  assert.equal(all(p, ".visit-page").length, 1, `${name}: the tap went nowhere`);
 }
 
 // each note once on a screen, also with the stores open
