@@ -7,6 +7,11 @@
 {"id": "shelter", "at": "SHELTER (15.4, 9.0)", "when": "done:build_shelter", "day": "a hide on a pole frame, a bedroll under it", "night": "as by day", "art": "tools/scene, as today", "spot": "shelter"}
 {"id": "woodstack", "at": "against the wall stub", "when": "done:build_woodstack", "day": "split wood on a stone footing", "night": "as by day", "art": "tools/scene, as today", "spot": "woodstack"}
 {"id": "stones", "at": "RUBBLE", "when": "first_scavenge_opening", "day": "the first stones carried in", "night": "as by day", "art": "tools/scene, as today", "spot": "stone_pile"}
+{"id": "damp_wood", "at": "by the end of the drying wall", "when": "first_gather_wood", "day": "a heap of damp wood", "night": "as by day", "art": "tools/scene, as today", "spot": "damp_heap"}
+{"id": "dry_wood", "at": "under the roof", "when": "dry_wood_1", "day": "a stack of dry wood", "night": "as by day", "art": "tools/scene, as today", "spot": "dry_stack"}
+{"id": "drying_rail", "at": "along the wall at the roof's edge", "when": "stage:lay_to_dry>=1 | lay_to_dry_running", "day": "a rail on legs, with wood stood on it while it dries", "night": "as by day", "art": "tools/scene, as today", "spot": "drying_wall"}
+{"id": "birch", "at": "at the right of the camp", "when": "first_woodcutting | seen:t_stack", "day": "a felled birch and its stump", "night": "as by day", "art": "tools/scene, as today", "spot": "birch"}
+{"id": "snares", "at": "beyond the birch", "when": "stage:set_snare>=1", "day": "a snare for each that has been set", "night": "as by day", "art": "tools/scene, as today", "spot": "first_snares"}
 {"id": "stool", "at": "at the right of the fire", "when": "done:make_stool", "day": "a sawn stump to sit on", "night": "as by day", "art": "tools/scene, as today", "spot": "stool"}
 {"id": "ground_glow", "at": "under the ash round the fire", "when": "seen:t_nightfall", "day": null, "night": "a dull red in the cracks", "art": "tools/scene, as today", "spot": "clay_hearth", "until": "seen:t_morning"}
 {"id": "fire_light", "at": "over everything round the fire", "when": "done:strike_fire", "day": "the fire's light on the ground", "night": "stronger, in the dark", "art": "tools/scene, as today", "spot": "clay_hearth"}

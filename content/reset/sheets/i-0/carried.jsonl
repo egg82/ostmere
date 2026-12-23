@@ -37,3 +37,7 @@
 {"keeps": "outlives", "id": "woodstack", "until": "!always"}
 {"keeps": "outlives", "id": "fireback", "until": "stage:clay_hearth>=1"}
 {"keeps": "outlives", "id": "stool", "until": "edward_is=town"}
+{"keeps": "card", "id": "lay_to_dry"}
+{"keeps": "outlives", "id": "drying_rail", "until": "seen:names_after"}
+{"keeps": "outlives", "id": "birch", "until": "seen:Z1"}
+{"keeps": "outlives", "id": "snares", "until": "seen:WA1"}
