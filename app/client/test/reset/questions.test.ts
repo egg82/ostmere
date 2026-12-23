@@ -2,9 +2,11 @@
 // (SC16 to SC21).
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
-import { changeableOn } from "../../src/reset/questions/changeable";
+import { changeableCard, changeableOn } from "../../src/reset/questions/changeable";
 import { caseOf, since } from "../../src/reset/questions/says";
 import { itemsHeld, itemsNeeded } from "../../src/reset/shell/amounts";
+import type { ScreenContext } from "../../src/reset/shell/screen";
+import { wordIn, type WordId } from "../../src/reset/shell/words";
 import type { FakeEl } from "../fake-dom";
 import { page, payload, wait } from "./page";
 
@@ -121,3 +123,9 @@ assert.deepEqual([changeableOn(shown.view, { person: "p00" }).length, changeable
 
 assert.deepEqual([since(0, 59), since(0, 7200), since(0, 3 * 86400)], ["1 minute ago", "2 hours ago", "3 days ago"]);
 assert.deepEqual([itemsHeld(3_599_999), itemsNeeded(3_600_001), itemsNeeded(1)], ["0.9", "1.1", "0.1"]);
+
+// an answer that can still be changed says so, on the card and on its page, and never what ends the chance
+const forNow = "You can change this for now.";
+const q4 = shown.view.changeable[0]!;
+const card = changeableCard({ word: (id: WordId, b?: Record<string, string>) => wordIn(shown.view, id, b) } as ScreenContext, q4) as unknown as FakeEl;
+assert.equal(card.querySelector(".leave")?.textContent, forNow);

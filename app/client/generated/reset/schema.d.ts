@@ -265,8 +265,6 @@ export interface components {
             /** Answers */
             answers: components["schemas"]["Answer"][];
             told: components["schemas"]["Words"];
-            /** @description What ends the chance. */
-            until: components["schemas"]["Words"];
         };
         /**
          * Chapter

@@ -52,10 +52,8 @@ def _changeable(n: Names, v: View) -> list[work.Changeable]:
     for q in v.questions:
         if not q.change:
             continue
-        if q.until is None:
-            raise ValueError(f"{q.question} can be changed and doesn't say until when")
         out.append(work.Changeable(question=q.question, place=q.place, person=q.about, paragraphs=list(q.lines),
-                                   answers=answers(n, q), told=q.told, until=q.until))
+                                   answers=answers(n, q), told=q.told))
     return out
 
 

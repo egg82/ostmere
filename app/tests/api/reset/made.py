@@ -17,9 +17,10 @@ from tests.api.reset.made_parts import (
 
 OUT = Path(__file__).resolve().parents[3] / "client/fixtures/reset"
 SHEETS = Path(__file__).resolve().parents[4] / "content/reset/sheets"
+COMING = Path(__file__).with_name("coming_words.jsonl")
 OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
              "heading/waiting", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "answer_cost", "answer_free",
-             "have", "short_of", "answered", "change_until", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new",
+             "have", "short_of", "answered", "change_for_now", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new",
              "tab_work", "tab_town", "heading/new", "heading/under_way", "heading/could_start", "heading/stages",
              "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
              "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
@@ -28,7 +29,7 @@ ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 
 
 def own_words() -> list[Word]:
-    rows = [json.loads(row) for f in sorted(SHEETS.glob("ui-words-*.jsonl")) for row in f.read_text(encoding="utf-8").splitlines()]
+    rows = [json.loads(row) for f in [*sorted(SHEETS.glob("ui-words-*.jsonl")), COMING] for row in f.read_text(encoding="utf-8").splitlines()]
     said = {f"heading/{row['id']}" if row["kind"] == "heading" else row["id"]: row["text"] for row in rows}
     said |= {f"many/{row['id']}": row["plural"] for row in rows if row.get("plural")}
     return [Word(word=i, text=said[i]) for i in OWN_WORDS]
@@ -121,7 +122,7 @@ def questions(have: float = 40, soon: bool = False) -> r.Shown:
         changeable=[k.Changeable(question="q4", place=MILL.id, person=who, paragraphs=["Who keeps the key to the paint shed?"],
                                  answers=[answer(9, "Orla", "She has it now.", stands=True),
                                           answer(10, "Nobody", "Leave it on the hook.", cost=[price(0, 2, 40)])],
-                                 told="She'll notice.", until="the shed is pulled down") for who in (None, ORLA.id)])
+                                 told="She'll notice.") for who in (None, ORLA.id)])
 
 
 def answered(q: str, **over: object) -> r.Shown:

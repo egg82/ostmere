@@ -7,7 +7,7 @@ import type { View } from "../shell/screen";
 /** An open question, or an answer that can still be changed. */
 export type Asked = Wire["Question"] | Wire["Changeable"];
 
-export const isChange = (q: Asked): q is Wire["Changeable"] => "until" in q;
+export const isChange = (q: Asked): q is Wire["Changeable"] => !("asked_at" in q);
 
 export class Asking {
   /** The answer just given, until the player dismisses it or opens another question. */

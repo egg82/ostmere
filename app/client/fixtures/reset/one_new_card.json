@@ -2652,8 +2652,8 @@
     "text": "You chose: {answer}"
    },
    {
-    "word": "change_until",
-    "text": "You can change this until {when}."
+    "word": "change_for_now",
+    "text": "You can change this for now."
    },
    {
     "word": "change_costs",

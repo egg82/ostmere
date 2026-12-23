@@ -1,5 +1,5 @@
 // An answer that can still be changed, for the page of the person or place it is about (SC20): how things stand, what each change
-// costs and what ends the chance. "Change" opens the question's own page, where nothing is paid without the confirm.
+// costs. It never says what ends the chance. "Change" opens the question's own page, where nothing is paid without the confirm.
 import type { Wire } from "../../api/reset";
 import { el, tapFeedback } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
@@ -24,6 +24,6 @@ export function changeableCard(ctx: ScreenContext, c: Wire["Changeable"]): HTMLE
   const change = el("button", "quiet-button", ctx.word("change_answer"));
   change.type = "button";
   change.addEventListener("click", () => { tapFeedback(); ctx.asking.open(c.question); });
-  node.append(others, el("p", "leave", ctx.word("change_until", { when: c.until })), change);
+  node.append(others, el("p", "leave", ctx.word("change_for_now")), change);
   return node;
 }

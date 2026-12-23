@@ -328,8 +328,7 @@
       "stands": false
      }
     ],
-    "told": "She'll notice.",
-    "until": "the shed is pulled down"
+    "told": "She'll notice."
    },
    {
     "question": "q4",
@@ -377,8 +376,7 @@
       "stands": false
      }
     ],
-    "told": "She'll notice.",
-    "until": "the shed is pulled down"
+    "told": "She'll notice."
    }
   ],
   "cards": [
@@ -1229,8 +1227,8 @@
     "text": "You chose: {answer}"
    },
    {
-    "word": "change_until",
-    "text": "You can change this until {when}."
+    "word": "change_for_now",
+    "text": "You can change this for now."
    },
    {
     "word": "change_costs",

@@ -79,8 +79,6 @@ class QuestionView:
     """For one that is never left."""
     soon: bool
     """Left as soon as the player has gone past it, not a day later (EN28)."""
-    until: str | None
-    """What ends the chance to change it, in words."""
     links: tuple[Link, ...]
 
 

@@ -767,10 +767,6 @@
           },
           "told": {
             "$ref": "#/components/schemas/Words"
-          },
-          "until": {
-            "$ref": "#/components/schemas/Words",
-            "description": "What ends the chance."
           }
         },
         "required": [
@@ -779,8 +775,7 @@
           "person",
           "paragraphs",
           "answers",
-          "told",
-          "until"
+          "told"
         ],
         "title": "Changeable",
         "type": "object"

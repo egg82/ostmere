@@ -74,8 +74,6 @@ class Changeable(Wire):
     paragraphs: list[Words]
     answers: list[Answer]
     told: Words
-    until: Words
-    """What ends the chance."""
 
 
 class Stage(Wire):
