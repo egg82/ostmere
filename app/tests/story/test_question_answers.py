@@ -1,7 +1,9 @@
 """EN29, EN30, EN32 and EN33: what can be picked, what an answer costs, gives and sets, and changing it."""
 from fractions import Fraction
 
+from ashfall_app.design.cards import AddTo
 from ashfall_app.design.conditions import ALWAYS, Case, Not
+from ashfall_app.design.ids import StateId
 from ashfall_app.design.records import Move
 from ashfall_app.engine.core.ids import AnswerId, LineKey, OfferId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
@@ -126,7 +128,8 @@ def test_en30_what_stands_cannot_be_paid_for_again() -> None:
 
 def test_en30_versions_of_one_change_are_one_choice_the_first_that_holds() -> None:
     first = (reply("open", does=sets(way="open")), reply("shut", does=sets(way="shut")))
-    changes = (reply("open", flag("built"), sets(way="open"), always("wood", 2)), reply("open", does=sets(way="open")),
+    changes = (reply("open", flag("built"), sets(way="open"), always("wood", 2), grey=(Case(ALWAYS, FULL[0]),)),
+               reply("open", does=sets(way="open")),
                reply("shut", flag("built"), sets(way="shut"), always("wood", 2)), reply("shut", does=sets(way="shut")))
     book = catalogue(questions=(question("q", answers=first, changes=changes),))
     save, _ = give(look(new(book), book).save, book, "q", "shut")
@@ -143,6 +146,15 @@ def test_en30_another_change_that_comes_to_what_already_is_so_is_not_offered() -
                                          changes=(reply("a", does=old), reply("b", does=old), reply("c", does=new_way))),))
     save, _ = give(look(new(book), book).save, book, "q", "a")
     assert (picks(save, book, "q", lambda c: True), picks(save, book, "q")) == (["a", "c"], ["c"])
+
+
+def test_en30_an_amount_added_is_not_compared_to_tell_what_stands() -> None:
+    first = (reply("old", does=sets(way="old")), reply("new", does=sets(way="new")))
+    changes = (reply("new", does={**sets(way="new"), StateId("count"): AddTo(1)}), first[0])
+    book = catalogue(questions=(question("q", answers=first, changes=changes),))
+    save, _ = give(look(new(book), book).save, book, "q", "old")
+    assert picks(save, book, "q") == ["new"]
+    assert picks(with_states(save, way="new"), book, "q") == ["old"], "a scene has made it so, whatever was added"
 
 
 def test_one_that_was_left_can_be_changed() -> None:

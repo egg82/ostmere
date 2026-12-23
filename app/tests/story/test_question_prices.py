@@ -6,6 +6,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case, Fact, Name, Value
 from ashfall_app.design.effects import Do, On, Per, StateTarget, StoreTarget
 from ashfall_app.design.ids import StateId
+from ashfall_app.design.scenes.moves import Held
 from ashfall_app.economy import changes
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.steps import apply, price
@@ -24,13 +25,19 @@ def test_the_price_shown_is_what_apply_takes() -> None:
     made = small(counts=("mouths",))
     each = replace(rate("each", On.STORE, "stew", "1/3", Per.EACH, Do.TAKE), each=(StateTarget(StateId("mouths")),))
     cost = (each, rate("more", On.STORE, "stew", "2/7", Per.ONCE, Do.TAKE), rate("wood", On.STORE, "wood", 5, Per.ONCE, Do.TAKE),
-            rate("hours", On.HOURS, "wood", 9, Per.ONCE, Do.TAKE))
+            rate("hours", On.HOURS, "wood", 9, Per.ONCE, Do.TAKE), rate("got", On.STORE, "iron", 2, Per.ONCE, Do.ADD))
     known: dict[Name, Value] = {**OPEN, (Fact.STATE, "mouths"): 4}
     facts, before = facts_of(made, known), holding(stew=50, wood=50)
     shown = price(before, made, facts, cost)
     after = apply(before, made, facts, cost).economy
     assert shown == {s: amount_in(before, StoreId(s)) - amount_in(after, StoreId(s)) for s in ("stew", "wood")}
     assert (shown[StoreId("wood")], shown[StoreId("stew")]) == (units(5), int(units(1) * 4 / 3) + int(units(1) * 2 / 7))
+
+
+def test_a_store_has_what_is_there_and_the_room_left() -> None:
+    made = small(rate("cap", On.CAP, "wood", 9, Per.STANDING, Do.SET))
+    known = Seam().known(holding(wood=4), made)
+    assert known.store(StoreId("wood"), facts_of(made, OPEN)) == Held(units(4), units(5))
 
 
 def test_an_answer_one_short_is_refused_and_one_that_can_be_paid_for_is_taken_whole() -> None:
