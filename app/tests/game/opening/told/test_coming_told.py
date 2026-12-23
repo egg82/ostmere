@@ -7,7 +7,7 @@ from fractions import Fraction
 import pytest
 
 from ashfall_app.api.game.convert import wire_view
-from ashfall_app.design.cards import Standing
+from ashfall_app.design.cards import Card, Standing
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Condition, Fact, Not, Op
 from ashfall_app.design.effects import On
@@ -34,9 +34,9 @@ def level(of: StoreId, at_most: bool, at: int) -> Level:
     return Level(Measures.STORE, of, at_most, Fraction(at), None)
 
 
-def small(levels: Mapping[str, Level] | None = None, *cards: object, **whens: Condition) -> Catalogue:
+def small(levels: Mapping[str, Level] | None = None, *cards: Card, **whens: Condition) -> Catalogue:
     """The ore grows by one an hour and the wood shrinks by one, and nothing else takes any."""
-    made = book(*cards, beats=tuple(beat(name, when, lands=OnInstant()) for name, when in whens.items()),   # type: ignore[arg-type]
+    made = book(*cards, beats=tuple(beat(name, when, lands=OnInstant()) for name, when in whens.items()),
                 states=(state("never"), *(replace(state(s), measured=True, level=of) for s, of in (levels or {}).items())))
     first, second = made.stretches
     return replace(made, cards={c: x for c, x in made.cards.items() if c not in ("wall", "path")}, stretches=(replace(first, id=OPENING), second), screens=(Screen("pages", "town", ALWAYS, {"name": "the town"}),))
