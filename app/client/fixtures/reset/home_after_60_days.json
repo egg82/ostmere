@@ -319,6 +319,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -370,6 +371,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    },
@@ -421,6 +423,7 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "nobody_on": false,
     "one_tap": null,
     "blocked": null
    }
@@ -1841,6 +1844,10 @@
    {
     "word": "sound_off",
     "text": "Sound off"
+   },
+   {
+    "word": "nobody_on",
+    "text": "Nobody is working on this. Give it a share of your mix."
    }
   ]
  }

@@ -27,6 +27,14 @@ const fact = (id: string): string => card(p, id).querySelector(".card-fact")!.te
 assert.deepEqual(["c01", "c04", "c09", "c14", "c15", "c20"].map(fact), ["New stageCan go on nowChangedWaiting for 4 more red paint", "Full: marbles", "Back in 24 hours",
   "Waiting for 12 more sheets of hand-pressed blotting paper", "Costs nothing", "Costs 6 red paint"]);
 
+// one under way with nobody on it says so where the end time stands, closed and open, and no other does (ruling 461)
+const nobody = "Nobody is working on this. Give it a share of your mix.";
+assert.equal(fact("c08"), nobody);
+assert.ok(fact("c07") !== fact("c08"));
+head(p, "c08").click();
+assert.ok(card(p, "c08").querySelectorAll(".when").some((n) => n.textContent === nobody));
+head(p, "c08").click();
+
 // an open card: the stages in order, what the next waits for, both prices, the waste
 assert.equal(card(p, "c01").querySelector(".stage"), null);
 head(p, "c01").click();
