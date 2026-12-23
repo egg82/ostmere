@@ -1,0 +1,16 @@
+# The people who keep the figure they have in today's game. The design gives them no row in
+# content/reset/sheets/pieces-*.jsonl, so their piece rows come from today's figures, listed here and nowhere else.
+
+# The sheet in timefantasy_characters and the character on it (four across, two down), as today's game draws each.
+[figures]
+mary = ["npc4", 0]
+edward = ["npc3", 1]
+richard = ["npc1", 5]
+john = ["npc3", 2]
+lucy = ["npc2", 1]
+martin = ["npc1", 3]
+player = ["chara2", 2]
+
+# Who has no figure of their own and is another piece: the design says which.
+[uses]
+grace = "baby"
