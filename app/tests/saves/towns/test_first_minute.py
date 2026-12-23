@@ -76,3 +76,18 @@ def test_the_page_is_sent_through_a_rest_that_fills_the_need_before_it_ends(town
         town.game.clock.tick(ends - v["at"] - wait)
         v = town.open(arriving=False)["view"]
     assert ends > v["at"] and all(d["full"] == [] for d in v["days"])
+
+
+def test_a_needs_own_level_is_nothing_a_rule_or_a_mix_can_wait_on(town: Town, made: Catalogue):
+    """Only a store on screen can be picked (SC75), and a need is no store to the player: the view would have no name for it."""
+    v = _begun(town, made)
+    v = town.act({"kind": "save_mix", "mix": "mine", "name": "Mine", "parts": []}, v["actions"])["view"]
+    assert made.needs
+    for need in made.needs:
+        level = {"kind": "store", "store": need.store, "over": False, "level_units": 1, "until_units": 2}
+        for action in ({"kind": "set_rules", "owner": "player", "rules": [{"kind": "mix", "when": level, "mix": "mine"}]},
+                       {"kind": "set_queue", "queue": [{"kind": "mix", "mix": "mine", "until": {"kind": "store", "store": need.store, "level_units": 1}}]},
+                       {"kind": "set_queue", "queue": [{"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": need.store, "share": 5000}}]}):
+            r = town.post("/act", {"after": v["actions"], "action": action})
+            assert (r.status_code, r.json().get("kind"), r.json().get("why")) == (200, "refused", "bad_shape"), (need.store, action["kind"], r.text[:300])
+    assert town.open(arriving=False)["view"]["days"][0]["rules"] == []

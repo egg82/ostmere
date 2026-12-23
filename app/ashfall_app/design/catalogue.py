@@ -68,6 +68,11 @@ class Catalogue:
     """What a stretch leaves in the save as it ends."""
 
     @cached_property
+    def shown_stores(self) -> frozenset[StoreId]:
+        """Those that are stores to the player. A need of their own isn't one: it has a chip of its own and no name."""
+        return self.stores - {need.store for need in self.needs}
+
+    @cached_property
     def heirs(self) -> Mapping[CardId, tuple[Condition, CardId]]:
         """Who gets the share of a card that outlives its stretch, and from when."""
         return {CardId(r.id): (r.until, CardId(r.to)) for r in self.carried if r.keeps is Keeps.OUTLIVES and r.to and r.until}

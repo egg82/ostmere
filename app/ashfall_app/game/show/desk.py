@@ -145,7 +145,7 @@ class Desk:
         there, looked = self.save.economy.stores, self.real.page.looked.stores
         asked = {store for card in self.cards for store in price(card, self.facts)}
         had = {s for s, seg in there.items() if not self.held or s in looked or seg.start_value}
-        return tuple(sorted((had | asked) & self.catalogue.stores - {need.store for need in self.catalogue.needs}))
+        return tuple(sorted((had | asked) & self.catalogue.shown_stores))
 
     def text(self, line: Line) -> str:
         return fill(self.work, line)
