@@ -13,6 +13,7 @@ from ..design.ids import PLAYER, ConsumerId, EffectId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
+from .cardlife.sick import nobody_left
 from .hands.gives import an_hour
 from .plan import HOURS, Plan, signed
 from .shares import NONE, WHOLE, Held, Source, Use, Worker
@@ -75,8 +76,8 @@ def lesser_heat_now(town: Town) -> bool:
 
 
 def shut(town: Town, card: Card) -> bool:
-    """Another card has taken it over."""
-    return any(town.facts.holds(when) for when in town.plan.catalogue.taken_by.get(card.id, ()))
+    """Another card has taken it over, or it is for the sick and they have all had it."""
+    return nobody_left(town.economy, card) or any(town.facts.holds(when) for when in town.plan.catalogue.taken_by.get(card.id, ()))
 
 
 def leaves_now(town: Town, card: Card) -> Trip | None:
@@ -90,6 +91,13 @@ def lasts_now(town: Town, card: Card, trip: Trip) -> int | None:
     """Seconds the next stage takes a party that is out, None when it is worked by the hour. None yet: item E5 shares
     `hours_out` over the stages."""
     return None
+
+
+def walked_now(town: Town, card: Card, food: Mapping[StoreId, int]) -> Mapping[StoreId, int]:
+    """What a party takes as it leaves, in engine units by store, once walked strips stand in for plain ones (EN111): as many as it
+    would have taken of plain ones, and where fewer are left, those and plain strips for the rest. It still counts as a walk on
+    walked meat. As it is for now: item S4 brings the walked strips."""
+    return food
 
 
 def backings_now(town: Town) -> tuple[Backing, ...]:

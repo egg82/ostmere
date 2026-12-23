@@ -12,6 +12,7 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.state import Pause
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from .again import returned, taken_over
+from .cardlife.away import let_go
 from .cards import finish, paces, started, withdrawn
 from .fires import fired
 from .live import LiveFacts
@@ -136,7 +137,7 @@ class Loop:
             if (paid := fired(at.town)) != self.economy:
                 self.economy = paid
                 continue
-            for change in (returned, taken_over):
+            for change in (returned, taken_over, let_go):
                 self.economy, self.afresh = change(at.town)
                 if self.afresh:
                     return None
@@ -183,6 +184,7 @@ def events(at: Instant) -> list[int]:
     for (card, store), left in at.wants.items():
         more = left - amount_in(economy, store)
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
+    out += [case.ends for case in economy.cases]
     out += [since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL)]
     return [when for when in out if when is not None and when > economy.time]
 
