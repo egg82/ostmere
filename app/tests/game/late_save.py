@@ -143,7 +143,7 @@ def story(ids: Ids) -> Story:
         since={**{card: then for card in ids.cards}, "start": Since(0, 0)},
         said=frozenset(LineKey(f"l_said_once_{n}") for n in range(4_100)),
         journal=tuple(said(f"l_journal_{n}") for n in range(700)),
-        season=SeasonClock(then, DAYS + 3, Season.COUNTING, 9),
+        season=SeasonClock(then, DAYS + 3, Season.COUNTING, 9, DAYS - 1),
         last_return=LineKey("l_return_3"),
         opened=frozenset(StretchId(s) for s in ids.stretches),
         ended=frozenset({StretchId("iv-1")}),

@@ -18,6 +18,9 @@ from .fixed import fix
 from .state import Since, Story
 
 
+SEASON = StateId("season")
+
+
 class Rest(Protocol):
     """Everything the story doesn't hold: the calendar's words, cards, parties and what the economy measures. A `Facts` is one."""
 
@@ -159,6 +162,8 @@ class Working:
         """`story` and `names` are what else changes at the same moment."""
         if sets or story is not None:
             new, story = applied(sets, self._now_is), story or self.story
+            if new.get(SEASON, now := self._now_is(SEASON)) != now:
+                story = replace(story, season=replace(story.season, turned=self.now, turns=story.season.turns + 1))
             self.change(replace(story, states={**story.states, **new}), (*names, *((Fact.STATE, name) for name in new)))
 
     def play(self, beat: BeatId, stamp: bool) -> None:

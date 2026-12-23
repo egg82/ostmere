@@ -9,6 +9,7 @@ from ..design.records import Beat, Line, Move, OnStage
 from ..design.scenes.landing import works_past
 from ..design.scenes.moves import Held, come_to
 from ..engine.core.ids import CardId, StoreId
+from . import seasons
 from .dropping import stage_done
 from .lines import fill, versions
 from .reading import Working
@@ -86,7 +87,7 @@ def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Playe
 def _can_play(beat: Beat, work: Working, after_night: bool) -> bool:
     if beat.id in work.story.dropped or beat.id in work.story.seen and not beat.repeats:
         return False
-    return _landed(beat, work, after_night) and work.facts.holds(beat.when) and not kept_away(beat, work)
+    return _landed(beat, work, after_night) and seasons.can_play(beat, work) and not kept_away(beat, work)
 
 
 def _landed(beat: Beat, work: Working, after_night: bool) -> bool:

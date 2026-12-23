@@ -62,7 +62,7 @@ def _dawned(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
     """The calendar's day, the story's, and then what the night did and the dawn brings."""
     day = calendar.dawn(save.calendar)
     save = replace(save, calendar=day.calendar)
-    told = steps.turn(save.story, catalogue, facts_of(save, catalogue, seam), since(save.calendar))
+    told = steps.turn(save.story, catalogue, facts_of(save, catalogue, seam), since(save.calendar), day.visited)
     save = settled(taken_in(save, catalogue, told, seam)[1], catalogue, seam)
     due = frozenset(what for what, is_so in ((Dawn.VISITED, day.visited), (Dawn.TURN, day.turn)) if is_so)
     step = seam.dawn(save.economy, catalogue, facts_of(save, catalogue, seam), due, save.seed)
