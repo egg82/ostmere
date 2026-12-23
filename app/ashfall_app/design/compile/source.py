@@ -76,7 +76,7 @@ class Source:
     over: dict[str, Condition] = field(default_factory=dict[str, Condition])
     """That a stretch with a carried.jsonl hasn't ended: nothing of it takes part after that."""
     outlives: dict[tuple[str, str], Condition] = field(default_factory=dict[tuple[str, str], Condition])
-    """What stands in place of that for a card or rate that goes on."""
+    """What stands in place of that for a card, rate or scene record that goes on."""
     kinds: dict[str, str] = field(default_factory=dict[str, str])
     """Each state's kind."""
 
@@ -134,7 +134,7 @@ class Source:
         return name
 
     def opened(self, at: str, when: Condition, *more: Condition, name: str = "") -> Condition:
-        """With the stretch having opened joined: nothing of a stretch takes part before it (EN1). `name` is a card's or a rate's."""
+        """With the stretch having opened joined: nothing of a stretch takes part before it (EN1). `name` is a card's, a rate's or a scene record's."""
         over = self.outlives.get((at, name), self.over.get(at))
         return both(Atom(Fact.OPENED, self.stretches[at].id), when, *more, *(() if over is None else (over,)))
 

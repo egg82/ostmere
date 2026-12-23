@@ -14,6 +14,7 @@ A, B, C = (Atom(Fact.STATE, name) for name in "abc")
 FORMS: dict[str, Condition] = {
     "always": ALWAYS,
     " always ": ALWAYS,
+    "!always": Not(ALWAYS),
     "a": A,
     "a=x": Atom(Fact.STATE, "a", Op.IS, "x"),
     "a != x": Atom(Fact.STATE, "a", Op.IS_NOT, "x"),

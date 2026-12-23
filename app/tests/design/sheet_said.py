@@ -78,7 +78,8 @@ def condition(text: str) -> Any:
         if isinstance(node, ast.UnaryOp):
             return "not", tree(node.operand)
         assert isinstance(node, ast.Name)
-        return "atom", atoms[int(node.id[1:])]
+        atom = atoms[int(node.id[1:])]
+        return every() if atom == "always" else ("atom", atom)
 
     return tree(ast.parse(code.strip(), mode="eval").body)
 

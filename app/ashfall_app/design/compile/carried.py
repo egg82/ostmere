@@ -15,13 +15,13 @@ def carry(src: Source, at: str, r: Json) -> Carry:
 
 
 def unknown(row: Carry, ids: Mapping[str, Collection[str]]) -> tuple[str, ...]:
-    """The ids in it that are nowhere. `ids` is those of each kind: state, store, card, rate."""
+    """The ids in it that are nowhere. `ids` is those of each kind: state, store, card, rate, and scene: a scene record of a stretch that carries things."""
     asked: dict[Keeps, list[tuple[str, tuple[str, ...]]]] = {
         Keeps.STATE: [(row.id, ("state",))], Keeps.COUNT: [(row.id, ("state", "store"))],
         Keeps.STORE: [(row.id, ("store",)), (row.to or "", ("store",))], Keeps.CARD: [(row.id, ("card",))],
         Keeps.SHARE: [(row.id, ("card",)), (row.to or "", ("card",))],
         Keeps.BUILD: [(row.id, ("card",)), *((s, ("store",)) for s in row.back)],
-        Keeps.OUTLIVES: [(row.id, ("card", "rate")), *(((row.to, ("card",)),) if row.to else ())],
+        Keeps.OUTLIVES: [(row.id, ("card", "rate", "scene")), *(((row.to, ("card",)),) if row.to else ())],
     }
     left = [(row.leaves, ("state",))] if row.leaves else []
     return tuple(name for name, kinds in (*asked[row.keeps], *left) if all(name not in ids[kind] for kind in kinds))
