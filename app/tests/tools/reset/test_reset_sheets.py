@@ -10,7 +10,7 @@ import sheet_check as check
 import sheet_conditions as conditions
 import sheet_standing as standing
 import sheet_walk as walk
-from sheet_model import Record, Run, Sheet, load, story_order
+from sheet_model import Record, Run, Sheet, load, record, story_order
 from sheet_play import Table
 from sheet_words import spoken
 from sheets import ROOT
@@ -916,3 +916,8 @@ def test_a_card_that_takes_over_closes_the_older_one_and_keeps_its_people() -> N
     assert old not in table.cards()
     table.work([new["id"]], 1)
     assert table.run.sent[new["id"]] == ["lucy"]
+
+
+def test_a_fraction_is_read_as_the_number_it_stands_for() -> None:
+    read = record('{"id": "1/3 of it", "amount": "2/3", "odds": [{"when": "always", "odds": "1/6"}], "work_hh": 0.5}')
+    assert read == {"id": "1/3 of it", "amount": 2 / 3, "odds": [{"when": "always", "odds": 1 / 6}], "work_hh": 0.5}

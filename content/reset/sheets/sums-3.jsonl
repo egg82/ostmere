@@ -156,14 +156,14 @@
 {"stretch": "the-close", "from": "trade_least", "source": "game:trade_least"}
 {"stretch": "the-close", "from": "trade_most", "source": "game:trade_most"}
 {"stretch": "after-the-ending", "from": "away", "source": "away"}
-{"stretch": "after-the-ending", "from": "build_floor's work_hh", "source": "work:build_floor / 24", "as": "days"}
-{"stretch": "after-the-ending", "from": "build_oven's work_hh", "source": "work:build_oven / 24", "as": "days"}
-{"stretch": "after-the-ending", "from": "build_room's work_hh", "source": "work:build_room / 24", "as": "days"}
-{"stretch": "after-the-ending", "from": "build_seat's work_hh", "source": "work:build_seat / 24", "as": "days"}
-{"stretch": "after-the-ending", "from": "build_wash's work_hh", "source": "work:build_wash / 24", "as": "days"}
+{"stretch": "after-the-ending", "from": "build_floor's work_hh for one stage, at 24 hand-hours a day", "source": "work:build_floor / 24", "as": "days"}
+{"stretch": "after-the-ending", "from": "build_oven's work_hh for one stage, at 24 hand-hours a day", "source": "work:build_oven / 24", "as": "days"}
+{"stretch": "after-the-ending", "from": "build_room's work_hh for one stage, at 24 hand-hours a day", "source": "work:build_room / 24", "as": "days"}
+{"stretch": "after-the-ending", "from": "build_seat's work_hh for one stage, at 24 hand-hours a day", "source": "work:build_seat / 24", "as": "days"}
+{"stretch": "after-the-ending", "from": "build_wash's work_hh for one stage, at 24 hand-hours a day", "source": "work:build_wash / 24", "as": "days"}
 {"stretch": "after-the-ending", "from": "days since the season turned, counting the first as one, as an ordinal", "source": "game:days_season_turned"}
 {"stretch": "after-the-ending", "from": "everything in the stores, with its count", "source": "game:stores_list"}
-{"stretch": "after-the-ending", "from": "find_strings's work_hh", "source": "work:find_strings / 24", "as": "days"}
+{"stretch": "after-the-ending", "from": "find_strings's work_hh for one stage, at 24 hand-hours a day", "source": "work:find_strings / 24", "as": "days"}
 {"stretch": "after-the-ending", "from": "hours_out of walk_glow, in days", "source": "there:walk_glow / 24", "as": "words"}
 {"stretch": "after-the-ending", "from": "hours_out of walk_south, in days", "source": "there:walk_south / 24", "as": "words"}
 {"stretch": "after-the-ending", "from": "hours_out of walk_west, in days", "source": "there:walk_west / 24", "as": "words"}
