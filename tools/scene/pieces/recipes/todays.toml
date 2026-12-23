@@ -2,6 +2,7 @@
 [camp_fire]
 laid = { today = "draw.parts.camp_fire 0" }
 lit = { today = "draw.parts.camp_fire 1" }
+flames = { today = "day_one.dayone_pieces.flames" }
 
 [camp_track]
 line = { today = "day_three.daythree_world.track walls" }
@@ -68,6 +69,7 @@ evening_backed = { today = "draw.parts.firelight 0.55 | draw.parts.firelight 0.2
 [opened_fire]
 laid = { today = "day_one.dayone_pieces.camp_fire 0" }
 lit = { today = "day_one.dayone_pieces.camp_fire 1" }
+flames = { today = "day_one.dayone_pieces.flames" }
 
 [opened_fireback]
 stones = { today = "day_one.dayone_pieces.fireback" }

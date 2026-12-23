@@ -13,7 +13,7 @@ from ...engine.core.ids import CardId
 from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
 from .company import Placed
-from .figures import Stand, feet_of, layers_of, seated, standing, states_of, whereabouts
+from .figures import Stand, burns_of, feet_of, layers_of, seated, standing, states_of, whereabouts
 from .files import files_of
 from .now import Now, focus
 from .pieces import drawn_as, shown
@@ -77,7 +77,8 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     placed = Placed(facts, name, at, instead, catalogue.cards, shown(facts, side, drawn_as(_of(catalogue, "scene"), _of(catalogue, "scenes"))),
                     {**{p: got for p, got in everyone.items() if isinstance(got, Stand) and got.beside}, **there.crowded}, here,
                     {f.person: (f.x, f.y) for f in seats},
-                    states_of(_of(catalogue, "scenes")), feet_of(_of(catalogue, "scenes")), layers_of(_of(catalogue, "scenes")), side, anybodys)
+                    states_of(_of(catalogue, "scenes")), feet_of(_of(catalogue, "scenes")), layers_of(_of(catalogue, "scenes")),
+                    burns_of(_of(catalogue, "scenes")), side, anybodys)
     files = files_of(_of(catalogue, "files"))
     pieces = tuple(files.piece(p) for p in placed.pieces())
     figures = tuple(files.figure(f) for f in sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)))

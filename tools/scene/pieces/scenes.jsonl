@@ -10,7 +10,7 @@
 {"record": "after-the-ending/small_house_upper", "day": "lane", "night": "lane", "fit": "near", "wants": "the window lit and dark"}
 {"record": "after-the-ending/small_house_middle", "day": "lane", "night": "lane", "fit": "near", "wants": "the window lit and dark"}
 {"record": "i-0/cleared_ground", "piece": "opened_ground", "foot": [271, 265], "layer": "ground", "day": "bare", "night": "bare", "fit": "best", "wants": null}
-{"record": "i-0/camp_fire", "piece": "opened_fire", "foot": [272, 261], "day": [{"when": "done:strike_fire", "state": "lit"}, {"when": "always", "state": "laid"}], "night": [{"when": "done:strike_fire", "state": "lit"}, {"when": "always", "state": "laid"}], "fit": "near", "wants": "burning as a loop, and its light on the ground"}
+{"record": "i-0/camp_fire", "piece": "opened_fire", "foot": [272, 261], "burns": [{"state": "lit", "flames": "flames"}], "day": [{"when": "done:strike_fire", "state": "lit"}, {"when": "always", "state": "laid"}], "night": [{"when": "done:strike_fire", "state": "lit"}, {"when": "always", "state": "laid"}], "fit": "near", "wants": "burning as a loop, and its light on the ground"}
 {"record": "i-0/fireback", "piece": "opened_fireback", "foot": [274, 190], "day": "stones", "night": "stones", "fit": "best", "wants": null}
 {"record": "i-0/lean_to", "piece": "opened_lean_to", "foot": [38, 246], "day": "built", "night": "built", "fit": "best", "wants": null}
 {"record": "i-0/larder", "piece": "opened_larder", "foot": [114, 203], "day": "built", "night": "built", "fit": "best", "wants": null}
@@ -21,7 +21,7 @@
 {"record": "i-0/ground_glow", "piece": "crack_glow", "foot": [266, 276], "layer": "ground_light", "day": null, "night": "red", "fit": "best", "wants": null}
 {"record": "i-0/fire_light", "piece": "fire_light", "foot": [272, 349], "layer": "light", "day": [{"when": "done:build_fireback", "state": "backed"}, {"when": "always", "state": "fire"}], "night": [{"when": "done:build_fireback", "state": "evening_backed"}, {"when": "always", "state": "evening"}], "fit": "best", "wants": null}
 {"record": "i-0/worn_ground", "piece": "worn_ground", "foot": [476, 720], "layer": "ground", "day": "paths", "night": "paths", "fit": "best", "wants": null}
-{"record": "i-1/camp_fire", "piece": "camp_fire", "foot": [272, 261], "day": "lit", "night": "lit", "fit": "near", "wants": "its place beside the hearth, and burning as a loop"}
+{"record": "i-1/camp_fire", "piece": "camp_fire", "foot": [272, 261], "burns": [{"state": "lit", "flames": "flames"}], "day": "lit", "night": "lit", "fit": "near", "wants": "its place beside the hearth, and burning as a loop"}
 {"record": "i-1/warm_stone", "day": "ring", "night": "patch", "fit": "near", "wants": "the stone itself, dark at night"}
 {"record": "i-1/track", "piece": "camp_track", "foot": [287, 148], "layer": "ground", "day": "line", "night": null, "fit": "best", "wants": null}
 {"record": "i-1/stream_picture", "day": "bank", "night": null, "fit": "near", "wants": "steam over the bank"}

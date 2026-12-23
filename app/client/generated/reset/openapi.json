@@ -2218,6 +2218,7 @@
           "ground",
           "ground_light",
           "standing",
+          "flame",
           "light"
         ],
         "title": "Layer",

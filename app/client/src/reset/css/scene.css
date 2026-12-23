@@ -17,7 +17,7 @@
 .picture-drawn > .toned { filter: saturate(.55); }
 /* light brightens what it falls on, as today's scene blends it; a fire's is over the wash, so the night doesn't dim it */
 .picture-drawn > .glow, .picture-lit { mix-blend-mode: screen; }
-.picture-lit { pointer-events: none; }
+.picture-burning, .picture-lit { pointer-events: none; }
 .picture-drawn > .unseen { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 15px; font-weight: 500; color: var(--ink-hi); background: var(--raise); box-shadow: 0 0 0 2px var(--bg); }
 .wash { position: absolute; inset: 0; pointer-events: none; }
 /* one light goes over to the next as today's does (scene/manifest.ts, GRADE_S), while it is the same picture */

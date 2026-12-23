@@ -30,6 +30,7 @@ export class Pictured {
   private readonly drawn = el("div", "picture-drawn");
   private readonly mark = el("button", "tap-mark");
   private readonly lit = el("div", "picture-drawn picture-lit");
+  private readonly burning = el("div", "picture-drawn picture-burning");
   private readonly loops = new Loops();
   private readonly lights = new Lights();
   private picture: Picture | null = null;
@@ -43,8 +44,8 @@ export class Pictured {
     this.mark.tabIndex = -1;   // the button with the thing's name does the same, and is the one that is read out
     this.mark.setAttribute("aria-hidden", "true");
     this.mark.addEventListener("click", () => this.onTap());
-    this.lit.setAttribute("aria-hidden", "true");
-    this.node.append(this.drawn, el("div", "wash"), this.lit, this.mark);
+    for (const part of [this.burning, this.lit]) part.setAttribute("aria-hidden", "true");
+    this.node.append(this.drawn, el("div", "wash"), this.burning, this.lit, this.mark);
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => this.fit()).observe(this.node);
   }
 
@@ -56,7 +57,7 @@ export class Pictured {
     if (!picture) return;
     this.node.dataset.light = picture.light;
     this.drawn.setAttribute("aria-label", light === null ? picture.shows : `${picture.shows}, ${light}`);
-    for (const part of [this.drawn, this.lit]) Object.assign(part.style, { width: `${picture.width}px`, height: `${picture.height}px` });
+    for (const part of [this.drawn, this.burning, this.lit]) Object.assign(part.style, { width: `${picture.width}px`, height: `${picture.height}px` });
     this.drawn.style.filter = filterFor(picture.light);
     const still = this.loops.still();
     const stood = ordered([
@@ -70,7 +71,8 @@ export class Pictured {
         return img;
       }) };
     });
-    this.drawn.replaceChildren(image("ground", this.art.drawing(picture.drawing)), ...stood.filter((s) => s.layer !== "light").flatMap((s) => s.frames));
+    this.drawn.replaceChildren(image("ground", this.art.drawing(picture.drawing)), ...stood.filter((s) => s.layer !== "flame" && s.layer !== "light").flatMap((s) => s.frames));
+    this.burning.replaceChildren(...stood.filter((s) => s.layer === "flame").flatMap((s) => s.frames));
     const lights = stood.filter((s) => s.layer === "light").flatMap((s) => s.frames);
     this.lit.replaceChildren(...lights);
     this.lights.show(lights);
@@ -95,7 +97,7 @@ export class Pictured {
     if (!picture) return;
     const middle = spot ?? picture.focus ?? { x: picture.width / 2, y: picture.height / 2 };
     const at = cover([this.node.clientWidth, this.node.clientHeight], [picture.width, picture.height], [middle.x, middle.y]);
-    this.drawn.style.transform = this.lit.style.transform = `translate(${at.left}px, ${at.top}px) scale(${at.scale})`;
+    this.drawn.style.transform = this.burning.style.transform = this.lit.style.transform = `translate(${at.left}px, ${at.top}px) scale(${at.scale})`;
     if (!spot) return;
     const half = this.mark.offsetWidth / 2;   // the ring stays whole when its thing is at the edge
     const within = (value: number, room: number): number => Math.max(half, Math.min(room - half, value));

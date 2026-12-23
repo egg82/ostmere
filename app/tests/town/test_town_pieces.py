@@ -7,7 +7,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.game.calendar import Calendar
 from ashfall_app.game.drawn import Layer, Light, PieceView
 from ashfall_app.game.town import light_at, town_name
-from tests.town.sheets import facts, look, one, shows, spot, thing, things, town
+from tests.town.sheets import Json, facts, look, one, shows, spot, thing, things, town
 
 SPOTS = [spot("yard", 0, (100, 100), None), spot("hill", 3, (200, 50)), spot("gate", 0, (5, 5), None, "post")]
 
@@ -122,6 +122,19 @@ def test_what_lies_flat_is_under_all_that_stands_however_low_its_foot() -> None:
     assert seen is not None
     assert [(p.piece, p.layer) for p in seen.pieces] == [
         ("frost", Layer.GROUND), ("glow", Layer.GROUND_LIGHT), ("cairn", Layer.STANDING), ("beam", Layer.LIGHT)]
+
+
+@pytest.mark.parametrize("light", [Light.DAY, Light.NIGHT])
+def test_what_burns_is_drawn_over_all_that_stands_and_under_the_light_only_while_it_burns(light: Light) -> None:
+    state: list[Json] = [{"when": "x", "state": "lit"}, {"when": "always", "state": "laid"}]
+    rows = [shows("i-1/fire", state, state) | {"foot": [7, 9], "burns": [{"state": "lit", "flames": "flames"}]}, shows("i-1/cairn", "up", "up"), shows("i-1/beam", "warm", "warm") | {"layer": "light"}]
+    made = town(spots=SPOTS, scene=[thing("beam", "hill"), thing("fire", "yard"), thing("cairn", "hill")], scenes=rows, states=["x"])
+    cold, lit = look(made, light=light), look(made, light=light, state__x=True)
+    assert cold is not None and lit is not None
+    assert [p.state for p in cold.pieces] == ["laid", "up", "warm"]
+    assert [(p.piece, p.state, p.layer) for p in lit.pieces] == [("fire", "lit", Layer.STANDING), ("cairn", "up", Layer.STANDING),
+                                                                 ("fire", "flames", Layer.FLAME), ("beam", "warm", Layer.LIGHT)]
+    assert {(p.x, p.y) for p in lit.pieces if p.piece == "fire"} == {(7, 9)}
 
 
 def test_a_picture_with_no_size_in_pixels_is_not_drawn() -> None:

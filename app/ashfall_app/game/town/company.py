@@ -2,7 +2,7 @@
 drawn next to one of those (format.md, `with`)."""
 from collections import Counter
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from ...design.cards import Card
 from ...design.conditions import Cases, Facts
@@ -43,6 +43,8 @@ class Placed:
     """`figures.feet_of` them. Whatever is beside a thing keeps to the thing's spot."""
     layers: Mapping[str, Layer]
     """`figures.layers_of` them."""
+    burns: Mapping[tuple[str, str], str]
+    """`figures.burns_of` them."""
     side: str
     work: str | None
     _beside: Counter[Point] = field(default_factory=Counter[Point])
@@ -102,5 +104,7 @@ class Placed:
             at, cases = self.piece(ident), self.states.get((ident, self.side))
             state = None if cases is None else first(cases, self.facts.holds)
             if at is not None and (cases is None or state is not None):
-                out.append(PieceView(str(record.fields["piece"]), state, *self.feet.get(ident, at), layer=self.layers.get(ident, Layer.STANDING)))
+                seen = PieceView(str(record.fields["piece"]), state, *self.feet.get(ident, at), layer=self.layers.get(ident, Layer.STANDING))
+                flames = None if state is None else self.burns.get((ident, state))
+                out += [seen] if flames is None else [seen, replace(seen, state=flames, layer=Layer.FLAME)]
         return tuple(sorted(out, key=lambda p: (order.index(p.layer), *((0, 0) if p.layer is Layer.GROUND else (p.y, p.x)))))
