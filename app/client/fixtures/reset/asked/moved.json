@@ -67,6 +67,7 @@
       "work_name": null,
       "blocked": {
        "reason": null,
+       "unmet": [],
        "short": [
         {
          "store": "s00",
@@ -99,6 +100,7 @@
       "work_name": null,
       "blocked": {
        "reason": null,
+       "unmet": [],
        "short": [
         {
          "store": "s01",
@@ -124,6 +126,7 @@
       "work_name": "hours of work",
       "blocked": {
        "reason": "Not while the ladder's at the quay.",
+       "unmet": [],
        "short": [],
        "waits_for": []
       },

@@ -8,8 +8,8 @@ from tests.api.reset.made_parts import amount, card, price
 
 
 def first_day() -> dict[str, object]:
-    short = k.Block(reason=None, short=[amount(1, 4)], waits_for=[])
-    waiting = k.Block(reason="Not now", short=[], waits_for=[Wait.NEEDS])
+    short = k.Block(reason=None, short=[amount(1, 4)], unmet=[], waits_for=[])
+    waiting = k.Block(reason=None, unmet=["Ladder level 3 · have 1", "Mend the quay ×2 · have 0"], short=[], waits_for=[Wait.NEEDS])
     felt = [a.Felt(need="n01", name="damp", costs_now="-15% brush speed", tone=Tone.COLD),
             a.Felt(need="n02", name="peckish", costs_now="+40% biscuits eaten", tone=Tone.HUNGRY),
             a.Felt(need="n03", name="yawning", costs_now="-35% brush speed", tone=Tone.TIRED)]

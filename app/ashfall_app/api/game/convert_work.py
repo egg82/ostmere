@@ -28,12 +28,12 @@ def block(n: Names, r: Refusal | None) -> work.Block | None:
     """GREYED and SHORT say why in themselves. Any other `why` is one of the page's own words, sent under its name."""
     if r is None:
         return None
+    needs = n.listed(Named.NEED, r.card) if r.card else []
     if r.line is not None:
         reason = n.words[r.line] or None
     else:
-        need = n.maybe(Named.NEED, r.card) if r.card else None
-        reason = None if r.why is Why.SHORT else need or n.maybe(Named.KEEPS, r.why.value)
-    return work.Block(reason=reason, short=n.amounts(r.short), waits_for=list(r.waits))
+        reason = None if needs or r.why is Why.SHORT else n.maybe(Named.KEEPS, r.why.value)
+    return work.Block(reason=reason, unmet=needs, short=n.amounts(r.short), waits_for=list(r.waits))
 
 
 def _kept(n: Names, r: Refusal) -> str:
