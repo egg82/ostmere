@@ -157,5 +157,5 @@ assert.deepEqual([itemsHeld(3_599_999), itemsNeeded(3_600_001), itemsNeeded(1)],
 // an answer that can still be changed says so, on the card and on its page, and never what ends the chance
 const forNow = "You can change this for now.";
 const q4 = shown.view.changeable[0]!;
-const card = changeableCard({ word: (id: WordId, b?: Record<string, string>) => wordIn(shown.view, id, b) } as ScreenContext, q4) as unknown as FakeEl;
+const card = changeableCard({ word: (id: WordId, b?: Record<string, string>) => wordIn(shown.view, id, b) } as ScreenContext, q4);
 assert.equal(card.querySelector(".leave")?.textContent, forNow);
