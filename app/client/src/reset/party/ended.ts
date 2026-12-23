@@ -1,0 +1,43 @@
+// How a job ended: which outcome came, its line, who was hurt and for how long (SC31). It stands on the card, open or closed, for as long
+// as the server tells of it; a job whose card has gone has a row of its own.
+import type { Wire } from "../../api/reset";
+import { el } from "../../ui/dom";
+import { face } from "../scene/face";
+import { sameVoice } from "../scene/play";
+import { lineNode } from "../scene/saying";
+import { span } from "../shell/clock";
+import type { ScreenContext, View } from "../shell/screen";
+
+type Ended = Wire["Ended"];
+
+function endedNode(ctx: ScreenContext, view: View, e: Ended): HTMLElement {
+  const node = el("section", e.hurts.length > 0 ? "ended hurt" : "ended");
+  const title = el("p", "ended-title");
+  title.append(el("span", "part-title", ctx.word("result")), ...(e.result === null ? [] : [" ", el("b", "ended-as", e.result.name)]));
+  const hurts = el("ul", "hurts");
+  for (const h of e.hurts) {
+    const row = el("li", "hurt-one");
+    const words = el("span", "hurt-words");
+    words.append(el("span", "person-name", h.name), " ");
+    if (h.bed_until > ctx.now()) words.append(el("span", "hurt-until", ctx.word("hurt", { t: span(h.bed_until - ctx.now()) })));
+    row.append(face(ctx.art, h.person, view.people.find((p) => p.person === h.person)?.face ?? null, h.name), words);
+    hurts.append(row);
+  }
+  node.append(title, ...e.lines.map((l, i) => lineNode(ctx, l, sameVoice(l, e.lines[i - 1]))), ...(e.hurts.length > 0 ? [hurts] : []));
+  return node;
+}
+
+/** How this card's jobs ended. */
+export const endedNodes = (ctx: ScreenContext, view: View, card: string): HTMLElement[] =>
+  view.ended.filter((e) => e.card === card).map((e) => endedNode(ctx, view, e));
+
+/** The jobs that ended and took their card with them. */
+export function goneNodes(ctx: ScreenContext, view: View): HTMLElement[] {
+  return view.ended.filter((e) => !view.cards.some((c) => c.card === e.card && c.group !== null)).map((e) => {
+    const row = el("li", "work-card marked");
+    const box = el("div", "card-ended");
+    box.append(endedNode(ctx, view, e));
+    row.append(el("h3", "gone-name card-name", e.name), box);
+    return row;
+  });
+}

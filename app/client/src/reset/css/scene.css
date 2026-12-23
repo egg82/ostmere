@@ -1,9 +1,11 @@
 /* A scene (scene/scene.ts), its picture and the close's end. One column that is the screen's height: the lines scroll, and the
    buttons stay where the thumb is. */
-.scene-screen, .end-screen { display: flex; flex-direction: column; min-height: 100dvh; max-width: 46rem; margin: 0 auto; box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
-.scene-screen { height: 100dvh; min-height: 22rem; cursor: pointer; }
-.scene-screen > .picture, .end-screen > .picture { flex: 0 0 38dvh; }
-.end-screen { height: 100dvh; }
+.scene-screen, .end-screen { display: flex; flex-direction: column; min-height: calc(100dvh - var(--head-h, 0px)); max-width: 46rem; margin: 0 auto; box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+.scene-screen { height: calc(100dvh - var(--head-h, 0px)); cursor: pointer; }
+/* the button is whole on screen at any text size: the picture gives room to the lines, and the lines scroll */
+.scene-screen > .picture { flex: 0 100 38dvh; min-height: 4rem; }
+.scene-screen > .saying { min-height: min(6rem, 18dvh); }
+.end-screen { height: calc(100dvh - var(--head-h, 0px)); }
 .end-screen > .picture { flex: 0 100 38dvh; min-height: 6rem; }
 
 .picture { position: relative; overflow: hidden; background: var(--stage); }

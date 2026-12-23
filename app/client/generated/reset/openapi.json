@@ -392,7 +392,7 @@
                 "type": "null"
               }
             ],
-            "description": "With them along. Null: they can't go, or the card has no odds."
+            "description": "With them along, or in the one's place on a card that takes one. Null: they can't go, there is no room, or the card has no odds."
           }
         },
         "required": [
@@ -529,6 +529,14 @@
             ],
             "description": "Who goes if the player sends nobody. Null: nobody does."
           },
+          "usual": {
+            "description": "Who the party board opens with: those the player last sent on it, less whoever can't go now, or else `if_empty`'s. Empty: nobody.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Usual",
+            "type": "array"
+          },
           "settings": {
             "items": {
               "$ref": "#/components/schemas/Setting"
@@ -587,6 +595,7 @@
           "least",
           "most",
           "if_empty",
+          "usual",
           "settings",
           "count",
           "links",
@@ -3355,7 +3364,15 @@
             "type": "boolean"
           },
           "now": {
-            "$ref": "#/components/schemas/Motion"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Motion"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: nobody has counted it, and the page says that and no number."
           },
           "cap": {
             "anyOf": [

@@ -1,7 +1,7 @@
 // Who is on an open card, when it ends or lands, and what a full store wastes on it.
 import { el } from "../../ui/dom";
 import { face } from "../scene/face";
-import { items } from "../shell/amounts";
+import { heldAt, items } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { fullOf, whenText, workersOf, type Card } from "./facts";
@@ -35,9 +35,6 @@ function landing(ctx: ScreenContext, view: View, card: Card): string[] {
   if (!lands) return [];
   const when = lands.lands_at === null ? ctx.word("goal_never") : ctx.word("goal_in", { d: span(lands.lands_at - ctx.now()) });
   const store = lands.short_of && view.stores.find((s) => s.store === lands.short_of?.id);
-  if (!store) return [when];
-  const { value, rate, since, limit } = store.now;
-  const moved = value + rate * (ctx.now() - since);
-  const have = limit === null ? moved : rate < 0 ? Math.max(limit, moved) : Math.min(limit, moved);
-  return [`${when}, ${ctx.word("goal_limited", { store: store.name, n: items(have) })}`];
+  if (!store?.now) return [when];
+  return [`${when}, ${ctx.word("goal_limited", { store: store.name, n: items(heldAt(store.now, ctx.now())) })}`];
 }

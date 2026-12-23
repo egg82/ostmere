@@ -25,7 +25,7 @@ def loaded(made: Catalogue, tmp_path_factory: pytest.TempPathFactory) -> Catalog
 
 def test_the_list_of_owed_rates_is_what_the_sheets_have(made: Catalogue) -> None:
     """Fewer means that an item brought some, or a sheet lost one: take the count down."""
-    assert dict(owing(made)) == {what: n for what, (_, n) in OWED.items()}
+    assert owing(made) == OWED
 
 
 def test_the_real_catalogue_loads(made: Catalogue, loaded: Catalogue) -> None:

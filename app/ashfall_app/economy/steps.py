@@ -10,10 +10,13 @@ from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import Effect
 from ..design.ids import OutcomeId, PersonId, StateId
 from ..design.records import Move
+from ..design.scenes.moves import Held
 from ..engine.core.ids import CardId, SkillId, StoreId
 from .again import afresh, turned
 from .cards import chosen, light, send, state_of
+from .changes import held as held_in
 from .changes import move, pay, show, tell_raids
+from .changes import price as price_of
 from .loop import Loop
 from .night import Dawned, passed
 from .plan import NIGHTFALL
@@ -158,6 +161,16 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
     loop.economy = town.economy
     loop.now()
     return _step(loop, before, facts, changed=tuple(names), moved=moved)
+
+
+def price(economy: Economy, catalogue: Catalogue, facts: Facts, cost: tuple[Effect, ...]) -> Mapping[StoreId, int]:
+    """What `apply` would take from each store for all of a cost, in engine units, if there is enough. Hours come to nothing here."""
+    return price_of(Loop(economy, catalogue, facts).now().town, cost)
+
+
+def held(economy: Economy, catalogue: Catalogue, facts: Facts, store: StoreId) -> Held:
+    """What is there, and the room a gift can fill: the store's and what the open builds' piles still want."""
+    return held_in(Loop(economy, catalogue, facts).now().town, store)
 
 
 def measure(economy: Economy, catalogue: Catalogue, facts: Facts) -> Mapping[StateId, Value]:
