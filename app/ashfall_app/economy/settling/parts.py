@@ -1,7 +1,8 @@
 """What each thing can do on what the empty and the full stores leave it, with nobody's hands handed on (EN55, EN57, answers 321 and 359).
 
 An empty store gives equal parts of what comes in to all that draw on it, a full one takes equal parts of what is used from all that
-take something to fill it, and a card does only what its part feeds. What one doesn't want of its part goes to the others.
+take something to fill it, and a card does only what its part feeds. What one doesn't want of its part goes to the others. What an
+empty store's list names (EN56) puts its parts together at the end, and they feed the last to go out first.
 
 Cards feed each other's stores, so the parts are found from the bottom. At first nothing runs that a store could hold back, and each
 thing counts as if it wanted all it can do. A part then only ever grows with what others do: more comes in, or more is used. So paces
@@ -72,8 +73,8 @@ def _gates(uses: Mapping[Source, Use], held: Mapping[StoreId, Held], wants: Pace
 def _ranks(store: StoreId, how: Held, drawing: list[Source], wants: Paces) -> list[_Gate]:
     out: list[_Gate] = []
     before: tuple[Source, ...] = ()
-    for rank in range(len(how.first_out), -2, -1):
-        weights = _weights([s for s in drawing if _rank(s, how) == rank], how.parts, wants)
+    for last in (False, True):
+        weights = _weights([s for s in drawing if (s in how.fed_last) is last], how.parts, wants)
         for some in ({s: w for s, w in weights.items() if w}, {s: WHOLE for s, w in weights.items() if not w}):
             if some:
                 out.append(_Gate(store, False, some, before))
@@ -81,8 +82,18 @@ def _ranks(store: StoreId, how: Held, drawing: list[Source], wants: Paces) -> li
     return out
 
 
-def _rank(source: Source, held: Held) -> int:
-    return -1 if source in held.fed_last else held.first_out.index(source) + 1 if source in held.first_out else 0
+def _in_order(uses: Mapping[Source, Use], held: Mapping[StoreId, Held], wants: Paces, paces: Paces) -> dict[Source, Fraction]:
+    """What those on a list have of its empty store, fed from the last to go out to the first, each up to all it wants. Only what draws on
+    that store and does nothing else can hand its part on: nothing else hangs on its pace, so the rest of the town stands as it was found."""
+    out, named = dict(paces), {str(s): s for s in uses}
+    for store, how in held.items():
+        listed = [named[name] for name in reversed(how.first_out) if name in named]
+        burns = [s for s in listed if how.short and how.backing is None and not uses[s].makes and [taken for taken, _ in uses[s].takes] == [store]]
+        there = total(of(uses[s].takes, store) * paces[s] for s in burns)
+        for s in burns:
+            out[s] = min(wants[s], there / of(uses[s].takes, store))
+            there -= out[s] * of(uses[s].takes, store)
+    return out
 
 
 def _weights(sources: list[Source], parts: Mapping[ConsumerId, int], wants: Paces) -> dict[Source, Fraction]:
@@ -95,7 +106,7 @@ def _weights(sources: list[Source], parts: Mapping[ConsumerId, int], wants: Pace
 
 class _Parts:
     def __init__(self, uses: Mapping[Source, Use], held: Mapping[StoreId, Held], wants: Paces) -> None:
-        self.uses, self.wants = uses, dict(wants)
+        self.uses, self.asked, self.wants = uses, wants, dict(wants)
         self.gates = _gates(uses, held, wants)
         self.limits: dict[Source, list[int]] = {s: [] for s in uses}
         for i, gate in enumerate(self.gates):
@@ -204,7 +215,7 @@ def parts(uses: tuple[Use, ...], held: Mapping[StoreId, Held], wants: Paces) -> 
     known = {use.source: use for use in uses}
     still = {use.source for use in uses if use.takes and use.makes and (how := held.get(use.makes[0][0])) and how.over and not how.wanted_by}
     found = _Parts(known, held, {**wants, **dict.fromkeys(still, NONE)})
-    paces = found.found()
+    paces = _in_order(known, held, found.asked, found.found())
     back = {s for s, on in found.limits.items() if paces[s] < wants[s]
             or not wants[s] and any(over(found.gates[i].store, known, paces, found.gates[i].full) <= 0 for i in on)}
     return paces, frozenset(back | still)

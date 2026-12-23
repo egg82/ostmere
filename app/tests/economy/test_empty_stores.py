@@ -5,7 +5,7 @@ from fractions import Fraction
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Op, Value
-from ashfall_app.design.effects import On
+from ashfall_app.design.effects import Effect, On
 from ashfall_app.design.ids import ConsumerId, EffectId, StateId
 from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.economy.loop import Loop
@@ -85,6 +85,38 @@ def test_the_real_fires_go_out_in_that_order(made: Catalogue) -> None:
     assert 0 < comes_in < want[CAMP] + want[HEARTH]
     first = min(comes_in, want[CAMP])
     assert drawn(dries, "dry_wood") == {CAMP: first, HEARTH: comes_in - first, RACK: 0}
+
+
+DUSK = 20 * HOUR
+LIT: dict[Name, Value] = {**FACTS, (Fact.DONE, "watch_fire"): True}
+
+
+def by_night(made: Catalogue, comes_in: Number, *others: Effect) -> Loop:
+    """The real sheets after dark with no dry wood, where all four fires want some."""
+    more = (rate("i-1/comes", On.STORE, "dry_wood", comes_in), *others)
+    return begun(replace(holding(dry_wood=0), time=DUSK), replace(made, effects={**made.effects, **{e.id: e for e in more}}), LIT)
+
+
+def test_what_the_fires_get_between_them_feeds_the_last_to_stop_first(made: Catalogue) -> None:
+    """Ruling 529, design's cases."""
+    assert {str(x.source): -x.want for x in by_night(made, 3).now().table.lines if x.store == "dry_wood" and x.want < 0} == {CAMP: 1, HEARTH: 2, GAP: 1, RACK: 1}
+    assert drawn(by_night(made, 3), "dry_wood") == {CAMP: 1, HEARTH: 2, GAP: 0, RACK: 0}
+    assert drawn(by_night(made, Fraction(7, 2)), "dry_wood") == {CAMP: 1, HEARTH: 2, GAP: Fraction(1, 2), RACK: 0}
+
+
+def test_the_fire_at_the_gap_burns_only_after_dark(made: Catalogue) -> None:
+    assert GAP not in drawn(begun(holding(dry_wood=0), made, LIT), "dry_wood") and GAP in drawn(by_night(made, 0), "dry_wood")
+
+
+def test_what_is_not_on_the_list_keeps_its_equal_part(made: Catalogue) -> None:
+    """Five draw on 3 an hour: 3/5 each. The four fires' 12/5 goes down the list."""
+    drying = rate("i-1/drying", On.NEED, "dry_wood", 1)
+    assert drawn(by_night(made, 3, drying), "dry_wood") == {"i-1/drying": Fraction(3, 5), CAMP: 1, HEARTH: Fraction(7, 5), GAP: 0, RACK: 0}
+
+
+def test_the_wood_is_out_only_while_a_fire_that_wants_some_gets_none(made: Catalogue) -> None:
+    assert [counted(by_night(made, n), "wood_out") for n in (0, 3, Fraction(7, 2), Fraction(9, 2), 5)] == [True, True, True, False, False]
+    assert there(by_night(made, Fraction(9, 2)).economy, "dry_wood") == 0
 
 
 def given(economy: Economy, store: str, to: str, part: int) -> Economy:
