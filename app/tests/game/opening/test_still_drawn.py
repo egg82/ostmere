@@ -77,6 +77,14 @@ def test_the_ground_is_worn_once_the_opening_has_ended_and_ever_after(light: Lig
     assert [("worn_ground" in drawn(save, compiled(), light)) for save in (was, now, later)] == [False, True, True]
 
 
+@pytest.mark.parametrize("light", [Light.DARK, Light.DAY, Light.NIGHT])
+def test_the_fire_is_the_same_over_the_hand_over(light: Light) -> None:
+    was = put_so(before("base"), stages={"ring_it": 1, "strike_fire": 1})
+    seen = [picture(compiled(), facts_of(save, compiled(), Seam()), PlaceId("town"), light) for save in (was, over(was))]
+    fires = [[p for p in got.pieces if p.piece == "opened_fire"] for got in seen if got is not None]
+    assert fires[0] and fires[0] == fires[1]
+
+
 def test_a_scene_record_that_no_row_names_ends_with_the_opening() -> None:
     was = put_so(before("base"), stages={"ring_it": 1})
     fire = [r for r in with_larder().screens if r.kind == "scene" and r.id == "i-0/camp_fire"]
