@@ -25,7 +25,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture` |
-| `pictures.jsonl` | one picture the game draws | `picture`, `shows`, `size`, `states`, `art` |
+| `pictures.jsonl` | one picture the game draws | `picture`, `name`, `shows`, `size`, `states`, `art` |
 | `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `during`, `instead` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
 | `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
@@ -366,7 +366,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 
 The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stands a field for the game, and `check` holds it to its list.
 
-- `place` on a beat, an offer and a card is the page it belongs to. `backdrop` on a beat is the picture it plays in, and `picture` still says in words what is there.
+- `place` on a beat, an offer and a card is the page it belongs to. `backdrop` on a beat is the picture it plays in, and `picture` still says in words what is there. `name` on a picture that no page has is what a player who can't see it is told, and a page's picture goes by the page's name.
 - `spot`, in a person's `day` and `night` and on a scene record, is where they stand. It may be a list of `{"when", "spot"}`, first match first.
   `during` on a spot is a note for whoever draws the picture, and no condition: a spot can always be used, and a person's or a scene record's own `when` says who or what is there.
   `before` on a `day` or a `night` is for what stays as it was: `{"spot": "night", "pose": "day"}`, either or both, says which side to read it from in the next of that person's records down whose `when` holds.
