@@ -125,3 +125,12 @@ def test_a_line_of_talk_is_said_once_whichever_version_it_was_and_each_stretch_h
     pages = [play(run, [], away, [first, second]) for away in (0, 1, 2)]
     assert [[x in page for x in ("First.", "First, reworded.", "Second.")] for page in pages] == [
         [True, False, False], [False, False, True], [False, False, False]]
+
+
+def test_a_line_with_no_words_that_sets_something_is_said_and_sets_it() -> None:
+    sheet = only_scenes()
+    sheet["states"].append({"id": "noted", "kind": "flag", "about": "x"})
+    sheet["lines"].append(words("quiet", "journal", "journal") | {"id": "quiet", "seq": 900, "text": "", "silent": True, "sets": {"noted": True}})
+    run = Run()
+    play(run, [], sheets=[sheet])
+    assert run.states["noted"] is True and run.said.count("quiet") == 1

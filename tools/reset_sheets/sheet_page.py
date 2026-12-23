@@ -34,10 +34,10 @@ class Page:
         return picked(self.book.waiting if where == "return" and self.hushed() else self.book.slots.get(where, []), self.run)
 
     def unsaid(self, where: str) -> list[Record]:
-        """The lines of a slot that speaks each of its lines once, whichever version it was. One with no words says nothing yet."""
+        """The lines of a slot that speaks each of its lines once, whichever version it was. One with no words and nothing to set says nothing yet."""
         said = self.run.said
         left = [versions for versions in self.book.slots.get(where, []) if not any(x["id"] in said for x in versions)]
-        return [x for x in picked(left, self.run) if x["text"]]
+        return [x for x in picked(left, self.run) if x["text"] or x.get("sets")]
 
     def hushed(self) -> bool:
         """The player is somewhere the town's daily talk can't reach: a state that `hushes` holds."""
