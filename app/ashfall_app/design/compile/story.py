@@ -7,7 +7,8 @@ from ...engine.core.ids import AnswerId, CardId, LineKey, OfferId
 from ..conditions import ALWAYS, Case, Cases, Value
 from ..effects import Effect
 from ..ids import BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
-from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Level, Line, OnInstant, OnStage, OnVisit, Question, Slot, StateDef, StateKind,
+from ..parts.levels import Level
+from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Line, OnInstant, OnStage, OnVisit, Question, Slot, StateDef, StateKind,
                        Tap)
 from ..sets import read_sets
 from ..targets import exact

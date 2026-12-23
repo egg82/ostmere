@@ -10,7 +10,8 @@ from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value
 from .effects import Effect, On, StateTarget
 from .ids import BeatId, EffectId, PersonId, StateId, SumId
 from .opening.needs import Need
-from .records import Beat, Level, Line, OnInstant, Question, Screen, Slot, StateDef, Stretch
+from .parts.levels import Level
+from .records import Beat, Line, OnInstant, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
 
 CATALOGUE_FORMAT = 1

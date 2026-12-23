@@ -11,7 +11,8 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Not, Op
 from ashfall_app.design.effects import CardTarget, Do, Effect, On, PersonTarget, Per
 from ashfall_app.design.ids import PLAYER, BeatId, PersonId
-from ashfall_app.design.records import Beat, Level, Measures, Move, OnInstant
+from ashfall_app.design.parts.levels import Level, Measures
+from ashfall_app.design.records import Beat, Move, OnInstant
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units

@@ -7,7 +7,7 @@ from functools import cache
 
 from ...design.catalogue import Catalogue
 from ...design.ids import StateId
-from ...design.records import Level, Measures
+from ...design.parts.levels import Level, Measures
 from ...engine.core.ids import CardId, SkillId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..shares import NONE, Table

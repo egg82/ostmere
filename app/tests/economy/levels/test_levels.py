@@ -9,7 +9,8 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact
 from ashfall_app.design.effects import Effect, On
 from ashfall_app.design.ids import StateId
-from ashfall_app.design.records import Level, Measures, StateDef, StateKind
+from ashfall_app.design.parts.levels import Level, Measures
+from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.economy.measures import check
 from ashfall_app.economy.cards import send
 from ashfall_app.economy.state import Economy, Learned

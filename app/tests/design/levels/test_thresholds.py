@@ -10,7 +10,7 @@ from test_compile_sheets import files
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.ids import StateId
-from ashfall_app.design.records import Level, Measures
+from ashfall_app.design.parts.levels import Level, Measures
 from ashfall_app.economy.measures import check
 from tests.economy.small import begun, counted
 from tests.economy.test_split_spans import FACTS

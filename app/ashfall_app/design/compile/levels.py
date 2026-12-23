@@ -2,7 +2,7 @@
 from collections.abc import Mapping
 
 from ..ids import StateId
-from ..records import Level, Measures
+from ..parts.levels import Level, Measures
 from ..targets import exact
 from .source import Json, Source
 
