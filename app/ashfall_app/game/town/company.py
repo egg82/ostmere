@@ -1,0 +1,91 @@
+"""Where everything in one picture is: the things at their spots, the people at their seats, and then whoever and whatever is
+drawn next to one of those (format.md, `with`)."""
+from collections import Counter
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+
+from ...design.cards import Card
+from ...design.conditions import Cases, Facts
+from ...design.effects import CardTarget, PersonTarget
+from ...design.evaluate import first
+from ...design.ids import PersonId
+from ...design.records import Company, PieceTarget, Screen
+from ...engine.core.ids import CardId
+from ..drawn import FigureView, PieceView
+from .figures import Stand, away, moved
+from .pieces import spot_of
+
+STEP = 14
+"""How far to one side somebody is drawn from what they are next to, in pixels: the closest two seats of a row in spots.jsonl."""
+
+type Point = tuple[int, int]
+
+
+@dataclass
+class Placed:
+    facts: Facts
+    picture: str
+    at: Mapping[str, Point]
+    """The spots that are in this picture."""
+    instead: Mapping[str, Cases[str]]
+    cards: Mapping[CardId, Card]
+    scene: Mapping[str, Screen]
+    """The things that show, by record id."""
+    people: Mapping[PersonId, Stand]
+    """Those who follow."""
+    roster: dict[PersonId, Cases[bool]]
+    seats: Mapping[PersonId, Point]
+    """Those who have one."""
+    work: str | None
+    _beside: Counter[Point] = field(default_factory=Counter[Point])
+    _found: dict[Company, Point | None] = field(default_factory=dict[Company, Point | None])
+    """By whom or what: a person or a piece. None: it isn't in this picture, or goes with itself."""
+
+    def person(self, person: PersonId) -> Point | None:
+        if person in self.seats:
+            return self.seats[person]
+        got = self.people.get(person)
+        if got is None or got.beside is None or away(self.roster, person, self.picture, self.facts):
+            return None
+        return self._once(PersonTarget(person), got.beside, True)
+
+    def piece(self, ident: str) -> Point | None:
+        record = self.scene.get(ident)
+        if record is None:
+            return None
+        spot = spot_of(record, self.facts, self.work)
+        if spot == "follows":
+            return self._once(PieceTarget(ident), record.goes_with[""], False)
+        return self.at.get(spot or "")
+
+    def _once(self, own: Company, target: Company, walks: bool) -> Point | None:
+        """Those next to the same place take turns to the right and the left of it, further out each time."""
+        if own not in self._found:
+            self._found[own] = None
+            there = self._of(target, walks)
+            if there is not None:
+                n = self._beside[there]
+                self._beside[there] += 1
+                self._found[own] = there[0] + STEP * (n // 2 + 1) * (-1 if n % 2 else 1), there[1]
+        return self._found[own]
+
+    def _of(self, target: Company, walks: bool) -> Point | None:
+        if isinstance(target, PersonTarget):
+            return self.person(target.person)
+        if isinstance(target, PieceTarget):
+            return self.piece(target.piece)
+        assert isinstance(target, CardTarget)
+        spot = first(self.cards[target.card].spot, self.facts.holds)
+        if spot is None:
+            return None
+        return self.at.get(moved(spot, self.instead, self.facts) if walks else spot)
+
+    def figures(self) -> tuple[FigureView, ...]:
+        """Those who follow."""
+        found = ((person, got, self.person(person)) for person, got in self.people.items())
+        return tuple(FigureView(person, got.piece, got.pose, *at) for person, got, at in found if at is not None)
+
+    def pieces(self) -> tuple[PieceView, ...]:
+        found = ((record, self.piece(ident)) for ident, record in self.scene.items())
+        return tuple(sorted((PieceView(str(record.fields["piece"]), *at) for record, at in found if at is not None),
+                            key=lambda p: (p.y, p.x)))

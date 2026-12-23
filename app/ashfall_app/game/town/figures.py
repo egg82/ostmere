@@ -5,13 +5,9 @@ from enum import Enum
 from ...design.conditions import Cases, Facts
 from ...design.evaluate import first
 from ...design.ids import PersonId
-from ...design.records import Screen
+from ...design.records import Company, Screen
 from ...design.sides import TOWN, parts, point, told
 from ..drawn import FigureView
-
-
-FIELDLESS = frozenset({"follows", "work"})
-"""Spots that need a field the sheets don't have yet (questions 361 and 362): nobody is drawn there until they do."""
 
 
 class Lost(Enum):
@@ -19,7 +15,6 @@ class Lost(Enum):
 
     NOWHERE = "nothing gives a spot or a pose"
     NO_ROW = "no pose row"
-    WAITS = "waits for a field"
 
 
 @dataclass(frozen=True)
@@ -29,6 +24,8 @@ class Stand:
     spot: str
     piece: str
     pose: str
+    beside: Company | None = None
+    """Set for a spot of `follows`: they are drawn next to it (company.py)."""
 
 
 @dataclass(frozen=True)
@@ -38,15 +35,22 @@ class Seated:
     """Whose spot had no seat left, with the spot."""
 
 
-def read(records: Sequence[Screen], at: int, side: str, field: str, facts: Facts) -> str | None:
-    """The `spot` or `pose` of one side of the record at `at`, `before` followed down."""
+def _read(records: Sequence[Screen], at: int, side: str, field: str, facts: Facts) -> tuple[str, int, str] | None:
+    """The `spot` or `pose` of one side of the record at `at`, `before` followed down, with the record and side that say it."""
     below, own = told(records[at], side, field)
     if below is None:
-        return first(own, facts.holds)
+        said = first(own, facts.holds)
+        return None if said is None else (said, at, side)
     for down in range(at + 1, len(records)):
         if facts.holds(records[down].when):
-            return read(records, down, below, field, facts)
+            return _read(records, down, below, field, facts)
     return None
+
+
+def moved(spot: str, instead: Mapping[str, Cases[str]], facts: Facts) -> str:
+    """Where somebody who would be at `spot` goes (`instead` on a spot), the new spot's own read too. The sheets' chains end."""
+    to = first(instead.get(spot, ()), facts.holds)
+    return spot if to is None else moved(to, instead, facts)
 
 
 def _seats(spot: Screen) -> tuple[tuple[int, int], ...]:
@@ -59,41 +63,57 @@ def states_of(poses: Sequence[Screen]) -> dict[tuple[str, str], str | None]:
     return {(p.id, str(p.fields["pose"])): None if p.fields["fit"] == "unseen" else str(p.fields["state"]) for p in poses}
 
 
-def stands(person: PersonId, records: Sequence[Screen], side: str, facts: Facts, pictured: Collection[str],
-           states: Mapping[tuple[str, str], str | None]) -> Stand | Lost | None:
-    """From their first record that holds; `pictured` are the spots that are in a picture. None: that side draws nobody."""
+def stands(person: PersonId, records: Sequence[Screen], side: str, facts: Facts, spots: Mapping[str, Screen],
+           states: Mapping[tuple[str, str], str | None], work: str | None) -> Stand | Lost | None:
+    """From their first record that holds. `work` is the spot of the running card, None with none running. None: that side draws
+    nobody in any picture."""
     at = next((n for n, record in enumerate(records) if facts.holds(record.when)), None)
     if at is None or not parts(records[at].fields.get(side)):
         return None
-    spot = read(records, at, side, "spot", facts)
-    if spot is None:
+    where = _read(records, at, side, "spot", facts)
+    if where is None:
         return Lost.NOWHERE
-    if spot in FIELDLESS:
-        return Lost.WAITS
-    if spot not in pictured:
-        return None
-    pose = read(records, at, side, "pose", facts)
+    spot, says, its_side = where
+    beside = None
+    if spot == "follows":
+        beside = records[says].goes_with[its_side]
+    else:
+        if spot == "work":
+            spot = work or records[says].idle.get(its_side)
+            if spot is None:
+                return None
+        spot = moved(spot, {name: record.instead for name, record in spots.items()}, facts)
+        if spots[spot].fields["picture"] is None:
+            return None
+    pose = _read(records, at, side, "pose", facts)
     if pose is None:
         return Lost.NOWHERE
     piece = str(records[at].fields.get("piece") or person)
-    if (piece, pose) not in states:
+    if (piece, pose[0]) not in states:
         return Lost.NO_ROW
-    state = states[(piece, pose)]
-    return None if state is None else Stand(spot, piece, state)
+    state = states[(piece, pose[0])]
+    return None if state is None else Stand(spot, piece, state, beside)
+
+
+def away(roster: dict[PersonId, Cases[bool]], person: PersonId, picture: object, facts: Facts) -> bool:
+    """Somebody away isn't in a picture of the town."""
+    return picture in TOWN and not first(roster[person], facts.holds)
 
 
 def standing(roster: dict[PersonId, Cases[bool]], facts: Facts, side: str, people: Sequence[Screen],
-             spots: Sequence[Screen], poses: Sequence[Screen]) -> dict[PersonId, Stand | Lost]:
-    """Everybody whose record puts them somewhere, in the roster's order. Somebody away isn't in a picture of the town."""
+             spots: Sequence[Screen], poses: Sequence[Screen], work: str | None) -> dict[PersonId, Stand | Lost]:
+    """Everybody whose record puts them somewhere, in the roster's order. Whether somebody who follows is away is asked once the
+    picture they follow into is known."""
     theirs: dict[PersonId, list[Screen]] = {person: [] for person in roster}
     for record in people:
         theirs[PersonId(record.id)].append(record)
-    pictured = {spot.id: spot.fields["picture"] for spot in spots if spot.fields["picture"] is not None}
+    places = {spot.id: spot for spot in spots}
     states = states_of(poses)
     out: dict[PersonId, Stand | Lost] = {}
     for person, records in theirs.items():
-        got = stands(person, records, side, facts, pictured, states)
-        if got is None or isinstance(got, Stand) and pictured[got.spot] in TOWN and not first(roster[person], facts.holds):
+        got = stands(person, records, side, facts, places, states, work)
+        if got is None or (isinstance(got, Stand) and not got.beside
+                           and away(roster, person, places[got.spot].fields["picture"], facts)):
             continue
         out[person] = got
     return out

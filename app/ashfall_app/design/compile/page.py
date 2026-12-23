@@ -110,9 +110,10 @@ class Pages:
 
     def roster(self) -> dict[PersonId, Cases[bool]]:
         """Whether each is in town: what a state that places them says, else whether the first record that holds has them
-        by day at a spot in one of the town's pictures."""
+        by day at a spot in one of the town's pictures. `follows` and `work` count as in town: the picture puts them beside
+        somebody or at a card."""
         states = {r["id"] for _, r in self.src.rows["states"]}
-        drawn = {r["id"]: r["picture"] in TOWN for _, r in self.src.rows["spots"]}
+        drawn = {r["id"]: r["picture"] in TOWN for _, r in self.src.rows["spots"]} | {"follows": True, "work": True}
         theirs: dict[PersonId, list[Screen]] = {PersonId(r["person"]): [] for _, r in self.src.rows["people"]}
         for record in self.people:
             theirs[PersonId(record.id)].append(record)
