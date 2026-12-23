@@ -124,9 +124,11 @@
 {"record": "i-6/day_strips", "day": "line", "night": "line", "fit": "near", "wants": "the stool beside the strips on the raid night"}
 {"record": "i-6/rack_grease", "day": "greased", "night": null, "fit": "near", "wants": "thorn round the legs on its own condition"}
 {"record": "i-6/hall_hearth_up", "day": "hearth", "night": "hearth", "fit": "near", "wants": "the ring of flat stones, lit"}
+{"record": "i-6/new_beds", "piece": "turned_beds", "foot": null, "day": [{"when": "stage:more_beds>=3", "state": "stage_2"}, {"when": "stage:more_beds>=1", "state": "stage_1"}, {"when": "always", "state": null}], "night": null, "fit": "near", "wants": "a bed more at each of the four stages, root tops, and white by night under frost"}
 {"record": "i-6/beds_working", "day": null, "night": null, "fit": "none", "wants": "pale ash in a hand's shape on a bed, and a bed edge with no frost"}
 {"record": "i-6/field_stone", "day": [{"when": "b15_by=stones", "state": "stone"}, {"when": "always", "state": "torn_pelt"}], "night": [{"when": "b15_by=stones", "state": "stone"}, {"when": "always", "state": "torn_pelt"}], "fit": "best", "wants": null}
 {"record": "i-6/road_robert_up", "day": "bog", "night": "bog", "fit": "near", "wants": "the road along the bog, a length a stage"}
+{"record": "i-6/road_mine_up", "piece": "camp_road", "foot": null, "day": [{"when": "stage:road_mine>=4", "state": "length_4"}, {"when": "stage:road_mine>=3", "state": "length_3"}, {"when": "stage:road_mine>=2", "state": "length_2"}, {"when": "stage:road_mine>=1", "state": "length_1"}, {"when": "always", "state": null}], "night": null, "fit": "near", "wants": "straight at the trees, with wolf prints across it"}
 {"record": "i-6/handcart", "day": "whole", "night": "whole", "fit": "near", "wants": "the cart full of stone, and tipped up"}
 {"record": "i-6/signpost", "day": [{"when": "wool_tied", "state": "wool"}, {"when": "always", "state": "bare"}], "night": null, "fit": "best", "wants": null}
 {"record": "i-6/gate_lamp", "day": "dark", "night": "lit", "fit": "best", "wants": null}
