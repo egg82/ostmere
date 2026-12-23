@@ -3,7 +3,7 @@ import json
 from dataclasses import dataclass, field
 from typing import NoReturn
 
-from ..economy.state import CardShare, Economy, MixRule, MixShare, Otherwise, SeasonIs, StoreLevel, TapRule
+from ..economy.state import CardShare, Economy, MixRule, MixShare, Otherwise, QueuedMix, QueuedTap, SeasonIs, StoreLevel, TapRule
 from ..story.state import Story
 from .calendar import Calendar
 from .codec import Codec, Json, ShapeError, codec
@@ -13,6 +13,7 @@ from .versions import SAVE_FORMAT, STEPS, upgraded
 TAGS = (
     (CardShare, "card"), (MixShare, "mix"),
     (StoreLevel, "store"), (SeasonIs, "season"), (Otherwise, "otherwise"), (MixRule, "mix_rule"), (TapRule, "tap_rule"),
+    (QueuedTap, "queued_tap"), (QueuedMix, "queued_mix"),
 )
 """The word a saved value of each class carries where it could be one of several. Released words stay."""
 
