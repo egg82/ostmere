@@ -5,8 +5,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from sheet_said import rows
-from test_compile_sheets import compiled, files
+from test_compile_sheets import compiled, raw
 
 from ashfall_app.design.cards import ByParty, Card
 from ashfall_app.design.conditions import ALWAYS
@@ -30,7 +29,10 @@ def named_states() -> tuple[str, ...]:
 def walks() -> list[tuple[Card, bool]]:
     """Each walk, and whether its own `leaves_out` reads `second_off`."""
     return [(compiled()[0].cards[r["id"]], "second_off" in str(r["who"].get("leaves_out")))
-            for _, r in rows({p: t for p, t in files().items() if "play" in p})["play"] if is_walk(r)]
+            for _, r in raw()["play"] if is_walk(r)]
+
+
+pytestmark = pytest.mark.usefixtures("sheets_compiled")
 
 
 @pytest.mark.parametrize("state", named_states())

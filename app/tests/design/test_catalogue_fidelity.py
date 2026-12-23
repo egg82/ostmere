@@ -1,16 +1,18 @@
 """The compiled catalogue says what the sheets say: every record of every kind, field by field, against the plain JSON."""
-from collections import Counter
+from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable
 from functools import cache
 from typing import Any
 
 import pytest
 import sheet_back as back
-from sheet_said import Rows, condition, every, full, is_list, is_record, leaves, rows, said, tally
-from test_compile_sheets import compiled, files
+from sheet_said import condition, every, full, is_list, is_record, leaves, said, tally
+from test_compile_sheets import compiled, raw
 
 from ashfall_app.design.effects import Effect
 from ashfall_app.design.ids import EffectId
+
+pytestmark = pytest.mark.usefixtures("sheets_compiled")
 
 type Said = dict[str, Any]
 type Pair = tuple[str, Said, Said]
@@ -19,11 +21,6 @@ type Pair = tuple[str, Said, Said]
 ACTS = ["i", "ii", "iii", "iv", "v"]
 TALK = {"chatter", "nag", "journal", "screen"}
 PAGE = ("scene", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names")
-
-
-@cache
-def raw() -> Rows:
-    return rows(files())
 
 
 @cache
@@ -65,8 +62,16 @@ def own(at: str, got: Any, bars: Iterable[Any]) -> Any:
     return every(*found[len(front):len(found) - len(behind)])
 
 
+@cache
+def targets() -> dict[tuple[str, str], list[Said]]:
+    out: defaultdict[tuple[str, str], list[Said]] = defaultdict(list)
+    for _, r in raw()["targets"]:
+        out[r["field"], r["phrase"]].append(r)
+    return dict(out)
+
+
 def target(field: str, phrase: str, rate: str = "") -> Said:
-    found = [r for _, r in raw()["targets"] if (r["field"], r["phrase"]) == (field, phrase)]
+    found = targets().get((field, phrase), [])
     none: Said = {}
     return next((r for r in found if rate in r.get("rates", ())), next((r for r in found if "rates" not in r), none))
 
@@ -79,10 +84,15 @@ def with_stores(record: Said) -> Said:
     return record
 
 
+@cache
+def rate_homes() -> dict[str, str]:
+    """The first stretch with a rate of each id."""
+    return {r["id"]: at for at, r in reversed(raw()["rates"])}
+
+
 def whole_rate(name: str) -> str:
     """A rate's id with its stretch, which another record may leave out."""
-    homes = [at for at, r in raw()["rates"] if r["id"] == name]
-    return name if "/" in name else f"{homes[0]}/{name}"
+    return name if "/" in name else f"{rate_homes()[name]}/{name}"
 
 
 def counting(r: Said, at: str = "") -> Said:

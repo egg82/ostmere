@@ -3,7 +3,9 @@ import json
 from functools import cache
 
 import sheet_model
+import pytest
 from design_sheets import SHEETS
+from sheet_said import Rows, rows
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found
@@ -19,8 +21,16 @@ def files() -> dict[str, str]:
 
 
 @cache
+def raw() -> Rows:
+    return rows(files())
+
+
+@cache
 def compiled() -> tuple[Catalogue, tuple[str, ...]]:
     return compile_found(files())
+
+
+pytestmark = pytest.mark.usefixtures("sheets_compiled")
 
 
 def test_the_sheets_compile() -> None:
@@ -51,7 +61,9 @@ def test_a_new_field_is_on_neither_list() -> None:
 
 
 def test_a_second_record_with_an_id_is_a_fault() -> None:
+    # Without the lines, most of the compile: a state read twice needs none.
+    few = {p: "" if "/lines" in p else t for p, t in files().items()}
     path = "i-1/states.jsonl"
     first = files()[path].splitlines()[0]
     name = json.loads(first)["id"]
-    assert any(p.startswith(f"i-1/{name}: a second states") for p in compile_found(files() | {path: files()[path] + "\n" + first})[1])
+    assert any(p.startswith(f"i-1/{name}: a second states") for p in compile_found(few | {path: files()[path] + "\n" + first})[1])

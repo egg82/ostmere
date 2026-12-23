@@ -18,6 +18,8 @@ from ashfall_app.design.ids import BeatId, StateId
 from ashfall_app.design.parse import parse
 from ashfall_app.engine.core.ids import CardId
 
+pytestmark = pytest.mark.usefixtures("sheets_compiled")
+
 ALL: tuple[Callable[[Catalogue], Iterable[str]], ...] = (
     checks_names.names, checks_names.given, checks_names.reached, checks.ruled, checks.whole, checks.worded)
 

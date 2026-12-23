@@ -57,6 +57,9 @@ def _flat(sign: str, parts: Any) -> Any:
     return out[0] if len(out) == 1 else (sign, tuple(out))
 
 
+ALWAYS = every()
+
+
 def condition(text: str) -> Any:
     if text.strip() == "always":
         return every()
@@ -113,10 +116,16 @@ def full(value: Any) -> Any:
     """Without what says nothing: null, false, `always`, and empty lists and objects. A record of `sets` is kept whole."""
     if is_record(value):
         inner = {k: v if k == "sets" else full(v) for k, v in value.items()}
-        return {k: v for k, v in inner.items() if v is not None and v is not False and v != [] and v != {} and v != [{}] and v != every()}
+        return {k: v for k, v in inner.items() if _says(v)}
     if is_list(value):
         return [full(v) for v in value]
     return value
+
+
+def _says(value: Any) -> bool:
+    if value is None or value is False:
+        return False
+    return not isinstance(value, list | dict | tuple) or value not in ([], {}, [{}], ALWAYS)
 
 
 def said(kind: str, record: dict[str, Any]) -> dict[str, Any]:

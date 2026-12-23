@@ -15,6 +15,9 @@ from ashfall_app.design.ids import PersonId
 from ashfall_app.design.targets import Targets
 
 
+pytestmark = pytest.mark.usefixtures("sheets_compiled")
+
+
 @cache
 def real() -> dict[str, list[Row]]:
     return read(files())
