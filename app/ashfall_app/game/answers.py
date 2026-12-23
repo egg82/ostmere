@@ -4,7 +4,6 @@ from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts
-from ..design.effects import Effect
 from ..story import questions, steps
 from ..story.questions import Choice
 from ..story.reading import Working
@@ -37,15 +36,19 @@ def give(save: Save, catalogue: Catalogue, action: GiveAnswer, seam: Seam) -> Gi
     told = steps.answer(save.story, catalogue, facts, action.question, action.answer, since(save.calendar),
                         blanks.numbers(save, catalogue, seam))
     assert choice is not None
-    button = desk(save, catalogue, seam).line(choice.answer.card[0]) if choice.cost else ""
-    return Given(_named(taken_in(save, catalogue, told, seam)[1], choice.cost, button), told.lines)
+    after = taken_in(save, catalogue, told, seam)[1]
+    return Given(_named(after, save, catalogue, seam, choice), told.lines)
 
 
-def _named(save: Save, cost: tuple[Effect, ...], button: str) -> Save:
-    """What this answer has just left owed goes by its button (455). An earlier answer's claim has its words already."""
-    taken = {effect.id for effect in cost}
-    claims = tuple(replace(c, words=button) if c.source in taken and not c.words else c for c in save.economy.claims)
-    return replace(save, economy=replace(save.economy, claims=claims))
+def _named(after: Save, before: Save, catalogue: Catalogue, seam: Seam, choice: Choice) -> Save:
+    """What this answer has just left owed goes by its button as the page showed it (455). An earlier answer's claim has its words."""
+    taken = {effect.id for effect in choice.cost}
+    new = {c for c in after.economy.claims if c.source in taken and not c.words}
+    if not new:
+        return after
+    button = desk(before, catalogue, seam).line(choice.answer.card[0])
+    claims = tuple(replace(c, words=button) if c in new else c for c in after.economy.claims)
+    return replace(after, economy=replace(after.economy, claims=claims))
 
 
 def refused(choice: Choice, known: Known, facts: Facts) -> Refusal | None:
