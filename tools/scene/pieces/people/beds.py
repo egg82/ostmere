@@ -5,7 +5,7 @@ from collections.abc import Sequence
 
 from PIL import Image, ImageDraw
 
-from pieces.body import FEET, Figure, moved, only_rows, shadow, square
+from pieces.people.body import FEET, Figure, moved, only_rows, shadow, square
 from pieces.ops import trim
 from pieces.palette import INKS, RAMPS
 

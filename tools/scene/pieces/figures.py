@@ -12,8 +12,8 @@ from typing import TypedDict
 from PIL import Image, ImageFilter
 
 from draw import kit
-from pieces.beds import asleep, covered, lying, on_side, propped
-from pieces.body import FEET, SIDE, Figure, moved, only_rows, shadow, square
+from pieces.people.beds import asleep, covered, lying, on_side, propped
+from pieces.people.body import FEET, SIDE, Figure, moved, only_rows, shadow, square
 from pieces.dress import FACINGS
 from pieces.ops import flip, light
 from pieces.recipe import State, States, stack, states
