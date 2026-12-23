@@ -1058,6 +1058,9 @@
 {"person": "player", "pose": "with the party", "state": "standing", "fit": "best", "wants": null}
 {"person": "player", "pose": "with the party, at the place the last scene left them", "state": "standing", "fit": "best", "wants": null}
 {"person": "player", "pose": "up from where they lay", "state": "stood_up", "fit": "best", "wants": null}
+{"person": "player", "pose": "by the fire with nothing in hand", "state": "by_fire", "fit": "best", "wants": null}
+{"person": "player", "pose": "on the stool with nothing in hand", "state": "on_stool", "fit": "best", "wants": null}
+{"person": "player", "pose": "at the edge of the light with nothing in hand", "state": "by_fire_stool_away", "fit": "best", "wants": null}
 {"person": "player", "pose": "carrying an armful of wood", "state": "carrying", "fit": "best", "wants": null}
 {"person": "player", "pose": "picking through the stones", "state": "picking", "fit": "best", "wants": null}
 {"person": "player", "pose": "sat against the wall", "state": "against_wall", "fit": "best", "wants": null}

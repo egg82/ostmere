@@ -49,7 +49,7 @@ GIVEN = STOOL | {"done__give_stool": True}
 
 @pytest.mark.parametrize("roof", [{}, {"stage__build_lean_to": 1, "done__build_lean_to": True}])
 @pytest.mark.parametrize(("state", "idle"), [
-    (LIT, ("crouching_right", 206, 235)), (STOOL, ("sitting_front", 358, 259)), (GIVEN, ("crouching_right", 230, 280))])
+    (LIT, ("by_fire", 206, 235)), (STOOL, ("on_stool", 358, 259)), (GIVEN, ("by_fire_stool_away", 230, 280))])
 def test_with_nothing_in_hand_they_sit_on_the_stool_only_while_its_theirs(state: dict[str, Any], idle: tuple[str, int, int],
                                                                           roof: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
     """Ruling 538: by the fire before there is one, and at the edge of the light once it is given away."""
