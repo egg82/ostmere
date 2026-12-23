@@ -296,3 +296,5 @@ class Effect:
     """Where an empty store shuts what burns, this goes out beside that one (StateDef.goes_out)."""
     shown_as: ShownAs | None = None
     """The name of its row where a store's rate is opened up. Rates of one store with the same name are one row, with their sum."""
+    out_as: str | None = None
+    """The id of its words in the list of what is out."""

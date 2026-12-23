@@ -8,7 +8,7 @@ from ...design.cards import Card
 from ...design.catalogue import Catalogue
 from ...design.conditions import Facts
 from ...design.facts import KeptFacts
-from ...design.records import Line, Screen, Slot
+from ...design.records import Line, Slot
 from ...design.effects import Effect
 from ...design.saying.sums import Numbers
 from ...design.scenes.moves import Held
@@ -37,10 +37,7 @@ class Words:
         """Where each line plays. All the lines of one seat are versions of one another."""
         self.own: Mapping[str, str] = {s.id: str(s.fields.get("plural") or s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words"}
         self.page = own_words(catalogue)
-        self.people: dict[str, list[Screen]] = {}
-        order = {s.id: s.order for s in catalogue.stretches}
-        for s in sorted((s for s in catalogue.screens if s.kind == "people" and "name" in s.fields), key=lambda s: -order.get(s.stretch, 0)):
-            self.people.setdefault(s.id, []).append(s)
+        self.people = catalogue.named
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")
 
 

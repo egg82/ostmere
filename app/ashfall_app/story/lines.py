@@ -1,6 +1,6 @@
 """Which version of a line plays (EN71), and a line as the player sees it (EN73)."""
 import re
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from fractions import Fraction
 from functools import partial
 from itertools import groupby
@@ -10,8 +10,8 @@ from ..design.catalogue import Catalogue
 from ..design.conditions import Condition, Facts, Value
 from ..design.evaluate import first
 from ..design.facts import KeptFacts
-from ..design.ids import BUILT, BeatId
-from ..design.records import Blank, Line, Slot
+from ..design.ids import BUILT, PLAYER, BeatId, PersonId
+from ..design.records import Blank, Line, Screen, Slot
 from ..design.saying.sums import Answer, NoNumber, comes_to
 from ..design.saying.words import digits, said, words
 from ..design.sum_language import Ref
@@ -55,22 +55,21 @@ def fill(work: Working, line: Line, moved: Mapping[StoreId, int] | None = None, 
     def put(found: re.Match[str]) -> str:
         if (blank := line.blanks.get(found[1])) is None:
             return found[0]
-        around = found.string[:found.start()], found.string[found.end():]
-        return _said(work, line, blank, moved or {}, built, around)
+        return _said(work, line, blank, moved or {}, built, found.string[:found.start()])
     return " ".join(BLANK.sub(put, line.text).split())
 
 
 def _said(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int], built: tuple[CardId, ...],
-          around: tuple[str, str]) -> str:
+          before: str) -> str:
     try:
-        return worth(work, line, blank, moved, built, around)
+        return worth(work, line, blank, moved, built, before)
     except NoNumber:
         return UNKNOWN
 
 
 def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int], built: tuple[CardId, ...],
-          around: tuple[str, str]) -> str:
-    """Raises NoNumber."""
+          before: str) -> str:
+    """`before` is the line up to the blank. Raises NoNumber."""
     which = first(blank.sum, work.facts.holds)
     if which is None:
         raise NoNumber(f"{line.id}: none of its cases holds")
@@ -82,8 +81,8 @@ def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int],
         return lambda ref: _moves(work, line, ref, moved) if ref.kind in ("gives", "takes") else rest(ref)
     shown = line.where in FIGURED or str(line.where).startswith(CARD)
     plain = digits if shown and line.who == TELLING else words
-    answer = comes_to(work.catalogue.sums[which].body, work.facts, numbers, partial(_word, work.catalogue))
-    return said(answer, blank.style, plain, *around)
+    answer = comes_to(work.catalogue.sums[which].body, work.facts, numbers, partial(word, work.catalogue, work.facts))
+    return said(answer, blank.style, plain, before, blank.zero)
 
 
 def _moves(work: Working, line: Line, ref: Ref, moved: Mapping[StoreId, int]) -> Answer:
@@ -97,11 +96,24 @@ def _moves(work: Working, line: Line, ref: Ref, moved: Mapping[StoreId, int]) ->
     return found[0].amount
 
 
-def _word(catalogue: Catalogue, state: str, value: Value) -> str:
-    """What ui-words calls it, its own row before the one for every state."""
+def called(rows: Sequence[Screen], person: str, facts: Facts) -> str:
+    """The sheets' `name` while one holds. Nobody else's id is a word to hide (sheet_page.py says so too)."""
+    return next((str(s.fields["name"]) for s in rows if facts.holds(s.when)), person.capitalize())
+
+
+def word(catalogue: Catalogue, facts: Facts, state: str, value: Value) -> Answer:
+    """A state's value as the first of EN154's words that exists. Raises NoNumber."""
     name = str(value).lower() if isinstance(value, bool) else str(value)
-    rows = {s.id: s for s in catalogue.screens if s.kind == "ui-words"}
-    for row in (f"value:{state}={name}", f"value:{state.rpartition('_')[0]}={name}", f"value:*={name}", f"skill:{name}"):
+    rows = catalogue.called
+    for row in (f"value:{state}={name}", f"value:{state.rpartition('_')[0]}={name}", f"value:*={name}"):
         if row in rows:
-            return str(rows[row].fields["text"])
+            return rows[row]
+    if name == PLAYER and f"person:{name}" in rows:
+        return rows[f"person:{name}"]
+    if PersonId(name) in catalogue.people:
+        return called(catalogue.named.get(name, ()), name, facts)
+    if f"skill:{name}" in rows:
+        return rows[f"skill:{name}"]
+    if name.isdecimal():
+        return Fraction(name)
     raise NoNumber(f"no word for {state}={name}")

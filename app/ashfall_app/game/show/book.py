@@ -27,5 +27,4 @@ def _pages(d: Desk) -> Iterator[PageView]:
 
 
 def _title(d: Desk, day: int) -> str:
-    """The third sha of main brings `day_page` for it (ruling 420)."""
-    return f"{d.words.page.get('day', '').capitalize()} {day}".strip()
+    return d.words.own.get("heading:day_page", "").replace("{n}", str(day))

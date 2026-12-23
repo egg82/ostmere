@@ -17,7 +17,7 @@ from .bill import paying
 from .cardlife.away import looked_in, night_away
 from .cardlife.hurts import up_again
 from .cardlife.odds import Odds, odds_now, roll
-from .cards import chosen, light, send, set_now, state_of
+from .cards import chosen, let_on, light, send, set_now, state_of
 from .changes import held as held_in
 from .changes import in_piles, move, pay, show, tell_raids
 from .changes import price as price_of
@@ -70,6 +70,11 @@ class LightCame:
 
 
 @dataclass(frozen=True)
+class Watched:
+    """Somebody is looking in. `run` then finishes the cards that stopped one step short until a visit (EN51)."""
+
+
+@dataclass(frozen=True)
 class SeasonTurned:
     """The story has turned the season, on the visit that is ending now. After every scene of the visit and the questions it asks."""
 
@@ -79,7 +84,7 @@ class VisitBegan:
     """A visit has begun, and none of its scenes has played."""
 
 
-type Change = Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen | LightCame | VisitBegan | SeasonTurned | Order
+type Change = Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen | LightCame | Watched | VisitBegan | SeasonTurned | Order
 """All that a visit or an action can do to the economy: a cost or gift, a scene's gives and takes, a finished card undone, what the
 player has now been shown, and what they have ordered."""
 
@@ -186,6 +191,8 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 names += [(Fact.STAGE, card), (Fact.SENT, card)]
             case LightCame():
                 after = up_again(looked_in(replace(town, economy=light(town))))
+            case Watched():
+                after = let_on(town.economy)
             case CardsShown(cards):
                 after = show(town.economy, cards)
             case Sent(card, people):

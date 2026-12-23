@@ -29,8 +29,8 @@ CALLS: dict[str, Callable[[list[Fraction]], Fraction]] = {
     "round": lambda n: Fraction(floor(n[0] + Fraction(1, 2)))}
 
 
-def comes_to(node: Node, facts: KeptFacts, numbers: Numbers, word: Callable[[str, Value], str]) -> Answer:
-    """`word` is what ui-words calls a state's value. Raises NoNumber."""
+def comes_to(node: Node, facts: KeptFacts, numbers: Numbers, word: Callable[[str, Value], Answer]) -> Answer:
+    """`word` is what a state's value is called, or its number. Raises NoNumber."""
     asked = numbers(facts)
 
     def number(part: Node) -> Fraction:

@@ -21,9 +21,6 @@ PARTS = sorted({Fraction(n, d) for d in NAMED for n in range(1, d) if n == 1 or 
 PLURALS = {"person": "people", "loaf": "loaves"}
 AN = ("a", "e", "i", "o", "u", "hour")
 STARTS = re.compile(r"(^|[.!?…])[\s\"'“”‘’(]*$")
-NO_NOUN = frozenset("""of in to for at on by from with today tonight now is are has have goes stays and or if that will would until
-    as without later again still left back says""".split())
-"""The words that can follow a number where no noun does, so that nothing there is "none" and not "no"."""
 HALF, THIRD = Fraction(1, 2), Fraction(1, 3)
 
 
@@ -125,14 +122,9 @@ SAID: dict[str, Callable[[Fraction], str]] = {
     "share": lambda n: "all" if n == 1 else fraction(n), "article": lambda n: "a" if n == 1 else words(n)}
 
 
-def _before_a_noun(right: str) -> bool:
-    found = re.match(r"\s+([A-Za-z][A-Za-z'-]*)", right)
-    return found is not None and found[1].lower() not in NO_NOUN
-
-
-def said(answer: Answer, style: str, plain: Callable[[Fraction], str], left: str, right: str) -> str:
-    """`plain` is how one with no `as` is said where the line plays, `left` and `right` the line on each side of the blank. At the
-    start of a sentence it is in words with a capital wherever it stands. Raises NoNumber for a `noun` that the sheet doesn't name."""
+def said(answer: Answer, style: str, plain: Callable[[Fraction], str], left: str, zero: str = "") -> str:
+    """`plain` is how one with no `as` is said where the line plays, `left` the line before the blank. At the start of a sentence it is in words
+    with a capital wherever it stands. A zero in words is "no", or "none" where `zero` says so because no noun follows. Raises NoNumber for a `noun` that the sheet doesn't name."""
     starts = STARTS.search(left) is not None
     plain = words if starts else plain
     if isinstance(answer, str):
@@ -144,6 +136,6 @@ def said(answer: Answer, style: str, plain: Callable[[Fraction], str], left: str
         out = _noun(answer, noun)
     else:
         out = SAID[style](answer) if style else plain(answer)
-    if out == "no" and not _before_a_noun(right):
+    if out == "no" and zero == "none":
         out = "none"
     return out[:1].upper() + out[1:] if starts or style == "capital" else out
