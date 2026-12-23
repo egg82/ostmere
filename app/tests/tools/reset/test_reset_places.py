@@ -52,8 +52,12 @@ def test_a_thing_never_drawn_and_a_card_with_no_real_spot_are_found() -> None:
     ("pages", {"picture": [{"when": "always", "picture": "barn"}]}, "page town: no picture called barn"),
     ("spots", {"instead": [{"when": "seen:no_such", "spot": "yard"}]}, "no seen called 'no_such' in 'seen:no_such'"),
     ("spots", {"instead": [{"when": "always", "spot": "work"}]}, "no spot called work"),
+    ("pictures", {"ash": "!seen:no_such"}, "no seen called 'no_such' in '!seen:no_such'"),
+    ("pictures", {"views": [{"when": "seen:B8", "size": [768, 448]}]}, "picture town: no view that always holds"),
+    ("pictures", {"views": [{"when": "seen:B8", "size": [576, 448]}, {"when": "always", "size": [640, 384]}]},
+     "a later view is larger than the one before it, so the picture would shrink"),
 ])
-def test_a_page_or_a_spot_with_a_bad_case_is_found(tmp_path: Path, stem: str, change: Record, wrong: str) -> None:
+def test_a_page_a_picture_or_a_spot_with_a_bad_case_is_found(tmp_path: Path, stem: str, change: Record, wrong: str) -> None:
     for name in ("pages", "pictures", "spots"):
         records = shared(ROOT, name)
         if name == stem:
