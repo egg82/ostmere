@@ -161,6 +161,7 @@ def _start(town: Town, card: Card) -> Economy:
     people = trip.people if trip else ()
     chances = state.chances if state.trip or not card.outcomes else parts(odds_now(town, card, people, settings))
     started = replace(state, chances=chances, work=Segment(economy.time, state.given, 0), given=0, paid=took, ends=None if lasts is None else economy.time + lasts, trip=trip, pile=pile,
+                      pays=frozenset(e.id for e, _ in card.pays if facts.holds(e.when)) if card.passes else None,
                       settings=settings, whole_day=bool(days), next_party=() if once else state.next_party)
     if lasts is None and not card.passes and card.stretch == OPENING and isinstance(card.doer, ByCrew) and taps(card, facts) and state.tapped:
         economy = replace(economy, days={**economy.days, PLAYER: replace(economy.days.get(PLAYER, Day(None)), tap=card.id)})
@@ -244,14 +245,14 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
     economy = came_back(town, card, state.trip, first(card.work_hh, as_set(town, state).holds) or Fraction(0)) if state.ends is not None else town.economy
     last = card.stages is None or state.stage + 1 >= card.stages
     trip = replace(state.trip, back_at=economy.time) if state.trip and last else state.trip
-    after = replace(state, stage=state.stage + 1, work=None, ends=None, whole_day=False, paid={}, lit=False, held=False, tapped=state.tapped and card.again is not Again.TAP, before=before_marks(town, card.id) if last else {}, trip=None if last else trip,
+    after = replace(state, stage=state.stage + 1, work=None, ends=None, whole_day=False, paid={}, pays=None, lit=False, held=False, tapped=state.tapped and card.again is not Again.TAP, before=before_marks(town, card.id) if last else {}, trip=None if last else trip,
                     last_trip=trip if last else state.last_trip, owed=last)
     town = replace(town, economy=replace(economy, cards={**economy.cards, card.id: after}))
     brought = {store: int(n * QUANTITY_SCALE) for store, n in card.brings.items()} if last else {}
     for store, n in brought.items():
         room = held(town, store).room
         town = replace(town, economy=shift(town, store, n if room is None else min(n, room)))
-    return town.economy, Finished(card.id, state.stage + 1, economy.time, last, trip, None, state.settings, brought)
+    return town.economy, Finished(card.id, state.stage + 1, economy.time, last, trip, None, state.settings, brought, state.pays)
 
 
 def withdrawn(town: Town) -> tuple[Economy, tuple[Sets, ...]]:

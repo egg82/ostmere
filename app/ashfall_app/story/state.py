@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 
 from ..design.conditions import Value
-from ..design.ids import BeatId, OutcomeId, StateId, StretchId
+from ..design.ids import BeatId, EffectId, OutcomeId, StateId, StretchId
 from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 
 
@@ -111,6 +111,8 @@ class Finish:
     outcome: OutcomeId | None
     at: int
     """Seconds since the save began."""
+    pays: frozenset[EffectId] | None = None
+    """Those of the card's pays that were settled as the stage started. None: each is judged now, after the marks."""
 
 
 @dataclass(frozen=True)

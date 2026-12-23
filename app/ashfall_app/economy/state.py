@@ -53,6 +53,8 @@ class CardState:
     """What the card's own marks read, and `sent:` once it is done."""
     paid: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
     """What the stage under way took."""
+    pays: frozenset[EffectId] | None = None
+    """On a card that passes by itself, those of its pays that held as the bar began: it gives by what it took by."""
     given: int = 0
     """Hand-seconds the next stage starts with, from one that was open as the card started afresh."""
     before: Mapping[StateId, Value] = field(default_factory=dict[StateId, Value])
@@ -238,3 +240,5 @@ class Finished:
     """As the stage read them when it started. Marks read these and `trip`, through economy/cards.py's `went`."""
     brought: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
     """What the card's `brings` came to. The economy has already put it in the stores."""
+    pays: frozenset[EffectId] | None = None
+    """The pays that were settled as the stage started. None: each is judged now, after the marks."""

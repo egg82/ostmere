@@ -1,5 +1,5 @@
 """Plays the `act` rows of a recording on the new engine, through the game's own actions at the recorded seconds, and lists what came
-of them, each with its second.
+of them, each with its second. A tap there isn't enough for is tried again until there is, as main's player takes a step once it can.
 
 A line of the mix (`kind: standing`) has no tap here: for one the player runs a mix of it alone for as long as its bar takes."""
 from collections.abc import Iterator
@@ -14,7 +14,7 @@ from ashfall_app.economy.skills.tops import NEW, reach
 from ashfall_app.economy.state import CardShare, StoreLevel, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, SkillId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
-from ashfall_app.game.actions import Action, RunMix, SaveMix, SceneShown, Send, SetRules
+from ashfall_app.game.actions import Action, RunMix, SaveMix, SceneShown, Send, SetRules, Why
 from ashfall_app.game.api import Done, act, advance, new_save, view, visit
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
@@ -26,7 +26,10 @@ Row = dict[str, Any]
 NEW_NAMES = {"scavenge": "scavenge_opening"}
 """Main's names that the sheets had to change."""
 HANDS = MixId("hands")
-SKILLS = ("scavenging", "woodcutting", "foraging")
+SKILLS = ("scavenging", "woodcutting", "foraging", "cooking")
+"""Main starts every skill at level 1."""
+TOO_EARLY = (55, 56)
+"""Taps of the recording that main refuses too, by number. Its player comes back to them with a tap of its own."""
 FELT = ("cold", "hungry", "tired")
 """The states that main shows as chips."""
 
@@ -45,6 +48,8 @@ class Player:
     save: Save
     seen: list[Row] = field(default_factory=list[Row])
     refused: list[Row] = field(default_factory=list[Row])
+    short: list[Send] = field(default_factory=list[Send])
+    """Taps that wait for there to be enough."""
     mix: MixId | None = None
     """The one that runs when no tap has the hands."""
     tap: CardId | None = None
@@ -90,19 +95,25 @@ class Player:
         else:
             self.do(at, SaveMix(HANDS, (), "hands"))
 
-    def tapped(self, at: int, name: str) -> None:
+    def tapped(self, at: int, name: str, again: bool) -> None:
         card = self.made.cards[CardId(NEW_NAMES.get(name, name))]
         if card.standing:
             self.hands_to(at, card.id)
             self.until = at + int(card.work_hh[0].value * HOUR)
             return
-        self.do(at, Send(card.id, ()))
+        tap = Send(card.id, ())
+        self.short = [t for t in self.short if t != tap]
+        if not self.do(at, tap) and again and self.refused[-1]["why"] == Why.SHORT.value:
+            self.short.append(tap)
+
+    def goes(self, save: Save, tap: Send) -> bool:
+        return isinstance(act(save, self.made, save.economy.time, tap, save.actions), Done)
 
     def row(self, r: Row) -> None:
         at = r["at"]
         match r["do"]:
             case "tap":
-                self.tapped(at, r["id"])
+                self.tapped(at, r["id"], r["n"] not in TOO_EARLY)
             case "save_mix":
                 self.mix = self.mix or MixId(r["id"])
                 self.do(at, SaveMix(MixId(r["id"]), tuple(CardShare(CardId(str(NEW_NAMES.get(c, c))), n) for c, n in r["shares"].items()), r["id"]))
@@ -133,7 +144,8 @@ class Player:
         """On to `to`, or to the first second before it at which something happened."""
         def happened(at: int) -> bool:
             came = advance(self.save, self.made, at)
-            return bool(came.finished or came.save.story.landed) or self.levels(came.save) != was or self.felt(came.save) != felt
+            return (bool(came.finished or came.save.story.landed) or self.levels(came.save) != was or self.felt(came.save) != felt
+                    or any(self.goes(came.save, tap) for tap in self.short))
         now, was, felt = self.save.economy.time, self.levels(self.save), self.felt(self.save)
         if happened(to):
             low, high = now, to
@@ -157,6 +169,10 @@ class Player:
         self.chips(to, felt)
         if self.tap and (to == self.until or any(done.card == self.tap for done in came.finished)):
             self.hands_back(to)
+        for tap in tuple(self.short):
+            if self.goes(self.save, tap):
+                self.do(to, tap)
+                self.short.remove(tap)
         self.opens(to)
         return to
 
