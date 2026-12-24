@@ -162,7 +162,7 @@ def card(c: Card) -> Said:
         "takes_over": [{"when": when(w), "card": i} for w, i in c.takes_over], "lands": "light" if c.at_dawn else None,
         "crosses": c.crosses, "street": c.street, "heat": "full" if c.full_heat else None, "at_once": c.at_once,
         "spot": drawn(c.spot), "lesson": c.lesson, "passes": c.passes, "glows": c.glows, "on_tasks": c.on_tasks,
-        "practice_hh": c.practice_hh, **_doer(c), **_left(c)}
+        "practice_hh": c.practice_hh or None, **_doer(c), **_left(c)}
 
 
 def crew(c: Crew) -> Said:
