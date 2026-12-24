@@ -5,6 +5,10 @@ import type { Card } from "./facts";
 
 export type Change = Card["changes"][number];
 
+/** What of a card's changes is news. In the opening its next stage is none, since the player has just done the one before, and the
+ *  row counts them. */
+export const newsOf = (card: Card, opening: boolean): Change[] => card.changes.filter((c) => !opening || c !== "new_stage");
+
 export class Looked {
   private readonly marks = new Map<string, Set<Change>>();
   private readonly seen = new Set<string>();
@@ -21,19 +25,25 @@ export class Looked {
     }, { threshold: 1 });
   }
 
-  /** Every change since the player last left the page. A card that changes again is news again. In the opening its next stage is
-   *  no news, since the player has just done the one before, and the row counts them. */
+  /** Every change since the player last left the page. A card that changes again is news again. */
   take(cards: Card[], opening: boolean): void {
     if (cards === this.from) return;   // drawn again, not sent again
     this.from = cards;
     this.opening = opening;
     for (const card of cards) {
-      const changes = card.changes.filter((c) => !opening || c !== "new_stage");
+      const changes = newsOf(card, opening);
       const had = this.marks.get(card.card) ?? new Set<Change>();
       if (changes.some((c) => !had.has(c))) { this.told.delete(card.card); this.used.delete(card.card); this.seen.delete(card.card); }
       for (const c of changes) had.add(c);
       if (had.size > 0) this.marks.set(card.card, had);
     }
+  }
+
+  /** The same while the page is closed: what is no longer new in what is sent was looked at elsewhere. */
+  takeClosed(cards: Card[], opening: boolean): void {
+    if (cards === this.from) return;
+    this.marks.clear();
+    this.take(cards, opening);
   }
 
   of(card: string): ReadonlySet<Change> {

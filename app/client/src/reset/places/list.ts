@@ -3,12 +3,13 @@
 // place is one line saying what it became (SC33).
 import { noteScreen } from "../../telemetry";
 import { el, keyed, setText } from "../../ui/dom";
-import type { Screen, ScreenContext, View } from "../shell/screen";
+import type { TabContext } from "../shell/home";
+import type { Screen, View } from "../shell/screen";
 import { DrawnMap } from "./map";
 import { placePage } from "./page";
 import { Ways } from "./ways";
 
-export function placesTab(ctx: ScreenContext): Screen & { fresh(): number } {
+export function placesTab(ctx: TabContext): Screen & { fresh(view: View): number } {
   const node = el("div", "places-tab");
   const list = el("nav", "place-list");
   const under = el("div");
@@ -17,7 +18,7 @@ export function placesTab(ctx: ScreenContext): Screen & { fresh(): number } {
   let shown: View | null = null;
   /** The tab has been away, or a row was tapped: the page under the list is the place the player was last at. */
   let stale = true;
-  const map = new DrawnMap(ctx, () => { if (shown) { draw(shown); ctx.turned(); } });
+  const map = new DrawnMap(ctx, () => { if (shown) { draw(shown); ctx.recount(); ctx.turned(); } });
   const ways = new Ways(ctx);
   node.append(map.node, ways.node, list, under);
 
@@ -54,5 +55,5 @@ export function placesTab(ctx: ScreenContext): Screen & { fresh(): number } {
   function where(): string {
     return up ? `map/${up.id}` : "map";
   }
-  return { node, draw, where, fresh: () => (shown ? map.fresh(shown) : 0), left: () => { stale = true; up?.screen.left?.(); } };
+  return { node, draw, where, fresh: (view) => map.fresh(view), left: () => { stale = true; up?.screen.left?.(); } };
 }
