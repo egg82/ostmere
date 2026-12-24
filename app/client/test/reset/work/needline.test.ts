@@ -11,8 +11,8 @@ async function row(opening: boolean): Promise<string> {
   const c = made.view.cards.find((x) => x.card === "c01")!;
   Object.assign(c, { changes: [], matters: "need", unmet_need: "Ladder level 3 · have 1", blocked: null });
   const p = await page(["thirty_cards"], (server) => { server.open = () => Promise.resolve(made); });
-  return p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === "c01")!.closest(".work-card")!.querySelector(".card-fact")!.textContent;
+  return p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!.closest(".work-card")!.querySelectorAll(".card-need").map((n) => n.textContent).join("\n");
 }
 
-assert.equal(await row(true), "Ladder level 3 · have 1");
-assert.equal(await row(false), "Ladder level 3 · have 1");
+assert.ok((await row(true)).split("\n").includes("Ladder level 3 · have 1"));
+assert.ok((await row(false)).split("\n").includes("Ladder level 3 · have 1"));

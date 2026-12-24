@@ -1,28 +1,37 @@
-// One card: closed, its name, its place and the one thing that matters now (SC23); a tap opens it where it is.
+// One card: today's tile, which a tap starts (SC23), and a sheet over the page for what the tile has no room for.
+import { openSheet } from "../../ui/back";
 import { el, setText } from "../../ui/dom";
+import { HUES, hueOf } from "../mixes/bar";
 import type { ScreenContext, View } from "../shell/screen";
 import { endedNodes } from "../party/ended";
 import { queueWay } from "../queue/way";
 import { linked, named } from "../talk/leads";
 import { timeBar } from "./bar";
-import { factOf, held, type Card } from "./facts";
-import { ring } from "./glow";
-import { startWay } from "./go";
+import type { Card } from "./facts";
+import { canTap, tileTap } from "./go";
 import type { Looked } from "./looked";
-import { mark, markOf } from "./mark";
 import { PARTS, type Part } from "./parts";
+import { countOf, footOf, mixHue, needsOf, ring, STATES, stateOf } from "./tile";
 
 export class CardRow {
-  readonly node = el("li", "work-card");
-  readonly head = el("button", "card-head");
-  private readonly name = el("span", "card-name");
-  private readonly times = el("span", "card-times");
-  /** What has to be on screen, whole, for the card to have been seen. */
-  readonly top = el("div", "card-top");
-  private readonly under = el("div", "card-under");
+  readonly node = el("li", "work-card card");
+  /** The tile itself: what has to be on screen, whole, for the card to have been seen. */
+  readonly top = el("button", "card-tap");
+  /** The mark that opens what else the card has to say. */
+  readonly more = el("button", "card-more");
+  private readonly count = el("span", "card-count");
+  private readonly name = el("span", "card-title");
+  private readonly place = el("span", "card-place");
+  private readonly needs = el("span", "card-needs");
+  private readonly foot = el("span", "card-foot");
+  private readonly dot = el("span", "new-dot");
   /** How its last job ended, seen with the card closed too (SC31). */
   private readonly ended = el("div", "card-ended");
   private readonly notes = el("div", "card-notes");
+  private readonly said = el("div", "card-said");
+  private readonly sheet = el("dialog", "sheet card-sheet");
+  private readonly sheetName = el("h3", "sheet-name");
+  private readonly at = el("p", "sheet-at");
   private readonly body = el("div", "card-body");
   private readonly way;
   private readonly go;
@@ -30,85 +39,108 @@ export class CardRow {
   private parts: Part[] = [];
   /** The parts' lines that stand on the closed card, and where each goes back to. */
   private out: { said: HTMLElement; home: HTMLElement; next: Element | null }[] = [];
-  private shown: { card: Card; view: View } | null = null;
+  private shown: { card: Card; view: View; placed: boolean } | null = null;
   private open = false;
+  /** A link led to it: it glows until the next press. */
+  private found = false;
 
   /** `here`: the place whose page this is on. */
-  constructor(private readonly ctx: ScreenContext, private readonly looked: Looked, id: string, private readonly here: string | null = null) {
-    const title = el("h3", "card-title");
-    this.head.type = "button";
-    this.head.dataset["card"] = this.top.dataset["card"] = id;
-    this.head.setAttribute("aria-expanded", "false");
-    this.head.append(this.name, this.times);
-    title.append(this.head);
-    this.top.append(title, this.under);
-    this.body.hidden = true;
+  constructor(private readonly ctx: ScreenContext, private readonly looked: Looked, private readonly id: string, private readonly here: string | null = null) {
+    this.top.type = this.more.type = "button";
+    this.top.dataset["card"] = this.more.dataset["card"] = id;
+    this.more.setAttribute("aria-expanded", "false");
+    this.more.setAttribute("aria-haspopup", "dialog");
     this.way = queueWay(ctx);
-    this.go = startWay(ctx, (card) => { looked.opened(card); this.redraw(); });
     this.bar = timeBar(ctx);
-    this.node.append(this.top, this.go.button, this.way.button, this.bar.node, this.go.said, this.way.said, this.notes, this.ended, this.body);
-    this.head.addEventListener("click", () => { this.toggle(id); });
+    const head = el("span", "card-head");
+    head.append(this.name, " ", this.count);
+    this.top.append(head, this.needs, this.bar.node, this.foot);
+    this.go = tileTap(ctx, this.node, this.top, { open: () => { this.show(); }, started: (card) => { looked.opened(card); this.redraw(); } });
+    const close = el("button", "quiet-button", ctx.word("close"));
+    close.type = "button";
+    close.addEventListener("click", () => { this.sheet.close(); });
+    const actions = el("div", "sheet-actions");
+    actions.append(close);
+    this.sheet.append(this.sheetName, this.at, this.body, actions);
+    this.sheet.addEventListener("click", (e) => { if (e.target === this.sheet) this.sheet.close(); });
+    // a name tapped in the sheet leads to a page the sheet would cover
+    this.sheet.addEventListener("click", (e) => { if ((e.target as Element).closest(".way")) this.sheet.close(); }, true);
+    this.sheet.addEventListener("close", () => { this.closed(); });
+    this.said.append(this.go.said, this.way.said, this.notes, this.ended);
+    this.node.append(this.top, this.place, this.dot, this.more, this.way.button, this.said, this.sheet);
+    this.more.addEventListener("click", () => { this.show(); });
   }
 
-  draw(card: Card, view: View): void {
-    this.shown = { card, view };
+  /** `placed`: the cards on the page are in more than one place. */
+  draw(card: Card, view: View, placed = false): void {
+    this.shown = { card, view, placed };
     const { ctx } = this;
-    const changes = this.looked.marked(card.card), opening = view.opened !== null;
+    const changes = this.looked.marked(card.card), can = canTap(view, card), state = stateOf(view, card, can), hue = mixHue(view, card);
     setText(this.name, card.name);
-    setText(this.times, card.times ? ` ${card.times}` : "");
-    const place = el("span", "card-place");
-    if (changes.has("first_shown")) place.append(mark(ctx, "first_shown"));
-    if (card.at_place && card.at_place.id !== this.here) {
-      const at = el("span");
-      at.append(named(ctx, view, "place", card.at_place.id, card.at_place.name));
-      place.append(at);
-    }
-    if (opening && card.stages.length > 1) {
-      place.append(el("span", "card-stage", ctx.word("amount", { n: String(card.stages.filter((s) => s.done).length), cap: String(card.stages.length) })));
-    } else if (changes.has("new_stage") && card.stages.length > 1) {
-      place.append(el("span", "card-stage", ctx.word("stage_of", { n: String(card.stage), all: String(card.stages.length) })));
-    }
-    const fact = factOf(ctx, view, card);
-    const said = el("span", `card-fact ${fact.shape}`);
-    if (!changes.has("first_shown")) said.append(...markOf(ctx, changes, "new_stage", "need_met", "price"));
+    setText(this.sheetName, card.name);
+    this.more.setAttribute("aria-label", `${ctx.word("more")}: ${card.name}`);
+    this.count.replaceChildren(...countOf(ctx, card, changes));
+    const at = card.at_place && card.at_place.id !== this.here ? card.at_place : null;
+    // under the tile and not on it: the name opens its page (SC2), and a button holds no button. Kept while it says the same.
+    const where = placed && at ? named(ctx, view, "place", at.id, at.name) : "";
+    const same = typeof where === "string" ? where : where.textContent;
+    if (this.place.textContent !== same) this.place.replaceChildren(where);
+    this.needs.replaceChildren(...needsOf(ctx, view, card, changes).flatMap((n) => [n, " "]));
+    this.needs.hidden = this.needs.childElementCount === 0;
+    setText(this.foot, footOf(ctx, view, card));
+    this.top.setAttribute("aria-disabled", String(!can));
+    for (const s of STATES) this.node.classList.toggle(s, s === state);
+    this.node.classList.toggle("by-mix", hue !== null);
+    for (let i = 0; i < HUES; i++) this.node.classList.toggle(hueOf(i), hueOf(i) === hue);
     this.way.draw(card, view);
-    this.go.draw(card, view, this.open);
-    const plain = opening && fact.shape === "open" && card.matters === "nothing" && !held(view, card);
-    if (!plain || (this.go.button.hidden && this.way.button.hidden)) {
-      const words = el("span", "fact-words");
-      words.append(...linked(ctx, view, fact.text, card.unmet_link?.words === fact.text ? [card.unmet_link] : []));
-      said.append(words);
-    }   // the button beside it says as much
-    this.under.replaceChildren(place, " ", said);
+    this.go.draw(card, view);
     this.bar.draw(card, view);
+    this.dot.hidden = changes.size === 0;
+    this.dot.replaceChildren(...(changes.has("first_shown") ? [el("span", "heard-only", ctx.word("new_entry"))] : []));
     this.node.classList.toggle("marked", changes.size > 0);
     ring(this.node, card, view);
+    if (this.found) this.node.classList.add("glow");
     ctx.notes.put(this.notes, ctx.notes.beside(ctx, view, "card", card.card));
     this.ended.replaceChildren(...(view.opened === null ? endedNodes(ctx, view, card.card) : []));
     this.ended.hidden = this.ended.childElementCount === 0;
-    if (this.open) for (const p of this.parts) p.draw({ card, view, changes, here: this.here });
+    if (!this.open) return;
+    // a button holds no button: the names on the tile that lead somewhere lead there from here
+    this.at.replaceChildren(...(at ? [named(ctx, view, "place", at.id, at.name), " "] : []),
+      ...(card.unmet_link ? linked(ctx, view, card.unmet_link.words, [card.unmet_link]) : []));
+    for (const p of this.parts) p.draw({ card, view, changes, here: this.here });
   }
 
-  /** Opens it, and brings its head to the top of the screen. */
+  /** Opens what the tile has no room for, over the page, so that no other tile moves. */
   show(): void {
-    if (!this.open) this.head.click();
-    this.head.focus({ preventScroll: true });
-    this.head.scrollIntoView({ block: "start" });
-  }
-
-  private toggle(id: string): void {
-    this.open = !this.open;
-    this.head.setAttribute("aria-expanded", String(this.open));
-    this.body.hidden = !this.open;
-    if (!this.shown) return;
+    if (this.open || !this.shown) return;
+    this.open = true;
+    this.more.setAttribute("aria-expanded", "true");
     this.move();
-    if (!this.open) { this.go.draw(this.shown.card, this.shown.view, false); return; }
     if (this.parts.length === 0) {
       this.parts = PARTS.map((make) => make(this.ctx));
       this.body.append(...this.parts.map((p) => p.node));
     }
-    this.looked.opened(id);
+    this.looked.opened(this.id);
     this.redraw();
+    openSheet(this.sheet);
+  }
+
+  /** Brings the tile into view and lets it glow (a link led here). The sheet stays shut, so one Back goes back. */
+  bring(): void {
+    this.node.scrollIntoView({ block: "center" });
+    this.top.focus({ preventScroll: true });
+    this.found = true;
+    this.redraw();
+    document.addEventListener("pointerdown", () => { this.found = false; this.redraw(); }, { capture: true, once: true });
+  }
+
+  /** The card is over: its sheet goes with it. */
+  shut(): void { if (this.open) this.sheet.close(); }
+
+  private closed(): void {
+    this.open = false;
+    this.more.setAttribute("aria-expanded", "false");
+    this.move();
   }
 
   /** An answer still to come is read on the closed card. A line that is there already has been read, and stays with its button. */
@@ -121,11 +153,11 @@ export class CardRow {
     for (const { said } of this.parts) {
       if (!said || said.textContent !== "") continue;
       this.out.push({ said, home: said.parentElement!, next: said.nextElementSibling });
-      this.node.insertBefore(said, this.notes);
+      this.said.insertBefore(said, this.notes);
     }
   }
 
   private redraw(): void {
-    if (this.shown) this.draw(this.shown.card, this.shown.view);
+    if (this.shown) this.draw(this.shown.card, this.shown.view, this.shown.placed);
   }
 }

@@ -10,16 +10,14 @@ function doneOf(card: Card, view: View, ends: number, left: number): number {
 }
 
 export function timeBar(ctx: ScreenContext): { node: HTMLElement; draw(card: Card, view: View): void } {
-  const node = el("div", "card-bar");
+  const node = el("span", "card-track");
   node.setAttribute("aria-hidden", "true");
-  node.hidden = true;
   let until: number | null = null;
   return {
     node,
     draw: (card, view) => {
       const ends = endsOf(view, card);
-      node.hidden = ends === null || card.work === 0;
-      if (ends === null || node.hidden) { until = null; return; }
+      if (ends === null || card.work === 0) { until = null; node.replaceChildren(); return; }
       const left = Math.max(0, ends - ctx.now()), done = String(doneOf(card, view, ends, left));
       node.style.setProperty("--done", done);   // the still form, for reduced motion
       if (until === ends) return;

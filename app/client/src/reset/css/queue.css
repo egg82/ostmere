@@ -18,13 +18,11 @@
 .queue > .refused:empty { display: none; }
 .queue > .refused { padding: .5rem 1rem; margin: 0; }
 
-.work-card:has(> .card-queue:not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; }
-.work-card:has(> .card-queue:not([hidden])) > .card-top { flex: 1 1 11rem; min-width: 0; }
-.work-card:has(> .card-queue:not([hidden])) > :not(.card-top, .card-go, .card-queue) { flex: 0 1 100%; min-width: 0; }
-.card-queue { margin: .25rem 1rem .25rem auto; padding: 0 .8rem; font-size: var(--t-meta); }
+/* in the foot's band, as today's When ready */
+.card-queue { position: absolute; z-index: 1; right: 0; bottom: 0; min-height: 44px; padding: 0 .7rem; font-size: var(--t-meta); }
 .card-queue[aria-disabled="true"] { color: var(--ink-dim); background: none; box-shadow: none; cursor: default; }
-.work-card > .refused:empty { display: none; }
-.work-card > .refused { margin: 0; padding: 0 1rem .5rem; }
+.card-said > .refused:empty { display: none; }
+.card-said > .refused { margin: 0; padding: 0 1rem .5rem; }
 /* "+ Plan" (queue/plan.ts): under the list, or alone while nothing is in it. */
 .plan { padding: 0 1rem 1.25rem; }
 .queue:not([hidden]) + .plan { margin-top: -.5rem; }

@@ -1,4 +1,4 @@
-// A card that the player's mix has the hands on shows its bar and its time, as a tapped one does, and its Start, which has the hands do it once.
+// A card that the player's mix has the hands on shows its bar and its time, as a tapped one does, and a tap on it still starts it (SC23).
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import type { FakeEl } from "../../fake-dom";
@@ -11,14 +11,16 @@ const p: Page = await page(["first_day"], (server) => {
   server.open = () => Promise.resolve({ ...base, view: { ...base.view, queued: [{ kind: "tap" as const, card: "next", name: "next", until_stages: 1 }], queued_on: null, cards } });
 });
 const row = (n: number): FakeEl => p.root.querySelectorAll(".work-card")[n]!;
-const start = (n: number): boolean => !row(n).querySelector(".card-go")!.hidden;
-const bar = (n: number): boolean => !row(n).querySelector(".card-bar")!.hidden;
+const ready = (n: number): boolean => row(n).querySelector(".card-tap")!.getAttribute("aria-disabled") === "false";
+const bar = (n: number): boolean => row(n).querySelector(".card-fill") !== null;
 
-assert.deepEqual([start(0), bar(0)], [true, true], "the mix has the hands on it");
-assert.equal(row(0).querySelector(".card-fact")!.textContent, "9s");
-assert.equal(row(0).querySelector(".card-bar")!.style.getPropertyValue("--done"), "0.5", "half its work is done, though at a share it takes nine more seconds");
-assert.deepEqual([start(1), bar(1)], [true, false], "nothing is on the other");
-assert.deepEqual([start(2), row(2).querySelector(".card-queue")!.hidden], [false, false], "one that waits in Next says that in Start's place");
-row(0).querySelector(".card-go")!.click();
+assert.deepEqual([row(0).classList.contains("running"), ready(0), bar(0)], [true, true, true], "the mix has the hands on it, and a tap still starts it");
+assert.equal(row(0).querySelector(".card-foot")!.textContent, "9s");
+assert.equal(row(0).querySelector(".card-track")!.style.getPropertyValue("--done"), "0.5", "half its work is done, though at a share it takes nine more seconds");
+assert.deepEqual([ready(1), bar(1)], [true, false], "nothing is on the other");
+assert.deepEqual(row(2).querySelector(".card-queue")!.hidden, false, "one that waits in Next says that");
+row(2).querySelector(".card-tap")!.click();
+assert.equal(p.server.asked.length, 0, "and a tap on it adds no second");
+row(0).querySelector(".card-tap")!.click();
 await wait();
-assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "set_queue", queue: [{ kind: "run", card: "mixed" }, { kind: "tap", card: "next", until_stages: 1 }], tapped: true }], "one tap, as from the opened card");
+assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "set_queue", queue: [{ kind: "run", card: "mixed" }, { kind: "tap", card: "next", until_stages: 1 }], tapped: true }], "one tap does it once");

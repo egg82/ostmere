@@ -14,59 +14,60 @@ const plain: Card = {
 const at = (cards: Partial<Card>[], more: Partial<View> = {}): View =>
   ({ ...base, opened: { open_parts: ["mix"], open_skills: [] }, days: [], mixes: [], queued: [], queued_on: null, ended: [], notes: [], cards: cards.map((c, i) => ({ ...plain, card: `x${i}`, name: `card ${i}`, ...c })), ...more });
 const up = (v: View): Promise<Page> => page(["thirty_cards"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), () => v); });
-const row = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".work-card").find((c) => c.querySelector(".card-head")?.dataset["card"] === id)!;
-const news = (p: Page): boolean[] => ["x0", "x1"].map((id) => row(p, id).querySelector(".news") !== null);
+const row = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".work-card").find((c) => c.querySelector(".card-more")?.dataset["card"] === id)!;
+const news = (p: Page): boolean[] => ["x0", "x1"].map((id) => row(p, id).classList.contains("marked"));
 const send = (p: Page, view: View): void => { p.held.take({ kind: "view", view } as Wire["Shown"]); };
 const count = (p: Page): string => p.root.querySelectorAll(".tab").find((t) => t.dataset["tab"] === "work")!.querySelector(".tab-new")!.textContent;
 
 let p = await up(at([{}, {}]));
 assert.deepEqual(news(p), [true, true]);
-const order = (): string[] => p.root.querySelectorAll(".card-head").map((h) => h.dataset["card"]!);
+const order = (): string[] => p.root.querySelectorAll(".card-more").map((h) => h.dataset["card"]!);
 const was = order();
-row(p, "x0").querySelector(".card-go")!.click();
+row(p, "x0").querySelector(".card-tap")!.click();
 await wait();
 send(p, at([{}, {}]));
 assert.deepEqual(news(p), [false, true], "started");
 assert.equal(row(p, "x0").classList.contains("marked"), false);
 assert.deepEqual(order(), was, "no card moves under the finger for it");
 assert.equal(count(p), "1 New");
-row(p, "x1").querySelector(".card-head")!.click();
+row(p, "x1").querySelector(".card-more")!.click();
 assert.deepEqual(news(p), [false, false], "opened");
 
 p = await up(at([{}], { opened: null }));
-row(p, "x0").querySelector(".card-head")!.click();
+row(p, "x0").querySelector(".card-more")!.click();
 send(p, at([{}], { opened: null }));
-assert.ok(row(p, "x0").querySelector(".news"), "after the opening it stays for the visit");
+assert.ok(row(p, "x0").classList.contains("marked"), "after the opening it stays for the visit");
 
 const stages: Card["stages"] = [1, 2, 3].map((n) => ({ ...base.cards.find((c) => c.stages.length > 0)!.stages[0]!, stage: n, done: n < 2 }));
-const said = (): string | undefined => row(p, "x0").querySelector(".card-stage")?.textContent;
+const said = (): string | undefined => row(p, "x0").querySelector(".card-count")?.textContent;
 p = await up(at([{ stages, stage: 2, changes: ["new_stage"] }]));
 assert.equal(said(), "1 / 3");
-assert.equal(row(p, "x0").querySelector(".news"), null, "the player's own next stage isn't news");
+assert.equal(row(p, "x0").querySelector(".part-new"), null, "the player's own next stage isn't news");
 assert.equal(count(p), "");
 p = await up(at([{ stages, stage: 2, changes: [] }], { opened: null }));
-assert.equal(said(), undefined, "after the opening the row is as it was");
+assert.equal(said(), "1 / 3", "the stages are counted on the tile after the opening too");
 
 const busy: Card["blocked"] = { reason: "not now", unmet: [], short: [], waits_for: [] };
 const line: Partial<Card> = { changes: [], group: null, queue_as: "run", one_tap: null, work: 6 };
 const under: Partial<View> = { queued: [{ kind: "run", card: "x0", name: "card 0", done_work: 0, work: 5 }], queued_on: 0 };
-const start = (id: string): FakeEl => row(p, id).querySelector(".card-go")!;
-const fact = (id: string): string | undefined => row(p, id).querySelector(".fact-words")?.textContent;
+const start = (id: string): FakeEl => row(p, id).querySelector(".card-tap")!;
+const fact = (id: string): string | undefined => row(p, id).querySelector(".card-foot")?.textContent;
 p = await up(at([{ ...line, work: 5 }, { ...line, blocked: busy }], under));
-assert.equal(start("x0").hidden, true, "it is under way");
-assert.deepEqual([start("x1").hidden, start("x1").getAttribute("aria-disabled"), fact("x1")], [false, "true", "6s"], "its button is grey, and it says how long it takes");
+const running = (id: string): boolean => row(p, id).classList.contains("running");
+assert.equal(running("x0"), true, "it is under way");
+assert.deepEqual([running("x1"), start("x1").getAttribute("aria-disabled"), fact("x1")], [false, "true", "6s"], "its tile is grey, and it says how long it takes");
 start("x1").click();
 await wait();
 assert.equal(p.server.asked.length, 0, "a grey button asks for nothing");
 send(p, at([line, line]));
-assert.deepEqual([start("x1").hidden, start("x1").getAttribute("aria-disabled"), fact("x1")], [false, "false", undefined]);
+assert.deepEqual([running("x1"), start("x1").getAttribute("aria-disabled"), fact("x1")], [false, "false", "6s"]);
 start("x1").click();
 await wait();
 assert.equal(p.server.asked.length, 1);
 send(p, at([line, { ...line, blocked: { ...busy, short: [{ store: "s", name: "s", one: null, units: 1 }] } }], under));
-assert.equal(start("x1").hidden, true, "one that is short of something says that instead");
+assert.deepEqual([running("x1"), start("x1").getAttribute("aria-disabled")], [false, "true"], "one that is short of something can't be started");
 p = await up(at([line, { ...line, group: "could_start", blocked: busy }], { ...under, opened: null }));
-assert.equal(start("x1").hidden, true, "after the opening the row is as it was");
+assert.deepEqual([running("x1"), start("x1").getAttribute("aria-disabled")], [false, "true"], "after the opening it is the same tile");
 
 const day = { ...base.days[0]!, active: null };
 const above = (): boolean => {

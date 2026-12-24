@@ -22,7 +22,8 @@ async function game(change: (view: Wire["View"]) => void): Promise<Page> {
 const fill = (row: FakeEl): string => row.querySelector(".skill-fill")!.style["transform"]!;
 const tab = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".tab").find((t) => t.dataset["tab"] === id)!;
 const rowOf = (p: Page): FakeEl => p.root.querySelector(".skill-row")!;
-const asked = (p: Page): FakeEl => p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === "c01")!.closest(".work-card")!.querySelector(".card-fact")!;
+const asked = (p: Page): FakeEl => p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!.closest(".work-card")!.querySelector(".sheet-at")!;
+const opened = (p: Page): FakeEl => { p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!.click(); return asked(p); };
 
 /** How far the clock is ahead. */
 let ms = 0;
@@ -60,7 +61,7 @@ assert.equal(rowOf(p).querySelector(".skill-cards")!.hidden, true);
 // the level a card asks for goes to the row, and back
 ms = 0;
 p = await game(() => undefined);
-const way = asked(p).querySelector(".way")!;
+const way = opened(p).querySelectorAll(".way").find((w) => w.textContent === ASK)!;
 assert.equal(way.textContent, ASK);
 way.click();
 await wait();
@@ -75,6 +76,6 @@ assert.equal(tab(p, "work").getAttribute("aria-current"), "page");
 
 // with no town page to go to, it is words alone
 p = await game((v) => { v.screens = v.screens.filter((s) => s.screen !== "town"); });
-assert.equal(asked(p).querySelector(".way"), null);
+assert.equal(opened(p).querySelectorAll(".way").find((w) => w.textContent === ASK), undefined);
 assert.ok(asked(p).textContent.includes(ASK));
 performance.now = real;

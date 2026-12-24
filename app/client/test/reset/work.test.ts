@@ -9,30 +9,38 @@ import { workersOf } from "../../src/reset/work/facts";
 import type { FakeEl } from "../fake-dom";
 import { changed, page, payload, wait, watching, type Page } from "./page";
 
-const head = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === id)!;
+const head = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === id)!;
 const card = (p: Page, id: string): FakeEl => head(p, id).closest(".work-card")!;
 const groups = (p: Page): number[] => p.root.querySelectorAll(".work-group").map((g) => (g.hidden ? 0 : g.querySelectorAll(".work-card").length));
 const tab = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".tab").find((t) => t.dataset["tab"] === id)!;
 
 // one new card among thirty, last from the server: first on the page, and the only one marked
 let p = await page(["one_new_card"]);
-assert.equal(p.root.querySelector(".card-head")!.dataset["card"], "c30");
+assert.equal(p.root.querySelector(".card-more")!.dataset["card"], "c30");
 assert.equal(p.root.querySelectorAll(".marked").length, 1);
-assert.deepEqual(p.root.querySelectorAll(".work-page .news").map((n) => n.textContent), ["New"]);
+assert.deepEqual(p.root.querySelectorAll(".work-page .new-dot .heard-only").map((n) => n.textContent), ["New"]);
 assert.ok(tab(p, "work").textContent.startsWith("Tasks1"));
 
 p = await page(["thirty_cards"]);
 assert.deepEqual(groups(p), [2, 8, 18]);
-assert.equal(p.root.querySelectorAll(".card-head").some((h) => h.dataset["card"] === "c28"), false, "a standing card is on its place's page");
+assert.equal(p.root.querySelectorAll(".card-more").some((h) => h.dataset["card"] === "c28"), false, "a standing card is on its place's page");
 assert.deepEqual(p.root.querySelectorAll(".to-place").map((n) => n.textContent), ["The mill at Farthing Bottom Work that goes on here: 2"]);
-const fact = (id: string): string => card(p, id).querySelector(".card-fact")!.textContent;
-assert.deepEqual(["c01", "c04", "c09", "c14", "c15", "c20"].map(fact), ["New stageCan go on nowChangedWaiting for 4 more red paint", "Full: marbles", "Back in 24 hours",
-  "Waiting for 12 more sheets of hand-pressed blotting paper", "Costs nothing", "Costs 6 red paint"]);
+const fact = (id: string): string => `${card(p, id).querySelector(".card-needs")!.textContent}|${card(p, id).querySelector(".card-foot")!.textContent}`;
+assert.deepEqual(["c01", "c04", "c09", "c14", "c15", "c20"].map(fact), [
+  "red paint 6 · have 2Changed rope 2 Four painters, and there are three. A dry day. Can go on now |6 hours",
+  "Full: marbles red paint 6 |6 hours",
+  "red paint 6 |Back in 24 hours",
+  "sheets of hand-pressed blotting paper 12 · have 0 red paint 6 |6 hours",
+  "|6 hours",
+  "red paint 6 |6 hours",
+]);
+assert.equal(card(p, "c01").querySelector(".card-count")!.textContent, "2 / 5New stage");
 
 // one under way with nobody on it says so where the end time stands, closed and open, and no other does (ruling 461)
 const nobody = "Nobody is working on this. Give it a share of your mix.";
-assert.equal(fact("c08"), nobody);
-assert.ok(fact("c07") !== fact("c08"));
+const foot = (id: string): string => card(p, id).querySelector(".card-foot")!.textContent;
+assert.equal(foot("c08"), nobody);
+assert.ok(foot("c07") !== foot("c08"));
 head(p, "c08").click();
 assert.ok(card(p, "c08").querySelectorAll(".when").some((n) => n.textContent === nobody));
 head(p, "c08").click();
@@ -70,29 +78,29 @@ const priced = async (...have: (number | null)[]): Promise<string[]> => {
   Object.assign(c, { changes: [], matters: "short", price: have.map((units, i) => ({ ...c.price[0]!, name: `thing ${i}`, need_units: 18 * 3_600_000, have_units: units })) });
   p = await page(["thirty_cards"], (server) => { server.open = () => Promise.resolve(shown); });
   head(p, "c01").click();
-  return [fact("c01"), ...card(p, "c01").querySelectorAll(".price-n").map((n) => n.textContent)];
+  return [...card(p, "c01").querySelectorAll(".card-need").filter((n) => n.classList.contains("short") && !n.classList.contains("step")).map((n) => n.textContent), ...card(p, "c01").querySelectorAll(".price-n").map((n) => n.textContent)];
 };
-assert.deepEqual(await priced(18.1 * 3_600_000, null), ["Waiting for 18 more thing 1", "18 / 18", "18"]);
-assert.deepEqual(await priced(17.99 * 3_600_000), ["Waiting for 1 more thing 0", "17 / 18"]);
+assert.deepEqual(await priced(18.1 * 3_600_000, null), ["thing 1 18", "18 / 18", "18"]);
+assert.deepEqual(await priced(17.99 * 3_600_000), ["thing 0 18 · have 17", "17 / 18"]);
 
 // one tap: what is sent, and why not, at the card
 p = await page(["thirty_cards", "refused/short"]);
 head(p, "c10").click();
-card(p, "c10").querySelector(".card-tap")!.querySelector(".main-button")!.click();
+card(p, "c10").querySelector(".card-start")!.querySelector(".main-button")!.click();
 await wait();
 assert.deepEqual(p.server.asked, [{ after: 312, action: { kind: "send", card: "c10", person_ids: [] } }]);
-assert.equal(card(p, "c10").querySelector(".card-tap")!.querySelector(".refused")!.textContent, "Not enough red paint: 7 more needed. Not enough rope: 2 more needed.");
+assert.equal(card(p, "c10").querySelector(".card-start")!.querySelector(".refused")!.textContent, "Not enough red paint: 7 more needed. Not enough rope: 2 more needed.");
 head(p, "c20").click();
-assert.equal(card(p, "c20").querySelector(".card-tap")!.hidden, true, "a card that needs people has no start of its own");
+assert.equal(card(p, "c20").querySelector(".card-start")!.hidden, true, "a card that needs people has no start of its own");
 head(p, "c05").click();
-assert.equal(card(p, "c05").querySelector(".card-tap")!.querySelector(".quiet-button")!.textContent, "Stop");
+assert.equal(card(p, "c05").querySelector(".card-start")!.querySelector(".quiet-button")!.textContent, "Stop");
 
 // no answer came: said at the card, nothing sent again by itself, and one press tries it again
 let down = true;
 p = await page(["thirty_cards"], (s) => { const act = s.act; s.act = (r) => (down ? Promise.reject(new Error("offline")) : act(r)); });
 head(p, "c10").click();
-const start = (): FakeEl => card(p, "c10").querySelector(".card-tap")!.querySelector(".main-button")!;
-const said = (): string => card(p, "c10").querySelector(".card-tap")!.querySelector(".refused")!.textContent;
+const start = (): FakeEl => card(p, "c10").querySelector(".card-start")!.querySelector(".main-button")!;
+const said = (): string => card(p, "c10").querySelector(".card-start")!.querySelector(".refused")!.textContent;
 start().click();
 await wait();
 assert.equal(said(), "The game didn't answer. What you did may not have been saved.");
@@ -138,7 +146,7 @@ for (const [more, under] of [[[], ""], [["Two."], "Two."]] as const) {
   head(p, "c10").click();
   start().click();
   await wait(80);
-  assert.deepEqual(card(p, "c10").querySelector(".card-tap")!.querySelectorAll(".tap-why").map((line) => line.textContent), ["One.", "Not enough red paint: 1 more needed"]);
+  assert.deepEqual(card(p, "c10").querySelector(".card-start")!.querySelectorAll(".tap-why").map((line) => line.textContent), ["One.", "Not enough red paint: 1 more needed"]);
   assert.equal(said(), under);
 }
 p = await page(["thirty_cards"], (s) => {
@@ -150,7 +158,7 @@ await wait(80);
 assert.equal(said(), "One. Not enough red paint: 1 more needed.");
 
 // a card whose tap would be refused: its button says why, can be reached, and sends nothing; then the same card with nothing in the way
-const button = (q: Page, id: string): FakeEl => card(q, id).querySelector(".card-tap > button")!;
+const button = (q: Page, id: string): FakeEl => card(q, id).querySelector(".card-start > button")!;
 p = await page(["first_day"], (server) => {
   const open = server.open, act = server.act;
   let free = false;
@@ -165,7 +173,7 @@ assert.deepEqual(["c02", "c03"].map((id) => button(p, id).textContent), ["Not en
 assert.deepEqual(button(p, "c03").querySelectorAll(".tap-why").map((line) => line.textContent), ["Ladder level 3 · have 1", "Mend the quay ×2 · have 0"]);
 // the same lines when the tap is asked for and refused
 assert.equal(whyNot({} as ScreenContext, { kind: "refused", why: "greyed", blocked: { reason: null, unmet: ["One.", "Two."], short: [], waits_for: [] }, cannot_go: [], view: null }), "One. Two.");
-assert.ok(!short.hidden && !card(p, "c02").querySelector(".card-tap")!.hidden);
+assert.ok(!short.hidden && !card(p, "c02").querySelector(".card-start")!.hidden);
 assert.equal(short.getAttribute("aria-disabled"), "true");
 assert.equal(short.getAttribute("disabled"), null, "a disabled button can't be reached or read");
 short.click();
