@@ -1,6 +1,8 @@
 {"record": "after-the-ending/roofs_clean", "day": null, "night": null, "fit": "none", "wants": "no drawing of this piece was made"}
 {"record": "after-the-ending/rim_dunes", "day": "horizon", "night": "horizon_night", "fit": "best", "wants": null}
+{"record": "after-the-ending/ground_still", "piece": null, "day": null, "night": null, "fit": "none", "wants": "the whole ground bare of ash, with frost in the ruts"}
 {"record": "after-the-ending/ground_drift", "day": "drift", "night": "drift", "fit": "best", "wants": null}
+{"record": "after-the-ending/ground_clear", "piece": null, "day": null, "night": null, "fit": "none", "wants": "the whole ground clear of ash, green in the beds and mud on the track"}
 {"record": "after-the-ending/next_pages_blank", "day": "wrapped", "night": "wrapped", "fit": "near", "wants": "the one written line showing"}
 {"record": "after-the-ending/next_pages_written", "day": "wrapped", "night": "wrapped", "fit": "near", "wants": "the cord round the parcel"}
 {"record": "after-the-ending/sorrel_at_stone", "day": "cushion", "night": "cushion", "fit": "best", "wants": null}
@@ -868,6 +870,8 @@
 {"record": "v-6/lamp_board_after", "piece": "tally_boards", "day": "turned", "night": "turned", "fit": "near", "wants": "pegs that read as turned face out"}
 {"record": "v-6/hearth_fire_half", "day": "half", "night": "half", "fit": "near", "wants": "the light reaching halfway across the yard at night"}
 {"record": "v-6/hearth_fire", "day": "alight", "night": "alight", "fit": "near", "wants": "light on every wall at night"}
+{"record": "v-6/lamps_half", "piece": "road_lamps", "day": "low_3", "night": "low_3", "fit": "near", "wants": "a line as long as the light has got"}
+{"record": "v-6/lamps_up", "piece": "road_lamps", "day": "twelve", "night": "twelve", "fit": "near", "wants": "the lamps lit one after another the first time"}
 {"record": "v-6/dunes_water", "day": "horizon", "night": "horizon_night", "fit": "best", "wants": null}
 {"record": "v-6/dunes_near", "day": "horizon", "night": "horizon_night", "fit": "best", "wants": null}
 {"record": "v-6/dunes_far", "day": "horizon", "night": "horizon_night", "fit": "best", "wants": null}
@@ -876,8 +880,12 @@
 {"record": "v-6/dunes_short", "day": "horizon", "night": "horizon_night", "fit": "best", "wants": null}
 {"record": "v-6/dunes_house", "day": "horizon", "night": "horizon_night", "fit": "best", "wants": null}
 {"record": "v-6/dune_post", "day": "road", "night": "road_night", "fit": "near", "wants": "one set of footprints down the dune on dune_by=post"}
+{"record": "v-6/dune_camp", "piece": "ash_dunes", "day": "road", "night": "road_night", "fit": "best", "wants": null}
+{"record": "v-6/dune_watch", "piece": "ash_dunes", "day": "road", "night": "road_night", "fit": "best", "wants": null}
 {"record": "v-6/clean_sky", "day": null, "night": "stars", "fit": "near", "wants": "a pale day sky, and only a few stars at first"}
+{"record": "v-6/still_roofs", "piece": null, "day": null, "night": null, "fit": "none", "wants": "yesterday's ash lying on each roof, or under the eaves of a steep one"}
 {"record": "v-6/crock_out", "day": "crock", "night": "crock", "fit": "near", "wants": "the cloth off, and lower at night"}
+{"record": "v-6/roll_table", "piece": "leaded_lamp", "day": "table_roll", "night": "table_roll_lamp", "fit": "best", "wants": null}
 {"record": "v-6/seal_back", "day": "seal", "night": "seal", "fit": "best", "wants": null}
 {"record": "v-6/lamp_board_easy", "piece": "tally_boards", "day": "pegs", "night": "pegs_lamp", "fit": "near", "wants": "pegs turned up one by one as their lamps answer"}
 {"record": "v-6/night_map", "day": "road", "night": "road", "fit": "near", "wants": "the lamp where a road has stopped marked"}
