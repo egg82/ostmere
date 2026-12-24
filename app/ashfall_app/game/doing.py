@@ -31,11 +31,11 @@ from .calendar import since
 from .going import kept
 from .joint import facts_of, settled
 from .known import Seam
-from .page import read
 from .save import Save
 from .show.desk import desk
 from .show.party import unnamed
 from .show.picked import comes_off, lacks, picked
+from .town.telling import read
 from .work import Queueing, queues_as
 
 WHOLE = 10_000
@@ -125,7 +125,7 @@ def _shown(save: Save, catalogue: Catalogue, action: SceneShown, seam: Seam) -> 
     if scene is None:
         return Refusal(Why.GONE)
     told = steps.shown(save.story, catalogue, facts_of(save, catalogue, seam), action.beat, since(save.calendar))
-    page = read(save.page, scene.beat, scene.lines, {s.beat for s in told.story.unshown})
+    page = read(save.page, scene, told.story.unread)
     return Given(settled(replace(save, story=told.story, page=page), catalogue, seam), told.lines)
 
 

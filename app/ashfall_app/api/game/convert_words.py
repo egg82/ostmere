@@ -33,7 +33,7 @@ def home_line(s: told.HomeSpoken) -> words.HomeLine:
 
 
 def scene(n: Names, s: told.SceneView) -> words.Scene:
-    return words.Scene(scene_id=s.beat, lines=[line(x) for x in s.lines], picture=None if s.picture is None else picture(n, s.picture), moved=n.amounts(s.moved))
+    return words.Scene(scene_id=s.beat, lines=[line(x) for x in s.lines], picture=None if s.picture is None else picture(n, s.picture), moved=n.amounts(s.moved), at=s.at, more=s.more)
 
 
 def end(e: told.EndView) -> words.End:

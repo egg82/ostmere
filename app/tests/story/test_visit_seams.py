@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 from ashfall_app.design.conditions import Atom, Fact, Facts
 from ashfall_app.design.ids import PlaceId, StretchId
 from ashfall_app.economy.arcana import COUNTS_FROM, gained
-from ashfall_app.economy.steps import CardsShown, RaidsTold
+from ashfall_app.economy.steps import CardsShown
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.game.save import Save
 from tests.story.small import TWO_ID, World, beat, card, catalogue, look, new, owe, seen, sit
@@ -26,10 +26,10 @@ def raided(save: Save) -> Save:
     return replace(save, economy=replace(save.economy, raids=raids))
 
 
-def test_a_visit_says_at_its_end_which_raids_were_told_and_which_cards_are_up() -> None:
+def test_a_visit_says_at_its_end_which_cards_are_up_and_not_that_a_raid_was_heard() -> None:
     book, town = catalogue((beat("a"),)), Town()
     look(raided(new(book)), book, 1, town)
-    assert town.applied == [RaidsTold(), CardsShown((CardId("next"),))]
+    assert town.applied == [CardsShown((CardId("next"),))]
 
 
 def test_a_visit_with_nothing_to_tell_asks_nothing() -> None:

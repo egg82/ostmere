@@ -21,7 +21,7 @@ from .cards import finish, held_up, paces, state_of, stops_short, withdrawn
 from .fires import fired
 from .live import LiveFacts
 from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, last_work, turns
-from .night import LIT, darkened, went_dark
+from .nights.night import LIT, darkened, went_dark
 from .hands.called import begins, counted, full_at, marks
 from .hands.claims import left_of, on_owed, worked
 from .hands.mixes import latched, order_now

@@ -130,11 +130,16 @@ def bill_day(calendar: Calendar, turned: Since, began: int | None) -> int:
     return calendar.days - (calendar.dawns - dawns)
 
 
+def seen_week(calendar: Calendar) -> bool:
+    """Somebody has looked in within the seven days that end with the dawn that has just been counted."""
+    return calendar.visited_days[-1] >= calendar.dawns - WEEK
+
+
 def paid_on(calendar: Calendar, first: int) -> Dawn | None:
     """What of the season's bill falls due with the dawn that has just been counted (EN64), `first` being the bill's day 1.
     Nothing for a week that nobody looked in: the seven days that end with this dawn."""
     past = calendar.days - first - TENTH_DAY
-    if past < 0 or past % WEEK or calendar.visited_days[-1] < calendar.dawns - WEEK:
+    if past < 0 or past % WEEK or not seen_week(calendar):
         return None
     return Dawn.WEEK if past else Dawn.TENTH_DAY
 

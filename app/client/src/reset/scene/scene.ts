@@ -10,8 +10,8 @@ import { Saying } from "./saying";
 /** The box for the lines is in the page this long before the first one, or a screen reader takes that one for old text. */
 const FIRST_LINE_MS = 60;
 
-export function hasPlay(view: View, past: ReadonlySet<string>, fits: ScreenContext["fits"]): boolean {
-  return playOf(view, past, (ends) => fits(view, ends)) !== null;
+export function hasPlay(view: View, past: ReadonlySet<string>, ctx: Pick<ScreenContext, "fits" | "stood">): boolean {
+  return playOf(view, past, (ends) => ctx.fits(view, ends), ctx.stood) !== null;
 }
 
 export function sceneScreen(ctx: ScreenContext, past: Set<string>): Screen {
@@ -51,7 +51,7 @@ class SceneScreen implements Screen {
   }
 
   draw(view: View): void {
-    const play = playOf(view, this.past, (ends) => this.ctx.fits(view, ends));
+    const play = playOf(view, this.past, (ends) => this.ctx.fits(view, ends), this.ctx.stood);
     if (!play || play.key === this.play?.key) return;
     this.play = play;
     this.view = view;
@@ -64,7 +64,12 @@ class SceneScreen implements Screen {
     setText(this.rest, this.ctx.word("show_rest"));
     this.buttons();
     this.main.focus({ preventScroll: true });
-    window.setTimeout(() => { if (this.play === play && this.shown === 0) this.show(play.whole ? play.lines.length : 1); }, FIRST_LINE_MS);
+    window.setTimeout(() => { if (this.play === play && this.shown === 0) this.begin(play); }, FIRST_LINE_MS);
+  }
+
+  private begin(play: Play): void {
+    this.show(play.first);
+    if (play.sceneId !== null && play.heard.length > 0) this.heard(play, play.ends);   // the jobs' words before it have come
   }
 
   private get finished(): boolean {
@@ -96,9 +101,15 @@ class SceneScreen implements Screen {
 
   /** The player has gone on from it. Of the coming home and a job's words the server is told here, and if it doesn't hear they are shown again. */
   private gone(play: Play): void {
-    this.past.add(play.key);
     this.play = null;
-    if (play.heard.length > 0) this.ctx.actions.goingPast({ talk_ids: [...play.heard] }, () => this.past.delete(play.key));
+    if (play.sceneId !== null) this.past.add(play.key);
+    else this.heard(play, [play.key, ...play.ends]);
+  }
+
+  /** Its `keys` are gone past unless the server never hears of the words. */
+  private heard(play: Play, keys: readonly string[]): void {
+    for (const key of keys) this.past.add(key);
+    this.ctx.actions.goingPast({ talk_ids: [...play.heard] }, () => { for (const key of keys) this.past.delete(key); });
   }
 
   private showRest(): void {

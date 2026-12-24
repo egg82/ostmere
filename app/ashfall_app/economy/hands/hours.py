@@ -39,8 +39,21 @@ def _plain(effect: Effect) -> bool:
     return bool(effect.reaches) and not isinstance(effect.amount, Measured) and not any(isinstance(t, CrewTarget | Measured) for t in effect.each)
 
 
+def _of_their_day(effect: Effect) -> bool:
+    """Plain hand-hours of the day of people it names, for as long as its `when` holds."""
+    return effect.on is On.HOURS and effect.unit is None and _plain(effect) and all(isinstance(t, PersonTarget | StateTarget) for t in effect.reaches) \
+        and (effect.per is Per.DAY or effect.per is Per.ONCE and effect.op is Do.SET)
+
+
+def changes_day(effect: Effect) -> bool:
+    """It gives somebody more or fewer hours to have. One that only takes some of them is a claim (`held_daily`)."""
+    return _of_their_day(effect) and effect.op in (Do.SET, Do.ADD) and not is_less(effect)
+
+
 def held_daily(effect: Effect) -> bool:
-    """A part of the day that is taken before any share. What gives somebody more or fewer hours to have is no claim, but item E5's."""
+    """A part of the day that is taken before any share. What gives somebody more or fewer hours to have is no claim (`changes_day`)."""
+    if effect.on is On.HOURS:
+        return is_less(effect) and _of_their_day(effect)
     if effect.per is Per.EACH and effect.on is On.SHARE:
         return _takes(effect) and bool(effect.each) and all(isinstance(t, StateTarget) for t in effect.each)
     if effect.per is not Per.DAY or not _known(effect):

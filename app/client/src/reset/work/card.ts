@@ -4,7 +4,7 @@ import { HUES, hueOf } from "../mixes/bar";
 import type { ScreenContext, View } from "../shell/screen";
 import { resultOf, told } from "../party/ended";
 import { queueWay } from "../queue/way";
-import { linked, named } from "../talk/leads";
+import { linked, named, prose } from "../talk/leads";
 import { timeBar } from "./bar";
 import { type Card, going } from "./facts";
 import { canTap, isRow, tileTap } from "./go";
@@ -29,6 +29,8 @@ export class CardRow {
   /** How its last job ended, in place of what it brings and asks for (SC31). */
   private readonly result = el("span", "card-result");
   private readonly said = el("div", "card-said");
+  /** What a card that nobody can be put on has to say, with nothing to open. */
+  private readonly why = el("div", "card-why");
   private readonly sheet = el("dialog", "sheet card-sheet");
   private readonly sheetName = el("h3", "sheet-name");
   private readonly at = el("p", "sheet-at");
@@ -69,7 +71,7 @@ export class CardRow {
     this.sheet.addEventListener("click", (e) => { if ((e.target as Element).closest(".way")) this.sheet.close(); }, true);
     this.sheet.addEventListener("close", () => { this.closed(); });
     this.said.append(this.go.said, this.way.said);
-    this.node.append(this.top, this.place, this.dot, this.more, this.way.button, this.said, this.sheet);
+    this.node.append(this.top, this.place, this.dot, this.more, this.way.button, this.why, this.said, this.sheet);
     this.more.addEventListener("click", () => { this.show(); });
   }
 
@@ -115,6 +117,8 @@ export class CardRow {
     if (this.way.button.parentNode !== seat) seat.prepend(this.way.button);
     this.go.draw(card, view);
     this.bar.draw(card, view);
+    this.why.hidden = !card.in_sight;
+    this.why.replaceChildren(...(card.in_sight ? prose(ctx, view, card.paragraphs, card.links, this.here) : []));
     this.dot.hidden = changes.size === 0;
     this.dot.replaceChildren(...(changes.has("first_shown") ? [el("span", "heard-only", ctx.word("new_entry"))] : []));
     this.node.classList.toggle("marked", changes.size > 0);

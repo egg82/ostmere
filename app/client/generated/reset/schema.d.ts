@@ -504,6 +504,11 @@ export interface components {
              */
             glows: boolean;
             /**
+             * In Sight
+             * @description Its `paragraphs` stand under its name on the work page, with nothing to open: they say why the goal's work is waiting.
+             */
+            in_sight: boolean;
+            /**
              * @description When it could be tapped, for a card the queue takes as `tap` that can't be yet: its price is in the stores, or the task that has the
              *     hands is done, as things go now. Null: it can be now, or nobody can say when.
              */
@@ -536,6 +541,17 @@ export interface components {
             kind: "card";
             card: components["schemas"]["Id"];
             share: components["schemas"]["Share"];
+            /**
+             * @description The card's, which may not be on screen. A part that is shown has it, if the game may say it yet; one that is sent has none.
+             * @default null
+             */
+            name: components["schemas"]["Words"] | null;
+            /**
+             * Finished
+             * @description Its job is done, or gone for good with nothing to stand in for it. One that only waits isn't.
+             * @default false
+             */
+            finished: boolean;
         };
         /**
          * CardTap
@@ -1461,6 +1477,11 @@ export interface components {
              * @description What the player's own mix comes to with no rule, tap or queue over it, at the rates it begins with. One that never lands isn't here.
              */
             goals: components["schemas"]["MixGoal"][];
+            /**
+             * Skill Levels
+             * @description Each skill that the player's mix raises as things stand or as edited, but none at its top.
+             */
+            skill_levels: components["schemas"]["SkillAhead"][];
         };
         PreviewReply: components["schemas"]["Preview"] | components["schemas"]["Refused"] | components["schemas"]["CatchingUp"];
         /**
@@ -1653,6 +1674,13 @@ export interface components {
              * @description What it put in the stores or took out, shown at its end.
              */
             moved: components["schemas"]["Amount"][];
+            /** @description When it happened. Every job in View.ended ended before it or at that instant, and is told first. Null: not known. */
+            at: components["schemas"]["At"] | null;
+            /**
+             * More
+             * @description Another scene, or words of a job that ended after it, come in the answer to its end.
+             */
+            more: boolean;
         };
         /** @description The id of the scene being played. Never shown to the player. */
         SceneId: string;
@@ -1856,6 +1884,20 @@ export interface components {
              * @description The cards on screen that raise it.
              */
             raised_by: components["schemas"]["Id"][];
+        };
+        /** SkillAhead */
+        SkillAhead: {
+            skill: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            /**
+             * Level
+             * @description The next one.
+             */
+            level: number;
+            /** @description When it comes as things stand. None: never. */
+            now_at: components["schemas"]["At"] | null;
+            /** @description When it comes as edited. None: never. */
+            then_at: components["schemas"]["At"] | null;
         };
         /** SkillReached */
         SkillReached: {

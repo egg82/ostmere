@@ -193,5 +193,28 @@
    },
    "lands_at": 17452800
   }
+ ],
+ "skill_levels": [
+  {
+   "skill": "k2",
+   "name": "Sweeping",
+   "level": 3,
+   "now_at": 17625600,
+   "then_at": 17625600
+  },
+  {
+   "skill": "k1",
+   "name": "Painting",
+   "level": 5,
+   "now_at": 17539200,
+   "then_at": 17452800
+  },
+  {
+   "skill": "k3",
+   "name": "Mending",
+   "level": 2,
+   "now_at": 17798400,
+   "then_at": null
+  }
  ]
 }

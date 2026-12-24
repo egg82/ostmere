@@ -11,6 +11,8 @@ type Refused = Wire["Refused"];
 
 export class Actions {
   private last: Promise<unknown> = Promise.resolve();
+  /** Settles once the words reported so far are heard, or won't be. A scene's end goes after them, as it came after them. */
+  private words: Promise<unknown> = Promise.resolve();
   /** Told of each action that the server has done. */
   done: (action: Action) => void = () => undefined;
 
@@ -23,7 +25,8 @@ export class Actions {
   /** Null once it is applied and its view is held, or why nothing was. Rejects when no answer came. */
   act(action: Action): Promise<Refused | null> {
     const pressed = action.kind === "scene_shown" ? null : this.shown();
-    return this.inTurn(() => {
+    return this.inTurn(async () => {
+      if (action.kind === "scene_shown") await this.words;
       const now = this.held.view;
       const after = pressed === null ? this.count() : now && stands(action, pressed, now) ? now.actions : pressed.actions;
       return this.settle(() => this.server.act({ after, action }));
@@ -62,7 +65,9 @@ export class Actions {
 
   /** What the player has opened or dismissed, so that its mark clears. */
   look(ids: Partial<Wire["LookRequest"]>): Promise<void> {
-    return this.server.look({ card_ids: [], question_ids: [], page_ids: [], note_ids: [], other_ids: [], people_ids: [], talk_ids: [], end_ids: [], ...ids });
+    const sent = this.server.look({ card_ids: [], question_ids: [], page_ids: [], note_ids: [], other_ids: [], people_ids: [], talk_ids: [], end_ids: [], ...ids });
+    if (ids.talk_ids?.length) this.words = Promise.allSettled([this.words, sent]);
+    return sent;
   }
 
   /** The look that something is gone past by: asked once more if no answer came, and `lost` if none came to that. */

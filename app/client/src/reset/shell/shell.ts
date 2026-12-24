@@ -68,7 +68,7 @@ export class Shell {
   constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, private readonly art: Art,
     send: Server["feedback"], account: AccountServer, pages: readonly ScreenRow[] = [], clock: () => number = () => performance.now()) {
     const asking = this.asking = new Asking(() => this.ctx.done(), () => this.ctx.visited.tab);
-    this.rows = screens(asking, (view, ends) => this.ctx.fits(view, ends), this.past, pages, (ctx) => homeScreen(ctx, this.frame));
+    this.rows = screens(asking, { fits: (view, ends) => this.ctx.fits(view, ends), stood: (end) => this.ctx.stood(end) }, this.past, pages, (ctx) => homeScreen(ctx, this.frame));
     const press = new Press(clock);
     this.ctx = {
       feedback: new FeedbackSheet(send, (id) => this.ctx.word(id)),
@@ -80,6 +80,7 @@ export class Shell {
       },
       now: () => (this.shown ? storyNow(this.shown, performance.now() - this.shownAt) : 0),
       fits: (view, ends) => this.frame.strip.fits(view, ends),
+      stood: (end) => this.frame.strip.hasStood(end),
       toTab: (tab) => { this.visits.clear(); asking.closeAll(); this.ctx.visited.tab = tab; this.ctx.done(); },
       done: () => { if (this.held.latest) this.changed(this.held.latest); },
       turned: () => { if (this.shown) this.ctx.notes.show(this.ctx, this.shown); },

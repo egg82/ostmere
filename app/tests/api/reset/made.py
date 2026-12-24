@@ -54,9 +54,13 @@ def view(**over: object) -> r.Shown:
     return r.Shown(kind="view", view=View.model_validate({**base, **over}))
 
 
+def part(card_id: str, share: int, finished: bool = False) -> d.CardPart:
+    return d.CardPart(kind="card", card=card_id, share=share, name=card(int(card_id[1:])).name, finished=finished)
+
+
 def mix(parts: int, retired: Thing | None = None) -> d.Mix:
     return d.Mix(mix="m1", name="Weekdays, with the long fence", retired=retired, parts=[
-        d.CardPart(kind="card", card=f"c{i:02}", share=10_000 // parts) for i in range(parts)])
+        part(f"c{i:02}", 10_000 // parts) for i in range(parts)])
 
 
 def people(count: int) -> list[p.Person]:
@@ -84,7 +88,7 @@ def scene_45_lines() -> r.Shown:
     lines[7] = line(7, "We counted the brushes twice today.", Voice.JOURNAL)
     lines[8] = line(8, "You can call me Pim.", Voice.PERSON, PIM, name="The man with the ladder")
     lines[9] = line(9, "Everyone does, once I'm down.", Voice.PERSON, PIM)
-    return view(scene=w.Scene(scene_id="b1", lines=lines, picture=picture("street", Light.DUSK, 4), moved=[amount(1, -4), amount(0, 12)]))
+    return view(scene=w.Scene(scene_id="b1", at=NOW, more=False, lines=lines, picture=picture("street", Light.DUSK, 4), moved=[amount(1, -4), amount(0, 12)]))
 
 
 def scene_taps() -> r.Shown:
@@ -97,12 +101,12 @@ def scene_taps() -> r.Shown:
         line(5, "The brush was soft on Tuesday.", Voice.JOURNAL, struck=True), line(6, "The brush was never soft.", Voice.JOURNAL),
         line(7, "The door is still wet.", tap=door), line(8, "Then hold the ladder, would you?", Voice.PERSON, PIM, tap=ladder),
         line(9, "It holds.")]
-    return view(scene=w.Scene(scene_id="b4", lines=lines, picture=picture("street", Light.DAY, 3), moved=[amount(0, 1)]))
+    return view(scene=w.Scene(scene_id="b4", at=NOW, more=False, lines=lines, picture=picture("street", Light.DAY, 3), moved=[amount(0, 1)]))
 
 
 def scene_light(light: Light) -> r.Shown:
     return view(picture=picture(light=light),
-                scene=w.Scene(scene_id="b2", lines=[line(1, "The door's still wet.")], picture=picture("street", light, 3), moved=[]))
+                scene=w.Scene(scene_id="b2", at=NOW, more=False, lines=[line(1, "The door's still wet.")], picture=picture("street", light, 3), moved=[]))
 
 
 def questions(have: float = 40, soon: bool = False) -> r.Shown:
@@ -205,7 +209,7 @@ def one_new_card() -> r.Shown:
 def largest_mix() -> r.Shown:
     big = mix(24)
     nested = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
-                   parts=[d.MixPart(kind="mix", mix="m1", share=5000), d.CardPart(kind="card", card="c31", share=2500)])
+                   parts=[d.MixPart(kind="mix", mix="m1", share=5000), part("c31", 2500, True)])
     rules = [d.MixRule(kind="mix", when=d.StoreLevel(kind="store", store="s01", over=False, level_units=2000, until_units=4000, name=STORES[1].name), mix="m2"),
              d.MixRule(kind="mix", when=d.SeasonIs(kind="season", season_id="wet", name="The long wet"), mix="m1"), d.MixRule(kind="mix", when=d.Otherwise(kind="otherwise"), mix="m1"),
              d.TapRule(kind="tap", when=d.StoreLevel(kind="store", store="s01", over=False, level_units=2000, until_units=4000, name=STORES[1].name), card="c01", name=card(1).name)]
@@ -224,10 +228,10 @@ def largest_mix() -> r.Shown:
 
 def small_mix(share: int = 5000) -> r.Shown:
     """Three cards with room left, one of them with a full store, and a second mix that has a retired card."""
-    parts: list[d.Part] = [d.CardPart(kind="card", card="c00", share=share), d.CardPart(kind="card", card="c01", share=2000),
-             d.CardPart(kind="card", card="c04", share=1000)]
+    parts: list[d.Part] = [part("c00", share), part("c01", 2000),
+             part("c04", 1000)]
     old = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
-                parts=[d.CardPart(kind="card", card="c02", share=5000), d.CardPart(kind="card", card="c31", share=2500)])
+                parts=[part("c02", 5000), part("c31", 2500, True)])
     return view(
         cards=[card(i) for i in range(6)], mixes=[d.Mix(mix="m1", name="Weekdays", retired=None, parts=parts), old],
         days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)]), day(1, active="m2", running=None)],
@@ -238,7 +242,14 @@ def preview(bar: d.DayBar, wasted: int) -> r.Preview:
     waste = d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=wasted)
     return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=bar, rows_full=[r.RowFull(owner=day(0).owner, full=[waste])], stores_after=[
         r.StoreAfter(store=s.store, rate=s.now.rate + 150, fills_at=None if s.fills_at is None else s.fills_at - 900, empties_at=s.empties_at)
-        for s in stores() if s.now], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])], goals=mix_goals())
+        for s in stores() if s.now], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])], goals=mix_goals(), skill_levels=skill_lines())
+
+
+def skill_lines() -> list[r.SkillAhead]:
+    """One that the edit leaves as it is, one brought nearer and one stopped."""
+    return [r.SkillAhead(skill="k2", name="Sweeping", level=3, now_at=NOW + 4 * DAY, then_at=NOW + 4 * DAY),
+            r.SkillAhead(skill="k1", name="Painting", level=5, now_at=NOW + 3 * DAY, then_at=NOW + 2 * DAY),
+            r.SkillAhead(skill="k3", name="Mending", level=2, now_at=NOW + 6 * DAY, then_at=None)]
 
 
 def mix_goals() -> list[d.MixGoal]:
@@ -255,7 +266,7 @@ def home_after_60_days() -> r.Shown:
               talk.home(HomePart.FINISHED, 2, "They finished the long fence while you were out."),
               talk.home(HomePart.WAITING, 3, "Orla has something to ask you.", [link(LinkTo.QUESTION, Thing(id="q3", name="q"), "something to ask you")]),
               talk.home(HomePart.LOST, 4, "The damp got into twelve sheets of blotting paper.")],
-        scene=w.Scene(scene_id="b3", lines=[line(5, LONG, Voice.PERSON, BERTRAND)], picture=picture("gate", Light.MORNING, 3), moved=[]),
+        scene=w.Scene(scene_id="b3", at=NOW, more=False, lines=[line(5, LONG, Voice.PERSON, BERTRAND)], picture=picture("gate", Light.MORNING, 3), moved=[]),
         questions=questions().view.questions[2:], ended=[
             w.Ended(card="c21", replaced=False, at=86000, unheard=False, name="Hang the shutters", result=Thing(id="o2", name="One shutter short"), hurts=[
                 w.Hurt(person=BERTRAND.id, name=BERTRAND.name, bed_until=NOW + 2 * DAY, work_until=NOW + 5 * DAY)],
@@ -338,7 +349,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "mixes/small": small_mix, "mixes/small_changed": lambda: small_mix(4000),
     "party": lambda: r.PartyShown(kind="party", party=party()), "party_unknown_odds": lambda: r.PartyShown(kind="party", party=party(False)),
     "asked/soon": lambda: questions(soon=True), "asked/answered": lambda: answered("q1"),
-    "asked/reply": lambda: answered("q1", scene=w.Scene(scene_id="b5", picture=picture("street", Light.DAY, 3), moved=[], lines=[
+    "asked/reply": lambda: answered("q1", scene=w.Scene(scene_id="b5", at=NOW, more=False, picture=picture("street", Light.DAY, 3), moved=[], lines=[
         line(1, "Red, then. I'll want the big brush.", Voice.PERSON, ORLA)])),
     "asked/moved": lambda: refused(Why.STALE, now=questions(have=2.96).view),
     "asked/gone": lambda: refused(Why.GONE, now=without("q1")), "asked/three": three_ask, "asked/unmet": unmet_asks,

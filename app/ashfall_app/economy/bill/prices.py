@@ -14,8 +14,7 @@ from ...design.sets import applied
 from ...engine.core.ids import CardId, OfferId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..cards import state_of
-from ..hands.hours import cost_in_hours
-from ..plan import HAND_HOURS
+from ..hands.hours import HAND_HOURS, cost_in_hours
 from ..shares import NONE
 from ..stages import finished
 from ..stores import Town, acts, amounts

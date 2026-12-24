@@ -1,3 +1,4 @@
+{"name": "game:bank_stones", "means": "the stones that short_night takes in a night while it holds"}
 {"name": "game:fire_burn_night", "means": "dry wood the fires burn in one night at today's fires"}
 {"name": "game:near_trees_left", "means": "loads of wood still standing near the camp"}
 {"name": "game:sign_days", "means": "days left on the season sign, held at 1 while a scene it waits for hasn't played"}
@@ -197,3 +198,4 @@
 {"name": "game:mine_lamp_oil", "means": "lamp-nights the mine burns in a night at today's rates"}
 {"name": "game:wards_paid", "means": "the wards this season's bill paid for, by name"}
 {"name": "game:old_oil", "means": "lamp-nights of old oil left to burn, out of every jar brought home"}
+{"name": "game:gate_strips", "means": "strips the wolves have taken at the gate since the player last looked in"}

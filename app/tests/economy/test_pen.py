@@ -7,7 +7,8 @@ from ashfall_app.design.effects import CardTarget, Do, On, Per
 from ashfall_app.design.ids import EffectId
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.economy.owners import owing
-from ashfall_app.economy.plan import plan_of, shares_in
+from ashfall_app.economy.limits.kinds import shares_in
+from ashfall_app.economy.plan import plan_of
 from ashfall_app.economy.steps import dawn
 from tests.economy.small import OPEN, begun, line, rate, small, there, went
 from tests.economy.towns import facts_of, holding

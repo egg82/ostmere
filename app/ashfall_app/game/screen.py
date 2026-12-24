@@ -177,6 +177,8 @@ class View:
     """The player's first."""
     greyed_mixes: Mapping[MixId, CardId]
     """Each with the retired card it holds (SC43)."""
+    finished_parts: frozenset[CardId] = frozenset()
+    """The cards in the mixes whose job is done or gone for good."""
     felt: tuple[FeltView, ...] = ()
     halves: Mapping[CardId, tuple[Asked, ...]] = field(default_factory=dict[CardId, tuple[Asked, ...]])
     """The need lines that `names` holds for a card, each apart."""

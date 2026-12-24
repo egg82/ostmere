@@ -15,7 +15,7 @@ from ..engine.core.ids import LineKey, StoreId
 from .lines import UNKNOWN, fill, speaks, versions
 from .reading import Working
 from .results import said
-from .state import Said, Story
+from .state import RaidSaid, Said, Story
 
 CHATTER, NAGS = 2, 1
 """The most of each in one visit (EN72)."""
@@ -28,7 +28,7 @@ type Raid = tuple[PlaceId, StoreId | None, int]
 @dataclass(frozen=True)
 class Talked:
     lines: tuple[Said, ...] = ()
-    """Chatter, then the nag, then a line for each raid."""
+    """Chatter, then the nag, then the raid line."""
     notes: tuple[Said, ...] = ()
 
 
@@ -44,15 +44,17 @@ class _Pass:
 
 
 def talk(work: Working, raids: tuple[Raid, ...], began: bool) -> Talked:
-    """A visit that `began` has chatter, a nag and the raids. Pages and notes are written whenever the story moves."""
+    """A visit that `began` has chatter, a nag and, if there were raids, one line for them all. Pages and notes are written whenever the story moves."""
     chatter = _say(work, list(islice(_fresh(work, Slot.CHATTER, _this_act(work)), CHATTER))) if began else ()
     nags = _say(work, list(islice(_fresh(work, Slot.NAG, work.story.opened), NAGS))) if began else ()
     pages = _say(work, _in_story_order(work, list(_fresh(work, Slot.JOURNAL, work.story.opened))))
     notes = _say(work, _in_story_order(work, list(_fresh(work, Slot.SCREEN, work.story.opened))))
+    told = _say(work, _raid_line(work)) if began and raids else ()
+    if told:
+        work.change(replace(work.story, raid_waits=RaidSaid(told[0].line, len(raids))))
     once = frozenset(x.line for x in (*chatter, *nags, *notes))
     if once or pages:
         work.change(replace(work.story, said=work.story.said | once, journal=(*work.story.journal, *pages)))
-    told = tuple(line for raid in raids for line in _say(work, _raid_line(_as_told(work, raid)))) if began else ()
     return Talked((*chatter, *nags, *told), notes)
 
 
@@ -60,6 +62,20 @@ def unsaid(story: Story, catalogue: Catalogue, lines: Set[LineKey]) -> Story:
     """Daily talk among `lines` was never on screen, so none of it has been said (ruling 572a)."""
     once = {x.id for slot in ONCE_SHOWN for mine in catalogue.line_versions[slot] for x in mine}
     return replace(story, said=story.said - (lines & once))
+
+
+def raid_heard(story: Story, lines: Set[LineKey]) -> tuple[Story, int]:
+    """If the raid line that waits is among `lines`, which have been on screen, it has had its turn. With how many raids it told,
+    0 if it isn't."""
+    waits = story.raid_waits
+    if waits is None or waits.line not in lines:
+        return story, 0
+    turns = {**story.raid_turns, waits.line: story.raid_turns.get(waits.line, 0) + 1}
+    return replace(story, raid_waits=None, raid_turns=turns), waits.raids
+
+
+def raid_lines(catalogue: Catalogue) -> frozenset[LineKey]:
+    return frozenset(x.id for mine in catalogue.line_versions[Slot.RAID] for x in mine)
 
 
 def shown_sets(catalogue: Catalogue, lines: Sequence[LineKey]) -> tuple[Sets, ...]:
@@ -70,8 +86,7 @@ def shown_sets(catalogue: Catalogue, lines: Sequence[LineKey]) -> tuple[Sets, ..
 
 def kept_lines(catalogue: Catalogue) -> frozenset[LineKey]:
     """Every line that waits until it has been on screen: a raid's, and what a left question brings (ruling 577)."""
-    raids = (x.id for mine in catalogue.line_versions[Slot.RAID] for x in mine)
-    return frozenset((*raids, *(x.id for q in catalogue.questions for x in catalogue.lines.get(f"{q}=left", ()))))
+    return frozenset((*raid_lines(catalogue), *(x.id for q in catalogue.questions for x in catalogue.lines.get(f"{q}=left", ()))))
 
 
 def _fresh(work: Working, slot: Slot, stretches: Set[StretchId]) -> Iterator[Line]:
@@ -112,11 +127,8 @@ def _say(work: Working, lines: list[Line]) -> tuple[Said, ...]:
 
 
 def _raid_line(work: Working) -> list[Line]:
-    """The latest stretch's that holds (EN68). It plays again for another raid."""
-    return [line for line in versions(work.catalogue, Slot.RAID, work.facts) if line.text][:1]
-
-
-def _as_told(work: Working, raid: Raid) -> Working:
-    """The save as one raid's line reads it: what that raid took, and from where. Item S1 sets it; until then it is the save as
-    it is, where nothing says what a raid took and so no raid line holds."""
-    return work
+    """Of those that hold in the latest stretch that has one, the one said least often, the first in order (EN68, ruling 599.5).
+    It plays again for another raid."""
+    held = [line for line in versions(work.catalogue, Slot.RAID, work.facts) if line.text]
+    latest = [line for line in held if line.stretch == held[0].stretch]
+    return sorted(latest, key=lambda line: work.story.raid_turns.get(line.id, 0))[:1]

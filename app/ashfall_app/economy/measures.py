@@ -36,6 +36,7 @@ ORE = StoreId("ore")
 DUG = "dug"
 """A tally: the dusk of the last day that somebody was at the ore."""
 PEN_UNFED = StateId("pen_unfed")
+TOOK_PELTS = StateId("raid_took_pelts")
 OIL_OUT, OIL_LOW = StateId("oil_out"), StateId("oil_low")
 BAR_FULL = StateId("bar_full")
 """A tally by the state's own name, from the first claim on the player's day that has failed. It stays."""
@@ -244,7 +245,8 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "store_week": Row(lambda seen: any(_full_for_a_week(seen, s) for s in FOOD)),
     "plays_no": Row(_mostly("no")), "plays_left": Row(_mostly("left")), "tally_mixed": Row(_mixed),
     BAR_FULL: Row(lambda seen: BAR_FULL in seen.town.economy.tallies or is_full(seen.workers)),
-    PEN_UNFED: Row(lambda seen: PEN_UNFED in seen.town.economy.tallies),
+    **{name: Row(lambda seen, name=name: name in seen.town.economy.tallies) for name in (PEN_UNFED, TOOK_PELTS)},
+    "gate_raided": Row(lambda seen: bool(seen.town.economy.raids.untold)),
     OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW),
     "last_work": Row(lambda seen: str(seen.town.economy.last_work or "")),
     "asked_yes": _all("yes"), "asked_no": _all("no"), "asked_left": _all("left"),
@@ -258,7 +260,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
            "game:mark"),
     "E8": ("name_never",), "E9": ("page_unread",),
     "E10": ("shelves_full", "oil_short", "oil_full", "relay_short", "runs_down"),
-    "S1": ("raid_took_pelts", "raid_took", "cart_lost", "cart_gone", "carts_gone", "poles_gone", "post_raided", "camp_raided",
+    "S1": ("raid_took", "cart_lost", "cart_gone", "carts_gone", "poles_gone", "post_raided", "camp_raided",
            "watch_raided", "house_raided", "cart_size"),
     "S2": ("watch_full", "spare_kept", "order_short", "road_slack", "road_stretched", "causeway_dark"),
     "S3": ("post_fuel", "old_oil_gone", "oil_nights", "lamps_bound", "lamps_plain"),

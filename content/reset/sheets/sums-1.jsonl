@@ -18,6 +18,7 @@
 {"stretch": "i-1", "from": "rate r_watch_fire", "source": "rate:i-1/r_watch_fire"}
 {"stretch": "i-1", "from": "scavenge's makes, stones", "source": "makes:scavenge.stones"}
 {"stretch": "i-1", "from": "stream_bed's makes, stones", "source": "makes:stream_bed.stones"}
+{"stretch": "i-1", "from": "the stones short_night takes a night", "source": "game:bank_stones"}
 {"stretch": "i-1", "from": "walk_snares's makes, meat", "source": "makes:walk_snares.meat"}
 {"stretch": "i-2", "from": "beds by the stream", "source": "6"}
 {"stretch": "i-2", "from": "beds by the warm stone", "source": "4"}
@@ -78,6 +79,7 @@
 {"stretch": "i-4", "from": "r_raid_john less r_raid", "source": "rate:i-4/r_raid_john - rate:i-4/r_raid"}
 {"stretch": "i-4", "from": "r_warm_minding", "source": "rate:i-4/r_warm_minding"}
 {"stretch": "i-4", "from": "strips a bare gate loses", "source": "rate:i-4/r_raid_bare"}
+{"stretch": "i-4", "from": "strips the wolves have taken at the gate since the player last looked in", "source": "game:gate_strips"}
 {"stretch": "i-4", "from": "the change's hand_hours", "source": "cost:o_family.hut.hand_hours"}
 {"stretch": "i-4", "from": "what the cold store holds", "source": "rate:i-4/r_cellar_meat"}
 {"stretch": "i-5", "from": "the beams a stage that pull_beams pays", "source": "pays:pull_beams.beams"}

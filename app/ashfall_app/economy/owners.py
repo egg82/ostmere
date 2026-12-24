@@ -9,10 +9,11 @@ from ..design.compile.heaps import on_heap
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId
 from .cardlife.odds import built
-from .hands.hours import cost_in_hours, is_less
+from .hands.hours import HAND_HOURS, cost_in_hours, is_less
 from .hands.gives import handed
 from .limits.later import LATER, POOLS
-from .plan import AMOUNTS, CAPS, HAND_HOURS, HOURS, NO_STORE, fires, plan_of, spoils, starts, town_stores
+from .limits.kinds import NO_STORE, fires, spoils, starts
+from .plan import AMOUNTS, CAPS, HOURS, plan_of, town_stores
 from .settling.counts import COUNTS
 
 RUNS = {*HOURS, Per.HAND_HOUR}
@@ -22,11 +23,11 @@ CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None
 _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "solo_cards": 1, "entries": 1, "snares": 1, "pieces": 1},
            On.NEED: {"hand_hours": 5, "people_days": 2, "days": 5, "people": 12, "percent": 4},
-           # Two skills' practice, and a cost that i-2/r_mary_wall takes already.
-           On.YIELD: {"hand_hours": 2, "percent": 2}, On.HOURS: {"claim": 53, "visit": 9}},
+           # A skill's practice, and a cost that i-2/r_mary_wall takes already.
+           On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 49, "visit": 9}},
     "E4": {On.STORE: {"every": 5}},
     "E5": {On.CAP: {"people": 23, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 7},
-           On.STORE: {"counted": 14}, On.HOURS: {"to have": 32, "people": 37}},
+           On.STORE: {"counted": 14}, On.HOURS: {"to have": 23, "people": 37}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
     "E6": {On.ODDS: {"percent_points": 8, "steps": 1, "percent": 2}},
     "E10": {On.CAP: {"season": 12, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 11},
@@ -34,7 +35,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
             On.HOURS: {"season": 55, "week": 2}},
     "S1": {On.CAP: {"carts": 4, "loads": 5, "fraction_of_load": 3, "percent": 4, "fraction": 5, "sacks": 1, "legs_guarded": 1,
                     "flag": 1, "teams": 1}, On.ODDS: {"bad_nights": 2},
-           On.NEED: {"fires each raid": 6, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
+           On.NEED: {"fires each raid": 2, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
            # Raids' visits: r_ounce_cans, r_ounce_cart, r_house_load.
            On.STORE: {"fires each raid": 2, "fires each cart": 1, "fires once load": 1, "fires visit": 3},
            On.YIELD: {"fires each load": 1, "times": 1}},
@@ -96,7 +97,7 @@ def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
     """How many there are of each, but for those that plan.py names one by one."""
     passed_on, plan = handed(catalogue), plan_of(catalogue)
     done = {e.id for by in (plan.on_card, plan.on_pay, plan.awaiting) for rates in by.values() for e in rates} | {
-        e.id for e in (*plan.daily, *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.scaling)}
+        e.id for e in (*plan.daily, *plan.day_changes, *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.scaling, *plan.raiding)}
     left = ((e.on, lacking(e, passed_on)) for e in (on_heap(e, catalogue.heaps) for e in catalogue.effects.values()) if e.id not in LATER and e.id not in done)
     return Counter((on, what) for on, what in left if what)
 

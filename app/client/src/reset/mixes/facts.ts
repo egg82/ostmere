@@ -68,6 +68,16 @@ export function goalLines(ctx: ScreenContext, view: View, after: Preview | null)
   });
 }
 
+export interface SkillLine { skill: string; name: string; now: string; after: string }
+
+/** Each skill's next level, when it comes as things stand and with the edit, those that the edit changes first. */
+export function skillLines(ctx: ScreenContext, after: Preview | null): SkillLine[] {
+  const when = (at: number | null): string => (at === null ? ctx.word("goal_never") : ctx.word("goal_in", { d: span(at - ctx.now()) }));
+  const lines = (after?.skill_levels ?? []).map((s): SkillLine =>
+    ({ skill: s.skill, name: `${s.name} ${ctx.word("level", { n: String(s.level) })}`, now: when(s.now_at), after: when(s.then_at) }));
+  return [...lines.filter((l) => l.now !== l.after), ...lines.filter((l) => l.now === l.after)];
+}
+
 export interface DayLines { claimed: number; claims: Wire["Claim"][]; words: { text: string; over: boolean }[]; over: boolean }
 
 /** What is spoken for before the player's own shares, and who is free. */
@@ -86,10 +96,11 @@ export function dayLines(ctx: ScreenContext, bar: Wire["DayBar"]): DayLines {
   };
 }
 
-/** A part's name: a card's, another mix's, or that of the card that is gone. */
+/** A part's name: a card's as the mix that has it says it, on screen or not, or another mix's. */
 export function nameOf(view: View, mix: Wire["Mix"], r: Ref): string {
   if (r.kind === "mix") return view.mixes.find((m) => m.mix === r.id)?.name ?? "";
-  return view.cards.find((c) => c.card === r.id)?.name ?? (mix.retired?.id === r.id ? mix.retired.name : "");
+  const held = [mix, ...view.mixes].flatMap((m) => m.parts).find((p) => p.kind === "card" && p.card === r.id);
+  return (held && "name" in held ? held.name : null) ?? view.cards.find((c) => c.card === r.id)?.name ?? "";
 }
 
 export interface Span { key: string; from: number; share: number; order: number }

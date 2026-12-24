@@ -118,6 +118,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -182,6 +183,7 @@
     "mixable": true,
     "queue_as": "tap",
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -246,6 +248,7 @@
     "mixable": true,
     "queue_as": "run",
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -310,6 +313,7 @@
     "mixable": true,
     "queue_as": "tap",
     "glows": false,
+    "in_sight": false,
     "opens_at": 17285400,
     "times": null,
     "done_work": null
@@ -374,6 +378,7 @@
     "mixable": true,
     "queue_as": "tap",
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -438,6 +443,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -502,6 +508,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -566,6 +573,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -630,6 +638,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -694,6 +703,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -758,6 +768,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -822,6 +833,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -886,6 +898,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -950,6 +963,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1014,6 +1028,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1078,6 +1093,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1142,6 +1158,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1206,6 +1223,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1270,6 +1288,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1334,6 +1353,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1398,6 +1418,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1462,6 +1483,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1526,6 +1548,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1590,6 +1613,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -2023,122 +2047,170 @@
      {
       "kind": "card",
       "card": "c00",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the green door (1)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c01",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the north shed (2)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c02",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the long fence behind the bakery (3)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c03",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the boat (4)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c04",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the green door (5)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c05",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the north shed (6)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c06",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the long fence behind the bakery (7)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c07",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the boat (8)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c08",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the green door (9)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c09",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the north shed (10)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c10",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the long fence behind the bakery (11)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c11",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the boat (12)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c12",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the green door (13)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c13",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the north shed (14)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c14",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the long fence behind the bakery (15)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c15",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the boat (16)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c16",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the green door (17)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c17",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the north shed (18)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c18",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the long fence behind the bakery (19)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c19",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the boat (20)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c20",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the green door (21)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c21",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the north shed (22)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c22",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the long fence behind the bakery (23)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c23",
-      "share": 416
+      "share": 416,
+      "name": "Repaint the boat (24)",
+      "finished": false
      }
     ],
     "retired": null
@@ -2155,7 +2227,9 @@
      {
       "kind": "card",
       "card": "c31",
-      "share": 2500
+      "share": 2500,
+      "name": "Repaint the boat (32)",
+      "finished": true
      }
     ],
     "retired": {
@@ -3239,6 +3313,10 @@
    {
     "word": "mix_users",
     "text": "Also used by {people}"
+   },
+   {
+    "word": "mix_finished",
+    "text": "Finished. Its share goes to the others."
    },
    {
     "word": "heading/an_hour",

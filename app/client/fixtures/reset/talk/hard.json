@@ -456,6 +456,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -616,6 +617,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -680,6 +682,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -744,6 +747,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -794,6 +798,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -845,6 +850,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -909,6 +915,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -973,6 +980,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1037,6 +1045,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1106,6 +1115,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1170,6 +1180,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1234,6 +1245,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1298,6 +1310,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1362,6 +1375,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1433,6 +1447,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1489,6 +1504,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1553,6 +1569,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1617,6 +1634,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1681,6 +1699,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -1745,6 +1764,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -2039,6 +2059,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -2103,6 +2124,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -2167,6 +2189,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -2231,6 +2254,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -2295,6 +2319,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -2359,6 +2384,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -2423,6 +2449,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -2487,6 +2514,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -2529,6 +2557,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -2616,6 +2645,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -2949,17 +2979,23 @@
      {
       "kind": "card",
       "card": "c00",
-      "share": 3333
+      "share": 3333,
+      "name": "Repaint the green door (1)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c01",
-      "share": 3333
+      "share": 3333,
+      "name": "Repaint the north shed (2)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c02",
-      "share": 3333
+      "share": 3333,
+      "name": "Repaint the long fence behind the bakery (3)",
+      "finished": false
      }
     ],
     "retired": null
@@ -4555,6 +4591,10 @@
    {
     "word": "mix_users",
     "text": "Also used by {people}"
+   },
+   {
+    "word": "mix_finished",
+    "text": "Finished. Its share goes to the others."
    },
    {
     "word": "heading/an_hour",

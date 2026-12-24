@@ -73,6 +73,8 @@ export interface ScreenContext {
   goTo(to: Where): void;
   /** Whether the strip holds what these ended jobs said, whole. */
   fits(view: View, ends: readonly View["ended"][number][]): boolean;
+  /** Whether this job's words have been in sight there. */
+  stood(end: View["ended"][number]): boolean;
   /** The story's clock now, in seconds since the save began. */
   now(): number;
 }

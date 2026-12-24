@@ -189,6 +189,15 @@ def came_back(town: Town, card: Card, trip: Trip | None, work: Fraction) -> Econ
     return _with(town.economy, {skill: gained(learned, more, reach(learned, town.plan.catalogue.effects).whole)})
 
 
+def drilled(town: Town, card: Card, trip: Trip | None) -> Economy:
+    """What a card's own practice adds as it finishes, whole for the player, and nothing for anybody else."""
+    skill = skill_of(card, town.facts)
+    if not card.practice_hh or skill is None or skill not in town.economy.skills or not _was_on(town, card, trip):
+        return town.economy
+    learned = town.economy.skills[skill]
+    return _with(town.economy, {skill: gained(learned, int(card.practice_hh * HOUR), reach(learned, town.plan.catalogue.effects).whole)})
+
+
 def skills_now(town: Town, each: Mapping[PersonId, Hands]) -> tuple[SkillNow, ...]:
     """Every skill that has had a lift or been practised."""
     rates = rising(town, each)[1]

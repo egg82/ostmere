@@ -13,7 +13,7 @@ from ..economy.state import Otherwise as Otherwise
 from ..economy.state import RuleKind as RuleKind
 from ..economy.state import SeasonIs as SeasonIs
 from ..economy.state import StoreLevel as StoreLevel
-from ..engine.core.ids import CardId, MixId, StoreId
+from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 
 
 class CardGroup(Enum):
@@ -203,3 +203,16 @@ class GoalView:
     name: str
     """Of its store or skill."""
     lands_at: int
+
+
+@dataclass(frozen=True)
+class SkillAheadView:
+    """When a skill's next level comes under the player's mix, as it stands and as edited."""
+
+    skill: SkillId
+    name: str
+    level: int
+    """The next one."""
+    now_at: int | None
+    """None: it never comes."""
+    then_at: int | None

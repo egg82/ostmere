@@ -20,13 +20,14 @@ from ashfall_app.economy.state import CardShare
 from ashfall_app.economy.loop import Loop
 from ashfall_app.engine.core.ids import CardId, LineKey, OfferId, StoreId
 from ashfall_app.game.known import Seam
+from ashfall_app.game.page import Ended
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import View
 from ashfall_app.game.town import picture, town_light
 from ashfall_app.game.town.now import now_of
 from ashfall_app.game.visits import facts_of
 from ashfall_app.game.work import Named
-from ashfall_app.story.state import Said
+from ashfall_app.story.state import Said, Scene
 
 BLANK = re.compile(r"\\\{\w+\\\}")
 """A blank in an escaped line. What stands there in a view is a number of the game's own, so only the words around it are compared."""
@@ -118,8 +119,7 @@ def _met(save: Save, catalogue: Catalogue, told: list[Said]) -> set[str]:
     seen, facts = was.story.seen, facts_of(was, catalogue, Seam())
     at = now_of(catalogue, was.story, Loop(save.economy, catalogue, facts).now())
     drawn = picture(catalogue, facts, PlaceId("town"), town_light(catalogue, facts, save.calendar, save.economy.time), at)
-    unread = {x.beat for x in waiting}
-    late = [s for e in save.page.last.ended if e.result.after in unread for s in e.result.lines]
+    late = [s for e in save.page.last.ended if _waits(save, e, waiting) for s in e.result.lines]
     held = {s.line for s in (*(s for x in waiting for s in x.lines), *late, *(save.page.last.talk if waiting else ()))}
     lines = story.said - held | {s.line for s in told}
     spoke = {x.who for each in catalogue.lines.values() for x in each if x.id in lines and x.text}
@@ -128,11 +128,16 @@ def _met(save: Save, catalogue: Catalogue, told: list[Said]) -> set[str]:
             *(f.person for f in (drawn.figures if drawn else ()))}
 
 
+def _waits(save: Save, ended: Ended, unread: tuple[Scene, ...]) -> bool:
+    """A scene nobody has read happened before this job ended."""
+    times = [save.page.happened[s.beat] for s in unread if s.beat in save.page.happened]
+    return bool(times) and min(times) < ended.result.finish.at
+
+
 def _told(save: Save, held: bool) -> list[Said]:
     """Every line that this visit says, and the Book: the journal and the notes. After an unread scene nothing of the visit's talk."""
     last, scene = save.page.last, next((s for s in save.story.unshown if s.lines), None)
-    unread = {s.beat for s in save.story.unshown}
-    ended = [s for e in last.ended if e.result.after not in unread for s in e.result.lines]
+    ended = [s for e in last.ended if not _waits(save, e, save.story.unshown) for s in e.result.lines]
     first = min((s.dawn for x in save.story.unshown for s in x.lines), default=save.calendar.days + 1)
     book = [s for s in (*save.story.journal, *(n.said for n in save.page.notes)) if s.dawn < first]
     top = (save.page.top_line,) if save.page.top_line else ()

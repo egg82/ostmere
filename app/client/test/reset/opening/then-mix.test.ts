@@ -6,7 +6,7 @@ import { page, payload } from "../page";
 const base = payload<Wire["Shown"]>("first_day");
 const said = async (over: { running: string | null; opened?: null }): Promise<[string, boolean]> => {
   const p = await page(["first_day"], (server) => {
-    const mixes = [{ mix: "m", name: "Main", parts: [{ kind: "card" as const, card: "a", share: 10_000, idle: false }], retired: null }];
+    const mixes = [{ mix: "m", name: "Main", parts: [{ kind: "card" as const, card: "a", share: 10_000, name: "a", finished: false }], retired: null }];
     const days = [{ ...base.view.days[0]!, active: "m", running: over.running }];
     server.open = () => Promise.resolve({ ...base, view: { ...base.view, mixes, days, ...("opened" in over ? { opened: null } : {}) } });
   });

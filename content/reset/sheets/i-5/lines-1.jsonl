@@ -227,7 +227,7 @@
 {"id": "card_hall_door.2.2", "in": "card:hall_door", "seq": 2, "who": "telling", "when": "frost_way=covers", "text": "It takes {n} pelts. The covers on Mary's beds come out of the same pile.", "from": "new", "fills": {"n": "input:hall_door.pelts"}}
 {"id": "card_hall_door.2", "in": "card:hall_door", "seq": 2, "who": "telling", "when": "always", "text": "It takes {n} pelts.", "from": "new", "fills": {"n": "input:hall_door.pelts"}}
 {"id": "card_road_start.1", "in": "card:road_start", "seq": 1, "who": "telling", "when": "always", "text": "Start the road", "from": "new"}
-{"id": "card_road_start.2", "in": "card:road_start", "seq": 2, "who": "telling", "when": "always", "text": "Three lengths, from the gate across the open ground. They'll be wanted whichever way the road goes after that.", "from": "new"}
+{"id": "card_road_start.2", "in": "card:road_start", "seq": 2, "who": "telling", "when": "always", "text": "Three lengths, from the gate across the open ground. The road starts with these whichever way it goes, so that's three fewer to build once you've picked a way.", "from": "new"}
 {"id": "card_bed_stones.1", "in": "card:bed_stones", "seq": 1, "who": "telling", "when": "always", "text": "Set stones round the beds", "from": "new"}
 {"id": "card_bed_stones.2", "in": "card:bed_stones", "seq": 2, "who": "telling", "when": "seen:T4", "text": "It keeps the wind off what's growing.", "from": "new"}
 {"id": "card_bed_stones.2.3", "in": "card:bed_stones", "seq": 2, "who": "telling", "when": "!seed_sown & !mary_moved", "text": "It keeps the wind off. If it's finished before the first hard frost, less of what's growing will die. The stones stay where they're set, even if you move Mary's beds.", "from": "new"}

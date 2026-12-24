@@ -33,7 +33,7 @@ assert.deepEqual([until(store(true, -1000, 0)), until(store(true, 1000, cap))], 
 // a changed mix
 const s = falling(true);
 const after: Wire["Preview"] = {
-  kind: "preview", until_at: at + 86_400, bar: view.bar, landings: [], goals: [], rows_full: [],
+  kind: "preview", until_at: at + 86_400, bar: view.bar, landings: [], goals: [], rows_full: [], skill_levels: [],
   stores_after: [{ store: s.store, rate: -2000, fills_at: null, empties_at: at + 1800 }],
 };
 assert.equal(until(s, after), "empties");

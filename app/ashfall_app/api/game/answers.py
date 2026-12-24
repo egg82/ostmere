@@ -100,6 +100,17 @@ class RowFull(Wire):
     full: list[Waste]
 
 
+class SkillAhead(Wire):
+    skill: Id
+    name: Words
+    level: int
+    """The next one."""
+    now_at: At | None
+    """When it comes as things stand. None: never."""
+    then_at: At | None
+    """When it comes as edited. None: never."""
+
+
 class Preview(Wire):
     """How things would stand. The stores are those in the view, in the same order."""
 
@@ -113,6 +124,8 @@ class Preview(Wire):
     """What would be wasted, for every row that wastes anything. A row that isn't here wastes nothing."""
     goals: list[MixGoal]
     """What the player's own mix comes to with no rule, tap or queue over it, at the rates it begins with. One that never lands isn't here."""
+    skill_levels: list[SkillAhead]
+    """Each skill that the player's mix raises as things stand or as edited, but none at its top."""
 
 
 type Reply = Annotated[Shown | Refused | CatchingUp, Field(discriminator="kind")]

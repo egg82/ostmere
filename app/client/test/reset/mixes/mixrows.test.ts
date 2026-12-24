@@ -18,7 +18,7 @@ const [a, b] = shown.view.cards.filter((x) => x.most === 0).map((x) => x.card) a
 const opened = async (...parts: [string, number][]): Promise<Page> => {
   const got = structuredClone(shown);
   const mix = got.view.mixes.find((m) => m.mix === got.view.days[0]!.active)!;
-  mix.parts = parts.map(([card, share]) => ({ kind: "card", card, share }));
+  mix.parts = parts.map(([card, share]) => ({ kind: "card", card, share, name: got.view.cards.find((c) => c.card === card)!.name, finished: false }));
   const p = await page(["mixes/small", "mixes/small_after"], (server) => { server.open = () => Promise.resolve(got); });
   press(one(p, ".to-day"));
   return p;
@@ -89,3 +89,20 @@ assert.deepEqual(shares(p), ["50", "45"]);
 
 // the plan has a place in it, in the opening alone as on the work page
 assert.equal(one(p, ".mix-body > .plan").hidden, shown.view.opened === null);
+
+// a finished job keeps its name and share, greyed, and sharing evenly leaves it out
+{
+  const got = structuredClone(shown);
+  const mix = got.view.mixes.find((m) => m.mix === got.view.days[0]!.active)!;
+  mix.parts = [{ kind: "card", card: a, share: 5000, name: "Gone off screen", finished: true }, { kind: "card", card: b, share: 3000, name: "Still on", finished: false }];
+  got.view.cards = got.view.cards.filter((x) => x.card !== a);
+  const q = await page(["mixes/small", "mixes/small_after"], (server) => { server.open = () => Promise.resolve(got); });
+  press(one(q, ".to-day"));
+  const [done, on] = all(q, ".mix-row") as [FakeEl, FakeEl];
+  assert.ok(done.className.split(" ").includes("finished") && !on.className.split(" ").includes("finished"));
+  assert.ok(done.textContent.startsWith("Gone off screen"), done.textContent);
+  assert.ok(done.textContent.includes("Finished. Its share goes to the others."), done.textContent);
+  assert.deepEqual(shares(q), ["50", "30"]);
+  press(button(q, "Share evenly"));
+  assert.deepEqual(shares(q), ["0", "100"]);
+}

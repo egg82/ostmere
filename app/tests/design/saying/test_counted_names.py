@@ -16,6 +16,7 @@ from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import advance, new_save
 from ashfall_app.game.blanks import numbers
+from ashfall_app.game.calendar import since
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
@@ -123,8 +124,12 @@ def stocked(save: Save, **stores: int) -> Save:
 
 
 def cellared(made: Catalogue, use: str) -> Save:
-    save = story.with_states(past_opening(begun(made), made), cellar_use=use)
-    return replace(save, story=replace(save.story, opened=save.story.opened | {StretchId("i-4")}))
+    save = story.with_states(past_opening(begun(made), made), cellar_for=use)
+    return been_down(replace(save, story=replace(save.story, opened=save.story.opened | {StretchId("i-4")})))
+
+
+def been_down(save: Save) -> Save:
+    return replace(save, story=replace(save.story, seen={**save.story.seen, BeatId("B12"): since(save.calendar)}))
 
 
 def test_r478_the_cellars_room_for_roots_is_the_roots_that_still_fit_two_to_a_meal_and_none_over(made: Catalogue) -> None:
