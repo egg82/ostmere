@@ -34,7 +34,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
             On.HOURS: {"season": 55, "week": 2}},
     "S1": {On.CAP: {"carts": 4, "loads": 5, "fraction_of_load": 3, "percent": 4, "fraction": 5, "sacks": 1, "legs_guarded": 1,
                     "flag": 1, "teams": 1}, On.ODDS: {"bad_nights": 2},
-           On.NEED: {"fires each raid": 6, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
+           On.NEED: {"fires each raid": 2, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
            # Raids' visits: r_ounce_cans, r_ounce_cart, r_house_load.
            On.STORE: {"fires each raid": 2, "fires each cart": 1, "fires once load": 1, "fires visit": 3},
            On.YIELD: {"fires each load": 1, "times": 1}},
@@ -96,7 +96,7 @@ def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
     """How many there are of each, but for those that plan.py names one by one."""
     passed_on, plan = handed(catalogue), plan_of(catalogue)
     done = {e.id for by in (plan.on_card, plan.on_pay, plan.awaiting) for rates in by.values() for e in rates} | {
-        e.id for e in (*plan.daily, *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.scaling)}
+        e.id for e in (*plan.daily, *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.scaling, *plan.raiding)}
     left = ((e.on, lacking(e, passed_on)) for e in (on_heap(e, catalogue.heaps) for e in catalogue.effects.values()) if e.id not in LATER and e.id not in done)
     return Counter((on, what) for on, what in left if what)
 

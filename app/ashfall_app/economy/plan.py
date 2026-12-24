@@ -136,6 +136,12 @@ class Plan:
         return frozenset(priced | {card for card, rates in self.with_card.items() for e in rates if e.on is On.NEED and FOOD.intersection(town_stores(e))})
 
     @cached_property
+    def raiding(self) -> tuple[Effect, ...]:
+        """The nights from one raid to the next (TIME), and what one takes of the town's stores (NEED)."""
+        return tuple(e for e in self._brought if Flow.RAIDS in e.each and (
+            e.on is On.TIME and e.unit == "nights" or e.on is On.NEED and town_stores(e) and not set(town_stores(e)) & NO_STORE))
+
+    @cached_property
     def on_time(self) -> tuple[Effect, ...]:
         """What changes how long a job takes its people, by a fixed amount."""
         return tuple(e for e in self._brought if e.on is On.TIME and isinstance(e.amount, Fraction)
@@ -249,11 +255,9 @@ def fires(effect: Effect) -> bool:
     that no card does, such as a raid or a state's count going up."""
     if set(town_stores(effect)) & NO_STORE or effect.out_of is not None or effect.after is not None:
         return False
-    if effect.per is Per.ONCE:
-        return True
     if effect.per is Per.EACH:
         return bool(effect.each) and all(isinstance(t, CardTarget) for t in effect.each)
-    return effect.per is Per.USED and bool(effect.each) and all(isinstance(t, StoreTarget) for t in effect.each)
+    return effect.per is Per.ONCE or effect.per is Per.USED and bool(effect.each) and all(isinstance(t, StoreTarget) for t in effect.each)
 
 
 def starts(effect: Effect) -> bool:

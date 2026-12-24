@@ -119,6 +119,8 @@ class Dawn(Enum):
 
     VISITED = "visited"
     """The player looked in the day before, so dangers may roll."""
+    SEEN_WEEK = "seen_week"
+    """The player has looked in within the last seven days, so a raid may fall due (EN69)."""
     TURN = "turn"
     """After the ending. Before it a season turns on a visit: SeasonTurned."""
     TENTH_DAY = "tenth_day"
@@ -166,13 +168,11 @@ def _step(loop: Loop, before: Mapping[StateId, Value], facts: Facts, finished: F
 def dawn(economy: Economy, catalogue: Catalogue, facts: Facts, due: frozenset[Dawn], seed: int) -> Step:
     """What spoiled in the night and what this dawn brings: fuel, feeds, the bill, raids, heals and rolls. `run` has come to this instant."""
     loop = Loop(economy, catalogue, facts)
-    town = loop.now().town
-    before = dict(loop.live.counts)
+    town, before = loop.now().town, dict(loop.live.counts)
     town = replace(town, economy=night_away(town, Dawn.VISITED in due))
     pays = next((pays for what, pays in PAYS.items() if what in due), None)
-    billed = passed(Dawned(town, Dawn.TURN in due, pays, Dawn.VISITED in due, seed))
-    loop.economy = billed.economy
-    loop.economy, back = turned(replace(town, economy=loop.economy), Dawn.TURN in due)
+    billed = passed(Dawned(town, Dawn.TURN in due, pays, Dawn.VISITED in due, seed, Dawn.SEEN_WEEK in due))
+    loop.economy, back = turned(replace(town, economy=billed.economy), Dawn.TURN in due)
     loop.now()
     return replace(_step(loop, before, facts, changed=back), sets=billed.sets)
 
