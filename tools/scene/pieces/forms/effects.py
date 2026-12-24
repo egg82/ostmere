@@ -16,7 +16,8 @@ from pieces.forms.covers import blown_cover, fog_covers, star_cover
 from pieces.forms.drawn import (
     blown, cracked, dunes, flame, fog, glow, loop, marks, over, painted, patch, plume, ridges, silhouettes, sky, speckle, trodden,
     wave)
-from pieces.ops import CLEAR, mul, swap
+from pieces.forms.land import short_drying_wall
+from pieces.ops import CLEAR, mul, swap, trim
 from pieces.palette import INKS, RAMPS, Rgb
 from pieces.recipe import States
 
@@ -26,13 +27,31 @@ def clean_ground_ring(_: Sequence[Image.Image]) -> States:
     return {"patch": patch(56, 32, bare, 50, 3), "ring": patch(56, 32, bare, 120, 3, 0.55)}
 
 
+def _wetted(img: Image.Image) -> Image.Image:
+    return mul(img, 0.55, 0.6, 0.75)
+
+
+def _rail() -> dict[str, Image.Image]:
+    bare, drying = scenery.rack(), scenery.wood_drying()
+    drying.alpha_composite(bare)
+    return {"bare": bare, "drying": drying}
+
+
 def wet_rail(state: str) -> Image.Image:
     """The drying rail's own pixels (todays.toml's `opened_drying`), darkened and cooled, cut by the box its states share so
     that the film stands where the rail does. A recipe's `today` calls it: it is at the scene's scale already."""
-    bare, drying = scenery.rack(), scenery.wood_drying()
-    drying.alpha_composite(bare)
-    made = {"bare": bare, "drying": drying}
-    return mul(made[state].crop(today.box(made)), 0.55, 0.6, 0.75)
+    made = _rail()
+    return _wetted(made[state].crop(today.box(made)))
+
+
+def wet_short_wall() -> Image.Image:
+    """The short drying wall the same way, at the bottom middle of a canvas the size of the rail's film: the record's films
+    have one size, and its pixels land where the wall's own do."""
+    wall = kit.up(trim(short_drying_wall([])["short"]))
+    left, top, right, bottom = today.box(_rail())
+    out = Image.new("RGBA", (right - left, bottom - top), CLEAR)
+    out.alpha_composite(wall, ((out.width - wall.width) // 2, out.height - wall.height))
+    return _wetted(out)
 
 
 def wet_wood(_: Sequence[Image.Image]) -> States:

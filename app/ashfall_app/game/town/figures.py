@@ -102,6 +102,11 @@ def layers_of(rows: Sequence[Screen]) -> dict[str, tuple[Layer, ...]]:
     return {r.id: tuple(Layer(layer) for layer in each(r.fields["layer"])) for r in rows if "layer" in r.fields}
 
 
+def over_of(rows: Sequence[Screen]) -> frozenset[str]:
+    """The rows of `scenes` whose drawing lies on what stands where it does, so it is drawn after that."""
+    return frozenset(r.id for r in rows if r.fields.get("over"))
+
+
 def burns_of(rows: Sequence[Screen]) -> dict[tuple[str, str], str]:
     """By a row of `scenes` and a state of its drawing: the state that has only what burns in it, which is drawn over it."""
     return {(r.id, str(b["state"])): str(b["flames"]) for r in rows for b in map(parts, listed(r.fields.get("burns")))}

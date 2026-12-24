@@ -63,3 +63,4 @@ knee_night = "_low | at 0 8"
 [wet_wood]
 film = { today = "pieces.forms.effects.wet_rail bare" }
 film_drying = { today = "pieces.forms.effects.wet_rail drying" }
+film_short = { today = "pieces.forms.effects.wet_short_wall" }

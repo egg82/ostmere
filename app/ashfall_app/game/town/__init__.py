@@ -14,7 +14,7 @@ from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
 from .ash import ash_in
 from .company import Placed
-from .figures import Seated, Stand, burns_of, feet_of, grounds_of, layers_of, seated, standing, states_of, unlit_of, whereabouts
+from .figures import Seated, Stand, burns_of, feet_of, grounds_of, layers_of, over_of, seated, standing, states_of, unlit_of, whereabouts
 from .files import files_of
 from .guests import Staged, anchor, guests
 from .now import Now, focus
@@ -118,7 +118,7 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
                       here | {p: (Case(ALWAYS, True),) for p in beside}, {f.person: (f.x, f.y) for f in there.figures},
                       states_of(_of(catalogue, "scenes")), feet_of(_of(catalogue, "scenes")), grounds_of(spots),
                       layers_of(_of(catalogue, "scenes")), burns_of(_of(catalogue, "scenes")), side, anybodys, cold,
-                      unlit_of(_of(catalogue, "scenes")))
+                      unlit_of(_of(catalogue, "scenes")), over_of(_of(catalogue, "scenes")))
 
     there, beside = seated(everyone, name, now.scene, spots), dict[PersonId, Stand]()
     if staged is not None:
