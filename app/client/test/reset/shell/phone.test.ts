@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Wire } from "../../../src/api/reset";
+import { heldAt } from "../../../src/reset/shell/amounts";
 import { UPRIGHT } from "../../../src/ui/layout";
 import { FakeEvent, type FakeEl } from "../../fake-dom";
 import { changed, page, payload, wait, type Page } from "../page";
@@ -11,8 +12,9 @@ type View = Wire["View"];
 const base = payload<Wire["Shown"]>("map/all").view;
 const view = (more: Partial<View> = {}): View => ({ ...base, home: [], ended: [], talk: [], scene: null, top_line: null, coming: { at: base.at + 600, later: false }, ...more });
 const HOUR = 3600;
+const held = base.stores.find((s) => s.now !== null && heldAt(s.now, base.at) > 1)!;
 const falls = (inSeconds: number): View["stores"] =>
-  [{ ...base.stores[0]!, cap: null, untimed: false, fills_at: null, empties_at: base.at + inSeconds, now: { at: base.at, amount: 5_000_000, rate: -1 } as unknown as NonNullable<View["stores"][number]["now"]> }];
+  [{ ...held, cap: null, untimed: false, fills_at: null, empties_at: base.at + inSeconds, now: { ...held.now!, rate: -1 } }];
 
 let scrolledBy = 0, clock = 100_000;
 async function up(v: View): Promise<Page> {
@@ -39,13 +41,18 @@ for (const [id, hidden] of [["work", false], ["town", false], ["map", true], ["b
   await tab(p, id);
   assert.equal(strip.hidden, hidden, id);
 }
+
+// Town: the picture, the stores, the people, the skills
+await tab(p, "town");
+const parts = p.root.querySelector(".place-page")!.children.map((c) => c.className), stands = ["looking", "stores_here", " here", "skill-list"].map((x) => parts.findIndex((c) => c.includes(x)));
+assert.deepEqual(stands, [...stands].sort((x, y) => x - y), parts.join());
 await tab(p, "work");
 
 // a store that lasts longer than an hour has no line; one that is out within it has
 assert.ok(line(p).hidden);
 await show(p, view({ stores: falls(HOUR - 60) }));
 assert.ok(!line(p).hidden);
-assert.ok(line(p).textContent.includes(base.stores[0]!.name));
+assert.ok(line(p).textContent.includes(held.name));
 
 // a finger that has just pressed something holds it where it is, and it goes 1.5 s later
 for (const type of ["pointerdown", "pointerup"]) p.root.querySelector(".tab")!.dispatchEvent(new FakeEvent(type));

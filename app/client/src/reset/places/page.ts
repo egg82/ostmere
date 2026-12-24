@@ -1,6 +1,7 @@
 // A place's page (SC32), one for every place: its picture, the line that reaches it, who is there, its stores and counts, its
 // cards and the answers that can still be changed there. One that is finished says what it became and keeps what happened (SC33).
 import { el, keyed, place as put, rekey, setText } from "../../ui/dom";
+import { phone } from "../frame/scroll";
 import { StoreGroup } from "../head/stores";
 import { dayName } from "../mixes/entry";
 import { partOpen } from "../shell/parts";
@@ -70,7 +71,7 @@ class PlacePage implements Screen {
     this.cards.body.append(this.cardList);
     this.node.append(this.title, this.became, this.picture.node, this.way.box, this.days, this.past.box, this.people.box,
       this.stores.box, this.counts, this.cards.box, this.decided.box);
-    if (this.skills) this.stores.box.after(this.skills.node);
+    if (this.skills) this.stores.box.after(...(phone() ? [this.people.box] : []), this.skills.node);
     window.setTimeout(this.tick, TICK_MS);
   }
 
