@@ -61,7 +61,6 @@
 {"field": "for", "phrase": "guarded_place", "kind": "measured", "ids": ["game:guarded_places"]}
 {"field": "for", "phrase": "half_day_away", "kind": "event", "ids": ["game:half_day_away"]}
 {"field": "for", "phrase": "hauler", "kind": "measured", "ids": ["game:haulers"]}
-{"field": "for", "phrase": "hour on a guard night", "kind": "person", "ids": ["player"]}
 {"field": "for", "phrase": "hour the reading crew works", "kind": "crew", "ids": ["scribes"]}
 {"field": "for", "phrase": "housing", "kind": "card", "ids": ["iv-7/first_pour"]}
 {"field": "for", "phrase": "hunt", "kind": "card", "ids": ["iii-5/hunt_melt"]}

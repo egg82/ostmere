@@ -20,7 +20,7 @@ CARRIED = {
              "takes[].when takes[].what takes[].each takes[].amount takes[].leaves takes[].part.of takes[].part.share says repeats at_once waits_for "
              "reopens[].when reopens[].card clears[].when clears[].scene clears[].states bill_from seats heard",
     "offers": "id late when who place told holds pick again answers[].* change.until change.answers[].* left.sets.* left.soon "
-              "left.cost.* left.gives[].when left.gives[].what left.gives[].each left.gives[].amount",
+              "left.cost.* left.cost[].when left.cost[].cost.* left.gives[].when left.gives[].what left.gives[].each left.gives[].amount",
     "answer": "id card when counts sets.* cost.* cost[].when cost[].cost.* grey grey[].when grey[].line gives[].when "
               "gives[].what gives[].each gives[].amount claimed_by queues",
     "play": "id late when kind stages place inputs.* inputs[].when inputs[].inputs.* work_hh work_hh[].when work_hh[].work_hh skill "
@@ -28,7 +28,7 @@ CARRIED = {
             "pays[].stage pays[].amount pays[].acts.* brings.* marks[].when marks[].sets.* outcomes[].id outcomes[].when "
             "outcomes[].odds outcomes[].odds[].when outcomes[].odds[].odds outcomes[].sets.* outcomes[].worst outcomes[].harms odds_known setting.* setting[].* "
             "makes[].what makes[].amount takes[].what takes[].amount by_itself thins.* says_left.when says_left.word retired_by out_of pool until again lands crosses "
-            "street heat at_once lesson crew.left passes glows takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
+            "street heat at_once lesson crew.left passes glows practice_hh on_tasks takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
             "crew.with[].person crew.with[].when who.slots who.slots[].when who.slots[].slots who.least who.from who.if_empty "
             "who.waits who.leaves_out[].person who.leaves_out[].when who.with who.with[].person who.with[].when who.alone "
             "who.party_of who.held who.fill at_once at_share share_to share_to[].when share_to[].card "

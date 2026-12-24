@@ -23,7 +23,7 @@ from .hands.mixes import has_share
 from .stages import between, by_level, finished, goes, needs_met, own_days, price, takes_hands, taps
 from .state import CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
-from .skills.learning import came_back
+from .skills.learning import came_back, drilled
 from .skills.tops import faster
 from .stores import Town, amount_in, put, shut, walked_now
 from .went import as_set, before_marks
@@ -234,6 +234,7 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
     state = state_of(town.economy, card.id)
     economy = came_back(town, card, state.trip, first(card.work_hh, as_set(town, state).holds) or Fraction(0)) if state.ends is not None else town.economy
     last = card.stages is None or state.stage + 1 >= card.stages
+    economy = drilled(replace(town, economy=economy), card, state.trip) if last else economy
     trip = replace(state.trip, back_at=economy.time) if state.trip and last else state.trip
     after = replace(state, stage=state.stage + 1, work=None, ends=None, whole_day=False, paid={}, pays=None, lit=False, held=False, tapped=state.tapped and card.again is not Again.TAP, before=before_marks(town, card.id) if last else {}, trip=None if last else trip,
                     last_trip=trip if last else state.last_trip, owed=last)

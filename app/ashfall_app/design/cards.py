@@ -176,6 +176,10 @@ class Card:
     """Its `work_hh` is hours of the clock and no hands: nobody is on it, and `doer` says nothing."""
     glows: bool = False
     """The page marks it until it was first done (economy/hands/glow.py)."""
+    practice_hh: Fraction = Fraction(0)
+    """Hand-hours towards `skill` beside `work_hh`, once as the card finishes, for the player if they were on it. They take no time."""
+    on_tasks: bool = False
+    """Nobody can be put on it: it stands on Tasks while it is open, with its text in sight (SC24)."""
 
 
 @dataclass(frozen=True)
