@@ -16,7 +16,7 @@ from .ash import ash_in
 from .company import Placed
 from .figures import Seated, Stand, burns_of, feet_of, grounds_of, layers_of, over_of, seated, standing, states_of, unlit_of, whereabouts
 from .files import files_of
-from .guests import Staged, anchor, guests
+from .guests import Staged, anchor, at_table, guests
 from .now import Now, focus
 from .pieces import drawn_as, fire_of, shown
 
@@ -91,7 +91,7 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
           staged: Staged | None = None) -> Picture | None:
     """One picture by its own name, such as a scene's backdrop. Things are on their night side in the dark and at dusk too, and people
     only by night (ruling 547a). `told` is what its words go by, `facts` with none. None: the sheets give it no size in pixels, or
-    don't have it. `staged` is the playing scene, whose people all stand in it."""
+    don't have it. `staged` is the playing scene, whose people are all in it."""
     record = next((p for p in _of(catalogue, "pictures") if p.id == name), None)
     size = _size(record, facts)
     if record is None or size is None:
@@ -103,8 +103,10 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     spot_by = {person: work_spot(catalogue, facts, cards) for person, cards in now.running.items()}
     work = {person: spot for person, spot in spot_by.items() if spot is not None}
     heard = staged.heard if staged else ()
+    table = at_table(catalogue, facts, staged, spots)
+    sitting = {f.person for f in table}
     everyone = {p: got for p, got in standing(here, facts, theirs, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work).items()
-                if p not in heard}
+                if p not in heard and p not in sitting}
     page = next((p for p in _of(catalogue, "pages") if _said(p.fields.get("picture"), facts) == name), None)
     anybodys = work_spot(catalogue, facts, {card for cards in now.running.values() for card in cards})
     at = {spot.id: point(spot.fields["at"]) for spot in spots if spot.fields["picture"] == name}
@@ -120,8 +122,8 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
                       layers_of(_of(catalogue, "scenes")), burns_of(_of(catalogue, "scenes")), side, anybodys, cold,
                       unlit_of(_of(catalogue, "scenes")), over_of(_of(catalogue, "scenes")))
 
-    there, beside = seated(everyone, name, now.scene, spots), dict[PersonId, Stand]()
-    if staged is not None:
+    there, beside = seated(everyone, name, now.scene, spots, table=table), dict[PersonId, Stand]()
+    if staged is not None and not isinstance(staged.seats, tuple):
         first_look = place(there, {})
         placed_now = {p for p in (PLAYER, *staged.who) if first_look.person(p) is not None}
         missing = [p for p in staged.who if p not in placed_now and p not in heard]

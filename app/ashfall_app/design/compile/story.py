@@ -22,6 +22,11 @@ def people(record: Json, key: str) -> tuple[PersonId, ...]:
     return tuple(PersonId(p) for p in record.get(key, ()))
 
 
+def seats(record: Json) -> str | tuple[str, ...] | None:
+    said = record.get("seats")
+    return said if said is None or isinstance(said, str) else tuple(said)
+
+
 def state(src: Source, at: str, r: Json, levels: Mapping[str, Level]) -> StateDef:
     kind, night = StateKind(r["kind"]), r.get("nightly")
     start: Value = r.get("start", 0 if kind is StateKind.COUNT else None)
@@ -47,7 +52,7 @@ def beat(src: Source, at: str, r: Json) -> Beat:
                 tuple((src.when(c["when"]), CardId(c["card"])) for c in r.get("reopens", ())),
                 tuple(Clear(src.when(c["when"]), BeatId(c["scene"]), tuple(StateId(s) for s in c["states"]))
                       for c in r.get("clears", ())), both(*src.hushed.get(at, ())),
-                src.when(r["bill_from"]) if "bill_from" in r else None, r.get("seats"), people(r, "heard"))
+                src.when(r["bill_from"]) if "bill_from" in r else None, seats(r), people(r, "heard"))
 
 
 class Questions:
