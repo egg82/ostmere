@@ -1553,6 +1553,11 @@
             "title": "Glows",
             "type": "boolean"
           },
+          "in_sight": {
+            "description": "Its `paragraphs` stand under its name on the work page, with nothing to open: they say why the goal's work is waiting.",
+            "title": "In Sight",
+            "type": "boolean"
+          },
           "opens_at": {
             "anyOf": [
               {
@@ -1621,6 +1626,7 @@
           "mixable",
           "queue_as",
           "glows",
+          "in_sight",
           "opens_at",
           "times",
           "done_work"

@@ -504,6 +504,11 @@ export interface components {
              */
             glows: boolean;
             /**
+             * In Sight
+             * @description Its `paragraphs` stand under its name on the work page, with nothing to open: they say why the goal's work is waiting.
+             */
+            in_sight: boolean;
+            /**
              * @description When it could be tapped, for a card the queue takes as `tap` that can't be yet: its price is in the stores, or the task that has the
              *     hands is done, as things go now. Null: it can be now, or nobody can say when.
              */

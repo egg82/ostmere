@@ -1,3 +1,4 @@
+{"name": "game:bank_stones", "means": "the stones that short_night takes in a night while it holds"}
 {"name": "game:fire_burn_night", "means": "dry wood the fires burn in one night at today's fires"}
 {"name": "game:near_trees_left", "means": "loads of wood still standing near the camp"}
 {"name": "game:sign_days", "means": "days left on the season sign, held at 1 while a scene it waits for hasn't played"}

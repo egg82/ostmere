@@ -707,6 +707,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -771,6 +772,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null
@@ -835,6 +837,7 @@
     "mixable": true,
     "queue_as": null,
     "glows": false,
+    "in_sight": false,
     "opens_at": null,
     "times": null,
     "done_work": null

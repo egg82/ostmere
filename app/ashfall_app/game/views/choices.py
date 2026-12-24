@@ -139,6 +139,8 @@ class CardView:
     queue_as: Queueing | None = None
     opens_at: int | None = None
     glows: bool = False
+    in_sight: bool = False
+    """Its `lines` stand under its name, with nothing to open (`on_tasks`)."""
     times: int | None = None
     """How often the player did it. None: it doesn't repeat by their hand."""
     done_work: int | None = None

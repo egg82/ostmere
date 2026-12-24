@@ -65,7 +65,8 @@ class Cards:
             tuple((src.when(t["when"]), CardId(t["card"])) for t in r.get("takes_over", ())), r.get("lands") == "light",
             r.get("crosses", False), r.get("street"), r.get("heat") == "full", r.get("at_once", False),
             r.get("at_share", False), src.cases(r["spot"], "spot", src.spot) if "spot" in r else (), r.get("lesson", False),
-            self.left(r), told(r["pays"]), r.get("passes", False), r.get("glows", False))
+            self.left(r), told(r["pays"]), r.get("passes", False), r.get("glows", False),
+            self.practice(r), r.get("on_tasks", False))
 
     def timed(self, r: Json) -> None:
         if not r.get("passes"):
@@ -76,6 +77,11 @@ class Cards:
             raise ValueError("it passes by itself, and takes days of the player's own")
         if not all(case.value > 0 for case in self.src.cases(r["work_hh"], "work_hh", exact)):
             raise ValueError("it passes by itself, in no time")
+
+    def practice(self, r: Json) -> Fraction:
+        if "practice_hh" in r and r["skill"] is None:
+            raise ValueError("it has practice, and no skill that it counts toward")
+        return exact(r.get("practice_hh", 0))
 
     def left(self, r: Json) -> PersonId | None:
         who = self.crew_of(r).get("left")

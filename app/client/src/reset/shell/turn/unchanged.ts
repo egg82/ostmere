@@ -47,7 +47,7 @@ function card(view: View, id: string): unknown {
   const c = view.cards.find((x) => x.card === id);
   if (!c) return null;
   const queued = view.queued.flatMap((row, at) => (row.kind !== "mix" && row.card === id ? [[entryOf(row), at === view.queued_on]] : []));
-  return [c.name, c.paragraphs, c.upside, c.at_place?.id, c.stage, c.stages, price(c.price), c.price_if_tapped, c.ready_at === null, c.back_at === null,
+  return [c.name, c.paragraphs, c.in_sight, c.upside, c.at_place?.id, c.stage, c.stages, price(c.price), c.price_if_tapped, c.ready_at === null, c.back_at === null,
     ids(c.out), c.least, c.most, party(c.if_empty), c.usual, c.settings, c.one_tap, c.nobody_on, block(c.blocked), c.unmet_need, c.queue_as,
     c.opens_at === null, c.times, queued];
 }

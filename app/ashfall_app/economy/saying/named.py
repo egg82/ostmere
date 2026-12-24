@@ -26,6 +26,13 @@ def _fire_burn_night(town: TownAsked) -> Answer:
                 for store, n in amounts(at, e) if store == DRY_WOOD), Fraction(0))
 
 
+def _bank_stones(town: TownAsked) -> Answer:
+    """Said before the answer that starts it, too, so it doesn't ask whether it holds."""
+    nightly = town.catalogue.states[BANKED].nightly
+    assert nightly is not None
+    return nightly[1]
+
+
 def _bed_beds(town: TownAsked) -> Answer:
     """One stage's share of the beds a begun card pays. Of two pays that both hold, the later is the one kept."""
     begun = [(card, [e for e, _ in card.pays if of(e, BEDS) and town.facts.holds(e.when)])
@@ -148,11 +155,12 @@ ROOTS = StoreId("roots")
 ROOTS_A_MEAL = 2
 """As cook_pot takes them (format.md, "Rates": the cellar's roots are two to a meal)."""
 NEAR_TREES = StateId("near_trees")
+BANKED = StateId("short_night")
 HUNT, FISHING, FORGE = "hunt_deer", ("fish_all", "fish_some"), "make_iron"
 BEDS, WORK_PAID = "beds", "value:work_paid="
 PAGES, PRICES = ("lost_supper", "lost_mark", "lost_bowl"), ("supper", "mark", "bowl")
 NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
-    "fire_burn_night": _fire_burn_night, "bed_beds": _bed_beds, "pages_gone": _pages_gone, "great_workings": _great_workings,
+    "bank_stones": _bank_stones, "fire_burn_night": _fire_burn_night, "bed_beds": _bed_beds, "pages_gone": _pages_gone, "great_workings": _great_workings,
     "beds_planted": lambda town: Fraction(amount_in(town.at.town.economy, StoreId(BEDS)), QUANTITY_SCALE),
     "meals_eaten_day": lambda town: mouths(town.at.town) * EATS * DAY,
     "meals_made_day": lambda town: town.at.day(MEALS).comes,

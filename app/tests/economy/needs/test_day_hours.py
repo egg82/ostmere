@@ -39,10 +39,12 @@ def test_the_family_rest_their_first_day(made: Catalogue) -> None:
     assert all(hours(made, who, states)[0] == 1 for who in FAMILY)
 
 
-def test_whoever_the_bear_hurt_gives_none(made: Catalogue) -> None:
-    states = {"player_is": "hurt", "bear_hurt": "player"}
-    assert hours(made, "player", {**states, "bear_went": "one_hurt"}) == (0, 0)
-    assert hours(made, "player", {**states, "bear_went": "clean"})[0] > 0
+def test_whoever_the_bear_hurt_gives_none_but_the_player(made: Catalogue) -> None:
+    martin = {"martin_is": "hurt", "bear_hurt": "martin"}
+    assert hours(made, "martin", {**martin, "bear_went": "one_hurt"}) == (0, 0)
+    player = {"player_is": "hurt", "bear_hurt": "player"}
+    laid, clean = (hours(made, "player", {**player, "bear_went": went}) for went in ("one_hurt", "clean"))
+    assert laid == clean and laid[0] > 0
 
 
 def test_the_cover_takes_an_hour_of_marys_day(made: Catalogue) -> None:
