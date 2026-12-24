@@ -86,3 +86,7 @@
   .telling :is(.scene-screen, .end-screen) { flex: 1 1 0; width: 100%; height: auto; min-height: 0; max-width: none; margin: 0; padding: 0 1rem; }
   .telling > :is(.rail, .panel) { opacity: .6; }
 }
+
+@media (min-width: 1024px) and (min-height: 600px) {
+  .game:not([data-tab="map"], [data-tab="book"]) .head-tile[data-card="stores"][aria-expanded="false"] { display: none; }   /* they are under the picture */
+}

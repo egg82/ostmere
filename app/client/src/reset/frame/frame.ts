@@ -36,6 +36,8 @@ export class Frame {
   private scene: HTMLElement | null = null;
   /** Whose picture is up in the middle, once one has been drawn. */
   private place: string | null = null;
+  /** The tab and the place that the stores under the picture were last drawn beside. */
+  private at = "";
 
   constructor(private readonly ctx: ScreenContext) {
     this.strip = new Strip(ctx, this.node);
@@ -117,7 +119,7 @@ export class Frame {
     const tab = home && !this.telling ? this.ctx.visited.tab ?? "work" : "work";
     this.node.dataset["tab"] = WIDE_TABS.includes(tab) ? tab : "cards";   // as today's stylesheet names them
     this.lead.hidden = !home || tab !== "work";
-    this.drawBeside(view, place);
+    this.drawBeside(view, place, tab);
     // in one column the strip is the opening's room over the cards
     this.strip.node.hidden = !wide() && (tab !== "work" || !home || view.opened === null);
     if (!this.telling) this.strip.draw(view, !WIDE_TABS.includes(tab));
@@ -125,7 +127,7 @@ export class Frame {
 
   /** Says this view's scene in the strip, if it is a short one. The strip's room is what the picture and the stores leave. */
   say(view: View, past: Set<string>): void {
-    if (this.place === null) this.drawBeside(view, TOWN);
+    if (this.place === null) this.drawBeside(view, TOWN, null);
     const picture = this.pictureOf(view, this.place ?? TOWN);
     this.strip.take(view, past, picture?.drawing ?? null);
   }
@@ -134,8 +136,8 @@ export class Frame {
     return place === TOWN ? view.picture : view.places.find((p) => p.place === place)?.picture ?? null;
   }
 
-  /** What only a wide page has room for. A place's page shows the same where it doesn't. */
-  private drawBeside(view: View, place: string): void {
+  /** What only a wide page has room for. A place's page shows the same where it doesn't. `tab`: null before any is up. */
+  private drawBeside(view: View, place: string, tab: string | null): void {
     if (!wide()) return;
     this.place = place;
     const picture = this.pictureOf(view, place);
@@ -143,7 +145,11 @@ export class Frame {
     if (picture) this.picture.draw(view, picture);
     const held = storesShown(view).filter((s) => (s.at_place?.id ?? TOWN) === place);
     this.low.hidden = held.length === 0;
+    const at = `${tab}/${place}`;
+    if (at !== this.at) { this.at = at; this.stores.left(); }
     this.stores.draw("", false, held, view);
+    // in front of the player, so each is New until another tab or place is up
+    if (tab !== null && !WIDE_TABS.includes(tab) && !this.telling && window.matchMedia(LOW_UNDER_SCENE).matches) this.ctx.fresh.openAll(held.map((s) => [s.store, s.new]));
     this.skills.draw(view);
   }
 

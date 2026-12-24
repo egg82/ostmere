@@ -80,8 +80,26 @@ assert.ok(/^ {2}\.goal-text \{ white-space: normal; \}$/m.test(css), "the goal w
 assert.ok(/^ {2}\.low \.store-list \{[^}]*minmax\(min\(15rem, 100%\), 1fr\)/m.test(css), "a store's row is no wider than its column");
 assert.ok(/^ {2}\.strip > \.lines \{[^}]*overflow: hidden auto;/m.test(css), "a line taller than the strip can be read to its end");
 assert.ok(/^ {2}\.panel \.chron-all \{ flex: 1 0 auto; height: 0; min-height: 14rem; \}$/m.test(css), "the chronicle ends where the panel does");
+assert.ok(css.includes('.head-tile[data-card="stores"][aria-expanded="false"] { display: none; }'), "the stores are named once");
 assert.ok(/^ {2}\.left \{[^}]*overflow: hidden auto;/m.test(css), "the stores can be reached under three needs and a camp level");
 assert.ok(/^ {2}\.scene-head > \.felt > \.chip::before \{ content: none; \}/m.test(css), "a need has its shape once");
 assert.ok(/^ {2}\.panel > \.question-screen:not\(\.wide\) \{ display: flex; \}$/m.test(css), "a question is one column in the panel");
 assert.ok(/^ {2}\.panel > \.question-screen:not\(\.wide\) > \.question-text \{ position: static; max-height: none; \}$/m.test(css), "its text isn't a box of its own");
 assert.ok(/^ {2}\.panel > :is\(\.question-screen, \.waiting-screen\) > \.foot-bar \{ bottom: -1\.6rem; \}$/m.test(css), "nothing shows under its bar");
+
+// the stores under the picture are in front of the player: New while this tab is up, told to the server once, and then no more
+const marks = (): number => p.root.querySelectorAll(".low .news").length;
+await tab("work");
+const some = view.stores.filter((s) => !s.at_place).slice(0, 2);
+assert.equal(some.length, 2, "the fixture has two stores in town");
+const twoNew = { ...view, scene: null, stores: some.map((s) => ({ ...s, new: true })) };
+p.held.take({ kind: "view", view: twoNew } as Wire["Shown"]);
+await wait(20);
+assert.equal(marks(), 2);
+p.held.take({ kind: "view", view: structuredClone(twoNew) } as Wire["Shown"]);
+await wait(20);
+assert.equal(marks(), 2, "they stay while the player reads");
+for (const s of some) assert.equal(p.server.looked.filter((id) => id === s.store).length, 1);
+await tab("book");
+await tab("work");
+assert.equal(marks(), 0);
