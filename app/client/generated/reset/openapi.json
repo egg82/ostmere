@@ -973,12 +973,12 @@
             "title": "Unmet",
             "type": "array"
           },
-          "unmet_parts": {
+          "halves": {
             "description": "`unmet`, each apart, in its order.",
             "items": {
               "$ref": "#/components/schemas/Need"
             },
-            "title": "Unmet Parts",
+            "title": "Halves",
             "type": "array"
           },
           "short": {
@@ -1001,7 +1001,7 @@
         "required": [
           "reason",
           "unmet",
-          "unmet_parts",
+          "halves",
           "short",
           "waits_for"
         ],
@@ -1519,7 +1519,7 @@
             ],
             "description": "To the skill's row, where `unmet_need` asks for a level of one."
           },
-          "unmet_parts": {
+          "unmet_halves": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/Need"
@@ -1610,7 +1610,7 @@
           "blocked",
           "unmet_need",
           "unmet_link",
-          "unmet_parts",
+          "unmet_halves",
           "queue_as",
           "glows",
           "opens_at",
@@ -3209,7 +3209,7 @@
         "additionalProperties": false,
         "description": "One need as its two halves, so that the page can set the number off.",
         "properties": {
-          "asks": {
+          "asked": {
             "$ref": "#/components/schemas/Words",
             "description": "The need's line without what there is."
           },
@@ -3227,7 +3227,7 @@
           }
         },
         "required": [
-          "asks",
+          "asked",
           "have"
         ],
         "title": "Need",

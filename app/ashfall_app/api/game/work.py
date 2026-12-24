@@ -22,7 +22,7 @@ class Section(Wire):
 class Need(Wire):
     """One need as its two halves, so that the page can set the number off."""
 
-    asks: Words
+    asked: Words
     """The need's line without what there is."""
     have: int | None
     """What there is towards it: a level, a count of stages or of items. Null: a clock, which counts nothing."""
@@ -35,7 +35,7 @@ class Block(Wire):
     """The written reason."""
     unmet: list[Words]
     """A line for each need a card of the opening still waits for, in the order to draw them. Else empty."""
-    unmet_parts: list[Need]
+    halves: list[Need]
     """`unmet`, each apart, in its order."""
     short: list[Amount]
     """What is missing, and how much of it."""
@@ -225,7 +225,7 @@ class Card(Wire):
     """The first unmet need of the next stage, for `matters` "need". Null: none, or none that has words."""
     unmet_link: Link | None
     """To the skill's row, where `unmet_need` asks for a level of one."""
-    unmet_parts: Need | None
+    unmet_halves: Need | None
     """`unmet_need`, apart."""
     queue_as: Queueing | None
     """What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither."""

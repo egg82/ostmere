@@ -32,16 +32,17 @@ def kept_words(d: Desk, refusals: Iterable[Refusal], short_of: int | None = None
         if r.line is None and r.why is not Why.SHORT:
             out[Named.KEEPS, r.why.value] = _word(d, r.why, short_of)
         if r.card is not None:
-            for i, waited in enumerate(waited_on(d, r.card)):
-                key = f"{r.card}/{i}"
-                out[Named.NEED, key], out[Named.NEED_ASKS, key] = waited.words, waited.asked.asks
-                if waited.asked.have is not None:
-                    out[Named.NEED_HAVE, key] = str(waited.asked.have)
+            out |= {(Named.NEED, f"{r.card}/{i}"): said for i, said in enumerate(w.words for w in waited_on(d, r.card))}
         for person, by in r.people:
             out[Named.PERSON, person] = called(d, person, d.facts)
             if by != r.why.value:
                 out[Named.KEEPS, by] = next(iter(d.texts(f"card:{by}")), "") or _word(d, _why(by), None)
     return out
+
+
+def halves(d: Desk, refusals: Iterable[Refusal]) -> Mapping[CardId, tuple[Asked, ...]]:
+    """The need lines of `kept_words`, each apart, in the same order."""
+    return {r.card: tuple(w.asked for w in waited_on(d, r.card)) for r in refusals if r.card is not None}
 
 
 def _why(by: str) -> Why:

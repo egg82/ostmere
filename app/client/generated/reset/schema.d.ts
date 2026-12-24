@@ -295,10 +295,10 @@ export interface components {
              */
             unmet: components["schemas"]["Words"][];
             /**
-             * Unmet Parts
+             * Halves
              * @description `unmet`, each apart, in its order.
              */
-            unmet_parts: components["schemas"]["Need"][];
+            halves: components["schemas"]["Need"][];
             /**
              * Short
              * @description What is missing, and how much of it.
@@ -490,7 +490,7 @@ export interface components {
             /** @description To the skill's row, where `unmet_need` asks for a level of one. */
             unmet_link: components["schemas"]["Link"] | null;
             /** @description `unmet_need`, apart. */
-            unmet_parts: components["schemas"]["Need"] | null;
+            unmet_halves: components["schemas"]["Need"] | null;
             /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
             queue_as: components["schemas"]["Queueing"] | null;
             /**
@@ -1091,7 +1091,7 @@ export interface components {
          */
         Need: {
             /** @description The need's line without what there is. */
-            asks: components["schemas"]["Words"];
+            asked: components["schemas"]["Words"];
             /**
              * Have
              * @description What there is towards it: a level, a count of stages or of items. Null: a clock, which counts nothing.

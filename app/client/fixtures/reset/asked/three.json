@@ -98,7 +98,7 @@
       "blocked": {
        "reason": null,
        "unmet": [],
-       "unmet_parts": [],
+       "halves": [],
        "short": [
         {
          "store": "s01",
@@ -127,7 +127,7 @@
       "blocked": {
        "reason": "Not while the ladder's at the quay.",
        "unmet": [],
-       "unmet_parts": [],
+       "halves": [],
        "short": [],
        "waits_for": []
       },
@@ -474,7 +474,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
-    "unmet_parts": null,
+    "unmet_halves": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -537,7 +537,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
-    "unmet_parts": null,
+    "unmet_halves": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -600,7 +600,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
-    "unmet_parts": null,
+    "unmet_halves": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,

@@ -75,8 +75,8 @@ def parts(card: str, *done: str, held: dict[str, int] | None = None, opened: tup
     """What the wire sends of each need apart, each held against the line that says both."""
     got = wired(card, *done, held=held, opened=opened)
     have = words()["ui.card.have"]
-    assert got.unmet == [p.asks + ("" if p.have is None else have.replace("{have}", str(p.have))) for p in got.unmet_parts]
-    return [(p.asks, p.have) for p in got.unmet_parts]
+    assert got.unmet == [p.asked + ("" if p.have is None else have.replace("{have}", str(p.have))) for p in got.halves]
+    return [(p.asked, p.have) for p in got.halves]
 
 
 @pytest.mark.parametrize(("card", "done", "want"), [
@@ -87,7 +87,7 @@ def parts(card: str, *done: str, held: dict[str, int] | None = None, opened: tup
 ])
 def test_what_a_need_asks_and_what_there_is_are_sent_apart(card: str, done: tuple[str, ...],
                                                            want: list[tuple[str, int | None, dict[str, str | int]]]) -> None:
-    assert parts(card, *done) == [(mains(key, **fill), have) for key, have, fill in want]
+    assert parts(card, *done) == [(mains(key, None, **fill), have) for key, have, fill in want]
 
 
 def test_a_short_stores_need_is_sent_apart_too() -> None:
@@ -98,10 +98,10 @@ def test_a_short_stores_need_is_sent_apart_too() -> None:
 @pytest.mark.parametrize(("card", "have"), [("make_stool", 1), ("look_out", None)])
 def test_a_closed_cards_need_is_sent_apart(card: str, have: int | None) -> None:
     got = closed(card)
-    assert got.unmet_need is not None and got.unmet_parts is not None
-    assert got.unmet_parts.have == have
+    assert got.unmet_need is not None and got.unmet_halves is not None
+    assert got.unmet_halves.have == have
     said = "" if have is None else words()["ui.card.have"].replace("{have}", str(have))
-    assert got.unmet_need == got.unmet_parts.asks + said
+    assert got.unmet_need == got.unmet_halves.asked + said
 
 
 def test_a_need_that_is_met_has_no_line() -> None:

@@ -12,6 +12,15 @@ from ..work import CardChange, CardGroup, CardTap, Matters, Named, Queueing, Set
 
 
 @dataclass(frozen=True)
+class Asked:
+    """One need as its two halves, so that the page can set the number off."""
+
+    asked: str
+    have: int | None
+    """What there is towards it. None: a clock, which counts nothing."""
+
+
+@dataclass(frozen=True)
 class AnswerView:
     answer: AnswerId
     lines: tuple[str, ...]
@@ -72,17 +81,10 @@ class Party:
     unnamed: int = 0
     """How many leave beside `people` and `along`: whoever the player hasn't met."""
     """The written name of every id in it that has one, for a party asked about by itself."""
+    halves: Mapping[CardId, tuple[Asked, ...]] = field(default_factory=dict[CardId, tuple[Asked, ...]])
+    """The need lines that `names` holds for a card, each apart."""
     along: tuple[str, ...] = ()
     """Those who go along with `people`, by name, each as said in the middle of a sentence."""
-
-
-@dataclass(frozen=True)
-class Asked:
-    """One need as its two halves, so that the page can set the number off."""
-
-    asks: str
-    have: int | None
-    """What there is towards it. None: a clock, which counts nothing."""
 
 
 @dataclass(frozen=True)
@@ -128,7 +130,7 @@ class CardView:
     """The first unmet need of the next stage that has words."""
     unmet_link: Link | None = None
     """To the skill's row, where that need is a level of a skill."""
-    unmet_parts: Asked | None = None
+    unmet_halves: Asked | None = None
     """`unmet_need`, apart."""
     lacks: Refusal | None = None
     """What a tap would be refused with now, for a card of the opening that waits for one. None: the tap is taken, or there is none."""

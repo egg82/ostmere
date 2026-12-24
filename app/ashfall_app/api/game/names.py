@@ -2,7 +2,9 @@
 from collections.abc import Iterable, Mapping
 from typing import Protocol
 
+from ...engine.core.ids import CardId
 from ...engine.core.segments import Segment
+from ...game.views.choices import Asked
 from ...game.work import Named
 from .base import Amount, Motion, Thing
 
@@ -14,6 +16,9 @@ class Worded(Protocol):
     @property
     def words(self) -> Mapping[str, str]: ...
 
+    @property
+    def halves(self) -> Mapping[CardId, tuple[Asked, ...]]: ...
+
 
 class Names:
     """Raises KeyError for an id with no name, because an id is never shown."""
@@ -21,6 +26,7 @@ class Names:
     def __init__(self, view: Worded) -> None:
         self._names = view.names
         self.words = view.words
+        self.halves = view.halves
 
     def __call__(self, kind: Named, id: str) -> str:
         return self._names[kind, id]

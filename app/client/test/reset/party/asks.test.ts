@@ -53,7 +53,7 @@ p = await page(["sending/board"], (s) => {
   const { party } = s;
   s.party = async (r) => {
     const got = await party(r);
-    return got.kind === "party" ? { ...got, party: { ...got.party, blocked: { reason: "2 more needed", short: [], unmet: [], unmet_parts: [], waits_for: [] } } } : got;
+    return got.kind === "party" ? { ...got, party: { ...got.party, blocked: { reason: "2 more needed", short: [], unmet: [], halves: [], waits_for: [] } } } : got;
   };
 });
 c = await open(p, "c25");
@@ -70,7 +70,7 @@ hurt.view.cards = hurt.view.cards.map((x) => (x.card === "c21" ? { ...x, usual: 
 p = await page([], (s) => {
   s.open = () => Promise.resolve(hurt);
   s.party = () => Promise.resolve({ kind: "party", party: { ...hurt.view.cards[0]!.if_empty!, card: "c21", going: [{ id: "p16", name: "Sixteenth" }],
-    blocked: { reason: "That can't be done now.", short: [], unmet: [], unmet_parts: [], waits_for: [] }, cannot_go: [{ person: "p16", name: "Sixteenth", because: "That can't be done now." }] } });
+    blocked: { reason: "That can't be done now.", short: [], unmet: [], halves: [], waits_for: [] }, cannot_go: [{ person: "p16", name: "Sixteenth", because: "That can't be done now." }] } });
 });
 c = await open(p, "c21");
 assert.equal(note(c), "That can't be done now. Sixteenth: Hurt, up in 2 days. Can work a full day in 5 days.");

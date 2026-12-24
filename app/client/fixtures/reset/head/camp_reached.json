@@ -95,7 +95,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
-    "unmet_parts": null,
+    "unmet_halves": null,
     "queue_as": null,
     "glows": true,
     "opens_at": null,
@@ -158,7 +158,7 @@
     "blocked": {
      "reason": null,
      "unmet": [],
-     "unmet_parts": [],
+     "halves": [],
      "short": [
       {
        "store": "s01",
@@ -171,7 +171,7 @@
     },
     "unmet_need": null,
     "unmet_link": null,
-    "unmet_parts": null,
+    "unmet_halves": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -237,13 +237,13 @@
       "Ladder level 3 · have 1",
       "Mend the quay ×2 · have 0"
      ],
-     "unmet_parts": [
+     "halves": [
       {
-       "asks": "Ladder level 3",
+       "asked": "Ladder level 3",
        "have": 1
       },
       {
-       "asks": "Mend the quay ×2",
+       "asked": "Mend the quay ×2",
        "have": 0
       }
      ],
@@ -254,7 +254,7 @@
     },
     "unmet_need": null,
     "unmet_link": null,
-    "unmet_parts": null,
+    "unmet_halves": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -317,7 +317,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
-    "unmet_parts": null,
+    "unmet_halves": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,

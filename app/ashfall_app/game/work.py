@@ -171,9 +171,6 @@ class Named(Enum):
     """What an id in View.names is an id of. Two kinds can use one id."""
 
     STORE = "store"
-    NEED_ASKS = "need_asks"
-    NEED_HAVE = "need_have"
-    """The halves of a NEED, under the same id. NEED_HAVE is a number in digits, and isn't there where nothing is counted."""
     ONE_OF = "one_of"
     SEASON = "season"
     CARD = "card"
