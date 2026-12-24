@@ -284,14 +284,11 @@ def check(catalogue: Catalogue) -> None:
         raise ValueError(f"take {sorted(twice)} off OWED")
 
 
-def _short(state: StateId) -> Row:
-    """A state with a `nightly`: economy/night.py marks each night of too few."""
-    return Row(lambda seen: state in seen.town.economy.tallies)
-
-
 def rows_of(catalogue: Catalogue) -> dict[StateId, Row]:
     rows = {name: row for name, row in ROWS.items() if (state := catalogue.states.get(name)) and state.measured}
-    return rows | {state.id: _short(state.id) for state in catalogue.states.values() if state.nightly}
+    short = (state.id for state in catalogue.states.values() if state.nightly)
+    """Each night of too few is a tally of the state's own name (economy/night.py)."""
+    return rows | {name: Row(lambda seen, name=name: name in seen.town.economy.tallies) for name in short}
 
 
 def counts(seen: Seen) -> dict[StateId, Value]:
