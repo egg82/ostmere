@@ -188,6 +188,8 @@ class Line:
     hush: Condition = ALWAYS
     """That no `hushes` state holds (EN12), for daily talk and a return but for what is waiting. Apart from `when`, which
     reads nothing of a later stretch."""
+    after_scene: bool = False
+    """Of a card's stage or outcome: it plays after the scenes that stage brought, and by itself if none of them plays (EN22)."""
 
 
 @dataclass(frozen=True)
