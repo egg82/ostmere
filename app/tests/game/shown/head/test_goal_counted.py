@@ -8,7 +8,7 @@ from ashfall_app.design.cards import AddTo, Mark
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.source import both
 from ashfall_app.design.conditions import ALWAYS, Atom, Condition, Fact, Join, Not, Op
-from ashfall_app.design.ids import BeatId, StateId
+from ashfall_app.design.ids import OPENING, BeatId, StateId, StretchId
 from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import view
@@ -23,20 +23,20 @@ COUNT = StateId("made_ready")
 ENOUGH = Atom(Fact.STATE, COUNT, Op.AT_LEAST, 3)
 
 
-def counted(when: Condition = ENOUGH, adder: Condition = ALWAYS) -> Catalogue:
+def counted(when: Condition = ENOUGH, adder: Condition = ALWAYS, stretch: StretchId = OPENING) -> Catalogue:
     """One scene waits on `when`, and the walk adds to the count while it is offered."""
     made = book()
     walk = made.cards[CardId("walk")]
     walk = replace(walk, when=adder, marks=(Mark(ALWAYS, {COUNT: AddTo(1)}),))
     first = next(iter(made.beats.values()))
-    beat = replace(first, id=BeatId("enough"), when=both(Atom(Fact.OPENED, first.stretch), when))
+    beat = replace(first, id=BeatId("enough"), stretch=stretch, when=both(Atom(Fact.OPENED, stretch), when))
     return replace(made, cards={**made.cards, walk.id: walk}, beats={**made.beats, beat.id: beat},
                    states={**made.states, COUNT: StateDef(COUNT, StateKind.COUNT, (), 0, None)})
 
 
 def counts(made: Catalogue, have: int = 0, seen: bool = False) -> list[tuple[int, int]]:
     save = begun(made)
-    story = replace(save.story, states={**save.story.states, COUNT: have})
+    story = replace(save.story, states={**save.story.states, COUNT: have}, opened=save.story.opened | {OPENING})
     if seen:
         story = replace(story, seen={**story.seen, BeatId("enough"): Since(save.economy.time, 1)})
     got = view(replace(save, story=story), made)
@@ -66,6 +66,10 @@ def test_the_count_shows_only_while_everything_else_the_scene_waits_on_holds(fla
 
 def test_a_scene_that_waits_on_no_count_with_at_least_shows_none() -> None:
     assert counts(counted(when=Atom(Fact.STATE, COUNT, Op.AT_MOST, 3))) == []
+
+
+def test_a_scene_of_a_later_stretch_shows_none() -> None:
+    assert counts(counted(stretch=small.ONE_ID), 1) == []
 
 
 Told = list[list[tuple[int, int]]]
