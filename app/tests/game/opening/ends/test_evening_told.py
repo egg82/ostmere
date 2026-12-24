@@ -17,6 +17,10 @@ THINGS = ("crack_glow", "ridge_light")
 """The pieces that draw the records `ground_glow` and `ridge_light`."""
 
 
+type Seen = tuple[bool, list[str], list[str]]
+TOLD: list[tuple[int, Seen]] = [(44, (False, [], [])), (45, (True, list(THINGS), ["l_dusk_1", "l_dusk_2"]))]
+
+
 def settled(*seen: str, **cards: int) -> Save:
     save = new_save(made(), 1, FIRST)
     story = replace(save.story, seen={**save.story.seen, **SETTLED, **{BeatId(b): Since(0, 1) for b in seen}})
@@ -24,7 +28,7 @@ def settled(*seen: str, **cards: int) -> Save:
     return replace(save, story=story, economy=replace(save.economy, cards={**save.economy.cards, **done}))
 
 
-def shown(save: Save) -> tuple[bool, list[str], list[str]]:
+def shown(save: Save) -> Seen:
     got = view(save, made())
     assert got.picture is not None
     drawn = [t for t in THINGS if t in repr(got.picture)]
@@ -32,8 +36,8 @@ def shown(save: Save) -> tuple[bool, list[str], list[str]]:
     return BeatId("t_evening") in save.story.seen, drawn, [k for k, text in words.items() if text in repr(visit(save, made(), save.economy.time, True).scenes)]
 
 
-@pytest.mark.parametrize(("later", "want"), [(44, (False, [], [])), (45, (True, list(THINGS), ["l_dusk_1", "l_dusk_2"]))])
-def test_the_lines_and_what_they_speak_of_come_in_the_same_instant(later: int, want: tuple[bool, list[str], list[str]]) -> None:
+@pytest.mark.parametrize(("later", "want"), TOLD)
+def test_the_lines_and_what_they_speak_of_come_in_the_same_instant(later: int, want: Seen) -> None:
     save = settled()
     assert shown(advance(save, made(), save.economy.time + later).save) == want
 
