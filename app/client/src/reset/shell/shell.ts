@@ -81,7 +81,7 @@ export class Shell {
       fits: (_view, ends) => this.frame.strip.holds(ends.flatMap((e) => e.lines)),
       toTab: (tab) => { this.visits.clear(); asking.closeAll(); this.ctx.visited.tab = tab; this.ctx.done(); },
       done: () => { if (this.held.latest) this.changed(this.held.latest); },
-      turned: () => { this.head.drawNotes(); },
+      turned: () => { if (this.shown) this.ctx.notes.show(this.ctx, this.shown); },
       goTo: (to) => {
         if (!this.shown || this.up?.screen.holding?.()) return;
         this.going = to;
@@ -176,7 +176,6 @@ export class Shell {
     this.head.draw(view, !row.goalOnly, row.id === "home" && screen === up.screen, screen.node);
     screen.draw(view);
     if (row.id !== "home" || screen !== up.screen) this.frame.draw(view, false, screen.place);
-    this.head.drawNotes();
     settle();
     noteScreen(screen.where?.() ?? up.key);
     if (moved && !(row.goalOnly && wide())) scrollPage(this.scrolls.get(screen) ?? 0);
@@ -185,6 +184,7 @@ export class Shell {
     }
     if (!this.visits.any) this.letGo();
     this.arrive();
+    this.ctx.notes.show(this.ctx, view);
   }
 
   /** A wide page has the rest of itself round a scene, though it opens on one. */

@@ -24,7 +24,7 @@
   /* the stores are on Town, and the season with them; a store that is opened from a link has the way back over it */
   .game[data-over]:not([data-over=""], [data-over="town"]) .head-tiles:not(.unfolded), .game[data-over="town"] .head-tile[data-card="stores"] { display: none; }
   .game[data-over="town"] .head-tiles:not(.unfolded) { border-bottom: 0; }
-  .game[data-over]:not([data-over="work"]) :is(.coming-line, .coming-notes) { display: none; }
+  .game[data-over]:not([data-over="work"]) .coming-line { display: none; }
   .game[data-over]:not([data-over="work"]) .low-line { display: none; }
   .coming-line { border-bottom: 0; }
 

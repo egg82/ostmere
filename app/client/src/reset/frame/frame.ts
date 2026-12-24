@@ -33,8 +33,8 @@ export class Frame {
   private readonly skills: SkillList;
   /** The home screen, with its tabs and its foot. They are in it in one column, and in the rail on a wide page. */
   private home: { node: HTMLElement; page: HTMLElement; tabs: HTMLElement; foot: HTMLElement } | null = null;
-  /** The countdown and the notes at it: over the screen, and on a phone under the last card. */
-  private coming: readonly HTMLElement[] = [];
+  /** The countdown: over the screen, and on a phone under the last card. */
+  private coming = el("p");
   private screen: HTMLElement | null = null;
   private scene: HTMLElement | null = null;
   /** Whose picture is up in the middle, once one has been drawn. */
@@ -55,11 +55,11 @@ export class Frame {
   }
 
   /** Where the head's parts go: the goal, what stands over the picture, the countdown, and what stands over the cards. */
-  fill(goal: HTMLElement, over: readonly HTMLElement[], coming: readonly HTMLElement[], top: readonly HTMLElement[]): void {
+  fill(goal: HTMLElement, over: readonly HTMLElement[], coming: HTMLElement, top: readonly HTMLElement[]): void {
     this.left.prepend(goal);
     this.head.append(...over);
     this.coming = coming;
-    this.panel.prepend(...coming, ...top);
+    this.panel.prepend(coming, ...top);
   }
 
   /** The foot stands under `page`, the tabs last. */
@@ -88,12 +88,12 @@ export class Frame {
   private seat(up: boolean): void {
     if (!this.home) return;
     const { node, page, tabs, foot } = this.home;
-    if (phone()) { if (up && page.nextSibling !== this.coming[0]) page.after(...this.coming); }
-    else if (this.coming[0]?.parentNode !== this.panel) this.panel.prepend(...this.coming);
+    if (phone()) { if (up && page.nextSibling !== this.coming) page.after(this.coming); }
+    else if (this.coming.parentNode !== this.panel) this.panel.prepend(this.coming);
     const at = wide() ? this.rail : up ? node : null;
     if (at === tabs.parentNode) return;
     if (at === this.rail) at.append(tabs, this.skills.node, foot);
-    else if (at) { (phone() ? this.coming.at(-1)! : page).after(foot); at.append(tabs); }
+    else if (at) { (phone() ? this.coming : page).after(foot); at.append(tabs); }
   }
 
   /** Puts this screen in the panel. */

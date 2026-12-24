@@ -26,8 +26,7 @@ export function workPage(ctx: TabContext): Tab {
   const queue = queueList(ctx);
   const plan = queuePlan(ctx);
   const count = counter(ctx, () => { if (node.isConnected && shown) draw(shown); });
-  const dayNotes = el("div", "day-notes");
-  node.append(day.node, dayNotes, queue.node, plan.node, ...deck.boxes, empty, standing);
+  node.append(day.node, queue.node, plan.node, ...deck.boxes, empty, standing);
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
 
@@ -47,7 +46,6 @@ export function workPage(ctx: TabContext): Tab {
     empty.textContent = deck.boxes.every((box) => box.hidden) ? ctx.word("work_empty") : "";
     empty.hidden = empty.textContent === "";
     day.draw(view);
-    ctx.notes.put(dayNotes, day.node.hidden ? [] : ctx.notes.beside(ctx, view, "part", "mix"));
     queue.draw(view);
     if (opening && view.queued.every((q) => q.kind === "run" && deck.row(q.card))) queue.node.hidden = true;   // their cards say it
     plan.draw(view);

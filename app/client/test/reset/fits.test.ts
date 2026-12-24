@@ -4,8 +4,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Wire } from "../../src/api/reset";
-import type { FakeEl } from "../fake-dom";
-import { page, payload, type Page } from "./page";
+import { fakeDocument, type FakeEl } from "../fake-dom";
+import { page, payload, pressed, set, upNote, type Page } from "./page";
 
 const css = (name: string): string => readFileSync(`src/reset/css/${name}.css`, "utf8");
 assert.ok(/^\.tab-word, \.tab-new \{ white-space: nowrap; \}$/m.test(css("work")));
@@ -21,7 +21,6 @@ assert.ok(/^@media \(min-width: 48rem\) \{\n {2}\.mix-page \{ width: 100%; max-w
 
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
 const one = (p: Page, sel: string): FakeEl => { const n = p.root.querySelector(sel); assert.ok(n, `no ${sel}`); return n; };
-const seen = (n: FakeEl | null): boolean => n === null || (!n.hidden && seen(n.parent));
 const hard = payload<Wire["Shown"]>("place/hard").view;
 const names = hard.places.map((x) => x.name);
 
@@ -40,13 +39,18 @@ const crew = hard.days.find((d) => d.is_crew)!, person = hard.days.slice(1).find
 assert.equal(one(p, `.to-person[data-owner="${crew.owner}"]`).textContent, `${crew.name}: a day's work`);
 assert.equal(one(p, `.to-person[data-owner="${person.owner}"]`).textContent, `${person.name}'s day`);
 
-// a store's note is once on every tab: at the store's row where the page draws it, else under the head
+// a store's note is in the one box, once: by the head's tiles while the stores are folded away, at the store's row on the town
 const talk = payload<Wire["Shown"]>("talk/hard");
 const note = talk.view.notes.find((n) => n.beside?.to === "store")!;
-p = await page(["talk/hard"]);
-const at = (): string[] => all(p, `[data-note="${note.line}"]`).filter(seen).map((n) => n.parent!.className);
-assert.deepEqual(at(), ["head-notes"]);
+p = await page(["talk/hard"], (s) => { s.open = () => Promise.resolve({ ...talk, view: { ...talk.view, notes: [note], questions: [] } }); });
+const by = async (sel: string): Promise<void> => {
+  set(p, sel);
+  await pressed();
+  assert.equal(upNote(), note.line);
+  assert.equal(fakeDocument.body.querySelectorAll(".note").length, 1);
+  assert.deepEqual(all(p, ".noted"), [one(p, sel)]);
+};
+await by(".head-tiles");
 one(p, '.tab[data-tab="town"]').click();
-assert.deepEqual(at(), ["store-notes"]);
-one(p, '.tab[data-tab="work"]').click();
-assert.deepEqual(at(), ["head-notes"]);
+for (const n of p.root.querySelectorAll(".head-tiles")) n.rect = { left: 0, top: 0, width: 0, height: 0, right: 0, bottom: 0 };
+await by(`.store-row[data-store="${note.beside!.id}"]`);

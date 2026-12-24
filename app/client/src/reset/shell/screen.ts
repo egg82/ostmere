@@ -59,7 +59,7 @@ export interface ScreenContext {
   readonly press: Press;
   /** The way back from a link that changed page. */
   readonly trail: Trail;
-  /** The notes to show beside a thing: ctx.notes.beside(ctx, view, "card", id). */
+  /** The lessons: one at a time, in a box beside its thing. */
   readonly notes: Notes;
   /** One of the page's own words, from the view on screen. */
   word(id: WordId, blanks?: Record<string, string>): string;

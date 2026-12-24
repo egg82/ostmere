@@ -31,13 +31,10 @@ const TICK_MS = 5000, SECOND_MS = 1000;
 export class Head {
   private readonly goal: GoalLine;
   private readonly coming: ComingLine;
-  private readonly comingNotes = el("div", "coming-notes");
   private readonly felt = new FeltRow();
   private readonly camp = new CampBar();
   private readonly low: LowLine;
   private readonly tiles = el("div", "head-tiles");
-  /** The notes about a store stand under the tiles while the stores are folded away, and in their rows when they aren't. */
-  private readonly notes = el("div", "head-notes");
   private readonly cards;
   private readonly layer = new Layer(() => { this.back(); });
   /** Where the player was when a link opened the stores, to go back to. Null: no link did. */
@@ -64,8 +61,7 @@ export class Head {
     this.return.type = "button";
     this.return.addEventListener("click", () => { this.back(); });
     this.tiles.append(...this.cards.map((c) => c.tile), this.return);
-    frame.fill(this.goal.node, [this.felt.node, this.camp.node], [this.coming.node, this.comingNotes],
-      [this.low.node, this.tiles, ...this.cards.map((c) => c.card.panel), this.notes]);
+    frame.fill(this.goal.node, [this.felt.node, this.camp.node], this.coming.node, [this.low.node, this.tiles, ...this.cards.map((c) => c.card.panel)]);
     if (typeof ResizeObserver !== "undefined") {
       const watch = new ResizeObserver(() => { this.measure(); });
       watch.observe(this.goal.node);
@@ -86,14 +82,12 @@ export class Head {
     this.shown = { view, whole, home, under };
     this.goal.draw(view, whole);
     this.coming.draw(view, whole);
-    this.ctx.notes.put(this.comingNotes, this.coming.node.hidden || view.coming === null ? [] : this.ctx.notes.beside(this.ctx, view, "part", "coming"));
     this.felt.draw(view, whole);
     this.camp.draw(view, whole, this.ctx.now());
     this.low.draw(view, whole && phone());
     this.tiles.hidden = !whole;
     if (!whole) { this.below = null; this.unfold(null); }
     this.drawCards(view);
-    this.drawNotes();
   }
 
   /** Where what scrolls begins on screen: under what stays at the top, in one column. */
@@ -122,15 +116,6 @@ export class Head {
     this.below = null;
   }
 
-  /** A note about a store whose row the screen below draws is at the row alone. Asked again when that screen turns to another page. */
-  drawNotes(): void {
-    const { shown, ctx } = this;
-    const here = shown?.home && this.open !== "stores";
-    const rows = new Set(Array.from(shown?.under.querySelectorAll<HTMLElement>(".store-notes .note") ?? [], (n) => n.dataset["note"]));
-    ctx.notes.put(this.notes, here ? ctx.notes.ofStores(ctx, shown.view).filter((n) => !rows.has(n.dataset["note"])) : []);
-    this.notes.hidden = !here;
-  }
-
   private drawCards(view: View): void {
     for (const { id, card, tile } of this.cards) {
       const said = card.draw(view);
@@ -154,7 +139,6 @@ export class Head {
     this.report(id);
     const card = this.cards.find((c) => c.id === id)?.card;
     if (card?.opened && this.shown) { card.opened(this.shown.view); this.drawCards(this.shown.view); }
-    this.drawNotes();
   }
 
   /** The amounts move with the clock. Once a store has filled or run out, what the game says of it now is asked for. */

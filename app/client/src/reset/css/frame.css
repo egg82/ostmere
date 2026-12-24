@@ -49,7 +49,7 @@
   /* the stores as today's rows: the name, how much of what it holds, the rate; when it is full or out under them */
   .left > .low { flex: 0 1 auto; min-height: 0; max-height: 34vh; height: auto; padding: .3rem 1.75rem .6rem; }
   .low .store-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); column-gap: 2.4rem; }
-  .low .store-row { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: auto; grid-template-areas: "name have rate" "how how how" "why why why" "note note note"; min-height: 2rem; padding: .15rem 0; border: 0; }
+  .low .store-row { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: auto; grid-template-areas: "name have rate" "how how how" "why why why"; min-height: 2rem; padding: .15rem 0; border: 0; }
   .low .store-name { font-weight: 400; font-size: var(--t-body); color: var(--ink); }
   .low .store-rate { min-height: 1.75rem; padding: 0; }
   .low .store-lasts { text-align: right; }
