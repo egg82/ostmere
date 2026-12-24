@@ -53,6 +53,8 @@ export class Notes {
   /** The strip's newest line that has been on screen, and the one a press has come after since. */
   private seen: Element | null = null;
   private pressed: Element | null = null;
+  /** One is to lie over the strip as soon as it may. */
+  private waits = false;
   /** The strip the box lies over, and the words as they were before they were cut to it. */
   private under: HTMLElement | null = null;
   private full: Node[] = [];
@@ -105,10 +107,17 @@ export class Notes {
     this.draw();
   }
 
+  /** Whether this press may bring a line of talk: the strip is in sight, its newest line had been, and no note is on it or waits for it. */
+  leaves(strip: HTMLElement): boolean {
+    const sheet = Array.from(document.querySelectorAll<HTMLDialogElement>("dialog")).some((d) => d.open);
+    return !sheet && !this.waits && !this.under && shownWhole(strip) && this.pressed === newestOn(strip);
+  }
+
   /** Puts up the note whose turn it is and places it by its thing, or takes the box away. */
   private draw(): void {
     if (!this.latest) return;
     const { ctx, view } = this.latest;
+    this.waits = false;
     if (Array.from(document.querySelectorAll<HTMLDialogElement>("dialog")).some((d) => d.open)) return this.clear();
     const waiting = view.notes.filter((n) => !this.gone.has(n.line));
     const found = (n: Note): { n: Note; thing: HTMLElement } | null => {
@@ -118,13 +127,18 @@ export class Notes {
     const held = waiting.find((n) => n.line === this.up?.line);
     let next = held ? found(held) : null;
     for (let i = 0; !next && i < waiting.length; i++) next = found(waiting[i]!);
-    if (!next) return this.clear();
+    if (!next) {
+      this.clear();
+      return this.look();
+    }
     // a new one doesn't come up under the finger that has just dismissed the last
     if (next.n.line !== this.up?.line) {
       this.since ??= this.press.now();
       const wait = this.press.wait(this.since);
       if (wait > 0) {
+        this.waits = true;
         this.clear();
+        this.look();
         window.clearTimeout(this.timer);
         this.timer = window.setTimeout(() => this.draw(), wait);
         return;
@@ -211,9 +225,11 @@ export class Notes {
       return true;
     }
     const strip = stripNode();
-    if (!strip || !shownWhole(strip) || this.pressed !== newestOn(strip)) return false;
+    if (!strip || !shownWhole(strip)) return false;
     const room = boxOf(strip);
     if (this.taken(strip).some((t) => over(room, t))) return false;
+    this.waits = this.pressed !== newestOn(strip);
+    if (this.waits) return false;
     this.lie(strip);
     this.put(room);
     this.box.style.width = `${room.width}px`;

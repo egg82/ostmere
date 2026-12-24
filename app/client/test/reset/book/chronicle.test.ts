@@ -233,3 +233,21 @@ assert.equal(all(p, ".said-open").length, 0);
 await open(p, ".strip");
 assert.equal(all(p, ".work-page").length, 1);
 assert.deepEqual([p.server.books, p.server.days], [[], []]);
+
+// who says a line leads to where they are, as every name does (SC2)
+{
+  const { people, places } = visit.view, who = people.find((x) => x.at_place && places.some((l) => l.place === x.at_place!.id))!;
+  const spoken = { ...said[0]!, voice: "person" as const, person: who.person, name: who.name, text: "Said by one." };
+  p = await page(["book/read"], (s) => {
+    s.open = () => Promise.resolve(visit);
+    s.book = () => Promise.resolve(words);
+    s.day = () => Promise.resolve({ kind: "day", said: [spoken] } as unknown as Wire["DayShown"]);
+  });
+  await open(p, ".strip");
+  await wait(30);
+  const name = one(p, ".chron-text .book-who .way");
+  assert.equal(name.textContent, who.name);
+  name.click();
+  await wait(10);
+  assert.equal(p.root.querySelectorAll(".visit-page").length, 1);
+}

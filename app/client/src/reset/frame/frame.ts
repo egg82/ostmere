@@ -10,6 +10,7 @@ import { SkillList } from "../places/skills";
 import { TOWN } from "../places/town";
 import { storesShown } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
+import { Talk } from "../talk/talk";
 import { phone, wide } from "./scroll";
 import { Strip } from "./strip";
 
@@ -21,6 +22,7 @@ const STRIP_TABS: readonly string[] = ["work", "town"];
 export class Frame {
   readonly node = el("div", "game");
   readonly strip: Strip;
+  readonly talk: Talk;
   private readonly rail = el("div", "rail");
   private readonly left = el("div", "left");
   private readonly head = el("div", "scene-head");
@@ -46,6 +48,7 @@ export class Frame {
 
   constructor(private readonly ctx: ScreenContext) {
     this.strip = new Strip(ctx, this.node);
+    this.talk = new Talk(ctx, this.strip);
     this.picture = new Looking(ctx);
     this.stores = new StoreGroup(ctx);
     this.skills = new SkillList(ctx);
@@ -133,6 +136,7 @@ export class Frame {
     const here = home && (phone() ? STRIP_TABS.includes(tab) : tab === "work" && view.opened !== null);
     this.strip.node.hidden = !wide() && !here;
     if (!this.telling) this.strip.draw(view, phone() ? here : !WIDE_TABS.includes(tab));
+    this.talk.draw(view);
   }
 
   /** Says this view's scene in the strip, if it is a short one. The strip's room is what the picture and the stores leave. */

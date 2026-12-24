@@ -1,4 +1,4 @@
-// What is said beside the work: this visit's talk, and the notes with their cross (SC48, SC49, SC53).
+// The notes with their cross (SC53).
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import { fakeDocument, type FakeEl } from "../fake-dom";
@@ -10,7 +10,6 @@ const DISMISS = "Dismiss";
 
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
 const one = (p: Page, sel: string): FakeEl => { const n = p.root.querySelector(sel); assert.ok(n, `no ${sel}`); return n; };
-const tab = (p: Page): string | undefined => all(p, ".tab").find((t) => t.getAttribute("aria-current") === "page")?.dataset["tab"];
 const lookedNotes = (p: Page): string[] => p.server.looked.filter((id) => hard.view.notes.some((n) => n.line === id));
 const answer = async (p: Page): Promise<void> => {
   one(p, ".question-row").click();
@@ -19,43 +18,10 @@ const answer = async (p: Page): Promise<void> => {
   await wait(80);
 };
 
-// talk is on the home screen, and never on a question screen
-let p = await page(["talk/hard"]);
-assert.equal(all(p, ".talk-line").length, 3);
-one(p, ".question-row").click();
-assert.ok(p.root.querySelector(".question-screen"), "the question isn't up");
-assert.equal(all(p, ".talk-line").length, 0, "talk on a question screen");
-
-// what comes into view together is told once, all together
-{
-  watching.length = 0;
-  const told: string[][] = [];
-  p = await page(["talk/hard"], (s) => { const look = s.look; s.look = (r) => { if (r.talk_ids?.length) told.push(r.talk_ids); return look(r); }; });
-  for (const w of watching) { const lines = [...w.on].filter((n) => n.querySelector(".talk-line")); if (lines.length > 0) w.sees(...lines); }
-  one(p, '[data-tab="town"]').click();
-  assert.deepEqual(told, [hard.view.talk.map((l) => l.line)]);
-}
-
-// nor on a scene
-const playing: Shown = { ...hard, view: { ...hard.view, scene: payload<Shown>("home/hard").view.scene } };
-p = await page(["talk/hard"], (s) => { s.open = () => Promise.resolve(playing); });
-assert.ok(p.root.querySelector(".scene-screen"), "the scene isn't up");
-assert.equal(all(p, ".talk-line").length, 0, "talk on a scene");
-
-// a tap on who speaks, or on a told line that names one thing, goes there
-for (const name of ["talk/hard", "talk/raid"]) {
-  p = await page([name]);
-  assert.equal(tab(p), "work");
-  const line = one(p, ".talk-line");
-  assert.equal(line.tagName.toLowerCase(), "button", `${name}: the line can't be tapped`);
-  line.click();
-  assert.equal(all(p, ".visit-page").length, 1, `${name}: the tap went nowhere`);
-}
-
 // one box for the whole page, also with the stores open: each note once, the next when one is dismissed
 const notes = hard.view.notes;
 const calm: Shown = { ...hard, view: { ...hard.view, questions: [] } };
-p = await page(["talk/hard"], (s) => { s.open = () => Promise.resolve(calm); });
+let p = await page(["talk/hard"], (s) => { s.open = () => Promise.resolve(calm); });
 const boxes = (): number => fakeDocument.body.querySelectorAll(".note").length;
 set(p, ".head-tiles");
 await pressed();

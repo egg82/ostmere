@@ -10,6 +10,7 @@ interface Watch {
   /** Those still to be seen. */
   readonly left: Map<Element, readonly Owed[]>;
   io: IntersectionObserver | null;
+  readonly seen: () => void;
 }
 
 const linesOf = (o: Owed): string[] => ("lines" in o ? o.lines.map((l) => l.line) : [o.line]);
@@ -53,10 +54,10 @@ export class Sight {
     actions.look({ talk_ids: news.flatMap(linesOf) }).catch(() => { for (const o of news) this.sent.delete(o); });
   }
 
-  /** Reports each once its node has been in view. `key` names what is drawn: its newest nodes take the place of those before. */
-  watch(key: string, actions: Actions, nodes: ReadonlyMap<Element, readonly Owed[]>): void {
+  /** Reports each once its node has been in view, after `seen`. `key` names what is drawn: its newest nodes take the place of those before. */
+  watch(key: string, actions: Actions, nodes: ReadonlyMap<Element, readonly Owed[]>, seen: () => void = () => undefined): void {
     this.watches.get(key)?.io?.disconnect();
-    const watch: Watch = { actions, left: new Map([...nodes].filter(([, all]) => all.some((o) => o.unheard && !this.sent.has(o)))), io: null };
+    const watch: Watch = { actions, left: new Map([...nodes].filter(([, all]) => all.some((o) => o.unheard && !this.sent.has(o)))), io: null, seen };
     this.watches.set(key, watch);
     // a screen is drawn before it is put in the page, and the bars are measured in the page
     if (watch.left.size > 0) queueMicrotask(() => { if (this.watches.get(key) === watch) this.start(watch); });
@@ -73,6 +74,7 @@ export class Sight {
         watch.left.delete(e.target);
         io.unobserve(e.target);
       }
+      if (seen.length > 0) watch.seen();
       this.report(watch.actions, seen);
     }, { threshold: STEPS, rootMargin: clear() });
     watch.io = io;
