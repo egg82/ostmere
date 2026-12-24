@@ -1,4 +1,4 @@
-// The list of the part that is up, with no page open. A list is built once for each form of the Book, however long it is.
+// The list of the part that is up, with no page open; of the journal, only that it has no page yet. A list is built once for each form of the Book, however long it is.
 import { el, tapFeedback } from "../../ui/dom";
 import { waitingList } from "../questions/waiting";
 import type { ScreenContext, View } from "../shell/screen";
@@ -29,7 +29,7 @@ function row(ctx: ScreenContext, view: View, page: Chapter["pages"][number], isN
 function pageList(ctx: ScreenContext, view: View, chapter: Chapter, unread: ReadonlySet<string>, open: (page: string) => void): HTMLElement {
   const empty = EMPTY[chapter.part], hand = chapter.part === "journal" ? " hand" : "";   // as its pages (leaf.ts)
   if (chapter.pages.length === 0 && empty !== null) return el("p", `book-empty${hand}`, ctx.word(empty));
-  const list = el("ol", `book-list${hand}`);
+  const list = el("ol", "book-list");
   // a finished card has its name and nothing to open
   list.append(...[...chapter.pages].reverse().map((p) => (chapter.part === "done" ? el("li", "done-row", p.title) : row(ctx, view, p, unread.has(p.page), open))));
   return list;

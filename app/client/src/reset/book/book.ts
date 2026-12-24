@@ -1,5 +1,6 @@
 // The Book's tab (SC51, SC52, SC73): the row of parts, and under it the chronicle, a part's list, or one page, which Back
-// closes. The tab leads to the first new page, and with none to the chronicle.
+// closes. The journal has no list: it is up at its newest page, or the first new one, and the arrows turn it. The tab leads
+// to the first new page, and with none to the chronicle.
 import { scrollPage, scrolled } from "../frame/scroll";
 import { el } from "../../ui/dom";
 import { Layer } from "../../ui/back";
@@ -28,7 +29,8 @@ class BookTab implements Tab {
     this.head = head(ctx, kept, (part) => { this.toPart(part); });
     this.chronicle = new Chronicle(ctx, kept, () => { this.close(); }, () => { this.sayLost(); });
     this.front = front(ctx, kept, (page) => { this.open(page); });
-    this.over = over(ctx, kept, () => { this.close(); }, () => { if (this.view && kept.page !== null) this.open(kept.next(this.view, kept.page)); });
+    this.over = over(ctx, kept, () => { this.close(); }, () => { if (this.view && kept.page !== null) this.open(kept.next(this.view, kept.page)); },
+      (by) => { this.turn(by); }, () => { this.render(); this.ctx.recount(); });
     this.lost = lost(ctx, () => {
       const words = kept.lost;
       kept.lost = false;
@@ -36,6 +38,11 @@ class BookTab implements Tab {
       if (this.view) this.draw(this.view);
     });
     this.node.append(this.head.node, this.lost.node, this.chronicle.node, this.front.node, this.over.node);
+    this.node.addEventListener("keydown", (e) => {
+      const by = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : null;
+      if (by === null || e.altKey || e.ctrlKey || e.metaKey) return;   // Alt and an arrow is the browser's own Back
+      if (this.turn(by)) e.preventDefault();
+    });
   }
 
   draw(view: View): void {
@@ -95,6 +102,17 @@ class BookTab implements Tab {
     this.ctx.recount();
   }
 
+  /** A page of the journal onward or back. The keyboard stays on the button or part it was on, while that is still there. */
+  private turn(by: -1 | 1): boolean {
+    const hand = document.activeElement as HTMLElement | null, held = this.node.contains(hand);
+    if (!this.over.turn(by)) return false;
+    this.render();
+    this.node.scrollIntoView({ block: "start" });
+    if (held && (!hand?.isConnected || hand.hidden)) this.node.querySelector<HTMLElement>(".leaf-title")?.focus({ preventScroll: true });
+    this.ctx.recount();
+    return true;
+  }
+
   private close(): void {
     const closed = this.kept.page, home = this.kept.home;
     if (closed === null && !home) return;
@@ -116,8 +134,12 @@ class BookTab implements Tab {
     if (!view) return;
     const { kept } = this, chapter = kept.chapter();
     if (chapter?.part === "notes") kept.page = chapter.pages.at(-1)?.page ?? null;   // one page, which is the part
+    if (chapter?.part === "journal" && kept.page === null) {
+      const unread = new Set(kept.unread(view));
+      kept.page = (chapter.pages.find((p) => unread.has(p.page)) ?? chapter.pages.at(-1))?.page ?? null;
+    }
     const up = this.over.draw(view), runs = !up && chapter?.part === "happened";
-    this.layer.set((up && chapter?.part !== "notes") || kept.home !== null);
+    this.layer.set((up && chapter?.part !== "notes" && chapter?.part !== "journal") || kept.home !== null);
     this.head.draw(view);   // after the page, which is read by being drawn
     this.over.node.hidden = !up;
     this.chronicle.node.hidden = !runs;
