@@ -5,7 +5,8 @@ from typing import Any
 import pytest
 
 from tests.scene.pieces.blank import SCENE
-from pieces import roofs, today   # tools/scene, on the path blank puts it on
+from pieces import today   # tools/scene, on the path blank puts it on
+from pieces.forms import roofs
 
 ROOFS = ("i-1/wood_roof", "i-0/lean_to", "i-0/shelter", "i-1/bay")
 """In the order they are rebuilt."""
