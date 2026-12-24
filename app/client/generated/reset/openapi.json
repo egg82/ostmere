@@ -2470,7 +2470,9 @@
           "store",
           "road",
           "book_page",
-          "screen"
+          "screen",
+          "skill",
+          "part"
         ],
         "title": "LinkTo",
         "type": "string"

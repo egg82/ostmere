@@ -22,7 +22,7 @@ from ashfall_app.engine.core.ids import CardId
 pytestmark = pytest.mark.usefixtures("made")
 
 ALL: tuple[Callable[[Catalogue], Iterable[str]], ...] = (
-    checks_names.names, checks_names.given, checks_names.reached, checks.ruled, checks.counted, checks.whole, checks.worded)
+    checks_names.names, checks_names.given, checks_names.reached, checks.ruled, checks.counted, checks.whole, checks.worded, checks.besides)
 
 
 @pytest.mark.parametrize("check", ALL, ids=lambda c: c.__name__)
@@ -158,3 +158,18 @@ def test_a_value_with_no_words() -> None:
     left = tuple(s for s in made.screens if s.id not in ("value:feed=all", "value:city_first=true"))
     problems = "\n".join(checks.worded(replace(made, screens=left)))
     assert "no words for feed_post=all" in problems and "no words for city_first=True" in problems
+
+
+@pytest.mark.parametrize(("beside", "problem"), [
+    ({"card": "no_such"}, "beside names card no_such, which isn't there"),
+    ({"store": "no_such"}, "beside names store no_such, which isn't there"),
+    ({"skill": "no_such"}, "beside names skill no_such, which isn't there"),
+    ({"part": "no_such"}, "beside names part no_such, which isn't there"),
+    ({"card": "hearth", "part": "mix"}, "beside is not exactly one of card, store, skill and part"),
+    ({}, "beside is not exactly one of card, store, skill and part"),
+    ({"place": "town"}, "beside is not exactly one of card, store, skill and part")])
+def test_what_a_note_stands_beside_is_one_thing_that_is_there(beside: dict[str, str], problem: str) -> None:
+    made = compiled()
+    screens = tuple(replace(s, fields={**s.fields, "beside": beside}) if (s.kind, s.id) == ("screen", "crafting_top") else s
+                    for s in made.screens)
+    assert problem in found(checks.besides, replace(made, screens=screens), "crafting_top")

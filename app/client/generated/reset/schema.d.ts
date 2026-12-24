@@ -832,7 +832,7 @@ export interface components {
          * LinkTo
          * @enum {string}
          */
-        LinkTo: "card" | "question" | "place" | "person" | "store" | "road" | "book_page" | "screen";
+        LinkTo: "card" | "question" | "place" | "person" | "store" | "road" | "book_page" | "screen" | "skill" | "part";
         /**
          * LookRequest
          * @description What the player has now opened or dismissed, so that its mark clears. It isn't an action: it carries no count, changes nothing

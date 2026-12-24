@@ -20,6 +20,9 @@ class LinkTo(Enum):
     ROAD = "road"
     BOOK_PAGE = "book_page"
     SCREEN = "screen"
+    SKILL = "skill"
+    PART = "part"
+    """A part of a screen that a note stands beside: `mix`, `rules` or `coming`."""
 
 
 @dataclass(frozen=True)
