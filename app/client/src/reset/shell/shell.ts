@@ -1,5 +1,6 @@
 // Puts the screen that the view calls for in the page, and leaves it alone while the player isn't finished with it.
 import { noteScreen } from "../../telemetry";
+import { layerOpen } from "../../ui/back";
 import { Head } from "../head/head";
 import { TOWN } from "../places/page";
 import { Visits } from "../places/visits";
@@ -16,6 +17,7 @@ import { roomHolds } from "../work/said";
 import { storyNow } from "./clock";
 import { held as keyboard, toTitle } from "./focus";
 import type { Held, Sent } from "./held";
+import { cameBack } from "../renew";
 import { keepReading } from "./parts";
 import type { Screen, ScreenContext, ScreenRow, View, Where } from "./screen";
 import { screens } from "./screens";
@@ -56,7 +58,7 @@ export class Shell {
     this.rows = screens(asking, (view, ends) => this.ctx.fits(view, ends), pages);
     const press = new Press(clock);
     this.ctx = {
-      actions, art, asking, fresh: new Opened(actions), lightings: new Lightings(clock), last: new Last(), visited: { place: null, tab: null, day: null }, trail: new Trail(), notes: new Notes(press), press,
+      actions, art, asking, fresh: new Opened(actions), lightings: new Lightings(clock), last: new Last(), visited: cameBack(), trail: new Trail(), notes: new Notes(press), press,
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");
         return wordIn(this.shown, id, blanks);
@@ -79,6 +81,16 @@ export class Shell {
     held.onChange((sent) => this.changed(sent));
     actions.done = (action) => { if (this.shown) this.ctx.notes.did(this.ctx, this.shown, action); };
     root.addEventListener("click", (e) => { if (this.shown) this.ctx.notes.tapped(this.ctx, this.shown, e.target as Element); }, true);
+  }
+
+  get visited(): ScreenContext["visited"] {
+    return this.ctx.visited;
+  }
+
+  /** A reload now would cut something: a scene or an end being read, something the player opened, or a press. */
+  get busy(): boolean {
+    return this.up?.row.goalOnly === true || layerOpen() || document.querySelector("dialog[open]") !== null
+      || this.ctx.press.wait(this.ctx.press.now()) > 0;
   }
 
   private changed(sent: Sent): void {
