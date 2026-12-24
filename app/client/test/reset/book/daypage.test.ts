@@ -46,7 +46,7 @@ function watchEnd(p: Page): void {
 }
 const more = (line: string, text: string): Wire["DayShown"]["lines"][number] => ({ ...said[0]!, line, text });
 /** The next view, as after any request. */
-const next = async (p: Page, book = p.held.latest!.view.book): Promise<void> => {
+const next = async (p: Page, book = (p.held.latest as Wire["Shown"]).view.book): Promise<void> => {
   const got = structuredClone(p.held.latest!) as Wire["Shown"];
   got.view.book = book;
   p.held.take(got);
@@ -156,7 +156,7 @@ const first = p.server.book.bind(p.server);
 await open(p, ".work-said");
 await open(p, ".book-bar .quiet-button");
 h.days.set("said_2", said.slice(0, 2));
-p.server.book = () => (p.held.latest!.view.book.revision === moved.revision ? Promise.resolve(moved) : first());
+p.server.book = () => ((p.held.latest as Wire["Shown"]).view.book.revision === moved.revision ? Promise.resolve(moved) : first());
 await next(p, { revision: moved.revision, new_page_ids: [] });
 await open(p, ".work-said");
 assert.equal(title(p), "Day 4");
