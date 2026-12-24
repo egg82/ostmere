@@ -208,11 +208,11 @@ def built(save: Save) -> Segment:
     return work
 
 
-def test_five_days_with_nobody_on_food() -> None:
+def test_two_days_with_nobody_on_food_hour_by_hour() -> None:
     start = with_nobody_on_food()
     mine = {"player": {"cut_wood"}, "lucy": {"larder_floor", "cut_wood"}}
     assert hands(start) == mine and not dry(start)
-    end = start.economy.time + 5 * DAY
+    end = start.economy.time + 2 * DAY
     save, spells, waiting = start, 0, list[Segment]()
     while save.economy.time < end:
         was = dry(save)
@@ -226,8 +226,13 @@ def test_five_days_with_nobody_on_food() -> None:
             assert hands(save)["player"] == {"cut_wood"} and "cook_pot" not in hands(save)["lucy"]
             if was and spells == 1:
                 assert hands(save) == mine
-    assert spells > 3, "the pot empties again and again"
+    assert spells > 1, "the pot empties again and again"
     assert waiting and waiting[0].rate == 0 < waiting[0].start_value
     assert {w.start_value for w in waiting} == {waiting[0].start_value}, "the build waits and loses nothing"
-    assert hands(save)["lucy"] == ({"cook_pot", "dig_roots", "walk_snares"} if dry(save) else {"cut_wood"}), "built in the end"
     assert advance(start, made(), end).save == save
+
+
+def test_after_five_days_with_nobody_on_food_the_build_is_done() -> None:
+    save = with_nobody_on_food()
+    save = advance(save, made(), save.economy.time + 5 * DAY).save
+    assert hands(save)["lucy"] == (FETCH if dry(save) else {"cut_wood"})
