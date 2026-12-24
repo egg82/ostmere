@@ -63,7 +63,7 @@ export class Looking {
     const focus = `${picture.drawing}/${picture.focus?.x},${picture.focus?.y}`;
     if (focus !== this.focus) this.at = null;
     this.focus = focus;
-    this.picture.draw(picture, this.ctx.word(lightWord(picture.light)));
+    this.picture.draw(picture, this.ctx.word(lightWord(picture.light)), this.ctx.lightings.coming(picture));
     const figures = [...picture.figures].sort((a, b) => a.y - b.y || a.x - b.x);   // the order they are drawn and reached in
     this.buttons = keyed(this.taps, figures, (f) => f.person, this.buttons, (f) => {
       const button = el("button", "figure-tap");

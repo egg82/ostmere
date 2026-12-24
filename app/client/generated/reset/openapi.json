@@ -2311,6 +2311,7 @@
       "Light": {
         "enum": [
           "dark",
+          "cold",
           "night",
           "morning",
           "day",

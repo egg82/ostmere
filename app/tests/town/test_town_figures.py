@@ -44,7 +44,7 @@ def test_the_pose_is_the_pieces_where_the_record_has_one() -> None:
     assert [(f.sprite, f.pose) for f in seen.figures] == [("ann_young", "ann_young standing"), ("bob", "bob standing")]
 
 
-@pytest.mark.parametrize(("light", "at"), [(Light.MORNING, (100, 100)), (Light.DAY, (100, 100)),
+@pytest.mark.parametrize(("light", "at"), [(Light.MORNING, (100, 100)), (Light.DAY, (100, 100)), (Light.COLD, (100, 100)),
                                            (Light.DARK, (100, 100)), (Light.DUSK, (100, 100)), (Light.NIGHT, (200, 200))])
 def test_people_are_on_their_night_side_only_by_night(light: Light, at: tuple[int, int]) -> None:
     made = town([person("ann", side("fire"), side("bed", "sleeps"))], SPOTS)

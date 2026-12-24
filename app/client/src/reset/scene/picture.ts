@@ -5,6 +5,7 @@ import { el } from "../../ui/dom";
 import type { Art } from "../shell/art";
 import { Ash } from "./ash";
 import { cover, least } from "./cover";
+import type { Coming } from "./lightings";
 import { ordered } from "./layers";
 import { Lights } from "./lights";
 import { filesOf, Loops } from "./loop";
@@ -19,6 +20,7 @@ type Spot = { x: number; y: number };
 const WARM = "brightness(1.04) saturate(1.1) contrast(1.2)";
 const FILTERS: Record<Picture["light"], string> = {
   dark: "brightness(0.5) saturate(0.6) contrast(1.1)",
+  cold: "brightness(0.95) saturate(1.0) contrast(1.18)",
   morning: WARM,
   day: WARM,
   dusk: "brightness(0.66) saturate(0.7) contrast(1.22)",
@@ -27,14 +29,17 @@ const FILTERS: Record<Picture["light"], string> = {
 
 export const filterFor = (light: Picture["light"]): string => FILTERS[light];
 
-/** The light's own word. The words have none for the opening's dark, which is read out as the night. */
-export const lightWord = (light: Picture["light"]): Exclude<Picture["light"], "dark"> => light === "dark" ? "night" : light;
+/** The light's own word. The words have none for the opening's dark, which is read out as the night, nor for its cold,
+    which is the day. */
+export const lightWord = (light: Picture["light"]): Exclude<Picture["light"], "dark" | "cold"> =>
+  light === "dark" ? "night" : light === "cold" ? "day" : light;
 
 export class Pictured {
   readonly node = el("div", "picture");
   private readonly drawn = el("div", "picture-drawn");
   private readonly mark = el("button", "tap-mark");
   private readonly ash = new Ash();
+  private readonly wash = el("div", "wash");
   private readonly lit = el("div", "picture-drawn picture-lit");
   private readonly burning = el("div", "picture-drawn picture-burning");
   private readonly loops = new Loops();
@@ -51,21 +56,29 @@ export class Pictured {
     this.mark.setAttribute("aria-hidden", "true");
     this.mark.addEventListener("click", () => this.onTap());
     for (const part of [this.ash.node, this.burning, this.lit]) part.setAttribute("aria-hidden", "true");
-    this.node.append(this.drawn, this.ash.node, el("div", "wash"), this.burning, this.lit, this.mark);
+    this.node.append(this.drawn, this.ash.node, this.wash, this.burning, this.lit, this.mark);
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => this.fit()).observe(this.node);
   }
 
-  /** `light` is the light's own word, for a screen reader. Null: there is none to say. No picture: nothing is shown. */
-  draw(picture: Picture | null, light: string | null): void {
+  /** `light` is the light's own word, for a screen reader. Null: there is none to say. No picture: nothing is shown.
+      `coming`: the light goes on from where it has got to (css/scene.css, its seconds). */
+  draw(picture: Picture | null, light: string | null, coming: Coming | null = null): void {
     this.node.classList.toggle("eases", picture !== null && this.picture?.drawing === picture.drawing);
     this.picture = picture;
     this.node.hidden = picture === null;
     if (!picture) return;
-    this.node.dataset.light = picture.light;
     this.drawn.setAttribute("aria-label", light === null ? picture.shows : `${picture.shows}, ${light}`);
     for (const part of [this.drawn, this.ash.node, this.burning, this.lit]) Object.assign(part.style, { width: `${picture.width}px`, height: `${picture.height}px` });
     this.ash.show(picture.ash, picture.ash_amount, this.art.drawing("ash"));
-    this.drawn.style.filter = this.ash.node.style.filter = filterFor(picture.light);
+    if (coming) {
+      // taken in as it was, with nothing easing, so that the light has something to come on from
+      this.node.classList.remove("eases");
+      this.light(coming.from);
+      void this.node.offsetWidth;
+      this.node.classList.add("eases");
+    }
+    for (const part of [this.drawn, this.ash.node, this.wash]) part.style.transitionDelay = coming ? `${-coming.s}s` : "";
+    this.light(picture.light);
     const still = this.loops.still();
     const stood = ordered([
       ...picture.pieces.map((p) => ({ x: p.x, y: p.y, layer: p.layer, srcs: filesOf(p, still).map((file) => this.art.piece(p.piece, file)), loop: p.loop, who: null })),
@@ -85,6 +98,11 @@ export class Pictured {
     this.lights.show(lights);
     this.loops.show(stood.flatMap(({ loop, frames }) => loop && frames.length > 1 ? [{ loop, frames }] : []));
     this.fit();
+  }
+
+  private light(light: Picture["light"]): void {
+    this.node.dataset.light = light;
+    this.drawn.style.filter = this.ash.node.style.filter = filterFor(light);
   }
 
   /** Marks the thing a line waits for, or nothing. */

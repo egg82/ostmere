@@ -93,7 +93,7 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     size = _size(record, facts)
     if record is None or size is None:
         return None
-    side = "day" if light in (Light.MORNING, Light.DAY) else "night"
+    side = "day" if light in (Light.COLD, Light.MORNING, Light.DAY) else "night"
     theirs = "night" if light is Light.NIGHT else "day"
     spots = _of(catalogue, "spots")
     here = whereabouts(catalogue)
