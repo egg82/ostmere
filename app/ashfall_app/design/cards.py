@@ -123,6 +123,8 @@ class Standing:
     thins: tuple[tuple[StateId, int], ...] = ()
     """What it counts down and never stops for: one of each for that many it makes, down to none."""
     says_left: SaysLeft | None = None
+    out_of: StoreId | None = None
+    """The count that the first thing in `makes` is carried out of, one for one (`Catalogue.heaps`)."""
 
 
 @dataclass(frozen=True)

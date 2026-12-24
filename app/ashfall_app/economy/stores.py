@@ -6,6 +6,7 @@ from fractions import Fraction
 from functools import cached_property
 
 from ..design.cards import Card
+from ..design.catalogue import Catalogue
 from ..design.conditions import Atom, Condition, Fact, Op
 from ..design.effects import Do, Effect, On, Per, StoreTarget, Target
 from ..design.evaluate import first
@@ -199,7 +200,8 @@ def line_use(town: Town, card: Card, has_a_share: bool) -> Use | None:
                     side = makes if n > 0 else takes
                     came = shared(store, n * count, rates) if n > 0 and effect.on is On.YIELD else abs(n) * count
                     side[store] = side.get(store, NONE) + came
-    return Use(card.id, tuple(takes.items()), tuple(makes.items()), not by_itself)
+    carries = (work.makes[0][0], work.out_of) if work.out_of else None
+    return Use(card.id, tuple(takes.items()), tuple(makes.items()), not by_itself, carries=carries)
 
 
 def cap(town: Town, store: StoreId) -> int:
@@ -263,6 +265,15 @@ def wanting(town: Town) -> Mapping[tuple[CardId, StoreId], int]:
 
 def amount_in(economy: Economy, store: StoreId) -> int:
     return economy.stores[store].start_value if store in economy.stores else 0
+
+
+def stocked(economy: Economy, catalogue: Catalogue) -> Economy:
+    """With each heap it lacks at its `start`, as a new town has and as a save from before the heap was written gets it."""
+    lacking = {name: put(heap.start * QUANTITY_SCALE, economy.time) for name, heap in catalogue.heaps.items() if name not in economy.stores}
+    if not lacking:
+        return economy
+    stores = {**economy.stores, **lacking}
+    return replace(economy, stores={s: stores[s] for s in sorted(stores)})
 
 
 def put(amount: int, time: int) -> Segment:
