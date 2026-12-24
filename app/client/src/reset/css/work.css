@@ -94,7 +94,7 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 .to-place:hover { color: var(--ink-hi); }
 :is(.tab, .to-place):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
-/* the bar at the foot of a phone, as today's (css/phone-frame.css): five places that are each a tab's own, its sign (css/tab-signs.css) over
+/* the bar at the foot of a phone, as today's (css/phone-frame.css): five places that are each a tab's own, its sign (css/shared/tab-signs.css) over
    its name, and the mark at the sign's shoulder */
 @media (max-width: 47.99rem) {
   .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }

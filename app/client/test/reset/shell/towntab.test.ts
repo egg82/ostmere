@@ -37,7 +37,7 @@ const css = readFileSync("src/reset/css/frame.css", "utf8");
 for (const [id, row] of [["town", 2], ["map", 4], ["book", 5]] as const) assert.ok(css.includes(`.rail .tab[data-tab="${id}"] { grid-row: ${row}; }`), id);
 
 // each tab has its sign on a phone
-const signs = readFileSync("src/css/tab-signs.css", "utf8").split("\n");
+const signs = readFileSync("src/css/shared/tab-signs.css", "utf8").split("\n");
 const ids = p.root.querySelectorAll(".tab").map((t) => t.dataset["tab"]!);
 assert.equal(ids.length, 5);
 for (const id of ids) assert.ok(signs.some((line) => line.includes(`[data-tab="${id}"]`) && line.includes("--icon: url(")), `${id} has no sign`);
