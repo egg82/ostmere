@@ -9,7 +9,7 @@ none.view.mixes = [];
 const all = (p: Page, selector: string): FakeEl[] => p.root.querySelectorAll(selector);
 const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); };
 const button = (p: Page, says: string): FakeEl => all(p, "button").find((b) => b.textContent === says)!;
-const entry = (p: Page): string => all(p, ".to-day-mix")[0]!.textContent;
+const entry = (p: Page): string => [".offer-both", ".hands-draft"].flatMap((s) => all(p, `.to-day ${s}`)).map((n) => n.textContent).join(" \u00b7 ");
 const add = (p: Page): string => {
   if (all(p, ".mix-tile").length === 0) press(button(p, "Add"));
   const name = all(p, ".mix-tile")[0]!.querySelector(".tile-name")!.textContent;

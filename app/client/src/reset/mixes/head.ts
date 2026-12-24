@@ -42,7 +42,7 @@ export function mixHead(ctx: ScreenContext, on: HeadHooks): { node: HTMLElement;
 }
 
 /** Redrawn only when it differs, since a phone closes an open picker whose choices change. */
-function fill(select: HTMLSelectElement, choices: Choice[], value: string): void {
+export function fill(select: HTMLSelectElement, choices: Choice[], value: string): void {
   const shape = JSON.stringify(choices);
   if (select.dataset["shape"] !== shape) {
     select.dataset["shape"] = shape;
