@@ -6,7 +6,7 @@ import { hueOf } from "./bar";
 import { percent } from "./facts";
 import { heldWait, keyOf, PERCENT, typed, WHOLE, type Ref } from "./shares";
 
-export interface Row { ref: Ref; name: string; share: number; /** Its place on the bar. Null: it isn't in the mix. */ order: number | null; full: string | null; gone: boolean; finished: boolean; /** What it gave in the last edit. */ gave: number }
+export interface Row { ref: Ref; name: string; share: number; /** Its place on the bar. Null: it isn't in the mix. */ order: number | null; full: string | null; gone: boolean; finished: boolean; /** Nothing can take its share now. */ empty: boolean; /** What it gave in the last edit. */ gave: number }
 
 export interface Hooks {
   /** One press of plus or minus; `going` says that it is the same press as the last. */
@@ -93,7 +93,7 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
       node.className = `mix-row ${hueOf(r.order!)}${r.gone ? " gone" : ""}${r.finished && !r.gone ? " finished" : ""}${share === 0 ? " none" : ""}`;
       setText(word, r.name);
       marks.replaceChildren(
-        ...(r.gone ? [el("span", "tile-mark", ctx.word("retired"))] : r.finished ? [el("span", "tile-mark", ctx.word("mix_finished"))] : []),
+        ...(r.gone ? [el("span", "tile-mark", ctx.word("retired"))] : r.finished ? [el("span", "tile-mark", ctx.word(r.empty ? "mix_finished_idle" : "mix_finished"))] : []),
         ...(r.full === null ? [] : [el("span", "tile-mark full", ctx.word("full")), el("span", "heard-only", ` ${r.full}`)]),
         ...(r.gave === 0 ? [] : [" ", el("span", "tile-gave", `\u2212${percent(r.gave)}%`)]));
       less.setAttribute("aria-label", ctx.word("less_share", { card: r.name }));

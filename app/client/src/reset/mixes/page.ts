@@ -240,7 +240,7 @@ export class MixPage implements Screen {
     const label = this.label(now, tiles.length > 0);
     const full = tiles.map((t) => this.wasted(t));
     const was = draft.steps.at(-1);
-    const rows = tiles.map((t, i): Row => ({ ...t, full: full[i] ?? null, gave: this.chosen && was && keyOf(t.ref) !== key ? Math.max(0, shareOf(was, t.ref) - t.share) : 0 }));
+    const rows = tiles.map((t, i): Row => ({ ...t, empty: t.order !== null && idle.empty[t.order]!, full: full[i] ?? null, gave: this.chosen && was && keyOf(t.ref) !== key ? Math.max(0, shareOf(was, t.ref) - t.share) : 0 }));
     const own = now.showing.kind === "mix";
     const offers = own && kept(draft.now).length < SEVERAL ? this.offers(now) : [];
     this.rows.draw(rows, offers, own ? idle.idle : null, label);
@@ -257,7 +257,7 @@ export class MixPage implements Screen {
   }
 
   private offers({ view, mix, draft }: Editing): Row[] {
-    return offered(view, mix, draft.now).map((ref) => ({ ref, name: nameOf(view, mix, ref), share: 0, order: null, full: null, gone: false, finished: false, gave: 0 }));
+    return offered(view, mix, draft.now).map((ref) => ({ ref, name: nameOf(view, mix, ref), share: 0, order: null, full: null, gone: false, finished: false, empty: false, gave: 0 }));
   }
 
   private wasted({ waste }: Shown): string | null {
