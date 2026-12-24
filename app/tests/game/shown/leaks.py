@@ -9,7 +9,7 @@ from typing import TypeGuard
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.evaluate import first as chosen
 from ashfall_app.design.sides import words
-from ashfall_app.design.cards import Sets, SetTo
+from ashfall_app.design.cards import Again, Sets, SetTo
 from ashfall_app.design.conditions import Condition, Fact, Facts
 from ashfall_app.design.effects import On, StoreTarget
 from ashfall_app.design.evaluate import reads
@@ -139,10 +139,14 @@ def _told(save: Save, held: bool) -> list[Said]:
     return [*(scene.lines if scene else ()), *last.coming_home, *ended, *top, *(() if held else last.talk), *book]
 
 
+def _done(save: Save, catalogue: Catalogue, card: CardId) -> bool:
+    record, state = catalogue.cards[card], save.economy.cards.get(card)
+    return record.stages is not None and state is not None and state.stage >= record.stages
+
+
 def _card_on(save: Save, catalogue: Catalogue, facts: Facts, card: CardId) -> bool:
     record, state = catalogue.cards[card], save.economy.cards.get(card)
-    done = record.stages is not None and state is not None and state.stage >= record.stages
-    return not done and (facts.holds(record.when) or state is not None and state.trip is not None)
+    return not _done(save, catalogue, card) and (facts.holds(record.when) or state is not None and state.trip is not None)
 
 
 def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], questions: Set[str], told: list[Said], held: bool) -> Iterator[str]:
@@ -166,6 +170,9 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
         for fact, step in {name for when in catalogue.cards[CardId(card)].needs.values() for name in reads(when)}:
             if fact is Fact.DONE:   # what the card waits for is named as the old game has it, on screen or not
                 yield from (f"{name} ×{{n}} · have {{have}}" for name in _held(catalogue, facts, f"card:{step}", held))
+    for card in catalogue.cards.values():
+        if _done(save, catalogue, card.id) and (not card.passes or card.again is Again.TAP):   # the Book's list of what the player finished (587)
+            yield from _held(catalogue, facts, f"card:{card.id}", held)
     for q in questions:
         yield from _held(catalogue, facts, f"card:{q}", held)
         asked = catalogue.questions[OfferId(q)]

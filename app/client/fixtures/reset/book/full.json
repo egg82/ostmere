@@ -1837,7 +1837,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "21a70a3c6a9c6a88",
+   "revision": "11d62564f63f8c43",
    "new_page_ids": [
     "j200",
     "j201",
@@ -2548,6 +2548,18 @@
     "text": "Chronicle"
    },
    {
+    "word": "heading/done_cards",
+    "text": "Done"
+   },
+   {
+    "word": "heading/notes",
+    "text": "Notes"
+   },
+   {
+    "word": "notes_empty",
+    "text": "No notes yet."
+   },
+   {
     "word": "new_pages",
     "text": "{n} new pages"
    },
@@ -2558,10 +2570,6 @@
    {
     "word": "all_read",
     "text": "You've read every page."
-   },
-   {
-    "word": "first_new",
-    "text": "Read the first new page"
    },
    {
     "word": "journal_empty",

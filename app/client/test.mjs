@@ -50,6 +50,7 @@ for (const file of files) {
   for (const handle of pending) realClear(handle);
   pending.clear();
   Object.defineProperty(performance, 'now', { value: realNow, writable: true, configurable: true });   // a file's own clock ends with it too
+  delete globalThis.ResizeObserver;
   console.log(`${xfail ? 'xfail' : 'ok'} ${file}`);
 }
 

@@ -49,6 +49,11 @@ assert.ok(all(p, ".leaf-head .book-new").length === 1, "the page says it is new"
 assert.deepEqual(events.filter((e) => e.name === "screen").at(-1)?.data["screen"], "book/j3");
 assert.ok(!JSON.stringify(events).includes("green"), "words in a report");
 
+// the parts stand in one row beside the title, over the open page too, and tapping one leaves the page
+assert.equal(one(p, ".book-head").children[0]!.textContent, "Book");
+assert.equal(all(p, ".book-head .book-parts").length, 1);
+assert.equal(one(p, '.book-part[aria-pressed="true"]').dataset["part"], "journal");
+
 // back is the front: how many are new, and each of them marked by name
 back(p);
 await wait(5);
@@ -77,8 +82,8 @@ assert.deepEqual(p.server.looked, ["j3", "j4", "f_p00", "f_p01", "w1"]);
 assert.equal(mark(p), "");
 back(p);
 await wait(5);
-assert.equal(one(p, ".book-read").textContent, "You've read every page.");
-assert.equal(all(p, ".first-new, .book-tally").length, 0);
+assert.equal(one(p, ".book-tally").textContent, "You've read every page.");
+assert.equal(all(p, ".first-new").length, 0);
 assert.deepEqual(marked(p), []);
 assert.ok(row);
 
@@ -92,6 +97,9 @@ assert.equal(p.server.books.length, 2);
 // a list is built once: the same nodes after a view that changes nothing of the Book
 p = await book(["book/read", "book/visit_words"]);
 await tab(p);
+assert.equal(title(p), null);
+assert.equal(one(p, '.book-part[aria-pressed="true"]').dataset["part"], "happened", "with nothing new it opens on the chronicle");
+await open(p, '.book-part[data-part="journal"]');
 const first = one(p, ".book-row");
 p.held.take(structuredClone(p.held.latest!));
 assert.equal(one(p, ".book-row"), first);
@@ -123,7 +131,7 @@ p = await book(undefined, (server) => { server.book = () => Promise.resolve({ ..
 await tab(p);
 back(p);
 await wait(5);
-assert.deepEqual(all(p, ".book-part").map((n) => n.dataset["part"]), ["journal", "people", "happened", "waiting"]);
+assert.deepEqual(all(p, ".book-part").map((n) => n.dataset["part"]), ["happened", "journal", "done", "people", "notes", "waiting"]);
 
 // words that don't come are asked for again when told to, and the tab still leads to the first new page
 let lost = 1;
@@ -151,3 +159,25 @@ await wait(5);
 assert.equal(all(p, ".book-row").length, 260);
 assert.equal(one(p, ".book-tally").textContent, `${full.length - 1} new pages`);
 assert.equal(p.server.books.length, 1);
+
+// the finished cards are a plain list of names, with nothing to tap
+p = await book();
+await tab(p);
+await open(p, '.book-part[data-part="done"]');
+assert.deepEqual(all(p, ".done-row").map((n) => n.textContent), words.chapters.find((c) => c.part === "done")!.pages.map((q) => q.title));
+assert.equal(all(p, ".book-body button").length, 0);
+
+// the notes are one running page, up as soon as their part is, read by being shown, and with no list to go back to
+const notes = words.chapters.find((c) => c.part === "notes")!.pages[0]!;
+p = await book(undefined, (server) => { const real = server.open; server.open = async () => { const got = structuredClone(await real()) as Wire["Shown"]; got.view.book.new_page_ids = [notes.page]; return got; }; });
+await tab(p, "town");
+assert.equal(mark(p), "1");
+await tab(p);
+assert.equal(one(p, '.book-part[aria-pressed="true"]').dataset["part"], "notes", "the first new page");
+assert.deepEqual(all(p, ".book-line").map((n) => n.textContent), notes.lines.map((l) => l.text));
+assert.deepEqual(p.server.looked, [notes.page]);
+assert.equal(all(p, ".book-bar .quiet-button").length, 0);
+await open(p, '.book-part[data-part="happened"]');
+await open(p, '.book-part[data-part="notes"]');
+assert.equal(all(p, ".book-line").length, notes.lines.length, "its part shows them at once");
+assert.equal(all(p, ".book-row").length, 0);

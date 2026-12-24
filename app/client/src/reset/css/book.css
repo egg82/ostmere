@@ -1,15 +1,14 @@
-/* The Book (book/): the parts as today's row of pages, a part's list, and one page over it. The journal's pages are in the
-   journal's hand on its parchment. */
+/* The Book (book/): its title and the parts in one row, as today's; under it the chronicle, a part's list, or one page. The
+   journal's pages are in the journal's hand on its parchment. */
 .book-screen { padding-bottom: 1rem; }
-.book-open { scroll-margin-top: var(--goal-h, 0px); scroll-margin-bottom: var(--bar-h, 0px); }
-.book-front { display: grid; grid-template-columns: minmax(0, 1fr); }
-.book-parts { display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin: 0 1rem; border-bottom: 1px solid var(--rule); }
-.book-part { min-height: 2.75rem; min-width: 2.75rem; padding: 0; cursor: pointer; font: inherit; text-align: left; color: var(--ink-dim); background: none; border: 0; }
+.book-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: 1.25rem; margin: 0 1rem .75rem; }
+.book-head > .screen-title { padding: .6rem 0; }
+.book-parts { display: flex; column-gap: 1.25rem; overflow-x: auto; scrollbar-width: none; }
+.book-parts::-webkit-scrollbar { display: none; }
+.book-tally { grid-column: 1 / -1; margin: 0; padding-top: .5rem; border-top: 1px solid var(--rule); font-size: var(--t-meta); color: var(--ink); }
+.book-part { flex: none; min-height: 2.75rem; min-width: 2.75rem; white-space: nowrap; padding: 0; cursor: pointer; font: inherit; text-align: left; color: var(--ink-dim); background: none; border: 0; }
 .book-part[aria-pressed="true"] { color: var(--ink-hi); box-shadow: inset 0 -2px 0 var(--ink-hi); }
 .book-count { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--ember-hot); }
-.book-counts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .5rem 1rem; }
-.book-counts > p { margin: 0; color: var(--ink-hi); }
-.book-counts > .first-new { max-width: 100%; }
 .book-body { padding: 0 1rem; }
 .book-empty { color: var(--ink-dim); }
 
@@ -17,9 +16,28 @@
 .book-row { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 3rem; padding: .35rem .5rem; box-sizing: border-box; cursor: pointer; font: inherit; font-size: var(--t-story); line-height: 1.3; text-align: left; color: var(--ink); background: none; border: 0; box-shadow: inset 0 -1px 0 var(--rule); }
 .book-row:hover { background: var(--press); }
 .book-row.new { color: var(--ink-hi); background: var(--raise); }
+.done-row { padding: .7rem 0; font-size: var(--t-story); line-height: 1.3; color: var(--ink); box-shadow: inset 0 -1px 0 var(--rule); overflow-wrap: anywhere; }
 .row-title { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .book-new { flex: none; font-size: var(--t-meta); font-weight: 500; color: var(--ember-hot); }
 :is(.book-part, .book-row):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+
+/* the chronicle, on today's look: a stretch of the spine a day, the newest bright, and each line over what brought it */
+.chron-all { box-sizing: border-box; height: calc(100dvh - var(--goal-h, 0px) - var(--bar-h, 0px) - 6.5rem); min-height: 8rem; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; padding: 0 1rem 0 1.4rem; }
+.chron-all:focus { outline: none; }
+.chron-all:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+.chron-days { margin: 0; padding: 0; list-style: none; }
+.chron-stretch { position: relative; padding: 0 0 .8rem 1.1rem; border-left: 1px solid var(--rule); }
+.chron-stretch::before { content: ""; position: absolute; left: -.33rem; top: .75rem; width: .6rem; height: .6rem; box-sizing: border-box; background: var(--bg); border: 1px solid var(--ink-dim); }
+.chron-stretch.newest { border-left-color: var(--ink-dim); }
+.chron-stretch.newest::before { background: var(--ink-hi); border-color: var(--ink-hi); }
+.v-title { margin: 0; padding: .55rem 0; font-size: var(--t-body); font-weight: 500; line-height: 1.2; word-spacing: .15em; color: var(--ink-dim); }
+.newest > .v-title { color: var(--ink-hi); }
+.chron-line { max-width: 40rem; margin: 0 0 .7rem; }
+.chron-text { margin: 0; font-size: var(--t-story); line-height: 1.4; color: var(--ink-hi); overflow-wrap: anywhere; }
+.chron-line.story > .chron-text { font-style: italic; }
+.chron-text > .book-who { color: var(--ink-dim); }
+.chron-cause { margin: .1rem 0 0; font-size: var(--t-meta); line-height: 1.3; color: var(--ink-dim); }
+.chron-cause::before { content: "↳" / ""; margin-right: .3em; }
 
 .book-leaf { margin: .75rem 1rem 1rem; }
 .leaf-head { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
@@ -50,6 +68,6 @@
 .book-lost { padding: 0 1rem; }
 @media (min-width: 48rem) {
   .book-bar { bottom: 0; }
-  .book-open { scroll-margin-bottom: 0; }
-  .book-open { scroll-margin-top: calc(var(--goal-h, 0px) + 3rem); }
+  .book-screen { scroll-margin-top: 3rem; }
+  .chron-all { height: calc(100dvh - var(--goal-h, 0px) - 3rem - 6.5rem); }
 }

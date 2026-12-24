@@ -1,7 +1,29 @@
 {
  "kind": "book",
- "revision": "75289fdd46c4028b",
+ "revision": "c11743da979e528c",
  "chapters": [
+  {
+   "part": "happened",
+   "title": "Chronicle",
+   "pages": [
+    {
+     "page": "said_0",
+     "title": "Day 2",
+     "lines": [],
+     "person": null,
+     "sketch": null,
+     "gone": []
+    },
+    {
+     "page": "said_1",
+     "title": "Day 3",
+     "lines": [],
+     "person": null,
+     "sketch": null,
+     "gone": []
+    }
+   ]
+  },
   {
    "part": "journal",
    "title": "Journal",
@@ -126,6 +148,20 @@
        "links": []
       }
      ],
+     "person": null,
+     "sketch": null,
+     "gone": []
+    }
+   ]
+  },
+  {
+   "part": "done",
+   "title": "Done",
+   "pages": [
+    {
+     "page": "done_c1",
+     "title": "Paint the mill door",
+     "lines": [],
      "person": null,
      "sketch": null,
      "gone": []
@@ -265,21 +301,36 @@
    ]
   },
   {
-   "part": "happened",
-   "title": "What happened",
+   "part": "notes",
+   "title": "Notes",
    "pages": [
     {
-     "page": "said_0",
-     "title": "Day 2",
-     "lines": [],
-     "person": null,
-     "sketch": null,
-     "gone": []
-    },
-    {
-     "page": "said_1",
-     "title": "Day 3",
-     "lines": [],
+     "page": "notes_2",
+     "title": "Notes",
+     "lines": [
+      {
+       "line": "xnotes_2_0",
+       "text": "The second coat goes on when the first is dry.",
+       "voice": "telling",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": []
+      },
+      {
+       "line": "xnotes_2_1",
+       "text": "Tap a tin to open it.",
+       "voice": "telling",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": []
+      }
+     ],
      "person": null,
      "sketch": null,
      "gone": []

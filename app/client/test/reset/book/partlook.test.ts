@@ -16,8 +16,10 @@ for (const [sent, shape] of [[words, "book-list"], [bare, "book-empty"]] as cons
   if (!parts()) { p.root.querySelector(".book-bar .quiet-button")!.click(); await until(parts); }   // it opens at the first new page
   const inHand = new Map(sent.chapters.map(({ part }) => {
     p.root.querySelector(`.book-part[data-part="${part}"]`)!.click();
-    if (part === "journal" || part === "happened") assert.ok(body(p).classList.contains(shape), `control: ${part} is a ${shape}`);
-    return [part, body(p).classList.contains("hand")] as const;
+    if (part === "journal") assert.ok(body(p).classList.contains(shape), `control: ${part} is a ${shape}`);
+    const up = p.root.querySelectorAll(".book-chronicle, .book-body, .book-open").filter((n) => !n.hidden);
+    assert.equal(up.length, 1, `${part}: one thing is up`);
+    return [part, up[0]!.querySelector(".hand") !== null] as const;
   }));
   assert.equal(inHand.get("journal"), true, shape);
   assert.deepEqual([...inHand].filter(([, hand]) => hand).map(([part]) => part), ["journal"], "and no other part has it");

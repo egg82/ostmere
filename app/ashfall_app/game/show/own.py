@@ -4,7 +4,7 @@ from collections.abc import Mapping
 
 from ...design.catalogue import Catalogue
 
-OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
+OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
              "heading/waiting", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "answer_cost", "answer_free",
              "have", "short_of", "answered", "change_for_now", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new_entry",
              "tab_work", "tab_town", "tab_map", "tab_book", "heading/here", "heading/stores_here", "heading/work_here",
@@ -21,7 +21,7 @@ OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling
              "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
              "heading/name_mix", "delete_mix", "delete_mix_sure", "new_mix", "first_mix", "mix_after", "delete_mix_ruled", "delete_yes", "delete_no",
              "heading/finished", "heading/still_waiting", "heading/lost",
-             "heading/book", "heading/happened", "new_pages", "new_page", "all_read", "first_new", "journal_empty", "people_empty", "happened_empty",
+             "heading/book", "heading/happened", "heading/done_cards", "heading/notes", "notes_empty", "new_pages", "new_page", "all_read", "journal_empty", "people_empty", "happened_empty",
              "heading/next_raid", "raid_where", "raid_takes", "raid_guard", "raid_unguarded", "raid_cost",
              "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
              "rules", "rule_under", "rule_over", "rule_season", "rule_else", "rule_passed",

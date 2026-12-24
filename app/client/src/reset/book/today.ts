@@ -1,5 +1,5 @@
-// The way to today's page of "What happened" from elsewhere on the page: the Book's tab comes up with that page open at its
-// end, and closing it goes back to where the player was.
+// The way to the chronicle from elsewhere on the page: the Book's tab comes up with it at its end, and Back from it goes to
+// where the player was.
 import { scrollPage, scrolled } from "../frame/scroll";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
@@ -12,7 +12,8 @@ export function openToday(ctx: ScreenContext, view: View): void {
   if (!hasBook(view)) return;
   const kept = keptOf(ctx.actions), tab = ctx.visited.tab, at = scrolled();
   const hand = document.activeElement as HTMLElement | null;
-  kept.toToday = true;
+  kept.toNewest();
+  kept.goes = true;
   kept.home = () => {
     ctx.visited.tab = tab;
     ctx.done();

@@ -1,23 +1,28 @@
 """What goes into the record of what happened (SC52): each line once, when it has been on screen, on the day it was told."""
 from collections import Counter
 from collections.abc import Iterable
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, fields, replace
 
 from ....design.catalogue import Catalogue
 from ....design.ids import BeatId
 from ....engine.core.ids import LineKey
 from ...known import Seam
 from ...save import Save
-from ...told import Spoken
+from ...told import Cause, DaySpoken, Spoken
 from .. import said
 from ..desk import desk
+from . import causes
 
 
 @dataclass(frozen=True)
 class Kept:
     day: int
     """The day the line is of, which the journal goes by too (Said.dawn)."""
-    line: Spoken
+    line: DaySpoken
+
+
+def _with(line: Spoken, cause: Cause | None) -> DaySpoken:
+    return DaySpoken(**{f.name: getattr(line, f.name) for f in fields(Spoken)}, cause=cause)
 
 
 def heard(save: Save, catalogue: Catalogue, seam: Seam) -> tuple[Save, tuple[Kept, ...]]:
@@ -40,7 +45,7 @@ def heard(save: Save, catalogue: Catalogue, seam: Seam) -> tuple[Save, tuple[Kep
         day = days[line.line].pop()
         if wanted[line.line]:   # the last ones: an earlier one with the same key is in the record
             wanted[line.line] -= 1
-            found.append(Kept(day, line))
+            found.append(Kept(day, _with(line, causes.of_line(d, line.line))))
     found.reverse()
     taken = Counter(x.line.line for x in found)
     left = list[LineKey]()
@@ -58,7 +63,9 @@ def read_out(save: Save, catalogue: Catalogue, beat: BeatId, seam: Seam) -> tupl
     if scene is None:
         return ()
     days = {s.line: s.dawn for s in scene.lines}
-    return tuple(Kept(days[x.line], x) for x in said.scene_lines(desk(save, catalogue, seam), scene) if x.text)
+    d = desk(save, catalogue, seam)
+    cause = causes.of_scene(d, beat)
+    return tuple(Kept(days[x.line], _with(x, cause)) for x in said.scene_lines(d, scene) if x.text)
 
 
 def dated(save: Save, lines: Iterable[Kept]) -> Save:

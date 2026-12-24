@@ -39,6 +39,21 @@ class Line(Wire):
     links: list[Link]
 
 
+class Cause(Wire):
+    to: LinkTo
+    """`card`, or `question` for an answer to it."""
+    id: Id
+    words: Words
+    """The card's name or the answer's button, as the line was said."""
+
+
+class DayLine(Line):
+    """A line of the chronicle."""
+
+    brought_by: Cause | None
+    """What brought it. Null: no card or answer did, or it is from before that was kept."""
+
+
 class TalkLine(Line):
     """A line of this visit's talk."""
 

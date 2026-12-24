@@ -261,7 +261,7 @@ class FakeDocument {
 export const fakeDocument = new FakeDocument();
 
 export function install(): void {
-  Object.assign(globalThis, { ResizeObserver: class { observe(): void { /* no layout here */ } disconnect(): void { /* nor kept */ } } });
+  if (typeof ResizeObserver === "undefined") Object.assign(globalThis, { ResizeObserver: class { observe(): void { /* no layout here */ } disconnect(): void { /* nor kept */ } } });
   const store = new Map<string, string>();
   const sessionStorage = {
     getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => { store.set(k, v); },

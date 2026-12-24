@@ -21,7 +21,7 @@ from ...game.actions import Action, Refusal, Why
 from ...game.save import Save, SaveFormatError, decode, encode
 from ...game.show.happened.record import Kept
 from ...game.show.seen import card_looks, pages_there, people_drawn
-from ...game.told import Spoken
+from ...game.told import DaySpoken
 from ..wall import game_now, wall_budget
 from .interface import ActionsLimited, Behind, NoTown, Now, Refused, Seen, Tried, TownUnavailable
 from . import record
@@ -164,7 +164,7 @@ class PgTowns:
                 raise TownUnavailable("this build can't read the save") from ex
         return row, Read(save, game_now(row.started_at, self._clock(), save.economy.time))
 
-    def day(self, account_id: int, day: int) -> tuple[Spoken, ...]:
+    def day(self, account_id: int, day: int) -> tuple[DaySpoken, ...]:
         with phase("day", account_id, day=day) as told:
             with unit.read(self._engine) as conn:
                 found = rows.said_on(conn, account_id, day)

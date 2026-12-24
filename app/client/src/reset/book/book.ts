@@ -1,54 +1,55 @@
-// The Book's tab (SC51, SC52, SC73): the front with its parts, or one page over it, which back closes. The tab's mark leads
-// straight to the first new page.
+// The Book's tab (SC51, SC52, SC73): the row of parts, and under it the chronicle, a part's list, or one page, which Back
+// closes. The tab leads to the first new page, and with none to the chronicle.
 import { scrollPage, scrolled } from "../frame/scroll";
 import { el } from "../../ui/dom";
 import { Layer } from "../../ui/back";
 import type { Tab, TabContext } from "../shell/home";
 import type { View } from "../shell/screen";
-import { front, type Front } from "./front";
-import { keptOf, type Kept } from "./kept";
+import { Chronicle } from "./chronicle";
+import { front } from "./front";
+import { head } from "./head";
+import { keptOf, type Kept, type Part } from "./kept";
 import { lost } from "./lost";
-import { over, type Over } from "./over";
+import { over } from "./over";
 
 class BookTab implements Tab {
   readonly node = el("div", "book-screen");
   private view: View | null = null;
   private readonly kept: Kept;
   private readonly layer = new Layer(() => { this.close(); });
-  private readonly front: Front;
-  private readonly over: Over;
+  private readonly head: ReturnType<typeof head>;
+  private readonly chronicle: Chronicle;
+  private readonly front: ReturnType<typeof front>;
+  private readonly over: ReturnType<typeof over>;
   private readonly lost: ReturnType<typeof lost>;
-  /** Today's page, to be shown at its end once its lines are on it. */
-  private toEnd: string | null = null;
 
   constructor(private readonly ctx: TabContext) {
     const kept = this.kept = keptOf(ctx.actions);
-    this.front = front(ctx, kept, { part: (part) => { kept.part = part; this.render(); ctx.recount(); }, open: (page) => { this.open(page); } });
+    this.head = head(ctx, kept, (part) => { this.toPart(part); });
+    this.chronicle = new Chronicle(ctx, kept, () => { this.close(); }, () => { this.sayLost(); });
+    this.front = front(ctx, kept, (page) => { this.open(page); });
     this.over = over(ctx, kept, () => { this.close(); }, () => { if (this.view && kept.page !== null) this.open(kept.next(this.view, kept.page)); });
     this.lost = lost(ctx, () => {
-      const day = kept.page !== null && kept.daysLost.has(kept.page) ? kept.page : null;
+      const words = kept.lost;
       kept.lost = false;
-      if (day !== null) this.askDay(day);
+      if (!words) this.chronicle.again();
       if (this.view) this.draw(this.view);
     });
-    this.node.append(this.lost.node, this.front.node, this.over.node);
+    this.node.append(this.head.node, this.lost.node, this.chronicle.node, this.front.node, this.over.node);
   }
 
   draw(view: View): void {
     this.view = view;
-    const out = this.kept.fetch(view);
-    void out?.then(() => { if (this.view === view && this.node.isConnected) this.arrived(view); });
+    void this.kept.fetch(view)?.then(() => { if (this.view === view && this.node.isConnected) this.arrived(view); });
     this.render();
-    if (!out && this.kept.toToday) this.showToday();
-    else this.freshen();
   }
 
-  /** The tab was tapped: to the first new page, and with none, out of the one that is open. */
   tapped(): void {
     if (!this.view) return;
     this.kept.home = null;
     const first = this.kept.unread(this.view)[0];
-    if (first === undefined) this.close();
+    this.kept.goes = first === undefined;
+    if (first === undefined) this.toPart("happened");
     else if (this.kept.find(first)) this.open(first);
     else this.kept.wantsFirst = true;
   }
@@ -69,43 +70,16 @@ class BookTab implements Tab {
       this.open(this.kept.unread(view)[0] ?? null);
     }
     this.render();
-    if (this.kept.toToday && !this.kept.lost) this.showToday();
     this.ctx.recount();
   }
 
-  private showToday(): void {
-    this.kept.toToday = false;
-    const page = this.kept.today();
-    if (page !== null) { this.open(page); return; }
-    // nothing has been said: the part, which says so
+  private toPart(part: Part): void {
     this.kept.home = null;
+    if (part === "happened") this.kept.toNewest();
+    this.kept.part = part;
     this.kept.page = null;
-    this.kept.part = "happened";
     this.render();
-  }
-
-  private askDay(page: string): void {
-    void this.kept.fetchDay(page).then(() => {
-      if (this.kept.page !== page || !this.node.isConnected) return;
-      this.render();
-      if (this.kept.daysLost.has(page)) { this.lost.node.scrollIntoView({ block: "nearest" }); return; }
-      this.atEnd();
-      this.toEnd = null;   // once: a line that comes later doesn't move the page
-    });
-  }
-
-  /** A line can come while today's page is up: it is asked for again with each view, and the new line stands at its end. The page
-   * doesn't move by itself. A day that got no answer waits to be told to try again. */
-  private freshen(): void {
-    const page = this.kept.page;
-    if (page === null || this.kept.daysLost.has(page)) return;
-    if (this.kept.find(page)?.chapter.part !== "happened") return;
-    if (page === this.kept.today() || !this.kept.days.has(page)) this.askDay(page);
-  }
-
-  private atEnd(): void {
-    if (this.toEnd === null || this.toEnd !== this.kept.page || !this.kept.days.has(this.toEnd)) return;
-    this.over.node.scrollIntoView({ block: "end" });
+    this.ctx.recount();
   }
 
   private open(page: string | null): void {
@@ -116,19 +90,15 @@ class BookTab implements Tab {
     this.kept.part = found.chapter.part;
     this.kept.page = found.page.page;
     this.render();
-    this.over.node.scrollIntoView({ block: "start" });   // the home screen's newest question and the rest stand above it
+    this.node.scrollIntoView({ block: "start" });   // the home screen's newest question and the rest stand above it
     this.node.querySelector<HTMLElement>(".leaf-title")?.focus({ preventScroll: true });
-    this.toEnd = found.page.page === this.kept.today() ? found.page.page : null;
-    if (found.chapter.part === "happened") this.askDay(found.page.page);
-    this.atEnd();
     this.ctx.recount();
   }
 
   private close(): void {
-    const closed = this.kept.page;
-    if (closed === null) return;
+    const closed = this.kept.page, home = this.kept.home;
+    if (closed === null && !home) return;
     const inHand = document.activeElement === document.body || this.node.contains(document.activeElement);
-    const home = this.kept.home;
     this.kept.home = null;
     this.kept.page = null;
     this.layer.set(false);
@@ -144,12 +114,28 @@ class BookTab implements Tab {
   private render(): void {
     const view = this.view;
     if (!view) return;
-    this.lost.show(this.kept.lost || (this.kept.page !== null && this.kept.daysLost.has(this.kept.page)));
-    const up = this.over.draw(view);
-    this.layer.set(up);
+    const { kept } = this, chapter = kept.chapter();
+    if (chapter?.part === "notes") kept.page = chapter.pages.at(-1)?.page ?? null;   // one page, which is the part
+    const up = this.over.draw(view), runs = !up && chapter?.part === "happened";
+    this.layer.set((up && chapter?.part !== "notes") || kept.home !== null);
+    this.head.draw(view);   // after the page, which is read by being drawn
     this.over.node.hidden = !up;
-    this.front.node.hidden = up;
-    if (!up) this.front.draw(view);
+    this.chronicle.node.hidden = !runs;
+    this.front.node.hidden = up || runs;
+    if (runs) this.chronicle.draw(view);
+    else if (!up) this.front.draw(view);
+    this.sayLost();
+    if (runs && kept.goes) this.arrive();
+  }
+
+  private arrive(): void {
+    this.kept.goes = false;
+    this.node.scrollIntoView({ block: "start" });
+    this.chronicle.focus();
+  }
+
+  private sayLost(): void {
+    this.lost.show(this.kept.lost || (!this.chronicle.node.hidden && this.kept.daysLost.size > 0));
   }
 }
 

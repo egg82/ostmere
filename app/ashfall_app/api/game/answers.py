@@ -10,7 +10,7 @@ from .base import At, Id, Rate, Wire, Words
 from .days import DayBar, MixGoal, Waste
 from .picture import Picture
 from .view import View, Word
-from .words import Chapter, Line
+from .words import Chapter, DayLine
 from .work import Block, Kept, Party
 
 
@@ -70,7 +70,7 @@ class DayShown(Wire):
 
     kind: Literal["day"]
     page_id: Id
-    lines: list[Line]
+    said: list[DayLine]
 
 
 class Problem(BaseModel):
