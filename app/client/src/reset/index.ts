@@ -35,6 +35,9 @@ import type { Server } from "./shell/server";
 import { Shell } from "./shell/shell";
 import { pageSound } from "./sound/sound";
 
+/** The longest the first view waits for the page's own faces. */
+const FACES_MS = 1500;
+
 /** Opens the save and shows it in `root`. */
 export async function start(root: HTMLElement, server: Server, art: Art, pages?: readonly ScreenRow[]): Promise<void> {
   initTelemetry();   // the server's config turns Umami off, as on today's page
@@ -45,7 +48,9 @@ export async function start(root: HTMLElement, server: Server, art: Art, pages?:
   new Shell(root, held, actions, art, pages);
   pageSound(held);
   keepUp(held, actions);
-  // What a job said is measured as the first view is drawn: in the wrong face it would not be the page's own rows.
-  await Promise.allSettled(["400", "italic 400", "500"].map((face) => document.fonts.load(`${face} 1em "Alegreya Sans"`)));
+  // What a job said is measured as the first view is drawn: in the wrong face it would not be the page's own rows. A slow line
+  // doesn't hold the game up for it.
+  const faces = Promise.allSettled(["400", "italic 400", "500"].map((face) => document.fonts.load(`${face} 1em "Alegreya Sans"`)));
+  await Promise.race([faces, new Promise((r) => { window.setTimeout(r, FACES_MS); })]);
   await actions.open();
 }
