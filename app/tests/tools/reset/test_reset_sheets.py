@@ -820,6 +820,7 @@ CLAY: Record = {"id": "clay", "kind": "item"}
     ({"skill": "juggling"}, {}, "no skill called juggling"),
     ({"pool": "i-1/r_gone"}, {}, "no rate called i-1/r_gone"),
     ({"retired_by": "seen:K99"}, {}, "no seen called 'K99'"),
+    ({"out_of": "clay"}, {}, "no count called clay"),
     ({"says_left": {"when": "always", "word": "clay"}}, {}, "thins nothing"),
     ({"thins": {"bank": 24}, "says_left": {"when": "always", "word": "clay"}}, {}, "no word called clay"),
     ({"thins": {"bank": 24}, "says_left": {"when": "seen:K98", "word": "clay"}}, {}, "no seen called 'K98'"),

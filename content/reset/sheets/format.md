@@ -73,7 +73,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `"on_board"` is on the state of everybody whose death is one of the town's. When the state turns `dead`, by whatever sets it, the list of the town's dead gets one row: `named`, or `nameless` where nobody knew the name.
   The marks on Lucy's board are the rows, and the marks with names are the rows with one. No other death adds to it, nor does a mark cut for somebody alive.
 - `"mark_of": "<person>"` on a flag says whose lasting mark it is. `r_mark_odds` counts these and no other hurt, on every card with outcomes and a party, except where the card's own odds read the flag.
-- `"nightly": {"when", "stones"}` takes that many stones each night while its `when` holds, and the state is whether there were too few.
+- A state has its `start` from the first moment of the game, whichever stretch it is in, and nothing sets it again as that stretch opens. A save from before the state was written gets it as it is loaded.
+- `"nightly": {"when", "stones"}` takes that many stones each night while its `when` holds, and the state is whether there were too few. They come out of the store first and the rest out of `heap`. With too few in both together, none are taken.
 - `sets` gives a state a value, and `"+1"` adds to a count. `null` leaves a flag or a choice with no value, as it was before anything set it.
 - `"hushes": true` is for a state that puts the player where the town's daily talk can't reach them. While it holds, no chatter, nag,
   journal or screen line plays, and the coming-home scene says only `seq` 3. They play later, if they still hold.
@@ -307,6 +308,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
   A mix with nothing else in it stays the running mix. Its hands go to the town's cards, and the player's stay idle.
   Freed hands are handed on once, and only to cards that nothing holds back. A card that is held back keeps its pace even if they feed the store it waits for: what they make builds up there, and the card goes back to its whole draw at the combined hour. If handing on empties or fills another store, the cards on it slow down and what that frees is idle.
   All of this is worked out again from the start whenever a store runs out, fills or reaches the hour, a card ends or a mix changes.
+- `out_of` on a standing card names the count that the first thing in its `makes` is carried out of, one for one. What won't fit in a full store stays there, and the card goes on. It never carries more than is left. Once there is too little, its own `when` ends it.
 - `thins` on a standing card counts something down that it never stops for: one of `near_trees` for every 24 it makes, down to none. A line about it isn't shown once none are left.
   `says_left` beside it is `{"when", "word"}`: while its `when` holds and any are left, the card says how many with that word, an id of the kind `state` in `ui-words.jsonl`.
 - `slots` on a standing card's `crew` is the most people who can work on it at once, for each thing `per` names. A `face` is an ore face that its card has opened (`first_face`, then `sump`), lit or dark. The rest of their hands go to the rest of the mix.
