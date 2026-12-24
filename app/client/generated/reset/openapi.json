@@ -2336,6 +2336,7 @@
           "ground",
           "ground_light",
           "standing",
+          "cover",
           "flame",
           "light"
         ],

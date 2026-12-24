@@ -11,6 +11,7 @@ from collections.abc import Callable, Sequence
 from PIL import Image, ImageDraw
 
 from draw import kit
+from pieces.forms.covers import blown_cover, fog_covers, star_cover
 from pieces.forms.drawn import (
     blown, cracked, dunes, flame, fog, glow, loop, marks, over, painted, patch, plume, ridges, silhouettes, sky, speckle, trodden,
     wave)
@@ -64,8 +65,9 @@ def straight_smoke(_: Sequence[Image.Image]) -> States:
 
 def clear_night_sky(_: Sequence[Image.Image]) -> States:
     soft = painted(20, 7, lambda x, y: ((10, 12, 20), 110) if math.hypot((x - 9.5) / 10, (y - 3) / 3.5) < 1 else None)
+    wide = kit.resize(soft, (44, 11))
     return loop("few_stars", sky(160, 64, 14)) | loop("stars", sky(160, 64, 130)) | {
-        "shadow": soft, "wide_shadow": kit.resize(soft, (44, 11))}
+        "shadow": soft, "wide_shadow": wide} | star_cover(wide)
 
 
 def frost_and_rime(_: Sequence[Image.Image]) -> States:
@@ -126,7 +128,7 @@ def thin_smoke(_: Sequence[Image.Image]) -> States:
 
 
 def fog_layers(_: Sequence[Image.Image]) -> States:
-    return loop("thick", fog(96, 48, 250, 23)) | loop("thin", fog(96, 40, 120, 24)) | loop("shapes", fog(96, 40, 190, 25, silhouettes()))
+    return loop("thick", fog(96, 48, 250, 23)) | loop("thin", fog(96, 40, 120, 24)) | loop("shapes", fog(96, 40, 190, 25, silhouettes())) | fog_covers()
 
 
 def steam(_: Sequence[Image.Image]) -> States:
@@ -135,7 +137,7 @@ def steam(_: Sequence[Image.Image]) -> States:
 
 
 def blown_ash(_: Sequence[Image.Image]) -> States:
-    return loop("blown", blown(96, 64, 46, 27))
+    return loop("blown", blown(96, 64, 46, 27)) | blown_cover()
 
 
 def hot_pool(parts: Sequence[Image.Image]) -> States:
