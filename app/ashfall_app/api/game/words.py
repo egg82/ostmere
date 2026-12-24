@@ -117,6 +117,8 @@ class Ended(Wire):
     """When it ended. With the card, which end this is."""
     unheard: bool
     """In the opening: the page hasn't said it has shown the words (LookRequest.talk_ids)."""
+    left_undone: bool
+    """The job has stages still to do, so it isn't finished."""
 
 
 class Beside(Wire):

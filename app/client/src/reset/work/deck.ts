@@ -10,11 +10,12 @@ import type { Looked } from "./looked";
 import { Slots } from "./slots";
 
 type Group = NonNullable<Card["group"]>;
-const GROUPS: readonly { group: Group; word: "heading/new" | "heading/under_way" | "heading/could_start" }[] = [
-  { group: "changed", word: "heading/new" }, { group: "under_way", word: "heading/under_way" }, { group: "could_start", word: "heading/could_start" },
+/** The goal's own card stands ahead of the three groups, under no heading (SC24). */
+const GROUPS: readonly { group: Group; word: "heading/new" | "heading/under_way" | "heading/could_start" | null }[] = [
+  { group: "goal", word: null }, { group: "changed", word: "heading/new" }, { group: "under_way", word: "heading/under_way" }, { group: "could_start", word: "heading/could_start" },
 ];
 function section({ group, word }: (typeof GROUPS)[number]) {
-  const box = el("section", `work-group ${group}`);
+  const box = el("section", word ? `work-group ${group}` : "work-goal");
   const title = el("h2", "group-title");
   const list = el("ul", "card-list");
   const gone = el("ul", "card-list gone");
@@ -45,6 +46,7 @@ export class Deck {
   /** Where a card goes as the page is opened: one that is news this visit, or whose job has just ended, with the news.
    *  In the opening all stand together, as on today's page. */
   private groupOf(c: Card, view: View): Group {
+    if (c.group === "goal") return "goal";
     if (view.opened !== null) return "could_start";
     if (this.looked.of(c.card).size > 0 || (view.ended.some((e) => e.card === c.card) && !going(view, c))) return "changed";
     return c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start";
@@ -77,8 +79,8 @@ export class Deck {
       const mine = stand.get(g.group)!;
       g.gone.replaceChildren(...(g.group === "changed" && !opening ? goneNodes(ctx, { ...view, ended: view.ended.filter((e) => !next.has(e.card)) }) : []));
       const n = mine.length + g.gone.childElementCount;
-      g.title.replaceChildren(ctx.word(g.word), " ", el("span", "group-n", String(n)));
-      g.title.hidden = opening;
+      g.title.replaceChildren(...(g.word ? [ctx.word(g.word), " ", el("span", "group-n", String(n))] : []));
+      g.title.hidden = opening || g.word === null;
       g.box.hidden = n === 0;
       place(g.list, mine.map((id) => next.get(id)!.node));
     }

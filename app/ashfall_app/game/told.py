@@ -149,6 +149,8 @@ class EndedView:
     """When it ended, in seconds since the save began."""
     unheard: bool = False
     """The page hasn't said it has shown its words."""
+    left_undone: bool = False
+    """The job has stages still to do, so it isn't finished (SC24)."""
 
 
 @dataclass(frozen=True)

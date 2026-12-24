@@ -7,8 +7,9 @@ from ...design.conditions import Facts
 from ...design.ids import PLAYER, PersonId
 from ...design.records import HOME_SEQ, Beat, HomePart
 from ...design.sides import point
+from ...economy.cards import state_of
 from ...economy.loop import Loop
-from ...economy.stages import unlisted
+from ...economy.stages import finished, unlisted
 from ...story.lines import called as story_called
 from ...story.reading import Working
 from ...story.state import Said, Scene
@@ -118,7 +119,7 @@ def ended(d: Desk) -> tuple[EndedView, ...]:
         lines = {s.line for s in e.result.lines}
         out.append(EndedView(e.result.finish.card, e.result.finish.outcome, all_spoken(d, e.result.lines),
                              tuple(HurtView(h.person, h.bed_until, h.work_until) for h in e.hurts), e.replaced,
-                             e.result.finish.at, bool(owed & lines)))
+                             e.result.finish.at, bool(owed & lines), card.stages is not None and not finished(state_of(d.save.economy, card.id), card)))
         owed -= lines
     return tuple(reversed(out))
 

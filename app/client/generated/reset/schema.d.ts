@@ -531,7 +531,7 @@ export interface components {
          * @description The work page's three (SC22).
          * @enum {string}
          */
-        CardGroup: "changed" | "under_way" | "could_start";
+        CardGroup: "changed" | "under_way" | "could_start" | "goal";
         /** CardPart */
         CardPart: {
             /**
@@ -799,6 +799,11 @@ export interface components {
              * @description In the opening: the page hasn't said it has shown the words (LookRequest.talk_ids).
              */
             unheard: boolean;
+            /**
+             * Left Undone
+             * @description The job has stages still to do, so it isn't finished.
+             */
+            left_undone: boolean;
         };
         /**
          * ErrorCode

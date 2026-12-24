@@ -35,12 +35,18 @@ def looked(save: Save, stage: int = 0) -> Save:
 
 def test_it_is_on_tasks_with_its_text_in_sight_and_another_like_it_is_at_its_place() -> None:
     kept, said = book(WHY), book(replace(WHY, on_tasks=True))
-    assert [stands(made, looked(start(made))) for made in (kept, said)] == [(None, False, ()), (CardGroup.COULD_START, True, ())]
+    assert [stands(made, looked(start(made))) for made in (kept, said)] == [(None, False, ()), (CardGroup.GOAL, True, ())]
 
 
 def test_it_is_news_when_what_it_says_has_moved_on() -> None:
     save = looked(start(made := book(replace(WHY, on_tasks=True))), stage=1)
-    assert stands(made, save) == (CardGroup.CHANGED, True, (CardChange.NEW_STAGE,))
+    assert stands(made, save) == (CardGroup.GOAL, True, (CardChange.NEW_STAGE,))
+
+
+def test_nothing_is_offered_on_it() -> None:
+    made = book(replace(WHY, on_tasks=True))
+    card, = (c for c in view(start(made), made).cards if c.card == WHY.id)
+    assert (card.mixable, card.queue_as, card.one_tap, card.opens_at) == (False, None, None, None)
 
 
 def test_one_card_of_the_sheets_does(made: Catalogue) -> None:
