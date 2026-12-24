@@ -7,7 +7,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import { idleOf, keyOf, refOf, WHOLE, type Part, type Ref } from "./shares";
 
 type Preview = Wire["Preview"];
-type Moving = { rate: number; fills_at: number | null; empties_at: number | null };
+type Moving = { rate: number; fills_at: number | null; empties_at: number | null; untimed?: boolean };
 
 /** "4.2", never "0" for a share there is. */
 export const percent = (bp: number): string => String(bp > 0 ? Math.max(0.1, Math.round(bp / 10) / 10) : 0);
@@ -22,6 +22,7 @@ function untilText(ctx: ScreenContext, store: View["stores"][number], s: Moving,
   const have = heldAt(store.now!, ctx.now());
   if (store.cap !== null && have >= store.cap && s.rate >= 0) return ctx.word("full");
   if (have <= 0 && (s.rate < 0 || s.rate === 0 && s.fills_at === null)) return ctx.word("store_empty");
+  if (s.untimed) return "";
   const full = s.rate > 0 || s.rate === 0 && (s.empties_at === null || s.fills_at !== null);
   let at = full ? s.fills_at : s.empties_at;
   if (at === null) {
@@ -40,7 +41,7 @@ export function storeLines(ctx: ScreenContext, view: View, after: Preview | null
   const lines = view.stores.filter((s) => s.rated).map((s): StoreLine => {
     if (!s.now) return { id: s.store, name: s.name, now: ctx.word("not_counted"), after: null, until: "", way: "uncounted", changed: false };
     const then = after?.stores_after.find((a) => a.store === s.store);
-    const was: Moving = { rate: s.now.rate, fills_at: s.fills_at, empties_at: s.empties_at };
+    const was: Moving = { rate: s.now.rate, fills_at: s.fills_at, empties_at: s.empties_at, untimed: s.untimed };
     const as = then ?? was, hourly = rateWriter(s, as.rate);
     return {
       id: s.store, name: s.name, now: hourly(was.rate), after: then ? hourly(then.rate) : null, until: untilText(ctx, s, as, then ? after!.until_at : ctx.now()),

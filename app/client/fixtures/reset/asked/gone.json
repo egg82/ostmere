@@ -519,7 +519,8 @@
     ],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s01",
@@ -552,7 +553,8 @@
     ],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s02",
@@ -585,7 +587,8 @@
     ],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s03",
@@ -613,7 +616,8 @@
     ],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s04",
@@ -646,7 +650,8 @@
     ],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s05",
@@ -679,7 +684,8 @@
     ],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s06",
@@ -721,7 +727,8 @@
      }
     ],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s07",
@@ -757,7 +764,8 @@
     ],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    }
   ],
   "skills": [

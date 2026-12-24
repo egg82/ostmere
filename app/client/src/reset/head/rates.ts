@@ -29,12 +29,13 @@ export function rateWriter(store: Store, then = store.now?.rate ?? 0): (rate: nu
   };
 }
 
-/** Null: it is steady, nothing stops it, or nobody has counted it. */
+/** Null: it is steady, nothing stops it, its rate is about to change, or nobody has counted it. */
 export function lasts(ctx: ScreenContext, store: Store): Lasts | null {
   if (!store.now) return null;
   const now = ctx.now(), have = heldAt(store.now, now);
   if (store.cap !== null && have >= store.cap) return { text: ctx.word("full"), shape: "full" };
   if (have <= 0) return { text: ctx.word("store_empty"), shape: "empty" };
+  if (store.untimed) return null;
   if (store.empties_at !== null) return { text: ctx.word("empties", { d: span(store.empties_at - now) }), shape: "falling" };
   if (store.fills_at !== null) return { text: ctx.word("fills", { d: span(store.fills_at - now) }), shape: "rising" };
   return null;

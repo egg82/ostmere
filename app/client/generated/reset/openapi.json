@@ -5410,6 +5410,11 @@
             },
             "title": "Went Out",
             "type": "array"
+          },
+          "untimed": {
+            "description": "Its rate is about to change, so the page says no time of when it fills or empties.",
+            "title": "Untimed",
+            "type": "boolean"
           }
         },
         "required": [
@@ -5425,7 +5430,8 @@
           "made_by",
           "split",
           "rated",
-          "went_out"
+          "went_out",
+          "untimed"
         ],
         "title": "Store",
         "type": "object"
