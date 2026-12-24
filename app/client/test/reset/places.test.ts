@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import type { FakeEl } from "../fake-dom";
-import { page, payload, wait, type Page } from "./page";
+import { changed, page, payload, wait, type Page } from "./page";
 
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
 const tabs = (p: Page): string[] => all(p, ".tab").filter((t) => !t.hidden).map((t) => t.dataset["tab"]!);
@@ -44,7 +44,8 @@ assert.deepEqual(all(p, ".to-person").map((n) => n.dataset["owner"]), hard.days.
 
 // the map's tab: every place and no page under them; a row opens the place's page over the tabs, and Back is the map as it was
 tab(p, "map").click();
-assert.deepEqual(all(p, ".place-row").map((r) => r.dataset["place"]), hard.places.map((x) => x.place));
+// those that are finished stand under the rest, so their whole line breaks no row of the others
+assert.deepEqual(all(p, ".place-row").map((r) => r.dataset["place"]), [false, true].flatMap((done) => hard.places.filter((x) => (x.became !== null) === done).map((x) => x.place)));
 assert.equal(row(p, "l1").querySelector(".news")!.textContent, "New");
 assert.equal(p.root.querySelector(".places-tab .place-page"), null);
 await open("l1");
@@ -95,3 +96,17 @@ stores().click();
 await wait();
 assert.equal(stores().querySelector(".news"), null);
 assert.deepEqual(p.server.looked.filter((x) => opened.includes(x)), opened);
+
+// a card looked at on a place's page leaves the count on Tasks then, though no other view has come
+p = await page(["place/hard"], (server) => {
+  const first = server.open;
+  server.open = async () => changed(await first(), (v) => ({ ...v, cards: v.cards.map((c) => (c.card === "c02" ? { ...c, changes: ["new"] as const } : c)) }) as Wire["View"]);
+});
+const count = (): string => tab(p, "work").textContent;
+assert.equal(count(), "Tasks2 New", "the card and the newest question");
+tab(p, "map").click();
+await open("l1");
+all(p, ".place-page .card-more").find((h) => h.dataset["card"] === "c02")!.click();
+assert.deepEqual(p.server.looked.filter((x) => x === "c02"), ["c02"]);
+await back();
+assert.equal(count(), "Tasks1 New");

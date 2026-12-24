@@ -161,7 +161,7 @@ export class Frame {
     this.low.hidden = held.length === 0;
     const at = `${tab}/${place}`;
     if (at !== this.at) { this.at = at; this.stores.left(); }
-    this.stores.draw("", false, held, view);
+    this.stores.draw("", false, held);
     // in front of the player, so each is New until another tab or place is up
     if (tab !== null && !WIDE_TABS.includes(tab) && !this.telling && window.matchMedia(LOW_UNDER_SCENE).matches) this.ctx.fresh.openAll(held.map((s) => [s.store, s.new]));
     this.skills.draw(view);
