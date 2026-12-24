@@ -574,6 +574,13 @@ export interface components {
              */
             later: boolean;
         };
+        /** Count */
+        Count: {
+            /** Have */
+            have: number;
+            /** Of */
+            of: number;
+        };
         /**
          * Day
          * @description One person's or crew's row.
@@ -689,6 +696,8 @@ export interface components {
             text: components["schemas"]["Words"];
             /** Links */
             links: components["schemas"]["Link"][];
+            /** Tallies */
+            tallies: components["schemas"]["Count"][];
         };
         /** Guard */
         Guard: {

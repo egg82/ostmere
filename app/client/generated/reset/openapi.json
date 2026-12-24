@@ -1713,6 +1713,25 @@
         "title": "Coming",
         "type": "object"
       },
+      "Count": {
+        "additionalProperties": false,
+        "properties": {
+          "have": {
+            "title": "Have",
+            "type": "integer"
+          },
+          "of": {
+            "title": "Of",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "have",
+          "of"
+        ],
+        "title": "Count",
+        "type": "object"
+      },
       "Day": {
         "additionalProperties": false,
         "description": "One person's or crew's row.",
@@ -2045,11 +2064,19 @@
             },
             "title": "Links",
             "type": "array"
+          },
+          "tallies": {
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "title": "Tallies",
+            "type": "array"
           }
         },
         "required": [
           "text",
-          "links"
+          "links",
+          "tallies"
         ],
         "title": "Goal",
         "type": "object"

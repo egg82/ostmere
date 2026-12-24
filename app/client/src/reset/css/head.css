@@ -8,6 +8,8 @@ html { scroll-padding-top: var(--goal-h, 0px); }
 .goal-line { position: relative; display: flex; align-items: center; flex: 1 1 0; min-width: 0; min-height: 2.75rem; margin: 0; padding: .3rem 1rem; box-sizing: border-box; border: 0; text-align: left; font: inherit; font-style: italic; line-height: 1.35; color: var(--ink-hi); background: transparent; }
 button.goal-line, .goal-way, .head-tile, .store-rate { cursor: pointer; }
 .goal-text { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.goal-count { flex: none; padding-left: .5rem; font-style: normal; font-variant-numeric: tabular-nums; color: var(--ink-dim); }
+.goal-count:empty { display: none; }
 .goal-bar.open { flex-wrap: wrap; }
 .goal-bar.open .goal-text { white-space: normal; }
 .goal-bar.open > .goal-line { flex-basis: 100%; max-height: 50dvh; overflow-y: auto; }

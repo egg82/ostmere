@@ -12,6 +12,12 @@
      "id": "l1",
      "words": "the mill door"
     }
+   ],
+   "tallies": [
+    {
+     "have": 1,
+     "of": 3
+    }
    ]
   },
   "landings": [],
@@ -2873,7 +2879,7 @@
    },
    {
     "word": "retired_mix",
-    "text": "{card} is no longer done, so this mix can't run."
+    "text": "{card} is no longer done, so this mix can't run. Take it out and the mix runs again."
    },
    {
     "word": "heading/stores",

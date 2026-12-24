@@ -6,7 +6,8 @@
   "town": "Lower Example",
   "goal": {
    "text": "Get the mill door painted, both sides and the edges, before the rain comes in off the quay and somebody has to stand there holding a blanket over it again.",
-   "links": []
+   "links": [],
+   "tallies": []
   },
   "landings": [],
   "season": {
@@ -1300,7 +1301,7 @@
    },
    {
     "word": "retired_mix",
-    "text": "{card} is no longer done, so this mix can't run."
+    "text": "{card} is no longer done, so this mix can't run. Take it out and the mix runs again."
    },
    {
     "word": "heading/stores",
