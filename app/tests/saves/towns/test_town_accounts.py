@@ -57,3 +57,10 @@ def test_two_towns_are_never_made_one(conn: Connection):
     here, there = account(conn, 1), account(conn, 1)
     assert joined(conn, here, there) == "full"
     assert owners(conn) == [here, there]
+
+
+def test_a_joined_towns_journal_goes_with_it(conn: Connection):
+    here, there = account(conn, 1), account(conn, None)
+    towns.keep(conn, here, [(1, "x")])
+    assert joined(conn, here, there) == "joined"
+    assert towns.said_on(conn, there, 1) == ["x"]

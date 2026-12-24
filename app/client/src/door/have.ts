@@ -16,8 +16,12 @@ export function showFramed(): void {
   box.hidden = false;
 }
 
+/** What a join box does with what was typed; `say` shows a refusal's line, or clears it. */
+export type Send = (typed: string, say: (refused: Refused | null) => void) => void;
+
 /** The front page's two join boxes (index.html #have); a join link's code opens the first, filled. */
-export function wireHave(api: GameApi, join: string | null): void {
+export function wireHave(api: GameApi, join: string | null,
+  send: Send = (typed, say) => { void joinWith(api, typed).then(say); }): void {
   const have = document.getElementById("have");
   if (!have) return;
   have.hidden = false;
@@ -39,7 +43,7 @@ export function wireHave(api: GameApi, join: string | null): void {
       e.preventDefault();
       const typed = input.value.trim();
       say(null);
-      if (typed) void joinWith(api, typed).then(say);
+      if (typed) send(typed, say);
     });
   }
   const code = document.getElementById("join-code");
