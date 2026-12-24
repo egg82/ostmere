@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import type { FakeEl } from "../fake-dom";
-import { page, payload, wait, type Page } from "./page";
+import { openSheetOf, page, payload, wait, type Page } from "./page";
 
 type Shown = Wire["Shown"];
 const hard = payload<Shown>("place/hard");
@@ -45,7 +45,7 @@ Object.assign(window, { umami: { track: (name: string, data: Record<string, unkn
 for (const back of [phoneBack, () => button(p)]) {
   head(p, "c03").click();
   scroll(300);
-  const sheet = card(p, "c03").querySelector("dialog")!;
+  const sheet = openSheetOf(p);
   assert.equal(sheet.open, true);
   named(p, ".sheet-at", placeName("l1")).click();
   await wait(10);
@@ -54,8 +54,8 @@ for (const back of [phoneBack, () => button(p)]) {
   assert.equal(scroll(), 0);
   const there = one(p, '.visit-page .card-more[data-card="c03"]');   // its tile and its sheet on the place's own page
   there.click();
-  assert.equal(all(p, ".visit-page .card-place .way, .visit-page .sheet-at .way").length, 0, "a place's own page doesn't lead to itself");
-  there.parentElement!.querySelector(".sheet-actions button")!.click();
+  assert.equal(all(p, ".visit-page .card-place .way").length + openSheetOf(p).querySelectorAll(".sheet-at .way").length, 0, "a place's own page doesn't lead to itself");
+  openSheetOf(p).querySelector(".sheet-actions button")!.click();
   await wait(10);
   await back();
   assert.equal(all(p, ".visit-page").length, 0);
@@ -148,7 +148,8 @@ assert.ok(seen.some((d) => d["screen"] === `question/${q1.question}` && d["from"
 const bare: Shown = { ...worded, view: { ...worded.view, places: worded.view.places.filter((x) => x.place === "town") } };
 p = await open(["place/hard"], bare);
 head(p, "c03").click();
-assert.ok(card(p, "c03").textContent.includes(placeName("l1")) && card(p, "c03").textContent.includes("Ask at the quay first."));
-assert.equal(card(p, "c03").querySelectorAll(".card-place .way, .sheet-at .way, .card-words .way, .on-it .way").length, 0);
+const words = openSheetOf(p).textContent;
+assert.ok(words.includes(placeName("l1")) && words.includes("Ask at the quay first."));
+for (const there of [card(p, "c03"), openSheetOf(p)]) assert.equal(there.querySelectorAll(".card-place .way, .sheet-at .way, .card-words .way, .on-it .way").length, 0);
 head(p, "c01").click();
-assert.equal(card(p, "c01").querySelectorAll(".sheet-at .way").length, 1, "control: the town has a page");
+assert.equal(openSheetOf(p).querySelectorAll(".sheet-at .way").length, 1, "control: the town has a page");

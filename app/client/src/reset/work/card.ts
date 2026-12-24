@@ -1,5 +1,4 @@
 // One card: today's tile, which a tap starts (SC23), and a sheet over the page for what the tile has no room for.
-import { openSheet } from "../../ui/back";
 import { el, setText } from "../../ui/dom";
 import { HUES, hueOf } from "../mixes/bar";
 import type { ScreenContext, View } from "../shell/screen";
@@ -10,6 +9,7 @@ import { timeBar } from "./bar";
 import type { Card } from "./facts";
 import { canTap, isRow, tileTap } from "./go";
 import type { Looked } from "./looked";
+import { openOver } from "./onesheet";
 import { PARTS, type Part } from "./parts";
 import { countOf, footOf, mixHue, needsOf, ring, STATES, stateOf } from "./tile";
 
@@ -131,7 +131,7 @@ export class CardRow {
     }
     this.looked.opened(this.id);
     this.redraw();
-    openSheet(this.sheet);
+    openOver(this.node, this.sheet);
   }
 
   /** Brings the tile into view and lets it glow (a link led here). The sheet stays shut, so one Back goes back. */
@@ -148,6 +148,7 @@ export class CardRow {
 
   private closed(): void {
     this.open = false;
+    this.node.append(this.sheet);
     this.more.setAttribute("aria-expanded", "false");
     this.move();
   }

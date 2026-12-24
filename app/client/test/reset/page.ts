@@ -90,3 +90,10 @@ export async function pressed(): Promise<void> {
   fakeDocument.body.dispatchEvent(new FakeEvent("click"));
   await wait(5);
 }
+
+/** The card's sheet that is open: it stands beside the page's columns, whatever becomes of its tile. */
+export function openSheetOf(p: Page): FakeEl {
+  const open = p.root.querySelectorAll(".game > .card-sheet");
+  if (open.length !== 1 || !open[0]!.modal) throw new Error(`${open.length} sheets stand open`);
+  return open[0]!;
+}

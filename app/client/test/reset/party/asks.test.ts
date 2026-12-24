@@ -5,11 +5,11 @@ import type { Wire } from "../../../src/api/reset";
 import { Forecast } from "../../../src/reset/mixes/forecast";
 import { Actions } from "../../../src/reset/shell/actions";
 import type { FakeEl } from "../../fake-dom";
-import { page, payload, wait, type Page } from "../page";
+import { openSheetOf, page, payload, wait, type Page } from "../page";
 
 const behind: Wire["CatchingUp"] = { kind: "catching_up", town: "Lower Example", picture: null, reached_at: 0, until_at: 1, own_words: payload<Wire["Shown"]>("quiet").view.own_words };
 const card = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === id)!.closest(".work-card")!;
-const open = async (p: Page, id: string): Promise<FakeEl> => { const c = card(p, id); c.querySelector(".card-more")!.click(); await wait(); return c; };
+const open = async (p: Page, id: string): Promise<FakeEl> => { const c = card(p, id); c.querySelector(".card-more")!.click(); await wait(); return openSheetOf(p); };
 const send = (c: FakeEl): FakeEl => c.querySelector(".party-foot")!.querySelector(".main-button")!;
 const note = (c: FakeEl): string => c.querySelector(".party-note")!.textContent;
 const row = (c: FakeEl, id: string): FakeEl => c.querySelectorAll(".candidate").find((b) => b.dataset["person"] === id)!;
@@ -29,7 +29,7 @@ assert.deepEqual([send(c).textContent, send(c).getAttribute("aria-disabled")], [
 server.open = () => { up = true; return opens(); };
 send(c).click();
 await wait(20);
-c = card(p, "c21");
+c = openSheetOf(p);
 assert.deepEqual([send(c).textContent, c.querySelectorAll(".outcome-n").every((n) => n.textContent.endsWith("%"))], ["Send Sunniva Attercliffe", true]);
 
 // until an answer has named the one who goes, the button names nobody
