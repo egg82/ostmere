@@ -11,6 +11,7 @@
 {"id": "t_stool_first", "when": "read_by_fire_running & done:make_stool & !done:build_fireback", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_stool_first"}
 {"id": "t_fireback_first", "when": "read_by_fire_running & done:build_fireback & !done:make_stool", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_fireback_first"}
 {"id": "t_settled", "when": "settled>=3", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_settled"}
+{"id": "t_evening", "when": "done:evening & !seen:t_nightfall", "lands": "now", "light": "dusk", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_evening"}
 {"id": "t_h1", "when": "stage:night>=1", "lands": "now", "light": "night", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_one.toml triggers t_h1"}
 {"id": "t_nightfall", "when": "stage:night>=1", "lands": "now", "light": "night", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_one.toml triggers t_nightfall"}
 {"id": "t_morning", "when": "stage:night>=20", "lands": "now", "light": "morning", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_one.toml triggers t_morning"}
