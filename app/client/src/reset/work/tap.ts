@@ -32,7 +32,11 @@ export function tapPart(ctx: ScreenContext): Part {
   const doing = new Doing(ctx, show, () => why ?? []);
   button.type = "button";
   node.append(button, doing.said);
-  button.addEventListener("click", () => { if (why === null) void doing.ask(run ?? { kind: "send", card, person_ids: [] }); });
+  button.addEventListener("click", () => {
+    if (why !== null) return;
+    if (run) void doing.ask(run, { card, put: "now" });
+    else void doing.ask({ kind: "send", card, person_ids: [] });
+  });
   return {
     node,
     said: doing.said,

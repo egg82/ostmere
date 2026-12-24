@@ -24,7 +24,9 @@ export function startWay(ctx: ScreenContext, started: (card: string) => void): {
     if (!shown || button.getAttribute("aria-disabled") === "true") return;
     tapFeedback();
     started(shown.card.card);
-    void doing.ask(runOnce(shown.view, shown.card) ?? { kind: "send", card: shown.card.card, person_ids: [] });
+    const run = runOnce(shown.view, shown.card);
+    if (run) void doing.ask(run, { card: shown.card.card, put: "now" });
+    else void doing.ask({ kind: "send", card: shown.card.card, person_ids: [] });
   });
   return {
     button,

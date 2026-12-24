@@ -1,10 +1,12 @@
 // The one way out: everything the player does goes through here, one request at a time, each with the count of the view it
 // was made against, or with the count of its turn where what it acts on reads the same by then (turn/unchanged.ts; going past a
-// scene, always the count of its turn: nothing in a view decided it). What comes back goes to Held, and Held tells the shell.
+// scene, always the count of its turn: nothing in a view decided it). One card or mix put into the list is made again from the
+// view held at its turn. What comes back goes to Held, and Held tells the shell.
 import type { Wire } from "../../api/reset";
 import type { Held } from "./held";
 import type { Reply, Server } from "./server";
-import { stands } from "./turn/unchanged";
+import type { Meant } from "./turn/meant";
+import { again, stands } from "./turn/unchanged";
 
 export type Action = Wire["ActRequest"]["action"];
 type Refused = Wire["Refused"];
@@ -21,12 +23,14 @@ export class Actions {
   }
 
   /** Null once it is applied and its view is held, or why nothing was. Rejects when no answer came. */
-  act(action: Action): Promise<Refused | null> {
+  act(action: Action, meant?: Meant): Promise<Refused | null> {
     const pressed = action.kind === "scene_shown" ? null : this.shown();
     return this.inTurn(() => {
       const now = this.held.view;
-      const after = pressed === null ? this.count() : now && stands(action, pressed, now) ? now.actions : pressed.actions;
-      return this.settle(() => this.server.act({ after, action }));
+      const anew = meant && pressed && now ? again(meant, pressed, now) : null;
+      const stood = anew !== null || (pressed !== null && now !== null && stands(action, pressed, now));
+      const after = pressed === null ? this.count() : now && stood ? now.actions : pressed.actions;
+      return this.settle(() => this.server.act({ after, action: anew ?? action }));
     }).then((refused) => {
       if (!refused) this.done(action);
       return refused;

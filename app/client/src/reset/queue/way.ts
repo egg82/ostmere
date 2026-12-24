@@ -3,8 +3,7 @@ import { el, setText, tapFeedback } from "../../ui/dom";
 import type { Wire } from "../../api/reset";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "../work/doing";
-import { going } from "../work/facts";
-import { withCard } from "./entries";
+import { made, type Meant } from "../shell/turn/meant";
 
 /** `button` stands beside the card's head and `said` under it. */
 export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLElement; draw(card: Wire["Card"], view: View): void } {
@@ -15,10 +14,11 @@ export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLE
   const doing = new Doing(ctx, () => { button.setAttribute("aria-busy", String(doing.busy)); });
   button.addEventListener("click", () => {
     if (!shown || button.getAttribute("aria-disabled") === "true") return;
-    const action = withCard(shown.view, shown.card, going(shown.view, shown.card));
+    const meant: Meant = { card: shown.card.card, put: "last" };
+    const action = made(shown.view, meant);
     if (action === null) return;
     tapFeedback();
-    void doing.ask(action);
+    void doing.ask(action, meant);
   });
   return {
     button,

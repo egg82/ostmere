@@ -2,6 +2,7 @@
 import type { Wire } from "../../api/reset";
 import { el, setText } from "../../ui/dom";
 import type { Action } from "../shell/actions";
+import type { Meant } from "../shell/turn/meant";
 import { whyNot } from "../shell/refusal";
 import type { ScreenContext, View } from "../shell/screen";
 
@@ -24,7 +25,7 @@ export class Doing {
   get unanswered(): boolean { return this.lost !== null; }
 
   /** Whether it was done, or why it was refused. Null: no answer came, or another is on its way. */
-  async ask(action: Action): Promise<"done" | Wire["Refused"] | null> {
+  async ask(action: Action, meant?: Meant): Promise<"done" | Wire["Refused"] | null> {
     if (this.busy) return null;
     this.busy = true;
     this.lost = null;
@@ -32,7 +33,7 @@ export class Doing {
     this.said.textContent = "";
     this.changed();
     try {
-      const got = await this.ctx.actions.act(action);
+      const got = await this.ctx.actions.act(action, meant);
       this.refused = got;
       if (got) this.said.textContent = whyNot(this.ctx, got, this.told());
       return got ?? "done";

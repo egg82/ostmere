@@ -5,9 +5,10 @@ import { el, tapFeedback } from "../../ui/dom";
 import { span } from "../shell/clock";
 import { whyNot } from "../shell/refusal";
 import type { ScreenContext, View } from "../shell/screen";
+import { made, type Meant } from "../shell/turn/meant";
 import { Forecast } from "../mixes/forecast";
 import { Doing } from "../work/doing";
-import { entryOf, goalWords, setQueue, untilOf } from "./entries";
+import { goalWords, untilOf } from "./entries";
 
 type Landing = Wire["Preview"]["goals"][number];
 const MARKS = { 2500: "mark_quarter", 5000: "mark_half", 7500: "mark_three_quarters", 10000: "full" } as const;
@@ -38,9 +39,10 @@ export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: V
 
   const pick = (mix: string, goal: Landing): void => {
     if (!view || doing.busy) return;
-    const action = setQueue([...view.queued.map(entryOf), { kind: "mix", mix, until: untilOf(goal.until) }]);
+    const meant: Meant = { mix, until: untilOf(goal.until) };
+    const action = made(view, meant);
     go(null);
-    void doing.ask(action);
+    if (action) void doing.ask(action, meant);
   };
 
   function redraw(): void {

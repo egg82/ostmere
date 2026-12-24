@@ -1,14 +1,23 @@
 // Whether what an action acts on reads the same in the view it was pressed in and in the one held when its turn comes: the thing
 // itself, and not its progress, a countdown, or how much is in store beyond what decides whether it can be paid. Only the server
 // says whether it can be done. Null: not sure, or what was pressed isn't there.
+// One card or mix put into the list is asked about alone, and the list is made again around it (turn/meant.ts).
 import type { Wire } from "../../../api/reset";
 import { entryOf } from "../../queue/entries";
 import type { Action } from "../actions";
 import type { View } from "../screen";
+import { made, type Meant } from "./meant";
 
 export function stands(action: Action, then: View, now: View): boolean {
   const before = reading(action, then);
   return before !== null && JSON.stringify(before) === JSON.stringify(reading(action, now));
+}
+
+/** The list made again from the view held at its turn. Null: it goes as pressed. */
+export function again(meant: Meant, then: View, now: View): Action | null {
+  const read = (view: View): unknown => ("mix" in meant ? mix(view, meant.mix) : card(view, meant.card));
+  const before = read(then);
+  return before !== null && JSON.stringify(before) === JSON.stringify(read(now)) ? made(now, meant) : null;
 }
 
 function reading(action: Action, view: View): unknown {
