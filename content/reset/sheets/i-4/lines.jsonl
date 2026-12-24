@@ -321,3 +321,4 @@
 {"id": "card_row_thomasina.1", "in": "card:row_thomasina", "seq": 1, "who": "telling", "when": "always", "text": "Thomasina's day", "from": "new"}
 {"id": "card_row_richard.1", "in": "card:row_richard", "seq": 1, "who": "telling", "when": "always", "text": "Richard's day", "from": "new"}
 {"id": "card_row_john.1", "in": "card:row_john", "seq": 1, "who": "telling", "when": "always", "text": "John's day", "from": "new"}
+{"id": "journal.310", "in": "journal", "seq": 310, "who": "journal", "when": "seen:Z1 & days:at_gate>=3", "text": "I forgot to put this in when the family came. The first thing Richard said to any of us was to ask who'd hung the gate to open outwards.", "from": "new", "silent": true}

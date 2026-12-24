@@ -127,3 +127,4 @@
 {"id": "built_more_beds.1", "in": "built:more_beds", "seq": 1, "who": "lucy", "when": "always", "text": "Mary's four new beds are dug and planted.", "from": "new"}
 {"id": "built_road_robert.1", "in": "built:road_robert", "seq": 1, "who": "lucy", "when": "always", "text": "The road goes nearly the whole way round the bog.", "from": "new"}
 {"id": "built_road_mine.1", "in": "built:road_mine", "seq": 1, "who": "lucy", "when": "always", "text": "The short road's cut, all but the last two lengths.", "from": "new"}
+{"id": "journal.511", "in": "journal", "seq": 511, "who": "journal", "when": "just_back & seen:B14 & !seen:B16", "text": "I haven't written much in here lately. The hall's finished, and we eat indoors now.", "from": "new", "silent": true}
