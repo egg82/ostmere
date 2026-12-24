@@ -13,28 +13,29 @@ export function dayName(ctx: ScreenContext, day: View["days"][number]): string {
   return day.is_crew ? ctx.word("day_of_crew", { crew: day.name }) : ctx.word("day_of", { person: day.name });
 }
 
-/** `rules` is the way to the day's rules, which stands under the row. */
-export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: string) => void): { node: HTMLElement; rules: HTMLElement; draw(view: View): void } {
-  const node = el("button", "to-day hands");
-  node.type = "button";
+/** The mix's row, with the way to the day's rules beside it. */
+export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: string) => void): { node: HTMLElement; draw(view: View): void } {
+  const node = el("div", "mix-entry");
+  const row = el("button", "to-day hands");
+  row.type = "button";
   let owner = "";
-  node.addEventListener("click", () => { open(owner); });
+  row.addEventListener("click", () => { open(owner); });
   const rules = el("button", "quiet-button to-rules");
   rules.type = "button";
   rules.addEventListener("click", () => { ctx.goTo({ page: "rules", id: owner }); });
+  node.append(row, rules);
   return {
     node,
-    rules,
     draw: (view) => {
       const says = daySays(ctx, drafts, view);
       node.hidden = !says || !partOpen(view, "mix");
-      rules.hidden = node.hidden || !rulesOpen(view);
+      rules.hidden = !rulesOpen(view);
       if (!says) return;
       setText(rules, ctx.word("rules"));
       owner = says.owner;
-      node.classList.toggle("waits", says.waits);
-      node.classList.toggle("greyed", says.stopped !== "");
-      node.replaceChildren(el("span", "hands-label", ctx.word("hands")), " ", says.mix ? running(ctx, says, says.mix) : offer(ctx, says));
+      row.classList.toggle("waits", says.waits);
+      row.classList.toggle("greyed", says.stopped !== "");
+      row.replaceChildren(el("span", "hands-label", ctx.word("hands")), " ", says.mix ? running(ctx, says, says.mix) : offer(ctx, says));
     },
   };
 }

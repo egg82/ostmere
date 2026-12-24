@@ -17,6 +17,7 @@ export interface RuleRow { node: HTMLElement; draw(shown: RuleShown): void }
 
 export function ruleRow(ctx: ScreenContext, send: (rules: Rule[]) => void, open: ((mix: string) => void) | null): RuleRow {
   const node = el("li", "rule-row");
+  const body = el("div", "rule-body");
   const line = el("span", "rule-line");
   const head = el(open ? "button" : "div", "rule-head");
   const on = el("b", "rule-on");
@@ -51,7 +52,8 @@ export function ruleRow(ctx: ScreenContext, send: (rules: Rule[]) => void, open:
     }
   });
   head.append(line);
-  node.append(head, tools);
+  body.append(head, tools);
+  node.append(body);
 
   return {
     node,

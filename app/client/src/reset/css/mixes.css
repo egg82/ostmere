@@ -71,25 +71,29 @@ button.rule-head > .rule-line { text-decoration: underline; text-decoration-colo
 .rule-head > span { display: block; }
 .rule-on { display: table; margin-bottom: .2rem; padding: 0 .5rem; border-radius: 2px; font-size: var(--t-meta); color: var(--on-ember); background: var(--ember); }
 .rule-row.on { box-shadow: inset 3px 0 0 var(--ember); padding-left: .5rem; }
-.to-rules { display: block; margin: .25rem 0 .25rem auto; }
+.mix-tools > .to-rules { margin: .25rem 0 .25rem auto; }
 /* the slot is kept until the tab opens */
 .tabs > .tab[data-tab="rules"][hidden] { display: flex; visibility: hidden; }
 @media (min-width: 1024px) { .rail .tab[data-tab="rules"] { grid-row: 3; } }
 .rule-list { margin: 0; padding-left: 1.5rem; }
 .rule-row { padding: 6px 0; overflow-wrap: anywhere; }
-.rule-row > span { display: block; }
+/* the levels and the buttons share a line where they fit, and a rule with no levels has its buttons beside it */
+.rule-body { display: flex; flex-wrap: wrap; align-items: center; column-gap: .5rem; }
+.rule-body > .rule-head { flex: 1 1 6rem; width: auto; min-width: 0; }
+.rule-body:has(> .rule-set) > .rule-head, .rule-body > .rule-passed { flex-basis: 100%; }
 .rule-passed { color: var(--ink-dim); font-size: var(--t-body); }
-.rule-set { display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding-top: 4px; }
-.rule-field { display: flex; align-items: center; gap: .4rem; }
-.rule-field > b { font-weight: 400; color: var(--ink-dim); }
+.rule-set { display: flex; flex: 1 1 210px; flex-wrap: wrap; align-items: flex-end; gap: .25rem .5rem; padding-top: 4px; }
+.rule-set > .rule-field { flex: 1 1 100px; flex-wrap: wrap; min-width: 0; max-width: 9rem; row-gap: 0; }
+.rule-field { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.rule-field > b { font-weight: 400; color: var(--ink-dim); overflow-wrap: normal; }
 .rule-new { padding-top: 6px; }
 .rule-form { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
 .rule-how, .rule-form .rule-field:has(.rule-store, .rule-use) { flex: 1 0 100%; min-width: 0; margin: 0; }
-.rule-field > select { flex: 1; min-width: 8rem; width: 0; min-height: 2.75rem; border: 0; border-radius: 2px; font: inherit; font-size: 1rem; color: var(--ink-hi); background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); }
+.rule-field > select { flex: 1; min-width: 8rem; max-width: 100%; width: 0; min-height: 44px; padding: .2rem 0; border: 0; border-radius: 2px; font: inherit; font-size: 1rem; color: var(--ink-hi); background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); }
 .rule-add[aria-disabled="true"] { opacity: .5; cursor: default; }
-.rule-field > input { width: 5rem; min-height: 2.75rem; box-sizing: border-box; padding: 0 .5rem; border: 0; border-radius: 2px; font: inherit; font-size: 1rem; color: var(--ink-hi); background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); }
-.rule-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .25rem; padding-top: 4px; }
-.rule-tools > .quiet-button { min-width: 2.75rem; padding: 0 .8rem; font-size: var(--t-meta); }
+.rule-field > input { width: 5rem; max-width: 100%; min-height: 44px; box-sizing: border-box; padding: 0 .5rem; border: 0; border-radius: 2px; font: inherit; font-size: 1rem; color: var(--ink-hi); background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); }
+.rule-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .25rem; margin-left: auto; padding-top: 4px; }
+.rule-tools > .quiet-button { min-width: 44px; min-height: 44px; padding: 0 10px; font-size: var(--t-meta); }
 .rule-tools > :is(.rule-up, .rule-down) { padding: 0; }
 .rule-tools > :is(.rule-up, .rule-down)::before { content: ""; display: inline-block; width: .5rem; height: .5rem; border: solid currentColor; border-width: 2px 0 0 2px; transform: translateY(2px) rotate(45deg); }
 .rule-tools > .rule-down::before { transform: translateY(-2px) rotate(225deg); }
@@ -134,6 +138,11 @@ button.rule-head > .rule-line { text-decoration: underline; text-decoration-colo
 .mix-page > .refused:not(:empty) { margin: 0; }
 .mix-body > .plan { padding: 4px 0; }
 
+/* "Rules" stands in the mix's row, level with the foot of its "Edit" */
+.mix-entry { display: flex; border-bottom: 1px solid var(--rule); }
+.mix-entry[hidden] { display: none; }
+.mix-entry > .to-day { flex: 1; min-width: 0; border-bottom: 0; }
+.mix-entry > .to-rules { flex: none; align-self: flex-end; margin: 0 .75rem .6rem -.5rem; padding: 0 .8rem; font-size: var(--t-meta); }
 /* today's hands row (css/panel.css, ".hands"), as one button: what is raised in it is drawn, not pressed by itself */
 .to-day { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .75rem; width: 100%; min-height: 4.6rem; padding: .7rem 1rem; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--rule); cursor: pointer; text-align: left; font: inherit; color: var(--ink); background: none; }
 .to-day:hover { background: var(--raise); }
@@ -157,7 +166,8 @@ button.rule-head > .rule-line { text-decoration: underline; text-decoration-colo
 .to-day.greyed .twice-strip { filter: saturate(.15) brightness(.6); }
 
 @media (min-width: 1024px) {
-  .panel-lead .to-day { width: calc(100% + 2.4rem); margin: 0 -1.2rem; padding: .7rem 1.2rem; }
+  .panel-lead .mix-entry { margin: 0 -1.2rem; }
+  .panel-lead .to-day { padding: .7rem 1.2rem; }
 }
 
 @media (min-width: 48rem) {

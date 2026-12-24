@@ -20,6 +20,7 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
   const layer = new Layer(() => { close(); });
   let under: Node[] = [];
   let cameFrom = 0;
+  let opener: Element | null = null;
 
   function close(): void {
     if (!days.node.isConnected) return;
@@ -28,13 +29,15 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
     node.replaceChildren(...under);
     redraw();
     scrollPage(cameFrom);
-    document.querySelector<HTMLElement>(".to-day")?.focus({ preventScroll: true });
+    const at = opener?.isConnected ? opener as HTMLElement : document.querySelector<HTMLElement>(".to-day");
+    at?.focus({ preventScroll: true });
   }
 
   return {
     get up() { return days.node.isConnected; },
     open(owner, view, mix) {
       cameFrom = scrolled();
+      opener = document.activeElement;
       under = Array.from(node.children);
       layer.set(true);
       ctx.visited.day = owner;
