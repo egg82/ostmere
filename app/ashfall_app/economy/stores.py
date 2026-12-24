@@ -199,7 +199,8 @@ def line_use(town: Town, card: Card, has_a_share: bool) -> Use | None:
                     side = makes if n > 0 else takes
                     came = shared(store, n * count, rates) if n > 0 and effect.on is On.YIELD else abs(n) * count
                     side[store] = side.get(store, NONE) + came
-    return Use(card.id, tuple(takes.items()), tuple(makes.items()), not by_itself)
+    carries = (work.makes[0][0], work.out_of) if work.out_of else None
+    return Use(card.id, tuple(takes.items()), tuple(makes.items()), not by_itself, carries=carries)
 
 
 def cap(town: Town, store: StoreId) -> int:

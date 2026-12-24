@@ -13,7 +13,6 @@ from ..design.records import Question
 from ..engine.core.ids import SkillId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .hands.bar import is_full
-from .limits.heaps import HEAP
 from .limits import levels
 from .plan import FOOD, Plan
 from .settling.day import Day
@@ -233,7 +232,7 @@ def digging(plan: Plan, table: Table) -> bool:
 
 
 ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
-    "heap": _left(HEAP, 12),
+    "heap": _left(StoreId("heap"), 12),
     "no_meal": Row(_no_meal), **{str(state): _out(store) for store, state in EMPTY.items()},
     "no_pelts": _under("pelts", 1), "ash_short": _under("pale_ash", 10), "ash_some": _at_least("pale_ash", 1),
     "ash_forty": _at_least("pale_ash", 40), "ash_ready": _at_least("pale_ash", 300), "ash_ready_2": _at_least("pale_ash", 450),

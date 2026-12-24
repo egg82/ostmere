@@ -18,6 +18,7 @@ from .cards import Cards
 from .carried import carries
 from .census import census
 from .given import given
+from .heaps import heaps_of
 from .levels import levels_of
 from .needs import needs_of
 from .opens import opens_of
@@ -155,13 +156,14 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
     states = {s.id: s for _, s in src.each("states", lambda at, r: story.state(src, at, r, levels))}
     beats = {b.id: b for _, b in src.each("beats", lambda at, r: story.beat(src, at, r))}
     questions = {q.id: q for _, q in src.each("offers", asked.question)}
+    kept = {c.id: c for _, c in src.each("play", cards.card)}
     made = Catalogue(
         digest(files), tuple(order.values()), states | given(), beats, questions,
-        {c.id: c for _, c in src.each("play", cards.card)},
+        kept,
         tuple(crew for _, crew in sorted(crews, key=lambda c: -c[0])), pages.roster(), effects,
         tuple(b for _, b in src.each("bill", cards.bill)), story.by_place(src, lines), frozenset(line.id for line in lines),
         frozenset(StoreId(i) for i in src.targets.known.ids["store"]), sums.made, pages.all(), frozenset(), needs_of(src), opens_of(src))
     ids = {"state": made.states, "store": made.stores, "card": made.cards, "rate": {r["id"] for _, r in rows["rates"]},
            "scene": {r["id"] for at, r in rows["scene"] if at in src.over}}
-    made = replace(made, carried=carries(src, ids))
+    made = replace(made, carried=carries(src, ids), heaps=heaps_of(made.states, made.cards))
     return made, tuple(src.problems)

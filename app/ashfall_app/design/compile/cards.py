@@ -93,11 +93,19 @@ class Cards:
     def standing(self, r: Json) -> Standing:
         def flow(key: str) -> tuple[tuple[StoreId, Fraction], ...]:
             return tuple(item for m in r.get(key, ()) for item in self.stores({m["what"]: m["amount"]}).items())
+        out_of = self.counted(r["out_of"]) if "out_of" in r else None
+        if out_of and not r.get("makes"):
+            raise ValueError("out_of carries the first thing it makes, and it makes nothing")
         return Standing(flow("makes"), flow("takes"), None if r.get("by_itself") is None else exact(r["by_itself"]),
                         self.src.when(r["retired_by"]) if "retired_by" in r else None, self.pool(r.get("pool")),
                         self.src.cases(r["share_to"], "card", self.heir) if "share_to" in r else (),
                         tuple((StateId(name), int(exact(made))) for name, made in r.get("thins", {}).items()),
-                        SaysLeft(self.src.when(left["when"]), left["word"]) if (left := r.get("says_left")) else None)
+                        SaysLeft(self.src.when(left["when"]), left["word"]) if (left := r.get("says_left")) else None, out_of)
+
+    def counted(self, name: str) -> StoreId:
+        if not any(r["id"] == name and r["kind"] == "count" and r.get("odd") for _, r in self.src.rows["states"]):
+            raise ValueError(f"nothing is carried out of {name}, which is no count the game keeps")
+        return StoreId(name)
 
     def heir(self, name: str) -> CardId:
         if all(name != r["id"] or r.get("kind") != "standing" for _, r in self.src.rows["play"]):

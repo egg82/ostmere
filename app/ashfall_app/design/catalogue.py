@@ -1,6 +1,6 @@
 """The catalogue: every record of content/reset/sheets, compiled, in one file in the image. Nothing else holds content."""
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cached_property
 from itertools import groupby
 
@@ -14,7 +14,7 @@ from .opening.opens import Opens
 from .parts.carried import Carry, Keeps
 from .parts.counted import StageSince
 from .parts.levels import Level
-from .records import Beat, Line, Move, OnInstant, Question, Screen, Slot, StateDef, Stretch
+from .records import Heap, Beat, Line, Move, OnInstant, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
 
 CATALOGUE_FORMAT = 1
@@ -68,6 +68,12 @@ class Catalogue:
     """What a stretch leaves in the save as it ends."""
     edge: StretchId | None = None
     """The last stretch this build opens (EN159). The app gives it as it loads the catalogue. None: all of them."""
+    heaps: Mapping[StoreId, Heap] = field(default_factory=dict[StoreId, Heap])
+
+    @cached_property
+    def behind(self) -> Mapping[StoreId, StoreId]:
+        """By store: the heap that a night's need of it comes out of, where there isn't enough at home."""
+        return {heap.makes: name for name, heap in self.heaps.items() if heap.makes}
 
     @cached_property
     def beyond(self) -> frozenset[StretchId]:

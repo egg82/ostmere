@@ -13,7 +13,6 @@ from ..engine.core.ids import CardId, StoreId
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
-from .limits.heaps import HEAPS
 from .limits.later import LATER, NOT_THE_TOWNS
 from .limits.later import town_stores as town_stores
 from .skills.tops import lift_of
@@ -58,7 +57,7 @@ class Plan:
     @cached_property
     def uncapped(self) -> frozenset[StoreId]:
         """The stores that have no cap."""
-        return HEAPS | {store for e in self.catalogue.effects.values() if e.no_cap for store in town_stores(e)}
+        return frozenset(self.catalogue.heaps) | {store for e in self.catalogue.effects.values() if e.no_cap for store in town_stores(e)}
 
     @cached_property
     def _brought(self) -> tuple[Effect, ...]:
