@@ -85,6 +85,8 @@ last_stretch = ["_tall", "rect 14 2 white | at 10 4", "line 4 18 27 18 white", "
 pencil = ["bare", "rect 9 1 iron2 | each 3,2 4,4 3,6", "rect 4 1 iron2 | each 13,2 14,5 13,7", "rect 8 1 iron2 | each 18,3 19,5 18,7"]
 pencil_blot = ["bare", "rect 9 1 iron2 | each 3,2 4,4 3,6", "rect 4 1 iron2 | each 13,2 14,5 13,7", "rect 8 1 iron2 | each 18,3 18,7", "oval 5 3 soot | at 20 4"]
 named = ["pegs", "rect 12 7 bone | at 15 10", "rect 2 3 ink | each 17,12 20,12 23,12", "rect 1 2 ink | at 25 13"]
+turned = ["pegs", "rect 1 2 white | each 3,2 9,2 12,5"]
+pegs_lamp = ["pegs", "lamp_rack.lamp | at 30 0"]
 
 [maps]
 _paper = ["rect 28 24 linen", "rect 26 22 bone | at 1 1", "rect 28 1 straw | at 0 23", "rect 2 2 straw | each 0,0 26,0"]

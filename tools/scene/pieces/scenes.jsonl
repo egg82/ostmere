@@ -842,10 +842,14 @@
 {"record": "v-5/hearth_string", "day": "strung", "night": "strung", "fit": "near", "wants": "the pegs in the ground"}
 {"record": "v-5/hearth_stone_heap", "day": "small_heap", "night": "small_heap", "fit": "near", "wants": "a heap that grows with the loads waiting"}
 {"record": "v-5/old_clay_hearth", "day": "heap", "night": "heap", "fit": "near", "wants": "the old stones in a pile, and where they went after clay_way"}
+{"record": "v-5/door_hearth", "piece": "clay_hearth", "foot": null, "burns": [{"state": "stage_3", "flames": "flames_3"}], "day": "stage_3", "night": "stage_3", "fit": "best", "wants": null}
+{"record": "v-5/door_hearth_cold", "piece": "clay_hearth", "foot": null, "day": "cold_3", "night": "cold_3", "fit": "best", "wants": null}
 {"record": "v-5/hearth_wall", "day": [{"when": "stage:hearth>=15", "state": "stage_5"}, {"when": "stage:hearth>=12", "state": "stage_4"}, {"when": "stage:hearth>=8", "state": "stage_3"}, {"when": "stage:hearth>=4", "state": "stage_2"}, {"when": "always", "state": "stage_1"}], "night": [{"when": "stage:hearth>=15", "state": "stage_5"}, {"when": "stage:hearth>=12", "state": "stage_4"}, {"when": "stage:hearth>=8", "state": "stage_3"}, {"when": "stage:hearth>=4", "state": "stage_2"}, {"when": "always", "state": "stage_1"}], "fit": "best", "wants": null}
 {"record": "v-5/hearth_ladders", "day": [{"when": "stage:hearth>=12", "state": "long"}, {"when": "always", "state": "ladder"}], "night": [{"when": "stage:hearth>=12", "state": "long"}, {"when": "always", "state": "ladder"}], "fit": "best", "wants": null}
+{"record": "v-5/shut_places", "piece": null, "day": null, "night": null, "fit": "none", "wants": "each shut place on the map, with no smoke and no lamp"}
 {"record": "v-5/carts_night", "day": "whole", "night": "whole", "fit": "near", "wants": "as many carts as carts_in, with lamps on them at night"}
 {"record": "v-5/wheel_marks", "day": "wheels", "night": "wheels", "fit": "near", "wants": "a pair of marks for each cart, up to the trench"}
+{"record": "v-5/hen_course", "piece": "hens", "day": "on_straw", "night": "on_straw", "fit": "near", "wants": "the hen asleep at night"}
 {"record": "v-5/hen_box", "day": "box_hen", "night": "box_hen", "fit": "near", "wants": "the hen asleep"}
 {"record": "v-5/crock_cellar", "day": "big_pot", "night": "big_pot", "fit": "near", "wants": "the lid a little up, and cord round it when crock_way=keep"}
 {"record": "v-5/crock_roof", "day": "lid", "night": "lid", "fit": "best", "wants": null}
@@ -858,7 +862,10 @@
 {"record": "v-5/last_course_stack", "day": "small_heap", "night": "small_heap", "fit": "near", "wants": "a rope over the stack"}
 {"record": "v-5/hearth_smoke", "day": "thin", "night": "thin", "fit": "near", "wants": "a thinner thread at night"}
 {"record": "v-5/hearth_washing", "day": "washing", "night": "washing", "fit": "near", "wants": "two loaves on the ledge"}
+{"record": "v-5/hen_back", "piece": "hens", "day": "on_straw", "night": "on_straw", "fit": "near", "wants": "the hen asleep at night"}
+{"record": "v-5/road_lamps_out", "piece": null, "day": null, "night": null, "fit": "none", "wants": "somebody holding a hand lamp beside each named road"}
 {"record": "v-6/lamp_board_night", "day": "threads", "night": "threads", "fit": "near", "wants": "a lamp of its own beside the board at night"}
+{"record": "v-6/lamp_board_after", "piece": "tally_boards", "day": "turned", "night": "turned", "fit": "near", "wants": "pegs that read as turned face out"}
 {"record": "v-6/hearth_fire_half", "day": "half", "night": "half", "fit": "near", "wants": "the light reaching halfway across the yard at night"}
 {"record": "v-6/hearth_fire", "day": "alight", "night": "alight", "fit": "near", "wants": "light on every wall at night"}
 {"record": "v-6/dunes_water", "day": "horizon", "night": "horizon_night", "fit": "best", "wants": null}
@@ -872,4 +879,5 @@
 {"record": "v-6/clean_sky", "day": null, "night": "stars", "fit": "near", "wants": "a pale day sky, and only a few stars at first"}
 {"record": "v-6/crock_out", "day": "crock", "night": "crock", "fit": "near", "wants": "the cloth off, and lower at night"}
 {"record": "v-6/seal_back", "day": "seal", "night": "seal", "fit": "best", "wants": null}
+{"record": "v-6/lamp_board_easy", "piece": "tally_boards", "day": "pegs", "night": "pegs_lamp", "fit": "near", "wants": "pegs turned up one by one as their lamps answer"}
 {"record": "v-6/night_map", "day": "road", "night": "road", "fit": "near", "wants": "the lamp where a road has stopped marked"}
