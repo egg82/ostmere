@@ -152,12 +152,13 @@ def raided(save: Save, *places: str) -> Save:
     return replace(save, economy=replace(save.economy, raids=replace(save.economy.raids, untold=untold)))
 
 
-def test_en68_a_raid_is_told_by_the_latest_stretchs_line_that_holds_one_for_each() -> None:
+def test_en68_one_line_of_the_latest_stretch_that_holds_tells_every_raid() -> None:
     lines = (line("old", Slot.RAID), line("new", Slot.RAID, 2, when=flag("late"), at=TWO_ID))
     made = catalogue(lines=lines, states=(state("late"),), second_opens=flag("on"))
     save = with_states(new(made), on=True, late=False)
     assert said(look(raided(save, "road"), made, 2)) == ["old"]
-    assert said(look(raided(with_states(save, late=True), "road", "gate"), made, 2)) == ["new", "new"]
+    assert said(look(raided(with_states(save, late=True), "road", "gate"), made, 2)) == ["new"]
+    assert said(look(with_states(save, late=True), made, 2)) == []
 
 
 STRETCHES = tuple(sorted(p.parent.name for p in SHEETS.glob("*/stretch.json")))

@@ -51,7 +51,7 @@ class Arrival:
     just_back: bool
     after_night: bool
     raids: tuple[tuple[PlaceId, StoreId | None, int], ...]
-    """The economy's RaidState.untold, one line for each (EN68). `game` sends RaidsTold once `more` is False."""
+    """The economy's RaidState.untold, one line for them all (EN68). `game` sends RaidsTold once `more` is False."""
     last: int
     """When the player last looked in, in seconds since the save began. What finished since is what coming home names."""
     began: bool = True

@@ -28,7 +28,7 @@ type Raid = tuple[PlaceId, StoreId | None, int]
 @dataclass(frozen=True)
 class Talked:
     lines: tuple[Said, ...] = ()
-    """Chatter, then the nag, then a line for each raid."""
+    """Chatter, then the nag, then the raid line."""
     notes: tuple[Said, ...] = ()
 
 
@@ -44,7 +44,7 @@ class _Pass:
 
 
 def talk(work: Working, raids: tuple[Raid, ...], began: bool) -> Talked:
-    """A visit that `began` has chatter, a nag and the raids. Pages and notes are written whenever the story moves."""
+    """A visit that `began` has chatter, a nag and, if there were raids, one line for them all. Pages and notes are written whenever the story moves."""
     chatter = _say(work, list(islice(_fresh(work, Slot.CHATTER, _this_act(work)), CHATTER))) if began else ()
     nags = _say(work, list(islice(_fresh(work, Slot.NAG, work.story.opened), NAGS))) if began else ()
     pages = _say(work, _in_story_order(work, list(_fresh(work, Slot.JOURNAL, work.story.opened))))
@@ -52,7 +52,7 @@ def talk(work: Working, raids: tuple[Raid, ...], began: bool) -> Talked:
     once = frozenset(x.line for x in (*chatter, *nags, *notes))
     if once or pages:
         work.change(replace(work.story, said=work.story.said | once, journal=(*work.story.journal, *pages)))
-    told = tuple(line for raid in raids for line in _say(work, _raid_line(_as_told(work, raid)))) if began else ()
+    told = _say(work, _raid_line(work)) if began and raids else ()
     return Talked((*chatter, *nags, *told), notes)
 
 
@@ -114,9 +114,3 @@ def _say(work: Working, lines: list[Line]) -> tuple[Said, ...]:
 def _raid_line(work: Working) -> list[Line]:
     """The latest stretch's that holds (EN68). It plays again for another raid."""
     return [line for line in versions(work.catalogue, Slot.RAID, work.facts) if line.text][:1]
-
-
-def _as_told(work: Working, raid: Raid) -> Working:
-    """The save as one raid's line reads it: what that raid took, and from where. Item S1 sets it; until then it is the save as
-    it is, where nothing says what a raid took and so no raid line holds."""
-    return work
