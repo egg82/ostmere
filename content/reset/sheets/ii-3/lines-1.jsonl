@@ -272,4 +272,4 @@
 {"id": "pot_two.1", "in": "pot_two", "seq": 1, "who": "telling", "when": "always", "text": "Mary sets the bowls out upside down, one for each person. Lettice turns hers up to look underneath, and puts it back.", "from": "new"}
 {"id": "pot_two.2", "in": "pot_two", "seq": 2, "who": "lettice", "when": "always", "text": "On the sixteenth day of the road we had nothing at all, and nobody was sick from that either. I know where there are roots. Bring a spade.", "from": "path"}
 {"id": "pot_two.3", "in": "pot_two", "seq": 3, "who": "telling", "when": "always", "text": "Mary goes and gets the good spade, and gives it to her. Lettice leads the diggers out.", "from": "new"}
-{"id": "pot_turned.1", "in": "pot_turned", "seq": 1, "who": "telling", "when": "always", "text": "A day's meals are in. Lucy turns the first bowl over, and the others after it.", "from": "new"}
+{"id": "pot_turned.1", "in": "pot_turned", "seq": 1, "who": "telling", "when": "always", "text": "There's enough in the pot for everybody. Lucy turns the first bowl over, and the others after it.", "from": "new"}

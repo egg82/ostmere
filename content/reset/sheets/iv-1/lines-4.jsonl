@@ -197,7 +197,7 @@
 {"id": "pot_dry_4.5.v2", "in": "pot_dry_4", "seq": 5, "who": "telling", "when": "clerk_is=home", "text": "Lucy turns hers over to look at the mark, and goes to find a spade.", "from": "new"}
 {"id": "pot_dry_4.5.v3", "in": "pot_dry_4", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "pot_dry_4.6", "in": "pot_dry_4", "seq": 6, "who": "lucy", "when": "always", "text": "Everybody's on food till there's some in. Whatever you were building can stay half built.", "from": "new"}
-{"id": "bowls_up_4.1", "in": "bowls_up_4", "seq": 1, "who": "telling", "when": "always", "text": "There's a day's food in again. Lucy goes to the first bowl in the row and turns it the right way up.", "from": "new"}
+{"id": "bowls_up_4.1", "in": "bowls_up_4", "seq": 1, "who": "telling", "when": "always", "text": "There's enough food in for everybody again. Lucy goes to the first bowl in the row and turns it the right way up.", "from": "new"}
 {"id": "bowls_up_4.2", "in": "bowls_up_4", "seq": 2, "who": "mary", "when": "bowls_stamped", "text": "I've scrubbed the bottoms, and you can still read them. Pass these along while they're hot.", "from": "new"}
 {"id": "bowls_up_4.2.v2", "in": "bowls_up_4", "seq": 2, "who": "mary", "when": "always", "text": "Would you pass these along? It's hot.", "from": "new"}
 {"id": "bowls_up_4.3", "in": "bowls_up_4", "seq": 3, "who": "lucy", "when": "always", "text": "Have two. Then whoever left a job half done can go back to it.", "from": "new"}
