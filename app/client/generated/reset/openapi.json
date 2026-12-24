@@ -5,6 +5,68 @@
     "version": "0"
   },
   "paths": {
+    "/api/town/glance": {
+      "get": {
+        "tags": [
+          "town"
+        ],
+        "summary": "Glance",
+        "description": "The game in a line, as the last request left it: nothing is moved to now and no visit is counted.",
+        "operationId": "glance_at_town",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Glance"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "no_account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found: the account has no game yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "invalid_decision: the request does not fit the models",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "save_unavailable (Retry-After)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/town": {
       "post": {
         "tags": [
@@ -92,68 +154,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Reply"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "no_account",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "not_found: the account has no game yet",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "invalid_decision: the request does not fit the models",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "save_unavailable (Retry-After)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/town/glance": {
-      "get": {
-        "tags": [
-          "town"
-        ],
-        "summary": "Glance",
-        "description": "The game in a line, as the last request left it: nothing is moved to now and no visit is counted.",
-        "operationId": "glance_at_town",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Glance"
                 }
               }
             }
