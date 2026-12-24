@@ -252,6 +252,16 @@ def room_now(town: Town, workers: tuple[Worker, ...]) -> Mapping[CardId, Fractio
     return out
 
 
+def getting_food(town: Town) -> frozenset[str]:
+    """Who has left what they usually do for food (EN56), and the crews they are in: what their rows say."""
+    folk = _Folk(town)
+    if folk.food is None:
+        return frozenset()
+    who = [p for p in folk.here if p != PLAYER and p not in folk.away and fit(town, p)
+           and sum((c.of_day for c in folk.claims_of(p)), NONE) < WHOLE and _without(folk.day_of(p), off_work(town, p))]
+    return frozenset((*who, *(folk.crew_of[p] for p in who if p in folk.crew_of)))
+
+
 def crews_now(town: Town) -> Mapping[CrewId, tuple[PersonId, ...]]:
     """Every crew there is now, with those here that its record names."""
     return _Folk(town).named

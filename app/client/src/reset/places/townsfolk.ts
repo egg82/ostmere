@@ -2,6 +2,7 @@
 // searching their name. A pin is kept in this browser; the wire has no place for one.
 import { el, setText } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
+import { Still } from "../work/still";
 import { personRow } from "./person";
 
 type Person = View["people"][number];
@@ -14,10 +15,12 @@ export class Townsfolk {
   private readonly list = el("div");
   private readonly pins: Set<string>;
   private view: View | null = null;
+  private readonly still: Still;
 
   /** `storage` is asked for on each use: even naming `localStorage` can throw. */
   constructor(private readonly ctx: ScreenContext, private readonly town: string,
     private readonly storage: () => Storage = () => localStorage) {
+    this.still = new Still(ctx.press, () => this.say());
     this.pins = new Set(this.kept());
     this.search.type = "search";
     this.search.addEventListener("input", () => this.say());
@@ -38,6 +41,7 @@ export class Townsfolk {
     const typed = this.search.value.trim().toLowerCase();
     const shown = view.people.filter((p) => (typed === "" ? p.at_place?.id === this.town || this.pins.has(p.person)
       : p.name.toLowerCase().includes(typed)));
+    const does = this.still.say(new Map(shown.map((p) => [p.person, p.doing ?? ""])));
     const groups = new Map<string, { name: string | null; people: Person[] }>([["pinned", { name: null, people: [] }], ["", { name: null, people: [] }]]);
     for (const p of shown) {
       const key = this.pins.has(p.person) ? "pinned" : p.in_crew?.id ?? "";
@@ -48,7 +52,7 @@ export class Townsfolk {
     const focused = (document.activeElement as HTMLElement | null)?.dataset?.["pin"];
     this.list.replaceChildren(...[...groups.values()].filter((g) => g.people.length > 0).flatMap((g) => {
       const list = el("ul", "place-people");
-      list.append(...g.people.map((p) => this.row(view, p)));
+      list.append(...g.people.map((p) => this.row(view, { ...p, doing: does.get(p.person) || null })));
       return g.name === null ? [list] : [el("h3", "crew-name", g.name), list];
     }));
     if (shown.length === 0) this.list.replaceChildren(el("p", "nobody", ctx.word("nobody_here")));

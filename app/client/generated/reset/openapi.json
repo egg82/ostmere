@@ -1890,6 +1890,17 @@
             },
             "title": "Full",
             "type": "array"
+          },
+          "doing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Not null while the pot is dry and they are getting food: said in place of what they usually do."
           }
         },
         "required": [
@@ -1900,7 +1911,8 @@
           "running",
           "rules",
           "passed",
-          "full"
+          "full",
+          "doing"
         ],
         "title": "Day",
         "type": "object"

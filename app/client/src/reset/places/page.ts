@@ -8,6 +8,7 @@ import { changeableCard, changeableOn } from "../questions/changeable";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { CardRow } from "../work/card";
 import { Looked } from "../work/looked";
+import { Still } from "../work/still";
 import { Looking } from "./looking";
 import { personRow } from "./person";
 import { SkillList } from "./skills";
@@ -54,6 +55,7 @@ class PlacePage implements Screen {
   private rows = new Map<string, CardRow>();
   private buttons = new Map<string, { node: HTMLButtonElement }>();
   private shown: View | null = null;
+  private readonly still: Still;
   private readonly townsfolk: Townsfolk | null;
   private readonly skills: SkillList | null;
 
@@ -61,6 +63,7 @@ class PlacePage implements Screen {
     this.picture = new Looking(ctx);
     this.storeGroup = new StoreGroup(ctx);
     this.looked = new Looked(ctx);
+    this.still = new Still(ctx.press, () => { if (this.shown) this.drawDays(this.shown); });
     this.townsfolk = id === TOWN ? new Townsfolk(ctx, TOWN) : null;
     this.skills = id === TOWN ? new SkillList(ctx) : null;
     this.stores.body.className = "stores-panel";
@@ -146,7 +149,14 @@ class PlacePage implements Screen {
       button.addEventListener("click", () => { this.toDay?.(d.owner); });
       return { node: button };
     });
-    for (const d of others) setText(this.buttons.get(d.owner)!.node, dayName(this.ctx, d));
+    const food = this.still.say(new Map(others.map((d) => [d.owner, d.doing ?? ""])));
+    for (const d of others) {
+      const node = this.buttons.get(d.owner)!.node, said = food.get(d.owner)!;
+      const shape = JSON.stringify([dayName(this.ctx, d), said]);
+      if (node.dataset["shape"] === shape) continue;
+      node.dataset["shape"] = shape;
+      node.replaceChildren(dayName(this.ctx, d), ...(said ? [el("span", "person-does", said)] : []));
+    }
     this.days.hidden = others.length === 0;
   }
 
