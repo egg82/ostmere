@@ -26,6 +26,7 @@
   .panel > *, .home-screen, .home-screen > * { max-width: none; }
   .home-screen, .question-screen, .waiting-screen { min-height: 0; padding: 0; }
   .panel :is(.coming-line, .head-tiles, .group-title, .card-list) { padding-inline: 0; }   /* the tiles stand two across at 1280 */
+  .panel > .coming-line { width: auto; margin: .35rem -.6rem 0; padding: .35rem .6rem; }   /* a note rings it: the ring keeps clear of the words */
 
   /* the goal over the picture, and the speaker at the end of its row */
   .goal-bar { position: relative; flex: none; margin: 0; padding: .3rem 3.5rem 0 1.1rem; border: 0; }

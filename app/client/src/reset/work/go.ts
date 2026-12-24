@@ -3,7 +3,7 @@ import { tapFeedback } from "../../ui/dom";
 import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
-import { type Card, going, shortBy } from "./facts";
+import { type Card, going, held, shortBy } from "./facts";
 import { runOnce } from "./run";
 
 /** Who goes, or a setting, comes before the start. */
@@ -24,6 +24,10 @@ export const canTap = (view: View, card: Card): boolean => startOf(view, card) !
 /** A phone held upright, where a card is a row (css/work.css has the same query). */
 export const isRow = (): boolean => window.matchMedia?.("(max-width: 63.99rem) and (orientation: portrait)").matches ?? false;
 
+/** In the opening the hands are free again in seconds: a tap that comes a moment early puts nothing in front of the player. */
+const early = (view: View, card: Card): boolean => view.opened !== null
+  && (held(view, card) || (going(view, card) && card.unmet_need === null && !card.price.some((p) => shortBy(p) > 0) && !card.blocked?.unmet.length));
+
 /** `open` shows what is asked first, or all of it on a row that can't start; `started` is told of a tap that starts it. */
 export function tileTap(ctx: ScreenContext, node: HTMLElement, tap: HTMLElement, does: { open(): void; started(card: string): void }): { said: HTMLElement; draw(card: Card, view: View): void } {
   let shown: { card: Card; view: View } | null = null;
@@ -36,7 +40,7 @@ export function tileTap(ctx: ScreenContext, node: HTMLElement, tap: HTMLElement,
       tapFeedback();
       does.started(card.card);
       void doing.ask(start);
-    } else if (canTap(view, card) || isRow()) does.open();
+    } else if (canTap(view, card) || (isRow() && !early(view, card))) does.open();
     else fail(node);
   });
   tap.addEventListener("pointerdown", () => { node.classList.add("pressed"); });

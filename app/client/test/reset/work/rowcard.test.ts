@@ -50,6 +50,24 @@ for (const phone of [false, true]) {
   assert.equal(c.node().querySelector(".card-more")!.getAttribute("aria-expanded"), String(phone), `phone ${phone}`);
 }
 
+// in the opening a tap a moment early, while the hands are busy or on this very card, opens nothing over the page
+const day = payload<Wire["Shown"]>("first_day");
+const none = { reason: null, unmet: [], halves: [], short: [], waits_for: [] };
+const free = { price: [], unmet_need: null, settings: [], most: 0, one_tap: null, queue_as: null, group: "could_start", ready_at: null } as const;
+for (const [change, opens] of [[{ ...free, blocked: none }, false], [{ ...free, blocked: null, group: "under_way" }, false], [{ ...free, blocked: { ...none, unmet: ["Stairs 2 · have 0"] } }, true]] as const) {
+  const made = structuredClone(day), card = made.view.cards.find((x) => x.group !== null)!;
+  Object.assign(made.view, { home: [], ended: [], scene: null, queued: [], queued_on: null });
+  Object.assign(card, change);
+  const p = await page(["first_day"], (server) => {
+    server.open = () => Promise.resolve(made);
+    Object.assign(window, { matchMedia: () => ({ matches: true, addEventListener: () => undefined }) });
+  });
+  const node = p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === card.card)!.closest(".work-card")!;
+  node.querySelector(".card-tap")!.click();
+  assert.equal(node.querySelector(".card-more")!.getAttribute("aria-expanded"), String(opens), JSON.stringify(change));
+  assert.equal(node.classList.contains("tap-failed"), !opens);
+}
+
 // the fake DOM lays nothing out: what only a layout shows is held to its rule in the stylesheet, and measured in a browser
 const css = readFileSync("src/reset/css/work.css", "utf8");
 assert.ok(css.includes('@media (max-width: 63.99rem) and (orientation: portrait) {'));
