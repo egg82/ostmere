@@ -1,5 +1,5 @@
 """Which scenes a visit plays, and what playing one does (EN15 to EN21)."""
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, replace
 
 from ..design.conditions import Fact
@@ -13,7 +13,7 @@ from .dropping import stage_done
 from .lines import fill, versions
 from .reading import Working
 from .results import said
-from .state import Scene
+from .state import Progress, Scene
 
 WAITING_SCENES = 3
 """The most waiting scenes one visit plays, besides those a card brought (EN15)."""
@@ -42,8 +42,16 @@ def brought_since(work: Working, last: int) -> tuple[BeatId, ...]:
 
 def at_once(work: Working, after_night: bool, played: tuple[BeatId, ...]) -> Beat | None:
     """The first `at_once` scene that can play now and hasn't in this visit (EN17)."""
-    return next((b for b in work.catalogue.beats.values() if b.at_once and b.id not in played and _can_play(b, work, after_night)),
-                None)
+    return next(_at_once(work, after_night, played), None)
+
+
+def to_play(work: Working, after_night: bool, progress: Progress) -> frozenset[BeatId]:
+    """The scenes this visit still has, as far as the save tells now."""
+    return frozenset((*progress.picks, *(b.id for b in _at_once(work, after_night, progress.played))))
+
+
+def _at_once(work: Working, after_night: bool, played: tuple[BeatId, ...]) -> Iterator[Beat]:
+    return (b for b in work.catalogue.beats.values() if b.at_once and b.id not in played and _can_play(b, work, after_night))
 
 
 def landing(work: Working) -> tuple[Beat, ...]:

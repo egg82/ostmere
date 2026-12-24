@@ -130,7 +130,7 @@ def test_en21_moves_read_what_the_scene_set_and_go_out_as_asks() -> None:
     assert world.applied == [moves[0], moves[2], Reopen(again)]
 
 
-def test_en22_a_result_plays_after_the_scene_its_stage_brought() -> None:
+def test_en22_a_result_is_told_once_whether_or_not_its_scene_waits() -> None:
     lines = (line("job@1.1", "job@1"), line("well.1", "job=well"))
     book = catalogue((beat("c", stage=("job", 1)),), lines, (card("job", outcomes=(outcome("well"),)),))
     world = World({"job": 1})
@@ -139,8 +139,9 @@ def test_en22_a_result_plays_after_the_scene_its_stage_brought() -> None:
     out = World({"job": 1}, {"player": "other"})
     shy = catalogue((beat("c", stage=("job", 1), who=(PersonId("player"),)),), lines, (card("job"), card("other")))
     held_back = look(owe(new(shy), "job", ended="well"), shy, world=out)
-    assert held_back.results == () and len(held_back.save.story.owed) == 1
-    assert names(look(held_back.save, shy, world=world)) == ["c"]
+    assert [said.line for said in held_back.results[0].lines] == ["job@1.1", "well.1"] and len(held_back.save.story.owed) == 1
+    later = look(held_back.save, shy, world=world)
+    assert (names(later), later.results, later.save.story.owed) == (["c"], (), ())
 
 
 def test_en9_and_en1_what_has_held_once_is_kept() -> None:
