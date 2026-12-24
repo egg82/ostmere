@@ -9,6 +9,11 @@ issue 949 called "UI: what to fix". Engine, saves and time are in the state requ
 "The phone" means portrait at 360 pixels wide, the width today's text is measured against (`docs/design/opening-screen/attention.md:17`).
 "The late save" means one save from late in Act IV and one from V-5. In one tester's plays those are the visits with the most on screen.
 
+## Today's page is the base
+
+**SC76.** The page is today's, as `docs/design/opening-screen/` describes it: its frame (three columns on a desktop, one on a phone), its picture with the strip of story lines under it, its cards, its stores, its tabs with their names and places, and its text sizes and density. That is where the work starts, not a limit on it: a thing may move, and a whole page may be made new, such as the mix editor, where that makes it better for the player or the new game needs it. Each such change has a reason that can be said in a sentence, and what is changed still feels like the same game. Without a reason, a thing stays as today's page has it. At 1280 by 800, after the same minutes of play, nothing the player needs often is under a scroll that isn't on today's page.
+Serves: issue 949 ("Keep the UI, art, accounts and save storage"); the owner, on playing the new page: they expected the original interface with some things moved and even some pages changed entirely, not a completely new one, and found the new one huge, with too much scrolling. Carried by: `css/desktop-frame.css`, `css/phone-frame.css` and what they lay out. Checked by: both pages side by side at 1280 by 800 and at 360 wide, in the first minute, after eight minutes and on the late save.
+
 ## Finding your way
 
 | Going to | Most taps from the home screen | Today, read from the code |
@@ -36,13 +41,13 @@ Serves: Issue UI ("Add screen changes to it (ids only)"). Carried by: `telemetry
 
 ## How a scene plays
 
-**SC5.** A scene has its own view: the picture above, who is speaking, and the line. It isn't played through today's three-row strip, because scene lines run to 490 characters and whole scenes to 45 lines.
-Serves: `iii-9/beats.jsonl`, `wedding_eel`, `iv-3/lines-6.jsonl`, `B40.8`. Carried by: new; `ui/story/story.ts` and `game/story/arrivals.ts` have the ordering. Checked by: a look at both on the phone.
+**SC5.** A short scene is said in the strip under the picture, as today's page says its lines: no screen of its own, no tap to go on. Short means one or two lines that fit in the strip together, none marked `tap`, told where the picture on screen already is. Any other scene plays in the picture's column, with its own picture above and who is speaking and the line under it, where the strip and the stores are. The rest of the page stays around it. On a phone it plays over the page, and is no taller than what it holds: there is never an empty half screen.
+Serves: the owner, who took one short line on a screen of its own for a fault; for long scenes `iii-9/beats.jsonl`, `wedding_eel`, `iv-3/lines-6.jsonl`, `B40.8`, since lines run to 490 characters and scenes to 45 lines. Carried by: `ui/story/story.ts`, `game/story/arrivals.ts`; the long form is new. Checked by: a one-line scene, a two-line one and `wedding_eel`, at 1280 by 800 and on the phone.
 
-**SC6.** The player moves a scene on by tapping anywhere, and a line never goes by itself. Lines already shown stay readable by scrolling up. "Show the rest" puts the whole scene on screen at once, stopping at the next thing to tap (SC8).
+**SC6.** The player moves a scene that has the picture's column (SC5) on by tapping anywhere in it, and a line never goes by itself. Lines already shown stay readable by scrolling up. "Show the rest" puts the whole scene on screen at once, stopping at the next thing to tap (SC8).
 Serves: the 45-line scene above, and issue 949's rule that every line reads in one pass. Carried by: `ui/feedback/reveal.ts`, reworked. Checked by: playing `wedding_eel` by single taps and by "Show the rest".
 
-**SC7.** A visit plays its scenes in the format's order, each with a clear end. Closing the page in the middle loses nothing: the scene starts again from its first line, in the same versions, and counts as seen only once its last line has shown.
+**SC7.** A visit plays its scenes in the format's order, each with a clear end. Closing the page in the middle loses nothing: the scene starts again from its first line, in the same versions, and counts as seen only once its last line has shown. A short scene has shown once its lines have stood in the strip.
 Serves: format.md, Beats and "All of a scene's versions are picked before its first line plays". Carried by: Story; the resume is new. Checked by: reloading halfway through a scene that sets something.
 
 **SC8.** A line marked `tap` waits for the thing it's about. That thing is marked in the picture by more than colour, and a button with its name does the same job.
@@ -89,17 +94,20 @@ Serves: format.md, Offers (`change`); the playtest finding that old questions bu
 **SC21.** `o_final` can be read side by side, one row for each heading in its text, and one answer at a time on the phone. The settled words are not cut.
 Serves: `v-5/offers.jsonl`, `o_final`; its text is the longest of any card and is marked up with headings. Carried by: new. Checked by: a look on the phone and on a desktop.
 
-## The work page and its cards
+## The cards
 
 This section and the next answer two playtest findings. In one tester's saved plays from Act IV on, the reader printed 20 to 33 cards on most visits. About nine in ten were word for word the same as on the visit before, and they were most of the words on the page.
 
-**SC22.** The work page has three groups, in this order: what is new or changed since the player last looked, what is under way, and what could be started. A card's first showing, a new stage, a need met and a changed price all count as a change, and the changed part is marked. In the opening there are two: what is new or changed, then all the rest under no heading. Its cards take seconds and are done again and again, so one that is started keeps its place. Over them stands what was said last: the words of finished cards and the last line of each scene, with whoever says it, the newest at the bottom and as many before it as fit whole. A line goes only when newer ones push it out, and then it doesn't come back. A scene's line isn't read out a second time. The room is three rows whatever it says, so that a longer line moves no card. The same room stands under the picture on the town's page, so that nobody there misses what is said. A finished card that says more than one line, or one that doesn't fit there, is told in a scene's view first, as a scene is, and its last line then stands over the cards. A tap on the room opens today's page of what happened (SC52). While the player stays on the page, no card already on it changes group or order, in the opening or after it: what changed is marked where it stands. The groups are made afresh each time the page is opened or come back to. A new card comes in at the top, and one that is over goes, only with no finger down and at least 1.5 seconds after the last press on something that can be pressed. One that has waited 8 seconds comes or goes at the next moment no finger is down. The rows over the cards, such as the needs, a level or the stores, come and go by the same rule. What changed while a scene covered the page is in place when the page comes back. If the page is scrolled, what is on screen then stays where it is.
+**SC22.** The cards are today's tiles, side by side as today, and what is new among them is easy to find. A card's first showing, a new stage, a need met and a changed price all count as a change: the card is marked, and so is the part that changed. In the opening the tiles stand as today's do, under no heading of ours. After it they stand in three groups, in this order: what is new or changed since the player last looked, what is under way, and what could be started. While the player stays on the page, no card already on it changes group or order, in the opening or after it: what changed is marked where it stands. The groups are made afresh each time the page is opened or come back to. A new card comes in, and one that is over goes, only with no finger down and at least 1.5 seconds after the last press on something that can be pressed. One that has waited 8 seconds comes or goes at the next moment no finger is down. What changed while a scene was told is in place when it ends. If the page is scrolled, what is on screen then stays where it is.
 Serves: a playtest finding, that long cards of old jobs bury what is new. Carried by: `ui/cards/cardgroups.ts`, `ui/feedback/fresh.ts`. Checked by: the late save after one visit with one new card, which must be first and be the only one marked. And a card low on the open page whose need is met: it is marked, and no card has moved until the page is opened again.
 
-**SC23.** A closed card is its name, its place, its state and the one number that matters now (time left, what is short, or its price). The rest opens on a tap.
-Serves: the same finding; the words `ready_in` and `waiting_for`. Carried by: `ui/cards/cardrow.ts`. Checked by: the late save's work page on the phone, with no closed card over three lines.
+**SC77.** What was said last stands in the strip under the picture, whichever tab beside it is open: the words of finished cards, short scenes, and the last line of a longer one, with whoever says it. It holds as many of the newest lines as fit whole, the newest at the bottom and the older ones dimmer. A line goes only when newer ones push it out, and then it doesn't come back. The strip keeps its height whatever it says, so no line moves a card. A finished card whose words don't fit there is told as a longer scene is. A tap on the strip opens today's page of what happened (SC52). On a phone it is pinned over the cards, as today.
+Serves: format.md, "A line is said once it has been on screen"; the owner, who missed the story's first lines. Carried by: `ui/story/story.ts`, `game/story/arrivals.ts`. Checked by: the opening's first minute at a person's pace, after which the lines of `stand_up` can still be read.
 
-**SC24.** A card is kept at its place. The work page shows only cards that can be acted on now or that somebody is out on. A standing card, one that only holds a setting or that shows a count, is on its place's page.
+**SC23.** A closed card is today's tile: its name, its state and the one number that matters now (time left, what is short, or its price), with its bar. A card that needs nothing picked is started by a tap on its tile, as today. One that asks for something first, such as who goes or a setting, opens on the tap. What else a card has to say opens from a mark on the tile and never pushes the other cards away.
+Serves: the same finding; the words `ready_in` and `waiting_for`. Carried by: `ui/cards/cardrow.ts`. Checked by: the late save's cards on the phone, with no closed card over three lines, and at 1280 by 800 with no fewer closed cards in sight than today's page has.
+
+**SC24.** A card is kept at its place. The Tasks tab shows only cards that can be acted on now or that somebody is out on. A standing card, one that only holds a setting or that shows a count, is on its place's page.
 Serves: the playtest finding that a finished place's cards should stand at that place; iv-2 gap 16. Carried by: `ui/map/mappage.ts`, which already takes walks off the Tasks page. Checked by: a list of every card id by page on the late save.
 
 **SC25.** A build's card shows every stage in order, what each takes, which are done, and what the next one waits for in words.
@@ -163,7 +171,7 @@ Serves: `ii-3/screen.jsonl`, `share_bar`, `iii-4/screen.jsonl`, `claim_bar`, `iv
 **SC43.** A row whose store is full says so and says what is being wasted. A mix holding a retired card is greyed and names the card.
 Serves: the words `store_full` and `wasted` (GA8); S5. Carried by: `game/cards/wasted.ts`, `ui/hands/hands.ts`. Checked by: a look at both.
 
-**SC75.** Rules open from the mix bar. A rule is one line that says when it holds and which mix it sets, and the first in the list that holds is the one that runs, here or away. A rule can wait on two things: how much a store holds, with a second level where it lets go, or the season. Under them all is the mix for otherwise. Only stores on screen and seasons the player has lived through can be picked. The game never makes a rule, offers one or changes the order. A rule whose mix can't run is passed over and says so. One that comes to hold takes over at once, in the middle of a card's work too, and what that card has been given and what is done of it are kept.
+**SC75.** Rules have their tab, as today, and open from the mix bar too. A rule is one line that says when it holds and which mix it sets, and the first in the list that holds is the one that runs, here or away. A rule can wait on two things: how much a store holds, with a second level where it lets go, or the season. Under them all is the mix for otherwise. Only stores on screen and seasons the player has lived through can be picked. The game never makes a rule, offers one or changes the order. A rule whose mix can't run is passed over and says so. One that comes to hold takes over at once, in the middle of a card's work too, and what that card has been given and what is done of it are kept.
 Serves: issue 949, playing at the player's own pace; EN79. Carried by: the rules page. Checked by: a week away over a store that empties and fills, which changes mix at the two levels and nowhere else.
 
 ## The goal, the season and the stores
@@ -257,9 +265,6 @@ Serves: every `sound` in the sheets and the cues in `docs/design/sound.md`; #80,
 **SC66.** Every screen works at 360 pixels wide in portrait with no sideways scroll. Fixed bars clear the phone's own edges, and the longest real names and lines wrap and are never cut.
 Serves: Issue UI ("mostly on a phone"). Carried by: `css/phone-frame.css`. Checked by: screenshots of every screen on the late save, with the longest line from the sheets.
 
-**SC76.** From 64rem wide the page has two columns, and the picture is always in sight. On the left, whichever tab is open, stands the picture of the town, or of the place whose page is open. Under it stands what was said last. Its room there is the rest of the column, and it holds a scene's lines too, as the page of what happened has them. The left column stays where it is while the right one scrolls. On the right are the tabs and the open page. No picture and no words are on screen twice: the town's page and a place's have the rest of their page on the right, and the room over the cards (SC22) is gone. A scene, a question and a mix being edited have the view they have on a phone. Text is as large as on a phone, and at 1280 by 800 the work page shows at least as many closed cards as today's page does.
-Serves: the owner's first play on a laptop, who looked for the picture and missed the story's first lines; Issue UI. Carried by: `css/desktop-frame.css`, as today's page has it. Checked by: the opening's first minute and the late save at 1280 by 800 and 1440 by 900, and at 1024 wide with the longest line from the sheets.
-
 **SC67.** Colour never carries a meaning alone. New, short, greyed, full and running each have a word, a mark or a shape as well, and text meets the contrast the tests already hold.
 Serves: SC18, SC22 and SC43. Carried by: `css/tokens.css`, `app/tests/client/test_client_contrast.py`. Checked by: the same screenshots in greyscale.
 
@@ -275,7 +280,7 @@ Serves: a story told in this many words. Carried by: the root text size in `css/
 ## What the sheets left open, and the ruling
 
 1. **Which place is each card at?** Questions and scenes have a `where`; cards have nothing. SC24, SC32 and SC33 depend on it.
-   Ruled: `place` on every card, scene and question, from one short list of places with pages. A card for a job anywhere in town says `town` and stays on the work page. The free-text `where` stays, because the reader prints it.
+   Ruled: `place` on every card, scene and question, from one short list of places with pages. A card for a job anywhere in town says `town` and stays on the Tasks tab. The free-text `where` stays, because the reader prints it.
 2. **How does each sound play?** `sound` is prose, so once, bed, music and silence can't be told apart except by reading it.
    Ruled: `plays` (`once`, `bed`, `music`, `silence`), `at` for one that belongs to a place, and `asset` once the owner has picked it by ear.
 3. **Is the player warned that a question will be settled without them?** `told` says something follows, not that going past it counts as an answer.
@@ -288,4 +293,4 @@ Serves: a story told in this many words. Carried by: the root text size in `css/
    Ruled: the town follows the story's clock. Morning and day use the day records, dusk and night use the night ones, and only the grade differs between the two in each pair. In the opening, people at dusk use the day ones: nobody has gone to bed yet.
 7. **Does "Show the rest" (SC6) spoil the scenes that depend on a pause?** Ruled: no. It is the player's choice, and it stops at each thing to tap.
 8. **Do Rules keep a tab of their own on the phone?** With a mix bar pinned and the stores one tap away, the bottom bar is full.
-   Ruled: the tabs are Work, Town, Map and Book. Rules open from the mix bar, beside the mixes they switch.
+   Ruled: yes, as on today's page: Tasks, Town, Rules, Map and Book, each from when it opens.
