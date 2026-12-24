@@ -155,6 +155,19 @@ def test_after_the_opening_it_is_lit_by_the_clock(after_dawn: int, clock: Light)
     assert lit(after_dawn, state__cart_news=True) is clock
 
 
+
+@pytest.mark.parametrize("backed", [False, True])
+@pytest.mark.parametrize(("evening", "light", "state"), [(False, Light.DUSK, "fire"), (True, Light.DUSK, "evening"), (True, Light.NIGHT, "evening")])
+def test_the_fire_lights_more_once_the_evening_is_over_and_not_as_dusk_begins(evening: bool, light: Light, state: str, backed: bool,
+                                                                              monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(sheets, "STRETCHES", ("i-0",))
+    known: dict[str, Any] = LIT | {"seen__t_settled": True, "done__evening": evening, "done__build_fireback": backed}
+    seen = sheets.look(compiled(), light=light, state__player_is="town", **known)
+    assert seen is not None
+    want = {"fire": "backed", "evening": "evening_backed"}[state] if backed else state
+    assert [p.state for p in seen.pieces if p.piece == "fire_light"] == [want]
+
+
 DUSKED = LIT | {"done__evening": True, "seen__t_settled": True}
 
 
