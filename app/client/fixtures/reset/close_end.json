@@ -50,7 +50,9 @@
      "links": []
     }
    ],
-   "button": "Go on"
+   "button": "Go on",
+   "title": null,
+   "edge": null
   },
   "ended": [],
   "top_line": null,

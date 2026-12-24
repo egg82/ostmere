@@ -21,7 +21,7 @@ from .accounts.csrf import CsrfMiddleware
 from .accounts.service import PgAccounts
 from .api.routes import PUBLIC_URL, routes as game_routes
 from .api.service import Game
-from .catalogue_file import CATALOGUE, load_catalogue
+from .catalogue_file import CATALOGUE, EDGE, load_catalogue
 from .build_header import name_every_answer
 from .clock import Clock, system
 from .db import engine as db
@@ -93,7 +93,7 @@ def towns_on(database: db.Database, clock: Clock, path: Path = CATALOGUE) -> Tow
         logs.warning(log, "app.catalogue", state="missing")
         return NullTowns()
     began = time.perf_counter()
-    catalogue = load_catalogue(path)
+    catalogue = load_catalogue(path, EDGE)
     logs.info(log, "app.catalogue", state="ok", digest=catalogue.digest, ms=int((time.perf_counter() - began) * 1000))
     return PgTowns(database.engine, catalogue, clock)
 

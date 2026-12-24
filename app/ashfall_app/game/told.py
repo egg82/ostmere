@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from enum import Enum
 
-from ..design.ids import BeatId, OutcomeId, PersonId, StateId
+from ..design.ids import BeatId, OutcomeId, PersonId, StateId, StretchId
 from ..design.opening.needs import Tone
 from ..design.opening.opens import PagePart
 from ..design.records import HomePart
@@ -87,10 +87,13 @@ class SceneView:
 
 @dataclass(frozen=True)
 class EndView:
-    """The close's own screen, after its last scene (SC15)."""
+    """A screen of its own, after the visit's scenes: at the end of the last open stretch (EN159), and the close's (SC15)."""
 
     lines: tuple[Spoken, ...]
     button: str
+    title: str | None = None
+    edge: StretchId | None = None
+    """The last open stretch it ends, which the page reports as looked at. None: it isn't that screen."""
 
 
 @dataclass(frozen=True)

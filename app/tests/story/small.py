@@ -89,7 +89,7 @@ def catalogue(beats: tuple[Beat, ...] = (), lines: tuple[Line, ...] = (), cards:
              for at, xs in where.items()}
     stretches = (Stretch(ONE_ID, 0, 1, ALWAYS, seen("never")), Stretch(TWO_ID, 1, 1, second_opens, seen("never")))
     return Catalogue("", stretches, {s.id: s for s in states}, {b.id: b for b in beats}, {q.id: q for q in questions}, {c.id: c for c in (card("hunt", None), *cards)}, (), {}, {}, (),
-                     where, frozenset(), frozenset(), {}, (), frozenset())
+                     where, frozenset(), frozenset(), {}, ())
 
 
 @dataclass

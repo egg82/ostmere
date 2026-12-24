@@ -6,9 +6,11 @@ from fractions import Fraction
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Atom, Fact, Name, Value
 from ashfall_app.design.ids import StateId
+from ashfall_app.design.parts.counted import Heap
 from ashfall_app.economy.measures import check
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.steps import dawn
+from ashfall_app.engine.core.ids import StoreId
 from tests.economy.small import OPEN, begun, counted, small, there
 from tests.economy.towns import facts_of, holding
 
@@ -18,7 +20,7 @@ TAKING: Mapping[Name, Value] = {**OPEN, (Fact.SEEN, "lit"): True}
 def cold() -> Catalogue:
     made = small(counts=("cold_hearth",))
     state = replace(made.states[StateId("cold_hearth")], nightly=(Atom(Fact.SEEN, "lit"), Fraction(12)))
-    return replace(made, states={state.id: state})
+    return replace(made, states={state.id: state}, heaps={StoreId("heap"): Heap(0, StoreId("stones"))})
 
 
 def nights(economy: Economy, facts: Mapping[Name, Value] = TAKING) -> tuple[Economy, Value]:

@@ -12,15 +12,16 @@ from ..evaluate import first, holds
 from ..ids import OPENING, PLAYER, StateId
 from ..records import StateKind
 from . import checks_names
-from .released import kept
+from .released import Row, kept, newcomers
 
 RULED = {"iv-1 gap 49": "game:mark", "iii-6 gap 24": "game:furthest_paces"}
 """EN14: what each gap ruled the game's to keep, and the state that keeps it."""
 
 
-def problems(made: Catalogue, released: Mapping[str, bool]) -> tuple[str, ...]:
+def problems(made: Catalogue, released: Mapping[str, Row], joins: frozenset[str] = frozenset()) -> tuple[str, ...]:
     return (*checks_names.names(made), *checks_names.given(made), *checks_names.reached(made), *ruled(made), *counted(made), *hurt(made), *whole(made),
-            *queued(made), *kept(made, released), *worded(made))
+            *queued(made), *kept(made, released),
+            *newcomers(made, released, joins), *worded(made), *stood(made))
 
 
 def ruled(made: Catalogue) -> Iterator[str]:
@@ -29,6 +30,20 @@ def ruled(made: Catalogue) -> Iterator[str]:
         state = made.states.get(StateId(name))
         if state is None or not state.measured:
             yield f"{gap}: the game keeps {name}, and no state is there for it"
+
+
+def stood(made: Catalogue) -> Iterator[str]:
+    """`seats` names a row of its picture, and every backdrop but the town has one (ruling 565)."""
+    pictures = {s.id: s.fields.get("seats") for s in made.screens if s.kind == "pictures"}
+    rows = {(s.fields["picture"], s.id) for s in made.screens if s.kind == "spots"}
+    for name, spot in pictures.items():
+        if spot is not None and (name, spot) not in rows:
+            yield f"{name}: seats {spot}, which is no row of it"
+    for beat in made.beats.values():
+        if beat.seats is not None and (beat.backdrop, beat.seats) not in rows:
+            yield f"{beat.id}: seats {beat.seats}, which is no row of {beat.backdrop}"
+        if beat.backdrop != "town" and beat.backdrop in pictures and not (beat.seats or pictures[beat.backdrop]):
+            yield f"{beat.id}: its backdrop {beat.backdrop} has no seats"
 
 
 def counted(made: Catalogue) -> Iterator[str]:

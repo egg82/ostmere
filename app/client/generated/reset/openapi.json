@@ -1837,7 +1837,7 @@
       },
       "End": {
         "additionalProperties": false,
-        "description": "The close's own screen.",
+        "description": "A screen of its own: at the end of the last open stretch, and the close's.",
         "properties": {
           "lines": {
             "items": {
@@ -1848,11 +1848,34 @@
           },
           "button": {
             "$ref": "#/components/schemas/Words"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "edge": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Sent back in LookRequest.end_ids as the player goes on."
           }
         },
         "required": [
           "lines",
-          "button"
+          "button",
+          "title",
+          "edge"
         ],
         "title": "End",
         "type": "object"
@@ -2503,6 +2526,16 @@
             },
             "maxItems": 200,
             "title": "Talk Ids",
+            "type": "array"
+          },
+          "end_ids": {
+            "default": [],
+            "description": "View.end.edge, once the player has gone on from that screen.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 200,
+            "title": "End Ids",
             "type": "array"
           }
         },

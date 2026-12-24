@@ -29,7 +29,7 @@ def scene(n: Names, s: told.SceneView) -> words.Scene:
 
 
 def end(e: told.EndView) -> words.End:
-    return words.End(lines=[line(x) for x in e.lines], button=e.button)
+    return words.End(lines=[line(x) for x in e.lines], button=e.button, title=e.title, edge=e.edge)
 
 
 def hurts(n: Names, rows: Iterable[told.HurtView]) -> list[words.Hurt]:

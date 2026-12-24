@@ -77,7 +77,8 @@
 
 .end-words { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: safe center; gap: 1rem; padding: 1.5rem 1rem; text-align: center; font-size: var(--t-display); line-height: 1.4; color: var(--ink-hi); }
 .end-words:focus { outline: none; }   /* read out as the screen opens; it isn't a control */
-.end-words > p { margin: 0; }
+.end-words > p, .end-words > h1 { margin: 0; }
+.end-words > h1 { font-weight: 400; font-size: inherit; font-family: "IM Fell English SC", Georgia, serif; }
 .end-screen > .main-button { flex: none; margin: 0 1rem calc(1rem + env(safe-area-inset-bottom)); }
 
 /* a phone on its side: the picture beside the lines */

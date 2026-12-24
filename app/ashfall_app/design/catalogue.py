@@ -1,6 +1,6 @@
 """The catalogue: every record of content/reset/sheets, compiled, in one file in the image. Nothing else holds content."""
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cached_property
 from itertools import groupby
 
@@ -8,11 +8,11 @@ from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
 from .cards import BillLine, ByCrew, Card, Crew
 from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value
 from .effects import CardTarget, Effect, On, Per, StateTarget
-from .ids import BeatId, EffectId, PersonId, StateId, SumId
+from .ids import BeatId, EffectId, PersonId, StateId, StretchId, SumId
 from .opening.needs import Need
 from .opening.opens import Opens
 from .parts.carried import Carry, Keeps
-from .parts.counted import StageSince
+from .parts.counted import Heap, StageSince
 from .parts.levels import Level
 from .records import Beat, Line, Move, OnInstant, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
@@ -60,12 +60,26 @@ class Catalogue:
     stores: frozenset[StoreId]
     sums: Mapping[SumId, Sum]
     screens: tuple[Screen, ...]
-    reserved: frozenset[str]
-    """Ids a release had and this one doesn't. The compile refuses to reuse one (EN77)."""
     needs: tuple[Need, ...] = ()
     opens: Opens = Opens()
     carried: tuple[Carry, ...] = ()
     """What a stretch leaves in the save as it ends."""
+    edge: StretchId | None = None
+    """The last stretch this build opens (EN159). The app gives it as it loads the catalogue. None: all of them."""
+    heaps: Mapping[StoreId, Heap] = field(default_factory=dict[StoreId, Heap])
+
+    @cached_property
+    def behind(self) -> Mapping[StoreId, StoreId]:
+        """By store: the heap that a night's need of it comes out of, where there isn't enough at home."""
+        return {heap.makes: name for name, heap in self.heaps.items() if heap.makes}
+
+    @cached_property
+    def beyond(self) -> frozenset[StretchId]:
+        """The stretches after `edge`: none of them opens, whatever its `opens` says."""
+        if self.edge is None:
+            return frozenset()
+        last = next(s.order for s in self.stretches if s.id == self.edge)
+        return frozenset(s.id for s in self.stretches if s.order > last)
 
     @cached_property
     def shown_stores(self) -> frozenset[StoreId]:

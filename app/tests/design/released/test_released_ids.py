@@ -5,11 +5,15 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
-from tests.design.design_sheets import SHEETS, compiled
+from tests.design.design_sheets import SHEETS, compiled, files
 
 from ashfall_app.design.catalogue import Catalogue, CatalogueError
 from ashfall_app.design.compile import released
-from ashfall_app.design.ids import StretchId
+from ashfall_app.design.compile.build import compile_sheets
+from ashfall_app.design.conditions import ALWAYS, Join, Not
+from ashfall_app.design.ids import BeatId, StretchId
+from ashfall_app.design.records import Slot
+from ashfall_app.engine.core.ids import CardId, OfferId
 from tools import release_ids
 
 pytestmark = pytest.mark.usefixtures("made")
@@ -58,13 +62,34 @@ def test_what_a_release_had_may_not_go(lose: Callable[[Catalogue], tuple[Catalog
     held = released.read_released(released.added("", compiled(), EVERY))
     assert not list(released.kept(compiled(), held))
     made, name = lose(compiled())
-    assert f"{name}: a release had it, and it is neither here nor reserved" in list(released.kept(made, held))
+    assert f"{name}: a release had it, and it isn't here" in list(released.kept(made, held))
 
 
-@pytest.mark.parametrize("name", ["value/season=still", "skill/woodcutting"])
-def test_a_reserved_one_is_not_used_again(name: str) -> None:
-    held = released.read_released(json.dumps({"id": name, "gone": True}))
-    assert list(released.kept(compiled(), held)) == [f"{name}: reserved, and used again"]
+def test_no_row_takes_an_id_out() -> None:
+    held = released.read_released(json.dumps({"id": "card/taken_out", "gone": True}))
+    assert list(released.kept(compiled(), held)) == ["card/taken_out: a release had it, and it isn't here"]
+
+
+@pytest.fixture(scope="module")
+def unwanted() -> tuple[Catalogue, dict[str, str]]:
+    """The real sheets with one record of each kind set to `"when": "!always"`, and the id of each."""
+    found = dict(files())
+    taken = dict[str, str]()
+    for kind, path, slot in (("beats", "i-1/beats.jsonl", ""), ("offers", "i-1/offers.jsonl", ""),
+                             ("play", "i-1/play.jsonl", ""), ("lines", "i-1/lines.jsonl", "chatter")):
+        rows = [json.loads(line) for line in found[path].splitlines() if line.strip()]
+        row = next(r for r in rows if not slot or r["in"] == slot)
+        row["when"], taken[kind] = "!always", row["id"]
+        found[path] = "\n".join(map(json.dumps, rows))
+    return compile_sheets(found), taken
+
+
+def test_what_is_not_wanted_any_more_compiles_and_never_holds(unwanted: tuple[Catalogue, dict[str, str]]) -> None:
+    made, taken = unwanted
+    whens = (made.beats[BeatId(taken["beats"])].when, made.questions[OfferId(taken["offers"])].when,
+             made.cards[CardId(taken["play"])].when, next(line.when for line in made.lines[Slot.CHATTER] if line.id == taken["lines"]))
+    for when in whens:
+        assert isinstance(when, Join) and when.every and Not(ALWAYS) in when.parts
 
 
 def test_an_id_of_a_later_stretch_may_go_and_one_of_no_stretch_is_always_in() -> None:
@@ -86,7 +111,7 @@ def test_every_effect_is_of_a_stretch_that_is_there() -> None:
 
 
 def test_adding_keeps_what_was_there() -> None:
-    before = '{"id": "card/taken_out", "gone": true}\n{"id": "card/lost_one"}\n'
+    before = '{"id": "card/taken_out"}\n{"id": "card/lost_one"}\n'
     after = released.added(before, compiled(), StretchId("i-0"))
     assert set(before.splitlines()) <= set(after.splitlines())
 
@@ -116,7 +141,7 @@ def test_the_tool_run_twice_changes_nothing(tmp_path: Path, monkeypatch: pytest.
 
 def test_the_tool_writes_nothing_over_sheets_that_lost_one(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     def refuse(files: dict[str, str], text: str) -> Catalogue:
-        raise CatalogueError(("card/x: a release had it, and it is neither here nor reserved",))
+        raise CatalogueError(("card/x: a release had it, and it isn't here",))
 
     args, file = _tool(tmp_path, monkeypatch, refuse)
     assert release_ids.main(args) == 1 and file.read_bytes() == b""

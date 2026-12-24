@@ -298,8 +298,13 @@ def forty_people() -> r.Shown:
 
 
 def close_end() -> r.Shown:
-    return view(end=w.End(lines=[line(1, "Every door on the street is red."), line(2, "Thank you for the paint.")], button="Go on"),
+    return view(end=w.End(lines=[line(1, "Every door on the street is red."), line(2, "Thank you for the paint.")], button="Go on", title=None, edge=None),
                 season=a.Season(name="The long evening", effects=["Nothing dries, and nothing needs to."], next=None, days_left=None))
+
+
+def edge_end() -> r.Shown:
+    return view(end=w.End(lines=[line(1, "The next street isn't painted yet."), line(2, "Paint on, and come back for it.")], button="Paint on",
+                          title="As far as the paint goes", edge="s2"))
 
 
 def catching_up(days: int = 20) -> r.CatchingUp:
@@ -322,6 +327,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "quiet": quiet, "scene_45_lines": scene_45_lines, "scene_taps": scene_taps,
     "questions": questions, "thirty_cards": thirty_cards, "one_new_card": one_new_card, "largest_mix": largest_mix,
     "home_after_60_days": home_after_60_days, "places": places, "forty_people": forty_people, "close_end": close_end,
+    "edge_end": edge_end,
     "scene_night": lambda: scene_light(Light.NIGHT), "scene_morning": lambda: scene_light(Light.MORNING),
     "scene_day": lambda: scene_light(Light.DAY), "catching_up": catching_up, "preview": lambda: preview(largest_mix().view.bar, 1600), "mixes/small_after": lambda: preview(small_mix().view.bar, 900),
     "mixes/small": small_mix, "mixes/small_changed": lambda: small_mix(4000),

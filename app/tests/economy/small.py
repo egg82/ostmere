@@ -57,7 +57,7 @@ def small(*effects: Effect, cards: tuple[Card, ...] = (), counts: tuple[str, ...
     stretches = tuple(Stretch(StretchId(name), act, act, ALWAYS, ALWAYS) for act, name in enumerate(("one", "two"), 1))
     return Catalogue("small", stretches, states, {}, {q.id: q for q in questions}, {c.id: c for c in cards}, (),
                      {PersonId(f"m{n}"): (Case(ALWAYS, True),) for n in range(mouths)},
-                     {e.id: e for e in effects}, (), {}, frozenset(), frozenset(StoreId(s) for s in stores), {}, (), frozenset())
+                     {e.id: e for e in effects}, (), {}, frozenset(), frozenset(StoreId(s) for s in stores), {}, ())
 
 
 OPEN: dict[Name, Value] = {(Fact.OPENED, "one"): True}

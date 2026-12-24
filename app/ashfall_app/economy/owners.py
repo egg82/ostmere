@@ -5,6 +5,7 @@ from collections.abc import Mapping, Set
 
 from ..design.catalogue import Catalogue
 from ..design.effects import CrewTarget, Do, Effect, Event, Flow, Measured, On, Per, StateTarget, StoreTarget, Target
+from ..design.compile.heaps import on_heap
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId
 from .cardlife.odds import built
@@ -41,7 +42,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "S2": {On.YIELD: {"times": 7, "fraction": 4}},
     "S3": {On.CAP: {"measures": 2, "lamps": 2, "elsewhere": 8, "lamp_can": 1}, On.ODDS: {"fraction": 3},
            On.NEED: {"measures": 66, "lamp_nights": 3, "nights_of_the_road": 1, "housings": 1, "elsewhere": 15},
-           On.STORE: {"elsewhere": 20, "from": 2}, On.YIELD: {"measures": 4}, On.HOURS: {"visit": 1}},
+           On.STORE: {"elsewhere": 19, "from": 2}, On.YIELD: {"measures": 4}, On.HOURS: {"visit": 1}},
     "S4": {On.CAP: {"nights": 6, "half_nights": 4, "steps": 3, "runs": 2, "loads_a_stay": 1, "walk_bag": 2, "cache": 1},
            On.NEED: {"game": 1},
            On.STORE: {"packs": 1}, On.YIELD: {"crates": 1, "loads": 10, "map_sheets": 2, "runs": 1, "packs_of_two_pelts": 1}},
@@ -96,7 +97,7 @@ def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
     passed_on, plan = handed(catalogue), plan_of(catalogue)
     done = {e.id for by in (plan.on_card, plan.on_pay, plan.awaiting) for rates in by.values() for e in rates} | {
         e.id for e in (*plan.daily, *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.scaling)}
-    left = ((e.on, lacking(e, passed_on)) for e in catalogue.effects.values() if e.id not in LATER and e.id not in done)
+    left = ((e.on, lacking(e, passed_on)) for e in (on_heap(e, catalogue.heaps) for e in catalogue.effects.values()) if e.id not in LATER and e.id not in done)
     return Counter((on, what) for on, what in left if what)
 
 

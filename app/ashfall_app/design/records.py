@@ -115,6 +115,8 @@ class Beat:
     only hushed (EN22)."""
     bill_from: Condition | None = None
     """What the bill of the season that this scene turns waits for. None: it is taken at the turn."""
+    seats: str | None = None
+    """The spot of its backdrop for those of `who` who have none there; None: the picture's own."""
 
 
 class Slot(Enum):

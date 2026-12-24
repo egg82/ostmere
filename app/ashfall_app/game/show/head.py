@@ -7,30 +7,47 @@ from fractions import Fraction
 from ...design.conditions import Atom, Condition, Fact
 from ...design.effects import CardTarget, Cause, Do, On, PersonTarget, StoreTarget
 from ...design.evaluate import holds
-from ...design.ids import EffectId, StateId
+from ...design.ids import EffectId, StateId, StretchId
 from ...design.parts.levels import Level
 from ...design.records import Slot
 from ...design.saying.words import digits
 from ...economy.limits.held import gone_out
 from ...economy.settling.spans import reaches
-from ...engine.core.ids import CardId, StoreId
+from ...engine.core.ids import CardId, LineKey, StoreId
 from ...engine.core.segments import Segment
 from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ...story.lines import speaks
 from ..blanks import season_left
-from ..told import CampView, FeltView, SeasonView
+from ..told import CampView, EndView, FeltView, SeasonView, Spoken, Voice
 from ..screen import StoreView
 from .desk import Desk
 
 
 def goal(d: Desk) -> str | None:
-    """The first that holds, from the latest stretch to have opened of those with any. None: none does."""
+    """The first that holds, from the latest stretch to have opened of those with any. None: none does. Past the end of the last open stretch it is
+    the edge's own, unless that one asks for an answer (EN159)."""
     order = {s.id: s.order for s in d.catalogue.stretches if s.id in d.save.story.opened}
     wrote = [line for line in d.catalogue.lines.get(Slot.GOAL, ()) if line.stretch in order]
-    if not wrote:
+    latest = max((line.stretch for line in wrote), key=lambda s: order[s], default=None)
+    said = next((line for line in wrote if line.stretch == latest and speaks(line, d.facts)), None)
+    if _past_edge(d) is not None and (said is None or all(fact is not Fact.OPEN for fact, _ in said.when.reads)):
+        return d.words.own["state:edge_goal"]
+    return None if said is None else d.text(said) or None
+
+
+def _past_edge(d: Desk) -> StretchId | None:
+    """The last open stretch, once its own `ends` has held. A save that opened a later one before the edge moved back isn't past it."""
+    edge, story = d.catalogue.edge, d.real.story
+    return edge if edge in story.ended and not story.opened & d.catalogue.beyond else None
+
+
+def end(d: Desk) -> EndView | None:
+    """The end screen (EN159): after the visit's scenes, once for each place the edge has stood."""
+    edge, story = _past_edge(d), d.real.story
+    if edge is None or edge in d.real.page.looked.ends or story.landed or any(s.lines for s in story.unshown):
         return None
-    latest = max((line.stretch for line in wrote), key=lambda s: order[s])
-    return next((d.text(line) for line in wrote if line.stretch == latest and speaks(line, d.facts)), "") or None
+    lines = tuple(Spoken(LineKey(name), d.words.own[f"state:{name}"], Voice.TELLING, None, None, None, False, None, ()) for name in ("edge_1", "edge_2"))
+    return EndView(lines, d.words.own["button:edge_button"], d.words.own["heading:edge_title"], edge)
 
 
 def season(d: Desk) -> SeasonView | None:

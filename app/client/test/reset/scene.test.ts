@@ -74,3 +74,12 @@ p.main().click();
 await wait();
 assert.equal(p.server.asked.length, 1);
 assert.ok(p.root.querySelector(".home-screen"));
+
+// the end screen of the last open stretch: its title over its lines, and going on is reported (EN159)
+p = await page(["edge_end"]);
+const { edge, title } = payload<Wire["Shown"]>("edge_end").view.end!;
+assert.equal(p.root.querySelector(".end-words > h1")!.textContent, title);
+p.main().click();
+await wait();
+assert.deepEqual(p.server.looked, [edge]);
+assert.ok(p.root.querySelector(".home-screen"));

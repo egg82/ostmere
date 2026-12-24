@@ -113,12 +113,12 @@
 {"id": "hall_pegs", "picture": "hall", "at": [250, 44], "for": "the pegs", "holds": 2, "row": [14, 0], "footprint": {"w": 38, "h": 22}, "box": [246, 20, 284, 42], "during": "always", "instead": [{"when": "hall_down", "spot": "rack_roof"}]}
 {"id": "hall_end_bay", "picture": "hall", "at": [50, 238], "for": "the end bay, in the far corner; its door is on the right", "holds": 3, "row": [-14, 0], "footprint": {"w": 82, "h": 76}, "box": [6, 196, 88, 272], "during": "stage:end_bay>=1", "instead": [{"when": "hall_down", "spot": "rack_roof"}]}
 {"id": "hall_far_bench", "picture": "hall", "at": [66, 192], "for": "the bench at the far end", "holds": 3, "row": [-20, 0], "during": "from iii-7", "instead": [{"when": "hall_down", "spot": "rack_roof"}]}
-{"id": "cellar_room", "picture": "cellar", "at": [100, 96], "for": "the floor under the lamp", "holds": 3, "row": [24, 0], "during": "seen:B12"}
+{"id": "cellar_room", "picture": "cellar", "at": [100, 96], "for": "the floor under the lamp", "holds": 4, "row": [24, 0], "during": "seen:B12"}
 {"id": "cellar_shelves", "picture": "cellar", "at": [30, 76], "for": "the beams, sacks and the reserve's shelf", "holds": 1, "footprint": {"w": 200, "h": 32}, "box": [20, 28, 220, 60], "during": "o_sun=cellar or left"}
 {"id": "cellar_far_end", "picture": "cellar", "at": [200, 96], "for": "the far end's shelf", "holds": 1, "during": "from iii-9"}
 {"id": "clay_bank", "picture": "stream", "at": [90, 96], "for": "the warm bank", "holds": 3, "row": [26, 0], "during": "seen:K2"}
 {"id": "den_mouth", "picture": "den", "at": [100, 100], "for": "the hole under the bank", "holds": 2, "row": [26, 0], "footprint": {"w": 68, "h": 44}, "box": [96, 40, 164, 84], "during": "seen:den_empty"}
-{"id": "slope_near", "picture": "slope", "at": [150, 190], "for": "the near runs; people stand below the stakes", "holds": 7, "row": [22, 0], "during": "always"}
+{"id": "slope_near", "picture": "slope", "at": [150, 190], "for": "the near runs; people stand below the stakes", "holds": 13, "row": [22, 0], "during": "always"}
 {"id": "slope_runs", "picture": "slope", "at": [120, 166], "for": "the three near runs", "holds": 0, "footprint": {"w": 220, "h": 36}, "box": [120, 130, 340, 166], "during": "seen:B33"}
 {"id": "slope_grass", "picture": "slope", "at": [330, 90], "for": "the grass below the ridge, with the deer", "holds": 0, "footprint": {"w": 160, "h": 50}, "box": [300, 40, 460, 90], "during": "seen:X1"}
 {"id": "slope_far", "picture": "slope", "at": [60, 100], "for": "the far runs", "holds": 1, "during": "from iii-9"}
@@ -160,7 +160,7 @@
 {"id": "gallery_low_door", "picture": "gallery", "at": [190, 230], "for": "the low door, with the keepers in two rows", "holds": 2, "row": [18, 0], "footprint": {"w": 36, "h": 30}, "box": [150, 194, 186, 224], "during": "from iii-3"}
 {"id": "gallery_keepers", "picture": "gallery", "at": [250, 112], "for": "stone keepers along the back wall", "holds": 3, "row": [30, 0], "during": "seen:first_keeper"}
 {"id": "spring_pool", "picture": "spring", "at": [220, 220], "for": "the pool, its ledge and its outflow", "holds": 3, "row": [18, 0], "footprint": {"w": 130, "h": 90}, "box": [200, 120, 330, 210], "during": "seen:B27"}
-{"id": "spring_crack", "picture": "spring", "at": [60, 170], "for": "the crack, and the line of people in front of it", "holds": 10, "row": [15, 0], "footprint": {"w": 40, "h": 90}, "box": [40, 70, 80, 160], "during": "seen:B27"}
+{"id": "spring_crack", "picture": "spring", "at": [60, 170], "for": "the crack, and the line of people in front of it", "holds": 11, "row": [13, 0], "footprint": {"w": 40, "h": 90}, "box": [40, 70, 80, 160], "during": "seen:B27"}
 {"id": "low_room_cot", "picture": "low_room", "at": [100, 96], "for": "the cot, the cup and the slate", "holds": 1, "footprint": {"w": 50, "h": 40}, "box": [40, 50, 90, 90], "during": "done:low_door"}
 {"id": "camp_fire", "picture": "camp", "at": [200, 170], "for": "round the fire", "holds": 7, "row": [20, 0], "during": "always"}
 {"id": "camp_huts", "picture": "camp", "at": [80, 120], "for": "the huts; people sleep in the doorways", "holds": 5, "row": [22, 0], "footprint": {"w": 120, "h": 52}, "box": [80, 60, 200, 112], "during": "stage:camp>=1"}
@@ -210,6 +210,7 @@
 {"id": "lhouse_road", "picture": "lamp_house", "at": [80, 260], "for": "the road below the house", "holds": 10, "row": [20, 0], "during": "from v-3"}
 {"id": "small_town_close", "picture": "small_town", "at": [50, 120], "for": "the town of chips, with the children kneeling round it", "holds": 4, "row": [40, 0], "footprint": {"w": 130, "h": 60}, "box": [60, 40, 190, 100], "during": "from v-3"}
 {"id": "map", "picture": "map", "at": null, "for": "no place of its own", "holds": 0}
+{"id": "plain_ground", "picture": "plain", "at": [130, 210], "for": "whoever a scene on open ground is about", "holds": 14, "row": [22, 0], "during": "i-0 to after-the-ending"}
 {"id": "plain", "picture": "plain", "at": null, "for": "no place of its own", "holds": 0}
 {"id": "follows", "picture": null, "at": null, "for": "no place of its own", "holds": 0}
 {"id": "work", "picture": null, "at": null, "for": "no place of its own", "holds": 0}

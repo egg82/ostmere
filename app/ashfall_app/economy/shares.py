@@ -26,6 +26,8 @@ class Use:
     """A card. Its amounts are for each hand-hour, and how many of those it has comes from the workers."""
     spares: bool = False
     """What it makes is what other needs don't ask for, and nothing that comes in."""
+    carries: tuple[StoreId, StoreId] | None = None
+    """What it brings out of a heap, and the heap."""
 
 
 @dataclass(frozen=True)
