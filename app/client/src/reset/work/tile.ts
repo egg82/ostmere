@@ -47,7 +47,7 @@ export function countOf(ctx: ScreenContext, card: Card, changes: ReadonlySet<Cha
 }
 
 /** What it asks for, a line each: a store with what there is while it is short, then what else it waits for. Past four the short
- *  ones go first, and a last line says how many others there are. None while the player's hands are on it. */
+ *  ones go first, and a last line says how many others there are. That other work has the hands is said by its grey alone. None while the player's hands are on it. */
 export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: ReadonlySet<Change>): HTMLElement[] {
   const rows: HTMLElement[] = [];
   if (card.count !== null) rows.push(el("span", "card-need", card.count));
@@ -62,7 +62,7 @@ export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: Rea
     return row;
   });
   const next = card.stages.find((s) => s.stage === card.stage && !s.done);
-  const waits = new Set([...(card.blocked?.reason ? [card.blocked.reason] : []), ...(card.blocked?.unmet ?? []), ...(card.unmet_need ? [card.unmet_need] : []), ...(next?.waits ?? [])]);
+  const waits = new Set([...(card.blocked?.reason && !held(view, card) ? [card.blocked.reason] : []), ...(card.blocked?.unmet ?? []), ...(card.unmet_need ? [card.unmet_need] : []), ...(next?.waits ?? [])]);
   const asked = [...price, ...Array.from(waits, (w) => stepOf(ctx, card, w))];
   const short = (row: HTMLElement): boolean => row.classList.contains("short");
   const shown = asked.length <= MOST_ASKED ? asked : [...asked.filter(short), ...asked.filter((r) => !short(r))].slice(0, MOST_ASKED);

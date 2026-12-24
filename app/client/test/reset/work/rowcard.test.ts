@@ -14,7 +14,7 @@ async function row(change: Partial<Card>, phone = false): Promise<{ p: Page; nod
   Object.assign(made.view.cards.find((x) => x.card === "c01")!, { changes: [], ...change });
   const p = await page(["thirty_cards"], (server) => {
     server.open = () => Promise.resolve(made);
-    window.matchMedia = () => ({ matches: phone, addEventListener: () => undefined }) as unknown as MediaQueryList;
+    Object.assign(window, { matchMedia: () => ({ matches: phone, addEventListener: () => undefined }) });
   });
   return { p, node: () => p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!.closest(".work-card")! };
 }
