@@ -98,20 +98,20 @@ ashore_dark = "post_dark | each 0,0 22,5 44,10 66,15"
 ashore_lit = "post_lit | each 0,0 22,5 44,10 66,15"
 _blue = "post_lit | swap red+brown+yellow blue"
 blue_row = "_blue | each 0,0 24,0 48,0 72,0"
-blue_row_night = ["oval 24 24 frost1 | fade 0.25 | each -5,-4 19,-4 43,-4 67,-4", "blue_row"]
+blue_row_night = ["oval 24 24 frost1 | fade 0.25 | each -8,-6 16,-6 40,-6 64,-6", "blue_row"]
 _glows = "oval 24 24 glow | fade 0.25 | each 0,0 30,0"
 two = "post_lit | each 0,0 30,0"
-two_night = ["_glows | at -4 -4", "two"]
+two_night = ["_glows | at -8 -6", "two"]
 four = "post_lit | each 0,0 30,0 60,0 90,0"
-four_night = ["_glows | at -4 -4", "_glows | at 56 -4", "four"]
+four_night = ["_glows | at -8 -6", "_glows | at 52 -6", "four"]
 four_far = ["two", "post_dark | each 60,0 90,0"]
-four_far_night = ["_glows | at -4 -4", "four_far"]
+four_far_night = ["_glows | at -8 -6", "four_far"]
 two_unlit = "post_dark | each 0,0 30,0"
 one_unlit = "post_dark"
-one_night = ["oval 24 24 glow | fade 0.25 | at -4 -4", "post_lit"]
+one_night = ["oval 24 24 glow | fade 0.25 | at -8 -6", "post_lit"]
 three = "post_lit | each 0,0 30,0 60,0"
-three_night = ["_glows | at -4 -4", "oval 24 24 glow | fade 0.25 | at 56 -4", "three"]
-far_night = ["oval 40 40 glow | fade 0.3 | at -12 -12", "post_lit"]
+three_night = ["_glows | at -8 -6", "oval 24 24 glow | fade 0.25 | at 52 -6", "three"]
+far_night = ["oval 40 40 glow | fade 0.3 | at -16 -14", "post_lit"]
 on_ash = ["oval 30 9 ash | at -7 14", "oval 20 5 stone3 | fade 0.6 | at -2 15", "lit | at 0 6"]
 wrapped = ["dark | size 18 22", "bedrolls.folded | ramp sacking | size 30 13 | at -6 14"]
 
@@ -172,7 +172,7 @@ _green = { o = "lead0", l = "lead1", h = "lead3", g = "green2", y = "green3", f 
 lamp_green = ["_green", "_green | flip | at 8 0"]
 _table = "hall_inside.table | trim | size 46 16"
 table_unlit = ["_table | at 0 14", "lamp | mul 0.5 0.5 0.55 | at 15 0"]
-table_lit = ["_table | at 0 14", "oval 34 24 glow | fade 0.25 | at 6 -2", "lamp | at 15 0"]
+table_lit = ["_table | at 0 14", "oval 34 24 glow | fade 0.25 | at 6 0", "lamp | at 15 0"]
 
 [lidded_tub]
 tub = ["1 | sub 0 12 16 16 | swap light wood", "oval 16 9 wood0 | at 0 -4", "oval 14 6 wood1 | at 1 -3", "oval 12 4 wood2 | at 2 -3", "rect 4 2 wood0 | at 6 -3"]
