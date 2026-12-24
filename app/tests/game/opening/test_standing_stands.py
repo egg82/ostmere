@@ -1,5 +1,8 @@
 """A standing card stands from its first hand-hour (format.md, "Standing cards"), and from then people eat. Each save is one that a
-play of the opening ends with, handed over. No standing card's stage is written by hand: the loop has to set it."""
+play of the opening ends with, handed over. No standing card's stage is written by hand: the loop has to set it.
+
+Last, five days of a town in which nobody fetches food (EN56, ruling 575), stepped by hand: the loop sets `no_meal` and ends it by
+itself. What is planted is what is in the stores."""
 from dataclasses import replace
 
 from ashfall_app.design.conditions import Atom, Condition, Fact
@@ -9,9 +12,11 @@ from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import CardShare, CardState
 from ashfall_app.economy.stores import MEALS, amount_in, mouths, put
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
+from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import QUANTITY_SCALE
-from ashfall_app.game.actions import RunMix, SaveMix
-from ashfall_app.game.api import Done, act, advance, view
+from ashfall_app.game.actions import RunMix, SaveMix, SetRules
+from ashfall_app.game.api import Action, Done, act, advance, view
+from ashfall_app.game.calendar import DAY
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
@@ -19,7 +24,7 @@ from ashfall_app.game.show.seen import card_looks
 from ashfall_app.game.work import CardChange
 from ashfall_app.story.state import Since
 from tests.economy.small import HOUR
-from tests.game.opening.test_handover import PLAYS, made, pair
+from tests.game.opening.test_handover import LUCY, PLAYS, made, pair
 
 POT = CardId("cook_pot")
 
@@ -167,3 +172,62 @@ def test_an_emptied_pot_sends_the_others_for_food_and_they_go_back() -> None:
         assert amount_in(later.economy, MEALS) < 2 * QUANTITY_SCALE
         later = advance(later, made(), later.economy.time + HOUR // 12).save
     assert hands(later)["lucy"] == was["lucy"], "the player may be on a rule of their own by now"
+
+
+BUILD, WOOD = CardId("larder_floor"), CardId("cut_wood")
+FETCH = {"dig_roots", "walk_snares", "cook_pot"}
+
+
+def did(save: Save, action: Action) -> Save:
+    got = act(save, made(), save.economy.time, action, save.actions)
+    assert isinstance(got, Done), got
+    return got.save
+
+
+def with_nobody_on_food() -> Save:
+    """The pot stands. Then the player cuts wood, the other one is on a build and wood, and the pot has an eighth of a meal."""
+    save = on(having_seen(with_the_hearth(pair(PLAYS[0])[1]), "K1"), POT)
+    save = advance(save, made(), save.economy.time + HOUR).save
+    economy = save.economy
+    stores = {**economy.stores, StoreId("stones"): put(60 * QUANTITY_SCALE, economy.time), MEALS: put(QUANTITY_SCALE // 8, economy.time)}
+    save = replace(save, economy=replace(economy, stores=stores))
+    for who in (PLAYER, LUCY):
+        save = did(save, SetRules(who, ()))
+    save = on(save, WOOD)
+    save = did(save, SaveMix(MixId("b"), (CardShare(BUILD, 5_000), CardShare(WOOD, 5_000)), "b"))
+    return did(save, RunMix(LUCY, MixId("b")))
+
+
+def dry(save: Save) -> bool:
+    return "no_meal" in save.economy.tallies
+
+
+def built(save: Save) -> Segment:
+    work = save.economy.cards.get(BUILD, CardState()).work
+    assert work
+    return work
+
+
+def test_five_days_with_nobody_on_food() -> None:
+    start = with_nobody_on_food()
+    mine = {"player": {"cut_wood"}, "lucy": {"larder_floor", "cut_wood"}}
+    assert hands(start) == mine and not dry(start)
+    end = start.economy.time + 5 * DAY
+    save, spells, waiting = start, 0, list[Segment]()
+    while save.economy.time < end:
+        was = dry(save)
+        save = advance(save, made(), min(end, save.economy.time + HOUR - 29)).save
+        if dry(save):
+            spells += not was
+            assert hands(save) == {"player": {"cut_wood"}, "lucy": FETCH}
+            if spells == 1:
+                waiting.append(built(save))
+        else:
+            assert hands(save)["player"] == {"cut_wood"} and "cook_pot" not in hands(save)["lucy"]
+            if was and spells == 1:
+                assert hands(save) == mine
+    assert spells > 3, "the pot empties again and again"
+    assert waiting and waiting[0].rate == 0 < waiting[0].start_value
+    assert {w.start_value for w in waiting} == {waiting[0].start_value}, "the build waits and loses nothing"
+    assert hands(save)["lucy"] == ({"cook_pot", "dig_roots", "walk_snares"} if dry(save) else {"cut_wood"}), "built in the end"
+    assert advance(start, made(), end).save == save
