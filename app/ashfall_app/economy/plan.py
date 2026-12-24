@@ -12,7 +12,7 @@ from ..design.parts.kept import Holder
 from ..design.ids import EffectId, StateId
 from ..engine.core.ids import CardId, StoreId
 from .hands.gives import by_card, by_pay, handed
-from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_anew, owed_once, owed_season
+from .hands.hours import HAND_HOURS, by_awaited, changes_day, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
 from .limits.later import LATER, NOT_THE_TOWNS
 from .limits.later import town_stores as town_stores
@@ -86,6 +86,10 @@ class Plan:
     def daily(self) -> tuple[Effect, ...]:
         """Hours held out of every day, the oldest first."""
         return tuple(e for e in self._brought if held_daily(e))
+
+    @cached_property
+    def day_changes(self) -> tuple[Effect, ...]:
+        return tuple(e for e in self._brought if changes_day(e))
 
     @cached_property
     def owed_once(self) -> tuple[Effect, ...]:
