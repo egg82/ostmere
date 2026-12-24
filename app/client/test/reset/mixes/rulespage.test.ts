@@ -1,6 +1,6 @@
 // The Rules tab (SC75): one day's list on a tab of its own, the rule that is on marked, a tap on a rule's mix, and the ways to it.
 import assert from "node:assert/strict";
-import { FakeEvent, type FakeEl } from "../../fake-dom";
+import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
 import { changed, page, wait, type Page } from "../page";
 
 const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); };
@@ -40,10 +40,19 @@ Object.assign(who, { value: "player" });
 who.dispatchEvent(new FakeEvent("change"));
 await wait();
 
-// a rule's mix opens that mix
-press(all(p, ".rule-head")[1]!);
+// a rule's mix opens that mix, and Back leaves the keyboard on that rule
+const rule = all(p, ".rule-head")[1]!;
+rule.focus();
+press(rule);
 await wait();
 assert.equal(Reflect.get(all(p, ".mix-head .head-pick")[1]!, "value"), "m1");
+fakeDocument.activeElement = null;   // as a browser does once the list leaves the page
+press(one(p, ".mix-head .head-sign"));
+await wait();
+assert.equal(all(p, ".mix-page").length, 0);
+assert.ok(fakeDocument.activeElement === rule, "back on the rule, not on the mix's row");
+press(all(p, ".rule-head")[1]!);
+await wait();
 // the editor's button leads back to the list, and Back returns to the editor
 press(one(p, ".mix-tools .to-rules"));
 await wait();
