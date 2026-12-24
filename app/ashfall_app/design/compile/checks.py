@@ -1,5 +1,4 @@
 """The static checks of the requirements, each a pass over the catalogue that names what is wrong. The compile runs them all."""
-import json
 from collections.abc import Iterator, Mapping
 from fractions import Fraction
 from itertools import product
@@ -13,6 +12,7 @@ from ..evaluate import first, holds
 from ..ids import OPENING, PLAYER, StateId
 from ..records import StateKind
 from . import checks_names
+from .released import kept
 
 RULED = {"iv-1 gap 49": "game:mark", "iii-6 gap 24": "game:furthest_paces"}
 """EN14: what each gap ruled the game's to keep, and the state that keeps it."""
@@ -96,31 +96,6 @@ def _stage(card: Card, done: int, held: Mapping[Atom, bool]) -> Mapping[StoreId,
         return (all if when.every else any)(true(p) for p in when.parts)
 
     return first(card.inputs, true) or {}
-
-
-def ids(made: Catalogue) -> frozenset[str]:
-    """Everything a save may hold by its id, as `<kind>/<id>`."""
-    kinds = {"state": made.states, "beat": made.beats, "question": made.questions, "card": made.cards, "line": made.line_ids,
-             "effect": made.effects, "store": made.stores, "person": made.people, "crew": {c.crew for c in made.crews},
-             "bill": {b.id for b in made.bill}, "answer": {f"{q.id}/{a.id}" for q in made.questions.values() for a in q.answers}}
-    return frozenset(f"{kind}/{i}" for kind, found in kinds.items() for i in found)
-
-
-def read_released(text: str) -> dict[str, bool]:
-    """content/reset/released.jsonl: `{"id": "<kind>/<id>"}` for each id a release had, with `"gone": true` once it is taken
-    out, which reserves it. The value is whether it should still be there."""
-    rows = [json.loads(line) for line in text.splitlines() if line.strip()]
-    return {r["id"]: not r.get("gone", False) for r in rows}
-
-
-def kept(made: Catalogue, released: Mapping[str, bool]) -> Iterator[str]:
-    """EN77."""
-    there = ids(made)
-    for name, stays in released.items():
-        if stays and name not in there:
-            yield f"{name}: a release had it, and it is neither here nor reserved"
-        elif not stays and name in there:
-            yield f"{name}: reserved, and used again"
 
 
 def worded(made: Catalogue) -> Iterator[str]:

@@ -11,6 +11,7 @@ from tests.design.design_sheets import compiled
 from ashfall_app.design.cards import SetTo
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile import checks, checks_names
+from ashfall_app.design.compile.released import kept, read_released
 from ashfall_app.design.compile.source import both
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import SceneTarget
@@ -149,7 +150,7 @@ def test_only_what_is_claimed_may_be_taken_in_parts() -> None:
 def test_a_released_id_stays_or_is_reserved() -> None:
     text = "\n".join(json.dumps(r) for r in (
         {"id": "card/hearth"}, {"id": "card/taken_out"}, {"id": "card/taken_out_well", "gone": True}, {"id": "state/season", "gone": True}))
-    assert list(checks.kept(compiled(), checks.read_released(text))) == [
+    assert list(kept(compiled(), read_released(text))) == [
         "card/taken_out: a release had it, and it is neither here nor reserved", "state/season: reserved, and used again"]
 
 
