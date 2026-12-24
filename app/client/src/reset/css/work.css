@@ -25,8 +25,14 @@
 .card-more:hover { color: var(--ink-hi); }
 .card-more:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .card-said { flex: 1 1 100%; min-width: 0; }
-.card-place { flex: 1 1 100%; padding: 0 .8rem .55rem .9rem; font-size: var(--t-meta); color: var(--ink-dim); }
+.card-place { flex: 1 1 100%; padding: 0 .8rem 0 .9rem; font-size: var(--t-meta); color: var(--ink-dim); }
 :is(.card-place, .sheet-at):empty { display: none; }
+/* a box of its own and no reach past it: talk.css's would take taps from the tile above and the button below */
+:is(.card-place, .sheet-at) > .way { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+:is(.card-place, .sheet-at) > .way::after { content: none; }
+/* a named place and "When ready" share the row under the tile, so neither lies on the other */
+.work-card > .card-place:not(:empty):has(~ .card-queue:not([hidden])) { flex: 1 1 0; min-width: 0; }
+.card-place:not(:empty) ~ .card-queue { position: static; }
 .part-new::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: .35em; vertical-align: middle; background: var(--ink-hi); }
 .sheet-name { margin: 0 0 .3rem; font: 400 var(--t-display)/1.2 "IM Fell English SC", Georgia, serif; color: var(--ink-hi); }
 .sheet-at { margin: 0 0 .6rem; font-size: var(--t-meta); }
