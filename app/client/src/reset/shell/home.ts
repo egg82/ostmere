@@ -8,6 +8,7 @@ import { browserStore, Drafts } from "../mixes/drafts";
 import { footRow } from "../foot/foot";
 import { dayOver } from "../mixes/over";
 import { Newest } from "../questions/newest";
+import { rulesTab } from "../mixes/rules/page";
 import { placesTab } from "../places/list";
 import { placePage } from "../places/page";
 import { TOWN } from "../places/town";
@@ -21,7 +22,7 @@ import type { WordId } from "./words";
 
 export interface TabContext extends ScreenContext {
   /** Opens the mix page on this person's day, over the tab. */
-  toDay(owner: string): void;
+  toDay(owner: string, mix?: string): void;
   /** The mixes as they were left, not saved. */
   readonly drafts: Drafts;
   /** Over everything else in a wide page's panel (frame/frame.ts). */
@@ -37,6 +38,8 @@ export interface Tab extends Screen {
   showCard?(card: string): void;
   /** Brings this skill's row on screen. The tab is open. */
   showSkill?(skill: string): void;
+  /** Turns to this person's day. The tab is open. */
+  showDay?(owner: string): void;
   /** The player tapped its button, whether or not it was up. */
   tapped?(): void;
 }
@@ -53,6 +56,7 @@ interface TabRow {
 const TABS: readonly TabRow[] = [
   { id: "work", word: "tab_work", count: newCards, make: workPage },
   { id: "town", word: "tab_town", count: () => 0, make: (ctx) => placePage(ctx, TOWN, ctx.toDay) },
+  { id: "rules", word: "rules", count: () => 0, make: rulesTab },
   { id: "map", word: "tab_map", count: (view) => view.map.filter((s) => s.new).length, make: placesTab },
   { id: "book", word: "tab_book", count: (v, ctx) => keptOf(ctx.actions).unread(v).length, make: bookTab },
 ];
@@ -104,13 +108,14 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
 
   const day = dayOver(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
 
-  function toDay(owner: string): void {
-    if (view) { open()?.tab?.away?.(); day.open(owner, view); frame.draw(view, false); }
+  function toDay(owner: string, mix?: string): void {
+    if (view) { open()?.tab?.away?.(); day.open(owner, view, mix); frame.draw(view, false); }
   }
 
-  /** Only a card or a skill: a place opens over the page, and a store above it. */
+  /** Only a card, a skill or a day's rules: a place opens over the page, and a store above it. */
   function goTo(to: Where): void {
     day.close();
+    if (to.page === "rules") { go("rules"); open()?.tab?.showDay?.(to.id); return; }
     if (to.page === "skill" && frame.toSkill(to.id)) return;
     go(to.page === "skill" ? "town" : "work");
     if (to.page === "skill") open()?.tab?.showSkill?.(to.id);

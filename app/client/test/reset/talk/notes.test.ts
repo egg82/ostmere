@@ -42,18 +42,17 @@ await beside("coming", ".coming-line");
 press(one(p, '[data-tab="town"]'));
 await beside("skill", '.skill-row[data-skill="k1"]');
 press(one(p, '[data-tab="work"]'));
-press(one(p, ".to-day"));
-await beside("rules", ".mix-rules");
+await beside("rules", '.tab[data-tab="rules"]');
 
-// where the thing is on no screen the note is on the home screen: no rule can be made before there is a mix
-({ p } = await open((v) => ({ ...v, mixes: [], notes: [NOTES[1]!] })));
+// where the thing is on no screen the note is on the home screen: there is no rules tab before its record
+({ p } = await open((v) => ({ ...v, screens: v.screens.filter((s) => s.screen !== "rules"), notes: [NOTES[1]!] })));
 await beside("rules", ".home-notes");
 ({ p } = await open((v) => ({ ...v, days: [], notes: [NOTES[0]!] })));
 await beside("mix", ".home-notes");
 
 // a thing used: its note is gone and the server is told, and only its own
 const uses: readonly [string, (p: Page) => void | Promise<void>][] = [
-  ["rules", (at) => { press(one(at, ".to-day")); press(one(at, ".mix-rules summary")); }],
+  ["rules", (at) => { press(one(at, '.tab[data-tab="rules"]')); }],
   ["skill", (at) => { press(one(at, '[data-tab="town"]')); press(one(at, ".skill-row .skill-name")); }],
   ["store", (at) => { press(one(at, '.store-row[data-store="s00"] .store-name')); }],
   ["mix", async (at) => {

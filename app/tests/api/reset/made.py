@@ -48,7 +48,7 @@ def view(**over: object) -> r.Shown:
                           level_from=30 * Q, level_to=200 * Q, brings="Level 5: its work goes a tenth faster", raised_by=[])],
         "bar": d.DayBar(claims=[], hands=None), "queued": [], "queued_on": None, "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None, "camp": None, "coming": None, "felt": [],
         "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN), place(MILL)], "map": [], "rim_top": [], "rim_under": [], "sounds": [],
-        "opened": None, "book": books.marks(books.few()), "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)],
+        "opened": None, "book": books.marks(books.few()), "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.RULES, ScreenKind.BOOK)],
         "own_words": own_words(),
     }
     return r.Shown(kind="view", view=View.model_validate({**base, **over}))
@@ -217,7 +217,7 @@ def largest_mix() -> r.Shown:
     return view(
         cards=[card(i, queue_as={1: "tap", 2: "run", 3: "tap", 4: "tap"}.get(i), opens_at=NOW + 5400 if i == 3 else None) for i in range(24)], mixes=[big, nested], queued=queued, queued_on=1,
         bar=d.DayBar(claims=[d.Claim(source=s, name=n, share=x, fails=f) for s, n, x, f in claims], hands=d.Hands(free=3, jobs=5)),
-        days=[day(0, rules=rules, running="m2", full=[waste]), day(1), day(2), day(9, crew=True)],
+        days=[day(0, rules=rules, rule_on=0, running="m2", full=[waste]), day(1), day(2), day(9, crew=True)],
         landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 3 * DAY, short_of=STORES[1]),
                   a.Landing(card="c02", name=card(2).name, lands_at=None, short_of=STORES[5])])
 

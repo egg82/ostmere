@@ -33,7 +33,9 @@ function seenFor(node: HTMLElement, screen: Box): Box {
 }
 
 export function inSight(node: HTMLElement, screen: Box): boolean {
-  const seen = seenFor(node, screen), r = rectOf(node);
+  const r = rectOf(node);
+  // a thing in a bar is in sight, though the bar lies over the rest
+  const seen = node.closest(".tabs") ? { left: 0, top: 0, width: screen.width, height: window.innerHeight } : seenFor(node, screen);
   return r.top < seen.top + seen.height && r.top + r.height >= seen.top && r.left < seen.left + seen.width && r.left + r.width > seen.left;
 }
 

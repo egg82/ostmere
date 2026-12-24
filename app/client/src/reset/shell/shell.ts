@@ -31,7 +31,7 @@ import { screens } from "./screens";
 import { Trail } from "./trail";
 import { wordIn } from "./words";
 
-const onATab = (to: Where): to is Where & { readonly page: "card" | "skill" } => to.page === "card" || to.page === "skill";
+const onATab = (to: Where): to is Where & { readonly page: "card" | "skill" | "rules" } => to.page === "card" || to.page === "skill" || to.page === "rules";
 
 export class Shell {
   private readonly asking: Asking;
@@ -122,13 +122,13 @@ export class Shell {
     if (!going || !up || up.row.goalOnly || (onATab(going) && !up.screen.goTo)) return;
     this.going = null;
     if (going.page === "store") this.head.toStore(going.id);
-    else if (going.page !== "card" && going.page !== "skill") this.visits.open({ page: going.page, id: going.id }, this.over(up.row));
+    else if (going.page !== "card" && going.page !== "skill" && going.page !== "rules") this.visits.open({ page: going.page, id: going.id }, this.over(up.row));
     else up.screen.goTo!(going);
   }
 
   /** A card is on the work page and a skill on the town's: whatever else is up is left, and Back comes to it again, as far down
    * (SC2). A skill's row is further down its page, so Back is offered from that page too. */
-  private leave(to: "card" | "skill"): void {
+  private leave(to: "card" | "skill" | "rules"): void {
     const { up, asking, visits } = this;
     const { tab, day } = this.ctx.visited;
     const over = visits.all, questions = asking.ids, listed = asking.listed;

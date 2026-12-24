@@ -147,7 +147,7 @@ def test_the_first_rule_that_holds_runs_and_one_with_a_retired_card_is_passed() 
     mixes = (mix("old", old=5000, dig=5000), mix("dry", pot=10_000), mix("mine", cut=10_000))
     late = town(made, *mixes, days={PLAYER: Day(MixId("mine"), rules)}, facts={**OPEN, (Fact.SEEN, "forge"): True}, roots=0)
     ran = runs(late.now().town, PLAYER)
-    assert (ran.mix, ran.passed) == ("dry", (0,))
+    assert (ran.mix, ran.passed, ran.by) == ("dry", (0,), 1)
     assert runs(town(made, *mixes, days={PLAYER: Day(MixId("mine"), rules)}).now().town, PLAYER).passed == ()
     active = town(made, *mixes, days={PLAYER: "old"}, facts={**OPEN, (Fact.SEEN, "forge"): True})
     assert on(active) == {PLAYER: {"dig": Fraction(1, 2)}}

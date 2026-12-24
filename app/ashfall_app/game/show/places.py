@@ -1,9 +1,10 @@
 """Places with a page of their own, and what is new to the player (SC3, SC32)."""
 
-from ...design.ids import PlaceId
-from ..drawn import PlaceView
 from ...design.evaluate import first
+from ...design.ids import PlaceId
+from ...design.opening.opens import PagePart
 from ...design.sides import words
+from ..drawn import PlaceView
 from ..told import OpenView
 from ..work import ScreenKind, ScreenView
 from .desk import Desk
@@ -16,9 +17,10 @@ def places(d: Desk) -> tuple[PlaceView, ...]:
 
 
 def screens(d: Desk) -> tuple[ScreenView, ...]:
-    """Those the first day has. No field in the sheets says which record opens each of the others."""
-    looked = d.real.page.looked.screens
-    return tuple(ScreenView(s, s.value not in looked) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK))
+    """Those the first day has, and the rules once their record opens them. No field in the sheets says which record opens each of the others."""
+    looked, ruled = d.real.page.looked.screens, d.catalogue.opens.parts.get(PagePart.RULES)
+    rules = not d.first_day or ruled is not None and d.facts.holds(ruled)
+    return tuple(ScreenView(s, s.value not in looked) for s in (ScreenKind.WORK, ScreenKind.TOWN, *((ScreenKind.RULES,) if rules else ()), ScreenKind.BOOK))
 
 
 def opened(d: Desk) -> OpenView | None:

@@ -63,7 +63,8 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None) -> DayV
             and (not isinstance(rule.when, StoreLevel) or rule.when.store in d.catalogue.stores)}
     place = {n: i for i, n in enumerate(kept)}
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
-                   tuple(place[n] for n in now.passed if n in place), () if crew else _full(d, PersonId(who)),
+                   tuple(place[n] for n in now.passed if n in place),
+                   None if now.by is None else place.get(now.by), () if crew else _full(d, PersonId(who)),
                    doing)
 
 

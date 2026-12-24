@@ -1,4 +1,4 @@
-// One rule of the list: its line, the two levels of a store's rule, and the buttons that move it and take it out.
+// One rule of the list: its line, which opens its mix, whether it is the one that is on, the two levels of a store's rule, and the buttons that move it and take it out.
 import { el, setText, tapFeedback } from "../../../ui/dom";
 import { itemsSet } from "../../shell/amounts";
 import type { ScreenContext } from "../../shell/screen";
@@ -10,15 +10,26 @@ export interface RuleShown {
   line: string;
   /** Why it is passed over, or null. */
   passed: string | null;
+  /** It sets what runs now. */
+  on: boolean;
 }
 export interface RuleRow { node: HTMLElement; draw(shown: RuleShown): void }
 
-export function ruleRow(ctx: ScreenContext, send: (rules: Rule[]) => void): RuleRow {
+export function ruleRow(ctx: ScreenContext, send: (rules: Rule[]) => void, open: ((mix: string) => void) | null): RuleRow {
   const node = el("li", "rule-row");
   const line = el("span", "rule-line");
+  const head = el(open ? "button" : "div", "rule-head");
+  const on = el("b", "rule-on");
   const passed = el("span", "rule-passed");
   const tools = el("div", "rule-tools");
-  let now: RuleShown = { rules: [], at: 0, line: "", passed: null };
+  let now: RuleShown = { rules: [], at: 0, line: "", passed: null, on: false };
+  if (open) {
+    (head as HTMLButtonElement).type = "button";
+    head.addEventListener("click", () => {
+      const rule = now.rules[now.at]!;
+      if (rule.kind === "mix") { tapFeedback(); open(rule.mix); }
+    });
+  }
   const button = (className: string, press: () => Rule[] | null): HTMLButtonElement => {
     const b = el("button", `quiet-button ${className}`);
     b.type = "button";
@@ -39,7 +50,8 @@ export function ruleRow(ctx: ScreenContext, send: (rules: Rule[]) => void): Rule
       send(now.rules.map((r, i) => (i === now.at ? next : r)));
     }
   });
-  node.append(line, tools);
+  head.append(line);
+  node.append(head, tools);
 
   return {
     node,
@@ -49,7 +61,11 @@ export function ruleRow(ctx: ScreenContext, send: (rules: Rule[]) => void): Rule
       setText(line, shown.line);
       setText(passed, shown.passed ?? "");
       if (shown.passed === null) passed.remove();
-      else line.after(passed);
+      else head.after(passed);
+      node.classList.toggle("on", shown.on);
+      setText(on, shown.on ? ctx.word("rule_on") : "");
+      if (shown.on) head.prepend(on);
+      else on.remove();
       const { when } = rules[at]!;
       if (when.kind === "store") { levels.draw(when, shown.line); tools.before(levels.node); }
       setText(out, ctx.word("delete_rule"));

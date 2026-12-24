@@ -411,6 +411,7 @@
     "running": "m1",
     "rules": [],
     "passed": [],
+    "rule_on": null,
     "full": [],
     "doing": null
    }
@@ -1517,6 +1518,10 @@
    {
     "word": "rule_passed",
     "text": "{mix} can't run, so this rule is passed over."
+   },
+   {
+    "word": "rule_on",
+    "text": "on now"
    },
    {
     "word": "delete_rule",
