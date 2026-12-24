@@ -1,5 +1,5 @@
 // The mix page as a layer of the home screen: it stands where the screen's own parts stood, and back closes it.
-import { scrollPage, scrolled } from "../shell/scroll";
+import { scrollPage, scrolled } from "../frame/scroll";
 import { Layer } from "../../ui/back";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Drafts } from "./drafts";

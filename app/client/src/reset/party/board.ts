@@ -1,6 +1,6 @@
 // The party board on an open card (SC27 to SC29): everybody who could go, the odds for the party as it is picked, and beside each other
 // name the odds with that person along. It opens with the usual party picked, so sending them is one tap.
-import { scrollPageBy } from "../shell/scroll";
+import { scrollPageBy } from "../frame/scroll";
 import type { Wire } from "../../api/reset";
 import { el, pulse, setText, tapFeedback } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";

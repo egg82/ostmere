@@ -5,7 +5,7 @@ import { hasBook, openToday } from "../book/today";
 import { told } from "../party/ended";
 import { shortScene } from "../scene/play";
 import { lineNode } from "../scene/saying";
-import type { ScreenContext, View } from "./screen";
+import type { ScreenContext, View } from "../shell/screen";
 import { wide } from "./scroll";
 
 type Line = NonNullable<View["top_line"]>;

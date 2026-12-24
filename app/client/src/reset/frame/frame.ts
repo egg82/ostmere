@@ -7,8 +7,8 @@ import { StoreGroup } from "../head/stores";
 import { Looking } from "../places/looking";
 import { SkillList } from "../places/skills";
 import { TOWN } from "../places/town";
-import { storesShown } from "./parts";
-import type { ScreenContext, View } from "./screen";
+import { storesShown } from "../shell/parts";
+import type { ScreenContext, View } from "../shell/screen";
 import { wide } from "./scroll";
 import { Strip } from "./strip";
 

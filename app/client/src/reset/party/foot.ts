@@ -1,5 +1,5 @@
 // What stands at the foot of the screen while a party is picked: how it would end for the party as it is now, what stops it, and Send.
-import { scrollPageBy } from "../shell/scroll";
+import { scrollPageBy } from "../frame/scroll";
 import { el, setText } from "../../ui/dom";
 import { MoreCue } from "../../ui/morecue";
 import { itemsNeeded } from "../shell/amounts";

@@ -1,6 +1,6 @@
 // The way to today's page of "What happened" from elsewhere on the page: the Book's tab comes up with that page open at its
 // end, and closing it goes back to where the player was.
-import { scrollPage, scrolled } from "../shell/scroll";
+import { scrollPage, scrolled } from "../frame/scroll";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { keptOf } from "./kept";

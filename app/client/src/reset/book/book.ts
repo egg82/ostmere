@@ -1,6 +1,6 @@
 // The Book's tab (SC51, SC52, SC73): the front with its parts, or one page over it, which back closes. The tab's mark leads
 // straight to the first new page.
-import { scrollPage, scrolled } from "../shell/scroll";
+import { scrollPage, scrolled } from "../frame/scroll";
 import { el } from "../../ui/dom";
 import { Layer } from "../../ui/back";
 import type { Tab, TabContext } from "../shell/home";

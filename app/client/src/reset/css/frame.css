@@ -1,11 +1,11 @@
-/* The page's frame (shell/frame.ts). At 1024 px and wider it is today's, by today's own stylesheets. Under that it is one column. */
+/* The page's frame (frame/frame.ts). At 1024 px and wider it is today's, by today's own stylesheets. Under that it is one column. */
 @import "../../css/head.css" (min-width: 1024px);
 @import "../../css/tabs.css" (min-width: 1024px);
 @import "../../css/skills.css" (min-width: 1024px);
 @import "../../css/ledger.css" (min-width: 1024px);
 @import "../../css/desktop-frame.css" (min-width: 1024px);
 
-/* a copy of the strip's lines, to see whether they fit (shell/strip.ts) */
+/* a copy of the strip's lines, to see whether they fit (frame/strip.ts) */
 .strip.probe { display: block; position: absolute; top: 0; left: 0; height: 0; min-height: 0; margin: 0; padding: 0; overflow: hidden; visibility: hidden; }
 
 @media (max-width: 1023px) {

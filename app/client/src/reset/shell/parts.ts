@@ -1,7 +1,7 @@
 // The parts of the page that open one by one in the opening (View.opened; null once it is over). As on today's page, `mix` is in too once there is
 // a mix or a rule, `ledger` brings the stores, and `book` the Book.
 import type { Store } from "../head/rates";
-import { scrollPageBy } from "./scroll";
+import { scrollPageBy } from "../frame/scroll";
 import type { View } from "./screen";
 
 const PARTS = ["mix", "ledger", "book", "camp"] as const;

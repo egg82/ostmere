@@ -1,6 +1,6 @@
 // The cards of the work page, group by group. Each stands where it stood as the page was opened (slots.ts), comes or goes only
 // with no finger near (shell/press.ts), and the screen holds still as one does (SC22).
-import { scrollPageBy, scrolled } from "../shell/scroll";
+import { scrollPageBy, scrolled } from "../frame/scroll";
 import { el, place, rekey } from "../../ui/dom";
 import { goneNodes } from "../party/ended";
 import type { ScreenContext, View } from "../shell/screen";

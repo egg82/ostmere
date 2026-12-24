@@ -1,7 +1,7 @@
 // The page at 1024 px and wider (SC5, SC77): short scenes are said in the strip, the others have the picture's column, and the panel is what scrolls.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
-import { scrolled, scrollPage } from "../../../src/reset/shell/scroll";
+import { scrolled, scrollPage } from "../../../src/reset/frame/scroll";
 import { fakeDocument, FakeEl } from "../../fake-dom";
 import { changed, page, payload, wait, type Page } from "../page";
 
@@ -9,6 +9,7 @@ type View = Wire["View"];
 type Line = Wire["Line"];
 const base = payload<Wire["Shown"]>("map/all").view;
 const scene = payload<Wire["Shown"]>("scene_day").view.scene!;
+const { tap } = payload<Wire["Shown"]>("scene_45_lines").view.scene!.lines.find((l) => l.tap !== null)!;
 
 // Nothing lays out here: the strip holds three rows, a line takes one, and a line that says "wide" takes two.
 Object.defineProperties(FakeEl.prototype, {
@@ -68,7 +69,7 @@ assert.deepEqual(shown(), ["s2"]);
 const elsewhere = { ...base.picture!, drawing: "another" };
 const long: [string, View["scene"]][] = [
   ["three lines", tells("l1", [line("a"), line("b"), line("c")])],
-  ["a thing to tap", tells("l2", [line("a", { tap: { thing: "x", name: "x" } as unknown as Line["tap"] })])],
+  ["a thing to tap", tells("l2", [line("a", { tap })])],
   ["another place", tells("l3", [line("a")], elsewhere)],
   ["two lines that don't fit together", tells("l4", [line("wide1"), line("wide2")])],
 ];

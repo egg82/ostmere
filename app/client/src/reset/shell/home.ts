@@ -1,5 +1,5 @@
 // The page when nothing plays: the newest question, the tabs, and the page of the one that is open. To add a tab, add its row to TABS.
-import { scrollPage } from "./scroll";
+import { scrollPage } from "../frame/scroll";
 import { noteScreen } from "../../telemetry";
 import { el, setText } from "../../ui/dom";
 import { bookTab } from "../book/book";
@@ -15,7 +15,7 @@ import { Talk } from "../talk/talk";
 import { newCards, workPage } from "../work/work";
 import { partOpen } from "./parts";
 import type { Screen, ScreenContext, View, Where } from "./screen";
-import type { Frame } from "./frame";
+import type { Frame } from "../frame/frame";
 import { trailBar } from "./trail";
 import type { WordId } from "./words";
 
