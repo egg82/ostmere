@@ -103,12 +103,12 @@ def scene_light(light: Light) -> r.Shown:
 
 def questions(have: float = 40, soon: bool = False) -> r.Shown:
     """`q1` has a fourth answer that isn't on screen, and the payload says nothing of it. `have` is what there is towards its first."""
-    short = k.Block(reason=None, short=[amount(1, 7)], unmet=[], waits_for=[])
-    greyed = k.Block(reason="Not while the ladder's at the quay.", short=[], unmet=[], waits_for=[])
+    short = k.Block(reason=None, short=[amount(1, 7)], unmet=[], halves=[], waits_for=[])
+    greyed = k.Block(reason="Not while the ladder's at the quay.", short=[], unmet=[], halves=[], waits_for=[])
     rows = [("Who holds the brush", "You do."), ("What it costs you", LONG), ("What it costs the town", "The kettle, most mornings.")]
     asked = [
         ("q1", [answer(1, "Red", "Two coats.", cost=[price(0, 4, have)],
-                       blocked=k.Block(reason=None, short=[amount(0, 4 - have)], unmet=[], waits_for=[]) if have < 4 else None), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
+                       blocked=k.Block(reason=None, short=[amount(0, 4 - have)], unmet=[], halves=[], waits_for=[]) if have < 4 else None), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
                 answer(3, "Ask at the quay", "They have a man for it.", blocked=greyed, cost_work=6 * 3600, work_name="hours of work", work_one="hour of work")], None, False),
         ("q2", [answer(i, f"Plan {i}", "x", sections=[k.Section(heading=h, text=t) for h, t in rows]) for i in (4, 5, 6)],
          "The mill can't open until this is settled.", False),
@@ -353,7 +353,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "refused/stale": lambda: refused(Why.STALE, now=quiet().view),
     "first_day": lambda: view(**early.first_day()),
     **{f"head/{make.__name__}": lambda make=make: view(**make()) for make in (early.camp_held, early.camp_last, early.camp_unnamed, early.camp_reached, early.one_cause)},
-    "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)], unmet=[], waits_for=[])),
+    "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)], unmet=[], halves=[], waits_for=[])),
     "refused/left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),
     **{name: partial(view, **over) for name, over in PARTIES.items()},
     **{name: lambda make=make: view(**make()) for name, make in drawn.MADE.items()},

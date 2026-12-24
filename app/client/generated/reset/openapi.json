@@ -973,6 +973,14 @@
             "title": "Unmet",
             "type": "array"
           },
+          "halves": {
+            "description": "`unmet`, each apart, in its order.",
+            "items": {
+              "$ref": "#/components/schemas/Need"
+            },
+            "title": "Halves",
+            "type": "array"
+          },
           "short": {
             "description": "What is missing, and how much of it.",
             "items": {
@@ -993,6 +1001,7 @@
         "required": [
           "reason",
           "unmet",
+          "halves",
           "short",
           "waits_for"
         ],
@@ -1297,6 +1306,17 @@
             "title": "Paragraphs",
             "type": "array"
           },
+          "upside": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What it is good for, in one short line for under its name. Not among `paragraphs`. Null: it has none."
+          },
           "at_place": {
             "anyOf": [
               {
@@ -1499,6 +1519,17 @@
             ],
             "description": "To the skill's row, where `unmet_need` asks for a level of one."
           },
+          "unmet_halves": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Need"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`unmet_need`, apart."
+          },
           "queue_as": {
             "anyOf": [
               {
@@ -1554,6 +1585,7 @@
           "card",
           "name",
           "paragraphs",
+          "upside",
           "at_place",
           "group",
           "changes",
@@ -1578,6 +1610,7 @@
           "blocked",
           "unmet_need",
           "unmet_link",
+          "unmet_halves",
           "queue_as",
           "glows",
           "opens_at",
@@ -3170,6 +3203,34 @@
           "limit"
         ],
         "title": "Motion",
+        "type": "object"
+      },
+      "Need": {
+        "additionalProperties": false,
+        "description": "One need as its two halves, so that the page can set the number off.",
+        "properties": {
+          "asked": {
+            "$ref": "#/components/schemas/Words",
+            "description": "The need's line without what there is."
+          },
+          "have": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What there is towards it: a level, a count of stages or of items. Null: a clock, which counts nothing.",
+            "title": "Have"
+          }
+        },
+        "required": [
+          "asked",
+          "have"
+        ],
+        "title": "Need",
         "type": "object"
       },
       "NeedBar": {

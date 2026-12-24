@@ -17,6 +17,8 @@ OPEN: dict[str, set[None]] = {"per": {None}, "scope": {None}}
 OPENING_KINDS = ("need", "need_cost", "wait", "clock_end", "upside")
 """Kinds of word that only the opening's screens ask for, each by its kind and its id."""
 PLAYS = ("once", "bed", "music", "silence", "stop")
+TILE = 40
+"""The characters that fit under a card's name on its tile, on two lines."""
 
 
 def problems(sheets: list[Sheet], root: Path) -> list[str]:
@@ -39,7 +41,7 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
         out += [f"{sheet.id}: {x}" for x in (*_sounds(sheet), *_acts(sheet, here if sheet.id == OPENING else words, rates), *_named(sheet))]
     out += _before(sheets)
     ui = shared(root, "ui-words")
-    out += [*twice(ui), *crews(sheets, ui), *claims(sheets, ui)]
+    out += [*twice(ui), *crews(sheets, ui), *claims(sheets, ui), *upsides(sheets, ui)]
     return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}, stores) + pieces(sheets, root) + places(sheets, root) + sources(sheets, ui, stores) + opening(sheets, ui, targets, root)
 
 
@@ -61,6 +63,19 @@ def crews(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
     want = {f"crew:{c['crew']}" for s in sheets if s.id != OPENING for c in s["crews"]} - {"crew:party", "crew:water_office_clerks"}
     have = {w["id"] for w in ui if w["kind"] == "crew"}
     yield from (f"ui-words: {i} is {'missing' if i in want else 'the name of no crew with a row'}" for i in sorted(want ^ have))
+
+
+def upsides(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
+    """Every card that takes something and is started from its tile says there what it is good for, in one short line. The opening has its own."""
+    opens = ("setting", "passes", "lands", "at_once")
+    want = {c["id"] for s in sheets if s.id != "i-0" for c in s["play"]
+            if c.get("inputs") and c.get("kind") != "standing" and not isinstance(c["who"], dict) and not any(c.get(k) for k in opens)}
+    openings = {c["id"] for s in sheets if s.id == OPENING for c in s["play"]}
+    rows = [w for w in ui if w["kind"] == "upside" and w["id"] not in openings]
+    have = [w["id"] for w in rows]
+    yield from (f"ui-words: the upside of {i} is {'missing' if i in want else 'for no card that has one'}" for i in sorted(want ^ set(have)))
+    yield from (f"ui-words: {i} has more than one upside" for i in sorted({i for i in have if have.count(i) > 1}))
+    yield from (f"ui-words: the upside of {w['id']} is over {TILE} characters" for w in rows if len(w["text"]) > TILE)
 
 
 def claims(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:

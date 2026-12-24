@@ -402,6 +402,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
   Rates that no line of the bill names, such as `r_sink` and the `r_tend_` rates, go on unchanged, and so does the number of raids a season.
   Every line whose `back` is `pay` counts as paid from then on, so what its `unpaid` turned off, held or cleared comes back. A guard that is `none` stays `none`, and piles that have fallen wait for `piles_again`. What `o_go_on` sets does the same for the near runs and the causeway.
 - A line's name in `ui-words.jsonl` has its `id` and the kind `bill`. A setting may have the same `id`, and a cause whose word changes later has a row for each word, each later one with a `when` of its own, of which the last that holds is shown. No other two rows do. What a rate is `shown_as` has the kind `cause`.
+  A row of the kind `upside` has a card's `id` and says what the card is good for, in at most 40 characters, with no capital and no full stop. It stands on the card's tile (SC23). Every card has one that takes `inputs` and is started from its tile: not a standing card, nor one that asks who goes or has a `setting`, since that opens and says it in full. It tells nothing that the card's own text doesn't. The opening's are in its own files.
   A crew's name is `crew:<id>`, of the kind `crew`. The two with none, `party` and `water_office_clerks`, have no row in the list of days.
 
 ## Rules for writers

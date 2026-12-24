@@ -40,7 +40,7 @@ p = await up(at([{ queue_as: "run", one_tap: null, work: 5 }], { queued: [{ kind
 assert.equal(fact(p, "x0"), "4s", "a line of the mix under way counts down on its card");
 assert.ok(row(p, "x0").classList.contains("running"));
 
-p = await up(at([{}, { most: 2 }, { blocked: { reason: null, unmet: [], short: [{ store: "s", name: "s", one: null, units: 1 }], waits_for: [] } }]));
+p = await up(at([{}, { most: 2 }, { blocked: { reason: null, unmet: [], halves: [], short: [{ store: "s", name: "s", one: null, units: 1 }], waits_for: [] } }]));
 assert.deepEqual(["x0", "x1", "x2"].map((id) => go(p, id).getAttribute("aria-disabled")), ["false", "false", "true"], "one that is short can't be tapped to start");
 go(p, "x0").click();
 await wait();

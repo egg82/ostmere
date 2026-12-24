@@ -47,7 +47,7 @@ assert.equal(count(p), "");
 p = await up(at([{ stages, stage: 2, changes: [] }], { opened: null }));
 assert.equal(said(), "1 / 3", "the stages are counted on the tile after the opening too");
 
-const busy: Card["blocked"] = { reason: "not now", unmet: [], short: [], waits_for: [] };
+const busy: Card["blocked"] = { reason: "not now", unmet: [], halves: [], short: [], waits_for: [] };
 const line: Partial<Card> = { changes: [], group: null, queue_as: "run", one_tap: null, work: 6 };
 const under: Partial<View> = { queued: [{ kind: "run", card: "x0", name: "card 0", done_work: 0, work: 5 }], queued_on: 0 };
 const start = (id: string): FakeEl => row(p, id).querySelector(".card-tap")!;

@@ -20,7 +20,7 @@ from ..views.choices import Party
 from ..told import HurtView
 from ..work import Named
 from .desk import Desk, desk
-from .kept import kept_words
+from .kept import halves, kept_words
 from .picked import WHY, Picked, could_go, keeps, not_built, picked
 from .said import called
 
@@ -68,7 +68,8 @@ def _asked(d: Desk, card_id: CardId, people: tuple[PersonId, ...]) -> Party | Re
     along = (*(called(d, p, d.facts) for p in there), *(called(d, p, d.facts).lower() for p in you))
     return Party(
         along=along, people=named, unnamed=len(leaving) - len(named) - len(there) - len(you), odds=_odds(d.at.town, card, now.people), others=others, refusal=unnamed(got.refusal, d.met) if got.refusal else None, out=_out(got.town, card, got.trip), cold=(), coats=(),
-        food=on_top.get(MEALS, 0), fuel=tuple((s, n) for s, n in on_top.items() if s != MEALS), hurts=tuple(h for h in _hurts(d.at.town, now) if h.person in d.met), names=_names(d, got, card, others, unknown))
+        food=on_top.get(MEALS, 0), fuel=tuple((s, n) for s, n in on_top.items() if s != MEALS), hurts=tuple(h for h in _hurts(d.at.town, now) if h.person in d.met), names=_names(d, got, card, others, unknown),
+        halves=halves(d, (*(why for _, why in others if isinstance(why, Refusal)), *((unnamed(got.refusal, d.met),) if got.refusal else ()))))
 
 
 def _odds(town: Town, card: Card, people: tuple[PersonId, ...]) -> Odds | None:

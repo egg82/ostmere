@@ -4,7 +4,7 @@ from fractions import Fraction
 
 from ...game.actions import Refusal, Why
 from ...economy.steps import Odds
-from ...game.views.choices import AnswerView, CardView, Party, QuestionView
+from ...game.views.choices import AnswerView, Asked, CardView, Party, QuestionView
 from ...game.work import WORK, Named, SettingView
 from . import work
 from .convert_words import hurts, link
@@ -30,7 +30,15 @@ def block(n: Names, r: Refusal | None) -> work.Block | None:
         reason = n.words[r.line] or None
     else:
         reason = None if needs or r.why is Why.SHORT else n.maybe(Named.KEEPS, r.why.value)
-    return work.Block(reason=reason, unmet=needs, short=n.amounts(r.short), waits_for=list(r.waits))
+    return work.Block(reason=reason, unmet=needs, halves=_apart(n, r), short=n.amounts(r.short), waits_for=list(r.waits))
+
+
+def _apart(n: Names, r: Refusal) -> list[work.Need]:
+    return [_need(a) for a in n.halves.get(r.card, ())] if r.card else []
+
+
+def _need(a: Asked) -> work.Need:
+    return work.Need(asked=a.asked, have=a.have)
 
 
 def _kept(n: Names, r: Refusal) -> str:
@@ -87,7 +95,7 @@ def _setting(n: Names, s: SettingView) -> work.Setting:
 
 def card(n: Names, c: CardView) -> work.Card:
     return work.Card(
-        card=c.card, name=n(Named.CARD, c.card), paragraphs=list(c.lines), at_place=n.maybe_thing(Named.PLACE, c.place), group=c.group,
+        card=c.card, name=n(Named.CARD, c.card), paragraphs=list(c.lines), upside=c.upside, at_place=n.maybe_thing(Named.PLACE, c.place), group=c.group,
         changes=list(c.changes), matters=c.matters, stage=c.stage,
         stages=[work.Stage(stage=s.stage, done=s.done, takes=n.amounts(s.takes), waits=list(s.waits) if s.stage == c.stage else [])
                 for s in c.stage_rows],
@@ -96,6 +104,6 @@ def card(n: Names, c: CardView) -> work.Card:
         out=n.things(Named.PERSON, c.out), least=c.least, most=c.most, if_empty=party(n, c.card, c.if_empty) if c.if_empty else None,
         usual=list(c.usual),
         settings=[_setting(n, s) for s in c.setting_rows], count=c.count, links=[link(k) for k in c.links],
-        work=c.work, nobody_on=c.nobody_on, one_tap=c.one_tap, blocked=block(n, c.lacks), unmet_need=c.unmet_need, unmet_link=None if c.unmet_link is None else link(c.unmet_link), queue_as=c.queue_as, opens_at=c.opens_at, glows=c.glows,
+        work=c.work, nobody_on=c.nobody_on, one_tap=c.one_tap, blocked=block(n, c.lacks), unmet_need=c.unmet_need, unmet_halves=None if c.unmet_halves is None else _need(c.unmet_halves), unmet_link=None if c.unmet_link is None else link(c.unmet_link), queue_as=c.queue_as, opens_at=c.opens_at, glows=c.glows,
         times=c.times, done_work=c.done_work,
     )
