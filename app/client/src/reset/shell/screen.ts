@@ -4,6 +4,7 @@ import type { DeviceSheet } from "../foot/device/sheet";
 import type { FeedbackSheet } from "../foot/feedback";
 import type { Asking } from "../questions/asking";
 import type { Lightings } from "../scene/lightings";
+import type { Sight } from "./sight";
 import type { Notes } from "../talk/notes";
 import type { Last } from "../work/last";
 import type { Actions } from "./actions";
@@ -48,6 +49,8 @@ export interface ScreenContext {
   readonly lightings: Lightings;
   /** Which ended jobs are still to be read. The work page is made again after every scene, so it is kept here. */
   readonly last: Last;
+  /** Where the server is told of what has been in the player's view. */
+  readonly sight: Sight;
   /** Where the player was last: the place, which the map's tab shows, the tab, and whose day was open over it. */
   readonly visited: { place: string | null; tab: View["screens"][number]["screen"] | null; day: string | null };
   /** Whether a finger is at the page. */

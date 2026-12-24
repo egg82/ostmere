@@ -25,7 +25,7 @@ function endedNode(ctx: ScreenContext, view: View, e: Ended): HTMLElement {
   }
   const lines = e.lines.map((l, i) => lineNode(ctx, l, sameVoice(l, e.lines[i - 1]), { view, went: (go) => { go(); } }));
   node.append(title, ...lines, ...(e.hurts.length > 0 ? [hurts] : []));
-  if (view.opened === null && e.unheard && lines.length > 0) ctx.last.watch(ctx.actions, e, lines[lines.length - 1]!);
+  if (view.opened === null && lines.length > 0) ctx.sight.watch(`${e.card} ${e.at}`, ctx.actions, new Map([[lines[lines.length - 1]!, [e]]]));
   return node;
 }
 
