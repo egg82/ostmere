@@ -1,4 +1,4 @@
-// One page open over the front, with Back and Next under it. A page is read by being drawn here.
+// One page open under the row of parts, with Back and Next under it. A page is read by being drawn here.
 import { el, setText, tapFeedback } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Kept } from "./kept";
@@ -37,13 +37,7 @@ export function over(ctx: ScreenContext, kept: Kept, back: () => void, turn: () 
         fresh = { page: "", was: false };
         return false;
       }
-      const { chapter } = found;
-      let { page } = found;
-      const day = chapter.part === "happened" ? kept.days.get(page.page) : undefined;
-      if (chapter.part === "happened") {
-        node.setAttribute("aria-busy", String(!day && !kept.daysLost.has(page.page)));
-        page = { ...page, lines: day ?? [] };
-      } else node.removeAttribute("aria-busy");
+      const { chapter, page } = found;
       if (fresh.page !== page.page) fresh = { page: page.page, was: kept.unread(view).includes(page.page) };
       kept.read(view, page.page);
       const key = leafKey(view, page);
@@ -53,7 +47,9 @@ export function over(ctx: ScreenContext, kept: Kept, back: () => void, turn: () 
       }
       setText(out, ctx.word("back"));
       setText(next, ctx.word("next"));
+      out.hidden = chapter.part === "notes";   // there is no list it was opened from
       next.hidden = kept.next(view, page.page) === null;
+      bar.hidden = out.hidden && next.hidden;
       return true;
     },
   };
