@@ -1,5 +1,5 @@
 {"id": "deep_rota", "when": "seen:walk_home", "lines": ["screen.deep_rota"], "why": "Gap 5: the standing order for the deep walks is the real game's"}
-{"id": "party_four", "when": "seen:top_stair & o_way=party", "why": "The party board for the deep walks has a fourth place (gap 2)"}
+{"id": "party_four", "when": "seen:top_stair & o_way=party", "beside": {"card": "deep_walk"}, "why": "The party board for the deep walks has a fourth place (gap 2)"}
 {"id": "wall_page", "when": "bar_way_1 | seen:martin_one", "lines": ["screen.2651"], "why": "The forge's page shows the wall: how each bar was made, how long it lasted and what the player was doing, so that it can be read before Thompson's question"}
 {"id": "clear_sign", "when": "(seen:bar_2 | seen:martin_two) & season=drift", "lines": ["screen.2652"], "why": "GA1: the season's card gives the end of the Drift and what comes after it, as iii-3's card_sign does. Thompson has said when"}
 {"id": "post_quiet_line", "when": "quiet_on & seen:quiet_post", "why": "r_quiet_rob and r_quiet_rob_house: the raid line shows the post as the best place to rob unless somebody sits up there, and the waystation next"}
