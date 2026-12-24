@@ -54,8 +54,8 @@ def view(**over: object) -> r.Shown:
     return r.Shown(kind="view", view=View.model_validate({**base, **over}))
 
 
-def part(card_id: str, share: int, finished: bool = False) -> d.ShownCardPart:
-    return d.ShownCardPart(kind="card", card=card_id, share=share, name=card(int(card_id[1:])).name, finished=finished)
+def part(card_id: str, share: int, finished: bool = False) -> d.CardPart:
+    return d.CardPart(kind="card", card=card_id, share=share, name=card(int(card_id[1:])).name, finished=finished)
 
 
 def mix(parts: int, retired: Thing | None = None) -> d.Mix:
@@ -228,7 +228,7 @@ def largest_mix() -> r.Shown:
 
 def small_mix(share: int = 5000) -> r.Shown:
     """Three cards with room left, one of them with a full store, and a second mix that has a retired card."""
-    parts: list[d.ShownPart] = [part("c00", share), part("c01", 2000),
+    parts: list[d.Part] = [part("c00", share), part("c01", 2000),
              part("c04", 1000)]
     old = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
                 parts=[part("c02", 5000), part("c31", 2500, True)])

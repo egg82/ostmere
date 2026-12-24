@@ -90,10 +90,10 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
     focus: () => { more.focus(); },
     draw: (r) => {
       share = r.share;
-      node.className = `mix-row ${hueOf(r.order!)}${r.gone ? " gone" : ""}${r.finished ? " finished" : ""}${share === 0 ? " none" : ""}`;
+      node.className = `mix-row ${hueOf(r.order!)}${r.gone ? " gone" : ""}${r.finished && !r.gone ? " finished" : ""}${share === 0 ? " none" : ""}`;
       setText(word, r.name);
       marks.replaceChildren(
-        ...(r.finished ? [el("span", "tile-mark", ctx.word("mix_finished"))] : r.gone ? [el("span", "tile-mark", ctx.word("retired"))] : []),
+        ...(r.gone ? [el("span", "tile-mark", ctx.word("retired"))] : r.finished ? [el("span", "tile-mark", ctx.word("mix_finished"))] : []),
         ...(r.full === null ? [] : [el("span", "tile-mark full", ctx.word("full")), el("span", "heard-only", ` ${r.full}`)]),
         ...(r.gave === 0 ? [] : [" ", el("span", "tile-gave", `\u2212${percent(r.gave)}%`)]));
       less.setAttribute("aria-label", ctx.word("less_share", { card: r.name }));

@@ -13,7 +13,7 @@ export const PERCENT = 100;
 
 export const refOf = (p: Part): Ref => (p.kind === "card" ? { kind: "card", id: p.card } : { kind: "mix", id: p.mix });
 export const keyOf = (r: Ref): string => `${r.kind}:${r.id}`;
-const part = (r: Ref, share: number): Part => (r.kind === "card" ? { kind: "card", card: r.id, share } : { kind: "mix", mix: r.id, share });
+const part = (r: Ref, share: number): Part => (r.kind === "card" ? { kind: "card", card: r.id, share, name: null, finished: false } : { kind: "mix", mix: r.id, share });
 const same = (p: Part, r: Ref): boolean => keyOf(refOf(p)) === keyOf(r);
 
 export const shareOf = (parts: readonly Part[], r: Ref): number => parts.find((p) => same(p, r))?.share ?? 0;

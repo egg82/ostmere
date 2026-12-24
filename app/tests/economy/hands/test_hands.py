@@ -207,3 +207,10 @@ def test_the_share_of_a_card_gone_for_good_goes_to_the_one_the_sheets_name() -> 
     before, now = (town(made, mix("m", dig=5000, cut=5000), days={"player": "m"}, facts=facts).now().table.each[PLAYER]
                    for facts in (OPEN, {**OPEN, (Fact.SEEN, "saw"): True}))
     assert before == {"dig": Fraction(1, 2), "cut": Fraction(1, 2)} and now == {"dig": Fraction(1, 2), "mill": Fraction(1, 2)}
+
+
+def test_the_share_of_a_finished_job_goes_to_the_others() -> None:
+    """Ruling 601. Nothing goes to a card that isn't in the mix."""
+    loop = town(small(cards=(DIG, CUT, job("hut"), POT)), mix("own", dig=3000, cut=1000, hut=4000), days={PLAYER: "own"}, roots=50)
+    loop.economy = replace(loop.economy, cards={CardId("hut"): CardState(stage=1)})
+    assert on(loop) == {PLAYER: {"dig": Fraction(3, 5), "cut": Fraction(1, 5)}}

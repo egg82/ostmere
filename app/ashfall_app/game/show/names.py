@@ -12,7 +12,6 @@ from ..views.choices import CardView, QuestionView
 from ..told import EndedView, Spoken
 from ..work import REST, WORK, DayView, Named
 from ..actions import Refusal
-from . import hands
 from .desk import Desk
 from .kept import kept_words
 from .places import page_name
@@ -28,7 +27,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     own = d.words.own
     rows = bill.rows if bill else ()
     mixes = [m for m in d.save.economy.mixes]
-    shared = {p.card for m in hands.mixes(d) for p in m.parts if isinstance(p, CardShare)}
+    shared = {p.card for m in mixes for p in m.parts if isinstance(p, CardShare) and p.card in d.catalogue.cards}
     of_cards = {c.card for c in cards} | {e.card for e in ended} | shared | set(greyed) | {CardId(k) for s in stores for k, _ in s.sources if k} | {
         c for s in stores for c in s.made_by} | {r.card for day in days for r in day.rules if isinstance(r, TapRule)} | {
         e.card for e in d.save.economy.orders.queue if not isinstance(e, QueuedMix) and e.card in d.catalogue.cards}

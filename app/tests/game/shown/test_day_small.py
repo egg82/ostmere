@@ -5,7 +5,7 @@ from fractions import Fraction
 import pytest
 
 from ashfall_app.api.game.convert import wire_view
-from ashfall_app.api.game.days import ShownCardPart
+from ashfall_app.api.game.days import CardPart
 from ashfall_app.design.cards import Standing
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
@@ -113,4 +113,4 @@ def test_a_part_of_a_mix_is_named_and_says_whether_its_job_is_over():
     save = having(made, (CardShare(done, 3000), CardShare(gone, 3000), CardShare(waits, 3000)))
     save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, done: CardState(stage=1)}))
     [mix] = wire_view(view(save, made)).mixes
-    assert [(p.card, p.name, p.finished) for p in mix.parts if isinstance(p, ShownCardPart)] == [("shed", "name_shed", True), ("late", "name_late", True), ("walk", "name_walk", False)]
+    assert [(p.card, p.name, p.finished) for p in mix.parts if isinstance(p, CardPart)] == [("shed", "name_shed", True), ("late", "name_late", True), ("walk", "name_walk", False)]

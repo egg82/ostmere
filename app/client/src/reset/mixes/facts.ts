@@ -100,7 +100,7 @@ export function dayLines(ctx: ScreenContext, bar: Wire["DayBar"]): DayLines {
 export function nameOf(view: View, mix: Wire["Mix"], r: Ref): string {
   if (r.kind === "mix") return view.mixes.find((m) => m.mix === r.id)?.name ?? "";
   const held = [mix, ...view.mixes].flatMap((m) => m.parts).find((p) => p.kind === "card" && p.card === r.id);
-  return (held && "name" in held ? held.name : view.cards.find((c) => c.card === r.id)?.name) ?? "";
+  return (held && "name" in held ? held.name : null) ?? view.cards.find((c) => c.card === r.id)?.name ?? "";
 }
 
 export interface Span { key: string; from: number; share: number; order: number }

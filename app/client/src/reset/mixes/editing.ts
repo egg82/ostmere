@@ -42,7 +42,7 @@ export class Editing {
 
   /** The jobs in it that are finished, or gone for good. */
   get finished(): Ref[] {
-    return this.mix.parts.flatMap((p) => (p.kind === "card" && p.finished ? [{ kind: p.kind, id: p.card }] : []));
+    return this.mix.parts.flatMap((p) => (p.kind === "card" && "finished" in p && p.finished ? [{ kind: p.kind, id: p.card }] : []));
   }
 
   /** The mix as edited still has the card that is gone, so it can't run. */

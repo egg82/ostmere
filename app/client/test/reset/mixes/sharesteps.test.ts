@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { dragged, evenly, heldWait, idleOf, kept, nudged, STEP, withShare, type Part, type Ref } from "../../../src/reset/mixes/shares";
 
-const c = (card: string, share: number): Part => ({ kind: "card", card, share });
+const c = (card: string, share: number): Part => ({ kind: "card", card, share, name: null, finished: false });
 const ref = (id: string): Ref => ({ kind: "card", id });
 const mix = (...shares: number[]): Part[] => shares.map((s, i) => c("abcdefgh"[i]!, s));
 const of = (parts: readonly Part[]): number[] => parts.map((p) => p.share);
