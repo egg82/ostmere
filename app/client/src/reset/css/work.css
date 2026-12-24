@@ -61,8 +61,15 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 .card-fill { display: block; height: 100%; background: var(--ember); transform-origin: 0 0; animation: card-fill var(--left) linear both; }
 @keyframes card-fill { from { transform: scaleX(var(--from)); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .card-fill { animation: none; transform: scaleX(var(--done)); } }
-.work-said { padding: .9rem 1rem .5rem; }
-.work-said > .said { animation: none; margin: 0; }
+/* The top of the opening's work page: three rows of the story whatever it says, and the rest scrolls. A face stands beside them. */
+.work-said { height: calc(3 * 1.4 * var(--t-story)); overflow-y: auto; margin: .9rem 1rem .5rem; }
+.work-said:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }
+.work-said .said { display: flow-root; animation: none; margin: 0; }
+.work-said .said + .said { margin-top: .45rem; }
+.work-said .who:not(.heard-only) { display: contents; }
+.work-said .who > .face { float: left; margin: .15rem .5rem 0 0; }
+.work-said .who > .name { float: none; margin-right: .5rem; font-weight: 500; font-size: var(--t-story); line-height: 1.4; color: var(--ink-hi); }
+.work-said .person > .words { display: inline; padding-left: 0; }
 
 .card-body { background: var(--raise); }
 .card-body { padding: .25rem 1rem 1rem; }

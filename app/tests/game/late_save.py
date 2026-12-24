@@ -159,7 +159,7 @@ def page(ids: Ids) -> Page:
                 frozenset({OfferId(ids.open[0])}), frozenset(LineKey(f"l_journal_{n}") for n in range(700)),
                 {CardId(card): CardLook(n % 6, {StoreId(ids.wood[0]): 10**9}, True) for n, card in enumerate(ids.cards)}, frozenset(PersonId(p) for p in ids.people))
     return Page(look, tuple(Note(said(f"l_note_{n}"), True) for n in range(150)),
-                LastVisit((said("l_home"),), (Ended(Result(finish, (said("l_end"),)), (hurt,)),), (said("l_talk"),)))
+                LastVisit((said("l_home"),), (Ended(Result(finish, (said("l_end"),)), (hurt,), True),), (said("l_talk"),)), top_line=said("l_top"))
 
 
 def late_save(ids: Ids = Ids()) -> Save:

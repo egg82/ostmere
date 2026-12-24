@@ -21,7 +21,8 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
     d = desk(save, catalogue, seam)
     asked, jobs, stores, days, bar = questions.asked(d), cards(d), head.stores(d), hands.days(d), hands.bar(d)
     scene, home, ended, talk, greyed = said.scene(d), said.home(d), said.ended(d), said.talk(d), hands.greyed(d)
-    lines = (*(scene.lines if scene else ()), *home, *talk, *(x for e in ended for x in e.lines))
+    top = said.top_line(d)
+    lines = (*(scene.lines if scene else ()), *home, *talk, *(x for e in ended for x in e.lines), *((top,) if top else ()))
     moved = [s for s, _ in scene.moved] if scene else []
     refusals = [a.refusal for q in asked for a in q.answers if a.refusal] + [c.lacks for c in jobs if c.lacks] + ([refusal] if refusal else [])
     words: Mapping[str, str] = {**d.words.page, **questions.reasons(d, refusals)}
@@ -32,5 +33,5 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
         at=save.economy.time, actions=save.actions, goal=head.goal(d), season=head.season(d), stores=stores, skills=(), cards=jobs,
         questions=asked, day=bar, mixes=hands.mixes(d), orders=hands.orders(d), bill=costs, raids=(), needs=(), words=words,
         town=town, names=names(d, jobs, asked, stores, ended, days, bar.claims, moved, lines, greyed.values(), [p.place for p in there], refusals, costs, [*(f.person for f in (drawn.figures if drawn else ())), *(p.person for p in folk)]),
-        home=home, scene=scene, end=None, ended=ended, talk=talk, notes=said.notes(d), book=book(d), goal_links=(), landings=(),
+        home=home, scene=scene, end=None, ended=ended, top_line=top, talk=talk, notes=said.notes(d), book=book(d), goal_links=(), landings=(),
         picture=drawn, people=folk, places=there, map=(), sounds=(), screens=screens(d), queue=hands.queue(d), days=days, greyed_mixes=greyed, felt=head.felt(d), opened=opened(d), camp=head.camp(d), coming=coming(d))

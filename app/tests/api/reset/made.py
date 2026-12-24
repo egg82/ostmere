@@ -36,7 +36,7 @@ def own_words() -> list[Word]:
 def view(**over: object) -> r.Shown:
     """An ordinary visit with nothing waiting, and `over` on top."""
     base: dict[str, object] = {
-        "at": NOW, "actions": 312, "town": TOWN.name, "landings": [], "home": [], "scene": None, "end": None, "ended": [], "talk": [],
+        "at": NOW, "actions": 312, "town": TOWN.name, "landings": [], "home": [], "scene": None, "end": None, "ended": [], "top_line": None, "talk": [],
         "goal": a.Goal(text="Paint the mill door before the rain comes.", links=[link(LinkTo.PLACE, MILL, "the mill door")]),
         "season": a.Season(name="The dry weeks", effects=["Paint dries in half the time."], next=None, days_left=None),
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
@@ -252,10 +252,10 @@ def home_after_60_days() -> r.Shown:
               talk.home(HomePart.LOST, 4, "The damp got into twelve sheets of blotting paper.")],
         scene=w.Scene(scene_id="b3", lines=[line(5, LONG, Voice.PERSON, BERTRAND)], picture=picture("gate", Light.MORNING, 3), moved=[]),
         questions=questions().view.questions[2:], ended=[
-            w.Ended(card="c21", name="Hang the shutters", result=Thing(id="o2", name="One shutter short"), hurts=[
+            w.Ended(card="c21", replaced=False, name="Hang the shutters", result=Thing(id="o2", name="One shutter short"), hurts=[
                 w.Hurt(person=BERTRAND.id, name=BERTRAND.name, bed_until=NOW + 2 * DAY, work_until=NOW + 5 * DAY)],
                 lines=[line(6, "It held until he let go of it.", Voice.PERSON, BERTRAND)]),
-            w.Ended(card="c22", name="Wash the brushes", result=None, lines=[line(7, "They're clean.")], hurts=[])])
+            w.Ended(card="c22", replaced=False, name="Wash the brushes", result=None, lines=[line(7, "They're clean.")], hurts=[])])
 
 
 def places() -> r.Shown:

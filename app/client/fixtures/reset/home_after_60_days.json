@@ -208,7 +208,8 @@
       "bed_until": 17452800,
       "work_until": 17712000
      }
-    ]
+    ],
+    "replaced": false
    },
    {
     "card": "c22",
@@ -227,9 +228,11 @@
       "links": []
      }
     ],
-    "hurts": []
+    "hurts": [],
+    "replaced": false
    }
   ],
+  "top_line": null,
   "talk": [],
   "notes": [],
   "questions": [

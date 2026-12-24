@@ -73,9 +73,14 @@ def ended(d: Desk) -> tuple[EndedView, ...]:
     """One whose scene is still unread is told after it (EN22). A card the page never lists is here for its words alone."""
     unread = {s.beat for s in d.real.story.unshown}
     return tuple(EndedView(e.result.finish.card, e.result.finish.outcome, all_spoken(d, e.result.lines),
-                           tuple(HurtView(h.person, h.bed_until, h.work_until) for h in e.hurts))
+                           tuple(HurtView(h.person, h.bed_until, h.work_until) for h in e.hurts), e.replaced)
                  for e in d.real.page.last.ended if e.result.after not in unread and (card := d.catalogue.cards.get(e.result.finish.card))
                  and (e.result.lines or not unlisted(card)))
+
+
+def top_line(d: Desk) -> Spoken | None:
+    line = d.real.page.top_line
+    return None if line is None else spoken(d, line, d.facts)
 
 
 def talk(d: Desk) -> tuple[Spoken, ...]:

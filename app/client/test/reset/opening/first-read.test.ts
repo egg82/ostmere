@@ -14,7 +14,7 @@ const plain: Card = {
 };
 const opening = { open_parts: [], open_skills: [] };
 const line = (id: string): Wire["Ended"]["lines"][number] => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], line: id, text: `said ${id}` });
-const ended = (card: string, id: string): Wire["Ended"] => ({ card, name: `the ${card}`, result: null, lines: [line(id)], hurts: [] });
+const ended = (card: string, id: string): Wire["Ended"] => ({ card, name: `the ${card}`, result: null, lines: [line(id)], hurts: [], replaced: false });
 const at = (cards: Partial<Card>[], more: Partial<View> = {}): View =>
   ({ ...base, opened: opening, days: [], mixes: [], queued: [], queued_on: null, ended: [], notes: [], cards: cards.map((c, i) => ({ ...plain, card: `x${i}`, name: `card ${i}`, ...c })), ...more });
 const up = (v: View): Promise<Page> => page(["thirty_cards"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), () => v); });
