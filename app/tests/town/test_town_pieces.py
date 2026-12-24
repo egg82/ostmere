@@ -33,6 +33,15 @@ def test_one_that_takes_over_hides_the_older_while_it_holds() -> None:
     assert (things(made), things(made, seen__fire=True)) == (["thatch"], ["char"])
 
 
+def test_one_that_is_itself_held_back_goes_on_holding_the_older_back() -> None:
+    made = town(spots=SPOTS, scene=[thing("fog", "yard"),
+                                    thing("thin", "yard", "seen:wind", takes_over=["fog"]),
+                                    thing("thinner", "yard", "seen:sun", stretch="i-2", takes_over=["thin"])])
+    assert things(made, seen__sun=True) == ["fog", "thinner"]
+    assert things(made, seen__wind=True, seen__sun=True) == ["thinner"]
+    assert things(made, seen__wind=True) == ["thin"]
+
+
 def test_it_stands_at_its_spot_and_a_lower_one_is_drawn_over() -> None:
     made = town(spots=SPOTS, scene=[thing("well", "yard"), thing("cairn", "hill"), thing("lamp", "gate")])
     seen = look(made)
