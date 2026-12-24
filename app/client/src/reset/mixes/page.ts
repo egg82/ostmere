@@ -67,7 +67,7 @@ export class MixPage implements Screen {
       add: (r) => { this.join(r); },
     });
     this.tools = mixTools(ctx, { back: () => { this.look({ kind: "mix" }); }, add: () => { this.look({ kind: "add" }); },
-      evenly: () => { this.chosen = null; this.edit((d) => stepped(d, evenly(d.now, this.now?.gone ?? null), false)); },
+      evenly: () => { this.chosen = null; this.edit((d) => stepped(d, evenly(d.now, this.now?.finished ?? []), false)); },
       rules: () => { ctx.goTo({ page: "rules", id: this.owner }); },
       saveNew: () => { this.ask({ kind: "name", given: this.now?.given ?? "" }); }, drop: () => { this.askDelete(); } });
     this.sheet = askSheet(ctx, { yes: (name) => { void (this.asking?.kind === "delete" ? this.drop(this.asking.mix) : this.saveAs(name)); }, no: () => { this.ask(null); } });
@@ -255,7 +255,7 @@ export class MixPage implements Screen {
   }
 
   private offers({ view, mix, draft }: Editing): Row[] {
-    return offered(view, mix, draft.now).map((ref) => ({ ref, name: nameOf(view, mix, ref), share: 0, order: null, full: null, gone: false, gave: 0 }));
+    return offered(view, mix, draft.now).map((ref) => ({ ref, name: nameOf(view, mix, ref), share: 0, order: null, full: null, gone: false, finished: false, gave: 0 }));
   }
 
   private wasted({ waste }: Shown): string | null {

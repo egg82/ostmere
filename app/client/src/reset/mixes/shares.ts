@@ -50,9 +50,11 @@ export const nudged = (parts: readonly Part[], r: Ref, way: 1 | -1): Part[] => w
 /** How long a held press waits before it goes on for the nth time, in milliseconds. */
 export const heldWait = (n: number): number => (n === 0 ? 450 : n < 8 ? 160 : 70);
 
-/** The whole of it shared out alike, but for `gone`, which gets none. What doesn't divide falls to the first of them. */
-export function evenly(parts: readonly Part[], gone: Ref | null): Part[] {
-  const sharing = parts.filter((p) => !gone || !same(p, gone)).map((p) => keyOf(refOf(p)));
+/** The whole of it shared out alike, but for those of `out`, which get none. What doesn't divide falls to the first of them. With none
+ * to share it, nothing moves. */
+export function evenly(parts: readonly Part[], out: readonly Ref[]): Part[] {
+  const sharing = parts.filter((p) => !out.some((r) => same(p, r))).map((p) => keyOf(refOf(p)));
+  if (sharing.length === 0) return [...parts];
   const each = Math.floor(WHOLE / sharing.length);
   return parts.map((p) => {
     const at = sharing.indexOf(keyOf(refOf(p)));

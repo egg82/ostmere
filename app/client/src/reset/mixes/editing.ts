@@ -12,7 +12,7 @@ type Day = Wire["Day"];
 const LONGEST_NAME = 40;
 const NONE: Mix = { mix: "", name: "", parts: [], retired: null };
 
-export interface Shown { ref: Ref; name: string; share: number; order: number | null; waste: Wire["Waste"] | null; gone: boolean }
+export interface Shown { ref: Ref; name: string; share: number; order: number | null; waste: Wire["Waste"] | null; gone: boolean; finished: boolean }
 
 export class Editing {
   owner = "";
@@ -40,10 +40,9 @@ export class Editing {
     return this.drafts.of(this.mix.mix, this.mix.parts);
   }
 
-  /** The card in it that is no longer done. */
-  get gone(): Ref | null {
-    const { retired } = this.mix;
-    return retired && { kind: "card", id: retired.id };
+  /** The jobs in it that are finished, or gone for good. */
+  get finished(): Ref[] {
+    return this.mix.parts.flatMap((p) => (p.kind === "card" && p.finished ? [{ kind: p.kind, id: p.card }] : []));
   }
 
   /** The mix as edited still has the card that is gone, so it can't run. */
@@ -97,10 +96,11 @@ export class Editing {
     const parts = this.draft.now;
     const runs = day.running === mix.mix || after !== null && mix.mix !== day.active && day.running === day.active;   // picked, and no rule over it
     const full = !runs ? [] : after ? after.rows_full.find((r) => r.owner === day.owner)?.full ?? [] : day.full;
+    const over = new Set(this.finished.map(keyOf));
     return partsShown(view, mix, parts, this.showing).map((ref) => {
       const at = parts.findIndex((p) => keyOf(refOf(p)) === keyOf(ref));
       const waste = ref.kind === "card" ? full.find((w) => w.card === ref.id) ?? null : null;
-      return { ref, name: nameOf(view, mix, ref), share: shareOf(parts, ref), order: at < 0 ? null : at, gone: mix.retired?.id === ref.id, waste };
+      return { ref, name: nameOf(view, mix, ref), share: shareOf(parts, ref), order: at < 0 ? null : at, gone: mix.retired?.id === ref.id, finished: over.has(keyOf(ref)), waste };
     });
   }
 }

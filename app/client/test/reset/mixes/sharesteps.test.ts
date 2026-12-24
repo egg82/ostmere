@@ -51,9 +51,10 @@ assert.deepEqual(of(withShare(mix(5000, 3000), ref("a"), 10_000)), [10_000, 0]);
 assert.deepEqual(of(withShare(mix(5000, 3000), ref("z"), 3000)), [4000, 3000, 3000]);
 
 // evenly: the whole of it, alike to the hundredth; a card that is gone gets none
-assert.deepEqual(of(evenly(mix(9000, 0, 100), null)), [3334, 3333, 3333]);
-assert.deepEqual(of(evenly(mix(1, 2, 3, 0), ref("d"))), [3334, 3333, 3333, 0]);
-assert.deepEqual(evenly([], null), []);
+assert.deepEqual(of(evenly(mix(9000, 0, 100), [])), [3334, 3333, 3333]);
+assert.deepEqual(of(evenly(mix(1, 2, 3, 0), [ref("d")])), [3334, 3333, 3333, 0]);
+assert.deepEqual(evenly([], []), []);
+assert.deepEqual(of(evenly(mix(9000, 100), [ref("a"), ref("b")])), [9000, 100]);   // nobody left to share it
 
 // a border dragged moves share between the two at it, and the last one's between it and idle time
 assert.deepEqual(of(dragged(mix(5000, 3000, 1000), 0, 6000)), [6000, 2000, 1000]);

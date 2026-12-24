@@ -219,6 +219,7 @@
 {"id": "keep_mine", "kind": "button", "text": "Keep mine", "where": "mix editor", "serves": "SC39", "from": "new"}
 {"id": "use_saved", "kind": "button", "text": "Use the saved one", "where": "mix editor", "serves": "SC39", "from": "new"}
 {"id": "mix_users", "kind": "state", "text": "Also used by {people}", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "mix_finished", "kind": "state", "text": "Finished. Its share goes to the others.", "where": "mix editor", "serves": "SC43", "from": "new"}
 {"id": "an_hour", "kind": "heading", "text": "an hour", "where": "mix editor, over a column of rates", "serves": "SC39", "from": "new"}
 {"id": "which_mix", "kind": "heading", "text": "Mix", "where": "mix editor, beside the list of mixes", "serves": "SC37", "from": "new"}
 {"id": "name_mix", "kind": "heading", "text": "Name this mix", "where": "mix editor", "serves": "SC39", "from": "new"}

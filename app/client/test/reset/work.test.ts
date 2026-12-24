@@ -130,7 +130,7 @@ assert.equal(said(), "That can't be done now.");
 // who works on it, through a mix inside a mix, and one that holds itself
 const { view } = payload<Wire["Shown"]>("thirty_cards");
 const mix = (id: string, parts: Wire["Mix"]["parts"]): Wire["Mix"] => ({ mix: id, name: id, retired: null, parts });
-const nested = { ...view, mixes: [mix("m1", [{ kind: "mix", mix: "m2", share: 1 }]), mix("m2", [{ kind: "mix", mix: "m1", share: 1 }, { kind: "card", card: "c07", share: 1 }])] };
+const nested = { ...view, mixes: [mix("m1", [{ kind: "mix", mix: "m2", share: 1 }]), mix("m2", [{ kind: "mix", mix: "m1", share: 1 }, { kind: "card", card: "c07", share: 1, name: "c07", finished: false }])] };
 assert.deepEqual(workersOf(nested, "c07").map((t) => t.name), ["You"]);
 assert.deepEqual(workersOf(nested, "c08"), []);
 
