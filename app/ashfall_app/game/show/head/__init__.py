@@ -266,7 +266,8 @@ def _store(d: Desk, store: StoreId) -> StoreView:
     empties = None if rate >= 0 or there == 0 else reaches(rate, economy.time, -there)
     limit = None if not whole else max(cap, there) if whole > 0 and cap is not None else 0 if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), cap, named, makes, (),
-                     fills, empties, new, went_out=_out(d, store))
+                     fills, empties, new, went_out=_out(d, store),
+                     untimed=store in d.untimed)
 
 
 def _out(d: Desk, store: StoreId) -> tuple[str, ...]:

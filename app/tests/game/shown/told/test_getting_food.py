@@ -84,3 +84,17 @@ def test_not_whoever_has_the_whole_day_claimed() -> None:
 def test_nobody_while_there_is_food() -> None:
     loop = town(small(cards=(DIG,), mouths=1), facts=COOKED, meals=20)
     assert getting_food(loop.now().town) == frozenset()
+
+
+def test_while_the_pot_is_dry_a_store_whose_rate_the_return_changes_is_untimed() -> None:
+    before, dry = dried()
+    later = dry
+    while "no_meal" in later.economy.tallies:
+        later = advance(later, made(), later.economy.time + HOUR // 4).save
+    now, then = ({s.store: s.now.rate for s in view(save, made()).stores if s.rated and s.now} for save in (dry, later))
+    changed = {store for store, rate in then.items() if now[store] != rate}
+    assert {"roots", "meals"} <= changed < set(then), "the return turns some rates and leaves some"
+    got = view(dry, made())
+    assert {s.store for s in got.stores if s.untimed} == changed
+    assert {s.store for s in wire_view(got).stores if s.untimed} == changed
+    assert not any(s.untimed for s in view(before, made()).stores)

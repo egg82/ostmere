@@ -1887,6 +1887,11 @@ export interface components {
              * @description What has gone out for want of it, in the order it went.
              */
             went_out: components["schemas"]["Words"][];
+            /**
+             * Untimed
+             * @description Its rate is about to change, so the page says no time of when it fills or empties.
+             */
+            untimed: boolean;
         };
         /** StoreAfter */
         StoreAfter: {

@@ -73,6 +73,8 @@ class Store(Wire):
     """False: hours or carts, so the page says how much is left and no rate."""
     went_out: list[Words]
     """What has gone out for want of it, in the order it went."""
+    untimed: bool
+    """Its rate is about to change, so the page says no time of when it fills or empties."""
 
 
 class Skill(Wire):

@@ -798,7 +798,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s01",
@@ -829,7 +830,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s02",
@@ -855,7 +857,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s03",
@@ -906,7 +909,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s04",
@@ -932,7 +936,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s05",
@@ -963,7 +968,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s06",
@@ -994,7 +1000,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s07",
@@ -1020,7 +1027,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s08",
@@ -1046,7 +1054,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s09",
@@ -1082,7 +1091,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s10",
@@ -1108,7 +1118,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s11",
@@ -1134,7 +1145,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s12",
@@ -1165,7 +1177,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s13",
@@ -1196,7 +1209,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s14",
@@ -1222,7 +1236,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s00",
@@ -1256,7 +1271,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s01",
@@ -1290,7 +1306,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s02",
@@ -1324,7 +1341,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s03",
@@ -1358,7 +1376,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s00",
@@ -1392,7 +1411,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s01",
@@ -1426,7 +1446,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s02",
@@ -1460,7 +1481,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s03",
@@ -1494,7 +1516,8 @@
     "made_by": [],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    }
   ],
   "skills": [

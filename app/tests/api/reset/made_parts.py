@@ -57,7 +57,7 @@ def store(thing: Thing, have: float, cap: int | None, sources: list[a.Source], *
     """The rate is what the sources come to, and the times follow from it, so neither can be written wrong."""
     rate, units, most = sum(x.rate for x in sources), int(have * Q), None if cap is None else cap * Q
     base = {
-        "store": thing.id, "name": thing.name, "at_place": None, "new": False, "cap": most, "sources": sources, "made_by": [], "split": [], "rated": True, "went_out": [],
+        "store": thing.id, "name": thing.name, "at_place": None, "new": False, "cap": most, "sources": sources, "made_by": [], "split": [], "rated": True, "went_out": [], "untimed": False,
         "now": Motion(since=NOW, value=units, rate=rate, limit=0 if rate < 0 else most),
         "fills_at": NOW + (most - units) // rate if most is not None and rate > 0 and units < most else None,
         "empties_at": NOW + units // -rate if rate < 0 and units > 0 else None,
