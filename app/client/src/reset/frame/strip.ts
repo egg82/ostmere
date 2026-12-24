@@ -1,5 +1,5 @@
 // The strip under the picture (SC77): what finished jobs said, short scenes (SC5) and the last line of a longer one, the newest at the
-// bottom, as many as fit whole. Its room is set by css/frame.css, and what it says never changes it.
+// bottom, as many as fit whole, and between them this visit's talk (talk/talk.ts). Its room is set by css/frame.css, and what it says never changes it.
 import { el, setText } from "../../ui/dom";
 import { hasBook, openToday } from "../book/today";
 import { told } from "../party/ended";
@@ -12,6 +12,8 @@ type Line = NonNullable<View["top_line"]>;
 
 /** More than any strip has room for. */
 const KEPT = 40;
+/** Whose words a scene's are. */
+const SCENE = "scene";
 
 export class Strip {
   readonly node = el("div", "strip");
@@ -19,6 +21,10 @@ export class Strip {
   /** The strip's own button, for a keyboard and a screen reader: a tap anywhere else in it does the same. */
   private readonly toBook = el("button", "said-open");
   private readonly said = new Set<string>();
+  /** What stands here, and whose words they are: a job's by its key, a scene's, or neither. */
+  private readonly from = new Map<Element, { line: Line; of: string | null }>();
+  /** The last scene's line as the page opened, which was read before. */
+  private before: string | null | undefined;
   private view: View | null = null;
   /** What the player has gone past elsewhere: the scenes, and the jobs whose words had one (shell.ts). */
   private past: ReadonlySet<string> = new Set();
@@ -73,12 +79,13 @@ export class Strip {
   /** Says the scene that is next, if it is a short one of the picture that is up. In one column that isn't a phone's every scene has the page. */
   take(view: View, past: Set<string>, drawing: string | null): void {
     this.past = past;
+    if (this.before === undefined) this.before = view.top_line?.line ?? null;
     const owed = view.opened === null ? this.owedBy(view) : [];
     const scene = wide() || phone() ? shortScene(view, past, drawing, (lines) => this.holds([...lines, ...owed.flatMap((e) => e.lines).filter((l) => !lines.includes(l))])) : null;
     if (!scene) return;
     past.add(scene.key);
     this.owed.push(scene.sceneId!);
-    for (const l of scene.lines) this.say(l.line, l);
+    for (const l of scene.lines) this.say(l.line, l, SCENE);
   }
 
   /** `open`: it is on the page, and not under the Map or the Book. */
@@ -90,10 +97,10 @@ export class Strip {
     const ends = told(view).filter((e) => (!e.replaced || (e.unheard && view.opened === null)) && e.lines.length > 0);
     const owed = view.opened === null ? this.owedBy(view) : [];
     for (const e of ends) {
-      if (owed.includes(e)) e.lines.slice(0, -1).forEach((l, i) => { this.say(`${e.card} ${e.at} ${i}`, l); });
-      this.say(`${e.card} ${e.at}`, e.lines.at(-1)!, e.lines.length > 1 && !owed.includes(e));
+      if (owed.includes(e)) e.lines.slice(0, -1).forEach((l, i) => { this.say(`${e.card} ${e.at} ${i}`, l, endKey(e)); });
+      this.say(`${e.card} ${e.at}`, e.lines.at(-1)!, endKey(e), e.lines.length > 1 && !owed.includes(e));
     }
-    if (view.top_line) this.say(view.top_line.line, view.top_line, true);
+    if (view.top_line) this.say(view.top_line.line, view.top_line, view.top_line.line === this.before ? null : SCENE, true);
     this.trim();
     const short = view.opened === null ? owed : view.ended.filter((e) => e.unheard && e.lines.length === 1 && this.ctx.fits(view, [e]));
     this.ctx.sight.watch("room", this.ctx.actions, new Map([[this.node, this.node.hidden ? [] : short]]));
@@ -107,19 +114,45 @@ export class Strip {
   }
 
   /** `heard`: a scene's own screen read it out, so it isn't read out again here. */
-  private say(key: string, line: Line, heard = false): void {
+  private say(key: string, line: Line, of: string | null, heard = false): void {
     if (this.said.has(key)) return;
     this.said.add(key);
+    this.put(line, of, heard);
+  }
+
+  private put(line: Line, of: string | null, heard: boolean): void {
     const node = lineNode(this.ctx, line, false);
     if (heard) node.setAttribute("aria-live", "off");
+    this.from.set(node, { line, of });
     this.lines.append(node);
+  }
+
+  /** Whether this line is in it still. */
+  has(line: string): boolean {
+    return Array.from(this.lines.children).some((n) => this.from.get(n)?.line.line === line);
+  }
+
+  /** Whether a line of talk fits whole, with this visit's story that stands here and what has come after it. */
+  hasRoom(view: View, line: Line): boolean {
+    const here = Array.from(this.lines.children, (n) => this.from.get(n)!);
+    const story = here.findIndex(({ of }) => of === SCENE || view.ended.some((e) => endKey(e) === of));
+    return this.holds([...(story < 0 ? [] : here.slice(story).map((h) => h.line)), line]);
+  }
+
+  /** Says a line of talk. */
+  add(line: Line): void {
+    this.put(line, null, false);
+    this.trim();
   }
 
   /** The oldest go until the rest fit. The newest stays. */
   private trim(): void {
     this.measure();
     const { lines } = this, room = lines.clientHeight;
-    while (lines.childElementCount > 1 && (lines.childElementCount > KEPT || (room > 0 && lines.scrollHeight > room + 1))) lines.firstElementChild!.remove();
+    while (lines.childElementCount > 1 && (lines.childElementCount > KEPT || (room > 0 && lines.scrollHeight > room + 1))) {
+      this.from.delete(lines.firstElementChild!);
+      lines.firstElementChild!.remove();
+    }
   }
 
   private report(): void {

@@ -12,7 +12,6 @@ import { rulesTab } from "../mixes/rules/page";
 import { placesTab } from "../places/list";
 import { placePage } from "../places/page";
 import { TOWN } from "../places/town";
-import { Talk } from "../talk/talk";
 import { newCards, workPage } from "../work/work";
 import { partOpen, townOpen } from "./parts";
 import type { Screen, ScreenContext, View, Where } from "./screen";
@@ -93,7 +92,6 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   const back = trailBar(ctx);
   const last = ctx.visited;
   const notes = el("div", "home-notes");
-  const talk = new Talk(ctx);
   const foot = footRow(ctx);
   let view: View | null = null;
   let on: TabRow["id"] | null = null;
@@ -102,7 +100,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   const tabs = TABS.map((row) => tabButton(row, () => { if (!node.isConnected) { ctx.toTab(row.id); return; } if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
   const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount, lead: frame.lead };
   nav.append(...tabs.map((t) => t.button));
-  node.append(newest.node, notes, talk.node, page, back.node);
+  node.append(newest.node, notes, page, back.node);
   frame.control(node, page, nav, foot.node);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
@@ -130,7 +128,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     const t = open();
     if (!t) return;
     t.tab ??= t.row.make(tabCtx);
-    page.replaceChildren(t.tab.node);
+    page.replaceChildren(t.tab.node, ...(id === "work" ? [frame.talk.node] : []));
     scrollPage(0);
     draw(view);
     ctx.turned();
@@ -145,7 +143,6 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     const wanted = usable.find((t) => t.row.id === last.tab);   // another than `on` when Back has put it there
     if (!usable.some((t) => t.row.id === on) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }
     newest.draw(next, on!);
-    talk.draw(on === "work" ? next : { ...next, talk: [] });
     open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
     nav.hidden = usable.length < 2;
     for (const t of tabs) t.button.hidden = !usable.includes(t);

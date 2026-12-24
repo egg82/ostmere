@@ -1,4 +1,4 @@
-// A line of talk is reported as shown once it has been in the player's view, and for as long as the server says it is owed: not for
+// Where no strip is (talk-strip.test.ts has the strip), a line of talk is reported as shown once it has been in the player's view, and for as long as the server says it is owed: not for
 // being in the page, not from a hidden tab, and not remembered by the tab past the server's next answer.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
@@ -24,7 +24,7 @@ const up = async (v: View = answered(true)): Promise<Page> => {
   });
 };
 const onLines = (): { sees(t: FakeEl): void; node: FakeEl }[] =>
-  watching.flatMap((w) => [...w.on].filter((n) => n.querySelector(".talk-line")).map((node) => ({ sees: w.sees, node })));
+  watching.flatMap((w) => [...w.on].filter((n) => n.className.includes("said")).map((node) => ({ sees: w.sees, node })));
 /** The lines at these places come into view. */
 const see = async (...at: number[]): Promise<void> => {
   const on = onLines();

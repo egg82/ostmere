@@ -1,5 +1,6 @@
 // The page at 1024 px and wider (SC5, SC77): short scenes are said in the strip, the others have the picture's column, and the panel is what scrolls.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import type { Wire } from "../../../src/api/reset";
 import { scrolled, scrollPage } from "../../../src/reset/frame/scroll";
 import { fakeDocument, FakeEl } from "../../fake-dom";
@@ -98,3 +99,6 @@ await tab(p, "town");
 assert.equal(panel.scrollTop, 0, "another tab begins at its top");
 assert.equal(windowMoved, 0);
 assert.ok(fakeDocument.body.querySelector(".game"));
+
+// the copy that is measured has a line as tall as its face, as the strip has: else a line of story is thought to fit that doesn't
+assert.ok(/\.strip\.probe > \.said \{ display: flow-root; \}/.test(readFileSync("src/reset/css/frame.css", "utf8")));

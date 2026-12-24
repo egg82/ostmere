@@ -3,7 +3,7 @@
 import { el } from "../../ui/dom";
 import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
-import { linked, pageOf } from "../talk/leads";
+import { linked, named, pageOf, whereIs } from "../talk/leads";
 import type { BookPage, Part } from "./kept";
 
 type Line = BookPage["lines"][number];
@@ -16,12 +16,16 @@ export function faceOf(ctx: ScreenContext, view: View, person: string, name: str
 /** Changes when something drawn on the page would. */
 export function leafKey(view: View, page: Pick<BookPage, "lines">): string {
   const to = page.lines.flatMap((l) => l.links).map((l) => pageOf(view, l)?.id ?? (l.to === "question" ? view.questions.some((q) => q.question === l.id) : null));
-  return JSON.stringify([page, to]);
+  return JSON.stringify([page, to, page.lines.map((l) => l.person && whereIs(view, l.person)?.id)]);
 }
 
 export function written(ctx: ScreenContext, view: View, line: Line, cls = "book-line"): HTMLElement {
   const p = el("p", cls);
-  if (line.name !== null) p.append(el("span", "book-who", line.name), " ");
+  if (line.name !== null) {
+    const who = el("span", "book-who");
+    who.append(line.person === null ? line.name : named(ctx, view, "person", line.person, line.name));
+    p.append(who, " ");
+  }
   if (!line.struck) {
     p.append(...linked(ctx, view, line.text, line.links));
     return p;

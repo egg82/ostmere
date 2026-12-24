@@ -2,7 +2,7 @@
 import { el } from "../../ui/dom";
 import { itemsNeeded, nameFor } from "../shell/amounts";
 import type { ScreenContext } from "../shell/screen";
-import { cross } from "../talk/notes";
+import { cross } from "../talk/cross";
 import { takes } from "./says";
 
 function dismissable(ctx: ScreenContext, said: HTMLElement, dismissed: () => void): HTMLElement {
