@@ -17,7 +17,12 @@ assert.equal(untilNext(first(still(view), { ready_at: view.at + 3 })), 3000);
 assert.equal(untilNext(first(still(view), { back_at: view.at + 4 })), 4000);
 assert.equal(untilNext(first(still(view), { ready_at: view.at - 5 })), 1000, "what is late isn't asked for without a pause");
 const run = { kind: "run" as const, card: "c01", name: "the c01", done_work: 1, work: 6 };
-assert.equal(untilNext({ ...still(view), queued: [run] }), 5000);
+const running = { ...still(view), queued: [run], queued_on: 0 };
+assert.equal(untilNext(running), 5000);
+// a run the hands aren't on ends at no known moment, however little is left of it
+const nearly = { ...run, done_work: 5 };
+assert.equal(untilNext({ ...still(view), queued: [nearly], queued_on: null }), 10_000, "a run that stands");
+assert.equal(untilNext({ ...still(view), queued: [nearly, { ...run, card: "c02" }], queued_on: 1 }), 5000, "the run the hands are on");
 
 const p = await page(["thirty_cards"]);
 let asked = 0;
