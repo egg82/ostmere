@@ -4255,6 +4255,14 @@
             },
             "title": "Goals",
             "type": "array"
+          },
+          "skill_levels": {
+            "description": "Each skill that the player's mix raises as things stand or as edited, but none at its top.",
+            "items": {
+              "$ref": "#/components/schemas/SkillAhead"
+            },
+            "title": "Skill Levels",
+            "type": "array"
           }
         },
         "required": [
@@ -4264,7 +4272,8 @@
           "landings",
           "bar",
           "rows_full",
-          "goals"
+          "goals",
+          "skill_levels"
         ],
         "title": "Preview",
         "type": "object"
@@ -5368,6 +5377,53 @@
           "raised_by"
         ],
         "title": "Skill",
+        "type": "object"
+      },
+      "SkillAhead": {
+        "additionalProperties": false,
+        "properties": {
+          "skill": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "level": {
+            "description": "The next one.",
+            "title": "Level",
+            "type": "integer"
+          },
+          "now_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When it comes as things stand. None: never."
+          },
+          "then_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When it comes as edited. None: never."
+          }
+        },
+        "required": [
+          "skill",
+          "name",
+          "level",
+          "now_at",
+          "then_at"
+        ],
+        "title": "SkillAhead",
         "type": "object"
       },
       "SkillReached": {

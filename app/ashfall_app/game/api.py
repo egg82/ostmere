@@ -24,14 +24,14 @@ from .page import Ended, LastVisit, Look, looked, replied, told
 from .save import Save
 from .screen import View
 from .views.choices import Party
-from .show.ahead import ahead, runs_to, tried
+from .show.ahead import ahead, runs_to, skills_beside, tried
 from .show.book import said_page
 from .show.happened import record
 from .show.party import party as party_shown
 from .show.whole import shown
 from .town.met import remembered
 from .versions import SAVE_FORMAT
-from .work import GoalView
+from .work import GoalView, SkillAheadView
 
 
 @dataclass(frozen=True)
@@ -176,6 +176,11 @@ def forecast(save: Save, catalogue: Catalogue, until: int, trying: tuple[Action,
 def goals(save: Save, catalogue: Catalogue) -> tuple[GoalView, ...]:
     """What the player's own mix could be ended by in the queue, each with when it lands."""
     return runs_to(save, catalogue)
+
+
+def skills(stood: Save, tried: Save, catalogue: Catalogue) -> tuple[SkillAheadView, ...]:
+    """When each skill's next level comes under the player's mix, in the save as it stands and in the copy."""
+    return skills_beside(stood, tried, catalogue)
 
 
 def attempt(save: Save, catalogue: Catalogue, trying: tuple[Action, ...]) -> Save | Refusal:

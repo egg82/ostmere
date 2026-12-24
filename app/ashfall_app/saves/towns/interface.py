@@ -59,6 +59,8 @@ class Tried:
 
     save: Save
     forecast: Forecast
+    stood: Save
+    """As it is, without the actions."""
 
 
 @dataclass(frozen=True)

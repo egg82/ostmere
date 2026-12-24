@@ -88,3 +88,51 @@ def test_a_rule_and_the_queue_over_the_mix_change_nothing_of_what_it_would_run_t
     page.done({"kind": "set_rules", "owner": "player", "rules": [{"kind": "mix", "when": high, "mix": "rests"}]},
               {"kind": "set_queue", "queue": [{"kind": "mix", "mix": "rests", "until": {"kind": "store", "store": "stone", "level_units": 9 * STONE}}]})
     assert _goals(page, "digs") == alone
+
+
+def _skills(page: Page, trying: dict[str, Any]) -> list[dict[str, Any]]:
+    r = page.town.post("/preview", {"after": page.view["actions"], "trying": [trying]})
+    assert r.status_code == 200, r.text
+    assert r.json()["kind"] == "preview", r.text
+    return r.json()["skill_levels"]
+
+
+def _teaching(town: Town, **dig: Any) -> Page:
+    """`dig` teaches a skill; the player rests."""
+    page = _page(town)
+    taught = replace(GOALS_GAME.cards[CardId("dig")], skill=(Case(ALWAYS, SkillId(SKILL)),), **dig)
+    lifts = {**GOALS_GAME.effects, LIFT.id: replace(LIFT, when=ALWAYS)}
+    town.serve(catalogue=replace(GOALS_GAME, cards={**GOALS_GAME.cards, taught.id: taught}, effects=lifts))
+    page.done(RESTS)
+    return page
+
+
+def _runs(mix: str) -> dict[str, Any]:
+    return {"kind": "run_mix", "owner": "player", "mix": mix}
+
+
+def _digs(share: int) -> dict[str, Any]:
+    return {**DIGS, "parts": [{"kind": "card", "card": "dig", "share": share}]}
+
+
+def test_a_skill_has_its_next_level_as_things_stand_beside_as_edited(town: Town) -> None:
+    page = _teaching(town)
+    [started] = _skills(page, _runs("digs"))
+    assert (started["skill"], started["name"], started["level"], started["now_at"]) == (SKILL, f"the {SKILL}", 2, None)
+    assert started["then_at"] > page.view["at"]
+    page.done(_runs("digs"))
+    [stopped] = _skills(page, _runs("rests"))
+    assert stopped["then_at"] is None and stopped["now_at"] > page.view["at"]
+    [slower] = _skills(page, _digs(5_000))
+    assert slower["then_at"] > slower["now_at"] == stopped["now_at"]
+
+
+def test_a_skill_that_neither_raises_has_no_line(town: Town) -> None:
+    assert _skills(_teaching(town), _digs(5_000)) == []
+
+
+def test_a_mix_the_queue_takes_none_of_still_has_its_skills(town: Town) -> None:
+    page = _teaching(town, stretch="later")
+    assert _goals(page, "digs") == []
+    [skill] = _skills(page, _runs("digs"))
+    assert skill["then_at"] > page.view["at"]

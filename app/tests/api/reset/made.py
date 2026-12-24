@@ -238,7 +238,14 @@ def preview(bar: d.DayBar, wasted: int) -> r.Preview:
     waste = d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=wasted)
     return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=bar, rows_full=[r.RowFull(owner=day(0).owner, full=[waste])], stores_after=[
         r.StoreAfter(store=s.store, rate=s.now.rate + 150, fills_at=None if s.fills_at is None else s.fills_at - 900, empties_at=s.empties_at)
-        for s in stores() if s.now], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])], goals=mix_goals())
+        for s in stores() if s.now], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])], goals=mix_goals(), skill_levels=skill_lines())
+
+
+def skill_lines() -> list[r.SkillAhead]:
+    """One that the edit leaves as it is, one brought nearer and one stopped."""
+    return [r.SkillAhead(skill="k2", name="Sweeping", level=3, now_at=NOW + 4 * DAY, then_at=NOW + 4 * DAY),
+            r.SkillAhead(skill="k1", name="Painting", level=5, now_at=NOW + 3 * DAY, then_at=NOW + 2 * DAY),
+            r.SkillAhead(skill="k3", name="Mending", level=2, now_at=NOW + 6 * DAY, then_at=None)]
 
 
 def mix_goals() -> list[d.MixGoal]:
