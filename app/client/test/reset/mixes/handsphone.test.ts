@@ -46,6 +46,17 @@ assert.equal(at(p, ".hands-idle").textContent, "idle 60%");
 p = await up({ bar: { claims: [], hands: null, idle: 1000, empty: [] } });
 assert.equal(at(p, ".hands-idle").textContent, "");
 
+// on the slim row only one of idle, the full store and the time left stands (SC43)
+const full = [{ card: one.card, store: "s", name: "clay", wasted: 1, one: null }], left = (): string => at(p, ".hands-left").textContent;
+p = await up({ days: [{ ...day, full }] });
+assert.equal(left(), "Full: clay");
+p = await up({ days: [{ ...day, full }], bar: { claims: [], hands: null, idle: 5960, empty: [two.card] } });
+assert.deepEqual([at(p, ".hands-idle").textContent, left()], ["idle 60%", ""]);
+p = await up({ bar: { claims: [], hands: null, idle: 5960, empty: [two.card] } });
+assert.equal(left(), "");
+p = await up({});
+assert.ok(left() !== "");
+
 // with no mix yet the row is the way to the first
 p = await up({ mixes: [], days: [{ ...day, active: null, running: null }] });
 assert.ok(at(p, ".hands-pick").hidden && at(p, ".to-day").className.includes("first"));

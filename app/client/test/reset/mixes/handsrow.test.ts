@@ -56,6 +56,19 @@ assert.deepEqual([segs(), texts(p, ".to-day .hands-idle")], [["twice-seg hue-0",
 p = await up({ ...idling(10_000, first, second), mixes: [{ ...over, parts: [{ kind: "mix", mix: "m", share: 5000 }, part(second, 5000)] }, main], days: [{ ...day, running: "n" }] });
 assert.deepEqual(segs(), ["twice-seg hue-0 empty", "twice-seg hue-1 empty"], "a mix in it with nothing to do");
 
+// a full store whose job is still worked on is said once, the first in the mix's order, also for a mix inside the mix
+const full = (card: string, name: string) => ({ card, store: name, name, wasted: 1, one: null });
+const wasted = (): string[] => texts(p, ".to-day .hands-wasted");
+const room = (item: string): string => `There's no room for more ${item}, and somebody is still working on it.`;
+p = await up({ days: [{ ...day, full: [full(second, "salt"), full(first, "clay")] }] });
+assert.deepEqual(wasted(), [room("clay")]);
+p = await up({ mixes: [{ ...over, parts: [{ kind: "mix", mix: "m", share: 10_000 }] }, main], days: [{ ...day, running: "n", full: [full(second, "salt")] }] });
+assert.deepEqual(wasted(), [room("salt")]);
+p = await up({ days: [{ ...day, full: [full("gone", "salt")] }] });
+assert.deepEqual(wasted(), [], "nobody in the mix works for it");
+p = await up({ days: [{ ...day, running: null, full: [full(first, "salt")] }] });
+assert.deepEqual(wasted(), [], "no mix runs");
+
 // no mix yet: a new one left unsaved shows its parts as chips
 p = await up({ mixes: [], days: [{ ...day, active: null, running: null }] });
 assert.deepEqual([texts(p, ".to-day .offer-both"), texts(p, ".to-day .offer-name"), texts(p, ".to-day .hands-edit")], [["New mix"], [], []]);
