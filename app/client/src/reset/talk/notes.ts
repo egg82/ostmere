@@ -154,7 +154,7 @@ export class Notes {
 
   private ring(view: View, n: Note, thing: HTMLElement): void {
     if (this.up && this.up.thing !== thing) this.up.thing.classList.remove("noted");
-    thing.classList.toggle("noted", n.beside !== null && view.questions.length === 0);
+    thing.classList.toggle("noted", n.beside !== null && !thing.matches(".home-notes") && view.questions.length === 0);
   }
 
   private fill(ctx: ScreenContext, view: View, n: Note): void {
@@ -339,7 +339,7 @@ function thingOf(view: View, n: Note): HTMLElement | null {
 function hasPage(view: View, { beside }: Note): boolean {
   switch (beside?.to) {
     case "card": return view.cards.some((c) => c.card === beside.id && c.group !== null);
-    case "store": return view.stores.some((s) => s.store === beside.id);
+    case "store": return partOpen(view, "ledger") && view.stores.some((s) => s.store === beside.id);
     case "question": return view.questions.some((q) => q.question === beside.id);
     case "skill": return view.skills.some((s) => s.skill === beside.id);
     case "part": return PARTS[beside.id]?.(view) === true;
