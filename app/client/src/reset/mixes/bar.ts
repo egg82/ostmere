@@ -2,13 +2,13 @@
 // borders in the mix can be dragged as well; a phone has none (css/mixes.css), and the rows do all of it without.
 import { el, keyed } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
-import { dayLines, percent, spans } from "./facts";
+import { dayLines, percent, spans, type idleIn } from "./facts";
 import { PERCENT, WHOLE, type Part } from "./shares";
 
 export const HUES = 6;
 export const hueOf = (order: number): string => `hue-${order % HUES}`;
 
-export interface BarShown { view: View; bar: View["bar"] | null; parts: readonly Part[]; chosen: string | null }
+export interface BarShown { view: View; bar: View["bar"] | null; parts: readonly Part[]; chosen: string | null; idle: ReturnType<typeof idleIn> }
 
 /** `drag` gets which border, and where to in basis points of the day; `going` says that this drag has changed something already. True: it did now. */
 export function dayBar(ctx: ScreenContext, drag: (border: number, to: number, going: boolean) => boolean): { node: HTMLElement; draw(shown: BarShown): void } {
@@ -39,7 +39,7 @@ export function dayBar(ctx: ScreenContext, drag: (border: number, to: number, go
     return { node };
   }
 
-  function draw({ bar, parts, chosen }: BarShown): void {
+  function draw({ bar, parts, chosen, idle }: BarShown): void {
     const day = bar ? dayLines(ctx, bar) : null;
     const length = Math.max(WHOLE, day?.claimed ?? 0);
     const wide = (share: number): string => `${(share / length) * 100}%`;
@@ -50,20 +50,20 @@ export function dayBar(ctx: ScreenContext, drag: (border: number, to: number, go
       return seg;
     }));
     const lie = spans(parts);
-    made = keyed(segs, lie.parts, (s) => s.key, made, () => ({ node: el("div") }));
-    for (const s of lie.parts) {
+    made = keyed(segs, lie, (s) => s.key, made, () => ({ node: el("div") }));
+    for (const s of lie) {
       const seg = made.get(s.key)!.node;
-      seg.className = `mix-seg ${hueOf(s.order)}${s.key === chosen ? " chosen" : ""}`;
+      seg.className = `mix-seg ${hueOf(s.order)}${s.key === chosen ? " chosen" : ""}${idle.empty[s.order] ? " empty" : ""}`;
       seg.style.left = wide(s.from);
       seg.style.width = wide(s.share);
     }
-    held = keyed(grips, lie.parts, (s) => String(s.order), held, (s) => grip(s.order));
-    for (const s of lie.parts) held.get(String(s.order))!.node.style.left = `${((s.from + s.share) / WHOLE) * 100}%`;
+    held = keyed(grips, lie, (s) => String(s.order), held, (s) => grip(s.order));
+    for (const s of lie) held.get(String(s.order))!.node.style.left = `${((s.from + s.share) / WHOLE) * 100}%`;
     mix.style.width = wide(WHOLE);
     end.style.left = wide(WHOLE);
     end.hidden = !day?.over;
     words.replaceChildren(...(day?.words ?? []).map((w) => el("p", w.over ? "day-over" : "", w.text)),
-      el("p", "heard-only", `${ctx.word("idle")} ${percent(lie.idle)}%`));
+      el("p", "heard-only", `${ctx.word("idle")} ${percent(idle.idle)}%`));
     words.hidden = false;
   }
   return { node, draw };

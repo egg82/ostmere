@@ -1945,7 +1945,9 @@
    "hands": {
     "free": 3,
     "jobs": 5
-   }
+   },
+   "idle": 0,
+   "empty": []
   },
   "days": [
    {

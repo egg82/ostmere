@@ -29,6 +29,7 @@
 .claim.fails { background: var(--alarm); }
 .mix-track { position: relative; height: 16px; background: var(--track); box-shadow: inset 0 0 0 1px var(--rule); }
 .mix-seg { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border-right: 1px solid var(--bg); background: var(--hue); }
+.mix-seg.empty, .twice-seg.empty { background: var(--track); }
 .mix-seg.chosen { top: -2px; bottom: -2px; box-shadow: 0 0 0 2px var(--ink-hi); z-index: 1; }
 .mix-grips { display: none; }
 .day-end { position: absolute; top: -3px; bottom: -3px; border-left: 2px solid var(--ink-hi); }

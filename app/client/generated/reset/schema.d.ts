@@ -705,6 +705,13 @@ export interface components {
             claims: components["schemas"]["Claim"][];
             /** @description Null until the game shows it. */
             hands: components["schemas"]["Hands"] | null;
+            /** @description The part of the day that nothing takes. */
+            idle: components["schemas"]["Share"];
+            /**
+             * Empty
+             * @description The cards of the running mix whose share neither they nor another job can take now.
+             */
+            empty: components["schemas"]["Id"][];
         };
         /**
          * DayLine

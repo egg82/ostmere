@@ -12,13 +12,13 @@ import { stepped, undone, type Draft, type Drafts } from "./drafts";
 import { Editing, type Shown } from "./editing";
 import { effects } from "./effect";
 import { dayName } from "./entry";
-import { nameOf } from "./facts";
+import { idleIn, nameOf } from "./facts";
 import { Forecast } from "./forecast";
 import { mixHead } from "./head";
 import { queuePlan } from "../queue/plan";
 import { offered, type Showing } from "./offered";
 import { shareRows, type Row } from "./rows";
-import { dragged, evenly, idleOf, joined, kept, keyOf, nudged, refOf, shareOf, withShare, type Part, type Ref } from "./shares";
+import { dragged, evenly, joined, kept, keyOf, nudged, refOf, shareOf, withShare, type Part, type Ref } from "./shares";
 import { mixTools } from "./tools";
 import { conflict } from "./twice";
 
@@ -227,7 +227,9 @@ export class MixPage implements Screen {
       people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, mixes: this.mixes(now), mix: mix.mix, saving: this.saving,
       undo: draft.steps.length > 0, save: this.retry !== null || now.trying().length > 0 && kept(draft.now).length > 0 && !elsewhere,
     });
-    this.bar.draw({ view, bar: mine ? after?.bar ?? view.bar : null, parts: draft.now, chosen: key });
+    const bar = mine ? after?.bar ?? view.bar : null;
+    const idle = idleIn(view, now.runs(after) ? bar : null, draft.now);
+    this.bar.draw({ view, bar, parts: draft.now, chosen: key, idle });
     const food = this.still.say(new Map([[day.owner, day.doing ?? ""]])).get(day.owner)!;
     this.notice.textContent = now.stopped && mix.retired ? ctx.word("retired_mix", { card: mix.retired.name }) : food;
     this.notice.hidden = this.notice.textContent === "";
@@ -241,7 +243,7 @@ export class MixPage implements Screen {
     const rows = tiles.map((t, i): Row => ({ ...t, full: full[i] ?? null, gave: this.chosen && was && keyOf(t.ref) !== key ? Math.max(0, shareOf(was, t.ref) - t.share) : 0 }));
     const own = now.showing.kind === "mix";
     const offers = own && kept(draft.now).length < SEVERAL ? this.offers(now) : [];
-    this.rows.draw(rows, offers, own ? idleOf(draft.now) : null, label);
+    this.rows.draw(rows, offers, own ? idle.idle : null, label);
     this.tools.draw(now, label, offers.length > 0);
     this.plan.draw(view);
     const limit = now.showing.kind === "store" ? now.showing.store : null;

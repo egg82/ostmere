@@ -15,8 +15,10 @@ const idle = (p: Page): string | null => (one(p, ".idle-row").hidden ? null : on
 
 const shown = payload<Wire["Shown"]>("mixes/small");
 const [a, b] = shown.view.cards.filter((x) => x.most === 0).map((x) => x.card) as [string, string];
-const opened = async (...parts: [string, number][]): Promise<Page> => {
+const opened = (...parts: [string, number][]): Promise<Page> => openedWith({}, ...parts);
+const openedWith = async (bar: Partial<Wire["DayBar"]>, ...parts: [string, number][]): Promise<Page> => {
   const got = structuredClone(shown);
+  Object.assign(got.view.bar, bar);
   const mix = got.view.mixes.find((m) => m.mix === got.view.days[0]!.active)!;
   mix.parts = parts.map(([card, share]) => ({ kind: "card", card, share, name: got.view.cards.find((c) => c.card === card)!.name, finished: false }));
   const p = await page(["mixes/small", "mixes/small_after"], (server) => { server.open = () => Promise.resolve(got); });
@@ -38,6 +40,17 @@ press(all(p, ".row-less")[1]!);
 assert.deepEqual([shares(p), idle(p)], [["50", "45"], "5%"]);
 press(all(p, ".row-more")[0]!);
 assert.deepEqual([shares(p), idle(p)], [["55", "45"], null]);
+
+// a job whose share nothing can take is empty on the bar, and the idle row and the words have the server's figure, also until an edit's
+// forecast comes; a mix that isn't the running one has its own (SC43)
+const empties = (p: Page): boolean[] => all(p, ".mix-seg").map((s) => s.className.split(" ").includes("empty"));
+p = await openedWith({ idle: 6000, empty: [a] }, [a, 6000], [b, 4000]);
+assert.deepEqual([empties(p), idle(p), one(p, ".day-words > .heard-only").textContent], [[true, false], "60%", "idle 60%"]);
+assert.equal(all(p, ".mix-grip").length, 2, "its borders can still be dragged");
+press(all(p, ".row-less")[1]!);
+assert.deepEqual([empties(p), idle(p)], [[true, false], "60%"]);
+p = await openedWith({ idle: 1000, empty: [] }, [a, 5000], [b, 4000]);
+assert.deepEqual([empties(p), idle(p)], [[false, false], "10%"]);
 
 // held: it goes on by itself, the click at its end adds nothing, one undo takes all of it back, and it stops at the end of its range
 p = await opened([a, 8000], [b, 2000]);

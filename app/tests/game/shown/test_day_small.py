@@ -12,7 +12,7 @@ from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PersonTarget
 from ashfall_app.design.ids import PLAYER, EffectId, StateId
 from ashfall_app.design.records import Answer
-from ashfall_app.economy.state import CardShare, CardState, Mix, MixShare, Part
+from ashfall_app.economy.state import CardShare, CardState, Day, Mix, MixShare, Part
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId
 from ashfall_app.game.actions import GiveAnswer
 from ashfall_app.game.answers import Given, give
@@ -20,7 +20,7 @@ from ashfall_app.game.api import view
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.story.state import Asked, Since
-from tests.economy.small import rate
+from tests.economy.small import line, rate
 from tests.story import small
 from tests.game.shown.test_view_small import begun, book, word
 
@@ -114,3 +114,35 @@ def test_a_part_of_a_mix_is_named_and_says_whether_its_job_is_over():
     save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, done: CardState(stage=1)}))
     [mix] = wire_view(view(save, made)).mixes
     assert [(p.card, p.name, p.finished) for p in mix.parts if isinstance(p, CardPart)] == [("shed", "name_shed", True), ("late", "name_late", True), ("walk", "name_walk", False)]
+
+
+DONE, WALK = CardId("shed"), CardId("walk")
+
+
+def idling(*effects: Effect, over: tuple[CardId, ...], shares: tuple[tuple[CardId, int], ...]) -> tuple[int, list[str]]:
+    """What the wire's bar says of a running mix, with the jobs in `over` done."""
+    made = claiming(*effects, rate("cap_wood", On.CAP, "wood", 100_000, Per.STANDING))
+    jobs = {c: replace(small.card(c), stages=1) if c in over else line(c, {"wood": 1}) for c in (DONE, WALK)}
+    made = replace(made, cards={**made.cards, **jobs})
+    save = having(made, tuple(CardShare(c, n) for c, n in shares))
+    economy = replace(save.economy, cards={**save.economy.cards, **{c: CardState(stage=1) for c in over}}, days={PLAYER: Day(MixId("m0"))})
+    bar = wire_view(view(replace(save, economy=economy), made)).bar
+    return bar.idle, bar.empty
+
+
+@pytest.mark.parametrize(("over", "shares", "said"), [
+    ((DONE,), ((DONE, 10_000),), (10_000, ["shed"])),
+    ((DONE,), ((DONE, 6000), (WALK, 4000)), (0, list[str]())),
+    ((), ((DONE, 6000), (WALK, 4000)), (0, list[str]())),
+    ((), ((DONE, 5000), (WALK, 4000)), (1000, list[str]())),
+    ((DONE, WALK), ((DONE, 5000), (WALK, 4000)), (10_000, ["shed", "walk"])),
+])
+def test_a_part_of_the_mix_that_nothing_can_take_is_empty(over: tuple[CardId, ...], shares: tuple[tuple[CardId, int], ...], said: tuple[int, list[str]]):
+    """SC43: a done job whose share another takes is not empty, and what the mix itself leaves is no job's."""
+    assert idling(over=over, shares=shares) == said
+
+
+def test_what_a_claim_takes_is_not_idle():
+    assert idling(claim("a", 20), over=(DONE,), shares=((DONE, 10_000),)) == (8000, ["shed"])
+    assert idling(claim("a", 20), over=(), shares=((DONE, 6000), (WALK, 4000))) == (0, [])
+    assert idling(claim("a", 60, DONE), over=(), shares=((DONE, 6000), (WALK, 3000))) == (1000, []), "the claim has all of its card's share"

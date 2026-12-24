@@ -6,7 +6,7 @@ from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
 from ...economy.cards import state_of
-from ...economy.hands.bar import bar_of
+from ...economy.hands.bar import bar_of, unfilled
 from ...economy.hands.heads import controlling
 from ...economy.hands.line_runs import running
 from ...economy.hands.mixes import retired, retired_in, runs, share_to
@@ -125,7 +125,7 @@ def bar(d: Desk) -> DayBar:
         asked += claim.gets + claim.short
         out.append(ClaimView(claim.source, round(asked * ALL) - told, claim.short > 0))
         told = round(asked * ALL)
-    return DayBar(tuple(out), None)
+    return DayBar(tuple(out), None, round(of.idle * ALL) if of else 0, unfilled(d.at.town, of) if of else ())
 
 
 def _full(d: Desk, who: PersonId) -> tuple[tuple[CardId, StoreId, int], ...]:
