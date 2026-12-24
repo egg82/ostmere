@@ -1,0 +1,46 @@
+// What of the page is in sight, for the box of the lessons (notes.ts): the screen, the panel that scrolls, and the strip.
+import { wide } from "../frame/scroll";
+import type { Box } from "./place";
+
+export const rectOf = (n: Element): Box => n.getBoundingClientRect();
+
+export const boxOf = (n: Element): Box => {
+  const { left, top, width, height } = rectOf(n);
+  return { left, top, width, height };
+};
+
+/** The part of one box that lies inside another. */
+export function clip(a: Box, b: Box): Box {
+  const left = Math.max(a.left, b.left), top = Math.max(a.top, b.top);
+  return { left, top, width: Math.max(0, Math.min(a.left + a.width, b.left + b.width) - left), height: Math.max(0, Math.min(a.top + a.height, b.top + b.height) - top) };
+}
+
+/** The screen but for the bars that lie over what scrolls under them (talk/sight.ts). On a wide page there are none. */
+export function seenScreen(): Box {
+  let top = 0, bottom = 0;
+  for (const bar of document.querySelectorAll<HTMLElement>(".goal-bar, .tabs")) {
+    const at = getComputedStyle(bar).position;
+    if (at === "fixed") bottom += bar.offsetHeight || 0;
+    else if (at === "sticky") top += bar.offsetHeight || 0;
+  }
+  return { left: 0, top, width: document.documentElement.clientWidth, height: window.innerHeight - top - bottom };
+}
+
+/** The screen, or what of it the panel shows for something that scrolls inside the panel. */
+function seenFor(node: HTMLElement, screen: Box): Box {
+  const panel = wide() ? document.querySelector<HTMLElement>(".game > .panel") : null;
+  return panel?.contains(node) ? clip(screen, rectOf(panel)) : screen;
+}
+
+export function inSight(node: HTMLElement, screen: Box): boolean {
+  const seen = seenFor(node, screen), r = rectOf(node);
+  return r.top < seen.top + seen.height && r.top + r.height >= seen.top && r.left < seen.left + seen.width && r.left + r.width > seen.left;
+}
+
+export const stripNode = (): HTMLElement | null => document.querySelector<HTMLElement>(".strip");
+export const newestOn = (strip: HTMLElement | null): Element | null => strip?.querySelector(".lines")?.lastElementChild ?? strip;
+
+export function shownWhole(strip: HTMLElement): boolean {
+  const r = rectOf(strip), seen = seenFor(strip, seenScreen());
+  return !strip.parentElement?.closest("[hidden], [inert]") && !strip.hidden && r.height > 0 && r.top >= seen.top && r.top + r.height <= seen.top + seen.height;
+}

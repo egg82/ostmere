@@ -80,6 +80,14 @@ export class FakeEl {
     const sibs = this.parent?.children ?? [];
     return sibs[sibs.indexOf(this) + 1] ?? null;
   }
+  inert = false;
+  get childNodes(): (FakeEl | string)[] { return [...this.kids]; }
+  private tall: number | null = null;
+  private room: number | null = null;
+  get scrollHeight(): number { return this.tall ?? 0; }
+  set scrollHeight(v: number) { this.tall = v; }
+  get clientHeight(): number { return this.room ?? this.rect.height; }
+  set clientHeight(v: number) { this.room = v; }
   get offsetWidth(): number { return this.rect.width; }
   get offsetHeight(): number { return this.rect.height; }
   get offsetParent(): FakeEl | null { return this.hidden ? null : this.parent; }
@@ -235,10 +243,13 @@ function matchComplex(n: FakeEl, sel: string, scope?: FakeEl): boolean {
 
 class FakeDocument {
   body = new FakeEl("body");
+  documentElement = { clientWidth: 360 };
   activeElement: FakeEl | null = null;
   /** What elementFromPoint answers: a test points it at the node under the pointer. */
   under: FakeEl | null = null;
   private readonly on = new Map<string, { f: Listener; capture: boolean }[]>();
+  /** A page of a test gone by must not answer this one's events. */
+  forget(): void { this.on.clear(); }
   createElement(tag: string): FakeEl { return new FakeEl(tag); }
   createElementNS(_ns: string, tag: string): FakeEl { return new FakeEl(tag); }
   addEventListener(type: string, f: Listener, opts?: boolean | { capture?: boolean }): void {
@@ -285,7 +296,7 @@ export function install(): void {
     },
   };
   // getComputedStyle answers a node's own inline overflow-y: nothing cascades here
-  const win = { addEventListener: (type: string, f: Listener) => { if (type === "popstate") popstate.push(f); }, matchMedia: () => ({ matches: false, addEventListener: () => {} }), setTimeout, clearTimeout,
+  const win = { innerWidth: 360, innerHeight: 740, requestAnimationFrame: (f: () => void) => setTimeout(f, 0), addEventListener: (type: string, f: Listener) => { if (type === "popstate") popstate.push(f); }, matchMedia: () => ({ matches: false, addEventListener: () => {} }), setTimeout, clearTimeout,
     setInterval: () => 0, clearInterval: () => undefined,   // nothing ticks unless a test says so
     scrollY: 0, scrollTo: (_x: number, y: number) => { win.scrollY = y; },
     getComputedStyle: (n: FakeEl) => ({ overflowY: n.style["overflowY"] ?? "" }) };

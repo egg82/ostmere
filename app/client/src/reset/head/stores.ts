@@ -74,7 +74,6 @@ class StoreRow {
   private readonly written = el("span", "rate-words");
   private readonly asks = el("span", "heard-only");
   private readonly why = el("ul", "rate-list");
-  private readonly notes = el("div", "store-notes");
   private sources = new Map<string, { node: HTMLElement }>();
   private open = false;
 
@@ -82,7 +81,7 @@ class StoreRow {
     this.rate.type = "button";
     this.rate.append(this.written, this.asks);
     this.rate.addEventListener("click", () => { this.open = !this.open; this.fold(); });
-    this.node.append(this.name, " ", this.have, " ", this.how, " ", this.rate, this.why, this.notes);
+    this.node.append(this.name, " ", this.have, " ", this.how, " ", this.rate, this.why);
     this.fold();
   }
 
@@ -95,7 +94,6 @@ class StoreRow {
     this.node.dataset["store"] = store.store;
     // an outpost's store has the same name: the note is on the town's, or on the only one there is
     const first = view.stores.find((s) => s.store === store.store) === store;
-    this.ctx.notes.put(this.notes, first ? this.ctx.notes.beside(this.ctx, view, "store", store.store) : []);
     const { ctx } = this, how = lasts(ctx, store), write = rateWriter(store);
     this.name.replaceChildren(store.name, ...(isNew ? [" ", el("span", "news", ctx.word("new_entry"))] : []));
     this.how.className = `store-lasts ${how?.shape ?? ""}`;

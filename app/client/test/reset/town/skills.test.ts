@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { turned } from "../../../src/reset/head/rates";
-import { page, payload, wait, type Page } from "../page";
+import { page, payload, pressed, set, upNote, wait, type Page } from "../page";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
 
 const shown = payload<Wire["Shown"]>("thirty_cards");
@@ -39,7 +39,19 @@ const skill = shown.view.skills[0]!, name = shown.view.cards.find((c) => c.card 
 const said = rowOf(p).textContent;
 for (const part of [skill.name, "4", skill.brings!, name]) assert.ok(said.includes(part), `the row doesn't say ${part}: ${said}`);
 assert.ok(fill(rowOf(p)).startsWith("scaleX(0.25"), fill(rowOf(p)));
-assert.ok(rowOf(p).closest(".skill-list") && rowOf(p).querySelector(".skill-notes"), "a note has a place on the row");
+assert.ok(rowOf(p).closest(".skill-list"), "the row is in the list");
+{
+  const noted = await game((view) => {
+    view.notes = [{ line: "sk1", text: "t", beside: { to: "skill", id: view.skills[0]!.skill }, links: [] }];
+    view.questions = [];
+  });
+  tab(noted, "town").click();
+  await wait();
+  set(noted, ".skill-row", 10, 100, 300, 60);
+  await pressed();
+  assert.equal(upNote(), "sk1", "a note has no place by the row");
+  assert.ok(rowOf(noted).classList.contains("noted"));
+}
 
 // the bar moves with the clock, and reaching the level is what the server is then asked about
 const view = structuredClone(shown.view);
