@@ -1,5 +1,5 @@
-"""The stone heap (i-1 states.jsonl, `heap`): what is carried home comes out of it, what finds no room stays in it, the night's
-12 come out of it when there aren't enough at home, and nothing puts any back. On the real cards."""
+"""The stone heap (i-1 states.jsonl, `heap`): what is carried home comes out of it, what finds no room stays in it, what the
+night's 12 lack at home comes out of it, and nothing puts any back. On the real cards."""
 from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
@@ -77,8 +77,9 @@ def night(made: Catalogue, facts: Mapping[Name, Value], **stores: int) -> tuple[
     return there(after, "stones"), there(after, "heap")
 
 
-def test_the_night_takes_its_twelve_at_home_and_else_from_the_heap(made: Catalogue) -> None:
+def test_the_night_takes_its_twelve_from_home_first_and_the_rest_from_the_heap(made: Catalogue) -> None:
     assert night(made, BANKED, stones=12, heap=40) == (0, 40)
-    assert night(made, BANKED, stones=11, heap=40) == (11, 28)
-    assert night(made, BANKED, stones=11, heap=11) == (11, 11), "with 12 in neither, none are taken"
+    assert night(made, BANKED, stones=7, heap=40) == (0, 35)
+    assert night(made, BANKED, stones=7, heap=7) == (0, 2)
+    assert night(made, BANKED, stones=5, heap=6) == (5, 6), "with fewer than 12 in both together, none are taken"
     assert night(made, OPEN, stones=30, heap=40) == (30, 40)
