@@ -1,6 +1,7 @@
 """`python -m ashfall_app.jobs reminders`, each minute: send the reminders and hands-free notices that are due
 (reminders/run.py, reminders/notices.py), drain the writer's queued jobs (jobs/writer.py), then keep the catch-up of
-saves whose players are away ahead of their clocks (saves/ahead.py) for what is left of AHEAD_RUN_S."""
+saves whose players are away ahead of their clocks (saves/ahead.py) for what is left of AHEAD_RUN_S. All of it is the old
+game's: once the new one is released (game/versions.py) a run does none of it."""
 
 import logging
 import os
@@ -16,6 +17,7 @@ from .. import clock, logs
 from ..db import unit
 from ..db.engine import open_database
 from ..db.handsfree import Latest
+from ..game.versions import RELEASED
 from ..rules.schema import Opening, load_opening
 from ..reminders.config import load_config, min_busy_s
 from ..reminders.notices import run_notices
@@ -39,8 +41,11 @@ starts on time."""
 
 
 def main(env: Mapping[str, str] = os.environ) -> int:
-    """0 when the run finished, or there are neither VAPID keys nor a database to run with; 2 when VAPID keys are set
-    and DATABASE_URL is missing; a failed run raises, which the CronJob shows as a failed pod."""
+    """0 when the run finished, the new game is released, or there are neither VAPID keys nor a database to run with; 2 when
+    VAPID keys are set and DATABASE_URL is missing; a failed run raises, which the CronJob shows as a failed pod."""
+    if RELEASED:
+        logs.info(log, "reminders.skip", why="new_game_released")
+        return 0
     cfg = load_config(env)
     if cfg is None:
         logs.info(log, "reminders.skip", why="no_vapid_config")
