@@ -1876,6 +1876,10 @@
     "text": "Chronicle"
    },
    {
+    "word": "heading/done_cards",
+    "text": "Done"
+   },
+   {
     "word": "heading/notes",
     "text": "Notes"
    },
@@ -1894,10 +1898,6 @@
    {
     "word": "all_read",
     "text": "You've read every page."
-   },
-   {
-    "word": "first_new",
-    "text": "Read the first new page"
    },
    {
     "word": "journal_empty",
@@ -2282,10 +2282,6 @@
    {
     "word": "devices_list_remove_no",
     "text": "Cancel"
-   },
-   {
-    "word": "heading/done_cards",
-    "text": "Done"
    }
   ]
  }

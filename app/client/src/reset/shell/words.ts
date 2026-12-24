@@ -22,7 +22,7 @@ export const WORDS = [
   "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
   "heading/name_mix", "delete_mix", "delete_mix_sure", "new_mix", "first_mix", "mix_after", "delete_mix_ruled", "delete_yes", "delete_no", "sound_on", "sound_off", "nobody_on",
   "heading/finished", "heading/still_waiting", "heading/lost",
-  "heading/book", "heading/done_cards", "heading/notes", "notes_empty", "new_pages", "new_page", "all_read", "first_new", "journal_empty", "people_empty", "happened_empty",
+  "heading/book", "heading/done_cards", "heading/notes", "notes_empty", "new_pages", "new_page", "all_read", "journal_empty", "people_empty", "happened_empty",
   "heading/next_raid", "raid_where", "raid_takes", "raid_guard", "raid_unguarded", "raid_cost",
   "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
   "rules", "rule_under", "rule_over", "rule_season", "rule_else", "rule_passed", "delete_rule", "heading/rule_when", "heading/rule_until",

@@ -1,8 +1,6 @@
 """The Book's parts (SC52): one row of them, each from when it has something in it, but the chronicle, which is there from the first."""
 from dataclasses import replace
 
-import pytest
-
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.records import Screen
@@ -11,7 +9,6 @@ from ashfall_app.engine.core.ids import CardId, LineKey
 from ashfall_app.game.api import new_save, view, visit
 from ashfall_app.game.page import Look, Note, looked
 from ashfall_app.game.save import Save
-from ashfall_app.game.show import own
 from ashfall_app.game.told import BookPart, PartView
 from ashfall_app.story.state import Said
 from tests.saves.towns.conftest import GAME
@@ -64,17 +61,14 @@ def test_the_journal_holds_what_was_written_and_opens_with_it():
     assert [[x.text for x in p.lines] for p in book[BookPart.JOURNAL].pages] == [["Older."]]
 
 
-def test_a_finished_card_is_listed_by_name_and_never_new_and_one_that_has_stages_left_is_not(monkeypatch: pytest.MonkeyPatch):
-    """Its heading is on its way into the sheets (tests/api/reset/coming_words.jsonl), so the page's words get it here."""
-    monkeypatch.setattr(own, "OWN_WORDS", (*own.OWN_WORDS, "heading/done_cards"))
-    made = replace(MADE)   # its words are read anew
+def test_a_finished_card_is_listed_by_name_and_never_new_and_one_that_has_stages_left_is_not():
     save, stages = quiet(), MADE.cards[CardId("wall")].stages
     assert stages is not None and stages > 1
 
     def at(stage: int) -> Save:
         return replace(save, economy=replace(save.economy, cards={**save.economy.cards, CardId("wall"): CardState(stage=stage)}))
-    assert BookPart.DONE not in parts(at(stages - 1), made)
-    assert [(p.title, p.new) for p in parts(at(stages), made)[BookPart.DONE].pages] == [("name_wall", False)]
+    assert BookPart.DONE not in parts(at(stages - 1))
+    assert [(p.title, p.new) for p in parts(at(stages))[BookPart.DONE].pages] == [("name_wall", False)]
 
 
 def test_waiting_on_you_is_there_while_a_question_is():
