@@ -468,7 +468,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "hours_a_day": null
    },
    {
     "card": "c01",
@@ -533,7 +534,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "hours_a_day": null
    },
    {
     "card": "c02",
@@ -598,7 +600,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "hours_a_day": null
    }
   ],
   "stores": [

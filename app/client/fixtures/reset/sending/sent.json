@@ -93,7 +93,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "hours_a_day": null
    },
    {
     "card": "c21",
@@ -138,7 +139,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "hours_a_day": null
    }
   ],
   "stores": [
