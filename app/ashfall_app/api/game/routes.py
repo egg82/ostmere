@@ -79,6 +79,14 @@ def add_town_routes(router: APIRouter) -> None:
         with _answered():
             return _reply(towns.open(account, sent.arriving), towns.catalogue(), account)
 
+    @router.get("/town/glance", response_model=answers.Glance, operation_id="glance_at_town", responses=_ERRORS)
+    def glance(request: Request) -> answers.Glance:
+        """The game in a line, as the last request left it: nothing is moved to now and no visit is counted."""
+        account, towns = session.account(request), services.of(request).towns
+        with _answered():
+            seen = wire_view(_view(towns.stored(account), towns.catalogue(), account))
+            return answers.Glance(town=seen.town, goal_text=None if seen.goal is None else seen.goal.text)
+
     @router.post("/town/act", response_model=answers.Reply, operation_id="act_in_town", responses=_ACT)
     def act(request: Request, sent: ActRequest) -> answers.Reply:
         """Applies one action, whole or not at all. The last action sent again is answered as done and changes nothing."""
