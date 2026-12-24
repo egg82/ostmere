@@ -1,15 +1,15 @@
 // The page renews itself after a release, by today's self-update, and never while a reload would cut something.
 import assert from "node:assert/strict";
-import { fixtureArt } from "../../fixtures/reset-art";
-import { fixtureServer, type FixtureServer } from "../../fixtures/reset-server";
-import type { Wire } from "../../src/api/reset";
-import { POLL_MS, QUIET_MS } from "../../src/app/selfupdate";
-import { Actions } from "../../src/reset/shell/actions";
-import { Held } from "../../src/reset/shell/held";
-import { renewing } from "../../src/reset/renew";
-import { Shell } from "../../src/reset/shell/shell";
-import { FakeEvent, fakeDocument, install, type FakeEl } from "../fake-dom";
-import { page, payload, wait } from "./page";
+import { fixtureArt } from "../../../fixtures/reset-art";
+import { fixtureServer, type FixtureServer } from "../../../fixtures/reset-server";
+import type { Wire } from "../../../src/api/reset";
+import { POLL_MS, QUIET_MS } from "../../../src/app/selfupdate";
+import { Actions } from "../../../src/reset/shell/actions";
+import { Held } from "../../../src/reset/shell/held";
+import { renewing } from "../../../src/reset/renew";
+import { Shell } from "../../../src/reset/shell/shell";
+import { FakeEvent, fakeDocument, install, type FakeEl } from "../../fake-dom";
+import { page, payload, wait } from "../page";
 
 await page(["quiet"]);   // the stand-in browser's globals, once; open() below keeps its storage from page to page
 
