@@ -7,9 +7,15 @@ from .days import Bill
 from .words import Link
 
 
+class Count(Wire):
+    have: int
+    of: int
+
+
 class Goal(Wire):
     text: Words
     links: list[Link]
+    tallies: list[Count]
 
 
 class Landing(Wire):
