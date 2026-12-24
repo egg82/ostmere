@@ -32,13 +32,13 @@ export function ruleList(ctx: ScreenContext, open: (owner: string, mix: string) 
   const doing = new Doing(ctx, () => { list.setAttribute("aria-busy", String(doing.busy)); });
   let rows = new Map<string, RuleRow>();
   let owner = "";
-  /** `focus` is the place in the new list the keyboard goes to; past its end, to "New rule". */
-  const send = (rules: Rule[], focus?: number): void => {
+  /** `focus` is the place in the new list the keyboard goes to, to that rule's handle if `onHandle`; past its end, to "New rule". */
+  const send = (rules: Rule[], focus?: number, onHandle?: boolean): void => {
     const asked = owner;
     void doing.ask(setRules(asked, rules)).then((got) => {
       if (got !== "done" || focus === undefined || owner !== asked) return;
       const row = list.children[focus] as HTMLElement | undefined;
-      if (row) row.focus();
+      if (row) (onHandle ? row.querySelector<HTMLElement>(".rule-handle")! : row).focus();
       else make.focus();
     });
   };
@@ -54,7 +54,9 @@ export function ruleList(ctx: ScreenContext, open: (owner: string, mix: string) 
       if (!make.node.hidden) make.draw(view, day);
       const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
       const keys = keysOf(day.rules);
+      const before = rows;
       rows = keyed(list, day.rules.map((rule, at) => ({ rule, at })), ({ at }) => `${owner} ${keys[at]!}`, rows, ({ rule }) => ruleRow(ctx, send, rule.kind === "mix" ? (mix) => { open(owner, mix); } : null));
+      for (const [key, row] of before) if (rows.get(key) !== row) row.shut();
       day.rules.forEach((rule, at) => {
         const sets = rule.kind === "tap" ? rule.name ?? "" : view.mixes.find((m) => m.mix === rule.mix)?.name ?? "";
         const { when } = rule;

@@ -85,3 +85,27 @@ const mid = await left([HELD[0]!, HELD[2]!, HELD[3]!], 1);
 assert.equal(fakeDocument.activeElement, rows(mid.p)[1]);
 const end = await left(HELD.slice(0, 3), 3);
 assert.equal(fakeDocument.activeElement, end.p.root.querySelector(".rule-make"));
+
+// one handle for a rule: its menu is shut until asked for, one at a time, and Escape or a tap elsewhere shuts it
+const m = await opened();
+const part = (row: number, selector: string): FakeEl => rows(m)[row]!.querySelector(selector)!;
+const shownMenus = (): number[] => rows(m).flatMap((r, i) => (r.querySelector(".rule-menu")!.hidden ? [] : [i]));
+assert.deepEqual(rows(m).map((r) => r.querySelectorAll(".rule-tools > button").length), [1, 1, 1, 1]);
+assert.deepEqual(shownMenus(), []);
+assert.deepEqual([".rule-up", ".rule-down", ".rule-out"].map((c) => part(1, c).textContent), ["Move up", "Move down", "Delete rule"]);
+press(part(1, ".rule-handle"));
+assert.deepEqual([shownMenus(), part(1, ".rule-handle").getAttribute("aria-expanded")], [[1], "true"]);
+assert.equal(fakeDocument.activeElement, part(1, ".rule-up"), "the keyboard goes into the menu");
+press(part(2, ".rule-handle"));
+assert.deepEqual(shownMenus(), [2], "only one is open");
+part(2, ".rule-up").dispatchEvent(Object.assign(new FakeEvent("keydown"), { key: "Escape" }));
+assert.deepEqual([shownMenus(), fakeDocument.activeElement], [[], part(2, ".rule-handle")]);
+press(part(0, ".rule-handle"));
+assert.equal(fakeDocument.activeElement, part(0, ".rule-down"), "not onto what can't be done");
+press(m.root.querySelector(".rule-list")!);
+assert.deepEqual([shownMenus(), fakeDocument.activeElement], [[], part(0, ".rule-handle")]);
+press(part(0, ".rule-handle"));
+m.server.act = (body) => { m.server.asked.push(body); return m.server.open().then((got) => changed(got, (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, rules: [HELD[1]!, HELD[0]!, HELD[2]!, HELD[3]!] })) }))); };
+press(part(0, ".rule-down"));
+await wait(20);
+assert.deepEqual([shownMenus(), fakeDocument.activeElement], [[], part(1, ".rule-handle")], "the handle of the rule that moved");

@@ -1,8 +1,9 @@
-// One rule of the list, one line: what it says, with a store's two levels typed in place and its mix a button that opens it, whether it is the one on, and the buttons that move it and take it out.
+// One rule of the list, one line: what it says, with a store's two levels typed in place and its mix a button that opens it, whether it is the one on, and the handle that moves it and takes it out.
 import { el, setText, tapFeedback } from "../../../ui/dom";
 import { itemsSet } from "../../shell/amounts";
 import type { ScreenContext } from "../../shell/screen";
-import { leveled, moved, units, type Rule, type StoreRule } from "./ruleset";
+import { ruleMenu } from "./rulemenu";
+import { leveled, units, type Rule, type StoreRule } from "./ruleset";
 
 export interface RuleShown {
   rules: readonly Rule[];
@@ -17,12 +18,12 @@ export interface RuleShown {
   /** It sets what runs now. */
   on: boolean;
 }
-export interface RuleRow { node: HTMLElement; draw(shown: RuleShown): void }
+export interface RuleRow { node: HTMLElement; draw(shown: RuleShown): void; shut(): void }
 
 /** The marks in a shape: the level it starts at, where it lets go, the mix. */
 export const SLOTS = { n: "\u0001", m: "\u0002", mix: "\u0003" };
 
-export function ruleRow(ctx: ScreenContext, send: (rules: Rule[], focus?: number) => void, open: ((mix: string) => void) | null): RuleRow {
+export function ruleRow(ctx: ScreenContext, send: (rules: Rule[], focus?: number, onHandle?: boolean) => void, open: ((mix: string) => void) | null): RuleRow {
   const node = el("li", "rule-row");
   const body = el("div", "rule-body");
   const heard = el("span", "heard-only");
@@ -30,8 +31,9 @@ export function ruleRow(ctx: ScreenContext, send: (rules: Rule[], focus?: number
   const head = el(open ? "button" : "b", "rule-head");
   const on = el("b", "rule-on");
   const passed = el("span", "rule-passed");
-  const tools = el("div", "rule-tools");
+  const text = el("div", "rule-text");
   let now: RuleShown = { rules: [], at: 0, line: "", shape: "", mix: "", passed: null, on: false };
+  const menu = ruleMenu(() => now, send);
   let drawn = "";
   node.tabIndex = -1;
   if (open) {
@@ -41,19 +43,6 @@ export function ruleRow(ctx: ScreenContext, send: (rules: Rule[], focus?: number
       if (rule.kind === "mix") { tapFeedback(); open(rule.mix); }
     });
   }
-  const button = (className: string, press: () => Rule[] | null, focus?: () => number): HTMLButtonElement => {
-    const b = el("button", `quiet-button ${className}`);
-    b.type = "button";
-    b.addEventListener("click", () => {
-      const next = b.getAttribute("aria-disabled") === "true" ? null : press();
-      if (next) { tapFeedback(); send(next, focus?.()); }
-    });
-    return b;
-  };
-  const up = button("rule-up", () => moved(now.rules, now.at, -1));
-  const down = button("rule-down", () => moved(now.rules, now.at, 1));
-  const out = button("rule-out", () => now.rules.filter((_, i) => i !== now.at), () => now.at);
-  tools.append(up, down, out);
   const levels = levelFields(ctx, (which, to) => {
     const rule = now.rules[now.at]!;
     if (rule.when.kind === "store") {
@@ -61,12 +50,13 @@ export function ruleRow(ctx: ScreenContext, send: (rules: Rule[], focus?: number
       send(now.rules.map((r, i) => (i === now.at ? next : r)));
     }
   });
-  body.append(heard, line, tools);
+  text.append(heard, line);
+  body.append(text, menu.node);
   node.append(body);
-
 
   return {
     node,
+    shut: menu.shut,
     draw: (shown) => {
       now = shown;
       const { rules, at } = shown;
@@ -82,13 +72,7 @@ export function ruleRow(ctx: ScreenContext, send: (rules: Rule[], focus?: number
       else on.remove();
       const { when } = rules[at]!;
       if (when.kind === "store") levels.draw(when, shown.line);
-      setText(out, ctx.word("delete_rule"));
-      out.setAttribute("aria-label", `${ctx.word("delete_rule")}: ${shown.line}`);
-      for (const [b, word, end] of [[up, "rule_up", at === 0], [down, "rule_down", at === rules.length - 1]] as const) {
-        b.setAttribute("aria-label", `${ctx.word(word)}: ${shown.line}`);
-        b.setAttribute("aria-disabled", String(end));
-        b.hidden = rules.length === 1;
-      }
+      menu.draw(ctx);
     },
   };
 }
