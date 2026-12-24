@@ -1,6 +1,8 @@
 """Each skill's row on the town's page (SC3): its level, the bar to the next, what that brings and the cards on screen that raise it."""
 from dataclasses import replace
 
+import pytest
+
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.cards import Card
 from ashfall_app.economy.state import CardState, Learned
@@ -33,9 +35,10 @@ def test_no_row_before_the_opening_shows_it(made: Catalogue) -> None:
     assert rows(made) == {}
 
 
-def test_a_row_names_only_cards_on_screen_that_raise_it(made: Catalogue) -> None:
+@pytest.mark.parametrize("first", [0, 4, 8])
+def test_a_row_names_only_cards_on_screen_that_raise_it(made: Catalogue, first: int) -> None:
     raised = 0
-    for seed in range(12):
+    for seed in range(first, first + 4):
         got = view(random_save(made, seed, False), made)
         for row in got.skills:
             cards: list[Card] = [made.cards[c] for c in row.raised_by]
