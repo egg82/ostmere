@@ -126,9 +126,7 @@ def compile_sheets(files: Mapping[str, str], released: str = "") -> Catalogue:
     """The sheets, as path under content/reset/sheets to text, and the text of content/reset/released.jsonl. Raises
     CatalogueError with every fault found. The checks run once every record compiles: one that is missing would trip them."""
     made, problems = compile_found(files)
-    ids = read_released(released)
-    made = replace(made, reserved=frozenset(i for i, kept in ids.items() if not kept))
-    problems = problems or checks.problems(made, ids)
+    problems = problems or checks.problems(made, read_released(released))
     if problems:
         raise CatalogueError(problems)
     return made
@@ -160,7 +158,7 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
         {c.id: c for _, c in src.each("play", cards.card)},
         tuple(crew for _, crew in sorted(crews, key=lambda c: -c[0])), pages.roster(), effects,
         tuple(b for _, b in src.each("bill", cards.bill)), story.by_place(src, lines), frozenset(line.id for line in lines),
-        frozenset(StoreId(i) for i in src.targets.known.ids["store"]), sums.made, pages.all(), frozenset(), needs_of(src), opens_of(src))
+        frozenset(StoreId(i) for i in src.targets.known.ids["store"]), sums.made, pages.all(), needs_of(src), opens_of(src))
     ids = {"state": made.states, "store": made.stores, "card": made.cards, "rate": {r["id"] for _, r in rows["rates"]},
            "scene": {r["id"] for at, r in rows["scene"] if at in src.over}}
     made = replace(made, carried=carries(src, ids))

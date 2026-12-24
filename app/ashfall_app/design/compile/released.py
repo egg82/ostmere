@@ -2,10 +2,14 @@
 The game's own words (an enum's, a saved value's tag, a `game:` consumer) are code, and are not listed."""
 import json
 from collections.abc import Iterator, Mapping
+from typing import Any
 
 from ...engine.core.ids import CardId, OfferId
 from ..catalogue import Catalogue
 from ..ids import StretchId
+
+
+type Row = Mapping[str, Any]
 
 
 def ids(made: Catalogue) -> Mapping[str, StretchId]:
@@ -49,29 +53,26 @@ def ids(made: Catalogue) -> Mapping[str, StretchId]:
     return out
 
 
-def read_released(text: str) -> dict[str, bool]:
-    """content/reset/released.jsonl: `{"id": "<kind>/<name>"}` for each id a release had, with `"gone": true` once it is taken
-    out, which reserves it. The value is whether it should still be there."""
-    rows = [json.loads(line) for line in text.splitlines() if line.strip()]
-    return {r["id"]: not r.get("gone", False) for r in rows}
+def read_released(text: str) -> dict[str, Row]:
+    """content/reset/released.jsonl, by id: `{"id": "<kind>/<name>"}` for each id a release had. None is ever taken out: what
+    is not wanted any more has `"when": "!always"`."""
+    return {r["id"]: r for r in (json.loads(line) for line in text.splitlines() if line.strip())}
 
 
 def added(text: str, made: Catalogue, last: StretchId) -> str:
     """`text` with each id of `made` it lacks, of a stretch up to `last` or of none. A later stretch is still closed and may
     change. Nothing is dropped, and the rows are in the order of their ids."""
     order = {s.id: s.order for s in made.stretches}
-    rows = {r["id"]: r for r in (json.loads(line) for line in text.splitlines() if line.strip())}
+    rows = read_released(text)
     for name, stretch in ids(made).items():
         if not stretch or order[stretch] <= order[last]:
             rows.setdefault(name, {"id": name})
     return "".join(json.dumps(rows[name], ensure_ascii=False) + "\n" for name in sorted(rows))
 
 
-def kept(made: Catalogue, released: Mapping[str, bool]) -> Iterator[str]:
+def kept(made: Catalogue, released: Mapping[str, Row]) -> Iterator[str]:
     """EN77."""
     there = ids(made)
-    for name, stays in released.items():
-        if stays and name not in there:
-            yield f"{name}: a release had it, and it is neither here nor reserved"
-        elif not stays and name in there:
-            yield f"{name}: reserved, and used again"
+    for name in released:
+        if name not in there:
+            yield f"{name}: a release had it, and it isn't here"

@@ -12,13 +12,13 @@ from ..evaluate import first, holds
 from ..ids import OPENING, PLAYER, StateId
 from ..records import StateKind
 from . import checks_names
-from .released import kept
+from .released import Row, kept
 
 RULED = {"iv-1 gap 49": "game:mark", "iii-6 gap 24": "game:furthest_paces"}
 """EN14: what each gap ruled the game's to keep, and the state that keeps it."""
 
 
-def problems(made: Catalogue, released: Mapping[str, bool]) -> tuple[str, ...]:
+def problems(made: Catalogue, released: Mapping[str, Row]) -> tuple[str, ...]:
     return (*checks_names.names(made), *checks_names.given(made), *checks_names.reached(made), *ruled(made), *counted(made), *hurt(made), *whole(made),
             *queued(made), *kept(made, released), *worded(made))
 
