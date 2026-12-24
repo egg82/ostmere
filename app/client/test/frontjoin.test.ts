@@ -1,7 +1,7 @@
 // Joining from the released front page (src/door/joinbox.ts): what each answer of a join shows, and that a game is moved
 // or left behind only after the player's own answer.
 import { ApiFailure, type GameApi } from "../src/api/api";
-import type { Joined, MergeSummary } from "../src/api/types";
+import type { JoinWay, Joined, MergeSummary } from "../src/api/types";
 import { wireHave } from "../src/door/have";
 import { joinBox } from "../src/door/joinbox";
 import { Text, UI } from "../src/game/page/text";
@@ -42,12 +42,12 @@ async function open(...answers: (Joined | ApiFailure)[]) {
   const page = { reloads: 0 };
   Object.assign(globalThis, { HTMLButtonElement: FakeEl, HTMLFormElement: FakeEl, HTMLInputElement: FakeEl, HTMLDetailsElement: FakeEl,
     location: { reload: () => { page.reloads += 1; } } });
-  const api = { content: () => Promise.resolve(fixtureContent), join: (typed: string, way: string) => {
+  const api: Pick<GameApi, "content" | "join"> = { content: () => Promise.resolve(fixtureContent), join: (typed: string, way: JoinWay) => {
     sent.push(`${way} ${typed}`);
     const next = answers.shift();
     return next instanceof ApiFailure || next === undefined ? Promise.reject(next) : Promise.resolve(next);
-  } } as unknown as GameApi;
-  wireHave(api, "ABCD-EFGH", joinBox(api));
+  } };
+  wireHave(api as GameApi, "ABCD-EFGH", joinBox(api as GameApi));
   const submit = async (): Promise<void> => { el("join-code-form").dispatchEvent(new FakeEvent("submit")); await settle(); };
   const press = async (id: string): Promise<void> => { el(id).click(); await settle(); };
   const up = (...ids: string[]): string[] => ids.filter((id) => !el(id).hidden);

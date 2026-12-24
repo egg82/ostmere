@@ -75,10 +75,10 @@ async function open(world: World): Promise<{ asked: Asked; el: (id: string) => F
     }
     return Promise.resolve(new Response("", { status: 404 }));   // no scene art
   } });
-  const api = { me: () => Promise.resolve(world.me), content: () => Promise.resolve(fixtureContent),
-    join: () => Promise.reject(new ApiFailure("confirm_merge", "")) } as unknown as GameApi;
+  const api: Pick<GameApi, "me" | "content" | "join"> = { me: () => Promise.resolve(world.me), content: () => Promise.resolve(fixtureContent),
+    join: () => Promise.reject(new ApiFailure("confirm_merge", "")) };
   const straight: Straight = { get: () => world.straight === true, set: () => undefined };
-  void wireDoor(api, world.join ?? null, { straight, go: () => { asked.went += 1; } });
+  void wireDoor(api as GameApi, world.join ?? null, { straight, go: () => { asked.went += 1; } });
   await settle();
   return { asked, el };
 }
