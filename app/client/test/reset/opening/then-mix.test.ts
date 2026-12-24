@@ -11,7 +11,7 @@ const said = async (over: { running: string | null; opened?: null }): Promise<[s
     server.open = () => Promise.resolve({ ...base, view: { ...base.view, mixes, days, ...("opened" in over ? { opened: null } : {}) } });
   });
   const entry = p.root.querySelector(".to-day")!;
-  return [entry.querySelector(".to-day-mix")!.textContent, entry.classList.contains("waits")];
+  return [entry.querySelector(".hands-meta")!.children[0]!.textContent, entry.classList.contains("waits")];
 };
 assert.deepEqual(await said({ running: "m" }), ["Main", false]);
 assert.deepEqual(await said({ running: null }), ["then Main", true]);

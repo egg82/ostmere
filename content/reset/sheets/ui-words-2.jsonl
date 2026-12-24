@@ -540,3 +540,4 @@
 {"id": "edge_2", "kind": "state", "text": "You can carry on here, and the work goes on while you're away. When the next part is ready, it starts by itself.", "where": "the end screen at the last open stretch, second line", "serves": "EN159", "from": "new"}
 {"id": "edge_button", "kind": "button", "text": "Keep playing", "where": "the end screen at the last open stretch", "serves": "EN159", "from": "new"}
 {"id": "edge_goal", "kind": "state", "text": "Keep everybody fed until the next part of the story is ready.", "where": "the goal line past the end of the last open stretch, unless the one there asks for an answer", "serves": "EN159", "from": "new"}
+{"id": "hands", "kind": "state", "text": "Hands", "where": "the row over the cards that says what the hands are at", "serves": "SC41", "from": "new"}

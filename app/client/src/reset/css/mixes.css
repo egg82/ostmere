@@ -119,18 +119,31 @@
 .mix-page > .refused:not(:empty) { margin: 0; }
 .mix-body > .plan { padding: 4px 0; }
 
-.to-day { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .75rem; align-items: baseline; width: 100%; min-height: 2.75rem; padding: .5rem 1rem; box-sizing: border-box; border: 0; cursor: pointer; text-align: left; font: inherit; color: var(--ink); background: none; }
+/* today's hands row (css/panel.css, ".hands"), as one button: what is raised in it is drawn, not pressed by itself */
+.to-day { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .75rem; width: 100%; min-height: 4.6rem; padding: .7rem 1rem; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--rule); cursor: pointer; text-align: left; font: inherit; color: var(--ink); background: none; }
 .to-day:hover { background: var(--raise); }
 .to-day:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
-.to-day-name { color: var(--ink-hi); font-weight: 500; }
-.to-day-mix { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: right; font-size: var(--t-meta); color: var(--ink-dim); }
-.to-day.first { align-items: center; border-bottom: 1px solid var(--rule); }
-.to-day.first > .to-day-mix { justify-self: end; padding: .6rem 1rem; font-size: inherit; font-weight: 500; color: var(--on-ember); background: var(--ember); }
-.to-day.first > .twice-strip { display: none; }
-.to-day > .twice-strip { grid-column: 1 / -1; height: 10px; }
-.to-day.waits > .twice-strip { opacity: .4; }
-.to-day.waits > .to-day-mix { color: var(--ink-hi); }
-.to-day.waits > .to-day-mix::first-letter { text-transform: uppercase; }
+.to-day .hands-label { font-size: var(--t-meta); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
+.to-day .hands-body { display: block; min-width: 0; }
+.to-day .hands-offer, .to-day .offer-names { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.to-day .hands-offer { gap: .6rem; }
+.to-day .offer-name { padding: .15rem .5rem; border-left: 4px solid var(--hue); background: var(--raise); }
+.to-day .offer-name, .to-day .hands-mix-name { color: var(--ink-hi); overflow-wrap: anywhere; }
+.to-day .offer-both, .to-day .hands-edit { display: inline-flex; align-items: center; min-height: 2.4rem; padding: 0 .9rem; border-radius: 2px; box-shadow: var(--drop); }
+.to-day .offer-both { font-weight: 500; color: var(--on-ember); background: var(--ember); }
+.to-day .hands-edit { margin-left: auto; background: var(--raise); }
+.to-day .twice-strip { display: flex; height: 10px; }
+.to-day .hands-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-top: calc(.3rem + 4px); font-size: var(--t-meta); }
+.to-day .hands-mix-name { font-weight: 500; }
+.to-day .hands-draft { color: var(--ink-dim); }
+.to-day .hands-more { display: block; font-size: var(--t-meta); }
+.to-day .hands-offer .hands-more:not(:empty) { width: 100%; }
+.to-day.waits .twice-strip { opacity: .4; }
+.to-day.greyed .twice-strip { filter: saturate(.15) brightness(.6); }
+
+@media (min-width: 1024px) {
+  .panel-lead .to-day { width: calc(100% + 2.4rem); margin: 0 -1.2rem; padding: .7rem 1.2rem; }
+}
 
 @media (min-width: 48rem) {
   .mix-page { width: 100%; max-width: 36rem; margin: 0 auto calc(-1 * var(--bar-h)); }

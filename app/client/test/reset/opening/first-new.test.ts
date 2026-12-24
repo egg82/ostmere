@@ -77,9 +77,9 @@ const above = (): boolean => {
   return bar < all.findIndex((n) => n.classList.contains("work-group"));
 };
 p = await up(at([{}], { days: [day] }));
-const first = (): boolean => p.root.querySelector(".to-day")!.classList.contains("first");
+const first = (): boolean => p.root.querySelector(".to-day .offer-both") !== null;
 assert.deepEqual([above(), first()], [true, true], "no mix was ever made: the way to one is a button over the cards");
 send(p, at([{}], { days: [day], mixes: [base.mixes[0]!] }));
 assert.deepEqual([above(), first()], [true, false], "with one it is the day");
 p = await up(at([{}], { days: [day], opened: null }));
-assert.deepEqual([above(), first()], [true, false]);
+assert.deepEqual([above(), first()], [true, true], "after the opening too, while there is none");
