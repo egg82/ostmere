@@ -65,25 +65,23 @@
 .mix-notice.getting-food { border-left-color: var(--rule); }
 .rules-page { max-width: 46rem; margin: 0 auto; padding: .5rem .75rem; }
 .rules-page > .head-pick { width: 100%; }
-.rule-head { display: block; width: 100%; min-height: 2.75rem; padding: .25rem 0; border: 0; text-align: left; font: inherit; color: var(--ink); background: none; }
-button.rule-head { cursor: pointer; }
-button.rule-head > .rule-line { text-decoration: underline; text-decoration-color: var(--ink-dim); text-underline-offset: .2em; }
-.rule-head > span { display: block; }
-.rule-on { display: table; margin-bottom: .2rem; padding: 0 .5rem; border-radius: 2px; font-size: var(--t-meta); color: var(--on-ember); background: var(--ember); }
+.rule-head { font: inherit; color: var(--ink); }
+button.rule-head { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; text-align: left; text-decoration: underline; text-decoration-color: var(--ink-dim); text-underline-offset: .2em; cursor: pointer; }
+.rule-on { display: inline-block; margin-right: .4rem; padding: 0 .5rem; line-height: 1.4; border-radius: 2px; font-size: var(--t-meta); color: var(--on-ember); background: var(--ember); }
 .rule-row.on { box-shadow: inset 3px 0 0 var(--ember); padding-left: .5rem; }
 .mix-tools > .to-rules { margin: .25rem 0 .25rem auto; }
 /* the slot is kept until the tab opens */
 .tabs > .tab[data-tab="rules"][hidden] { display: flex; visibility: hidden; }
 @media (min-width: 1024px) { .rail .tab[data-tab="rules"] { grid-row: 3; } }
 .rule-list { margin: 0; padding-left: 1.5rem; }
-.rule-row { padding: 6px 0; overflow-wrap: anywhere; }
-/* the levels and the buttons share a line where they fit, and a rule with no levels has its buttons beside it */
-.rule-body { display: flex; flex-wrap: wrap; align-items: center; column-gap: .5rem; }
-.rule-body > .rule-head { flex: 1 1 6rem; width: auto; min-width: 0; }
-.rule-body:has(> .rule-set) > .rule-head, .rule-body > .rule-passed { flex-basis: 100%; }
-.rule-passed { color: var(--ink-dim); font-size: var(--t-body); }
-.rule-set { display: flex; flex: 1 1 210px; flex-wrap: wrap; align-items: flex-end; gap: .25rem .5rem; padding-top: 4px; }
-.rule-set > .rule-field { flex: 1 1 100px; flex-wrap: wrap; min-width: 0; max-width: 9rem; row-gap: 0; }
+.rule-row { padding: 2px 0; overflow-wrap: anywhere; }
+.rule-row:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+/* one line: the words run on around the fields, and the buttons take the end of the last line, or a line of their own */
+.rule-body { display: flow-root; line-height: 46px; }
+.rule-line i { font-style: normal; }
+.rule-bit { white-space: nowrap; }
+.rule-line input { width: 3rem; min-width: 44px; height: 44px; box-sizing: border-box; padding: 0; vertical-align: middle; border: 0; border-radius: 2px; font: inherit; font-size: 1rem; text-align: center; color: var(--ink-hi); background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); }
+.rule-passed { display: block; color: var(--ink-dim); font-size: var(--t-body); }
 .rule-field { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .rule-field > b { font-weight: 400; color: var(--ink-dim); overflow-wrap: normal; }
 .rule-new { padding-top: 6px; }
@@ -92,11 +90,12 @@ button.rule-head > .rule-line { text-decoration: underline; text-decoration-colo
 .rule-field > select { flex: 1; min-width: 8rem; max-width: 100%; width: 0; min-height: 44px; padding: .2rem 0; border: 0; border-radius: 2px; font: inherit; font-size: 1rem; color: var(--ink-hi); background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); }
 .rule-add[aria-disabled="true"] { opacity: .5; cursor: default; }
 .rule-field > input { width: 5rem; max-width: 100%; min-height: 44px; box-sizing: border-box; padding: 0 .5rem; border: 0; border-radius: 2px; font: inherit; font-size: 1rem; color: var(--ink-hi); background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); }
-.rule-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .25rem; margin-left: auto; padding-top: 4px; }
-.rule-tools > .quiet-button { min-width: 44px; min-height: 44px; padding: 0 10px; font-size: var(--t-meta); }
-.rule-tools > :is(.rule-up, .rule-down) { padding: 0; }
+.rule-tools { float: right; display: flex; gap: .25rem; padding: 1px 0; line-height: 1; }
+.rule-tools > .quiet-button { min-width: 44px; width: 44px; min-height: 44px; padding: 0; }
 .rule-tools > :is(.rule-up, .rule-down)::before { content: ""; display: inline-block; width: .5rem; height: .5rem; border: solid currentColor; border-width: 2px 0 0 2px; transform: translateY(2px) rotate(45deg); }
 .rule-tools > .rule-down::before { transform: translateY(-2px) rotate(225deg); }
+.rule-tools > .rule-out { font-size: 0; }
+.rule-tools > .rule-out::before { content: "\00d7" / ""; font-size: 1.5rem; }
 .rule-tools > [aria-disabled="true"] { color: var(--ink-dim); background: none; box-shadow: none; cursor: default; opacity: .5; }
 .mix-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px 0; }
 .mix-tools > button { font-size: var(--t-body); text-align: left; }

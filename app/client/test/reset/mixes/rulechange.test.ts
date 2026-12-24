@@ -1,7 +1,7 @@
 // The day's rules changed in place (SC75): moved, taken out and their levels set, each by one action with the whole list and no name.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
-import { FakeEvent, type FakeEl } from "../../fake-dom";
+import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
 import { changed, page, wait, type Page } from "../page";
 
 const Q = 3_600_000;
@@ -65,3 +65,23 @@ assert.equal(Reflect.get(at(0, ".rule-level"), "value"), "2", "what isn't a numb
 p.server.act = () => Promise.reject(new Error("no network"));
 await sent(p, at(0, ".rule-down"));
 assert.equal(p.root.querySelector(".mix-rules > .refused")!.textContent, "The game didn't answer. What you did may not have been saved.");
+
+// a store's rule is one line: its levels are typed where they are read, and what is heard is the sentence
+const line = await opened();
+const first = line.root.querySelector(".rule-row")!;
+assert.equal(first.querySelector(".heard-only")!.textContent, "Under 2 red paint, until 4: Sundays");
+assert.ok(first.querySelector(".rule-line .rule-level") && first.querySelector(".rule-line .rule-until") && first.querySelector(".rule-line .rule-head"));
+assert.equal(first.querySelectorAll(".rule-line i").every((i) => i.getAttribute("aria-hidden") === "true"), true);
+
+// Delete: the keyboard goes to the rule that takes the place, and after the last one to "New rule"
+const left = async (rules: Wire["Day"]["rules"], row: number): Promise<{ p: Page }> => {
+  const p = await opened();
+  p.server.act = (body) => { p.server.asked.push(body); return p.server.open().then((got) => changed(got, (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, rules })) }))); };
+  press(rows(p)[row]!.querySelector(".rule-out")!);
+  await wait(20);
+  return { p };
+};
+const mid = await left([HELD[0]!, HELD[2]!, HELD[3]!], 1);
+assert.equal(fakeDocument.activeElement, rows(mid.p)[1]);
+const end = await left(HELD.slice(0, 3), 3);
+assert.equal(fakeDocument.activeElement, end.p.root.querySelector(".rule-make"));

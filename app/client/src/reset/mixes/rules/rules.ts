@@ -5,13 +5,13 @@ import { itemsSet } from "../../shell/amounts";
 import type { ScreenContext, View } from "../../shell/screen";
 import { Doing } from "../../work/doing";
 import { canMake, newRule } from "./rulenew";
-import { ruleRow, type RuleRow } from "./rulerow";
+import { ruleRow, SLOTS, type RuleRow } from "./rulerow";
 import { setRules, type Rule } from "./ruleset";
 
-function lineOf(ctx: ScreenContext, when: Rule["when"], mix: string): string {
+function lineOf(ctx: ScreenContext, when: Rule["when"], { n, m, mix }: typeof SLOTS): string {
   if (when.kind === "otherwise") return ctx.word("rule_else", { mix });
   if (when.kind === "season") return ctx.word("rule_season", { season: when.name ?? "\u2014", mix });
-  return ctx.word(when.over ? "rule_over" : "rule_under", { store: when.name ?? "", n: itemsSet(when.level_units), m: itemsSet(when.until_units), mix });
+  return ctx.word(when.over ? "rule_over" : "rule_under", { store: when.name ?? "", n, m, mix });
 }
 
 /** What each rule is about, whatever its levels, with a count where two are about the same: a row lives through its own changes. */
@@ -32,7 +32,16 @@ export function ruleList(ctx: ScreenContext, open: (owner: string, mix: string) 
   const doing = new Doing(ctx, () => { list.setAttribute("aria-busy", String(doing.busy)); });
   let rows = new Map<string, RuleRow>();
   let owner = "";
-  const send = (rules: Rule[]): void => { void doing.ask(setRules(owner, rules)); };
+  /** `focus` is the place in the new list the keyboard goes to; past its end, to "New rule". */
+  const send = (rules: Rule[], focus?: number): void => {
+    const asked = owner;
+    void doing.ask(setRules(asked, rules)).then((got) => {
+      if (got !== "done" || focus === undefined || owner !== asked) return;
+      const row = list.children[focus] as HTMLElement | undefined;
+      if (row) row.focus();
+      else make.focus();
+    });
+  };
   const make = newRule(ctx, send);
   node.append(list, make.node, doing.said);
   return {
@@ -48,8 +57,10 @@ export function ruleList(ctx: ScreenContext, open: (owner: string, mix: string) 
       rows = keyed(list, day.rules.map((rule, at) => ({ rule, at })), ({ at }) => `${owner} ${keys[at]!}`, rows, ({ rule }) => ruleRow(ctx, send, rule.kind === "mix" ? (mix) => { open(owner, mix); } : null));
       day.rules.forEach((rule, at) => {
         const sets = rule.kind === "tap" ? rule.name ?? "" : view.mixes.find((m) => m.mix === rule.mix)?.name ?? "";
+        const { when } = rule;
+        const levels = when.kind === "store" ? { n: itemsSet(when.level_units), m: itemsSet(when.until_units) } : { n: "", m: "" };
         rows.get(`${owner} ${keys[at]!}`)!.draw({
-          rules: day.rules, at, line: lineOf(ctx, rule.when, sets), passed: day.passed.includes(at) ? ctx.word("rule_passed", { mix: sets }) : null, on: day.rule_on === at,
+          rules: day.rules, at, line: lineOf(ctx, when, { ...levels, mix: sets }), shape: lineOf(ctx, when, SLOTS), mix: sets, passed: day.passed.includes(at) ? ctx.word("rule_passed", { mix: sets }) : null, on: day.rule_on === at,
         });
       });
       if (held?.isConnected && document.activeElement !== held) held.focus({ preventScroll: true });
