@@ -60,7 +60,8 @@ assert.equal(headHeight(), "10px");
 wide = false;
 for (const turn of turns) turn();
 await wait(20);
-assert.ok(p.root.querySelector(".work-page")!.children[0]!.classList.contains("to-day"));
+const first = p.root.querySelector(".work-page")!.children[0]!;
+assert.ok(first.classList.contains("mix-entry") && first.querySelector(".to-day"));
 for (const run of observers) run();
 assert.equal(headHeight(), "110px");
 

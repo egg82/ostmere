@@ -72,7 +72,7 @@ assert.deepEqual([running("x1"), start("x1").getAttribute("aria-disabled")], [fa
 
 const day = { ...base.days[0]!, active: null };
 const above = (): boolean => {
-  const all = p.root.querySelector(".work-page")!.children, bar = all.findIndex((n) => n.classList.contains("to-day"));
+  const all = p.root.querySelector(".work-page")!.children, bar = all.findIndex((n) => n.classList.contains("mix-entry"));
   assert.equal(all[bar]!.hidden, false, "there is a way to a first mix");
   return bar < all.findIndex((n) => n.classList.contains("work-group"));
 };
