@@ -6,10 +6,9 @@
 @import "../../css/desktop-frame.css" (min-width: 1024px);
 
 @media (max-width: 1023px) {
-  .rail, .scene-box, .low { display: none; }
   .left, .stage, .scene-head, .panel { display: contents; }
   .left > .strip { box-sizing: border-box; width: calc(100% - 2rem); max-width: 44rem; margin-inline: auto; }
-  .telling > .panel, .telling .scene-head, .telling > .left > .strip { display: none; }
+  .telling .scene-head, .telling > .left > .strip { display: none; }
 }
 
 @media (min-width: 1024px) {

@@ -28,7 +28,8 @@ export class Frame {
   private readonly picture: Looking;
   private readonly stores: StoreGroup;
   private readonly skills: SkillList;
-  private controls: HTMLElement[] = [];
+  /** The home screen, with its tabs and its foot. They are in it in one column, and in the rail on a wide page. */
+  private home: { node: HTMLElement; page: HTMLElement; tabs: HTMLElement; foot: HTMLElement } | null = null;
   private screen: HTMLElement | null = null;
   private scene: HTMLElement | null = null;
 
@@ -39,10 +40,11 @@ export class Frame {
     this.skills = new SkillList(ctx);
     this.box.append(this.picture.node);
     this.low.append(this.stores.node);
-    this.stage.append(this.head, this.box);
-    this.left.append(this.stage, this.strip.node, this.low);
-    this.node.append(this.rail, this.left, this.panel);
-    window.matchMedia(RAIL).addEventListener("change", () => { this.seat(); this.ctx.done(); });
+    this.stage.append(this.head);
+    this.left.append(this.stage, this.strip.node);
+    this.node.append(this.left, this.panel);
+    this.stand();
+    window.matchMedia(RAIL).addEventListener("change", () => { this.stand(); this.ctx.done(); });
   }
 
   /** Where the head's parts go: the goal, what stands over the picture, and what stands over the cards. */
@@ -52,24 +54,37 @@ export class Frame {
     this.panel.prepend(...top);
   }
 
-  /** The home screen's tabs and foot. They stay while another screen is up. */
-  control(tabs: HTMLElement, foot: HTMLElement): void {
-    for (const node of this.controls) node.remove();
-    this.controls = [tabs, foot];
-    this.seat();
+  /** The foot stands under `page`, the tabs last. */
+  control(node: HTMLElement, page: HTMLElement, tabs: HTMLElement, foot: HTMLElement): void {
+    this.home?.tabs.remove();
+    this.home?.foot.remove();
+    this.home = { node, page, tabs, foot };
   }
 
-  private seat(): void {
-    const [tabs, foot] = this.controls;
-    if (!tabs || !foot) return;
-    if (wide()) this.rail.append(tabs, this.skills.node, foot);
-    else this.panel.append(foot, tabs);
+  /** The rail, the picture and the stores are a wide page's. In one column a scene has the page, and the screen under it goes. */
+  private stand(): void {
+    if (wide()) {
+      this.stage.append(this.box);
+      this.left.append(this.low);
+      this.node.prepend(this.rail);
+    } else for (const part of [this.rail, this.box, this.low]) part.remove();
+    if (!wide() && this.scene) this.screen?.remove();
+    else if (this.screen && this.screen.parentNode !== this.panel) this.panel.append(this.screen);
+  }
+
+  private seat(up: boolean): void {
+    if (!this.home) return;
+    const { node, page, tabs, foot } = this.home;
+    const at = wide() ? this.rail : up ? node : null;
+    if (at === tabs.parentNode) return;
+    if (at === this.rail) at.append(tabs, this.skills.node, foot);
+    else if (at) { page.after(foot); at.append(tabs); }
   }
 
   /** Puts this screen in the panel. */
   mount(node: HTMLElement): void {
     if (this.screen?.parentNode === this.panel) this.screen.replaceWith(node);
-    else this.panel.insertBefore(node, this.controls.find((c) => c.parentNode === this.panel) ?? null);
+    else this.panel.append(node);
     this.screen = node;
   }
 
@@ -82,13 +97,14 @@ export class Frame {
     this.scene?.remove();
     this.scene = node;
     if (node) this.left.append(node);
-    if (node && !wide()) this.screen?.remove();   // in one column a scene has the page
+    this.stand();
     this.node.classList.toggle("telling", node !== null);
     for (const part of [this.rail, this.panel]) part.inert = node !== null;
   }
 
   /** `place`: whose page is open over the tabs. Undefined: none is. `home`: nothing is over them. */
   draw(view: View, home: boolean, place: string = TOWN): void {
+    this.seat(home);
     const tab = home && !this.telling ? this.ctx.visited.tab ?? "work" : "work";
     this.node.dataset["tab"] = WIDE_TABS.includes(tab) ? tab : "cards";   // as today's stylesheet names them
     this.drawBeside(view, place);

@@ -95,13 +95,13 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount };
   nav.append(...tabs.map((t) => t.button));
   node.append(newest.node, notes, talk.node, page, back.node);
-  frame.control(nav, foot.node);
+  frame.control(node, page, nav, foot.node);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
   const day = dayOver(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
 
   function toDay(owner: string): void {
-    if (view) { open()?.tab?.away?.(); day.open(owner, view); }
+    if (view) { open()?.tab?.away?.(); day.open(owner, view); frame.draw(view, false); }
   }
 
   /** Only a card or a skill: a place opens over the page, and a store above it. */
@@ -129,7 +129,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
 
   function draw(next: View): void {
     view = next;
-    if (day.up) { day.draw(next); noteScreen(where()); return; }
+    if (day.up) { day.draw(next); frame.draw(next, false); noteScreen(where()); return; }
     const opened = tabs.filter((t) => next.screens.some((s) => s.screen === t.row.id) && (t.row.id !== "book" || partOpen(next, "book")));
     const usable = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
     const wanted = usable.find((t) => t.row.id === last.tab);   // another than `on` when Back has put it there
