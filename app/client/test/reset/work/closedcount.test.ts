@@ -17,10 +17,10 @@ const up = (v: View): Promise<Page> => page(["thirty_cards"], (s) => { const { o
 const send = (p: Page, view: View): void => { p.held.take({ kind: "view", view } as Wire["Shown"]); };
 const tab = (p: Page, id: string): FakeEl => p.root.querySelector(`.tab[data-tab="${id}"]`)!;
 const count = (p: Page, id = "work"): string => tab(p, id).querySelector(".tab-new")!.textContent;
-const marked = (p: Page): string[] => p.root.querySelector(".work-page")!.querySelectorAll(".work-card.marked").map((c) => c.querySelector(".card-head")!.dataset["card"]!);
+const marked = (p: Page): string[] => p.root.querySelector(".work-page")!.querySelectorAll(".work-card.marked").map((c) => c.querySelector(".card-more")!.dataset["card"]!);
 /** The whole of these cards has been on screen. */
 const see = (p: Page, ...cards: string[]): void => {
-  const tops = p.root.querySelectorAll(".card-top").filter((t) => cards.includes(t.dataset["card"]!));
+  const tops = p.root.querySelectorAll(".card-tap").filter((t) => cards.includes(t.dataset["card"]!));
   assert.equal(tops.length, cards.length, "control: they are on the page");
   for (const w of watching) { const on = tops.filter((t) => w.on.has(t)); if (on.length > 0) w.sees(...on); }
 };
