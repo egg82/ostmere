@@ -3,7 +3,7 @@ town."""
 from dataclasses import replace
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.compile.checks import stood
+from ashfall_app.design.compile.checks import problems, stood
 from ashfall_app.design.records import Screen
 
 
@@ -28,3 +28,4 @@ def test_a_beats_own_seats_are_a_row_of_its_backdrop(made: Catalogue) -> None:
     ident, beat = next((i, b) for i, b in made.beats.items() if b.backdrop != "town")
     wrong = replace(made, beats={**made.beats, ident: replace(beat, seats="no_such_row")})
     assert list(stood(wrong)) == [f"{ident}: seats no_such_row, which is no row of {beat.backdrop}"]
+    assert f"{ident}: seats no_such_row, which is no row of {beat.backdrop}" in problems(wrong, {})
