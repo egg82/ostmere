@@ -20,15 +20,6 @@ class StateKind(Enum):
 
 
 @dataclass(frozen=True)
-class Heap:
-    """A count that the town keeps as a store: it has no cap, nothing is shown of it, and it isn't in `Catalogue.stores`."""
-
-    start: int
-    makes: StoreId | None
-    """What a standing card carries out of it (`out_of`)."""
-
-
-@dataclass(frozen=True)
 class StateDef:
     id: StateId
     kind: StateKind

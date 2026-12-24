@@ -12,9 +12,9 @@ from .ids import BeatId, EffectId, PersonId, StateId, StretchId, SumId
 from .opening.needs import Need
 from .opening.opens import Opens
 from .parts.carried import Carry, Keeps
-from .parts.counted import StageSince
+from .parts.counted import Heap, StageSince
 from .parts.levels import Level
-from .records import Heap, Beat, Line, Move, OnInstant, Question, Screen, Slot, StateDef, Stretch
+from .records import Beat, Line, Move, OnInstant, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
 
 CATALOGUE_FORMAT = 1

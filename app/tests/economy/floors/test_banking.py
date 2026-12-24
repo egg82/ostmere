@@ -6,7 +6,7 @@ from fractions import Fraction
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Atom, Fact, Name, Value
 from ashfall_app.design.ids import StateId
-from ashfall_app.design.records import Heap
+from ashfall_app.design.parts.counted import Heap
 from ashfall_app.economy.measures import check
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.steps import dawn
