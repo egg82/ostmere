@@ -7,10 +7,17 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact
 from ashfall_app.design.evaluate import reads
-from ashfall_app.design.ids import OPENING
+from ashfall_app.design.ids import OPENING, StateId
 from ashfall_app.design.records import OnVisit, Slot, Stretch
+from ashfall_app.economy.state import CardState
+from ashfall_app.engine.core.ids import CardId, LineKey
+from ashfall_app.game.calendar import Asks
+from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
+from ashfall_app.game.visits import visit
 from ashfall_app.story.state import HANDED
+from tests.economy.test_raids import HUNG, nights
+from tests.economy.towns import holding
 from tests.game.past_opening import past_opening
 from tests.story.small import World, look, names, new
 
@@ -72,3 +79,17 @@ def test_en12_a_hush_of_any_stretch_silences_all_daily_talk_and_the_older_scenes
         assert not [x.id for x in talk if name not in set(reads(x.hush))]
         assert {b.id for b in made.beats.values() if name in set(reads(b.hush))} == {
             b.id for b in made.beats.values() if order[b.stretch] < order[at]}
+
+
+def test_a_raid_that_took_a_pelt_is_spoken_of_once(made: Catalogue) -> None:
+    line = LineKey("chatter.316")
+    robbed = nights(made, holding(meat=20, pelts=2), 4, HUNG)[-1]
+    save = at(made, next(s.order for s in made.stretches if s.id == "i-4"))
+    others = frozenset(x.id for mine in made.line_versions[Slot.CHATTER] for x in mine) - {line}
+    story = replace(save.story, said=others, states={**save.story.states, **{StateId(k): v for k, v in (("cellar_use", "cold"), ("family_sleeps", "hut"))}})
+    economy = replace(save.economy, tallies={**save.economy.tallies, **robbed.tallies},
+                      cards={**save.economy.cards, CardId("hut_pelts"): CardState(stage=1)})
+    assert robbed.raids.untold == ()
+    first = visit(replace(save, story=story, economy=economy), made, save.calendar.last_seen + 7200, Asks.OPENS, Seam())
+    second = visit(first.save, made, first.save.calendar.last_seen + 7200, Asks.OPENS, Seam())
+    assert second.began and [line in {x.line for x in got.lines} for got in (first, second)] == [True, False]

@@ -8,6 +8,8 @@ from ..design.ids import StateId
 from ..design.records import Line
 from ..design.saying.sums import Answer, NoNumber, Numbers
 from ..design.sum_language import Ref
+from ..economy.stores import STRIPS
+from ..engine.core.units import QUANTITY_SCALE
 from ..story.lines import fill
 from ..story.reading import Working
 from ..story.state import Season
@@ -21,8 +23,10 @@ GAME: Mapping[str, Callable[[Save], Answer]] = {
     "days_played": lambda save: Fraction(_dawn(save.calendar)),
     "season_days_left": lambda save: _number(season_left(save)),
     "days_to_clear_end": lambda save: _number(season_left(save) if save.story.states.get(SEASON) == CLEAR else None),
+    "gate_strips": lambda save: Fraction(sum(n for _, store, n in save.economy.raids.untold if store == STRIPS) // QUANTITY_SCALE),
 }
-"""One row for each `game:` name that is built from the calendar or the story. economy/saying/named.py's NAMED has the town's."""
+"""One row for each `game:` name that is built from the calendar, the story or the raids still to be heard.
+economy/saying/named.py's NAMED has the town's."""
 
 OWED: Mapping[str, tuple[str, ...]] = {
     "E6": tuple("""

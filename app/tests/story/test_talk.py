@@ -17,6 +17,7 @@ from ashfall_app.game.page import Page
 from ashfall_app.game.save import Save
 from ashfall_app.game.visits import LookedIn
 from ashfall_app.story.state import Said
+from ashfall_app.story.steps import raid_heard
 from tests.design.design_sheets import SHEETS, loaded
 from tests.story import reader_visits
 from tests.story.small import ONE_ID, TWO_ID, World, beat, card, catalogue, flag, line, look, new, owe, sets, sit, state, with_states
@@ -152,12 +153,25 @@ def raided(save: Save, *places: str) -> Save:
     return replace(save, economy=replace(save.economy, raids=replace(save.economy.raids, untold=untold)))
 
 
-def test_en68_a_raid_is_told_by_the_latest_stretchs_line_that_holds_one_for_each() -> None:
+def test_en68_one_line_of_the_latest_stretch_that_holds_tells_every_raid() -> None:
     lines = (line("old", Slot.RAID), line("new", Slot.RAID, 2, when=flag("late"), at=TWO_ID))
     made = catalogue(lines=lines, states=(state("late"),), second_opens=flag("on"))
     save = with_states(new(made), on=True, late=False)
     assert said(look(raided(save, "road"), made, 2)) == ["old"]
-    assert said(look(raided(with_states(save, late=True), "road", "gate"), made, 2)) == ["new", "new"]
+    assert said(look(raided(with_states(save, late=True), "road", "gate"), made, 2)) == ["new"]
+    assert said(look(with_states(save, late=True), made, 2)) == []
+
+
+def test_the_raid_lines_of_the_latest_stretch_that_holds_take_turns() -> None:
+    lines = (line("old", Slot.RAID), line("new.1", Slot.RAID, 2, at=TWO_ID), line("new.2", Slot.RAID, 3, when=flag("late"), at=TWO_ID),
+             line("new.3", Slot.RAID, 4, at=TWO_ID))
+    made = catalogue(lines=lines, states=(state("late"),), second_opens=flag("on"))
+    save, told = with_states(new(made), on=True, late=False), list[str]()
+    for late in (False, False, False, True, True, True, True):
+        got = look(raided(with_states(save, late=late), "road"), made, 2)
+        save = replace(got.save, story=raid_heard(got.save.story, frozenset(x.line for x in got.lines))[0])
+        told += said(got)
+    assert told == ["new.1", "new.3", "new.1", "new.2", "new.2", "new.3", "new.1"]
 
 
 STRETCHES = tuple(sorted(p.parent.name for p in SHEETS.glob("*/stretch.json")))

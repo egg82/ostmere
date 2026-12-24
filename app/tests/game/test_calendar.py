@@ -23,6 +23,7 @@ from ashfall_app.game.calendar import (
     resume,
     since,
     turns,
+    seen_week,
     visited_since,
 )
 
@@ -200,3 +201,12 @@ def test_the_clocks_next_turn_is_after_the_moment_it_is_asked_for() -> None:
     dusk = FIRST + DAY // 2
     assert [next_turn(Calendar(FIRST), at) for at in (0, FIRST - 1, FIRST, dusk - 1, dusk, FIRST + DAY)] == [
         FIRST, FIRST, dusk, dusk, FIRST + DAY, dusk + DAY]
+
+
+def test_a_week_is_seen_for_the_seven_dawns_after_a_visit():
+    away = Calendar(FIRST)
+    seen = list[bool]()
+    for _ in range(9):
+        away = dawn(away).calendar
+        seen.append(seen_week(away))
+    assert seen == [True] * 7 + [False] * 2

@@ -90,6 +90,39 @@ def raided(save: Save, at: int = LATER) -> Save:
     return next_visit(replace(save, economy=replace(save.economy, raids=raids)), at)
 
 
+def untold(save: Save) -> int:
+    return len(save.economy.raids.untold)
+
+
+def test_a_raid_waits_to_be_told_until_its_line_has_been_on_screen_however_many_visits_that_takes() -> None:
+    save = next_visit(next_visit(raided(may(start(MADE), False)), 2 * LATER), 3 * LATER)
+    assert talk(save) == ["raid"] and untold(save) == 1 and save.story.raid_turns == {}
+    heard = shown(save)
+    assert untold(heard) == 0 and heard.story.raid_turns == {"raid": 1}
+    assert shown(heard).story.raid_turns == {"raid": 1}
+    assert talk(next_visit(heard, 4 * LATER)) == []
+
+
+def test_a_raid_that_came_after_its_line_was_picked_waits_for_the_next() -> None:
+    save = raided(may(start(MADE), False))
+    again = replace(save.economy.raids, untold=save.economy.raids.untold * 2)
+    assert untold(shown(replace(save, economy=replace(save.economy, raids=again)))) == 1
+
+
+def test_only_one_raid_line_waits_to_be_heard() -> None:
+    lines = (line("raid", Slot.RAID, when=flag("may")), line("other", Slot.RAID, 2))
+    two = replace(MADE, lines={**MADE.lines, Slot.RAID: lines, Slot.CHATTER: (), Slot.NAG: ()})
+    raids = replace(start(MADE).economy.raids, untold=((PlaceId("yard"), None, 1),))
+    save = may(start(two), True)
+    save = visit(replace(save, economy=replace(save.economy, raids=raids)), two, LATER, True).save
+    assert [str(x.line) for x in view(save, two).talk] == ["raid"]
+    none_holds = replace(two, lines={**two.lines, Slot.RAID: lines[:1]})
+    assert [str(x.line) for x in view(visit(may(save, False), none_holds, 2 * LATER, True).save, two).talk] == ["raid"]
+    save = visit(may(save, False), two, 2 * LATER, True).save
+    assert [str(x.line) for x in view(save, two).talk] == ["other"]
+    assert save.page.unheard == {"other"} and [str(x) for x in save.page.unkept] == ["other"]
+
+
 def words(save: Save) -> list[tuple[str, bool]]:
     """Of the finished cards, and whether the page still owes them."""
     return [(str(x.line), e.unheard) for e in view(save, MADE).ended for x in e.lines]
@@ -107,9 +140,9 @@ def test_a_finished_cards_words_are_kept_until_they_have_been_on_screen() -> Non
     assert words(next_visit(seen(save, "s1")[0], 3 * LATER)) == []
 
 
-def test_a_raid_line_is_kept_ahead_of_what_is_told_after_it_and_never_twice() -> None:
+def test_a_raid_line_not_yet_heard_is_said_again_by_each_visit_and_never_twice() -> None:
     save = next_visit(may(raided(may(start(MADE), False)), True), 2 * LATER)
-    assert talk(save) == ["raid", "chat", "nag"]
+    assert talk(save) == ["chat", "nag", "raid"]
     assert talk(raided(save, 3 * LATER)) == ["chat", "nag", "raid"]
     assert talk(next_visit(shown(save), 3 * LATER)) == []
 
@@ -143,7 +176,7 @@ def test_a_line_seen_days_later_is_of_the_day_it_was_told() -> None:
 def test_a_save_from_before_this_loads_with_nothing_lost() -> None:
     save = first()
     old = json.loads(encode(save))
-    del old["page"]["unseen"]
+    del old["page"]["unseen"], old["story"]["raid_turns"], old["story"]["raid_waits"]
     loaded = decode(json.dumps(old))
     assert loaded == replace(save, page=replace(save.page, unseen=frozenset()))
     assert talk(loaded) == ["chat", "nag"]

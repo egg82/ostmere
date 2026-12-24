@@ -18,7 +18,7 @@ from .cardlife.away import looked_in, night_away
 from .cardlife.hurts import up_again
 from .cardlife.odds import Odds, odds_now
 from .cards import chosen, let_on, light, set_now, state_of
-from .changes import held as held_in, in_piles, move, pay, price as price_of, show, tell_raids
+from .changes import RaidsTold, held as held_in, in_piles, move, pay, price as price_of, show, tell_raids
 from .fires import Firing, fired
 from .hands.bar import DayBar, bar_of
 from .hands.cut_in import sent
@@ -41,11 +41,6 @@ class CardsShown:
     """A visit has these on screen."""
 
     cards: tuple[CardId, ...]
-
-
-@dataclass(frozen=True)
-class RaidsTold:
-    """The visit has told every raid in RaidState.untold."""
 
 
 @dataclass(frozen=True)
@@ -119,6 +114,8 @@ class Dawn(Enum):
 
     VISITED = "visited"
     """The player looked in the day before, so dangers may roll."""
+    SEEN_WEEK = "seen_week"
+    """The player has looked in within the last seven days, so a raid may fall due (EN69)."""
     TURN = "turn"
     """After the ending. Before it a season turns on a visit: SeasonTurned."""
     TENTH_DAY = "tenth_day"
@@ -166,13 +163,11 @@ def _step(loop: Loop, before: Mapping[StateId, Value], facts: Facts, finished: F
 def dawn(economy: Economy, catalogue: Catalogue, facts: Facts, due: frozenset[Dawn], seed: int) -> Step:
     """What spoiled in the night and what this dawn brings: fuel, feeds, the bill, raids, heals and rolls. `run` has come to this instant."""
     loop = Loop(economy, catalogue, facts)
-    town = loop.now().town
-    before = dict(loop.live.counts)
+    town, before = loop.now().town, dict(loop.live.counts)
     town = replace(town, economy=night_away(town, Dawn.VISITED in due))
     pays = next((pays for what, pays in PAYS.items() if what in due), None)
-    billed = passed(Dawned(town, Dawn.TURN in due, pays, Dawn.VISITED in due, seed))
-    loop.economy = billed.economy
-    loop.economy, back = turned(replace(town, economy=loop.economy), Dawn.TURN in due)
+    billed = passed(Dawned(town, Dawn.TURN in due, pays, Dawn.VISITED in due, seed, Dawn.SEEN_WEEK in due))
+    loop.economy, back = turned(replace(town, economy=billed.economy), Dawn.TURN in due)
     loop.now()
     return replace(_step(loop, before, facts, changed=back), sets=billed.sets)
 
@@ -216,8 +211,8 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
             case paying.Paid(name):
                 billed = paying.pay(town, name)
                 after, sets = billed.economy, [*sets, *billed.sets]
-            case RaidsTold():
-                after = tell_raids(town.economy)
+            case RaidsTold(raids):
+                after = tell_raids(town.economy, raids)
             case _:
                 after = ordered(town, change)
         for store, n in went.items():

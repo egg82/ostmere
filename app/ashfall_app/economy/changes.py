@@ -1,7 +1,7 @@
 """What a visit does to the economy, one change at a time: costs, gifts, scenes' gives and takes, and what the player has now been
 shown (EN21, EN35). What comes in fills the store, then the open builds' piles, and only what neither can hold is lost."""
 from collections.abc import Mapping
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from fractions import Fraction
 
 from ..design.conditions import ALWAYS, Fact
@@ -105,5 +105,12 @@ def show(economy: Economy, cards: tuple[CardId, ...]) -> Economy:
     return replace(economy, cards={**economy.cards, **new})
 
 
-def tell_raids(economy: Economy) -> Economy:
-    return replace(economy, raids=replace(economy.raids, untold=()))
+@dataclass(frozen=True)
+class RaidsTold:
+    """The line that tells the first `raids` of RaidState.untold has been on screen."""
+
+    raids: int
+
+
+def tell_raids(economy: Economy, raids: int) -> Economy:
+    return replace(economy, raids=replace(economy.raids, untold=economy.raids.untold[raids:]))

@@ -10,7 +10,7 @@ OWED_RATES: Mapping[str, tuple[str, ...]] = {
     "E5": ("iv-2/r_clerks_bed", "iv-3/r_water_bed", "iv-3/r_bedstones_low", "iv-3/r_bedstones_full"),
     "E10": ("ii-2/r_site_elk_spoils", "i-6/r_ash_beds", "ii-6/r_frost_beds", "i-3/r_lye_cover", "iii-5/r_melt_small", "iii-5/r_melt_next",
             "iii-5/r_melt_after"),
-    "S1": ("i-4/r_lamps", "ii-4/r_hers_carts"),
+    "S1": ("ii-4/r_hers_carts",),
     "S2": ("iii-5/r_greens_early", "iii-5/r_greens_tired", "iii-4/r_bank_bare", "iii-4/r_barley_sprout", "iii-7/r_greens_pot",
            "ii-7/r_edward_beds", "iii-4/r_hold_ash", "iii-6/r_thin_source", "iii-7/r_thin_older", "iii-4/r_feed_cost", "iii-5/r_wall_fog",
            "iii-5/r_wall_kept", "iii-5/r_forge_down", "iii-8/r_salt_light"),

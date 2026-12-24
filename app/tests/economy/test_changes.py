@@ -56,7 +56,7 @@ def test_the_page_and_a_card_done_again_are_kept() -> None:
     begun = begin(made, DAY)
     raided = replace(begun, time=9, raids=replace(begun.raids, untold=((made.cards[CardId("wall")].place, None, 1),)),
                      cards={CardId("wall"): CardState(stage=1, turns=1)})
-    step = apply(raided, made, facts_of(made, OPEN), (Reopen(CardId("wall")), CardsShown((CardId("wall"),)), RaidsTold()))
+    step = apply(raided, made, facts_of(made, OPEN), (Reopen(CardId("wall")), CardsShown((CardId("wall"),)), RaidsTold(len(raided.raids.untold))))
     assert step.economy.cards == {CardId("wall"): CardState(turns=2, first_shown=9)} and not step.economy.raids.untold
     assert (Fact.STAGE, "wall") in step.changed
     again = apply(replace(step.economy, time=20), made, facts_of(made, OPEN), (CardsShown((CardId("wall"),)),))

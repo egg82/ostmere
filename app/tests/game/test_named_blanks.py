@@ -4,11 +4,12 @@ from dataclasses import replace
 from ashfall_app.design.catalogue import Catalogue, Sum
 from ashfall_app.design.conditions import ALWAYS, Case, Condition
 from ashfall_app.design.effects import Do, On, Per
-from ashfall_app.design.ids import SumId
+from ashfall_app.design.ids import PlaceId, SumId
 from ashfall_app.design.records import Blank, Screen
 from ashfall_app.design.sum_language import Ref
 from ashfall_app.economy.state import CardState
-from ashfall_app.engine.core.ids import CardId
+from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.engine.core.units import units
 from ashfall_app.game.blanks import spoken
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
@@ -64,6 +65,14 @@ def test_the_seasons_days_left_are_its_clocks_and_none_before_a_sign() -> None:
         return replace(save, story=replace(save.story, season=replace(save.story.season, phase=phase, ends_dawn=ends)))
     assert says("season_days_left", made, counting(Season.COUNTING, save.calendar.days + 3)) == "It is three."
     assert says("season_days_left", made, counting(save.story.season.phase, None)) == f"It is {UNKNOWN}."
+
+
+def test_the_strips_the_wolves_took_are_those_of_every_raid_still_to_be_heard() -> None:
+    made = book()
+    save = start(made)
+    untold = tuple((PlaceId("town"), StoreId(store), units(n)) for store, n in (("smoked_strips", 6), ("pelts", 1), ("smoked_strips", 2)))
+    robbed = replace(save, economy=replace(save.economy, raids=replace(save.economy.raids, untold=untold)))
+    assert says("gate_strips", made, robbed) == "It is eight."
 
 
 def test_en156_the_pages_gone_are_counted_and_each_working_a_page_paid_for_is_joined_in_row_order() -> None:

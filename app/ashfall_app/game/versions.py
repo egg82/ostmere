@@ -34,8 +34,11 @@ def upgraded(doc: dict[str, Json], steps: Mapping[int, Step], newest: int) -> di
 
 
 def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
-    """A save from before the page kept the top of the work page (ruling 559) has neither of its two fields, and one from before the end screen (EN159) says
+    """A save from before the raid lines took turns counts none of them. A save from before the page kept the top of the work page (ruling 559) has neither of its two fields, and one from before the end screen (EN159) says
     nothing of it, or of the talk it hasn't shown (ruling 572a). No step: nothing is released, so the format hasn't moved. A document of any other wrong shape is left for the codec to refuse."""
+    if isinstance(story := doc.get("story"), dict):
+        unsaid: dict[str, Json] = {"raid_turns": {}, "raid_waits": None}
+        doc = {**doc, "story": unsaid | story}
     page = doc.get("page")
     if not isinstance(page, dict):
         return doc

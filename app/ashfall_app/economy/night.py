@@ -17,6 +17,7 @@ from .hands.claims import owe
 from .live import LiveFacts
 from .measures import DAYS, DUG, OIL_LOW, OIL_OUT, PEN_UNFED, PENNED, UNLIT
 from .plan import NIGHTFALL, town_stores
+from .raids import raided
 from .settling.day import brought
 from .shares import NONE
 from .state import Economy
@@ -67,6 +68,7 @@ class Dawned:
     """What of the season's bill falls due."""
     visited: bool
     seed: int
+    seen_week: bool = False
 
 
 def mixed(dawned: Dawned) -> Economy:
@@ -119,11 +121,6 @@ def printed(dawned: Dawned) -> Economy:
     return dawned.town.economy
 
 
-def raided(dawned: Dawned) -> Economy:
-    """Raids, guards and what is on the road (item S1)."""
-    return dawned.town.economy
-
-
 SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, banked, printed)
 
 
@@ -136,7 +133,7 @@ def passed(dawned: Dawned) -> Billed:
     for seam in SEAMS:
         town = replace(town, economy=seam(replace(dawned, town=town)))
     paid = take(town, dawned.bill) if dawned.bill else Billed(town.economy)
-    return Billed(raided(replace(dawned, town=replace(town, economy=paid.economy))), paid.sets)
+    return Billed(raided(replace(town, economy=paid.economy), dawned.seen_week, dawned.visited), paid.sets)
 
 
 def _recounted(town: Town, tallies: Mapping[str, int]) -> Facts:
