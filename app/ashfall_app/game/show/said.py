@@ -1,19 +1,23 @@
 """What is being said: the scene, coming home, results, talk and notes. What plays after an unread scene waits for its end."""
 from collections.abc import Iterable
+from dataclasses import replace
 from fractions import Fraction
 
 from ...design.conditions import Facts
 from ...design.ids import PLAYER, PersonId
-from ...design.records import HOME_SEQ, HomePart
+from ...design.records import HOME_SEQ, Beat, HomePart
 from ...design.sides import point
+from ...economy.loop import Loop
 from ...economy.stages import unlisted
 from ...story.lines import called as story_called
 from ...story.reading import Working
-from ...story.state import Said
+from ...story.state import Said, Scene
+from ..drawn import Light, Picture
 from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TapOn, Voice
+from ..town import drawn, story_light
 from ..town.figures import face_of
-from .backdrop import backdrop
-from .before import kept_back
+from ..town.now import now_of
+from .before import before, kept_back
 from .desk import Desk
 
 VOICES = {"telling": Voice.TELLING, "journal": Voice.JOURNAL}
@@ -42,6 +46,24 @@ def spoken(d: Desk, said: Said, facts: Facts) -> Spoken:
 
 def all_spoken(d: Desk, said: Iterable[Said]) -> tuple[Spoken, ...]:
     return tuple(spoken(d, s, d.facts) for s in said)
+
+
+def backdrop(d: Desk, scene: Scene) -> Picture | None:
+    """None: the sheets have no picture for its backdrop. Its words are those from before any unread scene, so that the picture
+    gives no name ahead of the line that gives it."""
+    beat = d.catalogue.beats[scene.beat]
+    unread = d.real.story.unread
+    was, work = before(d.real, d.catalogue, d.seam, unread[unread.index(scene) + 1:])
+    now = now_of(d.catalogue, was.story, Loop(was.economy, d.catalogue, work.facts).now())
+    return drawn(d.catalogue, work.facts, beat.backdrop, _light(d, beat, work), replace(now, scene=beat.who, asked=(), built=()),
+                 told=d.facts)
+
+
+def _light(d: Desk, beat: Beat, work: Working) -> Light:
+    """The beat's own, but a day in a stretch that keeps the town dark or cold is that (ruling 561)."""
+    light = Light(beat.light)
+    town = next((story_light(s, work.facts) for s in d.catalogue.stretches if s.id == beat.stretch), None)
+    return town if light is Light.DAY and town in (Light.DARK, Light.COLD) else light
 
 
 def scene(d: Desk) -> SceneView | None:
