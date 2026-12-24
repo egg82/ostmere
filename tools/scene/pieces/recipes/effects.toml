@@ -11,7 +11,7 @@ _round = "bedrolls.bedroll | size 12 18"
 sick_fire = ["_round | each 0,4 46,4 9,24 37,24", "_round | each 23,-6", "hearth_mouth | at 15 10"]
 sick_fire_night = ["oval 58 30 ember1 | fade 0.35 | at 0 4", "sick_fire"]
 _grey = "drift | ramp ash"
-ash_falling = ["_grey | at 8 34", "blown_ash.blown_1 | size 64 44"]
+ash_falling = ["_grey | at 8 34", "rect 2 1 ash | each 3,4 19,11 37,2 55,14 10,22 46,27 29,19 60,36 2,39", "rect 1 1 pale | each 12,3 28,8 50,5 6,15 41,17 62,22 22,29 35,33 14,35 52,41"]
 ash_falling_night = "ash_falling | mul 0.55 0.58 0.72"
 
 [crows]
