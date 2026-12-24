@@ -56,3 +56,5 @@ export function shownWhole(strip: HTMLElement): boolean {
   const r = rectOf(strip), seen = seenFor(strip, seenScreen());
   return !strip.parentElement?.closest("[hidden], [inert]") && !strip.hidden && r.height > 0 && r.top >= seen.top && r.top + r.height <= seen.top + seen.height;
 }
+
+export const sheetUp = (): boolean => Array.from(document.querySelectorAll<HTMLDialogElement>("dialog")).some((d) => d.open);

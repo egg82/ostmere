@@ -241,7 +241,7 @@ assert.deepEqual([p.server.books, p.server.days], [[], []]);
   p = await page(["book/read"], (s) => {
     s.open = () => Promise.resolve(visit);
     s.book = () => Promise.resolve(words);
-    s.day = () => Promise.resolve({ kind: "day", said: [spoken] } as unknown as Wire["DayShown"]);
+    s.day = ({ page_id }) => Promise.resolve({ kind: "day", page_id, said: [spoken] });
   });
   await open(p, ".strip");
   await wait(30);

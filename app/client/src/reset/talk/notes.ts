@@ -10,10 +10,11 @@ import { wide } from "../frame/scroll";
 import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Press } from "../work/press";
+import { cross } from "./cross";
 import { linked } from "./leads";
 import { Passed } from "./passed";
 import { type Box, over, placeBy, type Spot } from "./place";
-import { boxOf, clip, inSight, newestOn, rectOf, seenScreen, shownWhole, stripNode } from "./room";
+import { boxOf, clip, inSight, newestOn, rectOf, seenScreen, sheetUp, shownWhole, stripNode } from "./room";
 import { thingOf } from "./things";
 
 type Note = Wire["Note"];
@@ -109,8 +110,7 @@ export class Notes {
 
   /** Whether this press may bring a line of talk: the strip is in sight, its newest line had been, and no note is on it or waits for it. */
   leaves(strip: HTMLElement): boolean {
-    const sheet = Array.from(document.querySelectorAll<HTMLDialogElement>("dialog")).some((d) => d.open);
-    return !sheet && !this.waits && !this.under && shownWhole(strip) && this.pressed === newestOn(strip);
+    return !sheetUp() && !this.waits && !this.under && shownWhole(strip) && this.pressed === newestOn(strip);
   }
 
   /** Puts up the note whose turn it is and places it by its thing, or takes the box away. */
@@ -118,7 +118,7 @@ export class Notes {
     if (!this.latest) return;
     const { ctx, view } = this.latest;
     this.waits = false;
-    if (Array.from(document.querySelectorAll<HTMLDialogElement>("dialog")).some((d) => d.open)) return this.clear();
+    if (sheetUp()) return this.clear();
     const waiting = view.notes.filter((n) => !this.gone.has(n.line));
     const found = (n: Note): { n: Note; thing: HTMLElement } | null => {
       const thing = thingOf(view, n);
@@ -127,10 +127,7 @@ export class Notes {
     const held = waiting.find((n) => n.line === this.up?.line);
     let next = held ? found(held) : null;
     for (let i = 0; !next && i < waiting.length; i++) next = found(waiting[i]!);
-    if (!next) {
-      this.clear();
-      return this.look();
-    }
+    if (!next) { this.clear(); this.look(); return; }
     // a new one doesn't come up under the finger that has just dismissed the last
     if (next.n.line !== this.up?.line) {
       this.since ??= this.press.now();
@@ -300,13 +297,4 @@ export class Notes {
     ctx.actions.look({ note_ids: lines }).catch(() => undefined);
     window.setTimeout(() => ctx.done(), this.press.wait(this.press.now()));
   }
-}
-
-/** The small Dismiss at the top right corner of what it takes away. */
-export function cross(ctx: ScreenContext, off: () => void): HTMLButtonElement {
-  const button = el("button", "cross", "\u2715");
-  button.type = "button";
-  button.setAttribute("aria-label", ctx.word("dismiss"));
-  button.addEventListener("click", off);
-  return button;
 }

@@ -20,7 +20,7 @@ Object.defineProperties(FakeEl.prototype, {
 
 const line = (id: string): Line => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], line: id, text: `said ${id}` });
 const talk = (...ids: string[]): View["talk"] => ids.map((id, i) => ({ ...base.talk[i % 3]!, line: id, text: `said ${id}`, unheard: true }));
-const end = (card: string, ...ids: string[]): Ended => ({ card, name: card, at: base.at - 5, result: null, replaced: false, unheard: true, lines: ids.map(line), hurts: [] } as unknown as Ended);
+const end = (card: string, ...ids: string[]): Ended => ({ card, name: card, at: base.at - 5, result: null, replaced: false, unheard: true, lines: ids.map(line), hurts: [] });
 const view = (more: Partial<View> = {}): View => ({ ...base, opened: null, home: [], ended: [], scene: null, top_line: null, notes: [], questions: [], talk: talk("t1", "t2"), ...more });
 
 let told: string[] = [];
@@ -118,7 +118,7 @@ assert.deepEqual(strip(p), []);
 
 // a note that waits for the strip goes first, and talk comes once it has gone
 const card = base.cards.find((c) => c.group !== null)!.card;
-p = await up(view({ notes: [{ line: "n", text: "A note.", beside: { to: "card", id: card, words: "" }, links: [] }] as unknown as View["notes"] }));
+p = await up(view({ notes: [{ line: "n", text: "A note.", beside: { to: "card", id: card }, links: [] }] }));
 set(p, `[data-card="${card}"]`, 0, 80, 360, 660);
 await press(p);
 assert.deepEqual([upNote(), strip(p)], ["n", []]);
