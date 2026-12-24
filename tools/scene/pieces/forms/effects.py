@@ -16,7 +16,8 @@ from pieces.forms.covers import blown_cover, fog_covers, star_cover
 from pieces.forms.drawn import (
     blown, cracked, dunes, flame, fog, glow, loop, marks, over, painted, patch, plume, ridges, silhouettes, sky, speckle, trodden,
     wave)
-from pieces.ops import CLEAR, mul, swap
+from pieces.forms.land import short_drying_wall
+from pieces.ops import CLEAR, mul, swap, trim
 from pieces.palette import INKS, RAMPS, Rgb
 from pieces.recipe import States
 
@@ -26,13 +27,22 @@ def clean_ground_ring(_: Sequence[Image.Image]) -> States:
     return {"patch": patch(56, 32, bare, 50, 3), "ring": patch(56, 32, bare, 120, 3, 0.55)}
 
 
+def _wetted(img: Image.Image) -> Image.Image:
+    return mul(img, 0.55, 0.6, 0.75)
+
+
+def wet_short_wall() -> Image.Image:
+    """The short drying wall, darkened and cooled, at the scene's scale and cut as the build cuts the wall itself."""
+    return _wetted(kit.up(trim(short_drying_wall([])["short"])))
+
+
 def wet_rail(state: str) -> Image.Image:
     """The drying rail's own pixels (todays.toml's `opened_drying`), darkened and cooled, cut by the box its states share so
     that the film stands where the rail does. A recipe's `today` calls it: it is at the scene's scale already."""
     bare, drying = scenery.rack(), scenery.wood_drying()
     drying.alpha_composite(bare)
     made = {"bare": bare, "drying": drying}
-    return mul(made[state].crop(today.box(made)), 0.55, 0.6, 0.75)
+    return _wetted(made[state].crop(today.box(made)))
 
 
 def wet_wood(_: Sequence[Image.Image]) -> States:

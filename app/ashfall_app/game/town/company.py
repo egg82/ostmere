@@ -54,6 +54,8 @@ class Placed:
     """The things whose fire is out (`pieces.Fire`)."""
     unlit: Mapping[tuple[str, str], str]
     """`figures.unlit_of` them."""
+    over: Collection[str]
+    """`figures.over_of` them."""
     _beside: Counter[Point] = field(default_factory=Counter[Point])
     _found: dict[Company, Point | None] = field(default_factory=dict[Company, Point | None])
     """By whom or what: a person or a piece. None: it isn't in this picture, or goes with itself."""
@@ -108,7 +110,7 @@ class Placed:
         stands: a drawing may hang over the edge, and a cover's stands where the picture ends. One whose fire is out shows its unlit state and no flames, and one that is only a light
         isn't drawn."""
         order = [*Layer]
-        out: list[PieceView] = []
+        out: list[tuple[bool, PieceView]] = []
         for ident, record in self.scene.items():
             at = self.piece(ident)
             dark = ident in self.cold
@@ -125,5 +127,7 @@ class Placed:
                 if cases is None or state is not None:
                     seen = PieceView(str(name), state, *foot, layer=laid[min(n, len(laid) - 1)])
                     flames = None if state is None or dark else self.burns.get((ident, state))
-                    out += [seen] if flames is None else [seen, replace(seen, state=flames, layer=Layer.FLAME)]
-        return tuple(sorted(out, key=lambda p: (order.index(p.layer), *((0, 0) if p.layer is Layer.GROUND else (p.y, p.x)))))
+                    made = [seen] if flames is None else [seen, replace(seen, state=flames, layer=Layer.FLAME)]
+                    out += [(ident in self.over, view) for view in made]
+        ranked = sorted(out, key=lambda o: (order.index(o[1].layer), *((0, 0) if o[1].layer is Layer.GROUND else (o[1].y, o[1].x, o[0]))))
+        return tuple(view for _, view in ranked)
