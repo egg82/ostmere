@@ -77,7 +77,13 @@ def scene(d: Desk) -> SceneView | None:
     if playing is None:
         return None
     moved = tuple(sorted((s, by) for s, by in playing.moved.items() if s in d.catalogue.shown_stores))
-    return SceneView(playing.beat, scene_lines(d, playing), backdrop(d, playing), moved)
+    return SceneView(playing.beat, scene_lines(d, playing), backdrop(d, playing), moved, d.real.page.happened.get(playing.beat), _more(d, playing))
+
+
+def _more(d: Desk, playing: Scene) -> bool:
+    page, unshown = d.real.page, d.real.story.unshown
+    return any(s.lines for s in unshown if s is not playing) or any(
+        s.text for e in page.last.ended if waits(page, e, unshown) for s in e.result.lines)
 
 
 def scene_lines(d: Desk, playing: Scene) -> tuple[Spoken, ...]:

@@ -78,6 +78,10 @@ class Scene(Wire):
     """Null: there is no drawing of it."""
     moved: list[Amount]
     """What it put in the stores or took out, shown at its end."""
+    at: At | None
+    """When it happened. Every job in View.ended ended before it or at that instant, and is told first. Null: not known."""
+    more: bool
+    """Another scene, or words of a job that ended after it, come in the answer to its end."""
 
 
 class End(Wire):

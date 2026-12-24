@@ -84,7 +84,7 @@ def scene_45_lines() -> r.Shown:
     lines[7] = line(7, "We counted the brushes twice today.", Voice.JOURNAL)
     lines[8] = line(8, "You can call me Pim.", Voice.PERSON, PIM, name="The man with the ladder")
     lines[9] = line(9, "Everyone does, once I'm down.", Voice.PERSON, PIM)
-    return view(scene=w.Scene(scene_id="b1", lines=lines, picture=picture("street", Light.DUSK, 4), moved=[amount(1, -4), amount(0, 12)]))
+    return view(scene=w.Scene(scene_id="b1", at=NOW, more=False, lines=lines, picture=picture("street", Light.DUSK, 4), moved=[amount(1, -4), amount(0, 12)]))
 
 
 def scene_taps() -> r.Shown:
@@ -97,12 +97,12 @@ def scene_taps() -> r.Shown:
         line(5, "The brush was soft on Tuesday.", Voice.JOURNAL, struck=True), line(6, "The brush was never soft.", Voice.JOURNAL),
         line(7, "The door is still wet.", tap=door), line(8, "Then hold the ladder, would you?", Voice.PERSON, PIM, tap=ladder),
         line(9, "It holds.")]
-    return view(scene=w.Scene(scene_id="b4", lines=lines, picture=picture("street", Light.DAY, 3), moved=[amount(0, 1)]))
+    return view(scene=w.Scene(scene_id="b4", at=NOW, more=False, lines=lines, picture=picture("street", Light.DAY, 3), moved=[amount(0, 1)]))
 
 
 def scene_light(light: Light) -> r.Shown:
     return view(picture=picture(light=light),
-                scene=w.Scene(scene_id="b2", lines=[line(1, "The door's still wet.")], picture=picture("street", light, 3), moved=[]))
+                scene=w.Scene(scene_id="b2", at=NOW, more=False, lines=[line(1, "The door's still wet.")], picture=picture("street", light, 3), moved=[]))
 
 
 def questions(have: float = 40, soon: bool = False) -> r.Shown:
@@ -262,7 +262,7 @@ def home_after_60_days() -> r.Shown:
               talk.home(HomePart.FINISHED, 2, "They finished the long fence while you were out."),
               talk.home(HomePart.WAITING, 3, "Orla has something to ask you.", [link(LinkTo.QUESTION, Thing(id="q3", name="q"), "something to ask you")]),
               talk.home(HomePart.LOST, 4, "The damp got into twelve sheets of blotting paper.")],
-        scene=w.Scene(scene_id="b3", lines=[line(5, LONG, Voice.PERSON, BERTRAND)], picture=picture("gate", Light.MORNING, 3), moved=[]),
+        scene=w.Scene(scene_id="b3", at=NOW, more=False, lines=[line(5, LONG, Voice.PERSON, BERTRAND)], picture=picture("gate", Light.MORNING, 3), moved=[]),
         questions=questions().view.questions[2:], ended=[
             w.Ended(card="c21", replaced=False, at=86000, unheard=False, name="Hang the shutters", result=Thing(id="o2", name="One shutter short"), hurts=[
                 w.Hurt(person=BERTRAND.id, name=BERTRAND.name, bed_until=NOW + 2 * DAY, work_until=NOW + 5 * DAY)],
@@ -345,7 +345,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "mixes/small": small_mix, "mixes/small_changed": lambda: small_mix(4000),
     "party": lambda: r.PartyShown(kind="party", party=party()), "party_unknown_odds": lambda: r.PartyShown(kind="party", party=party(False)),
     "asked/soon": lambda: questions(soon=True), "asked/answered": lambda: answered("q1"),
-    "asked/reply": lambda: answered("q1", scene=w.Scene(scene_id="b5", picture=picture("street", Light.DAY, 3), moved=[], lines=[
+    "asked/reply": lambda: answered("q1", scene=w.Scene(scene_id="b5", at=NOW, more=False, picture=picture("street", Light.DAY, 3), moved=[], lines=[
         line(1, "Red, then. I'll want the big brush.", Voice.PERSON, ORLA)])),
     "asked/moved": lambda: refused(Why.STALE, now=questions(have=2.96).view),
     "asked/gone": lambda: refused(Why.GONE, now=without("q1")), "asked/three": three_ask, "asked/unmet": unmet_asks,

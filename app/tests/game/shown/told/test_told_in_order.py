@@ -36,10 +36,11 @@ def made(*beats: Beat) -> Catalogue:
 
 def told(save: Save, book: Catalogue, now: int = LATE) -> tuple[list[str], list[Kept]]:
     """What a page puts on screen, that tells jobs' words and then the scene, and goes on to the next answer; and what the record keeps."""
-    out, kept = list[str](), list[Kept]()
+    out, kept, more = list[str](), list[Kept](), False
     while True:
         got = view(decode(encode(save)), book)
         words = [x.line for e in got.ended if e.unheard for x in e.lines]
+        assert not more or words or got.scene, "nothing came after it"
         out += words
         save = look(save, book, now, Look(), frozenset(), frozenset(LineKey(w) for w in words))
         save, heard = recorded(save, book)
@@ -47,6 +48,7 @@ def told(save: Save, book: Catalogue, now: int = LATE) -> tuple[list[str], list[
         if got.scene is None:
             return out, kept
         out += [x.line for x in got.scene.lines]
+        more = got.scene.more
         done = act(save, book, now, SceneShown(got.scene.beat), save.actions)
         assert isinstance(done, Done)
         save = done.save
@@ -76,3 +78,10 @@ def test_a_scene_from_before_the_page_kept_its_time_comes_after_the_stage_that_b
     save = visit(start(book), book, LATE, True).save
     save = replace(save, page=replace(save.page, happened={}))
     assert told(visit(save, book, LATE, False).save, book)[0] == ["w1", "s_one", "w2"]
+
+
+def test_a_scene_says_whether_anything_is_told_after_it() -> None:
+    for beats, more in (((STAGE_1,), True), ((STAGE_2,), False), ((STAGE_2, beat("waits")), True)):
+        book = made(*beats)
+        got = view(visit(start(book), book, LATE, True).save, book).scene
+        assert got is not None and got.more is more

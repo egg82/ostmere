@@ -1658,6 +1658,13 @@ export interface components {
              * @description What it put in the stores or took out, shown at its end.
              */
             moved: components["schemas"]["Amount"][];
+            /** @description When it happened. Every job in View.ended ended before it or at that instant, and is told first. Null: not known. */
+            at: components["schemas"]["At"] | null;
+            /**
+             * More
+             * @description Another scene, or words of a job that ended after it, come in the answer to its end.
+             */
+            more: boolean;
         };
         /** @description The id of the scene being played. Never shown to the player. */
         SceneId: string;

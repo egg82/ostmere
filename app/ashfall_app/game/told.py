@@ -102,7 +102,7 @@ class TalkSpoken(Spoken):
 
 @dataclass(frozen=True)
 class SceneView:
-    """The one scene being played: the first of Story.unshown, whole. The ones after it aren't in the view."""
+    """The one scene being played: the first of Story.unshown to have happened (telling.py), whole. The ones after it aren't in the view."""
 
     beat: BeatId
     lines: tuple[Spoken, ...]
@@ -111,6 +111,10 @@ class SceneView:
     """None: there is no drawing of it."""
     moved: tuple[tuple[StoreId, int], ...]
     """What it put in each store, below 0 for out of it, to show at its end (SC14)."""
+    at: int | None
+    """When it happened, in seconds since the save began. None: not known."""
+    more: bool
+    """Another scene, or words of a job that ended after it, are told once it is read."""
 
 
 @dataclass(frozen=True)
