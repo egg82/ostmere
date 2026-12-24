@@ -141,12 +141,12 @@
 {"record": "i-5/bed_edges", "day": [{"when": "stage:bed_stones>=2", "state": "long"}, {"when": "always", "state": "first"}], "night": [{"when": "stage:bed_stones>=2", "state": "long"}, {"when": "always", "state": "first"}], "fit": "near", "wants": "stones all the way round a bed"}
 {"record": "i-5/bed_covers", "day": "pelt", "night": "row", "fit": "near", "wants": "the blanket on its own condition"}
 {"record": "i-5/carried_stones", "day": null, "night": "warm", "fit": "best", "wants": null}
-{"record": "i-5/rime", "day": "ring", "night": "ring", "fit": "near", "wants": "white over every stone around the ring"}
+{"record": "i-5/rime", "foot": [480, 448], "layer": "ground", "day": "ring", "night": "ring", "fit": "near", "wants": "white over every stone around the ring"}
 {"record": "i-5/herd", "day": "deer_grazing", "night": "deer_lying", "fit": "near", "wants": "six deer together, fewer by stage"}
 {"record": "i-5/deer_prints", "foot": [32, 330], "day": "deer", "night": null, "fit": "best", "wants": null}
 {"record": "i-5/cellar_stock", "day": [{"when": "cellar_use=cold", "state": "kind_1"}, {"when": "cellar_use=roots", "state": "kind_2"}, {"when": "always", "state": null}], "night": [{"when": "cellar_use=cold", "state": "kind_1"}, {"when": "cellar_use=roots", "state": "kind_2"}, {"when": "always", "state": null}], "fit": "best", "wants": null}
 {"record": "i-5/door_lamp_up", "day": "dark", "night": [{"when": "door_lamp=lit & !no_fat", "state": "lit"}, {"when": "always", "state": "dark"}], "fit": "best", "wants": null}
-{"record": "i-5/night_frost", "day": "ground", "night": "ring", "fit": "near", "wants": "the frost over everything with a ring at each fire"}
+{"record": "i-5/night_frost", "foot": [480, 448], "layer": "ground", "day": [{"when": "seen:T5", "state": "ring"}, {"when": "always", "state": "ground"}], "night": [{"when": "seen:T5", "state": "ring"}, {"when": "always", "state": "ground"}], "fit": "near", "wants": "frost on the roofs"}
 {"record": "i-5/ridge_row", "day": "row", "night": null, "fit": "best", "wants": null}
 {"record": "i-5/melt_strip", "day": [{"when": "done:hunt_deer", "state": "cut"}, {"when": "always", "state": "green"}], "night": [{"when": "done:hunt_deer", "state": "cut"}, {"when": "always", "state": "green"}], "fit": "best", "wants": null}
 {"record": "i-5/wood_store", "piece": "wood_shed", "foot": [602, 340], "day": [{"when": "stage:hall>=1", "state": "built"}, {"when": "always", "state": null}], "night": null, "fit": "best", "wants": null}
