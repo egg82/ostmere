@@ -4,6 +4,7 @@
 // "Rebase"). Ported from habits' app/src/app/selfupdate.js: the pure decide() first (test/app/selfupdate.test.ts), then
 // the browser wiring.
 import { reducedMotion } from "../ui/dom";
+import { onTouch } from "./touch";
 
 export const QUIET_MS = 20_000;   // no pointer, touch or key for this long, once the page has been touched at all
 export const BACKOFF_MS = [10 * 60_000, 60 * 60_000];   // a build reloaded for and served again waits this long; then never
@@ -91,8 +92,7 @@ export class SelfUpdate {
 
   /** held(): something a reload would cut (an open sheet or editor). `leaving`: the page is about to reload. */
   constructor(private readonly held: () => boolean, private readonly leaving: () => void = () => undefined) {
-    const touch = (): void => { this.lastInput = Date.now(); this.interacted = true; };
-    for (const n of ["pointerdown", "pointermove", "keydown", "wheel", "touchstart"]) addEventListener(n, touch, { capture: true, passive: true });
+    onTouch(() => { this.lastInput = Date.now(); this.interacted = true; });
     if (read(BACK, false)) { write(BACK, null); uncover(cover(1)); }
     void servedBuild().then((b) => { this.booted ??= b; this.served ??= b; });
     setInterval(() => this.check(), 5000);   // a quiet moment can come between polls
