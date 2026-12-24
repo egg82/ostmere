@@ -12,6 +12,7 @@ import type { Art } from "./art";
 import { Last } from "../work/last";
 import { Opened } from "./fresh";
 import { Press } from "../work/press";
+import { roomHolds } from "../work/said";
 import { storyNow } from "./clock";
 import { held as keyboard, toTitle } from "./focus";
 import type { Held, Sent } from "./held";
@@ -50,7 +51,7 @@ export class Shell {
   constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, private readonly art: Art,
     pages: readonly ScreenRow[] = [], clock: () => number = () => performance.now()) {
     const asking = this.asking = new Asking(() => this.ctx.done());
-    this.rows = screens(asking, pages);
+    this.rows = screens(asking, (view, ends) => this.ctx.fits(view, ends), pages);
     this.ctx = {
       actions, art, asking, fresh: new Opened(actions), lightings: new Lightings(clock), last: new Last(), visited: { place: null, tab: null, day: null }, trail: new Trail(), notes: new Notes(), press: new Press(clock),
       word: (id, blanks) => {
@@ -58,6 +59,7 @@ export class Shell {
         return wordIn(this.shown, id, blanks);
       },
       now: () => (this.shown ? storyNow(this.shown, performance.now() - this.shownAt) : 0),
+      fits: (view, ends) => roomHolds(this.root, this.ctx, view, ends),
       done: () => { if (this.held.latest) this.changed(this.held.latest); },
       turned: () => { this.head.drawNotes(); },
       goTo: (to) => {

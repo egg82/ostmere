@@ -58,6 +58,8 @@ export interface ScreenContext {
   turned(): void;
   /** Closes what is over the town and goes to a card, a place or a store, once no scene is in front of it. */
   goTo(to: Where): void;
+  /** Whether the room over the cards holds what these ended jobs said, whole. */
+  fits(view: View, ends: View["ended"]): boolean;
   /** The story's clock now, in seconds since the save began. */
   now(): number;
 }
