@@ -43,6 +43,8 @@ button.goal-line, .goal-way, .head-tile, .store-rate { cursor: pointer; }
 .tile-name { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 500; color: var(--ink-hi); }
 .tile-under, .tile-sign { display: flex; gap: .4em; min-width: 0; white-space: nowrap; font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
 .tile-sign { color: var(--ink-hi); }
+/* a store presses now and then: the line's room is held, so nothing under the head moves as one starts or stops */
+.tile-under { min-height: 1lh; }
 .tile-may-cut { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 .head-panel { background: var(--raise); border-bottom: 1px solid var(--rule); }
