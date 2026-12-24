@@ -77,7 +77,7 @@ assert.equal(size(".looking-box", "maxWidth"), size(".looking-art", "width"));
 
 const css = readFileSync("src/reset/css/frame.css", "utf8");
 assert.ok(/^ {2}\.goal-text \{ white-space: normal; \}$/m.test(css), "the goal wraps");
-assert.ok(/^ {2}\.low \.store-list \{[^}]*minmax\(min\(15rem, 100%\), 1fr\)/m.test(css), "a store's row is no wider than its column");
+assert.ok(/^ {2}\.low \.store-list \{[^}]*minmax\(max\(min\(10\.5rem, 100%\), calc\(50% - \.5rem\)\), 1fr\)/m.test(css), "a store's row is no wider than its column");
 assert.ok(/^ {2}\.strip > \.lines \{[^}]*overflow: hidden auto;/m.test(css), "a line taller than the strip can be read to its end");
 assert.ok(/^ {2}\.panel \.chron-all \{ flex: 1 0 auto; height: 0; min-height: 14rem; \}$/m.test(css), "the chronicle ends where the panel does");
 assert.ok(css.includes('.head-tile[data-card="stores"][aria-expanded="false"] { display: none; }'), "the stores are named once");

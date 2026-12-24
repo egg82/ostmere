@@ -96,8 +96,11 @@ class StoreRow {
     const first = view.stores.find((s) => s.store === store.store) === store;
     const { ctx } = this, how = lasts(ctx, store), write = rateWriter(store);
     this.name.replaceChildren(store.name, ...(isNew ? [" ", el("span", "news", ctx.word("new_entry"))] : []));
+    const out = store.went_out.length > 0;
+    // nothing moving a store that is full or out: that word stands where the rate would
+    const stands = !out && store.rated && store.now?.rate === 0 && (how?.shape === "full" || how?.shape === "empty") ? how : null;
     this.how.className = `store-lasts ${how?.shape ?? ""}`;
-    const words = store.went_out.length > 0 ? ctx.word("wood_out", { list: listed(store.went_out) }) : how?.text;
+    const words = out ? ctx.word("wood_out", { list: listed(store.went_out) }) : stands ? undefined : how?.text;
     this.how.replaceChildren(...(words ? [el("span", "lasts-words", words)] : store.now ? [] : [ctx.word("not_counted")]));
     this.have.hidden = store.now === null;
     this.rate.hidden = store.now === null || !store.rated;
@@ -106,7 +109,9 @@ class StoreRow {
     const n = itemsHeld(heldAt(store.now, ctx.now()));
     setText(this.have, store.cap === null ? n : ctx.word("amount", { n, cap: itemsHeld(store.cap) }));
     if (!store.rated) return;
-    setText(this.written, store.now.rate === 0 ? ctx.word("steady") : ctx.word("per_hour", { n: write(store.now.rate) }));
+    this.written.className = `rate-words ${stands?.shape ?? ""}`;
+    if (stands) this.written.replaceChildren(el("span", "lasts-words", stands.text));
+    else setText(this.written, store.now.rate === 0 ? ctx.word("steady") : ctx.word("per_hour", { n: write(store.now.rate) }));
     setText(this.asks, `. ${ctx.word("heading/rate_of", { store: store.name })}`);
     this.drawWhy(store, write);
   }

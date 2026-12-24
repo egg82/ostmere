@@ -7,7 +7,7 @@ import { offered } from "./offered";
 import { rulesOpen } from "./rules/ruleset";
 import { alike, evenly, kept } from "./shares";
 
-export function mixTools(ctx: ScreenContext, on: { back(): void; add(): void; evenly(): void; saveNew(): void; drop(): void; rules(): void }): { node: HTMLElement; draw(now: Editing, label: string): void } {
+export function mixTools(ctx: ScreenContext, on: { back(): void; add(): void; evenly(): void; saveNew(): void; drop(): void; rules(): void }): { node: HTMLElement; draw(now: Editing, label: string, offering: boolean): void } {
   const node = el("div", "mix-tools");
   const [back, add, even, saveNew, drop, rules] = [on.back, on.add, on.evenly, on.saveNew, on.drop, on.rules].map((press) => {
     const b = el("button", "quiet-button");
@@ -20,7 +20,7 @@ export function mixTools(ctx: ScreenContext, on: { back(): void; add(): void; ev
   node.append(back, add, even, saveNew, drop, rules, sharers);
   return {
     node,
-    draw: (now, label) => {
+    draw: (now, label, offering) => {
       const { view, mix } = now;
       const home = now.showing.kind === "mix";
       const others = now.users.people;
@@ -35,7 +35,7 @@ export function mixTools(ctx: ScreenContext, on: { back(): void; add(): void; ev
       rules.hidden = !home || !rulesOpen(view);
       drop.hidden = !home || mix.mix === "";
       back.hidden = home;
-      add.hidden = !home || offered(view, mix, now.draft.now).length === 0;
+      add.hidden = !home || offering || offered(view, mix, now.draft.now).length === 0;
       even.hidden = !home || now.stopped || alike(now.draft.now, evenly(now.draft.now, now.gone));
       saveNew.hidden = !home || now.stopped || kept(now.draft.now).length === 0;
       sharers.textContent = home && others.length > 0 ? ctx.word("mix_users", { people: listed(others) }) : "";

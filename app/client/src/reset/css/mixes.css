@@ -7,6 +7,11 @@
   :root:has(.mix-page) .sound-mute { display: none; }   /* it lies over the head, and would lie over Save */
   .mix-page { height: calc(100dvh - env(safe-area-inset-top)); }
 }
+/* a phone's editor has the whole screen (SC37): what stands over and under the page is away while it is open */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .game:has(.mix-page) :is(.goal-bar, .coming-line, .felt, .camp-bar, .strip, .low-line, .head-tiles, .head-panel, .tabs, .foot, .hands-row, .trail-bar) { display: none; }
+  .game .mix-page { height: 100dvh; margin-bottom: 0; padding-top: env(safe-area-inset-top); padding-bottom: calc(.5rem + env(safe-area-inset-bottom)); }
+}
 .mix-page > * { flex: none; }
 .mix-page p { margin: 0; }
 .mix-page :is(button, select, input):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
