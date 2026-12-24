@@ -43,7 +43,8 @@ def test_whoever_the_bear_hurt_gives_none_but_the_player(made: Catalogue) -> Non
     martin = {"martin_is": "hurt", "bear_hurt": "martin"}
     assert hours(made, "martin", {**martin, "bear_went": "one_hurt"}) == (0, 0)
     player = {"player_is": "hurt", "bear_hurt": "player"}
-    assert hours(made, "player", {**player, "bear_went": "one_hurt"}) == hours(made, "player", {**player, "bear_went": "clean"}) > (0, 0)
+    laid, clean = (hours(made, "player", {**player, "bear_went": went}) for went in ("one_hurt", "clean"))
+    assert laid == clean and laid[0] > 0
 
 
 def test_the_cover_takes_an_hour_of_marys_day(made: Catalogue) -> None:
