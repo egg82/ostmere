@@ -85,7 +85,7 @@ def shown_as(row: Row, img: Image.Image) -> Image.Image:
         return img
     if row["kind"] == "effect":
         return kit.up(img)
-    return figures.finish(img) if (row["kind"] == "person" or row["id"] == LENS) and img.size == (figures.SIDE, figures.SIDE) else kit.up(trim(img))
+    return figures.finish(img, lined=row["id"] != "player") if (row["kind"] == "person" or row["id"] == LENS) and img.size == (figures.SIDE, figures.SIDE) else kit.up(trim(img))
 
 
 def parts(row: Row) -> list[Row]:
