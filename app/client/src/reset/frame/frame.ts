@@ -30,6 +30,8 @@ export class Frame {
   private readonly skills: SkillList;
   /** The home screen, with its tabs and its foot. They are in it in one column, and in the rail on a wide page. */
   private home: { node: HTMLElement; page: HTMLElement; tabs: HTMLElement; foot: HTMLElement } | null = null;
+  /** The part of the tab that is up which is over the rest of the panel, and the node it is in in one column. */
+  private above: { node: HTMLElement; home: HTMLElement } | null = null;
   private screen: HTMLElement | null = null;
   private scene: HTMLElement | null = null;
   /** Whose picture is up in the middle, once one has been drawn. */
@@ -88,6 +90,20 @@ export class Frame {
     else if (at) { page.after(foot); at.append(tabs); }
   }
 
+  /** Puts this tab on the home screen's page. */
+  show(page: HTMLElement, tab: { readonly node: HTMLElement; readonly above?: HTMLElement }): void {
+    this.above?.node.remove();
+    this.above = tab.above ? { node: tab.above, home: tab.node } : null;
+    page.replaceChildren(tab.node);
+  }
+
+  private raise(home: boolean): void {
+    if (!this.above) return;
+    const { node } = this.above, at = wide() ? this.panel : this.above.home;
+    if (node.parentNode !== at) at.prepend(node);
+    if (!this.telling) node.hidden = wide() && !home;
+  }
+
   /** Puts this screen in the panel. */
   mount(node: HTMLElement): void {
     if (this.screen?.parentNode === this.panel) this.screen.replaceWith(node);
@@ -112,6 +128,7 @@ export class Frame {
   /** `place`: whose page is open over the tabs. Undefined: none is. `home`: nothing is over them. */
   draw(view: View, home: boolean, place: string = TOWN): void {
     this.seat(home);
+    this.raise(home);
     const tab = home && !this.telling ? this.ctx.visited.tab ?? "work" : "work";
     this.node.dataset["tab"] = WIDE_TABS.includes(tab) ? tab : "cards";   // as today's stylesheet names them
     this.drawBeside(view, place);

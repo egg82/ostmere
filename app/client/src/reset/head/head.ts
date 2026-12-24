@@ -166,7 +166,8 @@ export class Head {
   /** The screens under it are as tall as what it leaves (css/head.css). */
   private measure(): void {
     const tall = (node: HTMLElement): number => node.getBoundingClientRect().height, style = document.documentElement.style;
+    const beside = wide() ? 0 : tall(this.goal.node) + tall(this.felt.node) + tall(this.camp.node);   // over the picture on a wide page
     style.setProperty("--goal-h", `${wide() ? 0 : tall(this.goal.node)}px`);
-    style.setProperty("--head-h", `${tall(this.goal.node) + tall(this.coming.node) + tall(this.felt.node) + tall(this.camp.node) + tall(this.tiles)}px`);
+    style.setProperty("--head-h", `${beside + tall(this.coming.node) + tall(this.tiles)}px`);
   }
 }

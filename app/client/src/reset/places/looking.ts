@@ -79,6 +79,7 @@ export class Looking {
 
   private fit(): void {
     const picture = this.drawn;
+    this.box.style.maxWidth = "";
     const w = this.box.clientWidth;
     if (!picture || !(w > 0)) return;
     const art = [picture.width, picture.height] as const;
@@ -86,6 +87,7 @@ export class Looking {
     this.box.style.maxHeight = "";   // what the page gives it, before it is as low as its picture
     this.scale = scaleIn([w, this.box.clientHeight], art);
     this.box.style.maxHeight = `${picture.height * this.scale}px`;
+    this.box.style.maxWidth = isWhole(art) ? `${picture.width * this.scale}px` : "";   // no bars at the sides of a town that shows whole
     const h = this.box.clientHeight;
     const { scale } = this;
     for (const node of [this.art, this.picture.node]) {

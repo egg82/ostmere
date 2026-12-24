@@ -21,7 +21,7 @@
   .game { --rail-w: min(14rem, 22vw); --panel-w: clamp(min(28rem, 40vw), 34vw, 40rem); }   /* the vw: at twice the text size the middle keeps its room */
   .left > .stage { padding: 0; }   /* a job's stages go by the same name (work.css) */
   .game:is([data-tab="map"], [data-tab="book"]) > .panel > .home-screen { display: flex; }   /* today's sheet knows its own parts of these two and hides the rest */
-  .left { position: relative; overflow: hidden; }
+  .left { position: relative; overflow: hidden auto; }   /* at twice the text size what stands over the picture can push the stores off */
   .panel { padding: 0 1.2rem 1.6rem; }
   .panel > *, .home-screen, .home-screen > * { max-width: none; }
   .home-screen, .question-screen, .waiting-screen { min-height: 0; padding: 0; }
@@ -30,29 +30,41 @@
   /* the goal over the picture, and the speaker at the end of its row */
   .goal-bar { position: relative; flex: none; margin: 0; padding: .3rem 3.5rem 0 1.1rem; border: 0; }
   .goal-line { min-height: 2rem; padding: 0 .65rem; font-size: var(--t-meta); }
+  .goal-text { white-space: normal; }
   .sound-mute { position: absolute; top: .15rem; right: 1rem; height: 2.4rem; }
   .stage > .scene-head { display: block; padding: 0 1.75rem; }
+  .scene-head > .felt > .chip::before { content: none; }   /* today's sheet draws the shape too */
   .scene-head > .felt, .scene-head > .camp-bar { padding: .2rem 0 .3rem; border: 0; }
 
   /* the picture across the column, as tall as the drawing, and never so tall that the strip and the stores have no room */
   .scene-box { padding: .6rem 1rem 1rem; }
   .scene-box > .looking { width: 100%; }
-  .scene-box .looking-box { outline: 4px solid #4a4754; outline-offset: -4px; }   /* as today's .scene-frame */
+  .scene-box .looking-box { margin-inline: auto; outline: 4px solid #4a4754; outline-offset: -4px; }   /* as today's .scene-frame */
   .game .main-button:not([aria-disabled="true"]) { color: var(--on-ember); }   /* today's sheet has every button take the text's colour */
   .scene-box .looking-box { height: min(60vw, max(100vh - 24rem, 30vh)); }
 
   /* the strip has what the picture and the stores leave (SC77), from the picture down as today's, the newest last */
   .left > .strip { display: flex; position: relative; flex: 1 1 0; min-height: 6.5rem; height: auto; margin: 0; padding: .55rem 1.75rem .65rem; overflow: hidden; box-sizing: border-box; cursor: pointer; }
-  .strip > .lines { flex: 1; align-self: stretch; height: 100%; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; }
+  .strip > .lines { flex: 1; align-self: stretch; height: 100%; overflow: hidden auto; display: flex; flex-direction: column; justify-content: flex-start; }   /* auto: at twice the text size the newest alone can be taller */
     .strip > .lines > .said:not(:last-child) .words { color: var(--ink-dim); }
 
   /* the stores as today's rows: the name, how much of what it holds, the rate; when it is full or out under them */
   .left > .low { flex: 0 1 auto; min-height: 0; max-height: 34vh; height: auto; padding: .3rem 1.75rem .6rem; }
-  .low .store-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); column-gap: 2.4rem; }
+  .low .store-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); column-gap: 2.4rem; }
   .low .store-row { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: auto; grid-template-areas: "name have rate" "how how how" "why why why" "note note note"; min-height: 2rem; padding: .15rem 0; border: 0; }
   .low .store-name { font-weight: 400; font-size: var(--t-body); color: var(--ink); }
   .low .store-rate { min-height: 1.75rem; padding: 0; }
   .low .store-lasts { text-align: right; }
+
+  /* a question is one column, as the panel is narrow, and its bar is at the panel's foot */
+  .panel > .question-screen:not(.wide) { display: flex; }
+  .panel > .question-screen:not(.wide) > .question-text { position: static; max-height: none; }
+  .panel > :is(.question-screen, .waiting-screen) > .foot-bar { bottom: -1.6rem; }
+
+  /* the chronicle has what the parts over it leave, so its newest line is on screen */
+  .panel:has(.chron-all), .panel:has(.chron-all) :is(.home-screen, .tab-page, .book-screen, .book-chronicle) { display: flex; flex-direction: column; }
+  .panel:has(.chron-all) :is(.home-screen, .tab-page, .book-screen, .book-chronicle) { flex: 1 0 auto; }
+  .panel .chron-all { flex: 1 0 auto; height: 0; min-height: 14rem; }
 
   /* the rail: today's five places for the tabs, each empty until its record opens it */
   .rail > .tabs { position: static; display: grid; grid-auto-rows: minmax(2.75rem, auto); height: auto; padding: 0; border: 0; background: none; }

@@ -29,6 +29,8 @@ export interface TabContext extends ScreenContext {
 }
 
 export interface Tab extends Screen {
+  /** The part of it that stands over everything in the panel on a wide page, and first in its own node in one column. */
+  readonly above?: HTMLElement;
   /** How many new things of this view are still to be looked at, once the page has been open. `up`: it is open now. */
   fresh?(view: View, up: boolean): number;
   /** Brings this card on screen. The tab is open. */
@@ -121,7 +123,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     const t = open();
     if (!t) return;
     t.tab ??= t.row.make(tabCtx);
-    page.replaceChildren(t.tab.node);
+    frame.show(page, t.tab);
     scrollPage(0);
     draw(view);
     ctx.turned();

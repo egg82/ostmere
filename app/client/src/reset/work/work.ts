@@ -27,7 +27,9 @@ export function workPage(ctx: TabContext): Tab {
   const plan = queuePlan(ctx);
   const count = counter(ctx, () => { if (node.isConnected && shown) draw(shown); });
   const dayNotes = el("div", "day-notes");
-  node.append(day.node, dayNotes, queue.node, plan.node, ...deck.boxes, empty, standing);
+  const above = el("div", "work-day");
+  above.append(day.node, dayNotes);
+  node.append(above, queue.node, plan.node, ...deck.boxes, empty, standing);
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
 
@@ -74,7 +76,7 @@ export function workPage(ctx: TabContext): Tab {
     if (!up) looked.takeClosed(view.cards, view.opened !== null);
     return looked.fresh((card) => deck.shows(card));
   };
-  return { node, draw, fresh, showCard: (card) => deck.row(card)?.bring(), away: () => deck.forget(), left: () => { deck.forget(); looked.left(); } };
+  return { node, above, draw, fresh, showCard: (card) => deck.row(card)?.bring(), away: () => deck.forget(), left: () => { deck.forget(); looked.left(); } };
 }
 
 function drawStanding(ctx: TabContext, view: View, nav: HTMLElement, made: Map<string, { node: HTMLElement }>): void {
