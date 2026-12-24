@@ -43,5 +43,5 @@ assert.ok(!bursts(null));
 assert.ok(bursts(camp));
 
 // the clock brings the store to its level: what the game says of it now is asked for, once it is there and never while it is held short
-const seen = (c: object, now: number): boolean => turned({ at: 5, stores: [] as object[], camp: c, coming: null } as View, now);
+const seen = (c: object, now: number): boolean => turned({ at: 5, stores: [] as object[], skills: [] as object[], camp: c, coming: null } as View, now);
 assert.deepEqual([seen(camp, 19), seen(camp, 20), seen(held, 90), seen({ ...camp, level_to: null }, 90), seen({ ...camp, level_to: 12 }, 90)], [false, true, false, false, false]);
