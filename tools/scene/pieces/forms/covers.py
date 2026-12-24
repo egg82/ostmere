@@ -1,4 +1,4 @@
-"""What lies over a whole picture, drawn at the picture's own size (its `cover` rows in scenes.jsonl), and Sorrel's fire's
+"""What lies over a whole picture, drawn at the picture's own size (its `cover` rows in scenes.jsonl), and one small fire's
 own round of fog. All at 1x, so half the picture's pixels."""
 from __future__ import annotations
 
