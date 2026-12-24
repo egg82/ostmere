@@ -21,10 +21,9 @@ from .accounts.csrf import CsrfMiddleware
 from .accounts.service import PgAccounts
 from .api.routes import PUBLIC_URL, routes as game_routes
 from .api.service import Game
-from .catalogue_file import CATALOGUE, load_catalogue
+from .catalogue_file import CATALOGUE, EDGE, load_catalogue
 from .build_header import name_every_answer
 from .clock import Clock, system
-from .design.ids import StretchId
 from .db import engine as db
 from .feedback.routes import routes as feedback_routes
 from .feedback.service import PgFeedback
@@ -43,7 +42,6 @@ from .writer.live import build_writer
 
 HERE = Path(__file__).parent
 CHANGES = HERE / "build" / "changes.txt"   # written by CI before the image build (.github/workflows/ci.yml); absent locally
-EDGE: StretchId | None = None   # the last stretch this build opens (EN159), named here and nowhere else; None: all are open
 
 
 class Health(BaseModel):

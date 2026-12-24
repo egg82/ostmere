@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from ashfall_app import main
+from ashfall_app import catalogue_file
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Not
 from ashfall_app.design.ids import PersonId, StretchId
@@ -155,6 +155,6 @@ def test_en159_a_save_from_before_the_end_screen_loads() -> None:
 
 def test_en159_the_sheets_have_the_end_screens_words_and_the_setting_names_a_stretch_of_theirs(made: Catalogue) -> None:
     assert set(WORDS) <= {s.id for s in made.screens if s.kind == "ui-words"}
-    assert main.EDGE is None or main.EDGE in {s.id for s in made.stretches}
+    assert catalogue_file.EDGE is None or catalogue_file.EDGE in {s.id for s in made.stretches}
     ids = [s.id for s in made.stretches]
     assert replace(made, edge=StretchId("i-4")).beyond == set(ids[ids.index(StretchId("i-4")) + 1:]) != set()

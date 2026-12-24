@@ -9,6 +9,7 @@ from .design.ids import StretchId
 from .economy import measures, owners
 
 CATALOGUE = Path(__file__).resolve().parent / "build" / "catalogue.jsonl"
+EDGE: StretchId | None = None   # the last stretch the app opens (EN159), named here and nowhere else; None: all are open
 
 
 def load_catalogue(path: Path = CATALOGUE, edge: StretchId | None = None) -> Catalogue:
