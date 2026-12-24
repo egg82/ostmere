@@ -49,6 +49,7 @@
   .left > .strip { display: flex; position: relative; flex: 1 1 0; min-height: 8.6rem; height: auto; margin: 0; padding: .55rem 1.75rem .65rem; overflow: hidden; box-sizing: border-box; cursor: pointer; }
   .strip > .lines { flex: 1; align-self: stretch; height: 100%; overflow: hidden auto; display: flex; flex-direction: column; justify-content: flex-start; }   /* auto: at twice the text size the newest alone can be taller */
     .strip > .lines > .said:not(:last-child) .words { color: var(--ink-dim); }
+  .strip.probe > .said { display: flow-root; }   /* as tall as its face, as a line of the column is */
 
   /* the stores as today's rows, one line each: the name, how much of what it holds, and the rate or what stands for it. When it will
      be full or out is on that line where the row has room, and under it where not */
