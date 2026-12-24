@@ -54,6 +54,7 @@ barrow = ["_barrow", "cut_stones.small_heap | size 11 7 | at 14 5"]
 loaded = ["long", "cut_stones.small_heap | size 22 13 | at 12 4"]
 two_tyred = "whole | each 0,0 40,0"
 papered = ["covered", "old_papers.sheets | size 14 8 | at 18 10"]
+on_side = "whole | turn | turn"
 
 [iron_tools]
 _plank = "4 | halve"
@@ -102,6 +103,9 @@ coiled = "1"
 strung = ["line 0 0 30 5 cord", "line 30 5 60 0 cord", "line 0 1 30 6 bark", "line 30 6 60 1 bark"]
 laid_out = ["line 0 4 14 1 cord", "line 14 1 30 5 cord", "line 30 5 52 2 cord", "line 0 5 14 2 bark", "line 14 2 30 6 bark", "line 30 6 52 3 bark"]
 thick = "coiled | size 28 20"
+_hook = ["rect 3 9 iron1", "rect 8 3 iron1 | at 0 8", "rect 3 6 iron1 | at 6 3", "rect 1 8 iron2 | at 1 0", "rect 2 2 iron2 | at 6 2"]
+hooked = ["thick", "line 24 12 31 6 cord", "_hook | at 29 3"]
+sacked = ["thick", "shape_under_sacking.shape | size 26 15 | at 1 4", "line 9 4 9 19 cord", "line 19 4 19 19 cord"]
 
 [fiddle]
 bare = "1"

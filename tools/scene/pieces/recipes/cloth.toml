@@ -25,6 +25,7 @@ quarters_1 = ["pelt", "bare | each 46,0 0,28 46,28"]
 quarters_2 = ["pelt | each 0,0 46,0", "bare | each 0,28 46,28"]
 quarters_3 = ["pelt | each 0,0 46,0 0,28", "bare | at 46 28"]
 quarters_4 = "pelt | each 0,0 46,0 0,28 46,28"
+over_coil = ["cords.thick | at 8 14", "blanket | at 0 0"]
 
 [seed_cloth]
 cloth = "1 | sub 4 4 52 40 | halve | size 26 16 | ramp linen | rim linen"
