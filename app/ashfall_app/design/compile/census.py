@@ -51,6 +51,7 @@ CARRIED = {
     "targets": "field phrase kind ids rates on as unit upto", "acts-vocabulary": "field value",
     "effect-fields": "word rates walkers_less walkers_at_most.* floor_of floor_before instead.* stages change",
 }
+SOON = "nothing reads it yet: its item is under way (#949)"
 DROPPED = {
     "stretch": {"title": NOTE, "hands_per_visit": "the sheet tools' walk", "hands_source": FROM, "visits": "the sheet tools' walk",
                 "limit": NOTE, "tinker": NOTE, "starts_with": NOTE},
@@ -58,13 +59,13 @@ DROPPED = {
     "thresholds": {"source": FROM},
     "needs": {"source": FROM},
     "opens": {"source": FROM},
-    "beats": {"where": NOTE, "picture": NOTE, "serves": FROM, "takes[].source": FROM},
+    "beats": {"where": NOTE, "picture": NOTE, "serves": FROM, "takes[].source": FROM, "seats": SOON},
     "offers": {"where": NOTE, "serves": FROM},
-    "play": {"source": FROM, "who_words": NOTE, "pays[].what": "`acts` says it", "pays[].from": NOTE},
+    "play": {"source": FROM, "who_words": NOTE, "pays[].what": "`acts` says it", "pays[].from": NOTE, "out_of": SOON},
     "lines": {"from": FROM}, "rates": {"what": "`acts` says it", "source": FROM}, "crews": {"source": FROM},
     "people": {"day.at": NOTE, "night.at": NOTE, "job": NOTE, "sprite": "`piece` names it"},
     "scene": {"at": "`spot` says it", "art": "`piece` names it"}, "screen": {"why": NOTE, "sound": "`piece` names it"},
-    "handover": {"from": FROM}, "pages": {"why": NOTE}, "pictures": {"shows": NOTE, "art": NOTE},
+    "handover": {"from": FROM}, "pages": {"why": NOTE}, "pictures": {"shows": NOTE, "art": NOTE, "seats": SOON},
     "pieces": {"shows": NOTE, "how": "how the piece was made"}, "sum-names": {"means": NOTE},
     "poses": {"wants": "the drawing that would fit better, for the art tools"},
     "scenes": {"wants": "the drawing that would fit better, for the art tools"},
