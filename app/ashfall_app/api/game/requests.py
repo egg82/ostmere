@@ -167,6 +167,11 @@ class PreviewRequest(Wire):
     trying: Annotated[list[Action], Field(min_length=1, max_length=20)]
 
 
+class DayRequest(Wire):
+    page_id: Id
+    """A page of the Book's `happened` part."""
+
+
 class LookRequest(Wire):
     """What the player has now opened or dismissed, so that its mark clears. It isn't an action: it carries no count, changes nothing
     in the game, and sending it twice is the same as once."""

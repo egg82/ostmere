@@ -283,6 +283,78 @@
         }
       }
     },
+    "/api/town/day": {
+      "post": {
+        "tags": [
+          "town"
+        ],
+        "summary": "Day",
+        "description": "One day of \"What happened\", for the player's own town. 404 `not_found`: it has no such day.",
+        "operationId": "read_town_day",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DayRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DayShown"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "no_account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found: the account has no game yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "invalid_decision: the request does not fit the models",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "save_unavailable (Retry-After)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/town/look": {
       "post": {
         "tags": [
@@ -1813,6 +1885,48 @@
           "hands"
         ],
         "title": "DayBar",
+        "type": "object"
+      },
+      "DayRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "page_id": {
+            "$ref": "#/components/schemas/Id",
+            "description": "A page of the Book's `happened` part."
+          }
+        },
+        "required": [
+          "page_id"
+        ],
+        "title": "DayRequest",
+        "type": "object"
+      },
+      "DayShown": {
+        "additionalProperties": false,
+        "description": "What was said on one day (SC52), in the order it was said and in its words. It changes nothing.",
+        "properties": {
+          "kind": {
+            "const": "day",
+            "title": "Kind",
+            "type": "string"
+          },
+          "page_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "title": "Lines",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "page_id",
+          "lines"
+        ],
+        "title": "DayShown",
         "type": "object"
       },
       "DeleteMix": {

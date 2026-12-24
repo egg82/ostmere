@@ -51,7 +51,7 @@ def person(book: Pages, i: int, *texts: str, new: bool = False, gone: list[str] 
 
 
 def few() -> Pages:
-    """A visit that has brought two pages of the journal, two of people, one of what happened and one of the long work."""
+    """A visit that has brought two pages of the journal, two of people, two days of what happened and one of the long work."""
     book = Pages()
     book.add(BookPart.JOURNAL, "j1", "The first coat", "We opened the red and it had gone thick on top.", "It stirred out in the end.")
     book.add(BookPart.JOURNAL, "j2", "Rain all morning", "Nothing dried. We counted brushes instead.")
@@ -62,9 +62,8 @@ def few() -> Pages:
            gone=["Something you knew about Bertrand Attercliffe is gone from this page."])
     person(book, 2, "Keeps the biscuits.", "Says there are none.")
     person(book, 3, "Asks about the brush.")
-    book.add(BookPart.HAPPENED, "h1", "The ladder broke", "It broke at the third rung.")
-    book.add(BookPart.HAPPENED, "h2", "A cart from the quay", "It brought nine tins, all of them green.", new=True,
-             lines=[line("h2_0", "It brought nine tins to The quay, all of them green.", links=[link(LinkTo.PLACE, QUAY)])])
+    book.add(BookPart.HAPPENED, "said_0", "Day 2")
+    book.add(BookPart.HAPPENED, "said_1", "Day 3")
     book.add(BookPart.LONG_WORK, "w1", "The long fence", "Forty boards done. Nobody has counted what's left.", new=True)
     return book
 
@@ -80,10 +79,21 @@ def full() -> Pages:
         person(book, i, "Paints doors.", LINKED, new=i % 8 == 1,
                gone=["Something you knew about them is gone from this page."] if i == 9 else [])
     for i in range(90):
-        book.add(BookPart.HAPPENED, f"h{i}", f"Tin number {i + 1}", "Another tin came.", new=i >= 70)
+        book.add(BookPart.HAPPENED, f"said_{i}", f"Day {i + 2}")
     for i in range(24):
         book.add(BookPart.LONG_WORK, f"w{i}", f"Board {i + 1}", "One more board.", new=i >= 20)
     return book
+
+
+def day() -> r.DayShown:
+    """The newest day of `few`: told, and said by two people, one of them twice."""
+    orla, other = PEOPLE[0], PEOPLE[1]
+    said = [line("d1", "The cart came in before the paint did."),
+            line("d2", "Nine tins. All of them green.", Voice.PERSON, orla),
+            line("d3", "It brought nine tins to The quay, all of them green.", links=[link(LinkTo.PLACE, QUAY)]),
+            line("d4", "Then we paint it green.", Voice.PERSON, other),
+            line("d5", "All of it?", Voice.PERSON, orla)]
+    return r.DayShown(kind="day", page_id="said_1", lines=said)
 
 
 def visit() -> dict[str, object]:

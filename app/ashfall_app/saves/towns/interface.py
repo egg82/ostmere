@@ -9,6 +9,7 @@ from ...engine.core.ids import CardId, LineKey
 from ...game.actions import Action, Refusal
 from ...game.page import Look
 from ...game.save import Save
+from ...game.told import Spoken
 from ...game.screen import Forecast
 
 RETRY_AFTER_S = 3
@@ -88,6 +89,10 @@ class Towns(Protocol):
         """As the last request left it. Time isn't moved, and nothing is written."""
         ...
 
+    def day(self, account_id: int, day: int) -> tuple[Spoken, ...]:
+        """What was said on `day`, in the order it was said; none for a day nothing was said on."""
+        ...
+
     def look(self, account_id: int, seen: Seen) -> None: ...
 
     def read(self, account_id: int, after: int) -> Now | Behind | Refused:
@@ -113,6 +118,9 @@ class NullTowns:
         raise TownUnavailable("the new game isn't here")
 
     def stored(self, account_id: int) -> Save:
+        raise TownUnavailable("the new game isn't here")
+
+    def day(self, account_id: int, day: int) -> tuple[Spoken, ...]:
         raise TownUnavailable("the new game isn't here")
 
     def look(self, account_id: int, seen: Seen) -> None:

@@ -1,0 +1,67 @@
+{
+ "kind": "day",
+ "page_id": "said_1",
+ "lines": [
+  {
+   "line": "xd1",
+   "text": "The cart came in before the paint did.",
+   "voice": "telling",
+   "person": null,
+   "name": null,
+   "face": null,
+   "struck": false,
+   "tap": null,
+   "links": []
+  },
+  {
+   "line": "xd2",
+   "text": "Nine tins. All of them green.",
+   "voice": "person",
+   "person": "p00",
+   "name": "Orla Attercliffe",
+   "face": "face_p00",
+   "struck": false,
+   "tap": null,
+   "links": []
+  },
+  {
+   "line": "xd3",
+   "text": "It brought nine tins to The quay, all of them green.",
+   "voice": "telling",
+   "person": null,
+   "name": null,
+   "face": null,
+   "struck": false,
+   "tap": null,
+   "links": [
+    {
+     "to": "place",
+     "id": "l2",
+     "words": "The quay"
+    }
+   ]
+  },
+  {
+   "line": "xd4",
+   "text": "Then we paint it green.",
+   "voice": "person",
+   "person": "p01",
+   "name": "Bertrand Attercliffe",
+   "face": "face_p01",
+   "struck": false,
+   "tap": null,
+   "links": []
+  },
+  {
+   "line": "xd5",
+   "text": "All of it?",
+   "voice": "person",
+   "person": "p00",
+   "name": "Orla Attercliffe",
+   "face": "face_p00",
+   "struck": false,
+   "tap": null,
+   "links": []
+  }
+ ]
+}

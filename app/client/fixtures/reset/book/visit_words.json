@@ -1,6 +1,6 @@
 {
  "kind": "book",
- "revision": "0955f94a06709bf1",
+ "revision": "75289fdd46c4028b",
  "chapters": [
   {
    "part": "journal",
@@ -269,47 +269,17 @@
    "title": "What happened",
    "pages": [
     {
-     "page": "h1",
-     "title": "The ladder broke",
-     "lines": [
-      {
-       "line": "xh1_0",
-       "text": "It broke at the third rung.",
-       "voice": "telling",
-       "person": null,
-       "name": null,
-       "face": null,
-       "struck": false,
-       "tap": null,
-       "links": []
-      }
-     ],
+     "page": "said_0",
+     "title": "Day 2",
+     "lines": [],
      "person": null,
      "sketch": null,
      "gone": []
     },
     {
-     "page": "h2",
-     "title": "A cart from the quay",
-     "lines": [
-      {
-       "line": "xh2_0",
-       "text": "It brought nine tins to The quay, all of them green.",
-       "voice": "telling",
-       "person": null,
-       "name": null,
-       "face": null,
-       "struck": false,
-       "tap": null,
-       "links": [
-        {
-         "to": "place",
-         "id": "l2",
-         "words": "The quay"
-        }
-       ]
-      }
-     ],
+     "page": "said_1",
+     "title": "Day 3",
+     "lines": [],
      "person": null,
      "sketch": null,
      "gone": []

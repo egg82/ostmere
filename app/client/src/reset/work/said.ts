@@ -1,7 +1,8 @@
 // The top of the opening's work page: the last scene's line, or what finished jobs said, whichever came last. It keeps a room of its own
 // whatever it says, so that no card moves when a line comes. The scene's line was read out on the scene's own screen, so it stands
 // outside the part that is read out here. Words that are more than the room holds were told as a scene first (scene/play.ts).
-import { el } from "../../ui/dom";
+import { el, setText } from "../../ui/dom";
+import { hasBook, openToday } from "../book/today";
 import { saidNodes, told } from "../party/ended";
 import { lineNode } from "../scene/saying";
 import type { ScreenContext, View } from "../shell/screen";
@@ -30,16 +31,20 @@ function jobNodes(ctx: ScreenContext, view: View): HTMLElement[] {
   return saidNodes(ctx, { ...view, ended: shown });
 }
 
-/** A tap on the room opens today's page of "What happened" in the Book: the call goes here once the Book has that page (F1jr). */
-function openToday(_ctx: ScreenContext): void {}
-
 /** Drawn only when it says something else, so that a job's words are read out once. */
 export function saidList(ctx: ScreenContext): { node: HTMLElement; draw(view: View | null): void } {
   const node = el("div", "work-said");
   const jobs = el("div"), scene = el("div");
   jobs.setAttribute("role", "status");
-  node.append(jobs, scene);
-  node.addEventListener("click", (e) => { if (!(e.target as Element).closest("button")) openToday(ctx); });
+  // the room's own button, for a keyboard and a screen reader: a tap anywhere else in the room does the same
+  const toBook = el("button", "said-open");
+  toBook.type = "button";
+  node.append(jobs, scene, toBook);
+  let on: View | null = null;
+  node.addEventListener("click", (e) => {
+    const own = (e.target as Element).closest("button");
+    if (on && (own === null || own === toBook)) openToday(ctx, on);
+  });
   let saying = "";
   const reported = new Set<string>();
 
@@ -57,7 +62,10 @@ export function saidList(ctx: ScreenContext): { node: HTMLElement; draw(view: Vi
   return {
     node,
     draw: (view) => {
+      on = view;
       node.hidden = view === null;
+      toBook.hidden = view === null || !hasBook(view);
+      if (!toBook.hidden) setText(toBook, ctx.word("heading/happened"));
       const line = view?.top_line ?? null;
       const now = view ? JSON.stringify([line, line ? [] : view.ended.filter((e) => !e.replaced).map((e) => ({ ...e, unheard: null }))]) : "";
       if (now !== saying) {

@@ -25,6 +25,7 @@ from .save import Save
 from .screen import View
 from .views.choices import Party
 from .show.ahead import ahead, runs_to, tried
+from .show.book import said_page
 from .show.desk import first_day
 from .show.happened import record
 from .show.party import party as party_shown
@@ -139,6 +140,11 @@ def look(save: Save, look: Look, dismissed: frozenset[LineKey], shown: frozenset
 def view(save: Save, catalogue: Catalogue, refusal: Refusal | None = None) -> View:
     """Reads and changes nothing. With the words and names that `refusal` needs, which this save's own questions may not hold."""
     return shown(save, catalogue, Seam(), refusal)
+
+
+def said_day(save: Save, page_id: str) -> int | None:
+    """The day whose page of "What happened" this is. None: the town has no such page."""
+    return next((day for day in save.page.days if said_page(day) == page_id), None)
 
 
 def party(save: Save, catalogue: Catalogue, card: CardId, people: tuple[PersonId, ...]) -> Party | Refusal:

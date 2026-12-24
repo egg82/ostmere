@@ -84,6 +84,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/town/day": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Day
+         * @description One day of "What happened", for the player's own town. 404 `not_found`: it has no such day.
+         */
+        post: operations["read_town_day"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/town/look": {
         parameters: {
             query?: never;
@@ -606,6 +626,25 @@ export interface components {
             claims: components["schemas"]["Claim"][];
             /** @description Null until the game shows it. */
             hands: components["schemas"]["Hands"] | null;
+        };
+        /** DayRequest */
+        DayRequest: {
+            /** @description A page of the Book's `happened` part. */
+            page_id: components["schemas"]["Id"];
+        };
+        /**
+         * DayShown
+         * @description What was said on one day (SC52), in the order it was said and in its words. It changes nothing.
+         */
+        DayShown: {
+            /**
+             * Kind
+             * @constant
+             */
+            kind: "day";
+            page_id: components["schemas"]["Id"];
+            /** Lines */
+            lines: components["schemas"]["Line"][];
         };
         /**
          * DeleteMix
@@ -2308,6 +2347,66 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BookReply"];
+                };
+            };
+            /** @description no_account */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description not_found: the account has no game yet */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description invalid_decision: the request does not fit the models */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description save_unavailable (Retry-After) */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    read_town_day: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DayRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DayShown"];
                 };
             };
             /** @description no_account */
