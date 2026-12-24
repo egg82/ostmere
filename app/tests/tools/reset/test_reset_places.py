@@ -68,8 +68,8 @@ def test_a_page_a_picture_or_a_spot_with_a_bad_case_is_found(tmp_path: Path, ste
     assert len(found) == 1 and found[0].endswith(wrong)
 
 
-@pytest.mark.parametrize(("backdrop", "seats", "wrong"), [("hall", "fire_far", "no seats called fire_far in hall"), ("map", None, "no seats called None in map")])
-def test_a_scene_with_nowhere_to_stand_in_its_picture_is_found(backdrop: str, seats: str | None, wrong: str) -> None:
+@pytest.mark.parametrize(("backdrop", "seats", "wrong"), [("hall", "fire_far", "no seats called fire_far in hall"), ("map", None, "no seats called None in map"), ("hall", ["hall_bench_back", "fire_far"], "no seats called fire_far in hall")])
+def test_a_scene_with_nowhere_to_stand_in_its_picture_is_found(backdrop: str, seats: str | list[str] | None, wrong: str) -> None:
     sheets = [copy.deepcopy(SHEETS[0]), *SHEETS[1:]]
     beat = sheets[0]["beats"][0]
     beat.update({"backdrop": backdrop} | ({"seats": seats} if seats else {}))
