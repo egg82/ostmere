@@ -2,6 +2,7 @@
 // being in the page, not from a hidden tab, and not remembered by the tab past the server's next answer.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
+import { inView } from "../../../src/reset/talk/sight";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
 import { page, payload, wait, watching, type Page } from "../page";
 
@@ -35,6 +36,14 @@ const visibility = (state: "hidden" | "visible"): void => {
   Object.assign(fakeDocument, { visibilityState: state });
   fakeDocument.fire({ type: "visibilitychange" } as never, false);
 };
+
+// all of it, or the end of one that is taller than the screen
+const at = (top: number, height: number, room = 600): boolean => {
+  const shown = Math.max(0, Math.min(top + height, room) - Math.max(top, 0));
+  return inView({ isIntersecting: shown > 0, intersectionRatio: shown / height, boundingClientRect: { height, bottom: top + height } as DOMRect, rootBounds: { height: room, bottom: room } as DOMRect });
+};
+assert.deepEqual([at(500, 100), at(550, 100), at(-50, 100), at(700, 100)], [true, false, false, false]);
+assert.deepEqual([at(0, 900), at(-200, 900), at(-300, 900), at(-400, 900), at(-950, 900)], [false, false, true, true, false], "a line taller than the screen counts with its end");
 
 // in the page is not in view; each line is told as it comes into view
 let p = await up();

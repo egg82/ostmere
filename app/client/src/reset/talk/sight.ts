@@ -24,6 +24,15 @@ function clear(): string {
   return `-${top}px 0px -${bottom}px 0px`;
 }
 
+const STEPS = Array.from({ length: 21 }, (_, i) => i / 20);
+
+/** All of it is in view, or its end is where it is taller than the screen (long words at a large text size). */
+export function inView(e: Pick<IntersectionObserverEntry, "isIntersecting" | "intersectionRatio" | "boundingClientRect" | "rootBounds">): boolean {
+  if (!e.isIntersecting) return false;
+  if (e.intersectionRatio >= 0.99) return true;
+  return e.rootBounds !== null && e.boundingClientRect.height > e.rootBounds.height && e.boundingClientRect.bottom <= e.rootBounds.bottom + 1;
+}
+
 export class Sight {
   private readonly sent = new WeakSet<Owed>();
   private readonly watches = new Map<string, Watch>();
@@ -59,13 +68,13 @@ export class Sight {
       const seen: Owed[] = [];
       for (const e of entries) {
         const owed = watch.left.get(e.target);
-        if (!e.isIntersecting || !owed) continue;
+        if (!owed || !inView(e)) continue;
         seen.push(...owed);
         watch.left.delete(e.target);
         io.unobserve(e.target);
       }
       this.report(watch.actions, seen);
-    }, { threshold: 1, rootMargin: clear() });
+    }, { threshold: STEPS, rootMargin: clear() });
     watch.io = io;
     for (const node of watch.left.keys()) io.observe(node);
   }

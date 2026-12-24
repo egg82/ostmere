@@ -40,8 +40,8 @@ export interface Page {
 export const watching: { sees(...heads: FakeEl[]): void; on: ReadonlySet<FakeEl> }[] = [];
 class Watch {
   private readonly on = new Set<FakeEl>();
-  constructor(tell: (entries: { isIntersecting: boolean; target: FakeEl }[]) => void) {
-    watching.push({ sees: (...targets) => { tell(targets.map((target) => ({ isIntersecting: true, target }))); }, on: this.on });
+  constructor(tell: (entries: { isIntersecting: boolean; intersectionRatio: number; target: FakeEl }[]) => void) {
+    watching.push({ sees: (...targets) => { tell(targets.map((target) => ({ isIntersecting: true, intersectionRatio: 1, target }))); }, on: this.on });
   }
   observe(target: FakeEl): void { this.on.add(target); }   // the test calls sees()
   unobserve(target: FakeEl): void { this.on.delete(target); }
