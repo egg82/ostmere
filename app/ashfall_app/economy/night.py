@@ -25,9 +25,9 @@ from .limits.held import FED_LAST
 from .stores import LAMP_OIL, Town, acts, amount_in, amounts, tonight
 
 LIT = frozenset({OIL_OUT, OIL_LOW})
+"""The states whose lamps are out, which a dusk reads as if none were."""
 STONES = StoreId("stones")
 """`nightly` counts in stones (design/records.py)."""
-"""The states whose lamps are out, which a dusk reads as if none were."""
 ROAD_NIGHTS = 3
 """Of the whole road, for its furthest lamps to be lit again (EN129)."""
 A_DAY = 86_400
