@@ -179,7 +179,7 @@ Serves: issue 949, playing at the player's own pace; EN79. Carried by: the rules
 
 ## The goal, the season and the stores
 
-**SC44.** One goal line is always on screen. On a phone it scrolls away with the head, as today, and is back at the top of the page. It is the first that holds from the latest stretch that has any, and it opens in full on a tap if it doesn't fit. Where it names a step that waits on a walk or a job, tapping it goes to that place or card.
+**SC44.** One goal line is always on screen. On a phone it scrolls away with the head, as today, and is back at the top of the page. It is the first that holds from the latest stretch that has any, and it opens in full on a tap if it doesn't fit. A phone shows about the first 50 letters, so the job and its count stand first and the reason after them. Where it names a step that waits on a walk or a job, tapping it goes to that place or card.
 Serves: format.md, the slots table (`goal`); #945. Carried by: `ui/story/aim.ts`. Checked by: the page against the reader's goal on one saved play.
 
 **SC45.** The season has a card in the head: its name, what it changes, and, from the sign on, what comes next and the days left at most. When nothing is counting it says so.
