@@ -455,6 +455,16 @@ The first two days are the stretch `i-0`. The files and fields below, `second_da
 - `"per": "hand_hour"` in a rate's `acts`: once for each hand-hour put into the one card that `for` names, a standing card too. It is only for `add` on a `store`, and no skill, level or rate on the card's work makes it more. What goes into `camp` always comes this way, and never from a card's `makes`.
 - A crew with no word of its own has no row.
 
+## Changing a released stretch
+
+A stretch is released once players can reach it. Their saves hold its ids, and some of its places in lists.
+
+- No id is taken out. What is no longer wanted gets `"when": "!always"`.
+- Where a list's entries have no ids, such as a card's `pays` or an answer's costs, an entry keeps its place. New ones go at the end, and the amounts in it can change.
+- A card keeps its number of stages. With one more, a card somebody has finished would be open again.
+- A new beat, question or card, and a new line of `chatter`, `nag`, `journal` or `screen`, would come months late to somebody long past the stretch. So it says one of two things. `"late": true` says that it is for everybody, whenever they get to it, and that it is true and makes sense then. Otherwise its `when` ends in `& !(...)` with the stretch's own `ends` in the brackets, and only somebody who isn't past the stretch meets it.
+- Everything else is free: sizes, new rates, new versions of a line that is there, the lines that speak of now (`goal`, `return`, `raid`), and all that is drawn or heard.
+
 ## What a story read can't judge
 
 Waiting, pacing in real hours, the screen, and whether tinkering is fun. Never report those from `sheets.py play`.
