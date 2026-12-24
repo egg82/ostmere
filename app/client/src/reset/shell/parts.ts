@@ -1,7 +1,7 @@
 // The parts of the page that open one by one in the opening (View.opened; null once it is over). As on today's page, `mix` is in too once there is
 // a mix or a rule, `ledger` brings the stores, and `book` the Book.
 import type { Store } from "../head/rates";
-import { scrollPageBy } from "../frame/scroll";
+import { scrollPageBy, wide } from "../frame/scroll";
 import type { View } from "./screen";
 
 const PARTS = ["mix", "ledger", "book", "camp"] as const;
@@ -12,6 +12,10 @@ export function partOpen(view: View, part: Part): boolean {
   if (view.opened === null || view.opened.open_parts.includes(part)) return true;
   return part === "mix" && (view.mixes.length > 0 || view.orders.length > 0);
 }
+
+/** Whether Town's page has more on it than its title (SC3): its picture where the page is one column, and on a wide page, which has that
+ * beside it, somebody other than the player. Once the player has opened it, it stays. */
+export const townOpen = (view: View): boolean => view.opened === null || view.people.length > 0 || view.screens.some((s) => s.screen === "town" && !s.new) || (!wide() && view.picture !== null);
 
 /** The stores that have a page. */
 export const storesShown = (view: View): Store[] => (partOpen(view, "ledger") ? view.stores : []);
