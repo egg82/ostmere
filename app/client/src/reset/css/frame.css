@@ -31,14 +31,15 @@
 
   /* the picture across the column, as tall as the drawing, and never so tall that the strip and the stores have no room */
   .scene-box { padding: .6rem 1rem 1rem; }
-  .scene-box > * { width: 100%; }
+  .scene-box > .looking { width: 100%; }
+  .scene-box .looking-art { outline: 4px solid #4a4754; outline-offset: -4px; }   /* as today's .scene-frame */
+  .game .main-button:not([aria-disabled="true"]) { color: var(--on-ember); }   /* today's sheet has every button take the text's colour */
   .scene-box .looking-box { height: min(60vw, 100vh - 24rem); }
 
-  /* the strip has what the picture and the stores leave (SC77), the newest line at its foot */
+  /* the strip has what the picture and the stores leave (SC77), from the picture down as today's, the newest last */
   .left > .strip { display: flex; position: relative; flex: 1 1 0; min-height: 6.5rem; height: auto; margin: 0; padding: .55rem 1.75rem .65rem; overflow: hidden; box-sizing: border-box; cursor: pointer; }
   .strip > .lines { flex: 1; align-self: stretch; height: 100%; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; }
-  .strip > .lines > :first-child { margin-top: auto; }
-  .strip > .lines > .said:not(:last-child) .words { color: var(--ink-dim); }
+    .strip > .lines > .said:not(:last-child) .words { color: var(--ink-dim); }
   .strip > .probe { position: absolute; inset: .55rem 1.75rem auto; height: 0; visibility: hidden; }
 
   /* the stores as today's rows: the name, how much of what it holds, the rate; when it is full or out under them */
