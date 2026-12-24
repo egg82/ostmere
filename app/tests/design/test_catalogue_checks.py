@@ -158,3 +158,12 @@ def test_a_value_with_no_words() -> None:
     left = tuple(s for s in made.screens if s.id not in ("value:feed=all", "value:city_first=true"))
     problems = "\n".join(checks.worded(replace(made, screens=left)))
     assert "no words for feed_post=all" in problems and "no words for city_first=True" in problems
+
+
+def test_heard_is_of_the_scenes_who() -> None:
+    made = compiled()
+    beat = next(b for b in made.beats.values() if b.heard)
+    other = next(p for p in made.people if p not in beat.who)
+    planted = replace(made, beats={**made.beats, beat.id: replace(beat, heard=(*beat.heard, other))})
+    assert found(checks.stood, planted, str(beat.id))
+    assert not list(checks.stood(made))
