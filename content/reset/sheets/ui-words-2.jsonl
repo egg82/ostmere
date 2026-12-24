@@ -214,7 +214,7 @@
 {"id": "odds_sure", "kind": "state", "text": "certain", "where": "cards", "serves": "SC29", "from": "new"}
 {"id": "result", "kind": "state", "text": "What happened", "where": "when a job ends", "serves": "SC31", "from": "new"}
 {"id": "retired", "kind": "state", "text": "No longer done", "where": "mix rows", "serves": "SC43", "from": "new"}
-{"id": "retired_mix", "kind": "state", "text": "{card} is no longer done, so this mix can't run.", "where": "cards", "serves": "SC43", "from": "new"}
+{"id": "retired_mix", "kind": "state", "text": "{card} is no longer done, so this mix can't run. Take it out and the mix runs again.", "where": "cards", "serves": "SC43", "from": "new"}
 {"id": "mix_moved", "kind": "state", "text": "This mix was changed somewhere else while you were editing it.", "where": "mix editor", "serves": "SC39", "from": "new"}
 {"id": "keep_mine", "kind": "button", "text": "Keep mine", "where": "mix editor", "serves": "SC39", "from": "new"}
 {"id": "use_saved", "kind": "button", "text": "Use the saved one", "where": "mix editor", "serves": "SC39", "from": "new"}
@@ -288,6 +288,9 @@
 {"id": "rate_rest", "kind": "state", "text": "Other changes", "where": "head and stores, the last row under a store's rate, for what the named rows don't add up to; not there when that is nothing", "serves": "SC46", "from": "new"}
 {"id": "not_counted", "kind": "state", "text": "Not counted yet", "where": "head and stores", "serves": "SC47", "from": "new"}
 {"id": "level", "kind": "state", "text": "level {n}", "where": "skill page", "serves": "SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.skill.level"}
+{"id": "skill_faster", "kind": "state", "text": "Level {n}: its work goes a tenth faster", "where": "a skill's row on the town's page, what the next level brings; not shown for a level with `same_pace`", "serves": "SC3", "from": "new"}
+{"id": "skill_top", "kind": "state", "text": "As high as it goes for now", "where": "a skill's row on the town's page, at its top, in place of what the next level brings", "serves": "SC3", "from": "new"}
+{"id": "skill_cards", "kind": "state", "text": "Goes up with {cards}", "where": "a skill's row on the town's page; {cards} is the names of the cards on screen that train it", "serves": "SC3", "from": "new"}
 {"id": "new_pages", "kind": "state", "text": "{n} new pages", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "new_page", "kind": "state", "text": "1 new page", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "new_entry", "kind": "state", "text": "New", "where": "Book", "serves": "SC51", "from": "new"}
