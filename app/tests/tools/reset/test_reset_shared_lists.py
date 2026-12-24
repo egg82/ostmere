@@ -78,6 +78,17 @@ def test_a_crew_with_no_name_and_a_name_with_no_crew_are_found() -> None:
     assert list(fields.crews(SHEETS, named)) == ["ui-words: crew:party is the name of no crew with a row", "ui-words: crew:road is missing"]
 
 
+def test_a_card_with_no_upside_and_an_upside_that_is_wrong_are_found() -> None:
+    ui = shared(ROOT, "ui-words")
+    assert list(fields.upsides(SHEETS, ui)) == []
+    row = next(w for w in ui if w["kind"] == "upside" and w["id"] == "larder_floor")
+    others = [w for w in ui if w is not row]
+    assert list(fields.upsides(SHEETS, others)) == ["ui-words: the upside of larder_floor is missing"]
+    assert list(fields.upsides(SHEETS, [*ui, {**row, "id": "cut_wood"}])) == ["ui-words: the upside of cut_wood is for no card that has one"]
+    assert list(fields.upsides(SHEETS, [*ui, row])) == ["ui-words: larder_floor has more than one upside"]
+    assert list(fields.upsides(SHEETS, [*others, {**row, "text": "x" * 41}])) == ["ui-words: the upside of larder_floor is over 40 characters"]
+
+
 def test_a_person_left_as_before_with_nothing_before_is_found() -> None:
     sheets = copy.deepcopy(SHEETS)
     first: Record = next(p for p in reversed(sheets[0]["people"]) if p["day"])
