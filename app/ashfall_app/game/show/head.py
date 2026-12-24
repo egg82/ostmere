@@ -31,7 +31,7 @@ def goal(d: Desk) -> str | None:
     latest = max((line.stretch for line in wrote), key=lambda s: order[s], default=None)
     said = next((line for line in wrote if line.stretch == latest and speaks(line, d.facts)), None)
     if _past_edge(d) is not None and (said is None or all(fact is not Fact.OPEN for fact, _ in said.when.reads)):
-        return d.words.own["edge_goal"]
+        return d.words.own["state:edge_goal"]
     return None if said is None else d.text(said) or None
 
 
@@ -46,8 +46,8 @@ def end(d: Desk) -> EndView | None:
     edge, story = _past_edge(d), d.real.story
     if edge is None or edge in d.real.page.looked.ends or story.landed or any(s.lines for s in story.unshown):
         return None
-    lines = tuple(Spoken(LineKey(name), d.words.own[name], Voice.TELLING, None, None, None, False, None, ()) for name in ("edge_1", "edge_2"))
-    return EndView(lines, d.words.own["edge_button"], d.words.own["edge_title"], edge)
+    lines = tuple(Spoken(LineKey(name), d.words.own[f"state:{name}"], Voice.TELLING, None, None, None, False, None, ()) for name in ("edge_1", "edge_2"))
+    return EndView(lines, d.words.own["button:edge_button"], d.words.own["heading:edge_title"], edge)
 
 
 def season(d: Desk) -> SeasonView | None:

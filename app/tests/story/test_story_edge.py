@@ -4,6 +4,7 @@ from dataclasses import replace
 
 import pytest
 
+from ashfall_app import main
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Not
 from ashfall_app.design.ids import PersonId, StretchId
@@ -71,7 +72,8 @@ def test_en159_a_stretch_opened_before_the_edge_moved_back_stays_open_and_ends()
     assert TWO_ID in back.story.opened and TWO_ID in back.story.ended
 
 
-WORDS = {name: f"the {name}" for name in ("edge_title", "edge_1", "edge_2", "edge_button", "edge_goal")}
+WORDS = {name: "the " + name.partition(":")[2] for name in
+         ("heading:edge_title", "state:edge_1", "state:edge_2", "button:edge_button", "state:edge_goal")}
 
 
 def shown(edge: StretchId | None, asks: bool = False, two_ends: Condition | None = None) -> Catalogue:
@@ -143,3 +145,10 @@ def test_en159_a_save_from_before_the_end_screen_loads() -> None:
     doc = json.loads(encode(look(new(made), made, 1).save))
     del doc["page"]["looked"]["ends"]
     assert view(decode(json.dumps(doc)), made).end is not None
+
+
+def test_en159_the_sheets_have_the_end_screens_words_and_the_setting_names_a_stretch_of_theirs(made: Catalogue) -> None:
+    assert set(WORDS) <= {s.id for s in made.screens if s.kind == "ui-words"}
+    assert main.EDGE is None or main.EDGE in {s.id for s in made.stretches}
+    ids = [s.id for s in made.stretches]
+    assert replace(made, edge=StretchId("i-4")).beyond == set(ids[ids.index(StretchId("i-4")) + 1:]) != set()
