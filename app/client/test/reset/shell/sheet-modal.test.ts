@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { payload, wait, type Page } from "../page";
 import { fakeDocument } from "../../fake-dom";
 import type { Wire } from "../../../src/api/reset";
-import { at, row, send, sheet, tap, up } from "./tiles";
+import { at, row, send, sheet, tap, up } from "../work/tiles";
 
 const scene = payload<Wire["Shown"]>("scene_day").view.scene;
 const open = (p: Page): boolean[] => p.root.querySelectorAll("dialog").filter((d) => d.open).map((d) => d.modal);
