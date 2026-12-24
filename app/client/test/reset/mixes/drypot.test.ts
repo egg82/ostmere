@@ -10,7 +10,7 @@ import { payload } from "../page";
 
 const { view } = payload<Wire["Shown"]>("quiet");
 const at = view.at;
-const ctx = { now: () => at, word: (id: string) => id } as unknown as ScreenContext;
+const ctx = { now: () => at, word: (id: string) => id } as ScreenContext;
 const cap = 43_200_000;
 const store = (untimed: boolean, rate: number, value: number, times: { fills_at?: number; empties_at?: number } = {}): Wire["Store"] => ({
   ...view.stores.find((s) => s.now)!, cap, rated: true, untimed, fills_at: null, empties_at: null, ...times,
@@ -32,5 +32,8 @@ assert.deepEqual([lasts(ctx, store(true, -1000, 0))?.shape, lasts(ctx, store(tru
 assert.deepEqual([until(store(true, -1000, 0)), until(store(true, 1000, cap))], ["store_empty", "full"]);
 // a changed mix
 const s = falling(true);
-const after = { until_at: at + 86_400, stores_after: [{ store: s.store, rate: -2000, fills_at: null, empties_at: at + 1800 }] } as unknown as Wire["Preview"];
+const after: Wire["Preview"] = {
+  kind: "preview", until_at: at + 86_400, bar: view.bar, landings: [], goals: [], rows_full: [],
+  stores_after: [{ store: s.store, rate: -2000, fills_at: null, empties_at: at + 1800 }],
+};
 assert.equal(until(s, after), "empties");
