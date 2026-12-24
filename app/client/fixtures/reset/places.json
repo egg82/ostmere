@@ -2208,11 +2208,11 @@
    },
    {
     "word": "rule_under",
-    "text": "When {store} is under {n}, until it's back to {m}: {mix}"
+    "text": "Under {n} {store}, until {m}: {mix}"
    },
    {
     "word": "rule_over",
-    "text": "When {store} reaches {n}, until it's down to {m}: {mix}"
+    "text": "{n} or more {store}, until down to {m}: {mix}"
    },
    {
     "word": "rule_season",

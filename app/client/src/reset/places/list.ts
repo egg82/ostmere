@@ -30,7 +30,9 @@ export function placesTab(ctx: TabContext): Screen & { fresh(view: View): number
     up?.screen.draw(view);
     map.draw(view);
     ways.draw(view);
-    rows = keyed(list, view.places, (p) => p.place, rows, (p) => {
+    // the finished stand last: each takes a whole line, which among the others would break their row
+    const listed = [...view.places].sort((a, b) => Number(a.became !== null) - Number(b.became !== null));
+    rows = keyed(list, listed, (p) => p.place, rows, (p) => {
       const button = el("button", "place-row");
       button.type = "button";
       button.dataset["place"] = p.place;

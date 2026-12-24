@@ -82,12 +82,14 @@ def change(times: Fraction) -> str:
 
 def skills(d: Desk, cards: tuple[CardView, ...]) -> tuple[SkillView, ...]:
     """In the opening each shows by its own record there (SC3); later by its `screen` record, or with none, from the first card on
-    screen that trains it or asks for a level of it."""
+    screen that trains it or asks for a level of it, and on from then when that card is done."""
     trains: dict[SkillId, list[CardId]] = {}
     for card in d.cards:
         if not card.lesson and (skill := skill_of(card, d.facts)):
             trains.setdefault(skill, []).append(card.id)
     asked = {skill for card in cards for skill in (*asked_skills(d, card.card), *((SkillId(card.unmet_link.id),) if card.unmet_link else ()))}
+    done = (d.catalogue.cards[card] for card, state in d.save.economy.cards.items() if state.stage and card in d.catalogue.cards)
+    trained = {skill for card in done if not card.lesson and (skill := skill_of(card, d.facts))}
     records = {s.id: s.when for s in d.catalogue.screens if s.kind == "screen"}
 
     def shows(skill: SkillId) -> bool:
@@ -95,9 +97,9 @@ def skills(d: Desk, cards: tuple[CardView, ...]) -> tuple[SkillView, ...]:
             opens = d.catalogue.opens.skills.get(skill)
             return opens is not None and d.facts.holds(opens)
         when = records.get(f"skill_{skill}")
-        return skill in trains or skill in asked if when is None else d.facts.holds(when)
+        return skill in {*trains, *asked, *trained} if when is None else d.facts.holds(when)
 
-    every = dict.fromkeys((*d.catalogue.opens.skills, *sorted({*trains, *asked, *d.save.economy.skills})))
+    every = dict.fromkeys((*d.catalogue.opens.skills, *sorted({*trains, *asked, *trained, *d.save.economy.skills})))
     shown = [skill for skill in every if shows(skill) and d.words.own.get(f"skill:{skill}")]
     economy = d.at.town.economy
     seen = replace(economy, skills={s: had for s, had in economy.skills.items() if s in shown})

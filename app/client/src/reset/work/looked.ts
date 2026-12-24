@@ -9,6 +9,10 @@ export type Change = Card["changes"][number];
  *  row counts them. */
 export const newsOf = (card: Card, opening: boolean): Change[] => card.changes.filter((c) => !opening || c !== "new_stage");
 
+/** Cards the server has been told of on any page, as the view sent them: no count has them, and the next view says it for itself. */
+const toldOf = new WeakSet<Card>();
+export const toldAlready = (card: Card): boolean => toldOf.has(card);
+
 export class Looked {
   private readonly marks = new Map<string, Set<Change>>();
   private readonly seen = new Set<string>();
@@ -60,7 +64,7 @@ export class Looked {
 
   /** How many of the cards there are now, on the page as `shows` has it, are still to be looked at. */
   fresh(shows: (card: string) => boolean = () => true): number {
-    return (this.from ?? []).filter((c) => this.marks.has(c.card) && !this.told.has(c.card) && shows(c.card)).length;
+    return (this.from ?? []).filter((c) => this.marks.has(c.card) && !this.told.has(c.card) && !toldOf.has(c) && shows(c.card)).length;
   }
 
   /** `top` is what has to be on screen, whole, for the card to have been seen. */
@@ -85,9 +89,11 @@ export class Looked {
     const news = cards.filter((c) => this.marks.has(c) && !this.told.has(c));
     if (news.length === 0) return;
     for (const c of news) { this.told.add(c); this.telling.add(c); }
+    const sent = (this.from ?? []).filter((c) => news.includes(c.card));
+    for (const c of sent) toldOf.add(c);
     // one that doesn't arrive leaves the mark up for the next visit, and it is told again then
     const { actions } = this.ctx;
-    actions.look({ card_ids: news }).catch(() => { for (const c of news) this.told.delete(c); })
+    actions.look({ card_ids: news }).catch(() => { for (const c of news) this.told.delete(c); for (const c of sent) toldOf.delete(c); })
       .then(() => actions.answered()).then(() => { for (const c of news) this.telling.delete(c); });
   }
 }

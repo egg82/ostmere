@@ -1,7 +1,7 @@
 // A new rule (SC75): a store, a side of a level, where it lets go and what it does, put in before the "otherwise" rule.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
-import { FakeEvent, type FakeEl } from "../../fake-dom";
+import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
 import { changed, page, wait, type Page } from "../page";
 
 const Q = 3_600_000;
@@ -71,3 +71,15 @@ assert.deepEqual(await added(none), all([{ kind: "mix", when: stored(false, 1, 1
 const full = await opened(Array.from({ length: 200 }, () => OTHER));
 assert.equal(full.root.querySelector(".rule-make"), null);
 assert.equal(one(full, ".rule-new").textContent, "There's no room for another rule.");
+
+// after Add the keyboard is on the new rule
+const added2 = await opened([WET, OTHER]);
+added2.server.act = (body) => {
+  const { rules } = body.action as Extract<typeof body.action, { kind: "set_rules" }>;
+  return added2.server.open().then((got) => changed(got, (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, rules })) })));
+};
+press(one(added2, ".rule-make"));
+put(added2, ".rule-level", "2");
+await added(added2);
+assert.equal(added2.root.querySelectorAll(".rule-row").length, 3);
+assert.equal(fakeDocument.activeElement, added2.root.querySelectorAll(".rule-row")[1]);

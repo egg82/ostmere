@@ -81,7 +81,10 @@ export class CardRow {
     setText(this.name, card.name);
     setText(this.sheetName, card.name);
     this.more.setAttribute("aria-label", `${ctx.word("more")}: ${card.name}`);
-    this.count.replaceChildren(...countOf(ctx, card, changes));
+    const count = countOf(ctx, card, changes);
+    // a mark with no count of its own stands in the name, so that it wraps with the last word
+    if (count[0] === "") this.name.append(...count.slice(1));
+    this.count.replaceChildren(...(count[0] === "" ? [] : count));
     for (const line of [this.upside, this.good]) {
       setText(line, card.upside ?? "");
       line.hidden = card.upside === null;
@@ -98,7 +101,11 @@ export class CardRow {
     this.result.hidden = this.result.childElementCount === 0;
     if (!this.result.hidden) this.upside.hidden = true;
     this.needs.hidden = !this.result.hidden || this.needs.childElementCount === 0;
-    setText(this.foot, footOf(ctx, view, card));
+    // a phone's row is narrow at its end: that nobody is on it stands under the name, and the sheet has it whole
+    const idle = isRow() && card.nobody_on;
+    if (idle) { setText(this.upside, ctx.word("nobody_on")); this.upside.hidden = false; }
+    this.upside.classList.toggle("idle", idle);
+    setText(this.foot, idle ? "" : footOf(ctx, view, card));
     this.top.setAttribute("aria-disabled", String(!can && !isRow()));   // a row that can't start opens its sheet
     for (const s of STATES) this.node.classList.toggle(s, s === state);
     this.node.classList.toggle("by-mix", hue !== null);
