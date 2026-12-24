@@ -20,7 +20,8 @@ from .cardlife.sick import nobody_left
 from .hands.gives import an_hour, shared
 from .limits.pools import pool_left
 from .needs.felt import by_hand, filling, with_work
-from .plan import HOURS, Plan, shares_in
+from .limits.kinds import shares_in
+from .plan import HOURS, Plan
 from .settling.counts import count_of
 from .settling.signs import signed
 from .skills.tops import faster

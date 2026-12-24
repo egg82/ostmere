@@ -9,10 +9,11 @@ from ..design.compile.heaps import on_heap
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId
 from .cardlife.odds import built
-from .hands.hours import cost_in_hours, is_less
+from .hands.hours import HAND_HOURS, cost_in_hours, is_less
 from .hands.gives import handed
 from .limits.later import LATER, POOLS
-from .plan import AMOUNTS, CAPS, HAND_HOURS, HOURS, NO_STORE, fires, plan_of, spoils, starts, town_stores
+from .limits.kinds import NO_STORE, fires, spoils, starts
+from .plan import AMOUNTS, CAPS, HOURS, plan_of, town_stores
 from .settling.counts import COUNTS
 
 RUNS = {*HOURS, Per.HAND_HOUR}

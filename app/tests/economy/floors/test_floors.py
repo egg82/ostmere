@@ -16,7 +16,7 @@ from ashfall_app.economy.stores import cap
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE, units
 from tests.economy.small import DAY, HOUR, OPEN, begun, card, rate, small, there, through
-from tests.economy.test_nights import a_day
+from tests.economy.nights.test_nights import a_day
 from tests.economy.test_spoiling import spoils
 from tests.economy.towns import holding
 

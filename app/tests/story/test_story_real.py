@@ -16,7 +16,7 @@ from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.visits import visit
 from ashfall_app.story.state import HANDED
-from tests.economy.test_raids import HUNG, nights
+from tests.economy.nights.test_raids import HUNG, nights
 from tests.economy.towns import holding
 from tests.game.past_opening import past_opening
 from tests.story.small import World, look, names, new

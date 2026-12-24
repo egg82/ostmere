@@ -8,7 +8,7 @@ from ashfall_app.design.effects import Do, Effect, On, Per
 from ashfall_app.design.ids import EffectId
 from ashfall_app.economy.steps import dawn
 from tests.economy.small import DAY, OPEN, rate, small, there
-from tests.economy.test_nights import a_day
+from tests.economy.nights.test_nights import a_day
 from tests.economy.towns import facts_of, holding
 
 STILL = Atom(Fact.STATE, "season", Op.IS, "still")

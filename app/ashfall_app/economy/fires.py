@@ -13,7 +13,8 @@ from ..design.effects import Effect
 from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift
 from .food import is_food
-from .plan import starts, town_stores
+from .limits.kinds import starts
+from .plan import town_stores
 from .settling.signs import signed
 from .shares import WHOLE
 from .state import CardState, Economy, Trip

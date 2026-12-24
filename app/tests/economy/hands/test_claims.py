@@ -13,7 +13,7 @@ from ashfall_app.design.ids import PLAYER, EffectId, PersonId
 from ashfall_app.design.parts.after import After
 from ashfall_app.economy.changes import pay
 from ashfall_app.economy.hands.hours import cost_in_hours, hours
-from ashfall_app.economy.night import Dawned, passed
+from ashfall_app.economy.nights.night import Dawned, passed
 from ashfall_app.economy.plan import NIGHTFALL, plan_of
 from ashfall_app.economy.state import CardShare, Day, Economy, Mix
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId

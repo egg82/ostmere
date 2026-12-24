@@ -7,7 +7,7 @@ from ashfall_app.design.effects import CardTarget, Effect, Event, Per, StateTarg
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PLAYER, EffectId, PersonId, StateId
 from ashfall_app.economy.hands.claims import parts_of
-from ashfall_app.economy.night import Dawned, passed
+from ashfall_app.economy.nights.night import Dawned, passed
 from ashfall_app.economy.state import Economy
 from tests.economy.hands.test_claims import ME, takes
 from tests.economy.small import DAY, OPEN, Played, begun, small
