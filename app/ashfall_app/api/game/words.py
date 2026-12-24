@@ -39,6 +39,13 @@ class Line(Wire):
     links: list[Link]
 
 
+class TalkLine(Line):
+    """A line of this visit's talk."""
+
+    unheard: bool
+    """The page hasn't said it has shown it."""
+
+
 class HomeLine(Line):
     """A line of the coming-home scene."""
 

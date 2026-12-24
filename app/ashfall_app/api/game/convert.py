@@ -11,7 +11,7 @@ from .answers import BookShown
 from .convert_days import bar, bill, day, mix, row
 from .convert_drawn import people, picture, places, sheet, sound
 from .convert_work import answers, card
-from .convert_words import book_marks, chapter, end, ended, home_line, line, link, note, revision, scene
+from .convert_words import book_marks, chapter, end, ended, home_line, line, link, note, revision, scene, talk_line
 from .names import Names
 
 
@@ -23,7 +23,7 @@ def wire_view(v: View) -> view.View:
                                                            tallies=[around.Count(have=h, of=n) for h, n in v.goal_counts]),
         landings=landings(n, v.landings), season=_season(v.season) if v.season else None, home=[home_line(s) for s in v.home],
         scene=scene(n, v.scene) if v.scene else None,
-        end=end(v.end) if v.end else None, ended=[ended(n, e) for e in v.ended], top_line=line(v.top_line) if v.top_line else None, talk=[line(s) for s in v.talk],
+        end=end(v.end) if v.end else None, ended=[ended(n, e) for e in v.ended], top_line=line(v.top_line) if v.top_line else None, talk=[talk_line(s) for s in v.talk],
         notes=[note(x) for x in v.notes], questions=_questions(n, v), changeable=_changeable(n, v),
         cards=[card(n, c) for c in v.cards], stores=[_store(n, v, i) for i, s in enumerate(v.stores) if not s.camp], skills=_skills(n, v),
         queued=[row(n, r) for r in v.queue.rows], queued_on=v.queue.on, bar=bar(n, v.day), days=[day(n, d) for d in v.days], mixes=[mix(n, m, v.greyed_mixes.get(m.id)) for m in v.mixes],

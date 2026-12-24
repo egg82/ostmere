@@ -9,6 +9,7 @@ import { TOWN } from "../places/page";
 import { Visits } from "../places/visits";
 import { Lightings } from "../scene/lightings";
 import { Asking } from "../questions/asking";
+import { Sight } from "../talk/sight";
 import { Notes } from "../talk/notes";
 import type { Actions } from "./actions";
 import { AsItWas } from "./asitwas";
@@ -64,7 +65,7 @@ export class Shell {
     this.ctx = {
       feedback: new FeedbackSheet(send, (id) => this.ctx.word(id)),
       device: new DeviceSheet(account, (id, blanks) => this.ctx.word(id, blanks)),
-      actions, art, asking, fresh: new Opened(actions), lightings: new Lightings(clock), last: new Last(), visited: cameBack(), trail: new Trail(), notes: new Notes(press), press,
+      actions, art, asking, fresh: new Opened(actions), lightings: new Lightings(clock), last: new Last(), sight: new Sight(), visited: cameBack(), trail: new Trail(), notes: new Notes(press), press,
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");
         return wordIn(this.shown, id, blanks);

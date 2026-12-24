@@ -1970,6 +1970,34 @@ export interface components {
             store: components["schemas"]["Id"];
             level_units: components["schemas"]["Units"];
         };
+        /**
+         * TalkLine
+         * @description A line of this visit's talk.
+         */
+        TalkLine: {
+            line: components["schemas"]["Id"];
+            text: components["schemas"]["Words"];
+            voice: components["schemas"]["Voice"];
+            /** @description The speaker, for `person` alone. */
+            person: components["schemas"]["Id"] | null;
+            /** @description What the speaker is called as this is said. It can change within a scene. */
+            name: components["schemas"]["Words"] | null;
+            face: components["schemas"]["Id"] | null;
+            /**
+             * Struck
+             * @description Drawn struck through, and a screen reader is told so.
+             */
+            struck: boolean;
+            /** @description Null: any tap goes on. "Show the rest" stops here otherwise. */
+            tap: components["schemas"]["TapOn"] | null;
+            /** Links */
+            links: components["schemas"]["Link"][];
+            /**
+             * Unheard
+             * @description The page hasn't said it has shown it.
+             */
+            unheard: boolean;
+        };
         /** TapEntry */
         TapEntry: {
             /**
@@ -2080,7 +2108,7 @@ export interface components {
              * Talk
              * @description Two at most and a nag or a raid line, all drawn alike and never in front of a scene or a question.
              */
-            talk: components["schemas"]["Line"][];
+            talk: components["schemas"]["TalkLine"][];
             /** Notes */
             notes: components["schemas"]["Note"][];
             /**

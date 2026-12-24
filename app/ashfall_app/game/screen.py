@@ -11,7 +11,7 @@ from ..economy.steps import Landing
 from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
-from .told import CampView, ComingView, EndedView, EndView, FeltView, HomeSpoken, Link, NoteView, OpenView, PartView, SceneView, SeasonView, Spoken
+from .told import CampView, ComingView, EndedView, EndView, FeltView, HomeSpoken, Link, NoteView, OpenView, PartView, SceneView, SeasonView, Spoken, TalkSpoken
 from .views.choices import CardView, QuestionView
 from .work import DayView, GuardView, Named, QueueView, ScreenView
 
@@ -157,7 +157,7 @@ class View:
     ended: tuple[EndedView, ...]
     top_line: Spoken | None
     """The last scene's last line, while it came after every card's words: the top of the opening's work page."""
-    talk: tuple[Spoken, ...]
+    talk: tuple[TalkSpoken, ...]
     """This visit's talk, nag and raid lines. Nothing says which is which, because they look the same (SC49)."""
     notes: tuple[NoteView, ...]
     book: tuple[PartView, ...]

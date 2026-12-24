@@ -48,6 +48,11 @@ assert.deepEqual(told, [["a", "b"]]);
 await again(p, v);
 await see();
 assert.deepEqual(told, [["a", "b"]], "told twice");
+// an answer that still owes them is believed over what the tab has sent
+await again(p, view([end(5, ["a", "b"])]));
+await see();
+assert.deepEqual(told, [["a", "b"], ["a", "b"]], "the server's next answer is not believed");
+told.pop();
 // the same lines at the end of a later job are
 await again(p, view([end(9, ["a", "b"])]));
 await see();
@@ -78,7 +83,10 @@ assert.deepEqual(told, [["a", "b"]]);
 const opening = (vv: View): View => ({ ...vv, opened: { open_parts: [], open_skills: [] } });
 v = opening(view([end(5, ["a"])]));
 p = await up(v);
+assert.deepEqual(told, [], "reported for being in the page");
+await see();
 await again(p, v);
+await see();
 assert.deepEqual(told, [["a"]]);
 
 // an unread end stays listed after a newer one; a read one doesn't, and the opening lists as before

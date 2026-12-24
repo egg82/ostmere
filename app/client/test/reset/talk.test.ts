@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import { fakeDocument, type FakeEl } from "../fake-dom";
-import { page, payload, wait, type Page } from "./page";
+import { page, payload, wait, watching, type Page } from "./page";
 
 type Shown = Wire["Shown"];
 const hard = payload<Shown>("talk/hard");
@@ -29,10 +29,12 @@ one(p, ".question-row").click();
 assert.ok(p.root.querySelector(".question-screen"), "the question isn't up");
 assert.equal(all(p, ".talk-line").length, 0, "talk on a question screen");
 
-// what was on screen is told once, all together
+// what comes into view together is told once, all together
 {
+  watching.length = 0;
   const told: string[][] = [];
   p = await page(["talk/hard"], (s) => { const look = s.look; s.look = (r) => { if (r.talk_ids?.length) told.push(r.talk_ids); return look(r); }; });
+  for (const w of watching) { const lines = [...w.on].filter((n) => n.querySelector(".talk-line")); if (lines.length > 0) w.sees(...lines); }
   one(p, '[data-tab="town"]').click();
   assert.deepEqual(told, [hard.view.talk.map((l) => l.line)]);
 }

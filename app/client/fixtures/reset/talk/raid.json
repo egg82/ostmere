@@ -50,7 +50,8 @@
       "id": "l1",
       "words": "the mill"
      }
-    ]
+    ],
+    "unheard": true
    },
    {
     "line": "xt2",
@@ -61,7 +62,8 @@
     "face": "face_p03",
     "struck": false,
     "tap": null,
-    "links": []
+    "links": [],
+    "unheard": true
    }
   ],
   "notes": [],

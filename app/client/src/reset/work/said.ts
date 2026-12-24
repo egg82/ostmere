@@ -47,11 +47,10 @@ export function saidList(ctx: ScreenContext): { node: HTMLElement; draw(view: Vi
   });
   let saying = "";
 
-  /** A job's one short line has had its turn once the room is on screen, whether it is in it or newer words have its place. A longer
-   * one is reported by the screen that told it. */
+  /** A job's one short line has had its turn once the room has been in view, whether it is in it or newer words have its place. A
+   * longer one is reported by the screen that told it. */
   const report = (view: View): void => {
-    if (!node.isConnected || document.visibilityState === "hidden") return;
-    ctx.last.report(ctx.actions, view.ended.filter((e) => e.unheard && e.lines.length === 1 && ctx.fits(view, [e])));
+    ctx.sight.watch("room", ctx.actions, new Map([[node, view.ended.filter((e) => e.unheard && e.lines.length === 1 && ctx.fits(view, [e]))]]));
   };
 
   return {
