@@ -62,7 +62,10 @@ export class Deck {
     this.since = slots.waits(wanted) ? since : null;
     if (this.since !== null) this.late = window.setTimeout(this.again, wait);
     const steady = keepStill(this.page, this.rows, (id) => opened && slots.has(id));   // none as the page is opened
-    const next = rekey(Array.from(stand.values()).flat(), (id) => id, this.rows, (id) => new CardRow(ctx, looked, id));
+    const order = Array.from(stand.values()).flat();
+    // a dialog taken off the page tells nobody it closed, and its layer would swallow the next Back
+    for (const [id, row] of this.rows) if (!order.includes(id)) row.shut();
+    const next = rekey(order, (id) => id, this.rows, (id) => new CardRow(ctx, looked, id));
     for (const [id, row] of this.rows) if (!next.has(id)) looked.drop(row.top);
     for (const [id, row] of next) if (!this.rows.has(id)) looked.follow(row.top);
     this.rows = next;
