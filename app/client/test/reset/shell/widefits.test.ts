@@ -9,10 +9,13 @@ import { page, payload, wait, type Page } from "../page";
 let wide = true;
 const turns: (() => void)[] = [];
 /** The box of the picture: 600 px wide, 200 px high. */
-Object.defineProperties(FakeEl.prototype, { clientWidth: { get: () => 600 }, clientHeight: { get: () => 200 } });
-(FakeEl.prototype as unknown as { getBoundingClientRect(): object }).getBoundingClientRect = function (this: FakeEl) {
-  return { height: this.className.includes("goal-bar") ? 100 : this.className.includes("head-tiles") ? 10 : 0, top: 0, bottom: 0, left: 0, width: 0 };
-};
+Object.defineProperties(FakeEl.prototype, {
+  clientWidth: { get: () => 600 },
+  clientHeight: { get: () => 200 },
+  getBoundingClientRect: { value(this: FakeEl) {
+    return { height: this.className.includes("goal-bar") ? 100 : this.className.includes("head-tiles") ? 10 : 0, top: 0, bottom: 0, left: 0, width: 0 };
+  } },
+});
 const observers: (() => void)[] = [];
 Object.assign(globalThis, { ResizeObserver: class { constructor(private readonly run: () => void) { observers.push(run); } observe(): void { /* run by hand */ } disconnect(): void { /* nothing */ } } });
 
