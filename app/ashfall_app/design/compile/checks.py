@@ -31,6 +31,7 @@ def after_scenes(made: Catalogue) -> Iterator[str]:
     """Only a card's stage or outcome brings scenes to play after, and what is said on one side of them has all its versions there."""
     for where, lines in made.lines.items():
         after = [line for line in lines if line.after_scene]
+        yield from (f"{line.id}: after_scene, and it has sets, which would hold before it is read" for line in after if line.sets)
         card = next((where.partition(mark)[0] for mark in "@=" if not isinstance(where, Slot) and mark in where), None)
         if card not in made.cards:
             yield from (f"{line.id}: after_scene, and it is no line of a card's stage or outcome" for line in after)

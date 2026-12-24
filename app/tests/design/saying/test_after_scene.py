@@ -5,7 +5,7 @@ import pytest
 
 from ashfall_app.design.compile.checks import after_scenes
 from ashfall_app.design.records import Slot
-from tests.story.small import card, catalogue, line, outcome
+from tests.story.small import card, catalogue, line, outcome, sets, state
 
 
 @pytest.mark.parametrize("where", ["job@1", "job=won"])
@@ -24,3 +24,10 @@ def test_versions_of_one_line_that_differ_are_refused() -> None:
 def test_a_line_of_anything_else_is_refused(where: Slot | str) -> None:
     lines = (replace(line("a", where), after_scene=True),)
     assert [fault.split(":")[0] for fault in after_scenes(catalogue(cards=(card("job"),), lines=lines))] == ["a"]
+
+
+def test_a_line_that_plays_after_its_scene_sets_nothing() -> None:
+    """What it set would hold before anybody had read it."""
+    lines = (replace(line("a", "job@1", sets=sets(told=True)), after_scene=True), line("b", "job@1", 2, sets=sets(told=True)))
+    made = catalogue(cards=(card("job"),), states=(state("told"),), lines=lines)
+    assert [fault.split(":")[0] for fault in after_scenes(made)] == ["a"]
