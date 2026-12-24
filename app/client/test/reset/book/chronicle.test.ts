@@ -38,7 +38,8 @@ Object.defineProperties(FakeEl.prototype, {
     },
   },
 });
-const box = (p: Page): FakeEl & { scrollTop: number; scrollHeight: number } => one(p, ".chron-all") as never;
+type Box = FakeEl & { scrollTop: number; scrollHeight: number; tabIndex: number };
+const box = (p: Page): Box => one(p, ".chron-all") as Box;
 const atEnd = (p: Page): boolean => box(p).scrollTop === box(p).scrollHeight - BOX;
 /** How far under the box's top a day's heading stands. */
 function under(p: Page, day: string): number {
@@ -116,7 +117,7 @@ await wait(20);
 assert.ok(days(p).length < 6, `${days(p).length} days at once`);
 assert.equal(days(p).at(-1), "said_29");
 assert.ok(atEnd(p));
-assert.equal((box(p) as unknown as HTMLElement).tabIndex, 0);
+assert.equal(box(p).tabIndex, 0);
 
 // scrolled up, the day before comes, and what is on screen doesn't move, however late the answer and whatever was scrolled since
 h.slow = true;
