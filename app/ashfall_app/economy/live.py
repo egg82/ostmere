@@ -72,6 +72,13 @@ class LiveFacts(KeptFacts):
         self.changed(*told)
         return tuple(told)
 
+    def stood(self, cards: tuple[CardId, ...]) -> tuple[Name, ...]:
+        """These standing cards have their first hands. The names that this changes."""
+        told: dict[Name, int] = {(Fact.STAGE, card): 1 for card in cards}
+        self.under.gone.update(told)
+        self.changed(*told)
+        return tuple(told)
+
     def changed(self, *names: Name) -> None:
         if names:
             self.stands = object()

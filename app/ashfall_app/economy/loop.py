@@ -91,6 +91,8 @@ class Loop:
         """What a card that started afresh, went over to another or sent its people out has changed. The facts must be read again."""
         self.turned = False
         """One of the `watched` counts has changed, for the story to see before anything else moves."""
+        self.stood: tuple[Name, ...] = ()
+        """The stages of the standing cards that hands have come to since the loop began. The loop's own facts have them already."""
         self.left: tuple[Name, ...] = ()
         """Who has gone out on what since the facts were read. The loop's own facts have it already."""
         self._last: tuple[object, Instant] | None = None
@@ -118,6 +120,7 @@ class Loop:
         for _ in range(ROUNDS):
             told = self.live.count(counts(Seen(at.town, at.table, at.full, at.workers, at.day)))
             noted = _noted(at)
+            self.stood += self.live.stood(tuple(c for c, s in noted.cards.items() if s.stage and not state_of(self.economy, c).stage))
             if not told and noted == self.economy:
                 self._last = self.live.stands, at
                 break
@@ -152,6 +155,8 @@ class Loop:
             at = self.now()
             if seen is not None:
                 seen(at)
+            if self.stood and watched is not None:
+                return None
             self.turned = any(self.live.counts[state] != value for state, value in before.items())
             if self.turned:
                 return None
@@ -250,14 +255,16 @@ def after(at: Instant, to: int) -> Economy:
 
 def _noted(at: Instant) -> Economy:
     """Who lives off what comes in, since when each store has been full, which states a level has set, and which rules a store has
-    set off."""
+    set off. A standing card that hands are on stands from now on: its stage is 1 and stays so (format.md, "Standing cards")."""
     economy = at.town.economy
+    cards = {card: replace(state_of(economy, card), stage=1) for card, hands in at.table.hands.items()
+             if hands and at.town.plan.catalogue.cards[card].standing and not state_of(economy, card).stage}
     short = [pause for store in at.caps if is_out(at.town, store) for pause in _paused(at, store)]
     parted = {store for store in at.caps if _parted(at, store, any(p.store == store for p in short))}
     tallies = {n: t for n, t in economy.tallies.items() if not n.startswith(FULL) and n not in at.town.plan.catalogue.levels}
     tallies |= {FULL + s: economy.tallies.get(FULL + s, economy.time) for s in sorted(at.full)}
     tallies |= kept(at.town, at.table)
-    return replace(economy, pauses=tuple(short), tallies=tallies, days=latched(economy), parted=frozenset(parted))
+    return replace(economy, pauses=tuple(short), tallies=tallies, days=latched(economy), parted=frozenset(parted), cards={**economy.cards, **cards})
 
 
 def _an_hour(at: Instant, store: StoreId) -> int:
