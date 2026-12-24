@@ -42,25 +42,28 @@ let p = await open(["place/hard"], worded);
 Object.assign(window, { umami: { track: (name: string, data: Record<string, unknown>) => { reported.push([name, data]); } } });
 
 // the card's place: the page of it, at its top; either Back is the card still open, as far down as it was
-head(p, "c03").click();
 for (const back of [phoneBack, () => button(p)]) {
+  head(p, "c03").click();
   scroll(300);
-  named(p, ".card-under", placeName("l1")).click();
+  named(p, ".sheet-at", placeName("l1")).click();
   await wait(10);
   assert.equal(title(p), placeName("l1"));
   assert.equal(scroll(), 0);
-  assert.equal(all(p, ".visit-page .card-under .way").length, 0, "a place's own page doesn't lead to itself");
+  assert.equal(all(p, ".visit-page .sheet-at .way").length, 0, "a place's own page doesn't lead to itself");
   await back();
   assert.equal(all(p, ".visit-page").length, 0);
-  assert.equal(head(p, "c03").getAttribute("aria-expanded"), "true");
+  assert.equal(head(p, "c03").getAttribute("aria-expanded"), "false", "Back doesn't open the sheet again");
   assert.equal(scroll(), 300);
 }
 
 // a word in the card, and a person on it
+head(p, "c03").click();
 named(p, ".card-words", "the quay").click();
 assert.equal(title(p), placeName("l2"));
 await button(p);
+head(p, "c03").click();
 named(p, ".on-it", person(c03.out[0]!.id)).click();
+await wait(10);   // the sheet's own history step lands before the next Back
 assert.equal(title(p), placeName("l1"), "a person's name is the page of where they are");
 await phoneBack();
 
@@ -68,8 +71,10 @@ await phoneBack();
 const stores = (): FakeEl => all(p, ".head-tile").find((t) => t.dataset["card"] === "stores")!;
 const price = c03.price[0]!;
 for (const back of [phoneBack, async (): Promise<void> => { one(p, ".head-back").click(); await wait(10); }]) {
+  head(p, "c03").click();
   scroll(200);
   named(p, ".price-name", price.name).click();
+  await wait(10);   // the sheet's own history step lands before the next Back
   assert.equal(stores().getAttribute("aria-expanded"), "true");
   assert.equal(one(p, ".head-back").hidden, false);
   scroll(20);
@@ -89,7 +94,8 @@ await wait(10);
 const q1 = hard.view.questions[0]!, l1 = q1.links[0]!;
 assert.equal(all(p, ".question-row .way").length, 0, "a row that is itself to tap has no link in it");
 scroll(150);
-named(p, ".card-under", placeName("l1")).click();
+head(p, "c03").click();
+named(p, ".sheet-at", placeName("l1")).click();
 await wait(10);
 one(p, ".visit-page .changeable > button").click();
 await wait(10);
@@ -97,7 +103,7 @@ assert.equal(all(p, ".question-screen").length, 1);
 await phoneBack();
 assert.equal(title(p), placeName("l1"), "back from a question opened on a place is the place");
 await phoneBack();
-assert.equal(head(p, "c03").getAttribute("aria-expanded"), "true", "what was open under a place and a question is still open");
+assert.equal(head(p, "c03").getAttribute("aria-expanded"), "false", "Back doesn't open the sheet again");
 assert.equal(scroll(), 150);
 
 one(p, ".question-row").click();
@@ -136,5 +142,6 @@ const bare: Shown = { ...worded, view: { ...worded.view, places: worded.view.pla
 p = await open(["place/hard"], bare);
 head(p, "c03").click();
 assert.ok(card(p, "c03").textContent.includes(placeName("l1")) && card(p, "c03").textContent.includes("Ask at the quay first."));
-assert.equal(card(p, "c03").querySelectorAll(".card-under .way, .card-words .way, .on-it .way").length, 0);
-assert.equal(card(p, "c01").querySelectorAll(".card-under .way").length, 1, "control: the town has a page");
+assert.equal(card(p, "c03").querySelectorAll(".sheet-at .way, .card-words .way, .on-it .way").length, 0);
+head(p, "c01").click();
+assert.equal(card(p, "c01").querySelectorAll(".sheet-at .way").length, 1, "control: the town has a page");

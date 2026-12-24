@@ -28,7 +28,7 @@ export interface TabContext extends ScreenContext {
 export interface Tab extends Screen {
   /** How many new things are still to be looked at, once the page has been open. */
   fresh?(): number;
-  /** Opens this card and brings it on screen. The tab is open. */
+  /** Brings this card on screen. The tab is open. */
   showCard?(card: string): void;
   /** Brings this skill's row on screen. The tab is open. */
   showSkill?(skill: string): void;

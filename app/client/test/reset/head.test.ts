@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import { rateWriter } from "../../src/reset/head/rates";
-import { fakeDocument, type FakeEl } from "../fake-dom";
+import { fakeDocument, FakeEvent, type FakeEl } from "../fake-dom";
 import { changed, filesIn, page, payload, wait, type Page } from "./page";
 
 const sized: (() => void)[] = [];
@@ -34,7 +34,14 @@ assert.ok(one(p, ".goal-bar").classList.contains("open") && line.getAttribute("a
 line.click();
 assert.ok(!one(p, ".goal-bar").classList.contains("open"));
 one(p, ".goal-way").click();
-assert.equal(p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!.getAttribute("aria-expanded"), "true");
+// a link to a card brings its tile into view and lets it glow until the next press; the sheet stays shut
+const found = p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!;
+const tileOf = found.parentElement!;
+assert.equal(found.getAttribute("aria-expanded"), "false");
+assert.deepEqual(tileOf.scrolls, [{ block: "center" }]);
+assert.ok(tileOf.classList.contains("glow"));
+line.dispatchEvent(new FakeEvent("pointerdown"));
+assert.ok(!tileOf.classList.contains("glow"));
 
 // one that fits and waits on nothing is no button, and a place named over a question is a step on from it
 p = await page(["head/bare"]);

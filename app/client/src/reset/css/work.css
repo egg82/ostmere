@@ -25,7 +25,7 @@
 .card-more:hover { color: var(--ink-hi); }
 .card-more:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .card-said { flex: 1 1 100%; min-width: 0; }
-.card-place { font-size: var(--t-meta); color: var(--ink-dim); }
+.card-place { flex: 1 1 100%; padding: 0 .8rem .55rem .9rem; font-size: var(--t-meta); color: var(--ink-dim); }
 :is(.card-place, .sheet-at):empty { display: none; }
 .part-new::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: .35em; vertical-align: middle; background: var(--ink-hi); }
 .sheet-name { margin: 0 0 .3rem; font: 400 var(--t-display)/1.2 "IM Fell English SC", Georgia, serif; color: var(--ink-hi); }

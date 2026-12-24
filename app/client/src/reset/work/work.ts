@@ -73,7 +73,7 @@ export function workPage(ctx: TabContext): Tab {
     draw(shown);
     ctx.recount();
   });
-  return { node, draw, showCard: (card) => deck.row(card)?.show(), away: () => deck.forget(), left: () => { deck.forget(); looked.left(); }, fresh: () => looked.fresh((card) => deck.shows(card)) };
+  return { node, draw, showCard: (card) => deck.row(card)?.bring(), away: () => deck.forget(), left: () => { deck.forget(); looked.left(); }, fresh: () => looked.fresh((card) => deck.shows(card)) };
 }
 
 function drawStanding(ctx: TabContext, view: View, nav: HTMLElement, made: Map<string, { node: HTMLElement }>): void {

@@ -151,8 +151,7 @@ for (let n = 0; n < 40 && !p.root.querySelector(".work-page"); n++) {
   send(p, [...base.cards, news("n1")], { opened, scene: null });
   await wait(20);
 }
-assert.equal(groups(p)[0]![0], "n1", "in place when the page comes back");
-assert.deepEqual(groups(p)[2], had);
+assert.deepEqual(groups(p)[2], ["n1", ...had], "in place when the page comes back: at the top, in the opening's one list");
 
 // one that has gone to its place isn't over: it stands until the page is opened again
 p = await page(["thirty_cards"]);

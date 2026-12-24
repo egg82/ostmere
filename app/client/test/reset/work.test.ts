@@ -78,10 +78,10 @@ const priced = async (...have: (number | null)[]): Promise<string[]> => {
   Object.assign(c, { changes: [], matters: "short", price: have.map((units, i) => ({ ...c.price[0]!, name: `thing ${i}`, need_units: 18 * 3_600_000, have_units: units })) });
   p = await page(["thirty_cards"], (server) => { server.open = () => Promise.resolve(shown); });
   head(p, "c01").click();
-  return [fact("c01"), ...card(p, "c01").querySelectorAll(".price-n").map((n) => n.textContent)];
+  return [...card(p, "c01").querySelectorAll(".card-need").filter((n) => n.classList.contains("short") && !n.classList.contains("step")).map((n) => n.textContent), ...card(p, "c01").querySelectorAll(".price-n").map((n) => n.textContent)];
 };
-assert.deepEqual(await priced(18.1 * 3_600_000, null), ["Waiting for 18 more thing 1", "18 / 18", "18"]);
-assert.deepEqual(await priced(17.99 * 3_600_000), ["Waiting for 1 more thing 0", "17 / 18"]);
+assert.deepEqual(await priced(18.1 * 3_600_000, null), ["thing 1 18", "18 / 18", "18"]);
+assert.deepEqual(await priced(17.99 * 3_600_000), ["thing 0 18 · have 17", "17 / 18"]);
 
 // one tap: what is sent, and why not, at the card
 p = await page(["thirty_cards", "refused/short"]);

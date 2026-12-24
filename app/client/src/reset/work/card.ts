@@ -42,6 +42,8 @@ export class CardRow {
   private out: { said: HTMLElement; home: HTMLElement; next: Element | null }[] = [];
   private shown: { card: Card; view: View; placed: boolean } | null = null;
   private open = false;
+  /** A link led to it: it glows until the next press. */
+  private found = false;
 
   /** `here`: the place whose page this is on. */
   constructor(private readonly ctx: ScreenContext, private readonly looked: Looked, private readonly id: string, private readonly here: string | null = null) {
@@ -53,7 +55,7 @@ export class CardRow {
     this.bar = timeBar(ctx);
     const head = el("span", "card-head");
     head.append(this.name, " ", this.count);
-    this.top.append(head, this.place, this.needs, this.bar.node, this.foot);
+    this.top.append(head, this.needs, this.bar.node, this.foot);
     this.go = tileTap(ctx, this.node, this.top, { open: () => { this.show(); }, started: (card) => { looked.opened(card); this.redraw(); } });
     const close = el("button", "quiet-button", ctx.word("close"));
     close.type = "button";
@@ -66,7 +68,7 @@ export class CardRow {
     this.sheet.addEventListener("click", (e) => { if ((e.target as Element).closest(".way")) this.sheet.close(); }, true);
     this.sheet.addEventListener("close", () => { this.closed(); });
     this.said.append(this.go.said, this.way.said, this.notes, this.ended);
-    this.node.append(this.top, this.dot, this.more, this.way.button, this.said, this.sheet);
+    this.node.append(this.top, this.place, this.dot, this.more, this.way.button, this.said, this.sheet);
     this.more.addEventListener("click", () => { this.show(); });
   }
 
@@ -80,7 +82,10 @@ export class CardRow {
     this.more.setAttribute("aria-label", `${ctx.word("more")}: ${card.name}`);
     this.count.replaceChildren(...countOf(ctx, card, changes));
     const at = card.at_place && card.at_place.id !== this.here ? card.at_place : null;
-    setText(this.place, placed && at ? at.name : "");
+    // under the tile and not on it: the name opens its page (SC2), and a button holds no button. Kept while it says the same.
+    const where = placed && at ? named(ctx, view, "place", at.id, at.name) : "";
+    const same = typeof where === "string" ? where : where.textContent;
+    if (this.place.textContent !== same) this.place.replaceChildren(where);
     this.needs.replaceChildren(...needsOf(ctx, view, card, changes).flatMap((n) => [n, " "]));
     this.needs.hidden = this.needs.childElementCount === 0;
     setText(this.foot, footOf(ctx, view, card));
@@ -95,6 +100,7 @@ export class CardRow {
     this.dot.replaceChildren(...(changes.has("first_shown") ? [el("span", "heard-only", ctx.word("new_entry"))] : []));
     this.node.classList.toggle("marked", changes.size > 0);
     ring(this.node, card, view);
+    if (this.found) this.node.classList.add("glow");
     ctx.notes.put(this.notes, ctx.notes.beside(ctx, view, "card", card.card));
     this.ended.replaceChildren(...(view.opened === null ? endedNodes(ctx, view, card.card) : []));
     this.ended.hidden = this.ended.childElementCount === 0;
@@ -118,6 +124,15 @@ export class CardRow {
     this.looked.opened(this.id);
     this.redraw();
     openSheet(this.sheet);
+  }
+
+  /** Brings the tile into view and lets it glow (a link led here). The sheet stays shut, so one Back goes back. */
+  bring(): void {
+    this.node.scrollIntoView({ block: "center" });
+    this.top.focus({ preventScroll: true });
+    this.found = true;
+    this.redraw();
+    document.addEventListener("pointerdown", () => { this.found = false; this.redraw(); }, { capture: true, once: true });
   }
 
   /** The card is over: its sheet goes with it. */
