@@ -19,6 +19,8 @@ def problems(sheets: list[Sheet], words: list[Record], skills: set[str], opening
     cards = [(s.id, c) for s in sheets for c in s["play"]]
     for stretch, card in cards:
         out += [f"{stretch}: card {card['id']}: {x}" for x in (*_card(card, set(items) | (opening if stretch == OPENING else frozenset()), skills | ({None} if stretch == OPENING else set()), rates, names), *_left(card, says, names))]
+    counts = {s["id"] for sheet in sheets for s in sheet["states"] if s["kind"] == "count"}
+    out += [f"{s}: card {c['id']}: no count called {c['out_of']}" for s, c in cards if "out_of" in c and c["out_of"] not in counts]
     out += _heirs([c for _, c in cards], names)
     made = {m["what"] for _, c in cards for m in c.get("makes", [])}
     return out + list(_stores(items, made))
@@ -26,7 +28,7 @@ def problems(sheets: list[Sheet], words: list[Record], skills: set[str], opening
 
 def _card(card: Record, items: set[str], skills: set[str | None], rates: set[str], names: Names) -> Iterator[str]:
     if "kind" not in card:
-        yield from (f"{key} is only for a standing card" for key in ("takes", "makes", "retired_by", "share_to", "by_itself", "pool") if key in card)
+        yield from (f"{key} is only for a standing card" for key in ("takes", "makes", "retired_by", "share_to", "by_itself", "pool", "out_of") if key in card)
         return
     if card["kind"] != "standing":
         yield f"no kind of card called {card['kind']}"
