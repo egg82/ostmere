@@ -46,6 +46,10 @@ assert.equal(row(p, "x0").querySelector(".part-new"), null, "the player's own ne
 assert.equal(count(p), "");
 p = await up(at([{ stages, stage: 2, changes: [] }], { opened: null }));
 assert.equal(said(), "1 / 3", "the stages are counted on the tile after the opening too");
+// with no count, the mark stands in the name and wraps with its last word
+p = await up(at([{ changes: ["new_stage"] }], { opened: null }));
+assert.equal(row(p, "x0").querySelector(".card-title > .part-new")?.textContent, "New stage");
+assert.equal(said(), "");
 
 const busy: Card["blocked"] = { reason: "not now", unmet: [], halves: [], short: [], waits_for: [] };
 const line: Partial<Card> = { changes: [], group: null, queue_as: "run", one_tap: null, work: 6 };

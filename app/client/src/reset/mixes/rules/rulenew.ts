@@ -97,9 +97,9 @@ function levelPair(changed: () => void): Levels {
   };
 }
 
-export interface NewRule { node: HTMLElement; draw(view: View, day: Wire["Day"]): void; close(): void }
+export interface NewRule { node: HTMLElement; draw(view: View, day: Wire["Day"]): void; close(): void; focus(): void }
 
-export function newRule(ctx: ScreenContext, send: (rules: Rule[]) => void): NewRule {
+export function newRule(ctx: ScreenContext, send: (rules: Rule[], focus: number) => void): NewRule {
   const node = el("div", "rule-new");
   const button = (className: string): HTMLButtonElement => {
     const b = el("button", className);
@@ -130,7 +130,9 @@ export function newRule(ctx: ScreenContext, send: (rules: Rule[]) => void): NewR
     const [kind, id] = use.value().split(" ") as ["mix" | "tap", string];
     const when: StoreRule = { kind: "store", store: store.value(), name: null, over: side.value() === "over", ...set };
     tapFeedback();
-    send(placed(now.day.rules, kind === "mix" ? { kind, when, mix: id } : { kind, when, card: id, name: null }));
+    const rule: Rule = kind === "mix" ? { kind, when, mix: id } : { kind, when, card: id, name: null };
+    const next = placed(now.day.rules, rule);
+    send(next, next.indexOf(rule));
     close();
   });
 
@@ -149,5 +151,5 @@ export function newRule(ctx: ScreenContext, send: (rules: Rule[]) => void): NewR
     add.setAttribute("aria-disabled", String(levels.read() === null));
     setText(back, ctx.word("back"));
   }
-  return { node, draw, close };
+  return { node, draw, close, focus: () => { open.focus(); } };
 }
