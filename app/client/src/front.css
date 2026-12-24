@@ -50,14 +50,14 @@ body.playing.instant #front { transition: none; }   /* a reload resumes at once:
 #old-notice p { margin: .35rem 0 0; color: var(--ink-dim); }
 #limited, #framed, #away { margin: 0; font-size: var(--t-meta); color: var(--ink-dim); }
 #framed-link { color: var(--ink-hi); text-decoration: underline; text-underline-offset: .2em; }
-.have-form { display: flex; gap: .5rem; align-items: flex-end; margin: .5rem 0 .2rem; text-align: left; }
-.have-form label { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .3rem; font-size: var(--t-meta); color: var(--ink); }
+.have-form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-end; margin: .5rem 0 .2rem; text-align: left; }
+.have-form label { flex: 1 1 10rem; min-width: 0; display: flex; flex-direction: column; gap: .3rem; font-size: var(--t-meta); color: var(--ink); }
 .have-form input { min-height: 2.75rem; width: 100%; padding: 0 .7rem; font: 500 var(--t-story)/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .06em; }
 .have-form button { min-height: 2.75rem; padding: 0 1.1rem; font: 500 var(--t-body)/1 "Alegreya Sans", system-ui, sans-serif; color: var(--ink); background: var(--raise); border: 0; border-radius: 2px; box-shadow: var(--drop); cursor: pointer; }
 .have-form button:hover, .have-form button:focus-visible { color: var(--ink-hi); background: var(--press); outline: none; }
 .have-line { margin: .2rem 0 0; font-size: var(--t-meta); }
 /* what a join asks, and the words after going over (index.html #join-ask and #join-left, door/joinbox.ts) */
-.join-panel { width: min(22rem, 100%); color: var(--ink); outline: none; }
+.join-panel { width: 22rem; max-width: 100%; color: var(--ink); outline: none; }
 .join-panel h2 { margin: 0; font-size: var(--t-body); color: var(--ink-hi); }
 .join-panel p { margin: .35rem 0; }
 #join-left-words { font: 500 var(--t-story)/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink-hi); overflow-wrap: anywhere; user-select: all; }
@@ -119,6 +119,7 @@ body.playing.instant #front { transition: none; }   /* a reload resumes at once:
   #rail, .desk-only { display: none; }
   .front-in { grid-template-columns: 1fr; text-align: center; gap: .8rem; }
   .front-acts { width: 100%; }
+  .join-panel { width: min(22rem, 100%); }
   .front-foot { justify-content: center; margin-top: -.3rem; }
   #log { min-height: calc(2 * 1.35em + .3rem); font-size: var(--t-body); }
 }
