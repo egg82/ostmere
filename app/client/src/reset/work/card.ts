@@ -8,11 +8,10 @@ import { queueWay } from "../queue/way";
 import { linked, named } from "../talk/leads";
 import { timeBar } from "./bar";
 import type { Card } from "./facts";
-import { ring } from "./glow";
 import { canTap, tileTap } from "./go";
 import type { Looked } from "./looked";
 import { PARTS, type Part } from "./parts";
-import { countOf, footOf, mixHue, needsOf, STATES, stateOf } from "./tile";
+import { countOf, footOf, mixHue, needsOf, ring, STATES, stateOf } from "./tile";
 
 export class CardRow {
   readonly node = el("li", "work-card card");

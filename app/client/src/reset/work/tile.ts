@@ -85,3 +85,8 @@ export function footOf(ctx: ScreenContext, view: View, card: Card): string {
   if (run) return leftText(ctx, view.at + run.work - run.done_work - ctx.now());
   return whenText(ctx, card) ?? (card.work > 0 ? span(card.work) : "");
 }
+
+// The one steady ring, on the card that the engine says is the next to tap. A question that waits has the page's one outline, so it hides this.
+export const ring = (node: HTMLElement, card: Card, view: View): void => {
+  node.classList.toggle("glow", card.glows && view.questions.length === 0);
+};
