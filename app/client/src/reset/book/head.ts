@@ -22,18 +22,6 @@ function tally(ctx: ScreenContext, n: number): string {
   return n === 1 ? ctx.word("new_page") : ctx.word("new_pages", { n: String(n) });
 }
 
-/** How much of the next part shows beside the one that is up, where the row goes on. */
-const PEEK = 24;
-
-/** The row scrolls sideways where it is too long: the part that is up is brought into it, and the page stays where it is. */
-function intoRow(row: HTMLElement): void {
-  const up = row.querySelector<HTMLElement>('[aria-pressed="true"]');
-  if (!up) return;
-  const start = up.offsetLeft - row.offsetLeft - PEEK, end = start + up.offsetWidth + 2 * PEEK;
-  if (start < row.scrollLeft) row.scrollLeft = start;
-  else if (end > row.scrollLeft + row.clientWidth) row.scrollLeft = end - row.clientWidth;
-}
-
 export function head(ctx: ScreenContext, kept: Kept, go: (part: Part) => void): { readonly node: HTMLElement; draw(view: View): void } {
   const node = el("div", "book-head");
   const name = el("h1", "screen-title");
@@ -52,10 +40,8 @@ export function head(ctx: ScreenContext, kept: Kept, go: (part: Part) => void): 
       const key = JSON.stringify([kept.book.revision, up.part, unread]);
       if (key === drawn) return;
       drawn = key;
-      const fresh = new Set(unread), hand = held(parts), along = parts.scrollLeft;
+      const fresh = new Set(unread), hand = held(parts);
       parts.replaceChildren(...kept.book.chapters.map((c) => partButton(ctx, c, fresh, c === up, go)));
-      parts.scrollLeft = along;
-      intoRow(parts);
       hand?.(parts);
       setText(count, tally(ctx, unread.length));
     },

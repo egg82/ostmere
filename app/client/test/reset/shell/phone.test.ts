@@ -71,3 +71,8 @@ assert.ok(!p.root.querySelector(".stores-panel")!.hidden);
 // what the strip says never changes its height
 const css = readFileSync("src/reset/css/phone.css", "utf8");
 assert.ok(/\.left > \.strip \{[^}]*position: sticky;[^}]* height: calc\(3 \* 1\.35 \* var\(--t-body\)/.test(css));
+
+// the Book's parts are all in sight, and its chronicle ends over the tabs
+const book = readFileSync("src/reset/css/book.css", "utf8");
+assert.ok(/^\.book-parts \{[^}]*flex-wrap: wrap;/m.test(book) && !book.includes("overflow-x"), "no part of the Book is off the edge");
+assert.ok(/^ {2}\.tab-page \.chron-all \{ flex: 1 0 auto; height: 0;/m.test(book), "the chronicle has what its head leaves");
