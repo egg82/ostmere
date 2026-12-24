@@ -6,7 +6,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import { linked } from "./leads";
 
 type Note = Wire["Note"];
-type Beside = "card" | "store" | "question";
+type Beside = "card" | "store" | "question" | "skill";
 
 export class Notes {
   /** Dismissed on this page. The server may not have heard yet. */
@@ -72,6 +72,7 @@ function hasPage(view: View, { beside }: Note): boolean {
     case "card": return view.cards.some((c) => c.card === beside.id && c.group !== null);
     case "store": return view.stores.some((s) => s.store === beside.id);
     case "question": return view.questions.some((q) => q.question === beside.id);
+    case "skill": return view.skills.some((s) => s.skill === beside.id);
     default: return false;
   }
 }

@@ -440,6 +440,8 @@ export interface components {
             blocked: components["schemas"]["Block"] | null;
             /** @description The first unmet need of the next stage, for `matters` "need". Null: none, or none that has words. */
             unmet_need: components["schemas"]["Words"] | null;
+            /** @description To the skill's row, where `unmet_need` asks for a level of one. */
+            unmet_link: components["schemas"]["Link"] | null;
             /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
             queue_as: components["schemas"]["Queueing"] | null;
             /**
@@ -579,6 +581,13 @@ export interface components {
              */
             later: boolean;
         };
+        /** Count */
+        Count: {
+            /** Have */
+            have: number;
+            /** Of */
+            of: number;
+        };
         /**
          * Day
          * @description One person's or crew's row.
@@ -701,6 +710,8 @@ export interface components {
             text: components["schemas"]["Words"];
             /** Links */
             links: components["schemas"]["Link"][];
+            /** Tallies */
+            tallies: components["schemas"]["Count"][];
         };
         /** Guard */
         Guard: {
@@ -837,7 +848,7 @@ export interface components {
          * LinkTo
          * @enum {string}
          */
-        LinkTo: "card" | "question" | "place" | "person" | "store" | "road" | "book_page" | "screen" | "skill" | "part";
+        LinkTo: "card" | "question" | "place" | "person" | "store" | "skill" | "road" | "book_page" | "screen" | "part";
         /**
          * LookRequest
          * @description What the player has now opened or dismissed, so that its mark clears. It isn't an action: it carries no count, changes nothing
@@ -1698,8 +1709,19 @@ export interface components {
             level: number;
             /** Top */
             top: number;
-            /** @description Experience, in the same units as a store. */
+            /** @description Experience in thousandths of a hand-second, stopping at the next level. */
             now: components["schemas"]["Motion"];
+            /** @description Where this level began, in the same units. */
+            level_from: components["schemas"]["Units"];
+            /** @description None at the top. */
+            level_to: components["schemas"]["Units"] | null;
+            /** @description What the next level brings, or that there is none. */
+            brings: components["schemas"]["Words"] | null;
+            /**
+             * Raised By
+             * @description The cards on screen that raise it.
+             */
+            raised_by: components["schemas"]["Id"][];
         };
         /** SkillReached */
         SkillReached: {
