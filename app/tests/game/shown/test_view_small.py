@@ -324,7 +324,7 @@ def test_a_missing_word_is_none_and_the_wire_takes_it():
     assert cards and all(c.at_place is None for c in cards), "no page of their place has opened"
 
 
-def test_the_book_has_a_page_a_day_with_its_notes_last_and_says_which_are_new():
+def test_the_journal_has_a_page_a_day_without_the_notes_and_says_which_are_new():
     """SC51, SC53, EN80, ruling 420. What an unread scene may have brought waits until it is read, also when the scene is from the day before."""
     made = book()
     made = replace(made, screens=(*made.screens, word("person", "journal"), word("heading", "waiting"),
@@ -336,14 +336,13 @@ def test_the_book_has_a_page_a_day_with_its_notes_last_and_says_which_are_new():
                    page=replace(save.page, notes=(Note(note, dismissed=True),)))
 
     def pages(s: Save) -> list[tuple[str, list[str], bool]]:
-        journal, waiting = view(s, made).book
-        assert (journal.title, waiting.title, waiting.pages) == ("the journal", "the waiting", ())
+        [journal] = [p for p in view(s, made).book if p.title == "the journal"]
         return [(p.page, [line.line for line in p.lines], p.new) for p in journal.pages]
 
-    first = ("day_0_3", ["early", "late", "note"], True)
+    first = ("day_0_2", ["early", "late"], True)
     assert pages(save) == [first]
     assert view(save, made).book[0].pages[0].title == "Leaf 2"
-    save = look(save, made, save.economy.time, Look(read=frozenset({"day_0_3"})), frozenset())
+    save = look(save, made, save.economy.time, Look(read=frozenset({"day_0_2"})), frozenset())
     after = pages(replace(save, story=replace(save.story, unshown=())))
     assert after == [(*first[:2], False), ("day_2_1", ["last"], True)]
     more = replace(save, story=replace(save.story, unshown=(), journal=(early, late, replace(early, line=LineKey("third")), last)))

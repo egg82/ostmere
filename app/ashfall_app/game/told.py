@@ -69,6 +69,23 @@ class Spoken:
 
 
 @dataclass(frozen=True)
+class Cause:
+    """What brought a line: a card, or the question whose answer did."""
+
+    to: LinkTo
+    id: str
+    words: str
+    """The card's name or the answer's button, as the line was said."""
+
+
+@dataclass(frozen=True)
+class DaySpoken(Spoken):
+    """A line of the chronicle."""
+
+    cause: Cause | None
+
+
+@dataclass(frozen=True)
 class HomeSpoken(Spoken):
     """A line of the coming-home scene."""
 
@@ -149,9 +166,11 @@ class NoteView:
 
 
 class BookPart(Enum):
-    JOURNAL = "journal"
-    PEOPLE = "people"
     HAPPENED = "happened"
+    JOURNAL = "journal"
+    DONE = "done"
+    PEOPLE = "people"
+    NOTES = "notes"
     WAITING = "waiting"
     """Its rows are the view's questions, so it has no pages of its own."""
     LONG_WORK = "long_work"

@@ -7,7 +7,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import type { Chapter, Kept, Part } from "./kept";
 import { faceOf } from "./leaf";
 
-const EMPTY = { journal: "journal_empty", people: "people_empty", happened: "happened_empty", waiting: null, long_work: null } as const;
+const EMPTY = { journal: "journal_empty", people: "people_empty", happened: "happened_empty", done: null, notes: "notes_empty", waiting: null, long_work: null } as const;
 
 export interface Front {
   readonly node: HTMLElement;

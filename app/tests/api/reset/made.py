@@ -25,11 +25,15 @@ COMING = Path(__file__).with_name("coming_words.jsonl")
 ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 
 
+def _key(row: dict[str, str]) -> str:
+    return f"{row['kind']}/{row['id']}" if row["kind"] in ("heading", "wait") else row["id"]
+
+
 def own_words() -> list[Word]:
     rows = [json.loads(row) for f in [SHEETS / "i-0/ui-words.jsonl", *sorted(SHEETS.glob("ui-words-*.jsonl")), COMING] for row in f.read_text(encoding="utf-8").splitlines()]
-    said = {f"{row['kind']}/{row['id']}" if row["kind"] in ("heading", "wait") else row["id"]: row["text"] for row in rows}
+    said = {_key(row): row["text"] for row in rows}
     said |= {f"many/{row['id']}": row["plural"] for row in rows if row.get("plural")}
-    coming = [json.loads(row)["id"] for row in COMING.read_text(encoding="utf-8").splitlines()]
+    coming = [_key(json.loads(row)) for row in COMING.read_text(encoding="utf-8").splitlines()]
     return [Word(word=i, text=said[i]) for i in dict.fromkeys([*OWN_WORDS, *coming])]
 
 

@@ -730,7 +730,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "75289fdd46c4028b",
+   "revision": "c11743da979e528c",
    "new_page_ids": [
     "j3",
     "j4",
@@ -1373,6 +1373,14 @@
     "text": "What happened"
    },
    {
+    "word": "heading/notes",
+    "text": "Notes"
+   },
+   {
+    "word": "notes_empty",
+    "text": "No notes yet."
+   },
+   {
     "word": "new_pages",
     "text": "{n} new pages"
    },
@@ -1771,6 +1779,10 @@
    {
     "word": "devices_list_remove_no",
     "text": "Cancel"
+   },
+   {
+    "word": "heading/done_cards",
+    "text": "Done"
    }
   ]
  }

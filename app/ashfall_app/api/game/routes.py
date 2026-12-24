@@ -23,7 +23,7 @@ from ..player import session
 from . import answers, asked, work
 from .convert import wire_book, wire_view
 from .convert_ahead import preview, party_shown
-from .convert_words import line
+from .convert_words import day_line
 from .convert_work import block
 from .names import Names
 from .requests import ActRequest, BeginRequest, DayRequest, LookRequest, OpenRequest, PartyRequest, PreviewRequest
@@ -113,7 +113,7 @@ def add_town_routes(router: APIRouter) -> None:
             found = api.said_day(towns.stored(account), sent.page_id)
             if found is None:
                 raise not_found("there is no such day")
-            return answers.DayShown(kind="day", page_id=sent.page_id, lines=[line(x) for x in towns.day(account, found)])
+            return answers.DayShown(kind="day", page_id=sent.page_id, said=[day_line(x) for x in towns.day(account, found)])
 
     @router.post("/town/look", status_code=204, response_model=None, operation_id="look_in_town", responses=_ERRORS)
     def look(request: Request, sent: LookRequest) -> None:

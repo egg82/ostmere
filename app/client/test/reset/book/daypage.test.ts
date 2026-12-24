@@ -10,7 +10,7 @@ const visit = payload<Wire["Shown"]>("book/visit");
 // the room at the top of Work is the opening's
 visit.view.opened = payload<Wire["Shown"]>("first_day").view.opened;
 const words = payload<Wire["BookShown"]>("book/visit_words");
-const said = payload<Wire["DayShown"]>("book/day").lines;
+const said = payload<Wire["DayShown"]>("book/day").said;
 const seen = (n: FakeEl | null): boolean => n === null || (!n.hidden && seen(n.parent));
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel).filter(seen);
 const one = (p: Page, sel: string): FakeEl => { const n = all(p, sel)[0]; assert.ok(n, `no ${sel} on screen`); return n; };
@@ -20,13 +20,13 @@ const busy = (p: Page): string | null => p.root.querySelector(".book-open")!.get
 const open = async (p: Page, sel: string): Promise<void> => { one(p, sel).click(); await wait(5); };
 
 /** What the server holds of each day, and the askings it has yet to answer while `slow` is on. */
-interface Held { days: Map<string, Wire["DayShown"]["lines"]>; slow: boolean; down: boolean; answer: (() => void)[] }
+interface Held { days: Map<string, Wire["DayShown"]["said"]>; slow: boolean; down: boolean; answer: (() => void)[] }
 const held = (): Held => ({ days: new Map([["said_0", said.slice(0, 1)], ["said_1", [...said]]]), slow: false, down: false, answer: [] });
 const serving = (h: Held) => (server: FixtureServer): void => {
   server.day = ({ page_id }) => {
     server.days.push(page_id);
     if (h.down) return Promise.reject(new Error("no answer"));
-    const got: Wire["DayShown"] = { kind: "day", page_id, lines: [...h.days.get(page_id) ?? []] };
+    const got: Wire["DayShown"] = { kind: "day", page_id, said: [...h.days.get(page_id) ?? []] };
     return h.slow ? new Promise((done) => { h.answer.push(() => { done(got); }); }) : Promise.resolve(got);
   };
 };
@@ -44,7 +44,7 @@ function watchEnd(p: Page): void {
     if ((o as { block?: string }).block === "end" && this.classList.contains("book-open")) ended.push(lines(p).length);
   };
 }
-const more = (line: string, text: string): Wire["DayShown"]["lines"][number] => ({ ...said[0]!, line, text });
+const more = (line: string, text: string): Wire["DayShown"]["said"][number] => ({ ...said[0]!, line, text });
 /** The next view, as after any request. */
 const next = async (p: Page, book = (p.held.latest as Wire["Shown"]).view.book): Promise<void> => {
   const got = structuredClone(p.held.latest!) as Wire["Shown"];

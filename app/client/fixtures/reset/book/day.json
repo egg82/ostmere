@@ -1,7 +1,7 @@
 {
  "kind": "day",
  "page_id": "said_1",
- "lines": [
+ "said": [
   {
    "line": "xd1",
    "text": "The cart came in before the paint did.",
@@ -11,7 +11,12 @@
    "face": null,
    "struck": false,
    "tap": null,
-   "links": []
+   "links": [],
+   "brought_by": {
+    "to": "card",
+    "id": "c1",
+    "words": "Fetch the paint"
+   }
   },
   {
    "line": "xd2",
@@ -22,7 +27,8 @@
    "face": "face_p00",
    "struck": false,
    "tap": null,
-   "links": []
+   "links": [],
+   "brought_by": null
   },
   {
    "line": "xd3",
@@ -39,7 +45,8 @@
      "id": "l2",
      "words": "The quay"
     }
-   ]
+   ],
+   "brought_by": null
   },
   {
    "line": "xd4",
@@ -50,7 +57,8 @@
    "face": "face_p01",
    "struck": false,
    "tap": null,
-   "links": []
+   "links": [],
+   "brought_by": null
   },
   {
    "line": "xd5",
@@ -61,7 +69,12 @@
    "face": "face_p00",
    "struck": false,
    "tap": null,
-   "links": []
+   "links": [],
+   "brought_by": {
+    "to": "question",
+    "id": "c1",
+    "words": "Green, all of it"
+   }
   }
  ]
 }

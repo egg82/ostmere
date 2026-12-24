@@ -340,7 +340,7 @@ export interface components {
          * BookPart
          * @enum {string}
          */
-        BookPart: "journal" | "people" | "happened" | "waiting" | "long_work";
+        BookPart: "happened" | "journal" | "done" | "people" | "notes" | "waiting" | "long_work";
         BookReply: components["schemas"]["BookShown"] | components["schemas"]["CatchingUp"];
         /**
          * BookShown
@@ -551,6 +551,14 @@ export interface components {
              */
             own_words: components["schemas"]["Word"][];
         };
+        /** Cause */
+        Cause: {
+            /** @description `card`, or `question` for an answer to it. */
+            to: components["schemas"]["LinkTo"];
+            id: components["schemas"]["Id"];
+            /** @description The card's name or the answer's button, as the line was said. */
+            words: components["schemas"]["Words"];
+        };
         /** Chance */
         Chance: {
             outcome: components["schemas"]["Id"];
@@ -663,6 +671,31 @@ export interface components {
             /** @description Null until the game shows it. */
             hands: components["schemas"]["Hands"] | null;
         };
+        /**
+         * DayLine
+         * @description A line of the chronicle.
+         */
+        DayLine: {
+            line: components["schemas"]["Id"];
+            text: components["schemas"]["Words"];
+            voice: components["schemas"]["Voice"];
+            /** @description The speaker, for `person` alone. */
+            person: components["schemas"]["Id"] | null;
+            /** @description What the speaker is called as this is said. It can change within a scene. */
+            name: components["schemas"]["Words"] | null;
+            face: components["schemas"]["Id"] | null;
+            /**
+             * Struck
+             * @description Drawn struck through, and a screen reader is told so.
+             */
+            struck: boolean;
+            /** @description Null: any tap goes on. "Show the rest" stops here otherwise. */
+            tap: components["schemas"]["TapOn"] | null;
+            /** Links */
+            links: components["schemas"]["Link"][];
+            /** @description What brought it. Null: no card or answer did, or it is from before that was kept. */
+            brought_by: components["schemas"]["Cause"] | null;
+        };
         /** DayRequest */
         DayRequest: {
             /** @description A page of the Book's `happened` part. */
@@ -679,8 +712,8 @@ export interface components {
              */
             kind: "day";
             page_id: components["schemas"]["Id"];
-            /** Lines */
-            lines: components["schemas"]["Line"][];
+            /** Said */
+            said: components["schemas"]["DayLine"][];
         };
         /**
          * DeleteMix

@@ -4,7 +4,7 @@ from ashfall_app.api.game.convert_words import revision
 from ashfall_app.game.told import BookPart, LinkTo, Voice
 from tests.api.reset.made_parts import LONG, MILL, PEOPLE, QUAY, line, link
 
-TITLES = {BookPart.JOURNAL: "Journal", BookPart.PEOPLE: "People", BookPart.HAPPENED: "What happened", BookPart.WAITING: "Waiting on you",
+TITLES = {BookPart.HAPPENED: "Chronicle", BookPart.JOURNAL: "Journal", BookPart.DONE: "Done", BookPart.PEOPLE: "People", BookPart.NOTES: "Notes", BookPart.WAITING: "Waiting on you",
           BookPart.LONG_WORK: "The town's long work"}
 LINKED = "Orla Attercliffe walked down to The mill at Farthing Bottom with the last tin of red."
 
@@ -64,6 +64,8 @@ def few() -> Pages:
     person(book, 3, "Asks about the brush.")
     book.add(BookPart.HAPPENED, "said_0", "Day 2")
     book.add(BookPart.HAPPENED, "said_1", "Day 3")
+    book.add(BookPart.DONE, "done_c1", "Paint the mill door")
+    book.add(BookPart.NOTES, "notes_2", "Notes", "The second coat goes on when the first is dry.", "Tap a tin to open it.")
     book.add(BookPart.LONG_WORK, "w1", "The long fence", "Forty boards done. Nobody has counted what's left.", new=True)
     return book
 
@@ -85,6 +87,12 @@ def full() -> Pages:
     return book
 
 
+def told(said: w.Line, card: str | None = None, answer: str | None = None) -> w.DayLine:
+    words = card or answer
+    to = LinkTo.CARD if card else LinkTo.QUESTION
+    return w.DayLine(**dict(said), brought_by=w.Cause(to=to, id="c1", words=words) if words else None)
+
+
 def day() -> r.DayShown:
     """The newest day of `few`: told, and said by two people, one of them twice."""
     orla, other = PEOPLE[0], PEOPLE[1]
@@ -93,7 +101,7 @@ def day() -> r.DayShown:
             line("d3", "It brought nine tins to The quay, all of them green.", links=[link(LinkTo.PLACE, QUAY)]),
             line("d4", "Then we paint it green.", Voice.PERSON, other),
             line("d5", "All of it?", Voice.PERSON, orla)]
-    return r.DayShown(kind="day", page_id="said_1", lines=said)
+    return r.DayShown(kind="day", page_id="said_1", said=[told(said[0], card="Fetch the paint"), *(told(x) for x in said[1:4]), told(said[4], answer="Green, all of it")])
 
 
 def visit() -> dict[str, object]:

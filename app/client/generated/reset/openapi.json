@@ -1083,9 +1083,11 @@
       },
       "BookPart": {
         "enum": [
-          "journal",
-          "people",
           "happened",
+          "journal",
+          "done",
+          "people",
+          "notes",
           "waiting",
           "long_work"
         ],
@@ -1688,6 +1690,29 @@
         "title": "CatchingUp",
         "type": "object"
       },
+      "Cause": {
+        "additionalProperties": false,
+        "properties": {
+          "to": {
+            "$ref": "#/components/schemas/LinkTo",
+            "description": "`card`, or `question` for an answer to it."
+          },
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "words": {
+            "$ref": "#/components/schemas/Words",
+            "description": "The card's name or the answer's button, as the line was said."
+          }
+        },
+        "required": [
+          "to",
+          "id",
+          "words"
+        ],
+        "title": "Cause",
+        "type": "object"
+      },
       "Chance": {
         "additionalProperties": false,
         "properties": {
@@ -2009,6 +2034,101 @@
         "title": "DayBar",
         "type": "object"
       },
+      "DayLine": {
+        "additionalProperties": false,
+        "description": "A line of the chronicle.",
+        "properties": {
+          "line": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "text": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "voice": {
+            "$ref": "#/components/schemas/Voice"
+          },
+          "person": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The speaker, for `person` alone."
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the speaker is called as this is said. It can change within a scene."
+          },
+          "face": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "struck": {
+            "description": "Drawn struck through, and a screen reader is told so.",
+            "title": "Struck",
+            "type": "boolean"
+          },
+          "tap": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TapOn"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: any tap goes on. \"Show the rest\" stops here otherwise."
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "title": "Links",
+            "type": "array"
+          },
+          "brought_by": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Cause"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What brought it. Null: no card or answer did, or it is from before that was kept."
+          }
+        },
+        "required": [
+          "line",
+          "text",
+          "voice",
+          "person",
+          "name",
+          "face",
+          "struck",
+          "tap",
+          "links",
+          "brought_by"
+        ],
+        "title": "DayLine",
+        "type": "object"
+      },
       "DayRequest": {
         "additionalProperties": false,
         "properties": {
@@ -2035,18 +2155,18 @@
           "page_id": {
             "$ref": "#/components/schemas/Id"
           },
-          "lines": {
+          "said": {
             "items": {
-              "$ref": "#/components/schemas/Line"
+              "$ref": "#/components/schemas/DayLine"
             },
-            "title": "Lines",
+            "title": "Said",
             "type": "array"
           }
         },
         "required": [
           "kind",
           "page_id",
-          "lines"
+          "said"
         ],
         "title": "DayShown",
         "type": "object"
