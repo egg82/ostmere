@@ -19,7 +19,7 @@ let p = await page(["one_new_card"]);
 assert.equal(p.root.querySelector(".card-head")!.dataset["card"], "c30");
 assert.equal(p.root.querySelectorAll(".marked").length, 1);
 assert.deepEqual(p.root.querySelectorAll(".work-page .news").map((n) => n.textContent), ["New"]);
-assert.ok(tab(p, "work").textContent.startsWith("Work1"));
+assert.ok(tab(p, "work").textContent.startsWith("Tasks1"));
 
 p = await page(["thirty_cards"]);
 assert.deepEqual(groups(p), [2, 8, 18]);
@@ -61,7 +61,7 @@ assert.ok(p.root.querySelector(".place-page"));
 tab(p, "work").click();
 assert.equal(p.root.querySelectorAll(".marked").length, 0);
 assert.equal(groups(p)[0], 0);
-assert.equal(tab(p, "work").textContent, "Work");
+assert.equal(tab(p, "work").textContent, "Tasks");
 
 // what is short is the first store that hasn't enough, by all of it where nobody has counted, and never by 0
 const priced = async (...have: (number | null)[]): Promise<string[]> => {
