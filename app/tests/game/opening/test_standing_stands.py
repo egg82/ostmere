@@ -5,6 +5,7 @@ from dataclasses import replace
 from ashfall_app.design.conditions import Atom, Condition, Fact
 from ashfall_app.design.ids import PLAYER, BeatId, EffectId, StateId
 from ashfall_app.economy.hands.mixes import retired
+from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import CardShare, CardState
 from ashfall_app.economy.stores import MEALS, amount_in, mouths, put
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
@@ -144,3 +145,25 @@ def test_the_economy_stops_as_a_card_stands_for_the_story_to_look() -> None:
     step = Seam().run(older.economy, made(), facts_of(older, made(), Seam()), older.economy.time + HOUR, older.seed, made().settles_by)
     assert step.stopped and step.economy.time == older.economy.time
     assert (Fact.STAGE, POT) in step.changed
+
+
+def hands(save: Save) -> dict[str, set[str]]:
+    table = Loop(save.economy, made(), facts_of(save, made(), Seam())).now().table
+    return {str(who): {str(card) for card, n in cards.items() if n} for who, cards in table.each.items()}
+
+
+def test_an_emptied_pot_sends_the_others_for_food_and_they_go_back() -> None:
+    """EN56 on a play's own save. The player's hands stay, and it ends at a meal for each of the two who eat."""
+    save = on(with_the_hearth(pair(PLAYS[0])[1]), POT)
+    save = on(advance(save, made(), save.economy.time + HOUR).save, CardId("cut_wood"))
+    was = hands(save)
+    assert was == {"player": {"cut_wood"}, "lucy": {"dig_roots"}} and eating(save) == 2
+    emptied = replace(save, economy=replace(save.economy, stores={**save.economy.stores, MEALS: put(0, save.economy.time)}))
+    dry = advance(emptied, made(), emptied.economy.time + HOUR // 4).save
+    assert "no_meal" in dry.economy.tallies
+    assert hands(dry) == {"player": {"cut_wood"}, "lucy": {"dig_roots", "walk_snares", "cook_pot"}}
+    later = dry
+    while "no_meal" in later.economy.tallies:
+        assert amount_in(later.economy, MEALS) < 2 * QUANTITY_SCALE
+        later = advance(later, made(), later.economy.time + HOUR // 12).save
+    assert hands(later)["lucy"] == was["lucy"], "the player may be on a rule of their own by now"
