@@ -9,6 +9,7 @@ from ..design.conditions import Facts
 from ..economy import arcana
 from ..economy.state import Economy
 from ..economy.steps import Change, Reopen
+from ..economy.stores import stocked
 from ..story import steps
 from ..story.reading import READ, Working
 from ..story.scenes import Ask
@@ -81,6 +82,8 @@ def _change(ask: Ask) -> Change:
 def settled(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
     """What a change to the calendar or the economy settles in the story, and the level kept as a stretch opens (EN84). To be
     called after every such change, and once as a save is loaded, before time moves."""
+    if (economy := stocked(save.economy, catalogue)) is not save.economy:
+        save = replace(save, economy=economy)
     while True:
         story = steps.settle(save.story, catalogue, _rest(save, catalogue, seam), since(save.calendar)).story
         if story is save.story:
