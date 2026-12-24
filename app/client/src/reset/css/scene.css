@@ -1,7 +1,7 @@
 /* A scene (scene/scene.ts), its picture and the close's end. One column that is the screen's height: the lines scroll, and the
    buttons stay where the thumb is. */
 .scene-screen, .end-screen { display: flex; flex-direction: column; min-height: calc(100dvh - var(--head-h, 0px)); max-width: 46rem; margin: 0 auto; box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
-.scene-screen { height: calc(100dvh - var(--head-h, 0px)); cursor: pointer; }
+.scene-screen { height: calc(100dvh - var(--head-h, 0px)); cursor: pointer; -webkit-tap-highlight-color: transparent; }   /* all of it is tapped: a phone would tint the whole screen */
 /* the button is whole on screen at any text size: the picture gives room to the lines, and the lines scroll */
 .scene-screen > .picture { flex: 0 100 38dvh; min-height: 4rem; }
 .scene-screen > .saying { min-height: min(6rem, 18dvh); }

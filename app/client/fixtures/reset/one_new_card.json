@@ -3978,6 +3978,102 @@
    {
     "word": "feedback_later",
     "text": "That didn't go through. Try again later."
+   },
+   {
+    "word": "devices_open",
+    "text": "Another device"
+   },
+   {
+    "word": "heading/devices_heading",
+    "text": "Another device"
+   },
+   {
+    "word": "code_lead",
+    "text": "On your other device, open this site and enter the code, or scan the QR code."
+   },
+   {
+    "word": "code_note",
+    "text": "Works once. Expires in {d}."
+   },
+   {
+    "word": "code_gone",
+    "text": "This code has expired."
+   },
+   {
+    "word": "code_new",
+    "text": "New code"
+   },
+   {
+    "word": "heading/words_heading",
+    "text": "Recovery words"
+   },
+   {
+    "word": "words_lead",
+    "text": "Four words that restore this game on any device if you lose this one."
+   },
+   {
+    "word": "words_make",
+    "text": "Make recovery words"
+   },
+   {
+    "word": "words_remake",
+    "text": "Replace words"
+   },
+   {
+    "word": "words_replace_ask",
+    "text": "Your old words will stop working. Tap again to confirm."
+   },
+   {
+    "word": "words_note",
+    "text": "Write these down or save them. They're shown only once. Don't share them."
+   },
+   {
+    "word": "words_save",
+    "text": "Save"
+   },
+   {
+    "word": "words_copy",
+    "text": "Copy"
+   },
+   {
+    "word": "words_copied",
+    "text": "Copied"
+   },
+   {
+    "word": "words_copy_failed",
+    "text": "Couldn't copy. Write them down instead."
+   },
+   {
+    "word": "heading/devices_list_heading",
+    "text": "Your devices"
+   },
+   {
+    "word": "devices_list_lead",
+    "text": "Browsers signed in to this account. Remove one to sign it out."
+   },
+   {
+    "word": "devices_list_this",
+    "text": "This device"
+   },
+   {
+    "word": "devices_list_seen",
+    "text": "Last used {seen}"
+   },
+   {
+    "word": "devices_list_remove",
+    "text": "Remove"
+   },
+   {
+    "word": "devices_list_remove_ask",
+    "text": "Sign this browser out? Your game stays on the account. To get back in, use a code or recovery words."
+   },
+   {
+    "word": "devices_list_remove_yes",
+    "text": "Sign out"
+   },
+   {
+    "word": "devices_list_remove_no",
+    "text": "Cancel"
    }
   ]
  }

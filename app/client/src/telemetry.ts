@@ -87,7 +87,16 @@ function loadTracker(cfg: UmamiConfig | null): void {
   document.head.appendChild(script);
 }
 
-/** Once, from main.ts: handlers first (they need no config), then the config for the version and the tracker. */
+/** The old game's page alone reports a leave; the new game's says nothing of it (static/privacy.html). */
+export function reportLeaves(): void {
+  window.addEventListener("pagehide", sendLeave);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") sendLeave();
+    else leftSent = false;
+  });
+}
+
+/** Once, from the page's entry: handlers first (they need no config), then the config for the version and the tracker. */
 export function initTelemetry(): void {
   window.addEventListener("error", (ev) => {
     reportError("error", ev.message, ev.filename ? `${ev.filename.split("/").pop()}:${ev.lineno}` : topFrame(ev.error));
@@ -95,11 +104,6 @@ export function initTelemetry(): void {
   window.addEventListener("unhandledrejection", (ev) => {
     const reason: unknown = ev.reason;
     reportError("rejection", reason instanceof Error ? reason.message : String(reason), topFrame(reason));
-  });
-  window.addEventListener("pagehide", sendLeave);
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") sendLeave();
-    else leftSent = false;
   });
   void fetch("/page-config.json").then((r) => (r.ok ? (r.json() as Promise<PageConfig>) : null)).then((cfg) => {
     if (!cfg) return;

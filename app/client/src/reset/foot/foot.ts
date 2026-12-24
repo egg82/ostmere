@@ -8,7 +8,8 @@ interface Link {
   open(ctx: ScreenContext): void;
 }
 
-const LINKS: readonly Link[] = [{ word: "feedback_open", open: (ctx) => ctx.feedback.show() }];
+const LINKS: readonly Link[] = [{ word: "feedback_open", open: (ctx) => ctx.feedback.show() },
+  { word: "devices_open", open: (ctx) => ctx.device.show() }];
 
 export function footRow(ctx: ScreenContext): { node: HTMLElement; draw(): void } {
   const node = el("div", "foot");

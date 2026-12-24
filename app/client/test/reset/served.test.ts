@@ -2,6 +2,7 @@
 // the server can't be reached.
 import assert from "node:assert/strict";
 import { fixtureArt } from "../../fixtures/reset-art";
+import { httpApi } from "../../src/api/api";
 import { Actions } from "../../src/reset/shell/actions";
 import { enter } from "../../src/reset/shell/enter";
 import { Held } from "../../src/reset/shell/held";
@@ -28,8 +29,10 @@ function answers(given: Given[]): Sent[] {
   return sent;
 }
 
-async function visit(given: Given[]): Promise<{ sent: Sent[]; root: HTMLElement; begin: HTMLButtonElement; away: HTMLElement }> {
+async function visit(given: Given[], path = "/new"): Promise<{ sent: Sent[]; root: HTMLElement; begin: HTMLButtonElement; away: HTMLElement; went: string[] }> {
   install();
+  const went: string[] = [];
+  Object.assign(location, { pathname: path, replace: (to: string) => { went.push(to); } });
   Object.assign(globalThis, { IntersectionObserver: class { observe(): void { /* nothing is seen */ } unobserve(): void { /* nor kept */ } }, getComputedStyle: () => ({ bottom: "0px" }) });
   Object.assign(window, { scrollTo: () => undefined, scrollBy: () => undefined });
   const sent = answers(given);
@@ -40,10 +43,10 @@ async function visit(given: Given[]): Promise<{ sent: Sent[]; root: HTMLElement;
   const server = new Served();
   await enter({ way, begin, away }, server, async () => {
     const held = new Held(), actions = new Actions(server, held);
-    new Shell(root, held, actions, fixtureArt, (text) => server.feedback(text));
+    new Shell(root, held, actions, fixtureArt, (text) => server.feedback(text), httpApi);
     await actions.open();
   });
-  return { sent, root, begin, away };
+  return { sent, root, begin, away, went };
 }
 
 // a new browser, and an account with old games alone: nothing is made until the button, and the first view is what begin answered
@@ -79,4 +82,30 @@ for (const gone of [none("no_account", 401), none("not_found", 404)]) {
   await wait(5);
   assert.deepEqual(sent.map((s) => s.path), ["/api/town/open", "/api/town/open"]);
   assert.ok(root.querySelector(".home-screen"), "the game isn't up");
+}
+
+// after the release the game's page is at /play, which has no way to join and no privacy link: with no game it goes to the front page
+for (const gone of [none("no_account", 401), none("not_found", 404)]) {
+  const { sent, begin, went } = await visit([gone], "/play");
+  assert.deepEqual(went, ["/"]);
+  assert.equal(begin.hidden, true);
+  assert.equal(sent.length, 1);
+}
+// but never on a failure to ask; once the server answers that there is none, it goes then, and begins nothing
+{
+  const { sent, begin, went } = await visit(["nothing", none("no_account", 401)], "/play");
+  assert.deepEqual(went, []);
+  begin.click();
+  await wait(5);
+  assert.deepEqual(went, ["/"]);
+  assert.deepEqual(sent.map((s) => s.path), ["/api/town/open", "/api/town/open"]);
+}
+// a game that is there stays, and before the release /new shows its own way in
+{
+  const there = await visit([{ status: 200, body: quiet }], "/play");
+  assert.deepEqual(there.went, []);
+  assert.ok(there.root.querySelector(".home-screen"), "the game isn't up");
+  const before = await visit([none("no_account", 401)]);
+  assert.deepEqual(before.went, []);
+  assert.equal(before.begin.hidden, false);
 }
