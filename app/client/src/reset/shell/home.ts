@@ -8,7 +8,6 @@ import { dayOver } from "../mixes/over";
 import { Newest } from "../questions/newest";
 import { placesTab } from "../places/list";
 import { placePage, TOWN } from "../places/page";
-import { putNotes } from "../talk/notes";
 import { Talk } from "../talk/talk";
 import { newCards, workPage } from "../work/work";
 import { partOpen } from "./parts";
@@ -127,7 +126,7 @@ export function homeScreen(ctx: ScreenContext): Screen {
     const wanted = usable.find((t) => t.row.id === last.tab);   // another than `on` when Back has put it there
     if (!usable.some((t) => t.row.id === on) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }
     newest.draw(next);
-    putNotes(notes, ctx.notes.loose(ctx, next));
+    ctx.notes.put(notes, ctx.notes.loose(ctx, next));
     talk.draw(next);
     open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
     nav.hidden = usable.length < 2;
