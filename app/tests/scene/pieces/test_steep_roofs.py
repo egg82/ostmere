@@ -29,8 +29,7 @@ def test_the_record_brings_no_house() -> None:
 def test_each_stage_turns_one_roof(side: str) -> None:
     table = rows()
     for stage, record in enumerate(ROOFS, 1):
-        cases = table[record][side]
-        assert isinstance(cases, list), record
+        cases: list[dict[str, str]] = table[record][side]
         steep = [c["when"] for c in cases if c["state"] == "steep"]
         assert len(steep) == 1 and f"stage:steep_roofs>={stage}" in steep[0].split(" & "), record
         assert cases[0]["state"] == "steep", record
