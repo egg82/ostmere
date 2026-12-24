@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Wire } from "../../src/api/reset";
 import { fakeDocument, type FakeEl } from "../fake-dom";
-import { page, payload, pressed, set, upNote, type Page } from "./page";
+import { page, payload, pressed, set, upNote, wait, type Page } from "./page";
 
 const css = (name: string): string => readFileSync(`src/reset/css/${name}.css`, "utf8");
 assert.ok(/^\.tab-word, \.tab-new \{ white-space: nowrap; \}$/m.test(css("work")));
@@ -30,14 +30,16 @@ const under = (sel: string): string[] => all(p, `${sel} .card-place`).map((n) =>
 assert.ok(under(".work-page").length > 0, "no card names its place on the work page");
 one(p, '.tab[data-tab="map"]').click();
 one(p, '.place-row[data-place="l1"]').click();
-assert.ok(all(p, ".places-tab .work-card").length > 0, "no cards on the place's page");
-assert.deepEqual(under(".places-tab"), []);
+assert.ok(all(p, ".visit-page .work-card").length > 0, "no cards on the place's page");
+assert.deepEqual(under(".visit-page"), []);
+one(p, ".visit-page > .foot-bar > button").click();
+await wait(10);
 
 // a crew's day has its own word, a person's theirs
 one(p, '.tab[data-tab="town"]').click();
 const crew = hard.days.find((d) => d.is_crew)!, person = hard.days.slice(1).find((d) => !d.is_crew)!;
 assert.equal(one(p, `.to-person[data-owner="${crew.owner}"]`).textContent, `${crew.name}: a day's work`);
-assert.equal(one(p, `.to-person[data-owner="${person.owner}"]`).textContent, `${person.name}'s day`);
+assert.equal(one(p, `.to-person[data-owner="${person.owner}"] .heard-only`).textContent, `${person.name}'s day`);
 
 // a store's note is in the one box, once: by the head's tiles while the stores are folded away, at the store's row on the town
 const talk = payload<Wire["Shown"]>("talk/hard");

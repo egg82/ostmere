@@ -69,12 +69,15 @@ t.tap(".question-places .way", nameOf(asked));
 assert.equal(title(t.p, ".visit-page"), nameOf(asked));
 t.done();
 
-// the place you were last at, however you got to it: picked on the map's tab, or opened by a name. Only the way back is counted.
+// the place you were last at, however you got to it: picked on the map's tab, or opened by a name. Its page is under the list. Only the
+// way back is counted.
 const click = (on: Page, sel: string): void => { shown(on, sel).click(); };
 
 t = await from("last place, picked", 1);
 click(t.p, '.tab[data-tab="map"]');
 click(t.p, '.place-row[data-place="l4"]');
+click(t.p, ".visit-page > .foot-bar > button");
+await wait(10);
 click(t.p, '.tab[data-tab="work"]');
 t.tap('.tab[data-tab="map"]');
 assert.equal(title(t.p, ".places-tab"), nameOf("l4"));
@@ -95,7 +98,7 @@ for (const place of hard.places) {
   t = await from(`place ${place.place}`, 2);
   t.tap('.tab[data-tab="map"]');
   t.tap(`.place-row[data-place="${place.place}"]`);
-  assert.equal(title(t.p, ".places-tab"), nameOf(place.place));
+  assert.equal(title(t.p, ".visit-page"), nameOf(place.place));
   t.done();
 }
 
