@@ -86,9 +86,10 @@ def _shows(catalogue: Catalogue, facts: Facts, record: Screen, page: Screen | No
     return _said(named.fields.get("name"), facts) or ""
 
 
-def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now = Now()) -> Picture | None:
+def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now = Now(), told: Facts | None = None) -> Picture | None:
     """One picture by its own name, such as a scene's backdrop. Things are on their night side in the dark and at dusk too, and people
-    only by night (ruling 547a). None: the sheets give it no size in pixels, or don't have it."""
+    only by night (ruling 547a). `told` is what its words go by, `facts` with none. None: the sheets give it no size in pixels, or
+    don't have it."""
     record = next((p for p in _of(catalogue, "pictures") if p.id == name), None)
     size = _size(record, facts)
     if record is None or size is None:
@@ -122,7 +123,7 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     pieces = tuple(files.piece(p) for p in placed.pieces(inside))
     figures = tuple(files.figure(f) for f in sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)) if inside(f.x, f.y))
     built = (first(catalogue.cards[card].spot, facts.holds) for card in now.built)
-    return Picture(name, _shows(catalogue, facts, record, page), *size, light,
+    return Picture(name, _shows(catalogue, told or facts, record, page), *size, light,
                    pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at and inside(*at[spot])]), *ash_in(record, facts, size, catalogue.states.values()))
 
 
