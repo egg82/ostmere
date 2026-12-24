@@ -53,6 +53,10 @@ bundles = ["standing | row 3 34", "_bundle | each 4,17 38,17 72,17"]
 bundles_lit = ["lantern_head | row 3 34", "_bundle | each 4,17 38,17 72,17"]
 door_pair = "standing | each 0,0 56,0"
 door_pair_lit = "lantern_head | each 0,0 56,0"
+_load = "road_lamps.dark | size 12 15"
+_loaded = ["_load | at 8 4", "standing"]
+loaded_two = "_loaded | each 0,0 36,0"
+loaded_one = "_loaded"
 
 [brass_dog]
 _ribs = { rows = "swwwsswwwsswwwsswwwsswwws. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. .kklmskklmskklmskklmskklms .kklmskklmskklmskklmskksss ..kkssskklmskklmskksss.... ........kkssskksss........ ..........................", k = "ink", l = "brass3", m = "brass2", s = "brass1", w = "bone3" }
