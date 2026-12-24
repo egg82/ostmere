@@ -83,7 +83,7 @@ class PlacePage implements Screen {
     this.drawHead(view, at);
     this.drawPeople(view, at);
     const held = realStores(view).filter((s) => (s.at_place?.id ?? TOWN) === id);
-    this.storeGroup.draw("", false, held, view);
+    this.storeGroup.draw("", false, held);
     this.part(this.stores, held.length > 0);
     this.skills?.draw(view);
     this.counts.replaceChildren(...(at?.counts ?? []).map((t) => el("li", "", t)));

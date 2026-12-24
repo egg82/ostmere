@@ -20,7 +20,7 @@ export function storesCard(ctx: ScreenContext): Folded {
       const places = new Map(stores.map((s) => [s.at_place?.id ?? "", s.at_place?.name ?? view.town]));
       const next = keyed(panel, Array.from(places), ([id]) => id, groups, () => new StoreGroup(ctx));
       groups = next;
-      for (const [id, name] of places) groups.get(id)!.draw(name, places.size > 1, stores.filter((s) => (s.at_place?.id ?? "") === id), view);
+      for (const [id, name] of places) groups.get(id)!.draw(name, places.size > 1, stores.filter((s) => (s.at_place?.id ?? "") === id));
       if (stores.length === 0) return null;
       const name = el("span", "tile-name", ctx.word("heading/stores"));
       if (stores.some((s) => ctx.fresh.marked(s.store, s.new))) name.append(" ", el("span", "news", ctx.word("new_entry")));
@@ -54,13 +54,13 @@ export class StoreGroup {
 
   left(): void { this.news.clear(); }
 
-  draw(name: string, named: boolean, stores: Store[], view: View): void {
+  draw(name: string, named: boolean, stores: Store[]): void {
     setText(this.title, name);
     this.title.hidden = !named;
     this.rows = keyed(this.list, stores, keyOf, this.rows, () => new StoreRow(this.ctx));
     for (const s of stores) {
       if (this.ctx.fresh.marked(s.store, s.new)) this.news.add(s.store);
-      this.rows.get(keyOf(s))!.draw(s, view, this.news.has(s.store));
+      this.rows.get(keyOf(s))!.draw(s, this.news.has(s.store));
     }
   }
 }
@@ -90,25 +90,22 @@ class StoreRow {
     this.why.hidden = !this.open;
   }
 
-  draw(store: Store, view: View, isNew: boolean): void {
+  draw(store: Store, isNew: boolean): void {
     this.node.dataset["store"] = store.store;
-    // an outpost's store has the same name: the note is on the town's, or on the only one there is
-    const first = view.stores.find((s) => s.store === store.store) === store;
     const { ctx } = this, how = lasts(ctx, store), write = rateWriter(store);
     this.name.replaceChildren(store.name, ...(isNew ? [" ", el("span", "news", ctx.word("new_entry"))] : []));
     const out = store.went_out.length > 0;
     // nothing moving a store that is full or out: that word stands where the rate would
-    const stands = !out && store.rated && store.now?.rate === 0 && (how?.shape === "full" || how?.shape === "empty") ? how : null;
+    const stands = !out && store.now?.rate === 0 && (how?.shape === "full" || how?.shape === "empty") ? how : null;
     this.how.className = `store-lasts ${how?.shape ?? ""}`;
     const words = out ? ctx.word("wood_out", { list: listed(store.went_out) }) : stands ? undefined : how?.text;
     this.how.replaceChildren(...(words ? [el("span", "lasts-words", words)] : store.now ? [] : [ctx.word("not_counted")]));
     this.have.hidden = store.now === null;
-    this.rate.hidden = store.now === null || !store.rated;
+    this.rate.hidden = store.now === null;
     if (this.rate.hidden) { this.open = false; this.fold(); }
     if (store.now === null) return;
     const n = itemsHeld(heldAt(store.now, ctx.now()));
     setText(this.have, store.cap === null ? n : ctx.word("amount", { n, cap: itemsHeld(store.cap) }));
-    if (!store.rated) return;
     this.written.className = `rate-words ${stands?.shape ?? ""}`;
     if (stands) this.written.replaceChildren(el("span", "lasts-words", stands.text));
     else setText(this.written, store.now.rate === 0 ? ctx.word("steady") : ctx.word("per_hour", { n: write(store.now.rate) }));
