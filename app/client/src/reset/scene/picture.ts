@@ -19,6 +19,7 @@ type Spot = { x: number; y: number };
 const WARM = "brightness(1.04) saturate(1.1) contrast(1.2)";
 const FILTERS: Record<Picture["light"], string> = {
   dark: "brightness(0.5) saturate(0.6) contrast(1.1)",
+  cold: "brightness(0.95) saturate(1.0) contrast(1.18)",
   morning: WARM,
   day: WARM,
   dusk: "brightness(0.66) saturate(0.7) contrast(1.22)",
@@ -27,8 +28,10 @@ const FILTERS: Record<Picture["light"], string> = {
 
 export const filterFor = (light: Picture["light"]): string => FILTERS[light];
 
-/** The light's own word. The words have none for the opening's dark, which is read out as the night. */
-export const lightWord = (light: Picture["light"]): Exclude<Picture["light"], "dark"> => light === "dark" ? "night" : light;
+/** The light's own word. The words have none for the opening's dark, which is read out as the night, nor for its cold,
+    which is the day. */
+export const lightWord = (light: Picture["light"]): Exclude<Picture["light"], "dark" | "cold"> =>
+  light === "dark" ? "night" : light === "cold" ? "day" : light;
 
 export class Pictured {
   readonly node = el("div", "picture");

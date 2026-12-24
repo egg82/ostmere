@@ -29,6 +29,7 @@
 .picture.eases > .wash { transition: background-color var(--ease, 2.5s) linear; }
 .picture[data-light="dusk"] { --ease: 40s; }
 .picture[data-light="dark"] > .wash { background: rgba(12, 16, 30, .24); }
+.picture[data-light="cold"] > .wash { background: rgba(84, 62, 40, .08); }
 .picture[data-light="night"] > .wash { background: rgba(14, 18, 40, .28); }
 .picture[data-light="morning"] > .wash { background: rgba(255, 140, 60, .06); }
 .picture[data-light="day"] > .wash { background: rgba(255, 140, 60, .06); }

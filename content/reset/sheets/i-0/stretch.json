@@ -7,6 +7,7 @@
     {"when": "!done:look_around", "light": "dark"},
     {"when": "seen:t_nightfall & !seen:t_morning | seen:t_night_2 & !seen:t_morning_3", "light": "night"},
     {"when": "seen:t_settled & !seen:t_nightfall | seen:t_dusk_2 & !seen:t_night_2", "light": "dusk"},
+    {"when": "!done:strike_fire", "light": "cold"},
     {"when": "always", "light": "day"}
   ]
 }
