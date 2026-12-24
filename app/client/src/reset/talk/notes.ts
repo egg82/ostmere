@@ -61,11 +61,6 @@ export class Notes {
     if (action.kind === "save_mix") this.used(ctx, view, "part", "mix");
   }
 
-  /** What is used without a tap: the countdown that has gone. */
-  heard(ctx: ScreenContext, view: View): void {
-    if (!counting(view)) this.used(ctx, view, "part", "coming");
-  }
-
   /** This thing has been used: its note counts as dismissed. */
   used(ctx: ScreenContext, view: View, to: Used, id: string): void {
     const lines = this.left(view, (n) => n.beside?.to === to && n.beside.id === id).map((n) => n.line);
@@ -121,10 +116,6 @@ export function cross(ctx: ScreenContext, off: () => void): HTMLButtonElement {
   return button;
 }
 
-function counting(view: View): boolean {
-  return view.coming !== null || view.opened !== null;
-}
-
 function hasPage(view: View, { beside }: Note): boolean {
   switch (beside?.to) {
     case "card": return view.cards.some((c) => c.card === beside.id && c.group !== null);
@@ -140,7 +131,7 @@ function hasPage(view: View, { beside }: Note): boolean {
 const PARTS: Readonly<Record<string, (view: View) => boolean>> = {
   mix: (view) => view.days.length > 0 && partOpen(view, "mix"),
   rules: (view) => partOpen(view, "mix") && view.days.some((d) => d.rules.length > 0 || canMake(view, d)),
-  coming: counting,
+  coming: () => true,   // head.ts draws it beside a time alone, and it waits for one: it is never loose
 };
 
 /** The keyboard goes on from the button before the note, which is mostly the thing it was about. */

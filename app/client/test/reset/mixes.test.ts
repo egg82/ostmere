@@ -181,6 +181,7 @@ assert.equal(await beyond(10_000, {}), "", "the forecast looked there and it did
 assert.equal(await beyond(-1000, { value: 2_592_000_000 }, { fills: 2, empties: 7200 }), "empty in 2 hours");
 assert.equal(await beyond(1000, {}, { fills: 7200, empties: 2 }), "full in 2 hours");
 assert.equal(await beyond(0, {}, { fills: 2 }), "full in 2s", "with no rate, what comes in is all there is to say");
+assert.equal(await beyond(-1000, { value: 3_600_000_000 }, { fills: 2 }), "empty in 42 days", "a store that is falling is never said to fill");
 
 // adding: the first share is an equal slice, out of the idle time and then from the others in proportion
 const card = (id: string): { kind: "card"; id: string } => ({ kind: "card", id });

@@ -81,13 +81,16 @@ await wait(20);
 assert.ok(p.server.looked.includes("card"));
 assert.equal(up(p, "card"), 0);
 
-// the countdown gone, which in the opening is never: the line stays up there
-({ p } = await open((v) => ({ ...v, coming: null, opened: null })));
-assert.ok(p.server.looked.includes("coming"));
-assert.equal(up(p, "coming"), 0);
-({ p } = await open((v) => ({ ...v, coming: null, opened: { open_parts: ["mix"], open_skills: [] } })));
-assert.ok(!p.server.looked.includes("coming"));
-assert.deepEqual(lines(p, ".coming-notes"), ["coming"]);
+// the countdown's note speaks of a time: with none on the page it is drawn nowhere and stays undismissed, and is back beside the next
+for (const opened of [null, { open_parts: ["mix" as const], open_skills: [] }]) {
+  const made = await open((v) => ({ ...v, coming: null, opened, notes: [NOTES[2]!] }));
+  p = made.p;
+  assert.equal(up(p, "coming"), 0, "it is up with no time on the page");
+  assert.deepEqual(p.server.looked, []);
+  p.held.take({ kind: "view", view: { ...made.view, actions: made.view.actions + 1, coming: COMING } });
+  await wait(20);
+  assert.deepEqual(lines(p, ".coming-notes"), ["coming"]);
+}
 
 // a note that comes while a finger is down waits, so that nothing moves under it
 {
