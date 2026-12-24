@@ -160,7 +160,12 @@ def lined_at_the_edge(img: Image.Image) -> int:
     return ImageChops.darker(kit.point(same, lambda v: 255 if not v else 0), clear).histogram()[255]
 
 
-def test_nobody_has_a_dark_line_round_them_in_any_state(dressed: Image.Image):
+def test_nobody_has_a_dark_line_round_them_in_any_state(dressed: Image.Image, monkeypatch: pytest.MonkeyPatch):
+    held = things.Thing(Image.new("RGBA", (3, 9), "red"), (1, 4), "one")
+
+    def thing(name: str) -> things.Thing:
+        return held
+    monkeypatch.setattr(figures, "thing", thing)   # a thing's own drawing is read from the packs
     table, states_seen = build.people(), 0
     for name, person in table["people"].items():
         made = figures.poses({"_sheet": dressed}, person, table["wear"])
