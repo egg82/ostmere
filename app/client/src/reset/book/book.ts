@@ -87,8 +87,9 @@ class BookTab implements Tab {
     void this.kept.fetchDay(page).then(() => {
       if (this.kept.page !== page || !this.node.isConnected) return;
       this.render();
-      if (this.kept.daysLost.has(page)) this.lost.node.scrollIntoView({ block: "nearest" });
-      else this.atEnd();
+      if (this.kept.daysLost.has(page)) { this.lost.node.scrollIntoView({ block: "nearest" }); return; }
+      this.atEnd();
+      this.toEnd = null;   // once: a line that comes later doesn't move the page
     });
   }
 
@@ -103,7 +104,6 @@ class BookTab implements Tab {
 
   private atEnd(): void {
     if (this.toEnd === null || this.toEnd !== this.kept.page || !this.kept.days.has(this.toEnd)) return;
-    this.toEnd = null;
     this.over.node.scrollIntoView({ block: "end" });
   }
 
