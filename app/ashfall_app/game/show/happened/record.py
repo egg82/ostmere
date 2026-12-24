@@ -1,6 +1,5 @@
-"""What goes into the record of what happened (SC52): each line once, when it has been on screen, as the page had it."""
+"""What goes into the record of what happened (SC52): each line once, as it is told, which is when the view first has it."""
 from collections import Counter
-from collections.abc import Set
 from dataclasses import replace
 
 from ....design.catalogue import Catalogue
@@ -13,14 +12,18 @@ from .. import said
 from ..desk import desk
 
 
-def heard(save: Save, catalogue: Catalogue, shown: Set[LineKey], seam: Seam) -> tuple[Save, tuple[Spoken, ...]]:
-    """Coming home, finished cards' words and talk, in the order the page has them. A scene's are read_out's."""
+def heard(save: Save, catalogue: Catalogue, seam: Seam) -> tuple[Save, tuple[Spoken, ...]]:
+    """The coming home, finished cards' words and talk that the view has and the record doesn't, in the order the page has them,
+    and the save that knows they are in it. What the view holds back for an unread scene stays in Page.unkept. A scene's own
+    lines are read_out's."""
     unkept = Counter(save.page.unkept)
-    wanted = Counter({key: n for key, n in unkept.items() if key in shown})
-    if not wanted:
+    if not unkept:
         return save, ()
-    d = desk(save, catalogue, seam)
-    there = (*said.home(d), *(x for e in said.ended(d) for x in e.lines), *said.talk(d))
+    d, last = desk(save, catalogue, seam), save.page.last
+    there = [x for x in (*said.home(d), *(x for e in said.ended(d) for x in e.lines), *said.talk(d)) if x.text]
+    all_said = (*last.coming_home, *(s for e in last.ended for s in e.result.lines), *last.talk)
+    hidden = Counter(s.line for s in all_said if s.text) - Counter(x.line for x in there)
+    wanted = unkept - hidden   # what is held back is the newest of its kind
     found = list[Spoken]()
     for line in reversed(there):
         if wanted[line.line]:   # the last ones: an earlier one with the same key is in the record

@@ -74,7 +74,7 @@ class PgTowns:
                 told |= {"caught_up": seen.caught_up, "began": seen.opened, "scenes": len(seen.scenes), "ended": len(seen.ended)}
             if not seen.caught_up:
                 return self._behind(account_id, read, seen.save)
-            return Worked(Now(seen.save), seen.save)
+            return Worked(Now(seen.save), seen.save, said=seen.said)
 
         return self._landed(account_id, "open", work)
 
@@ -94,7 +94,7 @@ class PgTowns:
                     return Worked(Refused(done, came.save), None)
                 new = done.save.actions != came.save.actions
                 told |= {"result": "done" if new else "repeat", "lines": len(done.lines), "scenes": len(done.scenes)}
-            return Worked(Now(done.save), done.save if new else None, acted=new, said=done.read_out)
+            return Worked(Now(done.save), done.save if new else None, acted=new, said=done.said)
 
         return self._landed(account_id, "act", work)
 
@@ -103,12 +103,11 @@ class PgTowns:
 
     def look(self, account_id: int, seen: Seen) -> None:
         def work(read: Read) -> Worked[None]:
-            with phase("look", account_id, cards=len(seen.cards), dismissed=len(seen.dismissed), shown=len(seen.shown), people=len(seen.people)) as told:
+            with phase("look", account_id, cards=len(seen.cards), dismissed=len(seen.dismissed), shown=len(seen.shown), people=len(seen.people)):
                 look = replace(seen.look, cards=card_looks(read.save, self._catalogue, seen.cards),
                                read=pages_there(read.save, self._catalogue, seen.pages), people=people_drawn(read.save, self._catalogue, seen.people))
-                after, said = api.heard(api.look(read.save, look, seen.dismissed, seen.shown), self._catalogue, seen.shown)
-                told["kept"] = len(said)
-            return Worked(None, None if after == read.save else after, said=said)
+                after = api.look(read.save, look, seen.dismissed, seen.shown)
+            return Worked(None, None if after == read.save else after)
 
         self._landed(account_id, "look", work)
 

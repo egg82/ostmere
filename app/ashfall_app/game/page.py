@@ -84,7 +84,8 @@ class Page:
     top_line: Said | None = None
     """The last line of the newest scene read, while no card has finished with words since. A new visit doesn't put it away."""
     unkept: tuple[LineKey, ...] = ()
-    """The lines of `last` that aren't in the record of what happened: once for each time each was said."""
+    """The lines of `last` that aren't in the record of what happened, being held back by an unread scene: once for each time
+    each was said."""
     days: tuple[int, ...] = ()
     """The days that have a page of what happened, oldest first. Their lines are no part of the save."""
 
