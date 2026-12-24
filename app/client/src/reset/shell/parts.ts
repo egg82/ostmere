@@ -17,8 +17,11 @@ export function partOpen(view: View, part: Part): boolean {
  * beside it, somebody other than the player. Once the player has opened it, it stays. */
 export const townOpen = (view: View): boolean => view.opened === null || view.people.length > 0 || view.screens.some((s) => s.screen === "town" && !s.new) || (!wide() && view.picture !== null);
 
+/** Hours, places and carts have an amount and no rate. What is left of them stands on what asks for it, and they are no store. */
+export const realStores = (view: View): Store[] => view.stores.filter((s) => s.rated);
+
 /** The stores that have a page. */
-export const storesShown = (view: View): Store[] => (partOpen(view, "ledger") ? view.stores : []);
+export const storesShown = (view: View): Store[] => (partOpen(view, "ledger") ? realStores(view) : []);
 
 /** What is on screen under `screen`, below `top`, is where it was once the call that this answers is made, if a part opened in between. */
 export function keepReading(was: View | null, view: View, screen: HTMLElement, top: number): () => void {

@@ -4,6 +4,7 @@ import { el, place as put, rekey, setText } from "../../ui/dom";
 import { StoreGroup } from "../head/stores";
 import { changeableCard, changeableOn } from "../questions/changeable";
 import type { Screen, ScreenContext, View } from "../shell/screen";
+import { realStores } from "../shell/parts";
 import { CardRow } from "../work/card";
 import { Looked } from "../work/looked";
 import { Looking } from "./looking";
@@ -81,7 +82,7 @@ class PlacePage implements Screen {
     const at = view.places.find((p) => p.place === id);
     this.drawHead(view, at);
     this.drawPeople(view, at);
-    const held = view.stores.filter((s) => (s.at_place?.id ?? TOWN) === id);
+    const held = realStores(view).filter((s) => (s.at_place?.id ?? TOWN) === id);
     this.storeGroup.draw("", false, held, view);
     this.part(this.stores, held.length > 0);
     this.skills?.draw(view);
