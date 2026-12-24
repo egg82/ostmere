@@ -2969,6 +2969,14 @@
    {
     "word": "close",
     "text": "Close"
+   },
+   {
+    "word": "level",
+    "text": "level {n}"
+   },
+   {
+    "word": "skill_cards",
+    "text": "Goes up with {cards}"
    }
   ]
  }
