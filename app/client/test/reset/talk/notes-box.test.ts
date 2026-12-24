@@ -119,6 +119,8 @@ assert.equal(upNote(), "a", "the sheet closed with no press, and the note didn't
 
 // the ring is inside its thing: outside it, the screen's edge and the next row take two sides of it
 assert.ok(/^\.noted \{ outline: 2px solid var\(--ember-hot\); outline-offset: -2px; \}/m.test(readFileSync("src/reset/css/talk.css", "utf8")));
+// but for a skill in the rail, whose words reach its edges: a ring inside it runs through them
+assert.ok(/^\.rail \.skill-row\.noted \{ outline-offset: 2px; \}/m.test(readFileSync("src/reset/css/talk.css", "utf8")));
 
 // a phone's hands row and pinned strip lie over what scrolls under them: a thing wholly under one isn't in sight, and doesn't hold
 // back the next note. The row's own thing is in sight where it is.

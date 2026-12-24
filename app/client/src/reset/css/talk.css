@@ -35,4 +35,5 @@ body > .note.over-strip { overflow: hidden; }
 /* one ring on the page: the noted thing takes it from the next tap's. An outline, as its own ::after may be in use; inside the
    thing, as a row's runs to the screen's edge and the next row lies against it. */
 .noted { outline: 2px solid var(--ember-hot); outline-offset: -2px; }
+.rail .skill-row.noted { outline-offset: 2px; }   /* its words reach its edges */
 body:has(.noted) .glow:not(.strip)::after { display: none; }
