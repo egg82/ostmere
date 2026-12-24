@@ -289,8 +289,8 @@ def forty_people() -> r.Shown:
         ("y1", Plays.BED, ["wind"], None, None), ("y2", Plays.BED, ["kettle"], MILL.id, None), ("y3", Plays.MUSIC, ["tune_a", "tune_b"], None, None),
         ("y4", Plays.ONCE, ["bell"], None, "A bell, three times."), ("y5", Plays.SILENCE, [], QUAY.id, None)]
     return view(
-        people=people(40), picture=picture(figures=40), talk=[line(1, "Has anyone seen my good brush?", Voice.PERSON, PIM),
-                                                              line(2, "It's in the soup.", Voice.PERSON, SUNNIVA)],
+        people=people(40), picture=picture(figures=40), talk=[talk.talked(1, "Has anyone seen my good brush?", Voice.PERSON, PIM),
+                                                              talk.talked(2, "It's in the soup.", Voice.PERSON, SUNNIVA)],
         notes=[w.Note(line="x90", text="Each coat takes a day to dry.", beside=w.Beside(to=LinkTo.CARD, id="c01"), links=[]),
                w.Note(line="x91", text=LONG, beside=None, links=[]),
                w.Note(line="x92", text="The mill has its own page.", beside=None, links=[link(LinkTo.PLACE, MILL, "The mill")])],

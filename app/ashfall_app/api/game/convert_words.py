@@ -20,6 +20,10 @@ def line(s: told.Spoken) -> words.Line:
     )
 
 
+def talk_line(s: told.TalkSpoken) -> words.TalkLine:
+    return words.TalkLine(**dict(line(s)), unheard=s.unheard)
+
+
 def home_line(s: told.HomeSpoken) -> words.HomeLine:
     return words.HomeLine(**dict(line(s)), home_part=s.home_part)
 

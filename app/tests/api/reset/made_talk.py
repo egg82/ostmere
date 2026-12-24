@@ -9,6 +9,10 @@ MAXIMILIENNE = PEOPLE[17]
 type Over = dict[str, object]
 
 
+def talked(i: int | str, text: str, voice: Voice = Voice.TELLING, who: Thing | None = None, links: list[w.Link] | None = None) -> w.TalkLine:
+    return w.TalkLine(**dict(line(i, text, voice, who, links=links)), unheard=True)
+
+
 def home(part: HomePart, i: int | str, text: str, links: list[w.Link] | None = None) -> w.HomeLine:
     return w.HomeLine(**dict(line(i, text, links=links)), home_part=part)
 
@@ -25,9 +29,9 @@ def hard() -> Over:
     """Two lines and a nag, the longest name there is among them, and a note beside each kind of thing and beside nothing."""
     return {
         "talk": [
-            line("t1", "Has anyone seen my good brush? It was on the sill, and now there's a cat on the sill.", Voice.PERSON, PIM),
-            line("t2", "It's in the soup.", Voice.PERSON, MAXIMILIENNE),
-            line("t3", "The mill door's still green. I only say so because I walk past it every morning, and so does everybody else.", Voice.PERSON, ORLA)],
+            talked("t1", "Has anyone seen my good brush? It was on the sill, and now there's a cat on the sill.", Voice.PERSON, PIM),
+            talked("t2", "It's in the soup.", Voice.PERSON, MAXIMILIENNE),
+            talked("t3", "The mill door's still green. I only say so because I walk past it every morning, and so does everybody else.", Voice.PERSON, ORLA)],
         "notes": [
             note(1, "Each coat takes a day to dry.", w.Beside(to=LinkTo.CARD, id="c01")),
             note(2, "Nobody can open a store that's full. Use some first.", w.Beside(to=LinkTo.STORE, id=STORES[1].id)),
@@ -38,17 +42,17 @@ def hard() -> Over:
 
 def quiet_day() -> Over:
     """One short line from somebody who is nowhere the player can go, and a note as long as a line gets."""
-    return {"talk": [line("t1", "It's in the soup.", Voice.PERSON, PEOPLE[30])], "notes": [note(1, LONG)]}
+    return {"talk": [talked("t1", "It's in the soup.", Voice.PERSON, PEOPLE[30])], "notes": [note(1, LONG)]}
 
 
 def raid() -> Over:
     """The raid line has nobody's voice, and a place in it."""
-    return {"talk": [line("t1", "Somebody went through the carts at the mill in the night and took fourteen biscuits.", links=[link(LinkTo.PLACE, MILL, "the mill")]),
-                     line("t2", "Has anyone seen my good brush?", Voice.PERSON, PIM)]}
+    return {"talk": [talked("t1", "Somebody went through the carts at the mill in the night and took fourteen biscuits.", links=[link(LinkTo.PLACE, MILL, "the mill")]),
+                     talked("t2", "Has anyone seen my good brush?", Voice.PERSON, PIM)]}
 
 
 def reply() -> Over:
-    return {"talk": [line("t1", "Red, then. I'll want the big brush.", Voice.PERSON, ORLA)]}
+    return {"talk": [talked("t1", "Red, then. I'll want the big brush.", Voice.PERSON, ORLA)]}
 
 
 def hushed() -> list[w.HomeLine]:

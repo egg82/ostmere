@@ -13,7 +13,7 @@ from ...story.lines import called as story_called
 from ...story.reading import Working
 from ...story.state import Said, Scene
 from ..drawn import Light, Picture
-from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TapOn, Voice
+from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TalkSpoken, TapOn, Voice
 from ..town import drawn, town_light
 from ..town.figures import face_of
 from ..town.guests import Staged
@@ -122,8 +122,9 @@ def top_line(d: Desk) -> Spoken | None:
     return None if line is None else spoken(d, line, d.facts)
 
 
-def talk(d: Desk) -> tuple[Spoken, ...]:
-    return () if d.held else all_spoken(d, d.real.page.last.talk)
+def talk(d: Desk) -> tuple[TalkSpoken, ...]:
+    owed = d.real.page.unheard | d.real.page.unseen
+    return () if d.held else tuple(TalkSpoken(**vars(spoken(d, s, d.facts)), unheard=s.line in owed) for s in d.real.page.last.talk)
 
 
 def notes(d: Desk) -> tuple[NoteView, ...]:

@@ -3,7 +3,7 @@ from .around import BillCard, Camp, Coming, Felt, Goal, Landing, NeedBar, Opened
 from .base import At, Id, Wire, Words
 from .days import Day, DayBar, Mix, OrderRows, PartyChoice, QueueRow
 from .picture import MapSheet, Person, Picture, Place, Sound
-from .words import BookMarks, End, Ended, HomeLine, Line, Note, Scene
+from .words import BookMarks, End, Ended, HomeLine, Line, Note, Scene, TalkLine
 from .work import Card, Changeable, Question
 
 
@@ -37,7 +37,7 @@ class View(Wire):
     ended: list[Ended]
     top_line: Line | None
     """The last scene's last line, while it came after every job's words. The opening's work page shows it in their place."""
-    talk: list[Line]
+    talk: list[TalkLine]
     """Two at most and a nag or a raid line, all drawn alike and never in front of a scene or a question."""
     notes: list[Note]
     questions: list[Question]
