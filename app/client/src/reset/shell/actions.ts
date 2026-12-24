@@ -1,5 +1,5 @@
 // The one way out: everything the player does goes through here, one request at a time, each with the count of the view it
-// was made against. What comes back goes to Held, and Held tells the shell.
+// was made against (going past a scene, the count of its turn: nothing in a view decided it). What comes back goes to Held, and Held tells the shell.
 import type { Wire } from "../../api/reset";
 import type { Held } from "./held";
 import type { Reply, Server } from "./server";
@@ -20,8 +20,11 @@ export class Actions {
 
   /** Null once it is applied and its view is held, or why nothing was. Rejects when no answer came. */
   act(action: Action): Promise<Refused | null> {
-    const after = this.count();
-    return this.inTurn(() => this.settle(() => this.server.act({ after, action }))).then((refused) => {
+    const drawn = action.kind === "scene_shown" ? null : this.count();
+    return this.inTurn(() => {
+      const after = drawn ?? this.count();
+      return this.settle(() => this.server.act({ after, action }));
+    }).then((refused) => {
       if (!refused) this.done(action);
       return refused;
     });
@@ -57,6 +60,12 @@ export class Actions {
   /** What the player has opened or dismissed, so that its mark clears. */
   look(ids: Partial<Wire["LookRequest"]>): Promise<void> {
     return this.server.look({ card_ids: [], question_ids: [], page_ids: [], note_ids: [], other_ids: [], people_ids: [], talk_ids: [], end_ids: [], ...ids });
+  }
+
+  /** The look that something is gone past by: asked once more if no answer came, and `lost` if none came to that. */
+  goingPast(ids: Partial<Wire["LookRequest"]>, lost: () => void): void {
+    const ask = (): Promise<void> => this.look(ids);
+    ask().catch(ask).catch(lost);
   }
 
   private count(): number {
