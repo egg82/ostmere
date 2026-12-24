@@ -1,9 +1,9 @@
 // What a visit tells is read in the order it happened, whether the strip or a screen tells it: each line once, and on screen before the
 // server hears that it was.
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import { RAIL, UPRIGHT } from "../../src/ui/layout";
-import { page, payload, wait, type Page } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import { RAIL, UPRIGHT } from "../../../src/ui/layout";
+import { page, payload, wait, type Page } from "../page";
 
 type View = Wire["View"];
 type Ended = Wire["Ended"];

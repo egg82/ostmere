@@ -3,11 +3,11 @@ from collections.abc import Iterable
 from dataclasses import replace
 from math import inf
 
-from ..design.catalogue import Catalogue
-from ..design.ids import BeatId
-from ..design.records import OnStage
-from ..story.state import Said, Scene
-from .page import Ended, Page
+from ...design.catalogue import Catalogue
+from ...design.ids import BeatId
+from ...design.records import OnStage
+from ...story.state import Said, Scene
+from ..page import Ended, Page
 
 
 def when(page: Page, beat: BeatId) -> float:
@@ -37,7 +37,7 @@ def waits(page: Page, ended: Ended, unread: Iterable[Scene]) -> bool:
 
 
 def timed(page: Page, unread: tuple[Scene, ...], catalogue: Catalogue, now: int) -> Page:
-    """With when each unread scene happened: as it landed (going.py), as the stage that brought it was done, or else `now`."""
+    """With when each unread scene happened: as it landed (game/going.py), as the stage that brought it was done, or else `now`."""
     return replace(page, happened={s.beat: page.happened.get(s.beat, _brought(page, catalogue, s.beat, now)) for s in unread})
 
 

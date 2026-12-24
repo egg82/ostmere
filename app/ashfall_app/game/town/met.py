@@ -8,7 +8,7 @@ from ...engine.core.ids import LineKey
 from ...story.state import Said, Story
 from ..drawn import Picture
 from ..page import Page
-from ..telling import next_scene, waits
+from .telling import next_scene, waits
 
 
 def met(story: Story, page: Page, was: Story, catalogue: Catalogue, town: Picture | None) -> frozenset[PersonId]:

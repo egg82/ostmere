@@ -13,7 +13,7 @@ from ...story.lines import called as story_called
 from ...story.reading import Working
 from ...story.state import Said, Scene
 from ..drawn import Light, Picture
-from ..telling import next_scene, told_later, waits
+from ..town.telling import next_scene, told_later, waits
 from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TalkSpoken, TapOn, Voice
 from ..town import drawn, town_light
 from ..town.figures import face_of

@@ -29,7 +29,7 @@ from ..blanks import numbers
 from ..drawn import Picture
 from ..known import FromEconomy, Seam
 from ..save import Save
-from ..telling import in_order
+from ..town.telling import in_order
 from ..told import Beside, LinkTo
 from ..town import picture, town_light
 from ..town.met import met

@@ -35,7 +35,7 @@ from .save import Save
 from .show.desk import desk
 from .show.party import unnamed
 from .show.picked import comes_off, lacks, picked
-from .telling import read
+from .town.telling import read
 from .work import Queueing, queues_as
 
 WHOLE = 10_000

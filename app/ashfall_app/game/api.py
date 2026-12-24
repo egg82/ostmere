@@ -29,8 +29,8 @@ from .show.book import said_page
 from .show.happened import record
 from .show.party import party as party_shown
 from .show.whole import shown
-from .telling import timed
 from .town.met import remembered
+from .town.telling import timed
 from .versions import SAVE_FORMAT
 from .work import GoalView, SkillAheadView
 

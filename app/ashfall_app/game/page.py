@@ -90,7 +90,7 @@ class Page:
     """The lines of `last` that aren't in the record of what happened, being held back by an unread scene: once for each time
     each was said."""
     happened: Mapping[BeatId, int] = field(default_factory=dict[BeatId, int])
-    """When each scene that nobody has read to its end happened, in seconds since the save began (telling.py)."""
+    """When each scene that nobody has read to its end happened, in seconds since the save began (town/telling.py)."""
     days: tuple[int, ...] = ()
     """The days that have a page of what happened, oldest first. Their lines are no part of the save."""
 

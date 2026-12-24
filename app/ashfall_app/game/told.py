@@ -102,7 +102,7 @@ class TalkSpoken(Spoken):
 
 @dataclass(frozen=True)
 class SceneView:
-    """The one scene being played: the first of Story.unshown to have happened (telling.py), whole. The ones after it aren't in the view."""
+    """The one scene being played: the first of Story.unshown to have happened (town/telling.py), whole. The ones after it aren't in the view."""
 
     beat: BeatId
     lines: tuple[Spoken, ...]
