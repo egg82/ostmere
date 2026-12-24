@@ -10,16 +10,6 @@ import type { ScreenContext, View } from "../shell/screen";
 
 type Ended = Wire["Ended"];
 
-/** After the opening a job's words have been on screen once the last of them has: the server keeps them until it hears so. */
-function heard(ctx: ScreenContext, e: Ended, last: Element): void {
-  const seen = new IntersectionObserver((entries) => {
-    if (document.visibilityState === "hidden" || !entries.some((x) => x.isIntersecting)) return;
-    seen.disconnect();
-    ctx.actions.look({ talk_ids: e.lines.map((l) => l.line) }).catch(() => undefined);   // one that doesn't arrive comes again
-  }, { threshold: 1 });
-  seen.observe(last);
-}
-
 function endedNode(ctx: ScreenContext, view: View, e: Ended): HTMLElement {
   const node = el("section", e.hurts.length > 0 ? "ended hurt" : "ended");
   const title = el("p", "ended-title");
@@ -35,7 +25,7 @@ function endedNode(ctx: ScreenContext, view: View, e: Ended): HTMLElement {
   }
   const lines = e.lines.map((l, i) => lineNode(ctx, l, sameVoice(l, e.lines[i - 1]), { view, went: (go) => { go(); } }));
   node.append(title, ...lines, ...(e.hurts.length > 0 ? [hurts] : []));
-  if (view.opened === null && e.unheard && lines.length > 0) heard(ctx, e, lines[lines.length - 1]!);
+  if (view.opened === null && e.unheard && lines.length > 0) ctx.last.watch(ctx.actions, e, lines[lines.length - 1]!);
   return node;
 }
 
