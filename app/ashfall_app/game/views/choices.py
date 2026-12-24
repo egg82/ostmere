@@ -115,6 +115,8 @@ class CardView:
     nobody_on: bool
     unmet_need: str | None = None
     """The first unmet need of the next stage that has words."""
+    unmet_link: Link | None = None
+    """To the skill's row, where that need is a level of a skill."""
     lacks: Refusal | None = None
     """What a tap would be refused with now, for a card of the opening that waits for one. None: the tap is taken, or there is none."""
     queue_as: Queueing | None = None

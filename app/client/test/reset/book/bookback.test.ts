@@ -16,7 +16,7 @@ const open = async (p: Page, sel: string): Promise<void> => { one(p, sel).click(
 // the goal waits on a card of the work page
 const visit = payload<Wire["Shown"]>("book/visit");
 const card = visit.view.cards.find((c) => c.group !== null)!.card;
-const shown: Wire["Shown"] = { ...visit, view: { ...visit.view, goal: { text: "Go there", links: [{ to: "card", id: card, words: "there" }] } } };
+const shown: Wire["Shown"] = { ...visit, view: { ...visit.view, goal: { text: "Go there", links: [{ to: "card", id: card, words: "there" }], tallies: [] } } };
 const p = await page(["book/visit", "book/visit_words"], (s) => { s.open = () => Promise.resolve(shown); });
 Object.assign(window, { scrollTo: (_x: number, y: number) => { scrolled.push(y); }, scrollY: 0 });
 await open(p, '.tab[data-tab="book"]');

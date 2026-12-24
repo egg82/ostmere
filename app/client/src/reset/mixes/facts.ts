@@ -15,9 +15,11 @@ export const percent = (bp: number): string => String(bp > 0 ? Math.max(0.1, Mat
 export interface StoreLine { id: string; name: string; now: string; after: string | null; way: "up" | "down" | "still" | "uncounted"; until: string; changed: boolean }
 
 /** When the store is full or out. A forecast looks only as far as `seen`: past that, the day is counted at the rate it starts with, as
- * the view counts it for now. Nothing is said where that count lands inside what was looked at, which found no such day. */
+ * the view counts it for now. Nothing is said where that count lands inside what was looked at, which found no such day. A store can be
+ * full for a moment and still run out: the one that goes with its rate is said. */
 function untilText(ctx: ScreenContext, store: View["stores"][number], s: Moving, seen: number): string {
-  let at = s.fills_at ?? s.empties_at, full = s.fills_at !== null;
+  let full = s.empties_at === null || (s.fills_at !== null && s.rate >= 0);
+  let at = full ? s.fills_at : s.empties_at;
   if (at === null) {
     if (s.rate === 0) return ctx.word("steady");
     full = s.rate > 0;

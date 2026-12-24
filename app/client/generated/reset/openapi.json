@@ -1409,6 +1409,17 @@
             ],
             "description": "The first unmet need of the next stage, for `matters` \"need\". Null: none, or none that has words."
           },
+          "unmet_link": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Link"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "To the skill's row, where `unmet_need` asks for a level of one."
+          },
           "queue_as": {
             "anyOf": [
               {
@@ -1487,6 +1498,7 @@
           "one_tap",
           "blocked",
           "unmet_need",
+          "unmet_link",
           "queue_as",
           "glows",
           "opens_at",
@@ -1783,6 +1795,25 @@
           "later"
         ],
         "title": "Coming",
+        "type": "object"
+      },
+      "Count": {
+        "additionalProperties": false,
+        "properties": {
+          "have": {
+            "title": "Have",
+            "type": "integer"
+          },
+          "of": {
+            "title": "Of",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "have",
+          "of"
+        ],
+        "title": "Count",
         "type": "object"
       },
       "Day": {
@@ -2170,11 +2201,19 @@
             },
             "title": "Links",
             "type": "array"
+          },
+          "tallies": {
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "title": "Tallies",
+            "type": "array"
           }
         },
         "required": [
           "text",
-          "links"
+          "links",
+          "tallies"
         ],
         "title": "Goal",
         "type": "object"
@@ -2582,6 +2621,7 @@
           "place",
           "person",
           "store",
+          "skill",
           "road",
           "book_page",
           "screen"
@@ -4961,7 +5001,41 @@
           },
           "now": {
             "$ref": "#/components/schemas/Motion",
-            "description": "Experience, in the same units as a store."
+            "description": "Experience in thousandths of a hand-second, stopping at the next level."
+          },
+          "level_from": {
+            "$ref": "#/components/schemas/Units",
+            "description": "Where this level began, in the same units."
+          },
+          "level_to": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Units"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None at the top."
+          },
+          "brings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the next level brings, or that there is none."
+          },
+          "raised_by": {
+            "description": "The cards on screen that raise it.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Raised By",
+            "type": "array"
           }
         },
         "required": [
@@ -4969,7 +5043,11 @@
           "name",
           "level",
           "top",
-          "now"
+          "now",
+          "level_from",
+          "level_to",
+          "brings",
+          "raised_by"
         ],
         "title": "Skill",
         "type": "object"

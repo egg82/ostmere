@@ -17,6 +17,7 @@ class LinkTo(Enum):
     PLACE = "place"
     PERSON = "person"
     STORE = "store"
+    SKILL = "skill"
     ROAD = "road"
     BOOK_PAGE = "book_page"
     SCREEN = "screen"
