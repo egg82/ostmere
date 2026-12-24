@@ -2,8 +2,9 @@
 play of the opening ends with, handed over. No standing card's stage is written by hand: the loop has to set it."""
 from dataclasses import replace
 
-from ashfall_app.design.conditions import Atom, Fact
-from ashfall_app.design.ids import PLAYER
+from ashfall_app.design.conditions import Atom, Condition, Fact
+from ashfall_app.design.ids import PLAYER, BeatId, EffectId, StateId
+from ashfall_app.economy.hands.mixes import retired
 from ashfall_app.economy.state import CardShare, CardState
 from ashfall_app.economy.stores import MEALS, amount_in, mouths, put
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
@@ -15,6 +16,7 @@ from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.show.seen import card_looks
 from ashfall_app.game.work import CardChange
+from ashfall_app.story.state import Since
 from tests.economy.small import HOUR
 from tests.game.opening.test_handover import PLAYS, made, pair
 
@@ -47,12 +49,66 @@ def eating(save: Save) -> int:
     return mouths(Seam().town(save.economy, made(), facts_of(save, made(), Seam())))
 
 
+def having_seen(save: Save, *beats: str) -> Save:
+    """Told by the story, as the play has it later."""
+    seen = {**save.story.seen, **{BeatId(b): Since(dawn=0, visited=0) for b in beats}}
+    return replace(save, story=replace(save.story, seen=seen))
+
+
+def holds(save: Save, when: Condition) -> bool:
+    return facts_of(save, made(), Seam()).holds(when)
+
+
+def with_the_stream(save: Save) -> Save:
+    """The heap near home carried out, which is when the stream is fetched from."""
+    stores = {**save.economy.stores, StoreId("heap"): put(0, save.economy.time)}
+    return having_seen(replace(save, economy=replace(save.economy, stores=dict(sorted(stores.items())))), "K1")
+
+
+def test_the_hearths_cooking_and_the_eating_of_roots_end_when_the_pot_stands() -> None:
+    save = having_seen(with_the_hearth(pair(PLAYS[0])[1]), "t_cook", "t_hungry")
+    ends = (made().cards[CardId("cook_roots")].when, made().effects[EffectId("i-0/need_eating")].when)
+    assert [holds(save, when) for when in ends] == [True, True]
+    later = advance(on(save, POT), made(), save.economy.time + HOUR).save
+    assert [holds(later, when) for when in ends] == [False, False]
+
+
+def test_a_line_that_waits_for_the_stream_to_stand_has_its_time() -> None:
+    (line,) = (x for rows in made().lines.values() for x in rows if x.id == "chatter.13")
+
+    def told(save: Save) -> bool:
+        """With its speaker in the town."""
+        states = {**save.story.states, StateId("martin_is"): "town"}
+        return holds(replace(save, story=replace(save.story, states=states)), line.when)
+
+    save = with_the_stream(pair(PLAYS[0])[1])
+    assert not told(save)
+    assert told(advance(on(save, CardId("stream_bed")), made(), save.economy.time + HOUR).save)
+
+
+def test_a_card_that_works_by_itself_never_stands() -> None:
+    wall = CardId("drying_wall")
+    work = made().cards[wall].standing
+    assert work and work.by_itself
+    save = with_the_hearth(pair(PLAYS[0])[1])
+    later = advance(on(save, POT), made(), save.economy.time + HOUR).save
+    assert stage(later, wall) == 0
+
+
+def test_a_retired_card_keeps_that_it_stood() -> None:
+    save = with_the_stream(pair(PLAYS[0])[1])
+    stream = advance(on(save, CardId("stream_bed")), made(), save.economy.time + HOUR).save
+    assert stage(stream, CardId("stream_bed")) == 1
+    gone = having_seen(stream, "carried_up")
+    assert retired(Seam().town(gone.economy, made(), facts_of(gone, made(), Seam())), CardId("stream_bed"))
+    assert stage(advance(gone, made(), gone.economy.time + HOUR).save, CardId("stream_bed")) == 1
+
+
 def test_a_share_on_the_pot_stands_it_and_people_eat() -> None:
     save = with_the_hearth(pair(PLAYS[0])[1])
     assert (stage(save, POT), eating(save)) == (0, 0)
     later = advance(on(save, POT), made(), save.economy.time + HOUR).save
     assert stage(later, POT) == 1 and eating(later) > 0
-    assert not facts_of(later, made(), Seam()).holds(made().cards[CardId("cook_roots")].when)
     idle = on(later)
     after = advance(idle, made(), idle.economy.time + HOUR).save
     assert stage(after, POT) == 1, "it stays up when the hands go away"
