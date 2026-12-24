@@ -33,7 +33,7 @@ def odds(red: int) -> k.Odds:
 def usual_party(count: int = 40) -> k.Party:
     going = [ORLA, SUNNIVA, PIM]
     return k.Party(
-        card="c20", going=going, unnamed=0, odds=odds(62), blocked=None, cannot_go=[], trip=2 * DAY, cold=[], coats=[ORLA.id], food_units=12 * Q,
+        card="c20", going=going, along=[], unnamed=0, odds=odds(62), blocked=None, cannot_go=[], trip=2 * DAY, cold=[], coats=[ORLA.id], food_units=12 * Q,
         fuel=[amount(6, 3)], hurts=hurts(), others=[k.Candidate(person=t.person, name=t.name, kept=t.kept, odds=None if t.kept else odds(62 + i % 4))
                                      for i, t in enumerate(everybody(count)) if t.person not in {g.id for g in going}])
 
@@ -76,12 +76,12 @@ def settings(coat: str = "slow") -> Over:
 
 def ended(hurt: bool) -> Over:
     """A job of `c20`, which can be sent again, and with nobody hurt one of a card that has gone."""
-    bad = w.Ended(card="c20", name=card(20).name, result=Thing(id="o3", name="The ladder goes"), hurts=[
+    bad = w.Ended(replaced=False, card="c20", name=card(20).name, result=Thing(id="o3", name="The ladder goes"), hurts=[
         w.Hurt(person=t.id, name=t.name, bed_until=NOW + d * DAY, work_until=NOW + 2 * d * DAY) for t, d in ((SUNNIVA, 2), (PIM, 5))],
         lines=[line(6, "It held until he let go of it.", Voice.PERSON, SUNNIVA)])
-    good = w.Ended(card="c20", name=card(20).name, result=Thing(id="o1", name="The door is red"), hurts=[],
+    good = w.Ended(replaced=False, card="c20", name=card(20).name, result=Thing(id="o1", name="The door is red"), hurts=[],
                    lines=[line(7, "You can see it from the hill."), line(8, "I only fell in the tin once.", Voice.PERSON, PIM)])
-    gone = w.Ended(card="c40", name="Wash the brushes", result=None, hurts=[], lines=[line(9, "They're clean.")])
+    gone = w.Ended(replaced=False, card="c40", name="Wash the brushes", result=None, hurts=[], lines=[line(9, "They're clean.")])
     return {**board(), "ended": [bad] if hurt else [good, gone]}
 
 

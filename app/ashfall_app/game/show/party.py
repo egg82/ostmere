@@ -1,11 +1,11 @@
 """One party on one card before anybody is sent (SC27): what the economy would do with it if it were sent now. Whoever
-the player hasn't met is counted and not named (SC52, ruling 426)."""
+the player hasn't met is counted and not named (SC52, ruling 426). Those who go along are named after those who fill the places (556)."""
 from collections.abc import Mapping, Set
 from dataclasses import replace
 
 from ...design.cards import ByParty, Card
 from ...design.catalogue import Catalogue
-from ...design.ids import PersonId
+from ...design.ids import PLAYER, PersonId
 from ...economy.cardlife import parties
 from ...economy.cardlife.odds import odds_now
 from ...economy.cards import asks, set_now, state_of
@@ -63,8 +63,11 @@ def _asked(d: Desk, card_id: CardId, people: tuple[PersonId, ...]) -> Party | Re
     others = tuple((p, cant.get(p) or _with(d.at.town, card, now, p)) for p in could_go(card.doer) if p in d.met and p not in now.people and not parties.away(d.at.town, p))
     named = tuple(p for p in now.people if p in d.met)
     leaving = parties.on_it(d.catalogue, replace(state_of(got.town.economy, card.id), trip=got.trip))
+    there = tuple(p for p in leaving if p not in now.people and p != PLAYER and p in d.met)
+    you = (PLAYER,) if PLAYER in leaving and PLAYER not in now.people else ()
+    along = (*(called(d, p, d.facts) for p in there), *(called(d, p, d.facts).lower() for p in you))
     return Party(
-        people=named, unnamed=len(leaving) - len(named), odds=_odds(d.at.town, card, now.people), others=others, refusal=unnamed(got.refusal, d.met) if got.refusal else None, out=_out(got.town, card, got.trip), cold=(), coats=(),
+        along=along, people=named, unnamed=len(leaving) - len(named) - len(there) - len(you), odds=_odds(d.at.town, card, now.people), others=others, refusal=unnamed(got.refusal, d.met) if got.refusal else None, out=_out(got.town, card, got.trip), cold=(), coats=(),
         food=on_top.get(MEALS, 0), fuel=tuple((s, n) for s, n in on_top.items() if s != MEALS), hurts=tuple(h for h in _hurts(d.at.town, now) if h.person in d.met), names=_names(d, got, card, others, unknown))
 
 

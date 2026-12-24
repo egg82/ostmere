@@ -40,7 +40,7 @@ export function partyOf(view: View, card: string, ids: readonly string[]): Wire[
   const going = ids.map((id) => ({ id, name: view.people.find((p) => p.person === id)?.name ?? id }));
   const kept = view.people.filter((p) => ids.includes(p.person) && p.kept !== null);
   return {
-    card, going, unnamed: 0, odds: oddsOf(card, ids), blocked: null, cannot_go: kept.map((p) => ({ person: p.person, name: p.name, because: p.kept })),
+    card, going, along: [], unnamed: 0, odds: oddsOf(card, ids), blocked: null, cannot_go: kept.map((p) => ({ person: p.person, name: p.name, because: p.kept })),
     others: view.people.filter((p) => !ids.includes(p.person)).map((p) => ({
       person: p.person, name: p.name, kept: p.kept, odds: p.kept === null && room ? oddsOf(card, along(p.person)) : null })),
     trip: (ids.includes("p05") ? 3 : 2) * DAY, cold: ids.includes("p05") ? ["p05"] : [], coats: [], food_units: 4 * ids.length * Q,

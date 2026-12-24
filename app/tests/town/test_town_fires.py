@@ -84,7 +84,7 @@ def test_every_real_record_with_a_fire_has_an_unlit_state_or_is_only_a_light():
     fires = [r for r in drawn_as(scene, rows) if fire_of(r)]
     without: list[str] = []
     for record in fires:
-        if layers.get(record.id) in (Layer.LIGHT, Layer.GROUND_LIGHT) or not record.fields.get("piece"):
+        if set(layers.get(record.id, ())) & {Layer.LIGHT, Layer.GROUND_LIGHT} or not record.fields.get("piece"):
             continue
         own = {key: cases for (ident, key), cases in states.items() if ident == record.id}
         shown = {case.value for cases in own.values() for case in cases}

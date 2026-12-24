@@ -130,3 +130,12 @@ def test_a_wear_is_put_on_every_facing(sheet: Image.Image):
     dressed = figures.worn(figures.Figure(sheet), "hat", wears, {})
     assert all(dressed.frame(f).tobytes() != figures.Figure(sheet).frame(f).tobytes() for f in ("front", "left", "right", "back"))
     assert states({"a": "1 | soften 0"}, [sheet], {})["a"].size == sheet.size
+
+
+@pytest.mark.parametrize(("who", "lined"), [("player", False), ("lucy", True)])
+def test_everybody_but_the_player_has_todays_dark_line_round_them(who: str, lined: bool):
+    """Today's outlined (tools/scene/day_one/dayone_poses.py) is put round the camp's people and never round the player."""
+    body = Image.new("RGBA", (figures.SIDE, figures.SIDE))
+    ImageDraw.Draw(body).rectangle((figures.FEET[0] - 5, figures.FEET[1] - 20, figures.FEET[0] + 4, figures.FEET[1] - 1), fill="red")
+    colours = {c for _, c in build.shown_as({"id": who, "kind": "person"}, body).getcolors() or [] if isinstance(c, tuple) and c[3]}
+    assert colours == {(255, 0, 0, 255), *([figures.LINE] if lined else [])}

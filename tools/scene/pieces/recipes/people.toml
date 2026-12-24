@@ -338,3 +338,26 @@ _sheet = "1 | soften 0.55"
 
 [player]
 _sheet = "1 | weathered"
+stood_up = { today = "pieces.people.at_work.drawn stood_up" }
+first_lying = { today = "pieces.people.at_work.drawn first_lying" }
+on_arm = { today = "pieces.people.at_work.drawn on_arm" }
+on_knees = { today = "pieces.people.at_work.drawn on_knees" }
+by_fire = { today = "pieces.people.at_work.drawn by_fire" }
+on_stool = { today = "pieces.people.at_work.drawn on_stool" }
+by_fire_stool_away = { today = "pieces.people.at_work.drawn by_fire_stool_away" }
+carrying = { today = "pieces.people.at_work.drawn carrying" }
+picking = { today = "pieces.people.at_work.drawn picking" }
+against_wall = { today = "pieces.people.at_work.drawn against_wall" }
+kneeling_work = { today = "pieces.people.at_work.drawn kneeling_work" }
+snaring = { today = "pieces.people.at_work.drawn snaring" }
+knapping = { today = "pieces.people.at_work.drawn knapping" }
+knapping_seated = { today = "pieces.people.at_work.drawn knapping_seated" }
+roasting = { today = "pieces.people.at_work.drawn roasting" }
+roasting_seated = { today = "pieces.people.at_work.drawn roasting_seated" }
+reading = { today = "pieces.people.at_work.drawn reading" }
+reading_seated = { today = "pieces.people.at_work.drawn reading_seated" }
+sitting_up = { today = "pieces.people.at_work.drawn sitting_up" }
+sitting_up_low = { today = "pieces.people.at_work.drawn sitting_up_low" }
+looking_out = { today = "pieces.people.at_work.drawn looking_out" }
+building = { today = "pieces.people.at_work.drawn building" }
+giving = { today = "pieces.people.at_work.drawn giving" }

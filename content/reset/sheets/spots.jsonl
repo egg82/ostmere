@@ -223,5 +223,17 @@
 {"id": "fireback", "picture": "town", "at": [230, 190], "for": "the stones stacked behind the first fire", "holds": 0, "footprint": {"w": 88, "h": 34}, "box": [230, 156, 318, 190], "during": "i-0 to i-1"}
 {"id": "birch", "picture": "town", "at": [368, 210], "for": "the birch trunk on the ground and its stump", "holds": 0, "footprint": {"w": 90, "h": 26}, "box": [368, 184, 458, 210], "during": "i-0 to i-3"}
 {"id": "first_snares", "picture": "town", "at": [429, 286], "for": "the three snares, by the birch", "holds": 0, "footprint": {"w": 46, "h": 70}, "box": [429, 216, 475, 286], "during": "i-0 to i-2"}
+{"id": "ridge_light", "picture": "town", "at": [291, 124], "for": "the light far off on the ridge, seen through the gap in the wall", "holds": 0, "during": "i-0"}
 {"id": "rack_strips", "picture": "town", "at": [132, 270], "for": "the smoking rack with the strips on its pole", "holds": 0, "footprint": {"w": 72, "h": 38}, "box": [132, 232, 204, 270], "during": "i-0 to i-1"}
 {"id": "first_prints", "picture": "town", "at": [148, 196], "for": "one line of prints, from the gap to the larder", "holds": 0, "footprint": {"w": 156, "h": 56}, "box": [148, 140, 304, 196], "during": "i-0"}
+{"id": "gap_heap", "picture": "town", "at": [261, 171], "for": "GAP: where the player comes in through the wall's gap with wood, at the heap", "holds": 1, "during": "i-0"}
+{"id": "wall_rest", "picture": "town", "at": [91, 162], "for": "WALL_REST: the player sat against the ruin's wall to rest", "holds": 1, "during": "i-0"}
+{"id": "cleared_spot", "picture": "town", "at": [282, 246], "for": "where the player kneels to clear the ground for the fire", "holds": 1, "during": "i-0"}
+{"id": "lookout", "picture": "town", "at": [306, 157], "for": "LOOKOUT: stood in the gap with the back to the camp, facing the ridge", "holds": 1, "during": "i-0"}
+{"id": "snare_run", "picture": "town", "at": [424, 246], "for": "where the player crouches at the first snare's run", "holds": 1, "during": "i-0"}
+{"id": "lean_to_work", "picture": "town", "at": [78, 256], "for": "where the player stands to build the lean-to", "holds": 1, "during": "i-0"}
+{"id": "larder_work", "picture": "town", "at": [158, 210], "for": "where the player stands to build the larder", "holds": 1, "during": "i-0"}
+{"id": "rack_work", "picture": "town", "at": [192, 283], "for": "where the player stands to build the smoking rack", "holds": 1, "during": "i-0"}
+{"id": "stool_giving", "picture": "town", "at": [398, 265], "for": "GIVING: stood off the stool, at its right, facing it", "holds": 1, "during": "i-0"}
+{"id": "shelter_work", "picture": "town", "at": [525, 350], "for": "where the player stands to build the shelter", "holds": 1, "during": "i-0"}
+{"id": "woodstack_work", "picture": "town", "at": [400, 162], "for": "where the player stands to build the woodstack", "holds": 1, "during": "i-0"}

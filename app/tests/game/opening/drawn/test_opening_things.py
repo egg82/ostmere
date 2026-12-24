@@ -33,10 +33,10 @@ def states_of(save: Save) -> dict[str, str | None]:
     return {p.piece: p.state for p in got.pieces}
 
 
-HEAPS = {"stones": ("opened_stones", {1: "one", 3: "two", 6: "three"}),
+HEAPS = {"stones": ("opened_stones", {1: "one", 3: "two", 6: "third"}),
          "damp_wood": ("opened_damp", {1: "one", 4: "two", 8: "three"}),
          "dry_wood": ("opened_dry", {1: "one", 4: "two"})}
-"""By store: its heap, and the least held at which each size is shown."""
+"""By store: its heap, and the least held at which each size is shown. The stones' last is drawn by itself, over the two."""
 
 
 @pytest.mark.parametrize("store", HEAPS)
@@ -107,12 +107,23 @@ def test_the_prints_lie_in_the_ash_from_when_they_are_seen_to_the_openings_end()
     assert [p.layer for p in got.pieces if p.piece == "opened_prints"] == [Layer.GROUND]
 
 
-@pytest.mark.parametrize(("under", "over_it"), [("opened_rack", "opened_strips"), ("opened_stones", "opened_birch")])
-def test_what_lies_on_another_is_drawn_after_it(under: str, over_it: str) -> None:
-    """As today's picture has it. The town's list is in the order it is drawn in."""
-    was = put_so(holding(before("base"), stones=6), "t_stack")
+def drawn_with(stones: int) -> list[str]:
+    """The town's list is in the order it is drawn in."""
+    was = put_so(holding(before("base"), stones=stones), "t_stack")
     was = at_card(at_card(was, "build_smoke_rack", 1), "smoke_catch", 0, working=True)
     got = picture(compiled(), facts_of(was, compiled(), Seam()), PlaceId("town"), Light.DAY)
     assert got is not None
-    drawn = [p.piece for p in got.pieces]
-    assert drawn.index(under) < drawn.index(over_it)
+    return [p.piece for p in got.pieces]
+
+
+def test_the_strips_are_drawn_over_their_rack() -> None:
+    drawn = drawn_with(6)
+    assert drawn.index("opened_rack") < drawn.index("opened_strips")
+
+
+@pytest.mark.parametrize(("stones", "heap"), [(1, ["under"]), (3, ["under"]), (6, ["under", "over"])])
+def test_the_birch_lies_over_the_stones_until_the_heaps_last_which_lies_over_it(stones: int, heap: list[str]) -> None:
+    """As today's picture has it."""
+    drawn = drawn_with(stones)
+    at = drawn.index("opened_birch")
+    assert ["under" if n < at else "over" for n, piece in enumerate(drawn) if piece == "opened_stones"] == heap

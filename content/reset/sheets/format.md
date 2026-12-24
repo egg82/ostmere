@@ -455,6 +455,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - `top` on a rate that lifts a skill's top says which: `old`, `second` or `story`.
 - `sized_hh` on a skill's top is the work it takes to get there. `same_pace: true` beside it says that the levels it opens make no work faster.
 - `with` on a crew or a party is who goes along and takes no place. They are out for as long as the job is, and `sent:`, `party:`, `slots` and `least` count only those picked. An entry may be `{"person", "when"}`, read as a crew's `members` are: they go along only if its `when` holds as the job starts.
+  A crew in `with` is only said. Its people aren't out: they stay with their own cards and eat where they are. What the job takes from them is in its price, as `cart_days` is. A party's card names no crew there.
   A card with the player in `with`, where that entry's `when` holds, waits while they are away or off their feet, and its `least` is 0 where they may go alone.
 - `seq` may be a decimal, to put a line between two others.
 - `"lesson": true` marks a card that is a lesson. Where its `crew` is a state, the answer names the pupil, `me` is the player, and `left` in the crew is who it is if the question was left.

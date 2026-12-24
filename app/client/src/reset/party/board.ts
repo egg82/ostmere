@@ -18,9 +18,9 @@ export const boardPart = (ctx: ScreenContext): Part => new Board(ctx);
 
 const sameOnes = (a: readonly string[], b: readonly string[]): boolean => a.length === b.length && a.every((x) => b.includes(x));
 
-/** Everybody who goes: the names, and how many go beside them. */
-function whoGoes(ctx: ScreenContext, { going, unnamed }: Wire["Party"]): string {
-  const names = going.map((t) => t.name);
+/** Everybody who goes: the names, those going along last, and how many go beside them. */
+function whoGoes(ctx: ScreenContext, { going, along, unnamed }: Wire["Party"]): string {
+  const names = [...going.map((t) => t.name), ...along];
   if (unnamed === 0) return LIST.format(names);
   const n = String(unnamed);
   if (names.length === 0) return ctx.word(unnamed === 1 ? "only_others_one" : "only_others", { n });

@@ -34,3 +34,20 @@ def upgraded(doc: dict[str, Json], steps: Mapping[int, Step], newest: int) -> di
         doc = steps[at].change(doc) | {"format": at + 1}
         at += 1
     return doc
+
+
+def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
+    """A save from before the page kept the top of the work page (ruling 559) has neither of its two fields. No step: nothing is
+    released, so the format hasn't moved. A document of any other wrong shape is left for the codec to refuse."""
+    page = doc.get("page")
+    if not isinstance(page, dict) or "top_line" in page:
+        return doc
+    page, last = dict(page), page.get("last")
+    if isinstance(last, dict) and isinstance(ended := last.get("ended"), list):
+        kept: list[Json] = [{"replaced": False} | e if isinstance(e, dict) else e for e in ended]
+        last = dict(last)
+        last["ended"] = kept
+        page["last"] = last
+    page["top_line"], doc = None, dict(doc)
+    doc["page"] = page
+    return doc

@@ -60,9 +60,11 @@
       "bed_until": 17712000,
       "work_until": 18144000
      }
-    ]
+    ],
+    "replaced": false
    }
   ],
+  "top_line": null,
   "talk": [],
   "notes": [],
   "questions": [],
@@ -106,6 +108,7 @@
        "name": "Pim Attercliffe"
       }
      ],
+     "along": [],
      "unnamed": 0,
      "odds": {
       "known": true,

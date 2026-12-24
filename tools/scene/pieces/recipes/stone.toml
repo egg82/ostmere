@@ -32,6 +32,15 @@ small_lit = ["small_dark", "rect 10 10 glow | at 9 67", "rect 1 10 stonedark | a
 ashed = ["whole", "steep_roofs._gable | swap brown+red brownstone | ramp ash"]
 ashed_stained = ["ashed", "rect 9 22 mud | fade 0.6 | at 7 96", "rect 4 30 mud | fade 0.6 | at 9 96"]
 banked = ["whole", "black_ash.drift | ramp ash | mul 1.2 1.2 1.2 | each -28,110 80,110"]
+_rafters = ["rect 114 4 wood", "rect 114 1 woodlight", "rect 114 1 bark | at 0 3", "rect 3 4 woodlight | each 0,0 111,0"]
+_flatroof = "_rafters | each 4,0 2,4 0,8 2,12 0,16"
+_hung = ["rect 22 2 wooddark", "rect 18 24 hide2 | at 2 2", "rect 18 2 rust | at 2 8", "rect 18 2 rust | at 2 20", "rect 1 24 hide3 | each 5,2 14,2"]
+post_sleep = ["stage_3 | at 4 20", "_flatroof | at 0 4", "_hung | at 45 35"]
+post_sleep_smoke = ["thin_smoke.leaning | mul 1.3 1.3 1.3 | at 108 -20", "post_sleep"]
+_pane = ["rect 18 16 wooddark", "rect 14 12 ink | at 2 2", "rect 1 12 wood | at 8 2"]
+_board = "hall_inside.table | trim | size 42 14"
+post_read = ["stage_3 | at 4 20", "_flatroof | at 0 4", "_pane | at 80 32", "_board | at 12 50"]
+post_read_lamp = ["stage_3 | at 4 20", "_flatroof | at 0 4", "_pane | at 80 32", "leaded_lamp.lamp | size 10 13 | at 84 34", "_board | at 12 50"]
 
 [stone_rooms]
 _wall = "2 | sub 0 146 128 26 | ramp stone"
@@ -95,6 +104,8 @@ robbed_pile = ["oval 36 12 earth | fade 0.6 | at 34 6", "_row | at 0 0", "_row |
 robbed_pile_frost = "robbed_pile | speck frost 0.2"
 clean_square = ["rect 56 28 earth | fade 0.7 | at 6 6", "oval 3 5 stonedark | each 8,0 24,1 40,0 56,2 0,10 1,24 64,9 63,23 14,36 32,35 50,37"]
 clean_square_frost = "clean_square | speck frost 0.2"
+_tubful = ["tubs.empty | size 24 26", "oval 18 9 hide3 | at 3 2", "bedrolls.folded | ramp sacking | size 22 12 | at 1 0"]
+laid_out = ["one | each 0,14 18,14 36,14 54,14", "one | size 12 9 | each 6,0 24,0 42,0", "_tubful | at 76 4"]
 
 [bare_line]
 line = "1 | turn | sub 3 0 40 16 | ramp earth | row 4 40"
@@ -128,3 +139,5 @@ _arch = ["oval 24 24 stone0", "rect 24 24 stone0 | at 0 12", "oval 20 20 ink | a
 gatehouse = ["_curtain | grid 2 2 24 36 | at 48 24", "steep_roofs._gable | swap brown+red brownstone | size 62 54 | at 41 -18", "_arch | at 60 60", "_slit | each 51,42 88,42", "_shaft | each 0,58 96,58", "_tower | each 0,0 96,0", "_slit | each 22,34 22,64 118,34 118,64"]
 bell_1 = { a = "brass1", b = "brass2", c = "brass0", rows = "..a.. .aba. .aba. .aba. abbba cc.c." }
 bell_2 = "bell_1 | flip"
+_bell = "bell_1 | size 18 24"
+bells_hung = ["rect 86 4 wooddark", "rect 1 10 cord | each 14,4 42,4", "rect 1 16 cord | at 70 4", "_bell | each 5,13 33,13", "_bell | at 61 19"]

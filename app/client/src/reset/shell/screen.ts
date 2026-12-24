@@ -6,6 +6,7 @@ import type { Last } from "../work/last";
 import type { Actions } from "./actions";
 import type { Art } from "./art";
 import type { Opened } from "./fresh";
+import type { Press } from "../work/press";
 import type { Trail } from "./trail";
 import type { WordId } from "./words";
 
@@ -26,6 +27,8 @@ export interface Screen {
   goTo?(to: Where): void;
   /** The player went to something else, and the node is out of the page or about to be. */
   left?(): void;
+  /** Something is over it: the node is out of sight, and will be back. */
+  away?(): void;
 }
 
 export interface ScreenContext {
@@ -39,6 +42,8 @@ export interface ScreenContext {
   readonly last: Last;
   /** Where the player was last: the place, which the map's tab shows, the tab, and whose day was open over it. */
   readonly visited: { place: string | null; tab: View["screens"][number]["screen"] | null; day: string | null };
+  /** Whether a finger is at the page. */
+  readonly press: Press;
   /** The way back from a link that changed page. */
   readonly trail: Trail;
   /** The notes to show beside a thing: ctx.notes.beside(ctx, view, "card", id). */

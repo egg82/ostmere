@@ -35,6 +35,8 @@ class View(Wire):
     scene: Scene | None
     end: End | None
     ended: list[Ended]
+    top_line: Line | None
+    """The last scene's last line, while it came after every job's words. The opening's work page shows it in their place."""
     talk: list[Line]
     """Two at most and a nag or a raid line, all drawn alike and never in front of a scene or a question."""
     notes: list[Note]

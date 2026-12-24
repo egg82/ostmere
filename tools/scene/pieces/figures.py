@@ -179,13 +179,15 @@ def poses(made: States, person: Person, wears: Mapping[str, Mapping[str, State]]
     return out
 
 
-def finish(img: Image.Image) -> Image.Image:
-    """At the scene's scale with the dark line round it that today's people have, the feet in the middle."""
+def finish(img: Image.Image, lined: bool = True) -> Image.Image:
+    """At the scene's scale, the feet in the middle, and `lined` with the dark line that today's people have round them."""
     box = img.getchannel("A").getbbox()
     if box is None:
         return kit.up(img)
     half = max(FEET[0] - box[0], box[2] - FEET[0]) + 1
     big = kit.up(img.crop((FEET[0] - half, box[1] - 1, FEET[0] + half, box[3] + 1)))
+    if not lined:
+        return big
     out = Image.new("RGBA", big.size, LINE)
     out.putalpha(big.getchannel("A").filter(ImageFilter.MaxFilter(3)))
     out.alpha_composite(big)

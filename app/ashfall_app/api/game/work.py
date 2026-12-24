@@ -142,8 +142,10 @@ class Party(Wire):
 
     card: Id
     going: list[Thing]
+    along: list[Words]
+    """Those who go along with `going`, by name, each as said in the middle of a sentence."""
     unnamed: int
-    """How many leave beside `going`. They are counted and not named."""
+    """How many leave beside `going` and `along`. They are counted and not named."""
     odds: Odds | None
     others: list[Candidate]
     blocked: Block | None

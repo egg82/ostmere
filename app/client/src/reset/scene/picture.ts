@@ -1,7 +1,6 @@
 // A Picture of the wire's, drawn: what it stands on, then its pieces and people by where their feet are, in its light. It fills
 // its box and keeps what matters in view. A thing to tap has a ring and a pointer over it.
 import type { Wire } from "../../api/reset";
-import { lightFilter } from "../../scene/light";
 import { el } from "../../ui/dom";
 import type { Art } from "../shell/art";
 import { Ash } from "./ash";
@@ -15,13 +14,18 @@ type Picture = Wire["Picture"];
 type Figure = Picture["figures"][number] & { toned?: boolean };
 type Spot = { x: number; y: number };
 
-/** How much of the day's light there is, for the filter today's page uses. The wash over it is css/scene.css's. */
-const DAYLIGHT: Record<Exclude<Picture["light"], "dark">, number> = { night: 0, dusk: 0.45, morning: 0.8, day: 1 };
+/** Today's filter for each light (tools/scene/frame/grades.py; its `warm` is day and morning here). The colour over it is
+    css/scene.css's. */
+const WARM = "brightness(1.04) saturate(1.1) contrast(1.2)";
+const FILTERS: Record<Picture["light"], string> = {
+  dark: "brightness(0.5) saturate(0.6) contrast(1.1)",
+  morning: WARM,
+  day: WARM,
+  dusk: "brightness(0.66) saturate(0.7) contrast(1.22)",
+  night: "brightness(0.64) saturate(0.65) contrast(1.12)",
+};
 
-/** Today's `dark` (tools/scene/frame/grades.py). */
-const DARK = "brightness(0.5) saturate(0.6) contrast(1.1)";
-
-export const filterFor = (light: Picture["light"]): string => light === "dark" ? DARK : lightFilter("none", DAYLIGHT[light]);
+export const filterFor = (light: Picture["light"]): string => FILTERS[light];
 
 /** The light's own word. The words have none for the opening's dark, which is read out as the night. */
 export const lightWord = (light: Picture["light"]): Exclude<Picture["light"], "dark"> => light === "dark" ? "night" : light;

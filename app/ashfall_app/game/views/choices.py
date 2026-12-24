@@ -70,8 +70,10 @@ class Party:
     """Those a hurt keeps from this card, picked or not, and for how long."""
     names: Mapping[tuple[Named, str], str] = field(default_factory=dict[tuple[Named, str], str])
     unnamed: int = 0
-    """How many leave beside `people`: those who go along, and whoever the player hasn't met."""
+    """How many leave beside `people` and `along`: whoever the player hasn't met."""
     """The written name of every id in it that has one, for a party asked about by itself."""
+    along: tuple[str, ...] = ()
+    """Those who go along with `people`, by name, each as said in the middle of a sentence."""
 
 
 @dataclass(frozen=True)

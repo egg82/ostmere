@@ -1028,7 +1028,6 @@
 {"person": "player", "pose": "asleep on a roll of blankets", "state": "asleep", "fit": "best", "wants": null}
 {"person": "player", "pose": "asleep, with a blanket over them", "state": "asleep", "fit": "best", "wants": null}
 {"person": "player", "pose": "asleep, with ink on one hand", "state": "asleep", "fit": "best", "wants": null}
-{"person": "player", "pose": "kneeling by the fire", "state": "crouching", "fit": "near", "wants": "kneeling"}
 {"person": "player", "pose": "leaning on the wax worker's bench, both hands flat on the slab in it", "state": "standing", "fit": "near", "wants": "leaning"}
 {"person": "player", "pose": "lying down", "state": "lying", "fit": "best", "wants": null}
 {"person": "player", "pose": "lying down, left arm bound", "state": "bound_arm_lying", "fit": "best", "wants": null}
@@ -1036,7 +1035,6 @@
 {"person": "player", "pose": "lying down, with a blanket over them", "state": "asleep", "fit": "best", "wants": null}
 {"person": "player", "pose": "on their back", "state": "lying", "fit": "best", "wants": null}
 {"person": "player", "pose": "on your knees, both hands on a stone in the floor", "state": "crouching", "fit": "near", "wants": "kneeling"}
-{"person": "player", "pose": "sitting by the fire", "state": "sitting", "fit": "near", "wants": "sitting, turned to the fire"}
 {"person": "player", "pose": "sitting by the lamp", "state": "sitting", "fit": "best", "wants": null}
 {"person": "player", "pose": "sitting close in with the others", "state": "sitting", "fit": "best", "wants": null}
 {"person": "player", "pose": "sitting close in with the others under the blankets", "state": "blanket_sitting", "fit": "best", "wants": null}
@@ -1057,6 +1055,29 @@
 {"person": "player", "pose": "with nothing in their hands", "state": "standing", "fit": "best", "wants": null}
 {"person": "player", "pose": "with the party", "state": "standing", "fit": "best", "wants": null}
 {"person": "player", "pose": "with the party, at the place the last scene left them", "state": "standing", "fit": "best", "wants": null}
+{"person": "player", "pose": "up from where they lay", "state": "stood_up", "fit": "best", "wants": null}
+{"person": "player", "pose": "where they first lay", "state": "first_lying", "fit": "best", "wants": null}
+{"person": "player", "pose": "up on one arm", "state": "on_arm", "fit": "best", "wants": null}
+{"person": "player", "pose": "up on their knees", "state": "on_knees", "fit": "best", "wants": null}
+{"person": "player", "pose": "by the fire with nothing in hand", "state": "by_fire", "fit": "best", "wants": null}
+{"person": "player", "pose": "on the stool with nothing in hand", "state": "on_stool", "fit": "best", "wants": null}
+{"person": "player", "pose": "at the edge of the light with nothing in hand", "state": "by_fire_stool_away", "fit": "best", "wants": null}
+{"person": "player", "pose": "carrying an armful of wood", "state": "carrying", "fit": "best", "wants": null}
+{"person": "player", "pose": "picking through the stones", "state": "picking", "fit": "best", "wants": null}
+{"person": "player", "pose": "sat against the wall", "state": "against_wall", "fit": "best", "wants": null}
+{"person": "player", "pose": "kneeling at the work", "state": "kneeling_work", "fit": "best", "wants": null}
+{"person": "player", "pose": "crouched at the snare", "state": "snaring", "fit": "best", "wants": null}
+{"person": "player", "pose": "knapping", "state": "knapping", "fit": "best", "wants": null}
+{"person": "player", "pose": "knapping on the stool", "state": "knapping_seated", "fit": "best", "wants": null}
+{"person": "player", "pose": "roasting", "state": "roasting", "fit": "best", "wants": null}
+{"person": "player", "pose": "roasting on the stool", "state": "roasting_seated", "fit": "best", "wants": null}
+{"person": "player", "pose": "reading", "state": "reading", "fit": "best", "wants": null}
+{"person": "player", "pose": "reading on the stool", "state": "reading_seated", "fit": "best", "wants": null}
+{"person": "player", "pose": "sitting up late on the stool", "state": "sitting_up", "fit": "best", "wants": null}
+{"person": "player", "pose": "sitting up with no stool", "state": "sitting_up_low", "fit": "best", "wants": null}
+{"person": "player", "pose": "looking out at the ridge", "state": "looking_out", "fit": "best", "wants": null}
+{"person": "player", "pose": "building", "state": "building", "fit": "best", "wants": null}
+{"person": "player", "pose": "giving up the stool", "state": "giving", "fit": "best", "wants": null}
 {"person": "player_older", "pose": "asleep", "state": "asleep", "fit": "best", "wants": null}
 {"person": "player_older", "pose": "sitting down to do something that used to be done standing", "state": "sitting", "fit": "best", "wants": null}
 {"person": "player_older", "pose": "standing with one hand on the wall", "state": "standing", "fit": "best", "wants": null}

@@ -59,6 +59,10 @@ def test_each_kind_of_need_has_mains_words(card: str, want: list[tuple[str, int 
     assert told(card) == [mains(key, have, **fill) for key, have, fill in want]
 
 
+def test_a_store_that_no_work_makes_is_told_as_the_level_it_is_found_at() -> None:
+    assert told("strike_fire", "ring_it") == [mains("ui.card.needs_skill", 1, skill="skill_scavenging", n=2)]
+
+
 def test_every_unmet_need_is_told_and_a_short_one_says_what_there_is() -> None:
     assert told("take_stock", "build_smoke_rack", held={"smoked": 2, "roots": 5}, opened=("roots",)) == [
         mains("ui.card.needs", 2, store="store_smoked", n=6),
@@ -73,20 +77,21 @@ def test_a_need_that_is_met_has_no_line() -> None:
 
 def test_stores_come_before_steps_as_main_draws_them() -> None:
     assert told("strike_fire", opened=("flint", "nails")) == [
-        mains("ui.card.needs", 0, store="store_flint", n=1),
+        mains("ui.card.needs_skill", 1, skill="skill_scavenging", n=2),
         mains("ui.card.needs", 0, store="store_nails", n=1),
         mains("ui.card.needs_step", 0, card="ring_it", n=1)]
 
 
 def test_a_store_that_has_not_opened_is_never_named() -> None:
-    assert told("strike_fire") == [mains("ui.card.needs_step", 0, card="ring_it", n=1)]
-    assert told("strike_fire", "ring_it") == [], "it waits for two stores that the player hasn't been shown"
+    assert told("strike_fire") == [mains("ui.card.needs_skill", 1, skill="skill_scavenging", n=2), mains("ui.card.needs_step", 0, card="ring_it", n=1)]
+    assert told("strike_fire", "ring_it", held={"flint": 1}) == [], "it waits for a store that the player hasn't been shown"
 
 
-def sent(card: str, *done: str) -> tuple[str | None, list[str]]:
+def sent(card: str, *done: str, **held: int) -> tuple[str | None, list[str]]:
     made, save = real()
     finished = {CardId(c): CardState(stage=made.cards[CardId(c)].stages or 1) for c in done}
-    save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, **finished}))
+    stocked = {StoreId(s): Segment(0, n * QUANTITY_SCALE, 0) for s, n in held.items()}
+    save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, **finished}, stores={**save.economy.stores, **stocked}))
     why = Refusal(Why.GREYED, card=CardId(card))
     got = block(Names(view(save, made, why)), why)
     assert got
@@ -98,7 +103,7 @@ def test_the_wire_sends_the_lines_and_no_general_one_beside_them() -> None:
 
 
 def test_the_wire_sends_the_general_line_where_there_is_none() -> None:
-    reason, unmet = sent("strike_fire", "ring_it")
+    reason, unmet = sent("strike_fire", "ring_it", flint=1)
     assert unmet == [] and reason
 
 
@@ -127,5 +132,5 @@ def test_a_need_goes_before_a_short_pile() -> None:
 
 
 def test_a_need_with_no_words_leaves_the_price() -> None:
-    got = closed("strike_fire", "ring_it", dry_wood=12)
+    got = closed("strike_fire", "ring_it", dry_wood=12, flint=1)
     assert (got.matters, got.unmet_need) == (Matters.PRICE, None)

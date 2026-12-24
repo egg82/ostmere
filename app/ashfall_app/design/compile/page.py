@@ -66,7 +66,7 @@ class Pages:
         dropped = {p for p in (*DROPPED.get(kind, {}), *STANDS.get(kind, ())) if "." not in p} | {key, *WHENS}
         when: Condition = ALWAYS if kind == "spots" else self.src.when(r.get("when", r.get("opens")))
         fields = {k: self.field(kind, at, k, v) for k, v in r.items() if k not in dropped}
-        name = f"{r['kind']}:{r[key]}" if kind == "ui-words" else self.names("scene", at, r[key]) if kind == "scenes" else self.ident(kind, at, r[key])
+        name = f"{r['kind']}:{str(r[key]).removeprefix(r['kind'] + ':')}" if kind == "ui-words" else self.names("scene", at, r[key]) if kind == "scenes" else self.ident(kind, at, r[key])
         sides: dict[str, Json] = {"": r} if kind == "scene" else {s: r[s] for s in ("day", "night") if r[s]} if kind == "people" else {}
         return Screen(kind, name, self.src.opened(at, when, name=r["id"] if kind == "scene" else "") if at else when, fields, StretchId(at),
                       {s: self.company(at, there["with"]) for s, there in sides.items() if "with" in there},
@@ -121,7 +121,7 @@ class Pages:
 
     def roster(self) -> dict[PersonId, Cases[bool]]:
         """Whether each is in town: what a state that places them says, else whether the first record that holds has them
-        by day at a spot in one of the town's pictures."""
+        by day at a spot in one of the town's pictures. A stretch that is over takes its records away, never the people."""
         states = {r["id"] for _, r in self.src.rows["states"]}
         drawn = {r["id"]: r["picture"] in TOWN for _, r in self.src.rows["spots"]}
         theirs: dict[PersonId, list[Screen]] = {PersonId(r["person"]): [] for _, r in self.src.rows["people"]}
@@ -131,7 +131,7 @@ class Pages:
         for person, records in theirs.items():
             state = WHERE.get(person, f"{person}_is")
             if state in states:
-                out[person] = (Case(self.src.opened(records[-1].stretch, Atom(Fact.STATE, state, Op.IS, "town")), True),)
+                out[person] = (Case(both(Atom(Fact.OPENED, records[-1].stretch), Atom(Fact.STATE, state, Op.IS, "town")), True),)
                 continue
             out[person] = tuple(Case(both(*_parts(record.when), c.when), c.value is not None and drawn[c.value])
                                 for at, record in enumerate(records) for c in expanded(records, at, "day", "spot"))

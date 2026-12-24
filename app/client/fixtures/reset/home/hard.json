@@ -280,6 +280,7 @@
   },
   "end": null,
   "ended": [],
+  "top_line": null,
   "talk": [],
   "notes": [],
   "questions": [
@@ -1889,6 +1890,7 @@
        "name": "Pim Attercliffe"
       }
      ],
+     "along": [],
      "unnamed": 0,
      "odds": {
       "known": true,
