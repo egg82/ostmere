@@ -2027,6 +2027,8 @@ export interface components {
              * @description Its rate is about to change, so the page says no time of when it fills or empties.
              */
             untimed: boolean;
+            /** @description How often raids come and what one tonight would take of it, to say where the store is opened up. No part of its rate. */
+            wolves: components["schemas"]["Words"] | null;
         };
         /** StoreAfter */
         StoreAfter: {

@@ -84,6 +84,7 @@ button.goal-line, .goal-way, .head-tile, .store-rate { cursor: pointer; }
 .rate-list { grid-area: why; margin: 0 1rem .7rem 0; padding-left: .7rem; border-left: 2px solid var(--ink-dim); }
 .rate-source { display: flex; justify-content: space-between; gap: 1rem; padding: .15rem 0; }
 .source-rate { flex: none; color: var(--ink-hi); }
+.rate-raid { padding: .15rem 0; }
 :is(.goal-line, .goal-way, .head-tile, .store-rate):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
 /* twice the text on a phone: the rate goes under what it is the rate of */

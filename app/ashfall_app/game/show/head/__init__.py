@@ -13,10 +13,12 @@ from ....design.parts.levels import Level
 from ....design.records import Slot
 from ....design.saying.words import digits
 from ....economy.limits.held import gone_out
+from ....economy.nights.raids import coming
 from ....economy.settling.spans import reaches
 from ....economy.skills.learning import SkillNow, skill_of, skills_now
 from ....economy.skills.tops import NEW, reach, speed, steps
 from ....economy.state import Learned
+from ....economy.stores import STRIPS
 from ....engine.core.ids import CardId, LineKey, SkillId, StoreId
 from ....engine.core.segments import Segment
 from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
@@ -131,7 +133,7 @@ def _began(learned: Learned, effects: Mapping[EffectId, Effect], level: int) -> 
 
 def stores(d: Desk) -> tuple[StoreView, ...]:
     camp = _camp_store(d)
-    return tuple(replace(_store(d, store), camp=store == camp) for store in d.stores)
+    return tuple(replace(_store(d, store), camp=store == camp, raid=_raid(d, store)) for store in d.stores)
 
 
 PAYS = "camp_pays:"
@@ -270,6 +272,18 @@ def _store(d: Desk, store: StoreId) -> StoreView:
     return StoreView(store, None, Segment(economy.time, there, whole, limit), cap, named, makes, (),
                      fills, empties, new, went_out=_out(d, store),
                      untimed=store in d.untimed)
+
+
+def _raid(d: Desk, store: StoreId) -> str | None:
+    """Only once a raid has been told (600.1). Nothing while tonight's would take none of the strips: the words have a number to
+    give, and none of it would read as raids that cost nothing."""
+    if store != STRIPS or not d.save.story.raid_turns or (found := coming(d.at.town)) is None:
+        return None
+    nights, lost = found
+    if not (n := lost.get(store, 0) // QUANTITY_SCALE):
+        return None
+    words = d.words.own.get("state:wolves_every")
+    return None if words is None else words.replace("{d}", digits(nights)).replace("{n}", str(n))
 
 
 def _out(d: Desk, store: StoreId) -> tuple[str, ...]:
