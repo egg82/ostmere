@@ -1,6 +1,7 @@
 """What goes into the record of what happened (SC52): each line once, as it is told, which is when the view first has it."""
 from collections import Counter
-from dataclasses import replace
+from collections.abc import Iterable
+from dataclasses import dataclass, replace
 
 from ....design.catalogue import Catalogue
 from ....design.ids import BeatId
@@ -12,7 +13,14 @@ from .. import said
 from ..desk import desk
 
 
-def heard(save: Save, catalogue: Catalogue, seam: Seam) -> tuple[Save, tuple[Spoken, ...]]:
+@dataclass(frozen=True)
+class Kept:
+    day: int
+    """The day the line is of, which the journal goes by too (Said.dawn)."""
+    line: Spoken
+
+
+def heard(save: Save, catalogue: Catalogue, seam: Seam) -> tuple[Save, tuple[Kept, ...]]:
     """The coming home, finished cards' words and talk that the view has and the record doesn't, in the order the page has them,
     and the save that knows they are in it. What the view holds back for an unread scene stays in Page.unkept. A scene's own
     lines are read_out's."""
@@ -24,31 +32,35 @@ def heard(save: Save, catalogue: Catalogue, seam: Seam) -> tuple[Save, tuple[Spo
     all_said = (*last.coming_home, *(s for e in last.ended for s in e.result.lines), *last.talk)
     hidden = Counter(s.line for s in all_said if s.text) - Counter(x.line for x in there)
     wanted = unkept - hidden   # what is held back is the newest of its kind
-    found = list[Spoken]()
+    times = Counter(x.line for x in there)
+    days = {key: [s.dawn for s in all_said if s.text and s.line == key][:n] for key, n in times.items()}
+    found = list[Kept]()
     for line in reversed(there):
+        day = days[line.line].pop()
         if wanted[line.line]:   # the last ones: an earlier one with the same key is in the record
             wanted[line.line] -= 1
-            found.append(line)
+            found.append(Kept(day, line))
     found.reverse()
-    taken = Counter(x.line for x in found)
+    taken = Counter(x.line.line for x in found)
     left = list[LineKey]()
     for key in save.page.unkept:
         if taken[key]:
             taken[key] -= 1
         else:
             left.append(key)
-    return dated(replace(save, page=replace(save.page, unkept=tuple(left))), tuple(found)), tuple(found)
+    return dated(replace(save, page=replace(save.page, unkept=tuple(left))), found), tuple(found)
 
 
-def read_out(save: Save, catalogue: Catalogue, beat: BeatId, seam: Seam) -> tuple[Spoken, ...]:
+def read_out(save: Save, catalogue: Catalogue, beat: BeatId, seam: Seam) -> tuple[Kept, ...]:
     """The scene's lines, from the save that still has it unread."""
     scene = next((s for s in save.story.unshown if s.beat == beat), None)
-    return () if scene is None else tuple(x for x in said.scene_lines(desk(save, catalogue, seam), scene) if x.text)
+    if scene is None:
+        return ()
+    days = {s.line: s.dawn for s in scene.lines}
+    return tuple(Kept(days[x.line], x) for x in said.scene_lines(desk(save, catalogue, seam), scene) if x.text)
 
 
-def dated(save: Save, lines: tuple[Spoken, ...]) -> Save:
-    """With today among the days that have a page, if `lines` is anything."""
-    today = save.calendar.days
-    if not lines or today in save.page.days:
-        return save
-    return replace(save, page=replace(save.page, days=(*save.page.days, today)))
+def dated(save: Save, lines: Iterable[Kept]) -> Save:
+    """With the days of `lines` among those that have a page."""
+    days = {*save.page.days, *(x.day for x in lines)}
+    return replace(save, page=replace(save.page, days=tuple(sorted(days))))

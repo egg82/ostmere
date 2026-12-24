@@ -19,6 +19,7 @@ from ...design.catalogue import Catalogue
 from ...game import api, calendar
 from ...game.actions import Action, Refusal, Why
 from ...game.save import Save, SaveFormatError, decode, encode
+from ...game.show.happened.record import Kept
 from ...game.show.seen import card_looks, pages_there, people_drawn
 from ...game.told import Spoken
 from ..wall import game_now, wall_budget
@@ -40,7 +41,7 @@ class Worked[T]:
     save: Save | None
     """What to store. None: nothing changed."""
     acted: bool = False
-    said: tuple[Spoken, ...] = ()
+    said: tuple[Kept, ...] = ()
     """For the record of what happened, stored with the save or not at all."""
 
 
@@ -170,14 +171,14 @@ class PgTowns:
             told["lines"] = len(found)
         return tuple(record.read(line) for line in found)
 
-    def _stored(self, account_id: int, rev: int, save: Save, acted: bool, said: tuple[Spoken, ...]) -> bool:
+    def _stored(self, account_id: int, rev: int, save: Save, acted: bool, said: tuple[Kept, ...]) -> bool:
         with phase("save", account_id, rev=rev, actions=save.actions, said=len(said)) as told:
             new, now = _written(save), self._clock()
             told["chars"] = len(new.state)
             with unit.begin(self._engine) as conn:
                 stored = told["stored"] = rows.replace(conn, account_id, rev, new, now)
                 if stored and said:
-                    rows.keep(conn, account_id, save.calendar.days, [record.write(x) for x in said])
+                    rows.keep(conn, account_id, [(x.day, record.write(x.line)) for x in said])
                 if stored and acted and (limited := limits.decided_in(conn, f"town:{account_id}", now)) is not None:
                     raise ActionsLimited(limited.retry_after_s)
         return stored

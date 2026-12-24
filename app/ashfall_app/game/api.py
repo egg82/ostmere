@@ -30,7 +30,6 @@ from .show.desk import first_day
 from .show.happened import record
 from .show.party import party as party_shown
 from .show.whole import shown
-from .told import Spoken
 from .town.met import remembered
 from .versions import SAVE_FORMAT
 from .work import GoalView
@@ -58,7 +57,7 @@ class Visit:
     """Everything finished that this visit tells of, however long ago an `advance` reached it."""
     caught_up: bool
     """False: nothing was told yet and the visit hasn't begun. Ask again."""
-    said: tuple[Spoken, ...] = ()
+    said: tuple[record.Kept, ...] = ()
     """For the record of what happened: store them with the save or not at all."""
 
 
@@ -67,7 +66,7 @@ class Done:
     save: Save
     scenes: tuple[Scene, ...]
     lines: tuple[Said, ...]
-    said: tuple[Spoken, ...] = ()
+    said: tuple[record.Kept, ...] = ()
     """For the record of what happened: store them with the save or not at all."""
 
 

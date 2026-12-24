@@ -57,9 +57,9 @@ def replace(conn: Connection, account_id: int, rev: int, new: Written, now: date
     return done.rowcount == 1
 
 
-def keep(conn: Connection, account_id: int, day: int, lines: list[str]) -> None:
-    """Adds them to that day's page, after what is there. What each holds is saves/towns/'s to read."""
-    conn.execute(insert(town_said), [{"account_id": account_id, "day": day, "line": line} for line in lines])
+def keep(conn: Connection, account_id: int, lines: list[tuple[int, str]]) -> None:
+    """Adds each to its day's page, after what is there. What each holds is saves/towns/'s to read."""
+    conn.execute(insert(town_said), [{"account_id": account_id, "day": day, "line": line} for day, line in lines])
 
 
 def said_on(conn: Connection, account_id: int, day: int) -> list[str]:
