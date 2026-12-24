@@ -11,7 +11,8 @@ from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.records import Blank, StateKind
 from ashfall_app.design.saying.sums import READ, NoNumber
 from ashfall_app.design.sum_language import Count, Ref, Say, nodes
-from ashfall_app.design.ids import BeatId, EffectId, PersonId
+from ashfall_app.design.ids import BeatId, EffectId, PersonId, StateId
+from ashfall_app.economy.saying.named import PAGES
 from ashfall_app.economy.state import CardState, Hurt
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.engine.core.segments import Segment
@@ -35,6 +36,10 @@ def rolled(made: Catalogue, seed: int) -> Save:
     rng, save = random.Random(seed), new_save(made, seed, 20 * 3600)
     states = {s.id: rng.choice(s.values) if s.values else rng.random() < 0.5 for s in made.states.values()
               if not s.measured and s.rule is None and (s.values or s.kind is StateKind.FLAG)}
+    pages = [(q.id, a.id, name) for q in made.questions.values() for a in q.answers for name in a.sets if name in PAGES]
+    paid = random.Random(seed).choice(pages)   # always one, so that what is said of it is said here
+    states[StateId(paid[0])] = paid[1]
+    states |= {StateId(name): any(states.get(StateId(q)) == a for q, a, flag in pages if flag == name) for name in PAGES}   # only an answer sets one
     stores = {s: Segment(0, units(rng.randrange(0, 50)), 0, None) for s in sorted(made.stores)}
     cards = {c.id: CardState(stage=rng.randrange(0, c.stages + 1)) for c in made.cards.values() if c.stages}
     end = save.economy.time + 9 * 86_400
