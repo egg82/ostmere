@@ -1,5 +1,6 @@
 """The new game's save rows, one for an account, in the caller's transaction. What is in `state` is saves/towns/'s to read. Nobody holds
 a row while they work: `replace` writes only over the row that was read, which `rev` tells."""
+from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -28,6 +29,18 @@ def town(conn: Connection, account_id: int) -> TownRow | None:
     row = conn.execute(select(towns.c.rev, towns.c.state, towns.c.started_at)
                        .where(towns.c.account_id == account_id)).one_or_none()
     return None if row is None else TownRow(int(row.rev), str(row.state), row.started_at)
+
+
+def kept_towns(conn: Connection, batch: int) -> Iterator[tuple[int, str]]:
+    """Each town's account and `state`, in account order, read `batch` rows at a time."""
+    after = 0
+    while True:
+        found = conn.execute(select(towns.c.account_id, towns.c.state).where(towns.c.account_id > after)
+                             .order_by(towns.c.account_id).limit(batch)).all()
+        yield from ((int(r.account_id), str(r.state)) for r in found)
+        if len(found) < batch:
+            return
+        after = int(found[-1].account_id)
 
 
 def begin(conn: Connection, account_id: int, new: Written, now: datetime) -> bool:

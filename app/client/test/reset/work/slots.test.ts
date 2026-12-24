@@ -80,10 +80,13 @@ assert.deepEqual(groups(p), want(), "a new visit after time away opens it afresh
 let ms = 0;
 p = await page(["thirty_cards"], () => undefined, () => ms);
 const timers: { f: () => void; ms: number }[] = [];
-Object.assign(window, { setTimeout: (f: () => void, after: number) => timers.push({ f, ms: after }), clearTimeout: () => undefined });
+/** Each page has its own window, whose timers are then this list's. */
+const timed = (): void => { Object.assign(window, { setTimeout: (f: () => void, after: number) => timers.push({ f, ms: after }), clearTimeout: () => undefined }); };
+timed();
 /** The clock goes on, and whatever was to be done 1.5 seconds or less from then is done. */
 const pass = (by: number): void => { ms += by; for (const t of timers.splice(0)) if (t.ms <= 1500) t.f(); else timers.push(t); };
-const finger = (type: string): void => { p.root.querySelector(".work-page")!.dispatchEvent(new FakeEvent(type)); };
+const finger = (type: string, on = ".tab"): void => { p.root.querySelector(on)!.dispatchEvent(new FakeEvent(type)); };
+const tap = (on?: string): void => { finger("pointerdown", on); finger("pointerup", on); };
 const news = (id: string): Card => ({ ...base.cards.find((c) => c.card === could[0])!, card: id, group: "changed", changes: ["first_shown"] });
 const over = base.cards.filter((c) => c.card !== under[1]);
 const came = [["n1", "n2", ...first[0]!], under.filter((id) => id !== under[1]), could];
@@ -104,6 +107,52 @@ assert.ok(card(p, under[1]!).classList.contains("over") && card(p, under[1]!).ge
 pass(1);
 assert.deepEqual(groups(p), came, "then they come in together, at the top, and the one that is over goes");
 assert.ok(tab(p, "work").textContent.startsWith("Work4"));
+
+// ruling 560: a press on blank page holds nothing back, and no card waits more than 8 seconds, however the player taps
+p = await page(["thirty_cards"], () => undefined, () => ms);
+timed();
+tap(".work-page");
+send(p, [...over, news("n1")]);
+assert.deepEqual(groups(p)[0], ["n1", ...first[0]!], "a press on blank page: the card comes and the finished one goes at once");
+assert.ok(!groups(p)[1]!.includes(under[1]!));
+
+for (const down of [false, true]) {
+  p = await page(["thirty_cards"], () => undefined, () => ms);
+  timed();
+  tap();
+  send(p, [...over, news("n1")]);
+  for (let n = 0; n < 19; n++) { pass(400); tap(); }
+  assert.deepEqual(groups(p), first, "tapped every 0.4 s, it waits");
+  if (down) finger("pointerdown");
+  pass(400);
+  if (down) {
+    pass(1000);
+    assert.deepEqual(groups(p), first, "nothing moves under a finger, overdue or not");
+    finger("pointerup");
+    pass(50);
+  }
+  assert.deepEqual(groups(p)[0], ["n1", ...first[0]!], "8 seconds is the longest a card waits");
+  assert.ok(!groups(p)[1]!.includes(under[1]!), "and a finished one goes by the same rule");
+}
+
+// what changed while a scene covered the page is in place as the page comes back: the press that left the scene holds nothing
+const scene = payload<Wire["Shown"]>("scene_day").view.scene;
+const opened: Wire["View"]["opened"] = { open_parts: [], open_skills: [] };
+p = await page(["thirty_cards"], () => undefined, () => ms);
+send(p, base.cards, { opened });
+const had = groups(p)[2]!;
+assert.ok(!groups(p).flat().includes("n1"));
+send(p, base.cards, { opened, scene });
+assert.equal(p.root.querySelector(".work-page"), null, "a scene covers the page");
+send(p, [...base.cards, news("n1")], { opened, scene });
+for (let n = 0; n < 40 && !p.root.querySelector(".work-page"); n++) {
+  tap(".scene-bar button");
+  p.root.querySelectorAll(".scene-bar button").at(-1)!.click();
+  send(p, [...base.cards, news("n1")], { opened, scene: null });
+  await wait(20);
+}
+assert.equal(groups(p)[0]![0], "n1", "in place when the page comes back");
+assert.deepEqual(groups(p)[2], had);
 
 // one that has gone to its place isn't over: it stands until the page is opened again
 p = await page(["thirty_cards"]);

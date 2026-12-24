@@ -19,7 +19,7 @@ FIELDS = {
 }
 HEAD = ("second_day", "light")
 """The fields that stretch.json has for the opening alone."""
-LIGHTS = ("dark", "night", "morning", "day", "dusk")
+LIGHTS = ("dark", "cold", "night", "morning", "day", "dusk")
 PARTS = ("book", "mix", "ring", "ledger", "craft")
 """The parts of the page that open bit by bit, each with a `screen` record."""
 MEASURES = {"store": "store", "skill": "skill", "practice": "skill", "need": None, "running": "card", "rules": "crew"}

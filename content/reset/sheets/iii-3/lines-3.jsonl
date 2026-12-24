@@ -216,3 +216,4 @@
 {"id": "built_lesson_smith", "in": "built:lesson_smith", "seq": 1, "who": "telling", "when": "o_smith=me", "text": "You've had your lesson at the forge.", "from": "new"}
 {"id": "built_lesson_smith.2", "in": "built:lesson_smith", "seq": 1, "who": "telling", "when": "o_smith=lewis", "text": "Lewis has had his lesson at the forge.", "from": "new"}
 {"id": "built_lesson_smith.3", "in": "built:lesson_smith", "seq": 1, "who": "telling", "when": "always", "text": "Martin has had his lesson at the forge.", "from": "new"}
+{"id": "journal.2446", "in": "journal", "seq": 2446, "who": "journal", "when": "just_back & seen:B29 & seen:valley_night & !seen:door_shut", "text": "I put this book down somewhere, and it turned up under my own coat. We've got a forge now, and four people have come over the ridge because they heard it.", "from": "new", "silent": true}

@@ -25,7 +25,7 @@ function usual(): number {
 }
 
 /** Ours, and today's name for it. `warm` is today's day and morning once the fire is lit. */
-const LIGHTS = [["dark", "dark"], ["morning", "warm"], ["day", "warm"], ["dusk", "dusk"], ["night", "night"]] as const;
+const LIGHTS = [["dark", "dark"], ["cold", "cold"], ["morning", "warm"], ["day", "warm"], ["dusk", "dusk"], ["night", "night"]] as const;
 
 for (const [light, name] of LIGHTS) {
   assert.equal(filterFor(light), today(name).filter, `${light}: its filter is today's ${name}`);
@@ -37,4 +37,5 @@ for (const [light, name] of LIGHTS) {
 }
 assert.ok(/@media \(prefers-reduced-motion: reduce\) \{[^@]*\.picture\.eases > \.picture-drawn, \.picture\.eases > \.wash \{ transition: none; \}/.test(css), "no light comes on where no motion is asked for");
 assert.equal(lightWord("dark"), "night");
+assert.equal(lightWord("cold"), "day", "the cold before the fire is by day");
 assert.equal(lightWord("dusk"), "dusk");

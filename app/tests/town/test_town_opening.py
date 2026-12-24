@@ -140,7 +140,7 @@ def test_a_card_on_its_mix_turn_takes_the_player_to_it(card: str, monkeypatch: p
 
 NOON, NINE = 7 * 3_600, 16 * 3_600
 """After a dawn at five."""
-STORY = (("done__look_around", Light.DAY), ("seen__t_settled", Light.DUSK), ("seen__t_nightfall", Light.NIGHT), ("seen__t_morning", Light.DAY),
+STORY = (("done__look_around", Light.COLD), ("done__strike_fire", Light.DAY), ("seen__t_settled", Light.DUSK), ("seen__t_nightfall", Light.NIGHT), ("seen__t_morning", Light.DAY),
          ("seen__t_dusk_2", Light.DUSK), ("seen__t_night_2", Light.NIGHT), ("seen__t_morning_3", Light.DAY))
 """What each step of the opening leaves the light at (ruling 547a)."""
 

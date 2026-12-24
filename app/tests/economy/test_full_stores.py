@@ -18,7 +18,7 @@ from tests.economy.small import OPEN, begun, card, line, question, rate, small, 
 from tests.economy.test_split_spans import FACTS
 from tests.economy.towns import holding
 
-FOUND: dict[Name, Value] = {**FACTS, (Fact.SEEN, "K1"): True, (Fact.SEEN, "K2"): True, (Fact.STATE, "heap"): 0}
+FOUND: dict[Name, Value] = {**FACTS, (Fact.SEEN, "K1"): True, (Fact.SEEN, "K2"): True}
 
 
 def pile(economy: Economy, name: str, store: str = "stone") -> Fraction:
@@ -70,7 +70,7 @@ def test_on_the_real_sheets_open_builds_share_what_a_full_store_cant_hold(made: 
     """100 stones come in. The largest cost asked is the cap, and the smallest pile fills first. No stage
     starts, so that every pile stays beside its build."""
     later = {name: replace(c, needs={n: Atom(Fact.SEEN, "later") for n in range(1, (c.stages or 1) + 1)}) for name, c in made.cards.items()}
-    loop = went(begun(holding(stones=36), replace(made, cards=later), FOUND, {"stream_bed": 2}), 5)
+    loop = went(begun(holding(stones=36, heap=0), replace(made, cards=later), FOUND, {"stream_bed": 2}), 5)
     assert there(loop.economy, "stones") == 48
     assert [pile(loop.economy, name, "stones") for name in ("rack_roof", "clay_hearth", "larder_floor")] == [24, 30, 34]
 
@@ -102,7 +102,7 @@ def test_on_the_real_sheets_a_full_pot_cooks_what_is_eaten(made: Catalogue) -> N
 
 def test_on_the_real_sheets_hands_on_a_full_store_are_counted(made: Catalogue) -> None:
     """Once every pile is full too."""
-    loop = went(begun(holding(stones=36), made, FOUND, {"stream_bed": 2}), 10)
+    loop = went(begun(holding(stones=36, heap=0), made, FOUND, {"stream_bed": 2}), 10)
     assert loop.now().table.wasted == {CardId("stream_bed"): 2}
 
 

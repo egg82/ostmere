@@ -34,6 +34,7 @@ from .saves.interface import MAX_SAVES, Ruleset
 from .saves.builds.manifest import registered
 from .saves.ruleset import build_release, ruleset
 from .saves.service import PgSaves
+from .saves.towns.check import check as check_towns
 from .saves.towns.interface import NullTowns, Towns
 from .saves.towns.service import PgTowns
 from .services import Services
@@ -67,7 +68,7 @@ def read_changes(path: Path) -> list[Change]:
 
 
 def wire(database: db.Database | None, rs: Ruleset, clock: Clock) -> Services:
-    """The systems on the database, after every live save is checked to be readable (a rebase drops what the rules
+    """The systems on the database, after every live save and town is checked to be readable (a rebase drops what the rules
     lack, so only a corrupt save fails it: a build that cannot read one does not start, and the build before it keeps
     serving) and this build's manifest is stored; their nulls without a database."""
     if database is None:
@@ -75,6 +76,9 @@ def wire(database: db.Database | None, rs: Ruleset, clock: Clock) -> Services:
     if check(database.engine, rs).failed:
         database.close()
         raise RuntimeError("saves.check: a live save cannot be read")
+    if check_towns(database.engine).bars:
+        database.close()
+        raise RuntimeError("towns.check: a town's save cannot be read")
     rs = registered(database.engine, rs)
     key = rate_key()
     accounts = PgAccounts(database.engine, clock, key, join_key(os.environ), max_saves=MAX_SAVES, arrivals=rs.arrivals)

@@ -22,6 +22,7 @@ from .levels import levels_of
 from .needs import needs_of
 from .opens import opens_of
 from .page import Pages
+from .released import read_released
 from .source import Json, Source, read
 
 
@@ -125,7 +126,7 @@ def compile_sheets(files: Mapping[str, str], released: str = "") -> Catalogue:
     """The sheets, as path under content/reset/sheets to text, and the text of content/reset/released.jsonl. Raises
     CatalogueError with every fault found. The checks run once every record compiles: one that is missing would trip them."""
     made, problems = compile_found(files)
-    ids = checks.read_released(released)
+    ids = read_released(released)
     made = replace(made, reserved=frozenset(i for i, kept in ids.items() if not kept))
     problems = problems or checks.problems(made, ids)
     if problems:

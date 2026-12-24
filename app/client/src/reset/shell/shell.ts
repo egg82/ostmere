@@ -1,7 +1,9 @@
 // Puts the screen that the view calls for in the page, and leaves it alone while the player isn't finished with it.
 import { noteScreen } from "../../telemetry";
 import { Head } from "../head/head";
+import { TOWN } from "../places/page";
 import { Visits } from "../places/visits";
+import { Lightings } from "../scene/lightings";
 import { Asking } from "../questions/asking";
 import { Notes } from "../talk/notes";
 import type { Actions } from "./actions";
@@ -50,7 +52,7 @@ export class Shell {
     const asking = this.asking = new Asking(() => this.ctx.done());
     this.rows = screens(asking, pages);
     this.ctx = {
-      actions, art, asking, fresh: new Opened(actions), last: new Last(), visited: { place: null, tab: null, day: null }, trail: new Trail(), notes: new Notes(), press: new Press(clock),
+      actions, art, asking, fresh: new Opened(actions), lightings: new Lightings(clock), last: new Last(), visited: { place: null, tab: null, day: null }, trail: new Trail(), notes: new Notes(), press: new Press(clock),
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");
         return wordIn(this.shown, id, blanks);
@@ -119,6 +121,7 @@ export class Shell {
     const was = this.shown;
     if (this.shown !== view) this.shownAt = performance.now();
     this.shown = view;
+    this.ctx.lightings.hear([view.picture, ...view.places.filter((p) => p.place !== TOWN).map((p) => p.picture)]);   // the town place's is view.picture (places/page.ts)
     this.uncover();
     const row = this.rows.find((r) => r.when(view));
     if (!row) throw new Error("no screen for this view");
@@ -129,6 +132,7 @@ export class Shell {
     const key = screen === up.screen ? up.key : screen;
     const moved = this.mount(screen, key);
     const settle = keepReading(moved ? null : was, view, screen.node, this.head.goalBottom());
+    if (moved) this.ctx.press.turned();
     this.head.draw(view, !row.goalOnly, row.id === "home" && screen === up.screen, screen.node);
     screen.draw(view);
     this.head.drawNotes();
