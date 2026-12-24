@@ -89,8 +89,15 @@ def test_nothing_of_a_scene_or_held_back_by_one_goes_in_before_it_is_read(town: 
 def test_a_coming_home_told_before_the_scene_is_read_goes_in_as_it_was_told(town: Town):
     begun(town)
     assert later(town) == ["home_first"]
-    assert [(x["line"], x["name"]) for x in kept(town)] == [("home_first", BEFORE), ("walked", BEFORE)]
+    assert [(x["line"], x["name"]) for x in kept(town)] == [("home_first", BEFORE)]
     assert AFTER not in json.dumps(kept(town))
+
+
+def test_a_job_that_ended_after_an_unread_scene_goes_in_after_it(town: Town):
+    begun(town)
+    later(town)
+    town.reads(town.act(SHOWN, 0))
+    assert [x["line"] for x in kept(town)][:4] == ["home_first", "gives", "then", "walked"]
 
 
 def test_a_coming_home_and_talk_go_in_once_they_have_been_on_screen(town: Town):
@@ -206,8 +213,10 @@ def test_a_second_telling_of_a_line_waits_for_its_scene_and_then_goes_in(town: T
     town.open(arriving=False)
     save = town.save()
     (told,) = [e for e in save.page.last.ended if e.result.lines]
-    held = replace(told, result=replace(told.result, after=BeatId("built_scene")))
-    last = replace(save.page.last, ended=(*save.page.last.ended, held))
+    scene_at = save.page.happened[BeatId("built_scene")]
+    assert told.result.finish.at > scene_at
+    before = replace(told, result=replace(told.result, finish=replace(told.result.finish, at=scene_at)))
+    last = replace(save.page.last, ended=(before, *save.page.last.ended))
     again = replace(save, page=replace(save.page, last=last, unkept=(*save.page.unkept, LineKey("walked"))))
     with town.engine.begin() as conn:
         conn.execute(update(towns).values(state=encode(again)))
