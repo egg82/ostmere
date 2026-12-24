@@ -90,16 +90,23 @@ def mended(dawned: Dawned) -> Economy:
 
 
 def banked(dawned: Dawned) -> Economy:
-    """What a state takes each night (`nightly`): at home where there is enough, else out of its heap, else not at all. What the
-    state then says of the night is its own row's to count (measures.OWED)."""
+    """What a state takes each night (`nightly`): at home where there is enough, else out of its heap, else not at all. A tally of the
+    state's own name says that last night was one of too few."""
     town = dawned.town
     for state in town.plan.catalogue.states.values():
-        if state.nightly and town.facts.holds(state.nightly[0]):
+        if not state.nightly:
+            continue
+        short = town.facts.holds(state.nightly[0])
+        if short:
             need = int(state.nightly[1] * QUANTITY_SCALE)
             for store in (STONES, BEHIND[STONES]):
                 if amount_in(town.economy, store) >= need:
-                    town = _by(town, store, -need)
+                    town, short = _by(town, store, -need), False
                     break
+        tallies = {name: at for name, at in town.economy.tallies.items() if name != state.id}
+        if short:
+            tallies[state.id] = town.economy.time
+        town = replace(town, economy=replace(town.economy, tallies=tallies))
     return town.economy
 
 

@@ -256,7 +256,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     name: Row(lambda seen, name=name: name in seen.town.economy.tallies) for name in LEFT}
 
 OWED: Mapping[str, tuple[str, ...]] = {
-    "E3": ("near_roots", "short_night", "jobs_over", "trade_most", "trade_least",
+    "E3": ("near_roots", "jobs_over", "trade_most", "trade_least",
            "trade_tried_all", "vincent_high", "anne_high", "ursula_high", "oliver_high"),
     "E5": ("beds_more", "tahr_short", "party_out", "most_sent", "guard_hurt", "house_hurt", "house_mark_full",
            "game:mark"),
@@ -278,14 +278,20 @@ def check(catalogue: Catalogue) -> None:
     if both := catalogue.levels.keys() & ROWS.keys():
         raise ValueError(f"{sorted(both)} have a level in the sheets and a row in economy/measures.py")
     owed = [StateId(name) for names in OWED.values() for name in names]
-    if lost := counted - ROWS.keys() - set(owed):
+    if lost := counted - ROWS.keys() - rows_of(catalogue).keys() - set(owed):
         raise ValueError(f"nothing counts {sorted(lost)}: give each a row in economy/measures.py")
     if twice := {name for name in owed if name in ROWS or owed.count(name) > 1}:
         raise ValueError(f"take {sorted(twice)} off OWED")
 
 
+def _short(state: StateId) -> Row:
+    """A state with a `nightly`: economy/night.py marks each night of too few."""
+    return Row(lambda seen: state in seen.town.economy.tallies)
+
+
 def rows_of(catalogue: Catalogue) -> dict[StateId, Row]:
-    return {name: row for name, row in ROWS.items() if (state := catalogue.states.get(name)) and state.measured}
+    rows = {name: row for name, row in ROWS.items() if (state := catalogue.states.get(name)) and state.measured}
+    return rows | {state.id: _short(state.id) for state in catalogue.states.values() if state.nightly}
 
 
 def counts(seen: Seen) -> dict[StateId, Value]:
