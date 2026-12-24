@@ -3,7 +3,6 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import cached_property, lru_cache
-from typing import cast
 
 from ...design.cards import Card
 from ...design.catalogue import Catalogue
@@ -14,6 +13,7 @@ from ...design.records import Line, Screen, Slot
 from ...design.effects import Effect
 from ...design.saying.sums import Numbers
 from ...design.scenes.moves import Held
+from ...design.sides import listed, parts
 from ...economy.cards import is_open, state_of
 from ...economy.changes import held
 from ...economy.changes import price as due
@@ -70,10 +70,10 @@ class Words:
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")
         self.season_card = tuple(s for s in catalogue.screens if (s.kind, s.id) == ("screen", "season_card"))
         self.beside: Mapping[LineKey, Beside] = {
-            LineKey(line): Beside(LinkTo(kind), name)
+            LineKey(str(line)): Beside(LinkTo(kind), str(name))
             for s in catalogue.screens if s.kind == "screen" and "beside" in s.fields
-            for kind, name in cast(Mapping[str, str], s.fields["beside"]).items()
-            for line in cast(tuple[str, ...], s.fields.get("lines", ()))}
+            for kind, name in parts(s.fields["beside"]).items()
+            for line in listed(s.fields.get("lines"))}
         """What each note's line stands beside (SC53)."""
 
 

@@ -1,9 +1,9 @@
 // A note stands beside its thing and goes when that thing is used, said to the server as the cross says it (SC53). What the server
 // sends beside what is tests/game/shown/told's to show.
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import { FakeEvent, type FakeEl } from "../fake-dom";
-import { page, payload, wait, type Page } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import { FakeEvent, type FakeEl } from "../../fake-dom";
+import { page, payload, wait, type Page } from "../page";
 
 type View = Wire["View"];
 type To = NonNullable<Wire["Note"]["beside"]>["to"];

@@ -2,7 +2,6 @@
 from collections.abc import Collection, Iterator, Mapping
 from fractions import Fraction
 from itertools import product
-from typing import cast
 
 from ...engine.core.ids import StoreId
 from ..cards import ByCrew, Card
@@ -12,6 +11,7 @@ from ..effects import PersonTarget, StateTarget
 from ..evaluate import first, holds
 from ..ids import OPENING, PLAYER, StateId
 from ..records import StateKind
+from ..sides import parts
 from . import checks_names
 from .released import Row, kept, newcomers
 
@@ -59,7 +59,7 @@ def besides(made: Catalogue) -> Iterator[str]:
     for record in made.screens:
         if record.kind != "screen" or "beside" not in record.fields:
             continue
-        given = cast(Mapping[str, str], record.fields["beside"])
+        given = parts(record.fields["beside"])
         name = f"{record.stretch}/{record.id.rpartition('/')[2]}"
         if len(given) != 1 or not set(given) <= set(BESIDE):
             yield f"{name}: beside is not exactly one of card, store, skill and part"
