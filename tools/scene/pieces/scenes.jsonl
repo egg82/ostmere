@@ -3,14 +3,22 @@
 {"record": "after-the-ending/ground_still", "piece": null, "day": null, "night": null, "fit": "none", "wants": "the whole ground bare of ash, with frost in the ruts"}
 {"record": "after-the-ending/ground_drift", "day": "drift", "night": "drift", "fit": "best", "wants": null}
 {"record": "after-the-ending/ground_clear", "piece": null, "day": null, "night": null, "fit": "none", "wants": "the whole ground clear of ash, green in the beds and mud on the track"}
+{"record": "after-the-ending/roll_table_after", "piece": "leaded_lamp", "day": "roll_open", "night": "roll_shut", "fit": "best", "wants": null}
 {"record": "after-the-ending/next_pages_blank", "day": "wrapped", "night": "wrapped", "fit": "near", "wants": "the one written line showing"}
 {"record": "after-the-ending/next_pages_written", "day": "wrapped", "night": "wrapped", "fit": "near", "wants": "the cord round the parcel"}
 {"record": "after-the-ending/sorrel_at_stone", "day": "cushion", "night": "cushion", "fit": "best", "wants": null}
 {"record": "after-the-ending/cockerel", "day": "cockerel_left_1", "night": "box", "fit": "near", "wants": "the cockerel asleep on the box"}
 {"record": "after-the-ending/chicks", "day": "chick_left_1", "night": "hen_left_1", "fit": "near", "wants": "nine chicks together, and all under the hen"}
 {"record": "after-the-ending/young_hens", "day": "young_left", "night": "box", "fit": "near", "wants": "nine young birds, and a row of them along the box"}
+{"record": "after-the-ending/cart_mended", "piece": "carts_and_sleds", "day": "whole", "night": "whole", "fit": "best", "wants": null}
 {"record": "after-the-ending/small_house_upper", "foot": [95, 557], "day": "lane", "night": "lane", "fit": "near", "wants": "the window lit and dark"}
 {"record": "after-the-ending/small_house_middle", "foot": [95, 623], "day": "lane", "night": "lane", "fit": "near", "wants": "the window lit and dark"}
+{"record": "after-the-ending/shut_places_after", "piece": null, "day": null, "night": null, "fit": "none", "wants": "each place nobody lives at on the map, with no smoke and no lamp"}
+{"record": "after-the-ending/road_buried_post", "piece": "ash_dunes", "day": "road", "night": "road_night", "fit": "best", "wants": null}
+{"record": "after-the-ending/road_buried_camp", "piece": "ash_dunes", "day": "road", "night": "road_night", "fit": "best", "wants": null}
+{"record": "after-the-ending/road_buried_watch", "piece": "ash_dunes", "day": "road", "night": "road_night", "fit": "best", "wants": null}
+{"record": "after-the-ending/road_buried_house", "piece": "ash_dunes", "day": "road", "night": "road_night", "fit": "best", "wants": null}
+{"record": "after-the-ending/wards_swept", "piece": "long_fire", "layer": "ground", "day": "swept", "night": "swept", "fit": "near", "wants": "a gateway's swept ground, and the bare peg inside it"}
 {"record": "i-0/cleared_ground", "piece": "opened_ground", "foot": [271, 265], "layer": "ground", "day": "bare", "night": "bare", "fit": "best", "wants": null}
 {"record": "i-0/set_stone", "layer": "ground", "day": "stone", "night": "stone", "fit": "best", "wants": null}
 {"record": "i-0/camp_fire", "piece": "opened_fire", "foot": [272, 261], "burns": [{"state": "lit", "flames": "flames"}], "day": [{"when": "done:strike_fire", "state": "lit"}, {"when": "always", "state": "laid"}], "night": [{"when": "done:strike_fire", "state": "lit"}, {"when": "always", "state": "laid"}], "fit": "near", "wants": "burning as a loop, and its light on the ground"}
