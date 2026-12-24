@@ -15,6 +15,7 @@ from ashfall_app.design.effects import On, StoreTarget
 from ashfall_app.design.evaluate import reads
 from ashfall_app.design.ids import OPENING, EffectId, PlaceId, StateId
 from ashfall_app.design.records import Line, Slot
+from ashfall_app.economy.limits.pot import NO_MEAL
 from ashfall_app.economy.state import CardShare
 from ashfall_app.economy.loop import Loop
 from ashfall_app.engine.core.ids import CardId, LineKey, OfferId, StoreId
@@ -91,6 +92,8 @@ def _doing(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], met:
     """Ruling 522. Each person's own names, and only the cards on screen."""
     template = next((str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:doing")), "")
     jobs = [job for c in cards for job in _held(catalogue, facts, f"card:{c}", held)]
+    if NO_MEAL in Loop(save.economy, catalogue, facts).now().town.economy.tallies:   # while the pot is dry (EN56), the word for that too
+        jobs += [str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:getting_food")]
     then = facts_of(_was(save, catalogue), catalogue, Seam())   # a scene nobody has read may give a name
     names = {p: {case.value for s in catalogue.screens if (s.kind, s.id) == ("people", p) and "name" in s.fields and then.holds(s.when)
                  for case in words(s.fields["name"])} or {p.capitalize()} for p in met}

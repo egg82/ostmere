@@ -107,8 +107,8 @@ class PgTowns:
             with phase("look", account_id, cards=len(seen.cards), dismissed=len(seen.dismissed), shown=len(seen.shown), people=len(seen.people)):
                 look = replace(seen.look, cards=card_looks(read.save, self._catalogue, seen.cards),
                                read=pages_there(read.save, self._catalogue, seen.pages), people=people_drawn(read.save, self._catalogue, seen.people))
-                after = api.look(read.save, look, seen.dismissed, seen.shown)
-            return Worked(None, None if after == read.save else after)
+                after, said = api.recorded(api.look(read.save, self._catalogue, read.now, look, seen.dismissed, seen.shown), self._catalogue)
+            return Worked(None, None if after == read.save else after, said=said)
 
         self._landed(account_id, "look", work)
 

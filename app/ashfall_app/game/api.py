@@ -17,7 +17,7 @@ from .actions import Action, Refusal, SceneShown, Why
 from .calendar import Asks, Calendar, since
 from .counts import Claim, claim, counted
 from .doing import do
-from .going import go, here
+from .going import go, here, put
 from .joint import settled
 from .known import Seam
 from .page import Ended, LastVisit, Look, looked, replied, told
@@ -26,7 +26,6 @@ from .screen import View
 from .views.choices import Party
 from .show.ahead import ahead, runs_to, tried
 from .show.book import said_page
-from .show.desk import first_day
 from .show.happened import record
 from .show.party import party as party_shown
 from .show.whole import shown
@@ -121,7 +120,8 @@ def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits
     """With what it told kept for the page, which an action's own answer has no room for."""
     save = replace(save, page=remembered(save.story, save.page, catalogue))
     seen = visits.visit(save, catalogue, now, asks, Seam())
-    page = told(seen.save.page, seen.began, LastVisit(seen.home, _ended(seen), seen.lines), seen.notes, first_day(seen.save))
+    page = told(seen.save.page, seen.began, LastVisit(seen.home, _ended(seen), seen.lines), seen.notes,
+                story.kept_lines(catalogue))
     return replace(seen, save=here(replace(seen.save, page=page), catalogue, Seam()))
 
 
@@ -129,11 +129,25 @@ def _ended(seen: visits.LookedIn) -> tuple[Ended, ...]:
     return tuple(Ended(result, ()) for result in seen.results)
 
 
-def look(save: Save, look: Look, dismissed: frozenset[LineKey], shown: frozenset[LineKey] = frozenset()) -> Save:
+def look(save: Save, catalogue: Catalogue, now: int, look: Look, dismissed: frozenset[LineKey],
+         shown: frozenset[LineKey] = frozenset()) -> Save:
     """What the player has opened, read or dismissed, and the replies and coming home that have been on screen. It isn't an action: it carries no count and moves none. A question that is
-    looked at can be left from the next day on (EN28)."""
+    looked at can be left from the next day on (EN28). Talk that is now shown for the first time sets what it sets (ruling 577),
+    after time has been brought up to `now`, as before an action."""
+    owed = story.shown_sets(catalogue, [s.line for s in save.page.last.talk if s.line in shown & save.page.unseen])
     seen = cards_seen(save.story, look.questions, since(save.calendar))
-    return replace(save, story=seen, page=looked(save.page, look, dismissed, shown))
+    save = replace(save, story=seen, page=looked(save.page, look, dismissed, shown))
+    if not owed:
+        return save
+    save = advance(save, catalogue, now).save
+    for sets in owed:
+        save = put(save, catalogue, sets, Seam())
+    return here(save, catalogue, Seam())
+
+
+def recorded(save: Save, catalogue: Catalogue) -> tuple[Save, tuple[record.Kept, ...]]:
+    """What has been on screen and isn't in the record of what happened yet, to store with the save or not at all."""
+    return record.heard(save, catalogue, Seam())
 
 
 def view(save: Save, catalogue: Catalogue, refusal: Refusal | None = None) -> View:

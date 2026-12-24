@@ -19,7 +19,7 @@ def two_days(town: Town) -> list[int]:
     town.begin()
     cleared(town)
     town.open()
-    town.act(SHOWN, 0)
+    town.reads(town.act(SHOWN, 0))
     later(town)
     return list(town.save().page.days)
 

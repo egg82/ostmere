@@ -26,17 +26,22 @@ export interface Page {
   root: FakeEl;
   server: FixtureServer;
   held: Held;
+  actions: Actions;
   main(): FakeEl;
   rest(): FakeEl;
   lines(): FakeEl[];
 }
 
 /** What of a card's head is on screen is the test's to say. */
-export const watching: { sees(head: FakeEl): void }[] = [];
+export const watching: { sees(head: FakeEl): void; on: ReadonlySet<FakeEl> }[] = [];
 class Watch {
-  constructor(tell: (entries: { isIntersecting: boolean; target: FakeEl }[]) => void) { watching.push({ sees: (target) => { tell([{ isIntersecting: true, target }]); } }); }
-  observe(): void { /* the test calls sees() */ }
-  unobserve(): void { /* nothing is kept */ }
+  private readonly on = new Set<FakeEl>();
+  constructor(tell: (entries: { isIntersecting: boolean; target: FakeEl }[]) => void) {
+    watching.push({ sees: (target) => { tell([{ isIntersecting: true, target }]); }, on: this.on });
+  }
+  observe(target: FakeEl): void { this.on.add(target); }   // the test calls sees()
+  unobserve(target: FakeEl): void { this.on.delete(target); }
+  disconnect(): void { this.on.clear(); }
 }
 
 /** The page once its first line is up. `change` may break the server first. */
@@ -60,5 +65,5 @@ export async function page(names: string[], change: (server: FixtureServer) => v
     if (!found) throw new Error(`nothing on screen is ${selector}`);
     return found;
   };
-  return { root, server, held, main: () => one(".main-button"), rest: () => one(".quiet-button"), lines: () => root.querySelectorAll(".said") };
+  return { root, server, held, actions, main: () => one(".main-button"), rest: () => one(".quiet-button"), lines: () => root.querySelectorAll(".said") };
 }

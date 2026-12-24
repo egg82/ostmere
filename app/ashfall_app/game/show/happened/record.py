@@ -1,4 +1,4 @@
-"""What goes into the record of what happened (SC52): each line once, as it is told, which is when the view first has it."""
+"""What goes into the record of what happened (SC52): each line once, when it has been on screen, on the day it was told."""
 from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass, replace
@@ -21,10 +21,11 @@ class Kept:
 
 
 def heard(save: Save, catalogue: Catalogue, seam: Seam) -> tuple[Save, tuple[Kept, ...]]:
-    """The coming home, finished cards' words and talk that the view has and the record doesn't, in the order the page has them,
-    and the save that knows they are in it. What the view holds back for an unread scene stays in Page.unkept. A scene's own
-    lines are read_out's."""
-    unkept = Counter(save.page.unkept)
+    """The coming home, finished cards' words and talk that have been on screen and aren't in the record, in the order the page
+    has them, and the save that knows they are in it. What the page hasn't said it has shown stays in Page.unkept. A scene's
+    own lines are read_out's."""
+    awaiting = save.page.unheard | save.page.unseen
+    unkept = Counter(key for key in save.page.unkept if key not in awaiting)
     if not unkept:
         return save, ()
     d, last = desk(save, catalogue, seam), save.page.last

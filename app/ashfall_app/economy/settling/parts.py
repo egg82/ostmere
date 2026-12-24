@@ -14,7 +14,7 @@ One thing is not done, because then more could mean less. Of two cards at the sa
 neither's unused part goes to the other: whoever got it would draw more on the store that holds the first. What they leave stays in
 the store, up to the hour's worth at which they all start again."""
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 
 from ...design.ids import ConsumerId
@@ -63,7 +63,7 @@ def _gates(uses: Mapping[Source, Use], held: Mapping[StoreId, Held], wants: Pace
     out: list[_Gate] = []
     for store, how in held.items():
         if how.eases and not how.wanted_by:
-            if makers := {s: WHOLE for s, u in uses.items() if u.takes and u.makes and u.makes[0][0] == store}:
+            if makers := {s: WHOLE for s, u in uses.items() if (u.takes or s in how.slows) and u.makes and u.makes[0][0] == store}:
                 out.append(_Gate(store, True, makers))
         elif how.short and how.backing is None:
             out += _ranks(store, how, [s for s, u in uses.items() if of(u.takes, store)], wants)
@@ -209,13 +209,21 @@ def over(store: StoreId, uses: Mapping[Source, Use], paces: Paces, full: bool) -
     return -more if full else more
 
 
-def parts(uses: tuple[Use, ...], held: Mapping[StoreId, Held], wants: Paces) -> tuple[dict[Source, Fraction], frozenset[Source]]:
+def parts(uses: tuple[Use, ...], held: Mapping[StoreId, Held], wants: Paces,
+          kept: Mapping[Source, Fraction] | None = None) -> tuple[dict[Source, Fraction], frozenset[Source]]:
     """The pace of each use, and those that a store holds back, or would if anybody were on them. What takes something to fill a store
-    that is over its cap stands still, and leaves its part of every other store to the others."""
-    known = {use.source: use for use in uses}
-    still = {use.source for use in uses if use.takes and use.makes and (how := held.get(use.makes[0][0])) and how.over and not how.wanted_by}
+    that is over its cap stands still, and leaves its part of every other store to the others. `kept` is what of a pace no store takes
+    away, and is counted before the rest (EN56, the player's own work)."""
+    known, kept = {use.source: use for use in uses}, kept or {}
+    apart = {source: ConsumerId(f"kept:{source}") for source in kept}
+    known |= {apart[s]: replace(known[s], source=apart[s]) for s in kept}
+    wants = {**wants, **{apart[s]: n for s, n in kept.items()}, **{s: wants[s] - n for s, n in kept.items()}}
+    still = {use.source for use in uses if use.makes and (how := held.get(use.makes[0][0]))
+             and (use.takes or use.source in how.slows) and how.over and not how.wanted_by}
     found = _Parts(known, held, {**wants, **dict.fromkeys(still, NONE)})
     paces = _in_order(known, held, found.asked, found.found())
     back = {s for s, on in found.limits.items() if paces[s] < wants[s]
             or not wants[s] and any(over(found.gates[i].store, known, paces, found.gates[i].full) <= 0 for i in on)}
+    for source, own in apart.items():
+        paces[source] += paces.pop(own)
     return paces, frozenset(back | still)

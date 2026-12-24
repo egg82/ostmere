@@ -3,6 +3,7 @@ anything else moves."""
 from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
+from ..design.cards import Sets
 from ..design.records import Beat
 from ..economy.bill.first_day import began
 from ..economy.fires import Firing
@@ -66,9 +67,14 @@ def kept(save: Save, catalogue: Catalogue, step: Step, seam: Seam) -> Save:
                                since(save.calendar), went(done.card, done.trip, done.settings))
         save = taken_in(save, catalogue, told, seam)[1]
     for sets in step.sets:
-        told = steps.put(save.story, catalogue, facts_of(save, catalogue, seam), sets, since(save.calendar))
-        save = settled(replace(save, story=told.story), catalogue, seam)
+        save = put(save, catalogue, sets, seam)
     return landed(settled(save, catalogue, seam), catalogue, seam)
+
+
+def put(save: Save, catalogue: Catalogue, sets: Sets, seam: Seam) -> Save:
+    """States that something outside a step of the story sets, and what that settles."""
+    told = steps.put(save.story, catalogue, facts_of(save, catalogue, seam), sets, since(save.calendar))
+    return settled(replace(save, story=told.story), catalogue, seam)
 
 
 def landed(save: Save, catalogue: Catalogue, seam: Seam) -> Save:

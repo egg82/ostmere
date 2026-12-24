@@ -11,8 +11,9 @@ export function endScreen(ctx: ScreenContext, past: Set<string>): Screen {
   on.type = "button";
   let edge: string | null = null;
   on.addEventListener("click", () => {
-    past.add(`end:${edge}`);
-    if (edge) ctx.actions.look({ end_ids: [edge] }).catch(() => undefined);   // one that doesn't arrive is up again the next time
+    const key = `end:${edge}`;
+    past.add(key);
+    if (edge) ctx.actions.goingPast({ end_ids: [edge] }, () => past.delete(key));
     ctx.done();
   });
   words.tabIndex = -1;

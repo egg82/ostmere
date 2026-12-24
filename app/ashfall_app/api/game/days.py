@@ -210,6 +210,8 @@ class Day(Wire):
     passed: list[int]
     """The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run."""
     full: list[Waste]
+    doing: Words | None
+    """Not null while the pot is dry and they are getting food: said in place of what they usually do."""
 
 
 class Claim(Wire):

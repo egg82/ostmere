@@ -4,6 +4,7 @@ import type { Wire } from "../../api/reset";
 import type { Action } from "../shell/actions";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { wastedText } from "../work/facts";
+import { Still } from "../work/press";
 import { noAnswer, whyNot } from "../shell/refusal";
 import { askSheet, type Asking } from "./ask";
 import { dayBar } from "./bar";
@@ -52,7 +53,10 @@ export class MixPage implements Screen {
   /** What each gave to the card added last, shown while the shares are still as that left them. */
   private gave: { parts: readonly Part[]; by: Map<string, number> } | null = null;
 
+  private readonly still: Still;
+
   constructor(private readonly ctx: ScreenContext, private readonly drafts: Drafts, close: () => void) {
+    this.still = new Still(ctx.press, () => { this.redraw(); });
     this.forecast = new Forecast(ctx.actions, () => { this.redraw(); });
     this.head = mixHead(ctx, {
       back: close, person: (id) => { this.show(id); }, mix: (id) => { this.now?.picked.set(this.owner, id); this.restart(); },
@@ -212,8 +216,10 @@ export class MixPage implements Screen {
       undo: draft.steps.length > 0, save: this.retry !== null || now.trying().length > 0 && kept(draft.now).length > 0 && !elsewhere,
     });
     this.bar.draw({ view, bar: mine ? after?.bar ?? view.bar : null, parts: draft.now, chosen: key });
-    this.notice.textContent = now.stopped && mix.retired ? ctx.word("retired_mix", { card: mix.retired.name }) : "";
-    this.notice.hidden = !now.stopped;
+    const food = this.still.say(new Map([[day.owner, day.doing ?? ""]])).get(day.owner)!;
+    this.notice.textContent = now.stopped && mix.retired ? ctx.word("retired_mix", { card: mix.retired.name }) : food;
+    this.notice.hidden = this.notice.textContent === "";
+    this.notice.classList.toggle("getting-food", !now.stopped);
     this.node.classList.toggle("cannot-run", now.stopped);
     this.node.classList.toggle("roomy", tiles.length <= FEW);
     this.twice.draw(elsewhere ? { saved: mix.parts, mine: draft.now } : null);

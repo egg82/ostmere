@@ -87,7 +87,7 @@ def shown(edge: StretchId | None, asks: bool = False, two_ends: Condition | None
 
 def gone_on(save: Save, edge: StretchId) -> Save:
     """The player presses the end screen's button."""
-    return looked(save, Look(ends=frozenset({edge})), frozenset())
+    return looked(save, catalogue(), save.economy.time, Look(ends=frozenset({edge})), frozenset())
 
 
 def test_en159_the_end_screen_is_there_a_month_past_the_edge_and_not_with_the_edge_moved_on() -> None:

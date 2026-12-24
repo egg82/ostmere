@@ -70,6 +70,8 @@ class Held:
     """It lives off what comes in."""
     eases: bool = False
     """What takes something to fill it makes only what is used."""
+    slows: tuple[CardId, ...] = ()
+    """Cards that take nothing and are held to what is used all the same, while the pot is dry (EN56)."""
     over: bool = False
     """It holds more than it has room for, as its cap was lowered. Nothing comes in until that is used."""
     wanted_by: tuple[CardId, ...] = ()

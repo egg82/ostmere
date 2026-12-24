@@ -80,6 +80,14 @@ class Town:
         assert r.status_code == 200, r.text
         return r.json()
 
+    def reads(self, answer: Any) -> Any:
+        """The page has had every line of this answer's view on screen, but the scene's, and says so."""
+        view = answer["view"]
+        lines = [x["line"] for x in (*view["home"], *(x for e in view["ended"] for x in e["lines"]), *view["talk"])]
+        r = self.post("/look", {"card_ids": [], "question_ids": [], "page_ids": [], "note_ids": [], "other_ids": [], "talk_ids": lines})
+        assert r.status_code == 204, r.text
+        return answer
+
     def begin(self, ore: int = 20) -> None:
         """A town in the state of the made-up game's own start, nine hours in."""
         r = self.post("", EVENING)

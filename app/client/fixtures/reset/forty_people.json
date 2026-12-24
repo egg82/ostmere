@@ -573,7 +573,8 @@
     "running": "m1",
     "rules": [],
     "passed": [],
-    "full": []
+    "full": [],
+    "doing": null
    }
   ],
   "mixes": [

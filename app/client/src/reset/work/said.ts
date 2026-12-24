@@ -46,17 +46,12 @@ export function saidList(ctx: ScreenContext): { node: HTMLElement; draw(view: Vi
     if (on && (own === null || own === toBook)) openToday(ctx, on);
   });
   let saying = "";
-  const reported = new Set<string>();
 
   /** A job's one short line has had its turn once the room is on screen, whether it is in it or newer words have its place. A longer
    * one is reported by the screen that told it. */
   const report = (view: View): void => {
     if (!node.isConnected || document.visibilityState === "hidden") return;
-    const owed = view.ended.filter((e) => e.unheard && e.lines.length === 1 && !reported.has(`${e.card} ${e.at}`) && ctx.fits(view, [e]));
-    if (owed.length === 0) return;
-    const keys = owed.map((e) => `${e.card} ${e.at}`);
-    for (const k of keys) reported.add(k);
-    ctx.actions.look({ talk_ids: owed.map((e) => e.lines[0]!.line) }).catch(() => { for (const k of keys) reported.delete(k); });
+    ctx.last.report(ctx.actions, view.ended.filter((e) => e.unheard && e.lines.length === 1 && ctx.fits(view, [e])));
   };
 
   return {

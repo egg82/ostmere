@@ -331,7 +331,7 @@ def day_number(play: str) -> None:
     read = {b.id: Since(0, 1) for b in made().beats.values() if b.stretch == "i-0" and b.id != "t_h1"}
     was = looked_in(replace(was, story=replace(was.story, seen={**was.story.seen, **read})))
     assert was.story.journal and [title for _, title, _ in pages(was)] == ["Day 1"]
-    was = look(was, Look(read=frozenset(p for p, _, _ in pages(was))), frozenset())
+    was = look(was, made(), was.economy.time, Look(read=frozenset(p for p, _, _ in pages(was))), frozenset())
     now = over(was)
     assert pages(now) == pages(was) and not pages(now)[0][2]
     now = looked_in(now)

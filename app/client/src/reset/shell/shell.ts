@@ -130,7 +130,6 @@ export class Shell {
     const was = this.shown;
     if (this.shown !== view) this.shownAt = performance.now();
     this.shown = view;
-    this.ctx.notes.heard(this.ctx, view);
     this.ctx.lightings.hear([view.picture, ...view.places.filter((p) => p.place !== TOWN).map((p) => p.picture)]);   // the town place's is view.picture (places/page.ts)
     this.uncover();
     const row = this.rows.find((r) => r.when(view));

@@ -38,6 +38,8 @@ def visit(save: Save, catalogue: Catalogue, now: int, asks: Asks, seam: Seam) ->
     if not look.began and not save.story.to_tell:
         return LookedIn(save, False)
     calendar = look.calendar
+    if look.began:   # the last visit's talk goes, and what of it was never on screen can be picked by this one
+        save = replace(save, story=steps.unsaid(save.story, catalogue, save.page.unseen))
     arrival = Arrival(since(calendar), look.began and calendar.away >= LONG_AWAY, calendar.just_back, look.after_night,
                       save.economy.raids.untold, last, look.began)
     save = landed(settled(save, catalogue, seam), catalogue, seam)
