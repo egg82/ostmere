@@ -75,11 +75,11 @@ assert.deepEqual(await pressed([now(b.card), now(b.card)]), { queue: [run(b.card
 assert.deepEqual(await pressed([now(b.card), [list(old)]]), { queue: [run(b.card), old], refused: second }, "a row taken out behind another action");
 assert.deepEqual(await pressed([now(b.card), [list()]]), { queue: [run(b.card), old], refused: second });
 
-// the page: the four buttons that add, each pressed while the first is still on its way
+// the page: the four buttons that add, each pressed while another Start is still on its way
 const first = payload<Wire["Shown"]>("first_day").view;
 const could = (v: View): View => ({
   ...v, queued: [], mixes: [{ mix: "m1", name: "Weekdays", retired: null, parts: [] }],
-  cards: v.cards.map((x) => ({ ...x, queue_as: x.card === "c02" ? "tap" as const : "run" as const, opens_at: x.card === "c02" ? v.at + 100 : null, one_tap: null, blocked: null })),
+  cards: v.cards.map((x) => ({ ...x, queue_as: x.card === "c02" ? "tap" as const : "run" as const, opens_at: x.card === "c02" ? v.at + 100 : null, one_tap: null, blocked: null, settings: [] })),
 });
 let view = could(first), answer: () => void = () => undefined;
 const gate = new Promise<void>((done) => { answer = done; });
@@ -98,13 +98,14 @@ const p = await page(["first_day"], (s) => {
 });
 const row = (id: string): FakeEl => p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === id)!.closest(".work-card")!;
 const press = async (node: FakeEl): Promise<void> => { node.click(); await wait(5); };
+await press(row("c03").querySelector(".card-go")!);
+await press(row("c02").querySelector(".card-queue")!);
 await press(row("c01").querySelector(".card-go")!);
 await press(row("c04").querySelector(".card-head")!);
 await press(row("c04").querySelector(".card-tap .main-button")!);
-await press(row("c02").querySelector(".card-queue")!);
 await press(p.root.querySelector(".plan-open")!);
 await press(p.root.querySelector(".plan-mix")!);
 await press(p.root.querySelector(".plan-goal")!);
 answer();
-await until(() => view.actions === first.actions + 4);
-assert.deepEqual(view.queued.map((r) => (r.kind === "mix" ? r.mix : r.card)), ["c04", "c01", "c02", "m1"], "all four are in the list, once each");
+await until(() => view.actions === first.actions + 5);
+assert.deepEqual(view.queued.map((r) => (r.kind === "mix" ? r.mix : r.card)), ["c04", "c01", "c03", "c02", "m1"], "all are in the list, once each");
