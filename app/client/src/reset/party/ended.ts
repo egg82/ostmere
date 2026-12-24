@@ -28,7 +28,7 @@ function endedNode(ctx: ScreenContext, view: View, e: Ended): HTMLElement {
 }
 
 /** The jobs that ended with something to tell. One that a tap finished has had its scene, and nothing more. */
-const told = (view: View): Ended[] => view.ended.filter((e) => e.result !== null || e.lines.length + e.hurts.length > 0);
+export const told = (view: View): Ended[] => view.ended.filter((e) => e.result !== null || e.lines.length + e.hurts.length > 0);
 
 /** How this card's jobs ended. */
 export const endedNodes = (ctx: ScreenContext, view: View, card: string): HTMLElement[] =>

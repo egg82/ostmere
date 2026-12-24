@@ -10,8 +10,8 @@ import { Saying } from "./saying";
 /** The box for the lines is in the page this long before the first one, or a screen reader takes that one for old text. */
 const FIRST_LINE_MS = 60;
 
-export function hasPlay(view: View, past: ReadonlySet<string>): boolean {
-  return playOf(view, past) !== null;
+export function hasPlay(view: View, past: ReadonlySet<string>, fits: ScreenContext["fits"]): boolean {
+  return playOf(view, past, (e) => fits(view, [e])) !== null;
 }
 
 export function sceneScreen(ctx: ScreenContext, past: Set<string>): Screen {
@@ -51,7 +51,7 @@ class SceneScreen implements Screen {
   }
 
   draw(view: View): void {
-    const play = playOf(view, this.past);
+    const play = playOf(view, this.past, (e) => this.ctx.fits(view, [e]));
     if (!play || play.key === this.play?.key) return;
     this.play = play;
     this.view = view;
@@ -94,11 +94,11 @@ class SceneScreen implements Screen {
     go();
   };
 
-  /** The player has gone on from it. Until the server hears that of the coming home, it comes again after a reload. */
+  /** The player has gone on from it. Until the server hears that of the coming home or a job's words, they come again after a reload. */
   private gone(play: Play): void {
     this.past.add(play.key);
     this.play = null;
-    if (play.whole) this.ctx.actions.look({ talk_ids: play.lines.map((l) => l.line) }).catch(() => undefined);
+    if (play.heard.length > 0) this.ctx.actions.look({ talk_ids: [...play.heard] }).catch(() => undefined);
   }
 
   private showRest(): void {

@@ -87,6 +87,10 @@ class Ended(Wire):
     hurts: list[Hurt]
     replaced: bool
     """No longer at the top of the work page: a scene's line or a later job's words have its place. Its card still tells it."""
+    at: At
+    """When it ended. With the card, which end this is."""
+    unheard: bool
+    """In the opening: the page hasn't said it has shown the words (LookRequest.talk_ids)."""
 
 
 class Note(Wire):
