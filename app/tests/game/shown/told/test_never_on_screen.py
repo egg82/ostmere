@@ -42,7 +42,7 @@ def talk(save: Save) -> list[str]:
 
 
 def shown(save: Save) -> Save:
-    return look(save, Look(), frozenset(), frozenset(x.line for x in view(save, MADE).talk))
+    return look(save, MADE, save.economy.time, Look(), frozenset(), frozenset(x.line for x in view(save, MADE).talk))
 
 
 def next_visit(save: Save, at: int = LATER) -> Save:
@@ -97,7 +97,7 @@ def words(save: Save) -> list[tuple[str, bool]]:
 
 def seen(save: Save, *lines: str) -> tuple[Save, list[tuple[str, int]]]:
     """The page has shown `lines`: what then goes into "What happened", and of which day."""
-    after, kept = recorded(look(save, Look(), frozenset(), frozenset(LineKey(x) for x in lines)), MADE)
+    after, kept = recorded(look(save, MADE, save.economy.time, Look(), frozenset(), frozenset(LineKey(x) for x in lines)), MADE)
     return after, [(str(x.line.line), x.day) for x in kept]
 
 

@@ -42,10 +42,14 @@ def next_visit(save: Save) -> Save:
     return visit(save, MADE, LATER, True).save
 
 
+def heard(save: Save) -> Save:
+    return look(save, MADE, save.economy.time, Look(), frozenset(), WORDS)
+
+
 def test_the_words_are_unheard_until_the_page_says_it_has_shown_them() -> None:
     save = finished()
     assert unheard(save) == [True]
-    assert unheard(look(save, Look(), frozenset(), WORDS)) == [False]
+    assert unheard(heard(save)) == [False]
 
 
 def test_words_the_page_never_showed_are_told_again_the_next_visit() -> None:
@@ -53,7 +57,7 @@ def test_words_the_page_never_showed_are_told_again_the_next_visit() -> None:
 
 
 def test_words_it_showed_do_not_come_again() -> None:
-    assert unheard(next_visit(look(finished(), Look(), frozenset(), WORDS))) == []
+    assert unheard(next_visit(heard(finished()))) == []
 
 
 def test_after_the_opening_they_are_owed_too() -> None:

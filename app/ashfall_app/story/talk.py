@@ -1,10 +1,11 @@
 """What is said besides scenes: chatter, nags and raid lines, and the journal pages and screen notes (EN12, EN68, EN72, EN80). A
 slot's lines are tried from the latest stretch back (design/compile/story.py `by_place`)."""
-from collections.abc import Iterator, Set
+from collections.abc import Iterator, Sequence, Set
 from dataclasses import dataclass, replace
 from functools import cache
 from itertools import islice
 
+from ..design.cards import Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Condition
 from ..design.evaluate import holds
@@ -18,6 +19,8 @@ from .state import Said, Story
 
 CHATTER, NAGS = 2, 1
 """The most of each in one visit (EN72)."""
+ONCE_SHOWN = (Slot.CHATTER, Slot.NAG)
+"""Daily talk. A line of it with words is said, and sets what it sets, once it has been on screen (rulings 572a, 577)."""
 
 type Raid = tuple[PlaceId, StoreId | None, int]
 
@@ -54,14 +57,21 @@ def talk(work: Working, raids: tuple[Raid, ...], began: bool) -> Talked:
 
 
 def unsaid(story: Story, catalogue: Catalogue, lines: Set[LineKey]) -> Story:
-    """Daily talk among `lines` was never on screen, so none of it has been said (ruling 572a). What it set stays set."""
-    once = {x.id for slot in (Slot.CHATTER, Slot.NAG) for mine in catalogue.line_versions[slot] for x in mine}
+    """Daily talk among `lines` was never on screen, so none of it has been said (ruling 572a)."""
+    once = {x.id for slot in ONCE_SHOWN for mine in catalogue.line_versions[slot] for x in mine}
     return replace(story, said=story.said - (lines & once))
 
 
-def raid_lines(catalogue: Catalogue) -> frozenset[LineKey]:
-    """Every line a raid can be told with."""
-    return frozenset(x.id for mine in catalogue.line_versions[Slot.RAID] for x in mine)
+def shown_sets(catalogue: Catalogue, lines: Sequence[LineKey]) -> tuple[Sets, ...]:
+    """What the daily talk among `lines` sets, now that it has been on screen (ruling 577), in the order of `lines`."""
+    mine = {x.id: x.sets for slot in ONCE_SHOWN for versions_ in catalogue.line_versions[slot] for x in versions_}
+    return tuple(sets for line in lines if (sets := mine.get(line)))
+
+
+def kept_lines(catalogue: Catalogue) -> frozenset[LineKey]:
+    """Every line that waits until it has been on screen: a raid's, and what a left question brings (ruling 577)."""
+    raids = (x.id for mine in catalogue.line_versions[Slot.RAID] for x in mine)
+    return frozenset((*raids, *(x.id for q in catalogue.questions for x in catalogue.lines.get(f"{q}=left", ()))))
 
 
 def _fresh(work: Working, slot: Slot, stretches: Set[StretchId]) -> Iterator[Line]:
@@ -96,7 +106,8 @@ def _say(work: Working, lines: list[Line]) -> tuple[Said, ...]:
     if silent := frozenset(line.id for line in lines if not line.text):
         work.change(replace(work.story, said=work.story.said | silent))
     for line in lines:
-        work.put(line.sets)
+        if not (line.text and line.where in ONCE_SHOWN):
+            work.put(line.sets)
     return spoken
 
 

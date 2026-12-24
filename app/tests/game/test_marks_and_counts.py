@@ -18,6 +18,7 @@ from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.story.fixed import fix
 from ashfall_app.story.state import Said, Story
 from tests.game.late_save import small_save
+from tests.story.small import catalogue as made_catalogue
 
 ANSWER = GiveAnswer(OfferId("o_1"), AnswerId("room"))
 OTHER = GiveAnswer(OfferId("o_1"), AnswerId("barn"))
@@ -25,6 +26,11 @@ OTHER = GiveAnswer(OfferId("o_1"), AnswerId("barn"))
 
 def reload(save: Save) -> Save:
     return decode(encode(save))
+
+
+def seen(save: Save, sent: Look, dismissed: frozenset[LineKey] = frozenset()) -> Save:
+    """`look`, of a page with no talk to set anything."""
+    return look(save, made_catalogue(), save.economy.time, sent, dismissed)
 
 
 # EN78
@@ -155,11 +161,11 @@ LOOKS: list[Callable[[], Look]] = [
 @pytest.mark.parametrize("made", LOOKS)
 def test_what_was_opened_stays_opened_through_a_reload_and_is_no_action(made: Callable[[], Look]):
     save, one = small_save(), made()
-    after = reload(look(save, one, frozenset()))
+    after = reload(seen(save, one))
     assert after.page.looked == one and after.actions == save.actions
     assert replace(after, page=save.page) == save
-    both = look(look(save, LOOKS[0](), frozenset()), one, frozenset())
-    assert both.page.looked.screens >= {"book"} and look(both, one, frozenset()) == both
+    both = seen(seen(save, LOOKS[0]()), one)
+    assert both.page.looked.screens >= {"book"} and seen(both, one) == both
 
 
 def test_two_devices_marks_add_up_and_a_card_keeps_its_latest_look():
@@ -170,7 +176,7 @@ def test_two_devices_marks_add_up_and_a_card_keeps_its_latest_look():
 
 def test_a_note_stays_until_it_is_dismissed_and_then_keeps_its_words():
     save = replace(small_save(), page=told(small_save().page, True, LastVisit(), (said("n1"), said("n2"))))
-    after = reload(look(save, Look(), frozenset({LineKey("n1")})))
+    after = reload(seen(save, Look(), frozenset({LineKey("n1")})))
     assert [(n.said.text, n.dismissed) for n in after.page.notes] == [("words of n1", True), ("words of n2", False)]
 
 
