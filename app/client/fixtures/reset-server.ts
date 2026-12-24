@@ -76,7 +76,7 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
       const got = payloads.find((p) => p.kind === "book" && p.revision === revision);
       return Promise.resolve(got?.kind === "book" ? got : { kind: "book", revision, chapters: [] });
     },
-    look: (request) => { looked.push(...request.card_ids, ...request.other_ids, ...request.note_ids, ...request.page_ids); met.push(...request.people_ids); return Promise.resolve(); },
+    look: (request) => { looked.push(...request.card_ids, ...request.other_ids, ...request.note_ids, ...request.page_ids, ...request.end_ids ?? []); met.push(...request.people_ids); return Promise.resolve(); },
   };
 }
 

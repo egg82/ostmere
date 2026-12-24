@@ -621,12 +621,15 @@ export interface components {
         };
         /**
          * End
-         * @description The close's own screen.
+         * @description A screen of its own: at the end of the last open stretch, and the close's.
          */
         End: {
             /** Lines */
             lines: components["schemas"]["Line"][];
             button: components["schemas"]["Words"];
+            title: components["schemas"]["Words"] | null;
+            /** @description Sent back in LookRequest.end_ids as the player goes on. */
+            edge: components["schemas"]["Id"] | null;
         };
         /**
          * Ended
@@ -855,6 +858,12 @@ export interface components {
              * @default []
              */
             talk_ids: components["schemas"]["Id"][];
+            /**
+             * End Ids
+             * @description View.end.edge, once the player has gone on from that screen.
+             * @default []
+             */
+            end_ids: components["schemas"]["Id"][];
         };
         /**
          * Loop

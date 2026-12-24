@@ -182,5 +182,7 @@ class LookRequest(Wire):
     talk_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)] = []
     """Lines of View.talk that have been on screen, and those of View.home once the player has gone on from them. Until then an
     answer's reply and the coming home come again with every view, a reload included."""
+    end_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)] = []
+    """View.end.edge, once the player has gone on from that screen."""
 
 

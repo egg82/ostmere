@@ -59,10 +59,13 @@ class Scene(Wire):
 
 
 class End(Wire):
-    """The close's own screen."""
+    """A screen of its own: at the end of the last open stretch, and the close's."""
 
     lines: list[Line]
     button: Words
+    title: Words | None
+    edge: Id | None
+    """Sent back in LookRequest.end_ids as the player goes on."""
 
 
 class Hurt(Wire):

@@ -13,7 +13,7 @@ export function screens(asking: Asking, pages: readonly ScreenRow[] = []): reado
   const past = new Set<string>();
   return [
     { id: "scene", goalOnly: true, when: (v) => hasPlay(v, past), make: (ctx) => sceneScreen(ctx, past) },
-    { id: "end", goalOnly: true, when: (v) => v.end !== null && !past.has("end"), make: (ctx) => endScreen(ctx, past) },
+    { id: "end", goalOnly: true, when: (v) => v.end !== null && !past.has(`end:${v.end.edge}`), make: (ctx) => endScreen(ctx, past) },
     { id: "question", when: (v) => asking.asked(v) !== null, make: questionScreen },
     { id: "waiting", when: () => asking.listed, make: waitingScreen, keepsPlace: true },
     ...pages,
