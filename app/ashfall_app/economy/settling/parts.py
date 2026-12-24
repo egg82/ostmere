@@ -63,7 +63,7 @@ def _gates(uses: Mapping[Source, Use], held: Mapping[StoreId, Held], wants: Pace
     out: list[_Gate] = []
     for store, how in held.items():
         if how.eases and not how.wanted_by:
-            if makers := {s: WHOLE for s, u in uses.items() if u.takes and u.makes and u.makes[0][0] == store}:
+            if makers := {s: WHOLE for s, u in uses.items() if (u.takes or s in how.slows) and u.makes and u.makes[0][0] == store}:
                 out.append(_Gate(store, True, makers))
         elif how.short and how.backing is None:
             out += _ranks(store, how, [s for s, u in uses.items() if of(u.takes, store)], wants)
@@ -213,7 +213,8 @@ def parts(uses: tuple[Use, ...], held: Mapping[StoreId, Held], wants: Paces) -> 
     """The pace of each use, and those that a store holds back, or would if anybody were on them. What takes something to fill a store
     that is over its cap stands still, and leaves its part of every other store to the others."""
     known = {use.source: use for use in uses}
-    still = {use.source for use in uses if use.takes and use.makes and (how := held.get(use.makes[0][0])) and how.over and not how.wanted_by}
+    still = {use.source for use in uses if use.makes and (how := held.get(use.makes[0][0]))
+             and (use.takes or use.source in how.slows) and how.over and not how.wanted_by}
     found = _Parts(known, held, {**wants, **dict.fromkeys(still, NONE)})
     paces = _in_order(known, held, found.asked, found.found())
     back = {s for s, on in found.limits.items() if paces[s] < wants[s]

@@ -80,7 +80,8 @@ def kept(town: Town, table: Table) -> dict[str, int]:
     """A tally by the state's own name while it holds, for one whose end is not where it is set, the dry pot's among them."""
     levels = {state: level for state, level in town.plan.catalogue.levels.items() if level.ends is not None}
     holding = _holding(town, table, levels)
-    return {state: 1 for state in levels if state in holding} | ({NO_MEAL: 1} if dry(town) else {})
+    held = [*(state for state in levels if state in holding), *((NO_MEAL,) if dry(town) else ())]
+    return {str(state): 1 for state in held}
 
 
 def to_come(town: Town, table: Table) -> dict[StateId, tuple[int, bool]]:

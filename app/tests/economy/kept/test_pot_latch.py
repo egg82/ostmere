@@ -51,5 +51,6 @@ def test_how_it_stands_does_not_hang_on_how_the_time_was_cut() -> None:
             through(parts, stop)
             parts = begun(replace(parts.economy), made, COOKED)
         through(parts, end)
-        whole.now(), parts.now()
+        whole.now()
+        parts.now()
         assert parts.economy == whole.economy

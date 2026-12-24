@@ -7,6 +7,7 @@ from ...engine.core.ids import CardId, StoreId
 from ..shares import Held, Source, Table
 from ..stores import DRY_WOOD, LAMP_OIL, Town, amount_in, is_short, open_backings
 from .cellar import packed
+from .pot import NO_MEAL, gets
 
 EMPTY: Mapping[StoreId, StateId] = {DRY_WOOD: StateId("wood_out"), StoreId("charwood"): StateId("charwood_out"),
                                     StoreId("fat"): StateId("no_fat")}
@@ -19,11 +20,13 @@ from the town's."""
 
 def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapping[StoreId, int]) -> dict[StoreId, Held]:
     behind: dict[StoreId, tuple[Source, StoreId]] = {b.store: (b.source, b.reserve) for b in open_backings(town)}
+    getting = {card.id: gets(card) for card in town.plan.standing} if NO_MEAL in town.economy.tallies else {}
     out: dict[StoreId, Held] = {}
     for store, top in caps.items():
         there, parted, dry = amount_in(town.economy, store), store in town.economy.parted, is_short(town.economy, store)
         full = there >= top or packed(town, store)
-        out[store] = Held(full, there == 0 or parted and dry, full or parted and not dry, there > top,
+        slows = tuple(card for card, made in getting.items() if made == store)
+        out[store] = Held(full, there == 0 or parted and dry, full or parted and not dry, slows, there > top,
                           tuple(card for card, s in wants if s == store), behind.get(store),
                           town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()))
     return out
