@@ -61,7 +61,9 @@
       "work_until": 18144000
      }
     ],
-    "replaced": false
+    "replaced": false,
+    "at": 86000,
+    "unheard": false
    }
   ],
   "top_line": null,
@@ -2855,7 +2857,7 @@
    },
    {
     "word": "retired_mix",
-    "text": "{card} is no longer done, so this mix can't run."
+    "text": "{card} is no longer done, so this mix can't run. Take it out and the mix runs again."
    },
    {
     "word": "heading/stores",

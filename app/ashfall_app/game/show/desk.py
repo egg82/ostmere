@@ -80,6 +80,11 @@ class _ById:
         return isinstance(other, _ById) and other.catalogue is self.catalogue
 
 
+def first_day(save: Save) -> bool:
+    """The opening is on, and nothing after it has opened."""
+    return save.story.opened == frozenset({OPENING})
+
+
 @lru_cache(maxsize=2)
 def _words(key: _ById) -> Words:
     return Words(key.catalogue)
@@ -154,8 +159,7 @@ class Desk:
 
     @property
     def first_day(self) -> bool:
-        """The opening is on, and nothing after it has opened."""
-        return self.save.story.opened == frozenset({OPENING})
+        return first_day(self.save)
 
     @cached_property
     def stores(self) -> tuple[StoreId, ...]:

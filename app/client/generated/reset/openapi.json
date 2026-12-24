@@ -1919,6 +1919,15 @@
             "description": "No longer at the top of the work page: a scene's line or a later job's words have its place. Its card still tells it.",
             "title": "Replaced",
             "type": "boolean"
+          },
+          "at": {
+            "$ref": "#/components/schemas/At",
+            "description": "When it ended. With the card, which end this is."
+          },
+          "unheard": {
+            "description": "In the opening: the page hasn't said it has shown the words (LookRequest.talk_ids).",
+            "title": "Unheard",
+            "type": "boolean"
           }
         },
         "required": [
@@ -1927,7 +1936,9 @@
           "result",
           "lines",
           "hurts",
-          "replaced"
+          "replaced",
+          "at",
+          "unheard"
         ],
         "title": "Ended",
         "type": "object"
@@ -2325,6 +2336,7 @@
           "ground",
           "ground_light",
           "standing",
+          "cover",
           "flame",
           "light"
         ],

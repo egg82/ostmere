@@ -649,6 +649,13 @@ export interface components {
              * @description No longer at the top of the work page: a scene's line or a later job's words have its place. Its card still tells it.
              */
             replaced: boolean;
+            /** @description When it ended. With the card, which end this is. */
+            at: components["schemas"]["At"];
+            /**
+             * Unheard
+             * @description In the opening: the page hasn't said it has shown the words (LookRequest.talk_ids).
+             */
+            unheard: boolean;
         };
         /**
          * ErrorCode
@@ -782,7 +789,7 @@ export interface components {
          *     the same layer (people are with STANDING). What lies in GROUND is in its records' order, the oldest lowest.
          * @enum {string}
          */
-        Layer: "ground" | "ground_light" | "standing" | "flame" | "light";
+        Layer: "ground" | "ground_light" | "standing" | "cover" | "flame" | "light";
         /**
          * Light
          * @enum {string}

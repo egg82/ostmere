@@ -73,7 +73,7 @@ def test_a_states_a_cards_an_answers_and_a_stretchs_new_fields(made: Catalogue) 
     heirs = {i: [case.value for case in c.standing.share_to] for i, c in made.cards.items() if c.standing and c.standing.share_to}
     assert heirs == {CardId("cook_pot"): ["pot_smoke", "pot_stew", "pot_fat"], CardId("fell_timber"): ["fell_timber_iron"],
                      CardId("dig_ore"): ["dig_ore_iron"], CardId("dress_stone"): ["cut_walls"],
-                     CardId("gather_wood"): ["woodcutting"], CardId("n1_gather"): ["n1_cut"]}
+                     CardId("gather_wood"): ["woodcutting"], CardId("n1_gather"): ["n1_cut"], CardId("scavenge"): ["stream_bed"]}
     claimed = {(q.id, a.id, a.claimed_by) for q in made.questions.values() for a in (*q.answers, *q.changes) if a.claimed_by}
     assert claimed == {("o_fog", "hand", "i-2/r_hand_share"), ("o_frost", "stones", "i-5/r_stones"),
                        ("o_mary", "stone", "i-2/r_mary_wall")}

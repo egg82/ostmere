@@ -24,9 +24,9 @@ none of them met. Before that, a few players who always look in after the same g
 | `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite`, `guest` |
 | `crews.jsonl` | one crew, each time it changes | `crew`, `when`, `lead`, `members`, `size`, `hold`, `source` |
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
-| `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
+| `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `beside`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture` |
-| `pictures.jsonl` | one picture the game draws | `picture`, `name`, `shows`, `size`, `views`, `states`, `ash`, `ash_over`, `art` |
+| `pictures.jsonl` | one picture the game draws | `picture`, `name`, `shows`, `size`, `views`, `states`, `ash`, `ash_over`, `seats`, `art` |
 | `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `during`, `instead` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
 | `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
@@ -76,7 +76,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `"on_board"` is on the state of everybody whose death is one of the town's. When the state turns `dead`, by whatever sets it, the list of the town's dead gets one row: `named`, or `nameless` where nobody knew the name.
   The marks on Lucy's board are the rows, and the marks with names are the rows with one. No other death adds to it, nor does a mark cut for somebody alive.
 - `"mark_of": "<person>"` on a flag says whose lasting mark it is. `r_mark_odds` counts these and no other hurt, on every card with outcomes and a party, except where the card's own odds read the flag.
-- `"nightly": {"when", "stones"}` takes that many stones each night while its `when` holds, and the state is whether there were too few.
+- A state has its `start` from the first moment of the game, whichever stretch it is in, and nothing sets it again as that stretch opens. A save from before the state was written gets it as it is loaded.
+- `"nightly": {"when", "stones"}` takes that many stones each night while its `when` holds, and the state is whether there were too few. They come out of the store first and the rest out of `heap`. With too few in both together, none are taken.
 - `sets` gives a state a value, and `"+1"` adds to a count. `null` leaves a flag or a choice with no value, as it was before anything set it.
 - `"hushes": true` is for a state that puts the player where the town's daily talk can't reach them. While it holds, no chatter, nag,
   journal or screen line plays, and the coming-home scene says only `seq` 3. They play later, if they still hold.
@@ -363,6 +364,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
   A mix with nothing else in it stays the running mix. Its hands go to the town's cards, and the player's stay idle.
   Freed hands are handed on once, and only to cards that nothing holds back. A card that is held back keeps its pace even if they feed the store it waits for: what they make builds up there, and the card goes back to its whole draw at the combined hour. If handing on empties or fills another store, the cards on it slow down and what that frees is idle.
   All of this is worked out again from the start whenever a store runs out, fills or reaches the hour, a card ends or a mix changes.
+- `out_of` on a standing card names the count that the first thing in its `makes` is carried out of, one for one. What won't fit in a full store stays there, and the card goes on. It never carries more than is left. Once there is too little, its own `when` ends it.
 - `thins` on a standing card counts something down that it never stops for: one of `near_trees` for every 24 it makes, down to none. A line about it isn't shown once none are left.
   `says_left` beside it is `{"when", "word"}`: while its `when` holds and any are left, the card says how many with that word, an id of the kind `state` in `ui-words.jsonl`.
 - `slots` on a standing card's `crew` is the most people who can work on it at once, for each thing `per` names. A `face` is an ore face that its card has opened (`first_face`, then `sump`), lit or dark. The rest of their hands go to the rest of the mix.
@@ -424,6 +426,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stands a field for the game, and `check` holds it to its list.
 
 - `place` on a beat, an offer and a card is the page it belongs to. `backdrop` on a beat is the picture it plays in, and `picture` still says in words what is there. `name` on a picture that no page has is what a player who can't see it is told, and a page's picture goes by the page's name.
+- `seats` on a picture names the spot in it where those of a scene's `who` stand who have no spot of their own there, in the order of `who`, after anybody who is at that spot already. A beat may have a `seats` of its own, for a scene told at another spot of the picture. In the town there is none: they stand next to the player, as somebody who `follows` does, or next to the first of `who` who has a spot, where the player has none. The dead and whoever the scene only hears aren't drawn for it.
 - `views` on a picture is how much of it is shown: a list of `{"when", "size"}`, the first that holds, the last `always`. Each is its top left corner, in pixels, and it only ever grows. What stands past the view isn't drawn.
 - `ash` on a picture is the condition under which there can be ash in its air and on its ground. A picture without it has none. `ash` on the state `season` says how much is in the air in each season, as so many times what falls in the opening.
 - `ash_over` on a picture that is partly indoors is the part with open air: a list of left, top, right and bottom. Without it, all of the picture has.
@@ -467,6 +470,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - What a sound plays is said one way only: `missing: `, a `piece`, `same_as`, `"plays": "stop"`, or `"plays": "silence"` and none of the others.
   `same_as` is an earlier sound, as "<stretch>/<id>", never one that has a `same_as` itself. Its `asset` is what plays, by this record's own `when` and `plays`. One recording wanted by two records at once plays once.
   `keeps`, on a silence, lists the sounds it leaves playing. With none, it takes everything away.
+- `beside` on a `screen` record with `lines` is what the note is about, exactly one of `{"card"}`, `{"store"}`, `{"skill"}` and `{"part"}`. A part is `mix` (the button that makes or edits one), `rules` (the button that opens them) or `coming` (the line that says when something new comes). Without it, the note is about nothing on a page.
 - `caption` on a sound says what is heard, for the few that tell the player something no line or picture says at the time. It shows once, as the sound starts, whether or not anything can be heard. It gives no more than the ear would, and never what it means.
   Of the `once` sounds that came to hold while the page was shut and still hold, only the last in the list is played. The others show their captions one after another, if they have one.
   It may be a list of `{"when", "caption"}`, first match first. A noise that tells nothing has none.
@@ -508,6 +512,16 @@ The first two days are the stretch `i-0`. The files and fields below, `second_da
 - `queues` on an answer is a list of cards that go to the front of the player's queue as it is given, in that order.
 - `"per": "hand_hour"` in a rate's `acts`: once for each hand-hour put into the one card that `for` names, a standing card too. It is only for `add` on a `store`, and no skill, level or rate on the card's work makes it more. What goes into `camp` always comes this way, and never from a card's `makes`.
 - A crew with no word of its own has no row.
+
+## Changing a released stretch
+
+A stretch is released once players can reach it. Their saves hold its ids, and some of its places in lists.
+
+- No id is taken out. What is no longer wanted gets `"when": "!always"`.
+- Where a list's entries have no ids, such as a card's `pays` or an answer's costs, an entry keeps its place. New ones go at the end, and the amounts in it can change.
+- A card keeps its number of stages. With one more, a card somebody has finished would be open again.
+- A new beat, question or card, and a new line of `chatter`, `nag`, `journal` or `screen`, would come months late to somebody long past the stretch. So it says one of two things. `"late": true` says that it is for everybody, whenever they get to it, and that it is true and makes sense then. Otherwise its `when` ends in `& !(...)` with the stretch's own `ends` in the brackets, and only somebody who isn't past the stretch meets it.
+- Everything else is free: sizes, new rates, new versions of a line that is there, the lines that speak of now (`goal`, `return`, `raid`), and all that is drawn or heard.
 
 ## What a story read can't judge
 

@@ -76,6 +76,17 @@ def test_everybody_of_the_scene_stands_in_it_and_the_picture_looks_at_them() -> 
     assert picture.focus is not None and (picture.focus.x, picture.focus.y) == at[ANN]
 
 
+def test_somebody_of_the_scene_with_no_spot_is_in_its_picture_and_not_in_the_places_own() -> None:
+    made_ = book("B1")
+    cat = town(people=[person("cat", side("yard"), side("yard"))], spots=[spot("yard", 2, (500, 50), where="post")])
+    beats = {i: replace(b, who=(*b.who, PersonId("cat"))) for i, b in made_.beats.items()}
+    made_ = replace(made_, beats=beats, screens=(*made_.screens, *cat.screens), people={**made_.people, **cat.people})
+    save = unread(made_)
+    assert {f.person: (f.x, f.y) for f in told(made_, save).figures}[PersonId("cat")] == (24, 20)
+    own = view(save, made_).picture
+    assert own is not None and "cat" not in {f.person for f in own.figures}
+
+
 def test_the_words_of_the_picture_are_those_from_before_the_scene() -> None:
     made_ = book("B1")
     assert told(made_, unread(made_)).shows == "Old"

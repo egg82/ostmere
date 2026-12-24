@@ -16,6 +16,7 @@ from ..drawn import Light, Picture
 from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TapOn, Voice
 from ..town import drawn, story_light
 from ..town.figures import face_of
+from ..town.guests import Staged
 from ..town.now import now_of
 from .before import before, kept_back
 from .desk import Desk
@@ -56,7 +57,7 @@ def backdrop(d: Desk, scene: Scene) -> Picture | None:
     was, work = before(d.real, d.catalogue, d.seam, unread[unread.index(scene) + 1:])
     now = now_of(d.catalogue, was.story, Loop(was.economy, d.catalogue, work.facts).now())
     return drawn(d.catalogue, work.facts, beat.backdrop, _light(d, beat, work), replace(now, scene=beat.who, asked=(), built=()),
-                 told=d.facts)
+                 told=d.facts, staged=Staged(beat.who, beat.seats))
 
 
 def _light(d: Desk, beat: Beat, work: Working) -> Light:
@@ -99,10 +100,17 @@ def home(d: Desk) -> tuple[HomeSpoken, ...]:
 def ended(d: Desk) -> tuple[EndedView, ...]:
     """One whose scene is still unread is told after it (EN22). A card the page never lists is here for its words alone."""
     unread = {s.beat for s in d.real.story.unshown}
-    return tuple(EndedView(e.result.finish.card, e.result.finish.outcome, all_spoken(d, e.result.lines),
-                           tuple(HurtView(h.person, h.bed_until, h.work_until) for h in e.hurts), e.replaced)
-                 for e in d.real.page.last.ended if e.result.after not in unread and (card := d.catalogue.cards.get(e.result.finish.card))
-                 and (e.result.lines or not unlisted(card)))
+    owed, out = set(d.real.page.unheard), list[EndedView]()
+    for e in reversed(d.real.page.last.ended):   # an outcome's line is said each time, and is the newest one's to show
+        card = d.catalogue.cards.get(e.result.finish.card)
+        if e.result.after in unread or not card or not (e.result.lines or not unlisted(card)):
+            continue
+        lines = {s.line for s in e.result.lines}
+        out.append(EndedView(e.result.finish.card, e.result.finish.outcome, all_spoken(d, e.result.lines),
+                             tuple(HurtView(h.person, h.bed_until, h.work_until) for h in e.hurts), e.replaced,
+                             e.result.finish.at, bool(owed & lines)))
+        owed -= lines
+    return tuple(reversed(out))
 
 
 def top_line(d: Desk) -> Spoken | None:
