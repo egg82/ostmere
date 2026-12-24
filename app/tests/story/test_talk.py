@@ -161,6 +161,18 @@ def test_en68_one_line_of_the_latest_stretch_that_holds_tells_every_raid() -> No
     assert said(look(with_states(save, late=True), made, 2)) == []
 
 
+def test_the_raid_lines_of_the_latest_stretch_that_holds_take_turns() -> None:
+    lines = (line("old", Slot.RAID), line("new.1", Slot.RAID, 2, at=TWO_ID), line("new.2", Slot.RAID, 3, when=flag("late"), at=TWO_ID),
+             line("new.3", Slot.RAID, 4, at=TWO_ID))
+    made = catalogue(lines=lines, states=(state("late"),), second_opens=flag("on"))
+    save, told = with_states(new(made), on=True, late=False), list[str]()
+    for late in (False, False, False, True, True, True, True):
+        got = look(raided(with_states(save, late=late), "road"), made, 2)
+        save = got.save
+        told += said(got)
+    assert told == ["new.1", "new.3", "new.1", "new.2", "new.2", "new.3", "new.1"]
+
+
 STRETCHES = tuple(sorted(p.parent.name for p in SHEETS.glob("*/stretch.json")))
 
 

@@ -143,7 +143,7 @@ def test_a_line_seen_days_later_is_of_the_day_it_was_told() -> None:
 def test_a_save_from_before_this_loads_with_nothing_lost() -> None:
     save = first()
     old = json.loads(encode(save))
-    del old["page"]["unseen"]
+    del old["page"]["unseen"], old["story"]["raid_turns"]
     loaded = decode(json.dumps(old))
     assert loaded == replace(save, page=replace(save.page, unseen=frozenset()))
     assert talk(loaded) == ["chat", "nag"]

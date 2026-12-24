@@ -49,10 +49,12 @@ def talk(work: Working, raids: tuple[Raid, ...], began: bool) -> Talked:
     nags = _say(work, list(islice(_fresh(work, Slot.NAG, work.story.opened), NAGS))) if began else ()
     pages = _say(work, _in_story_order(work, list(_fresh(work, Slot.JOURNAL, work.story.opened))))
     notes = _say(work, _in_story_order(work, list(_fresh(work, Slot.SCREEN, work.story.opened))))
+    told = _say(work, _raid_line(work)) if began and raids else ()
+    for x in told:
+        work.change(replace(work.story, raid_turns={**work.story.raid_turns, x.line: work.story.raid_turns.get(x.line, 0) + 1}))
     once = frozenset(x.line for x in (*chatter, *nags, *notes))
     if once or pages:
         work.change(replace(work.story, said=work.story.said | once, journal=(*work.story.journal, *pages)))
-    told = _say(work, _raid_line(work)) if began and raids else ()
     return Talked((*chatter, *nags, *told), notes)
 
 
@@ -112,5 +114,8 @@ def _say(work: Working, lines: list[Line]) -> tuple[Said, ...]:
 
 
 def _raid_line(work: Working) -> list[Line]:
-    """The latest stretch's that holds (EN68). It plays again for another raid."""
-    return [line for line in versions(work.catalogue, Slot.RAID, work.facts) if line.text][:1]
+    """Of those that hold in the latest stretch that has one, the one said least often, the first in order (EN68, ruling 599.5).
+    It plays again for another raid."""
+    held = [line for line in versions(work.catalogue, Slot.RAID, work.facts) if line.text]
+    latest = [line for line in held if line.stretch == held[0].stretch]
+    return sorted(latest, key=lambda line: work.story.raid_turns.get(line.id, 0))[:1]
