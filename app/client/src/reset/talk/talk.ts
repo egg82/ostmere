@@ -17,6 +17,8 @@ export class Talk {
   constructor(private readonly ctx: ScreenContext) {}
 
   draw(view: View): void {
+    // a line that has gone can come again, and is then to be reported again
+    for (const l of this.told) if (!view.talk.some((t) => t.line === l)) this.told.delete(l);
     this.tell(view.talk.map((l) => l.line));
     this.node.hidden = view.talk.length === 0;
     const now = JSON.stringify(view.talk.map((l) => [l, this.go(view, l) !== null]));

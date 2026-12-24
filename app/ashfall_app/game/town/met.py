@@ -37,7 +37,7 @@ def _told(story: Story, page: Page) -> set[LineKey]:
 def remembered(story: Story, page: Page, catalogue: Catalogue) -> Page:
     """`page` before a visit or a scene takes its words off the screen: whoever was met by them stays met (ruling 549). The story doesn't
     keep a coming home, a job's end or a reply as said. A line that the page hasn't said it has shown meets nobody."""
-    spoke = _speakers(catalogue, _told(story, page) - page.unheard)
+    spoke = _speakers(catalogue, _told(story, page) - page.unheard - page.unseen)
     return replace(page, looked=replace(page.looked, people=page.looked.people | spoke))
 
 

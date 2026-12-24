@@ -121,7 +121,8 @@ def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits
     """With what it told kept for the page, which an action's own answer has no room for."""
     save = replace(save, page=remembered(save.story, save.page, catalogue))
     seen = visits.visit(save, catalogue, now, asks, Seam())
-    page = told(seen.save.page, seen.began, LastVisit(seen.home, _ended(seen), seen.lines), seen.notes, first_day(seen.save))
+    page = told(seen.save.page, seen.began, LastVisit(seen.home, _ended(seen), seen.lines), seen.notes, first_day(seen.save),
+                story.raid_lines(catalogue))
     return replace(seen, save=here(replace(seen.save, page=page), catalogue, Seam()))
 
 

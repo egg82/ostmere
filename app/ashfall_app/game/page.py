@@ -81,6 +81,9 @@ class Page:
     unheard: frozenset[LineKey] = frozenset()
     """The lines of `last` that the page hasn't said it has shown: the coming home's, those of `talk` that answered an action, and in
     the opening those of jobs that ended. A new visit doesn't put them away."""
+    unseen: frozenset[LineKey] = frozenset()
+    """The lines of `last.talk` that go with their visit unless the page says it has shown them: every one a visit told, but a
+    raid line. One of daily talk is then not said, and can be picked again (ruling 572a)."""
     top_line: Said | None = None
     """The last line of the newest scene read, while no card has finished with words since. A new visit doesn't put it away."""
     unkept: tuple[LineKey, ...] = ()
@@ -96,7 +99,7 @@ def looked(page: Page, look: Look, dismissed: frozenset[LineKey] = frozenset(), 
     now = Look(was.screens | look.screens, was.places | look.places, was.sheets | look.sheets, was.stores | look.stores,
                was.questions | look.questions, was.read | look.read, {**was.cards, **look.cards}, was.people | look.people,
                was.ends | look.ends)
-    return replace(page, looked=now, unheard=page.unheard - shown, notes=tuple(
+    return replace(page, looked=now, unheard=page.unheard - shown, unseen=page.unseen - shown, notes=tuple(
         replace(n, dismissed=True) if n.said.line in dismissed else n for n in page.notes))
 
 
@@ -104,7 +107,8 @@ def _unheard(page: Page, said: tuple[Said, ...]) -> tuple[Said, ...]:
     return tuple(s for s in said if s.line in page.unheard)
 
 
-def told(page: Page, began: bool, more: LastVisit, notes: tuple[Said, ...] = (), room: bool = False) -> Page:
+def told(page: Page, began: bool, more: LastVisit, notes: tuple[Said, ...] = (), room: bool = False,
+         raids: Set[LineKey] = frozenset()) -> Page:
     """After a visit has spoken. One that `began` puts the last one's words away, but for a coming home or a reply that was never shown;
     else a finished card has added to them. A new coming home takes the old one's place. `room` is the opening's, where the page says
     it has shown a job's words too, and one it never showed is kept."""
@@ -115,13 +119,16 @@ def told(page: Page, began: bool, more: LastVisit, notes: tuple[Said, ...] = (),
     unheard = page.unheard | {s.line for e in more.ended for s in e.result.lines if room and s.text}
     if more.coming_home:
         unheard = unheard - {s.line for s in was.coming_home} | {s.line for s in more.coming_home}
+    talked = {s.line for s in more.talk if s.text}
+    unseen = (frozenset[LineKey]() if began else page.unseen) | (talked - raids)
+    unheard |= talked & raids
     ended, top = was.ended, page.top_line
     if any(_worded(e) for e in more.ended):
         ended, top = tuple(replace(e, replaced=True) for e in ended), None
     last = LastVisit(more.coming_home or was.coming_home, ended + more.ended, was.talk + more.talk)
     said = (*more.coming_home, *(s for e in more.ended for s in e.result.lines), *more.talk)
     unkept = _still((*page.unkept, *(s.line for s in said if s.text)), last)
-    return replace(page, last=last, top_line=top, unheard=unheard, unkept=unkept, notes=page.notes + tuple(Note(n) for n in notes))
+    return replace(page, last=last, top_line=top, unheard=unheard, unseen=unseen, unkept=unkept, notes=page.notes + tuple(Note(n) for n in notes))
 
 
 def _still(unkept: tuple[LineKey, ...], last: LastVisit) -> tuple[LineKey, ...]:

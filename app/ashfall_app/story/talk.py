@@ -5,6 +5,7 @@ from dataclasses import dataclass, replace
 from functools import cache
 from itertools import islice
 
+from ..design.catalogue import Catalogue
 from ..design.conditions import Condition
 from ..design.evaluate import holds
 from ..design.ids import PlaceId, StretchId
@@ -13,7 +14,7 @@ from ..engine.core.ids import LineKey, StoreId
 from .lines import UNKNOWN, fill, speaks, versions
 from .reading import Working
 from .results import said
-from .state import Said
+from .state import Said, Story
 
 CHATTER, NAGS = 2, 1
 """The most of each in one visit (EN72)."""
@@ -50,6 +51,17 @@ def talk(work: Working, raids: tuple[Raid, ...], began: bool) -> Talked:
         work.change(replace(work.story, said=work.story.said | once, journal=(*work.story.journal, *pages)))
     told = tuple(line for raid in raids for line in _say(work, _raid_line(_as_told(work, raid)))) if began else ()
     return Talked((*chatter, *nags, *told), notes)
+
+
+def unsaid(story: Story, catalogue: Catalogue, lines: Set[LineKey]) -> Story:
+    """Daily talk among `lines` was never on screen, so none of it has been said (ruling 572a). What it set stays set."""
+    once = {x.id for slot in (Slot.CHATTER, Slot.NAG) for mine in catalogue.line_versions[slot] for x in mine}
+    return replace(story, said=story.said - (lines & once))
+
+
+def raid_lines(catalogue: Catalogue) -> frozenset[LineKey]:
+    """Every line a raid can be told with."""
+    return frozenset(x.id for mine in catalogue.line_versions[Slot.RAID] for x in mine)
 
 
 def _fresh(work: Working, slot: Slot, stretches: Set[StretchId]) -> Iterator[Line]:
