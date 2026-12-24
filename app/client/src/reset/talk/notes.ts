@@ -11,6 +11,7 @@ import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Press } from "../work/press";
 import { linked } from "./leads";
+import { Passed } from "./passed";
 import { type Box, over, placeBy, type Spot } from "./place";
 import { boxOf, clip, inSight, newestOn, rectOf, seenScreen, shownWhole, stripNode } from "./room";
 import { thingOf } from "./things";
@@ -40,9 +41,7 @@ export class Notes {
   private readonly told = new Set<string>();
   private readonly box = el("div", "note");
   private readonly say = el("div", "heard-only note-said");
-  /** The strip's lines that came while it was covered: it was inert then, so a screen reader wasn't told. */
-  private readonly passed = el("div", "heard-only note-passed");
-  private covered = new Set<Element>();
+  private readonly passed = new Passed();
   private up: { line: string; thing: HTMLElement } | null = null;
   private latest: { ctx: ScreenContext; view: View } | null = null;
   private since: number | null = null;
@@ -61,9 +60,8 @@ export class Notes {
 
   constructor(private readonly press: Press) {
     this.say.setAttribute("aria-live", "polite");
-    this.passed.setAttribute("aria-live", "polite");
     this.box.hidden = true;
-    document.body.append(this.box, this.say, this.passed);
+    document.body.append(this.box, this.say, this.passed.node);
     const again = (): void => { window.setTimeout(() => this.draw(), 0); };
     document.addEventListener("scroll", () => this.scroll(), true);
     document.addEventListener("click", () => {
@@ -230,12 +228,12 @@ export class Notes {
   private lie(strip: HTMLElement | null): void {
     if (this.under) {
       this.under.inert = false;
-      if (!strip) this.tellPassed(this.under);
+      if (!strip) this.passed.tell(this.under);
     }
     this.under = strip;
     if (strip) {
       strip.inert = true;
-      this.covered = new Set(linesOn(strip));
+      this.passed.cover(strip);
     }
     this.box.classList.toggle("over-strip", strip !== null);
     if (strip) return;
@@ -247,15 +245,6 @@ export class Notes {
       words.removeAttribute("tabindex");
     }
     this.box.classList.remove("cut");
-  }
-
-  private tellPassed(strip: HTMLElement): void {
-    const said = linesOn(strip).filter((n) => !this.covered.has(n) && n.getAttribute("aria-live") !== "off").map((n) => {
-      const who = n.querySelector(".name") ?? n.querySelector(".who");
-      const words = n.querySelector(".words .heard-only") ?? n.querySelector(".words, .goes");
-      return el("p", "", [who?.textContent, words?.textContent].filter(Boolean).join(": "));
-    });
-    if (said.length > 0) this.passed.replaceChildren(...said);
   }
 
   /** Words too long for the strip's rows end at a whole word, and a tap then opens all of them. */
@@ -296,8 +285,6 @@ export class Notes {
     window.setTimeout(() => ctx.done(), this.press.wait(this.press.now()));
   }
 }
-
-const linesOn = (strip: HTMLElement): Element[] => Array.from(strip.querySelector(".lines")?.children ?? []);
 
 /** The small Dismiss at the top right corner of what it takes away. */
 export function cross(ctx: ScreenContext, off: () => void): HTMLButtonElement {
