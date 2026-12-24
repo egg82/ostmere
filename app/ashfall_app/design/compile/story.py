@@ -101,7 +101,7 @@ class Lines:
         return Line(LineKey(r["id"]), StretchId(at), slot or r["in"], exact(r["seq"]), r["who"], when, r["text"],
                     {k: self.blank(at, f) for k, f in r.get("fills", {}).items()}, read_sets(r.get("sets", {})),
                     r.get("silent", False), self.tap(r.get("tap")),
-                    r.get("struck", False), hush)
+                    r.get("struck", False), hush, r.get("after_scene", False))
 
     def tap(self, tap: Any) -> Tap | None:
         return None if not tap else Tap() if tap is True else Tap(tap["name"], tap["spot"])

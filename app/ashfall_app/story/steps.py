@@ -32,7 +32,7 @@ class Told:
     changed: frozenset[Name]
     more: bool = False
     results: tuple[Result, ...] = ()
-    """Each plays after the scene its card brought (EN22)."""
+    """Each says which scene it plays after, if any (EN22)."""
     progress: Progress | None = None
     """From `arrive` alone: what the next call in this visit takes."""
     home: tuple[Said, ...] = ()
@@ -112,8 +112,8 @@ def turn(story: Story, catalogue: Catalogue, facts: Facts, now: Since, visited: 
 
 def arrive(story: Story, catalogue: Catalogue, facts: Facts, arrival: Arrival,
            progress: Progress | None, store: Callable[[StoreId], Held], numbers: Numbers = no_numbers) -> Told:
-    """A visit's next step, None being its first: coming home with what was left and what is told without a scene, then a scene
-    a step, those that have landed first and `at_once` ones last, then talk and new questions. A picked scene whose `when` has ended by its turn goes on waiting,
+    """A visit's next step, None being its first: coming home with what was left and what finished jobs say before their scenes, then a scene
+    a step with what is said after it, those that have landed first and `at_once` ones last, then talk and new questions. A picked scene whose `when` has ended by its turn goes on waiting,
     and nothing takes its place (ruling 319). `store` is the stores as they are now."""
     work = Working(story, catalogue, facts, arrival.now, numbers)
     if progress is None:
@@ -124,32 +124,38 @@ def arrive(story: Story, catalogue: Catalogue, facts: Facts, arrival: Arrival,
     for n, name in enumerate(progress.picks):
         beat = catalogue.beats[name]
         if name not in work.story.dropped and work.facts.holds(beat.when) and not scenes.kept_away(beat, work):
-            return _scene(work, beat, store, Progress(progress.picks[n + 1:], (*progress.played, name), progress.said))
+            return _scene(work, beat, store, replace(progress, picks=progress.picks[n + 1:], played=(*progress.played, name)), arrival)
     opened = scenes.at_once(work, arrival.after_night, progress.played)
     if opened is not None:
-        return _scene(work, opened, store, Progress((), (*progress.played, opened.id), progress.said))
+        return _scene(work, opened, store, replace(progress, picks=(), played=(*progress.played, opened.id)), arrival)
+    told, _ = results.after(work, progress.late, frozenset())
     said = talk.talk(work, arrival.raids, arrival.began)
     questions.asked(work)
-    return replace(_told(work), lines=said.lines, notes=said.notes)
+    return replace(_told(work), lines=said.lines, notes=said.notes, results=told)
 
 
 def _opening(work: Working, arrival: Arrival) -> Told:
     """Scenes are picked before anything here is said, so they are those that could play as the visit began."""
     if not arrival.began:
         picks = scenes.brought_since(work, arrival.last)
-        told = results.tell(work)
-        return replace(_told(work), results=told, more=True, progress=Progress(picks))
+        told, late = _finishes(work, picks, arrival)
+        return replace(_told(work), results=told, more=True, progress=Progress(picks, late=late))
     picks = scenes.picks(work, arrival.after_night, arrival.just_back)
     home = returns.coming_home(work, arrival.last) if arrival.long_away else ()
     left = questions.passed_over(work, arrival.just_back)
-    told = results.tell(work)
-    return replace(_told(work), home=home, lines=left.lines, asks=left.asks, results=told, more=True, progress=Progress(picks))
+    told, late = _finishes(work, picks, arrival)
+    return replace(_told(work), home=home, lines=left.lines, asks=left.asks, results=told, more=True, progress=Progress(picks, late=late))
 
 
-def _scene(work: Working, beat: Beat, store: Callable[[StoreId], Held], progress: Progress) -> Told:
+def _finishes(work: Working, picks: tuple[BeatId, ...], arrival: Arrival) -> tuple[tuple[Result, ...], tuple[Finish, ...]]:
+    return results.begin(work, scenes.to_play(work, arrival.after_night, Progress(picks)))
+
+
+def _scene(work: Working, beat: Beat, store: Callable[[StoreId], Held], progress: Progress, arrival: Arrival) -> Told:
     played = scenes.play(work, beat, store)
-    told = results.tell(played.work, beat.id)
-    return replace(_told(played.work), scenes=(played.scene,), asks=played.asks, results=told, more=True, progress=progress)
+    told, late = results.after(played.work, progress.late, scenes.to_play(played.work, arrival.after_night, progress))
+    told = (*told, *results.finished_by(played.work, beat.id, progress.played))
+    return replace(_told(played.work), scenes=(played.scene,), asks=played.asks, results=told, more=True, progress=replace(progress, late=late))
 
 
 def landing(story: Story, catalogue: Catalogue, facts: Facts, now: Since) -> tuple[Beat, ...]:

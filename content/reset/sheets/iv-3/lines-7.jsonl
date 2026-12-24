@@ -15,7 +15,7 @@
 {"id": "card_lucy_order", "in": "card:lucy_order", "seq": 1, "who": "telling", "when": "always", "text": "Who goes first", "from": "new"}
 {"id": "card_lucy_order_text", "in": "card:lucy_order", "seq": 2, "who": "telling", "when": "city_first", "text": "Your name's at the top of Lucy's board, so the worst jobs across the flats come to you first. You can have other people's names put there instead, and then the hours come out of their day.", "from": "new"}
 {"id": "card_lucy_order_text.2", "in": "card:lucy_order", "seq": 2, "who": "telling", "when": "always", "text": "Other people's names are at the top of Lucy's board, for the worst of the jobs across the flats. You can have yours put back, and then those jobs come to you first.", "from": "new"}
-{"id": "registry_read_1", "in": "registry_read@1", "seq": 1, "who": "telling", "when": "always", "text": "Kate's read everything that was in the Hollow's cupboard.", "from": "new"}
+{"id": "registry_read_1", "in": "registry_read@1", "seq": 1, "who": "telling", "when": "always", "text": "Kate's read everything that was in the Hollow's cupboard.", "from": "new", "after_scene": true}
 {"id": "built_registry_read", "in": "built:registry_read", "seq": 1, "who": "lucy", "when": "always", "text": "Everything in the Hollow's cupboard's been read. Kate wants you to hear one of the forms.", "from": "new"}
 {"id": "card_entry_told", "in": "card:o_entry", "seq": 2, "who": "telling", "when": "always", "text": "You can tell more people on any evening after this, but never fewer. Whatever you choose, it'll be talked about again.", "from": "new"}
 {"id": "btn_entry_chronicle", "in": "card:o_entry.chronicle", "seq": 1, "who": "telling", "when": "always", "text": "Put it in the chronicle", "from": "new"}

@@ -62,14 +62,14 @@ def test_en12_a_hush_of_the_first_stretch_holds_nothing_of_the_second() -> None:
     assert names(look(with_states(new(book), fog=True), book, 1)) == ["old", "later"]
 
 
-def test_en12_and_en22_a_hushed_scene_keeps_its_cards_result() -> None:
+def test_en12_and_en22_a_hushed_scene_doesnt_keep_its_cards_result() -> None:
     book = catalogue((beat("end", stage=("hut", 1)),), (line("hut.r", "hut=well"),), (card("hut", 1, outcomes=(outcome("well"),)),),
                      (FOG,), ALWAYS)
     built = World({"hut": 1})
     first = look(with_states(owe(new(book), "hut", 1, "well"), fog=True), book, 1, built)
     second = look(with_states(first.save, fog=False), book, 0, built)
-    assert (names(first), first.results) == ([], ())
-    assert (names(second), [r.lines[0].text for r in second.results]) == (["end"], ["hut.r"])
+    assert (names(first), [r.lines[0].text for r in first.results]) == ([], ["hut.r"])
+    assert (names(second), second.results) == (["end"], ())
 
 
 def test_en18_versions_are_picked_before_the_first_line_sets_anything() -> None:

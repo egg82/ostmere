@@ -19,7 +19,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says`, `repeats`, `clears`, `bill_from`, `heard` |
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `again`, `pick`, `serves` |
 | `play.jsonl` | one card | `id`, `who`, `when`, `stages`, `inputs`, `work_hh`, `skill`, `pays`, `outcomes`, `lands`, `again`, `takes_over`, `heat`, `crosses`, `street`, `hours_out`, `source` |
-| `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets`, `tap`, `struck` |
+| `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets`, `tap`, `struck`, `after_scene` |
 | `rates.jsonl` | one lasting effect on a rate, a store or somebody's hours | `id`, `when`, `what`, `amount`, `source` |
 | `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite`, `guest` |
 | `crews.jsonl` | one crew, each time it changes | `crew`, `when`, `lead`, `members`, `size`, `hold`, `source` |
@@ -300,6 +300,7 @@ game:<name>                  anything else only the game knows
   A rate that sets what a walk needs from a store stands in place of the card's own price in that store, and rates that add to it come on top.
   A rate with `"as_they_leave": true` takes from its store as the party leaves too, as far as the store has it, but is no price and stops nobody. Any other rate on a store is counted when the thing it is `for` happens.
 - `"on_tasks": true` on a card nobody can be put on: it stands on Tasks while its `when` holds, with its text in sight. It is for a card that says why the work the goal asks for has to wait.
+- `"after_scene": true` on a line of a card's stage or outcome: it plays after the scenes that stage lands, because it says what they show or settle. Without it the line plays before them. Every version of one `seq` has it or none has. When none of those scenes plays on that visit, the line plays by itself.
 - `practice_hh` on a card with a `skill` is hand-hours that count toward the skill beside its `work_hh`, once when the card finishes, for the player if they were on it. It takes no time. It is for a card that is done at once, such as a stand against the wolves.
 - `"at_share": true` on a card the player does alone: it runs at the share set for it on the player's bar, the player isn't out, and other one-place jobs over there can take what is left of the day.
 - `"at_once": true` on a card with `outcomes`: its people are there already, so nobody is sent. It finishes and rolls as soon as its `when` holds, in file order.

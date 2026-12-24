@@ -10,7 +10,7 @@ from ..conditions import Atom, Condition, Fact, Name, Not, Value
 from ..effects import PersonTarget, StateTarget
 from ..evaluate import first, holds
 from ..ids import OPENING, PLAYER, StateId
-from ..records import StateKind
+from ..records import Slot, StateKind
 from ..sides import parts
 from . import checks_names
 from .released import Row, kept, newcomers
@@ -24,7 +24,18 @@ PARTS = ("mix", "rules", "coming")
 def problems(made: Catalogue, released: Mapping[str, Row], joins: frozenset[str] = frozenset()) -> tuple[str, ...]:
     return (*checks_names.names(made), *checks_names.given(made), *checks_names.reached(made), *ruled(made), *counted(made), *hurt(made), *whole(made),
             *queued(made), *kept(made, released),
-            *newcomers(made, released, joins), *worded(made), *stood(made), *besides(made))
+            *newcomers(made, released, joins), *worded(made), *stood(made), *besides(made), *after_scenes(made))
+
+
+def after_scenes(made: Catalogue) -> Iterator[str]:
+    """Only a card's stage or outcome brings scenes to play after, and what is said on one side of them has all its versions there."""
+    for where, lines in made.lines.items():
+        after = [line for line in lines if line.after_scene]
+        card = next((where.partition(mark)[0] for mark in "@=" if not isinstance(where, Slot) and mark in where), None)
+        if card not in made.cards:
+            yield from (f"{line.id}: after_scene, and it is no line of a card's stage or outcome" for line in after)
+        elif mixed := {line.seq for line in after} & {line.seq for line in lines if not line.after_scene}:
+            yield f"{where}: after_scene on some versions and not on others, at seq {', '.join(str(seq) for seq in sorted(mixed))}"
 
 
 def ruled(made: Catalogue) -> Iterator[str]:

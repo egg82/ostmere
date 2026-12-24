@@ -1,4 +1,6 @@
 """Which scenes a visit plays and in what order (EN15 to EN17, EN20, EN22), from the requirements' words and their rulings."""
+from dataclasses import replace
+
 from ashfall_app.design.conditions import ALWAYS, Atom, Condition, Fact, Not, Op
 from ashfall_app.design.scenes.landing import stops
 
@@ -109,7 +111,7 @@ def test_13_3_a_card_that_finishes_while_the_player_is_there_brings_its_scene_at
     first = look(new(book), book, 1)
     built, soon = World({"hut": 1}), first.save.calendar.last_seen + 30
     got = sit(owe(first.save, "hut", 1, "well", at=soon), book, built)
-    assert (got.began, names(got), [(r.after, r.lines[0].text) for r in got.results]) == (False, ["a", "b"], [("a", "hut.r")])
+    assert (got.began, names(got), [(r.after, r.lines[0].text) for r in got.results]) == (False, ["a", "b"], [(None, "hut.r")])
     after = sit(got.save, book, built)
     assert (names(after), after.results) == ([], ())
 
@@ -193,19 +195,19 @@ def test_en22_a_result_comes_after_its_cards_last_scene() -> None:
 
 
 def test_en22_the_visit_says_which_scene_a_result_follows() -> None:
-    book = catalogue((beat("a"), beat("end", stage=("hut", 1)), beat("w")), (line("hut.r", "hut=well"), line("hunt.r", "hunt=well")),
+    book = catalogue((beat("a"), beat("end", stage=("hut", 1)), beat("w")), (replace(line("hut.r", "hut=well"), after_scene=True), line("end.1", "end"), line("hunt.r", "hunt=well")),
                      (card("hut", 1, outcomes=(outcome("well"),)), card("hunt", None, outcomes=(outcome("well"),))))
     got = look(owe(owe(new(book), "hut", 1, "well"), "hunt", 1, "well"), book, 1, World(stages={"hut": 1}))
-    assert {r.finish.card: r.after for r in got.results} == {"hut": "end", "hunt": None}
+    assert {r.finish.card: r.after for r in got.results if r.lines} == {"hut": "end", "hunt": None}
 
 
-def test_en22_and_en19_a_result_waits_with_its_scene() -> None:
+def test_en22_and_en19_a_result_is_told_though_its_scene_waits() -> None:
     book = catalogue((beat("end", stage=("hut", 1)),), (line("end.1", "end", who="ann"), line("hut.r", "hut=well")),
                      (card("hut", 1, outcomes=(outcome("well"),)),))
     first = look(owe(new(book), "hut", 1, "well"), book, 1, World({"hut": 1}, {"ann": "hunt"}))
     second = look(first.save, book, 0, World({"hut": 1}))
-    assert (names(first), first.results) == ([], ())
-    assert (names(second), [r.lines[0].text for r in second.results]) == (["end"], ["hut.r"])
+    assert (names(first), [r.lines[0].text for r in first.results]) == ([], ["hut.r"])
+    assert (names(second), second.results) == (["end"], ())
 
 
 def test_312_a_result_whose_scene_does_not_hold_is_told_now_and_once() -> None:
