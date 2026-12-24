@@ -29,6 +29,7 @@ from .show.book import said_page
 from .show.happened import record
 from .show.party import party as party_shown
 from .show.whole import shown
+from .telling import timed
 from .town.met import remembered
 from .versions import SAVE_FORMAT
 from .work import GoalView, SkillAheadView
@@ -122,6 +123,7 @@ def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits
     seen = visits.visit(save, catalogue, now, asks, Seam())
     page = told(seen.save.page, seen.began, LastVisit(seen.home, _ended(seen), seen.lines), seen.notes,
                 story.kept_lines(catalogue))
+    page = timed(page, seen.save.story.unread, catalogue, now)
     return replace(seen, save=here(replace(seen.save, page=page), catalogue, Seam()))
 
 

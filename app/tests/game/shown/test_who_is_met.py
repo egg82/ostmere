@@ -55,7 +55,7 @@ def waiting(save: Save, beat: str) -> Save:
     """A scene is on screen that nobody has read. The walk's card has been looked at, so it stays."""
     looked = replace(save.page.looked, cards={WALK: CardLook(0, {}, False)})
     scene = Scene(BeatId(beat), (Said(LineKey("scene_line"), "Hello.", 0),))
-    return replace(save, story=replace(save.story, unshown=(scene,)), page=replace(save.page, looked=looked))
+    return replace(save, story=replace(save.story, unshown=(scene,)), page=replace(save.page, looked=looked, happened={BeatId(beat): 0}))
 
 
 def scene_waiting(save: Save) -> Save:
@@ -126,12 +126,12 @@ def came_home(save: Save) -> Save:
 
 
 def job_ended(save: Save) -> Save:
-    return ended(save, None)
+    return ended(save, 0)
 
 
-def ended(save: Save, after: BeatId | None) -> Save:
-    finish = Finish(WALK, 0, None, 0)
-    return replace(save, page=replace(save.page, last=LastVisit(ended=(Ended(Result(finish, (CHAT,), after), ()),))))
+def ended(save: Save, at: int) -> Save:
+    finish = Finish(WALK, 0, None, at)
+    return replace(save, page=replace(save.page, last=LastVisit(ended=(Ended(Result(finish, (CHAT,)), ()),))))
 
 
 def answered(save: Save) -> Save:
@@ -168,7 +168,7 @@ def test_a_coming_home_that_was_never_shown_meets_nobody():
 
 def test_a_jobs_end_behind_an_unread_scene_meets_nobody():
     made = quiet()
-    save = ended(waiting(begun(made), "B1"), BeatId("B1"))
+    save = ended(waiting(begun(made), "B1"), 1)
     after = later(save, made)
     assert not after.page.last.ended and BOB not in after.page.looked.people and BOB not in may(after, made).people
 

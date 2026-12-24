@@ -13,6 +13,7 @@ from ...story.lines import called as story_called
 from ...story.reading import Working
 from ...story.state import Said, Scene
 from ..drawn import Light, Picture
+from ..telling import next_scene, told_later, waits
 from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TalkSpoken, TapOn, Voice
 from ..town import drawn, town_light
 from ..town.figures import face_of
@@ -54,10 +55,10 @@ def backdrop(d: Desk, scene: Scene) -> Picture | None:
     gives no name ahead of the line that gives it."""
     beat = d.catalogue.beats[scene.beat]
     unread = d.real.story.unread
-    at = unread.index(scene)
-    was, work = before(d.real, d.catalogue, d.seam, unread[at + 1:])
+    later = told_later(d.real.page, unread, scene)
+    was, work = before(d.real, d.catalogue, d.seam, later)
     now = now_of(d.catalogue, was.story, Loop(was.economy, d.catalogue, work.facts).now())
-    return drawn(d.catalogue, work.facts, beat.backdrop, _light(d, beat, unread[at:]), replace(now, scene=beat.who, asked=(), built=()),
+    return drawn(d.catalogue, work.facts, beat.backdrop, _light(d, beat, tuple(s for s in unread if s is scene or s in later)), replace(now, scene=beat.who, asked=(), built=()),
                  told=d.facts, staged=Staged(beat.who, beat.seats, beat.heard))
 
 
@@ -72,7 +73,7 @@ def _light(d: Desk, beat: Beat, unstarted: tuple[Scene, ...]) -> Light:
 
 
 def scene(d: Desk) -> SceneView | None:
-    playing = next((s for s in d.real.story.unshown if s.lines), None)
+    playing = next_scene(d.real.page, d.real.story.unshown)
     if playing is None:
         return None
     moved = tuple(sorted((s, by) for s, by in playing.moved.items() if s in d.catalogue.shown_stores))
@@ -102,12 +103,11 @@ def home(d: Desk) -> tuple[HomeSpoken, ...]:
 
 
 def ended(d: Desk) -> tuple[EndedView, ...]:
-    """One whose scene is still unread is told after it (EN22). A card the page never lists is here for its words alone."""
-    unread = {s.beat for s in d.real.story.unshown}
+    """One that ended after a scene nobody has read is told after it (EN22). A card the page never lists is here for its words alone."""
     owed, out = set(d.real.page.unheard), list[EndedView]()
     for e in reversed(d.real.page.last.ended):   # an outcome's line is said each time, and is the newest one's to show
         card = d.catalogue.cards.get(e.result.finish.card)
-        if e.result.after in unread or not card or not (e.result.lines or not unlisted(card)):
+        if waits(d.real.page, e, d.real.story.unshown) or not card or not (e.result.lines or not unlisted(card)):
             continue
         lines = {s.line for s in e.result.lines}
         out.append(EndedView(e.result.finish.card, e.result.finish.outcome, all_spoken(d, e.result.lines),

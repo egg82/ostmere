@@ -8,6 +8,7 @@ from ...engine.core.ids import LineKey
 from ...story.state import Said, Story
 from ..drawn import Picture
 from ..page import Page
+from ..telling import next_scene, waits
 
 
 def met(story: Story, page: Page, was: Story, catalogue: Catalogue, town: Picture | None) -> frozenset[PersonId]:
@@ -24,13 +25,13 @@ def _heard(story: Story, page: Page) -> Set[LineKey]:
     last, told = page.last, _told(story, page)
     behind = {s.line for s in (*last.talk, *(s for e in last.ended for s in e.result.lines))} - told
     held = {s.line for scene in story.unread for s in scene.lines} | behind
-    return story.said - held | told | {s.line for s in _playing(story)}
+    return story.said - held | told | {s.line for s in _playing(story, page)}
 
 
 def _told(story: Story, page: Page) -> set[LineKey]:
     """The last visit's words that no unread scene holds back."""
-    last, unread = page.last, {scene.beat for scene in story.unread}
-    ended = (s for e in last.ended if e.result.after not in unread for s in e.result.lines)
+    last, unread = page.last, story.unread
+    ended = (s for e in last.ended if not waits(page, e, unread) for s in e.result.lines)
     return {s.line for s in (*last.coming_home, *(() if unread else last.talk), *ended)}
 
 
@@ -41,9 +42,10 @@ def remembered(story: Story, page: Page, catalogue: Catalogue) -> Page:
     return replace(page, looked=replace(page.looked, people=page.looked.people | spoke))
 
 
-def _playing(story: Story) -> Iterator[Said]:
+def _playing(story: Story, page: Page) -> Iterator[Said]:
     """The scene on screen, which names its speakers itself."""
-    yield from next((scene.lines for scene in story.unshown if scene.lines), ())
+    scene = next_scene(page, story.unshown)
+    yield from scene.lines if scene else ()
 
 
 def _speakers(catalogue: Catalogue, heard: Set[LineKey]) -> set[PersonId]:

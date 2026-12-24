@@ -43,7 +43,7 @@ screen are true, and the game opens quickly after time away.
 - **EN19. A scene waits while somebody who speaks in the version that would play, or is in `waits_for`, or the player if they are in it, is out on a job.** It doesn't wait for people on the card it lands on, or on a card whose later stage `needs` it. Serves: F "Beats", `cork_rolls`, `bench_evening`. Carried by: Story, People. Checked by: scenario for each case.
 - **EN20. A build stops at a stage a beat lands on until the beat is seen, and its loads pile up beside it.** Then the pile goes in, up to the next such stage. Serves: F "Beats", GB1, W "Rules every act keeps (Phase 2)". Carried by: Cards. Checked by: scenario, ten days away with a scene halfway up a build.
 - **EN21. A scene can give to the stores, take a number, half or all, leave a least amount, and reopen a finished card.** It takes only what is there. Serves: F "Beats", `B7`, `cold_gone`, `wedding_eel`. Carried by: Story, Stores and caps. Checked by: scenario, each kind on a store that is too small.
-- **EN22. A result line plays after the scene its card's last stage brought.** Serves: v-1 gap 33, `push_1`. Carried by: Story. Checked by: scenario, that card.
+- **EN22. What a visit tells is told in the order it happened, and at one instant a card's result line plays before the scene that its stage brought.** Serves: v-1 gap 33, `push_1`. Carried by: Story. Checked by: scenario, that card.
 - **EN23. A scene that must not play before another waits with `!waits:` in its `when`, so it never waits for one that can't come.** Serves: iii-3 gap 31 (`ulric_warns` after `valley_night`), iii-5 gap 46 (`last_in_line` before `frost`). Carried by: Triggers. Checked by: static, no two scenes wait for each other.
 
 ## 4. Coming home

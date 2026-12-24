@@ -63,9 +63,9 @@ def said(*names: str) -> tuple[Said, ...]:
     return tuple(Said(LineKey(n), "" if n == "mute" else f"words {n}", 0) for n in names)
 
 
-def finished(save: Save, *words: str, after: str | None = None) -> Save:
+def finished(save: Save, *words: str, at: int = 5) -> Save:
     """A card finishes with these words, told as a visit tells it."""
-    result = Result(Finish(CardId("stroll"), 1, None, 5), said(*words), None if after is None else BeatId(after))
+    result = Result(Finish(CardId("stroll"), 1, None, at), said(*words))
     return replace(save, page=told(save.page, False, LastVisit(ended=(Ended(result, ()),))))
 
 
@@ -111,8 +111,9 @@ def test_an_unread_scenes_line_is_never_there_before_it_is_read() -> None:
     assert top(save) == ["words w1"]
 
 
-def test_a_card_told_after_the_scene_came_last() -> None:
-    save = waiting(finished(finished(fresh(), "w1"), "late", after="one"), "one", "n1")
+def test_a_card_that_ended_after_the_scene_came_last() -> None:
+    save = waiting(finished(finished(fresh(), "w1"), "late", at=7), "one", "n1")
+    save = replace(save, page=replace(save.page, happened={BeatId("one"): 6}))
     assert top(go_on(save, "one")) == ["words late"]
 
 
