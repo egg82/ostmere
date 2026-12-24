@@ -356,6 +356,7 @@
 {"id": "card_refill_rack.1", "in": "card:refill_rack", "seq": 1, "who": "telling", "when": "always", "text": "Fill the smoking rack again", "from": "new"}
 {"id": "card_refill_rack.2", "in": "card:refill_rack", "seq": 2, "who": "telling", "when": "sides_up!=3", "text": "There are {r} rows. The wolves know where it is now, and they take {n} strips a night until the palisade is closed.", "from": "new", "fills": {"r": {"from": "refill_rack's stages, in words", "example": "three"}, "n": {"from": "rate r_pack_rack", "example": "2"}}}
 {"id": "card_refill_rack.2.2", "in": "card:refill_rack", "seq": 2, "who": "telling", "when": "always", "text": "There are {r} rows, and the palisade is between them and the wolves.", "from": "new", "fills": {"r": {"from": "refill_rack's stages, in words", "example": "three"}}}
+{"id": "card_refill_rack.3", "in": "card:refill_rack", "seq": 3, "who": "telling", "when": "always", "text": "The pot takes its meat from the same store. A row goes up once there are {n} pieces in it at one time.", "from": "new", "fills": {"n": "input:refill_rack.meat"}}
 {"id": "card_steep_roofs.1", "in": "card:steep_roofs", "seq": 1, "who": "telling", "when": "always", "text": "Rebuild the roofs steep", "from": "new"}
 {"id": "card_steep_roofs.2", "in": "card:steep_roofs", "seq": 2, "who": "telling", "when": "always", "text": "One roof at a time. Each one that's done never needs shovelling again.", "from": "new"}
 {"id": "card_make_lye.1", "in": "card:make_lye", "seq": 1, "who": "telling", "when": "always", "text": "Mary makes lye", "from": "new"}
