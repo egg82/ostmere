@@ -197,3 +197,4 @@
 {"name": "game:mine_lamp_oil", "means": "lamp-nights the mine burns in a night at today's rates"}
 {"name": "game:wards_paid", "means": "the wards this season's bill paid for, by name"}
 {"name": "game:old_oil", "means": "lamp-nights of old oil left to burn, out of every jar brought home"}
+{"name": "game:gate_strips", "means": "strips the wolves have taken at the gate since the player last looked in"}
