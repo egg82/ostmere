@@ -60,6 +60,7 @@ export class FakeEl {
     };
   }
 
+  get parentNode(): FakeEl | null { return this.parent ?? null; }
   get isConnected(): boolean {
     let n: FakeEl | null = this;
     while (n.parent) n = n.parent;

@@ -5,7 +5,7 @@ import { wordIn } from "../shell/words";
 import type { View } from "../shell/screen";
 
 export function muteButton(mute: SoundSwitch, tapped: () => void): { node: HTMLButtonElement; draw(view: View): void } {
-  const node = el("button", "sound-mute");
+  const node = el("button", "sound-button sound-mute");
   node.type = "button";
   node.textContent = "\u266a";
   node.hidden = true;   // its name comes with the first view

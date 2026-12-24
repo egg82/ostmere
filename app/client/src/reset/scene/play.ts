@@ -34,6 +34,14 @@ export function playOf(view: Wire["View"], past: ReadonlySet<string>, fits: (end
   return { key: sceneKey(scene.scene_id), whole: false, sceneId: scene.scene_id, lines: scene.lines, heads: new Map(), picture: scene.picture, moved: scene.moved, heard: [] };
 }
 
+/** The scene that is next, when it is one or two lines that the strip holds together, nothing to tap, told where `drawing` is, the picture that is up (SC5). */
+export function shortScene(view: Wire["View"], past: ReadonlySet<string>, drawing: string | null, holds: (lines: readonly Line[]) => boolean): Play | null {
+  const play = playOf(view, past, (e) => holds(e.lines));
+  if (!play || play.sceneId === null || play.lines.length > 2 || play.lines.some((l) => l.tap !== null)) return null;
+  const here = play.picture === null || play.picture.drawing === drawing;
+  return here && holds(play.lines) ? play : null;
+}
+
 const idsOf = (lines: readonly { line: string }[]): string[] => lines.map((l) => l.line);
 
 function endKey(e: Wire["Ended"]): string {

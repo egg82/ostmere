@@ -11,22 +11,23 @@ const line = (id: string, more: Partial<Line> = {}): Line =>
 const ended = (id: string, replaced: boolean): Wire["Ended"] => ({ card: "c1", name: "the job", result: null, lines: [line(id)], hurts: [], replaced, at: 0, unheard: false });
 const at = (more: Partial<View>): View => ({ ...base, opened: { open_parts: [], open_skills: [] }, scene: null, ended: [], top_line: null, ...more });
 const up = (v: View): Promise<Page> => page(["first_day"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), () => v); });
-const room = (p: Page) => p.root.querySelector(".work-said")!;
-const read = (p: Page) => room(p).querySelectorAll("[role]").find((n) => n.getAttribute("role") === "status")!;
+const room = (p: Page) => p.root.querySelector(".strip")!;
+/** What the strip reads out as it comes: all it says but what a scene's own screen has read. */
+const read = (p: Page): string => room(p).querySelectorAll("[role]").find((n) => n.getAttribute("role") === "log")!.children.filter((n) => n.getAttribute("aria-live") !== "off").map((n) => n.textContent).join(" ");
 
 let p = await up(at({}));
 assert.equal(room(p).hidden, false, "the room is kept before anything is said, so that no card moves");
 
 p = await up(at({ ended: [ended("old", true), ended("new", false)] }));
-assert.ok(/said new/.test(read(p).textContent));
+assert.ok(/said new/.test(read(p)));
 assert.ok(!/said old/.test(room(p).textContent));
 
 const person = line("scene", { voice: "person", person: "p1", name: "Ann" });
 p = await up(at({ ended: [ended("old", true), ended("card", false)], top_line: person }));
 assert.ok(/Ann.*said scene/.test(room(p).textContent));
 assert.ok(room(p).querySelector(".face"), "with the face of whoever says it");
-assert.ok(!/said card/.test(room(p).textContent), "the line came last");
-assert.equal(read(p).textContent, "", "heard on the scene's own screen, not read out again");
+assert.ok(/said card.*said scene/.test(room(p).textContent), "the line came last");
+assert.ok(!/said scene/.test(read(p)), "heard on the scene's own screen, not read out again");
 
 p = await up(at({ top_line: line("scene") }));
 assert.equal(room(p).querySelector(".face"), null, "telling has no face");

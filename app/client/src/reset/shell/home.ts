@@ -1,4 +1,5 @@
 // The page when nothing plays: the newest question, the tabs, and the page of the one that is open. To add a tab, add its row to TABS.
+import { scrollPage } from "../frame/scroll";
 import { noteScreen } from "../../telemetry";
 import { el, setText } from "../../ui/dom";
 import { bookTab } from "../book/book";
@@ -8,11 +9,13 @@ import { footRow } from "../foot/foot";
 import { dayOver } from "../mixes/over";
 import { Newest } from "../questions/newest";
 import { placesTab } from "../places/list";
-import { placePage, TOWN } from "../places/page";
+import { placePage } from "../places/page";
+import { TOWN } from "../places/town";
 import { Talk } from "../talk/talk";
 import { newCards, workPage } from "../work/work";
 import { partOpen } from "./parts";
 import type { Screen, ScreenContext, View, Where } from "./screen";
+import type { Frame } from "../frame/frame";
 import { trailBar } from "./trail";
 import type { WordId } from "./words";
 
@@ -76,10 +79,10 @@ function drawButton(ctx: ScreenContext, t: { row: TabRow; button: HTMLElement; w
 }
 
 /** Opens on the first tab there is, which is the work page. */
-export function homeScreen(ctx: ScreenContext): Screen {
+export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   const node = el("div", "home-screen");
   const page = el("main", "tab-page");
-  const nav = el("nav", "tab-bar");
+  const nav = el("nav", "tabs");
   const newest = new Newest(ctx);
   const back = trailBar(ctx);
   const last = ctx.visited;
@@ -88,21 +91,23 @@ export function homeScreen(ctx: ScreenContext): Screen {
   const foot = footRow(ctx);
   let view: View | null = null;
   let on: TabRow["id"] | null = null;
-  const tabs = TABS.map((row) => tabButton(row, () => { if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
+  const tabs = TABS.map((row) => tabButton(row, () => { if (!node.isConnected) { ctx.toTab(row.id); return; } if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
   const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount };
   nav.append(...tabs.map((t) => t.button));
-  node.append(newest.node, notes, talk.node, page, foot.node, back.node, nav);
+  node.append(newest.node, notes, talk.node, page, back.node);
+  frame.control(node, page, nav, foot.node);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
   const day = dayOver(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
 
   function toDay(owner: string): void {
-    if (view) { open()?.tab?.away?.(); day.open(owner, view); }
+    if (view) { open()?.tab?.away?.(); day.open(owner, view); frame.draw(view, false); }
   }
 
   /** Only a card or a skill: a place opens over the page, and a store above it. */
   function goTo(to: Where): void {
     day.close();
+    if (to.page === "skill" && frame.toSkill(to.id)) return;
     go(to.page === "skill" ? "town" : "work");
     if (to.page === "skill") open()?.tab?.showSkill?.(to.id);
     else open()?.tab?.showCard?.(to.id);
@@ -117,14 +122,14 @@ export function homeScreen(ctx: ScreenContext): Screen {
     if (!t) return;
     t.tab ??= t.row.make(tabCtx);
     page.replaceChildren(t.tab.node);
-    window.scrollTo(0, 0);
+    scrollPage(0);
     draw(view);
     ctx.turned();
   }
 
   function draw(next: View): void {
     view = next;
-    if (day.up) { day.draw(next); noteScreen(where()); return; }
+    if (day.up) { day.draw(next); frame.draw(next, false); noteScreen(where()); return; }
     const opened = tabs.filter((t) => next.screens.some((s) => s.screen === t.row.id) && (t.row.id !== "book" || partOpen(next, "book")));
     const usable = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
     const wanted = usable.find((t) => t.row.id === last.tab);   // another than `on` when Back has put it there
@@ -136,6 +141,7 @@ export function homeScreen(ctx: ScreenContext): Screen {
     nav.hidden = usable.length < 2;
     for (const t of tabs) t.button.hidden = !usable.includes(t);
     recount();
+    frame.draw(next, true);
     foot.draw();
     back.draw();
     if (last.day !== null) toDay(last.day);   // Back to a day that a link led away from

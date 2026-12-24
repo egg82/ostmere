@@ -15,7 +15,7 @@ const here = (id: string): string[] => hard.people.filter((x) => x.at_place?.id 
 // one tab to begin with: nothing that isn't opened is offered, and a bar of one isn't drawn
 let p = await page(["place/early"]);
 assert.deepEqual(tabs(p), ["work"]);
-assert.equal(p.root.querySelector(".tab-bar")!.hidden, true);
+assert.equal(p.root.querySelector(".tabs")!.hidden, true);
 
 // each tab is there once its record holds, its first showing marked until it is opened, and the server told once
 p = await page(["place/hard"]);

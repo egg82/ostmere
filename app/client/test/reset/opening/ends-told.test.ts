@@ -32,10 +32,10 @@ async function up(v: View): Promise<Page> {
 }
 const playing = (p: Page): boolean => p.root.querySelector(".scene-screen") !== null;
 const said = (p: Page): string[] => p.lines().map((n) => n.querySelector(".words")!.textContent);
-const room = (p: Page): string[] => p.root.querySelector(".work-said")!.querySelectorAll(".said").map((n) => n.querySelector(".words")!.textContent);
+const room = (p: Page): string[] => p.root.querySelector(".strip")!.querySelectorAll(".said").map((n) => n.querySelector(".words")!.textContent);
 /** The room comes into view. */
 const see = async (): Promise<void> => {
-  for (const w of watching) for (const n of [...w.on]) if (n.className === "work-said" && n.isConnected) w.sees(n);
+  for (const w of watching) for (const n of [...w.on]) if (n.className === "strip" && n.isConnected) w.sees(n);
   await wait(20);
 };
 const press = async (p: Page): Promise<void> => { p.main().click(); await wait(80); };
@@ -92,11 +92,11 @@ assert.deepEqual(room(p), ["said b", "said c", "said d"]);
 await see();
 assert.deepEqual(told, [["a", "b", "c", "d"]], "one pushed out before it was on screen has had its turn too");
 
-// a short line that newer words take the place of is reported with them: a longer job's, or a scene's
+// a short line and newer words, which come after it, are reported together: a longer job's, or a scene's
 p = await up(view({ ended: [end(1, ["a"]), end(2, ["b", "c"])] }));
 await press(p);
 await press(p);
-assert.deepEqual(room(p), ["said c"]);
+assert.deepEqual(room(p), ["said a", "said c"]);
 await see();
 assert.deepEqual(told, [["b", "c"], ["a"]]);
 p = await up(view({ ended: [end(1, ["a"], { replaced: true })], top_line: line("s") }));

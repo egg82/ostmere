@@ -1,5 +1,6 @@
 // The Book's tab (SC51, SC52, SC73): the front with its parts, or one page over it, which back closes. The tab's mark leads
 // straight to the first new page.
+import { scrollPage, scrolled } from "../frame/scroll";
 import { el } from "../../ui/dom";
 import { Layer } from "../../ui/back";
 import type { Tab, TabContext } from "../shell/home";
@@ -110,7 +111,7 @@ class BookTab implements Tab {
   private open(page: string | null): void {
     const found = page === null ? null : this.kept.find(page);
     if (!found) return;
-    if (this.kept.page === null) this.kept.listAt = window.scrollY;
+    if (this.kept.page === null) this.kept.listAt = scrolled();
     if (this.kept.part !== found.chapter.part) this.kept.listAt = 0;
     this.kept.part = found.chapter.part;
     this.kept.page = found.page.page;
@@ -133,7 +134,7 @@ class BookTab implements Tab {
     this.layer.set(false);
     this.render();
     if (home) { home(); return; }
-    window.scrollTo(0, this.kept.listAt);
+    scrollPage(this.kept.listAt);
     // The keyboard goes back to the page's row, or to the part where the list has none for it.
     const to = (name: string): HTMLElement | null => this.node.querySelector<HTMLElement>(name);
     if (inHand) (to(`.book-row[data-page="${closed}"]`) ?? to(".book-part[aria-pressed=\"true\"]"))?.focus({ preventScroll: true });

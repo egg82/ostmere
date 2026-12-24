@@ -53,7 +53,8 @@ go(p, "x0").click();
 await wait();
 assert.equal(p.server.asked.length, 1, "after the opening a tap starts it as well");
 
-const read = (): string[] => p.root.querySelector(".work-page")!.querySelectorAll(".said").map((n) => n.dataset["line"]!);
+/** What the strip and the cards say. */
+const read = (): string[] => [".strip", ".work-page"].map((sel) => p.root.querySelector(sel)!).filter((n) => !n.hidden).flatMap((n) => n.querySelectorAll(".said").map((l) => l.dataset["line"]!));
 p = await up(at([{ changes: ["first_shown"] }, { changes: ["first_shown"] }]));
 const count = (): string => p.root.querySelectorAll(".tab").find((t) => t.dataset["tab"] === "work")!.querySelector(".tab-new")!.textContent;
 assert.equal(count(), "2 New");
@@ -63,7 +64,7 @@ assert.equal(count(), "1 New", "a card that has gone isn't news");
 p = await up(at([{}], { ended: [ended("x0", "a")] }));
 assert.deepEqual(read(), ["a"]);
 p.held.take({ kind: "view", view: at([{}], { ended: [ended("x0", "a"), ended("gone", "b")] }) } as Wire["Shown"]);
-assert.deepEqual(read(), ["b"], "what has been read goes when there is something newer");
+assert.deepEqual(read(), ["a", "b"], "the newest is last");
 assert.equal(p.root.querySelectorAll(".gone-name").length, 0);
 const scene = payload<Wire["Shown"]>("scene_day").view.scene;
 const two = [ended("x0", "a"), ended("gone", "b")];
@@ -74,9 +75,9 @@ assert.equal(p.root.querySelector(".work-page"), null, "a scene is up");
 p.held.take(after);
 await wait(80);
 for (let i = 0; i < 60 && !p.root.querySelector(".work-page"); i++) { p.root.querySelector(".main-button")?.click(); await wait(5); }
-assert.deepEqual(read(), ["b"], "nor after a scene");
+assert.deepEqual(read(), ["a", "b"], "each once, after a scene too");
 p.held.take({ kind: "view", view: at([{}], { opened: null, ended: [ended("x0", "a"), ended("gone", "b"), ended("gone", "c")] }) } as Wire["Shown"]);
-assert.deepEqual(read(), ["c"], "nor does it come back when the opening ends");
+assert.deepEqual(read(), ["c"], "the strip is the opening's in one column, and the card says its own after it");
 
 p = await up(at([{ group: null, changes: ["first_shown"] }]));
 assert.ok(row(p, "x0").classList.contains("marked"), "new work at a place is on the first page, and marked");

@@ -1,6 +1,7 @@
 // The parts of the page that open one by one in the opening (View.opened; null once it is over). As on today's page, `mix` is in too once there is
 // a mix or a rule, `ledger` brings the stores, and `book` the Book.
 import type { Store } from "../head/rates";
+import { scrollPageBy } from "../frame/scroll";
 import type { View } from "./screen";
 
 const PARTS = ["mix", "ledger", "book", "camp"] as const;
@@ -24,11 +25,11 @@ export function keepReading(was: View | null, view: View, screen: HTMLElement, t
     const still = seen.find((s) => screen.contains(s.node) && s.node.getBoundingClientRect().height > 0);
     if (!still) return;
     const off = (): number => still.node.getBoundingClientRect().top - still.at.top;
-    if (off() !== 0) window.scrollBy(0, off());
+    if (off() !== 0) scrollPageBy(off());
     const short = off();
     if (short <= 0) return;
     // a page too short to scroll that far is made longer, under all there is on it
     document.body.style.minHeight = `${document.documentElement.scrollHeight + short}px`;
-    window.scrollBy(0, short);
+    scrollPageBy(short);
   };
 }

@@ -63,8 +63,8 @@ assert.equal(one(p, ".goal-line").tagName.toLowerCase(), "p");
 const opening = page(["catching_up"]);
 await wait(40);
 assert.equal(fakeDocument.body.querySelectorAll(".as-it-was").length, 1);
-assert.equal(fakeDocument.body.querySelectorAll(".page-head").length, 0, "nothing in the head is known while it catches up");
-assert.equal((await opening).root.querySelectorAll(".page-head").length, 1);
+assert.equal(fakeDocument.body.querySelector(".game")!.hidden, true, "nothing in the head is known while it catches up");
+assert.equal((await opening).root.querySelector(".game")!.hidden, false);
 
 // the season: no tile before the game shows it, nothing counting, a sign, the last day
 p = await page(["head/bare"]);

@@ -1,4 +1,5 @@
 // What stands at the foot of the screen while a party is picked: how it would end for the party as it is now, what stops it, and Send.
+import { scrollPageBy } from "../frame/scroll";
 import { el, setText } from "../../ui/dom";
 import { MoreCue } from "../../ui/morecue";
 import { itemsNeeded } from "../shell/amounts";
@@ -71,7 +72,7 @@ export class Foot {
   keepOnScreen(): void {
     const floor = window.innerHeight - parseFloat(getComputedStyle(this.node).bottom);
     const under = this.button.getBoundingClientRect().bottom - floor;
-    if (under > 0) window.scrollBy(0, under + 8);
+    if (under > 0) scrollPageBy(under + 8);
   }
 
   /** What the server says stops these goes before the count: it may be about somebody the page doesn't know of. */
