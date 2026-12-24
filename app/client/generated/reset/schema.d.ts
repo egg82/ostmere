@@ -295,6 +295,11 @@ export interface components {
              */
             unmet: components["schemas"]["Words"][];
             /**
+             * Unmet Parts
+             * @description `unmet`, each apart, in its order.
+             */
+            unmet_parts: components["schemas"]["Need"][];
+            /**
              * Short
              * @description What is missing, and how much of it.
              */
@@ -409,6 +414,8 @@ export interface components {
             name: components["schemas"]["Words"];
             /** Paragraphs */
             paragraphs: components["schemas"]["Words"][];
+            /** @description What it is good for, in one short line for under its name. Not among `paragraphs`. Null: it has none. */
+            upside: components["schemas"]["Words"] | null;
             /** @description Null: its place has no page yet, so no name. */
             at_place: components["schemas"]["Thing"] | null;
             /** @description Null: it is on its place's page alone. */
@@ -482,6 +489,8 @@ export interface components {
             unmet_need: components["schemas"]["Words"] | null;
             /** @description To the skill's row, where `unmet_need` asks for a level of one. */
             unmet_link: components["schemas"]["Link"] | null;
+            /** @description `unmet_need`, apart. */
+            unmet_parts: components["schemas"]["Need"] | null;
             /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
             queue_as: components["schemas"]["Queueing"] | null;
             /**
@@ -1075,6 +1084,19 @@ export interface components {
             rate: components["schemas"]["Rate"];
             /** @description Null: nothing stops it. */
             limit: components["schemas"]["Units"] | null;
+        };
+        /**
+         * Need
+         * @description One need as its two halves, so that the page can set the number off.
+         */
+        Need: {
+            /** @description The need's line without what there is. */
+            asks: components["schemas"]["Words"];
+            /**
+             * Have
+             * @description What there is towards it: a level, a count of stages or of items. Null: a clock, which counts nothing.
+             */
+            have: number | null;
         };
         /**
          * NeedBar

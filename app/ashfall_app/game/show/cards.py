@@ -98,11 +98,11 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
     need = next(iter(waited_on(d, card.id)), None) if Wait.NEEDS in why else found_at(d, short)
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
     return CardView(
-        card=card.id, lines=(*d.texts(f"card:{card.id}")[1:], *_upside(d, card), *_left(d, card)), stage=min(reached(state, card) + 1, card.stages or reached(state, card) + 1), stages=card.stages,
+        card=card.id, lines=(*d.texts(f"card:{card.id}")[1:], *_left(d, card)), upside=_upside(d, card), stage=min(reached(state, card) + 1, card.stages or reached(state, card) + 1), stages=card.stages,
         inputs=tuple((store, _towards(town, state, store), n) for store, n in wants.items()), least=party.least if party else 0,
         most=(first(party.slots, d.facts.holds) or 0) if party else 0, if_empty=if_empty(d, card), usual=_usual(d, card, party, state), settings=settings,
         back_at=trip.back_at if trip and trip.back_at > d.save.economy.time else None, place=card.place, group=_group(card, running, why, changes), changes=changes,
-        matters=_matters(running or turn is not None, why, wants, need is not None), unmet_need=need.words if need else None, unmet_link=need.link() if need else None, ready_at=ready if running else turn[1] if turn else None, out=tuple(p for p in trip.people if p in d.met) if trip else (),
+        matters=_matters(running or turn is not None, why, wants, need is not None), unmet_need=need.words if need else None, unmet_link=need.link() if need else None, unmet_parts=need.asked if need else None, ready_at=ready if running else turn[1] if turn else None, out=tuple(p for p in trip.people if p in d.met) if trip else (),
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
         work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
@@ -120,17 +120,18 @@ def _turn(d: Desk, card: Card, state: CardState, ready: int | None) -> tuple[int
     return round_now(d.at.town, d.at.table.each, card)
 
 
-def _upside(d: Desk, card: Card) -> tuple[str, ...]:
-    """What a card of the opening is worth, in main's words with the figures of the records that do it. None while one has no figure."""
+def _upside(d: Desk, card: Card) -> str | None:
+    """What a card is good for, in the sheets' words. The opening's are main's, with the figures of the records that do it. None
+    while one has no figure."""
     said = d.words.own.get(f"upside:{card.id}")
     if said is None:
-        return ()
+        return None
     for mark, by in zip(("{pct}", "{pct_b}"), _done_times(d, card.id), strict=False):
         said = said.replace(mark, change(by))
     caps = [d.at.caps.get(store) for store, _ in card.standing.makes] if card.standing else []
     if caps and caps[0] is not None:
         said = said.replace("{cap}", str(caps[0] // QUANTITY_SCALE))
-    return () if "{" in said else (said,)
+    return None if "{" in said else said
 
 
 def _left(d: Desk, card: Card) -> tuple[str, ...]:

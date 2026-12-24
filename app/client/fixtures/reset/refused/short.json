@@ -4,6 +4,7 @@
  "blocked": {
   "reason": null,
   "unmet": [],
+  "unmet_parts": [],
   "short": [
    {
     "store": "s01",

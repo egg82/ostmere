@@ -6,6 +6,7 @@ import pytest
 
 from ashfall_app.api.game.convert_work import block
 from ashfall_app.api.game.names import Names
+from ashfall_app.api.game.work import Block
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import StretchId
@@ -70,6 +71,39 @@ def test_every_unmet_need_is_told_and_a_short_one_says_what_there_is() -> None:
         mains("ui.card.needs_step", 0, card="build_larder", n=1)]
 
 
+def parts(card: str, *done: str, held: dict[str, int] | None = None, opened: tuple[str, ...] = ()) -> list[tuple[str, int | None]]:
+    """What the wire sends of each need apart, each held against the line that says both."""
+    got = wired(card, *done, held=held, opened=opened)
+    have = words()["ui.card.have"]
+    assert got.unmet == [p.asks + ("" if p.have is None else have.replace("{have}", str(p.have))) for p in got.unmet_parts]
+    return [(p.asks, p.have) for p in got.unmet_parts]
+
+
+@pytest.mark.parametrize(("card", "done", "want"), [
+    ("ring_it", (), [("ui.card.needs_step", 0, {"card": "clear_spot", "n": 2})]),
+    ("make_stool", (), [("ui.card.needs_skill", 1, {"skill": "skill_woodcutting", "n": 2})]),
+    ("strike_fire", ("ring_it",), [("ui.card.needs_skill", 1, {"skill": "skill_scavenging", "n": 2})]),
+    ("look_out", (), [("ui.card.opens", None, {"when": "ui.when.night_end"})]),
+])
+def test_what_a_need_asks_and_what_there_is_are_sent_apart(card: str, done: tuple[str, ...],
+                                                           want: list[tuple[str, int | None, dict[str, str | int]]]) -> None:
+    assert parts(card, *done) == [(mains(key, **fill), have) for key, have, fill in want]
+
+
+def test_a_short_stores_need_is_sent_apart_too() -> None:
+    assert parts("take_stock", "build_smoke_rack", "build_larder", held={"smoked": 6, "roots": 11}, opened=("roots",)) == [
+        (mains("ui.card.needs", store="store_roots", n=12), 11)]
+
+
+@pytest.mark.parametrize(("card", "have"), [("make_stool", 1), ("look_out", None)])
+def test_a_closed_cards_need_is_sent_apart(card: str, have: int | None) -> None:
+    got = closed(card)
+    assert got.unmet_need is not None and got.unmet_parts is not None
+    assert got.unmet_parts.have == have
+    said = "" if have is None else words()["ui.card.have"].replace("{have}", str(have))
+    assert got.unmet_need == got.unmet_parts.asks + said
+
+
 def test_a_need_that_is_met_has_no_line() -> None:
     assert told("take_stock", "build_smoke_rack", "build_larder", held={"smoked": 6, "roots": 11}, opened=("roots",)) == [
         mains("ui.card.needs", 11, store="store_roots", n=12)]
@@ -87,14 +121,21 @@ def test_a_store_that_has_not_opened_is_never_named() -> None:
     assert told("strike_fire", "ring_it", held={"flint": 1}) == [], "it waits for a store that the player hasn't been shown"
 
 
-def sent(card: str, *done: str, **held: int) -> tuple[str | None, list[str]]:
+def wired(card: str, *done: str, held: dict[str, int] | None = None, opened: tuple[str, ...] = ()) -> Block:
     made, save = real()
+    shown = {**made.opens.stores, **{StoreId(s): ALWAYS for s in opened}}
+    made = replace(made, opens=replace(made.opens, stores=shown))
     finished = {CardId(c): CardState(stage=made.cards[CardId(c)].stages or 1) for c in done}
-    stocked = {StoreId(s): Segment(0, n * QUANTITY_SCALE, 0) for s, n in held.items()}
+    stocked = {StoreId(s): Segment(0, n * QUANTITY_SCALE, 0) for s, n in (held or {}).items()}
     save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, **finished}, stores={**save.economy.stores, **stocked}))
     why = Refusal(Why.GREYED, card=CardId(card))
     got = block(Names(view(save, made, why)), why)
     assert got
+    return got
+
+
+def sent(card: str, *done: str, **held: int) -> tuple[str | None, list[str]]:
+    got = wired(card, *done, held=held)
     return got.reason, got.unmet
 
 

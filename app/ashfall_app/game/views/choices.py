@@ -77,9 +77,20 @@ class Party:
 
 
 @dataclass(frozen=True)
+class Asked:
+    """One need as its two halves, so that the page can set the number off."""
+
+    asks: str
+    have: int | None
+    """What there is towards it. None: a clock, which counts nothing."""
+
+
+@dataclass(frozen=True)
 class CardView:
     card: CardId
     lines: tuple[str, ...]
+    upside: str | None
+    """What it is good for, in the one short line under its name (SC23). Not among `lines`."""
     stage: int
     stages: int | None
     inputs: tuple[tuple[StoreId, int | None, int], ...]
@@ -117,6 +128,8 @@ class CardView:
     """The first unmet need of the next stage that has words."""
     unmet_link: Link | None = None
     """To the skill's row, where that need is a level of a skill."""
+    unmet_parts: Asked | None = None
+    """`unmet_need`, apart."""
     lacks: Refusal | None = None
     """What a tap would be refused with now, for a card of the opening that waits for one. None: the tap is taken, or there is none."""
     queue_as: Queueing | None = None

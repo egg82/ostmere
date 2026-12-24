@@ -255,6 +255,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -304,6 +305,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -316,6 +318,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -365,6 +368,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -377,6 +381,7 @@
     "paragraphs": [
      "Ask Bertrand for the big brush."
     ],
+    "upside": null,
     "at_place": {
      "id": "l1",
      "name": "The mill at Farthing Bottom"
@@ -432,6 +437,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -444,6 +450,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "l1",
      "name": "The mill at Farthing Bottom"
@@ -498,6 +505,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -510,6 +518,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "l1",
      "name": "The mill at Farthing Bottom"
@@ -537,6 +546,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -549,6 +559,7 @@
     "paragraphs": [
      "The same red as the mill."
     ],
+    "upside": null,
     "at_place": {
      "id": "l3",
      "name": "Cooper's Lane"
@@ -604,6 +615,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -616,6 +628,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -665,6 +678,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -677,6 +691,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -726,6 +741,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -738,6 +754,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -787,6 +804,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -799,6 +817,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -848,6 +867,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -860,6 +880,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -909,6 +930,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -921,6 +943,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -970,6 +993,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -982,6 +1006,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -1031,6 +1056,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1043,6 +1069,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -1092,6 +1119,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1104,6 +1132,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -1153,6 +1182,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1165,6 +1195,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -1214,6 +1245,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1226,6 +1258,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -1275,6 +1308,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1287,6 +1321,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -1336,6 +1371,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1348,6 +1384,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -1397,6 +1434,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1409,6 +1447,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -1458,6 +1497,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1470,6 +1510,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -1519,6 +1560,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1531,6 +1573,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -1580,6 +1623,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1592,6 +1636,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -1641,6 +1686,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1653,6 +1699,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -1702,6 +1749,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1714,6 +1762,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -1763,6 +1812,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1775,6 +1825,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -1824,6 +1875,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1836,6 +1888,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -1885,6 +1938,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1897,6 +1951,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -1946,6 +2001,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1958,6 +2014,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -2007,6 +2064,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -2019,6 +2077,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -2068,6 +2127,7 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_parts": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
