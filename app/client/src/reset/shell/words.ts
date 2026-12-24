@@ -31,7 +31,7 @@ export const WORDS = [
   "queue_plan", "stint_run", "stint_which", "stint_or_until", "mark_quarter", "mark_half", "mark_three_quarters", "close",
   "level", "skill_cards",
   "feedback_open", "feedback_prompt", "feedback_note", "feedback_send", "feedback_cancel", "feedback_thanks", "feedback_later",
-  "devices_open", "heading/devices_heading", "code_lead", "code_note", "code_gone", "code_new", "heading/words_heading", "words_lead", "words_make", "words_remake", "words_replace_ask", "words_note",
+  "devices_open", "heading/devices_heading", "code_lead", "code_note", "code_gone", "code_new", "make_limited", "heading/words_heading", "words_lead", "words_make", "words_remake", "words_replace_ask", "words_note",
   "words_save", "words_copy", "words_copied", "words_copy_failed", "heading/devices_list_heading", "devices_list_lead", "devices_list_this", "devices_list_seen", "devices_list_remove", "devices_list_remove_ask", "devices_list_remove_yes", "devices_list_remove_no",
 ] as const;
 export type WordId = (typeof WORDS)[number];

@@ -29,24 +29,24 @@ function answers(given: Given[]): Sent[] {
   return sent;
 }
 
-async function visit(given: Given[], path = "/new"): Promise<{ sent: Sent[]; root: HTMLElement; begin: HTMLButtonElement; away: HTMLElement; went: string[] }> {
+async function visit(given: Given[], path = "/new"): Promise<{ sent: Sent[]; root: HTMLElement; begin: HTMLButtonElement; away: HTMLElement; limited: HTMLElement; went: string[] }> {
   install();
   const went: string[] = [];
   Object.assign(location, { pathname: path, replace: (to: string) => { went.push(to); } });
   Object.assign(globalThis, { IntersectionObserver: class { observe(): void { /* nothing is seen */ } unobserve(): void { /* nor kept */ } }, getComputedStyle: () => ({ bottom: "0px" }) });
   Object.assign(window, { scrollTo: () => undefined, scrollBy: () => undefined });
   const sent = answers(given);
-  const root = document.createElement("div"), way = document.createElement("main"), begin = document.createElement("button"), away = document.createElement("p");
-  begin.hidden = away.hidden = true;
-  way.append(begin, away);
+  const root = document.createElement("div"), way = document.createElement("main"), begin = document.createElement("button"), away = document.createElement("p"), limited = document.createElement("p");
+  begin.hidden = away.hidden = limited.hidden = true;
+  way.append(begin, away, limited);
   fakeDocument.body.replaceChildren(way as never, root as never);
   const server = new Served();
-  await enter({ way, begin, away }, server, async () => {
+  await enter({ way, begin, away, limited }, server, async () => {
     const held = new Held(), actions = new Actions(server, held);
     new Shell(root, held, actions, fixtureArt, (text) => server.feedback(text), httpApi);
     await actions.open();
   });
-  return { sent, root, begin, away, went };
+  return { sent, root, begin, away, limited, went };
 }
 
 // a new browser, and an account with old games alone: nothing is made until the button, and the first view is what begin answered
@@ -72,6 +72,19 @@ for (const gone of [none("no_account", 401), none("not_found", 404)]) {
   await server.open();
   await server.look({ card_ids: [], question_ids: [], page_ids: [], note_ids: [], other_ids: [], people_ids: [], talk_ids: ["l1"], end_ids: [] });
   assert.deepEqual(later.slice(0, 2).map((s) => s.body), [{ arriving: true }, { arriving: false }]);
+}
+
+// too many new games from here: the page says that, and not that the server can't be reached; Begin stays to be tried later
+{
+  const gone = none("no_account", 401);
+  const { begin, away, limited, root } = await visit([gone, gone, none("rate_limited", 429), gone, { status: 200, body: quiet }]);
+  begin.click();
+  await wait(5);
+  assert.deepEqual([limited.hidden, away.hidden, begin.hidden, begin.disabled], [false, true, false, false]);
+  begin.click();
+  await wait(5);
+  assert.equal(limited.hidden, true);
+  assert.ok(root.querySelector(".home-screen"), "the game isn't up");
 }
 
 // no answer: the page says so and never begins a game over one that may be there

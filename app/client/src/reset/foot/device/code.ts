@@ -2,7 +2,7 @@
 import type { TransferCode } from "../../../api/types";
 import { el, setText } from "../../../ui/dom";
 import { qrSvg } from "../../../ui/devices/qr";
-import { refusedWord, type AccountServer } from "./account";
+import { notMadeWord, type AccountServer } from "./account";
 import { ticking } from "../../shell/clock";
 import type { ScreenContext } from "../../shell/screen";
 
@@ -47,7 +47,7 @@ export function codePart(account: AccountServer, word: ScreenContext["word"]): {
       const made = await account.makeCode();
       if (!stopped) show(made);
     } catch (e) {
-      gone(word(refusedWord(e)));
+      gone(word(notMadeWord(e)));
     }
   };
 

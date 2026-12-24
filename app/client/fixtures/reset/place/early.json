@@ -1736,6 +1736,10 @@
     "text": "New code"
    },
    {
+    "word": "make_limited",
+    "text": "No more can be made just now. Try again later."
+   },
+   {
     "word": "heading/words_heading",
     "text": "Recovery words"
    },
