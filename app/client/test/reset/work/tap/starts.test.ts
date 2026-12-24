@@ -1,6 +1,6 @@
 // A tap on a tile starts the card (SC23), and a card that the mix is doing too.
 import assert from "node:assert/strict";
-import { at, sheet, tap, up, type View } from "./tiles";
+import { at, sheet, tap, up, type View } from "../tiles";
 
 for (const opened of [null, { open_parts: ["mix"], open_skills: [] }] satisfies View["opened"][]) {
   const p = await up(at([{}], { opened }));

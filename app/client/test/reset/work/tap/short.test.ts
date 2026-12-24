@@ -1,6 +1,6 @@
 // A tap on a tile that is short marks the tile and what is short on it, and sends nothing (SC23).
 import assert from "node:assert/strict";
-import { at, price, row, sheet, tap, up, type Card } from "./tiles";
+import { at, price, row, sheet, tap, up, type Card } from "../tiles";
 
 const short: Partial<Card> = { one_tap: null, price: [price("wood", 2, 5), price("stone", 4, 1)] };
 for (const card of [short, { ...short, queue_as: "run", done_work: 0, blocked: { reason: null, unmet: [], halves: [], short: [{ store: "stone", name: "stone", one: null, units: 1 }], waits_for: [] } } satisfies Partial<Card>]) {

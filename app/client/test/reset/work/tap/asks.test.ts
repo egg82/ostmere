@@ -1,8 +1,8 @@
 // A tap on a tile that asks who goes, or for a setting, opens its sheet and sends nothing (SC23).
 import assert from "node:assert/strict";
-import type { Wire } from "../../../src/api/reset";
-import { payload } from "../page";
-import { at, sheet, tap, up, type Card } from "./tiles";
+import type { Wire } from "../../../../src/api/reset";
+import { payload } from "../../page";
+import { at, sheet, tap, up, type Card } from "../tiles";
 
 const settings = payload<Wire["Shown"]>("thirty_cards").view.cards.find((c) => c.settings.length > 0)!.settings;
 const asks: [string, Partial<Card>][] = [["who goes", { most: 2, least: 1 }], ["a setting", { settings }]];
