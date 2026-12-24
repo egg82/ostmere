@@ -2,7 +2,7 @@
 from collections.abc import Mapping
 
 OWED: Mapping[str, tuple[str, ...]] = {
-    "E3": ("day.hands", "skills"),
+    "E3": ("day.hands",),
     "E4": ("cards.count", "cards.if_tapped"),
     "E5": ("days of a crew by its people",),
     "E9": ("goal_links", "season.changes", "season.next", "a line's blanks", "home's lost part"),

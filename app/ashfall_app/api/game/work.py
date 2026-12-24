@@ -210,6 +210,8 @@ class Card(Wire):
     or the card says so in `price` and `stages`."""
     unmet_need: Words | None
     """The first unmet need of the next stage, for `matters` "need". Null: none, or none that has words."""
+    unmet_link: Link | None
+    """To the skill's row, where `unmet_need` asks for a level of one."""
     queue_as: Queueing | None
     """What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither."""
     glows: bool

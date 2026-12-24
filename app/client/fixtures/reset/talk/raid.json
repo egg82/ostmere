@@ -122,6 +122,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -182,6 +183,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -242,6 +244,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -528,7 +531,11 @@
      "value": 144000000,
      "rate": 1250,
      "limit": 720000000
-    }
+    },
+    "level_from": 108000000,
+    "level_to": 720000000,
+    "brings": "Level 5: its work goes a tenth faster",
+    "raised_by": []
    }
   ],
   "bar": {
@@ -1942,6 +1949,14 @@
    {
     "word": "close",
     "text": "Close"
+   },
+   {
+    "word": "level",
+    "text": "level {n}"
+   },
+   {
+    "word": "skill_cards",
+    "text": "Goes up with {cards}"
    }
   ]
  }

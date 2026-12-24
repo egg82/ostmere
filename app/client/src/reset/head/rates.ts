@@ -53,7 +53,11 @@ export function pressing(ctx: ScreenContext, view: View): Store | null {
 const levelled = ({ at, camp }: View, now: number): boolean =>
   camp !== null && camp.level_to !== null && heldAt(camp.now, at) < camp.level_to && heldAt(camp.now, now) >= camp.level_to;
 
-/** A store has filled or run out since the view was sent, the camp has come to a level, or what the countdown counts to has come, so what the view says may have changed. */
+/** A skill that was short of its next level when the view was sent has come to it. */
+const learned = (view: View, now: number): boolean =>
+  view.skills.some((s) => s.level_to !== null && heldAt(s.now, view.at) < s.level_to && heldAt(s.now, now) >= s.level_to);
+
+/** A store has filled or run out since the view was sent, the camp or a skill has come to a level, or what the countdown counts to has come, so what the view says may have changed. */
 export const turned = (view: View, now: number): boolean =>
-  view.stores.some((s) => [s.fills_at, s.empties_at].some((t) => t !== null && t > view.at && t <= now)) || levelled(view, now)
+  view.stores.some((s) => [s.fills_at, s.empties_at].some((t) => t !== null && t > view.at && t <= now)) || levelled(view, now) || learned(view, now)
   || view.coming !== null && view.coming.at > view.at && view.coming.at <= now;
