@@ -1,5 +1,5 @@
 // Where a lesson's box goes (SC53): beside its thing on a side that has room, inside the screen, over nothing that can be tapped;
-// if no side has room, the nearest gap there is. The page is never moved.
+// if no side has room, the nearest gap there is, unless only a side will do. The page is never moved.
 export interface Box { readonly left: number; readonly top: number; readonly width: number; readonly height: number }
 export interface Spot { readonly left: number; readonly top: number }
 
@@ -16,7 +16,7 @@ const apart = (a: Box, b: Box): number => Math.hypot(
   Math.max(0, b.left - a.left - a.width, a.left - b.left - b.width), Math.max(0, b.top - a.top - a.height, a.top - b.top - b.height));
 
 /** The spot for a box of this size, or null where the screen has no gap that holds it. `taken` is what it may not cover. */
-export function placeBy(thing: Box, size: { width: number; height: number }, screen: Box, taken: readonly Box[]): Spot | null {
+export function placeBy(thing: Box, size: { width: number; height: number }, screen: Box, taken: readonly Box[], sideOnly = false): Spot | null {
   const { width, height } = size;
   const right = screen.left + screen.width - width, bottom = screen.top + screen.height - height;
   const free = (left: number, top: number): boolean => {
@@ -29,7 +29,7 @@ export function placeBy(thing: Box, size: { width: number; height: number }, scr
     { left: thing.left + thing.width + GAP, top: down }, { left: thing.left - width - GAP, top: down },
   ];
   const side = sides.find((s) => free(s.left, s.top));
-  if (side) return side;
+  if (side || sideOnly) return side ?? null;
   let best: Spot | null = null, near = Infinity;
   for (let top = screen.top; top <= bottom; top += STEP) {
     for (let left = screen.left; left <= right; left += STEP) {

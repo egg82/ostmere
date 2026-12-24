@@ -1,12 +1,12 @@
 // The notes nobody has dismissed (SC53). There is one queue for the whole page and never more than one note up, in a small box laid
 // over the page beside its thing, which has the ring. A note whose thing isn't in sight doesn't hold back one whose thing is. A note
 // goes with its cross, or when its thing is used: every tap and every done action comes here.
-// Where no gap holds it, it lies over the strip (591): only from the first press after the strip's newest line has been on screen.
+// Where no gap holds it, on a phone none beside its thing, it lies over the strip (591): only from the first press after the strip's newest line has been on screen.
 // A sheet is modal and over everything, so no note is up while one is.
 import type { Wire } from "../../api/reset";
 import { el } from "../../ui/dom";
 import { keptOf } from "../book/kept";
-import { wide } from "../frame/scroll";
+import { phone, wide } from "../frame/scroll";
 import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Press } from "../work/press";
@@ -211,17 +211,17 @@ export class Notes {
   private place(thing: HTMLElement): boolean {
     const keyboard = document.activeElement?.matches(".note-words") === true;   // taking the button away drops it
     this.lie(null);
-    const screen = seenScreen(), taken = this.taken(), at = rectOf(thing);
+    const screen = seenScreen(), taken = this.taken(), at = rectOf(thing), strip = stripNode();
+    const beside = phone() && strip !== null && shownWhole(strip);
     this.box.hidden = false;
     for (const width of WIDTHS) {
       this.box.style.width = `${Math.min(width, screen.width)}px`;
-      const spot = placeBy(at, { width: this.box.offsetWidth, height: this.box.offsetHeight }, screen, taken);
+      const spot = placeBy(at, { width: this.box.offsetWidth, height: this.box.offsetHeight }, screen, taken, beside);
       if (!spot) continue;
       this.put(spot);
       this.stood = { by: thing, from: boxOf(thing), spot };
       return true;
     }
-    const strip = stripNode();
     if (!strip || !shownWhole(strip)) return false;
     const room = boxOf(strip);
     if (this.taken(strip).some((t) => over(room, t))) return false;

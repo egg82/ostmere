@@ -139,8 +139,8 @@ const LONG = "Word ".repeat(40).trim();
 Object.defineProperty(FakeEl.prototype, "scrollHeight", { configurable: true, get(this: FakeEl) { return this.textContent.length > 125 ? 100 : 40; } });
 Object.defineProperty(FakeEl.prototype, "clientHeight", { configurable: true, get: () => 60 });
 const line = (id: string, text: string): Wire["View"]["top_line"] => ({ line: id, voice: "telling", person: null, name: null, face: null, text, links: [], struck: false, tap: null });
-const full = async (text?: string): Promise<Page> => {
-  const made = await open([note("a", "card", card, text)], { top_line: line("x1", "The first line."), opened: { open_parts: ["mix", "book"], open_skills: [] } });
+const full = async (text?: string, phone = false): Promise<Page> => {
+  const made = await open([note("a", "card", card, text)], { top_line: line("x1", "The first line."), opened: { open_parts: ["mix", "book"], open_skills: [] } }, phone);
   set(made, ".strip", 0, 0, 360, 80);
   set(made, CARD, 0, 80, 360, 660);
   noteBox().rect = { left: 0, top: 0, width: 240, height: 60, right: 240, bottom: 60 };
@@ -210,3 +210,13 @@ assert.ok(p.server.looked.includes("a"), "not dismissed");
 assert.equal(keptOf(p.actions).part, "notes");
 assert.equal(one(p, '.tab[data-tab="book"]').getAttribute("aria-current"), "page");
 assert.equal(strip().inert, false);
+
+// on a phone a gap that is not beside the thing is none: the box lies over the strip
+p = await full(undefined, true);
+set(p, ".strip", 0, 0, 360, 80);
+set(p, CARD, 0, 640, 360, 100);
+set(p, '.tab[data-tab="town"]', 0, 520, 360, 120);
+await pressed();
+await pressed();
+assert.equal(upNote(), "a");
+assert.deepEqual([noteBox().style["top"], noteBox().style["height"]], ["0px", "80px"], "it stands away from its thing");
