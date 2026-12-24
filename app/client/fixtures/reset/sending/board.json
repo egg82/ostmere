@@ -1411,7 +1411,9 @@
   ],
   "bar": {
    "claims": [],
-   "hands": null
+   "hands": null,
+   "idle": 0,
+   "empty": []
   },
   "days": [
    {

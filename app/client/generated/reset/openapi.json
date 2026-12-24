@@ -2102,11 +2102,25 @@
               }
             ],
             "description": "Null until the game shows it."
+          },
+          "idle": {
+            "$ref": "#/components/schemas/Share",
+            "description": "The part of the day that nothing takes."
+          },
+          "empty": {
+            "description": "The cards of the running mix whose share neither they nor another job can take now.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Empty",
+            "type": "array"
           }
         },
         "required": [
           "claims",
-          "hands"
+          "hands",
+          "idle",
+          "empty"
         ],
         "title": "DayBar",
         "type": "object"

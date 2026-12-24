@@ -40,10 +40,21 @@ assert.equal(all(p, ".to-day .twice-seg").length, 1, "the bar is what runs");
 
 // more is spoken for than there is day
 const claim = (share: number, fails: boolean) => ({ source: "e", name: "The roof", share, fails });
-p = await up({ bar: { claims: [claim(9000, false), claim(2000, true)], hands: null } });
+p = await up({ bar: { claims: [claim(9000, false), claim(2000, true)], hands: null, idle: 0, empty: [] } });
 assert.deepEqual(texts(p, ".to-day .day-over"), ["10% over. The roof won't get done."]);
-p = await up({ bar: { claims: [claim(9000, false)], hands: null } });
+p = await up({ bar: { claims: [claim(9000, false)], hands: null, idle: 0, empty: [] } });
 assert.deepEqual(texts(p, ".to-day .day-over"), []);
+
+// a part that nothing can take now is empty, and how much is idle is said (SC43)
+const [first, second] = main.parts.map((x) => x.card) as [string, string];
+const idling = (idle: number, ...empty: string[]): Partial<Wire["View"]> => ({ bar: { claims: [], hands: null, idle, empty } });
+const segs = (): string[] => all(p, ".to-day .twice-seg").map((n) => n.className);
+p = await up(idling(5960, first));
+assert.deepEqual([segs(), texts(p, ".to-day .hands-idle")], [["twice-seg hue-0 empty", "twice-seg hue-1"], ["idle 60%"]]);
+p = await up(idling(1000));
+assert.deepEqual([segs(), texts(p, ".to-day .hands-idle")], [["twice-seg hue-0", "twice-seg hue-1"], []], "what the mix itself leaves");
+p = await up({ ...idling(10_000, first, second), mixes: [{ ...over, parts: [{ kind: "mix", mix: "m", share: 5000 }, part(second, 5000)] }, main], days: [{ ...day, running: "n" }] });
+assert.deepEqual(segs(), ["twice-seg hue-0 empty", "twice-seg hue-1 empty"], "a mix in it with nothing to do");
 
 // no mix yet: a new one left unsaved shows its parts as chips
 p = await up({ mixes: [], days: [{ ...day, active: null, running: null }] });
