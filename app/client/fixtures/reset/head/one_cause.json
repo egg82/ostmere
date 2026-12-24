@@ -271,7 +271,8 @@
     "split": [],
     "rated": true,
     "went_out": [],
-    "untimed": false
+    "untimed": false,
+    "wolves": null
    }
   ],
   "skills": [

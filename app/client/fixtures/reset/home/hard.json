@@ -2847,7 +2847,8 @@
     "split": [],
     "rated": true,
     "went_out": [],
-    "untimed": false
+    "untimed": false,
+    "wolves": null
    },
    {
     "store": "s01",
@@ -2881,7 +2882,8 @@
     "split": [],
     "rated": true,
     "went_out": [],
-    "untimed": false
+    "untimed": false,
+    "wolves": null
    },
    {
     "store": "s02",
@@ -2915,7 +2917,8 @@
     "split": [],
     "rated": true,
     "went_out": [],
-    "untimed": false
+    "untimed": false,
+    "wolves": null
    },
    {
     "store": "s03",
@@ -2944,7 +2947,8 @@
     "split": [],
     "rated": true,
     "went_out": [],
-    "untimed": false
+    "untimed": false,
+    "wolves": null
    },
    {
     "store": "s04",
@@ -2978,7 +2982,8 @@
     "split": [],
     "rated": true,
     "went_out": [],
-    "untimed": false
+    "untimed": false,
+    "wolves": null
    },
    {
     "store": "s05",
@@ -3012,7 +3017,8 @@
     "split": [],
     "rated": true,
     "went_out": [],
-    "untimed": false
+    "untimed": false,
+    "wolves": null
    },
    {
     "store": "s06",
@@ -3055,7 +3061,8 @@
     ],
     "rated": true,
     "went_out": [],
-    "untimed": false
+    "untimed": false,
+    "wolves": null
    },
    {
     "store": "s07",
@@ -3092,7 +3099,8 @@
     "split": [],
     "rated": true,
     "went_out": [],
-    "untimed": false
+    "untimed": false,
+    "wolves": null
    }
   ],
   "skills": [

@@ -5801,6 +5801,17 @@
             "description": "Its rate is about to change, so the page says no time of when it fills or empties.",
             "title": "Untimed",
             "type": "boolean"
+          },
+          "wolves": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How often raids come and what one tonight would take of it, to say where the store is opened up. No part of its rate."
           }
         },
         "required": [
@@ -5817,7 +5828,8 @@
           "split",
           "rated",
           "went_out",
-          "untimed"
+          "untimed",
+          "wolves"
         ],
         "title": "Store",
         "type": "object"

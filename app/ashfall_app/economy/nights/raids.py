@@ -36,6 +36,15 @@ def raided(town: Town, seen_week: bool, visited: bool) -> Economy:
     return town.economy
 
 
+def coming(town: Town) -> tuple[Fraction, Mapping[StoreId, int]] | None:
+    """While raids on the town are falling due: the nights from one to the next, and what one tonight would take."""
+    for rate in town.plan.raiding:
+        if rate.on is On.TIME and _place(rate) == TOWN and acts(town, rate):
+            assert isinstance(rate.amount, Fraction)
+            return rate.amount, _takes(town, TOWN, _with_pelts(town, False))
+    return None
+
+
 def _owed(town: Town, seen_week: bool) -> dict[PlaceId, int]:
     """Nights count from the first dawn that finds the rate holding, and a night past a week unseen counts for nothing. A part is
     rounded up, so that so many nights always come to a whole raid."""

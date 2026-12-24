@@ -114,9 +114,10 @@ class StoreRow {
   }
 
   private drawWhy(store: Store, write: (rate: number) => string): void {
+    const raid = store.wolves === null ? [] : [el("li", "rate-raid", store.wolves)];
     if (store.sources.length === 0) {
       this.sources.clear();
-      this.why.replaceChildren(el("li", "", this.ctx.word("rate_none")));
+      this.why.replaceChildren(el("li", "", this.ctx.word("rate_none")), ...raid);
       return;
     }
     this.sources = rekey(store.sources, (s) => s.source ?? "", this.sources, () => ({ node: el("li", "rate-source") }));
@@ -124,6 +125,6 @@ class StoreRow {
       const { node } = this.sources.get(s.source ?? "")!;
       node.replaceChildren(el("span", "", s.name), " ", el("span", "source-rate", write(s.rate)));
       return node;
-    }));
+    }), ...raid);
   }
 }
