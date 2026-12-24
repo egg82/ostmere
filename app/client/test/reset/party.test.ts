@@ -5,8 +5,8 @@ import type { Wire } from "../../src/api/reset";
 import type { FakeEl } from "../fake-dom";
 import { page, payload, wait, type Page } from "./page";
 
-const card = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === id)!.closest(".work-card")!;
-const open = async (p: Page, id: string): Promise<FakeEl> => { const c = card(p, id); c.querySelector(".card-head")!.click(); await wait(); return c; };
+const card = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === id)!.closest(".work-card")!;
+const open = async (p: Page, id: string): Promise<FakeEl> => { const c = card(p, id); c.querySelector(".card-more")!.click(); await wait(); return c; };
 const send = (c: FakeEl): FakeEl => c.querySelector(".party-foot")!.querySelector(".main-button")!;
 const note = (c: FakeEl): string => c.querySelector(".party-note")!.textContent;
 const person = (c: FakeEl, id: string): FakeEl => c.querySelectorAll(".candidate").find((b) => b.dataset["person"] === id)!;

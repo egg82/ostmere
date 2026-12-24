@@ -9,7 +9,7 @@ const up = (opened: boolean, busy: string | null): Promise<Page> => page(["first
   const cards = ["a", "b", "c"].map((id) => card(id, id === busy ? { group: "under_way", ready_at: base.view.at + 6 } : {}));
   server.open = () => Promise.resolve({ ...base, view: { ...base.view, opened: opened ? base.view.opened : null, queued: [], queued_on: null, cards } });
 });
-const names = (p: Page): string[] => p.root.querySelectorAll(".work-card").map((c) => c.querySelector(".card-name")!.textContent);
+const names = (p: Page): string[] => p.root.querySelectorAll(".work-card").map((c) => c.querySelector(".card-title")!.textContent);
 const heads = (p: Page): string[] => p.root.querySelectorAll(".work-group").filter((g) => !g.hidden).flatMap((g) => g.querySelectorAll(".group-title").filter((t) => !t.hidden).map((t) => t.textContent));
 
 for (const busy of [null, "b", "c"]) {

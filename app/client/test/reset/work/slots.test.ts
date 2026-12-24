@@ -7,8 +7,8 @@ import { page, payload, wait, type Page } from "../page";
 
 type Card = Wire["Card"];
 const groups = (p: Page): string[][] => p.root.querySelectorAll(".work-group")
-  .map((g) => (g.hidden ? [] : g.querySelectorAll(".card-head").map((h) => h.dataset["card"]!)));
-const card = (p: Page, id: string) => p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === id)!.closest(".work-card")!;
+  .map((g) => (g.hidden ? [] : g.querySelectorAll(".card-more").map((h) => h.dataset["card"]!)));
+const card = (p: Page, id: string) => p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === id)!.closest(".work-card")!;
 const counts = (p: Page): string[] => p.root.querySelectorAll(".work-group").filter((g) => !g.hidden).map((g) => g.querySelector(".group-n")!.textContent);
 const tab = (p: Page, id: string) => p.root.querySelectorAll(".tab").find((t) => t.dataset["tab"] === id)!;
 
@@ -192,8 +192,8 @@ const next = at(seenAt);
 send(p, [...base.cards.filter((c) => c.card !== under[0]), news("n1"), news("n2")]);
 assert.equal(at(seenAt), next, "and so does one that goes");
 // the card in view is itself the one that goes: the one after it holds the screen
-const first_in_view = p.root.querySelectorAll(".work-card").find((n) => n.getBoundingClientRect().bottom > 0)!.querySelector(".card-head")!.dataset["card"]!;
-const ids = p.root.querySelectorAll(".card-head").map((h) => h.dataset["card"]!);
+const first_in_view = p.root.querySelectorAll(".work-card").find((n) => n.getBoundingClientRect().bottom > 0)!.querySelector(".card-more")!.dataset["card"]!;
+const ids = p.root.querySelectorAll(".card-more").map((h) => h.dataset["card"]!);
 const holds = ids[ids.indexOf(first_in_view) + 1]!;
 const stood = at(holds);
 send(p, [...base.cards.filter((c) => c.card !== under[0] && c.card !== first_in_view), news("n1"), news("n2")]);

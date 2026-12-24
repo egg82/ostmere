@@ -13,8 +13,8 @@ const named = (p: Page, sel: string, words: string): FakeEl => { const n = all(p
 const title = (p: Page): string => one(p, ".visit-page .screen-title").textContent.replace(/ New$/, "");
 const placeName = (id: string): string => hard.view.places.find((x) => x.place === id)!.name;
 const person = (id: string): string => hard.view.people.find((x) => x.person === id)!.name;
-const card = (p: Page, id: string): FakeEl => all(p, ".card-top").find((c) => c.dataset["card"] === id)!.parentElement!;
-const head = (p: Page, id: string): FakeEl => card(p, id).querySelector(".card-head")!;
+const card = (p: Page, id: string): FakeEl => all(p, ".card-more").find((c) => c.dataset["card"] === id)!.parentElement!;
+const head = (p: Page, id: string): FakeEl => card(p, id).querySelector(".card-more")!;
 const scroll = (y?: number): number => {
   if (y !== undefined) Object.assign(window, { scrollY: y });
   return window.scrollY;

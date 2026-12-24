@@ -34,7 +34,7 @@ assert.ok(one(p, ".goal-bar").classList.contains("open") && line.getAttribute("a
 line.click();
 assert.ok(!one(p, ".goal-bar").classList.contains("open"));
 one(p, ".goal-way").click();
-assert.equal(p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === "c01")!.getAttribute("aria-expanded"), "true");
+assert.equal(p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!.getAttribute("aria-expanded"), "true");
 
 // one that fits and waits on nothing is no button, and a place named over a question is a step on from it
 p = await page(["head/bare"]);
@@ -142,8 +142,8 @@ p = await page(["first_day"], (server) => {
 assert.deepEqual(felt(p), sent);
 assert.ok(!one(p, ".felt").hidden && p.root.querySelectorAll(".felt button").length === 0, "a chip is a state, not a control");
 // one goes off, and the two left come the other way round
-p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === "c01")!.click();
-one(p, ".card-tap > button").click();
+p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!.click();
+one(p, ".card-start > button").click();
 await wait(80);
 assert.deepEqual(felt(p), sent.slice(1).reverse());
 p = await page(["quiet"]);

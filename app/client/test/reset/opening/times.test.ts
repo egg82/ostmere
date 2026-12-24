@@ -6,5 +6,5 @@ import { page, payload } from "../page";
 const { view } = payload<Wire["Shown"]>("first_day");
 assert.deepEqual(view.cards.map((c) => c.times), [null, null, 0, 8]);
 const p = await page(["first_day"]);
-const heads = new Map(p.root.querySelectorAll(".card-head").map((h) => [h.querySelector(".card-name")!.textContent, h.textContent]));
+const heads = new Map(p.root.querySelectorAll(".card-more").map((h) => [h.querySelector(".card-title")!.textContent, h.textContent]));
 for (const c of view.cards) assert.equal(heads.get(c.name), c.times ? `${c.name} 8` : c.name);

@@ -62,6 +62,8 @@ export class CardRow {
     actions.append(close);
     this.sheet.append(this.sheetName, this.at, this.body, actions);
     this.sheet.addEventListener("click", (e) => { if (e.target === this.sheet) this.sheet.close(); });
+    // a name tapped in the sheet leads to a page the sheet would cover
+    this.sheet.addEventListener("click", (e) => { if ((e.target as Element).closest(".way")) this.sheet.close(); }, true);
     this.sheet.addEventListener("close", () => { this.closed(); });
     this.said.append(this.go.said, this.way.said, this.notes, this.ended);
     this.node.append(this.top, this.dot, this.more, this.way.button, this.said, this.sheet);

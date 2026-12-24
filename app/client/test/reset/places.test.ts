@@ -60,7 +60,7 @@ tab(p, "map").click();
 assert.equal(all(p, ".place-page .store-row").length, hard.stores.filter((s) => s.at_place?.id === "l1").length);
 assert.deepEqual(marked(), []);
 for (const s of newHere) assert.equal(p.server.looked.filter((x) => x === s).length, 1, s);
-assert.deepEqual(all(p, ".place-page .card-head").map((h) => h.dataset["card"]), ["c02", "c03", "c04"]);
+assert.deepEqual(all(p, ".place-page .card-more").map((h) => h.dataset["card"]), ["c02", "c03", "c04"]);
 assert.equal(part(p, "decided_here").querySelectorAll(".changeable").length, 1);
 assert.equal(all(p, ".place-person .changeable").length, 1, "a person's answer is by the person");
 

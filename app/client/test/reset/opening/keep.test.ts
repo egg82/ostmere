@@ -49,8 +49,8 @@ const q = await page(["thirty_cards"], (s) => {
   });
 });
 const id = view.cards[0]!.card;
-const top = q.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === id)!;
+const top = q.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === id)!;
 top.click();
-top.closest(".work-card")!.querySelector(".card-tap .main-button")!.click();
+top.closest(".work-card")!.querySelector(".card-start .main-button")!.click();
 await until(() => sent.length > 0);
 assert.deepEqual(sent, [{ kind: "set_queue", queue: [{ kind: "run", card: id }], tapped: true }]);

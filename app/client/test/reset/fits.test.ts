@@ -23,11 +23,11 @@ const names = hard.places.map((x) => x.name);
 
 // a card on a place's own page doesn't say the place; on the work page it does
 let p = await page(["place/hard"]);
-const under = (sel: string): string[] => all(p, `${sel} .card-under`).map((n) => n.textContent).filter((t) => names.some((name) => t.includes(name)));
+const under = (sel: string): string[] => all(p, `${sel} .card-place`).map((n) => n.textContent).filter((t) => names.some((name) => t.includes(name)));
 assert.ok(under(".work-page").length > 0, "no card names its place on the work page");
 one(p, '.tab[data-tab="map"]').click();
 one(p, '.place-row[data-place="l1"]').click();
-assert.ok(all(p, ".places-tab .card-under").length > 0, "no cards on the place's page");
+assert.ok(all(p, ".places-tab .work-card").length > 0, "no cards on the place's page");
 assert.deepEqual(under(".places-tab"), []);
 
 // a crew's day has its own word, a person's theirs
