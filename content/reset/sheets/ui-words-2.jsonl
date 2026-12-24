@@ -257,6 +257,7 @@
 {"id": "none_short", "kind": "state", "text": "No place goes short.", "where": "Rim screen", "serves": "SC36", "from": "new"}
 {"id": "draft", "kind": "state", "text": "Not saved yet", "where": "mix editor", "serves": "SC39", "from": "new"}
 {"id": "idle", "kind": "state", "text": "idle", "where": "mix editor", "serves": "SC42", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.idle"}
+{"id": "getting_food", "kind": "state", "text": "Getting food in until there's a meal for everybody", "where": "mix editor and the town's list of people, on the row of a person or a crew while no_meal holds, in place of what they usually do", "serves": "EN56", "from": "new"}
 {"id": "now", "kind": "state", "text": "now", "where": "mix editor", "serves": "SC39", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.now"}
 {"id": "after", "kind": "state", "text": "after", "where": "mix editor", "serves": "SC39", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.after"}
 {"id": "goal_in", "kind": "state", "text": "in {d}", "where": "mix editor", "serves": "SC40", "from": "today:app/ashfall_app/rules/opening.toml#ui.goal.in"}
