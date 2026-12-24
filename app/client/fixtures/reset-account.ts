@@ -1,6 +1,6 @@
 // An account for the fixture page and the tests: made-up codes, words and browsers.
 import type { Device } from "../src/api/types";
-import type { AccountServer } from "../src/reset/shell/account";
+import type { AccountServer } from "../src/reset/foot/device/account";
 
 const seen = (device_id: number, label: string, last_seen_at: string, this_device = false): Device =>
   ({ device_id, label, created_at: "2026-01-02T03:04:05Z", last_seen_at, this_device });

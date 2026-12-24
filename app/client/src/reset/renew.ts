@@ -1,7 +1,7 @@
 // The page renews itself after a release by today's self-update (app/selfupdate.ts). This is what it must not cut: whatever is
 // asked of the server and unanswered, and what the shell says is busy. The tab and the place are carried over the reload.
 import { SelfUpdate } from "../app/selfupdate";
-import type { AccountServer } from "./shell/account";
+import type { AccountServer } from "./foot/device/account";
 import type { Server } from "./shell/server";
 import type { ScreenContext } from "./shell/screen";
 import type { Shell } from "./shell/shell";

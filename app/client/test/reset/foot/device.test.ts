@@ -52,8 +52,7 @@ async function open(change: (p: Page) => void = () => undefined): Promise<Page> 
 
 /** Everything a node holds: its text, fields' values and attributes. */
 function holds(n: FakeEl): string {
-  const attrs = [...(n as unknown as { attrs: Map<string, string> }).attrs.values()];
-  return [n.value, ...attrs, ...n.kids.map((k) => (typeof k === "string" ? k : holds(k)))].join("|");
+  return [n.value, ...n.attrValues(), ...n.kids.map((k) => (typeof k === "string" ? k : holds(k)))].join("|");
 }
 function assertNoSecret(): void {
   const all = holds(fakeDocument.body) + stored.join("|");
@@ -114,7 +113,7 @@ assert.equal(made, 1);
 assert.deepEqual(part(".devices-words-list").children.map((s) => s.textContent), WORDS.split("-"));
 assert.ok(said(".device-words").includes(word("words_note")));
 button(".device-words", "words_save");
-assert.equal((part(".devices-wordsform") as unknown as { action: string }).action, "/made-up");
+assert.equal(Reflect.get(part(".devices-wordsform"), "action"), "/made-up");
 let copied = "";
 Object.assign(navigator, { clipboard: { writeText: (t: string) => { copied = t; return Promise.resolve(); } } });
 button(".device-words", "words_copy").click();

@@ -4,7 +4,7 @@ import { ApiFailure } from "../../../api/api";
 import type { Device, Devices } from "../../../api/types";
 import { dateOf } from "../../../game/page/format";
 import { el, setText } from "../../../ui/dom";
-import { refusedWord, type AccountServer } from "../../shell/account";
+import { refusedWord, type AccountServer } from "./account";
 import type { ScreenContext } from "../../shell/screen";
 
 export function browsersPart(account: AccountServer, word: ScreenContext["word"], reload: () => void): HTMLElement {

@@ -3,7 +3,7 @@
 import type { RecoveryWords } from "../../../api/types";
 import { wordsFields } from "../../../ui/devices/wordsform";
 import { el, setText } from "../../../ui/dom";
-import { refusedWord, type AccountServer } from "../../shell/account";
+import { refusedWord, type AccountServer } from "./account";
 import type { ScreenContext } from "../../shell/screen";
 
 export function wordsPart(account: AccountServer, word: ScreenContext["word"]): HTMLElement {

@@ -1,7 +1,7 @@
 // What the page asks about the account rather than the game (app/ashfall_app/api/player/device_routes.py, and GET /api/me). Served, it is
 // today's httpApi.
-import { ApiFailure, type GameApi } from "../../api/api";
-import type { WordId } from "./words";
+import { ApiFailure, type GameApi } from "../../../api/api";
+import type { WordId } from "../../shell/words";
 
 export type AccountServer = Pick<GameApi, "me" | "makeCode" | "makeWords" | "devices" | "removeDevice">;
 

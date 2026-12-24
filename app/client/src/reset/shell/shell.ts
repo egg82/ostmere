@@ -3,7 +3,7 @@ import { noteScreen } from "../../telemetry";
 import { layerOpen } from "../../ui/back";
 import { DeviceSheet } from "../foot/device/sheet";
 import { FeedbackSheet } from "../foot/feedback";
-import type { AccountServer } from "./account";
+import type { AccountServer } from "../foot/device/account";
 import { Head } from "../head/head";
 import { TOWN } from "../places/page";
 import { Visits } from "../places/visits";

@@ -30,7 +30,7 @@ import { httpApi } from "../api/api";
 import { initTelemetry } from "../telemetry";
 import { walkOffStale } from "../ui/back";
 import { Actions } from "./shell/actions";
-import type { AccountServer } from "./shell/account";
+import type { AccountServer } from "./foot/device/account";
 import type { Art } from "./shell/art";
 import { Held } from "./shell/held";
 import { keepUp } from "./keep";

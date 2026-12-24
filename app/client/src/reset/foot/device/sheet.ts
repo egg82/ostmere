@@ -3,7 +3,7 @@
 // logged, sent on or stored.
 import { openSheet } from "../../../ui/back";
 import { el } from "../../../ui/dom";
-import type { AccountServer } from "../../shell/account";
+import type { AccountServer } from "./account";
 import type { ScreenContext } from "../../shell/screen";
 import { browsersPart } from "./browsers";
 import { codePart } from "./code";

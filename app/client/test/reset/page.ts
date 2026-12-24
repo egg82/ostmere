@@ -6,7 +6,7 @@ import { Held } from "../../src/reset/shell/held";
 import { Shell } from "../../src/reset/shell/shell";
 import { fixtureAccount } from "../../fixtures/reset-account";
 import { fixtureArt } from "../../fixtures/reset-art";
-import type { AccountServer } from "../../src/reset/shell/account";
+import type { AccountServer } from "../../src/reset/foot/device/account";
 import { fixtureServer, type FixtureServer, type Payload } from "../../fixtures/reset-server";
 import { fakeDocument, install, type FakeEl } from "../fake-dom";
 

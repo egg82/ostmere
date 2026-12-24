@@ -134,6 +134,7 @@ export class FakeEl {
   setAttribute(k: string, v: string): void { this.attrs.set(k, String(v)); }
   getAttribute(k: string): string | null { return this.attrs.get(k) ?? null; }
   removeAttribute(k: string): void { this.attrs.delete(k); }
+  attrValues(): string[] { return [...this.attrs.values()]; }
   attr(k: string): string | undefined {
     if (k.startsWith("data-")) return this.dataset[k.slice(5).replace(/-(\w)/g, (_, c: string) => c.toUpperCase())];
     return this.attrs.get(k);

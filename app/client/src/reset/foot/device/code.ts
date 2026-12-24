@@ -2,7 +2,7 @@
 import type { TransferCode } from "../../../api/types";
 import { el, setText } from "../../../ui/dom";
 import { qrSvg } from "../../../ui/devices/qr";
-import { refusedWord, type AccountServer } from "../../shell/account";
+import { refusedWord, type AccountServer } from "./account";
 import { ticking } from "../../shell/clock";
 import type { ScreenContext } from "../../shell/screen";
 

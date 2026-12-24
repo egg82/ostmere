@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { fixtureAccount } from "../../../fixtures/reset-account";
 import { fixtureArt } from "../../../fixtures/reset-art";
-import type { AccountServer } from "../../../src/reset/shell/account";
+import type { AccountServer } from "../../../src/reset/foot/device/account";
 import { fixtureServer, type FixtureServer } from "../../../fixtures/reset-server";
 import type { Wire } from "../../../src/api/reset";
 import { POLL_MS, QUIET_MS } from "../../../src/app/selfupdate";
