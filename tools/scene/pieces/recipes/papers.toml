@@ -2,6 +2,7 @@
 sheet = "1"
 _leaf = "sheet | size 24 30"
 weighted = ["rect 26 4 bone | at 0 29", "rect 26 1 ink | at 0 31", "_leaf | at 1 0", "flat_stone.stone | size 16 10 | at 5 17"]
+lamp_page = ["rect 24 40 straw", "rect 22 38 bone | at 1 1", "rect 7 7 ink | each 4,4 4,13 4,22 4,31", "rect 5 5 bone | each 5,5 5,14 5,23 5,32", "rect 4 3 soot | at 5 6", "line 5 9 9 5 soot", "rect 7 1 stonedark | each 13,8 13,17 13,26 13,35"]
 
 [torn_writing]
 scrap = "1 | trim | clear 7 0 4 2 | clear 8 2 3 2 | clear 9 4 2 1 | swap light thatch"

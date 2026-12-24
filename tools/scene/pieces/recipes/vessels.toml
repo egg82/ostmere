@@ -49,6 +49,10 @@ cask_row = "cask | each 0,0 17,0 34,0 51,0"
 _netting = ["line 0 0 14 17 cord", "line 7 0 16 11 cord", "line 0 7 9 17 cord", "line 16 0 2 17 cord", "line 9 0 0 11 cord", "line 16 7 7 17 cord"]
 eel_netted = ["cask | at 4 8", "_netting | at 4 9", "line 0 6 26 2 woodlight", "line 0 7 26 3 wooddark"]
 eel_turned = ["cask | upend | at 4 8", "_netting | at 4 9", "line 0 26 26 22 woodlight", "line 0 27 26 23 wooddark"]
+basin_water = ["oval 26 14 stone0", "oval 24 12 stone2 | at 1 1", "oval 20 8 stone0 | at 3 2", "oval 18 7 water | at 4 3", "rect 6 1 frost | at 8 5"]
+basin_turned = ["oval 26 9 stone0 | at 0 6", "oval 24 12 stone1 | at 1 0", "oval 18 8 stone2 | at 4 1", "oval 10 3 stone3 | at 7 2"]
+basin_ice = ["basin_water", "rect 5 3 ice2 | each 6,6 15,8", "rect 3 2 white | each 13,5 8,9", "rect 2 1 white | at 16 8"]
+basin_frozen = ["basin_water", "oval 18 7 ice2 | at 4 3", "line 7 5 13 8 white", "line 13 8 19 5 white", "rect 2 1 white | each 6,8 17,8"]
 
 [crocks_and_pots]
 crock = "1"
@@ -95,6 +99,21 @@ ashore_lit = "post_lit | each 0,0 22,5 44,10 66,15"
 _blue = "post_lit | swap red+brown+yellow blue"
 blue_row = "_blue | each 0,0 24,0 48,0 72,0"
 blue_row_night = ["oval 24 24 frost1 | fade 0.25 | each -5,-4 19,-4 43,-4 67,-4", "blue_row"]
+_glows = "oval 24 24 glow | fade 0.25 | each 0,0 30,0"
+two = "post_lit | each 0,0 30,0"
+two_night = ["_glows | at -4 -4", "two"]
+four = "post_lit | each 0,0 30,0 60,0 90,0"
+four_night = ["_glows | at -4 -4", "_glows | at 56 -4", "four"]
+four_far = ["two", "post_dark | each 60,0 90,0"]
+four_far_night = ["_glows | at -4 -4", "four_far"]
+two_unlit = "post_dark | each 0,0 30,0"
+one_unlit = "post_dark"
+one_night = ["oval 24 24 glow | fade 0.25 | at -4 -4", "post_lit"]
+three = "post_lit | each 0,0 30,0 60,0"
+three_night = ["_glows | at -4 -4", "oval 24 24 glow | fade 0.25 | at 56 -4", "three"]
+far_night = ["oval 40 40 glow | fade 0.3 | at -12 -12", "post_lit"]
+on_ash = ["oval 30 9 ash | at -7 14", "oval 20 5 stone3 | fade 0.6 | at -2 15", "lit | at 0 6"]
+wrapped = ["dark | size 18 22", "bedrolls.folded | ramp sacking | size 30 13 | at -6 14"]
 
 [water_butt]
 butt = "1"
