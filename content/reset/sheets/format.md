@@ -498,6 +498,7 @@ The first two days are the stretch `i-0`. The files and fields below, `second_da
 - A word that only the opening's `targets.jsonl` has can't be used by another stretch's rate.
 - `light` in `stretch.json` is how the town's picture is lit while the opening lasts, whatever the player's clock says: a list of `{"when", "light"}`, first match first, the last `always`. A light is `dark` (darker than any night), `cold` (daylight before there is a fire), `night`, `dusk` or `day`. Everybody is on the `night` side of their record in `night`, and on the `day` side in the others. Things are on their `day` side in `day` and `cold` alone, so a fire looks at dusk as it does after dark.
   After the hand-over the picture keeps the last of these until the clock's next dawn or nightfall, and goes by the clock from then on. Rates that act after dark always go by the clock.
+  A scene of the opening whose own `light` is `day` is drawn in the town's light while that is `dark` or `cold`.
 - `"lands": "now"` on a beat: the scene comes in the instant its `when` holds. It can't be `at_once` or `repeats`, and may have no words.
 - `"again": "tap"` on a card: each tap does it again.
 - `"glows": true` on a card: it glows until it is first done. Only one does at a time, the first in file order that can be started, and it goes on glowing while something else has the hands. A tap on it cuts in on a line that the queue or a rule runs.
