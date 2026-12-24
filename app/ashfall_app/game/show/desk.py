@@ -105,6 +105,7 @@ class Desk:
     """As it was before the scenes nobody has read (SC7)."""
     catalogue: Catalogue
     work: Working
+    seam: Seam
 
     @property
     def facts(self) -> Facts:
@@ -191,7 +192,7 @@ class Desk:
 def desk(save: Save, catalogue: Catalogue, seam: Seam) -> Desk:
     was, work = before(save, catalogue, seam)
     work.numbers = kept(numbers(was, catalogue, seam), work.facts)
-    return Desk(save, was, catalogue, work)
+    return Desk(save, was, catalogue, work, seam)
 
 
 def kept(asked: Numbers, facts: KeptFacts) -> Numbers:

@@ -32,6 +32,6 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
     return View(
         at=save.economy.time, actions=save.actions, goal=head.goal(d), season=head.season(d), stores=stores, skills=(), cards=jobs,
         questions=asked, day=bar, mixes=hands.mixes(d), orders=hands.orders(d), bill=costs, raids=(), needs=(), words=words,
-        town=town, names=names(d, jobs, asked, stores, ended, days, bar.claims, moved, lines, greyed.values(), [p.place for p in there], refusals, costs, [*(f.person for f in (drawn.figures if drawn else ())), *(p.person for p in folk)]),
+        town=town, names=names(d, jobs, asked, stores, ended, days, bar.claims, moved, lines, greyed.values(), [p.place for p in there], refusals, costs, [*(f.person for p in (drawn, scene.picture if scene else None) if p for f in p.figures), *(p.person for p in folk)]),
         home=home, scene=scene, end=None, ended=ended, top_line=top, talk=talk, notes=said.notes(d), book=book(d), goal_links=(), landings=(),
         picture=drawn, people=folk, places=there, map=(), sounds=(), screens=screens(d), queue=hands.queue(d), days=days, greyed_mixes=greyed, felt=head.felt(d), opened=opened(d), camp=head.camp(d), coming=coming(d))

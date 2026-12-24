@@ -12,6 +12,7 @@ from ...story.reading import Working
 from ...story.state import Said
 from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TapOn, Voice
 from ..town.figures import face_of
+from .backdrop import backdrop
 from .before import kept_back
 from .desk import Desk
 
@@ -56,7 +57,7 @@ def scene(d: Desk) -> SceneView | None:
             work.put(line.sets)
         out.append(spoken(d, said, work.facts))
     moved = tuple(sorted((s, by) for s, by in playing.moved.items() if s in d.catalogue.shown_stores))
-    return SceneView(playing.beat, tuple(out), None, moved)
+    return SceneView(playing.beat, tuple(out), backdrop(d, playing), moved)
 
 
 def home(d: Desk) -> tuple[HomeSpoken, ...]:
