@@ -42,7 +42,7 @@ const stages: Card["stages"] = [1, 2, 3].map((n) => ({ ...base.cards.find((c) =>
 const said = (): string | undefined => row(p, "x0").querySelector(".card-count")?.textContent;
 p = await up(at([{ stages, stage: 2, changes: ["new_stage"] }]));
 assert.equal(said(), "1 / 3");
-assert.equal(row(p, "x0").querySelector(".news"), null, "the player's own next stage isn't news");
+assert.equal(row(p, "x0").querySelector(".part-new"), null, "the player's own next stage isn't news");
 assert.equal(count(p), "");
 p = await up(at([{ stages, stage: 2, changes: [] }], { opened: null }));
 assert.equal(said(), "1 / 3", "the stages are counted on the tile after the opening too");

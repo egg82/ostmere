@@ -49,7 +49,11 @@ for (const back of [phoneBack, () => button(p)]) {
   await wait(10);
   assert.equal(title(p), placeName("l1"));
   assert.equal(scroll(), 0);
-  assert.equal(all(p, ".visit-page .sheet-at .way").length, 0, "a place's own page doesn't lead to itself");
+  const there = one(p, '.visit-page .card-more[data-card="c03"]');   // its tile and its sheet on the place's own page
+  there.click();
+  assert.equal(all(p, ".visit-page .card-place .way, .visit-page .sheet-at .way").length, 0, "a place's own page doesn't lead to itself");
+  there.parentElement!.querySelector(".sheet-actions button")!.click();
+  await wait(10);
   await back();
   assert.equal(all(p, ".visit-page").length, 0);
   assert.equal(head(p, "c03").getAttribute("aria-expanded"), "false", "Back doesn't open the sheet again");
@@ -142,6 +146,6 @@ const bare: Shown = { ...worded, view: { ...worded.view, places: worded.view.pla
 p = await open(["place/hard"], bare);
 head(p, "c03").click();
 assert.ok(card(p, "c03").textContent.includes(placeName("l1")) && card(p, "c03").textContent.includes("Ask at the quay first."));
-assert.equal(card(p, "c03").querySelectorAll(".sheet-at .way, .card-words .way, .on-it .way").length, 0);
+assert.equal(card(p, "c03").querySelectorAll(".card-place .way, .sheet-at .way, .card-words .way, .on-it .way").length, 0);
 head(p, "c01").click();
 assert.equal(card(p, "c01").querySelectorAll(".sheet-at .way").length, 1, "control: the town has a page");
