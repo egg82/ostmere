@@ -6,7 +6,7 @@ import { told } from "../party/ended";
 import { shortScene } from "../scene/play";
 import { lineNode } from "../scene/saying";
 import type { ScreenContext, View } from "../shell/screen";
-import { wide } from "./scroll";
+import { phone, wide } from "./scroll";
 
 type Line = NonNullable<View["top_line"]>;
 
@@ -57,9 +57,9 @@ export class Strip {
     if (high > 0) this.room = { wide, high };
   }
 
-  /** Says the scene that is next, if it is a short one of the picture that is up. In one column every scene has the page. */
+  /** Says the scene that is next, if it is a short one of the picture that is up. In one column that isn't a phone's every scene has the page. */
   take(view: View, past: Set<string>, drawing: string | null): void {
-    const scene = wide() ? shortScene(view, past, drawing, (lines) => this.holds(lines)) : null;
+    const scene = wide() || phone() ? shortScene(view, past, drawing, (lines) => this.holds(lines)) : null;
     if (!scene) return;
     past.add(scene.key);
     this.owed.push(scene.sceneId!);

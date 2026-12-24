@@ -28,6 +28,7 @@ import "./css/book.css";
 import "./css/foot.css";
 import "./css/device.css";
 import "./css/frame.css";
+import "./css/phone.css";
 import { httpApi } from "../api/api";
 import { initTelemetry } from "../telemetry";
 import { walkOffStale } from "../ui/back";

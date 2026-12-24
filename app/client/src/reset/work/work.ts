@@ -2,7 +2,8 @@
 // their places (SC24).
 import { el, keyed } from "../../ui/dom";
 import { dayEntry } from "../mixes/entry";
-import { wide } from "../frame/scroll";
+import { handsRow } from "../mixes/hands";
+import { phone, wide } from "../frame/scroll";
 import type { Tab, TabContext } from "../shell/home";
 import type { View } from "../shell/screen";
 import { counter } from "./count";
@@ -22,10 +23,10 @@ export function workPage(ctx: TabContext): Tab {
   const deck = new Deck(ctx, node, looked, () => { if (node.isConnected && shown) { draw(shown); ctx.recount(); } });
   const empty = el("p", "work-empty");
   const standing = el("nav", "standing");
-  const day = dayEntry(ctx, ctx.drafts, ctx.toDay);
+  const entry = dayEntry(ctx, ctx.drafts, ctx.toDay), hands = handsRow(ctx, ctx.drafts, ctx.toDay);
   const queue = queueList(ctx);
   const count = counter(ctx, () => { if (node.isConnected && shown) draw(shown); });
-  node.append(day.node, queue.node, ...deck.boxes, empty, standing);
+  node.append(entry.node, queue.node, ...deck.boxes, empty, standing);
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
 
@@ -45,6 +46,8 @@ export function workPage(ctx: TabContext): Tab {
     empty.textContent = deck.boxes.every((box) => box.hidden) ? ctx.word("work_empty") : "";
     empty.hidden = empty.textContent === "";
     const over = wide() ? ctx.lead : node;   // a wide page has it over everything in the panel, as today's hands row
+    const [day, other] = phone() ? [hands, entry] : [entry, hands];
+    other.node.remove();
     if (day.node.parentNode !== over) over.prepend(day.node);
     day.draw(view);
     queue.draw(view);
