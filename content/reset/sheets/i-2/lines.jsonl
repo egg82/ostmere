@@ -202,7 +202,7 @@
 {"id": "journal.111", "in": "journal", "seq": 111, "who": "journal", "when": "o_edward=left", "text": "Edward asked me which job would be more use, and I never answered. Now he's doing both, and they're both going badly.", "from": "new", "silent": true}
 {"id": "goal.101", "in": "goal", "seq": 101, "who": "telling", "when": "seen:B7", "text": "Close the camp in before the wolves come back.", "from": "new"}
 {"id": "goal.101.2", "in": "goal", "seq": 101, "who": "telling", "when": "seen:wolves_near", "text": "The wolves are at the edge of the light. Choose who holds the spear.", "from": "new"}
-{"id": "goal.101.17", "in": "goal", "seq": 101, "who": "telling", "when": "done:fill_rack & !seen:B6", "text": "The smoking rack is full, and the fog's still getting thicker. Come back to the fires before long, and see that they're still lit.", "from": "new"}
+{"id": "goal.101.17", "in": "goal", "seq": 101, "who": "telling", "when": "done:fill_rack & !seen:B6", "text": "Come back before long, and see that the fires are still lit. The smoking rack is full, and the fog's getting thicker.", "from": "new"}
 {"id": "goal.101.3", "in": "goal", "seq": 101, "who": "telling", "when": "!seen:B6", "text": "Keep the fires lit through the fog, and fill the smoking rack. Rows full: {n} of 3.", "from": "new", "fills": {"n": "stage:fill_rack"}}
 {"id": "goal.101.4", "in": "goal", "seq": 101, "who": "telling", "when": "open:o_mary", "text": "Tell Mary where she can dig.", "from": "new"}
 {"id": "goal.101.5", "in": "goal", "seq": 101, "who": "telling", "when": "open:o_edward", "text": "Tell Edward which work to do.", "from": "new"}
