@@ -16,7 +16,7 @@ from ashfall_app.economy.state import CardShare, MixRule, Otherwise, StoreLevel,
 from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.actions import Action, GiveAnswer, RunMix, SaveMix, SceneShown, Send, SetRules, Why
-from ashfall_app.game.api import Done, act, advance, new_save, view, visit
+from ashfall_app.game.api import Advanced, Done, act, advance, new_save, view, visit
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
@@ -158,17 +158,25 @@ class Player:
     def step(self, to: int) -> int:
         """On to `to`, or to the first second before it at which something happened."""
         def happened(at: int) -> bool:
-            came = advance(self.save, self.made, at)
-            return (bool(came.finished or came.save.story.landed) or self.levels(came.save) != was or self.felt(came.save) != felt
-                    or any(self.goes(came.save, tap) for tap in self.short))
+            nonlocal came
+            got = advance(self.save, self.made, at)
+            found = (bool(got.finished or got.save.story.landed) or self.levels(got.save) != was or self.felt(got.save) != felt
+                     or any(self.goes(got.save, tap) for tap in self.short))
+            if found or at == to:
+                came = got
+            return found
         now, was, felt = self.save.economy.time, self.levels(self.save), self.felt(self.save)
+        came: Advanced | None = None
         if happened(to):
             low, high = now, to
+            assert came
+            tries = [at for done in came.finished[:1] for at in (done.at, done.at - 1)]
             while high - low > 1:
-                middle = (low + high) // 2
-                low, high = (low, middle) if happened(middle) else (middle, high)
+                at = tries.pop(0) if tries else (low + high) // 2
+                if low < at < high:
+                    low, high = (low, at) if happened(at) else (at, high)
             to = high
-        came = advance(self.save, self.made, to)
+        assert came
         for done in came.finished:
             self.note(done.at, "done", str(done.card), stage=done.stage)
         got = visit(came.save, self.made, to, False)
