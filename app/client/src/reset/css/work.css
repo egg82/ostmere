@@ -97,3 +97,30 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
   .tab[aria-current] { box-shadow: inset 0 -3px 0 var(--ink-hi); }
   .card-start > button { width: auto; min-width: 9rem; }
 }
+
+/* A phone held upright: a card is a row as wide as the screen (SC23), the tile's own nodes set side by side. */
+:is(.sheet-upside, .sheet-tally) { margin: 0 0 .6rem; }
+@media (max-width: 63.99rem) and (orientation: portrait) {
+  .card-list { display: block; padding: 0; container-type: inline-size; }
+  .work-card { align-items: center; min-height: 0; border-bottom: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
+  .work-card.unready { box-shadow: none; }
+  .work-card > .card-tap { order: -2; flex: 1 1 calc(100% - 44px); display: grid; grid-template-columns: minmax(0, 1fr) fit-content(40%); align-content: center; gap: 0 .6rem; position: relative; min-height: 3.25rem; padding: .25rem .25rem .3rem .9rem; line-height: 1.3; }
+  .card-tap > .card-head { grid-column: 1; padding: 0; }
+  .card-tap > :is(.card-upside, .card-needs) { grid-column: 1; display: block; position: relative; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .card-tap > [hidden], .card-tap > .card-needs:not(:has(.short, .full)), .card-needs > .card-need:not(.short, .full), .card-tap:has(.card-need:is(.short, .full)) > .card-upside { display: none; }
+  .card-needs > .card-need { margin-right: .7em; }
+  .card-tap > .card-foot { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-content: flex-end; min-height: 0; text-align: right; }
+  .card-tap > .card-track { position: absolute; left: 0; right: -44px; bottom: 0; }
+  .work-card > .card-more { order: -1; flex: 0 0 44px; align-self: stretch; position: static; height: auto; }
+  /* the rings stay inside the screen's edges */
+  .work-card.glow::after { inset: 0; }
+  .work-card > .card-tap:focus-visible { outline-offset: -2px; }
+  .work-card > .card-place { flex: 1 1 8rem; padding-bottom: 0; }
+  .work-card > .card-queue { position: static; margin-left: auto; }
+}
+/* large text: too few letters to a line to cut any off, so the row grows */
+@container (max-width: 17em) {
+  .card-tap > :is(.card-upside, .card-needs) { white-space: normal; overflow-wrap: anywhere; }
+  .work-card > .card-tap { grid-template-columns: minmax(0, 1fr); }
+  .work-card > .card-tap > .card-foot { grid-area: auto / 1; justify-content: flex-start; text-align: left; }
+}

@@ -8,7 +8,7 @@ import { queueWay } from "../queue/way";
 import { linked, named } from "../talk/leads";
 import { timeBar } from "./bar";
 import type { Card } from "./facts";
-import { canTap, tileTap } from "./go";
+import { canTap, isRow, tileTap } from "./go";
 import type { Looked } from "./looked";
 import { PARTS, type Part } from "./parts";
 import { countOf, footOf, mixHue, needsOf, ring, STATES, stateOf } from "./tile";
@@ -22,6 +22,7 @@ export class CardRow {
   private readonly count = el("span", "card-count");
   private readonly name = el("span", "card-title");
   private readonly place = el("span", "card-place");
+  private readonly upside = el("span", "card-upside");
   private readonly needs = el("span", "card-needs");
   private readonly foot = el("span", "card-foot");
   private readonly dot = el("span", "new-dot");
@@ -32,6 +33,8 @@ export class CardRow {
   private readonly sheet = el("dialog", "sheet card-sheet");
   private readonly sheetName = el("h3", "sheet-name");
   private readonly at = el("p", "sheet-at");
+  private readonly good = el("p", "sheet-upside");
+  private readonly tally = el("p", "sheet-tally");
   private readonly body = el("div", "card-body");
   private readonly way;
   private readonly go;
@@ -54,14 +57,14 @@ export class CardRow {
     this.bar = timeBar(ctx);
     const head = el("span", "card-head");
     head.append(this.name, " ", this.count);
-    this.top.append(head, this.needs, this.bar.node, this.foot);
+    this.top.append(head, this.upside, this.needs, this.bar.node, this.foot);
     this.go = tileTap(ctx, this.node, this.top, { open: () => { this.show(); }, started: (card) => { looked.opened(card); this.redraw(); } });
     const close = el("button", "quiet-button", ctx.word("close"));
     close.type = "button";
     close.addEventListener("click", () => { this.sheet.close(); });
     const actions = el("div", "sheet-actions");
     actions.append(close);
-    this.sheet.append(this.sheetName, this.at, this.body, actions);
+    this.sheet.append(this.sheetName, this.at, this.good, this.tally, this.body, actions);
     this.sheet.addEventListener("click", (e) => { if (e.target === this.sheet) this.sheet.close(); });
     // a name tapped in the sheet leads to a page the sheet would cover
     this.sheet.addEventListener("click", (e) => { if ((e.target as Element).closest(".way")) this.sheet.close(); }, true);
@@ -80,6 +83,12 @@ export class CardRow {
     setText(this.sheetName, card.name);
     this.more.setAttribute("aria-label", `${ctx.word("more")}: ${card.name}`);
     this.count.replaceChildren(...countOf(ctx, card, changes));
+    for (const line of [this.upside, this.good]) {
+      setText(line, card.upside ?? "");
+      line.hidden = card.upside === null;
+    }
+    setText(this.tally, card.count ?? "");   // a row has no line for it
+    this.tally.hidden = card.count === null;
     const at = card.at_place && card.at_place.id !== this.here ? card.at_place : null;
     // under the tile and not on it: the name opens its page (SC2), and a button holds no button. Kept while it says the same.
     const where = placed && at ? named(ctx, view, "place", at.id, at.name) : "";
@@ -88,7 +97,7 @@ export class CardRow {
     this.needs.replaceChildren(...needsOf(ctx, view, card, changes).flatMap((n) => [n, " "]));
     this.needs.hidden = this.needs.childElementCount === 0;
     setText(this.foot, footOf(ctx, view, card));
-    this.top.setAttribute("aria-disabled", String(!can));
+    this.top.setAttribute("aria-disabled", String(!can && !isRow()));   // a row that can't start opens its sheet
     for (const s of STATES) this.node.classList.toggle(s, s === state);
     this.node.classList.toggle("by-mix", hue !== null);
     for (let i = 0; i < HUES; i++) this.node.classList.toggle(hueOf(i), hueOf(i) === hue);
