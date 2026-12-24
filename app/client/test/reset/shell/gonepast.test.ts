@@ -75,8 +75,12 @@ assert.equal(await first, null);
 assert.equal(await second, null, "going past a scene was refused for what was pressed before it");
 assert.deepEqual(got(net), ["0 answered", "1 answered"]);
 
-// but a decision made against the view keeps the count it was made against, and is still refused
-p = await page(["quiet"], (server) => { net = counting(server); });
+// but a decision on what the answer before it changed keeps the count it was made against, and is still refused
+p = await page(["quiet"], (server) => {
+  const { act } = server;
+  server.act = async (request) => changed(await act.call(server, request), (v) => ({ ...v, cards: v.cards.map((c) => (c.card === "c02" ? { ...c, stage: c.stage + 1 } : c)) }));
+  net = counting(server);
+});
 release = net.hold();
 const one = p.actions.act(sent);
 const other = p.actions.act({ kind: "send", card: "c02", person_ids: [] });

@@ -28,6 +28,8 @@ export class CardRow {
   private readonly go;
   private readonly bar;
   private parts: Part[] = [];
+  /** The parts' lines that stand on the closed card, and where each goes back to. */
+  private out: { said: HTMLElement; home: HTMLElement; next: Element | null }[] = [];
   private shown: { card: Card; view: View } | null = null;
   private open = false;
 
@@ -99,6 +101,7 @@ export class CardRow {
     this.head.setAttribute("aria-expanded", String(this.open));
     this.body.hidden = !this.open;
     if (!this.shown) return;
+    this.move();
     if (!this.open) { this.go.draw(this.shown.card, this.shown.view, false); return; }
     if (this.parts.length === 0) {
       this.parts = PARTS.map((make) => make(this.ctx));
@@ -106,6 +109,20 @@ export class CardRow {
     }
     this.looked.opened(id);
     this.redraw();
+  }
+
+  /** An answer still to come is read on the closed card. A line that is there already has been read, and stays with its button. */
+  private move(): void {
+    if (this.open) {
+      for (const { said, home, next } of this.out.reverse()) home.insertBefore(said, next);
+      this.out = [];
+      return;
+    }
+    for (const { said } of this.parts) {
+      if (!said || said.textContent !== "") continue;
+      this.out.push({ said, home: said.parentElement!, next: said.nextElementSibling });
+      this.node.insertBefore(said, this.notes);
+    }
   }
 
   private redraw(): void {
