@@ -40,6 +40,12 @@ export class Editing {
     return this.drafts.of(this.mix.mix, this.mix.parts);
   }
 
+  /** The card in it that is no longer done. */
+  get gone(): Ref | null {
+    const { retired } = this.mix;
+    return retired && { kind: "card", id: retired.id };
+  }
+
   /** The mix as edited still has the card that is gone, so it can't run. */
   get stopped(): boolean {
     const { retired } = this.mix;

@@ -2539,6 +2539,10 @@
     "text": "Undo"
    },
    {
+    "word": "share_evenly",
+    "text": "Share evenly"
+   },
+   {
     "word": "less_share",
     "text": "Less {card}"
    },

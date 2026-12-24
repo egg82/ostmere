@@ -1,18 +1,16 @@
-// The mix page (SC37 to SC43): shares by button, number and slider, the server's forecast, undo and drafts, a goal's store, people,
+// The mix page (SC37 to SC43): shares by button and number, the server's forecast, undo and drafts, a goal's store, people,
 // the day's claims, a full store and a card that is gone.
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import { Drafts, edited, fresh, stepped, undone } from "../../src/reset/mixes/drafts";
 import { Editing } from "../../src/reset/mixes/editing";
-import { alike, holds, idleOf, joined, kept, nudged, typed, withShare, type Part } from "../../src/reset/mixes/shares";
+import { alike, holds, idleOf, joined, kept, typed, withShare, type Part } from "../../src/reset/mixes/shares";
 import { FakeEvent, type FakeEl } from "../fake-dom";
 import { page, payload, wait, type Page } from "./page";
 
-// the shares: whole percents from any start, never past the idle time, and no other card moves
+// the shares
 const c = (card: string, share: number): Part => ({ kind: "card", card, share });
 const two = [c("a", 416), c("b", 9000)];
-assert.deepEqual([nudged(416, 1), nudged(416, -1), nudged(500, 1), nudged(500, -1)], [500, 400, 600, 400]);
-assert.deepEqual(withShare(two, { kind: "card", id: "a" }, 5000), [c("a", 1000), c("b", 9000)]);
 assert.equal(idleOf(withShare(two, { kind: "card", id: "z" }, 100)), 484);
 assert.deepEqual(kept(withShare(two, { kind: "card", id: "a" }, 0)), [c("b", 9000)]);
 assert.deepEqual(["4", "4.16", "4,5 %", "100", "101", "-1", "", "4.166"].map(typed), [400, 416, 450, 10_000, null, null, null, null]);
@@ -41,7 +39,7 @@ const opened = async (names: string[], change?: Parameters<typeof page>[1]): Pro
   press(one(p, ".to-day"));
   return p;
 };
-const shares = (p: Page): string[] => all(p, ".tile-share").map((s) => s.textContent);
+const shares = (p: Page): string[] => all(p, ".row-share").map((s) => `${String(held(s, "value"))}%`);
 /** A property that only the real controls have, and the stand-in holds as it was set. */
 const held = (node: FakeEl, what: "value" | "disabled"): unknown => Reflect.get(node, what);
 const set = (p: Page, selector: string, to: string, ...events: string[]): void => {
@@ -49,21 +47,23 @@ const set = (p: Page, selector: string, to: string, ...events: string[]): void =
   for (const e of events) one(p, selector).dispatchEvent(new FakeEvent(e));
 };
 
-// each card of a mix to an exact share by buttons alone, then by number, then by slider
+// a tap is five in a hundred, out of idle time while there is any and then from the largest; then by number
 const SMALL = ["mixes/small", "mixes/small_after"];
 let p = await opened(SMALL);
-for (const [i, aim] of [[0, 47], [1, 23], [2, 12]] as const) {
-  press(all(p, ".mix-tile")[i]!);
-  for (let n = 0; n < 60 && shares(p)[i] !== `${aim}%`; n += 1) press(all(p, ".dock-nudge")[parseFloat(shares(p)[i]!) > aim ? 0 : 1]!);
-}
-assert.deepEqual(shares(p), ["47%", "23%", "12%"]);
-set(p, ".dock-number", "7.25", "change");
-assert.deepEqual([shares(p)[2], held(one(p, ".dock-number"), "value")], ["7.3%", "7.25"]);
-set(p, ".dock-slider", "9", "input");
-set(p, ".dock-slider", "11", "input", "change");
-assert.equal(shares(p)[2], "11%");
+const type = (p: Page, i: number, to: string): void => {
+  Object.assign(all(p, ".row-share")[i]!, { value: to });
+  all(p, ".row-share")[i]!.dispatchEvent(new FakeEvent("change"));
+};
+press(all(p, ".row-more")[0]!);
+press(all(p, ".row-less")[1]!);
+type(p, 0, "47");
+type(p, 1, "23");
+type(p, 2, "7.25");
+assert.deepEqual(shares(p), ["47%", "23%", "7.3%"]);
+assert.equal(one(p, ".idle-share").textContent, "22.8%");
+type(p, 2, "11");
 press(button(p, "\u21b6"));
-assert.equal(shares(p)[2], "7.3%", "a drag is undone whole");
+assert.equal(shares(p)[2], "7.3%");
 await wait(200);
 assert.equal(p.server.asked.length, 0, "nothing is saved while editing");
 assert.equal(one(p, ".goal-name").parentElement!.querySelector(".change")!.textContent, "now in 3 days \u2192  after in 2 days");
@@ -83,29 +83,28 @@ assert.equal(held(button(p, "Save"), "disabled"), true);
 set(p, ".head-pick", "p01", "change");
 assert.equal(one(p, ".mix-notice").textContent, "Repaint the weathercock is no longer done, so this mix can't run. Take it out and the mix runs again.");
 assert.ok(one(p, ".mix-page").classList.contains("cannot-run"));
-press(all(p, ".mix-tile")[1]!);
-set(p, ".dock-number", "0", "change");
+type(p, 1, "0");
 assert.equal(one(p, ".mix-page").classList.contains("cannot-run"), false);
 
 // a draft whose mix was changed elsewhere says so and isn't saved until one of the two is picked
 p = await opened(SMALL);
-press(all(p, ".dock-nudge")[0]!);
+press(all(p, ".row-less")[0]!);
 const { view } = payload<Wire["Shown"]>("mixes/small_changed");
 p.server.act = () => Promise.resolve({ kind: "refused", why: "stale", blocked: null, cannot_go: [], view: { ...view, actions: 400 } });
 press(button(p, "Save"));
 await wait(20);
 assert.equal(one(p, ".mix-twice").hidden, false);
 assert.equal(one(p, ".mix-page > .refused").textContent, "Something changed before that went through, so nothing was done. Here's how things stand now.");
-assert.deepEqual([shares(p)[0], held(button(p, "Save"), "disabled")], ["49%", true]);
+assert.deepEqual([shares(p)[0], held(button(p, "Save"), "disabled")], ["45%", true]);
 press(all(p, ".twice-one")[0]!);
 assert.deepEqual([shares(p)[0], one(p, ".mix-twice").hidden], ["40%", true]);
 
 // late answers: the first question answered last is never shown
 const answers: ((got: Wire["Preview"]) => void)[] = [];
 p = await opened(["largest_mix"], (server) => { server.preview = () => new Promise((done) => { answers.push(done); }); });
-press(all(p, ".dock-nudge")[0]!);
+press(all(p, ".row-less")[0]!);
 await wait(170);
-press(all(p, ".dock-nudge")[0]!);
+press(all(p, ".row-less")[0]!);
 await wait(170);
 const after = payload<Wire["Preview"]>("preview");
 const landing = (days: number): Wire["Preview"] => ({ ...after, landings: [{ ...after.landings[0]!, lands_at: 17_280_000 + days * 86_400 }] });
@@ -135,10 +134,10 @@ assert.deepEqual(await words(["The gate", 7000, false], [null, 5000, true]), [["
 
 // a goal's store shows the cards that make it, and the same tap goes back
 press(all(p, ".effect-goal")[1]!);
-assert.deepEqual(all(p, ".mix-tile").map((t) => t.dataset["part"]), ["card:c05"]);
+assert.deepEqual(all(p, ".mix-row").map((t) => t.dataset["part"]), ["card:c05"]);
 assert.ok(button(p, "\u2039\u00a0\u00a0Cards that make rope"));
 press(all(p, ".effect-goal")[1]!);
-assert.equal(all(p, ".mix-tile").length, 24);
+assert.equal(all(p, ".mix-row").length, 24);
 
 // with no mix yet the picker says that this is a new one
 const none = payload<Wire["Shown"]>("quiet");
@@ -154,7 +153,6 @@ p = await opened(["quiet"], (server) => {
 assert.deepEqual(all(p, ".head-pick")[1]!.querySelectorAll("option").map((o) => o.textContent), ["New mix"]);
 // SC39: what the first mix would do shows before it is saved, as an edit of any other does
 assert.ok(one(p, ".effect-store").textContent.includes("+0.04"), "a slow rate is never written as nought");
-press(button(p, "Add"));
 press(one(p, ".mix-tile"));
 await wait(200);
 assert.ok(one(p, ".effect-store").textContent.includes("+0.043"), "an edit that changes a rate never reads as no change");
@@ -169,7 +167,6 @@ const beyond = async (rate: number, now: Partial<Wire["Motion"]>, looked: { fill
   shown.view.stores = [{ ...shown.view.stores[0]!, cap: 3_600_000_000, fills_at: null, empties_at: null, now: { since: shown.view.at, value: 0, rate: 40, limit: 3_600_000_000, ...now } }];
   const got = { ...quicker, until_at: shown.view.at + 14 * 86_400, stores_after: [{ store: slow.store, rate, fills_at: null, empties_at: null, ...inSeconds(shown.view.at, looked) }] };
   const q = await opened(["quiet"], (server) => { server.open = () => Promise.resolve(shown); server.preview = () => Promise.resolve(got); });
-  press(button(q, "Add"));
   press(one(q, ".mix-tile"));
   await wait(200);
   return one(q, ".store-until").textContent;
@@ -191,14 +188,13 @@ assert.deepEqual(joined([c("a", 2000), c("b", 1000)], card("z")), [c("a", 2000),
 assert.deepEqual(joined([c("a", 0), c("b", 10_000)], card("z")), [c("a", 0), c("b", 5000), c("z", 5000)]);
 for (const full of [[9998, 1, 1], [3333, 3333, 3334], [1, 9999]]) assert.equal(idleOf(joined(full.map((s, i) => c(`c${i}`, s)), card("z"))), 0);
 
-// a press on a tile outside the mix adds it, each tile says what it gave, and one undo gives it all back
+// a press on a card outside the mix adds it, each row says what it gave, and one undo gives it all back
 p = await opened(SMALL);
-set(p, ".dock-number", "100", "change");
+press(button(p, "Share evenly"));
 const before = shares(p);
 press(button(p, "Add"));
 press(all(p, ".mix-tile")[0]!);
-assert.equal(all(p, ".mix-tile").length, before.length + 1);
-assert.equal(all(p, ".mix-tile")[before.length]!.getAttribute("aria-checked"), "true", "the card added is the chosen one");
+assert.equal(all(p, ".mix-row").length, before.length + 1);
 assert.ok(all(p, ".tile-gave").length > 0 && all(p, ".tile-gave")[0]!.textContent.startsWith("\u2212"));
 press(button(p, "\u21b6"));
 assert.deepEqual([shares(p), all(p, ".tile-gave").length], [before, 0]);
@@ -238,13 +234,13 @@ assert.deepEqual(new Editing(ruledView, new Drafts(null), "").users, { people: [
 
 // no answer: the line says so and the button asks again
 p = await opened(SMALL);
-press(all(p, ".dock-nudge")[0]!);
+press(all(p, ".row-less")[0]!);
 const answered = p.server.act;
 p.server.act = () => Promise.reject(new Error("no network"));
 press(button(p, "Save"));
 await wait(20);
 assert.equal(one(p, ".mix-page > .refused").textContent, "The game didn't answer. What you did may not have been saved.");
-assert.equal(shares(p)[0], "49%");
+assert.equal(shares(p)[0], "45%");
 p.server.act = answered;
 press(button(p, "Try again"));
 await wait(20);
