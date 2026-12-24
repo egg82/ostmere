@@ -1,14 +1,18 @@
 """The last stretch the app opens (EN159): one setting, and no stretch after it opens whatever its `opens` says."""
+import json
 from dataclasses import replace
 
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Atom, Condition, Fact
-from ashfall_app.design.ids import StretchId
-from ashfall_app.design.records import Stretch
-from ashfall_app.game.save import Save
-from tests.story.small import ONE_ID, TWO_ID, beat, catalogue, look, new, seen
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Not
+from ashfall_app.design.ids import PersonId, StretchId
+from ashfall_app.design.records import Screen, Slot, Stretch
+from ashfall_app.game.api import look as looked
+from ashfall_app.game.api import view
+from ashfall_app.game.page import Look
+from ashfall_app.game.save import Save, decode, encode
+from tests.story.small import ONE_ID, TWO_ID, beat, catalogue, line, look, new, seen
 
 THREE_ID, FOUR_ID = StretchId("three"), StretchId("four")
 
@@ -65,3 +69,77 @@ def test_en159_a_stretch_opened_before_the_edge_moved_back_stays_open_and_ends()
     save = replace(held_up, story=replace(held_up.story, seen={**held_up.story.seen, "c": held_up.story.since["start"]}))
     back = look(save, book(ONE_ID, two_ends=seen("c")), 1).save
     assert TWO_ID in back.story.opened and TWO_ID in back.story.ended
+
+
+WORDS = {name: f"the {name}" for name in ("edge_title", "edge_1", "edge_2", "edge_button", "edge_goal")}
+
+
+def shown(edge: StretchId | None, asks: bool = False, two_ends: Condition | None = None) -> Catalogue:
+    """With a goal line of the first stretch, and the page's own words for the end screen. `asks`: that line is about a question."""
+    made = book(edge, two_ends)
+    goal = line("goal", Slot.GOAL, when=Not(Atom(Fact.OPEN, "o_ash")) if asks else ALWAYS)
+    words = tuple(Screen("ui-words", name, ALWAYS, {"text": text}) for name, text in WORDS.items())
+    return replace(made, lines={**made.lines, Slot.GOAL: (goal,)}, screens=(*words, Screen("pages", "town", ALWAYS, {"name": "the town"})),
+                   people={PersonId(p): (Case(ALWAYS, True),) for p in ("player", "ann", "bob")})
+
+
+def gone_on(save: Save, edge: StretchId) -> Save:
+    """The player presses the end screen's button."""
+    return looked(save, Look(ends=frozenset({edge})), frozenset())
+
+
+def test_en159_the_end_screen_is_there_a_month_past_the_edge_and_not_with_the_edge_moved_on() -> None:
+    made = shown(ONE_ID)
+    month = look(look(new(made), made, 1).save, made, 30).save
+    got = view(month, made)
+    assert got.end is not None
+    assert ([x.text for x in got.end.lines], got.end.title, got.end.button, got.end.edge) == (
+        ["the edge_1", "the edge_2"], "the edge_title", "the edge_button", ONE_ID)
+    assert got.goal == "the edge_goal"
+    moved = view(month, shown(TWO_ID))
+    assert (moved.end, moved.goal) == (None, "goal")
+
+
+def test_en159_the_end_screen_waits_for_the_open_stretchs_own_ends() -> None:
+    """The third's `opens` holds as soon as the second has told its scene, which goes on telling."""
+    made = shown(TWO_ID, two_ends=seen("never"))
+    save = new(made)
+    for _ in range(4):
+        save = look(save, made, 1).save
+    assert "b" in save.story.seen
+    assert (view(save, made).end, view(save, made).goal) == (None, "goal")
+
+
+def test_en159_the_end_screen_comes_after_the_visits_scenes() -> None:
+    made = shown(ONE_ID)
+    unread = look(new(made), made, 1, read=False).save
+    assert unread.story.unshown and ONE_ID in unread.story.ended
+    assert view(unread, made).end is None
+    assert view(replace(unread, story=replace(unread.story, unshown=())), made).end is not None
+
+
+def test_en159_the_end_screen_comes_once_for_each_place_the_edge_has_stood() -> None:
+    at_one = shown(ONE_ID)
+    save = gone_on(look(new(at_one), at_one, 1).save, ONE_ID)
+    save = decode(encode(look(save, at_one, 3).save))
+    assert view(save, at_one).end is None
+    assert view(save, at_one).goal == "the edge_goal"
+    at_two = shown(TWO_ID)
+    for _ in range(4):
+        save = look(save, at_two, 1).save
+    again = view(save, at_two).end
+    assert again is not None and again.edge == TWO_ID
+    assert view(gone_on(save, TWO_ID), at_two).end is None
+    assert view(save, at_one).end is None, "a save that went further isn't at the first edge again"
+
+
+def test_en159_a_goal_line_about_a_question_stays() -> None:
+    made = shown(ONE_ID, asks=True)
+    assert view(look(new(made), made, 1).save, made).goal == "goal"
+
+
+def test_en159_a_save_from_before_the_end_screen_loads() -> None:
+    made = shown(ONE_ID)
+    doc = json.loads(encode(look(new(made), made, 1).save))
+    del doc["page"]["looked"]["ends"]
+    assert view(decode(json.dumps(doc)), made).end is not None

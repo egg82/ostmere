@@ -1,7 +1,7 @@
 """What the page asks, in the game's own values. An action's id that the catalogue lacks goes through as it came, and the game refuses it."""
 from ...design.catalogue import Catalogue
 from ...design.conditions import Value
-from ...design.ids import BeatId, BillId, ConsumerId, CrewId, PersonId, PlaceId, StateId
+from ...design.ids import BeatId, BillId, ConsumerId, CrewId, PersonId, PlaceId, StateId, StretchId
 from ...economy.state import (CardShare, MixRule, MixShare, Otherwise, PartyRule, QueuedMix, QueuedRun, QueuedTap, Rule, RuleKind,
                               SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShare, TapRule, Until)
 from ...engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
@@ -125,6 +125,7 @@ def seen(sent: r.LookRequest, catalogue: Catalogue) -> Seen:
         screens=other & SCREENS, places=frozenset(PlaceId(i) for i in other & pages), sheets=other & pages,
         stores=frozenset(StoreId(i) for i in other) & catalogue.stores,
         questions=frozenset(q for i in sent.question_ids if (q := OfferId(i)) in catalogue.questions),
+        ends=frozenset(StretchId(i) for i in sent.end_ids) & {s.id for s in catalogue.stretches},
     )
     return Seen(look, tuple(CardId(i) for i in sent.card_ids), frozenset(LineKey(i) for i in sent.note_ids),
                 frozenset(LineKey(i) for i in sent.talk_ids), tuple(sent.page_ids), frozenset(PersonId(i) for i in sent.people_ids) & {*catalogue.people})

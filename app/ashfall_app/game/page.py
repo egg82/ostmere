@@ -4,7 +4,7 @@ picked and not yet read to its end is in Story.unshown."""
 from collections.abc import Mapping, Set
 from dataclasses import dataclass, field, replace
 
-from ..design.ids import BeatId, PersonId, PlaceId
+from ..design.ids import BeatId, PersonId, PlaceId, StretchId
 from ..economy.state import Hurt
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
 from ..story.state import Result, Said
@@ -67,6 +67,8 @@ class Look:
     people: frozenset[PersonId] = frozenset()
     """Whom the town's picture has drawn while it was on screen, and whoever spoke in a coming home, a job's end or a reply that was
     shown. They are met by that, for good."""
+    ends: frozenset[StretchId] = frozenset()
+    """The last open stretches whose end screen the player has gone on from (EN159)."""
 
 
 @dataclass(frozen=True)
@@ -86,7 +88,8 @@ def looked(page: Page, look: Look, dismissed: frozenset[LineKey] = frozenset(), 
     """Only ever adds, so the same twice is the same as once and two devices can't undo each other's."""
     was = page.looked
     now = Look(was.screens | look.screens, was.places | look.places, was.sheets | look.sheets, was.stores | look.stores,
-               was.questions | look.questions, was.read | look.read, {**was.cards, **look.cards}, was.people | look.people)
+               was.questions | look.questions, was.read | look.read, {**was.cards, **look.cards}, was.people | look.people,
+               was.ends | look.ends)
     return replace(page, looked=now, unheard=page.unheard - shown, notes=tuple(
         replace(n, dismissed=True) if n.said.line in dismissed else n for n in page.notes))
 
