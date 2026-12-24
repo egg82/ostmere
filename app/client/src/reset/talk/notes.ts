@@ -6,13 +6,13 @@ import type { Wire } from "../../api/reset";
 import { el } from "../../ui/dom";
 import { keptOf } from "../book/kept";
 import { wide } from "../frame/scroll";
-import { canMake } from "../mixes/rules/rulenew";
 import type { Action } from "../shell/actions";
-import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Press } from "../work/press";
 import { linked } from "./leads";
 import { type Box, over, placeBy, type Spot } from "./place";
+import { boxOf, clip, inSight, newestOn, rectOf, seenScreen, shownWhole, stripNode } from "./room";
+import { thingOf } from "./things";
 
 type Note = Wire["Note"];
 type Beside = NonNullable<Note["beside"]>["to"];
@@ -25,15 +25,6 @@ const TAPPED: readonly (readonly [string, Used, (n: HTMLElement) => string])[] =
   [".skill-row", "skill", (n) => n.dataset["skill"]!],
   ["[data-card]", "card", (n) => n.dataset["card"]!],
 ];
-
-/** Where each kind of thing is in the page. */
-const THING: Readonly<Partial<Record<Beside, (id: string) => string>>> = {
-  card: (id) => `[data-card="${id}"]`,
-  store: (id) => `.store-row[data-store="${id}"], .head-tiles`,   // the tiles stand for the stores while those are folded away
-  skill: (id) => `.skill-row[data-skill="${id}"]`,
-  question: (id) => `[data-question="${id}"]`,
-  part: (id) => ({ mix: ".to-day", rules: ".mix-rules", coming: ".coming-line" })[id] ?? `[data-part="${id}"]`,
-};
 
 const TAPPABLE = ".strip, button, a[href], input, select, textarea, summary, label, [role=\"button\"], [role=\"tab\"], [data-card]";
 /** The widths the box is tried at, the widest first: a narrower one fits a narrower gap. */
@@ -278,78 +269,3 @@ export function cross(ctx: ScreenContext, off: () => void): HTMLButtonElement {
   button.addEventListener("click", off);
   return button;
 }
-
-const rectOf = (n: Element): Box => n.getBoundingClientRect();
-
-const boxOf = (n: Element): Box => {
-  const { left, top, width, height } = rectOf(n);
-  return { left, top, width, height };
-};
-
-/** The part of one box that lies inside another. */
-function clip(a: Box, b: Box): Box {
-  const left = Math.max(a.left, b.left), top = Math.max(a.top, b.top);
-  return { left, top, width: Math.max(0, Math.min(a.left + a.width, b.left + b.width) - left), height: Math.max(0, Math.min(a.top + a.height, b.top + b.height) - top) };
-}
-
-/** The screen but for the bars that lie over what scrolls under them (talk/sight.ts). On a wide page there are none. */
-function seenScreen(): Box {
-  let top = 0, bottom = 0;
-  for (const bar of document.querySelectorAll<HTMLElement>(".goal-bar, .tabs")) {
-    const at = getComputedStyle(bar).position;
-    if (at === "fixed") bottom += bar.offsetHeight || 0;
-    else if (at === "sticky") top += bar.offsetHeight || 0;
-  }
-  return { left: 0, top, width: document.documentElement.clientWidth, height: window.innerHeight - top - bottom };
-}
-
-/** The screen, or what of it the panel shows for something that scrolls inside the panel. */
-function seenFor(node: HTMLElement, screen: Box): Box {
-  const panel = wide() ? document.querySelector<HTMLElement>(".game > .panel") : null;
-  return panel?.contains(node) ? clip(screen, rectOf(panel)) : screen;
-}
-
-function inSight(node: HTMLElement, screen: Box): boolean {
-  const seen = seenFor(node, screen), r = rectOf(node);
-  return r.top < seen.top + seen.height && r.top + r.height >= seen.top && r.left < seen.left + seen.width && r.left + r.width > seen.left;
-}
-
-const stripNode = (): HTMLElement | null => document.querySelector<HTMLElement>(".strip");
-const newestOn = (strip: HTMLElement | null): Element | null => strip?.querySelector(".lines")?.lastElementChild ?? strip;
-
-function shownWhole(strip: HTMLElement): boolean {
-  const r = rectOf(strip), seen = seenFor(strip, seenScreen());
-  return !strip.parentElement?.closest("[hidden], [inert]") && !strip.hidden && r.height > 0 && r.top >= seen.top && r.top + r.height <= seen.top + seen.height;
-}
-
-/** The note's thing, where it is in sight. A note about nothing that is on a page stands on the home screen. */
-function thingOf(view: View, n: Note): HTMLElement | null {
-  if (n.beside?.to === "part" && n.beside.id === "coming" && view.coming === null) return null;   // it speaks of a time
-  const loose = !hasPage(view, n);
-  const where = loose ? ".home-notes" : THING[n.beside!.to]!(n.beside!.id);
-  const screen = seenScreen();
-  for (const node of document.querySelectorAll<HTMLElement>(where)) {
-    if (node.closest("[hidden], [inert]")) continue;
-    const r = rectOf(node);
-    if (r.width > 0 && (loose || r.height > 0) && inSight(node, screen)) return node;
-  }
-  return null;
-}
-
-function hasPage(view: View, { beside }: Note): boolean {
-  switch (beside?.to) {
-    case "card": return view.cards.some((c) => c.card === beside.id && c.group !== null);
-    case "store": return partOpen(view, "ledger") && view.stores.some((s) => s.store === beside.id);
-    case "question": return view.questions.some((q) => q.question === beside.id);
-    case "skill": return view.skills.some((s) => s.skill === beside.id);
-    case "part": return PARTS[beside.id]?.(view) === true;
-    default: return false;
-  }
-}
-
-/** Whether each part of a screen that a note can stand beside is on one. */
-const PARTS: Readonly<Record<string, (view: View) => boolean>> = {
-  mix: (view) => view.days.length > 0 && partOpen(view, "mix"),
-  rules: (view) => partOpen(view, "mix") && view.days.some((d) => d.rules.length > 0 || canMake(view, d)),
-  coming: () => true,   // head.ts draws it beside a time alone, and it waits for one: it is never loose
-};
