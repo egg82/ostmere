@@ -30,11 +30,17 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
     return out
 
 
+def _rows(seats: str | list[str] | None) -> list[str] | list[str | None]:
+    """The one spot a scene seats people at, or the rows round its table."""
+    return seats if isinstance(seats, list) else [seats]
+
+
 def _seats(sheets: list[Sheet], pictures: list[Record], home: dict[str, str | None]) -> Iterator[str]:
     """Whoever has no spot in a scene's picture has somewhere to stand: a spot of that picture, the scene's own or the picture's."""
     usual = {p["picture"]: p.get("seats") for p in pictures}
     told = [(f"{s.id}: beats {b['id']}", b["backdrop"], b.get("seats", usual.get(b["backdrop"]))) for s in sheets for b in s["beats"] if b.get("backdrop") in usual.keys() - {"town"}]
-    yield from (f"{who}: no seats called {seats} in {picture}" for who, picture, seats in told if home.get(seats or "") != picture)
+    rows = ((who, picture, row) for who, picture, seats in told for row in _rows(seats))
+    yield from (f"{who}: no seats called {row} in {picture}" for who, picture, row in rows if home.get(row or "") != picture)
 
 
 def tap(there: Record | bool, spots: set[str]) -> bool:
