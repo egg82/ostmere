@@ -112,11 +112,11 @@ def _under(store: str, whole: int) -> Row:
     return _from(store, whole * QUANTITY_SCALE, False)
 
 
-def _left(store: StoreId, whole: int) -> Row:
-    """The whole ones in a heap. None before anything has set it, so that no condition reads it as gone."""
+def _left(store: StoreId, *wholes: int) -> Row:
+    """The whole ones in a heap, and the numbers that conditions read it against. None where the save has no heap of it."""
     def left(seen: Seen) -> Value:
         return amount_in(seen.town.economy, store) // QUANTITY_SCALE if store in seen.town.economy.stores else None
-    return Row(left, lambda _: ((store, whole * QUANTITY_SCALE),))
+    return Row(left, lambda _: tuple((store, whole * QUANTITY_SCALE) for whole in wholes))
 
 
 def _out(store: StoreId) -> Row:
@@ -232,7 +232,7 @@ def digging(plan: Plan, table: Table) -> bool:
 
 
 ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
-    "heap": _left(StoreId("heap"), 12),
+    "heap": _left(StoreId("heap"), 12), "near_roots": _left(StoreId("near_roots"), 200, 1),
     "no_meal": Row(_no_meal), **{str(state): _out(store) for store, state in EMPTY.items()},
     "no_pelts": _under("pelts", 1), "ash_short": _under("pale_ash", 10), "ash_some": _at_least("pale_ash", 1),
     "ash_forty": _at_least("pale_ash", 40), "ash_ready": _at_least("pale_ash", 300), "ash_ready_2": _at_least("pale_ash", 450),
@@ -255,7 +255,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     name: Row(lambda seen, name=name: name in seen.town.economy.tallies) for name in LEFT}
 
 OWED: Mapping[str, tuple[str, ...]] = {
-    "E3": ("near_roots", "jobs_over", "trade_most", "trade_least",
+    "E3": ("jobs_over", "trade_most", "trade_least",
            "trade_tried_all", "vincent_high", "anne_high", "ursula_high", "oliver_high"),
     "E5": ("beds_more", "tahr_short", "party_out", "most_sent", "guard_hurt", "house_hurt", "house_mark_full",
            "game:mark"),

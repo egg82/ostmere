@@ -40,4 +40,4 @@ def test_the_compile_refuses_a_name_that_is_no_count(name: str) -> None:
 
 
 def test_the_sheets_say_what_scavenge_carries_out_of(made: Catalogue) -> None:
-    assert {name: heap.makes for name, heap in made.heaps.items() if heap.makes} == {"heap": "stones"}
+    assert {name: (heap.start, heap.makes) for name, heap in made.heaps.items()} == {"heap": (264, "stones"), "near_roots": (400, None)}

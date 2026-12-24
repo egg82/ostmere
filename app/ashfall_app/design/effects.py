@@ -1,6 +1,7 @@
 """Every rate, pay, cost and gift as one kind of effect (EN3): who it reaches is worked out by the compile step, and a word
 nobody has mapped to a target fails the compile."""
-from dataclasses import dataclass
+from collections.abc import Container
+from dataclasses import dataclass, replace
 from enum import Enum
 from fractions import Fraction
 
@@ -290,3 +291,11 @@ class Effect:
     """For each walk: the state that says whose place the player takes."""
     first_waits_for: OfferId | None = None
     """For each fresh hurt: the question that the first in the game waits for. Its answer is the state of the same name."""
+
+
+def on_heap(effect: Effect, heaps: Container[StoreId]) -> Effect:
+    """A rate on a count that the town keeps as a store reaches that store."""
+    if effect.on is not On.STORE:
+        return effect
+    return replace(effect, reaches=tuple(StoreTarget(StoreId(t.state)) if isinstance(t, StateTarget) and StoreId(t.state) in heaps else t
+                                         for t in effect.reaches))

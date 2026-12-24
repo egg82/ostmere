@@ -6,7 +6,7 @@ from functools import cached_property, lru_cache
 
 from ..design.cards import Again, Card
 from ..design.catalogue import Catalogue
-from ..design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per, PlaceTarget, StoreTarget
+from ..design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per, PlaceTarget, StoreTarget, on_heap
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId, StateId
 from ..engine.core.ids import CardId, StoreId
@@ -62,7 +62,7 @@ class Plan:
     @cached_property
     def _brought(self) -> tuple[Effect, ...]:
         waited = {EffectId(name) for names in NOT_THE_TOWNS.values() for name in names}
-        return tuple(e for e in self.catalogue.effects.values()
+        return tuple(e for e in (on_heap(e, self.catalogue.heaps) for e in self.catalogue.effects.values())
                      if e.id not in LATER or e.id in waited and town_stores(e) and set(town_stores(e)) <= self.uncapped)
 
     @cached_property
