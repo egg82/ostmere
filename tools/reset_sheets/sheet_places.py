@@ -22,11 +22,19 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
         out += [f"{sheet.id}: {x}" for x in (*_pages(sheet, places, pictures), *_stands(sheet, ids, drawn, names))]
     for page in pages:
         out += [f"page {page['place']}: {w}" for key, listed in (("name", None), ("picture", pictures)) for w in _cases(page[key], key, listed, names)]
+    out += _seats(sheets, shared(root, "pictures"), {s["id"]: s["picture"] for s in spots})
     for drawing in shared(root, "pictures"):
         out += [f"picture {drawing['picture']}: {w}" for w in _seen(drawing, names)]
     for spot in spots:
         out += [f"spot {spot['id']}: {w}" for c in spot.get("instead", []) for w in (*names.wrong(c["when"]), *_listed(c["spot"], "spot", ids - UNMARKED - {spot["id"]}))]
     return out
+
+
+def _seats(sheets: list[Sheet], pictures: list[Record], home: dict[str, str | None]) -> Iterator[str]:
+    """Whoever has no spot in a scene's picture has somewhere to stand: a spot of that picture, the scene's own or the picture's."""
+    usual = {p["picture"]: p.get("seats") for p in pictures}
+    told = [(f"{s.id}: beats {b['id']}", b["backdrop"], b.get("seats", usual.get(b["backdrop"]))) for s in sheets for b in s["beats"] if b.get("backdrop") in usual.keys() - {"town"}]
+    yield from (f"{who}: no seats called {seats} in {picture}" for who, picture, seats in told if home.get(seats or "") != picture)
 
 
 def tap(there: Record | bool, spots: set[str]) -> bool:
