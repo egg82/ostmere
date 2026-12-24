@@ -3,12 +3,13 @@ from dataclasses import replace
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.cards import Card
-from ashfall_app.economy.state import Learned
+from ashfall_app.economy.state import CardState, Learned
 from ashfall_app.game.api import new_save, view
-from ashfall_app.game.screen import SkillView
+from ashfall_app.game.screen import SkillView, View
+from ashfall_app.game.told import Link, LinkTo
 from ashfall_app.story.state import Since
-from ashfall_app.design.ids import BeatId
-from ashfall_app.engine.core.ids import SkillId
+from ashfall_app.design.ids import BeatId, StretchId
+from ashfall_app.engine.core.ids import CardId, SkillId
 from tests.game.shown.leaks import leaks
 from tests.game.shown.random_saves import random_save
 from tests.story.conftest import made
@@ -54,3 +55,28 @@ def test_a_level_to_come_says_what_it_brings(made: Catalogue) -> None:
 
 def made_word(made: Catalogue, key: str) -> str:
     return next(str(s.fields["text"]) for s in made.screens if s.id == key)
+
+
+def stool(made: Catalogue, catalogue: Catalogue, *later: str) -> View:
+    """The first night's flint work is done, so the stool and the fireback are on screen, each asking a level."""
+    new = new_save(made, 11, 0)
+    story = replace(new.story, opened=new.story.opened | {StretchId(s) for s in later})
+    save = replace(new, story=story, economy=replace(new.economy, cards={CardId("knap_edge"): CardState(2)}))
+    got = view(save, catalogue)
+    assert not leaks(got, save, catalogue)
+    return got
+
+
+def test_a_level_a_card_asks_for_is_a_link_to_the_skill(made: Catalogue) -> None:
+    card = next(c for c in stool(made, made).cards if c.card == "make_stool")
+    assert card.unmet_need and card.unmet_link == Link(LinkTo.SKILL, "woodcutting", card.unmet_need)
+
+
+def test_after_the_opening_a_card_that_asks_for_a_level_shows_the_row(made: Catalogue) -> None:
+    assert not any(s.id == "skill_woodcutting" for s in made.screens if s.kind == "screen")
+    untrained = replace(made, cards={k: replace(c, skill=()) for k, c in made.cards.items()})
+    later = str(made.stretches[1].id)
+    assert "make_stool" in {c.card for c in stool(made, untrained, later).cards}
+    assert "woodcutting" in {s.skill for s in stool(made, untrained, later).skills}
+    silent = replace(untrained, cards={k: replace(c, needs={}) for k, c in untrained.cards.items()})
+    assert "woodcutting" not in {s.skill for s in stool(made, silent, later).skills}

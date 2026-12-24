@@ -24,7 +24,9 @@ from ...story.lines import speaks
 from ..blanks import season_left
 from ..told import CampView, EndView, FeltView, SeasonView, Spoken, Voice
 from ..screen import SkillView, StoreView
+from ..views.choices import CardView
 from .desk import Desk
+from .kept import asked_skills
 
 
 def goal(d: Desk) -> str | None:
@@ -78,13 +80,14 @@ def change(times: Fraction) -> str:
     return f"{math.trunc((times - 1) * 10000) / 100:+.2f}".rstrip("0").rstrip(".") + "%"
 
 
-def skills(d: Desk) -> tuple[SkillView, ...]:
+def skills(d: Desk, cards: tuple[CardView, ...]) -> tuple[SkillView, ...]:
     """In the opening each shows by its own record there (SC3); later by its `screen` record, or with none, from the first card on
-    screen that trains it."""
+    screen that trains it or asks for a level of it."""
     trains: dict[SkillId, list[CardId]] = {}
     for card in d.cards:
         if not card.lesson and (skill := skill_of(card, d.facts)):
             trains.setdefault(skill, []).append(card.id)
+    asked = {skill for card in cards for skill in (*asked_skills(d, card.card), *((SkillId(card.unmet_link.id),) if card.unmet_link else ()))}
     records = {s.id: s.when for s in d.catalogue.screens if s.kind == "screen"}
 
     def shows(skill: SkillId) -> bool:
@@ -92,9 +95,9 @@ def skills(d: Desk) -> tuple[SkillView, ...]:
             opens = d.catalogue.opens.skills.get(skill)
             return opens is not None and d.facts.holds(opens)
         when = records.get(f"skill_{skill}")
-        return skill in trains if when is None else d.facts.holds(when)
+        return skill in trains or skill in asked if when is None else d.facts.holds(when)
 
-    every = dict.fromkeys((*d.catalogue.opens.skills, *sorted({*trains, *d.save.economy.skills})))
+    every = dict.fromkeys((*d.catalogue.opens.skills, *sorted({*trains, *asked, *d.save.economy.skills})))
     shown = [skill for skill in every if shows(skill) and d.words.own.get(f"skill:{skill}")]
     economy = d.at.town.economy
     seen = replace(economy, skills={s: had for s, had in economy.skills.items() if s in shown})

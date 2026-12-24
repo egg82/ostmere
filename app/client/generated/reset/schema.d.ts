@@ -435,6 +435,8 @@ export interface components {
             blocked: components["schemas"]["Block"] | null;
             /** @description The first unmet need of the next stage, for `matters` "need". Null: none, or none that has words. */
             unmet_need: components["schemas"]["Words"] | null;
+            /** @description To the skill's row, where `unmet_need` asks for a level of one. */
+            unmet_link: components["schemas"]["Link"] | null;
             /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
             queue_as: components["schemas"]["Queueing"] | null;
             /**
@@ -825,7 +827,7 @@ export interface components {
          * LinkTo
          * @enum {string}
          */
-        LinkTo: "card" | "question" | "place" | "person" | "store" | "road" | "book_page" | "screen";
+        LinkTo: "card" | "question" | "place" | "person" | "store" | "skill" | "road" | "book_page" | "screen";
         /**
          * LookRequest
          * @description What the player has now opened or dismissed, so that its mark clears. It isn't an action: it carries no count, changes nothing

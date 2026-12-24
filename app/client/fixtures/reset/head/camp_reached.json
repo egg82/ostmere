@@ -87,6 +87,7 @@
     "one_tap": "start",
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": true,
     "opens_at": null,
@@ -159,6 +160,7 @@
      "waits_for": []
     },
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -229,6 +231,7 @@
      ]
     },
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -289,6 +292,7 @@
     "one_tap": "start",
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,

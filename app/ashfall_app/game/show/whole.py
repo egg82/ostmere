@@ -20,7 +20,7 @@ from .places import opened, page_name, places, screens
 def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None = None) -> View:
     d = desk(save, catalogue, seam)
     asked, jobs, stores, days, bar = questions.asked(d), cards(d), head.stores(d), hands.days(d), hands.bar(d)
-    skills = head.skills(d)
+    skills = head.skills(d, jobs)
     scene, home, ended, talk, greyed = said.scene(d), said.home(d), said.ended(d), said.talk(d), hands.greyed(d)
     top = said.top_line(d)
     lines = (*(scene.lines if scene else ()), *home, *talk, *(x for e in ended for x in e.lines), *((top,) if top else ()))
