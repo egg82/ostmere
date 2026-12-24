@@ -21,11 +21,12 @@ from .settling.day import brought
 from .shares import NONE
 from .state import Economy
 from .limits.floors import spare
-from .limits.heaps import BEHIND, STONES
 from .limits.held import FED_LAST
 from .stores import LAMP_OIL, Town, acts, amount_in, amounts, tonight
 
 LIT = frozenset({OIL_OUT, OIL_LOW})
+STONES = StoreId("stones")
+"""`nightly` counts in stones (design/records.py)."""
 """The states whose lamps are out, which a dusk reads as if none were."""
 ROAD_NIGHTS = 3
 """Of the whole road, for its furthest lamps to be lit again (EN129)."""
@@ -100,9 +101,10 @@ def banked(dawned: Dawned) -> Economy:
         if short:
             need = int(state.nightly[1] * QUANTITY_SCALE)
             home = min(need, amount_in(town.economy, STONES))
-            if home + amount_in(town.economy, BEHIND[STONES]) >= need:
-                for store, part in ((STONES, home), (BEHIND[STONES], need - home)):
-                    if part:
+            heap = town.plan.catalogue.behind.get(STONES)
+            if home + (amount_in(town.economy, heap) if heap else 0) >= need:
+                for store, part in ((STONES, home), (heap, need - home)):
+                    if store and part:
                         town = _by(town, store, -part)
                 short = False
         tallies = {name: at for name, at in town.economy.tallies.items() if name != state.id}

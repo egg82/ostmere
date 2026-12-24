@@ -28,7 +28,7 @@ from .night import Dawned, passed
 from .orders import Order, ordered
 from .plan import NIGHTFALL
 from .state import Economy, Finished, Orders, RaidState
-from .stores import Town
+from .stores import Town, stocked
 
 
 @dataclass(frozen=True)
@@ -131,8 +131,8 @@ PAYS: Mapping[Dawn, Due] = {Dawn.TENTH_DAY: Due.DAY_10, Dawn.WEEK: Due.WEEKLY}
 
 def begin(catalogue: Catalogue, first_dawn: int) -> Economy:
     """The economy at time 0, with the calendar's `first_dawn`. What a store, a card or anybody's day isn't named for has never been touched."""
-    return Economy(0, {}, {}, {}, (), {}, (), (), (), (), {}, Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()),
-                   frozenset(), {}, {}, first_dawn - NIGHTFALL)
+    return stocked(Economy(0, {}, {}, {}, (), {}, (), (), (), (), {}, Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()),
+                   frozenset(), {}, {}, first_dawn - NIGHTFALL), catalogue)
 
 
 def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int, watched: frozenset[StateId] | None = None,
