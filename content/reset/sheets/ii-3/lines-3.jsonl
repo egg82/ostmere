@@ -202,3 +202,4 @@
 {"id": "built_practice_building.ii3.1", "in": "built:practice_building", "seq": 1, "who": "lucy", "when": "always", "text": "There's been an evening spent under the hall roof, looking at the props.", "from": "new"}
 {"id": "built_weir.ii3.1", "in": "built:weir", "seq": 1, "who": "lucy", "when": "always", "text": "The weir's been cleared.", "from": "new"}
 {"id": "built_bedding.ii3.1", "in": "built:bedding", "seq": 1, "who": "lucy", "when": "always", "text": "The bedding's been dried on the warm stone.", "from": "new"}
+{"id": "journal.920", "in": "journal", "seq": 920, "who": "journal", "when": "just_back & seen:walk_in & !seen:names_after & baldwin_is=town", "text": "A lot has gone by without my writing it down. The main thing is that Baldwin's here, with the three who walked up from the south with him.", "from": "new", "silent": true}

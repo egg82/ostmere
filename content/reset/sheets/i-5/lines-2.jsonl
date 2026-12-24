@@ -113,3 +113,5 @@
 {"id": "built_road_start.1", "in": "built:road_start", "seq": 1, "who": "lucy", "when": "always", "text": "The road goes all the way across the open ground.", "from": "new"}
 {"id": "built_bed_stones.1", "in": "built:bed_stones", "seq": 1, "who": "lucy", "when": "always", "text": "There are stones right round Mary's beds.", "from": "new"}
 {"id": "built_hunt_deer.1", "in": "built:hunt_deer", "seq": 1, "who": "lucy", "when": "always", "text": "The last of the deer is on the smoking rack.", "from": "new"}
+{"id": "journal.417", "in": "journal", "seq": 417, "who": "journal", "when": "seen:B13", "text": "Things are a different colour in the sun. Mary's blanket turns out to be green.", "from": "new", "sets": {"blanket_slip": true}, "silent": true}
+{"id": "journal.418", "in": "journal", "seq": 418, "who": "journal", "when": "blanket_slip & days:B13>=3 & mary_is=town", "text": "Mary was shaking her blanket out this morning, and it's red. I don't know where I got green from.", "from": "new", "silent": true}
