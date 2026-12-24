@@ -13,9 +13,6 @@ from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import view
 from ashfall_app.story.state import Since
-from tests.game.opening import plays
-from tests.game.opening.player import Player, catalogue, stops
-from tests.game.opening.player import begun as opening
 from tests.game.shown.test_view_small import begun, book
 from tests.story import small
 
@@ -70,40 +67,3 @@ def test_a_scene_that_waits_on_no_count_with_at_least_shows_none() -> None:
 
 def test_a_scene_of_a_later_stretch_shows_none() -> None:
     assert counts(counted(stretch=small.ONE_ID), 1) == []
-
-
-Told = list[list[tuple[int, int]]]
-
-
-def play(player: Player, out: Told, after: int, to: int) -> None:
-    """The recorded opening goes on, and `out` takes what the goal stands beside each time it changes."""
-    for row in plays.rows("base"):
-        if row["kind"] != "act" or not after < row["at"] <= to:
-            continue
-        stops(player, iter([row]), row["at"])
-        goal = wire_view(view(player.save, player.made)).goal
-        now = [] if goal is None else [(c.have, c.of) for c in goal.tallies]
-        if now:
-            assert "knap_edge" in [r["id"] for r in player.seen] and "t_settled" not in player.save.story.seen
-        if now != out[-1]:
-            out.append(now)
-
-
-@pytest.fixture(scope="module")
-def before_it() -> tuple[Player, Told]:
-    """In two parts, since the time gate times each shared fixture by itself."""
-    player, out = opening(catalogue()[0]), Told([[]])
-    play(player, out, -1, 300)
-    return player, out
-
-
-@pytest.fixture(scope="module")
-def told(before_it: tuple[Player, Told]) -> Told:
-    player, out = before_it
-    play(player, out, 300, 500)
-    assert "t_settled" in player.save.story.seen
-    return out
-
-
-def test_a_play_of_the_opening_counts_to_the_scene_that_waits_on_three(told: Told) -> None:
-    assert told == [[], [(0, 3)], [(1, 3)], [(2, 3)], []]

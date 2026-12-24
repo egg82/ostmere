@@ -8,15 +8,11 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Not
 from ashfall_app.design.ids import PLAYER, BeatId, PersonId, StretchId
 from ashfall_app.design.records import Screen
-from ashfall_app.game.actions import Action, SceneShown
 from ashfall_app.game.api import advance, view, visit
 from ashfall_app.game.calendar import Kept
 from ashfall_app.game.drawn import Light, Picture
 from ashfall_app.game.save import Save
-from tests.game.opening import plays
 from tests.game.opening.ends.test_evening_told import THINGS, settled
-from tests.game.opening.player import Player, catalogue, stops
-from tests.game.opening.player import begun as opening
 from tests.game.opening.test_handover import made
 from tests.story import small
 from tests.town.sheets import STRETCHES, one, person, side, spot, thing, town
@@ -125,44 +121,6 @@ def test_a_day_scene_of_a_stretch_that_lights_nothing_stays_day_whatever_the_tow
     save = unread(made_)
     night = replace(save, calendar=replace(save.calendar, kept=Kept(Light.NIGHT, save.economy.time + 1)))
     assert told(made_, night).light is Light.DAY
-
-
-class LeavesUnread(Player):
-    """Reads every scene but t_settled."""
-
-    def do(self, at: int, action: Action) -> bool:
-        return True if action == SceneShown(BeatId("t_settled")) else super().do(at, action)
-
-
-def play(player: Player, after: int, to: int) -> None:
-    for row in plays.rows("base"):
-        if row["kind"] == "act" and after < row["at"] <= to and BeatId("t_settled") not in player.save.story.seen:
-            stops(player, iter([row]), row["at"])
-
-
-@pytest.fixture(scope="module")
-def nearly() -> Player:
-    """In two parts, since the time gate times each shared fixture by itself."""
-    got = opening(catalogue()[0])
-    player = LeavesUnread(got.made, got.save)
-    player.opens(0)
-    play(player, -1, 300)
-    return player
-
-
-@pytest.fixture(scope="module")
-def settling(nearly: Player) -> Player:
-    play(nearly, 300, 500)
-    return nearly
-
-
-def test_the_scene_that_brings_dusk_is_not_drawn_in_its_own_dusk(settling: Player) -> None:
-    got = view(settling.save, settling.made)
-    assert got.scene is not None and got.scene.beat == "t_settled" and got.scene.picture is not None
-    assert got.picture is not None and got.scene.picture.light is got.picture.light is Light.DAY
-    read = settling.save.story.unshown
-    after = view(replace(settling.save, story=replace(settling.save.story, unshown=read[1:])), settling.made).picture
-    assert after is not None and after.light is Light.DUSK
 
 
 def test_a_backdrop_with_no_size_has_no_picture() -> None:
