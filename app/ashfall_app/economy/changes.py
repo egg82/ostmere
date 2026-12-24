@@ -105,5 +105,5 @@ def show(economy: Economy, cards: tuple[CardId, ...]) -> Economy:
     return replace(economy, cards={**economy.cards, **new})
 
 
-def tell_raids(economy: Economy) -> Economy:
-    return replace(economy, raids=replace(economy.raids, untold=()))
+def tell_raids(economy: Economy, raids: int) -> Economy:
+    return replace(economy, raids=replace(economy.raids, untold=economy.raids.untold[raids:]))

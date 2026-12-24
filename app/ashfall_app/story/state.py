@@ -139,6 +139,15 @@ class Progress:
 
 
 @dataclass(frozen=True)
+class RaidSaid:
+    """A raid line that has been picked and not yet been on screen."""
+
+    line: LineKey
+    raids: int
+    """How many of the economy's RaidState.untold it tells, oldest first."""
+
+
+@dataclass(frozen=True)
 class Story:
     states: Mapping[StateId, Value]
     """Only what something set. A worked-out state is never here."""
@@ -171,7 +180,8 @@ class Story:
     """Scenes that waited as a stretch that `drops_waiting` opened (ruling 340). One that repeats leaves as its `when` stops
     holding."""
     raid_turns: Mapping[LineKey, int] = field(default_factory=dict[LineKey, int])
-    """How often each raid line has been said, for the lines to take turns by."""
+    """How often each raid line has been on screen, for the lines to take turns by."""
+    raid_waits: RaidSaid | None = None
     landed: tuple[Scene, ...] = ()
     """Played at their instant and not yet told, in the order they landed (ruling 460). A visit moves each to `unshown`."""
 

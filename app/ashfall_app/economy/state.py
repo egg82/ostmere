@@ -173,7 +173,7 @@ class RaidState:
     """Millionths of a raid owed on each road."""
     spent_guards: frozenset[StateId]
     untold: tuple[tuple[PlaceId, StoreId | None, int], ...]
-    """Raids nobody has heard of, oldest first: where, what went, how much. A RaidsTold empties it."""
+    """Raids nobody has heard of, oldest first: where, what went, how much. A RaidsTold takes the oldest off."""
 
 
 @dataclass(frozen=True)

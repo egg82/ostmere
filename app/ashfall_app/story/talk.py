@@ -15,7 +15,7 @@ from ..engine.core.ids import LineKey, StoreId
 from .lines import UNKNOWN, fill, speaks, versions
 from .reading import Working
 from .results import said
-from .state import Said, Story
+from .state import RaidSaid, Said, Story
 
 CHATTER, NAGS = 2, 1
 """The most of each in one visit (EN72)."""
@@ -50,8 +50,8 @@ def talk(work: Working, raids: tuple[Raid, ...], began: bool) -> Talked:
     pages = _say(work, _in_story_order(work, list(_fresh(work, Slot.JOURNAL, work.story.opened))))
     notes = _say(work, _in_story_order(work, list(_fresh(work, Slot.SCREEN, work.story.opened))))
     told = _say(work, _raid_line(work)) if began and raids else ()
-    for x in told:
-        work.change(replace(work.story, raid_turns={**work.story.raid_turns, x.line: work.story.raid_turns.get(x.line, 0) + 1}))
+    if told:
+        work.change(replace(work.story, raid_waits=RaidSaid(told[0].line, len(raids))))
     once = frozenset(x.line for x in (*chatter, *nags, *notes))
     if once or pages:
         work.change(replace(work.story, said=work.story.said | once, journal=(*work.story.journal, *pages)))
@@ -64,6 +64,20 @@ def unsaid(story: Story, catalogue: Catalogue, lines: Set[LineKey]) -> Story:
     return replace(story, said=story.said - (lines & once))
 
 
+def raid_heard(story: Story, lines: Set[LineKey]) -> tuple[Story, int]:
+    """If the raid line that waits is among `lines`, which have been on screen, it has had its turn. With how many raids it told,
+    0 if it isn't."""
+    waits = story.raid_waits
+    if waits is None or waits.line not in lines:
+        return story, 0
+    turns = {**story.raid_turns, waits.line: story.raid_turns.get(waits.line, 0) + 1}
+    return replace(story, raid_waits=None, raid_turns=turns), waits.raids
+
+
+def raid_lines(catalogue: Catalogue) -> frozenset[LineKey]:
+    return frozenset(x.id for mine in catalogue.line_versions[Slot.RAID] for x in mine)
+
+
 def shown_sets(catalogue: Catalogue, lines: Sequence[LineKey]) -> tuple[Sets, ...]:
     """What the daily talk among `lines` sets, now that it has been on screen (ruling 577), in the order of `lines`."""
     mine = {x.id: x.sets for slot in ONCE_SHOWN for versions_ in catalogue.line_versions[slot] for x in versions_}
@@ -72,8 +86,7 @@ def shown_sets(catalogue: Catalogue, lines: Sequence[LineKey]) -> tuple[Sets, ..
 
 def kept_lines(catalogue: Catalogue) -> frozenset[LineKey]:
     """Every line that waits until it has been on screen: a raid's, and what a left question brings (ruling 577)."""
-    raids = (x.id for mine in catalogue.line_versions[Slot.RAID] for x in mine)
-    return frozenset((*raids, *(x.id for q in catalogue.questions for x in catalogue.lines.get(f"{q}=left", ()))))
+    return frozenset((*raid_lines(catalogue), *(x.id for q in catalogue.questions for x in catalogue.lines.get(f"{q}=left", ()))))
 
 
 def _fresh(work: Working, slot: Slot, stretches: Set[StretchId]) -> Iterator[Line]:

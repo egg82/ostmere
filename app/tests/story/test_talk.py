@@ -17,6 +17,7 @@ from ashfall_app.game.page import Page
 from ashfall_app.game.save import Save
 from ashfall_app.game.visits import LookedIn
 from ashfall_app.story.state import Said
+from ashfall_app.story.steps import raid_heard
 from tests.design.design_sheets import SHEETS, loaded
 from tests.story import reader_visits
 from tests.story.small import ONE_ID, TWO_ID, World, beat, card, catalogue, flag, line, look, new, owe, sets, sit, state, with_states
@@ -168,7 +169,7 @@ def test_the_raid_lines_of_the_latest_stretch_that_holds_take_turns() -> None:
     save, told = with_states(new(made), on=True, late=False), list[str]()
     for late in (False, False, False, True, True, True, True):
         got = look(raided(with_states(save, late=late), "road"), made, 2)
-        save = got.save
+        save = replace(got.save, story=raid_heard(got.save.story, frozenset(x.line for x in got.lines))[0])
         told += said(got)
     assert told == ["new.1", "new.3", "new.1", "new.2", "new.2", "new.3", "new.1"]
 

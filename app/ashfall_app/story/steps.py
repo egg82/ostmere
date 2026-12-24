@@ -51,7 +51,7 @@ class Arrival:
     just_back: bool
     after_night: bool
     raids: tuple[tuple[PlaceId, StoreId | None, int], ...]
-    """The economy's RaidState.untold, one line for them all (EN68). `game` sends RaidsTold once `more` is False."""
+    """The economy's RaidState.untold, one line for them all (EN68). `game` sends RaidsTold once the line has been on screen."""
     last: int
     """When the player last looked in, in seconds since the save began. What finished since is what coming home names."""
     began: bool = True
@@ -203,6 +203,15 @@ def unsaid(story: Story, catalogue: Catalogue, lines: Set[LineKey]) -> Story:
 def shown_sets(catalogue: Catalogue, lines: Sequence[LineKey]) -> tuple[Sets, ...]:
     """What those lines of talk set, once the page has shown them."""
     return talk.shown_sets(catalogue, lines)
+
+
+def raid_heard(story: Story, lines: Set[LineKey]) -> tuple[Story, int]:
+    """The raid line has had its turn if it is among `lines`, and how many raids it told."""
+    return talk.raid_heard(story, lines)
+
+
+def raid_lines(catalogue: Catalogue) -> frozenset[LineKey]:
+    return talk.raid_lines(catalogue)
 
 
 def kept_lines(catalogue: Catalogue) -> frozenset[LineKey]:

@@ -45,7 +45,9 @@ class CardsShown:
 
 @dataclass(frozen=True)
 class RaidsTold:
-    """The visit has told every raid in RaidState.untold."""
+    """The line that tells the first `raids` of RaidState.untold has been on screen."""
+
+    raids: int
 
 
 @dataclass(frozen=True)
@@ -216,8 +218,8 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
             case paying.Paid(name):
                 billed = paying.pay(town, name)
                 after, sets = billed.economy, [*sets, *billed.sets]
-            case RaidsTold():
-                after = tell_raids(town.economy)
+            case RaidsTold(raids):
+                after = tell_raids(town.economy, raids)
             case _:
                 after = ordered(town, change)
         for store, n in went.items():

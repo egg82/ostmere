@@ -121,7 +121,7 @@ def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits
     save = replace(save, page=remembered(save.story, save.page, catalogue))
     seen = visits.visit(save, catalogue, now, asks, Seam())
     page = told(seen.save.page, seen.began, LastVisit(seen.home, _ended(seen), seen.lines), seen.notes,
-                story.kept_lines(catalogue))
+                story.kept_lines(catalogue), story.raid_lines(catalogue))
     return replace(seen, save=here(replace(seen.save, page=page), catalogue, Seam()))
 
 
@@ -133,13 +133,16 @@ def look(save: Save, catalogue: Catalogue, now: int, look: Look, dismissed: froz
          shown: frozenset[LineKey] = frozenset()) -> Save:
     """What the player has opened, read or dismissed, and the replies and coming home that have been on screen. It isn't an action: it carries no count and moves none. A question that is
     looked at can be left from the next day on (EN28). Talk that is now shown for the first time sets what it sets (ruling 577),
-    after time has been brought up to `now`, as before an action."""
+    after time has been brought up to `now`, as before an action. So are the raids that a raid line told (ruling 599.5)."""
     owed = story.shown_sets(catalogue, [s.line for s in save.page.last.talk if s.line in shown & save.page.unseen])
     seen = cards_seen(save.story, look.questions, since(save.calendar))
+    seen, raids = story.raid_heard(seen, shown)
     save = replace(save, story=seen, page=looked(save.page, look, dismissed, shown))
-    if not owed:
+    if not owed and not raids:
         return save
     save = advance(save, catalogue, now).save
+    if raids:
+        save = visits.raids_told(save, catalogue, raids, Seam())
     for sets in owed:
         save = put(save, catalogue, sets, Seam())
     return here(save, catalogue, Seam())
