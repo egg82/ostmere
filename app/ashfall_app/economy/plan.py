@@ -89,7 +89,6 @@ class Plan:
 
     @cached_property
     def day_changes(self) -> tuple[Effect, ...]:
-        """What gives somebody more or fewer hours a day, the oldest first."""
         return tuple(e for e in self._brought if changes_day(e))
 
     @cached_property
