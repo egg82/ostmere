@@ -79,7 +79,7 @@ export class Head {
     this.shown = { view, whole, home, under };
     this.goal.draw(view, whole);
     this.coming.draw(view, whole);
-    this.ctx.notes.put(this.comingNotes, this.coming.node.hidden ? [] : this.ctx.notes.beside(this.ctx, view, "part", "coming"));
+    this.ctx.notes.put(this.comingNotes, this.coming.node.hidden || view.coming === null ? [] : this.ctx.notes.beside(this.ctx, view, "part", "coming"));
     this.felt.draw(view, whole);
     this.camp.draw(view, whole, this.ctx.now());
     this.tiles.hidden = !whole;
