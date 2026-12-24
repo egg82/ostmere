@@ -35,6 +35,7 @@ export function tapPart(ctx: ScreenContext): Part {
   button.addEventListener("click", () => { if (why === null) void doing.ask(run ?? { kind: "send", card, person_ids: [] }); });
   return {
     node,
+    said: doing.said,
     draw: (drawn) => {
       card = drawn.card.card;
       run = runOnce(drawn.view, drawn.card);

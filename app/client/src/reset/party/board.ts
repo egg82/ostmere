@@ -54,6 +54,8 @@ class Board implements Part {
     this.node.append(this.title, this.size, this.empty, this.list, this.foot.node);
   }
 
+  get said(): HTMLElement { return this.doing.said; }
+
   draw({ card, view }: Drawn): void {
     const fresh = this.view !== view;
     this.card = card;
