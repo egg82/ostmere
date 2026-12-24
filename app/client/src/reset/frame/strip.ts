@@ -3,7 +3,7 @@
 import { el, setText } from "../../ui/dom";
 import { hasBook, openToday } from "../book/today";
 import { told } from "../party/ended";
-import { endKey, shortScene } from "../scene/play";
+import { endKey, owedBy, playOf, shortScene } from "../scene/play";
 import { lineNode } from "../scene/saying";
 import type { ScreenContext, View } from "../shell/screen";
 import { phone, wide } from "./scroll";
@@ -62,6 +62,10 @@ export class Strip {
     return fits;
   }
 
+  hasStood(end: View["ended"][number]): boolean {
+    return this.stood.has(endKey(end));
+  }
+
   /** Whether what these jobs said will be read here: it fits whole with what comes after it, and the strip is one that is on the page. */
   fits(view: View, ends: readonly View["ended"][number][]): boolean {
     const top = view.top_line, lines = ends.filter((e) => !this.stood.has(endKey(e))).flatMap((e) => e.lines);
@@ -80,7 +84,7 @@ export class Strip {
   take(view: View, past: Set<string>, drawing: string | null): void {
     this.past = past;
     if (this.before === undefined) this.before = view.top_line?.line ?? null;
-    const owed = view.opened === null ? this.owedBy(view) : [];
+    const owed = owedBy(view, past);
     const scene = wide() || phone() ? shortScene(view, past, drawing, (lines) => this.holds([...lines, ...owed.flatMap((e) => e.lines).filter((l) => !lines.includes(l))])) : null;
     if (!scene) return;
     this.sayEnds(view, owed);   // they came before it, and after it they would push it out
@@ -95,14 +99,19 @@ export class Strip {
     this.open = open;
     this.toBook.hidden = !hasBook(view);
     if (!this.toBook.hidden) setText(this.toBook, this.ctx.word("heading/happened"));
-    const owed = view.opened === null ? this.owedBy(view) : [];
+    const owed = view.opened === null ? owedBy(view, this.past) : [];
     this.sayEnds(view, owed);
     if (view.top_line) this.say(view.top_line.line, view.top_line, view.top_line.line === this.before ? null : SCENE, true);
     this.trim();
     const short = view.opened === null ? owed : view.ended.filter((e) => e.unheard && e.lines.length === 1 && this.ctx.fits(view, [e]));
     this.ctx.sight.watch("room", this.ctx.actions, new Map([[this.node, this.node.hidden ? [] : short]]));
-    if (open && document.visibilityState !== "hidden") for (const e of owed) this.stood.add(endKey(e));
+    if (open && document.visibilityState !== "hidden" && short.length > 0 && !this.covered(view)) for (const e of short) this.stood.add(endKey(e));
     this.report();
+  }
+
+  /** A screen of its own is up in its place, or about to be. */
+  private covered(view: View): boolean {
+    return playOf(view, this.past, (ends) => this.fits(view, ends), (e) => this.hasStood(e)) !== null;
   }
 
   /** The last line of each job, or all of one that is `owed`, which had no scene. */
@@ -111,11 +120,6 @@ export class Strip {
       if (owed.includes(e)) e.lines.slice(0, -1).forEach((l, i) => { this.say(`${e.card} ${e.at} ${i}`, l, endKey(e)); });
       this.say(`${e.card} ${e.at}`, e.lines.at(-1)!, endKey(e), e.lines.length > 1 && !owed.includes(e));
     }
-  }
-
-  /** The jobs whose words the server still owes the player, less those that had a scene. */
-  private owedBy(view: View): View["ended"] {
-    return view.ended.filter((e) => e.unheard && e.lines.length > 0 && !this.past.has(endKey(e)));
   }
 
   /** `heard`: a scene's own screen read it out, so it isn't read out again here. */
@@ -166,6 +170,8 @@ export class Strip {
   }
 
   private async tell(id: string): Promise<void> {
+    const before = this.view ? owedBy(this.view, this.past).filter((e) => this.hasStood(e)) : [];
+    if (before.length > 0) this.ctx.sight.report(this.ctx.actions, before);   // the record has them in the order they came
     const refused = await this.ctx.actions.act({ kind: "scene_shown", scene_id: id }).catch(() => ({ why: "no answer" }));
     if (refused && refused.why !== "gone") this.owed.push(id);   // told with the next view
   }

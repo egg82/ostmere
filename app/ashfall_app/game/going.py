@@ -98,6 +98,7 @@ def _landed(save: Save, catalogue: Catalogue, beat: Beat, seam: Seam) -> Save:
     known, facts = seam.known(save.economy, catalogue), facts_of(save, catalogue, seam)
     told = steps.land(save.story, catalogue, facts, beat, since(save.calendar), lambda store: known.store(store, facts),
                       blanks.numbers(save, catalogue, seam))
+    save = replace(save, page=replace(save.page, happened={**save.page.happened, beat.id: save.economy.time}))
     return settled(taken_in(save, catalogue, told, seam)[1], catalogue, seam)
 
 

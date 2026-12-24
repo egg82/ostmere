@@ -1,6 +1,6 @@
 """What every part of a view reads: the save as it may be shown, its facts, the economy at this instant and the sheets' words."""
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from functools import cached_property, lru_cache
 
@@ -29,6 +29,7 @@ from ..blanks import numbers
 from ..drawn import Picture
 from ..known import FromEconomy, Seam
 from ..save import Save
+from ..town.telling import in_order
 from ..told import Beside, LinkTo
 from ..town import picture, town_light
 from ..town.met import met
@@ -169,7 +170,8 @@ class Desk:
         """The town as it was before any scene nobody has read, in the light of the clock, or of the opening's own story. The roster
         isn't asked who is in it (ruling 521)."""
         light = town_light(self.catalogue, self.facts, self.save.calendar, self.save.economy.time)
-        return picture(self.catalogue, self.facts, TOWN, light, now_of(self.catalogue, self.save.story, self.at))
+        told = replace(self.save.story, unshown=in_order(self.real.page, self.save.story.unshown))
+        return picture(self.catalogue, self.facts, TOWN, light, now_of(self.catalogue, told, self.at))
 
     @cached_property
     def met(self) -> frozenset[PersonId]:

@@ -89,6 +89,8 @@ class Page:
     unkept: tuple[LineKey, ...] = ()
     """The lines of `last` that aren't in the record of what happened, being held back by an unread scene: once for each time
     each was said."""
+    happened: Mapping[BeatId, int] = field(default_factory=dict[BeatId, int])
+    """When each scene that nobody has read to its end happened, in seconds since the save began (town/telling.py)."""
     days: tuple[int, ...] = ()
     """The days that have a page of what happened, oldest first. Their lines are no part of the save."""
 
@@ -130,7 +132,7 @@ def told(page: Page, began: bool, more: LastVisit, notes: tuple[Said, ...] = (),
     ended, top = was.ended, page.top_line
     if any(_worded(e) for e in more.ended):
         ended, top = tuple(replace(e, replaced=True) for e in ended), None
-    last = LastVisit(more.coming_home or was.coming_home, ended + more.ended, was.talk + more.talk)
+    last = LastVisit(more.coming_home or was.coming_home, tuple(sorted(ended + more.ended, key=lambda e: e.result.finish.at)), was.talk + more.talk)
     said = (*more.coming_home, *(s for e in more.ended for s in e.result.lines), *more.talk)
     unkept = _still((*page.unkept, *(s.line for s in said if s.text)), last)
     return replace(page, last=last, top_line=top, unheard=unheard, unseen=unseen, unkept=unkept, notes=page.notes + tuple(Note(n) for n in notes))
@@ -157,17 +159,6 @@ def _still(unkept: tuple[LineKey, ...], last: LastVisit) -> tuple[LineKey, ...]:
 
 def _worded(ended: Ended) -> bool:
     return any(s.text for s in ended.result.lines)
-
-
-def read(page: Page, beat: BeatId, lines: tuple[Said, ...], unread: Set[BeatId]) -> Page:
-    """A scene's last line has been on screen. What cards said before it is replaced; what is told after it, and so came later, is not.
-    `unread` are the scenes still to be read."""
-    line = next((s for s in reversed(lines) if s.text), None)
-    if line is None:
-        return page
-    later = any(e.result.after == beat and _worded(e) for e in page.last.ended)
-    ended = tuple(e if e.result.after in unread else replace(e, replaced=e.result.after != beat) for e in page.last.ended)
-    return replace(page, last=replace(page.last, ended=ended), top_line=None if later else line)
 
 
 def replied(page: Page, lines: tuple[Said, ...]) -> Page:

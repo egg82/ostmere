@@ -4869,13 +4869,31 @@
             },
             "title": "Moved",
             "type": "array"
+          },
+          "at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When it happened. Every job in View.ended ended before it or at that instant, and is told first. Null: not known."
+          },
+          "more": {
+            "description": "Another scene, or words of a job that ended after it, come in the answer to its end.",
+            "title": "More",
+            "type": "boolean"
           }
         },
         "required": [
           "scene_id",
           "lines",
           "picture",
-          "moved"
+          "moved",
+          "at",
+          "more"
         ],
         "title": "Scene",
         "type": "object"
