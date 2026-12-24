@@ -1055,7 +1055,7 @@ export interface components {
             mix: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
             /** Parts */
-            parts: components["schemas"]["Part"][];
+            parts: components["schemas"]["ShownPart"][];
             /** @description A card in it that is gone: the mix is greyed and names it. */
             retired: components["schemas"]["Thing"] | null;
         };
@@ -1840,6 +1840,26 @@ export interface components {
             kind: "view";
             view: components["schemas"]["View"];
         };
+        /**
+         * ShownCardPart
+         * @description A card's part as it is read: what is sent has no name.
+         */
+        ShownCardPart: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "card";
+            card: components["schemas"]["Id"];
+            share: components["schemas"]["Share"];
+            name: components["schemas"]["Words"];
+            /**
+             * Finished
+             * @description Its job is done, or gone for good with nothing to stand in for it. One that only waits isn't.
+             */
+            finished: boolean;
+        };
+        ShownPart: components["schemas"]["ShownCardPart"] | components["schemas"]["MixPart"];
         /** Skill */
         Skill: {
             skill: components["schemas"]["Id"];

@@ -86,7 +86,7 @@ export function typed(text: string): number | null {
 }
 
 /** What is sent: a card with no share isn't in the mix. */
-export const kept = (parts: readonly Part[]): Part[] => parts.filter((p) => p.share > 0);
+export const kept = (parts: readonly Part[]): Part[] => parts.filter((p) => p.share > 0).map((p) => part(refOf(p), p.share));
 
 /** The same cards with the same shares, whatever their order. */
 export function alike(a: readonly Part[], b: readonly Part[]): boolean {

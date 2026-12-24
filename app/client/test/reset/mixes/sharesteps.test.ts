@@ -1,7 +1,7 @@
 // The arithmetic of the mix editor's rows (issue 949, ruling 588): plus, minus, a held press, a typed number, the wide page's drag and
 // sharing evenly. Shares are whole hundredths of a percent, and none is ever lost or made.
 import assert from "node:assert/strict";
-import { dragged, evenly, heldWait, idleOf, nudged, STEP, withShare, type Part, type Ref } from "../../../src/reset/mixes/shares";
+import { dragged, evenly, heldWait, idleOf, kept, nudged, STEP, withShare, type Part, type Ref } from "../../../src/reset/mixes/shares";
 
 const c = (card: string, share: number): Part => ({ kind: "card", card, share });
 const ref = (id: string): Ref => ({ kind: "card", id });
@@ -82,3 +82,6 @@ const waits = Array.from({ length: 20 }, (_, n) => heldWait(n));
 assert.ok(waits[0]! > waits[1]! && waits[1]! > waits.at(-1)!);
 assert.ok(waits.every((w, n) => n === 0 || w <= waits[n - 1]!));
 assert.ok(waits.reduce((a, b) => a + b) < 3000);
+
+// what is sent has a part's kind, id and share alone: the server takes nothing else
+assert.deepEqual(kept([Object.assign(c("a", 100), { name: "A", finished: true })]), [c("a", 100)]);

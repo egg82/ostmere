@@ -3111,7 +3111,7 @@
           },
           "parts": {
             "items": {
-              "$ref": "#/components/schemas/Part"
+              "$ref": "#/components/schemas/ShownPart"
             },
             "title": "Parts",
             "type": "array"
@@ -5308,6 +5308,57 @@
         ],
         "title": "Shown",
         "type": "object"
+      },
+      "ShownCardPart": {
+        "additionalProperties": false,
+        "description": "A card's part as it is read: what is sent has no name.",
+        "properties": {
+          "kind": {
+            "const": "card",
+            "title": "Kind",
+            "type": "string"
+          },
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "share": {
+            "$ref": "#/components/schemas/Share"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "finished": {
+            "description": "Its job is done, or gone for good with nothing to stand in for it. One that only waits isn't.",
+            "title": "Finished",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "card",
+          "share",
+          "name",
+          "finished"
+        ],
+        "title": "ShownCardPart",
+        "type": "object"
+      },
+      "ShownPart": {
+        "discriminator": {
+          "mapping": {
+            "card": "#/components/schemas/ShownCardPart",
+            "mix": "#/components/schemas/MixPart"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ShownCardPart"
+          },
+          {
+            "$ref": "#/components/schemas/MixPart"
+          }
+        ]
       },
       "Skill": {
         "additionalProperties": false,

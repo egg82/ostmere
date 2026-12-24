@@ -18,7 +18,7 @@ const [a, b] = shown.view.cards.filter((x) => x.most === 0).map((x) => x.card) a
 const opened = async (...parts: [string, number][]): Promise<Page> => {
   const got = structuredClone(shown);
   const mix = got.view.mixes.find((m) => m.mix === got.view.days[0]!.active)!;
-  mix.parts = parts.map(([card, share]) => ({ kind: "card", card, share }));
+  mix.parts = parts.map(([card, share]) => ({ kind: "card", card, share, name: got.view.cards.find((c) => c.card === card)!.name, finished: false }));
   const p = await page(["mixes/small", "mixes/small_after"], (server) => { server.open = () => Promise.resolve(got); });
   press(one(p, ".to-day"));
   return p;

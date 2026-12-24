@@ -774,17 +774,23 @@
      {
       "kind": "card",
       "card": "c00",
-      "share": 5000
+      "share": 5000,
+      "name": "Repaint the green door (1)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c01",
-      "share": 2000
+      "share": 2000,
+      "name": "Repaint the north shed (2)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c04",
-      "share": 1000
+      "share": 1000,
+      "name": "Repaint the green door (5)",
+      "finished": false
      }
     ],
     "retired": null
@@ -796,12 +802,16 @@
      {
       "kind": "card",
       "card": "c02",
-      "share": 5000
+      "share": 5000,
+      "name": "Repaint the long fence behind the bakery (3)",
+      "finished": false
      },
      {
       "kind": "card",
       "card": "c31",
-      "share": 2500
+      "share": 2500,
+      "name": "Repaint the boat (32)",
+      "finished": true
      }
     ],
     "retired": {

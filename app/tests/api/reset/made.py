@@ -54,9 +54,13 @@ def view(**over: object) -> r.Shown:
     return r.Shown(kind="view", view=View.model_validate({**base, **over}))
 
 
+def part(card_id: str, share: int, finished: bool = False) -> d.ShownCardPart:
+    return d.ShownCardPart(kind="card", card=card_id, share=share, name=card(int(card_id[1:])).name, finished=finished)
+
+
 def mix(parts: int, retired: Thing | None = None) -> d.Mix:
     return d.Mix(mix="m1", name="Weekdays, with the long fence", retired=retired, parts=[
-        d.CardPart(kind="card", card=f"c{i:02}", share=10_000 // parts) for i in range(parts)])
+        part(f"c{i:02}", 10_000 // parts) for i in range(parts)])
 
 
 def people(count: int) -> list[p.Person]:
@@ -205,7 +209,7 @@ def one_new_card() -> r.Shown:
 def largest_mix() -> r.Shown:
     big = mix(24)
     nested = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
-                   parts=[d.MixPart(kind="mix", mix="m1", share=5000), d.CardPart(kind="card", card="c31", share=2500)])
+                   parts=[d.MixPart(kind="mix", mix="m1", share=5000), part("c31", 2500, True)])
     rules = [d.MixRule(kind="mix", when=d.StoreLevel(kind="store", store="s01", over=False, level_units=2000, until_units=4000, name=STORES[1].name), mix="m2"),
              d.MixRule(kind="mix", when=d.SeasonIs(kind="season", season_id="wet", name="The long wet"), mix="m1"), d.MixRule(kind="mix", when=d.Otherwise(kind="otherwise"), mix="m1"),
              d.TapRule(kind="tap", when=d.StoreLevel(kind="store", store="s01", over=False, level_units=2000, until_units=4000, name=STORES[1].name), card="c01", name=card(1).name)]
@@ -224,10 +228,10 @@ def largest_mix() -> r.Shown:
 
 def small_mix(share: int = 5000) -> r.Shown:
     """Three cards with room left, one of them with a full store, and a second mix that has a retired card."""
-    parts: list[d.Part] = [d.CardPart(kind="card", card="c00", share=share), d.CardPart(kind="card", card="c01", share=2000),
-             d.CardPart(kind="card", card="c04", share=1000)]
+    parts: list[d.ShownPart] = [part("c00", share), part("c01", 2000),
+             part("c04", 1000)]
     old = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
-                parts=[d.CardPart(kind="card", card="c02", share=5000), d.CardPart(kind="card", card="c31", share=2500)])
+                parts=[part("c02", 5000), part("c31", 2500, True)])
     return view(
         cards=[card(i) for i in range(6)], mixes=[d.Mix(mix="m1", name="Weekdays", retired=None, parts=parts), old],
         days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)]), day(1, active="m2", running=None)],

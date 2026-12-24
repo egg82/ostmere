@@ -22,12 +22,23 @@ class MixPart(Wire):
 type Part = Annotated[CardPart | MixPart, Field(discriminator="kind")]
 
 
+class ShownCardPart(CardPart):
+    """A card's part as it is read: what is sent has no name."""
+
+    name: Words
+    finished: bool
+    """Its job is done, or gone for good with nothing to stand in for it. One that only waits isn't."""
+
+
+type ShownPart = Annotated[ShownCardPart | MixPart, Field(discriminator="kind")]
+
+
 class Mix(Wire):
     """The shares add up to 10000 at most; the rest is idle."""
 
     mix: Id
     name: Words
-    parts: list[Part]
+    parts: list[ShownPart]
     retired: Thing | None
     """A card in it that is gone: the mix is greyed and names it."""
 

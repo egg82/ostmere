@@ -5,12 +5,14 @@ from fractions import Fraction
 import pytest
 
 from ashfall_app.api.game.convert import wire_view
+from ashfall_app.api.game.days import ShownCardPart
+from ashfall_app.design.cards import Standing
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PersonTarget
 from ashfall_app.design.ids import PLAYER, EffectId, StateId
 from ashfall_app.design.records import Answer
-from ashfall_app.economy.state import CardShare, Mix, MixShare, Part
+from ashfall_app.economy.state import CardShare, CardState, Mix, MixShare, Part
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId
 from ashfall_app.game.actions import GiveAnswer
 from ashfall_app.game.answers import Given, give
@@ -99,3 +101,16 @@ def test_a_mix_the_game_made_goes_by_its_first_card(mixes: tuple[tuple[Part, ...
     made = book()
     made = replace(made, screens=(*made.screens, word("state", "idle")))
     assert wire_view(view(having(made, *mixes, names=names), made)).mixes[0].name == called
+
+
+def test_a_part_of_a_mix_is_named_and_says_whether_its_job_is_over():
+    made = book()
+    done, gone, waits = CardId("shed"), CardId("late"), CardId("walk")
+    cards = dict(made.cards)
+    cards[done] = replace(cards[done], stages=1, standing=None)
+    cards[gone] = replace(cards[gone], standing=Standing((), (), None, ALWAYS, None))
+    made = replace(made, cards=cards)
+    save = having(made, (CardShare(done, 3000), CardShare(gone, 3000), CardShare(waits, 3000)))
+    save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, done: CardState(stage=1)}))
+    [mix] = wire_view(view(save, made)).mixes
+    assert [(p.card, p.name, p.finished) for p in mix.parts if isinstance(p, ShownCardPart)] == [("shed", "name_shed", True), ("late", "name_late", True), ("walk", "name_walk", False)]
