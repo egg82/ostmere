@@ -187,3 +187,5 @@
 {"id": "built_iron_picks", "in": "built:iron_picks", "seq": 1, "who": "telling", "when": "always", "text": "The iron picks are finished.", "from": "new"}
 {"id": "built_iron_nails", "in": "built:iron_nails", "seq": 1, "who": "telling", "when": "always", "text": "The iron nails are finished.", "from": "new"}
 {"id": "built_practice_smith", "in": "built:practice_smith", "seq": 1, "who": "telling", "when": "always", "text": "You've had your practice at the forge.", "from": "new"}
+{"id": "journal.39210", "in": "journal", "seq": 39210, "who": "journal", "when": "seen:full_hall", "text": "Richard fell over Ambrose's feet at supper with a bucket in each hand, and Lucy got all the water.", "from": "new", "sets": {"feet_slip": true}, "silent": true}
+{"id": "journal.39211", "in": "journal", "seq": 39211, "who": "journal", "when": "feet_slip & days:full_hall>=3 & edward_is=town & richard_is=town", "text": "Edward pulls his feet in now whenever Richard goes by with the water. They were his feet that night, and I'd blamed Ambrose.", "from": "new", "silent": true}

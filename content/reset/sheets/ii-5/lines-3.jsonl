@@ -273,3 +273,5 @@
 {"id": "return.ii5.3.15", "in": "return", "seq": 3, "who": "john", "when": "run_went=sent & !done:drag_fetch & season=drift & john_is=town", "text": "There's food still lying on that slope where the cats dropped it. I can tell you how to find it.", "from": "new"}
 {"id": "return.ii5.3.16", "in": "return", "seq": 3, "who": "lucy", "when": "season=clear", "text": "Have something to eat first. Then there's wood to bring in.", "from": "new"}
 {"id": "return.ii5.3.17", "in": "return", "seq": 3, "who": "lucy", "when": "always", "text": "Have something to eat first. Then there's a cart to load.", "from": "new"}
+{"id": "journal.1225", "in": "journal", "seq": 1225, "who": "journal", "when": "seen:game_night", "text": "We'd have gone on with Edith's game all night if Oliver hadn't come to tell us it was late.", "from": "new", "sets": {"game_slip": true}, "silent": true}
+{"id": "journal.1226", "in": "journal", "seq": 1226, "who": "journal", "when": "game_slip & days:game_night>=3 & ulric_is=town", "text": "I said something to Ulric about Oliver stopping the game, and it was Ulric who'd come. He stayed to the end of it, too.", "from": "new", "silent": true}

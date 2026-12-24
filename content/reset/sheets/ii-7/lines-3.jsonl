@@ -256,3 +256,4 @@
 {"id": "built_practice_wayfind.3", "in": "built:practice_wayfind", "seq": 1, "who": "telling", "when": "always", "text": "John has learned to read the tracks on the road by lamplight.", "from": "new"}
 {"id": "chatter.1704", "in": "chatter", "seq": 1704, "who": "mary", "when": "larder_kind & larder_kind!=nailed & !larder_safe & mary_is=town", "text": "That larder still isn't finished. All the food is under covers until it is.", "from": "new", "silent": true}
 {"id": "up.strip_missed", "in": "journal", "seq": 39206, "who": "journal", "when": "seen:lift_night & !seen:strip_supper", "text": "", "from": "new", "silent": true, "sets": {"strip_missed": true}}
+{"id": "journal.39207", "in": "journal", "seq": 39207, "who": "journal", "when": "days:rope_laid>=3", "text": "Somebody trod on Humphrey the day we laid the rope, before Joan got us all in step. I meant to write that down at the time.", "from": "new", "silent": true}

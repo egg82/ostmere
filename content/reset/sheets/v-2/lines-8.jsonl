@@ -144,3 +144,4 @@
 {"id": "built_north_walk", "in": "built:north_walk", "seq": 1, "who": "telling", "when": "always", "text": "The ground's clear for the last footing stone.", "from": "new"}
 {"id": "built_carry_home.v0", "in": "built:carry_home", "seq": 1, "who": "telling", "when": "!party:carry_home>=1", "text": "The setters have brought the sled down from the last cairn.", "from": "new"}
 {"id": "built_carry_home", "in": "built:carry_home", "seq": 1, "who": "telling", "when": "always", "text": "The walk that went up with the sled is home.", "from": "new"}
+{"id": "v2.journal.9445", "in": "journal", "seq": 9445, "who": "journal", "when": "days:sled>=3 & !found_is & player_is=town", "text": "This was a few nights ago. Lucy came over the hill with the wood sled and had a look at the slide. Then she sat on the load and rode it all the way to the gate.", "from": "new", "silent": true}
