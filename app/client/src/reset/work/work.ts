@@ -9,13 +9,13 @@ import type { View } from "../shell/screen";
 import { counter } from "./count";
 import { Deck } from "./deck";
 import type { Card } from "./facts";
-import { Looked, newsOf } from "./looked";
+import { Looked, newsOf, toldAlready } from "./looked";
 import { queueList } from "../queue/list";
 
 const TICK_MS = 30_000;
 
 /** The cards the player hasn't looked at since they changed. */
-export const newCards = (view: View): number => view.cards.filter((c) => newsOf(c, view.opened !== null).length > 0).length;
+export const newCards = (view: View): number => view.cards.filter((c) => newsOf(c, view.opened !== null).length > 0 && !toldAlready(c)).length;
 
 export function workPage(ctx: TabContext): Tab {
   const node = el("div", "work-page");
