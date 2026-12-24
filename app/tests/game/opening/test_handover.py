@@ -32,6 +32,7 @@ from ashfall_app.game.joint import facts_of, settled
 from ashfall_app.game.known import Seam
 from ashfall_app.game.page import Look
 from ashfall_app.game.save import Save, decode, encode
+from ashfall_app.game.told import BookPart
 from ashfall_app.story.state import Answered, Reply, Since
 from tests.design.design_sheets import SHEETS
 from tests.design.opening.opening_sheets import NEW_NAMES, first_two
@@ -322,7 +323,7 @@ def looked_in(save: Save, dawns: int = 0) -> Save:
 
 
 def pages(save: Save) -> list[tuple[str, str, bool]]:
-    return [(p.page, p.title, p.new) for p in view(save, made()).book[0].pages]
+    return [(p.page, p.title, p.new) for part in view(save, made()).book if part.part is BookPart.JOURNAL for p in part.pages]
 
 
 def day_number(play: str) -> None:
@@ -335,9 +336,9 @@ def day_number(play: str) -> None:
     now = over(was)
     assert pages(now) == pages(was) and not pages(now)[0][2]
     now = looked_in(now)
-    assert [(title, new) for _, title, new in pages(now)] == [("Day 1", False), ("Day 2", True)]
+    assert [(title, new) for _, title, new in pages(now)] == [("Day 1", False)]   # Day 2 wrote only notes, which have a page of their own
     now = looked_in(replace(now, story=replace(now.story, seen={**now.story.seen, BeatId("K1"): Since(0, 1)})), 1)
-    assert [title for _, title, _ in pages(now)] == ["Day 1", "Day 2", "Day 3"] and len({p for p, _, _ in pages(now)}) == 3
+    assert [(title, new) for _, title, new in pages(now)] == [("Day 1", False), ("Day 3", True)] and len({p for p, _, _ in pages(now)}) == 2
 
 
 CHECKS: dict[str, Callable[[str], None]] = {
