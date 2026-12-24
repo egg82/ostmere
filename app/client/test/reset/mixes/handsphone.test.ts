@@ -40,6 +40,12 @@ at(p, ".hands-now").click();
 await wait(20);
 assert.ok(at(p, ".mix-page"));
 
+// what nothing can take is said beside the mix's name (SC43)
+p = await up({ bar: { claims: [], hands: null, idle: 5960, empty: [one.card] } });
+assert.equal(at(p, ".hands-idle").textContent, "idle 60%");
+p = await up({ bar: { claims: [], hands: null, idle: 1000, empty: [] } });
+assert.equal(at(p, ".hands-idle").textContent, "");
+
 // with no mix yet the row is the way to the first
 p = await up({ mixes: [], days: [{ ...day, active: null, running: null }] });
 assert.ok(at(p, ".hands-pick").hidden && at(p, ".to-day").className.includes("first"));

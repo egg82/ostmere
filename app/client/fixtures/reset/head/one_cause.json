@@ -271,7 +271,8 @@
     "split": [],
     "rated": true,
     "went_out": [],
-    "untimed": false
+    "untimed": false,
+    "wolves": null
    }
   ],
   "skills": [
@@ -294,7 +295,9 @@
   ],
   "bar": {
    "claims": [],
-   "hands": null
+   "hands": null,
+   "idle": 0,
+   "empty": []
   },
   "days": [
    {

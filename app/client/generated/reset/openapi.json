@@ -1649,7 +1649,8 @@
         "enum": [
           "changed",
           "under_way",
-          "could_start"
+          "could_start",
+          "goal"
         ],
         "title": "CardGroup",
         "type": "string"
@@ -2101,11 +2102,25 @@
               }
             ],
             "description": "Null until the game shows it."
+          },
+          "idle": {
+            "$ref": "#/components/schemas/Share",
+            "description": "The part of the day that nothing takes."
+          },
+          "empty": {
+            "description": "The cards of the running mix whose share neither they nor another job can take now.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Empty",
+            "type": "array"
           }
         },
         "required": [
           "claims",
-          "hands"
+          "hands",
+          "idle",
+          "empty"
         ],
         "title": "DayBar",
         "type": "object"
@@ -2360,6 +2375,11 @@
             "description": "In the opening: the page hasn't said it has shown the words (LookRequest.talk_ids).",
             "title": "Unheard",
             "type": "boolean"
+          },
+          "left_undone": {
+            "description": "The job has stages still to do, so it isn't finished.",
+            "title": "Left Undone",
+            "type": "boolean"
           }
         },
         "required": [
@@ -2370,7 +2390,8 @@
           "hurts",
           "replaced",
           "at",
-          "unheard"
+          "unheard",
+          "left_undone"
         ],
         "title": "Ended",
         "type": "object"
@@ -5801,6 +5822,17 @@
             "description": "Its rate is about to change, so the page says no time of when it fills or empties.",
             "title": "Untimed",
             "type": "boolean"
+          },
+          "wolves": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How often raids come and what one tonight would take of it, to say where the store is opened up. No part of its rate."
           }
         },
         "required": [
@@ -5817,7 +5849,8 @@
           "split",
           "rated",
           "went_out",
-          "untimed"
+          "untimed",
+          "wolves"
         ],
         "title": "Store",
         "type": "object"

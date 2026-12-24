@@ -10,7 +10,11 @@ from ..cardlife.parties import busy_with
 from ..cards import all_day
 from ..shares import NONE, WHOLE, Table, Worker
 from ..stores import Town
+from .mixes import runs, shares_of
 from .people import fit, in_town
+
+LEAST_IDLE = Fraction(1, 100)
+"""Less than this of the day isn't said to be idle."""
 
 
 @dataclass(frozen=True)
@@ -57,6 +61,17 @@ def bar_of(town: Town, workers: tuple[Worker, ...], table: Table, who: PersonId)
             lines[part.card] = lines.get(part.card, NONE) - gets
         claims.append(Claimed(part.source, gets, part.short, part.card, part.owed))
     return DayBar(tuple(claims), lines, WHOLE - sum((c.gets for c in claims), NONE) - sum(lines.values(), NONE))
+
+
+def unfilled(town: Town, of: DayBar) -> tuple[CardId, ...]:
+    """The cards of the player's running mix that get nothing while more of the day is idle than the mix itself leaves (SC43)."""
+    mix, on = shares_of(town, runs(town, PLAYER).mix), dict[CardId | None, Fraction]()
+    for claim in of.claims:
+        on[claim.card] = on.get(claim.card, NONE) + claim.gets
+    asked = sum(on.values(), NONE) + sum((max(NONE, n - on.get(card, NONE)) for card, n in mix.items()), NONE)
+    if of.idle - max(NONE, WHOLE - asked) < LEAST_IDLE:
+        return ()
+    return tuple(card for card, n in mix.items() if n and not of.lines.get(card) and not on.get(card))
 
 
 def _out(town: Town, who: PersonId) -> tuple[CardId, ...]:

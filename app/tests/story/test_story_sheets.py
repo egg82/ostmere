@@ -169,7 +169,7 @@ def _always(made: Catalogue, where: str) -> bool:
     return any(x.when == ALWAYS and x.hush == ALWAYS and x.text for x in made.lines.get(where, ()))
 
 
-def test_en22_every_result_comes_after_the_scenes_of_its_cards_last_stage(made: Catalogue) -> None:
+def test_en22_every_line_of_a_cards_last_stage_is_on_its_side_of_the_scenes(made: Catalogue) -> None:
     ends = _results(made)
     assert len(ends) > 30 and "push_1" in {card for card, _, _ in ends}
     for card, stage, ended in ends:
@@ -177,7 +177,24 @@ def test_en22_every_result_comes_after_the_scenes_of_its_cards_last_stage(made: 
         book = only(made, scenes)
         got = look(owe(opened(book), card, stage, ended), book, 1, World({card: stage}))
         assert names(got) == [b.id for b in scenes], card
-        assert [r.after for r in got.results if r.lines] == [names(got)[-1]], card
+        assert _sides(made, got), card
+
+
+def _sides(made: Catalogue, got: LookedIn) -> bool:
+    """Each line that was told is before the scenes or after the last of them, as the sheets have it. There is one at least."""
+    late = {line.id for lines in made.lines.values() for line in lines if line.after_scene}
+    found = [(r.after, said.line in late) for r in got.results for said in r.lines]
+    return bool(found) and all(after == (names(got)[-1] if is_late else None) for after, is_late in found)
+
+
+@pytest.mark.parametrize(("card", "stage", "kinds"), [("stand_wolves", 1, {None}), ("push_1", 4, {"scene"}), ("forge", 4, {None, "scene"})])
+def test_en22_a_real_stage_has_its_lines_on_the_sides_the_sheets_say(made: Catalogue, card: str, stage: int, kinds: set[str | None]) -> None:
+    scenes = landing(made, CardId(card), stage)
+    book = only(made, scenes)
+    ended = next((o for c, n, o in _results(made) if (c, n) == (card, stage)), None)
+    got = look(owe(opened(book), card, stage, ended), book, 1, World({card: stage}))
+    assert scenes and names(got) == [b.id for b in scenes] and _sides(made, got)
+    assert {None if r.after is None else "scene" for r in got.results if r.lines} == kinds
 
 
 @pytest.mark.parametrize(("part", "least"), [(0, 7), (1, 7), (2, 6)])

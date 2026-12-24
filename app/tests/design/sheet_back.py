@@ -188,7 +188,7 @@ def blank(b: Blank) -> Said:
 def line(n: Line) -> Said:
     tap = n.tap and ({"name": n.tap.name, "spot": n.tap.spot} if n.tap.name else True)
     return {"id": n.id, "in": n.where.value if isinstance(n.where, Slot) else n.where, "seq": n.seq, "who": n.who,
-            "when": when(n.when), "hush": when(n.hush), "text": n.text, "sets": sets(n.sets), "silent": n.silent, "tap": tap, "struck": n.struck,
+            "when": when(n.when), "hush": when(n.hush), "text": n.text, "sets": sets(n.sets), "silent": n.silent, "tap": tap, "struck": n.struck, "after_scene": n.after_scene,
             "fills": {k: blank(b) for k, b in n.blanks.items()}}
 
 

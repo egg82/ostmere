@@ -79,7 +79,8 @@ export class CardRow {
   draw(card: Card, view: View, placed = false): void {
     this.shown = { card, view, placed };
     const { ctx } = this;
-    const changes = this.looked.marked(card.card), can = canTap(view, card), state = stateOf(view, card, can), hue = mixHue(view, card);
+    const goal = card.group === "goal";   // only there to be read: it waits, and nothing on it takes a tap
+    const changes = this.looked.marked(card.card), can = !goal && canTap(view, card), state = goal ? "unready" : stateOf(view, card, can), hue = mixHue(view, card);
     setText(this.name, card.name);
     setText(this.sheetName, card.name);
     this.more.setAttribute("aria-label", `${ctx.word("more")}: ${card.name}`);
@@ -109,6 +110,8 @@ export class CardRow {
     this.upside.classList.toggle("idle", idle);
     setText(this.foot, idle ? "" : footOf(ctx, view, card));
     this.top.setAttribute("aria-disabled", String(!can && !isRow()));   // a row that can't start opens its sheet
+    this.top.disabled = this.more.hidden = goal;
+    this.node.classList.toggle("goal", goal);
     for (const s of STATES) this.node.classList.toggle(s, s === state);
     this.node.classList.toggle("by-mix", hue !== null);
     for (let i = 0; i < HUES; i++) this.node.classList.toggle(hueOf(i), hueOf(i) === hue);

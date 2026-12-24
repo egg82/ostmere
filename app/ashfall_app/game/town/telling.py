@@ -32,8 +32,8 @@ def told_later(page: Page, unread: tuple[Scene, ...], scene: Scene) -> tuple[Sce
 
 
 def waits(page: Page, ended: Ended, unread: Iterable[Scene]) -> bool:
-    """A scene nobody has read happened before this job ended."""
-    return any(ended.result.finish.at > when(page, s.beat) for s in unread)
+    """A scene nobody has read happened before this job ended, or is the one these words of it come after."""
+    return any(ended.result.after == s.beat or ended.result.finish.at > when(page, s.beat) for s in unread)
 
 
 def timed(page: Page, unread: tuple[Scene, ...], catalogue: Catalogue, now: int) -> Page:
@@ -58,6 +58,13 @@ def read(page: Page, scene: Scene, unread: tuple[Scene, ...]) -> Page:
     kept = replace(page, happened={beat: t for beat, t in page.happened.items() if beat != scene.beat})
     if line is None:
         return kept
-    ended = tuple(e if waits(page, e, unread) else replace(e, replaced=e.result.finish.at <= at) for e in page.last.ended)
+    ended = tuple(_since(e, scene.beat, at) if not waits(page, e, unread) else e for e in page.last.ended)
     later = any(not e.replaced and not waits(page, e, unread) and any(s.text for s in e.result.lines) for e in ended)
     return replace(kept, last=replace(page.last, ended=ended), top_line=None if later else line)
+
+
+def _since(ended: Ended, scene: BeatId, at: float) -> Ended:
+    """As `scene`, which happened `at` then, has been read. The words that come after it have waited for no more than that."""
+    if ended.result.after == scene:
+        return replace(ended, replaced=False, result=replace(ended.result, after=None))
+    return replace(ended, replaced=ended.result.finish.at <= at)

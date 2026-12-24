@@ -64,12 +64,12 @@ function offer(ctx: ScreenContext, says: DaySays): HTMLElement {
 function running(ctx: ScreenContext, says: DaySays, mix: NonNullable<DaySays["mix"]>): HTMLElement {
   const node = el("span", "hands-body");
   const strip = el("span", "twice-strip");
-  strip.append(...mix.shares.map((share, i) => {
-    const seg = el("span", `twice-seg ${hueOf(i)}`);
+  strip.append(...mix.parts.map(({ share, empty }, i) => {
+    const seg = el("span", `twice-seg ${hueOf(i)}${empty ? " empty" : ""}`);
     seg.style.width = `${(share / WHOLE) * 100}%`;
     return seg;
   }));
-  const meta = line("hands-meta", [["hands-mix-name", mix.name], ["hands-then", says.then], ["hands-draft", says.draft]]);
+  const meta = line("hands-meta", [["hands-mix-name", mix.name], ["hands-idle", says.idle], ["hands-then", says.then], ["hands-draft", says.draft]]);
   meta.append(el("span", "hands-edit", ctx.word("edit")));
   node.append(strip, " ", meta, line("hands-more", [["day-over", says.over], ["hands-status", says.stopped]]));
   return node;

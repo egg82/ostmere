@@ -124,7 +124,7 @@ assert.equal(one(p, ".day-words").children.length, 1);
 // the last to be filled is the first to fail, and a claim the sheets have no word for is only counted
 const words = async (...claims: [string | null, number, boolean][]): Promise<[string, string][]> => {
   const over = payload<Wire["Shown"]>("largest_mix");
-  over.view.bar = { claims: claims.map(([name, share, fails], i) => ({ source: `r${i}`, name, share, fails })), hands: null };
+  over.view.bar = { claims: claims.map(([name, share, fails], i) => ({ source: `r${i}`, name, share, fails })), hands: null, idle: 0, empty: [] };
   const drawn = await opened(["largest_mix"], (server) => { server.open = () => Promise.resolve(over); });
   return one(drawn, ".day-words").children.slice(0, -1).map((n) => [n.textContent, n.className]);
 };

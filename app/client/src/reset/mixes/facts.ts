@@ -103,15 +103,27 @@ export function nameOf(view: View, mix: Wire["Mix"], r: Ref): string {
   return (held && "name" in held ? held.name : null) ?? view.cards.find((c) => c.card === r.id)?.name ?? "";
 }
 
+/** What of a mix nothing can take now: whether each of its parts is empty, and how much of the day is idle for it. `bar` is null where the
+ * server hasn't said how this mix runs, and with nothing empty what is idle is what the mix leaves. */
+export function idleIn(view: View, bar: Wire["DayBar"] | null, parts: readonly Part[]): { empty: boolean[]; idle: number; some: boolean } {
+  const none = bar?.empty ?? [];
+  const inside = (p: Part, seen: readonly string[]): boolean => {
+    if (p.kind === "card") return none.includes(p.card);
+    const held = seen.includes(p.mix) ? [] : view.mixes.find((m) => m.mix === p.mix)?.parts.filter((q) => q.share > 0) ?? [];
+    return held.length > 0 && held.every((q) => inside(q, [...seen, p.mix]));
+  };
+  const some = bar !== null && none.length > 0;
+  return { empty: parts.map((p) => inside(p, [])), idle: some ? bar.idle : idleOf(parts), some };
+}
+
 export interface Span { key: string; from: number; share: number; order: number }
 
-/** Where each part lies on the bar, and the idle rest. */
-export function spans(parts: readonly Part[]): { parts: Span[]; idle: number } {
+/** Where each part lies on the bar. */
+export function spans(parts: readonly Part[]): Span[] {
   let from = 0;
-  const out = parts.map((p, order) => {
+  return parts.map((p, order) => {
     const s = { key: keyOf(refOf(p)), from, share: p.share, order };
     from += p.share;
     return s;
   });
-  return { parts: out, idle: idleOf(parts) };
 }

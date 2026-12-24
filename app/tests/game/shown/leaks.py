@@ -218,7 +218,8 @@ def _answers(catalogue: Catalogue, facts: Facts, name: OfferId, held: bool) -> I
     keys = {*([q.told] if q.told else []), *([q.holds] if q.holds else [])}
     for a in (*q.answers, *q.changes):
         greyed = next((c.value for c in a.greys if facts.holds(c.when)), None)
-        if held or facts.holds(a.when) or greyed or _stands(facts, a.sets):
+        stands = _stands(facts, a.sets) or a in q.changes and any(b.id == a.id and _stands(facts, b.sets) for b in q.answers)
+        if held or facts.holds(a.when) or greyed or stands:
             keys |= {*a.card, *([greyed] if greyed and not facts.holds(a.when) else [])}
     yield from (text for k in keys for text in _versions(catalogue, facts, k, held))
 

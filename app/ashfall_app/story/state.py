@@ -122,7 +122,8 @@ class Result:
     finish: Finish
     lines: tuple[Said, ...]
     after: BeatId | None = None
-    """The scene of this visit that it plays after. None is before them all, once coming home is done (EN22, EN24)."""
+    """The scene that it plays after, until that has been read to its end: the last its stage brought, for lines with `after_scene`, or the
+    one the job ended by. None waits for no scene but those that happened before it (EN22, EN24)."""
 
 
 @dataclass(frozen=True)
@@ -136,6 +137,8 @@ class Progress:
     """In order. No scene plays twice in a visit."""
     said: tuple[LineKey, ...] = ()
     """Talk, notes and raid lines."""
+    late: tuple[Finish, ...] = ()
+    """Those whose lines after the scene are still to be told in this visit."""
 
 
 @dataclass(frozen=True)
@@ -159,7 +162,7 @@ class Story:
     unshown: tuple[Scene, ...]
     """Picked and not yet seen to the end, in the order they play. A reopened page starts them again as they are (SC7)."""
     owed: tuple[Finish, ...]
-    """Oldest first. Each stays until its scene and its result line have been told, or coming home has named it."""
+    """Oldest first. Each stays until its lines have been told and none of its stage's scenes is to come, or coming home has named it."""
     asked: Mapping[OfferId, Asked]
     answered: Mapping[OfferId, Answered]
     since: Mapping[str, Since]
@@ -184,6 +187,8 @@ class Story:
     raid_waits: RaidSaid | None = None
     landed: tuple[Scene, ...] = ()
     """Played at their instant and not yet told, in the order they landed (ruling 460). A visit moves each to `unshown`."""
+    worded: tuple[Finish, ...] = ()
+    """Those of `owed` whose lines have been told, and that stay for a scene that waits for another day."""
 
     @property
     def to_tell(self) -> bool:

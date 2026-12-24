@@ -17,7 +17,7 @@ Object.defineProperties(FakeEl.prototype, {
 
 const line = (id: string): Line => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], line: id, text: `said ${id}` });
 const end = (at: number, ids: string[], more: Partial<Wire["Ended"]> = {}): Wire["Ended"] =>
-  ({ card: "c1", name: "the job", result: null, lines: ids.map(line), hurts: [], replaced: false, at, unheard: true, ...more });
+  ({ card: "c1", name: "the job", result: null, lines: ids.map(line), hurts: [], left_undone: false, replaced: false, at, unheard: true, ...more });
 const view = (more: Partial<View>): View => ({ ...base, home: [], opened: { open_parts: [], open_skills: [] }, scene: null, ended: [], top_line: null, ...more });
 
 const told: string[][] = [];

@@ -22,6 +22,8 @@ class CardGroup(Enum):
     CHANGED = "changed"
     UNDER_WAY = "under_way"
     COULD_START = "could_start"
+    GOAL = "goal"
+    """By the goal's own work, ahead of the others (`on_tasks`)."""
 
 
 class CardChange(Enum):

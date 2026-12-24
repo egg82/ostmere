@@ -159,6 +159,8 @@
 {"id": "o_frost_to_covers.1", "in": "o_frost>covers", "seq": 1, "who": "mary", "when": "always", "text": "Pelts from tonight, then. You can have your evenings back.", "from": "new"}
 {"id": "o_frost_to_stones.1", "in": "o_frost>stones", "seq": 1, "who": "mary", "when": "always", "text": "Stones from tonight, then. Would you start warming them at dusk?", "from": "new"}
 {"id": "pull_beams_1", "in": "pull_beams@1", "seq": 1, "who": "telling", "when": "always", "text": "The first beams come out of the ruin. They're black on the outside and sound in the middle, and it takes two people to lift one.", "from": "old:l_beams"}
+{"id": "pull_beams_3", "in": "pull_beams@3", "seq": 1, "who": "telling", "when": "always", "text": "The beams are stacked next to Lucy's pegs. Everybody who goes past knocks on one, and it rings.", "from": "new"}
+{"id": "pull_beams_5", "in": "pull_beams@5", "seq": 1, "who": "telling", "when": "always", "text": "More of the beams are out, and everybody who's been carrying them is black to the elbows. Mary won't let them near the pot.", "from": "new"}
 {"id": "pull_beams_8", "in": "pull_beams@8", "seq": 1, "who": "telling", "when": "seen:DI2", "text": "That's every beam you can take. The ones that are left hold up the wall over the steps.", "from": "new"}
 {"id": "pull_beams_8.2", "in": "pull_beams@8", "seq": 1, "who": "telling", "when": "always", "text": "That's every beam you can take. The ones that are left are holding up the wall.", "from": "new"}
 {"id": "hall_1", "in": "hall@1", "seq": 1, "who": "telling", "when": "always", "text": "Four corner posts are up on the open ground.", "from": "old:l_stage_hall_1"}
@@ -175,7 +177,7 @@
 {"id": "hall_door_1.2", "in": "hall_door@1", "seq": 1, "who": "telling", "when": "always", "text": "There are hides hanging in the doorway of the hall, and it's warmer inside already.", "from": "old:l_stage_hall_8"}
 {"id": "road_start_1", "in": "road_start@1", "seq": 1, "who": "telling", "when": "always", "text": "The first length of road runs out from the gate. It has stones down both sides.", "from": "new"}
 {"id": "road_start_2", "in": "road_start@2", "seq": 1, "who": "telling", "when": "always", "text": "The second length of road is down. You could push a full cart that far without stopping.", "from": "new"}
-{"id": "road_start_3", "in": "road_start@3", "seq": 1, "who": "telling", "when": "always", "text": "The third length is down, and the open ground stops here. Somebody will have to choose which way the road goes next.", "from": "new"}
+{"id": "road_start_3", "in": "road_start@3", "seq": 1, "who": "telling", "when": "always", "text": "The third length is down, and the open ground stops here. That's as far as the road goes for now.", "from": "new"}
 {"id": "bed_stones_1", "in": "bed_stones@1", "seq": 1, "who": "telling", "when": "mary_digs=stone", "text": "There's a line of stones along the windy side of Mary's beds.", "from": "new", "sets": {"stones_round": "stone"}}
 {"id": "bed_stones_1.2", "in": "bed_stones@1", "seq": 1, "who": "telling", "when": "always", "text": "There's a line of stones along the windy side of Mary's beds.", "from": "new", "sets": {"stones_round": "stream"}}
 {"id": "bed_stones_2", "in": "bed_stones@2", "seq": 1, "who": "telling", "when": "always", "text": "The stones go all the way round the beds now.", "from": "new"}

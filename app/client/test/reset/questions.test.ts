@@ -122,6 +122,13 @@ assert.equal(names.length, 3);
 assert.deepEqual(p.root.querySelectorAll(".asker").map((a) => a.querySelectorAll("span").at(-1)!.textContent), [`${names[0]}, ${names[1]}, and ${names[2]} ask`]);
 assert.equal(p.root.querySelectorAll(".asker .face").length, 3);
 
+// the player's own question names nobody, on its row and on its page
+p = await page(["asked/three"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), (v) => ({ ...v, questions: v.questions.map((q) => ({ ...q, asks: [{ ...q.asks[0]!, id: "player", name: "You" }] })) })); });
+assert.equal(p.root.querySelector(".asker"), null);
+p.root.querySelector(".question-row")!.click();
+assert.equal(p.root.querySelector(".question-text .asker"), null);
+like(one(p, ".question-text .since").textContent, /ago|yesterday/);
+
 // whoever asks it isn't met until it is opened: a row without them, and their name once the server has been told, with the pick kept
 const unmet = payload<Wire["Shown"]>("asked/unmet"), opened: string[] = [];
 p = await page(["asked/unmet"], (s) => {

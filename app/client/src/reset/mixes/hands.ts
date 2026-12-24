@@ -20,12 +20,12 @@ function doing(view: View): { card: Card; ends: number } | null {
 
 export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: string) => void): { node: HTMLElement; draw(view: View): void } {
   const node = el("div", "hands-row"), now = el("button", "to-day hands-now"), pick = el("select", "hands-pick");
-  const job = el("span", "hands-job"), left = el("span", "hands-left"), track = el("span", "hands-track"), done = el("span", "hands-done");
+  const job = el("span", "hands-job"), left = el("span", "hands-left"), idle = el("span", "hands-idle"), track = el("span", "hands-track"), done = el("span", "hands-done");
   let owner = "", shown: View | null = null;
   now.type = "button";
   track.setAttribute("aria-hidden", "true");
   track.append(done);
-  now.append(job, " ", left, track);
+  now.append(job, " ", left, " ", idle, track);
   node.append(now, pick);
   now.addEventListener("click", () => { open(owner); });
   pick.addEventListener("change", () => {
@@ -44,6 +44,8 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     pick.hidden = first;
     pick.setAttribute("aria-label", ctx.word("heading/which_mix"));
     if (active) fill(pick, view.mixes.map((m) => ({ id: m.mix, text: m.name })), active);
+    setText(idle, first ? "" : says.idle);
+    idle.hidden = idle.textContent === "";
     drawJob(view, first, says.stopped || says.over);
   }
 

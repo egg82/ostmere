@@ -240,6 +240,10 @@ class DayBar(Wire):
     claims: list[Claim]
     hands: Hands | None
     """Null until the game shows it."""
+    idle: Share
+    """The part of the day that nothing takes."""
+    empty: list[Id]
+    """The cards of the running mix whose share neither they nor another job can take now."""
 
 
 class PartyChoice(Wire):

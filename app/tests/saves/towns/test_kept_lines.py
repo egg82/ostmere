@@ -224,3 +224,22 @@ def test_a_second_telling_of_a_line_waits_for_its_scene_and_then_goes_in(town: T
     assert lines(town) == ["walked"]
     town.reads(town.act(SHOWN, 0))
     assert lines(town).count("walked") == 2
+
+
+def test_a_jobs_line_after_an_unread_scene_is_nowhere_before_it_is_read_and_told_once(town: Town):
+    lands = SPOKEN.beats[BeatId("built_scene")].lands
+    where = f"{lands.card}@{lands.stage}"
+    after = replace(line("settled", where, 9), after_scene=True)
+    town.serve(catalogue=replace(SPOKEN, lines={**SPOKEN.lines, where: (*SPOKEN.lines.get(where, ()), after)}, line_ids=SPOKEN.line_ids | {after.id}))
+    town.begin()
+    cleared(town)
+    first = town.open()["view"]
+    town.game.clock.tick(3 * DAY)
+    second = town.open()["view"]
+    for view in (first, second):
+        assert view["scene"]["more"] and "settled" not in json.dumps(view)
+    town.reads(town.act(SHOWN, 0))
+    third = town.open(arriving=False)["view"]
+    assert [x["line"] for e in third["ended"] for x in e["lines"]].count("settled") == 1
+    town.reads(town.open(arriving=False))
+    assert lines(town).count("settled") == 1 and lines(town).index("gives") < lines(town).index("settled")

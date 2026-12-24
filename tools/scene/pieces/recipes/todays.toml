@@ -24,6 +24,7 @@ stage_3 = { today = "day_three.daythree_made.larder_floor 1 | day_three.daythree
 [pole_roof]
 stage_1 = { today = "day_three.daythree_made.rack_roof 1" }
 stage_2 = { today = "day_three.daythree_made.rack_roof 1 | day_three.daythree_made.rack_roof 2" }
+steep = { today = "pieces.forms.roofs.wood_roof" }
 
 [ridge_watch]
 ring = { today = "day_three.daythree_fire.watch_ring" }
@@ -32,6 +33,7 @@ lit = { today = "day_three.daythree_fire.watch_ring | day_three.daythree_fire.wa
 
 [pole_bay]
 open = { today = "day_three.daythree_made.bay" }
+steep = { today = "pieces.forms.roofs.bay" }
 
 [ground_frost]
 white = { today = "day_three.daythree_world.frost walls" }
@@ -83,6 +85,7 @@ stands = { today = "draw.parts.stool" }
 
 [opened_lean_to]
 built = { today = "day_one.dayone_pieces.lean_to" }
+steep = { today = "pieces.forms.roofs.lean_to" }
 
 [opened_larder]
 built = { today = "day_one.dayone_pieces.larder" }
@@ -92,6 +95,7 @@ poles = { today = "day_one.dayone_pieces.smoke_rack" }
 
 [opened_shelter]
 built = { today = "day_one.dayone_pieces.shelter" }
+steep = { today = "pieces.forms.roofs.shelter" }
 
 [opened_woodstack]
 built = { today = "day_one.dayone_pieces.woodstack" }

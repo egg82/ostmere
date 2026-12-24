@@ -90,11 +90,17 @@ export class Editing {
     return [{ kind: "save_mix", mix, name, parts: kept(this.draft.now) }, { kind: "run_mix", owner: this.day.owner, mix }];
   }
 
+  /** What `after` or the view says of the day is said of this mix: it runs, or was picked and no rule is over it. */
+  runs(after: Wire["Preview"] | null): boolean {
+    const { mix, day } = this;
+    return day.running === mix.mix || after !== null && mix.mix !== day.active && day.running === day.active;
+  }
+
   /** `after`: the server's word on the edit, whose waste then takes the place of today's. */
   tiles(after: Wire["Preview"] | null): Shown[] {
     const { view, mix, day } = this;
     const parts = this.draft.now;
-    const runs = day.running === mix.mix || after !== null && mix.mix !== day.active && day.running === day.active;   // picked, and no rule over it
+    const runs = this.runs(after);
     const full = !runs ? [] : after ? after.rows_full.find((r) => r.owner === day.owner)?.full ?? [] : day.full;
     const over = new Set(this.finished.map(keyOf));
     return partsShown(view, mix, parts, this.showing).map((ref) => {

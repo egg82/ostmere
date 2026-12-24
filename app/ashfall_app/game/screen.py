@@ -42,6 +42,8 @@ class StoreView:
     """The words for what has gone out for want of it, in the order it went (477)."""
     untimed: bool = False
     """Its rate is about to change (`Desk.untimed`), so the page says no time of it."""
+    raid: str | None = None
+    """How often raids come and what one tonight would take of it. No part of its rate."""
 
 
 @dataclass(frozen=True)
@@ -76,6 +78,10 @@ class DayBar:
     """In the order they are filled. Over the whole, the last fails first."""
     hands: tuple[int, int] | None
     """People free, and jobs that need somebody. None before the sheets show it."""
+    idle: int
+    """The part of the day that nothing takes, in basis points."""
+    empty: tuple[CardId, ...]
+    """The cards of the running mix whose share nothing can take now (SC43)."""
 
 
 @dataclass(frozen=True)

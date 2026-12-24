@@ -531,7 +531,7 @@ export interface components {
          * @description The work page's three (SC22).
          * @enum {string}
          */
-        CardGroup: "changed" | "under_way" | "could_start";
+        CardGroup: "changed" | "under_way" | "could_start" | "goal";
         /** CardPart */
         CardPart: {
             /**
@@ -705,6 +705,13 @@ export interface components {
             claims: components["schemas"]["Claim"][];
             /** @description Null until the game shows it. */
             hands: components["schemas"]["Hands"] | null;
+            /** @description The part of the day that nothing takes. */
+            idle: components["schemas"]["Share"];
+            /**
+             * Empty
+             * @description The cards of the running mix whose share neither they nor another job can take now.
+             */
+            empty: components["schemas"]["Id"][];
         };
         /**
          * DayLine
@@ -799,6 +806,11 @@ export interface components {
              * @description In the opening: the page hasn't said it has shown the words (LookRequest.talk_ids).
              */
             unheard: boolean;
+            /**
+             * Left Undone
+             * @description The job has stages still to do, so it isn't finished.
+             */
+            left_undone: boolean;
         };
         /**
          * ErrorCode
@@ -2027,6 +2039,8 @@ export interface components {
              * @description Its rate is about to change, so the page says no time of when it fills or empties.
              */
             untimed: boolean;
+            /** @description How often raids come and what one tonight would take of it, to say where the store is opened up. No part of its rate. */
+            wolves: components["schemas"]["Words"] | null;
         };
         /** StoreAfter */
         StoreAfter: {

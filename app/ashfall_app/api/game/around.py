@@ -75,6 +75,8 @@ class Store(Wire):
     """What has gone out for want of it, in the order it went."""
     untimed: bool
     """Its rate is about to change, so the page says no time of when it fills or empties."""
+    wolves: Words | None
+    """How often raids come and what one tonight would take of it, to say where the store is opened up. No part of its rate."""
 
 
 class Skill(Wire):

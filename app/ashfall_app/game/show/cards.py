@@ -88,9 +88,9 @@ def _there(d: Desk, store: StoreId, takes: int) -> int | None:
 def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
     state, town = state_of(d.save.economy, card.id), d.at.town
     why, takes = waits(town, card), asks(town, card, None)
-    wants = asks(town, card, goes_now(town, card))
     turn = _turn(d, card, state, ready)
     running, trip = under_way(state) or state.trip is not None, state.trip
+    wants: Mapping[StoreId, int] = {} if under_way(state) else asks(town, card, goes_now(town, card))   # paid as the work started
     changes = _changes(reached(state, card), takes, could_start(town, card), d.real.page.looked.cards.get(card.id)) if goes(card) or card.on_tasks or d.first_day else ()
     party = card.doer if isinstance(card.doer, ByParty) else None
     lacking = lacks(town, card) if Wait.TAP in why or card.standing else None
@@ -106,7 +106,7 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
         work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
-        mixable=mixable(state, card), queue_as=queues_as(card, d.facts),
+        mixable=mixable(state, card) and not card.on_tasks, queue_as=queues_as(card, d.facts),
         times=times_done(d.save.economy, card, d.facts), done_work=turn[0] if turn else None)
 
 
@@ -174,12 +174,12 @@ def _changes(stage: int, takes: Mapping[StoreId, int], could: bool, looked: Card
 
 
 def _group(card: Card, running: bool, why: tuple[Wait, ...], changes: tuple[CardChange, ...]) -> CardGroup | None:
-    if not goes(card) and not card.on_tasks:
+    if card.on_tasks:
+        return CardGroup.GOAL
+    if not goes(card):
         return None
     if changes:
         return CardGroup.CHANGED
-    if card.on_tasks:
-        return CardGroup.COULD_START
     if running:
         return CardGroup.UNDER_WAY
     return CardGroup.COULD_START if not set(why) - {Wait.TAP, Wait.PILE} else None

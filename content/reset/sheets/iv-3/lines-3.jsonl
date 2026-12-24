@@ -89,7 +89,7 @@
 {"id": "card_press_water_when", "in": "card:press_water", "seq": 3, "who": "telling", "when": "always", "text": "The answer would reach you {when}.", "from": "new", "fills": {"when": {"from": "when the answer would reach the player, by where they are", "example": "tomorrow morning"}}}
 {"id": "press_water_1", "in": "press_water@1", "seq": 1, "who": "telling", "when": "always", "text": "Kate's crew has read the water book. It says: \"The second of its pair.\"", "from": "new"}
 {"id": "card_test_heron", "in": "card:test_heron", "seq": 1, "who": "telling", "when": "always", "text": "Put your hand on the heron", "from": "new"}
-{"id": "test_heron_1", "in": "test_heron@1", "seq": 1, "who": "telling", "when": "always", "text": "You know what the heron holds shut. It's the Tallyhouse's inner door.", "from": "new"}
+{"id": "test_heron_1", "in": "test_heron@1", "seq": 1, "who": "telling", "when": "always", "text": "You know what the heron holds shut. It's the Tallyhouse's inner door.", "from": "new", "after_scene": true}
 {"id": "card_test_ewer", "in": "card:test_ewer", "seq": 1, "who": "telling", "when": "always", "text": "Put your hand on the ewer", "from": "new"}
 {"id": "test_ewer_1", "in": "test_ewer@1", "seq": 1, "who": "telling", "when": "always", "text": "This one kept the robing room shut. It isn't the door you want.", "from": "new"}
 {"id": "card_test_fish", "in": "card:test_fish", "seq": 1, "who": "telling", "when": "always", "text": "Put your hand on the fish", "from": "new"}
@@ -100,10 +100,10 @@
 {"id": "card_break_ewer", "in": "card:break_ewer", "seq": 1, "who": "telling", "when": "always", "text": "Break the ewer", "from": "new"}
 {"id": "break_ewer_1", "in": "break_ewer@1", "seq": 1, "who": "telling", "when": "always", "text": "The ewer's cracked, and the robing room's open. There's nothing in there but pegs and dust.", "from": "new"}
 {"id": "card_break_fish", "in": "card:break_fish", "seq": 1, "who": "telling", "when": "always", "text": "Break the fish", "from": "new"}
-{"id": "break_fish_1", "in": "break_fish@1", "seq": 1, "who": "telling", "when": "always", "text": "The fish is cracked, and the seed store's open.", "from": "new"}
+{"id": "break_fish_1", "in": "break_fish@1", "seq": 1, "who": "telling", "when": "always", "text": "The fish is cracked, and the seed store's open.", "from": "new", "after_scene": true}
 {"id": "card_break_boy", "in": "card:break_boy", "seq": 1, "who": "telling", "when": "always", "text": "Break the boy", "from": "new"}
 {"id": "break_boy_1", "in": "break_boy@1", "seq": 1, "who": "telling", "when": "always", "text": "The boy's cracked, and the coal store's open. The coal went a long time ago, and there's only the dust.", "from": "new"}
-{"id": "ward_case_1", "in": "ward_case@1", "seq": 1, "who": "telling", "when": "always", "text": "The heron's cracked, and the Tallyhouse's inner door is open.", "from": "new"}
+{"id": "ward_case_1", "in": "ward_case@1", "seq": 1, "who": "telling", "when": "always", "text": "The heron's cracked, and the Tallyhouse's inner door is open.", "from": "new", "after_scene": true}
 {"id": "card_sleep_room", "in": "card:sleep_room", "seq": 1, "who": "telling", "when": "always", "text": "Roof the sleeping room", "from": "new"}
 {"id": "card_sleep_room_text", "in": "card:sleep_room", "seq": 2, "who": "telling", "when": "nest_from", "text": "Nest lays it, and Denis carries for her. Once the roof's on, people can stay at the gatehouse between jobs for as long as there's food.", "from": "new"}
 {"id": "card_sleep_room_text.2", "in": "card:sleep_room", "seq": 2, "who": "telling", "when": "always", "text": "Denis lays it, with whoever Lucy can spare. Once the roof's on, people can stay at the gatehouse between jobs for as long as there's food.", "from": "new"}
