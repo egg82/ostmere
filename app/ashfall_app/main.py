@@ -76,7 +76,7 @@ def wire(database: db.Database | None, rs: Ruleset, clock: Clock) -> Services:
     if check(database.engine, rs).failed:
         database.close()
         raise RuntimeError("saves.check: a live save cannot be read")
-    if check_towns(database.engine).failed:
+    if check_towns(database.engine).bars:
         database.close()
         raise RuntimeError("towns.check: a town's save cannot be read")
     rs = registered(database.engine, rs)

@@ -10,6 +10,7 @@ from sqlalchemy import Engine
 from ... import logs
 from ...db import towns as rows
 from ...game.save import LaterFormatError, SaveFormatError, decode
+from ...game.versions import RELEASED
 from .phases import who
 
 _log = logging.getLogger("ashfall.saves")
@@ -22,6 +23,11 @@ class Checked:
     ok: int
     failed: int
     newer: int
+
+    @property
+    def bars(self) -> bool:
+        """This build may not start. Before the release no town is kept, so one it can't read bars nothing."""
+        return RELEASED and self.failed > 0
 
 
 def check(engine: Engine, batch: int = BATCH) -> Checked:

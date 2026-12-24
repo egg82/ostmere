@@ -49,8 +49,10 @@ def test_every_town_is_read_in_portions_and_none_written(game: GameClient, capsy
     assert "extra" not in out
 
 
-@pytest.mark.parametrize(("state", "starts"), [(BAD, False), (LATER, True), (GOOD, True)])
-def test_a_build_that_cannot_read_a_town_does_not_start(game: GameClient, rs: Ruleset, state: str, starts: bool) -> None:
+@pytest.mark.parametrize(("released", "state", "starts"), [(True, BAD, False), (True, LATER, True), (True, GOOD, True), (False, BAD, True)])
+def test_a_released_build_that_cannot_read_a_town_does_not_start(game: GameClient, rs: Ruleset, monkeypatch: pytest.MonkeyPatch,
+                                                                 released: bool, state: str, starts: bool) -> None:
+    monkeypatch.setattr(town_check, "RELEASED", released)
     database: Database = game.app.state.db
     _keep(database.engine, state)
     if starts:
