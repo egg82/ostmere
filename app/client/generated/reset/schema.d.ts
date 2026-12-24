@@ -541,6 +541,17 @@ export interface components {
             kind: "card";
             card: components["schemas"]["Id"];
             share: components["schemas"]["Share"];
+            /**
+             * @description The card's, which may not be on screen. A part that is shown has it, if the game may say it yet; one that is sent has none.
+             * @default null
+             */
+            name: components["schemas"]["Words"] | null;
+            /**
+             * Finished
+             * @description Its job is done, or gone for good with nothing to stand in for it. One that only waits isn't.
+             * @default false
+             */
+            finished: boolean;
         };
         /**
          * CardTap

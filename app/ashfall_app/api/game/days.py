@@ -11,6 +11,10 @@ class CardPart(Wire):
     kind: Literal["card"]
     card: Id
     share: Share
+    name: Words | None = None
+    """The card's, which may not be on screen. A part that is shown has it, if the game may say it yet; one that is sent has none."""
+    finished: bool = False
+    """Its job is done, or gone for good with nothing to stand in for it. One that only waits isn't."""
 
 
 class MixPart(Wire):

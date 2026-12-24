@@ -1,9 +1,9 @@
 // The arithmetic of the mix editor's rows (issue 949, ruling 588): plus, minus, a held press, a typed number, the wide page's drag and
 // sharing evenly. Shares are whole hundredths of a percent, and none is ever lost or made.
 import assert from "node:assert/strict";
-import { dragged, evenly, heldWait, idleOf, nudged, STEP, withShare, type Part, type Ref } from "../../../src/reset/mixes/shares";
+import { dragged, evenly, heldWait, idleOf, kept, nudged, STEP, withShare, type Part, type Ref } from "../../../src/reset/mixes/shares";
 
-const c = (card: string, share: number): Part => ({ kind: "card", card, share });
+const c = (card: string, share: number): Part => ({ kind: "card", card, share, name: null, finished: false });
 const ref = (id: string): Ref => ({ kind: "card", id });
 const mix = (...shares: number[]): Part[] => shares.map((s, i) => c("abcdefgh"[i]!, s));
 const of = (parts: readonly Part[]): number[] => parts.map((p) => p.share);
@@ -51,9 +51,10 @@ assert.deepEqual(of(withShare(mix(5000, 3000), ref("a"), 10_000)), [10_000, 0]);
 assert.deepEqual(of(withShare(mix(5000, 3000), ref("z"), 3000)), [4000, 3000, 3000]);
 
 // evenly: the whole of it, alike to the hundredth; a card that is gone gets none
-assert.deepEqual(of(evenly(mix(9000, 0, 100), null)), [3334, 3333, 3333]);
-assert.deepEqual(of(evenly(mix(1, 2, 3, 0), ref("d"))), [3334, 3333, 3333, 0]);
-assert.deepEqual(evenly([], null), []);
+assert.deepEqual(of(evenly(mix(9000, 0, 100), [])), [3334, 3333, 3333]);
+assert.deepEqual(of(evenly(mix(1, 2, 3, 0), [ref("d")])), [3334, 3333, 3333, 0]);
+assert.deepEqual(evenly([], []), []);
+assert.deepEqual(of(evenly(mix(9000, 100), [ref("a"), ref("b")])), [9000, 100]);   // nobody left to share it
 
 // a border dragged moves share between the two at it, and the last one's between it and idle time
 assert.deepEqual(of(dragged(mix(5000, 3000, 1000), 0, 6000)), [6000, 2000, 1000]);
@@ -82,3 +83,6 @@ const waits = Array.from({ length: 20 }, (_, n) => heldWait(n));
 assert.ok(waits[0]! > waits[1]! && waits[1]! > waits.at(-1)!);
 assert.ok(waits.every((w, n) => n === 0 || w <= waits[n - 1]!));
 assert.ok(waits.reduce((a, b) => a + b) < 3000);
+
+// what is sent has a part's kind, id and share alone: the server takes nothing else
+assert.deepEqual(kept([Object.assign(c("a", 100), { name: "A", finished: true })]), [c("a", 100)]);

@@ -43,6 +43,8 @@
 .row-marks { display: block; font-size: var(--t-meta); line-height: 1.15; }
 .mix-row.none .row-name { color: var(--ink-dim); }
 .mix-row.gone .row-name > span:first-child { text-decoration: line-through; }
+.mix-row.finished { filter: grayscale(1); }
+.mix-row.finished :is(.row-name, .row-field, .tile-mark) { color: var(--ink-dim); }
 .row-nudge { flex: none; width: 3rem; min-height: 2.75rem; padding: 0; font-size: var(--t-display); line-height: 1; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .row-nudge[aria-disabled="true"] { color: var(--ink-dim); background: var(--track); box-shadow: none; }
 .row-field { flex: none; display: flex; align-items: center; justify-content: center; width: 3.9rem; min-height: 2.75rem; box-sizing: border-box; font-size: 1rem; color: var(--ink-hi); cursor: text; }

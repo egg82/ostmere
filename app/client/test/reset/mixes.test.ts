@@ -9,7 +9,7 @@ import { FakeEvent, type FakeEl } from "../fake-dom";
 import { page, payload, wait, type Page } from "./page";
 
 // the shares
-const c = (card: string, share: number): Part => ({ kind: "card", card, share });
+const c = (card: string, share: number): Part => ({ kind: "card", card, share, name: null, finished: false });
 const two = [c("a", 416), c("b", 9000)];
 assert.equal(idleOf(withShare(two, { kind: "card", id: "z" }, 100)), 484);
 assert.deepEqual(kept(withShare(two, { kind: "card", id: "a" }, 0)), [c("b", 9000)]);

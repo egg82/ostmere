@@ -7,7 +7,7 @@ import { FakeEvent, type FakeEl } from "../../fake-dom";
 import { page, payload, type Page } from "../page";
 
 const base = payload<Wire["Shown"]>("first_day").view;
-const part = (card: string, share: number) => ({ kind: "card" as const, card, share, idle: false });
+const part = (card: string, share: number) => ({ kind: "card" as const, card, share, name: base.cards.find((c) => c.card === card)!.name, finished: false });
 const main = { mix: "m", name: "Main", parts: [part(base.cards[0]!.card, 6000), part(base.cards[1]!.card, 4000)], retired: null };
 const over = { ...main, mix: "n", name: "Night", parts: [part(base.cards[0]!.card, 10_000)] };
 const day = { ...base.days[0]!, active: "m", running: "m" };

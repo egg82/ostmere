@@ -13,7 +13,7 @@ export const PERCENT = 100;
 
 export const refOf = (p: Part): Ref => (p.kind === "card" ? { kind: "card", id: p.card } : { kind: "mix", id: p.mix });
 export const keyOf = (r: Ref): string => `${r.kind}:${r.id}`;
-const part = (r: Ref, share: number): Part => (r.kind === "card" ? { kind: "card", card: r.id, share } : { kind: "mix", mix: r.id, share });
+const part = (r: Ref, share: number): Part => (r.kind === "card" ? { kind: "card", card: r.id, share, name: null, finished: false } : { kind: "mix", mix: r.id, share });
 const same = (p: Part, r: Ref): boolean => keyOf(refOf(p)) === keyOf(r);
 
 export const shareOf = (parts: readonly Part[], r: Ref): number => parts.find((p) => same(p, r))?.share ?? 0;
@@ -50,9 +50,11 @@ export const nudged = (parts: readonly Part[], r: Ref, way: 1 | -1): Part[] => w
 /** How long a held press waits before it goes on for the nth time, in milliseconds. */
 export const heldWait = (n: number): number => (n === 0 ? 450 : n < 8 ? 160 : 70);
 
-/** The whole of it shared out alike, but for `gone`, which gets none. What doesn't divide falls to the first of them. */
-export function evenly(parts: readonly Part[], gone: Ref | null): Part[] {
-  const sharing = parts.filter((p) => !gone || !same(p, gone)).map((p) => keyOf(refOf(p)));
+/** The whole of it shared out alike, but for those of `out`, which get none. What doesn't divide falls to the first of them. With none
+ * to share it, nothing moves. */
+export function evenly(parts: readonly Part[], out: readonly Ref[]): Part[] {
+  const sharing = parts.filter((p) => !out.some((r) => same(p, r))).map((p) => keyOf(refOf(p)));
+  if (sharing.length === 0) return [...parts];
   const each = Math.floor(WHOLE / sharing.length);
   return parts.map((p) => {
     const at = sharing.indexOf(keyOf(refOf(p)));
@@ -86,7 +88,7 @@ export function typed(text: string): number | null {
 }
 
 /** What is sent: a card with no share isn't in the mix. */
-export const kept = (parts: readonly Part[]): Part[] => parts.filter((p) => p.share > 0);
+export const kept = (parts: readonly Part[]): Part[] => parts.filter((p) => p.share > 0).map((p) => part(refOf(p), p.share));
 
 /** The same cards with the same shares, whatever their order. */
 export function alike(a: readonly Part[], b: readonly Part[]): boolean {

@@ -36,7 +36,7 @@ export function mixTools(ctx: ScreenContext, on: { back(): void; add(): void; ev
       drop.hidden = !home || mix.mix === "";
       back.hidden = home;
       add.hidden = !home || offering || offered(view, mix, now.draft.now).length === 0;
-      even.hidden = !home || now.stopped || alike(now.draft.now, evenly(now.draft.now, now.gone));
+      even.hidden = !home || alike(now.draft.now, evenly(now.draft.now, now.finished));
       saveNew.hidden = !home || now.stopped || kept(now.draft.now).length === 0;
       sharers.textContent = home && others.length > 0 ? ctx.word("mix_users", { people: listed(others) }) : "";
       sharers.hidden = sharers.textContent === "";

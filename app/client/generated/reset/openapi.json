@@ -1667,6 +1667,24 @@
           },
           "share": {
             "$ref": "#/components/schemas/Share"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The card's, which may not be on screen. A part that is shown has it, if the game may say it yet; one that is sent has none."
+          },
+          "finished": {
+            "default": false,
+            "description": "Its job is done, or gone for good with nothing to stand in for it. One that only waits isn't.",
+            "title": "Finished",
+            "type": "boolean"
           }
         },
         "required": [

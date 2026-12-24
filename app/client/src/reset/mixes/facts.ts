@@ -96,10 +96,11 @@ export function dayLines(ctx: ScreenContext, bar: Wire["DayBar"]): DayLines {
   };
 }
 
-/** A part's name: a card's, another mix's, or that of the card that is gone. */
+/** A part's name: a card's as the mix that has it says it, on screen or not, or another mix's. */
 export function nameOf(view: View, mix: Wire["Mix"], r: Ref): string {
   if (r.kind === "mix") return view.mixes.find((m) => m.mix === r.id)?.name ?? "";
-  return view.cards.find((c) => c.card === r.id)?.name ?? (mix.retired?.id === r.id ? mix.retired.name : "");
+  const held = [mix, ...view.mixes].flatMap((m) => m.parts).find((p) => p.kind === "card" && p.card === r.id);
+  return (held && "name" in held ? held.name : null) ?? view.cards.find((c) => c.card === r.id)?.name ?? "";
 }
 
 export interface Span { key: string; from: number; share: number; order: number }

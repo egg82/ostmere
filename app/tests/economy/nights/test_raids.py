@@ -24,7 +24,7 @@ GATE: Mapping[Name, Value] = {
 JOHN: Mapping[Name, Value] = {(Fact.STATE, "spear_with"): "john"}
 BARE: Mapping[Name, Value] = {(Fact.STATE, "martin_is"): "hurt", (Fact.STATE, "john_is"): "hurt"}
 LAMPS: Mapping[Name, Value] = {(Fact.STATE, "fat_way"): "lamps", (Fact.DONE, "tallow_lamps"): True}
-HUNG: Mapping[Name, Value] = {(Fact.STATE, "cellar_use"): "cold", (Fact.STATE, "family_sleeps"): "hut", (Fact.DONE, "hut_pelts"): True}
+HUNG: Mapping[Name, Value] = {(Fact.STATE, "cellar_for"): "cold", (Fact.SEEN, "B12"): True, (Fact.STATE, "family_sleeps"): "hut", (Fact.DONE, "hut_pelts"): True}
 
 
 def nights(made: Catalogue, economy: Economy, count: int, more: Mapping[Name, Value] | None = None, seen: int = 99,
@@ -103,7 +103,7 @@ def test_a_raid_that_finds_strips_takes_no_pelt_while_the_last_ones_still_stands
     assert (took(after), there(after, PELTS), there(after, STRIPS)) == (True, 4, 3)
 
 
-@pytest.mark.parametrize("but", [{(Fact.STATE, "cellar_use"): "roots"}, {(Fact.STATE, "family_sleeps"): "warm"},
+@pytest.mark.parametrize("but", [{(Fact.STATE, "cellar_for"): "roots"}, {(Fact.STATE, "family_sleeps"): "warm"},
                                  {(Fact.DONE, "hut_pelts"): False}])
 def test_no_pelt_goes_without_all_that_it_takes(made: Catalogue, but: Mapping[Name, Value]) -> None:
     after = nights(made, holding(meat=20, pelts=2), 4, {**HUNG, **but})[-1]

@@ -5,12 +5,14 @@ from dataclasses import replace
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
+from ...economy.cards import state_of
 from ...economy.hands.bar import bar_of
 from ...economy.hands.heads import controlling
 from ...economy.hands.line_runs import running
 from ...economy.hands.mixes import retired, retired_in, runs, share_to
 from ...economy.hands.people import getting_food, in_town
 from ...economy.shares import NONE
+from ...economy.stages import finished
 from ...economy.state import CardShare, Day, Mix, MixShare, Orders, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, StoreLevel, TapRule
 from ...engine.core.ids import CardId, MixId, StoreId
 from ...engine.core.units import RATE_SCALE
@@ -38,6 +40,13 @@ def _parts(d: Desk, mix: Mix) -> tuple[CardShare | MixShare, ...]:
             had = out.get(at)
             out[at] = CardShare(at, part.share_bp + (had.share_bp if had else 0))
     return tuple(out.values())
+
+
+def over(d: Desk, mixes: tuple[Mix, ...]) -> frozenset[CardId]:
+    """The cards in them whose job is done, or is gone for good with nothing to stand in for it."""
+    town = d.at.town
+    cards = {p.card for m in mixes for p in m.parts if isinstance(p, CardShare)}
+    return frozenset(c for c in cards if retired(town, c) or finished(state_of(town.economy, c), d.catalogue.cards[c]))
 
 
 def greyed(d: Desk) -> dict[MixId, CardId]:

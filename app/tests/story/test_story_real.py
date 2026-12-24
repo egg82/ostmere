@@ -7,11 +7,11 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact
 from ashfall_app.design.evaluate import reads
-from ashfall_app.design.ids import OPENING, StateId
+from ashfall_app.design.ids import OPENING, BeatId, StateId
 from ashfall_app.design.records import OnVisit, Slot, Stretch
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId, LineKey
-from ashfall_app.game.calendar import Asks
+from ashfall_app.game.calendar import Asks, since
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.visits import visit
@@ -86,7 +86,8 @@ def test_a_raid_that_took_a_pelt_is_spoken_of_once(made: Catalogue) -> None:
     robbed = nights(made, holding(meat=20, pelts=2), 4, HUNG)[-1]
     save = at(made, next(s.order for s in made.stretches if s.id == "i-4"))
     others = frozenset(x.id for mine in made.line_versions[Slot.CHATTER] for x in mine) - {line}
-    story = replace(save.story, said=others, states={**save.story.states, **{StateId(k): v for k, v in (("cellar_use", "cold"), ("family_sleeps", "hut"))}})
+    story = replace(save.story, said=others, states={**save.story.states, **{StateId(k): v for k, v in (("cellar_for", "cold"), ("family_sleeps", "hut"))}},
+                    seen={**save.story.seen, BeatId("B12"): since(save.calendar)})
     economy = replace(save.economy, tallies={**save.economy.tallies, **robbed.tallies},
                       cards={**save.economy.cards, CardId("hut_pelts"): CardState(stage=1)})
     assert robbed.raids.untold == ()

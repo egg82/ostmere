@@ -102,6 +102,7 @@ function mixed(view: Wire["View"], action: Action): Wire["View"] {
   }
   if (action.kind !== "save_mix") return view;
   const old = view.mixes.find((m) => m.mix === action.mix);
-  const saved = { mix: action.mix, name: action.name ?? old?.name ?? action.mix, parts: action.parts, retired: null };
+  const saved = { mix: action.mix, name: action.name ?? old?.name ?? action.mix, retired: null, parts: action.parts.map((p) => (p.kind === "mix" ? p
+    : { ...p, name: view.cards.find((c) => c.card === p.card)?.name ?? "", finished: false })) };
   return { ...view, mixes: old ? view.mixes.map((m) => (m === old ? saved : m)) : [...view.mixes, saved] };
 }
