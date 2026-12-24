@@ -7,14 +7,14 @@ import type { View } from "../shell/screen";
 import { counter } from "./count";
 import { Deck } from "./deck";
 import type { Card } from "./facts";
-import { Looked } from "./looked";
+import { Looked, newsOf } from "./looked";
 import { queueList } from "../queue/list";
 import { queuePlan } from "../queue/plan";
 
 const TICK_MS = 30_000;
 
 /** The cards the player hasn't looked at since they changed. */
-export const newCards = (view: View): number => view.cards.filter((c) => c.group === "changed").length;
+export const newCards = (view: View): number => view.cards.filter((c) => newsOf(c, view.opened !== null).length > 0).length;
 
 export function workPage(ctx: TabContext): Tab {
   const node = el("div", "work-page");
@@ -70,7 +70,11 @@ export function workPage(ctx: TabContext): Tab {
     draw(shown);
     ctx.recount();
   });
-  return { node, draw, showCard: (card) => deck.row(card)?.show(), away: () => deck.forget(), left: () => { deck.forget(); looked.left(); }, fresh: () => looked.fresh((card) => deck.shows(card)) };
+  const fresh = (view: View, up: boolean): number => {
+    if (!up) looked.takeClosed(view.cards, view.opened !== null);
+    return looked.fresh((card) => deck.shows(card));
+  };
+  return { node, draw, fresh, showCard: (card) => deck.row(card)?.show(), away: () => deck.forget(), left: () => { deck.forget(); looked.left(); } };
 }
 
 function drawStanding(ctx: TabContext, view: View, nav: HTMLElement, made: Map<string, { node: HTMLElement }>): void {

@@ -17,13 +17,13 @@ export interface StoreLine { id: string; name: string; now: string; after: strin
 /** When the store is full or out. What is so now is said first, while the rate doesn't take it away: a full one that isn't falling,
  * an empty one that nothing is coming to. A forecast looks only as far as `seen`: past that, the day is counted at the rate it starts with, as
  * the view counts it for now. Nothing is said where that count lands inside what was looked at, which found no such day. A store can be
- * full for a moment and still run out: the one that goes with its rate is said. */
+ * full for a moment and still run out: the one that goes with its rate is said, but of a store that rises and is only forecast to run out, that. */
 function untilText(ctx: ScreenContext, store: View["stores"][number], s: Moving, seen: number): string {
   const have = heldAt(store.now!, ctx.now());
   if (store.cap !== null && have >= store.cap && s.rate >= 0) return ctx.word("full");
   if (have <= 0 && (s.rate < 0 || s.rate === 0 && s.fills_at === null)) return ctx.word("store_empty");
   if (s.untimed) return "";
-  const full = s.rate > 0 || s.rate === 0 && (s.empties_at === null || s.fills_at !== null);
+  const full = s.rate > 0 && (s.fills_at !== null || s.empties_at === null) || s.rate === 0 && (s.empties_at === null || s.fills_at !== null);
   let at = full ? s.fills_at : s.empties_at;
   if (at === null) {
     if (s.rate === 0) return ctx.word("steady");

@@ -35,6 +35,15 @@
 .hand .book-line { font: 400 1.5rem/1.3 "Reenie Beanie", "Segoe Print", cursive; color: var(--hand-ink); }
 .hand .book-new { color: var(--hand-ink); }
 .hand .book-gone { border-color: var(--hand-pencil); }
+/* the journal's list, or that it has none: the look of its pages, so it is told from what happened at a glance */
+:is(.book-list, .book-empty).hand { padding: .5rem; border-radius: 2px; font: 400 1.5rem/1.3 "Reenie Beanie", "Segoe Print", cursive; color: var(--hand-ink); background: var(--parchment); box-shadow: var(--drop); }
+.book-empty.hand { margin: 0; padding: .75rem 1rem; }
+.hand > li > .book-row { font: inherit; color: var(--hand-ink); background: none; box-shadow: inset 0 -1px 0 var(--hand-pencil); }
+.hand > li:last-child > .book-row { box-shadow: none; }
+.hand > li > .book-row:hover { background: color-mix(in srgb, var(--hand-ink) 8%, transparent); }
+.hand > li > .book-row.new { box-shadow: inset 3px 0 0 var(--hand-ink), inset 0 -1px 0 var(--hand-pencil); }
+.hand > li > .book-row > .book-new { padding: 0 .4em; font: 700 var(--t-meta)/1.35 "Alegreya Sans", system-ui, sans-serif; border-radius: 2px; color: var(--parchment); background: var(--hand-ink); }
+.hand > li > .book-row:focus-visible { outline-color: var(--hand-ink); }
 
 .book-bar { position: sticky; bottom: var(--bar-h, 0px); display: flex; justify-content: space-between; gap: .5rem; padding: .6rem 1rem; background: var(--bg); border-top: 1px solid var(--rule); }
 .book-bar > .main-button { margin-left: auto; }

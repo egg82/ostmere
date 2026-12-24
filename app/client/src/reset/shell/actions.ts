@@ -71,6 +71,9 @@ export class Actions {
     ask().catch(ask).catch(lost);
   }
 
+  /** Settles once all that has been asked for so far is held, or won't come. */
+  answered(): Promise<unknown> { return this.last; }
+
   private count(): number {
     return this.shown().actions;
   }

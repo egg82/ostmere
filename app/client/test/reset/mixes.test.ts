@@ -177,6 +177,7 @@ const beyond = async (rate: number, now: Partial<Wire["Motion"]>, looked: { fill
 assert.equal(await beyond(1000, {}), "full in 42 days");
 assert.equal(await beyond(-1000, { value: 2_592_000_000 }), "empty in 30 days");
 assert.equal(await beyond(10_000, {}), "", "the forecast looked there and it didn't fill");
+assert.equal(await beyond(10_000, {}, { empties: 7200 }), "empty in 2 hours", "it rises now and runs out later");
 // a batch comes in and fills it for a moment, while the rest of the day uses it up: what is said goes with the rate beside it
 assert.equal(await beyond(-1000, { value: 2_592_000_000 }, { fills: 2, empties: 7200 }), "empty in 2 hours");
 assert.equal(await beyond(1000, {}, { fills: 7200, empties: 2 }), "full in 2 hours");

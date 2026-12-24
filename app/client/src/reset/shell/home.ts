@@ -29,8 +29,8 @@ export interface TabContext extends ScreenContext {
 }
 
 export interface Tab extends Screen {
-  /** How many new things are still to be looked at, once the page has been open. */
-  fresh?(): number;
+  /** How many new things of this view are still to be looked at, once the page has been open. `up`: it is open now. */
+  fresh?(view: View, up: boolean): number;
   /** Opens this card and brings it on screen. The tab is open. */
   showCard?(card: string): void;
   /** Brings this skill's row on screen. The tab is open. */
@@ -149,7 +149,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   function recount(): void {
     if (!view) return;
     noteScreen(where());
-    for (const t of tabs) drawButton(ctx, t, view, t.row.id === on, t.tab?.fresh?.() ?? t.row.count(view, ctx));
+    for (const t of tabs) drawButton(ctx, t, view, t.row.id === on, t.tab?.fresh?.(view, t.row.id === on) ?? t.row.count(view, ctx));
   }
   function where(): string { return day.up ? "mixes" : open()?.tab?.where?.() ?? on!; }
   return { node, draw, where, goTo, away: () => { open()?.tab?.away?.(); }, left: () => { day.left(); open()?.tab?.left?.(); } };
