@@ -131,9 +131,8 @@ PAYS: Mapping[Dawn, Due] = {Dawn.TENTH_DAY: Due.DAY_10, Dawn.WEEK: Due.WEEKLY}
 
 def begin(catalogue: Catalogue, first_dawn: int) -> Economy:
     """The economy at time 0, with the calendar's `first_dawn`. What a store, a card or anybody's day isn't named for has never been touched."""
-    new = Economy(0, {}, {}, {}, (), {}, (), (), (), (), {}, Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()),
-                  frozenset(), {}, {}, first_dawn - NIGHTFALL)
-    return stocked(new, catalogue)
+    return stocked(Economy(0, {}, {}, {}, (), {}, (), (), (), (), {}, Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()),
+                   frozenset(), {}, {}, first_dawn - NIGHTFALL), catalogue)
 
 
 def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int, watched: frozenset[StateId] | None = None,
