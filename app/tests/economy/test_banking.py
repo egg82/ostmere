@@ -34,13 +34,13 @@ def held(economy: Economy) -> tuple[Fraction, Fraction]:
 def test_it_is_false_where_there_were_enough_at_home_or_in_the_heap() -> None:
     home, short = nights(holding(stones=12, heap=40))
     assert (held(home), short) == ((0, 40), False)
-    heap, short = nights(holding(stones=11, heap=12))
-    assert (held(heap), short) == ((11, 0), False)
+    both, short = nights(holding(stones=7, heap=7))
+    assert (held(both), short) == ((0, 2), False)
 
 
 def test_too_few_takes_none_and_lasts_until_a_night_with_enough() -> None:
-    economy, short = nights(holding(stones=11, heap=11))
-    assert (held(economy), short) == ((11, 11), True)
+    economy, short = nights(holding(stones=5, heap=6))
+    assert (held(economy), short) == ((5, 6), True)
     assert counted(begun(economy, cold(), TAKING), "cold_hearth") is True
     more = replace(economy, stores=holding(stones=12, heap=0).stores)
     assert nights(more)[1] is False
