@@ -11,6 +11,8 @@ wet = "dry | ramp wetwood"
 dry = "1 | row 3 25"
 wet = "dry | ramp wetwood"
 laid_out = ["dry", "wet | at 0 9", "dry | at 0 18"]
+_long = "dry | sub 0 0 48 6"
+pyre = ["_long | each 3,0", "_long | each 1,5", "_long | each 4,10", "_long | each 0,15", "rect 2 24 bark | each 4,0 46,0"]
 
 [ruin_beams]
 _post = "2 | sub 0 0 6 64 | ramp greywood"
@@ -173,3 +175,6 @@ sticks = ["1 | sub 0 0 14 16", "line 9 8 13 11 cord", "rect 5 4 outline | at 12 
 _door = "1 | halve | sub 2 8 12 21 | turn | swap grey+blue+green+light wood"
 bench = ["rect 3 7 wooddark | each 3,6 24,6", "rect 1 7 bark | each 5,6 26,6", "_door | size 30 8"]
 turned_round = "bench | flip | row 3 34"
+_ash = ["oval 44 18 stonedark", "oval 36 13 ash | at 4 2", "rect 2 2 ink | each 10,6 17,9 24,5 31,10 14,12"]
+ash_grey = ["_ash | at 0 22", "bench | at 36 0"]
+ash_red = ["_ash | at 0 22", "oval 22 8 ember1 | at 11 27", "rect 2 2 flame | each 16,28 22,31 27,29", "bench | at 36 0"]
