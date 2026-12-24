@@ -4,7 +4,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import { dayLines, percent, spans } from "./facts";
 import { WHOLE, type Part } from "./shares";
 
-const HUES = 6;
+export const HUES = 6;
 export const hueOf = (order: number): string => `hue-${order % HUES}`;
 
 export interface BarShown { view: View; bar: View["bar"] | null; parts: readonly Part[]; chosen: string | null }

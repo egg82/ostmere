@@ -11,6 +11,7 @@
 //  8. Its CSS goes in css/, imported below, on the tokens; .main-button and .quiet-button (css/shell.css) are the two kinds of button.
 //  9. See it: `npm run build:fixtures`, serve build-dev/, open reset.html#open=<a file in fixtures/reset>&then=<the next ones, by commas>.
 // 10. Test it in test/reset/ on the same payloads (test/reset/page.ts), and look at it at 360 px, in grey and at twice the text size.
+import "../css/cards.css";
 import "./css/shell.css";
 import "./css/head.css";
 import "./css/scene.css";

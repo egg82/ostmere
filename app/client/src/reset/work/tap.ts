@@ -9,7 +9,7 @@ import { runOnce } from "./run";
 import type { Part } from "./parts";
 
 export function tapPart(ctx: ScreenContext): Part {
-  const node = el("section", "card-tap");
+  const node = el("section", "card-start");
   const button = el("button", "main-button");
   let card = "";
   let tap: "start" | "stop" | null = null;

@@ -40,10 +40,10 @@ export class Deck {
   forget(): void { this.slots.forget(); }
 
   /** Where a card goes as the page is opened: one that is news this visit, or whose job has just ended, with the news.
-   *  In the opening the rest stand still, whatever is under way: a card done over and over would change groups at every tap. */
+   *  In the opening all stand together, as on today's page. */
   private groupOf(c: Card, view: View): Group {
-    if (this.looked.of(c.card).size > 0 || (view.opened === null && view.ended.some((e) => e.card === c.card) && !going(view, c))) return "changed";
     if (view.opened !== null) return "could_start";
+    if (this.looked.of(c.card).size > 0 || (view.ended.some((e) => e.card === c.card) && !going(view, c))) return "changed";
     return c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start";
   }
 
@@ -70,15 +70,16 @@ export class Deck {
       g.gone.replaceChildren(...(g.group === "changed" && !opening ? goneNodes(ctx, { ...view, ended: view.ended.filter((e) => !next.has(e.card)) }) : []));
       const n = mine.length + g.gone.childElementCount;
       g.title.replaceChildren(ctx.word(g.word), " ", el("span", "group-n", String(n)));
-      g.title.hidden = opening && g.group === "could_start";
+      g.title.hidden = opening;
       g.box.hidden = n === 0;
       place(g.list, mine.map((id) => next.get(id)!.node));
     }
+    const placed = new Set(Array.from(next.keys()).flatMap((id) => there.get(id)?.at_place?.id ?? [])).size > 1;
     for (const [id, row] of next) {
       const c = there.get(id);
       // one that is over stands as it was until it may go, and can't be tapped
       row.node.classList.toggle("over", !c);
-      if (c) { row.node.removeAttribute("inert"); row.draw(c, view); } else row.node.setAttribute("inert", "");
+      if (c) { row.node.removeAttribute("inert"); row.draw(c, view, placed); } else { row.shut(); row.node.setAttribute("inert", ""); }
     }
     return steady;
   }
