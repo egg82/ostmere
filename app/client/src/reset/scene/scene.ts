@@ -94,11 +94,11 @@ class SceneScreen implements Screen {
     go();
   };
 
-  /** The player has gone on from it. Until the server hears that of the coming home or a job's words, they come again after a reload. */
+  /** The player has gone on from it. Of the coming home and a job's words the server is told here, and if it doesn't hear they are shown again. */
   private gone(play: Play): void {
     this.past.add(play.key);
     this.play = null;
-    if (play.heard.length > 0) this.ctx.actions.look({ talk_ids: [...play.heard] }).catch(() => undefined);
+    if (play.heard.length > 0) this.ctx.actions.goingPast({ talk_ids: [...play.heard] }, () => this.past.delete(play.key));
   }
 
   private showRest(): void {
@@ -146,15 +146,16 @@ class SceneScreen implements Screen {
     this.rest.disabled = none;
   }
 
-  /** True once the server has the end of it, or has shown this page a newer save. False when no answer came. */
+  /** True once the server has the end of it. It is told once more after a refusal or no answer; false if that didn't do it either. */
   private async report(play: Play): Promise<boolean> {
     if (play.sceneId === null) return true;
-    try {
-      await this.ctx.actions.act({ kind: "scene_shown", scene_id: play.sceneId });
-      return true;
-    } catch {
-      return false;
+    for (let asked = 0; asked < 2; asked++) {
+      try {
+        const refused = await this.ctx.actions.act({ kind: "scene_shown", scene_id: play.sceneId });
+        if (!refused || refused.why === "gone") return true;   // gone: it isn't one of those still to be shown
+      } catch { /* no answer */ }
     }
+    return false;
   }
 
   private async leave(play: Play): Promise<void> {
@@ -164,7 +165,7 @@ class SceneScreen implements Screen {
     if (!told) told = await (this.reported = this.report(play));
     this.main.removeAttribute("aria-busy");
     this.leaving = false;
-    if (!told) return;   // still here: the next press asks again
+    if (!told) return setText(this.main, this.ctx.word("try_again"));   // still here: the next press asks again
     this.gone(play);
     this.ctx.done();
   }
