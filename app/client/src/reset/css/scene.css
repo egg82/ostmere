@@ -23,9 +23,11 @@
 @keyframes ash-falls { to { transform: translateY(288px); } }
 .picture-drawn > .unseen { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 15px; font-weight: 500; color: var(--ink-hi); background: var(--raise); box-shadow: 0 0 0 2px var(--bg); }
 .wash { position: absolute; inset: 0; pointer-events: none; }
-/* one light goes over to the next as today's does (scene/manifest.ts, GRADE_S), while it is the same picture */
-.picture.eases > .picture-drawn { transition: filter 2.5s linear; }
-.picture.eases > .wash { transition: background-color 2.5s linear; }
+/* one light goes over to the next in today's seconds (scene/manifest.ts, GRADE_S; a slow one is grades.py's ease_s), while
+   it is the same picture */
+.picture.eases > .picture-drawn { transition: filter var(--ease, 2.5s) linear; }
+.picture.eases > .wash { transition: background-color var(--ease, 2.5s) linear; }
+.picture[data-light="dusk"] { --ease: 40s; }
 .picture[data-light="dark"] > .wash { background: rgba(12, 16, 30, .24); }
 .picture[data-light="night"] > .wash { background: rgba(14, 18, 40, .28); }
 .picture[data-light="morning"] > .wash { background: rgba(255, 140, 60, .06); }

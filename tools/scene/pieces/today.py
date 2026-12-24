@@ -4,14 +4,17 @@
 
 Layers from the back to the front, each a function under tools/scene and its words: a number, `walls` for the ruin's
 outline, a word in capitals the function's module's constant of that name, another word as it stands, or `@n` for the n-th picture of the several that it returns. They draw on the whole scene at its own scale, so a
-piece's states are cut out by one box and stay in register; the middle of that box's bottom edge is the piece's foot."""
+piece's states are cut out by one box and stay in register; the middle of that box's bottom edge is the piece's foot.
+
+Layers joined by `+` instead of `|` are lights: today's page screens each over the scene in turn, and the one picture they
+make is screened once, so it has to hold their screen."""
 from __future__ import annotations
 
 import importlib
 from collections.abc import Mapping
 from typing import Any
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 
 def layer(text: str) -> Image.Image:
@@ -34,11 +37,21 @@ def word(text: str) -> float | str | Image.Image:
 
 def scene(text: str) -> Image.Image:
     """The state on the whole scene."""
+    if "+" in text:
+        return screened([layer(t) for t in text.split("+")])
     first, *rest = [layer(t) for t in text.split("|")]
     out = first.copy()
     for img in rest:
         out.alpha_composite(img)
     return out
+
+
+def screened(lights: list[Image.Image]) -> Image.Image:
+    """p = 1 - (1 - p1)(1 - p2), with p = colour x alpha, and the same for alpha."""
+    first, *rest = [i.convert("RGBa") for i in lights]
+    for img in rest:
+        first = Image.merge("RGBa", [ImageChops.screen(a, b) for a, b in zip(first.split(), img.split())])
+    return first.convert("RGBA")
 
 
 def box(made: Mapping[str, Image.Image]) -> tuple[int, int, int, int]:

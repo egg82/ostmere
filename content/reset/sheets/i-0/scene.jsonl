@@ -15,7 +15,7 @@
 {"id": "birch", "at": "at the right of the camp", "when": "first_woodcutting | seen:t_stack", "day": "a felled birch and its stump", "night": "as by day", "art": "tools/scene, as today", "spot": "birch"}
 {"id": "snares", "at": "beyond the birch", "when": "stage:set_snare>=1", "day": "a snare for each that has been set", "night": "as by day", "art": "tools/scene, as today", "spot": "first_snares"}
 {"id": "stool", "at": "at the right of the fire", "when": "done:make_stool", "day": "a sawn stump to sit on", "night": "as by day", "art": "tools/scene, as today", "spot": "stool"}
-{"id": "ground_glow", "at": "under the ash round the fire", "when": "seen:t_nightfall", "day": null, "night": "a dull red in the cracks", "art": "tools/scene, as today", "spot": "clay_hearth", "until": "seen:t_morning"}
+{"id": "ground_glow", "at": "under the ash round the fire", "when": "done:evening", "day": null, "night": "a dull red in the cracks", "art": "tools/scene, as today", "spot": "clay_hearth", "until": "seen:t_morning"}
 {"id": "ridge_light", "at": "far off on the ridge, through the gap in the wall", "when": "done:evening", "day": null, "night": "a small steady light that is not the fire", "art": "tools/scene, as today", "spot": "ridge_light", "until": "seen:t_morning"}
 {"id": "fire_light", "at": "over everything round the fire", "when": "done:strike_fire", "day": "the fire's light on the ground", "night": "stronger, in the dark", "art": "tools/scene, as today", "spot": "clay_hearth"}
 {"id": "worn_ground", "at": "the ring round the fire and the ways out of it", "when": "cart_news", "day": "trodden paths", "night": "as by day", "art": "tools/scene/grounds, the shapes marked `worn`", "spot": "clay_hearth"}

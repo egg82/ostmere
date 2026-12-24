@@ -171,6 +171,18 @@ def test_the_player_is_still_there_once_the_opening_is_over(news: dict[str, Any]
     assert [f.person for f in seen.figures].count(PLAYER) == 1
 
 
+@pytest.mark.parametrize("backed", [False, True])
+@pytest.mark.parametrize(("evening", "light", "state"), [(False, Light.DUSK, "fire"), (True, Light.DUSK, "evening"), (True, Light.NIGHT, "evening")])
+def test_the_fire_lights_more_once_the_evening_is_over_and_not_as_dusk_begins(evening: bool, light: Light, state: str, backed: bool,
+                                                                              monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(sheets, "STRETCHES", ("i-0",))
+    known: dict[str, Any] = LIT | {"seen__t_settled": True, "done__evening": evening, "done__build_fireback": backed}
+    seen = sheets.look(compiled(), light=light, state__player_is="town", **known)
+    assert seen is not None
+    want = {"fire": "backed", "evening": "evening_backed"}[state] if backed else state
+    assert [p.state for p in seen.pieces if p.piece == "fire_light"] == [want]
+
+
 DUSKED = LIT | {"done__evening": True, "seen__t_settled": True}
 
 
@@ -178,10 +190,11 @@ DUSKED = LIT | {"done__evening": True, "seen__t_settled": True}
     (LIT, Light.DAY, False), (DUSKED, Light.DUSK, True), (DUSKED | {"seen__t_nightfall": True}, Light.NIGHT, True),
     (DUSKED | {"seen__t_nightfall": True, "seen__t_morning": True}, Light.MORNING, False),
     (DUSKED | {"seen__t_morning": True, "seen__t_dusk_2": True, "seen__t_night_2": True}, Light.NIGHT, False)])
-def test_the_light_on_the_ridge_is_there_from_the_first_dusk_until_its_morning(state: dict[str, Any], light: Light, there: bool,
+def test_the_grounds_glow_and_the_light_on_the_ridge_are_there_from_the_first_dusk_until_its_morning(state: dict[str, Any], light: Light, there: bool,
                                                                                monkeypatch: pytest.MonkeyPatch) -> None:
-    """It lies in the ground's light, under the wash, as today's grade lies over it."""
+    """Both lie in the ground's light, under the wash, as today's grade lies over it."""
     monkeypatch.setattr(sheets, "STRETCHES", ("i-0",))
     seen = sheets.look(compiled(), light=light, state__player_is="town", **state)
     assert seen is not None
-    assert [p.layer for p in seen.pieces if p.piece == "ridge_light"] == ([Layer.GROUND_LIGHT] if there else [])
+    for piece in ("crack_glow", "ridge_light"):
+        assert [p.layer for p in seen.pieces if p.piece == piece] == ([Layer.GROUND_LIGHT] if there else []), piece
