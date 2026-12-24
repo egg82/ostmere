@@ -4,7 +4,9 @@ import type { Wire } from "../../src/api/reset";
 import { Actions } from "../../src/reset/shell/actions";
 import { Held } from "../../src/reset/shell/held";
 import { Shell } from "../../src/reset/shell/shell";
+import { fixtureAccount } from "../../fixtures/reset-account";
 import { fixtureArt } from "../../fixtures/reset-art";
+import type { AccountServer } from "../../src/reset/foot/device/account";
 import { fixtureServer, type FixtureServer, type Payload } from "../../fixtures/reset-server";
 import { fakeDocument, install, type FakeEl } from "../fake-dom";
 
@@ -25,6 +27,8 @@ export const changed = <T extends object>(got: T, change: (view: Wire["View"]) =
 export interface Page {
   root: FakeEl;
   server: FixtureServer;
+  /** Its calls are a test's to replace. */
+  account: AccountServer;
   held: Held;
   actions: Actions;
   main(): FakeEl;
@@ -55,9 +59,10 @@ export async function page(names: string[], change: (server: FixtureServer) => v
   const root = fakeDocument.body.children[0]!;
   const server = fixtureServer(names.map((n) => payload(n)), payload<Wire["Shown"]>("quiet"));
   change(server);
+  const account = fixtureAccount();
   const held = new Held();
   const actions = new Actions(server, held);
-  new Shell(made, held, actions, fixtureArt, (text) => server.feedback(text), [], clock);
+  new Shell(made, held, actions, fixtureArt, (text) => server.feedback(text), account, [], clock);
   await actions.open();
   await wait(80);
   const one = (selector: string): FakeEl => {
@@ -65,5 +70,5 @@ export async function page(names: string[], change: (server: FixtureServer) => v
     if (!found) throw new Error(`nothing on screen is ${selector}`);
     return found;
   };
-  return { root, server, held, actions, main: () => one(".main-button"), rest: () => one(".quiet-button"), lines: () => root.querySelectorAll(".said") };
+  return { root, server, account, held, actions, main: () => one(".main-button"), rest: () => one(".quiet-button"), lines: () => root.querySelectorAll(".said") };
 }

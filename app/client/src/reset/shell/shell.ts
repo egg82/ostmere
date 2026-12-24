@@ -1,7 +1,9 @@
 // Puts the screen that the view calls for in the page, and leaves it alone while the player isn't finished with it.
 import { noteScreen } from "../../telemetry";
 import { layerOpen } from "../../ui/back";
+import { DeviceSheet } from "../foot/device/sheet";
 import { FeedbackSheet } from "../foot/feedback";
+import type { AccountServer } from "../foot/device/account";
 import { Head } from "../head/head";
 import { TOWN } from "../places/page";
 import { Visits } from "../places/visits";
@@ -55,12 +57,13 @@ export class Shell {
   private going: Where | null = null;
 
   constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, private readonly art: Art,
-    send: Server["feedback"], pages: readonly ScreenRow[] = [], clock: () => number = () => performance.now()) {
+    send: Server["feedback"], account: AccountServer, pages: readonly ScreenRow[] = [], clock: () => number = () => performance.now()) {
     const asking = this.asking = new Asking(() => this.ctx.done());
     this.rows = screens(asking, (view, ends) => this.ctx.fits(view, ends), pages);
     const press = new Press(clock);
     this.ctx = {
       feedback: new FeedbackSheet(send, (id) => this.ctx.word(id)),
+      device: new DeviceSheet(account, (id, blanks) => this.ctx.word(id, blanks)),
       actions, art, asking, fresh: new Opened(actions), lightings: new Lightings(clock), last: new Last(), visited: cameBack(), trail: new Trail(), notes: new Notes(press), press,
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");

@@ -2,6 +2,7 @@
 // the server can't be reached.
 import assert from "node:assert/strict";
 import { fixtureArt } from "../../fixtures/reset-art";
+import { httpApi } from "../../src/api/api";
 import { Actions } from "../../src/reset/shell/actions";
 import { enter } from "../../src/reset/shell/enter";
 import { Held } from "../../src/reset/shell/held";
@@ -40,7 +41,7 @@ async function visit(given: Given[]): Promise<{ sent: Sent[]; root: HTMLElement;
   const server = new Served();
   await enter({ way, begin, away }, server, async () => {
     const held = new Held(), actions = new Actions(server, held);
-    new Shell(root, held, actions, fixtureArt, (text) => server.feedback(text));
+    new Shell(root, held, actions, fixtureArt, (text) => server.feedback(text), httpApi);
     await actions.open();
   });
   return { sent, root, begin, away };
