@@ -113,6 +113,10 @@ class EndedView:
     hurts: tuple[HurtView, ...]
     replaced: bool = False
     """It is no longer at the top of the work page (ruling 559). Its card still tells it."""
+    at: int = 0
+    """When it ended, in seconds since the save began."""
+    unheard: bool = False
+    """The page hasn't said it has shown its words."""
 
 
 @dataclass(frozen=True)

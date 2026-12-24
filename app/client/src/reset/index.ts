@@ -45,5 +45,7 @@ export async function start(root: HTMLElement, server: Server, art: Art, pages?:
   new Shell(root, held, actions, art, pages);
   pageSound(held);
   keepUp(held, actions);
+  // What a job said is measured as the first view is drawn: in the wrong face it would not be the page's own rows.
+  await Promise.allSettled(["400", "italic 400", "500"].map((face) => document.fonts.load(`${face} 1em "Alegreya Sans"`)));
   await actions.open();
 }

@@ -5,14 +5,14 @@ import type { Asking } from "../questions/asking";
 import { questionScreen } from "../questions/question";
 import { waitingScreen } from "../questions/waiting";
 import { homeScreen } from "./home";
-import type { ScreenRow } from "./screen";
+import type { ScreenContext, ScreenRow } from "./screen";
 
 /** Made once for each page: what the player has gone past is remembered for as long as the page is open. `pages`
  * are what the player goes to by themselves, and the town is under them all. */
-export function screens(asking: Asking, pages: readonly ScreenRow[] = []): readonly ScreenRow[] {
+export function screens(asking: Asking, fits: ScreenContext["fits"], pages: readonly ScreenRow[] = []): readonly ScreenRow[] {
   const past = new Set<string>();
   return [
-    { id: "scene", goalOnly: true, when: (v) => hasPlay(v, past), make: (ctx) => sceneScreen(ctx, past) },
+    { id: "scene", goalOnly: true, when: (v) => hasPlay(v, past, fits), make: (ctx) => sceneScreen(ctx, past) },
     { id: "end", goalOnly: true, when: (v) => v.end !== null && !past.has(`end:${v.end.edge}`), make: (ctx) => endScreen(ctx, past) },
     { id: "question", when: (v) => asking.asked(v) !== null, make: questionScreen },
     { id: "waiting", when: () => asking.listed, make: waitingScreen, keepsPlace: true },

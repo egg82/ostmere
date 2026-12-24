@@ -62,9 +62,12 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 @keyframes card-fill { from { transform: scaleX(var(--from)); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .card-fill { animation: none; transform: scaleX(var(--done)); } }
 /* The top of the opening's work page: three rows of the story whatever it says, and the rest scrolls. A face stands beside them. */
-.work-said { height: calc(3 * 1.4 * var(--t-story)); overflow-y: auto; margin: .9rem 1rem .5rem; }
-.work-said:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }
-.work-said .said { display: flow-root; animation: none; margin: 0; }
+/* Three rows, never more: what doesn't fit is cut at the end of the third with a mark. A block of its own would stop the clamp. */
+.work-said { height: calc(3 * 1.4 * var(--t-story)); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin: .9rem 1rem .5rem; }
+.work-said[hidden] { display: none; }
+.room-probe { position: absolute; top: 0; left: 0; right: 0; min-height: 0; visibility: hidden; }
+.room-probe .work-said { display: block; }
+.work-said .said { display: block; animation: none; margin: 0; }
 .work-said .said + .said { margin-top: .45rem; }
 .work-said .who:not(.heard-only) { display: contents; }
 .work-said .who > .face { float: left; margin: .15rem .5rem 0 0; }

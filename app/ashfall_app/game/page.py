@@ -78,8 +78,8 @@ class Page:
     """Oldest first."""
     last: LastVisit = field(default_factory=LastVisit)
     unheard: frozenset[LineKey] = frozenset()
-    """The lines of `last` that the page hasn't said it has shown: the coming home's, and those of `talk` that answered an action. A new
-    visit doesn't put them away."""
+    """The lines of `last` that the page hasn't said it has shown: the coming home's, those of `talk` that answered an action, and in
+    the opening those of jobs that ended. A new visit doesn't put them away."""
     top_line: Said | None = None
     """The last line of the newest scene read, while no card has finished with words since. A new visit doesn't put it away."""
 
@@ -98,11 +98,15 @@ def _unheard(page: Page, said: tuple[Said, ...]) -> tuple[Said, ...]:
     return tuple(s for s in said if s.line in page.unheard)
 
 
-def told(page: Page, began: bool, more: LastVisit, notes: tuple[Said, ...] = ()) -> Page:
+def told(page: Page, began: bool, more: LastVisit, notes: tuple[Said, ...] = (), room: bool = False) -> Page:
     """After a visit has spoken. One that `began` puts the last one's words away, but for a coming home or a reply that was never shown;
-    else a finished card has added to them. A new coming home takes the old one's place."""
-    was = LastVisit(_unheard(page, page.last.coming_home), talk=_unheard(page, page.last.talk)) if began else page.last
-    unheard = page.unheard
+    else a finished card has added to them. A new coming home takes the old one's place. `room` is the opening's, where the page says
+    it has shown a job's words too, and one it never showed is kept."""
+    was = page.last
+    if began:
+        ends = tuple(e for e in was.ended if room and any(s.line in page.unheard for s in e.result.lines))
+        was = LastVisit(_unheard(page, was.coming_home), ends, _unheard(page, was.talk))
+    unheard = page.unheard | {s.line for e in more.ended for s in e.result.lines if room and s.text}
     if more.coming_home:
         unheard = unheard - {s.line for s in was.coming_home} | {s.line for s in more.coming_home}
     ended, top = was.ended, page.top_line
