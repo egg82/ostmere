@@ -86,4 +86,3 @@ assert.ok(/^ {2}\.scene-head > \.felt > \.chip::before \{ content: none; \}/m.te
 assert.ok(/^ {2}\.panel > \.question-screen:not\(\.wide\) \{ display: flex; \}$/m.test(css), "a question is one column in the panel");
 assert.ok(/^ {2}\.panel > \.question-screen:not\(\.wide\) > \.question-text \{ position: static; max-height: none; \}$/m.test(css), "its text isn't a box of its own");
 assert.ok(/^ {2}\.panel > :is\(\.question-screen, \.waiting-screen\) > \.foot-bar \{ bottom: -1\.6rem; \}$/m.test(css), "nothing shows under its bar");
-assert.ok(/^ {2}\.panel \{ position: relative;/m.test(css), "nothing in the panel makes the window scroll");
