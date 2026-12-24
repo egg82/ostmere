@@ -14,4 +14,6 @@ export interface Server {
   /** What was said on one day, asked for as its page of the Book is opened. */
   day(request: Wire["DayRequest"]): Promise<Wire["DayShown"]>;
   look(request: Wire["LookRequest"]): Promise<void>;
+  /** What the player wrote for the maker (POST /api/feedback). */
+  feedback(text: string): Promise<void>;
 }

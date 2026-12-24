@@ -1,6 +1,7 @@
 // Puts the screen that the view calls for in the page, and leaves it alone while the player isn't finished with it.
 import { noteScreen } from "../../telemetry";
 import { layerOpen } from "../../ui/back";
+import { FeedbackSheet } from "../foot/feedback";
 import { Head } from "../head/head";
 import { TOWN } from "../places/page";
 import { Visits } from "../places/visits";
@@ -10,6 +11,7 @@ import { Notes } from "../talk/notes";
 import type { Actions } from "./actions";
 import { AsItWas } from "./asitwas";
 import type { Art } from "./art";
+import type { Server } from "./server";
 import { Last } from "../work/last";
 import { Opened } from "./fresh";
 import { Press } from "../work/press";
@@ -53,11 +55,12 @@ export class Shell {
   private going: Where | null = null;
 
   constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, private readonly art: Art,
-    pages: readonly ScreenRow[] = [], clock: () => number = () => performance.now()) {
+    send: Server["feedback"], pages: readonly ScreenRow[] = [], clock: () => number = () => performance.now()) {
     const asking = this.asking = new Asking(() => this.ctx.done());
     this.rows = screens(asking, (view, ends) => this.ctx.fits(view, ends), pages);
     const press = new Press(clock);
     this.ctx = {
+      feedback: new FeedbackSheet(send, (id) => this.ctx.word(id)),
       actions, art, asking, fresh: new Opened(actions), lightings: new Lightings(clock), last: new Last(), visited: cameBack(), trail: new Trail(), notes: new Notes(press), press,
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");

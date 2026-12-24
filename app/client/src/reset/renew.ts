@@ -35,7 +35,7 @@ export function renewing(server: Server): { server: Server; watch(shell: Shell):
     server: {
       open: counted(() => server.open()), act: counted((r) => server.act(r)), party: counted((r) => server.party(r)),
       preview: counted((r) => server.preview(r)), book: counted(() => server.book()), day: counted((r) => server.day(r)),
-      look: counted((r) => server.look(r)),
+      look: counted((r) => server.look(r)), feedback: counted((t) => server.feedback(t)),
     },
     watch: (shell) => { new SelfUpdate(() => waiting > 0 || shell.busy, () => { keep(shell.visited); }); },
   };

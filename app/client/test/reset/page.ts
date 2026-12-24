@@ -57,7 +57,7 @@ export async function page(names: string[], change: (server: FixtureServer) => v
   change(server);
   const held = new Held();
   const actions = new Actions(server, held);
-  new Shell(made, held, actions, fixtureArt, [], clock);
+  new Shell(made, held, actions, fixtureArt, (text) => server.feedback(text), [], clock);
   await actions.open();
   await wait(80);
   const one = (selector: string): FakeEl => {
