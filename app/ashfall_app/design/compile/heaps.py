@@ -6,7 +6,8 @@ from ...engine.core.ids import CardId, StoreId
 from ..cards import Card
 from ..effects import Effect, On, StateTarget, StoreTarget
 from ..ids import EffectId, StateId
-from ..records import Heap, StateDef, StateKind
+from ..parts.counted import Heap
+from ..records import StateDef, StateKind
 
 
 def heaps_of(states: Mapping[StateId, StateDef], cards: Mapping[CardId, Card],

@@ -6,7 +6,7 @@ from tests.economy.small import small, there
 from tests.economy.towns import holding
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.records import Heap
+from ashfall_app.design.parts.counted import Heap
 from ashfall_app.economy.steps import begin
 from ashfall_app.economy.stores import stocked
 from ashfall_app.engine.core.ids import StoreId

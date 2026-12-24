@@ -12,7 +12,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.conditions import ALWAYS, Case, Fact
 from ashfall_app.design.parse import parse
-from ashfall_app.design.records import Heap
+from ashfall_app.design.parts.counted import Heap
 from ashfall_app.economy.hands import mixes
 from ashfall_app.engine.core.ids import StoreId
 
