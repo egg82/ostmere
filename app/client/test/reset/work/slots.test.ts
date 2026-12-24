@@ -91,7 +91,7 @@ const news = (id: string): Card => ({ ...base.cards.find((c) => c.card === could
 const over = base.cards.filter((c) => c.card !== under[1]);
 const came = [["n1", "n2", ...first[0]!], under.filter((id) => id !== under[1]), could];
 
-assert.ok(tab(p, "work").textContent.startsWith("Work2"));
+assert.ok(tab(p, "work").textContent.startsWith("Tasks2"));
 finger("pointerdown");
 send(p, [...over, news("n1")]);
 assert.deepEqual(groups(p), first, "nothing comes or goes while a finger is down");
@@ -102,11 +102,11 @@ pass(1499);
 send(p, [...over, news("n1"), news("n2")]);
 assert.deepEqual(groups(p), first, "nor within 1.5 seconds of the press");
 assert.deepEqual(counts(p), first.map((g) => String(g.length)), "a heading counts what stands under it");
-assert.ok(tab(p, "work").textContent.startsWith("Work2"), "and so does the tab: what waits isn't counted");
+assert.ok(tab(p, "work").textContent.startsWith("Tasks2"), "and so does the tab: what waits isn't counted");
 assert.ok(card(p, under[1]!).classList.contains("over") && card(p, under[1]!).getAttribute("inert") === "", "one that is over can't be tapped");
 pass(1);
 assert.deepEqual(groups(p), came, "then they come in together, at the top, and the one that is over goes");
-assert.ok(tab(p, "work").textContent.startsWith("Work4"));
+assert.ok(tab(p, "work").textContent.startsWith("Tasks4"));
 
 // ruling 560: a press on blank page holds nothing back, and no card waits more than 8 seconds, however the player taps
 p = await page(["thirty_cards"], () => undefined, () => ms);
