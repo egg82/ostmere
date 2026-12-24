@@ -7,8 +7,7 @@ from ...design.catalogue import Catalogue
 from ...design.compile.page import WHERE
 from ...design.conditions import Fact, Facts
 from ...design.ids import PLAYER, PersonId, StateId
-from ...design.records import PersonTarget, Screen
-from ...design.sides import parts
+from ...design.records import PersonTarget
 from .figures import Stand, posed
 
 

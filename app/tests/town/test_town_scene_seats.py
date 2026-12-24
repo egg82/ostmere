@@ -52,7 +52,7 @@ def test_at_night_somebody_stood_there_is_awake() -> None:
 
 
 def test_somebody_with_a_spot_of_their_own_keeps_it_and_follows_counts_as_one() -> None:
-    catalogue = made(person("ann", side("fire")), person("bob", side("follows", **{"with": {"person": "ann"}})))
+    catalogue = made(person("ann", side("fire")), person("bob", side("follows", "stands", **{"with": {"person": "ann"}})))
     assert shown(catalogue, "den", "ann", "bob") == {"ann": (100, 100), "bob": (114, 100)}
 
 
@@ -69,7 +69,7 @@ def test_in_the_town_they_stand_next_to_the_player() -> None:
 def test_and_with_the_player_away_next_to_the_first_of_who_who_has_a_spot_though_their_state_says_away() -> None:
     catalogue = made(person(PLAYER, side("yard")), person("ann", side("fire")), person("bob", side("yard")), person("cat", side("yard")),
                      states=["player_is", "cat_is"])
-    away = catalogue.people | {p: (Case(ALWAYS, False),) for p in (PLAYER, PersonId("cat"))} | {p: (Case(ALWAYS, True),) for p in (PersonId("ann"), PersonId("bob"))}
+    away = {p: (Case(ALWAYS, p not in (PLAYER, "cat")),) for p in catalogue.people}
     assert shown(replace(catalogue, people=away), "town", "cat", "bob", "ann") == {"bob": (600, 600), "cat": (614, 600), "ann": (586, 600)}
 
 
