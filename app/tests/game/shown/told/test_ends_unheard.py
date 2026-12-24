@@ -1,4 +1,4 @@
-"""In the opening a finished card's words are told once: the page says when it has shown them, and until then they are kept."""
+"""A finished card's words are told once: the page says when it has shown them, and until then they are kept."""
 from dataclasses import replace
 
 from ashfall_app.design.cards import ByCrew
@@ -56,14 +56,14 @@ def test_words_it_showed_do_not_come_again() -> None:
     assert unheard(next_visit(look(finished(), Look(), frozenset(), WORDS))) == []
 
 
-def test_after_the_opening_a_card_tells_its_end_and_nothing_is_owed() -> None:
+def test_after_the_opening_they_are_owed_too() -> None:
     save = finished("two")
-    assert unheard(save) == [False] and unheard(next_visit(save)) == []
+    assert unheard(save) == [True] and unheard(next_visit(save)) == [True]
 
 
 def test_a_line_said_again_is_the_newest_ends_to_show() -> None:
     save = finished()
     again = Ended(Result(Finish(CardId("stroll"), 1, None, 2 * HOUR), (Said(LineKey("s1"), "again", 0),)), ())
-    save = replace(save, page=told(save.page, False, LastVisit(ended=(again,)), room=True))
+    save = replace(save, page=told(save.page, False, LastVisit(ended=(again,))))
     assert unheard(save) == [False, True]
     assert [e.at for e in view(save, MADE).ended if e.card == "stroll"] == [HOUR, 2 * HOUR]

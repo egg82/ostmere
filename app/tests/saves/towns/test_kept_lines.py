@@ -1,4 +1,4 @@
-"""What is said on screen is kept for "What happened" (SC52): each line once, as it is told, in the words it was told in, apart
+"""What is said on screen is kept for "What happened" (SC52): each line once, when it has been on screen (ruling 572a), apart
 from the save. Nothing of a scene, or held back by one, before the scene has been read."""
 import json
 from dataclasses import replace
@@ -63,13 +63,13 @@ def begun(town: Town) -> Any:
 
 def read(town: Town) -> None:
     begun(town)
-    town.act(SHOWN, 0)
+    town.reads(town.act(SHOWN, 0))
 
 
 def later(town: Town) -> list[str]:
     """Opened again three days on."""
     town.game.clock.tick(3 * DAY)
-    return [x["line"] for x in town.open()["view"]["home"]]
+    return [x["line"] for x in town.reads(town.open())["view"]["home"]]
 
 
 def test_nothing_of_a_scene_or_held_back_by_one_goes_in_before_it_is_read(town: Town):
@@ -77,7 +77,9 @@ def test_nothing_of_a_scene_or_held_back_by_one_goes_in_before_it_is_read(town: 
     assert [x["line"] for x in view["scene"]["lines"]] == ["gives", "then"] and view["talk"] == []
     town.open(arriving=False)
     assert kept(town) == []
-    town.act(SHOWN, 0)
+    answer = town.act(SHOWN, 0)
+    assert [x["line"] for x in kept(town)] == ["gives", "then"]
+    town.reads(answer)
     assert [(x["line"], x["name"]) for x in kept(town)] == [("gives", AFTER), ("then", AFTER), ("chat", AFTER)]
     today = town.save().calendar.days
     assert {x["day"] for x in kept(town)} == {today} and town.save().page.days == (today,)
@@ -91,7 +93,7 @@ def test_a_coming_home_told_before_the_scene_is_read_goes_in_as_it_was_told(town
     assert AFTER not in json.dumps(kept(town))
 
 
-def test_a_coming_home_and_talk_go_in_with_the_visit_that_tells_them_and_once(town: Town):
+def test_a_coming_home_and_talk_go_in_once_they_have_been_on_screen(town: Town):
     read(town)
     first = town.save().calendar.days
     assert later(town) == ["home_first"]
@@ -99,56 +101,61 @@ def test_a_coming_home_and_talk_go_in_with_the_visit_that_tells_them_and_once(to
     there = lines(town)
     assert there == ["gives", "then", "chat", "home_first", "walked"]
     assert [x["day"] for x in kept(town)] == [first, first, first, today, today] and town.save().page.days == (first, today)
-    town.open()
-    town.open(arriving=False)
+    town.reads(town.open())
+    town.reads(town.open(arriving=False))
     assert lines(town) == there
 
 
-def test_a_reply_goes_in_with_its_action_and_the_same_request_again_adds_nothing(town: Town):
+def test_a_reply_goes_in_once_shown_and_the_same_request_again_adds_nothing(town: Town):
     read(town)
     for _ in range(2):
-        town.act(NO, 1)
+        town.reads(town.act(NO, 1))
     assert lines(town) == ["gives", "then", "chat", "replied"]
     town.act(SHOWN, 0)
     assert lines(town) == ["gives", "then", "chat", "replied"]
 
 
-def test_a_finished_cards_words_go_in_with_the_visit_that_tells_them(town: Town):
+def test_a_finished_cards_words_go_in_once_they_have_been_on_screen(town: Town):
     read(town)
     town.game.clock.tick(3 * HOUR)
-    ended = town.open(arriving=False)["view"]["ended"]
-    assert [x["line"] for e in ended for x in e["lines"]] == ["walked"]
+    answer = town.open(arriving=False)
+    assert [x["line"] for e in answer["view"]["ended"] for x in e["lines"]] == ["walked"]
+    assert lines(town) == ["gives", "then", "chat"]
+    town.reads(answer)
     assert lines(town) == ["gives", "then", "chat", "walked"]
-    town.open(arriving=False)
+    town.reads(town.open(arriving=False))
     assert lines(town) == ["gives", "then", "chat", "walked"]
 
 
 def test_a_write_that_fails_keeps_nothing_and_the_next_one_keeps_it(town: Town, monkeypatch: pytest.MonkeyPatch):
     read(town)
+    town.game.clock.tick(3 * DAY)
+    answer = town.open()
     before, there = town.row(), lines(town)
     real = rows.keep
 
     def broken(*a: Any) -> None:
         raise RuntimeError("no room")
     monkeypatch.setattr(rows, "keep", broken)
-    town.game.clock.tick(3 * DAY)
     with pytest.raises(RuntimeError):
-        town.open()
+        town.reads(answer)
     assert (lines(town), town.row()) == (there, before)
     monkeypatch.setattr(rows, "keep", real)
-    town.open()
+    town.reads(answer)
     assert lines(town) == [*there, "home_first", "walked"]
 
 
-def test_a_visit_that_loses_to_another_devices_write_is_kept_once(town: Town, monkeypatch: pytest.MonkeyPatch):
+def test_a_report_that_loses_to_another_devices_write_is_kept_once(town: Town, monkeypatch: pytest.MonkeyPatch):
     read(town)
+    town.game.clock.tick(3 * DAY)
+    answer = town.open()
     real, tries = rows.replace, list[int]()
 
     def beaten(*a: Any) -> bool:
         tries.append(1)
         return len(tries) > 1 and real(*a)
     monkeypatch.setattr(rows, "replace", beaten)
-    assert later(town) == ["home_first"]
+    town.reads(answer)
     assert len(tries) == 2
     assert lines(town) == ["gives", "then", "chat", "home_first", "walked"]
 
@@ -158,7 +165,7 @@ def test_a_day_is_read_back_in_the_order_told_and_the_words_told(town: Town):
     town.begin()
     cleared(town)
     town.open()
-    town.act(SHOWN, 0)
+    town.reads(town.act(SHOWN, 0))
     with town.engine.connect() as conn:
         account = conn.execute(select(towns.c.account_id)).scalar_one()
     day = served.day(account, town.save().calendar.days)
@@ -204,7 +211,7 @@ def test_a_second_telling_of_a_line_waits_for_its_scene_and_then_goes_in(town: T
     again = replace(save, page=replace(save.page, last=last, unkept=(*save.page.unkept, LineKey("walked"))))
     with town.engine.begin() as conn:
         conn.execute(update(towns).values(state=encode(again)))
-    town.open(arriving=False)
+    town.reads(town.open(arriving=False))
     assert lines(town) == ["walked"]
-    town.act(SHOWN, 0)
+    town.reads(town.act(SHOWN, 0))
     assert lines(town).count("walked") == 2

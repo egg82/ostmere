@@ -1,6 +1,6 @@
 """The story's entry points, called by game/ alone. Each gives a new story, what was said, and what it asks of the economy as
 `Ask` values, which game/ hands on. The story never moves a store itself."""
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping, Set
 from dataclasses import dataclass, replace
 
 from ..design.cards import Sets
@@ -11,7 +11,7 @@ from ..design.records import Beat, OnInstant
 from ..design.saying.sums import Numbers, no_numbers
 from ..design.scenes.landing import last_stage, stage_name
 from ..design.scenes.moves import Held
-from ..engine.core.ids import AnswerId, OfferId, StoreId
+from ..engine.core.ids import AnswerId, LineKey, OfferId, StoreId
 from . import questions, results, returns, scenes, seasons, talk
 from .marks import Went, done
 from .reading import Rest, Working
@@ -193,6 +193,15 @@ def shown(story: Story, catalogue: Catalogue, facts: Facts, beat: BeatId, now: S
         known = catalogue.beats.get(beat)
         work.play(beat, scene.first and not (known is not None and isinstance(known.lands, OnInstant)))
     return _told(work)
+
+
+def unsaid(story: Story, catalogue: Catalogue, lines: Set[LineKey]) -> Story:
+    """The page never showed these lines of talk."""
+    return talk.unsaid(story, catalogue, lines)
+
+
+def raid_lines(catalogue: Catalogue) -> frozenset[LineKey]:
+    return talk.raid_lines(catalogue)
 
 
 def cards_seen(story: Story, asked: Iterable[OfferId], now: Since) -> Story:

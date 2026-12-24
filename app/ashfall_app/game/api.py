@@ -26,7 +26,6 @@ from .screen import View
 from .views.choices import Party
 from .show.ahead import ahead, runs_to, tried
 from .show.book import said_page
-from .show.desk import first_day
 from .show.happened import record
 from .show.party import party as party_shown
 from .show.whole import shown
@@ -121,7 +120,8 @@ def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits
     """With what it told kept for the page, which an action's own answer has no room for."""
     save = replace(save, page=remembered(save.story, save.page, catalogue))
     seen = visits.visit(save, catalogue, now, asks, Seam())
-    page = told(seen.save.page, seen.began, LastVisit(seen.home, _ended(seen), seen.lines), seen.notes, first_day(seen.save))
+    page = told(seen.save.page, seen.began, LastVisit(seen.home, _ended(seen), seen.lines), seen.notes,
+                story.raid_lines(catalogue))
     return replace(seen, save=here(replace(seen.save, page=page), catalogue, Seam()))
 
 
@@ -134,6 +134,11 @@ def look(save: Save, look: Look, dismissed: frozenset[LineKey], shown: frozenset
     looked at can be left from the next day on (EN28)."""
     seen = cards_seen(save.story, look.questions, since(save.calendar))
     return replace(save, story=seen, page=looked(save.page, look, dismissed, shown))
+
+
+def recorded(save: Save, catalogue: Catalogue) -> tuple[Save, tuple[record.Kept, ...]]:
+    """What has been on screen and isn't in the record of what happened yet, to store with the save or not at all."""
+    return record.heard(save, catalogue, Seam())
 
 
 def view(save: Save, catalogue: Catalogue, refusal: Refusal | None = None) -> View:
