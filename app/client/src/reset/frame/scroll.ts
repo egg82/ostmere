@@ -1,7 +1,8 @@
 // What scrolls: on a wide page the column the screens stand in, and the window where the page is one column (css/frame.css).
-import { RAIL } from "../../ui/layout";
+import { RAIL, UPRIGHT } from "../../ui/layout";
 
 export const wide = (): boolean => window.matchMedia(RAIL).matches;
+export const phone = (): boolean => window.matchMedia(UPRIGHT).matches;
 
 const column = (): HTMLElement | null => (wide() ? document.querySelector<HTMLElement>(".game > .panel") : null);
 

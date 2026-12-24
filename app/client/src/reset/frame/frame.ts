@@ -1,19 +1,22 @@
 // Today's desktop frame (docs/design/opening-screen/layout.md, css/desktop-frame.css) with the new game's parts in it: the rail (tabs,
 // skills, foot), the middle (goal, needs, camp level, picture, strip, stores) and the panel, where every screen stands. The middle is
-// the place the player looks at: the town, until a place's page is open. Under 1024 px it is one column (css/frame.css).
+// the place the player looks at: the town, until a place's page is open. Under 1024 px it is one column (css/frame.css), and on a phone
+// the room goes to the work (css/phone.css): the strip is pinned over the cards, and "Something new" is under the last of them.
 import { el } from "../../ui/dom";
-import { LOW_UNDER_SCENE, RAIL } from "../../ui/layout";
+import { LOW_UNDER_SCENE, RAIL, UPRIGHT } from "../../ui/layout";
 import { StoreGroup } from "../head/stores";
 import { Looking } from "../places/looking";
 import { SkillList } from "../places/skills";
 import { TOWN } from "../places/town";
 import { storesShown } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
-import { wide } from "./scroll";
+import { phone, wide } from "./scroll";
 import { Strip } from "./strip";
 
 /** The tabs that take the middle too. */
 const WIDE_TABS: readonly string[] = ["map", "book"];
+/** The tabs that have the strip on a phone (SC77). */
+const STRIP_TABS: readonly string[] = ["work", "town"];
 
 export class Frame {
   readonly node = el("div", "game");
@@ -30,6 +33,8 @@ export class Frame {
   private readonly skills: SkillList;
   /** The home screen, with its tabs and its foot. They are in it in one column, and in the rail on a wide page. */
   private home: { node: HTMLElement; page: HTMLElement; tabs: HTMLElement; foot: HTMLElement } | null = null;
+  /** The countdown and the notes at it: over the screen, and on a phone under the last card. */
+  private coming: readonly HTMLElement[] = [];
   private screen: HTMLElement | null = null;
   private scene: HTMLElement | null = null;
   /** Whose picture is up in the middle, once one has been drawn. */
@@ -46,14 +51,15 @@ export class Frame {
     this.left.append(this.stage);
     this.node.append(this.left, this.panel);
     this.stand();
-    window.matchMedia(RAIL).addEventListener("change", () => { this.stand(); this.ctx.done(); });
+    for (const shape of [RAIL, UPRIGHT]) window.matchMedia(shape).addEventListener("change", () => { this.stand(); this.ctx.done(); });
   }
 
-  /** Where the head's parts go: the goal, what stands over the picture, and what stands over the cards. */
-  fill(goal: HTMLElement, over: readonly HTMLElement[], top: readonly HTMLElement[]): void {
+  /** Where the head's parts go: the goal, what stands over the picture, the countdown, and what stands over the cards. */
+  fill(goal: HTMLElement, over: readonly HTMLElement[], coming: readonly HTMLElement[], top: readonly HTMLElement[]): void {
     this.left.prepend(goal);
     this.head.append(...over);
-    this.panel.prepend(...top);
+    this.coming = coming;
+    this.panel.prepend(...coming, ...top);
   }
 
   /** The foot stands under `page`, the tabs last. */
@@ -82,10 +88,12 @@ export class Frame {
   private seat(up: boolean): void {
     if (!this.home) return;
     const { node, page, tabs, foot } = this.home;
+    if (phone()) { if (up && page.nextSibling !== this.coming[0]) page.after(...this.coming); }
+    else if (this.coming[0]?.parentNode !== this.panel) this.panel.prepend(...this.coming);
     const at = wide() ? this.rail : up ? node : null;
     if (at === tabs.parentNode) return;
     if (at === this.rail) at.append(tabs, this.skills.node, foot);
-    else if (at) { page.after(foot); at.append(tabs); }
+    else if (at) { (phone() ? this.coming.at(-1)! : page).after(foot); at.append(tabs); }
   }
 
   /** Puts this screen in the panel. */
@@ -115,9 +123,11 @@ export class Frame {
     const tab = home && !this.telling ? this.ctx.visited.tab ?? "work" : "work";
     this.node.dataset["tab"] = WIDE_TABS.includes(tab) ? tab : "cards";   // as today's stylesheet names them
     this.drawBeside(view, place);
-    // in one column the strip is the opening's room over the cards
-    this.strip.node.hidden = !wide() && (tab !== "work" || !home || view.opened === null);
-    if (!this.telling) this.strip.draw(view, !WIDE_TABS.includes(tab));
+    this.node.dataset["over"] = home && !this.telling ? tab : "";
+    // in one column the strip is the opening's room over the cards, and a phone has it after that too
+    const here = home && (phone() ? STRIP_TABS.includes(tab) : tab === "work" && view.opened !== null);
+    this.strip.node.hidden = !wide() && !here;
+    if (!this.telling) this.strip.draw(view, phone() ? here : !WIDE_TABS.includes(tab));
   }
 
   /** Says this view's scene in the strip, if it is a short one. The strip's room is what the picture and the stores leave. */
@@ -144,11 +154,17 @@ export class Frame {
     this.skills.draw(view);
   }
 
-  /** Brings this store on screen where the stores stand under the picture, and answers whether they do. */
+  /** Brings this store on screen where the page on it lists them, and answers whether it does. */
   toStore(id: string): boolean {
-    const row = window.matchMedia(LOW_UNDER_SCENE).matches ? this.low.querySelector(`[data-store="${id}"]`) : null;
+    const listed = window.matchMedia(LOW_UNDER_SCENE).matches ? this.low : phone() && this.node.dataset["over"] === "town" ? this.screen : null;
+    const row = listed?.querySelector(`.store-row[data-store="${id}"]`);
     row?.scrollIntoView({ block: "nearest" });
-    return row !== null;
+    return row != null;
+  }
+
+  /** Where what scrolls begins on a phone: under the strip, or under `goal` where there is none. */
+  pinned(goal: HTMLElement): number {
+    return Math.max(0, (this.strip.node.hidden ? goal : this.strip.node).getBoundingClientRect().bottom);
   }
 
   /** The same for a skill in the rail. */
