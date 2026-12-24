@@ -6,6 +6,7 @@
 {"id": "goal.401.6", "in": "goal", "seq": 401, "who": "telling", "when": "player_is=hurt & done:dig_cellar & !seen:B12", "text": "Rest your leg. The bottom of the steps can wait until you're able to climb down to it.", "from": "new"}
 {"id": "goal.401.7", "in": "goal", "seq": 401, "who": "telling", "when": "player_is=hurt & seen:hall_paced", "text": "Rest your leg while the others get on with the hall. Parts built: {n} of {m}.", "from": "new", "fills": {"n": "stage:hall", "m": {"from": "the stages of hall", "example": "8"}}}
 {"id": "goal.401.8", "in": "goal", "seq": 401, "who": "telling", "when": "player_is=hurt", "text": "Rest your leg. The others can manage until you're up.", "from": "new"}
+{"id": "goal.401.23", "in": "goal", "seq": 401, "who": "telling", "when": "!seen:hall_paced & seen:DI2 & !done:dig_cellar", "text": "Find out where the steps go. Parts dug: {d} of {e}.", "from": "new", "fills": {"d": "stage:dig_cellar", "e": {"from": "the stages of dig_cellar", "example": "4"}}}
 {"id": "goal.401.9", "in": "goal", "seq": 401, "who": "telling", "when": "!seen:hall_paced", "text": "See what Lucy is marking out on the open ground.", "from": "new"}
 {"id": "goal.401.10", "in": "goal", "seq": 401, "who": "telling", "when": "done:dig_cellar & !seen:B12", "text": "See what's at the bottom of the steps.", "from": "new"}
 {"id": "goal.401.11", "in": "goal", "seq": 401, "who": "telling", "when": "seen:B14 & stores_full & !no_meal", "text": "Keep twelve people fed. There's food left over, and there isn't a free seat.", "from": "new"}

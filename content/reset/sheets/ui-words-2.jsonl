@@ -166,7 +166,6 @@
 {"id": "can_leave", "kind": "state", "text": "If you leave this for more than a day, it's settled without you.", "where": "every question with a `left`, not when `again` asks it", "serves": "SC19", "from": "new"}
 {"id": "can_leave_soon", "kind": "state", "text": "Answer before you go, or it's settled without you.", "where": "every question with a `left` marked soon", "serves": "SC19", "from": "new"}
 {"id": "answer_cost", "kind": "state", "text": "Costs", "where": "questions", "serves": "SC17", "from": "new"}
-{"id": "answer_free", "kind": "state", "text": "Costs nothing", "where": "questions", "serves": "SC17", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.takes_nothing"}
 {"id": "have", "kind": "state", "text": "You have {n}", "where": "questions", "serves": "SC17", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.have"}
 {"id": "short_of", "kind": "state", "text": "Not enough {item}: {n} more needed", "where": "answers and cards; {item} is the plural or the mass noun", "serves": "SC18", "from": "new"}
 {"id": "answered", "kind": "state", "text": "You chose: {answer}", "where": "place and person pages", "serves": "SC20", "from": "new"}
