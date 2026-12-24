@@ -83,3 +83,15 @@ def test_after_the_opening_a_card_that_asks_for_a_level_shows_the_row(made: Cata
     assert "woodcutting" in {s.skill for s in stool(made, untrained, later).skills}
     silent = replace(untrained, cards={k: replace(c, needs={}) for k, c in untrained.cards.items()})
     assert "woodcutting" not in {s.skill for s in stool(made, silent, later).skills}
+
+
+@pytest.mark.parametrize(("stage", "stands"), [(1, True), (0, False)])
+def test_a_skill_keeps_its_row_when_the_card_that_brought_it_is_done(made: Catalogue, stage: int, stands: bool) -> None:
+    combat, new = SkillId("combat"), new_save(made, 11, 0)
+    assert not any(s.id == "skill_combat" for s in made.screens if s.kind == "screen")
+    story = replace(new.story, opened=new.story.opened | {StretchId(str(made.stretches[1].id))})
+    save = replace(new, story=story, economy=replace(new.economy, cards={CardId("stand_wolves"): CardState(stage)}))
+    got = view(save, made)
+    assert not leaks(got, save, made)
+    assert not any(case.value == combat for c in got.cards for case in made.cards[c.card].skill)
+    assert (combat in {s.skill for s in got.skills}) is stands
