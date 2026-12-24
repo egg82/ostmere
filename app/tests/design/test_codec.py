@@ -20,7 +20,7 @@ from ashfall_app.design.records import Screen
 from ashfall_app.engine.core.ids import LineKey
 
 
-SMALL = Catalogue("sheets", (), {}, {}, {}, {}, (), {}, {}, (), {}, frozenset(), frozenset(), {}, (), frozenset())
+SMALL = Catalogue("sheets", (), {}, {}, {}, {}, (), {}, {}, (), {}, frozenset(), frozenset(), {}, ())
 
 
 @pytest.fixture(scope="module")

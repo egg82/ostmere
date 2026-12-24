@@ -60,8 +60,6 @@ class Catalogue:
     stores: frozenset[StoreId]
     sums: Mapping[SumId, Sum]
     screens: tuple[Screen, ...]
-    reserved: frozenset[str]
-    """Ids a release had and this one doesn't. The compile refuses to reuse one (EN77)."""
     needs: tuple[Need, ...] = ()
     opens: Opens = Opens()
     carried: tuple[Carry, ...] = ()

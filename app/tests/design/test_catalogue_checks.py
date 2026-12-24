@@ -147,11 +147,10 @@ def test_only_what_is_claimed_may_be_taken_in_parts() -> None:
         "its stages take 1/2 lamp_nights in all"]
 
 
-def test_a_released_id_stays_or_is_reserved() -> None:
+def test_a_released_id_stays() -> None:
     text = "\n".join(json.dumps(r) for r in (
-        {"id": "card/hearth"}, {"id": "card/taken_out"}, {"id": "card/taken_out_well", "gone": True}, {"id": "state/season", "gone": True}))
-    assert list(kept(compiled(), read_released(text))) == [
-        "card/taken_out: a release had it, and it is neither here nor reserved", "state/season: reserved, and used again"]
+        {"id": "card/hearth"}, {"id": "card/taken_out"}))
+    assert list(kept(compiled(), read_released(text))) == ["card/taken_out: a release had it, and it isn't here"]
 
 
 def test_a_value_with_no_words() -> None:
