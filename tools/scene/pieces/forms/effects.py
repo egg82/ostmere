@@ -31,18 +31,27 @@ def _wetted(img: Image.Image) -> Image.Image:
     return mul(img, 0.55, 0.6, 0.75)
 
 
-def wet_short_wall() -> Image.Image:
-    """The short drying wall, darkened and cooled, at the scene's scale and cut as the build cuts the wall itself."""
-    return _wetted(kit.up(trim(short_drying_wall([])["short"])))
+def _rail() -> dict[str, Image.Image]:
+    bare, drying = scenery.rack(), scenery.wood_drying()
+    drying.alpha_composite(bare)
+    return {"bare": bare, "drying": drying}
 
 
 def wet_rail(state: str) -> Image.Image:
     """The drying rail's own pixels (todays.toml's `opened_drying`), darkened and cooled, cut by the box its states share so
     that the film stands where the rail does. A recipe's `today` calls it: it is at the scene's scale already."""
-    bare, drying = scenery.rack(), scenery.wood_drying()
-    drying.alpha_composite(bare)
-    made = {"bare": bare, "drying": drying}
+    made = _rail()
     return _wetted(made[state].crop(today.box(made)))
+
+
+def wet_short_wall() -> Image.Image:
+    """The short drying wall the same way, at the bottom middle of a canvas the size of the rail's film: the record's films
+    have one size, and its pixels land where the wall's own do."""
+    wall = kit.up(trim(short_drying_wall([])["short"]))
+    left, top, right, bottom = today.box(_rail())
+    out = Image.new("RGBA", (right - left, bottom - top), CLEAR)
+    out.alpha_composite(wall, ((out.width - wall.width) // 2, out.height - wall.height))
+    return _wetted(out)
 
 
 def wet_wood(_: Sequence[Image.Image]) -> States:

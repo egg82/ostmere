@@ -24,8 +24,11 @@ def test_the_film_darkens_the_walls_own_pixels_and_no_other(monkeypatch: pytest.
     for (wall, under), over in FILMS.items():
         wood = Image.open(tmp_path / wall / f"{under}.png").convert("RGBA")
         wet = Image.open(tmp_path / "wet_wood" / f"{over}.png").convert("RGBA")
-        assert wet.size == wood.size, over
-        assert wet.getchannel("A").tobytes() == wood.getchannel("A").tobytes(), over
-        dry, dark = wood.tobytes(), wet.tobytes()
+        aside, above = wet.width - wood.width, wet.height - wood.height
+        assert aside >= 0 and aside % 2 == 0 and above >= 0, over
+        under_wood = wet.crop((aside // 2, above, aside // 2 + wood.width, wet.height))   # a piece stands by its bottom middle
+        assert under_wood.getchannel("A").tobytes() == wood.getchannel("A").tobytes(), over
+        assert sum(wet.getchannel("A").tobytes()) == sum(wood.getchannel("A").tobytes()), over
+        dry, dark = wood.tobytes(), under_wood.tobytes()
         drawn = [i for i in range(0, len(dry), 4) if dry[i + 3]]
         assert drawn and all(sum(dark[i:i + 3]) < sum(dry[i:i + 3]) for i in drawn), over
