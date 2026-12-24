@@ -56,6 +56,7 @@ p = await up(at([{ ...line, work: 5 }, { ...line, blocked: busy }], under));
 const running = (id: string): boolean => row(p, id).classList.contains("running");
 assert.equal(running("x0"), true, "it is under way");
 assert.deepEqual([running("x1"), start("x1").getAttribute("aria-disabled"), fact("x1")], [false, "true", "6s"], "its tile is grey, and it says how long it takes");
+assert.equal(row(p, "x1").querySelector(".card-need"), null, "and no more: nothing is short");
 start("x1").click();
 await wait();
 assert.equal(p.server.asked.length, 0, "a grey button asks for nothing");

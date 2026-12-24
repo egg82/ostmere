@@ -47,7 +47,7 @@ export function countOf(ctx: ScreenContext, card: Card, changes: ReadonlySet<Cha
 }
 
 /** What it asks for, a line each: a store with what there is while it is short, then what else it waits for. Past four the short
- *  ones go first, and a last line says how many others there are. None while the player's hands are on it. */
+ *  ones go first, and a last line says how many others there are. That other work has the hands is said by its grey alone. None while the player's hands are on it. */
 export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: ReadonlySet<Change>): HTMLElement[] {
   const rows: HTMLElement[] = [];
   if (card.count !== null) rows.push(el("span", "card-need", card.count));
@@ -62,14 +62,24 @@ export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: Rea
     return row;
   });
   const next = card.stages.find((s) => s.stage === card.stage && !s.done);
-  const waits = new Set([...(card.blocked?.reason ? [card.blocked.reason] : []), ...(card.blocked?.unmet ?? []), ...(card.unmet_need ? [card.unmet_need] : []), ...(next?.waits ?? [])]);
-  const asked = [...price, ...Array.from(waits, (w) => el("span", "card-need step short", w))];
+  const waits = new Set([...(card.blocked?.reason && !held(view, card) ? [card.blocked.reason] : []), ...(card.blocked?.unmet ?? []), ...(card.unmet_need ? [card.unmet_need] : []), ...(next?.waits ?? [])]);
+  const asked = [...price, ...Array.from(waits, (w) => stepOf(ctx, card, w))];
   const short = (row: HTMLElement): boolean => row.classList.contains("short");
   const shown = asked.length <= MOST_ASKED ? asked : [...asked.filter(short), ...asked.filter((r) => !short(r))].slice(0, MOST_ASKED);
   if (asked.length > shown.length) shown.push(el("span", "card-need others", `+${asked.length - shown.length}`));
   if (changes.has("price")) shown[0]?.append(changed(ctx, "price"));
   if (changes.has("need_met")) shown.push(changed(ctx, "need_met"));
   return [...rows, ...shown];
+}
+
+/** One thing it waits for. Where the need came apart, the number there is stands out. */
+function stepOf(ctx: ScreenContext, card: Card, words: string): HTMLElement {
+  const i = card.blocked?.unmet.indexOf(words) ?? -1;
+  const halves = i >= 0 ? card.blocked?.halves[i] : words === card.unmet_need ? card.unmet_halves : null;
+  if (!halves || halves.have === null) return el("span", "card-need step short", words);
+  const row = el("span", "card-need step short", halves.asked);
+  row.append(...haveOf(ctx, String(halves.have)));
+  return row;
 }
 
 /** " · have 4", with the number set apart wherever the word has it. */

@@ -21,7 +21,10 @@ const stuck = (view: View, card: Card): boolean =>
 /** Whether a tap does something. */
 export const canTap = (view: View, card: Card): boolean => startOf(view, card) !== null || (asksFirst(card) && card.blocked === null) || !stuck(view, card);
 
-/** `open` shows what is asked first; `started` is told of a tap that starts it. */
+/** A phone held upright, where a card is a row (css/work.css has the same query). */
+export const isRow = (): boolean => window.matchMedia?.("(max-width: 63.99rem) and (orientation: portrait)").matches ?? false;
+
+/** `open` shows what is asked first, or all of it on a row that can't start; `started` is told of a tap that starts it. */
 export function tileTap(ctx: ScreenContext, node: HTMLElement, tap: HTMLElement, does: { open(): void; started(card: string): void }): { said: HTMLElement; draw(card: Card, view: View): void } {
   let shown: { card: Card; view: View } | null = null;
   const doing = new Doing(ctx, () => { tap.setAttribute("aria-busy", String(doing.busy)); });
@@ -33,7 +36,7 @@ export function tileTap(ctx: ScreenContext, node: HTMLElement, tap: HTMLElement,
       tapFeedback();
       does.started(card.card);
       void doing.ask(start);
-    } else if (canTap(view, card)) does.open();
+    } else if (canTap(view, card) || isRow()) does.open();
     else fail(node);
   });
   tap.addEventListener("pointerdown", () => { node.classList.add("pressed"); });
