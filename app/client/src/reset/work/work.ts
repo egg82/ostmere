@@ -43,7 +43,8 @@ export function workPage(ctx: TabContext): Tab {
     const view = ctx.last.of(sent, node.isConnected && document.visibilityState !== "hidden"), opening = view.opened !== null;
     looked.take(view.cards, opening);
     const steady = deck.draw(view);
-    empty.textContent = deck.boxes.every((box) => box.hidden) ? ctx.word("work_empty") : "";
+    drawStanding(ctx, view, standing, places);
+    empty.textContent = standing.hidden && deck.boxes.every((box) => box.hidden) ? ctx.word("work_empty") : "";
     empty.hidden = empty.textContent === "";
     const over = wide() ? ctx.lead : node;   // a wide page has it over everything in the panel, as today's hands row
     const [day, other] = phone() ? [hands, entry] : [entry, hands];
@@ -52,7 +53,6 @@ export function workPage(ctx: TabContext): Tab {
     day.draw(view);
     queue.draw(view);
     if (opening && view.queued.every((q) => q.kind === "run" && deck.row(q.card))) queue.node.hidden = true;   // their cards say it
-    drawStanding(ctx, view, standing, places);
     steady();
     count(view);
   }
