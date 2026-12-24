@@ -346,7 +346,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "book/visit": lambda: view(**books.visit(), questions=questions().view.questions), "book/visit_words": lambda: books.shown(books.few()),
     "book/read": lambda: view(book=books.all_read(), screens=[a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)]),
     "book/full": lambda: view(**books.full_view(), people=people(40), questions=questions().view.questions),
-    "book/full_words": lambda: books.shown(books.full()),
+    "book/full_words": lambda: books.shown(books.full()), "book/day": books.day,
     "head/hard": lambda: view(**head.hard()), "head/last_day": lambda: view(**head.last_day()),
     "head/ends": lambda: view(**head.ends()), "head/bare": lambda: view(**head.bare()),
     "place/hard": lambda: view(**at.hard()), "place/early": lambda: view(**at.early()),

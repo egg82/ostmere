@@ -65,6 +65,9 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
    of the third with a mark. A block of its own would stop the clamp. */
 .work-said { height: calc(3 * 1.4 * var(--t-story)); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin: .9rem 1rem .5rem; }
 .work-said[hidden] { display: none; }
+.work-said { position: relative; cursor: pointer; }
+.said-open { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.said-open:focus-visible { top: 0; right: 0; width: auto; height: 44px; margin: 0; padding: 0 .75rem; clip-path: none; background: var(--raise); color: var(--ink-hi); border: 1px solid var(--rule); }
 .room-probe { position: absolute; top: 0; left: 0; right: 0; min-height: 0; visibility: hidden; }
 .room-probe .work-said { display: block; }
 .work-said .said { display: block; animation: none; margin: 0; }

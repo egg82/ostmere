@@ -11,5 +11,7 @@ export interface Server {
   preview(request: Wire["PreviewRequest"]): Promise<Wire["Preview"] | Wire["Refused"] | Wire["CatchingUp"]>;
   /** The Book's words. Asked for when the Book is opened, and again when View.book.revision has moved. */
   book(): Promise<Wire["BookShown"] | Wire["CatchingUp"]>;
+  /** What was said on one day, asked for as its page of the Book is opened. */
+  day(request: Wire["DayRequest"]): Promise<Wire["DayShown"]>;
   look(request: Wire["LookRequest"]): Promise<void>;
 }

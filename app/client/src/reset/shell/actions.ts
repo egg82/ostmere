@@ -44,6 +44,11 @@ export class Actions {
     }
   }
 
+  /** What was said on one day. It changes nothing either. */
+  async day(page: string): Promise<Wire["DayShown"]["lines"]> {
+    return (await this.server.day({ page_id: page })).lines;
+  }
+
   /** What the player has opened or dismissed, so that its mark clears. */
   look(ids: Partial<Wire["LookRequest"]>): Promise<void> {
     return this.server.look({ card_ids: [], question_ids: [], page_ids: [], note_ids: [], other_ids: [], people_ids: [], talk_ids: [], end_ids: [], ...ids });

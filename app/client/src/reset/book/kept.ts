@@ -8,6 +8,7 @@ import type { View } from "../shell/screen";
 export type Chapter = Wire["Chapter"];
 export type BookPage = Wire["BookPage"];
 export type Part = Chapter["part"];
+type Lines = BookPage["lines"];
 
 export class Kept {
   book: Wire["BookShown"] | null = null;
@@ -19,6 +20,13 @@ export class Kept {
   /** How far down the list was when the page was opened from it. */
   listAt = 0;
   lost = false;
+  /** The lines of the days' pages of what happened, as last answered, and the days whose last asking got no answer. */
+  readonly days = new Map<string, Lines>();
+  readonly daysLost = new Set<string>();
+  /** Today's page is to open once the words are here (today.ts), and what closing it goes back to. */
+  toToday = false;
+  home: (() => void) | null = null;
+  private readonly turns = new Map<string, number>();
   private readonly shown = new Set<string>();
   private revision = "";
   private asked: string | null = null;
@@ -56,6 +64,22 @@ export class Kept {
       );
     }
     return this.waiting;
+  }
+
+  /** Asks for a day's lines. Of two askings that are out, the later one's answer stands. */
+  fetchDay(page: string): Promise<void> {
+    const turn = (this.turns.get(page) ?? 0) + 1;
+    this.turns.set(page, turn);
+    this.daysLost.delete(page);
+    return this.actions.day(page).then(
+      (lines) => { if (this.turns.get(page) === turn) this.days.set(page, lines); },
+      () => { if (this.turns.get(page) === turn) this.daysLost.add(page); },
+    );
+  }
+
+  /** The newest day that has a page: the one that can still get a line. */
+  today(): string | null {
+    return this.book?.chapters.find((c) => c.part === "happened")?.pages.at(-1)?.page ?? null;
   }
 
   /** The part that is up: the one the player was on, or the first that has opened. */

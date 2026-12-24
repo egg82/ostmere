@@ -55,6 +55,10 @@ export class Served implements Server {
     return ask("/book", undefined);
   }
 
+  day(sent: Wire["DayRequest"]): ReturnType<Server["day"]> {
+    return ask("/day", sent);
+  }
+
   async look(sent: Wire["LookRequest"]): Promise<void> {
     await post("/look", sent);
   }

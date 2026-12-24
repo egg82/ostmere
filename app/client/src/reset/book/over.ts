@@ -37,7 +37,13 @@ export function over(ctx: ScreenContext, kept: Kept, back: () => void, turn: () 
         fresh = { page: "", was: false };
         return false;
       }
-      const { chapter, page } = found;
+      const { chapter } = found;
+      let { page } = found;
+      const day = chapter.part === "happened" ? kept.days.get(page.page) : undefined;
+      if (chapter.part === "happened") {
+        node.setAttribute("aria-busy", String(!day && !kept.daysLost.has(page.page)));
+        page = { ...page, lines: day ?? [] };
+      } else node.removeAttribute("aria-busy");
       if (fresh.page !== page.page) fresh = { page: page.page, was: kept.unread(view).includes(page.page) };
       kept.read(view, page.page);
       const key = leafKey(view, page);

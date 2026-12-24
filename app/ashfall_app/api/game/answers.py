@@ -10,7 +10,7 @@ from .base import At, Id, Rate, Wire, Words
 from .days import DayBar, MixGoal, Waste
 from .picture import Picture
 from .view import View, Word
-from .words import Chapter
+from .words import Chapter, Line
 from .work import Block, Kept, Party
 
 
@@ -56,6 +56,14 @@ class BookShown(Wire):
     """View.book.revision of the save these words are from."""
     chapters: list[Chapter]
     """The parts that have opened, in order."""
+
+
+class DayShown(Wire):
+    """What was said on one day (SC52), in the order it was said and in its words. It changes nothing."""
+
+    kind: Literal["day"]
+    page_id: Id
+    lines: list[Line]
 
 
 class Problem(BaseModel):

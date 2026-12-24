@@ -31,10 +31,10 @@ async function tab(p: Page, id = "book"): Promise<void> {
 }
 const open = async (p: Page, sel: string): Promise<void> => { one(p, sel).click(); await wait(5); };
 
-// the visit: six new pages and a question. The mark counts them, and the Book's words aren't asked for until it is opened
+// the visit: five new pages and a question. The mark counts them, and the Book's words aren't asked for until it is opened
 let p = await book();
-assert.equal(visit.book.new_page_ids.length, 6);
-assert.equal(mark(p), "6");
+assert.equal(visit.book.new_page_ids.length, 5);
+assert.equal(mark(p), "5");
 assert.deepEqual(p.server.books, []);
 
 // the tab leads straight to the first new page, which is read by being shown, and only it
@@ -43,7 +43,7 @@ await tab(p);
 assert.equal(title(p), "The green door");
 assert.deepEqual(p.server.books, [visit.book.revision]);
 assert.deepEqual(p.server.looked, ["j3"]);
-assert.equal(mark(p), "5");
+assert.equal(mark(p), "4");
 assert.ok(all(p, ".leaf-head .book-new").length === 1, "the page says it is new");
 // the report says which page was read, by its id and nothing of what it says
 assert.deepEqual(events.filter((e) => e.name === "screen").at(-1)?.data["screen"], "book/j3");
@@ -53,7 +53,7 @@ assert.ok(!JSON.stringify(events).includes("green"), "words in a report");
 back(p);
 await wait(5);
 assert.equal(title(p), null);
-assert.equal(one(p, ".book-tally").textContent, "5 new pages");
+assert.equal(one(p, ".book-tally").textContent, "4 new pages");
 assert.deepEqual(marked(p), ["j4"]);
 assert.equal(one(p, '.book-row[data-page="j4"] .row-title').textContent, "What the kettle said");
 await open(p, '.book-part[data-part="people"]');
@@ -69,11 +69,11 @@ assert.equal(p.server.books.length, 1);
 // each mark clears when its page has been shown, "Next" goes to the next of them, and then the Book says all are read
 await tab(p);
 assert.equal(title(p), "What the kettle said", "the tab again: the first that is still new");
-for (const name of ["Orla Attercliffe", "Bertrand Attercliffe", "A cart from the quay", "The long fence"]) {
+for (const name of ["Orla Attercliffe", "Bertrand Attercliffe", "The long fence"]) {
   await open(p, ".book-bar .main-button");
   assert.equal(title(p), name);
 }
-assert.deepEqual(p.server.looked, ["j3", "j4", "f_p00", "f_p01", "h2", "w1"]);
+assert.deepEqual(p.server.looked, ["j3", "j4", "f_p00", "f_p01", "w1"]);
 assert.equal(mark(p), "");
 back(p);
 await wait(5);

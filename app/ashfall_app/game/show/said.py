@@ -68,10 +68,15 @@ def _light(d: Desk, beat: Beat, work: Working) -> Light:
 
 
 def scene(d: Desk) -> SceneView | None:
-    """A name changes at the line that gives it, so each line is read with what those before it set."""
     playing = next((s for s in d.real.story.unshown if s.lines), None)
     if playing is None:
         return None
+    moved = tuple(sorted((s, by) for s, by in playing.moved.items() if s in d.catalogue.shown_stores))
+    return SceneView(playing.beat, scene_lines(d, playing), backdrop(d, playing), moved)
+
+
+def scene_lines(d: Desk, playing: Scene) -> tuple[Spoken, ...]:
+    """A name changes at the line that gives it, so each line is read with what those before it set."""
     work: Working = d.work.copy()
     out = list[Spoken]()
     for said in playing.lines:
@@ -79,8 +84,7 @@ def scene(d: Desk) -> SceneView | None:
         if line is not None and line.sets:
             work.put(line.sets)
         out.append(spoken(d, said, work.facts))
-    moved = tuple(sorted((s, by) for s, by in playing.moved.items() if s in d.catalogue.shown_stores))
-    return SceneView(playing.beat, tuple(out), backdrop(d, playing), moved)
+    return tuple(out)
 
 
 def home(d: Desk) -> tuple[HomeSpoken, ...]:

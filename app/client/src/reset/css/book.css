@@ -1,7 +1,7 @@
 /* The Book (book/): the parts as today's row of pages, a part's list, and one page over it. The journal's pages are in the
    journal's hand on its parchment. */
 .book-screen { padding-bottom: 1rem; }
-.book-open { scroll-margin-top: var(--goal-h, 0px); }
+.book-open { scroll-margin-top: var(--goal-h, 0px); scroll-margin-bottom: var(--bar-h, 0px); }
 .book-front { display: grid; grid-template-columns: minmax(0, 1fr); }
 .book-parts { display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin: 0 1rem; border-bottom: 1px solid var(--rule); }
 .book-part { min-height: 2.75rem; min-width: 2.75rem; padding: 0; cursor: pointer; font: inherit; text-align: left; color: var(--ink-dim); background: none; border: 0; }
@@ -41,5 +41,6 @@
 .book-lost { padding: 0 1rem; }
 @media (min-width: 48rem) {
   .book-bar { bottom: 0; }
+  .book-open { scroll-margin-bottom: 0; }
   .book-open { scroll-margin-top: calc(var(--goal-h, 0px) + 3rem); }
 }

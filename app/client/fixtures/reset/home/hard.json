@@ -4034,13 +4034,12 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "0955f94a06709bf1",
+   "revision": "75289fdd46c4028b",
    "new_page_ids": [
     "j3",
     "j4",
     "f_p00",
     "f_p01",
-    "h2",
     "w1"
    ]
   },
@@ -4672,6 +4671,10 @@
    {
     "word": "heading/book",
     "text": "Book"
+   },
+   {
+    "word": "heading/happened",
+    "text": "What happened"
    },
    {
     "word": "new_pages",

@@ -6,13 +6,15 @@ import { partyOf } from "./reset-party";
 
 const CATCHING_UP_MS = 4000;
 
-export type Payload = Reply | Wire["PartyShown"] | Wire["Preview"] | Wire["BookShown"];
+export type Payload = Reply | Wire["PartyShown"] | Wire["Preview"] | Wire["BookShown"] | Wire["DayShown"];
 
 export interface FixtureServer extends Server {
   /** Every action asked for, and the count it was made against. */
   readonly asked: { after: number; action: Action }[];
   /** The Book's words of each time it was asked for, by their revision. */
   readonly books: string[];
+  /** The days asked for, by their page. */
+  readonly days: string[];
   /** Every card, screen, place, store and page of the Book reported as looked at, and every note dismissed. */
   readonly looked: string[];
   /** Everybody the town's picture was reported to draw. */
@@ -25,9 +27,9 @@ export interface FixtureServer extends Server {
  * is what is answered to one, over `quiet`. The Book's words are those of `payloads` with the view's revision, or an empty Book. */
 export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): FixtureServer {
   const asked: FixtureServer["asked"] = [];
-  const looked: string[] = [], met: string[] = [], books: string[] = [];
+  const looked: string[] = [], met: string[] = [], books: string[] = [], days: string[] = [];
   const first = payloads[0] ?? quiet;
-  const waiting = payloads.slice(1).filter((p) => p.kind !== "preview" && p.kind !== "book");
+  const waiting = payloads.slice(1).filter((p) => p.kind !== "preview" && p.kind !== "book" && p.kind !== "day");
   let now: Reply = first.kind === "view" || first.kind === "catching_up" ? first : quiet;
   let actions = now.kind === "view" ? now.view.actions : 0;
   /** The last answer was that it is still catching up: the next one takes its time, so that can be looked at. */
@@ -36,7 +38,7 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
   const refused = first.kind === "refused" ? first : null;
   const counted = (reply: Reply): Reply => (reply.kind === "view" ? { ...reply, view: { ...reply.view, actions } } : reply);
   return {
-    asked, looked, met, books,
+    asked, looked, met, books, days,
     open: () => {
       const got = counted(now);
       const wait = caughtUp ? CATCHING_UP_MS : 0;
@@ -75,6 +77,11 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
       books.push(revision);
       const got = payloads.find((p) => p.kind === "book" && p.revision === revision);
       return Promise.resolve(got?.kind === "book" ? got : { kind: "book", revision, chapters: [] });
+    },
+    day: ({ page_id }) => {
+      days.push(page_id);
+      const got = payloads.find((p) => p.kind === "day" && p.page_id === page_id);
+      return Promise.resolve(got?.kind === "day" ? got : { kind: "day", page_id, lines: [] });
     },
     look: (request) => { looked.push(...request.card_ids, ...request.other_ids, ...request.note_ids, ...request.page_ids, ...request.end_ids ?? []); met.push(...request.people_ids); return Promise.resolve(); },
   };

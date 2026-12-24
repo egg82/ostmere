@@ -23,9 +23,10 @@ from ..player import session
 from . import answers, asked, work
 from .convert import wire_book, wire_view
 from .convert_ahead import preview, party_shown
+from .convert_words import line
 from .convert_work import block
 from .names import Names
-from .requests import ActRequest, BeginRequest, LookRequest, OpenRequest, PartyRequest, PreviewRequest
+from .requests import ActRequest, BeginRequest, DayRequest, LookRequest, OpenRequest, PartyRequest, PreviewRequest
 
 type _Errors = dict[int | str, dict[str, object]]
 _BEGIN: _Errors = {
@@ -92,6 +93,16 @@ def add_town_routes(router: APIRouter) -> None:
         account, towns = session.account(request), services.of(request).towns
         with _answered():
             return wire_book(_view(towns.stored(account), towns.catalogue(), account))
+
+    @router.post("/town/day", response_model=answers.DayShown, operation_id="read_town_day", responses=_ERRORS)
+    def day(request: Request, sent: DayRequest) -> answers.DayShown:
+        """One day of "What happened", for the player's own town. 404 `not_found`: it has no such day."""
+        account, towns = session.account(request), services.of(request).towns
+        with _answered():
+            found = api.said_day(towns.stored(account), sent.page_id)
+            if found is None:
+                raise not_found("there is no such day")
+            return answers.DayShown(kind="day", page_id=sent.page_id, lines=[line(x) for x in towns.day(account, found)])
 
     @router.post("/town/look", status_code=204, response_model=None, operation_id="look_in_town", responses=_ERRORS)
     def look(request: Request, sent: LookRequest) -> None:
