@@ -64,8 +64,9 @@ assert.equal(title(t.p, ".visit-page"), nameOf(c03.at_place!.id));
 t.done();
 
 const asked = hard.questions.at(-1)!.links.find((l) => l.to === "place")!.id;
-t = await from("a place the question names", 1);
-t.tap(".question-places .way", nameOf(asked));
+t = await from("a place the question names", 2);   // its row has one line
+t.tap(".question-row");
+t.tap(".question-text .way", hard.questions.at(-1)!.links.find((l) => l.id === asked)!.words);
 assert.equal(title(t.p, ".visit-page"), nameOf(asked));
 t.done();
 

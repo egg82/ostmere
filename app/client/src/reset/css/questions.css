@@ -67,7 +67,12 @@
 .question-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; width: 100%; padding: min(.75rem, 4vw) min(.9rem, 4.5vw); box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; color: var(--ink); background: var(--raise); border: 0; border-radius: 2px; box-shadow: var(--drop); }
 .question-row:hover { background: var(--press); }
 .question-row:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }
-.newest > .question-row { background: var(--ask-ground); box-shadow: inset 0 0 0 1px var(--ember-hot); }
+/* one box, with the count of all that wait at its end */
+.newest-question { display: flex; background: var(--ask-ground); border-radius: 2px; box-shadow: inset 0 0 0 1px var(--ember-hot); }
+.newest-question > .question-row { flex: 1 1 0; min-width: 0; background: transparent; box-shadow: none; }
+.newest-question > .all-waiting { flex: none; min-width: 44px; padding: 0 .5rem; cursor: pointer; font: inherit; font-weight: 700; color: var(--ink-hi); background: transparent; border: 0; border-left: 1px solid var(--ember-hot); border-radius: 0 2px 2px 0; }
+.newest-question > button:hover { background: var(--press); }
+.newest-question > .all-waiting:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }
 /* text large for the width: the name goes round the face, which is beside its first line only */
 .question-row { container-type: inline-size; }
 @container (max-width: 15em) {
@@ -76,8 +81,6 @@
 }
 .row-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: var(--t-story); line-height: 1.3; color: var(--ink-hi); }
 .waiting-list { display: grid; gap: .6rem; padding-bottom: 1rem; }
-.all-waiting { justify-self: start; }
-.all-waiting > b { margin-left: .3rem; }
 .given { position: relative; min-height: 44px; margin-bottom: .6rem; padding: .6rem .9rem; box-sizing: border-box; border-left: 3px solid var(--rule); }
 .given > div { display: flow-root; }
 .given > div::before { content: ""; float: right; width: calc(52px - .9rem); height: calc(44px - .6rem); }
@@ -110,6 +113,3 @@
 @media (prefers-reduced-motion: reduce) {
   .why-not.here { animation: none; outline: 2px solid var(--ink-hi); outline-offset: 2px; }
 }
-/* the places a question names, under its row (questions/newest.ts) */
-.question-places { display: flex; flex-wrap: wrap; gap: 0 1rem; }
-.question-places > .way { min-height: 2.75rem; }

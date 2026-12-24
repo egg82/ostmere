@@ -1,38 +1,67 @@
-// The home screen's part: what the last answer took, the newest question, and the way to all of them.
-import type { Wire } from "../../api/reset";
+// What stands over the cards on Tasks: what the last answer took, and the newest question, whose end has the count of all that wait and
+// opens the list of them (SC16). It comes and goes only with no finger near, as the cards under it do (shell/press.ts).
 import { el } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
-import { named } from "../talk/leads";
 import { givenNode } from "./given";
 import { questionRow } from "./waiting";
 
-/** The places the question names, to tap from here (SC1): its row is a button as a whole, so they stand under it. */
-function placesNamed(ctx: ScreenContext, q: Wire["Question"], view: View): HTMLElement[] {
-  const ids = new Set(q.links.filter((l) => l.to === "place").map((l) => l.id));
-  const ways = view.places.filter((p) => ids.has(p.place)).map((p) => named(ctx, view, "place", p.place, p.name)).filter((w) => typeof w !== "string");
-  if (ways.length === 0) return [];
-  const node = el("div", "question-places");
-  node.append(...ways);
-  return [node];
-}
-
 export class Newest {
   readonly node = el("div", "newest");
+  /** The new questions that have been on screen here. */
+  private readonly seen = new Set<string>();
+  private readonly watch: IntersectionObserver;
+  private row: { node: HTMLElement; news: string[] } | null = null;
+  /** What stands here, by what changes its height. */
+  private stands = "";
+  private since: number | null = null;
+  private late: number | undefined;
 
-  constructor(private readonly ctx: ScreenContext) {}
+  /** `again` draws the page once more; `counted`: a new question has been seen. */
+  constructor(private readonly ctx: ScreenContext, private readonly again: () => void, counted: () => void) {
+    this.watch = new IntersectionObserver((entries) => {
+      if (!this.row || !entries.some((e) => e.isIntersecting && e.target === this.row?.node)) return;
+      for (const q of this.row.news) this.seen.add(q);
+      counted();
+    }, { threshold: 1 });
+  }
 
-  draw(view: View): void {
+  /** How many new questions haven't been on screen yet. */
+  fresh(view: View): number {
+    return view.questions.filter((q) => q.new && !this.seen.has(q.question)).length;
+  }
+
+  draw(view: View, up: boolean): void {
     const { ctx } = this;
+    this.node.hidden = !up;
     const newest = view.questions.at(-1);
-    const rows: HTMLElement[] = givenNode(ctx);
-    if (newest) rows.push(questionRow(ctx, newest, view), ...placesNamed(ctx, newest, view));
-    if (view.questions.length > 1) {
-      const all = el("button", "quiet-button all-waiting", ctx.word("heading/waiting"));
-      all.type = "button";
-      all.append(" ", el("b", "", String(view.questions.length)));
-      all.addEventListener("click", () => ctx.asking.openList());
-      rows.push(all);
+    const stands = [ctx.asking.gone, ctx.asking.given !== null, newest !== undefined].join();
+    window.clearTimeout(this.late);
+    if (up && this.node.isConnected && this.stands !== "" && stands !== this.stands) {
+      this.since ??= ctx.press.now();
+      const wait = ctx.press.wait(this.since);
+      if (wait > 0) { this.late = window.setTimeout(this.again, wait); return; }
+    }
+    this.since = null;
+    this.stands = up ? stands : "";
+    if (this.row) this.watch.unobserve(this.row.node);
+    this.row = null;
+    const rows = givenNode(ctx);
+    if (newest) {
+      const top = el("div", "newest-question");
+      top.append(questionRow(ctx, newest, view));
+      if (view.questions.length > 1) top.append(this.all(view.questions.length));
+      rows.push(top);
+      this.row = { node: top, news: view.questions.filter((q) => q.new).map((q) => q.question) };
+      if (up && this.fresh(view) > 0) this.watch.observe(top);
     }
     this.node.replaceChildren(...rows);
+  }
+
+  private all(n: number): HTMLElement {
+    const all = el("button", "all-waiting", String(n));
+    all.type = "button";
+    all.setAttribute("aria-label", `${this.ctx.word("heading/waiting")} ${n}`);
+    all.addEventListener("click", () => this.ctx.asking.openList());
+    return all;
   }
 }
