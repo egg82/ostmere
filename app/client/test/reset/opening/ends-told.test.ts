@@ -32,10 +32,10 @@ async function up(v: View): Promise<Page> {
 }
 const playing = (p: Page): boolean => p.root.querySelector(".scene-screen") !== null;
 const said = (p: Page): string[] => p.lines().map((n) => n.querySelector(".words")!.textContent);
-const room = (p: Page): string[] => p.root.querySelector(".work-said")!.querySelectorAll(".said").map((n) => n.querySelector(".words")!.textContent);
+const room = (p: Page): string[] => p.root.querySelector(".strip")!.querySelectorAll(".said").map((n) => n.querySelector(".words")!.textContent);
 /** The room comes into view. */
 const see = async (): Promise<void> => {
-  for (const w of watching) for (const n of [...w.on]) if (n.className === "work-said" && n.isConnected) w.sees(n);
+  for (const w of watching) for (const n of [...w.on]) if (n.className === "strip" && n.isConnected) w.sees(n);
   await wait(20);
 };
 const press = async (p: Page): Promise<void> => { p.main().click(); await wait(80); };

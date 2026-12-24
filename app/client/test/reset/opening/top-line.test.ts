@@ -11,7 +11,7 @@ const line = (id: string, more: Partial<Line> = {}): Line =>
 const ended = (id: string, replaced: boolean): Wire["Ended"] => ({ card: "c1", name: "the job", result: null, lines: [line(id)], hurts: [], replaced, at: 0, unheard: false });
 const at = (more: Partial<View>): View => ({ ...base, opened: { open_parts: [], open_skills: [] }, scene: null, ended: [], top_line: null, ...more });
 const up = (v: View): Promise<Page> => page(["first_day"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), () => v); });
-const room = (p: Page) => p.root.querySelector(".work-said")!;
+const room = (p: Page) => p.root.querySelector(".strip")!;
 const read = (p: Page) => room(p).querySelectorAll("[role]").find((n) => n.getAttribute("role") === "status")!;
 
 let p = await up(at({}));

@@ -1,4 +1,5 @@
 // The mix page as a layer of the home screen: it stands where the screen's own parts stood, and back closes it.
+import { scrollPage, scrolled } from "../shell/scroll";
 import { Layer } from "../../ui/back";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Drafts } from "./drafts";
@@ -26,20 +27,20 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
     ctx.visited.day = null;
     node.replaceChildren(...under);
     redraw();
-    window.scrollTo(0, cameFrom);
+    scrollPage(cameFrom);
     node.querySelector<HTMLElement>(".to-day")?.focus({ preventScroll: true });
   }
 
   return {
     get up() { return days.node.isConnected; },
     open(owner, view) {
-      cameFrom = window.scrollY;
+      cameFrom = scrolled();
       under = Array.from(node.children);
       layer.set(true);
       ctx.visited.day = owner;
       days.show(owner);
       node.replaceChildren(days.node);
-      window.scrollTo(0, 0);
+      scrollPage(0);
       days.draw(view);
     },
     close,

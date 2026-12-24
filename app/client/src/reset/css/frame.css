@@ -1,0 +1,71 @@
+/* The page's frame (shell/frame.ts). At 1024 px and wider it is today's, by today's own stylesheets. Under that it is one column. */
+@import "../../css/head.css" (min-width: 1024px);
+@import "../../css/tabs.css" (min-width: 1024px);
+@import "../../css/skills.css" (min-width: 1024px);
+@import "../../css/ledger.css" (min-width: 1024px);
+@import "../../css/desktop-frame.css" (min-width: 1024px);
+
+@media (max-width: 1023px) {
+  .rail, .scene-box, .low { display: none; }
+  .left, .stage, .scene-head, .panel { display: contents; }
+  .left > .strip { box-sizing: border-box; width: calc(100% - 2rem); max-width: 44rem; margin-inline: auto; }
+  .telling > .panel, .telling .scene-head, .telling > .left > .strip { display: none; }
+}
+
+@media (min-width: 1024px) {
+  body { overflow: hidden; }
+  /* wider than today's: a place's page and the mix editor stand in this column too */
+  .game { --panel-w: clamp(28rem, 34vw, 40rem); }
+  .left { position: relative; overflow: hidden; }
+  .panel { padding: 0 1.2rem 1.6rem; }
+  .panel > *, .home-screen, .home-screen > * { max-width: none; }
+  .home-screen, .question-screen, .waiting-screen { min-height: 0; padding: 0; }
+  .panel :is(.coming-line, .head-tiles, .group-title) { padding-inline: 0; }
+
+  /* the goal over the picture, and the speaker at the end of its row */
+  .goal-bar { position: relative; flex: none; margin: 0; padding: .3rem 3.5rem 0 1.1rem; border: 0; }
+  .goal-line { min-height: 2rem; padding: 0 .65rem; font-size: var(--t-meta); }
+  .sound-mute { position: absolute; top: .15rem; right: 1rem; height: 2.4rem; }
+  .stage > .scene-head { display: block; padding: 0 1.75rem; }
+  .scene-head > .felt, .scene-head > .camp-bar { padding: .2rem 0 .3rem; border: 0; }
+
+  /* the picture across the column, as tall as the drawing, and never so tall that the strip and the stores have no room */
+  .scene-box { padding: .6rem 1rem 1rem; }
+  .scene-box > * { width: 100%; }
+  .scene-box .looking-box { height: min(60vw, 100vh - 24rem); }
+
+  /* the strip has what the picture and the stores leave (SC77), the newest line at its foot */
+  .left > .strip { display: flex; position: relative; flex: 1 1 0; min-height: 6.5rem; height: auto; margin: 0; padding: .55rem 1.75rem .65rem; overflow: hidden; box-sizing: border-box; cursor: pointer; }
+  .strip > .lines { flex: 1; align-self: stretch; height: 100%; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; }
+  .strip > .lines > :first-child { margin-top: auto; }
+  .strip > .lines > .said:not(:last-child) .words { color: var(--ink-dim); }
+  .strip > .probe { position: absolute; inset: .55rem 1.75rem auto; height: 0; visibility: hidden; }
+
+  /* the stores as today's rows: the name, how much of what it holds, the rate; when it is full or out under them */
+  .left > .low { flex: 0 1 auto; min-height: 0; max-height: 34vh; height: auto; padding: .3rem 1.75rem .6rem; }
+  .low .store-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); column-gap: 2.4rem; }
+  .low .store-row { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: auto; grid-template-areas: "name have rate" "how how how" "why why why" "note note note"; min-height: 2rem; padding: .15rem 0; border: 0; }
+  .low .store-name { font-weight: 400; font-size: var(--t-body); color: var(--ink); }
+  .low .store-rate { min-height: 1.75rem; padding: 0; }
+  .low .store-lasts { text-align: right; }
+
+  /* the rail: today's five places for the tabs, each empty until its record opens it */
+  .rail > .tabs { position: static; display: grid; grid-auto-rows: minmax(2.75rem, auto); height: auto; padding: 0; border: 0; background: none; }
+  .rail .tab { display: flex; justify-content: space-between; flex-wrap: nowrap; font-size: var(--t-body); }
+  .rail .tab[aria-current] { color: var(--ink-hi) !important; box-shadow: inset 2px 0 0 var(--ink-hi); background: var(--raise); }
+  .rail .tab[data-tab="town"] { grid-row: 2; }
+  .rail .tab[data-tab="map"] { grid-row: 4; }
+  .rail .tab[data-tab="book"] { grid-row: 5; }
+  .rail > .skill-list { padding: 0 1.25rem; }
+  .rail .skill-row { padding: 0 0 .9rem; border: 0; }
+  .rail .skill-cards { display: none; }
+  .rail > .foot { display: flex; flex-direction: column; align-items: flex-start; margin-top: auto; padding: 0 .55rem; border: 0; }
+
+  /* what the middle and the rail hold isn't said again on a place's page beside them */
+  .game[data-tab="cards"] .place-page > :is(.looking, .stores_here, .skill-list) { display: none; }
+
+  /* a scene that isn't short has the picture's column (SC5) */
+  .telling > .left > :is(.stage, .strip, .low) { display: none; }
+  .telling :is(.scene-screen, .end-screen) { flex: 1 1 0; width: 100%; height: auto; min-height: 0; max-width: none; margin: 0; padding: 0 1rem; }
+  .telling > :is(.rail, .panel) { opacity: .6; }
+}

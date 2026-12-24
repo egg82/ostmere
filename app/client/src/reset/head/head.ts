@@ -4,6 +4,8 @@ import { el, setText } from "../../ui/dom";
 import { noteScreen } from "../../telemetry";
 import { Layer } from "../../ui/back";
 import type { ScreenContext, View } from "../shell/screen";
+import type { Frame } from "../shell/frame";
+import { scrolled, scrollPage, wide } from "../shell/scroll";
 import { CampBar } from "./camp";
 import { ComingLine } from "./coming";
 import { FeltRow } from "./felt";
@@ -26,7 +28,6 @@ const FOLDED: readonly { id: string; make(ctx: ScreenContext): Folded }[] = [{ i
 const TICK_MS = 5000, SECOND_MS = 1000;
 
 export class Head {
-  readonly node = el("div", "page-head");
   private readonly goal: GoalLine;
   private readonly coming: ComingLine;
   private readonly comingNotes = el("div", "coming-notes");
@@ -46,7 +47,7 @@ export class Head {
   private shown: { view: View; whole: boolean; home: boolean; under: HTMLElement } | null = null;
   private asked: View | null = null;
 
-  constructor(private readonly ctx: ScreenContext) {
+  constructor(private readonly ctx: ScreenContext, private readonly frame: Frame) {
     this.goal = new GoalLine(ctx);
     this.coming = new ComingLine(ctx);
     this.cards = FOLDED.map(({ id, make }) => {
@@ -60,7 +61,7 @@ export class Head {
     this.return.type = "button";
     this.return.addEventListener("click", () => { this.back(); });
     this.tiles.append(...this.cards.map((c) => c.tile), this.return);
-    this.node.append(this.goal.node, this.coming.node, this.comingNotes, this.felt.node, this.camp.node, this.tiles, ...this.cards.map((c) => c.card.panel), this.notes);
+    frame.fill(this.goal.node, [this.felt.node, this.camp.node], [this.coming.node, this.comingNotes, this.tiles, ...this.cards.map((c) => c.card.panel), this.notes]);
     if (typeof ResizeObserver !== "undefined") {
       const watch = new ResizeObserver(() => { this.measure(); });
       watch.observe(this.goal.node);
@@ -88,14 +89,15 @@ export class Head {
     this.drawNotes();
   }
 
-  /** Where the goal, which stays at the top, ends on screen. */
+  /** Where what scrolls begins on screen: under the goal, which stays at the top, in one column. */
   goalBottom(): number {
-    return this.goal.node.getBoundingClientRect().bottom;
+    return wide() ? 0 : this.goal.node.getBoundingClientRect().bottom;
   }
 
   /** Opens the stores at this one. */
   toStore(id: string): void {
-    this.from ??= window.scrollY;
+    if (this.frame.toStore(id)) return;
+    this.from ??= scrolled();
     this.unfold("stores");
     this.cards.find((c) => c.id === "stores")?.card.bring?.(id);
   }
@@ -103,7 +105,7 @@ export class Head {
   private back(): void {
     const { from } = this;
     this.unfold(null);
-    if (from !== null) window.scrollTo(0, from);
+    if (from !== null) scrollPage(from);
   }
 
   private report(id: string | null): void {
@@ -150,7 +152,7 @@ export class Head {
   /** The amounts move with the clock. Once a store has filled or run out, what the game says of it now is asked for. */
   private readonly tick = (): void => {
     window.setTimeout(this.tick, TICK_MS);
-    if (!this.node.isConnected || !this.shown?.whole) return;
+    if (!this.goal.node.isConnected || !this.shown?.whole) return;
     const { view } = this.shown;
     if (this.asked !== view && turned(view, this.ctx.now())) { this.asked = view; void this.ctx.actions.open(); }
     else { this.camp.draw(view, true, this.ctx.now()); this.drawCards(view); }
@@ -158,13 +160,13 @@ export class Head {
 
   private readonly second = (): void => {
     window.setTimeout(this.second, SECOND_MS);
-    if (this.node.isConnected && this.shown) this.coming.draw(this.shown.view, this.shown.whole);
+    if (this.goal.node.isConnected && this.shown) this.coming.draw(this.shown.view, this.shown.whole);
   };
 
   /** The screens under it are as tall as what it leaves (css/head.css). */
   private measure(): void {
     const tall = (node: HTMLElement): number => node.getBoundingClientRect().height, style = document.documentElement.style;
-    style.setProperty("--goal-h", `${tall(this.goal.node)}px`);
+    style.setProperty("--goal-h", `${wide() ? 0 : tall(this.goal.node)}px`);
     style.setProperty("--head-h", `${tall(this.goal.node) + tall(this.coming.node) + tall(this.felt.node) + tall(this.camp.node) + tall(this.tiles)}px`);
   }
 }

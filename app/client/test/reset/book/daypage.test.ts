@@ -126,7 +126,7 @@ assert.equal(lines(p).length, said.length);
 assert.deepEqual(ended, [said.length]);
 
 // the room at the top of Work opens today's page at its end, by a tap on it and by its own button, and Back is Work again
-for (const how of [".work-said", ".said-open"]) {
+for (const how of [".strip", ".said-open"]) {
   h = held();
   p = await start(h);
   watchEnd(p);
@@ -153,12 +153,12 @@ moved.revision = "a-day-on";
 const part = moved.chapters.find((c) => c.part === "happened")!;
 part.pages.push({ ...part.pages.at(-1)!, page: "said_2", title: "Day 4" });
 const first = p.server.book.bind(p.server);
-await open(p, ".work-said");
+await open(p, ".strip");
 await open(p, ".book-bar .quiet-button");
 h.days.set("said_2", said.slice(0, 2));
 p.server.book = () => ((p.held.latest as Wire["Shown"]).view.book.revision === moved.revision ? Promise.resolve(moved) : first());
 await next(p, { revision: moved.revision, new_page_ids: [] });
-await open(p, ".work-said");
+await open(p, ".strip");
 assert.equal(title(p), "Day 4");
 assert.equal(p.server.days.at(-1), "said_2");
 assert.equal(lines(p).length, 2);
@@ -169,7 +169,7 @@ shut.view.opened = { ...shut.view.opened!, open_parts: [] };
 h = held();
 p = await start(h, shut);
 assert.equal(all(p, ".said-open").length, 0);
-await open(p, ".work-said");
+await open(p, ".strip");
 assert.equal(all(p, ".work-page").length, 1);
 assert.deepEqual([p.server.books, p.server.days], [[], []]);
 FakeEl.prototype.scrollIntoView = ownScroll;

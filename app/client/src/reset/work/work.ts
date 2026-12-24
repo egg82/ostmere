@@ -8,7 +8,6 @@ import { counter } from "./count";
 import { Deck } from "./deck";
 import type { Card } from "./facts";
 import { Looked } from "./looked";
-import { saidList } from "./said";
 import { queueList } from "../queue/list";
 import { queuePlan } from "../queue/plan";
 
@@ -26,10 +25,9 @@ export function workPage(ctx: TabContext): Tab {
   const day = dayEntry(ctx, ctx.drafts, ctx.toDay);
   const queue = queueList(ctx);
   const plan = queuePlan(ctx);
-  const said = saidList(ctx);
   const count = counter(ctx, () => { if (node.isConnected && shown) draw(shown); });
   const dayNotes = el("div", "day-notes");
-  node.append(said.node, day.node, dayNotes, queue.node, plan.node, ...deck.boxes, empty, standing);
+  node.append(day.node, dayNotes, queue.node, plan.node, ...deck.boxes, empty, standing);
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
 
@@ -45,7 +43,6 @@ export function workPage(ctx: TabContext): Tab {
     shown = sent;
     const view = ctx.last.of(sent, node.isConnected && document.visibilityState !== "hidden"), opening = view.opened !== null;
     looked.take(view.cards, opening);
-    said.draw(opening ? view : null);
     const steady = deck.draw(view);
     empty.textContent = deck.boxes.every((box) => box.hidden) ? ctx.word("work_empty") : "";
     empty.hidden = empty.textContent === "";

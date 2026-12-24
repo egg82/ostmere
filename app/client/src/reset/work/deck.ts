@@ -1,5 +1,6 @@
 // The cards of the work page, group by group. Each stands where it stood as the page was opened (slots.ts), comes or goes only
 // with no finger near (shell/press.ts), and the screen holds still as one does (SC22).
+import { scrollPageBy, scrolled } from "../shell/scroll";
 import { el, place, rekey } from "../../ui/dom";
 import { goneNodes } from "../party/ended";
 import type { ScreenContext, View } from "../shell/screen";
@@ -93,11 +94,11 @@ function keepStill(page: HTMLElement, rows: Map<string, CardRow>, stays: (card: 
     const box = r.node.getBoundingClientRect();
     return box.bottom > 0 && box.top < window.innerHeight;
   };
-  const row = had && (window.scrollY === 0 || inView(had)) ? had
-    : window.scrollY > 0 ? Array.from(rows).find(([id, r]) => stays(id) && inView(r))?.[1] : undefined;
+  const row = had && (scrolled() === 0 || inView(had)) ? had
+    : scrolled() > 0 ? Array.from(rows).find(([id, r]) => stays(id) && inView(r))?.[1] : undefined;
   const was = row?.node.getBoundingClientRect().top ?? 0;
   return () => {
     if (had?.node.isConnected && at && document.activeElement !== at) at.focus({ preventScroll: true });
-    if (row?.node.isConnected) window.scrollBy(0, row.node.getBoundingClientRect().top - was);
+    if (row?.node.isConnected) scrollPageBy(row.node.getBoundingClientRect().top - was);
   };
 }

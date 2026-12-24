@@ -29,6 +29,8 @@ export interface Screen {
   where?(): string;
   /** Shows this card or place. The screen is up. */
   goTo?(to: Where): void;
+  /** The place whose page it is: beside it stand that place's picture and stores. */
+  readonly place?: string;
   /** The player went to something else, and the node is out of the page or about to be. */
   left?(): void;
   /** Something is over it: the node is out of sight, and will be back. */
@@ -65,9 +67,11 @@ export interface ScreenContext {
   done(): void;
   /** The screen has turned to another of its pages without a new view. */
   turned(): void;
+  /** Leaves whatever is over the tabs, for this one. */
+  toTab(tab: View["screens"][number]["screen"]): void;
   /** Closes what is over the town and goes to a card, a place or a store, once no scene is in front of it. */
   goTo(to: Where): void;
-  /** Whether the room over the cards holds what these ended jobs said, whole. */
+  /** Whether the strip holds what these ended jobs said, whole. */
   fits(view: View, ends: View["ended"]): boolean;
   /** The story's clock now, in seconds since the save began. */
   now(): number;

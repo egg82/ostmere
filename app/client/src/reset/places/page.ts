@@ -1,6 +1,6 @@
 // A place's page (SC32), one for every place: its picture, the line that reaches it, who is there, its stores and counts, its
 // cards and the answers that can still be changed there. One that is finished says what it became and keeps what happened (SC33).
-import { el, keyed, place, rekey, setText } from "../../ui/dom";
+import { el, keyed, place as put, rekey, setText } from "../../ui/dom";
 import { StoreGroup } from "../head/stores";
 import { dayName } from "../mixes/entry";
 import { partOpen } from "../shell/parts";
@@ -12,10 +12,9 @@ import { Still } from "../work/press";
 import { Looking } from "./looking";
 import { personRow } from "./person";
 import { SkillList } from "./skills";
+import { TOWN } from "./town";
 import { Townsfolk } from "./townsfolk";
 
-/** The id the town's page goes by. */
-export const TOWN = "town";
 const TICK_MS = 30_000;
 
 type Place = View["places"][number];
@@ -59,13 +58,13 @@ class PlacePage implements Screen {
   private readonly townsfolk: Townsfolk | null;
   private readonly skills: SkillList | null;
 
-  constructor(private readonly ctx: ScreenContext, private readonly id: string, private readonly toDay?: (owner: string) => void) {
+  constructor(private readonly ctx: ScreenContext, readonly place: string, private readonly toDay?: (owner: string) => void) {
     this.picture = new Looking(ctx);
     this.storeGroup = new StoreGroup(ctx);
     this.looked = new Looked(ctx);
     this.still = new Still(ctx.press, () => { if (this.shown) this.drawDays(this.shown); });
-    this.townsfolk = id === TOWN ? new Townsfolk(ctx, TOWN) : null;
-    this.skills = id === TOWN ? new SkillList(ctx) : null;
+    this.townsfolk = place === TOWN ? new Townsfolk(ctx, TOWN) : null;
+    this.skills = place === TOWN ? new SkillList(ctx) : null;
     this.stores.body.className = "stores-panel";
     this.stores.body.append(this.storeGroup.node);
     this.cards.body.append(this.cardList);
@@ -86,7 +85,7 @@ class PlacePage implements Screen {
 
   draw(view: View): void {
     this.shown = view;
-    const { ctx, id } = this;
+    const { ctx, place: id } = this;
     const at = view.places.find((p) => p.place === id);
     this.drawHead(view, at);
     this.drawDays(view);
@@ -110,7 +109,7 @@ class PlacePage implements Screen {
   }
 
   private drawHead(view: View, at: Place | undefined): void {
-    const { ctx, id, way, past } = this;
+    const { ctx, place: id, way, past } = this;
     setText(this.title, id === TOWN ? view.town : at?.name ?? "");
     if (at && ctx.fresh.marked(id, at.new)) this.title.append(" ", el("span", "news", ctx.word("new_entry")));
     setText(this.became, at?.became ?? "");
@@ -132,7 +131,7 @@ class PlacePage implements Screen {
       this.part(this.people, view.people.length > 0);
       return;
     }
-    const there = view.people.filter((p) => p.at_place?.id === this.id);
+    const there = view.people.filter((p) => p.at_place?.id === this.place);
     const list = el("ul", "place-people");
     list.append(...there.map((p) => personRow(this.ctx, view, p)));
     this.people.body.replaceChildren(there.length > 0 ? list : el("p", "nobody", this.ctx.word("nobody_here")));
@@ -162,13 +161,13 @@ class PlacePage implements Screen {
 
   private drawCards(view: View): void {
     const { looked } = this;
-    const mine = view.cards.filter((c) => c.at_place?.id === this.id);
-    const next = rekey(mine, (c) => c.card, this.rows, (c) => new CardRow(this.ctx, looked, c.card, this.id));
+    const mine = view.cards.filter((c) => c.at_place?.id === this.place);
+    const next = rekey(mine, (c) => c.card, this.rows, (c) => new CardRow(this.ctx, looked, c.card, this.place));
     for (const [key, row] of this.rows) if (!next.has(key)) looked.drop(row.top);
     for (const [key, row] of next) if (!this.rows.has(key)) looked.follow(row.top);
     this.rows = next;
     looked.take(mine, view.opened !== null);
-    place(this.cardList, mine.map((c) => next.get(c.card)!.node));
+    put(this.cardList, mine.map((c) => next.get(c.card)!.node));
     for (const c of mine) next.get(c.card)!.draw(c, view);
     this.part(this.cards, mine.length > 0);
   }

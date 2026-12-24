@@ -53,7 +53,7 @@ for (const d of hard.days.slice(1)) {
 // the stores
 t = await from("stores", 1);
 t.tap('.head-tile[data-card="stores"]');
-shown(t.p, ".page-head .store-row");
+shown(t.p, ".game .store-row");
 t.done();
 
 // the place a card names, and the one the question names

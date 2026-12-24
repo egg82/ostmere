@@ -19,7 +19,8 @@ export function pageSound(held: Held): void {
   const said = captions();
   const playing = new Playing({ speaker, mute, page: document, place: placeOnScreen, storage: () => localStorage, caption: said.show, captionsInTurn: said.inTurn });
   const button = muteButton(mute, () => playing.changed());
-  document.body.append(button.node, said.node);
+  (document.querySelector(".game > .left") ?? document.body).append(button.node);
+  document.body.append(said.node);
   // any tap may be the first, or may have changed the place on screen, which it has once its own work is done
   const moved = () => { playing.changed(); said.place(); };
   const tapped = () => { speaker.unlock(); setTimeout(moved); };
