@@ -132,7 +132,13 @@ def test_en159_the_end_screen_comes_once_for_each_place_the_edge_has_stood() -> 
     again = view(save, at_two).end
     assert again is not None and again.edge == TWO_ID
     assert view(gone_on(save, TWO_ID), at_two).end is None
-    assert view(save, at_one).end is None, "a save that went further isn't at the first edge again"
+
+
+def test_en159_a_save_that_opened_a_later_stretch_is_not_past_an_edge_moved_back() -> None:
+    at_two, at_one = shown(TWO_ID, two_ends=seen("never")), shown(ONE_ID)
+    save = look(look(new(at_two), at_two, 1).save, at_two, 1).save
+    assert {ONE_ID, TWO_ID} <= save.story.opened and ONE_ID in save.story.ended
+    assert (view(save, at_one).end, view(save, at_one).goal) == (None, "goal")
 
 
 def test_en159_a_goal_line_about_a_question_stays() -> None:
