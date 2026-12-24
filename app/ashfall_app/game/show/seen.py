@@ -6,7 +6,7 @@ from ...design.cards import Card
 from ...design.catalogue import Catalogue
 from ...design.ids import PersonId
 from ...economy.cards import Wait, asks, is_open, state_of, waits
-from ...economy.stages import goes, under_way
+from ...economy.stages import goes, reached, under_way
 from ...economy.stores import Town
 from ...engine.core.ids import CardId
 from ..joint import facts_of
@@ -42,7 +42,7 @@ def people_drawn(save: Save, catalogue: Catalogue, people: frozenset[PersonId]) 
 
 
 def _look(town: Town, card: Card) -> CardLook:
-    return CardLook(state_of(town.economy, card.id).stage, dict(asks(town, card, None)), could_start(town, card))
+    return CardLook(reached(state_of(town.economy, card.id), card), dict(asks(town, card, None)), could_start(town, card))
 
 
 def could_start(town: Town, card: Card) -> bool:
