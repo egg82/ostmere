@@ -188,3 +188,11 @@ assert.equal(short.getAttribute("aria-disabled"), null);
 short.click();
 await wait(20);
 assert.deepEqual(p.server.asked.map((r) => r.action), ["c01", "c02"].map((id) => ({ kind: "send", card: id, person_ids: [] })));
+
+// on a phone that row says it under the name, in place of the upside, and not at its end
+const wide = window.matchMedia;
+p = await page(["thirty_cards"], () => { Object.assign(window, { matchMedia: (query: string) => ({ matches: query.includes("portrait"), addEventListener: () => {} }) }); });
+assert.equal(foot("c08"), "");
+assert.equal(card(p, "c08").querySelector(".card-upside.idle")!.textContent, nobody);
+assert.equal(card(p, "c07").querySelector(".card-upside.idle"), null);
+Object.assign(window, { matchMedia: wide });

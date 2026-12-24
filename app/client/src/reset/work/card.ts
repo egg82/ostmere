@@ -101,7 +101,11 @@ export class CardRow {
     this.result.hidden = this.result.childElementCount === 0;
     if (!this.result.hidden) this.upside.hidden = true;
     this.needs.hidden = !this.result.hidden || this.needs.childElementCount === 0;
-    setText(this.foot, footOf(ctx, view, card));
+    // a phone's row is narrow at its end: that nobody is on it stands under the name, and the sheet has it whole
+    const idle = isRow() && card.nobody_on;
+    if (idle) { setText(this.upside, ctx.word("nobody_on")); this.upside.hidden = false; }
+    this.upside.classList.toggle("idle", idle);
+    setText(this.foot, idle ? "" : footOf(ctx, view, card));
     this.top.setAttribute("aria-disabled", String(!can && !isRow()));   // a row that can't start opens its sheet
     for (const s of STATES) this.node.classList.toggle(s, s === state);
     this.node.classList.toggle("by-mix", hue !== null);
