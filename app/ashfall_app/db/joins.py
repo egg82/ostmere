@@ -6,7 +6,7 @@ from datetime import datetime
 
 from sqlalchemy import Connection, Row, delete, func, select, update
 
-from .tables import accounts, reminder_devices, saves, sessions, towns
+from .tables import accounts, reminder_devices, saves, sessions, town_said, towns
 
 
 @dataclass(frozen=True)
@@ -37,13 +37,18 @@ def has_progress(conn: Connection, account_id: int) -> bool:
     return decided or bool(acted)
 
 
+def has_town(conn: Connection, account_id: int) -> bool:
+    return conn.execute(select(towns.c.account_id).where(towns.c.account_id == account_id)).first() is not None
+
+
 def both_have_towns(conn: Connection, here: int, there: int) -> bool:
     """An account has one town, so two that each have one can't be made one account."""
     return len(conn.execute(select(towns.c.account_id).where(towns.c.account_id.in_((here, there)))).all()) == 2
 
 
 def move_town(conn: Connection, from_id: int, to_id: int) -> int:
-    """One account's town becomes the other's, which has none; how many moved."""
+    """One account's town and its journal become the other's, which has none; how many towns moved."""
+    conn.execute(update(town_said).where(town_said.c.account_id == from_id).values(account_id=to_id))
     return conn.execute(update(towns).where(towns.c.account_id == from_id).values(account_id=to_id)).rowcount
 
 

@@ -76,6 +76,14 @@ class HomeSpoken(Spoken):
 
 
 @dataclass(frozen=True)
+class TalkSpoken(Spoken):
+    """A line of this visit's talk."""
+
+    unheard: bool
+    """The page hasn't said it has shown it."""
+
+
+@dataclass(frozen=True)
 class SceneView:
     """The one scene being played: the first of Story.unshown, whole. The ones after it aren't in the view."""
 

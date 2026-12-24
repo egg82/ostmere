@@ -37,11 +37,11 @@ export interface Page {
 }
 
 /** What of a card's head is on screen is the test's to say. */
-export const watching: { sees(head: FakeEl): void; on: ReadonlySet<FakeEl> }[] = [];
+export const watching: { sees(...heads: FakeEl[]): void; on: ReadonlySet<FakeEl> }[] = [];
 class Watch {
   private readonly on = new Set<FakeEl>();
-  constructor(tell: (entries: { isIntersecting: boolean; target: FakeEl }[]) => void) {
-    watching.push({ sees: (target) => { tell([{ isIntersecting: true, target }]); }, on: this.on });
+  constructor(tell: (entries: { isIntersecting: boolean; intersectionRatio: number; target: FakeEl }[]) => void) {
+    watching.push({ sees: (...targets) => { tell(targets.map((target) => ({ isIntersecting: true, intersectionRatio: 1, target }))); }, on: this.on });
   }
   observe(target: FakeEl): void { this.on.add(target); }   // the test calls sees()
   unobserve(target: FakeEl): void { this.on.delete(target); }

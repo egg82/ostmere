@@ -54,7 +54,8 @@
     "face": "face_p03",
     "struck": false,
     "tap": null,
-    "links": []
+    "links": [],
+    "unheard": true
    },
    {
     "line": "xt2",
@@ -65,7 +66,8 @@
     "face": "face_p17",
     "struck": false,
     "tap": null,
-    "links": []
+    "links": [],
+    "unheard": true
    },
    {
     "line": "xt3",
@@ -76,7 +78,8 @@
     "face": "face_p00",
     "struck": false,
     "tap": null,
-    "links": []
+    "links": [],
+    "unheard": true
    }
   ],
   "notes": [

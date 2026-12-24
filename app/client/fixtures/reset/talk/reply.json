@@ -44,7 +44,8 @@
     "face": "face_p00",
     "struck": false,
     "tap": null,
-    "links": []
+    "links": [],
+    "unheard": true
    }
   ],
   "notes": [],

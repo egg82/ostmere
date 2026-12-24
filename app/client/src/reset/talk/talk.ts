@@ -6,36 +6,22 @@ import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
 import { leads, whereIs } from "./leads";
 
-type Line = Wire["Line"];
+type Line = Wire["TalkLine"];
 
 export class Talk {
   readonly node = el("ul", "talk");
   private drawn = "";
-  /** The lines the server has been told were on screen: until it is, a reply comes again after a reload. */
-  private readonly told = new Set<string>();
-  private lines: readonly string[] = [];
 
-  constructor(private readonly ctx: ScreenContext) {
-    document.addEventListener("visibilitychange", () => { this.tell(); });
-  }
+  constructor(private readonly ctx: ScreenContext) {}
 
   draw(view: View): void {
-    // a line that has gone can come again, and is then to be reported again
-    for (const l of this.told) if (!view.talk.some((t) => t.line === l)) this.told.delete(l);
-    this.lines = view.talk.map((l) => l.line);
-    this.tell();
     this.node.hidden = view.talk.length === 0;
-    const now = JSON.stringify(view.talk.map((l) => [l, this.go(view, l) !== null]));
-    if (now === this.drawn) return;   // what the player is reading, or has in focus, stays as it is
-    this.drawn = now;
-    this.node.replaceChildren(...view.talk.map((l) => this.row(view, l)));
-  }
-
-  private tell(): void {
-    const news = this.lines.filter((l) => !this.told.has(l));
-    if (news.length === 0 || !this.node.isConnected || document.visibilityState === "hidden") return;
-    for (const l of news) this.told.add(l);
-    this.ctx.actions.look({ talk_ids: news }).catch(() => { for (const l of news) this.told.delete(l); });
+    const now = JSON.stringify(view.talk.map((l) => [{ ...l, unheard: null }, this.go(view, l) !== null]));
+    if (now !== this.drawn) {   // what the player is reading, or has in focus, stays as it is
+      this.drawn = now;
+      this.node.replaceChildren(...view.talk.map((l) => this.row(view, l)));
+    }
+    this.ctx.sight.watch("talk", this.ctx.actions, new Map(view.talk.map((l, i) => [this.node.children[i]!, [l]])));
   }
 
   /** To who speaks, or to the one thing that a line with no speaker names. */
