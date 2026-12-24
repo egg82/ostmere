@@ -161,7 +161,7 @@ class View:
     book: tuple[PartView, ...]
     goal_links: tuple[Link, ...]
     goal_counts: tuple[tuple[int, int], ...]
-    """(have, of) for each count a scene waits on (game/show/counted.py)."""
+    """(have, of) for each count a scene waits on (game/show/head/counted.py)."""
     landings: tuple[Landing, ...]
     """For each open goal's card, if the player changes nothing (SC40)."""
     picture: Picture | None

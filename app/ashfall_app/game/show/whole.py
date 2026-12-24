@@ -11,7 +11,7 @@ from .ahead import coming
 from .bill import bill
 from .book import book
 from .cards import cards
-from .counted import counted
+from .head.counted import counted
 from .desk import TOWN, desk
 from .folk import townsfolk
 from .names import names
