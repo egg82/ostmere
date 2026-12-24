@@ -47,7 +47,7 @@ async function open(names: string[], change: (server: FixtureServer) => void = (
   const renewal = renewing(server);
   const held = new Held();
   const actions = new Actions(renewal.server, held);
-  renewal.watch(new Shell(made, held, actions, fixtureArt));
+  renewal.watch(new Shell(made, held, actions, fixtureArt, renewal.server.feedback));
   await actions.open();
   await wait(80);
   return { root, server, actions, click: (s) => { const n = root.querySelector(s); assert.ok(n, `nothing is ${s}`); n.click(); } };
@@ -144,6 +144,21 @@ for (const behind of [false, true]) {
   void actions.act({ kind: "run_mix", owner: "player", mix: "m1" });
   await wait(5);
   await holds(behind ? "an action waiting its turn" : "an action on its way", async () => { answer(); await wait(5); });
+}
+
+// words on their way to the maker, with the sheet they were typed in closed again
+{
+  let answer = (): void => undefined;
+  p = await open(["quiet"], (s) => { s.feedback = () => new Promise((done) => { answer = done; }); });
+  p.click(".foot-link");
+  const sheet = fakeDocument.body.querySelector("dialog")!;
+  const field = sheet.querySelector("textarea")!;
+  field.value = "On its way";
+  field.dispatchEvent(new FakeEvent("input"));
+  sheet.querySelector(".main-button")!.click();
+  sheet.querySelector(".quiet-button")!.click();
+  assert.equal(sheet.open, false);
+  await holds("words being sent", () => { answer(); });
 }
 
 // something begun while the server was being asked whether it can serve the page

@@ -1,5 +1,6 @@
 // What a screen is, and what it is given.
 import type { Wire } from "../../api/reset";
+import type { FeedbackSheet } from "../foot/feedback";
 import type { Asking } from "../questions/asking";
 import type { Lightings } from "../scene/lightings";
 import type { Notes } from "../talk/notes";
@@ -34,6 +35,8 @@ export interface Screen {
 
 export interface ScreenContext {
   readonly actions: Actions;
+  /** What the player writes to the maker. */
+  readonly feedback: FeedbackSheet;
   readonly art: Art;
   /** Opens a question over whatever is up: ctx.asking.open(id). */
   readonly asking: Asking;

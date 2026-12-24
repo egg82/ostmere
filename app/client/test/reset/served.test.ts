@@ -40,7 +40,7 @@ async function visit(given: Given[]): Promise<{ sent: Sent[]; root: HTMLElement;
   const server = new Served();
   await enter({ way, begin, away }, server, async () => {
     const held = new Held(), actions = new Actions(server, held);
-    new Shell(root, held, actions, fixtureArt);
+    new Shell(root, held, actions, fixtureArt, (text) => server.feedback(text));
     await actions.open();
   });
   return { sent, root, begin, away };

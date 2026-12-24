@@ -24,6 +24,7 @@ import "./css/map.css";
 import "./css/talk.css";
 import "./css/sound.css";
 import "./css/book.css";
+import "./css/foot.css";
 import { initTelemetry } from "../telemetry";
 import { walkOffStale } from "../ui/back";
 import { Actions } from "./shell/actions";
@@ -47,7 +48,7 @@ export async function start(root: HTMLElement, server: Server, art: Art, pages?:
   const held = new Held();
   const renewal = renewing(server);
   const actions = new Actions(renewal.server, held);
-  renewal.watch(new Shell(root, held, actions, art, pages));
+  renewal.watch(new Shell(root, held, actions, art, renewal.server.feedback, pages));
   pageSound(held);
   keepUp(held, actions);
   // What a job said is measured as the first view is drawn: in the wrong face it would not be the page's own rows. A slow line
