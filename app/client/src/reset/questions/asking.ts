@@ -19,7 +19,11 @@ export class Asking {
   private list = false;
   private readonly waiting = new Layer(() => { this.list = false; this.redraw(); });
 
-  constructor(private readonly redraw: () => void) {}
+  /** The tab the last question was opened from: what its answer took is told there and nowhere else (SC17). */
+  from: string | null = null;
+
+  /** `tab`: the one that is up. */
+  constructor(private readonly redraw: () => void, private readonly tab: () => string | null) {}
 
   get listed(): boolean {
     return this.list;
@@ -42,6 +46,7 @@ export class Asking {
   open(id: string): void {
     this.given = null;
     this.gone = false;
+    this.from = this.tab();
     if (this.current !== id) {
       const layer = new Layer(() => { this.drop(layer); this.redraw(); });
       this.stack.push({ id, layer });

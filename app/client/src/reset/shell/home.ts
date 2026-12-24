@@ -89,7 +89,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   const node = el("div", "home-screen");
   const page = el("main", "tab-page");
   const nav = el("nav", "tabs");
-  const newest = new Newest(ctx, () => { if (view && node.isConnected) { newest.draw(view, on === "work"); recount(); } }, recount);
+  const newest = new Newest(ctx, () => { if (view && node.isConnected) { newest.draw(view, on!); recount(); } }, recount);
   const back = trailBar(ctx);
   const last = ctx.visited;
   const notes = el("div", "home-notes");
@@ -144,7 +144,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     const usable = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
     const wanted = usable.find((t) => t.row.id === last.tab);   // another than `on` when Back has put it there
     if (!usable.some((t) => t.row.id === on) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }
-    newest.draw(next, on === "work");
+    newest.draw(next, on!);
     talk.draw(on === "work" ? next : { ...next, talk: [] });
     open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
     nav.hidden = usable.length < 2;

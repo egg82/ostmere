@@ -1,4 +1,4 @@
-// What stands over the cards on Tasks: what the last answer took, and the newest question, whose end has the count of all that wait and
+// What stands over the cards on Tasks: what the last answer took, which is told on the tab it was given from, and the newest question, whose end has the count of all that wait and
 // opens the list of them (SC16). It comes and goes only with no finger near, as the cards under it do (shell/press.ts).
 import { el } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
@@ -30,11 +30,12 @@ export class Newest {
     return view.questions.filter((q) => q.new && !this.seen.has(q.question)).length;
   }
 
-  draw(view: View, up: boolean): void {
-    const { ctx } = this;
-    this.node.hidden = !up;
+  draw(view: View, tab: string): void {
+    const { ctx } = this, up = tab === "work";
+    const told = (ctx.asking.from ?? "work") === tab ? givenNode(ctx) : [];
+    this.node.hidden = !up && told.length === 0;
     const newest = view.questions.at(-1);
-    const stands = [ctx.asking.gone, ctx.asking.given !== null, newest !== undefined].join();
+    const stands = [told.length, newest !== undefined].join();
     window.clearTimeout(this.late);
     if (up && this.node.isConnected && this.stands !== "" && stands !== this.stands) {
       this.since ??= ctx.press.now();
@@ -45,14 +46,14 @@ export class Newest {
     this.stands = up ? stands : "";
     if (this.row) this.watch.unobserve(this.row.node);
     this.row = null;
-    const rows = givenNode(ctx);
-    if (newest) {
+    const rows = told;
+    if (up && newest) {
       const top = el("div", "newest-question");
       top.append(questionRow(ctx, newest, view));
       if (view.questions.length > 1) top.append(this.all(view.questions.length));
       rows.push(top);
       this.row = { node: top, news: view.questions.filter((q) => q.new).map((q) => q.question) };
-      if (up && this.fresh(view) > 0) this.watch.observe(top);
+      if (this.fresh(view) > 0) this.watch.observe(top);
     }
     this.node.replaceChildren(...rows);
   }

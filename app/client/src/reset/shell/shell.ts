@@ -67,7 +67,7 @@ export class Shell {
 
   constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, private readonly art: Art,
     send: Server["feedback"], account: AccountServer, pages: readonly ScreenRow[] = [], clock: () => number = () => performance.now()) {
-    const asking = this.asking = new Asking(() => this.ctx.done());
+    const asking = this.asking = new Asking(() => this.ctx.done(), () => this.ctx.visited.tab);
     this.rows = screens(asking, (view, ends) => this.ctx.fits(view, ends), this.past, pages, (ctx) => homeScreen(ctx, this.frame));
     const press = new Press(clock);
     this.ctx = {
