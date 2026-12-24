@@ -764,6 +764,7 @@
 {"field": "scope", "phrase": "feeding a place that is outside", "kind": "state", "ids": ["o_go_on"]}
 {"field": "scope", "phrase": "fell_timber", "kind": "card", "ids": ["iii-1/fell_timber"]}
 {"field": "scope", "phrase": "fell_long_poles", "kind": "card", "ids": ["ii-4/fell_long_poles"]}
+{"field": "scope", "phrase": "walk_snares", "kind": "card", "ids": ["i-1/walk_snares"]}
 {"field": "scope", "phrase": "fetch_charwood", "kind": "card", "ids": ["ii-4/fetch_charwood"]}
 {"field": "scope", "phrase": "fever's worst", "kind": "when", "ids": ["thin_still"]}
 {"field": "scope", "phrase": "field", "kind": "when", "ids": ["choir_work=field"]}
