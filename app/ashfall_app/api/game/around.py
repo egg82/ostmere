@@ -81,7 +81,15 @@ class Skill(Wire):
     level: int
     top: int
     now: Motion
-    """Experience, in the same units as a store."""
+    """Experience in thousandths of a hand-second, stopping at the next level."""
+    level_from: Units
+    """Where this level began, in the same units."""
+    level_to: Units | None
+    """None at the top."""
+    brings: Words | None
+    """What the next level brings, or that there is none."""
+    raised_by: list[Id]
+    """The cards on screen that raise it."""
 
 
 class Guard(Wire):

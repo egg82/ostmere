@@ -10,6 +10,7 @@ import { CardRow } from "../work/card";
 import { Looked } from "../work/looked";
 import { Looking } from "./looking";
 import { personRow } from "./person";
+import { SkillList } from "./skills";
 import { Townsfolk } from "./townsfolk";
 
 /** The id the town's page goes by. */
@@ -30,7 +31,7 @@ function section(word: Word): Section {
 }
 
 /** `toDay` opens the mix editor on somebody's day, where the page stands somewhere that can show it. */
-export function placePage(ctx: ScreenContext, id: string, toDay?: (owner: string) => void): Screen {
+export function placePage(ctx: ScreenContext, id: string, toDay?: (owner: string) => void): Screen & { showSkill(id: string): void } {
   return new PlacePage(ctx, id, toDay);
 }
 
@@ -54,23 +55,30 @@ class PlacePage implements Screen {
   private buttons = new Map<string, { node: HTMLButtonElement }>();
   private shown: View | null = null;
   private readonly townsfolk: Townsfolk | null;
+  private readonly skills: SkillList | null;
 
   constructor(private readonly ctx: ScreenContext, private readonly id: string, private readonly toDay?: (owner: string) => void) {
     this.picture = new Looking(ctx);
     this.storeGroup = new StoreGroup(ctx);
     this.looked = new Looked(ctx);
     this.townsfolk = id === TOWN ? new Townsfolk(ctx, TOWN) : null;
+    this.skills = id === TOWN ? new SkillList(ctx) : null;
     this.stores.body.className = "stores-panel";
     this.stores.body.append(this.storeGroup.node);
     this.cards.body.append(this.cardList);
     this.node.append(this.title, this.became, this.picture.node, this.way.box, this.days, this.past.box, this.people.box,
       this.stores.box, this.counts, this.cards.box, this.decided.box);
+    if (this.skills) this.stores.box.after(this.skills.node);
     window.setTimeout(this.tick, TICK_MS);
   }
 
   left(): void {
     this.looked.left();
     this.storeGroup.left();
+  }
+
+  showSkill(id: string): void {
+    this.skills?.show(id);
   }
 
   draw(view: View): void {
@@ -83,6 +91,7 @@ class PlacePage implements Screen {
     const held = view.stores.filter((s) => (s.at_place?.id ?? TOWN) === id);
     this.storeGroup.draw("", false, held, view);
     this.part(this.stores, held.length > 0);
+    this.skills?.draw(view);
     this.counts.replaceChildren(...(at?.counts ?? []).map((t) => el("li", "", t)));
     this.counts.hidden = this.counts.childElementCount === 0;
     this.drawCards(view);
