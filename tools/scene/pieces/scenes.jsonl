@@ -796,7 +796,19 @@
 {"record": "v-2/herd_ewe_lamp", "day": null, "night": "broken_horn", "fit": "near", "wants": "prints round the lamp by day"}
 {"record": "v-2/tahr_far", "day": "very_small", "night": null, "fit": "near", "wants": "a string of several, one behind another"}
 {"record": "v-2/cauk_heap", "day": [{"when": "stage:loose_cauk>=6", "state": "heap"}, {"when": "always", "state": "heap_left"}], "night": [{"when": "stage:loose_cauk>=6", "state": "heap"}, {"when": "always", "state": "heap_left"}], "fit": "best", "wants": null}
+{"record": "v-2/cross_gully", "piece": "maps", "day": "cross_gully", "night": "cross_gully", "fit": "near", "wants": "the map's own roads and scarps under the way"}
+{"record": "v-2/cross_ring", "piece": "maps", "day": "cross_ring", "night": "cross_ring", "fit": "near", "wants": "the map's own roads and scarps under the way"}
+{"record": "v-2/cross_rocks", "piece": "maps", "day": "cross_rocks", "night": "cross_rocks", "fit": "near", "wants": "the map's own roads and scarps under the way"}
+{"record": "v-2/hall_lamp_out", "piece": "leaded_lamp", "day": "pair", "night": "one_out", "fit": "near", "wants": "the hall's own two lamps where they hang"}
 {"record": "v-2/cairn_north", "day": "blanket", "night": "blanket", "fit": "best", "wants": null}
+{"record": "v-2/cairn_stones", "piece": "cut_stones", "day": "against", "night": "against_lit", "fit": "near", "wants": "the stones leaning on the cairn, the light falling from its lamp"}
+{"record": "v-2/home_sled", "piece": "carts_and_sleds", "day": "sled_blanket", "night": "sled_blanket", "fit": "near", "wants": "a blanket that falls over the sides of the sled"}
+{"record": "v-2/home_fire", "piece": "long_fire", "day": "hot_ash", "night": "alight", "fit": "best", "wants": null}
+{"record": "v-2/home_ash", "piece": "long_fire", "layer": "ground", "day": "scorched", "night": "scorched", "fit": "near", "wants": "the ground's own grass burnt off at the edge"}
+{"record": "v-2/smoke_up", "piece": "thin_smoke", "day": "thin_still", "night": "thin_still", "fit": "best", "wants": null}
+{"record": "v-2/last_peg", "piece": "tally_boards", "day": [{"when": "lamp_peg=blank", "state": "pegs"}, {"when": "always", "state": "named"}], "night": [{"when": "lamp_peg=blank", "state": "pegs"}, {"when": "always", "state": "named"}], "fit": "near", "wants": "letters that read as a word"}
+{"record": "v-2/road_low", "piece": "road_lamps", "day": [{"when": "lamps_gone>=12", "state": "twelve_unlit"}, {"when": "lamps_gone>=3", "state": "low_3"}, {"when": "lamps_gone>=2", "state": "low_2"}, {"when": "always", "state": "low_0"}], "night": [{"when": "lamps_gone>=12", "state": "twelve_unlit"}, {"when": "lamps_gone>=3", "state": "low_3"}, {"when": "lamps_gone>=2", "state": "low_2"}, {"when": "always", "state": "low_0"}], "fit": "near", "wants": "lamps with a small flame in the glass"}
+{"record": "v-2/town_low", "piece": null, "day": null, "night": null, "fit": "none", "wants": "the town's own lights drawn at a third of their light"}
 {"record": "v-3/lamp_house_walls", "day": [{"when": "walls_up>=4", "state": "stage_3"}, {"when": "walls_up>=2", "state": "stage_2"}, {"when": "always", "state": "stage_1"}], "night": [{"when": "walls_up>=4", "state": "stage_3"}, {"when": "walls_up>=2", "state": "stage_2"}, {"when": "always", "state": "stage_1"}], "fit": "best", "wants": null}
 {"record": "v-3/lamp_house", "day": "small_dark", "night": [{"when": "seen:B48", "state": "small_lit"}, {"when": "always", "state": "small_dark"}], "fit": "best", "wants": null}
 {"record": "v-3/great_shell", "day": "ash_hill", "night": null, "fit": "best", "wants": null}
