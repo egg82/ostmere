@@ -4,7 +4,7 @@ import type { DeviceSheet } from "../foot/device/sheet";
 import type { FeedbackSheet } from "../foot/feedback";
 import type { Asking } from "../questions/asking";
 import type { Lightings } from "../scene/lightings";
-import type { Sight } from "./sight";
+import type { Sight } from "../talk/sight";
 import type { Notes } from "../talk/notes";
 import type { Last } from "../work/last";
 import type { Actions } from "./actions";

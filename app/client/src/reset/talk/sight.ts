@@ -1,7 +1,7 @@
 // What the server says the page still owes, reported once it has been in the player's view (rulings 572a, 577): a line of talk and a
 // finished card's words alike. All that is remembered is the server's own answer, so what the next one still owes is reported again.
 import type { Wire } from "../../api/reset";
-import type { Actions } from "./actions";
+import type { Actions } from "../shell/actions";
 
 export type Owed = Wire["TalkLine"] | Wire["Ended"];
 

@@ -9,7 +9,7 @@ import { TOWN } from "../places/page";
 import { Visits } from "../places/visits";
 import { Lightings } from "../scene/lightings";
 import { Asking } from "../questions/asking";
-import { Sight } from "./sight";
+import { Sight } from "../talk/sight";
 import { Notes } from "../talk/notes";
 import type { Actions } from "./actions";
 import { AsItWas } from "./asitwas";
