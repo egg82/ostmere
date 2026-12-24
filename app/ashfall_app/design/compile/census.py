@@ -41,7 +41,7 @@ CARRIED = {
               "night.spot[].spot day.before.spot day.before.pose "
               "night.before.spot night.before.pose day night piece name day.with.* day.idle night.with.* night.idle guest",
     "scene": "id when until day night piece spot spot[].when spot[].spot takes_over fire_of with.* idle",
-    "screen": "id when lines beside.* plays at piece asset same_as ends keeps caption caption[].when caption[].caption",
+    "screen": "id when lines beside.card beside.store beside.skill beside.part plays at piece asset same_as ends keeps caption caption[].when caption[].caption",
     "bill": "id price joins leaves seasons pays order unpaid unpaid.sets.* unpaid.off unpaid.on unpaid.holds back sets.* after",
     "handover": "name kind at_b4", "pages": "place name name[].when name[].name opens picture picture[].when picture[].picture", "pictures": "picture name size views[].when views[].size states ash ash_over seats",
     "pieces": "id kind from pack file box cut credit parts[].pack parts[].file parts[].box parts[].cut",

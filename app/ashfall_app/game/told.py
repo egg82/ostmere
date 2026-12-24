@@ -21,6 +21,8 @@ class LinkTo(Enum):
     ROAD = "road"
     BOOK_PAGE = "book_page"
     SCREEN = "screen"
+    PART = "part"
+    """A part of a screen that a note stands beside: `mix`, `rules` or `coming`."""
 
 
 @dataclass(frozen=True)
@@ -121,12 +123,20 @@ class EndedView:
 
 
 @dataclass(frozen=True)
+class Beside:
+    """The thing a note stands beside. Nothing of the note's text is tapped for it, so it has no words."""
+
+    to: LinkTo
+    id: str
+
+
+@dataclass(frozen=True)
 class NoteView:
     """A note that nobody has dismissed (SC53)."""
 
     line: LineKey
     text: str
-    beside: Link | None
+    beside: Beside | None
     links: tuple[Link, ...]
 
 

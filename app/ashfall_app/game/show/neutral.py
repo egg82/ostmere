@@ -13,7 +13,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "P9c": ("scene.picture", "people", "places.picture", "faces", "town"),
     "P10": ("sounds",),
     "the close": ("end",),
-    "a field or words the sheets lack": ("sources that are effects", "a stage's waits", "links", "notes.beside", "questions.about",
+    "a field or words the sheets lack": ("sources that are effects", "a stage's waits", "links", "questions.about",
                                          "a setting's effect", "sections' headings", "screens but the first ones",
                                          "a crew's name, so its row"),
 }

@@ -59,6 +59,9 @@ def test_every_line_has_mains_words() -> None:
     texts = words()
     assert len(rows("lines")) > 60
     for line in rows("lines"):
+        if line["from"] == "new":
+            assert line["in"] == "screen", line["id"]   # main had no note beside a thing to take these from (567)
+            continue
         assert line["text"] == texts[line["from"].removeprefix("old:")], line["id"]
     for word in rows("ui-words"):
         many = word.get("plural", word["text"])   # main's word is the one said of any number but one

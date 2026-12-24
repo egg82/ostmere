@@ -2,7 +2,6 @@
 import { el, keyed, setText } from "../../ui/dom";
 import { heldAt, listed } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
-import { putNotes } from "../talk/notes";
 
 type Skill = View["skills"][number];
 
@@ -62,6 +61,6 @@ class SkillRow {
     const names = skill.raised_by.map((id) => view.cards.find((c) => c.card === id)!.name);
     this.cards.hidden = names.length === 0;
     setText(this.cards, names.length === 0 ? "" : ctx.word("skill_cards", { cards: listed(names) }));
-    putNotes(this.notes, ctx.notes.beside(ctx, view, "skill", skill.skill));
+    ctx.notes.put(this.notes, ctx.notes.beside(ctx, view, "skill", skill.skill));
   }
 }

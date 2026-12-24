@@ -85,8 +85,7 @@
     "text": "Each coat takes a day to dry.",
     "beside": {
      "to": "card",
-     "id": "c01",
-     "words": "coat"
+     "id": "c01"
     },
     "links": []
    },
@@ -95,8 +94,7 @@
     "text": "Nobody can open a store that's full. Use some first.",
     "beside": {
      "to": "store",
-     "id": "s01",
-     "words": "red paint"
+     "id": "s01"
     },
     "links": []
    },
@@ -105,8 +103,7 @@
     "text": "A question keeps. Come back to it when you like.",
     "beside": {
      "to": "question",
-     "id": "q3",
-     "words": "question"
+     "id": "q3"
     },
     "links": []
    },

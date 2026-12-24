@@ -64,8 +64,7 @@
     "text": "Each coat takes a day to dry.",
     "beside": {
      "to": "card",
-     "id": "c01",
-     "words": "coat"
+     "id": "c01"
     },
     "links": []
    },

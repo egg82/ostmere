@@ -1,5 +1,5 @@
 """The static checks of the requirements, each a pass over the catalogue that names what is wrong. The compile runs them all."""
-from collections.abc import Iterator, Mapping
+from collections.abc import Collection, Iterator, Mapping
 from fractions import Fraction
 from itertools import product
 
@@ -11,17 +11,20 @@ from ..effects import PersonTarget, StateTarget
 from ..evaluate import first, holds
 from ..ids import OPENING, PLAYER, StateId
 from ..records import StateKind
+from ..sides import parts
 from . import checks_names
 from .released import Row, kept, newcomers
 
 RULED = {"iv-1 gap 49": "game:mark", "iii-6 gap 24": "game:furthest_paces"}
 """EN14: what each gap ruled the game's to keep, and the state that keeps it."""
+BESIDE = ("card", "store", "skill", "part")
+PARTS = ("mix", "rules", "coming")
 
 
 def problems(made: Catalogue, released: Mapping[str, Row], joins: frozenset[str] = frozenset()) -> tuple[str, ...]:
     return (*checks_names.names(made), *checks_names.given(made), *checks_names.reached(made), *ruled(made), *counted(made), *hurt(made), *whole(made),
             *queued(made), *kept(made, released),
-            *newcomers(made, released, joins), *worded(made), *stood(made))
+            *newcomers(made, released, joins), *worded(made), *stood(made), *besides(made))
 
 
 def ruled(made: Catalogue) -> Iterator[str]:
@@ -47,6 +50,23 @@ def stood(made: Catalogue) -> Iterator[str]:
             yield f"{beat.id}: seats {beat.seats}, which is no row of {beat.backdrop}"
         if beat.backdrop != "town" and beat.backdrop in pictures and not (beat.seats or pictures[beat.backdrop]):
             yield f"{beat.id}: its backdrop {beat.backdrop} has no seats"
+
+
+def besides(made: Catalogue) -> Iterator[str]:
+    """What a note stands beside is one thing, and it is there (SC53)."""
+    skills = {s.id.removeprefix("skill:") for s in made.screens if s.kind == "ui-words" and s.id.startswith("skill:")}
+    there: Mapping[str, Collection[str]] = {"card": made.cards, "store": made.stores, "skill": skills, "part": PARTS}
+    for record in made.screens:
+        if record.kind != "screen" or "beside" not in record.fields:
+            continue
+        given = parts(record.fields["beside"])
+        name = f"{record.stretch}/{record.id.rpartition('/')[2]}"
+        if len(given) != 1 or not set(given) <= set(BESIDE):
+            yield f"{name}: beside is not exactly one of card, store, skill and part"
+            continue
+        (kind, named), = given.items()
+        if named not in there[kind]:
+            yield f"{name}: beside names {kind} {named}, which isn't there"
 
 
 def counted(made: Catalogue) -> Iterator[str]:

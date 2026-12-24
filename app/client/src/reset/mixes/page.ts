@@ -40,6 +40,7 @@ export class MixPage implements Screen {
   private readonly dock;
   private readonly twice;
   private readonly rules;
+  private readonly ruleNotes = el("div", "rule-notes");
   private now: Editing | null = null;
   private owner = "";
   private chosen: Ref | null = null;
@@ -73,7 +74,7 @@ export class MixPage implements Screen {
     });
     this.rules = ruleList(ctx);
     this.said.setAttribute("role", "status");
-    this.body.append(this.notice, this.twice.node, this.sheet.node, this.grid.node, this.tools.node, this.rules.node);
+    this.body.append(this.notice, this.twice.node, this.sheet.node, this.grid.node, this.tools.node, this.rules.node, this.ruleNotes);
     this.node.append(this.title, this.head.node, this.bar.node, this.body, this.effect.node, this.said, this.dock.node);
   }
 
@@ -222,6 +223,7 @@ export class MixPage implements Screen {
     this.grid.draw(tiles.map((t, i) => ({ ...t, full: full[i] ?? null, gave: gave?.get(keyOf(t.ref)) ?? 0 })), key, label);
     this.tools.draw(now, label);
     this.rules.draw(view, day);
+    ctx.notes.put(this.ruleNotes, this.rules.node.hidden ? [] : ctx.notes.beside(ctx, view, "part", "rules"));
     const limit = now.showing.kind === "store" ? now.showing.store : null;
     this.effect.draw({ view, after, waiting: this.forecast.waiting, full: full.filter((f) => f !== null), limit });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);
