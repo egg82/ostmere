@@ -44,7 +44,7 @@ body.playing.instant #front { transition: none; }   /* a reload resumes at once:
 /* "I have a code" and "I have recovery words" (index.html #have, begin.ts): plain links under Begin that open plain fields */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #have { width: min(22rem, 100%); display: flex; flex-direction: column; align-items: center; gap: .1rem; color: var(--ink); }
-#have summary { padding: .4rem .3rem; cursor: pointer; list-style: none; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }   /* the padding is the 24 px tap */
+#have summary { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 .3rem; cursor: pointer; list-style: none; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
 #have summary::-webkit-details-marker { display: none; }
 #have summary:hover, #have summary:focus-visible, #have details[open] summary { color: var(--ink-hi); outline: none; }
 #old-notice p { margin: .35rem 0 0; color: var(--ink-dim); }
