@@ -206,6 +206,7 @@
 {"id": "less_share", "kind": "button", "text": "Less {card}", "where": "mix editor, screen reader", "serves": "SC37 SC38 SC39", "from": "new"}
 {"id": "more_share", "kind": "button", "text": "More {card}", "where": "mix editor, screen reader", "serves": "SC37 SC38 SC39", "from": "new"}
 {"id": "type_share", "kind": "button", "text": "Share of {card}", "where": "mix editor, screen reader", "serves": "SC37 SC38 SC39", "from": "new"}
+{"id": "share_evenly", "kind": "button", "text": "Share evenly", "where": "mix editor", "serves": "SC38", "from": "new"}
 {"id": "delete_mix", "kind": "button", "text": "Delete mix", "where": "mix editor", "serves": "SC37 SC38 SC39", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.delete"}
 {"id": "goal", "kind": "heading", "text": "Goal", "where": "head and stores", "serves": "SC44 SC45 SC46", "from": "new"}
 {"id": "season", "kind": "heading", "text": "Season", "where": "head and stores", "serves": "SC44 SC45 SC46", "from": "new"}
