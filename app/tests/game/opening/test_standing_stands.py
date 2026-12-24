@@ -136,3 +136,11 @@ def test_standing_is_no_stage_of_the_cards_face() -> None:
     assert after.stage == before.stage
     assert CardChange.NEW_STAGE not in after.changes
     assert card_looks(later, made(), (POT,))[POT].stage == seen[POT].stage
+
+
+def test_the_economy_stops_as_a_card_stands_for_the_story_to_look() -> None:
+    save = on(with_the_hearth(pair(PLAYS[0])[1]), POT)
+    older = replace(save, economy=replace(save.economy, cards={**save.economy.cards, POT: CardState()}))
+    step = Seam().run(older.economy, made(), facts_of(older, made(), Seam()), older.economy.time + HOUR, older.seed, made().settles_by)
+    assert step.stopped and step.economy.time == older.economy.time
+    assert (Fact.STAGE, POT) in step.changed

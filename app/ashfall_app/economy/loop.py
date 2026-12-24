@@ -93,6 +93,8 @@ class Loop:
         """One of the `watched` counts has changed, for the story to see before anything else moves."""
         self.stood: tuple[Name, ...] = ()
         """The stages of the standing cards that hands have come to since the loop began. The loop's own facts have them already."""
+        self._looked = 0
+        """How many of `stood` a `run` has stopped for."""
         self.left: tuple[Name, ...] = ()
         """Who has gone out on what since the facts were read. The loop's own facts have it already."""
         self._last: tuple[object, Instant] | None = None
@@ -155,7 +157,8 @@ class Loop:
             at = self.now()
             if seen is not None:
                 seen(at)
-            if self.stood and watched is not None:
+            if watched is not None and len(self.stood) > self._looked:
+                self._looked = len(self.stood)
                 return None
             self.turned = any(self.live.counts[state] != value for state, value in before.items())
             if self.turned:
