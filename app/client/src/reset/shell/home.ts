@@ -24,6 +24,8 @@ export interface TabContext extends ScreenContext {
   toDay(owner: string): void;
   /** The mixes as they were left, not saved. */
   readonly drafts: Drafts;
+  /** Over everything else in a wide page's panel (frame/frame.ts). */
+  readonly lead: HTMLElement;
   /** The tab's screen has turned to another of its pages, or looked at something: its count and where the player is. */
   recount(): void;
 }
@@ -92,7 +94,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   let view: View | null = null;
   let on: TabRow["id"] | null = null;
   const tabs = TABS.map((row) => tabButton(row, () => { if (!node.isConnected) { ctx.toTab(row.id); return; } if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
-  const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount };
+  const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount, lead: frame.lead };
   nav.append(...tabs.map((t) => t.button));
   node.append(newest.node, notes, talk.node, page, back.node);
   frame.control(node, page, nav, foot.node);

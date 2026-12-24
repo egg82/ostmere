@@ -2,6 +2,7 @@
 // their places (SC24).
 import { el, keyed } from "../../ui/dom";
 import { dayEntry } from "../mixes/entry";
+import { wide } from "../frame/scroll";
 import type { Tab, TabContext } from "../shell/home";
 import type { View } from "../shell/screen";
 import { counter } from "./count";
@@ -9,7 +10,6 @@ import { Deck } from "./deck";
 import type { Card } from "./facts";
 import { Looked, newsOf } from "./looked";
 import { queueList } from "../queue/list";
-import { queuePlan } from "../queue/plan";
 
 const TICK_MS = 30_000;
 
@@ -24,10 +24,11 @@ export function workPage(ctx: TabContext): Tab {
   const standing = el("nav", "standing");
   const day = dayEntry(ctx, ctx.drafts, ctx.toDay);
   const queue = queueList(ctx);
-  const plan = queuePlan(ctx);
   const count = counter(ctx, () => { if (node.isConnected && shown) draw(shown); });
   const dayNotes = el("div", "day-notes");
-  node.append(day.node, dayNotes, queue.node, plan.node, ...deck.boxes, empty, standing);
+  const dayRow = el("div", "day-row");
+  dayRow.append(day.node, dayNotes);
+  node.append(dayRow, queue.node, ...deck.boxes, empty, standing);
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
 
@@ -46,11 +47,12 @@ export function workPage(ctx: TabContext): Tab {
     const steady = deck.draw(view);
     empty.textContent = deck.boxes.every((box) => box.hidden) ? ctx.word("work_empty") : "";
     empty.hidden = empty.textContent === "";
+    const over = wide() ? ctx.lead : node;   // a wide page has it over everything in the panel, as today's hands row
+    if (dayRow.parentNode !== over) over.prepend(dayRow);
     day.draw(view);
     ctx.notes.put(dayNotes, day.node.hidden ? [] : ctx.notes.beside(ctx, view, "part", "mix"));
     queue.draw(view);
     if (opening && view.queued.every((q) => q.kind === "run" && deck.row(q.card))) queue.node.hidden = true;   // their cards say it
-    plan.draw(view);
     drawStanding(ctx, view, standing, places);
     steady();
     count(view);

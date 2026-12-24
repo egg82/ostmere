@@ -31,6 +31,8 @@ export class Frame {
   /** The home screen, with its tabs and its foot. They are in it in one column, and in the rail on a wide page. */
   private home: { node: HTMLElement; page: HTMLElement; tabs: HTMLElement; foot: HTMLElement } | null = null;
   private screen: HTMLElement | null = null;
+  /** What the work tab puts over the head's parts, on a wide page. It is up with that tab alone. */
+  readonly lead = el("div", "panel-lead");
   private scene: HTMLElement | null = null;
   /** Whose picture is up in the middle, once one has been drawn. */
   private place: string | null = null;
@@ -53,7 +55,7 @@ export class Frame {
   fill(goal: HTMLElement, over: readonly HTMLElement[], top: readonly HTMLElement[]): void {
     this.left.prepend(goal);
     this.head.append(...over);
-    this.panel.prepend(...top);
+    this.panel.prepend(this.lead, ...top);
   }
 
   /** The foot stands under `page`, the tabs last. */
@@ -114,6 +116,7 @@ export class Frame {
     this.seat(home);
     const tab = home && !this.telling ? this.ctx.visited.tab ?? "work" : "work";
     this.node.dataset["tab"] = WIDE_TABS.includes(tab) ? tab : "cards";   // as today's stylesheet names them
+    this.lead.hidden = !home || tab !== "work";
     this.drawBeside(view, place);
     // in one column the strip is the opening's room over the cards
     this.strip.node.hidden = !wide() && (tab !== "work" || !home || view.opened === null);

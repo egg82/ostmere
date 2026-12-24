@@ -72,14 +72,14 @@ assert.deepEqual([running("x1"), start("x1").getAttribute("aria-disabled")], [fa
 
 const day = { ...base.days[0]!, active: null };
 const above = (): boolean => {
-  const all = p.root.querySelector(".work-page")!.children, bar = all.findIndex((n) => n.classList.contains("to-day"));
-  assert.equal(all[bar]!.hidden, false, "there is a way to a first mix");
+  const all = p.root.querySelector(".work-page")!.children, bar = all.findIndex((n) => n.classList.contains("day-row"));
+  assert.equal(all[bar]!.querySelector(".to-day")!.hidden, false, "there is a way to a first mix");
   return bar < all.findIndex((n) => n.classList.contains("work-group"));
 };
 p = await up(at([{}], { days: [day] }));
-const first = (): boolean => p.root.querySelector(".to-day")!.classList.contains("first");
+const first = (): boolean => p.root.querySelector(".to-day .offer-both") !== null;
 assert.deepEqual([above(), first()], [true, true], "no mix was ever made: the way to one is a button over the cards");
 send(p, at([{}], { days: [day], mixes: [base.mixes[0]!] }));
 assert.deepEqual([above(), first()], [true, false], "with one it is the day");
 p = await up(at([{}], { days: [day], opened: null }));
-assert.deepEqual([above(), first()], [true, false]);
+assert.deepEqual([above(), first()], [true, true], "after the opening too, while there is none");
