@@ -63,9 +63,9 @@ function row(ctx: ScreenContext, view: View, page: Chapter["pages"][number], isN
 
 /** Newest first, so what was last written is at the top. */
 function pageList(ctx: ScreenContext, view: View, chapter: Chapter, unread: ReadonlySet<string>, moves: Moves): HTMLElement {
-  const empty = EMPTY[chapter.part];
-  if (chapter.pages.length === 0 && empty !== null) return el("p", "book-empty", ctx.word(empty));
-  const list = el("ol", "book-list");
+  const empty = EMPTY[chapter.part], hand = chapter.part === "journal" ? " hand" : "";   // as its pages (leaf.ts)
+  if (chapter.pages.length === 0 && empty !== null) return el("p", `book-empty${hand}`, ctx.word(empty));
+  const list = el("ol", `book-list${hand}`);
   list.append(...[...chapter.pages].reverse().map((p) => row(ctx, view, p, unread.has(p.page), moves)));
   return list;
 }
