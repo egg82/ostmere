@@ -118,3 +118,9 @@ def test_the_evening_is_told_over_what_came_up_as_it_landed() -> None:
     assert got.scene is not None and got.scene.picture is not None
     assert set(THINGS) <= set(things(got.scene.picture))
     assert got.scene.picture.light is Light.DUSK
+
+
+def test_whom_the_scene_only_hears_is_not_in_its_picture() -> None:
+    made_ = book("a")
+    heard = replace(made_, beats={k: replace(v, heard=(ANN,)) for k, v in made_.beats.items()})
+    assert [f.person for f in told(heard, unread(heard)).figures] == [PLAYER, BOB]

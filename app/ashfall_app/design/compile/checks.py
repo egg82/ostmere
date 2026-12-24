@@ -36,13 +36,16 @@ def ruled(made: Catalogue) -> Iterator[str]:
 
 
 def stood(made: Catalogue) -> Iterator[str]:
-    """`seats` names a row of its picture, and every backdrop but the town has one (ruling 565)."""
+    """`seats` names a row of its picture, and every backdrop but the town has one (ruling 565). `heard` is of the `who`."""
     pictures = {s.id: s.fields.get("seats") for s in made.screens if s.kind == "pictures"}
     rows = {(s.fields["picture"], s.id) for s in made.screens if s.kind == "spots"}
     for name, spot in pictures.items():
         if spot is not None and (name, spot) not in rows:
             yield f"{name}: seats {spot}, which is no row of it"
     for beat in made.beats.values():
+        for person in beat.heard:
+            if person not in beat.who:
+                yield f"{beat.id}: heard {person}, who is not in its who"
         if beat.seats is not None and (beat.backdrop, beat.seats) not in rows:
             yield f"{beat.id}: seats {beat.seats}, which is no row of {beat.backdrop}"
         if beat.backdrop != "town" and beat.backdrop in pictures and not (beat.seats or pictures[beat.backdrop]):

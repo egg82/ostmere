@@ -2,6 +2,8 @@
 own goes first), and in the town next to somebody. Only in that scene's picture."""
 from dataclasses import replace
 
+import pytest
+
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.source import Json
 from ashfall_app.design.conditions import ALWAYS, Case, Fact, Name, Value
@@ -87,3 +89,21 @@ def test_nobody_in_the_town_has_a_spot_and_nobody_is_drawn() -> None:
 def test_the_places_own_page_does_not_change() -> None:
     catalogue = made(ANN, CAT, pages=[{"place": "den", "name": "Den", "opens": "always", "picture": "den"}])
     assert where(catalogue, page="den") == {"cat": (300, 300)}
+
+
+@pytest.mark.parametrize(("who", "heard", "drawn_there"), [
+    ("ann bob", "bob", {"ann", "cat"}),  # given no seat
+    ("ann cat", "cat", {"ann"}),  # nor drawn at a spot of their own
+])
+def test_whom_a_scene_only_hears_is_not_drawn_in_its_picture(who: str, heard: str, drawn_there: set[str]) -> None:
+    catalogue = made(ANN, BOB, CAT)
+    staged = Staged(tuple(PersonId(p) for p in who.split()), heard=(PersonId(heard),))
+    seen = drawn(catalogue, facts_of(catalogue, {(Fact.OPENED, s): True for s in STRETCHES}), "den", Light.DAY, staged=staged)
+    assert seen is not None and {f.person for f in seen.figures} == drawn_there
+
+
+def test_nor_at_their_spot_where_the_scene_is_told_over_the_town() -> None:
+    catalogue = made(ANN, BOB)
+    seen = drawn(catalogue, facts_of(catalogue, {(Fact.OPENED, s): True for s in STRETCHES}), "town", Light.DAY,
+                 staged=Staged((PersonId("ann"), PersonId("bob")), heard=(PersonId("bob"),)))
+    assert seen is not None and [f.person for f in seen.figures] == ["ann"]

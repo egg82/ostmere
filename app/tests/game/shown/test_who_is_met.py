@@ -192,3 +192,12 @@ def test_whoever_asks_is_met_once_the_question_is_opened():
         [question] = got.questions
         assert leaks(got, now, made) == [] and (BOB in may(now, made).people) is bool(asks)
         assert question.asks == asks and ((Named.PERSON, "bob") in got.names) is bool(asks)
+
+
+@pytest.mark.parametrize(("line", "met"), [(nothing, False), (line_said, True)], ids=["only-heard", "spoke"])
+def test_whom_a_read_scene_only_hears_is_met_by_a_line_of_theirs_alone(line: Callable[[Save], Save], met: bool):
+    made = game()
+    made = replace(made, beats={**made.beats, BeatId("B2"): replace(made.beats[BeatId("B2")], heard=(BOB,))})
+    save = line(scene_read(begun(made)))
+    got = view(save, made)
+    assert (BOB in may(save, made).people) is met and ((Named.PERSON, "bob") in got.names) is met and leaks(got, save, made) == []

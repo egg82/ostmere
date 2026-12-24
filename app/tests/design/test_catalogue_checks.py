@@ -173,3 +173,12 @@ def test_what_a_note_stands_beside_is_one_thing_that_is_there(beside: dict[str, 
     screens = tuple(replace(s, fields={**s.fields, "beside": beside}) if (s.kind, s.id) == ("screen", "crafting_top") else s
                     for s in made.screens)
     assert problem in found(checks.besides, replace(made, screens=screens), "crafting_top")
+
+
+def test_heard_is_of_the_scenes_who() -> None:
+    made = compiled()
+    beat = next(b for b in made.beats.values() if b.heard)
+    other = next(p for p in made.people if p not in beat.who)
+    planted = replace(made, beats={**made.beats, beat.id: replace(beat, heard=(*beat.heard, other))})
+    assert found(checks.stood, planted, str(beat.id))
+    assert not list(checks.stood(made))

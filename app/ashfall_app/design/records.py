@@ -117,6 +117,8 @@ class Beat:
     """What the bill of the season that this scene turns waits for. None: it is taken at the turn."""
     seats: str | None = None
     """The spot of its backdrop for those of `who` who have none there; None: the picture's own."""
+    heard: tuple[PersonId, ...] = ()
+    """Those of `who` whom the scene only hears: they aren't drawn for it, and only a line of theirs meets them (SC52)."""
 
 
 class Slot(Enum):

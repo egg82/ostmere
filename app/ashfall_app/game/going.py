@@ -28,8 +28,10 @@ class Gone:
 
 def go(save: Save, catalogue: Catalogue, to: int, seam: Seam, stop: Stop | None = None) -> Gone:
     """Up to `to` and through all that happens at it, a dawn included. At one instant it is what finishes, then the dawn, then what
-    begins. A `to` before the save's own time is read as that. `stop` is asked after each step, so some of the way is always made."""
-    to, finished = max(to, save.economy.time), list[Finished]()
+    begins. A `to` before the save's own time is read as that. `stop` is asked after each step once time has moved, so some
+    of the way is always made."""
+    start, finished = save.economy.time, list[Finished]()
+    to = max(to, start)
     save = landed(settled(save, catalogue, seam), catalogue, seam)
     while True:
         due = next_dawn(save.calendar)
@@ -40,7 +42,7 @@ def go(save: Save, catalogue: Catalogue, to: int, seam: Seam, stop: Stop | None 
             if due > to:
                 return Gone(save, tuple(finished), True)
             save = _dawned(save, catalogue, seam)
-        if stop is not None and stop():
+        if stop is not None and save.economy.time > start and stop():
             return Gone(save, tuple(finished), False)
 
 

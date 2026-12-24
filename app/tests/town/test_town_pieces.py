@@ -1,14 +1,17 @@
 """SC57, SC58 and SC71: what stands in a picture, and what the town is called."""
+from dataclasses import replace
 from typing import Any
 
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.evaluate import first
-from ashfall_app.design.sides import words
+from ashfall_app.design.sides import listed, words
 from ashfall_app.game.calendar import Calendar
 from ashfall_app.game.drawn import Layer, Light, PieceView
 from ashfall_app.game.town import light_at, town_name
+from ashfall_app.game.town.pieces import drawn_as, shown
 from tests.design.design_sheets import compiled
 from tests.town.sheets import Json, facts, look, one, person, shows, side, spot, thing, things, town
 
@@ -31,6 +34,28 @@ def test_one_that_takes_over_hides_the_older_while_it_holds() -> None:
     made = town(spots=SPOTS, scene=[thing("thatch", "yard"),
                                     thing("char", "yard", "seen:fire", stretch="i-2", takes_over=["thatch"])])
     assert (things(made), things(made, seen__fire=True)) == (["thatch"], ["char"])
+
+
+def test_one_that_is_itself_held_back_goes_on_holding_the_older_back() -> None:
+    made = town(spots=SPOTS, scene=[thing("fog", "yard"),
+                                    thing("thin", "yard", "seen:wind", takes_over=["fog"]),
+                                    thing("thinner", "yard", "seen:sun", stretch="i-2", takes_over=["thin"])])
+    assert things(made, seen__sun=True) == ["fog", "thinner"]
+    assert things(made, seen__wind=True, seen__sun=True) == ["thinner"]
+    assert things(made, seen__wind=True) == ["thin"]
+
+
+def test_the_real_chains_leave_only_the_newest_drawn() -> None:
+    made = compiled()
+    drawings = drawn_as([s for s in made.screens if s.kind == "scene"], [s for s in made.screens if s.kind == "scenes"])
+    records = {s.id: s for s in drawings}
+    newer = {name: [str(older) for older in listed(r.fields.get("takes_over"))] for name, r in records.items()}
+    chains = [(a, b, c) for a in newer for b in newer[a] for c in newer[b]]
+    assert chains
+    for chain in chains:
+        held = [replace(records[n], when=ALWAYS, fields={"piece": n} | {k: v for k, v in records[n].fields.items() if k != "until"}) for n in chain]  # some have no art yet
+        side = next(s for s in ("day", "night") if records[chain[0]].fields.get(s))
+        assert list(shown(facts(made), side, held)) == [chain[0]]
 
 
 def test_it_stands_at_its_spot_and_a_lower_one_is_drawn_over() -> None:

@@ -152,7 +152,7 @@ def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int
     finished = loop.run(to, watched, seen)
     if finished and finished.last and (state := state_of(loop.economy, finished.card)).chances:
         loop.economy, finished = rolled(loop.economy, catalogue.cards[finished.card], state, finished, seed)
-    stopped = finished is not None or loop.turned or bool(loop.sets or loop.afresh)
+    stopped = finished is not None or loop.turned or bool(loop.sets or loop.afresh) or watched is not None and bool(loop.stood)
     return replace(_step(loop, before, facts, finished, (*loop.afresh, *loop.left)), sets=loop.sets, stopped=stopped)
 
 
@@ -160,7 +160,7 @@ def _step(loop: Loop, before: Mapping[StateId, Value], facts: Facts, finished: F
           changed: tuple[Name, ...] = (), moved: Mapping[StoreId, int] | None = None, piled: Mapping[StoreId, int] | None = None) -> Step:
     """`changed` beside the counts that came out different."""
     names = {(Fact.STATE, str(s)) for s, v in loop.live.counts.items() if v != before[s] or v != facts.value((Fact.STATE, s))}
-    return Step(loop.economy, finished, frozenset((*names, *changed)), moved=moved or {}, piled=piled or {})
+    return Step(loop.economy, finished, frozenset((*names, *changed, *loop.stood)), moved=moved or {}, piled=piled or {})
 
 
 def dawn(economy: Economy, catalogue: Catalogue, facts: Facts, due: frozenset[Dawn], seed: int) -> Step:

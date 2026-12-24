@@ -57,7 +57,7 @@ def backdrop(d: Desk, scene: Scene) -> Picture | None:
     was, work = before(d.real, d.catalogue, d.seam, unread[unread.index(scene) + 1:])
     now = now_of(d.catalogue, was.story, Loop(was.economy, d.catalogue, work.facts).now())
     return drawn(d.catalogue, work.facts, beat.backdrop, _light(d, beat, work), replace(now, scene=beat.who, asked=(), built=()),
-                 told=d.facts, staged=Staged(beat.who, beat.seats))
+                 told=d.facts, staged=Staged(beat.who, beat.seats, beat.heard))
 
 
 def _light(d: Desk, beat: Beat, work: Working) -> Light:

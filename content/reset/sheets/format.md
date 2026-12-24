@@ -16,7 +16,7 @@ none of them met. Before that, a few players who always look in after the same g
 |---|---|---|
 | `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust), `closes`, `visits`, `drops_waiting`, `second_day`, `dark_until` |
 | `states.jsonl` | one thing the save remembers | `id`, `kind` (`flag`, `choice`, `count`), `values`, `start`, `about`; `rule` if it is worked out from other states, and `fixed` if it stops being; `odd`, `nightly`, `on_board`, `mark_of`, `ash`; `read_later` (stretch ids) |
-| `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says`, `repeats`, `clears`, `bill_from` |
+| `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says`, `repeats`, `clears`, `bill_from`, `heard` |
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `again`, `pick`, `serves` |
 | `play.jsonl` | one card | `id`, `who`, `when`, `stages`, `inputs`, `work_hh`, `skill`, `pays`, `outcomes`, `lands`, `again`, `takes_over`, `heat`, `crosses`, `street`, `hours_out`, `source` |
 | `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets`, `tap`, `struck` |
@@ -125,6 +125,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `light` is how the scene looks: `night`, `morning`, `day` or `dusk`. It follows the story, not the player's clock.
 - `who` is everyone there. Nobody else may speak in it. While a scene plays, the people in it are where its `picture` puts them, and
   everybody else is at their own spot in `people.jsonl`.
+- `heard` is a list of people in the beat's `who` whom the scene only hears, from somewhere else. They may speak in it and aren't drawn for it, and it counts as meeting only those who do speak.
 - Somebody who never gives a name has a `name` in `people.jsonl`, which is what the screen calls them.
 - `where` is a plain place name that the story reader prints. `picture` is for whoever draws it, and no player reads it.
 
@@ -161,6 +162,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 | `return` | the coming-home scene: an opener, what was finished while the player was away (`built:<card>`; nothing if nothing was), then what is waiting |
 
 In `chatter`, `nag`, `journal` and `screen` a line is said once whichever of its versions it was, and the same `seq` in two stretches is two lines. A version with no words doesn't count as said, unless it `sets` something: then it does that, shows nothing and is said. If the version picked has a number the game doesn't know yet, the line isn't said that day, and no other version is tried in its place: it is looked at again the next day.
+A line is said once it has been on screen, and not before. Where the player leaves with a scene unread, what waited behind it was never said: a finished card's words, a note and a `raid` line are kept until they have been on screen, and talk (`chatter`, `nag`) goes with its visit and can be picked again on a later one, if its `when` still holds.
 For `goal` and `built:`, the latest stretch that has any line for the slot speaks and the earlier ones don't. `return` works by
 `seq`: 1 is the opener, 2 what was finished, 3 what is waiting (a line for 2 plays with `{built}` empty if nothing was, and isn't shown if that leaves it no words), and a later stretch replaces only the ones it writes. A person's
 records in `people.jsonl` fall back: the latest stretch's are looked at first, in file order, and the first whose `when` holds is the one used.
@@ -426,7 +428,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stands a field for the game, and `check` holds it to its list.
 
 - `place` on a beat, an offer and a card is the page it belongs to. `backdrop` on a beat is the picture it plays in, and `picture` still says in words what is there. `name` on a picture that no page has is what a player who can't see it is told, and a page's picture goes by the page's name.
-- `seats` on a picture names the spot in it where those of a scene's `who` stand who have no spot of their own there, in the order of `who`, after anybody who is at that spot already. A beat may have a `seats` of its own, for a scene told at another spot of the picture. In the town there is none: they stand next to the player, as somebody who `follows` does, or next to the first of `who` who has a spot, where the player has none. The dead and whoever the scene only hears aren't drawn for it.
+- `seats` on a picture names the spot in it where those of a scene's `who` stand who have no spot of their own there, in the order of `who`, after anybody who is at that spot already. A beat may have a `seats` of its own, for a scene told at another spot of the picture. In the town there is none: they stand next to the player, as somebody who `follows` does, or next to the first of `who` who has a spot, where the player has none. The dead and whoever is in the beat's `heard` aren't drawn for it.
 - `views` on a picture is how much of it is shown: a list of `{"when", "size"}`, the first that holds, the last `always`. Each is its top left corner, in pixels, and it only ever grows. What stands past the view isn't drawn.
 - `ash` on a picture is the condition under which there can be ash in its air and on its ground. A picture without it has none. `ash` on the state `season` says how much is in the air in each season, as so many times what falls in the opening.
 - `ash_over` on a picture that is partly indoors is the part with open air: a list of left, top, right and bottom. Without it, all of the picture has.
@@ -470,7 +472,8 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - What a sound plays is said one way only: `missing: `, a `piece`, `same_as`, `"plays": "stop"`, or `"plays": "silence"` and none of the others.
   `same_as` is an earlier sound, as "<stretch>/<id>", never one that has a `same_as` itself. Its `asset` is what plays, by this record's own `when` and `plays`. One recording wanted by two records at once plays once.
   `keeps`, on a silence, lists the sounds it leaves playing. With none, it takes everything away.
-- `beside` on a `screen` record with `lines` is what the note is about, exactly one of `{"card"}`, `{"store"}`, `{"skill"}` and `{"part"}`. A part is `mix` (the button that makes or edits one), `rules` (the button that opens them) or `coming` (the line that says when something new comes). Without it, the note is about nothing on a page.
+- A `screen` record with neither `lines` nor `sound` has its words in `ui-words.jsonl`, in the row of the kind `screen` with the same `id`. With `beside` they are a note, shown once as any other. Without it they aren't: they stand at the row's `where` for as long as the record's `when` holds.
+- `beside` on a `screen` record that has words is what the note is about, exactly one of `{"card"}`, `{"store"}`, `{"skill"}` and `{"part"}`. A part is `mix` (the button that makes or edits one), `rules` (the button that opens them) or `coming` (the line that says when something new comes). Without it, the note is about nothing on a page.
 - `caption` on a sound says what is heard, for the few that tell the player something no line or picture says at the time. It shows once, as the sound starts, whether or not anything can be heard. It gives no more than the ear would, and never what it means.
   Of the `once` sounds that came to hold while the page was shut and still hold, only the last in the list is played. The others show their captions one after another, if they have one.
   It may be a list of `{"when", "caption"}`, first match first. A noise that tells nothing has none.

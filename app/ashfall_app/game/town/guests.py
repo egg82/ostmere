@@ -16,6 +16,8 @@ class Staged:
     who: tuple[PersonId, ...]
     seats: str | None = None
     """The beat's own `seats`; None: the picture's."""
+    heard: tuple[PersonId, ...] = ()
+    """Those of `who` who aren't drawn."""
 
 
 def dead(catalogue: Catalogue, facts: Facts, person: PersonId) -> bool:

@@ -10,12 +10,13 @@ from collections.abc import Callable, Sequence
 
 from PIL import Image, ImageDraw
 
-from draw import kit
+from draw import kit, parts as scenery
+from pieces import today
 from pieces.forms.covers import blown_cover, fog_covers, star_cover
 from pieces.forms.drawn import (
     blown, cracked, dunes, flame, fog, glow, loop, marks, over, painted, patch, plume, ridges, silhouettes, sky, speckle, trodden,
     wave)
-from pieces.ops import CLEAR, swap
+from pieces.ops import CLEAR, mul, swap
 from pieces.palette import INKS, RAMPS, Rgb
 from pieces.recipe import States
 
@@ -25,10 +26,18 @@ def clean_ground_ring(_: Sequence[Image.Image]) -> States:
     return {"patch": patch(56, 32, bare, 50, 3), "ring": patch(56, 32, bare, 120, 3, 0.55)}
 
 
+def wet_rail(state: str) -> Image.Image:
+    """The drying rail's own pixels (todays.toml's `opened_drying`), darkened and cooled, cut by the box its states share so
+    that the film stands where the rail does. A recipe's `today` calls it: it is at the scene's scale already."""
+    bare, drying = scenery.rack(), scenery.wood_drying()
+    drying.alpha_composite(bare)
+    made = {"bare": bare, "drying": drying}
+    return mul(made[state].crop(today.box(made)), 0.55, 0.6, 0.75)
+
+
 def wet_wood(_: Sequence[Image.Image]) -> States:
-    """A film to lay over the wall's own wood, and the drips off its foot."""
+    """The drips off the foot of wet wood."""
     rng = random.Random(4)
-    streak = [rng.randrange(60, 150) for _ in range(32)]
     drops = [(rng.randrange(32), rng.random()) for _ in range(6)]
 
     def drip(t: float) -> Image.Image:
@@ -38,7 +47,7 @@ def wet_wood(_: Sequence[Image.Image]) -> States:
             img.putpixel((x, y), (*INKS["frost"], 230))
             img.putpixel((x, max(y - 1, 0)), (*INKS["water"], 200))
         return img
-    return {"film": painted(32, 32, lambda x, y: ((22, 30, 42), streak[x]))} | loop("drips", drip)
+    return loop("drips", drip)
 
 
 def wet_ground(_: Sequence[Image.Image]) -> States:

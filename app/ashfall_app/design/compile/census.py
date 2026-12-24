@@ -18,7 +18,7 @@ CARRIED = {
     "carried": "keeps id to amount back leaves until",
     "beats": "id late when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
              "takes[].when takes[].what takes[].each takes[].amount takes[].leaves takes[].part.of takes[].part.share says repeats at_once waits_for "
-             "reopens[].when reopens[].card clears[].when clears[].scene clears[].states bill_from seats",
+             "reopens[].when reopens[].card clears[].when clears[].scene clears[].states bill_from seats heard",
     "offers": "id late when who place told holds pick again answers[].* change.until change.answers[].* left.sets.* left.soon "
               "left.cost.* left.gives[].when left.gives[].what left.gives[].each left.gives[].amount",
     "answer": "id card when counts sets.* cost.* cost[].when cost[].cost.* grey grey[].when grey[].line gives[].when "

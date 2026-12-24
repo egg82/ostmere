@@ -13,7 +13,7 @@ from ..page import Page
 def met(story: Story, page: Page, was: Story, catalogue: Catalogue, town: Picture | None) -> frozenset[PersonId]:
     """By one of four ways (rulings 521 and 549): a scene they are in has been read, a line of theirs has been said, a question of theirs
     has been opened, or the town's picture draws them now or has been on screen drawing them. `was` is `story` before the scenes nobody has read, and `town` the picture then."""
-    scenes = {who for beat in was.seen if beat in catalogue.beats for who in catalogue.beats[beat].who}
+    scenes = {who for beat in was.seen if (b := catalogue.beats.get(beat)) for who in b.who if who not in b.heard}
     asked = {who for offer in page.looked.questions if offer in catalogue.questions for who in catalogue.questions[offer].who}
     drawn = {f.person for f in town.figures} if town else set[PersonId]()
     return frozenset({PLAYER} | scenes | asked | _speakers(catalogue, _heard(story, page)) | page.looked.people | drawn)

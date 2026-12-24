@@ -1,8 +1,8 @@
 """The counts the goal stands beside: each scene that waits on a count and on nothing else."""
-from ...design.cards import AddTo, Card
-from ...design.conditions import Atom, Fact, Op
-from ...design.ids import StateId
-from .desk import Desk
+from ....design.cards import AddTo, Card
+from ....design.conditions import Atom, Fact, Op
+from ....design.ids import StateId
+from ..desk import Desk
 
 
 def counted(d: Desk) -> tuple[tuple[int, int], ...]:

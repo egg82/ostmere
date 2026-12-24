@@ -5,28 +5,28 @@ from dataclasses import replace
 from fractions import Fraction
 from itertools import accumulate
 
-from ...design.conditions import Atom, Condition, Fact
-from ...design.effects import CardTarget, Cause, Do, Effect, On, PersonTarget, StoreTarget
-from ...design.evaluate import holds
-from ...design.ids import EffectId, StateId, StretchId
-from ...design.parts.levels import Level
-from ...design.records import Slot
-from ...design.saying.words import digits
-from ...economy.limits.held import gone_out
-from ...economy.settling.spans import reaches
-from ...economy.skills.learning import SkillNow, skill_of, skills_now
-from ...economy.skills.tops import NEW, reach, speed, steps
-from ...economy.state import Learned
-from ...engine.core.ids import CardId, LineKey, SkillId, StoreId
-from ...engine.core.segments import Segment
-from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
-from ...story.lines import speaks
-from ..blanks import season_left
-from ..told import CampView, EndView, FeltView, SeasonView, Spoken, Voice
-from ..screen import SkillView, StoreView
-from ..views.choices import CardView
-from .desk import Desk
-from .kept import asked_skills
+from ....design.conditions import Atom, Condition, Fact
+from ....design.effects import CardTarget, Cause, Do, Effect, On, PersonTarget, StoreTarget
+from ....design.evaluate import holds
+from ....design.ids import EffectId, StateId, StretchId
+from ....design.parts.levels import Level
+from ....design.records import Slot
+from ....design.saying.words import digits
+from ....economy.limits.held import gone_out
+from ....economy.settling.spans import reaches
+from ....economy.skills.learning import SkillNow, skill_of, skills_now
+from ....economy.skills.tops import NEW, reach, speed, steps
+from ....economy.state import Learned
+from ....engine.core.ids import CardId, LineKey, SkillId, StoreId
+from ....engine.core.segments import Segment
+from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
+from ....story.lines import speaks
+from ...blanks import season_left
+from ...told import CampView, EndView, FeltView, SeasonView, Spoken, Voice
+from ...screen import SkillView, StoreView
+from ...views.choices import CardView
+from ..desk import Desk
+from ..kept import asked_skills
 
 
 def goal(d: Desk) -> str | None:
