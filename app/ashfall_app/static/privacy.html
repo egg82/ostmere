@@ -52,22 +52,26 @@
   never deleted automatically. If your browser does not come back for 400 days its sign-in lapses, so keep your recovery words if the
   game matters to you.</p>
   <p>An earlier game stood here before this one. If you played it, its saves are still on the server, though they can't be opened any more.</p>
-  <p>Your browser keeps a
-  couple of notes in its session storage so a page can reload cleanly after an update; they go when you close the tab.</p>
+  <p>Your browser keeps a couple of notes so a page can reload cleanly after an update; they go when you close the tab. It also keeps a few
+  choices made on that device, such as whether sound is on, and a mix you haven't saved yet. Those stay in the browser until you clear its
+  data for this site.</p>
 
   <h2>Moving to another device</h2>
   <p>A transfer code is eight characters, works once, and expires after ten minutes. Recovery words are four words, shown
   once. Both are stored only as scrambled values, so nobody, including whoever runs the game, can read them back. That also
   means lost recovery words cannot be looked up for you.</p>
+  <p>For each browser signed in to your account the server keeps what kind it is, such as "Firefox on Windows", when it signed in and when it
+  was last used. That is the list you see under "Another device".</p>
 
   <h2>Limits on abuse</h2>
-  <p>New accounts, new games, transfer codes and similar are limited so one visitor cannot flood the game. To count them the
-  server keeps a keyed scramble of your IP address (for IPv6, of your whole network), never the address itself. Each entry is
-  dropped once its hour, or less, has passed; old entries are cleared out whenever a new one is counted.</p>
+  <p>New accounts, new games, transfer codes and similar are limited so one visitor cannot flood the game. To count them the server keeps a
+  short list of recent tries. Each is under your account's number or a keyed scramble of your IP address (for IPv6, of your whole network),
+  never the address itself. A try counts for a day at most. It is deleted when the next one of its kind is counted after that, by anybody.</p>
 
   <h2>Server logs</h2>
-  <p>The server writes a line for each request: the time, the page asked for, whether it worked, and how long it took. The logs hold no IP address, no cookie and nothing you typed. They are ordinary server
-  logs, kept for 60 days and then deleted.</p>
+  <p>The server writes a line for each request: the time, the page asked for, whether it worked, and how long it took.
+  For what you do in the game it also notes your account's number or a scrambled form of it, the kind of move, and which card it was on.
+  The logs hold no IP address, no cookie and nothing you typed. They are ordinary server logs, kept for 60 days and then deleted.</p>
 
   <h2>Statistics and error reports</h2>
   <p>The page counts visits with Umami, run by the game's
@@ -75,11 +79,11 @@
   Ids only, never what you read or typed. The page asks Umami to respect your browser's Do Not Track setting. If you block it, nothing about
   playing changes.</p>
   <p>The page also reports to the game's own server when something breaks (the error's message, where in the code it was,
-  which build you run). These go into the server logs above, not to Umami.</p>
+  what the page was asking the server for, how long it had been since you began, and which build you run). These go into the server logs above, not to Umami.</p>
 
   <h2>Feedback you write</h2>
   <p>When you send feedback, the game keeps your words (up to 2000 characters) with the build you run and your account's number. The owner reads it.
-  It is kept for 180 days and then deleted. The text is never written to the logs.</p>
+  It is kept for at least 180 days, and deleted when newer feedback comes in after that. The text is never written to the logs.</p>
 
   <h2>Who else carries the game</h2>
   <p>The game's traffic passes through Cloudflare, so Cloudflare sees your IP address and what you ask for, as it does for
@@ -87,7 +91,8 @@
   its only outside call is to the statistics tool above.</p>
 
   <h2>Having your data removed</h2>
-  <p>To have your game, your account or a feedback message removed, use the Feedback button in the game and say what you want removed.</p>
+  <p>To have your game, your account or a feedback message removed, use the Feedback button in the game and say what you want removed.
+  The database is backed up and each backup is kept for 30 days, so what is removed stays in the backups that long.</p>
 </main>
 </body>
 </html>
