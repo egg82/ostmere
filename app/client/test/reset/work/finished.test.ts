@@ -14,7 +14,7 @@ const base = payload<Wire["Shown"]>("talk/hard").view;
 const card = base.cards.find((c) => c.group !== null && !going(base, c))!.card;
 const line = (id: string): Wire["Line"] => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], line: id, text: `said ${id}` });
 const end = (of: string, at: number, ids: string[], more: Partial<Ended> = {}): Ended =>
-  ({ card: of, name: `the ${of}`, result: null, lines: ids.map(line), hurts: [], replaced: false, at, unheard: true, ...more });
+  ({ card: of, name: `the ${of}`, result: null, lines: ids.map(line), hurts: [], replaced: false, at, unheard: true, left_undone: false, ...more });
 const view = (ended: Ended[]): View => ({ ...base, opened: null, scene: null, home: [], talk: [], top_line: null, ended });
 const hurt = { person: "p", name: "Nan", bed_until: base.at + 7200, work_until: base.at + 9000 };
 const went = { result: { id: "o", name: "It held" }, hurts: [hurt] };
@@ -44,6 +44,13 @@ for (const shape of [UPRIGHT, RAIL]) {
   like(tile(p), /^It held/);
   assert.equal(gone(p).length, 1);
   assert.deepEqual(strip(p), ["a", "b", "c"], "said twice, or gone");
+}
+
+// one that left with parts undone has no row, though what its stage said is told
+{
+  const q = await up(view([end("gone", 6, ["c"], { ...went, left_undone: true })]));
+  assert.deepEqual(gone(q), []);
+  assert.deepEqual(strip(q), ["c"]);
 }
 
 // a later job's words don't hide those still owed

@@ -49,6 +49,7 @@ def ended(n: Names, e: told.EndedView) -> words.Ended:
         card=e.card, name=n(Named.CARD, e.card), result=None if e.outcome is None else n.maybe_thing(Named.OUTCOME, e.outcome),
         lines=[line(x) for x in e.lines], hurts=hurts(n, e.hurts), replaced=e.replaced, at=e.at,
         unheard=e.unheard,
+        left_undone=e.left_undone,
     )
 
 

@@ -176,7 +176,7 @@ const passed = fakeDocument.body.querySelector(".note-passed")!;
 assert.equal(passed.getAttribute("aria-live"), "polite");
 assert.equal(passed.textContent, "");
 // a finished job's words, which the strip itself announces (the scene's line above is read out by its own screen)
-next(p, { ended: [{ card, name: "A job", result: null, lines: [{ ...line("x9", "A new line.")!, voice: "person", person: "p01", name: "Somebody" }], hurts: [], replaced: false, at: 1, unheard: false }] });
+next(p, { ended: [{ card, name: "A job", result: null, lines: [{ ...line("x9", "A new line.")!, voice: "person", person: "p01", name: "Somebody" }], hurts: [], left_undone: false, replaced: false, at: 1, unheard: false }] });
 // the strip was inert as the line came, which a screen reader doesn't hear: it is said to it
 assert.equal(passed.textContent, "Somebody: A new line.");
 assert.ok(strip().textContent.includes("A new line."));

@@ -106,7 +106,7 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
         work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
-        mixable=mixable(state, card), queue_as=queues_as(card, d.facts),
+        mixable=mixable(state, card) and not card.on_tasks, queue_as=queues_as(card, d.facts),
         times=times_done(d.save.economy, card, d.facts), done_work=turn[0] if turn else None)
 
 
@@ -174,12 +174,12 @@ def _changes(stage: int, takes: Mapping[StoreId, int], could: bool, looked: Card
 
 
 def _group(card: Card, running: bool, why: tuple[Wait, ...], changes: tuple[CardChange, ...]) -> CardGroup | None:
-    if not goes(card) and not card.on_tasks:
+    if card.on_tasks:
+        return CardGroup.GOAL
+    if not goes(card):
         return None
     if changes:
         return CardGroup.CHANGED
-    if card.on_tasks:
-        return CardGroup.COULD_START
     if running:
         return CardGroup.UNDER_WAY
     return CardGroup.COULD_START if not set(why) - {Wait.TAP, Wait.PILE} else None

@@ -24,7 +24,7 @@ export function resultOf(ctx: ScreenContext, ends: readonly Ended[]): HTMLElemen
 
 /** The jobs that ended and took their card with them. */
 export function goneNodes(ctx: ScreenContext, view: View): HTMLElement[] {
-  const gone = told(view).filter((e) => !view.cards.some((c) => c.card === e.card && c.group !== null));
+  const gone = told(view).filter((e) => !e.left_undone && !view.cards.some((c) => c.card === e.card && c.group !== null));
   return Array.from(new Set(gone.map((e) => e.card)), (card) => {
     const ends = gone.filter((e) => e.card === card);
     const row = el("li", "work-card marked gone-card");

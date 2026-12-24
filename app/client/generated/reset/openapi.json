@@ -1649,7 +1649,8 @@
         "enum": [
           "changed",
           "under_way",
-          "could_start"
+          "could_start",
+          "goal"
         ],
         "title": "CardGroup",
         "type": "string"
@@ -2360,6 +2361,11 @@
             "description": "In the opening: the page hasn't said it has shown the words (LookRequest.talk_ids).",
             "title": "Unheard",
             "type": "boolean"
+          },
+          "left_undone": {
+            "description": "The job has stages still to do, so it isn't finished.",
+            "title": "Left Undone",
+            "type": "boolean"
           }
         },
         "required": [
@@ -2370,7 +2376,8 @@
           "hurts",
           "replaced",
           "at",
-          "unheard"
+          "unheard",
+          "left_undone"
         ],
         "title": "Ended",
         "type": "object"

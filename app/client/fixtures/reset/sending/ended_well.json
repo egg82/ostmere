@@ -67,7 +67,8 @@
     "hurts": [],
     "replaced": false,
     "at": 86000,
-    "unheard": false
+    "unheard": false,
+    "left_undone": false
    },
    {
     "card": "c40",
@@ -89,7 +90,8 @@
     "hurts": [],
     "replaced": false,
     "at": 86000,
-    "unheard": false
+    "unheard": false,
+    "left_undone": false
    }
   ],
   "top_line": null,
