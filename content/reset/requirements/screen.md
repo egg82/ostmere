@@ -193,7 +193,7 @@ Serves: format.md, Lines (`fills`); the exception that numbers on screen are tru
 
 ## Talk, the journal and notes
 
-**SC48.** Daily talk is at most two lines a visit, each once in a game, said in the strip (SC77) with the speaker's face, and never in front of a scene or a question. It has no block of its own on any page. It gives way to story: each line comes at a press of the player's after the newest line has been on screen, and one that would push out a line of a scene or of a finished card from this visit isn't said. In the chronicle the speaker's name leads to their page, as every name does.
+**SC48.** Daily talk is at most two lines a visit, each once in a game, said in the strip (SC77) with the speaker's face, and never in front of a scene or a question. It has no block of its own on any page. Daily talk is `nag`, then `chatter`. Each line comes at a press of the player's once the newest line has been on screen for at least 4 seconds, and it may push out story lines, which have been read by then and are in the chronicle. A press that comes sooner brings no talk and loses none. A reply to an answer and a `raid` line aren't talk, and are always said: the reply at once, at the press that gives the answer, and the raid among the visit's news, in the order it happened (EN22). In the chronicle the speaker's name leads to their page, as every name does.
 Serves: format.md, the slots table (`chatter`). Carried by: Living world, `ui/story/story.ts`. Checked by: one saved play, counted.
 
 **SC49.** A nag is one a visit, once each, and looks like talk, with no badge and no colour of alarm. One raid line plays for each raid when somebody next looks in.
