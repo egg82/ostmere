@@ -9,7 +9,7 @@ from ...economy.hands.bar import bar_of
 from ...economy.hands.heads import controlling
 from ...economy.hands.line_runs import running
 from ...economy.hands.mixes import retired, retired_in, runs, share_to
-from ...economy.hands.people import in_town
+from ...economy.hands.people import getting_food, in_town
 from ...economy.shares import NONE
 from ...economy.state import CardShare, Day, Mix, MixShare, Orders, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, StoreLevel, TapRule
 from ...engine.core.ids import CardId, MixId, StoreId
@@ -52,17 +52,19 @@ def days(d: Desk) -> tuple[DayView, ...]:
     crews = {c.crew for c in d.catalogue.crews if d.facts.holds(c.when) and f"crew:{c.crew}" in d.words.own}
     rows = d.save.economy.days
     people = [PLAYER, *(w for w in here if w in rows and w in d.met and w != PLAYER)]
-    return tuple(_day(d, who, who in crews) for who in (*people, *(w for w in rows if w in crews and w not in here)))
+    fed, word = getting_food(d.at.town), d.words.own.get("state:getting_food")
+    return tuple(_day(d, who, who in crews, word if who in fed else None) for who in (*people, *(w for w in rows if w in crews and w not in here)))
 
 
-def _day(d: Desk, who: PersonId | CrewId, crew: bool) -> DayView:
+def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None) -> DayView:
     day, now, known = d.save.economy.days.get(who, Day(None)), runs(d.at.town, who), {m.id for m in d.save.economy.mixes}
     kept = {n: rule for n, rule in enumerate(day.rules)
             if (rule.card in d.catalogue.cards if isinstance(rule, TapRule) else rule.mix in known)
             and (not isinstance(rule.when, StoreLevel) or rule.when.store in d.catalogue.stores)}
     place = {n: i for i, n in enumerate(kept)}
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
-                   tuple(place[n] for n in now.passed if n in place), () if crew else _full(d, PersonId(who)))
+                   tuple(place[n] for n in now.passed if n in place), () if crew else _full(d, PersonId(who)),
+                   doing)
 
 
 def queue(d: Desk) -> QueueView:

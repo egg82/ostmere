@@ -630,6 +630,8 @@ export interface components {
             passed: number[];
             /** Full */
             full: components["schemas"]["Waste"][];
+            /** @description Not null while the pot is dry and they are getting food: said in place of what they usually do. */
+            doing: components["schemas"]["Words"] | null;
         };
         /**
          * DayBar

@@ -1894,7 +1894,8 @@
       "card": "c04",
       "wasted": 1600
      }
-    ]
+    ],
+    "doing": null
    },
    {
     "owner": "p01",
@@ -1904,7 +1905,8 @@
     "running": "m1",
     "rules": [],
     "passed": [],
-    "full": []
+    "full": [],
+    "doing": null
    },
    {
     "owner": "p02",
@@ -1914,7 +1916,8 @@
     "running": "m1",
     "rules": [],
     "passed": [],
-    "full": []
+    "full": [],
+    "doing": null
    },
    {
     "owner": "g1",
@@ -1924,7 +1927,8 @@
     "running": "m1",
     "rules": [],
     "passed": [],
-    "full": []
+    "full": [],
+    "doing": null
    }
   ],
   "mixes": [

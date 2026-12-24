@@ -723,7 +723,8 @@
       "card": "c04",
       "wasted": 1600
      }
-    ]
+    ],
+    "doing": null
    },
    {
     "owner": "p01",
@@ -733,7 +734,8 @@
     "running": null,
     "rules": [],
     "passed": [],
-    "full": []
+    "full": [],
+    "doing": null
    }
   ],
   "mixes": [
