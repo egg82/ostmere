@@ -14,7 +14,7 @@ from ...story.reading import Working
 from ...story.state import Said, Scene
 from ..drawn import Light, Picture
 from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TapOn, Voice
-from ..town import drawn, story_light
+from ..town import drawn, town_light
 from ..town.figures import face_of
 from ..town.guests import Staged
 from ..town.now import now_of
@@ -54,17 +54,21 @@ def backdrop(d: Desk, scene: Scene) -> Picture | None:
     gives no name ahead of the line that gives it."""
     beat = d.catalogue.beats[scene.beat]
     unread = d.real.story.unread
-    was, work = before(d.real, d.catalogue, d.seam, unread[unread.index(scene) + 1:])
+    at = unread.index(scene)
+    was, work = before(d.real, d.catalogue, d.seam, unread[at + 1:])
     now = now_of(d.catalogue, was.story, Loop(was.economy, d.catalogue, work.facts).now())
-    return drawn(d.catalogue, work.facts, beat.backdrop, _light(d, beat, work), replace(now, scene=beat.who, asked=(), built=()),
+    return drawn(d.catalogue, work.facts, beat.backdrop, _light(d, beat, unread[at:]), replace(now, scene=beat.who, asked=(), built=()),
                  told=d.facts, staged=Staged(beat.who, beat.seats, beat.heard))
 
 
-def _light(d: Desk, beat: Beat, work: Working) -> Light:
-    """The beat's own, but a day in a stretch that keeps the town dark or cold is that (ruling 561)."""
+def _light(d: Desk, beat: Beat, unstarted: tuple[Scene, ...]) -> Light:
+    """The beat's own, but a `day` in a stretch that lights the town itself is the town's light as the scene started, before
+    what it sets itself (ruling 578)."""
     light = Light(beat.light)
-    town = next((story_light(s, work.facts) for s in d.catalogue.stretches if s.id == beat.stretch), None)
-    return town if light is Light.DAY and town in (Light.DARK, Light.COLD) else light
+    if light is not Light.DAY or not any(s.light for s in d.catalogue.stretches if s.id == beat.stretch):
+        return light
+    _, work = before(d.real, d.catalogue, d.seam, unstarted)
+    return town_light(d.catalogue, work.facts, d.save.calendar, d.real.economy.time)
 
 
 def scene(d: Desk) -> SceneView | None:
