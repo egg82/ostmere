@@ -1461,6 +1461,11 @@ export interface components {
              * @description What the player's own mix comes to with no rule, tap or queue over it, at the rates it begins with. One that never lands isn't here.
              */
             goals: components["schemas"]["MixGoal"][];
+            /**
+             * Skill Levels
+             * @description Each skill that the player's mix raises as things stand or as edited, but none at its top.
+             */
+            skill_levels: components["schemas"]["SkillAhead"][];
         };
         PreviewReply: components["schemas"]["Preview"] | components["schemas"]["Refused"] | components["schemas"]["CatchingUp"];
         /**
@@ -1856,6 +1861,20 @@ export interface components {
              * @description The cards on screen that raise it.
              */
             raised_by: components["schemas"]["Id"][];
+        };
+        /** SkillAhead */
+        SkillAhead: {
+            skill: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            /**
+             * Level
+             * @description The next one.
+             */
+            level: number;
+            /** @description When it comes as things stand. None: never. */
+            now_at: components["schemas"]["At"] | null;
+            /** @description When it comes as edited. None: never. */
+            then_at: components["schemas"]["At"] | null;
         };
         /** SkillReached */
         SkillReached: {

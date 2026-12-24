@@ -131,7 +131,7 @@ class PgTowns:
             found = api.forecast(copy, self._catalogue, copy.economy.time + AHEAD, stop=lambda: stop() or outrun())
             assert not isinstance(found, Refusal), "nothing was tried in it"
             told |= {"result": "done", "ahead_s": found.until - copy.economy.time, "landings": sum(x.at is not None for x in found.landings)}
-        return Tried(copy, found)
+        return Tried(copy, found, now.save)
 
     def _outrun(self, account_id: int) -> Callable[[], bool]:
         """Whether the account has asked for something else since this call. A preview looks no further then: nobody waits for it, and it

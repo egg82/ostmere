@@ -119,6 +119,9 @@ button.rule-head { min-width: 44px; min-height: 44px; padding: 0; border: 0; bac
 .mix-effect[aria-busy="true"] .change > b { opacity: .6; }
 .effect-goal { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .5rem; align-content: center; width: 100%; min-height: 2.75rem; padding: 0; border: 0; cursor: pointer; text-align: left; font: inherit; line-height: 1.25; color: var(--ink); background: none; }
 .effect-goal + .effect-goal { border-top: 1px solid var(--rule); }
+.effect-skills { list-style: none; margin: 0; padding: 0; }
+.effect-skills:not(:empty) { margin-top: 4px; border-top: 1px solid var(--rule); }
+.effect-skill { display: flex; justify-content: space-between; column-gap: .5rem; line-height: 1.25; }
 .goal-name { color: var(--ink-hi); }
 .goal-limit { grid-column: 1 / -1; color: var(--ink-dim); }
 .effect-goal:enabled > .goal-limit::after { content: " \203A"; color: var(--ink-hi); }

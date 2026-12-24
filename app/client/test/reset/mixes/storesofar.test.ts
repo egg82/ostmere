@@ -18,7 +18,7 @@ async function row(cap: number, now: { value: number; rate: number; limit: numbe
   const at = (s: number | undefined): number | null => (s === undefined ? null : view.at + s);
   const waste = then.wasted === undefined ? [] : view.cards.map((c) => ({ store: store.store, name: store.name, one: null, card: c.card, wasted: then.wasted! }));
   const got: Wire["Preview"] = {
-    kind: "preview", until_at: view.at + 1_209_600, bar: view.bar, landings: [], goals: [],
+    kind: "preview", until_at: view.at + 1_209_600, bar: view.bar, landings: [], goals: [], skill_levels: [],
     rows_full: waste.length ? [{ owner: view.days[0]!.owner, full: waste }] : [],
     stores_after: [{ store: store.store, rate: then.rate, fills_at: at(then.fills), empties_at: at(then.empties) }],
   };
