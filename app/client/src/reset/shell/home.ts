@@ -4,6 +4,7 @@ import { el, setText } from "../../ui/dom";
 import { bookTab } from "../book/book";
 import { keptOf } from "../book/kept";
 import { browserStore, Drafts } from "../mixes/drafts";
+import { footRow } from "../foot/foot";
 import { dayOver } from "../mixes/over";
 import { Newest } from "../questions/newest";
 import { placesTab } from "../places/list";
@@ -51,6 +52,17 @@ const TABS: readonly TabRow[] = [
   { id: "book", word: "tab_book", count: (v, ctx) => keptOf(ctx.actions).unread(v).length, make: bookTab },
 ];
 
+function tabButton(row: TabRow, tap: () => void) {
+  const button = el("button", "tab");
+  const word = el("span", "tab-word");
+  const count = el("span", "tab-new");
+  button.type = "button";
+  button.dataset["tab"] = row.id;
+  button.append(word, count);
+  button.addEventListener("click", tap);
+  return { row, button, word, count, tab: null as Tab | null };
+}
+
 /** A tab's button: which is up, its name, and its count or New mark. */
 function drawButton(ctx: ScreenContext, t: { row: TabRow; button: HTMLElement; word: HTMLElement; count: HTMLElement }, next: View, up: boolean, n: number): void {
   if (up) t.button.setAttribute("aria-current", "page");
@@ -73,21 +85,13 @@ export function homeScreen(ctx: ScreenContext): Screen {
   const last = ctx.visited;
   const notes = el("div", "home-notes");
   const talk = new Talk(ctx);
+  const foot = footRow(ctx);
   let view: View | null = null;
   let on: TabRow["id"] | null = null;
-  const tabs = TABS.map((row) => {
-    const button = el("button", "tab");
-    const word = el("span", "tab-word");
-    const count = el("span", "tab-new");
-    button.type = "button";
-    button.dataset["tab"] = row.id;
-    button.append(word, count);
-    button.addEventListener("click", () => { if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); });
-    return { row, button, word, count, tab: null as Tab | null };
-  });
+  const tabs = TABS.map((row) => tabButton(row, () => { if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
   const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount };
   nav.append(...tabs.map((t) => t.button));
-  node.append(newest.node, notes, talk.node, page, back.node, nav);
+  node.append(newest.node, notes, talk.node, page, foot.node, back.node, nav);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
   const day = dayOver(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
@@ -132,6 +136,7 @@ export function homeScreen(ctx: ScreenContext): Screen {
     nav.hidden = usable.length < 2;
     for (const t of tabs) t.button.hidden = !usable.includes(t);
     recount();
+    foot.draw();
     back.draw();
     if (last.day !== null) toDay(last.day);   // Back to a day that a link led away from
   }

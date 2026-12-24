@@ -24,12 +24,14 @@ import "./css/map.css";
 import "./css/talk.css";
 import "./css/sound.css";
 import "./css/book.css";
+import "./css/foot.css";
 import { initTelemetry } from "../telemetry";
 import { walkOffStale } from "../ui/back";
 import { Actions } from "./shell/actions";
 import type { Art } from "./shell/art";
 import { Held } from "./shell/held";
 import { keepUp } from "./keep";
+import { renewing } from "./renew";
 import type { ScreenRow } from "./shell/screen";
 import type { Server } from "./shell/server";
 import { Shell } from "./shell/shell";
@@ -44,8 +46,9 @@ export async function start(root: HTMLElement, server: Server, art: Art, pages?:
   walkOffStale();
   history.scrollRestoration = "manual";   // each step back puts the page where it was itself
   const held = new Held();
-  const actions = new Actions(server, held);
-  new Shell(root, held, actions, art, pages);
+  const renewal = renewing(server);
+  const actions = new Actions(renewal.server, held);
+  renewal.watch(new Shell(root, held, actions, art, renewal.server.feedback, pages));
   pageSound(held);
   keepUp(held, actions);
   // What a job said is measured as the first view is drawn: in the wrong face it would not be the page's own rows. A slow line

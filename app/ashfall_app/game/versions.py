@@ -2,11 +2,8 @@
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 
+from .. import RELEASED as RELEASED
 from .codec import Json
-
-RELEASED = False
-"""Set at the first release and never unset. Until then the shape may change with no step, and no save made before is kept."""
-
 
 @dataclass(frozen=True)
 class Step:

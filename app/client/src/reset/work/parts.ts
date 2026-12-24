@@ -16,6 +16,8 @@ export interface Drawn { card: Card; view: View; changes: ReadonlySet<Change>; h
 
 export interface Part {
   readonly node: HTMLElement;
+  /** Its line for why what was asked wasn't done. The card shows it while closed, if it hadn't come by then. */
+  readonly said?: HTMLElement;
   draw(drawn: Drawn): void;
 }
 

@@ -5,6 +5,68 @@
     "version": "0"
   },
   "paths": {
+    "/api/town/glance": {
+      "get": {
+        "tags": [
+          "town"
+        ],
+        "summary": "Glance",
+        "description": "The game in a line, as the last request left it: nothing is moved to now and no visit is counted.",
+        "operationId": "glance_at_town",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Glance"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "no_account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found: the account has no game yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "invalid_decision: the request does not fit the models",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "save_unavailable (Retry-After)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/town": {
       "post": {
         "tags": [
@@ -2216,6 +2278,31 @@
           "y"
         ],
         "title": "Focus",
+        "type": "object"
+      },
+      "Glance": {
+        "additionalProperties": false,
+        "description": "The front page's line for the account's game.",
+        "properties": {
+          "town": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "goal_text": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "town",
+          "goal_text"
+        ],
+        "title": "Glance",
         "type": "object"
       },
       "Goal": {
@@ -5410,6 +5497,11 @@
             },
             "title": "Went Out",
             "type": "array"
+          },
+          "untimed": {
+            "description": "Its rate is about to change, so the page says no time of when it fills or empties.",
+            "title": "Untimed",
+            "type": "boolean"
           }
         },
         "required": [
@@ -5425,7 +5517,8 @@
           "made_by",
           "split",
           "rated",
-          "went_out"
+          "went_out",
+          "untimed"
         ],
         "title": "Store",
         "type": "object"

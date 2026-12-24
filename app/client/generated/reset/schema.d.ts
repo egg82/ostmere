@@ -4,6 +4,26 @@
  */
 
 export interface paths {
+    "/api/town/glance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Glance
+         * @description The game in a line, as the last request left it: nothing is moved to now and no visit is counted.
+         */
+        get: operations["glance_at_town"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/town": {
         parameters: {
             query?: never;
@@ -745,6 +765,14 @@ export interface components {
             x: number;
             /** Y */
             y: number;
+        };
+        /**
+         * Glance
+         * @description The front page's line for the account's game.
+         */
+        Glance: {
+            town: components["schemas"]["Words"];
+            goal_text: components["schemas"]["Words"] | null;
         };
         /** Goal */
         Goal: {
@@ -1887,6 +1915,11 @@ export interface components {
              * @description What has gone out for want of it, in the order it went.
              */
             went_out: components["schemas"]["Words"][];
+            /**
+             * Untimed
+             * @description Its rate is about to change, so the page says no time of when it fills or empties.
+             */
+            untimed: boolean;
         };
         /** StoreAfter */
         StoreAfter: {
@@ -2180,6 +2213,62 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    glance_at_town: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Glance"];
+                };
+            };
+            /** @description no_account */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description not_found: the account has no game yet */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description invalid_decision: the request does not fit the models */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description save_unavailable (Retry-After) */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     begin_town: {
         parameters: {
             query?: never;

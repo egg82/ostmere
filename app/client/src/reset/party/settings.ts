@@ -124,6 +124,7 @@ export function settingsPart(ctx: ScreenContext): Part {
 
   return {
     node,
+    said: doing.said,
     draw: ({ card: now, view, here }) => {
       card = now.card;
       shown = now.settings;

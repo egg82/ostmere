@@ -521,7 +521,8 @@
     ],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s01",
@@ -554,7 +555,8 @@
     ],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s02",
@@ -587,7 +589,8 @@
     ],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s03",
@@ -615,7 +618,8 @@
     ],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s04",
@@ -648,7 +652,8 @@
     ],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s05",
@@ -681,7 +686,8 @@
     ],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s06",
@@ -723,7 +729,8 @@
      }
     ],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    },
    {
     "store": "s07",
@@ -759,7 +766,8 @@
     ],
     "split": [],
     "rated": true,
-    "went_out": []
+    "went_out": [],
+    "untimed": false
    }
   ],
   "skills": [
@@ -2203,6 +2211,34 @@
    {
     "word": "skill_cards",
     "text": "Goes up with {cards}"
+   },
+   {
+    "word": "feedback_open",
+    "text": "Feedback"
+   },
+   {
+    "word": "feedback_prompt",
+    "text": "What's working, what isn't, what confused you"
+   },
+   {
+    "word": "feedback_note",
+    "text": "Sent with this build's number and your account's, and no name. If it's about one place in the game, say which."
+   },
+   {
+    "word": "feedback_send",
+    "text": "Send"
+   },
+   {
+    "word": "feedback_cancel",
+    "text": "Not now"
+   },
+   {
+    "word": "feedback_thanks",
+    "text": "Sent. Thank you."
+   },
+   {
+    "word": "feedback_later",
+    "text": "That didn't go through. Try again later."
    }
   ]
  }

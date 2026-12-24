@@ -18,6 +18,7 @@ from ...economy.cards import is_open, state_of
 from ...economy.changes import held
 from ...economy.changes import price as due
 from ...economy.hands.mixes import retired
+from ...economy.limits.pot import NO_MEAL, stocked
 from ...economy.loop import Instant, Loop
 from ...economy.stages import finished, goes, price, unlisted
 from ...economy.stores import Town, shut
@@ -135,6 +136,15 @@ class Desk:
     @cached_property
     def at(self) -> Instant:
         return Loop(self.save.economy, self.catalogue, self.facts).now()
+
+    @cached_property
+    def untimed(self) -> frozenset[StoreId]:
+        """While the pot is dry (EN56): the stores whose rate changes when everybody is back on their mixes, so no time counted at
+        this rate is true of them. A forecast would say the time, and is too dear for a view."""
+        if NO_MEAL not in self.save.economy.tallies:
+            return frozenset()
+        now, then = self.at.table.rates, Loop(stocked(self.at.town), self.catalogue, self.facts).now().table.rates
+        return frozenset(store for store in {*now, *then} if now.get(store, 0) != then.get(store, 0))
 
     @cached_property
     def known(self) -> "AtHand":

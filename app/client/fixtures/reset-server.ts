@@ -19,6 +19,8 @@ export interface FixtureServer extends Server {
   readonly looked: string[];
   /** Everybody the town's picture was reported to draw. */
   readonly met: string[];
+  /** The words sent to the maker. */
+  readonly sent: string[];
 }
 
 /** Opens `payloads[0]`. Each scene reported, and each answer given, moves to the next of them, and after the last to `quiet`. A party
@@ -27,7 +29,7 @@ export interface FixtureServer extends Server {
  * is what is answered to one, over `quiet`. The Book's words are those of `payloads` with the view's revision, or an empty Book. */
 export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): FixtureServer {
   const asked: FixtureServer["asked"] = [];
-  const looked: string[] = [], met: string[] = [], books: string[] = [], days: string[] = [];
+  const looked: string[] = [], met: string[] = [], books: string[] = [], days: string[] = [], sent: string[] = [];
   const first = payloads[0] ?? quiet;
   const waiting = payloads.slice(1).filter((p) => p.kind !== "preview" && p.kind !== "book" && p.kind !== "day");
   let now: Reply = first.kind === "view" || first.kind === "catching_up" ? first : quiet;
@@ -38,7 +40,8 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
   const refused = first.kind === "refused" ? first : null;
   const counted = (reply: Reply): Reply => (reply.kind === "view" ? { ...reply, view: { ...reply.view, actions } } : reply);
   return {
-    asked, looked, met, books, days,
+    asked, looked, met, books, days, sent,
+    feedback: (text) => { sent.push(text); return Promise.resolve(); },
     open: () => {
       const got = counted(now);
       const wait = caughtUp ? CATCHING_UP_MS : 0;

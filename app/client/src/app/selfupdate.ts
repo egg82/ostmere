@@ -89,8 +89,8 @@ export class SelfUpdate {
   private downUntil = 0;
   private lastSeen = Date.now();
 
-  /** held(): something a reload would cut (an open sheet or editor). */
-  constructor(private readonly held: () => boolean) {
+  /** held(): something a reload would cut (an open sheet or editor). `leaving`: the page is about to reload. */
+  constructor(private readonly held: () => boolean, private readonly leaving: () => void = () => undefined) {
     const touch = (): void => { this.lastInput = Date.now(); this.interacted = true; };
     for (const n of ["pointerdown", "pointermove", "keydown", "wheel", "touchstart"]) addEventListener(n, touch, { capture: true, passive: true });
     if (read(BACK, false)) { write(BACK, null); uncover(cover(1)); }
@@ -110,7 +110,7 @@ export class SelfUpdate {
     const now = Date.now();
     if (now - this.lastSeen > POLL_MS) {
       this.lastSeen = now;
-      void servedBuild().then((b) => { if (b) this.served = b; });
+      void servedBuild().then((b) => { if (b) { this.booted ??= b; this.served = b; } });
     }
     if (this.going || now < this.downUntil) return;
     const d = decide({ booted: this.booted, served: this.served, tries: read<Tries>(TRIES, {}), now,
@@ -124,8 +124,10 @@ export class SelfUpdate {
     const go = (): void => {
       if (this.served) write(TRIES, counted(read<Tries>(TRIES, {}), this.served, Date.now()));
       write(BACK, true);
+      this.leaving();
       location.reload();
     };
+    if (this.held()) { this.going = false; return; }   // begun while the server was asked
     if (reducedMotion() || document.visibilityState !== "visible") { go(); return; }
     const o = cover(0);
     requestAnimationFrame(() => requestAnimationFrame(() => { o.style.opacity = "1"; }));

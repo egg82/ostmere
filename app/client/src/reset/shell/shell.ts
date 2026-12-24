@@ -1,5 +1,7 @@
 // Puts the screen that the view calls for in the page, and leaves it alone while the player isn't finished with it.
 import { noteScreen } from "../../telemetry";
+import { layerOpen } from "../../ui/back";
+import { FeedbackSheet } from "../foot/feedback";
 import { Head } from "../head/head";
 import { TOWN } from "../places/page";
 import { Visits } from "../places/visits";
@@ -9,6 +11,7 @@ import { Notes } from "../talk/notes";
 import type { Actions } from "./actions";
 import { AsItWas } from "./asitwas";
 import type { Art } from "./art";
+import type { Server } from "./server";
 import { Last } from "../work/last";
 import { Opened } from "./fresh";
 import { Press } from "../work/press";
@@ -16,6 +19,7 @@ import { roomHolds } from "../work/said";
 import { storyNow } from "./clock";
 import { held as keyboard, toTitle } from "./focus";
 import type { Held, Sent } from "./held";
+import { cameBack } from "../renew";
 import { keepReading } from "./parts";
 import type { Screen, ScreenContext, ScreenRow, View, Where } from "./screen";
 import { screens } from "./screens";
@@ -51,12 +55,13 @@ export class Shell {
   private going: Where | null = null;
 
   constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, private readonly art: Art,
-    pages: readonly ScreenRow[] = [], clock: () => number = () => performance.now()) {
+    send: Server["feedback"], pages: readonly ScreenRow[] = [], clock: () => number = () => performance.now()) {
     const asking = this.asking = new Asking(() => this.ctx.done());
     this.rows = screens(asking, (view, ends) => this.ctx.fits(view, ends), pages);
     const press = new Press(clock);
     this.ctx = {
-      actions, art, asking, fresh: new Opened(actions), lightings: new Lightings(clock), last: new Last(), visited: { place: null, tab: null, day: null }, trail: new Trail(), notes: new Notes(press), press,
+      feedback: new FeedbackSheet(send, (id) => this.ctx.word(id)),
+      actions, art, asking, fresh: new Opened(actions), lightings: new Lightings(clock), last: new Last(), visited: cameBack(), trail: new Trail(), notes: new Notes(press), press,
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");
         return wordIn(this.shown, id, blanks);
@@ -79,6 +84,16 @@ export class Shell {
     held.onChange((sent) => this.changed(sent));
     actions.done = (action) => { if (this.shown) this.ctx.notes.did(this.ctx, this.shown, action); };
     root.addEventListener("click", (e) => { if (this.shown) this.ctx.notes.tapped(this.ctx, this.shown, e.target as Element); }, true);
+  }
+
+  get visited(): ScreenContext["visited"] {
+    return this.ctx.visited;
+  }
+
+  /** A reload now would cut something: a scene or an end being read, something the player opened, or a press. */
+  get busy(): boolean {
+    return this.up?.row.goalOnly === true || layerOpen() || document.querySelector("dialog[open]") !== null
+      || this.ctx.press.wait(this.ctx.press.now()) > 0;
   }
 
   private changed(sent: Sent): void {
