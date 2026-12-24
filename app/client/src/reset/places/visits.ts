@@ -77,6 +77,7 @@ export class Visits {
     return {
       node,
       where: () => key,
+      ...(inner.place === undefined ? {} : { place: inner.place }),
       draw: (view) => { setText(back, this.ctx.word("back")); inner.draw(view); },
       left: () => inner.left?.(),
     };
