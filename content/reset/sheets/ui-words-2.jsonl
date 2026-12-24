@@ -541,3 +541,4 @@
 {"id": "edge_button", "kind": "button", "text": "Keep playing", "where": "the end screen at the last open stretch", "serves": "EN159", "from": "new"}
 {"id": "edge_goal", "kind": "state", "text": "Keep everybody fed until the next part of the story is ready.", "where": "the goal line past the end of the last open stretch, unless the one there asks for an answer", "serves": "EN159", "from": "new"}
 {"id": "hands", "kind": "state", "text": "Hands", "where": "the row over the cards that says what the hands are at", "serves": "SC41", "from": "new"}
+{"id": "wolves_every", "kind": "state", "text": "The wolves come every {d} nights, and take up to {n}.", "where": "the smoked strips' store where it is opened up, while i-4/r_raid_nights holds, once a raid on the closed gate has been told; {d} is that rate's nights and {n} what a raid would take tonight, less the lamps' share", "serves": "SC46", "from": "new"}
