@@ -153,7 +153,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 | `nag` | one a visit, each once, when a step has waited a week (GA3); its `when` says so with `visited:` |
 | `journal` | each once, when it becomes true |
 | `screen` | each once, as a note on screen |
-| `raid` | one a raid on the road, when somebody next looks in, from the latest stretch with one that holds. Only the real game has raids, so `play` never speaks these |
+| `raid` | one a raid on the road, and one for all the raids on the closed gate since the player last looked in, when somebody next looks in, from the latest stretch with one that holds. Of several that hold there, it is the one said least often, the first in order. Only the real game has raids, so `play` never speaks these |
 | `return` | the coming-home scene: an opener, what was finished while the player was away (`built:<card>`; nothing if nothing was), then what is waiting |
 
 In `chatter`, `nag`, `journal` and `screen` a line is said once whichever of its versions it was, and the same `seq` in two stretches is two lines. A version with no words doesn't count as said, unless it `sets` something: then it does that, shows nothing and is said. If the version picked has a number the game doesn't know yet, the line isn't said that day, and no other version is tried in its place: it is looked at again the next day.
