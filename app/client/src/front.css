@@ -56,6 +56,16 @@ body.playing.instant #front { transition: none; }   /* a reload resumes at once:
 .have-form button { min-height: 2.75rem; padding: 0 1.1rem; font: 500 var(--t-body)/1 "Alegreya Sans", system-ui, sans-serif; color: var(--ink); background: var(--raise); border: 0; border-radius: 2px; box-shadow: var(--drop); cursor: pointer; }
 .have-form button:hover, .have-form button:focus-visible { color: var(--ink-hi); background: var(--press); outline: none; }
 .have-line { margin: .2rem 0 0; font-size: var(--t-meta); }
+/* what a join asks, and the words after going over (index.html #join-ask and #join-left, door/joinbox.ts) */
+.join-panel { width: min(22rem, 100%); color: var(--ink); outline: none; }
+.join-panel h2 { margin: 0; font-size: var(--t-body); color: var(--ink-hi); }
+.join-panel p { margin: .35rem 0; }
+#join-left-words { font: 500 var(--t-story)/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink-hi); overflow-wrap: anywhere; user-select: all; }
+.join-answers { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .6rem; }
+.join-answers button { min-height: 2.75rem; padding: 0 1.1rem; font: 500 var(--t-body)/1 "Alegreya Sans", system-ui, sans-serif; color: var(--ink); background: var(--raise); border: 0; border-radius: 2px; box-shadow: var(--drop); cursor: pointer; }
+.join-answers button:hover, .join-answers button:focus-visible { color: var(--ink-hi); background: var(--press); outline: none; }
+.join-answers button.main { color: #1d1208; background: var(--ember); }
+.join-answers button.main:hover, .join-answers button.main:focus-visible { color: #1d1208; background: var(--ember-hot); }
 
 /* the foot: the dev log opens upward from its header */
 .front-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; justify-content: flex-end; font-size: var(--t-meta); color: var(--ink-dim); margin-top: -.4rem; }

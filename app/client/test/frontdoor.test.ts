@@ -1,13 +1,13 @@
 // The released front page (src/door/door.ts): what it lists for a new browser, for one with a game and for an account with old
 // games alone, and what Begin and Continue do. A look at the game asks /api/town/glance only, so it moves nothing.
-import type { GameApi } from "../src/api/api";
+import { ApiFailure, type GameApi } from "../src/api/api";
 import type { Me, SaveInfo } from "../src/api/types";
 import type { Straight } from "../src/app/straight";
 import { wireDoor } from "../src/door/door";
 import { NEW_ACCOUNT, NEW_SETTINGS } from "../src/game/account/keeps";
 import { fixtureContent } from "../fixtures/content";
 import { Text, UI } from "../src/game/page/text";
-import { FakeEl, fakeDocument, install } from "./fake-dom";
+import { FakeEl, FakeEvent, fakeDocument, install } from "./fake-dom";
 
 install();
 
@@ -16,7 +16,9 @@ function expect(label: string, got: unknown, want: unknown): void {
 }
 
 const IDS = ["begin", "sub", "old-notice", "have", "keep", "limited", "away", "framed", "framed-link", "stage", "ledger",
-  "join-said", "join-code-form", "join-code", "join-words-form", "join-words", "have-code"];
+  "join-said", "join-code-form", "join-code", "join-words-form", "join-words", "have-code", "join-ask", "join-ask-bring",
+  "join-ask-words", "join-ask-both", "join-yes", "join-no", "join-over", "join-stay", "join-left", "join-left-new",
+  "join-left-words", "join-left-had", "join-left-go"];
 const HIDDEN = ["begin", "old-notice", "have", "limited", "away", "framed"];   // as index.html starts them
 
 interface Asked { calls: string[]; went: number }
@@ -28,6 +30,8 @@ interface World {
   keeps?: boolean;
   straight?: boolean;
   join?: string;
+  /** How the glance fails, when it does. */
+  unread?: [number, string];
 }
 
 const old: SaveInfo = { save_id: 4, number: 1, decisions: 9, game_time: 50, ended_at: null, started_at: "2026-10-17T09:00:00Z", played_at: "2026-10-17T09:00:00Z", camp_level: 2 };
@@ -59,6 +63,7 @@ async function open(world: World): Promise<{ asked: Asked; el: (id: string) => F
   Object.assign(globalThis, { HTMLButtonElement: FakeEl, HTMLAnchorElement: FakeEl, HTMLFormElement: FakeEl, HTMLInputElement: FakeEl, HTMLDetailsElement: FakeEl, fetch: (url: string) => {
     asked.calls.push(url);
     if (url === "/api/town/glance") {
+      if (world.unread) return Promise.resolve(json({ code: world.unread[1], message: "" }, world.unread[0]));
       if (!signedIn) return Promise.resolve(json({ code: "no_account", message: "" }, 401));
       return Promise.resolve(town ? json(town) : json({ code: "not_found", message: "" }, 404));
     }
@@ -70,7 +75,8 @@ async function open(world: World): Promise<{ asked: Asked; el: (id: string) => F
     }
     return Promise.resolve(new Response("", { status: 404 }));   // no scene art
   } });
-  const api = { me: () => Promise.resolve(world.me), content: () => Promise.resolve(fixtureContent) } as GameApi;
+  const api = { me: () => Promise.resolve(world.me), content: () => Promise.resolve(fixtureContent),
+    join: () => Promise.reject(new ApiFailure("confirm_merge", "")) } as unknown as GameApi;
   const straight: Straight = { get: () => world.straight === true, set: () => undefined };
   void wireDoor(api, world.join ?? null, { straight, go: () => { asked.went += 1; } });
   await settle();
@@ -130,4 +136,24 @@ const townCalls = (a: Asked) => a.calls.filter((u) => u.startsWith("/api/town"))
   el("begin").click();
   await settle();
   expect("not kept", [el("framed").hidden, el("begin").hidden, asked.went], [false, true, 0]);
+}
+{  // a game that can't be read: Continue without its line, asked once
+  const { asked, el } = await open({ me: { ...NEW, account }, town: null, unread: [500, "server_error"] });
+  expect("unread", shown(el), { begin: "Continue", sub: null, notice: false, join: false });
+  expect("unread is asked once", townCalls(asked), ["/api/town/glance"]);
+}
+{  // the server away for a moment: asked again, and no button until it answers
+  const world: World = { me: { ...NEW, account }, town: { town: "Somewhere", goal_text: null }, unread: [503, "save_unavailable"] };
+  const { asked, el } = await open(world);
+  expect("away, no button yet", el("begin").hidden, true);
+  delete world.unread;
+  await new Promise((r) => { setTimeout(r, 1100); });
+  await settle();
+  expect("away, asked again", [shown(el).begin, townCalls(asked).length], ["Continue", 2]);
+}
+{  // the released page's join boxes ask before this browser's game goes anywhere
+  const { el } = await open({ me: { ...NEW, account }, town: { town: "S", goal_text: null }, join: "ABCD-EFGH" });
+  el("join-code-form").dispatchEvent(new FakeEvent("submit"));
+  await settle();
+  expect("asked", [el("join-ask").hidden, el("begin").hidden], [false, true]);
 }

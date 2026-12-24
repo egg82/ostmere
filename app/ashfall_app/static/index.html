@@ -72,6 +72,27 @@ function bootFailed() {
         <p id="limited" hidden>Too many new games from here just now. Try again in a while.</p>
         <p id="framed" hidden><span>This browser can't save your game inside this page.</span> <a id="framed-link">Play Ostmere in its own tab</a></p>
         <p id="away" role="status" hidden>Can't reach the server. Try again in a moment.</p>
+        <!-- What a join asks, and what it shows after going over, once the new game is released (src/door/joinbox.ts). -->
+        <div id="join-ask" class="join-panel" role="group" tabindex="-1" aria-labelledby="join-ask-text" hidden>
+          <div id="join-ask-text">
+            <p id="join-ask-bring">Your game on this device will go with you to the other device's account, and you can play it on both.</p>
+            <p id="join-ask-words">Recovery words made on this device will stop working. The other device's will bring this game back.</p>
+            <p id="join-ask-both">Both devices have a game, and they can't be made into one. You can go over to the other device's game and leave this one behind. Only recovery words can bring it back.</p>
+          </div>
+          <div class="join-answers">
+            <button id="join-yes" class="main" type="button">Join</button>
+            <button id="join-no" type="button">Cancel</button>
+            <button id="join-over" class="main" type="button">Go to the other game</button>
+            <button id="join-stay" type="button">Stay here</button>
+          </div>
+        </div>
+        <div id="join-left" class="join-panel" role="group" tabindex="-1" aria-labelledby="join-left-heading" hidden>
+          <h2 id="join-left-heading">The game you left</h2>
+          <p id="join-left-new">These four words are the only way back to the game that was on this device. Write them down or save them. They're shown only once.</p>
+          <p id="join-left-words"></p>
+          <p id="join-left-had">Only the recovery words you made on this device can bring its game back. They can't be shown again.</p>
+          <div class="join-answers"><button id="join-left-go" class="main" type="button">Continue</button></div>
+        </div>
         <!-- Joining this browser to a game played elsewhere (app/client/src/begin.ts): a code, its link, or recovery words. -->
         <div id="have" hidden>
           <details id="have-code">
