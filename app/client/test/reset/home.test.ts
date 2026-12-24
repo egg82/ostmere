@@ -86,7 +86,7 @@ assert.equal(p.root.querySelectorAll(".home-screen").length, 0, "the question wa
 const mixes = payload<Shown>("largest_mix");
 p = await page(["largest_mix"]);
 one(p, ".to-day").click();
-const shares = (): string[] => all(p, ".tile-share").map((s) => s.textContent);
+const shares = (): string[] => all(p, ".row-share").map((s) => String(Reflect.get(s, "value")));
 const before = shares();
 const step = all(p, "button").find((b) => b.textContent === "+");
 assert.ok(step, "nothing to step a share with");

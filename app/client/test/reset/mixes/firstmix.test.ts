@@ -11,7 +11,7 @@ const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click"
 const button = (p: Page, says: string): FakeEl => all(p, "button").find((b) => b.textContent === says)!;
 const entry = (p: Page): string => all(p, ".to-day-mix")[0]!.textContent;
 const add = (p: Page): string => {
-  press(button(p, "Add"));
+  if (all(p, ".mix-tile").length === 0) press(button(p, "Add"));
   const name = all(p, ".mix-tile")[0]!.querySelector(".tile-name")!.textContent;
   press(all(p, ".mix-tile")[0]!);
   return name;
@@ -24,7 +24,7 @@ const names = [add(p), add(p)];
 press(button(p, "\u2039"));
 assert.equal(entry(p), "New mix \u00b7 Not saved yet");
 press(all(p, ".to-day")[0]!);
-assert.deepEqual(all(p, ".mix-tile").map((n) => n.querySelector(".tile-name")!.textContent), names, "what was left is still there");
+assert.deepEqual(all(p, ".mix-row").map((n) => n.querySelector(".row-name")!.children[0]!.textContent), names, "what was left is still there");
 
 press(button(p, "Save"));
 await wait(20);
@@ -35,6 +35,6 @@ assert.ok(all(p, ".mix-ask").every((n) => n.hidden), "nothing is asked first");
 p = await page(["mixes/small", "mixes/small_after"]);
 press(all(p, ".to-day")[0]!);
 press(button(p, "Save as new"));
-const given = all(p, ".mix-tile").map((n) => n.querySelector(".tile-name")!.textContent).join(" + ").slice(0, 40).trim();
+const given = all(p, ".mix-row").map((n) => n.querySelector(".row-name")!.children[0]!.textContent).join(" + ").slice(0, 40).trim();
 assert.equal(Reflect.get(all(p, ".ask-name")[0]!, "value"), given);
 assert.equal(Reflect.get(all(p, ".mix-ask")[0]!.querySelector(".main-button")!, "disabled"), false);

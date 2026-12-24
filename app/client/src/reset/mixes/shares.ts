@@ -7,8 +7,9 @@ export type Ref = { kind: Part["kind"]; id: string };
 
 /** The whole day, in basis points. */
 export const WHOLE = 10_000;
-/** One press of plus or minus: a whole percent. */
-export const STEP = 100;
+/** One press of plus or minus. */
+export const STEP = 500;
+export const PERCENT = 100;
 
 export const refOf = (p: Part): Ref => (p.kind === "card" ? { kind: "card", id: p.card } : { kind: "mix", id: p.mix });
 export const keyOf = (r: Ref): string => `${r.kind}:${r.id}`;
@@ -18,11 +19,54 @@ const same = (p: Part, r: Ref): boolean => keyOf(refOf(p)) === keyOf(r);
 export const shareOf = (parts: readonly Part[], r: Ref): number => parts.find((p) => same(p, r))?.share ?? 0;
 export const idleOf = (parts: readonly Part[]): number => WHOLE - parts.reduce((sum, p) => sum + p.share, 0);
 
-/** The share set, as far as there is idle time for it: no other share moves. One set to nothing keeps its place until it is saved. */
+/** What each of these gives of `lacks`. The largest gives until it is level with the next, then those two give alike, and so on down: so no
+ * run of presses goes back and forth between two of about a size. What doesn't divide falls to the first of them. */
+function given(shares: readonly number[], lacks: number): number[] {
+  const left = [...shares];
+  while (lacks > 0) {
+    const top = Math.max(...left);
+    if (!(top > 0)) break;
+    const next = Math.max(0, ...left.filter((s) => s < top));
+    const level = left.flatMap((s, i) => (s === top ? [i] : []));
+    const gives = Math.min(lacks, (top - next) * level.length);
+    level.forEach((i, n) => { left[i] = top - Math.floor(gives / level.length) - (n < gives % level.length ? 1 : 0); });
+    lacks -= gives;
+  }
+  return shares.map((s, i) => s - left[i]!);
+}
+
+/** The share set. More comes out of the idle time, and what that lacks from the largest of the others; less goes to the idle time. One set
+ * to nothing keeps its place until it is saved. */
 export function withShare(parts: readonly Part[], r: Ref, share: number): Part[] {
-  const most = shareOf(parts, r) + Math.max(0, idleOf(parts));
-  const set = part(r, Math.min(most, Math.max(0, Math.round(share))));
-  return parts.some((p) => same(p, r)) ? parts.map((p) => (same(p, r) ? set : p)) : [...parts, set];
+  const all = parts.some((p) => same(p, r)) ? parts : [...parts, part(r, 0)];
+  const set = Math.min(WHOLE, Math.max(0, Math.round(share)));
+  const gives = given(all.map((p) => (same(p, r) ? 0 : p.share)), set - shareOf(parts, r) - Math.max(0, idleOf(parts)));
+  return all.map((p, i) => ({ ...p, share: same(p, r) ? set : p.share - gives[i]! }));
+}
+
+/** One press of plus or minus. */
+export const nudged = (parts: readonly Part[], r: Ref, way: 1 | -1): Part[] => withShare(parts, r, shareOf(parts, r) + way * STEP);
+
+/** How long a held press waits before it goes on for the nth time, in milliseconds. */
+export const heldWait = (n: number): number => (n === 0 ? 450 : n < 8 ? 160 : 70);
+
+/** The whole of it shared out alike, but for `gone`, which gets none. What doesn't divide falls to the first of them. */
+export function evenly(parts: readonly Part[], gone: Ref | null): Part[] {
+  const sharing = parts.filter((p) => !gone || !same(p, gone)).map((p) => keyOf(refOf(p)));
+  const each = Math.floor(WHOLE / sharing.length);
+  return parts.map((p) => {
+    const at = sharing.indexOf(keyOf(refOf(p)));
+    return { ...p, share: at < 0 ? 0 : each + (at < WHOLE % sharing.length ? 1 : 0) };
+  });
+}
+
+/** The border after the i-th dragged to this place on the bar: what it moves goes between the two at it, or for the last to and from idle time. */
+export function dragged(parts: readonly Part[], i: number, to: number): Part[] {
+  const from = parts.slice(0, i).reduce((sum, p) => sum + p.share, 0);
+  const next = parts[i + 1];
+  const both = parts[i]!.share + (next ? next.share : idleOf(parts));
+  const mine = Math.min(both, Math.max(0, Math.round(to) - from));
+  return parts.map((p, n) => (n === i ? { ...p, share: mine } : n === i + 1 ? { ...p, share: both - mine } : p));
 }
 
 /** A card or mix joins with today's first share, an equal slice: out of the idle time, and what that lacks from the others in proportion. */
@@ -34,13 +78,10 @@ export function joined(parts: readonly Part[], r: Ref): Part[] {
   return [...parts.filter((p) => !same(p, r)).map((p) => ({ ...p, share: p.share - (given.get(keyOf(refOf(p))) ?? 0) })), part(r, mine)];
 }
 
-/** The next whole percent up or down, so that whole percents are reached from any share by the buttons alone. */
-export const nudged = (share: number, way: 1 | -1): number => (way > 0 ? Math.floor(share / STEP) + 1 : Math.ceil(share / STEP) - 1) * STEP;
-
 /** "4", "4.5" or "4,16" as basis points; null for anything else. */
 export function typed(text: string): number | null {
   const m = /^\s*(\d{1,3}(?:[.,]\d{1,2})?)\s*%?\s*$/.exec(text);
-  const bp = m ? Math.round(Number(m[1]!.replace(",", ".")) * STEP) : NaN;
+  const bp = m ? Math.round(Number(m[1]!.replace(",", ".")) * PERCENT) : NaN;
   return bp <= WHOLE ? bp : null;
 }
 

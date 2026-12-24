@@ -111,8 +111,7 @@ for (const name of ["scene_day", "edge_end"]) {
 // something the player opened: a day's mix, with its draft; a question, with an answer picked and not sent
 p = await open(["mixes/small", "mixes/small_after"]);
 p.click(".to-day");
-p.click(".mix-tile");
-p.click(".dock-nudge");
+p.click(".row-less");
 await holds("a mix being edited", () => { p.click(".mix-page .quiet-button"); });
 assert.equal(p.root.querySelector(".mix-page"), null);
 

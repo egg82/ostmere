@@ -8,23 +8,25 @@ import { Still } from "../work/press";
 import { noAnswer, whyNot } from "../shell/refusal";
 import { askSheet, type Asking } from "./ask";
 import { dayBar } from "./bar";
-import { shareDock } from "./dock";
 import { stepped, undone, type Draft, type Drafts } from "./drafts";
 import { Editing, type Shown } from "./editing";
 import { effects } from "./effect";
 import { dayName } from "./entry";
 import { nameOf } from "./facts";
 import { Forecast } from "./forecast";
-import { tileGrid } from "./grid";
 import { mixHead } from "./head";
 import { ruleList } from "./rules/rules";
-import type { Showing } from "./offered";
-import { idleOf, joined, kept, keyOf, refOf, shareOf, withShare, type Part, type Ref } from "./shares";
+import { queuePlan } from "../queue/plan";
+import { offered, type Showing } from "./offered";
+import { shareRows, type Row } from "./rows";
+import { dragged, evenly, idleOf, joined, kept, keyOf, nudged, refOf, shareOf, withShare, type Part, type Ref } from "./shares";
 import { mixTools } from "./tools";
 import { conflict } from "./twice";
 
-/** With no more tiles than this the page has room for two wide columns and the stores' times. */
-const FEW = 12;
+/** With no more rows than this there is room for the stores' times. */
+const FEW = 6;
+/** A mix does several jobs at once: with fewer than this in it, what could be added is listed under them unasked. */
+const SEVERAL = 2;
 
 export class MixPage implements Screen {
   readonly node = el("main", "mix-page");
@@ -35,10 +37,10 @@ export class MixPage implements Screen {
   private readonly forecast: Forecast;
   private readonly head;
   private readonly bar;
-  private readonly grid;
+  private readonly rows;
   private readonly tools;
   private readonly effect;
-  private readonly dock;
+  private readonly plan;
   private readonly twice;
   private readonly rules;
   private readonly ruleNotes = el("div", "rule-notes");
@@ -50,9 +52,6 @@ export class MixPage implements Screen {
   /** What got no answer, to be asked again. */
   private retry: (() => void) | null = null;
   private readonly sheet;
-  /** What each gave to the card added last, shown while the shares are still as that left them. */
-  private gave: { parts: readonly Part[]; by: Map<string, number> } | null = null;
-
   private readonly still: Still;
 
   constructor(private readonly ctx: ScreenContext, private readonly drafts: Drafts, close: () => void) {
@@ -60,26 +59,31 @@ export class MixPage implements Screen {
     this.forecast = new Forecast(ctx.actions, () => { this.redraw(); });
     this.head = mixHead(ctx, {
       back: close, person: (id) => { this.show(id); }, mix: (id) => { this.now?.picked.set(this.owner, id); this.restart(); },
-      undo: () => { this.edit(undone); }, save: () => { if (this.retry) this.retry(); else void this.save(); },
+      undo: () => { this.chosen = null; this.edit(undone); }, save: () => { if (this.retry) this.retry(); else void this.save(); },
     });
-    this.bar = dayBar(ctx);
-    this.grid = tileGrid(ctx, (r) => { this.chosen = r; this.redraw(); }, (r) => { this.join(r); });
+    this.bar = dayBar(ctx, (i, to, going) => { this.chosen = null; return this.edit((d) => stepped(d, dragged(d.now, i, to), going)); });
+    this.rows = shareRows(ctx, {
+      nudge: (r, way, going) => { this.share(r, (parts) => nudged(parts, r, way), going); },
+      set: (r, share) => { this.share(r, (parts) => withShare(parts, r, share), false); },
+      add: (r) => { this.join(r); },
+    });
     this.tools = mixTools(ctx, { back: () => { this.look({ kind: "mix" }); }, add: () => { this.look({ kind: "add" }); },
+      evenly: () => { this.chosen = null; this.edit((d) => stepped(d, evenly(d.now, this.now?.gone ?? null), false)); },
       saveNew: () => { this.ask({ kind: "name", given: this.now?.given ?? "" }); }, drop: () => { this.askDelete(); } });
     this.sheet = askSheet(ctx, { yes: (name) => { void (this.asking?.kind === "delete" ? this.drop(this.asking.mix) : this.saveAs(name)); }, no: () => { this.ask(null); } });
     this.effect = effects(ctx, (store) => {
       const on = this.now?.showing;
       this.look(on?.kind === "store" && on.store === store ? { kind: "mix" } : { kind: "store", store });
     });
-    this.dock = shareDock(ctx, (share, going) => { this.edit((d) => (this.chosen ? stepped(d, withShare(d.now, this.chosen, share), going) : d)); });
+    this.plan = queuePlan(ctx);
     this.twice = conflict(ctx, {
       take: () => { if (this.now) this.drafts.drop(this.now.mix.mix); this.restart(); },
       keep: () => { this.edit((d) => ({ ...d, from: this.now?.mix.parts ?? d.from })); },
     });
     this.rules = ruleList(ctx);
     this.said.setAttribute("role", "status");
-    this.body.append(this.notice, this.twice.node, this.sheet.node, this.grid.node, this.tools.node, this.rules.node, this.ruleNotes);
-    this.node.append(this.title, this.head.node, this.bar.node, this.body, this.effect.node, this.said, this.dock.node);
+    this.body.append(this.notice, this.twice.node, this.sheet.node, this.rows.node, this.tools.node, this.plan.node, this.rules.node, this.ruleNotes);
+    this.node.append(this.title, this.head.node, this.bar.node, this.body, this.said, this.effect.node);
   }
 
   /** Opens on this person's day. */
@@ -102,22 +106,28 @@ export class MixPage implements Screen {
     this.forecast.try(this.now?.trying() ?? []);
   }
 
-  private edit(how: (d: Draft) => Draft): void {
-    if (!this.now) return;
-    this.drafts.keep(this.now.mix.mix, how(this.now.draft));
+  /** False: it changed nothing. */
+  private edit(how: (d: Draft) => Draft): boolean {
+    if (!this.now) return false;
+    const was = this.now.draft, next = how(was);
+    this.drafts.keep(this.now.mix.mix, next);
     this.quiet();
     this.foresee();
     this.redraw();
+    return next !== was;
   }
 
   private join(r: Ref): void {
     if (!this.now) return;
-    const before = this.now.draft.now, parts = joined(before, r);
-    this.gave = { parts, by: new Map(parts.map((p) => [keyOf(refOf(p)), Math.max(0, shareOf(before, refOf(p)) - p.share)])) };
-    this.now.showing = { kind: "mix" };   // first: the edit's redraw keeps the chosen tile only if it is among those shown
+    this.now.showing = { kind: "mix" };
+    this.share(r, (parts) => joined(parts, r), false);
+    this.rows.focus(r);
+  }
+
+  /** An edit of one job's share, which the bar then marks. */
+  private share(r: Ref, how: (parts: readonly Part[]) => Part[], going: boolean): void {
     this.chosen = r;
-    this.edit((d) => stepped(d, parts, false));
-    this.grid.focus();
+    this.edit((d) => stepped(d, how(d.now), going));
   }
 
   private restart(): void {
@@ -133,7 +143,7 @@ export class MixPage implements Screen {
     this.now.showing = next;
     this.redraw();
     this.body.scrollTop = 0;
-    this.grid.focus();
+    this.rows.focus(null);
   }
 
   /** Forgets what was asked and what came of it. */
@@ -147,7 +157,7 @@ export class MixPage implements Screen {
     this.quiet();
     this.asking = asking;
     this.redraw();
-    if (!asking) this.grid.focus();
+    if (!asking) this.rows.focus(null);
   }
 
   private askDelete(): void {
@@ -206,8 +216,7 @@ export class MixPage implements Screen {
     const { view, mix, day, draft } = now;
     const { after } = this.forecast;
     const tiles = now.tiles(after);
-    if (!tiles.some((t) => this.chosen && keyOf(t.ref) === keyOf(this.chosen))) this.chosen = tiles[0]?.ref ?? null;
-    const on = this.chosen, key = on && keyOf(on);
+    const key = this.chosen && keyOf(this.chosen);
     const mine = day.owner === view.days[0]?.owner;
     const elsewhere = this.drafts.elsewhere(mix.mix, mix.parts);
     this.title.textContent = mine ? ctx.word("your_day") : dayName(ctx, day);
@@ -225,9 +234,12 @@ export class MixPage implements Screen {
     this.twice.draw(elsewhere ? { saved: mix.parts, mine: draft.now } : null);
     const label = this.label(now, tiles.length > 0);
     const full = tiles.map((t) => this.wasted(t));
-    const gave = this.gave?.parts === draft.now ? this.gave.by : null;
-    this.grid.draw(tiles.map((t, i) => ({ ...t, full: full[i] ?? null, gave: gave?.get(keyOf(t.ref)) ?? 0 })), key, label);
+    const was = draft.steps.at(-1);
+    const rows = tiles.map((t, i): Row => ({ ...t, full: full[i] ?? null, gave: this.chosen && was && keyOf(t.ref) !== key ? Math.max(0, shareOf(was, t.ref) - t.share) : 0 }));
+    const own = now.showing.kind === "mix";
+    this.rows.draw(rows, own && kept(draft.now).length < SEVERAL ? this.offers(now) : [], own ? idleOf(draft.now) : null, label);
     this.tools.draw(now, label);
+    this.plan.draw(view);
     this.rules.draw(view, day);
     ctx.notes.put(this.ruleNotes, this.rules.node.hidden ? [] : ctx.notes.beside(ctx, view, "part", "rules"));
     const limit = now.showing.kind === "store" ? now.showing.store : null;
@@ -235,10 +247,13 @@ export class MixPage implements Screen {
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);
     const asked = this.asking, unanswered = this.retry !== null;
     this.sheet.draw(asked, mix.name, unanswered, asked ? this.said.textContent : "");
-    this.grid.node.hidden = this.tools.node.hidden = asked !== null;
+    this.rows.node.hidden = this.tools.node.hidden = asked !== null;
     if (unanswered && !asked) noAnswer(ctx, this.said, this.head.save);
     this.said.hidden = asked !== null || this.said.textContent === "";
-    this.dock.draw(on && !asked ? { name: nameOf(view, mix, on), share: shareOf(draft.now, on), idle: idleOf(draft.now) } : null);
+  }
+
+  private offers({ view, mix, draft }: Editing): Row[] {
+    return offered(view, mix, draft.now).map((ref) => ({ ref, name: nameOf(view, mix, ref), share: 0, order: null, full: null, gone: false, gave: 0 }));
   }
 
   private wasted({ waste }: Shown): string | null {
