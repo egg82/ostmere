@@ -6,7 +6,7 @@ export interface Spot { readonly left: number; readonly top: number }
 const GAP = 6;
 const STEP = 8;
 
-const over = (a: Box, b: Box): boolean =>
+export const over = (a: Box, b: Box): boolean =>
   a.left < b.left + b.width && b.left < a.left + a.width && a.top < b.top + b.height && b.top < a.top + a.height;
 
 const within = (n: number, low: number, high: number): number => Math.min(Math.max(n, low), Math.max(low, high));

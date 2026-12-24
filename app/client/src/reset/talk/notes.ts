@@ -1,15 +1,18 @@
 // The notes nobody has dismissed (SC53). There is one queue for the whole page and never more than one note up, in a small box laid
 // over the page beside its thing, which has the ring. A note whose thing isn't in sight doesn't hold back one whose thing is. A note
 // goes with its cross, or when its thing is used: every tap and every done action comes here.
+// Where no gap holds it, it lies over the strip (591): only from the first press after the strip's newest line has been on screen.
 import type { Wire } from "../../api/reset";
 import { el } from "../../ui/dom";
+import { keptOf } from "../book/kept";
+import { wide } from "../frame/scroll";
 import { canMake } from "../mixes/rules/rulenew";
 import type { Action } from "../shell/actions";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Press } from "../work/press";
 import { linked } from "./leads";
-import { type Box, placeBy } from "./place";
+import { type Box, over, placeBy, type Spot } from "./place";
 
 type Note = Wire["Note"];
 type Beside = NonNullable<Note["beside"]>["to"];
@@ -32,9 +35,11 @@ const THING: Readonly<Partial<Record<Beside, (id: string) => string>>> = {
   part: (id) => ({ mix: ".to-day", rules: ".mix-rules", coming: ".coming-line" })[id] ?? `[data-part="${id}"]`,
 };
 
-const TAPPABLE = "button, a[href], input, select, textarea, summary, label, [role=\"button\"], [role=\"tab\"], [data-card]";
+const TAPPABLE = ".strip, button, a[href], input, select, textarea, summary, label, [role=\"button\"], [role=\"tab\"], [data-card]";
 /** The widths the box is tried at, the widest first: a narrower one fits a narrower gap. */
 const WIDTHS = [320, 240, 180];
+/** A scroll has come to rest when none has come for this long. */
+const REST_MS = 150;
 
 export class Notes {
   /** Dismissed on this page. The server may not have heard yet. */
@@ -47,15 +52,51 @@ export class Notes {
   private latest: { ctx: ScreenContext; view: View } | null = null;
   private since: number | null = null;
   private timer = 0;
+  private frame = 0;
+  private rest = 0;
+  /** What the box was last put down by, and where both stood. */
+  private stood: { by: HTMLElement; from: Box; spot: Spot } | null = null;
+  /** The strip's newest line that has been on screen, and the one a press has come after since. */
+  private seen: Element | null = null;
+  private pressed: Element | null = null;
+  /** The strip the box lies over, and the words as they were before they were cut to it. */
+  private under: HTMLElement | null = null;
+  private full: Node[] = [];
+  private open: () => void = () => undefined;
 
   constructor(private readonly press: Press) {
     this.say.setAttribute("aria-live", "polite");
     this.box.hidden = true;
     document.body.append(this.box, this.say);
     const again = (): void => { window.setTimeout(() => this.draw(), 0); };
-    document.addEventListener("scroll", () => this.draw(), true);
+    document.addEventListener("scroll", () => this.scroll(), true);
+    document.addEventListener("click", () => {
+      const line = newestOn(stripNode());
+      if (line === this.seen) this.pressed = line;
+    }, true);
+    this.box.addEventListener("click", (e) => {
+      if (this.box.classList.contains("cut") && !(e.target as Element).closest(".cross")) this.open();
+    });
     document.addEventListener("click", again);
     window.addEventListener("resize", again);
+  }
+
+  /** Once a frame the box goes as far as what it stands by; a gap is looked for again at rest, or when it would cover something. */
+  private scroll(): void {
+    window.clearTimeout(this.rest);
+    this.rest = window.setTimeout(() => this.draw(), REST_MS);
+    this.frame ||= window.requestAnimationFrame(() => { this.frame = 0; this.follow(); });
+  }
+
+  private follow(): void {
+    if (!this.up || !this.stood || this.box.hidden) return;
+    const { by, from, spot } = this.stood, at = rectOf(by);
+    const box = { left: spot.left + at.left - from.left, top: spot.top + at.top - from.top, width: this.box.offsetWidth, height: this.box.offsetHeight };
+    const screen = seenScreen();
+    const inside = box.left >= screen.left && box.top >= screen.top && box.left + box.width <= screen.left + screen.width
+      && box.top + box.height <= screen.top + screen.height;
+    if (!inside || !inSight(this.up.thing, screen) || this.taken(this.under).some((t) => over(box, t))) return this.draw();
+    this.put(box);
   }
 
   /** The page has been drawn. */
@@ -92,10 +133,21 @@ export class Notes {
     this.since = null;
     this.ring(view, next.n, next.thing);
     this.up = { line: next.n.line, thing: next.thing };
-    this.place(next.thing);
+    if (this.place(next.thing)) {
+      if (!this.told.has(next.n.line)) this.say.textContent = next.n.text;
+      this.told.add(next.n.line);
+    } else this.box.hidden = true;   // its thing has the ring while it waits
+    this.look();
+  }
+
+  /** The strip's newest line counts as seen while the strip is on screen with nothing of ours over it. */
+  private look(): void {
+    const strip = stripNode();
+    if (strip && !this.under && shownWhole(strip) && (this.box.hidden || !over(rectOf(strip), boxOf(this.box)))) this.seen = newestOn(strip);
   }
 
   private clear(): void {
+    this.lie(null);
     this.box.hidden = true;
     this.up?.thing.classList.remove("noted");
   }
@@ -109,9 +161,15 @@ export class Notes {
     const words = el("p", "note-words");
     words.append(...linked(ctx, view, n.text, n.links));
     this.box.dataset["note"] = n.line;
+    this.lie(null);
+    this.full = [...words.childNodes];
     this.box.replaceChildren(words, cross(ctx, () => this.dismiss(ctx, n.line)));
-    if (!this.told.has(n.line)) this.say.textContent = n.text;
-    this.told.add(n.line);
+    this.open = () => {
+      keptOf(ctx.actions).part = "notes";
+      ctx.visited.tab = "book";
+      this.dismiss(ctx, n.line);
+      ctx.done();
+    };
   }
 
   /** The cross. The keyboard, which was on it, goes to the thing. */
@@ -124,20 +182,68 @@ export class Notes {
     button?.focus({ preventScroll: true });
   }
 
-  private place(thing: HTMLElement): void {
-    const screen = seenScreen();
-    const taken = Array.from(document.querySelectorAll<HTMLElement>(TAPPABLE))
-      .filter((n) => n !== this.box && !this.box.contains(n)).map(rectOf).filter((r) => r.width > 0 && r.height > 0);
+  /** What can be tapped, as far as it is in sight. `but`: the strip, when the box is to lie over it. */
+  private taken(but: HTMLElement | null = null): Box[] {
+    const panel = wide() ? document.querySelector<HTMLElement>(".game > .panel") : null;
+    return Array.from(document.querySelectorAll<HTMLElement>(TAPPABLE))
+      .filter((n) => !this.box.contains(n) && !but?.contains(n))
+      .map((n) => (panel?.contains(n) ? clip(rectOf(n), rectOf(panel)) : rectOf(n))).filter((r) => r.width > 0 && r.height > 0);
+  }
+
+  private put({ left, top }: Spot): void {
+    this.box.style.left = `${left}px`;
+    this.box.style.top = `${top}px`;
+  }
+
+  /** By its thing where a gap holds it, else over the strip, whose tap has another way; false where neither may. */
+  private place(thing: HTMLElement): boolean {
+    this.lie(null);
+    const screen = seenScreen(), taken = this.taken(), at = rectOf(thing);
     this.box.hidden = false;
     for (const width of WIDTHS) {
       this.box.style.width = `${Math.min(width, screen.width)}px`;
-      const spot = placeBy(rectOf(thing), { width: this.box.offsetWidth, height: this.box.offsetHeight }, screen, taken);
+      const spot = placeBy(at, { width: this.box.offsetWidth, height: this.box.offsetHeight }, screen, taken);
       if (!spot) continue;
-      this.box.style.left = `${spot.left}px`;
-      this.box.style.top = `${spot.top}px`;
-      return;
+      this.put(spot);
+      this.stood = { by: thing, from: boxOf(thing), spot };
+      return true;
     }
-    this.clear();   // no gap on this screen holds it: it is up when the page has been scrolled to where one does
+    const strip = stripNode();
+    if (!strip || !shownWhole(strip) || this.pressed !== newestOn(strip)) return false;
+    const room = boxOf(strip);
+    if (this.taken(strip).some((t) => over(room, t))) return false;
+    this.lie(strip);
+    this.put(room);
+    this.box.style.width = `${room.width}px`;
+    this.box.style.height = `${room.height}px`;
+    this.stood = { by: strip, from: room, spot: room };
+    this.cut();
+    return true;
+  }
+
+  /** Takes the strip, or gives it back. While the box lies there the strip's own tap is off. */
+  private lie(strip: HTMLElement | null): void {
+    if (this.under) this.under.inert = false;
+    this.under = strip;
+    if (strip) strip.inert = true;
+    this.box.classList.toggle("over-strip", strip !== null);
+    if (strip) return;
+    this.box.style.height = "";
+    if (this.box.classList.contains("cut")) this.box.querySelector(".note-words")!.replaceChildren(...this.full);
+    this.box.classList.remove("cut");
+  }
+
+  /** Words too long for the strip's rows end at a whole word, and a tap then opens all of them. */
+  private cut(): void {
+    const words = this.box.querySelector<HTMLElement>(".note-words")!;
+    const long = (): boolean => words.scrollHeight > words.clientHeight + 1;
+    if (!long()) return;
+    this.box.classList.add("cut");
+    const rest = words.textContent!.split(" ");
+    do {
+      rest.pop();
+      words.textContent = `${rest.join(" ")}\u2026`;
+    } while (rest.length > 1 && long());
   }
 
   /** A tap on the page. One on a note itself uses nothing. */
@@ -175,10 +281,21 @@ export function cross(ctx: ScreenContext, off: () => void): HTMLButtonElement {
 
 const rectOf = (n: Element): Box => n.getBoundingClientRect();
 
-/** The screen but for the bars that lie over what scrolls under them (talk/sight.ts). */
+const boxOf = (n: Element): Box => {
+  const { left, top, width, height } = rectOf(n);
+  return { left, top, width, height };
+};
+
+/** The part of one box that lies inside another. */
+function clip(a: Box, b: Box): Box {
+  const left = Math.max(a.left, b.left), top = Math.max(a.top, b.top);
+  return { left, top, width: Math.max(0, Math.min(a.left + a.width, b.left + b.width) - left), height: Math.max(0, Math.min(a.top + a.height, b.top + b.height) - top) };
+}
+
+/** The screen but for the bars that lie over what scrolls under them (talk/sight.ts). On a wide page there are none. */
 function seenScreen(): Box {
   let top = 0, bottom = 0;
-  for (const bar of document.querySelectorAll<HTMLElement>(".goal-bar, .tab-bar")) {
+  for (const bar of document.querySelectorAll<HTMLElement>(".goal-bar, .tabs")) {
     const at = getComputedStyle(bar).position;
     if (at === "fixed") bottom += bar.offsetHeight || 0;
     else if (at === "sticky") top += bar.offsetHeight || 0;
@@ -186,16 +303,35 @@ function seenScreen(): Box {
   return { left: 0, top, width: document.documentElement.clientWidth, height: window.innerHeight - top - bottom };
 }
 
+/** The screen, or what of it the panel shows for something that scrolls inside the panel. */
+function seenFor(node: HTMLElement, screen: Box): Box {
+  const panel = wide() ? document.querySelector<HTMLElement>(".game > .panel") : null;
+  return panel?.contains(node) ? clip(screen, rectOf(panel)) : screen;
+}
+
+function inSight(node: HTMLElement, screen: Box): boolean {
+  const seen = seenFor(node, screen), r = rectOf(node);
+  return r.top < seen.top + seen.height && r.top + r.height >= seen.top && r.left < seen.left + seen.width && r.left + r.width > seen.left;
+}
+
+const stripNode = (): HTMLElement | null => document.querySelector<HTMLElement>(".strip");
+const newestOn = (strip: HTMLElement | null): Element | null => strip?.querySelector(".lines")?.lastElementChild ?? strip;
+
+function shownWhole(strip: HTMLElement): boolean {
+  const r = rectOf(strip), seen = seenFor(strip, seenScreen());
+  return !strip.parentElement?.closest("[hidden], [inert]") && !strip.hidden && r.height > 0 && r.top >= seen.top && r.top + r.height <= seen.top + seen.height;
+}
+
 /** The note's thing, where it is in sight. A note about nothing that is on a page stands on the home screen. */
 function thingOf(view: View, n: Note): HTMLElement | null {
+  if (n.beside?.to === "part" && n.beside.id === "coming" && view.coming === null) return null;   // it speaks of a time
   const loose = !hasPage(view, n);
   const where = loose ? ".home-notes" : THING[n.beside!.to]!(n.beside!.id);
   const screen = seenScreen();
   for (const node of document.querySelectorAll<HTMLElement>(where)) {
     if (node.closest("[hidden], [inert]")) continue;
     const r = rectOf(node);
-    if (r.width > 0 && (loose || r.height > 0) && r.top < screen.top + screen.height && r.top + r.height >= screen.top
-      && r.left < screen.width && r.left + r.width > 0) return node;
+    if (r.width > 0 && (loose || r.height > 0) && inSight(node, screen)) return node;
   }
   return null;
 }
@@ -217,10 +353,3 @@ const PARTS: Readonly<Record<string, (view: View) => boolean>> = {
   rules: (view) => partOpen(view, "mix") && view.days.some((d) => d.rules.length > 0 || canMake(view, d)),
   coming: () => true,   // head.ts draws it beside a time alone, and it waits for one: it is never loose
 };
-
-/** The keyboard goes on from the button before the note, which is mostly the thing it was about. */
-function leaveTo(note: HTMLElement): void {
-  const all = Array.from(document.querySelectorAll<HTMLElement>("button"));
-  const before = all.slice(0, all.findIndex((b) => note.contains(b))).filter((b) => b.offsetParent !== null);
-  before.at(-1)?.focus({ preventScroll: true });
-}

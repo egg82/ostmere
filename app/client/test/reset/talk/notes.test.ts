@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { FakeEvent, type FakeEl } from "../../fake-dom";
-import { page, payload, wait, type Page } from "../page";
+import { noteBox, page, payload, pressed, set, upNote, wait, type Page } from "../page";
 
 type View = Wire["View"];
 type To = NonNullable<Wire["Note"]["beside"]>["to"];
@@ -17,8 +17,6 @@ const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
 const one = (p: Page, sel: string): FakeEl => { const n = p.root.querySelector(sel); assert.ok(n, `no ${sel}`); return n; };
 const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); };
 const button = (p: Page, says: string): FakeEl => all(p, "button").find((b) => b.textContent === says)!;
-const lines = (p: Page, sel: string): (string | undefined)[] => all(p, `${sel} .note`).map((n) => n.dataset["note"]);
-const up = (p: Page, line: string): number => all(p, `[data-note="${line}"]`).length;
 
 async function open(change: (v: View) => View, clock?: () => number): Promise<{ p: Page; view: View }> {
   const view = change({ ...structuredClone(quiet.view), coming: COMING, notes: structuredClone(NOTES) });
@@ -29,22 +27,29 @@ async function open(change: (v: View) => View, clock?: () => number): Promise<{ 
   return { p, view };
 }
 
-// each beside its thing
+// each beside its thing, which alone is in sight
+const noted = (p: Page): string[] => all(p, ".noted").map((n) => n.className);
 let { p } = await open((v) => v);
-assert.deepEqual(lines(p, ".home-notes"), [], "a note whose thing is on a page is at home too");
-assert.deepEqual(lines(p, ".day-notes"), ["mix"]);
-assert.deepEqual(lines(p, ".coming-notes"), ["coming"]);
+const beside = async (line: string, thing: string): Promise<void> => {
+  for (const n of p.root.querySelectorAll("*")) n.rect = { left: 0, top: 0, width: 0, height: 0, right: 0, bottom: 0 };
+  set(p, thing);
+  await pressed();
+  assert.equal(upNote(), line, `no ${line} beside ${thing}`);
+  assert.deepEqual(all(p, ".noted"), [one(p, thing)], `${thing} hasn't the ring: ${noted(p)}`);
+};
+await beside("mix", ".to-day");
+await beside("coming", ".coming-line");
 press(one(p, '[data-tab="town"]'));
-assert.deepEqual(lines(p, '.skill-row[data-skill="k1"]'), ["skill"]);
+await beside("skill", '.skill-row[data-skill="k1"]');
 press(one(p, '[data-tab="work"]'));
 press(one(p, ".to-day"));
-assert.deepEqual(lines(p, ".rule-notes"), ["rules"]);
+await beside("rules", ".mix-rules");
 
 // where the thing is on no screen the note is on the home screen: no rule can be made before there is a mix
 ({ p } = await open((v) => ({ ...v, mixes: [], notes: [NOTES[1]!] })));
-assert.deepEqual(lines(p, ".home-notes"), ["rules"]);
+await beside("rules", ".home-notes");
 ({ p } = await open((v) => ({ ...v, days: [], notes: [NOTES[0]!] })));
-assert.deepEqual(lines(p, ".home-notes"), ["mix"]);
+await beside("mix", ".home-notes");
 
 // a thing used: its note is gone and the server is told, and only its own
 const uses: readonly [string, (p: Page) => void | Promise<void>][] = [
@@ -64,32 +69,38 @@ for (const [line, use] of uses) {
   await use(p);
   await wait(20);
   assert.deepEqual(p.server.looked.filter((id) => NOTES.some((n) => n.line === id)), [line]);
-  assert.equal(up(p, line), 0, `${line} is still up`);
+  set(p, "*");
+  await pressed();
+  assert.notEqual(upNote(), line, `${line} is still up`);
 }
 
 // a tap on a note itself uses nothing
-({ p } = await open((v) => v));
+({ p } = await open((v) => ({ ...v, notes: [NOTES[3]!] })));
 press(one(p, '[data-tab="town"]'));
-press(one(p, ".skill-row .note-words"));
+await beside("skill", '.skill-row[data-skill="k1"]');
+press(noteBox().querySelector(".note-words")!);
 assert.deepEqual(p.server.looked.filter((id) => id === "skill"), []);
 
 // the card
 ({ p } = await open((v) => ({ ...v, notes: [note("card", "card", v.cards[0]!.card)] })));
-assert.equal(up(p, "card"), 1);
+await beside("card", `[data-card="${quiet.view.cards[0]!.card}"]`);
 press(one(p, `[data-card="${quiet.view.cards[0]!.card}"]`));
 await wait(20);
 assert.ok(p.server.looked.includes("card"));
-assert.equal(up(p, "card"), 0);
+await pressed();
+assert.equal(upNote(), null);
 
 // the countdown's note speaks of a time: with none on the page it is drawn nowhere and stays undismissed, and is back beside the next
 for (const opened of [null, { open_parts: ["mix" as const], open_skills: [] }]) {
   const made = await open((v) => ({ ...v, coming: null, opened, notes: [NOTES[2]!] }));
   p = made.p;
-  assert.equal(up(p, "coming"), 0, "it is up with no time on the page");
+  set(p, "*");
+  await pressed();
+  assert.equal(upNote(), null, "it is up with no time on the page");
   assert.deepEqual(p.server.looked, []);
   p.held.take({ kind: "view", view: { ...made.view, actions: made.view.actions + 1, coming: COMING } });
   await wait(20);
-  assert.deepEqual(lines(p, ".coming-notes"), ["coming"]);
+  await beside("coming", ".coming-line");
 }
 
 // a note that comes while a finger is down waits, so that nothing moves under it
@@ -97,12 +108,15 @@ for (const opened of [null, { open_parts: ["mix" as const], open_skills: [] }]) 
   let now = 0;
   const made = await open((v) => ({ ...v, notes: [] }), () => now);
   p = made.p;
+  set(p, "*");
+  noteBox().rect = { left: 0, top: 0, width: 240, height: 60, right: 240, bottom: 60 };
   const finger = one(p, '[data-tab="work"]');
   finger.dispatchEvent(new FakeEvent("pointerdown"));
   p.held.take({ kind: "view", view: { ...made.view, actions: made.view.actions + 1, notes: [NOTES[0]!] } });
-  assert.equal(up(p, "mix"), 0, "it came under the finger");
+  set(p, ".to-day");
+  assert.equal(upNote(), null, "it came under the finger");
   finger.dispatchEvent(new FakeEvent("pointerup"));
   now = 10_000;
   await wait(1600);
-  assert.deepEqual(lines(p, ".day-notes"), ["mix"]);
+  assert.equal(upNote(), "mix");
 }
