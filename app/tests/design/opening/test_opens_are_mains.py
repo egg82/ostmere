@@ -32,5 +32,8 @@ def test_a_store_and_a_skill_open_as_mains_do() -> None:
 
 
 def test_a_part_of_the_page_opens_as_mains_feature_does() -> None:
+    """The rules come with the evening's scene in main; the sheet writes the card that the scene lands with, at once."""
+    dusk = next(r for r in rows("beats") if r["id"] == "t_evening")
+    assert dusk["when"].startswith("done:evening &") and dusk["lands"] == "now"
     mains, page = unlocked(), {r["id"]: r["when"] for r in rows("screen")}
-    assert {p: page[p.value] for p in PagePart} == {p: mains["feature", p.value] for p in PagePart}
+    assert {p: page[p.value] for p in PagePart} == {p: "done:evening" if (when := mains["feature", p.value]) == "seen:t_evening" else when for p in PagePart}
