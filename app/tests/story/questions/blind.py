@@ -99,7 +99,7 @@ def visits(book: Catalogue, *days: int, save: Save | None = None) -> Save:
 
 def opened(save: Save) -> Save:
     """The player opens the question's page."""
-    return looks(save, Look(questions=frozenset({ASK})), frozenset())
+    return looks(save, catalogue(), save.economy.time, Look(questions=frozenset({ASK})), frozenset())
 
 
 def put(save: Save, book: Catalogue, **values: Value) -> Save:

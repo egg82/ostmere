@@ -188,5 +188,5 @@ def test_sc7_a_question_is_held_back_until_the_scenes_before_it_are_read() -> No
 def test_en28_opening_a_question_is_what_shows_its_card() -> None:
     book = catalogue(questions=(question("q", gone_past=left()),))
     save = look(new(book), book).save
-    opened = looked_at(save, Look(questions=frozenset({Q})), frozenset())
+    opened = looked_at(save, book, save.economy.time, Look(questions=frozenset({Q})), frozenset())
     assert (on_screen(gone_past(save, book).save), on_screen(gone_past(opened, book).save)) == (["q"], [])

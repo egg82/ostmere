@@ -89,7 +89,7 @@ def test_a_card_is_marked_once_what_it_was_short_of_is_there(then: int, now: int
         return replace(save, economy=replace(save.economy, stores={WOOD: Segment(0, units(wood), 0)}))
 
     save = holding(now)
-    save = look(save, Look(cards=card_looks(holding(then), made, (SHED,))), frozenset())
+    save = look(save, made, save.economy.time, Look(cards=card_looks(holding(then), made, (SHED,))), frozenset())
     save = replace(save, economy=replace(save.economy, cards={SHED: CardState(work=work)}))
     assert next(c for c in view(save, made).cards if c.card == SHED).changes == marks
 
@@ -343,7 +343,7 @@ def test_the_book_has_a_page_a_day_with_its_notes_last_and_says_which_are_new():
     first = ("day_0_3", ["early", "late", "note"], True)
     assert pages(save) == [first]
     assert view(save, made).book[0].pages[0].title == "Leaf 2"
-    save = look(save, Look(read=frozenset({"day_0_3"})), frozenset())
+    save = look(save, made, save.economy.time, Look(read=frozenset({"day_0_3"})), frozenset())
     after = pages(replace(save, story=replace(save.story, unshown=())))
     assert after == [(*first[:2], False), ("day_2_1", ["last"], True)]
     more = replace(save, story=replace(save.story, unshown=(), journal=(early, late, replace(early, line=LineKey("third")), last)))

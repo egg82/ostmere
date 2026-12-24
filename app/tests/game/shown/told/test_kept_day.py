@@ -45,7 +45,7 @@ def test_the_first_day_is_day_1_and_what_follows_the_night_is_day_2() -> None:
     talk = LastVisit(talk=(Said(LineKey("chatter.13"), "Hm.", 0),))
     spoke = visit(replace(now, page=told(now.page, False, talk)), made, now.economy.time, False)
     assert spoke.said == () and titles(spoke.save) == ["Day 1"]
-    after, kept = recorded(look(spoke.save, Look(), frozenset(), frozenset({LineKey("chatter.13")})), made)
+    after, kept = recorded(look(spoke.save, made, spoke.save.economy.time, Look(), frozenset(), frozenset({LineKey("chatter.13")})), made)
     assert [(str(x.line.line), x.day) for x in kept] == [("chatter.13", 0)]
     assert titles(after) == ["Day 1", "Day 2"]
 

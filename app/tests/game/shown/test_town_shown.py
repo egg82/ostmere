@@ -91,7 +91,7 @@ def test_whoever_sleeps_in_town_is_drawn_and_named_at_night_alone():
 def told(save: Save, made: Catalogue, *people: str) -> Save:
     """The page says these are drawn in the town's picture that it has on screen."""
     sent = seen(LookRequest(card_ids=[], question_ids=[], page_ids=[], note_ids=[], other_ids=[], people_ids=[*people]), made)
-    return look(save, replace(sent.look, people=people_drawn(save, made, sent.people)), frozenset())
+    return look(save, made, save.economy.time, replace(sent.look, people=people_drawn(save, made, sent.people)), frozenset())
 
 
 def test_a_newcomer_of_the_night_is_a_leak_by_day_until_they_were_drawn():

@@ -151,7 +151,8 @@ def later(save: Save, made: Catalogue, visits: int = 2) -> Save:
 def test_once_met_always_met(before: Callable[[Save], Save]):
     """Ruling 549: by a coming home, a job's end or a reply, none of which the story keeps as said."""
     made = quiet()
-    save = look(before(begun(made)), Look(), frozenset(), SHOWN)
+    said_ = before(begun(made))
+    save = look(said_, made, said_.economy.time, Look(), frozenset(), SHOWN)
     after = later(save, made)
     assert CHAT.line not in after.story.said and CHAT not in (*after.page.last.coming_home, *after.page.last.talk) and not after.page.last.ended
     assert (Named.PERSON, "bob") in view(after, made).names and BOB in may(after, made).people
@@ -175,7 +176,8 @@ def test_a_jobs_end_behind_an_unread_scene_meets_nobody():
 def test_a_scene_that_comes_after_a_reply_leaves_its_speaker_met():
     """The reply was on screen before the scene, which now holds back what the visit says."""
     made = quiet()
-    save = look(answered(begun(made)), Look(), frozenset(), SHOWN)
+    said_ = answered(begun(made))
+    save = look(said_, made, said_.economy.time, Look(), frozenset(), SHOWN)
     after = waiting(visit(save, made, save.economy.time, False).save, "B1")
     assert CHAT in after.page.last.talk and (Named.PERSON, "bob") in view(after, made).names
 
@@ -186,7 +188,7 @@ def test_whoever_asks_is_met_once_the_question_is_opened():
     made = replace(made, questions={ash: replace(made.questions[ash], who=(BOB,))})
     save = begun(made)
     save = replace(save, story=replace(save.story, asked={ash: Asked(Since(0, 1))}))
-    opened = look(save, Look(questions=frozenset({ash})), frozenset())
+    opened = look(save, made, save.economy.time, Look(questions=frozenset({ash})), frozenset())
     for now, asks in ((save, ()), (opened, (BOB,)), (drawn_before(save), (BOB,)), (later(opened, made), (BOB,))):
         got = view(now, made)
         [question] = got.questions

@@ -1,6 +1,6 @@
 """The story's entry points, called by game/ alone. Each gives a new story, what was said, and what it asks of the economy as
 `Ask` values, which game/ hands on. The story never moves a store itself."""
-from collections.abc import Callable, Iterable, Mapping, Set
+from collections.abc import Callable, Iterable, Mapping, Sequence, Set
 from dataclasses import dataclass, replace
 
 from ..design.cards import Sets
@@ -200,8 +200,13 @@ def unsaid(story: Story, catalogue: Catalogue, lines: Set[LineKey]) -> Story:
     return talk.unsaid(story, catalogue, lines)
 
 
-def raid_lines(catalogue: Catalogue) -> frozenset[LineKey]:
-    return talk.raid_lines(catalogue)
+def shown_sets(catalogue: Catalogue, lines: Sequence[LineKey]) -> tuple[Sets, ...]:
+    """What those lines of talk set, once the page has shown them."""
+    return talk.shown_sets(catalogue, lines)
+
+
+def kept_lines(catalogue: Catalogue) -> frozenset[LineKey]:
+    return talk.kept_lines(catalogue)
 
 
 def cards_seen(story: Story, asked: Iterable[OfferId], now: Since) -> Story:
