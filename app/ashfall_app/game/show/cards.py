@@ -88,9 +88,9 @@ def _there(d: Desk, store: StoreId, takes: int) -> int | None:
 def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
     state, town = state_of(d.save.economy, card.id), d.at.town
     why, takes = waits(town, card), asks(town, card, None)
-    wants = asks(town, card, goes_now(town, card))
     turn = _turn(d, card, state, ready)
     running, trip = under_way(state) or state.trip is not None, state.trip
+    wants: Mapping[StoreId, int] = {} if under_way(state) else asks(town, card, goes_now(town, card))   # paid as the work started
     changes = _changes(reached(state, card), takes, could_start(town, card), d.real.page.looked.cards.get(card.id)) if goes(card) or card.on_tasks or d.first_day else ()
     party = card.doer if isinstance(card.doer, ByParty) else None
     lacking = lacks(town, card) if Wait.TAP in why or card.standing else None

@@ -107,6 +107,14 @@ def test_a_card_is_short_only_of_what_its_pile_and_the_store_dont_have():
     assert [p.have_units for c in wire_view(got).cards if c.card == SHED for p in c.price] == [units(18), None]
 
 
+def test_a_card_under_way_names_no_price_since_it_was_paid_as_the_work_started():
+    made = book()
+    save = begun(made)
+    for work, wants in ((None, ((WOOD, 0, units(5)),)), (Segment(0, 0, 0), ())):
+        at = replace(save, economy=replace(save.economy, stores={WOOD: Segment(0, 0, 0)}, cards={SHED: CardState(work=work)}))
+        assert [c.inputs for c in view(at, made).cards if c.card == SHED] == [wants]
+
+
 @pytest.mark.parametrize(("sent", "wants"), [((), ()), (("ann",), ((WOOD, units(3), units(8)),)), (("ann", "bob"), ((WOOD, units(3), units(16)),))])
 def test_a_card_short_of_its_partys_food_names_it(sent: tuple[str, ...], wants: tuple[tuple[StoreId, int, int], ...]):
     """SC23, ruling 338: the food goes with those picked, so with nobody picked there is none to name."""
