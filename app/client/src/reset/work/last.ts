@@ -19,6 +19,6 @@ export class Last {
       this.seen = false;
     }
     if (onScreen) this.seen = true;
-    return { ...view, ended: view.ended.slice(this.from) };
+    return { ...view, ended: view.ended.filter((e, i) => i >= this.from || (view.opened === null && e.unheard)) };
   }
 }
