@@ -1,10 +1,10 @@
 // What the player has gone past is heard by the server, however slow the line, or it is shown again (EN78, SC54).
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import type { Action } from "../../src/reset/shell/actions";
-import type { Reply } from "../../src/reset/shell/server";
-import type { FixtureServer } from "../../fixtures/reset-server";
-import { changed, page, payload, wait, type Page } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import type { Action } from "../../../src/reset/shell/actions";
+import type { Reply } from "../../../src/reset/shell/server";
+import type { FixtureServer } from "../../../fixtures/reset-server";
+import { changed, page, payload, wait, type Page } from "../page";
 
 const scene = payload<Wire["Shown"]>("scene_day");
 const shown: Action = { kind: "scene_shown", scene_id: scene.view.scene!.scene_id };
