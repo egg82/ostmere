@@ -1,9 +1,9 @@
 // A store's row in the mix editor beside what the store holds now and the rate the edit gives it. The figures are those of one
 // reply of a play, at its first mix, put on a made-up store.
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import { FakeEvent, type FakeEl } from "../fake-dom";
-import { page, payload, wait } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import { FakeEvent, type FakeEl } from "../../fake-dom";
+import { page, payload, wait } from "../page";
 
 const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); };
 
