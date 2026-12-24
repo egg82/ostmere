@@ -26,7 +26,7 @@ const up = async (v: View): Promise<Page> => {
 };
 /** The observers still on a line's node. */
 const onWords = (): { sees(t: FakeEl): void; node: FakeEl }[] =>
-  watching.flatMap((w) => [...w.on].filter((n) => n.className.includes("said")).map((node) => ({ sees: w.sees, node })));
+  watching.flatMap((w) => [...w.on].filter((n) => n.className.includes("said") || n.className === "strip").map((node) => ({ sees: w.sees, node })));
 const see = async (): Promise<void> => { for (const w of onWords()) w.sees(w.node); await wait(20); };
 const again = async (p: Page, v: View): Promise<void> => { p.held.take({ kind: "view", view: { ...v } }); await wait(20); };
 const visibility = (state: "hidden" | "visible"): void => {

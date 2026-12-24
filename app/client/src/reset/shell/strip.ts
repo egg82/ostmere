@@ -23,8 +23,11 @@ export class Strip {
   /** Short scenes said here that the server isn't told of yet. */
   private owed: string[] = [];
   private open = false;
+  /** The room its lines have, as it last was on screen. Null: it hasn't been. */
+  private room: { wide: number; high: number } | null = null;
 
-  constructor(private readonly ctx: ScreenContext) {
+  /** `page`: where a copy is measured, as this may be off the page or hidden. */
+  constructor(private readonly ctx: ScreenContext, private readonly page: HTMLElement) {
     this.lines.setAttribute("role", "log");
     this.toBook.type = "button";
     this.node.append(this.lines, this.toBook);
@@ -38,19 +41,25 @@ export class Strip {
 
   /** Whether these lines fit in it together, whole. */
   holds(lines: readonly Line[]): boolean {
-    const { hidden } = this.node, probe = el("div", "lines probe");
-    this.node.hidden = false;
+    this.measure();
+    if (!this.room) return true;
+    const probe = el("div", "strip probe");
+    probe.style.width = `${this.room.wide}px`;
     probe.append(...lines.map((l) => lineNode(this.ctx, l, false)));
-    this.node.append(probe);
-    const fits = probe.scrollHeight <= this.lines.clientHeight + 1;
+    this.page.append(probe);
+    const fits = probe.scrollHeight <= this.room.high + 1;
     probe.remove();
-    this.node.hidden = hidden;
     return fits;
   }
 
-  /** Says the scene that is next, if it is a short one. In one column every scene has the page. */
-  take(view: View, past: Set<string>): void {
-    const scene = wide() ? shortScene(view, past, (lines) => this.holds(lines)) : null;
+  private measure(): void {
+    const { clientWidth: wide, clientHeight: high } = this.lines;
+    if (high > 0) this.room = { wide, high };
+  }
+
+  /** Says the scene that is next, if it is a short one of the picture that is up. In one column every scene has the page. */
+  take(view: View, past: Set<string>, drawing: string | null): void {
+    const scene = wide() ? shortScene(view, past, drawing, (lines) => this.holds(lines)) : null;
     if (!scene) return;
     past.add(scene.key);
     this.owed.push(scene.sceneId!);
@@ -64,22 +73,26 @@ export class Strip {
     this.toBook.hidden = !hasBook(view);
     if (!this.toBook.hidden) setText(this.toBook, this.ctx.word("heading/happened"));
     const ends = told(view).filter((e) => !e.replaced && e.lines.length > 0);
-    for (const e of ends) this.say(`${e.card} ${e.at}`, e.lines.at(-1)!);
-    if (view.top_line) this.say(view.top_line.line, view.top_line);
+    for (const e of ends) this.say(`${e.card} ${e.at}`, e.lines.at(-1)!, e.lines.length > 1);
+    if (view.top_line) this.say(view.top_line.line, view.top_line, true);
     this.trim();
-    const short = ends.filter((e) => e.unheard && e.lines.length === 1 && this.ctx.fits(view, [e]));
+    const short = view.ended.filter((e) => e.unheard && e.lines.length === 1 && this.ctx.fits(view, [e]));
     this.ctx.sight.watch("room", this.ctx.actions, new Map([[this.node, this.node.hidden ? [] : short]]));
     this.report();
   }
 
-  private say(key: string, line: Line): void {
+  /** `heard`: a scene's own screen read it out, so it isn't read out again here. */
+  private say(key: string, line: Line, heard = false): void {
     if (this.said.has(key)) return;
     this.said.add(key);
-    this.lines.append(lineNode(this.ctx, line, false));
+    const node = lineNode(this.ctx, line, false);
+    if (heard) node.setAttribute("aria-live", "off");
+    this.lines.append(node);
   }
 
   /** The oldest go until the rest fit. The newest stays. */
   private trim(): void {
+    this.measure();
     const { children, clientHeight: room } = this.lines;
     while (children.length > 1 && (children.length > KEPT || (room > 0 && this.lines.scrollHeight > room + 1))) children[0]!.remove();
   }

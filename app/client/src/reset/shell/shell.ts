@@ -161,7 +161,7 @@ export class Shell {
     this.shown = view;
     this.ctx.lightings.hear([view.picture, ...view.places.filter((p) => p.place !== TOWN).map((p) => p.picture)]);   // the town place's is view.picture (places/page.ts)
     this.uncover();
-    this.frame.strip.take(view, this.past);
+    this.frame.say(view, this.past);
     const row = this.rows.find((r) => r.when(view));
     if (!row) throw new Error("no screen for this view");
     const over = row.goalOnly ? null : this.over(row);
@@ -228,7 +228,7 @@ export class Shell {
     const was = this.mounted, wasAt = this.mountedAt;
     this.mountedAt = key;
     const told = this.frame.telling, byHand = told && keyboard(this.telling!.node) !== null;
-    if (told) { this.frame.tell(null); if (was === screen) this.frame.mount(screen.node); }
+    if (told) this.frame.tell(null);
     if (was === screen) return told ? byHand ? "from the keyboard" : "moved" : false;
     this.mounted = screen;
     if (!was) { this.frame.mount(screen.node); return byHand ? "from the keyboard" : "moved"; }

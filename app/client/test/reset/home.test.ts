@@ -75,7 +75,7 @@ const question = one(p, ".question-screen");
 p.held.take(up);
 p.held.take(half);
 assert.ok(p.root.querySelector(".as-it-was"), "the town isn't up");
-assert.equal(question.hidden, true);
+assert.equal(one(p, ".game").hidden, true);
 p.held.take(hard);
 assert.equal(p.root.querySelector(".as-it-was"), null);
 assert.equal(one(p, ".question-screen"), question);

@@ -5,10 +5,14 @@
 @import "../../css/ledger.css" (min-width: 1024px);
 @import "../../css/desktop-frame.css" (min-width: 1024px);
 
+/* a copy of the strip's lines, to see whether they fit (shell/strip.ts) */
+.strip.probe { display: block; position: absolute; top: 0; left: 0; height: 0; min-height: 0; margin: 0; padding: 0; overflow: hidden; visibility: hidden; }
+
 @media (max-width: 1023px) {
+  .strip > .lines { height: 100%; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
   .left, .stage, .scene-head, .panel { display: contents; }
   .left > .strip { box-sizing: border-box; width: calc(100% - 2rem); max-width: 44rem; margin-inline: auto; }
-  .telling .scene-head, .telling > .left > .strip { display: none; }
+  .telling .scene-head { display: none; }
 }
 
 @media (min-width: 1024px) {
@@ -39,7 +43,6 @@
   .left > .strip { display: flex; position: relative; flex: 1 1 0; min-height: 6.5rem; height: auto; margin: 0; padding: .55rem 1.75rem .65rem; overflow: hidden; box-sizing: border-box; cursor: pointer; }
   .strip > .lines { flex: 1; align-self: stretch; height: 100%; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; }
     .strip > .lines > .said:not(:last-child) .words { color: var(--ink-dim); }
-  .strip > .probe { position: absolute; inset: .55rem 1.75rem auto; height: 0; visibility: hidden; }
 
   /* the stores as today's rows: the name, how much of what it holds, the rate; when it is full or out under them */
   .left > .low { flex: 0 1 auto; min-height: 0; max-height: 34vh; height: auto; padding: .3rem 1.75rem .6rem; }

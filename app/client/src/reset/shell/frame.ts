@@ -32,16 +32,18 @@ export class Frame {
   private home: { node: HTMLElement; page: HTMLElement; tabs: HTMLElement; foot: HTMLElement } | null = null;
   private screen: HTMLElement | null = null;
   private scene: HTMLElement | null = null;
+  /** Whose picture is up in the middle, once one has been drawn. */
+  private place: string | null = null;
 
   constructor(private readonly ctx: ScreenContext) {
-    this.strip = new Strip(ctx);
+    this.strip = new Strip(ctx, this.node);
     this.picture = new Looking(ctx);
     this.stores = new StoreGroup(ctx);
     this.skills = new SkillList(ctx);
     this.box.append(this.picture.node);
     this.low.append(this.stores.node);
     this.stage.append(this.head);
-    this.left.append(this.stage, this.strip.node);
+    this.left.append(this.stage);
     this.node.append(this.left, this.panel);
     this.stand();
     window.matchMedia(RAIL).addEventListener("change", () => { this.stand(); this.ctx.done(); });
@@ -68,8 +70,13 @@ export class Frame {
       this.left.append(this.low);
       this.node.prepend(this.rail);
     } else for (const part of [this.rail, this.box, this.low]) part.remove();
-    if (!wide() && this.scene) this.screen?.remove();
-    else if (this.screen && this.screen.parentNode !== this.panel) this.panel.append(this.screen);
+    if (!wide() && this.scene) {
+      this.screen?.remove();
+      this.strip.node.remove();
+      return;
+    }
+    if (this.screen && this.screen.parentNode !== this.panel) this.panel.append(this.screen);
+    if (this.strip.node.parentNode !== this.left) this.stage.after(this.strip.node);
   }
 
   private seat(up: boolean): void {
@@ -110,13 +117,25 @@ export class Frame {
     this.drawBeside(view, place);
     // in one column the strip is the opening's room over the cards
     this.strip.node.hidden = !wide() && (tab !== "work" || !home || view.opened === null);
-    this.strip.draw(view, !WIDE_TABS.includes(tab));
+    if (!this.telling) this.strip.draw(view, !WIDE_TABS.includes(tab));
+  }
+
+  /** Says this view's scene in the strip, if it is a short one. The strip's room is what the picture and the stores leave. */
+  say(view: View, past: Set<string>): void {
+    if (this.place === null) this.drawBeside(view, TOWN);
+    const picture = this.pictureOf(view, this.place ?? TOWN);
+    this.strip.take(view, past, picture?.drawing ?? null);
+  }
+
+  private pictureOf(view: View, place: string): View["picture"] | null {
+    return place === TOWN ? view.picture : view.places.find((p) => p.place === place)?.picture ?? null;
   }
 
   /** What only a wide page has room for. A place's page shows the same where it doesn't. */
   private drawBeside(view: View, place: string): void {
     if (!wide()) return;
-    const picture = place === TOWN ? view.picture : view.places.find((p) => p.place === place)?.picture ?? null;
+    this.place = place;
+    const picture = this.pictureOf(view, place);
     this.box.hidden = picture === null;
     if (picture) this.picture.draw(view, picture);
     const held = storesShown(view).filter((s) => (s.at_place?.id ?? TOWN) === place);
