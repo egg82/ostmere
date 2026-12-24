@@ -10,7 +10,7 @@ from ashfall_app.engine.core.ids import CardId, MixId, SkillId
 from ashfall_app.engine.core.segments import Segment
 from tests.economy.hands.test_hands import WOOD, crewed, job, mix, of_crew, on, town
 from tests.economy.small import OPEN, line, small, went
-from tests.economy.test_empty_stores import COOKED
+from tests.economy.test_empty_stores import COOKED, HOUR
 
 DIG, SNARE = line("dig", {"roots": 6}), line("snare", {"meat": 1})
 POT = line("cook_pot", {"meals": 6}, {"roots": 2, "meat": Fraction(1, 2)})
@@ -39,11 +39,13 @@ def test_they_go_back_by_themselves_when_it_ends() -> None:
 
 
 def test_nobody_is_called_back_from_a_job_and_nobody_at_an_outpost_comes() -> None:
-    made = small(cards=(*CARDS, job("walk")), mouths=3)
+    """Neither from a job worked by the hand, nor from one that takes time."""
+    made = small(cards=(*CARDS, job("walk"), job("away")), mouths=4)
     made = replace(made, people={**made.people, PersonId("m2"): (Case(Atom(Fact.STATE, "m2_is", Op.IS, "town"), True),)})
     loop = town(made, facts={**COOKED, (Fact.STATE, "m2_is"): "post"}, roots=20, meat=20)
     trip = Trip((PersonId("m1"),), (), 0, 0, {})
-    loop.economy = replace(loop.economy, cards={CardId("walk"): CardState(work=Segment(0, 0, 0), trip=trip)})
+    gone = CardState(trip=Trip((PersonId("m3"),), (), 0, 0, {}), ends=100 * HOUR)
+    loop.economy = replace(loop.economy, cards={CardId("walk"): CardState(work=Segment(0, 0, 0), trip=trip), CardId("away"): gone})
     assert on(loop) == {"m0": FOOD, "m1": {"walk": 1}}
 
 
@@ -98,6 +100,14 @@ def test_the_players_own_work_on_a_full_store_keeps_its_pace_and_practice_while_
     loop.economy = replace(loop.economy, skills={SkillId("foraging"): Learned()})
     went(loop, 1)
     assert "no_meal" in loop.economy.tallies and loop.economy.skills[SkillId("foraging")].work != Segment(0, 0, 0)
+
+
+def test_what_the_player_takes_off_a_stopped_card_goes_to_a_full_store_as_ever() -> None:
+    """Ruling 576 (c). There is no meat for the pot, so both halves of the player's day are on roots, pot dry or not."""
+    made = small(cards=(FAST, POT), mouths=1)
+    for meals in (20, 0):
+        loop = town(made, mix("both", dig=5_000, cook_pot=5_000), days={PLAYER: "both"}, facts=COOKED, roots=36, meals=meals)
+        assert on(loop)[PLAYER] == {"dig": 1}
 
 
 def test_a_player_who_makes_enough_alone_leaves_the_called_hands_to_the_other_cards() -> None:
