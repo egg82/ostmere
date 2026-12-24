@@ -48,7 +48,15 @@ class SkillView:
     level: int
     top: int
     now: Segment
-    """Experience, stopping at the top."""
+    """Experience in thousandths of a hand-second, stopping at the next level."""
+    level_from: int
+    """Where this level began, in the same units."""
+    level_to: int | None
+    """None at the top."""
+    brings: str | None
+    """What the next level brings, or that there is none. None for a level that makes nothing faster."""
+    raised_by: tuple[CardId, ...]
+    """The cards on screen that raise it."""
 
 
 @dataclass(frozen=True)
@@ -153,7 +161,7 @@ class View:
     book: tuple[PartView, ...]
     goal_links: tuple[Link, ...]
     goal_counts: tuple[tuple[int, int], ...]
-    """(have, of) for each count a scene waits on (game/show/counted.py)."""
+    """(have, of) for each count a scene waits on (game/show/head/counted.py)."""
     landings: tuple[Landing, ...]
     """For each open goal's card, if the player changes nothing (SC40)."""
     picture: Picture | None

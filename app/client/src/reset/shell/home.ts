@@ -30,6 +30,8 @@ export interface Tab extends Screen {
   fresh?(): number;
   /** Opens this card and brings it on screen. The tab is open. */
   showCard?(card: string): void;
+  /** Brings this skill's row on screen. The tab is open. */
+  showSkill?(skill: string): void;
   /** The player tapped its button, whether or not it was up. */
   tapped?(): void;
 }
@@ -95,11 +97,12 @@ export function homeScreen(ctx: ScreenContext): Screen {
     if (view) { open()?.tab?.away?.(); day.open(owner, view); }
   }
 
-  /** Only a card: a place opens over the page, and a store above it. */
+  /** Only a card or a skill: a place opens over the page, and a store above it. */
   function goTo(to: Where): void {
     day.close();
-    go("work");
-    open()?.tab?.showCard?.(to.id);
+    go(to.page === "skill" ? "town" : "work");
+    if (to.page === "skill") open()?.tab?.showSkill?.(to.id);
+    else open()?.tab?.showCard?.(to.id);
   }
 
   function go(id: TabRow["id"]): void {

@@ -29,6 +29,7 @@ export const WORDS = [
   "new_rule", "rules_how", "rules_full", "heading/rule_run", "rule_reaches", "rule_falls",
   "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "queue_remove", "rule_up", "rule_down", "when_ready", "queued",
   "queue_plan", "stint_run", "stint_which", "stint_or_until", "mark_quarter", "mark_half", "mark_three_quarters", "close",
+  "level", "skill_cards",
 ] as const;
 export type WordId = (typeof WORDS)[number];
 
