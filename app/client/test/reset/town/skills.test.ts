@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { turned } from "../../../src/reset/head/rates";
-import { page, payload, pressed, set, upNote, wait, type Page } from "../page";
+import { openSheetOf, page, payload, pressed, set, upNote, wait, type Page } from "../page";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
 
 const shown = payload<Wire["Shown"]>("thirty_cards");
@@ -22,7 +22,7 @@ async function game(change: (view: Wire["View"]) => void): Promise<Page> {
 const fill = (row: FakeEl): string => row.querySelector(".skill-fill")!.style["transform"]!;
 const tab = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".tab").find((t) => t.dataset["tab"] === id)!;
 const rowOf = (p: Page): FakeEl => p.root.querySelector(".skill-row")!;
-const asked = (p: Page): FakeEl => p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!.closest(".work-card")!.querySelector(".sheet-at")!;
+const asked = (p: Page): FakeEl => openSheetOf(p).querySelector(".sheet-at")!;
 const opened = (p: Page): FakeEl => { p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!.click(); return asked(p); };
 
 /** How far the clock is ahead. */

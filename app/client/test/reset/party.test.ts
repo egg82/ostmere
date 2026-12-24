@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Wire } from "../../src/api/reset";
 import type { FakeEl } from "../fake-dom";
-import { page, payload, wait, type Page } from "./page";
+import { openSheetOf, page, payload, wait, type Page } from "./page";
 
 const card = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === id)!.closest(".work-card")!;
-const open = async (p: Page, id: string): Promise<FakeEl> => { const c = card(p, id); c.querySelector(".card-more")!.click(); await wait(); return c; };
+const open = async (p: Page, id: string): Promise<FakeEl> => { const c = card(p, id); c.querySelector(".card-more")!.click(); await wait(); return openSheetOf(p); };
 const send = (c: FakeEl): FakeEl => c.querySelector(".party-foot")!.querySelector(".main-button")!;
 const note = (c: FakeEl): string => c.querySelector(".party-note")!.textContent;
 const person = (c: FakeEl, id: string): FakeEl => c.querySelectorAll(".candidate").find((b) => b.dataset["person"] === id)!;
@@ -27,7 +27,7 @@ assert.equal(person(c, "p01").getAttribute("aria-pressed"), "false", "somebody w
 send(c).click();
 await wait();
 assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "send", card: "c20", person_ids: ["p00", "p02", "p03"] }]);
-assert.equal(card(p, "c20").querySelector(".party-board")!.hidden, true);
+assert.equal(openSheetOf(p).querySelector(".party-board")!.hidden, true);
 
 // over and under its size, nobody picked, one person only, and odds that nobody knows
 p = await page(["sending/board"]);

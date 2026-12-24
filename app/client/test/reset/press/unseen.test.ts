@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Reply } from "../../../src/reset/shell/server";
 import type { FakeEl } from "../../fake-dom";
-import { page, wait } from "../page";
+import { openSheetOf, page, wait } from "../page";
 
 let answer: (got: Reply) => void = () => undefined;
 const p = await page(["quiet"], (server) => {
@@ -11,11 +11,11 @@ const p = await page(["quiet"], (server) => {
 const inBody = (n: FakeEl | null): boolean => n !== null && (n.className === "card-body" || inBody(n.parent));
 const row = p.root.querySelectorAll(".work-card").find((r) => r.querySelector(".card-more")!.dataset["card"] === "c01")!;
 const head = row.querySelector(".card-more")!;
-const said = (): FakeEl[] => row.querySelectorAll(".refused").filter((n) => n.textContent !== "");
+const said = (): FakeEl[] => p.root.querySelectorAll(".refused").filter((n) => n.textContent !== "");
 
 head.click();
-row.querySelector(".card-start .main-button")!.click();
-row.querySelector(".sheet-actions button")!.click();   // closed with the answer still to come
+openSheetOf(p).querySelector(".card-start .main-button")!.click();
+openSheetOf(p).querySelector(".sheet-actions button")!.click();   // closed with the answer still to come
 await wait();
 answer({ kind: "refused", why: "greyed", blocked: null, cannot_go: [], view: null });
 await wait(20);

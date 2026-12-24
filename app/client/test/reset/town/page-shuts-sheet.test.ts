@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { layerOpen } from "../../../src/ui/back";
-import { changed, page, payload, wait } from "../page";
+import { changed, openSheetOf, page, payload, wait } from "../page";
 
 const shown = payload<Wire["Shown"]>("place/hard");
 const p = await page(["place/hard"]);
@@ -13,7 +13,7 @@ const tile = p.root.querySelectorAll(".place-page .work-card")[0]!;
 const id = tile.querySelector(".card-more")!.dataset["card"]!;
 tile.querySelector(".card-more")!.click();
 await wait(10);
-const sheet = tile.querySelector("dialog")!;
+const sheet = openSheetOf(p);
 assert.ok(sheet.open);
 
 p.held.take(changed(shown, (view) => ({ ...view, cards: view.cards.filter((c) => c.card !== id) })));

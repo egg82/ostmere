@@ -125,6 +125,7 @@ export class FakeEl {
   }
   remove(): void {
     if (!this.parent) return;
+    for (const n of [this, ...this.querySelectorAll("dialog")]) n.modal = false;   // as in a browser: still open, and no close event
     this.parent.kids = this.parent.kids.filter((k) => k !== this);
     this.parent = null;
   }
@@ -182,8 +183,9 @@ export class FakeEl {
   /** The node's scroll-margin-top at each of those calls. */
   readonly scrollMargins: string[] = [];
   scrollIntoView(options?: unknown): void { this.scrolls.push(options ?? null); this.scrollMargins.push(this.style["scrollMarginTop"] ?? ""); }
-  showModal(): void { this.open = true; }
-  close(): void { if (!this.open) return; this.open = false; this.dispatchEvent(new FakeEvent("close")); }
+  modal = false;
+  showModal(): void { if (this.open && !this.modal) throw new Error("InvalidStateError: the dialog is open and not modal"); this.open = this.modal = true; }
+  close(): void { if (!this.open) return; this.open = this.modal = false; this.dispatchEvent(new FakeEvent("close")); }
 
   matches(selector: string): boolean { return selector.split(",").some((s) => matchComplex(this, s.trim())); }
   closest(selector: string): FakeEl | null {

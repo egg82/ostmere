@@ -16,6 +16,7 @@ import { AsItWas } from "./asitwas";
 import type { Art } from "./art";
 import type { Server } from "./server";
 import { Last } from "../work/last";
+import { shutSheet } from "../work/onesheet";
 import { Opened } from "./fresh";
 import { Press } from "../work/press";
 import { Frame } from "../frame/frame";
@@ -226,6 +227,7 @@ export class Shell {
 
   /** What is in the page goes out of it or out of reach: how far down it was and where the keyboard was are kept. */
   private leaveAsItIs(was: Screen, at: string | Screen): boolean {
+    shutSheet();   // first: the keyboard goes back to its tile
     this.scrolls.set(was, scrolled());
     const hand = keyboard(was.node);
     if (hand) this.hands.set(at, hand);
@@ -262,6 +264,7 @@ export class Shell {
 
   private showTownAsItWas(sent: Exclude<Sent, { kind: "view" }>): void {
     if (!this.asItWas) {
+      shutSheet();
       this.asItWas = new AsItWas(this.art, sent);
       if (this.mounted) this.scrolls.set(this.mounted, scrolled());
       this.hide(true);

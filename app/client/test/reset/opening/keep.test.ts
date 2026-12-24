@@ -5,7 +5,7 @@ import { keepUp, untilNext } from "../../../src/reset/keep";
 import { Actions } from "../../../src/reset/shell/actions";
 import { Held } from "../../../src/reset/shell/held";
 import { runOnce } from "../../../src/reset/work/run";
-import { changed, page, payload, until } from "../page";
+import { changed, openSheetOf, page, payload, until } from "../page";
 
 type View = Wire["View"];
 const view = payload<Wire["Shown"]>("thirty_cards").view;
@@ -51,6 +51,6 @@ const q = await page(["thirty_cards"], (s) => {
 const id = view.cards[0]!.card;
 const top = q.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === id)!;
 top.click();
-top.closest(".work-card")!.querySelector(".card-start .main-button")!.click();
+openSheetOf(q).querySelector(".card-start .main-button")!.click();
 await until(() => sent.length > 0);
 assert.deepEqual(sent, [{ kind: "set_queue", queue: [{ kind: "run", card: id }], tapped: true }]);

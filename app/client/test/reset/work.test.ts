@@ -7,10 +7,11 @@ import { whyNot } from "../../src/reset/shell/refusal";
 import type { ScreenContext } from "../../src/reset/shell/screen";
 import { workersOf } from "../../src/reset/work/facts";
 import type { FakeEl } from "../fake-dom";
-import { changed, page, payload, wait, watching, type Page } from "./page";
+import { changed, openSheetOf, page, payload, wait, watching, type Page } from "./page";
 
 const head = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === id)!;
-const card = (p: Page, id: string): FakeEl => head(p, id).closest(".work-card")!;
+/** Its sheet if that is open, and its tile if not. */
+const card = (p: Page, id: string): FakeEl => (head(p, id).getAttribute("aria-expanded") === "true" ? openSheetOf(p) : head(p, id).closest(".work-card")!);
 const groups = (p: Page): number[] => p.root.querySelectorAll(".work-group").map((g) => (g.hidden ? 0 : g.querySelectorAll(".work-card").length));
 const tab = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".tab").find((t) => t.dataset["tab"] === id)!;
 
@@ -78,7 +79,7 @@ const priced = async (...have: (number | null)[]): Promise<string[]> => {
   Object.assign(c, { changes: [], matters: "short", price: have.map((units, i) => ({ ...c.price[0]!, name: `thing ${i}`, need_units: 18 * 3_600_000, have_units: units })) });
   p = await page(["thirty_cards"], (server) => { server.open = () => Promise.resolve(shown); });
   head(p, "c01").click();
-  return [...card(p, "c01").querySelectorAll(".card-need").filter((n) => n.classList.contains("short") && !n.classList.contains("step")).map((n) => n.textContent), ...card(p, "c01").querySelectorAll(".price-n").map((n) => n.textContent)];
+  return [...head(p, "c01").closest(".work-card")!.querySelectorAll(".card-need").filter((n) => n.classList.contains("short") && !n.classList.contains("step")).map((n) => n.textContent), ...card(p, "c01").querySelectorAll(".price-n").map((n) => n.textContent)];
 };
 assert.deepEqual(await priced(18.1 * 3_600_000, null), ["thing 1 18", "18 / 18", "18"]);
 assert.deepEqual(await priced(17.99 * 3_600_000), ["thing 0 18 · have 17", "17 / 18"]);
@@ -158,7 +159,7 @@ await wait(80);
 assert.equal(said(), "One. Not enough red paint: 1 more needed.");
 
 // a card whose tap would be refused: its button says why, can be reached, and sends nothing; then the same card with nothing in the way
-const button = (q: Page, id: string): FakeEl => card(q, id).querySelector(".card-start > button")!;
+const button = (q: Page, id: string): FakeEl => { head(q, id).click(); return card(q, id).querySelector(".card-start > button")!; };
 p = await page(["first_day"], (server) => {
   const open = server.open, act = server.act;
   let free = false;
@@ -167,7 +168,6 @@ p = await page(["first_day"], (server) => {
   server.act = async (request) => { free = true; return freed(await act(request)); };
   server.open = async () => freed(await open());
 });
-for (const id of ["c01", "c02", "c03"]) head(p, id).click();
 const short = button(p, "c02");
 assert.deepEqual(["c02", "c03"].map((id) => button(p, id).textContent), ["Not enough red paint: 4 more needed", "Ladder level 3 · have 1 Mend the quay ×2 · have 0"]);
 assert.deepEqual(button(p, "c03").querySelectorAll(".tap-why").map((line) => line.textContent), ["Ladder level 3 · have 1", "Mend the quay ×2 · have 0"]);

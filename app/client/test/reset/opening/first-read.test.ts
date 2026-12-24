@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { span } from "../../../src/reset/shell/clock";
 import type { FakeEl } from "../../fake-dom";
-import { changed, page, payload, wait, type Page } from "../page";
+import { changed, openSheetOf, page, payload, wait, type Page } from "../page";
 
 type View = Wire["View"];
 type Card = Wire["Card"];
@@ -34,7 +34,7 @@ clock += 1100;
 await wait(1100);
 assert.equal(fact(p, "x0"), "2s", "the seconds go by without a new view");
 row(p, "x1").querySelector(".card-more")!.click();
-assert.equal(row(p, "x1").querySelector(".price-row.work")!.textContent, "3s", "not nought hours");
+assert.equal(openSheetOf(p).querySelector(".price-row.work")!.textContent, "3s", "not nought hours");
 
 p = await up(at([{ queue_as: "run", one_tap: null, work: 5 }], { queued: [{ kind: "run", card: "x0", name: "card 0", done_work: 1, work: 5 }], queued_on: 0 }));
 assert.equal(fact(p, "x0"), "4s", "a line of the mix under way counts down on its card");
@@ -47,7 +47,7 @@ await wait();
 assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "send", card: "x0", person_ids: [] }]);
 p = await up(at([{}]));
 row(p, "x0").querySelector(".card-more")!.click();
-assert.equal(row(p, "x0").querySelector(".card-body")!.hidden, false, "its mark opens it");
+assert.equal(openSheetOf(p).querySelector(".card-body")!.hidden, false, "its mark opens it");
 p = await up(at([{}], { opened: null }));
 go(p, "x0").click();
 await wait();

@@ -1,7 +1,7 @@
 // The work page on thirty_cards with a test's own cards, for the files here that press a tile.
 import type { Wire } from "../../../src/api/reset";
 import type { FakeEl } from "../../fake-dom";
-import { changed, page, payload, wait, type Page } from "../page";
+import { changed, openSheetOf, page, payload, wait, type Page } from "../page";
 
 export type View = Wire["View"];
 export type Card = Wire["Card"];
@@ -19,7 +19,8 @@ export const price = (name: string, need: number, have: number): Card["price"][n
 export const up = (v: View): Promise<Page> => page(["thirty_cards"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), () => v); });
 export const send = (p: Page, view: View): void => { p.held.take({ kind: "view", view } as Wire["Shown"]); };
 export const row = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".work-card").find((c) => c.querySelector(".card-more")?.dataset["card"] === id)!;
-export const sheet = (p: Page, id: string): FakeEl => row(p, id).querySelector(".card-sheet")!;
+/** Its sheet, open or shut. */
+export const sheet = (p: Page, id: string): FakeEl => row(p, id).querySelector(".card-sheet") ?? openSheetOf(p);
 export async function tap(p: Page, id: string, on = ".card-tap"): Promise<void> {
   row(p, id).querySelector(on)!.click();
   await wait();
