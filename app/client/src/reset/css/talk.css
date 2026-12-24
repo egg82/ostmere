@@ -41,3 +41,8 @@ button.talk-line:hover { background: var(--raise); }
 .town-screen.as-it-was > .picture { height: 38dvh; }
 :is(.talk-line, .way, .goes, .cross):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .way:focus-visible { outline-offset: 2px; }
+/* the one note that is up, over the page and out of its flow, beside its thing (talk/notes.ts) */
+body > .note { position: fixed; z-index: 30; margin: 0; background: var(--bg); box-shadow: var(--drop); }
+body > .note[hidden] { display: none; }
+/* one ring on the page: the noted thing takes it from the next tap's */
+body:has(.noted) .glow:not(.strip)::after { display: none; }

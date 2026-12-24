@@ -235,6 +235,7 @@ function matchComplex(n: FakeEl, sel: string, scope?: FakeEl): boolean {
 
 class FakeDocument {
   body = new FakeEl("body");
+  documentElement = { clientWidth: 360 };
   activeElement: FakeEl | null = null;
   /** What elementFromPoint answers: a test points it at the node under the pointer. */
   under: FakeEl | null = null;
@@ -285,7 +286,7 @@ export function install(): void {
     },
   };
   // getComputedStyle answers a node's own inline overflow-y: nothing cascades here
-  const win = { addEventListener: (type: string, f: Listener) => { if (type === "popstate") popstate.push(f); }, matchMedia: () => ({ matches: false, addEventListener: () => {} }), setTimeout, clearTimeout,
+  const win = { innerWidth: 360, innerHeight: 740, addEventListener: (type: string, f: Listener) => { if (type === "popstate") popstate.push(f); }, matchMedia: () => ({ matches: false, addEventListener: () => {} }), setTimeout, clearTimeout,
     setInterval: () => 0, clearInterval: () => undefined,   // nothing ticks unless a test says so
     scrollY: 0, scrollTo: (_x: number, y: number) => { win.scrollY = y; },
     getComputedStyle: (n: FakeEl) => ({ overflowY: n.style["overflowY"] ?? "" }) };

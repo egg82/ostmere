@@ -27,7 +27,6 @@ export class CardRow {
   private readonly dot = el("span", "new-dot");
   /** How its last job ended, seen with the card closed too (SC31). */
   private readonly ended = el("div", "card-ended");
-  private readonly notes = el("div", "card-notes");
   private readonly said = el("div", "card-said");
   private readonly sheet = el("dialog", "sheet card-sheet");
   private readonly sheetName = el("h3", "sheet-name");
@@ -66,7 +65,7 @@ export class CardRow {
     // a name tapped in the sheet leads to a page the sheet would cover
     this.sheet.addEventListener("click", (e) => { if ((e.target as Element).closest(".way")) this.sheet.close(); }, true);
     this.sheet.addEventListener("close", () => { this.closed(); });
-    this.said.append(this.go.said, this.way.said, this.notes, this.ended);
+    this.said.append(this.go.said, this.way.said, this.ended);
     this.node.append(this.top, this.place, this.dot, this.more, this.way.button, this.said, this.sheet);
     this.more.addEventListener("click", () => { this.show(); });
   }
@@ -100,7 +99,6 @@ export class CardRow {
     this.node.classList.toggle("marked", changes.size > 0);
     ring(this.node, card, view);
     if (this.found) this.node.classList.add("glow");
-    ctx.notes.put(this.notes, ctx.notes.beside(ctx, view, "card", card.card));
     this.ended.replaceChildren(...(view.opened === null ? endedNodes(ctx, view, card.card) : []));
     this.ended.hidden = this.ended.childElementCount === 0;
     if (!this.open) return;
@@ -153,7 +151,7 @@ export class CardRow {
     for (const { said } of this.parts) {
       if (!said || said.textContent !== "") continue;
       this.out.push({ said, home: said.parentElement!, next: said.nextElementSibling });
-      this.said.insertBefore(said, this.notes);
+      this.said.insertBefore(said, this.ended);
     }
   }
 

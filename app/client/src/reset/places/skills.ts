@@ -33,13 +33,12 @@ class SkillRow {
   private readonly fill = el("span", "skill-fill");
   private readonly brings = el("span", "skill-brings");
   private readonly cards = el("span", "skill-cards");
-  private readonly notes = el("div", "skill-notes");
 
   constructor(private readonly ctx: ScreenContext) {
     this.node.tabIndex = 0;
     this.track.setAttribute("role", "progressbar");
     this.track.append(this.fill);
-    this.node.append(this.name, " ", this.level, this.track, this.brings, " ", this.cards, this.notes);
+    this.node.append(this.name, " ", this.level, this.track, this.brings, " ", this.cards);
   }
 
   draw(skill: Skill, view: View): void {
@@ -61,6 +60,5 @@ class SkillRow {
     const names = skill.raised_by.map((id) => view.cards.find((c) => c.card === id)!.name);
     this.cards.hidden = names.length === 0;
     setText(this.cards, names.length === 0 ? "" : ctx.word("skill_cards", { cards: listed(names) }));
-    ctx.notes.put(this.notes, ctx.notes.beside(ctx, view, "skill", skill.skill));
   }
 }
