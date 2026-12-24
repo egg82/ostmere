@@ -1,9 +1,10 @@
-"""The counts the goal stands beside: each scene that waits on a count, with everything else in its `when` holding now."""
+"""The counts the goal stands beside: each scene of the opening that waits on a count, with everything else in its `when`
+holding now (ruling 580)."""
 from collections.abc import Iterator
 
 from ....design.cards import AddTo, Card
 from ....design.conditions import Atom, Condition, Fact, Join, Op
-from ....design.ids import StateId
+from ....design.ids import OPENING, StateId
 from ..desk import Desk
 
 
@@ -12,7 +13,7 @@ def counted(d: Desk) -> tuple[tuple[int, int], ...]:
     story = d.save.story
     out: list[tuple[int, int]] = []
     for beat in d.catalogue.beats.values():
-        if beat.id in story.seen or beat.stretch not in story.opened:
+        if beat.id in story.seen or beat.stretch != OPENING or OPENING not in story.opened:
             continue
         parts = tuple(_parts(beat.when))
         for at, part in enumerate(parts):
