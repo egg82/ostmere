@@ -77,12 +77,12 @@ const cross = noteBox().querySelector(".cross")!;
 assert.equal(cross.getAttribute("aria-label"), DISMISS);
 cross.click();
 await wait(5);
-assert.notEqual(upNote(), "n4");
+assert.ok(upNote() !== "n4");
 await answer(p);
 assert.deepEqual(p.server.asked.map((a) => a.action.kind), ["answer"]);
 set(p, ".home-notes", 0, 100, 340, 0);
 await pressed();
-assert.notEqual(upNote(), "n4", "the note is back");
+assert.ok(upNote() !== "n4", "the note is back");
 assert.deepEqual(lookedNotes(p), ["n4"]);
 
 // the answer's receipt is taken away by the same cross
@@ -115,7 +115,7 @@ set(p, ".home-notes", 0, 100, 340, 0);
 await pressed();
 noteBox().querySelector(".cross")!.click();
 await wait(5);
-assert.notEqual(upNote(), "n4");
+assert.ok(upNote() !== "n4");
 one(p, '.tab[data-tab="book"]').click();
 await wait(10);
 all(p, ".book-row").find((r) => r.dataset["page"] === "h9")!.click();

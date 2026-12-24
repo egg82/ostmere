@@ -71,7 +71,7 @@ for (const [line, use] of uses) {
   assert.deepEqual(p.server.looked.filter((id) => NOTES.some((n) => n.line === id)), [line]);
   set(p, "*");
   await pressed();
-  assert.notEqual(upNote(), line, `${line} is still up`);
+  assert.ok(upNote() !== line, `${line} is still up`);
 }
 
 // a tap on a note itself uses nothing
