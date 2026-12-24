@@ -57,7 +57,7 @@
   .low .store-row { container-type: inline-size; grid-template-columns: minmax(0, 1fr) repeat(3, auto); grid-template-rows: auto; grid-template-areas: "name how have rate" "why why why why"; column-gap: .4rem; min-height: 1.75rem; padding: 0; border: 0; }
   .low .store-name { font-weight: 400; color: var(--ink); }
   .low .store-name > .news { white-space: nowrap; }
-  .low .store-rate { align-self: stretch; min-height: 1.75rem; padding: 0; }
+  .low .store-rate { align-self: baseline; min-height: 1.75rem; padding: 0; }
   .low .store-row:has(> .store-rate[hidden]) { min-height: 1.75rem; }
   .low .store-row:has(> .store-rate[hidden]) > .store-lasts { grid-area: rate; }
   .low .store-lasts { text-align: right; }
