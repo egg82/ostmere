@@ -478,6 +478,7 @@
 {"field": "scope", "value": "walk_1", "what": "the play ii-1 id"}
 {"field": "scope", "value": "walk_alone", "what": "only walk alone"}
 {"field": "scope", "value": "walk_hurt", "what": "the states iv-1 id"}
+{"field": "scope", "value": "walk_snares", "what": "the play i-1 id"}
 {"field": "scope", "value": "walk_steam", "what": "the play ii-6 id"}
 {"field": "scope", "value": "walked_smoker", "what": "the states ii-1 id"}
 {"field": "scope", "value": "walker", "what": "a walker, or a walker's mark"}
