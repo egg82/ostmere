@@ -139,3 +139,5 @@ _arch = ["oval 24 24 stone0", "rect 24 24 stone0 | at 0 12", "oval 20 20 ink | a
 gatehouse = ["_curtain | grid 2 2 24 36 | at 48 24", "steep_roofs._gable | swap brown+red brownstone | size 62 54 | at 41 -18", "_arch | at 60 60", "_slit | each 51,42 88,42", "_shaft | each 0,58 96,58", "_tower | each 0,0 96,0", "_slit | each 22,34 22,64 118,34 118,64"]
 bell_1 = { a = "brass1", b = "brass2", c = "brass0", rows = "..a.. .aba. .aba. .aba. abbba cc.c." }
 bell_2 = "bell_1 | flip"
+_bell = "bell_1 | size 18 24"
+bells_hung = ["rect 86 4 wooddark", "rect 1 10 cord | each 14,4 42,4", "rect 1 16 cord | at 70 4", "_bell | each 5,13 33,13", "_bell | at 61 19"]

@@ -1,5 +1,7 @@
 [written_sheet]
 sheet = "1"
+_leaf = "sheet | size 24 30"
+weighted = ["rect 26 4 bone | at 0 29", "rect 26 1 ink | at 0 31", "_leaf | at 1 0", "flat_stone.stone | size 16 10 | at 5 17"]
 
 [torn_writing]
 scrap = "1 | trim | clear 7 0 4 2 | clear 8 2 3 2 | clear 9 4 2 1 | swap light thatch"

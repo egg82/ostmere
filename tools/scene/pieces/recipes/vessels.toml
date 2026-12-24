@@ -92,6 +92,9 @@ sorting_dark = ["_rail", "dark | each 3,5 21,5 39,5", "dark | at 64 10"]
 sorting_lit = ["_rail", "lit | mul 1.12 1.02 0.65 | each 3,5 21,5 39,5", "lit | mul 1.12 1.02 0.65 | at 64 10"]
 ashore_dark = "post_dark | each 0,0 22,5 44,10 66,15"
 ashore_lit = "post_lit | each 0,0 22,5 44,10 66,15"
+_blue = "post_lit | swap red+brown+yellow blue"
+blue_row = "_blue | each 0,0 24,0 48,0 72,0"
+blue_row_night = ["oval 24 24 frost1 | fade 0.25 | each -5,-4 19,-4 43,-4 67,-4", "blue_row"]
 
 [water_butt]
 butt = "1"

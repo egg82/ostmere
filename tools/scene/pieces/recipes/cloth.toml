@@ -16,6 +16,11 @@ _rack = ["rect 3 44 bark | each 0,0 17,0 34,0 51,0 68,0", "rect 71 2 wood | at 0
 _under = ["_rack", "_hung | size 9 34 | at -6 10", "_hung | size 9 34 | at 68 10", "blanket | at 15 30"]
 racked = "_under"
 racked_lit = ["oval 84 52 flame | fade 0.45 | at -6 0", "_under"]
+_cloths = "bedrolls.folded | ramp linen | size 16 9"
+_low_stool = "office_furniture.stool | size 14 15"
+_wall = ["_low_stool | each 0,0 17,0 34,0"]
+warm_day = ["_wall", "blanket | at 0 20", "_cloths | each 48,36 48,31 48,26"]
+warm_night = ["warm_day", "crocks_and_pots.kettle_hung | size 26 26 | at 68 18"]
 
 [seed_cloth]
 cloth = "1 | sub 4 4 52 40 | halve | size 26 16 | ramp linen | rim linen"
@@ -60,6 +65,8 @@ n4 = "_one | each 0,0 12,0 24,0 36,0"
 n3 = "_one | each 0,0 12,0 24,0"
 n2 = "_one | each 0,0 12,0"
 n1 = "_one"
+_coal = "full | ramp char"
+boarded_two = ["_coal | each 3,6 23,6", "rect 46 4 wood | at 0 9", "rect 46 1 woodlight | at 0 9"]
 
 [torn_sack]
 torn = ["1", "line 3 9 6 13 ink", "line 6 13 4 17 ink", "line 4 9 7 13 ink", "line 7 13 5 17 ink", "rect 2 1 straw | each 2,21 5,22 9,22 0,22 7,23"]
