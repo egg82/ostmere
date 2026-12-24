@@ -4,13 +4,19 @@ and D's saves are held while its progress is read, so a decision landing meanwhi
 waits. The rows are db/joins.py; a code is used up only by a join that goes through. A merge moves only D's own saves,
 D being the account of the session that asked, into T, never the other way. A join that keeps leaves D, its saves and
 its other sessions as they were and moves only the asking session; D's recovery words are made there when it has none,
-since this browser can no longer ask for them."""
+since this browser can no longer ask for them.
+
+Once the new game is released (ashfall_app.RELEASED) an account's game is its town, played or not. Old saves can't be
+opened then, so they move without a question and no count of them stops a join; a town here is always asked about, and
+only two towns refuse it."""
 
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Literal
 
 from sqlalchemy import Connection
+
+import ashfall_app
 
 from ..db import accounts as rows
 from ..db import codes as code_rows
@@ -63,14 +69,17 @@ def join(conn: Connection, token: str | None, via: Via, secret: bytes, now: date
     if here == there:
         return _used(conn, via, secret, Outcome("joined", there=there, here=here))
     saves_moved = 0
-    if joins.has_progress(conn, here):
+    released = ashfall_app.RELEASED
+    played = joins.has_progress(conn, here)
+    game = released and joins.has_town(conn, here)
+    if played or game:
         holds = joins.holds(conn, here, there)
         if keep_words is not None:
             kept = _kept(conn, session.id, Ends(here, there), holds.here, keep_words, now)
             return kept if kept.kind == "clash" else _used(conn, via, secret, kept)
-        if holds.here + holds.there > max_saves or joins.both_have_towns(conn, here, there):
+        if joins.both_have_towns(conn, here, there) or (not released and holds.here + holds.there > max_saves):
             return Outcome("full", there=there, here=here, holds=holds)
-        if not merge:
+        if not merge and (game or not released):
             return Outcome("confirm", there=there, here=here, holds=holds)
         saves_moved = joins.move_saves(conn, here, there)
         joins.move_town(conn, here, there)
