@@ -2,6 +2,7 @@
 from dataclasses import replace
 from fractions import Fraction
 
+from ashfall_app.design.cards import ByParty
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Op
 from ashfall_app.design.ids import PLAYER, PersonId
 from ashfall_app.economy.state import CardState, Learned, Trip
@@ -70,6 +71,15 @@ def test_a_full_store_that_the_pot_draws_on_takes_only_what_is_used() -> None:
     at = loop.now().table
     assert at.hands[CardId("dig")] == Fraction(1, 5) and at.hands[CardId("cook_pot")] == at.hands[CardId("snare")] == Fraction(7, 5)
     assert not at.wasted
+
+
+def test_everybody_called_gets_a_part_on_a_card_that_one_other_runs_in_ordinary_times() -> None:
+    """Ruling 576 (a). The card has one place, and its `from` names one of the three."""
+    one = ByParty((Case(ALWAYS, 1),), 1, (PersonId("m0"),), (PersonId("m0"),), ALWAYS, ())
+    loop = town(small(cards=(replace(POT, doer=one), SNARE), mouths=3), facts=COOKED, roots=20, meat=20)
+    at = loop.now().table
+    assert at.each[PersonId("m1")] == at.each[PersonId("m2")] == {"cook_pot": Fraction(1, 2), "snare": Fraction(1, 2)}
+    assert at.hands[CardId("cook_pot")] == Fraction(3, 2)
 
 
 def test_before_anybody_eats_from_the_pot_the_mixes_stand() -> None:
