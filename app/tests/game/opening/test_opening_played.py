@@ -59,7 +59,7 @@ def held(rows: list[Row]) -> list[Row]:
 @pytest.mark.timeout(60)
 def test_every_row_that_waits_for_nothing_comes_in_order_and_within_its_bar(beside: list[Row]) -> None:
     rows = held(beside)
-    assert len(rows) == 195 and [r["n"] for r in rows if r["played"] is None] == []
+    assert len(rows) == 196 and [r["n"] for r in rows if r["played"] is None] == []
     assert [r["played"] for r in rows] == sorted(r["played"] for r in rows)
     assert [r["n"] for r in rows if abs(r["off"]) > r["bar"]] == []
 

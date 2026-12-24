@@ -15,7 +15,7 @@ PARTS = ("book", "mix", "ring", "ledger", "craft")
 """The features of main that are parts of the page. The others are drawn in the scene, or end a stretch of talk."""
 
 WAITS: dict[tuple[str, str], str] = {
-    **{("trigger", i): NO_SCENE for i in ("t_evening", "t_night", "t_screen_open")},
+    **{("trigger", i): NO_SCENE for i in ("t_night", "t_screen_open")},
     **{("done", i): FIRST_BAR for i in ("gather_wood", "scavenge", "woodcutting", "forage", "weave_wattle", "n1_forage")},
     ("done", "n1_cut"): HER_CUT,
 }

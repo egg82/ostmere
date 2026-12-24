@@ -109,6 +109,8 @@
 {"id": "l_stool_first", "in": "t_stool_first", "seq": 1, "who": "telling", "when": "always", "text": "you built the seat first. the open fire eats wood while you sit.", "from": "old:l_stool_first"}
 {"id": "l_fireback_first", "in": "t_fireback_first", "seq": 1, "who": "telling", "when": "always", "text": "the fire got a back to lean on before you got a stool. you read kneeling.", "from": "old:l_fireback_first"}
 {"id": "l_settled", "in": "t_settled", "seq": 1, "who": "telling", "when": "always", "text": "it's starting to look like somewhere to stay. you eat from the roots as you go, a little at a time.", "from": "old:l_settled"}
+{"id": "l_dusk_1", "in": "t_evening", "seq": 1, "who": "telling", "when": "always", "text": "the grey goes to brown, and the brown to dark. then the cracks in the floor begin to glow, a dull red, in rings around the place you woke.", "from": "old:l_dusk_1"}
+{"id": "l_dusk_2", "in": "t_evening", "seq": 2, "who": "telling", "when": "always", "text": "far off on the ridge, a light comes up that isn't yours. it doesn't move. it doesn't go out.", "from": "old:l_dusk_2"}
 {"id": "l_night_1", "in": "t_h1", "seq": 1, "who": "telling", "when": "always", "text": "no sound from the ridge. the light up there stays low.", "from": "old:l_night_1"}
 {"id": "l_night_2", "in": "t_h1", "seq": 2, "who": "telling", "when": "always", "text": "one howl, a long way off. the air is so still you hear it end.", "from": "old:l_night_2"}
 {"id": "l_morning", "in": "t_morning", "seq": 1, "who": "telling", "when": "always", "text": "morning. the light on the ridge is out. your fire lasted the night.", "from": "old:l_morning"}

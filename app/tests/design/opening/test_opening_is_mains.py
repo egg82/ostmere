@@ -225,12 +225,14 @@ def test_a_trigger_gives_and_says_what_it_did() -> None:
     chips = {c["when"]["id"]: c["on_line_key"] for c in main()[0]["chips"] if "on_line_key" in c}
     spoken = [t for t in old("triggers") if t["id"] in sheet]
     assert list(sheet) == [t["id"] for t in spoken]
-    assert {t["id"] for t in old("triggers")} - set(sheet) == {"t_evening", "t_night", "t_screen_open"}
+    assert {t["id"] for t in old("triggers")} - set(sheet) == {"t_night", "t_screen_open"}
     for trigger in spoken:
         outcome, name = trigger["outcome"], trigger["id"]
         assert {g["what"]: g["amount"] for g in sheet[name].get("gives", ())} == items(outcome.get("stores", [])), name
         felt = [chips[trigger["when"]["id"]]] if trigger["when"]["id"] in chips else []
-        assert said(name) == [*outcome.get("line_keys", ()), *felt], name
+        ends = {u["id"] for u in outcome.get("unlocks", ())} >= {main()[0]["end_feature"]}
+        told = [*outcome.get("line_keys", ()), *felt, *(main()[0]["end_line_keys"] if ends else ())]
+        assert said(name) == told, name
         paid = [r["value"] for r in rows("owed") if (r["kind"], r["id"], r["field"]) == ("triggers", name, "modifiers")]
         kept = [m for m in outcome.get("modifiers", []) if (m["target"], m["id"]) != ("rate", "smoke_catch")]
         assert paid == [m for m in kept if m["target"] != "work"], name
