@@ -710,14 +710,23 @@
 {"record": "iv-5/row_glow_after", "day": null, "night": "wide", "fit": "near", "wants": "grey smoke a long way off by day and above the glow at night"}
 {"record": "iv-5/row_cold", "day": "stores_burned", "night": "stores_burned", "fit": "best", "wants": null}
 {"record": "iv-5/row_slow", "day": "stores_idle", "night": "stores_idle", "fit": "near", "wants": "no light in the stores at night"}
+{"record": "iv-6/kate_stone", "piece": "old_papers", "day": "stone_on_forms", "night": "stone_on_forms", "fit": "near", "wants": "the stone's own squared cut"}
+{"record": "iv-6/drift_ash", "piece": "black_ash", "day": "ash_falling", "night": "ash_falling_night", "fit": "near", "wants": "the lamps clear and yellow at night"}
 {"record": "iv-6/sunk_stretches", "day": "way_round", "night": "way_round", "fit": "near", "wants": "a lamp at each end of the way round at night"}
 {"record": "iv-6/nest_over_door", "day": "over_doorway", "night": "over_doorway", "fit": "near", "wants": "lines of writing, the gap at the floor, and wasps out by day"}
 {"record": "iv-6/nest_back_smoked", "day": "burnt", "night": "burnt", "fit": "near", "wants": "the nest small, with lines of writing and wasps out by day"}
 {"record": "iv-6/nest_back_cut", "day": "cut", "night": "cut", "fit": "near", "wants": "the nest small, with lines of writing and wasps out by day"}
+{"record": "iv-6/tallyhouse_map", "piece": "maps", "day": "floors", "night": "floors", "fit": "near", "wants": "the floors drawn as rooms"}
 {"record": "iv-6/planks_out", "foot": [140, 204], "day": "bridge", "night": "bridge", "fit": "best", "wants": null}
+{"record": "iv-6/deep_clerks_sit", "piece": "warm_street", "day": "deep_sit", "night": "deep_sit", "fit": "near", "wants": "the clerks seen writing, and fewer as they are walked home"}
 {"record": "iv-6/deep_stacks_cold", "day": "robe", "night": "robe", "fit": "near", "wants": "the fallen clerks and the four bare shelves"}
+{"record": "iv-6/copied_shelves", "piece": "old_papers", "day": [{"when": "shelves_n>=4", "state": "pages_4"}, {"when": "shelves_n>=3", "state": "pages_3"}, {"when": "shelves_n>=2", "state": "pages_2"}, {"when": "always", "state": "pages_1"}], "night": [{"when": "shelves_n>=4", "state": "pages_4"}, {"when": "shelves_n>=3", "state": "pages_3"}, {"when": "shelves_n>=2", "state": "pages_2"}, {"when": "always", "state": "pages_1"}], "fit": "best", "wants": null}
+{"record": "iv-6/water_clerks_dead", "piece": "warm_street", "day": "offices_dead", "night": "offices_dead_dark", "fit": "near", "wants": "the clerks' hands and the pens put down seen close"}
 {"record": "iv-6/water_door_wedged", "day": "wedge", "night": "wedge", "fit": "near", "wants": "the shut door over the wedge"}
+{"record": "iv-6/water_fire_place", "piece": "burned_bones", "layer": "ground", "day": "scorched", "night": "scorched", "fit": "best", "wants": null}
+{"record": "iv-6/lead_basin", "piece": "tubs", "day": "basin_water", "night": "basin_turned", "fit": "near", "wants": "a basin of its own"}
 {"record": "iv-6/stamped_rota", "day": "stamped", "night": "stamped", "fit": "near", "wants": "a written rota with the stamp in one corner"}
+{"record": "iv-6/map_north", "piece": "maps", "day": "north", "night": "north_rolled", "fit": "best", "wants": null}
 {"record": "iv-6/hoe_handle", "day": "stick", "night": "stick", "fit": "best", "wants": null}
 {"record": "iv-7/housing_moulds", "day": "dark", "night": "dark", "fit": "near", "wants": "the box mould, the basin and a row of grey housings"}
 {"record": "iv-7/old_cairns", "day": "whole", "night": "whole", "fit": "near", "wants": "falling ash, and lamps on some cairns at night"}

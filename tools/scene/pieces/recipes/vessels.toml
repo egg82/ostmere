@@ -49,6 +49,8 @@ cask_row = "cask | each 0,0 17,0 34,0 51,0"
 _netting = ["line 0 0 14 17 cord", "line 7 0 16 11 cord", "line 0 7 9 17 cord", "line 16 0 2 17 cord", "line 9 0 0 11 cord", "line 16 7 7 17 cord"]
 eel_netted = ["cask | at 4 8", "_netting | at 4 9", "line 0 6 26 2 woodlight", "line 0 7 26 3 wooddark"]
 eel_turned = ["cask | upend | at 4 8", "_netting | at 4 9", "line 0 26 26 22 woodlight", "line 0 27 26 23 wooddark"]
+basin_water = ["oval 26 14 stone0", "oval 24 12 stone2 | at 1 1", "oval 20 8 stone0 | at 3 2", "oval 18 7 water | at 4 3", "rect 6 1 frost | at 8 5"]
+basin_turned = ["oval 26 9 stone0 | at 0 6", "oval 24 12 stone1 | at 1 0", "oval 18 8 stone2 | at 4 1", "oval 10 3 stone3 | at 7 2"]
 
 [crocks_and_pots]
 crock = "1"

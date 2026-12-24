@@ -18,7 +18,7 @@ from draw import kit   # tools/scene, on the path blank puts it on
 SHEETS = build.ROOT / "content/reset/sheets"
 
 
-UNNAMED = {"after-the-ending": 10, "iv-6": 9, "iv-7": 13, "v-1": 11, "v-2": 17, "v-5": 6, "v-6": 8}
+UNNAMED = {"after-the-ending": 10, "iv-7": 13, "v-1": 11, "v-2": 17, "v-5": 6, "v-6": 8}
 """How many records of each stretch name no piece, in the sheet or in a row of their own. It only shrinks; none for a
 stretch that isn't here."""
 
