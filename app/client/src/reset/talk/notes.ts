@@ -2,6 +2,7 @@
 // over the page beside its thing, which has the ring. A note whose thing isn't in sight doesn't hold back one whose thing is. A note
 // goes with its cross, or when its thing is used: every tap and every done action comes here.
 // Where no gap holds it, it lies over the strip (591): only from the first press after the strip's newest line has been on screen.
+// A sheet is modal and over everything, so no note is up while one is.
 import type { Wire } from "../../api/reset";
 import { el } from "../../ui/dom";
 import { keptOf } from "../book/kept";
@@ -39,6 +40,9 @@ export class Notes {
   private readonly told = new Set<string>();
   private readonly box = el("div", "note");
   private readonly say = el("div", "heard-only note-said");
+  /** The strip's lines that came while it was covered: it was inert then, so a screen reader wasn't told. */
+  private readonly passed = el("div", "heard-only note-passed");
+  private covered = new Set<Element>();
   private up: { line: string; thing: HTMLElement } | null = null;
   private latest: { ctx: ScreenContext; view: View } | null = null;
   private since: number | null = null;
@@ -57,8 +61,9 @@ export class Notes {
 
   constructor(private readonly press: Press) {
     this.say.setAttribute("aria-live", "polite");
+    this.passed.setAttribute("aria-live", "polite");
     this.box.hidden = true;
-    document.body.append(this.box, this.say);
+    document.body.append(this.box, this.say, this.passed);
     const again = (): void => { window.setTimeout(() => this.draw(), 0); };
     document.addEventListener("scroll", () => this.scroll(), true);
     document.addEventListener("click", () => {
@@ -68,6 +73,12 @@ export class Notes {
     this.box.addEventListener("click", (e) => {
       if (this.box.classList.contains("cut") && !(e.target as Element).closest(".cross")) this.open();
     });
+    this.box.addEventListener("keydown", (e) => {
+      if (!this.box.classList.contains("cut") || !(e.target as Element).matches(".note-words") || (e.key !== "Enter" && e.key !== " ")) return;
+      e.preventDefault();
+      this.open();
+    });
+    document.addEventListener("close", again, true);
     document.addEventListener("click", again);
     window.addEventListener("resize", again);
   }
@@ -100,6 +111,7 @@ export class Notes {
   private draw(): void {
     if (!this.latest) return;
     const { ctx, view } = this.latest;
+    if (Array.from(document.querySelectorAll<HTMLDialogElement>("dialog")).some((d) => d.open)) return this.clear();
     const waiting = view.notes.filter((n) => !this.gone.has(n.line));
     const found = (n: Note): { n: Note; thing: HTMLElement } | null => {
       const thing = thingOf(view, n);
@@ -214,14 +226,34 @@ export class Notes {
 
   /** Takes the strip, or gives it back. While the box lies there the strip's own tap is off. */
   private lie(strip: HTMLElement | null): void {
-    if (this.under) this.under.inert = false;
+    if (this.under) {
+      this.under.inert = false;
+      if (!strip) this.tellPassed(this.under);
+    }
     this.under = strip;
-    if (strip) strip.inert = true;
+    if (strip) {
+      strip.inert = true;
+      this.covered = new Set(linesOn(strip));
+    }
     this.box.classList.toggle("over-strip", strip !== null);
     if (strip) return;
     this.box.style.height = "";
-    if (this.box.classList.contains("cut")) this.box.querySelector(".note-words")!.replaceChildren(...this.full);
+    if (this.box.classList.contains("cut")) {
+      const words = this.box.querySelector(".note-words")!;
+      words.replaceChildren(...this.full);
+      words.removeAttribute("role");
+      words.removeAttribute("tabindex");
+    }
     this.box.classList.remove("cut");
+  }
+
+  private tellPassed(strip: HTMLElement): void {
+    const said = linesOn(strip).filter((n) => !this.covered.has(n) && n.getAttribute("aria-live") !== "off").map((n) => {
+      const who = n.querySelector(".name") ?? n.querySelector(".who");
+      const words = n.querySelector(".words .heard-only") ?? n.querySelector(".words, .goes");
+      return el("p", "", [who?.textContent, words?.textContent].filter(Boolean).join(": "));
+    });
+    if (said.length > 0) this.passed.replaceChildren(...said);
   }
 
   /** Words too long for the strip's rows end at a whole word, and a tap then opens all of them. */
@@ -230,6 +262,8 @@ export class Notes {
     const long = (): boolean => words.scrollHeight > words.clientHeight + 1;
     if (!long()) return;
     this.box.classList.add("cut");
+    words.setAttribute("role", "button");
+    words.setAttribute("tabindex", "0");
     const rest = words.textContent!.split(" ");
     do {
       rest.pop();
@@ -260,6 +294,8 @@ export class Notes {
     window.setTimeout(() => ctx.done(), this.press.wait(this.press.now()));
   }
 }
+
+const linesOn = (strip: HTMLElement): Element[] => Array.from(strip.querySelector(".lines")?.children ?? []);
 
 /** The small Dismiss at the top right corner of what it takes away. */
 export function cross(ctx: ScreenContext, off: () => void): HTMLButtonElement {

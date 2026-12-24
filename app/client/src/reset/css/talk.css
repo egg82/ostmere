@@ -36,7 +36,7 @@ button.talk-line:hover { background: var(--raise); }
 
 .as-it-was > .away-said { display: flex; align-items: center; min-height: 2.75rem; margin: 0; padding: .3rem 1rem; box-sizing: border-box; border-bottom: 1px solid var(--rule); line-height: 1.35; font-variant-numeric: tabular-nums; color: var(--ink-hi); }
 .town-screen.as-it-was > .picture { height: 38dvh; }
-:is(.talk-line, .way, .goes, .cross):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+:is(.talk-line, .way, .goes, .cross, .note-words):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .way:focus-visible { outline-offset: 2px; }
 /* the one note that is up, over the page and out of its flow, beside its thing (talk/notes.ts) */
 body > .note { position: fixed; z-index: 30; background: var(--bg); box-shadow: var(--drop); }
@@ -45,6 +45,7 @@ body > .note[hidden] { display: none; }
 body > .note.over-strip { overflow: hidden; }
 .note.over-strip .note-words { max-height: 4.05em; overflow: hidden; }
 .note.cut { cursor: pointer; }
-/* one ring on the page: the noted thing takes it from the next tap's. An outline, as its own ::after may be in use. */
-.noted { outline: 1px solid var(--ember-hot); outline-offset: 3px; }
+/* one ring on the page: the noted thing takes it from the next tap's. An outline, as its own ::after may be in use; inside the
+   thing, as a row's runs to the screen's edge and the next row lies against it. */
+.noted { outline: 2px solid var(--ember-hot); outline-offset: -2px; }
 body:has(.noted) .glow:not(.strip)::after { display: none; }

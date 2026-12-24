@@ -1,5 +1,6 @@
 // The one box of the lessons (SC53): which is up, where it goes, and how it lies over the strip where no gap holds it (591).
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import type { Wire } from "../../../src/api/reset";
 import { keptOf } from "../../../src/reset/book/kept";
 import { placeBy, type Box } from "../../../src/reset/talk/place";
@@ -99,6 +100,22 @@ fakeDocument.body.dispatchEvent(new FakeEvent("scroll"));
 await wait(20);
 assert.equal(noteBox().style["top"], "134px", "it lies over something to tap");
 
+// a sheet is modal and over everything: no note is up while one is, and it is back when the sheet closes
+p = await open([note("a", "card", card)]);
+set(p, CARD);
+await pressed();
+const sheet = document.createElement("dialog");
+document.body.append(sheet);
+sheet.showModal();
+await pressed();
+assert.equal(upNote(), null, "a note lies behind the sheet");
+sheet.close();
+await wait(20);
+assert.equal(upNote(), "a", "the sheet closed with no press, and the note didn't come back");
+
+// the ring is inside its thing: outside it, the screen's edge and the next row take two sides of it
+assert.match(readFileSync("src/reset/css/talk.css", "utf8"), /^\.noted \{ outline: 2px solid var\(--ember-hot\); outline-offset: -2px; \}/m);
+
 // Over the strip (591). The strip is at the top, the thing fills the rest: no gap.
 const LONG = "Word ".repeat(40).trim();
 Object.defineProperty(FakeEl.prototype, "scrollHeight", { configurable: true, get(this: FakeEl) { return this.textContent.length > 125 ? 100 : 40; } });
@@ -135,7 +152,13 @@ assert.equal(upNote(), "a");
 assert.deepEqual(p.server.looked.filter((id) => id === "a"), []);
 
 // a new line takes the strip back at once, and the note returns in the same way
-next(p, { top_line: line("x9", "A new line.") });
+const passed = fakeDocument.body.querySelector(".note-passed")!;
+assert.equal(passed.getAttribute("aria-live"), "polite");
+assert.equal(passed.textContent, "");
+// a finished job's words, which the strip itself announces (the scene's line above is read out by its own screen)
+next(p, { ended: [{ card, name: "A job", result: null, lines: [{ ...line("x9", "A new line.")!, voice: "person", person: "p01", name: "Somebody" }], hurts: [], replaced: false, at: 1, unheard: false }] });
+// the strip was inert as the line came, which a screen reader doesn't hear: it is said to it
+assert.equal(passed.textContent, "Somebody: A new line.");
 assert.ok(strip().textContent.includes("A new line."));
 assert.equal(upNote(), null, "a line was said under the note");
 assert.equal(strip().inert, false);
@@ -148,9 +171,16 @@ assert.equal(upNote(), "a");
 p = await full(LONG);
 await pressed();
 await pressed();
-const words = noteBox().querySelector(".note-words")!.textContent;
+const cut = (): FakeEl => noteBox().querySelector(".note-words")!;
+const words = cut().textContent;
 assert.ok(words.endsWith("Word\u2026") && words.length <= 125, words);
-noteBox().click();
+// a keyboard reaches the tap: the words are a button, and Enter or Space on them opens as a tap does
+assert.deepEqual([cut().getAttribute("role"), cut().getAttribute("tabindex")], ["button", "0"]);
+const key = (on: FakeEl, k: string): boolean => on.dispatchEvent(Object.assign(new FakeEvent("keydown"), { key: k }));
+key(cut(), "Tab");
+key(noteBox().querySelector(".cross")!, "Enter");
+assert.ok(!p.server.looked.includes("a"), "another key, or the cross's own, opened it");
+key(cut(), "Enter");
 await wait(30);
 assert.ok(p.server.looked.includes("a"), "not dismissed");
 assert.equal(keptOf(p.actions).part, "notes");
