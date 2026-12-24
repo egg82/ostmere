@@ -1,10 +1,10 @@
 // Whether what an action acts on reads the same in the view it was pressed in and in the one held when its turn comes: the thing
 // itself, and not its progress, a countdown, or how much is in store beyond what decides whether it can be paid. Only the server
 // says whether it can be done. Null: not sure, or what was pressed isn't there.
-import type { Wire } from "../../api/reset";
-import { entryOf } from "../queue/entries";
-import type { Action } from "./actions";
-import type { View } from "./screen";
+import type { Wire } from "../../../api/reset";
+import { entryOf } from "../../queue/entries";
+import type { Action } from "../actions";
+import type { View } from "../screen";
 
 export function stands(action: Action, then: View, now: View): boolean {
   const before = reading(action, then);

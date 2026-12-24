@@ -5,7 +5,7 @@ import type { Wire } from "../../../src/api/reset";
 import { Actions, type Action } from "../../../src/reset/shell/actions";
 import { Held } from "../../../src/reset/shell/held";
 import type { Reply, Server } from "../../../src/reset/shell/server";
-import { stands } from "../../../src/reset/shell/unchanged";
+import { stands } from "../../../src/reset/shell/turn/unchanged";
 import { payload } from "../page";
 
 type View = Wire["View"];
@@ -122,15 +122,15 @@ async function counts(presses: Action[], answers: Change[], from: View = base): 
   const held = new Held(), sent: number[] = [];
   let view = from;
   held.take({ kind: "view", view });
-  const server = {
-    act: ({ after: count }: { after: number }): Promise<Reply> => {
+  const server: Pick<Server, "act"> = {
+    act: ({ after: count }): Promise<Reply> => {
       sent.push(count);
-      if (count !== view.actions) return Promise.resolve({ kind: "refused", why: "stale", blocked: null, cannot_go: [], view } as unknown as Reply);
+      if (count !== view.actions) return Promise.resolve({ kind: "refused", why: "stale", blocked: null, cannot_go: [], view });
       view = after(answers.shift()!, view);
       return Promise.resolve({ kind: "view", view });
     },
-  } as unknown as Server;
-  const actions = new Actions(server, held);
+  };
+  const actions = new Actions(server as Server, held);
   await Promise.all(presses.map((p) => actions.act(p)));
   return sent.map((s) => s - from.actions);
 }

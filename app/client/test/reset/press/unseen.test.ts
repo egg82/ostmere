@@ -17,7 +17,7 @@ head.click();
 row.querySelector(".card-tap .main-button")!.click();
 head.click();   // closed with the answer still to come
 await wait();
-answer({ kind: "refused", why: "cant_now", blocked: null, cannot_go: [], view: null } as unknown as Reply);
+answer({ kind: "refused", why: "greyed", blocked: null, cannot_go: [], view: null });
 await wait(20);
 assert.equal(said().length, 1, "the refusal isn't said");
 assert.equal(inBody(said()[0]!), false, "it is said inside the closed card, where nobody sees it");

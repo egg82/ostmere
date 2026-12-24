@@ -1,10 +1,10 @@
 // The one way out: everything the player does goes through here, one request at a time, each with the count of the view it
-// was made against, or with the count of its turn where what it acts on reads the same by then (unchanged.ts; going past a
+// was made against, or with the count of its turn where what it acts on reads the same by then (turn/unchanged.ts; going past a
 // scene, always the count of its turn: nothing in a view decided it). What comes back goes to Held, and Held tells the shell.
 import type { Wire } from "../../api/reset";
 import type { Held } from "./held";
 import type { Reply, Server } from "./server";
-import { stands } from "./unchanged";
+import { stands } from "./turn/unchanged";
 
 export type Action = Wire["ActRequest"]["action"];
 type Refused = Wire["Refused"];
