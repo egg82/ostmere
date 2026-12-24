@@ -49,6 +49,6 @@ def made_view() -> View:
         orders=Orders((), (StateId("secret_state"),), (), (), (), {}), bill=None, raids=(), needs=(),
         words={LineKey("why_1"): "Not today."}, town="Example", names=names,
         home=(), scene=SceneView(BeatId("b1"), (spoken("Hello."),), PICTURE, ((STORE, -2),)), end=None, ended=(), top_line=None, talk=(), notes=(),
-        book=(), goal_links=(), landings=(Landing(CARD, None, STORE),), picture=PICTURE,
+        book=(), goal_links=(), goal_counts=((1, 3),), landings=(Landing(CARD, None, STORE),), picture=PICTURE,
         people=(PersonView(ANN, None, None, SHED, "Painting", None),), places=(), map=(), sounds=(), screens=(),
         days=(DayView("p1", False, MixId("m1"), MixId("m1"), (), (), ()),), greyed_mixes={})

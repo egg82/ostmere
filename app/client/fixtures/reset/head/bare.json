@@ -6,7 +6,8 @@
   "town": "Lower Example",
   "goal": {
    "text": "Find a brush.",
-   "links": []
+   "links": [],
+   "tallies": []
   },
   "landings": [],
   "season": null,

@@ -19,7 +19,8 @@ def wire_view(v: View) -> view.View:
     """Everything of `v` that the page draws. `screen` isn't read: every record in it has a typed field."""
     n = Names(v)
     return view.View(
-        at=v.at, actions=v.actions, town=v.town, goal=None if v.goal is None else around.Goal(text=v.goal, links=[link(k) for k in v.goal_links]),
+        at=v.at, actions=v.actions, town=v.town, goal=None if v.goal is None else around.Goal(text=v.goal, links=[link(k) for k in v.goal_links],
+                                                           tallies=[around.Count(have=h, of=n) for h, n in v.goal_counts]),
         landings=landings(n, v.landings), season=_season(v.season) if v.season else None, home=[home_line(s) for s in v.home],
         scene=scene(n, v.scene) if v.scene else None,
         end=end(v.end) if v.end else None, ended=[ended(n, e) for e in v.ended], top_line=line(v.top_line) if v.top_line else None, talk=[line(s) for s in v.talk],
