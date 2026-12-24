@@ -54,13 +54,8 @@ assert.equal(one(p, ".book-head").children[0]!.textContent, "Book");
 assert.equal(all(p, ".book-head .book-parts").length, 1);
 assert.equal(one(p, '.book-part[aria-pressed="true"]').dataset["part"], "journal");
 
-// back is the front: how many are new, and each of them marked by name
-back(p);
-await wait(5);
-assert.equal(title(p), null);
+// how many are still new stands over the open page, and a part's list marks each of them by name
 assert.equal(one(p, ".book-tally").textContent, "4 new pages");
-assert.deepEqual(marked(p), ["j4"]);
-assert.equal(one(p, '.book-row[data-page="j4"] .row-title').textContent, "What the kettle said");
 await open(p, '.book-part[data-part="people"]');
 assert.deepEqual(marked(p), ["f_p01", "f_p00"]);
 
@@ -74,7 +69,9 @@ assert.equal(p.server.books.length, 1);
 // each mark clears when its page has been shown, "Next" goes to the next of them, and then the Book says all are read
 await tab(p);
 assert.equal(title(p), "What the kettle said", "the tab again: the first that is still new");
-for (const name of ["Orla Attercliffe", "Bertrand Attercliffe", "The long fence"]) {
+await tab(p);
+assert.equal(title(p), "Orla Attercliffe");
+for (const name of ["Bertrand Attercliffe", "The long fence"]) {
   await open(p, ".book-bar .main-button");
   assert.equal(title(p), name);
 }
@@ -99,7 +96,7 @@ p = await book(["book/read", "book/visit_words"]);
 await tab(p);
 assert.equal(title(p), null);
 assert.equal(one(p, '.book-part[aria-pressed="true"]').dataset["part"], "happened", "with nothing new it opens on the chronicle");
-await open(p, '.book-part[data-part="journal"]');
+await open(p, '.book-part[data-part="people"]');
 const first = one(p, ".book-row");
 p.held.take(structuredClone(p.held.latest!));
 assert.equal(one(p, ".book-row"), first);
@@ -115,22 +112,16 @@ await wait(5);
 await open(p, '.book-row[data-page="f_p00"]');
 assert.equal(all(p, ".book-gone").length, 0);
 assert.equal(all(p, ".book-line").length, 3);
-back(p);
-await wait(5);
 await open(p, '.book-part[data-part="journal"]');
-await open(p, '.book-row[data-page="j3"]');
+back(p);
 assert.equal(all(p, "img.book-sketch").length, 1);
 back(p);
-await wait(5);
-await open(p, '.book-row[data-page="j2"]');
 assert.equal(all(p, ".book-sketch").length, 0);
 assert.deepEqual(one(p, ".book-leaf").children.map((c) => c.className), ["leaf-head", "book-line"], "room kept for a sketch there isn't");
 
 // a part that hasn't opened isn't shown
 p = await book(undefined, (server) => { server.book = () => Promise.resolve({ ...words, chapters: words.chapters.filter((c) => c.part !== "long_work") }); });
 await tab(p);
-back(p);
-await wait(5);
 assert.deepEqual(all(p, ".book-part").map((n) => n.dataset["part"]), ["happened", "journal", "done", "people", "notes", "waiting"]);
 
 // words that don't come are asked for again when told to, and the tab still leads to the first new page
@@ -154,9 +145,8 @@ p = await book(["book/full", "book/full_words"]);
 const full = payload<Wire["Shown"]>("book/full").view.book.new_page_ids;
 assert.equal(mark(p), String(full.length));
 await tab(p);
-back(p);
-await wait(5);
-assert.equal(all(p, ".book-row").length, 260);
+await open(p, '.book-part[data-part="people"]');
+assert.equal(all(p, ".book-row").length, 40);
 assert.equal(one(p, ".book-tally").textContent, `${full.length - 1} new pages`);
 assert.equal(p.server.books.length, 1);
 

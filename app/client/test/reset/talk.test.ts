@@ -118,6 +118,6 @@ await wait(5);
 assert.ok(upNote() !== "n4");
 one(p, '.tab[data-tab="book"]').click();
 await wait(10);
-all(p, ".book-row").find((r) => r.dataset["page"] === "h9")!.click();
+all(p, ".book-part").find((r) => r.dataset["part"] === "journal")!.click();
 await wait(5);
 assert.ok(one(p, ".book-leaf").textContent.includes(gone.text), "the dismissed note isn't in the Book");
