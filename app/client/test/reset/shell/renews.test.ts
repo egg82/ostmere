@@ -1,6 +1,8 @@
 // The page renews itself after a release, by today's self-update, and never while a reload would cut something.
 import assert from "node:assert/strict";
+import { fixtureAccount } from "../../../fixtures/reset-account";
 import { fixtureArt } from "../../../fixtures/reset-art";
+import type { AccountServer } from "../../../src/reset/shell/account";
 import { fixtureServer, type FixtureServer } from "../../../fixtures/reset-server";
 import type { Wire } from "../../../src/api/reset";
 import { POLL_MS, QUIET_MS } from "../../../src/app/selfupdate";
@@ -28,10 +30,10 @@ Object.assign(globalThis, {
   },
 });
 
-interface Up { root: FakeEl; server: FixtureServer; actions: Actions; click(selector: string): void }
+interface Up { root: FakeEl; server: FixtureServer; account: AccountServer; actions: Actions; click(selector: string): void }
 
 /** A page booted on build "one", put together as index.ts puts it. */
-async function open(names: string[], change: (server: FixtureServer) => void = () => undefined): Promise<Up> {
+async function open(names: string[], change: (server: FixtureServer) => void = () => undefined, own: AccountServer = fixtureAccount()): Promise<Up> {
   served = "one";
   reloads = 0;
   servable = () => Promise.resolve();
@@ -44,13 +46,13 @@ async function open(names: string[], change: (server: FixtureServer) => void = (
   const root = fakeDocument.body.children[0]!;
   const server = fixtureServer(names.map((n) => payload(n)), payload<Wire["Shown"]>("quiet"));
   change(server);
-  const renewal = renewing(server);
+  const renewal = renewing(server, own);
   const held = new Held();
   const actions = new Actions(renewal.server, held);
-  renewal.watch(new Shell(made, held, actions, fixtureArt, renewal.server.feedback));
+  renewal.watch(new Shell(made, held, actions, fixtureArt, renewal.server.feedback, renewal.account));
   await actions.open();
   await wait(80);
-  return { root, server, actions, click: (s) => { const n = root.querySelector(s); assert.ok(n, `nothing is ${s}`); n.click(); } };
+  return { root, server, account: renewal.account, actions, click: (s) => { const n = root.querySelector(s); assert.ok(n, `nothing is ${s}`); n.click(); } };
 }
 
 /** A release, and a quiet moment long after it. */
@@ -159,6 +161,25 @@ for (const behind of [false, true]) {
   sheet.querySelector(".quiet-button")!.click();
   assert.equal(sheet.open, false);
   await holds("words being sent", () => { answer(); });
+}
+
+// each ask about the account on its way, with "Another device" closed again
+for (const slow of ["me", "makeCode", "makeWords", "devices", "removeDevice"] as const) {
+  let answer = (): void => undefined;
+  const own = fixtureAccount();
+  const real = own[slow] as (r?: unknown) => Promise<unknown>;
+  Object.assign(own, { [slow]: (r: unknown) => new Promise((done) => { answer = () => { void real(r).then(done); }; }) });
+  p = await open(["quiet"], undefined, own);
+  p.root.querySelectorAll(".foot-link")[1]!.click();
+  const sheet = fakeDocument.body.querySelector("dialog")!;
+  await wait(5);
+  if (slow === "makeWords") sheet.querySelector(".device-words button")!.click();
+  if (slow === "removeDevice") {
+    sheet.querySelectorAll(".device-row button")[1]!.click();   // another browser: removing this one starts the page again itself
+    sheet.querySelector(".device-row .main-button")!.click();
+  }
+  sheet.close();
+  await holds(`${slow} on its way`, () => { answer(); });
 }
 
 // something begun while the server was being asked whether it can serve the page

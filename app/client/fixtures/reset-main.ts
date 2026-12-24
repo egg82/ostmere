@@ -5,6 +5,7 @@ import { start } from "../src/reset/index";
 import type { Wire } from "../src/api/reset";
 import { changeableCard } from "../src/reset/questions/changeable";
 import type { ScreenRow } from "../src/reset/shell/screen";
+import { fixtureAccount } from "./reset-account";
 import { fixtureArt } from "./reset-art";
 import { fixtureServer, type Payload } from "./reset-server";
 
@@ -38,4 +39,4 @@ const part: ScreenRow = {
     return { node, draw: (view) => node.replaceChildren(...view.changeable.map((c) => changeableCard(ctx, c))) };
   },
 };
-await start(root, server, fixtureArt, hash.get("part") === "changeable" ? [part] : []);
+await start(root, server, fixtureArt, hash.get("part") === "changeable" ? [part] : [], fixtureAccount());

@@ -238,6 +238,7 @@ class FakeDocument {
   under: FakeEl | null = null;
   private readonly on = new Map<string, { f: Listener; capture: boolean }[]>();
   createElement(tag: string): FakeEl { return new FakeEl(tag); }
+  createElementNS(_ns: string, tag: string): FakeEl { return new FakeEl(tag); }
   addEventListener(type: string, f: Listener, opts?: boolean | { capture?: boolean }): void {
     const capture = typeof opts === "object" ? opts.capture === true : opts === true;
     this.on.set(type, [...(this.on.get(type) ?? []), { f, capture }]);
@@ -282,6 +283,7 @@ export function install(): void {
   };
   // getComputedStyle answers a node's own inline overflow-y: nothing cascades here
   const win = { addEventListener: (type: string, f: Listener) => { if (type === "popstate") popstate.push(f); }, matchMedia: () => ({ matches: false, addEventListener: () => {} }), setTimeout, clearTimeout,
+    setInterval: () => 0, clearInterval: () => undefined,   // nothing ticks unless a test says so
     scrollY: 0, scrollTo: (_x: number, y: number) => { win.scrollY = y; },
     getComputedStyle: (n: FakeEl) => ({ overflowY: n.style["overflowY"] ?? "" }) };
   Object.assign(globalThis, { document: fakeDocument, sessionStorage, location, history, window: win, Event: FakeEvent });   // a part's own events (dom.acted) go through the fake tree

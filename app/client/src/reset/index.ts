@@ -25,9 +25,12 @@ import "./css/talk.css";
 import "./css/sound.css";
 import "./css/book.css";
 import "./css/foot.css";
+import "./css/device.css";
+import { httpApi } from "../api/api";
 import { initTelemetry } from "../telemetry";
 import { walkOffStale } from "../ui/back";
 import { Actions } from "./shell/actions";
+import type { AccountServer } from "./shell/account";
 import type { Art } from "./shell/art";
 import { Held } from "./shell/held";
 import { keepUp } from "./keep";
@@ -41,14 +44,14 @@ import { pageSound } from "./sound/sound";
 const FACES_MS = 1500;
 
 /** Opens the save and shows it in `root`. */
-export async function start(root: HTMLElement, server: Server, art: Art, pages?: readonly ScreenRow[]): Promise<void> {
+export async function start(root: HTMLElement, server: Server, art: Art, pages?: readonly ScreenRow[], account: AccountServer = httpApi): Promise<void> {
   initTelemetry();   // the server's config turns Umami off, as on today's page
   walkOffStale();
   history.scrollRestoration = "manual";   // each step back puts the page where it was itself
   const held = new Held();
-  const renewal = renewing(server);
+  const renewal = renewing(server, account);
   const actions = new Actions(renewal.server, held);
-  renewal.watch(new Shell(root, held, actions, art, renewal.server.feedback, pages));
+  renewal.watch(new Shell(root, held, actions, art, renewal.server.feedback, renewal.account, pages));
   pageSound(held);
   keepUp(held, actions);
   // What a job said is measured as the first view is drawn: in the wrong face it would not be the page's own rows. A slow line
