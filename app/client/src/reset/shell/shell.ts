@@ -164,6 +164,7 @@ export class Shell {
     this.frame.say(view, this.past);
     const row = this.rows.find((r) => r.when(view));
     if (!row) throw new Error("no screen for this view");
+    if (row.goalOnly && wide() && !this.mounted) this.standRound(view);
     const over = row.goalOnly ? null : this.over(row);
     this.visits.keep((o) => o === "home" || (o === "waiting" && this.asking.listed) || this.asking.has(o));
     const up = this.stand(row, row.id === "question" ? `question/${over}` : row.id);
@@ -184,6 +185,15 @@ export class Shell {
     }
     if (!this.visits.any) this.letGo();
     this.arrive();
+  }
+
+  /** A wide page has the rest of itself round a scene, though it opens on one. */
+  private standRound(view: View): void {
+    const row = this.rows.find((r) => !r.goalOnly && r.when(view))!;
+    const key = row.id === "question" ? `question/${this.over(row)}` : row.id;
+    const { screen } = this.stand(row, key);
+    this.mount(screen, key);
+    screen.draw(view);
   }
 
   /** The screen of the row that is up, whether or not a page is over it. */
@@ -237,13 +247,15 @@ export class Shell {
     return hand ? "from the keyboard" : "moved";
   }
 
-  /** In the opening a scene over the work page isn't leaving it: the cards stand where they stood when it has been read. */
+  /** In the opening a scene over the work page isn't leaving it: the cards stand where they stood when it has been read. On a wide
+   * page no scene is leaving what stands beside it. */
   private waitsUnder(was: { key: string }, now: string): boolean {
+    if (wide() && (now === "scene" || now === "end")) return true;
     return this.shown?.opened !== null && was.key === "home" && now === "scene";
   }
 
   private letGo(): void {
-    if (this.up?.key === "scene" && this.under.has("home")) return;
+    if ((this.up?.key === "scene" && this.under.has("home")) || (wide() && this.up?.row.goalOnly)) return;
     for (const screen of this.under.values()) if (screen !== this.up?.screen) screen.left?.();
     this.under.clear();
   }

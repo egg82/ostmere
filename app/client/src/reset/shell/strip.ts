@@ -93,8 +93,8 @@ export class Strip {
   /** The oldest go until the rest fit. The newest stays. */
   private trim(): void {
     this.measure();
-    const { children, clientHeight: room } = this.lines;
-    while (children.length > 1 && (children.length > KEPT || (room > 0 && this.lines.scrollHeight > room + 1))) children[0]!.remove();
+    const { lines } = this, room = lines.clientHeight;
+    while (lines.childElementCount > 1 && (lines.childElementCount > KEPT || (room > 0 && lines.scrollHeight > room + 1))) lines.firstElementChild!.remove();
   }
 
   private report(): void {
