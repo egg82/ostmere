@@ -58,7 +58,18 @@ def _answered() -> Generator[None]:
         raise rate_limited("too many actions just now", ex.retry_after_s) from ex
 
 
+def _add_glance(router: APIRouter) -> None:
+    @router.get("/town/glance", response_model=answers.Glance, operation_id="glance_at_town", responses=_ERRORS)
+    def glance(request: Request) -> answers.Glance:
+        """The game in a line, as the last request left it: nothing is moved to now and no visit is counted."""
+        account, towns = session.account(request), services.of(request).towns
+        with _answered():
+            seen = wire_view(_view(towns.stored(account), towns.catalogue(), account))
+            return answers.Glance(town=seen.town, goal_text=None if seen.goal is None else seen.goal.text)
+
+
 def add_town_routes(router: APIRouter) -> None:
+    _add_glance(router)
     @router.post("/town", response_model=answers.Reply, operation_id="begin_town", responses=_BEGIN)
     def begin(request: Request, sent: BeginRequest) -> answers.Reply:
         """A new game, opened. Makes the account and its cookie when this browser has none."""
@@ -78,14 +89,6 @@ def add_town_routes(router: APIRouter) -> None:
         account, towns = session.account(request), services.of(request).towns
         with _answered():
             return _reply(towns.open(account, sent.arriving), towns.catalogue(), account)
-
-    @router.get("/town/glance", response_model=answers.Glance, operation_id="glance_at_town", responses=_ERRORS)
-    def glance(request: Request) -> answers.Glance:
-        """The game in a line, as the last request left it: nothing is moved to now and no visit is counted."""
-        account, towns = session.account(request), services.of(request).towns
-        with _answered():
-            seen = wire_view(_view(towns.stored(account), towns.catalogue(), account))
-            return answers.Glance(town=seen.town, goal_text=None if seen.goal is None else seen.goal.text)
 
     @router.post("/town/act", response_model=answers.Reply, operation_id="act_in_town", responses=_ACT)
     def act(request: Request, sent: ActRequest) -> answers.Reply:

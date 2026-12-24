@@ -4,6 +4,7 @@ import type { GameApi } from "../src/api/api";
 import type { Me, SaveInfo } from "../src/api/types";
 import type { Straight } from "../src/app/straight";
 import { wireDoor } from "../src/door/door";
+import { NEW_ACCOUNT, NEW_SETTINGS } from "../src/game/account/keeps";
 import { fixtureContent } from "../fixtures/content";
 import { Text, UI } from "../src/game/page/text";
 import { FakeEl, fakeDocument, install } from "./fake-dom";
@@ -30,7 +31,7 @@ interface World {
 }
 
 const old: SaveInfo = { save_id: 4, number: 1, decisions: 9, game_time: 50, ended_at: null, started_at: "2026-10-17T09:00:00Z", played_at: "2026-10-17T09:00:00Z", camp_level: 2 };
-const account = { has_words: false } as unknown as Me["account"];
+const account: Me["account"] = { presentation: NEW_ACCOUNT, settings: NEW_SETTINGS, has_words: false, words_due: false };
 const NEW: Me = { account: null, saves: [], max_saves: 5, kept_days: 30 };
 const json = (body: unknown, status = 200): Response => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 
@@ -69,7 +70,7 @@ async function open(world: World): Promise<{ asked: Asked; el: (id: string) => F
     }
     return Promise.resolve(new Response("", { status: 404 }));   // no scene art
   } });
-  const api = { me: () => Promise.resolve(world.me), content: () => Promise.resolve(fixtureContent) } as unknown as GameApi;
+  const api = { me: () => Promise.resolve(world.me), content: () => Promise.resolve(fixtureContent) } as GameApi;
   const straight: Straight = { get: () => world.straight === true, set: () => undefined };
   void wireDoor(api, world.join ?? null, { straight, go: () => { asked.went += 1; } });
   await settle();
