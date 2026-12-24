@@ -19,7 +19,7 @@ export const WORDS = [
   "save", "save_new", "add", "undo", "share_evenly", "less_share", "more_share", "type_share", "draft", "idle", "now", "after", "makes",
   "makes_none", "your_day", "day_of", "day_of_crew", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills", "empties", "steady",
   "store_empty", "full", "retired", "retired_mix", "heading/stores", "heading/people", "more", "less",
-  "mix_moved", "keep_mine", "use_saved", "mix_users", "mix_finished", "heading/an_hour", "heading/which_mix",
+  "mix_moved", "keep_mine", "use_saved", "mix_users", "mix_finished", "mix_finished_idle", "time_rests", "hands_wasted", "heading/an_hour", "heading/which_mix",
   "heading/name_mix", "delete_mix", "delete_mix_sure", "new_mix", "first_mix", "mix_after", "delete_mix_ruled", "delete_yes", "delete_no", "sound_on", "sound_off", "nobody_on",
   "heading/finished", "heading/still_waiting", "heading/lost",
   "heading/book", "heading/done_cards", "heading/notes", "notes_empty", "new_pages", "new_page", "all_read", "journal_empty", "people_empty", "happened_empty",
