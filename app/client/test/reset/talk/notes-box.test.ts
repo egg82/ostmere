@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Wire } from "../../../src/api/reset";
 import { keptOf } from "../../../src/reset/book/kept";
+import { UPRIGHT } from "../../../src/ui/layout";
 import { placeBy, type Box } from "../../../src/reset/talk/place";
 import { FakeEl, FakeEvent, fakeDocument } from "../../fake-dom";
 import { noteBox, page, payload, pressed, set, upNote, wait, type Page } from "../page";
@@ -31,9 +32,12 @@ const note = (line: string, to: "card" | "part" | "store", id: string, text = `A
 
 let view = {} as Wire["View"];
 let clock = 0;
-async function open(notes: Wire["Note"][], change: Partial<Wire["View"]> = {}): Promise<Page> {
+async function open(notes: Wire["Note"][], change: Partial<Wire["View"]> = {}, phone = false): Promise<Page> {
   view = { ...structuredClone(quiet.view), notes, questions: [], ...change };
-  return page(["quiet"], (s) => { s.open = () => Promise.resolve({ ...structuredClone(quiet), view }); }, () => (clock += 10_000));
+  return page(["quiet"], (s) => {
+    s.open = () => Promise.resolve({ ...structuredClone(quiet), view });
+    if (phone) Object.assign(window, { matchMedia: (q: string) => ({ matches: q === UPRIGHT, addEventListener: () => undefined }) });
+  }, () => (clock += 10_000));
 }
 /** The next view from the server, which is no press of the player's. */
 const next = (p: Page, change: Partial<Wire["View"]> = {}): void => {
@@ -114,7 +118,21 @@ await wait(20);
 assert.equal(upNote(), "a", "the sheet closed with no press, and the note didn't come back");
 
 // the ring is inside its thing: outside it, the screen's edge and the next row take two sides of it
-assert.match(readFileSync("src/reset/css/talk.css", "utf8"), /^\.noted \{ outline: 2px solid var\(--ember-hot\); outline-offset: -2px; \}/m);
+assert.ok(/^\.noted \{ outline: 2px solid var\(--ember-hot\); outline-offset: -2px; \}/m.test(readFileSync("src/reset/css/talk.css", "utf8")));
+
+// a phone's hands row and pinned strip lie over what scrolls under them: a thing wholly under one isn't in sight, and doesn't hold
+// back the next note. The row's own thing is in sight where it is.
+for (const bar of [".hands-row", ".strip"]) {
+  p = await open([note("a", "card", card), note("b", "part", "mix")], { top_line: { line: "x1", voice: "telling", person: null, name: null, face: null, text: "A line.", links: [], struck: false, tap: null }, opened: { open_parts: ["mix", "book"], open_skills: [] } }, true);
+  Object.assign(globalThis, { getComputedStyle: (n: FakeEl) => ({ bottom: "0px", position: n.matches(".strip") ? "sticky" : n.matches(".hands-row") ? "fixed" : "static" }) });
+  set(p, ".strip", 0, 0, 360, 80);
+  set(p, ".hands-row", 0, 640, 360, 48);
+  set(p, ".to-day", 0, 640, 240, 48);
+  set(p, CARD, 0, bar === ".strip" ? 20 : 645, 360, 40);
+  await pressed();
+  assert.equal(upNote(), "b", `a note stands by a card under ${bar}`);
+  set(p, CARD, 0, 300, 360, 40);
+}
 
 // Over the strip (591). The strip is at the top, the thing fills the rest: no gap.
 const LONG = "Word ".repeat(40).trim();
@@ -180,6 +198,12 @@ const key = (on: FakeEl, k: string): boolean => on.dispatchEvent(Object.assign(n
 key(cut(), "Tab");
 key(noteBox().querySelector(".cross")!, "Enter");
 assert.ok(!p.server.looked.includes("a"), "another key, or the cross's own, opened it");
+// a redraw makes the button again: the keyboard stays on it (a browser drops it as the attribute goes, which here a test does)
+cut().focus();
+const drop = cut().removeAttribute.bind(cut());
+cut().removeAttribute = (k: string) => { drop(k); if (k === "tabindex") fakeDocument.activeElement = null; };
+await pressed();
+assert.equal(fakeDocument.activeElement, cut(), "the redraw took the keyboard off the note");
 key(cut(), "Enter");
 await wait(30);
 assert.ok(p.server.looked.includes("a"), "not dismissed");

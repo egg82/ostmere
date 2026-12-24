@@ -200,6 +200,7 @@ export class Notes {
 
   /** By its thing where a gap holds it, else over the strip, whose tap has another way; false where neither may. */
   private place(thing: HTMLElement): boolean {
+    const keyboard = document.activeElement?.matches(".note-words") === true;   // taking the button away drops it
     this.lie(null);
     const screen = seenScreen(), taken = this.taken(), at = rectOf(thing);
     this.box.hidden = false;
@@ -221,6 +222,7 @@ export class Notes {
     this.box.style.height = `${room.height}px`;
     this.stood = { by: strip, from: room, spot: room };
     this.cut();
+    if (keyboard) this.box.querySelector<HTMLElement>(".note-words")!.focus({ preventScroll: true });
     return true;
   }
 

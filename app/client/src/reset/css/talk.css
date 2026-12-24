@@ -37,7 +37,7 @@ button.talk-line:hover { background: var(--raise); }
 .as-it-was > .away-said { display: flex; align-items: center; min-height: 2.75rem; margin: 0; padding: .3rem 1rem; box-sizing: border-box; border-bottom: 1px solid var(--rule); line-height: 1.35; font-variant-numeric: tabular-nums; color: var(--ink-hi); }
 .town-screen.as-it-was > .picture { height: 38dvh; }
 :is(.talk-line, .way, .goes, .cross, .note-words):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
-.way:focus-visible { outline-offset: 2px; }
+.way:focus-visible, .note-words:focus-visible { outline-offset: 2px; }
 /* the one note that is up, over the page and out of its flow, beside its thing (talk/notes.ts) */
 body > .note { position: fixed; z-index: 30; background: var(--bg); box-shadow: var(--drop); }
 body > .note[hidden] { display: none; }
