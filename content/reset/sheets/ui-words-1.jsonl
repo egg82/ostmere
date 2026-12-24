@@ -230,11 +230,11 @@
 {"id": "show_rest", "kind": "button", "text": "Show the rest", "where": "scenes", "serves": "SC6 SC8 SC15", "from": "new"}
 {"id": "tap_thing", "kind": "button", "text": "{thing}", "where": "scenes, a line marked tap", "serves": "SC6 SC8 SC15", "from": "new"}
 {"id": "go_on", "kind": "button", "text": "Go on", "where": "scenes", "serves": "SC6 SC8 SC15", "from": "new"}
-{"id": "tab_work", "kind": "button", "text": "Work", "where": "tabs", "serves": "SC1 SC3", "from": "new"}
+{"id": "tab_work", "kind": "button", "text": "Tasks", "where": "tabs", "serves": "SC1 SC3 SC76", "from": "today:app/ashfall_app/rules/opening.toml#ui.tab.cards"}
 {"id": "tab_town", "kind": "button", "text": "Town", "where": "tabs", "serves": "SC1 SC3", "from": "new"}
 {"id": "tab_map", "kind": "button", "text": "Map", "where": "tabs", "serves": "SC1 SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.book.map"}
 {"id": "tab_book", "kind": "button", "text": "Book", "where": "tabs", "serves": "SC1 SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.tab.book"}
-{"id": "rules", "kind": "button", "text": "Rules", "where": "mix bar", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.chronicle.rules"}
+{"id": "rules", "kind": "button", "text": "Rules", "where": "tabs, and the mix bar", "serves": "SC75 SC76", "from": "today:app/ashfall_app/rules/opening.toml#ui.chronicle.rules"}
 {"id": "settings", "kind": "button", "text": "Settings", "where": "tabs", "serves": "SC1 SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.settings.heading"}
 {"id": "i-1/snd_howls", "kind": "caption", "text": "One wolf howls far off, and another nearer.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "i-2/snd_wolves", "kind": "caption", "text": "Something is breathing out there, on three sides.", "where": "under the picture", "serves": "SC64", "from": "new"}
@@ -323,6 +323,7 @@
 {"id": "code_note", "kind": "state", "text": "Works once. Expires in {d}.", "where": "another device, under the code; {d} is the time left", "serves": "P12", "from": "today:app/ashfall_app/rules/opening.toml#ui.devices.code_note"}
 {"id": "code_gone", "kind": "state", "text": "This code has expired.", "where": "another device, in place of a code that has run out", "serves": "P12", "from": "today:app/ashfall_app/rules/opening.toml#ui.devices.code_gone"}
 {"id": "code_new", "kind": "button", "text": "New code", "where": "another device", "serves": "P12", "from": "today:app/ashfall_app/rules/opening.toml#ui.devices.code_new"}
+{"id": "make_limited", "kind": "state", "text": "No more can be made just now. Try again later.", "where": "another device, when too many codes or recovery words were asked for", "serves": "P12", "from": "new"}
 {"id": "words_heading", "kind": "heading", "text": "Recovery words", "where": "another device", "serves": "P12", "from": "today:app/ashfall_app/rules/opening.toml#ui.devices.words_heading"}
 {"id": "words_lead", "kind": "state", "text": "Four words that restore this game on any device if you lose this one.", "where": "another device, recovery words", "serves": "P12", "from": "today:app/ashfall_app/rules/opening.toml#ui.devices.words_lead"}
 {"id": "words_make", "kind": "button", "text": "Make recovery words", "where": "another device, recovery words", "serves": "P12", "from": "today:app/ashfall_app/rules/opening.toml#ui.devices.words_make"}
