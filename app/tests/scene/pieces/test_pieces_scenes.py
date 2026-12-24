@@ -18,11 +18,6 @@ from draw import kit   # tools/scene, on the path blank puts it on
 SHEETS = build.ROOT / "content/reset/sheets"
 
 
-UNNAMED = {"after-the-ending": 10, "v-5": 6, "v-6": 8}
-"""How many records of each stretch name no piece, in the sheet or in a row of their own. It only shrinks; none for a
-stretch that isn't here."""
-
-
 def records(sheets: Path = SHEETS) -> dict[str, dict[str, Any]]:
     """Every scene record, by stretch and id, in the sheets' order."""
     return {f"{f.parent.name}/{r['id']}": r for f in sorted(sheets.glob("*/scene.jsonl"))
@@ -39,8 +34,8 @@ def pieces(named: str | list[str] | None) -> list[str]:
     return named if isinstance(named, list) else [named] if named else []
 
 
-def unnamed(table: list[dict[str, Any]], every: Mapping[str, dict[str, Any]]) -> dict[str, int]:
-    return dict(Counter(k.partition("/")[0] for k in every if k not in asked(table, every)))
+def unnamed(table: list[dict[str, Any]], every: Mapping[str, dict[str, Any]]) -> list[str]:
+    return [k for k in every if k not in asked(table, every)]
 
 
 FILES = {Fact.STATE: "states", Fact.SEEN: "beats", Fact.WAITS: "beats", Fact.SIGN: "beats", Fact.DONE: "play",
@@ -135,15 +130,15 @@ def test_every_scene_record_with_a_piece_has_one_row_naming_what_is_made(states:
     assert scene_problems(rows(), there, states, names()) == []
 
 
-def test_a_record_whose_sheet_names_no_piece_is_named_in_its_row_stretch_by_stretch():
-    assert unnamed(rows(), records()) == UNNAMED
+def test_a_record_whose_sheet_names_no_piece_is_named_in_its_row():
+    assert unnamed(rows(), records()) == []
 
 
 def test_a_row_names_the_piece_of_a_record_that_has_none():
     every = {"i-1/a": {"id": "a"}, "i-1/b": {"id": "b", "piece": "pail"}, "i-2/c": {"id": "c"}}
     row = {"record": "i-1/a", "piece": "hearth"}
-    assert unnamed([], every) == {"i-1": 1, "i-2": 1}
-    assert unnamed([row], every) == {"i-2": 1}
+    assert unnamed([], every) == ["i-1/a", "i-2/c"]
+    assert unnamed([row], every) == ["i-2/c"]
     assert {k: r["piece"] for k, r in asked([row], every).items()} == {"i-1/a": "hearth", "i-1/b": "pail"}
 
 

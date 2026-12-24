@@ -185,6 +185,11 @@ table_unlit = ["_table | at 0 14", "lamp | mul 0.5 0.5 0.55 | at 15 0"]
 table_lit = ["_table | at 0 14", "oval 34 24 glow | fade 0.25 | at 6 0", "lamp | at 15 0"]
 pair = "lamp | each 0,0 28,0"
 one_out = ["lamp", "lamp | mul 0.45 0.45 0.55 | at 28 0"]
+_page = ["rect 14 10 wooddark", "rect 12 8 bone | at 1 1", "rect 8 1 ink | each 3,3 3,5 3,7"]
+table_roll = ["_table | at 0 14", "_page | at 6 13"]
+table_roll_lamp = ["table_roll", "lamp | at 27 0"]
+roll_open = ["_table | at 0 14", "_page | each 4,13 17,13", "door_bench.bench | at 50 16"]
+roll_shut = ["_table | at 0 14", "sealed_book.shut | at 6 10", "lamp | mul 0.5 0.5 0.55 | at 27 0", "door_bench.bench | at 50 16"]
 
 [lidded_tub]
 tub = ["1 | sub 0 12 16 16 | swap light wood", "oval 16 9 wood0 | at 0 -4", "oval 14 6 wood1 | at 1 -3", "oval 12 4 wood2 | at 2 -3", "rect 4 2 wood0 | at 6 -3"]
