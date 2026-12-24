@@ -17,7 +17,7 @@ import { roomHolds } from "../work/said";
 import { storyNow } from "./clock";
 import { held as keyboard, toTitle } from "./focus";
 import type { Held, Sent } from "./held";
-import { cameBack } from "./renew";
+import { cameBack } from "../renew";
 import { keepReading } from "./parts";
 import type { Screen, ScreenContext, ScreenRow, View, Where } from "./screen";
 import { screens } from "./screens";

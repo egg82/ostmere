@@ -26,7 +26,7 @@ ALLOWED: dict[str, set[str]] = {
     "economy": {"design", "engine"},
     "feedback": {"accounts", "api", "clock", "db", "logs"},
     "game": {"design", "economy", "engine", "story"},
-    "jobs": {"clock", "db", "logs", "reminders", "rules", "saves", "writer"},
+    "jobs": {"clock", "db", "game", "logs", "reminders", "rules", "saves", "writer"},
     "main": {
         "accounts", "api", "build_header", "catalogue_file", "client_errors", "clock", "db", "feedback", "head", "logs", "old_host",
         "page_config", "rules", "saves", "services", "web", "writer",

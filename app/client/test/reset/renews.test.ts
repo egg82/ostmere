@@ -6,7 +6,7 @@ import type { Wire } from "../../src/api/reset";
 import { POLL_MS, QUIET_MS } from "../../src/app/selfupdate";
 import { Actions } from "../../src/reset/shell/actions";
 import { Held } from "../../src/reset/shell/held";
-import { renewing } from "../../src/reset/shell/renew";
+import { renewing } from "../../src/reset/renew";
 import { Shell } from "../../src/reset/shell/shell";
 import { FakeEvent, fakeDocument, install, type FakeEl } from "../fake-dom";
 import { page, payload, wait } from "./page";
