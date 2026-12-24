@@ -40,8 +40,8 @@ def test_the_pot_empties_and_nobody_dies_of_it() -> None:
 def test_an_empty_pot_opens_again_at_an_hour_of_what_is_eaten() -> None:
     made = small(rate("digging", On.STORE, "meals", 3), counts=("no_meal",), mouths=8)
     loop = went(begun(holding(meals=0), made, COOKED), Fraction(199, 100))
-    assert counted(loop, "no_meal") is True
-    assert counted(went(loop, Fraction(1, 100)), "no_meal") is False
+    assert loop.economy.pauses
+    assert not went(loop, Fraction(1, 100)).economy.pauses
 
 
 def test_a_small_gift_to_an_empty_store_is_used() -> None:

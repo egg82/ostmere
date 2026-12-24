@@ -39,6 +39,7 @@ from .limits.floors import backings_now
 from .limits.held import how_held
 from .limits.levels import kept
 from .limits.pools import pool_left, tallied
+from .limits.pot import NO_MEAL
 from .skills.learning import lifted, practised, turns_at
 from .stores import (Backing, Town, amount_in, cap, is_out, lesser_heat_now, open_backings, put, uses, wanting)
 
@@ -264,7 +265,7 @@ def _noted(at: Instant) -> Economy:
              if hands and at.town.plan.catalogue.cards[card].standing and not state_of(economy, card).stage}
     short = [pause for store in at.caps if is_out(at.town, store) for pause in _paused(at, store)]
     parted = {store for store in at.caps if _parted(at, store, any(p.store == store for p in short))}
-    tallies = {n: t for n, t in economy.tallies.items() if not n.startswith(FULL) and n not in at.town.plan.catalogue.levels}
+    tallies = {n: t for n, t in economy.tallies.items() if not n.startswith(FULL) and n != NO_MEAL and n not in at.town.plan.catalogue.levels}
     tallies |= {FULL + s: economy.tallies.get(FULL + s, economy.time) for s in sorted(at.full)}
     tallies |= kept(at.town, at.table)
     return replace(economy, pauses=tuple(short), tallies=tallies, days=latched(economy), parted=frozenset(parted), cards={**economy.cards, **cards})

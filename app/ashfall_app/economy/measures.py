@@ -19,7 +19,8 @@ from .settling.day import Day
 from .shares import NONE, Table, Worker
 from .limits.held import EMPTY, gone_out
 from .limits.inside import inside
-from .stores import DRY_WOOD, EATS, MEALS, POT_STANDS, Town, amount_in, is_out, mouths, tonight
+from .limits.pot import dry, turns as turns_of_pot
+from .stores import DRY_WOOD, EATS, MEALS, Town, amount_in, is_out, mouths, tonight
 
 WEEK = 7 * 86_400
 CHITIN = StoreId("chitin")
@@ -132,10 +133,6 @@ def _unlit(state: StateId) -> Row:
     return Row(lambda seen: UNLIT + state in seen.town.economy.tallies)
 
 
-def _no_meal(seen: Seen) -> bool:
-    return seen.town.facts.holds(POT_STANDS) and is_out(seen.town, MEALS)
-
-
 LONG = 30 * 24
 """Hours of meals that are more than enough to start counting: design session 19's "past thirty days" (stores_long)."""
 
@@ -233,7 +230,7 @@ def digging(plan: Plan, table: Table) -> bool:
 
 ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "heap": _left(StoreId("heap"), 12), "near_roots": _left(StoreId("near_roots"), 200, 1),
-    "no_meal": Row(_no_meal), **{str(state): _out(store) for store, state in EMPTY.items()},
+    "no_meal": Row(lambda seen: dry(seen.town), lambda seen: turns_of_pot(seen.town)), **{str(state): _out(store) for store, state in EMPTY.items()},
     "no_pelts": _under("pelts", 1), "ash_short": _under("pale_ash", 10), "ash_some": _at_least("pale_ash", 1),
     "ash_forty": _at_least("pale_ash", 40), "ash_ready": _at_least("pale_ash", 300), "ash_ready_2": _at_least("pale_ash", 450),
     "hair_six": _at_least("wolf_hair", 6), "poles_enough": _at_least("long_poles", 24), "cord_enough": _at_least("cord", 480),
