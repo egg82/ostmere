@@ -209,7 +209,9 @@
       "work_until": 17712000
      }
     ],
-    "replaced": false
+    "replaced": false,
+    "at": 86000,
+    "unheard": false
    },
    {
     "card": "c22",
@@ -229,7 +231,9 @@
      }
     ],
     "hurts": [],
-    "replaced": false
+    "replaced": false,
+    "at": 86000,
+    "unheard": false
    }
   ],
   "top_line": null,

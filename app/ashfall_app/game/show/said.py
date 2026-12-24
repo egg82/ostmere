@@ -95,10 +95,17 @@ def home(d: Desk) -> tuple[HomeSpoken, ...]:
 def ended(d: Desk) -> tuple[EndedView, ...]:
     """One whose scene is still unread is told after it (EN22). A card the page never lists is here for its words alone."""
     unread = {s.beat for s in d.real.story.unshown}
-    return tuple(EndedView(e.result.finish.card, e.result.finish.outcome, all_spoken(d, e.result.lines),
-                           tuple(HurtView(h.person, h.bed_until, h.work_until) for h in e.hurts), e.replaced)
-                 for e in d.real.page.last.ended if e.result.after not in unread and (card := d.catalogue.cards.get(e.result.finish.card))
-                 and (e.result.lines or not unlisted(card)))
+    owed, out = set(d.real.page.unheard), list[EndedView]()
+    for e in reversed(d.real.page.last.ended):   # an outcome's line is said each time, and is the newest one's to show
+        card = d.catalogue.cards.get(e.result.finish.card)
+        if e.result.after in unread or not card or not (e.result.lines or not unlisted(card)):
+            continue
+        lines = {s.line for s in e.result.lines}
+        out.append(EndedView(e.result.finish.card, e.result.finish.outcome, all_spoken(d, e.result.lines),
+                             tuple(HurtView(h.person, h.bed_until, h.work_until) for h in e.hurts), e.replaced,
+                             e.result.finish.at, bool(owed & lines)))
+        owed -= lines
+    return tuple(reversed(out))
 
 
 def top_line(d: Desk) -> Spoken | None:
