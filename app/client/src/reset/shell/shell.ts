@@ -129,6 +129,7 @@ export class Shell {
     const key = screen === up.screen ? up.key : screen;
     const moved = this.mount(screen, key);
     const settle = keepReading(moved ? null : was, view, screen.node, this.head.goalBottom());
+    if (moved) this.ctx.press.turned();
     this.head.draw(view, !row.goalOnly, row.id === "home" && screen === up.screen, screen.node);
     screen.draw(view);
     this.head.drawNotes();

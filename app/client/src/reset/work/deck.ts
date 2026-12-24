@@ -26,6 +26,8 @@ export class Deck {
   private readonly slots = new Slots(GROUPS.map((g) => g.group));
   private rows = new Map<string, CardRow>();
   private late: number | undefined;
+  /** Since when a card has been waiting to come or go. */
+  private since: number | null = null;
 
   /** `again` draws the page once more, for what waits. */
   constructor(private readonly ctx: ScreenContext, private readonly page: HTMLElement, private readonly looked: Looked, private readonly again: () => void) {}
@@ -53,10 +55,11 @@ export class Deck {
     // one that has gone to its place stands here until the page is opened again
     const cards = view.cards.filter((c) => opening || c.group !== null || slots.has(c.card));
     const wanted = new Map(cards.map((c) => [c.card, this.groupOf(c, view)]));
-    const wait = ctx.press.wait(), opened = slots.open;
+    const now = ctx.press.now(), since = this.since ?? now, wait = ctx.press.wait(since), opened = slots.open;
     const stand = slots.take(wanted, wait === 0);
     window.clearTimeout(this.late);
-    if (slots.waits(wanted)) this.late = window.setTimeout(this.again, wait);
+    this.since = slots.waits(wanted) ? since : null;
+    if (this.since !== null) this.late = window.setTimeout(this.again, wait);
     const steady = keepStill(this.page, this.rows, (id) => opened && slots.has(id));   // none as the page is opened
     const next = rekey(Array.from(stand.values()).flat(), (id) => id, this.rows, (id) => new CardRow(ctx, looked, id));
     for (const [id, row] of this.rows) if (!next.has(id)) looked.drop(row.top);
