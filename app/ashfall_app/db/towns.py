@@ -7,7 +7,7 @@ from datetime import datetime
 from sqlalchemy import Connection, select, update
 from sqlalchemy.dialects.postgresql import insert
 
-from .tables import towns
+from .tables import town_said, towns
 
 
 @dataclass(frozen=True)
@@ -55,3 +55,13 @@ def replace(conn: Connection, account_id: int, rev: int, new: Written, now: date
     done = conn.execute(update(towns).where(towns.c.account_id == account_id, towns.c.rev == rev)
                         .values(rev=rev + 1, written_at=now, **vars(new)))
     return done.rowcount == 1
+
+
+def keep(conn: Connection, account_id: int, day: int, lines: list[str]) -> None:
+    """Adds them to that day's page, after what is there. What each holds is saves/towns/'s to read."""
+    conn.execute(insert(town_said), [{"account_id": account_id, "day": day, "line": line} for line in lines])
+
+
+def said_on(conn: Connection, account_id: int, day: int) -> list[str]:
+    return [str(r.line) for r in conn.execute(select(town_said.c.line).where(
+        town_said.c.account_id == account_id, town_said.c.day == day).order_by(town_said.c.id))]

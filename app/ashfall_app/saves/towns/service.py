@@ -20,8 +20,10 @@ from ...game import api, calendar
 from ...game.actions import Action, Refusal, Why
 from ...game.save import Save, SaveFormatError, decode, encode
 from ...game.show.seen import card_looks, pages_there, people_drawn
+from ...game.told import Spoken
 from ..wall import game_now, wall_budget
 from .interface import ActionsLimited, Behind, NoTown, Now, Refused, Seen, Tried, TownUnavailable
+from . import record
 from .phases import log, phase, who
 
 TRIES = 6
@@ -38,6 +40,8 @@ class Worked[T]:
     save: Save | None
     """What to store. None: nothing changed."""
     acted: bool = False
+    said: tuple[Spoken, ...] = ()
+    """For the record of what happened, stored with the save or not at all."""
 
 
 @dataclass(frozen=True)
@@ -90,7 +94,7 @@ class PgTowns:
                     return Worked(Refused(done, came.save), None)
                 new = done.save.actions != came.save.actions
                 told |= {"result": "done" if new else "repeat", "lines": len(done.lines), "scenes": len(done.scenes)}
-            return Worked(Now(done.save), done.save if new else None, acted=new)
+            return Worked(Now(done.save), done.save if new else None, acted=new, said=done.read_out)
 
         return self._landed(account_id, "act", work)
 
@@ -99,11 +103,12 @@ class PgTowns:
 
     def look(self, account_id: int, seen: Seen) -> None:
         def work(read: Read) -> Worked[None]:
-            with phase("look", account_id, cards=len(seen.cards), dismissed=len(seen.dismissed), shown=len(seen.shown), people=len(seen.people)):
+            with phase("look", account_id, cards=len(seen.cards), dismissed=len(seen.dismissed), shown=len(seen.shown), people=len(seen.people)) as told:
                 look = replace(seen.look, cards=card_looks(read.save, self._catalogue, seen.cards),
                                read=pages_there(read.save, self._catalogue, seen.pages), people=people_drawn(read.save, self._catalogue, seen.people))
-                after = api.look(read.save, look, seen.dismissed, seen.shown)
-            return Worked(None, None if after == read.save else after)
+                after, said = api.heard(api.look(read.save, look, seen.dismissed, seen.shown), self._catalogue, seen.shown)
+                told["kept"] = len(said)
+            return Worked(None, None if after == read.save else after, said=said)
 
         self._landed(account_id, "look", work)
 
@@ -141,7 +146,7 @@ class PgTowns:
             row, read = self._read(account_id)
             unit.release()
             done = work(read)
-            if done.save is None or self._stored(account_id, row.rev, done.save, done.acted):
+            if done.save is None or self._stored(account_id, row.rev, done.save, done.acted, done.said):
                 return done.answer
             logs.info(log, "town.retry", account=who(account_id), asked=asked, tried=tried, most=TRIES)
         raise TownUnavailable(f"other requests landed first {TRIES} times")
@@ -159,12 +164,21 @@ class PgTowns:
                 raise TownUnavailable("this build can't read the save") from ex
         return row, Read(save, game_now(row.started_at, self._clock(), save.economy.time))
 
-    def _stored(self, account_id: int, rev: int, save: Save, acted: bool) -> bool:
-        with phase("save", account_id, rev=rev, actions=save.actions) as told:
+    def day(self, account_id: int, day: int) -> tuple[Spoken, ...]:
+        with phase("day", account_id, day=day) as told:
+            with unit.read(self._engine) as conn:
+                found = rows.said_on(conn, account_id, day)
+            told["lines"] = len(found)
+        return tuple(record.read(line) for line in found)
+
+    def _stored(self, account_id: int, rev: int, save: Save, acted: bool, said: tuple[Spoken, ...]) -> bool:
+        with phase("save", account_id, rev=rev, actions=save.actions, said=len(said)) as told:
             new, now = _written(save), self._clock()
             told["chars"] = len(new.state)
             with unit.begin(self._engine) as conn:
                 stored = told["stored"] = rows.replace(conn, account_id, rev, new, now)
+                if stored and said:
+                    rows.keep(conn, account_id, save.calendar.days, [record.write(x) for x in said])
                 if stored and acted and (limited := limits.decided_in(conn, f"town:{account_id}", now)) is not None:
                     raise ActionsLimited(limited.retry_after_s)
         return stored

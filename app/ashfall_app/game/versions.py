@@ -54,4 +54,5 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
             last["ended"] = kept
             page["last"] = last
         page["top_line"] = None
+    page = {"unkept": [], "days": []} | page
     return {**doc, "page": page}

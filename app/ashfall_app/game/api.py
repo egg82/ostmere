@@ -13,7 +13,7 @@ from ..story import steps as story
 from ..story.state import Said, Scene
 from ..story.steps import cards_seen
 from . import visits
-from .actions import Action, Refusal, Why
+from .actions import Action, Refusal, SceneShown, Why
 from .calendar import Asks, Calendar, since
 from .counts import Claim, claim, counted
 from .doing import do
@@ -25,8 +25,10 @@ from .save import Save
 from .screen import View
 from .views.choices import Party
 from .show.ahead import ahead, runs_to, tried
+from .show.happened import record
 from .show.party import party as party_shown
 from .show.whole import shown
+from .told import Spoken
 from .town.met import remembered
 from .versions import SAVE_FORMAT
 from .work import GoalView
@@ -61,6 +63,8 @@ class Done:
     save: Save
     scenes: tuple[Scene, ...]
     lines: tuple[Said, ...]
+    read_out: tuple[Spoken, ...] = ()
+    """The lines of the scene that this action says was read to its end, for the record of what happened."""
 
 
 def new_save(catalogue: Catalogue, seed: int, first_dawn: int) -> Save:
@@ -98,13 +102,14 @@ def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) 
         case Claim.NEW:
             pass
     seen = _looked_in(advance(save, catalogue, now).save, catalogue, now, Asks.ACTS)
+    read = record.read_out(seen.save, catalogue, action.beat, Seam()) if isinstance(action, SceneShown) else ()
     given = do(seen.save, catalogue, action, Seam())
     if isinstance(given, Refusal):
         return given
     kept = replace(given.save, page=replied(given.save.page, given.lines))
     done = here(kept, catalogue, Seam())
     brought = _looked_in(done, catalogue, now, Asks.READS) if done.story.to_tell else visits.LookedIn(done, False)
-    return Done(counted(brought.save, action), (*seen.scenes, *brought.scenes), (*seen.lines, *given.lines, *brought.lines))
+    return Done(record.dated(counted(brought.save, action), read), (*seen.scenes, *brought.scenes), (*seen.lines, *given.lines, *brought.lines), read)
 
 
 def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits.LookedIn:
@@ -124,6 +129,12 @@ def look(save: Save, look: Look, dismissed: frozenset[LineKey], shown: frozenset
     looked at can be left from the next day on (EN28)."""
     seen = cards_seen(save.story, look.questions, since(save.calendar))
     return replace(save, story=seen, page=looked(save.page, look, dismissed, shown))
+
+
+def heard(save: Save, catalogue: Catalogue, shown: frozenset[LineKey]) -> tuple[Save, tuple[Spoken, ...]]:
+    """The lines among `shown` that are to go into the record of what happened now, as the page has them, and the save that
+    knows they have. Store both or neither. The same twice gives nothing the second time."""
+    return record.heard(save, catalogue, shown, Seam())
 
 
 def view(save: Save, catalogue: Catalogue, refusal: Refusal | None = None) -> View:
