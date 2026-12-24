@@ -4835,7 +4835,41 @@
           },
           "now": {
             "$ref": "#/components/schemas/Motion",
-            "description": "Experience, in the same units as a store."
+            "description": "Experience in thousandths of a hand-second, stopping at the next level."
+          },
+          "level_from": {
+            "$ref": "#/components/schemas/Units",
+            "description": "Where this level began, in the same units."
+          },
+          "level_to": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Units"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None at the top."
+          },
+          "brings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the next level brings, or that there is none."
+          },
+          "raised_by": {
+            "description": "The cards on screen that raise it.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Raised By",
+            "type": "array"
           }
         },
         "required": [
@@ -4843,7 +4877,11 @@
           "name",
           "level",
           "top",
-          "now"
+          "now",
+          "level_from",
+          "level_to",
+          "brings",
+          "raised_by"
         ],
         "title": "Skill",
         "type": "object"

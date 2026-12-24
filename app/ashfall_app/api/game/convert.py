@@ -86,7 +86,8 @@ def _store(n: Names, v: View, i: int) -> around.Store:
 
 
 def _skills(n: Names, v: View) -> list[around.Skill]:
-    return [around.Skill(skill=s.skill, name=n(Named.SKILL, s.skill), level=s.level, top=s.top, now=n.motion(s.now))
+    return [around.Skill(skill=s.skill, name=n(Named.SKILL, s.skill), level=s.level, top=s.top, now=n.motion(s.now),
+                         level_from=s.level_from, level_to=s.level_to, brings=s.brings, raised_by=list(s.raised_by))
             for s in v.skills]
 
 

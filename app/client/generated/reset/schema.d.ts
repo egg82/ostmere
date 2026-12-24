@@ -1686,8 +1686,19 @@ export interface components {
             level: number;
             /** Top */
             top: number;
-            /** @description Experience, in the same units as a store. */
+            /** @description Experience in thousandths of a hand-second, stopping at the next level. */
             now: components["schemas"]["Motion"];
+            /** @description Where this level began, in the same units. */
+            level_from: components["schemas"]["Units"];
+            /** @description None at the top. */
+            level_to: components["schemas"]["Units"] | null;
+            /** @description What the next level brings, or that there is none. */
+            brings: components["schemas"]["Words"] | null;
+            /**
+             * Raised By
+             * @description The cards on screen that raise it.
+             */
+            raised_by: components["schemas"]["Id"][];
         };
         /** SkillReached */
         SkillReached: {

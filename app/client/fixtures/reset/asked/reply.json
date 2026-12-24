@@ -858,7 +858,11 @@
      "value": 144000000,
      "rate": 1250,
      "limit": 720000000
-    }
+    },
+    "level_from": 108000000,
+    "level_to": 720000000,
+    "brings": "Level 5: its work goes a tenth faster",
+    "raised_by": []
    }
   ],
   "bar": {

@@ -7,7 +7,7 @@ from ...economy.hands.mixes import parts_in
 from ...economy.shares import WHOLE
 from ...economy.state import CardShare, Mix, QueuedMix, SeasonIs, SkillAt, StoreLevel, TapRule
 from ...engine.core.ids import CardId
-from ..screen import BillView, ClaimView, StoreView
+from ..screen import BillView, ClaimView, SkillView, StoreView
 from ..views.choices import CardView, QuestionView
 from ..told import EndedView, Spoken
 from ..work import REST, WORK, DayView, Named
@@ -22,7 +22,8 @@ type Names = Mapping[tuple[Named, str], str]
 
 def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, ...], stores: tuple[StoreView, ...], ended: tuple[EndedView, ...],
           days: tuple[DayView, ...], claims: tuple[ClaimView, ...], moved: Iterable[str], lines: Iterable[Spoken], greyed: Iterable[CardId],
-          pages: Iterable[str], refusals: Sequence[Refusal], bill: BillView | None, drawn: Iterable[str]) -> Names:
+          pages: Iterable[str], refusals: Sequence[Refusal], bill: BillView | None, drawn: Iterable[str],
+          skills: Iterable[SkillView]) -> Names:
     own = d.words.own
     rows = bill.rows if bill else ()
     mixes = [m for m in d.save.economy.mixes]
@@ -60,6 +61,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= {(Named.CREW, x.who): own.get(f"crew:{x.who}", "") for x in days if x.crew}
     out |= {(Named.SKILL, e.until.skill): own.get(f"skill:{e.until.skill}", "")
             for e in d.save.economy.orders.queue if isinstance(e, QueuedMix) and isinstance(e.until, SkillAt)}
+    out |= {(Named.SKILL, s.skill): own.get(f"skill:{s.skill}", "") for s in skills}
     out |= {(Named.OUTCOME, e.outcome): own.get(f"outcome:{e.card}={e.outcome}", own.get(f"outcome:{e.outcome}", ""))
             for e in ended if e.outcome}
     out |= {(Named.SETTING, s.state): own[f"setting:{s.state}"] for c in cards for s in c.setting_rows}

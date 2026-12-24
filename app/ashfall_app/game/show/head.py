@@ -1,11 +1,12 @@
 """The head of the page: the goal, the season, the player's own needs and the stores (SC44 to SC46)."""
 import math
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from dataclasses import replace
 from fractions import Fraction
+from itertools import accumulate
 
 from ...design.conditions import Atom, Condition, Fact
-from ...design.effects import CardTarget, Cause, Do, On, PersonTarget, StoreTarget
+from ...design.effects import CardTarget, Cause, Do, Effect, On, PersonTarget, StoreTarget
 from ...design.evaluate import holds
 from ...design.ids import EffectId, StateId, StretchId
 from ...design.parts.levels import Level
@@ -13,13 +14,16 @@ from ...design.records import Slot
 from ...design.saying.words import digits
 from ...economy.limits.held import gone_out
 from ...economy.settling.spans import reaches
-from ...engine.core.ids import CardId, LineKey, StoreId
+from ...economy.skills.learning import SkillNow, skill_of, skills_now
+from ...economy.skills.tops import NEW, reach, speed, steps
+from ...economy.state import Learned
+from ...engine.core.ids import CardId, LineKey, SkillId, StoreId
 from ...engine.core.segments import Segment
 from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ...story.lines import speaks
 from ..blanks import season_left
 from ..told import CampView, EndView, FeltView, SeasonView, Spoken, Voice
-from ..screen import StoreView
+from ..screen import SkillView, StoreView
 from .desk import Desk
 
 
@@ -72,6 +76,52 @@ def _felt(d: Desk) -> Iterator[FeltView]:
 def change(times: Fraction) -> str:
     """As main writes it: cut to hundredths of a percent, without zeros at the end."""
     return f"{math.trunc((times - 1) * 10000) / 100:+.2f}".rstrip("0").rstrip(".") + "%"
+
+
+def skills(d: Desk) -> tuple[SkillView, ...]:
+    """In the opening each shows by its own record there (SC3); later by its `screen` record, or with none, from the first card on
+    screen that trains it."""
+    trains: dict[SkillId, list[CardId]] = {}
+    for card in d.cards:
+        if not card.lesson and (skill := skill_of(card, d.facts)):
+            trains.setdefault(skill, []).append(card.id)
+    records = {s.id: s.when for s in d.catalogue.screens if s.kind == "screen"}
+
+    def shows(skill: SkillId) -> bool:
+        if d.first_day:
+            opens = d.catalogue.opens.skills.get(skill)
+            return opens is not None and d.facts.holds(opens)
+        when = records.get(f"skill_{skill}")
+        return skill in trains if when is None else d.facts.holds(when)
+
+    every = dict.fromkeys((*d.catalogue.opens.skills, *sorted({*trains, *d.save.economy.skills})))
+    shown = [skill for skill in every if shows(skill) and d.words.own.get(f"skill:{skill}")]
+    economy = d.at.town.economy
+    seen = replace(economy, skills={s: had for s, had in economy.skills.items() if s in shown})
+    now = {s.skill: s for s in skills_now(replace(d.at.town, economy=seen), d.at.table.each)}
+    return tuple(_skill(d, skill, now.get(skill), tuple(trains.get(skill, ()))) for skill in shown)
+
+
+def _skill(d: Desk, skill: SkillId, now: SkillNow | None, cards: tuple[CardId, ...]) -> SkillView:
+    learned, effects, at = d.save.economy.skills.get(skill, NEW), d.catalogue.effects, d.save.economy.time
+    stands = reach(learned, effects)
+    there = learned.work.start_value * RATE_SCALE + learned.part
+    if stands.next is None:
+        return SkillView(skill, stands.level, stands.top, Segment(at, there, 0, None), there, None, d.words.own.get("state:skill_top"), cards)
+    to = stands.next * RATE_SCALE
+    rate = math.floor(now.pace * RATE_SCALE) if now else 0
+    reached = replace(learned, work=replace(learned.work, start_value=stands.next))
+    faster = d.words.own.get("state:skill_faster") if speed(reached, effects) > speed(learned, effects) else None
+    # the level before began at the most work that still gives one level less
+    since = _began(learned, effects, stands.level) * RATE_SCALE
+    return SkillView(skill, stands.level, stands.top, Segment(at, there, rate, to if rate else None), since, to,
+                     faster and faster.replace("{n}", str(stands.level + 1)), cards)
+
+
+def _began(learned: Learned, effects: Mapping[EffectId, Effect], level: int) -> int:
+    """Hand-seconds in all at which this level came, 0 for the one the player began with."""
+    marks = accumulate(n for lift in learned.lifts for n in steps(effects[lift]))
+    return ([0, *marks])[level - learned.old]
 
 
 def stores(d: Desk) -> tuple[StoreView, ...]:
