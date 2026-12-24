@@ -1,6 +1,7 @@
 // What a screen is, and what it is given.
 import type { Wire } from "../../api/reset";
 import type { Asking } from "../questions/asking";
+import type { Lightings } from "../scene/lightings";
 import type { Notes } from "../talk/notes";
 import type { Last } from "../work/last";
 import type { Actions } from "./actions";
@@ -38,6 +39,7 @@ export interface ScreenContext {
   readonly asking: Asking;
   /** What has just opened and isn't looked at yet. */
   readonly fresh: Opened;
+  readonly lightings: Lightings;
   /** Which ended jobs are still to be read. The work page is made again after every scene, so it is kept here. */
   readonly last: Last;
   /** Where the player was last: the place, which the map's tab shows, the tab, and whose day was open over it. */
