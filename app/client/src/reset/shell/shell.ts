@@ -54,8 +54,9 @@ export class Shell {
     pages: readonly ScreenRow[] = [], clock: () => number = () => performance.now()) {
     const asking = this.asking = new Asking(() => this.ctx.done());
     this.rows = screens(asking, (view, ends) => this.ctx.fits(view, ends), pages);
+    const press = new Press(clock);
     this.ctx = {
-      actions, art, asking, fresh: new Opened(actions), lightings: new Lightings(clock), last: new Last(), visited: { place: null, tab: null, day: null }, trail: new Trail(), notes: new Notes(), press: new Press(clock),
+      actions, art, asking, fresh: new Opened(actions), lightings: new Lightings(clock), last: new Last(), visited: { place: null, tab: null, day: null }, trail: new Trail(), notes: new Notes(press), press,
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");
         return wordIn(this.shown, id, blanks);
@@ -67,6 +68,7 @@ export class Shell {
       goTo: (to) => {
         if (!this.shown || this.up?.screen.holding?.()) return;
         this.going = to;
+        if (to.page === "store" || to.page === "skill") this.ctx.notes.used(this.ctx, this.shown, to.page, to.id);
         if (onATab(to)) { this.leave(to.page); this.visits.clear(); asking.closeAll(); }
         if (onATab(to) || this.up?.row.goalOnly) this.ctx.done();
         else this.arrive();
@@ -75,6 +77,8 @@ export class Shell {
     this.visits = new Visits(this.ctx, () => this.ctx.done());
     this.head = new Head(this.ctx);
     held.onChange((sent) => this.changed(sent));
+    actions.done = (action) => { if (this.shown) this.ctx.notes.did(this.ctx, this.shown, action); };
+    root.addEventListener("click", (e) => { if (this.shown) this.ctx.notes.tapped(this.ctx, this.shown, e.target as Element); }, true);
   }
 
   private changed(sent: Sent): void {
@@ -126,6 +130,7 @@ export class Shell {
     const was = this.shown;
     if (this.shown !== view) this.shownAt = performance.now();
     this.shown = view;
+    this.ctx.notes.heard(this.ctx, view);
     this.ctx.lightings.hear([view.picture, ...view.places.filter((p) => p.place !== TOWN).map((p) => p.picture)]);   // the town place's is view.picture (places/page.ts)
     this.uncover();
     const row = this.rows.find((r) => r.when(view));

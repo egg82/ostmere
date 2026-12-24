@@ -8,7 +8,6 @@ import { CampBar } from "./camp";
 import { ComingLine } from "./coming";
 import { FeltRow } from "./felt";
 import { GoalLine } from "./goal";
-import { putNotes } from "../talk/notes";
 import { turned } from "./rates";
 import { seasonCard } from "./season";
 import { storesCard } from "./stores";
@@ -30,6 +29,7 @@ export class Head {
   readonly node = el("div", "page-head");
   private readonly goal: GoalLine;
   private readonly coming: ComingLine;
+  private readonly comingNotes = el("div", "coming-notes");
   private readonly felt = new FeltRow();
   private readonly camp = new CampBar();
   private readonly tiles = el("div", "head-tiles");
@@ -60,7 +60,7 @@ export class Head {
     this.return.type = "button";
     this.return.addEventListener("click", () => { this.back(); });
     this.tiles.append(...this.cards.map((c) => c.tile), this.return);
-    this.node.append(this.goal.node, this.coming.node, this.felt.node, this.camp.node, this.tiles, ...this.cards.map((c) => c.card.panel), this.notes);
+    this.node.append(this.goal.node, this.coming.node, this.comingNotes, this.felt.node, this.camp.node, this.tiles, ...this.cards.map((c) => c.card.panel), this.notes);
     if (typeof ResizeObserver !== "undefined") {
       const watch = new ResizeObserver(() => { this.measure(); });
       watch.observe(this.goal.node);
@@ -79,6 +79,7 @@ export class Head {
     this.shown = { view, whole, home, under };
     this.goal.draw(view, whole);
     this.coming.draw(view, whole);
+    this.ctx.notes.put(this.comingNotes, this.coming.node.hidden ? [] : this.ctx.notes.beside(this.ctx, view, "part", "coming"));
     this.felt.draw(view, whole);
     this.camp.draw(view, whole, this.ctx.now());
     this.tiles.hidden = !whole;
@@ -116,7 +117,7 @@ export class Head {
     const { shown, ctx } = this;
     const here = shown?.home && this.open !== "stores";
     const rows = new Set(Array.from(shown?.under.querySelectorAll<HTMLElement>(".store-notes .note") ?? [], (n) => n.dataset["note"]));
-    putNotes(this.notes, here ? ctx.notes.ofStores(ctx, shown.view).filter((n) => !rows.has(n.dataset["note"])) : []);
+    ctx.notes.put(this.notes, here ? ctx.notes.ofStores(ctx, shown.view).filter((n) => !rows.has(n.dataset["note"])) : []);
     this.notes.hidden = !here;
   }
 

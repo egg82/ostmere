@@ -123,5 +123,5 @@ def talk(d: Desk) -> tuple[Spoken, ...]:
 
 
 def notes(d: Desk) -> tuple[NoteView, ...]:
-    return tuple(NoteView(n.said.line, n.said.text, None, ()) for n in d.real.page.notes
+    return tuple(NoteView(n.said.line, n.said.text, d.words.beside.get(n.said.line), ()) for n in d.real.page.notes
                  if not n.dismissed and not kept_back(d.real, n.said))

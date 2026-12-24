@@ -45,7 +45,7 @@ def ended(n: Names, e: told.EndedView) -> words.Ended:
 
 
 def note(x: told.NoteView) -> words.Note:
-    return words.Note(line=x.line, text=x.text, beside=None if x.beside is None else link(x.beside), links=[link(k) for k in x.links])
+    return words.Note(line=x.line, text=x.text, beside=None if x.beside is None else words.Beside(to=x.beside.to, id=x.beside.id), links=[link(k) for k in x.links])
 
 
 def chapter(p: told.PartView) -> words.Chapter:

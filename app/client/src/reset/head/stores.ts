@@ -3,7 +3,6 @@ import { el, keyed, rekey, setText } from "../../ui/dom";
 import { heldAt, listed, itemsHeld } from "../shell/amounts";
 import { storesShown } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
-import { putNotes } from "../talk/notes";
 import type { Folded } from "./head";
 import { lasts, pressing, rateWriter, type Store } from "./rates";
 
@@ -96,7 +95,7 @@ class StoreRow {
     this.node.dataset["store"] = store.store;
     // an outpost's store has the same name: the note is on the town's, or on the only one there is
     const first = view.stores.find((s) => s.store === store.store) === store;
-    putNotes(this.notes, first ? this.ctx.notes.beside(this.ctx, view, "store", store.store) : []);
+    this.ctx.notes.put(this.notes, first ? this.ctx.notes.beside(this.ctx, view, "store", store.store) : []);
     const { ctx } = this, how = lasts(ctx, store), write = rateWriter(store);
     this.name.replaceChildren(store.name, ...(isNew ? [" ", el("span", "news", ctx.word("new_entry"))] : []));
     this.how.className = `store-lasts ${how?.shape ?? ""}`;

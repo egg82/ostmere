@@ -9,6 +9,8 @@ type Refused = Wire["Refused"];
 
 export class Actions {
   private last: Promise<unknown> = Promise.resolve();
+  /** Told of each action that the server has done. */
+  done: (action: Action) => void = () => undefined;
 
   constructor(private readonly server: Server, private readonly held: Held) {}
 
@@ -19,7 +21,10 @@ export class Actions {
   /** Null once it is applied and its view is held, or why nothing was. Rejects when no answer came. */
   act(action: Action): Promise<Refused | null> {
     const after = this.count();
-    return this.inTurn(() => this.settle(() => this.server.act({ after, action })));
+    return this.inTurn(() => this.settle(() => this.server.act({ after, action }))).then((refused) => {
+      if (!refused) this.done(action);
+      return refused;
+    });
   }
 
   /** What a card would say of this party. Nothing is sent. */

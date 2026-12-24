@@ -234,6 +234,11 @@ export interface components {
              */
             second_of_day: number;
         };
+        /** Beside */
+        Beside: {
+            to: components["schemas"]["LinkTo"];
+            id: components["schemas"]["Id"];
+        };
         /** Bill */
         Bill: {
             line: components["schemas"]["Id"];
@@ -882,7 +887,7 @@ export interface components {
          * LinkTo
          * @enum {string}
          */
-        LinkTo: "card" | "question" | "place" | "person" | "store" | "skill" | "road" | "book_page" | "screen";
+        LinkTo: "card" | "question" | "place" | "person" | "store" | "skill" | "road" | "book_page" | "screen" | "part";
         /**
          * LookRequest
          * @description What the player has now opened or dismissed, so that its mark clears. It isn't an action: it carries no count, changes nothing
@@ -1068,7 +1073,7 @@ export interface components {
             line: components["schemas"]["Id"];
             text: components["schemas"]["Words"];
             /** @description What it is about, if that is on screen. */
-            beside: components["schemas"]["Link"] | null;
+            beside: components["schemas"]["Beside"] | null;
             /** Links */
             links: components["schemas"]["Link"][];
         };
