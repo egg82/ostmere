@@ -1,9 +1,9 @@
-// What the edit does, beside how things are: each open goal, and the stores. A goal opens the cards that make what holds it back.
+// What the edit does, beside how things are: each open goal, the stores, and each skill's next level. A goal opens the cards that make what holds it back.
 import { el, keyed } from "../../ui/dom";
 import { LOW_UNDER_SCENE } from "../../ui/layout";
 import type { Wire } from "../../api/reset";
 import type { ScreenContext, View } from "../shell/screen";
-import { goalLines, storeLines, type StoreLine } from "./facts";
+import { goalLines, skillLines, storeLines, type SkillLine, type StoreLine } from "./facts";
 
 /** As many as stay on screen under the largest mix. The rest are counted, and open on a tap. */
 const MOST_STORES = 8;
@@ -17,13 +17,14 @@ export function effects(ctx: ScreenContext, toStore: (store: string) => void): {
   const list = el("ul", "effect-stores");
   const full = el("div", "effect-full");
   const more = el("button", "effect-more quiet-button");
+  const skills = el("ul", "effect-skills");
   goals.setAttribute("aria-live", "polite");
   more.type = "button";
   let all = false;
   let last: EffectShown | null = null;
   let made = new Map<string, { node: HTMLButtonElement }>();
   more.addEventListener("click", () => { all = !all; if (last) draw(last); });
-  node.append(goals, full, head, list, more);
+  node.append(goals, full, head, list, more, skills);
 
   function draw(shown: EffectShown): void {
     last = shown;
@@ -55,6 +56,7 @@ export function effects(ctx: ScreenContext, toStore: (store: string) => void): {
     more.hidden = stores.length <= MOST_STORES;
     more.setAttribute("aria-expanded", String(all));
     more.textContent = all ? ctx.word("less") : `${ctx.word("more")} (${stores.length - MOST_STORES})`;
+    skills.replaceChildren(...skillLines(ctx, after).map((s) => skillRow(ctx, s)));
   }
   return { node, draw };
 }
@@ -62,6 +64,12 @@ export function effects(ctx: ScreenContext, toStore: (store: string) => void): {
 function storeRow(ctx: ScreenContext, s: StoreLine): HTMLElement {
   const row = el("li", `effect-store ${s.way}${s.changed ? " changed" : ""}`);
   row.append(el("span", "store-name", s.name), " ", change(ctx, s.now, s.after), " ", el("span", "store-until", s.until));
+  return row;
+}
+
+function skillRow(ctx: ScreenContext, s: SkillLine): HTMLElement {
+  const row = el("li", "effect-skill");
+  row.append(el("span", "goal-name", s.name), " ", change(ctx, s.now, s.after));
   return row;
 }
 
