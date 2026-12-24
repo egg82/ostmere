@@ -600,7 +600,6 @@
 {"field": "for", "value": "guarded_place", "what": "each place with a guard on it"}
 {"field": "for", "value": "half_day_away", "what": "each half-day the player's hand is off the stone, while the game is open"}
 {"field": "for", "value": "hauler", "what": "each person hauling"}
-{"field": "for", "value": "hour on a guard night", "what": "each hour the player spends on guard at night"}
 {"field": "for", "value": "hour the reading crew works", "what": "each hand-hour the reading crew works"}
 {"field": "for", "value": "housing", "what": "each lamp housing made or carried"}
 {"field": "for", "value": "hunt", "what": "each time the hunt pays"}
