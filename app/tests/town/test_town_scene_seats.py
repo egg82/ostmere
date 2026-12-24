@@ -3,6 +3,7 @@ own goes first), and in the town next to somebody. Only in that scene's picture.
 from dataclasses import replace
 
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.compile.source import Json
 from ashfall_app.design.conditions import ALWAYS, Case, Fact, Name, Value
 from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.ids import PLAYER, PersonId
@@ -17,8 +18,8 @@ SPOTS = [spot("fire", 2, (100, 100), where="den"), spot("mouth", 5, (300, 300), 
 PICTURES = [one("town"), one("den") | {"seats": "mouth"}]
 
 
-def made(*people: tuple[str, object], **more: object) -> Catalogue:
-    return town([*people], SPOTS, pictures=PICTURES, **more)  # type: ignore[arg-type]
+def made(*people: tuple[str, Json], states: list[str] = [], pages: list[Json] | None = None) -> Catalogue:
+    return town([*people], SPOTS, pictures=PICTURES, states=states, pages=pages)
 
 
 def shown(catalogue: Catalogue, name: str, *who: str, seats: str | None = None, facts: dict[Name, Value] | None = None) -> dict[str, tuple[int, int]]:
