@@ -58,9 +58,6 @@ export function runOf(view: View, card: Card): { work: number; done_work: number
   return row?.kind === "run" && row.card === card.card ? row : null;
 }
 
-/** The player's mix has the hands on this line, so a Start would do the same once more. */
-export const mixOn = (card: Card): boolean => card.queue_as === "run" && card.done_work !== null;
-
 /** When what is under way on it ends, on the story's clock. */
 export function endsOf(view: View, card: Card): number | null {
   const run = runOf(view, card);

@@ -5,7 +5,7 @@ import { hueOf } from "../mixes/bar";
 import { itemsHeld, itemsNeeded } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
-import { type Card, fullOf, going, held, leftText, mixOn, runOf, shortBy, whenText } from "./facts";
+import { type Card, fullOf, going, held, leftText, runOf, shortBy, whenText } from "./facts";
 import type { Change } from "./looked";
 import { mark } from "./mark";
 
@@ -18,6 +18,9 @@ export function stateOf(view: View, card: Card, can: boolean): (typeof STATES)[n
   if (going(view, card)) return "running";
   return can ? "ready" : held(view, card) ? "busy" : "unready";
 }
+
+/** The player's mix has the hands on this line. */
+const mixOn = (card: Card): boolean => card.queue_as === "run" && card.done_work !== null;
 
 /** The hue of its line in the running mix, as the mix's own row has it. */
 export function mixHue(view: View, card: Card): string | null {

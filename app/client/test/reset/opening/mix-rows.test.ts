@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import type { FakeEl } from "../../fake-dom";
-import { page, payload, type Page } from "../page";
+import { page, payload, wait, type Page } from "../page";
 
 const base = payload<Wire["Shown"]>("first_day");
 const card = (id: string, on: Partial<Wire["Card"]>): Wire["Card"] => ({ ...base.view.cards[0]!, card: id, name: id, changes: [], group: "could_start", ready_at: null, done_work: null, matters: "nothing", work: 6, queue_as: "run", one_tap: null, blocked: null, settings: [], most: 0, ...on });
@@ -21,3 +21,6 @@ assert.deepEqual([ready(1), bar(1)], [true, false], "nothing is on the other");
 assert.deepEqual(row(2).querySelector(".card-queue")!.hidden, false, "one that waits in Next says that");
 row(2).querySelector(".card-tap")!.click();
 assert.equal(p.server.asked.length, 0, "and a tap on it adds no second");
+row(0).querySelector(".card-tap")!.click();
+await wait();
+assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "set_queue", queue: [{ kind: "run", card: "mixed" }, { kind: "tap", card: "next", until_stages: 1 }], tapped: true }], "one tap does it once");
