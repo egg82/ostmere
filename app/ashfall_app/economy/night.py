@@ -21,6 +21,7 @@ from .settling.day import brought
 from .shares import NONE
 from .state import Economy
 from .limits.floors import spare
+from .limits.heaps import BEHIND, STONES
 from .limits.held import FED_LAST
 from .stores import LAMP_OIL, Town, acts, amount_in, amounts, tonight
 
@@ -88,6 +89,20 @@ def mended(dawned: Dawned) -> Economy:
     return healed(dawned.town.economy)
 
 
+def banked(dawned: Dawned) -> Economy:
+    """What a state takes each night (`nightly`): at home where there is enough, else out of its heap, else not at all. What the
+    state then says of the night is its own row's to count (measures.OWED)."""
+    town = dawned.town
+    for state in town.plan.catalogue.states.values():
+        if state.nightly and town.facts.holds(state.nightly[0]):
+            need = int(state.nightly[1] * QUANTITY_SCALE)
+            for store in (STONES, BEHIND[STONES]):
+                if amount_in(town.economy, store) >= need:
+                    town = _by(town, store, -need)
+                    break
+    return town.economy
+
+
 def printed(dawned: Dawned) -> Economy:
     """What the lines count by the day (item E9)."""
     return dawned.town.economy
@@ -98,7 +113,7 @@ def raided(dawned: Dawned) -> Economy:
     return dawned.town.economy
 
 
-SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, printed)
+SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, banked, printed)
 
 
 def passed(dawned: Dawned) -> Billed:

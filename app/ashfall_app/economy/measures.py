@@ -13,6 +13,7 @@ from ..design.records import Question
 from ..engine.core.ids import SkillId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .hands.bar import is_full
+from .limits.heaps import HEAP
 from .limits import levels
 from .plan import FOOD, Plan
 from .settling.day import Day
@@ -110,6 +111,13 @@ def _at_least(store: str, whole: int) -> Row:
 
 def _under(store: str, whole: int) -> Row:
     return _from(store, whole * QUANTITY_SCALE, False)
+
+
+def _left(store: StoreId, whole: int) -> Row:
+    """The whole ones in a heap. None before anything has set it, so that no condition reads it as gone."""
+    def left(seen: Seen) -> Value:
+        return amount_in(seen.town.economy, store) // QUANTITY_SCALE if store in seen.town.economy.stores else None
+    return Row(left, lambda _: ((store, whole * QUANTITY_SCALE),))
 
 
 def _out(store: StoreId) -> Row:
@@ -225,6 +233,7 @@ def digging(plan: Plan, table: Table) -> bool:
 
 
 ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
+    "heap": _left(HEAP, 12),
     "no_meal": Row(_no_meal), **{str(state): _out(store) for store, state in EMPTY.items()},
     "no_pelts": _under("pelts", 1), "ash_short": _under("pale_ash", 10), "ash_some": _at_least("pale_ash", 1),
     "ash_forty": _at_least("pale_ash", 40), "ash_ready": _at_least("pale_ash", 300), "ash_ready_2": _at_least("pale_ash", 450),
@@ -247,7 +256,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     name: Row(lambda seen, name=name: name in seen.town.economy.tallies) for name in LEFT}
 
 OWED: Mapping[str, tuple[str, ...]] = {
-    "E3": ("heap", "near_roots", "short_night", "jobs_over", "trade_most", "trade_least",
+    "E3": ("near_roots", "short_night", "jobs_over", "trade_most", "trade_least",
            "trade_tried_all", "vincent_high", "anne_high", "ursula_high", "oliver_high"),
     "E5": ("beds_more", "tahr_short", "party_out", "most_sent", "guard_hurt", "house_hurt", "house_mark_full",
            "game:mark"),

@@ -10,6 +10,7 @@ from fractions import Fraction
 
 from ...design.ids import PersonId
 from ...engine.core.ids import CardId, StoreId
+from ..limits.heaps import CARRIED
 from ..shares import NONE, WHOLE, Held, Line, Source, Table, Use, Worker
 from .parts import parts, total
 
@@ -86,7 +87,13 @@ def table(uses: tuple[Use, ...], workers: tuple[Worker, ...], held: Mapping[Stor
              for u in uses for sign, flows in ((-1, u.takes), (1, u.makes)) for s, n in flows if wants[u.source]]
     on = {card: n for card, n in _by_card(hands).items() if n}
     spared = _spare(lines, {u.source: paces[u.source] for u in uses if u.worked}, {u.source for u in uses if u.spares}, held)
-    return replace(spared, hands=on, each=_each(working, hands))
+    return replace(spared, lines=(*spared.lines, *_dug(spared.lines)), hands=on, each=_each(working, hands))
+
+
+def _dug(lines: tuple[Line, ...]) -> list[Line]:
+    """What comes out of a heap is what a card delivers from it, so that what a full store has no room for stays there."""
+    return [Line(x.source, heap, -x.gets, -x.gets) for x in lines
+            if (carried := CARRIED.get(CardId(x.source))) and x.store == carried[0] and x.gets > 0 for heap in (carried[1],)]
 
 
 def _spare(lines: list[Line], working: Mapping[Source, Fraction], spares: Set[Source], held: Mapping[StoreId, Held]) -> Table:
