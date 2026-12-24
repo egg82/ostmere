@@ -157,6 +157,16 @@ def test_en30_an_amount_added_is_not_compared_to_tell_what_stands() -> None:
     assert picks(with_states(save, way="new"), book, "q") == ["old"], "a scene has made it so, whatever was added"
 
 
+def test_the_first_answer_stands_though_a_change_also_sets_that_there_was_one() -> None:
+    first = (reply("dry", does=sets(q="dry", bed="dry")), reply("wet", does=sets(q="wet", bed="wet")))
+    changes = (reply("dry", is_("bed", "wet"), sets(bed="dry", moved=True)), reply("wet", is_("bed", "dry"), sets(bed="wet", moved=True)))
+    book = catalogue(questions=(question("q", answers=first, changes=changes),))
+    save, _ = give(look(new(book), book).save, book, "q", "wet")
+    assert (picks(save, book, "q"), picks(save, book, "q", lambda c: c.stands)) == (["dry"], ["wet"])
+    save, _ = give(save, book, "q", "dry")
+    assert (picks(save, book, "q"), picks(save, book, "q", lambda c: c.stands)) == (["wet"], ["dry"])
+
+
 def test_one_that_was_left_can_be_changed() -> None:
     changes = (reply("full", does=sets(guard="full")), reply("none", does=sets(guard="none")))
     book = catalogue(questions=(question("q", gone_past=left(does=sets(guard="none")), changes=changes),))

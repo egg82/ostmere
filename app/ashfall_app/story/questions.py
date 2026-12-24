@@ -186,6 +186,9 @@ def _standing(work: Working, question: Question, answers: tuple[Answer, ...]) ->
         return None
     last = work.story.answered.get(question.id)
     match = [a for a in answers if _is_so(work, question, a)]
+    if not match:   # a change can also set that there was one, which isn't so before the first
+        so = {a.id for a in question.answers if _is_so(work, question, a)}
+        match = [a for a in answers if a.id in so]
     match.sort(key=lambda a: (last is None or a.id != last.answer, work.facts.holds(a.when)))
     return match[0] if match else None
 
