@@ -90,10 +90,6 @@ def test_a_raid_that_took_a_pelt_is_spoken_of_once(made: Catalogue) -> None:
     economy = replace(save.economy, tallies={**save.economy.tallies, **robbed.tallies},
                       cards={**save.economy.cards, CardId("hut_pelts"): CardState(stage=1)})
     assert robbed.raids.untold == ()
-    heard = list[bool]()
-    save = replace(save, story=story, economy=economy)
-    for _ in range(2):
-        got = visit(save, made, save.calendar.last_seen + 7200, Asks.OPENS, Seam())
-        save = got.save
-        heard.append(line in {x.line for x in got.lines})
-    assert got.began and heard == [True, False]
+    first = visit(replace(save, story=story, economy=economy), made, save.calendar.last_seen + 7200, Asks.OPENS, Seam())
+    second = visit(first.save, made, first.save.calendar.last_seen + 7200, Asks.OPENS, Seam())
+    assert second.began and [line in {x.line for x in got.lines} for got in (first, second)] == [True, False]

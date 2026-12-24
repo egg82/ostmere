@@ -18,7 +18,7 @@ from .cardlife.away import looked_in, night_away
 from .cardlife.hurts import up_again
 from .cardlife.odds import Odds, odds_now
 from .cards import chosen, let_on, light, set_now, state_of
-from .changes import held as held_in, in_piles, move, pay, price as price_of, show, tell_raids
+from .changes import RaidsTold, held as held_in, in_piles, move, pay, price as price_of, show, tell_raids
 from .fires import Firing, fired
 from .hands.bar import DayBar, bar_of
 from .hands.cut_in import sent
@@ -41,13 +41,6 @@ class CardsShown:
     """A visit has these on screen."""
 
     cards: tuple[CardId, ...]
-
-
-@dataclass(frozen=True)
-class RaidsTold:
-    """The line that tells the first `raids` of RaidState.untold has been on screen."""
-
-    raids: int
 
 
 @dataclass(frozen=True)
