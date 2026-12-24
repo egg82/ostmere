@@ -2,7 +2,7 @@
 // searching their name. A pin is kept in this browser; the wire has no place for one.
 import { el, setText } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
-import { Still } from "../work/still";
+import { Still } from "../work/press";
 import { personRow } from "./person";
 
 type Person = View["people"][number];

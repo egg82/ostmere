@@ -1,8 +1,8 @@
 // While the pot is dry a row says they are getting food (EN56), and the words come and go under no finger (press.ts).
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import { FakeEvent, type FakeEl } from "../fake-dom";
-import { page, payload, type Page } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import { FakeEvent, type FakeEl } from "../../fake-dom";
+import { page, payload, type Page } from "../page";
 
 const FOOD = "made up: after food";
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);

@@ -4,7 +4,7 @@ import type { Wire } from "../../api/reset";
 import type { Action } from "../shell/actions";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { wastedText } from "../work/facts";
-import { Still } from "../work/still";
+import { Still } from "../work/press";
 import { noAnswer, whyNot } from "../shell/refusal";
 import { askSheet, type Asking } from "./ask";
 import { dayBar } from "./bar";

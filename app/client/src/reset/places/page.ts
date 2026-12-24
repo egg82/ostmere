@@ -8,7 +8,7 @@ import { changeableCard, changeableOn } from "../questions/changeable";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { CardRow } from "../work/card";
 import { Looked } from "../work/looked";
-import { Still } from "../work/still";
+import { Still } from "../work/press";
 import { Looking } from "./looking";
 import { personRow } from "./person";
 import { SkillList } from "./skills";
