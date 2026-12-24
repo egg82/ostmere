@@ -12,8 +12,9 @@ from ashfall_app.db.tables import town_said, towns
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.cards import SetTo
 from ashfall_app.design.records import Line, Screen, Slot
-from ashfall_app.design.ids import StateId
-from ashfall_app.game.save import decode
+from ashfall_app.design.ids import BeatId, StateId
+from ashfall_app.engine.core.ids import LineKey
+from ashfall_app.game.save import decode, encode
 from tests.economy.small import DAY, HOUR
 from tests.saves.towns.conftest import GAME, NO, SHOWN, Town
 from tests.story.small import flag, line, state
@@ -190,3 +191,20 @@ def test_a_town_from_before_the_record_loads_and_begins_it_with_what_is_told_nex
     assert lines(town) == []
     assert later(town) == ["home_first"]
     assert lines(town) == ["home_first", "walked"]
+
+
+def test_a_second_telling_of_a_line_waits_for_its_scene_and_then_goes_in(town: Town):
+    begun(town)
+    town.game.clock.tick(3 * HOUR)
+    town.open(arriving=False)
+    save = town.save()
+    (told,) = [e for e in save.page.last.ended if e.result.lines]
+    held = replace(told, result=replace(told.result, after=BeatId("built_scene")))
+    last = replace(save.page.last, ended=(*save.page.last.ended, held))
+    again = replace(save, page=replace(save.page, last=last, unkept=(*save.page.unkept, LineKey("walked"))))
+    with town.engine.begin() as conn:
+        conn.execute(update(towns).values(state=encode(again)))
+    town.open(arriving=False)
+    assert lines(town) == ["walked"]
+    town.act(SHOWN, 0)
+    assert lines(town).count("walked") == 2
