@@ -79,7 +79,7 @@ Serves: `the-close/beats.jsonl`, `fin_fog` onward, `close_hush`. Carried by: `ui
 
 ## Questions
 
-**SC16.** Every open question can be reached from the home screen, newest first there and oldest first on the Book's "Waiting on you" page. Both say who asks, and the page is always complete.
+**SC16.** Every open question can be reached from the home screen, newest first there and oldest first on the Book's "Waiting on you" page. Both say who asks, and the page is always complete. On Tasks the newest question stands over the cards, and on no other tab: a new one marks the Tasks tab instead. On a desktop it is a box with its text. On a phone it is one row, as tall as a card's: the asker's face, who asks, and the start of the text on one line. With more than one open, the box or the row has their count at its right end, 44 pixels wide, which opens the page.
 Serves: `ii-3/screen.jsonl`, `waiting_page` (GA41), `path/act-3/iii-8.md`, "III-8. From Bridget to the Warm folk's price (B34 → B35, path pick 4)". Carried by: `ui/asks/asks.ts`; the page is new. Checked by: the two lists against the save's open questions.
 
 **SC17.** A question shows its text, then each answer with its cost and what the player has of it, then `told`. Nothing is paid or settled until the player confirms an answer.
@@ -131,7 +131,7 @@ Serves: `i-2/play.jsonl`, `hunt_wolf`; the exception that numbers on screen are 
 **SC30.** A setting is changed on its own card at any time, counts from the next job, trip or stage to start, and shows what the choice changes. Where a card has a setting for each place, each is set on that place's row.
 Serves: `iv-7/play.jsonl`, `road_1`, and `rim_carts` in `after-the-ending/play.jsonl`, `rim_carts`. Carried by: new. Checked by: a look at `rim_carts` on the phone.
 
-**SC31.** When a job ends, the player sees which outcome came, its line, who was hurt and for how long, before the card goes or starts again.
+**SC31.** When a job ends, the player sees which outcome came, its line, who was hurt and for how long, before the card goes or starts again. The words are said in the strip (SC77) and stand in the chronicle, and not on the card. The finished card keeps its tile or row until the page is next opened, and its one line says how it went and who is hurt, for how long.
 Serves: format.md, Cards (`outcomes`); `iv-1/screen.jsonl`, `scr_bed_walk`. Carried by: `ui/story/story.ts`. Checked by: one job forced to each of its outcomes.
 
 ## Places
@@ -193,7 +193,7 @@ Serves: format.md, Lines (`fills`); the exception that numbers on screen are tru
 
 ## Talk, the journal and notes
 
-**SC48.** Daily talk is at most two lines a visit, each once in a game, shown with the speaker's face, and never in front of a scene or a question. Tapping it shows where that person is.
+**SC48.** Daily talk is at most two lines a visit, each once in a game, said in the strip (SC77) with the speaker's face, and never in front of a scene or a question. It has no block of its own on any page. It gives way to story: each line comes at a press of the player's after the newest line has been on screen, and one that would push out a line of a scene or of a finished card from this visit isn't said. In the chronicle the speaker's name leads to their page, as every name does.
 Serves: format.md, the slots table (`chatter`). Carried by: Living world, `ui/story/story.ts`. Checked by: one saved play, counted.
 
 **SC49.** A nag is one a visit, once each, and looks like talk, with no badge and no colour of alarm. One raid line plays for each raid when somebody next looks in.
