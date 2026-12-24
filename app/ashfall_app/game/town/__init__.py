@@ -3,9 +3,9 @@
 import re
 from collections.abc import Collection
 from ...design.catalogue import Catalogue
-from ...design.conditions import Facts
+from ...design.conditions import ALWAYS, Case, Facts
 from ...design.evaluate import first
-from ...design.ids import PlaceId
+from ...design.ids import PLAYER, PersonId, PlaceId
 from ...design.records import Screen, Stretch
 from ...design.sides import cases, point, words
 from ...economy.plan import NIGHTFALL
@@ -14,8 +14,9 @@ from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
 from .ash import ash_in
 from .company import Placed
-from .figures import Stand, burns_of, feet_of, grounds_of, layers_of, seated, standing, states_of, unlit_of, whereabouts
+from .figures import Lost, Seated, Stand, burns_of, feet_of, grounds_of, layers_of, seated, standing, states_of, unlit_of, whereabouts
 from .files import files_of
+from .guests import Staged, anchor, guests
 from .now import Now, focus
 from .pieces import drawn_as, fire_of, shown
 
@@ -86,10 +87,11 @@ def _shows(catalogue: Catalogue, facts: Facts, record: Screen, page: Screen | No
     return _said(named.fields.get("name"), facts) or ""
 
 
-def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now = Now(), told: Facts | None = None) -> Picture | None:
+def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now = Now(), told: Facts | None = None,
+          staged: Staged | None = None) -> Picture | None:
     """One picture by its own name, such as a scene's backdrop. Things are on their night side in the dark and at dusk too, and people
     only by night (ruling 547a). `told` is what its words go by, `facts` with none. None: the sheets give it no size in pixels, or
-    don't have it."""
+    don't have it. `staged` is the playing scene, whose people all stand in it."""
     record = next((p for p in _of(catalogue, "pictures") if p.id == name), None)
     size = _size(record, facts)
     if record is None or size is None:
@@ -102,19 +104,31 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     work = {person: spot for person, spot in spot_by.items() if spot is not None}
     everyone = standing(here, facts, theirs, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work)
     page = next((p for p in _of(catalogue, "pages") if _said(p.fields.get("picture"), facts) == name), None)
-    there = seated(everyone, name, now.scene, spots)
-    seats = there.figures
     anybodys = work_spot(catalogue, facts, {card for cards in now.running.values() for card in cards})
     at = {spot.id: point(spot.fields["at"]) for spot in spots if spot.fields["picture"] == name}
     instead = {spot.id: spot.instead for spot in spots}
     things = shown(facts, side, drawn_as(_of(catalogue, "scene"), _of(catalogue, "scenes")))
     cold = {ident for ident, thing in things.items() if (fire := fire_of(thing)) and fire.is_out(facts, catalogue.effects, now.out)}
-    placed = Placed(facts, name, at, instead, catalogue.cards, things,
-                    {**{p: got for p, got in everyone.items() if isinstance(got, Stand) and got.beside}, **there.crowded}, here,
-                    {f.person: (f.x, f.y) for f in seats},
-                    states_of(_of(catalogue, "scenes")), feet_of(_of(catalogue, "scenes")), grounds_of(spots), layers_of(_of(catalogue, "scenes")),
-                    burns_of(_of(catalogue, "scenes")), side, anybodys, cold,
-                    unlit_of(_of(catalogue, "scenes")))
+
+    def place(there: Seated, beside: dict[PersonId, Stand]) -> Placed:
+        return Placed(facts, name, at, instead, catalogue.cards, things,
+                      {**{p: got for p, got in everyone.items() if isinstance(got, Stand) and got.beside}, **there.crowded, **beside},
+                      here | {p: (Case(ALWAYS, True),) for p in beside}, {f.person: (f.x, f.y) for f in there.figures},
+                      states_of(_of(catalogue, "scenes")), feet_of(_of(catalogue, "scenes")), grounds_of(spots),
+                      layers_of(_of(catalogue, "scenes")), burns_of(_of(catalogue, "scenes")), side, anybodys, cold,
+                      unlit_of(_of(catalogue, "scenes")))
+
+    there, beside = seated(everyone, name, now.scene, spots), dict[PersonId, Stand]()
+    if staged is not None:
+        first_look = place(there, {})
+        placed_now = {p for p in (PLAYER, *staged.who) if first_look.person(p) is not None}
+        missing = [p for p in staged.who if p not in placed_now and not _own(everyone.get(p), at)]
+        spot = staged.seats or _said(record.fields.get("seats"), facts)
+        if spot is not None:
+            there = seated(everyone, name, now.scene, spots, guests(catalogue, facts, theirs, missing, spot, None))
+        elif (next_to := anchor(staged.who, placed_now)) is not None:
+            beside = guests(catalogue, facts, theirs, missing, "", next_to)
+    seats, placed = there.figures, place(there, beside)
     files = files_of(_of(catalogue, "files"))
 
     def inside(x: int, y: int) -> bool:
@@ -125,6 +139,11 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     built = (first(catalogue.cards[card].spot, facts.holds) for card in now.built)
     return Picture(name, _shows(catalogue, told or facts, record, page), *size, light,
                    pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at and inside(*at[spot])]), *ash_in(record, facts, size, catalogue.states.values()))
+
+
+def _own(got: Stand | Lost | None, at: Collection[str]) -> bool:
+    """A spot in this picture, though its row may be full."""
+    return isinstance(got, Stand) and got.spot in at
 
 
 def picture(catalogue: Catalogue, facts: Facts, page: PlaceId, light: Light, now: Now = Now()) -> Picture | None:

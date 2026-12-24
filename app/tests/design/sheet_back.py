@@ -80,7 +80,7 @@ def beat(b: Beat) -> Said:
             "backdrop": b.backdrop, "sets": sets(b.sets), "at_once": b.at_once, "repeats": b.repeats, "says": b.says,
             "waits_for": list(b.waits_for), "reopens": [{"when": when(w), "card": c} for w, c in b.reopens],
             "clears": [{"when": when(c.when), "scene": c.scene, "states": list(c.states)} for c in b.clears],
-            "bill_from": b.bill_from and when(b.bill_from), **moves(b.moves)}
+            "bill_from": b.bill_from and when(b.bill_from), "seats": b.seats, **moves(b.moves)}
 
 
 def answer(a: Answer) -> Said:

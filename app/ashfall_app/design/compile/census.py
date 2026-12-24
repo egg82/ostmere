@@ -18,7 +18,7 @@ CARRIED = {
     "carried": "keeps id to amount back leaves until",
     "beats": "id when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
              "takes[].when takes[].what takes[].each takes[].amount takes[].leaves takes[].part.of takes[].part.share says repeats at_once waits_for "
-             "reopens[].when reopens[].card clears[].when clears[].scene clears[].states bill_from",
+             "reopens[].when reopens[].card clears[].when clears[].scene clears[].states bill_from seats",
     "offers": "id when who place told holds pick again answers[].* change.until change.answers[].* left.sets.* left.soon "
               "left.cost.* left.gives[].when left.gives[].what left.gives[].each left.gives[].amount",
     "answer": "id card when counts sets.* cost.* cost[].when cost[].cost.* grey grey[].when grey[].line gives[].when "
@@ -43,7 +43,7 @@ CARRIED = {
     "scene": "id when until day night piece spot spot[].when spot[].spot takes_over fire_of with.* idle",
     "screen": "id when lines plays at piece asset same_as ends keeps caption caption[].when caption[].caption",
     "bill": "id price joins leaves seasons pays order unpaid unpaid.sets.* unpaid.off unpaid.on unpaid.holds back sets.* after",
-    "handover": "name kind at_b4", "pages": "place name name[].when name[].name opens picture picture[].when picture[].picture", "pictures": "picture name size views[].when views[].size states ash ash_over",
+    "handover": "name kind at_b4", "pages": "place name name[].when name[].name opens picture picture[].when picture[].picture", "pictures": "picture name size views[].when views[].size states ash ash_over seats",
     "pieces": "id kind from pack file box cut credit parts[].pack parts[].file parts[].box parts[].cut",
     "spots": "id picture at for holds footprint.w footprint.h box door row shares instead[].when instead[].spot", "sums": "stretch from source as source[].when "
     "source[].source", "sum-names": "name since.state since.stage since.cards.*", "ui-words": "id kind text plural comes_by unit when", "poses": "person pose state fit",
@@ -59,13 +59,13 @@ DROPPED = {
     "thresholds": {"source": FROM},
     "needs": {"source": FROM},
     "opens": {"source": FROM},
-    "beats": {"where": NOTE, "picture": NOTE, "serves": FROM, "takes[].source": FROM, "seats": SOON},
+    "beats": {"where": NOTE, "picture": NOTE, "serves": FROM, "takes[].source": FROM},
     "offers": {"where": NOTE, "serves": FROM},
     "play": {"source": FROM, "who_words": NOTE, "pays[].what": "`acts` says it", "pays[].from": NOTE, "out_of": SOON},
     "lines": {"from": FROM}, "rates": {"what": "`acts` says it", "source": FROM}, "crews": {"source": FROM},
     "people": {"day.at": NOTE, "night.at": NOTE, "job": NOTE, "sprite": "`piece` names it"},
     "scene": {"at": "`spot` says it", "art": "`piece` names it"}, "screen": {"why": NOTE, "sound": "`piece` names it"},
-    "handover": {"from": FROM}, "pages": {"why": NOTE}, "pictures": {"shows": NOTE, "art": NOTE, "seats": SOON},
+    "handover": {"from": FROM}, "pages": {"why": NOTE}, "pictures": {"shows": NOTE, "art": NOTE},
     "pieces": {"shows": NOTE, "how": "how the piece was made"}, "sum-names": {"means": NOTE},
     "poses": {"wants": "the drawing that would fit better, for the art tools"},
     "scenes": {"wants": "the drawing that would fit better, for the art tools"},

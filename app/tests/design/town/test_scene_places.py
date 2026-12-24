@@ -1,16 +1,16 @@
 """SC12 and SC13 over every beat of the sheets: its backdrop is a picture with a size, or it is told nowhere, and each of its
-`who` has a record that can put them in that picture. That reads no condition, so it is the most that can ever be drawn. What the
-sheets don't meet is held in tests/held/scene_places.json, which can only get shorter."""
+`who` has a record that can put them in that picture, or a record with a pose and `seats` or somebody in the town to stand next
+to (ruling 565). That reads no condition, so it is the most that can ever be drawn."""
 import json
 import re
 
 from tests.design.design_sheets import SHEETS
-from tests.held_ledger import load, problems, tally
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import CardTarget
-from ashfall_app.design.records import Company, PersonTarget, PieceTarget, Screen
-from ashfall_app.design.sides import told, words
+from ashfall_app.design.ids import PLAYER, PersonId
+from ashfall_app.design.records import Beat, Company, PersonTarget, PieceTarget, Screen
+from ashfall_app.design.sides import parts, told, words
 from ashfall_app.engine.core.ids import CardId
 
 
@@ -79,8 +79,16 @@ def test_every_beat_has_its_picture_and_everybody_a_place_in_it(made: Catalogue)
     assert made.beats and away
     reach, pictures = Reach(made), sized(made)
     of = {who: reach.person(who) for who in {p for b in made.beats.values() for p in b.who}}
+    posed = {r.id for r in reach.people if any(parts(r.fields.get(side)) for side in ("day", "night"))}
+    seats = {s.id for s in made.screens if s.kind == "pictures" and s.fields.get("seats")}
+
+    def stands(b: Beat, who: str) -> bool:
+        """A spot of their own, or ruling 565's: the seats, or in the town next to somebody who has a spot."""
+        if b.backdrop in of[PersonId(who)]:
+            return True
+        room = b.seats or b.backdrop in seats or (b.backdrop == "town" and any("town" in of.get(p, ()) for p in (PLAYER, *b.who)))
+        return who in posed and bool(room)
     found = [(str(b.id), "picture") for b in made.beats.values() if b.backdrop not in pictures and b.id not in away]
     found += [(str(b.id), str(who)) for b in made.beats.values() if b.backdrop in pictures for who in b.who
-              if b.backdrop not in of[who]]
-    held = load(SHEETS.parents[2] / "app/tests/held/scene_places.json")
-    assert problems(tally(found), held, "give them a spot in that picture", "lower it by hand") == []
+              if not stands(b, who)]
+    assert found == []
