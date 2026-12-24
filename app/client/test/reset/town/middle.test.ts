@@ -47,3 +47,9 @@ assert.deepEqual(middle(p).stores, mapped.stores.filter((s) => s.at_place?.id ==
 assert.deepEqual(middle(p).people, mapped.places.find((q) => q.place === "l1")!.picture!.figures.map((f) => f.person).sort());
 await back();
 assert.deepEqual(middle(p).stores, mapped.stores.filter((s) => s.at_place === null).map((s) => s.store));
+
+// by the list on the map's tab, the same
+p.root.querySelector(`.place-row[data-place="l1"]`)!.click();
+await wait(20);
+assert.ok(p.root.querySelector(".visit-page"), "the place's page is open");
+assert.deepEqual(middle(p).stores, mapped.stores.filter((s) => s.at_place?.id === "l1").map((s) => s.store));

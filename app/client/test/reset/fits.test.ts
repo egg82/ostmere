@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Wire } from "../../src/api/reset";
 import type { FakeEl } from "../fake-dom";
-import { page, payload, type Page } from "./page";
+import { page, payload, wait, type Page } from "./page";
 
 const css = (name: string): string => readFileSync(`src/reset/css/${name}.css`, "utf8");
 assert.ok(/^\.tab-word, \.tab-new \{ white-space: nowrap; \}$/m.test(css("work")));
@@ -31,8 +31,10 @@ const under = (sel: string): string[] => all(p, `${sel} .card-place`).map((n) =>
 assert.ok(under(".work-page").length > 0, "no card names its place on the work page");
 one(p, '.tab[data-tab="map"]').click();
 one(p, '.place-row[data-place="l1"]').click();
-assert.ok(all(p, ".places-tab .work-card").length > 0, "no cards on the place's page");
-assert.deepEqual(under(".places-tab"), []);
+assert.ok(all(p, ".visit-page .work-card").length > 0, "no cards on the place's page");
+assert.deepEqual(under(".visit-page"), []);
+one(p, ".visit-page > .foot-bar > button").click();
+await wait(10);
 
 // a crew's day has its own word, a person's theirs
 one(p, '.tab[data-tab="town"]').click();
