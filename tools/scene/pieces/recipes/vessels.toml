@@ -68,6 +68,8 @@ kettle = ["_far", "big_pot | size 18 16 | at 13 4", "_near"]
 kettle_fire = ["_far", "big_pot | size 18 16 | at 13 0", "opened_fire.flames | trim | size 14 9 | at 15 12", "_near"]
 kettle_hung = ["rect 36 2 wooddark | at 0 8", "rect 2 34 wooddark | each 0,8 34,8", "line 17 10 17 17 ink", "line 17 17 11 24 ink", "line 17 17 24 24 ink", "big_pot | size 18 16 | at 9 22", "oval 10 3 water | at 12 24"]
 kettle_hung_steam = ["thin_smoke.leaning | mul 1.6 1.6 1.6 | size 20 30 | at 8 -6", "kettle_hung"]
+late = ["big_pot", "rect 6 3 ember1 | at 26 21", "rect 2 2 flame | at 28 20"]
+late_lidded = ["late", "oval 22 7 iron1 | at 2 3", "oval 18 4 iron2 | at 4 3", "rect 4 3 iron0 | at 11 1"]
 
 [cellar_stores]
 _sack = "1"
@@ -114,6 +116,10 @@ three_night = ["_glows | at -8 -6", "oval 24 24 glow | fade 0.25 | at 52 -6", "t
 far_night = ["oval 40 40 glow | fade 0.3 | at -16 -14", "post_lit"]
 on_ash = ["oval 30 9 ash | at -7 14", "oval 20 5 stone3 | fade 0.6 | at -2 15", "lit | at 0 6"]
 wrapped = ["dark | size 18 22", "bedrolls.folded | ramp sacking | size 30 13 | at -6 14"]
+frosted = "caked | dust frost 6 | speck frost 0.3"
+twelve = "post_lit | each 0,0 16,0 32,0 48,0 64,0 80,0 96,0 112,0 128,0 144,0 160,0 176,0"
+twelve_unlit = "post_dark | each 0,0 16,0 32,0 48,0 64,0 80,0 96,0 112,0 128,0 144,0 160,0 176,0"
+twelve_far = ["post_lit | each 0,0 16,0 32,0 48,0 64,0 80,0 96,0 112,0 128,0 144,0", "post_dark | each 160,0 176,0"]
 
 [water_butt]
 butt = "1"

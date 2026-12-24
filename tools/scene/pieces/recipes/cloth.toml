@@ -21,6 +21,10 @@ _low_stool = "office_furniture.stool | size 14 15"
 _wall = ["_low_stool | each 0,0 17,0 34,0"]
 warm_day = ["_wall", "blanket | at 0 20", "_cloths | each 48,36 48,31 48,26"]
 warm_night = ["warm_day", "crocks_and_pots.kettle_hung | size 26 26 | at 68 18"]
+quarters_1 = ["pelt", "bare | each 46,0 0,28 46,28"]
+quarters_2 = ["pelt | each 0,0 46,0", "bare | each 0,28 46,28"]
+quarters_3 = ["pelt | each 0,0 46,0 0,28", "bare | at 46 28"]
+quarters_4 = "pelt | each 0,0 46,0 0,28 46,28"
 
 [seed_cloth]
 cloth = "1 | sub 4 4 52 40 | halve | size 26 16 | ramp linen | rim linen"
@@ -33,6 +37,7 @@ floor = "1 | grid 4 2 19 28"
 folded_bowl = ["folded", "wooden_bowls.one | at 18 2"]
 _head = "oval 7 7 hide2"
 round_two = ["_head | each 6,0 15,0", "oval 16 14 hide3 | each 0,6 11,6", "rect 27 8 hide3 | at 0 13", "rect 27 1 hide2 | at 0 20", "line 13 9 13 19 hide2"]
+on_line = ["rect 2 30 bark | each 0,0 34,0", "line 1 3 35 3 cord", "bedroll | size 26 24 | at 5 3"]
 
 [covered_shape]
 _flat = "1 | sub 0 7 16 17 | turn | size 38 13 | ramp sacking"

@@ -752,18 +752,26 @@
 {"record": "iv-7/keeper_hands", "piece": "stone_keepers", "day": "sitting", "night": "sitting", "fit": "near", "wants": "the hands lying open on the knees"}
 {"record": "iv-7/bowl_left", "piece": "wooden_bowls", "day": "one", "night": "one", "fit": "best", "wants": null}
 {"record": "iv-7/washing_bowl", "piece": "tubs", "day": "basin_ice", "night": "basin_frozen", "fit": "near", "wants": "a basin of its own"}
+{"record": "v-1/lamp_glass", "piece": "road_lamps", "day": "frosted", "night": "frosted", "fit": "near", "wants": "the sill under it"}
+{"record": "v-1/ring_swept", "piece": "long_fire", "layer": "ground", "day": "swept", "night": "swept", "fit": "near", "wants": "the ring's own stones round it"}
+{"record": "v-1/ring_lamp", "piece": "road_lamps", "day": "lit", "night": "lit", "fit": "best", "wants": null}
 {"record": "v-1/lamp_board", "day": "pegs", "night": "pegs", "fit": "near", "wants": "a small peg for each walker, and a lamp under the board at night"}
 {"record": "v-1/two_sticks", "day": "sticks", "night": null, "fit": "best", "wants": null}
 {"record": "v-1/packs_row", "day": "packs", "night": "packs", "fit": "best", "wants": null}
 {"record": "v-1/hare", "day": "leap", "night": "leap", "fit": "best", "wants": null}
+{"record": "v-1/clear_frost", "piece": "ground_frost", "foot": null, "layer": "ground", "day": "white", "night": "white", "fit": "near", "wants": "white roofs, blue sky and breath; stars and frosted windows at night"}
 {"record": "v-1/seed_bags", "day": null, "night": "small", "fit": "near", "wants": "the empty basket by the pot by day, and cloth bags on the beds"}
 {"record": "v-1/coats_row", "day": "hooks", "night": "hooks", "fit": "near", "wants": "a new coat on a hook for each one sewn"}
 {"record": "v-1/tan_tub", "day": "tub", "night": "tub", "fit": "near", "wants": "the tub covered at night"}
+{"record": "v-1/bed_pelts", "piece": "pole_cot", "day": [{"when": "stage:clear_beds>=4", "state": "quarters_4"}, {"when": "stage:clear_beds>=3", "state": "quarters_3"}, {"when": "stage:clear_beds>=2", "state": "quarters_2"}, {"when": "always", "state": "quarters_1"}], "night": [{"when": "stage:clear_beds>=4", "state": "quarters_4"}, {"when": "stage:clear_beds>=3", "state": "quarters_3"}, {"when": "stage:clear_beds>=2", "state": "quarters_2"}, {"when": "always", "state": "quarters_1"}], "fit": "best", "wants": null}
 {"record": "v-1/spirit_lamps", "day": "lamp", "night": "lamp", "fit": "near", "wants": "the blue light at night"}
+{"record": "v-1/road_gaps_filled", "piece": "road_lamps", "day": "twelve_unlit", "night": [{"when": "far_lamps=dark", "state": "twelve_far"}, {"when": "always", "state": "twelve"}], "fit": "near", "wants": "the cairns under the lamps"}
 {"record": "v-1/bed_cart", "day": "roofed", "night": "roofed", "fit": "near", "wants": "the bed inside, and the door shut at night"}
 {"record": "v-1/bed_cart_up", "day": "roofed", "night": "roofed", "fit": "near", "wants": "the bed inside, and the door shut at night"}
 {"record": "v-1/bed_cart_half", "day": "roofed", "night": "roofed", "fit": "near", "wants": "the bed with half a load round it, and the door shut at night"}
 {"record": "v-1/door_bench", "day": "bench", "night": "bench", "fit": "best", "wants": null}
+{"record": "v-1/pencil_names", "piece": "tally_boards", "day": [{"when": "sybil_is=dead", "state": "pencil"}, {"when": "always", "state": "pencil_blot"}], "night": [{"when": "sybil_is=dead", "state": "pencil"}, {"when": "always", "state": "pencil_blot"}], "fit": "near", "wants": "letters that read as writing"}
+{"record": "v-1/grace_blanket", "piece": "bedrolls", "day": "on_line", "night": "on_line", "fit": "near", "wants": "a blanket wider than a bedroll"}
 {"record": "v-1/grey_glow", "day": "day", "night": "night", "fit": "best", "wants": null}
 {"record": "v-1/grey_horse", "day": "mid_step", "night": "mid_step", "fit": "near", "wants": "the heap of ash behind the horse"}
 {"record": "v-1/scarp_goats", "day": "standing", "night": "standing", "fit": "near", "wants": "a row of goats, dark against the sky at night"}
