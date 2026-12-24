@@ -2010,6 +2010,18 @@
             "title": "Passed",
             "type": "array"
           },
+          "rule_on": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The position in `rules`, from 0, of the one that sets what runs now. Null: none does.",
+            "title": "Rule On"
+          },
           "full": {
             "items": {
               "$ref": "#/components/schemas/Waste"
@@ -2037,6 +2049,7 @@
           "running",
           "rules",
           "passed",
+          "rule_on",
           "full",
           "doing"
         ],
@@ -3602,7 +3615,8 @@
           "mix",
           "ring",
           "ledger",
-          "craft"
+          "craft",
+          "keeps_going"
         ],
         "title": "PagePart",
         "type": "string"

@@ -670,6 +670,11 @@ export interface components {
              * @description The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run.
              */
             passed: number[];
+            /**
+             * Rule On
+             * @description The position in `rules`, from 0, of the one that sets what runs now. Null: none does.
+             */
+            rule_on: number | null;
             /** Full */
             full: components["schemas"]["Waste"][];
             /** @description Not null while the pot is dry and they are getting food: said in place of what they usually do. */
@@ -1233,7 +1238,7 @@ export interface components {
          * @description A part of the page, by the id of the opening's `screen` record that says when it opens.
          * @enum {string}
          */
-        PagePart: "book" | "mix" | "ring" | "ledger" | "craft";
+        PagePart: "book" | "mix" | "ring" | "ledger" | "craft" | "keeps_going";
         Part: components["schemas"]["CardPart"] | components["schemas"]["MixPart"];
         /**
          * Party

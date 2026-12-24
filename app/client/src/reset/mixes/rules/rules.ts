@@ -1,4 +1,4 @@
-// The day's rules, first to last (SC75): when each holds, what it sets or taps, whether it is passed over, and the changes to the list.
+// The day's rules, first to last (SC75): when each holds, what it sets or taps, which is on, whether it is passed over, and the changes to the list.
 import type { Wire } from "../../../api/reset";
 import { el, keyed } from "../../../ui/dom";
 import { itemsSet } from "../../shell/amounts";
@@ -26,33 +26,30 @@ function keysOf(rules: readonly Rule[]): string[] {
   });
 }
 
-export function ruleList(ctx: ScreenContext): { node: HTMLElement; draw(view: View, day: Wire["Day"]): void } {
-  const node = el("details", "mix-rules");
+export function ruleList(ctx: ScreenContext, open: (owner: string, mix: string) => void): { node: HTMLElement; draw(view: View, day: Wire["Day"]): void } {
+  const node = el("section", "mix-rules");
   const list = el("ol", "rule-list");
-  const title = el("summary", "rule-title");
   const doing = new Doing(ctx, () => { list.setAttribute("aria-busy", String(doing.busy)); });
   let rows = new Map<string, RuleRow>();
   let owner = "";
   const send = (rules: Rule[]): void => { void doing.ask(setRules(owner, rules)); };
   const make = newRule(ctx, send);
-  node.append(title, list, make.node, doing.said);
+  node.append(list, make.node, doing.said);
   return {
     node,
     draw: (view, day) => {
       doing.draw(view);
       if (owner !== day.owner) { doing.forget(); make.close(); }
       owner = day.owner;
-      node.hidden = day.rules.length === 0 && !canMake(view, day);
-      if (node.hidden) return;
-      title.textContent = ctx.word("rules");
-      make.draw(view, day);
+      make.node.hidden = !canMake(view, day);
+      if (!make.node.hidden) make.draw(view, day);
       const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
       const keys = keysOf(day.rules);
-      rows = keyed(list, day.rules.map((rule, at) => ({ rule, at })), ({ at }) => `${owner} ${keys[at]!}`, rows, () => ruleRow(ctx, send));
+      rows = keyed(list, day.rules.map((rule, at) => ({ rule, at })), ({ at }) => `${owner} ${keys[at]!}`, rows, ({ rule }) => ruleRow(ctx, send, rule.kind === "mix" ? (mix) => { open(owner, mix); } : null));
       day.rules.forEach((rule, at) => {
         const sets = rule.kind === "tap" ? rule.name ?? "" : view.mixes.find((m) => m.mix === rule.mix)?.name ?? "";
         rows.get(`${owner} ${keys[at]!}`)!.draw({
-          rules: day.rules, at, line: lineOf(ctx, rule.when, sets), passed: day.passed.includes(at) ? ctx.word("rule_passed", { mix: sets }) : null,
+          rules: day.rules, at, line: lineOf(ctx, rule.when, sets), passed: day.passed.includes(at) ? ctx.word("rule_passed", { mix: sets }) : null, on: day.rule_on === at,
         });
       });
       if (held?.isConnected && document.activeElement !== held) held.focus({ preventScroll: true });

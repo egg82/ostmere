@@ -50,6 +50,8 @@ export function workPage(ctx: TabContext): Tab {
     other.node.remove();
     if (day.node.parentNode !== over) over.prepend(day.node);
     day.draw(view);
+    if (day !== entry) entry.rules.remove();
+    else if (entry.node.nextSibling !== entry.rules) entry.node.after(entry.rules);
     queue.draw(view);
     if (opening && view.queued.every((q) => q.kind === "run" && deck.row(q.card))) queue.node.hidden = true;   // their cards say it
     drawStanding(ctx, view, standing, places);

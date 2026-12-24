@@ -13,10 +13,17 @@ from ashfall_app.game.api import new_save, view
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import View
 from ashfall_app.game.told import OpenView
+from ashfall_app.game.work import ScreenKind
 from tests.api.reset.view_made import made_view
 from tests.game.joined import book, start
 from tests.game.opening.player import catalogue
 from tests.story.small import flag
+
+
+def test_the_rules_tab_opens_with_its_record_and_is_there_after_the_opening() -> None:
+    made = replace(small(), opens=Opens({PagePart.RULES: flag("evening")}))
+    shut, open_, after = (view(save, made) for save in (there(made, True), there(made, True, evening=True), there(made, False)))
+    assert [ScreenKind.RULES in {s.screen for s in seen.screens} for seen in (shut, open_, after)] == [False, True, True]
 
 
 def small() -> Catalogue:

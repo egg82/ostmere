@@ -15,6 +15,7 @@ class PagePart(Enum):
     RING = "ring"
     LEDGER = "ledger"
     CRAFT = "craft"
+    RULES = "keeps_going"
 
 
 @dataclass(frozen=True)

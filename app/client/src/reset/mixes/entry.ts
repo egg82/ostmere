@@ -1,10 +1,11 @@
 // The way in from the work page: today's hands row (css/panel.css, ".hands"), drawn from what says.ts says of the day.
-import { el } from "../../ui/dom";
+import { el, setText } from "../../ui/dom";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { hueOf } from "./bar";
 import type { Drafts } from "./drafts";
 import { daySays, type DaySays } from "./says";
+import { rulesOpen } from "./rules/ruleset";
 import { WHOLE } from "./shares";
 
 /** Whose day it is, by the word for a person or for a crew. */
@@ -12,17 +13,24 @@ export function dayName(ctx: ScreenContext, day: View["days"][number]): string {
   return day.is_crew ? ctx.word("day_of_crew", { crew: day.name }) : ctx.word("day_of", { person: day.name });
 }
 
-export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: string) => void): { node: HTMLElement; draw(view: View): void } {
+/** `rules` is the way to the day's rules, which stands under the row. */
+export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: string) => void): { node: HTMLElement; rules: HTMLElement; draw(view: View): void } {
   const node = el("button", "to-day hands");
   node.type = "button";
   let owner = "";
   node.addEventListener("click", () => { open(owner); });
+  const rules = el("button", "quiet-button to-rules");
+  rules.type = "button";
+  rules.addEventListener("click", () => { ctx.goTo({ page: "rules", id: owner }); });
   return {
     node,
+    rules,
     draw: (view) => {
       const says = daySays(ctx, drafts, view);
       node.hidden = !says || !partOpen(view, "mix");
+      rules.hidden = node.hidden || !rulesOpen(view);
       if (!says) return;
+      setText(rules, ctx.word("rules"));
       owner = says.owner;
       node.classList.toggle("waits", says.waits);
       node.classList.toggle("greyed", says.stopped !== "");

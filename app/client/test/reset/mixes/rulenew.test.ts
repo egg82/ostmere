@@ -16,7 +16,7 @@ const opened = async (rules: Wire["Day"]["rules"]): Promise<Page> => {
     server.open = async () => changed(await open(), (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, passed: [], rules })) }));
     server.act = (body) => { server.asked.push(body); return server.open(); };
   });
-  press(p.root.querySelector(".to-day")!);
+  press(p.root.querySelector('.tab[data-tab="rules"]')!);
   await wait();
   return p;
 };

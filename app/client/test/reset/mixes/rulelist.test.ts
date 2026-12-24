@@ -8,7 +8,7 @@ const p = await page(["largest_mix"], (server) => {
   server.open = async () => changed(await open(), (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, passed: [3], rules: d.rules.map((r) => (r.when.kind === "store"
     ? { ...r, when: { ...r.when, level_units: 2 * 3_600_000, until_units: 4 * 3_600_000 } } : r)) })) }));
 });
-p.root.querySelector(".to-day")!.dispatchEvent(new FakeEvent("click", { detail: 0 }));
+p.root.querySelector('.tab[data-tab="rules"]')!.dispatchEvent(new FakeEvent("click", { detail: 0 }));
 await wait();
 const rows = p.root.querySelectorAll(".rule-row").map((r) => r.querySelectorAll("span").map((s) => s.textContent));
 assert.equal(rows.length, 4);

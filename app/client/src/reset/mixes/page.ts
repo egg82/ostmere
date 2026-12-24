@@ -15,7 +15,6 @@ import { dayName } from "./entry";
 import { nameOf } from "./facts";
 import { Forecast } from "./forecast";
 import { mixHead } from "./head";
-import { ruleList } from "./rules/rules";
 import { queuePlan } from "../queue/plan";
 import { offered, type Showing } from "./offered";
 import { shareRows, type Row } from "./rows";
@@ -42,9 +41,10 @@ export class MixPage implements Screen {
   private readonly effect;
   private readonly plan;
   private readonly twice;
-  private readonly rules;
   private now: Editing | null = null;
   private owner = "";
+  /** The mix to open on, until a view is there to open it. */
+  private wanted: string | null = null;
   private chosen: Ref | null = null;
   private saving = false;
   private asking: Asking | null = null;
@@ -68,6 +68,7 @@ export class MixPage implements Screen {
     });
     this.tools = mixTools(ctx, { back: () => { this.look({ kind: "mix" }); }, add: () => { this.look({ kind: "add" }); },
       evenly: () => { this.chosen = null; this.edit((d) => stepped(d, evenly(d.now, this.now?.gone ?? null), false)); },
+      rules: () => { ctx.goTo({ page: "rules", id: this.owner }); },
       saveNew: () => { this.ask({ kind: "name", given: this.now?.given ?? "" }); }, drop: () => { this.askDelete(); } });
     this.sheet = askSheet(ctx, { yes: (name) => { void (this.asking?.kind === "delete" ? this.drop(this.asking.mix) : this.saveAs(name)); }, no: () => { this.ask(null); } });
     this.effect = effects(ctx, (store) => {
@@ -79,15 +80,15 @@ export class MixPage implements Screen {
       take: () => { if (this.now) this.drafts.drop(this.now.mix.mix); this.restart(); },
       keep: () => { this.edit((d) => ({ ...d, from: this.now?.mix.parts ?? d.from })); },
     });
-    this.rules = ruleList(ctx);
     this.said.setAttribute("role", "status");
-    this.body.append(this.notice, this.twice.node, this.sheet.node, this.rows.node, this.tools.node, this.plan.node, this.rules.node);
+    this.body.append(this.notice, this.twice.node, this.sheet.node, this.rows.node, this.tools.node, this.plan.node);
     this.node.append(this.title, this.head.node, this.bar.node, this.body, this.said, this.effect.node);
   }
 
-  /** Opens on this person's day. */
-  show(owner: string): void {
+  /** Opens on this person's day, on this mix where one is asked for. */
+  show(owner: string, mix?: string): void {
     this.owner = owner;
+    this.wanted = mix ?? null;
     if (this.now) { this.now.owner = owner; this.restart(); }
   }
 
@@ -97,7 +98,10 @@ export class MixPage implements Screen {
     this.now.view = view;
     if (!view.days.some((d) => d.owner === this.owner)) this.owner = view.days[0]?.owner ?? "";
     this.now.owner = this.owner;
-    if (news) this.foresee();
+    const wanted = this.wanted;
+    this.wanted = null;
+    if (wanted) this.now.picked.set(this.owner, wanted);
+    if (news || wanted) this.foresee();
     this.redraw();
   }
 
@@ -239,7 +243,6 @@ export class MixPage implements Screen {
     this.rows.draw(rows, own && kept(draft.now).length < SEVERAL ? this.offers(now) : [], own ? idleOf(draft.now) : null, label);
     this.tools.draw(now, label);
     this.plan.draw(view);
-    this.rules.draw(view, day);
     const limit = now.showing.kind === "store" ? now.showing.store : null;
     this.effect.draw({ view, after, waiting: this.forecast.waiting, full: full.filter((f) => f !== null), limit });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);

@@ -115,6 +115,8 @@ class DayView:
     rules: tuple[Rule, ...]
     passed: tuple[int, ...]
     """The positions in `rules` of those that hold and are passed over, because their mix can't run."""
+    on: int | None
+    """The position in `rules` of the one that sets what runs now, None where none does."""
     full: tuple[tuple[CardId, StoreId, int], ...]
     """Cards whose store is full, and what each wastes, in engine units a second."""
     doing: str | None
