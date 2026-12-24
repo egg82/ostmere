@@ -140,8 +140,6 @@
 .to-day .hands-offer .hands-more:not(:empty) { width: 100%; }
 .to-day.waits .twice-strip { opacity: .4; }
 .to-day.greyed .twice-strip { filter: saturate(.15) brightness(.6); }
-.to-day .hands-then::first-letter { text-transform: uppercase; }
-.to-day .hands-then { display: inline-block; }
 
 @media (min-width: 1024px) {
   .panel-lead .to-day { width: calc(100% + 2.4rem); margin: 0 -1.2rem; padding: .7rem 1.2rem; }
