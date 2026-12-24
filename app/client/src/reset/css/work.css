@@ -31,7 +31,8 @@
 .card-why > p + p { margin-top: .4rem; }
 /* greyed as a card that waits, but for its reason, which is what it is there for */
 .work-card.goal .card-title { color: var(--ink-dim); }
-.work-card.goal > .card-tap { cursor: default; }
+.work-card.goal > .card-tap { min-height: 0; cursor: default; }
+.work-card.goal :is(.card-track, .card-foot) { display: none; }   /* it has no time to show */
 .work-card.goal > .card-why { color: var(--ink-hi); }
 .card-place { flex: 1 1 100%; padding: 0 .8rem 0 .9rem; font-size: var(--t-meta); color: var(--ink-dim); }
 :is(.card-place, .sheet-at):empty { display: none; }
