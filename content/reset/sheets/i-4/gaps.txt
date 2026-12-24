@@ -1,4 +1,4 @@
-1. Ruled: I-5 opens at `seen:B12 | (seen:DI3 & days:B11>=2)`, so a late dig is found under a clear sky. This sheet still ends at B12, as the path does.
+1. Ruled: I-5 opens at `seen:B12 | seen:DI3 & (seen:DI2 | days:B11>=2)`, so a late dig is found under a clear sky. This sheet still ends at B12, as the path does.
    den_empty needs the Clear, so it is never met until I-5 is loaded.
 2. DI1 is marked, so it can't hang on a card the player may never start. It comes by itself the visit after B11 and opens the dig card. I-5's turning beat names DI1 and DI3.
 3. Who is hurt by the bear is whoever goes in first: John, then the player, then Martin. The card says so. Richard is never first, so he is never hurt.

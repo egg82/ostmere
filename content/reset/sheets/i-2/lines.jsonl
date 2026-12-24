@@ -45,7 +45,7 @@
 {"id": "CO2.3", "in": "CO2", "seq": 3, "who": "lucy", "when": "always", "text": "That one isn't even hiding. I don't want it sitting up there until the others come back for it.", "from": "new"}
 {"id": "CO2.4", "in": "CO2", "seq": 4, "who": "martin", "when": "seen:K4", "text": "The wolf can be hunted now, with a stick. Or it can wait until there's a head on this shaft.", "from": "new"}
 {"id": "CO2.4.2", "in": "CO2", "seq": 4, "who": "martin", "when": "always", "text": "The wolf can be hunted now, with a stick. A spear would be better, but there's no iron here to make a head out of.", "from": "new"}
-{"id": "SL13.1", "in": "SL13", "seq": 1, "who": "telling", "when": "always", "text": "The hide of the deer from the track has been pegged out, and it's dry. That makes one good pelt, and nobody has said what it's for.", "from": "new"}
+{"id": "SL13.1", "in": "SL13", "seq": 1, "who": "telling", "when": "always", "text": "The hide of the deer from the track has been pegged out, and it's dry. It's the only big one in camp, and nobody has said what it's for.", "from": "new"}
 {"id": "SL13.3", "in": "SL13", "seq": 2, "who": "telling", "when": "always", "text": "Edward sleeps on a cot by the hearth now. He's wringing out the blanket from it, because the fog soaks through it every night.", "from": "new"}
 {"id": "SL13.2", "in": "SL13", "seq": 3, "who": "mary", "when": "always", "text": "That would keep the frost off my first bed. It would keep Edward dry too. I keep changing my mind, so I'm asking you.", "from": "new"}
 {"id": "pelts_back.1", "in": "pelts_back", "seq": 1, "who": "lucy", "when": "always", "text": "The roof's keeping the fog off now. I've shaken out those {n} pelts and put them back in the store.", "from": "new", "fills": {"n": "cost:o_fog.cover.pelts"}}
@@ -202,6 +202,7 @@
 {"id": "journal.111", "in": "journal", "seq": 111, "who": "journal", "when": "o_edward=left", "text": "Edward asked me which job would be more use, and I never answered. Now he's doing both, and they're both going badly.", "from": "new", "silent": true}
 {"id": "goal.101", "in": "goal", "seq": 101, "who": "telling", "when": "seen:B7", "text": "Close the camp in before the wolves come back.", "from": "new"}
 {"id": "goal.101.2", "in": "goal", "seq": 101, "who": "telling", "when": "seen:wolves_near", "text": "The wolves are at the edge of the light. Choose who holds the spear.", "from": "new"}
+{"id": "goal.101.17", "in": "goal", "seq": 101, "who": "telling", "when": "done:fill_rack & !seen:B6", "text": "The smoking rack is full, and the fog's still getting thicker. Come back to the fires before long, and see that they're still lit.", "from": "new"}
 {"id": "goal.101.3", "in": "goal", "seq": 101, "who": "telling", "when": "!seen:B6", "text": "Keep the fires lit through the fog, and fill the smoking rack. Rows full: {n} of 3.", "from": "new", "fills": {"n": "stage:fill_rack"}}
 {"id": "goal.101.4", "in": "goal", "seq": 101, "who": "telling", "when": "open:o_mary", "text": "Tell Mary where she can dig.", "from": "new"}
 {"id": "goal.101.5", "in": "goal", "seq": 101, "who": "telling", "when": "open:o_edward", "text": "Tell Edward which work to do.", "from": "new"}
@@ -256,8 +257,8 @@
 {"id": "btn_edward_cord", "in": "card:o_edward.cord", "seq": 1, "who": "telling", "when": "always", "text": "Twist cord", "from": "new"}
 {"id": "card_edward_cord", "in": "card:o_edward.cord", "seq": 2, "who": "telling", "when": "always", "text": "He makes about {n} cord an hour, until his basket is full at {m}. Nothing here needs much cord yet.", "from": "new", "fills": {"n": {"from": "rate r_edward_cord, or r_edward_cord_spike", "example": "3"}, "m": {"from": "what Edward's basket holds", "example": "48"}}}
 {"id": "card_edward_change", "in": "card:o_edward.change", "seq": 1, "who": "telling", "when": "always", "text": "You can change this on any day. The cord he's already made stays in the basket.", "from": "new"}
-{"id": "card_o_pelt.1", "in": "card:o_pelt", "seq": 1, "who": "telling", "when": "always", "text": "One pelt is dry. Who gets it?", "from": "new"}
-{"id": "card_pelt_told", "in": "card:o_pelt", "seq": 2, "who": "telling", "when": "always", "text": "Mary and Edward will both see where it goes. It's cut to fit, so it can't be changed afterwards. The next pelt can go the other way.", "from": "new"}
+{"id": "card_o_pelt.1", "in": "card:o_pelt", "seq": 1, "who": "telling", "when": "always", "text": "The deer's hide is dry. Nothing from the snares is big enough for this. Who gets it?", "from": "new"}
+{"id": "card_pelt_told", "in": "card:o_pelt", "seq": 2, "who": "telling", "when": "always", "text": "Mary and Edward will both see where it goes. It's cut to fit, so it can't be changed afterwards.", "from": "new"}
 {"id": "btn_pelt_ground", "in": "card:o_pelt.ground", "seq": 1, "who": "telling", "when": "always", "text": "Mary's first seed bed", "from": "new"}
 {"id": "card_pelt_ground", "in": "card:o_pelt.ground", "seq": 2, "who": "telling", "when": "always", "text": "The bed stays warmer, so frost does less harm there later on.", "from": "new"}
 {"id": "btn_pelt_cot", "in": "card:o_pelt.cot", "seq": 1, "who": "telling", "when": "always", "text": "Edward's cot", "from": "new"}

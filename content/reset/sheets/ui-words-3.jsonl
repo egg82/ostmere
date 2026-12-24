@@ -16,7 +16,7 @@
 {"id": "dig_cellar", "kind": "upside", "text": "room for more food", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "hall", "kind": "upside", "text": "one roof for everybody", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "hall_door", "kind": "upside", "text": "shuts the cold out of the hall", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
-{"id": "road_start", "kind": "upside", "text": "the first of the road, whichever way", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
+{"id": "road_start", "kind": "upside", "text": "three lengths, whichever way it goes", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "bed_stones", "kind": "upside", "text": "fewer plants lost to the frost", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "hall_hearth", "kind": "upside", "text": "a fire to sit by indoors", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "more_beds", "kind": "upside", "text": "more food from the beds", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}

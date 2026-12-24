@@ -11,7 +11,7 @@
    A deer is 12 hand-hours for 12 meat, 1 pelt and 2 fat.
 8. The deer question has `left: null`, because "left" for it means the season's end and not a day. John's settled line plays in deer_gone when the Clear turns, so no run
    here meets it. I-7 or II-1 must not write it again.
-9. O-sun waits for o_cellar, so a town still digging is asked later. B14 doesn't wait for it, nor for the deer or the road.
+9. O-sun waits for o_cellar and for B12, so a town still digging is asked later. B14 doesn't wait for it, nor for the deer or the road.
 10. Settled: with no fat the lamp goes out, and it is lit again when there is some (no_fat). Nobody is asked. It is paid for before the hall has a door, and burns from B14.
 11. Settled: o_frost=left costs the covers' 6 pelts, or what there is if fewer. With none Mary's blanket is the cover, r_covers stops and T6 doesn't play (no_pelts).
 12. Pace: the hall is 8 stages, one a visit in the reader, so B14 is about 4 days after the opening. Stages 3, 5, 6 and 7 each bring a scene.
