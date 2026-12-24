@@ -8,7 +8,7 @@ from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
 from .cards import BillLine, ByCrew, Card, Crew
 from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value
 from .effects import CardTarget, Effect, On, Per, StateTarget
-from .ids import BeatId, EffectId, PersonId, StateId, SumId
+from .ids import BeatId, EffectId, PersonId, StateId, StretchId, SumId
 from .opening.needs import Need
 from .opening.opens import Opens
 from .parts.carried import Carry, Keeps
@@ -66,6 +66,16 @@ class Catalogue:
     opens: Opens = Opens()
     carried: tuple[Carry, ...] = ()
     """What a stretch leaves in the save as it ends."""
+    edge: StretchId | None = None
+    """The last stretch this build opens (EN159). The app gives it as it loads the catalogue. None: all of them."""
+
+    @cached_property
+    def beyond(self) -> frozenset[StretchId]:
+        """The stretches after `edge`: none of them opens, whatever its `opens` says."""
+        if self.edge is None:
+            return frozenset()
+        last = next(s.order for s in self.stretches if s.id == self.edge)
+        return frozenset(s.id for s in self.stretches if s.order > last)
 
     @cached_property
     def shown_stores(self) -> frozenset[StoreId]:

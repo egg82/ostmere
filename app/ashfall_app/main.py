@@ -24,6 +24,7 @@ from .api.service import Game
 from .catalogue_file import CATALOGUE, load_catalogue
 from .build_header import name_every_answer
 from .clock import Clock, system
+from .design.ids import StretchId
 from .db import engine as db
 from .feedback.routes import routes as feedback_routes
 from .feedback.service import PgFeedback
@@ -42,6 +43,7 @@ from .writer.live import build_writer
 
 HERE = Path(__file__).parent
 CHANGES = HERE / "build" / "changes.txt"   # written by CI before the image build (.github/workflows/ci.yml); absent locally
+EDGE: StretchId | None = None   # the last stretch this build opens (EN159), named here and nowhere else; None: all are open
 
 
 class Health(BaseModel):
@@ -89,7 +91,7 @@ def towns_on(database: db.Database, clock: Clock, path: Path = CATALOGUE) -> Tow
         logs.warning(log, "app.catalogue", state="missing")
         return NullTowns()
     began = time.perf_counter()
-    catalogue = load_catalogue(path)
+    catalogue = load_catalogue(path, EDGE)
     logs.info(log, "app.catalogue", state="ok", digest=catalogue.digest, ms=int((time.perf_counter() - began) * 1000))
     return PgTowns(database.engine, catalogue, clock)
 

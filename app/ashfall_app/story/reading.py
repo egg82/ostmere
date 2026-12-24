@@ -131,7 +131,8 @@ class Working:
         while True:
             story, names = fix(self.story, self.catalogue.states, self.facts)
             stretches = self.catalogue.stretches
-            opened = story.opened | {s.id for s in stretches if s.id not in story.opened and self.facts.holds(s.opens)}
+            shut = story.opened | self.catalogue.beyond
+            opened = story.opened | {s.id for s in stretches if s.id not in shut and self.facts.holds(s.opens)}
             ended = story.ended | {s.id for s in stretches if s.id in story.opened - story.ended and self.facts.holds(s.ends)}
             names |= {(Fact.OPENED, str(s)) for s in opened - story.opened}
             dropped = still_dropped(self.catalogue, self.facts, story.dropped)
