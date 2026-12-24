@@ -121,7 +121,7 @@ def _met(save: Save, catalogue: Catalogue, told: list[Said]) -> set[str]:
     lines = story.said - held | {s.line for s in told}
     spoke = {x.who for each in catalogue.lines.values() for x in each if x.id in lines and x.text}
     asked = {p for q in save.page.looked.questions if q in catalogue.questions for p in catalogue.questions[q].who}
-    return asked | {*(p for b in seen if b in catalogue.beats for p in catalogue.beats[b].who), *spoke, *save.page.looked.people,
+    return asked | {*(p for b in seen if b in catalogue.beats for p in catalogue.beats[b].who if p not in catalogue.beats[b].heard), *spoke, *save.page.looked.people,
             *(f.person for f in (drawn.figures if drawn else ()))}
 
 
