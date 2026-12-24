@@ -60,12 +60,18 @@ function bootFailed() {
       <div>
         <h1>The Breaking of Ostmere</h1>
         <p id="sub"></p>
+        <!-- For an account with old games and no new one (src/door/door.ts). -->
+        <div id="old-notice" hidden>
+          <p>There's a new game here, made again from the beginning.</p>
+          <p>The one you were playing is the old game. It can't be opened any more, and nothing from it carries over.</p>
+        </div>
       </div>
       <div class="front-acts">
         <div class="front-row"><button id="begin" type="button" data-continue="Continue" hidden>Begin</button></div>
         <div id="keep"></div>
         <p id="limited" hidden>Too many new games from here just now. Try again in a while.</p>
-        <p id="framed" hidden><span id="framed-text"></span> <a id="framed-link"></a></p>
+        <p id="framed" hidden><span>This browser can't save your game inside this page.</span> <a id="framed-link">Play Ostmere in its own tab</a></p>
+        <p id="away" role="status" hidden>Can't reach the server. Try again in a moment.</p>
         <!-- Joining this browser to a game played elsewhere (app/client/src/begin.ts): a code, its link, or recovery words. -->
         <div id="have" hidden>
           <details id="have-code">

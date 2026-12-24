@@ -6,14 +6,13 @@
 // newest), and selecting New game turns Continue into Begin. It is skipped, opening that save at once, when the address
 // names a live save, when a join link came (its code waits in the game's "Another device" sheet), or when this device's
 // "skip the front page" choice is on (app/straight.ts, set from the panel or the in-game Games sheet).
-import { retryable, type GameApi } from "./api/api";
+import type { GameApi } from "./api/api";
 import type { Me, SaveInfo } from "./api/types";
 import { browserStraight, type Straight } from "./app/straight";
 import type { Session } from "./game/page/session";
 import { play } from "./game";
-import { joinWith, refusalLine, type Refused } from "./game/account/joining";
-import { Text, UI } from "./game/page/text";
 import { noteBegin } from "./telemetry";
+import { showFramed, wireHave, whoAmI } from "./door/have";
 import { dress } from "./ui/front/frontdress";
 
 /** What opens a game on the page: the game's own `play`, or a spy in a test. */
@@ -42,7 +41,7 @@ export function wireBegin(api: GameApi, sceneManifest?: string, join: string | n
     begin.hidden = true;
     const have = document.getElementById("have");   // a join here meets the same refused cookie
     if (have) have.hidden = true;
-    void api.content().then((c) => showFramed(new Text(c)), () => undefined);
+    showFramed();
   };
   const start = (resume: number | null): void => {
     begin.disabled = true;
@@ -87,70 +86,8 @@ function named(saves: SaveInfo[], hash: string): boolean {
   return m !== null && saves.some((s) => s.save_id === Number(m[1]));
 }
 
-/** index.html's #framed: the words and the link to the page's own address, opened in a tab of its own. */
-function showFramed(text: Text): void {
-  const box = document.getElementById("framed");
-  const words = document.getElementById("framed-text");
-  const link = document.getElementById("framed-link");
-  if (!box || !words || !(link instanceof HTMLAnchorElement)) return;
-  words.textContent = text.get(UI.frameKept);
-  link.textContent = text.get(UI.frameOpen);
-  link.href = location.origin + location.pathname;
-  link.target = "_blank";
-  link.rel = "noopener";
-  box.hidden = false;
-}
-
 /** The save the tab's address names (#game=ID) when the account still has it live, else the most recently played. */
 export function tabGame(saves: SaveInfo[], hash = location.hash): SaveInfo | undefined {
   const named = /^#game=(\d+)$/.exec(hash);
   return saves.find((s) => named !== null && s.save_id === Number(named[1])) ?? saves[0];
-}
-
-/** The front page's two join boxes (index.html #have); a join link's code opens the first, filled. */
-function wireHave(api: GameApi, join: string | null): void {
-  const have = document.getElementById("have");
-  if (!have) return;
-  have.hidden = false;
-  const line = document.getElementById("join-said");
-  const say = (refused: Refused | null): void => {   // the same words as the game's sheet, from the content
-    if (!line) return;
-    line.hidden = true;
-    if (refused === null) return;
-    if (refused.why === "ask") { location.reload(); return; }   // this browser has games after all: open them, ask there
-    void api.content().then((c) => refusalLine(new Text(c), c.transfer_code_s, refused.why, refused.max),
-      () => line.dataset["away"] ?? "")
-      .then((said) => { line.textContent = said; line.hidden = false; });
-  };
-  for (const [formId, inputId] of [["join-code-form", "join-code"], ["join-words-form", "join-words"]] as const) {
-    const form = document.getElementById(formId);
-    const input = document.getElementById(inputId);
-    if (!(form instanceof HTMLFormElement) || !(input instanceof HTMLInputElement)) continue;
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const typed = input.value.trim();
-      say(null);
-      if (typed) void joinWith(api, typed).then(say);
-    });
-  }
-  const code = document.getElementById("join-code");
-  const box = document.getElementById("have-code");
-  if (join !== null && code instanceof HTMLInputElement && box instanceof HTMLDetailsElement) {
-    box.open = true;
-    code.value = join;
-    code.focus();
-  }
-}
-
-/** GET /api/me, asked again while the server cannot answer (a deploy): a returning player must not be shown Begin
- * because the server was briefly away. Null when it answers something else (the front page then shows). */
-async function whoAmI(api: GameApi): Promise<Me | null> {
-  for (let wait = 1000; ; wait = Math.min(wait * 2, 30000)) {
-    try {
-      return await api.me();
-    } catch (e) {
-      if (!retryable(e)) return null;
-      await new Promise((r) => setTimeout(r, wait));
-    }
-  }
 }

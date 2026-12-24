@@ -45,6 +45,8 @@ def page_files(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     (client / "game.css").write_text("/* css */")
     (client / "new.js").write_text("// js")
     (client / "new.css").write_text("/* css */")
+    (client / "front.js").write_text("// js")
+    (client / "front.css").write_text("/* css */")
     assets = tmp_path / "assets" / "art"
     assets.mkdir(parents=True)
     (assets / "ruin.png").write_bytes(b"\x89PNG")
@@ -142,7 +144,7 @@ def test_webz_is_ready_when_the_images_bundle_is_there(page_files: Path):
     assert r.headers["x-ashfall-build"] == "main-abc-1"
 
 
-@pytest.mark.parametrize("name", ["game.js", "game.css", "new.js", "new.css"])
+@pytest.mark.parametrize("name", ["game.js", "game.css", "new.js", "new.css", "front.js", "front.css"])
 def test_webz_fails_when_a_bundle_file_is_missing_or_empty(page_files: Path, name: str):
     client = TestClient(web.create_app())
     (page_files / "client" / name).write_text("")

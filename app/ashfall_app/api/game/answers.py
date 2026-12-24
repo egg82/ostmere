@@ -21,6 +21,13 @@ class Shown(Wire):
     view: View
 
 
+class Glance(Wire):
+    """The front page's line for the account's game."""
+
+    town: Words
+    goal_text: Words | None
+
+
 class Refused(Wire):
     """Nothing of the request was applied."""
 

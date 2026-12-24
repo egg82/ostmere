@@ -47,7 +47,8 @@ body.playing.instant #front { transition: none; }   /* a reload resumes at once:
 #have summary { padding: .4rem .3rem; cursor: pointer; list-style: none; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }   /* the padding is the 24 px tap */
 #have summary::-webkit-details-marker { display: none; }
 #have summary:hover, #have summary:focus-visible, #have details[open] summary { color: var(--ink-hi); outline: none; }
-#limited, #framed { margin: 0; font-size: var(--t-meta); color: var(--ink-dim); }
+#old-notice p { margin: .35rem 0 0; color: var(--ink-dim); }
+#limited, #framed, #away { margin: 0; font-size: var(--t-meta); color: var(--ink-dim); }
 #framed-link { color: var(--ink-hi); text-decoration: underline; text-underline-offset: .2em; }
 .have-form { display: flex; gap: .5rem; align-items: flex-end; margin: .5rem 0 .2rem; text-align: left; }
 .have-form label { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .3rem; font-size: var(--t-meta); color: var(--ink); }
