@@ -25,7 +25,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture` |
-| `pictures.jsonl` | one picture the game draws | `picture`, `name`, `shows`, `size`, `views`, `states`, `ash`, `ash_over`, `art` |
+| `pictures.jsonl` | one picture the game draws | `picture`, `name`, `shows`, `size`, `views`, `states`, `ash`, `ash_over`, `seats`, `art` |
 | `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `during`, `instead` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
 | `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
@@ -370,6 +370,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stands a field for the game, and `check` holds it to its list.
 
 - `place` on a beat, an offer and a card is the page it belongs to. `backdrop` on a beat is the picture it plays in, and `picture` still says in words what is there. `name` on a picture that no page has is what a player who can't see it is told, and a page's picture goes by the page's name.
+- `seats` on a picture names the spot in it where those of a scene's `who` stand who have no spot of their own there, in the order of `who`, after anybody who is at that spot already. A beat may have a `seats` of its own, for a scene told at another spot of the picture. In the town there is none: they stand next to the player, as somebody who `follows` does, or next to the first of `who` who has a spot, where the player has none. The dead and whoever the scene only hears aren't drawn for it.
 - `views` on a picture is how much of it is shown: a list of `{"when", "size"}`, the first that holds, the last `always`. Each is its top left corner, in pixels, and it only ever grows. What stands past the view isn't drawn.
 - `ash` on a picture is the condition under which there can be ash in its air and on its ground. A picture without it has none. `ash` on the state `season` says how much is in the air in each season, as so many times what falls in the opening.
 - `ash_over` on a picture that is partly indoors is the part with open air: a list of left, top, right and bottom. Without it, all of the picture has.
