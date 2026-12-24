@@ -177,3 +177,7 @@ assert.equal(one(p, '.book-part[aria-pressed="true"]').dataset["part"], "notes",
 assert.deepEqual(all(p, ".book-line").map((n) => n.textContent), notes.lines.map((l) => l.text));
 assert.deepEqual(p.server.looked, [notes.page]);
 assert.equal(all(p, ".book-bar .quiet-button").length, 0);
+await open(p, '.book-part[data-part="happened"]');
+await open(p, '.book-part[data-part="notes"]');
+assert.equal(all(p, ".book-line").length, notes.lines.length, "its part shows them at once");
+assert.equal(all(p, ".book-row").length, 0);

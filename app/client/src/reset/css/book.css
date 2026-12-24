@@ -1,6 +1,6 @@
 /* The Book (book/): its title and the parts in one row, as today's; under it the chronicle, a part's list, or one page. The
    journal's pages are in the journal's hand on its parchment. */
-.book-screen { padding-bottom: 1rem; scroll-margin-top: var(--goal-h, 0px); }
+.book-screen { padding-bottom: 1rem; }
 .book-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: 1.25rem; margin: 0 1rem .75rem; }
 .book-head > .screen-title { padding: .6rem 0; }
 .book-parts { display: flex; column-gap: 1.25rem; overflow-x: auto; scrollbar-width: none; }
@@ -22,7 +22,7 @@
 :is(.book-part, .book-row):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
 /* the chronicle, on today's look: a stretch of the spine a day, the newest bright, and each line over what brought it */
-.chron-all { box-sizing: border-box; height: calc(100dvh - var(--goal-h, 0px) - var(--bar-h, 0px) - 6.5rem); min-height: 14rem; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; padding: 0 1rem 0 1.4rem; }
+.chron-all { box-sizing: border-box; height: calc(100dvh - var(--goal-h, 0px) - var(--bar-h, 0px) - 6.5rem); min-height: 8rem; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; padding: 0 1rem 0 1.4rem; }
 .chron-all:focus { outline: none; }
 .chron-all:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .chron-days { margin: 0; padding: 0; list-style: none; }
@@ -35,6 +35,7 @@
 .chron-line { max-width: 40rem; margin: 0 0 .7rem; }
 .chron-text { margin: 0; font-size: var(--t-story); line-height: 1.4; color: var(--ink-hi); overflow-wrap: anywhere; }
 .chron-line.story > .chron-text { font-style: italic; }
+.chron-text > .book-who { color: var(--ink-dim); }
 .chron-cause { margin: .1rem 0 0; font-size: var(--t-meta); line-height: 1.3; color: var(--ink-dim); }
 .chron-cause::before { content: "↳" / ""; margin-right: .3em; }
 
@@ -67,6 +68,6 @@
 .book-lost { padding: 0 1rem; }
 @media (min-width: 48rem) {
   .book-bar { bottom: 0; }
-  .book-screen { scroll-margin-top: calc(var(--goal-h, 0px) + 3rem); }
+  .book-screen { scroll-margin-top: 3rem; }
   .chron-all { height: calc(100dvh - var(--goal-h, 0px) - 3rem - 6.5rem); }
 }

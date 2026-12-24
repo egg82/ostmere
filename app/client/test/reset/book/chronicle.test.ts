@@ -166,16 +166,18 @@ await wait(5);
 await open(p, BOOK);
 assert.ok(atEnd(p));
 
-// a new day: the day that was today is asked for once more, since it may have got a line after it was last shown
+// a new day, come while another part is up: the day that was today is asked for once more, since it may have got a line since
 h = held(3);
 p = await start(h);
 await open(p, BOOK);
+await open(p, '.book-part[data-part="journal"]');
 h.days.get("said_2")!.push(line("late", "Said at the day's end."));
 h.days.set("said_3", [line("dawn", "A new day.")]);
 h.book = structuredClone(h.book);
 h.book.revision = "a-day-on";
 h.book.chapters[0]!.pages.push({ ...h.book.chapters[0]!.pages[0]!, page: "said_3", title: "Day 4" });
 await next(p, { revision: "a-day-on", new_page_ids: [] });
+await open(p, '.book-part[data-part="happened"]');
 await wait(10);
 assert.deepEqual(lines(p).slice(-2), ["Said at the day's end.", "A new day."]);
 assert.deepEqual(all(p, ".chron-stretch.newest").map((d) => d.dataset["page"]), ["said_3"]);

@@ -22,11 +22,14 @@ function tally(ctx: ScreenContext, n: number): string {
   return n === 1 ? ctx.word("new_page") : ctx.word("new_pages", { n: String(n) });
 }
 
+/** How much of the next part shows beside the one that is up, where the row goes on. */
+const PEEK = 24;
+
 /** The row scrolls sideways where it is too long: the part that is up is brought into it, and the page stays where it is. */
 function intoRow(row: HTMLElement): void {
   const up = row.querySelector<HTMLElement>('[aria-pressed="true"]');
   if (!up) return;
-  const start = up.offsetLeft - row.offsetLeft, end = start + up.offsetWidth;
+  const start = up.offsetLeft - row.offsetLeft - PEEK, end = start + up.offsetWidth + 2 * PEEK;
   if (start < row.scrollLeft) row.scrollLeft = start;
   else if (end > row.scrollLeft + row.clientWidth) row.scrollLeft = end - row.clientWidth;
 }

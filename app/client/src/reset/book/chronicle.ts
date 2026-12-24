@@ -131,7 +131,6 @@ export class Chronicle {
     if (this.asking || today === null || !kept.days.has(today) || box.clientHeight === 0 || box.scrollTop >= box.clientHeight) return;
     const pages = this.pages(), older = pages[pages.findIndex((p) => p.page === kept.from) - 1]?.page;
     if (older === undefined || kept.daysLost.has(older)) return;
-    if (kept.isWhole(older)) { this.grow(older); return; }
     this.asking = true;
     void kept.fetchDay(older).then(() => {
       this.asking = false;
