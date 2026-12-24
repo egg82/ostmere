@@ -83,6 +83,7 @@ export class Strip {
     const owed = view.opened === null ? this.owedBy(view) : [];
     const scene = wide() || phone() ? shortScene(view, past, drawing, (lines) => this.holds([...lines, ...owed.flatMap((e) => e.lines).filter((l) => !lines.includes(l))])) : null;
     if (!scene) return;
+    this.sayEnds(view, owed);   // they came before it, and after it they would push it out
     past.add(scene.key);
     this.owed.push(scene.sceneId!);
     for (const l of scene.lines) this.say(l.line, l, SCENE);
@@ -94,18 +95,22 @@ export class Strip {
     this.open = open;
     this.toBook.hidden = !hasBook(view);
     if (!this.toBook.hidden) setText(this.toBook, this.ctx.word("heading/happened"));
-    const ends = told(view).filter((e) => (!e.replaced || (e.unheard && view.opened === null)) && e.lines.length > 0);
     const owed = view.opened === null ? this.owedBy(view) : [];
-    for (const e of ends) {
-      if (owed.includes(e)) e.lines.slice(0, -1).forEach((l, i) => { this.say(`${e.card} ${e.at} ${i}`, l, endKey(e)); });
-      this.say(`${e.card} ${e.at}`, e.lines.at(-1)!, endKey(e), e.lines.length > 1 && !owed.includes(e));
-    }
+    this.sayEnds(view, owed);
     if (view.top_line) this.say(view.top_line.line, view.top_line, view.top_line.line === this.before ? null : SCENE, true);
     this.trim();
     const short = view.opened === null ? owed : view.ended.filter((e) => e.unheard && e.lines.length === 1 && this.ctx.fits(view, [e]));
     this.ctx.sight.watch("room", this.ctx.actions, new Map([[this.node, this.node.hidden ? [] : short]]));
     if (open && document.visibilityState !== "hidden") for (const e of owed) this.stood.add(endKey(e));
     this.report();
+  }
+
+  /** The last line of each job, or all of one that is `owed`, which had no scene. */
+  private sayEnds(view: View, owed: View["ended"]): void {
+    for (const e of told(view).filter((e) => (!e.replaced || (e.unheard && view.opened === null)) && e.lines.length > 0)) {
+      if (owed.includes(e)) e.lines.slice(0, -1).forEach((l, i) => { this.say(`${e.card} ${e.at} ${i}`, l, endKey(e)); });
+      this.say(`${e.card} ${e.at}`, e.lines.at(-1)!, endKey(e), e.lines.length > 1 && !owed.includes(e));
+    }
   }
 
   /** The jobs whose words the server still owes the player, less those that had a scene. */
