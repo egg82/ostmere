@@ -2,11 +2,11 @@
 import { el, setText } from "../../ui/dom";
 import { HUES, hueOf } from "../mixes/bar";
 import type { ScreenContext, View } from "../shell/screen";
-import { endedNodes } from "../party/ended";
+import { resultOf, told } from "../party/ended";
 import { queueWay } from "../queue/way";
 import { linked, named } from "../talk/leads";
 import { timeBar } from "./bar";
-import type { Card } from "./facts";
+import { type Card, going } from "./facts";
 import { canTap, isRow, tileTap } from "./go";
 import type { Looked } from "./looked";
 import { openOver } from "./onesheet";
@@ -26,8 +26,8 @@ export class CardRow {
   private readonly needs = el("span", "card-needs");
   private readonly foot = el("span", "card-foot");
   private readonly dot = el("span", "new-dot");
-  /** How its last job ended, seen with the card closed too (SC31). */
-  private readonly ended = el("div", "card-ended");
+  /** How its last job ended, in place of what it brings and asks for (SC31). */
+  private readonly result = el("span", "card-result");
   private readonly said = el("div", "card-said");
   private readonly sheet = el("dialog", "sheet card-sheet");
   private readonly sheetName = el("h3", "sheet-name");
@@ -57,7 +57,7 @@ export class CardRow {
     this.bar = timeBar(ctx);
     const head = el("span", "card-head");
     head.append(this.name, " ", this.count);
-    this.top.append(head, this.upside, this.needs, this.bar.node, this.foot);
+    this.top.append(head, this.result, this.upside, this.needs, this.bar.node, this.foot);
     this.go = tileTap(ctx, this.node, this.top, { open: () => { this.show(); }, started: (card) => { looked.opened(card); this.redraw(); } });
     const close = el("button", "quiet-button", ctx.word("close"));
     close.type = "button";
@@ -68,7 +68,7 @@ export class CardRow {
     // a name tapped in the sheet leads to a page the sheet would cover
     this.sheet.addEventListener("click", (e) => { if ((e.target as Element).closest(".way")) this.sheet.close(); }, true);
     this.sheet.addEventListener("close", () => { this.closed(); });
-    this.said.append(this.go.said, this.way.said, this.ended);
+    this.said.append(this.go.said, this.way.said);
     this.node.append(this.top, this.place, this.dot, this.more, this.way.button, this.said, this.sheet);
     this.more.addEventListener("click", () => { this.show(); });
   }
@@ -94,7 +94,10 @@ export class CardRow {
     const same = typeof where === "string" ? where : where.textContent;
     if (this.place.textContent !== same) this.place.replaceChildren(where);
     this.needs.replaceChildren(...needsOf(ctx, view, card, changes).flatMap((n) => [n, " "]));
-    this.needs.hidden = this.needs.childElementCount === 0;
+    this.result.replaceChildren(...(view.opened === null && !going(view, card) ? resultOf(ctx, told(view).filter((e) => e.card === card.card)) : []));
+    this.result.hidden = this.result.childElementCount === 0;
+    if (!this.result.hidden) this.upside.hidden = true;
+    this.needs.hidden = !this.result.hidden || this.needs.childElementCount === 0;
     setText(this.foot, footOf(ctx, view, card));
     this.top.setAttribute("aria-disabled", String(!can && !isRow()));   // a row that can't start opens its sheet
     for (const s of STATES) this.node.classList.toggle(s, s === state);
@@ -110,8 +113,6 @@ export class CardRow {
     this.node.classList.toggle("marked", changes.size > 0);
     ring(this.node, card, view);
     if (this.found) this.node.classList.add("glow");
-    this.ended.replaceChildren(...(view.opened === null ? endedNodes(ctx, view, card.card) : []));
-    this.ended.hidden = this.ended.childElementCount === 0;
     if (!this.open) return;
     // a button holds no button: the names on the tile that lead somewhere lead there from here
     this.at.replaceChildren(...(at ? [named(ctx, view, "place", at.id, at.name), " "] : []),
@@ -163,7 +164,7 @@ export class CardRow {
     for (const { said } of this.parts) {
       if (!said || said.textContent !== "") continue;
       this.out.push({ said, home: said.parentElement!, next: said.nextElementSibling });
-      this.said.insertBefore(said, this.ended);
+      this.said.append(said);
     }
   }
 

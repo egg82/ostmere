@@ -3,7 +3,7 @@
 import { el, setText } from "../../ui/dom";
 import { hasBook, openToday } from "../book/today";
 import { told } from "../party/ended";
-import { shortScene } from "../scene/play";
+import { endKey, shortScene } from "../scene/play";
 import { lineNode } from "../scene/saying";
 import type { ScreenContext, View } from "../shell/screen";
 import { phone, wide } from "./scroll";
@@ -20,6 +20,10 @@ export class Strip {
   private readonly toBook = el("button", "said-open");
   private readonly said = new Set<string>();
   private view: View | null = null;
+  /** What the player has gone past elsewhere: the scenes, and the jobs whose words had one (shell.ts). */
+  private past: ReadonlySet<string> = new Set();
+  /** The jobs whose words have stood here in sight. */
+  private readonly stood = new Set<string>();
   /** Short scenes said here that the server isn't told of yet. */
   private owed: string[] = [];
   private open = false;
@@ -52,6 +56,15 @@ export class Strip {
     return fits;
   }
 
+  /** Whether what these jobs said will be read here: it fits whole with what comes after it, and the strip is one that is on the page. */
+  fits(view: View, ends: readonly View["ended"][number][]): boolean {
+    const top = view.top_line, lines = ends.filter((e) => !this.stood.has(endKey(e))).flatMap((e) => e.lines);
+    if (lines.length === 0) return true;
+    if (view.opened !== null) return this.holds(lines);
+    if (!wide() && !phone()) return false;
+    return this.holds(top && !this.said.has(top.line) && !lines.some((l) => l.line === top.line) ? [...lines, top] : lines);
+  }
+
   private measure(): void {
     const { clientWidth: wide, clientHeight: high } = this.lines;
     if (high > 0) this.room = { wide, high };
@@ -59,7 +72,9 @@ export class Strip {
 
   /** Says the scene that is next, if it is a short one of the picture that is up. In one column that isn't a phone's every scene has the page. */
   take(view: View, past: Set<string>, drawing: string | null): void {
-    const scene = wide() || phone() ? shortScene(view, past, drawing, (lines) => this.holds(lines)) : null;
+    this.past = past;
+    const owed = view.opened === null ? this.owedBy(view) : [];
+    const scene = wide() || phone() ? shortScene(view, past, drawing, (lines) => this.holds([...lines, ...owed.flatMap((e) => e.lines).filter((l) => !lines.includes(l))])) : null;
     if (!scene) return;
     past.add(scene.key);
     this.owed.push(scene.sceneId!);
@@ -72,13 +87,23 @@ export class Strip {
     this.open = open;
     this.toBook.hidden = !hasBook(view);
     if (!this.toBook.hidden) setText(this.toBook, this.ctx.word("heading/happened"));
-    const ends = told(view).filter((e) => !e.replaced && e.lines.length > 0);
-    for (const e of ends) this.say(`${e.card} ${e.at}`, e.lines.at(-1)!, e.lines.length > 1);
+    const ends = told(view).filter((e) => (!e.replaced || (e.unheard && view.opened === null)) && e.lines.length > 0);
+    const owed = view.opened === null ? this.owedBy(view) : [];
+    for (const e of ends) {
+      if (owed.includes(e)) e.lines.slice(0, -1).forEach((l, i) => { this.say(`${e.card} ${e.at} ${i}`, l); });
+      this.say(`${e.card} ${e.at}`, e.lines.at(-1)!, e.lines.length > 1 && !owed.includes(e));
+    }
     if (view.top_line) this.say(view.top_line.line, view.top_line, true);
     this.trim();
-    const short = view.ended.filter((e) => e.unheard && e.lines.length === 1 && this.ctx.fits(view, [e]));
+    const short = view.opened === null ? owed : view.ended.filter((e) => e.unheard && e.lines.length === 1 && this.ctx.fits(view, [e]));
     this.ctx.sight.watch("room", this.ctx.actions, new Map([[this.node, this.node.hidden ? [] : short]]));
+    if (open && document.visibilityState !== "hidden") for (const e of owed) this.stood.add(endKey(e));
     this.report();
+  }
+
+  /** The jobs whose words the server still owes the player, less those that had a scene. */
+  private owedBy(view: View): View["ended"] {
+    return view.ended.filter((e) => e.unheard && e.lines.length > 0 && !this.past.has(endKey(e)));
   }
 
   /** `heard`: a scene's own screen read it out, so it isn't read out again here. */

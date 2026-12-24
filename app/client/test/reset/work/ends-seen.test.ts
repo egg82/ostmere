@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { Last } from "../../../src/reset/work/last";
+import { UPRIGHT } from "../../../src/ui/layout";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
 import { page, payload, wait, watching, type Page } from "../page";
 
@@ -20,6 +21,7 @@ const up = async (v: View): Promise<Page> => {
   answer = () => Promise.resolve();
   watching.length = 0;
   return page(["talk/hard"], (s) => {
+    Object.assign(window, { matchMedia: (q: string) => ({ matches: q === UPRIGHT, addEventListener: () => undefined }) });   // where the strip is
     s.open = async () => ({ kind: "view", view: v });
     s.look = (r) => { if (r.talk_ids.length > 0) told.push([...r.talk_ids]); return answer(); };
   });

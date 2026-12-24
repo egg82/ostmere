@@ -77,7 +77,7 @@ await wait(80);
 for (let i = 0; i < 60 && !p.root.querySelector(".work-page"); i++) { p.root.querySelector(".main-button")?.click(); await wait(5); }
 assert.deepEqual(read(), ["a", "b"], "each once, after a scene too");
 p.held.take({ kind: "view", view: at([{}], { opened: null, ended: [ended("x0", "a"), ended("gone", "b"), ended("gone", "c")] }) } as Wire["Shown"]);
-assert.deepEqual(read(), ["c"], "the strip is the opening's in one column, and the card says its own after it");
+assert.deepEqual(read(), [], "the strip is the opening's in one column, and nothing says again what was heard");
 
 p = await up(at([{ group: null, changes: ["first_shown"] }]));
 assert.ok(row(p, "x0").classList.contains("marked"), "new work at a place is on the first page, and marked");
