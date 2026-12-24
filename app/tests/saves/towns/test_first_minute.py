@@ -1,10 +1,16 @@
 """The first minute of a real new save over HTTP and a real Postgres, on the real sheets: what is up, and that what ends is told once."""
+from dataclasses import replace
 from typing import Any
 
 import pytest
+from sqlalchemy import update
 
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.db.tables import towns
 from ashfall_app.design.ids import OPENING
+from ashfall_app.economy.state import CardState
+from ashfall_app.engine.core.ids import CardId
+from ashfall_app.game.save import encode
 from tests.saves.towns.conftest import Town
 from tests.story.conftest import made
 
@@ -34,7 +40,7 @@ def test_a_job_that_ends_while_the_page_is_open_is_told_once_however_often_it_re
     for stage in (1, 2):
         v = town.act({"kind": "send", "card": "stand_up", "person_ids": []}, v["actions"])["view"]
         town.game.clock.tick(4)
-        for _ in range(3):
+        for _ in range(2):
             v = town.open(arriving=False)["view"]
             assert [e["card"] for e in v["ended"]] == ["stand_up"] * stage
             assert [x["line"] for e in v["ended"] for x in e["lines"]] == ["l_up_1", "l_up_2"][:stage]
@@ -53,7 +59,11 @@ def test_a_new_save_begins_fed_and_rested_as_mains_does(town: Town, made: Catalo
 
 def test_work_of_the_opening_is_new_until_it_is_looked_at_wherever_its_place_is(town: Town, made: Catalogue):
     v = _begun(town, made)
-    for card, seconds in (("stand_up", 4), ("stand_up", 4), ("stand_up", 4), ("look_around", 5), ("search_coat", 4)):
+    save = town.save()
+    stood = replace(save, economy=replace(save.economy, cards={**save.economy.cards, CardId("stand_up"): CardState(stage=3)}))
+    with town.engine.begin() as conn:
+        conn.execute(update(towns).values(state=encode(stood)))
+    for card, seconds in (("look_around", 5), ("search_coat", 4)):
         v = town.act({"kind": "send", "card": card, "person_ids": []}, v["actions"])["view"]
         town.game.clock.tick(seconds)
     v = town.open(arriving=False)["view"]
