@@ -196,3 +196,16 @@ assert.equal(foot("c08"), "");
 assert.equal(card(p, "c08").querySelector(".card-upside.idle")!.textContent, nobody);
 assert.equal(card(p, "c07").querySelector(".card-upside.idle"), null);
 Object.assign(window, { matchMedia: wide });
+
+// it says there is nothing to do only when no card is on it and no place on it has work that goes on
+const says = async (keep: (card: Wire["View"]["cards"][number]) => boolean): Promise<[boolean, number]> => {
+  const here = await page(["thirty_cards"], (s) => {
+    const { open } = s;
+    s.open = async () => changed(await open.call(s), (v) => ({ ...v, cards: v.cards.filter(keep) }));
+  });
+  return [here.root.querySelector(".work-empty")!.textContent !== "", here.root.querySelectorAll(".to-place").length];
+};
+
+assert.deepEqual(await says(() => false), [true, 0]);
+assert.deepEqual(await says((c) => c.group === null && c.at_place !== null), [false, 1]);
+assert.deepEqual(await says(() => true), [false, 1]);
