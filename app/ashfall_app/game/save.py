@@ -23,6 +23,10 @@ class SaveFormatError(ValueError):
     """Not a save, or one of a later release than this one."""
 
 
+class LaterFormatError(SaveFormatError):
+    """A save of a later format than this build writes."""
+
+
 @dataclass(frozen=True)
 class Save:
     format: int
@@ -71,7 +75,7 @@ def document(text: str) -> dict[str, Json]:
     if type(at) is not int or at < 1:
         raise SaveFormatError("not a save: no format")
     if at > SAVE_FORMAT:
-        raise SaveFormatError(f"the save is in format {at}, and this build reads up to {SAVE_FORMAT}")
+        raise LaterFormatError(f"the save is in format {at}, and this build reads up to {SAVE_FORMAT}")
     return doc
 
 
