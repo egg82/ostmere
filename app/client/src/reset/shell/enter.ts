@@ -1,4 +1,5 @@
-// The way in: this browser's game is opened, or a button offers to begin one. No game is made but by that button.
+// The way in: this browser's game is opened, or a button offers to begin one. No game is made but by that button. At /play, where
+// the game's page is after the release, a browser with no game is sent to the front page instead, which has joining and the privacy link.
 import { noteBegin } from "../../telemetry";
 import type { Served } from "./served";
 
@@ -17,6 +18,10 @@ export async function enter({ way, begin, away }: WayIn, server: Served, play: (
     let there = false;
     try {
       there = await server.has();   // asked on each press too: after a lost answer there may be a game already
+      if (!there && location.pathname === "/play") {
+        location.replace("/");
+        return;
+      }
       if (!there && pressed) {
         noteBegin();
         await server.begin(new Date());
