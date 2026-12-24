@@ -240,8 +240,9 @@ export class MixPage implements Screen {
     const was = draft.steps.at(-1);
     const rows = tiles.map((t, i): Row => ({ ...t, full: full[i] ?? null, gave: this.chosen && was && keyOf(t.ref) !== key ? Math.max(0, shareOf(was, t.ref) - t.share) : 0 }));
     const own = now.showing.kind === "mix";
-    this.rows.draw(rows, own && kept(draft.now).length < SEVERAL ? this.offers(now) : [], own ? idleOf(draft.now) : null, label);
-    this.tools.draw(now, label);
+    const offers = own && kept(draft.now).length < SEVERAL ? this.offers(now) : [];
+    this.rows.draw(rows, offers, own ? idleOf(draft.now) : null, label);
+    this.tools.draw(now, label, offers.length > 0);
     this.plan.draw(view);
     const limit = now.showing.kind === "store" ? now.showing.store : null;
     this.effect.draw({ view, after, waiting: this.forecast.waiting, full: full.filter((f) => f !== null), limit });
