@@ -34,6 +34,8 @@
 .work-card > .card-place:not(:empty):has(~ .card-queue:not([hidden])) { flex: 1 1 0; min-width: 0; }
 .card-place:not(:empty) ~ .card-queue { position: static; }
 .part-new::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: .35em; vertical-align: middle; background: var(--ink-hi); }
+/* after a name: no break before it, which an inline-block would allow (the content is a word joiner) */
+.card-title > .part-new::before { content: "\2060"; display: inline; width: auto; height: auto; margin: 0; padding-left: calc(6px + .35em); background: linear-gradient(var(--ink-hi), var(--ink-hi)) right center / 6px 6px no-repeat; }
 .sheet-name { margin: 0 0 .3rem; font: 400 var(--t-display)/1.2 "IM Fell English SC", Georgia, serif; color: var(--ink-hi); }
 .sheet-at { margin: 0 0 .6rem; font-size: var(--t-meta); }
 html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen still itself */

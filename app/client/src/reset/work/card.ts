@@ -81,7 +81,10 @@ export class CardRow {
     setText(this.name, card.name);
     setText(this.sheetName, card.name);
     this.more.setAttribute("aria-label", `${ctx.word("more")}: ${card.name}`);
-    this.count.replaceChildren(...countOf(ctx, card, changes));
+    const count = countOf(ctx, card, changes);
+    // a mark with no count of its own stands in the name, so that it wraps with the last word
+    if (count[0] === "") this.name.append(...count.slice(1));
+    this.count.replaceChildren(...(count[0] === "" ? [] : count));
     for (const line of [this.upside, this.good]) {
       setText(line, card.upside ?? "");
       line.hidden = card.upside === null;
