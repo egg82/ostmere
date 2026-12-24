@@ -1,12 +1,12 @@
 /* The tabs (shell/home.ts), the work page and its cards (work/). Everything sits on hairlines; an open card lifts onto --raise. */
 .home-screen { --bar-h: calc(3.75rem + env(safe-area-inset-bottom)); min-height: calc(100dvh - var(--head-h, 0px)); box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) var(--bar-h) env(safe-area-inset-left); }
-.tab-bar { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; height: var(--bar-h); box-sizing: border-box; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--bg); border-top: 1px solid var(--rule); }
+.tabs { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; height: var(--bar-h); box-sizing: border-box; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--bg); border-top: 1px solid var(--rule); }
 .trail-bar { position: sticky; z-index: 4; bottom: var(--bar-h, 0px); display: flex; padding: .6rem 1rem; background: var(--bg); border-top: 1px solid var(--rule); }
 .tab { position: relative; flex: 1 1 0; display: flex; flex-wrap: wrap-reverse; align-content: center; align-items: center; justify-content: center; gap: 0 .4rem; min-width: 0; min-height: 2.75rem; padding: 0 .5rem; border: 0; cursor: pointer; font: inherit; font-size: min(var(--t-body), 6vw); color: var(--ink-dim); background: transparent; }
 .tab[aria-current] { color: var(--ink-hi); box-shadow: inset 0 3px 0 var(--ink-hi); }
 .tab-new, .news { flex: none; padding: 0 .4em; font-size: var(--t-meta); font-weight: 700; line-height: 1.35; border-radius: 2px; color: var(--bg); background: var(--ink-hi); }
 .tab-new { min-width: .7em; text-align: center; }
-/* a tab's name never breaks: large text stops growing at what fits four across, and the mark goes above the name */
+/* a tab's name never breaks: large text stops growing at what fits across, and the mark goes above the name */
 .tab-word, .tab-new { white-space: nowrap; }
 .tab > .tab-new { font-size: min(var(--t-meta), 4.5vw); }
 
@@ -14,71 +14,48 @@
 .work-group + .work-group { margin-top: 1.25rem; }
 .group-title { margin: 0; padding: .75rem 1rem .4rem; font: 400 var(--t-story)/1.2 "IM Fell English SC", Georgia, serif; letter-spacing: .02em; color: var(--ink-hi); }
 .group-n { font: 400 var(--t-meta)/1.2 "Alegreya Sans", system-ui, sans-serif; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
-.card-list, .price, .stage-list, .on-it { list-style: none; margin: 0; padding: 0; }
+.price, .stage-list, .on-it { list-style: none; margin: 0; padding: 0; }
+/* The tile is today's (../../css/cards.css). Ours are the mark at its corner, in the room its head keeps clear, and the lines under it. */
+.card-list { list-style: none; margin: 0; padding: 0 1rem; }
+.card-list:empty { display: none; }
+.work-card { flex-wrap: wrap; }
+.work-card > .card-tap { flex: 1 1 100%; font: inherit; color: inherit; }
+.card-more { position: absolute; z-index: 1; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font: inherit; color: var(--ink-dim); background: transparent; }
+.card-more::before { content: "\22EF"; }
+.card-more:hover { color: var(--ink-hi); }
+.card-more:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+.card-said { flex: 1 1 100%; min-width: 0; }
+.card-place { flex: 1 1 100%; padding: 0 .8rem 0 .9rem; font-size: var(--t-meta); color: var(--ink-dim); }
+:is(.card-place, .sheet-at):empty { display: none; }
+/* a box of its own and no reach past it: talk.css's would take taps from the tile above and the button below */
+:is(.card-place, .sheet-at) > .way { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+:is(.card-place, .sheet-at) > .way::after { content: none; }
+/* a named place and "When ready" share the row under the tile, so neither lies on the other */
+.work-card > .card-place:not(:empty):has(~ .card-queue:not([hidden])) { flex: 1 1 0; min-width: 0; }
+.card-place:not(:empty) ~ .card-queue { position: static; }
+.part-new::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: .35em; vertical-align: middle; background: var(--ink-hi); }
+.sheet-name { margin: 0 0 .3rem; font: 400 var(--t-display)/1.2 "IM Fell English SC", Georgia, serif; color: var(--ink-hi); }
+.sheet-at { margin: 0 0 .6rem; font-size: var(--t-meta); }
 html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen still itself */
-.work-card { border-top: 1px solid var(--rule); }
-.work-card:last-child { border-bottom: 1px solid var(--rule); }
 .work-card.over { opacity: .55; }   /* over, and standing until no finger is near */
-.work-card.marked { box-shadow: inset 3px 0 0 var(--ink-hi); }
-/* the glow (work/glow.ts): drawn inside the row, which runs to the screen's edges on a phone */
-.work-card.glow { position: relative; }
-.work-card.glow::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border: 1px solid var(--ember-hot); border-radius: 2px; }
-.card-title { margin: 0; font: inherit; }
-/* the whole top opens the card, but for a name in it that leads somewhere */
-.card-top { position: relative; min-height: 2.75rem; padding: .5rem 1rem; box-sizing: border-box; line-height: 1.35; }
-.card-top:hover, .card-top:has(.card-head[aria-expanded="true"]) { background: var(--raise); }
-.card-head { display: block; width: 100%; padding: 0; border: 0; cursor: pointer; text-align: left; font: inherit; color: var(--ink); background: transparent; }
-.card-head::after { content: ""; position: absolute; inset: 0; }
-.card-head:focus-visible { outline: none; }
-.card-head:focus-visible::after { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
-/* the name's room to tap is the line's own, so it never lies over the card's name */
-.card-under:has(.way) { min-height: 44px; align-items: center; }
-.card-top:has(.card-under .way) { padding-bottom: 0; }
-.card-under .way { z-index: 1; }
-.card-under .way::after { inset: calc(50% - 22px) -.3rem; }
-.card-name { font-size: var(--t-body); font-weight: 500; color: var(--ink-hi); }
-.card-times { margin-left: .4rem; font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
-.card-under { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
-.card-place, .card-fact { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .1em .45em; }
-.card-place { color: var(--ink-dim); }
-.card-stage { color: var(--ink); }
-.card-fact { color: var(--ink); }
-/* the state's shape: moving, held up, full, free to start */
-.fact-words::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .45em; box-sizing: border-box; }
-.going > .fact-words::before { background: var(--ember); clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.waiting > .fact-words::before { border: 2px solid var(--ink-hi); border-radius: 50%; }
-.full > .fact-words::before { background: var(--alarm); }
-.open > .fact-words::before { border: 1px solid var(--ink-dim); transform: rotate(45deg) scale(.85); }
-.card-fact:is(.waiting, .full) { color: var(--ink-hi); }
 
-/* Start on the row (work/go.ts), and the line that fills while a card is under way (work/bar.ts) */
-.work-card:has(> .card-go:not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; }
-.work-card:has(> .card-go:not([hidden])) > .card-top { flex: 1 1 11rem; min-width: 0; }
-.work-card:has(> .card-go:not([hidden])) > :not(.card-top, .card-go, .card-queue) { flex: 0 1 100%; min-width: 0; }
-.card-go { margin: .4rem 1rem .4rem auto; min-width: 5.5rem; }
-.card-go[aria-disabled="true"] { color: var(--ink-dim); background: none; box-shadow: inset 0 0 0 1px var(--rule); cursor: default; }
-.card-bar { box-sizing: border-box; height: calc(2px + .6rem); padding: 0 1rem .6rem; background: var(--track) content-box; }
 .card-fill { display: block; height: 100%; background: var(--ember); transform-origin: 0 0; animation: card-fill var(--left) linear both; }
 @keyframes card-fill { from { transform: scaleX(var(--from)); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .card-fill { animation: none; transform: scaleX(var(--done)); } }
 /* The top of the opening's work page: three rows of the story, never more, a face beside them. What doesn't fit is cut at the end
    of the third with a mark. A block of its own would stop the clamp. */
-.work-said { height: calc(3 * 1.4 * var(--t-story)); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin: .9rem 1rem .5rem; }
-.work-said[hidden] { display: none; }
-.work-said { position: relative; cursor: pointer; }
+.strip { height: calc(3 * 1.4 * var(--t-story)); overflow: hidden; margin: .9rem 1rem .5rem; }
+.strip[hidden] { display: none; }
+.strip { position: relative; cursor: pointer; }
 .said-open { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .said-open:focus-visible { top: 0; right: 0; width: auto; height: 44px; margin: 0; padding: 0 .75rem; clip-path: none; background: var(--raise); color: var(--ink-hi); border: 1px solid var(--rule); }
-.room-probe { position: absolute; top: 0; left: 0; right: 0; min-height: 0; visibility: hidden; }
-.room-probe .work-said { display: block; }
-.work-said .said { display: block; animation: none; margin: 0; }
-.work-said .said + .said { margin-top: .45rem; }
-.work-said .who:not(.heard-only) { display: contents; }
-.work-said .who > .face { float: left; margin: .15rem .5rem 0 0; }
-.work-said .who > .name { float: none; margin-right: .5rem; font-weight: 500; font-size: var(--t-story); line-height: 1.4; color: var(--ink-hi); }
-.work-said .person > .words { display: inline; padding-left: 0; }
+.strip .said { display: block; animation: none; margin: 0; }
+.strip .said + .said { margin-top: .45rem; }
+.strip .who:not(.heard-only) { display: contents; }
+.strip .who > .face { float: left; margin: .15rem .5rem 0 0; }
+.strip .who > .name { float: none; margin-right: .5rem; font-weight: 500; font-size: var(--t-story); line-height: 1.4; color: var(--ink-hi); }
+.strip .person > .words { display: inline; padding-left: 0; }
 
-.card-body { background: var(--raise); }
-.card-body { padding: .25rem 1rem 1rem; }
 .card-body > :not([hidden]) ~ :not([hidden]) { margin-top: .9rem; }
 .card-body p { margin: 0; }
 .card-words { color: var(--ink); }
@@ -106,7 +83,7 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 .one-on-it { display: flex; align-items: center; gap: .5rem; color: var(--ink-hi); }
 .on-it + .when { margin-top: .4rem; }
 .when { font-variant-numeric: tabular-nums; }
-.card-tap > button { width: 100%; }
+.card-start > button { width: 100%; }
 .refused:not(:empty) { margin-top: .6rem; padding: .5rem .7rem; border-left: 3px solid var(--alarm); color: var(--ink-hi); background: var(--press); }
 .work-empty { margin: 0; padding: 1rem; color: var(--ink-dim); }
 .standing { margin-top: 1.25rem; }
@@ -117,12 +94,54 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 .to-place:hover { color: var(--ink-hi); }
 :is(.tab, .to-place):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
+/* the bar at the foot of a phone, as today's (css/phone-frame.css): five places that are each a tab's own, its sign (css/shared/tab-signs.css) over
+   its name, and the mark at the sign's shoulder */
+@media (max-width: 47.99rem) {
+  .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tab { flex-flow: column nowrap; gap: .2rem; padding: 0; font-size: min(var(--t-meta), 5vw); }
+  .tab::before { content: ""; width: 1.25rem; height: 1.25rem; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+  .tab[data-tab="town"] { grid-column: 2; }
+  .tab[data-tab="rules"] { grid-column: 3; }
+  .tab[data-tab="map"] { grid-column: 4; }
+  .tab[data-tab="book"] { grid-column: 5; }
+  .tab > .tab-new { position: absolute; top: .3rem; left: calc(50% + .55rem); font-size: min(.75rem, 3.4vw); }
+  .tab > .tab-new:not(:has(.heard-only)) { top: .5rem; width: .4rem; min-width: 0; height: .4rem; padding: 0; overflow: hidden; border-radius: 0; font-size: 0; }   /* New, and no count: today's mark, as the word has no room */
+}
+
 @media (min-width: 48rem) {
   .trail-bar { bottom: 0; }
   .home-screen { padding-bottom: 1rem; }
   .home-screen { display: flex; flex-direction: column; }
-  .tab-bar { position: sticky; top: var(--goal-h, 0px); bottom: auto; order: -1; height: 3rem; border-top: 0; border-bottom: 1px solid var(--rule); }
+  .tabs { position: sticky; top: var(--goal-h, 0px); bottom: auto; order: -1; height: 3rem; border-top: 0; border-bottom: 1px solid var(--rule); }
   .tab { flex: 0 1 8rem; }
   .tab[aria-current] { box-shadow: inset 0 -3px 0 var(--ink-hi); }
-  .card-tap > button { width: auto; min-width: 9rem; }
+  .card-start > button { width: auto; min-width: 9rem; }
+}
+
+/* A phone held upright: a card is a row as wide as the screen (SC23), the tile's own nodes set side by side. */
+:is(.sheet-upside, .sheet-tally) { margin: 0 0 .6rem; }
+@media (max-width: 63.99rem) and (orientation: portrait) {
+  .card-list { display: block; padding: 0; container-type: inline-size; }
+  .work-card { align-items: center; min-height: 0; border-bottom: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
+  .work-card.unready { box-shadow: none; }
+  .work-card > .card-tap { order: -2; flex: 1 1 calc(100% - 44px); display: grid; grid-template-columns: minmax(0, 1fr) fit-content(40%); align-content: center; gap: 0 .6rem; position: relative; min-height: 3.25rem; padding: .25rem .25rem .3rem .9rem; line-height: 1.3; }
+  .card-tap > .card-head { grid-column: 1; padding: 0; }
+  .card-tap > :is(.card-upside, .card-needs) { grid-column: 1; display: block; position: relative; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .card-tap > [hidden], .card-tap > .card-needs:not(:has(.short, .full)), .card-needs > .card-need:not(.short, .full), .card-tap:has(.card-need:is(.short, .full)) > .card-upside { display: none; }
+  .card-needs > .card-need { margin-right: .7em; }
+  .card-tap > .card-result { grid-column: 1; }
+  .card-tap > .card-foot { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-content: flex-end; min-height: 0; text-align: right; }
+  .card-tap > .card-track { position: absolute; left: 0; right: -44px; bottom: 0; }
+  .work-card > .card-more { order: -1; flex: 0 0 44px; align-self: stretch; position: static; height: auto; }
+  /* the rings stay inside the screen's edges */
+  .work-card.glow::after { inset: 0; }
+  .work-card > .card-tap:focus-visible { outline-offset: -2px; }
+  .work-card > .card-place { display: none; }   /* its sheet has it */
+  .sheet-actions > .card-queue { position: static; }
+}
+/* large text: too few letters to a line to cut any off, so the row grows */
+@container (max-width: 17em) {
+  .card-tap > :is(.card-upside, .card-needs) { white-space: normal; overflow-wrap: anywhere; }
+  .work-card > .card-tap { grid-template-columns: minmax(0, 1fr); }
+  .work-card > .card-tap > .card-foot { grid-area: auto / 1; justify-content: flex-start; text-align: left; }
 }

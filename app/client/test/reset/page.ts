@@ -8,7 +8,7 @@ import { fixtureAccount } from "../../fixtures/reset-account";
 import { fixtureArt } from "../../fixtures/reset-art";
 import type { AccountServer } from "../../src/reset/foot/device/account";
 import { fixtureServer, type FixtureServer, type Payload } from "../../fixtures/reset-server";
-import { fakeDocument, install, type FakeEl } from "../fake-dom";
+import { FakeEvent, fakeDocument, install, type FakeEl } from "../fake-dom";
 
 export const payload = <T extends Payload>(name: string): T => JSON.parse(readFileSync(`fixtures/reset/${name}.json`, "utf8")) as T;
 /** The files under `dir` that end so, by their paths from it. */
@@ -54,6 +54,7 @@ export async function page(names: string[], change: (server: FixtureServer) => v
   Object.assign(globalThis, { IntersectionObserver: Watch, getComputedStyle: () => ({ bottom: "0px" }) });
   Object.assign(window, { scrollTo: () => undefined, scrollBy: () => undefined });
   fakeDocument.body.replaceChildren();
+  fakeDocument.forget();
   const made = document.createElement("div");
   document.body.append(made);
   const root = fakeDocument.body.children[0]!;
@@ -71,4 +72,28 @@ export async function page(names: string[], change: (server: FixtureServer) => v
     return found;
   };
   return { root, server, account, held, actions, main: () => one(".main-button"), rest: () => one(".quiet-button"), lines: () => root.querySelectorAll(".said") };
+}
+
+const rect = (left: number, top: number, width: number, height: number): FakeEl["rect"] => ({ left, top, width, height, right: left + width, bottom: top + height });
+/** Nothing lays out here: gives what matches its place on the screen. */
+export function set(p: Page, sel: string, left = 10, top = 100, width = 100, height = 40): void {
+  const found = p.root.querySelectorAll(sel);
+  if (found.length === 0) throw new Error(`nothing on screen is ${sel}`);
+  for (const n of found) n.rect = rect(left, top, width, height);
+}
+export const noteBox = (): FakeEl => fakeDocument.body.querySelector(".note")!;
+/** The lesson that is up, if one is. */
+export const upNote = (): string | null => (noteBox().hidden ? null : noteBox().dataset["note"] ?? null);
+/** A press somewhere that does nothing, after which the box is placed again. */
+export async function pressed(): Promise<void> {
+  noteBox().rect = rect(0, 0, 240, 60);
+  fakeDocument.body.dispatchEvent(new FakeEvent("click"));
+  await wait(5);
+}
+
+/** The card's sheet that is open: it stands beside the page's columns, whatever becomes of its tile. */
+export function openSheetOf(p: Page): FakeEl {
+  const open = p.root.querySelectorAll(".game > .card-sheet");
+  if (open.length !== 1 || !open[0]!.modal) throw new Error(`${open.length} sheets stand open`);
+  return open[0]!;
 }

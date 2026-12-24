@@ -4,10 +4,13 @@ import { el, setText } from "../../ui/dom";
 import { noteScreen } from "../../telemetry";
 import { Layer } from "../../ui/back";
 import type { ScreenContext, View } from "../shell/screen";
+import type { Frame } from "../frame/frame";
+import { phone, scrolled, scrollPage, wide } from "../frame/scroll";
 import { CampBar } from "./camp";
 import { ComingLine } from "./coming";
 import { FeltRow } from "./felt";
 import { GoalLine } from "./goal";
+import { LowLine } from "./low";
 import { turned } from "./rates";
 import { seasonCard } from "./season";
 import { storesCard } from "./stores";
@@ -26,15 +29,12 @@ const FOLDED: readonly { id: string; make(ctx: ScreenContext): Folded }[] = [{ i
 const TICK_MS = 5000, SECOND_MS = 1000;
 
 export class Head {
-  readonly node = el("div", "page-head");
   private readonly goal: GoalLine;
   private readonly coming: ComingLine;
-  private readonly comingNotes = el("div", "coming-notes");
   private readonly felt = new FeltRow();
   private readonly camp = new CampBar();
+  private readonly low: LowLine;
   private readonly tiles = el("div", "head-tiles");
-  /** The notes about a store stand under the tiles while the stores are folded away, and in their rows when they aren't. */
-  private readonly notes = el("div", "head-notes");
   private readonly cards;
   private readonly layer = new Layer(() => { this.back(); });
   /** Where the player was when a link opened the stores, to go back to. Null: no link did. */
@@ -46,9 +46,10 @@ export class Head {
   private shown: { view: View; whole: boolean; home: boolean; under: HTMLElement } | null = null;
   private asked: View | null = null;
 
-  constructor(private readonly ctx: ScreenContext) {
+  constructor(private readonly ctx: ScreenContext, private readonly frame: Frame) {
     this.goal = new GoalLine(ctx);
     this.coming = new ComingLine(ctx);
+    this.low = new LowLine(ctx, (id) => { this.toStore(id); });
     this.cards = FOLDED.map(({ id, make }) => {
       const card = make(ctx), tile = el("button", "head-tile");
       tile.type = "button";
@@ -60,13 +61,15 @@ export class Head {
     this.return.type = "button";
     this.return.addEventListener("click", () => { this.back(); });
     this.tiles.append(...this.cards.map((c) => c.tile), this.return);
-    this.node.append(this.goal.node, this.coming.node, this.comingNotes, this.felt.node, this.camp.node, this.tiles, ...this.cards.map((c) => c.card.panel), this.notes);
+    frame.fill(this.goal.node, [this.felt.node, this.camp.node], this.coming.node, [this.low.node, this.tiles, ...this.cards.map((c) => c.card.panel)]);
     if (typeof ResizeObserver !== "undefined") {
       const watch = new ResizeObserver(() => { this.measure(); });
       watch.observe(this.goal.node);
       watch.observe(this.coming.node);
       watch.observe(this.felt.node);
       watch.observe(this.camp.node);
+      watch.observe(this.low.node);
+      watch.observe(frame.strip.node);
       watch.observe(this.tiles);
     }
     this.unfold(null);
@@ -79,23 +82,24 @@ export class Head {
     this.shown = { view, whole, home, under };
     this.goal.draw(view, whole);
     this.coming.draw(view, whole);
-    this.ctx.notes.put(this.comingNotes, this.coming.node.hidden || view.coming === null ? [] : this.ctx.notes.beside(this.ctx, view, "part", "coming"));
     this.felt.draw(view, whole);
     this.camp.draw(view, whole, this.ctx.now());
+    this.low.draw(view, whole && phone());
     this.tiles.hidden = !whole;
     if (!whole) { this.below = null; this.unfold(null); }
     this.drawCards(view);
-    this.drawNotes();
   }
 
-  /** Where the goal, which stays at the top, ends on screen. */
+  /** Where what scrolls begins on screen: under what stays at the top, in one column. */
   goalBottom(): number {
-    return this.goal.node.getBoundingClientRect().bottom;
+    if (phone()) return this.frame.pinned(this.goal.node);
+    return wide() ? 0 : this.goal.node.getBoundingClientRect().bottom;
   }
 
   /** Opens the stores at this one. */
   toStore(id: string): void {
-    this.from ??= window.scrollY;
+    if (this.frame.toStore(id)) return;
+    this.from ??= scrolled();
     this.unfold("stores");
     this.cards.find((c) => c.id === "stores")?.card.bring?.(id);
   }
@@ -103,22 +107,13 @@ export class Head {
   private back(): void {
     const { from } = this;
     this.unfold(null);
-    if (from !== null) window.scrollTo(0, from);
+    if (from !== null) scrollPage(from);
   }
 
   private report(id: string | null): void {
     if (id !== null) { const from = noteScreen(id); this.below ??= from; return; }
     if (this.below !== null) noteScreen(this.below);
     this.below = null;
-  }
-
-  /** A note about a store whose row the screen below draws is at the row alone. Asked again when that screen turns to another page. */
-  drawNotes(): void {
-    const { shown, ctx } = this;
-    const here = shown?.home && this.open !== "stores";
-    const rows = new Set(Array.from(shown?.under.querySelectorAll<HTMLElement>(".store-notes .note") ?? [], (n) => n.dataset["note"]));
-    ctx.notes.put(this.notes, here ? ctx.notes.ofStores(ctx, shown.view).filter((n) => !rows.has(n.dataset["note"])) : []);
-    this.notes.hidden = !here;
   }
 
   private drawCards(view: View): void {
@@ -144,27 +139,28 @@ export class Head {
     this.report(id);
     const card = this.cards.find((c) => c.id === id)?.card;
     if (card?.opened && this.shown) { card.opened(this.shown.view); this.drawCards(this.shown.view); }
-    this.drawNotes();
   }
 
   /** The amounts move with the clock. Once a store has filled or run out, what the game says of it now is asked for. */
   private readonly tick = (): void => {
     window.setTimeout(this.tick, TICK_MS);
-    if (!this.node.isConnected || !this.shown?.whole) return;
+    if (!this.goal.node.isConnected || !this.shown?.whole) return;
     const { view } = this.shown;
     if (this.asked !== view && turned(view, this.ctx.now())) { this.asked = view; void this.ctx.actions.open(); }
-    else { this.camp.draw(view, true, this.ctx.now()); this.drawCards(view); }
+    else { this.camp.draw(view, true, this.ctx.now()); this.low.draw(view, phone()); this.drawCards(view); }
   };
 
   private readonly second = (): void => {
     window.setTimeout(this.second, SECOND_MS);
-    if (this.node.isConnected && this.shown) this.coming.draw(this.shown.view, this.shown.whole);
+    if (this.goal.node.isConnected && this.shown) this.coming.draw(this.shown.view, this.shown.whole);
   };
 
   /** The screens under it are as tall as what it leaves (css/head.css). */
   private measure(): void {
     const tall = (node: HTMLElement): number => node.getBoundingClientRect().height, style = document.documentElement.style;
-    style.setProperty("--goal-h", `${tall(this.goal.node)}px`);
-    style.setProperty("--head-h", `${tall(this.goal.node) + tall(this.coming.node) + tall(this.felt.node) + tall(this.camp.node) + tall(this.tiles)}px`);
+    const beside = wide() ? 0 : tall(this.goal.node) + tall(this.felt.node) + tall(this.camp.node);   // over the picture on a wide page
+    const strip = phone() ? tall(this.frame.strip.node) : 0, coming = phone() ? 0 : tall(this.coming.node);
+    style.setProperty("--goal-h", `${wide() ? 0 : phone() ? strip : tall(this.goal.node)}px`);
+    style.setProperty("--head-h", `${beside + coming + strip + tall(this.low.node) + tall(this.tiles)}px`);
   }
 }

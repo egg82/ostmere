@@ -39,7 +39,8 @@ export function whoAsks(ctx: ScreenContext, q: Wire["Question"], view: View, tap
     one.append(said);
   }
   if (first !== undefined || tapped) node.append(one);
-  const when = el("span", "since", since(q.asked_at, view.at));
+  const when = el("span", "since");
+  when.append(el("span", "since-when", since(q.asked_at, view.at)));
   if (q.new) when.prepend(el("b", "", ctx.word("new_entry")), " ");
   node.append(when);
   return node;

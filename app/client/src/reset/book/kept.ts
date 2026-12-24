@@ -8,7 +8,7 @@ import type { View } from "../shell/screen";
 export type Chapter = Wire["Chapter"];
 export type BookPage = Wire["BookPage"];
 export type Part = Chapter["part"];
-type Lines = BookPage["lines"];
+type Said = Wire["DayShown"]["said"];
 
 export class Kept {
   book: Wire["BookShown"] | null = null;
@@ -20,14 +20,20 @@ export class Kept {
   /** How far down the list was when the page was opened from it. */
   listAt = 0;
   lost = false;
-  /** The lines of the days' pages of what happened, as last answered, and the days whose last asking got no answer. */
-  readonly days = new Map<string, Lines>();
+  /** The chronicle's lines by day, as last answered, and the days whose last asking got no answer. */
+  readonly days = new Map<string, Said>();
   readonly daysLost = new Set<string>();
-  /** Today's page is to open once the words are here (today.ts), and what closing it goes back to. */
-  toToday = false;
+  /** The chronicle's oldest day on the page, and how far down it stands. Null: the newest day, and at its end. */
+  from: string | null = null;
+  at: number | null = null;
+  /** The chronicle is to be brought into view once the words are here. */
+  goes = false;
+  /** What Back from the chronicle goes to (today.ts). */
   home: (() => void) | null = null;
   private readonly turns = new Map<string, number>();
   private readonly shown = new Set<string>();
+  /** The days asked for after they were over, which get no more lines. */
+  private readonly whole = new Set<string>();
   private revision = "";
   private asked: string | null = null;
   private waiting: Promise<void> | null = null;
@@ -71,10 +77,27 @@ export class Kept {
     const turn = (this.turns.get(page) ?? 0) + 1;
     this.turns.set(page, turn);
     this.daysLost.delete(page);
+    const over = page !== this.today();
     return this.actions.day(page).then(
-      (lines) => { if (this.turns.get(page) === turn) this.days.set(page, lines); },
+      (lines) => {
+        if (this.turns.get(page) !== turn) return;
+        this.days.set(page, lines);
+        if (over) this.whole.add(page);
+      },
       () => { if (this.turns.get(page) === turn) this.daysLost.add(page); },
     );
+  }
+
+  /** Whether all that was said on this day is here. */
+  isWhole(page: string): boolean {
+    return this.whole.has(page);
+  }
+
+  /** To the chronicle, at its end. */
+  toNewest(): void {
+    this.part = "happened";
+    this.page = null;
+    this.at = null;
   }
 
   /** The newest day that has a page: the one that can still get a line. */

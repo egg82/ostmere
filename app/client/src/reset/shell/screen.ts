@@ -17,7 +17,7 @@ import type { WordId } from "./words";
 export type View = Wire["View"];
 
 /** What a link on the page leads to. */
-export interface Where { readonly page: "card" | "place" | "road" | "rim" | "store" | "skill"; readonly id: string }
+export interface Where { readonly page: "card" | "place" | "road" | "rim" | "store" | "skill" | "rules"; readonly id: string }
 
 export interface Screen {
   readonly node: HTMLElement;
@@ -29,6 +29,8 @@ export interface Screen {
   where?(): string;
   /** Shows this card or place. The screen is up. */
   goTo?(to: Where): void;
+  /** The place whose page it is: beside it stand that place's picture and stores. */
+  readonly place?: string;
   /** The player went to something else, and the node is out of the page or about to be. */
   left?(): void;
   /** Something is over it: the node is out of sight, and will be back. */
@@ -57,7 +59,7 @@ export interface ScreenContext {
   readonly press: Press;
   /** The way back from a link that changed page. */
   readonly trail: Trail;
-  /** The notes to show beside a thing: ctx.notes.beside(ctx, view, "card", id). */
+  /** The lessons: one at a time, in a box beside its thing. */
   readonly notes: Notes;
   /** One of the page's own words, from the view on screen. */
   word(id: WordId, blanks?: Record<string, string>): string;
@@ -65,10 +67,12 @@ export interface ScreenContext {
   done(): void;
   /** The screen has turned to another of its pages without a new view. */
   turned(): void;
+  /** Leaves whatever is over the tabs, for this one. */
+  toTab(tab: View["screens"][number]["screen"]): void;
   /** Closes what is over the town and goes to a card, a place or a store, once no scene is in front of it. */
   goTo(to: Where): void;
-  /** Whether the room over the cards holds what these ended jobs said, whole. */
-  fits(view: View, ends: View["ended"]): boolean;
+  /** Whether the strip holds what these ended jobs said, whole. */
+  fits(view: View, ends: readonly View["ended"][number][]): boolean;
   /** The story's clock now, in seconds since the save began. */
   now(): number;
 }

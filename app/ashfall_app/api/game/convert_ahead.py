@@ -4,9 +4,10 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from ...economy.steps import Forecast
+from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ...game.screen import View
-from ...game.views.choices import Party
+from ...game.views.choices import Asked, Party
 from ...economy.state import SkillAt
 from ...game.work import GoalView, Named
 from . import answers, convert_work, days
@@ -19,15 +20,16 @@ from .names import Names
 class _Worded:
     names: Mapping[tuple[Named, str], str]
     words: Mapping[str, str]
+    halves: Mapping[CardId, tuple[Asked, ...]]
 
 
 def party_shown(card: str, p: Party) -> answers.PartyShown:
-    return answers.PartyShown(kind="party", party=convert_work.party(Names(_Worded(p.names, {})), card, p))
+    return answers.PartyShown(kind="party", party=convert_work.party(Names(_Worded(p.names, {}, p.halves)), card, p))
 
 
 def _goal(g: GoalView) -> days.MixGoal:
     of = (Named.SKILL, g.until.skill) if isinstance(g.until, SkillAt) else (Named.STORE, g.until.store)
-    return days.MixGoal(until=reached(Names(_Worded({of: g.name}, {})), g.until), lands_at=g.lands_at)
+    return days.MixGoal(until=reached(Names(_Worded({of: g.name}, {}, {})), g.until), lands_at=g.lands_at)
 
 
 def preview(v: View, f: Forecast, goals: tuple[GoalView, ...]) -> answers.Preview:

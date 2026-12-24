@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { turned } from "../../../src/reset/head/rates";
-import { page, payload, wait, type Page } from "../page";
+import { openSheetOf, page, payload, pressed, set, upNote, wait, type Page } from "../page";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
 
 const shown = payload<Wire["Shown"]>("thirty_cards");
@@ -22,7 +22,8 @@ async function game(change: (view: Wire["View"]) => void): Promise<Page> {
 const fill = (row: FakeEl): string => row.querySelector(".skill-fill")!.style["transform"]!;
 const tab = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".tab").find((t) => t.dataset["tab"] === id)!;
 const rowOf = (p: Page): FakeEl => p.root.querySelector(".skill-row")!;
-const asked = (p: Page): FakeEl => p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === "c01")!.closest(".work-card")!.querySelector(".card-fact")!;
+const asked = (p: Page): FakeEl => openSheetOf(p).querySelector(".sheet-at")!;
+const opened = (p: Page): FakeEl => { p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!.click(); return asked(p); };
 
 /** How far the clock is ahead. */
 let ms = 0;
@@ -38,7 +39,19 @@ const skill = shown.view.skills[0]!, name = shown.view.cards.find((c) => c.card 
 const said = rowOf(p).textContent;
 for (const part of [skill.name, "4", skill.brings!, name]) assert.ok(said.includes(part), `the row doesn't say ${part}: ${said}`);
 assert.ok(fill(rowOf(p)).startsWith("scaleX(0.25"), fill(rowOf(p)));
-assert.ok(rowOf(p).closest(".skill-list") && rowOf(p).querySelector(".skill-notes"), "a note has a place on the row");
+assert.ok(rowOf(p).closest(".skill-list"), "the row is in the list");
+{
+  const noted = await game((view) => {
+    view.notes = [{ line: "sk1", text: "t", beside: { to: "skill", id: view.skills[0]!.skill }, links: [] }];
+    view.questions = [];
+  });
+  tab(noted, "town").click();
+  await wait();
+  set(noted, ".skill-row", 10, 100, 300, 60);
+  await pressed();
+  assert.equal(upNote(), "sk1", "a note has no place by the row");
+  assert.ok(rowOf(noted).classList.contains("noted"));
+}
 
 // the bar moves with the clock, and reaching the level is what the server is then asked about
 const view = structuredClone(shown.view);
@@ -60,7 +73,7 @@ assert.equal(rowOf(p).querySelector(".skill-cards")!.hidden, true);
 // the level a card asks for goes to the row, and back
 ms = 0;
 p = await game(() => undefined);
-const way = asked(p).querySelector(".way")!;
+const way = opened(p).querySelectorAll(".way").find((w) => w.textContent === ASK)!;
 assert.equal(way.textContent, ASK);
 way.click();
 await wait();
@@ -75,6 +88,6 @@ assert.equal(tab(p, "work").getAttribute("aria-current"), "page");
 
 // with no town page to go to, it is words alone
 p = await game((v) => { v.screens = v.screens.filter((s) => s.screen !== "town"); });
-assert.equal(asked(p).querySelector(".way"), null);
+assert.equal(opened(p).querySelectorAll(".way").find((w) => w.textContent === ASK), undefined);
 assert.ok(asked(p).textContent.includes(ASK));
 performance.now = real;

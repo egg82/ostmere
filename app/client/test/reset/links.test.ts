@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import type { FakeEl } from "../fake-dom";
-import { page, payload, wait, type Page } from "./page";
+import { openSheetOf, page, payload, wait, type Page } from "./page";
 
 type Shown = Wire["Shown"];
 const hard = payload<Shown>("place/hard");
@@ -13,8 +13,8 @@ const named = (p: Page, sel: string, words: string): FakeEl => { const n = all(p
 const title = (p: Page): string => one(p, ".visit-page .screen-title").textContent.replace(/ New$/, "");
 const placeName = (id: string): string => hard.view.places.find((x) => x.place === id)!.name;
 const person = (id: string): string => hard.view.people.find((x) => x.person === id)!.name;
-const card = (p: Page, id: string): FakeEl => all(p, ".card-top").find((c) => c.dataset["card"] === id)!.parentElement!;
-const head = (p: Page, id: string): FakeEl => card(p, id).querySelector(".card-head")!;
+const card = (p: Page, id: string): FakeEl => all(p, ".card-more").find((c) => c.dataset["card"] === id)!.parentElement!;
+const head = (p: Page, id: string): FakeEl => card(p, id).querySelector(".card-more")!;
 const scroll = (y?: number): number => {
   if (y !== undefined) Object.assign(window, { scrollY: y });
   return window.scrollY;
@@ -42,25 +42,35 @@ let p = await open(["place/hard"], worded);
 Object.assign(window, { umami: { track: (name: string, data: Record<string, unknown>) => { reported.push([name, data]); } } });
 
 // the card's place: the page of it, at its top; either Back is the card still open, as far down as it was
-head(p, "c03").click();
 for (const back of [phoneBack, () => button(p)]) {
+  head(p, "c03").click();
   scroll(300);
-  named(p, ".card-under", placeName("l1")).click();
+  const sheet = openSheetOf(p);
+  assert.equal(sheet.open, true);
+  named(p, ".sheet-at", placeName("l1")).click();
   await wait(10);
   assert.equal(title(p), placeName("l1"));
+  assert.equal(sheet.open, false, "the sheet isn't left over the page the name leads to");
   assert.equal(scroll(), 0);
-  assert.equal(all(p, ".visit-page .card-under .way").length, 0, "a place's own page doesn't lead to itself");
+  const there = one(p, '.visit-page .card-more[data-card="c03"]');   // its tile and its sheet on the place's own page
+  there.click();
+  assert.equal(all(p, ".visit-page .card-place .way").length + openSheetOf(p).querySelectorAll(".sheet-at .way").length, 0, "a place's own page doesn't lead to itself");
+  openSheetOf(p).querySelector(".sheet-actions button")!.click();
+  await wait(10);
   await back();
   assert.equal(all(p, ".visit-page").length, 0);
-  assert.equal(head(p, "c03").getAttribute("aria-expanded"), "true");
+  assert.equal(head(p, "c03").getAttribute("aria-expanded"), "false", "Back doesn't open the sheet again");
   assert.equal(scroll(), 300);
 }
 
 // a word in the card, and a person on it
+head(p, "c03").click();
 named(p, ".card-words", "the quay").click();
 assert.equal(title(p), placeName("l2"));
 await button(p);
+head(p, "c03").click();
 named(p, ".on-it", person(c03.out[0]!.id)).click();
+await wait(10);   // the sheet's own history step lands before the next Back
 assert.equal(title(p), placeName("l1"), "a person's name is the page of where they are");
 await phoneBack();
 
@@ -68,8 +78,10 @@ await phoneBack();
 const stores = (): FakeEl => all(p, ".head-tile").find((t) => t.dataset["card"] === "stores")!;
 const price = c03.price[0]!;
 for (const back of [phoneBack, async (): Promise<void> => { one(p, ".head-back").click(); await wait(10); }]) {
+  head(p, "c03").click();
   scroll(200);
   named(p, ".price-name", price.name).click();
+  await wait(10);   // the sheet's own history step lands before the next Back
   assert.equal(stores().getAttribute("aria-expanded"), "true");
   assert.equal(one(p, ".head-back").hidden, false);
   scroll(20);
@@ -89,7 +101,8 @@ await wait(10);
 const q1 = hard.view.questions[0]!, l1 = q1.links[0]!;
 assert.equal(all(p, ".question-row .way").length, 0, "a row that is itself to tap has no link in it");
 scroll(150);
-named(p, ".card-under", placeName("l1")).click();
+head(p, "c03").click();
+named(p, ".sheet-at", placeName("l1")).click();
 await wait(10);
 one(p, ".visit-page .changeable > button").click();
 await wait(10);
@@ -97,7 +110,7 @@ assert.equal(all(p, ".question-screen").length, 1);
 await phoneBack();
 assert.equal(title(p), placeName("l1"), "back from a question opened on a place is the place");
 await phoneBack();
-assert.equal(head(p, "c03").getAttribute("aria-expanded"), "true", "what was open under a place and a question is still open");
+assert.equal(head(p, "c03").getAttribute("aria-expanded"), "false", "Back doesn't open the sheet again");
 assert.equal(scroll(), 150);
 
 one(p, ".question-row").click();
@@ -135,6 +148,8 @@ assert.ok(seen.some((d) => d["screen"] === `question/${q1.question}` && d["from"
 const bare: Shown = { ...worded, view: { ...worded.view, places: worded.view.places.filter((x) => x.place === "town") } };
 p = await open(["place/hard"], bare);
 head(p, "c03").click();
-assert.ok(card(p, "c03").textContent.includes(placeName("l1")) && card(p, "c03").textContent.includes("Ask at the quay first."));
-assert.equal(card(p, "c03").querySelectorAll(".card-under .way, .card-words .way, .on-it .way").length, 0);
-assert.equal(card(p, "c01").querySelectorAll(".card-under .way").length, 1, "control: the town has a page");
+const words = openSheetOf(p).textContent;
+assert.ok(words.includes(placeName("l1")) && words.includes("Ask at the quay first."));
+for (const there of [card(p, "c03"), openSheetOf(p)]) assert.equal(there.querySelectorAll(".card-place .way, .sheet-at .way, .card-words .way, .on-it .way").length, 0);
+head(p, "c01").click();
+assert.equal(openSheetOf(p).querySelectorAll(".sheet-at .way").length, 1, "control: the town has a page");

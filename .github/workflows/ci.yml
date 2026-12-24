@@ -276,7 +276,12 @@ jobs:
           npx openapi-typescript generated/openapi.json -o "$RUNNER_TEMP/schema.d.ts"
           diff generated/schema.d.ts "$RUNNER_TEMP/schema.d.ts"
       - run: npm run typecheck
-      - run: npm test
+      - name: The tests, in three parts side by side
+        run: |
+          for k in 0 1 2; do PART=$k/3 npm test > "$RUNNER_TEMP/part$k.log" 2>&1 & pids[$k]=$!; done
+          rc=0
+          for k in 0 1 2; do wait "${pids[$k]}" || rc=1; cat "$RUNNER_TEMP/part$k.log"; done
+          exit $rc
       - run: npm run build
       - run: test -s build/game.js && test -s build/game.css && test -s build/new.js && test -s build/new.css
 

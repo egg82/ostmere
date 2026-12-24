@@ -60,6 +60,7 @@ export class FakeEl {
     };
   }
 
+  get parentNode(): FakeEl | null { return this.parent ?? null; }
   get isConnected(): boolean {
     let n: FakeEl | null = this;
     while (n.parent) n = n.parent;
@@ -79,6 +80,14 @@ export class FakeEl {
     const sibs = this.parent?.children ?? [];
     return sibs[sibs.indexOf(this) + 1] ?? null;
   }
+  inert = false;
+  get childNodes(): (FakeEl | string)[] { return [...this.kids]; }
+  private tall: number | null = null;
+  private room: number | null = null;
+  get scrollHeight(): number { return this.tall ?? 0; }
+  set scrollHeight(v: number) { this.tall = v; }
+  get clientHeight(): number { return this.room ?? this.rect.height; }
+  set clientHeight(v: number) { this.room = v; }
   get offsetWidth(): number { return this.rect.width; }
   get offsetHeight(): number { return this.rect.height; }
   get offsetParent(): FakeEl | null { return this.hidden ? null : this.parent; }
@@ -116,6 +125,7 @@ export class FakeEl {
   }
   remove(): void {
     if (!this.parent) return;
+    for (const n of [this, ...this.querySelectorAll("dialog")]) n.modal = false;   // as in a browser: still open, and no close event
     this.parent.kids = this.parent.kids.filter((k) => k !== this);
     this.parent = null;
   }
@@ -173,8 +183,9 @@ export class FakeEl {
   /** The node's scroll-margin-top at each of those calls. */
   readonly scrollMargins: string[] = [];
   scrollIntoView(options?: unknown): void { this.scrolls.push(options ?? null); this.scrollMargins.push(this.style["scrollMarginTop"] ?? ""); }
-  showModal(): void { this.open = true; }
-  close(): void { if (!this.open) return; this.open = false; this.dispatchEvent(new FakeEvent("close")); }
+  modal = false;
+  showModal(): void { if (this.open && !this.modal) throw new Error("InvalidStateError: the dialog is open and not modal"); this.open = this.modal = true; }
+  close(): void { if (!this.open) return; this.open = this.modal = false; this.dispatchEvent(new FakeEvent("close")); }
 
   matches(selector: string): boolean { return selector.split(",").some((s) => matchComplex(this, s.trim())); }
   closest(selector: string): FakeEl | null {
@@ -234,10 +245,13 @@ function matchComplex(n: FakeEl, sel: string, scope?: FakeEl): boolean {
 
 class FakeDocument {
   body = new FakeEl("body");
+  documentElement = { clientWidth: 360 };
   activeElement: FakeEl | null = null;
   /** What elementFromPoint answers: a test points it at the node under the pointer. */
   under: FakeEl | null = null;
   private readonly on = new Map<string, { f: Listener; capture: boolean }[]>();
+  /** A page of a test gone by must not answer this one's events. */
+  forget(): void { this.on.clear(); }
   createElement(tag: string): FakeEl { return new FakeEl(tag); }
   createElementNS(_ns: string, tag: string): FakeEl { return new FakeEl(tag); }
   addEventListener(type: string, f: Listener, opts?: boolean | { capture?: boolean }): void {
@@ -260,6 +274,7 @@ class FakeDocument {
 export const fakeDocument = new FakeDocument();
 
 export function install(): void {
+  if (typeof ResizeObserver === "undefined") Object.assign(globalThis, { ResizeObserver: class { observe(): void { /* no layout here */ } disconnect(): void { /* nor kept */ } } });
   const store = new Map<string, string>();
   const sessionStorage = {
     getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => { store.set(k, v); },
@@ -283,7 +298,7 @@ export function install(): void {
     },
   };
   // getComputedStyle answers a node's own inline overflow-y: nothing cascades here
-  const win = { addEventListener: (type: string, f: Listener) => { if (type === "popstate") popstate.push(f); }, matchMedia: () => ({ matches: false, addEventListener: () => {} }), setTimeout, clearTimeout,
+  const win = { innerWidth: 360, innerHeight: 740, requestAnimationFrame: (f: () => void) => setTimeout(f, 0), addEventListener: (type: string, f: Listener) => { if (type === "popstate") popstate.push(f); }, matchMedia: () => ({ matches: false, addEventListener: () => {} }), setTimeout, clearTimeout,
     setInterval: () => 0, clearInterval: () => undefined,   // nothing ticks unless a test says so
     scrollY: 0, scrollTo: (_x: number, y: number) => { win.scrollY = y; },
     getComputedStyle: (n: FakeEl) => ({ overflowY: n.style["overflowY"] ?? "" }) };

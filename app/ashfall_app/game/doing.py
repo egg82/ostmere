@@ -17,7 +17,7 @@ from ..economy.hands.cut_in import line_held
 from ..economy.hands.mixes import retired_in, shares_of
 from ..economy.hands.people import crews_now, in_town
 from ..economy.skills.tops import lift_of
-from ..economy.stages import between, finished, taps
+from ..economy.stages import between, finished, mixable, taps
 from ..economy.state import CardShare, Mix, MixShare, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, Rule, SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShare, TapRule, Until
 from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
@@ -195,7 +195,7 @@ def _mix(catalogue: Catalogue, town: Town, action: SaveMix) -> Change | Refusal:
     for part in action.parts:
         if isinstance(part, CardShare) and part.card not in kept:
             card = catalogue.cards.get(part.card)
-            if card is None or card.passes or finished(state_of(town.economy, card.id), card) or not town.facts.holds(card.when):
+            if card is None or not mixable(state_of(town.economy, card.id), card) or not town.facts.holds(card.when):
                 return Refusal(Why.GONE)
     return orders.MixSaved(Mix(action.mix, name, action.parts))
 

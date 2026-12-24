@@ -4,6 +4,7 @@ import { rateWriter } from "../head/rates";
 import { heldAt, itemsHeld } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
+import { realStores } from "../shell/parts";
 import { idleOf, keyOf, refOf, WHOLE, type Part, type Ref } from "./shares";
 
 type Preview = Wire["Preview"];
@@ -38,7 +39,7 @@ function untilText(ctx: ScreenContext, store: View["stores"][number], s: Moving,
 
 /** Every store with a rate, those that the edit changes first. */
 export function storeLines(ctx: ScreenContext, view: View, after: Preview | null): StoreLine[] {
-  const lines = view.stores.filter((s) => s.rated).map((s): StoreLine => {
+  const lines = realStores(view).map((s): StoreLine => {
     if (!s.now) return { id: s.store, name: s.name, now: ctx.word("not_counted"), after: null, until: "", way: "uncounted", changed: false };
     const then = after?.stores_after.find((a) => a.store === s.store);
     const was: Moving = { rate: s.now.rate, fills_at: s.fills_at, empties_at: s.empties_at, untimed: s.untimed };

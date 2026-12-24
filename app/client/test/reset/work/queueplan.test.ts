@@ -1,4 +1,4 @@
-// The work page's "+ Plan": a mix picked, what it could be ended by and when each lands, and the pick put at the queue's end.
+// "+ Plan" in a mix's page: a mix picked, what it could be ended by and when each lands, and the pick put at the queue's end.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import type { FakeEl } from "../../fake-dom";
@@ -42,6 +42,9 @@ const open = async (change: (v: Wire["View"]) => Wire["View"] = start): Promise<
     };
   });
   await as(p, change);
+  one(p, ".to-day").click();
+  await wait(5);
+  asked.length = 0;
   return p;
 };
 

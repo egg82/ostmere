@@ -1,21 +1,18 @@
-// A place's page (SC32), one for every place: its picture, the line that reaches it, who is there, its stores and counts, its
-// cards and the answers that can still be changed there. One that is finished says what it became and keeps what happened (SC33).
-import { el, keyed, place, rekey, setText } from "../../ui/dom";
+// A place's page (SC32), one for every place: its picture, the line that reaches it, its stores and counts, the
+// answers that can still be changed there, who is there and its cards. One that is finished says what it became and keeps what happened (SC33).
+import { el, place as put, rekey, setText } from "../../ui/dom";
 import { StoreGroup } from "../head/stores";
-import { dayName } from "../mixes/entry";
-import { partOpen } from "../shell/parts";
 import { changeableCard, changeableOn } from "../questions/changeable";
 import type { Screen, ScreenContext, View } from "../shell/screen";
+import { realStores } from "../shell/parts";
 import { CardRow } from "../work/card";
 import { Looked } from "../work/looked";
-import { Still } from "../work/press";
 import { Looking } from "./looking";
 import { personRow } from "./person";
 import { SkillList } from "./skills";
+import { TOWN } from "./town";
 import { Townsfolk } from "./townsfolk";
 
-/** The id the town's page goes by. */
-export const TOWN = "town";
 const TICK_MS = 30_000;
 
 type Place = View["places"][number];
@@ -41,7 +38,6 @@ class PlacePage implements Screen {
   private readonly title = el("h1", "screen-title");
   private readonly became = el("p", "place-became");
   private readonly picture: Looking;
-  private readonly days = el("div", "place-days");
   private readonly counts = el("ul", "place-counts");
   private readonly way = section("way_there");
   private readonly past = section("past_here");
@@ -53,25 +49,21 @@ class PlacePage implements Screen {
   private readonly cardList = el("ul", "card-list");
   private readonly looked: Looked;
   private rows = new Map<string, CardRow>();
-  private buttons = new Map<string, { node: HTMLButtonElement }>();
   private shown: View | null = null;
-  private readonly still: Still;
   private readonly townsfolk: Townsfolk | null;
   private readonly skills: SkillList | null;
 
-  constructor(private readonly ctx: ScreenContext, private readonly id: string, private readonly toDay?: (owner: string) => void) {
+  constructor(private readonly ctx: ScreenContext, readonly place: string, toDay?: (owner: string) => void) {
     this.picture = new Looking(ctx);
     this.storeGroup = new StoreGroup(ctx);
     this.looked = new Looked(ctx);
-    this.still = new Still(ctx.press, () => { if (this.shown) this.drawDays(this.shown); });
-    this.townsfolk = id === TOWN ? new Townsfolk(ctx, TOWN) : null;
-    this.skills = id === TOWN ? new SkillList(ctx) : null;
+    this.townsfolk = place === TOWN ? new Townsfolk(ctx, TOWN, toDay) : null;
+    this.skills = place === TOWN ? new SkillList(ctx) : null;
     this.stores.body.className = "stores-panel";
     this.stores.body.append(this.storeGroup.node);
     this.cards.body.append(this.cardList);
-    this.node.append(this.title, this.became, this.picture.node, this.way.box, this.days, this.past.box, this.people.box,
-      this.stores.box, this.counts, this.cards.box, this.decided.box);
-    if (this.skills) this.stores.box.after(this.skills.node);
+    this.node.append(this.title, this.became, this.picture.node, this.way.box, this.past.box, this.stores.box, this.counts,
+      ...(this.skills ? [this.people.box, this.skills.node, this.decided.box] : [this.decided.box, this.people.box]), this.cards.box);
     window.setTimeout(this.tick, TICK_MS);
   }
 
@@ -86,12 +78,11 @@ class PlacePage implements Screen {
 
   draw(view: View): void {
     this.shown = view;
-    const { ctx, id } = this;
+    const { ctx, place: id } = this;
     const at = view.places.find((p) => p.place === id);
     this.drawHead(view, at);
-    this.drawDays(view);
     this.drawPeople(view, at);
-    const held = view.stores.filter((s) => (s.at_place?.id ?? TOWN) === id);
+    const held = realStores(view).filter((s) => (s.at_place?.id ?? TOWN) === id);
     this.storeGroup.draw("", false, held, view);
     this.part(this.stores, held.length > 0);
     this.skills?.draw(view);
@@ -110,7 +101,7 @@ class PlacePage implements Screen {
   }
 
   private drawHead(view: View, at: Place | undefined): void {
-    const { ctx, id, way, past } = this;
+    const { ctx, place: id, way, past } = this;
     setText(this.title, id === TOWN ? view.town : at?.name ?? "");
     if (at && ctx.fresh.marked(id, at.new)) this.title.append(" ", el("span", "news", ctx.word("new_entry")));
     setText(this.became, at?.became ?? "");
@@ -132,43 +123,25 @@ class PlacePage implements Screen {
       this.part(this.people, view.people.length > 0);
       return;
     }
-    const there = view.people.filter((p) => p.at_place?.id === this.id);
+    const there = view.people.filter((p) => p.at_place?.id === this.place);
     const list = el("ul", "place-people");
     list.append(...there.map((p) => personRow(this.ctx, view, p)));
     this.people.body.replaceChildren(there.length > 0 ? list : el("p", "nobody", this.ctx.word("nobody_here")));
     this.part(this.people, there.length > 0 || !at?.became);
   }
 
-  /** The other people's days, a tap from the town (SC1). */
-  private drawDays(view: View): void {
-    const others = this.toDay && partOpen(view, "mix") ? view.days.slice(1) : [];
-    this.buttons = keyed(this.days, others, (d) => d.owner, this.buttons, (d) => {
-      const button = el("button", "quiet-button to-person");
-      button.type = "button";
-      button.dataset["owner"] = d.owner;
-      button.addEventListener("click", () => { this.toDay?.(d.owner); });
-      return { node: button };
-    });
-    const food = this.still.say(new Map(others.map((d) => [d.owner, d.doing ?? ""])));
-    for (const d of others) {
-      const node = this.buttons.get(d.owner)!.node, said = food.get(d.owner)!;
-      const shape = JSON.stringify([dayName(this.ctx, d), said]);
-      if (node.dataset["shape"] === shape) continue;
-      node.dataset["shape"] = shape;
-      node.replaceChildren(dayName(this.ctx, d), ...(said ? [el("span", "person-does", said)] : []));
-    }
-    this.days.hidden = others.length === 0;
-  }
-
+  /** The town's are only those that send a party: the rest of its cards are on the work page. */
   private drawCards(view: View): void {
     const { looked } = this;
-    const mine = view.cards.filter((c) => c.at_place?.id === this.id);
-    const next = rekey(mine, (c) => c.card, this.rows, (c) => new CardRow(this.ctx, looked, c.card, this.id));
+    const mine = view.cards.filter((c) => c.at_place?.id === this.place && (this.place !== TOWN || c.most > 0));
+    // a dialog taken off the page tells nobody it closed, and its layer would swallow the next Back
+    for (const [id, row] of this.rows) if (!mine.some((c) => c.card === id)) row.shut();
+    const next = rekey(mine, (c) => c.card, this.rows, (c) => new CardRow(this.ctx, looked, c.card, this.place));
     for (const [key, row] of this.rows) if (!next.has(key)) looked.drop(row.top);
     for (const [key, row] of next) if (!this.rows.has(key)) looked.follow(row.top);
     this.rows = next;
     looked.take(mine, view.opened !== null);
-    place(this.cardList, mine.map((c) => next.get(c.card)!.node));
+    put(this.cardList, mine.map((c) => next.get(c.card)!.node));
     for (const c of mine) next.get(c.card)!.draw(c, view);
     this.part(this.cards, mine.length > 0);
   }

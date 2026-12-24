@@ -2,20 +2,20 @@
 import assert from "node:assert/strict";
 import type { Reply } from "../../../src/reset/shell/server";
 import type { FakeEl } from "../../fake-dom";
-import { page, wait } from "../page";
+import { openSheetOf, page, wait } from "../page";
 
 let answer: (got: Reply) => void = () => undefined;
 const p = await page(["quiet"], (server) => {
   server.act = () => new Promise((done) => { answer = done; });
 });
 const inBody = (n: FakeEl | null): boolean => n !== null && (n.className === "card-body" || inBody(n.parent));
-const row = p.root.querySelectorAll(".work-card").find((r) => r.querySelector(".card-head")!.dataset["card"] === "c01")!;
-const head = row.querySelector(".card-head")!;
-const said = (): FakeEl[] => row.querySelectorAll(".refused").filter((n) => n.textContent !== "");
+const row = p.root.querySelectorAll(".work-card").find((r) => r.querySelector(".card-more")!.dataset["card"] === "c01")!;
+const head = row.querySelector(".card-more")!;
+const said = (): FakeEl[] => p.root.querySelectorAll(".refused").filter((n) => n.textContent !== "");
 
 head.click();
-row.querySelector(".card-tap .main-button")!.click();
-head.click();   // closed with the answer still to come
+openSheetOf(p).querySelector(".card-start .main-button")!.click();
+openSheetOf(p).querySelector(".sheet-actions button")!.click();   // closed with the answer still to come
 await wait();
 answer({ kind: "refused", why: "greyed", blocked: null, cannot_go: [], view: null });
 await wait(20);
@@ -24,7 +24,7 @@ assert.equal(inBody(said()[0]!), false, "it is said inside the closed card, wher
 
 head.click();
 assert.equal(said().length, 1);
-assert.equal(said()[0]!.parent!.className, "card-tap", "open again, it stands by its button");
+assert.equal(said()[0]!.parent!.className, "card-start", "open again, it stands by its button");
 
 // one read while the card was open stays with the card
 head.click();

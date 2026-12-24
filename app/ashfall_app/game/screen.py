@@ -1,7 +1,7 @@
 """What a visit's page is given to draw, worked out from a save by `game.api.view`. Amounts are engine units and times are
 seconds since the save began, unless a field says otherwise."""
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from ..design.effects import Target
 from ..design.ids import BillId, ConsumerId, EffectId, PlaceId, StateId
@@ -12,7 +12,7 @@ from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
 from .told import CampView, ComingView, EndedView, EndView, FeltView, HomeSpoken, Link, NoteView, OpenView, PartView, SceneView, SeasonView, Spoken, TalkSpoken
-from .views.choices import CardView, QuestionView
+from .views.choices import Asked, CardView, QuestionView
 from .work import DayView, GuardView, Named, QueueView, ScreenView
 
 
@@ -178,6 +178,8 @@ class View:
     greyed_mixes: Mapping[MixId, CardId]
     """Each with the retired card it holds (SC43)."""
     felt: tuple[FeltView, ...] = ()
+    halves: Mapping[CardId, tuple[Asked, ...]] = field(default_factory=dict[CardId, tuple[Asked, ...]])
+    """The need lines that `names` holds for a card, each apart."""
     camp: CampView | None = None
     """In the sheets' order. `needs` is what places need, and these are the player's own."""
     coming: ComingView | None = None

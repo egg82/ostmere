@@ -2,6 +2,7 @@
 import type { Wire } from "../../../api/reset";
 import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
 import { itemsSet } from "../../shell/amounts";
+import { realStores } from "../../shell/parts";
 import type { ScreenContext, View } from "../../shell/screen";
 import type { WordId } from "../../shell/words";
 import { leveled, units, type Rule, type StoreRule } from "./ruleset";
@@ -17,7 +18,7 @@ function uses(view: View, day: Wire["Day"]): Choice[] {
   return [...view.mixes.map((m) => ({ value: `mix ${m.mix}`, text: m.name })), ...taps.map((c) => ({ value: `tap ${c.card}`, text: c.name }))];
 }
 
-export const canMake = (view: View, day: Wire["Day"]): boolean => view.stores.length > 0 && uses(view, day).length > 0;
+export const canMake = (view: View, day: Wire["Day"]): boolean => realStores(view).length > 0 && uses(view, day).length > 0;
 
 /** The list with the new rule in it: after an "otherwise" rule it would never hold. */
 function placed(rules: readonly Rule[], rule: Rule): Rule[] {
@@ -140,7 +141,7 @@ export function newRule(ctx: ScreenContext, send: (rules: Rule[]) => void): NewR
     if (!room) { setText(full, ctx.word("rules_full")); return; }
     if (!shown) { setText(open, ctx.word("new_rule")); return; }
     setText(how, ctx.word("rules_how"));
-    store.draw(ctx.word("heading/rule_when"), view.stores.map((s) => ({ value: s.store, text: s.name })));
+    store.draw(ctx.word("heading/rule_when"), realStores(view).map((s) => ({ value: s.store, text: s.name })));
     side.draw(ctx.word("heading/rule_when"), [{ value: "under", text: ctx.word("rule_falls") }, { value: "over", text: ctx.word("rule_reaches") }]);
     levels.draw(ctx, side.value() === "over");
     use.draw(ctx.word("heading/rule_run"), uses(view, day));

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
-import { page, payload, type Page } from "../page";
+import { page, payload, type Page, pressed, set, upNote } from "../page";
 
 type View = Wire["View"];
 const base = payload<Wire["Shown"]>("first_day").view;
@@ -22,21 +22,32 @@ const up = (p: Page, s: string): boolean => p.root.querySelectorAll(s).some((n: 
 });
 const seen = (p: Page) => ({
   mix: up(p, ".to-day"), stores: up(p, '.head-tile[data-card="stores"]'), book: up(p, '.tab[data-tab="book"]'),
-  way: up(p, ".goal-line.goes"), note: up(p, '.note[data-note="nt1"]'),
+  way: up(p, ".goal-line.goes"),
 });
+/** The note in the one box: by the stores' tile, and on the home screen while there are no stores yet. */
+const noted = async (at: ".head-tiles" | ".home-notes"): Promise<void> => {
+  for (const n of p.root.querySelectorAll(".head-tiles, .home-notes")) n.rect = { left: 0, top: 0, width: 0, height: 0, right: 0, bottom: 0 };
+  set(p, at, 10, 100, 340, at === ".home-notes" ? 0 : 40);
+  await pressed();
+  assert.equal(upNote(), "nt1", `no note by ${at}`);
+};
 
 const p = await page(["quiet"]);
 take(p, at([]));
-assert.deepEqual(seen(p), { mix: false, stores: false, book: false, way: false, note: true }, "nothing open");
+assert.deepEqual(seen(p), { mix: false, stores: false, book: false, way: false }, "nothing open");
+await noted(".home-notes");
 assert.ok(up(p, '.tab[data-tab="work"]') && up(p, '.tab[data-tab="town"]'));
 take(p, at(["mix"]));
-assert.deepEqual(seen(p), { mix: true, stores: false, book: false, way: false, note: true }, "the mix alone");
+assert.deepEqual(seen(p), { mix: true, stores: false, book: false, way: false }, "the mix alone");
+await noted(".home-notes");
 take(p, at(["mix", "ledger"]));
-assert.deepEqual(seen(p), { mix: true, stores: true, book: false, way: true, note: true }, "the mix and the ledger");
+assert.deepEqual(seen(p), { mix: true, stores: true, book: false, way: true }, "the mix and the ledger");
+await noted(".head-tiles");
 take(p, at(["mix", "ledger", "book"]));
 assert.ok(seen(p).book);
 take(p, at(null));
-assert.deepEqual(seen(p), { mix: true, stores: true, book: true, way: true, note: true }, "the opening is over");
+assert.deepEqual(seen(p), { mix: true, stores: true, book: true, way: true }, "the opening is over");
+await noted(".head-tiles");
 
 // as today's page: once there is a mix or a rule, the mix is in
 take(p, at([], { mixes: base.mixes }));

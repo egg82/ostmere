@@ -1,5 +1,6 @@
 // The party board on an open card (SC27 to SC29): everybody who could go, the odds for the party as it is picked, and beside each other
 // name the odds with that person along. It opens with the usual party picked, so sending them is one tap.
+import { scrollPageBy } from "../frame/scroll";
 import type { Wire } from "../../api/reset";
 import { el, pulse, setText, tapFeedback } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
@@ -117,7 +118,7 @@ class Board implements Part {
   /** By keyboard the browser scrolls to whoever has focus, but doesn't know that the foot is over the list. */
   private clear(at: HTMLElement): void {
     const under = at.getBoundingClientRect().bottom - this.foot.node.getBoundingClientRect().top;
-    if (under > 0 && at.matches(":focus-visible")) window.scrollBy(0, under + 8);
+    if (under > 0 && at.matches(":focus-visible")) scrollPageBy(under + 8);
   }
 
   private tapped(id: string): void {

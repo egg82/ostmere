@@ -973,6 +973,14 @@
             "title": "Unmet",
             "type": "array"
           },
+          "halves": {
+            "description": "`unmet`, each apart, in its order.",
+            "items": {
+              "$ref": "#/components/schemas/Need"
+            },
+            "title": "Halves",
+            "type": "array"
+          },
           "short": {
             "description": "What is missing, and how much of it.",
             "items": {
@@ -993,6 +1001,7 @@
         "required": [
           "reason",
           "unmet",
+          "halves",
           "short",
           "waits_for"
         ],
@@ -1083,9 +1092,11 @@
       },
       "BookPart": {
         "enum": [
-          "journal",
-          "people",
           "happened",
+          "journal",
+          "done",
+          "people",
+          "notes",
           "waiting",
           "long_work"
         ],
@@ -1297,6 +1308,17 @@
             "title": "Paragraphs",
             "type": "array"
           },
+          "upside": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What it is good for, in one short line for under its name. Not among `paragraphs`. Null: it has none."
+          },
           "at_place": {
             "anyOf": [
               {
@@ -1499,6 +1521,22 @@
             ],
             "description": "To the skill's row, where `unmet_need` asks for a level of one."
           },
+          "unmet_halves": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Need"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`unmet_need`, apart."
+          },
+          "mixable": {
+            "description": "save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it.",
+            "title": "Mixable",
+            "type": "boolean"
+          },
           "queue_as": {
             "anyOf": [
               {
@@ -1554,6 +1592,7 @@
           "card",
           "name",
           "paragraphs",
+          "upside",
           "at_place",
           "group",
           "changes",
@@ -1578,6 +1617,8 @@
           "blocked",
           "unmet_need",
           "unmet_link",
+          "unmet_halves",
+          "mixable",
           "queue_as",
           "glows",
           "opens_at",
@@ -1686,6 +1727,29 @@
           "own_words"
         ],
         "title": "CatchingUp",
+        "type": "object"
+      },
+      "Cause": {
+        "additionalProperties": false,
+        "properties": {
+          "to": {
+            "$ref": "#/components/schemas/LinkTo",
+            "description": "`card`, or `question` for an answer to it."
+          },
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "words": {
+            "$ref": "#/components/schemas/Words",
+            "description": "The card's name or the answer's button, as the line was said."
+          }
+        },
+        "required": [
+          "to",
+          "id",
+          "words"
+        ],
+        "title": "Cause",
         "type": "object"
       },
       "Chance": {
@@ -1946,6 +2010,18 @@
             "title": "Passed",
             "type": "array"
           },
+          "rule_on": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The position in `rules`, from 0, of the one that sets what runs now. Null: none does.",
+            "title": "Rule On"
+          },
           "full": {
             "items": {
               "$ref": "#/components/schemas/Waste"
@@ -1973,6 +2049,7 @@
           "running",
           "rules",
           "passed",
+          "rule_on",
           "full",
           "doing"
         ],
@@ -2009,6 +2086,101 @@
         "title": "DayBar",
         "type": "object"
       },
+      "DayLine": {
+        "additionalProperties": false,
+        "description": "A line of the chronicle.",
+        "properties": {
+          "line": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "text": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "voice": {
+            "$ref": "#/components/schemas/Voice"
+          },
+          "person": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The speaker, for `person` alone."
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the speaker is called as this is said. It can change within a scene."
+          },
+          "face": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "struck": {
+            "description": "Drawn struck through, and a screen reader is told so.",
+            "title": "Struck",
+            "type": "boolean"
+          },
+          "tap": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TapOn"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: any tap goes on. \"Show the rest\" stops here otherwise."
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "title": "Links",
+            "type": "array"
+          },
+          "brought_by": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Cause"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What brought it. Null: no card or answer did, or it is from before that was kept."
+          }
+        },
+        "required": [
+          "line",
+          "text",
+          "voice",
+          "person",
+          "name",
+          "face",
+          "struck",
+          "tap",
+          "links",
+          "brought_by"
+        ],
+        "title": "DayLine",
+        "type": "object"
+      },
       "DayRequest": {
         "additionalProperties": false,
         "properties": {
@@ -2035,18 +2207,18 @@
           "page_id": {
             "$ref": "#/components/schemas/Id"
           },
-          "lines": {
+          "said": {
             "items": {
-              "$ref": "#/components/schemas/Line"
+              "$ref": "#/components/schemas/DayLine"
             },
-            "title": "Lines",
+            "title": "Said",
             "type": "array"
           }
         },
         "required": [
           "kind",
           "page_id",
-          "lines"
+          "said"
         ],
         "title": "DayShown",
         "type": "object"
@@ -3172,6 +3344,34 @@
         "title": "Motion",
         "type": "object"
       },
+      "Need": {
+        "additionalProperties": false,
+        "description": "One need as its two halves, so that the page can set the number off.",
+        "properties": {
+          "asked": {
+            "$ref": "#/components/schemas/Words",
+            "description": "The need's line without what there is."
+          },
+          "have": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What there is towards it: a level, a count of stages or of items. Null: a clock, which counts nothing.",
+            "title": "Have"
+          }
+        },
+        "required": [
+          "asked",
+          "have"
+        ],
+        "title": "Need",
+        "type": "object"
+      },
       "NeedBar": {
         "additionalProperties": false,
         "description": "What one place has of what it needs.",
@@ -3415,7 +3615,8 @@
           "mix",
           "ring",
           "ledger",
-          "craft"
+          "craft",
+          "keeps_going"
         ],
         "title": "PagePart",
         "type": "string"

@@ -11,7 +11,7 @@ import { Saying } from "./saying";
 const FIRST_LINE_MS = 60;
 
 export function hasPlay(view: View, past: ReadonlySet<string>, fits: ScreenContext["fits"]): boolean {
-  return playOf(view, past, (e) => fits(view, [e])) !== null;
+  return playOf(view, past, (ends) => fits(view, ends)) !== null;
 }
 
 export function sceneScreen(ctx: ScreenContext, past: Set<string>): Screen {
@@ -51,7 +51,7 @@ class SceneScreen implements Screen {
   }
 
   draw(view: View): void {
-    const play = playOf(view, this.past, (e) => this.ctx.fits(view, [e]));
+    const play = playOf(view, this.past, (ends) => this.ctx.fits(view, ends));
     if (!play || play.key === this.play?.key) return;
     this.play = play;
     this.view = view;

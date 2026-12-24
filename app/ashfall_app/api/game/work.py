@@ -19,6 +19,15 @@ class Section(Wire):
     text: Words
 
 
+class Need(Wire):
+    """One need as its two halves, so that the page can set the number off."""
+
+    asked: Words
+    """The need's line without what there is."""
+    have: int | None
+    """What there is towards it: a level, a count of stages or of items. Null: a clock, which counts nothing."""
+
+
 class Block(Wire):
     """Why something can't be done now. At least one of the three is given, but on an answer that stands and has nothing to say why."""
 
@@ -26,6 +35,8 @@ class Block(Wire):
     """The written reason."""
     unmet: list[Words]
     """A line for each need a card of the opening still waits for, in the order to draw them. Else empty."""
+    halves: list[Need]
+    """`unmet`, each apart, in its order."""
     short: list[Amount]
     """What is missing, and how much of it."""
     waits_for: list[Wait]
@@ -169,6 +180,8 @@ class Card(Wire):
     card: Id
     name: Words
     paragraphs: list[Words]
+    upside: Words | None
+    """What it is good for, in one short line for under its name. Not among `paragraphs`. Null: it has none."""
     at_place: Thing | None
     """Null: its place has no page yet, so no name."""
     group: CardGroup | None
@@ -212,6 +225,10 @@ class Card(Wire):
     """The first unmet need of the next stage, for `matters` "need". Null: none, or none that has words."""
     unmet_link: Link | None
     """To the skill's row, where `unmet_need` asks for a level of one."""
+    unmet_halves: Need | None
+    """`unmet_need`, apart."""
+    mixable: bool
+    """save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it."""
     queue_as: Queueing | None
     """What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither."""
     glows: bool

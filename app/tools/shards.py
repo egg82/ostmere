@@ -16,7 +16,8 @@ from itertools import combinations
 SHARDS = "abcdef"
 A_PATHS = ("tests/saves", "tests/web")
 A_LEAVES = ("tests/saves/catching_up",)   # under A_PATHS but shard D's
-C_PATHS = ("tests/rules", "tests/harness", "tests/api/wire")
+F_LEAVES = ("tests/game/ahead", "tests/game/bill", "tests/game/pictured", "tests/game/shown")   # under F_PATHS but shard C's
+C_PATHS = ("tests/rules", "tests/harness", "tests/api/wire", *F_LEAVES)
 D_PATHS = ("tests/saves/catching_up", "tests/api_contract", "tests/reminders", "tests/db", "tests/accounts")
 E_PATHS = ("tests/design", "tests/economy", "tests/story", "tests/api/reset")
 F_PATHS = ("tests/game",)
@@ -36,7 +37,7 @@ def shard_args(shard: str) -> list[str]:
     if shard == "e":
         return list(E_PATHS)
     if shard == "f":
-        return list(F_PATHS)
+        return [*F_PATHS, *(f"--ignore={path}" for path in F_LEAVES)]
     raise SystemExit(f"unknown shard {shard!r}: a, b, c, d, e or f")
 
 

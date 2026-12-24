@@ -295,6 +295,11 @@ export interface components {
              */
             unmet: components["schemas"]["Words"][];
             /**
+             * Halves
+             * @description `unmet`, each apart, in its order.
+             */
+            halves: components["schemas"]["Need"][];
+            /**
              * Short
              * @description What is missing, and how much of it.
              */
@@ -340,7 +345,7 @@ export interface components {
          * BookPart
          * @enum {string}
          */
-        BookPart: "journal" | "people" | "happened" | "waiting" | "long_work";
+        BookPart: "happened" | "journal" | "done" | "people" | "notes" | "waiting" | "long_work";
         BookReply: components["schemas"]["BookShown"] | components["schemas"]["CatchingUp"];
         /**
          * BookShown
@@ -409,6 +414,8 @@ export interface components {
             name: components["schemas"]["Words"];
             /** Paragraphs */
             paragraphs: components["schemas"]["Words"][];
+            /** @description What it is good for, in one short line for under its name. Not among `paragraphs`. Null: it has none. */
+            upside: components["schemas"]["Words"] | null;
             /** @description Null: its place has no page yet, so no name. */
             at_place: components["schemas"]["Thing"] | null;
             /** @description Null: it is on its place's page alone. */
@@ -482,6 +489,13 @@ export interface components {
             unmet_need: components["schemas"]["Words"] | null;
             /** @description To the skill's row, where `unmet_need` asks for a level of one. */
             unmet_link: components["schemas"]["Link"] | null;
+            /** @description `unmet_need`, apart. */
+            unmet_halves: components["schemas"]["Need"] | null;
+            /**
+             * Mixable
+             * @description save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it.
+             */
+            mixable: boolean;
             /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
             queue_as: components["schemas"]["Queueing"] | null;
             /**
@@ -550,6 +564,14 @@ export interface components {
              * @description What the page says meanwhile: there may be no view yet to have them from.
              */
             own_words: components["schemas"]["Word"][];
+        };
+        /** Cause */
+        Cause: {
+            /** @description `card`, or `question` for an answer to it. */
+            to: components["schemas"]["LinkTo"];
+            id: components["schemas"]["Id"];
+            /** @description The card's name or the answer's button, as the line was said. */
+            words: components["schemas"]["Words"];
         };
         /** Chance */
         Chance: {
@@ -648,6 +670,11 @@ export interface components {
              * @description The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run.
              */
             passed: number[];
+            /**
+             * Rule On
+             * @description The position in `rules`, from 0, of the one that sets what runs now. Null: none does.
+             */
+            rule_on: number | null;
             /** Full */
             full: components["schemas"]["Waste"][];
             /** @description Not null while the pot is dry and they are getting food: said in place of what they usually do. */
@@ -662,6 +689,31 @@ export interface components {
             claims: components["schemas"]["Claim"][];
             /** @description Null until the game shows it. */
             hands: components["schemas"]["Hands"] | null;
+        };
+        /**
+         * DayLine
+         * @description A line of the chronicle.
+         */
+        DayLine: {
+            line: components["schemas"]["Id"];
+            text: components["schemas"]["Words"];
+            voice: components["schemas"]["Voice"];
+            /** @description The speaker, for `person` alone. */
+            person: components["schemas"]["Id"] | null;
+            /** @description What the speaker is called as this is said. It can change within a scene. */
+            name: components["schemas"]["Words"] | null;
+            face: components["schemas"]["Id"] | null;
+            /**
+             * Struck
+             * @description Drawn struck through, and a screen reader is told so.
+             */
+            struck: boolean;
+            /** @description Null: any tap goes on. "Show the rest" stops here otherwise. */
+            tap: components["schemas"]["TapOn"] | null;
+            /** Links */
+            links: components["schemas"]["Link"][];
+            /** @description What brought it. Null: no card or answer did, or it is from before that was kept. */
+            brought_by: components["schemas"]["Cause"] | null;
         };
         /** DayRequest */
         DayRequest: {
@@ -679,8 +731,8 @@ export interface components {
              */
             kind: "day";
             page_id: components["schemas"]["Id"];
-            /** Lines */
-            lines: components["schemas"]["Line"][];
+            /** Said */
+            said: components["schemas"]["DayLine"][];
         };
         /**
          * DeleteMix
@@ -1077,6 +1129,19 @@ export interface components {
             limit: components["schemas"]["Units"] | null;
         };
         /**
+         * Need
+         * @description One need as its two halves, so that the page can set the number off.
+         */
+        Need: {
+            /** @description The need's line without what there is. */
+            asked: components["schemas"]["Words"];
+            /**
+             * Have
+             * @description What there is towards it: a level, a count of stages or of items. Null: a clock, which counts nothing.
+             */
+            have: number | null;
+        };
+        /**
          * NeedBar
          * @description What one place has of what it needs.
          */
@@ -1173,7 +1238,7 @@ export interface components {
          * @description A part of the page, by the id of the opening's `screen` record that says when it opens.
          * @enum {string}
          */
-        PagePart: "book" | "mix" | "ring" | "ledger" | "craft";
+        PagePart: "book" | "mix" | "ring" | "ledger" | "craft" | "keeps_going";
         Part: components["schemas"]["CardPart"] | components["schemas"]["MixPart"];
         /**
          * Party

@@ -1,0 +1,11 @@
+import { el } from "../../ui/dom";
+import type { ScreenContext } from "../shell/screen";
+
+/** The small Dismiss at the top right corner of what it takes away. */
+export function cross(ctx: ScreenContext, off: () => void): HTMLButtonElement {
+  const button = el("button", "cross", "\u2715");
+  button.type = "button";
+  button.setAttribute("aria-label", ctx.word("dismiss"));
+  button.addEventListener("click", off);
+  return button;
+}

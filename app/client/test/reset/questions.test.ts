@@ -52,6 +52,23 @@ like(one(p, ".given").textContent, /You chose: Red/);
 one(p, ".foot-bar > .quiet-button").click();
 like(one(p, ".given").textContent, /You chose: Red.*Out of the stores: 4 buttons/);
 
+// answered from the Book, it is told there and not on Tasks
+p = await page(["questions", "book/visit_words", "asked/reply", "asked/answered"]);
+const tabOf = (id: string): FakeEl => one(p, `.tab[data-tab="${id}"]`);
+tabOf("book").click();
+await until(() => p.root.querySelector('.book-part[data-part="waiting"]') !== null);
+one(p, '.book-part[data-part="waiting"]').click();
+one(p, '.waiting-list [data-question="q1"]').click();
+pick(p, "a1").click(); p.main().click();
+await until(() => p.lines().length > 0);
+p.main().click();
+await until(() => p.root.querySelector(".newest .given") !== null);
+assert.equal(tabOf("book").getAttribute("aria-current"), "page");
+assert.equal(one(p, ".newest").hidden, false);
+assert.equal(p.root.querySelectorAll(".newest .question-row").length, 0, "the question's own row is on Tasks alone");
+tabOf("work").click();
+assert.equal(p.root.querySelectorAll(".given").length, 0, "told again on Tasks");
+
 // the save moved on: nothing sent again, the same question with today's numbers, and a new pick to make
 p = await page(["questions", "asked/moved"]);
 one(p, ".all-waiting").click();
@@ -129,9 +146,9 @@ const HIDDEN = "Ask the weathercock";
 const red = shown.view.questions[0]!.answers[0]!;
 const table: [string, Answer["blocked"], ReturnType<typeof caseOf>, string][] = [
   ["Red", null, "open", ""],
-  ["The quay", { reason: "Not while the ladder's at the quay.", short: [], unmet: [], waits_for: [] }, "greyed", "Not while the ladder's at the quay."],
-  ["Green", { reason: null, short: [{ store: "s01", name: "red paint", one: null, units: 1 }], unmet: [], waits_for: [] }, "greyed", "Not enough red paint: 1 more needed"],
-  [HIDDEN, { reason: null, short: [], unmet: [], waits_for: [] }, "hidden", ""],
+  ["The quay", { reason: "Not while the ladder's at the quay.", short: [], unmet: [], halves: [], waits_for: [] }, "greyed", "Not while the ladder's at the quay."],
+  ["Green", { reason: null, short: [{ store: "s01", name: "red paint", one: null, units: 1 }], unmet: [], halves: [], waits_for: [] }, "greyed", "Not enough red paint: 1 more needed"],
+  [HIDDEN, { reason: null, short: [], unmet: [], halves: [], waits_for: [] }, "hidden", ""],
 ];
 const answers = table.map(([button, blocked], i) => ({ ...red, answer: `t${i}`, button, blocked }));
 assert.deepEqual(answers.map(caseOf), table.map((t) => t[2]));

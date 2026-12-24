@@ -1,6 +1,6 @@
 """The words for why somebody, or a whole party, can't go, and for what a card of the opening waits for."""
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from ...design.cards import Card
 from ...design.conditions import Atom, Condition, Fact, Join, Op
@@ -14,6 +14,7 @@ from ...engine.core.ids import CardId, SkillId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..actions import Refusal, Why
 from ..told import Link, LinkTo
+from ..views.choices import Asked
 from ..work import Named
 from .desk import Desk
 from .said import called
@@ -39,6 +40,11 @@ def kept_words(d: Desk, refusals: Iterable[Refusal], short_of: int | None = None
     return out
 
 
+def halves(d: Desk, refusals: Iterable[Refusal]) -> Mapping[CardId, tuple[Asked, ...]]:
+    """The need lines of `kept_words`, each apart, in the same order."""
+    return {r.card: tuple(w.asked for w in waited_on(d, r.card)) for r in refusals if r.card is not None}
+
+
 def _why(by: str) -> Why:
     return next((why for why in OWN if why.value == by), Why.BUSY)
 
@@ -52,8 +58,9 @@ def _word(d: Desk, why: Why, short_of: int | None) -> str:
 
 @dataclass(frozen=True)
 class Waited:
-    """A need's line, and the skill where what it asks for is a level of one."""
+    """A need's line and its halves, and the skill where what it asks for is a level of one."""
     words: str
+    asked: Asked
     skill: SkillId | None = None
 
     def link(self) -> Link | None:
@@ -102,11 +109,10 @@ def _need(d: Desk, part: Condition) -> Waited | None:
         return _skill(d, level)
     if level and level.measures is Measures.STORE and (found := found_at(d, (StoreId(level.of),))):
         return found
-    said = _said(d, part)
-    return None if said is None else Waited(said)
+    return _said(d, part)
 
 
-def _said(d: Desk, part: Condition) -> str | None:
+def _said(d: Desk, part: Condition) -> Waited | None:
     if not isinstance(part, Atom):
         return None
     if part.fact is Fact.DONE:
@@ -160,12 +166,13 @@ def _skill(d: Desk, level: Level) -> Waited | None:
     skill = SkillId(level.of)
     there = reach(d.save.economy.skills.get(skill, NEW), d.catalogue.effects).level
     said = _worded(d, "skill", d.words.own.get(f"skill:{skill}"), int(level.level), there)
-    return None if said is None else Waited(said, skill)
+    return None if said is None else replace(said, skill=skill)
 
 
-def _worded(d: Desk, kind: str, name: str | None, n: int | None = None, have: int | None = None) -> str | None:
+def _worded(d: Desk, kind: str, name: str | None, n: int | None = None, have: int | None = None) -> Waited | None:
     words = d.words.own.get(f"wait:{kind}")
     if words is None or name is None:
         return None
-    said = words.replace("{when}" if kind == "clock" else f"{{{kind}}}", name).replace("{n}", str(n))
-    return said if have is None else said + d.words.own.get("wait:have", "").replace("{have}", str(have))
+    asks = words.replace("{when}" if kind == "clock" else f"{{{kind}}}", name).replace("{n}", str(n))
+    said = asks if have is None else asks + d.words.own.get("wait:have", "").replace("{have}", str(have))
+    return Waited(said, Asked(asks, have))

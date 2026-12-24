@@ -149,7 +149,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   Every price in a line is a blank, so a changed cost never makes a line untrue. A plain number comes out as digits where the game's own voice says it on a card, a button, a goal or a `screen` note, and as words everywhere else: in a scene, in speech, in the journal, in chatter and coming home. At the start of a sentence it is always words. Zero in words is "no", or "none" where the fill says `"zero": "none"` because no noun follows.
   A blank that counts how long a store lasts reckons with what is burned or eaten and what comes in over a whole day, the dark hours included, unless its `from` says it goes by what is in the store. Where the store isn't going down, the fill's `never` is printed in place of the number.
   A blank filled from a rate reads its amount whether or not its `when` holds, because a card shows a price before it's paid.
-- The journal has one page a day, headed `day_page`, its lines in the order they were written and that day's `screen` notes under them. It keeps the words and numbers it was written with, whatever changes later.
+- The journal has one page a day, headed `day_page`, its lines in the order they were written. The `screen` notes aren't in it: they have a page of their own in the Book. It keeps the words and numbers it was written with, whatever changes later.
 
 | Slot | Speaks |
 |---|---|
@@ -402,6 +402,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
   Rates that no line of the bill names, such as `r_sink` and the `r_tend_` rates, go on unchanged, and so does the number of raids a season.
   Every line whose `back` is `pay` counts as paid from then on, so what its `unpaid` turned off, held or cleared comes back. A guard that is `none` stays `none`, and piles that have fallen wait for `piles_again`. What `o_go_on` sets does the same for the near runs and the causeway.
 - A line's name in `ui-words.jsonl` has its `id` and the kind `bill`. A setting may have the same `id`, and a cause whose word changes later has a row for each word, each later one with a `when` of its own, of which the last that holds is shown. No other two rows do. What a rate is `shown_as` has the kind `cause`.
+  A row of the kind `upside` has a card's `id` and says what the card is good for, in at most 40 characters, with no capital and no full stop. It stands on the card's tile (SC23). Every card has one that takes `inputs` and is started from its tile: not a standing card, nor one that asks who goes or has a `setting`, since that opens and says it in full. It tells nothing that the card's own text doesn't. The opening's are in its own files.
   A crew's name is `crew:<id>`, of the kind `crew`. The two with none, `party` and `water_office_clerks`, have no row in the list of days.
 
 ## Rules for writers

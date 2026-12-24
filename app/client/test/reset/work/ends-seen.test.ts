@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { Last } from "../../../src/reset/work/last";
+import { UPRIGHT } from "../../../src/ui/layout";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
 import { page, payload, wait, watching, type Page } from "../page";
 
@@ -20,13 +21,14 @@ const up = async (v: View): Promise<Page> => {
   answer = () => Promise.resolve();
   watching.length = 0;
   return page(["talk/hard"], (s) => {
+    Object.assign(window, { matchMedia: (q: string) => ({ matches: q === UPRIGHT, addEventListener: () => undefined }) });   // where the strip is
     s.open = async () => ({ kind: "view", view: v });
     s.look = (r) => { if (r.talk_ids.length > 0) told.push([...r.talk_ids]); return answer(); };
   });
 };
 /** The observers still on a line's node. */
 const onWords = (): { sees(t: FakeEl): void; node: FakeEl }[] =>
-  watching.flatMap((w) => [...w.on].filter((n) => n.className.includes("said")).map((node) => ({ sees: w.sees, node })));
+  watching.flatMap((w) => [...w.on].filter((n) => n.className.includes("said") || n.className === "strip").map((node) => ({ sees: w.sees, node })));
 const see = async (): Promise<void> => { for (const w of onWords()) w.sees(w.node); await wait(20); };
 const again = async (p: Page, v: View): Promise<void> => { p.held.take({ kind: "view", view: { ...v } }); await wait(20); };
 const visibility = (state: "hidden" | "visible"): void => {

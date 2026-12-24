@@ -82,7 +82,7 @@ assert.equal(running.size, 0, "a countdown runs with the sheet closed");
 assertNoSecret();
 
 // a code refused, or unanswered, says so and offers another
-for (const [code, id] of [["rate_limited", "try_again"], ["network", "no_answer"]] as const) {
+for (const [code, id] of [["rate_limited", "make_limited"], ["network", "no_answer"]] as const) {
   await open((p) => { p.account.makeCode = refused(code); });
   assert.ok(said(".device-code").includes(word(id)));
   button(".device-code", "code_new");
@@ -142,7 +142,7 @@ sheet().close();
 await open((q) => { q.account.makeWords = refused("rate_limited"); });
 button(".device-words", "words_make").click();
 await wait(5);
-assert.ok(said(".device-words").includes(word("try_again")));
+assert.ok(said(".device-words").includes(word("make_limited")));
 assert.equal(button(".device-words", "words_make").disabled, false);
 sheet().close();
 await open((q) => { q.account.me = refused("network"); });

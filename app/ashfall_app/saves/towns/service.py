@@ -21,7 +21,7 @@ from ...game.actions import Action, Refusal, Why
 from ...game.save import Save, SaveFormatError, decode, encode
 from ...game.show.happened.record import Kept
 from ...game.show.seen import card_looks, pages_there, people_drawn
-from ...game.told import Spoken
+from ...game.told import DaySpoken
 from ..wall import game_now, wall_budget
 from .interface import ActionsLimited, Behind, NoTown, Now, Refused, Seen, Tried, TownUnavailable
 from . import record
@@ -56,6 +56,8 @@ class PgTowns:
                  stop_for: Callable[[], Callable[[], bool]] = wall_budget, seed: Callable[[], int] = lambda: secrets.randbits(63)) -> None:
         """`stop_for` is called once for each request, as it begins, tries again included."""
         self._engine, self._catalogue, self._clock, self._stop_for, self._seed = engine, catalogue, clock, stop_for, seed
+        self._newest = dict[int, object]()
+        """What each account asked for last, an action or a preview."""
 
     def catalogue(self) -> Catalogue:
         return self._catalogue
@@ -81,6 +83,7 @@ class PgTowns:
 
     def act(self, account_id: int, action: Action, after: int) -> Now | Behind | Refused:
         stop, kind = self._stop_for(), type(action).__name__
+        self._outrun(account_id)
 
         def work(read: Read) -> Worked[Now | Behind | Refused]:
             with phase("forward", account_id, since_s=read.now - read.save.economy.time) as told:
@@ -116,7 +119,7 @@ class PgTowns:
         return self._moved(account_id, after, self._stop_for())
 
     def attempt(self, account_id: int, trying: tuple[Action, ...], after: int) -> Tried | Behind | Refused:
-        stop = self._stop_for()
+        stop, outrun = self._stop_for(), self._outrun(account_id)
         now = self._moved(account_id, after, stop)
         if not isinstance(now, Now):
             return now
@@ -125,10 +128,16 @@ class PgTowns:
             if isinstance(copy, Refusal):
                 told["result"] = copy.why.value
                 return Refused(copy, now.save)
-            found = api.forecast(copy, self._catalogue, copy.economy.time + AHEAD, stop=stop)
+            found = api.forecast(copy, self._catalogue, copy.economy.time + AHEAD, stop=lambda: stop() or outrun())
             assert not isinstance(found, Refusal), "nothing was tried in it"
             told |= {"result": "done", "ahead_s": found.until - copy.economy.time, "landings": sum(x.at is not None for x in found.landings)}
         return Tried(copy, found)
+
+    def _outrun(self, account_id: int) -> Callable[[], bool]:
+        """Whether the account has asked for something else since this call. A preview looks no further then: nobody waits for it, and it
+        would take the time that the next request needs."""
+        mine = self._newest[account_id] = object()
+        return lambda: self._newest[account_id] is not mine
 
     def _moved(self, account_id: int, after: int, stop: Callable[[], bool]) -> Now | Behind | Refused:
         _, read = self._read(account_id)
@@ -164,7 +173,7 @@ class PgTowns:
                 raise TownUnavailable("this build can't read the save") from ex
         return row, Read(save, game_now(row.started_at, self._clock(), save.economy.time))
 
-    def day(self, account_id: int, day: int) -> tuple[Spoken, ...]:
+    def day(self, account_id: int, day: int) -> tuple[DaySpoken, ...]:
         with phase("day", account_id, day=day) as told:
             with unit.read(self._engine) as conn:
                 found = rows.said_on(conn, account_id, day)

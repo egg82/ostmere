@@ -9,13 +9,15 @@ const tabs = (p: Page): string[] => all(p, ".tab").filter((t) => !t.hidden).map(
 const tab = (p: Page, id: string): FakeEl => all(p, ".tab").find((t) => t.dataset["tab"] === id)!;
 const row = (p: Page, id: string): FakeEl => all(p, ".place-row").find((r) => r.dataset["place"] === id)!;
 const part = (p: Page, name: string): FakeEl => p.root.querySelector(`.place-part.${name}`)!;
+const open = async (id: string): Promise<void> => { row(p, id).click(); await wait(10); };
+const back = async (): Promise<void> => { p.root.querySelector(".visit-page > .foot-bar > button")!.click(); await wait(10); };
 const hard = payload<Wire["Shown"]>("place/hard").view;
 const here = (id: string): string[] => hard.people.filter((x) => x.at_place?.id === id).map((x) => x.doing ?? x.name);
 
 // one tab to begin with: nothing that isn't opened is offered, and a bar of one isn't drawn
 let p = await page(["place/early"]);
 assert.deepEqual(tabs(p), ["work"]);
-assert.equal(p.root.querySelector(".tab-bar")!.hidden, true);
+assert.equal(p.root.querySelector(".tabs")!.hidden, true);
 
 // each tab is there once its record holds, its first showing marked until it is opened, and the server told once
 p = await page(["place/hard"]);
@@ -29,23 +31,25 @@ tab(p, "town").click();
 tab(p, "map").click();
 assert.equal(p.server.looked.filter((x) => x === "map").length, 1);
 
-// the town's page: who is there, the town's stores, its cards and what can still be changed
+// the town's page: who is there or has a day to set, the town's stores and what can still be changed. Its cards are on the work page
 tab(p, "town").click();
-assert.deepEqual(all(p, ".person-name").map((n) => n.textContent), here("town"));
+assert.deepEqual(all(p, ".person-name").map((n) => n.textContent).sort(),
+  [...here("town"), ...hard.people.filter((x) => x.at_place?.id !== "town" && hard.days.some((d) => d.owner === x.person)).map((x) => x.doing ?? x.name)].sort());
 assert.deepEqual(all(p, ".place-page .store-name").map((n) => n.textContent),
   hard.stores.filter((s) => s.at_place === null).map((s) => s.name + (s.new ? " New" : "")));
-assert.equal(all(p, ".place-page .work-card").length, hard.cards.filter((c) => c.at_place!.id === "town").length);
+assert.ok(hard.cards.some((c) => c.at_place!.id === "town" && c.most === 0));
+assert.equal(all(p, ".place-page .work-card").length, hard.cards.filter((c) => c.at_place!.id === "town" && c.most > 0).length);
 assert.equal(all(p, ".decided_here .changeable").length, 1);
 assert.deepEqual(all(p, ".to-person").map((n) => n.dataset["owner"]), hard.days.slice(1).map((d) => d.owner));
 
-// the map's tab: every place, and another one's page under them
+// the map's tab: every place and no page under them; a row opens the place's page over the tabs, and Back is the map as it was
 tab(p, "map").click();
 assert.deepEqual(all(p, ".place-row").map((r) => r.dataset["place"]), hard.places.map((x) => x.place));
 assert.equal(row(p, "l1").querySelector(".news")!.textContent, "New");
-row(p, "l1").click();
+assert.equal(p.root.querySelector(".places-tab .place-page"), null);
+await open("l1");
 assert.ok(p.server.looked.includes("l1"));
-assert.equal(row(p, "l1").querySelector(".news"), null);
-assert.ok(p.root.querySelector(".screen-title")!.textContent.startsWith("The mill at Farthing Bottom"));
+assert.ok(p.root.querySelector(".visit-page .screen-title")!.textContent.startsWith("The mill at Farthing Bottom"));
 assert.equal(part(p, "way_there").querySelector("p")!.textContent, "The bridge road, by cart.");
 assert.deepEqual(all(p, ".person-name").map((n) => n.textContent), here("l1"));
 assert.equal(all(p, ".place-counts li").length, 1);
@@ -55,24 +59,29 @@ const newHere = hard.stores.filter((s) => s.at_place?.id === "l1" && s.new).map(
 const marked = (): string[] => all(p, ".place-page .store-row").filter((r) => r.querySelector(".news")).map((r) => r.dataset["store"]!);
 assert.deepEqual(marked(), newHere);
 assert.ok(newHere.length > 0);
-tab(p, "town").click();
-tab(p, "map").click();
+await back();
+assert.equal(tab(p, "map").getAttribute("aria-current"), "page");
+assert.equal(row(p, "l1").querySelector(".news"), null);
+await open("l1");
 assert.equal(all(p, ".place-page .store-row").length, hard.stores.filter((s) => s.at_place?.id === "l1").length);
 assert.deepEqual(marked(), []);
 for (const s of newHere) assert.equal(p.server.looked.filter((x) => x === s).length, 1, s);
-assert.deepEqual(all(p, ".place-page .card-head").map((h) => h.dataset["card"]), ["c02", "c03", "c04"]);
+assert.deepEqual(all(p, ".place-page .card-more").map((h) => h.dataset["card"]), ["c02", "c03", "c04"]);
 assert.equal(part(p, "decided_here").querySelectorAll(".changeable").length, 1);
 assert.equal(all(p, ".place-person .changeable").length, 1, "a person's answer is by the person");
+
+await back();
 
 // a finished place is one line in the list, and its page keeps what happened there
 const finished = hard.places.find((x) => x.became !== null)!;
 assert.equal(row(p, "l3").querySelector(".place-became")!.textContent, finished.became);
 assert.deepEqual(["l1", "l3"].map((id) => row(p, id).classList.contains("finished")), [false, true]);
-row(p, "l3").click();
+await open("l3");
 assert.deepEqual(part(p, "past_here").querySelectorAll("p").map((n) => n.textContent), finished.past);
 assert.equal(part(p, "here").hidden, true);
 
-// the place the player was last at is up when they come back to the map
+// the place the player was last at is marked in the list when they come back to the map
+await back();
 tab(p, "work").click();
 tab(p, "map").click();
 assert.equal(row(p, "l3").getAttribute("aria-current"), "true");

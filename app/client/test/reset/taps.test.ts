@@ -53,28 +53,32 @@ for (const d of hard.days.slice(1)) {
 // the stores
 t = await from("stores", 1);
 t.tap('.head-tile[data-card="stores"]');
-shown(t.p, ".page-head .store-row");
+shown(t.p, ".game .store-row");
 t.done();
 
 // the place a card names, and the one the question names
 const c03 = hard.cards.find((c) => c.card === "c03")!;
 t = await from("a place a card names", 1);
-t.tap(".card-under .way", nameOf(c03.at_place!.id));
+t.tap(".card-place .way", nameOf(c03.at_place!.id));
 assert.equal(title(t.p, ".visit-page"), nameOf(c03.at_place!.id));
 t.done();
 
 const asked = hard.questions.at(-1)!.links.find((l) => l.to === "place")!.id;
-t = await from("a place the question names", 1);
-t.tap(".question-places .way", nameOf(asked));
+t = await from("a place the question names", 2);   // its row has one line
+t.tap(".question-row");
+t.tap(".question-text .way", hard.questions.at(-1)!.links.find((l) => l.id === asked)!.words);
 assert.equal(title(t.p, ".visit-page"), nameOf(asked));
 t.done();
 
-// the place you were last at, however you got to it: picked on the map's tab, or opened by a name. Only the way back is counted.
+// the place you were last at, however you got to it: picked on the map's tab, or opened by a name. Its page is under the list. Only the
+// way back is counted.
 const click = (on: Page, sel: string): void => { shown(on, sel).click(); };
 
 t = await from("last place, picked", 1);
 click(t.p, '.tab[data-tab="map"]');
 click(t.p, '.place-row[data-place="l4"]');
+click(t.p, ".visit-page > .foot-bar > button");
+await wait(10);
 click(t.p, '.tab[data-tab="work"]');
 t.tap('.tab[data-tab="map"]');
 assert.equal(title(t.p, ".places-tab"), nameOf("l4"));
@@ -83,7 +87,7 @@ t.done();
 t = await from("last place, by a name", 1);
 click(t.p, '.tab[data-tab="map"]');
 click(t.p, '.tab[data-tab="work"]');
-all(t.p, ".card-under .way").find((w) => w.textContent === nameOf(c03.at_place!.id))!.click();
+all(t.p, ".card-place .way").find((w) => w.textContent === nameOf(c03.at_place!.id))!.click();
 click(t.p, ".visit-page > .foot-bar > button");
 await wait(10);
 t.tap('.tab[data-tab="map"]');
@@ -95,7 +99,7 @@ for (const place of hard.places) {
   t = await from(`place ${place.place}`, 2);
   t.tap('.tab[data-tab="map"]');
   t.tap(`.place-row[data-place="${place.place}"]`);
-  assert.equal(title(t.p, ".places-tab"), nameOf(place.place));
+  assert.equal(title(t.p, ".visit-page"), nameOf(place.place));
   t.done();
 }
 

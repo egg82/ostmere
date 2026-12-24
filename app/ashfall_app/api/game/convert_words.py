@@ -20,6 +20,10 @@ def line(s: told.Spoken) -> words.Line:
     )
 
 
+def day_line(s: told.DaySpoken) -> words.DayLine:
+    return words.DayLine(**dict(line(s)), brought_by=None if s.cause is None else words.Cause(to=s.cause.to, id=s.cause.id, words=s.cause.words))
+
+
 def talk_line(s: told.TalkSpoken) -> words.TalkLine:
     return words.TalkLine(**dict(line(s)), unheard=s.unheard)
 

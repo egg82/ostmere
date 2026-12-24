@@ -76,6 +76,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -125,6 +126,8 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_halves": null,
+    "mixable": true,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -137,6 +140,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -186,6 +190,8 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_halves": null,
+    "mixable": true,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -198,6 +204,7 @@
     "paragraphs": [
      "Two coats, and a day to dry between them."
     ],
+    "upside": null,
     "at_place": {
      "id": "town",
      "name": "Lower Example"
@@ -247,6 +254,8 @@
     "blocked": null,
     "unmet_need": null,
     "unmet_link": null,
+    "unmet_halves": null,
+    "mixable": true,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -561,6 +570,7 @@
     "running": "m1",
     "rules": [],
     "passed": [],
+    "rule_on": null,
     "full": [],
     "doing": null
    }
@@ -1054,7 +1064,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "75289fdd46c4028b",
+   "revision": "c11743da979e528c",
    "new_page_ids": [
     "j3",
     "j4",
@@ -1071,6 +1081,10 @@
    },
    {
     "screen": "town",
+    "new": false
+   },
+   {
+    "screen": "rules",
     "new": false
    },
    {
@@ -1210,7 +1224,7 @@
    },
    {
     "word": "tab_work",
-    "text": "Work"
+    "text": "Tasks"
    },
    {
     "word": "tab_town",
@@ -1505,6 +1519,10 @@
     "text": "Undo"
    },
    {
+    "word": "share_evenly",
+    "text": "Share evenly"
+   },
+   {
     "word": "less_share",
     "text": "Less {card}"
    },
@@ -1694,7 +1712,19 @@
    },
    {
     "word": "heading/happened",
-    "text": "What happened"
+    "text": "Chronicle"
+   },
+   {
+    "word": "heading/done_cards",
+    "text": "Done"
+   },
+   {
+    "word": "heading/notes",
+    "text": "Notes"
+   },
+   {
+    "word": "notes_empty",
+    "text": "No notes yet."
    },
    {
     "word": "new_pages",
@@ -1707,10 +1737,6 @@
    {
     "word": "all_read",
     "text": "You've read every page."
-   },
-   {
-    "word": "first_new",
-    "text": "Read the first new page"
    },
    {
     "word": "journal_empty",
@@ -1795,6 +1821,10 @@
    {
     "word": "rule_passed",
     "text": "{mix} can't run, so this rule is passed over."
+   },
+   {
+    "word": "rule_on",
+    "text": "on now"
    },
    {
     "word": "delete_rule",
@@ -1891,6 +1921,14 @@
    {
     "word": "nobody_on",
     "text": "Nobody is working on this. Give it a share of your mix."
+   },
+   {
+    "word": "edit",
+    "text": "Edit"
+   },
+   {
+    "word": "hands",
+    "text": "Hands"
    },
    {
     "word": "heading/queue",
@@ -2023,6 +2061,10 @@
    {
     "word": "code_new",
     "text": "New code"
+   },
+   {
+    "word": "make_limited",
+    "text": "No more can be made just now. Try again later."
    },
    {
     "word": "heading/words_heading",

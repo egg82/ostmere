@@ -1,5 +1,6 @@
 // The cards of the work page, group by group. Each stands where it stood as the page was opened (slots.ts), comes or goes only
 // with no finger near (shell/press.ts), and the screen holds still as one does (SC22).
+import { scrollPageBy, scrolled } from "../frame/scroll";
 import { el, place, rekey } from "../../ui/dom";
 import { goneNodes } from "../party/ended";
 import type { ScreenContext, View } from "../shell/screen";
@@ -26,6 +27,8 @@ export class Deck {
   private readonly slots = new Slots(GROUPS.map((g) => g.group));
   private rows = new Map<string, CardRow>();
   private late: number | undefined;
+  /** The jobs that ended since the page was opened: each keeps its place and its line, though the server may tell of it no more. */
+  private ends: View["ended"] = [];
   /** Since when a card has been waiting to come or go. */
   private since: number | null = null;
 
@@ -37,20 +40,22 @@ export class Deck {
   /** Whether it is on the page, or will be as the page is next opened. */
   shows(card: string): boolean { return !this.slots.open || this.slots.has(card); }
   /** The next draw is an opening of the page. */
-  forget(): void { this.slots.forget(); }
+  forget(): void { this.slots.forget(); this.ends = []; }
 
   /** Where a card goes as the page is opened: one that is news this visit, or whose job has just ended, with the news.
-   *  In the opening the rest stand still, whatever is under way: a card done over and over would change groups at every tap. */
+   *  In the opening all stand together, as on today's page. */
   private groupOf(c: Card, view: View): Group {
-    if (this.looked.of(c.card).size > 0 || (view.opened === null && view.ended.some((e) => e.card === c.card) && !going(view, c))) return "changed";
     if (view.opened !== null) return "could_start";
+    if (this.looked.of(c.card).size > 0 || (view.ended.some((e) => e.card === c.card) && !going(view, c))) return "changed";
     return c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start";
   }
 
   /** Puts the cards in the page. Call what it gives back once the rest of the page is drawn, to hold the screen still. */
-  draw(view: View): () => void {
+  draw(sent: View): () => void {
     const { ctx, slots, looked } = this;
-    const opening = view.opened !== null;
+    const opening = sent.opened !== null;
+    if (!opening) this.ends = [...this.ends.filter((o) => !sent.ended.some((e) => e.card === o.card && e.at === o.at)), ...sent.ended];
+    const view = opening ? sent : { ...sent, ended: this.ends };
     const there = new Map(view.cards.map((c) => [c.card, c]));
     // one that has gone to its place stands here until the page is opened again
     const cards = view.cards.filter((c) => opening || c.group !== null || slots.has(c.card));
@@ -61,7 +66,10 @@ export class Deck {
     this.since = slots.waits(wanted) ? since : null;
     if (this.since !== null) this.late = window.setTimeout(this.again, wait);
     const steady = keepStill(this.page, this.rows, (id) => opened && slots.has(id));   // none as the page is opened
-    const next = rekey(Array.from(stand.values()).flat(), (id) => id, this.rows, (id) => new CardRow(ctx, looked, id));
+    const order = Array.from(stand.values()).flat();
+    // a dialog taken off the page tells nobody it closed, and its layer would swallow the next Back
+    for (const [id, row] of this.rows) if (!order.includes(id)) row.shut();
+    const next = rekey(order, (id) => id, this.rows, (id) => new CardRow(ctx, looked, id));
     for (const [id, row] of this.rows) if (!next.has(id)) looked.drop(row.top);
     for (const [id, row] of next) if (!this.rows.has(id)) looked.follow(row.top);
     this.rows = next;
@@ -70,15 +78,16 @@ export class Deck {
       g.gone.replaceChildren(...(g.group === "changed" && !opening ? goneNodes(ctx, { ...view, ended: view.ended.filter((e) => !next.has(e.card)) }) : []));
       const n = mine.length + g.gone.childElementCount;
       g.title.replaceChildren(ctx.word(g.word), " ", el("span", "group-n", String(n)));
-      g.title.hidden = opening && g.group === "could_start";
+      g.title.hidden = opening;
       g.box.hidden = n === 0;
       place(g.list, mine.map((id) => next.get(id)!.node));
     }
+    const placed = new Set(Array.from(next.keys()).flatMap((id) => there.get(id)?.at_place?.id ?? [])).size > 1;
     for (const [id, row] of next) {
       const c = there.get(id);
       // one that is over stands as it was until it may go, and can't be tapped
       row.node.classList.toggle("over", !c);
-      if (c) { row.node.removeAttribute("inert"); row.draw(c, view); } else row.node.setAttribute("inert", "");
+      if (c) { row.node.removeAttribute("inert"); row.draw(c, view, placed); } else { row.shut(); row.node.setAttribute("inert", ""); }
     }
     return steady;
   }
@@ -93,11 +102,11 @@ function keepStill(page: HTMLElement, rows: Map<string, CardRow>, stays: (card: 
     const box = r.node.getBoundingClientRect();
     return box.bottom > 0 && box.top < window.innerHeight;
   };
-  const row = had && (window.scrollY === 0 || inView(had)) ? had
-    : window.scrollY > 0 ? Array.from(rows).find(([id, r]) => stays(id) && inView(r))?.[1] : undefined;
+  const row = had && (scrolled() === 0 || inView(had)) ? had
+    : scrolled() > 0 ? Array.from(rows).find(([id, r]) => stays(id) && inView(r))?.[1] : undefined;
   const was = row?.node.getBoundingClientRect().top ?? 0;
   return () => {
     if (had?.node.isConnected && at && document.activeElement !== at) at.focus({ preventScroll: true });
-    if (row?.node.isConnected) window.scrollBy(0, row.node.getBoundingClientRect().top - was);
+    if (row?.node.isConnected) scrollPageBy(row.node.getBoundingClientRect().top - was);
   };
 }

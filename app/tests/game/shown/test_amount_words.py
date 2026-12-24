@@ -1,7 +1,7 @@
 """The words an amount is said with: the card's row in the opening is today's (SC23), and one of a thing is named in its singular."""
 import tomllib
 from collections.abc import Mapping
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from fractions import Fraction
 from pathlib import Path
 
@@ -9,7 +9,9 @@ from ashfall_app.api.game.convert import wire_view
 from ashfall_app.api.game.names import Names
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.records import Screen
+from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.known import Seam
+from ashfall_app.game.views.choices import Asked
 from ashfall_app.game.work import Named
 from ashfall_app.game.show.desk import Words
 from ashfall_app.game.show.own import own_words
@@ -50,6 +52,7 @@ def test_one_meal_of_the_reserve_is_said_in_the_singular() -> None:
 class Said:
     names: Mapping[tuple[Named, str], str]
     words: Mapping[str, str]
+    halves: Mapping[CardId, tuple[Asked, ...]] = field(default_factory=dict[CardId, tuple[Asked, ...]])
 
 
 def test_an_amount_has_the_singular_that_a_price_has() -> None:

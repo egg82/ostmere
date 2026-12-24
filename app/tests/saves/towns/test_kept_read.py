@@ -58,9 +58,9 @@ def test_a_days_page_is_its_lines_in_the_order_said(town: Town):
         got = day(town, f"said_{d}")
         assert got.status_code == 200, got.text
         assert got.json()["kind"] == "day" and got.json()["page_id"] == f"said_{d}"
-        assert [(x["line"], x["name"], x["text"]) for x in got.json()["lines"]] == [
+        assert [(x["line"], x["name"], x["text"]) for x in got.json()["said"]] == [
             (x["line"], x["name"], x["text"]) for x in kept(town) if x["day"] == d]
-    assert [x["line"] for x in day(town, f"said_{days[0]}").json()["lines"]] == ["gives", "then", "chat"]
+    assert [x["line"] for x in day(town, f"said_{days[0]}").json()["said"]] == ["gives", "then", "chat"]
 
 
 def test_a_day_that_is_not_there_is_not_found(town: Town):
@@ -78,4 +78,4 @@ def test_another_account_reads_none_of_it(town: Town):
     got = day(town, f"said_{last}", other)
     assert (got.status_code, got.json()["code"]) == (404, "not_found")
     theirs = day(town, f"said_{first}", other)
-    assert "gives" not in [x["line"] for x in theirs.json().get("lines", [])]
+    assert "gives" not in [x["line"] for x in theirs.json().get("said", [])]

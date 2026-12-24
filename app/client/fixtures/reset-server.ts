@@ -84,7 +84,7 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
     day: ({ page_id }) => {
       days.push(page_id);
       const got = payloads.find((p) => p.kind === "day" && p.page_id === page_id);
-      return Promise.resolve(got?.kind === "day" ? got : { kind: "day", page_id, lines: [] });
+      return Promise.resolve(got?.kind === "day" ? got : { kind: "day", page_id, said: [] });
     },
     look: (request) => { looked.push(...request.card_ids, ...request.other_ids, ...request.note_ids, ...request.page_ids, ...request.end_ids ?? []); met.push(...request.people_ids); return Promise.resolve(); },
   };

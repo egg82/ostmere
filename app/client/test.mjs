@@ -1,10 +1,11 @@
 // Runs the client's tests: each test/**/*.test.ts (grouped like src/) is bundled for node in memory and imported; a failed expectation
-// throws, which fails the run (an xfail one must throw). Usage: node test.mjs
+// throws, which fails the run (an xfail one must throw). Usage: node test.mjs, or PART=0/4 for every fourth file from the first.
 import { build } from 'esbuild';
 import { readdirSync } from 'node:fs';
 import { format } from 'node:util';
 
-const files = readdirSync('test', { recursive: true }).filter((f) => f.endsWith('.test.ts')).sort();
+const [part, parts] = (process.env.PART ?? '0/1').split('/').map(Number);
+const files = readdirSync('test', { recursive: true }).filter((f) => f.endsWith('.test.ts')).sort().filter((_, i) => i % parts === part);
 if (files.length === 0) throw new Error('no tests found in test/');
 // A crash names its test and keeps the bundle out of the stack: node prints a data: URL whole, and CI's log cuts the
 // line, error and all. So does an error that the code under test prints: seven lines of a megabyte once held a run up for minutes.
@@ -19,6 +20,7 @@ let running = '(none)';
 const pending = new Set();
 const realSet = globalThis.setTimeout;
 const realClear = globalThis.clearTimeout;
+const realNow = performance.now.bind(performance);
 globalThis.setTimeout = (fn, ms, ...args) => {
   const handle = realSet(() => { pending.delete(handle); fn(...args); }, ms);
   pending.add(handle);
@@ -47,6 +49,8 @@ for (const file of files) {
   }
   for (const handle of pending) realClear(handle);
   pending.clear();
+  Object.defineProperty(performance, 'now', { value: realNow, writable: true, configurable: true });   // a file's own clock ends with it too
+  delete globalThis.ResizeObserver;
   console.log(`${xfail ? 'xfail' : 'ok'} ${file}`);
 }
 

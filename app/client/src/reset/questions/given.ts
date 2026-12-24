@@ -2,13 +2,20 @@
 import { el } from "../../ui/dom";
 import { itemsNeeded, nameFor } from "../shell/amounts";
 import type { ScreenContext } from "../shell/screen";
-import { cross } from "../talk/notes";
+import { cross } from "../talk/cross";
 import { takes } from "./says";
 
 function dismissable(ctx: ScreenContext, said: HTMLElement, dismissed: () => void): HTMLElement {
   const node = el("div", "given");
   said.setAttribute("role", "status");
-  node.append(said, cross(ctx, () => { dismissed(); node.remove(); }));
+  node.append(said, cross(ctx, () => {
+    dismissed();
+    // its place stays until no finger is near: what is under it would come up under the one that has just tapped
+    const wait = ctx.press.wait(ctx.press.now());
+    if (wait === 0) { node.remove(); return; }
+    node.style.visibility = "hidden";
+    window.setTimeout(() => { node.remove(); }, wait);
+  }));
   return node;
 }
 

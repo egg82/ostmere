@@ -49,7 +49,7 @@ await press(0, ".queue-out");
 assert.equal(one(p, ".queue > .refused").textContent, cannot_go.map((k) => `${k.name}: ${k.because}`).join(" "));
 
 // a card's own way in, by what the queue takes it as
-const card = (id: string): FakeEl => all(p, ".work-card").find((c) => c.querySelector(".card-head")!.dataset["card"] === id)!;
+const card = (id: string): FakeEl => all(p, ".work-card").find((c) => c.querySelector(".card-more")!.dataset["card"] === id)!;
 const way = (id: string): FakeEl | null => { const b = card(id).querySelector(".card-queue"); return b && !b.hidden ? b : null; };
 const empty = as((v) => ({ ...v, queued: [], queued_on: null }));
 await (async () => { p = await page(["largest_mix"]); })();

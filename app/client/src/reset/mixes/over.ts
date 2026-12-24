@@ -1,4 +1,5 @@
 // The mix page as a layer of the home screen: it stands where the screen's own parts stood, and back closes it.
+import { scrollPage, scrolled } from "../frame/scroll";
 import { Layer } from "../../ui/back";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Drafts } from "./drafts";
@@ -6,7 +7,7 @@ import { MixPage } from "./page";
 
 export interface DayOver {
   readonly up: boolean;
-  open(owner: string, view: View): void;
+  open(owner: string, view: View, mix?: string): void;
   close(): void;
   draw(view: View): void;
   /** The home screen is going. */
@@ -19,6 +20,7 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
   const layer = new Layer(() => { close(); });
   let under: Node[] = [];
   let cameFrom = 0;
+  let opener: Element | null = null;
 
   function close(): void {
     if (!days.node.isConnected) return;
@@ -26,20 +28,22 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
     ctx.visited.day = null;
     node.replaceChildren(...under);
     redraw();
-    window.scrollTo(0, cameFrom);
-    node.querySelector<HTMLElement>(".to-day")?.focus({ preventScroll: true });
+    scrollPage(cameFrom);
+    const at = opener?.isConnected ? opener as HTMLElement : document.querySelector<HTMLElement>(".to-day");
+    at?.focus({ preventScroll: true });
   }
 
   return {
     get up() { return days.node.isConnected; },
-    open(owner, view) {
-      cameFrom = window.scrollY;
+    open(owner, view, mix) {
+      cameFrom = scrolled();
+      opener = document.activeElement;
       under = Array.from(node.children);
       layer.set(true);
       ctx.visited.day = owner;
-      days.show(owner);
+      days.show(owner, mix);
       node.replaceChildren(days.node);
-      window.scrollTo(0, 0);
+      scrollPage(0);
       days.draw(view);
     },
     close,

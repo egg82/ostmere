@@ -28,9 +28,9 @@ def made_view() -> View:
     party = Party((ANN,), odds, ((BO, kept),), None, 3600, (), (), 0, ())
     stages = tuple(StageView(i, i < 2, ((STORE, 5),), waits) for i, waits in ((1, ()), (2, ("Two dry days",)), (3, ("secret_wait",))))
     card = CardView(
-        card=CARD, lines=("Paint it.",), stage=2, stages=3, inputs=((STORE, 1, 5),), least=1, most=2, if_empty=party, usual=(ANN,), settings={},
+        card=CARD, lines=("Paint it.",), upside="It stays dry.", stage=2, stages=3, inputs=((STORE, 1, 5),), least=1, most=2, if_empty=party, usual=(ANN,), settings={},
         back_at=None, place=SHED, group=CardGroup.CHANGED, changes=(), matters=Matters.PRICE, ready_at=None, out=(), stage_rows=stages,
-        if_tapped=None, setting_rows=(), count=None, links=(), work=3600, one_tap=None, nobody_on=False)
+        if_tapped=None, setting_rows=(), count=None, links=(), work=3600, one_tap=None, nobody_on=False, mixable=True)
     greyed = Refusal(Why.GREYED, line=LineKey("why_1"))
     answers = tuple(AnswerView(AnswerId(a), ("Yes",), r, ((STORE, 5, 1),), 0, ((None, "It is."),), False)
                     for a, r in (("a1", None), ("a2", greyed), ("a3", Refusal(Why.SHORT, short=((STORE, 4),)))))
@@ -51,4 +51,4 @@ def made_view() -> View:
         home=(), scene=SceneView(BeatId("b1"), (spoken("Hello."),), PICTURE, ((STORE, -2),)), end=None, ended=(), top_line=None, talk=(), notes=(),
         book=(), goal_links=(), goal_counts=((1, 3),), landings=(Landing(CARD, None, STORE),), picture=PICTURE,
         people=(PersonView(ANN, None, None, SHED, "Painting", None),), places=(), map=(), sounds=(), screens=(),
-        days=(DayView("p1", False, MixId("m1"), MixId("m1"), (), (), (), None),), greyed_mixes={})
+        days=(DayView("p1", False, MixId("m1"), MixId("m1"), (), (), None, (), None),), greyed_mixes={})

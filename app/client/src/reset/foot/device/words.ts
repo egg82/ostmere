@@ -3,7 +3,7 @@
 import type { RecoveryWords } from "../../../api/types";
 import { wordsFields } from "../../../ui/devices/wordsform";
 import { el, setText } from "../../../ui/dom";
-import { refusedWord, type AccountServer } from "./account";
+import { notMadeWord, refusedWord, type AccountServer } from "./account";
 import type { ScreenContext } from "../../shell/screen";
 
 export function wordsPart(account: AccountServer, word: ScreenContext["word"]): HTMLElement {
@@ -36,7 +36,7 @@ export function wordsPart(account: AccountServer, word: ScreenContext["word"]): 
     try {
       show(await account.makeWords());
     } catch (e) {
-      setText(note, word(refusedWord(e)));
+      setText(note, word(notMadeWord(e)));
     }
     make.disabled = false;
   });

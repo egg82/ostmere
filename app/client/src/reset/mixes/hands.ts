@@ -1,0 +1,63 @@
+// A phone's hands, by the thumb (SC78): one slim row over the tabs with what is being done, its bar and the mix's name. A tap on the
+// row opens the mix, and the name is the list of mixes, where another can be put to work.
+import { el, setText } from "../../ui/dom";
+import { partOpen } from "../shell/parts";
+import type { ScreenContext, View } from "../shell/screen";
+import { endsOf, leftText, runOf, type Card } from "../work/facts";
+import type { Drafts } from "./drafts";
+import { fill } from "./head";
+import { daySays } from "./says";
+
+const TICK_MS = 1000;
+
+/** The job that the hands are on and that ends first: a tapped one has them all, and a mix's go on side by side. */
+function doing(view: View): { card: Card; ends: number } | null {
+  const tapped = view.cards.find((c) => runOf(view, c));
+  const mix = view.mixes.find((m) => m.mix === view.days[0]?.running);
+  const mine = tapped ? [tapped] : view.cards.filter((c) => mix?.parts.some((p) => "card" in p && p.card === c.card));
+  return mine.flatMap((card) => { const ends = endsOf(view, card); return ends === null ? [] : [{ card, ends }]; }).sort((a, b) => a.ends - b.ends)[0] ?? null;
+}
+
+export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: string) => void): { node: HTMLElement; draw(view: View): void } {
+  const node = el("div", "hands-row"), now = el("button", "to-day hands-now"), pick = el("select", "hands-pick");
+  const job = el("span", "hands-job"), left = el("span", "hands-left"), track = el("span", "hands-track"), done = el("span", "hands-done");
+  let owner = "", shown: View | null = null;
+  now.type = "button";
+  track.setAttribute("aria-hidden", "true");
+  track.append(done);
+  now.append(job, " ", left, track);
+  node.append(now, pick);
+  now.addEventListener("click", () => { open(owner); });
+  pick.addEventListener("change", () => {
+    const { value } = pick;
+    void ctx.actions.act({ kind: "run_mix", owner, mix: value }).catch(() => "no answer").then((refused) => { if (refused && shown) draw(shown); });
+  });
+
+  function draw(view: View): void {
+    shown = view;
+    const says = daySays(ctx, drafts, view), active = view.days[0]?.active;
+    node.hidden = !says || !partOpen(view, "mix");
+    if (!says) return;
+    owner = says.owner;
+    const first = says.mix === null;
+    now.classList.toggle("first", first);
+    pick.hidden = first;
+    pick.setAttribute("aria-label", ctx.word("heading/which_mix"));
+    if (active) fill(pick, view.mixes.map((m) => ({ id: m.mix, text: m.name })), active);
+    drawJob(view, first, says.stopped || says.over);
+  }
+
+  function drawJob(view: View, first: boolean, wrong: string): void {
+    const on = doing(view), togo = on ? Math.max(0, on.ends - ctx.now()) : 0;
+    setText(job, first ? ctx.word("new_mix") : wrong || (on?.card.name ?? ctx.word("your_day")));
+    setText(left, on && !first && !wrong ? leftText(ctx, togo) : "");
+    done.style.transform = `scaleX(${on && on.card.work > 0 ? 1 - Math.min(1, togo / on.card.work) : 0})`;
+  }
+
+  const tick = (): void => {
+    window.setTimeout(tick, TICK_MS);
+    if (node.isConnected && shown) draw(shown);
+  };
+  window.setTimeout(tick, TICK_MS);
+  return { node, draw };
+}

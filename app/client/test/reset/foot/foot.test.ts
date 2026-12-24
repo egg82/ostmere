@@ -7,7 +7,8 @@ import { page, payload, until, wait, type Page } from "../page";
 
 const { view } = payload<Wire["Shown"]>("quiet");
 const sheet = (): FakeEl => {
-  const found = fakeDocument.body.querySelector("dialog");
+  // every card has a sheet of its own on the page: this one is the foot's
+  const found = fakeDocument.body.querySelectorAll("dialog").find((d) => !d.classList.contains("card-sheet"));
   assert.ok(found, "there is no sheet");
   return found;
 };

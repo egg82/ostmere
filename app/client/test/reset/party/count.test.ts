@@ -13,7 +13,7 @@ async function says(names: string[], unnamed: number, along: string[] = []): Pro
   card.if_empty = { ...card.if_empty!, going: names.map((name, i) => ({ id: `n${i}`, name })), along, unnamed };
   card.usual = names.map((_, i) => `n${i}`);
   const p = await page([], (s) => { s.open = () => Promise.resolve(got); });
-  p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === "c20")!.click();
+  p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c20")!.click();
   await wait();
   return p.root.querySelector(".party-empty")!.textContent;
 }

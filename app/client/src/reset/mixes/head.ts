@@ -17,20 +17,18 @@ export function mixHead(ctx: ScreenContext, on: HeadHooks): { node: HTMLElement;
   const back = button("quiet-button head-sign", on.back);
   const undo = button("quiet-button head-sign", on.undo);
   const save = button("main-button", on.save);
-  const person = el("select", "head-pick");
+  const person = personPick(ctx, on.person);
   const mix = el("select", "head-pick");
   back.textContent = "\u2039";
   undo.textContent = "\u21b6";
-  person.addEventListener("change", () => { on.person(person.value); });
   mix.addEventListener("change", () => { on.mix(mix.value); });
-  node.append(back, person, mix, undo, save);
+  node.append(back, person.node, mix, undo, save);
 
   function draw(shown: HeadShown): void {
     back.setAttribute("aria-label", ctx.word("back"));
     undo.setAttribute("aria-label", ctx.word("undo"));
-    person.setAttribute("aria-label", ctx.word("heading/people"));
     mix.setAttribute("aria-label", ctx.word("heading/which_mix"));
-    fill(person, shown.people, shown.owner);
+    person.draw(shown.people, shown.owner);
     fill(mix, shown.mixes, shown.mix);
     undo.disabled = !shown.undo;
     save.textContent = ctx.word("save");
@@ -41,8 +39,15 @@ export function mixHead(ctx: ScreenContext, on: HeadHooks): { node: HTMLElement;
   return { node, save, draw };
 }
 
+/** Whose day it is, and the others to turn to. */
+export function personPick(ctx: ScreenContext, pick: (id: string) => void): { node: HTMLSelectElement; draw(people: Choice[], owner: string): void } {
+  const node = el("select", "head-pick");
+  node.addEventListener("change", () => { pick(node.value); });
+  return { node, draw: (people, owner) => { node.setAttribute("aria-label", ctx.word("heading/people")); fill(node, people, owner); } };
+}
+
 /** Redrawn only when it differs, since a phone closes an open picker whose choices change. */
-function fill(select: HTMLSelectElement, choices: Choice[], value: string): void {
+export function fill(select: HTMLSelectElement, choices: Choice[], value: string): void {
   const shape = JSON.stringify(choices);
   if (select.dataset["shape"] !== shape) {
     select.dataset["shape"] = shape;

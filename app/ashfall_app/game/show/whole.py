@@ -12,6 +12,7 @@ from .bill import bill
 from .book import book
 from .cards import cards
 from .head.counted import counted
+from .kept import halves
 from .desk import TOWN, desk
 from .folk import townsfolk
 from .names import names
@@ -36,4 +37,4 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
         questions=asked, day=bar, mixes=hands.mixes(d), orders=hands.orders(d), bill=costs, raids=(), needs=(), words=words,
         town=town, names=names(d, jobs, asked, stores, ended, days, bar.claims, moved, lines, greyed.values(), [p.place for p in there], refusals, costs, [*(f.person for p in (drawn, scene.picture if scene else None) if p for f in p.figures), *(p.person for p in folk)], skills),
         home=home, scene=scene, end=head.end(d), ended=ended, top_line=top, talk=talk, notes=said.notes(d), book=book(d), goal_links=(), goal_counts=counted(d), landings=(),
-        picture=drawn, people=folk, places=there, map=(), sounds=(), screens=screens(d), queue=hands.queue(d), days=days, greyed_mixes=greyed, felt=head.felt(d), opened=opened(d), camp=head.camp(d), coming=coming(d))
+        picture=drawn, people=folk, places=there, map=(), sounds=(), screens=screens(d), queue=hands.queue(d), days=days, greyed_mixes=greyed, halves=halves(d, refusals), felt=head.felt(d), opened=opened(d), camp=head.camp(d), coming=coming(d))

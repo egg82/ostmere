@@ -56,8 +56,8 @@ export class Actions {
   }
 
   /** What was said on one day. It changes nothing either. */
-  async day(page: string): Promise<Wire["DayShown"]["lines"]> {
-    return (await this.server.day({ page_id: page })).lines;
+  async day(page: string): Promise<Wire["DayShown"]["said"]> {
+    return (await this.server.day({ page_id: page })).said;
   }
 
   /** What the player has opened or dismissed, so that its mark clears. */
@@ -70,6 +70,9 @@ export class Actions {
     const ask = (): Promise<void> => this.look(ids);
     ask().catch(ask).catch(lost);
   }
+
+  /** Settles once all that has been asked for so far is held, or won't come. */
+  answered(): Promise<unknown> { return this.last; }
 
   private count(): number {
     return this.shown().actions;

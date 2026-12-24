@@ -2,20 +2,20 @@
 // their places (SC24).
 import { el, keyed } from "../../ui/dom";
 import { dayEntry } from "../mixes/entry";
+import { handsRow } from "../mixes/hands";
+import { phone, wide } from "../frame/scroll";
 import type { Tab, TabContext } from "../shell/home";
 import type { View } from "../shell/screen";
 import { counter } from "./count";
 import { Deck } from "./deck";
 import type { Card } from "./facts";
-import { Looked } from "./looked";
-import { saidList } from "./said";
+import { Looked, newsOf } from "./looked";
 import { queueList } from "../queue/list";
-import { queuePlan } from "../queue/plan";
 
 const TICK_MS = 30_000;
 
 /** The cards the player hasn't looked at since they changed. */
-export const newCards = (view: View): number => view.cards.filter((c) => c.group === "changed").length;
+export const newCards = (view: View): number => view.cards.filter((c) => newsOf(c, view.opened !== null).length > 0).length;
 
 export function workPage(ctx: TabContext): Tab {
   const node = el("div", "work-page");
@@ -23,13 +23,10 @@ export function workPage(ctx: TabContext): Tab {
   const deck = new Deck(ctx, node, looked, () => { if (node.isConnected && shown) { draw(shown); ctx.recount(); } });
   const empty = el("p", "work-empty");
   const standing = el("nav", "standing");
-  const day = dayEntry(ctx, ctx.drafts, ctx.toDay);
+  const entry = dayEntry(ctx, ctx.drafts, ctx.toDay), hands = handsRow(ctx, ctx.drafts, ctx.toDay);
   const queue = queueList(ctx);
-  const plan = queuePlan(ctx);
-  const said = saidList(ctx);
   const count = counter(ctx, () => { if (node.isConnected && shown) draw(shown); });
-  const dayNotes = el("div", "day-notes");
-  node.append(said.node, day.node, dayNotes, queue.node, plan.node, ...deck.boxes, empty, standing);
+  node.append(entry.node, queue.node, ...deck.boxes, empty, standing);
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
 
@@ -45,15 +42,16 @@ export function workPage(ctx: TabContext): Tab {
     shown = sent;
     const view = ctx.last.of(sent, node.isConnected && document.visibilityState !== "hidden"), opening = view.opened !== null;
     looked.take(view.cards, opening);
-    said.draw(opening ? view : null);
     const steady = deck.draw(view);
     empty.textContent = deck.boxes.every((box) => box.hidden) ? ctx.word("work_empty") : "";
     empty.hidden = empty.textContent === "";
+    const over = wide() ? ctx.lead : node;   // a wide page has it over everything in the panel, as today's hands row
+    const [day, other] = phone() ? [hands, entry] : [entry, hands];
+    other.node.remove();
+    if (day.node.parentNode !== over) over.prepend(day.node);
     day.draw(view);
-    ctx.notes.put(dayNotes, day.node.hidden ? [] : ctx.notes.beside(ctx, view, "part", "mix"));
     queue.draw(view);
     if (opening && view.queued.every((q) => q.kind === "run" && deck.row(q.card))) queue.node.hidden = true;   // their cards say it
-    plan.draw(view);
     drawStanding(ctx, view, standing, places);
     steady();
     count(view);
@@ -73,7 +71,11 @@ export function workPage(ctx: TabContext): Tab {
     draw(shown);
     ctx.recount();
   });
-  return { node, draw, showCard: (card) => deck.row(card)?.show(), away: () => deck.forget(), left: () => { deck.forget(); looked.left(); }, fresh: () => looked.fresh((card) => deck.shows(card)) };
+  const fresh = (view: View, up: boolean): number => {
+    if (!up) looked.takeClosed(view.cards, view.opened !== null);
+    return looked.fresh((card) => deck.shows(card));
+  };
+  return { node, draw, fresh, showCard: (card) => deck.row(card)?.bring(), away: () => deck.forget(), left: () => { deck.forget(); looked.left(); } };
 }
 
 function drawStanding(ctx: TabContext, view: View, nav: HTMLElement, made: Map<string, { node: HTMLElement }>): void {

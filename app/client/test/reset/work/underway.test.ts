@@ -10,7 +10,7 @@ const p = await page(["first_day"]);
 const inNext = async (queued: Wire["View"]["queued"], queued_on: number | null): Promise<boolean> => {
   p.held.take(changed({ kind: "view", view: day } as Shown, (v) => ({ ...v, queued, queued_on })));
   await wait();
-  const row = p.root.querySelectorAll(".work-card").find((n) => n.querySelector(".card-name")?.textContent === card.name)!;
+  const row = p.root.querySelectorAll(".work-card").find((n) => n.querySelector(".card-title")?.textContent === card.name)!;
   return !row.querySelector(".card-queue")!.hidden;
 };
 assert.equal(await inNext([run(0)], null), true);

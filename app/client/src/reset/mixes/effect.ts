@@ -1,5 +1,6 @@
 // What the edit does, beside how things are: each open goal, and the stores. A goal opens the cards that make what holds it back.
 import { el, keyed } from "../../ui/dom";
+import { LOW_UNDER_SCENE } from "../../ui/layout";
 import type { Wire } from "../../api/reset";
 import type { ScreenContext, View } from "../shell/screen";
 import { goalLines, storeLines, type StoreLine } from "./facts";
@@ -44,7 +45,9 @@ export function effects(ctx: ScreenContext, toStore: (store: string) => void): {
       button.replaceChildren(el("span", "goal-name", g.name), " ", change(ctx, g.now, g.after), " ", el("span", "goal-limit", g.limited));
     }
     full.replaceChildren(...shown.full.map((f) => el("p", "", f)));
-    const stores = storeLines(ctx, view, after);
+    const every = storeLines(ctx, view, after);
+    // where the stores stand beside the editor, it has only those the edit changes
+    const stores = window.matchMedia(LOW_UNDER_SCENE).matches ? every.filter((s) => s.changed) : every;
     head.replaceChildren(el("span", "", ctx.word("heading/stores")), " ",
       el("span", "", ctx.word("heading/an_hour")));
     head.hidden = stores.length === 0;

@@ -18,12 +18,12 @@ BARE = "look_over_camp"
 
 
 @cache
-def told() -> dict[str, tuple[str, ...]]:
+def told() -> dict[str, str | None]:
     made = catalogue()[0]
     opened = replace(made, cards={i: replace(c, when=ALWAYS) if i in {*FIGURES, BARE, "weave_wattle", "n1_weave_wattle"} else c
                                   for i, c in made.cards.items()},
                      screens=(*made.screens, Screen("ui-words", f"upside:{BARE}", ALWAYS, {"text": "{pct} more"})))
-    return {str(c.card): c.lines for c in view(begun(opened).save, opened).cards}
+    return {str(c.card): c.upside for c in view(begun(opened).save, opened).cards}
 
 
 @pytest.mark.parametrize("card", FIGURES)
@@ -34,15 +34,15 @@ def test_an_upside_has_mains_words_and_figures(card: str) -> None:
     said = words()[row["upside_key"]]
     for mark, by in zip(("{pct}", "{pct_b}"), FIGURES[card], strict=False):
         said = said.replace(mark, by)
-    assert "{" not in said and told()[card][-1] == said
+    assert "{" not in said and told()[card] == said
 
 
 @pytest.mark.parametrize("card", ["weave_wattle", "n1_weave_wattle"])
 def test_one_that_names_what_a_store_holds_has_its_cap(card: str) -> None:
     (store,) = [s for s in old("stores") if s["id"] == "wattle"]
-    assert told()[card][-1] == words()[main()[2]["town_cards"][0]["upside_key"]].replace("{cap}", str(store["cap_items"]))
+    assert told()[card] == words()[main()[2]["town_cards"][0]["upside_key"]].replace("{cap}", str(store["cap_items"]))
 
 
 def test_one_that_changes_no_figure_says_nothing() -> None:
-    assert told()[BARE] == ()
+    assert told()[BARE] is None
     assert not [r["id"] for r in rows("owed") if r["field"] == "upside_key"]

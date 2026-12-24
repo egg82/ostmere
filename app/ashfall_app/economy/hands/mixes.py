@@ -26,6 +26,8 @@ class Runs:
     """The positions of the rules that hold and are passed over, because their mix or their line can't run."""
     card: CardId | None = None
     """The one card that has all of the hands in place of a mix: one that was tapped, or a line that a rule asks for."""
+    by: int | None = None
+    """The position of the rule that sets this, None where none does."""
 
 
 def runs(town: Town, who: PersonId | CrewId) -> Runs:
@@ -37,11 +39,11 @@ def runs(town: Town, who: PersonId | CrewId) -> Runs:
         if isinstance(rule, TapRule):
             if n in day.on and town.plan.catalogue.cards[rule.card].standing:
                 if town.facts.holds(town.plan.catalogue.cards[rule.card].when) and not retired(town, rule.card) and can_begin(town, rule.card):
-                    return Runs(None, tuple(passed), rule.card)
+                    return Runs(None, tuple(passed), rule.card, n)
                 passed.append(n)
         elif _holds(rule.when, n in day.on, town.facts):
             if not retired_in(town, rule.mix):
-                return Runs(rule.mix, tuple(passed))
+                return Runs(rule.mix, tuple(passed), by=n)
             passed.append(n)
     head = queued_mix(town.economy) if who == PLAYER else None
     return Runs(head.mix if head else day.active, tuple(passed))

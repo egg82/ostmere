@@ -24,7 +24,6 @@ async function row(cap: number, now: { value: number; rate: number; limit: numbe
   };
   const p = await page(["quiet"], (server) => { server.open = () => Promise.resolve(shown); server.preview = () => Promise.resolve(got); });
   press(p.root.querySelector(".to-day")!);
-  press(p.root.querySelectorAll("button").find((b) => b.textContent === "Add")!);
   press(p.root.querySelector(".mix-tile")!);
   await wait(200);
   return { until: p.root.querySelector(".store-until")!.textContent, over: p.root.querySelector(".effect-full")!.textContent };

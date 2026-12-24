@@ -10,4 +10,4 @@ const by = (id: string): HTMLElement => {
   return node;
 };
 const server = new Served();
-await enter({ way: by("way-in"), begin: by("begin") as HTMLButtonElement, away: by("away") }, server, () => start(by("page"), server, servedArt));
+await enter({ way: by("way-in"), begin: by("begin") as HTMLButtonElement, away: by("away"), limited: by("limited") }, server, () => start(by("page"), server, servedArt));

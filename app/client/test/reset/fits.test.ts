@@ -4,8 +4,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Wire } from "../../src/api/reset";
-import type { FakeEl } from "../fake-dom";
-import { page, payload, type Page } from "./page";
+import { fakeDocument, type FakeEl } from "../fake-dom";
+import { page, payload, pressed, set, upNote, wait, type Page } from "./page";
 
 const css = (name: string): string => readFileSync(`src/reset/css/${name}.css`, "utf8");
 assert.ok(/^\.tab-word, \.tab-new \{ white-space: nowrap; \}$/m.test(css("work")));
@@ -13,36 +13,46 @@ assert.ok(/^\.tab \{[^}]*flex-wrap: wrap-reverse;[^}]*font-size: min\(var\(--t-b
 assert.ok(/^@media \(max-width: 30rem\) \{\n {2}\.head-tiles > \.head-back \{ flex: 1 0 100%;/m.test(css("head")));
 assert.ok(/^\.mix-page \{[^}]*height: calc\(100dvh - var\(--head-h, 0px\)\);/m.test(css("mixes")));
 assert.ok(/^\.mix-head \{[^}]*padding: 0 \.25rem;/m.test(css("mixes")) && /^\.mix-page > \.mix-body \{[^}]*padding: 0 \.25rem;/m.test(css("mixes")), "Save keeps the tiles' margin");
-assert.ok(/^ {2}\.roomy \.mix-tiles \{ grid-template-columns: repeat\(2, /m.test(css("mixes")), "few names on a wide page are written whole");
+assert.ok(/^@media \(max-width: 47\.99rem\) \{\n {2}\.page-head:has\(~ \* \.mix-page\) \{ display: none; \}/m.test(css("mixes")), "on a phone the editor has the whole screen");
+assert.ok(/^ {2}:root:has\(\.mix-page\) \.sound-mute \{ display: none; \}/m.test(css("mixes")), "the sound's button isn't over Save");
+assert.ok(/^\.effect-store > \.store-name \{ grid-area: auto;/m.test(css("mixes")), "a store's name keeps its place in the editor, whatever the head's own row does with it");
+assert.ok(/^\.row-nudge \{[^}]*width: 3rem; min-height: 2\.75rem;/m.test(css("mixes")) && /^\.mix-grips \{ display: none; \}$/m.test(css("mixes")), "44 px to tap, and nothing to drag on a phone");
+assert.ok(/^@media \(min-width: 48rem\) \{\n {2}\.mix-page \{ width: 100%; max-width: 36rem;/m.test(css("mixes")), "a column on a wide page");
 
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
 const one = (p: Page, sel: string): FakeEl => { const n = p.root.querySelector(sel); assert.ok(n, `no ${sel}`); return n; };
-const seen = (n: FakeEl | null): boolean => n === null || (!n.hidden && seen(n.parent));
 const hard = payload<Wire["Shown"]>("place/hard").view;
 const names = hard.places.map((x) => x.name);
 
 // a card on a place's own page doesn't say the place; on the work page it does
 let p = await page(["place/hard"]);
-const under = (sel: string): string[] => all(p, `${sel} .card-under`).map((n) => n.textContent).filter((t) => names.some((name) => t.includes(name)));
+const under = (sel: string): string[] => all(p, `${sel} .card-place`).map((n) => n.textContent).filter((t) => names.some((name) => t.includes(name)));
 assert.ok(under(".work-page").length > 0, "no card names its place on the work page");
 one(p, '.tab[data-tab="map"]').click();
 one(p, '.place-row[data-place="l1"]').click();
-assert.ok(all(p, ".places-tab .card-under").length > 0, "no cards on the place's page");
-assert.deepEqual(under(".places-tab"), []);
+assert.ok(all(p, ".visit-page .work-card").length > 0, "no cards on the place's page");
+assert.deepEqual(under(".visit-page"), []);
+one(p, ".visit-page > .foot-bar > button").click();
+await wait(10);
 
 // a crew's day has its own word, a person's theirs
 one(p, '.tab[data-tab="town"]').click();
 const crew = hard.days.find((d) => d.is_crew)!, person = hard.days.slice(1).find((d) => !d.is_crew)!;
 assert.equal(one(p, `.to-person[data-owner="${crew.owner}"]`).textContent, `${crew.name}: a day's work`);
-assert.equal(one(p, `.to-person[data-owner="${person.owner}"]`).textContent, `${person.name}'s day`);
+assert.equal(one(p, `.to-person[data-owner="${person.owner}"] .heard-only`).textContent, `${person.name}'s day`);
 
-// a store's note is once on every tab: at the store's row where the page draws it, else under the head
+// a store's note is in the one box, once: by the head's tiles while the stores are folded away, at the store's row on the town
 const talk = payload<Wire["Shown"]>("talk/hard");
 const note = talk.view.notes.find((n) => n.beside?.to === "store")!;
-p = await page(["talk/hard"]);
-const at = (): string[] => all(p, `[data-note="${note.line}"]`).filter(seen).map((n) => n.parent!.className);
-assert.deepEqual(at(), ["head-notes"]);
+p = await page(["talk/hard"], (s) => { s.open = () => Promise.resolve({ ...talk, view: { ...talk.view, notes: [note], questions: [] } }); });
+const by = async (sel: string): Promise<void> => {
+  set(p, sel);
+  await pressed();
+  assert.equal(upNote(), note.line);
+  assert.equal(fakeDocument.body.querySelectorAll(".note").length, 1);
+  assert.deepEqual(all(p, ".noted"), [one(p, sel)]);
+};
+await by(".head-tiles");
 one(p, '.tab[data-tab="town"]').click();
-assert.deepEqual(at(), ["store-notes"]);
-one(p, '.tab[data-tab="work"]').click();
-assert.deepEqual(at(), ["head-notes"]);
+for (const n of p.root.querySelectorAll(".head-tiles")) n.rect = { left: 0, top: 0, width: 0, height: 0, right: 0, bottom: 0 };
+await by(`.store-row[data-store="${note.beside!.id}"]`);

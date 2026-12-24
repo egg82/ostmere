@@ -22,7 +22,7 @@ const opened = async (): Promise<Page> => {
     server.open = async () => changed(await open(), (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, passed: [], rules: HELD })) }));
     server.act = (body) => { server.asked.push(body); return open().then((got) => changed(got, (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, rules: HELD })) }))); };
   });
-  press(p.root.querySelector(".to-day")!);
+  press(p.root.querySelector('.tab[data-tab="rules"]')!);
   await wait();
   return p;
 };

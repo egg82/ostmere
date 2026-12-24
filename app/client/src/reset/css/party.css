@@ -64,20 +64,14 @@
 .setting-row > .choices { margin-top: .35rem; }
 .card-body .counts-from { margin-top: .5rem; font-size: var(--t-meta); }
 
-.card-ended { padding: 0 1rem .75rem; }
-.ended { padding: .6rem .8rem .7rem; border-left: 3px solid var(--ink-dim); background: var(--raise); }
-.ended + .ended { margin-top: .5rem; }
-.ended.hurt { border-left-color: var(--alarm); }
-.ended-title { margin: 0 0 .4rem; }
-.ended-title > .part-title { display: block; margin: 0; }
-.ended-as { font-size: var(--t-story); font-weight: 500; color: var(--ink-hi); }
-.ended > .said { animation: none; margin-top: .4rem; }
-.ended > .said > .words { font-size: var(--t-body); }
-.hurts { margin-top: .6rem; border-top: 1px solid var(--rule); }
-.hurt-one { display: flex; align-items: center; gap: .6rem; padding-top: .45rem; }
+.card-result { color: var(--ink-hi); }
+.card-result .ended-as { margin-right: .5rem; font-weight: 500; }
+.card-result > .hurt-one { margin-right: .5rem; }
 .hurt-until { display: block; font-size: var(--t-meta); color: var(--ink-hi); }
+.card-result .hurt-until { display: inline; }
 .hurt-until::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .45em; background: var(--alarm); clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
-.gone-name { margin: 0; padding: .5rem 1rem .35rem; }
+.gone-card { position: relative; display: block; box-sizing: border-box; min-height: 3.25rem; padding: .5rem .9rem; }
+.gone-name { margin: 0; font-size: var(--t-body); font-weight: 500; }
 :is(.candidate, .choice):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
 @media (min-width: 48rem) {

@@ -44,3 +44,36 @@ def test_out_of_time_on_the_way_to_now_it_says_so_and_stores_nothing(town: Town)
     town.serve(stop=lambda: True)
     assert town.post("/preview", {"after": 1, **TRY}).json()["kind"] == "catching_up"
     assert town.row() == kept
+
+
+def test_a_preview_looks_no_further_once_the_account_asks_for_something_else(town: Town):
+    ready(town)
+    whole = town.post("/preview", {"after": 1, **TRY}).json()["until_at"]
+    polls = list[int]()
+
+    def meanwhile() -> bool:
+        """The forecast asks this as it goes on: the player presses something at the second time."""
+        polls.append(1)
+        if len(polls) == 2:
+            assert town.post("/preview", {"after": 1, **TRY}).json()["until_at"] == whole
+        return False
+
+    town.serve(stop=meanwhile)
+    assert town.post("/preview", {"after": 1, **TRY}).json()["until_at"] < whole
+    assert len(polls) > 2
+
+
+def test_an_action_ends_a_preview_that_is_under_way(town: Town):
+    ready(town)
+    whole = town.post("/preview", {"after": 1, **TRY}).json()["until_at"]
+    pressed = list[Any]()
+
+    def meanwhile() -> bool:
+        if not pressed:
+            pressed.append(None)
+            pressed.append(town.act({"kind": "set_rules", "owner": "player", "rules": []}, 1))
+        return False
+
+    town.serve(stop=meanwhile)
+    assert town.post("/preview", {"after": 1, **TRY}).json()["until_at"] < whole
+    assert pressed[1]["kind"] == "view"

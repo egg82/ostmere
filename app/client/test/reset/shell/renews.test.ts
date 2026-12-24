@@ -111,8 +111,7 @@ for (const name of ["scene_day", "edge_end"]) {
 // something the player opened: a day's mix, with its draft; a question, with an answer picked and not sent
 p = await open(["mixes/small", "mixes/small_after"]);
 p.click(".to-day");
-p.click(".mix-tile");
-p.click(".dock-nudge");
+p.click(".row-less");
 await holds("a mix being edited", () => { p.click(".mix-page .quiet-button"); });
 assert.equal(p.root.querySelector(".mix-page"), null);
 
@@ -153,7 +152,7 @@ for (const behind of [false, true]) {
   let answer = (): void => undefined;
   p = await open(["quiet"], (s) => { s.feedback = () => new Promise((done) => { answer = done; }); });
   p.click(".foot-link");
-  const sheet = fakeDocument.body.querySelector("dialog")!;
+  const sheet = fakeDocument.body.querySelectorAll("dialog").find((d) => !d.classList.contains("card-sheet"))!;
   const field = sheet.querySelector("textarea")!;
   field.value = "On its way";
   field.dispatchEvent(new FakeEvent("input"));
@@ -171,7 +170,7 @@ for (const slow of ["me", "makeCode", "makeWords", "devices", "removeDevice"] as
   Object.assign(own, { [slow]: (r: unknown) => new Promise((done) => { answer = () => { void real(r).then(done); }; }) });
   p = await open(["quiet"], undefined, own);
   p.root.querySelectorAll(".foot-link")[1]!.click();
-  const sheet = fakeDocument.body.querySelector("dialog")!;
+  const sheet = fakeDocument.body.querySelectorAll("dialog").find((d) => !d.classList.contains("card-sheet"))!;
   await wait(5);
   if (slow === "makeWords") sheet.querySelector(".device-words button")!.click();
   if (slow === "removeDevice") {

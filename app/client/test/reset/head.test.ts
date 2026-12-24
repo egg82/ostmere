@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import { rateWriter } from "../../src/reset/head/rates";
-import { fakeDocument, type FakeEl } from "../fake-dom";
+import { fakeDocument, FakeEvent, type FakeEl } from "../fake-dom";
 import { changed, filesIn, page, payload, wait, type Page } from "./page";
 
 const sized: (() => void)[] = [];
@@ -34,7 +34,14 @@ assert.ok(one(p, ".goal-bar").classList.contains("open") && line.getAttribute("a
 line.click();
 assert.ok(!one(p, ".goal-bar").classList.contains("open"));
 one(p, ".goal-way").click();
-assert.equal(p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === "c01")!.getAttribute("aria-expanded"), "true");
+// a link to a card brings its tile into view and lets it glow until the next press; the sheet stays shut
+const found = p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!;
+const tileOf = found.parentElement!;
+assert.equal(found.getAttribute("aria-expanded"), "false");
+assert.deepEqual(tileOf.scrolls, [{ block: "center" }]);
+assert.ok(tileOf.classList.contains("glow"));
+line.dispatchEvent(new FakeEvent("pointerdown"));
+assert.ok(!tileOf.classList.contains("glow"));
 
 // one that fits and waits on nothing is no button, and a place named over a question is a step on from it
 p = await page(["head/bare"]);
@@ -56,8 +63,8 @@ assert.equal(one(p, ".goal-line").tagName.toLowerCase(), "p");
 const opening = page(["catching_up"]);
 await wait(40);
 assert.equal(fakeDocument.body.querySelectorAll(".as-it-was").length, 1);
-assert.equal(fakeDocument.body.querySelectorAll(".page-head").length, 0, "nothing in the head is known while it catches up");
-assert.equal((await opening).root.querySelectorAll(".page-head").length, 1);
+assert.equal(fakeDocument.body.querySelector(".game")!.hidden, true, "nothing in the head is known while it catches up");
+assert.equal((await opening).root.querySelector(".game")!.hidden, false);
 
 // the season: no tile before the game shows it, nothing counting, a sign, the last day
 p = await page(["head/bare"]);
@@ -87,11 +94,10 @@ assert.equal((await page(["head/bare"])).root.querySelector('.head-tile[data-car
 p = await page(["head/ends"]);
 const rows = p.root.querySelectorAll(".store-row");
 const part = (s: string): string[] => rows.map((r) => { const n = r.querySelector(s)!; return n.hidden ? "" : n.textContent; });
-assert.deepEqual(part(".store-lasts"), ["empty", "full", "", "", "", "empty in 63 days", "Not counted yet", "",
+assert.deepEqual(part(".store-lasts"), ["empty", "full", "", "", "", "empty in 63 days", "Not counted yet",
   "No dry wood. Out: the porch lamp, the stove, and the kiln. It all lights again as soon as there's some to burn."]);
 assert.deepEqual(part(".rate-words").slice(0, 6), ["\u22120.5 an hour", "+1.3 an hour", "steady", "steady", "+5 an hour", "\u22120.004 an hour"]);
-assert.deepEqual(part(".store-have"), ["0 / 40", "40 / 40", "7 / 40", "9 / 40", "1204", "6 / 40", "", "18", "0 / 40"]);
-assert.ok([".store-rate", ".rate-list"].every((s) => rows[7]!.querySelector(s)!.hidden), "hours and carts have no rate");
+assert.deepEqual(part(".store-have"), ["0 / 40", "40 / 40", "7 / 40", "9 / 40", "1204", "6 / 40", "", "0 / 40"]);
 assert.ok([".store-have", ".store-rate", ".rate-list"].every((s) => rows[6]!.querySelector(s)!.hidden));
 assert.deepEqual(rows[2]!.querySelectorAll(".rate-list > li").map((n) => n.textContent), ["Nothing is changing it."]);
 
@@ -100,7 +106,7 @@ const under = async (fed: boolean): Promise<string | undefined> => {
   const shown = payload<Wire["Shown"]>("head/ends");
   const full = shown.view.stores[1]!;
   shown.view.stores = [{ ...full, now: { ...full.now!, rate: 0 } }];
-  shown.view.days = [{ owner: "o", name: "O", is_crew: false, active: null, running: null, rules: [], passed: [], doing: null, full: fed ? [{ card: "c", store: full.store, name: "C", one: null, wasted: 1 }] : [] }];
+  shown.view.days = [{ owner: "o", name: "O", is_crew: false, active: null, running: null, rules: [], passed: [], rule_on: null, doing: null, full: fed ? [{ card: "c", store: full.store, name: "C", one: null, wasted: 1 }] : [] }];
   const q = await page(["head/ends"], (s) => { s.open = () => Promise.resolve(shown); });
   return tile(q, "stores").querySelector(".tile-under")?.textContent;
 };
@@ -142,8 +148,8 @@ p = await page(["first_day"], (server) => {
 assert.deepEqual(felt(p), sent);
 assert.ok(!one(p, ".felt").hidden && p.root.querySelectorAll(".felt button").length === 0, "a chip is a state, not a control");
 // one goes off, and the two left come the other way round
-p.root.querySelectorAll(".card-head").find((h) => h.dataset["card"] === "c01")!.click();
-one(p, ".card-tap > button").click();
+p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!.click();
+one(p, ".card-start > button").click();
 await wait(80);
 assert.deepEqual(felt(p), sent.slice(1).reverse());
 p = await page(["quiet"]);
