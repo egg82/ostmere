@@ -54,6 +54,8 @@ barrow = ["_barrow", "cut_stones.small_heap | size 11 7 | at 14 5"]
 loaded = ["long", "cut_stones.small_heap | size 22 13 | at 12 4"]
 two_tyred = "whole | each 0,0 40,0"
 papered = ["covered", "old_papers.sheets | size 14 8 | at 18 10"]
+on_side = "whole | turn | turn"
+sled_blanket = ["sled", "shape_under_sacking.shape | size 30 15 | at 22 -4", "line 33 -3 36 10 cord", "line 42 -4 45 8 cord"]
 
 [iron_tools]
 _plank = "4 | halve"
@@ -79,6 +81,12 @@ _tall = "_board | size 34 28"
 _cut = ["rect 22 5 woodlight", "line 2 3 5 1 ink", "line 7 1 9 3 ink", "rect 3 1 ink | at 11 2", "line 16 3 19 1 ink"]
 two_new = ["_tall", "rect 20 1 wooddark | each 6,5 6,8", "_cut | each 6,12 6,19"]
 jobs_line = ["_tall", "rect 14 1 ink | each 4,5 4,9 4,13 4,17", "rect 6 1 wooddark | each 23,5 23,9 23,13 23,17", "rect 17 2 white | at 4 22"]
+last_stretch = ["_tall", "rect 14 2 white | at 10 4", "line 4 18 27 18 white", "rect 1 5 white | each 4,16 11,16 18,16", "ring 7 7 white | at 25 15", "rect 8 1 wooddark | each 5,9 5,12"]
+pencil = ["bare", "rect 9 1 iron2 | each 3,2 4,4 3,6", "rect 4 1 iron2 | each 13,2 14,5 13,7", "rect 8 1 iron2 | each 18,3 19,5 18,7"]
+pencil_blot = ["bare", "rect 9 1 iron2 | each 3,2 4,4 3,6", "rect 4 1 iron2 | each 13,2 14,5 13,7", "rect 8 1 iron2 | each 18,3 18,7", "oval 5 3 soot | at 20 4"]
+named = ["pegs", "rect 12 7 bone | at 15 10", "rect 2 3 ink | each 17,12 20,12 23,12", "rect 1 2 ink | at 25 13"]
+turned = ["pegs", "rect 1 2 white | each 3,2 9,2 12,5"]
+pegs_lamp = ["pegs", "lamp_rack.lamp | at 30 0"]
 
 [maps]
 _paper = ["rect 28 24 linen", "rect 26 22 bone | at 1 1", "rect 28 1 straw | at 0 23", "rect 2 2 straw | each 0,0 26,0"]
@@ -90,11 +98,23 @@ pebble = ["line_alive", "oval 4 3 stone | at 15 13", "rect 2 1 ash | at 16 13"]
 ward_tag = ["rect 52 40 straw", "rect 50 38 bone | at 1 1", "marks.strange | mul 0.3 0.25 0.25 | at 4 4", "marks.tallied | mul 0.5 0.4 0.35 | at 33 5", "marks.scratched | mul 0.3 0.25 0.25 | at 6 29", "marks.chalked | mul 0.3 0.25 0.25 | at 31 29", "line 27 17 37 13 ink", "oval 13 13 wooddark | at 19 13", "oval 11 11 straw | at 20 14", "rect 2 2 ink | at 26 16"]
 ward_tag_lamp = ["ward_tag", "lamp_rack.lamp | at 50 24"]
 city_steam = ["rect 52 40 straw", "rect 50 38 bone | at 1 1", "rect 30 1 ink | each 6,10 6,20 6,30", "rect 1 28 ink | each 14,6 24,6 34,6", "oval 16 12 red | fade 0.7 | at 12 13", "oval 8 7 red | fade 0.7 | at 24 18", "rect 2 2 red | each 32,8 37,10 41,14 43,19 42,25 38,30 32,33"]
+floors = ["sheet | size 52 44", "line 14 5 38 5 ink", "line 14 5 14 15 ink", "line 38 5 38 15 ink", "line 14 15 38 15 ink", "rect 1 10 ink | at 26 5", "line 14 19 38 19 ink", "line 14 19 14 29 ink", "line 38 19 38 29 ink", "line 14 29 38 29 ink", "rect 1 10 ink | at 22 19", "line 14 33 38 33 ink", "line 14 33 14 40 ink", "line 38 33 38 40 ink", "rect 1 7 ink | at 30 33"]
+north = ["sheet | size 40 18 | at 0 0", "sheet | size 40 30 | at 0 15", "rect 2 2 blackiron3 | each 4,14 34,14", "line 8 40 18 30 ink", "line 18 30 20 18 ink", "line 20 18 21 3 ink"]
+north_rolled = ["rect 42 8 linen", "rect 42 3 bone | at 0 2", "rect 42 1 straw | at 0 6", "oval 5 8 straw | at -2 0", "oval 3 4 cord | at -1 2", "rect 2 8 cord | at 14 0"]
+_scarps = ["_paper", "line 4 9 10 7 stonedark", "line 10 7 16 9 stonedark", "rect 1 3 stonedark | each 5,10 8,9 11,9 14,10", "line 12 16 18 14 stonedark", "line 18 14 24 16 stonedark", "rect 1 3 stonedark | each 13,17 16,16 19,16 22,17"]
+_dots = "rect 2 2 ink | each 3,19 6,16 9,13 11,10 13,7 16,5"
+cross_gully = ["_scarps", "_dots", "line 18 3 20 8 ink", "line 23 3 21 8 ink"]
+cross_ring = ["_scarps", "_dots", "ring 7 7 red | at 18 2"]
+cross_rocks = ["_scarps", "_dots", "oval 3 3 ink | each 19,3 23,3 21,6"]
 
 [cords]
 coiled = "1"
 strung = ["line 0 0 30 5 cord", "line 30 5 60 0 cord", "line 0 1 30 6 bark", "line 30 6 60 1 bark"]
 laid_out = ["line 0 4 14 1 cord", "line 14 1 30 5 cord", "line 30 5 52 2 cord", "line 0 5 14 2 bark", "line 14 2 30 6 bark", "line 30 6 52 3 bark"]
+thick = "coiled | size 28 20"
+_hook = ["rect 3 9 iron1", "rect 8 3 iron1 | at 0 8", "rect 3 6 iron1 | at 6 3", "rect 1 8 iron2 | at 1 0", "rect 2 2 iron2 | at 6 2"]
+hooked = ["thick", "line 24 12 31 6 cord", "_hook | at 29 3"]
+sacked = ["thick", "shape_under_sacking.shape | size 26 15 | at 1 4", "line 9 4 9 19 cord", "line 19 4 19 19 cord"]
 
 [fiddle]
 bare = "1"
@@ -124,7 +144,14 @@ _table = "hall_inside.table | trim | size 60 22"
 _pile = "sheets | size 14 8"
 _forms = ["_table | at 0 14", "_pile | each 3,16 3,13 3,10", "_pile | each 19,19 19,16", "_pile | each 18,9 18,6", "written_sheet.sheet | trim | size 8 10 | at 48 20"]
 forms_round = ["_forms", "leaded_lamp.lamp | mul 0.5 0.5 0.55 | size 11 14 | at 30 8"]
-forms_round_lit = ["_forms", "oval 34 24 glow | fade 0.25 | at 19 3", "leaded_lamp.lamp | size 11 14 | at 30 8"]
+forms_round_lit = ["_forms", "oval 34 24 glow | fade 0.25 | at 19 4", "leaded_lamp.lamp | size 11 14 | at 30 8"]
+stone_on_forms = ["_pile | each 0,8 3,6 1,4 2,2", "cut_stones.one | size 14 11 | at 2 -4"]
+_ream = ["rect 16 10 bone", "rect 16 1 straw | each 0,3 0,6 0,9", "rect 9 1 stonedark | at 3 1"]
+_weight = "cut_stones.one | size 12 9"
+pages_1 = ["_ream | at 0 6", "_weight | at 2 1"]
+pages_2 = ["_ream | each 0,6 19,6", "_weight | at 2 1"]
+pages_3 = ["_ream | each 0,6 19,6 38,6", "_weight | at 2 1"]
+pages_4 = ["_ream | each 0,6 19,6 38,6 57,6", "_weight | at 2 1"]
 
 [fish_things]
 _basket = "2"

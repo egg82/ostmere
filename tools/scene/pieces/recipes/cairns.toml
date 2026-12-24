@@ -43,3 +43,4 @@ stone = ["rect 7 7 stone0 | at 2 0", "rect 9 6 stone0 | at 1 1", "rect 10 4 ston
 [polished_ice]
 _ice = "1 | halve | sub 80 0 16 7 | ramp ice"
 strip = ["_ice | row 8 16 | clear 0 0 2 1 | clear 126 0 2 1 | clear 0 6 3 1 | clear 125 6 3 1", "rect 124 5 ice2 | fade 0.6 | at 2 1", "rect 122 1 ice1 | at 3 6", "rect 52 1 white | each 8,2 70,2", "rect 18 1 frost | each 36,3 100,3"]
+half = "strip | size 64 7"

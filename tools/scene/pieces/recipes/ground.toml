@@ -109,6 +109,8 @@ burnt = "laid | ramp char | speck flame 0.06 2"
 hot_ash = ["oval 70 16 soot | at -4 0", "oval 62 11 ash | fade 0.5 | at 0 3", "burnt | at 0 2", "rect 2 1 ember1 | each 5,13 16,14 29,13 44,14 58,11 63,6"]
 _flame = "burning_stick.flame_still | sub 9 0 7 8 | trim"
 alight = ["oval 70 16 soot | at -4 6", "oval 62 11 ember1 | fade 0.6 | at 0 9", "burnt | at 0 8", "_flame | each 1,4 9,2 17,5 25,0 33,3 41,1 49,4 56,3", "_flame | each 5,8 21,9 37,7 53,9"]
+swept = ["oval 62 18 mud2 | fade 0.8", "oval 52 14 mud2 | fade 0.6 | at 5 2", "line 8 8 24 3 mud0", "line 14 13 34 6 mud0", "line 26 15 46 8 mud0", "line 38 15 54 9 mud0"]
+scorched = ["oval 76 20 soot | fade 0.45", "oval 66 15 soot | fade 0.8 | at 5 2", "oval 44 9 soot | at 16 5", "rect 2 1 ash | each 14,7 30,11 41,6 55,12 63,9"]
 
 [filter_bed]
 _trough = "1 | swap blue sacking"

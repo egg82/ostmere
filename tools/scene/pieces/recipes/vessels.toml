@@ -49,6 +49,10 @@ cask_row = "cask | each 0,0 17,0 34,0 51,0"
 _netting = ["line 0 0 14 17 cord", "line 7 0 16 11 cord", "line 0 7 9 17 cord", "line 16 0 2 17 cord", "line 9 0 0 11 cord", "line 16 7 7 17 cord"]
 eel_netted = ["cask | at 4 8", "_netting | at 4 9", "line 0 6 26 2 woodlight", "line 0 7 26 3 wooddark"]
 eel_turned = ["cask | upend | at 4 8", "_netting | at 4 9", "line 0 26 26 22 woodlight", "line 0 27 26 23 wooddark"]
+basin_water = ["oval 26 14 stone0", "oval 24 12 stone2 | at 1 1", "oval 20 8 stone0 | at 3 2", "oval 18 7 water | at 4 3", "rect 6 1 frost | at 8 5"]
+basin_turned = ["oval 26 9 stone0 | at 0 6", "oval 24 12 stone1 | at 1 0", "oval 18 8 stone2 | at 4 1", "oval 10 3 stone3 | at 7 2"]
+basin_ice = ["basin_water", "rect 5 3 ice2 | each 6,6 15,8", "rect 3 2 white | each 13,5 8,9", "rect 2 1 white | at 16 8"]
+basin_frozen = ["basin_water", "oval 18 7 ice2 | at 4 3", "line 7 5 13 8 white", "line 13 8 19 5 white", "rect 2 1 white | each 6,8 17,8"]
 
 [crocks_and_pots]
 crock = "1"
@@ -64,6 +68,8 @@ kettle = ["_far", "big_pot | size 18 16 | at 13 4", "_near"]
 kettle_fire = ["_far", "big_pot | size 18 16 | at 13 0", "opened_fire.flames | trim | size 14 9 | at 15 12", "_near"]
 kettle_hung = ["rect 36 2 wooddark | at 0 8", "rect 2 34 wooddark | each 0,8 34,8", "line 17 10 17 17 ink", "line 17 17 11 24 ink", "line 17 17 24 24 ink", "big_pot | size 18 16 | at 9 22", "oval 10 3 water | at 12 24"]
 kettle_hung_steam = ["thin_smoke.leaning | mul 1.6 1.6 1.6 | size 20 30 | at 8 -6", "kettle_hung"]
+late = ["big_pot", "rect 6 3 ember1 | at 26 21", "rect 2 2 flame | at 28 20"]
+late_lidded = ["late", "oval 22 7 iron1 | at 2 3", "oval 18 4 iron2 | at 4 3", "rect 4 3 iron0 | at 11 1"]
 
 [cellar_stores]
 _sack = "1"
@@ -94,7 +100,30 @@ ashore_dark = "post_dark | each 0,0 22,5 44,10 66,15"
 ashore_lit = "post_lit | each 0,0 22,5 44,10 66,15"
 _blue = "post_lit | swap red+brown+yellow blue"
 blue_row = "_blue | each 0,0 24,0 48,0 72,0"
-blue_row_night = ["oval 24 24 frost1 | fade 0.25 | each -5,-4 19,-4 43,-4 67,-4", "blue_row"]
+blue_row_night = ["oval 24 24 frost1 | fade 0.25 | each -8,-6 16,-6 40,-6 64,-6", "blue_row"]
+_glows = "oval 24 24 glow | fade 0.25 | each 0,0 30,0"
+two = "post_lit | each 0,0 30,0"
+two_night = ["_glows | at -8 -6", "two"]
+four = "post_lit | each 0,0 30,0 60,0 90,0"
+four_night = ["_glows | at -8 -6", "_glows | at 52 -6", "four"]
+four_far = ["two", "post_dark | each 60,0 90,0"]
+four_far_night = ["_glows | at -8 -6", "four_far"]
+two_unlit = "post_dark | each 0,0 30,0"
+one_unlit = "post_dark"
+one_night = ["oval 24 24 glow | fade 0.25 | at -8 -6", "post_lit"]
+three = "post_lit | each 0,0 30,0 60,0"
+three_night = ["_glows | at -8 -6", "oval 24 24 glow | fade 0.25 | at 52 -6", "three"]
+far_night = ["oval 40 40 glow | fade 0.3 | at -16 -14", "post_lit"]
+on_ash = ["oval 30 9 ash | at -7 14", "oval 20 5 stone3 | fade 0.6 | at -2 15", "lit | at 0 6"]
+wrapped = ["dark | size 18 22", "bedrolls.folded | ramp sacking | size 30 13 | at -6 14"]
+frosted = "caked | dust frost 6 | speck frost 0.3"
+twelve = "post_lit | each 0,0 16,0 32,0 48,0 64,0 80,0 96,0 112,0 128,0 144,0 160,0 176,0"
+twelve_unlit = "post_dark | each 0,0 16,0 32,0 48,0 64,0 80,0 96,0 112,0 128,0 144,0 160,0 176,0"
+twelve_far = ["post_lit | each 0,0 16,0 32,0 48,0 64,0 80,0 96,0 112,0 128,0 144,0", "post_dark | each 160,0 176,0"]
+_low = ["marker_stakes._bare | at 1 4", "lit | mul 0.75 0.65 0.5"]
+low_0 = "_low | each 0,0 16,0 32,0 48,0 64,0 80,0 96,0 112,0 128,0 144,0 160,0 176,0"
+low_2 = ["_low | each 0,0 16,0 32,0 48,0 64,0 80,0 96,0 112,0 128,0 144,0", "post_dark | each 160,0 176,0"]
+low_3 = ["_low | each 0,0 16,0 32,0 48,0 64,0 80,0 96,0 112,0 128,0", "post_dark | each 144,0 160,0 176,0"]
 
 [water_butt]
 butt = "1"
@@ -153,7 +182,14 @@ _green = { o = "lead0", l = "lead1", h = "lead3", g = "green2", y = "green3", f 
 lamp_green = ["_green", "_green | flip | at 8 0"]
 _table = "hall_inside.table | trim | size 46 16"
 table_unlit = ["_table | at 0 14", "lamp | mul 0.5 0.5 0.55 | at 15 0"]
-table_lit = ["_table | at 0 14", "oval 34 24 glow | fade 0.25 | at 6 -2", "lamp | at 15 0"]
+table_lit = ["_table | at 0 14", "oval 34 24 glow | fade 0.25 | at 6 0", "lamp | at 15 0"]
+pair = "lamp | each 0,0 28,0"
+one_out = ["lamp", "lamp | mul 0.45 0.45 0.55 | at 28 0"]
+_page = ["rect 14 10 wooddark", "rect 12 8 bone | at 1 1", "rect 8 1 ink | each 3,3 3,5 3,7"]
+table_roll = ["_table | at 0 14", "_page | at 6 13"]
+table_roll_lamp = ["table_roll", "lamp | at 27 0"]
+roll_open = ["_table | at 0 14", "_page | each 4,13 17,13", "door_bench.bench | at 50 16"]
+roll_shut = ["_table | at 0 14", "sealed_book.shut | at 6 10", "lamp | mul 0.5 0.5 0.55 | at 27 0", "door_bench.bench | at 50 16"]
 
 [lidded_tub]
 tub = ["1 | sub 0 12 16 16 | swap light wood", "oval 16 9 wood0 | at 0 -4", "oval 14 6 wood1 | at 1 -3", "oval 12 4 wood2 | at 2 -3", "rect 4 2 wood0 | at 6 -3"]

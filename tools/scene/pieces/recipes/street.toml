@@ -55,6 +55,14 @@ offices_cold = ["_road_cold | at 0 78", "_front", "_holes", "_desks"]
 offices_cold_dark = "offices_cold | mul 0.5 0.52 0.62"
 offices_empty = ["_road | at 0 78", "_front", "_holes", "_desks"]
 offices_empty_dark = "offices_empty | mul 0.5 0.52 0.62"
+_pens = "rect 7 1 ink | each 13,69 63,69 113,69"
+offices_dead = ["_road | at 0 78", "_front", "_holes", "_up | sub 0 0 126 24 | at 12 40", "_desks", "_pens"]
+offices_dead_dark = "offices_dead | mul 0.5 0.52 0.62"
+_table = ["rect 118 8 wood", "rect 118 1 woodlight", "rect 118 2 wooddark | at 0 6", "rect 2 7 wooddark | each 3,8 57,8 113,8"]
+_sheets = "rect 9 3 bone | each 9,1 37,1 65,1 93,1"
+_clerks = ["_sit", "_sit_2 | at 28 0", "_sit_3 | at 56 0", "_sit_4 | at 84 0"]
+_line = ["_clerks | at 4 0", "_table | at 0 20", "_sheets | at 0 21"]
+deep_sit = ["oval 140 90 ember1 | fade 0.25 | at -11 -4", "_line", "_line | at 0 27", "_line | at 0 54"]
 
 [shut_road_lamps]
 unlit = ["1", "1 | sub 5 7 4 4 | ramp blackiron | at 5 7"]
