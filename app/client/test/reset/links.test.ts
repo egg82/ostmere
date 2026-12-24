@@ -45,9 +45,12 @@ Object.assign(window, { umami: { track: (name: string, data: Record<string, unkn
 for (const back of [phoneBack, () => button(p)]) {
   head(p, "c03").click();
   scroll(300);
+  const sheet = card(p, "c03").querySelector("dialog")!;
+  assert.equal(sheet.open, true);
   named(p, ".sheet-at", placeName("l1")).click();
   await wait(10);
   assert.equal(title(p), placeName("l1"));
+  assert.equal(sheet.open, false, "the sheet isn't left over the page the name leads to");
   assert.equal(scroll(), 0);
   const there = one(p, '.visit-page .card-more[data-card="c03"]');   // its tile and its sheet on the place's own page
   there.click();
