@@ -13,6 +13,7 @@ from ...design.records import Line, Screen, Slot
 from ...design.effects import Effect
 from ...design.saying.sums import Numbers
 from ...design.scenes.moves import Held
+from ...design.sides import listed, parts
 from ...economy.cards import is_open, state_of
 from ...economy.changes import held
 from ...economy.changes import price as due
@@ -27,6 +28,7 @@ from ..blanks import numbers
 from ..drawn import Picture
 from ..known import FromEconomy, Seam
 from ..save import Save
+from ..told import Beside, LinkTo
 from ..town import picture, town_light
 from ..town.met import met
 from ..town.now import now_of
@@ -67,6 +69,12 @@ class Words:
         self.drawn = frozenset(s.id for s in catalogue.screens if s.kind == "poses")
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")
         self.season_card = tuple(s for s in catalogue.screens if (s.kind, s.id) == ("screen", "season_card"))
+        self.beside: Mapping[LineKey, Beside] = {
+            LineKey(str(line)): Beside(LinkTo(kind), str(name))
+            for s in catalogue.screens if s.kind == "screen" and "beside" in s.fields
+            for kind, name in parts(s.fields["beside"]).items()
+            for line in listed(s.fields.get("lines"))}
+        """What each note's line stands beside (SC53)."""
 
 
 class _ById:
@@ -78,6 +86,11 @@ class _ById:
 
     def __eq__(self, other: object) -> bool:
         return isinstance(other, _ById) and other.catalogue is self.catalogue
+
+
+def first_day(save: Save) -> bool:
+    """The opening is on, and nothing after it has opened."""
+    return save.story.opened == frozenset({OPENING})
 
 
 @lru_cache(maxsize=2)
@@ -154,8 +167,7 @@ class Desk:
 
     @property
     def first_day(self) -> bool:
-        """The opening is on, and nothing after it has opened."""
-        return self.save.story.opened == frozenset({OPENING})
+        return first_day(self.save)
 
     @cached_property
     def stores(self) -> tuple[StoreId, ...]:

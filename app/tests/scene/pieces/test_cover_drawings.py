@@ -1,0 +1,34 @@
+"""What lies over a whole picture is drawn at that picture's size and stood on its bottom middle, so it covers all of it."""
+import json
+
+from tests.scene.pieces.blank import SCENE, build
+from tests.scene.pieces.test_pieces_scenes import records, rows
+from pieces import forms   # tools/scene, on the path blank puts it on
+
+SHEETS = build.ROOT / "content/reset/sheets"
+OVER_ALL = {"i-2/fog", "ii-1/still_fog", "i-3/drift_sky", "ii-4/drift_wind", "i-5/clear_sky", "iv-5/still_fog_flats", "ii-2/fog_boar"}
+
+
+def lines(name: str) -> list[dict[str, object]]:
+    return [json.loads(line) for line in (SHEETS / name).read_text().splitlines()]
+
+
+def test_every_cover_is_as_large_as_its_picture_in_every_state_and_stands_at_its_bottom_middle() -> None:
+    spot_at = {str(r["id"]): str(r["picture"]) for r in lines("spots.jsonl")}
+    size = {str(r["picture"]): tuple(int(n) for n in str(r["size"]).split(";")[0].split(" x ")) for r in lines("pictures.jsonl")
+            if " x " in str(r["size"])}
+    every = records()
+    covers = [r for r in rows() if r.get("layer") == "cover"]
+    assert {r["record"] for r in covers} == OVER_ALL and (SCENE / "pieces/scenes.jsonl").exists()
+    short: list[str] = []
+    for row in covers:
+        record = every[row["record"]]
+        wide, high = size[spot_at[record["spot"]]]
+        assert row["foot"] == [wide // 2, high], row["record"]
+        made = forms.FORMS[row.get("piece") or record["piece"]]([])
+        for side in ("day", "night"):
+            states = [row[side]] if isinstance(row[side], str) else [case["state"] for case in row[side]]
+            for state in states:
+                drawing = made.get(state) or made[f"{state}_still"]
+                short += [f"{row['record']} {state}: {drawing.size}"] if drawing.size != (wide // 2, high // 2) else []
+    assert short == []

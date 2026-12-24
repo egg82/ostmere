@@ -10,11 +10,14 @@ from collections.abc import Callable, Sequence
 
 from PIL import Image, ImageDraw
 
-from draw import kit
+from draw import kit, parts as scenery
+from pieces import today
+from pieces.forms.covers import blown_cover, fog_covers, star_cover
 from pieces.forms.drawn import (
     blown, cracked, dunes, flame, fog, glow, loop, marks, over, painted, patch, plume, ridges, silhouettes, sky, speckle, trodden,
     wave)
-from pieces.ops import CLEAR, swap
+from pieces.forms.land import short_drying_wall
+from pieces.ops import CLEAR, mul, swap, trim
 from pieces.palette import INKS, RAMPS, Rgb
 from pieces.recipe import States
 
@@ -24,10 +27,36 @@ def clean_ground_ring(_: Sequence[Image.Image]) -> States:
     return {"patch": patch(56, 32, bare, 50, 3), "ring": patch(56, 32, bare, 120, 3, 0.55)}
 
 
+def _wetted(img: Image.Image) -> Image.Image:
+    return mul(img, 0.55, 0.6, 0.75)
+
+
+def _rail() -> dict[str, Image.Image]:
+    bare, drying = scenery.rack(), scenery.wood_drying()
+    drying.alpha_composite(bare)
+    return {"bare": bare, "drying": drying}
+
+
+def wet_rail(state: str) -> Image.Image:
+    """The drying rail's own pixels (todays.toml's `opened_drying`), darkened and cooled, cut by the box its states share so
+    that the film stands where the rail does. A recipe's `today` calls it: it is at the scene's scale already."""
+    made = _rail()
+    return _wetted(made[state].crop(today.box(made)))
+
+
+def wet_short_wall() -> Image.Image:
+    """The short drying wall the same way, at the bottom middle of a canvas the size of the rail's film: the record's films
+    have one size, and its pixels land where the wall's own do."""
+    wall = kit.up(trim(short_drying_wall([])["short"]))
+    left, top, right, bottom = today.box(_rail())
+    out = Image.new("RGBA", (right - left, bottom - top), CLEAR)
+    out.alpha_composite(wall, ((out.width - wall.width) // 2, out.height - wall.height))
+    return _wetted(out)
+
+
 def wet_wood(_: Sequence[Image.Image]) -> States:
-    """A film to lay over the wall's own wood, and the drips off its foot."""
+    """The drips off the foot of wet wood."""
     rng = random.Random(4)
-    streak = [rng.randrange(60, 150) for _ in range(32)]
     drops = [(rng.randrange(32), rng.random()) for _ in range(6)]
 
     def drip(t: float) -> Image.Image:
@@ -37,7 +66,7 @@ def wet_wood(_: Sequence[Image.Image]) -> States:
             img.putpixel((x, y), (*INKS["frost"], 230))
             img.putpixel((x, max(y - 1, 0)), (*INKS["water"], 200))
         return img
-    return {"film": painted(32, 32, lambda x, y: ((22, 30, 42), streak[x]))} | loop("drips", drip)
+    return loop("drips", drip)
 
 
 def wet_ground(_: Sequence[Image.Image]) -> States:
@@ -64,8 +93,9 @@ def straight_smoke(_: Sequence[Image.Image]) -> States:
 
 def clear_night_sky(_: Sequence[Image.Image]) -> States:
     soft = painted(20, 7, lambda x, y: ((10, 12, 20), 110) if math.hypot((x - 9.5) / 10, (y - 3) / 3.5) < 1 else None)
+    wide = kit.resize(soft, (44, 11))
     return loop("few_stars", sky(160, 64, 14)) | loop("stars", sky(160, 64, 130)) | {
-        "shadow": soft, "wide_shadow": kit.resize(soft, (44, 11))}
+        "shadow": soft, "wide_shadow": wide} | star_cover(wide)
 
 
 def frost_and_rime(_: Sequence[Image.Image]) -> States:
@@ -126,7 +156,7 @@ def thin_smoke(_: Sequence[Image.Image]) -> States:
 
 
 def fog_layers(_: Sequence[Image.Image]) -> States:
-    return loop("thick", fog(96, 48, 250, 23)) | loop("thin", fog(96, 40, 120, 24)) | loop("shapes", fog(96, 40, 190, 25, silhouettes()))
+    return loop("thick", fog(96, 48, 250, 23)) | loop("thin", fog(96, 40, 120, 24)) | loop("shapes", fog(96, 40, 190, 25, silhouettes())) | fog_covers()
 
 
 def steam(_: Sequence[Image.Image]) -> States:
@@ -135,7 +165,7 @@ def steam(_: Sequence[Image.Image]) -> States:
 
 
 def blown_ash(_: Sequence[Image.Image]) -> States:
-    return loop("blown", blown(96, 64, 46, 27))
+    return loop("blown", blown(96, 64, 46, 27)) | blown_cover()
 
 
 def hot_pool(parts: Sequence[Image.Image]) -> States:

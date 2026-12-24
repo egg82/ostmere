@@ -18,7 +18,7 @@ CARRIED = {
     "carried": "keeps id to amount back leaves until",
     "beats": "id late when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
              "takes[].when takes[].what takes[].each takes[].amount takes[].leaves takes[].part.of takes[].part.share says repeats at_once waits_for "
-             "reopens[].when reopens[].card clears[].when clears[].scene clears[].states bill_from seats",
+             "reopens[].when reopens[].card clears[].when clears[].scene clears[].states bill_from seats heard",
     "offers": "id late when who place told holds pick again answers[].* change.until change.answers[].* left.sets.* left.soon "
               "left.cost.* left.gives[].when left.gives[].what left.gives[].each left.gives[].amount",
     "answer": "id card when counts sets.* cost.* cost[].when cost[].cost.* grey grey[].when grey[].line gives[].when "
@@ -41,13 +41,13 @@ CARRIED = {
               "night.spot[].spot day.before.spot day.before.pose "
               "night.before.spot night.before.pose day night piece name day.with.* day.idle night.with.* night.idle guest",
     "scene": "id when until day night piece spot spot[].when spot[].spot takes_over fire_of with.* idle",
-    "screen": "id when lines plays at piece asset same_as ends keeps caption caption[].when caption[].caption",
+    "screen": "id when lines beside.card beside.store beside.skill beside.part plays at piece asset same_as ends keeps caption caption[].when caption[].caption",
     "bill": "id price joins leaves seasons pays order unpaid unpaid.sets.* unpaid.off unpaid.on unpaid.holds back sets.* after",
     "handover": "name kind at_b4", "pages": "place name name[].when name[].name opens picture picture[].when picture[].picture", "pictures": "picture name size views[].when views[].size states ash ash_over seats",
     "pieces": "id kind from pack file box cut credit parts[].pack parts[].file parts[].box parts[].cut",
     "spots": "id picture at for holds footprint.w footprint.h box door row shares instead[].when instead[].spot", "sums": "stretch from source as source[].when "
     "source[].source", "sum-names": "name since.state since.stage since.cards.*", "ui-words": "id kind text plural comes_by unit when", "poses": "person pose state fit",
-    "scenes": "record piece foot layer burns[].state burns[].flames day day[].when day[].state night night[].when night[].state unlit.* fit", "files": "piece state file frames ms",
+    "scenes": "record piece foot layer over burns[].state burns[].flames day day[].when day[].state night night[].when night[].state unlit.* fit", "files": "piece state file frames ms",
     "targets": "field phrase kind ids rates on as unit upto", "acts-vocabulary": "field value",
     "effect-fields": "word rates walkers_less walkers_at_most.* floor_of floor_before instead.* stages change",
 }

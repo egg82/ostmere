@@ -81,7 +81,7 @@ assert.equal(held(button(p, "Save"), "disabled"), true);
 
 // a mix with a card that is gone: named, greyed, and right again once the card is out
 set(p, ".head-pick", "p01", "change");
-assert.equal(one(p, ".mix-notice").textContent, "Repaint the weathercock is no longer done, so this mix can't run.");
+assert.equal(one(p, ".mix-notice").textContent, "Repaint the weathercock is no longer done, so this mix can't run. Take it out and the mix runs again.");
 assert.ok(one(p, ".mix-page").classList.contains("cannot-run"));
 press(all(p, ".mix-tile")[1]!);
 set(p, ".dock-number", "0", "change");
@@ -163,10 +163,11 @@ assert.ok(foreseen.at(-1)!.every((a) => a.kind !== "save_mix" || a.name), "the s
 assert.equal(held(one(p, ".mix-head").querySelector(".main-button")!, "disabled"), false);
 
 // a store that fills or runs out past what the forecast looked at still says when, and one the forecast says won't, says nothing
-const beyond = async (rate: number, now: Partial<Wire["Motion"]>): Promise<string> => {
+const inSeconds = (at: number, s: { fills?: number; empties?: number }): object => ({ ...(s.fills ? { fills_at: at + s.fills } : {}), ...(s.empties ? { empties_at: at + s.empties } : {}) });
+const beyond = async (rate: number, now: Partial<Wire["Motion"]>, looked: { fills?: number; empties?: number } = {}): Promise<string> => {
   const shown = structuredClone(none);
   shown.view.stores = [{ ...shown.view.stores[0]!, cap: 3_600_000_000, fills_at: null, empties_at: null, now: { since: shown.view.at, value: 0, rate: 40, limit: 3_600_000_000, ...now } }];
-  const got = { ...quicker, until_at: shown.view.at + 14 * 86_400, stores_after: [{ store: slow.store, rate, fills_at: null, empties_at: null }] };
+  const got = { ...quicker, until_at: shown.view.at + 14 * 86_400, stores_after: [{ store: slow.store, rate, fills_at: null, empties_at: null, ...inSeconds(shown.view.at, looked) }] };
   const q = await opened(["quiet"], (server) => { server.open = () => Promise.resolve(shown); server.preview = () => Promise.resolve(got); });
   press(button(q, "Add"));
   press(one(q, ".mix-tile"));
@@ -176,6 +177,10 @@ const beyond = async (rate: number, now: Partial<Wire["Motion"]>): Promise<strin
 assert.equal(await beyond(1000, {}), "full in 42 days");
 assert.equal(await beyond(-1000, { value: 2_592_000_000 }), "empty in 30 days");
 assert.equal(await beyond(10_000, {}), "", "the forecast looked there and it didn't fill");
+// a batch comes in and fills it for a moment, while the rest of the day uses it up: what is said goes with the rate beside it
+assert.equal(await beyond(-1000, { value: 2_592_000_000 }, { fills: 2, empties: 7200 }), "empty in 2 hours");
+assert.equal(await beyond(1000, {}, { fills: 7200, empties: 2 }), "full in 2 hours");
+assert.equal(await beyond(0, {}, { fills: 2 }), "full in 2s", "with no rate, what comes in is all there is to say");
 
 // adding: the first share is an equal slice, out of the idle time and then from the others in proportion
 const card = (id: string): { kind: "card"; id: string } => ({ kind: "card", id });

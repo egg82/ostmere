@@ -84,6 +84,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/town/day": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Day
+         * @description One day of "What happened", for the player's own town. 404 `not_found`: it has no such day.
+         */
+        post: operations["read_town_day"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/town/look": {
         parameters: {
             query?: never;
@@ -213,6 +233,11 @@ export interface components {
              * @description Seconds since midnight on the player's own clock. The game's dawns follow it.
              */
             second_of_day: number;
+        };
+        /** Beside */
+        Beside: {
+            to: components["schemas"]["LinkTo"];
+            id: components["schemas"]["Id"];
         };
         /** Bill */
         Bill: {
@@ -435,6 +460,8 @@ export interface components {
             blocked: components["schemas"]["Block"] | null;
             /** @description The first unmet need of the next stage, for `matters` "need". Null: none, or none that has words. */
             unmet_need: components["schemas"]["Words"] | null;
+            /** @description To the skill's row, where `unmet_need` asks for a level of one. */
+            unmet_link: components["schemas"]["Link"] | null;
             /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
             queue_as: components["schemas"]["Queueing"] | null;
             /**
@@ -574,6 +601,13 @@ export interface components {
              */
             later: boolean;
         };
+        /** Count */
+        Count: {
+            /** Have */
+            have: number;
+            /** Of */
+            of: number;
+        };
         /**
          * Day
          * @description One person's or crew's row.
@@ -606,6 +640,25 @@ export interface components {
             claims: components["schemas"]["Claim"][];
             /** @description Null until the game shows it. */
             hands: components["schemas"]["Hands"] | null;
+        };
+        /** DayRequest */
+        DayRequest: {
+            /** @description A page of the Book's `happened` part. */
+            page_id: components["schemas"]["Id"];
+        };
+        /**
+         * DayShown
+         * @description What was said on one day (SC52), in the order it was said and in its words. It changes nothing.
+         */
+        DayShown: {
+            /**
+             * Kind
+             * @constant
+             */
+            kind: "day";
+            page_id: components["schemas"]["Id"];
+            /** Lines */
+            lines: components["schemas"]["Line"][];
         };
         /**
          * DeleteMix
@@ -649,6 +702,13 @@ export interface components {
              * @description No longer at the top of the work page: a scene's line or a later job's words have its place. Its card still tells it.
              */
             replaced: boolean;
+            /** @description When it ended. With the card, which end this is. */
+            at: components["schemas"]["At"];
+            /**
+             * Unheard
+             * @description In the opening: the page hasn't said it has shown the words (LookRequest.talk_ids).
+             */
+            unheard: boolean;
         };
         /**
          * ErrorCode
@@ -689,6 +749,8 @@ export interface components {
             text: components["schemas"]["Words"];
             /** Links */
             links: components["schemas"]["Link"][];
+            /** Tallies */
+            tallies: components["schemas"]["Count"][];
         };
         /** Guard */
         Guard: {
@@ -782,7 +844,7 @@ export interface components {
          *     the same layer (people are with STANDING). What lies in GROUND is in its records' order, the oldest lowest.
          * @enum {string}
          */
-        Layer: "ground" | "ground_light" | "standing" | "flame" | "light";
+        Layer: "ground" | "ground_light" | "standing" | "cover" | "flame" | "light";
         /**
          * Light
          * @enum {string}
@@ -825,7 +887,7 @@ export interface components {
          * LinkTo
          * @enum {string}
          */
-        LinkTo: "card" | "question" | "place" | "person" | "store" | "road" | "book_page" | "screen";
+        LinkTo: "card" | "question" | "place" | "person" | "store" | "skill" | "road" | "book_page" | "screen" | "part";
         /**
          * LookRequest
          * @description What the player has now opened or dismissed, so that its mark clears. It isn't an action: it carries no count, changes nothing
@@ -1011,7 +1073,7 @@ export interface components {
             line: components["schemas"]["Id"];
             text: components["schemas"]["Words"];
             /** @description What it is about, if that is on screen. */
-            beside: components["schemas"]["Link"] | null;
+            beside: components["schemas"]["Beside"] | null;
             /** Links */
             links: components["schemas"]["Link"][];
         };
@@ -1686,8 +1748,19 @@ export interface components {
             level: number;
             /** Top */
             top: number;
-            /** @description Experience, in the same units as a store. */
+            /** @description Experience in thousandths of a hand-second, stopping at the next level. */
             now: components["schemas"]["Motion"];
+            /** @description Where this level began, in the same units. */
+            level_from: components["schemas"]["Units"];
+            /** @description None at the top. */
+            level_to: components["schemas"]["Units"] | null;
+            /** @description What the next level brings, or that there is none. */
+            brings: components["schemas"]["Words"] | null;
+            /**
+             * Raised By
+             * @description The cards on screen that raise it.
+             */
+            raised_by: components["schemas"]["Id"][];
         };
         /** SkillReached */
         SkillReached: {
@@ -2301,6 +2374,66 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BookReply"];
+                };
+            };
+            /** @description no_account */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description not_found: the account has no game yet */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description invalid_decision: the request does not fit the models */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description save_unavailable (Retry-After) */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    read_town_day: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DayRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DayShown"];
                 };
             };
             /** @description no_account */

@@ -130,6 +130,7 @@
 {"piece": "blanche", "state": "standing", "file": "standing_front", "frames": null, "ms": null}
 {"piece": "blanche", "state": "walking", "file": "front_1", "frames": null, "ms": null}
 {"piece": "blown_ash", "state": "blown", "file": "blown", "frames": 8, "ms": 160}
+{"piece": "blown_ash", "state": "camp_blown", "file": "camp_blown", "frames": 8, "ms": 160}
 {"piece": "bridget", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "bridget", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
 {"piece": "bridget", "state": "crouching", "file": "crouching_right", "frames": null, "ms": null}
@@ -169,6 +170,7 @@
 {"piece": "charles", "state": "sitting", "file": "sitting_front", "frames": null, "ms": null}
 {"piece": "charles", "state": "standing", "file": "standing_front", "frames": null, "ms": null}
 {"piece": "charles", "state": "walking", "file": "front_1", "frames": null, "ms": null}
+{"piece": "clear_night_sky", "state": "camp_stars", "file": "camp_stars", "frames": 8, "ms": 160}
 {"piece": "clear_night_sky", "state": "few_stars", "file": "few_stars", "frames": 8, "ms": 160}
 {"piece": "clear_night_sky", "state": "stars", "file": "stars", "frames": 8, "ms": 160}
 {"piece": "clerk", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}

@@ -3,8 +3,7 @@ import { el, setText } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import { endedNodes } from "../party/ended";
 import { queueWay } from "../queue/way";
-import { named } from "../talk/leads";
-import { putNotes } from "../talk/notes";
+import { linked, named } from "../talk/leads";
 import { timeBar } from "./bar";
 import { factOf, held, type Card } from "./facts";
 import { ring } from "./glow";
@@ -73,12 +72,16 @@ export class CardRow {
     this.way.draw(card, view);
     this.go.draw(card, view, this.open);
     const plain = opening && fact.shape === "open" && card.matters === "nothing" && !held(view, card);
-    if (!plain || (this.go.button.hidden && this.way.button.hidden)) said.append(el("span", "fact-words", fact.text));   // the button beside it says as much
+    if (!plain || (this.go.button.hidden && this.way.button.hidden)) {
+      const words = el("span", "fact-words");
+      words.append(...linked(ctx, view, fact.text, card.unmet_link?.words === fact.text ? [card.unmet_link] : []));
+      said.append(words);
+    }   // the button beside it says as much
     this.under.replaceChildren(place, " ", said);
     this.bar.draw(card, view);
     this.node.classList.toggle("marked", changes.size > 0);
     ring(this.node, card, view);
-    putNotes(this.notes, ctx.notes.beside(ctx, view, "card", card.card));
+    ctx.notes.put(this.notes, ctx.notes.beside(ctx, view, "card", card.card));
     this.ended.replaceChildren(...(view.opened === null ? endedNodes(ctx, view, card.card) : []));
     this.ended.hidden = this.ended.childElementCount === 0;
     if (this.open) for (const p of this.parts) p.draw({ card, view, changes, here: this.here });

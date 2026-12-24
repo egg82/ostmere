@@ -12,6 +12,7 @@ import type { Art } from "./art";
 import { Last } from "../work/last";
 import { Opened } from "./fresh";
 import { Press } from "../work/press";
+import { roomHolds } from "../work/said";
 import { storyNow } from "./clock";
 import { held as keyboard, toTitle } from "./focus";
 import type { Held, Sent } from "./held";
@@ -20,6 +21,8 @@ import type { Screen, ScreenContext, ScreenRow, View, Where } from "./screen";
 import { screens } from "./screens";
 import { Trail } from "./trail";
 import { wordIn } from "./words";
+
+const onATab = (to: Where): to is Where & { readonly page: "card" | "skill" } => to.page === "card" || to.page === "skill";
 
 export class Shell {
   private readonly asking: Asking;
@@ -50,27 +53,32 @@ export class Shell {
   constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, private readonly art: Art,
     pages: readonly ScreenRow[] = [], clock: () => number = () => performance.now()) {
     const asking = this.asking = new Asking(() => this.ctx.done());
-    this.rows = screens(asking, pages);
+    this.rows = screens(asking, (view, ends) => this.ctx.fits(view, ends), pages);
+    const press = new Press(clock);
     this.ctx = {
-      actions, art, asking, fresh: new Opened(actions), lightings: new Lightings(clock), last: new Last(), visited: { place: null, tab: null, day: null }, trail: new Trail(), notes: new Notes(), press: new Press(clock),
+      actions, art, asking, fresh: new Opened(actions), lightings: new Lightings(clock), last: new Last(), visited: { place: null, tab: null, day: null }, trail: new Trail(), notes: new Notes(press), press,
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");
         return wordIn(this.shown, id, blanks);
       },
       now: () => (this.shown ? storyNow(this.shown, performance.now() - this.shownAt) : 0),
+      fits: (view, ends) => roomHolds(this.root, this.ctx, view, ends),
       done: () => { if (this.held.latest) this.changed(this.held.latest); },
       turned: () => { this.head.drawNotes(); },
       goTo: (to) => {
         if (!this.shown || this.up?.screen.holding?.()) return;
         this.going = to;
-        if (to.page === "card") { this.leave(); this.visits.clear(); asking.closeAll(); }
-        if (to.page === "card" || this.up?.row.goalOnly) this.ctx.done();
+        if (to.page === "store" || to.page === "skill") this.ctx.notes.used(this.ctx, this.shown, to.page, to.id);
+        if (onATab(to)) { this.leave(to.page); this.visits.clear(); asking.closeAll(); }
+        if (onATab(to) || this.up?.row.goalOnly) this.ctx.done();
         else this.arrive();
       },
     };
     this.visits = new Visits(this.ctx, () => this.ctx.done());
     this.head = new Head(this.ctx);
     held.onChange((sent) => this.changed(sent));
+    actions.done = (action) => { if (this.shown) this.ctx.notes.did(this.ctx, this.shown, action); };
+    root.addEventListener("click", (e) => { if (this.shown) this.ctx.notes.tapped(this.ctx, this.shown, e.target as Element); }, true);
   }
 
   private changed(sent: Sent): void {
@@ -79,22 +87,23 @@ export class Shell {
     else this.showTownAsItWas(sent);
   }
 
-  /** Goes on to where the player asked to go, if no scene is in front of it. A card is on the town's page. */
+  /** Goes on to where the player asked to go, if no scene is in front of it. A card and a skill are on the home screen's tabs. */
   private arrive(): void {
     const { going, up } = this;
-    if (!going || !up || up.row.goalOnly || (going.page === "card" && !up.screen.goTo)) return;
+    if (!going || !up || up.row.goalOnly || (onATab(going) && !up.screen.goTo)) return;
     this.going = null;
     if (going.page === "store") this.head.toStore(going.id);
-    else if (going.page !== "card") this.visits.open({ page: going.page, id: going.id }, this.over(up.row));
+    else if (going.page !== "card" && going.page !== "skill") this.visits.open({ page: going.page, id: going.id }, this.over(up.row));
     else up.screen.goTo!(going);
   }
 
-  /** A card is on the work page: whatever else is up is left, and Back comes to it again, as far down (SC2). */
-  private leave(): void {
+  /** A card is on the work page and a skill on the town's: whatever else is up is left, and Back comes to it again, as far down
+   * (SC2). A skill's row is further down its page, so Back is offered from that page too. */
+  private leave(to: "card" | "skill"): void {
     const { up, asking, visits } = this;
     const { tab, day } = this.ctx.visited;
     const over = visits.all, questions = asking.ids, listed = asking.listed;
-    if (!up || (tab === "work" && day === null && over.length === 0 && questions.length === 0 && !listed)) return;
+    if (!up || (to === "card" && tab === "work" && day === null && over.length === 0 && questions.length === 0 && !listed)) return;
     const at = window.scrollY, hand = keyboard(this.root);
     // The home screen's own, under what is over it.
     const home = up.row.id !== "home" ? this.places.get("home") ?? 0 : this.mounted === up.screen ? at : this.scrolls.get(up.screen) ?? 0;
@@ -121,6 +130,7 @@ export class Shell {
     const was = this.shown;
     if (this.shown !== view) this.shownAt = performance.now();
     this.shown = view;
+    this.ctx.notes.heard(this.ctx, view);
     this.ctx.lightings.hear([view.picture, ...view.places.filter((p) => p.place !== TOWN).map((p) => p.picture)]);   // the town place's is view.picture (places/page.ts)
     this.uncover();
     const row = this.rows.find((r) => r.when(view));

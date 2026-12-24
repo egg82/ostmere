@@ -37,10 +37,11 @@ def view(**over: object) -> r.Shown:
     """An ordinary visit with nothing waiting, and `over` on top."""
     base: dict[str, object] = {
         "at": NOW, "actions": 312, "town": TOWN.name, "landings": [], "home": [], "scene": None, "end": None, "ended": [], "top_line": None, "talk": [],
-        "goal": a.Goal(text="Paint the mill door before the rain comes.", links=[link(LinkTo.PLACE, MILL, "the mill door")]),
+        "goal": a.Goal(text="Paint the mill door before the rain comes.", links=[link(LinkTo.PLACE, MILL, "the mill door")], tallies=[a.Count(have=1, of=3)]),
         "season": a.Season(name="The dry weeks", effects=["Paint dries in half the time."], next=None, days_left=None),
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
-        "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q))],
+        "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q),
+                          level_from=30 * Q, level_to=200 * Q, brings="Level 5: its work goes a tenth faster", raised_by=[])],
         "bar": d.DayBar(claims=[], hands=None), "queued": [], "queued_on": None, "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None, "camp": None, "coming": None, "felt": [],
         "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN), place(MILL)], "map": [], "rim_top": [], "rim_under": [], "sounds": [],
         "opened": None, "book": books.marks(books.few()), "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)],
@@ -252,10 +253,10 @@ def home_after_60_days() -> r.Shown:
               talk.home(HomePart.LOST, 4, "The damp got into twelve sheets of blotting paper.")],
         scene=w.Scene(scene_id="b3", lines=[line(5, LONG, Voice.PERSON, BERTRAND)], picture=picture("gate", Light.MORNING, 3), moved=[]),
         questions=questions().view.questions[2:], ended=[
-            w.Ended(card="c21", replaced=False, name="Hang the shutters", result=Thing(id="o2", name="One shutter short"), hurts=[
+            w.Ended(card="c21", replaced=False, at=86000, unheard=False, name="Hang the shutters", result=Thing(id="o2", name="One shutter short"), hurts=[
                 w.Hurt(person=BERTRAND.id, name=BERTRAND.name, bed_until=NOW + 2 * DAY, work_until=NOW + 5 * DAY)],
                 lines=[line(6, "It held until he let go of it.", Voice.PERSON, BERTRAND)]),
-            w.Ended(card="c22", replaced=False, name="Wash the brushes", result=None, lines=[line(7, "They're clean.")], hurts=[])])
+            w.Ended(card="c22", replaced=False, at=86000, unheard=False, name="Wash the brushes", result=None, lines=[line(7, "They're clean.")], hurts=[])])
 
 
 def places() -> r.Shown:
@@ -290,7 +291,7 @@ def forty_people() -> r.Shown:
     return view(
         people=people(40), picture=picture(figures=40), talk=[line(1, "Has anyone seen my good brush?", Voice.PERSON, PIM),
                                                               line(2, "It's in the soup.", Voice.PERSON, SUNNIVA)],
-        notes=[w.Note(line="x90", text="Each coat takes a day to dry.", beside=link(LinkTo.CARD, Thing(id="c01", name="c"), "coat"), links=[]),
+        notes=[w.Note(line="x90", text="Each coat takes a day to dry.", beside=w.Beside(to=LinkTo.CARD, id="c01"), links=[]),
                w.Note(line="x91", text=LONG, beside=None, links=[]),
                w.Note(line="x92", text="The mill has its own page.", beside=None, links=[link(LinkTo.PLACE, MILL, "The mill")])],
         sounds=[p.Sound(sound=s, plays=how, recordings=files, place=at, keeps=["y1"] if how is Plays.SILENCE else [], caption=c)
@@ -345,7 +346,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "book/visit": lambda: view(**books.visit(), questions=questions().view.questions), "book/visit_words": lambda: books.shown(books.few()),
     "book/read": lambda: view(book=books.all_read(), screens=[a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)]),
     "book/full": lambda: view(**books.full_view(), people=people(40), questions=questions().view.questions),
-    "book/full_words": lambda: books.shown(books.full()),
+    "book/full_words": lambda: books.shown(books.full()), "book/day": books.day,
     "head/hard": lambda: view(**head.hard()), "head/last_day": lambda: view(**head.last_day()),
     "head/ends": lambda: view(**head.ends()), "head/bare": lambda: view(**head.bare()),
     "place/hard": lambda: view(**at.hard()), "place/early": lambda: view(**at.early()),

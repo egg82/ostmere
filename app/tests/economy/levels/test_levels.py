@@ -42,6 +42,8 @@ def heated(level: Level, heat: int, *rates: Effect) -> Played:
 def turned(loop: Played, to: int = 9 * HOUR) -> int | None:
     """The second at which the state changes, which the story is to see."""
     assert loop.run(to, frozenset({StateId("it")})) is None
+    if loop.stood:  # the story's stop as a card stands, which game/going.py goes on from
+        assert loop.run(to, frozenset({StateId("it")})) is None
     return loop.economy.time if loop.turned else None
 
 

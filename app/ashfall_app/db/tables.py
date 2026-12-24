@@ -170,6 +170,17 @@ towns = Table(
     _when("written_at"),
 )
 
+# What happened (saves/towns/): each line of the new game once it has been on screen, as it was said. Only ever added to,
+# in the transaction that writes the town it came from. `id` is the order said.
+town_said = Table(
+    "town_said", metadata,
+    Column("id", BigInteger, Identity(always=True), primary_key=True),
+    Column("account_id", BigInteger, ForeignKey("accounts.id", ondelete="CASCADE"), nullable=False),
+    Column("day", Integer, nullable=False),
+    Column("line", Text, nullable=False),
+    Index("ix_town_said_account_id_day_id", "account_id", "day", "id"),
+)
+
 # The journal's composed days (saves/journal.py): one per game day the save has begun, written or not, by the steps that
 # carried the save through it. `notes` is the day's notes in page order, each {subject, slot, key}; `gap` is why the day
 # broke off, null for a day written through or blank; `marks` the kinds of mark its page carries, in the order drawn;

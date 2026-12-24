@@ -14,7 +14,7 @@ from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
 from .ash import ash_in
 from .company import Placed
-from .figures import Seated, Stand, burns_of, feet_of, grounds_of, layers_of, seated, standing, states_of, unlit_of, whereabouts
+from .figures import Seated, Stand, burns_of, feet_of, grounds_of, layers_of, over_of, seated, standing, states_of, unlit_of, whereabouts
 from .files import files_of
 from .guests import Staged, anchor, guests
 from .now import Now, focus
@@ -102,7 +102,9 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     here = whereabouts(catalogue)
     spot_by = {person: work_spot(catalogue, facts, cards) for person, cards in now.running.items()}
     work = {person: spot for person, spot in spot_by.items() if spot is not None}
-    everyone = standing(here, facts, theirs, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work)
+    heard = staged.heard if staged else ()
+    everyone = {p: got for p, got in standing(here, facts, theirs, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work).items()
+                if p not in heard}
     page = next((p for p in _of(catalogue, "pages") if _said(p.fields.get("picture"), facts) == name), None)
     anybodys = work_spot(catalogue, facts, {card for cards in now.running.values() for card in cards})
     at = {spot.id: point(spot.fields["at"]) for spot in spots if spot.fields["picture"] == name}
@@ -116,13 +118,13 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
                       here | {p: (Case(ALWAYS, True),) for p in beside}, {f.person: (f.x, f.y) for f in there.figures},
                       states_of(_of(catalogue, "scenes")), feet_of(_of(catalogue, "scenes")), grounds_of(spots),
                       layers_of(_of(catalogue, "scenes")), burns_of(_of(catalogue, "scenes")), side, anybodys, cold,
-                      unlit_of(_of(catalogue, "scenes")))
+                      unlit_of(_of(catalogue, "scenes")), over_of(_of(catalogue, "scenes")))
 
     there, beside = seated(everyone, name, now.scene, spots), dict[PersonId, Stand]()
     if staged is not None:
         first_look = place(there, {})
         placed_now = {p for p in (PLAYER, *staged.who) if first_look.person(p) is not None}
-        missing = [p for p in staged.who if p not in placed_now]
+        missing = [p for p in staged.who if p not in placed_now and p not in heard]
         spot = staged.seats or _said(record.fields.get("seats"), facts)
         if spot is not None:
             there = seated(everyone, name, now.scene, spots, guests(catalogue, facts, missing, spot, None))

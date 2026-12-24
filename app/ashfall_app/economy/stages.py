@@ -22,6 +22,11 @@ def finished(state: CardState, card: Card) -> bool:
     return card.stages is not None and state.stage >= card.stages
 
 
+def reached(state: CardState, card: Card) -> int:
+    """The stages it has been through, as its face counts them. A standing card's 1 says only that it stands."""
+    return 0 if card.standing else state.stage
+
+
 def between(state: CardState, card: Card) -> bool:
     return not under_way(state) and not finished(state, card)
 

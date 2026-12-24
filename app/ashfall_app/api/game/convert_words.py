@@ -39,12 +39,13 @@ def hurts(n: Names, rows: Iterable[told.HurtView]) -> list[words.Hurt]:
 def ended(n: Names, e: told.EndedView) -> words.Ended:
     return words.Ended(
         card=e.card, name=n(Named.CARD, e.card), result=None if e.outcome is None else n.maybe_thing(Named.OUTCOME, e.outcome),
-        lines=[line(x) for x in e.lines], hurts=hurts(n, e.hurts), replaced=e.replaced,
+        lines=[line(x) for x in e.lines], hurts=hurts(n, e.hurts), replaced=e.replaced, at=e.at,
+        unheard=e.unheard,
     )
 
 
 def note(x: told.NoteView) -> words.Note:
-    return words.Note(line=x.line, text=x.text, beside=None if x.beside is None else link(x.beside), links=[link(k) for k in x.links])
+    return words.Note(line=x.line, text=x.text, beside=None if x.beside is None else words.Beside(to=x.beside.to, id=x.beside.id), links=[link(k) for k in x.links])
 
 
 def chapter(p: told.PartView) -> words.Chapter:

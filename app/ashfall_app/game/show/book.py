@@ -1,4 +1,5 @@
-"""The Book (SC51 to SC53): the journal, with the notes that have been on screen, and "Waiting on you", whose rows are the questions."""
+"""The Book (SC51 to SC53): the journal, with the notes that have been on screen; "What happened", whose lines are asked for a day at a
+time (api/game/routes.py); and "Waiting on you", whose rows are the questions."""
 from collections.abc import Iterator
 
 from ..told import BookPart, PageView, PartView
@@ -6,12 +7,12 @@ from .before import kept_back
 from .desk import Desk
 from .said import all_spoken
 
-TITLES = {BookPart.JOURNAL: "journal", BookPart.WAITING: "heading/waiting"}
+TITLES = {BookPart.JOURNAL: "journal", BookPart.HAPPENED: "heading/happened", BookPart.WAITING: "heading/waiting"}
 """The page's own word for each part that opens. The others are neutral.py's."""
 
 
 def book(d: Desk) -> tuple[PartView, ...]:
-    parts = {BookPart.JOURNAL: tuple(_pages(d)), BookPart.WAITING: ()}
+    parts = {BookPart.JOURNAL: tuple(_pages(d)), BookPart.HAPPENED: tuple(_days(d)), BookPart.WAITING: ()}
     return tuple(PartView(part, d.words.page[word], parts[part]) for part, word in TITLES.items() if word in d.words.page)
 
 
@@ -24,6 +25,17 @@ def _pages(d: Desk) -> Iterator[PageView]:
         page = f"day_{dawn}_{len(lines)}"
         if lines:
             yield PageView(page, _title(d, dawn + 2), page not in d.real.page.looked.read, lines, None, None, ())
+
+
+def said_page(day: int) -> str:
+    """The id of the page of what was said on `day`, as the calendar counts days."""
+    return f"said_{day}"
+
+
+def _days(d: Desk) -> Iterator[PageView]:
+    """Never new, and with no lines: they are no part of the save."""
+    for day in d.real.page.days:
+        yield PageView(said_page(day), _title(d, day + 2), False, (), None, None, ())
 
 
 def _title(d: Desk, day: int) -> str:

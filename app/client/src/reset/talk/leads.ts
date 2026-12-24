@@ -31,6 +31,7 @@ export function pageOf(view: View, link: Link): Where | null {
     case "person": return whereIs(view, link.id);
     case "road": return view.roads.some((r) => r.road === link.id) ? { page: "road", id: link.id } : null;
     case "store": return storesShown(view).some((s) => s.store === link.id) ? { page: "store", id: link.id } : null;
+    case "skill": return view.skills.some((s) => s.skill === link.id) && view.screens.some((s) => s.screen === "town") ? { page: "skill", id: link.id } : null;
     default: return null;   // the pages of the Book and the rest aren't built
   }
 }

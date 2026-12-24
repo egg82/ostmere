@@ -1,10 +1,10 @@
 {"id": "fogbound_chip", "when": "seen:FO1 & season=still", "lines": ["card_fogbound.1", "card_fogbound.2"], "why": "A chip that names its cure"}
-{"id": "arcana_opens", "when": "seen:B6", "lines": ["screen_arcana"], "why": "Arcana's tab and its first card open with B6"}
+{"id": "arcana_opens", "when": "seen:B6", "lines": ["screen_arcana"], "beside": {"skill": "arcana"}, "why": "Arcana's tab and its first card open with B6"}
 {"id": "ash_store", "when": "stage:hand_on_stone>=1", "lines": ["card_ash"], "why": "A new store, shown from the first ash that goes in it (Q7)"}
 {"id": "marys_row", "when": "mary_is=town & days:CO1>=1", "lines": ["card_row_mary"], "why": "Her share in the mix, once she has rested a day"}
 {"id": "edwards_row", "when": "edward_is=town & days:CO1>=1", "lines": ["card_row_edward"], "why": "His share, which is half a person's"}
 {"id": "two_goals", "when": "seen:CO2 & !seen:wolves_near", "lines": ["card_goal_spear", "card_goal_rack"], "why": "B7's two goals, both in view, and that the wolves wait for both (GA4, S2)"}
-{"id": "combat_opens", "when": "done:hunt_wolf | done:stand_wolves", "lines": ["screen_combat"], "why": "The first fight opens Combat's page"}
+{"id": "combat_opens", "when": "done:hunt_wolf | done:stand_wolves", "lines": ["screen_combat"], "beside": {"skill": "combat"}, "why": "The first fight opens Combat's page"}
 {"id": "snd_fog", "when": "seen:FO1 & season=still", "sound": "slow dripping, and everything else a little muffled, until the season turns", "piece": "drip", "asset": "drip", "why": "With FO1", "plays": "bed"}
 {"id": "snd_catch", "when": "seen:B6", "sound": "the coals hissing out, a silence, then one stick catching", "piece": ["steam_hiss", "twigs_catch"], "asset": ["steam_hiss", "twigs_catch"], "why": "With B6", "plays": "once"}
 {"id": "snd_wolves", "when": "seen:wolves_near", "sound": "no howl; breathing and paws in ash, on three sides", "piece": ["animal_breath_paws", "paws_in_ash"], "asset": ["animal_breath_paws", "paws_in_ash"], "why": "With wolves_near", "plays": "once"}

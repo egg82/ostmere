@@ -3,7 +3,7 @@ import pytest
 
 from ashfall_app.game.drawn import Layer, Light
 from tests.design.design_sheets import compiled
-from tests.town.sheets import look, shows, spot, thing, town
+from tests.town.sheets import look, one, shows, spot, thing, town
 
 SPOTS = [spot("yard", 0, (100, 100), None)]
 
@@ -24,3 +24,11 @@ def test_the_cracks_run_under_the_flat_stone_and_over_the_ash_round_it(monkeypat
     assert seen is not None
     drawn = [p.piece for p in seen.pieces]
     assert drawn.index("clean_ground_ring") < drawn.index("crack_glow") < drawn.index("flat_stone")
+
+
+def test_what_lies_over_the_whole_picture_is_there_while_only_a_part_of_it_shows_and_is_over_all_that_stands() -> None:
+    rows = [shows("i-1/fog", "camp") | {"layer": "cover", "foot": [480, 832]}]
+    pictures = [one("town") | {"views": [{"when": "always", "size": [480, 288]}]}]
+    seen = look(town(scene=[thing("fog", "whole"), thing("stone", "yard")], spots=[*SPOTS, spot("whole", 0, (480, 416), None)], scenes=[*rows, shows("i-1/stone", "set")], pictures=pictures))
+    assert seen is not None
+    assert [(p.piece, p.x, p.y, p.layer) for p in seen.pieces] == [("stone", 100, 100, Layer.STANDING), ("fog", 480, 832, Layer("cover"))]

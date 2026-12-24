@@ -18,15 +18,26 @@ export interface Play {
   readonly heads: ReadonlyMap<string, WordId>;
   readonly picture: Wire["Picture"] | null;
   readonly moved: readonly Wire["Amount"][];
+  /** The lines the server is told the page has shown, once the player has gone on. A scene's end is reported by itself. */
+  readonly heard: readonly string[];
 }
 
-/** The coming home and then the scene, less what the player has gone past. A scene with no lines never opens. */
-export function playOf(view: Wire["View"], past: ReadonlySet<string>): Play | null {
+/** The coming home, then what finished jobs said, then the scene, less what the player has gone past. A job's words are told here when
+ * they are more than the room over the cards holds (`fits`). A scene with no lines never opens. */
+export function playOf(view: Wire["View"], past: ReadonlySet<string>, fits: (end: Wire["Ended"]) => boolean): Play | null {
   const home = `home ${view.home.map((l) => l.line).join(" ")}`;
-  if (view.home.length > 0 && !past.has(home)) return { key: home, whole: true, sceneId: null, lines: view.home, heads: headsOf(view.home), picture: view.picture, moved: [] };
+  if (view.home.length > 0 && !past.has(home)) return { key: home, whole: true, sceneId: null, lines: view.home, heads: headsOf(view.home), picture: view.picture, moved: [], heard: idsOf(view.home) };
+  const end = view.opened === null ? undefined : view.ended.find((e) => e.unheard && e.lines.length > 0 && !past.has(endKey(e)) && (e.lines.length > 1 || !fits(e)));
+  if (end) return { key: endKey(end), whole: false, sceneId: null, lines: end.lines, heads: new Map(), picture: view.picture, moved: [], heard: idsOf(end.lines) };
   const { scene } = view;
   if (!scene || scene.lines.length === 0 || past.has(sceneKey(scene.scene_id))) return null;
-  return { key: sceneKey(scene.scene_id), whole: false, sceneId: scene.scene_id, lines: scene.lines, heads: new Map(), picture: scene.picture, moved: scene.moved };
+  return { key: sceneKey(scene.scene_id), whole: false, sceneId: scene.scene_id, lines: scene.lines, heads: new Map(), picture: scene.picture, moved: scene.moved, heard: [] };
+}
+
+const idsOf = (lines: readonly { line: string }[]): string[] => lines.map((l) => l.line);
+
+function endKey(e: Wire["Ended"]): string {
+  return `end ${e.card} ${e.at}`;
 }
 
 /** Over the first line of each part that has a heading. The lines come with each part's together. */

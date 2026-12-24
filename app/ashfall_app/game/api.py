@@ -13,7 +13,7 @@ from ..story import steps as story
 from ..story.state import Said, Scene
 from ..story.steps import cards_seen
 from . import visits
-from .actions import Action, Refusal, Why
+from .actions import Action, Refusal, SceneShown, Why
 from .calendar import Asks, Calendar, since
 from .counts import Claim, claim, counted
 from .doing import do
@@ -25,6 +25,9 @@ from .save import Save
 from .screen import View
 from .views.choices import Party
 from .show.ahead import ahead, runs_to, tried
+from .show.book import said_page
+from .show.desk import first_day
+from .show.happened import record
 from .show.party import party as party_shown
 from .show.whole import shown
 from .town.met import remembered
@@ -54,6 +57,8 @@ class Visit:
     """Everything finished that this visit tells of, however long ago an `advance` reached it."""
     caught_up: bool
     """False: nothing was told yet and the visit hasn't begun. Ask again."""
+    said: tuple[record.Kept, ...] = ()
+    """For the record of what happened: store them with the save or not at all."""
 
 
 @dataclass(frozen=True)
@@ -61,6 +66,8 @@ class Done:
     save: Save
     scenes: tuple[Scene, ...]
     lines: tuple[Said, ...]
+    said: tuple[record.Kept, ...] = ()
+    """For the record of what happened: store them with the save or not at all."""
 
 
 def new_save(catalogue: Catalogue, seed: int, first_dawn: int) -> Save:
@@ -83,7 +90,8 @@ def visit(save: Save, catalogue: Catalogue, now: int, opened: bool, stop: Stop |
     if not came.caught_up:
         return Visit(came.save, False, 0, (), (), (), (), False)
     seen = _looked_in(came.save, catalogue, now, Asks.OPENS if opened else Asks.READS)
-    return Visit(seen.save, seen.began, seen.away, seen.scenes, seen.home, seen.lines, _ended(seen), True)
+    save, told_now = record.heard(seen.save, catalogue, Seam())
+    return Visit(save, seen.began, seen.away, seen.scenes, seen.home, seen.lines, _ended(seen), True, told_now)
 
 
 def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) -> Done | Refusal:
@@ -98,20 +106,22 @@ def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) 
         case Claim.NEW:
             pass
     seen = _looked_in(advance(save, catalogue, now).save, catalogue, now, Asks.ACTS)
+    read = record.read_out(seen.save, catalogue, action.beat, Seam()) if isinstance(action, SceneShown) else ()
     given = do(seen.save, catalogue, action, Seam())
     if isinstance(given, Refusal):
         return given
     kept = replace(given.save, page=replied(given.save.page, given.lines))
     done = here(kept, catalogue, Seam())
     brought = _looked_in(done, catalogue, now, Asks.READS) if done.story.to_tell else visits.LookedIn(done, False)
-    return Done(counted(brought.save, action), (*seen.scenes, *brought.scenes), (*seen.lines, *given.lines, *brought.lines))
+    save, told_now = record.heard(record.dated(counted(brought.save, action), read), catalogue, Seam())
+    return Done(save, (*seen.scenes, *brought.scenes), (*seen.lines, *given.lines, *brought.lines), (*read, *told_now))
 
 
 def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits.LookedIn:
     """With what it told kept for the page, which an action's own answer has no room for."""
     save = replace(save, page=remembered(save.story, save.page, catalogue))
     seen = visits.visit(save, catalogue, now, asks, Seam())
-    page = told(seen.save.page, seen.began, LastVisit(seen.home, _ended(seen), seen.lines), seen.notes)
+    page = told(seen.save.page, seen.began, LastVisit(seen.home, _ended(seen), seen.lines), seen.notes, first_day(seen.save))
     return replace(seen, save=here(replace(seen.save, page=page), catalogue, Seam()))
 
 
@@ -129,6 +139,11 @@ def look(save: Save, look: Look, dismissed: frozenset[LineKey], shown: frozenset
 def view(save: Save, catalogue: Catalogue, refusal: Refusal | None = None) -> View:
     """Reads and changes nothing. With the words and names that `refusal` needs, which this save's own questions may not hold."""
     return shown(save, catalogue, Seam(), refusal)
+
+
+def said_day(save: Save, page_id: str) -> int | None:
+    """The day whose page of "What happened" this is. None: the town has no such page."""
+    return next((day for day in save.page.days if said_page(day) == page_id), None)
 
 
 def party(save: Save, catalogue: Catalogue, card: CardId, people: tuple[PersonId, ...]) -> Party | Refusal:

@@ -12,6 +12,12 @@
      "id": "l1",
      "words": "the mill door"
     }
+   ],
+   "tallies": [
+    {
+     "have": 1,
+     "of": 3
+    }
    ]
   },
   "landings": [
@@ -608,6 +614,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -764,6 +771,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -824,6 +832,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -884,6 +893,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -930,6 +940,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -977,6 +988,7 @@
     "one_tap": "stop",
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1037,6 +1049,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1097,6 +1110,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1157,6 +1171,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1222,6 +1237,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1282,6 +1298,7 @@
     "one_tap": "start",
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1342,6 +1359,7 @@
     "one_tap": "start",
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1402,6 +1420,7 @@
     "one_tap": "start",
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1462,6 +1481,7 @@
     "one_tap": "start",
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1529,6 +1549,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1581,6 +1602,7 @@
     "one_tap": "start",
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1641,6 +1663,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1701,6 +1724,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1761,6 +1785,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -1821,6 +1846,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -2111,6 +2137,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -2171,6 +2198,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -2231,6 +2259,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -2291,6 +2320,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -2351,6 +2381,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -2411,6 +2442,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -2471,6 +2503,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -2531,6 +2564,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -2569,6 +2603,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -2652,6 +2687,7 @@
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
+    "unmet_link": null,
     "queue_as": null,
     "glows": false,
     "opens_at": null,
@@ -2938,7 +2974,11 @@
      "value": 144000000,
      "rate": 1250,
      "limit": 720000000
-    }
+    },
+    "level_from": 108000000,
+    "level_to": 720000000,
+    "brings": "Level 5: its work goes a tenth faster",
+    "raised_by": []
    }
   ],
   "bar": {
@@ -3994,13 +4034,12 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "0955f94a06709bf1",
+   "revision": "75289fdd46c4028b",
    "new_page_ids": [
     "j3",
     "j4",
     "f_p00",
     "f_p01",
-    "h2",
     "w1"
    ]
   },
@@ -4539,7 +4578,7 @@
    },
    {
     "word": "retired_mix",
-    "text": "{card} is no longer done, so this mix can't run."
+    "text": "{card} is no longer done, so this mix can't run. Take it out and the mix runs again."
    },
    {
     "word": "heading/stores",
@@ -4632,6 +4671,10 @@
    {
     "word": "heading/book",
     "text": "Book"
+   },
+   {
+    "word": "heading/happened",
+    "text": "What happened"
    },
    {
     "word": "new_pages",
@@ -4900,6 +4943,14 @@
    {
     "word": "close",
     "text": "Close"
+   },
+   {
+    "word": "level",
+    "text": "level {n}"
+   },
+   {
+    "word": "skill_cards",
+    "text": "Goes up with {cards}"
    }
   ]
  }

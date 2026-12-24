@@ -26,6 +26,9 @@ class Layer(Enum):
     GROUND_LIGHT = "ground_light"
     """Light in the ground, which brightens what it falls on."""
     STANDING = "standing"
+    COVER = "cover"
+    """It lies over the whole picture and all that stands in it, such as fog, so it is there however little of the picture
+    shows."""
     FLAME = "flame"
     """What burns, over all that stands: the night doesn't dim it."""
     LIGHT = "light"

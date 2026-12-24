@@ -17,9 +17,12 @@ class LinkTo(Enum):
     PLACE = "place"
     PERSON = "person"
     STORE = "store"
+    SKILL = "skill"
     ROAD = "road"
     BOOK_PAGE = "book_page"
     SCREEN = "screen"
+    PART = "part"
+    """A part of a screen that a note stands beside: `mix`, `rules` or `coming`."""
 
 
 @dataclass(frozen=True)
@@ -113,6 +116,18 @@ class EndedView:
     hurts: tuple[HurtView, ...]
     replaced: bool = False
     """It is no longer at the top of the work page (ruling 559). Its card still tells it."""
+    at: int = 0
+    """When it ended, in seconds since the save began."""
+    unheard: bool = False
+    """The page hasn't said it has shown its words."""
+
+
+@dataclass(frozen=True)
+class Beside:
+    """The thing a note stands beside. Nothing of the note's text is tapped for it, so it has no words."""
+
+    to: LinkTo
+    id: str
 
 
 @dataclass(frozen=True)
@@ -121,7 +136,7 @@ class NoteView:
 
     line: LineKey
     text: str
-    beside: Link | None
+    beside: Beside | None
     links: tuple[Link, ...]
 
 

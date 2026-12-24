@@ -14,7 +14,7 @@ import type { WordId } from "./words";
 export type View = Wire["View"];
 
 /** What a link on the page leads to. */
-export interface Where { readonly page: "card" | "place" | "road" | "rim" | "store"; readonly id: string }
+export interface Where { readonly page: "card" | "place" | "road" | "rim" | "store" | "skill"; readonly id: string }
 
 export interface Screen {
   readonly node: HTMLElement;
@@ -58,6 +58,8 @@ export interface ScreenContext {
   turned(): void;
   /** Closes what is over the town and goes to a card, a place or a store, once no scene is in front of it. */
   goTo(to: Where): void;
+  /** Whether the room over the cards holds what these ended jobs said, whole. */
+  fits(view: View, ends: View["ended"]): boolean;
   /** The story's clock now, in seconds since the save began. */
   now(): number;
 }

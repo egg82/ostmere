@@ -57,7 +57,7 @@ def backdrop(d: Desk, scene: Scene) -> Picture | None:
     was, work = before(d.real, d.catalogue, d.seam, unread[unread.index(scene) + 1:])
     now = now_of(d.catalogue, was.story, Loop(was.economy, d.catalogue, work.facts).now())
     return drawn(d.catalogue, work.facts, beat.backdrop, _light(d, beat, work), replace(now, scene=beat.who, asked=(), built=()),
-                 told=d.facts, staged=Staged(beat.who, beat.seats))
+                 told=d.facts, staged=Staged(beat.who, beat.seats, beat.heard))
 
 
 def _light(d: Desk, beat: Beat, work: Working) -> Light:
@@ -68,10 +68,15 @@ def _light(d: Desk, beat: Beat, work: Working) -> Light:
 
 
 def scene(d: Desk) -> SceneView | None:
-    """A name changes at the line that gives it, so each line is read with what those before it set."""
     playing = next((s for s in d.real.story.unshown if s.lines), None)
     if playing is None:
         return None
+    moved = tuple(sorted((s, by) for s, by in playing.moved.items() if s in d.catalogue.shown_stores))
+    return SceneView(playing.beat, scene_lines(d, playing), backdrop(d, playing), moved)
+
+
+def scene_lines(d: Desk, playing: Scene) -> tuple[Spoken, ...]:
+    """A name changes at the line that gives it, so each line is read with what those before it set."""
     work: Working = d.work.copy()
     out = list[Spoken]()
     for said in playing.lines:
@@ -79,8 +84,7 @@ def scene(d: Desk) -> SceneView | None:
         if line is not None and line.sets:
             work.put(line.sets)
         out.append(spoken(d, said, work.facts))
-    moved = tuple(sorted((s, by) for s, by in playing.moved.items() if s in d.catalogue.shown_stores))
-    return SceneView(playing.beat, tuple(out), backdrop(d, playing), moved)
+    return tuple(out)
 
 
 def home(d: Desk) -> tuple[HomeSpoken, ...]:
@@ -96,10 +100,17 @@ def home(d: Desk) -> tuple[HomeSpoken, ...]:
 def ended(d: Desk) -> tuple[EndedView, ...]:
     """One whose scene is still unread is told after it (EN22). A card the page never lists is here for its words alone."""
     unread = {s.beat for s in d.real.story.unshown}
-    return tuple(EndedView(e.result.finish.card, e.result.finish.outcome, all_spoken(d, e.result.lines),
-                           tuple(HurtView(h.person, h.bed_until, h.work_until) for h in e.hurts), e.replaced)
-                 for e in d.real.page.last.ended if e.result.after not in unread and (card := d.catalogue.cards.get(e.result.finish.card))
-                 and (e.result.lines or not unlisted(card)))
+    owed, out = set(d.real.page.unheard), list[EndedView]()
+    for e in reversed(d.real.page.last.ended):   # an outcome's line is said each time, and is the newest one's to show
+        card = d.catalogue.cards.get(e.result.finish.card)
+        if e.result.after in unread or not card or not (e.result.lines or not unlisted(card)):
+            continue
+        lines = {s.line for s in e.result.lines}
+        out.append(EndedView(e.result.finish.card, e.result.finish.outcome, all_spoken(d, e.result.lines),
+                             tuple(HurtView(h.person, h.bed_until, h.work_until) for h in e.hurts), e.replaced,
+                             e.result.finish.at, bool(owed & lines)))
+        owed -= lines
+    return tuple(reversed(out))
 
 
 def top_line(d: Desk) -> Spoken | None:
@@ -112,5 +123,5 @@ def talk(d: Desk) -> tuple[Spoken, ...]:
 
 
 def notes(d: Desk) -> tuple[NoteView, ...]:
-    return tuple(NoteView(n.said.line, n.said.text, None, ()) for n in d.real.page.notes
+    return tuple(NoteView(n.said.line, n.said.text, d.words.beside.get(n.said.line), ()) for n in d.real.page.notes
                  if not n.dismissed and not kept_back(d.real, n.said))

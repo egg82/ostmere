@@ -283,6 +283,78 @@
         }
       }
     },
+    "/api/town/day": {
+      "post": {
+        "tags": [
+          "town"
+        ],
+        "summary": "Day",
+        "description": "One day of \"What happened\", for the player's own town. 404 `not_found`: it has no such day.",
+        "operationId": "read_town_day",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DayRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DayShown"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "no_account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found: the account has no game yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "invalid_decision: the request does not fit the models",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "save_unavailable (Retry-After)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/town/look": {
       "post": {
         "tags": [
@@ -732,6 +804,23 @@
           "second_of_day"
         ],
         "title": "BeginRequest",
+        "type": "object"
+      },
+      "Beside": {
+        "additionalProperties": false,
+        "properties": {
+          "to": {
+            "$ref": "#/components/schemas/LinkTo"
+          },
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "to",
+          "id"
+        ],
+        "title": "Beside",
         "type": "object"
       },
       "Bill": {
@@ -1337,6 +1426,17 @@
             ],
             "description": "The first unmet need of the next stage, for `matters` \"need\". Null: none, or none that has words."
           },
+          "unmet_link": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Link"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "To the skill's row, where `unmet_need` asks for a level of one."
+          },
           "queue_as": {
             "anyOf": [
               {
@@ -1415,6 +1515,7 @@
           "one_tap",
           "blocked",
           "unmet_need",
+          "unmet_link",
           "queue_as",
           "glows",
           "opens_at",
@@ -1713,6 +1814,25 @@
         "title": "Coming",
         "type": "object"
       },
+      "Count": {
+        "additionalProperties": false,
+        "properties": {
+          "have": {
+            "title": "Have",
+            "type": "integer"
+          },
+          "of": {
+            "title": "Of",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "have",
+          "of"
+        ],
+        "title": "Count",
+        "type": "object"
+      },
       "Day": {
         "additionalProperties": false,
         "description": "One person's or crew's row.",
@@ -1813,6 +1933,48 @@
           "hands"
         ],
         "title": "DayBar",
+        "type": "object"
+      },
+      "DayRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "page_id": {
+            "$ref": "#/components/schemas/Id",
+            "description": "A page of the Book's `happened` part."
+          }
+        },
+        "required": [
+          "page_id"
+        ],
+        "title": "DayRequest",
+        "type": "object"
+      },
+      "DayShown": {
+        "additionalProperties": false,
+        "description": "What was said on one day (SC52), in the order it was said and in its words. It changes nothing.",
+        "properties": {
+          "kind": {
+            "const": "day",
+            "title": "Kind",
+            "type": "string"
+          },
+          "page_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "title": "Lines",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "page_id",
+          "lines"
+        ],
+        "title": "DayShown",
         "type": "object"
       },
       "DeleteMix": {
@@ -1919,6 +2081,15 @@
             "description": "No longer at the top of the work page: a scene's line or a later job's words have its place. Its card still tells it.",
             "title": "Replaced",
             "type": "boolean"
+          },
+          "at": {
+            "$ref": "#/components/schemas/At",
+            "description": "When it ended. With the card, which end this is."
+          },
+          "unheard": {
+            "description": "In the opening: the page hasn't said it has shown the words (LookRequest.talk_ids).",
+            "title": "Unheard",
+            "type": "boolean"
           }
         },
         "required": [
@@ -1927,7 +2098,9 @@
           "result",
           "lines",
           "hurts",
-          "replaced"
+          "replaced",
+          "at",
+          "unheard"
         ],
         "title": "Ended",
         "type": "object"
@@ -2045,11 +2218,19 @@
             },
             "title": "Links",
             "type": "array"
+          },
+          "tallies": {
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            },
+            "title": "Tallies",
+            "type": "array"
           }
         },
         "required": [
           "text",
-          "links"
+          "links",
+          "tallies"
         ],
         "title": "Goal",
         "type": "object"
@@ -2325,6 +2506,7 @@
           "ground",
           "ground_light",
           "standing",
+          "cover",
           "flame",
           "light"
         ],
@@ -2456,9 +2638,11 @@
           "place",
           "person",
           "store",
+          "skill",
           "road",
           "book_page",
-          "screen"
+          "screen",
+          "part"
         ],
         "title": "LinkTo",
         "type": "string"
@@ -2959,7 +3143,7 @@
           "beside": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/Link"
+                "$ref": "#/components/schemas/Beside"
               },
               {
                 "type": "null"
@@ -4835,7 +5019,41 @@
           },
           "now": {
             "$ref": "#/components/schemas/Motion",
-            "description": "Experience, in the same units as a store."
+            "description": "Experience in thousandths of a hand-second, stopping at the next level."
+          },
+          "level_from": {
+            "$ref": "#/components/schemas/Units",
+            "description": "Where this level began, in the same units."
+          },
+          "level_to": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Units"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None at the top."
+          },
+          "brings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the next level brings, or that there is none."
+          },
+          "raised_by": {
+            "description": "The cards on screen that raise it.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Raised By",
+            "type": "array"
           }
         },
         "required": [
@@ -4843,7 +5061,11 @@
           "name",
           "level",
           "top",
-          "now"
+          "now",
+          "level_from",
+          "level_to",
+          "brings",
+          "raised_by"
         ],
         "title": "Skill",
         "type": "object"

@@ -59,3 +59,8 @@ warm_5 = ["_mound | each 0,0 24,0 48,0 12,14 36,14", "rect 1 1 ink | fade 0.004 
 _low = "thin_still | sub 0 24 96 16"
 knee_sun = ["_low | at 0 8", "oval 16 10 white | fade 0.5 | at 68 0", "oval 8 6 white | at 72 2"]
 knee_night = "_low | at 0 8"
+
+[wet_wood]
+film = { today = "pieces.forms.effects.wet_rail bare" }
+film_drying = { today = "pieces.forms.effects.wet_rail drying" }
+film_short = { today = "pieces.forms.effects.wet_short_wall" }
