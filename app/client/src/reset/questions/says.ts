@@ -26,19 +26,20 @@ export function since(at: number, now: number): string {
 }
 
 /** Everybody who asks, by face and name, and since when. `tapped`: a name leads to where they are. A row that is itself to tap has none.
- * Nobody is named before they are met. On the question's own page their place is kept, since opening it is what meets them. */
+ * Nobody is named before they are met. On the question's own page their place is kept, since opening it is what meets them. What the
+ * player asks alone is asked by nobody. */
 export function whoAsks(ctx: ScreenContext, q: Wire["Question"], view: View, tapped = false): HTMLElement {
   const node = el("span", "asks");
   const one = el("span", "asker");
   for (const who of q.asks) one.append(face(ctx.art, who.id, view.people.find((p) => p.person === who.id)?.face ?? null, who.name));
-  const names = q.asks.map((who) => who.name), [first] = names;
+  const names = q.asks.map((who) => who.name), [first] = names, own = q.asks.length === 1 && q.asks[0]!.id === "player";
   if (first !== undefined) {
     const said = el("span");
     const text = names.length > 1 ? ctx.word("asked_by_many", { people: listed(names) }) : ctx.word("asked_by", { person: first });
     said.append(...linked(ctx, view, text, tapped ? q.asks.map((who) => ({ to: "person" as const, id: who.id, words: who.name })) : []));
     one.append(said);
   }
-  if (first !== undefined || tapped) node.append(one);
+  if (!own && (first !== undefined || tapped)) node.append(one);
   const when = el("span", "since");
   when.append(el("span", "since-when", since(q.asked_at, view.at)));
   if (q.new) when.prepend(el("b", "", ctx.word("new_entry")), " ");
