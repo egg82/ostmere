@@ -214,6 +214,11 @@ export interface components {
              */
             second_of_day: number;
         };
+        /** Beside */
+        Beside: {
+            to: components["schemas"]["LinkTo"];
+            id: components["schemas"]["Id"];
+        };
         /** Bill */
         Bill: {
             line: components["schemas"]["Id"];
@@ -1018,7 +1023,7 @@ export interface components {
             line: components["schemas"]["Id"];
             text: components["schemas"]["Words"];
             /** @description What it is about, if that is on screen. */
-            beside: components["schemas"]["Link"] | null;
+            beside: components["schemas"]["Beside"] | null;
             /** Links */
             links: components["schemas"]["Link"][];
         };

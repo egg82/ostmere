@@ -28,7 +28,7 @@ from ..blanks import numbers
 from ..drawn import Picture
 from ..known import FromEconomy, Seam
 from ..save import Save
-from ..told import Link, LinkTo
+from ..told import Beside, LinkTo
 from ..town import picture, town_light
 from ..town.met import met
 from ..town.now import now_of
@@ -69,8 +69,8 @@ class Words:
         self.drawn = frozenset(s.id for s in catalogue.screens if s.kind == "poses")
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")
         self.season_card = tuple(s for s in catalogue.screens if (s.kind, s.id) == ("screen", "season_card"))
-        self.beside: Mapping[LineKey, Link] = {
-            LineKey(line): Link(LinkTo(kind), name, "")
+        self.beside: Mapping[LineKey, Beside] = {
+            LineKey(line): Beside(LinkTo(kind), name)
             for s in catalogue.screens if s.kind == "screen" and "beside" in s.fields
             for kind, name in cast(Mapping[str, str], s.fields["beside"]).items()
             for line in cast(tuple[str, ...], s.fields.get("lines", ()))}

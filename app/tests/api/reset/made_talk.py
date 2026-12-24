@@ -13,7 +13,7 @@ def home(part: HomePart, i: int | str, text: str, links: list[w.Link] | None = N
     return w.HomeLine(**dict(line(i, text, links=links)), home_part=part)
 
 
-def note(i: int, text: str, beside: w.Link | None = None, links: list[w.Link] | None = None) -> w.Note:
+def note(i: int, text: str, beside: w.Beside | None = None, links: list[w.Link] | None = None) -> w.Note:
     return w.Note(line=f"n{i}", text=text, beside=beside, links=links or [])
 
 
@@ -29,9 +29,9 @@ def hard() -> Over:
             line("t2", "It's in the soup.", Voice.PERSON, MAXIMILIENNE),
             line("t3", "The mill door's still green. I only say so because I walk past it every morning, and so does everybody else.", Voice.PERSON, ORLA)],
         "notes": [
-            note(1, "Each coat takes a day to dry.", link(LinkTo.CARD, thing("c01"), "coat")),
-            note(2, "Nobody can open a store that's full. Use some first.", link(LinkTo.STORE, STORES[1])),
-            note(3, "A question keeps. Come back to it when you like.", link(LinkTo.QUESTION, thing("q3"), "question")),
+            note(1, "Each coat takes a day to dry.", w.Beside(to=LinkTo.CARD, id="c01")),
+            note(2, "Nobody can open a store that's full. Use some first.", w.Beside(to=LinkTo.STORE, id=STORES[1].id)),
+            note(3, "A question keeps. Come back to it when you like.", w.Beside(to=LinkTo.QUESTION, id="q3")),
             note(4, "The mill has its own page now, and so has the quay.", links=[link(LinkTo.PLACE, MILL, "The mill")])],
     }
 

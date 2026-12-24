@@ -290,7 +290,7 @@ def forty_people() -> r.Shown:
     return view(
         people=people(40), picture=picture(figures=40), talk=[line(1, "Has anyone seen my good brush?", Voice.PERSON, PIM),
                                                               line(2, "It's in the soup.", Voice.PERSON, SUNNIVA)],
-        notes=[w.Note(line="x90", text="Each coat takes a day to dry.", beside=link(LinkTo.CARD, Thing(id="c01", name="c"), "coat"), links=[]),
+        notes=[w.Note(line="x90", text="Each coat takes a day to dry.", beside=w.Beside(to=LinkTo.CARD, id="c01"), links=[]),
                w.Note(line="x91", text=LONG, beside=None, links=[]),
                w.Note(line="x92", text="The mill has its own page.", beside=None, links=[link(LinkTo.PLACE, MILL, "The mill")])],
         sounds=[p.Sound(sound=s, plays=how, recordings=files, place=at, keeps=["y1"] if how is Plays.SILENCE else [], caption=c)

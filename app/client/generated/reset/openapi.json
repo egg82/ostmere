@@ -734,6 +734,23 @@
         "title": "BeginRequest",
         "type": "object"
       },
+      "Beside": {
+        "additionalProperties": false,
+        "properties": {
+          "to": {
+            "$ref": "#/components/schemas/LinkTo"
+          },
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "to",
+          "id"
+        ],
+        "title": "Beside",
+        "type": "object"
+      },
       "Bill": {
         "additionalProperties": false,
         "properties": {
@@ -2973,7 +2990,7 @@
           "beside": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/Link"
+                "$ref": "#/components/schemas/Beside"
               },
               {
                 "type": "null"
