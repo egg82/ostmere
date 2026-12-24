@@ -13,17 +13,24 @@
 .place-became { margin: 0; padding: 0 1rem .6rem; color: var(--ink-hi); }
 .place-part > div > p, .place-counts { margin: 0; padding: 0 1rem .4rem; }
 .place-counts { list-style: none; padding-top: .6rem; font-variant-numeric: tabular-nums; }
-.place-days { display: flex; flex-wrap: wrap; gap: .5rem; padding: .6rem 1rem 0; }
 .place-people { list-style: none; margin: 0; padding: 0; }
 .people-search { display: block; width: calc(100% - 2rem); min-height: 2.75rem; margin: 0 1rem .4rem; padding: .4rem .7rem; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 2px; font: inherit; color: var(--ink-hi); background: var(--raise); }
-.crew-name { margin: 0; padding: .7rem 1rem .2rem; font: inherit; font-weight: 500; color: var(--ink-hi); }
+.crew-name { margin: 0; padding: .7rem 1rem .4rem; font: inherit; font-weight: 500; color: var(--ink-hi); }
+.people-search[hidden] { display: none; }
 .pin { flex: none; margin-left: auto; min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font-size: var(--t-story); color: var(--ink-hi); background: transparent; }
 :is(.pin, .people-search):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .place-person { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; padding: .4rem 1rem; border-top: 1px solid var(--rule); }
 .person-said { flex: 1 1 10rem; min-width: 0; }
 .person-name { font-weight: 500; color: var(--ink-hi); }
 .person-kept { display: block; font-size: var(--t-meta); color: var(--ink-hi); }
-.place-person > .changeable { flex: 1 0 100%; }
+.place-person > :is(.changeable, .person-answers:not([hidden])) { flex: 1 0 100%; }
+.person-main, .to-person { flex: 1 1 0; display: flex; align-items: center; gap: .6rem; min-width: 0; min-height: 2.75rem; }
+.to-person { padding: 0; border: 0; border-radius: 2px; cursor: pointer; font: inherit; text-align: left; color: var(--ink-hi); background: transparent; }
+.to-person::after { content: "\203A"; flex: none; font-size: var(--t-story); line-height: 1; color: var(--ink-dim); }
+.to-person:hover { background: var(--raise); }
+.crew-name > .to-person { width: 100%; justify-content: space-between; }
+.crew-name:has(.to-person) { padding-block: 0; border-top: 1px solid var(--rule); }
+.person-at { display: block; font-size: var(--t-meta); color: var(--ink-dim); }
 .place-part.decided_here .changeable { padding: .5rem 1rem; border-top: 1px solid var(--rule); }
 .changeable > p { margin: 0 0 .4rem; }
 .changes { list-style: none; margin: 0; padding: 0; }
@@ -33,7 +40,7 @@
 .place-row > .place-name { display: block; color: var(--ink-hi); }
 .place-row > .place-became { display: block; padding: 0; font-size: var(--t-meta); color: var(--ink-dim); }
 .place-row[aria-current] { box-shadow: inset 0 -3px 0 var(--ink-hi); }
-.to-person > .person-does { display: block; font-size: var(--t-meta); }
+.person-does { display: block; font-size: var(--t-meta); color: var(--ink); }
 :is(.place-row, .to-person):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .visit-page { display: flex; flex-direction: column; min-height: calc(100dvh - var(--head-h, 0px)); max-width: 46rem; margin: 0 auto; box-sizing: border-box; }
 .visit-page > .foot-bar { margin: auto 0 0; }
@@ -54,3 +61,11 @@
 .skill-brings { color: var(--ink); }
 .skill-cards { color: var(--ink-dim); }
 .skill-brings[hidden], .skill-cards[hidden] { display: none; }
+
+/* in the cards' column every line starts where the column does, which leaves a place's tiles the room for two across, as on Tasks */
+@media (min-width: 1024px) {
+  .panel .place-page :is(.screen-title, .place-became, .place-counts, .place-part > div > p, .place-person, .crew-name, .card-list, .nobody) { padding-inline: 0; }
+  .panel .place-page .people-search { width: 100%; margin-inline: 0; }
+  .panel .place-part.decided_here .changeable { padding-inline: 0; }
+  .panel .visit-page > .foot-bar { bottom: -1.6rem; margin-inline: 0; padding-inline: 0; }   /* over the column's own foot */
+}

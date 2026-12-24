@@ -40,7 +40,7 @@ await wait(10);
 one(p, '.tab[data-tab="town"]').click();
 const crew = hard.days.find((d) => d.is_crew)!, person = hard.days.slice(1).find((d) => !d.is_crew)!;
 assert.equal(one(p, `.to-person[data-owner="${crew.owner}"]`).textContent, `${crew.name}: a day's work`);
-assert.equal(one(p, `.to-person[data-owner="${person.owner}"]`).textContent, `${person.name}'s day`);
+assert.equal(one(p, `.to-person[data-owner="${person.owner}"] .heard-only`).textContent, `${person.name}'s day`);
 
 // a store's note is once on every tab: at the store's row where the page draws it, else under the head
 const talk = payload<Wire["Shown"]>("talk/hard");
