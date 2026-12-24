@@ -46,8 +46,8 @@ def held(economies: list[Economy], store: str = STRIPS) -> list[int]:
 
 
 @pytest.mark.parametrize("visited", [set[int](), {2, 5}, set(range(8))])
-def test_a_raid_comes_every_third_night_after_the_dawn_that_finds_the_gate_hung(made: Catalogue, visited: Set[int]) -> None:
-    assert held(nights(made, holding(smoked_strips=30), 8, visited=visited)) == [30, 30, 30, 24, 24, 24, 18, 18]
+def test_a_raid_comes_every_second_night_after_the_dawn_that_finds_the_gate_hung(made: Catalogue, visited: Set[int]) -> None:
+    assert held(nights(made, holding(smoked_strips=30), 8, visited=visited)) == [30, 30, 24, 24, 18, 18, 12, 12]
 
 
 @pytest.mark.parametrize(("more", "left"), [({}, 24), (JOHN, 16), (BARE, 18), (LAMPS, 27), ({**JOHN, **LAMPS}, 23), ({**BARE, **LAMPS}, 24)])
@@ -62,8 +62,8 @@ def test_it_takes_no_more_than_hangs_there_once_the_lamps_have_had_their_share(m
 
 def test_none_comes_past_a_week_unseen_and_the_count_goes_on_from_the_return(made: Catalogue) -> None:
     away = nights(made, holding(smoked_strips=30), 20, seen=6)
-    assert held(away) == [30, 30, 30, *[24] * 17]
-    assert held(nights(made, away[-1], 2)) == [18, 18]
+    assert held(away) == [30, 30, 24, 24, *[18] * 16]
+    assert held(nights(made, away[-1], 2)) == [12, 12]
 
 
 def test_the_wolves_by_night_stop_when_the_raids_begin(made: Catalogue) -> None:
@@ -86,20 +86,21 @@ def took(economy: Economy) -> bool:
 @pytest.mark.parametrize("pelts", [0, 2])
 def test_a_bare_rack_costs_the_hut_a_pelt_and_the_store_one_if_it_has_one(made: Catalogue, pelts: int) -> None:
     after = nights(made, holding(meat=20, pelts=pelts), 4, HUNG)
-    assert [took(e) for e in after] == [False, False, False, True]
+    assert [took(e) for e in after] == [False, False, True, True]
     assert (there(after[-1], PELTS), there(after[-1], "meat"), after[-1].raids.untold) == (max(0, pelts - 1), 20, ())
 
 
-@pytest.mark.parametrize(("visited", "stands"), [({4}, 1), ({5}, 2), (set[int](), 3)])
+@pytest.mark.parametrize(("visited", "stands"), [({0}, 1), ({1}, 2), (set[int](), 4)])
 def test_it_stands_through_the_next_visit_and_at_least_to_the_next_dawn(made: Catalogue, visited: Set[int], stands: int) -> None:
-    after = nights(made, holding(meat=20, pelts=5), 6, HUNG, visited=visited)
-    assert sum(took(e) for e in after) == stands
+    raided = nights(made, holding(meat=20, pelts=5), 3, HUNG)
+    after = nights(made, raided[-1], 3, {**HUNG, (Fact.STATE, "season"): "clear"}, visited=visited)
+    assert [took(e) for e in raided] == [False, False, True] and 1 + sum(took(e) for e in after) == stands
 
 
 def test_a_raid_that_finds_strips_takes_no_pelt_while_the_last_ones_still_stands(made: Catalogue) -> None:
     first = nights(made, holding(meat=20, pelts=5), 4, HUNG)[-1]
     filled = replace(first, stores={**first.stores, StoreId(STRIPS): holding(first.time, smoked_strips=9).stores[StoreId(STRIPS)]})
-    after = nights(made, filled, 3, HUNG)[-1]
+    after = nights(made, filled, 2, HUNG)[-1]
     assert (took(after), there(after, PELTS), there(after, STRIPS)) == (True, 4, 3)
 
 

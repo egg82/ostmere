@@ -35,7 +35,7 @@ def said(made: Catalogue, more: Mapping[Name, Value], told: bool = True, **held:
 
 
 def words(n: int) -> dict[str, str]:
-    return {"smoked_strips": f"The wolves come every 3 nights, and take up to {n}."}
+    return {"smoked_strips": f"The wolves come every 2 nights, and take up to {n}."}
 
 
 @pytest.mark.parametrize(("more", "strips", "n"), [({}, 30, 6), (JOHN, 30, 14), (BARE, 30, 12), (LAMPS, 30, 3), ({**JOHN, **LAMPS}, 30, 7),
