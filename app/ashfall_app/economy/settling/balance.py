@@ -8,7 +8,7 @@ from collections.abc import Iterable, Mapping, Set
 from dataclasses import replace
 from fractions import Fraction
 
-from ...design.ids import PersonId
+from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId, StoreId
 from ..shares import NONE, WHOLE, Held, Line, Source, Table, Use, Worker
 from .parts import parts, total
@@ -19,28 +19,34 @@ type Places = Mapping[CardId, Fraction]
 """The most hands on a card, for one that has so many places."""
 
 
-def _given(workers: tuple[Worker, ...], stay: Hands, shut: Set[CardId]) -> Hands:
-    """All hands by their plans' shares, but for the `shut` cards, which keep those in `stay`."""
+def _own(worker: Worker) -> bool:
+    return any(who == PLAYER for who, _ in worker.people)
+
+
+def _given(workers: tuple[Worker, ...], stay: Hands, shut: Set[CardId], free: Set[CardId]) -> Hands:
+    """All hands by their plans' shares, but for the `shut` cards, which keep those in `stay`. The `free` ones are never shut to the
+    player."""
     out: list[tuple[Mapping[CardId, Fraction], ...]] = []
     for worker, kept in zip(workers, stay, strict=True):
+        closed = shut - free if _own(worker) else shut
         left, plans = worker.whole, list[Mapping[CardId, Fraction]]()
         for plan, had in zip(worker.plans, kept, strict=True):
-            hands = {c: had.get(c, NONE) for c in plan if c in shut}
+            hands = {c: had.get(c, NONE) for c in plan if c in closed}
             left = left * total(plan.values()) - total(hands.values())
-            if open_ := total(n for c, n in plan.items() if c not in shut):
-                hands |= {c: left * n / open_ for c, n in plan.items() if c not in shut}
+            if open_ := total(n for c, n in plan.items() if c not in closed):
+                hands |= {c: left * n / open_ for c, n in plan.items() if c not in closed}
                 left = NONE
             plans.append(hands)
         out.append(tuple(plans))
     return tuple(out)
 
 
-def _placed(workers: tuple[Worker, ...], stay: Hands, shut: Set[CardId], places: Places) -> Hands:
+def _placed(workers: tuple[Worker, ...], stay: Hands, shut: Set[CardId], places: Places, free: Set[CardId]) -> Hands:
     """The same, and what a card has no place for goes on as well. Each turn fills up another card, and it stays full."""
-    hands = _given(workers, stay, shut)
+    hands = _given(workers, stay, shut, free)
     while full := {c: places[c] / n for c, n in _by_card(hands).items() if c in places and n > places[c]}:
         shut = shut | full.keys()
-        hands = _given(workers, _scaled(hands, full), shut)
+        hands = _given(workers, _scaled(hands, full), shut, free)
     return hands
 
 
@@ -60,11 +66,23 @@ def _summed(plans: Iterable[Mapping[CardId, Fraction]]) -> dict[CardId, Fraction
     return out
 
 
-def _slowed(uses: tuple[Use, ...], held: Mapping[StoreId, Held], hands: Hands) -> tuple[Hands, Mapping[Source, Fraction], Set[CardId]]:
+def _free(uses: tuple[Use, ...], held: Mapping[StoreId, Held]) -> Set[CardId]:
+    """The cards that a dry pot holds to what is used, though they take nothing: the called hands only, never the player's (EN56)."""
+    slows = {card for how in held.values() for card in how.slows}
+    return {CardId(u.source) for u in uses if u.source in slows and not u.takes}
+
+
+def _slowed(workers: tuple[Worker, ...], uses: tuple[Use, ...], held: Mapping[StoreId, Held],
+            hands: Hands) -> tuple[Hands, Mapping[Source, Fraction], Set[CardId]]:
     """The hands that each card can use of those it has, the pace of everything, and the cards that a store holds back."""
-    on = _by_card(hands)
-    paces, back = parts(uses, held, {u.source: on.get(CardId(u.source), NONE) if u.worked else WHOLE for u in uses})
-    return _scaled(hands, {c: paces[c] / n for c, n in on.items() if n and c in paces}), paces, {CardId(s) for s in back}
+    on, free = _by_card(hands), _free(uses, held)
+    mine = _by_card(tuple(plans for worker, plans in zip(workers, hands, strict=True) if _own(worker)))
+    kept: dict[Source, Fraction] = {c: n for c, n in mine.items() if n and c in free}
+    paces, back = parts(uses, held, {u.source: on.get(CardId(u.source), NONE) if u.worked else WHOLE for u in uses}, kept)
+    by = {c: (paces[c] - kept.get(c, NONE)) / (n - kept.get(c, NONE)) for c, n in on.items() if c in paces and n > kept.get(c, NONE)}
+    scaled = tuple(tuple({c: n if _own(worker) and c in kept else n * by.get(c, WHOLE) for c, n in plan.items()} for plan in plans)
+                   for worker, plans in zip(workers, hands, strict=True))
+    return scaled, paces, {CardId(s) for s in back}
 
 
 def _each(workers: tuple[Worker, ...], hands: Hands) -> dict[PersonId, Mapping[CardId, Fraction]]:
@@ -77,9 +95,10 @@ def _each(workers: tuple[Worker, ...], hands: Hands) -> dict[PersonId, Mapping[C
 
 def table(uses: tuple[Use, ...], workers: tuple[Worker, ...], held: Mapping[StoreId, Held], places: Places | None = None) -> Table:
     working, places = tuple(w for w in workers if w.whole), places or {}
-    first = _placed(working, tuple(tuple({} for _ in w.plans) for w in working), frozenset(), places)
-    can_use, _, back = _slowed(uses, held, first)
-    hands, paces, _ = _slowed(uses, held, _placed(working, can_use, back, places))
+    free = _free(uses, held)
+    first = _placed(working, tuple(tuple({} for _ in w.plans) for w in working), frozenset(), places, free)
+    can_use, _, back = _slowed(working, uses, held, first)
+    hands, paces, _ = _slowed(working, uses, held, _placed(working, can_use, back, places, free))
     whole = _by_card(first)
     wants = {u.source: max(paces[u.source], whole.get(CardId(u.source), NONE)) if u.worked else WHOLE for u in uses}
     lines = [Line(u.source, s, sign * n * wants[u.source], sign * n * paces[u.source])

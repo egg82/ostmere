@@ -2,10 +2,10 @@
 from dataclasses import replace
 from fractions import Fraction
 
-from ashfall_app.design.conditions import Atom, Case, Fact, Name, Op, Value
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Op
 from ashfall_app.design.ids import PLAYER, PersonId
-from ashfall_app.economy.state import CardState, Trip
-from ashfall_app.engine.core.ids import CardId, MixId
+from ashfall_app.economy.state import CardState, Learned, Trip
+from ashfall_app.engine.core.ids import CardId, MixId, SkillId
 from ashfall_app.engine.core.segments import Segment
 from tests.economy.hands.test_hands import WOOD, crewed, job, mix, of_crew, on, town
 from tests.economy.small import OPEN, line, small, went
@@ -75,3 +75,32 @@ def test_a_full_store_that_the_pot_draws_on_takes_only_what_is_used() -> None:
 def test_before_anybody_eats_from_the_pot_the_mixes_stand() -> None:
     loop = town(small(cards=CARDS, mouths=1), mix("wood", cut=10_000), days={"m0": "wood"}, facts=OPEN)
     assert on(loop) == {"m0": {"cut": 1}}
+
+
+FAST = replace(line("dig", {"roots": 60}), skill=(Case(ALWAYS, SkillId("foraging")),))
+
+
+def test_the_players_own_work_on_a_full_store_keeps_its_pace_and_practice_while_the_pot_is_dry() -> None:
+    """Ruling 576 (c). The store is full, so nobody is called to it, and what the player digs is lost."""
+    loop = town(small(cards=(FAST, SNARE), mouths=1), mix("dig", dig=10_000), days={PLAYER: "dig"}, facts=COOKED, roots=36)
+    at = loop.now().table
+    assert at.each[PLAYER] == {"dig": 1} and at.wasted == {"dig": 1}
+    loop.economy = replace(loop.economy, skills={SkillId("foraging"): Learned()})
+    went(loop, 1)
+    assert "no_meal" in loop.economy.tallies and loop.economy.skills[SkillId("foraging")].work != Segment(0, 0, 0)
+
+
+def test_a_player_who_makes_enough_alone_leaves_the_called_hands_to_the_other_cards() -> None:
+    loop = town(small(cards=(FAST, SNARE, POT), mouths=3), mix("dig", dig=10_000), days={PLAYER: "dig"}, facts=COOKED, roots=36, meat=20)
+    at = loop.now().table
+    assert at.each[PLAYER] == {"dig": 1}
+    assert at.each[PersonId("m0")] == at.each[PersonId("m1")] == {"snare": Fraction(1, 2), "cook_pot": Fraction(1, 2)}
+
+
+def test_the_called_hands_make_what_the_pot_still_needs_after_the_players_part() -> None:
+    """The pot draws 12 as the hands are first shared out. The player digs 9 of it, and the three called dig the other 3."""
+    made = small(cards=(line("dig", {"roots": 9}), SNARE, POT), mouths=3)
+    loop = town(made, mix("dig", dig=10_000), days={PLAYER: "dig"}, facts=COOKED, roots=36, meat=20)
+    at = loop.now().table
+    assert at.each[PLAYER] == {"dig": 1} and at.hands[CardId("dig")] == Fraction(4, 3)
+    assert at.each[PersonId("m0")][CardId("dig")] == Fraction(1, 9) and not at.wasted

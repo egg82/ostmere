@@ -228,14 +228,16 @@ def could_work(town: Town, who: PersonId) -> frozenset[CardId]:
 def hands_now(town: Town) -> tuple[Worker, ...]:
     """Everybody who works, those who spend their time alike together."""
     folk = _Folk(town)
-    out: dict[tuple[tuple[tuple[tuple[CardId, Fraction], ...], ...], tuple[Part, ...]], list[tuple[PersonId, Fraction]]] = {}
+    out: dict[tuple[tuple[tuple[tuple[CardId, Fraction], ...], ...], tuple[Part, ...], bool], list[tuple[PersonId, Fraction]]] = {}
     for who in folk.here:
         claims = folk.claims_of(who)
         day = _without(folk.day_of(who), off_work(town, who))
         plans = after_claims(day, claims, folk.in_order(who)) if claims else day
         if (able := fit(town, who) * folk.quick(who)) and (plans or claims):
-            out.setdefault((tuple(tuple(plan.items()) for plan in plans), claims), []).append((who, able))
-    return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims) for (plans, claims), people in out.items())
+            alone = who == PLAYER and folk.food is not None
+            """While the pot is dry their work is held to nothing that the others' is."""
+            out.setdefault((tuple(tuple(plan.items()) for plan in plans), claims, alone), []).append((who, able))
+    return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims) for (plans, claims, _), people in out.items())
 
 
 def room_now(town: Town, workers: tuple[Worker, ...]) -> Mapping[CardId, Fraction]:
