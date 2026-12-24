@@ -68,7 +68,7 @@
 {"stretch": "i-4", "from": "days the Drift has left", "source": "game:season_days_left"}
 {"stretch": "i-4", "from": "fat from the bear", "source": "pays:hunt_bear.fat"}
 {"stretch": "i-4", "from": "fat in the tub", "source": "store:fat"}
-{"stretch": "i-4", "from": "meals of roots the store holds", "source": "rate:i-4/r_cellar_roots"}
+{"stretch": "i-4", "from": "meals of roots the store holds", "source": "rate:i-4/r_cellar_roots / uses:cook_pot.roots"}
 {"stretch": "i-4", "from": "meat from the bear", "source": "pays:hunt_bear.meat"}
 {"stretch": "i-4", "from": "pelts from the bear", "source": "pays:hunt_bear.pelts"}
 {"stretch": "i-4", "from": "people in town but the player and Lucy", "source": "people:town - 2"}
@@ -91,7 +91,7 @@
 {"stretch": "i-5", "from": "the stages of dig_cellar", "source": "stages:dig_cellar"}
 {"stretch": "i-5", "from": "the stages of hall", "source": "stages:hall"}
 {"stretch": "i-5", "from": "the stages of hunt_deer", "source": "stages:hunt_deer"}
-{"stretch": "i-5", "from": "what the answer to o_sun gave", "source": [{"when": "cellar_use=roots", "source": "rate:i-4/r_cellar_roots"}, {"when": "always", "source": "rate:i-4/r_cellar_meat"}]}
+{"stretch": "i-5", "from": "what the answer to o_sun gave", "source": [{"when": "cellar_use=roots", "source": "rate:i-4/r_cellar_roots / uses:cook_pot.roots"}, {"when": "always", "source": "rate:i-4/r_cellar_meat"}]}
 {"stretch": "i-5", "from": "what this answer gives: meals of roots, the room left in the cellar, 48 at most", "source": "min(48, game:cellar_room_roots)"}
 {"stretch": "i-5", "from": "what this answer gives: strips of smoked meat, the room left in the cellar, 48 at most", "source": "min(48, game:cellar_room_strips)"}
 {"stretch": "i-5", "from": "work_hh of hunt_deer", "source": "work:hunt_deer"}
