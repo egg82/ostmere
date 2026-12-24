@@ -120,7 +120,7 @@ def test_there_is_one_fire_and_the_hearth_has_it_once_it_is_begun(light: Light) 
 @pytest.mark.parametrize("backed", [0, 1])
 @pytest.mark.parametrize("light", [*Light])
 def test_the_fires_light_is_the_same_over_the_hand_over(light: Light, backed: int) -> None:
-    was = put_so(before("base"), stages={"ring_it": 1, "strike_fire": 1, "build_fireback": backed})
+    was = put_so(before("base"), stages={"ring_it": 1, "strike_fire": 1, "evening": 1, "build_fireback": backed})
     lights = [fire_lights(save, light) for save in (was, over(was))]
     assert len(lights[0]) == 1 and lights[0] == lights[1]
 

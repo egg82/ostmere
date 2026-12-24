@@ -20,8 +20,8 @@ from tests.story.conftest import made
 
 WALK = CardId("walk")
 BOB, CAT, DAN, EVE = (PersonId(p) for p in ("bob", "cat", "dan", "eve"))
-YOU, CARTERS, SCRIBES = PersonTarget(PLAYER), CrewTarget(CrewId("carters")), CrewTarget(CrewId("scribes"))
-CALLED = {"person:player": "You", "crew:carters": "The carters", "crew:scribes": "Kate's crew"}
+YOU, CARTERS = PersonTarget(PLAYER), CrewTarget(CrewId("carters"))
+CALLED = {"person:player": "You", "crew:carters": "The carters"}
 
 __all__ = ["made"]
 
@@ -66,12 +66,9 @@ def test_everybody_who_leaves_is_named_or_counted(people: tuple[PersonId, ...], 
     ((BOB, CAT), (YOU,), (BOB, CAT), ("you",), 0),
     ((BOB, CAT), (YOU,), (BOB,), ("you",), 1),
     ((BOB,), (YOU, PersonTarget(DAN)), (BOB, DAN), ("Dan", "you"), 0),
-    ((BOB,), (CARTERS,), (BOB,), ("the carters",), 0),
-    ((BOB, CAT), (CARTERS,), (BOB,), ("the carters",), 1),
-    ((BOB,), (SCRIBES,), (BOB,), ("Kate's crew",), 0),
-    ((BOB,), (YOU, CARTERS), (BOB,), ("the carters", "you"), 0),
-], ids=["a_met_one", "an_unmet_one", "the_player", "the_player_and_a_count", "the_player_last", "a_crew", "a_crew_and_a_count",
-        "a_crew_with_no_article", "a_crew_and_the_player"])
+    ((BOB,), (CARTERS,), (BOB,), (), 0),
+], ids=["a_met_one", "an_unmet_one", "the_player", "the_player_and_a_count", "the_player_last",
+        "a_crew_that_stays_in_town"])
 def test_those_who_go_along_are_named(people: tuple[PersonId, ...], along: tuple[Who, ...], met: tuple[PersonId, ...], named: tuple[str, ...],
                                       unnamed: int):
     got = shown(going(people, along), met)
@@ -81,15 +78,12 @@ def test_those_who_go_along_are_named(people: tuple[PersonId, ...], along: tuple
     assert wire is not None and (wire.along, wire.unnamed) == (list(named), unnamed)
 
 
-@pytest.mark.parametrize("along", [YOU, CARTERS], ids=["the_player", "a_crew"])
-def test_nobody_is_named_as_going_along_while_the_card_does_not_say_so(along: Who):
-    [card] = [c for c in shown(going((BOB,), (along,), small.flag("met")), (BOB,)).cards if c.card == WALK]
+def test_nobody_is_named_as_going_along_while_the_card_does_not_say_so():
+    [card] = [c for c in shown(going((BOB,), (YOU,), small.flag("met")), (BOB,)).cards if c.card == WALK]
     assert card.if_empty is None or card.if_empty.along == ()
 
 
-def test_the_sheets_name_every_crew_that_goes_along(made: Catalogue):
+def test_the_sheets_name_the_player_who_goes_along(made: Catalogue):
     who = [m.who for c in made.cards.values() if isinstance(c.doer, ByParty) for m in c.doer.along]
-    crews = {w.crew for w in who if isinstance(w, CrewTarget)}
-    assert crews and PersonTarget(PLAYER) in who
-    rows = {s.id for s in made.screens if s.kind == "ui-words"}
-    assert {"person:player", *(f"crew:{c}" for c in crews)} <= rows
+    assert PersonTarget(PLAYER) in who
+    assert "person:player" in {s.id for s in made.screens if s.kind == "ui-words"}
