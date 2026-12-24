@@ -115,8 +115,8 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
   /* the rings stay inside the screen's edges */
   .work-card.glow::after { inset: 0; }
   .work-card > .card-tap:focus-visible { outline-offset: -2px; }
-  .work-card > .card-place { flex: 1 1 8rem; padding-bottom: 0; }
-  .work-card > .card-queue { position: static; margin-left: auto; }
+  .work-card > .card-place { display: none; }   /* its sheet has it */
+  .sheet-actions > .card-queue { position: static; }
 }
 /* large text: too few letters to a line to cut any off, so the row grows */
 @container (max-width: 17em) {

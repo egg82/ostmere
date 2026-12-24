@@ -36,6 +36,7 @@ export class CardRow {
   private readonly good = el("p", "sheet-upside");
   private readonly tally = el("p", "sheet-tally");
   private readonly body = el("div", "card-body");
+  private readonly actions = el("div", "sheet-actions");
   private readonly way;
   private readonly go;
   private readonly bar;
@@ -62,9 +63,8 @@ export class CardRow {
     const close = el("button", "quiet-button", ctx.word("close"));
     close.type = "button";
     close.addEventListener("click", () => { this.sheet.close(); });
-    const actions = el("div", "sheet-actions");
-    actions.append(close);
-    this.sheet.append(this.sheetName, this.at, this.good, this.tally, this.body, actions);
+    this.actions.append(close);
+    this.sheet.append(this.sheetName, this.at, this.good, this.tally, this.body, this.actions);
     this.sheet.addEventListener("click", (e) => { if (e.target === this.sheet) this.sheet.close(); });
     // a name tapped in the sheet leads to a page the sheet would cover
     this.sheet.addEventListener("click", (e) => { if ((e.target as Element).closest(".way")) this.sheet.close(); }, true);
@@ -102,6 +102,8 @@ export class CardRow {
     this.node.classList.toggle("by-mix", hue !== null);
     for (let i = 0; i < HUES; i++) this.node.classList.toggle(hueOf(i), hueOf(i) === hue);
     this.way.draw(card, view);
+    const seat = isRow() ? this.actions : this.node;   // a phone's row has no line for it
+    if (this.way.button.parentNode !== seat) seat.prepend(this.way.button);
     this.go.draw(card, view);
     this.bar.draw(card, view);
     this.dot.hidden = changes.size === 0;

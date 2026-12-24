@@ -54,4 +54,11 @@ for (const phone of [false, true]) {
 const css = readFileSync("src/reset/css/work.css", "utf8");
 assert.ok(css.includes('@media (max-width: 63.99rem) and (orientation: portrait) {'));
 assert.ok(readFileSync("src/reset/work/go.ts", "utf8").includes('"(max-width: 63.99rem) and (orientation: portrait)"'), "the page asks what the sheet asks");
-assert.ok(/^ {2}\.work-card > \.card-queue \{ position: static;/m.test(css), "When ready lies over neither the time nor the mark");
+
+// a row has its one line and no more: "When ready" and the place's name are in its sheet, and on a tile they stand on it
+for (const phone of [false, true]) {
+  c = await row({ queue_as: "tap", opens_at: shown.view.at + 60, at_place: shown.view.cards.find((x) => x.at_place)!.at_place }, phone);
+  const button = c.node().querySelector(".card-queue")!;
+  assert.deepEqual([button.hidden, button.parent!.classList.contains("sheet-actions")], [false, phone]);
+}
+assert.ok(/^ {2}\.work-card > \.card-place \{ display: none; \}/m.test(css));
