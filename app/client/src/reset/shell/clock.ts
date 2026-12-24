@@ -7,6 +7,7 @@ export const storyNow = (view: View, sinceMs: number): number => view.at + Math.
 const said = (n: number, unit: "second" | "minute" | "hour" | "day", unitDisplay: "long" | "narrow" = "long"): string => new Intl.NumberFormat("en", { style: "unit", unit, unitDisplay }).format(n);
 
 export const days = (n: number): string => said(n, "day");
+export const hoursOf = (n: number): string => said(n, "hour");
 
 /** One unit: seconds under a minute, as "3s", minutes under an hour, hours under two days, then days. Never nought, because what is over isn't counted down. */
 export function span(seconds: number): string {

@@ -80,3 +80,14 @@ for (const phone of [false, true]) {
   assert.deepEqual([button.hidden, button.parent!.classList.contains("sheet-actions")], [false, phone]);
 }
 assert.ok(/^ {2}\.work-card > \.card-place \{ display: none; \}/m.test(css));
+
+// a card under way that a mix feeds says beside its time left how many hours of work a day go into it (SC24)
+const rests = async (hours: number | null): Promise<string[]> => {
+  const r = await row({ ready_at: shown.view.at + 7200, hours_a_day: hours });
+  r.node().querySelector(".card-more")!.click();
+  return r.p.root.querySelectorAll(".who-when .when").map((n) => n.textContent);
+};
+const [bare] = await rests(null);
+assert.ok(bare && !bare.includes("a day"), bare);
+assert.equal((await rests(14))[0], `${bare} at 14 hours of work a day`);
+assert.equal((await rests(1))[0], `${bare} at 1 hour of work a day`);

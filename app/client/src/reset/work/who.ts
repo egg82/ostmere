@@ -2,7 +2,7 @@
 import { el } from "../../ui/dom";
 import { face } from "../scene/face";
 import { heldAt, itemsHeld } from "../shell/amounts";
-import { span } from "../shell/clock";
+import { hoursOf, span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { named } from "../talk/leads";
 import { fullOf, wastedText, whenText, workersOf, type Card } from "./facts";
@@ -23,12 +23,18 @@ export function whoPart(ctx: ScreenContext): Part {
         row.lastElementChild!.append(named(ctx, view, "person", t.id, t.name, here));
         people.append(row);
       }
-      const facts = [whenText(ctx, card), ...landing(ctx, view, card), ...fullOf(view, card.card).flatMap((f) => [
+      const facts = [restsText(ctx, card), ...landing(ctx, view, card), ...fullOf(view, card.card).flatMap((f) => [
         ctx.word("store_full", { item: f.name }), wastedText(ctx, f)])];
       node.replaceChildren(...(on.length > 0 ? [people] : []), ...facts.filter((f) => f !== null).map((f) => el("p", "when", f)));
       node.hidden = node.childElementCount === 0;
     },
   };
+}
+
+/** The time left, and beside it how many hours of work a day go into the card, while a mix feeds it (SC24). */
+function restsText(ctx: ScreenContext, card: Card): string | null {
+  const when = whenText(ctx, card);
+  return when !== null && card.hours_a_day !== null ? `${when} ${ctx.word("time_rests", { h: hoursOf(card.hours_a_day) })}` : when;
 }
 
 function landing(ctx: ScreenContext, view: View, card: Card): string[] {
