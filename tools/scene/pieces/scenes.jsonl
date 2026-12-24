@@ -772,6 +772,9 @@
 {"record": "v-1/door_bench", "day": "bench", "night": "bench", "fit": "best", "wants": null}
 {"record": "v-1/pencil_names", "piece": "tally_boards", "day": [{"when": "sybil_is=dead", "state": "pencil"}, {"when": "always", "state": "pencil_blot"}], "night": [{"when": "sybil_is=dead", "state": "pencil"}, {"when": "always", "state": "pencil_blot"}], "fit": "near", "wants": "letters that read as writing"}
 {"record": "v-1/grace_blanket", "piece": "bedrolls", "day": "on_line", "night": "on_line", "fit": "near", "wants": "a blanket wider than a bedroll"}
+{"record": "v-1/sick_beds_out", "piece": "bedrolls", "day": "floor", "night": "floor", "fit": "near", "wants": "people sitting up on them, and the low fire at night"}
+{"record": "v-1/thick_cord", "piece": "cords", "day": "thick", "night": "thick", "fit": "near", "wants": "the loose end of a half-made cord"}
+{"record": "v-1/late_pot", "piece": "crocks_and_pots", "day": "late", "night": "late_lidded", "fit": "near", "wants": "more of the fire at its side"}
 {"record": "v-1/grey_glow", "day": "day", "night": "night", "fit": "best", "wants": null}
 {"record": "v-1/grey_horse", "day": "mid_step", "night": "mid_step", "fit": "near", "wants": "the heap of ash behind the horse"}
 {"record": "v-1/scarp_goats", "day": "standing", "night": "standing", "fit": "near", "wants": "a row of goats, dark against the sky at night"}

@@ -4,6 +4,7 @@ art, so without the packs there is nothing to measure."""
 from collections.abc import Iterator
 
 import pytest
+from PIL import Image
 
 from tests.scene.pieces.blank import build
 from draw import kit   # tools/scene, on the path blank puts it on
@@ -61,6 +62,17 @@ def made(piece: str) -> recipe.States:
     return DONE[piece]
 
 
+def glass(img: Image.Image) -> Iterator[tuple[int, int]]:
+    """The pixels of a drawing that are lit glass."""
+    pixels = img.load()
+    assert pixels is not None
+    for x in range(img.width):
+        for y in range(img.height):
+            r, g, b, a = kit.rgba(pixels, x, y)
+            if a == 255 and (r, g, b) in GLASS:
+                yield x, y
+
+
 def off(piece: str, state: str) -> list[tuple[float, float]]:
     """How far right and down each disc's middle is from the middle of the glass in it."""
     texts = BOOK[piece][state]
@@ -68,9 +80,8 @@ def off(piece: str, state: str) -> list[tuple[float, float]]:
     last = max(n for n, t in enumerate(texts) if discs(piece, t))
     placed = [recipe.layer(t, lambda name: find(piece, name)) for t in texts]
     left, top = min(0, *(x for _, x, _ in placed)), min(0, *(y for _, _, y in placed))
-    lit = [(x - left + i, y - top + j) for img, x, y in placed[last + 1:] for i in range(img.width)
-           for j in range(img.height) if img.getpixel((i, j))[3] == 255 and img.getpixel((i, j))[:3] in GLASS]
-    out = []
+    lit = [(x - left + i, y - top + j) for img, x, y in placed[last + 1:] for i, j in glass(img)]
+    out: list[tuple[float, float]] = []
     for x, y, w, h in (d for t in texts for d in discs(piece, t)):
         x, y = x - left, y - top
         inside = [(i, j) for i, j in lit if x <= i < x + w and y <= j < y + h]
@@ -80,7 +91,7 @@ def off(piece: str, state: str) -> list[tuple[float, float]]:
     return out
 
 
-def find(piece: str, name: str):
+def find(piece: str, name: str) -> Image.Image:
     other, _, state = name.rpartition(".")
     return made(other or piece)[state if other else name]
 
