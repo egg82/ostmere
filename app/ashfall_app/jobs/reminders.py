@@ -1,7 +1,7 @@
 """`python -m ashfall_app.jobs reminders`, each minute: send the reminders and hands-free notices that are due
 (reminders/run.py, reminders/notices.py), drain the writer's queued jobs (jobs/writer.py), then keep the catch-up of
 saves whose players are away ahead of their clocks (saves/ahead.py) for what is left of AHEAD_RUN_S. All of it is the old
-game's: once the new one is released (game/versions.py) a run does none of it."""
+game's: once the new one is released (ashfall_app.RELEASED) a run does none of it."""
 
 import logging
 import os
@@ -13,11 +13,10 @@ from functools import cache
 
 from sqlalchemy import Engine
 
-from .. import clock, logs
+from .. import RELEASED, clock, logs
 from ..db import unit
 from ..db.engine import open_database
 from ..db.handsfree import Latest
-from ..game.versions import RELEASED
 from ..rules.schema import Opening, load_opening
 from ..reminders.config import load_config, min_busy_s
 from ..reminders.notices import run_notices
