@@ -227,6 +227,8 @@ class Card(Wire):
     """To the skill's row, where `unmet_need` asks for a level of one."""
     unmet_halves: Need | None
     """`unmet_need`, apart."""
+    mixable: bool
+    """save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it."""
     queue_as: Queueing | None
     """What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither."""
     glows: bool

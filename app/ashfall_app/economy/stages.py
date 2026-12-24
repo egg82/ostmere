@@ -22,6 +22,11 @@ def finished(state: CardState, card: Card) -> bool:
     return card.stages is not None and state.stage >= card.stages
 
 
+def mixable(state: CardState, card: Card) -> bool:
+    """A mix can take it in: hands do it, and it isn't over. One that is over stays in a mix that has it."""
+    return not card.passes and not finished(state, card)
+
+
 def reached(state: CardState, card: Card) -> int:
     """The stages it has been through, as its face counts them. A standing card's 1 says only that it stands."""
     return 0 if card.standing else state.stage

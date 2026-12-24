@@ -38,3 +38,11 @@ press(button(p, "Save as new"));
 const given = all(p, ".mix-row").map((n) => n.querySelector(".row-name")!.children[0]!.textContent).join(" + ").slice(0, 40).trim();
 assert.equal(Reflect.get(all(p, ".ask-name")[0]!, "value"), given);
 assert.equal(Reflect.get(all(p, ".mix-ask")[0]!.querySelector(".main-button")!, "disabled"), false);
+
+// a card that goes on by itself is never offered: the server wouldn't save a mix with it
+const alone = structuredClone(none), [byItself] = alone.view.cards.filter((c) => c.most === 0);
+byItself!.mixable = false;
+p = await page(["quiet"], (server) => { server.open = () => Promise.resolve(alone); });
+press(all(p, ".to-day")[0]!);
+const offers = all(p, ".mix-tile .tile-name").map((n) => n.textContent);
+assert.ok(offers.length > 0 && !offers.includes(byItself!.name), `${byItself!.name} is not among ${offers.join(", ")}`);

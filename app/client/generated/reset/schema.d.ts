@@ -491,6 +491,11 @@ export interface components {
             unmet_link: components["schemas"]["Link"] | null;
             /** @description `unmet_need`, apart. */
             unmet_halves: components["schemas"]["Need"] | null;
+            /**
+             * Mixable
+             * @description save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it.
+             */
+            mixable: boolean;
             /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
             queue_as: components["schemas"]["Queueing"] | null;
             /**

@@ -1532,6 +1532,11 @@
             ],
             "description": "`unmet_need`, apart."
           },
+          "mixable": {
+            "description": "save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it.",
+            "title": "Mixable",
+            "type": "boolean"
+          },
           "queue_as": {
             "anyOf": [
               {
@@ -1613,6 +1618,7 @@
           "unmet_need",
           "unmet_link",
           "unmet_halves",
+          "mixable",
           "queue_as",
           "glows",
           "opens_at",

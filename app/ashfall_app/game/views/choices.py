@@ -126,6 +126,8 @@ class CardView:
     """Seconds of one person's work in a stage, or in a round of a card with no stages."""
     one_tap: CardTap | None
     nobody_on: bool
+    mixable: bool
+    """A mix can take it in."""
     unmet_need: str | None = None
     """The first unmet need of the next stage that has words."""
     unmet_link: Link | None = None
