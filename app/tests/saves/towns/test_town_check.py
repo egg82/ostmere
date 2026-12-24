@@ -1,7 +1,6 @@
 """The start-up check reads the new game's saves too: a build that can't read one never turns ready."""
 import json
 from datetime import UTC, datetime
-from typing import cast
 
 import pytest
 from sqlalchemy import Engine, insert, select
@@ -52,7 +51,7 @@ def test_every_town_is_read_in_portions_and_none_written(game: GameClient, capsy
 
 @pytest.mark.parametrize(("state", "starts"), [(BAD, False), (LATER, True), (GOOD, True)])
 def test_a_build_that_cannot_read_a_town_does_not_start(game: GameClient, rs: Ruleset, state: str, starts: bool) -> None:
-    database = cast(Database, game.app.state.db)
+    database: Database = game.app.state.db
     _keep(database.engine, state)
     if starts:
         main.wire(database, rs, game.clock)
