@@ -24,7 +24,10 @@
 .card-more::before { content: "\22EF"; }
 .card-more:hover { color: var(--ink-hi); }
 .card-more:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
-.card-said { flex: 1 1 100%; min-width: 0; }
+.card-said, .card-why { flex: 1 1 100%; min-width: 0; }
+.card-why { padding: 0 1rem .5rem; }
+.card-why > p { margin: 0; }
+.card-why > p + p { margin-top: .4rem; }
 .card-place { flex: 1 1 100%; padding: 0 .8rem 0 .9rem; font-size: var(--t-meta); color: var(--ink-dim); }
 :is(.card-place, .sheet-at):empty { display: none; }
 /* a box of its own and no reach past it: talk.css's would take taps from the tile above and the button below */
