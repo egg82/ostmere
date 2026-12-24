@@ -2,6 +2,7 @@
 // over the page beside its thing, which has the ring. A note whose thing isn't in sight doesn't hold back one whose thing is. A note
 // goes with its cross, or when its thing is used: every tap and every done action comes here.
 // Where no gap holds it, it lies over the strip (591): only from the first press after the strip's newest line has been on screen.
+// A sheet is modal and over everything, so no note is up while one is.
 import type { Wire } from "../../api/reset";
 import { el } from "../../ui/dom";
 import { keptOf } from "../book/kept";
@@ -10,6 +11,7 @@ import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Press } from "../work/press";
 import { linked } from "./leads";
+import { Passed } from "./passed";
 import { type Box, over, placeBy, type Spot } from "./place";
 import { boxOf, clip, inSight, newestOn, rectOf, seenScreen, shownWhole, stripNode } from "./room";
 import { thingOf } from "./things";
@@ -39,6 +41,7 @@ export class Notes {
   private readonly told = new Set<string>();
   private readonly box = el("div", "note");
   private readonly say = el("div", "heard-only note-said");
+  private readonly passed = new Passed();
   private up: { line: string; thing: HTMLElement } | null = null;
   private latest: { ctx: ScreenContext; view: View } | null = null;
   private since: number | null = null;
@@ -58,7 +61,7 @@ export class Notes {
   constructor(private readonly press: Press) {
     this.say.setAttribute("aria-live", "polite");
     this.box.hidden = true;
-    document.body.append(this.box, this.say);
+    document.body.append(this.box, this.say, this.passed.node);
     const again = (): void => { window.setTimeout(() => this.draw(), 0); };
     document.addEventListener("scroll", () => this.scroll(), true);
     document.addEventListener("click", () => {
@@ -68,6 +71,12 @@ export class Notes {
     this.box.addEventListener("click", (e) => {
       if (this.box.classList.contains("cut") && !(e.target as Element).closest(".cross")) this.open();
     });
+    this.box.addEventListener("keydown", (e) => {
+      if (!this.box.classList.contains("cut") || !(e.target as Element).matches(".note-words") || (e.key !== "Enter" && e.key !== " ")) return;
+      e.preventDefault();
+      this.open();
+    });
+    document.addEventListener("close", again, true);
     document.addEventListener("click", again);
     window.addEventListener("resize", again);
   }
@@ -100,6 +109,7 @@ export class Notes {
   private draw(): void {
     if (!this.latest) return;
     const { ctx, view } = this.latest;
+    if (Array.from(document.querySelectorAll<HTMLDialogElement>("dialog")).some((d) => d.open)) return this.clear();
     const waiting = view.notes.filter((n) => !this.gone.has(n.line));
     const found = (n: Note): { n: Note; thing: HTMLElement } | null => {
       const thing = thingOf(view, n);
@@ -188,6 +198,7 @@ export class Notes {
 
   /** By its thing where a gap holds it, else over the strip, whose tap has another way; false where neither may. */
   private place(thing: HTMLElement): boolean {
+    const keyboard = document.activeElement?.matches(".note-words") === true;   // taking the button away drops it
     this.lie(null);
     const screen = seenScreen(), taken = this.taken(), at = rectOf(thing);
     this.box.hidden = false;
@@ -209,18 +220,30 @@ export class Notes {
     this.box.style.height = `${room.height}px`;
     this.stood = { by: strip, from: room, spot: room };
     this.cut();
+    if (keyboard) this.box.querySelector<HTMLElement>(".note-words")!.focus({ preventScroll: true });
     return true;
   }
 
   /** Takes the strip, or gives it back. While the box lies there the strip's own tap is off. */
   private lie(strip: HTMLElement | null): void {
-    if (this.under) this.under.inert = false;
+    if (this.under) {
+      this.under.inert = false;
+      if (!strip) this.passed.tell(this.under);
+    }
     this.under = strip;
-    if (strip) strip.inert = true;
+    if (strip) {
+      strip.inert = true;
+      this.passed.cover(strip);
+    }
     this.box.classList.toggle("over-strip", strip !== null);
     if (strip) return;
     this.box.style.height = "";
-    if (this.box.classList.contains("cut")) this.box.querySelector(".note-words")!.replaceChildren(...this.full);
+    if (this.box.classList.contains("cut")) {
+      const words = this.box.querySelector(".note-words")!;
+      words.replaceChildren(...this.full);
+      words.removeAttribute("role");
+      words.removeAttribute("tabindex");
+    }
     this.box.classList.remove("cut");
   }
 
@@ -230,6 +253,8 @@ export class Notes {
     const long = (): boolean => words.scrollHeight > words.clientHeight + 1;
     if (!long()) return;
     this.box.classList.add("cut");
+    words.setAttribute("role", "button");
+    words.setAttribute("tabindex", "0");
     const rest = words.textContent!.split(" ");
     do {
       rest.pop();

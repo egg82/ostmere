@@ -36,7 +36,17 @@ export function inSight(node: HTMLElement, screen: Box): boolean {
   const r = rectOf(node);
   // a thing in a bar is in sight, though the bar lies over the rest
   const seen = node.closest(".tabs") ? { left: 0, top: 0, width: screen.width, height: window.innerHeight } : seenFor(node, screen);
-  return r.top < seen.top + seen.height && r.top + r.height >= seen.top && r.left < seen.left + seen.width && r.left + r.width > seen.left;
+  return r.top < seen.top + seen.height && r.top + r.height >= seen.top && r.left < seen.left + seen.width && r.left + r.width > seen.left
+    && !(r.height > 0 && under(node, clip(r, seen)));
+}
+
+/** Whether a phone's pinned strip, or its hands row, lies over all of what the screen would show of it. */
+function under(node: HTMLElement, at: Box): boolean {
+  return [stripNode(), document.querySelector<HTMLElement>(".hands-row")].some((bar) => {
+    if (!bar || bar.contains(node) || !["sticky", "fixed"].includes(getComputedStyle(bar).position)) return false;
+    const b = rectOf(bar);
+    return b.left < at.left + at.width && at.left < b.left + b.width && b.top <= at.top && b.top + b.height >= at.top + at.height;
+  });
 }
 
 export const stripNode = (): HTMLElement | null => document.querySelector<HTMLElement>(".strip");
