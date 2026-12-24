@@ -24,7 +24,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite`, `guest` |
 | `crews.jsonl` | one crew, each time it changes | `crew`, `when`, `lead`, `members`, `size`, `hold`, `source` |
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
-| `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
+| `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `beside`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture` |
 | `pictures.jsonl` | one picture the game draws | `picture`, `name`, `shows`, `size`, `views`, `states`, `ash`, `ash_over`, `seats`, `art` |
 | `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `during`, `instead` |
@@ -470,6 +470,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - What a sound plays is said one way only: `missing: `, a `piece`, `same_as`, `"plays": "stop"`, or `"plays": "silence"` and none of the others.
   `same_as` is an earlier sound, as "<stretch>/<id>", never one that has a `same_as` itself. Its `asset` is what plays, by this record's own `when` and `plays`. One recording wanted by two records at once plays once.
   `keeps`, on a silence, lists the sounds it leaves playing. With none, it takes everything away.
+- `beside` on a `screen` record with `lines` is what the note is about, exactly one of `{"card"}`, `{"store"}`, `{"skill"}` and `{"part"}`. A part is `mix` (the button that makes or edits one), `rules` (the button that opens them) or `coming` (the line that says when something new comes). Without it, the note is about nothing on a page.
 - `caption` on a sound says what is heard, for the few that tell the player something no line or picture says at the time. It shows once, as the sound starts, whether or not anything can be heard. It gives no more than the ear would, and never what it means.
   Of the `once` sounds that came to hold while the page was shut and still hold, only the last in the list is played. The others show their captions one after another, if they have one.
   It may be a list of `{"when", "caption"}`, first match first. A noise that tells nothing has none.
