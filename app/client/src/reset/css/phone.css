@@ -28,6 +28,16 @@
   .game[data-over]:not([data-over="work"]) .low-line { display: none; }
   .coming-line { border-bottom: 0; }
 
+  /* the newest question is one row of a card's height: who asks, and the start of what */
+  .newest { padding: .4rem 1rem; }
+  .newest-question > .question-row { grid-template-columns: auto minmax(0, 1fr) auto; align-content: center; gap: 0 .5rem; min-height: 3.25rem; padding: .2rem .6rem; }
+  .newest-question :is(.asks, .asker) { display: contents; }
+  .newest-question .face { float: none; grid-area: 1 / 1 / 3; align-self: center; width: 2.25rem; height: 2.25rem; margin: 0; }
+  .newest-question .face ~ .face, .newest-question :is(.since-when, .row-holds) { display: none; }
+  .newest-question .asker > span:not(.face) { grid-area: 1 / 2; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--t-meta); }
+  .newest-question .since { grid-area: 1 / 3; }
+  .newest-question .row-text { display: block; grid-area: 2 / 2 / auto / -1; white-space: nowrap; text-overflow: ellipsis; font-size: var(--t-body); }
+
   .work-page { padding-top: 0; }
   .work-group + .work-group { margin-top: 0; }
   .work-group:not([hidden]) ~ .work-group { margin-top: 1.25rem; }

@@ -79,7 +79,7 @@ export class Shell {
         return wordIn(this.shown, id, blanks);
       },
       now: () => (this.shown ? storyNow(this.shown, performance.now() - this.shownAt) : 0),
-      fits: (_view, ends) => this.frame.strip.holds(ends.flatMap((e) => e.lines)),
+      fits: (view, ends) => this.frame.strip.fits(view, ends),
       toTab: (tab) => { this.visits.clear(); asking.closeAll(); this.ctx.visited.tab = tab; this.ctx.done(); },
       done: () => { if (this.held.latest) this.changed(this.held.latest); },
       turned: () => { if (this.shown) this.ctx.notes.show(this.ctx, this.shown); },

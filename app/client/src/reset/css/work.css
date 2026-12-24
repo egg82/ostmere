@@ -129,6 +129,7 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
   .card-tap > :is(.card-upside, .card-needs) { grid-column: 1; display: block; position: relative; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .card-tap > [hidden], .card-tap > .card-needs:not(:has(.short, .full)), .card-needs > .card-need:not(.short, .full), .card-tap:has(.card-need:is(.short, .full)) > .card-upside { display: none; }
   .card-needs > .card-need { margin-right: .7em; }
+  .card-tap > .card-result { grid-column: 1; }
   .card-tap > .card-foot { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-content: flex-end; min-height: 0; text-align: right; }
   .card-tap > .card-track { position: absolute; left: 0; right: -44px; bottom: 0; }
   .work-card > .card-more { order: -1; flex: 0 0 44px; align-self: stretch; position: static; height: auto; }

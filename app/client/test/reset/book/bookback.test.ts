@@ -39,7 +39,7 @@ assert.equal(scrolled.at(-1), 500);
 
 // the waiting part is every open question, oldest first, and back from one comes to it again
 await open(p, '.book-part[data-part="waiting"]');
-assert.deepEqual(all(p, ".question-row").slice(1).map((r) => r.dataset["question"]), ["q1", "q2", "q3"]);
+assert.deepEqual(all(p, ".waiting-list .question-row").map((r) => r.dataset["question"]), ["q1", "q2", "q3"]);
 await open(p, '.waiting-list [data-question="q2"]');
 assert.equal(all(p, ".book-screen").length, 0);
 await retreat();

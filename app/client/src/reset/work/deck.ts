@@ -27,6 +27,8 @@ export class Deck {
   private readonly slots = new Slots(GROUPS.map((g) => g.group));
   private rows = new Map<string, CardRow>();
   private late: number | undefined;
+  /** The jobs that ended since the page was opened: each keeps its place and its line, though the server may tell of it no more. */
+  private ends: View["ended"] = [];
   /** Since when a card has been waiting to come or go. */
   private since: number | null = null;
 
@@ -38,7 +40,7 @@ export class Deck {
   /** Whether it is on the page, or will be as the page is next opened. */
   shows(card: string): boolean { return !this.slots.open || this.slots.has(card); }
   /** The next draw is an opening of the page. */
-  forget(): void { this.slots.forget(); }
+  forget(): void { this.slots.forget(); this.ends = []; }
 
   /** Where a card goes as the page is opened: one that is news this visit, or whose job has just ended, with the news.
    *  In the opening all stand together, as on today's page. */
@@ -49,9 +51,11 @@ export class Deck {
   }
 
   /** Puts the cards in the page. Call what it gives back once the rest of the page is drawn, to hold the screen still. */
-  draw(view: View): () => void {
+  draw(sent: View): () => void {
     const { ctx, slots, looked } = this;
-    const opening = view.opened !== null;
+    const opening = sent.opened !== null;
+    if (!opening) this.ends = [...this.ends.filter((o) => !sent.ended.some((e) => e.card === o.card && e.at === o.at)), ...sent.ended];
+    const view = opening ? sent : { ...sent, ended: this.ends };
     const there = new Map(view.cards.map((c) => [c.card, c]));
     // one that has gone to its place stands here until the page is opened again
     const cards = view.cards.filter((c) => opening || c.group !== null || slots.has(c.card));
