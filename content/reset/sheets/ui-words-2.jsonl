@@ -275,6 +275,8 @@
 {"id": "goes_on_here", "kind": "state", "text": "Work that goes on here: {n}", "where": "place pages, over the standing cards", "serves": "SC33", "from": "new"}
 {"id": "store_full", "kind": "state", "text": "Full: {item}", "where": "mix editor", "serves": "SC43", "from": "new"}
 {"id": "wasted", "kind": "state", "text": "{n} {item} an hour wasted", "where": "mix editor", "serves": "SC43", "from": "new"}
+{"id": "hands_wasted", "kind": "state", "text": "There's no room for more {item}, and somebody is still working on it.", "where": "the hands' row on Tasks, once however many stores are full, with the first of them in the mix's order; on a phone the slim row shows store_full there instead", "serves": "SC43", "from": "new"}
+{"id": "time_rests", "kind": "state", "text": "at {h} of work a day", "where": "beside the time left on every card under way that a mix feeds; on a phone, on the opened card only; {h} is a phrase, \"14 hours\" or \"1 hour\", as the mix stands now", "serves": "SC25", "from": "new"}
 {"id": "season_next", "kind": "state", "text": "{season} comes next, in {n} days at most.", "where": "head and stores", "serves": "SC45", "from": "new"}
 {"id": "season_next_one", "kind": "state", "text": "{season} comes next, in a day at most.", "where": "head and stores", "serves": "SC45", "from": "new"}
 {"id": "season_open", "kind": "state", "text": "Nothing is counting down to the next season.", "where": "head and stores", "serves": "SC45", "from": "new"}
