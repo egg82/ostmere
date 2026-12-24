@@ -5,6 +5,7 @@ import type { Wire } from "../../../src/api/reset";
 import { RAIL, UPRIGHT } from "../../../src/ui/layout";
 import { endKey, playOf } from "../../../src/reset/scene/play";
 import { going } from "../../../src/reset/work/facts";
+import { FakeEl } from "../../fake-dom";
 import { page, payload, wait, type Page } from "../page";
 
 type View = Wire["View"];
@@ -64,3 +65,18 @@ assert.equal(playOf(view(all), new Set(), holds(4)), null);
 const three = view([end("x", 1, ["a"]), end("y", 2, ["b"]), end("z", 3, ["c"])]), first = playOf(three, new Set(), holds(2))!;
 assert.deepEqual(first.heard, ["a"]);
 assert.equal(playOf(three, new Set([first.key]), holds(2)), null);
+
+// a job's words had a scene of their own, and then a scene comes that is one line: the job's last line goes under it, not over it,
+// where there is room for one alone. Else the scene is told to the server and never read.
+{
+  const scene = payload<Wire["Shown"]>("scene_day").view.scene!;
+  Object.defineProperty(FakeEl.prototype, "clientHeight", { configurable: true, get: () => 20 });
+  Object.defineProperty(FakeEl.prototype, "scrollHeight", { configurable: true, get(this: FakeEl) { return 20 * Math.max(1, this.querySelectorAll(".said").length); } });
+  const q = await up({ ...view([end("gone", 5, ["a", "b"], { replaced: true })]), scene: { ...scene, scene_id: "s", lines: [line("c")], picture: null, moved: [] } } as View);
+  for (let i = 0; i < 3 && q.root.querySelector(".scene-screen"); i++) { q.root.querySelector(".scene-screen .main-button")!.click(); await wait(20); }
+  assert.equal(q.root.querySelector(".scene-screen"), null);
+  assert.deepEqual(strip(q), ["c"], "the scene's line was pushed out");
+  Object.defineProperty(FakeEl.prototype, "clientHeight", { configurable: true, get: () => 80 });
+  const roomy = await up({ ...view([end("gone", 5, ["a", "b"])]), scene: { ...scene, scene_id: "s", lines: [line("c")], picture: null, moved: [] } } as View, RAIL);
+  assert.deepEqual(strip(roomy), ["a", "b", "c"], "the job ended before the scene came");
+}
