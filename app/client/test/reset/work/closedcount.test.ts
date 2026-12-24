@@ -40,6 +40,7 @@ for (const opened of [null, opening]) {
   see(p, "x1");
   tab(p, "town").click();
   assert.equal(count(p), "1 New", "it falls by what was looked at, and by no more");
+  await wait();   // the server has heard of it
   send(p, at([news("need_met"), {}], opened));
   assert.equal(count(p), "1 New");
   send(p, at([{}, {}], opened));
@@ -62,6 +63,28 @@ tab(p, "town").click();
 await wait();
 send(p, at([news("first_shown")]));
 assert.equal(count(p), "1 New");
+
+// an answer on its way as the player looked has the view from before, and may come after the look is heard of: what was looked at isn't new again until something later says so
+watching.length = 0;
+const heard: (() => void)[] = [];
+let arrives: (shown: Wire["Shown"]) => void = () => undefined;
+p = await page(["thirty_cards"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), () => at([news("first_shown"), {}])); s.look = () => new Promise((done) => { heard.push(done); }); });
+p.server.open = () => new Promise((done) => { arrives = done; });
+void p.actions.open();
+await wait();
+see(p, "x0");
+tab(p, "town").click();
+assert.equal(count(p), "");
+for (const answer of heard) answer();
+await wait();
+arrives({ kind: "view", view: at([news("first_shown"), news("need_met")]) } as Wire["Shown"]);
+await wait();
+assert.equal(count(p), "1 New", "only the other card");
+tab(p, "work").click();
+assert.deepEqual([count(p), marked(p)], ["1 New", ["x1"]]);
+tab(p, "town").click();
+send(p, at([news("need_met"), {}]));
+assert.equal(count(p), "1 New", "later news of it is news");
 
 // the map's tab, open once and closed again
 const land = payload<Wire["Shown"]>("map/new_ground").view;

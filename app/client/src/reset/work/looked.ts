@@ -13,6 +13,8 @@ export class Looked {
   private readonly marks = new Map<string, Set<Change>>();
   private readonly seen = new Set<string>();
   private readonly told = new Set<string>();
+  /** Those told of while an answer that may be from before was still to come. */
+  private readonly telling = new Set<string>();
   /** Those opened or started since they changed. */
   private readonly used = new Set<string>();
   private opening = false;
@@ -44,6 +46,7 @@ export class Looked {
     if (cards === this.from) return;
     this.marks.clear();
     this.take(cards, opening);
+    for (const card of this.telling) this.marks.delete(card);
   }
 
   of(card: string): ReadonlySet<Change> {
@@ -81,8 +84,10 @@ export class Looked {
   private tell(cards: string[]): void {
     const news = cards.filter((c) => this.marks.has(c) && !this.told.has(c));
     if (news.length === 0) return;
-    for (const c of news) this.told.add(c);
+    for (const c of news) { this.told.add(c); this.telling.add(c); }
     // one that doesn't arrive leaves the mark up for the next visit, and it is told again then
-    this.ctx.actions.look({ card_ids: news }).catch(() => { for (const c of news) this.told.delete(c); });
+    const { actions } = this.ctx;
+    actions.look({ card_ids: news }).catch(() => { for (const c of news) this.told.delete(c); })
+      .then(() => actions.answered()).then(() => { for (const c of news) this.telling.delete(c); });
   }
 }
