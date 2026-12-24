@@ -156,15 +156,14 @@ def stands(person: PersonId, records: Sequence[Screen], side: str, facts: Facts,
     return None if state is None else Stand(spot, piece, state, beside, at_work)
 
 
-def posed(person: PersonId, records: Sequence[Screen], side: str, facts: Facts,
+def posed(person: PersonId, records: Sequence[Screen], facts: Facts,
           poses: Sequence[Screen]) -> tuple[str, str] | None:
     """The piece and the state of somebody who stands where no record of theirs puts them: by their first record that holds,
-    that side's pose, or the other side's where that side draws nobody."""
+    their day's pose, since they are awake for the scene, or their night's where the day draws nobody."""
     at = next((n for n, record in enumerate(records) if facts.holds(record.when)), None)
     if at is None:
         return None
-    other = "night" if side == "day" else "day"
-    its = next((s for s in (side, other) if parts(records[at].fields.get(s))), None)
+    its = next((s for s in ("day", "night") if parts(records[at].fields.get(s))), None)
     pose = None if its is None else _read(records, at, its, "pose", facts)
     if pose is None:
         return None

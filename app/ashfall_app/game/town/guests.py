@@ -29,7 +29,7 @@ def anchor(who: Sequence[PersonId], placed: Collection[PersonId]) -> PersonId | 
     return next((person for person in (PLAYER, *who) if person in placed), None)
 
 
-def guests(catalogue: Catalogue, facts: Facts, side: str, who: Sequence[PersonId], spot: str,
+def guests(catalogue: Catalogue, facts: Facts, who: Sequence[PersonId], spot: str,
            next_to: PersonId | None) -> dict[PersonId, Stand]:
     """Those of `who` who can be drawn, in its order: at `spot`, or next to `next_to`."""
     records = [s for s in catalogue.screens if s.kind == "people"]
@@ -38,7 +38,7 @@ def guests(catalogue: Catalogue, facts: Facts, side: str, who: Sequence[PersonId
     for person in who:
         if dead(catalogue, facts, person):
             continue
-        got = posed(person, [r for r in records if r.id == person], side, facts, poses)
+        got = posed(person, [r for r in records if r.id == person], facts, poses)
         if got is not None:
             piece, pose = got
             out[person] = Stand(spot, piece, pose, None if next_to is None else PersonTarget(next_to))

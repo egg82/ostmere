@@ -125,9 +125,9 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
         missing = [p for p in staged.who if p not in placed_now and not _own(everyone.get(p), at)]
         spot = staged.seats or _said(record.fields.get("seats"), facts)
         if spot is not None:
-            there = seated(everyone, name, now.scene, spots, guests(catalogue, facts, theirs, missing, spot, None))
+            there = seated(everyone, name, now.scene, spots, guests(catalogue, facts, missing, spot, None))
         elif (next_to := anchor(staged.who, placed_now)) is not None:
-            beside = guests(catalogue, facts, theirs, missing, "", next_to)
+            beside = guests(catalogue, facts, missing, "", next_to)
     seats, placed = there.figures, place(there, beside)
     files = files_of(_of(catalogue, "files"))
 

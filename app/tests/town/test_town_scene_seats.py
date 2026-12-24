@@ -44,6 +44,13 @@ def test_a_beats_own_seats_go_first_and_its_pose_is_their_own() -> None:
     assert [(f.person, f.pose, f.x, f.y) for f in seen.figures] == [("ann", "is sits", 500, 500)]
 
 
+def test_at_night_somebody_stood_there_is_awake() -> None:
+    catalogue = made(person("ann", side("yard", "sits"), side("yard", "sleeps")))
+    seen = drawn(catalogue, facts_of(catalogue, {(Fact.OPENED, s): True for s in STRETCHES}), "den", Light.NIGHT,
+                 staged=Staged((PersonId("ann"),)))
+    assert seen is not None and [f.pose for f in seen.figures] == ["is sits"]
+
+
 def test_somebody_with_a_spot_of_their_own_keeps_it_and_follows_counts_as_one() -> None:
     catalogue = made(person("ann", side("fire")), person("bob", side("follows", **{"with": {"person": "ann"}})))
     assert shown(catalogue, "den", "ann", "bob") == {"ann": (100, 100), "bob": (114, 100)}
