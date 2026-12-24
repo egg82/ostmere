@@ -97,6 +97,7 @@
 {"id": "return.i5.3", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_choir", "text": "And there are three singers who want to know where to work. Tell them today, so they can make a start.", "from": "new"}
 {"id": "return.i5.3.2", "in": "return", "seq": 3, "who": "alice", "when": "open:o_sun", "text": "There's been enough sun to get one good job done, and we're all waiting for you to say which.", "from": "new"}
 {"id": "return.i5.3.3", "in": "return", "seq": 3, "who": "mary", "when": "open:o_frost", "text": "It's frozen every night. Tell me whether it's pelts or stones, before it gets down to the seed.", "from": "new"}
+{"id": "return.i5.3.4.2", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_cellar & !seen:B12", "text": "And you haven't said what's going down those steps once they're dug out. Tell me, and I'll get it ready.", "from": "new"}
 {"id": "return.i5.3.4", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_cellar", "text": "And that cellar's filling up with everybody's odds and ends. Tell me what it's for.", "from": "new"}
 {"id": "return.i5.3.5", "in": "return", "seq": 3, "who": "mary", "when": "open:o_fat", "text": "That tub of bear fat's still sitting in the cold. Tell me whether we're eating it or burning it.", "from": "new"}
 {"id": "return.i5.3.6", "in": "return", "seq": 3, "who": "lucy", "when": "player_is=hurt", "text": "Let me see that leg before you stand on it. The work's gone on without you, and it can go on a bit longer.", "from": "new"}
