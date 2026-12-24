@@ -1,6 +1,6 @@
 {"id": "store_clay", "when": "seen:carried_up", "why": "A new store: clay, dug at the stream (gap 8)"}
 {"id": "store_iron", "when": "seen:B29", "why": "A new store: iron, with its ore and charcoal shown beside it"}
-{"id": "skill_smithing", "when": "seen:B29", "why": "Smithing opens, and Crafting's top lifts"}
+{"id": "skill_smithing", "when": "seen:B29", "beside": {"skill": "smithing"}, "why": "Smithing opens, and Crafting's top lifts"}
 {"id": "line_blind", "when": "party:meet_walk>=1 & !days:meet_walk>=1", "why": "r_line_blind: the line's page says nobody is reading it today"}
 {"id": "road_red", "when": "seen:fire_1 & !seen:pot & !seen:met_home", "why": "The top of the town view has a red smear in the fog at night, larger after fire_2"}
 {"id": "glow_yard", "when": "seen:B29", "why": "The yard is lit red from the forge at night, from here on"}
