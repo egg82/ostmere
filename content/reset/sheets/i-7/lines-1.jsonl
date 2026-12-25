@@ -6,17 +6,17 @@
 {"id": "T10.6", "in": "T10", "seq": 6, "who": "mary", "when": "always", "text": "People will be going a long way down that road, and they'll have to eat when they get there. I can make a kitchen of my end of the hall, but it'll only do one thing well. Would you think about which?", "from": "new"}
 {"id": "card_sign.1", "in": "card:sign", "seq": 1, "who": "telling", "when": "always", "text": "The Still is coming back", "from": "new"}
 {"id": "card_sign.2", "in": "card:sign", "seq": 2, "who": "telling", "when": "always", "text": "Three days at most, and then the fog will come in and sit.", "from": "new"}
-{"id": "card_sign.3", "in": "card:sign", "seq": 3, "who": "telling", "when": "always", "text": "In fog, wood dries at half the pace, and nobody can see the pack coming.", "from": "new"}
+{"id": "card_sign.3", "in": "card:sign", "seq": 3, "who": "telling", "when": "always", "text": "In fog, wood dries 50% slower, and nobody can see the pack coming.", "from": "new"}
 {"id": "card_cooking_top.1", "in": "card:cooking_top", "seq": 1, "who": "telling", "when": "always", "text": "Cooking can go {n} levels higher than before.", "from": "new", "fills": {"n": {"from": "r_cooking_top", "example": "3"}}}
 {"id": "card_kitchen", "in": "card:o_kitchen", "seq": 1, "who": "telling", "when": "always", "text": "Pick how the kitchen cooks from now on. You can only pick once.", "from": "path"}
 {"id": "card_kitchen_told", "in": "card:o_kitchen", "seq": 2, "who": "telling", "when": "always", "text": "The plain stew card goes, whichever you pick, and a new pot card takes its place.", "from": "new"}
 {"id": "card_kitchen_holds", "in": "card:o_kitchen", "seq": 3, "who": "telling", "when": "always", "text": "There's no hurry. Mary goes on making plain stew until you pick.", "from": "new"}
 {"id": "btn_kitchen_smoke", "in": "card:o_kitchen=smokehouse", "seq": 1, "who": "telling", "when": "always", "text": "Smokehouse", "from": "path"}
-{"id": "card_kitchen_smoke", "in": "card:o_kitchen=smokehouse", "seq": 2, "who": "telling", "when": "always", "text": "Smoked food keeps and can be carried, so walks and carts need less of it. The pot gives about a fifth fewer meals.", "from": "new"}
+{"id": "card_kitchen_smoke", "in": "card:o_kitchen=smokehouse", "seq": 2, "who": "telling", "when": "always", "text": "Smoked food keeps and can be carried, so walks and carts need less of it. The pot gives about 20% fewer meals.", "from": "new"}
 {"id": "btn_kitchen_stew", "in": "card:o_kitchen=stewpot", "seq": 1, "who": "telling", "when": "always", "text": "Stewpot", "from": "path"}
-{"id": "card_kitchen_stew", "in": "card:o_kitchen=stewpot", "seq": 2, "who": "telling", "when": "always", "text": "One pot feeds about a quarter more people. None of it can be carried, so food for a walk has to be cooked apart.", "from": "new"}
+{"id": "card_kitchen_stew", "in": "card:o_kitchen=stewpot", "seq": 2, "who": "telling", "when": "always", "text": "One pot feeds about 25% more people. None of it can be carried, so food for a walk has to be cooked apart.", "from": "new"}
 {"id": "btn_kitchen_fat", "in": "card:o_kitchen=renderer", "seq": 1, "who": "telling", "when": "always", "text": "Renderer", "from": "path"}
-{"id": "card_kitchen_fat", "in": "card:o_kitchen=renderer", "seq": 2, "who": "telling", "when": "always", "text": "The fat is melted down first, for lamps and for salve. Meat feeds about a fifth fewer people.", "from": "new"}
+{"id": "card_kitchen_fat", "in": "card:o_kitchen=renderer", "seq": 2, "who": "telling", "when": "always", "text": "The fat is melted down first, for lamps and for salve. Meat feeds about 20% fewer people.", "from": "new"}
 {"id": "o_kitchen_smoke.1", "in": "o_kitchen=smokehouse", "seq": 1, "who": "mary", "when": "always", "text": "It'll want birch, then. Pine makes it bitter. I'll hang the first lot tonight.", "from": "new"}
 {"id": "o_kitchen_stew.1", "in": "o_kitchen=stewpot", "seq": 1, "who": "mary", "when": "always", "text": "Then I need a bigger pot than this one, and the fire moved back from the wall. Those sacks will have to move.", "from": "new"}
 {"id": "o_kitchen_fat.1", "in": "o_kitchen=renderer", "seq": 1, "who": "mary", "when": "always", "text": "Good. I'll want every crock that has a lid. The stew will be leaner, and people can tell me about it if they like.", "from": "new"}
@@ -31,11 +31,11 @@
 {"id": "kitchen_after.3.3", "in": "kitchen_after", "seq": 3, "who": "elizabeth", "when": "o_kitchen=stewpot", "text": "Is there any left in the bottom of that? I'll take it round.", "from": "new"}
 {"id": "kitchen_after.3.4", "in": "kitchen_after", "seq": 3, "who": "elizabeth", "when": "always", "text": "My hands have stopped splitting, look. What do you put in it besides the fat?", "from": "new"}
 {"id": "card_pot_smoke.1", "in": "card:pot_smoke", "seq": 1, "who": "telling", "when": "always", "text": "Cook and smoke", "from": "new"}
-{"id": "card_pot_smoke.2", "in": "card:pot_smoke", "seq": 2, "who": "telling", "when": "always", "text": "Some of every day's food is smoked to keep and to carry. A root makes about a fifth fewer meals.", "from": "new"}
+{"id": "card_pot_smoke.2", "in": "card:pot_smoke", "seq": 2, "who": "telling", "when": "always", "text": "Some of every day's food is smoked to keep and to carry. A root makes about 20% fewer meals.", "from": "new"}
 {"id": "card_pot_stew.1", "in": "card:pot_stew", "seq": 1, "who": "telling", "when": "always", "text": "Keep the big pot going", "from": "new"}
-{"id": "card_pot_stew.2", "in": "card:pot_stew", "seq": 2, "who": "telling", "when": "always", "text": "Everything goes in one pot, and it feeds about a quarter more. None of it can be carried.", "from": "new"}
+{"id": "card_pot_stew.2", "in": "card:pot_stew", "seq": 2, "who": "telling", "when": "always", "text": "Everything goes in one pot, and it feeds about 25% more. None of it can be carried.", "from": "new"}
 {"id": "card_pot_fat.1", "in": "card:pot_fat", "seq": 1, "who": "telling", "when": "always", "text": "Melt the fat down, then cook", "from": "new"}
-{"id": "card_pot_fat.2", "in": "card:pot_fat", "seq": 2, "who": "telling", "when": "always", "text": "The fat goes into crocks for lamps and salve. Meat makes about a fifth fewer meals.", "from": "new"}
+{"id": "card_pot_fat.2", "in": "card:pot_fat", "seq": 2, "who": "telling", "when": "always", "text": "The fat goes into crocks for lamps and salve. Meat makes about 20% fewer meals.", "from": "new"}
 {"id": "pot_smoke_1", "in": "pot_smoke@1", "seq": 1, "who": "telling", "when": "always", "text": "The first strips go up over Mary's new fire.", "from": "new"}
 {"id": "pot_stew_1", "in": "pot_stew@1", "seq": 1, "who": "telling", "when": "always", "text": "Everything in the kitchen goes into one pot for the first time.", "from": "new"}
 {"id": "pot_fat_1", "in": "pot_fat@1", "seq": 1, "who": "telling", "when": "always", "text": "The first pan of fat is melted down and poured off.", "from": "new"}
@@ -126,7 +126,7 @@
 {"id": "card_light.2", "in": "card:o_light", "seq": 1, "who": "telling", "when": "always", "text": "There's an hour of daylight left, and two lengths of road to go.", "from": "path"}
 {"id": "card_light_told", "in": "card:o_light", "seq": 2, "who": "telling", "when": "always", "text": "Whatever the crew does tonight, it'll show on them in the morning.", "from": "new"}
 {"id": "btn_light_press", "in": "card:o_light=press", "seq": 1, "who": "telling", "when": "always", "text": "Press on", "from": "new"}
-{"id": "card_light_press.2", "in": "card:o_light=press", "seq": 2, "who": "telling", "when": "always", "text": "One of the two goes down tonight, and the road ends half a day sooner, and that's half a day more for drying wood before the fog. The crew sleeps badly and works at half pace in the morning, and the food at the road's end is left out for the pack.", "from": "new"}
+{"id": "card_light_press.2", "in": "card:o_light=press", "seq": 2, "who": "telling", "when": "always", "text": "One of the two goes down tonight, and the road ends half a day sooner, and that's half a day more for drying wood before the fog. The crew sleeps badly and works 50% slower in the morning, and the food at the road's end is left out for the pack.", "from": "new"}
 {"id": "btn_light_stop", "in": "card:o_light=stop", "seq": 1, "who": "telling", "when": "always", "text": "Stop at sundown", "from": "new"}
 {"id": "card_light_stop.2", "in": "card:o_light=stop", "seq": 2, "who": "telling", "when": "always", "text": "Everybody walks home and sleeps, with both lengths still to do. That's half a day less for drying wood before the fog.", "from": "new"}
 {"id": "o_light_press.1.2", "in": "o_light=press", "seq": 1, "who": "anne", "when": "no_fat", "text": "I'll light a branch and stand at the far end with it. Work toward it, and nobody goes past it.", "from": "new"}
@@ -149,11 +149,10 @@
 {"id": "walk_song.4", "in": "walk_song", "seq": 4, "who": "robert", "when": "always", "text": "That's a good step for carrying stones. It's too quick for the hill.", "from": "new"}
 {"id": "walk_song.5", "in": "walk_song", "seq": 5, "who": "telling", "when": "always", "text": "Joan starts it again, slower. Robert pulls his boots off and watches them go round.", "from": "new"}
 {"id": "card_road_end_robert.1", "in": "card:road_end_robert", "seq": 1, "who": "telling", "when": "always", "text": "Finish the road round by the bog", "from": "new"}
-{"id": "card_road_end_robert.2", "in": "card:road_end_robert", "seq": 2, "who": "telling", "when": "always", "text": "The last two lengths, up to the place where the bridge goes.", "from": "new"}
 {"id": "card_road_end_mine.1", "in": "card:road_end_mine", "seq": 1, "who": "telling", "when": "always", "text": "Finish the road straight through", "from": "new"}
-{"id": "card_road_end_mine.2", "in": "card:road_end_mine", "seq": 2, "who": "telling", "when": "always", "text": "The last two lengths, across the wolves' paths and past the first hill, with one of the crew always standing guard.", "from": "new"}
+{"id": "card_road_end_mine.2", "in": "card:road_end_mine", "seq": 2, "who": "telling", "when": "always", "text": "The last two lengths, across the wolves' paths, with one of the crew always standing guard.", "from": "new"}
 {"id": "card_road_bridge.1", "in": "card:road_bridge", "seq": 1, "who": "telling", "when": "always", "text": "Build the bridge over the bog", "from": "new"}
-{"id": "card_road_bridge.2", "in": "card:road_bridge", "seq": 2, "who": "telling", "when": "always", "text": "It's the last piece of the road, about 60 hours of one person's work. The first hill is on the other side.", "from": "new"}
+{"id": "card_road_bridge.2", "in": "card:road_bridge", "seq": 2, "who": "telling", "when": "always", "text": "It's the last piece of the road.", "from": "new"}
 {"id": "road_end_robert_1", "in": "road_end_robert@1", "seq": 1, "who": "telling", "when": "always", "text": "Another length is down. There's one more, and then the bridge.", "from": "new"}
 {"id": "road_end_robert_2", "in": "road_end_robert@2", "seq": 1, "who": "telling", "when": "always", "text": "The last length is down, and it stops at the edge of the bog. The poles for the bridge are stacked beside it.", "from": "new"}
 {"id": "road_end_mine_1", "in": "road_end_mine@1", "seq": 1, "who": "telling", "when": "always", "text": "Another length is down, right across the wolves' paths. There's one left.", "from": "new"}
@@ -207,7 +206,7 @@
 {"id": "card_lamp", "in": "card:o_lamp", "seq": 1, "who": "telling", "when": "always", "text": "Anne is sitting at the end of the road, and she'll stay there until it's light. Will you sit with her?", "from": "new"}
 {"id": "card_lamp_told", "in": "card:o_lamp", "seq": 2, "who": "telling", "when": "always", "text": "She won't ask anyone to come. She'll know who did.", "from": "path"}
 {"id": "btn_lamp_sit", "in": "card:o_lamp=sit", "seq": 1, "who": "telling", "when": "always", "text": "Sit with Anne", "from": "new"}
-{"id": "card_lamp_sit", "in": "card:o_lamp=sit", "seq": 2, "who": "telling", "when": "always", "text": "It takes the night, and about {p}% of your day after it. You can search first and still go.", "from": "new", "fills": {"p": "cost:o_lamp.sit.percent_of_your_day"}}
+{"id": "card_lamp_sit", "in": "card:o_lamp=sit", "seq": 2, "who": "telling", "when": "always", "text": "It takes the night. You can search first and still go.", "from": "new"}
 {"id": "btn_lamp_no", "in": "card:o_lamp=no", "seq": 1, "who": "telling", "when": "always", "text": "Stay in", "from": "new"}
 {"id": "card_lamp_no", "in": "card:o_lamp=no", "seq": 2, "who": "telling", "when": "always", "text": "Lucy goes out to her instead.", "from": "new"}
 {"id": "o_lamp_sit.1", "in": "o_lamp=sit", "seq": 1, "who": "alice", "when": "always", "text": "Eat something before you go, and take this blanket for her. Put it round her.", "from": "new"}

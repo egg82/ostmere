@@ -165,10 +165,8 @@
 {"id": "feed=none", "kind": "value", "text": "Send none", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "can_leave", "kind": "state", "text": "If you leave this for more than a day, it's settled without you.", "where": "every question with a `left`, not when `again` asks it", "serves": "SC19", "from": "new"}
 {"id": "can_leave_soon", "kind": "state", "text": "Answer before you go, or it's settled without you.", "where": "every question with a `left` marked soon", "serves": "SC19", "from": "new"}
-{"id": "answer_cost", "kind": "state", "text": "Costs", "where": "questions", "serves": "SC17", "from": "new"}
 {"id": "have", "kind": "state", "text": "You have {n}", "where": "questions", "serves": "SC17", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.have"}
 {"id": "short_of", "kind": "state", "text": "Not enough {item}: {n} more needed", "where": "answers and cards; {item} is the plural or the mass noun", "serves": "SC18", "from": "new"}
-{"id": "answered", "kind": "state", "text": "You chose: {answer}", "where": "place and person pages", "serves": "SC20", "from": "new"}
 {"id": "change_for_now", "kind": "state", "text": "You can change this for now.", "where": "every answer with a `change`, while it can still be changed", "serves": "SC20", "from": "new"}
 {"id": "change_costs", "kind": "state", "text": "Changing it costs {cost}", "where": "questions", "serves": "SC20", "from": "new"}
 {"id": "change_free", "kind": "state", "text": "Changing it costs nothing", "where": "questions", "serves": "SC20", "from": "new"}
@@ -185,7 +183,6 @@
 {"id": "stage_of", "kind": "state", "text": "Stage {n} of {all}", "where": "cards", "serves": "SC25", "from": "new"}
 {"id": "stage_done", "kind": "state", "text": "Built", "where": "cards", "serves": "SC25", "from": "new"}
 {"id": "stage_next", "kind": "state", "text": "Next", "where": "cards", "serves": "SC25", "from": "new"}
-{"id": "stage_later", "kind": "state", "text": "Later", "where": "cards", "serves": "SC25", "from": "new"}
 {"id": "price_now", "kind": "state", "text": "Now {n}", "where": "cards", "serves": "SC26", "from": "new"}
 {"id": "price_after", "kind": "state", "text": "Then {n}", "where": "cards", "serves": "SC26", "from": "new"}
 {"id": "nobody_going", "kind": "state", "text": "Nobody picked yet", "where": "party board", "serves": "SC27", "from": "new"}
@@ -292,10 +289,8 @@
 {"id": "not_counted", "kind": "state", "text": "Not counted yet", "where": "head and stores", "serves": "SC47", "from": "new"}
 {"id": "level", "kind": "state", "text": "level {n}", "where": "skill page", "serves": "SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.skill.level"}
 {"id": "skill_faster", "kind": "state", "text": "Level {n}: work {p}% faster", "where": "a skill's row on the town's page, what the next level brings; not shown for a level with `same_pace`; {p} is how much faster than at the level before it", "serves": "SC3", "from": "new"}
-{"id": "skill_top", "kind": "state", "text": "As high as it goes for now", "where": "a skill's row on the town's page, at its top, in place of what the next level brings", "serves": "SC3", "from": "new"}
+{"id": "skill_top", "kind": "state", "text": "max", "where": "a skill's row on the town's page, at its top, in place of what the next level brings", "serves": "SC3", "from": "new"}
 {"id": "skill_cards", "kind": "state", "text": "Goes up with {cards}", "where": "a skill's row on the town's page; {cards} is the names of the cards on screen that train it", "serves": "SC3", "from": "new"}
-{"id": "new_pages", "kind": "state", "text": "{n} new pages", "where": "Book", "serves": "SC51", "from": "new"}
-{"id": "new_page", "kind": "state", "text": "1 new page", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "new_entry", "kind": "state", "text": "New", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "waiting_empty", "kind": "state", "text": "Nobody is waiting on you.", "where": "Waiting on you", "serves": "SC16", "from": "new"}
 {"id": "asked_by", "kind": "state", "text": "{person} asks", "where": "questions", "serves": "SC16", "from": "new"}
