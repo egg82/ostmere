@@ -5,7 +5,9 @@ from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact
 from ashfall_app.design.ids import BeatId, StretchId
 from ashfall_app.design.records import Screen
 from ashfall_app.economy.state import CardState
-from ashfall_app.engine.core.ids import CardId
+from ashfall_app.economy.stores import put
+from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import view
 from ashfall_app.game.drawn import Plays, SoundView
 from ashfall_app.game.save import Save
@@ -68,10 +70,17 @@ def test_a_page_sound_names_its_page_and_a_caption_is_the_first_that_holds() -> 
     assert (everywhere.place, everywhere.caption, everywhere.pieces) == (None, "said", ())
 
 
+def struck(save: Save) -> Save:
+    """The fire lit, with wood for it."""
+    cards = {**save.economy.cards, CardId("strike_fire"): CardState(1)}
+    wood = put(units(5), save.economy.time)
+    return replace(save, economy=replace(save.economy, cards=cards, stores={**save.economy.stores, StoreId("dry_wood"): wood}))
+
+
 def test_the_first_two_days_have_a_fire_from_when_it_is_lit_music_that_goes_on_past_the_hand_over_and_one_howl() -> None:
     made = compiled_found()[0]
     new = begun(made)
-    lit = replace(new, economy=replace(new.economy, cards={**new.economy.cards, CardId("strike_fire"): CardState(1)}))
+    lit = struck(new)
     since = Since(0, 1)
     seen = {**lit.story.seen, **{BeatId(b): since for b in ("t_evening", "t_h1")}}
     evening = replace(lit, story=replace(lit.story, seen=seen))
@@ -92,8 +101,7 @@ def test_every_sound_of_the_first_two_stretches_with_a_recording_is_sent_with_it
     mine = {s.id: s for s in made.screens if s.kind == "screen" and "asset" in s.fields and s.stretch in ("i-0", "i-1")}
     assert mine
     new = begun(made)
-    first = replace(new, economy=replace(new.economy, cards={**new.economy.cards, CardId("strike_fire"): CardState(1)}),
-                    story=replace(new.story, seen={**new.story.seen, **{BeatId(b): Since(0, 1) for b in ("t_evening", "t_h1")}}))
+    first = replace(struck(new), story=replace(new.story, seen={**new.story.seen, **{BeatId(b): Since(0, 1) for b in ("t_evening", "t_h1")}}))
     save = past_opening(begun(made), made)
     since = next(iter(save.story.since.values()))
     seen = {**save.story.seen, **{BeatId(b): since for b in ("SL1", "B5")}}

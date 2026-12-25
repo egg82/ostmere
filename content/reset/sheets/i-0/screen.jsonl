@@ -25,6 +25,6 @@
 {"id": "woodstack", "when": "done:build_woodstack", "lines": [], "why": "days/week_one/day_two.toml features"}
 {"id": "cart_news", "when": "seen:t_b4_went | seen:t_b4_she_went", "lines": [], "why": "days/week_one/day_two.toml features"}
 {"id": "coming", "when": "seen:t_first_wood", "lines": ["note_coming"], "beside": {"part": "coming"}, "why": "567: what the countdown means"}
-{"id": "snd_fire", "when": "done:strike_fire", "sound": "a small wood fire, close", "piece": "small_fire", "asset": "small_fire", "why": "The first sound in the game is the fire that the player made", "plays": "bed", "at": "town"}
+{"id": "snd_fire", "when": "done:strike_fire", "fire_of": ["i-0/need_fire", "i-1/r_camp_fire", "i-1/r_hearth"], "sound": "a small wood fire, close", "piece": "small_fire", "asset": "small_fire", "why": "The first sound in the game is the fire that the player made", "plays": "bed", "at": "town"}
 {"id": "music", "when": "seen:t_evening", "sound": "the Still's first mood, from the first evening on", "piece": ["still_first_mood", "still_first_mood_b", "music_spaces_between"], "asset": ["still_first_mood", "still_first_mood_b", "music_spaces_between"], "why": "i-1's music goes on from here", "plays": "music"}
 {"id": "snd_howl_first", "when": "seen:t_h1", "sound": "one wolf, far off, then nothing", "piece": "wolf_howl", "asset": "wolf_howl", "why": "With l_night_2, which says it in words. The second wolf answers in i-1's K3", "plays": "once"}
