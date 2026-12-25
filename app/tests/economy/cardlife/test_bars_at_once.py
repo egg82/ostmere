@@ -115,6 +115,13 @@ def test_they_stop_short_of_a_full_store(watch: Watch) -> None:
     assert there(watch.same(made, town(made, while_few("meals", DIG))).economy, "stone") == 10
 
 
+def test_they_stop_as_a_full_store_has_room_for_a_line_again(watch: Watch) -> None:
+    """Ten planks fill the store, and three and a half an hour are used: each time one is gone, the bar that rests ends and one of the saw's begins."""
+    made = game(rate("used", On.STORE, "planks", Fraction(-7, 2)), room("planks", 10))
+    after = watch.same(made, town(made, while_few("planks", SAW), while_few("stone", REST), wood=100, planks=10)).economy
+    assert (there(after, "wood"), state_of(after, REST.id).stage) == (90, 80)
+
+
 def test_they_stop_short_of_the_level_of_a_rule(watch: Watch) -> None:
     """The roots come to twelve in the hundred and third minute, and the hands go to the stone."""
     made = game(rate("came", On.STORE, "roots", 7), room("stone", 1000))

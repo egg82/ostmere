@@ -10,6 +10,7 @@ from ...engine.core.ids import CardId, SkillId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..cards import Wait, asks, goes_now, is_open, state_of, waits
 from ..limits.floors import floor, spare
+from ..limits.rooms import has_room
 from ..shares import NONE, Table
 from ..skills.learning import rising
 from ..skills.tops import NEW, reach
@@ -47,6 +48,8 @@ def _run_stuck(town: Town, table: Table, card: Card, entry: QueuedRun) -> bool:
     needs = needs_of(town, rest_of(town.economy, entry.card))
     if needs is None:
         return not _opens(town, table, card)
+    if not has_room(town, card):
+        return True
     paused = {pause.store for pause in town.economy.pauses}
     return any(not _fills(town, table, store, n) for store, n in needs.items() if store in paused or spare(town, store) < n)
 
