@@ -202,15 +202,17 @@ for (const muted of [true, false]) {
         start: () => { played.push(`${String(source.buffer)}${source.loop ? " looping" : ""}`); }, stop: () => undefined };
       return source;
     },
-    decodeAudioData: async (bytes) => { if (bytes.byteLength === 0) throw new Error("not audio"); return "buffer"; },
+    // as a browser does, decoding takes the bytes it is given
+    decodeAudioData: async (bytes) => { if (bytes.byteLength === 0) throw new Error("not audio"); structuredClone(bytes, { transfer: [bytes] }); return "buffer"; },
     resume: async () => undefined,
     suspend: async () => { suspended++; },
   };
   let made = 0, on = true;
+  const asked: string[] = [];
   const page = { hidden: false, shown: [] as (() => void)[], addEventListener(_: string, fn: () => void) { this.shown.push(fn); } };
   const speaker = webSpeaker({
     makeContext: () => { made++; return context; },
-    fetchBytes: async (r) => { if (r === "gone") throw new Error("404"); return new ArrayBuffer(r === "broken" ? 0 : 8); },
+    fetchBytes: async (r) => { asked.push(r); if (r === "gone") throw new Error("404"); return new ArrayBuffer(r === "broken" ? 0 : 8); },
     page, mute: { get: () => on, set: (next) => { on = next; } },
   });
   let settled = false;
@@ -226,6 +228,12 @@ for (const muted of [true, false]) {
   assert.equal(await speaker.load("bed", "gone"), false);
   assert.equal(await speaker.load("music", "broken"), false);
   assert.equal(await speaker.load("music", "one"), true);
+  // one file is asked for once, whichever ways it is played, and a missing one no more often
+  for (const kind of ["once", "bed", "music", "bed"] as const) {
+    assert.equal(await speaker.load(kind, "gone"), false);
+    assert.equal(await speaker.load(kind, "crow"), true);
+  }
+  assert.deepEqual([...asked].sort(), ["broken", "crow", "gone", "one", "wind"]);
   speaker.once("crow");
   speaker.bed("wind", true);
   speaker.bed("gone", true);

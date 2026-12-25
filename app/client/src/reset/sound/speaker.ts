@@ -48,6 +48,14 @@ export function webSpeaker(deps: SpeakerDeps): Speaker {
   const loads = new Map<string, Promise<boolean>>();
   const loops = new Map<string, ReturnType<Player["loop"]>>();
   const refreshes: (() => void)[] = [];
+  const files = new Map<string, Promise<ArrayBuffer>>();
+
+  /** One request a recording, a missing one too. A copy each time: decoding takes the buffer it is given. */
+  async function fetchOnce(recording: string): Promise<ArrayBuffer> {
+    let file = files.get(recording);
+    if (!file) files.set(recording, file = deps.fetchBytes(recording));
+    return (await file).slice(0);
+  }
 
   async function make(kind: Kind, recording: string): Promise<boolean> {
     await opened;
@@ -55,7 +63,7 @@ export function webSpeaker(deps: SpeakerDeps): Speaker {
     let ready = false;
     const player = createPlayer({
       ...slotsFor(kind, recording),
-      fetchBytes: deps.fetchBytes,
+      fetchBytes: fetchOnce,
       makeContext: () => ({
         get currentTime() { return c.currentTime; }, destination: c.destination,
         createGain: () => c.createGain(), createBufferSource: () => c.createBufferSource(),
