@@ -24,6 +24,10 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
         out += [f"{sheet.id}: {x}" for x in (*_pages(sheet, places, pictures), *_stands(sheet, ids, drawn, names), *_leads(sheet, places, names))]
     for page in pages:
         out += [f"page {page['place']}: {w}" for key, listed in (("name", None), ("picture", pictures)) for w in _cases(page[key], key, listed, names)]
+    for page in (p for p in pages if p["place"] != "town"):
+        out += [f"page {page['place']}: {w}" for w in _cases(page["reached"], "text", None, names)]
+        became: list[Record] = page["became"] or []
+        out += [f"page {page['place']}: {w}" for case in became for w in names.wrong(case["when"])]
     words = {w["id"] for w in shared(root, "ui-words")}
     out += [f"map {drawn_map['id']}: {w}" for drawn_map in shared(root, "maps") for w in _map(drawn_map, places, words, names)]
     out += _seats(sheets, shared(root, "pictures"), {s["id"]: s["picture"] for s in spots})
@@ -64,6 +68,7 @@ def _leads(sheet: Sheet, places: set[str], names: Names) -> Iterator[str]:
         to: Record | None = r.get("leads")
         if to is not None and (len(to) != 1 or any(k not in known or v not in known[k] for k, v in to.items())):
             yield f"{r['id']}: it can't lead to {to}"
+    yield from (f"{r['id']}: no page called {r['page']}" for r in sheet["screen"] if "page" in r and r["page"].removeprefix("road:") not in places)
 
 
 def _stands(sheet: Sheet, spots: set[str], drawn: set[str], names: Names) -> Iterator[str]:

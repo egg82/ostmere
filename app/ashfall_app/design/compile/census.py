@@ -41,12 +41,13 @@ CARRIED = {
               "night.spot[].spot day.before.spot day.before.pose "
               "night.before.spot night.before.pose day night piece name day.with.* day.idle night.with.* night.idle guest",
     "scene": "id when until day night piece spot spot[].when spot[].spot takes_over fire_of with.* idle",
-    "screen": "id when lines beside.card beside.store beside.skill beside.part plays at piece asset same_as ends keeps caption caption[].when caption[].caption",
+    "screen": "id when lines page beside.card beside.store beside.skill beside.part plays at piece asset same_as ends keeps caption caption[].when caption[].caption",
     "bill": "id price joins leaves seasons pays order unpaid unpaid.sets.* unpaid.off unpaid.on unpaid.holds back sets.* after",
-    "handover": "name kind at_b4", "pages": "place name name[].when name[].name opens picture picture[].when picture[].picture", "pictures": "picture name size views[].when views[].size states ash ash_over seats",
+    "handover": "name kind at_b4", "pages": "place name name[].when name[].name opens picture picture[].when picture[].picture "
+             "reached[].when reached[].text became became[].when became[].text", "pictures": "picture name size views[].when views[].size states ash ash_over seats",
     "pieces": "id kind from pack file box cut credit parts[].pack parts[].file parts[].box parts[].cut",
     "spots": "id picture at for holds footprint.w footprint.h box door row shares instead[].when instead[].spot", "sums": "stretch from source as source[].when "
-    "source[].source", "sum-names": "name since.state since.stage since.cards.*", "ui-words": "id kind text plural comes_by unit when", "poses": "person pose state fit",
+    "source[].source", "sum-names": "name since.state since.stage since.cards.*", "ui-words": "id kind text plural comes_by unit when fills.*", "poses": "person pose state fit",
     "scenes": "record piece foot layer over burns[].state burns[].flames day day[].when day[].state night night[].when night[].state unlit.* fit", "files": "piece state file frames ms",
     "targets": "field phrase kind ids rates on as unit upto", "acts-vocabulary": "field value",
     "maps": "id title when shows[].when shows[].shows marks[].place marks[].when marks[].until marks[].at marks[].at[].when marks[].at[].at "

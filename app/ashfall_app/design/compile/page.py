@@ -17,7 +17,7 @@ KEYS = {"people": "person", "pages": "place", "pictures": "picture", "handover":
 KINDS = ("scene", "people", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names", "poses", "scenes", "files")
 WHENS = ("when", "opens")
 CONDITIONS = {("scene", "until"), ("pictures", "ash")}
-SAID = {"views": "size"}
+SAID = {"views": "size", "reached": "text", "became": "text"}
 """What each case of a list says, where that isn't the list's own word."""
 NAMES = {"screen": ("same_as", "ends", "keeps"), "scene": ("takes_over",)}
 """Fields that name records of the same kind."""
