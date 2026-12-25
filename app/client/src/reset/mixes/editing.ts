@@ -37,7 +37,7 @@ export class Editing {
     return this.mix === NONE;
   }
 
-  /** A new mix goes to work only on a day that has none: nothing else would run. */
+  /** Saving puts a mix to work only on a day that has none: nothing else would run. */
   private get goes(): boolean {
     return !this.view.mixes.some((m) => m.mix === this.day.active);
   }
@@ -69,14 +69,14 @@ export class Editing {
 
   /** What saving would send, and what the forecast is asked about. */
   trying(): Action[] {
-    const { mix, draft, day } = this;
+    const { mix, draft } = this;
     if (this.unsaved) {
       return kept(draft.now).length > 0 ? this.tryingAsNew(this.given) : [];
     }
     if (this.stopped) return [];
     return [
       ...(edited(draft) ? [{ kind: "save_mix", mix: mix.mix, name: null, parts: kept(draft.now) } as const] : []),
-      ...(mix.mix !== day.active ? [{ kind: "run_mix", owner: day.owner, mix: mix.mix } as const] : []),
+      ...this.work(mix.mix),
     ];
   }
 
@@ -91,17 +91,19 @@ export class Editing {
     return said();
   }
 
+  private work(mix: string): Action[] {
+    return this.goes ? [{ kind: "run_mix", owner: this.day.owner, mix }] : [];
+  }
+
   tryingAsNew(name: string): Action[] {
     const mix = freeId(this.view);
     return [{ kind: "save_mix", mix, name, parts: kept(this.draft.now) },
-      ...(this.unsaved && this.goes ? [{ kind: "run_mix", owner: this.day.owner, mix } as const] : [])];
+      ...this.work(mix)];
   }
 
-  /** What `after` or the view says of the day is said of this mix: it runs, or was picked and no rule is over it. */
+  /** What `after` or the view says of the day is said of this mix: it runs, or is the one that saving puts to work. */
   runs(after: Wire["Preview"] | null): boolean {
-    const { mix, day } = this;
-    if (this.unsaved && !this.goes) return false;
-    return day.running === mix.mix || after !== null && mix.mix !== day.active && day.running === day.active;
+    return this.unsaved ? this.goes && after !== null : this.day.running === this.mix.mix || this.goes && after !== null;
   }
 
   /** `after`: the server's word on the edit, whose waste then takes the place of today's. */

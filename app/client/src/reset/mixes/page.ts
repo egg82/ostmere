@@ -94,7 +94,7 @@ export class MixPage implements Screen {
     this.wanted = mix ?? null;
     this.made = made ?? null;
     this.from = null;
-    if (this.now?.picked.get(owner) === "") this.now.picked.delete(owner);
+    this.now?.picked.delete(owner);
     if (this.now) { this.now.owner = owner; this.restart(); }
   }
 
@@ -191,8 +191,8 @@ export class MixPage implements Screen {
 
   private async save(): Promise<void> {
     if (!this.now) return;
-    const { unsaved } = this.now, from = this.now.mix.mix, doing = this.now.trying(), { owner } = this;
-    await this.send(doing, from, () => { if (unsaved) this.back(doing); else this.now?.picked.delete(owner); }, () => this.save());
+    const { unsaved } = this.now, from = this.now.mix.mix, doing = this.now.trying();
+    await this.send(doing, from, () => { if (unsaved) this.back(doing); }, () => this.save());
   }
 
   private async saveAs(name: string): Promise<void> {

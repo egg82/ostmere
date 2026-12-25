@@ -28,7 +28,11 @@ async function up(change: (v: Wire["View"]) => Wire["View"] = (v) => v): Promise
     server.act = (body) => {
       server.asked.push(body);
       const a = body.action;
-      if (a.kind === "save_mix") view = { ...view, mixes: [...view.mixes, { mix: a.mix, name: a.name!, parts: a.parts, retired: null }] };
+      if (a.kind === "save_mix") {
+        const was = view.mixes.find((m) => m.mix === a.mix);
+        const saved = { mix: a.mix, name: a.name ?? was!.name, parts: a.parts, retired: null };
+        view = { ...view, mixes: was ? view.mixes.map((m) => (m === was ? saved : m)) : [...view.mixes, saved] };
+      }
       if (a.kind === "set_rules") view = { ...view, days: view.days.map((d) => (d.owner === a.owner ? { ...d, rules: a.rules } : d)) };
       view = { ...view, actions: view.actions + 1 };
       return server.open();
@@ -47,10 +51,9 @@ press(all(p, ".to-day")[0]!);
 assert.equal(texts(p, ".mix-pick").at(-1), NEW);
 assert.equal(texts(p, ".mix-pick").length, base.mixes.length + 1);
 press(button(p, "\u2039"));
-assert.equal(one(p, ".mix-new").textContent, NEW, "the wide strip's own");
 
 // 2 and 4: it opens empty and unnamed, the name follows the cards, saving only saves it and goes back
-press(one(p, ".mix-new"));
+choose(p, ".mix-entry .hands-pick", "");
 assert.ok(editing(p));
 assert.deepEqual(rows(p), [], "no cards");
 assert.equal(pickerAt(p, ".mix-pick").value, "");
@@ -64,10 +67,10 @@ assert.equal((p.server.asked[0]!.action as { name: string }).name, card);
 assert.ok(!editing(p), "back where it was asked from");
 
 // begun and left, then asked for again: it starts empty, and the old mix was never touched
-press(one(p, ".mix-new"));
+choose(p, ".mix-entry .hands-pick", "");
 addCard(p);
 press(button(p, "\u2039"));
-press(one(p, ".mix-new"));
+choose(p, ".mix-entry .hands-pick", "");
 assert.deepEqual(rows(p), []);
 press(button(p, "\u2039"));
 press(all(p, ".to-day")[0]!);
@@ -89,6 +92,22 @@ one(p, ".mix-ask").dispatchEvent(new FakeEvent("submit"));
 await wait(20);
 assert.deepEqual(sent(p), ["save_mix"]);
 assert.equal(pickerAt(p, ".mix-pick").value, (p.server.asked[0]!.action as { mix: string }).mix);
+
+// saving an old mix that isn't on only saves it, and the page stays on it: the list is what puts a mix to work
+p = await up((v) => ({ ...v, mixes: [...v.mixes, { ...v.mixes[0]!, mix: "other", name: "Other" }] }));
+press(all(p, ".to-day")[0]!);
+const off = "other";
+choose(p, ".mix-pick", off);
+assert.equal(button(p, "Save").disabled, true, "nothing is edited, so there is nothing to save");
+press(all(p, ".row-less, .row-more")[0]!);
+await save(p);
+assert.deepEqual(sent(p), ["save_mix"]);
+assert.equal(pickerAt(p, ".mix-pick").value, off);
+press(button(p, "\u2039"));
+assert.deepEqual(texts(p, ".mix-entry .hands-pick"), [...base.mixes.map((m) => m.name), "Other", NEW], "a wide page's list");
+choose(p, ".mix-entry .hands-pick", off);
+await wait(20);
+assert.deepEqual(sent(p), ["save_mix", "run_mix"]);
 
 // the first mix of a day that has none goes to work
 p = await up((v) => ({ ...v, mixes: [], days: v.days.map((d) => ({ ...d, active: null, running: null })) }));
