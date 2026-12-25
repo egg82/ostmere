@@ -250,7 +250,7 @@
 {"id": "journal.204", "in": "journal", "seq": 204, "who": "journal", "when": "seen:B9", "text": "There's a note about wolves in this book, and I wrote it. I've looked through the other pages, and I can't find any more.", "from": "new", "silent": true}
 {"id": "journal.205", "in": "journal", "seq": 205, "who": "journal", "when": "seen:bait_night", "text": "The note was right. One wolf came for the meat, on its own.", "from": "new", "silent": true}
 {"id": "journal.206", "in": "journal", "seq": 206, "who": "journal", "when": "done:stand_open & bait_now=out", "text": "The note is right about one wolf and wrong about a pack. I'd like to know how I found out the first time.", "from": "new", "silent": true}
-{"id": "journal.207", "in": "journal", "seq": 207, "who": "journal", "when": "seen:SL17", "text": "I found a snare tied with my knot. I haven't set any snares.", "from": "new", "silent": true}
+{"id": "journal.207", "in": "journal", "seq": 207, "who": "journal", "when": "seen:SL17", "text": "I found an old snare wire on a stake, tied with my knot. I never put one there.", "from": "new", "silent": true}
 {"id": "journal.208", "in": "journal", "seq": 208, "who": "journal", "when": "last_went=held", "text": "They came to the last open side, and they didn't get in.", "from": "new", "silent": true}
 {"id": "journal.208.2", "in": "journal", "seq": 208, "who": "journal", "when": "last_went", "text": "They came to the last open side. We knew they would, and one still got past us.", "from": "new", "silent": true}
 {"id": "journal.209", "in": "journal", "seq": 209, "who": "journal", "when": "seen:B10 & o_gate=yes", "text": "Five people came to the gate, and I said yes. One of them hasn't told us his name.", "from": "new", "silent": true}
