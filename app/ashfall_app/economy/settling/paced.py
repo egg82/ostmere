@@ -96,7 +96,9 @@ def _takes(town: Town, facts: Facts, card: Card) -> int | None:
     if state.ends is not None:
         return state.ends - now
     at = Loop(begun, town.plan.catalogue, facts).now()
-    hands, left = paces(at.town, at.table.hands)[CardId(card.id)]
+    if (pace := paces(at.town, at.table.hands).get(CardId(card.id))) is None:
+        return None
+    hands, left = pace
     if not left:
         return 0
     done = reaches(hands, now, left)
