@@ -44,10 +44,11 @@ def test_past_the_look_it_is_what_is_left_by_what_moved() -> None:
 
 
 def test_a_job_past_the_look_goes_by_what_came_to_its_store_and_then_by_the_work_done_on_it() -> None:
-    """Two ore at one an hour, then three hours' work: by one hour in, half the ore is there; by four, two hours of the work."""
+    """Two ore at one an hour, then three hours' work: the stage lands at five hours, whether the look ends with half the ore there
+    or with two hours of the work done."""
     made = book()
-    assert wall(paced(start(made), made, HOUR)) == (2 * HOUR, ORE)
-    assert wall(paced(start(made), made, 4 * HOUR))[0] == 6 * HOUR
+    assert wall(paced(start(made), made, HOUR)) == (5 * HOUR, ORE)
+    assert wall(paced(start(made), made, 4 * HOUR))[0] == 5 * HOUR
 
 
 def test_where_nothing_moved_it_gives_no_time() -> None:
