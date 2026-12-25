@@ -23,7 +23,8 @@ HOME, PEAT_CART = EffectId("iii-5/r_cart_peat_home"), EffectId("iii-5/r_cart_pea
 @pytest.mark.parametrize(("way", "store", "has", "at_post", "an_hour", "dry"), [
     ("one", "charcoal", 100, 512, 0, True), ("one", "charcoal", 100, 512, 4, False),
     ("one", "charcoal", 200, 512, 0, False), ("one", "charcoal", 200, 512, -10, True),
-    ("peat", "peat", 40, 580, 0, True), ("peat", "peat", 40, 580, 4, False)])
+    ("peat", "peat", 40, 580, 0, True), ("peat", "peat", 40, 580, 4, False),
+    ("peat", "peat", 36, 512, 10, True)])  # The town's peat stops at its limit of 36, so no later cart is a whole load.
 def test_what_the_town_makes_before_a_cart_leaves_is_counted(made: Catalogue, way: str, store: str, has: int, at_post: int,
                                                              an_hour: int, dry: bool) -> None:
     facts = {**NEWS, **state(fuel_way=way)}
