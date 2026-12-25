@@ -354,10 +354,10 @@ const lines = at("div", "lines", 440, 160), strip = at("div", "strip", 440, 160)
 lines.append(at("p", "said", 440, 60), at("p", "said", 500, 100));
 strip.append(lines);
 fakeDocument.body.replaceChildren(at("button", "card", 0, 440), at("button", "low-line", 400, 40), strip);
-const said = captions(), words = said.node as unknown as FakeEl;
-words.rect = { top: 0, height: 40, bottom: 40, left: 50, right: 310, width: 260 };
-words.append(new FakeEl("p"));
+const said = captions();
+Object.assign(said.node, { rect: { top: 0, height: 40, bottom: 40, left: 50, right: 310, width: 260 } });
+said.node.append(document.createElement("p"));
 said.place();
-const top = parseFloat(words.style["top"]!);
+const top = parseFloat(said.node.style.top);
 assert.ok(top + 40 <= 400 || (top >= 440 && top + 40 <= 500), `over the store's line or the newest words at ${top}`);
 fakeDocument.body.replaceChildren();
