@@ -15,7 +15,7 @@ import { linked } from "./leads";
 import { Mention } from "./mention";
 import { Passed } from "./passed";
 import { type Box, over, placeBy, type Spot } from "./place";
-import { boxOf, clip, inSight, newestOn, rectOf, seenScreen, sheetUp, shownWhole, stripNode } from "./room";
+import { beneath, boxOf, clip, inSight, newestOn, rectOf, seenScreen, sheetUp, shownWhole, stripNode } from "./room";
 import { TAPPED, thingOf, type Used } from "./things";
 
 type Note = Wire["Note"];
@@ -191,16 +191,8 @@ export class Notes {
   private taken(but: HTMLElement | null = null): Box[] {
     const panel = wide() ? document.querySelector<HTMLElement>(".game > .panel") : null;
     return Array.from(document.querySelectorAll<HTMLElement>(TAPPABLE))
-      .filter((n) => !this.box.contains(n) && !but?.contains(n) && !(but && this.beneath(n, but)))
+      .filter((n) => !this.box.contains(n) && !but?.contains(n) && !(but && beneath(n, but, this.box)))
       .map((n) => (panel?.contains(n) ? clip(rectOf(n), rectOf(panel)) : rectOf(n))).filter((r) => r.width > 0 && r.height > 0);
-  }
-
-  /** Whether `strip` is what is on top where the two meet. */
-  private beneath(n: HTMLElement, strip: HTMLElement): boolean {
-    const a = rectOf(n), b = rectOf(strip);
-    const x = (Math.max(a.left, b.left) + Math.min(a.left + a.width, b.left + b.width)) / 2;
-    const y = (Math.max(a.top, b.top) + Math.min(a.top + a.height, b.top + b.height)) / 2;
-    return strip.contains(document.elementsFromPoint(x, y).find((e) => !this.box.contains(e)) ?? null);
   }
 
   private put({ left, top }: Spot): void {

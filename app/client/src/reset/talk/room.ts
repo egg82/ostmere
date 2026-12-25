@@ -58,3 +58,11 @@ export function shownWhole(strip: HTMLElement): boolean {
 }
 
 export const sheetUp = (): boolean => Array.from(document.querySelectorAll<HTMLDialogElement>("dialog")).some((d) => d.open);
+
+/** Whether `strip` is what is on top where the two meet, whatever `box` lies there. */
+export function beneath(n: HTMLElement, strip: HTMLElement, box: HTMLElement): boolean {
+  const a = rectOf(n), b = rectOf(strip);
+  const x = (Math.max(a.left, b.left) + Math.min(a.left + a.width, b.left + b.width)) / 2;
+  const y = (Math.max(a.top, b.top) + Math.min(a.top + a.height, b.top + b.height)) / 2;
+  return strip.contains(document.elementsFromPoint(x, y).find((e) => !box.contains(e)) ?? null);
+}
