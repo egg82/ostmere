@@ -64,16 +64,19 @@
 {"id": "card_tell_tell", "in": "card:o_tell", "seq": 5, "who": "telling", "when": "always", "text": "Tonight, Sorrel hears what the page says. By morning it's lost, unless their book or Kate keeps it. If it's kept, each morning costs some work. If it isn't kept, you can tell them again on another evening.", "from": "new"}
 {"id": "btn_tell_not", "in": "card:o_tell", "seq": 6, "who": "telling", "when": "always", "text": "Don't tell Sorrel", "from": "new"}
 {"id": "card_tell_not", "in": "card:o_tell", "seq": 7, "who": "telling", "when": "always", "text": "Tonight, Sorrel hears nothing about the page. By morning nothing has changed. Their book and Kate have nothing more to keep, and it costs no work. They can be told on any later evening at home.", "from": "new"}
+{"id": "row_o_tell", "in": "row:o_tell", "seq": 1, "who": "telling", "when": "always", "text": "Do you tell Sorrel about the name?", "from": "new"}
 {"id": "card_keep_page_told", "in": "card:o_keep_page", "seq": 1, "who": "telling", "when": "always", "text": "The page about Sorrel is folded into the back of Sorrel's own book. They can nearly read the Chequer's letters. Does Kate still keep the page from them?", "from": "new"}
 {"id": "btn_keep_page_keep", "in": "card:o_keep_page", "seq": 2, "who": "telling", "when": "always", "text": "Kate keeps it", "from": "new"}
 {"id": "card_keep_page_keep", "in": "card:o_keep_page", "seq": 3, "who": "telling", "when": "always", "text": "Kate takes the page out of Sorrel's book and puts it in her own box. Sorrel won't come to it there. It can go back into the book later, for nothing.", "from": "new"}
 {"id": "btn_keep_page_let", "in": "card:o_keep_page", "seq": 4, "who": "telling", "when": "always", "text": "Leave it in Sorrel's book", "from": "new"}
 {"id": "card_keep_page_let", "in": "card:o_keep_page", "seq": 5, "who": "telling", "when": "always", "text": "The page stays in the back of Sorrel's book. Sorrel may come to it one morning, and they would read it by themselves, in the Chequer's own words.", "from": "new"}
+{"id": "row_o_keep_page", "in": "row:o_keep_page", "seq": 1, "who": "telling", "when": "always", "text": "Does Kate keep the page from Sorrel?", "from": "new"}
 {"id": "card_words_told", "in": "card:o_words", "seq": 1, "who": "telling", "when": "always", "text": "Each morning Sorrel is told what the page says, and the words have changed a little. Which words should be used from now on? Both are true.", "from": "new"}
 {"id": "btn_words_own", "in": "card:o_words", "seq": 2, "who": "telling", "when": "always", "text": "The gentler words", "from": "new"}
 {"id": "card_words_own", "in": "card:o_words", "seq": 3, "who": "telling", "when": "always", "text": "This is the gentler way it has come to be told: \"Somebody was holding it, and they said no.\"", "from": "new"}
 {"id": "btn_words_record", "in": "card:o_words", "seq": 4, "who": "telling", "when": "always", "text": "The record's words", "from": "new"}
 {"id": "card_words_record", "in": "card:o_words", "seq": 5, "who": "telling", "when": "always", "text": "This is exactly what the Chequer wrote, which is harder to hear: \"One holder declined. No cause entered. Place lost.\"", "from": "new"}
+{"id": "row_o_words", "in": "row:o_words", "seq": 1, "who": "telling", "when": "always", "text": "Which words is Sorrel told each morning?", "from": "new"}
 {"id": "card_first_light", "in": "card:first_light", "seq": 1, "who": "telling", "when": "always", "text": "Sorrel knows what the page says", "from": "new"}
 {"id": "first_light_book", "in": "card:first_light", "seq": 2, "who": "telling", "when": "kept_by=book", "text": "They've written it on their own page, and they'll read it there at first light.", "from": "new"}
 {"id": "first_light_kate", "in": "card:first_light", "seq": 2, "who": "telling", "when": "kept_by=kate", "text": "They have no book. Kate has the mornings, and she'll tell them again at first light.", "from": "new"}

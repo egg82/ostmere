@@ -30,6 +30,7 @@
 {"id": "card_go_on_holds", "in": "card:o_go_on", "seq": 2, "who": "telling", "when": "always", "text": "You can read this page again in the journal.", "from": "new"}
 {"id": "btn_go_on", "in": "card:o_go_on", "seq": 3, "who": "telling", "when": "always", "text": "Get up tomorrow", "from": "new"}
 {"id": "card_go_on", "in": "card:o_go_on", "seq": 4, "who": "telling", "when": "always", "text": "There's work on the board, and the valley goes on.", "from": "new"}
+{"id": "row_o_go_on", "in": "row:o_go_on", "seq": 1, "who": "telling", "when": "always", "text": "What do you do now?", "from": "new"}
 {"id": "o_go_on.on", "in": "o_go_on=on", "seq": 1, "who": "telling", "when": "always", "text": "You put the pen away and blow on the page until it's dry.", "from": "new"}
 {"id": "pool_gone.nicholas", "in": "pool_gone", "seq": 1, "who": "telling", "when": "say_pool_gone=nicholas", "text": "Nicholas died at the Ashwood post when the fire there went out. Marian keeps his sack needle in her collar, and this morning she's mending a grain sack with it.", "from": "new"}
 {"id": "pool_gone.deep_mark.none", "in": "pool_gone", "seq": 1, "who": "telling", "when": "say_pool_gone=deep_mark & mark_way=none", "text": "{name} has no mark on Lucy's board, because you told her to put the knife back. He's out in the yard this morning, carrying one end of a plank.", "from": "new", "fills": {"name": "taken_is"}}

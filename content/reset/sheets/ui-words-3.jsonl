@@ -178,6 +178,7 @@
 {"id": "order_all", "kind": "heading", "text": "Jobs with one place", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
 {"id": "order_own", "kind": "button", "text": "A rule for this job", "where": "a card with one place", "serves": "SC27", "from": "new"}
 {"id": "order_none", "kind": "button", "text": "Use the rule for every job", "where": "a card with one place that has a rule of its own", "serves": "SC27", "from": "new"}
+{"id": "order_none_waits", "kind": "button", "text": "No rule: you pick", "where": "a card with one place that has a rule of its own and waits for the player to send somebody", "serves": "SC27", "from": "new"}
 {"id": "order_who", "kind": "setting", "text": "Who goes", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
 {"id": "order_who=hand", "kind": "value", "text": "You pick each time", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
 {"id": "order_who=rested", "kind": "value", "text": "The most rested", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}

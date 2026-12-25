@@ -153,6 +153,7 @@
 {"id": "card_move_bay.2", "in": "card:o_stay.move", "seq": 2, "who": "telling", "when": "always", "text": "He builds a low roof there first, with {n} poles. Then he looks out for wolves at night.", "from": "new", "fills": {"n": "input:bay.poles"}}
 {"id": "card_o_bank.1", "in": "card:o_bank", "seq": 1, "who": "telling", "when": "always", "text": "Bank the hearth for the night: cover the coals, so they're still alive in the morning.", "from": "path"}
 {"id": "card_bank_told", "in": "card:o_bank", "seq": 2, "who": "telling", "when": "always", "text": "Lucy and Martin will both remember whose way you picked.", "from": "new"}
+{"id": "row_o_bank", "in": "row:o_bank", "seq": 1, "who": "telling", "when": "always", "text": "Whose way do you bank the hearth?", "from": "new"}
 {"id": "btn_bank_hers", "in": "card:o_bank.hers", "seq": 1, "who": "telling", "when": "always", "text": "Lucy's way", "from": "new"}
 {"id": "card_bank_hers", "in": "card:o_bank.hers", "seq": 2, "who": "telling", "when": "always", "text": "The fire's own black ash goes over the coals. It saves {n} dry wood a night, but the first hour of the morning goes on getting it burning again.", "from": "new", "fills": {"n": {"from": "rate r_bank_hers_wood", "example": "8"}}}
 {"id": "btn_bank_his", "in": "card:o_bank.his", "seq": 1, "who": "telling", "when": "always", "text": "Martin's way", "from": "new"}
