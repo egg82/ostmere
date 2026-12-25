@@ -29,7 +29,7 @@ function up(on: FakeEl): boolean {
 
 const KINDS: Record<string, string> = {
   "the mix's Edit": ".th-edit", "the list of mixes": ".th-head .th-mix", "a mix in the list": ".th-head .tq-pick", "a mix's Edit in the list": ".th-head .tq-side", "a tab": '.tab[data-tab="book"]', "a card": ".card-tap", "a card's sheet": ".card-more",
-  "the stores": '.head-tile[data-card="stores"]', "a store": ".store-rate", "a question": ".question-row", "a foot link": ".foot-link", "a way in a card": ".card-place .way", "a phone's mix": ".th-foot .th-mix", "a phone's Next": ".th-foot .th-next", "a mix in a phone's list": ".th-foot .tq-pick",
+  "the stores": '.head-tile[data-card="stores"]', "a store": ".store-rate", "a question": ".question-row", "More": ".sm-more", "a cell at the rail's foot": ".foot .sm-cell", "a way in a card": ".card-place .way", "a phone's mix": ".th-foot .th-mix", "a phone's Next": ".th-foot .th-next", "a mix in a phone's list": ".th-foot .tq-pick",
 };
 for (const [kind, sel] of Object.entries(KINDS)) {
   const p = await page(["place/hard"], () => {
