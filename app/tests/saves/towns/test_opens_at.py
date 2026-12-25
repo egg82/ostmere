@@ -54,7 +54,7 @@ def test_a_card_waits_for_the_task_that_has_the_hands(town: Town) -> None:
     haul = _card(page, "haul")
     assert haul["ready_at"] is not None and haul["opens_at"] is None
     assert _card(page, "rack")["opens_at"] == haul["ready_at"]
-    assert _card(page, "dig")["opens_at"] is None, "a line of the mix"
+    assert _card(page, "dig")["opens_at"] == haul["ready_at"], "a line of the mix waits for the hands too"
 
 
 @pytest.mark.parametrize(("until", "known"), [(9500, False), (10_000, True)])
@@ -74,3 +74,15 @@ def test_a_rule_that_lets_go_of_the_store_first_leaves_no_time(town: Town, until
     page = Page(town, 20)
     page.done(_low(until))
     assert (_card(page, "rack")["opens_at"] is not None) is known
+
+
+def test_a_line_run_once_by_hand_says_when_it_lets_the_hands_go(town: Town) -> None:
+    page = Page(town, 400)
+    town.serve(catalogue=BY_HAND)
+    page.done({"kind": "set_queue", "queue": [{"kind": "run", "card": "dig"}]})
+    assert page.view["days"][0]["job"] == "dig"
+    when = _card(page, "rack")["opens_at"]
+    assert when is not None and when > page.view["at"]
+    assert _card(page, "haul")["opens_at"] == when
+    assert _at(page, when - 1)["one_tap"] is None
+    assert _at(page, when)["one_tap"] == "start"

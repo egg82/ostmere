@@ -164,7 +164,9 @@ class PreviewRequest(Wire):
     """What these actions would do, tried on a copy. For the mix editor, before anything is saved."""
 
     after: int
-    trying: Annotated[list[Action], Field(min_length=1, max_length=20)]
+    trying: Annotated[list[Action], Field(max_length=20)]
+    as_saved: bool = False
+    """The mix editor's look at the mix as saved. It and the look at the mix as edited don't cut each other short."""
 
 
 class DayRequest(Wire):

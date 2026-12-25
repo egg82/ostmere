@@ -12,6 +12,7 @@ from .bill import bill
 from .book import book
 from .cards import cards
 from .head.counted import counted
+from .head.seasons import season
 from .kept import halves
 from .desk import TOWN, desk
 from .folk import townsfolk
@@ -33,7 +34,7 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
     town, costs, folk = page_name(d, TOWN), bill(d), townsfolk(d)
     assert town is not None, "the town's page always holds"
     return View(
-        at=save.economy.time, actions=save.actions, goal=head.goal(d), season=head.season(d), stores=stores, skills=skills, cards=jobs,
+        at=save.economy.time, actions=save.actions, goal=head.goal(d), season=season(d), stores=stores, skills=skills, cards=jobs,
         questions=asked, day=bar, mixes=hands.mixes(d), orders=hands.orders(d), bill=costs, raids=(), needs=(), words=words,
         town=town, names=names(d, jobs, asked, stores, ended, days, bar.claims, moved, lines, greyed.values(), [p.place for p in there], refusals, costs, [*(f.person for p in (drawn, scene.picture if scene else None) if p for f in p.figures), *(p.person for p in folk)], skills),
         home=home, scene=scene, end=head.end(d), ended=ended, top_line=top, talk=talk, notes=said.notes(d), book=book(d), goal_links=(), goal_counts=counted(d), landings=(),

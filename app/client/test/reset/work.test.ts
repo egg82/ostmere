@@ -37,12 +37,11 @@ assert.deepEqual(["c01", "c04", "c09", "c14", "c15", "c20"].map(fact), [
 ]);
 assert.equal(card(p, "c01").querySelector(".card-count")!.textContent, "2 / 5New stage");
 
-// one under way with nobody on it says so under its name, and open, and no other does (ruling 461)
+// one under way with nobody on it says so in its details and not on its row (rulings 461, 628)
 const nobody = "Nobody is working on this. Give it a share of your mix.";
 const foot = (id: string): string => card(p, id).querySelector(".card-foot")!.textContent;
 assert.equal(foot("c08"), "");
-assert.equal(card(p, "c08").querySelector(".card-upside.idle")!.textContent, nobody);
-assert.equal(card(p, "c07").querySelector(".card-upside.idle"), null);
+assert.ok(!card(p, "c08").querySelector(".card-tap")!.textContent.includes(nobody));
 head(p, "c08").click();
 assert.ok(card(p, "c08").querySelectorAll(".when").some((n) => n.textContent === nobody));
 head(p, "c08").click();

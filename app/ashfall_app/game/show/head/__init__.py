@@ -19,8 +19,7 @@ from ....engine.core.ids import CardId, LineKey, SkillId, StoreId
 from ....engine.core.segments import Segment
 from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ....story.lines import speaks
-from ...blanks import season_left
-from ...told import CampView, EndView, FeltView, SeasonView, Spoken, Voice
+from ...told import CampView, EndView, FeltView, Spoken, Voice
 from ...screen import SkillView, StoreView
 from ...views.choices import CardView
 from ..desk import Desk
@@ -53,14 +52,6 @@ def end(d: Desk) -> EndView | None:
         return None
     lines = tuple(Spoken(LineKey(name), d.words.own[f"state:{name}"], Voice.TELLING, None, None, None, False, None, ()) for name in ("edge_1", "edge_2"))
     return EndView(lines, d.words.own["button:edge_button"], d.words.own["heading:edge_title"], edge)
-
-
-def season(d: Desk) -> SeasonView | None:
-    if not any(d.facts.holds(s.when) for s in d.words.season_card):
-        return None
-    now = d.facts.value((Fact.STATE, "season"))
-    left = None if d.held else season_left(d.save)
-    return SeasonView(d.words.own.get(f"season:{now}"), (), None, left)
 
 
 def felt(d: Desk) -> tuple[FeltView, ...]:

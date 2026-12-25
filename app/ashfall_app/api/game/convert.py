@@ -50,7 +50,7 @@ def wire_book(v: View) -> BookShown:
 
 
 def _season(s: SeasonView) -> around.Season:
-    return around.Season(name=s.name, effects=list(s.changes), next=s.next, days_left=s.days_left)
+    return around.Season(season_id=s.season_id, next_id=s.next_id, name=s.name, effects=list(s.changes), next=s.next, days_left=s.days_left)
 
 
 def landings(n: Names, rows: Iterable[Landing]) -> list[around.Landing]:

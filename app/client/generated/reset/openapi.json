@@ -1613,7 +1613,7 @@
                 "type": "null"
               }
             ],
-            "description": "When it could be tapped, for a card the queue takes as `tap` that can't be yet: its price is in the stores, or the task that has the\nhands is done, as things go now. Null: it can be now, or nobody can say when."
+            "description": "When it could be tapped, for a card the queue takes that can't be yet: its price is in the stores, or the task that has the hands is\ndone, as things go now. Null: it can be now, it is being worked on, or nobody can say when."
           },
           "times": {
             "anyOf": [
@@ -1636,7 +1636,7 @@
                 "type": "null"
               }
             ],
-            "description": "How much of `work` is done in the round that the player's mix is on, which ends at `ready_at`. Null: the mix isn't on it, or the opening is over."
+            "description": "How much of `work` is done: in the round that the player's mix is on, which ends at `ready_at`, or in a stage under way that nothing moves on, with no `ready_at`. Null: neither."
           },
           "work_a_day": {
             "anyOf": [
@@ -4501,6 +4501,11 @@
             "$ref": "#/components/schemas/At",
             "description": "How far ahead it looked."
           },
+          "whole": {
+            "description": "It looked as far as it ever does, so what isn't in it never comes. False: it was cut short.",
+            "title": "Whole",
+            "type": "boolean"
+          },
           "stores_after": {
             "items": {
               "$ref": "#/components/schemas/StoreAfter"
@@ -4546,6 +4551,7 @@
         "required": [
           "kind",
           "until_at",
+          "whole",
           "stores_after",
           "landings",
           "bar",
@@ -4590,9 +4596,14 @@
               "$ref": "#/components/schemas/Action"
             },
             "maxItems": 20,
-            "minItems": 1,
             "title": "Trying",
             "type": "array"
+          },
+          "as_saved": {
+            "default": false,
+            "description": "The mix editor's look at the mix as saved. It and the look at the mix as edited don't cut each other short.",
+            "title": "As Saved",
+            "type": "boolean"
           }
         },
         "required": [
@@ -5246,6 +5257,9 @@
       "Season": {
         "additionalProperties": false,
         "properties": {
+          "season_id": {
+            "$ref": "#/components/schemas/Id"
+          },
           "name": {
             "anyOf": [
               {
@@ -5275,6 +5289,17 @@
             ],
             "description": "Null before the sign."
           },
+          "next_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "With `next`."
+          },
           "days_left": {
             "anyOf": [
               {
@@ -5289,9 +5314,11 @@
           }
         },
         "required": [
+          "season_id",
           "name",
           "effects",
           "next",
+          "next_id",
           "days_left"
         ],
         "title": "Season",

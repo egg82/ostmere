@@ -6,7 +6,7 @@ import { el, setText } from "../../ui/dom";
 
 const CONTROLS = "button, a[href], input, select, textarea, summary, [role=button]";
 /** What sticks to the bottom: covering any of one is worse than covering a control. */
-const FEET = ".tab-bar, .th-foot, .party-foot, .foot-bar, .mix-effect";
+const FEET = ".tab-bar, .th-foot, .party-foot, .foot-bar, .mt-under";
 const FOOT_WEIGHT = 1000;
 const PICTURE = ".scene-screen > .picture:not([hidden]), .end-screen > .picture:not([hidden])";
 const STEP = 4;

@@ -23,7 +23,7 @@ def hard() -> dict[str, object]:
             for p in (MILL, QUAY) for i, t in enumerate(STORES[:4])]
     return {
         "goal": a.Goal(text=GOAL, links=[link(LinkTo.CARD, Thing(id="c01", name="Repaint the north shed (2)"), "the mill door painted")], tallies=[]),
-        "season": a.Season(name="The dry weeks", effects=["Paint dries in half the time.", "The quay road is open, so carts go twice a day."],
+        "season": a.Season(season_id="dry", next_id=None, name="The dry weeks", effects=["Paint dries in half the time.", "The quay road is open, so carts go twice a day."],
                            next="The long wet", days_left=4),
         "stores": town + away, "cards": [card(i) for i in range(12)],
     }
@@ -32,7 +32,7 @@ def hard() -> dict[str, object]:
 def last_day() -> dict[str, object]:
     """A sign on its last day, one store, and a long goal that waits on nothing."""
     return {"goal": a.Goal(text=GOAL, links=[], tallies=[]), "stores": [store(STORES[0], 3, 40, [source(0, "Sorting, row 1", 1250)])],
-            "season": a.Season(name="The dry weeks", effects=["Paint dries in half the time."], next="The long wet", days_left=1)}
+            "season": a.Season(season_id="dry", next_id="wet", name="The dry weeks", effects=["Paint dries in half the time."], next="The long wet", days_left=1)}
 
 
 def ends() -> dict[str, object]:

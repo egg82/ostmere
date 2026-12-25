@@ -1,0 +1,167 @@
+// The jobs of the mix, one row each. One is open at a time and holds its share, − and +, what it does and the keys; a closed one says
+// its share and its first store, and is one button. Idle time has the last row while there is any.
+import { el, keyed, setText } from "../../../ui/dom";
+import type { ScreenContext } from "../../shell/screen";
+import { hueOf } from "../bar";
+import { change, type Line } from "./does";
+import { shared } from "../facts";
+import { nudge } from "../nudge";
+import { keyOf, PERCENT, typed, WHOLE, type Ref } from "../shares";
+
+export interface Row {
+  ref: Ref; name: string; /** Its place on the bar. */ order: number; share: number; /** Its share as saved, where that differs. */ was: number | null;
+  open: boolean; gone: boolean; finished: boolean; /** Nothing can take its share now. */ empty: boolean;
+  /** All of them when open, the first when closed. */ lines: Line[];
+}
+
+export interface Hooks {
+  open(r: Ref): void;
+  /** One press of plus or minus; `going` says that it is the same press as the last. */
+  nudge(r: Ref, way: 1 | -1, going: boolean): void;
+  set(r: Ref, share: number): void;
+}
+
+export interface Rows {
+  readonly node: HTMLElement;
+  /** `rest` are lines of stores that no row makes. */
+  draw(rows: Row[], idle: number, rest: readonly Line[], label: string): void;
+  /** Puts the keyboard on this one, or else on the first. */
+  focus(r: Ref | null): void;
+}
+
+interface Made { node: HTMLElement; draw(row: Row): void; focus(): void }
+
+/** Out, and the shares in a hundred. */
+const KEYS = [0, 10, 25, 33, 50, 75] as const;
+const THIRD = 3333;
+/** Less than this reads as no whole percent: what three thirds leave over is not idle time. */
+const HALF = 50;
+
+export function shareRows(ctx: ScreenContext, on: Hooks): Rows {
+  const node = el("section", "mix-rows");
+  const jobs = el("ul", "mt-list"), after = el("ul", "mt-list");
+  const idle = el("li", "mt plain idle");
+  const idleName = el("span", "mt-tap"), idleShare = el("b");
+  const idleRight = el("span", "mt-r");
+  let made = new Map<string, Made>();
+  idleRight.append(idleShare);
+  idle.append(idleName, " ", idleRight);
+  node.append(jobs, after);
+  node.setAttribute("role", "group");
+  // Up and down go to the next row's button, or its plus where that one is open.
+  jobs.addEventListener("keydown", (e) => {
+    const way = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+    if (way === 0 || !(e.target instanceof HTMLButtonElement)) return;
+    e.preventDefault();
+    const rows = Array.from(jobs.children);
+    const next = rows[rows.indexOf(e.target.closest("li.mt")!) + way];
+    if (next instanceof HTMLElement) made.get(next.dataset["part"]!)!.focus();
+  });
+
+  return {
+    node,
+    draw: (rows, left, rest, label) => {
+      node.setAttribute("aria-label", label);
+      made = keyed(jobs, rows, (r) => keyOf(r.ref), made, (r) => shareRow(ctx, r.ref, on));
+      for (const r of rows) made.get(keyOf(r.ref))!.draw(r);
+      setText(idleName, ctx.word("idle"));
+      setText(idleShare, `${shared(left)}%`);
+      after.replaceChildren(...(left >= HALF ? [idle] : []), ...rest.map(plain));
+    },
+    focus: (r) => { ((r && made.get(keyOf(r))) ?? [...made.values()][0])?.focus(); },
+  };
+}
+
+function plain(line: Line): HTMLElement {
+  const li = el("li", "mt plain"), left = el("span", "mt-tap"), right = el("span", "mt-r"), small = el("small"), under = el("small");
+  small.append(...line.right);
+  under.append(...line.under ?? []);
+  if (line.name === undefined) left.append(...line.left);
+  else left.append(line.name, under);
+  right.append(small);
+  li.append(left, " ", right);
+  return li;
+}
+
+function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
+  const node = el("li", "mt");
+  const tap = el("button", "mt-tap"), name = el("span"), under = el("small"), right = el("span", "mt-r"), share = el("span"), rate = el("small"), chev = el("span", "mt-chev");
+  const top = el("div", "mt-top"), title = el("span", "mt-name"), word = el("span"), was = el("small");
+  const does = el("ul", "mt-does"), keys = el("div", "mt-keys");
+  let at = 0, open = false;
+  const less = nudge("\u2212", "row-less", (going) => { on.nudge(ref, -1, going); return at > 0; });
+  const more = nudge("+", "row-more", (going) => { on.nudge(ref, 1, going); return at < WHOLE; });
+  const field = el("label", "row-field"), number = el("input", "row-share");
+  const chosen = KEYS.map((key) => {
+    const b = el("button");
+    b.type = "button";
+    b.addEventListener("click", () => { on.set(ref, key === 33 ? THIRD : key * PERCENT); });
+    keys.append(b);
+    return b;
+  });
+  tap.type = "button";
+  tap.setAttribute("aria-expanded", "false");
+  tap.addEventListener("click", () => { on.open(ref); });
+  number.type = "text";
+  number.inputMode = "decimal";
+  number.autocomplete = "off";
+  number.addEventListener("focus", () => { number.value = exact(at); number.select(); });
+  number.addEventListener("change", () => {
+    const to = typed(number.value);
+    if (to !== null) on.set(ref, to);
+  });
+  number.addEventListener("blur", () => { number.value = shared(at); });
+  number.addEventListener("keydown", (e) => { if (e.key === "Enter") number.blur(); });
+  chev.setAttribute("aria-hidden", "true");
+  keys.setAttribute("role", "group");
+  tap.append(name, " ", under);
+  right.append(share, " ", rate);
+  title.append(word, " ", was);
+  field.append(number, el("span", "", "%"));
+  top.append(title, less, field, more);
+  node.append(tap, " ", right, chev, top, does, keys);
+  node.dataset["part"] = keyOf(ref);
+  return {
+    node,
+    focus: () => { (open ? more : tap).focus(); },
+    draw: (r) => {
+      at = r.share;
+      open = r.open;
+      node.className = `mt ${hueOf(r.order)}${r.open ? " open" : ""}${r.gone ? " gone" : ""}${r.finished && !r.gone ? " finished" : ""}${at === 0 ? " none" : ""}`;
+      tap.hidden = right.hidden = chev.hidden = r.open;
+      top.hidden = does.hidden = keys.hidden = !r.open;
+      const marks = r.gone ? [el("span", "tile-mark", ctx.word("retired"))] : r.finished ? [el("span", "tile-mark", ctx.word(r.empty ? "mix_finished_idle" : "mix_finished"))] : [];
+      const before = r.was === null || shared(r.was) === shared(at) ? null : shared(r.was);
+      if (r.open) {
+        setText(word, r.name);
+        was.replaceChildren(...(before === null ? marks : [el("span", "", ctx.word("share_was", { n: before })), ...marks]));
+        does.replaceChildren(...r.lines.map((l) => {
+          const li = el("li"), a = el("span"), b = el("span");
+          a.append(...l.left);
+          b.append(...l.right);
+          li.append(a, " ", b);
+          return li;
+        }));
+        less.setAttribute("aria-label", ctx.word("less_share", { card: r.name }));
+        more.setAttribute("aria-label", ctx.word("more_share", { card: r.name }));
+        number.setAttribute("aria-label", ctx.word("type_share", { card: r.name }));
+        keys.setAttribute("aria-label", ctx.word("type_share", { card: r.name }));
+        less.setAttribute("aria-disabled", String(at === 0));
+        more.setAttribute("aria-disabled", String(at === WHOLE));
+        if (document.activeElement !== number) number.value = shared(at);
+        KEYS.forEach((key, i) => {
+          setText(chosen[i]!, key === 0 ? ctx.word("share_out") : String(key));
+          chosen[i]!.setAttribute("aria-pressed", String(key === 33 ? Math.abs(at - THIRD) <= 1 : at === key * PERCENT));
+        });
+      } else {
+        const [first] = r.lines;
+        setText(name, r.name);
+        under.replaceChildren(...marks, ...(first?.left ?? []));
+        share.replaceChildren(change(ctx, before, `${shared(at)}%`));
+        rate.replaceChildren(...(first?.right ?? []));
+      }
+    },
+  };
+}
+
+const exact = (share: number): string => String(share / PERCENT);

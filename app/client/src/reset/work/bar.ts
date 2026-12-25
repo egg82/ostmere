@@ -1,7 +1,8 @@
-// The line that fills while a card is under way. It fills by itself between views, and is begun again only for another job.
+// The line that fills while a card is under way. It fills by itself between views, and is begun again only for another job. With nobody
+// on the card it stands at the share that is done.
 import { el } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
-import { type Card, endsOf, runOf } from "./facts";
+import { type Card, endsOf, runOf, underWay, worked } from "./facts";
 
 /** How much of it is filled. A round of the mix goes at its share's pace, so its seconds left aren't its work left. */
 function doneOf(card: Card, view: View, ends: number, left: number): number {
@@ -17,6 +18,12 @@ export function timeBar(ctx: ScreenContext): { node: HTMLElement; draw(card: Car
     node,
     draw: (card, view) => {
       const ends = endsOf(view, card);
+      if (card.work > 0 && card.done_work !== null && underWay(view, card) && !worked(view, card)) {
+        until = null;
+        node.style.setProperty("--done", String(card.done_work / card.work));
+        node.replaceChildren(el("span", "card-fill still"));
+        return;
+      }
       if (ends === null || card.work === 0) { until = null; node.replaceChildren(); return; }
       const left = Math.max(0, ends - ctx.now()), done = String(doneOf(card, view, ends, left));
       node.style.setProperty("--done", done);   // the still form, for reduced motion

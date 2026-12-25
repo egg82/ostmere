@@ -236,12 +236,12 @@ class Card(Wire):
     in_sight: bool
     """Its `paragraphs` stand under its name on the work page, with nothing to open: they say why the goal's work is waiting."""
     opens_at: At | None
-    """When it could be tapped, for a card the queue takes as `tap` that can't be yet: its price is in the stores, or the task that has the
-    hands is done, as things go now. Null: it can be now, or nobody can say when."""
+    """When it could be tapped, for a card the queue takes that can't be yet: its price is in the stores, or the task that has the hands is
+    done, as things go now. Null: it can be now, it is being worked on, or nobody can say when."""
     times: int | None
     """How often the player did it, however it was asked for. Null: it doesn't repeat by their hand."""
     done_work: HandSeconds | None
-    """How much of `work` is done in the round that the player's mix is on, which ends at `ready_at`. Null: the mix isn't on it, or the opening is over."""
+    """How much of `work` is done: in the round that the player's mix is on, which ends at `ready_at`, or in a stage under way that nothing moves on, with no `ready_at`. Null: neither."""
     work_a_day: HandSeconds | None
     """The work a day that goes into it now, from everybody whose hands are on it, for a card under way that a running mix has: to
     the hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on."""

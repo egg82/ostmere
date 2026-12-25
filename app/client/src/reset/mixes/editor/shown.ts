@@ -1,0 +1,53 @@
+// What the editor draws of a mix, worked out from the view, the draft and the two forecasts: its rows, what stands past them, and
+// what the head says of which mix is on.
+import type { Wire } from "../../../api/reset";
+import type { ScreenContext } from "../../shell/screen";
+import { restLines } from "./after";
+import { makes, skillsOf, storeLine, takes, type Line, type Sides, type Was } from "./does";
+import { edited } from "../drafts";
+import type { Editing } from "../editing";
+import { idleIn, nameOf } from "../facts";
+import { byRule } from "../list/list";
+import type { Row } from "./rows";
+import { keyOf, refOf, shareOf, type Ref } from "../shares";
+
+type Preview = Wire["Preview"] | null;
+
+/** "on now" of the mix being edited, or which other one is. */
+export function stateOf(ctx: ScreenContext, now: Editing): string {
+  const { view, day, mix } = now;
+  if (day.running === mix.mix) return [ctx.word("rule_on"), ...byRule(ctx, day)].join(", ");
+  const other = view.mixes.find((m) => m.mix === (day.running ?? day.active));
+  if (other === mix) return ctx.word("rule_on");
+  return other ? ctx.word("mix_on_now", { mix: other.name }) : "";
+}
+
+export function shown(ctx: ScreenContext, now: Editing, saved: Preview, after: Preview, tuned: string | null) {
+  const { view, mix, day, draft } = now;
+  const running = day.running === mix.mix;
+  // With nothing edited, what was is what is foretold now: the two can't differ.
+  const was: Was = now.unsaved ? null : running ? "view" : saved;
+  const sides: Sides = { view, owner: day.owner, was, after: edited(draft) || now.unsaved ? after : running ? null : saved };
+  const skills: Sides = !edited(draft) && running ? { ...sides, was: after, after } : sides;
+  const bar = day.owner !== view.days[0]?.owner ? null : after?.bar ?? (running ? view.bar : null);
+  const idle = idleIn(view, bar, draft.now);
+  const refs = draft.now.map(refOf);
+  const open = refs.map(keyOf).find((k) => k === tuned) ?? (refs[0] ? keyOf(refs[0]) : null);
+  const over = new Set(now.finished.map(keyOf));
+  const lines = (ref: Ref, isOpen: boolean): Line[] => {
+    if (ref.kind !== "card") return [];
+    const stores = makes(view, ref.id);
+    if (!isOpen) return stores.slice(0, 1).map((s) => storeLine(ctx, sides, s, ref.id, true));
+    return [...[...stores, ...takes(ctx, sides, ref.id)].map((s) => storeLine(ctx, sides, s, ref.id, false)), ...skillsOf(ctx, skills, ref.id)];
+  };
+  const rows = refs.map((ref, order): Row => {
+    const share = shareOf(draft.now, ref), before = now.unsaved ? share : shareOf(mix.parts, ref), isOpen = keyOf(ref) === open;
+    return {
+      ref, order, share, was: before === share ? null : before, open: isOpen, name: nameOf(view, mix, ref),
+      gone: mix.retired?.id === ref.id, finished: over.has(keyOf(ref)), empty: idle.empty[order]!, lines: lines(ref, isOpen),
+    };
+  });
+  const cards = refs.flatMap((r) => (r.kind === "card" ? [r.id] : []));
+  const openCard = refs.find((r) => keyOf(r) === open && r.kind === "card")?.id ?? null;
+  return { bar, idle, open, rows, sides, ...restLines(ctx, sides, cards, openCard) };
+}

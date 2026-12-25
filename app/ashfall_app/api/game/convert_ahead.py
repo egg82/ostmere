@@ -32,11 +32,11 @@ def _goal(g: GoalView) -> days.MixGoal:
     return days.MixGoal(until=reached(Names(_Worded({of: g.name}, {}, {})), g.until), lands_at=g.lands_at)
 
 
-def preview(v: View, f: Forecast, goals: tuple[GoalView, ...], skills: tuple[SkillAheadView, ...]) -> answers.Preview:
+def preview(v: View, f: Forecast, whole: bool, goals: tuple[GoalView, ...], skills: tuple[SkillAheadView, ...]) -> answers.Preview:
     """`v` is of the copy that the actions were tried on."""
     n = Names(v)
     return answers.Preview(
-        kind="preview", until_at=f.until,
+        kind="preview", until_at=f.until, whole=whole,
         stores_after=[answers.StoreAfter(store=s.store, rate=math.floor(f.rates.get(s.store, 0) * RATE_SCALE), fills_at=f.fills.get(s.store),
                                          empties_at=f.empties.get(s.store)) for s in v.stores],
         landings=landings(n, f.landings),

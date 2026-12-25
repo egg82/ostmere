@@ -13,6 +13,7 @@ from ...design.saying.sums import NoNumber
 from ...economy.cardlife.parties import why_not
 from ...economy.cards import Wait, asks, goes_now, paces, state_of, waits
 from ...economy.hands.by_share import by_share, lent
+from ...economy.hands.cut_in import busy_with, line_held
 from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
 from ...economy.hands.line_runs import bar_now, full_at
@@ -47,7 +48,7 @@ def cards(d: Desk) -> tuple[CardView, ...]:
     mine = could_work(d.at.town, PLAYER)
     idle = {c for c, s in d.save.economy.cards.items() if under_way(s) and c in mine and not d.at.table.hands.get(c)}
     glows, a_day = glowing(d.at.town, d.cards), _work_a_day(d)
-    return tuple(replace(_card(d, card, ready.get(card.id), card.id in idle), opens_at=_opens_at(d, card, ready), glows=card.id == glows,
+    return tuple(replace(_card(d, card, ready.get(card.id), card.id in idle), opens_at=_opens_at(d, card, ready, card.id in idle), glows=card.id == glows,
                          work_a_day=a_day.get(card.id))
                  for card in d.cards)
 
@@ -79,21 +80,35 @@ def _ready(d: Desk) -> Mapping[CardId, int]:
     return out
 
 
-def _opens_at(d: Desk, card: Card, ready: Mapping[CardId, int]) -> int | None:
+def _opens_at(d: Desk, card: Card, ready: Mapping[CardId, int], nobody_on: bool) -> int | None:
     """When a card of the opening that can't be tapped yet could be, as things go now: a card's "When ready" is offered on it (SC22).
-    None too for a line of the mix, for one that can be tapped now or is under way, and where nobody can say."""
-    town = d.at.town
-    if queues_as(card, d.facts) is not Queueing.TAP or under_way(state_of(town.economy, card.id)):
+    That is a line of the mix, or a card left under way that no tap takes up, once what has the hands is done. None for one that can be
+    tapped now or is being worked on, for a line that only lacks room, and where nobody can say."""
+    town, kind = d.at.town, queues_as(card, d.facts)
+    if kind is None:
         return None
+    if kind is Queueing.RUN:
+        return _done_at(d, line_held(town, card), ready)
+    state = state_of(town.economy, card.id)
+    if under_way(state):
+        return _done_at(d, busy_with(town), ready) if nobody_on and not lent(state, card, town.facts) else None
     lacking, others = lacks(town, card), set(waits(town, card)) - {Wait.TAP}
     if lacking is None or others - {Wait.PILE}:
         return None
     if not others:
-        return ready.get(lacking.card) if lacking.card else None
+        return _done_at(d, lacking.card, ready)
     pile = state_of(town.economy, card.id).pile
     times = [_there(d, store, n - pile.get(store, 0)) for store, n in asks(town, card, None).items() if n - pile.get(store, 0) > spare(town, store)]
     known = [t for t in times if t is not None]
     return max(known) if known and len(known) == len(times) else None
+
+
+def _done_at(d: Desk, card: CardId | None, ready: Mapping[CardId, int]) -> int | None:
+    """When the card that has the hands lets them go: a line's run as its bar is full."""
+    if card is None:
+        return None
+    end = full_at(d.at.town, d.at.table.each)
+    return ready.get(card) if end is None else end
 
 
 def _there(d: Desk, store: StoreId, takes: int) -> int | None:
@@ -131,9 +146,14 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
         work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
         mixable=mixable(state, card) and not card.on_tasks, queue_as=queues_as(card, d.facts),
-        times=times_done(d.save.economy, card, d.facts), done_work=turn[0] if turn else None,
+        times=times_done(d.save.economy, card, d.facts), done_work=turn[0] if turn else _left_at(state, ready),
         gives=tuple(store for store in d.stores if makes(d, card, store)))
 
+
+
+def _left_at(state: CardState, ready: int | None) -> int | None:
+    """The hand-seconds in the stage under way while nothing moves it on."""
+    return state.work.start_value // RATE_SCALE if state.work is not None and ready is None else None
 
 
 def _turn(d: Desk, card: Card, state: CardState, ready: int | None) -> tuple[int, int] | None:
