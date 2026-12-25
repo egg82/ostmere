@@ -85,7 +85,7 @@ assert.deepEqual(said(p), ["said a"]);
 await press(p);
 await press(p);
 assert.ok(playing(p));
-assert.equal(p.lines()[0]!.dataset["line"], scene.lines[0]!.line, "then the scene");
+assert.deepEqual(p.lines().map((n) => n.dataset["line"]), ["a", "b", scene.lines[0]!.line], "then the scene");
 
 // short lines stand together while they all fit, the oldest going first
 p = await up(view({ ended: [end(1, ["a"]), end(2, ["b"]), end(3, ["c"]), end(4, ["d"])] }));
