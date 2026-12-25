@@ -1,7 +1,7 @@
 // The day's rules as rows at rest (SC75): every rule in its place, a tap rule by the card's name, a passed one marked, and nothing to set.
 // The store holds 200.
 import assert from "node:assert/strict";
-import { atRest, onScreen, onStore, open, reads, rows, rulesPage, share, units, withCaps, withRules, type Rule } from "../rules";
+import { atRest, onScreen, onStore, open, reads, rows, rulesPage, share, units, withCaps, withRules, type Rule } from "./rules";
 
 const RED = "red paint";
 const OLD: Rule = { kind: "mix", when: onStore("s01", false, units(2), units(4), RED), mix: "m2" };

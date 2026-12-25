@@ -1,7 +1,7 @@
 // The Rules tab on payloads of fixtures/reset: a server that keeps what it is sent, and the rows, sheets and marks as a person works them.
-import type { Wire } from "../../src/api/reset";
-import { FakeEvent, type FakeEl } from "../fake-dom";
-import { changed, page, wait, type Page } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import { FakeEvent, type FakeEl } from "../../fake-dom";
+import { changed, page, wait, type Page } from "../page";
 
 export type Rule = Wire["Day"]["rules"][number];
 export type View = Wire["View"];
@@ -93,6 +93,6 @@ export async function sent(p: Page, doing: () => void, ms = 20): Promise<unknown
 }
 export const all = (rules: unknown[], owner = "player"): unknown => [{ kind: "set_rules", owner, rules }];
 export const onStore = (store: string, over: boolean, at: object, until: object, name: string | null = null): Extract<Rule["when"], { kind: "store" }> =>
-  ({ kind: "store", store, over, at, until, name }) as Extract<Rule["when"], { kind: "store" }>;
+  ({ kind: "store", store, over, comes_on: at, lets_go: until, name }) as Extract<Rule["when"], { kind: "store" }>;
 export const units = (n: number): object => ({ kind: "units", units: n * ITEM });
 export const share = (percent: number): object => ({ kind: "share", share: percent * 100 });

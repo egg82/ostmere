@@ -31,7 +31,7 @@ def _mark(m: Mark) -> days.Mark:
 
 
 def _on_store(n: Names, k: OnStore) -> days.OnStore:
-    return days.OnStore(kind="store", store=k.store, over=k.over, at=_mark(k.at), until=_mark(k.until), name=n(Named.STORE, k.store))
+    return days.OnStore(kind="store", store=k.store, over=k.over, comes_on=_mark(k.at), lets_go=_mark(k.until), name=n(Named.STORE, k.store))
 
 
 def _when(n: Names, k: RuleKind) -> days.When:
@@ -82,4 +82,4 @@ def day(n: Names, d: DayView) -> days.Day:
 
 def bill(n: Names, b: BillView) -> around.BillCard:
     return around.BillCard(due_at=b.due_at, rows=[
-        days.Bill(line=r.line, name=n(Named.BILL, r.line), costs=n.amounts(r.price), work=r.hours, unpaid=r.unpaid) for r in b.rows])
+        around.Bill(line=r.line, name=n(Named.BILL, r.line), costs=n.amounts(r.price), work=r.hours, unpaid=r.unpaid) for r in b.rows])

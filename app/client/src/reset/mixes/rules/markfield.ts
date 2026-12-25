@@ -25,7 +25,8 @@ function unitButton(unit: Unit, pressed: () => void): { unit: Unit; b: HTMLButto
 
 /** `set` is told whether the mark was stepped to: more steps may come. */
 export function markField(ctx: ScreenContext, which: Which, set: (to: Mark, going: boolean) => void): MarkField {
-  const node = el("div", `rule-mark rule-mark-${which}`);
+  const first = which === "comes_on";
+  const node = el("div", `rule-mark rule-mark-${first ? "at" : "until"}`);
   const label = el("span", "rule-lab");
   const two = el("span", "rule-two");
   const input = el("input", "rule-unit rule-type");
@@ -78,9 +79,9 @@ export function markField(ctx: ScreenContext, which: Which, set: (to: Mark, goin
 
   function draw(): void {
     const { when, cap, store } = now;
-    const word = ctx.word(which === "at" ? "heading/rule_when" : "heading/rule_until");
+    const word = ctx.word(first ? "heading/rule_when" : "heading/rule_until");
     const mark = when[which];
-    setText(label, which === "at" ? "" : word);
+    setText(label, first ? "" : word);
     node.setAttribute("aria-label", word);
     input.setAttribute("aria-label", word);
     input.hidden = !typing;

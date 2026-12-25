@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
 import { changed, page, wait, type Page, choose, pickerAt } from "../page";
-import { atRest, press, rows } from "../rules";
+import { atRest, press, rows } from "./rules";
 
 const one = (p: Page, selector: string): FakeEl => p.root.querySelector(selector)!;
 const all = (p: Page, selector: string): FakeEl[] => p.root.querySelectorAll(selector);

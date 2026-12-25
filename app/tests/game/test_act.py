@@ -10,13 +10,15 @@ from ashfall_app.design.ids import PLAYER, BeatId, BillId, ConsumerId, CrewId, E
 from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.state import AmountMark, CardShare, MixRule, MixShare, OnStore, Otherwise, ShareMark
+from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId, StoreId
+from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import (Action, ChangeSetting, DeleteMix, GiveAnswer, OrderList, PayBill, PlacePerson, Refusal, RunMix, SaveMix,
                                       SceneShown, Send, SetOrder, SetRules, SplitStore, Why)
 from ashfall_app.game.api import Done, act, advance, visit
 from ashfall_app.game.save import Save
 from ashfall_app.story.state import Result
-from tests.economy.small import DAY, HOUR, rate, there
+from tests.economy.small import DAY, HOUR, line, rate, there
 from tests.game.joined import FIRST, book, job, stands, start
 from tests.story.questions.asking import costs, question, reply
 from tests.story.small import beat, flag, sets
@@ -118,8 +120,9 @@ def test_a_shape_the_page_cant_make_is_refused(action: Action) -> None:
     assert why(done(opened(), SaveMix(MixId("kept"), (), "kept")), action) is Why.BAD_SHAPE
 
 
-@pytest.mark.parametrize("when", [OnStore(StoreId("ore"), False, AmountMark(5), AmountMark(9)), OnStore(StoreId("ore"), False, ShareMark(2500), ShareMark(7500))])
-def test_a_rule_on_a_store_with_no_limit_is_refused_and_one_that_was_saved_stays(when: OnStore) -> None:
+@pytest.mark.parametrize("when", [OnStore(StoreId("ore"), False, ShareMark(2500), ShareMark(7500)), OnStore(StoreId("ore"), False, AmountMark(5), ShareMark(7500)),
+                                  OnStore(StoreId("ore"), False, ShareMark(2500), AmountMark(9))])
+def test_a_share_of_a_store_with_no_limit_is_refused_and_one_that_was_saved_stays(when: OnStore) -> None:
     save, rule = done(opened(), SaveMix(A, (), "a")), MixRule(when, A)
     loose = replace(MADE, effects={**MADE.effects, EffectId("loose"): replace(rate("loose", On.CAP, "ore", 0), no_cap=True)})
     asks = SetRules(PLAYER, (rule,))
@@ -127,6 +130,35 @@ def test_a_rule_on_a_store_with_no_limit_is_refused_and_one_that_was_saved_stays
     assert isinstance(got, Refusal) and got.why is Why.BAD_SHAPE
     saved = done(save, asks)
     assert isinstance(act(saved, loose, NOON, SetRules(PLAYER, (rule, MixRule(Otherwise(), A))), saved.actions), Done)
+
+
+SMELT, IDLE = MixId("smelt"), MixId("idle")
+SMITHY = book(line("smelt", {"fat": 1}, {"ore": 3}), line("doze", {"fat": 1}))
+LOOSE = replace(SMITHY, effects={**SMITHY.effects, **{EffectId(f"loose_{s}"): replace(rate(f"loose_{s}", On.CAP, s, 0), no_cap=True) for s in ("ore", "fat")}})
+"""An ore an hour comes in, the mix takes three for each thing it makes, and neither store has a limit."""
+
+
+@pytest.mark.parametrize("over,at,until", [(True, 20, 14), (False, 14, 18)])
+def test_a_rule_on_a_store_with_no_limit_comes_on_and_lets_go_at_its_amounts(over: bool, at: int, until: int) -> None:
+    """The one of the two mixes that the rule runs brings the store back from its mark, and the other takes it there."""
+    when = OnStore(StoreId("ore"), over, AmountMark(units(at)), AmountMark(units(until)))
+    rules = (MixRule(when, SMELT if over else IDLE), MixRule(Otherwise(), IDLE if over else SMELT))
+    save = start(LOOSE, ore=0, fat=0)
+    for action in (SaveMix(SMELT, (CardShare(CardId("smelt"), 10_000),), "smelt"), SaveMix(IDLE, (CardShare(CardId("doze"), 10_000),), "idle"), RunMix(PersonId("worker"), IDLE),
+                   SetRules(PLAYER, rules)):
+        got = act(save, LOOSE, FIRST, action, save.actions)
+        assert isinstance(got, Done), got
+        save = got.save
+    seen: list[tuple[bool, float]] = []
+    for step in range(1, 3 * 24 * 12):
+        save = advance(save, LOOSE, FIRST + step * HOUR // 12).save
+        held, ore = 0 in save.economy.days[PLAYER].on, float(amount_in(save.economy, StoreId("ore"))) / units(1)
+        if not seen or seen[-1][0] != held:
+            seen.append((held, ore))
+    on = [ore for held, ore in seen[1:] if held]
+    off = [ore for held, ore in seen[1:] if not held]
+    assert len(on) > 1 and len(off) > 1
+    assert on == pytest.approx([at] * len(on), abs=0.2) and off == pytest.approx([until] * len(off), abs=0.2)
 
 
 def test_a_circle_of_mixes_is_refused() -> None:

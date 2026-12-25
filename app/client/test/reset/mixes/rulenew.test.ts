@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
 import type { Page } from "../page";
-import { all, mark, nudge, offered, onScreen, onStore, open, pick, picked, press, reads, rows, rulesPage, sent, share, units, withCaps, withRules, type Rule } from "../rules";
+import { all, mark, nudge, offered, onScreen, onStore, open, pick, picked, press, reads, rows, rulesPage, sent, share, units, withCaps, withRules, type Rule } from "./rules";
 
 const WET: Rule = { kind: "mix", when: { kind: "season", season_id: "wet", name: "The long wet" }, mix: "m1" };
 const OTHER: Rule = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };

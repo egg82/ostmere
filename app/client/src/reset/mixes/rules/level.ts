@@ -8,7 +8,7 @@ import type { Mark, StoreRule } from "./ruleset";
 /** What the store can hold, in engine units. Null: it has no limit, or it isn't on screen. */
 export type Cap = number | null;
 export type Unit = Mark["kind"];
-export type Which = "at" | "until";
+export type Which = "comes_on" | "lets_go";
 
 // A store that isn't there or holds nothing has no percent.
 export const capOf = (view: View, store: string): Cap => view.stores.find((s) => s.store === store)?.cap || null;
@@ -37,10 +37,10 @@ export const markText = (kind: Unit, value: number): string => (kind === "units"
 export function fits(when: StoreRule, which: Which, mark: Mark, cap: Cap): boolean {
   const value = valueOf(mark);
   if (!Number.isFinite(value) || value < 0 || (mark.kind === "share" ? value > WHOLE : cap !== null && value > cap)) return false;
-  if (which === "at" && !when.over && value <= 0) return false;
-  const a = amountOf(mark, cap), b = amountOf(which === "at" ? when.until : when.at, cap);
+  if (which === "comes_on" && !when.over && value <= 0) return false;
+  const a = amountOf(mark, cap), b = amountOf(which === "comes_on" ? when.lets_go : when.comes_on, cap);
   if (a === null || b === null) return true;
-  return !when.over === (which === "at") ? a < b : a > b;
+  return !when.over === (which === "comes_on") ? a < b : a > b;
 }
 
 /** The next step of a mark, an item or five percent, or null where it can go no further. */
@@ -69,7 +69,7 @@ const items = (n: number): Mark => ({ kind: "units", units: n * UNITS_PER_ITEM }
 const share = (bp: number): Mark => ({ kind: "share", share: bp });
 
 /** Where a new rule starts: under 1 until 100%, or at or over 100% until 50%. A store with no limit has numbers alone. */
-export function firstMarks(over: boolean, cap: Cap): Pick<StoreRule, "at" | "until"> {
-  if (cap === null) return over ? { at: items(2), until: items(1) } : { at: items(1), until: items(2) };
-  return over ? { at: share(WHOLE), until: share(5000) } : { at: items(1), until: share(WHOLE) };
+export function firstMarks(over: boolean, cap: Cap): Pick<StoreRule, "comes_on" | "lets_go"> {
+  if (cap === null) return over ? { comes_on: items(2), lets_go: items(1) } : { comes_on: items(1), lets_go: items(2) };
+  return over ? { comes_on: share(WHOLE), lets_go: share(5000) } : { comes_on: items(1), lets_go: share(WHOLE) };
 }

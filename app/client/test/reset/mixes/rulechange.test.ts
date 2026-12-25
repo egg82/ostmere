@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
 import { changed, wait, type Page } from "../page";
-import { all, atRest, ITEM, mark, nudge, onScreen, onStore, open, press, reads, rows, rulesPage, sent, share, type, unit, units, withRules, type Rule } from "../rules";
+import { all, atRest, ITEM, mark, nudge, onScreen, onStore, open, press, reads, rows, rulesPage, sent, share, type, unit, units, withRules, type Rule } from "./rules";
 
 const HELD: Rule[] = [
   { kind: "mix", when: onStore("s01", false, units(2), units(4), "red paint"), mix: "m2" },

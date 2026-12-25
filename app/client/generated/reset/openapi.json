@@ -744,7 +744,6 @@
       },
       "AmountMark": {
         "additionalProperties": false,
-        "description": "Stays where it is as the store grows.",
         "properties": {
           "kind": {
             "const": "units",
@@ -3714,7 +3713,7 @@
       },
       "OnStore": {
         "additionalProperties": false,
-        "description": "Holds once the store is over, or under, `at`, and goes on holding until it is back at `until`.",
+        "description": "Holds once the store is over, or under, `comes_on`, and goes on holding until it is back at `lets_go`; never nearer than one thing past `comes_on`.",
         "properties": {
           "kind": {
             "const": "store",
@@ -3728,10 +3727,10 @@
             "title": "Over",
             "type": "boolean"
           },
-          "at": {
+          "comes_on": {
             "$ref": "#/components/schemas/Mark"
           },
-          "until": {
+          "lets_go": {
             "$ref": "#/components/schemas/Mark"
           },
           "name": {
@@ -3751,8 +3750,8 @@
           "kind",
           "store",
           "over",
-          "at",
-          "until"
+          "comes_on",
+          "lets_go"
         ],
         "title": "OnStore",
         "type": "object"
@@ -5535,7 +5534,6 @@
       },
       "ShareMark": {
         "additionalProperties": false,
-        "description": "A part of what the store has room for at that moment.",
         "properties": {
           "kind": {
             "const": "share",

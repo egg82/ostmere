@@ -25,7 +25,7 @@ function reason(ctx: ScreenContext, { view, day }: Shown, rule: Rule, n: number)
   const held = heldIn(ctx, view, when.store);
   if (held === null) return "";
   const cap = capOf(view, when.store);
-  return ctx.word("rule_now", { n: when.at.kind === "share" && cap !== null ? `${percent(Math.round((held / cap) * 100) * 100)}%` : itemsHeld(held) });
+  return ctx.word("rule_now", { n: when.comes_on.kind === "share" && cap !== null ? `${percent(Math.round((held / cap) * 100) * 100)}%` : itemsHeld(held) });
 }
 
 function heldIn(ctx: ScreenContext, view: View, store: string): number | null {
@@ -38,7 +38,7 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
   const store = onStore(when) ? when.store : "";
   const cap = onStore(when) ? capOf(view, store) : null;
   const held = onStore(when) ? heldIn(ctx, view, store) : null;
-  const marks = (at: StoreRule): string => ctx.word(at.over ? "rule_over" : "rule_under", { n: markText(at.at.kind, valueOf(at.at)), m: markText(at.until.kind, valueOf(at.until)) });
+  const marks = (on: StoreRule): string => ctx.word(on.over ? "rule_over" : "rule_under", { n: markText(on.comes_on.kind, valueOf(on.comes_on)), m: markText(on.lets_go.kind, valueOf(on.lets_go)) });
   return {
     rule, number, cap, marks,
     waits: when.kind === "otherwise" ? ctx.word("rule_else") : when.name ?? view.stores.find((s) => s.store === store)?.name ?? view.rule_needs.find((r) => when.kind === "need" && r.need === when.need)?.name ?? "\u2014",

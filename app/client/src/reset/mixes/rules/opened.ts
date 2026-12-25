@@ -66,7 +66,7 @@ export function openedRule(ctx: ScreenContext, hooks: Hooks, stepped: Stepped): 
   const held = el("span", "rule-held");
   sides.append(under, over, held);
   const range = el("div", "rule-range");
-  const fields = (["at", "until"] as const).map((which) => markField(ctx, which, (to, going) => { stepped(which, to, going); }));
+  const fields = (["comes_on", "lets_go"] as const).map((which) => markField(ctx, which, (to, going) => { stepped(which, to, going); }));
   range.append(...fields.map((f) => f.node));
   const foot = footBar(ctx, hooks);
   body.append(sides, range, foot.node);

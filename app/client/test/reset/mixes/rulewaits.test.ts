@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { FakeEl } from "../../fake-dom";
 import { wait, choose, type Page } from "../page";
-import { all, mark, offered, onScreen, open, pick, picked, press, rows, rulesPage, sent, withCaps, withRules, type Rule, type View } from "../rules";
+import { all, mark, offered, onScreen, open, pick, picked, press, rows, rulesPage, sent, withCaps, withRules, type Rule, type View } from "./rules";
 
 const OTHER: Rule = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
 const NEEDS: View["rule_needs"] = [

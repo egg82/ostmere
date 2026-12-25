@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 from pydantic import Field, field_validator
 
 from ...game.actions import OrderList
-from .base import Amount, At, Counted, HandSeconds, Id, Rate, Share, Thing, Units, Wire, Words
+from .base import At, Counted, HandSeconds, Id, Rate, Share, Thing, Units, Wire, Words
 
 
 class CardPart(Wire):
@@ -37,15 +37,11 @@ class Mix(Wire):
 
 
 class AmountMark(Wire):
-    """Stays where it is as the store grows."""
-
     kind: Literal["units"]
     units: Units
 
 
 class ShareMark(Wire):
-    """A part of what the store has room for at that moment."""
-
     kind: Literal["share"]
     share: Share
 
@@ -54,13 +50,13 @@ type Mark = Annotated[AmountMark | ShareMark, Field(discriminator="kind")]
 
 
 class OnStore(Wire):
-    """Holds once the store is over, or under, `at`, and goes on holding until it is back at `until`."""
+    """Holds once the store is over, or under, `comes_on`, and goes on holding until it is back at `lets_go`; never nearer than one thing past `comes_on`."""
 
     kind: Literal["store"]
     store: Id
     over: bool
-    at: Mark
-    until: Mark
+    comes_on: Mark
+    lets_go: Mark
     name: Words | None = None
     """The store's, which may not be on screen. Every rule that is shown has it; one that is sent has none."""
 
@@ -295,12 +291,3 @@ class OrderRows(Wire):
 
     which: OrderList
     things: list[Thing]
-
-
-class Bill(Wire):
-    line: Id
-    name: Words
-    costs: list[Amount]
-    work: HandSeconds
-    unpaid: bool
-    """It can be paid on any day."""
