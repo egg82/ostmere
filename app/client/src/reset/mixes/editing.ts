@@ -80,7 +80,7 @@ export class Editing {
     const { mix, draft, day } = this;
     if (this.stopped || this.unsaved && (saved || kept(draft.now).length === 0)) return [];
     const id = this.unsaved ? freeId(this.view) : mix.mix;
-    const save: Action[] = saved || !this.unsaved && !edited(draft) ? [] : [{ kind: "save_mix", mix: id, name: this.unsaved ? this.name : null, parts: kept(draft.now) }];
+    const save: Action[] = saved ? [] : [{ kind: "save_mix", mix: id, name: this.unsaved ? this.name : null, parts: kept(draft.now) }];
     return [...save, ...(day.running === id ? [] : [{ kind: "run_mix", owner: day.owner, mix: id } as const])];
   }
 
