@@ -46,13 +46,14 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     if (active) fill(pick, view.mixes.map((m) => ({ id: m.mix, text: m.name })), active);
     setText(idle, first ? "" : says.idle);
     idle.hidden = idle.textContent === "";
-    drawJob(view, first, says.stopped || says.over);
+    drawJob(view, first, says.stopped || says.over, says.idle, says.full);
   }
 
-  function drawJob(view: View, first: boolean, wrong: string): void {
+  function drawJob(view: View, first: boolean, wrong: string, idling: string, full: string): void {
     const on = doing(view), togo = on ? Math.max(0, on.ends - ctx.now()) : 0;
     setText(job, first ? ctx.word("new_mix") : wrong || (on?.card.name ?? ctx.word("your_day")));
-    setText(left, on && !first && !wrong ? leftText(ctx, togo) : "");
+    const rest = full ? ctx.word("store_full", { item: full }) : on ? leftText(ctx, togo) : "";
+    setText(left, first || wrong || idling ? "" : rest);
     done.style.transform = `scaleX(${on && on.card.work > 0 ? 1 - Math.min(1, togo / on.card.work) : 0})`;
   }
 

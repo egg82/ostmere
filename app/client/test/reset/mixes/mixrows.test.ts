@@ -16,11 +16,11 @@ const idle = (p: Page): string | null => (one(p, ".idle-row").hidden ? null : on
 const shown = payload<Wire["Shown"]>("mixes/small");
 const [a, b] = shown.view.cards.filter((x) => x.most === 0).map((x) => x.card) as [string, string];
 const opened = (...parts: [string, number][]): Promise<Page> => openedWith({}, ...parts);
-const openedWith = async (bar: Partial<Wire["DayBar"]>, ...parts: [string, number][]): Promise<Page> => {
+const openedWith = async (bar: Partial<Wire["DayBar"]>, ...parts: [string, number, boolean?][]): Promise<Page> => {
   const got = structuredClone(shown);
   Object.assign(got.view.bar, bar);
   const mix = got.view.mixes.find((m) => m.mix === got.view.days[0]!.active)!;
-  mix.parts = parts.map(([card, share]) => ({ kind: "card", card, share, name: got.view.cards.find((c) => c.card === card)!.name, finished: false }));
+  mix.parts = parts.map(([card, share, finished = false]) => ({ kind: "card", card, share, name: got.view.cards.find((c) => c.card === card)!.name, finished }));
   const p = await page(["mixes/small", "mixes/small_after"], (server) => { server.open = () => Promise.resolve(got); });
   press(one(p, ".to-day"));
   return p;
@@ -51,6 +51,16 @@ press(all(p, ".row-less")[1]!);
 assert.deepEqual([empties(p), idle(p)], [[true, false], "60%"]);
 p = await openedWith({ idle: 1000, empty: [] }, [a, 5000], [b, 4000]);
 assert.deepEqual([empties(p), idle(p)], [[false, false], "10%"]);
+
+// a finished job says its share is idle while nothing in the mix can take it, also until an edit's forecast comes
+const marks = (p: Page): string[] => all(p, ".mix-row.finished .tile-mark").map((n) => n.textContent);
+p = await openedWith({ idle: 6000, empty: [a] }, [a, 6000, true], [b, 4000]);
+assert.deepEqual(marks(p), ["Finished. Its share is idle until you give it to another job."]);
+press(all(p, ".row-less")[1]!);
+assert.deepEqual(marks(p), ["Finished. Its share is idle until you give it to another job."]);
+p = await openedWith({ idle: 0, empty: [] }, [a, 6000, true], [b, 4000]);
+assert.equal(marks(p).length, 1);
+assert.ok(!marks(p)[0]!.includes("idle"), marks(p)[0]);
 
 // held: it goes on by itself, the click at its end adds nothing, one undo takes all of it back, and it stops at the end of its range
 p = await opened([a, 8000], [b, 2000]);

@@ -520,6 +520,11 @@ export interface components {
             times: number | null;
             /** @description How much of `work` is done in the round that the player's mix is on, which ends at `ready_at`. Null: the mix isn't on it, or the opening is over. */
             done_work: components["schemas"]["HandSeconds"] | null;
+            /**
+             * @description The work a day that goes into it now, from everybody whose hands are on it, for a card under way that a running mix has: to
+             *     the hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on.
+             */
+            work_a_day: components["schemas"]["HandSeconds"] | null;
         };
         /**
          * CardChange

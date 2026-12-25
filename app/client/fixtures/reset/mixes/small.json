@@ -112,7 +112,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c01",
@@ -177,7 +178,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c02",
@@ -242,7 +244,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c03",
@@ -307,7 +310,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c04",
@@ -372,7 +376,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c05",
@@ -437,7 +442,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    }
   ],
   "stores": [
@@ -1890,6 +1896,18 @@
    {
     "word": "mix_finished",
     "text": "Finished. Its share goes to the others."
+   },
+   {
+    "word": "mix_finished_idle",
+    "text": "Finished. Its share is idle until you give it to another job."
+   },
+   {
+    "word": "time_rests",
+    "text": "at {h} of work a day"
+   },
+   {
+    "word": "hands_wasted",
+    "text": "There's no room for more {item}, and somebody is still working on it."
    },
    {
     "word": "heading/an_hour",
