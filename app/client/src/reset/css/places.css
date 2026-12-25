@@ -42,6 +42,10 @@
 .person-at, .person-kept { color: var(--ink-dim); }
 .place-person > :is(.changeable, .person-answers:not([hidden])) { flex: 1 0 100%; }
 .place-person > .person-answers { box-sizing: border-box; min-width: 0; padding-left: calc(2.25rem + .6rem); --decided-pad: 1rem; }
+/* a place's page has no .person-main: its face, its words and an answered row keep the screen's edge clear themselves */
+.place-person > .face { margin: 0 .6rem 0 1rem; }
+.place-person > .person-said { padding-right: 1rem; }
+.place-person > .changeable { --decided-pad: min(1rem, 4.5vw); }
 @media (min-width: 1024px) { .panel .place-page .place-person > .person-answers { --decided-pad: 0; } }
 .crew-name > .to-person { width: 100%; min-height: 3rem; }
 .crew-name:has(.to-person) { padding: 0; border-top: 1px solid var(--rule); font-size: var(--t-body); color: var(--ink-hi); }
@@ -89,6 +93,9 @@
   .panel .place-page .to-person { padding-right: 1.2rem; }
   .panel .place-page .to-person::after { right: .2rem; }
   .panel .place-part.decided_here { --decided-pad: 0; }
+  .panel .place-page .place-person > .changeable { --decided-pad: 0; }
+  .panel .place-page .place-person > .face { margin-left: 0; }
+  .panel .place-page .place-person > .person-said { padding-right: 0; }
   .panel .place-part.decided_here .decided-top:focus-visible { outline-offset: 2px; }
   .panel .visit-page > .foot-bar { bottom: -1.6rem; margin-inline: 0; padding-inline: 0; }   /* over the column's own foot */
 }
