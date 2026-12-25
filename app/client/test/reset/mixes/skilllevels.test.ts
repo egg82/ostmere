@@ -7,7 +7,7 @@ import { page, payload, wait } from "../page";
 const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); };
 const after = payload<Wire["Preview"]>("preview");
 const p = await page(["largest_mix"], (server) => { server.preview = () => Promise.resolve(after); });
-press(p.root.querySelector(".to-day")!);
+press(p.root.querySelectorAll(".th-head .tq-side")[1]!);   // the player's mix: a rule runs the other
 const lines = (): string[] => p.root.querySelectorAll(".effect-skill").map((n) => n.textContent);
 
 // with no edit there is nothing to say

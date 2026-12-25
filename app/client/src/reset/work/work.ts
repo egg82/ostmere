@@ -52,7 +52,11 @@ export function workPage(ctx: TabContext): Tab {
     if (day.node.parentNode !== over) over.prepend(day.node);
     day.draw(view);
     queue.draw(view, !phone());
-    if (!phone() && node.firstElementChild !== queue.node) node.prepend(queue.node);
+    const under = day.node.parentNode === node;   // one column: Next stands under the mix
+    if (!phone() && (under ? day.node.nextElementSibling : node.firstElementChild) !== queue.node) {
+      if (under) day.node.after(queue.node);
+      else node.prepend(queue.node);
+    }
     steady();
     count(view);
   }

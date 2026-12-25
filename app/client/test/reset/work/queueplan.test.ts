@@ -50,7 +50,7 @@ const open = async (change: (v: Wire["View"]) => Wire["View"] = start): Promise<
 
 // the button opens the mixes that haven't retired, and asking nothing yet
 let p = await open();
-assert.equal(one(p, ".plan-open").textContent, "+ Next mix");
+assert.equal(one(p, ".plan-open").textContent, "Next mix");
 await press(p, ".plan-open");
 assert.equal(one(p, ".plan-title").textContent, "Next mix");
 assert.equal(one(p, ".plan-sub").textContent, "Run until…");

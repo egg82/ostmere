@@ -1,5 +1,5 @@
-// The list of mixes, the one for the whole game: the running one first and ticked, a press on one puts it to work, Edit beside
-// it and New mix at the foot. It opens from the button it is given.
+// The list of mixes, the one for the whole game: the running one first with its edge, the chosen one ticked, a press on one puts
+// it to work, Edit beside it and New mix at the foot. It opens from the button it is given.
 import { el, keyed, setText, tapFeedback } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "../work/doing";
@@ -95,16 +95,16 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
     draw: (mix, view, owner) => {
       id = mix.mix;
       const day = view.days.find((d) => d.owner === owner);
-      const runs = (day?.running ?? day?.active) === id;
+      const runs = day?.running === id, chosen = day?.active === id;
       node.classList.toggle("on", runs);
-      pick.setAttribute("aria-pressed", String(runs));
-      setText(tick, runs ? "\u2713" : "");
+      pick.setAttribute("aria-pressed", String(chosen));
+      setText(tick, chosen ? "\u2713" : "");
       setText(name, mix.name);
       setText(side, ctx.word("edit"));
       side.setAttribute("aria-label", `${ctx.word("edit")}: ${mix.name}`);
       const notes = [
-        ...(day?.running === id ? [ctx.word("rule_on")] : []),
-        ...(day?.active === id && !runs ? [ctx.word("rule_else", { mix: mix.name })] : []),
+        ...(runs ? [ctx.word("rule_on")] : []),
+        ...(chosen && !runs && day?.running ? [ctx.word("rule_else", { mix: mix.name })] : []),
         ...(drafts.has(id) ? [ctx.word("draft")] : []),
         ...view.days.filter((d) => d.owner !== owner && d.active === id).map((d) => d.name),
       ].join(", ");

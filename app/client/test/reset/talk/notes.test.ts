@@ -37,7 +37,7 @@ const beside = async (line: string, thing: string): Promise<void> => {
   assert.equal(upNote(), line, `no ${line} beside ${thing}`);
   assert.deepEqual(all(p, ".noted"), thing === ".home-notes" ? [] : [one(p, thing)], `${thing} has the wrong ring: ${noted(p)}`);
 };
-await beside("mix", ".to-day");
+await beside("mix", ".th");
 await beside("coming", ".coming-line");
 press(one(p, '[data-tab="town"]'));
 await beside("skill", '.skill-row[data-skill="k1"]');

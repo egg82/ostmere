@@ -39,4 +39,4 @@ p = await up();
 assert.ok(p.root.querySelectorAll(".effect-store").some((r) => !r.classList.contains("changed")), "a phone keeps them all");
 
 const css = readFileSync("src/reset/css/mixes.css", "utf8");
-assert.ok(css.includes(".game:has(.mix-page) :is(.goal-bar, .coming-line, .felt, .camp-bar, .strip, .low-line, .head-tiles, .head-panel, .tabs, .foot, .hands-row, .trail-bar) { display: none; }"), "a phone's editor has the screen");
+assert.ok(css.includes(".game:has(.mix-page) :is(.goal-bar, .coming-line, .felt, .camp-bar, .strip, .low-line, .head-tiles, .head-panel, .tabs, .foot, .th-foot, .trail-bar) { display: none; }"), "a phone's editor has the screen");

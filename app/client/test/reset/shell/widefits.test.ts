@@ -61,7 +61,8 @@ wide = false;
 for (const turn of turns) turn();
 await wait(20);
 const first = p.root.querySelector(".work-page")!.children[0]!;
-assert.ok(first.classList.contains("mix-entry") && first.querySelector(".to-day"));
+assert.ok(first.classList.contains("th-head") && first.querySelector(".to-day"));
+assert.ok(first.nextElementSibling!.classList.contains("tq-queue-list"), "Next stands under the mix");
 for (const run of observers) run();
 assert.equal(headHeight(), "110px");
 

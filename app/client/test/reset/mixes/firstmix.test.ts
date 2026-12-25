@@ -9,7 +9,7 @@ none.view.mixes = [];
 const all = (p: Page, selector: string): FakeEl[] => p.root.querySelectorAll(selector);
 const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); };
 const button = (p: Page, says: string): FakeEl => all(p, "button").find((b) => b.textContent === says)!;
-const entry = (p: Page): string => [".offer-both", ".hands-draft"].flatMap((s) => all(p, `.to-day ${s}`)).map((n) => n.textContent).join(" \u00b7 ");
+const entry = (p: Page): string => [".offer-both", ".hands-draft"].flatMap((s) => all(p, `.to-day ${s}`)).map((n) => n.textContent).filter(Boolean).join(" \u00b7 ");
 const add = (p: Page): string => {
   if (all(p, ".mix-tile").length === 0) press(button(p, "Add"));
   const name = all(p, ".mix-tile")[0]!.querySelector(".tile-name")!.textContent;
@@ -33,7 +33,7 @@ assert.ok(all(p, ".mix-ask").every((n) => n.hidden), "nothing is asked first");
 
 // a later one is offered its cards' names, and the player's own goes over them
 p = await page(["mixes/small", "mixes/small_after"]);
-press(all(p, ".to-day")[0]!);
+press(all(p, ".th-edit")[0]!);
 press(button(p, "Save as new"));
 const given = all(p, ".mix-row").map((n) => n.querySelector(".row-name")!.children[0]!.textContent).join(" + ").slice(0, 40).trim();
 assert.equal(Reflect.get(all(p, ".ask-name")[0]!, "value"), given);

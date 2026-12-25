@@ -70,7 +70,7 @@ press(button(p, "\u2039"));
 press(one(p, ".mix-new"));
 assert.deepEqual(rows(p), []);
 press(button(p, "\u2039"));
-press(all(p, ".to-day")[0]!);
+press(one(p, ".th-edit"));
 assert.ok(pickerAt(p, ".mix-pick").value !== "", "the row opens the mix at work again");
 
 // from the head's list, saving comes back to the mix that was open
@@ -83,7 +83,7 @@ assert.equal(pickerAt(p, ".mix-pick").value, was);
 
 // "save as a new mix" only saves too, and shows the copy
 p = await up();
-press(all(p, ".to-day")[0]!);
+press(one(p, ".th-edit"));
 press(button(p, "Save as new"));
 one(p, ".mix-ask").dispatchEvent(new FakeEvent("submit"));
 await wait(20);
