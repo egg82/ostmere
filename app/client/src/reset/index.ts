@@ -58,7 +58,7 @@ export async function start(root: HTMLElement, server: Server, art: Art, pages?:
   const held = new Held();
   const renewal = renewing(server, account);
   const actions = new Actions(renewal.server, held);
-  renewal.watch(new Shell(root, held, actions, art, renewal.server.feedback, renewal.account, pages));
+  renewal.watch(new Shell(root, held, actions, art, renewal.server, renewal.account, pages));
   pageSound(held);
   keepUp(held, actions);
   // What a job said is measured as the first view is drawn: in the wrong face it would not be the page's own rows. A slow line

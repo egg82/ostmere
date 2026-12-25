@@ -28,6 +28,7 @@ from .convert_ahead import preview, party_shown
 from .convert_words import day_line
 from .convert_work import block
 from .names import Names
+from .picture import Credit, Credits
 from .requests import ActRequest, BeginRequest, DayRequest, LookRequest, OpenRequest, PartyRequest, PreviewRequest
 
 _SETTINGS = Beside(LinkTo.PART, "settings")
@@ -72,8 +73,19 @@ def _add_glance(router: APIRouter) -> None:
             return answers.Glance(town=seen.town, goal_text=None if seen.goal is None else seen.goal.text)
 
 
+def _add_credits(router: APIRouter) -> None:
+    @router.get("/town/credits", response_model=Credits, operation_id="read_credits", responses=_ERRORS)
+    def credits(request: Request) -> Credits:
+        """Asked for when "Credits" is opened. The names are the game's and the same for every town."""
+        session.account(request)
+        with _answered():
+            found = api.credits(services.of(request).towns.catalogue())
+        return Credits(credits=[Credit(name=name, licence=licence) for name, licence in found])
+
+
 def add_town_routes(router: APIRouter) -> None:
     _add_glance(router)
+    _add_credits(router)
     @router.post("/town", response_model=answers.Reply, operation_id="begin_town", responses=_BEGIN)
     def begin(request: Request, sent: BeginRequest) -> answers.Reply:
         """A new game, opened. Makes the account and its cookie when this browser has none."""

@@ -42,6 +42,7 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
   return {
     asked, looked, met, books, days, sent,
     feedback: (text) => { sent.push(text); return Promise.resolve(); },
+    credits: () => Promise.resolve({ credits: [{ name: "Made-up Maker", licence: "CC BY 4.0" }] }),
     open: () => {
       const got = counted(now);
       const wait = caughtUp ? CATCHING_UP_MS : 0;

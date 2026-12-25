@@ -67,6 +67,10 @@ export class Served implements Server {
     await request("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
   }
 
+  async credits(): ReturnType<Server["credits"]> {
+    return (await request("/api/town/credits", {})).json() as ReturnType<Server["credits"]>;
+  }
+
   private async arrive(): Promise<Reply> {
     return this.came(await ask<Reply>("/open", { arriving: this.arriving }));
   }
