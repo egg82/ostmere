@@ -61,9 +61,17 @@ def end(d: Desk) -> EndView | None:
 def season(d: Desk) -> SeasonView | None:
     if not any(d.facts.holds(s.when) for s in d.words.season_card):
         return None
-    now = d.facts.value((Fact.STATE, "season"))
+    now = str(d.facts.value((Fact.STATE, "season")))
     left = None if d.held else season_left(d.save)
-    return SeasonView(d.words.own.get(f"season:{now}"), (), None, left, str(now), None)
+    after = None if left is None else _next_season(d, now)
+    name = None if after is None else d.words.own.get(f"season:{after}")
+    return SeasonView(d.words.own.get(f"season:{now}"), (), name, left, now, None if name is None else after)
+
+
+def _next_season(d: Desk, now: str) -> str:
+    """The seasons go round in the order of the state's values."""
+    values = d.catalogue.states[StateId("season")].values
+    return values[(values.index(now) + 1) % len(values)]
 
 
 def felt(d: Desk) -> tuple[FeltView, ...]:

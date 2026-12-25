@@ -1,0 +1,51 @@
+"""The season's card names the next one of the round while it counts the days left (SC45)."""
+from dataclasses import replace
+
+import pytest
+
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import Fact
+from ashfall_app.design.ids import BeatId, StateId
+from ashfall_app.engine.core.ids import LineKey
+from ashfall_app.game.known import Seam
+from ashfall_app.game.show.desk import desk
+from ashfall_app.game.show.head import season
+from ashfall_app.game.told import SeasonView
+from ashfall_app.story.state import Said, Scene, Season
+from tests.economy.towns import facts_of
+from tests.game.late_save import Ids, late_save
+from tests.story.conftest import made
+
+__all__ = ["made"]
+
+SEASON = StateId("season")
+
+
+def carded(made: Catalogue, now: str, counting: bool = True, held: bool = False) -> SeasonView:
+    save = late_save(Ids.of(made))
+    clock = replace(save.story.season, phase=Season.COUNTING, ends_dawn=save.calendar.days + 3 if counting else None)
+    unshown = (Scene(BeatId("B1"), (Said(LineKey("line"), "Text", 1),)),) if held else ()
+    d = desk(replace(save, story=replace(save.story, season=clock, unshown=unshown)), made, Seam())
+    d.work.facts = facts_of(made, {(Fact.OPENED, "i-1"): True, (Fact.SEEN, "K1"): True, (Fact.STATE, "season"): now})
+    got = season(d)
+    assert got is not None and got.season_id == now and d.held is held
+    return got
+
+
+@pytest.mark.parametrize(("now", "then"), [("still", "drift"), ("drift", "clear"), ("clear", "still")])
+def test_the_next_one_is_named_while_the_days_are_counted(made: Catalogue, now: str, then: str) -> None:
+    got = carded(made, now)
+    assert got.days_left == 3 and got.next_id == then
+    assert got.next and got.next == carded(made, then).name
+
+
+@pytest.mark.parametrize(("counting", "held"), [(False, False), (True, True)])
+def test_no_count_no_name(made: Catalogue, counting: bool, held: bool) -> None:
+    got = carded(made, "still", counting, held)
+    assert (got.days_left, got.next, got.next_id) == (None, None, None)
+
+
+def test_a_next_one_with_no_word_is_not_sent(made: Catalogue) -> None:
+    state = replace(made.states[SEASON], values=("still", "unworded"))
+    got = carded(replace(made, states={**made.states, SEASON: state}), "still")
+    assert (got.days_left, got.next, got.next_id) == (3, None, None)
