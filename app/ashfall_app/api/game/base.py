@@ -54,6 +54,8 @@ class Price(Counted):
     need_units: Units
     have_units: Units | None
     """None: nobody has counted."""
+    laid_units: Units
+    """How much of `need_units` was laid by for the job already, so that it doesn't come out of the store. 0 for an answer."""
 
 
 class Motion(Wire):

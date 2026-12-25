@@ -15,7 +15,7 @@ const plain: Card = {
 export const at = (cards: Partial<Card>[], more: Partial<View> = {}): View =>
   ({ ...base, opened: null, days: [], mixes: [], queued: [], queued_on: null, ended: [], notes: [], questions: [], cards: cards.map((c, i) => ({ ...plain, card: `x${i}`, name: `card ${i}`, ...c })), ...more });
 export const price = (name: string, need: number, have: number): Card["price"][number] =>
-  ({ store: name, name, one: null, need_units: need * 3_600_000, have_units: have * 3_600_000 });
+  ({ store: name, name, one: null, need_units: need * 3_600_000, have_units: have * 3_600_000, laid_units: 0 });
 export const up = (v: View): Promise<Page> => page(["thirty_cards"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), () => v); });
 export const send = (p: Page, view: View): void => { p.held.take({ kind: "view", view } as Wire["Shown"]); };
 export const row = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".work-card").find((c) => c.querySelector(".card-more")?.dataset["card"] === id)!;

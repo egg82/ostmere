@@ -471,7 +471,10 @@ export interface components {
              * @description Empty for a card that goes on for as long as it has a share.
              */
             stages: components["schemas"]["Stage"][];
-            /** Price */
+            /**
+             * Price
+             * @description What that round takes, a stage's or the bar of a line's. Empty too while a job is under way, which paid as it started.
+             */
             price: components["schemas"]["Price"][];
             /**
              * Price If Tapped
@@ -581,6 +584,12 @@ export interface components {
              * @description The stores on screen that it makes.
              */
             gives: components["schemas"]["Id"][];
+            /**
+             * Makes
+             * @description What the round it is on or that is next puts in the stores of `gives`, as things are now, before their room limits it: of a line's bar
+             *     that is begun, what is left to make. A store of `gives` that isn't here has no amount that is sure.
+             */
+            makes: components["schemas"]["Amount"][];
         };
         /**
          * CardChange
@@ -1782,6 +1791,8 @@ export interface components {
             need_units: components["schemas"]["Units"];
             /** @description None: nobody has counted. */
             have_units: components["schemas"]["Units"] | null;
+            /** @description How much of `need_units` was laid by for the job already, so that it doesn't come out of the store. 0 for an answer. */
+            laid_units: components["schemas"]["Units"];
         };
         /**
          * Problem
