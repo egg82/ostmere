@@ -1,7 +1,7 @@
 // The head above every screen: the goal line (SC44), the season's card (SC45), the stores and what changes each rate (SC46).
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
-import { rateWriter } from "../../src/reset/head/rates";
+import { writeRate } from "../../src/reset/head/rates";
 import { fakeDocument, FakeEvent, type FakeEl } from "../fake-dom";
 import { changed, filesIn, page, payload, wait, type Page } from "./page";
 
@@ -136,16 +136,19 @@ const list = opened.querySelectorAll(".rate-source");
 assert.equal(list.length, 6);
 assert.equal(list[5]!.textContent, `Other changes ${list[5]!.querySelector(".source-rate")!.textContent}`);
 
-// in every payload, what the list says adds up to what the rate says, as written
+// a rate has one place, two only where one would read 0.0, and a whole one none; a third only where two would read nought
+assert.deepEqual([-5645, 5030, 1740, -25, 30, -96, 5000, 4, 0].map(writeRate), ["\u22125.6", "+5", "+1.7", "\u22120.03", "+0.03", "\u22120.1", "+5", "+0.004", "0"]);
+
+// in every payload, every rate is written so
 const names = filesIn("fixtures/reset", ".json").map((f) => f.slice(0, -5));
-const number = (s: string): number => Math.round(Number(s.replace("\u2212", "-")) * 1000);
 let checked = 0;
 for (const name of names) {
   const sent = payload<Wire["Shown"]>(name) as { view?: Wire["View"] | null };
   for (const s of sent.view?.stores ?? []) {
-    const write = rateWriter(s);
-    assert.equal(s.sources.reduce((sum, x) => sum + number(write(x.rate)), 0), number(write(s.now?.rate ?? 0)), `${name}: ${s.name}`);
-    checked += 1;
+    for (const rate of [...(s.now ? [s.now.rate] : []), ...s.sources.map((x) => x.rate)]) {
+      assert.ok(/^[+\u2212]?(\d+(\.[1-9])?|0\.0[1-9]|0\.00[1-9])$/.test(writeRate(rate)), `${name}: ${s.name}`);
+      checked += 1;
+    }
   }
 }
 assert.ok(names.length > 25 && checked > 150, `${names.length} payloads, ${checked} stores`);

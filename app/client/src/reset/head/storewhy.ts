@@ -8,7 +8,7 @@ import { keyOf, refOf, WHOLE } from "../mixes/shares";
 import { fill } from "../places/townsrow";
 import { span } from "../shell/clock";
 import type { ScreenContext, View, Where } from "../shell/screen";
-import { rateWriter, type Store } from "./rates";
+import { writeRate, type Store } from "./rates";
 import { emptyAt, wasteAt } from "./storeorder";
 
 /** A card's share of a mix, inside other mixes too. */
@@ -36,9 +36,8 @@ interface Line { key: string; cls: string; says: (Node | string)[]; to: Where | 
 const text = (tag: "span" | "b" | "i", words: string, cls = ""): HTMLElement => el(tag, cls, words);
 
 function sourceLines(ctx: ScreenContext, view: View, store: Store): Line[] {
-  const write = rateWriter(store);
   const takes = store.wants.length > 0 ? [...store.sources.filter((s) => s.rate > 0), ...store.wants] : store.sources;
-  const rows: { source: string | null; name: string; rate: string }[] = takes.map((s) => ({ source: s.source, name: s.name, rate: write(s.rate) }));
+  const rows: { source: string | null; name: string; rate: string }[] = takes.map((s) => ({ source: s.source, name: s.name, rate: writeRate(s.rate) }));
   // a job whose whole make is wasted changes nothing, and is listed for its share
   for (const w of wasteAt(view, store, ctx.now())) {
     const card = view.cards.find((c) => c.card === w.card);
@@ -65,10 +64,10 @@ function ruleLines(ctx: ScreenContext, view: View, store: Store): Line[] {
 
 /** A store that started to move says first when it is out or full, and its rate. */
 function ownLine(ctx: ScreenContext, store: Store): Line {
-  const now = ctx.now(), write = rateWriter(store), rate = store.now!.rate;
+  const now = ctx.now(), rate = store.now!.rate;
   const at = store.untimed || emptyAt(store, now) && rate <= 0 ? null : store.empties_at ?? store.fills_at;
   const when = at === null ? "" : ctx.word(store.empties_at !== null ? "empties" : "fills", { d: span(at - now) });
-  return { key: "own", cls: "rate-own", says: [text("span", when), " ", text("b", ctx.word("per_hour", { n: write(rate) }))], to: null };
+  return { key: "own", cls: "rate-own", says: [text("span", when), " ", text("b", ctx.word("per_hour", { n: writeRate(rate) }))], to: null };
 }
 
 function linesOf(ctx: ScreenContext, view: View, store: Store, turned: boolean): Line[] {

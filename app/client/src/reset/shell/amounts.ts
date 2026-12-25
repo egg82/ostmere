@@ -9,9 +9,6 @@ export function heldAt(m: Wire["Motion"], now: number): number {
   return m.limit === null ? moved : m.rate < 0 ? Math.max(m.limit, moved) : Math.min(m.limit, moved);
 }
 
-/** Items an hour, with its sign. */
-export const perHour = (rate: number): number => (rate * 3600) / UNITS_PER_ITEM;
-
 // A thing is said in whole ones, as today's page says it: what there is rounded down, what is needed rounded up.
 const whole = (units: number, round: (n: number) => number): string => String(round(Math.abs(units) / UNITS_PER_ITEM));
 
@@ -27,8 +24,13 @@ export const nameFor = (a: { name: string; one: string | null }, shown: string):
 /** A rule's level, as the player set it: it is typed and read back, parts and all. */
 export const itemsSet = (units: number): string => String(Math.ceil((units / UNITS_PER_ITEM) * 10) / 10);
 
-/** So many an hour, to one place: a rate is not a count of things. */
-export const itemsRate = (units: number): string => String(Math.round((units / UNITS_PER_ITEM) * 10) / 10);
+/** So many an hour, without a sign: a rate is not a count of things. One place, two where one would read nought, and three
+ * where two would, since nothing that moves reads as nought. */
+export function itemsRate(units: number): string {
+  const n = Math.abs(units) / UNITS_PER_ITEM;
+  const at = 10 ** ([1, 2].find((places) => Math.round(n * 10 ** places) > 0) ?? 3);
+  return String(Math.round(n * at) / at);
+}
 
 const LIST = new Intl.ListFormat("en");
 /** Names joined with commas and an "and". */

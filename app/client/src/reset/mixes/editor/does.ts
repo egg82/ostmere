@@ -1,6 +1,6 @@
 // What a job of the mix does, as the lines of its row: its stores, then the skill it raises, each as it was and as it will be.
 import type { Wire } from "../../../api/reset";
-import { rateWriter } from "../../head/rates";
+import { writeRate } from "../../head/rates";
 import { itemsRate } from "../../shell/amounts";
 import { span } from "../../shell/clock";
 import type { ScreenContext, View } from "../../shell/screen";
@@ -95,7 +95,7 @@ function notYet(ctx: ScreenContext, sides: Sides, store: Store, card: string | n
     : until.word === "" ? [] : [change(ctx, ctx.word(until.word), NOT_YET)];
   return {
     left: [said.length > 0 ? `${store.name}, ` : store.name, ...said],
-    right: short && until?.word === "full" ? [] : [change(ctx, was && rateWriter(store, was.rate)(was.rate), NOT_YET), ` ${ctx.word("heading/an_hour")}`],
+    right: short && until?.word === "full" ? [] : [change(ctx, was && writeRate(was.rate), NOT_YET), ` ${ctx.word("heading/an_hour")}`],
     name: store.name, under: said,
   };
 }
@@ -115,12 +115,11 @@ export function storeLine(ctx: ScreenContext, sides: Sides, store: Store, card: 
   const now = side(ctx, store, after), was = sides.was === null ? null : side(ctx, store, sides.was);
   const full = now.until.word === "full";
   const said = full ? [fullMark(ctx)] : untilNodes(ctx, was?.until ?? null, now.until);
-  const hourly = rateWriter(store, now.rate);
   // "steady" is the whole of it where nothing moved and nothing moves
   const still = now.until.word === "steady" && now.rate === 0 && (was === null || was.rate === 0);
   return {
     left: [said.length > 0 && !full ? `${store.name}, ` : `${store.name} `, ...said],
-    right: still || short && full ? [] : [change(ctx, was && hourly(was.rate), hourly(now.rate)), ` ${ctx.word("heading/an_hour")}`],
+    right: still || short && full ? [] : [change(ctx, was && writeRate(was.rate), writeRate(now.rate)), ` ${ctx.word("heading/an_hour")}`],
     name: store.name, under: said,
   };
 }
