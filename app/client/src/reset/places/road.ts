@@ -1,38 +1,36 @@
-// A road's page (SC35): where the next raid would go, what it would take, what guards it and what each guard costs, in that
-// order. It is a forecast, and its words say "would". A guard whose cost the payload leaves out has none shown. The sheets' words
-// that stand on the page come first, and are all of it where there is no forecast.
+// A road's page (SC35): where the next raid would go, what it would take or that it would be turned away, what guards it and what
+// each paid guard costs, in that order. It is a forecast, and its words say "would". A sentence whose word is missing is left out,
+// and a guard whose cost the payload leaves out has none shown. A raid on the camp says only where it goes. The sheets' words that
+// stand on the page come first, and are all of it where there is no forecast. What is picked for the road comes last.
 import { el, only, setText } from "../../ui/dom";
+import { pickerPart } from "../party/settings";
 import type { Screen, ScreenContext, View } from "../shell/screen";
-import { ledTo, linked } from "../talk/leads";
-import { fill } from "./townsrow";
 import { itemsNeeded, nameFor } from "../shell/amounts";
-import { priceText } from "../work/facts";
+import { priceText, workText } from "../work/facts";
 
 type Road = View["roads"][number];
 
 function guardRow(ctx: ScreenContext, guard: Road["guards"][number]): HTMLElement {
-  const row = el("li", guard.on ? "road-guard on" : "road-guard");
-  row.append(el("p", "guard-name", guard.on ? ctx.word("raid_guard", { who: guard.name }) : guard.name));
-  if (guard.costs?.length) row.append(el("p", "guard-cost", ctx.word("raid_cost", { cost: priceText(guard.costs) })));
+  const row = el("li", "road-guard");
+  row.append(el("p", "guard-name", guard.name));
+  const cost = guard.costs ? [priceText(guard.costs), guard.work > 0 ? workText(ctx, guard.work) : ""].filter(Boolean).join(", ") : "";
+  if (cost) row.append(el("p", "guard-cost", ctx.word("raid_cost", { cost })));
   return row;
 }
 
-/** `where` is the line with the place to tap, kept from draw to draw. */
-function forecast(ctx: ScreenContext, view: View, road: Road, where: HTMLElement): HTMLElement[] {
-  const { raids } = road;
-  const out: HTMLElement[] = [];
-  if (raids?.name) {
-    const text = ctx.word("raid_where", { place: raids.name }), links = [{ to: "place" as const, id: raids.id, words: raids.name }];
-    fill(where, [text, ledTo(view, links)], () => linked(ctx, view, text, links));
-    out.push(where, ...road.loses.map((a) => {
-      const n = itemsNeeded(a.units);
-      return el("p", "raid-takes", ctx.word("raid_takes", { n, item: nameFor(a, n) }));
-    }));
-  }
-  if (!road.guards.some((g) => g.on)) out.push(el("p", "raid-unguarded", ctx.word("raid_unguarded")));
+function forecast(ctx: ScreenContext, road: Road): HTMLElement[] {
+  const { raids, turned, standing } = road;
+  const where = raids?.name ? [el("p", "raid-where", ctx.word("raid_where", { place: raids.name }))] : [];
+  if (raids?.id === "camp") return where;
+  const takes = turned ? (turned.name ? [el("p", "raid-turned", turned.name)] : []) : road.loses.map((a) => {
+    const n = itemsNeeded(a.units);
+    return el("p", "raid-takes", ctx.word("raid_takes", { n, item: nameFor(a, n) }));
+  });
+  const stands = standing.flatMap((s) => (s.name ? [el("p", "raid-guard", ctx.word("raid_guard", { who: s.name }))] : []));
+  const nobody = raids && standing.length === 0 ? [el("p", "raid-unguarded", ctx.word("raid_unguarded"))] : [];
   const guards = el("ul", "road-guards");
   guards.append(...road.guards.map((g) => guardRow(ctx, g)));
-  return [...out, guards];
+  return [...where, ...takes, ...stands, ...nobody, guards];
 }
 
 export function roadPage(ctx: ScreenContext, id: string): Screen {
@@ -40,8 +38,8 @@ export function roadPage(ctx: ScreenContext, id: string): Screen {
   const title = el("h1", "screen-title");
   const head = el("h2", "group-title");
   const body = el("div", "road-body");
-  const where = el("p", "raid-where");
-  node.append(title, head, body);
+  const picker = pickerPart(ctx, (_, option) => ({ kind: "size_carts", small: option === "small" }));
+  node.append(title, head, body, picker.node);
   return {
     node,
     draw: (view) => {
@@ -49,8 +47,9 @@ export function roadPage(ctx: ScreenContext, id: string): Screen {
       setText(title, road?.name ?? "");
       setText(head, ctx.word("heading/next_raid"));
       const said = (road?.posted ?? []).map((t) => el("p", "road-words", t));
-      only(body, [...said, ...(road?.forecast ? forecast(ctx, view, road, where) : [])]);
+      only(body, [...said, ...(road?.forecast ? forecast(ctx, road) : [])]);
       head.hidden = !road?.forecast;
+      picker.draw(road?.settings ?? [], view, null);
     },
   };
 }

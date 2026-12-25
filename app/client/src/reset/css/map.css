@@ -23,6 +23,7 @@
 .map-ways { padding: .6rem 1rem 0; border-bottom: 1px solid var(--rule); }
 .map-ways > .group-title { padding-left: 0; }
 .road-list { display: flex; flex-wrap: wrap; gap: .4rem; padding-bottom: .6rem; }
+.road-list:empty { display: none; }
 .map-ways > .to-rim { margin-bottom: .4rem; }
 :is(.sheet-tab, .map-name):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
@@ -32,6 +33,9 @@
 .road-guard > p { margin: 0; }
 .road-guard.on > .guard-name { color: var(--ink-hi); }
 .guard-cost { color: var(--ink-dim); }
+.road-row > span { display: block; }
+.road-what { color: var(--ink-dim); }
+.road-page > .settings { padding: 0 1rem .6rem; }
 .rim-first { color: var(--ink-hi); font-weight: 500; }
 .rim-bar { padding: .5rem 1rem .6rem; border-top: 1px solid var(--rule); }
 .rim-name { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .6rem; margin: 0 0 .35rem; color: var(--ink-hi); }

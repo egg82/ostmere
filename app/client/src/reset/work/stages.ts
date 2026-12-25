@@ -6,7 +6,7 @@ import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { fill } from "../places/townsrow";
 import { ledTo, named } from "../talk/leads";
-import { needed, priceText, shortBy, type Card } from "./facts";
+import { needed, priceText, shortBy, workText, type Card } from "./facts";
 import type { Change } from "./looked";
 import { markOf } from "./mark";
 import type { Part } from "./parts";
@@ -58,8 +58,7 @@ function priceBlock(ctx: ScreenContext): { draw(view: View, card: Card, changes:
       const lines = card.price.map((p, at) => ({ p, key: `${at}/${p.store}` }));
       priced = rekey(lines, (l) => l.key, priced, () => ({ node: el("li") }));
       for (const l of lines) priceRow(ctx, view, l.p, priced.get(l.key)!.node);
-      const hours = Math.round(card.work / 360) / 10;
-      setText(work, card.work < 360 ? span(card.work) : `${hours} ${ctx.word(hours === 1 ? "hours" : "many/hours")}`);
+      setText(work, workText(ctx, card.work));
       only(rows, [...Array.from(priced.values(), (r) => r.node), ...(card.work > 0 ? [work] : [])]);
       const then = card.price_if_tapped;
       const both = then === null ? [] : [el("p", "price-both", ctx.word("price_now", { n: priceText(needed(card)) })), el("p", "price-both then", ctx.word("price_after", { n: priceText(then) }))];
