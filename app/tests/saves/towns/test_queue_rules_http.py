@@ -88,8 +88,8 @@ class Page:
         return self.view
 
 
-def _mix(mix: str) -> dict[str, Any]:
-    return {"kind": "save_mix", "mix": mix, "name": "Mine", "parts": []}
+def _mix(mix: str, *cards: str) -> dict[str, Any]:
+    return {"kind": "save_mix", "mix": mix, "name": "Mine", "parts": [{"kind": "card", "card": card, "share": 10_000} for card in cards]}
 
 
 def _queue(*entries: dict[str, Any]) -> dict[str, Any]:
@@ -216,7 +216,7 @@ def test_the_view_says_which_entry_the_hands_are_on_and_how_much_of_a_run_is_don
 
 def test_a_mix_under_a_rule_is_not_what_the_hands_are_on(town: Town) -> None:
     page = Page(town)
-    view = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": [{"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]},
+    view = page.done(_mix("mine", "dig"), {"kind": "set_rules", "owner": "player", "rules": [{"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]},
                      _queue({"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": "ore", "share": 10000}}))
     assert len(view["queued"]) == 1 and view["queued_on"] is None
 
@@ -251,7 +251,7 @@ def test_the_places_of_the_rules_passed_over_count_the_rules_that_tap(town: Town
     under = {**LOW, "comes_on": {"kind": "units", "units": 100 * 10**9}, "lets_go": {"kind": "units", "units": 100 * 10**9}}
     rules = [{"kind": "tap", "when": LOW, "card": "rack"}, {"kind": "tap", "when": under, "card": "seam"},
              {"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]
-    [day] = Page(town).done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})["days"][:1]
+    [day] = Page(town).done(_mix("mine", "dig"), {"kind": "set_rules", "owner": "player", "rules": rules})["days"][:1]
     assert (day["passed"], day["running"]) == ([1], "mine")
 
 
