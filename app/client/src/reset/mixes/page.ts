@@ -1,22 +1,21 @@
 // The mix page (SC37 to SC43): one person's day, the cards in their mix, and what an edit does, on one phone screen.
 import { el } from "../../ui/dom";
-import type { Wire } from "../../api/reset";
 import type { Action } from "../shell/actions";
 import type { Screen, ScreenContext, View } from "../shell/screen";
-import { wastedText } from "../work/facts";
 import { Still } from "../work/press";
 import { noAnswer, whyNot } from "../shell/refusal";
 import { askSheet, type Asking } from "./ask";
 import { dayBar } from "./bar";
 import { stepped, undone, type Draft, type Drafts } from "./drafts";
-import { Editing, type Shown } from "./editing";
+import { Editing } from "./editing";
 import { effects } from "./effect";
 import { dayName } from "./entry";
-import { idleIn, nameOf } from "./facts";
+import { idleIn } from "./facts";
 import { Forecast } from "./forecast";
 import { mixHead } from "./head";
 import { queuePlan } from "../queue/plan";
-import { offered, type Showing } from "./offered";
+import { mixChoices, offerRows, tilesLabel, wasteOf } from "./named";
+import type { Showing } from "./offered";
 import { shareRows, type Row } from "./rows";
 import { dragged, evenly, joined, kept, keyOf, nudged, refOf, shareOf, withShare, type Part, type Ref } from "./shares";
 import { mixTools } from "./tools";
@@ -257,7 +256,7 @@ export class MixPage implements Screen {
     const elsewhere = this.drafts.elsewhere(mix.mix, mix.parts);
     this.title.textContent = mine ? ctx.word("your_day") : dayName(ctx, day);
     this.head.draw({
-      people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, mixes: this.mixes(now), mix: mix.mix, saving: this.saving,
+      people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, mixes: mixChoices(ctx, this.drafts, now), mix: mix.mix, saving: this.saving,
       undo: draft.steps.length > 0, save: this.retry !== null || now.trying().length > 0 && kept(draft.now).length > 0 && !elsewhere,
     });
     const bar = mine ? after?.bar ?? view.bar : null;
@@ -270,12 +269,12 @@ export class MixPage implements Screen {
     this.node.classList.toggle("cannot-run", now.stopped);
     this.node.classList.toggle("roomy", tiles.length <= FEW);
     this.twice.draw(elsewhere ? { saved: mix.parts, mine: draft.now } : null);
-    const label = this.label(now, tiles.length > 0);
-    const full = tiles.map((t) => this.wasted(t));
+    const label = tilesLabel(ctx, now, tiles.length > 0);
+    const full = tiles.map((t) => wasteOf(ctx, t));
     const was = draft.steps.at(-1);
     const rows = tiles.map((t, i): Row => ({ ...t, empty: t.order !== null && idle.empty[t.order]!, full: full[i] ?? null, gave: this.chosen && was && keyOf(t.ref) !== key ? Math.max(0, shareOf(was, t.ref) - t.share) : 0 }));
     const own = now.showing.kind === "mix";
-    const offers = own && kept(draft.now).length < SEVERAL ? this.offers(now) : [];
+    const offers = own && kept(draft.now).length < SEVERAL ? offerRows(now) : [];
     this.rows.draw(rows, offers, own ? idle.idle : null, label);
     this.tools.draw(now, label, offers.length > 0);
     this.plan.draw(view);
@@ -287,34 +286,6 @@ export class MixPage implements Screen {
     this.rows.node.hidden = this.tools.node.hidden = asked !== null;
     if (unanswered && !asked) noAnswer(ctx, this.said, this.head.save);
     this.said.hidden = asked !== null || this.said.textContent === "";
-  }
-
-  private offers({ view, mix, draft }: Editing): Row[] {
-    return offered(view, mix, draft.now).map((ref) => ({ ref, name: nameOf(view, mix, ref), share: 0, order: null, full: null, gone: false, finished: false, empty: false, gave: 0 }));
-  }
-
-  private wasted({ waste }: Shown): string | null {
-    if (!waste) return null;
-    return `${this.ctx.word("store_full", { item: waste.name })}, ${wastedText(this.ctx, waste)}`;
-  }
-
-  /** What the tiles are. */
-  private label({ view, showing, mix }: Editing, some: boolean): string {
-    if (showing.kind === "mix") return mix.name;
-    if (showing.kind === "add") return this.ctx.word("add");
-    const store = view.stores.find((s) => s.store === showing.store)?.name ?? "";
-    return this.ctx.word(some ? "makes" : "makes_none", { store });
-  }
-
-  /** Each mix by its name, and what sets it apart: that it can't run, isn't saved, or runs now by a rule. The new one is last. */
-  private mixes(now: Editing): { id: string; text: string }[] {
-    const { view, day } = now;
-    const { ctx } = this;
-    const says = (m: Wire["Mix"]): string[] => [
-      m.name, ...(m.retired ? [ctx.word("retired")] : []), ...(this.drafts.has(m.mix) ? [ctx.word("draft")] : []),
-      ...(m.mix === day.running && day.running !== day.active ? [ctx.word("now")] : [])];
-    const added = now.unsaved && view.mixes.length > 0 && now.given || ctx.word("new_mix");
-    return [...view.mixes.map((m) => ({ id: m.mix, text: says(m).join(" \u00b7 ") })), { id: "", text: added }];
   }
 }
 
