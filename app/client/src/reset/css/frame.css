@@ -70,11 +70,6 @@
   .panel > .question-screen:not(.wide) > .question-text { position: static; max-height: none; }
   .panel > :is(.question-screen, .waiting-screen) > .foot-bar { bottom: -1.6rem; }
 
-  /* the chronicle has what the parts over it leave, so its newest line is on screen */
-  .panel:has(.chron-all), .panel:has(.chron-all) :is(.home-screen, .tab-page, .book-screen, .book-chronicle) { display: flex; flex-direction: column; }
-  .panel:has(.chron-all) :is(.home-screen, .tab-page, .book-screen, .book-chronicle) { flex: 1 0 auto; }
-  .panel .chron-all { flex: 1 0 auto; height: 0; min-height: 14rem; }
-
   /* the rail: today's five places for the tabs, each empty until its record opens it */
   .rail > .tabs { position: static; display: grid; grid-auto-rows: minmax(2.75rem, auto); height: auto; padding: 0; border: 0; background: none; }
   .rail .tab { display: flex; justify-content: space-between; flex-wrap: nowrap; font-size: var(--t-body); }

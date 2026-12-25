@@ -1888,7 +1888,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "da1e456596d9d9f1",
+   "revision": "4e1a2721e3d38628",
    "new_page_ids": [
     "j200",
     "j201",
@@ -2655,6 +2655,30 @@
    {
     "word": "happened_empty",
     "text": "Nothing has happened yet."
+   },
+   {
+    "word": "book_next_new",
+    "text": "Next new"
+   },
+   {
+    "word": "book_days",
+    "text": "Days"
+   },
+   {
+    "word": "heading/asked",
+    "text": "Asked"
+   },
+   {
+    "word": "day_all",
+    "text": "All of day {n}"
+   },
+   {
+    "word": "heading/journal_pages",
+    "text": "Journal"
+   },
+   {
+    "word": "heading/waiting_part",
+    "text": "Waiting"
    },
    {
     "word": "heading/next_raid",

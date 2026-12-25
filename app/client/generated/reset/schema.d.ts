@@ -364,6 +364,11 @@ export interface components {
              * @description The chronicle's pages of the days the person spoke, oldest first.
              */
             day_ids: components["schemas"]["Id"][];
+            /**
+             * Day Number
+             * @description The day of a page of `happened`, by which the page names it without its lines. Null: a page of another part.
+             */
+            day_number: number | null;
         };
         /**
          * BookPart

@@ -5,6 +5,7 @@ import { changeableOn, decidedRow } from "../questions/changeable";
 import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
 import { linked, named, pageOf, whereIs } from "../talk/leads";
+import { theirDays } from "./theirdays";
 import type { BookPage, Kept, Part } from "./kept";
 
 type Line = BookPage["lines"][number];
@@ -48,7 +49,7 @@ function sketched(ctx: ScreenContext, piece: string): HTMLElement {
 }
 
 /** Under a heading of its own. */
-function under(ctx: ScreenContext, word: "decided_here" | "talked", cls: string, rows: readonly HTMLElement[]): HTMLElement {
+function under(ctx: ScreenContext, word: "asked" | "talked", cls: string, rows: readonly HTMLElement[]): HTMLElement {
   const node = el("section", "leaf-part"), list = el("div", cls);
   list.append(...rows);
   node.append(el("h3", "leaf-sub", ctx.word(`heading/${word}`)), list);
@@ -65,17 +66,22 @@ function givenOn(view: View, page: Pick<BookPage, "person" | "decided">): Given[
   return [...rows, ...theirs.filter((c) => !page.decided.some((q) => q.question === c.question))];
 }
 
-/** A day they spoke, which opens the chronicle at it. */
-function dayLink(ctx: ScreenContext, day: string, kept: Kept): HTMLElement {
-  const button = el("button", "quiet-button", kept.find(day)?.page.title ?? "");
-  button.type = "button";
-  button.dataset["page"] = day;
-  button.addEventListener("click", () => { tapFeedback(); ctx.goTo({ page: "book", id: day }); });
-  return button;
+/** An answer that is fixed, in plain text; one that can be changed is today's row. */
+function given(ctx: ScreenContext, d: Given): HTMLElement {
+  if (!("fixed" in d)) return decidedRow(ctx, d);
+  const node = el("p", "bf-ask");
+  node.append(d.paragraphs.join(" "), el("span", "", d.answers.find((a) => a.stands)?.button ?? ""));
+  return node;
 }
 
-/** `title` takes the focus, so a reader starts at the top of the page. */
-export function leaf(ctx: ScreenContext, view: View, part: Part, page: BookPage, fresh: boolean, kept: Kept): { node: HTMLElement; title: HTMLElement } {
+export interface Leaf {
+  readonly node: HTMLElement;
+  /** What on it moves with the view and not with the page. */
+  draw?(view: View): void;
+}
+
+/** The title takes the focus, so a reader starts at the top of the page. */
+export function leaf(ctx: ScreenContext, view: View, part: Part, page: BookPage, fresh: boolean, kept: Kept): Leaf {
   const node = el("article", part === "journal" ? "book-leaf hand" : "book-leaf");
   const head = el("header", "leaf-head");
   const title = el("h2", part === "notes" ? "leaf-title heard-only" : "leaf-title", page.title);   // the row of parts says it
@@ -86,13 +92,15 @@ export function leaf(ctx: ScreenContext, view: View, part: Part, page: BookPage,
   node.append(head);
   if (page.sketch !== null) node.append(sketched(ctx, page.sketch));
   node.append(...page.lines.map((l) => written(ctx, view, l)));
-  const given = givenOn(view, page);
-  if (given.length > 0) node.append(under(ctx, "decided_here", "leaf-decided", given.map((d) => decidedRow(ctx, d))));
-  if (page.day_ids.length > 0) node.append(under(ctx, "talked", "leaf-days", page.day_ids.map((d) => dayLink(ctx, d, kept))));
   if (page.gone.length > 0) {
     const gone = el("div", "book-gone");
     gone.append(...page.gone.map((s) => el("p", "", s)));
     node.append(gone);
   }
-  return { node, title };
+  const asked = givenOn(view, page);
+  if (asked.length > 0) node.append(under(ctx, "asked", "leaf-decided", asked.map((d) => given(ctx, d))));
+  if (page.person === null || page.day_ids.length === 0) return { node };
+  const days = theirDays(ctx, kept, { page: page.page, person: page.person, day_ids: page.day_ids });
+  node.append(under(ctx, "talked", "leaf-days", [days.node]));
+  return { node, draw: days.draw };
 }
