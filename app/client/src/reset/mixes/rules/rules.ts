@@ -9,7 +9,7 @@ import { found, isSet, rowHooks, rowOf, idAt, type List, type ToDay } from "./ch
 import { canMake, close, waitGroups, waitId, waitsOn } from "./rulechoices";
 import { ruleRow, type RuleRow } from "./rulerow";
 import { setRules, type Draft, type Rule } from "./ruleset";
-import { DRAFT, entries, shownOf, type Entry, type Shown } from "./shown";
+import { DRAFT, entries, nextSays, shownOf, type Entry, type Shown } from "./shown";
 
 /** api/game/requests.py, MOST_ROWS. */
 const MOST_RULES = 200;
@@ -138,7 +138,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   function withNext({ view, day }: Shown, all: Entry[]): HTMLElement[] {
     const nodes = all.map((e) => rowOf(list, e.id)!.node);
     const own = day.owner === view.days[0]!.owner;
-    if (own) queue.draw(view, true);
+    if (own) queue.draw(view, true, nextSays(ctx, { view, day }));
     if (!own || queue.node.hidden) next.remove();
     else {
       const other = all.findIndex((e) => e.rule.when?.kind === "otherwise");
