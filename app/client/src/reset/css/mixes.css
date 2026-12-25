@@ -171,6 +171,10 @@ button.to-day:hover { background: var(--raise); }
 .to-day:has(.hands-edit) { position: relative; align-content: start; }
 .to-day .hands-edit { position: absolute; top: var(--edit-top); right: 0; background: var(--raise); }
 .to-day .hands-meta { min-height: 2.4rem; padding-right: 4.5rem; }
+.to-day .hands-edit:hover { background: var(--press); }
+.to-day .offer-both:hover { background: var(--ember-hot); }
+.to-day :is(.offer-both, .hands-edit):active { transform: translateY(2px); }
+.to-day :is(.offer-both, .hands-edit):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }
 .mix-entry { --edit-top: calc(.7rem + 10px + .3rem + 4px); }
 .mix-entry:has(.hands-edit) > .to-rules { align-self: flex-start; height: 2.4rem; min-height: 2.4rem; margin: var(--edit-top) .75rem 0 .5rem; }
 .to-day .twice-strip { display: flex; height: 10px; }

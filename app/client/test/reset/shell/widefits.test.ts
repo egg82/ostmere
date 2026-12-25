@@ -44,12 +44,22 @@ p.root.querySelector("button.to-day, .to-day button")!.click();
 await wait(20);
 assert.ok(p.root.querySelector(".mix-page"));
 assert.equal(row().hidden, true);
-await tab("work");
-p.root.querySelector(".mix-page")?.querySelectorAll("button")[0]!.click();
+p.root.querySelector(".mix-page")!.querySelectorAll("button")[0]!.click();
 await wait(20);
 assert.equal(p.root.querySelector(".mix-page"), null);
 assert.equal(row().hidden, false);
 assert.equal(fakeDocument.activeElement, p.root.querySelector("button.to-day, .to-day button"));
+
+// the tabs stand beside the editor, so each of them leaves it, its own tab too
+for (const to of ["work", "book"]) {
+  p.root.querySelector("button.to-day, .to-day button")!.click();
+  await wait(20);
+  assert.ok(p.root.querySelector(".mix-page"));
+  await tab(to);
+  assert.equal(p.root.querySelector(".mix-page"), null, `${to} does nothing`);
+  assert.equal(fakeDocument.activeElement, p.root.querySelector(`.tab[data-tab="${to}"]`));
+  await tab("work");
+}
 
 // the goal is over the picture, so the editor's height doesn't lose it
 const headHeight = (): string | undefined => styles.get("--head-h");
