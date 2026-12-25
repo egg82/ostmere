@@ -74,6 +74,8 @@
 @container (max-width: 17em) {
   .work-card > .card-tap { grid-template-columns: minmax(0, 1fr); }
   .work-card > .card-tap > .card-foot { grid-area: auto / 1; justify-content: flex-start; }
+  .work-card:has(> .card-queue:not([hidden])) > .card-tap { grid-column: 1 / 3; }
+  .work-card > .card-queue { grid-area: 2 / 1 / 3 / 3; justify-self: start; }
 }
 /* greyed as a card that waits, but for its reason, which is what it is there for */
 .work-card.goal .card-title { color: var(--ink-dim); }

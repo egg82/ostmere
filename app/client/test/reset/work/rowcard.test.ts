@@ -64,6 +64,9 @@ for (const phone of [false, true]) {
   assert.deepEqual([button.hidden, button.parent!.classList.contains("work-card")], [false, true]);
 }
 assert.ok(/^ {2}\.work-card > \.card-place \{ display: none; \}/m.test(css));
+// at large text it goes under the row, which else has too few letters to a line for the job's name
+const narrow = css.slice(css.indexOf("@container (max-width: 17em) {")).split("\n}")[0]!;
+assert.ok(narrow.includes(".work-card > .card-queue { grid-area: 2 / 1 / 3 / 3;"), narrow);
 
 // a card under way that a mix feeds says beside its time left how many hours of work a day go into it (SC24)
 const rests = async (hours: number | null): Promise<string[]> => {
