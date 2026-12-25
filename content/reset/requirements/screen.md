@@ -233,7 +233,7 @@ Serves: `scene.jsonl` (`day`, `night`); `docs/decisions/clock.md`. Carried by: C
 **SC59.** Everybody in town is at the spot, in the pose and with the sprite of their first record that holds, by day and by night, each side by itself: whoever works elsewhere by day and sleeps in town is drawn there at night. Somebody who is away isn't drawn. A spot holds as many as it says. Whoever is in the scene is placed first, and when a picture's places are gone the rest aren't drawn.
 Serves: `people.jsonl`. Carried by: Living world. Checked by: a script over random players that lists everybody who shares a spot or has none, which must come back empty.
 
-**SC60.** Tapping a person in the picture says who they are, the card they are on by its name if they are on one, and why they can't be sent, and links to their page.
+**SC60.** Tapping a person in the picture says who they are, the card they are on by its name if they are on one, and why they can't be sent, and links to their page in the Book (SC52).
 Serves: `play.jsonl` (a card's label; `job` in `people.jsonl` is a writer's note); Issue UI. Carried by: `ui/town/personpage.ts`; the tap is new. Checked by: tapping five people on the phone, including two who stand close together.
 
 **SC61.** On the phone the picture shows the part of town where something is happening, and can be dragged to the rest. That is the newest open question or scene, else the newest finished build, else where the player is drawn. It never pushes the question or the goal off the first screen.
@@ -279,6 +279,9 @@ Serves: SC6, SC8, SC38. Carried by: `ui/dom.ts`, `ui/back.ts`. Checked by: one s
 
 **SC70.** Text can be made larger without anything overlapping, and no reading is timed.
 Serves: a story told in this many words. Carried by: the root text size in `css/tokens.css`. Checked by: the late save at twice the text size.
+
+**SC79.** Notifications are off until the player turns one on, in the settings beside "Another device", with today's words and choices. There are three kinds, as today: after an absence the player picks, when the hands are free, and when something new happens. The settings list only the kinds that work, and the switch waits for the first alone. A device that had a kind on in the old game keeps it, and one that isn't built yet stays quiet until it is. What a notification says is true at any point of the story and tells nothing from the save. One note, `reminders_mention`, points at the setting. It is shown once to an account, and never to one that saw today's mention or has a notification on.
+Serves: `reminders_mention`. Carried by: `app/ashfall_app/reminders/`, the settings. Checked by: one device through off, on, one absence and back, with one notification sent.
 
 ## What the sheets left open, and the ruling
 
