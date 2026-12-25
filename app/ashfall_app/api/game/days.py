@@ -4,8 +4,7 @@ from typing import Annotated, Literal
 from pydantic import Field, field_validator
 
 from ...game.actions import OrderList
-from .base import Amount, At, Counted, HandSeconds, Id, Rate, Share, Thing, Units, Wire, Words
-from .waits import NeedIs, OnStore, When
+from .base import At, Counted, HandSeconds, Id, Rate, Share, Thing, Units, Wire, Words
 
 
 class CardPart(Wire):
@@ -35,6 +34,57 @@ class Mix(Wire):
     parts: list[Part]
     retired: Thing | None
     """A card in it that is gone: the mix is greyed and names it."""
+
+
+class AmountMark(Wire):
+    kind: Literal["units"]
+    units: Units
+
+
+class ShareMark(Wire):
+    kind: Literal["share"]
+    share: Share
+
+
+type Mark = Annotated[AmountMark | ShareMark, Field(discriminator="kind")]
+
+
+class OnStore(Wire):
+    """Holds once the store is over, or under, `comes_on`, and goes on holding until it is back at `lets_go`; never nearer than one thing past `comes_on`."""
+
+    kind: Literal["store"]
+    store: Id
+    over: bool
+    comes_on: Mark
+    lets_go: Mark
+    name: Words | None = None
+    """The store's, which may not be on screen. Every rule that is shown has it; one that is sent has none."""
+
+
+class SeasonIs(Wire):
+    kind: Literal["season"]
+    season_id: Id
+    name: Words | None = None
+    """The season's, as a store's is: shown with the rule and never sent. Null when shown: the game has no word for it."""
+
+
+class NeedIs(Wire):
+    """Holds while the need does, from its own level to its own end."""
+
+    kind: Literal["need"]
+    need: Id
+    """As in RuleNeed and Felt."""
+    name: Words | None = None
+    """The need's, as a season's is: shown with the rule and never sent."""
+
+
+class Otherwise(Wire):
+    """Always holds."""
+
+    kind: Literal["otherwise"]
+
+
+type When = Annotated[OnStore | SeasonIs | NeedIs | Otherwise, Field(discriminator="kind")]
 
 
 class MixRule(Wire):
@@ -241,12 +291,3 @@ class OrderRows(Wire):
 
     which: OrderList
     things: list[Thing]
-
-
-class Bill(Wire):
-    line: Id
-    name: Words
-    costs: list[Amount]
-    work: HandSeconds
-    unpaid: bool
-    """It can be paid on any day."""

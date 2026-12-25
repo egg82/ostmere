@@ -7,8 +7,7 @@ from pydantic import Field, field_validator
 from ...game.actions import OrderList
 from ...game.calendar import DAY
 from .base import Id, SceneId, Share, Wire, Words
-from .days import Part, Queued, Rule, TapRule
-from .waits import NeedIs, OnStore, SeasonIs
+from .days import NeedIs, Part, Queued, Rule, OnStore, SeasonIs, TapRule
 
 MOST_PEOPLE = 64
 MOST_ROWS = 200

@@ -4,7 +4,7 @@ from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ...game.screen import BillView, DayBar
 from ...game.work import CardShare, DayView, Mix, Named, AmountMark, Mark, NeedIs, OnStore, Otherwise, QueueRow, RuleKind, SeasonIs
-from . import around, days, waits
+from . import around, days
 from .names import Names
 
 
@@ -24,26 +24,26 @@ def mix(n: Names, m: Mix, retired: CardId | None, finished: frozenset[CardId]) -
     )
 
 
-def _mark(m: Mark) -> waits.Mark:
+def _mark(m: Mark) -> days.Mark:
     if isinstance(m, AmountMark):
-        return waits.AmountMark(kind="units", units=m.units)
-    return waits.ShareMark(kind="share", share=m.share_bp)
+        return days.AmountMark(kind="units", units=m.units)
+    return days.ShareMark(kind="share", share=m.share_bp)
 
 
-def _on_store(n: Names, k: OnStore) -> waits.OnStore:
-    return waits.OnStore(kind="store", store=k.store, over=k.over, comes_on=_mark(k.at), lets_go=_mark(k.until), name=n(Named.STORE, k.store))
+def _on_store(n: Names, k: OnStore) -> days.OnStore:
+    return days.OnStore(kind="store", store=k.store, over=k.over, comes_on=_mark(k.at), lets_go=_mark(k.until), name=n(Named.STORE, k.store))
 
 
-def _when(n: Names, k: RuleKind) -> waits.When:
+def _when(n: Names, k: RuleKind) -> days.When:
     match k:
         case OnStore():
             return _on_store(n, k)
         case SeasonIs(season):
-            return waits.SeasonIs(kind="season", season_id=season, name=n.maybe(Named.SEASON, season))
+            return days.SeasonIs(kind="season", season_id=season, name=n.maybe(Named.SEASON, season))
         case NeedIs(state):
-            return waits.NeedIs(kind="need", need=state, name=n.maybe(Named.FELT, state))
+            return days.NeedIs(kind="need", need=state, name=n.maybe(Named.FELT, state))
         case Otherwise():
-            return waits.Otherwise(kind="otherwise")
+            return days.Otherwise(kind="otherwise")
 
 
 def _rule(n: Names, r: Rule) -> days.MixRule | days.TapRule:
@@ -82,4 +82,4 @@ def day(n: Names, d: DayView) -> days.Day:
 
 def bill(n: Names, b: BillView) -> around.BillCard:
     return around.BillCard(due_at=b.due_at, rows=[
-        days.Bill(line=r.line, name=n(Named.BILL, r.line), costs=n.amounts(r.price), work=r.hours, unpaid=r.unpaid) for r in b.rows])
+        around.Bill(line=r.line, name=n(Named.BILL, r.line), costs=n.amounts(r.price), work=r.hours, unpaid=r.unpaid) for r in b.rows])
