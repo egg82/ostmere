@@ -1,11 +1,10 @@
 // A new rule (SC75): a store, a side of a level, where it lets go and what it does, put in before the "otherwise" rule.
-// Its levels are percents: the first two stores hold 200.
+// Its levels are percents, and are sent as shares: the first two stores hold 200.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
 import { changed, page, wait, type Page } from "../page";
 
-const Q = 3_600_000;
 const WET: Wire["Day"]["rules"][number] = { kind: "mix", when: { kind: "season", season_id: "wet", name: "The long wet" }, mix: "m1" };
 const OTHER: Wire["Day"]["rules"][number] = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
 const bareWet = { ...WET, when: { ...WET.when, name: null } };
@@ -34,7 +33,7 @@ const added = async (p: Page): Promise<unknown[]> => {
 };
 const all = (rules: unknown[]): unknown => [{ kind: "set_rules", owner: "player", rules }];
 const stored = (over: boolean, level: number, until: number, store: string): object =>
-  ({ kind: "store", store, name: null, over, level_units: level * Q, until_units: until * Q });
+  ({ kind: "share", store, name: null, over, share: level * 100, until_share: until * 100 });
 
 const p = await opened([WET, OTHER]);
 const view = p.held.view!;
@@ -49,7 +48,7 @@ put(p, ".rule-level", "80");
 assert.deepEqual(levels(p), ["80", "80"], "it never lets go before it starts");
 put(p, ".rule-level", "1");
 put(p, ".rule-until", "2");
-assert.deepEqual(await added(p), all([bareWet, { kind: "mix", when: stored(false, 2, 4, first!), mix: view.mixes[0]!.mix }, OTHER]));
+assert.deepEqual(await added(p), all([bareWet, { kind: "mix", when: stored(false, 1, 2, first!), mix: view.mixes[0]!.mix }, OTHER]));
 assert.equal(p.root.querySelector(".rule-add"), null, "the form is put away");
 
 // a card to tap, the other store, the other side: the two levels stay in order
@@ -59,7 +58,7 @@ put(p, ".rule-level", "1");
 put(p, ".rule-until", "2");
 put(p, ".rule-side", "over");
 put(p, ".rule-use", "tap c01");
-assert.deepEqual(await added(p), all([bareWet, { kind: "tap", when: stored(true, 2, 2, second!), card: "c01", name: null }, OTHER]));
+assert.deepEqual(await added(p), all([bareWet, { kind: "tap", when: stored(true, 1, 1, second!), card: "c01", name: null }, OTHER]));
 
 press(one(p, ".rule-make"));
 assert.equal(Reflect.get(one(p, ".rule-level"), "value"), "100", "a new form starts afresh, on the side last picked");
@@ -70,17 +69,20 @@ assert.equal(p.root.querySelector(".rule-add"), null);
 const none = await opened([]);
 press(one(none, ".rule-make"));
 press(one(none, ".level-more"));
-assert.deepEqual(await added(none), all([{ kind: "mix", when: stored(false, 60, 150, first!), mix: view.mixes[0]!.mix }]));
+assert.deepEqual(await added(none), all([{ kind: "mix", when: stored(false, 30, 75, first!), mix: view.mixes[0]!.mix }]));
 
-// a store with no limit has no percent: its levels are items, a step is one, and nothing is set at first
+// full is all of it: the server has it come on there
+const whole = await opened([]);
+press(one(whole, ".rule-make"));
+put(whole, ".rule-side", "over");
+assert.deepEqual(await added(whole), all([{ kind: "mix", when: stored(true, 100, 50, first!), mix: view.mixes[0]!.mix }]));
+
+// a store with no limit has no percent, and isn't offered
 const loose = await opened([]);
-loose.held.view!.stores.forEach((s) => { s.cap = null; });
+loose.held.view!.stores[0]!.cap = null;
 press(one(loose, ".rule-make"));
-assert.equal(one(loose, ".rule-add").getAttribute("aria-disabled"), "true");
-assert.deepEqual(await added(loose), [], "no level, no rule");
-for (const _ of [1, 2]) press(one(loose, ".level-more"));
-assert.equal(one(loose, ".rule-amount").hidden, true);
-assert.deepEqual(await added(loose), all([{ kind: "mix", when: stored(false, 2, 2, first!), mix: view.mixes[0]!.mix }]));
+const offered = one(loose, ".rule-store").querySelectorAll("option").map((o) => Reflect.get(o, "value"));
+assert.ok(!offered.includes(first!) && offered.includes(second!));
 
 // no room: the line says so, and nothing is offered
 const full = await opened(Array.from({ length: 200 }, () => OTHER));

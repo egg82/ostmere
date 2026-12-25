@@ -1,10 +1,10 @@
 // One rule of the list, one line: what it says, with a store's two levels set in place and its mix a button that opens it, whether it is the one on, and the handle that moves it and takes it out.
 import { el, setText, tapFeedback } from "../../../ui/dom";
 import type { ScreenContext } from "../../shell/screen";
-import { withLevel, type Cap, type Pair } from "./level";
+import { sharesOf, withLevel, type Cap, type Pair } from "./level";
 import { levelField } from "./levelfield";
 import { ruleMenu } from "./rulemenu";
-import type { Rule, StoreRule } from "./ruleset";
+import { onStore, type Rule, type ShareRule } from "./ruleset";
 
 export interface RuleShown {
   rules: readonly Rule[];
@@ -46,7 +46,7 @@ export function ruleRow(ctx: ScreenContext, { send, busy }: Sends, open: ((mix: 
   const text = el("div", "rule-text");
   let now: RuleShown = { rules: [], at: 0, line: "", shape: "", mix: "", cap: null, passed: null, on: false };
   /** The levels as stepped or typed, until the server's list has them. */
-  let ahead: StoreRule | null = null;
+  let ahead: ShareRule | null = null;
   let timer = 0;
   const menu = ruleMenu(() => now, (...asked) => { void send(...asked); });
   let drawn = "";
@@ -60,7 +60,8 @@ export function ruleRow(ctx: ScreenContext, { send, busy }: Sends, open: ((mix: 
   }
   const drawLevels = (): void => {
     const { when } = now.rules[now.at]!;
-    if (when.kind === "store") levels.draw({ when: ahead ?? when, cap: now.cap, line: now.line });
+    const pair = ahead ?? (onStore(when) ? sharesOf(when, now.cap) : null);
+    if (onStore(when) && pair) levels.draw({ pair, cap: now.cap, line: now.line, store: when.name ?? "" });
   };
   const settle = (): void => {
     if (busy()) { timer = window.setTimeout(settle, SETTLES); return; }
@@ -72,8 +73,9 @@ export function ruleRow(ctx: ScreenContext, { send, busy }: Sends, open: ((mix: 
   };
   const levels = levelFields(ctx, (which, to, stepped) => {
     const { when } = now.rules[now.at]!;
-    if (to === null || when.kind !== "store") return;
-    ahead = withLevel(ahead ?? when, which, to, now.cap);
+    const pair = ahead ?? (onStore(when) ? sharesOf(when, now.cap) : null);
+    if (to === null || !onStore(when) || !pair) return;
+    ahead = { kind: "share", store: when.store, over: when.over, name: when.name, ...withLevel(pair, when.over, which, to) };
     drawLevels();
     window.clearTimeout(timer);
     if (stepped) timer = window.setTimeout(settle, SETTLES);
@@ -104,15 +106,15 @@ export function ruleRow(ctx: ScreenContext, { send, busy }: Sends, open: ((mix: 
   };
 }
 
-interface LevelsShown { when: StoreRule; cap: Cap; line: string }
+interface LevelsShown { pair: Pair; cap: Cap; line: string; store: string }
 
 function levelFields(ctx: ScreenContext, set: (which: keyof Pair, to: number | null, stepped: boolean) => void): { nodes: HTMLElement[]; draw(shown: LevelsShown): void } {
-  const fields = ([["level_units", "rule_when", "rule-level"], ["until_units", "rule_until", "rule-until"]] as const).map(([which, word, className]) =>
+  const fields = ([["share", "rule_when", "rule-level"], ["until_share", "rule_until", "rule-until"]] as const).map(([which, word, className]) =>
     ({ which, word, field: levelField(ctx, className, (to, stepped) => { set(which, to, stepped); }) }));
   return {
     nodes: fields.map((f) => f.field.node),
-    draw: ({ when, cap, line }) => {
-      for (const { which, word, field } of fields) field.draw({ level: when[which], cap, label: `${ctx.word(`heading/${word}`)}: ${line}`, store: when.name ?? "" });
+    draw: ({ pair, cap, line, store }) => {
+      for (const { which, word, field } of fields) field.draw({ share: pair[which], cap, label: `${ctx.word(`heading/${word}`)}: ${line}`, store });
     },
   };
 }

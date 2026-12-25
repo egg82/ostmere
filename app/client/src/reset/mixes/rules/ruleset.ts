@@ -3,18 +3,13 @@ import type { Wire } from "../../../api/reset";
 import type { Action } from "../../shell/actions";
 
 export type Rule = Wire["Day"]["rules"][number];
-export type StoreRule = Extract<Rule["when"], { kind: "store" }>;
+export type ShareRule = Extract<Rule["when"], { kind: "share" }>;
+/** A rule on a store. Only a save from before shares has amounts. */
+export type StoreRule = ShareRule | Extract<Rule["when"], { kind: "store" }>;
+export const onStore = (when: Rule["when"]): when is StoreRule => when.kind === "share" || when.kind === "store";
 
 /** Every way to the rules is shut until their tab opens. */
 export const rulesOpen = (view: Wire["View"]): boolean => view.screens.some((s) => s.screen === "rules");
-
-export const UNITS_PER_ITEM = 3_600_000;
-
-/** A level as typed, in engine units. Null: it isn't a number of items. */
-export function units(typed: string): number | null {
-  const s = typed.trim().replace(",", ".");
-  return /^\d+(\.\d+)?$/.test(s) ? Math.round(Number(s) * UNITS_PER_ITEM) : null;
-}
 
 /** The server takes no rule with a name in it (api/game/requests.py, SetRules). */
 const unnamed = (rule: Rule): Rule => {
@@ -31,11 +26,4 @@ export function moved(rules: readonly Rule[], at: number, by: -1 | 1): Rule[] | 
   const next = [...rules];
   [next[at], next[to]] = [next[to]!, next[at]!];
   return next;
-}
-
-/** A store's rule with one of its two levels set. Where it lets go is never on the wrong side of where it starts: the other follows. */
-export function leveled(when: StoreRule, which: "level_units" | "until_units", to: number): StoreRule {
-  const next = { ...when, [which]: to };
-  const crossed = when.over ? next.until_units > next.level_units : next.until_units < next.level_units;
-  return crossed ? { ...next, level_units: to, until_units: to } : next;
 }

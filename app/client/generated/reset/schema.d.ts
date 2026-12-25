@@ -2088,6 +2088,27 @@ export interface components {
             name: components["schemas"]["Words"];
             level_units: components["schemas"]["Units"];
         };
+        /**
+         * StoreShares
+         * @description Holds once the store is over, or under, `share` of what it has room for at that moment, and goes on holding until it is back at `until_share`.
+         */
+        StoreShares: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "share";
+            store: components["schemas"]["Id"];
+            /** Over */
+            over: boolean;
+            share: components["schemas"]["Share"];
+            until_share: components["schemas"]["Share"];
+            /**
+             * @description As a store's level has it.
+             * @default null
+             */
+            name: components["schemas"]["Words"] | null;
+        };
         /** StoreUntil */
         StoreUntil: {
             /**
@@ -2181,7 +2202,7 @@ export interface components {
              * @enum {string}
              */
             kind: "tap";
-            /** @description A store's level. No other kind is taken. */
+            /** @description A store's level, as an amount or a share. No other kind is taken. */
             when: components["schemas"]["When"];
             card: components["schemas"]["Id"];
             /**
@@ -2347,7 +2368,7 @@ export interface components {
             card: components["schemas"]["Id"];
             wasted: components["schemas"]["Rate"];
         };
-        When: components["schemas"]["StoreLevel"] | components["schemas"]["SeasonIs"] | components["schemas"]["Otherwise"];
+        When: components["schemas"]["StoreLevel"] | components["schemas"]["StoreShares"] | components["schemas"]["SeasonIs"] | components["schemas"]["Otherwise"];
         /**
          * Why
          * @enum {string}

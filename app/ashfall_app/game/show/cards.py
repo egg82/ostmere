@@ -20,9 +20,10 @@ from ...economy.hands.people import could_work
 from ...economy.hands.times import round_now, times_done
 from ...economy.limits.floors import floor, spare
 from ...economy.limits.pools import left_standing
+from ...economy.limits.rule_lines import lines
 from ...economy.settling.spans import reaches
 from ...economy.stages import by_level, goes, mixable, reached, under_way
-from ...economy.state import CardState, Day, StoreLevel
+from ...economy.state import CardState, Day, OnStore
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
@@ -101,8 +102,8 @@ def _there(d: Desk, store: StoreId, takes: int) -> int | None:
     if cap is not None and need > cap:
         return None
     day = town.economy.days.get(PLAYER, Day(None))
-    on = [rule.when for i, rule in enumerate(day.rules) if i in day.on]
-    if any(isinstance(w, StoreLevel) and w.store == store and not w.over and w.until < need for w in on):
+    on = [(rule, rule.when) for i, rule in enumerate(day.rules) if i in day.on]
+    if any(isinstance(w, OnStore) and w.store == store and not w.over and lines(town, rule, w)[1] < need for rule, w in on):
         return None
     return reaches(d.at.table.rates.get(store, Fraction(0)), d.save.economy.time, takes - spare(town, store))
 

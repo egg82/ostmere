@@ -4,9 +4,9 @@ import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
 import { realStores } from "../../shell/parts";
 import type { ScreenContext, View } from "../../shell/screen";
 import type { WordId } from "../../shell/words";
-import { capOf, firstLevels, rescaled, withLevel, type Cap, type Pair } from "./level";
+import { capOf, firstLevels, withLevel, type Cap, type Pair } from "./level";
 import { levelField } from "./levelfield";
-import type { Rule, StoreRule } from "./ruleset";
+import type { Rule, ShareRule } from "./ruleset";
 
 /** api/game/requests.py, MOST_ROWS. */
 const MOST_RULES = 200;
@@ -19,7 +19,10 @@ function uses(view: View, day: Wire["Day"]): Choice[] {
   return [...view.mixes.map((m) => ({ value: `mix ${m.mix}`, text: m.name })), ...taps.map((c) => ({ value: `tap ${c.card}`, text: c.name }))];
 }
 
-export const canMake = (view: View, day: Wire["Day"]): boolean => realStores(view).length > 0 && uses(view, day).length > 0;
+/** A store with no limit has nothing to take a part of. */
+const limited = (view: View): ReturnType<typeof realStores> => realStores(view).filter((s) => capOf(view, s.store) !== null);
+
+export const canMake = (view: View, day: Wire["Day"]): boolean => limited(view).length > 0 && uses(view, day).length > 0;
 
 /** The list with the new rule in it: after an "otherwise" rule it would never hold. */
 function placed(rules: readonly Rule[], rule: Rule): Rule[] {
@@ -54,24 +57,18 @@ function picker(className: string, changed: () => void, says = el("b")): Picker 
   };
 }
 
-interface Levels { nodes: HTMLElement[]; draw(over: boolean, cap: Cap, store: string): void; read(): Pair | null; clear(): void }
+interface Levels { nodes: HTMLElement[]; draw(over: boolean, cap: Cap, store: string): void; read(): Pair; clear(): void }
 
-/** The two levels, kept in order (leveled). They start as today's do, or with no limit to take a part of, as nothing. */
+/** The two levels, kept in order (withLevel). They start as today's do, on either side, until one is set. */
 function levelPair(ctx: ScreenContext, changed: () => void): Levels {
-  let held: Pair | null = null;
   let over = false;
-  let cap: Cap = null;
+  let held = firstLevels(over);
   let touched = false;
-  const set = (which: keyof Pair, to: number): void => {
-    const from: StoreRule = { kind: "store", store: "", name: null, over, ...(held ?? { level_units: to, until_units: to }) };
-    const { level_units, until_units } = withLevel(from, which, to, cap);
-    held = { level_units, until_units };
-  };
-  const fields = ([["level_units", "heading/rule_when", "rule-level"], ["until_units", "heading/rule_until", "rule-until"]] as const).map(([which, word, className]) => {
+  const fields = ([["share", "heading/rule_when", "rule-level"], ["until_share", "heading/rule_until", "rule-until"]] as const).map(([which, word, className]) => {
     const node = el("div", "rule-field");
-    const says = el("b", which === "level_units" ? "heard-only" : "");
+    const says = el("b", which === "share" ? "heard-only" : "");
     const field = levelField(ctx, className, (to) => {
-      if (to !== null) { set(which, to); touched = true; }
+      if (to !== null) { held = withLevel(held, over, which, to); touched = true; }
       changed();
     });
     node.append(says, field.node);
@@ -80,19 +77,15 @@ function levelPair(ctx: ScreenContext, changed: () => void): Levels {
   return {
     nodes: fields.map((f) => f.node),
     read: () => held,
-    clear: () => { held = null; touched = false; },
-    draw: (side, limit, store) => {
-      if (limit !== cap) held = held && limit !== null && cap !== null ? rescaled(held, over, cap, limit) : null;
-      cap = limit;
+    clear: () => { held = firstLevels(over); touched = false; },
+    draw: (side, cap, store) => {
       if (over !== side) {
         over = side;
-        if (held && touched) set("level_units", held.level_units);
-        else held = null;
+        held = touched ? withLevel(held, over, "share", held.share) : firstLevels(over);
       }
-      if (cap !== null) held ??= firstLevels(over, cap);
       for (const { which, word, says, field } of fields) {
         setText(says, ctx.word(word));
-        field.draw({ level: held?.[which] ?? null, cap, label: ctx.word(word), store });
+        field.draw({ share: held[which], cap, label: ctx.word(word), store });
       }
     },
   };
@@ -126,10 +119,9 @@ export function newRule(ctx: ScreenContext, send: (rules: Rule[], focus: number)
   open.addEventListener("click", () => { tapFeedback(); shown = true; redraw(); });
   back.addEventListener("click", () => { tapFeedback(); close(); });
   add.addEventListener("click", () => {
-    const set = levels.read();
-    if (!now || !set) return;
+    if (!now) return;
     const [kind, id] = use.value().split(" ") as ["mix" | "tap", string];
-    const when: StoreRule = { kind: "store", store: store.value(), name: null, over: side.value() === "over", ...set };
+    const when: ShareRule = { kind: "share", store: store.value(), name: null, over: side.value() === "over", ...levels.read() };
     tapFeedback();
     const rule: Rule = kind === "mix" ? { kind, when, mix: id } : { kind, when, card: id, name: null };
     const next = placed(now.day.rules, rule);
@@ -144,12 +136,11 @@ export function newRule(ctx: ScreenContext, send: (rules: Rule[], focus: number)
     if (!room) { setText(full, ctx.word("rules_full")); return; }
     if (!shown) { setText(open, ctx.word("new_rule")); return; }
     setText(how, ctx.word("rules_how"));
-    store.draw(ctx.word("heading/rule_when"), realStores(view).map((s) => ({ value: s.store, text: s.name })));
+    store.draw(ctx.word("heading/rule_when"), limited(view).map((s) => ({ value: s.store, text: s.name })));
     side.draw(ctx.word("heading/rule_when"), [{ value: "under", text: ctx.word("rule_falls") }, { value: "over", text: ctx.word("rule_reaches") }]);
     levels.draw(side.value() === "over", capOf(view, store.value()), view.stores.find((s) => s.store === store.value())?.name ?? "");
     use.draw(ctx.word("heading/rule_run"), uses(view, day));
     setText(add, ctx.word("add"));
-    add.setAttribute("aria-disabled", String(levels.read() === null));
     setText(back, ctx.word("back"));
   }
   return { node, draw, close, focus: () => { open.focus(); } };

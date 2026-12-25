@@ -48,6 +48,18 @@ class StoreLevel(Wire):
     """The store's, which may not be on screen. Every rule that is shown has it; one that is sent has none."""
 
 
+class StoreShares(Wire):
+    """Holds once the store is over, or under, `share` of what it has room for at that moment, and goes on holding until it is back at `until_share`."""
+
+    kind: Literal["share"]
+    store: Id
+    over: bool
+    share: Share
+    until_share: Share
+    name: Words | None = None
+    """As a store's level has it."""
+
+
 class SeasonIs(Wire):
     kind: Literal["season"]
     season_id: Id
@@ -61,7 +73,7 @@ class Otherwise(Wire):
     kind: Literal["otherwise"]
 
 
-type When = Annotated[StoreLevel | SeasonIs | Otherwise, Field(discriminator="kind")]
+type When = Annotated[StoreLevel | StoreShares | SeasonIs | Otherwise, Field(discriminator="kind")]
 
 
 class MixRule(Wire):
@@ -77,7 +89,7 @@ class TapRule(Wire):
 
     kind: Literal["tap"]
     when: When
-    """A store's level. No other kind is taken."""
+    """A store's level, as an amount or a share. No other kind is taken."""
     card: Id
     name: Words | None = None
     """The card's, which may not be on screen. Every rule that is shown has it; one that is sent has none."""
@@ -85,7 +97,7 @@ class TapRule(Wire):
     @field_validator("when")
     @classmethod
     def _a_stores_level(cls, when: When) -> When:
-        if not isinstance(when, StoreLevel):
+        if not isinstance(when, StoreLevel | StoreShares):
             raise ValueError("a rule that taps holds by a store's level")
         return when
 
