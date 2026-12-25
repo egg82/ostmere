@@ -155,6 +155,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 | `journal` | each once, when it becomes true |
 | `screen` | each once, as a note on screen |
 | `person:<person>` | what the player knows of them, on their page in the Book, a `seq` for each thing known, the first at the top; it stands while a version holds. It was told or shown by a scene, stays true whatever comes later, and is always `telling` |
+| `long_work:<row>` | one row of the town's long work, at the top of the Book's part "Done": `dead`, `paper`, `road`, `record` and `north`, in that order. The latest stretch's lines are looked at first, in file order, and the first whose `when` holds stands, read live. If none of them holds, the stretch before's are looked at, and so on; a row with none isn't there. It says only what somebody in town could say, and is always `telling` |
 | `raid` | one a raid on the road, and one for all the raids on the closed gate since the player last looked in, when somebody next looks in, from the latest stretch with one that holds. Of several that hold there, it is the one said least often, the first in order. Only the real game has raids, so `play` never speaks these |
 | `return` | the coming-home scene: an opener, what was finished while the player was away (`built:<card>`; nothing if nothing was), then what is waiting |
 

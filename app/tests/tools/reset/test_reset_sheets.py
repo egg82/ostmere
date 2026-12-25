@@ -756,6 +756,20 @@ def test_what_is_known_of_somebody_comes_to_their_page_once_and_again_when_it_ch
     assert any("known.nobody plays nowhere" in x for x in check.problems([sheet]))
 
 
+def test_a_row_of_the_long_work_is_the_latest_stretchs_line_that_holds() -> None:
+    sheet, later = only_scenes(scene("a"), scene("b", "seen:a")), copy.deepcopy(SHEETS[0])
+    without(sheet, "long_work:dead")
+    later.records.update({kind: [] for kind in later.records})
+    sheet["lines"].append({**words("row.first", "long_work:dead"), "when": "seen:a", "silent": True})
+    later["lines"].append({**words("row.then", "long_work:dead"), "when": "seen:b", "silent": True})
+    assert not any("row." in x or "long_work" in x for x in check.problems([sheet, later]))
+    run = Run()
+    pages = [play(run, [], 0, [sheet, later]) for _ in range(3)]
+    assert [("Now row.first" in p, "Now row.then" in p) for p in pages] == [(True, False), (False, True), (False, False)]
+    sheet["lines"].append(words("row.nowhere", "long_work:nothing"))
+    assert any("row.nowhere plays nowhere" in x for x in check.problems([sheet]))
+
+
 def test_a_visit_with_a_scene_keeps_a_line_of_chatter_for_the_next() -> None:
     def said(ready: int) -> list[int]:
         """How many lines of chatter each of three visits says, the first of them with a scene."""

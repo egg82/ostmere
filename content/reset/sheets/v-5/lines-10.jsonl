@@ -123,3 +123,5 @@
 {"id": "clear_in.14.shut", "in": "clear_in", "seq": 14, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true, "sets": {"house_read": "shut"}}
 {"id": "last_dance.9.broke", "in": "last_dance", "seq": 9, "who": "telling", "when": "strings_now=last & walter_is=town", "silent": true, "text": "", "from": "new", "sets": {"string_broke": true}}
 {"id": "last_dance.9.n", "in": "last_dance", "seq": 9, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "long.dead.v-5", "in": "long_work:dead", "seq": 1, "who": "telling", "when": "done:roll_pages", "text": "A written list of our dead: the roll's first pages are finished.", "from": "new"}
+{"id": "long.dead.v-5.v2", "in": "long_work:dead", "seq": 1, "who": "telling", "when": "stage:roll_pages>=1", "text": "A written list of our dead: the roll's first pages are begun.", "from": "new", "silent": true}

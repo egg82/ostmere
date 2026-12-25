@@ -139,7 +139,7 @@
 {"id": "B33.5", "in": "B33", "seq": 5, "who": "telling", "when": "always", "text": "They put the paper down on the table. There's a row of small shapes on it like writing, copied with a lot of care. Kate pulls it over to her.", "from": "new"}
 {"id": "B33.6", "in": "B33", "seq": 6, "who": "kate", "when": "always", "text": "These letters you've copied, are they a place? They are, it's the name of a place, and I've never heard of it. Where did you...", "from": "path"}
 {"id": "B33.7", "in": "B33", "seq": 7, "who": "telling", "when": "always", "text": "Sorrel pulls their sleeve down over their wrist. Kate doesn't finish the question.", "from": "new"}
-{"id": "B33.8", "in": "B33", "seq": 8, "who": "telling", "when": "always", "text": "There's a new page in the Book. It's the town's long work, and it has three rows.", "from": "new"}
+{"id": "B33.8", "in": "B33", "seq": 8, "who": "telling", "when": "always", "text": "The town's long work is in the Book now. There are three things in it.", "from": "new"}
 {"id": "B33.9", "in": "B33", "seq": 9, "who": "telling", "when": "chronicle & names_book", "text": "A written list of our dead: begun, with the school town's names book to show how it's done.", "from": "new"}
 {"id": "B33.9.v2", "in": "B33", "seq": 9, "who": "telling", "when": "chronicle", "text": "A written list of our dead: begun.", "from": "new"}
 {"id": "B33.9.v3", "in": "B33", "seq": 9, "who": "telling", "when": "always", "text": "A written list of our dead: not begun.", "from": "new"}
@@ -149,7 +149,9 @@
 {"id": "B33.10.v4", "in": "B33", "seq": 10, "who": "telling", "when": "old_paper", "text": "The old paper: sorted, and not read yet.", "from": "new"}
 {"id": "B33.10.v5", "in": "B33", "seq": 10, "who": "telling", "when": "reading", "text": "The old paper: there's only what the books were wrapped in, and that's being read.", "from": "new"}
 {"id": "B33.10.v6", "in": "B33", "seq": 10, "who": "telling", "when": "always", "text": "The old paper: there's only what the books were wrapped in, and it's been sorted.", "from": "new"}
-{"id": "B33.11", "in": "B33", "seq": 11, "who": "telling", "when": "stage:deep_walk>=1", "text": "The road below: walked, and not to the end.", "from": "new"}
+{"id": "B33.11", "in": "B33", "seq": 11, "who": "telling", "when": "done:deep_walk", "text": "The road below: walked, and not to the end.", "from": "new"}
+{"id": "B33.11.v3", "in": "B33", "seq": 11, "who": "telling", "when": "stage:deep_walk>=1", "text": "The road below: the first party's down there, and not home yet.", "from": "new"}
+{"id": "B33.11.v4", "in": "B33", "seq": 11, "who": "telling", "when": "lewis_went", "text": "The road below: Lewis has been down by himself for red ore, and that's all.", "from": "new"}
 {"id": "B33.11.v2", "in": "B33", "seq": 11, "who": "telling", "when": "always", "text": "The road below: nobody has walked it yet.", "from": "new"}
 {"id": "card_kate_not_yet", "in": "card:ask_kate", "seq": 1, "who": "kate", "when": "always", "text": "Not yet. I can read the name on Sorrel's paper, but I'd only be guessing where it is.", "from": "path"}
 {"id": "card_read_told", "in": "card:o_read", "seq": 1, "who": "telling", "when": "old_paper", "text": "They can read one pile at a time. You can change it later, for {d} days of sorting. Whatever they read first will matter later on.", "from": "new", "fills": {"d": {"from": "cost:o_read.roads.scribes_days", "example": "three"}}}

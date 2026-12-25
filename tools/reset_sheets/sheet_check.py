@@ -10,7 +10,9 @@ import sheet_conditions as conditions
 import sheet_crews as crews
 from sheet_model import Record, Sheet, change_of, greys_of, settings_of, value_cases
 
-SLOTS = ("chatter", "return", "goal", "nag", "journal", "screen", "raid")
+LONG_WORK = ("dead", "paper", "road", "record", "north")
+"""The rows of the town's long work, in the order the Book has them."""
+SLOTS = ("chatter", "return", "goal", "nag", "journal", "screen", "raid", *(f"long_work:{row}" for row in LONG_WORK))
 CONDITIONAL = ("beats", "offers", "play", "lines", "people", "scene", "screen", "rates")
 NOBODY = ("telling", "journal")
 

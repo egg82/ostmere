@@ -34,3 +34,4 @@
 {"id": "journal.v6.9861.v3", "in": "journal", "seq": 9861, "who": "journal", "when": "seen:B53 & anybody_in & francisca_is=town & !no_meal", "text": "I carried the water in for supper. There weren't enough places, so I ate mine standing up. I washed the bowls afterwards, and Francisca dried them.", "from": "new"}
 {"id": "journal.v6.9861.silent", "in": "journal", "seq": 9861, "who": "journal", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "raid.v6.9860", "in": "raid", "seq": 9860, "who": "telling", "when": "seen:first_morning & !o_first_job", "text": "Raiders stopped a cart on its way home last night. They took the flour, and they gave the driver his hat back.", "from": "new", "silent": true}
+{"id": "long.dead.v-6", "in": "long_work:dead", "seq": 1, "who": "telling", "when": "seen:table_opens", "text": "A written list of our dead: it's the roll now, and people have begun bringing names to it.", "from": "new", "silent": true}
