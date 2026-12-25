@@ -19,7 +19,8 @@ from ..stores import MEAT, SHARE_A_CELLAR, Town, acts, amount_in, cellar_room, o
 
 A_RAID = 1_000_000
 """RaidState.due_part, once a raid is due."""
-TOWN = PlaceId("town")
+TOWN, ROAD = PlaceId("town"), PlaceId("road")
+"""ROAD is in RaidState.due_part alone, for all that is raided along it (road.py)."""
 
 
 def raided(town: Town, seen_week: bool, visited: bool) -> Economy:
@@ -29,7 +30,8 @@ def raided(town: Town, seen_week: bool, visited: bool) -> Economy:
         town = replace(town, economy=replace(town.economy, tallies=kept))
     parts = _owed(town, seen_week)
     due = [place for place, part in parts.items() if part >= A_RAID]
-    parts = {place: 0 if place in due else part for place, part in parts.items()}
+    road = {place: part for place, part in town.economy.raids.due_part.items() if place == ROAD}
+    parts = {**road, **{place: 0 if place in due else part for place, part in parts.items()}}
     town = replace(town, economy=replace(town.economy, raids=replace(town.economy.raids, due_part=parts)))
     for place in due:
         town = replace(town, economy=_robbed(town, place))

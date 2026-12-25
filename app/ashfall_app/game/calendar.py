@@ -6,6 +6,7 @@ again after the ending, and from then on it waits for the player."""
 from dataclasses import dataclass, replace
 from enum import Enum
 
+from ..economy.nights.road import TENTH_DAY
 from ..economy.plan import NIGHTFALL
 from ..economy.steps import Dawn
 from ..story.state import Since
@@ -14,8 +15,6 @@ from .drawn import Light
 DAY = 86_400
 WEEK = 7
 """Days between turns after the ending (EN66)."""
-TENTH_DAY = 9
-"""Dawns from the day a season turned to its tenth day."""
 DAWN_HOUR = 5
 """On the player's clock as the save begins. It decides `first_dawn`, which the save keeps, so a new hour is for new saves alone."""
 NEW_VISIT = 3_600
@@ -142,6 +141,11 @@ def paid_on(calendar: Calendar, first: int) -> Dawn | None:
     if past < 0 or past % WEEK or not seen_week(calendar):
         return None
     return Dawn.WEEK if past else Dawn.TENTH_DAY
+
+
+def first_days(calendar: Calendar, first: int) -> bool:
+    """The dawn that has just been counted ends one of the bill's days before its tenth. After the ending every period is a week (EN140)."""
+    return calendar.resumed is None and 0 < calendar.days - first <= TENTH_DAY
 
 
 def next_paid(calendar: Calendar, first: int) -> dict[Dawn, int]:
