@@ -1,12 +1,12 @@
 // The jobs of the mix, one row each. One is open at a time and holds its share, − and +, what it does and the keys; a closed one says
 // its share and its first store, and is one button. Idle time has the last row while there is any.
-import { el, keyed, setText } from "../../ui/dom";
-import type { ScreenContext } from "../shell/screen";
-import { hueOf } from "./bar";
+import { el, keyed, setText } from "../../../ui/dom";
+import type { ScreenContext } from "../../shell/screen";
+import { hueOf } from "../bar";
 import { change, type Line } from "./does";
-import { shared } from "./facts";
-import { nudge } from "./nudge";
-import { keyOf, PERCENT, typed, WHOLE, type Ref } from "./shares";
+import { shared } from "../facts";
+import { nudge } from "../nudge";
+import { keyOf, PERCENT, typed, WHOLE, type Ref } from "../shares";
 
 export interface Row {
   ref: Ref; name: string; /** Its place on the bar. */ order: number; share: number; /** Its share as saved, where that differs. */ was: number | null;

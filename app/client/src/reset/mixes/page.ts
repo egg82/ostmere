@@ -1,33 +1,32 @@
 // The mix editor (SC37 to SC43): one person's day, the jobs of one mix with one of them open, and what an edit does.
 import { el } from "../../ui/dom";
-import type { Action } from "../shell/actions";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { Still } from "../work/press";
 import { noAnswer, whyNot } from "../shell/refusal";
 import { queuePlan } from "../queue/plan";
-import { addTiles } from "./add";
-import { goalLine } from "./after";
-import { askSheet, type Asking } from "./ask";
+import { addTiles } from "./editor/add";
+import { goalLine } from "./editor/after";
+import { askSheet, type Asking } from "./editor/ask";
 import { dayBar } from "./bar";
 import { stepped, undone, type Draft, type Drafts } from "./drafts";
 import { Editing } from "./editing";
 import { dayName } from "./entry";
 import { idleIn, nameOf } from "./facts";
-import { mixFoot } from "./foot";
+import { mixFoot } from "./editor/foot";
 import { Forecast } from "./forecast";
 import { mixHead } from "./head";
-import { makersOf, offered } from "./offered";
-import { shareRows } from "./rows";
+import { makersOf, offered } from "./editor/offered";
+import { shareRows } from "./editor/rows";
+import { MixSends } from "./editor/sends";
 import { dragged, evenly, joined, kept, keyOf, nudged, refOf, shareOf, withShare, alike, type Part, type Ref } from "./shares";
-import { shown, stateOf } from "./shown";
-import { conflict } from "./twice";
+import { shown, stateOf } from "./editor/shown";
+import { conflict } from "./editor/twice";
 import { rulesOpen } from "./rules/ruleset";
 
-export class MixPage implements Screen {
+export class MixPage extends MixSends implements Screen {
   readonly node = el("main", "mix-page");
   private readonly title = el("h1", "heard-only");
   private readonly notice = el("p", "mix-notice");
-  private readonly said = el("p", "refused");
   private readonly body = el("div", "mix-body");
   private readonly under = el("div", "mt-under");
   private readonly more = el("button", "quiet-button mt-stores");
@@ -42,25 +41,17 @@ export class MixPage implements Screen {
   private readonly foot;
   private readonly plan;
   private readonly twice;
-  private now: Editing | null = null;
-  private owner = "";
   /** The mix to open on, until a view is there to open it. */
   private wanted: string | null = null;
   private adding = false;
   /** The store whose makers the tiles show, in place of all that could be added. */
   private short: string | null = null;
   private allStores = false;
-  /** What a new mix's save goes back to: whoever asked for it, or else the mix that was open. With neither, the page closes. */
-  private made: ((mix: string) => void) | null = null;
-  private from: string | null = null;
-  private saving = false;
-  private asking: Asking["kind"] | null = null;
-  /** What got no answer, to be asked again. */
-  private retry: (() => void) | null = null;
   private readonly sheet;
   private readonly still: Still;
 
-  constructor(private readonly ctx: ScreenContext, private readonly drafts: Drafts, private readonly close: () => void) {
+  constructor(ctx: ScreenContext, drafts: Drafts, close: () => void) {
+    super(ctx, drafts, close);
     this.still = new Still(ctx.press, () => { this.redraw(); });
     this.forecast = new Forecast(ctx.actions, () => { this.redraw(); });
     this.saved = new Forecast(ctx.actions, () => { this.redraw(); });
@@ -147,7 +138,7 @@ export class MixPage implements Screen {
     this.redraw();
   }
 
-  private foresee(): void {
+  protected foresee(): void {
     const { now } = this;
     if (!now) return;
     this.forecast.try(now.trying(false));
@@ -205,72 +196,7 @@ export class MixPage implements Screen {
     return { kind: "more", name: now.name, users: people, evenly: !alike(parts, evenly(parts, now.finished)), saveNew: !now.stopped && kept(parts).length > 0, drop: !now.unsaved };
   }
 
-  private async save(): Promise<void> {
-    if (!this.now) return;
-    const { unsaved } = this.now, from = this.now.mix.mix, doing = this.now.saving();
-    await this.send(doing, from, () => { if (unsaved) this.back(doing); }, () => this.save());
-  }
-
-  /** A name is kept at once, with the mix as saved: what isn't saved stays a draft. */
-  private async rename(name: string): Promise<void> {
-    if (!this.now || name === this.now.name) return;
-    const { mix, unsaved } = this.now;
-    if (unsaved) { this.now.named = name; this.redraw(); return; }
-    await this.send([{ kind: "save_mix", mix: mix.mix, name, parts: mix.parts }], null, () => {}, () => this.rename(name));
-  }
-
-  private async saveAs(name: string): Promise<void> {
-    if (!this.now) return;
-    const { unsaved, mix } = this.now, from = mix.mix, { owner } = this;
-    const doing = this.now.savingAsNew(name === "" || name === mix.name ? this.now.given : name);
-    await this.send(doing, from, () => {
-      this.asking = null;
-      if (unsaved) this.back(doing);
-      else this.now?.picked.set(owner, savedAs(doing));
-    }, () => this.saveAs(name));
-  }
-
-  private back(saved: readonly Action[]): void {
-    this.now?.picked.delete(this.owner);
-    const { made, from } = this;
-    this.from = null;
-    if (from !== null) this.now?.picked.set(this.owner, from);
-    if (made) { this.close(); made(savedAs(saved)); }
-    else if (from === null) this.close();
-  }
-
-  private async drop(mix: string): Promise<void> {
-    await this.send([{ kind: "delete_mix", mix }], mix, () => { this.now?.picked.forEach((id, o) => { if (id === mix) this.now?.picked.delete(o); }); this.asking = null; }, () => this.drop(mix));
-  }
-
-  /** One request after another, and `done` once all are in; `from` is the mix whose draft that settles. */
-  private async send(doing: Action[], from: string | null, done: () => void, again: () => Promise<void>): Promise<void> {
-    if (this.saving) return;
-    this.saving = true;
-    this.retry = null;
-    this.said.textContent = "";
-    this.redraw();
-    try {
-      for (const action of doing) {
-        const got = await this.ctx.actions.act(action);
-        if (got) {
-          if (got.why === "stale" && !got.view) await this.ctx.actions.open();   // refused against this very count: what is on screen is old
-          this.said.textContent = whyNot(this.ctx, got);
-          return;
-        }
-        if (from !== null && (action.kind === "save_mix" || action.kind === "delete_mix")) this.drafts.drop(from);
-      }
-      done();
-    } catch {
-      this.retry = () => { void again(); };
-    } finally {
-      this.saving = false;
-      this.foresee();
-      this.redraw();
-    }
-  }
-
-  private redraw(): void {
+  protected redraw(): void {
     const { now, ctx } = this;
     if (!now) return;
     const { view, mix, day, draft } = now;
@@ -308,5 +234,3 @@ export class MixPage implements Screen {
     this.said.hidden = this.asking !== null || this.said.textContent === "";
   }
 }
-
-const savedAs = (doing: readonly Action[]): string => doing.flatMap((a) => (a.kind === "save_mix" ? [a.mix] : []))[0]!;

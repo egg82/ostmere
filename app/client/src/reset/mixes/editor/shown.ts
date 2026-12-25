@@ -1,15 +1,15 @@
 // What the editor draws of a mix, worked out from the view, the draft and the two forecasts: its rows, what stands past them, and
 // what the head says of which mix is on.
-import type { Wire } from "../../api/reset";
-import type { ScreenContext } from "../shell/screen";
+import type { Wire } from "../../../api/reset";
+import type { ScreenContext } from "../../shell/screen";
 import { restLines } from "./after";
 import { makes, skillsOf, storeLine, takes, type Line, type Sides, type Was } from "./does";
-import { edited } from "./drafts";
-import type { Editing } from "./editing";
-import { idleIn, nameOf } from "./facts";
-import { byRule } from "./list/list";
+import { edited } from "../drafts";
+import type { Editing } from "../editing";
+import { idleIn, nameOf } from "../facts";
+import { byRule } from "../list/list";
 import type { Row } from "./rows";
-import { keyOf, refOf, shareOf, type Ref } from "./shares";
+import { keyOf, refOf, shareOf, type Ref } from "../shares";
 
 type Preview = Wire["Preview"] | null;
 

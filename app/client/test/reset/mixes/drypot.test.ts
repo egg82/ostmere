@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { lasts, pressing } from "../../../src/reset/head/rates";
-import { side } from "../../../src/reset/mixes/does";
+import { side } from "../../../src/reset/mixes/editor/does";
 import type { ScreenContext } from "../../../src/reset/shell/screen";
 import { payload } from "../page";
 

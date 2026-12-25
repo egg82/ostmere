@@ -1,12 +1,12 @@
 // What a job of the mix does, as the lines of its row: its stores, then the skill it raises, each as it was and as it will be.
-import type { Wire } from "../../api/reset";
-import { rateWriter } from "../head/rates";
-import { itemsRate } from "../shell/amounts";
-import { span } from "../shell/clock";
-import type { ScreenContext, View } from "../shell/screen";
-import { realStores } from "../shell/parts";
-import { el } from "../../ui/dom";
-import { until, type Until } from "./facts";
+import type { Wire } from "../../../api/reset";
+import { rateWriter } from "../../head/rates";
+import { itemsRate } from "../../shell/amounts";
+import { span } from "../../shell/clock";
+import type { ScreenContext, View } from "../../shell/screen";
+import { realStores } from "../../shell/parts";
+import { el } from "../../../ui/dom";
+import { until, type Until } from "../facts";
 
 type Preview = Wire["Preview"];
 type Store = View["stores"][number];

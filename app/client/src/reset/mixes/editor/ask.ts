@@ -1,9 +1,9 @@
 // The sheet over the editor: what is rarer than tuning (the name, sharing evenly, saving as new, deleting), and whether a mix is really
 // to be deleted.
-import { el, setText } from "../../ui/dom";
-import { listed } from "../shell/amounts";
-import { noAnswer } from "../shell/refusal";
-import type { ScreenContext } from "../shell/screen";
+import { el, setText } from "../../../ui/dom";
+import { listed } from "../../shell/amounts";
+import { noAnswer } from "../../shell/refusal";
+import type { ScreenContext } from "../../shell/screen";
 
 export type Asking = { kind: "more"; name: string; users: string[]; evenly: boolean; saveNew: boolean; drop: boolean } | { kind: "delete"; mix: string; ruled: boolean; users: string[] };
 export interface SheetHooks { rename(name: string): void; evenly(): void; saveNew(name: string): void; drop(): void; yes(): void; no(): void }

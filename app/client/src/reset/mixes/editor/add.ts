@@ -1,9 +1,9 @@
 // The jobs and mixes to add, as tiles over the foot. They stay until "Add job" is pressed again.
-import { el, keyed, setText } from "../../ui/dom";
-import type { ScreenContext, View } from "../shell/screen";
+import { el, keyed, setText } from "../../../ui/dom";
+import type { ScreenContext, View } from "../../shell/screen";
 import { makes } from "./does";
-import { heldAt } from "../shell/amounts";
-import { keyOf, type Ref } from "./shares";
+import { heldAt } from "../../shell/amounts";
+import { keyOf, type Ref } from "../shares";
 
 export interface Offer { ref: Ref; name: string }
 

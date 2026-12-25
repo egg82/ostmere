@@ -1,8 +1,8 @@
 // What an edit does past the rows: the goal's line under the bar while its time moves, the falling stores that no row makes, and the
 // other changed stores behind one button.
-import { el, setText } from "../../ui/dom";
-import type { ScreenContext } from "../shell/screen";
-import { realStores } from "../shell/parts";
+import { el, setText } from "../../../ui/dom";
+import type { ScreenContext } from "../../shell/screen";
+import { realStores } from "../../shell/parts";
 import { makes, side, storeLine, reach, takes, type Line, type Sides } from "./does";
 
 /** `makers` gets the store that limits the goal, whose button is pressed (SC40). */

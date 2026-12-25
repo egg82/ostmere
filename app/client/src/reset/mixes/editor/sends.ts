@@ -1,0 +1,93 @@
+// The editor's requests: saving, naming and deleting a mix, one request after another, and where the page goes once they are in.
+import { el } from "../../../ui/dom";
+import type { Action } from "../../shell/actions";
+import { whyNot } from "../../shell/refusal";
+import type { ScreenContext } from "../../shell/screen";
+import type { Drafts } from "../drafts";
+import type { Editing } from "../editing";
+import type { Asking } from "./ask";
+
+export abstract class MixSends {
+  protected now: Editing | null = null;
+  protected owner = "";
+  /** What a new mix's save goes back to: whoever asked for it, or else the mix that was open. With neither, the page closes. */
+  protected made: ((mix: string) => void) | null = null;
+  protected from: string | null = null;
+  protected saving = false;
+  protected asking: Asking["kind"] | null = null;
+  /** What got no answer, to be asked again. */
+  protected retry: (() => void) | null = null;
+  protected readonly said = el("p", "refused");
+
+  constructor(protected readonly ctx: ScreenContext, protected readonly drafts: Drafts, protected readonly close: () => void) {}
+
+  protected abstract foresee(): void;
+  protected abstract redraw(): void;
+
+  protected async save(): Promise<void> {
+    if (!this.now) return;
+    const { unsaved } = this.now, from = this.now.mix.mix, doing = this.now.saving();
+    await this.send(doing, from, () => { if (unsaved) this.back(doing); }, () => this.save());
+  }
+
+  /** A name is kept at once, with the mix as saved: what isn't saved stays a draft. */
+  protected async rename(name: string): Promise<void> {
+    if (!this.now || name === this.now.name) return;
+    const { mix, unsaved } = this.now;
+    if (unsaved) { this.now.named = name; this.redraw(); return; }
+    await this.send([{ kind: "save_mix", mix: mix.mix, name, parts: mix.parts }], null, () => {}, () => this.rename(name));
+  }
+
+  protected async saveAs(name: string): Promise<void> {
+    if (!this.now) return;
+    const { unsaved, mix } = this.now, from = mix.mix, { owner } = this;
+    const doing = this.now.savingAsNew(name === "" || name === mix.name ? this.now.given : name);
+    await this.send(doing, from, () => {
+      this.asking = null;
+      if (unsaved) this.back(doing);
+      else this.now?.picked.set(owner, savedAs(doing));
+    }, () => this.saveAs(name));
+  }
+
+  private back(saved: readonly Action[]): void {
+    this.now?.picked.delete(this.owner);
+    const { made, from } = this;
+    this.from = null;
+    if (from !== null) this.now?.picked.set(this.owner, from);
+    if (made) { this.close(); made(savedAs(saved)); }
+    else if (from === null) this.close();
+  }
+
+  protected async drop(mix: string): Promise<void> {
+    await this.send([{ kind: "delete_mix", mix }], mix, () => { this.now?.picked.forEach((id, o) => { if (id === mix) this.now?.picked.delete(o); }); this.asking = null; }, () => this.drop(mix));
+  }
+
+  /** One request after another, and `done` once all are in; `from` is the mix whose draft that settles. */
+  protected async send(doing: Action[], from: string | null, done: () => void, again: () => Promise<void>): Promise<void> {
+    if (this.saving) return;
+    this.saving = true;
+    this.retry = null;
+    this.said.textContent = "";
+    this.redraw();
+    try {
+      for (const action of doing) {
+        const got = await this.ctx.actions.act(action);
+        if (got) {
+          if (got.why === "stale" && !got.view) await this.ctx.actions.open();   // refused against this very count: what is on screen is old
+          this.said.textContent = whyNot(this.ctx, got);
+          return;
+        }
+        if (from !== null && (action.kind === "save_mix" || action.kind === "delete_mix")) this.drafts.drop(from);
+      }
+      done();
+    } catch {
+      this.retry = () => { void again(); };
+    } finally {
+      this.saving = false;
+      this.foresee();
+      this.redraw();
+    }
+  }
+}
+
+const savedAs = (doing: readonly Action[]): string => doing.flatMap((a) => (a.kind === "save_mix" ? [a.mix] : []))[0]!;

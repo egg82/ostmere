@@ -1,7 +1,7 @@
 // What could be added to the mix.
-import type { Wire } from "../../api/reset";
-import type { View } from "../shell/screen";
-import { holds, keyOf, refOf, type Part, type Ref } from "./shares";
+import type { Wire } from "../../../api/reset";
+import type { View } from "../../shell/screen";
+import { holds, keyOf, refOf, type Part, type Ref } from "../shares";
 
 /** Cards that a mix can take in and nobody is picked for, and the mixes that don't hold this one, that aren't in it yet. */
 export function offered(view: View, mix: Wire["Mix"], parts: readonly Part[]): Ref[] {

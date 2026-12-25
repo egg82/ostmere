@@ -1,6 +1,6 @@
 // The foot of the editor, always in sight: the day's rules, what is rarer, adding a job, and undo and save once something changed.
-import { el, setText } from "../../ui/dom";
-import type { ScreenContext } from "../shell/screen";
+import { el, setText } from "../../../ui/dom";
+import type { ScreenContext } from "../../shell/screen";
 
 export interface FootShown { rules: boolean; more: boolean; add: boolean; adding: boolean; undo: boolean; save: boolean; saving: boolean }
 export interface FootHooks { rules(): void; more(): void; add(): void; undo(): void; save(): void }
