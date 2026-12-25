@@ -6,7 +6,7 @@ from ...design.ids import PlaceId
 from .kinds import NO_STORE
 from .later import town_stores
 
-LINE, LARDER, FLATS = (PlaceTarget(PlaceId(name)) for name in ("game:line", "game:larder", "game:flats_road"))
+LINE, LARDER, FLATS, YARD = (PlaceTarget(PlaceId(name)) for name in ("game:line", "game:larder", "game:flats_road", "town"))
 
 
 def on_the_town(e: Effect) -> bool:
@@ -48,7 +48,12 @@ def is_cart_room(e: Effect) -> bool:
 
 
 def is_worth(e: Effect) -> bool:
-    return e.on is On.WORTH and e.op is Do.SET and e.within in ((LINE,), (LARDER,))
+    return e.on is On.WORTH and e.op is Do.SET and e.within in ((LINE,), (LARDER,), (YARD,))
+
+
+def is_worn(e: Effect) -> bool:
+    """What each season adds to the worth of a place, or takes off it."""
+    return e.on is On.WORTH and e.op is Do.ADD and e.per is Per.SEASON and e.within == (YARD,) and isinstance(e.amount, Fraction)
 
 
 def is_stop(e: Effect) -> bool:
@@ -63,4 +68,4 @@ def is_most(e: Effect) -> bool:
 
 def of_raids(e: Effect) -> bool:
     """Any of these."""
-    return any(kind(e) for kind in (on_the_town, counts_raids, is_guard, is_line_guard, is_pins, is_worth, is_stop, is_most, is_cart_share, is_cart_room))
+    return any(kind(e) for kind in (on_the_town, counts_raids, is_guard, is_line_guard, is_pins, is_worth, is_worn, is_stop, is_most, is_cart_share, is_cart_room))

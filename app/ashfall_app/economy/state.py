@@ -187,13 +187,17 @@ class Orders:
     """What the player's hands do next, in the opening alone (ruling 463). Only the first acts, after the rules and before the mix."""
 
 
+GAP = PlaceId("gap")
+"""The yard, by the gap in the palisade, in RaidState.untold. "town" there is the closed gate."""
+
+
 @dataclass(frozen=True)
 class RaidState:
     due_part: Mapping[PlaceId, int]
     """Millionths of a raid owed on each road."""
     spent_guards: frozenset[StateId]
     untold: tuple[tuple[PlaceId, StoreId | None, int], ...]
-    """Raids nobody has heard of, oldest first: where, what went, how much. A RaidsTold takes the oldest off."""
+    """Raids nobody has heard of, oldest first: where, what went, how much. Of two stores, the one they went for first. A RaidsTold takes the oldest off."""
     last: int | None = None
     """When the newest of `untold` came, in seconds since the save began. None: not known."""
 
@@ -202,6 +206,8 @@ class RaidState:
         """Which place on the road the raid to be told next took from. None where it was turned away, or came to the town. The larder's
         is said though nothing went: no guard stands there."""
         place, store, _ = self.untold[0] if self.untold else (None, None, 0)
+        if place == GAP:
+            return "town"
         return str(place) if place != "town" and (store or place == "larder") else None
 
 

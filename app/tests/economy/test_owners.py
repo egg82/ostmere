@@ -61,7 +61,7 @@ def turns_a_raid_away(made: Catalogue) -> Catalogue:
 
 
 def is_worth_something(made: Catalogue) -> Catalogue:
-    return with_rate(made, replace(made.effects[EffectId("ii-7/r_gap_worth")], id=EffectId("new")))
+    return with_rate(made, replace(made.effects[EffectId("ii-7/r_post_bare")], id=EffectId("new")))
 
 
 @pytest.mark.parametrize(("spoil", "says"), [(turns_a_raid_away, r"raids raids \(1\)"), (is_worth_something, r"worth band_worth \(1\)"),
