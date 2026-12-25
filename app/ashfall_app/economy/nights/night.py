@@ -208,8 +208,6 @@ def _spoiled(town: Town) -> Town:
     town = replace(town, economy=replace(town.economy, tallies=tallies))
     for store, part in sorted(parts.items()):
         spoiled = int(amount_in(town.economy, store) * part)
-        if store == POST_MEALS:  # EN161: the carts make it up out of the town's meals, as far as there are any.
-            made = min(spoiled, spare(town, MEALS))
-            town, spoiled = _by(town, MEALS, -made), spoiled - made
-        town = _by(town, store, -spoiled)
+        # EN161: the post's own store stays as it is. The carts make it up out of the town's meals, as far as there are any.
+        town = _by(town, MEALS if store == POST_MEALS else store, -spoiled)
     return town

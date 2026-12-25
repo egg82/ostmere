@@ -194,9 +194,10 @@ def test_the_posts_meals_are_its_own(made: Catalogue) -> None:
     assert there(start, "post_meals") == 105 and there(after, "post_meals") == 105 and there(after, "meals") == 3.75
 
 
-def test_the_town_makes_up_no_more_of_what_spoiled_there_than_it_has(made: Catalogue) -> None:
-    after = day(made, new(made, meals=10), FILM)
-    assert there(after, "post_meals") == 88.75 and there(after, "meals") == 0
+@pytest.mark.parametrize("meals", [10, 0])
+def test_what_the_town_cant_make_up_is_taken_from_nowhere(made: Catalogue, meals: int) -> None:
+    out = days(made, new(made, meals=meals), FILM, FILM)
+    assert [(there(e, "post_meals"), there(e, "meals")) for e in out] == [(105, 0), (105, 0)]
 
 
 def test_once_the_posts_stores_are_washed_nothing_is_made_up(made: Catalogue) -> None:
