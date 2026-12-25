@@ -73,8 +73,8 @@ const stores = [store("dry wood", 2), store("wattle", 18), store("damp wood", 9)
 p = await up(at([{ price: [price("damp wood", 7, 9)], gives: ["dry wood", "wattle"], upside: "Warmer nights." }, { price: [price("roots", 3, 0)], upside: "Warmer nights." }], { stores }));
 for (const id of ["x0", "x1"]) assert.equal(row(p, id).querySelector(".card-upside")!.hidden, false, `${id}: beside what it gives, or what is short, the upside stays`);
 const facts = (id: string, on: string): string[] => row(p, id).querySelectorAll(on).map((n) => n.textContent);
-assert.deepEqual(facts("x0", ".card-need"), ["damp wood 7"]);
-assert.deepEqual(facts("x0", ".card-need b"), ["7"]);
+assert.deepEqual(facts("x0", ".card-need"), ["damp wood now 9 →  after 2"]);
+assert.deepEqual(facts("x0", ".card-need b"), ["2"]);
 assert.deepEqual(facts("x0", ".card-give"), ["→ dry wood", "wattle"]);
 assert.deepEqual(facts("x0", ".card-full"), ["full"]);
 assert.equal(row(p, "x0").querySelectorAll(".card-give")[1]!.nextElementSibling!.textContent, "full", "after the store that is full");

@@ -42,13 +42,16 @@ export const REPEAT_APART = 0.4;
 export const REPEAT_TURN = 90;
 const OPACITY: Record<"wear" | "event", [number, number]> = { wear: [0.3, 0.42], event: [0.7, 0.9] };
 
+/** The side of a page where it meets the other one of an open pair. */
+export type Fold = "left" | "right";
+
 /** Each wanted mark at the first of its seeded places where its box, less its soft edge, crosses no blocked box (grown
  * by CLEAR_PX), its whole box crosses no mark already placed (so marks never pile into one corner), and at most its BLEED lies off the page; one with no such place among
  * TRIES, or with no art, is left off. Each mark is turned (any angle), mirrored and scaled by its own seeded draw. An art
  * already on the page is not drawn again while one of its kind is not; when it must be, the copy is mirrored and turned
- * differently and lies far from the first. */
+ * differently and lies far from the first. None goes over the `fold`, where it would be cut off in a straight line. */
 export function placeMarks(wanted: readonly Wanted[], art: MarkManifest, page: { w: number; h: number },
-                           blocked: readonly Box[]): Placed[] {
+                           blocked: readonly Box[], fold: Fold | null = null): Placed[] {
   const walls = blocked.map((b) => grow(b, CLEAR_PX));
   const placed: Placed[] = [];
   for (const want of wanted) {
@@ -65,6 +68,7 @@ export function placeMarks(wanted: readonly Wanted[], art: MarkManifest, page: {
       const off = BLEED[tier];
       const [w, h] = [look.box.w, look.box.h];
       const box = { x: -off * w + draw() * (page.w - (1 - 2 * off) * w), y: -off * h + draw() * (page.h - (1 - 2 * off) * h), w, h };
+      if (fold === "left" ? box.x < 0 : fold === "right" && box.x + w > page.w) continue;
       const core = shrink(box, SOFT_EDGE);
       if (walls.some((b) => crosses(core, b)) || placed.some((p) => crosses(box, p.box))) continue;
       if (first !== undefined && distance(box, first.box) < REPEAT_APART * Math.hypot(page.w, page.h)) continue;

@@ -11,7 +11,7 @@ import { changed, page, payload, wait, type Page } from "../page";
 
 const Q = 3_600_000;
 const thing = (units: number): Wire["Amount"] => ({ store: "s01", name: "pegs", one: "peg", units });
-const price = (need_units: number): Wire["Price"] => ({ store: "s01", name: "pegs", one: "peg", need_units, have_units: 0 });
+const price = (need_units: number): Wire["Price"] => ({ store: "s01", name: "pegs", one: "peg", need_units, have_units: 0, laid_units: 0 });
 const texts = (p: Page, selector: string): string[] => p.root.querySelectorAll(selector).map((n: FakeEl) => n.textContent);
 /** The page whose first view has been changed. */
 const opened = (names: string[], change: (view: Wire["View"]) => Wire["View"]): Promise<Page> =>

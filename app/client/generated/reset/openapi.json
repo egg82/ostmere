@@ -1460,6 +1460,7 @@
             "type": "array"
           },
           "price": {
+            "description": "What that round takes, a stage's or the bar of a line's. Empty too while a job is under way, which paid as it started.",
             "items": {
               "$ref": "#/components/schemas/Price"
             },
@@ -1729,6 +1730,14 @@
             },
             "title": "Gives",
             "type": "array"
+          },
+          "makes": {
+            "description": "What the round it is on or that is next puts in the stores of `gives`, as things are now, before their room limits it: of a line's bar\nthat is begun, what is left to make. A store of `gives` that isn't here has no amount that is sure.",
+            "items": {
+              "$ref": "#/components/schemas/Amount"
+            },
+            "title": "Makes",
+            "type": "array"
           }
         },
         "required": [
@@ -1773,7 +1782,8 @@
           "times",
           "done_work",
           "work_a_day",
-          "gives"
+          "gives",
+          "makes"
         ],
         "title": "Card",
         "type": "object"
@@ -5036,6 +5046,10 @@
               }
             ],
             "description": "None: nobody has counted."
+          },
+          "laid_units": {
+            "$ref": "#/components/schemas/Units",
+            "description": "How much of `need_units` was laid by for the job already, so that it doesn't come out of the store. 0 for an answer."
           }
         },
         "required": [
@@ -5043,7 +5057,8 @@
           "name",
           "one",
           "need_units",
-          "have_units"
+          "have_units",
+          "laid_units"
         ],
         "title": "Price",
         "type": "object"

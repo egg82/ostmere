@@ -29,7 +29,7 @@ assert.ok(tile(p).classList.contains("running"));
 assert.equal(tile(p).querySelector(".card-tap")!.getAttribute("aria-disabled"), "true");
 
 // no end that anybody can say: it is named and filled all the same, and asks for nothing more
-p = await up({}, { ready_at: null, done_work: null, price: [{ store: "wood", name: "wood", one: "wood", need_units: 1000, have_units: 1000 }] });
+p = await up({}, { ready_at: null, done_work: null, price: [{ store: "wood", name: "wood", one: "wood", laid_units: 0, need_units: 1000, have_units: 1000 }] });
 assert.deepEqual(strip(p), [line.name, "0%", "rule 2"]);
 assert.ok(tile(p).classList.contains("running"));
 assert.equal(tile(p).querySelectorAll(".card-need").length, 0);
