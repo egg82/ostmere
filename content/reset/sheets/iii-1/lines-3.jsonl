@@ -9,7 +9,7 @@
 {"id": "goal.iii1.9", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_ralph", "text": "Choose what Ralph is to drain. Sybil has her work already.", "from": "new"}
 {"id": "goal.iii1.10", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_second", "text": "Choose who goes into the keepers' gallery beside John. He wants to follow the footprints.", "from": "new"}
 {"id": "goal.iii1.11", "in": "goal", "seq": 1, "who": "telling", "when": "o_second & !done:into_gallery", "text": "Go into the keepers' gallery with John. He wants to follow the footprints.", "from": "new"}
-{"id": "goal.iii1.12", "in": "goal", "seq": 1, "who": "telling", "when": "rope_parted & !done:splice", "text": "Get the lift's rope spliced. Until it is, the lift carries only half a load.", "from": "new"}
+{"id": "goal.iii1.12", "in": "goal", "seq": 1, "who": "telling", "when": "rope_parted & !done:splice", "text": "Get the lift's rope spliced. Until it is, the lift carries only 50% of a load.", "from": "new"}
 {"id": "goal.iii1.13", "in": "goal", "seq": 1, "who": "telling", "when": "!stage:lift_yard>=2", "text": "Build the yard at the lift head. The ore needs a roof over it, and the galleries need props.", "from": "new"}
 {"id": "goal.iii1.14", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B27", "text": "Walk along the warm gallery. Nobody has been to the end of it.", "from": "new"}
 {"id": "goal.iii1.15", "in": "goal", "seq": 1, "who": "telling", "when": "!done:lift_yard", "text": "Finish the yard at the lift head, so that lamps can go further into the galleries.", "from": "new"}

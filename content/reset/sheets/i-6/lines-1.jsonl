@@ -7,7 +7,7 @@
 {"id": "card_rack", "in": "card:o_rack", "seq": 1, "who": "telling", "when": "always", "text": "A strip of meat goes missing every night. Will you sit up and watch?", "from": "new"}
 {"id": "card_rack_told", "in": "card:o_rack", "seq": 2, "who": "telling", "when": "always", "text": "Whoever sits up will know something that Lucy doesn't.", "from": "new"}
 {"id": "btn_rack_yes", "in": "card:o_rack=yes", "seq": 1, "who": "telling", "when": "always", "text": "Sit up by the rack", "from": "new"}
-{"id": "card_rack_yes", "in": "card:o_rack=yes", "seq": 2, "who": "telling", "when": "always", "text": "You watch all night, then sleep late and lose about {p}% of your day.", "from": "new", "fills": {"p": "cost:o_rack.yes.percent_of_your_day"}}
+{"id": "card_rack_yes", "in": "card:o_rack=yes", "seq": 2, "who": "telling", "when": "always", "text": "You watch all night, then sleep late.", "from": "new"}
 {"id": "btn_rack_no", "in": "card:o_rack=no", "seq": 1, "who": "telling", "when": "always", "text": "Say no", "from": "new"}
 {"id": "card_rack_no", "in": "card:o_rack=no", "seq": 2, "who": "telling", "when": "always", "text": "Martin sits up instead. He'll sleep through tomorrow, so there's one person fewer splitting wood.", "from": "new"}
 {"id": "o_rack_yes.1", "in": "o_rack=yes", "seq": 1, "who": "lucy", "when": "always", "text": "Sit behind the woodpile, where you can't be seen from the hall. Take the thick blanket with you.", "from": "new"}
@@ -54,7 +54,7 @@
 {"id": "SL25.5", "in": "SL25", "seq": 5, "who": "edward", "when": "always", "text": "Somebody from the door end can have my stool for a bit. I'd like to stand.", "from": "new"}
 {"id": "hall_hearth_1", "in": "hall_hearth@1", "seq": 1, "who": "telling", "when": "always", "text": "The last flat stone goes into the ring, and the hall has its own hearth.", "from": "old:l_stage_hall_hearth"}
 {"id": "card_hall_hearth.1", "in": "card:hall_hearth", "seq": 1, "who": "telling", "when": "always", "text": "Lay a hearth in the hall", "from": "old:c_hall_hearth"}
-{"id": "card_hall_hearth.2", "in": "card:hall_hearth", "seq": 2, "who": "telling", "when": "always", "text": "A ring of stones at the inner end, so people can sit by a fire indoors. The end by the door stays cold.", "from": "new"}
+{"id": "card_hall_hearth.2", "in": "card:hall_hearth", "seq": 2, "who": "telling", "when": "always", "text": "A ring of stones at the inner end. The end by the door stays cold.", "from": "new"}
 {"id": "T9.1", "in": "T9", "seq": 1, "who": "telling", "when": "always", "text": "Two people come in along the old road at dusk. The man has an axe on his shoulder. The woman is carrying a lamp with no oil in it.", "from": "new"}
 {"id": "T9.2", "in": "T9", "seq": 2, "who": "anne", "when": "always", "text": "I'm Anne, and this is my brother Robert. We saw your smoke at noon and kept it straight in front of us. Is anybody of yours still out? If they are, I'll wait at the gate until they're in.", "from": "new"}
 {"id": "T9.3", "in": "T9", "seq": 3, "who": "john", "when": "always", "text": "No, we're all in. Which road did you walk? Did you pass a woman on her own, going slowly?", "from": "new"}
@@ -129,7 +129,7 @@
 {"id": "card_cart", "in": "card:o_cart", "seq": 1, "who": "telling", "when": "always", "text": "The family's handcart is still out on the old road. Will you go with John and fetch it?", "from": "new"}
 {"id": "card_cart_told", "in": "card:o_cart", "seq": 2, "who": "telling", "when": "always", "text": "The road crew gets the cart whoever goes. John will remember whether you came with him.", "from": "new"}
 {"id": "btn_cart_yes", "in": "card:o_cart=yes", "seq": 1, "who": "telling", "when": "always", "text": "Go with John", "from": "new"}
-{"id": "card_cart_yes", "in": "card:o_cart=yes", "seq": 2, "who": "telling", "when": "always", "text": "It's half a day there and back, about {p}% of your day.", "from": "new", "fills": {"p": "cost:o_cart.yes.percent_of_your_day"}}
+{"id": "card_cart_yes", "in": "card:o_cart=yes", "seq": 2, "who": "telling", "when": "always", "text": "It's half a day there and back.", "from": "new"}
 {"id": "btn_cart_no", "in": "card:o_cart=no", "seq": 1, "who": "telling", "when": "always", "text": "Say no", "from": "new"}
 {"id": "card_cart_no", "in": "card:o_cart=no", "seq": 2, "who": "telling", "when": "always", "text": "Richard goes by himself, and the palisade is a pair of hands short today.", "from": "new"}
 {"id": "o_cart_yes.1", "in": "o_cart=yes", "seq": 1, "who": "lucy", "when": "always", "text": "Take rope for the axle. John has started already, so you'll need to catch him up.", "from": "new"}
@@ -199,11 +199,8 @@
 {"id": "song.3", "in": "song", "seq": 3, "who": "telling", "when": "always", "text": "Ivo thinks they've forgotten the words. Joan waits until he's finished, and starts the song again from the beginning.", "from": "new"}
 {"id": "song.4", "in": "song", "seq": 4, "who": "alice", "when": "always", "text": "Is your supper finished, Ivo? Sit down with it until we're done.", "from": "new"}
 {"id": "card_ask_alice.1", "in": "card:ask_alice", "seq": 1, "who": "telling", "when": "always", "text": "Ask Alice about the empty line", "from": "new"}
-{"id": "card_ask_alice.2", "in": "card:ask_alice", "seq": 2, "who": "telling", "when": "always", "text": "It costs nothing.", "from": "new"}
 {"id": "card_ask_elizabeth.1", "in": "card:ask_elizabeth", "seq": 1, "who": "telling", "when": "always", "text": "Ask Elizabeth about the empty line", "from": "new"}
-{"id": "card_ask_elizabeth.2", "in": "card:ask_elizabeth", "seq": 2, "who": "telling", "when": "always", "text": "It costs nothing.", "from": "new"}
 {"id": "card_ask_joan.1", "in": "card:ask_joan", "seq": 1, "who": "telling", "when": "always", "text": "Ask Joan about the empty line", "from": "new"}
-{"id": "card_ask_joan.2", "in": "card:ask_joan", "seq": 2, "who": "telling", "when": "always", "text": "It costs nothing.", "from": "new"}
 {"id": "ask_alice_1", "in": "ask_alice@1", "seq": 1, "who": "alice", "when": "always", "text": "Well. That line is Joan's to tell you about. Ask her, and eat something first.", "from": "path"}
 {"id": "ask_elizabeth_1", "in": "ask_elizabeth@1", "seq": 1, "who": "elizabeth", "when": "always", "text": "That line of the song? We dropped it on the road, and nobody would go back for it. It was only a short one.", "from": "path"}
 {"id": "ask_joan_1", "in": "ask_joan@1", "seq": 1, "who": "telling", "when": "always", "text": "Joan doesn't answer. She sings that verse again, more slowly, so you can hear where the missing line comes. The other two watch her and not you.", "from": "new"}
@@ -217,9 +214,9 @@
 {"id": "card_bench.2", "in": "card:o_bench", "seq": 1, "who": "telling", "when": "always", "text": "The hall needs one more bench. Lucy has asked Robert, but you can still take the job off him.", "from": "new"}
 {"id": "card_bench_told", "in": "card:o_bench", "seq": 2, "who": "telling", "when": "always", "text": "People will sit on it for as long as the hall stands. Once it's made, it can't be changed.", "from": "new"}
 {"id": "btn_bench_low", "in": "card:o_bench=low", "seq": 1, "who": "telling", "when": "always", "text": "Make it low, for Ivo and Edward", "from": "new"}
-{"id": "card_bench_low", "in": "card:o_bench=low", "seq": 2, "who": "telling", "when": "always", "text": "It goes by the fire, and leaves two places free at the table. Beams: {b}. Hours of your work: about {h}.", "from": "new", "fills": {"b": "cost:o_bench.low.beams", "h": "cost:o_bench.low.hours_of_your_work"}}
+{"id": "card_bench_low", "in": "card:o_bench=low", "seq": 2, "who": "telling", "when": "always", "text": "It goes by the fire, and leaves two places free at the table.", "from": "new"}
 {"id": "btn_bench_long", "in": "card:o_bench=long", "seq": 1, "who": "telling", "when": "always", "text": "Make it long, for the road crew", "from": "new"}
-{"id": "card_bench_long", "in": "card:o_bench=long", "seq": 2, "who": "telling", "when": "always", "text": "It goes by the door, so they can all sit together. Beams: {b}. Hours of your work: about {h}.", "from": "new", "fills": {"b": "cost:o_bench.long.beams", "h": "cost:o_bench.long.hours_of_your_work"}}
+{"id": "card_bench_long", "in": "card:o_bench=long", "seq": 2, "who": "telling", "when": "always", "text": "It goes by the door, so they can all sit together.", "from": "new"}
 {"id": "btn_bench_no", "in": "card:o_bench=no", "seq": 1, "who": "telling", "when": "always", "text": "Say no", "from": "new"}
 {"id": "card_bench_no", "in": "card:o_bench=no", "seq": 2, "who": "telling", "when": "always", "text": "Robert makes it, and the road waits half a day.", "from": "new"}
 {"id": "o_bench_low.1", "in": "o_bench=low", "seq": 1, "who": "lucy", "when": "always", "text": "Cut it to the height of Edward's knee, so he can get up again by himself. The plane is on my shelf.", "from": "new"}
@@ -259,7 +256,7 @@
 {"id": "btn_knot_keep", "in": "card:o_knot=keep", "seq": 1, "who": "telling", "when": "always", "text": "Leave them as he tied them", "from": "new"}
 {"id": "card_knot_keep", "in": "card:o_knot=keep", "seq": 2, "who": "telling", "when": "always", "text": "Your knot holds better, and they'll catch about {c}% more.", "from": "new", "fills": {"c": {"from": "r_knot, as a share more than the usual catch", "example": "30"}}}
 {"id": "btn_knot_lucy", "in": "card:o_knot=lucy", "seq": 1, "who": "telling", "when": "always", "text": "Tie them Lucy's way", "from": "new"}
-{"id": "card_knot_lucy", "in": "card:o_knot=lucy", "seq": 2, "who": "telling", "when": "always", "text": "They'll catch what they used to. It takes a morning, about {p}% of your day.", "from": "new", "fills": {"p": "cost:o_knot.lucy.percent_of_your_day"}}
+{"id": "card_knot_lucy", "in": "card:o_knot=lucy", "seq": 2, "who": "telling", "when": "always", "text": "They'll catch what they used to. It takes a morning.", "from": "new"}
 {"id": "btn_knot_mine", "in": "card:o_knot>mine", "seq": 1, "who": "telling", "when": "always", "text": "Tie them in your own knot", "from": "new"}
 {"id": "card_knot_mine", "in": "card:o_knot>mine", "seq": 2, "who": "telling", "when": "always", "text": "They'll catch about {c}% more. It takes a morning, about {p}% of your day.", "from": "new", "fills": {"c": {"from": "r_knot, as a share more than the usual catch", "example": "30"}, "p": "cost:o_knot.lucy.percent_of_your_day"}}
 {"id": "o_knot_keep.1", "in": "o_knot=keep", "seq": 1, "who": "lucy", "when": "always", "text": "Then you'll have to check them yourself. You can undo that knot, and I can't.", "from": "new"}
