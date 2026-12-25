@@ -1,7 +1,7 @@
 // The Rules tab (SC75): one day's list on a tab of its own, the rule that is on marked, a tap on a rule's mix, and the ways to it.
 import assert from "node:assert/strict";
 import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
-import { changed, page, wait, type Page } from "../page";
+import { changed, page, wait, type Page, choose, pickerAt } from "../page";
 
 const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); };
 const one = (p: Page, selector: string): FakeEl => p.root.querySelector(selector)!;
@@ -32,12 +32,10 @@ assert.deepEqual(all(p, ".rule-on").map((n) => n.textContent), ["on now"]);
 assert.ok(all(p, ".rule-row")[0]!.querySelector(".rule-on"), "the one the view names");
 const who = one(p, ".rules-page .head-pick");
 assert.ok(!who.hidden, "others have days");
-Object.assign(who, { value: p.held.view!.days[1]!.owner });
-who.dispatchEvent(new FakeEvent("change"));
+choose(p, ".rules-page .head-pick", p.held.view!.days[1]!.owner);
 await wait();
 assert.equal(all(p, ".rule-row").length, 0, "their list, not the player's");
-Object.assign(who, { value: "player" });
-who.dispatchEvent(new FakeEvent("change"));
+choose(p, ".rules-page .head-pick", "player");
 await wait();
 
 // a rule's mix opens that mix, and Back leaves the keyboard on that rule
@@ -45,7 +43,7 @@ const rule = all(p, ".rule-head")[1]!;
 rule.focus();
 press(rule);
 await wait();
-assert.equal(Reflect.get(all(p, ".mix-head .head-pick")[1]!, "value"), "m1");
+assert.equal(pickerAt(p, ".mix-pick").value, "m1");
 fakeDocument.activeElement = null;   // as a browser does once the list leaves the page
 press(one(p, ".mix-head .head-sign"));
 await wait();
@@ -66,4 +64,4 @@ assert.equal(all(p, ".mix-page").length, 1);
 const alone = await opened(true, 1);
 press(one(alone, '.tab[data-tab="rules"]'));
 await wait();
-assert.ok(one(alone, ".rules-page .head-pick").hidden);
+assert.ok(one(alone, ".rules-page .own-pick").hidden);

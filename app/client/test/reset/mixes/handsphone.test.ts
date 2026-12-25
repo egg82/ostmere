@@ -2,8 +2,8 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { UPRIGHT } from "../../../src/ui/layout";
-import { FakeEvent, type FakeEl } from "../../fake-dom";
-import { page, payload, wait, type Page } from "../page";
+import { type FakeEl } from "../../fake-dom";
+import { page, payload, wait, type Page, choose, pickerAt } from "../page";
 
 const base = payload<Wire["Shown"]>("first_day").view;
 const [one, two] = base.cards as [Wire["Card"], Wire["Card"]];
@@ -26,13 +26,11 @@ let p = await up({});
 assert.equal(p.root.querySelectorAll(".work-page .to-day").length, 1, "the phone's row stands for the other one");
 assert.equal(at(p, ".hands-job").textContent, two.name);   // the first to end
 assert.equal(at(p, ".hands-done").style.transform, "scaleX(0.75)");
-const pick = at(p, ".hands-pick");
-assert.deepEqual(pick.children.map((o) => o.textContent), ["Main", "Night"]);
-assert.equal(pick.value, "m");
+assert.deepEqual(pickerAt(p, ".hands-pick").options.map((o) => o.textContent), ["Main", "Night", "New mix"]);
+assert.equal(pickerAt(p, ".hands-pick").value, "m");
 
 // another mix from the list is put to work
-pick.value = "n";
-pick.dispatchEvent(new FakeEvent("change"));
+choose(p, ".hands-pick", "n");
 await wait(20);
 assert.ok(JSON.stringify(asked).includes(JSON.stringify({ kind: "run_mix", owner: day.owner, mix: "n" })), JSON.stringify(asked));
 

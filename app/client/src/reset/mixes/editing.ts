@@ -28,12 +28,18 @@ export class Editing {
 
   get mix(): Mix {
     const id = this.picked.get(this.owner) ?? this.day.active;
+    if (id === "") return NONE;
     return this.view.mixes.find((m) => m.mix === id) ?? this.view.mixes[0] ?? NONE;
   }
 
-  /** There is no mix yet. */
-  get first(): boolean {
+  /** A new mix, not saved. */
+  get unsaved(): boolean {
     return this.mix === NONE;
+  }
+
+  /** Saving puts a mix to work only on a day that has none: nothing else would run. */
+  private get goes(): boolean {
+    return !this.view.mixes.some((m) => m.mix === this.day.active);
   }
 
   get draft(): Draft {
@@ -63,14 +69,14 @@ export class Editing {
 
   /** What saving would send, and what the forecast is asked about. */
   trying(): Action[] {
-    const { mix, draft, day } = this;
-    if (this.first) {
+    const { mix, draft } = this;
+    if (this.unsaved) {
       return kept(draft.now).length > 0 ? this.tryingAsNew(this.given) : [];
     }
     if (this.stopped) return [];
     return [
       ...(edited(draft) ? [{ kind: "save_mix", mix: mix.mix, name: null, parts: kept(draft.now) } as const] : []),
-      ...(mix.mix !== day.active ? [{ kind: "run_mix", owner: day.owner, mix: mix.mix } as const] : []),
+      ...this.work(mix.mix),
     ];
   }
 
@@ -85,15 +91,19 @@ export class Editing {
     return said();
   }
 
-  tryingAsNew(name: string): Action[] {
-    const mix = freeId(this.view);
-    return [{ kind: "save_mix", mix, name, parts: kept(this.draft.now) }, { kind: "run_mix", owner: this.day.owner, mix }];
+  private work(mix: string): Action[] {
+    return this.goes ? [{ kind: "run_mix", owner: this.day.owner, mix }] : [];
   }
 
-  /** What `after` or the view says of the day is said of this mix: it runs, or was picked and no rule is over it. */
+  tryingAsNew(name: string): Action[] {
+    const mix = freeId(this.view);
+    return [{ kind: "save_mix", mix, name, parts: kept(this.draft.now) },
+      ...this.work(mix)];
+  }
+
+  /** What `after` or the view says of the day is said of this mix: it runs, or is the one that saving puts to work. */
   runs(after: Wire["Preview"] | null): boolean {
-    const { mix, day } = this;
-    return day.running === mix.mix || after !== null && mix.mix !== day.active && day.running === day.active;
+    return this.unsaved ? this.goes && after !== null : this.day.running === this.mix.mix || this.goes && after !== null;
   }
 
   /** `after`: the server's word on the edit, whose waste then takes the place of today's. */

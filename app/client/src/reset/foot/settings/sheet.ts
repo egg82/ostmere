@@ -1,6 +1,7 @@
-// The settings, beside "Another device": notifications for this device, on today's row (ui/settings/reminders.ts) with the one kind
+// The settings, beside "Another device": this device's sound (SC65), and notifications for this device, on today's row (ui/settings/reminders.ts) with the one kind
 // that works listed. It is made as the sheet opens, so nothing is asked of the server or the browser before that, and taken off the
 // page as it closes. The kinds are an account's and not the town's: nothing of them is in the view.
+import { browserSoundSwitch } from "../../../audio/mute";
 import { openSheet } from "../../../ui/back";
 import { el } from "../../../ui/dom";
 import { ReminderRow, type RowText } from "../../../ui/settings/reminders";
@@ -19,6 +20,17 @@ function rowText(word: ScreenContext["word"]): RowText {
   return { get: (key) => word(id(key), KEPT), fill: (key, blanks) => word(id(key), blanks as Record<string, string>) };
 }
 
+/** The one switch for everything heard (audio/mute.ts). The tap on it is what sound/sound.ts hears the change by. */
+function soundRow(word: ScreenContext["word"]): HTMLElement {
+  const mute = browserSoundSwitch();
+  const row = el("label", "settings-choice settings-sound-row"), input = el("input", "settings-sound");
+  input.type = "checkbox";
+  input.checked = mute.get();
+  input.addEventListener("change", () => { mute.set(input.checked); input.checked = mute.get(); });
+  row.append(input, el("span", "", word("sound_on")));
+  return row;
+}
+
 export function showSettings(word: ScreenContext["word"]): void {
   const root = el("dialog", "sheet settings-sheet");
   root.addEventListener("click", (e) => { if (e.target === root) root.close(); });
@@ -30,7 +42,7 @@ export function showSettings(word: ScreenContext["word"]): void {
   const actions = el("div", "sheet-actions");
   actions.append(close);
   root.setAttribute("aria-label", word("settings"));
-  root.append(el("h2", "device-title", word("settings")), row.root, actions);
+  root.append(el("h2", "device-title", word("settings")), soundRow(word), row.root, actions);
   document.body.append(root);
   openSheet(root);
   void row.open();

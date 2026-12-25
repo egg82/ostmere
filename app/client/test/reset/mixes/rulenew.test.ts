@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
-import { changed, page, wait, type Page } from "../page";
+import { changed, page, wait, type Page, choose, pickerAt } from "../page";
 
 const WET: Wire["Day"]["rules"][number] = { kind: "mix", when: { kind: "season", season_id: "wet", name: "The long wet" }, mix: "m1" };
 const OTHER: Wire["Day"]["rules"][number] = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
@@ -41,9 +41,9 @@ const [first, second] = view.stores.map((s) => s.store);
 press(one(p, ".rule-make"));
 const levels = (p: Page): unknown[] => [".rule-level", ".rule-until"].map((c) => Reflect.get(one(p, c), "value"));
 assert.deepEqual(levels(p), ["25", "75"], "today's start");
-put(p, ".rule-side", "over");
+choose(p, ".rule-side", "over");
 assert.deepEqual(levels(p), ["100", "50"]);
-put(p, ".rule-side", "under");
+choose(p, ".rule-side", "under");
 put(p, ".rule-level", "80");
 assert.deepEqual(levels(p), ["80", "80"], "it never lets go before it starts");
 put(p, ".rule-level", "1");
@@ -53,11 +53,11 @@ assert.equal(p.root.querySelector(".rule-add"), null, "the form is put away");
 
 // a card to tap, the other store, the other side: the two levels stay in order
 press(one(p, ".rule-make"));
-put(p, ".rule-store", second!);
+choose(p, ".rule-store", second!);
 put(p, ".rule-level", "1");
 put(p, ".rule-until", "2");
-put(p, ".rule-side", "over");
-put(p, ".rule-use", "tap c01");
+choose(p, ".rule-side", "over");
+choose(p, ".rule-use", "tap c01");
 assert.deepEqual(await added(p), all([bareWet, { kind: "tap", when: stored(true, 1, 1, second!), card: "c01", name: null }, OTHER]));
 
 press(one(p, ".rule-make"));
@@ -74,14 +74,14 @@ assert.deepEqual(await added(none), all([{ kind: "mix", when: stored(false, 30, 
 // full is all of it: the server has it come on there
 const whole = await opened([]);
 press(one(whole, ".rule-make"));
-put(whole, ".rule-side", "over");
+choose(whole, ".rule-side", "over");
 assert.deepEqual(await added(whole), all([{ kind: "mix", when: stored(true, 100, 50, first!), mix: view.mixes[0]!.mix }]));
 
 // a store with no limit has no percent, and isn't offered
 const loose = await opened([]);
 loose.held.view!.stores[0]!.cap = null;
 press(one(loose, ".rule-make"));
-const offered = one(loose, ".rule-store").querySelectorAll("option").map((o) => Reflect.get(o, "value"));
+const offered = pickerAt(loose, ".rule-store").offered;
 assert.ok(!offered.includes(first!) && offered.includes(second!));
 
 // no room: the line says so, and nothing is offered

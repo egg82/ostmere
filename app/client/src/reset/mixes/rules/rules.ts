@@ -37,7 +37,7 @@ function keysOf(rules: readonly Rule[]): string[] {
   });
 }
 
-export function ruleList(ctx: ScreenContext, open: (owner: string, mix: string) => void): { node: HTMLElement; draw(view: View, day: Wire["Day"]): void } {
+export function ruleList(ctx: ScreenContext, open: (owner: string, mix: string, made?: (mix: string) => void) => void): { node: HTMLElement; draw(view: View, day: Wire["Day"]): void } {
   const node = el("section", "mix-rules");
   const list = el("ol", "rule-list");
   const doing = new Doing(ctx, () => { list.setAttribute("aria-busy", String(doing.busy)); });
@@ -53,7 +53,7 @@ export function ruleList(ctx: ScreenContext, open: (owner: string, mix: string) 
       else make.focus();
     });
   };
-  const make = newRule(ctx, (rules, focus) => { void send(rules, focus); });
+  const make = newRule(ctx, (rules, focus) => { void send(rules, focus); }, (of, made) => { open(of, "", made); });
   node.append(list, make.node, doing.said);
   return {
     node,
@@ -61,7 +61,7 @@ export function ruleList(ctx: ScreenContext, open: (owner: string, mix: string) 
       doing.draw(view);
       if (owner !== day.owner) { doing.forget(); make.close(); }
       owner = day.owner;
-      make.node.hidden = !canMake(view, day);
+      make.node.hidden = !canMake(view);
       if (!make.node.hidden) make.draw(view, day);
       const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
       const keys = keysOf(day.rules);

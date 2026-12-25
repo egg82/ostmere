@@ -6,7 +6,7 @@ import { Drafts, edited, fresh, stepped, undone } from "../../src/reset/mixes/dr
 import { Editing } from "../../src/reset/mixes/editing";
 import { alike, holds, idleOf, joined, kept, typed, withShare, type Part } from "../../src/reset/mixes/shares";
 import { FakeEvent, type FakeEl } from "../fake-dom";
-import { page, payload, wait, type Page } from "./page";
+import { page, payload, wait, type Page, choose, pickerAt } from "./page";
 
 // the shares
 const c = (card: string, share: number): Part => ({ kind: "card", card, share, name: null, finished: false });
@@ -80,7 +80,7 @@ assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "save_mix", mix: 
 assert.equal(held(button(p, "Save"), "disabled"), true);
 
 // a mix with a card that is gone: named, greyed, and right again once the card is out
-set(p, ".head-pick", "p01", "change");
+choose(p, ".head-pick", "p01");
 assert.equal(one(p, ".mix-notice").textContent, "Repaint the weathercock is no longer done, so this mix can't run. Take it out and the mix runs again.");
 assert.ok(one(p, ".mix-page").classList.contains("cannot-run"));
 type(p, 1, "0");
@@ -118,7 +118,7 @@ assert.ok(one(p, ".effect-goal").textContent.includes("in 9 days") && !one(p, ".
 // the day over: what is claimed, what fails, who is free; the claims are the player's alone
 assert.deepEqual(one(p, ".day-words").children.slice(0, 3).map((n) => n.textContent),
   ["Already spoken for: 115% of your day", "15% over. Carrying the ladder home won't get done.", "People free: 3 \u00b7 Jobs that need somebody: 5"]);
-set(p, ".head-pick", "g1", "change");
+choose(p, ".head-pick", "g1");
 assert.equal(one(p, ".day-words").children.length, 1);
 
 // the last to be filled is the first to fail, and a claim the sheets have no word for is only counted
@@ -150,7 +150,7 @@ p = await opened(["quiet"], (server) => {
   server.open = () => Promise.resolve(none);
   server.preview = (request) => { foreseen.push(request.trying); return Promise.resolve(quicker); };
 });
-assert.deepEqual(all(p, ".head-pick")[1]!.querySelectorAll("option").map((o) => o.textContent), ["New mix"]);
+assert.deepEqual(pickerAt(p, ".mix-pick").options.map((o) => o.textContent), ["New mix"]);
 // SC39: what the first mix would do shows before it is saved, as an edit of any other does
 assert.ok(one(p, ".effect-store").textContent.includes("+0.04"), "a slow rate is never written as nought");
 press(one(p, ".mix-tile"));
@@ -211,7 +211,7 @@ set(p, ".ask-name", " Fridays ", "input");
 assert.equal(p.server.asked.length, 0);
 submit(p);
 await wait(20);
-assert.deepEqual(p.server.asked.map((a) => [a.action.kind, "name" in a.action ? a.action.name : null]), [["save_mix", "Fridays"], ["run_mix", null]]);
+assert.deepEqual(p.server.asked.map((a) => [a.action.kind, "name" in a.action ? a.action.name : null]), [["save_mix", "Fridays"]]);
 assert.equal(one(p, ".mix-ask").hidden, true);
 
 // deleting asks first and says who else has the mix; a rule that runs it goes with it
@@ -220,15 +220,14 @@ press(button(p, "Delete mix"));
 assert.deepEqual([one(p, ".ask-title").textContent, one(p, ".ask-users").hidden], ["Delete Weekdays? You can't get it back.", true]);
 press(button(p, "Keep it"));
 assert.equal(one(p, ".mix-ask").hidden, true);
-Object.assign(all(p, ".head-pick")[1]!, { value: "m2" });
-all(p, ".head-pick")[1]!.dispatchEvent(new FakeEvent("change"));
+choose(p, ".mix-pick", "m2");
 press(button(p, "Delete mix"));
 assert.equal(one(p, ".ask-users").textContent, "Also used by Bertrand Attercliffe");
 assert.equal(p.server.asked.length, 0);
 submit(p);
 await wait(20);
 assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "delete_mix", mix: "m2" }]);
-assert.equal(all(p, "option").filter((o) => held(o, "value") === "m2").length, 0);
+assert.equal(pickerAt(p, ".mix-pick").offered.filter((id) => id === "m2").length, 0);
 const ruledView = structuredClone(payload<Wire["Shown"]>("mixes/small").view);
 ruledView.days[1]!.rules = [{ kind: "mix", when: { kind: "store", store: "s04", over: true, level_units: 1, until_units: 0, name: "marbles" }, mix: "m1" }];
 assert.deepEqual(new Editing(ruledView, new Drafts(null), "").users, { people: ["Bertrand Attercliffe"], mixes: [], ruled: true });

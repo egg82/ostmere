@@ -101,6 +101,20 @@ assert.deepEqual(part(".store-have"), ["0 / 40", "40 / 40", "7 / 40", "9 / 40", 
 assert.ok([".store-have", ".store-rate", ".rate-list"].every((s) => rows[6]!.querySelector(s)!.hidden));
 assert.deepEqual(rows[2]!.querySelectorAll(".rate-list > li").map((n) => n.textContent), ["Nothing is changing it."]);
 
+// the whole row takes the tap, and its rate stays the one thing to stop on by keyboard
+const [row] = rows as [(typeof rows)[number]];
+const shut = (): boolean => row.querySelector(".rate-list")!.hidden;
+assert.equal(row.querySelectorAll("button").length, 1);
+assert.ok(shut());
+row.querySelector(".store-name")!.click();
+assert.ok(!shut(), "a tap on the name opens it");
+row.querySelector(".rate-list")!.click();
+assert.ok(!shut(), "a tap in what it opened leaves it open");
+row.querySelector(".store-rate")!.click();
+assert.ok(shut(), "the rate, which the keyboard presses, shuts it once");
+rows[6]!.querySelector(".store-name")!.click();
+assert.ok(rows[6]!.querySelector(".rate-list")!.hidden, "a store nobody has counted opens nothing");
+
 // a full store that a mix still goes into is on the closed tile, though its rate is nought; one that nothing feeds isn't
 const under = async (fed: boolean): Promise<string | undefined> => {
   const shown = payload<Wire["Shown"]>("head/ends");

@@ -80,12 +80,18 @@ button.goal-line, .goal-way, .head-tile, .store-rate { cursor: pointer; }
 .store-rate { grid-area: rate; align-self: stretch; display: flex; align-items: center; justify-content: flex-end; min-width: 2.75rem; min-height: 3rem; padding: 0 1rem; box-sizing: border-box; border: 0; font: inherit; color: var(--ink-hi); background: transparent; }
 .store-rate::after { content: ""; width: .45em; height: .45em; margin: -.2em 0 0 .6em; box-sizing: border-box; border: solid var(--ink-dim); border-width: 0 1px 1px 0; transform: rotate(45deg); }
 .store-rate[aria-expanded="true"]::after { margin-top: .25em; transform: rotate(225deg); }
-.head-tile:hover, .store-rate:hover, .goal-way:hover, button.goal-line:hover { background: var(--press); }
+.head-tile:hover, .goal-way:hover, button.goal-line:hover { background: var(--press); }
+/* a row opens from anywhere on it, so all of it answers, and the ring is round all of it */
+.store-row:has(> .store-rate:not([hidden])) { position: relative; cursor: pointer; }
+.store-row:has(> .store-rate:not([hidden])):hover { background: var(--press); }
+.store-row > .store-rate:focus-visible { outline: 0; }
+.store-row:has(> .store-rate:focus-visible) { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+.store-row > .rate-list { cursor: auto; }
 .rate-list { grid-area: why; margin: 0 1rem .7rem 0; padding-left: .7rem; border-left: 2px solid var(--ink-dim); }
 .rate-source { display: flex; justify-content: space-between; gap: 1rem; padding: .15rem 0; }
 .source-rate { flex: none; color: var(--ink-hi); }
 .rate-raid { padding: .15rem 0; }
-:is(.goal-line, .goal-way, .head-tile, .store-rate):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+:is(.goal-line, .goal-way, .head-tile):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
 /* twice the text on a phone: the rate goes under what it is the rate of */
 @container (max-width: 17rem) {

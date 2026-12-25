@@ -4,6 +4,7 @@ import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { hueOf } from "./bar";
 import type { Drafts } from "./drafts";
+import { mixList } from "./hands";
 import { daySays, type DaySays } from "./says";
 import { rulesOpen } from "./rules/ruleset";
 import { WHOLE } from "./shares";
@@ -13,8 +14,8 @@ export function dayName(ctx: ScreenContext, day: View["days"][number]): string {
   return day.is_crew ? ctx.word("day_of_crew", { crew: day.name }) : ctx.word("day_of", { person: day.name });
 }
 
-/** The mix's row, with the way to the day's rules beside it. */
-export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: string) => void): { node: HTMLElement; draw(view: View): void } {
+/** The mix's row, with the list of mixes and the way to the day's rules beside it. */
+export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix?: string) => void): { node: HTMLElement; draw(view: View): void } {
   const node = el("div", "mix-entry");
   const row = el("button", "to-day hands");
   row.type = "button";
@@ -23,7 +24,8 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   const rules = el("button", "quiet-button to-rules");
   rules.type = "button";
   rules.addEventListener("click", () => { ctx.goTo({ page: "rules", id: owner }); });
-  node.append(row, rules);
+  const mixes = mixList(ctx, "quiet-button hands-pick", (mix) => { open(owner, mix); });
+  node.append(row, mixes.node, rules);
   return {
     node,
     draw: (view) => {
@@ -32,6 +34,7 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       rules.hidden = !rulesOpen(view);
       if (!says) return;
       setText(rules, ctx.word("rules"));
+      mixes.draw(view);
       owner = says.owner;
       row.classList.toggle("waits", says.waits);
       row.classList.toggle("greyed", says.stopped !== "");
@@ -71,6 +74,6 @@ function running(ctx: ScreenContext, says: DaySays, mix: NonNullable<DaySays["mi
   }));
   const meta = line("hands-meta", [["hands-mix-name", mix.name], ["hands-idle", says.idle], ["hands-then", says.then], ["hands-draft", says.draft]]);
   meta.append(el("span", "hands-edit", ctx.word("edit")));
-  node.append(strip, " ", meta, line("hands-more", [["day-over", says.over], ["hands-status", says.stopped], ["hands-wasted", says.full ? ctx.word("hands_wasted", { item: says.full }) : ""]]));
+  node.append(strip, " ", meta, line("hands-more", [["day-over", says.over], ["hands-status", says.stopped], ["hands-wasted", says.full ? ctx.word("store_full", { item: says.full }) : ""]]));
   return node;
 }
