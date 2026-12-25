@@ -22,6 +22,7 @@ from .hands.gives import an_hour, shared
 from .limits.pools import pool_left
 from .needs.felt import by_hand, filling, with_work
 from .limits.kinds import shares_in
+from .limits.spared import spared
 from .plan import HOURS, Plan
 from .settling.counts import count_of
 from .settling.signs import signed
@@ -154,8 +155,8 @@ def amounts(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
 
 
 def by_night(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
-    """What of a NIGHT's amounts runs evenly through the dark: all but what comes in. A need below none is what another is spared."""
-    return tuple((s, n) for s, n in amounts(town, effect) if n < 0 or effect.on is On.NEED)
+    """What of a NIGHT's amounts runs evenly through the dark: all but what comes in."""
+    return tuple((s, n) for s, n in amounts(town, effect) if n < 0 or effect.id in spared(town.plan.nightly))
 
 
 def tonight(town: Town, store: StoreId) -> dict[Source, Fraction]:
@@ -170,7 +171,7 @@ def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
             flows = by_night(town, effect) if effect.per is Per.NIGHT else amounts(town, effect)
             hourly = [(s, n / HOURS[effect.per]) for s, n in flows]
             out.append(Use(effect.id, tuple((s, -n) for s, n in hourly if n < 0), tuple((s, n) for s, n in hourly if n > 0),
-                           spares=effect.on is On.NEED))
+                           spares=effect.on is On.NEED or effect.id in spared(town.plan.nightly)))
     out += filling(town.plan.catalogue.needs, town.facts, {u.source for u in out}, town.economy.pauses)
     has_a_share = {card for worker in workers for plan in worker.plans for card in plan}
     out += [use for card in town.facts.holding(town.plan.gated_standing) if (use := line_use(town, card, card.id in has_a_share))]

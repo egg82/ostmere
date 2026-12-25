@@ -8,6 +8,7 @@ from ..design.conditions import Cases, Fact, Name
 from ..design.effects import Effect
 from ..design.ids import StateId
 from ..design.records import Answer, Move, Question
+from ..design.parts.worked_out import left_at
 from ..engine.core.ids import AnswerId, LineKey, OfferId
 from .lines import versions
 from .reading import Working
@@ -207,7 +208,7 @@ def _standing(work: Working, question: Question, answers: tuple[Answer, ...]) ->
 def _is_so(work: Working, question: Question, each: Answer) -> bool:
     """Every plain value it sets is so now. An amount added isn't compared, and with nothing to compare it is so if it was given. Asked
     again, the question's own state is still the first answer, so it says nothing of now."""
-    told: dict[Name, object] = {(Fact.STATE, StateId(name)): to.value for name, to in each.sets.items()
+    told: dict[Name, object] = {left_at(StateId(name)): to.value for name, to in each.sets.items()
                                 if isinstance(to, SetTo) and not (name == question.id and question.id in work.story.asked)}
     if not told:
         last = work.story.answered.get(question.id)

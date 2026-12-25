@@ -10,6 +10,7 @@ from ...design.evaluate import first
 from ...design.effects import Do
 from ...design.ids import PLAYER, PersonId, StateId
 from ...design.saying.sums import NoNumber
+from ...design.parts.worked_out import left_at
 from ...economy.cardlife.parties import comes_off, party_now, restarts, why_not
 from ...economy.cardlife.standing import by_every_job, one_place
 from ...economy.cards import Wait, asks, goes_now, paces, state_of, waits
@@ -258,7 +259,7 @@ def _settings(d: Desk, card: Card, values: Mapping[StateId, tuple[Value, ...]]) 
     out = list[SettingView]()
     for state, options in values.items():
         rows = tuple((written(v), words, None) for v in options if (words := _option(d, state, v)))
-        now = d.facts.value((Fact.STATE, state))
+        now = d.facts.value(left_at(state))
         if rows and f"setting:{state}" in d.words.own and not isinstance(now, frozenset):
             out.append(SettingView(state, None, written(now), rows, None))
     return tuple(out)

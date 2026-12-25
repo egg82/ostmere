@@ -3,7 +3,7 @@ from collections.abc import Mapping
 from dataclasses import replace
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import Name, Value
+from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.ids import EffectId, PersonId
 from ashfall_app.economy.plan import NIGHTFALL
@@ -21,7 +21,8 @@ class Told:
         self.kept: dict[str, Value] = {}
 
     def value(self, name: Name) -> Value | frozenset[str]:
-        return self.facts.get(name)
+        fact, ident = name
+        return self.facts.get((Fact.STATE, ident) if fact is Fact.SET else name)
 
     def busy(self, person: PersonId) -> CardId | None:
         return None
