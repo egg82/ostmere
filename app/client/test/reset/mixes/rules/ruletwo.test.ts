@@ -158,10 +158,11 @@ for (const [waits, why] of [[[], /^buttons now \d+%$/], [[0], /^not cold$/]] as 
   assert.ok(why.test(atRest(row)[4]!), atRest(row)[4]);
 }
 // a mark moved while the list is the page's own keeps each reason with its rule
-p = await rulesPage((v) => { const w = names(v); return { ...w, days: w.days.map((d, i) => (i ? d : { ...d, and_waits: [0] })) }; });
+p = await rulesPage((v) => { const w = names(v); return { ...w, days: w.days.map((d, i) => (i ? d : { ...d, rules: [d.rules[0]!, wet, OTHER], and_waits: [0] })) }; });
 p.server.act = () => new Promise(() => {});
+const wetWhy = atRest(rows(p)[1]!)[4];
 open(rows(p)[0]!);
 press(opened(p).querySelector(".queue-down")!);
-assert.equal(atRest(rows(p)[0]!)[4], "");
+assert.equal(atRest(rows(p)[0]!)[4], wetWhy);
 press(opened(p).querySelector(".rule-close")!);
 assert.equal(atRest(rows(p)[1]!)[4], "not cold");

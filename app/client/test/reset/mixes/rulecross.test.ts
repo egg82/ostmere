@@ -31,9 +31,9 @@ assert.equal(off(rows(past)[0]!, "until", "more"), "true");
 assert.deepEqual(await sent(past, () => { nudge(rows(past)[0]!, "until", "less"); }), all([rule(false, units(2), units(9))].map((r) => ({ ...r, when: { ...r.when, name: null } }))));
 
 // each mark in its own unit: each has its ring, both are said at rest, and a change to the list sends them as they are
-const mixed = await opened([rule(false, units(3), share(80)), OTHER]);
+const mixed = await opened([rule(false, units(3), share(80)), rule(true, units(2), units(1)), OTHER]);
 assert.equal(atRest(rows(mixed)[0]!)[2], "under 3 until 80%");
 open(rows(mixed)[0]!);
 assert.deepEqual([reads(rows(mixed)[0]!, "at"), reads(rows(mixed)[0]!, "until")], [["3", "30%", "units"], ["8", "80%", "share"]]);
 assert.deepEqual(await sent(mixed, () => { press(rows(mixed)[0]!.querySelector(".queue-down")!); }),
-  all([OTHER, { ...rule(false, units(3), share(80)), when: onStore("s00", false, units(3), share(80)) }]));
+  all([rule(true, units(2), units(1)), rule(false, units(3), share(80)), OTHER].map((r) => (r.when.kind === "store" ? { ...r, when: { ...r.when, name: null } } : r))));

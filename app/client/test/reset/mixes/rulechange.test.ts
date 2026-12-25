@@ -71,6 +71,14 @@ open(rows(p)[1]!);
 assert.equal(part(p, 1, ".rule-out").textContent, "Delete");
 assert.deepEqual(await sent(p, () => { press(part(p, 1, ".rule-out")); }), all([low, wet, other]));
 
+// otherwise stays last (SC75): the rule above it has no way down, and it has no way up
+p = await opened();
+open(rows(p)[2]!);
+assert.equal(part(p, 2, ".queue-down").getAttribute("aria-disabled"), "true");
+assert.deepEqual(await sent(p, () => { press(part(p, 2, ".queue-down")); }), []);
+open(rows(p)[3]!);
+assert.equal(part(p, 3, ".queue-up").getAttribute("aria-disabled"), "true");
+
 // Delete: the keyboard goes to the rule that takes the place, and after the last one to "New rule"
 p = await opened();
 open(rows(p)[1]!);

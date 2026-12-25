@@ -91,8 +91,9 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
     open: open === id,
     draft: id === DRAFT,
     fixed: id === FALLBACK,
-    first: n <= 0,
-    last: n === day.rules.length - 1,
+    // the mix for otherwise stays last (SC75): nothing steps down past it, and it steps up past nothing
+    first: n <= 0 || rule.when?.kind === "otherwise",
+    last: n === day.rules.length - 1 || (n >= 0 && day.rules[n + 1]!.when.kind === "otherwise"),
     when: { groups: waitGroups(ctx, view), value: waitId(when) },
     and: { groups: andGroups(ctx, view, when), value: waitId(and_when) },
     use: { groups: useGroups(ctx, view, day, rule), value: useId(rule) },
