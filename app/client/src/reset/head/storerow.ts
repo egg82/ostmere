@@ -12,11 +12,11 @@ const HOUR = 3600;
 
 interface Says { when: string; shape: "empty" | "full" | "falling" | "rising" | ""; rate: string }
 
-/** The line under the name, and the rate. A store that is wasting has no rate, and nothing says what the numbers show. */
+/** The line under the name, and the rate. A store that is wasting says that where its rate would stand, and nothing says what the numbers show. */
 function saysOf(ctx: ScreenContext, view: View, s: Store): Says {
   const now = ctx.now(), rate = s.now!.rate, write = rateWriter(s);
   const wasted = wasteAt(view, s, now).reduce((sum, w) => sum + w.wasted, 0);
-  if (wasted > 0) return { when: ctx.word("wasted_here", { n: itemsRate(wasted * HOUR) }), shape: "full", rate: "" };
+  if (wasted > 0) return { when: "", shape: "full", rate: ctx.word("wasted_here", { n: itemsRate(wasted * HOUR) }) };
   const written = rate === 0 ? ctx.word("steady") : ctx.word("per_hour", { n: write(rate) });
   if (drawnOn(s, now)) {
     const out = s.went_out.length > 0;
@@ -25,6 +25,12 @@ function saysOf(ctx: ScreenContext, view: View, s: Store): Says {
   if (!s.untimed && s.empties_at !== null) return { when: ctx.word("empties", { d: span(s.empties_at - now) }), shape: "falling", rate: written };
   if (!s.untimed && s.fills_at !== null) return { when: ctx.word("fills", { d: span(s.fills_at - now) }), shape: "rising", rate: written };
   return { when: "", shape: "", rate: written };
+}
+
+/** Words behind their mark, or nothing. */
+function marked(node: HTMLElement, words: string): void {
+  if (node.textContent === words && node.childElementCount === (words ? 1 : 0)) return;
+  node.replaceChildren(...(words ? [el("span", "lasts-words", words)] : []));
 }
 
 /** "18 / 18", the limit fainter. */
@@ -42,7 +48,7 @@ export class StoreRow {
   private readonly how = el("span", "store-lasts");
   private readonly rate = el("span", "store-rate");
   private readonly level = el("span", "store-level");
-  private readonly button = el("button", "store-top");
+  private readonly button: HTMLButtonElement;
   private readonly why: Why;
   private open = false;
   private shown: { view: View; store: Store } | null = null;
@@ -50,6 +56,7 @@ export class StoreRow {
   /** `row`: it is one of the rows; otherwise it stands among the still ones. */
   constructor(private readonly ctx: ScreenContext, private readonly row: boolean) {
     this.why = new Why(ctx);
+    this.button = el("button", row ? "store-top" : "store-turn");
     this.button.type = "button";
     this.button.addEventListener("click", () => {
       this.open = !this.open;
@@ -97,9 +104,12 @@ export class StoreRow {
 
   private drawRow(view: View, store: Store): void {
     const says = saysOf(this.ctx, view, store);
+    const full = says.shape === "full";
     this.how.className = `store-lasts ${says.shape}`;
-    if (this.how.textContent !== says.when) this.how.replaceChildren(...(says.when ? [el("span", "lasts-words", says.when)] : []));
-    setText(this.rate, says.rate);
+    this.rate.className = full ? "store-rate full" : "store-rate";
+    marked(this.how, says.when);
+    if (full) marked(this.rate, says.rate);
+    else setText(this.rate, says.rate);
     this.level.hidden = store.cap === null;
     if (store.cap !== null) this.level.style.setProperty("--full", `${Math.round(Math.min(1, heldAt(store.now!, this.ctx.now()) / store.cap) * 100)}%`);
     place(this.button, [this.name, this.have, this.how, this.rate, this.level]);

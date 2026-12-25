@@ -41,12 +41,13 @@ function sourceLines(ctx: ScreenContext, view: View, store: Store): Line[] {
     const card = view.cards.find((c) => c.card === w.card);
     if (card && !rows.some((r) => r.source === w.card)) rows.push({ source: w.card, name: card.name, rate: "" });
   }
-  return rows.map((r) => {
+  const lines = rows.map((r) => {
     const job = r.source !== null && view.cards.some((c) => c.card === r.source) ? doneBy(view, r.source) : null;
     const name = text("span", r.name);
     if (job && job.share > 0) name.append(" ", text("i", `${percent(job.share)}%`));
     return { key: `source ${r.source ?? ""}`, cls: "rate-source", says: [name, " ", text("b", r.rate, "source-rate")], to: job?.to ?? null };
   });
+  return lines.sort((a, b) => Number(b.to !== null) - Number(a.to !== null));
 }
 
 function ruleLines(ctx: ScreenContext, view: View, store: Store): Line[] {
