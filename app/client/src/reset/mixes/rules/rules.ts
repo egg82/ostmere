@@ -103,7 +103,7 @@ export function ruleList(ctx: ScreenContext, toDay: (owner: string, mix: string,
         redraw();
         rowOf(id)?.focus();
       },
-      pickWhen: (value) => { void change(id, waitsOn(now!.view, rule(), value, id === DRAFT)); },
+      pickWhen: (value) => { void change(id, waitsOn(now!.view, now!.day, rule(), value, id === DRAFT)); },
       pickUse: (value) => {
         if (value === "new") newMix(id);
         else void change(id, picked(rule(), value));
@@ -138,7 +138,7 @@ export function ruleList(ctx: ScreenContext, toDay: (owner: string, mix: string,
     tapFeedback();
     const first = waitGroups(ctx, now!.view)[0]?.choices[0];
     if (!first) return;
-    draft = waitsOn(now!.view, { kind: "mix", when: { kind: "otherwise" }, mix: now!.view.mixes[0]?.mix ?? "" }, first.id, true);
+    draft = waitsOn(now!.view, now!.day, { kind: "mix", when: { kind: "otherwise" }, mix: now!.view.mixes[0]?.mix ?? "" }, first.id, true);
     open = DRAFT;
     redraw();
     const row = rowOf(DRAFT)!;
@@ -197,6 +197,14 @@ export function ruleList(ctx: ScreenContext, toDay: (owner: string, mix: string,
     return out.map((e, at) => ({ ...e, number: e.rule.when.kind === "otherwise" ? "" : String(at + 1) }));
   }
 
+  /** A need or a store may go while a new rule waits on it: the rule takes the first that is left, or goes too. */
+  function offeredStill(view: View, day: Wire["Day"], rule: Rule): void {
+    const offered = waitGroups(ctx, view).flatMap((g) => g.choices);
+    if (offered.some((c) => c.id === waitId(rule.when))) return;
+    draft = offered[0] ? waitsOn(view, day, rule, offered[0].id, true) : null;
+    if (!draft) open = null;
+  }
+
   function draw(view: View, day: Wire["Day"]): void {
     doing.draw(view);
     if (now && now.day.owner !== day.owner) {
@@ -207,6 +215,7 @@ export function ruleList(ctx: ScreenContext, toDay: (owner: string, mix: string,
     const seen = now = { view, day };
     known = ids(known, day.rules, () => ++made);
     if (open !== null && open >= 0 && !found(open)) open = null;
+    if (draft) offeredStill(view, day, draft);
     const holds = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     const before = rows;
     const all = entries(seen);

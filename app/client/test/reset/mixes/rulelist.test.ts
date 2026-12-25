@@ -1,57 +1,48 @@
-// The day's rules on the mix page (SC75): every rule in its place, a tap rule by the card's name, a passed one marked.
-// The store holds 200. The first rule is from an old save, with amounts of 2 and 4, and the last has shares.
+// The day's rules as rows at rest (SC75): every rule in its place, a tap rule by the card's name, a passed one marked, and nothing to set.
+// The store holds 200.
 import assert from "node:assert/strict";
-import { FakeEvent } from "../../fake-dom";
-import { changed, page, wait } from "../page";
+import { atRest, onScreen, onStore, open, reads, rows, rulesPage, share, units, withCaps, withRules, type Rule } from "../rules";
 
-const p = await page(["largest_mix"], (server) => {
-  const open = server.open.bind(server);
-  server.open = async () => changed(await open(), (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, passed: [3], rules: d.rules.map((r) => (r.when.kind === "store" && r.when.at.kind === "units"
-    ? { ...r, when: { ...r.when, at: { kind: "units", units: 2 * 3_600_000 }, until: { kind: "units", units: 4 * 3_600_000 } } } : r)) })) }));
-});
-p.root.querySelector('.tab[data-tab="rules"]')!.dispatchEvent(new FakeEvent("click", { detail: 0 }));
-await wait();
-const rows = p.root.querySelectorAll(".rule-row").map((r) => r.querySelectorAll(".heard-only, .rule-passed").map((s) => s.textContent));
-assert.equal(rows.length, 4);
-assert.deepEqual(rows[0], ["Under 1% red paint, until 2%: Sundays"]);
-assert.deepEqual(rows[1], ["The long wet: Weekdays, with the long fence"]);
-assert.ok(/^Otherwise: /.test(rows[2]![0]!));
-assert.deepEqual(rows[3], ["Under 25% red paint, until 75%: Repaint the north shed (2)",
-  "Repaint the north shed (2) can't run, so this rule is passed over."]);
+const RED = "red paint";
+const OLD: Rule = { kind: "mix", when: onStore("s01", false, units(2), units(4), RED), mix: "m2" };
+const WET: Rule = { kind: "mix", when: { kind: "season", season_id: "wet", name: "The long wet" }, mix: "m1" };
+const OTHER: Rule = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
+const TAP: Rule = { kind: "tap", when: onStore("s01", false, share(25), share(75), RED), card: "c01", name: "Repaint the north shed (2)" };
+const LONG = "Weekdays, with the long fence";
 
-// an old rule's amount may be more than there is room for: it reads as full
-const past = await page(["largest_mix"], (server) => {
-  const open = server.open.bind(server);
-  server.open = async () => changed(await open(), (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, rules: d.rules.map((r) => (r.when.kind === "store" && r.when.at.kind === "units"
-    ? { ...r, when: { ...r.when, until: { kind: "units", units: 1_000_000 * 3_600_000 } } } : r)) })) }));
-});
-past.root.querySelector('.tab[data-tab="rules"]')!.dispatchEvent(new FakeEvent("click", { detail: 0 }));
-await wait();
-const over = past.root.querySelector(".rule-row")!;
-assert.deepEqual([Reflect.get(over.querySelector(".rule-until")!, "value"), over.querySelectorAll(".rule-amount").at(-1)!.textContent], ["100", "(200)"]);
+const p = await rulesPage(withRules([OLD, WET, OTHER, TAP], { passed: [3] }));
+assert.deepEqual(rows(p).map(atRest), [
+  ["1", RED, "under 2 until 4", "Sundays", "now 41"],
+  ["2", "The long wet", "", LONG, ""],
+  ["", "Otherwise", "", LONG, ""],
+  ["4", RED, "under 25% until 75%", "Repaint the north shed (2)", "can't run"],
+]);
+assert.ok(rows(p)[3]!.classList.contains("passed") && !rows(p)[0]!.classList.contains("passed"));
+assert.ok(rows(p).every((r) => r.children[1]!.hidden && r.children[2]!.hidden), "nothing to set at rest");
 
-// with no limit to read them against, an old rule's amounts are read as they are, and there is nothing to set
-const loose = await page(["largest_mix"], (server) => {
-  const open = server.open.bind(server);
-  server.open = async () => changed(await open(), (v) => ({ ...v, stores: v.stores.map((s) => ({ ...s, cap: null })), days: v.days.map((d, i) => (i ? d : { ...d, rules: d.rules.map((r) => (r.when.kind === "store" && r.when.at.kind === "units"
-    ? { ...r, when: { ...r.when, at: { kind: "units", units: 2 * 3_600_000 }, until: { kind: "units", units: 4 * 3_600_000 } } } : r)) })) }));
-});
-loose.root.querySelector('.tab[data-tab="rules"]')!.dispatchEvent(new FakeEvent("click", { detail: 0 }));
-await wait();
-const [old, , , share] = loose.root.querySelectorAll(".rule-row");
-assert.equal(old!.querySelector(".heard-only")!.textContent, "Under 2 red paint, until 4: Sundays");
-assert.equal(old!.querySelector(".rule-set"), null);
-assert.deepEqual([Reflect.get(share!.querySelector(".rule-level")!, "value"), share!.querySelector(".rule-amount")!.hidden], ["25", true]);
+// an old rule's amount may be more than there is room for: it reads as itself, and as full in percent
+const past = await rulesPage(withRules([{ ...OLD, when: onStore("s01", false, units(2), units(1_000_000), RED) }]));
+assert.equal(atRest(rows(past)[0]!)[2], "under 2 until 1000000");
+open(rows(past)[0]!);
+assert.deepEqual(reads(rows(past)[0]!, "until"), ["1000000", "100%", "units"]);
 
-// a rule that waits on a need, with a mix and with a card, has no level to set
-const needy = await page(["largest_mix"], (server) => {
-  const open = server.open.bind(server);
-  const when = { kind: "need", need: "n01", name: "damp" } as const;
-  server.open = async () => changed(await open(), (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, passed: [], rule_on: 0,
-    rules: [{ kind: "mix", when, mix: v.mixes[0]!.mix }, { kind: "tap", when, card: "c1", name: "Shake out the blankets" }] })) }));
-});
-needy.root.querySelector('.tab[data-tab="rules"]')!.dispatchEvent(new FakeEvent("click", { detail: 0 }));
-await wait();
-const waits = needy.root.querySelectorAll(".rule-row");
-assert.deepEqual(waits.map((r) => r.querySelector(".heard-only")!.textContent), ["When damp: Weekdays, with the long fence, until it's met", "When damp: Shake out the blankets, until it's met"]);
-assert.deepEqual(waits.map((r) => r.querySelector(".rule-set")), [null, null]);
+// with no limit to read them against, the amounts are read as they are, with no percent beside them
+const loose = await rulesPage((v) => withRules([OLD, TAP])(withCaps({ s01: null })(v)));
+assert.equal(atRest(rows(loose)[0]!)[2], "under 2 until 4");
+assert.equal(atRest(rows(loose)[1]!)[2], "under 25% until 75%");
+open(rows(loose)[0]!);
+assert.deepEqual(reads(rows(loose)[0]!, "at"), ["2", "", "units"]);
+
+// a rule that waits on a need, with a mix and with a card, has no marks, at rest or opened
+const when = { kind: "need", need: "n01", name: "damp" } as const;
+const needy = await rulesPage(withRules([{ kind: "mix", when, mix: "m1" }, { kind: "tap", when, card: "c01", name: "Shake out the blankets" }], { rule_on: 0 }));
+assert.deepEqual(rows(needy).slice(0, 2).map(atRest), [["1", "damp", "", LONG, "on now"], ["2", "damp", "", "Shake out the blankets", ""]]);
+assert.ok(rows(needy)[0]!.classList.contains("on"));
+for (const row of rows(needy).slice(0, 2)) {
+  open(row);
+  assert.deepEqual([".rule-under", ".rule-mark-at", ".rule-mark-until"].map((c) => onScreen(row.querySelector(c)!)), [false, false, false]);
+}
+
+// why a rule on a store isn't on: behind an earlier one that runs, or what the store holds, in the unit of its first mark
+const behind = await rulesPage(withRules([OLD, TAP, { ...TAP, when: onStore("s01", true, share(90), share(10), RED) }], { rule_on: 0, holding: [0, 1] }));
+assert.deepEqual(rows(behind).slice(0, 3).map((r) => atRest(r)[4]), ["on now", "rule 1 first", "now 21%"]);

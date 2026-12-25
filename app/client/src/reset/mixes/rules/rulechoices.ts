@@ -20,12 +20,14 @@ export function waitGroups(ctx: ScreenContext, view: View): Group[] {
 
 export const canMake = (view: View): boolean => view.rule_needs.length > 0 || realStores(view).length > 0;
 
+const taps = (view: View, day: Wire["Day"]): boolean => day.owner === view.days[0]!.owner;
+
 /** The mixes, a new one last, and the jobs, which only a level or a need can tap, and only on the player's own day. */
 export function useGroups(ctx: ScreenContext, view: View, day: Wire["Day"], when: Rule["when"]): Group[] {
-  const taps = (when.kind === "store" || when.kind === "need") && day.owner === view.days[0]!.owner ? view.cards.filter((c) => c.queue_as !== null) : [];
+  const jobs = (when.kind === "store" || when.kind === "need") && taps(view, day) ? view.cards.filter((c) => c.queue_as !== null) : [];
   return [
     { id: "mixes", title: ctx.word("heading/rule_mixes"), choices: [...view.mixes.map((m) => ({ id: `mix ${m.mix}`, text: m.name })), { id: "new", text: ctx.word("new_mix") }] },
-    { id: "jobs", title: ctx.word("heading/rule_jobs"), choices: taps.map((c) => ({ id: `tap ${c.card}`, text: c.name })) },
+    { id: "jobs", title: ctx.word("heading/rule_jobs"), choices: jobs.map((c) => ({ id: `tap ${c.card}`, text: c.name })) },
   ];
 }
 
@@ -34,14 +36,14 @@ export function picked(rule: Rule, value: string): Rule {
   return kind === "mix" ? { kind, when: rule.when, mix: id } : { kind, when: rule.when, card: id, name: null };
 }
 
-/** The rule waiting on something else. A need's card comes picked, and a new rule on a need with none waits for a choice. */
-export function waitsOn(view: View, rule: Rule, value: string, draft: boolean): Rule {
+/** The rule waiting on something else. A need's card comes picked on the player's day, and a new rule on a need with none waits for a choice. */
+export function waitsOn(view: View, day: Wire["Day"], rule: Rule, value: string, draft: boolean): Rule {
   const [kind, id] = value.split(" ") as [string, string];
   const anyMix = view.mixes[0]?.mix ?? "";
   if (kind === "need") {
     const need = view.rule_needs.find((n) => n.need === id)!;
     const when: Rule["when"] = { kind: "need", need: id, name: need.name };
-    const met = need.met_by[0];
+    const met = taps(view, day) ? need.met_by[0] : undefined;
     if (rule.kind === "tap" && need.met_by.some((c) => c.id === rule.card)) return { ...rule, when };
     if (!draft && rule.kind === "mix") return { ...rule, when };
     return met ? { kind: "tap", when, card: met.id, name: met.name } : { kind: "mix", when, mix: draft ? "" : anyMix };

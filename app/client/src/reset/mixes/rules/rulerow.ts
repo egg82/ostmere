@@ -112,7 +112,8 @@ export function ruleRow(ctx: ScreenContext, hooks: Hooks): RuleRow {
     ahead = { ...from, [which]: to };
     draw(now);
     window.clearTimeout(timer);
-    if (going) timer = window.setTimeout(settle, SETTLES);
+    // the new rule isn't sent, so it has nothing to wait for, and Add may come next
+    if (going && !now.draft) timer = window.setTimeout(settle, SETTLES);
     else settle();
   }));
   range.append(...fields.map((f) => f.node));
@@ -190,6 +191,9 @@ export function ruleRow(ctx: ScreenContext, hooks: Hooks): RuleRow {
 
   function draw(shown: RuleShown): void {
     now = shown;
+    const { when: kept } = shown.rule;
+    // steps on a store or a side that the rule has left are not the list's to have
+    if (ahead && (!onStore(kept) || kept.store !== ahead.store || kept.over !== ahead.over)) ahead = null;
     const from = ahead ?? shown.rule.when;
     const on = onStore(from) ? from : null;
     node.classList.toggle("on", shown.on);
