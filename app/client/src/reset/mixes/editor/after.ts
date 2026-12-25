@@ -4,19 +4,10 @@ import type { Wire } from "../../../api/reset";
 import { el, setText } from "../../../ui/dom";
 import type { ScreenContext } from "../../shell/screen";
 import { realStores } from "../../shell/parts";
-import { beyond, saying } from "../facts";
+import { inSaid, landsIn } from "../facts";
 import { change, makes, side, soon, storeLine, takes, times, type Line, type Sides } from "./does";
 
 type Preview = Wire["Preview"];
-
-/** A goal's time on one side as written. Past what its forecast looked at it is "about"; with none, nothing of it moved, and it says
- * how far the forecast looked (SC40). */
-function landsIn(ctx: ScreenContext, at: number | null, p: Preview): string | null {
-  return at === null ? beyond(ctx, p.until_at) : saying(ctx, at - ctx.now(), at > p.until_at);
-}
-
-/** It with its "in". "over …" stands by itself. */
-const inSaid = (ctx: ScreenContext, at: number | null, said: string): string => (at === null ? said : ctx.word("goal_in", { d: said }));
 
 interface Moved { name: string; said: (Node | string)[]; limit: Wire["Thing"] | null }
 

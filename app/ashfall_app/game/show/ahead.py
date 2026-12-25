@@ -1,20 +1,21 @@
 """What comes if nobody looks in (EN54): the save moved forward by the game's own steps, and what is seen on the way."""
-import math
-from collections.abc import Callable, Iterator, Mapping, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import replace
 from fractions import Fraction
 
 from ...design.catalogue import Catalogue
 from ...design.conditions import Fact, Facts, Name, Value
+from ...design.effects import Effect
 from ...design.facts import KeptFacts
-from ...design.ids import OPENING, PLAYER, PersonId, StateId
+from ...design.ids import OPENING, PLAYER, EffectId, PersonId, StateId
 from ...economy import steps
-from ...economy.cards import Wait, asks, passes_in, paces, state_of, waits
+from ...economy.cards import asks, passes_in, state_of
 from ...economy.hands.mixes import shares_of
 from ...economy.hands.until import units
 from ...economy.limits.floors import floor, spare
 from ...economy.limits.levels import to_come
 from ...economy.loop import Instant, Loop, Over
+from ...economy.settling.paced import by_pace
 from ...economy.settling.spans import reaches
 from ...economy.skills.learning import rising
 from ...economy.skills.tops import reach
@@ -47,9 +48,9 @@ def tried(save: Save, catalogue: Catalogue, trying: Sequence[Action]) -> Save | 
 
 
 def ahead(save: Save, catalogue: Catalogue, until: int, stop: Stop | None, paced: bool = False) -> Forecast:
-    """`paced`: what the look didn't reach goes by the pace of what it saw (`_by_pace`)."""
+    """`paced`: what the look didn't reach goes by the pace of what it saw (`by_pace`)."""
     goals = tuple(card.id for card in desk(save, catalogue, Seam()).cards if goes(card))
-    watch = _Watch(save.economy, goals)
+    watch = _Watch(save.economy, goals, catalogue.effects)
 
     def run(economy: Economy, made: Catalogue, facts: Facts, to: int, seed: int, watched: frozenset[StateId] | None, over: Over | None) -> Step:
         return steps.run(economy, made, facts, to, seed, watched, watch.see, over)
@@ -60,59 +61,16 @@ def ahead(save: Save, catalogue: Catalogue, until: int, stop: Stop | None, paced
         lands.setdefault(done.card, done.at)
     landings = tuple(Landing(card, lands.get(card, watch.home.get(card)), watch.short.get(card)) for card in goals)
     found = Forecast(gone.save.economy.time, landings, watch.rates or {}, watch.fills, watch.empties, {})
-    return _by_pace(save.economy, desk(gone.save, catalogue, Seam()).at, found) if paced and found.until > save.economy.time else found
-
-
-def _by_pace(began: Economy, at: Instant, found: Forecast) -> Forecast:
-    """SC40: what hasn't landed, filled or run out by `found.until`, where `at` stands, comes when what is left has moved at the pace it
-    moved at since `began`. Such a time is later than `until`. Where nothing of it moved there is none."""
-    now, span = at.town.economy, found.until - began.time
-
-    def then(left: int, moved: int) -> int | None:
-        return found.until + math.ceil(Fraction(left * span, moved)) if moved > 0 else None
-
-    fills, empties = dict(found.fills), dict(found.empties)
-    for store, room in at.caps.items():
-        there = amount_in(now, store)
-        moved = there - amount_in(began, store)
-        if store in empties:
-            continue
-        if there and (out := then(there, -moved)) is not None:
-            empties[store] = out
-        elif store not in fills and there < room < NO_CAP and (full := then(room - there, moved)) is not None:
-            fills[store] = full
-    landings = tuple(x if x.at is not None else _lands(began, at, x, found.until, then) for x in found.landings)
-    return replace(found, landings=landings, fills=fills, empties=empties)
-
-
-def _lands(began: Economy, at: Instant, was: Landing, until: int, then: Callable[[int, int], int | None]) -> Landing:
-    """A job under way goes by its time or by the work done on it. One that waits for stores alone goes by the last of them to come,
-    and then its own time, where it passes by itself."""
-    town, economy = at.town, at.town.economy
-    card, state = town.plan.catalogue.cards[was.card], state_of(economy, was.card)
-    if state.ends is not None and not state.held:
-        return replace(was, at=state.ends) if state.ends > until else was
-    if (pace := paces(town, at.table.hands).get(card.id)) is not None:
-        earlier = state_of(began, card.id).work
-        assert state.work is not None
-        return replace(was, at=then(pace[1], state.work.start_value - (earlier.start_value if earlier else 0)))
-    if card.id not in town.at_hand or waits(town, card) != (Wait.PILE,):
-        return was
-    comes = list[tuple[bool, int, StoreId]]()
-    for (name, store), wanted in at.wants.items():
-        if name == card.id and (left := wanted - spare(town, store)) > 0:
-            held = state.pile.get(store, 0) - state_of(began, name).pile.get(store, 0)
-            when = then(left, amount_in(economy, store) - amount_in(began, store) + held)
-            comes.append((when is None, when or left, store))
-    if not comes:
-        return was
-    never, when, store = max(comes)
-    takes = passes_in(card, town.facts) if card.passes and not by_level(card) else 0
-    return Landing(card.id, None if never else when + takes, store)
+    if not paced or found.until <= save.economy.time:
+        return found
+    then = desk(gone.save, catalogue, Seam())
+    return by_pace(save.economy, then.at, then.facts, found, watch.levelled)
 
 
 class _Watch:
-    def __init__(self, begins: Economy, goals: tuple[CardId, ...]) -> None:
+    def __init__(self, begins: Economy, goals: tuple[CardId, ...], effects: Mapping[EffectId, Effect]) -> None:
+        self._marks = {skill: mark for skill, learned in begins.skills.items() if (mark := reach(learned, effects).next) is not None}
+        self.levelled = dict[SkillId, int]()
         self._stage = {card: self._at_stage(begins, card) for card in goals}
         self._full, self._out = dict[StoreId, bool](), dict[StoreId, bool]()
         self.rates: dict[StoreId, Fraction] | None = None
@@ -131,6 +89,9 @@ class _Watch:
         for card in self._stage:
             if state_of(economy, card).held:
                 self.home.setdefault(card, economy.time)
+        for skill, mark in self._marks.items():
+            if economy.skills[skill].work.start_value >= mark:
+                self.levelled.setdefault(skill, economy.time)
         if self.rates is None:
             self.rates = {store: rate for store, rate in at.table.rates.items() if rate}
         for store, cap in at.caps.items():
@@ -161,11 +122,11 @@ def runs_to(save: Save, catalogue: Catalogue) -> tuple[GoalView, ...]:
     return (*(goal for store in d.stores for goal in _of_store(d, at, store)), *_of_skills(d, at))
 
 
-def skills_beside(stood: Save, tried: Save, catalogue: Catalogue) -> tuple[SkillAheadView, ...]:
-    """Each skill that the player's mix raises in either save, with when its next level comes in each. By the same rates as
-    `runs_to`, for a mix of any stretch."""
+def skills_beside(stood: Save, tried: Save, catalogue: Catalogue, found: Forecast) -> tuple[SkillAheadView, ...]:
+    """Each skill that the player's mix raises in either save, with when its next level comes: as it stands by the rates it begins
+    with, as `runs_to` has it, and as tried by the look at it (`found`, SC40). For a mix of any stretch."""
     now, then = (_skills_of(save, catalogue) for save in (stood, tried))
-    return tuple(SkillAheadView(skill, name, level, now[skill][2] if skill in now else None, then[skill][2] if skill in then else None)
+    return tuple(SkillAheadView(skill, name, level, now[skill][2] if skill in now else None, found.levels.get(skill))
                  for skill, (name, level, _) in {**now, **then}.items())
 
 

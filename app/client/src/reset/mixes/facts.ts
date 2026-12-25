@@ -27,6 +27,15 @@ export function beyond(ctx: ScreenContext, seen: number): string | null {
   return ctx.word("goal_beyond", { d: reached < DAY ? hoursOf(Math.floor(reached / HOUR)) : days(Math.floor(reached / DAY)) });
 }
 
+/** When a goal or a skill's level lands on one side of an edit, as written. Past what its forecast looked at it is "about"; with none,
+ * nothing of it moved, and it says how far the forecast looked (SC40). */
+export function landsIn(ctx: ScreenContext, at: number | null, p: Wire["Preview"]): string | null {
+  return at === null ? beyond(ctx, p.until_at) : saying(ctx, at - ctx.now(), at > p.until_at);
+}
+
+/** It with its "in". "over …" stands by itself. */
+export const inSaid = (ctx: ScreenContext, at: number | null, said: string): string => (at === null ? said : ctx.word("goal_in", { d: said }));
+
 /** When the store is full or out, as a word and the time in its gap. What is so now is said first, while the rate doesn't take it away:
  * a full one that isn't falling, an empty one that nothing is coming to. `seen`: how far a forecast looked, null for the view's own
  * count. A forecast gives the time itself, past its look by that day's pace, and one it gives past the look is said even where the

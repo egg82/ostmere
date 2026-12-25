@@ -282,8 +282,9 @@ class Forecast:
     """When a store that has room is first full."""
     empties: Mapping[StoreId, int]
     """When a store that holds something is first out."""
-    levels: Mapping[SkillId, tuple[int, ...]]
-    """Empty until item E3 has skills grow."""
+    levels: Mapping[SkillId, int]
+    """When a skill's next level comes: as the look saw it, or by its pace. One that gained nothing has none, and without the pace
+    (SC40) there are none at all."""
 
 
 type Stop = Callable[[], bool]

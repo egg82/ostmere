@@ -242,5 +242,6 @@ class SkillAheadView:
     level: int
     """The next one."""
     now_at: int | None
-    """None: it never comes."""
+    """By the rates the mix begins with. None: it never comes."""
     then_at: int | None
+    """By the look at the copy (SC40). None: nothing of it moved in that look."""

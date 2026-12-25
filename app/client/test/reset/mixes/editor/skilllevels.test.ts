@@ -29,10 +29,19 @@ nudge(p, 0, "less");
 await wait(200);
 assert.deepEqual([lines(0), lines(1)], [[
   "Painting level 5 in now 3 \u2192  after 2 days",
-  "Mending level 2 now in 6 days \u2192  after never",
+  "Mending level 2 now in 6 days \u2192  after over 14 days",
 ], ["Sweeping level 3 in 4 days"]]);
 
 // undone, the arrows go
 undo(p);
 await wait(200);
 assert.deepEqual(lines(0), ["Painting level 5 in 3 days", "Mending level 2 in 6 days"]);
+
+// past what the forecasts looked at, each is "about"; with no time, nothing of it moved, and it says how far they looked (SC40)
+saved.until_at = after.until_at = after.until_at - 13 * 86400;
+nudge(p, 0, "less");
+await wait(200);
+assert.deepEqual(lines(0), [
+  "Painting level 5 in now about 3 \u2192  after about 2 days",
+  "Mending level 2 now in about 6 days \u2192  after over 1 day",
+]);

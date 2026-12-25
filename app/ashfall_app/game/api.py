@@ -198,9 +198,9 @@ def goals(save: Save, catalogue: Catalogue) -> tuple[GoalView, ...]:
     return runs_to(save, catalogue)
 
 
-def skills(stood: Save, tried: Save, catalogue: Catalogue) -> tuple[SkillAheadView, ...]:
-    """When each skill's next level comes under the player's mix, in the save as it stands and in the copy."""
-    return skills_beside(stood, tried, catalogue)
+def skills(stood: Save, tried: Save, catalogue: Catalogue, found: Forecast) -> tuple[SkillAheadView, ...]:
+    """When each skill's next level comes, in the save as it stands and in the copy. `found` is the paced forecast of the copy."""
+    return skills_beside(stood, tried, catalogue, found)
 
 
 def attempt(save: Save, catalogue: Catalogue, trying: tuple[Action, ...]) -> Save | Refusal:

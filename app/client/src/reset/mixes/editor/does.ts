@@ -2,11 +2,10 @@
 import type { Wire } from "../../../api/reset";
 import { rateOf, writeRate } from "../../head/rates";
 import { itemsRate, underWritten } from "../../shell/amounts";
-import { span } from "../../shell/clock";
 import type { ScreenContext, View } from "../../shell/screen";
 import { realStores } from "../../shell/parts";
 import { el } from "../../../ui/dom";
-import { saying, until, type Until } from "../facts";
+import { inSaid, landsIn, saying, until, type Until } from "../facts";
 
 type Preview = Wire["Preview"];
 type Store = View["stores"][number];
@@ -45,13 +44,6 @@ export function around(ctx: ScreenContext, word: Word, gaps: Record<string, stri
 export function times(ctx: ScreenContext, word: Word, from: string | null, to: string): (Node | string)[] {
   const unit = to.slice(to.lastIndexOf(" "));
   return around(ctx, word, { d: GAP }, change(ctx, from !== null && from !== to && from.endsWith(unit) ? from.slice(0, -unit.length) : from, to));
-}
-
-/** When something lands, in seconds from now, as it was and as it will be. `null` is never, and no `was` is nothing to set it against. */
-export function reach(ctx: ScreenContext, was: number | null | undefined, now: number | null): (Node | string)[] {
-  if (now !== null && was !== null) return times(ctx, "goal_in", was === undefined ? null : span(was), span(now));
-  const said = (d: number | null): string => (d === null ? ctx.word("goal_never") : ctx.word("goal_in", { d: span(d) }));
-  return [change(ctx, was === undefined ? null : said(was), said(now))];
 }
 
 /** "in 30 minutes → …": when something lands, while what it will be isn't known. */
@@ -143,17 +135,25 @@ export function takes(ctx: ScreenContext, sides: Sides, card: string): Store[] {
   });
 }
 
-const hence = (ctx: ScreenContext, at: number | null): number | null => (at === null ? null : at - ctx.now());
-
 /** Each skill the card raises, at its next level and when that lands. */
 export function skillsOf(ctx: ScreenContext, sides: Sides, card: string): Line[] {
   const { view, was, after } = sides;
   const to = after ?? (was === "view" ? null : was);
   if (!to) return [];
-  return view.skills.filter((k) => k.raised_by.includes(card)).flatMap((k) => to.skill_levels.filter((s) => s.skill === k.skill)).map((s) => {
-    const before = was === "view" ? s.now_at : was?.skill_levels.find((w) => w.skill === s.skill)?.then_at;
-    const ahead = before === undefined ? null : hence(ctx, before);
-    const right = sides.pending ? soon(ctx, ahead === null ? null : span(ahead)) : reach(ctx, before === undefined ? undefined : hence(ctx, before), hence(ctx, s.then_at));
-    return { left: [`${s.name} ${ctx.word("level", { n: String(s.level) })}`], right };
-  });
+  return view.skills.filter((k) => k.raised_by.includes(card)).flatMap((k) => to.skill_levels.filter((s) => s.skill === k.skill))
+    .map((s) => ({ left: [`${s.name} ${ctx.word("level", { n: String(s.level) })}`], right: levelLands(ctx, sides, to, s) }));
+}
+
+/** When the level lands as it was and as it will be (SC40). Before the mix as saved has been foretold, only a time within the look's
+ * reach stands for how it was: past it that goes by the starting rates, which isn't how the edit's is worked out. */
+function levelLands(ctx: ScreenContext, { was, pending }: Sides, to: Preview, s: Preview["skill_levels"][number]): (Node | string)[] {
+  const before = was === "view" ? (s.now_at !== null && s.now_at <= to.until_at ? { at: s.now_at, by: to } : null)
+    : was && { at: was.skill_levels.find((w) => w.skill === s.skill)?.then_at, by: was };
+  const from = before && before.at !== undefined ? { at: before.at, said: landsIn(ctx, before.at, before.by) } : null;
+  if (pending) return soon(ctx, from && from.at !== null ? from.said : null);
+  const said = landsIn(ctx, s.then_at, to);
+  if (said === null) return [];
+  if (from && from.at !== null && s.then_at !== null) return times(ctx, "goal_in", from.said, said);
+  const old = from && from.said !== null ? inSaid(ctx, from.at, from.said) : null;
+  return [change(ctx, old, inSaid(ctx, s.then_at, said))];
 }
