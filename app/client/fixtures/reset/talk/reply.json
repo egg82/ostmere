@@ -6,13 +6,10 @@
   "town": "Lower Example",
   "goal": {
    "text": "Paint the mill door before the rain comes.",
-   "links": [
-    {
-     "to": "place",
-     "id": "l1",
-     "words": "the mill door"
-    }
-   ],
+   "leads": {
+    "to": "place",
+    "id": "l1"
+   },
    "tallies": [
     {
      "have": 1,
@@ -46,6 +43,7 @@
     "struck": false,
     "tap": null,
     "links": [],
+    "leads": null,
     "unheard": true,
     "reply": false
    }
@@ -265,7 +263,11 @@
       "stands": false
      }
     ],
-    "told": "She'll notice."
+    "told": "She'll notice.",
+    "row_line": "The paint shed key",
+    "in_full": [
+     "Who keeps the key to the paint shed?"
+    ]
    },
    {
     "question": "q4",
@@ -316,7 +318,11 @@
       "stands": false
      }
     ],
-    "told": "She'll notice."
+    "told": "She'll notice.",
+    "row_line": "The paint shed key",
+    "in_full": [
+     "Who keeps the key to the paint shed?"
+    ]
    }
   ],
   "cards": [
@@ -1368,7 +1374,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "17e0511dcc88160e",
+   "revision": "b257db1385ce5a79",
    "new_page_ids": [
     "j3",
     "j4",
@@ -2590,6 +2596,10 @@
    {
     "word": "order_none",
     "text": "Use the rule for every job"
+   },
+   {
+    "word": "order_none_waits",
+    "text": "No rule: you pick"
    },
    {
     "word": "order_who",

@@ -680,6 +680,13 @@ export interface components {
             /** Answers */
             answers: components["schemas"]["Answer"][];
             told: components["schemas"]["Words"] | null;
+            /** @description The question in one line, for the closed row (SC20). */
+            row_line: components["schemas"]["Words"];
+            /**
+             * In Full
+             * @description The opened row's question: its own lines, or `told` where it has none.
+             */
+            in_full: components["schemas"]["Words"][];
         };
         /**
          * Chapter
@@ -798,6 +805,11 @@ export interface components {
             tap: components["schemas"]["TapOn"] | null;
             /** Links */
             links: components["schemas"]["Link"][];
+            /**
+             * @description Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and
+             *     of every other line.
+             */
+            leads: components["schemas"]["Beside"] | null;
             /** @description What brought it. Null: no card or answer did, or it is from before that was kept. */
             brought_by: components["schemas"]["Cause"] | null;
         };
@@ -826,9 +838,11 @@ export interface components {
          */
         Decided: {
             question: components["schemas"]["Id"];
+            /** @description The question in one line, for the closed row (SC20). */
+            row_line: components["schemas"]["Words"];
             /**
              * Paragraphs
-             * @description What its card says besides its buttons. The last says what is asked.
+             * @description What its card says besides its buttons, the last of which says what is asked; or what answering told, where it says nothing else.
              */
             paragraphs: components["schemas"]["Words"][];
             /** @description The button of the answer that stands. */
@@ -941,8 +955,8 @@ export interface components {
         /** Goal */
         Goal: {
             text: components["schemas"]["Words"];
-            /** Links */
-            links: components["schemas"]["Link"][];
+            /** @description Where a tap on it goes (SC44). Null: nowhere. */
+            leads: components["schemas"]["Beside"] | null;
             /** Tallies */
             tallies: components["schemas"]["Count"][];
         };
@@ -994,6 +1008,11 @@ export interface components {
             tap: components["schemas"]["TapOn"] | null;
             /** Links */
             links: components["schemas"]["Link"][];
+            /**
+             * @description Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and
+             *     of every other line.
+             */
+            leads: components["schemas"]["Beside"] | null;
             /** @description Which part of it the line is, for the heading over the part. */
             home_part: components["schemas"]["HomePart"];
         };
@@ -1074,6 +1093,11 @@ export interface components {
             tap: components["schemas"]["TapOn"] | null;
             /** Links */
             links: components["schemas"]["Link"][];
+            /**
+             * @description Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and
+             *     of every other line.
+             */
+            leads: components["schemas"]["Beside"] | null;
         };
         /**
          * Link
@@ -1089,7 +1113,7 @@ export interface components {
          * LinkTo
          * @enum {string}
          */
-        LinkTo: "card" | "question" | "place" | "person" | "store" | "skill" | "road" | "book_page" | "screen" | "part";
+        LinkTo: "card" | "question" | "place" | "person" | "store" | "skill" | "road" | "book_page" | "tab" | "screen" | "part";
         /**
          * LookRequest
          * @description What the player has now opened or dismissed, so that its mark clears. It isn't an action: it carries no count, changes nothing
@@ -1365,6 +1389,8 @@ export interface components {
             beside: components["schemas"]["Beside"] | null;
             /** Links */
             links: components["schemas"]["Link"][];
+            /** @description Where a tap on it goes (SC2). Null: nowhere. */
+            leads: components["schemas"]["Beside"] | null;
         };
         /** Odds */
         Odds: {
@@ -2359,6 +2385,11 @@ export interface components {
             tap: components["schemas"]["TapOn"] | null;
             /** Links */
             links: components["schemas"]["Link"][];
+            /**
+             * @description Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and
+             *     of every other line.
+             */
+            leads: components["schemas"]["Beside"] | null;
             /**
              * Unheard
              * @description The page hasn't said it has shown it.

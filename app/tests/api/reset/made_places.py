@@ -22,7 +22,7 @@ def people() -> list[p.Person]:
 
 
 def changeable(q: str, at: Thing, who: Thing | None, ask: str) -> k.Changeable:
-    return k.Changeable(question=q, place=at.id, person=who.id if who else None, paragraphs=[ask], told="She'll notice.", answers=[
+    return k.Changeable(question=q, place=at.id, person=who.id if who else None, paragraphs=[ask], told="She'll notice.", row_line=ask, in_full=[ask], answers=[
         answer(9, "Orla", "She has it now.", stands=True), answer(10, "Nobody", "Leave it on the hook.", cost=[price(0, 2, 40)])])
 
 
@@ -45,7 +45,7 @@ def hard() -> dict[str, object]:
                                  answers=[answer(1, "Red", "Two coats."), answer(2, "Green", "As it was.")], told="Somebody will remember.",
                                  asked_at=NOW - DAY, new=True, again=False, holds=None, soon=False,
                                  links=[link(LinkTo.PLACE, MILL, "the mill")])],
-        "goal": a.Goal(text="Paint the mill door before the rain comes.", links=[w.Link(to=LinkTo.PLACE, id=MILL.id, words="the mill door")], tallies=[]),
+        "goal": a.Goal(text="Paint the mill door before the rain comes.", leads=w.Beside(to=LinkTo.PLACE, id=MILL.id), tallies=[]),
     }
 
 

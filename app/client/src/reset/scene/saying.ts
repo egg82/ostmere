@@ -82,6 +82,10 @@ export function lineNode(ctx: ScreenContext, line: Line, same: boolean, followin
     const drawn = el("s", "", line.text);
     drawn.setAttribute("aria-hidden", "true");
     words.append(drawn, el("span", "heard-only", ctx.word("struck", { text: line.text })));
+  } else if (following && line.leads) {   // what is waiting, tapped anywhere (SC54)
+    const go = leads(ctx, following.view, line.leads);
+    if (go) { node.append(rowOf(line.text, () => { following.went(go); })); return node; }
+    words.textContent = line.text;
   } else if (following && line.links.length > 0) {
     const only = line.links.length === 1 ? leads(ctx, following.view, line.links[0]!) : null;
     if (only) { node.append(rowOf(line.text, () => { following.went(only); })); return node; }

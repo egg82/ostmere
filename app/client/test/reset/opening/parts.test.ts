@@ -9,8 +9,8 @@ const base = payload<Wire["Shown"]>("first_day").view;
 const storeId = base.stores[0]!.store;
 const own = base.days[0]!;
 const other = { ...own, owner: "n43", name: "n43" };
-const goal = { text: base.goal!.text, links: [{ to: "store" as const, id: storeId, words: "w" }], tallies: [] };
-const note = { note: "nt1", line: "nt1", text: "t", links: [], beside: { to: "store" as const, id: storeId, words: "w" } };
+const goal = { text: base.goal!.text, leads: { to: "store" as const, id: storeId }, tallies: [] };
+const note = { note: "nt1", line: "nt1", text: "t", links: [], leads: null, beside: { to: "store" as const, id: storeId, words: "w" } };
 const held: View = { ...base, days: [own, other], goal, notes: [note], orders: [], mixes: [] };
 const at = (parts: string[] | null, more: Partial<View> = {}): View =>
   ({ ...held, ...more, opened: parts && { open_parts: parts as ("mix" | "ledger" | "book")[], open_skills: [] } });

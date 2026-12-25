@@ -11,6 +11,7 @@ from .conditions import ALWAYS, Cases, Condition, Value
 from .effects import Bound, CardTarget, Effect, PersonTarget
 from .ids import BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
 from .parts.levels import Level
+from .parts.tap import Lead, Tap
 
 
 class StateKind(Enum):
@@ -164,14 +165,6 @@ class Blank:
 
 
 @dataclass(frozen=True)
-class Tap:
-    """What the player taps before the line goes on. Both are None where the sheet says only that it waits."""
-
-    name: str | None = None
-    spot: str | None = None
-
-
-@dataclass(frozen=True)
 class Line:
     id: LineKey
     stretch: StretchId
@@ -191,6 +184,8 @@ class Line:
     reads nothing of a later stretch."""
     after_scene: bool = False
     """Of a card's stage or outcome: it plays after the scenes that stage brought, and by itself if none of them plays (EN22)."""
+    leads: Lead | None = None
+    """Where a goal or a waiting line of the coming home leads (SC2); None: nowhere."""
 
 
 @dataclass(frozen=True)

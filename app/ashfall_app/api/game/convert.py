@@ -11,7 +11,7 @@ from .answers import BookShown
 from .convert_days import bar, bill, day, mix, row
 from .convert_drawn import people, picture, places, sheet, sound
 from .convert_work import answers, card
-from .convert_words import book_marks, chapter, end, ended, home_line, line, link, note, revision, scene, talk_line
+from .convert_words import beside, book_marks, chapter, end, ended, home_line, line, link, note, revision, scene, talk_line
 from .names import Names
 
 
@@ -19,7 +19,7 @@ def wire_view(v: View) -> view.View:
     """Everything of `v` that the page draws. `screen` isn't read: every record in it has a typed field."""
     n = Names(v)
     return view.View(
-        at=v.at, actions=v.actions, town=v.town, goal=None if v.goal is None else around.Goal(text=v.goal, links=[link(k) for k in v.goal_links],
+        at=v.at, actions=v.actions, town=v.town, goal=None if v.goal is None else around.Goal(text=v.goal, leads=beside(v.goal_links[0]) if v.goal_links else None,
                                                            tallies=[around.Count(have=h, of=n) for h, n in v.goal_counts]),
         season=_season(v.season) if v.season else None, home=[home_line(s) for s in v.home],
         scene=scene(n, v.scene) if v.scene else None,
@@ -73,7 +73,7 @@ def _changeable(n: Names, v: View) -> list[work.Changeable]:
         if not q.change:
             continue
         out.append(work.Changeable(question=q.question, place=q.place, person=q.about, paragraphs=list(q.lines),
-                                   answers=answers(n, q), told=q.told))
+                                   answers=answers(n, q), told=q.told, row_line=q.row_line or "", in_full=list(q.in_full)))
     return out
 
 

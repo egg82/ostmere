@@ -13,7 +13,7 @@ from ashfall_app.design.cards import Again, Sets, SetTo
 from ashfall_app.design.conditions import Condition, Fact, Facts
 from ashfall_app.design.effects import On, StoreTarget
 from ashfall_app.design.evaluate import reads
-from ashfall_app.design.ids import OPENING, EffectId, PersonId, PlaceId, StateId, person_slot
+from ashfall_app.design.ids import OPENING, ROW_OF, EffectId, PersonId, PlaceId, StateId, person_slot
 from ashfall_app.design.records import Line, Slot
 from ashfall_app.economy.limits.pot import NO_MEAL
 from ashfall_app.economy.state import CardShare
@@ -209,6 +209,9 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
         yield from _held(catalogue, facts, f"card:{q}", held)
         asked = catalogue.questions[OfferId(q)]
         yield from _answers(catalogue, facts, asked.id, held)
+    for q in catalogue.questions:   # SC20: a closed row's line, of a question answered or settled and not asked now
+        if q not in save.story.asked and (q in save.story.answered or save.story.states.get(StateId(q)) is not None):
+            yield from _held(catalogue, facts, f"{ROW_OF}{q}", held)
     opened = {s.id: s.order for s in catalogue.stretches if s.id in save.story.opened}
     goals = [x for x in catalogue.lines.get(Slot.GOAL, ()) if x.stretch in opened]
     newest = max((opened[x.stretch] for x in goals), default=0)
@@ -289,7 +292,7 @@ def leaks(got: View, save: Save, catalogue: Catalogue) -> list[str]:
 
 
 TEXTS = {"text", "goal", "lines", "told", "holds", "words", "name", "names", "town", "next", "changes", "sections", "waits", "doing",
-         "kept", "reached", "became", "past", "counts", "title", "count", "gone", "shows"}
+         "kept", "reached", "became", "past", "counts", "title", "count", "gone", "shows", "row_line", "in_full"}
 """Fields of a view that hold words. Any other string in it is an id, which `names` has to hold as well."""
 
 

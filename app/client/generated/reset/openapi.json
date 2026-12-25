@@ -1981,6 +1981,18 @@
                 "type": "null"
               }
             ]
+          },
+          "row_line": {
+            "$ref": "#/components/schemas/Words",
+            "description": "The question in one line, for the closed row (SC20)."
+          },
+          "in_full": {
+            "description": "The opened row's question: its own lines, or `told` where it has none.",
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "In Full",
+            "type": "array"
           }
         },
         "required": [
@@ -1989,7 +2001,9 @@
           "person",
           "paragraphs",
           "answers",
-          "told"
+          "told",
+          "row_line",
+          "in_full"
         ],
         "title": "Changeable",
         "type": "object"
@@ -2324,6 +2338,17 @@
             "title": "Links",
             "type": "array"
           },
+          "leads": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Beside"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and\nof every other line."
+          },
           "brought_by": {
             "anyOf": [
               {
@@ -2346,6 +2371,7 @@
           "struck",
           "tap",
           "links",
+          "leads",
           "brought_by"
         ],
         "title": "DayLine",
@@ -2400,8 +2426,12 @@
           "question": {
             "$ref": "#/components/schemas/Id"
           },
+          "row_line": {
+            "$ref": "#/components/schemas/Words",
+            "description": "The question in one line, for the closed row (SC20)."
+          },
           "paragraphs": {
-            "description": "What its card says besides its buttons. The last says what is asked.",
+            "description": "What its card says besides its buttons, the last of which says what is asked; or what answering told, where it says nothing else.",
             "items": {
               "$ref": "#/components/schemas/Words"
             },
@@ -2420,6 +2450,7 @@
         },
         "required": [
           "question",
+          "row_line",
           "paragraphs",
           "button",
           "change"
@@ -2709,12 +2740,16 @@
           "text": {
             "$ref": "#/components/schemas/Words"
           },
-          "links": {
-            "items": {
-              "$ref": "#/components/schemas/Link"
-            },
-            "title": "Links",
-            "type": "array"
+          "leads": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Beside"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where a tap on it goes (SC44). Null: nowhere."
           },
           "tallies": {
             "items": {
@@ -2726,7 +2761,7 @@
         },
         "required": [
           "text",
-          "links",
+          "leads",
           "tallies"
         ],
         "title": "Goal",
@@ -2868,6 +2903,17 @@
             "title": "Links",
             "type": "array"
           },
+          "leads": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Beside"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and\nof every other line."
+          },
           "home_part": {
             "$ref": "#/components/schemas/HomePart",
             "description": "Which part of it the line is, for the heading over the part."
@@ -2883,6 +2929,7 @@
           "struck",
           "tap",
           "links",
+          "leads",
           "home_part"
         ],
         "title": "HomeLine",
@@ -3103,6 +3150,17 @@
             },
             "title": "Links",
             "type": "array"
+          },
+          "leads": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Beside"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and\nof every other line."
           }
         },
         "required": [
@@ -3114,7 +3172,8 @@
           "face",
           "struck",
           "tap",
-          "links"
+          "links",
+          "leads"
         ],
         "title": "Line",
         "type": "object"
@@ -3152,6 +3211,7 @@
           "skill",
           "road",
           "book_page",
+          "tab",
           "screen",
           "part"
         ],
@@ -3867,13 +3927,25 @@
             },
             "title": "Links",
             "type": "array"
+          },
+          "leads": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Beside"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where a tap on it goes (SC2). Null: nowhere."
           }
         },
         "required": [
           "line",
           "text",
           "beside",
-          "links"
+          "links",
+          "leads"
         ],
         "title": "Note",
         "type": "object"
@@ -6594,6 +6666,17 @@
             "title": "Links",
             "type": "array"
           },
+          "leads": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Beside"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and\nof every other line."
+          },
           "unheard": {
             "description": "The page hasn't said it has shown it.",
             "title": "Unheard",
@@ -6615,6 +6698,7 @@
           "struck",
           "tap",
           "links",
+          "leads",
           "unheard",
           "reply"
         ],

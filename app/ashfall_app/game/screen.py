@@ -10,8 +10,9 @@ from ..economy.steps import Forecast as Forecast
 from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
-from .told import CampView, ComingView, EndedView, EndView, FeltView, HomeSpoken, Link, NoteView, OpenView, PartView, RuleNeedView, SceneView, SeasonView, Spoken, TalkSpoken
+from .told import Beside, CampView, ComingView, EndedView, EndView, FeltView, HomeSpoken, OpenView, PartView, RuleNeedView, SceneView, SeasonView, Spoken, TalkSpoken
 from .views.choices import Asked, CardView, QuestionView
+from .views.notes import NoteView
 from .work import DayView, GuardView, Named, QueueView, ScreenView
 
 
@@ -175,7 +176,8 @@ class View:
     """This visit's talk, nag and raid lines. Nothing says which is which, because they look the same (SC49)."""
     notes: tuple[NoteView, ...]
     book: tuple[PartView, ...]
-    goal_links: tuple[Link, ...]
+    goal_links: tuple[Beside, ...]
+    """Where a tap on the goal goes, while that is on screen (SC44). One or none."""
     goal_counts: tuple[tuple[int, int], ...]
     """(have, of) for each count a scene waits on (game/show/head/counted.py)."""
     picture: Picture | None

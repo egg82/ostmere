@@ -7,7 +7,7 @@ type View = Wire["View"];
 type Line = Wire["Line"];
 const base = payload<Wire["Shown"]>("first_day").view;
 const line = (id: string, more: Partial<Line> = {}): Line =>
-  ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], line: id, text: `said ${id}`, ...more });
+  ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], leads: null, line: id, text: `said ${id}`, ...more });
 const ended = (id: string, replaced: boolean): Wire["Ended"] => ({ card: "c1", name: "the job", result: null, lines: [line(id)], hurts: [], left_undone: false, replaced, at: 0, unheard: false });
 const at = (more: Partial<View>): View => ({ ...base, opened: { open_parts: [], open_skills: [] }, scene: null, ended: [], top_line: null, ...more });
 const up = (v: View): Promise<Page> => page(["first_day"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), () => v); });

@@ -20,6 +20,8 @@ class LinkTo(Enum):
     SKILL = "skill"
     ROAD = "road"
     BOOK_PAGE = "book_page"
+    TAB = "tab"
+    """A screen of the page, by its name."""
     SCREEN = "screen"
     PART = "part"
     """A part of a screen that a note stands beside: `mix`, `rules`, `coming` or `settings`."""
@@ -86,10 +88,19 @@ class DaySpoken(Spoken):
 
 
 @dataclass(frozen=True)
+class Beside:
+    """The thing a note stands beside. Nothing of the note's text is tapped for it, so it has no words."""
+
+    to: LinkTo
+    id: str
+
+
+@dataclass(frozen=True)
 class HomeSpoken(Spoken):
     """A line of the coming-home scene."""
 
     home_part: HomePart
+    leads: Beside | None = None   # of what is waiting, where a tap on it goes (SC2); None: nowhere
 
 
 @dataclass(frozen=True)
@@ -156,24 +167,6 @@ class EndedView:
     """The job has stages still to do, so it isn't finished (SC24)."""
 
 
-@dataclass(frozen=True)
-class Beside:
-    """The thing a note stands beside. Nothing of the note's text is tapped for it, so it has no words."""
-
-    to: LinkTo
-    id: str
-
-
-@dataclass(frozen=True)
-class NoteView:
-    """A note that nobody has dismissed (SC53)."""
-
-    line: LineKey
-    text: str
-    beside: Beside | None
-    links: tuple[Link, ...]
-
-
 class BookPart(Enum):
     HAPPENED = "happened"
     JOURNAL = "journal"
@@ -190,8 +183,10 @@ class Decided:
     """A question that has an answer."""
 
     question: OfferId
+    row_line: str
+    """What its closed row says (SC20)."""
     asked: tuple[str, ...]
-    """What its card says now besides its buttons."""
+    """What its card says now besides its buttons, or `told` where it says nothing else."""
     answer: str
     """The button of the answer that stands."""
     change: bool

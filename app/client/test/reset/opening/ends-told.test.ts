@@ -15,7 +15,7 @@ Object.defineProperties(FakeEl.prototype, {
   scrollHeight: { get(this: FakeEl) { return this.querySelectorAll(".said").reduce((n, s) => n + (s.textContent.includes("wide") ? 40 : 10), 0); } },
 });
 
-const line = (id: string): Line => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], line: id, text: `said ${id}` });
+const line = (id: string): Line => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], leads: null, line: id, text: `said ${id}` });
 const end = (at: number, ids: string[], more: Partial<Wire["Ended"]> = {}): Wire["Ended"] =>
   ({ card: "c1", name: "the job", result: null, lines: ids.map(line), hurts: [], left_undone: false, replaced: false, at, unheard: true, ...more });
 const view = (more: Partial<View>): View => ({ ...base, home: [], opened: { open_parts: [], open_skills: [] }, scene: null, ended: [], top_line: null, ...more });

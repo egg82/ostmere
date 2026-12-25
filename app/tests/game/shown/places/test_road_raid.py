@@ -67,8 +67,12 @@ def test_a_word_that_the_sheets_lack_goes_by_its_id_and_fills_when_it_comes(made
     save = raided_town(made, guard_wood="escort")
     (sent,) = [r for r in wire_view(shown(save, made, Seam())).roads if r.road == "post"]
     assert sent.raids is not None and sent.turned is not None and [g.id for g in sent.standing] == ["escort"]
+    assert sent.raids.name and sent.standing[0].name and sent.turned.name
     had = next(s for s in made.screens if s.kind == "ui-words")
     ids = ("value:raid_where=wood", "value:raid_guard=escort", "state:raid_turned")
+    bare = replace(made, screens=tuple(s for s in made.screens if s.id not in ids))
+    (sent,) = [r for r in wire_view(shown(save, bare, Seam())).roads if r.road == "post"]
+    assert sent.raids is not None and (sent.raids.id, sent.raids.name, sent.standing[0].id, sent.standing[0].name) == ("wood", None, "escort", None)
     rows = tuple(replace(had, id=i, fields={"text": f"word {n}"}) for n, i in enumerate(ids))
     worded = replace(made, screens=(*(s for s in made.screens if s.id not in ids), *rows))
     (sent,) = [r for r in wire_view(shown(save, worded, Seam())).roads if r.road == "post"]

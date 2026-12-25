@@ -63,7 +63,7 @@ assert.equal(all(p, ".given").length, 0);
 
 // loose notes are up one at a time, the next when one is dismissed
 const quiet = payload<Shown>("talk/quiet");
-const two: Shown = { ...quiet, view: { ...quiet.view, notes: [...quiet.view.notes, { line: "n9", text: "A second note.", beside: null, links: [] }] } };
+const two: Shown = { ...quiet, view: { ...quiet.view, notes: [...quiet.view.notes, { line: "n9", text: "A second note.", beside: null, links: [], leads: null }] } };
 p = await page(["talk/quiet"], (s) => { s.open = () => Promise.resolve(two); });
 const loose = async (): Promise<string | null> => { set(p, ".home-notes", 0, 100, 340, 0); await pressed(); return upNote(); };
 const off2 = async (): Promise<void> => { noteBox().querySelector(".cross")!.click(); await wait(1600); };
@@ -78,7 +78,7 @@ const gone = hard.view.notes.find((n) => n.line === "n4")!;
 p = await page(["talk/hard"], (s) => {
   s.book = () => Promise.resolve({
     kind: "book", revision: hard.view.book.revision,
-    chapters: [{ part: "journal", title: "Journal", pages: [{ page: "h9", title: "Told once", person: null, sketch: null, gone: [], decided: [], day_ids: [], day_number: null, lines: [{ line: gone.line, voice: "telling", person: null, name: null, face: null, text: gone.text, links: [], struck: false, tap: null }] }] }],
+    chapters: [{ part: "journal", title: "Journal", pages: [{ page: "h9", title: "Told once", person: null, sketch: null, gone: [], decided: [], day_ids: [], day_number: null, lines: [{ line: gone.line, voice: "telling", person: null, name: null, face: null, text: gone.text, links: [], struck: false, tap: null, leads: null }] }] }],
   });
 });
 set(p, ".home-notes", 0, 100, 340, 0);

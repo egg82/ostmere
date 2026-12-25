@@ -18,7 +18,7 @@ from tests.economy.small import there
 from tests.economy.towns import facts_of, holding
 
 FUEL: Mapping[Name, Value] = {(Fact.OPENED, "iii-5"): True, (Fact.SEEN, "news"): True, (Fact.STATE, "seam"): "held",
-                              (Fact.STATE, "post_way"): "keep", (Fact.STATE, "nicholas_is"): "post"}
+                              (Fact.STATE, "post_way"): "keep", (Fact.STATE, "nicholas_is"): "post", (Fact.STATE, "fuel_way"): "one"}
 CHARCOAL = StoreId("charcoal")
 
 
@@ -38,16 +38,30 @@ def test_a_raid_for_the_food_going_out_takes_the_fuel_and_nothing_of_the_towns(m
     assert measure(out[4], made, facts_of(made, ROAD_TOWN))[StateId("raid_took")] == "food"
 
 
-@pytest.mark.parametrize("more", [{(Fact.STATE, "post_way"): "home"}, {(Fact.STATE, "seam"): "lost"}, {(Fact.SEEN, "sold"): True}])
+@pytest.mark.parametrize("more", [{(Fact.STATE, "post_way"): "home"}, {(Fact.STATE, "seam"): "lost"}, {(Fact.SEEN, "sold"): True},
+                                  {(Fact.STATE, "fuel_way"): "none"}])
 def test_while_the_post_is_sent_none_the_cart_has_food_on_it(made: Catalogue, more: Mapping[Name, Value]) -> None:
     last = dawns(made, holding(meals=900), 3, {**FUEL, **more})[-1]
     assert stolen(last) == [("food", "meals", 48)] and counted(made, last) == (False, False) and there(last, "meals") == 852
+
+
+def test_a_cart_of_peat_loses_what_its_own_rate_says(made: Catalogue) -> None:
+    peat: Mapping[Name, Value] = {**FUEL, (Fact.STATE, "fuel_way"): "peat"}
+    last = dawns(made, holding(meals=900), 3, peat)[-1]
+    said = ahead(town(holding(meals=900), made, facts_of(made, {**ROAD_TOWN, **peat})))
+    assert stolen(last) == [("food", "charcoal", 58)] and counted(made, last) == (True, False)
+    assert said is not None and dict(said.takes) == {CHARCOAL: units(58)} and said.fuel
 
 
 @pytest.mark.parametrize("more", [FOOD, {**LINE, **guard("escort")}])
 def test_one_that_is_turned_away_takes_no_fuel(made: Catalogue, more: Mapping[Name, Value]) -> None:
     last = dawns(made, holding(meals=900), 3, {**FUEL, **more})[-1]
     assert stolen(last) == [("food", None, 0)] and counted(made, last) == (False, False)
+
+
+def test_the_forecast_names_what_stands_before_the_fuel_and_that_it_turns_it_away(made: Catalogue) -> None:
+    said = ahead(town(holding(meals=900), made, facts_of(made, {**ROAD_TOWN, **FUEL, **LINE, **guard("escort")})))
+    assert said is not None and (said.standing, said.turned, said.fuel) == (("escort",), True, True) and not said.takes
 
 
 def test_a_raid_for_the_wood_coming_home_finds_no_fuel(made: Catalogue) -> None:

@@ -6,13 +6,10 @@
   "town": "Lower Example",
   "goal": {
    "text": "Paint the mill door before the rain comes.",
-   "links": [
-    {
-     "to": "place",
-     "id": "l1",
-     "words": "the mill door"
-    }
-   ],
+   "leads": {
+    "to": "place",
+    "id": "l1"
+   },
    "tallies": [
     {
      "have": 1,
@@ -3329,7 +3326,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "17e0511dcc88160e",
+   "revision": "b257db1385ce5a79",
    "new_page_ids": [
     "j3",
     "j4",
@@ -4551,6 +4548,10 @@
    {
     "word": "order_none",
     "text": "Use the rule for every job"
+   },
+   {
+    "word": "order_none_waits",
+    "text": "No rule: you pick"
    },
    {
     "word": "order_who",

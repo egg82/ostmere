@@ -9,7 +9,7 @@ from ..catalogue import Catalogue
 from ..conditions import Atom, Condition, Fact, Name, Not, Value
 from ..effects import PersonTarget, StateTarget
 from ..evaluate import first, holds
-from ..ids import KNOWN_OF, OPENING, PLAYER, StateId
+from ..ids import KNOWN_OF, OPENING, PLAYER, ROW_OF, StateId
 from ..records import Slot, StateKind
 from ..sides import parts
 from . import checks_names
@@ -24,7 +24,7 @@ PARTS = ("mix", "rules", "coming", "settings", "rule_mark")
 def problems(made: Catalogue, released: Mapping[str, Row], joins: frozenset[str] = frozenset()) -> tuple[str, ...]:
     return (*checks_names.names(made), *checks_names.given(made), *checks_names.reached(made), *ruled(made), *counted(made), *hurt(made), *whole(made),
             *queued(made), *kept(made, released),
-            *newcomers(made, released, joins), *worded(made), *stood(made), *besides(made), *after_scenes(made), *known_of(made))
+            *newcomers(made, released, joins), *worded(made), *stood(made), *besides(made), *after_scenes(made), *known_of(made), *row_of(made))
 
 
 def after_scenes(made: Catalogue) -> Iterator[str]:
@@ -47,6 +47,16 @@ def known_of(made: Catalogue) -> Iterator[str]:
                 yield f"{where}: nobody with a page has this id"
             yield from (f"{line.id}: what is known of a person is said by telling, and this by {line.who}" for line in lines if line.who != "telling")
             yield from (f"{line.id}: what is known of a person sets nothing" for line in lines if line.sets)
+
+
+def row_of(made: Catalogue) -> Iterator[str]:
+    """A closed row's line asks a question there is, in the game's own voice (SC20)."""
+    for where, lines in made.lines.items():
+        if not isinstance(where, Slot) and where.startswith(ROW_OF):
+            if where.removeprefix(ROW_OF) not in made.questions:
+                yield f"{where}: no question has this id"
+            yield from (f"{line.id}: a closed row's line is said by telling, and this by {line.who}" for line in lines if line.who != "telling")
+            yield from (f"{line.id}: a closed row's line sets nothing" for line in lines if line.sets)
 
 
 def ruled(made: Catalogue) -> Iterator[str]:

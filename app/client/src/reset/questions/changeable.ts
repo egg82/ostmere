@@ -1,4 +1,4 @@
-// An answer that was given, on the page of the person or place it is about (SC20): a closed row with the question on one line and
+// An answer that was given, on the page of the person or place it is about (SC20): a closed row with the question in one line and
 // the answer that stands, which a tap opens to the whole of both. It never says what ends the chance. "Change" opens the question's
 // own page, where nothing is paid without the confirm.
 import type { Wire } from "../../api/reset";
@@ -10,7 +10,8 @@ import { caseOf, costLine, whyNot } from "./says";
 /** One that can't be changed any more: it opens to the same, with nothing to press. */
 export interface Fixed {
   question: string;
-  paragraphs: string[];
+  row_line: string;
+  in_full: string[];
   answers: { button: string; stands: boolean }[];
   fixed: true;
 }
@@ -53,8 +54,10 @@ function decided(ctx: ScreenContext, first: Row): Decided {
   const change = el("button", "quiet-button");
   change.type = "button";
   change.addEventListener("click", () => { tapFeedback(); ctx.asking.open(question); });
+  let now = first;
   const fold = (): void => {
-    const is = open.has(question);
+    const is = open.has(question), says = is ? now.in_full : [now.row_line];
+    fill(asks, says, () => says.flatMap((t) => [el("span", "", t), " "]));
     top.setAttribute("aria-expanded", String(is));
     stands.hidden = is;
     rest.hidden = !is;
@@ -67,7 +70,7 @@ function decided(ctx: ScreenContext, first: Row): Decided {
   });
   node.append(top, rest);
   const draw = (d: Row): void => {
-    fill(asks, d.paragraphs, () => d.paragraphs.flatMap((t) => [el("span", "", t), " "]));
+    now = d;
     setText(stands, d.answers.find((a) => a.stands)?.button ?? "");
     if ("fixed" in d) only(rest, fixedAnswers(d));
     else {
