@@ -3,6 +3,7 @@ after the write is committed, so an answer that is lost, or a view that fails, n
 finds it done."""
 from collections.abc import Generator
 from contextlib import contextmanager
+from dataclasses import replace
 
 from fastapi import APIRouter, Request
 
@@ -15,18 +16,21 @@ from ...game.save import Save
 from ...game.screen import View
 from ...game.work import Named
 from ...saves.towns.interface import ActionsLimited, Behind, NoTown, Now, Refused, Tried, TownUnavailable
-from ...engine.core.ids import CardId
+from ...engine.core.ids import CardId, LineKey
+from ...game.told import Beside, BookPart, LinkTo, PartView
 from ...design.ids import PersonId
 from ...saves.towns.phases import phase
 from ..errors import not_found, rate_limited, unavailable
 from ..player import session
-from . import answers, asked, mention, work
+from . import answers, asked, work
 from .convert import wire_book, wire_view
 from .convert_ahead import preview, party_shown
 from .convert_words import day_line
 from .convert_work import block
 from .names import Names
 from .requests import ActRequest, BeginRequest, DayRequest, LookRequest, OpenRequest, PartyRequest, PreviewRequest
+
+_SETTINGS = Beside(LinkTo.PART, "settings")
 
 type _Errors = dict[int | str, dict[str, object]]
 _BEGIN: _Errors = {
@@ -103,7 +107,7 @@ def add_town_routes(router: APIRouter) -> None:
         """The Book's words as of the view that the page holds: the save isn't moved to now, so its revision is that view's."""
         account, s = session.account(request), services.of(request)
         with _answered():
-            return wire_book(mention.for_account(_view(s.towns.stored(account), s.towns.catalogue(), account), s.accounts, account))
+            return wire_book(_for_account(_view(s.towns.stored(account), s.towns.catalogue(), account), s.accounts, account))
 
     @router.post("/town/day", response_model=answers.DayShown, operation_id="read_town_day", responses=_ERRORS)
     def day(request: Request, sent: DayRequest) -> answers.DayShown:
@@ -149,6 +153,22 @@ def add_town_routes(router: APIRouter) -> None:
                            api.skills(got.stood, got.save, catalogue))
 
 
+def _for_account(v: View, accounts: Accounts, account: int) -> View:
+    """SC79's one note about reminders is not for an account that is past it: it is left off beside its thing and off the Book's page of
+    notes. That is the account's and not the town's, so it is asked here, and only while the note is still to be dismissed."""
+    lines = {n.line for n in v.notes if n.beside == _SETTINGS}
+    if not lines or not accounts.past_reminder_note(account):
+        return v
+    return replace(v, notes=tuple(n for n in v.notes if n.line not in lines), book=tuple(_without(part, lines) for part in v.book))
+
+
+def _without(part: PartView, lines: set[LineKey]) -> PartView:
+    if part.part is not BookPart.NOTES:
+        return part
+    pages = (replace(page, lines=tuple(x for x in page.lines if x.line not in lines)) for page in part.pages)
+    return replace(part, pages=tuple(page for page in pages if page.lines))
+
+
 def _view(save: Save, catalogue: Catalogue, account: int, refusal: Refusal | None = None) -> View:
     with phase("view", account, actions=save.actions):
         return api.view(save, catalogue, refusal)
@@ -156,7 +176,7 @@ def _view(save: Save, catalogue: Catalogue, account: int, refusal: Refusal | Non
 
 def _reply(got: Now | Behind | Refused, catalogue: Catalogue, account: int, accounts: Accounts) -> answers.Reply:
     if isinstance(got, Now):
-        return answers.Shown(kind="view", view=wire_view(mention.for_account(_view(got.save, catalogue, account), accounts, account)))
+        return answers.Shown(kind="view", view=wire_view(_for_account(_view(got.save, catalogue, account), accounts, account)))
     return _not_now(got, catalogue, account, accounts)
 
 
@@ -167,7 +187,7 @@ def _not_now(got: Behind | Refused, catalogue: Catalogue, account: int, accounts
             return answers.CatchingUp(kind="catching_up", town=v.town, picture=v.picture, reached_at=reached_at, until_at=until_at,
                                       own_words=v.own_words)
         case Refused(refusal, save):
-            return _refused(refusal, mention.for_account(_view(save, catalogue, account, refusal), accounts, account))
+            return _refused(refusal, _for_account(_view(save, catalogue, account, refusal), accounts, account))
 
 
 def _refused(refusal: Refusal, v: View) -> answers.Refused:

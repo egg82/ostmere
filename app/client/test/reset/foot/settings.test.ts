@@ -31,8 +31,7 @@ const manager = {
     return Promise.resolve(sub);
   },
 };
-const reply = (status: number, body: unknown): Response =>
-  ({ ok: status < 400, status, headers: { get: () => null }, json: () => Promise.resolve(body), text: () => Promise.resolve(JSON.stringify(body)) }) as unknown as Response;
+const reply = (status: number, body: unknown): Response => new Response(body === null ? null : JSON.stringify(body), { status });
 
 globalThis.fetch = ((url: string, init?: { method?: string; body?: string }) => {
   const method = init?.method ?? "GET";
@@ -42,7 +41,7 @@ globalThis.fetch = ((url: string, init?: { method?: string; body?: string }) => 
   if (url !== "/api/reminders") return Promise.reject(new Error(`nothing answers ${url}`));
   if (method === "DELETE") { stored = null; return Promise.resolve(reply(204, null)); }
   if (body!["after_hours"] === null && body!["hands_free"] === null) return Promise.resolve(stored ? reply(200, stored) : reply(404, { code: "not_found" }));
-  const { after_hours, send_from_hour, send_until_hour, hands_free, story } = body as unknown as Kinds;
+  const { after_hours, send_from_hour, send_until_hour, hands_free, story } = JSON.parse(init!.body!) as Kinds;
   stored = { after_hours, send_from_hour, send_until_hour, hands_free, story };
   return Promise.resolve(reply(200, stored));
 }) as typeof fetch;
@@ -69,7 +68,7 @@ async function open(browser: { push?: boolean } = {}): Promise<Page> {
   const Notification = { get permission() { return permission; } };
   Object.assign(globalThis, { Notification });
   for (const name of ["PushManager", "Notification"]) {
-    if (browser.push === false) delete (window as unknown as Record<string, unknown>)[name];
+    if (browser.push === false) Reflect.deleteProperty(window, name);
     else Object.assign(window, { [name]: Notification });
   }
   const link = p.root.querySelector('.foot-link[data-part="settings"]');

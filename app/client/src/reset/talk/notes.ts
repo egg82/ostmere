@@ -3,9 +3,7 @@
 // goes with its cross, or when its thing is used: every tap and every done action comes here.
 // Where no gap holds it, on a phone none beside its thing, it lies over the strip (591): only from the first press after the strip's newest line has been on screen.
 // A sheet is modal and over everything, so no note is up while one is.
-import { httpApi } from "../../api/api";
 import type { Wire } from "../../api/reset";
-import { NEW_ACCOUNT } from "../../game/account/keeps";
 import { el } from "../../ui/dom";
 import { keptOf } from "../book/kept";
 import { phone, wide } from "../frame/scroll";
@@ -14,23 +12,13 @@ import type { ScreenContext, View } from "../shell/screen";
 import type { Press } from "../work/press";
 import { cross } from "./cross";
 import { linked } from "./leads";
+import { Mention } from "./mention";
 import { Passed } from "./passed";
 import { type Box, over, placeBy, type Spot } from "./place";
 import { boxOf, clip, inSight, newestOn, rectOf, seenScreen, sheetUp, shownWhole, stripNode } from "./room";
-import { thingOf } from "./things";
+import { TAPPED, thingOf, type Used } from "./things";
 
 type Note = Wire["Note"];
-type Beside = NonNullable<Note["beside"]>["to"];
-type Used = Exclude<Beside, "question">;
-
-/** What a tap opens, by where on the page it lands. The first that fits is the one. */
-const TAPPED: readonly (readonly [string, Used, (n: HTMLElement) => string])[] = [
-  ['.tab[data-tab="rules"]', "part", () => "rules"],
-  ['[data-part="settings"]', "part", () => "settings"],
-  [".store-row", "store", (n) => n.dataset["store"]!],
-  [".skill-row", "skill", (n) => n.dataset["skill"]!],
-  ["[data-card]", "card", (n) => n.dataset["card"]!],
-];
 
 const TAPPABLE = ".strip, button, a[href], input, select, textarea, summary, label, [role=\"button\"], [role=\"tab\"], [data-card]";
 /** The widths the box is tried at, the widest first: a narrower one fits a narrower gap. */
@@ -48,8 +36,7 @@ export class Notes {
   private readonly passed = new Passed();
   private up: { line: string; thing: HTMLElement } | null = null;
   private latest: { ctx: ScreenContext; view: View } | null = null;
-  /** The note beside the settings (SC79), once it has been shown: the account is then past it, and no later view has it. */
-  private mention: Note | null = null;
+  private readonly mention = new Mention();
   private since: number | null = null;
   private timer = 0;
   private frame = 0;
@@ -124,7 +111,7 @@ export class Notes {
     const { ctx, view } = this.latest;
     this.waits = false;
     if (sheetUp()) return this.clear();
-    const waiting = this.all(view).filter((n) => !this.gone.has(n.line));
+    const waiting = this.mention.among(view).filter((n) => !this.gone.has(n.line));
     const found = (n: Note): { n: Note; thing: HTMLElement } | null => {
       const thing = thingOf(view, n);
       return thing ? { n, thing } : null;
@@ -153,21 +140,9 @@ export class Notes {
     if (this.place(next.thing)) {
       if (!this.told.has(next.n.line)) this.say.textContent = next.n.text;
       this.told.add(next.n.line);
-      this.mentioned(next.n);
+      this.mention.shown(next.n);
     } else this.box.hidden = true;   // its thing has the ring while it waits
     this.look();
-  }
-
-  private all(view: View): readonly Note[] {
-    const kept = this.mention;
-    return kept && !view.notes.some((n) => n.line === kept.line) ? [...view.notes, kept] : view.notes;
-  }
-
-  /** One that doesn't arrive leaves the account to be sent the note again. */
-  private mentioned(n: Note): void {
-    if (this.mention || n.beside?.to !== "part" || n.beside.id !== "settings") return;
-    this.mention = n;
-    httpApi.putMePresentation({ ...NEW_ACCOUNT, reminder_mentioned: true }).catch(() => undefined);
   }
 
   /** The strip's newest line counts as seen while the strip is on screen with nothing of ours over it. */
@@ -309,7 +284,7 @@ export class Notes {
 
   /** This thing has been used: its note counts as dismissed. */
   used(ctx: ScreenContext, view: View, to: Used, id: string): void {
-    const lines = this.all(view).filter((n) => !this.gone.has(n.line) && n.beside?.to === to && n.beside.id === id).map((n) => n.line);
+    const lines = this.mention.among(view).filter((n) => !this.gone.has(n.line) && n.beside?.to === to && n.beside.id === id).map((n) => n.line);
     if (lines.length === 0) return;
     for (const line of lines) this.gone.add(line);
     ctx.actions.look({ note_ids: lines }).catch(() => undefined);

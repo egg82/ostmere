@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.records import Screen, Slot
+from tests.game_client import GameClient
 from tests.saves.towns.conftest import GAME, NO, SHOWN, Town
 from tests.story.small import line
 
@@ -15,6 +16,11 @@ NOTE = "screen_reminders"
 NOTED = replace(GAME, lines={**GAME.lines, Slot.SCREEN: (line(NOTE, Slot.SCREEN),)}, line_ids=GAME.line_ids | {NOTE},
                 screens=(*GAME.screens, Screen("screen", "reminders_mention", ALWAYS, {"beside": {"part": "settings"}, "lines": (NOTE,)}),
                          Screen("ui-words", "heading:notes", ALWAYS, {"kind": "heading", "text": "the notes"})))
+
+
+@pytest.fixture
+def town(game: GameClient) -> Town:
+    return Town(game)
 
 
 def _on(page: TestClient, **kinds: Any) -> None:

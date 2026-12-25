@@ -1,8 +1,8 @@
 // The note about reminders (SC79): it stands by the settings button, the account's flag is set as it is shown, and it stays up on this
 // page after the server has stopped sending it. It goes when the button is used.
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import { changed, page, payload, pressed, set, upNote, wait } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import { changed, page, payload, pressed, set, upNote, wait } from "../page";
 
 const quiet = payload<Wire["Shown"]>("quiet");
 const note: Wire["Note"] = { line: "n-remind", text: "A made-up note.", beside: { to: "part", id: "settings" }, links: [] };
