@@ -11,12 +11,12 @@ from ..design.catalogue import Catalogue
 from ..design.conditions import Facts, Name
 from ..design.ids import StateId
 from ..engine.core.ids import CardId, StoreId
-from ..engine.core.state import Pause
 from ..engine.core.units import QUANTITY_SCALE
 from .again import left, returned, taken_over
 from .cardlife.away import let_go
 from .cardlife.hurts import hurt_now
 from .cardlife.parties import lasts_now, leaves_now
+from .cardlife.repeats import Seen as SeenBar, asked, begun as bar_begun, earlier, ends_before, next_begun, with_bars
 from .cards import finish, held_up, paces, state_of, stops_short, withdrawn
 from .fires import fired
 from .live import LiveFacts
@@ -24,24 +24,23 @@ from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, last_wor
 from .nights.night import LIT, darkened, went_dark
 from .hands.called import begins, counted, full_at, marks, moving_turns
 from .hands.claims import left_of, on_owed, worked
-from .hands.mixes import latched, order_now
+from .hands.mixes import order_now
 from .hands.people import hands_now, room_now
 from .hands.times import worked_at
 from .plan import plan_of
-from .settling.day import Day, a_day
+from .settling.day import a_day
+from .settling.instant import Instant as Instant, an_hour, noted
 from .settling.spans import moved, reaches
 from .settling.tables import settled_by
-from .shares import NONE, Table, Worker
+from .shares import NONE, Worker
 from .state import CardState, Economy, Finished, Trip
 from .bill.prices import at_once
 from .limits import cellar
 from .limits.floors import backings_now
 from .limits.held import how_held
-from .limits.levels import kept
 from .limits.pools import pool_left, tallied
-from .limits.pot import NO_MEAL
 from .skills.learning import lifted, practised, turns_at
-from .stores import (Backing, Town, amount_in, cap, is_out, lesser_heat_now, open_backings, put, uses, wanting)
+from .stores import (Backing, Town, amount_in, cap, lesser_heat_now, open_backings, put, uses, wanting)
 
 ROUNDS = 8
 """A count can change a rate and the rate a count. Past this many turns at one instant the last answer stands."""
@@ -63,26 +62,8 @@ class Asks:
 NOW = Asks()
 
 
-@dataclass(frozen=True)
-class Instant:
-    """All that holds from here to the next event."""
-
-    town: Town
-    table: Table
-    caps: Mapping[StoreId, int]
-    wants: Mapping[tuple[CardId, StoreId], int]
-    full: frozenset[StoreId]
-    filled: frozenset[StoreId]
-    """Those that something in town fills, at whatever pace."""
-    workers: tuple[Worker, ...]
-    owed: Mapping[int, Fraction]
-    """Hands on each of Economy.claims that is being worked off."""
-    day: Callable[[StoreId], Day]
-    """What a store does over a whole day at this instant."""
-
-
 class Loop:
-    def __init__(self, economy: Economy, catalogue: Catalogue, facts: Facts, asks: Asks = NOW) -> None:
+    def __init__(self, economy: Economy, catalogue: Catalogue, facts: Facts, asks: Asks = NOW, bar: SeenBar | None = None) -> None:
         self.asks, self.plan = asks, plan_of(catalogue)
         self.live = LiveFacts(self.plan, facts)
         self.economy = economy
@@ -100,6 +81,12 @@ class Loop:
         """Who has gone out on what since the facts were read. The loop's own facts have it already."""
         self._last: tuple[object, Instant] | None = None
         """The last instant that nothing more came of, and `live.stands` then. It holds for that very economy until a fact changes."""
+        self.bar = bar
+        """The bar that has just ended, while it may come round again."""
+        self.earlier: tuple[Finished, ...] = ()
+        """The finishes of the bars that `run` took in one step with the last one."""
+        self._turns: list[int] = []
+        """When something that was read since then, as the hands were free, would turn at the rates of that bar."""
 
     def _left(self, begun: Economy) -> None:
         for card, state in begun.cards.items():
@@ -122,12 +109,12 @@ class Loop:
         at = self._at()
         for _ in range(ROUNDS):
             told = self.live.count(counts(Seen(at.town, at.table, at.full, at.workers, at.day)))
-            noted = _noted(at)
-            self.stood += self.live.stood(tuple(c for c, s in noted.cards.items() if s.stage and not state_of(self.economy, c).stage))
-            if not told and noted == self.economy:
+            new = noted(at)
+            self.stood += self.live.stood(tuple(c for c, s in new.cards.items() if s.stage and not state_of(self.economy, c).stage))
+            if not told and new == self.economy:
                 self._last = self.live.stands, at
                 break
-            self.economy = noted
+            self.economy = new
             at = self._at()
         if self.live.counts.get(BAR_FULL) and BAR_FULL not in self.economy.tallies:
             self.economy = replace(self.economy, tallies={**self.economy.tallies, BAR_FULL: 1})
@@ -145,9 +132,20 @@ class Loop:
         held = how_held(town, wants, caps)
         full = frozenset(s for s, how in held.items() if how.full and not how.wanted_by)
         filled = frozenset(s for u in running for s, _ in u.makes)
-        asked = running, workers, held, room_now(town, workers)
-        day = partial(a_day, town, asked, settled_by)
-        return Instant(town, settled_by(asked), caps, wants, full, filled, workers, on_owed(workers), day)
+        of = running, workers, held, room_now(town, workers)
+        day = partial(a_day, town, of, settled_by)
+        at = Instant(town, settled_by(of), caps, wants, full, filled, workers, on_owed(workers), day)
+        self._passes(at)
+        return at
+
+    def _passes(self, at: Instant) -> None:
+        if self.bar is None:
+            return
+        if at.town.economy.stores != self.bar.then.stores:
+            self.bar = None
+            return
+        there = self.bar.moving(at)
+        self._turns += [*crossings(there), *asked(there)]
 
     def run(self, to: int, watched: frozenset[StateId] | None = None, seen: Callable[[Instant], None] | None = None) -> Finished | None:
         """`watched` has the counts that the story settles by. With it given, the loop stops as one of them changes and as a party leaves,
@@ -183,33 +181,54 @@ class Loop:
                 if self.afresh:
                     return None
                 continue
-            done = next_finish(at)
+            finishes = finishes_at(at)
+            done = min(finishes, default=None)
             if self.economy.time == to and not (done and done[0] == to):
                 return None
-            until: int = min([to, *events(at), *([done[0]] if done else list[int]())])
-            self.economy = after(at, until)
-            if done and done[0] == until:
+            ends = self._moves(at, [to, *events(at), *(when for when, _ in finishes)], seen is None)
+            if done and done[0] <= ends[-1]:
                 there, card = replace(at.town, economy=self.economy), self.plan.catalogue.cards[done[1]]
                 if stops_short(there, card):
                     self.economy = held_up(self.economy, card.id)
                     continue
                 self.economy, told = finish(there, card)
+                self.earlier = earlier(told, ends)
                 return told
 
+    def _moves(self, at: Instant, stops: list[int], repeats: bool) -> list[int]:
+        """To the first of `stops`, or by as many bars of the pattern as end before anything else. When each of them ended."""
+        ends, was = [min(stops)], self.bar
+        bar = bar_begun(at) if repeats else None
+        if bar is not None:
+            stops.remove(bar.ends)
+            if was and was.again(bar, at, self.live.counts):
+                ends = ends_before(bar, at.town.economy, min(*stops, *self._turns)) or ends
+        economy = after(at, ends[-1])
+        self.economy = with_bars(bar, economy, len(ends) - 1) if bar and len(ends) > 1 else economy
+        self._turns = []
+        self.bar = SeenBar(bar, at.table, dict(self.live.counts), next_begun(bar, self.economy)) if bar and ends[-1] < min(stops) else None
+        return ends
 
-def next_finish(at: Instant) -> tuple[int, CardId] | None:
-    """When the next stage finishes at these rates, and whose. `steps.run` rolls for what comes of it."""
+
+def finishes_at(at: Instant) -> list[tuple[int, CardId]]:
+    """When the stage under way of each card finishes at these rates. `steps.run` rolls for what comes of it."""
     economy = at.town.economy
     due = [(state.ends, card) for card, state in economy.cards.items() if state.ends is not None and not state.held]
     due += [(economy.time, card) for card, state in economy.cards.items() if state.held and state.lit]
     for card, (hands, left) in paces(at.town, at.table.hands).items():
         when = reaches(hands, economy.time, left) if left else economy.time
         due += [(when, card)] if when is not None else []
-    return min(due, default=None)
+    return due
 
 
 def events(at: Instant) -> list[int]:
     """Every instant at which a rate or a count could change."""
+    ends = full_at(at.town, at.table.each)
+    return crossings(at) if ends is None else [*crossings(at), ends]
+
+
+def crossings(at: Instant) -> list[int]:
+    """The same, but for the end of the bar of a line."""
     economy = at.town.economy
     out: list[int | None] = [economy.dusk]
     marked = [*turns(Seen(at.town, at.table, at.full, at.workers, at.day)), *marks(at.town)]
@@ -217,7 +236,7 @@ def events(at: Instant) -> list[int]:
     packed = cellar.left(at.town) is not None
     for store, rate in at.table.rates.items():
         there = amount_in(economy, store)
-        lines = [*([] if packed and store in cellar.BOTH else [at.caps[store] + (there > at.caps[store])]), *([at.caps[store] - _an_hour(at, store)] if store in economy.parted else []),
+        lines = [*([] if packed and store in cellar.BOTH else [at.caps[store] + (there > at.caps[store])]), *([at.caps[store] - an_hour(at, store)] if store in economy.parted else []),
                  *(p.resume_at for p in economy.pauses if p.store == store), *(m for s, m in marked if s == store),
                  *(math.ceil(b.floor * QUANTITY_SCALE) + 1 for b in open_backings(at.town) if b.reserve == store)]
         out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in lines]
@@ -229,7 +248,7 @@ def events(at: Instant) -> list[int]:
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
     out += [reaches(hands, economy.time, left_of(economy.claims[n])) for n, hands in at.owed.items()]
     out += [reaches(pace, economy.time, left) for pace, left in turns_at(at.town, at.table.each)]
-    out += [*(case.ends for case in economy.cases), full_at(at.town, at.table.each)]
+    out += [*(case.ends for case in economy.cases)]
     out += [since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL)]
     return [when for when in out if when is not None and when > economy.time]
 
@@ -255,46 +274,3 @@ def after(at: Instant, to: int) -> Economy:
         tallies[DUG] = economy.dusk
     return replace(counted(at.town, at.table.each, to), time=to, stores={s: put(n, to) for s, n in amounts.items()}, cards=cards, claims=claims,
                    skills=practised(at.town, at.table.each, to), tallies=tallies, last_work=last_work(at, to))
-
-
-def _noted(at: Instant) -> Economy:
-    """Who lives off what comes in, since when each store has been full, which states a level has set, and which rules a store has
-    set off. A standing card that hands are on stands from now on: its stage is 1 and stays so (format.md, "Standing cards")."""
-    economy = at.town.economy
-    cards = {card: replace(state_of(economy, card), stage=1) for card, hands in at.table.hands.items()
-             if hands and at.town.plan.catalogue.cards[card].standing and not state_of(economy, card).stage}
-    short = [pause for store in at.caps if is_out(at.town, store) for pause in _paused(at, store)]
-    parted = {store for store in at.caps if _parted(at, store, any(p.store == store for p in short))}
-    tallies = {n: t for n, t in economy.tallies.items() if not n.startswith(FULL) and n != NO_MEAL and n not in at.town.plan.catalogue.levels}
-    tallies |= {FULL + s: economy.tallies.get(FULL + s, economy.time) for s in sorted(at.full)}
-    tallies |= kept(at.town, at.table)
-    return replace(economy, pauses=tuple(short), tallies=tallies, days=latched(at.town), parted=frozenset(parted), cards={**economy.cards, **cards})
-
-
-def _an_hour(at: Instant, store: StoreId) -> int:
-    """What everything that draws on a store takes in an hour at the pace it asks, or the whole store if that is less."""
-    return min(at.caps[store], math.ceil(-sum((x.want for x in at.table.lines if x.store == store and x.want < 0), NONE) * QUANTITY_SCALE))
-
-
-def _parted(at: Instant, store: StoreId, dry: bool) -> bool:
-    """Whether the cards at a store keep to their parts as it moves off empty or off full. They would else start with its first drop
-    and be stopped by the next. What is left in one that nothing here fills any more is used.
-    Whether what fills it happens to stand still is no reason: two stores could then stop and start each other each second."""
-    rate, there, top = at.table.rates.get(store, NONE), amount_in(at.town.economy, store), at.caps[store]
-    if (packed := cellar.stays_packed(at.town, at.table, store)) is not None:
-        return packed
-    if store in at.town.economy.parted and 0 < there < top:
-        return store in at.filled and (dry or there >= top - _an_hour(at, store))
-    held = any(abs(x.gets) < abs(x.want) for x in at.table.lines if x.store == store)
-    return held and (there == 0 and dry and rate > 0 or there >= top and rate < 0)
-
-
-def _paused(at: Instant, store: StoreId) -> list[Pause]:
-    """They all start again together, at an hour's worth for the pace they ask, or at a full store if that is less."""
-    lines = [line for line in at.table.lines if line.store == store and line.want < 0]
-    before = any(p.store == store for p in at.town.economy.pauses)
-    again = _an_hour(at, store)
-    there = amount_in(at.town.economy, store)
-    if there >= again or there and not before:
-        return []
-    return [Pause(CardId(line.source), store, again) for line in sorted(lines, key=lambda line: line.source)]

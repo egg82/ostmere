@@ -21,7 +21,7 @@ from tests.economy.towns import holding
 
 type Wild = tuple[tuple[Use, ...], tuple[Worker, ...], dict[StoreId, Held], dict[CardId, Fraction]]
 STORMS = (3, 19, 39)
-"""Towns that did so before a store kept its cards to their parts until an hour's worth of it (loop.py, `_parted`)."""
+"""Towns that did so before a store kept its cards to their parts until an hour's worth of it (settling/instant.py, `_parted`)."""
 FULL, SHORT = Held(full=True, eases=True), Held(short=True)
 
 

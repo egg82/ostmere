@@ -6,6 +6,7 @@ from typing import Protocol
 from ..engine.core.ids import CardId
 from .conditions import Cases, Condition, Fact, Name, Value
 from .evaluate import first, holds, reads
+from .until_change.gated import Gated, HasWhen
 from .ids import PersonId
 
 DAWNED: Name = (Fact.DAYS, "")
@@ -48,6 +49,8 @@ class KeptFacts:
         """What each of those was read from."""
         self._held: dict[_Key, Condition] = {}
         """The condition that an int key is the `id` of, so that no other can take the id while there is an answer under it."""
+        self.stands = object()
+        """Another one after every change. While it is the same, so is every answer."""
         self.evaluations = 0
         """How many conditions, rules and waits have been worked out rather than remembered."""
 
@@ -77,6 +80,10 @@ class KeptFacts:
         self._held[id(when)] = when
         return bool(self._keep(id(when), lambda: holds(when, self.value), lambda: reads(when)))
 
+    def holding[T: HasWhen](self, among: Gated[T]) -> tuple[T, ...]:
+        """Those whose `when` holds, in their order."""
+        return among.holding.of(self.stands, lambda: tuple(r for r in among.past(self.value) if self.holds(r.when)))
+
     def _keep(self, key: _Key, work: Callable[[], Value], read: Callable[[], frozenset[Name]]) -> Value:
         if key in self._answers:
             return self._answers[key]
@@ -95,6 +102,8 @@ class KeptFacts:
 
     def changed(self, *names: Name) -> None:
         """Forget every answer read from these, and what was read from those."""
+        if names:
+            self.stands = object()
         for name in names:
             self._answers.pop(name, None)
         kinds = {fact for fact, ident in names if not ident}

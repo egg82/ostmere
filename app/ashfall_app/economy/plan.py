@@ -10,7 +10,9 @@ from ..design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per
 from ..design.compile.heaps import on_heap
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId, StateId
+from ..design.until_change.gated import Gated
 from ..engine.core.ids import CardId, StoreId
+from .cardlife.numbered import numbered
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import by_awaited, changes_day, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
@@ -222,6 +224,22 @@ class Plan:
         return {store: tuple(e for e in kept if store in town_stores(e)) for e in kept for store in town_stores(e)}
 
     @cached_property
+    def gated_cards(self) -> Gated[Card]:
+        return Gated(tuple(self.catalogue.cards.values()))
+
+    @cached_property
+    def gated_even(self) -> Gated[Effect]:
+        return Gated(self.even)
+
+    @cached_property
+    def gated_nightly(self) -> Gated[Effect]:
+        return Gated(self.nightly)
+
+    @cached_property
+    def gated_standing(self) -> Gated[Card]:
+        return Gated(self.standing)
+
+    @cached_property
     def standing(self) -> tuple[Card, ...]:
         return tuple(c for c in self.catalogue.cards.values() if c.standing is not None)
 
@@ -245,6 +263,10 @@ class Plan:
     @cached_property
     def builds(self) -> tuple[Card, ...]:
         return tuple(c for c in self.catalogue.cards.values() if c.standing is None and any(case.value for case in c.inputs))
+
+    @cached_property
+    def numbered(self) -> Mapping[CardId, int | None]:
+        return numbered(self.catalogue)
 
     @cached_property
     def measured(self) -> frozenset[StateId]:

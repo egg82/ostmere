@@ -15,6 +15,7 @@ from ..design.sum_language import Ref
 from ..economy import steps as economy_steps
 from ..economy.bill.lines import stopped
 from ..economy.cardlife.parties import busy_with
+from ..economy.loop import SeenBar
 from ..economy.saying.numbers import TownNumbers
 from ..economy.state import CardState, Economy
 from ..economy.steps import Change, Dawn, Step
@@ -131,13 +132,17 @@ class FromEconomy(NothingKnown):
         return TownNumbers(self.economy, self.catalogue, facts)
 
 
+def _run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int, watched: frozenset[StateId] | None, bar: SeenBar | None) -> Step:
+    return economy_steps.run(economy, catalogue, facts, to, seed, watched, bar=bar)
+
+
 @dataclass(frozen=True)
 class Seam:
     """What the game needs of the economy. Items E3, E4 and E5 fill the rest of `known`."""
 
     known: Callable[[Economy, Catalogue], Known] = FromEconomy
     apply: Callable[[Economy, Catalogue, Facts, tuple[Change, ...]], Step] = economy_steps.apply
-    run: Callable[[Economy, Catalogue, Facts, int, int, frozenset[StateId] | None], Step] = economy_steps.run
+    run: Callable[[Economy, Catalogue, Facts, int, int, frozenset[StateId] | None, SeenBar | None], Step] = _run
     dawn: Callable[[Economy, Catalogue, Facts, frozenset[Dawn], int], Step] = economy_steps.dawn
     town: Callable[[Economy, Catalogue, Facts], Town] = economy_steps.town
     users: Callable[[Economy, Catalogue, Facts, StoreId], frozenset[ConsumerId]] = economy_steps.users

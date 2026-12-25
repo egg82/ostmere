@@ -10,6 +10,7 @@ from ..design.conditions import Atom, Condition, Fact, Op, Value
 from ..design.evaluate import first
 from ..design.ids import PLAYER, StateId
 from ..design.records import Question
+from ..design.until_change.same import Same
 from ..engine.core.ids import SkillId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .hands.bar import is_full
@@ -40,6 +41,7 @@ TOOK_PELTS = StateId("raid_took_pelts")
 OIL_OUT, OIL_LOW = StateId("oil_out"), StateId("oil_low")
 BAR_FULL = StateId("bar_full")
 """A tally by the state's own name, from the first claim on the player's day that has failed. It stays."""
+_KINDS, _OF_THIS_ACT = Same[Mapping[str, int]](), Same[Mapping[str, int]]()
 
 
 @dataclass(frozen=True)
@@ -54,11 +56,11 @@ class Seen:
 
     @cached_property
     def kinds(self) -> Mapping[str, int]:
-        return _kinds(self.town, tuple(self.town.plan.catalogue.questions.values()))
+        return _KINDS.of(self.town.facts.stands, lambda: _kinds(self.town, tuple(self.town.plan.catalogue.questions.values())))
 
     @cached_property
     def of_this_act(self) -> Mapping[str, int]:
-        return _kinds(self.town, _of_this_act(self.town))
+        return _OF_THIS_ACT.of(self.town.facts.stands, lambda: _kinds(self.town, _of_this_act(self.town)))
 
 
 type Turn = tuple[StoreId, int]
