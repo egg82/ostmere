@@ -47,7 +47,7 @@
   @media (max-width: 1151px) { .left:has(> .low .store-row:nth-child(11)) .looking-box { height: min(60vw, max(100vh - 37rem, 20vh)); } }   /* where the middle is narrow, rows wrap and take more */
 
   /* the strip has what the picture and the stores leave (SC77), from the picture down as today's, the newest last */
-  .left > .strip { display: flex; position: relative; flex: 1 1 0; min-height: 8.6rem; height: auto; margin: 0; padding: .55rem 1.75rem .65rem; overflow: hidden; box-sizing: border-box; cursor: pointer; }
+  .left > .strip { display: flex; position: relative; flex: 1 1 0; min-height: 8.6rem; height: auto; margin: 0; padding: .55rem 1.75rem .65rem; overflow: hidden; box-sizing: border-box; }
   .strip > .lines { flex: 1; align-self: stretch; height: 100%; overflow: hidden auto; display: flex; flex-direction: column; justify-content: flex-start; }   /* auto: at twice the text size the newest alone can be taller */
     .strip > .lines > .said:not(:last-child) .words { color: var(--ink-dim); }
   .strip.probe > .said { display: flow-root; }   /* as tall as its face, as a line of the column is */

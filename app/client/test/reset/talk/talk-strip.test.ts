@@ -126,12 +126,13 @@ fakeDocument.body.querySelector(".note .cross")!.click();   // a press too
 await wait(20);
 assert.deepEqual([upNote(), strip(p)], [null, ["t1"]]);
 
-// a tap on the strip opens the chronicle, on a face too
+// a tap on the strip does nothing, on a face either (SC77)
 p = await up(view({ screens: base.screens }));
 await press(p);
 p.root.querySelector(".strip .said .face")!.click();
+p.root.querySelector(".strip")!.click();
 await wait(10);
-assert.equal(p.root.querySelectorAll(".tab").find((t) => t.getAttribute("aria-current") === "page")?.dataset["tab"], "book");
+assert.equal(p.root.querySelectorAll(".tab").find((t) => t.getAttribute("aria-current") === "page")?.dataset["tab"], "work");
 
 // in one column that isn't a phone's there is no strip: plain lines under the cards, on Tasks alone, each told as it is seen
 p = await up(view(), null);
