@@ -4,7 +4,7 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import Fact
+from ashfall_app.design.conditions import ALWAYS, Fact
 from ashfall_app.design.ids import BeatId, StateId
 from ashfall_app.engine.core.ids import LineKey
 from ashfall_app.game.known import Seam
@@ -49,3 +49,14 @@ def test_a_next_one_with_no_word_is_not_sent(made: Catalogue) -> None:
     state = replace(made.states[SEASON], values=("still", "unworded"))
     got = carded(replace(made, states={**made.states, SEASON: state}), "still")
     assert (got.days_left, got.next, got.next_id) == (3, None, None)
+
+
+def test_what_it_changes_is_the_lines_of_its_card(made: Catalogue) -> None:
+    line = replace(made.lines["card:season_drift"][0], id="paint", text="Paint dries in half the time.", when=ALWAYS)
+    said = replace(made, lines={**made.lines, "card:season_drift": (line,)})
+    assert carded(said, "drift").changes == ("Paint dries in half the time.",)
+    assert carded(said, "clear").changes == ()
+
+
+def test_the_sheets_drift_says_what_it_changes(made: Catalogue) -> None:
+    assert len(carded(made, "drift").changes) == 2

@@ -195,6 +195,8 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
     for card in catalogue.cards.values():
         if _done(save, catalogue, card.id) and (not card.passes or card.again is Again.TAP):   # the Book's list of what the player finished (587)
             yield from _held(catalogue, facts, f"card:{card.id}", held)
+    if "season" in catalogue.states:   # what the season changes, on its card in the head (SC45)
+        yield from _held(catalogue, facts, f"card:season_{facts.value((Fact.STATE, 'season'))}", held)
     for q in questions:
         yield from _held(catalogue, facts, f"card:{q}", held)
         asked = catalogue.questions[OfferId(q)]
