@@ -105,7 +105,10 @@ def _map(drawn_map: Record, places: set[str], words: set[str], names: Names) -> 
         yield from _listed(name["text"], "word", words)
     ids = [thing["id"] for thing in drawn_map["ground"]]
     yield from (f"two things called {i}" for i in sorted({i for i in ids if ids.count(i) > 1}))
-    for thing in (*drawn_map["marks"], *drawn_map["names"], *drawn_map["ground"]):
+    if "rim" in drawn_map:
+        yield from names.wrong(drawn_map["rim_from"])
+    lamps = [{"id": "lamps", **drawn_map["lamps"]}] if "lamps" in drawn_map else []
+    for thing in (*drawn_map["marks"], *drawn_map["names"], *drawn_map["ground"], *lamps, *drawn_map.get("rim", [])):
         who = thing.get("id") or thing.get("place") or thing["text"]
         yield from (f"{who}: {w}" for w in _lies(thing, names))
 
