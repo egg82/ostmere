@@ -22,7 +22,7 @@ from ...economy.limits.pot import NO_MEAL, stocked
 from ...economy.loop import Instant, Loop
 from ...economy.stages import finished, goes, price, unlisted
 from ...economy.stores import Town, shut
-from ...engine.core.ids import LineKey, StoreId
+from ...engine.core.ids import CardId, LineKey, StoreId
 from ...story.lines import fill, versions
 from ...story.reading import Working
 from ..blanks import numbers
@@ -203,6 +203,9 @@ class Desk:
 
     def text(self, line: Line) -> str:
         return fill(self.work, line)
+
+    def card_name(self, card: CardId) -> str:
+        return next(iter(self.texts(f"card:{card}")), "")
 
     def cause(self, name: str) -> str:
         """The last of its texts that holds."""

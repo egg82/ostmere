@@ -9,7 +9,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "S": ("stores.place", "stores.split", "needs", "orders.chain", "orders.carts", "orders.parties", "map", "rim_top", "rim_under"),
     "S1": ("raids",),
     "P9c": ("scene.picture", "places.reached", "places.counts", "places.became",
-            "places.past", "faces", "town"),
+            "faces", "town"),
     "the close": ("end",),
     "a field or words the sheets lack": ("sources that are effects", "a stage's waits", "links", "questions.about",
                                          "a setting's effect", "settings.at_place",

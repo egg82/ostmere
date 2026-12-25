@@ -1,4 +1,4 @@
-"""A place's page in the view (SC32): who is there, and its picture."""
+"""A place's page in the view (SC32): who is there, its picture and what happened there."""
 from dataclasses import replace
 
 from ashfall_app.api.game.convert import wire_view
@@ -10,6 +10,7 @@ from ashfall_app.engine.core.ids import CardId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.game.api import view
 from ashfall_app.game.save import Save
+from ashfall_app.story.state import Since
 from tests.economy import small
 from tests.story import small as told
 from tests.game.shown.leaks import leaks
@@ -109,3 +110,24 @@ def test_in_the_real_catalogue_the_post_has_a_picture(made: Catalogue):
     pictures = {p.place: p.picture for p in view(at_the_post(made), made).places}
     there = pictures[POST]
     assert there is not None and there.figures
+
+
+def test_a_places_past_is_the_jobs_finished_there_oldest_first():
+    made = outpost()
+    jobs = {CardId(n): replace(small.card(n), place=place) for n, place in (("dug", POST), ("roofed", POST), ("swept", TOWN), ("unbuilt", POST))}
+    lines = {f"card:{n}": (told.line(f"name_{n}", f"card:{n}"),) for n in jobs}
+    made = replace(made, cards={**made.cards, **jobs}, lines={**made.lines, **lines})
+    save = here(made)
+    finished = {**save.economy.cards, **{CardId(n): CardState(stage=1) for n in ("dug", "roofed", "swept")}}
+    since = {**save.story.since, "dug": Since(5, 1), "roofed": Since(2, 1), "swept": Since(1, 1)}
+    save = replace(save, economy=replace(save.economy, cards=finished), story=replace(save.story, since=since))
+    got = view(save, made)
+    assert {p.place: p.past for p in got.places} == {TOWN: (), POST: ("name_roofed", "name_dug")}
+    assert leaks(got, save, made) == []
+
+
+def test_in_the_real_catalogue_a_job_finished_at_the_post_is_in_its_past(made: Catalogue):
+    card = next(c for c in made.cards.values() if c.place == POST and c.stages is not None and not c.passes and f"card:{c.id}" in made.lines)
+    save = at_the_post(made)
+    save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, card.id: CardState(stage=card.stages or 0)}))
+    assert [p.past for p in view(save, made).places if p.place == POST and p.past]

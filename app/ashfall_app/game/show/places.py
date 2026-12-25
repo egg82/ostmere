@@ -1,6 +1,8 @@
 """Places with a page of their own, and what is new to the player (SC3, SC32)."""
+from collections.abc import Mapping
 from dataclasses import replace
 
+from ...design.cards import Card
 from ...design.evaluate import first
 from ...design.ids import PlaceId
 from ...design.opening.opens import PagePart
@@ -9,11 +11,29 @@ from ..drawn import Picture, PlaceView
 from ..told import OpenView
 from ..work import ScreenKind, ScreenView
 from .desk import TOWN, Desk
+from .done import done
 
 
 def places(d: Desk) -> tuple[PlaceView, ...]:
     looked = d.real.page.looked.places
-    return tuple(PlaceView(p, p not in looked, d.town_picture if p == TOWN else _picture(d, p), None, (), None, ()) for p in opened_pages(d))
+    pasts = _pasts(d)
+    return tuple(PlaceView(p, p not in looked, d.town_picture if p == TOWN else _picture(d, p), None, (), None, pasts.get(p, ()))
+                 for p in opened_pages(d))
+
+
+def _pasts(d: Desk) -> Mapping[PlaceId, tuple[str, ...]]:
+    """The names of the jobs finished at each place, oldest first. The town has none: a job anywhere in it says `town`, and it is
+    never finished."""
+    since, out = d.save.story.since, dict[PlaceId, tuple[str, ...]]()
+
+    def when(one: tuple[Card, str]) -> tuple[int, int]:
+        at = since.get(one[0].id)
+        return (at.dawn, at.visited) if at else (-1, -1)
+
+    for card, name in sorted(done(d), key=when):
+        if card.place != TOWN:
+            out[card.place] = (*out.get(card.place, ()), name)
+    return out
 
 
 def _picture(d: Desk, place: PlaceId) -> Picture | None:

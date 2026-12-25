@@ -3,15 +3,13 @@ cards and the town's long work over them, the people, the notes that have been o
 from collections.abc import Iterator
 
 from ...design.ids import LONG_WORK, LONG_WORK_ROWS
-from ...economy.cards import state_of
-from ...economy.stages import finished, unlisted
 from ...story.lines import versions
 from ...story.questions import shown
 from ...story.state import Said
 from ..told import BookPart, PageView, PartView
 from .before import kept_back
 from .desk import Desk
-from .names import card_name
+from .done import done
 from .people import people, said_page
 from .said import all_spoken
 
@@ -50,9 +48,8 @@ def _notes(d: Desk) -> Iterator[PageView]:
 
 def _done(d: Desk) -> Iterator[PageView]:
     """Never new, and with no lines: what each came to is in the chronicle."""
-    for card in d.catalogue.cards.values():
-        if finished(state_of(d.at.town.economy, card.id), card) and not unlisted(card) and (name := card_name(d, card.id)):
-            yield PageView(f"done_{card.id}", name, False, (), None, None, ())
+    for card, name in done(d):
+        yield PageView(f"done_{card.id}", name, False, (), None, None, ())
 
 
 def _long_work(d: Desk) -> Iterator[PageView]:

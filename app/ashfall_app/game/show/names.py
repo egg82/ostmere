@@ -99,4 +99,4 @@ def _made(d: Desk, mix: Mix) -> str:
 
 
 def card_name(d: Desk, card: CardId) -> str:
-    return next(iter(d.texts(f"card:{card}")), "")
+    return d.card_name(card)
