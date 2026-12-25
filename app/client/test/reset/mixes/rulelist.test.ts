@@ -19,6 +19,17 @@ assert.ok(/^Otherwise: /.test(rows[2]![0]!));
 assert.deepEqual(rows[3], ["Under 25% red paint, until 75%: Repaint the north shed (2)",
   "Repaint the north shed (2) can't run, so this rule is passed over."]);
 
+// an old rule's amount may be more than there is room for: it reads as full
+const past = await page(["largest_mix"], (server) => {
+  const open = server.open.bind(server);
+  server.open = async () => changed(await open(), (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, rules: d.rules.map((r) => (r.when.kind === "store"
+    ? { ...r, when: { ...r.when, until_units: 1_000_000 * 3_600_000 } } : r)) })) }));
+});
+past.root.querySelector('.tab[data-tab="rules"]')!.dispatchEvent(new FakeEvent("click", { detail: 0 }));
+await wait();
+const over = past.root.querySelector(".rule-row")!;
+assert.deepEqual([Reflect.get(over.querySelector(".rule-until")!, "value"), over.querySelectorAll(".rule-amount").at(-1)!.textContent], ["100", "(200)"]);
+
 // with no limit to read them against, an old rule's amounts are read as they are, and there is nothing to set
 const loose = await page(["largest_mix"], (server) => {
   const open = server.open.bind(server);
