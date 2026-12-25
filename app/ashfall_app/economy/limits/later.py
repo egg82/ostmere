@@ -31,9 +31,8 @@ OWED_RATES: Mapping[str, tuple[str, ...]] = {
 """Rates that nothing does yet, by the item that brings each, beside those that economy/owners.py counts by kind. An item takes its
 own off as it builds them, and none is ever added."""
 NOT_THE_TOWNS: Mapping[str, tuple[str, ...]] = {
-    "L3": ("iii-9/r_reserve_kept", "iii-9/r_reserve_margin", "iii-9/r_reserve_grown", "iii-9/r_feast_reserve",
+    "S3": ("iii-5/r_home_pool", "iii-9/r_reserve_kept", "iii-9/r_reserve_margin", "iii-9/r_reserve_grown", "iii-9/r_feast_reserve",
            "iv-7/r_oil_floor", "iv-7/r_oil_floor_raised"),
-    "S3": ("iii-5/r_home_pool",),
     "S5": ("iii-6/r_read_wrappers",),
 }
 """Rates that read as if they were a town store's, and are of something else: a load, a pool or the reserve, whose two stores
