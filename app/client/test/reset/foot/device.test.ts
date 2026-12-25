@@ -19,7 +19,7 @@ performance.now = () => clock;
 const stored: string[] = [];
 
 /** What the row opened to, kept: once shut it is off the page, and what it holds is still to be read. */
-let device: FakeEl;
+let device!: FakeEl;
 let up!: Page;
 const sheet = (): FakeEl => device;
 function show(): void {
