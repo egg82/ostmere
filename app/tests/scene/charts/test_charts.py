@@ -59,6 +59,35 @@ def test_the_same_seed_gives_the_same_drawing_and_another_seed_another():
     assert strokes("a").tobytes() == strokes("a").tobytes() != strokes("b").tobytes()
 
 
+def test_every_sheet_has_a_hide_to_be_drawn_on():
+    assert build.BARE.keys() == build.SHEETS.keys()
+
+
+def test_a_road_that_runs_off_the_hide_is_cut_at_its_edge():
+    hide = Image.new("RGBA", SMALL)
+    hide.paste((200, 190, 160, 255), (30, 0, 120, 100))
+    off: list[int] = []
+    for trimmed in (False, True):
+        h = Hand(tooth(SMALL, "a"), "a")
+        h.trimmed = trimmed
+        h.stroke([(5, 50), (90, 50)], 8, 1)
+        box = h.drawn(hide).getbbox()
+        assert box
+        off.append(box[0])
+    assert off[0] < 10 and off[1] == 30
+
+
+def test_a_second_hide_covers_what_was_there_and_is_drawn_on_in_its_turn():
+    first, second = Image.new("RGBA", SMALL, (200, 190, 160, 255)), Image.new("RGBA", SMALL)
+    second.paste((90, 100, 110, 255), (0, 0, 120, 50))
+    over, mark = Hand(tooth(SMALL, "a"), "a"), Hand(tooth(SMALL, "a"), "b")
+    over.lay(second)
+    assert over.drawn(first).getpixel((60, 20)) == (90, 100, 110, 255)
+    mark.on = second
+    mark.rub(60, 20, 12, 8)
+    assert mark.drawn(first).convert("RGB").getpixel((60, 20)) == (90, 100, 110)
+
+
 def test_nothing_is_written_inside_the_repo(capsys: pytest.CaptureFixture[str]):
     assert build.main([str(build.ROOT / "art")]) == 1
     assert not (build.ROOT / "art").exists()

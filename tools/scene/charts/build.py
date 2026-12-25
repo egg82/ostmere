@@ -20,12 +20,16 @@ from PIL import Image
 HERE = File(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent))
-from charts import ashwood_road   # tools/scene, on the path from the line above
+from charts import ashwood_road, waystation_map, whole_land   # tools/scene, on the path from the line above
 from charts.hand import Hand, Path, tooth
-from charts.hide import hide
+from charts.hide import hide, pale
 
 SIZE = (960, 832)
-SHEETS: Mapping[str, Mapping[str, Callable[[Hand, Path], None]]] = {"ashwood_road": ashwood_road.ITEMS}
+SHEETS: Mapping[str, Mapping[str, Callable[[Hand, Path], None]]] = {
+    "ashwood_road": ashwood_road.ITEMS, "waystation_map": waystation_map.ITEMS, "whole_land": whole_land.ITEMS}
+BARE: Mapping[str, Callable[[tuple[int, int], str], Image.Image]] = {
+    "ashwood_road": hide, "waystation_map": waystation_map.five, "whole_land": pale}
+"""What each is drawn on."""
 FILES = HERE.parent / "pieces/files.jsonl"
 type Row = dict[str, Any]
 
@@ -84,7 +88,7 @@ def build(out: File) -> int:
     (out / "drawings").mkdir(parents=True, exist_ok=True)
     manifest: dict[str, Row] = {}
     for name, sheet in sheets().items():
-        grain, bare = tooth(SIZE, name), hide(SIZE, name)
+        grain, bare = tooth(SIZE, name), BARE[name](SIZE, name)
         bare.save(out / "drawings" / f"map_{name}.png")
         for item in sheet["ground"]:
             piece = piece_of(name, item)
