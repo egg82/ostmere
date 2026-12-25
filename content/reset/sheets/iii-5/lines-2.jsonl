@@ -40,6 +40,7 @@
 {"id": "martin_sits.5", "in": "martin_sits", "seq": 5, "who": "telling", "when": "always", "text": "He reaches for the bucket with the wrong arm. He sits still for a bit, and then he reaches for it with the other one.", "from": "new"}
 {"id": "martin_sits.6", "in": "martin_sits", "seq": 6, "who": "lucy", "when": "always", "text": "I've told him twice. He might hear it from you.", "from": "new"}
 {"id": "card_mhome_told", "in": "card:o_martin_home", "seq": 1, "who": "telling", "when": "always", "text": "Lucy will see to him, whichever it is.", "from": "new"}
+{"id": "row_o_martin_home", "in": "row:o_martin_home", "seq": 1, "who": "telling", "when": "always", "text": "Does Martin go home to bed?", "from": "new"}
 {"id": "btn_mhome_home", "in": "card:btn_mhome_home", "seq": 1, "who": "telling", "when": "always", "text": "Send Martin to bed", "from": "new"}
 {"id": "card_mhome_home", "in": "card:card_mhome_home", "seq": 1, "who": "telling", "when": "always", "text": "Martin goes to bed, and somebody else watches the wall tonight. His arm will take as long to mend, whatever you say. If nobody tells him, he'll be up too soon, and {p}% of Lewis's work will have to be done again.", "from": "new", "fills": {"p": {"from": "r_martin_slow, as a percent", "example": "10"}}}
 {"id": "o_martin_home.home", "in": "o_martin_home=home", "seq": 1, "who": "martin", "when": "always", "text": "That one, that one, and the one by the door. They want a bucket each at midnight.", "from": "new"}
@@ -67,6 +68,7 @@
 {"id": "elk_lean.6", "in": "elk_lean", "seq": 6, "who": "nicholas", "when": "always", "text": "They're only getting warm! I say good morning to them all!", "from": "new"}
 {"id": "elk_lean.7", "in": "elk_lean", "seq": 7, "who": "marian", "when": "always", "text": "He does. It takes him until breakfast. I can't cut a long pole with one of those standing in front of every tree, and they don't shift for me.", "from": "new"}
 {"id": "card_elk_told", "in": "card:o_elk", "seq": 1, "who": "telling", "when": "always", "text": "Marian will tell you how it goes.", "from": "new"}
+{"id": "row_o_elk", "in": "row:o_elk", "seq": 1, "who": "telling", "when": "always", "text": "Do you drive the elk off?", "from": "new"}
 {"id": "btn_elk_drive", "in": "card:btn_elk_drive", "seq": 1, "who": "telling", "when": "always", "text": "Drive the elk off", "from": "new"}
 {"id": "card_elk_drive", "in": "card:card_elk_drive", "seq": 1, "who": "telling", "when": "always", "text": "Two to four people go out to the Ashwood post for a day. There's about a {p}% chance that the elk go, and that one of them is killed for its meat and its hide. If they don't go, they're back on the warm ground by dark.", "from": "new", "fills": {"p": {"from": "drive_elk's odds that they go", "example": "40"}}}
 {"id": "btn_elk_stand", "in": "card:btn_elk_stand", "seq": 1, "who": "telling", "when": "always", "text": "Let the elk stand", "from": "new"}
@@ -98,6 +100,7 @@
 {"id": "elk_driven.4.2", "in": "elk_driven", "seq": 4, "who": "nicholas", "when": "always", "text": "THEY WERE PLEASED TO SEE US!", "from": "new"}
 {"id": "elk_driven.5", "in": "elk_driven", "seq": 5, "who": "telling", "when": "always", "text": "Everybody looks at him.", "from": "new"}
 {"id": "card_rebuild_told", "in": "card:o_rebuild", "seq": 1, "who": "telling", "when": "always", "text": "Martin can't lift a hammer yet, so Lewis will be the first to work at it, and Humphrey will come in from the post to work the bellows.", "from": "new"}
+{"id": "row_o_rebuild", "in": "row:o_rebuild", "seq": 1, "who": "telling", "when": "always", "text": "How is the forge rebuilt?", "from": "new"}
 {"id": "btn_rebuild_deep", "in": "card:btn_rebuild_deep", "seq": 1, "who": "telling", "when": "always", "text": "Dig the forge deeper", "from": "new"}
 {"id": "card_rebuild_deep", "in": "card:card_rebuild_deep", "seq": 1, "who": "telling", "when": "always", "text": "The fire sits lower and burns hotter, and the forge makes {q}% more iron than the old one did. It takes {s} stones, {c} clay and {i} old iron. No iron is made for about {d} days.", "from": "new", "fills": {"q": {"from": "how much more iron the deeper forge makes than the old one, as a percent", "example": "25"}, "s": {"from": "forge_again's stones, all its stages", "example": "600"}, "c": {"from": "forge_again's clay, all its stages", "example": "480"}, "i": {"from": "forge_again's old iron, all its stages", "example": "60"}, "d": {"from": "forge_again's stages at one each 12 hours", "example": "three"}}}
 {"id": "btn_rebuild_wide", "in": "card:btn_rebuild_wide", "seq": 1, "who": "telling", "when": "always", "text": "Build the forge wider", "from": "new"}

@@ -37,6 +37,7 @@
 {"id": "o_seam.4.v2", "in": "card:o_seam", "seq": 4, "who": "telling", "when": "o_hand=ember & !can_reach", "text": "The hold can't be stretched as far as the Ashwood post. That takes two pages, or one page and {a} handfuls of pale ash.", "from": "new", "fills": {"a": "cost:o_far.ash.pale_ash"}}
 {"id": "o_seam.4.v3", "in": "card:o_seam", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "o_seam.5", "in": "card:o_seam", "seq": 5, "who": "telling", "when": "always", "text": "You have today and tomorrow to answer. The crack waits while you're away.", "from": "new"}
+{"id": "row_o_seam", "in": "row:o_seam", "seq": 1, "who": "telling", "when": "always", "text": "What do you do about the seam?", "from": "new"}
 {"id": "card_seam_nopage", "in": "card:card_seam_nopage", "seq": 1, "who": "telling", "when": "always", "text": "There's no page in your journal that would pay for it.", "from": "new"}
 {"id": "card_seam_noash", "in": "card:card_seam_noash", "seq": 1, "who": "telling", "when": "always", "text": "It takes {a} handfuls of pale ash, and you have {n}.", "from": "new", "fills": {"a": "cost:o_seam.ash.pale_ash", "n": {"from": "the pale ash in the store", "example": "240"}}}
 {"id": "o_seam.page", "in": "o_seam=page", "seq": 1, "who": "thompson", "when": "always", "text": "Then bring your journal.", "from": "new"}
@@ -100,8 +101,10 @@
 {"id": "card_page_told", "in": "card:o_page", "seq": 1, "who": "telling", "when": "always", "text": "Which page it is will matter later.", "from": "new"}
 {"id": "o_page.2", "in": "card:o_page", "seq": 2, "who": "telling", "when": "always", "text": "If you haven't answered by tomorrow, the seam bursts at first light the morning after.", "from": "path"}
 {"id": "o_page.3", "in": "card:o_page", "seq": 3, "who": "telling", "when": "always", "text": "You have today and tomorrow to answer. The crack waits while you're away.", "from": "new"}
+{"id": "row_o_page", "in": "row:o_page", "seq": 1, "who": "telling", "when": "always", "text": "Which page pays for the seam?", "from": "new"}
 {"id": "card_far_told", "in": "card:o_far", "seq": 1, "who": "telling", "when": "always", "text": "Some of the people at the Ashwood post will remember whether you did this.", "from": "new"}
 {"id": "o_far.2", "in": "card:o_far", "seq": 2, "who": "telling", "when": "always", "text": "If nothing is paid, the seam stays held and the post has to burn its own fuel.", "from": "new"}
+{"id": "row_o_far", "in": "row:o_far", "seq": 1, "who": "telling", "when": "always", "text": "What pays to keep the post warm?", "from": "new"}
 {"id": "o_page.supper", "in": "o_page=supper", "seq": 1, "who": "telling", "when": "page_unread", "text": "You open the page and read it. \"Two more people came tonight, Mary and Edward. She asked for everything on his behalf. He got the stool with the short leg and said nothing was wrong with it, more or less.\"", "from": "new"}
 {"id": "o_page.supper.v2", "in": "o_page=supper", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "o_page=supper.2", "in": "o_page=supper", "seq": 2, "who": "thompson", "when": "page_unread", "text": "A page you never read costs the same as one you know by heart. It's the day itself that is taken, and you were there for it.", "from": "path"}
@@ -153,6 +156,7 @@
 {"id": "o_far.left", "in": "o_far=left", "seq": 1, "who": "thompson", "when": "always", "text": "Nothing was paid, so the post isn't reached. It's burning its own fuel.", "from": "new"}
 {"id": "card_porder_told", "in": "card:o_post_order", "seq": 1, "who": "telling", "when": "always", "text": "Martin will notice what you put first, and so will Marian.", "from": "new"}
 {"id": "o_post_order.2", "in": "card:o_post_order", "seq": 2, "who": "telling", "when": "always", "text": "The forge needs {a} measures a day, or {b} for a low fire. The Ashwood post needs {c}, or {d} to cut the fuel it burns by 50%. The most this working can move is {m}, so they can't both have all they need.", "from": "new", "fills": {"a": {"from": "r_need_forge_*_whole, for the season it is", "example": "10"}, "b": {"from": "r_need_forge_*_least, for the season it is", "example": "5"}, "c": {"from": "r_join_post_*_whole, for the season it is", "example": "14"}, "d": {"from": "r_join_post_*_lesser, for the season it is", "example": "7"}, "m": {"from": "r_moves with r_feed_* at three feeds", "example": "20"}}}
+{"id": "row_o_post_order", "in": "row:o_post_order", "seq": 1, "who": "telling", "when": "always", "text": "Which comes first, the forge or the post?", "from": "new"}
 {"id": "btn_porder_post", "in": "card:btn_porder_post", "seq": 1, "who": "telling", "when": "always", "text": "The Ashwood post first", "from": "new"}
 {"id": "card_porder_post", "in": "card:card_porder_post", "seq": 1, "who": "telling", "when": "always", "text": "The working is fed {f}x a day, which is {l} loads of red ore. The post has all it needs and burns no fuel. The forge has a low fire, for pins, spear heads and mending, and the rest of its work waits.", "from": "new", "fills": {"f": {"from": "feeds, as this answer sets it, in digits", "example": "3"}, "l": {"from": "three feeds of three loads", "example": "nine"}}}
 {"id": "btn_porder_forge", "in": "card:btn_porder_forge", "seq": 1, "who": "telling", "when": "always", "text": "The forge first", "from": "new"}
@@ -189,6 +193,7 @@
 {"id": "o_fetch.7", "in": "card:o_fetch", "seq": 7, "who": "telling", "when": "always", "text": "If the fuel runs out first, Nicholas will bank the last of it, bar the door and go to sleep beside it. A banked fire in a shut hut can kill whoever is asleep there. The people at the Ashwood post may die.", "from": "new"}
 {"id": "o_fetch.8", "in": "card:o_fetch", "seq": 8, "who": "telling", "when": "always", "text": "While you're away, the fuel stops one night short of running out, and the carts and the buyer wait as well.", "from": "new"}
 {"id": "o_fetch.9", "in": "card:o_fetch", "seq": 9, "who": "telling", "when": "always", "text": "Whichever you choose, the town has a small clamp in the home woods now. It makes nothing by itself. One person on it all day makes {q} charcoal, and at that rate there's about {w} weeks of wood.", "from": "new", "fills": {"q": {"from": "r_home_clamp", "example": "120"}, "w": {"from": "r_home_pool over r_home_clamp less r_home_regrow, in weeks", "example": "four"}}}
+{"id": "row_o_fetch", "in": "row:o_fetch", "seq": 1, "who": "telling", "when": "always", "text": "Do the three at the Ashwood post stay there?", "from": "new"}
 {"id": "btn_fetch_keep", "in": "card:btn_fetch_keep", "seq": 1, "who": "telling", "when": "always", "text": "Keep the post, and send it fuel", "from": "new"}
 {"id": "card_fetch_keep", "in": "card:card_fetch_keep", "seq": 1, "who": "telling", "when": "always", "text": "The carts go out every day until the sacks are sold. Lucy starts with one cart of charcoal a day, and you can change that on any day. You can still call everybody home until the fuel runs out.", "from": "new"}
 {"id": "btn_fetch_home", "in": "card:btn_fetch_home", "seq": 1, "who": "telling", "when": "always", "text": "Bring them home", "from": "new"}
@@ -235,6 +240,7 @@
 {"id": "two_shifts.6", "in": "two_shifts", "seq": 6, "who": "martin", "when": "always", "text": "Thirty-one.", "from": "new"}
 {"id": "two_shifts.7", "in": "two_shifts", "seq": 7, "who": "lucy", "when": "always", "text": "He asked me what there was to do after this. I said there wasn't anything.", "from": "new"}
 {"id": "card_mshift_told", "in": "card:o_martin_shift", "seq": 1, "who": "telling", "when": "always", "text": "Martin will remember whether anybody said anything.", "from": "new"}
+{"id": "row_o_martin_shift", "in": "row:o_martin_shift", "seq": 1, "who": "telling", "when": "always", "text": "Do you tell Martin he can stop?", "from": "new"}
 {"id": "btn_mshift_home", "in": "card:btn_mshift_home", "seq": 1, "who": "telling", "when": "always", "text": "Tell Martin he can stop", "from": "new"}
 {"id": "card_mshift_home", "in": "card:card_mshift_home", "seq": 1, "who": "telling", "when": "always", "text": "He goes to bed, and the pins wait until the morning. If nobody tells him, he works the second shift to the end, and gets {p}% less done tomorrow.", "from": "new", "fills": {"p": {"from": "r_shift_left, as a percent less", "example": "50"}}}
 {"id": "o_martin_shift.home", "in": "o_martin_shift=home", "seq": 1, "who": "martin", "when": "always", "text": "This bar isn't finished.", "from": "new"}

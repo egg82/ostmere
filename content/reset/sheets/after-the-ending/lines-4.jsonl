@@ -85,6 +85,7 @@
 {"id": "card_sit_first", "in": "card:o_sit", "seq": 6, "who": "telling", "when": "always", "from": "new", "text": "It takes the evening. What you're told goes back on the page, in fewer words than before."}
 {"id": "btn_sit_second", "in": "card:o_sit", "seq": 7, "who": "telling", "when": "always", "from": "new", "text": "Sit with {second}", "fills": {"second": {"from": "whose page it is, the second of the two. Their trade, as 'the singer', where it's the name that has gone", "example": "Ivo"}}}
 {"id": "card_sit_second", "in": "card:o_sit", "seq": 8, "who": "telling", "when": "always", "from": "new", "text": "It takes the evening. What you're told goes back on the page, in fewer words than before."}
+{"id": "row_o_sit", "in": "row:o_sit", "seq": 1, "who": "telling", "when": "always", "text": "Who do you sit down with?", "from": "new"}
 {"id": "again_mary_want", "in": "o_sit=first", "seq": 1, "who": "mary", "when": "was_a=mary & was_kind=want", "from": "new", "text": "It was my mother's barley. I wanted it in the ground."}
 {"id": "again_mary_tie", "in": "o_sit=first", "seq": 1, "who": "mary", "when": "was_a=mary & was_kind=tie", "from": "new", "text": "Bartholomew. He put the salt in before he'd tasted it."}
 {"id": "again_mary_name", "in": "o_sit=first", "seq": 1, "who": "mary", "when": "was_a=mary & was_kind=name", "from": "new", "text": "Mary. Would you say it when you come in? You needn't wait until you're hungry."}
@@ -214,6 +215,7 @@
 {"id": "o_worst_any", "in": "o_worst=any", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "Lucy leaves a gap at the end of every line, and puts the chalk where you can both reach it."}
 {"id": "o_worst_then_any", "in": "o_worst>any", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "Lucy rubs the order out, and leaves the chalk on the table."}
 {"id": "grey_worst_untaught", "in": "card:o_worst", "seq": 10, "who": "telling", "when": "always", "from": "new", "text": "Nobody's been taught any of this yet, so there's no other name to write there."}
+{"id": "row_o_worst", "in": "row:o_worst", "seq": 1, "who": "telling", "when": "always", "text": "Who goes on the worst jobs?", "from": "new"}
 {"id": "o_worst_left", "in": "o_worst=left", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "Lucy has turned the rota back round to her own side. It stands as she wrote it."}
 {"id": "card_worst_lesson", "in": "card:worst_lesson", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "A lesson for the worst jobs"}
 {"id": "card_worst_lesson_text", "in": "card:worst_lesson", "seq": 2, "who": "telling", "when": "always", "from": "new", "text": "You show them the rope, the lamp and the way back out. It's done once. After it, they can go on the worst jobs in your place."}

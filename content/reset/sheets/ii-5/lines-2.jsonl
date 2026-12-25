@@ -192,6 +192,7 @@
 {"id": "game_night.16.2", "in": "game_night", "seq": 16, "who": "telling", "when": "always", "text": "Edward scrapes his bowl. When people go home, the yard is empty.", "from": "new"}
 {"id": "card_half_ask", "in": "card:o_half", "seq": 1, "who": "lucy", "when": "always", "text": "If anything gets in here, it gets at all the food at once.", "from": "path"}
 {"id": "card_half_told", "in": "card:o_half", "seq": 2, "who": "telling", "when": "always", "text": "Half of it could be carried out and put under covers. Where the food is will matter if that door is opened again.", "from": "new"}
+{"id": "row_o_half", "in": "row:o_half", "seq": 1, "who": "telling", "when": "always", "text": "Where is the larder's food kept?", "from": "new"}
 {"id": "btn_half_yes", "in": "card:btn_half_yes", "seq": 1, "who": "telling", "when": "always", "text": "Carry half of it out", "from": "new"}
 {"id": "card_half_yes", "in": "card:card_half_yes", "seq": 1, "who": "telling", "when": "always", "text": "It takes one crew's evening. About {n}% of what's outside will spoil each day.", "from": "new", "fills": {"n": {"from": "r_half_film, as a percent", "example": "25"}}}
 {"id": "btn_half_no", "in": "card:btn_half_no", "seq": 1, "who": "telling", "when": "always", "text": "Leave it all in the larder", "from": "new"}

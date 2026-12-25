@@ -6,6 +6,7 @@
 {"id": "card_want_edward_chair", "in": "card:o_want_edward", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "Two people carry him up in a chair on poles. It's soon made, but he'll have to ask somebody every time."}
 {"id": "btn_want_edward_no", "in": "card:o_want_edward", "seq": 6, "who": "telling", "when": "always", "from": "new", "text": "Not this season"}
 {"id": "card_want_edward_no", "in": "card:o_want_edward", "seq": 7, "who": "telling", "when": "always", "from": "new", "text": "The ridge stays as it is."}
+{"id": "row_o_want_edward", "in": "row:o_want_edward", "seq": 1, "who": "telling", "when": "always", "text": "How does Edward get to his seat?", "from": "new"}
 {"id": "o_want_edward_steps", "in": "o_want_edward=steps", "seq": 1, "who": "edward", "when": "always", "from": "new", "text": "I'll want something to hold on to on the left. The stick goes in the other hand."}
 {"id": "o_want_edward_chair", "in": "o_want_edward=chair", "seq": 1, "who": "edward", "when": "always", "from": "new", "text": "Find me two the same height. It's a long way up to be sitting at a slant."}
 {"id": "o_want_edward_no", "in": "o_want_edward=no", "seq": 1, "who": "edward", "when": "always", "from": "path", "text": "Before, when I was told no, there was an office I could write to and complain. They'd write back and tell me no again."}
@@ -37,6 +38,7 @@
 {"id": "card_want_william_road", "in": "card:o_want_william", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "The oven goes up at the halt on the west road, so whoever comes in off that road smells it first. It's further to cart everything."}
 {"id": "btn_want_william_no", "in": "card:o_want_william", "seq": 6, "who": "telling", "when": "always", "from": "new", "text": "Not this season"}
 {"id": "card_want_william_no", "in": "card:o_want_william", "seq": 7, "who": "telling", "when": "always", "from": "new", "text": "The bread goes on being made as it is now."}
+{"id": "row_o_want_william", "in": "row:o_want_william", "seq": 1, "who": "telling", "when": "always", "text": "Where does the oven go?", "from": "new"}
 {"id": "o_want_william_hall", "in": "o_want_william=hall", "seq": 1, "who": "william", "when": "always", "from": "new", "text": "Then I'll have the door on the side away from the wind, and I'll sleep next to it for the first week, until I know how it draws, and the first one's going to be barley and salt and nothing else."}
 {"id": "o_want_william_road", "in": "o_want_william=road", "seq": 1, "who": "william", "when": "always", "from": "new", "text": "They'll have been walking since it got light, and they'll want something they can eat standing up, so it'll be a small loaf with a good hard crust, and more rye in it than I'd give you."}
 {"id": "o_want_william_no", "in": "o_want_william=no", "seq": 1, "who": "william", "when": "always", "from": "path", "text": "That's all right, and the barley wants grinding first anyway, and it'll be the better for waiting, the way a dough is if you leave it somewhere cool and don't look at it."}
@@ -68,6 +70,7 @@
 {"id": "card_want_piers_prudence", "in": "card:o_want_piers", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "They'd be reading by the next Clear, and getting it right."}
 {"id": "btn_want_piers_no", "in": "card:o_want_piers", "seq": 6, "who": "telling", "when": "always", "from": "new", "text": "Not this season"}
 {"id": "card_want_piers_no", "in": "card:o_want_piers", "seq": 7, "who": "telling", "when": "always", "from": "new", "text": "The small ones go on asking whoever's nearest what a word says."}
+{"id": "row_o_want_piers", "in": "row:o_want_piers", "seq": 1, "who": "telling", "when": "always", "text": "Who teaches the small ones to read?", "from": "new"}
 {"id": "o_want_piers_kate", "in": "o_want_piers=kate", "seq": 1, "who": "piers", "when": "always", "from": "new", "text": "She goes fast. I'll sit by the door."}
 {"id": "o_want_piers_prudence", "in": "o_want_piers=prudence", "seq": 1, "who": "piers", "when": "always", "from": "new", "text": "She won't let a wrong one go by. I'll sit behind somebody."}
 {"id": "o_want_piers_no", "in": "o_want_piers=no", "seq": 1, "who": "piers", "when": "always", "from": "path", "text": "That's all right. I've sat on floors."}
@@ -103,6 +106,7 @@
 {"id": "card_want_strings_west", "in": "card:o_want_strings", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "William takes a cart west and brings back a whole set. Walter waits a season for it."}
 {"id": "btn_want_strings_no", "in": "card:o_want_strings", "seq": 6, "who": "telling", "when": "always", "from": "new", "text": "Not this season"}
 {"id": "card_want_strings_no", "in": "card:o_want_strings", "seq": 7, "who": "telling", "when": "always", "from": "new", "text": "The fiddle stays on its nail."}
+{"id": "row_o_want_strings", "in": "row:o_want_strings", "seq": 1, "who": "telling", "when": "always", "text": "Where do the fiddle strings come from?", "from": "new"}
 {"id": "o_want_strings_warm", "in": "o_want_strings=warm", "seq": 1, "who": "edith", "when": "always", "from": "new", "text": "One will do him. Don't tell him it's coming. He'll only say he didn't need it."}
 {"id": "o_want_strings_west", "in": "o_want_strings=west", "seq": 1, "who": "edith", "when": "always", "from": "new", "text": "A whole set! Then keep your face straight for a season. You look like somebody who's hidden a pie."}
 {"id": "o_want_strings_no", "in": "o_want_strings=no", "seq": 1, "who": "edith", "when": "always", "from": "path", "text": "Then I'll hum at him. He hates how I hum."}
@@ -134,6 +138,7 @@
 {"id": "card_want_edith_stream", "in": "card:o_want_edith", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "There's room for everybody, and nothing has to be moved. There isn't a roof."}
 {"id": "btn_want_edith_no", "in": "card:o_want_edith", "seq": 6, "who": "telling", "when": "always", "from": "new", "text": "Not this season"}
 {"id": "card_want_edith_no", "in": "card:o_want_edith", "seq": 7, "who": "telling", "when": "always", "from": "new", "text": "Walter goes on playing wherever he's standing."}
+{"id": "row_o_want_edith", "in": "row:o_want_edith", "seq": 1, "who": "telling", "when": "always", "text": "Where is the dancing floor laid?", "from": "new"}
 {"id": "o_want_edith_hall", "in": "o_want_edith=hall", "seq": 1, "who": "edith", "when": "always", "from": "new", "text": "Good. You can take the other end of the long table. Lift it, don't drag it."}
 {"id": "o_want_edith_stream", "in": "o_want_edith=stream", "seq": 1, "who": "edith", "when": "always", "from": "new", "text": "By the stream. Then bring a hat, and don't stand next to me in it."}
 {"id": "o_want_edith_no", "in": "o_want_edith=no", "seq": 1, "who": "edith", "when": "always", "from": "path", "text": "Right. Then he'll go on playing on mud, and you can stand in it and clap."}
@@ -164,6 +169,7 @@
 {"id": "card_want_catherine_two", "in": "card:o_want_catherine", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "There are two rooms, side by side, and 50% less waiting. It takes 2x the stone."}
 {"id": "btn_want_catherine_no", "in": "card:o_want_catherine", "seq": 6, "who": "telling", "when": "always", "from": "new", "text": "Not this season"}
 {"id": "card_want_catherine_no", "in": "card:o_want_catherine", "seq": 7, "who": "telling", "when": "always", "from": "new", "text": "People go on washing at the tub, in turns."}
+{"id": "row_o_want_catherine", "in": "row:o_want_catherine", "seq": 1, "who": "telling", "when": "always", "text": "How big is the wash-house?", "from": "new"}
 {"id": "o_want_catherine_one", "in": "o_want_catherine=one", "seq": 1, "who": "catherine", "when": "always", "from": "new", "text": "Who's going in first? Have they got a towel? Is it a clean one?"}
 {"id": "o_want_catherine_two", "in": "o_want_catherine=two", "seq": 1, "who": "catherine", "when": "always", "from": "new", "text": "Which one will you go in? And who's going to do your back for you?"}
 {"id": "o_want_catherine_no", "in": "o_want_catherine=no", "seq": 1, "who": "catherine", "when": "always", "from": "path", "text": "Do you know that you smell? You can't smell it yourself? How many days is it since you washed?"}

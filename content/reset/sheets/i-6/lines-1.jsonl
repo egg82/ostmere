@@ -140,6 +140,7 @@
 {"id": "cart_fork.3", "in": "cart_fork", "seq": 3, "who": "john", "when": "always", "text": "Can we go on a little way past the fork?", "from": "new"}
 {"id": "card_fork", "in": "card:o_fork", "seq": 1, "who": "telling", "when": "always", "text": "The cart is ready to go home, and John wants to walk on.", "from": "new"}
 {"id": "card_fork_told", "in": "card:o_fork", "seq": 2, "who": "telling", "when": "always", "text": "People will come down this road again after today.", "from": "new"}
+{"id": "row_o_fork", "in": "row:o_fork", "seq": 1, "who": "telling", "when": "always", "text": "Do you go on with John?", "from": "new"}
 {"id": "btn_fork_on", "in": "card:o_fork=on", "seq": 1, "who": "telling", "when": "always", "text": "Go on with him", "from": "new"}
 {"id": "card_fork_on", "in": "card:o_fork=on", "seq": 2, "who": "telling", "when": "always", "text": "It takes the rest of the day.", "from": "new"}
 {"id": "btn_fork_back", "in": "card:o_fork=back", "seq": 1, "who": "telling", "when": "always", "text": "Turn back with the cart", "from": "new"}
@@ -213,6 +214,7 @@
 {"id": "card_bench", "in": "card:o_bench", "seq": 1, "who": "telling", "when": "asks_way=yes", "text": "The hall needs one more bench. Will you make it?", "from": "new"}
 {"id": "card_bench.2", "in": "card:o_bench", "seq": 1, "who": "telling", "when": "always", "text": "The hall needs one more bench. Lucy has asked Robert, but you can still take the job off him.", "from": "new"}
 {"id": "card_bench_told", "in": "card:o_bench", "seq": 2, "who": "telling", "when": "always", "text": "People will sit on it for as long as the hall stands. Once it's made, it can't be changed.", "from": "new"}
+{"id": "row_o_bench", "in": "row:o_bench", "seq": 1, "who": "telling", "when": "always", "text": "Do you make the hall's bench?", "from": "new"}
 {"id": "btn_bench_low", "in": "card:o_bench=low", "seq": 1, "who": "telling", "when": "always", "text": "Make it low, for Ivo and Edward", "from": "new"}
 {"id": "card_bench_low", "in": "card:o_bench=low", "seq": 2, "who": "telling", "when": "always", "text": "It goes by the fire, and leaves two places free at the table.", "from": "new"}
 {"id": "btn_bench_long", "in": "card:o_bench=long", "seq": 1, "who": "telling", "when": "always", "text": "Make it long, for the road crew", "from": "new"}
@@ -253,6 +255,7 @@
 {"id": "B16.5", "in": "B16", "seq": 5, "who": "alice", "when": "always", "text": "He's gone out with nothing inside him. He left his whole supper.", "from": "new"}
 {"id": "card_knot", "in": "card:o_knot", "seq": 1, "who": "telling", "when": "always", "text": "Somebody tied the near snares again in the night. They're in your knot, the one your hands already knew. You never showed it to him.", "from": "path"}
 {"id": "card_knot_told", "in": "card:o_knot", "seq": 2, "who": "telling", "when": "always", "text": "People will notice whose knot it is. You can tie them the other way on any day, for a morning's work.", "from": "new"}
+{"id": "row_o_knot", "in": "row:o_knot", "seq": 1, "who": "telling", "when": "always", "text": "Which knot holds the near snares?", "from": "new"}
 {"id": "btn_knot_keep", "in": "card:o_knot=keep", "seq": 1, "who": "telling", "when": "always", "text": "Leave them as he tied them", "from": "new"}
 {"id": "card_knot_keep", "in": "card:o_knot=keep", "seq": 2, "who": "telling", "when": "always", "text": "Your knot holds better, and they'll catch about {c}% more.", "from": "new", "fills": {"c": {"from": "r_knot, as a share more than the usual catch", "example": "30"}}}
 {"id": "btn_knot_lucy", "in": "card:o_knot=lucy", "seq": 1, "who": "telling", "when": "always", "text": "Tie them Lucy's way", "from": "new"}

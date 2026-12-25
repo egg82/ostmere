@@ -35,7 +35,7 @@ class Names:
         for kind, ids in (("seen", beats), ("waits", waiting), ("open", offers), ("stage", cards), ("done", cards), ("sent", cards), ("party", cards),
                           ("days", beats | offers | cards), ("visited", beats | offers | cards | {"start"}), ("sign", beats)):
             self.by[kind] |= ids
-        self.plays |= beats | {f"built:{c}" for c in cards}
+        self.plays |= beats | {f"built:{c}" for c in cards} | {f"row:{o}" for o in offers}
         self.plays |= {f"{o['id']}={a['id']}" for o in sheet["offers"] for a in [*o["answers"], {"id": "left"}]}
         self.plays |= {f"{o['id']}>{a['id']}" for o in sheet["offers"] for a in change_of(o)["answers"]}
         self.plays |= {f"{c['id']}={x['id']}" for c in sheet["play"] for x in c.get("outcomes", [])}
@@ -159,6 +159,17 @@ def _offers(sheet: Sheet, names: Names) -> Iterator[str]:
                 yield from (f"offer {offer['id']}: {a['id']}: {w}" for w in _cases(a.get("cost", {}), "cost", names))
         if offer["told"] not in ids:
             yield f"offer {offer['id']}: no line {offer['told']}"
+        if f"row:{offer['id']}" not in said and not _asks(sheet, offer):
+            yield f"offer {offer['id']}: no line asks it in a closed row"
+
+
+def _asks(sheet: Sheet, offer: Record) -> bool:
+    """Whether its card has a line of its own, besides those that the record names."""
+    answers = [*offer["answers"], *change_of(offer)["answers"]]
+    named = {offer["told"], offer.get("holds"), *(i for a in answers for i in [*a["card"], *greys_of(a, "line")])}
+    own = [line for line in sheet["lines"] if line["in"] == f"card:{offer['id']}"]
+    taken = {line["seq"] for line in own if line["id"] in named}
+    return any(line["seq"] not in taken for line in own)
 
 
 def _beats(sheet: Sheet, names: Names) -> Iterator[str]:

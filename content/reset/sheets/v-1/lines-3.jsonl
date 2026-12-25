@@ -7,6 +7,7 @@
 {"id": "btn_press_on", "in": "card:o_press", "seq": 12, "who": "telling", "when": "always", "text": "Tell them to go on for one more night", "from": "new"}
 {"id": "card_press_on.v2", "in": "card:o_press", "seq": 13, "who": "telling", "when": "on_push", "text": "You find out everything that freezes, and one walker's gear for the next walk costs nothing. Somebody's likely to be hurt by the frost, and nobody knows how likely. They'd be off their feet for {d} days. The food goes on freezing while you decide.", "from": "new", "fills": {"d": {"from": "r_frost_3_days", "example": "seven"}}}
 {"id": "card_press_on", "in": "card:o_press", "seq": 13, "who": "telling", "when": "always", "text": "They find out everything that freezes, and one walker's gear for the next walk costs nothing. Somebody's likely to be hurt by the frost, and nobody knows how likely. They'd be off their feet for {d} days. The food goes on freezing while you decide.", "from": "new", "fills": {"d": {"from": "r_frost_3_days", "example": "seven"}}}
+{"id": "row_o_press", "in": "row:o_press", "seq": 1, "who": "telling", "when": "always", "text": "Does the party go on or turn back?", "from": "new"}
 {"id": "press_back.1.v4", "in": "o_press=back", "seq": 1, "who": "telling", "when": "on_push", "text": "They start doing up the packs, and the buckles won't close.", "from": "new"}
 {"id": "press_back.1.v3", "in": "o_press=back", "seq": 1, "who": "telling", "when": "at_watch", "text": "The carter says it over to himself twice, so that he'll have it right at the gate.", "from": "new"}
 {"id": "press_back.1.v2", "in": "o_press=back", "seq": 1, "who": "anne", "when": "anne_is=town & frost_down!=anne", "text": "Turn back. I'll tell the first setter myself, and he can take it from there.", "from": "new"}
@@ -26,6 +27,7 @@
 {"id": "boots_dress.2", "in": "o_boots=dress", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "btn_boots_keep", "in": "card:o_boots", "seq": 12, "who": "telling", "when": "always", "text": "Keep the oil for the road", "from": "new"}
 {"id": "card_boots_keep", "in": "card:o_boots", "seq": 13, "who": "telling", "when": "always", "text": "The next boots are made as they are now, and they'll go stiff in the cold. Each walker's gear takes {a} pelts. The oil stays in the lamps. You can change this for the next pair, until the next walkers leave.", "from": "new", "fills": {"a": {"from": "pelts in one walker's gear", "example": "four"}}}
+{"id": "row_o_boots", "in": "row:o_boots", "seq": 1, "who": "telling", "when": "always", "text": "Are the walkers' boots oiled?", "from": "new"}
 {"id": "boots_keep.1", "in": "o_boots=keep", "seq": 1, "who": "telling", "when": "always", "text": "Helen takes the bag back. She mends a corner of it, and puts it with the bread for the next walk.", "from": "new"}
 {"id": "boots_left.1", "in": "o_boots=left", "seq": 1, "who": "helen", "when": "always", "text": "Nobody's said they want their boots oiled like you. Come on, then, back on the hook.", "from": "path"}
 {"id": "boots_to_dress.1", "in": "o_boots>dress", "seq": 1, "who": "helen", "when": "always", "text": "I'll oil the next pair. The ones that are sewn stay as they are.", "from": "new"}
@@ -36,6 +38,7 @@
 {"id": "last_street_burn.1", "in": "o_last_street=burn", "seq": 1, "who": "bedesman", "when": "always", "text": "Then I'll go over with the wood. Give me the page, Kate.", "from": "new"}
 {"id": "btn_last_street_leave", "in": "card:o_last_street", "seq": 12, "who": "telling", "when": "always", "text": "Shut the door on them", "from": "new"}
 {"id": "card_last_street_leave", "in": "card:o_last_street", "seq": 13, "who": "telling", "when": "always", "text": "The door's shut, and they stay where they sat down. It costs nothing, and nobody strips the place. You can change this on the card for cold streets.", "from": "new"}
+{"id": "row_o_last_street", "in": "row:o_last_street", "seq": 1, "who": "telling", "when": "always", "text": "What's done for the clerks who died?", "from": "new"}
 {"id": "last_street_leave.1", "in": "o_last_street=leave", "seq": 1, "who": "bedesman", "when": "always", "text": "Then the door will be shut, and I'll say their names here.", "from": "new"}
 {"id": "last_street_left.1.v2", "in": "o_last_street=left", "seq": 1, "who": "denis", "when": "watch_by!=denis", "text": "Nobody said, so I shut the door on them while I was over there.", "from": "new"}
 {"id": "last_street_left.1", "in": "o_last_street=left", "seq": 1, "who": "telling", "when": "always", "text": "Nobody said what to do for them, and somebody at the watch has shut the door.", "from": "new"}
