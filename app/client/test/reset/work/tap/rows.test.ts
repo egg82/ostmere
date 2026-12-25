@@ -49,7 +49,7 @@ assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ k
 const early = payload<Wire["Shown"]>("first_day").view;
 const runs = { mixes: [{ mix: "m", name: "Main", retired: null, parts: [{ kind: "card", card: "x0", share: 10_000, name: "card 0", finished: false }] }],
   opened: early.opened, days: [{ ...early.days[0]!, active: "m", running: "m" }] } satisfies Partial<View>;
-const waiting: Partial<Card> = { price: [price("roots", 3, 0)], one_tap: null, queue_as: "tap", opens_at: 60, group: "could_start" };
+const waiting: Partial<Card> = { price: [price("roots", 3, 0)], one_tap: null, queue_as: "tap", may_queue: true, opens_at: 60, group: "could_start" };
 const states = (): string[] => ["ready", "unready", "busy", "running"].filter((s) => row(p, "x0").classList.contains(s));
 p = await up(at([waiting], runs));
 assert.deepEqual([states(), role(p, "x0")[1], row(p, "x0").querySelector(".card-queue")!.hidden], [["unready"], "-1", false]);
@@ -92,7 +92,7 @@ assert.equal(tally().hidden, true);
 
 // "When ready" reads "Next 2" once in, and a second press takes the card out
 const queue: View["queued"] = [{ kind: "run", card: "x9", name: "other", work: 5, done_work: 0, lacks: [] }];
-const flat = { price: [price("roots", 3, 0)], one_tap: null, opens_at: 60 };
+const flat = { price: [price("roots", 3, 0)], one_tap: null, may_queue: true, opens_at: 60 };
 p = await up(at([flat], { queued: queue }));
 const way = () => row(p, "x0").querySelector(".card-queue")!;
 assert.deepEqual([way().textContent, way().getAttribute("aria-pressed")], ["When ready", "false"]);
