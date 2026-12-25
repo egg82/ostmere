@@ -44,6 +44,8 @@ class Known:
     counts: Mapping[StateId, Value]
     ways: tuple[tuple[Economy, Instant], ...]
     """Each economy on the way, and the instant worked out from it. The last is noted as it is."""
+    told: bool = False
+    """A count came out otherwise than the facts had it, so the story has yet to look at the town as it stands."""
     still: bool = False
     """Nothing was due, or could begin, once it had."""
 

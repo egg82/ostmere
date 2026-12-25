@@ -136,10 +136,10 @@ class Loop:
             self.stood += self.live.stood(tuple(c for c, s in new.cards.items() if s.stage and not state_of(self.economy, c).stage))
             if not told and new == self.economy:
                 self._last = self.live.stands, at
-                if begun == (self.live.stands, self.stood):
+                if not (news := begun != (self.live.stands, self.stood)):
                     self.settled.keep(Known(self.live.stands, dict(self.live.counts), tuple(ways)))
                 if self._new and not self.stood and self.bar is None and (BAR_FULL in self.economy.tallies or not self.live.counts.get(BAR_FULL)):
-                    self._lent = self._rested.keep(self.live, Known(self.live.stands, dict(self.live.counts), tuple(ways[-1:])))
+                    self._lent = self._rested.keep(self.live, Known(self.live.stands, dict(self.live.counts), tuple(ways[-1:]), news))
                 break
             self.economy = new
             at = self._at()
@@ -187,7 +187,7 @@ class Loop:
         """`watched` has the counts that the story settles by. With it given, the loop stops as one of them changes and as a party leaves,
         for the story to look. Without, nobody is listening. `seen` is shown every instant on the way."""
         self.now()
-        begun = None if self._lent else self.settled.hit
+        begun = None if (hit := self.settled.hit) and hit.told else hit
         while (done := self._to_a_finish(to, watched, seen)) is not None and seen is None and len(self.earlier) < GO_ON:
             if not unnoticed(self.over, begun, self.live.stands, self.economy, self.plan.catalogue, done):
                 break
