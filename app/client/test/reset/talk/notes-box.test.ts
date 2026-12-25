@@ -247,3 +247,27 @@ for (const onTop of [false, true]) {
   assert.equal(upNote(), onTop ? null : "a", onTop ? "the box covers what can be tapped" : "what is under the strip kept the box off it");
   fakeDocument.under = null;
 }
+
+// no strip and no gap for the first (ruling 634): it holds nobody back. The next that has a place shows; the first is neither told
+// nor dismissed, has no ring meanwhile, and shows once there is room
+p = await open([note("a", "card", card), note("b", "part", "mix")], { opened: { open_parts: ["mix", "book"], open_skills: [] } }, true);
+Object.defineProperty(noteBox(), "offsetHeight", { configurable: true, get: () => (noteBox().textContent.includes("About a.") ? 500 : 60) });
+noteBox().rect = { left: 0, top: 0, width: 240, height: 60, right: 240, bottom: 60 };
+set(p, CARD, 0, 100, 360, 2000);
+set(p, ".th", 10, 300);
+await wait(5);
+fakeDocument.body.dispatchEvent(new FakeEvent("click"));
+await wait(5);
+assert.equal(upNote(), "b", "the one with no place held the next back");
+assert.deepEqual(ringed(), [one(p, ".th")]);
+assert.equal(fakeDocument.body.querySelectorAll(".note").length, 1);
+assert.equal(fakeDocument.body.querySelector(".note-said")!.textContent, "About b.");
+noteBox().querySelector(".cross")!.click();
+await wait(30);
+assert.equal(upNote(), null);
+assert.deepEqual(ringed(), [one(p, CARD)], "alone, it waits with its thing ringed");
+set(p, CARD, 0, 700, 360, 40);
+set(p, ".th", 10, 750);
+fakeDocument.body.dispatchEvent(new FakeEvent("click"));
+await wait(5);
+assert.equal(upNote(), "a", "the skipped one didn't come once there was room");

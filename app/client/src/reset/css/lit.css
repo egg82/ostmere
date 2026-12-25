@@ -6,7 +6,7 @@
 .book-row[aria-pressed="true"] { --lit: var(--rule); }
 @media (hover: hover) {
   :is(.rail .tab, .tab, .quiet-button, .sm-head, .sm-cell, .sm-unit, .sm-x, .tq-close, .way, .to-place, .skill-row, .place-row, .map-name, .sheet-tab,
-    .pick-button, .rule-close, .rule-unit, .choice, .card-more, .book-part, .book-row, .bf-day, .mt-keys > button):hover:not(:disabled, [aria-disabled="true"]) { background: var(--lit, var(--press)); }
+    .pick-button, .rule-close, .rule-unit, .choice, .card-more, .book-part, .book-row, .bf-day, .mt-keys > button, .answer:has(> .pick:not([aria-disabled="true"]))):hover:not(:disabled, [aria-disabled="true"]) { background: var(--lit, var(--press)); }
   :is(.mt-tap, .rule-tap):hover::after { background: color-mix(in srgb, var(--ink-hi) 4%, transparent); }
   .map-dot.lit { background: var(--ink-hi); }
   :is(.people-search, .feedback-field):hover { border-color: var(--ink-dim); }
@@ -15,7 +15,7 @@
 }
 :is(.people-search, .feedback-field, .ask-name, .row-share) { cursor: text; }
 :is(.rail .tab, .tab, .sm-head, .sm-cell, .sm-unit, .sm-x, .tq-close, .way, .to-place, .skill-row, .place-row, .map-name, .sheet-tab,
-  .pick-button, .rule-close, .rule-unit, .choice, .card-more, .book-part, .book-row, .bf-day, .mt-keys > button):active:not(:disabled, [aria-disabled="true"]) { background: var(--lit, var(--press)); transform: translateY(2px); }
+  .pick-button, .rule-close, .rule-unit, .choice, .card-more, .book-part, .book-row, .bf-day, .mt-keys > button, .answer:has(> .pick:not([aria-disabled="true"]))):active:not(:disabled, [aria-disabled="true"]) { background: var(--lit, var(--press)); transform: translateY(2px); }
 :is(.mt-tap, .rule-tap):active::after { background: color-mix(in srgb, var(--ink-hi) 4%, transparent); }
 :where(.tab, .sm-head, .sm-cell, .sm-unit, .sm-x, .tq-close, .way, .to-place, .skill-row, .place-row, .map-name, .sheet-tab, .pick-button,
   .rule-close, .rule-unit, .choice, .card-more, .book-part, .book-row, .bf-day, .mt-keys > button):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }

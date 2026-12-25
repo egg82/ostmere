@@ -1,15 +1,15 @@
 // A place's page (SC32), one for every place: its picture, the line that reaches it, its stores and counts, the
 // answers that can still be changed there, who is there and its cards. One that is finished says what it became and keeps what happened (SC33).
-import { el, place as put, rekey, setText } from "../../ui/dom";
+import { el, keyed, only, place as put, rekey, setText } from "../../ui/dom";
 import { Stores } from "../head/stores";
 import { placeOf } from "../head/storeorder";
-import { changeableOn, decidedRow } from "../questions/changeable";
+import { changeableOn, decidedRows, type Decided } from "../questions/changeable";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { realStores } from "../shell/parts";
 import { CardRow } from "../work/card";
 import { Looked } from "../work/looked";
 import { Looking } from "./looking";
-import { personRow } from "./person";
+import { personRow, type PersonRow } from "./person";
 import { SkillList } from "./skills";
 import { TOWN } from "./town";
 import { Townsfolk } from "./townsfolk";
@@ -50,6 +50,10 @@ class PlacePage implements Screen {
   private readonly cardList = el("ul", "card-list");
   private readonly looked: Looked;
   private rows = new Map<string, CardRow>();
+  private answered = new Map<string, Decided>();
+  private readonly list = el("ul", "place-people");
+  private readonly nobody = el("p", "nobody");
+  private there = new Map<string, PersonRow>();
   private shown: View | null = null;
   private readonly townsfolk: Townsfolk | null;
   private readonly skills: SkillList | null;
@@ -91,7 +95,8 @@ class PlacePage implements Screen {
     this.counts.hidden = this.counts.childElementCount === 0;
     this.drawCards(view);
     const open = changeableOn(view, { place: id });
-    this.decided.body.replaceChildren(...open.map((c) => decidedRow(ctx, c)));
+    this.answered = decidedRows(ctx, open, this.answered);
+    only(this.decided.body, Array.from(this.answered.values(), (r) => r.node));
     this.part(this.decided, open.length > 0);
     ctx.fresh.openAll([[id, at?.new ?? false], ...this.storeList.inSight(held).map((s) => [s.store, s.new] as const)]);
   }
@@ -126,9 +131,10 @@ class PlacePage implements Screen {
       return;
     }
     const there = view.people.filter((p) => p.at_place?.id === this.place);
-    const list = el("ul", "place-people");
-    list.append(...there.map((p) => personRow(this.ctx, view, p)));
-    this.people.body.replaceChildren(there.length > 0 ? list : el("p", "nobody", this.ctx.word("nobody_here")));
+    this.there = keyed(this.list, there, (p) => p.person, this.there, () => personRow(this.ctx));
+    for (const p of there) this.there.get(p.person)!.draw(view, p);
+    setText(this.nobody, this.ctx.word("nobody_here"));
+    only(this.people.body, [there.length > 0 ? this.list : this.nobody]);
     this.part(this.people, there.length > 0 || !at?.became);
   }
 

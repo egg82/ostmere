@@ -1,30 +1,37 @@
 // Who is on an open card, when it ends, and what a full store wastes on it.
-import { el } from "../../ui/dom";
+import { el, keyed, only, rekey, setText } from "../../ui/dom";
 import { face } from "../scene/face";
 import { hoursOf } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
-import { named } from "../talk/leads";
+import { fill } from "../places/townsrow";
+import { ledTo, named } from "../talk/leads";
 import { fullOf, wastedText, whenText, workersOf, type Card } from "./facts";
 import type { Part } from "./parts";
 
 
 export function whoPart(ctx: ScreenContext): Part {
   const node = el("section", "who-when");
+  const people = el("ul", "on-it");
+  let rows = new Map<string, { node: HTMLElement }>();
+  let whens = new Map<string, { node: HTMLElement }>();
   return {
     node,
     draw: ({ card, view, here }) => {
       const on = card.out.length > 0 ? card.out : workersOf(view, card.card);
-      const people = el("ul", "on-it");
+      rows = keyed(people, on, (t) => t.id, rows, () => ({ node: el("li", "one-on-it") }));
       for (const t of on) {
-        const row = el("li", "one-on-it");
         const drawn = view.people.find((p) => p.person === t.id)?.face ?? null;
-        row.append(face(ctx.art, t.id, drawn, t.name), el("span", "", ""));
-        row.lastElementChild!.append(named(ctx, view, "person", t.id, t.name, here));
-        people.append(row);
+        fill(rows.get(t.id)!.node, [t.name, drawn, here, ledTo(view, [{ to: "person", id: t.id, words: t.name }])], () => {
+          const name = el("span");
+          name.append(named(ctx, view, "person", t.id, t.name, here));
+          return [face(ctx.art, t.id, drawn, t.name), name];
+        });
       }
       const facts = [restsText(ctx, card), ...fullOf(view, card.card).flatMap((f) => [
-        ctx.word("store_full", { item: f.name }), wastedText(ctx, f)])];
-      node.replaceChildren(...(on.length > 0 ? [people] : []), ...facts.filter((f) => f !== null).map((f) => el("p", "when", f)));
+        ctx.word("store_full", { item: f.name }), wastedText(ctx, f)])].filter((f) => f !== null);
+      whens = rekey(facts.map((text, at) => ({ text, at })), (f) => String(f.at), whens, () => ({ node: el("p", "when") }));
+      for (const [i, text] of facts.entries()) setText(whens.get(String(i))!.node, text);
+      only(node, [...(on.length > 0 ? [people] : []), ...Array.from(whens.values(), (w) => w.node)]);
       node.hidden = node.childElementCount === 0;
     },
   };

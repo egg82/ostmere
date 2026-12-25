@@ -1,9 +1,9 @@
 // Somebody's row on the town's page: a face, the name and what they are at. Where the player sets their day the row is a button to it.
-import { el, place } from "../../ui/dom";
+import { el, only, place } from "../../ui/dom";
 import { hueOf } from "../mixes/bar";
 import { dayName } from "../mixes/entry";
 import { WHOLE } from "../mixes/shares";
-import { changeableOn, decidedRow } from "../questions/changeable";
+import { changeableOn, decidedRows, type Decided } from "../questions/changeable";
 import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
 
@@ -19,11 +19,14 @@ export function dayButton(owner: string, open: (owner: string) => void): HTMLBut
   return button;
 }
 
+/** What each filled node says. Not on the node: a control is found again by its data attributes (shell/focus.ts). */
+const shapes = new WeakMap<HTMLElement, string>();
+
 /** Fills a node with what `make` gives, only when `says` is new: what is under a finger stays the same node. */
 export function fill(node: HTMLElement, says: readonly unknown[], make: () => (Node | string)[]): void {
   const shape = JSON.stringify(says);
-  if (node.dataset["shape"] === shape) return;
-  node.dataset["shape"] = shape;
+  if (shapes.get(node) === shape) return;
+  shapes.set(node, shape);
   node.replaceChildren(...make());
 }
 
@@ -57,6 +60,7 @@ export class TownsRow {
   readonly node = el("li", "place-person");
   private main: HTMLElement = el("div", "person-main");
   private taps = false;
+  private decided = new Map<string, Decided>();
   private readonly answers = el("div", "person-answers");
   private readonly pin = el("button", "pin");
 
@@ -91,7 +95,8 @@ export class TownsRow {
     this.pin.setAttribute("aria-label", p.name);
     this.pin.setAttribute("aria-pressed", String(says.pinned === true));
     this.pin.hidden = says.pinned === null || !says.pinning;
-    this.answers.replaceChildren(...changeableOn(view, { person: this.id }).map((c) => decidedRow(ctx, c)));
+    this.decided = decidedRows(ctx, changeableOn(view, { person: this.id }), this.decided);
+    only(this.answers, Array.from(this.decided.values(), (r) => r.node));
     this.answers.hidden = this.answers.childElementCount === 0;
     place(this.node, [this.main, this.pin, this.answers]);
   }

@@ -19,6 +19,9 @@ function dismissable(ctx: ScreenContext, said: HTMLElement, dismissed: () => voi
   return node;
 }
 
+/** What `givenNode` says now: while it is the same, its cross stays where it is. */
+export const givenKey = (ctx: ScreenContext): unknown[] => [ctx.asking.gone, ctx.asking.given];
+
 /** The question that has gone, and what the last answer took: none when there is nothing to say. */
 export function givenNode(ctx: ScreenContext): HTMLElement[] {
   const out: HTMLElement[] = [];

@@ -4,7 +4,8 @@ import { HUES, hueOf } from "../mixes/bar";
 import type { ScreenContext, View } from "../shell/screen";
 import { resultOf, told } from "../party/ended";
 import { queueWay } from "../queue/way";
-import { linked, named, prose } from "../talk/leads";
+import { fill } from "../places/townsrow";
+import { linked, named, prose, ledTo } from "../talk/leads";
 import { timeBar } from "./bar";
 import { type Card, going } from "./facts";
 import { canTap, tileTap } from "./go";
@@ -120,7 +121,7 @@ export class CardRow {
     this.go.draw(card, view);
     this.bar.draw(card, view);
     this.why.hidden = !card.in_sight;
-    this.why.replaceChildren(...(card.in_sight ? prose(ctx, view, card.paragraphs, card.links, this.here) : []));
+    fill(this.why, [card.in_sight, card.paragraphs, ledTo(view, card.links), this.here], () => (card.in_sight ? prose(ctx, view, card.paragraphs, card.links, this.here) : []));
     this.dot.hidden = changes.size === 0;
     const unsaid = changes.has("need_met") && this.needs.querySelector(".part-new") === null;
     this.dot.replaceChildren(...(changes.has("first_shown") ? [el("span", "heard-only", ctx.word("new_entry"))] : unsaid ? [el("span", "heard-only", ctx.word("need_met"))] : []));
@@ -129,8 +130,9 @@ export class CardRow {
     if (this.found) this.node.classList.add("glow");
     if (!this.open) return;
     // a button holds no button: the names on the tile that lead somewhere lead there from here
-    this.at.replaceChildren(...(at ? [named(ctx, view, "place", at.id, at.name), " "] : []),
-      ...(card.unmet_link ? linked(ctx, view, card.unmet_link.words, [card.unmet_link]) : []));
+    const links = [...(at ? [{ to: "place" as const, id: at.id, words: at.name }] : []), ...(card.unmet_link ? [card.unmet_link] : [])];
+    fill(this.at, ledTo(view, links), () => [...(at ? [named(ctx, view, "place", at.id, at.name), " "] : []),
+      ...(card.unmet_link ? linked(ctx, view, card.unmet_link.words, [card.unmet_link]) : [])]);
     for (const p of this.parts) p.draw({ card, view, changes, here: this.here });
   }
 
