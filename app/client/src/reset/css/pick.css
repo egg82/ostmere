@@ -1,6 +1,6 @@
 /* The page's own picker (shell/picker.ts): the button, its arrow, and the list over the page. */
-.pick { display: contents; }
-.pick[hidden] { display: none; }
+.own-pick { display: contents; }
+.own-pick[hidden] { display: none; }
 .pick-button { display: flex; align-items: center; gap: .4rem; min-width: 0; text-align: left; cursor: pointer; }
 .pick-button[hidden] { display: none; }
 .pick-button::after { content: ""; flex: none; margin-left: auto; border: .3rem solid transparent; border-top-color: var(--ink-dim); border-bottom-width: 0; }
