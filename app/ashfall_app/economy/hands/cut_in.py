@@ -12,6 +12,7 @@ from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRu
 from ..stores import Town
 from .by_share import lent
 from .line_runs import can_begin, sent_again, tapped
+from .mixes import rule_holds
 
 
 def busy_with(town: Town) -> CardId | None:
@@ -79,7 +80,7 @@ def _cut(town: Town, by: CardId) -> Economy:
     if town.plan.catalogue.cards[busy].standing:
         return replace(economy, days={**economy.days, PLAYER: replace(day, tap=by)})
     state = state_of(economy, busy)
-    ruled = any(isinstance(rule, TapRule) and rule.card == busy and n in day.on for n, rule in enumerate(day.rules))
+    ruled = any(isinstance(rule, TapRule) and rule.card == busy and rule_holds(town, day, n) for n, rule in enumerate(day.rules))
     queue = economy.orders.queue
     if not ruled and not any(isinstance(entry, QueuedTap) and entry.card == busy for entry in queue):
         queue = (QueuedTap(busy, state.stage + 1), *queue)

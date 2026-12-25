@@ -13,6 +13,7 @@ from ..stages import finished, takes_hands, under_way
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
 from .by_share import lent
+from .days import only
 from .heads import controlling
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,
                         running, tapped, untapped)
@@ -135,7 +136,7 @@ def called(town: Town) -> Economy:
 
 
 def _free(town: Town, day: Day, n: int) -> bool:
-    now = _without_own(town, replace(day, rules=day.rules[:n], on=tuple(i for i in day.on if i < n)))
+    now = _without_own(town, only(day, range(n)))
     return now.mix is None and now.card is None
 
 

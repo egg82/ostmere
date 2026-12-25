@@ -16,10 +16,11 @@ from ...economy.cardlife.standing import by_every_job, one_place
 from ...economy.cards import Wait, asks, goes_now, paces, state_of, waits
 from ...economy.hands.by_share import by_share, lent
 from ...economy.hands.cut_in import busy_with, line_held
+from ...economy.hands.days import waits_of
 from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
 from ...economy.hands.line_runs import bar_now, full_at
-from ...economy.hands.mixes import runs, shares_of
+from ...economy.hands.mixes import rule_holds, runs, shares_of
 from ...economy.hands.people import could_work
 from ...economy.hands.times import round_now, times_done
 from ...economy.limits.floors import floor, spare
@@ -122,7 +123,7 @@ def _there(d: Desk, store: StoreId, takes: int) -> int | None:
     if cap is not None and need > cap:
         return None
     day = town.economy.days.get(PLAYER, Day(None))
-    on = [(rule, rule.when) for i, rule in enumerate(day.rules) if i in day.on]
+    on = [(rule, when) for i, rule in enumerate(day.rules) if rule_holds(town, day, i) for when in waits_of(rule)]
     if any(isinstance(w, OnStore) and w.store == store and not w.over and lines(town, rule, w)[1] < need for rule, w in on):
         return None
     return reaches(d.at.table.rates.get(store, Fraction(0)), d.save.economy.time, takes - spare(town, store))
