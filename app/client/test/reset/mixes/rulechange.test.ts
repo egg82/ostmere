@@ -1,5 +1,6 @@
 // The day's rules changed in place (SC75): opened one at a time, moved, taken out and their marks set, each by one action with the whole list
 // and no name. A store holds 200. The first rule is from an old save and has amounts.
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
 import { changed, wait, type Page } from "../page";
@@ -32,6 +33,27 @@ assert.deepEqual([openRows(p), fakeDocument.activeElement], [[], part(p, 1, ".ru
 open(rows(p)[1]!);
 press(part(p, 1, ".rule-close"));
 assert.deepEqual(openRows(p), []);
+
+// Escape in a sheet is the sheet's: the rule behind it stays open, and the platform still gets the key that shuts the dialog
+open(rows(p)[1]!);
+for (const which of [".rule-when", ".rule-use"]) {
+  press(part(p, 1, which));
+  const gone = Object.assign(new FakeEvent("keydown"), { key: "Escape" });
+  part(p, 1, which).parentNode!.querySelector(".mix-tile")!.dispatchEvent(gone);
+  assert.deepEqual([openRows(p), gone.defaultPrevented], [[1], false], which);
+  part(p, 1, which).parentNode!.querySelector("dialog")!.close();
+}
+press(part(p, 1, ".rule-close"));
+
+// a closed row on a phone at 200% text keeps room for its name: what stands beside it grows no wider than the screen allows
+assert.ok(/\.rule-row:not\(\.open\) \.rule-line \{[^}]*min\(5\.7rem, 32vw\) min\(\.5rem, 10px\);[^}]*padding-inline: min\(1rem, 16px\)/.test(readFileSync("src/reset/css/rules.css", "utf8")));
+// and opened there, what it runs stands under what it waits on
+assert.ok(/@container \(max-width: 16em\) \{[^@]*\.rule-to \+ \.rule-choose \{ grid-column: 2; grid-row: 2; \}/.test(readFileSync("src/reset/css/rules.css", "utf8")));
+
+// up and down say which way they go
+const styled = readFileSync("src/reset/css/rules.css", "utf8");
+assert.ok(/:is\(\.queue-up, \.queue-down\)::before \{ content: ""/.test(styled));
+assert.ok(/\.queue-down::before \{[^}]*rotate\(225deg\)/.test(styled));
 
 // moved and deleted, the whole list each time. The one that moved stays open, with the keyboard on the button that moved it
 open(rows(p)[0]!);

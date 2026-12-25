@@ -88,3 +88,11 @@ def test_a_word_still_names_a_rate_that_goes_on_past_its_stretch(made: Catalogue
     assert d.facts.holds(made.effects[EffectId("i-0/need_eating")].when) and d.cause("action_eating")
     d.work.facts = facts_of(made, {})
     assert not d.cause("action_eating")
+
+
+def test_a_store_with_no_limit_is_sent_with_none() -> None:
+    """SC75: it has numbers alone, so the page must be able to tell."""
+    made = book()
+    made = replace(made, effects={**made.effects, EffectId("loose"): replace(rate("loose", On.CAP, "wood", 0), no_cap=True)})
+    [store] = [s for s in view(begun(made), made).stores if s.store == WOOD]
+    assert store.cap is None

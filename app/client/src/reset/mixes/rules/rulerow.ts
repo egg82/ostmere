@@ -34,7 +34,7 @@ export function ruleRow(ctx: ScreenContext, hooks: Hooks): RuleRow {
   const { head, body, when, use } = opened;
   node.append(rest.node, head, body);
   node.addEventListener("keydown", (e) => {
-    if ((e as KeyboardEvent).key !== "Escape" || !now.open || now.draft) return;
+    if ((e as KeyboardEvent).key !== "Escape" || !now.open || now.draft || (e.target as HTMLElement).closest("dialog")) return;
     e.preventDefault();
     hooks.toggle(false);
   });
