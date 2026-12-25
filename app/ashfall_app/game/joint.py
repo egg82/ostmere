@@ -131,7 +131,9 @@ def settled(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
         return settled(moved, catalogue, seam)
     save = handover.chosen_late(save, catalogue)
     if CREWS_JOBS not in save.story.since:
-        economy = crews_mixes.mended(seam.town(save.economy, catalogue, facts_of(save, catalogue, seam)))
+        economy = save.economy
+        if crews_mixes.doubtful(catalogue, economy):
+            economy = crews_mixes.mended(seam.town(economy, catalogue, facts_of(save, catalogue, seam)))
         story = replace(save.story, since={**save.story.since, CREWS_JOBS: since(save.calendar)})
         save = replace(save, economy=economy, story=story)
     level = seam.known(save.economy, catalogue).arcana()

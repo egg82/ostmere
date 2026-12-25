@@ -3,6 +3,8 @@ straight or through another mix. Which jobs are a crew's is what hands/people.py
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import replace
 
+from ..design.cards import ByParty
+from ..design.catalogue import Catalogue
 from ..design.ids import PLAYER, CrewId, PersonId
 from ..engine.core.ids import CardId, MixId
 from .hands.people import anothers, crews_now, jobs_of_crews
@@ -15,9 +17,17 @@ from .stores import Town
 type Who = PersonId | CrewId
 
 
+def doubtful(catalogue: Catalogue, economy: Economy) -> bool:
+    """Some mix holds a job that names a crew. Without one there is nothing to ask the town, whose answer costs."""
+    return any(isinstance(part, CardShare) and _names_a_crew(catalogue, part.card) for mix in economy.mixes for part in mix.parts)
+
+
 def lends(town: Town, change: Change) -> bool:
     """The change would name such a mix on a day that doesn't name it now."""
     if not isinstance(change, MixSaved | MixRun | RulesSet | QueueSet):
+        return False
+    after = ordered(town, change)
+    if not doubtful(town.plan.catalogue, after):
         return False
     barred = _barred(town)
 
@@ -28,7 +38,7 @@ def lends(town: Town, change: Change) -> bool:
         return {(who, part.card) for who, name in named for held in _inside(mixes, name) for part in mixes[held].parts
                 if isinstance(part, CardShare) and part.card in barred(who)}
 
-    return bool(breaches(ordered(town, change)) - breaches(town.economy))
+    return bool(breaches(after) - breaches(town.economy))
 
 
 def mended(town: Town) -> Economy:
@@ -38,6 +48,11 @@ def mended(town: Town) -> Economy:
     crews = {crew.crew for crew in town.plan.catalogue.crews}
     held = {inner for who, day in economy.days.items() if who in crews for name in _named(day) for inner in _inside(mixes, name)}
     return replace(economy, mixes=tuple(m if m.id in held else _without(m, theirs) for m in economy.mixes))
+
+
+def _names_a_crew(catalogue: Catalogue, name: CardId) -> bool:
+    card = catalogue.cards.get(name)
+    return card is not None and not isinstance(card.doer, ByParty) and card.doer.crew is not None
 
 
 def _barred(town: Town) -> Callable[[Who], frozenset[CardId]]:
