@@ -59,7 +59,7 @@ class PgTowns:
         self._engine, self._catalogue, self._clock, self._stop_for, self._seed = engine, catalogue, clock, stop_for, seed
         self._newest = dict[tuple[int, bool], object]()
         """What each account asked for last on each side of the mix editor: its preview of the mix as saved (True), its other previews
-        (False), and an action or an open, which counts for both."""
+        (False), and an action, which counts for both. An open doesn't: the page opens the town every few seconds by itself."""
 
     def catalogue(self) -> Catalogue:
         return self._catalogue
@@ -72,7 +72,6 @@ class PgTowns:
 
     def open(self, account_id: int, opened: bool) -> Now | Behind:
         stop = self._stop_for()
-        self._cut(account_id)
 
         def work(read: Read) -> Worked[Now | Behind]:
             with phase("forward", account_id, since_s=read.now - read.save.economy.time) as told:
