@@ -15,8 +15,10 @@ export class Kept {
   /** The part that is up, and the page that is open over it. */
   part: Part | null = null;
   page: string | null = null;
-  /** The tab's mark was tapped before the words came. */
-  wantsFirst = false;
+  /** The page asked for before the words came, and whether a link asked. */
+  wanted: { id: string; linked: boolean } | null = null;
+  /** The page a link led to, whose Back leaves the Book. */
+  linked: string | null = null;
   /** How far down the list was when the page was opened from it. */
   listAt = 0;
   lost = false;
@@ -26,6 +28,8 @@ export class Kept {
   /** The chronicle's oldest day on the page, and how far down it stands. Null: the newest day, and at its end. */
   from: string | null = null;
   at: number | null = null;
+  /** The newest day on the chronicle's page, after a link to a day long past. Null: the newest there is. */
+  to: string | null = null;
   /** The chronicle is to be brought into view once the words are here. */
   goes = false;
   private readonly turns = new Map<string, number>();
@@ -37,6 +41,12 @@ export class Kept {
   private waiting: Promise<void> | null = null;
 
   constructor(private readonly actions: Actions) {}
+
+  /** Where the player is in it, to be put back. */
+  keep(): () => void {
+    const { part, page, listAt, linked, from, at, to } = this;
+    return () => { Object.assign(this, { part, page, listAt, linked, from, at, to, wanted: null }); };
+  }
 
   /** The pages not yet shown, in the Book's order. */
   unread(view: View): string[] {
@@ -96,6 +106,17 @@ export class Kept {
     this.part = "happened";
     this.page = null;
     this.at = null;
+    if (this.to !== null) this.from = this.to = null;
+  }
+
+  /** To the chronicle, at the start of a day. The days on either side come as the reader nears them. */
+  toDay(page: string): void {
+    this.part = "happened";
+    this.page = this.linked = null;
+    this.from = page;
+    this.to = page === this.today() ? null : page;
+    this.at = 0;
+    this.goes = true;
   }
 
   /** The newest day that has a page: the one that can still get a line. */
@@ -108,9 +129,10 @@ export class Kept {
     return this.book?.chapters.find((c) => c.part === this.part) ?? this.book?.chapters[0] ?? null;
   }
 
-  find(page: string): { chapter: Chapter; page: BookPage } | null {
+  /** By a page's id, or by whose page it is. */
+  find(id: string): { chapter: Chapter; page: BookPage } | null {
     for (const chapter of this.book?.chapters ?? []) {
-      const found = chapter.pages.find((p) => p.page === page);
+      const found = chapter.pages.find((p) => p.page === id || p.person === id);
       if (found) return { chapter, page: found };
     }
     return null;

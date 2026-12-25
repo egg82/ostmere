@@ -1,5 +1,6 @@
 // Puts the screen that the view calls for in the page, and leaves it alone while the player isn't finished with it.
 import { noteScreen } from "../../telemetry";
+import { keptOf } from "../book/kept";
 import { layerOpen } from "../../ui/back";
 import { DeviceSheet } from "../foot/device/sheet";
 import { FeedbackSheet } from "../foot/feedback";
@@ -32,7 +33,7 @@ import { screens } from "./screens";
 import { Trail } from "./trail";
 import { wordIn } from "./words";
 
-const onATab = (to: Where): to is Where & { readonly page: "card" | "skill" | "rules" } => to.page === "card" || to.page === "skill" || to.page === "rules";
+const onATab = (to: Where): to is Where & { readonly page: "card" | "skill" | "rules" | "book" } => ["card", "skill", "rules", "book"].includes(to.page);
 
 export class Shell {
   private readonly asking: Asking;
@@ -127,27 +128,28 @@ export class Shell {
     if (!going || !up || up.row.goalOnly || (onATab(going) && !up.screen.goTo)) return;
     this.going = null;
     if (going.page === "store") this.head.toStore(going.id);
-    else if (going.page !== "card" && going.page !== "skill" && going.page !== "rules") this.visits.open({ page: going.page, id: going.id }, this.over(up.row));
+    else if (going.page !== "card" && going.page !== "skill" && going.page !== "rules" && going.page !== "book") this.visits.open({ page: going.page, id: going.id }, this.over(up.row));
     else up.screen.goTo!(going);
   }
 
-  /** A card is on the work page and a skill on the town's: whatever else is up is left, and Back comes to it again, as far down
+  /** A card is on the work page, a skill on the town's and a person's page in the Book: whatever else is up is left, and Back comes to it again, as far down
    * (SC2). A skill's row is further down its page, so Back is offered from that page too. */
-  private leave(to: "card" | "skill" | "rules"): void {
+  private leave(to: "card" | "skill" | "rules" | "book"): void {
     const { up, asking, visits } = this;
     const { tab, day } = this.ctx.visited;
     const over = visits.all, questions = asking.ids, listed = asking.listed;
     if (!up || (to === "card" && tab === "work" && day === null && over.length === 0 && questions.length === 0 && !listed)) return;
-    const at = scrolled(), hand = keyboard(this.root);
+    const at = scrolled(), hand = keyboard(this.root), book = keptOf(this.ctx.actions).keep();
     // The home screen's own, under what is over it.
     const home = up.row.id !== "home" ? this.places.get("home") ?? 0 : this.mounted === up.screen ? at : this.scrolls.get(up.screen) ?? 0;
     this.ctx.trail.push(() => {
+      book();
       this.ctx.visited.tab = tab;
       this.ctx.done();
       scrollPage(home);
       if (listed) asking.openList();
       for (const id of questions) asking.open(id);
-      for (const v of over) visits.open(v.to, v.over);
+      for (const v of over) visits.open(v.to, v.over, v.inner);
       this.ctx.visited.day = day;
       this.ctx.done();
       scrollPage(at);

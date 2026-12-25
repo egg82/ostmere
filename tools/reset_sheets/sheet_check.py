@@ -43,6 +43,7 @@ class Names:
             self.by["state"].add(s["id"])
             self.values[s["id"]] = s.get("values", [])
         self.people |= {p["person"] for p in sheet["people"]}
+        self.plays |= {f"person:{p}" for p in self.people}
         self.crews |= {c["crew"] for c in sheet["crews"]}
         self.plays |= {v for b in sheet["beats"] for v in self.values.get(b.get("says", ""), [])}
 

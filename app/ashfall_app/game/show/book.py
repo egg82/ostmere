@@ -1,5 +1,5 @@
 """The Book (SC51 to SC53): the chronicle, whose lines are asked for a day at a time (api/game/routes.py), the journal, the finished
-cards, the notes that have been on screen, and "Waiting on you", whose rows are the questions."""
+cards, the people, the notes that have been on screen, and "Waiting on you", whose rows are the questions."""
 from collections.abc import Iterator
 
 from ...economy.cards import state_of
@@ -9,17 +9,18 @@ from ..told import BookPart, PageView, PartView
 from .before import kept_back
 from .desk import Desk
 from .names import card_name
+from .people import people, said_page
 from .said import all_spoken
 
-TITLES = {BookPart.HAPPENED: "heading/happened", BookPart.JOURNAL: "journal", BookPart.DONE: "heading/done_cards", BookPart.NOTES: "heading/notes",
-          BookPart.WAITING: "heading/waiting"}
+TITLES = {BookPart.HAPPENED: "heading/happened", BookPart.JOURNAL: "journal", BookPart.DONE: "heading/done_cards", BookPart.PEOPLE: "heading/people",
+          BookPart.NOTES: "heading/notes", BookPart.WAITING: "heading/waiting"}
 """The page's own word for each part that opens, in their order. The others are neutral.py's."""
 
 
 def book(d: Desk) -> tuple[PartView, ...]:
     """Each part from when it has something in it, and the chronicle from the first."""
-    parts = {BookPart.HAPPENED: tuple(_days(d)), BookPart.JOURNAL: tuple(_pages(d)), BookPart.DONE: tuple(_done(d)), BookPart.NOTES: tuple(_notes(d)),
-             BookPart.WAITING: ()}
+    parts = {BookPart.HAPPENED: tuple(_days(d)), BookPart.JOURNAL: tuple(_pages(d)), BookPart.DONE: tuple(_done(d)),
+             BookPart.PEOPLE: tuple(people(d)), BookPart.NOTES: tuple(_notes(d)), BookPart.WAITING: ()}
     there = {BookPart.HAPPENED, *(part for part, pages in parts.items() if pages), *((BookPart.WAITING,) if any(q.asked for q in shown(d.work)) else ())}
     return tuple(PartView(part, d.words.page[word], parts[part]) for part, word in TITLES.items() if part in there and word in d.words.page)
 
@@ -47,11 +48,6 @@ def _done(d: Desk) -> Iterator[PageView]:
     for card in d.catalogue.cards.values():
         if finished(state_of(d.at.town.economy, card.id), card) and not unlisted(card) and (name := card_name(d, card.id)):
             yield PageView(f"done_{card.id}", name, False, (), None, None, ())
-
-
-def said_page(day: int) -> str:
-    """The id of the page of what was said on `day`, as the calendar counts days."""
-    return f"said_{day}"
 
 
 def _days(d: Desk) -> Iterator[PageView]:

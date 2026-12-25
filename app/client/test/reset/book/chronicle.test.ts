@@ -177,7 +177,7 @@ h.days.set("said_3", [line("dawn", "A new day.")]);
 h.book = structuredClone(h.book);
 h.book.revision = "a-day-on";
 h.book.chapters[0]!.pages.push({ ...h.book.chapters[0]!.pages[0]!, page: "said_3", title: "Day 4" });
-await next(p, { revision: "a-day-on", new_page_ids: [] });
+await next(p, { revision: "a-day-on", new_page_ids: [], person_ids: [] });
 await open(p, '.book-part[data-part="happened"]');
 await wait(10);
 assert.deepEqual(lines(p).slice(-2), ["Said at the day's end.", "A new day."]);

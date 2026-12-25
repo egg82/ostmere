@@ -20,6 +20,12 @@ def units(town: Town, until: StoreAt | StoreShare) -> int:
     return -(-until.share_bp * (cap(town, until.store) // QUANTITY_SCALE) // 10_000) * QUANTITY_SCALE
 
 
+def queued_share(town: Town) -> StoreShare | None:
+    """The share that the head of the queue runs until, if it runs until one."""
+    entry = queued_mix(town.economy)
+    return entry.until if entry and isinstance(entry.until, StoreShare) else None
+
+
 def done_turns(town: Town) -> list[tuple[StoreId, int]]:
     """What a store crosses as the head of the queue is done, as measures.Turn. A skill's level is an event already (learning.turns_at)."""
     return [(entry.until.store, units(town, entry.until)) for entry in [queued_mix(town.economy)]

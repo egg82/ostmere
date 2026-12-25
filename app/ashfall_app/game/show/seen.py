@@ -8,13 +8,14 @@ from ...design.ids import PersonId
 from ...economy.cards import Wait, asks, is_open, state_of, waits
 from ...economy.stages import goes, reached, under_way
 from ...economy.stores import Town
-from ...engine.core.ids import CardId
+from ...engine.core.ids import CardId, LineKey
 from ..joint import facts_of
 from ..known import Seam
 from ..page import CardLook
 from ..save import Save
 from .book import book
 from .desk import desk
+from .people import PAGE, known_now
 
 
 def card_looks(save: Save, catalogue: Catalogue, cards: tuple[CardId, ...]) -> Mapping[CardId, CardLook]:
@@ -31,6 +32,11 @@ def pages_there(save: Save, catalogue: Catalogue, pages: tuple[str, ...]) -> fro
     if not pages:
         return frozenset()
     return frozenset(pages) & {there.page for part in book(desk(save, catalogue, Seam())) for there in part.pages}
+
+
+def people_read(save: Save, catalogue: Catalogue, pages: frozenset[str]) -> Mapping[PersonId, tuple[LineKey, ...]]:
+    """What was known of whoever's page is among `pages`."""
+    return known_now(desk(save, catalogue, Seam()), pages) if any(page.startswith(PAGE) for page in pages) else {}
 
 
 def people_drawn(save: Save, catalogue: Catalogue, people: frozenset[PersonId]) -> frozenset[PersonId]:

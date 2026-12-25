@@ -27,7 +27,7 @@ function spread(pages: readonly BookPage[], page: BookPage, two: boolean): { sho
   return { shown: pages.slice(start, start + size), back: pages[start - size]?.page ?? null, next: pages[start + size]?.page ?? null };
 }
 
-export function over(ctx: ScreenContext, kept: Kept, back: () => void, onward: () => void, turned: (by: -1 | 1) => void, resized: () => void): Over {
+export function over(ctx: ScreenContext, kept: Kept, back: () => void, onward: () => void, turned: (by: -1 | 1) => void, resized: () => void, led: () => boolean): Over {
   const node = el("div", "book-open");
   const holder = el("div");
   const bar = el("div", "book-bar");
@@ -83,8 +83,8 @@ export function over(ctx: ScreenContext, kept: Kept, back: () => void, onward: (
       }
       setText(out, ctx.word("back"));
       setText(next, ctx.word("next"));
-      // the notes have no list they were opened from
-      out.hidden = at ? at.back === null : chapter.part === "notes";
+      // the notes have no list they were opened from, and a page a link led to has the Back under the home screen's page
+      out.hidden = at ? at.back === null : chapter.part === "notes" || led();
       next.hidden = at ? at.next === null : kept.next(view, page.page) === null;
       bar.hidden = out.hidden && next.hidden;
       return true;
@@ -92,7 +92,7 @@ export function over(ctx: ScreenContext, kept: Kept, back: () => void, onward: (
   };
 
   function one(view: View, chapter: Chapter, page: BookPage): HTMLElement {
-    return leaf(ctx, view, chapter.part, page, fresh.get(page.page)!).node;
+    return leaf(ctx, view, chapter.part, page, fresh.get(page.page)!, kept).node;
   }
 
   /** Two leaves side by side: after the newest page, the second is bare. */

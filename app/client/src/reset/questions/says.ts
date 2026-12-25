@@ -61,10 +61,9 @@ export function takes(a: Answer): string[] {
 }
 
 /** The cost in one line. Empty: there is none to say. */
-export function costLine(ctx: ScreenContext, a: Answer, change: boolean): string {
+export function costLine(a: Answer): string {
   const all = takes(a);
-  if (all.length === 0) return change ? ctx.word("change_free") : "";
-  return change ? ctx.word("change_costs", { cost: listed(all) }) : listed(all);
+  return all.length === 0 ? "" : listed(all);
 }
 
 /** The cost with what the player has of each thing beside it. */

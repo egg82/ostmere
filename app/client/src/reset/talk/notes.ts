@@ -12,22 +12,13 @@ import type { ScreenContext, View } from "../shell/screen";
 import type { Press } from "../work/press";
 import { cross } from "./cross";
 import { linked } from "./leads";
+import { Mention } from "./mention";
 import { Passed } from "./passed";
 import { type Box, over, placeBy, type Spot } from "./place";
-import { boxOf, clip, inSight, newestOn, rectOf, seenScreen, sheetUp, shownWhole, stripNode } from "./room";
-import { thingOf } from "./things";
+import { beneath, boxOf, clip, inSight, newestOn, rectOf, seenScreen, sheetUp, shownWhole, stripNode } from "./room";
+import { TAPPED, thingOf, type Used } from "./things";
 
 type Note = Wire["Note"];
-type Beside = NonNullable<Note["beside"]>["to"];
-type Used = Exclude<Beside, "question">;
-
-/** What a tap opens, by where on the page it lands. The first that fits is the one. */
-const TAPPED: readonly (readonly [string, Used, (n: HTMLElement) => string])[] = [
-  ['.tab[data-tab="rules"]', "part", () => "rules"],
-  [".store-row", "store", (n) => n.dataset["store"]!],
-  [".skill-row", "skill", (n) => n.dataset["skill"]!],
-  ["[data-card]", "card", (n) => n.dataset["card"]!],
-];
 
 const TAPPABLE = ".strip, button, a[href], input, select, textarea, summary, label, [role=\"button\"], [role=\"tab\"], [data-card]";
 /** The widths the box is tried at, the widest first: a narrower one fits a narrower gap. */
@@ -45,6 +36,7 @@ export class Notes {
   private readonly passed = new Passed();
   private up: { line: string; thing: HTMLElement } | null = null;
   private latest: { ctx: ScreenContext; view: View } | null = null;
+  private readonly mention = new Mention();
   private since: number | null = null;
   private timer = 0;
   private frame = 0;
@@ -119,7 +111,7 @@ export class Notes {
     const { ctx, view } = this.latest;
     this.waits = false;
     if (sheetUp()) return this.clear();
-    const waiting = view.notes.filter((n) => !this.gone.has(n.line));
+    const waiting = this.mention.among(view).filter((n) => !this.gone.has(n.line));
     const found = (n: Note): { n: Note; thing: HTMLElement } | null => {
       const thing = thingOf(view, n);
       return thing ? { n, thing } : null;
@@ -148,6 +140,7 @@ export class Notes {
     if (this.place(next.thing)) {
       if (!this.told.has(next.n.line)) this.say.textContent = next.n.text;
       this.told.add(next.n.line);
+      this.mention.shown(next.n);
     } else this.box.hidden = true;   // its thing has the ring while it waits
     this.look();
   }
@@ -194,11 +187,11 @@ export class Notes {
     button?.focus({ preventScroll: true });
   }
 
-  /** What can be tapped, as far as it is in sight. `but`: the strip, when the box is to lie over it. */
+  /** What can be tapped, as far as it is in sight. `but`: the strip, when the box is to lie over it; what has scrolled under it can't be. */
   private taken(but: HTMLElement | null = null): Box[] {
     const panel = wide() ? document.querySelector<HTMLElement>(".game > .panel") : null;
     return Array.from(document.querySelectorAll<HTMLElement>(TAPPABLE))
-      .filter((n) => !this.box.contains(n) && !but?.contains(n))
+      .filter((n) => !this.box.contains(n) && !but?.contains(n) && !(but && beneath(n, but, this.box)))
       .map((n) => (panel?.contains(n) ? clip(rectOf(n), rectOf(panel)) : rectOf(n))).filter((r) => r.width > 0 && r.height > 0);
   }
 
@@ -291,7 +284,7 @@ export class Notes {
 
   /** This thing has been used: its note counts as dismissed. */
   used(ctx: ScreenContext, view: View, to: Used, id: string): void {
-    const lines = view.notes.filter((n) => !this.gone.has(n.line) && n.beside?.to === to && n.beside.id === id).map((n) => n.line);
+    const lines = this.mention.among(view).filter((n) => !this.gone.has(n.line) && n.beside?.to === to && n.beside.id === id).map((n) => n.line);
     if (lines.length === 0) return;
     for (const line of lines) this.gone.add(line);
     ctx.actions.look({ note_ids: lines }).catch(() => undefined);

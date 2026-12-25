@@ -17,7 +17,7 @@ GATHER = 12
 SCENES = 3
 """The most waiting scenes one visit plays, besides those a card brought."""
 CHATTER = 2
-"""The most chatter lines shown in one visit."""
+"""The most chatter lines shown in one visit; it leaves one of those ready for the next visit, but one without a scene always says one."""
 AWAY = 3
 """Days away that bring the coming-home scene (GA12)."""
 
@@ -155,8 +155,9 @@ class Table(Questions):
         self.work(order, self.sheets[-1].head["hands_per_visit"] * (2 * away or 1))
         if away >= AWAY:
             self.say("return")
+        told = len(self.run.seen)
         self.scenes()
-        self.talk()
+        self.talk(quiet=len(self.run.seen) == told)
         self.ask()
         self.close()
         return "\n".join(self.page)
@@ -222,7 +223,7 @@ class Table(Questions):
                 self.run.stages[card["card"]] = 0
                 self.run.sent.pop(card["card"], None)
 
-    def talk(self) -> None:
+    def talk(self, quiet: bool) -> None:
         if self.hushed():
             return
         act = max(story_order(s.id)[0] for s in self.sheets if holds(s.head["opens"], self.run))
@@ -231,10 +232,19 @@ class Table(Questions):
             fresh = self.unsaid(where)
             if where == "chatter":
                 fresh = sorted((x for x in fresh if x["id"] in mine), key=lambda x: -mine[x["id"]])
+                most = max(int(quiet), min(CHATTER, len(fresh) - 1))
             for line in fresh[:most]:
                 self.show(line)
 
+    def known(self) -> None:
+        """What has come to somebody's page in the Book since the last visit."""
+        for where in (w for w in self.book.slots if w.startswith("person:")):
+            for line in self.slot(where):
+                if line["id"] not in self.run.said:
+                    self.show(line)
+
     def close(self) -> None:
+        self.known()
         self.page.append("\nGOAL  " + " ".join(self.words(x) for x in self.slot("goal")))
         self.page += [self.words(x) for x in self.slot("card:heap")]
         for card in self.cards():

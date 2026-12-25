@@ -69,6 +69,13 @@ def own(at: str, got: Any, bars: Iterable[Any], name: str = "") -> Any:
     return every(*found[len(front):len(found) - len(behind)])
 
 
+def opened_by(at: str, got: Any) -> Any:
+    """The record's own condition, without the stretch's part in front."""
+    first, *rest = every(got)[1]
+    assert first == gate(at), at
+    return every(*rest)
+
+
 @cache
 def targets() -> dict[tuple[str, str], list[Said]]:
     out: defaultdict[tuple[str, str], list[Said]] = defaultdict(list)
@@ -221,7 +228,8 @@ def lines() -> Iterable[Pair]:
         bars = shuts("talk", at) if talk else []
         want |= {"hush": every(*hushes())} if talk or r["in"] == "return" and r["seq"] != 3 else {}
         slot = talk or r["in"] in ("goal", "raid", "return")
-        yield r["id"], full(want), full(made | {"when": own(at, made["when"], bars) if slot else made["when"]})
+        known = r["in"].startswith("person:")   # it opens with its stretch, and nothing ends it
+        yield r["id"], full(want), full(made | {"when": own(at, made["when"], bars) if slot else opened_by(at, made["when"]) if known else made["when"]})
 
 
 def rates() -> Iterable[Pair]:

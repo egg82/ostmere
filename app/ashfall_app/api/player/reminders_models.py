@@ -50,9 +50,9 @@ class ReminderOn(Request):
     """The notification times, for every kind: a local hour from `send_from_hour` up to `send_until_hour`, past midnight
     when from is later than until; equal: any hour. Both or neither."""
     hands_free: bool | None = None
-    """The hands-free notice on or off; null is off, unless this is a refresh."""
+    """The hands-free notice on or off; null leaves it as this browser has it."""
     story: bool | None = None
-    """The story notice on or off; null is off, unless this is a refresh."""
+    """The story notice on or off; null leaves it as this browser has it."""
 
     @model_validator(mode="after")
     def _shape(self) -> "ReminderOn":

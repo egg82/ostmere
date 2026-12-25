@@ -43,9 +43,9 @@ class _Pass:
         return holds(when, self._value)
 
 
-def talk(work: Working, raids: tuple[Raid, ...], began: bool) -> Talked:
+def talk(work: Working, raids: tuple[Raid, ...], began: bool, with_scene: bool) -> Talked:
     """A visit that `began` has chatter, a nag and, if there were raids, one line for them all. Pages and notes are written whenever the story moves."""
-    chatter = _say(work, list(islice(_fresh(work, Slot.CHATTER, _this_act(work)), CHATTER))) if began else ()
+    chatter = _say(work, _chatter(work, with_scene)) if began else ()
     nags = _say(work, list(islice(_fresh(work, Slot.NAG, work.story.opened), NAGS))) if began else ()
     pages = _say(work, _in_story_order(work, list(_fresh(work, Slot.JOURNAL, work.story.opened))))
     notes = _say(work, _in_story_order(work, list(_fresh(work, Slot.SCREEN, work.story.opened))))
@@ -56,6 +56,19 @@ def talk(work: Working, raids: tuple[Raid, ...], began: bool) -> Talked:
     if once or pages:
         work.change(replace(work.story, said=work.story.said | once, journal=(*work.story.journal, *pages)))
     return Talked((*nags, *chatter, *told), notes)
+
+
+def _chatter(work: Working, with_scene: bool) -> list[Line]:
+    """One that is ready is left for the next visit, but a visit without a scene says one even if it's the last. A line with no
+    words is nothing to say: it only sets, and isn't counted."""
+    ready, picked = 0, list[Line]()
+    for line in _fresh(work, Slot.CHATTER, _this_act(work)):
+        ready += bool(line.text)
+        picked.append(line)
+        if ready > CHATTER:
+            break
+    says = [line for line in picked if line.text][:max(0 if with_scene else 1, ready - 1)]
+    return [line for line in picked if not line.text or line in says]
 
 
 def unsaid(story: Story, catalogue: Catalogue, lines: Set[LineKey]) -> Story:

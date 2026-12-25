@@ -85,9 +85,20 @@
 .given > div { display: flow-root; }
 .given > div::before { content: ""; float: right; width: calc(52px - .9rem); height: calc(44px - .6rem); }
 .given p { margin: 0; color: var(--ink-hi); }
-.changeable { box-sizing: border-box; padding: .75rem 1rem; border-top: 1px solid var(--rule); }
-.changeable > p { margin: .4rem 0; }
-.changes { margin: .5rem 0; padding: 0; list-style: none; }
+/* closed: the question on one line and the answer that stands. The row opens as a store's does */
+.changeable { border-top: 1px solid var(--rule); }
+.changeable .decided-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .1rem .6rem; width: 100%; min-height: 3rem; padding: .5rem var(--decided-pad, 0); box-sizing: border-box; cursor: pointer; text-align: left; font: inherit; line-height: 1.3; color: var(--ink); background: transparent; border: 0; }
+.decided-top::after { content: ""; grid-area: 1 / 2 / -1 / 3; width: .45rem; height: .45rem; margin-top: -.2rem; box-sizing: border-box; border: solid var(--ink-dim); border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.decided-top[aria-expanded="true"]::after { margin-top: .2rem; transform: rotate(225deg); }
+.decided-top:hover { background: var(--press); }
+.decided-top:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }   /* its words reach its edges */
+.decided-question { grid-column: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink-hi); }
+.decided-top[aria-expanded="true"] > .decided-question { white-space: normal; }
+.decided-top[aria-expanded="true"] > .decided-question > span { display: block; }
+.decided-answer { grid-column: 1; font-weight: 500; }
+.decided-answer[hidden], .decided-open[hidden] { display: none; }
+.decided-open { padding: 0 var(--decided-pad, 0) .75rem; }
+.changes { margin: 0 0 .5rem; padding: 0; list-style: none; }
 .changes > li { padding: .35rem 0; border-top: 1px solid var(--rule); }
 .changes > li::before { content: ""; display: inline-block; box-sizing: border-box; width: .7rem; height: .7rem; margin-right: .6rem; border: 2px solid var(--ink-dim); border-radius: 50%; }
 .changes > [aria-current="true"]::before { border-color: var(--ember-hot); background: var(--ember-hot); box-shadow: inset 0 0 0 2px var(--raise); }

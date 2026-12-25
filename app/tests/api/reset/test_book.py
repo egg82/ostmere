@@ -3,6 +3,7 @@ they do."""
 from dataclasses import replace
 
 from ashfall_app.api.game.convert import wire_book, wire_view
+from ashfall_app.design.ids import PersonId
 from ashfall_app.engine.core.ids import LineKey
 from ashfall_app.game.told import BookPart, PageView, PartView, Spoken, Voice
 from tests.api.reset.view_made import made_view
@@ -16,12 +17,13 @@ def page(i: str, new: bool, *lines: Spoken) -> PageView:
 
 def told(*pages: PageView):
     return replace(made_view(), book=(PartView(BookPart.JOURNAL, "Journal", pages),
-                                      PartView(BookPart.PEOPLE, "People", (page("f1", True),))))
+                                      PartView(BookPart.PEOPLE, "People", (replace(page("f1", True), person=PersonId("p00")),))))
 
 
 def test_the_view_names_the_new_pages_in_the_books_order_and_holds_none_of_their_words():
     sent = wire_view(told(page("j1", False), page("j2", True)))
     assert sent.book.new_page_ids == ["j2", "f1"]
+    assert sent.book.person_ids == ["p00"]
     assert "Painted it." not in sent.model_dump_json()
 
 

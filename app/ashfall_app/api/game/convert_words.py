@@ -61,7 +61,8 @@ def chapter(p: told.PartView) -> words.Chapter:
     return words.Chapter(
         part=p.part, title=p.title,
         pages=[words.BookPage(page=g.page, title=g.title, lines=[line(x) for x in g.lines], person=g.person,
-                              sketch=g.sketch, gone=list(g.gone)) for g in p.pages],
+                              sketch=g.sketch, gone=list(g.gone), day_ids=list(g.days),
+                              decided=[words.Decided(question=q.question, paragraphs=list(q.asked), button=q.answer, change=q.change) for q in g.decided]) for g in p.pages],
     )
 
 
@@ -72,4 +73,5 @@ def revision(parts: list[words.Chapter]) -> str:
 
 def book_marks(book: tuple[told.PartView, ...]) -> words.BookMarks:
     return words.BookMarks(revision=revision([chapter(p) for p in book]),
-                           new_page_ids=[g.page for p in book for g in p.pages if g.new])
+                           new_page_ids=[g.page for p in book for g in p.pages if g.new],
+                           person_ids=[g.person for p in book for g in p.pages if g.person is not None])

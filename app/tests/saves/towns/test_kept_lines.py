@@ -9,7 +9,7 @@ from sqlalchemy import Connection, event, select, update
 
 from ashfall_app.db import towns as rows
 from ashfall_app.db.tables import town_said, towns
-from ashfall_app.design.conditions import ALWAYS
+from ashfall_app.design.conditions import ALWAYS, Not
 from ashfall_app.design.cards import SetTo
 from ashfall_app.design.records import Line, Screen, Slot
 from ashfall_app.design.ids import BeatId, StateId
@@ -20,19 +20,20 @@ from tests.economy.small import DAY, HOUR
 from tests.saves.towns.conftest import GAME, NO, SHOWN, Town
 from tests.story.small import flag, line, state
 
-NAMED = StateId("named")
+NAMED, CHATTED = StateId("named"), StateId("chatted")
 BEFORE, AFTER = "a stranger", "Ann"
 SAID = (line("gives", "built_scene", 1, who="worker", sets={NAMED: SetTo(True)}), line("then", "built_scene", 2, who="worker"),
-        line("chat", Slot.CHATTER, who="worker"), line("replied", "ask=no", who="worker"), line("home_first", Slot.RETURN, who="worker"),
+        line("chat", Slot.CHATTER, who="worker", sets={CHATTED: SetTo(True)}), line("left", Slot.CHATTER, 2, who="worker", when=Not(flag("chatted"))), line("replied", "ask=no", who="worker"), line("home_first", Slot.RETURN, who="worker"),
         line("home_second", Slot.RETURN, who="worker"), line("walked", "path@1", who="worker"))
 
 
 def _spoken() -> Any:
-    """GAME with one person who is named by the first line of its scene, and a line of theirs from each thing that speaks."""
+    """GAME with one person who is named by the first line of its scene, and a line of theirs from each thing that speaks. The visit with
+    the scene leaves the second line of chatter (EN72), which has nothing to say once the first has been on screen."""
     where: dict[Any, tuple[Line, ...]] = {w: tuple(x for x in SAID if x.where == w) for w in {x.where for x in SAID}}
     people = (Screen("people", "worker", flag("named"), {"name": AFTER}), Screen("people", "worker", ALWAYS, {"name": BEFORE}))
     return replace(GAME, lines={**GAME.lines, **where}, line_ids=GAME.line_ids | {x.id for x in SAID},
-                   states={**GAME.states, NAMED: state("named")}, screens=(*GAME.screens, *people))
+                   states={**GAME.states, NAMED: state("named"), CHATTED: state("chatted")}, screens=(*GAME.screens, *people))
 
 
 SPOKEN = _spoken()

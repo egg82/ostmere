@@ -1,7 +1,7 @@
 // Where a link in what the game says leads, for everything that shows one: a line, a note, the coming home (SC2, SC48, SC54).
 import type { Wire } from "../../api/reset";
 import { el, tapFeedback } from "../../ui/dom";
-import { storesShown } from "../shell/parts";
+import { partOpen, storesShown } from "../shell/parts";
 import type { ScreenContext, View, Where } from "../shell/screen";
 
 type Link = Wire["Link"];
@@ -36,10 +36,18 @@ export function pageOf(view: View, link: Link): Where | null {
   }
 }
 
+/** An answer that can still be changed is on the page of whoever or wherever it is about (SC20). */
+function changedAt(view: View, question: string): Where | null {
+  const c = view.changeable.find((x) => x.question === question);
+  if (!c) return null;
+  if (c.person === null) return c.place === null ? null : placeAt(view, c.place);
+  return partOpen(view, "book") && view.book.person_ids.includes(c.person) ? { page: "book", id: c.person } : whereIs(view, c.person);
+}
+
 /** Null: what it names isn't on any page there is. */
 export function leads(ctx: ScreenContext, view: View, link: Link): Go | null {
-  if (link.to === "question") return view.questions.some((q) => q.question === link.id) ? () => { ctx.asking.open(link.id); } : null;
-  const to = pageOf(view, link);
+  if (link.to === "question" && view.questions.some((q) => q.question === link.id)) return () => { ctx.asking.open(link.id); };
+  const to = link.to === "question" ? changedAt(view, link.id) : pageOf(view, link);
   return to && (() => { ctx.goTo(to); });
 }
 

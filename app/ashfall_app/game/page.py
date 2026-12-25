@@ -72,6 +72,8 @@ class Look:
     people: frozenset[PersonId] = frozenset()
     """Whom the town's picture has drawn while it was on screen, and whoever spoke in a coming home, a job's end or a reply that was
     shown. They are met by that, for good."""
+    known: Mapping[PersonId, tuple[LineKey, ...]] = field(default_factory=dict[PersonId, tuple[LineKey, ...]])
+    """What was known of each person as their page of the Book was last read."""
     ends: frozenset[StretchId] = frozenset()
     """The last open stretches whose end screen the player has gone on from (EN159)."""
 
@@ -97,6 +99,8 @@ class Page:
     """When each scene that nobody has read to its end happened, in seconds since the save began (town/telling.py)."""
     days: tuple[int, ...] = ()
     """The days that have a page of what happened, oldest first. Their lines are no part of the save."""
+    spoke: Mapping[PersonId, tuple[int, ...]] = field(default_factory=dict[PersonId, tuple[int, ...]])
+    """Those of `days` with a line of each person's, oldest first."""
 
 
 def looked(page: Page, look: Look, dismissed: frozenset[LineKey] = frozenset(), shown: frozenset[LineKey] = frozenset()) -> Page:
@@ -104,7 +108,7 @@ def looked(page: Page, look: Look, dismissed: frozenset[LineKey] = frozenset(), 
     was = page.looked
     now = Look(was.screens | look.screens, was.places | look.places, was.sheets | look.sheets, was.stores | look.stores,
                was.questions | look.questions, was.read | look.read, {**was.cards, **look.cards}, was.people | look.people,
-               was.ends | look.ends)
+               {**was.known, **look.known}, was.ends | look.ends)
     return replace(page, looked=now, unheard=page.unheard - shown, unseen=page.unseen - shown, notes=tuple(
         replace(n, dismissed=True) if n.said.line in dismissed else n for n in page.notes))
 

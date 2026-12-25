@@ -1023,11 +1023,20 @@
             },
             "title": "New Page Ids",
             "type": "array"
+          },
+          "person_ids": {
+            "description": "Whose pages the Book holds (SC52). A tapped person in a picture links to theirs (SC60).",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Person Ids",
+            "type": "array"
           }
         },
         "required": [
           "revision",
-          "new_page_ids"
+          "new_page_ids",
+          "person_ids"
         ],
         "title": "BookMarks",
         "type": "object"
@@ -1077,6 +1086,22 @@
             },
             "title": "Gone",
             "type": "array"
+          },
+          "decided": {
+            "description": "What the person asked and was given an answer to.",
+            "items": {
+              "$ref": "#/components/schemas/Decided"
+            },
+            "title": "Decided",
+            "type": "array"
+          },
+          "day_ids": {
+            "description": "The chronicle's pages of the days the person spoke, oldest first.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Day Ids",
+            "type": "array"
           }
         },
         "required": [
@@ -1085,7 +1110,9 @@
           "lines",
           "person",
           "sketch",
-          "gone"
+          "gone",
+          "decided",
+          "day_ids"
         ],
         "title": "BookPage",
         "type": "object"
@@ -2272,6 +2299,40 @@
           "said"
         ],
         "title": "DayShown",
+        "type": "object"
+      },
+      "Decided": {
+        "additionalProperties": false,
+        "description": "A question of a person's that has an answer.",
+        "properties": {
+          "question": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "paragraphs": {
+            "description": "What its card says besides its buttons. The last says what is asked.",
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Paragraphs",
+            "type": "array"
+          },
+          "button": {
+            "$ref": "#/components/schemas/Words",
+            "description": "The button of the answer that stands."
+          },
+          "change": {
+            "description": "It can be changed for now, and is among the view's changeable ones.",
+            "title": "Change",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "question",
+          "paragraphs",
+          "button",
+          "change"
+        ],
+        "title": "Decided",
         "type": "object"
       },
       "DeleteMix": {

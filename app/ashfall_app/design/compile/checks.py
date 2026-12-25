@@ -9,7 +9,7 @@ from ..catalogue import Catalogue
 from ..conditions import Atom, Condition, Fact, Name, Not, Value
 from ..effects import PersonTarget, StateTarget
 from ..evaluate import first, holds
-from ..ids import OPENING, PLAYER, StateId
+from ..ids import KNOWN_OF, OPENING, PLAYER, StateId
 from ..records import Slot, StateKind
 from ..sides import parts
 from . import checks_names
@@ -18,13 +18,13 @@ from .released import Row, kept, newcomers
 RULED = {"iv-1 gap 49": "game:mark", "iii-6 gap 24": "game:furthest_paces"}
 """EN14: what each gap ruled the game's to keep, and the state that keeps it."""
 BESIDE = ("card", "store", "skill", "part")
-PARTS = ("mix", "rules", "coming")
+PARTS = ("mix", "rules", "coming", "settings")
 
 
 def problems(made: Catalogue, released: Mapping[str, Row], joins: frozenset[str] = frozenset()) -> tuple[str, ...]:
     return (*checks_names.names(made), *checks_names.given(made), *checks_names.reached(made), *ruled(made), *counted(made), *hurt(made), *whole(made),
             *queued(made), *kept(made, released),
-            *newcomers(made, released, joins), *worded(made), *stood(made), *besides(made), *after_scenes(made))
+            *newcomers(made, released, joins), *worded(made), *stood(made), *besides(made), *after_scenes(made), *known_of(made))
 
 
 def after_scenes(made: Catalogue) -> Iterator[str]:
@@ -37,6 +37,16 @@ def after_scenes(made: Catalogue) -> Iterator[str]:
             yield from (f"{line.id}: after_scene, and it is no line of a card's stage or outcome" for line in after)
         elif mixed := {line.seq for line in after} & {line.seq for line in lines if not line.after_scene}:
             yield f"{where}: after_scene on some versions and not on others, at seq {', '.join(str(seq) for seq in sorted(mixed))}"
+
+
+def known_of(made: Catalogue) -> Iterator[str]:
+    """What is known of a person is on the page of somebody there is, in the game's own voice (SC52)."""
+    for where, lines in made.lines.items():
+        if not isinstance(where, Slot) and where.startswith(KNOWN_OF):
+            if where.removeprefix(KNOWN_OF) not in {*made.people} - {PLAYER}:
+                yield f"{where}: nobody with a page has this id"
+            yield from (f"{line.id}: what is known of a person is said by telling, and this by {line.who}" for line in lines if line.who != "telling")
+            yield from (f"{line.id}: what is known of a person sets nothing" for line in lines if line.sets)
 
 
 def ruled(made: Catalogue) -> Iterator[str]:

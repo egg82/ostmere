@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Protocol
 
-from ..db.reminders import Choice
+from ..db.reminders import Choice, Pick
 
 type Json = dict[str, object]
 
@@ -172,6 +172,11 @@ class Accounts(Protocol):
         account."""
         ...
 
+    def past_reminder_note(self, account_id: int) -> bool:
+        """The note that points at the reminders setting isn't for this account: it has been shown a mention of them, or has a
+        notification on."""
+        ...
+
     def keep_presentation(self, account_id: int, sent: Json, cap: int) -> PresentationKept | None:
         """Adds what the page sends to what is stored (presentation.py), under the account's row lock, lists held to
         `cap` entries; None for no such account."""
@@ -212,7 +217,7 @@ class Accounts(Protocol):
         """Ends one of the account's sessions, which signs that browser out; False when it is not this account's."""
         ...
 
-    def keep_reminder(self, account_id: int, sub: Subscription, choice: Choice | None) -> Choice | None:
+    def keep_reminder(self, account_id: int, sub: Subscription, choice: Pick | None) -> Choice | None:
         """Turns reminders on for the browser `sub` names, as `choice` says; with None, refreshes the keys of a browser
         already on and answers its choice, or None when it is not on. Either way the row becomes the account's."""
         ...
@@ -237,6 +242,9 @@ class NullAccounts:
 
     def about(self, account_id: int) -> About | None:
         return None
+
+    def past_reminder_note(self, account_id: int) -> bool:
+        return False
 
     def keep_presentation(self, account_id: int, sent: Json, cap: int) -> PresentationKept | None:
         return None
@@ -263,7 +271,7 @@ class NullAccounts:
     def remove_device(self, account_id: int, session_id: int) -> bool:
         return False
 
-    def keep_reminder(self, account_id: int, sub: Subscription, choice: Choice | None) -> Choice | None:
+    def keep_reminder(self, account_id: int, sub: Subscription, choice: Pick | None) -> Choice | None:
         raise AccountsUnavailable("no database")
 
     def drop_reminder(self, account_id: int, endpoint: str) -> bool:
