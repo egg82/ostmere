@@ -136,8 +136,8 @@ class Road(Wire):
     """What the sheets say on the road's page."""
     forecast: bool
     """False: only `posted` is known, and nothing above says where a raid would go."""
-    setting: Setting | None
-    """What is picked on this page. Null: nothing is."""
+    settings: list[Setting]
+    """What is picked on this page. Empty: nothing is."""
 
 
 class NeedBar(Wire):

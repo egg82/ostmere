@@ -581,7 +581,7 @@
     },
     "posted": [],
     "forecast": true,
-    "setting": null
+    "settings": []
    },
    {
     "road": "r2",
@@ -601,7 +601,7 @@
     "turned": null,
     "posted": [],
     "forecast": true,
-    "setting": null
+    "settings": []
    }
   ],
   "camp": null,

@@ -113,7 +113,7 @@ def _roads(n: Names, v: View) -> list[around.Road]:
         turned=_said(n, Named.RAID_STATE, TURNED_AWAY) if r.turned else None,
         guards=[around.Guard(guard=g.guard, name=n(Named.GUARD, g.guard), on=g.on,
                              costs=None if g.cost is None else n.amounts(g.cost), work=g.hours) for g in r.guard_rows],
-        posted=list(r.words), forecast=r.forecast, setting=None if r.setting is None else setting(n, r.setting),
+        posted=list(r.words), forecast=r.forecast, settings=[] if r.setting is None else [setting(n, r.setting)],
     ) for r in v.raids]
 
 

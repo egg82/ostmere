@@ -1863,8 +1863,11 @@ export interface components {
              * @description False: only `posted` is known, and nothing above says where a raid would go.
              */
             forecast: boolean;
-            /** @description What is picked on this page. Null: nothing is. */
-            setting: components["schemas"]["Setting"] | null;
+            /**
+             * Settings
+             * @description What is picked on this page. Empty: nothing is.
+             */
+            settings: components["schemas"]["Setting"][];
         };
         /**
          * RowFull

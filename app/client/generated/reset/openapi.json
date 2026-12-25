@@ -5250,16 +5250,13 @@
             "title": "Forecast",
             "type": "boolean"
           },
-          "setting": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Setting"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "What is picked on this page. Null: nothing is."
+          "settings": {
+            "description": "What is picked on this page. Empty: nothing is.",
+            "items": {
+              "$ref": "#/components/schemas/Setting"
+            },
+            "title": "Settings",
+            "type": "array"
           }
         },
         "required": [
@@ -5272,7 +5269,7 @@
           "turned",
           "posted",
           "forecast",
-          "setting"
+          "settings"
         ],
         "title": "Road",
         "type": "object"
