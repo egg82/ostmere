@@ -78,7 +78,7 @@ const gone = hard.view.notes.find((n) => n.line === "n4")!;
 p = await page(["talk/hard"], (s) => {
   s.book = () => Promise.resolve({
     kind: "book", revision: hard.view.book.revision,
-    chapters: [{ part: "journal", title: "Journal", pages: [{ page: "h9", title: "Told once", person: null, sketch: null, gone: [], lines: [{ line: gone.line, voice: "telling", person: null, name: null, face: null, text: gone.text, links: [], struck: false, tap: null }] }] }],
+    chapters: [{ part: "journal", title: "Journal", pages: [{ page: "h9", title: "Told once", person: null, sketch: null, gone: [], decided: [], days: [], lines: [{ line: gone.line, voice: "telling", person: null, name: null, face: null, text: gone.text, links: [], struck: false, tap: null }] }] }],
   });
 });
 set(p, ".home-notes", 0, 100, 340, 0);

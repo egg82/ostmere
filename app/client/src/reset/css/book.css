@@ -47,9 +47,7 @@
 .book-sketch { display: block; width: min(60%, 13rem); margin: .75rem auto 0; aspect-ratio: 150 / 130; object-fit: contain; }
 .leaf-part { max-width: 40rem; margin-top: 1.25rem; padding-top: .75rem; border-top: 1px solid var(--rule); }
 .leaf-sub { margin: 0; font-weight: 500; font-size: var(--t-body); color: var(--ink-dim); }
-.leaf-part > ul { list-style: none; margin: .5rem 0 0; padding: 0; }
-.leaf-decided > li + li { margin-top: .75rem; }
-.leaf-decided b { display: block; font-weight: 500; color: var(--ink-hi); }
+.leaf-part > div { margin-top: .5rem; }
 .leaf-days { display: flex; flex-wrap: wrap; gap: .5rem; }
 .leaf-days .quiet-button { min-height: 44px; }
 .book-gone { margin-top: 1rem; padding-left: .75rem; border-left: 3px dashed var(--ink-dim); font-style: italic; color: var(--ink-dim); }

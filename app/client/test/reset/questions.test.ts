@@ -2,11 +2,9 @@
 // (SC16 to SC21).
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
-import { changeableCard, changeableOn } from "../../src/reset/questions/changeable";
+import { changeableOn } from "../../src/reset/questions/changeable";
 import { caseOf, since } from "../../src/reset/questions/says";
 import { itemsHeld, itemsNeeded } from "../../src/reset/shell/amounts";
-import type { ScreenContext } from "../../src/reset/shell/screen";
-import { wordIn, type WordId } from "../../src/reset/shell/words";
 import type { FakeEl } from "../fake-dom";
 import { changed, page, payload, until, wait } from "./page";
 
@@ -69,7 +67,7 @@ assert.equal(p.root.querySelectorAll(".newest .question-row").length, 0, "the qu
 tabOf("work").click();
 assert.equal(p.root.querySelectorAll(".given").length, 0, "told again on Tasks");
 
-// an answer that costs nothing shows no cost line at all, nor an empty one; a free change still says so
+// an answer that costs nothing shows no cost line at all, nor an empty one
 p = await page(["questions"]);
 p.held.take(changed(shown, (v) => ({ ...v, questions: v.questions.map((q) => ({ ...q, answers: q.answers.map((a) => ({ ...a, cost: [], work_name: null, work_one: null })) })) })));
 await wait();
@@ -218,12 +216,6 @@ assert.deepEqual([changeableOn(shown.view, { person: "p00" }).length, changeable
 
 assert.deepEqual([since(0, 59), since(0, 7200), since(0, 3 * 86400)], ["1 minute ago", "2 hours ago", "3 days ago"]);
 assert.deepEqual([itemsHeld(3_599_999), itemsNeeded(3_600_001), itemsNeeded(1)], ["0", "2", "1"]);
-
-// an answer that can still be changed says so, on the card and on its page, and never what ends the chance
-const forNow = "You can change this for now.";
-const q4 = shown.view.changeable[0]!;
-const card = changeableCard({ word: (id: WordId, b?: Record<string, string>) => wordIn(shown.view, id, b) } as ScreenContext, q4);
-assert.equal(card.querySelector(".leave")?.textContent, forNow);
 
 // the message over a question's buttons says when it runs past what it shows
 p = await page(["questions"], (s) => { s.act = () => Promise.reject(new Error("offline")); });

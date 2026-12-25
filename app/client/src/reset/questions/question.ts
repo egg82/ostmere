@@ -96,8 +96,8 @@ class QuestionScreen implements Screen {
   /** What follows from answering, and from not answering. */
   private after(q: Asked): HTMLElement[] {
     const out = q.told === null ? [] : [el("p", "told", q.told)];
-    if (isChange(q)) out.push(el("p", "leave", this.ctx.word("change_for_now")));
-    else if (q.holds !== null) out.push(el("p", "leave", q.holds));
+    if (isChange(q)) return out;
+    if (q.holds !== null) out.push(el("p", "leave", q.holds));
     else if (!q.again) out.push(el("p", "leave", this.ctx.word(q.soon ? "can_leave_soon" : "can_leave")));
     return out;
   }
@@ -111,7 +111,7 @@ class QuestionScreen implements Screen {
     this.answers?.mark(a?.answer ?? null);
     this.chosen.replaceChildren();
     if (a && this.asked) {
-      const cost = costLine(this.ctx, a, isChange(this.asked));
+      const cost = costLine(a);
       this.chosen.append(el("b", "", a.button), ...(cost ? [" ", el("span", "", cost)] : []));
     }
     this.chosen.hidden = this.confirm.hidden = a === null;

@@ -6,7 +6,7 @@ import type { Wire } from "../../api/reset";
 export const WORDS = [
   "next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
   "heading/waiting", "heading/happened", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "have",
-  "short_of", "change_for_now", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new_entry",
+  "short_of", "waiting_empty", "changed", "dismiss", "new_entry",
   "tab_work", "tab_town", "tab_map", "tab_book", "heading/here", "heading/stores_here", "heading/work_here",
   "heading/decided_here", "heading/way_there", "heading/past_here", "nobody_here", "heading/new", "heading/under_way", "heading/could_start",
   "ready_in", "out_until", "waiting_for", "wait/store", "wait/have", "stage_of", "stage_done", "stage_next",

@@ -744,6 +744,17 @@ def only_scenes(*beats: Record) -> Sheet:
     return sheet
 
 
+def test_a_visit_with_a_scene_keeps_a_line_of_chatter_for_the_next() -> None:
+    def said(ready: int) -> list[int]:
+        """How many lines of chatter each of three visits says, the first of them with a scene."""
+        sheet = only_scenes(scene("a"))
+        without(sheet, "chatter")
+        sheet["lines"].extend({**words(f"c{n}", "chatter"), "seq": 900 + n} for n in range(ready))
+        run = Run()
+        return [sum(f"Now c{n} speaks." in page for n in range(ready)) for page in (play(run, [], 0, [sheet]) for _ in range(3))]
+    assert [said(n) for n in (1, 2, 3, 4)] == [[0, 1, 0], [1, 1, 0], [2, 1, 0], [2, 1, 1]]
+
+
 def test_at_once_scenes_chain_on_one_visit_after_the_ordinary_ones() -> None:
     """Listed backwards, so each is found only by looking again; the last waits for nothing and still comes after."""
     sheet = only_scenes(scene("free", at_once=True), scene("third", "seen:second", at_once=True),

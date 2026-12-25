@@ -1,7 +1,7 @@
 // One page of the Book: its title, its words with every name that leads somewhere, its sketch if it has one, whose it is
 // and what has gone from it (SC52, SC73).
 import { el, tapFeedback } from "../../ui/dom";
-import { changeableCard, changeableOn } from "../questions/changeable";
+import { changeableOn, decidedRow } from "../questions/changeable";
 import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
 import { linked, named, pageOf, whereIs } from "../talk/leads";
@@ -15,10 +15,10 @@ export function faceOf(ctx: ScreenContext, view: View, person: string, name: str
 }
 
 /** Changes when something drawn on the page would. */
-export function leafKey(view: View, page: Pick<BookPage, "lines"> & Partial<Pick<BookPage, "person">>): string {
+export function leafKey(view: View, page: Pick<BookPage, "lines"> & Partial<Pick<BookPage, "person" | "decided">>): string {
   const to = page.lines.flatMap((l) => l.links).map((l) => pageOf(view, l)?.id
     ?? (l.to === "question" ? [view.questions.some((q) => q.question === l.id), view.changeable.some((c) => c.question === l.id)] : null));
-  const changes = page.person ? changeableOn(view, { person: page.person }) : [];
+  const changes = page.person ? givenOn(view, { person: page.person, decided: page.decided ?? [] }) : [];
   return JSON.stringify([page, to, changes, page.lines.map((l) => l.person && whereIs(view, l.person)?.id)]);
 }
 
@@ -49,30 +49,29 @@ function sketched(ctx: ScreenContext, piece: string): HTMLElement {
 
 /** Under a heading of its own. */
 function under(ctx: ScreenContext, word: "decided_here" | "talked", cls: string, rows: readonly HTMLElement[]): HTMLElement {
-  const node = el("section", "leaf-part"), list = el("ul", cls);
+  const node = el("section", "leaf-part"), list = el("div", cls);
   list.append(...rows);
   node.append(el("h3", "leaf-sub", ctx.word(`heading/${word}`)), list);
   return node;
 }
 
-/** A question of theirs, and the answer that stands. */
-function decided(q: BookPage["decided"][number]): HTMLElement {
-  const row = el("li");
-  row.dataset["question"] = q.question;
-  const asked = q.asked.at(-1);
-  if (asked) row.append(el("span", "decided-asked", asked));
-  row.append(el("b", "", q.answer));
-  return row;
+type Given = Parameters<typeof decidedRow>[1];
+
+/** What they asked and was given an answer to. One that can be changed is as the view has it, with what each change costs. */
+function givenOn(view: View, page: Pick<BookPage, "person" | "decided">): Given[] {
+  const theirs = page.person === null ? [] : changeableOn(view, { person: page.person });
+  const rows = page.decided.map((q): Given => (q.change ? view.changeable.find((c) => c.question === q.question) : undefined)
+    ?? { question: q.question, paragraphs: q.asked, answers: [{ button: q.answer, stands: true }], fixed: true });
+  return [...rows, ...theirs.filter((c) => !page.decided.some((q) => q.question === c.question))];
 }
 
 /** A day they spoke, which opens the chronicle at it. */
 function dayLink(ctx: ScreenContext, day: string, kept: Kept): HTMLElement {
-  const row = el("li"), button = el("button", "quiet-button", kept.find(day)?.page.title ?? "");
+  const button = el("button", "quiet-button", kept.find(day)?.page.title ?? "");
   button.type = "button";
   button.dataset["page"] = day;
   button.addEventListener("click", () => { tapFeedback(); ctx.goTo({ page: "book", id: day }); });
-  row.append(button);
-  return row;
+  return button;
 }
 
 /** `title` takes the focus, so a reader starts at the top of the page. */
@@ -87,8 +86,8 @@ export function leaf(ctx: ScreenContext, view: View, part: Part, page: BookPage,
   node.append(head);
   if (page.sketch !== null) node.append(sketched(ctx, page.sketch));
   node.append(...page.lines.map((l) => written(ctx, view, l)));
-  if (page.person !== null) node.append(...changeableOn(view, { person: page.person }).map((c) => changeableCard(ctx, c)));
-  if (page.decided.length > 0) node.append(under(ctx, "decided_here", "leaf-decided", page.decided.map((q) => decided(q))));
+  const given = givenOn(view, page);
+  if (given.length > 0) node.append(under(ctx, "decided_here", "leaf-decided", given.map((d) => decidedRow(ctx, d))));
   if (page.days.length > 0) node.append(under(ctx, "talked", "leaf-days", page.days.map((d) => dayLink(ctx, d, kept))));
   if (page.gone.length > 0) {
     const gone = el("div", "book-gone");
