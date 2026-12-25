@@ -136,3 +136,9 @@ def test_a_claim_with_no_word_and_a_word_for_no_claim_are_found() -> None:
     sheets[0]["rates"][0]["claim_as"] = "claim_nothing"
     found = list(fields.claims(sheets, [{"id": "claim_left", "kind": "claim"}]))
     assert "ui-words: claim_nothing is missing" in found and "ui-words: claim_left is the name of no claim" in found
+
+
+def test_a_load_names_two_rates() -> None:
+    sheets = load(ROOT, "i-1")
+    sheets[0]["rates"][0]["load"] = {"rate": "i-1/r_barn", "worth": "i-1/r_barn"}
+    assert f"{sheets[0].id}: rate {sheets[0]['rates'][0]['id']}: no rate called i-1/r_barn for its load" in fields.problems(sheets, ROOT)
