@@ -12,8 +12,8 @@ const main = { mix: "m", name: "Main", parts: [{ kind: "card" as const, card: ba
 const line: Card = { ...base.cards[0]!, queue_as: "run", work: 40, done_work: 10, ready_at: base.at + 10, group: "could_start", blocked: null, unmet_need: null, price: [], changes: [] };
 const day = { ...base.days[0]!, active: "m", running: null, job: line.card, rule_on: 1 };
 
-const up = (change: Partial<Wire["View"]>, card: Partial<Card> = {}): Promise<Page> => page(["first_day"], (server) => {
-  Object.assign(window, { matchMedia: (q: string) => ({ matches: q === UPRIGHT, addEventListener: () => undefined }) });
+const up = (change: Partial<Wire["View"]>, card: Partial<Card> = {}, phone = true): Promise<Page> => page(["first_day"], (server) => {
+  Object.assign(window, { matchMedia: (q: string) => ({ matches: phone && q === UPRIGHT, addEventListener: () => undefined }) });
   const got = payload<Wire["Shown"]>("first_day");
   const view = { ...got.view, mixes: [main], days: [day], cards: [{ ...line, ...card }, ...base.cards.slice(1)], queued: [], queued_on: null, ...change };
   server.open = () => Promise.resolve({ ...got, view });
@@ -41,3 +41,12 @@ assert.deepEqual(strip(p), [line.name, "75%", "Main"]);
 // a rule's mix, and no one job: the mix's name, not the rule's
 p = await up({ days: [{ ...day, job: null, running: "m" }] });
 assert.equal(text(p, ".th-mix .th-name"), "Main");
+
+// the wide head says the same: the job by name, and "rule n" where the mix's name stands; a tapped job is named there too
+const wide = async (change: Partial<Wire["View"]>): Promise<string[]> => {
+  const q = await up(change, {}, false);
+  return [q.root.querySelector(".th-head .hands-job")?.textContent ?? "", text(q, ".th-head .th-mix .th-name")];
+};
+assert.deepEqual(await wide({}), [line.name, "rule 2"]);
+assert.deepEqual(await wide({ days: [{ ...day, rule_on: null }] }), [line.name, "Main"]);
+assert.deepEqual(await wide({ days: [{ ...day, job: null, running: "m" }] }), ["", "Main"]);

@@ -1613,7 +1613,7 @@
                 "type": "null"
               }
             ],
-            "description": "When it could be tapped, for a card the queue takes as `tap` that can't be yet: its price is in the stores, or the task that has the\nhands is done, as things go now. Null: it can be now, or nobody can say when."
+            "description": "When it could be tapped, for a card the queue takes that can't be yet: its price is in the stores, or the task that has the hands is\ndone, as things go now. Null: it can be now, it is being worked on, or nobody can say when."
           },
           "times": {
             "anyOf": [
@@ -1636,7 +1636,7 @@
                 "type": "null"
               }
             ],
-            "description": "How much of `work` is done in the round that the player's mix is on, which ends at `ready_at`. Null: the mix isn't on it, or the opening is over."
+            "description": "How much of `work` is done: in the round that the player's mix is on, which ends at `ready_at`, or in a stage under way that nothing moves on, with no `ready_at`. Null: neither."
           },
           "work_a_day": {
             "anyOf": [

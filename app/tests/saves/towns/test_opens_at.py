@@ -54,7 +54,7 @@ def test_a_card_waits_for_the_task_that_has_the_hands(town: Town) -> None:
     haul = _card(page, "haul")
     assert haul["ready_at"] is not None and haul["opens_at"] is None
     assert _card(page, "rack")["opens_at"] == haul["ready_at"]
-    assert _card(page, "dig")["opens_at"] is None, "a line of the mix"
+    assert _card(page, "dig")["opens_at"] == haul["ready_at"], "a line of the mix waits for the hands too"
 
 
 @pytest.mark.parametrize(("until", "known"), [(9500, False), (10_000, True)])

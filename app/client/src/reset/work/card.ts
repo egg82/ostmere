@@ -11,7 +11,7 @@ import { canTap, tileTap } from "./go";
 import type { Looked } from "./looked";
 import { openOver } from "./onesheet";
 import { PARTS, type Part } from "./parts";
-import { countOf, footOf, givesOf, mixHue, needsOf, ring, STATES, stateOf } from "./tile";
+import { countOf, footOf, givesOf, mixHue, needsOf, ring, statesOf } from "./tile";
 
 export class CardRow {
   readonly node = el("li", "work-card");
@@ -83,7 +83,7 @@ export class CardRow {
     this.shown = { card, view, placed };
     const { ctx } = this;
     const goal = card.group === "goal";   // only there to be read: it waits, and nothing on it takes a tap
-    const changes = this.looked.marked(card.card), can = !goal && canTap(view, card), state = goal ? "unready" : stateOf(view, card, can), hue = mixHue(view, card);
+    const changes = this.looked.marked(card.card), can = !goal && canTap(view, card), hue = mixHue(view, card);
     setText(this.name, card.name);
     setText(this.sheetName, card.name);
     this.more.setAttribute("aria-label", `${ctx.word("more")}: ${card.name}`);
@@ -109,14 +109,11 @@ export class CardRow {
     this.needs.hidden = !this.result.hidden || this.needs.childElementCount === 0;
     this.gives.replaceChildren(...givesOf(ctx, view, card).flatMap((n) => [n, " "]));
     this.gives.hidden = !this.result.hidden || this.gives.childElementCount === 0;
-    // that nobody is on it stands under the name, and the sheet has it whole
-    const idle = card.nobody_on;
-    if (idle) { setText(this.upside, ctx.word("nobody_on")); this.upside.hidden = false; }
-    this.upside.classList.toggle("idle", idle);
-    setText(this.foot, idle ? "" : footOf(ctx, view, card));
+    setText(this.foot, footOf(ctx, view, card));
     this.top.disabled = this.more.hidden = goal;
     this.node.classList.toggle("goal", goal);
-    for (const s of STATES) this.node.classList.toggle(s, s === state);
+    const states = goal ? { running: false, ready: false, busy: false, unready: true } : statesOf(view, card, can);
+    for (const [name, is] of Object.entries(states)) this.node.classList.toggle(name, is);
     this.node.classList.toggle("by-mix", hue !== null);
     for (let i = 0; i < HUES; i++) this.node.classList.toggle(hueOf(i), hueOf(i) === hue);
     this.way.draw(card, view);

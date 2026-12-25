@@ -533,8 +533,8 @@ export interface components {
              */
             in_sight: boolean;
             /**
-             * @description When it could be tapped, for a card the queue takes as `tap` that can't be yet: its price is in the stores, or the task that has the
-             *     hands is done, as things go now. Null: it can be now, or nobody can say when.
+             * @description When it could be tapped, for a card the queue takes that can't be yet: its price is in the stores, or the task that has the hands is
+             *     done, as things go now. Null: it can be now, it is being worked on, or nobody can say when.
              */
             opens_at: components["schemas"]["At"] | null;
             /**
@@ -542,7 +542,7 @@ export interface components {
              * @description How often the player did it, however it was asked for. Null: it doesn't repeat by their hand.
              */
             times: number | null;
-            /** @description How much of `work` is done in the round that the player's mix is on, which ends at `ready_at`. Null: the mix isn't on it, or the opening is over. */
+            /** @description How much of `work` is done: in the round that the player's mix is on, which ends at `ready_at`, or in a stage under way that nothing moves on, with no `ready_at`. Null: neither. */
             done_work: components["schemas"]["HandSeconds"] | null;
             /**
              * @description The work a day that goes into it now, from everybody whose hands are on it, for a card under way that a running mix has: to
