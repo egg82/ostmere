@@ -1,7 +1,6 @@
 """On the real sheets, a raid that took something in the larder or the yard always finds a line that tells of it (EN68, EN160)."""
 from collections.abc import Mapping
 from dataclasses import replace
-from itertools import product
 
 import pytest
 
@@ -42,15 +41,16 @@ def untold(made: Catalogue, leg: Leg, facts: Mapping[Name, Value]) -> Economy | 
     return replace(economy, raids=replace(economy.raids, untold=((leg.place, *next(iter(full(now, leg).items()))),)))
 
 
+@pytest.mark.parametrize("season", ["still", "drift", "clear"])
 @pytest.mark.parametrize("case", CASES)
-def test_one_that_took_something_there_is_told_in_each_stretch_that_it_can_come_in(made: Catalogue, case: str) -> None:
+def test_one_that_took_something_there_is_told_in_each_stretch_that_it_can_come_in(made: Catalogue, case: str, season: str) -> None:
     leg, then, visit = CASES[case]
     came = 0
-    for n, season in product(range(len(made.stretches)), ("still", "drift", "clear")):
+    for n in range(len(made.stretches)):
         opened: Mapping[Name, Value] = {**{(Fact.OPENED, s.id): True for s in made.stretches[:n + 1]}, **ROAD, (Fact.STATE, "season"): season}
         if raided := untold(made, leg, {**opened, **then}):
             came += 1
             took = measure(raided, made, facts_of(made, {**opened, **visit}))
             facts = facts_of(made, {**opened, **visit, **{(Fact.STATE, name): value for name, value in took.items()}})
             assert of_a_raid(made, facts), f"{made.stretches[n].id} in the {season}"
-    assert came > 60
+    assert came > 20
