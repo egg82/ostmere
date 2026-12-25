@@ -8,7 +8,7 @@ from functools import cache
 import pytest
 
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.state import CardShare, CardState, Day, MixRule, Otherwise, QueuedMix, QueuedRun, StoreAt, TapRule
+from ashfall_app.economy.state import AmountMark, CardShare, CardState, Day, MixRule, OnStore, Otherwise, QueuedMix, QueuedRun, StoreAt, TapRule
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import units
@@ -22,6 +22,8 @@ from tests.game.opening.player import catalogue
 
 LINE, OTHER, SHORT, REST, MIX = CardId("woodcutting"), CardId("forage"), CardId("weave_wattle"), CardId("rest"), MixId("ww")
 KEPT = (9200, 14480, 14900, 19450)
+LOW = OnStore(StoreId("dry_wood"), False, AmountMark(units(10**6)), AmountMark(units(2 * 10**6)))
+"""It holds whatever there is."""
 type Make = Callable[[Save], Save]
 
 
@@ -57,7 +59,7 @@ STATES: dict[str, Make] = {
     "as_it_is": after(), **{f"{n}_of_each": holding(n) for n in (0, 1, 3, 10_000)},
     "own_mix": after(MIXED, RunMix(PLAYER, MIX)), "rules_mix": after(MIXED, SetRules(PLAYER, (MixRule(Otherwise(), MIX),))),
     "queues_mix": after(MIXED, SetQueue((QueuedMix(MIX, StoreAt(StoreId("dry_wood"), units(10**6))),))),
-    "run": after(SetQueue((QueuedRun(LINE),), tapped=True)), "rules_line": after(SetRules(PLAYER, (TapRule(Otherwise(), LINE),))),
+    "run": after(SetQueue((QueuedRun(LINE),), tapped=True)), "rules_line": after(SetRules(PLAYER, (TapRule(LOW, LINE),))),
 }
 
 
@@ -120,7 +122,7 @@ def test_a_line_that_is_short_says_of_what() -> None:
 
 def test_a_tap_that_a_rule_came_before_is_refused_and_not_put_in_next() -> None:
     made, drawn = catalogue()[0], kept(9200)
-    late = done(drawn, SetRules(PLAYER, (TapRule(Otherwise(), LINE),)))
+    late = done(drawn, SetRules(PLAYER, (TapRule(LOW, LINE),)))
     assert next(c.lacks for c in view(drawn, made).cards if c.card == OTHER) is None
     got = act(late, made, late.economy.time + 3, SetQueue((QueuedRun(OTHER),), tapped=True), late.actions)
     assert got == Refusal(Why.BUSY, card=LINE)
