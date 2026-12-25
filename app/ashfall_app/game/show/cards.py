@@ -11,6 +11,7 @@ from ...design.effects import Do
 from ...design.ids import PLAYER, PersonId, StateId
 from ...design.saying.sums import NoNumber
 from ...design.parts.worked_out import left_at
+from ...economy.cardlife import one_round
 from ...economy.cardlife.parties import comes_off, party_now, restarts, why_not
 from ...economy.cardlife.standing import by_every_job, one_place
 from ...economy.cards import Wait, asks, paces, state_of, waits
@@ -40,7 +41,6 @@ from .party import if_empty
 from .picked import lacks, not_built
 from .seen import could_start
 from ..work import CardChange, CardGroup, CardTap, Matters, Queueing, SettingView, StageView, queues_as
-from . import one_round
 from .desk import Desk
 from .kept import found_at, waited_on
 from .head import change

@@ -1,7 +1,7 @@
 // A closed row says of each store that the job moves what there is now and what there will be after, with the limit where it gives (SC23).
 import assert from "node:assert/strict";
-import type { Wire } from "../../../src/api/reset";
-import { at, price, row, up, type Card, type View } from "./tiles";
+import type { Wire } from "../../../../src/api/reset";
+import { at, price, row, up, type Card, type View } from "../tiles";
 
 const ITEM = 3_600_000;
 const like = (await up(at([]))).held.view!.stores[0]!;

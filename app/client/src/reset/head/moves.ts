@@ -4,7 +4,7 @@ import { el } from "../../ui/dom";
 import { around, change } from "../mixes/editor/does";
 import { heldAt, itemsHeld, itemsNeeded } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
-import { type Card, handsOn, shortBy } from "./facts";
+import { type Card, handsOn, shortBy } from "../work/facts";
 
 type Store = View["stores"][number];
 const GAP = "\u0001";

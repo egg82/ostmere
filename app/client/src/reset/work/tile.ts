@@ -1,13 +1,13 @@
 // What stands on a card's row: its stages, what it asks for, what it gives, and the time. Nothing here is a control.
 import { el } from "../../ui/dom";
 import { hueOf } from "../mixes/bar";
+import { given, taken } from "../head/moves";
 import { lasts } from "../head/rates";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { type Card, fullOf, handsOn, held, leftText, runOf, shortBy, whenText, worked } from "./facts";
 import type { Change } from "./looked";
 import { mark } from "./mark";
-import { given, taken } from "./moves";
 
 /** How many of the things it asks for a tile has room for (ruling 587). */
 const MOST_ASKED = 4;
