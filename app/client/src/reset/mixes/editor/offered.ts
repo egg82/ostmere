@@ -6,7 +6,7 @@ import { holds, keyOf, refOf, type Part, type Ref } from "../shares";
 type Day = View["days"][number];
 
 /** A crew's row takes the jobs that it names, anybody else's those too and every job that no crew has. */
-const mayTake = (day: Day, c: Wire["Card"]): boolean => day.may_add.includes(c.card) || !day.is_crew && !c.crews_job;
+export const mayTake = (day: Day, c: Wire["Card"]): boolean => day.may_add.includes(c.card) || !day.is_crew && !c.crews_job;
 
 /** Cards that a mix can take in on this row and nobody is picked for, and the mixes that don't hold this one, that aren't in it yet. */
 export function offered(view: View, mix: Wire["Mix"], parts: readonly Part[], day: Day): Ref[] {

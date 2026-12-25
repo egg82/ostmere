@@ -5,6 +5,7 @@ import { rulesOpen } from "../mixes/rules/ruleset";
 import { partOpen } from "../shell/parts";
 import type { TabId, View } from "../shell/screen";
 import { type Beyond, beyond, inSight, rectOf, seenScreen } from "./room";
+import { tasksOf } from "../work/facts";
 
 type Note = Wire["Note"];
 type Beside = NonNullable<Note["beside"]>["to"];
@@ -68,7 +69,7 @@ function tabOf({ beside }: Note): Found | null {
 
 function hasPage(view: View, { beside }: Note): boolean {
   switch (beside?.to) {
-    case "card": return view.cards.some((c) => c.card === beside.id && c.group !== null);
+    case "card": return tasksOf(view).cards.some((c) => c.card === beside.id && c.group !== null);
     case "store": return partOpen(view, "ledger") && view.stores.some((s) => s.store === beside.id);
     case "question": return view.questions.some((q) => q.question === beside.id);
     case "skill": return view.skills.some((s) => s.skill === beside.id);
