@@ -67,13 +67,23 @@ class SeasonIs(Wire):
     """The season's, as a store's is: shown with the rule and never sent. Null when shown: the game has no word for it."""
 
 
+class NeedIs(Wire):
+    """Holds while the need does, from its own level to its own end."""
+
+    kind: Literal["need"]
+    need: Id
+    """As in RuleNeed and Felt."""
+    name: Words | None = None
+    """The need's, as a season's is: shown with the rule and never sent."""
+
+
 class Otherwise(Wire):
     """Always holds."""
 
     kind: Literal["otherwise"]
 
 
-type When = Annotated[StoreLevel | StoreShares | SeasonIs | Otherwise, Field(discriminator="kind")]
+type When = Annotated[StoreLevel | StoreShares | SeasonIs | NeedIs | Otherwise, Field(discriminator="kind")]
 
 
 class MixRule(Wire):
@@ -89,20 +99,29 @@ class TapRule(Wire):
 
     kind: Literal["tap"]
     when: When
-    """A store's level, as an amount or a share. No other kind is taken."""
+    """A store's level, as an amount or a share, or a need that the card meets. No other kind is taken."""
     card: Id
     name: Words | None = None
     """The card's, which may not be on screen. Every rule that is shown has it; one that is sent has none."""
 
     @field_validator("when")
     @classmethod
-    def _a_stores_level(cls, when: When) -> When:
-        if not isinstance(when, StoreLevel | StoreShares):
-            raise ValueError("a rule that taps holds by a store's level")
+    def _a_level_or_a_need(cls, when: When) -> When:
+        if not isinstance(when, StoreLevel | StoreShares | NeedIs):
+            raise ValueError("a rule that taps holds by a store's level or a need")
         return when
 
 
 type Rule = Annotated[MixRule | TapRule, Field(discriminator="kind")]
+
+
+class RuleNeed(Wire):
+    """A need that a rule can wait on, whether it is felt now or not."""
+
+    need: Id
+    name: Words
+    met_by: list[Thing]
+    """The cards that meet it now and that a rule can tap. A rule on this need takes no other card."""
 
 
 class TapEntry(Wire):

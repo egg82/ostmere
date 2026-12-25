@@ -246,6 +246,15 @@ class FeltView:
 
 
 @dataclass(frozen=True)
+class RuleNeedView:
+    """A need that has opened, on or not, and the cards on screen that meet it and that a rule can tap."""
+
+    state: StateId
+    name: str
+    cards: tuple[CardId, ...]
+
+
+@dataclass(frozen=True)
 class OpenView:
     """What of the page has opened."""
 

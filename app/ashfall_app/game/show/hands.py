@@ -11,13 +11,15 @@ from ...economy.hands.heads import controlling
 from ...economy.hands.line_runs import running
 from ...economy.hands.mixes import retired, retired_in, runs, share_to
 from ...economy.hands.people import getting_food, in_town
+from ...economy.needs.cures import cures, opened
 from ...economy.shares import NONE
 from ...economy.stages import finished
 from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
 from ...engine.core.ids import CardId, MixId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..screen import ClaimView, DayBar
-from ..work import DayView, QueueRow, QueueView
+from ..told import RuleNeedView
+from ..work import DayView, QueueRow, QueueView, queues_as
 from .desk import Desk
 
 HOUR = 3600
@@ -77,6 +79,12 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None) -> DayV
                    tuple(place[n] for n in now.passed if n in place),
                    None if now.by is None else place.get(now.by), () if crew else full_waste(d, PersonId(who)),
                    doing)
+
+
+def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:
+    return tuple(RuleNeedView(told.state, d.words.own[f"need:{told.state}"],
+                              tuple(card.id for card in d.cards if queues_as(card, d.facts) and cures(d.at.town, need, card)))
+                 for need, told in opened(d.at.town))
 
 
 def queue(d: Desk) -> QueueView:

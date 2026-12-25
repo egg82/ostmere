@@ -13,6 +13,7 @@ import { onStore, setRules, type Rule } from "./ruleset";
 function lineOf(ctx: ScreenContext, when: Rule["when"], { n, m, mix }: typeof SLOTS): string {
   if (when.kind === "otherwise") return ctx.word("rule_else", { mix });
   if (when.kind === "season") return ctx.word("rule_season", { season: when.name ?? "\u2014", mix });
+  if (when.kind === "need") return ctx.word("rule_need", { need: when.name ?? "\u2014", mix });
   return ctx.word(when.over ? "rule_over" : "rule_under", { store: when.name ?? "", n, m, mix });
 }
 
@@ -28,7 +29,7 @@ const said = (shape: string, levels: Pair | null, mix: string): string =>
 function keysOf(rules: readonly Rule[]): string[] {
   const seen = new Map<string, number>();
   return rules.map((r) => {
-    const on = onStore(r.when) ? `store ${r.when.store} ${r.when.over}` : r.when.kind === "season" ? `season ${r.when.season_id}` : r.when.kind;
+    const on = onStore(r.when) ? `store ${r.when.store} ${r.when.over}` : r.when.kind === "season" ? `season ${r.when.season_id}` : r.when.kind === "need" ? `need ${r.when.need}` : r.when.kind;
     const what = `${r.kind === "tap" ? r.card : r.mix} ${on}`;
     const n = (seen.get(what) ?? 0) + 1;
     seen.set(what, n);

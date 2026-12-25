@@ -31,3 +31,16 @@ const [old, , , share] = loose.root.querySelectorAll(".rule-row");
 assert.equal(old!.querySelector(".heard-only")!.textContent, "Under 2 red paint, until 4: Sundays");
 assert.equal(old!.querySelector(".rule-set"), null);
 assert.deepEqual([Reflect.get(share!.querySelector(".rule-level")!, "value"), share!.querySelector(".rule-amount")!.hidden], ["25", true]);
+
+// a rule that waits on a need, with a mix and with a card, has no level to set
+const needy = await page(["largest_mix"], (server) => {
+  const open = server.open.bind(server);
+  const when = { kind: "need", need: "n01", name: "damp" } as const;
+  server.open = async () => changed(await open(), (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, passed: [], rule_on: 0,
+    rules: [{ kind: "mix", when, mix: v.mixes[0]!.mix }, { kind: "tap", when, card: "c1", name: "Shake out the blankets" }] })) }));
+});
+needy.root.querySelector('.tab[data-tab="rules"]')!.dispatchEvent(new FakeEvent("click", { detail: 0 }));
+await wait();
+const waits = needy.root.querySelectorAll(".rule-row");
+assert.deepEqual(waits.map((r) => r.querySelector(".heard-only")!.textContent), ["When damp: Weekdays, with the long fence, until it's met", "When damp: Shake out the blankets, until it's met"]);
+assert.deepEqual(waits.map((r) => r.querySelector(".rule-set")), [null, null]);

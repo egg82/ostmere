@@ -5,7 +5,7 @@ from ...design.effects import CardTarget
 from ...design.ids import EffectId
 from ...economy.hands.mixes import parts_in
 from ...economy.shares import WHOLE
-from ...economy.state import CardShare, Mix, OnStore, QueuedMix, SeasonIs, SkillAt, TapRule
+from ...economy.state import CardShare, Mix, NeedIs, OnStore, QueuedMix, SeasonIs, SkillAt, TapRule
 from ...engine.core.ids import CardId
 from ..screen import BillView, ClaimView, SkillView, StoreView
 from ..views.choices import CardView, QuestionView
@@ -46,6 +46,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= {(Named.STORE, s): own.get(f"item:{s}", "") for s in of_stores}
     out |= {(Named.ONE_OF, s): d.words.one_of.get(s, "") for s in of_stores}
     out |= {(Named.SEASON, r.when.season): own.get(f"season:{r.when.season}", "") for day in days for r in day.rules if isinstance(r.when, SeasonIs)}
+    out |= {(Named.FELT, r.when.state): own.get(f"need:{r.when.state}", "") for day in days for r in day.rules if isinstance(r.when, NeedIs)}
     if any(a.hours for q in questions for a in q.answers):
         out[Named.STORE, WORK] = own.get(f"item:{WORK}", "")
         out[Named.ONE_OF, WORK] = d.words.one_of.get(WORK, "")

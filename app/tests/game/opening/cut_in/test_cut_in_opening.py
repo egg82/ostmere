@@ -65,3 +65,16 @@ def test_a_line_whose_rule_is_off_keeps_its_count_and_gets_no_entry() -> None:
     assert isinstance(got, Done), got
     after = got.save.economy
     assert (after.days[PLAYER].tap, after.days[PLAYER].bars, after.orders.queue) == (REST, {LINE: 2000}, ())
+
+
+def test_a_meal_that_fills_by_a_rate_of_its_own_card_cuts_in_too() -> None:
+    """Its record gives nothing: what it fills is a rate that fires as the card finishes."""
+    made, (before, _) = catalogue()[0], cut_at(3)
+    meal = CardId("cook_roots")
+    seen = {**before.story.seen, **{BeatId(b): Since(0, 1) for b in ("t_cook", "t_hungry")}}
+    low = {**before.economy.stores, StoreId("fullness"): put(units(2), 3), StoreId("roots"): put(units(6), 3)}
+    cards = {**before.economy.cards, CardId("strike_fire"): CardState(stage=1)}
+    hungry = visit(replace(before, economy=replace(before.economy, stores=low, cards=cards), story=replace(before.story, seen=seen)), made, 4, True).save
+    got = act(hungry, made, 4, Send(meal, ()), hungry.actions)
+    assert isinstance(got, Done), got
+    assert got.save.economy.days[PLAYER].tap == meal
