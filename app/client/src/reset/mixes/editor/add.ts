@@ -1,11 +1,44 @@
 // The jobs and mixes to add, as tiles over the foot. They stay until "Add job" is pressed again.
+import type { Wire } from "../../../api/reset";
 import { el, keyed, setText } from "../../../ui/dom";
+import { itemsRate, underWritten } from "../../shell/amounts";
+import { shortBy } from "../../work/facts";
 import type { ScreenContext, View } from "../../shell/screen";
 import { makes } from "./does";
 import { heldAt } from "../../shell/amounts";
 import { keyOf, type Ref } from "../shares";
 
-export interface Offer { ref: Ref; name: string }
+/** `hour`: what an hour of a job with no round takes and makes, under "Add job". */
+export interface Offer { ref: Ref; name: string; hour?: Wire["Card"]["hour"] }
+
+type Store = View["stores"][number];
+
+const fullNow = (ctx: ScreenContext, s: Store | undefined): boolean => !!s?.now && s.cap !== null && heldAt(s.now, ctx.now()) >= s.cap;
+
+function rateOf(ctx: ScreenContext, name: string, n: string): HTMLElement {
+  const said = el("span");
+  said.append(`${name} `, el("b", "", ctx.word("per_hour", { n })));
+  return said;
+}
+
+/** What an hour takes, red where the store holds less, then what it makes. */
+function figures(ctx: ScreenContext, view: View, hour: Wire["Card"]["hour"]): HTMLElement[] {
+  if (!hour) return [];
+  const taken = hour.price.filter((p) => !underWritten(p.need_units)).map((p) => {
+    const said = rateOf(ctx, p.name, `\u2212${itemsRate(p.need_units)}`);
+    said.classList.toggle("short", shortBy(p) > 0);
+    return said;
+  });
+  const made = hour.makes.flatMap((m) => {
+    if (fullNow(ctx, view.stores.find((s) => s.store === m.store))) {
+      const said = el("span");
+      said.append(`${m.name} `, el("span", "tile-mark full", ctx.word("full")));
+      return [said];
+    }
+    return underWritten(m.units) ? [] : [rateOf(ctx, m.name, `+${itemsRate(m.units)}`)];
+  });
+  return [...taken, ...made];
+}
 
 export function addTiles(ctx: ScreenContext, add: (r: Ref) => void): { node: HTMLElement; draw(view: View, offers: readonly Offer[] | null): void } {
   const node = el("section", "mt-offer");
@@ -18,14 +51,11 @@ export function addTiles(ctx: ScreenContext, add: (r: Ref) => void): { node: HTM
     const button = el("button", "mix-tile");
     button.type = "button";
     button.dataset["part"] = keyOf(ref);
-    button.append(el("span", "tile-name"), " ", el("span", "tile-mark full"));
+    button.append(el("span", "tile-name"), " ", el("span", "tile-mark full"), el("span", "tile-hour"));
     button.addEventListener("click", () => { add(ref); });
     return { node: button };
   };
-  const isFull = (view: View, ref: Ref): boolean => {
-    const s = ref.kind === "card" ? makes(view, ref.id)[0] : undefined;
-    return !!s?.now && s.cap !== null && heldAt(s.now, ctx.now()) >= s.cap;
-  };
+  const isFull = (view: View, ref: Ref): boolean => fullNow(ctx, ref.kind === "card" ? makes(view, ref.id)[0] : undefined);
   return {
     node,
     draw: (view, offers) => {
@@ -37,10 +67,11 @@ export function addTiles(ctx: ScreenContext, add: (r: Ref) => void): { node: HTM
         setText(g.title, ctx.word(g.kind === "card" ? "heading/rule_jobs" : "heading/rule_mixes"));
         g.made = keyed(g.tiles, mine, (o) => keyOf(o.ref), g.made, (o) => tile(o.ref));
         for (const o of mine) {
-          const button = g.made.get(keyOf(o.ref))!.node, mark = button.querySelector<HTMLElement>(".full")!;
+          const button = g.made.get(keyOf(o.ref))!.node, mark = button.querySelector<HTMLElement>(":scope > .full")!;
           setText(button.querySelector(".tile-name")!, o.name);
-          mark.hidden = !isFull(view, o.ref);
+          mark.hidden = !!o.hour || !isFull(view, o.ref);
           setText(mark, ctx.word("full"));
+          button.querySelector(".tile-hour")!.replaceChildren(...figures(ctx, view, o.hour ?? null));
         }
       }
     },

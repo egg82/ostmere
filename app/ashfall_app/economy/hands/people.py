@@ -219,6 +219,13 @@ def anothers(town: Town) -> frozenset[CardId]:
     return frozenset(card.id for crew, cards in folk.for_crew.items() if crew != folk.crew_of.get(PLAYER) for card in cards)
 
 
+def jobs_of_crews(town: Town) -> tuple[Mapping[CrewId, frozenset[CardId]], frozenset[CardId]]:
+    """The jobs of each crew, and those of the crew that the player is in."""
+    folk = _Folk(town)
+    by = {crew: frozenset(card.id for card in cards) for crew, cards in folk.for_crew.items()}
+    return by, by.get(folk.crew_of.get(PLAYER, CrewId("")), frozenset())
+
+
 def could_work(town: Town, who: PersonId) -> frozenset[CardId]:
     """The cards that `who` could have hands on now, waiting for nothing else: they are here and fit, and nothing has their whole day."""
     folk = _Folk(town)

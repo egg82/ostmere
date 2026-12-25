@@ -154,6 +154,9 @@ class Day(Wire):
     and_waits: list[int]
     """The positions in `rules`, from 0, of those that wait for their `and_when` alone. Any other that doesn't hold waits for its `when`."""
     full: list[Waste]
+    may_add: list[Id]
+    """The crews' jobs that "Add job" may offer on this row: on a crew's, its own; on anybody else's, those of the player's crew, on
+    top of every job whose card has `crews_job` false."""
     doing: Words | None
     """Not null while the pot is dry and they are getting food: said in place of what they usually do."""
 

@@ -128,6 +128,11 @@
 @media (hover: hover) { .mix-tile:hover { background-color: var(--press); } }
 .tile-plus { font-size: var(--t-body); color: var(--ink-hi); }
 .mix-tile > .tile-name { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.mix-tile { flex-wrap: wrap; align-content: center; row-gap: .1rem; }
+.tile-hour { display: flex; flex-wrap: wrap; flex: 0 0 100%; gap: 0 .7em; font-size: var(--t-meta); }
+.tile-hour:empty { display: none; }
+.tile-hour b { font-weight: 700; color: var(--ink-hi); }
+.tile-hour > .short::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .35em; box-sizing: border-box; border: 2px solid var(--alarm); border-radius: 50%; }
 .tile-mark { font-weight: 700; color: var(--ink-hi); }
 .tile-mark.full::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .3em; background: var(--alarm); }
 .mix-notice { padding: .4rem .6rem; margin-bottom: 4px; border-left: 3px solid var(--alarm); color: var(--ink-hi); background: var(--press); }

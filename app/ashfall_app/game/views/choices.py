@@ -162,6 +162,8 @@ class CardView:
     glows: bool = False
     in_sight: bool = False
     """Its `lines` stand under its name, with nothing to open (`on_tasks`)."""
+    crews_job: bool = False
+    """A crew has it."""
     times: int | None = None
     """How often the player did it. None: it doesn't repeat by their hand."""
     done_work: int | None = None

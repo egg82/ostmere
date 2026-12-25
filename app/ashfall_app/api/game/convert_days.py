@@ -82,7 +82,7 @@ def reached(n: Names, u: Until) -> rows.StoreReached | rows.ShareReached | rows.
 def day(n: Names, d: DayView) -> days.Day:
     return days.Day(
         owner=d.who, name=n(Named.CREW if d.crew else Named.PERSON, d.who), is_crew=d.crew, active=d.active, running=d.running, job=d.job,
-        rules=[_rule(n, r) for r in d.rules], passed=list(d.passed), rule_on=d.on, holding=list(d.holding), and_waits=list(d.and_waits), doing=d.doing,
+        rules=[_rule(n, r) for r in d.rules], passed=list(d.passed), rule_on=d.on, holding=list(d.holding), and_waits=list(d.and_waits), doing=d.doing, may_add=list(d.may_add),
         full=[days.Waste(card=c, store=s, name=n(Named.STORE, s), one=n.maybe(Named.ONE_OF, s), wasted=rate) for c, s, rate in d.full],
     )
 

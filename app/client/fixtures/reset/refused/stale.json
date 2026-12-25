@@ -104,6 +104,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -181,6 +182,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -258,6 +260,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -603,6 +606,7 @@
     "holding": [],
     "and_waits": [],
     "full": [],
+    "may_add": [],
     "doing": null
    }
   ],
