@@ -1,6 +1,7 @@
 """What is lit tonight when the oil is short. At dusk the lamps go in one order, which the burning, the texts and the counts all read:
 the mine's second face shuts (EN126); only then do the night walk and the watch's reading lamp go dark, by their own `when` on
-`oil_out`; the road north goes without before any lamp of the town (EN129); and the rest share what there is."""
+`oil_out`; the road north goes without before any lamp of the town (EN129); and the rest share what there is. After `where_house` the road
+goes without only on an empty store that no way in use closes the gap of."""
 import math
 from dataclasses import replace
 from fractions import Fraction
@@ -23,6 +24,9 @@ ROAD_NIGHTS = 3
 """Of the whole road, for its furthest lamps to be lit again (EN129)."""
 NIGHT_FACE, OPEN, SHUT = StateId("night_face"), "open", "shut"
 """The setting that shuts by itself before any lamp goes dark. No field of the sheets names it."""
+FAR_LAMPS, OIL_FALLS = StateId("far_lamps"), StateId("oil_falls")
+HOUSE = "where_house"
+"""The beat from which `oil_low` means an empty store with no way to close the gap in use (EN129)."""
 
 
 def went_dark(economy: Economy) -> bool:
@@ -58,15 +62,35 @@ def face_fell(economy: Economy) -> bool:
     return any(NIGHT_FACE in state.fell for state in economy.cards.values())
 
 
+def _after_house(town: Town) -> bool:
+    return bool(town.facts.value((Fact.SEEN, HOUSE)))
+
+
+def _way_in_use(town: Town) -> bool:
+    """One of what makes `oil_falls` 0. It is read with the far lamps lit: their being dark makes it 0 too, and `oil_low` itself
+    brings that about."""
+    return town.facts.supposing({(Fact.STATE, FAR_LAMPS): "lit"}).value((Fact.STATE, OIL_FALLS)) == 0
+
+
+def way_taken(town: Town) -> Economy:
+    """After `where_house`, `oil_low` clears as soon as a way holds, at any hour."""
+    if UNLIT + OIL_LOW not in town.economy.tallies or not (_after_house(town) and _way_in_use(town)):
+        return town.economy
+    return replace(town.economy, tallies={name: n for name, n in town.economy.tallies.items() if name != UNLIT + OIL_LOW})
+
+
 def darkened(town: Town) -> Economy:
     """What the store holds at dusk against the whole of tonight's need, the town's lamps first and then the road's. Item S3 brings how
-    many lamps the road has, the far pair's own tank (EN130), and what `oil_low` means after `where_house`."""
+    many lamps the road has, and the far pair's own tank (EN130)."""
     if face_shuts(town):
         return town.economy
     (whole, road), there = _wanted(town), _there(town)
     tallies = dict(town.economy.tallies)
     was_low = UNLIT + OIL_LOW in tallies
-    unlit = {OIL_OUT: there < whole - road, OIL_LOW: road > 0 and (there < whole or was_low and there < ROAD_NIGHTS * road)}
+    after = _after_house(town)
+    short = there == 0 if after else road > 0 and there < whole
+    low = not (after and _way_in_use(town)) and (short or was_low and there < ROAD_NIGHTS * road)
+    unlit = {OIL_OUT: there < whole - road, OIL_LOW: low}
     for state, is_so in unlit.items():
         if is_so:
             tallies[UNLIT + state] = town.economy.time
