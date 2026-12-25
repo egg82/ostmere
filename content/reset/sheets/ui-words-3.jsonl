@@ -192,3 +192,18 @@
 {"id": "order_nobody", "kind": "state", "text": "Waiting: nobody who can go is free.", "where": "a job with one place that the rule can't fill", "serves": "SC27", "from": "new"}
 {"id": "order_last", "kind": "state", "text": "Waiting: the only one free went last time.", "where": "a job with one place that the rule can't fill", "serves": "SC27", "from": "new"}
 {"id": "order_you", "kind": "state", "text": "Waiting: you're the only one free, and the rule leaves you out.", "where": "a job with one place that the rule can't fill", "serves": "SC27", "from": "new"}
+{"id": "map_land", "kind": "heading", "text": "The whole land", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_city", "kind": "heading", "text": "The city", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_flats", "kind": "heading", "text": "The flats", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_cold_road", "kind": "heading", "text": "The cold road", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_gate", "kind": "heading", "text": "The north gate", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_stop", "kind": "heading", "text": "The cairn stop", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_halt", "kind": "heading", "text": "The halt", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_wool", "kind": "heading", "text": "The wool camp", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_square", "kind": "heading", "text": "The square", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_stamp", "kind": "heading", "text": "The stamp office", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_tallyhouse", "kind": "heading", "text": "The Tallyhouse", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_water_office", "kind": "heading", "text": "The water office", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_lens", "kind": "heading", "text": "The lens office", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_quay", "kind": "heading", "text": "The old quay", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_thin", "kind": "heading", "text": "thin", "where": "the map", "serves": "SC34", "from": "new"}
