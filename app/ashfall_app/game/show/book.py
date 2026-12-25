@@ -12,16 +12,17 @@ from .names import card_name
 from .people import people, said_page
 from .said import all_spoken
 
-TITLES = {BookPart.HAPPENED: "heading/happened", BookPart.JOURNAL: "journal", BookPart.DONE: "heading/done_cards", BookPart.PEOPLE: "heading/people",
-          BookPart.NOTES: "heading/notes", BookPart.WAITING: "heading/waiting"}
+TITLES = {BookPart.HAPPENED: "heading/happened", BookPart.JOURNAL: "journal", BookPart.PEOPLE: "heading/people",
+          BookPart.NOTES: "heading/notes", BookPart.WAITING: "heading/waiting",
+          BookPart.DONE: "heading/done_cards"}
 """The page's own word for each part that opens, in their order. The others are neutral.py's."""
 
 
 def book(d: Desk) -> tuple[PartView, ...]:
-    """Each part from when it has something in it, and the chronicle from the first."""
+    """Each part from when it has something in it, and the chronicle and journal from the first."""
     parts = {BookPart.HAPPENED: tuple(_days(d)), BookPart.JOURNAL: tuple(_pages(d)), BookPart.DONE: tuple(_done(d)),
              BookPart.PEOPLE: tuple(people(d)), BookPart.NOTES: tuple(_notes(d)), BookPart.WAITING: ()}
-    there = {BookPart.HAPPENED, *(part for part, pages in parts.items() if pages), *((BookPart.WAITING,) if any(q.asked for q in shown(d.work)) else ())}
+    there = {BookPart.HAPPENED, BookPart.JOURNAL, *(part for part, pages in parts.items() if pages), *((BookPart.WAITING,) if any(q.asked for q in shown(d.work)) else ())}
     return tuple(PartView(part, d.words.page[word], parts[part]) for part, word in TITLES.items() if part in there and word in d.words.page)
 
 

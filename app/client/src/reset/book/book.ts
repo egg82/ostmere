@@ -1,15 +1,17 @@
-// The Book's tab (SC51, SC52, SC73): the row of parts, and under it the chronicle, a part's list, or one page, which Back
-// closes. The journal has no list: it is up at its newest page, or the first new one, and the arrows turn it. The tab leads
-// to the first new page, and with none to the chronicle. The mark and every link open a page by showPage().
-import { scrollPage, scrolled } from "../frame/scroll";
+// The Book's tab (SC51, SC52, SC73): the parts, the chronicle, a part's list or one page, and the bar (bar.ts). The journal
+// has no list: it is up at its newest page, or the first new one, and the arrows turn it. The tab leads to the first new
+// page, and with none to the chronicle; "Next new" goes on from there. The mark and every link open a page by showPage().
+import { scrollPage } from "../frame/scroll";
 import { el } from "../../ui/dom";
 import { Layer } from "../../ui/back";
 import type { Tab, TabContext } from "../shell/home";
 import type { View } from "../shell/screen";
+import { bar, type BarShows } from "./bar";
 import { Chronicle } from "./chronicle";
+import { days } from "./days";
 import { front } from "./front";
 import { head } from "./head";
-import { keptOf, type Kept, type Part } from "./kept";
+import { keptOf, type BookPage, type Kept, type Part } from "./kept";
 import { lost } from "./lost";
 import { over } from "./over";
 
@@ -23,13 +25,17 @@ class BookTab implements Tab {
   private readonly front: ReturnType<typeof front>;
   private readonly over: ReturnType<typeof over>;
   private readonly lost: ReturnType<typeof lost>;
+  private readonly frame = el("div", "bf");
+  private readonly page = el("div", "bf-page");
+  private readonly days = days((page) => { this.toDay(page); });
+  private readonly bar: ReturnType<typeof bar>;
 
   constructor(private readonly ctx: TabContext) {
     const kept = this.kept = keptOf(ctx.actions);
     this.head = head(ctx, kept, (part) => { this.toPart(part); });
-    this.chronicle = new Chronicle(ctx, kept, () => { this.sayLost(); });
+    this.chronicle = new Chronicle(ctx, kept, () => { this.sayLost(); this.drawWay(); });
     this.front = front(ctx, kept, (page) => { this.open(page); });
-    this.over = over(ctx, kept, () => { this.close(); }, () => { if (this.view && kept.page !== null) this.open(kept.next(this.view, kept.page)); },
+    this.over = over(ctx, kept, () => { this.close(); },
       (by) => { this.turn(by); }, () => { this.render(); this.ctx.recount(); },
       () => this.led());
     this.lost = lost(ctx, () => {
@@ -38,7 +44,10 @@ class BookTab implements Tab {
       if (!words) this.chronicle.again();
       if (this.view) this.draw(this.view);
     });
-    this.node.append(this.head.node, this.lost.node, this.chronicle.node, this.front.node, this.over.node);
+    this.bar = bar(ctx, () => { if (this.view) this.open(kept.unread(this.view)[0] ?? null); });
+    this.page.append(this.lost.node, this.chronicle.node, this.front.node, this.over.node);
+    this.frame.append(this.head.node, this.days.node, this.page, this.bar.node);
+    this.node.append(this.frame);
     this.node.addEventListener("keydown", (e) => {
       const by = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : null;
       if (by === null || e.altKey || e.ctrlKey || e.metaKey) return;   // Alt and an arrow is the browser's own Back
@@ -108,13 +117,14 @@ class BookTab implements Tab {
       this.ctx.recount();
       return;
     }
-    if (this.kept.page === null) this.kept.listAt = scrolled();
+    if (this.kept.page === null) this.kept.listAt = this.page.scrollTop;
     if (this.kept.part !== found.chapter.part) this.kept.listAt = 0;
     this.kept.part = found.chapter.part;
     this.kept.page = found.page.page;
     this.kept.linked = linked ? found.page.page : null;
     this.render();
     this.node.scrollIntoView({ block: "start" });   // the home screen's newest question and the rest stand above it
+    this.page.scrollTop = 0;
     this.node.querySelector<HTMLElement>(".leaf-title")?.focus();   // which brings it into view where large text has the parts fill the screen
     this.ctx.recount();
   }
@@ -138,7 +148,8 @@ class BookTab implements Tab {
     this.kept.page = null;
     this.layer.set(false);
     this.render();
-    scrollPage(this.kept.listAt);
+    scrollPage(0);
+    this.page.scrollTop = this.kept.listAt;
     // The keyboard goes back to the page's row, or to the part where the list has none for it.
     const to = (name: string): HTMLElement | null => this.node.querySelector<HTMLElement>(name);
     if (inHand) (to(`.book-row[data-page="${closed}"]`) ?? to(".book-part[aria-pressed=\"true\"]"))?.focus({ preventScroll: true });
@@ -164,6 +175,45 @@ class BookTab implements Tab {
     else if (!up) this.front.draw(view);
     this.sayLost();
     if (runs && kept.goes) this.arrive();
+    this.drawWay();
+  }
+
+  private dayPages(): readonly BookPage[] {
+    return this.kept.book?.chapters.find((c) => c.part === "happened")?.pages ?? [];
+  }
+
+  /** The bar and the sheet of days, which is there from 8 days: more than one row of a phone's. */
+  private drawWay(): void {
+    const view = this.view;
+    if (!view) return;
+    const { kept } = this, pages = this.dayPages(), runs = !this.chronicle.node.hidden;
+    const many = runs && pages.length >= 8, marked = many ? this.chronicle.marked() : null;
+    if (!many) kept.sheet = false;
+    this.frame.classList.toggle("three", many);
+    this.frame.classList.toggle("sheet-up", kept.sheet);
+    const shown = !this.days.node.hidden;
+    this.days.node.hidden = !many;
+    if (many) this.days.draw(pages, marked);
+    if (many && !shown) this.days.reveal();
+    this.bar.draw(runs ? (many ? this.daysWay(pages, marked) : null) : this.over.way(), kept.unread(view).length > 0);
+  }
+
+  private daysWay(pages: readonly BookPage[], marked: string | null): BarShows {
+    const at = pages.findIndex((p) => p.page === marked);
+    const to = (page: BookPage | undefined): (() => void) | null => (page ? () => { this.toDay(page.page); } : null);
+    return {
+      kind: "days", back: to(pages[at - 1]), on: to(pages[at + 1]), open: this.kept.sheet,
+      sheet: () => {
+        this.kept.sheet = !this.kept.sheet;
+        this.drawWay();
+        if (this.kept.sheet) this.days.reveal();
+      },
+    };
+  }
+
+  private toDay(page: string): void {
+    this.kept.toDay(page);
+    this.render();
   }
 
   private arrive(): void {

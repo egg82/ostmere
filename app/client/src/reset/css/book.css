@@ -1,13 +1,11 @@
-/* The Book (book/): its title and the parts in one row, as today's; under it the chronicle, a part's list, or one page. The
-   journal's pages are in the journal's hand on its parchment. */
-.book-screen { padding-bottom: 1rem; }
-.book-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: 1.25rem; margin: 0 1rem .75rem; }
-.book-head > .screen-title { padding: .6rem 0; }
-.book-parts { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
-.book-part { flex: none; min-height: 2.75rem; min-width: 2.75rem; white-space: nowrap; padding: 0; cursor: pointer; font: inherit; text-align: left; color: var(--ink-dim); background: none; border: 0; }
-.book-part[aria-pressed="true"] { color: var(--ink-hi); box-shadow: inset 0 -2px 0 var(--ink-hi); }
-.book-count { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--ember-hot); }
+/* The Book (book/), in its frame (.bf): the parts, what is read (.bf-page), the sheet of days (.bf-index) and the way on
+   (.bf-bar). It is the height of the window and each of these scrolls in itself. The journal's pages are in the journal's
+   hand on its parchment. */
+.book-screen, .bf, .bf-page { width: 100%; box-sizing: border-box; }
 .book-body { padding: 0 1rem; }
+.bf-parts .book-part { flex: none; min-height: 44px; min-width: 44px; white-space: nowrap; padding: 0; cursor: pointer; font: inherit; text-align: left; color: var(--ink-dim); background: none; border: 0; }
+.bf-parts .book-part[aria-pressed="true"] { color: var(--ink-hi); }
+.book-count { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--ember-hot); }
 .book-empty { color: var(--ink-dim); }
 
 .book-list { margin: 0; padding: 0; list-style: none; }
@@ -20,20 +18,22 @@
 :is(.book-part, .book-row):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
 /* the chronicle, on today's look: a stretch of the spine a day, the newest bright, and each line over what brought it */
-.chron-all { box-sizing: border-box; height: calc(100dvh - var(--goal-h, 0px) - var(--bar-h, 0px) - 6.5rem); min-height: 8rem; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; padding: 0 1rem 0 1.4rem; }
+.book-chronicle { height: 100%; }
+.chron-all { box-sizing: border-box; height: 100%; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; padding: 0 1rem 0 1.4rem; }
 .chron-all:focus { outline: none; }
 .chron-all:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .chron-days { margin: 0; padding: 0; list-style: none; }
 .chron-stretch { position: relative; padding: 0 0 .8rem 1.1rem; border-left: 1px solid var(--rule); }
-.chron-stretch::before { content: ""; position: absolute; left: -.33rem; top: .75rem; width: .6rem; height: .6rem; box-sizing: border-box; background: var(--bg); border: 1px solid var(--ink-dim); }
-.chron-stretch.newest { border-left-color: var(--ink-dim); }
-.chron-stretch.newest::before { background: var(--ink-hi); border-color: var(--ink-hi); }
-.v-title { margin: 0; padding: .55rem 0; font-size: var(--t-body); font-weight: 500; line-height: 1.2; word-spacing: .15em; color: var(--ink-dim); }
-.newest > .v-title { color: var(--ink-hi); }
+.chron-stretch::before { content: ""; position: absolute; left: -.33rem; top: 1.05rem; width: .6rem; height: .6rem; box-sizing: border-box; background: var(--bg); border: 1px solid var(--ink-dim); }
+.chron-stretch.bf-newest { border-left-color: var(--ink-dim); }
+.chron-stretch.bf-newest::before { background: var(--ink-hi); border-color: var(--ink-hi); }
+.v-title { margin: 0; padding: .8rem 0 .55rem; font-size: var(--t-body); font-weight: 500; line-height: 1.2; word-spacing: .15em; color: var(--ink-dim); }
+.bf-newest > .v-title { color: var(--ink-hi); }
 .chron-line { max-width: 40rem; margin: 0 0 .7rem; }
 .chron-text { margin: 0; font-size: var(--t-story); line-height: 1.4; color: var(--ink-hi); overflow-wrap: anywhere; }
 .chron-line.story > .chron-text { font-style: italic; }
 .chron-text > .book-who { color: var(--ink-dim); }
+.chron-text > .book-who > button { min-height: 44px; margin-block: -.7rem; }
 .chron-cause { margin: .1rem 0 0; font-size: var(--t-meta); line-height: 1.3; color: var(--ink-dim); }
 .chron-cause::before { content: "↳" / ""; margin-right: .3em; }
 
@@ -41,7 +41,6 @@
 .leaf-head { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
 .leaf-title { flex: 1 1 8rem; min-width: 0; margin: 0; font: 400 var(--t-display)/1.2 "IM Fell English SC", Georgia, serif; letter-spacing: .02em; color: var(--ink-hi); overflow-wrap: anywhere; }
 .leaf-title:focus { outline: none; }
-.book-open > div > .book-leaf:not(.hand) .leaf-title { scroll-margin-bottom: calc(var(--bar-h, 0px) + 5rem); }
 .book-line { max-width: 40rem; margin: .75rem 0 0; font-size: var(--t-story); line-height: 1.45; color: var(--ink-hi); }
 .book-who { font-weight: 500; }
 .book-sketch { display: block; width: min(60%, 13rem); margin: .75rem auto 0; aspect-ratio: 150 / 130; object-fit: contain; }
@@ -70,21 +69,64 @@
 .book-spread > .book-leaf:last-child { background: linear-gradient(to right, rgba(43, 36, 28, .12), transparent 3rem), var(--parchment); }
 .book-spread > .book-leaf:focus-visible { outline: 2px solid var(--hand-pencil); outline-offset: -2px; }
 
-.book-bar { position: sticky; bottom: var(--bar-h, 0px); display: flex; justify-content: space-between; gap: .5rem; padding: .6rem 1rem; background: var(--bg); border-top: 1px solid var(--rule); }
-.book-bar > .main-button { margin-left: auto; }
 .book-lost { padding: 0 1rem; }
-/* a phone's tab says Book already: the parts have its room, each of them in sight */
-@media (max-width: 1023px) and (orientation: portrait) {
-  .book-head { display: block; }
-  .book-head > .screen-title { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  /* the chronicle has what its head leaves between the goal and the tabs, so its newest line is on screen */
-  .tab-page:has(.chron-all) { box-sizing: border-box; min-height: calc(100dvh - 2.75rem - var(--bar-h, 0px)); }
-  .tab-page:has(.chron-all), .tab-page:has(.chron-all) :is(.book-screen, .book-chronicle) { display: flex; flex-direction: column; }
-  .tab-page:has(.chron-all) :is(.book-screen, .book-chronicle) { flex: 1 0 auto; }
-  .tab-page .chron-all { flex: 1 0 auto; height: 0; min-height: 14rem; }
+/* days by number; the marked one framed */
+.bf-days { display: grid; grid-template-columns: repeat(auto-fill, 44px); gap: 2px; margin: 0; padding: 0; list-style: none; }
+.bf-day { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font: inherit; background: none; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+.bf-day:hover { background: var(--press); }
+.bf-day[aria-pressed="true"] { color: var(--ink-hi); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ember-hot); }
+:is(.bf-day, .bf-bar > * > button, .bf-next):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+
+.bf-mark { width: .5em; height: .5em; display: inline-block; box-sizing: border-box; border: solid currentcolor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.bf-which > .bf-mark { margin: 0 0 .2em .35em; }
+.bf-which > .bf-mark.bf-up { transform: rotate(225deg); margin-bottom: -.1em; }
+.bf-mark.bf-left { transform: rotate(135deg); }
+.bf-mark.bf-right { transform: rotate(-45deg); }
+.bf-back > .bf-mark { margin-right: .35em; }
+.bf-way { display: flex; align-items: center; gap: 4px; }
+.bf-way > button, .bf-next { min-width: 44px; min-height: 44px; }
+.bf-way > .bf-turn { width: 44px; padding: 0; }
+.bf-way > [aria-disabled="true"] { opacity: .4; background: none; box-shadow: none; cursor: default; }
+.bf-at { min-width: 5rem; text-align: center; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1023px) {
+  /* the goal, the needs, the camp's level and the foot step aside in the Book */
+  .game[data-tab="book"] :is(.foot, .coming-line, .goal-bar, .felt, .camp-bar) { display: none; }
+  .bf { display: flex; flex-direction: column; height: calc(100dvh - var(--bar-h, 0px)); }
+  .bf-side { flex: none; }
+  /* the tab says Book already: the parts have its room, each of them in sight */
+  .bf-side > .screen-title { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bf-parts { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 0 1rem; border-bottom: 1px solid var(--rule); }
+  /* six words with even gaps, wide enough for a count of two digits; a press reaches 6px into the gap at each side */
+  .bf-parts > .book-part { position: relative; margin: 0 -6px; padding: 0 6px; text-align: center; }
+  .bf-parts > .book-part[aria-pressed="true"]::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 0; height: 2px; background: var(--ink-hi); }
+  .bf-parts .part-name { position: relative; }
+  .bf-parts .book-count { position: absolute; left: calc(100% - 6px); top: .15rem; font-size: var(--t-meta); line-height: 1; }
+  .bf-page { flex: 1 1 0; min-height: 8rem; overflow-y: auto; overscroll-behavior: contain; }
+  .bf-index { display: none; }
+  .bf.sheet-up > .bf-index { display: block; flex: 1 1 0; min-height: 8rem; overflow-y: auto; overscroll-behavior: contain; padding: .6rem 1rem; }
+  .bf.sheet-up > .bf-page { display: none; }
+  .bf-index > .bf-days { justify-content: space-between; }
+  .bf-bar { flex: none; display: flex; justify-content: space-between; gap: .5rem; padding: .6rem 1rem; border-top: 1px solid var(--rule); }
+  .bf-next { margin-left: auto; }
 }
-@media (min-width: 48rem) {
-  .book-bar { bottom: 0; }
-  .book-screen { scroll-margin-top: 3rem; }
-  .chron-all { height: calc(100dvh - var(--goal-h, 0px) - 3rem - 6.5rem); }
+@media (min-width: 1024px) {
+  .bf { display: grid; grid-template-columns: 10rem minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; column-gap: 2rem; height: calc(100dvh - 2.8rem); }
+  .bf.three { grid-template-columns: 10rem 15.3rem minmax(0, 1fr); }
+  .bf-side { grid-area: 1 / 1; }
+  .bf-side > .screen-title { margin: 0; padding: .1rem 0 .6rem; }
+  .bf-parts { display: grid; }
+  .bf-parts .book-part { padding: 0 .7rem; border-radius: 2px; }
+  .bf-parts .part-name { float: left; }
+  .bf-parts .book-count { float: right; }
+  .bf-parts .book-part:hover { background: var(--raise); }
+  .bf-parts .book-part[aria-pressed="true"] { background: var(--raise); box-shadow: inset 2px 0 0 var(--ink-hi); }
+  .bf-bar, .bf-bar[hidden] { display: contents; }
+  .bf-next { grid-area: 2 / 1; justify-self: start; margin-top: 1rem; }
+  .bf-next[hidden] { display: none; }
+  .bf-way { grid-row: 4; grid-column: -2; justify-content: center; }
+  .bf-way[hidden], .bf-way:has(> .bf-which:not([hidden])) { display: none; }
+  .bf-index { grid-area: 1 / 2 / -1 / 3; min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-right: 1px solid var(--rule); padding-right: .5rem; }
+  .bf-index[hidden] { display: none; }
+  .bf-page { grid-row: 1 / 4; grid-column: -2; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 }
