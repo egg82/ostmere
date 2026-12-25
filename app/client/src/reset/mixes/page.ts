@@ -81,7 +81,7 @@ export class MixPage extends MixSends implements Screen {
       undo: () => { this.edit(undone); }, save: () => { if (this.retry) this.retry(); else void this.save(); },
     });
     this.sheet = askSheet(ctx, {
-      rename: (name) => { void this.rename(name); }, saveNew: (name) => { void this.saveAs(name); }, drop: () => { this.ask("delete"); },
+      rename: (name) => { void this.rename(name); }, saveNew: (name) => { void this.saveAs(name).then(() => { if (!this.asking) this.foot.more.focus(); }); }, drop: () => { this.ask("delete"); },
       evenly: () => { this.ask(null); this.edit((d) => stepped(d, evenly(d.now, this.now?.finished ?? []), false)); },
       yes: () => { if (this.now) void this.drop(this.now.mix.mix); }, no: () => { this.ask(null); this.foot.more.focus(); },
     });
