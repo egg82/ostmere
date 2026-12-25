@@ -29,7 +29,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `during`, `instead` |
 | `maps.jsonl` | one sheet of the drawn map | `id`, `title`, `when`, `drawn`, `shows`, `marks`, `names`, `ground`, `lamps`, `rim`, `rim_from`, `why` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
-| `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
+| `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit`, `by` |
 | `acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
 | `bill.jsonl` | one thing paid for each season, beside the stretches' folders | `id`, `price`, `joins`, `leaves`, `seasons`, `pays`, `order`, `unpaid`, `back`, `sets`, `after` |
 | `gaps.txt` | what the path leaves open | the question, the proposed answer, and what it touches |
@@ -442,6 +442,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - `reached` on a page is the line that says how one gets there, a list of `{"when", "text"}`, first match first, whose last always holds. `became` is the one line a place folds to while it is finished or shut, in the same shape, and it is folded only while one of them holds: `null` for a place that never is. The town has neither.
 - `page` on a `screen` record without `beside` is the page its words stand on: a place's id, or `road:<place>` for the page of the road to it. A blank in a row of `ui-words.jsonl` may have `fills`, as a line's does.
 - `tells` on a `screen` record whose words stand beside a setting's values says which line is for which: `"<state>=<value>"` to a line's id, with every value of the state and every id in `lines` named once.
+- `by` on a piece is whom the game's Credits name for it (SC79): a list of `{"name", "licence"}`. Only a sound or a piece of music whose licence asks for a credit has it. `credit` is a note for whoever works on the sheets, and the page never reads it.
 - `beside` on a `screen` record that has words is what the note is about, exactly one of `{"card"}`, `{"store"}`, `{"skill"}` and `{"part"}`. A part is `mix` (the button that makes or edits one), `rules` (the button that opens them), `coming` (the line that says when something new comes), `settings` (the button that opens them) or `rule_mark` (a mark of a rule on a store, so that note waits until such a rule is open). Without it, the note is about nothing on a page.
 - `caption` on a sound says what is heard, for the few that tell the player something no line or picture says at the time. It shows once, as the sound starts, whether or not anything can be heard. It gives no more than the ear would, and never what it means.
   Of the `once` sounds that came to hold while the page was shut and still hold, only the last in the list is played. The others show their captions one after another, if they have one.
