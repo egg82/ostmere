@@ -20,7 +20,7 @@ const NEED = "need ";
 
 /** What a rule of this day can do: run a mix, and on the player's own day in the opening, tap a card, which for a need is one that meets it. */
 function uses(view: View, day: Wire["Day"], need?: Need): Choice[] {
-  const cards = need ? need.cards : view.cards.filter((c) => c.queue_as !== null).map((c) => ({ id: c.card, name: c.name }));
+  const cards = need ? need.met_by : view.cards.filter((c) => c.queue_as !== null).map((c) => ({ id: c.card, name: c.name }));
   const taps = day.owner === view.days[0]!.owner ? cards : [];
   return [...view.mixes.map((m) => ({ value: `mix ${m.mix}`, text: m.name })), ...taps.map((c) => ({ value: `tap ${c.id}`, text: c.name }))];
 }
@@ -157,7 +157,7 @@ export function newRule(ctx: ScreenContext, send: (rules: Rule[], focus: number)
       side.draw(ctx.word("heading/rule_when"), [{ value: "under", text: ctx.word("rule_falls") }, { value: "over", text: ctx.word("rule_reaches") }]);
       levels.draw(side.value() === "over", capOf(view, waited), view.stores.find((s) => s.store === waited)?.name ?? "");
     }
-    const card = waited === was ? undefined : need?.cards[0];
+    const card = waited === was ? undefined : need?.met_by[0];
     was = waited;
     use.draw(ctx.word("heading/rule_run"), uses(view, day, need), card && `tap ${card.id}`);
   }

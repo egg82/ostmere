@@ -6,8 +6,8 @@ import { changed, page, wait, type Page } from "../page";
 
 const OTHER: Wire["Day"]["rules"][number] = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
 const NEEDS: Wire["View"]["rule_needs"] = [
-  { need: "n01", name: "damp", cards: [{ id: "c02", name: "Repaint the long fence" }, { id: "c03", name: "Repaint the boat" }] },
-  { need: "n02", name: "cold", cards: [{ id: "c04", name: "Repaint the green door" }] },
+  { need: "n01", name: "damp", met_by: [{ id: "c02", name: "Repaint the long fence" }, { id: "c03", name: "Repaint the boat" }] },
+  { need: "n02", name: "cold", met_by: [{ id: "c04", name: "Repaint the green door" }] },
 ];
 
 const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); };
