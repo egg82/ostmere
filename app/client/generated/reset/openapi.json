@@ -1656,6 +1656,11 @@
             "title": "In Sight",
             "type": "boolean"
           },
+          "may_queue": {
+            "description": "\"When ready\" is offered: it can't be tapped now, and waits for nothing but stores or the hands. False too while it is being worked on.",
+            "title": "May Queue",
+            "type": "boolean"
+          },
           "opens_at": {
             "anyOf": [
               {
@@ -1665,7 +1670,7 @@
                 "type": "null"
               }
             ],
-            "description": "When it could be tapped, for a card the queue takes that can't be yet: its price is in the stores, or the task that has the hands is\ndone, as things go now. Null: it can be now, it is being worked on, or nobody can say when."
+            "description": "When it could be tapped, where `may_queue`: its price is in the stores, or the task that has the hands is done, as things go now.\nNull: nobody can say when, or it may not be queued."
           },
           "times": {
             "anyOf": [
@@ -1748,6 +1753,7 @@
           "queue_as",
           "glows",
           "in_sight",
+          "may_queue",
           "opens_at",
           "times",
           "done_work",

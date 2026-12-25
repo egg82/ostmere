@@ -560,8 +560,13 @@ export interface components {
              */
             in_sight: boolean;
             /**
-             * @description When it could be tapped, for a card the queue takes that can't be yet: its price is in the stores, or the task that has the hands is
-             *     done, as things go now. Null: it can be now, it is being worked on, or nobody can say when.
+             * May Queue
+             * @description "When ready" is offered: it can't be tapped now, and waits for nothing but stores or the hands. False too while it is being worked on.
+             */
+            may_queue: boolean;
+            /**
+             * @description When it could be tapped, where `may_queue`: its price is in the stores, or the task that has the hands is done, as things go now.
+             *     Null: nobody can say when, or it may not be queued.
              */
             opens_at: components["schemas"]["At"] | null;
             /**
