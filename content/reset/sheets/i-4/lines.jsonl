@@ -240,7 +240,7 @@
 {"id": "goal.301.3", "in": "goal", "seq": 301, "who": "telling", "when": "open:o_vigil", "text": "Decide whether to sit up with the dead man.", "from": "new"}
 {"id": "goal.301.4", "in": "goal", "seq": 301, "who": "telling", "when": "open:o_fat", "text": "Tell Mary what to do with the bear's fat.", "from": "new"}
 {"id": "goal.301.5", "in": "goal", "seq": 301, "who": "telling", "when": "open:o_cellar", "text": "Choose what the cellar is for.", "from": "new"}
-{"id": "goal.301.14", "in": "goal", "seq": 301, "who": "telling", "when": "player_is=hurt & !done:dig_cellar", "text": "Stay off your left leg until it's better. The others can do the work.", "from": "new"}
+{"id": "goal.301.14", "in": "goal", "seq": 301, "who": "telling", "when": "player_is=hurt & !done:dig_cellar", "text": "Stay off your left leg until it's better. The others can do the work.", "from": "new", "leads": null}
 {"id": "goal.301.6", "in": "goal", "seq": 301, "who": "telling", "when": "seen:B12", "text": "Get ready for the Clear.", "from": "new"}
 {"id": "goal.301.7", "in": "goal", "seq": 301, "who": "telling", "when": "done:dig_cellar", "text": "See what's at the bottom of the steps.", "from": "new"}
 {"id": "goal.301.8", "in": "goal", "seq": 301, "who": "telling", "when": "seen:DI2", "text": "Find out where the steps go. Parts dug: {n} of 4.", "from": "new", "fills": {"n": "stage:dig_cellar"}}
