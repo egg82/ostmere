@@ -22,7 +22,7 @@ class LinkTo(Enum):
     BOOK_PAGE = "book_page"
     SCREEN = "screen"
     PART = "part"
-    """A part of a screen that a note stands beside: `mix`, `rules` or `coming`."""
+    """A part of a screen that a note stands beside: `mix`, `rules`, `coming` or `settings`."""
 
 
 @dataclass(frozen=True)

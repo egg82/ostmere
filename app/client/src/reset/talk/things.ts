@@ -47,4 +47,5 @@ const PARTS: Readonly<Record<string, (view: View) => boolean>> = {
   mix: (view) => view.days.length > 0 && partOpen(view, "mix"),
   rules: rulesOpen,
   coming: () => true,   // head.ts draws it beside a time alone, and it waits for one: it is never loose
+  settings: () => true,   // the foot of every tab has it
 };

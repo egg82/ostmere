@@ -24,6 +24,7 @@ type Used = Exclude<Beside, "question">;
 /** What a tap opens, by where on the page it lands. The first that fits is the one. */
 const TAPPED: readonly (readonly [string, Used, (n: HTMLElement) => string])[] = [
   ['.tab[data-tab="rules"]', "part", () => "rules"],
+  ['[data-part="settings"]', "part", () => "settings"],
   [".store-row", "store", (n) => n.dataset["store"]!],
   [".skill-row", "skill", (n) => n.dataset["skill"]!],
   ["[data-card]", "card", (n) => n.dataset["card"]!],
