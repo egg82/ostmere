@@ -839,6 +839,7 @@
       "wasted": 1600
      }
     ],
+    "left_out": [],
     "doing": null
    },
    {
@@ -854,6 +855,7 @@
     "holding": [],
     "and_waits": [],
     "full": [],
+    "left_out": [],
     "doing": null
    }
   ],

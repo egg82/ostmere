@@ -826,6 +826,11 @@ export interface components {
             and_waits: number[];
             /** Full */
             full: components["schemas"]["Waste"][];
+            /**
+             * Left Out
+             * @description The jobs that "Add job" leaves out on this row: on the player's, those of the crews they aren't in; on a crew's, all but its own.
+             */
+            left_out: components["schemas"]["Id"][];
             /** @description Not null while the pot is dry and they are getting food: said in place of what they usually do. */
             doing: components["schemas"]["Words"] | null;
         };

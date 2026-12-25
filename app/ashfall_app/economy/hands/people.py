@@ -219,6 +219,11 @@ def anothers(town: Town) -> frozenset[CardId]:
     return frozenset(card.id for crew, cards in folk.for_crew.items() if crew != folk.crew_of.get(PLAYER) for card in cards)
 
 
+def crews_own(town: Town, crew: CrewId) -> frozenset[CardId]:
+    """The jobs of one crew."""
+    return frozenset(card.id for card in _Folk(town).for_crew.get(crew, ()))
+
+
 def could_work(town: Town, who: PersonId) -> frozenset[CardId]:
     """The cards that `who` could have hands on now, waiting for nothing else: they are here and fit, and nothing has their whole day."""
     folk = _Folk(town)

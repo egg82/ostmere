@@ -154,6 +154,8 @@ class Day(Wire):
     and_waits: list[int]
     """The positions in `rules`, from 0, of those that wait for their `and_when` alone. Any other that doesn't hold waits for its `when`."""
     full: list[Waste]
+    left_out: list[Id]
+    """The jobs that "Add job" leaves out on this row: on the player's, those of the crews they aren't in; on a crew's, all but its own."""
     doing: Words | None
     """Not null while the pot is dry and they are getting food: said in place of what they usually do."""
 

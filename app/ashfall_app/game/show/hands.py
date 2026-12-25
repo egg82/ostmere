@@ -12,7 +12,7 @@ from ...economy.hands.bar import bar_of, unfilled
 from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, running
 from ...economy.hands.mixes import before_next, controlling, retired, retired_in, rule_holds, runs, share_to, waiting
-from ...economy.hands.people import getting_food, in_town
+from ...economy.hands.people import anothers, crews_own, getting_food, in_town
 from ...economy.needs.cures import cures, opened
 from ...economy.shares import NONE
 from ...economy.stages import finished
@@ -83,7 +83,8 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None) -> DayV
                    tuple(place[n] for n in now.passed if n in place),
                    None if by is None else place.get(by), tuple(i for n, i in place.items() if rule_holds(d.at.town, day, n)),
                    () if crew else full_waste(d, PersonId(who)),
-                   doing, day.tap, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)))
+                   doing, day.tap, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)),
+                   tuple(c.id for c in d.cards if c.id not in crews_own(d.at.town, CrewId(who))) if crew else tuple(sorted(anothers(d.at.town))))
 
 
 def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:

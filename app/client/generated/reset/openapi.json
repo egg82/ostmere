@@ -2364,6 +2364,14 @@
             "title": "Full",
             "type": "array"
           },
+          "left_out": {
+            "description": "The jobs that \"Add job\" leaves out on this row: on the player's, those of the crews they aren't in; on a crew's, all but its own.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Left Out",
+            "type": "array"
+          },
           "doing": {
             "anyOf": [
               {
@@ -2389,6 +2397,7 @@
           "holding",
           "and_waits",
           "full",
+          "left_out",
           "doing"
         ],
         "title": "Day",
