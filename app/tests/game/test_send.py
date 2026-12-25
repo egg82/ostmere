@@ -207,3 +207,11 @@ def test_a_crews_card_with_outcomes_is_sent_by_its_tap() -> None:
     assert why(save, game, A).why is Why.BAD_SHAPE
     going = sent(save, game)
     assert state_of(going.economy, WALK).work is not None and tap(going, game) is None
+
+
+def test_a_card_that_is_there_to_be_read_asks_for_nobody() -> None:
+    game = made(walk(stages=None, hours=None, work_hh=(), waits=NEVER, empty=(A,)))
+    save = advance(start(game), game, DAY).save
+    shown = next(c for c in view(save, game).cards if c.card == WALK)
+    assert (save.economy.time, out(save), shown.one_tap, shown.most) == (DAY, (), None, 0)
+    assert why(save, game, A).why is Why.GONE

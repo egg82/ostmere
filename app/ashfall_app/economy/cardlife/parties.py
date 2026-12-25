@@ -13,7 +13,7 @@ from ...design.evaluate import first, reads
 from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId
 from ..cards import base, leaves_out, set_now, state_of
-from ..stages import price
+from ..stages import only_read, price
 from ..state import CardState, Economy, Trip
 from ..stores import Town, acts, number_of
 from .hurts import in_bed, off_work
@@ -129,7 +129,7 @@ def comes_off(town: Town, card: Card) -> bool:
     state = state_of(town.economy, card.id)
     if card.stages is not None:
         return bool(state.next_party) and not state.trip
-    if not isinstance(card.doer, ByParty) or card.at_share or card.at_dawn or state.next_party is None:
+    if not isinstance(card.doer, ByParty) or only_read(card) or card.at_share or card.at_dawn or state.next_party is None:
         return False
     return bool(state.next_party) or not party_now(town, card).unsent
 
