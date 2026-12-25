@@ -11,7 +11,7 @@ from ..effects import PersonTarget, StateTarget
 from ..evaluate import first, holds
 from ..ids import KNOWN_OF, OPENING, PLAYER, ROW_OF, StateId
 from ..records import Slot, StateKind
-from ..sides import parts
+from ..sides import listed, parts
 from . import checks_names
 from .released import Row, kept, newcomers
 
@@ -24,7 +24,7 @@ PARTS = ("mix", "rules", "coming", "settings", "rule_mark")
 def problems(made: Catalogue, released: Mapping[str, Row], joins: frozenset[str] = frozenset()) -> tuple[str, ...]:
     return (*checks_names.names(made), *checks_names.given(made), *checks_names.reached(made), *ruled(made), *counted(made), *hurt(made), *whole(made),
             *queued(made), *kept(made, released),
-            *newcomers(made, released, joins), *worded(made), *stood(made), *besides(made), *after_scenes(made), *known_of(made), *row_of(made))
+            *newcomers(made, released, joins), *worded(made), *stood(made), *besides(made), *told_apart(made), *after_scenes(made), *known_of(made), *row_of(made))
 
 
 def after_scenes(made: Catalogue) -> Iterator[str]:
@@ -107,6 +107,18 @@ def besides(made: Catalogue) -> Iterator[str]:
         (kind, named), = given.items()
         if named not in there[kind]:
             yield f"{name}: beside names {kind} {named}, which isn't there"
+
+
+def told_apart(made: Catalogue) -> Iterator[str]:
+    """`tells` names every value of its setting and every line of its record, once each (format.md)."""
+    for record in made.screens:
+        if record.kind != "screen" or "tells" not in record.fields:
+            continue
+        tells, lines = parts(record.fields["tells"]), listed(record.fields.get("lines", ()))
+        states = {name.partition("=")[0] for name in tells}
+        values = [f"{state}={value}" for state in states for value in (made.states[StateId(state)].values if StateId(state) in made.states else ())]
+        if len(states) != 1 or sorted(tells) != sorted(values) or sorted(map(str, tells.values())) != sorted(map(str, lines)):
+            yield f"{record.stretch}/{record.id.rpartition('/')[2]}: tells doesn't name every value of one setting and every line, once each"
 
 
 def counted(made: Catalogue) -> Iterator[str]:

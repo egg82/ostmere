@@ -1,7 +1,8 @@
 """The Book's payloads: what the view says of it (BookMarks), and its own words (BookShown). Made up, as made_parts.py is."""
 from ashfall_app.api.game import answers as r, words as w
 from ashfall_app.api.game.convert_words import revision
-from ashfall_app.game.told import BookPart, LinkTo, Voice
+from ashfall_app.game.views.book import BookPart
+from ashfall_app.game.told import LinkTo, Voice
 from tests.api.reset.made_parts import LONG, MILL, PEOPLE, QUAY, line, link
 
 TITLES = {BookPart.HAPPENED: "Chronicle", BookPart.JOURNAL: "Journal", BookPart.DONE: "Done", BookPart.PEOPLE: "People", BookPart.NOTES: "Notes", BookPart.WAITING: "Waiting on you",
@@ -21,7 +22,7 @@ class Pages:
         said = [line(f"{page}_{i}", t, voice, links=[link(LinkTo.PERSON, PEOPLE[0]), link(LinkTo.PLACE, MILL)] if t == LINKED else None)
                 for i, t in enumerate(texts)]
         self.parts[part].append(w.BookPage.model_validate(
-            {"page": page, "title": title, "lines": said, "person": None, "sketch": None, "gone": [], "decided": [], "day_ids": [], "day_number": None, **over}))
+            {"page": page, "title": title, "lines": said, "person": None, "sketch": None, "gone": [], "decided": [], "day_ids": [], "day_number": None, "stains": [], **over}))
         if new:
             self.new.add(page)
 

@@ -1,5 +1,6 @@
 """Scenes, talk, notes, results and the Book: words that have been said or are being said."""
-from ...game.told import BookPart, HomePart, LinkTo, Voice
+from ...game.views.book import BookPart, PageMark
+from ...game.told import HomePart, LinkTo, Voice
 from .base import Amount, At, Id, SceneId, Thing, Wire, Words
 from .picture import Picture
 
@@ -188,6 +189,8 @@ class BookPage(Wire):
     """The chronicle's pages of the days the person spoke, oldest first."""
     day_number: int | None
     """The day of a page of `happened`, by which the page names it without its lines. Null: a page of another part."""
+    stains: list[PageMark]
+    """The stains on a journal page, two at most; none on a page of another part."""
 
 
 class Chapter(Wire):

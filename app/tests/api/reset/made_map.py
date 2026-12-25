@@ -1,6 +1,6 @@
 """The payloads for the drawn map, a road's page and the Rim screen (made.py): one sheet, all five, new ground, a road with its
 costs and without, the Rim at its fullest and after the ending. Made up like made_parts.py."""
-from ashfall_app.api.game import around as a, picture as p
+from ashfall_app.api.game import around as a, picture as p, work as k
 from ashfall_app.api.game.base import Amount, Thing
 from ashfall_app.game.work import ScreenKind
 from ashfall_app.engine.core.units import QUANTITY_SCALE as Q
@@ -37,16 +37,30 @@ def screens(new: ScreenKind | None = None) -> list[a.Screen]:
     return [a.Screen(screen=s, new=s is new) for s in kinds]
 
 
-def road(t: Thing, raids: Thing | None, loses: list[Amount], costs: bool, on: tuple[bool, ...]) -> a.Road:
-    rows = (("w1", "A lamp on the bridge", [amount(6, 2)]), ("w2", "Somebody sitting up with the dog", [amount(7, 5), amount(1, 3)]),
-            ("w3", "A gate across the road", [amount(2, 40)]))
-    return a.Road(road=t.id, name=t.name, raids=raids, loses=loses, posted=[], forecast=True,
-                  guards=[a.Guard(guard=g, name=n, on=up, costs=c if costs else None) for (g, n, c), up in zip(rows, on)])
+Paid = tuple[str, str, list[Amount], int]
+
+
+def road(t: Thing, goes: a.Said | None, loses: list[Amount], costs: bool, paid: tuple[Paid, ...], standing: list[a.Said] | None = None,
+         turned: a.Said | None = None, setting: k.Setting | None = None) -> a.Road:
+    """`paid` is the guards that are paid for, each with its price in stores and in hours."""
+    return a.Road(road=t.id, name=t.name, raids=goes, loses=loses, posted=[], standing=standing or [], turned=turned, forecast=True,
+                  settings=[] if setting is None else [setting],
+                  guards=[a.Guard(guard=g, name=n, on=True, costs=c if costs else None, work=w) for g, n, c, w in paid])
+
+
+BOATS = k.Setting(setting="s9", name="Boats on the run", at_place=None, option="big", counts_from=None,
+                  options=[k.Option(option="big", name="Barges", effect="A barge takes 3 days and carries more."),
+                           k.Option(option="small", name="Skiffs", effect="Skiffs go 2x as often and carry less.")])
 
 
 def roads(costs: bool = True) -> list[a.Road]:
-    return [road(BRIDGE, MILL, [amount(7, 14), amount(1, 2.5)], costs, (True, False, False)),
-            road(QUAY_ROAD, QUAY, [amount(3, 120)], costs, (False, False, False))]
+    """One that nothing stands on, and one that the whole road's guards turn away."""
+    open_paid = (("w1", "Guard for the food carts", [amount(6, 2)], 0), ("w2", "Iron pins for the carts", [amount(7, 5), amount(1, 3)], 0),
+                 ("w4", "Guard for the wood carts", [amount(2, 12)], 0))
+    line = (("w3", "Guard for the causeway's carts", [amount(2, 40)], 7200),)
+    return [road(BRIDGE, a.Said(id="wood", name="the wood carts"), [amount(7, 14), amount(1, 2.5)], costs, open_paid, setting=BOATS),
+            road(QUAY_ROAD, a.Said(id="fuel", name="the fuel carts"), [], costs, line,
+                 [a.Said(id="escort", name="an escort"), a.Said(id="lamps", name="lamps")], a.Said(id="raid_turned", name="It would be turned away."))]
 
 
 def need(row: int, t: Thing, needs: int, arrived: int, on_road: int, short_days: int | None) -> a.NeedBar:

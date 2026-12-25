@@ -8,7 +8,7 @@ from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Fact, Join, Not, 
 from ..effects import Effect
 from ..ids import KNOWN_OF, LONG_WORK, OPENING, BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
 from ..parts.levels import Level
-from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Line, OnInstant, OnStage, OnVisit, Question, Slot, StateDef, StateKind,
+from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Line, LineMark, OnInstant, OnStage, OnVisit, Question, Slot, StateDef, StateKind,
                        Tap)
 from ..sets import read_sets
 from ..targets import exact, whole
@@ -107,10 +107,13 @@ class Lines:
                 hush = both(*self.src.silence)
         elif r["in"].startswith((KNOWN_OF, LONG_WORK)):   # said from when its stretch opens, and it doesn't go when that is over
             when = both(Atom(Fact.OPENED, self.src.stretches[at].id), when)
+        mark = LineMark(r["mark"]) if r.get("mark") is not None else None
+        if mark and slot is not Slot.JOURNAL:
+            raise ValueError("`mark` is a journal line's")
         return Line(LineKey(r["id"]), StretchId(at), slot or r["in"], exact(r["seq"]), r["who"], when, r["text"],
                     {k: self.blank(at, f) for k, f in r.get("fills", {}).items()}, read_sets(r.get("sets", {})),
                     r.get("silent", False), self.tap(r.get("tap")),
-                    r.get("struck", False), hush, r.get("after_scene", False), leads)
+                    r.get("struck", False), hush, r.get("after_scene", False), leads, mark)
 
     def tap(self, tap: Any) -> Tap | None:
         return None if not tap else Tap() if tap is True else Tap(tap["name"], tap["spot"])
