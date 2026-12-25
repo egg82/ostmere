@@ -171,10 +171,11 @@ def test_the_order_can_be_asked_for_the_other_way_round(made: Catalogue) -> None
 
 
 def test_one_step_is_many(made: Catalogue) -> None:
-    """Over a dawn, with a changed order and feeds that can't all be paid for."""
+    """Over a dawn, with a changed order, feeds that can't all be paid for, ore that comes in all day, and lamps that save
+    oil by the hour for what they get, so that when a feed counts is seen."""
     def played(steps: int) -> list[Economy]:
-        town, out = Town(made, 8), list[Economy]()
-        for says in ({}, {"chain_way": "new", "feeds": 3}, {"feeds": 1}, {}):
+        town, out = Town(made, 0, pair_at="camp", o_hand="lamp", anchor_at="gallery", season="clear", lists_on=True), list[Economy]()
+        for says in ({"chain_way": "new", "feeds": 3}, {"chain_way": "old"}, {"feeds": 1}, {}):
             town.set(**says)
             begun = town.economy.time
             for n in range(1, steps):
