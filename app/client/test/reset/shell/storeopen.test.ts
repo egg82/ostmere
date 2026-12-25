@@ -76,3 +76,13 @@ const other = p.held.view!.days[1]!.name;
 assert.deepEqual(await led(theirs), [`${other}'s day`, "card:c00", ["card:c00", "card:c01"]], "a job only the other does leads to their day");
 p = await up();
 assert.deepEqual(await led(opened(p, "s01")[1]!), ["Your day", "card:c01", ["card:c01"]], "one both do leads to the player's own");
+
+// an old mix keeps a share for a job that goes on by itself: no hands are on it, so it is a plain line with no percent
+p = await page(["largest_mix"], (server) => {
+  const open = server.open.bind(server);
+  server.open = async () => changed(await open(), (v) => { const got = change(v); got.cards = got.cards.map((c) => (c.card === "c00" ? { ...c, mixable: false } : c)); return got; });
+});
+p.root.querySelector('.head-tile[data-card="stores"]')!.click();
+const alone = opened(p, "s01").find((l) => l.textContent.startsWith(nameOf("c00")))!;
+assert.equal(alone.textContent, `${nameOf("c00")} +1`);
+assert.equal(alone.querySelector("button"), null);

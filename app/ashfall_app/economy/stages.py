@@ -24,7 +24,8 @@ def finished(state: CardState, card: Card) -> bool:
 
 def mixable(state: CardState, card: Card) -> bool:
     """A mix can take it in: hands do it, and it isn't over. One that is over stays in a mix that has it."""
-    return not card.passes and not finished(state, card)
+    alone = card.standing is not None and bool(card.standing.by_itself)
+    return not card.passes and not alone and not finished(state, card)
 
 
 def reached(state: CardState, card: Card) -> int:

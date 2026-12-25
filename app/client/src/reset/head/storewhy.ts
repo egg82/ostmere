@@ -20,7 +20,8 @@ function shareIn(view: View, mix: string | null, card: string, seen: string[]): 
 
 /** Whose job it is, the player's own day first. Null: nobody does it. */
 function doneBy(view: View, card: string): { share: number; to: Where } | null {
-  for (const day of view.days) {
+  // an old mix can keep a share for a job that takes no hands now, one that goes on by itself among them
+  for (const day of view.cards.some((c) => c.card === card && c.mixable) ? view.days : []) {
     const share = shareIn(view, day.running, card, []);
     // the job's own row, or the row of the mix inside that holds it
     const held = view.mixes.find((m) => m.mix === day.running)?.parts.map(refOf) ?? [];
