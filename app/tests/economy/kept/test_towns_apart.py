@@ -3,6 +3,7 @@ kept from any other request."""
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+from functools import cache
 from typing import Any
 
 import pytest
@@ -72,6 +73,7 @@ def _alone(text: str, step: Step) -> tuple[str, str]:
 def _wrong() -> int:
     """How many steps came out another way than alone, where the first town is taken in turn with each that is alike."""
     first, *others = [encode(save) for save in _towns()]
+    alone = cache(_alone)
     taken = list[tuple[str, Step, tuple[str, str]]]()
     for other in others:
         towns = [first, other]
@@ -80,7 +82,7 @@ def _wrong() -> int:
                 got = _shown(text, step)
                 taken.append((text, step, got))
                 towns[i] = got[0]
-    return sum(_alone(text, step) != got for text, step, got in taken)
+    return sum(alone(text, step) != got for text, step, got in taken)
 
 
 def test_towns_taken_in_turn_are_as_each_is_alone() -> None:
@@ -109,4 +111,5 @@ def test_towns_asked_for_at_once_are_as_each_is_alone() -> None:
         return out
     with ThreadPoolExecutor(2) as pool:
         taken = [each for played in pool.map(play, [*towns, *towns]) for each in played]
-    assert [i for i, (text, step, got) in enumerate(taken) if _alone(text, step) != got] == []
+    alone = cache(_alone)
+    assert [i for i, (text, step, got) in enumerate(taken) if alone(text, step) != got] == []
