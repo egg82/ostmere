@@ -7,7 +7,7 @@ import { MixPage } from "./page";
 
 export interface DayOver {
   readonly up: boolean;
-  open(owner: string, view: View, mix?: string, made?: (mix: string) => void): void;
+  open(owner: string, view: View, mix?: string, made?: (mix: string) => void, card?: string): void;
   close(): void;
   draw(view: View): void;
   /** The home screen is going. */
@@ -39,7 +39,7 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
 
   return {
     get up() { return days.node.isConnected; },
-    open(owner, view, mix, made) {
+    open(owner, view, mix, made, card) {
       cameFrom = scrolled();
       opener = document.activeElement;
       under = Array.from(node.children);
@@ -49,7 +49,9 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
       node.replaceChildren(days.node);
       scrollPage(0);
       days.draw(view);
-      days.node.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
+      const job = card ? days.node.querySelector<HTMLElement>(`[data-part="card:${card}"] .row-more`) : null;
+      if (job) job.focus();
+      else days.node.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
     },
     close,
     draw: (view) => { days.draw(view); },

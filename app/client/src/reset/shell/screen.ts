@@ -19,8 +19,9 @@ export type View = Wire["View"];
 export interface Where {
   readonly page: "card" | "place" | "road" | "rim" | "store" | "skill" | "rules" | "book" | "day";
   readonly id: string;
-  /** Of a day: the mix it opens on. */
+  /** Of a day: the mix it opens on, and the job in it whose row has the keyboard. */
   readonly mix?: string;
+  readonly card?: string;
   /** Of a day's rules: the one that opens, by its place, or the store that a new one waits on. */
   readonly rule?: number;
   readonly store?: string;

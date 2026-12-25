@@ -108,15 +108,15 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
 
   const day = dayOver(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
 
-  function toDay(owner: string, mix?: string, made?: (mix: string) => void): void {
-    if (view) { open()?.tab?.away?.(); day.open(owner, view, mix, made); frame.draw(view, false); }
+  function toDay(owner: string, mix?: string, made?: (mix: string) => void, card?: string): void {
+    if (view) { open()?.tab?.away?.(); day.open(owner, view, mix, made, card); frame.draw(view, false); }
   }
 
   /** Only a card, a skill, a day's rules or a page of the Book: a place opens over the page, and a store above it. */
   function goTo(to: Where): void {
     day.close();
     if (to.page === "rules") { go("rules"); open()?.tab?.showDay?.(to.id); open()?.tab?.showRule?.(to); return; }
-    if (to.page === "day") { toDay(to.id, to.mix); return; }
+    if (to.page === "day") { toDay(to.id, to.mix, undefined, to.card); return; }
     if (to.page === "book") { go("book"); open()?.tab?.showPage?.(to.id, true); return; }
     if (to.page === "skill" && frame.toSkill(to.id)) return;
     go(to.page === "skill" ? "town" : "work");

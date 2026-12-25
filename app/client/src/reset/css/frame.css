@@ -59,7 +59,7 @@
   .low .store-list > .store-row:first-child { border-top: 0; }
   .low .store-top { min-height: 48px; padding-inline: 0; }
   .low .store-level { left: 0; right: 0; }
-  .low .rate-list > li:not(.to), .low .rate-go, .low .rate-list > .rate-new, .low .store-still { padding-inline: 0; }
+  .low .rate-list > li:not(.to), .low .rate-go, .low .rate-list > li.rate-new, .low .store-still { padding-inline: 0; }
   .low .store-still .rate-list { margin-inline: 0; }
   .low .store-still > .store-row:not(.turned), .low .store-turn { min-height: 28px; }
   .low .store-turn::after { content: ""; position: absolute; inset: -8px 0; }

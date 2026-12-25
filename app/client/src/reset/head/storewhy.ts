@@ -22,7 +22,7 @@ function shareIn(view: View, mix: string | null, card: string, seen: string[]): 
 function doneBy(view: View, card: string): { share: number; to: Where } | null {
   for (const day of view.days) {
     const share = shareIn(view, day.running, card, []);
-    if (share > 0) return { share, to: { page: "day", id: day.owner, mix: day.running! } };
+    if (share > 0) return { share, to: { page: "day", id: day.owner, mix: day.running!, card } };
   }
   const day = view.days.find((d) => d.job === card);
   return day ? { share: 0, to: { page: "day", id: day.owner } } : null;
