@@ -21,6 +21,7 @@ from .fires import taken_along
 from .food import fed
 from .hands.by_share import by_share
 from .hands.mixes import has_share
+from .nights.lamps import NIGHT_FACE, SHUT, face_shuts
 from .stages import between, by_level, finished, goes, needs_met, own_days, price, takes_hands, taps
 from .state import CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
@@ -267,6 +268,8 @@ def withdrawn(town: Town) -> tuple[Economy, tuple[Sets, ...]]:
             continue
         for setting in card.settings:
             now, offered = town.facts.value(left_at(setting.state)), first(setting.values, town.facts.holds)
+            if setting.state == NIGHT_FACE and face_shuts(replace(town, economy=economy)):
+                offered = (SHUT,)
             if now is not None and offered and now not in offered:
                 sets.append({setting.state: SetTo(offered[0])})
                 state = replace(state, fell=state.fell | {setting.state})

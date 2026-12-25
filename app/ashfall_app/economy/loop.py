@@ -21,7 +21,7 @@ from .working.feeding import added
 from .fires import fired
 from .live import LiveFacts
 from .measures import BAR_FULL, Seen, counts
-from .nights.night import LIT, darkened, went_dark
+from .nights.lamps import LIT, darkened, went_dark
 from .hands.called import begins, full_at
 from .hands.claims import on_owed
 from .hands.heads import cant_start, fed_lacks
