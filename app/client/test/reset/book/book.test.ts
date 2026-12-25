@@ -55,7 +55,7 @@ assert.equal(all(p, ".book-head .book-parts").length, 1);
 assert.equal(one(p, '.book-part[aria-pressed="true"]').dataset["part"], "journal");
 
 // how many are still new stands over the open page, and a part's list marks each of them by name
-assert.equal(one(p, ".book-tally").textContent, "4 new pages");
+assert.equal(p.root.querySelector(".book-tally"), null, "the parts' own counts say it");
 await open(p, '.book-part[data-part="people"]');
 assert.deepEqual(marked(p), ["f_p01", "f_p00"]);
 
@@ -79,7 +79,6 @@ assert.deepEqual(p.server.looked, ["j3", "j4", "f_p00", "f_p01", "w1"]);
 assert.equal(mark(p), "");
 back(p);
 await wait(5);
-assert.equal(p.root.querySelector(".book-tally")!.hidden, true, "with nothing new there is no row");
 assert.equal(all(p, ".first-new").length, 0);
 assert.deepEqual(marked(p), []);
 assert.ok(row);
@@ -147,7 +146,6 @@ assert.equal(mark(p), String(full.length));
 await tab(p);
 await open(p, '.book-part[data-part="people"]');
 assert.equal(all(p, ".book-row").length, 40);
-assert.equal(one(p, ".book-tally").textContent, `${full.length - 1} new pages`);
 assert.equal(p.server.books.length, 1);
 
 // the finished cards are a plain list of names, with nothing to tap

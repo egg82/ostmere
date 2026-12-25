@@ -64,7 +64,7 @@ export function takes(a: Answer): string[] {
 export function costLine(ctx: ScreenContext, a: Answer, change: boolean): string {
   const all = takes(a);
   if (all.length === 0) return change ? ctx.word("change_free") : "";
-  return change ? ctx.word("change_costs", { cost: listed(all) }) : `${ctx.word("answer_cost")} ${listed(all)}`;
+  return change ? ctx.word("change_costs", { cost: listed(all) }) : listed(all);
 }
 
 /** The cost with what the player has of each thing beside it. */
@@ -72,7 +72,6 @@ export function costNode(ctx: ScreenContext, a: Answer): HTMLElement | null {
   const all = takes(a);
   if (all.length === 0) return null;
   const node = el("div", "cost");
-  node.append(el("span", "cost-word", ctx.word("answer_cost")));
   all.forEach((text, i) => {
     const row = el("span", "price");
     row.append(el("b", "", text));

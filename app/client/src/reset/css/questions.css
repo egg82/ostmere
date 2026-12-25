@@ -29,6 +29,7 @@
 .answer > .pick:focus-visible::after { outline: 2px solid var(--ink-hi); outline-offset: 3px; }
 .pick[aria-disabled="true"] { cursor: default; font-weight: 400; color: var(--ink-dim); }
 .pick[aria-disabled="true"]::before { height: 0; border-width: 1px; border-radius: 0; }
+.pick[aria-pressed="true"][aria-disabled="true"]::before { height: .7rem; border-width: 2px; border-radius: 50%; }   /* the one that stands */
 .answer:has(> .pick[aria-disabled="true"]) { background: none; box-shadow: inset 0 0 0 1px var(--rule); }
 .answer:has(> .pick[aria-disabled="true"]) :is(.answer-text, .cost, .price > b) { color: var(--ink-dim); }
 .cost { display: flex; flex-wrap: wrap; gap: 0 .5rem; margin-top: .35rem; }
@@ -37,7 +38,6 @@
 .answer .why-not, .why-not { margin: .35rem 0 0; font-weight: 500; color: var(--ink-hi); }
 .why-not.here { animation: here .4s ease-out; }
 @keyframes here { 40% { transform: translateX(.3rem); } }
-.stands { font-weight: 500; color: var(--ink-hi); }
 .told { margin: 1rem 0 0; font-style: italic; color: var(--ink-hi); }
 .leave { margin: .4rem 0 1rem; color: var(--ink); }
 
@@ -89,6 +89,8 @@
 .changeable > p { margin: .4rem 0; }
 .changes { margin: .5rem 0; padding: 0; list-style: none; }
 .changes > li { padding: .35rem 0; border-top: 1px solid var(--rule); }
+.changes > li::before { content: ""; display: inline-block; box-sizing: border-box; width: .7rem; height: .7rem; margin-right: .6rem; border: 2px solid var(--ink-dim); border-radius: 50%; }
+.changes > [aria-current="true"]::before { border-color: var(--ember-hot); background: var(--ember-hot); box-shadow: inset 0 0 0 2px var(--raise); }
 .changes b { margin-right: .5rem; font-weight: 500; color: var(--ink-hi); }
 
 @media (min-width: 60rem) {

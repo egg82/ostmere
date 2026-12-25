@@ -49,10 +49,10 @@ head(p, "c08").click();
 // an open card: the stages in order, what the next waits for, both prices, the waste
 assert.equal(card(p, "c01").querySelector(".stage"), null);
 head(p, "c01").click();
-assert.deepEqual(card(p, "c01").querySelectorAll(".stage-top").map((n) => n.textContent), ["1Built", "2Built", "3NextNew stageCan go on now", "4Later", "5Later"]);
+assert.deepEqual(card(p, "c01").querySelectorAll(".stage-top").map((n) => n.textContent), ["1Built", "2Built", "3NextNew stageCan go on now", "4", "5"]);
 assert.deepEqual(card(p, "c01").querySelectorAll(".waits").map((n) => n.textContent), ["Four painters, and there are three.", "A dry day."]);
 assert.deepEqual(card(p, "c01").querySelectorAll(".price-n").map((n) => n.textContent), ["2 / 6", "2 / 2"]);
-assert.equal(card(p, "c01").querySelector(".price-title")!.textContent, "CostsChanged");
+assert.equal(card(p, "c01").querySelector(".price-title")!.textContent, "Changed");
 head(p, "c20").click();
 assert.deepEqual(card(p, "c20").querySelectorAll(".price-both").map((n) => n.textContent), ["Now 6 red paint", "Then 9 red paint"]);
 head(p, "c04").click();

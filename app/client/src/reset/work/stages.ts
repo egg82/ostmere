@@ -23,12 +23,12 @@ export function stagesPart(ctx: ScreenContext): Part {
         const now = s === next;
         const row = el("li", s.done ? "stage done" : now ? "stage now" : "stage later");
         const top = el("p", "stage-top");
-        top.append(el("span", "stage-n", String(s.stage)), el("span", "stage-state", ctx.word(s.done ? "stage_done" : now ? "stage_next" : "stage_later")));
+        top.append(el("span", "stage-n", String(s.stage)), ...(s.done || now ? [el("span", "stage-state", ctx.word(s.done ? "stage_done" : "stage_next"))] : []));
         if (now) { top.append(...markOf(ctx, changes, "new_stage", "need_met")); row.setAttribute("aria-current", "step"); }
         row.append(top, ...(now ? [...waits, ...price(ctx, view, card, changes)] : [el("p", "takes", priceText(s.takes))]));
         list.append(row);
       }
-      node.replaceChildren(el("h4", "part-title", ctx.word("heading/stages")), list);
+      node.replaceChildren(list);
     },
   };
 }
@@ -41,8 +41,8 @@ function priceName(ctx: ScreenContext, view: View, p: Card["price"][number]): HT
 
 function price(ctx: ScreenContext, view: View, card: Card, changes: ReadonlySet<Change>): HTMLElement[] {
   if (card.price.length === 0 && card.work === 0 && card.price_if_tapped === null) return [];
-  const title = el("p", "price-title", ctx.word("answer_cost"));
-  title.append(...markOf(ctx, changes, "price"));
+  const marks = markOf(ctx, changes, "price"), title = el("p", "price-title");
+  title.append(...marks);
   const rows = el("ul", "price");
   for (const p of card.price) {
     const row = el("li", shortBy(p) > 0 ? "price-row short" : "price-row");
@@ -57,5 +57,5 @@ function price(ctx: ScreenContext, view: View, card: Card, changes: ReadonlySet<
   }
   const then = card.price_if_tapped;
   const both = then === null ? [] : [el("p", "price-both", ctx.word("price_now", { n: priceText(needed(card)) })), el("p", "price-both then", ctx.word("price_after", { n: priceText(then) }))];
-  return [title, rows, ...both];
+  return [...(marks.length > 0 ? [title] : []), rows, ...both];
 }

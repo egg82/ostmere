@@ -1,4 +1,4 @@
-"""SC43: a card is said to waste only when no store it makes into has room, and never a rate that reads as nothing."""
+"""SC43: a card is said to waste only when the first thing it makes has no room, and never a rate that reads as nothing."""
 from fractions import Fraction
 from types import SimpleNamespace
 from typing import Any
@@ -14,8 +14,8 @@ from tests.economy.towns import holding
 FAT, MEALS = StoreId("fat"), StoreId("meals")
 
 
-def told(full: set[StoreId], fat: Fraction) -> set[StoreId]:
-    cook = line("cook", {"meals": 4, "fat": fat})
+def told(full: set[StoreId], meals: Fraction = Fraction(4)) -> set[StoreId]:
+    cook = line("cook", {"meals": meals, "fat": 1})
     made = small(cards=(cook,))
     loop = went(begun(holding(meals=36 if MEALS in full else 0, fat=36), made, hands={"cook": 1}), 1)
     at = SimpleNamespace(table=loop.now().table, full=frozenset(full))
@@ -24,13 +24,13 @@ def told(full: set[StoreId], fat: Fraction) -> set[StoreId]:
 
 
 def test_a_by_product_with_no_room_is_no_waste_while_the_main_store_has_room() -> None:
-    assert told({FAT}, Fraction(1)) == set()
+    assert told({FAT}) == set()
 
 
-def test_with_every_store_full_each_is_said() -> None:
-    assert told({FAT, MEALS}, Fraction(1)) == {FAT, MEALS}
+def test_what_it_makes_first_is_said_whether_or_not_the_by_product_has_room() -> None:
+    assert told({MEALS}) == told({FAT, MEALS}) == {MEALS}
 
 
-@pytest.mark.parametrize(("fat", "said"), [(Fraction(1, 100), False), (Fraction(1, 10), True)])
-def test_what_rounds_to_nothing_is_not_told(fat: Fraction, said: bool) -> None:
-    assert (FAT in told({FAT, MEALS}, fat)) is said
+@pytest.mark.parametrize(("meals", "said"), [(Fraction(1, 100), False), (Fraction(1, 10), True)])
+def test_what_rounds_to_nothing_is_not_told(meals: Fraction, said: bool) -> None:
+    assert (MEALS in told({FAT, MEALS}, meals)) is said

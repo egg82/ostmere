@@ -13,17 +13,17 @@ export function changeableOn(view: View, on: { person: string } | { place: strin
 export function changeableCard(ctx: ScreenContext, c: Wire["Changeable"]): HTMLElement {
   const node = el("section", "changeable");
   node.append(...c.paragraphs.map((t) => el("p", "", t)));
-  const now = c.answers.find((a) => a.stands);
-  if (now) node.append(el("p", "stands", ctx.word("answered", { answer: now.button })));
-  const others = el("ul", "changes");
-  for (const a of c.answers.filter((x) => !x.stands && caseOf(x) !== "hidden")) {
+  const answers = el("ul", "changes");
+  for (const a of c.answers.filter((x) => x.stands || caseOf(x) !== "hidden")) {
     const row = el("li");
-    row.append(el("b", "", a.button), " ", el("span", "", costLine(ctx, a, true)), ...whyNot(ctx, a));
-    others.append(row);
+    row.append(el("b", "", a.button));
+    if (a.stands) row.setAttribute("aria-current", "true");
+    else row.append(" ", el("span", "", costLine(ctx, a, true)), ...whyNot(ctx, a));
+    answers.append(row);
   }
   const change = el("button", "quiet-button", ctx.word("change_answer"));
   change.type = "button";
   change.addEventListener("click", () => { tapFeedback(); ctx.asking.open(c.question); });
-  node.append(others, el("p", "leave", ctx.word("change_for_now")), change);
+  node.append(answers, el("p", "leave", ctx.word("change_for_now")), change);
   return node;
 }

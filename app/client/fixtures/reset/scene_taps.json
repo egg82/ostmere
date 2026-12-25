@@ -1378,20 +1378,12 @@
     "text": "Answer before you go, or it's settled without you."
    },
    {
-    "word": "answer_cost",
-    "text": "Costs"
-   },
-   {
     "word": "have",
     "text": "You have {n}"
    },
    {
     "word": "short_of",
     "text": "Not enough {item}: {n} more needed"
-   },
-   {
-    "word": "answered",
-    "text": "You chose: {answer}"
    },
    {
     "word": "change_for_now",
@@ -1478,10 +1470,6 @@
     "text": "Could be started"
    },
    {
-    "word": "heading/stages",
-    "text": "Stages"
-   },
-   {
     "word": "ready_in",
     "text": "About {t} left"
    },
@@ -1512,10 +1500,6 @@
    {
     "word": "stage_next",
     "text": "Next"
-   },
-   {
-    "word": "stage_later",
-    "text": "Later"
    },
    {
     "word": "price_now",
@@ -1940,14 +1924,6 @@
    {
     "word": "notes_empty",
     "text": "No notes yet."
-   },
-   {
-    "word": "new_pages",
-    "text": "{n} new pages"
-   },
-   {
-    "word": "new_page",
-    "text": "1 new page"
    },
    {
     "word": "journal_empty",

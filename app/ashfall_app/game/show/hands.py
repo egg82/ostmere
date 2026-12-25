@@ -131,14 +131,14 @@ def bar(d: Desk) -> DayBar:
 
 
 def full_waste(d: Desk, who: PersonId) -> tuple[tuple[CardId, StoreId, int], ...]:
-    """What this one's own work comes to that the full stores have no room for, while the card makes into none with room. A need
-    is no store to the player."""
+    """What this one's own work comes to that the full store has no room for, where it is the first thing the card makes: the others are
+    by-products (SC43). A need is no store to the player."""
     table, shown, out = d.at.table, {c.id for c in d.cards}, list[tuple[CardId, StoreId, int]]()
     mine, full = table.each.get(who, {}), d.at.full & d.catalogue.shown_stores
-    roomy = {line.source for line in table.lines if line.want > 0 and line.store not in d.at.full}
+    first = {c.id: c.standing.makes[0][0] for c in d.cards if c.standing and c.standing.makes}
     for line in table.lines:
         card = CardId(line.source)
-        if card in shown and card not in roomy and line.store in full and line.want > line.gets and mine.get(card) and table.wasted.get(card):
+        if card in shown and line.store == first.get(card) and line.store in full and line.want > line.gets and mine.get(card) and table.wasted.get(card):
             wasted = math.floor((line.want - line.gets) * mine[card] / table.hands[card] * RATE_SCALE)
             if wasted >= SAID:
                 out.append((card, line.store, wasted))

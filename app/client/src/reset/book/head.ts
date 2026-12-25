@@ -1,5 +1,5 @@
-// The top of the Book: its title with the one row of parts beside it, and how many pages are new, where any are. It stands over
-// whatever is up.
+// The top of the Book: its title with the one row of parts beside it, each with how many of its pages are new. It stands over whatever
+// is up.
 import { el, setText, tapFeedback } from "../../ui/dom";
 import { held } from "../shell/focus";
 import type { ScreenContext, View } from "../shell/screen";
@@ -18,17 +18,12 @@ function partButton(ctx: ScreenContext, chapter: Chapter, unread: ReadonlySet<st
   return node;
 }
 
-function tally(ctx: ScreenContext, n: number): string {
-  return n === 1 ? ctx.word("new_page") : ctx.word("new_pages", { n: String(n) });
-}
-
 export function head(ctx: ScreenContext, kept: Kept, go: (part: Part) => void): { readonly node: HTMLElement; draw(view: View): void } {
   const node = el("div", "book-head");
   const name = el("h1", "screen-title");
   const parts = el("div", "book-parts");
-  const count = el("p", "book-tally");
   parts.setAttribute("role", "group");
-  node.append(name, parts, count);
+  node.append(name, parts);
   let drawn = "";
   return {
     node,
@@ -43,8 +38,6 @@ export function head(ctx: ScreenContext, kept: Kept, go: (part: Part) => void): 
       const fresh = new Set(unread), hand = held(parts);
       parts.replaceChildren(...kept.book.chapters.map((c) => partButton(ctx, c, fresh, c === up, go)));
       hand?.(parts);
-      count.hidden = unread.length === 0;
-      if (!count.hidden) setText(count, tally(ctx, unread.length));
     },
   };
 }
