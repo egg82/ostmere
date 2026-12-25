@@ -565,6 +565,7 @@
     "is_crew": false,
     "active": "m1",
     "running": "m1",
+    "job": null,
     "rules": [],
     "passed": [],
     "rule_on": null,
