@@ -75,12 +75,17 @@ export function whenText(ctx: ScreenContext, card: Card): string | null {
   return null;
 }
 
-/** Work is being done on it now, for a card whose group says only that it is news. A job in the running mix may wait. */
-export const worked = (view: View, card: Card): boolean =>
-  card.group === "under_way" || card.ready_at !== null || card.back_at !== null || card.out.length > 0 || handsOn(view, card);
+/** The job that the player's own hands are on. */
+export const inHand = (view: View): Card | undefined => view.cards.find((c) => c.card === view.days[0]?.job) ?? view.cards.find((c) => runOf(view, c));
 
-/** It is worked on, or is in a mix that runs. */
-export const going = (view: View, card: Card): boolean => worked(view, card) || workersOf(view, card.card).length > 0;
+/** Work is being done on it now. A job in the running mix may wait. */
+export const worked = (view: View, card: Card): boolean => card.ready_at !== null || card.back_at !== null || card.out.length > 0 || handsOn(view, card);
+
+/** It is begun and not done, whether or not anybody is on it now. */
+export const underWay = (view: View, card: Card): boolean => card.nobody_on || card.group === "under_way" || worked(view, card);
+
+/** It is under way, or is in a mix that runs. */
+export const going = (view: View, card: Card): boolean => underWay(view, card) || workersOf(view, card.card).length > 0;
 
 /** Something else has the hands, for a card of the opening that is short of nothing: it can't be started yet, though it could be soon. */
 export const held = (view: View, card: Card): boolean =>

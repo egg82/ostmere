@@ -4,7 +4,7 @@ import { el, setText, tapFeedback } from "../../ui/dom";
 import type { Wire } from "../../api/reset";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "../work/doing";
-import { worked } from "../work/facts";
+import { underWay } from "../work/facts";
 import { entryOf, setQueue, withCard } from "./entries";
 
 /** `button` stands beside the card's head and `said` under it. */
@@ -23,7 +23,7 @@ export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLE
     const { view, card } = shown;
     const action = button.getAttribute("aria-pressed") === "true"
       ? setQueue(view.queued.filter((_, n) => !mine(view, card, n)).map(entryOf))
-      : withCard(view, card, worked(view, card));
+      : withCard(view, card, !card.nobody_on && underWay(view, card));   // one left alone is taken up where it stands
     if (action === null) return;
     tapFeedback();
     void doing.ask(action);
@@ -35,7 +35,7 @@ export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLE
       shown = { card, view };
       doing.draw(view);
       const first = view.queued.findIndex((_, n) => mine(view, card, n)), queued = first >= 0;
-      button.hidden = !queued && (card.queue_as !== "tap" || card.opens_at === null);
+      button.hidden = !queued && (card.queue_as === null || card.opens_at === null);
       if (button.hidden) return;
       // its place among those waiting: what the hands are on is not one of them
       const at = first + (view.queued_on !== null && view.queued_on < first ? 0 : 1);

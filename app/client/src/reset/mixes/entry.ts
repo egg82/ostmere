@@ -2,11 +2,12 @@
 import { el, keyed, setText } from "../../ui/dom";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
+import { inHand } from "../work/facts";
 import { hueOf } from "./bar";
 import type { Drafts } from "./drafts";
 import { nameOf } from "./facts";
 import { named } from "./hands";
-import { mixList, whole } from "./list/list";
+import { byRule, mixList, whole } from "./list/list";
 import { daySays, type DaySays } from "./says";
 import { refOf, WHOLE } from "./shares";
 
@@ -64,8 +65,8 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     }));
   }
 
-  function drawState(says: DaySays): void {
-    const said = [["hands-then", says.then], ["hands-draft", says.mix ? says.draft : ""], ["hands-idle", says.idle], ["day-over", says.over], ["hands-status", says.stopped]] as const;
+  function drawState(says: DaySays, job: string): void {
+    const said = [["hands-job", job], ["hands-then", says.then], ["hands-draft", says.mix ? says.draft : ""], ["hands-idle", says.idle], ["day-over", says.over], ["hands-status", says.stopped]] as const;
     state.replaceChildren(...said.filter(([, text]) => text !== "").flatMap(([name, text]) => [el("span", name, text), " "]));
     state.hidden = state.children.length === 0;
   }
@@ -83,7 +84,8 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       mix.hidden = edit.hidden = says.mix === null;
       setText(offer, ctx.word("new_mix"));
       setText(draft, says.draft);
-      named(ctx, mix, mixName, runs?.name ?? "");
+      const rule = day.job !== null ? byRule(ctx, day)[0] : undefined;   // a rule runs a job: it stands where the mix does
+      named(ctx, mix, mixName, rule ?? runs?.name ?? "");
       setText(edit, ctx.word("edit"));
       edit.setAttribute("aria-label", `${ctx.word("edit")}: ${runs?.name ?? ""}`);
       node.classList.toggle("waits", says.waits);
@@ -91,7 +93,7 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       drawParts(says.mix === null
         ? says.parts.map((name, i) => ({ key: `${i} ${name}`, name, share: null, empty: false }))
         : (runs?.parts ?? []).map((p, i) => ({ key: JSON.stringify(refOf(p)), name: nameOf(view, runs!, refOf(p)), share: p.share, empty: says.mix!.parts[i]?.empty ?? false })));
-      drawState(says);
+      drawState(says, inHand(view)?.name ?? "");
       mixes.draw(view, owner);
       if (mix.hidden || node.hidden) mixes.shut();
     },
