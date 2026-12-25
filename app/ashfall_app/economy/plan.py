@@ -8,9 +8,9 @@ from ..design.cards import Again, Card
 from ..design.catalogue import Catalogue
 from ..design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per
 from ..design.compile.heaps import on_heap
-from ..design.gated import Gated
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId, StateId
+from ..design.until_change.gated import Gated
 from ..engine.core.ids import CardId, StoreId
 from .cardlife.numbered import numbered
 from .hands.gives import by_card, by_pay, handed

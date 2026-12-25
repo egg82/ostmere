@@ -12,6 +12,7 @@ from ..design.effects import Do, Effect, On, Per, StoreTarget, Target
 from ..design.evaluate import first
 from ..design.facts import KeptFacts
 from ..design.ids import PLAYER, ConsumerId, EffectId
+from ..design.until_change.same import Same
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
@@ -40,6 +41,7 @@ SHARE_A_CELLAR = MEAT, STRIPS = StoreId("meat"), StoreId("smoked_strips")
 """One for one, under the cellar's cap on the first (format.md, "Rates"). No field of the cap's record names the second."""
 POT_STANDS: Condition = Atom(Fact.STAGE, "cook_pot", Op.AT_LEAST, 1)
 """Nobody eats from the pot, and it can't be empty, before its first hand-hour (i-1, `no_meal`)."""
+_AT_HAND = Same[frozenset[CardId]]()
 
 
 @dataclass(frozen=True)
@@ -75,7 +77,7 @@ class Town:
     @cached_property
     def at_hand(self) -> frozenset[CardId]:
         """The cards whose `when` holds, and those that somebody is out on, which stay open when it stops."""
-        holding = self.facts.same("at_hand", lambda: frozenset(c.id for c in self.facts.holding(self.plan.gated_cards)))
+        holding = _AT_HAND.of(self.facts.stands, lambda: frozenset(c.id for c in self.facts.holding(self.plan.gated_cards)))
         return holding.union(card for card, state in self.economy.cards.items() if state.trip is not None)
 
     @cached_property
@@ -98,13 +100,6 @@ def lesser_heat_now(town: Town) -> bool:
 def shut(town: Town, card: Card) -> bool:
     """Another card has taken it over, or it is for the sick and they have all had it."""
     return nobody_left(town.economy, card) or any(town.facts.holds(when) for when in town.plan.catalogue.taken_by.get(card.id, ()))
-
-
-def walked_now(town: Town, card: Card, food: Mapping[StoreId, int]) -> Mapping[StoreId, int]:
-    """What a party takes as it leaves, in engine units by store, once walked strips stand in for plain ones (EN111): as many as it
-    would have taken of plain ones, and where fewer are left, those and plain strips for the rest. It still counts as a walk on
-    walked meat. As it is for now: item S4 brings the walked strips."""
-    return food
 
 
 def number_of(town: Town, each: tuple[Target, ...]) -> Fraction:

@@ -2,7 +2,8 @@
 from collections.abc import Callable
 from typing import Protocol
 
-from .conditions import Atom, Condition, Fact, Join, Name, Op, Value
+from ..conditions import Atom, Condition, Fact, Join, Name, Op, Value
+from .same import Same
 
 
 class HasWhen(Protocol):
@@ -20,12 +21,13 @@ def gate(when: Condition) -> str | None:
 
 
 class Gated[T: HasWhen]:
-    """Made once for the catalogue's life, since facts keep their answers under this very object."""
 
     def __init__(self, records: tuple[T, ...]) -> None:
         self._records = tuple((gate(r.when), r) for r in records)
         self._gates = tuple(dict.fromkeys(name for name, _ in self._records if name))
         self._past = dict[frozenset[str], tuple[T, ...]]()
+        self.holding = Same[tuple[T, ...]]()
+        """Those whose `when` holds."""
 
     def past(self, value: Callable[[Name], Value | frozenset[str]]) -> tuple[T, ...]:
         """Those whose stretch is open or that have none, in the order they came in."""
