@@ -11,14 +11,14 @@ from ..design.compile.heaps import on_heap
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId, StateId
 from ..design.until_change.gated import Gated
+from ..design.worked_out import counted
 from ..engine.core.ids import CardId, StoreId
 from .cardlife.numbered import numbered
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import by_awaited, changes_day, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
 from .limits.kinds import fires, shares_in, spoils
-from .limits.later import LATER, NOT_THE_TOWNS
-from .limits.later import town_stores as town_stores
+from .limits.later import LATER, NOT_THE_TOWNS, town_stores as town_stores
 from .limits.raiders import of_raids
 from .limits.unread import for_the_story
 from .skills.tops import lift_of
@@ -275,7 +275,7 @@ class Plan:
 
     @cached_property
     def measured(self) -> frozenset[StateId]:
-        return frozenset(s.id for s in self.catalogue.states.values() if s.measured)
+        return frozenset(s.id for s in self.catalogue.states.values() if counted(s))
 
 
 class _ById:

@@ -12,6 +12,7 @@ from ..design.ids import BeatId, PersonId, StateId, StretchId
 from ..design.records import Clear, Question
 from ..design.saying.sums import Numbers, no_numbers
 from ..design.sets import applied
+from ..design.worked_out import counted
 from ..engine.core.ids import CardId, OfferId
 from .dropping import still_dropped, waiting
 from .fixed import fix
@@ -65,11 +66,11 @@ class StorySource:
 
     def _state(self, name: StateId) -> Value | frozenset[str]:
         state = self._catalogue.states.get(name)
-        if state is not None and state.measured and (count := self._rest.value((Fact.STATE, name))) is not None:
+        if state is not None and counted(state) and (count := self._rest.value((Fact.STATE, name))) is not None:
             return count
         if name in self.story.states:
             return self.story.states[name]
-        return self._rest.value((Fact.STATE, name)) if state is None or state.measured else state.start
+        return self._rest.value((Fact.STATE, name)) if state is None or counted(state) else state.start
 
     def _since(self, fact: Fact, ident: str) -> int | None:
         then = self.story.seen.get(BeatId(ident)) or self.story.since.get(ident) or self.story.stages.get(ident)
