@@ -28,6 +28,8 @@ export class Kept {
   /** The chronicle's oldest day on the page, and how far down it stands. Null: the newest day, and at its end. */
   from: string | null = null;
   at: number | null = null;
+  /** The newest day on the chronicle's page, after a link to a day long past. Null: the newest there is. */
+  to: string | null = null;
   /** The chronicle is to be brought into view once the words are here. */
   goes = false;
   private readonly turns = new Map<string, number>();
@@ -42,8 +44,8 @@ export class Kept {
 
   /** Where the player is in it, to be put back. */
   keep(): () => void {
-    const { part, page, listAt, linked } = this;
-    return () => { Object.assign(this, { part, page, listAt, linked, wanted: null }); };
+    const { part, page, listAt, linked, from, at, to } = this;
+    return () => { Object.assign(this, { part, page, listAt, linked, from, at, to, wanted: null }); };
   }
 
   /** The pages not yet shown, in the Book's order. */
@@ -104,6 +106,17 @@ export class Kept {
     this.part = "happened";
     this.page = null;
     this.at = null;
+    if (this.to !== null) this.from = this.to = null;
+  }
+
+  /** To the chronicle, at the start of a day. The days on either side come as the reader nears them. */
+  toDay(page: string): void {
+    this.part = "happened";
+    this.page = this.linked = null;
+    this.from = page;
+    this.to = page === this.today() ? null : page;
+    this.at = 0;
+    this.goes = true;
   }
 
   /** The newest day that has a page: the one that can still get a line. */

@@ -177,6 +177,11 @@ class Desk:
     def met(self) -> frozenset[PersonId]:
         return met(self.real.story, self.real.page, self.save.story, self.catalogue, self.town_picture)
 
+    @cached_property
+    def met_before(self) -> frozenset[PersonId]:
+        """Those met without the scene that is on screen."""
+        return met(self.real.story, self.real.page, self.save.story, self.catalogue, self.town_picture, on_screen=False)
+
     @property
     def first_day(self) -> bool:
         return first_day(self.save)

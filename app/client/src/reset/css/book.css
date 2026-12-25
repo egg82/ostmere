@@ -41,9 +41,15 @@
 .leaf-head { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
 .leaf-title { flex: 1 1 8rem; min-width: 0; margin: 0; font: 400 var(--t-display)/1.2 "IM Fell English SC", Georgia, serif; letter-spacing: .02em; color: var(--ink-hi); overflow-wrap: anywhere; }
 .leaf-title:focus { outline: none; }
+.book-open > div > .book-leaf:not(.hand) .leaf-title { scroll-margin-bottom: calc(var(--bar-h, 0px) + 5rem); }
 .book-line { max-width: 40rem; margin: .75rem 0 0; font-size: var(--t-story); line-height: 1.45; color: var(--ink-hi); }
 .book-who { font-weight: 500; }
 .book-sketch { display: block; width: min(60%, 13rem); margin: .75rem auto 0; aspect-ratio: 150 / 130; object-fit: contain; }
+.leaf-part { max-width: 40rem; margin-top: 1.25rem; padding-top: .75rem; border-top: 1px solid var(--rule); }
+.leaf-sub { margin: 0; font-weight: 500; font-size: var(--t-body); color: var(--ink-dim); }
+.leaf-part > div { margin-top: .5rem; }
+.leaf-days { display: flex; flex-wrap: wrap; gap: .5rem; }
+.leaf-days .quiet-button { min-height: 44px; }
 .book-gone { margin-top: 1rem; padding-left: .75rem; border-left: 3px dashed var(--ink-dim); font-style: italic; color: var(--ink-dim); }
 .book-gone > p { margin: .35rem 0; }
 .book-leaf.hand { padding: .75rem 1rem 1rem; border-radius: 2px; background: var(--parchment); box-shadow: var(--drop); }

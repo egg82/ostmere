@@ -102,6 +102,12 @@ class BookTab implements Tab {
   private open(id: string | null, linked = false): void {
     const found = id === null ? null : this.kept.find(id);
     if (!found) return;
+    if (found.chapter.part === "happened") {
+      this.kept.toDay(found.page.page);
+      this.render();
+      this.ctx.recount();
+      return;
+    }
     if (this.kept.page === null) this.kept.listAt = scrolled();
     if (this.kept.part !== found.chapter.part) this.kept.listAt = 0;
     this.kept.part = found.chapter.part;
@@ -109,7 +115,7 @@ class BookTab implements Tab {
     this.kept.linked = linked ? found.page.page : null;
     this.render();
     this.node.scrollIntoView({ block: "start" });   // the home screen's newest question and the rest stand above it
-    this.node.querySelector<HTMLElement>(".leaf-title")?.focus({ preventScroll: true });
+    this.node.querySelector<HTMLElement>(".leaf-title")?.focus();   // which brings it into view where large text has the parts fill the screen
     this.ctx.recount();
   }
 

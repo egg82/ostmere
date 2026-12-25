@@ -1,6 +1,6 @@
 {
  "kind": "book",
- "revision": "c11743da979e528c",
+ "revision": "3b531a47822cf368",
  "chapters": [
   {
    "part": "happened",
@@ -12,7 +12,9 @@
      "lines": [],
      "person": null,
      "sketch": null,
-     "gone": []
+     "gone": [],
+     "decided": [],
+     "day_ids": []
     },
     {
      "page": "said_1",
@@ -20,7 +22,9 @@
      "lines": [],
      "person": null,
      "sketch": null,
-     "gone": []
+     "gone": [],
+     "decided": [],
+     "day_ids": []
     }
    ]
   },
@@ -57,7 +61,9 @@
      ],
      "person": null,
      "sketch": null,
-     "gone": []
+     "gone": [],
+     "decided": [],
+     "day_ids": []
     },
     {
      "page": "j2",
@@ -77,7 +83,9 @@
      ],
      "person": null,
      "sketch": null,
-     "gone": []
+     "gone": [],
+     "decided": [],
+     "day_ids": []
     },
     {
      "page": "j3",
@@ -119,7 +127,9 @@
      ],
      "person": null,
      "sketch": "sketch_door",
-     "gone": []
+     "gone": [],
+     "decided": [],
+     "day_ids": []
     },
     {
      "page": "j4",
@@ -150,7 +160,9 @@
      ],
      "person": null,
      "sketch": null,
-     "gone": []
+     "gone": [],
+     "decided": [],
+     "day_ids": []
     }
    ]
   },
@@ -164,7 +176,9 @@
      "lines": [],
      "person": null,
      "sketch": null,
-     "gone": []
+     "gone": [],
+     "decided": [],
+     "day_ids": []
     }
    ]
   },
@@ -223,7 +237,21 @@
      ],
      "person": "p00",
      "sketch": null,
-     "gone": []
+     "gone": [],
+     "decided": [
+      {
+       "question": "q8",
+       "paragraphs": [
+        "Orla wants the small brush gone."
+       ],
+       "button": "Keep it",
+       "change": false
+      }
+     ],
+     "day_ids": [
+      "said_0",
+      "said_1"
+     ]
     },
     {
      "page": "f_p01",
@@ -245,7 +273,9 @@
      "sketch": null,
      "gone": [
       "Something you knew about Bertrand Attercliffe is gone from this page."
-     ]
+     ],
+     "decided": [],
+     "day_ids": []
     },
     {
      "page": "f_p02",
@@ -276,7 +306,9 @@
      ],
      "person": "p02",
      "sketch": null,
-     "gone": []
+     "gone": [],
+     "decided": [],
+     "day_ids": []
     },
     {
      "page": "f_p03",
@@ -296,7 +328,9 @@
      ],
      "person": "p03",
      "sketch": null,
-     "gone": []
+     "gone": [],
+     "decided": [],
+     "day_ids": []
     }
    ]
   },
@@ -333,7 +367,9 @@
      ],
      "person": null,
      "sketch": null,
-     "gone": []
+     "gone": [],
+     "decided": [],
+     "day_ids": []
     }
    ]
   },
@@ -364,7 +400,9 @@
      ],
      "person": null,
      "sketch": null,
-     "gone": []
+     "gone": [],
+     "decided": [],
+     "day_ids": []
     }
    ]
   }

@@ -21,7 +21,7 @@ class Pages:
         said = [line(f"{page}_{i}", t, voice, links=[link(LinkTo.PERSON, PEOPLE[0]), link(LinkTo.PLACE, MILL)] if t == LINKED else None)
                 for i, t in enumerate(texts)]
         self.parts[part].append(w.BookPage.model_validate(
-            {"page": page, "title": title, "lines": said, "person": None, "sketch": None, "gone": [], **over}))
+            {"page": page, "title": title, "lines": said, "person": None, "sketch": None, "gone": [], "decided": [], "day_ids": [], **over}))
         if new:
             self.new.add(page)
 
@@ -46,9 +46,9 @@ def shown(book: Pages) -> r.BookShown:
     return r.BookShown(kind="book", revision=revision(chapters), chapters=chapters)
 
 
-def person(book: Pages, i: int, *texts: str, new: bool = False, gone: list[str] | None = None) -> None:
+def person(book: Pages, i: int, *texts: str, new: bool = False, gone: list[str] | None = None, **over: object) -> None:
     t = PEOPLE[i]
-    book.add(BookPart.PEOPLE, f"f_{t.id}", t.name, *texts, new=new, person=t.id, gone=gone or [])
+    book.add(BookPart.PEOPLE, f"f_{t.id}", t.name, *texts, new=new, person=t.id, gone=gone or [], **over)
 
 
 def few() -> Pages:
@@ -58,7 +58,8 @@ def few() -> Pages:
     book.add(BookPart.JOURNAL, "j2", "Rain all morning", "Nothing dried. We counted brushes instead.")
     book.add(BookPart.JOURNAL, "j3", "The green door", LINKED, "The door is still green.", new=True, sketch="sketch_door")
     book.add(BookPart.JOURNAL, "j4", "What the kettle said", LONG, "Nobody argued with that.", new=True)
-    person(book, 0, "Paints doors. Won't use a small brush.", LINKED, "Has started keeping the lids.", new=True)
+    person(book, 0, "Paints doors. Won't use a small brush.", LINKED, "Has started keeping the lids.", new=True, day_ids=["said_0", "said_1"],
+           decided=[w.Decided(question="q8", paragraphs=["Orla wants the small brush gone."], button="Keep it", change=False)])
     person(book, 1, "Mends the ladder, and then mends it again.", new=True,
            gone=["Something you knew about Bertrand Attercliffe is gone from this page."])
     person(book, 2, "Keeps the biscuits.", "Says there are none.")

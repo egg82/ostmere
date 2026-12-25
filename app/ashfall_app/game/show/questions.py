@@ -1,9 +1,10 @@
 """Questions that are open and answers that can still be changed (SC17 to SC21)."""
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from fractions import Fraction
 
 from ...design.effects import Effect
-from ...design.records import Slot
+from ...design.ids import PersonId
+from ...design.records import Question, Slot
 from ...economy.changes import claimed
 from ...engine.core.ids import LineKey, StoreId
 from ...story import questions
@@ -11,6 +12,7 @@ from ...story.questions import Choice, Shown
 from ..actions import Refusal
 from ..answers import refused
 from ..calendar import DAY
+from ..told import Decided
 from ..views.choices import AnswerView, QuestionView
 from .desk import Desk
 
@@ -20,6 +22,18 @@ def asked(d: Desk) -> tuple[QuestionView, ...]:
     return tuple(_question(d, q) for q in questions.shown(d.work) if q.asked is not None or not d.held)
 
 
+def decided(d: Desk, person: PersonId) -> Iterator[Decided]:
+    """What this person asked and was given an answer to. While a scene is unread none says it can be changed, as in `asked`."""
+    for q in d.catalogue.questions.values():
+        if person in q.who and (answer := questions.given(d.work, q)):
+            yield Decided(q.id, questions_lines(d, f"card:{q.id}", _taken(d, q)), _button(d, answer.card[0]), not d.held and questions.can_change(d.work, q))
+
+
+def _button(d: Desk, key: LineKey) -> str:
+    """Of one given long ago no version need hold any more, and then it is as the record first has it."""
+    return d.line(key) or d.text(d.words.lines[key])
+
+
 def reasons(d: Desk, refusals: Iterable[Refusal]) -> dict[LineKey, str]:
     """By the key that a refusal has, which is the line's first version (389), the words of the version that holds."""
     return {r.line: d.line(r.line) for r in refusals if r.line is not None}
@@ -27,15 +41,20 @@ def reasons(d: Desk, refusals: Iterable[Refusal]) -> dict[LineKey, str]:
 
 def _question(d: Desk, shown: Shown) -> QuestionView:
     q, on = shown.question, shown.asked
-    taken = {*((q.told,) if q.told else ()), *((q.holds,) if q.holds else ()), *(k for a in (*q.answers, *q.changes) for k in a.card),
-             *(case.value for a in (*q.answers, *q.changes) for case in a.greys)}
-    own = questions_lines(d, f"card:{q.id}", {d.words.seats[k] for k in taken if k in d.words.seats})
+    own = questions_lines(d, f"card:{q.id}", _taken(d, q))
     first = on.first.dawn if on else d.save.story.answered[q.id].at.dawn if q.id in d.save.story.answered else 0
     return QuestionView(
         question=q.id, lines=own, answers=tuple(_answer(d, c) for c in shown.choices), told=d.line(q.told) if q.told else None, change=on is None,
         asks=tuple(p for p in q.who if p in d.met), place=q.place, about=None, asked_at=max(0, d.save.calendar.first_dawn + (first - 1) * DAY),
         new=q.id not in d.real.page.looked.questions, again=on is not None and on.again, holds=d.line(q.holds) if q.holds else None,
         soon=q.left is not None and q.left.soon, links=())
+
+
+def _taken(d: Desk, q: Question) -> set[tuple[Slot | str, Fraction]]:
+    """Where the lines play that the record names."""
+    taken = {*((q.told,) if q.told else ()), *((q.holds,) if q.holds else ()), *(k for a in (*q.answers, *q.changes) for k in a.card),
+             *(case.value for a in (*q.answers, *q.changes) for case in a.greys)}
+    return {d.words.seats[k] for k in taken if k in d.words.seats}
 
 
 def questions_lines(d: Desk, where: str, taken: set[tuple[Slot | str, Fraction]]) -> tuple[str, ...]:

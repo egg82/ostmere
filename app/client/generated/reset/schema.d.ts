@@ -345,6 +345,16 @@ export interface components {
              * @description Sentences saying what has gone from the page.
              */
             gone: components["schemas"]["Words"][];
+            /**
+             * Decided
+             * @description What the person asked and was given an answer to.
+             */
+            decided: components["schemas"]["Decided"][];
+            /**
+             * Day Ids
+             * @description The chronicle's pages of the days the person spoke, oldest first.
+             */
+            day_ids: components["schemas"]["Id"][];
         };
         /**
          * BookPart
@@ -766,6 +776,25 @@ export interface components {
             page_id: components["schemas"]["Id"];
             /** Said */
             said: components["schemas"]["DayLine"][];
+        };
+        /**
+         * Decided
+         * @description A question of a person's that has an answer.
+         */
+        Decided: {
+            question: components["schemas"]["Id"];
+            /**
+             * Paragraphs
+             * @description What its card says besides its buttons. The last says what is asked.
+             */
+            paragraphs: components["schemas"]["Words"][];
+            /** @description The button of the answer that stands. */
+            button: components["schemas"]["Words"];
+            /**
+             * Change
+             * @description It can be changed for now, and is among the view's changeable ones.
+             */
+            change: boolean;
         };
         /**
          * DeleteMix

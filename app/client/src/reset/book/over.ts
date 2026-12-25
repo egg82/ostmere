@@ -92,7 +92,7 @@ export function over(ctx: ScreenContext, kept: Kept, back: () => void, onward: (
   };
 
   function one(view: View, chapter: Chapter, page: BookPage): HTMLElement {
-    return leaf(ctx, view, chapter.part, page, fresh.get(page.page)!).node;
+    return leaf(ctx, view, chapter.part, page, fresh.get(page.page)!, kept).node;
   }
 
   /** Two leaves side by side: after the newest page, the second is bare. */
