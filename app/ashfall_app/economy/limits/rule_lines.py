@@ -25,7 +25,8 @@ def lines(town: Town, rule: Rule, when: OnStore) -> Lines:
 def moving_lines(rule: Rule, when: OnStore, room: int, falls: Fraction) -> tuple[Line, Line]:
     """A rule that taps comes on at its mark, and one with a mix past it. Nothing is past full, so there a mark is reached as the store is full.
     It lets go at `until`, or a whole thing past the mark it comes on at where `until` is nearer than that or on the wrong side:
-    any nearer, and it would turn on and off every second. Never under empty or past full."""
+    any nearer, and it would turn on and off every second. Never under empty or past full. Where full or empty leaves no room for that
+    thing, it comes on that much sooner instead. In a store with room for less than one, an "under" comes on as it is empty."""
     at_it = (-1 if when.over else 1) * isinstance(rule, TapRule)
 
     def value(mark: Mark) -> Line:
@@ -36,8 +37,10 @@ def moving_lines(rule: Rule, when: OnStore, room: int, falls: Fraction) -> tuple
 
     at, until = value(when.at), value(when.until)
     if when.over:
+        at = min(max(at, (QUANTITY_SCALE, NONE)), (room, -falls))
         until = max(min(until, (at[0] - QUANTITY_SCALE, at[1])), (0, NONE))
     else:
+        at = min(at, max((room - QUANTITY_SCALE, -falls), (1, NONE)))
         until = min(max(until, (at[0] + QUANTITY_SCALE, at[1])), (room, -falls))
     return line(at, at_it), line(until, 0)
 
@@ -48,7 +51,7 @@ def bend_rooms(when: OnStore) -> set[int]:
     amounts = {mark.units + by for mark in marks if isinstance(mark, AmountMark) for by in (-QUANTITY_SCALE, 0, QUANTITY_SCALE)}
     shares = [mark.share_bp for mark in marks if isinstance(mark, ShareMark)]
     parts = [*shares, *(10_000 - bp for bp in shares), *([abs(shares[0] - shares[1])] if len(shares) == 2 else [])]
-    return amounts | {x * 10_000 // bp for x in amounts for bp in shares if bp} | {QUANTITY_SCALE * 10_000 // part for part in parts if part}
+    return {QUANTITY_SCALE} | amounts | {x * 10_000 // bp for x in amounts for bp in shares if bp} | {QUANTITY_SCALE * 10_000 // part for part in parts if part}
 
 
 def rules_on_stores(town: Town) -> list[tuple[Rule, OnStore]]:
