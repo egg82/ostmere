@@ -50,12 +50,12 @@ def random_save(made: Catalogue, seed: int, unread: bool) -> Save:
     save = replace(save, economy=replace(save.economy, cards=touched, stores=stores, mixes=mixes), page=_page(made, roll, cards))
     if unread:
         facts = facts_of(settled(save, made, Seam()), made, Seam())
-        scenes = [b for b in beats if b.id in seen and facts.holds(b.when)   # it played: it is seen, and with `was` empty its `when` holds as things are
+        scenes = [b for b in beats if facts.holds(b.when)   # it played, and with `was` empty its `when` holds as things are
                   and any(x.text for x in made.lines.get(str(b.id), ()))]
         beat = roll.choice(scenes)
         said = tuple(Said(x.id, x.text, DAYS) for x in made.lines[str(beat.id)] if x.text)[:5]
         gave = {s: QUANTITY_SCALE for s in roll.sample(sorted(made.stores), 2)}
-        save = replace(save, story=replace(save.story, unshown=(Scene(beat.id, said, gave),)))
+        save = replace(save, story=replace(save.story, seen={beat.id: Since(DAYS, 1), **save.story.seen}, unshown=(Scene(beat.id, said, gave),)))   # a scene is seen as it plays
     return settled(save, made, Seam())
 
 
