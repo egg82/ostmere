@@ -18,12 +18,13 @@ from ashfall_app.economy.state import CardShare, Day, Finished, Mix, Queued, Que
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.game.api import advance
 from ashfall_app.game.save import Save
-from tests.economy.needs.test_needs import CAPS, DRAINS, opening
+from tests.economy.needs.test_needs import DRAINS, opening
 from tests.economy.small import HOUR, line, rate, there
 from tests.economy.test_dusk import TOWN
 from tests.economy.towns import units
 from tests.game.joined import book, job, start
 
+NEEDS = ("warmth", "fullness", "energy")
 PIECE = 77
 """Seconds, where a bar is 120."""
 HOURS = 3
@@ -50,7 +51,7 @@ def room(store: str, holds: int) -> Effect:
 def game(*effects: Effect, needy: bool = False) -> Catalogue:
     needs, base = opening(), book(REST, DIG, POT, SAW)
     base = replace(base, cards={c: card for c, card in base.cards.items() if c not in ("wall", "path")}, people={},
-                   effects={e.id: e for e in (*effects, *((*DRAINS, *CAPS) if needy else ()))})
+                   effects={e.id: e for e in (*effects, *((*DRAINS, *(room(s, 40) for s in NEEDS)) if needy else ()))})
     return replace(base, states={**base.states, **needs.states}, needs=needs.needs) if needy else base
 
 
@@ -122,10 +123,10 @@ def test_they_stop_short_of_the_level_of_a_rule(watch: Watch) -> None:
 
 
 def test_they_stop_short_of_a_need(watch: Watch) -> None:
-    """The hands get hungry, cold and tired on the way, and a bar that begins then goes slower."""
+    """The hands get tired after twenty bars or so, and one that begins then takes twice as long."""
     made = game(room("stone", 1000), needy=True)
-    after = watch.same(made, town(made, while_few("stone", DIG), fullness=10, energy=10, warmth=10)).economy
-    assert there(after, "energy") == 0 and there(after, "stone") < 60
+    after = watch.same(made, town(made, while_few("stone", DIG), fullness=40, energy=40, warmth=40)).economy
+    assert there(after, "energy") == 0 and 50 < there(after, "stone") < 60
 
 
 def test_they_stop_at_the_count_that_an_entry_of_the_queue_asks_for(watch: Watch) -> None:
