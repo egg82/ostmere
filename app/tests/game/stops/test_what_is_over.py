@@ -84,8 +84,9 @@ def test_a_scene_still_to_come_lands_as_its_count_turns(made: Catalogue, cooking
 
 
 def test_the_same_town_with_every_count_watched(made: Catalogue, cooking: Save, monkeypatch: pytest.MonkeyPatch) -> None:
-    to = cooking.economy.time + HOUR // 4
+    to = cooking.economy.time + HOUR // 12
     few = api.advance(cooking, made, to)
+    assert sum(f.card == COOK for f in few.finished) > 3
 
     def every(_: Save, catalogue: Catalogue) -> frozenset[StateId]:
         return catalogue.settles_by
