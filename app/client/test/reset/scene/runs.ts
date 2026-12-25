@@ -10,7 +10,7 @@ const base = payload<Wire["Shown"]>("quiet").view;
 export const taps = payload<Wire["Shown"]>("scene_taps").view.scene!;
 export const homely = payload<Wire["Shown"]>("home/hard").view, ending = payload<Wire["Shown"]>("close_end").view.end!;
 const word = (id: string): string => base.own_words.find((w) => w.word === id)!.text;
-export const NEXT = word("next"), LAST = word("go_on"), AGAIN = word("try_again");
+export const NEXT = word("next"), LAST = word("scene_close"), AGAIN = word("try_again");
 export const thing = taps.lines.find((l) => l.tap)!.tap!, gift = taps.moved[0]!;
 assert.ok(gift.units !== 0, "control: something moved");
 

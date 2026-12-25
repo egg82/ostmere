@@ -173,7 +173,7 @@ class SceneScreen implements Screen {
 
   private buttons(): void {
     const tap = this.waits ? this.play?.lines[this.shown - 1]?.tap : null;
-    setText(this.main, tap ? tap.name : this.ctx.word(this.failed ? "try_again" : this.finished && !this.next() ? "go_on" : "next"));
+    setText(this.main, tap ? tap.name : this.ctx.word(this.failed ? "try_again" : this.finished && !this.next() ? "scene_close" : "next"));
     this.main.classList.toggle("thing", this.waits);
     const none = this.waits || this.finished || this.play?.whole === true;
     if (none && document.activeElement === this.rest) this.main.focus({ preventScroll: true });

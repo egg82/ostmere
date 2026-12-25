@@ -4,7 +4,7 @@ from collections.abc import Mapping
 
 from ...design.catalogue import Catalogue
 
-OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
+OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "scene_close", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
              "heading/waiting", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon",
              "have", "short_of", "waiting_empty", "changed", "dismiss", "new_entry",
              "tab_work", "tab_town", "tab_map", "tab_book", "heading/here", "heading/stores_here", "heading/work_here",
